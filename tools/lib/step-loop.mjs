@@ -122,9 +122,12 @@ export const CITED = ['client-brief', 'assessment-website',
   'product-screen-inventory'];
 
 /** No concept and no picture without the signed chain, ours included. */
-export function chainProblems(step, signed, scenario = 'new') {
+export function chainProblems(step, signed, scenario = 'new',
+  cards = false) {
   const have = new Set(signed);
-  return (scenario === 'upgrade' ? UPGRADE_CHAIN : CHAIN)
+  // a card order has no council: its chain is the brief (and the study)
+  const chain = scenario === 'upgrade' ? UPGRADE_CHAIN : CHAIN;
+  return chain.filter((c) => !(cards && c === 'council-record'))
     .filter((c) => !have.has(c))
     .map((c) => `${step}: the signed chain lacks ${c}`);
 }

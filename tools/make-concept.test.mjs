@@ -294,7 +294,7 @@ test('a gate fault is revised once and the document then stands, '
   assert.match(usage, /"step":"website-concept"/);
   assert.match(usage, /"step":"concept-bench"/);
   const review = fs.readFileSync(rec.reviewFile, 'utf8');
-  assert.match(review, /^Model: claude-opus-5-5$/m);
+  assert.match(review, /^Model: claude-opus-5-6$/m);
   assert.equal(nextStep(order, true, (f) => read(f)).step,
     'concept-preview', '4qe: the previews come before the go');
 });

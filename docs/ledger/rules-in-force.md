@@ -1916,3 +1916,18 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yo: Owner, after seeing the five card previews of mubinflow.ae (Nano Banana,
   run 2): "1 approved". The owner picks card-s-3, "The Working Proof" (headline
   "See complete business systems built for the...
+- 4yp: every new worker sub-session is created on Sonnet 5.6; sessions already
+  running finish as they are. The app's own seats keep their set models: the
+  owner spoke of sub-sessions only.
+- 4yq: the 4ua hold is lifted for every seat review of order mubinflow-ae-site,
+  one recorded entry a review (org/gen-loop.json, as 4ym); every other order
+  stays held until 4ua's own condition is met.
+- 4yr: no agent file, setting or code default names a 5.5 Sonnet or Opus model
+  for a new run; price rows of 5.5 stay, to cost past runs. This replaces the
+  last sentence of 4yp.
+- 4ys: no money limit stands on any work before launch, a worker's brief
+  included (4ui, 4xx widened); the lead reports in plain words what is running,
+  what is finished, what is stuck and what was spent.
+- 4yt: the done check stays as it is (4st): a visual record without a model-call
+  trace is not done, whatever reason it gives; no field, flag or note stands in
+  for the trace.

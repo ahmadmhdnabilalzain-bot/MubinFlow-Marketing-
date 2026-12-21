@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0f9cea1cdd",
+   "hash":"302fb39cab",
    "tags":[
    "playbooks","frameworks","examples","model","plan","prompts","skill",
    "shot"
@@ -345,6 +345,18 @@
    [29,2,"Clock (36 hours; method: back from the slot, 2 hours re…"],
    [39,2,"Money table (method: made seconds x estimate x attempts)"],
    [61,2,"To the agency"]
+  ]},
+  {"file":
+   "zahra-card-preview.md",
+   "hash":"c9b831b3a6",
+   "tags":[
+   "card","passed","pictures","client","items","open","signed",
+   "account-manager"
+  ],"sections":[
+   [1,1,"Card previews (card-preview)"],
+   [9,2,"Pictures"],
+   [17,2,"Open items"],
+   [22,2,"Hand-off"]
   ]},
   {"file":
    "zahra-concept-preview.md",
@@ -1772,6 +1784,14 @@
   ]}
  ]},
  {"dir":"templates","files":[
+  {"file":
+   "card-preview.md",
+   "hash":"f9536a95f1",
+   "tags":[
+   "card","held","client","picture","shown","card-preview","items","open"
+  ],"sections":[
+   [1,1,"Template: card-preview"]
+  ]},
   {"file":
    "concept-preview.md",
    "hash":"e32fe2c1ca",

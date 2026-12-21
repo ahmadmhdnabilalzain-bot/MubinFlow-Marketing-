@@ -1,0 +1,45 @@
+{
+ "note": "The order's older concept set that 4rb refused, frozen.",
+ "landingConcepts": [
+  {
+   "id": "council-1",
+   "status": "approved",
+   "headline": "Arabic first, English its equal"
+  },
+  {
+   "id": "council-2",
+   "status": "approved",
+   "headline": "Live means live"
+  },
+  {
+   "id": "council-3",
+   "status": "approved",
+   "headline": "Approved."
+  },
+  {
+   "id": "council-4",
+   "status": "approved",
+   "headline": "Quiet by design."
+  },
+  {
+   "id": "council-5",
+   "status": "approved",
+   "headline": "Start where you stand"
+  },
+  {
+   "id": "council-6",
+   "status": "rejected",
+   "headline": "A Dubai maker, named"
+  },
+  {
+   "id": "cd-sector-chapters",
+   "status": "rejected",
+   "headline": "One sector at a time"
+  },
+  {
+   "id": "cd-two-scripts",
+   "status": "rejected",
+   "headline": "Two scripts, one voice"
+  }
+ ]
+}

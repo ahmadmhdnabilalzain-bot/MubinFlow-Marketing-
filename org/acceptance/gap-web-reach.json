@@ -8,14 +8,18 @@
   ],
   "checks": [
     {
-      "cmd": "targeted tests, tsc, pool audit --full",
-      "output": "org/acceptance/runs/batch-0725-tests.txt"
+      "cmd": "(.) node --test tools/web-corner-controls.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/gap-web-reach-checks.txt"
     }
   ],
-  "live": "docs/verification/gap-web-reach.txt",
+  "live": "org/acceptance/runs/reopen/gap-web-reach-live.txt",
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
-  "gaps": [],
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "built order page: 4 new ui-bans breaches (see uiBans file)"
+  ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: no ui-bans output or door trace was filed"
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/gap-web-reach-uibans.txt"
 }

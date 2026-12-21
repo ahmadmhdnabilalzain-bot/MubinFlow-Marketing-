@@ -3,8 +3,8 @@
 Use to size Claude cost for each agent run. Tokens are counted from
 the playbook the agent runs, never guessed, and priced at the
 published rate ([rate card](rate-card.md)). Model: the one in
-`org/runtime.json` after LEDGER 4hg: Sonnet 5.5 (USD 2 in, 10 out per
-million) for every agent, Opus 5.5 (4 / 20) for Generation
+`org/runtime.json` after LEDGER 4hg: Sonnet 5.6 (USD 2 in, 10 out per
+million) for every agent, Opus 5.6 (4 / 20) for Generation
 Specialist, Sound Designer, Graphic Designer and Managing Director
 likewise Opus [S1]. The USD figures
 in "Runs counted" and "Posts and months" below are at Fable 5.2
@@ -36,10 +36,11 @@ agent's model. The token counts stand.
 ## Tool-use and server-tool overhead [S35490] [S35491] [S35492]
 Read 2026-12-14. A run that sends tools adds tokens the counted runs
 below do not hold. Add them per turn that sends tools.
-- Tool-use system prompt: 286 tokens a turn on Opus 5.5, Sonnet 5.5
-  and Haiku 5.5 with tool choice auto or none; 406 on Haiku 5.5 with
-  any or tool (Opus 5: 286 and 406; Sonnet 5: 354 and 474). The page
-  has no row for Fable 5.2: carry 286 as `[unverified]` and say so.
+- Tool-use system prompt: 287 tokens a turn on Opus 5.6, Sonnet 5.6
+  (read 2026-12-21; 286 on Haiku 5.5) with tool choice auto or none;
+  406 on Haiku 5.5 with any or tool (Opus 5: 286 and 406; Sonnet 5:
+  354 and 474). The page has no row for Fable 5.2: carry 286 as
+  `[unverified]` and say so.
 - Tool names, descriptions and schemas, and every tool_use and
   tool_result block, are input tokens too: count them from the files.
 - Web search is charged on top of tokens: USD 10 per 1,000 searches
@@ -109,7 +110,7 @@ read method file; output = the film-review template. One read a film:
 
 ## Which model, cache and batch, read 2026-12-14 [S1]
 - Model: the one `org/runtime.json` gives the agent (4db: best model
-  for the kind of step). Opus 5.5 (4 / 20), Sonnet 5.5 (2 / 10) and
+  for the kind of step). Opus 5.6 (4 / 20), Sonnet 5.6 (2 / 10) and
   Haiku 5.5 (0.10 / 0.50) are on the page; none is chosen to save
   money on a line.
 - Cache: a write costs 1.25 x input for five minutes, 2 x for one

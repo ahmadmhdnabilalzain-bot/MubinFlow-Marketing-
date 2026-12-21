@@ -11,7 +11,7 @@
     {"heading": "Client pick", "key": "clientPick"},
     {"heading": "Retired looks", "key": "retired"}
   ],
-  "headerKeys": [],
+  "headerKeys": ["cardPick"],
   "body": {
     "type": "object",
     "properties": {
@@ -116,17 +116,39 @@
             "additionalProperties": false
           }
         ]
+      },
+      "cardPick": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "#/$defs/__schema22"},
+          "picture": {
+            "type": "object",
+            "properties": {
+              "file": {"type": "string", "minLength": 1, "maxLength": 200},
+              "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+              "readerOutcome": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "fixes": {
+                "type": "object",
+                "propertyNames": {"type": "string"},
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {"type": "string", "minLength": 1, "maxLength": 300}
+                }
+              }
+            },
+            "required": ["file", "sha256", "readerOutcome", "fixes"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "picture"],
+        "additionalProperties": false
       }
     },
-    "required": [
-      "concepts",
-      "pictures",
-      "promptReview",
-      "references",
-      "ranking",
-      "choice",
-      "retired"
-    ],
+    "required": ["concepts"],
     "additionalProperties": false,
     "$defs": {
       "__schema0": {
@@ -404,6 +426,8 @@
           "qa-report",
           "website-brief",
           "website-concept",
+          "concept-cards",
+          "card-preview",
           "concept-preview",
           "website-copy",
           "website-concept-pictures",

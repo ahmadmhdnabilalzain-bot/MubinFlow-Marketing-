@@ -25,7 +25,7 @@ for (const n of [0, 1, 2, 4]) {
     service: "website", role: "managing-director" },
   () => (claudeAsk as (o: unknown) =>
     Promise<{ costUsd: number; units: { tokensIn: number } }>)({
-    model: "claude-sonnet-5-5", system: "Answer with one word.",
+    model: "claude-sonnet-5-6", system: "Answer with one word.",
     task: "Reply with the single word OK. Do not describe anything.",
     files: files.slice(0, n) }));
   rows.push({ n, tokens: r.units.tokensIn, cost: r.costUsd });

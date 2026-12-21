@@ -104,7 +104,7 @@ test('4rd: an unknown verdict or stance is refused', async () => {
 });
 
 test('4rd: the seat call checks the model and parses the answer', async () => {
-  const call = async () => ({ model: 'claude-opus-5-5', costUsd: 0.01,
+  const call = async () => ({ model: 'claude-opus-5-6', costUsd: 0.01,
     text: 'sure {"verdict":"approve","reasons":["ok"]}' });
   const ask = seatAsk({ root, docOf: () => 'doc', call });
   const r = await ask({ kind: 'review', seat: 'creative-director',

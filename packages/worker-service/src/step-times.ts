@@ -12,6 +12,7 @@ import type { ServiceRecords } from "./records";
 export const SEED_MINUTES: Readonly<Record<string, number>> = {
   "floor-guidelines": 3, "council-record": 4, "website-concept": 8,
   "concept-preview": 3, "website-concept-pictures": 6,
+  "concept-cards": 4, "card-preview": 3,
   "website-visuals": 8, "website-design": 10, "website-motion": 5,
   "website-build": 15,
   // the logo order's machine steps

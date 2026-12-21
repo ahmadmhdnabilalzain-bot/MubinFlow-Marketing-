@@ -17,7 +17,7 @@ import { fillCard, slotFaults, slotTable } from './concept-slots.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
 import { liveOnly, liveOnlyFaults } from './live-only.mjs';
 import { AA, contrastProblems } from './make-concept-design.mjs';
-import { rivalsOf } from './concept-rivals.mjs';
+import { rivalNames } from './concept-rivals.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import fs from 'node:fs';
@@ -53,20 +53,20 @@ const featuresOf = (order) => {
   try { return JSON.parse(fs.readFileSync(order.productFeatures?.file,
     'utf8')).features ?? {}; } catch { return {}; }
 };
-const namedRivals = (order, text) => {
-  const r = rivalsOf(order);
-  return [...r.rivals, ...r.craft].map((x) => x.name).filter((n) =>
-    new RegExp(`(?<![\\w-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
-      + '(?![\\w-])', 'i').test(text));
-};
+const namedRivals = (order, text) => rivalNames(order).filter((n) =>
+  new RegExp(`(?<![\\w-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
+    + '(?![\\w-])', 'i').test(text));
 const textOf = (card) => FIELDS.map((f) => card[f]).join('\n');
 
 /** Palette: every colour a card names is one the client kept. */
 export function keptColourFaults(card, id, order) {
   const kept = brandKept(order)?.colours;
   if (!kept) return [];
-  return [...new Set([...String(card.look ?? '').matchAll(/#([0-9a-f]{6})\b/gi)]
-    .map((m) => m[1].toUpperCase()))].filter((h) => !kept.includes(h))
+  const full = (h) => (h.length === 3 ? [...h].map((c) => c + c).join('')
+    : h).toUpperCase();
+  return [...new Set([...String(card.look ?? '')
+    .matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)].map((m) => full(m[1])))]
+    .filter((h) => !kept.includes(h))
     .map((h) => `card ${id}: look names #${h}, which is not one of the `
       + `kept colours (${kept.map((k) => `#${k}`).join(', ')}) (am-23)`);
 }
@@ -165,6 +165,7 @@ export const CARD_GATES = [
     checks: 'No card names a rival or a craft benchmark of the order\'s '
       + 'sheet: they are read, never named on a page.',
     run: (c) => each(c, (card, id) => namedRivals(c.order, textOf(card))
+      .filter((n, _, all) => !all.some((m) => m !== n && n.includes(m)))
       .map((n) => `card ${id} names "${n}"; a rival is never named on `
         + 'a page (4yj)')) },
   { id: 'card-distinct', ledger: '4rf', by: 'code',

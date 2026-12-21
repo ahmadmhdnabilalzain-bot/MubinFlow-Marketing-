@@ -6,7 +6,8 @@ import { pathToFileURL } from "node:url";
 import { briefOfBook } from "./social-ports";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
-import { filesIn, loadTools } from "./runner-orders";
+import { filesIn, loadTools, type OrderDeps,
+} from "./runner-orders";
 import { searchWiring, type Ask } from "./search-doors";
 import { gscOf } from "./search-gsc";
 import type { RunnerWiring } from "./runner-steps";
@@ -145,7 +146,8 @@ async function sayWhat(h: ProdHost, env: Env, tools: unknown,
 
 /** What a test may stand in at the edge of the wiring: the model and
  * picture seams of the website makers, and the bar's ports. */
-export type WiringSeams = { website?: object; bar?: BarPorts };
+export type WiringSeams = { website?: object; bar?: BarPorts;
+  conceptPath?: OrderDeps["conceptPath"] };
 
 export async function wiringOf(h: ProdHost, env: Env = process.env,
   seams: WiringSeams = {}): Promise<RunnerWiring> {
@@ -180,7 +182,9 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     campaigns: adsMachine(ads.ports, ads.env),
     watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
-      tools, ...(made ? { makers: made.makers } : {}) } } : {}),
+      tools, ...(made ? { makers: made.makers } : {}),
+      ...(seams.conceptPath ? { conceptPath: seams.conceptPath }
+        : {}) } } : {}),
     ...(deliver ? { deliver } : {}),
     ...(tools ? { bar: seams.bar ?? barPorts() } : {}),
     ...(social ? { social } : {}),

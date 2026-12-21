@@ -1,0 +1,95 @@
+{
+  "_from": "skills/creative-director/examples/zahra-concept-cards.md",
+  "envelope": {
+    "artifact": "concept-cards",
+    "client": "Zahra Home Furnishing (fictional)",
+    "version": 1,
+    "date": "2026-12-10",
+    "author": "creative-director",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [],
+    "handOff": [
+      {
+        "to": "generation-specialist",
+        "next": "pictures the shown cards"
+      },
+      {
+        "to": "account-manager",
+        "next": "offers the client their pick"
+      }
+    ]
+  },
+  "body": {
+    "mode": "rehearsal",
+    "rounds": 1,
+    "seats": [
+      {
+        "lens": "product-led"
+      }
+    ],
+    "drafted": 12,
+    "gateDropped": [
+      {
+        "id": "card-s-4"
+      }
+    ],
+    "readerDropped": [],
+    "costUsd": 0.4,
+    "sheetBytes": 3200,
+    "status": "ready",
+    "reasons": [],
+    "kept": [
+      {
+        "id": "card-p-1",
+        "lens": "product-led",
+        "total": 21,
+        "scores": {
+          "reads": 5
+        },
+        "filled": {
+          "id": "card-p-1",
+          "lens": "product-led",
+          "idea": "Show the rooms as they are lived in",
+          "firstScreen": "A sofa in evening light, the name above it",
+          "headline": "Rooms that feel settled",
+          "lead": "Furniture for UAE homes, priced in full.",
+          "look": "Warm sand ground, ink type, one clay action.",
+          "motion": "A slow fade.",
+          "sectorPattern": "rooms first"
+        }
+      },
+      {
+        "id": "card-s-1",
+        "lens": "sector-led",
+        "total": 21,
+        "scores": {
+          "reads": 5
+        },
+        "filled": {
+          "id": "card-s-1",
+          "lens": "sector-led",
+          "idea": "Show the rooms as they are lived in",
+          "firstScreen": "A sofa in evening light, the name above it",
+          "headline": "Furniture, priced in full",
+          "lead": "Furniture for UAE homes, priced in full.",
+          "look": "Warm sand ground, ink type, one clay action.",
+          "motion": "A slow fade.",
+          "sectorPattern": "rooms first"
+        }
+      }
+    ],
+    "shown": [
+      "card-p-1",
+      "card-s-1"
+    ],
+    "spare": null,
+    "at": "2026-12-10T08:00:00.000Z"
+  }
+}

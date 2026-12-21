@@ -1,0 +1,10 @@
+filed: 2026-12-21
+checks re-run for gap-ban-fit-b
+
+$ (.) node --test tools/web-gap-ban-fit-b.test.mjs tools/web-orders.test.mjs t
+  ools/rival-gaps.test.mjs
+exit 0
+# tests 43
+# pass 43
+# fail 0
+# skipped 0

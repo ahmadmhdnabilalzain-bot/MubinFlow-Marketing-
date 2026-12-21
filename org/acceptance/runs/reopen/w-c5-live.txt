@@ -1,0 +1,25 @@
+filed: 2026-12-21
+live re-run for w-c5 (free: seeded job, real app, Chromium)
+$ (apps/web) npx tsx scripts/u5-live-run.ts
+exit 0
+
+SEEDED client=kestrel-bakery order=kestrel-bakery-2026-12-21-45d job=C-0012-J0
+SEEDED five passed previews, one held, a ready brief, a paid order
+SHOT concepts and brief, phone and desktop, EN and AR, 2x
+APP-JUDGE
+client_job_C_0012_J001_concepts-phone-en: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-phone-ar: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-desktop-en: 0 fail, 0 warn
+client_job_C_0012_J001_concepts-desktop-ar: 0 fail, 0 warn
+client_brief-phone-en: 0 fail, 0 warn
+client_brief-phone-ar: 0 fail, 0 warn
+client_brief-desktop-en: 0 fail, 0 warn
+client_brief-desktop-ar: 0 fail, 0 warn
+report: /tmp/u5-judge/report.md
+CLIENT PICKED idea-3 in the browser (phone, EN)
+CLIENT APPROVED the brief in the browser
+API GET concepts after the pick:
+{
+}
+API GET brief after the approval: approved
+FOLDER /tmp/web-delivery-1EcpRz

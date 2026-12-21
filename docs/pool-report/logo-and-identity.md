@@ -6,38 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-184 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after w-web-fix-site; lab rebuild re-run
-- Wrap pool-ingests lines
-- Form mount in the site runtime folder; regenerate pool; loader held back
-  tests (W-WEB-FIX-SITE)
-- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
-  gen-loop, option, month, frame and actor lists, Choosing section, Markov
-  wording, dvh
-- Regenerate after fix-suite-3 and w-web-fix-pool
-- Regenerate after fix-suite-3 s6 and w-web-fix-platform
-- Pool: align website knowledge with the lead's rulings 4xp, 4xq
-- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
-  follows the measure, marketing prefix on 21 exports, Arabic scope for new
-  cases
-- Regenerate after LEDGER 4xq
-- Regenerate pool after fix-suite-3
-- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
-- Regenerate after merging review-memory, script-first r2, social-doors
+62 commits touched the pool's map, scope, cards or door in the last day:
+- Move Sonnet and Opus seats to 5.6 (4yr)
+- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
+- HANDOVER to current state (archive the day's log); close survey gap via
+  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
+- LEDGER 4ym: one-step owner lift of 4ua for the brief v9 review
+- LEDGER 4yl: owner signs brief v9 ("appoved")
+- LEDGER 4yk: rivals for outlook only; horizonx is our website service's rival
+  (owner)
+- LEDGER 4yj: rivals are the biggest companies worldwide in the same service;
+  weak sites dropped (owner)
+- LEDGER 4yi: internal size ceilings monitor, not stop (owner)
+- LEDGER 4yh: previews by Nano Banana, facts checked by a reader (owner)
+- LEDGER 4yg: card concept path approved; brief W-CARDS-1 (stage 1)
+- LEDGER 4yf: no fictional-client benchmark; our site first (owner)
+- LEDGER 4ye: concept path proved by an automated blind benchmark against a
+  plain chat (owner)
 
-Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 67 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-3571 sources, 18991 KB.
+3573 sources, 19022 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 224 KB |
-| craft | 905 | 6021 KB |
+| craft | 906 | 6022 KB |
 | taste | 140 | 387 KB |
-| studies | 2256 | 10994 KB |
-| review-bar | 208 | 1148 KB |
+| studies | 2257 | 10995 KB |
+| review-bar | 208 | 1177 KB |
 | order-steps | 34 | 217 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -49,10 +48,10 @@ Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10557 KB) are common to every service and copied into this one;
-1462 (6874 KB) are shared with some services; 330 (1576 KB) are this service's
+1780 sources (10587 KB) are common to every service and copied into this one;
+1463 (6876 KB) are shared with some services; 330 (1577 KB) are this service's
 own.
-- docs/standards/judge-standards.md (146 KB)
+- docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -70,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 322 KB | 82356 |
-| review | 237 KB | 60565 |
-| plan | 196 KB | 50192 |
-| study | 486 KB | 124402 |
-| all | 192 KB | 49066 |
+| make | 322 KB | 82457 |
+| review | 237 KB | 60635 |
+| plan | 196 KB | 50262 |
+| study | 486 KB | 124507 |
+| all | 192 KB | 49136 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -105,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 355733 | 88933 |
+| stable door prefix (cached) | 356014 | 89004 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

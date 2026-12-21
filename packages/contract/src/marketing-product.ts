@@ -176,6 +176,8 @@ export const MARKETING_SERVICES = [
       "website-brief",
       "website-concept",
       "concept-preview",
+      "concept-cards",
+      "card-preview",
       "council-record",
       "website-concept-pictures",
       "website-motion-choice",

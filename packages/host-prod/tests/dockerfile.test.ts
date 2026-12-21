@@ -52,4 +52,7 @@ describe("production Dockerfile", () => {
     expect(body.indexOf("pnpm install --frozen-lockfile"))
       .toBeLessThan(body.indexOf("playwright install"));
   });
+  it("installs the libraries the sync and face measures load", () => {
+    expect(body).toMatch(/apt-get install .*\blibegl1\b.*\blibgles2\b/);
+  });
 });

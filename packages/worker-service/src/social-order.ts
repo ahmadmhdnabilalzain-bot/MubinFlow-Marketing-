@@ -46,6 +46,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
   if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
     p.status = "approved"; p.approvedBy = "client";
+    p.approvedAt = c.at;
   } else if (p && a.kind === "comment") {
     const d = freeChange(c.rec.pieces, p, a.text);
     if (d.ok) {
@@ -81,6 +82,7 @@ async function watchSilence(c: Ctx) {
     const month = p.shownAt === at && p.stage === "first";
     if (v) {
       p.status = "approved"; p.approvedBy = "silence";
+      p.approvedAt = c.at;
       if (month) due.approved.push(p);
       else await tell(c, `${p.id}/silence/${p.stage}`, "stage",
         socialLine("silence", { ...slots(p), hours: v.window }));
@@ -130,6 +132,9 @@ async function paidOn(c: Ctx) {
   await save(c);
 }
 
+const allApproved = (c: Ctx) => c.rec.pieces.length > 0
+  && c.rec.pieces.every((x) => x.status === "approved");
+
 async function one(c: Ctx) {
   const f = await c.p.facts(c.client, c.order);
   c.regulated = f.regulated;
@@ -138,6 +143,8 @@ async function one(c: Ctx) {
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
   // 4re: nothing is made, and no paid call is made, before payment
   if (!f.paid) return waitsOnClient(c, "payment");
+  // dated only when it happens on this tick, never for the past
+  const was = allApproved(c);
   await paidOn(c);
   await startMaking(c, f);
   if (!c.rec.made) {
@@ -160,10 +167,9 @@ async function one(c: Ctx) {
   await reviseDue(c);
   await watchSilence(c);
   await moveLate(c);
+  if (!was && allApproved(c)) c.rec.allApprovedAt ??= c.at;
   await save(c);
-  const all = c.rec.pieces;
-  if (all.length > 0 && all.every((x) => x.status === "approved")
-    && !c.rec.delivered) {
+  if (allApproved(c) && !c.rec.delivered) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:deliver`,
       `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c));
     if (ran) c.out.push(ran);

@@ -99,7 +99,7 @@ export async function main() {
     'overrides.json'), 'utf8'));
   const { text: system } = buildSystem('graphic-designer');
   const asked = await withUsage({ job: JOB, step: 'profile-picture-brief',
-    role: 'graphic-designer' }, () => ask({ model: 'claude-sonnet-5-5',
+    role: 'graphic-designer' }, () => ask({ model: 'claude-sonnet-5-6',
     system, task: `${BRIEF_RULES}\nBrand route: ${JSON.stringify(
       Object.values(route)[0] ?? {})}` }));
   fs.writeFileSync(path.join(out, 'art-direction.txt'), asked.text);

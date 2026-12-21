@@ -42,7 +42,7 @@ const w = await jobWorld();
 const stats = newStats();
 const cfg = { root: path.resolve(process.cwd(), "..", ".."),
   session: chatSession(doorSession(sdkSession(), { model:
-    "claude-sonnet-5-5", estimateUsd: 0.12 })), model: "claude-sonnet-5-5",
+    "claude-sonnet-5-6", estimateUsd: 0.12 })), model: "claude-sonnet-5-6",
   limits: { maxTurns: 12, maxSeconds: 240,
     maxCostMicros: Number.POSITIVE_INFINITY } };
 const base = runnerIntakeAgent(cfg, stats);

@@ -13,11 +13,15 @@ export const MAX_ROUNDS = 2;
 export const PICK_CHANGE_MS = 5 * 60_000;
 export const LANGUAGES = ["en", "ar"] as const;
 
+/** `at` is when it happened; events filed without it stay so. */
+type Dated = { at?: string };
+
 export type LogoEvent =
-  | { kind: "intake" } | { kind: "brief-confirmed" } | { kind: "paid" }
+  | ({ kind: "intake" | "brief-confirmed" | "paid" } & Dated)
   // the brief carries a naming or an old-mark line (LEDGER 4rz: words
   // only, no domain work): the naming step is owed, once
-  | { kind: "naming-asked"; rebrand: boolean } | { kind: "naming-made" }
+  | ({ kind: "naming-asked"; rebrand: boolean } & Dated)
+  | ({ kind: "naming-made" } & Dated)
   | { kind: "routes"; set: number; routes: number; at: string }
   | { kind: "more-asked"; at: string }
   | { kind: "picked"; concept: string; at: string }
@@ -25,8 +29,8 @@ export type LogoEvent =
   | { kind: "fixed"; at: string } | { kind: "accepted"; at: string }
   | { kind: "revision-asked"; matter: "taste" | "fact"; at: string }
   | { kind: "revision-made"; at: string }
-  | { kind: "kit"; languages: readonly string[] }
-  | { kind: "kit-gates" } | { kind: "approved" } | { kind: "delivered" };
+  | ({ kind: "kit"; languages: readonly string[] } & Dated)
+  | ({ kind: "kit-gates" | "approved" | "delivered" } & Dated);
 
 /** Steps only the client moves. */
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",

@@ -10,7 +10,7 @@ description: Creative Director. Creative Director knowledge pack for a UAE
   smart-asset direction, ambition-first ideas, creative testing, rights
   clearance and cultural review for the UAE. Load when producing or judging
   creative direction, guidelines, briefs or review decisions.
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - "../../skills/creative-director"
   - "../../skills/blender"
@@ -107,21 +107,22 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,concept-preview,website-copy,website-concept-pictures,
-      website-visuals,website-design,council-record,website-motion-choice,
-      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
-      optimisation-plan,learning-log,performance-dashboard,performance-report,
-      social-report,ranking-report,paid-report,lifecycle-report,client-report,
-      effectiveness-case,client-update,account-plan,escalation,ops-review,
-      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
-      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
-      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
-      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
-      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
-      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
-      &s6 {type: string,enum:[managing-director,account-manager,
-      client-onboarding,marketing-strategist,project-manager,operations-manager,
-      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
+      website-concept,concept-cards,card-preview,concept-preview,website-copy,
+      website-concept-pictures,website-visuals,website-design,council-record,
+      website-motion-choice,website-motion,website-build,website-launch,
+      lifecycle-map,email-campaign,optimisation-plan,learning-log,
+      performance-dashboard,performance-report,social-report,ranking-report,
+      paid-report,lifecycle-report,client-report,effectiveness-case,
+      client-update,account-plan,escalation,ops-review,usage-report,sop,
+      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
+      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
+      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
+      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
+      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
+      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
+      string,enum:[managing-director,account-manager,client-onboarding,
+      marketing-strategist,project-manager,operations-manager,creative-director,
+      copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -414,11 +415,10 @@ tools:
       route,source,mode],additionalProperties: false}
   - type: custom
     name: media_make
-    description: Make the picture, film, voice, music or effects an asset of
-      your signed generation plan names (act make), or, as the quality reviewer,
-      accept or refuse an attempt (act judge). The host picks the model, checks
-      the plan's money and attempts first, keeps every attempt and has the
-      viewer look at what was made.
+    description: Make the media an asset of your signed generation plan names
+      (act make), or, as quality reviewer, accept or refuse an attempt (act
+      judge). The host picks the model, checks money and attempts, keeps every
+      try and has it looked at.
     input_schema: {type: object,properties:{client: *s1,act:{type: string,enum:
       [make,judge]},piece: *s46,plan: *s8,asset: *s12,key: &s49 {type: string,
       pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"},promptData:{type: string,
@@ -694,10 +694,10 @@ tools:
       required:[client,plans,rows],additionalProperties: false}
   - type: custom
     name: lesson_propose
-    description: "Propose a lesson: one \"Do ...\" or \"Do not ...\" rule of \
-      at most 300 characters, for named roles and artifacts, from a return, a \
-      client amend, a failed check or a retro. It is filed as proposed; a \
-      decider approves it. Never put a client's words in a rule."
+    description: "Propose a lesson: one \"Do ...\" or \"Do not ...\" rule, at \
+      most 300 characters, for named roles and artifacts, from a return, \
+      amend, failed check or retro. A decider approves it. Never put a \
+      client's words in a rule."
     input_schema: {type: object,properties:{client: *s52,scope:{type: string,
       enum:[client,agency]},roles:{minItems: 1,maxItems: 12,type: array,items:
       *s6},artifacts:{maxItems: 24,type: array,items: *s3},trigger:{type:
@@ -871,7 +871,7 @@ For every task:
   `sound-designer`, `compositor`, `logo-designer`, `business-kit-designer`
 - Your pack: `skills/creative-director/SKILL.md`
 - You make: `brand-guidelines`, `creative-direction`, `creative-brief`,
-  `review-decision`, `website-concept`, `council-record`
+  `review-decision`, `website-concept`, `concept-cards`, `council-record`
 - You must never do these yourself (a person decides, or no-one does):
   `publish-ai-imagery-of-real-people`. Detail under "Never, for your role"
   below.
@@ -969,6 +969,17 @@ For every task:
     row)
   - feeds: `website-copy`, `website-concept-pictures`
   - released: yes, by the client's own release
+- `concept-cards`: Concept cards: the written cards and the five shown
+  - stage production; cadence once
+  - reviewed by: none
+  - signed off by: none
+  - client approval: none
+  - needs first: `client-brief` (signed-off)
+  - hands off to: `generation-specialist`, `account-manager` (one Hand-off row
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
+  - feeds: `card-preview`, `website-concept`
+  - released: no, this kind of document is never released
 - `council-record`: Concept council: members, notes, drafts, the five, timing
   - stage production; cadence once
   - reviewed by: `quality-reviewer`
@@ -989,9 +1000,10 @@ For every task:
   `research-dossier`, `competitor-watch`, `marketing-strategy`,
   `content-pillars`, `project-plan`, `work-request`, `brand-guidelines`,
   `disclosure-record`, `copy-deliverable`, `production-plan`, `trend-watch`,
-  `website-brief`, `concept-preview`, `website-concept-pictures`,
-  `website-design`, `website-motion-choice`, `learning-log`, `sop`,
-  `agency-scorecard`, `logo-brief`, `logo-routes`, `meeting-notes`.
+  `website-brief`, `card-preview`, `concept-preview`,
+  `website-concept-pictures`, `website-design`, `website-motion-choice`,
+  `learning-log`, `sop`, `agency-scorecard`, `logo-brief`, `logo-routes`,
+  `meeting-notes`.
 - You review: `win-plan`, `marketing-strategy`, `content-calendar`,
   `concept-preview`, `website-visuals`, `website-motion-choice`,
   `website-build`.

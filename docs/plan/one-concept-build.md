@@ -1,64 +1,56 @@
 # One concept through sign-off and build (card path, 4yg)
 
-Places that count, index or wait for five concepts, or for a separate
-pick. "1" is what happens today to a one-concept (`cardPick`) order.
+One path for every card order, command line and app alike.
 
-## Blocks the card path (fixed here)
+## The path
 
-| Place | With one concept today |
+cards -> card pictures -> **pick on the card** -> concept (one) ->
+concept pictures -> visuals -> design -> motion -> build -> approve.
+
+- The pick is `order.ownerPick.card`. `pickedIdOf` is the one reader
+  (`tools/lib/concept-set.mjs`); an app order filed earlier with only
+  `picks` is read as the older form. It is never asked again, and no
+  other concept is written or built.
+- A locked app pick is stored in that form (`pick-lock.mjs`).
+- The pictures step stays; code fills it at USD 0
+  (`card-concept-pictures.mjs`): the card's concept, the preview picture
+  the client saw (path and fingerprint) and the pick's fixes. No review,
+  ranking or hero judgement is written, because none was held.
+- The contract has that second form of `website-concept-pictures`
+  (`cardPick.picture`); a document of five is as strict as before.
+- Council and concept preview do not apply. A five-concept order keeps
+  the old path.
+- The card preview never goes on the built site (`copyHero` takes a
+  picture file only).
+
+## Faults an app order would have met, found by rehearsing it
+
+| Fault | Fixed in |
 |---|---|
-| contract `…website-concept-pictures.ts:216,258` | refused: five |
-| `tools/lib/brand-source.mjs:199,206` | waits for a preview |
-| lifecycle pictures row, `order-wiring.mjs:21` | needs preview signed |
-| `tools/visual-flow.mjs:219` `conceptProblems(…)` | "has 5" |
-| `tools/visual-flow.mjs:257` pictures filed | no pick: asks twice |
-| `tools/lib/website-state.mjs:40` | stands at `pick` |
-| `step-loop.mjs:249` `pickProblems` | five pictures, order of 5 |
-| `visual-flow-moves.mjs:36` `pick` | a second pick is taken |
-| `card-pick.mjs:35` | a re-pick after filing is taken |
-| `website-makers.mjs:74` `conceptOf` | falls back to `all[0]` |
-
-`pickProblems` keeps its five rule: a card order has its pick on file, so
-`pick-lock.mjs:34` answers `had` and never reaches it. FIX-SUITE-6 changes
-that file; it is not touched.
-
-## Already right with one concept
-
-- `concept-expand.mjs:19` `countsOf`: 1 and 1 (gates, sign-off loop).
-- `marketing-landing-concepts.ts:246` `checkConceptLoop(picked)`.
-- `preview-flow.mjs:102`: the card picture is the preview at sign-off.
-- `gate-rules-concept.mjs:57`: no distinctness judge; bench is skipped on
-  owner-judged orders (`visual-flow.mjs:210`).
-- `MarketingConceptPick`: `order` is 1 to 5.
-- `designBuildProblems`: reads `picks`, no count.
-- `keepShown`: one option or more.
-- Motion concepts (min 2) are not landing concepts.
-
-## Not on the card path
-
-- `marketing-art-council-record.ts:58`, `order-wiring.mjs:50`,
-  `make-concept.mjs:52`: the council's five, made before the cards.
-- `make-preview.mjs`, `concept-bench.mjs`, `concept-more.mjs`: the five's
-  preview, bench and second set.
-- `concept-chat.ts`: the app's chat on five pictures (W-CARDS-APP).
-
-## The one helper
-
-`tools/lib/concept-set.mjs` (contract twin:
-`marketing-concept-set.ts`): from the order or document with `cardPick`,
-which concepts must be here. Five when there is none.
+| writer told "the header menu is exactly: ," | `concept-expand.mjs` |
+| client job told to file an own-site review | `make-concept.mjs` |
+| refused: no business read (cards write none) | `step-gates.mjs` |
+| refused: no bench of five, for one concept | `concept-set.mjs` |
 
 ## `statement`
 
-Fixed to S1 on the card path. Readers: the breadth count (skipped for one
-concept), the fingerprint (identity only) and the council's own gates,
-which the card path does not run. `conceptText`, the only concept text the
-makers get, does not include it. It changes nothing in the design.
+Fixed to S1 on the card path. The breadth count, the fingerprint and the
+council gates read it; the makers' concept text does not. It changes
+nothing in the design.
 
 ## Proof (lab/w-cards-4/rehearsal.txt)
 
-Stand-ins only. Not proved: the `step` sign-off, `pick` and `motion`
-commands (held by 4oj; their gate and filing functions ran instead);
-website copy (no make step on any path); concept pictures made by the
-pictures maker (the document is the pack's example cut to the card);
-the owner's approval of the built page.
+Stand-ins only, USD 0: a command-line card order (copy of the real one),
+an app card order, a five-concept order and a logo-only journey.
+
+Not proved: `step` sign-offs (held by 4oj; the flow's gate and filing
+functions ran instead); website copy (no make step on any path); the
+Arabic editor (stand-in gate); the owner's approval of the built page.
+
+## What an app order still has to be given
+
+- The Arabic trade name (`order.names.ar`): `make` refuses without it,
+  and the app's order opening sets none.
+- The made-up app order also needed an intake file and brand origins.
+- `screensDir` and `brandDir` for the build. The real order names
+  neither.

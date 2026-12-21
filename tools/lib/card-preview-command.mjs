@@ -30,6 +30,9 @@ export const readerModel = () => json(new URL('org/runtime.json', ROOT))
  * job's usage `lines`, each with its plan call (or why it has none). */
 export function shownCards(file, lines) {
   const rec = json(file);
+  if (rec.status === 'held') {
+    throw new Error('the card set is held; no picture is made of it (4yg)');
+  }
   return rec.shown.map((id) => {
     const kept = rec.kept.find((k) => k.id === id);
     return { ...kept.filled, ...(lines ? planOf(kept, rec, lines) : {}) };
@@ -54,7 +57,8 @@ function standIns(cards, facts) {
   const ask = async ({ card }) => {
     const c = cards.find((x) => x.id === card);
     return { costUsd: 0, text: JSON.stringify({ faults: [], lines: [
-      c.headline, c.lead, ...facts.products, ...facts.actions] }) };
+      c.headline, c.lead, ...facts.products, ...facts.actions,
+      ...facts.marks] }) };
   };
   return { image, ask };
 }

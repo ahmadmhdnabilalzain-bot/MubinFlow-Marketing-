@@ -77,7 +77,10 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
     ...(o.website ? { MF_JOBS_ROOT: jobsRoot } : {}) },
-  { ...(o.website ? { website: o.website } : {}),
+  // these walks drive the older council path, which orders opened
+  // before the card path still take
+  { conceptPath: "council",
+    ...(o.website ? { website: o.website } : {}),
     ...(o.bar ? { bar: o.bar } : {}) });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;
   if (social) wiring.social = social;

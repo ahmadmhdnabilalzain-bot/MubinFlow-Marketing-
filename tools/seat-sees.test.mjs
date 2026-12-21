@@ -33,7 +33,7 @@ const verdict = JSON.stringify({ verdict: 'approve', reasons: ['ok'] });
 test('every approval seat of a visual artifact needs a picture', async () => {
   const seen = [];
   const call = async (q) => { seen.push(q); return { text: verdict,
-    model: 'claude-opus-5-5', costUsd: 0 }; };
+    model: 'claude-opus-5-6', costUsd: 0 }; };
   const base = { root, docOf: () => 'doc', call };
   for (const artifact of Object.keys(VISUAL_ARTIFACTS)) {
     const i = { kind: 'review', seat: 'creative-director', artifact };
@@ -48,7 +48,7 @@ test('every approval seat of a visual artifact needs a picture', async () => {
 
 test('a seat of a text artifact is not asked for a picture', async () => {
   const call = async (q) => { assert.equal(q.files, undefined);
-    return { text: verdict, model: 'claude-opus-5-5', costUsd: 0 }; };
+    return { text: verdict, model: 'claude-opus-5-6', costUsd: 0 }; };
   await seatAsk({ root, docOf: () => 'doc', call })({ kind: 'review',
     seat: 'creative-director', artifact: 'seo-audit' });
 });
@@ -57,8 +57,8 @@ test('the loop review of a visual job sees the draft page', async () => {
   const calls = [];
   const model = async (c) => { calls.push(c);
     return { text: c.step === 'review' ? '{"adjustments":[],"checked":[]}'
-      : '<html></html>', model: c.step === 'review' ? 'claude-opus-5-5'
-        : 'claude-sonnet-5-5' }; };
+      : '<html></html>', model: c.step === 'review' ? 'claude-opus-5-6'
+        : 'claude-sonnet-5-6' }; };
   const config = { ...loopConfig(), reviewHold: { held: false } };
   const job = { id: 'j', kind: 'website', service: 'website', task: 't',
     visual: true };

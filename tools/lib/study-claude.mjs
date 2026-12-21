@@ -11,7 +11,7 @@ export const SERVICE = 'social-content';
 
 /** One Claude call on still pictures and text: { text, costUsd }. */
 export function askClaude({ task, stills = [], system = '', root,
-  model = 'claude-sonnet-5-5' }) {
+  model = 'claude-sonnet-5-6' }) {
   const files = stills.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   return withUsage({ job: JOB, step: 'social-study',

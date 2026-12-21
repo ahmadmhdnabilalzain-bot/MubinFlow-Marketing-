@@ -395,12 +395,11 @@ export const MARKETING_TOOLS = {
       + "your piece to the renderer for stills, a draft or the final; "
       + "you get the measures and the frames, not the film." },
   media_make: { input: MarketingMediaMakeInput,
-    description: "Make the picture, film, voice, music or effects an "
-      + "asset of your signed generation plan names (act make), or, as "
-      + "the quality reviewer, accept or refuse an attempt (act judge). "
-      + "The host picks the model, checks the plan's money and "
-      + "attempts first, keeps every attempt and has the viewer look "
-      + "at what was made." },
+    description: "Make the media an asset of your signed generation "
+      + "plan names (act make), or, as quality reviewer, accept or "
+      + "refuse an attempt (act judge). The host picks the model, "
+      + "checks money and attempts, keeps every try and has it "
+      + "looked at." },
   public_read: { input: MarketingPublicReadInput,
     description: "Read a public business account's figures or recent "
       + "posts, or the computed measures of what was stored: what the "
@@ -532,10 +531,9 @@ export const MARKETING_TOOLS = {
       + "the PPC specialist may." },
   lesson_propose: { input: MarketingLessonProposeInput,
     description: "Propose a lesson: one \"Do ...\" or \"Do not ...\" "
-      + "rule of at most 300 characters, for named roles and artifacts, "
-      + "from a return, a client amend, a failed check or a retro. It "
-      + "is filed as proposed; a decider approves it. Never put a "
-      + "client's words in a rule." },
+      + "rule, at most 300 characters, for named roles and artifacts, "
+      + "from a return, amend, failed check or retro. A decider "
+      + "approves it. Never put a client's words in a rule." },
   lesson_decide: { input: MarketingLessonDecideInput,
     description: "Approve or retire a proposed lesson, with a reason. "
       + "A client lesson is decided by the signer of its artifact or "

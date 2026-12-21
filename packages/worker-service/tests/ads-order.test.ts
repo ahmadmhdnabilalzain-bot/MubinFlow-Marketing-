@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { combineWatches } from "../../site-deploy/src";
 import { DAY, H, orderWorld } from "../../site-deploy/tests/order-kit";
-import { adsOrderWatch } from "../src/ads-core";
+import { adsOrderWatch, fresh, markDone } from "../src/ads-core";
 import { at, C, FORM, ORDER, own, rig, START, type Rig } from "./ads-kit";
 
 const linkBoth = (r: Rig) => { r.st.linked = [own("meta"), own("tiktok")]; };
@@ -237,5 +237,42 @@ describe("the scheduler's rules read the ads order's own watch", () => {
     w.jump(9 * DAY); await w.run();
     expect(ids(w, `${ORDER}/issue`)).toEqual([]);
     expect(ids(w, `${ORDER}/nudge`)).toEqual([]);
+  });
+});
+
+describe("the dates of an order already on file", () => {
+  it("are never made up for steps passed before", async () => {
+    const r = rig();
+    linkBoth(r);
+    await r.pay();
+    await r.tick(at(1));
+    const k = `${C}/${ORDER}`;
+    const s = await r.records.get<Record<string, unknown>>("ads-order", k);
+    delete s!["done"];
+    await r.records.put("ads-order", k, s);
+    await r.tick(at(2));
+    const now = await r.records.get<{ done?: object }>("ads-order", k);
+    expect(now?.done).toBeUndefined();
+  });
+  it("date no later step when the order went back", () => {
+    const s = fresh(at(0));
+    markDone(s, "link", "build", at(2), { build: true });
+    expect(s.done).toBeUndefined();
+    markDone(s, "build", "build", at(2), { build: true });
+    expect(s.done).toEqual({ build: at(2) });
+  });
+  it("keep the first showing of ads shown before", async () => {
+    const r = rig();
+    linkBoth(r);
+    await r.pay();
+    await r.tick(at(1));
+    const k = `${C}/${ORDER}`;
+    type S = { shownAt?: string; link?: string };
+    const s = (await r.records.get<S>("ads-order", k))!;
+    delete s.shownAt; delete s.link;
+    await r.records.put("ads-order", k, { ...s, step: "creatives" });
+    await r.tick(at(30));
+    expect((await r.records.get<S>("ads-order", k))?.shownAt)
+      .toBe(at(1));
   });
 });

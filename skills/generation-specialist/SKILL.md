@@ -230,3 +230,4 @@ Shared: [media](../media-generation/SKILL.md),
 - [t](templates/website-visuals.md) [e](examples/najma-website-visuals.md);
   [t](templates/website-concept-pictures.md) [e](examples/qahwa-pictures.md);
   [t](templates/concept-preview.md) [e](examples/zahra-concept-preview.md)
+  [t](templates/card-preview.md) [e](examples/zahra-card-preview.md)

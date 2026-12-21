@@ -53,7 +53,7 @@ fs.writeFileSync(wm, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
 const seams = (log, live = true) => ({ live, wordmark: wm,
   loop: loopOf(false),
   ask: stepAsk(async (r) => { log.push(`ask:${r.model}`);
-    return { text: 'a prompt', costUsd: 0.1, model: 'claude-sonnet-5-5' }; }),
+    return { text: 'a prompt', costUsd: 0.1, model: 'claude-sonnet-5-6' }; }),
   image: async (r) => { log.push(`image:${r.prompt}`);
     return { png, costUsd: 0.2 }; } });
 const flow = (file, log) => ({ main: async (argv) => {
@@ -192,7 +192,7 @@ test('the build maker: dry calls nothing; live keeps a checked page',
   async () => {
     const log = [];
     const ask = async (r) => { log.push(r.model);
-      return { text: PAGE, costUsd: 0.2, model: 'claude-sonnet-5-5' }; };
+      return { text: PAGE, costUsd: 0.2, model: 'claude-sonnet-5-6' }; };
     const f = put(base({ spend: { cap: 3 }, ...PAID }));
     const order = JSON.parse(fs.readFileSync(f, 'utf8'));
     const dry = makersFor({ live: false, ask })['website-build'];
@@ -202,7 +202,7 @@ test('the build maker: dry calls nothing; live keeps a checked page',
       clip: async () => [], qa: async () => [] })[
       'website-build'];
     const r = await m({ order, file: f, jobNumber: 'j' });
-    assert.deepEqual(log, ['claude-sonnet-5-5']);
+    assert.deepEqual(log, ['claude-sonnet-5-6']);
     assert.equal(r.records[0].artifact, 'website-build');
     assert.equal(r.records[0].role, 'web-developer');
     assert.ok(fs.existsSync(path.resolve(r.records[0].files[0])));
@@ -301,7 +301,7 @@ test('the build maker runs the ui bans: a drawn svg is repaired once',
 
 test('4tc: the build maker gives every build the technical layer', async () => {
   const ask = async () => ({ text: PAGE, costUsd: 0.1,
-    model: 'claude-sonnet-5-5' });
+    model: 'claude-sonnet-5-6' });
   const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const m = makersFor({ live: true, ...loopy(ask), clip: async () => [],
@@ -330,7 +330,7 @@ test('4tc: the build maker gives every build the technical layer', async () => {
 test('no domain yet: the page and its description, the hero beside it,'
   + ' the origin files left for handover', async () => {
   const ask = async () => ({ text: PAGE, costUsd: 0.1,
-    model: 'claude-sonnet-5-5' });
+    model: 'claude-sonnet-5-6' });
   const hero = path.join(dir, 'hero-source.png');
   fs.writeFileSync(hero, png);
   const f = put(base({ spend: { cap: 3 }, ...PAID,

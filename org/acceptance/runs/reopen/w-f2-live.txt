@@ -1,0 +1,13 @@
+filed: 2026-12-21
+live re-run for w-f2 (free, stand-in push service)
+$ (apps/web) npx tsx scripts/notify-live-run.ts
+exit 0
+
+service worker /sw.js registered and ready (the PWA's own)
+opted in; POST /api/v1/devices/push -> 200
+event: a delivery message queued; the scheduler's hand-over ran -> {"queued":t
+push service received a POST: content-encoding aes128gcm, ttl 86400, authoriza
+browser decrypts it: {"title":"Your website is ready to download","body":"It c
+sw.js push event reached the worker; it called showNotification with: [{"title
+bell unread count: 1
+LIMITS: this sandbox cannot reach a browser vendor's push service, so a local 

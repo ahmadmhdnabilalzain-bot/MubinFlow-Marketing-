@@ -10,15 +10,18 @@
     {
       "cmd": "curl /marketing/health and /marketing/sign-in (lead)",
       "output": "docs/verification/w-staging-2.txt"
+    },
+    {
+      "cmd": "(apps/web) npx vitest run ...",
+      "output": "org/acceptance/runs/reopen/w-staging-2-checks.txt"
     }
   ],
   "live": "docs/verification/w-staging-2.txt",
   "visual": "n/a",
   "review": "lead re-ran both checks",
   "gaps": [
-    "npm start overrides NODE_OPTIONS",
-    "Supabase redirect URL unchecked"
+    "Supabase redirect URL unchecked (no management token)"
   ],
   "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "reason": "not done 2026-12-21: see gaps"
 }

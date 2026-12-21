@@ -1,5 +1,5 @@
 // The website-build maker (LEDGER 4lc, 4sm): the web-developer seat
-// (Sonnet 5.5) builds the chosen concept as one static page through
+// (Sonnet 5.6) builds the chosen concept as one static page through
 // the agent door, metered under the order's spend rule. Dry by
 // default. It files the MAKE record only; the page is judged by the
 // seats later, once the hold is lifted. The page is checked in code
@@ -41,6 +41,7 @@ import { siteStep } from './site-build/step.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 
 const PICTURE_FAULT = /\bpicture: /;
+const IMAGE = /\.(png|jpe?g|webp|svg)$/i;
 const ROLE = 'web-developer';
 const list = (v) => (Array.isArray(v) ? v : []);
 const slug = (s) => String(s).toLowerCase().normalize('NFKD')
@@ -53,7 +54,10 @@ const slug = (s) => String(s).toLowerCase().normalize('NFKD')
 export function copyHero(order, out, name) {
   const rec = list(order.records).findLast((r) => r.artifact
     === 'website-concept-pictures' && r.files?.[0]);
-  const from = rec && path.resolve(rec.files[0]);
+  // a picture only: a card's record files its document, and the card's
+  // preview (with the faults its fixes name) never goes on the site
+  const from = rec && IMAGE.test(rec.files[0])
+    && path.resolve(rec.files[0]);
   if (!from || !fs.existsSync(from)) return null;
   const file = `${slug(name)}-hero-picture${path.extname(from)}`;
   fs.copyFileSync(from, path.join(out, file));
@@ -236,7 +240,7 @@ export function buildMaker(deps = {}) {
       ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => (deps.shaderAsk ?? claudeAsk)({ step: 'draft', model:
-      deps.shaderModel ?? 'claude-sonnet-5-5', task: req.prompt,
+      deps.shaderModel ?? 'claude-sonnet-5-6', task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
     const qa = (f) => (deps.qa ?? siteQaFaults)(f,

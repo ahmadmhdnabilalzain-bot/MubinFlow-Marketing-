@@ -87,7 +87,7 @@ export async function approveHeadlines(file, concept, gate, ctx = {}) {
 /** A recorded stand-in for the gate (LEDGER 4sm): approves with two
  * Claude model names and calls no seat. For a --stub run or a test. */
 export const standInGate = async () => ({ approved: true,
-  models: ['claude-opus-5-5', 'claude-sonnet-5-5'] });
+  models: ['claude-opus-5-6', 'claude-sonnet-5-6'] });
 
 /** The real gate: the Arabic editor and a second reviewer, both Claude
  * (a paid call; run under `--import tsx`). */

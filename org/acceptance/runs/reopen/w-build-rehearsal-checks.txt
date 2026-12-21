@@ -1,0 +1,6 @@
+filed: 2026-12-21
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/worker-service
+ Test Files  97 passed | 1 skipped (98)
+      Tests  811 passed | 2 skipped (813)
+   Start at  22:02:29
+   Duration  599.75s (tests 63%, import 34%, transform 3%)

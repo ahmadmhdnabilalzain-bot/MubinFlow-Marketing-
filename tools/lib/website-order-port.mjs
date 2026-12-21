@@ -10,6 +10,8 @@ import { stateOf } from './website-state.mjs';
 import { allowance, BOUND, runBound } from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
+import { isCardStep, runCardStep } from './card-steps.mjs';
+import { CARDS } from './card-deps.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -131,6 +133,10 @@ export function websiteOrderPort(client, files, flow, dry = false,
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);
+      if (isCardStep(readJson(files[id]), step)) {
+        return runCardStep(step, { file: files[id], deps: makers[CARDS],
+          jobNumber, flow });
+      }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council
       // (WL-5), the signed website documents before the design (WL-16)

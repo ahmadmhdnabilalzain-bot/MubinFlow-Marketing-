@@ -55,7 +55,7 @@ async function ensureBuilt(w, order, artifact, base, deps) {
 }
 
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
-  model: artifact === 'website-copy' ? 'claude-sonnet-5-5' : 'code',
+  model: artifact === 'website-copy' ? 'claude-sonnet-5-6' : 'code',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
     endedAt: new Date().toISOString() } });
 

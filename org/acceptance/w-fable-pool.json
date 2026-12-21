@@ -8,16 +8,18 @@
   ],
   "checks": [
     {
-      "cmd": "targeted tests, tsc, pool audit --full",
-      "output": "org/acceptance/runs/batch-0725-tests.txt"
+      "cmd": "(.) node --test tools/door-same-prefix.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-fable-pool-checks.txt"
     }
   ],
-  "live": "docs/verification/w-fable-pool.txt",
+  "live": "org/acceptance/runs/reopen/w-fable-pool-live.txt",
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
   "gaps": [
-    "lean-door bound 0.8 to 0.85: door shrank"
+    "no door trace (only a model run through the door files one)",
+    "lean-door bound raised 0.8 to 0.85 (lead to accept)"
   ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: no ui-bans output or door trace was filed"
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/w-fable-pool-uibans.txt"
 }

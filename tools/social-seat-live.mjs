@@ -20,7 +20,7 @@ fs.writeFileSync(task, 'Write 1 Instagram post for Dune Bakery (a '
   + 'bakery in Dubai) for 2026-12-28: an English and a formal Arabic '
   + 'caption, and a picture scene. Answer one JSON array.');
 const argv = [path.join(import.meta.dirname, 'claude-seat.mjs'),
-  '--model', 'claude-sonnet-5-5', '--task', task, '--out', out,
+  '--model', 'claude-sonnet-5-6', '--task', task, '--out', out,
   '--job', JOB, '--step', 'social-write', '--role', 'copywriter',
   '--work', 'social-post'];
 const r = spawnSync(process.execPath, argv, { encoding: 'utf8',

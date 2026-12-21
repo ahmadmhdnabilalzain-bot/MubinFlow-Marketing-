@@ -5,13 +5,13 @@
 // (tools/lib/cost-flag.mjs). The estimate is held high on purpose: the
 // cold one (the door's prefix written to the cache); a warm call costs a
 // fifth of that or less (LEDGER 4tz).
-/** USD per million input tokens written to the cache (measured on a
- * cold call of Sonnet: USD 0.0816 for 20,383 tokens = 4.0), and per
- * million output tokens, by model. A warm call reads the cache and
- * costs a fifth of this: the estimate is the cold one, the worst. */
-const PRICE = { sonnet: { write: 4.0, read: 0.4, out: 15 },
+/** USD per million tokens by model alias, from the provider's list
+ * prices for the 5.6 seats (tools/lib/usage-prices.json, held equal by
+ * tools/review-models-56.test.mjs): written to the one hour cache, read
+ * from it, and output. The estimate is the cold one, the worst. */
+const PRICE = { sonnet: { write: 4, read: 0.1, out: 10 },
   haiku: { write: 1.4, read: 0.14, out: 5 },
-  opus: { write: 10, read: 1.0, out: 25 } };
+  opus: { write: 8, read: 0.2, out: 20 } };
 /** What the command itself carries on a lean call (measured: 4,239
  * tokens), and the longest reply a seat is asked for (the measured
  * replies were 260 to 280 tokens, English and Arabic together). */
@@ -39,7 +39,7 @@ export function estimateSeatUsd(alias, system, task, pictures = 0,
   const p = PRICE[alias] ?? PRICE.opus;
   const tokens = estimateSeatTokens(system, task, pictures);
   // the door's rules prefix is cached: written once (cold), then read
-  // at a tenth of the price (warm), as the API bills (LEDGER 4sk)
+  // at the cache-read price (warm), as the API bills (LEDGER 4sk)
   const pre = Math.min(tokens, Math.ceil(String(opts.prefix ?? "").length
     / CHARS_PER_TOKEN));
   const preRate = opts.warm ? p.read : p.write;

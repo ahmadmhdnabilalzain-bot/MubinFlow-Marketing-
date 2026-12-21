@@ -14,7 +14,7 @@ import { claudeAsk } from "../lib/claude-ask.mjs";
 import { assemble } from "../lib/model-door.mjs";
 import { readUsageRaw, withUsage, writeCap } from "../lib/usage.mjs";
 
-const MODEL = "claude-sonnet-5-5";
+const MODEL = "claude-sonnet-5-6";
 const dir = path.join(process.env.MF_JOBS_ROOT, "internal",
   "INT-w-reach-pool");
 fs.mkdirSync(dir, { recursive: true });

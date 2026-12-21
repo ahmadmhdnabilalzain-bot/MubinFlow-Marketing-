@@ -8,17 +8,17 @@
   ],
   "checks": [
     {
-      "cmd": "node --test gap-video-voice and rival-gaps tests",
-      "output": "org/acceptance/runs/gap-video-voice-tests.txt"
+      "cmd": "(.) node --test tools/gap-video-voice.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/gap-video-voice-checks.txt"
     }
   ],
-  "live": "docs/verification/gap-video-voice.txt",
+  "live": "org/acceptance/runs/reopen/gap-video-voice-live.txt",
   "visual": false,
   "review": "lead 2026-12-21: re-ran checks; merged; proof stand-ins",
   "gaps": [
-    "video-a voice-bound character: live take-check figures not filed",
-    "video-a dub re-lip (rival gap): no live mouth re-timing yet"
+    "voice-bound take-check figures need a paid run",
+    "dub re-lip has no live mouth re-timing (paid run)"
   ],
   "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "reason": "not done 2026-12-21: see gaps"
 }

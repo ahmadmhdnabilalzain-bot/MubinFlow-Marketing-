@@ -2799,7 +2799,23 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ye:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4yf:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4yg:",
    "services": [
     "lead"
    ],
@@ -2807,7 +2823,47 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4yg:",
+   "item": "- 4yl:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ym:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4yo:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4yp:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4yr:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ys:",
    "services": [
     "lead"
    ],
@@ -7194,13 +7250,6 @@
    ],
    "services": [
     "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/costing-analyst/frameworks/rate-card.md",
-   "services": [
-    "logo-and-identity"
    ],
    "byName": true
   },
@@ -12747,6 +12796,41 @@
    "in": {
     "website": {
      "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/costing-analyst/frameworks/rate-card.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "segment": "craft",
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "seo-geo": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    },
+    "ugc-photo-video": {
+     "segment": "studies",
+     "inline": false
     }
    }
   }

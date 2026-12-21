@@ -46,10 +46,10 @@ All journeys: 22 open, 104 proven.
   - test: tests/journeys/website-concepts.test.ts:a signed paid event puts
     the payment on the order's file
   - live: docs/verification/w-z-journeys.txt
-- **WEB-07** the 5-minute pick lock: proven, unit w-order-wiring
+- **WEB-07** the pick, built on at once (4yc): proven, unit w-order-wiring
   - code: tools/lib/pick-lock.mjs:takeLockedPick
-  - test: tools/pick-lock.test.mjs:the order waits for the lock; then the
-    pick joins it
+  - test: tools/pick-lock.test.mjs:the pick joins the order at once,
+    whatever lock time a record 
   - live: docs/verification/w-z-journeys.txt
 - **WEB-08** making: open, unit w-website-flow
   - code: tools/lib/website-steps.mjs:runBound

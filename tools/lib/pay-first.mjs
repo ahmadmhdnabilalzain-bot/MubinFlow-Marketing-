@@ -6,11 +6,12 @@
 // (4qx): this file reads it, never writes it.
 import { orderIsPaid } from './order-wiring.mjs';
 import { readBackHolds } from './read-back.mjs';
+import { CARD_STEPS } from './card-path.mjs';
 
 /** The steps that make a concept or show one: nothing here starts
  * on an unpaid order. */
 export const CONCEPT_STEPS = ['council-record', 'website-concept',
-  'concept-preview', 'website-concept-pictures'];
+  'concept-preview', 'website-concept-pictures', ...CARD_STEPS];
 
 /** Our own site has no client to pay: its stand-in is recorded. */
 const exempt = (order) => order?.ownSite === true

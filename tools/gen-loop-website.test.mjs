@@ -27,7 +27,7 @@ test("held (4ts): only the Sonnet draft is made, no page is kept",
       return { text: BAD, costUsd: 0.1 }; };
     const out = await buildMaker({ live: true, ask, read, premake,
       jobsRoot: dir, loop: config(true) })(ctx);
-    assert.deepEqual(log, ["draft@claude-sonnet-5-5"]);
+    assert.deepEqual(log, ["draft@claude-sonnet-5-6"]);
     assert.equal(out.ok, false);
     assert.match(out.message, /review held \(4ts\)/);
     assert.equal(out.plan.draft, BAD);
@@ -64,9 +64,9 @@ test("open: draft, review on Opus, then the repair round again", async () => {
   const out = await buildMaker({ live: true, ask: wrapped, read, premake,
     jobsRoot: dir, loop: config(false), clip: async () => [],
     qa: async () => [] })(ctx);
-  assert.deepEqual(log, ["draft@claude-sonnet-5-5",
-    "review@claude-opus-5-5", "draft@claude-sonnet-5-5",
-    "review@claude-opus-5-5"]);
+  assert.deepEqual(log, ["draft@claude-sonnet-5-6",
+    "review@claude-opus-5-6", "draft@claude-sonnet-5-6",
+    "review@claude-opus-5-6"]);
   assert.equal(out.ok, false);
   assert.match(out.message, /not one h1/);
 });
@@ -93,8 +93,8 @@ test("a picture maker: prompt, render, Opus review, final render",
   async () => {
     const { log, run } = picture(config(false));
     const out = await run();
-    assert.deepEqual(log, ["ask@claude-sonnet-5-5", "image:a prompt",
-      "review@claude-opus-5-5", "image:a prompt"]);
+    assert.deepEqual(log, ["ask@claude-sonnet-5-6", "image:a prompt",
+      "review@claude-opus-5-6", "image:a prompt"]);
     assert.equal(out.records[0].kind, "make");
     assert.equal(out.records[0].loop.status, "final");
     assert.ok(Math.abs(out.cost - 0.5) < 1e-9, String(out.cost));
@@ -104,7 +104,7 @@ test("a picture maker under the hold: draft and its render only",
   async () => {
     const { log, run } = picture(config(true));
     const out = await run();
-    assert.deepEqual(log, ["ask@claude-sonnet-5-5", "image:a prompt"]);
+    assert.deepEqual(log, ["ask@claude-sonnet-5-6", "image:a prompt"]);
     assert.equal(out.ok, false);
     assert.match(out.message, /review held \(4ts\)/);
   });

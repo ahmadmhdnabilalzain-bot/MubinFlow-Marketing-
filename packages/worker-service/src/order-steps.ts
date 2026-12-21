@@ -27,6 +27,8 @@ export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
 export const AUTO_STEPS: Readonly<Record<string, Words>> = {
   "floor-guidelines": say("auto.floor-guidelines"),
   "council-record": say("auto.council-record"),
+  "concept-cards": say("auto.concept-cards"),
+  "card-preview": say("auto.card-preview"),
   "website-concept": say("auto.website-concept"),
   "concept-preview": say("auto.concept-preview"),
   "website-concept-pictures": say("auto.website-concept-pictures"),
@@ -38,6 +40,7 @@ export const AUTO_STEPS: Readonly<Record<string, Words>> = {
 
 /** Steps that spend on a paid call, held by the spend rule. */
 export const PAID_STEPS: readonly string[] = ["council-record",
+  "concept-cards", "card-preview",
   "website-concept", "concept-preview", "website-concept-pictures",
   "website-visuals", "website-design", "website-motion", "website-build"];
 

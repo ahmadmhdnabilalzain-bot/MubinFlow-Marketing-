@@ -92,6 +92,13 @@ export function filedVersion(order, artifact) {
     return briefEnvelope(order).version ?? 1;
   }
   const wait = list(order.awaiting).find((a) => a.artifact === artifact);
+  // returned by the client: that version is still its maker's to revise,
+  // with the note; it is not passed over for a new one
+  const back = list(order.docChanges).findLast((c) => c.artifact
+    === artifact);
+  if (!wait && back && !list(order.signed).includes(artifact)) {
+    return back.version - 1;
+  }
   const have = list(order.records).some((r) => r.artifact === artifact);
   return wait ? wait.version ?? 1 : have ? 1 : 0;
 }
@@ -172,10 +179,13 @@ export function makeProblems(order, artifact, ctx) {
     ...nameProblems(order, ctx.opts ?? {}),
     ...modelProblems(ctx.opts?.model));
   if (artifact === READ) return [...out, ...readExistsProblems(order)];
-  const read = businessReadProblems(artifact, order.businessRead,
-    order.businessRead?.version).map((p) => `make-no-read: ${p}`);
+  // a card pick is written from its card and brief, not a business read
+  const picked = Boolean(order.ownerPick?.card);
+  const read = picked ? [] : businessReadProblems(artifact,
+    order.businessRead, order.businessRead?.version)
+    .map((p) => `make-no-read: ${p}`);
   const sector = sectorReadyProblems(order);
-  const stale = artifact === 'website-concept'
+  const stale = artifact === 'website-concept' && !picked
     ? staleReadProblems(order, ctx.file) : [];
   return [...out, ...existsProblems(order, artifact), ...read, ...stale,
     ...previewStartProblems(order, artifact),

@@ -86,6 +86,48 @@
    "readAt": "2026-12-20",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
+  "anthropic/claude-opus-5-6:batch-in": {
+   "micros": 2,
+   "unit": "batch input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:batch-out": {
+   "micros": 10,
+   "unit": "batch output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:cache-read": {
+   "micros": 0.2,
+   "unit": "cache read token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:cache-write-1h": {
+   "micros": 8,
+   "unit": "cache write token, 1 hour",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:cache-write-5m": {
+   "micros": 5,
+   "unit": "cache write token, 5 minutes",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:in": {
+   "micros": 4,
+   "unit": "input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-opus-5-6:out": {
+   "micros": 20,
+   "unit": "output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
   "anthropic/claude-sonnet-5-5:batch-in": {
    "micros": 1,
    "unit": "batch input token",
@@ -123,6 +165,48 @@
    "source": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   "anthropic/claude-sonnet-5-5:out": {
+   "micros": 10,
+   "unit": "output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:batch-in": {
+   "micros": 1,
+   "unit": "batch input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:batch-out": {
+   "micros": 5,
+   "unit": "batch output token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:cache-read": {
+   "micros": 0.1,
+   "unit": "cache read token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:cache-write-1h": {
+   "micros": 4,
+   "unit": "cache write token, 1 hour",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:cache-write-5m": {
+   "micros": 2.5,
+   "unit": "cache write token, 5 minutes",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:in": {
+   "micros": 2,
+   "unit": "input token",
+   "readAt": "2026-12-20",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "anthropic/claude-sonnet-5-6:out": {
    "micros": 10,
    "unit": "output token",
    "readAt": "2026-12-20",

@@ -1,14 +1,16 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
-import { ArrowRight, BarChart3, Bell, CheckCircle2, CircleHelp,
-  ListChecks, Receipt, Tags } from "lucide-react";
+import { BarChart3, Bell, CircleHelp, ListChecks, Receipt, Tags }
+  from "lucide-react";
 import { Refusal } from "../../components/refusal";
-import { Badge, Button, Card, Status, type Tone } from "../../components/app";
+import { Badge, Status, type Tone } from "../../components/app";
 import { Tile } from "../../components/client/tile";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
 import { home as homeOf, orders as ordersRoute, type Home,
   type Orders } from "@payroll/marketing-client-api";
 import { HomeHero } from "../../components/client/home-hero";
+import { HomeStatus } from "../../components/client/home-status";
+import { OrderTimeline } from "../../components/client/order-timeline";
+import { timelineOfClient } from "../../server/data/mine-timeline";
 import { day } from "../../lib/format";
 import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
@@ -16,6 +18,8 @@ import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import { adsShownFor } from "../../server/ads-figures";
+import { siteDocsOf } from "../../server/client-docs";
+import { docLine } from "../../components/client/doc-words";
 
 const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
   behind: "warn", "not-read": "neutral" };
@@ -35,8 +39,12 @@ export default async function ClientHome() {
   const done = r.value.setup.done;
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
-  const needs = waiting + open > 0;
+  const lang = locale === "ar" ? "ar" : "en";
+  const docs = (await siteDocsOf(seat, seat.client))?.canApprove === true
+    ? { title: docLine("banner", lang).text,
+      action: docLine("banner-action", lang).text } : null;
   const adsShown = await adsShownFor(seat, seat.client);
+  const timeline = await timelineOfClient(seat, seat.client);
   const os = await readApi<Orders>(ordersRoute, seat);
   const latest = os.ok ? os.value.orders[os.value.orders.length - 1] : null;
   const ao = await getTranslations("app.orders");
@@ -52,28 +60,7 @@ export default async function ClientHome() {
       title: t("title"), lead: a("heroLead"), orderTitle: a("orderTitle"),
       stages, open: ao("openJob"), emptyTitle: a("noOrderTitle"),
       emptyLead: a("noOrderLead"), emptyAction: tOrders("seePlan") }} />
-    <Card className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center
-      sm:justify-between" data-testid="home-status"
-    data-state={needs ? "needs" : "clear"}>
-      <div className="flex min-w-0 items-start gap-3.5">
-        <span aria-hidden className={"grid size-10 shrink-0 place-items-center "
-          + "rounded-full " + (needs ? "bg-app-warn-wash text-app-warn"
-            : "bg-app-ok-wash text-app-ok")}>
-          {needs ? <Bell size={20} strokeWidth={1.75} />
-            : <CheckCircle2 size={20} strokeWidth={1.75} />}</span>
-        <div className="min-w-0">
-          <h2 className="app-t-h3">{needs ? a("needsTitle")
-            : a("clearTitle")}</h2>
-          <p className="app-t-small mt-0.5">{needs ? a("needsLead")
-            : a("clearLead")}</p>
-        </div>
-      </div>
-      {needs ? <Button asChild className="w-full shrink-0 sm:w-auto">
-        <Link href={waiting > 0 ? "/client/waiting" : "/client/setup"}>
-          {a("needsAction")}
-          <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
-      </Button> : null}
-    </Card>
+    <HomeStatus waiting={waiting} openQuestions={open} docs={docs} />
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
@@ -109,5 +96,9 @@ export default async function ClientHome() {
       <Tile href="/client/orders" Icon={Receipt}
         title={t(pay ? "orders" : "ordersFree")} />
     </div>
+    {timeline.ok ? [timeline.value, ...timeline.value.also ? [
+      timeline.value.also] : []].map(({ also: _, ...one }) =>
+      <OrderTimeline key={one.half ?? "one"} {...one} locale={locale} />)
+      : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }

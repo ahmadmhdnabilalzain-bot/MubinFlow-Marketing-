@@ -1,0 +1,82 @@
+// The pictures of the shown cards (LEDGER 4yg, 4yh): one first screen
+// each, the fact reader, and a failed picture tried again alone, at most
+// PICTURE_TRIES times in all; then the step is held with the reasons.
+// Passed pictures are never made again, and every answer is journalled.
+import fs from 'node:fs';
+import path from 'node:path';
+import { journaled } from './call-journal.mjs';
+import { cardFacts } from './card-preview.mjs';
+import { previewCard } from './card-preview-run.mjs';
+import { shownCards } from './card-preview-command.mjs';
+import { jobLines } from './card-preview-plan.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { withUsage } from './usage.mjs';
+import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
+
+/** A picture is tried this many times in all (each try one remake). */
+export const PICTURE_TRIES = 3;
+const WRITER = 'generation-specialist';
+
+const json = (f, none) => (fs.existsSync(f)
+  ? JSON.parse(fs.readFileSync(f, 'utf8')) : none);
+
+/** The try file: each card's failed tries, kept across a restart. */
+const triesOf = (out) => json(path.join(out, 'tries.json'), {});
+
+/** One card until it passes or its tries are spent. */
+async function oneCard(card, i, c) {
+  const row = () => json(path.join(i.out, card.id, 'check.json'), null);
+  if (row()?.outcome === 'passed') return row();
+  let last = row();
+  while ((triesOf(i.out)[card.id] ?? 0) < PICTURE_TRIES) {
+    const n = triesOf(i.out)[card.id] ?? 0;
+    const dir = path.join(c.journal, `${card.id}-${n}`);
+    last = await previewCard(card, i, { ...c.d,
+      image: journaled(dir, 'image', c.d.image),
+      ask: journaled(dir, 'read', c.d.ask) });
+    if (last.outcome === 'passed') return last;
+    writeAtomic(path.join(i.out, 'tries.json'), JSON.stringify({
+      ...triesOf(i.out), [card.id]: n + 1 }));
+  }
+  return last;
+}
+
+/** The run's inputs: the order, where the pictures go and the facts. */
+function inputs(order, file, deps) {
+  const out = path.join(docsDir(file), 'card-preview');
+  fs.mkdirSync(out, { recursive: true });
+  return { order, out, facts: cardFacts(order), opts: {
+    'brand-dir': deps.brandDir, 'screens-dir': deps.screensDir } };
+}
+
+const summaryOf = (rows) => ({ passed: rows.filter((r) => r.outcome
+  === 'passed').length, total: rows.length, costUsd: Number(rows.reduce(
+  (a, r) => a + r.costUsd, 0).toFixed(4)), cards: rows,
+at: new Date().toISOString() });
+
+/** The picture step of one order. */
+export async function cardPicturesStep({ file, deps, jobNumber }) {
+  const order = readOrder(file);
+  const lines = deps.live ? jobLines(deps.jobsRoot, jobNumber) : undefined;
+  const cards = shownCards(path.join(docsDir(file), 'concept-cards.json'),
+    lines);
+  const i = inputs(order, file, deps);
+  const c = { journal: path.join(docsDir(file), 'journal'), d: {
+    image: deps.image, ask: deps.ask, model: deps.readerModel } };
+  const ctx = { job: jobNumber, step: 'card-preview', service: 'website',
+    role: WRITER, root: deps.jobsRoot, spend: order.spend };
+  const rows = await withUsage(ctx, () => Promise.all(cards.map((card) =>
+    oneCard(card, i, c))));
+  const summary = summaryOf(rows);
+  const doc = fileDoc(file, 'card-preview', summary);
+  const held = rows.filter((r) => r.outcome !== 'passed');
+  if (held.length > 0) {
+    return { ok: false, code: 'failed', message: `card-preview held: ${held
+      .map((r) => `${r.card}: ${r.reasons.join('; ')}`).join(' | ')}` };
+  }
+  const shown = cards.map((x) => x.id);
+  fileStep(file, 'card-preview', { role: WRITER, files: [doc],
+    costUsd: summary.costUsd }, { pictures: shown.length,
+    shortlist: shown });
+  return { ok: true, doc: { artifact: 'card-preview', body: summary } };
+}

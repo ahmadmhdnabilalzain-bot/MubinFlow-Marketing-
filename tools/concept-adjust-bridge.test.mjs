@@ -1,7 +1,7 @@
 process.env.MF_USAGE_SERVICE ??= 'website';
 // The client's agreed concept adjustment reaches the order file through
 // the flow's own amend (LEDGER 4rq, 4rn): word for word, once, not a
-// round, and after the lock only for the picked concept. Planted faults.
+// round, and after the pick only for the picked concept. Planted faults.
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -87,7 +87,10 @@ test('adjustments are taken oldest first', async () => {
     ['c2', 'c4']);
 });
 
-test('the order port takes them: before the lock any, after it the pick\'s',
+// LEDGER 4yc: a website order has no pick change window, so the line is
+// the pick itself, not a lock time after it
+test('the order port takes them: before the pick any, after it the '
+  + 'pick\'s (LEDGER 4yc)',
   async () => {
     const { websiteOrderPort } = await import(
       './lib/website-order-port.mjs');
@@ -106,14 +109,16 @@ test('the order port takes them: before the lock any, after it the pick\'s',
       by: { name: 'Noor', role: 'client' }, firstAt:
         '2026-12-20T08:00:00.000Z', lockedAt: '2026-12-20T08:05:00.000Z',
       changes: 0, at: '2026-12-20T08:00:00.000Z' };
-    const picks = { now: () => clock.at, read: async () => pick,
+    let filed = null;
+    const picks = { now: () => clock.at, read: async () => filed,
       adjustments: async () => list };
     const port = websiteOrderPort('bakery-one', { 'bakery-one': f }, {},
       false, {}, picks);
     await port.state('bakery-one', 'bakery-one');
-    assert.deepEqual(adjustedIds(order(f)), ['c3'], 'before the lock');
+    assert.deepEqual(adjustedIds(order(f)), ['c3'], 'before the pick');
+    filed = pick;
     list.push(rec(2, 'c4', 'cooler'), rec(3, 'c2', CHANGE));
-    clock.at = '2026-12-20T08:06:00.000Z';
+    // still inside the old five minutes: the pick counts at once
     await port.state('bakery-one', 'bakery-one');
     assert.deepEqual(adjustedIds(order(f)), ['c3', 'c2'], 'c4 is outside');
     assert.equal(order(f).picks[0].pick, 'c2');

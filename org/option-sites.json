@@ -68,10 +68,19 @@
    "file": "pick-lock.mjs",
    "export": "takeLockedPick",
    "keeps": "keepShown",
-   "shows": "the client's pick, put on the order at its lock (4rn)"
+   "shows": "the client's pick, put on the order at once (4yc)"
   }
  ],
  "exempt": [
+  {
+   "dir": "tools/lib",
+   "file": "arabic-headlines.mjs",
+   "export": "pickOf",
+   "why": [
+    "reads the pick already kept on the order, for the Arabic",
+    "headline gate; shows no set and takes no pick"
+   ]
+  },
   {
    "dir": "tools/lib",
    "file": "site-approval.mjs",

@@ -6,38 +6,36 @@ measured.
 
 ## What was upgraded (from git)
 
-184 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after w-web-fix-site; lab rebuild re-run
-- Wrap pool-ingests lines
-- Form mount in the site runtime folder; regenerate pool; loader held back
-  tests (W-WEB-FIX-SITE)
-- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
-  gen-loop, option, month, frame and actor lists, Choosing section, Markov
-  wording, dvh
-- Regenerate after fix-suite-3 and w-web-fix-pool
-- Regenerate after fix-suite-3 s6 and w-web-fix-platform
-- Pool: align website knowledge with the lead's rulings 4xp, 4xq
-- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
-  follows the measure, marketing prefix on 21 exports, Arabic scope for new
-  cases
-- Regenerate after LEDGER 4xq
-- Regenerate pool after fix-suite-3
-- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
-- Regenerate after merging review-memory, script-first r2, social-doors
+196 commits touched the pool's map, scope, cards or door in the last day:
+- Survey ten repositories; three ingests; scroll-kit address-bar fix
+- Handover for the owner's account switch; chat record of 20-21 December
+- Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
+- Record 4xw: own-site cap USD 70, council repair pass
+- Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
+  trimmed to current state
+- Record 4xv: Supabase URL set by the owner
+- Record 4xu: written concepts first on the owner's site
+- Record 4xt: concepts read as the client's real sector
+- Record 4xs: every concept carries the whole brief, all clients
+- LEDGER 4xr: a home-page concept carries the whole offer
+- Fix ui-bans breaches in the build steps: font-synthesis, 404 share tags,
+  peel default grey, scene layers only when asked
+- Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
+  400 only; type errors
 
-Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 116 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2815 sources, 17121 KB.
+2818 sources, 17164 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 26 | 189 KB |
+| rules | 26 | 190 KB |
 | craft | 1502 | 9954 KB |
 | taste | 40 | 125 KB |
-| studies | 985 | 5395 KB |
-| review-bar | 226 | 1221 KB |
+| studies | 988 | 5408 KB |
+| review-bar | 226 | 1250 KB |
 | order-steps | 36 | 238 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -49,10 +47,10 @@ Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10557 KB) are common to every service and copied into this one;
-836 (5263 KB) are shared with some services; 200 (1316 KB) are this service's
+1780 sources (10587 KB) are common to every service and copied into this one;
+838 (5276 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
-- docs/standards/judge-standards.md (146 KB)
+- docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -70,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 342 KB | 87672 |
-| review | 192 KB | 49249 |
-| plan | 161 KB | 41242 |
-| study | 286 KB | 73169 |
-| all | 157 KB | 40118 |
+| make | 343 KB | 87743 |
+| review | 193 KB | 49319 |
+| plan | 161 KB | 41312 |
+| study | 286 KB | 73336 |
+| all | 157 KB | 40188 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -105,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 322657 | 80664 |
+| stable door prefix (cached) | 322938 | 80735 |
 | pack list after it | 462 | 116 |
 
 By size, 92.2 per cent of a call is the stable prefix, which a warm call reads

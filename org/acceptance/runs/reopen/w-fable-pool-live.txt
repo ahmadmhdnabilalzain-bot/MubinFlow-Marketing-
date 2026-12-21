@@ -1,0 +1,65 @@
+filed: 2026-12-21
+live re-run for w-fable-pool (free, no paid call)
+$ (.) node --test tools/lean-door.test.mjs tools/door-same-prefix.test.mjs
+exit 0
+
+  duration_ms: 0.43173
+  type: 'test'
+  ...
+# Subtest: 4ut: planted: a warm call under 90 per cent, or a path unmeasured
+ok 7 - 4ut: planted: a warm call under 90 per cent, or a path unmeasured
+  ---
+  duration_ms: 0.352432
+  type: 'test'
+  ...
+# Subtest: 4vh: the stable prefix is the same bytes on two calls of one role
+ok 8 - 4vh: the stable prefix is the same bytes on two calls of one role
+  ---
+  duration_ms: 4232.215386
+  type: 'test'
+  ...
+# Subtest: 4vh: the order is, in sequence, rules, pack, playbook, brief
+ok 9 - 4vh: the order is, in sequence, rules, pack, playbook, brief
+  ---
+  duration_ms: 2364.164911
+  type: 'test'
+  ...
+# Subtest: 4vh: every rule of a service is whole in the prefix or in gated.jso
+ok 10 - 4vh: every rule of a service is whole in the prefix or in gated.json
+  ---
+  duration_ms: 8830.299734
+  type: 'test'
+  ...
+# Subtest: 4vh: gated.json is what the code derives, and each gate exists
+ok 11 - 4vh: gated.json is what the code derives, and each gate exists
+  ---
+  duration_ms: 145.495698
+  type: 'test'
+  ...
+# Subtest: 4vh: the module rules without a gate stay whole
+ok 12 - 4vh: the module rules without a gate stay whole
+  ---
+  duration_ms: 52.53818
+  type: 'test'
+  ...
+# Subtest: 4vh: the lean rules are smaller than the rules and order steps the 
+ok 13 - 4vh: the lean rules are smaller than the rules and order steps the doo
+  ---
+  duration_ms: 481.724718
+  type: 'test'
+  ...
+# Subtest: 4vh: a missing playbook or pack is refused, not skipped
+ok 14 - 4vh: a missing playbook or pack is refused, not skipped
+  ---
+  duration_ms: 0.996147
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17996.022999

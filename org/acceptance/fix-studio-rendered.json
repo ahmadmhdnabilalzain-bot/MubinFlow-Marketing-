@@ -8,14 +8,19 @@
   ],
   "checks": [
     {
-      "cmd": "targeted tests, tsc, pool audit --full",
-      "output": "org/acceptance/runs/batch-0725-tests.txt"
+      "cmd": "(packages/studio) npx vitest run ; (.) node --test ...",
+      "output": "org/acceptance/runs/reopen/fix-studio-rendered-checks.txt"
     }
   ],
-  "live": "worker report; no separate proof file",
+  "live": "org/acceptance/runs/reopen/fix-studio-rendered-live.txt",
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
-  "gaps": [],
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "ui-bans: 5 unjudged finding(s) on studio sources",
+    "stylise frame budget fails under load (122 ms vs 120 ms)"
+  ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: live proof is no file; none in git history"
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/fix-studio-rendered-uibans.txt"
 }

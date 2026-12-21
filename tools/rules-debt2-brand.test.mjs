@@ -23,7 +23,7 @@ const SMALL = new RegExp('small[- ]and[- ](mid|medium)|small(,| or) mid'
 // A line that says the opposite is not a narrowing.
 const WIDE = new RegExp('every size|all sizes?|and large|small, mid and big'
   + '|\\bnever\\b|\\bno\\b|\\bnot\\b|avoid|\\bban|wrong|-only wording'
-  + '|voice of a small', 'i');
+  + '|voice of a small|wording that narrows', 'i');
 
 /** The lines of `text` that narrow the audience to small or mid-sized. */
 export function narrowing(text) {

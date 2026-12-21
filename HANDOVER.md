@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T20:25Z (new lead)
+Updated: 2026-12-21T23:38Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4ym).
+2. LEDGER.md, newest entries first (today: 4xe to 4yt).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,29 +25,69 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 20:25Z)
+## Current state (21 December, 23:38Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
-decisions today: LEDGER 4xy to 4ym. Detailed log of the day:
+decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
 docs/history/handover-archive.md (top).
 
 - Own site (order mubinflow-ae-site): the card concept path is live
-  (4yg). Brief v9 signed by the owner (4yl; AM review under the
-  one-step lift 4ym). First card round: 12 drafted, 6 kept, 5 shown,
-  USD 0.62 (jobs/mubinflow-ae-site/docs/concept-cards.json on
-  claude/w-cards-1). Shown to the owner; pick or steer pending.
-  Gap: no MubinFlow - Marketing app screens on file (asked the owner).
-- Running: W-CARDS-2 (session_01VEtrwn29WnGPFkcAYR3QLb, branch
-  claude/w-cards-2): Nano Banana pictures for the cards (4yh); the lead
-  runs the paid command (all five in parallel, about 2 minutes).
-- Reviewed; merge into integration still to do: W-CONVERGE-APPLY with
-  its review (claude/w-review-converge, replay 57/57, patch 271 B);
-  W-CARDS-1 stage 1 (claude/w-cards-1; needs its independent review).
-  Both sit on claude/w-own-site-3 history (job records).
-- Merged into integration: W-REPO-SURVEY-2, W-BUILD-REHEARSAL (with
-  review), FIX-SUITE-5. Full tools run here: 6418 pass, 41 fail; most
-  are machine tools absent here (ffmpeg prores/webm, pysubs2, opencv,
-  OTIO, hunspell); real ones are being fixed before PR #66 merges.
+  (4yg). Brief v9 signed (4yl, 4ym). Owner picked card-s-3 "The Working
+  Proof" (4yo).
+- CONCEPT APPROVED 22:47Z: the picked card was written out as a whole
+  page, sent back twice by the creative director's review (11 points,
+  then 2) and approved at version 33. It is filed on the order. The
+  three reviews: jobs/mubinflow-ae-site/docs/website-concept-review-*.
+- SIGNED 22:57Z on that review through the flow's `step` command; the
+  picked picture is filed; the client's own Privacy and Terms texts
+  (English and Arabic) are filed with `legal`.
+- STOPPED at website-brief: v1 was returned by its review at 23:04Z
+  (USD 3.17). tools/lib/site-facts.mjs reads the first intake, not the
+  signed brief v9, so the Marketing page, the Vision and the footer were
+  missing. W-SITE-DOCS is fixing the source for all four documents; do
+  not run the other three before that is joined.
+- The source fix is written (claude/w-site-docs 2122e6851) and with its
+  reviewer (session_01VEtrwnSE6vSWh7WsFx9nwe, claude/w-review-site-docs).
+- Trial home page 1b548be61 was sent back at 23:24Z: it did not match
+  the picked picture, had an empty scroll band and printed order rules.
+- Two units sent back after review: w-accept-reopen (its WebGL check let
+  bad files through) and three of the lead's own fixes
+  (lead/fix-review-1, local worktree /home/user/fix-review).
+- Tests filled the disk with order copies in /tmp (29 GB, cleared); the
+  clean-up is in lead/fix-review-1. Run suites with their own TMPDIR.
+- NEXT after the fix: website-brief v2, measurement-plan,
+  arabic-brand-sheet, website-copy (each `make`), the client's approval,
+  the Arabic headline gate (it runs inside website-visuals), design and
+  build. The client-app address for Marketing's Start is still open.
+- Reviews of this order are lifted one entry at a time (4yq): versions
+  31 to 33 of the concept and version 1 of website-brief are spent.
+  Open: measurement-plan/account-manager, arabic-brand-sheet and
+  website-copy/creative-director, all version 1. website-brief needs one
+  for version 2.
+- Joined and pushed with this file: cards 1 to 4 with their reviews,
+  own-site-3, site documents and legal pages up to e2f63ce59, one
+  client approval of three documents, client timeline, marketing
+  screens, the app's agents on 5.6 (4yr) with its finished review.
+- Running, none may do a paid run or open a PR: W-SITE-BUILD
+  (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 7 pages, two
+  languages, 3D and motion), W-CARDS-APP
+  (session_01VEtrwmCHBJoFaEo3iihADS, the card path in the live app)
+  with reviewer session_01VEtrwjGDkccmKPW8V2eB6k, W-CARDS-4
+  (session_01VEtrwmJfufpDQ6ZGNan3Rf, last rule gaps),
+  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, the source fix).
+- Joined after its review: the client's approval page. Owed: one live
+  run of a client's change request reaching the maker (4kg).
+- Known red checks, each with an owner: option-keep (the shown set of
+  cards is not kept with the pick, W-CARDS-4), pre-make 4tr (the
+  rehearsal's test kit sits in the paid command, W-CARDS-4).
+- Owner's answer (4yt): the model-call trace check stays as it is; the
+  five parts that make no model call stay reopened.
+- Acceptance: 35 open records, 4 done, 15 not done, 16 reopened
+  (claude/w-accept-reopen; never cherry-pick its removed gate patch).
+- Spend recorded 21 December: about USD 311, the own site about 119.
+- Full tools run at 6e6f50c7e: 6,418 of 6,461 pass; what stays red is
+  mostly machine tools absent here (ffmpeg prores/webm, pysubs2,
+  opencv, OTIO, hunspell). PR #66 merges when suite and check are green.
 - Environment `MubinFlow-Marketing` (env_0192RPNYns8UFp1CKfdrxtCG):
   unrestricted network, keys saved (fal, Gemini and Google relays,
   RunPod x3, ElevenLabs, Higgsfield; not ScrapeCreators); setup script

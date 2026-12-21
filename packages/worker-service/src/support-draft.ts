@@ -10,7 +10,7 @@ import type {
   MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
 
-const MODEL = "claude-sonnet-5-5";
+const MODEL = "claude-sonnet-5-6";
 
 /** What every seat is told; the rules of the agency in short. */
 export const SUPPORT_SYSTEM = (seat: string, matter: string,
