@@ -25197,9 +25197,13 @@
    "check": "review",
    "reasonKey": "open",
    "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "reports name the real-phone gap; WebKit and mobile ",
-    "Chromium runs"
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Profiles and gap line are tested. Still open: run the ",
+    "browser checks under WebKit; it is not installed here."
+   ],
+   "also": [
+    "tools/device-profiles.test.mjs",
+    "tools/device-profiles.test.mjs"
    ],
    "kinds": "all"
   },
