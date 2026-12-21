@@ -39,6 +39,14 @@ report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
   log lab/w-site-mubinflow/preview/concept-make12.txt). It needs the
   MubinFlow repo cloned read-only at
   /home/user/ahmadmhdnabilalzain-bot/mubinflow (commit 58e0daba).
+- 17:01Z: the OLD account's lead (session_01MHFn2q...) and its
+  W-OWN-SITE-3 and FIX-SUITE-3 workers are still alive and pushing:
+  attempt 12 of website-concept (16:09-16:43, USD 10.71, refused on
+  two headlines) and fix-suite-3 tip cf3394388 (reported green). The
+  lead's run continues from attempt 12. Owner asked to stop the old
+  sessions. W-BUILD-REHEARSAL started (session_01VEtrwkErvouN7xWa8EAZEL,
+  branch claude/w-build-rehearsal, brief docs/briefs/
+  w-build-rehearsal.md, on the MubinFlow-Marketing environment).
 - Keys: a card "Save the MubinFlow keys" was offered to the owner; a
   session the lead starts cannot ask for keys, one the owner starts can.
 - Own site: attempt 11 of website-concept was refused by the flow's
