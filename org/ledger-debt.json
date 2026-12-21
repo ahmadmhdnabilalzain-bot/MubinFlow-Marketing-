@@ -1380,5 +1380,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yb",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-4",
+  "plan": [
+   "brief v9: brand definition, Vision section, actions, AI wording, rival set",
+   "creative director studies the rival set before concepts"
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/docs/client-brief.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

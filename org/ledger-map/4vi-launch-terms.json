@@ -661,5 +661,14 @@
    "jobs/mubinflow-ae-site/docs/client-brief.json"
   ],
   "why": "brief amendment and concept remake pending (W-OWN-SITE-4)"
+ },
+ {
+  "id": "4yb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "jobs/mubinflow-ae-site/docs/client-brief.json"
+  ],
+  "why": "brief v9 wording pending (W-OWN-SITE-4)"
  }
 ]

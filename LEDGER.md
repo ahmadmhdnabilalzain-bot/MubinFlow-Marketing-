@@ -4278,3 +4278,27 @@ The owner's words are in
   and the concepts are made again from the amended brief. Changes
   4xr/4xs for this order: the whole offer is now the two live
   products.
+- **4yb** (2026-12-21) Owner, on the mubinflow.ae brief: "think of
+  it like how Odoo or other companies, they make modules for sales,
+  for marketing ... For us, the difference is we actually expand it
+  further ... It's an all-in-one solution for business sectors. This
+  is basically what is MubinFlow. So when we say it's marketing, it
+  basically covers everything related to marketing. When we say
+  insurance brokers, it covers everything that any insurance broker
+  would need." Also: an About section "Vision": "we're aiming to be
+  the strongest and most advanced software solution provider company
+  in the region"; Insurance Brokers goes to the contact form,
+  Marketing straight into the app; UAE, every company size, not for
+  small businesses only; no prices; "AI ... we can avoid it with
+  smart for the time being ... If it's mentioned in the right way, I
+  don't mind ... But I don't want the emphasis to be just AI"; look,
+  tone, pages, Privacy, Terms and footer unchanged; horizonx.so is a
+  benchmark for scrolling and UI only, "they are not a rival ... Who
+  would be a rival? Any big tech company that sells different
+  solutions." Rule: brief version 9 carries this brand definition,
+  the Vision section (an aim, never a claim of fact), the two
+  actions, the AI wording (smart first, AI only in context and never
+  the emphasis; replaces Amendment 10) and the rival set (large
+  multi-solution software companies, Odoo named by the owner) for the
+  creative director's sector study; rivals are never named on the
+  site.
