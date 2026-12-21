@@ -7,9 +7,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const TS_SOURCES = {
-  "ads-order": "packages/worker-service/src/ads-order-texts.ts",
-};
+// No group is held in code now: ads-order moved into the gated store, so
+// the code reads it and an approved line is set in its group file. A
+// group held in code again is listed here, group id to source path.
+export const TS_SOURCES = {};
 export const isCodeGroup = (g) => g in TS_SOURCES;
 
 const len = (s) => [...s].length;

@@ -73,6 +73,18 @@
  ],
  "exempt": [
   {
+   "dir": "tools/lib",
+   "file": "client-store.mjs",
+   "export": "groupShown",
+   "why": "whether a text group has passed for Arabic; no option set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-wire.mjs",
+   "export": "shownOf",
+   "why": "formats a direction for the blind judge; the filed set is kept"
+  },
+  {
    "dir": "tools",
    "file": "pick-host.mjs",
    "export": "pickHost",

@@ -96,6 +96,11 @@ async function distinctJudge(job, order, body, deps, file) {
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
 }
 
+/** The order context, whole, then the wire's directions when there are
+ * any: the review reads what the maker reads (LEDGER 4ol). */
+const withDirections = (context, directions) => (directions
+  ? `${context}\n\n${directions}` : context);
+
 /** The creative director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:
  * the texts of the reviews before it. */
@@ -104,7 +109,7 @@ async function review(order, job, doc, deps, file, earlier, c = {}) {
     business: order.businessRead?.file });
   const r = await ask(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
-    `${orderContext(order)}\n\n${c.directions ?? ''}`, earlier), system);
+    withDirections(orderContext(order), c.directions), earlier), system);
   fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));

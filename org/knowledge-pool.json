@@ -657,7 +657,7 @@
   },
   "website/craft": {
    "files": 1681,
-   "bytes": 10993289
+   "bytes": 10993070
   },
   "logo-and-identity/craft": {
    "files": 886,
@@ -665,7 +665,7 @@
   },
   "social-content/craft": {
    "files": 1556,
-   "bytes": 10272287
+   "bytes": 10272068
   },
   "seo-geo/craft": {
    "files": 948,
@@ -673,11 +673,11 @@
   },
   "social-campaigns/craft": {
    "files": 1639,
-   "bytes": 10849097
+   "bytes": 10848878
   },
   "ugc-photo-video/craft": {
    "files": 1469,
-   "bytes": 9959824
+   "bytes": 9959605
   },
   "ugc-photo-video/studies": {
    "files": 981,
@@ -13832,9 +13832,9 @@
     "compositor-nodes-alpha-math-filters.md": [
      "Compositor nodes: alpha, maths, filters and blurs",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "ba430a2a2fedb430",
+     "6f0999a0f7ad9c55",
      "craft",
-     9861
+     9790
     ],
     "compositor-nodes-color.md": [
      "Compositor nodes: colour",
@@ -32670,9 +32670,9 @@
     "tool-hyperframes.md": [
      "HyperFrames: HTML rendered to video",
      "Read when the piece is built in HyperFrames (th...",
-     "fdf5e352d43948f8",
+     "0f45e3477cab9857",
      "craft",
-     15057
+     14909
     ],
     "tool-lottie-rive.md": [
      "Lottie and Rive: ready-made animation inside a...",
