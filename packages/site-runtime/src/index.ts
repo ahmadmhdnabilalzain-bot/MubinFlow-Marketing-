@@ -140,3 +140,5 @@ export * as microTactile from "./fx/micro-tactile";
 export * as fxTextSwap from "./fx/text-swap";
 // web-c text through a shader
 export * as textGl from "./fx/text-gl";
+// capc-webcam-grid
+export * as fxWebcamGrid from "./fx/webcam-grid";
