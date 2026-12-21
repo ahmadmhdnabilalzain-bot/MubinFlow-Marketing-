@@ -4098,3 +4098,8 @@ The owner's words are in
   stand as the website service's judged run. The order carries
   judgeBy "owner"; a test fails if the judge seat or floor judge is
   called for such an order.
+- **4xf** (2026-12-21) Owner: "and i have gemini key cause you need
+  it". The key is saved as a network secret for the Gemini relay
+  (mf-gemini-relay.mubinflow.workers.dev), sent as Authorization Bearer
+  by the proxy; the relay answers 200. No key in code or chat. 4mn
+  (Gemini never touches Arabic) still holds.

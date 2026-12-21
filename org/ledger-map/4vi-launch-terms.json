@@ -451,5 +451,15 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "owner-judge test lands with W-OWN-SITE-3 (judgeBy owner)"
+ },
+ {
+  "id": "4xf",
+  "class": "rule",
+  "grade": "full",
+  "evidence": [
+   "tools/gemini-leak.test.mjs",
+   "tools/no-gemini-arabic.test.mjs"
+  ],
+  "why": "no key in code; every Gemini call goes through the door that refuses Arabic"
  }
 ]
