@@ -1,6 +1,7 @@
 // Delivery with an alpha channel: frames on disk in, a WebM (VP9) or a
 // ProRes 4444 file out, and a probe that says whether alpha survived.
 import { spawn } from 'node:child_process';
+import { resolve } from 'node:path';
 import { run } from './media';
 
 export type AlphaKind = 'webm-vp9' | 'prores-4444';
@@ -83,7 +84,7 @@ export interface AlphaProbe {
 export async function probeAlpha(file: string): Promise<AlphaProbe> {
   const out = await run('ffprobe', ['-v', 'error', '-select_streams',
     'v:0', '-show_entries', 'stream=codec_name,pix_fmt:stream_tags',
-    '-of', 'json', file]);
+    '-of', 'json', resolve(file)]);
   const s = JSON.parse(out).streams?.[0];
   if (!s) throw new Error(`no video stream in ${file}`);
   const tags = s.tags ?? {};
