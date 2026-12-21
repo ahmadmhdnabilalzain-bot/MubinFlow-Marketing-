@@ -12371,6 +12371,82 @@
      "inline": false
     }
    }
+  },
+  {
+   "match": "skills/video-editing/performance-faces.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/performance-action.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/performance-prompts.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/performance-failures.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   }
  ]
 }

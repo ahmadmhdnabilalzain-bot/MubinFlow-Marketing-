@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14653090
+   "bytes": 14654472
   },
   "logo-and-identity/studies": {
    "files": 2252,
    "bytes": 11227498
   },
   "social-content/studies": {
-   "files": 2515,
-   "bytes": 12852649
+   "files": 2519,
+   "bytes": 12874318
   },
   "social-campaigns/studies": {
-   "files": 2686,
-   "bytes": 13807793
+   "files": 2690,
+   "bytes": 13829462
   },
   "website/order-steps": {
    "files": 60,
@@ -657,15 +657,15 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10376671
+   "bytes": 10377157
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10952253
+   "bytes": 10952739
   },
   "website/craft": {
    "files": 1705,
-   "bytes": 11082601
+   "bytes": 11083087
   },
   "logo-and-identity/craft": {
    "files": 904,
@@ -676,12 +676,12 @@
    "bytes": 6592361
   },
   "ugc-photo-video/craft": {
-   "files": 1473,
-   "bytes": 9980551
+   "files": 1477,
+   "bytes": 10002160
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5499151
+   "bytes": 5500533
   },
   "seo-geo/studies": {
    "files": 829,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "a69a6f690d8af48c",
+   "1b6d5248052b3b75",
    "rules",
-   212668
+   213145
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "a8cf6bcc2d5a68bb",
+     "2e1f45eaf3d17c20",
      "order-steps",
      13679
     ]
@@ -32435,9 +32435,9 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "a72118aa5d89a106",
+     "71dd3ab8b20ded54",
      "craft",
-     10151
+     10637
     ],
     "model-parameters.md": [
      "Model parameters, dated",
@@ -32561,16 +32561,16 @@
     "video-from-image.md": [
      "Video from a still, or between frames",
      "Verified: 2026-12-20",
-     "1ccfbb4c3e05d3ae",
+     "4f24a6c983bc0182",
      "craft",
-     7359
+     7777
     ],
     "video-from-text.md": [
      "Requests for video from text",
      "Verified: 2026-12-20",
-     "d041295e758a8ab6",
+     "f5a4918ee5706c0c",
      "craft",
-     4689
+     5107
     ],
     "voice-arabic.md": [
      "Arabic and Gulf voice, names, numbers and dates",
@@ -43351,9 +43351,9 @@
     "SKILL.md": [
      "Video editing",
      "Used by the social media manager, graphic desig...",
-     "f397f20beb19ef70",
+     "4b99c2379715f6c1",
      "craft",
-     8674
+     9116
     ],
     "arabic-titles.md": [
      "Arabic and bilingual titles",
@@ -43618,6 +43618,34 @@
      "craft",
      6082
     ],
+    "performance-action.md": [
+     "Action beats and body physics for generated mov...",
+     "Verified: 2026-12-21",
+     "f3f3097fba0aaf55",
+     "craft",
+     5581
+    ],
+    "performance-faces.md": [
+     "Face, gaze, blink and breath for generated people",
+     "Verified: 2026-12-21",
+     "99e0202791b9ea83",
+     "craft",
+     6532
+    ],
+    "performance-failures.md": [
+     "Performance failure signs: the review checks fo...",
+     "Verified: 2026-12-21",
+     "08dddd4073ee3d45",
+     "craft",
+     4181
+    ],
+    "performance-prompts.md": [
+     "Saying performance in a prompt: Muse Video 2.0...",
+     "Verified: 2026-12-21",
+     "7be9dc29f083c9c3",
+     "craft",
+     3551
+    ],
     "problem-solving.md": [
      "Problem-solving",
      "Read when footage is limited, audio is flawed,...",
@@ -43663,9 +43691,9 @@
     "sources.md": [
      "Sources",
      "audio signals",
-     "a159f6e4a42360a5",
+     "aa50a09f5d155591",
      "studies",
-     19635
+     21017
     ],
     "storytelling.md": [
      "Storytelling judgement",
