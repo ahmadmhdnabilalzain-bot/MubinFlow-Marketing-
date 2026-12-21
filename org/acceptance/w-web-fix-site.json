@@ -18,9 +18,9 @@
  "visual": "n/a",
  "review": "lead read",
  "gaps": [
-  "font LCP on WebGL pages measured only on software GL",
+  "font LCP on WebGL pages: software GL only",
   "wrapLines splits quoted CSS strings",
-  "ledger-map entries for the new gate checks"
+  "ledger-map entries for new gate checks"
  ],
  "status": "done"
 }
