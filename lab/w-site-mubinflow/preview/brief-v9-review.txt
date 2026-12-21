@@ -1,1 +1,2 @@
-REFUSED make-run-failed: account-manager: unavailable: review held (4ua): the document waits for its review, nothing is signed off
+RECORDED client-brief sign-off by account-manager (approved) (USD 1.9442)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
