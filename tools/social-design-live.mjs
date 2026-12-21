@@ -51,10 +51,12 @@ const agents = { ...real,
   write: async (...a) => { log.winners = a[4]; const r = await real.write(
     ...a); log.writes = r; return r; },
   repair: async (b, p, why, cat) => { log.repairs.push({ why });
+    console.log(`REPAIR ${p.day}: ${why.join(' / ').slice(0, 600)}`);
     return real.repair(b, p, why, cat); },
   seat: async (b, p, who, film, pics) => { const r = await real.seat(b, p,
     who, film, pics); log.verdicts.push({ day: p.day, seat: who,
-    answer: r }); return r; } };
+    answer: r }); console.log(`SEAT ${who} ${p.day}: ${JSON.stringify(r)
+    .slice(0, 600)}`); return r; } };
 
 const records = memoryRecords();
 await records.put('social-brand', `${C}/${O}`, spec.brand);
@@ -64,7 +66,7 @@ const art = (n) => { const f = path.join(work, `art-${n}.png`);
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i',
     `gradients=s=1080x1350:c0=${spec.art[n % spec.art.length][0]}:c1=${
       spec.art[n % spec.art.length][1]}:c2=${spec.art[0][1]}:n=3:seed=${
-      n + 3}:speed=0.01,noise=alls=12:allf=t,format=rgb24`,
+      n + 3}:speed=0.01,format=rgb24`,
   '-frames:v', '1', f]); return fs.readFileSync(f); };
 let drawn = 0;
 const wiring = await socialOrderWiring({ records, model, agents,
@@ -100,7 +102,7 @@ for (const p of await socialPieces(records, C, O)) {
   if (p.status === 'waiting') await recordSocialAct(records, C, O,
     { piece: p.id, kind: 'approve' }, new Date(now).toISOString());
 }
-for (let i = 0; i < 10 && !(rec = await state()).done; i++) {
+for (let i = 0; i < 4 && !(rec = await state()).done; i++) {
   await tick(); now += 6 * HOUR;
 }
 rec = await state();
@@ -121,10 +123,14 @@ const usage = fs.readdirSync(jobs).flatMap((j) => {
 });
 fs.writeFileSync(path.join(out, 'usage.jsonl'),
   usage.map((u) => JSON.stringify(u)).join('\n'));
-const door = usage.find((u) => u.packs?.length);
-say(`door: the writer's call carried ${door?.packs?.length ?? 0} packs; `
-  + `"Social design options" in them: ${JSON.stringify(
-    door?.packs ?? []).includes('social-design')}`);
+const door = usage.find((u) => u.pool?.segments?.length);
+const segs = door?.pool.segments.map((g) => `${g.id}@${g.sha.slice(0, 8)}`)
+  ?? [];
+const inRules = fs.readFileSync(path.join(repo, 'pool/social-content/rules'
+  + '/skills/social-design/SKILL.md'), 'utf8').includes(
+  '# Social design options');
+say(`door: the writer's call carried the segments ${segs.join(', ')}; the `
+  + `rules segment holds "Social design options": ${inRules}`);
 const total = usage.filter((u) => u.outcome === 'ok')
   .reduce((n, u) => n + Number(u.costUsd || 0), 0);
 say(`usage lines ${usage.length}; metered USD ${total.toFixed(4)}`);

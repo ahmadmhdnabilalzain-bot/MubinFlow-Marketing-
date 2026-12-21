@@ -99,8 +99,12 @@ async function loopOf(d, file, dir, id, brand) {
     brand.colours, fonts: { display: 'Inter', body: 'Inter', files: [{
       family: 'Inter', weight: 700, file: font('Inter-Bold.otf') }] } });
   const mp4 = path.join(dir, `${id}-loop.mp4`);
+  const at = d.loop.line.split(/\s+/);
+  const hot = (d.loop.accentWords ?? []).map((w) => typeof w === 'number'
+    ? w : at.findIndex((x) => x.toLowerCase().replace(/\W/g, '')
+      === String(w).toLowerCase().replace(/\W/g, ''))).filter((n) => n >= 0);
   await m.renderPiece(m.postLoop(tok, { headline: d.loop.line, image: file,
-    accentWords: d.loop.accentWords ?? [], duration: 4 }), tok, { out: mp4,
+    accentWords: hot, duration: 4 }), tok, { out: mp4,
     format: d.shape ?? '4:5', quality: 'looks',
     work: path.join(dir, `${id}-loop-work`) });
   const gif = m.makeGif(mp4, path.join(dir, `${id}-loop.gif`),

@@ -95,7 +95,8 @@ const Design = z.object({ family: z.string().optional(),
     ctas: z.array(z.string()).max(4),
     families: z.array(z.string()).max(3).optional() }).optional(),
   loop: z.object({ line: z.string().min(1).max(40),
-    accentWords: z.array(z.number()).optional() }).optional(),
+    accentWords: z.array(z.union([z.number(), z.string()])).optional() })
+    .optional(),
   people: z.object({ dress: z.string().optional() }).optional(),
   seed: z.number().optional() });
 const Piece = z.object({ kind: z.enum(["post", "carousel", "story",

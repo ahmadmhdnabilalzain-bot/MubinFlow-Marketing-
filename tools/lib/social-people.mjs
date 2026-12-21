@@ -150,7 +150,9 @@ export function falDoor({ job, dir, planId, ...d }) {
     const ctx = { client: 'agency', key: 'x', http: d.http ?? u.gatedHttp,
       timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-      references: [], planId: pid ?? planId };
+      references: [], planId: pid ?? planId, checklist: d.checklist
+        ?? (await import('./plan-guidelines.mjs')).guidelinesOf(
+          d.premake).files };
     const got = await u.withUsage({ job, step: `social-people-${stage}`,
       role: 'media-generation', service: 'social-content',
       planId: pid ?? planId }, () => (d.run ?? m.runFalOp)(ctx, op));

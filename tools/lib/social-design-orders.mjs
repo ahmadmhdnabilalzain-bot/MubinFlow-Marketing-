@@ -3,9 +3,17 @@
 // client's own words for the looks a designed post can have. The
 // results of earlier ads are a labelled fixture (no ad account was
 // touched, LEDGER 4uo).
-const row = (i, impressions, clicks, conversions, traits, frequency = 1.4)
-  => ({ adId: `fx-${i}`, network: 'meta', variantId: null, currency: 'AED',
-    spend: 120, impressions, clicks, conversions, frequency, traits });
+const row = (i, impressions, clicks, conversions, traits,
+  frequency = 1.4) => ({ adId: `fx-${i}`, network: 'meta',
+    variantId: null, currency: 'AED', spend: 120, impressions, clicks,
+    conversions, frequency, traits });
+
+// the proof's pictures are drawn in code, so the brief says so and the
+// writer describes what is there (4tr: no photograph is made here)
+const ART = 'The pictures for this order are our own colour-field '
+  + 'artwork, smooth abstract gradients, not photographs: '
+  + 'describe each picture as that artwork, never as a real place or '
+  + 'person.';
 
 export const liveOrders = {
   a: { client: 'souq-keepsakes', count: 5, art: [['#e8b04a', '#7a3b1d'],
@@ -21,9 +29,9 @@ export const liveOrders = {
       + 'one post that tests two headlines against two buttons; one '
       + 'meme-style caption post; one post that also works as a '
       + 'landscape picture for LinkedIn; a little hand-drawn doodle over '
-      + 'one picture; a looping animated post for Friday; and our '
-      + 'invented shop-keeper character, not a real person, wrapping '
-      + 'gifts in two of the posts. Use what our earlier ads taught us.',
+      + 'one picture; and a looping animated post for Friday. Use what '
+      + 'our earlier ads taught us. '
+      + ART,
     tone: 'warm, local, a little playful' },
   performance: [
     row(1, 9200, 410, 22, { hook: 'proof', cta: 'visit', family: 'hearth' }),
@@ -36,7 +44,7 @@ export const liveOrders = {
       3.6)] },
   b: { client: 'marina-nest', count: 2, art: [['#9ec3d9', '#274b63'],
     ['#e6d3a3', '#5b6a3c']],
-  brand: { name: 'Marina Nest Properties', handle: '@marinanest.ae',
+  brand: { name: 'Marina Nest Properties', handle: 'marinanest.example',
     colours: { ground: '#f2f5f7', ink: '#16232e', accent: '#1b5e8c' } },
   brief: { business: 'Marina Nest Properties',
     sector: 'property agency, Dubai Marina',
@@ -47,7 +55,7 @@ export const liveOrders = {
       + 'phone and web footer. The listing details are: sale flat 2 beds, '
       + '2 baths, 1,150 sq ft, 1 parking, AED 1,950,000; rent flat 1 bed, '
       + '1 bath, 780 sq ft, 1 parking, AED 98,000 a year. Phone '
-      + '+971 4 000 0000, web marinanest.example.',
+      + '+971 4 000 0000, web marinanest.example. ' + ART,
     tone: 'clear, trustworthy, plain' },
   performance: [] },
 };

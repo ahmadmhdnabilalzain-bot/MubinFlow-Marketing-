@@ -65,6 +65,7 @@ async function render({ prompt, ratio, job, dir, planId }) {
   if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
   const c = { client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
+    checklist: (await import('./plan-guidelines.mjs')).guidelinesOf().files,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   const got = await withUsage({ job, step: 'social-picture',
     role: 'media-generation', planId },

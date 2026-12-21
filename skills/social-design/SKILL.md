@@ -87,7 +87,9 @@ photograph with a caption.
   to action by family, at most 12, each labelled so a later report reads
   which trait won. Use it when the client wants to test, not for every post.
 - loop: { line, accentWords }. A four-second animated post (a GIF and an
-  MP4) with a line of at most 40 characters rising over the finished post.
+  MP4) with a line of at most 40 characters rising over the finished post;
+  accentWords are the words of the line to set in the accent colour, as the
+  words themselves or zero-based positions.
 - people: { dress }. The picture shows one invented adult, never a real
   person, in modest dress (smart-modest, casual-modest, abaya, kandura,
   apron). Posts of one
