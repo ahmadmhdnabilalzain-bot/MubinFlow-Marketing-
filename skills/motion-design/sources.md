@@ -1541,7 +1541,8 @@ pages refused automated access; every Adobe fact is tagged
 - retrieved: 2026-12-16
 - tier: X
 - supports: the idea of measured motion checks and a 36-frame contact
-  sheet; idea source only, no code or wording copied
+  sheet; idea source only, no code or wording copied; also the timing
+  trials of the transition timings, the pace and export reviews
 
 ## S17819
 - title: Shot recipe libraries (idea sources: video-shotcraft, Apache-2.0;

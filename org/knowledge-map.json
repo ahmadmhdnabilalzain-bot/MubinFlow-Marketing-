@@ -12060,6 +12060,32 @@
      "segment": "order-steps"
     }
    }
+  },
+  {
+   "match": "skills/video-editing/pace-review.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/export-review.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
