@@ -66930,9 +66930,9 @@
    "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
-    "`refuse` for a need the suite cannot meet [S19]. ⏎ ",
-    "engine's answers carry `draft: true` and are never ",
-    "delivered [S19]."
+    "`freeze`, `join`, `clean`, `key`, or `refuse` for a need ",
+    "the suite ⏎ engine's answers carry `draft: true` and are ",
+    "never delivered [S19]."
    ],
    "check": "review",
    "reasonKey": "guidance",

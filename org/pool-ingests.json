@@ -7144,7 +7144,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 1,
@@ -7155,7 +7155,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 1,
@@ -7164,7 +7164,10 @@
     "8": 0,
     "10": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/motion-design/SKILL.md",
@@ -8135,7 +8138,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 2,
@@ -8149,7 +8152,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 2,
@@ -8162,7 +8165,8 @@
     "12": 0
    },
    "prefixChanged": [
-    "social-content"
+    "social-content",
+    "ugc-photo-video"
    ]
   },
   {
@@ -8173,7 +8177,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 2,
@@ -8187,7 +8191,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 2,
@@ -8200,7 +8204,9 @@
     "12": 0
    },
    "prefixChanged": [
-    "social-campaigns"
+    "social-campaigns",
+    "social-content",
+    "ugc-photo-video"
    ]
   },
   {
@@ -8498,7 +8504,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -8512,7 +8518,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -8524,7 +8530,10 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/video-editing/SKILL.md",
@@ -8534,7 +8543,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -8548,7 +8557,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -8560,7 +8569,10 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/video-editing/SKILL.md",
@@ -8570,7 +8582,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -8584,7 +8596,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -8596,7 +8608,10 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/web-blocks/SKILL.md",
@@ -13501,13 +13516,13 @@
   },
   {
    "file": "skills/video-editing/SKILL.md",
-   "sha": "f397f20beb19ef70",
+   "sha": "9fc018a86181bc3a",
    "service": "social-content",
    "segment": "craft",
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -13521,7 +13536,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -13533,17 +13548,20 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/video-editing/SKILL.md",
-   "sha": "f397f20beb19ef70",
+   "sha": "9fc018a86181bc3a",
    "service": "social-campaigns",
    "segment": "craft",
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -13557,7 +13575,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -13569,17 +13587,20 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/video-editing/SKILL.md",
-   "sha": "f397f20beb19ef70",
+   "sha": "9fc018a86181bc3a",
    "service": "ugc-photo-video",
    "segment": "craft",
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -13593,7 +13614,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -13605,7 +13626,10 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/media-generation/still-requests.md",
@@ -16245,6 +16269,85 @@
    },
    "prefixChanged": [
     "website"
+   ]
+  },
+  {
+   "file": "skills/video-editing/edit-bench-steps.md",
+   "sha": "d3499cfa6ba94941",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 2,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/film-editor/tools.md",
+   "sha": "179cb3476c3a28a3",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "ugc-photo-video"
    ]
   }
  ]

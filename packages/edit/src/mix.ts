@@ -2,6 +2,7 @@
 // item of the sound tracks, laid at their places with their levels,
 // into one mix. The studio then mixes that as one bed and sets the
 // film's loudness; nothing here claims a loudness target is met.
+import { cleanChain } from "./clean";
 import { ffmpeg } from "./ff";
 import type { Placed } from "./layout";
 import type { SourceInfo } from "./probe";
@@ -49,6 +50,7 @@ export async function mixSound(t: Timeline, placed: Placed[],
     if (!heard) continue;
     const len = (c.out - c.in);
     const chain = [`atrim=${f3(c.in)}:${f3(c.out)}`, "asetpts=PTS-STARTPTS",
+      ...(c.audio.clean ? cleanChain(c.audio.clean) : []),
       ...(c.reverse ? ["areverse"] : []), ...tempo(c.speed / 100)];
     shape(chain, { ...c.audio, length: len * 100 / c.speed,
       start: p.start / fps });

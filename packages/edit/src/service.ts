@@ -5,7 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import * as bench from "./bench";
 import { alignByEnvelope, beatGrid } from "./audio";
-import { cutOnBeat, order, remove, split, trim } from "./cut";
+import { cutOnBeat, freeze, order, remove, split, trim } from "./cut";
+import { setJoin } from "./joins";
 import { gradeSchema } from "./grade";
 import { lookAt } from "./look";
 import { writeCube } from "./lut";
@@ -127,6 +128,14 @@ Promise<Done | null> {
       op.smoothing));
     case "denoise": return done(await bench.denoise(t, e, op.clip,
       op.strength));
+    case "clean": {
+      const r = await bench.clean(t, e, op.clip, op.strength);
+      return done(r.change, { noiseFloorDb: Number(r.floorDb.toFixed(1)) });
+    }
+    case "key": {
+      const r = await bench.keyClip(t, e, op.clip, op.key);
+      return done(r.change, { screenShare: Number(r.coverage.toFixed(3)) });
+    }
     case "local": return done(await bench.localGrade(t, e, op.clip,
       op.mask, op.grade));
     case "look": return withLook(d, t, op, e, done);
@@ -166,6 +175,8 @@ async function cutting(d: EditDeps, t: Timeline, op: TryIn["op"],
     case "trim": return ok(trim(t, op.clip, { ...(op.in !== undefined
       ? { in: op.in } : {}), ...(op.out !== undefined
       ? { out: op.out } : {}) }));
+    case "freeze": return ok(freeze(t, op.clip, op.at, op.seconds));
+    case "join": return ok(setJoin(t, op.clip, op.kind, op.seconds));
     case "order": return ok(order(t, op.clips));
     case "remove": return ok(remove(t, op.clip));
     case "choose": return ok(recordChoice(t, { shot: op.shot,
