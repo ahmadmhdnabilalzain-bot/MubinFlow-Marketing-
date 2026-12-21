@@ -47,5 +47,6 @@ Done when: the harness runs all scenarios and the numbers are in
 docs/plan/capacity.md and docs/verification/capacity.txt; the
 fairness and capacity tests pass; any setting change has a test.
 
+Lean rules: `docs/briefs/attachments/lean-rules.md`.
 Branch `claude/w-capacity`; push there only; no pull request. Time
 limit 150 minutes. Report: the numbers, the limit, the changes.
