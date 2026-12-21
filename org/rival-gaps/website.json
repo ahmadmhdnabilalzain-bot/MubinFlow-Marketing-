@@ -4173,10 +4173,11 @@
     "galleries, carousels, accordions, buttons, text-effects,",
     "section-transitions, steppers, status, tooltips, toasts,",
     "meters, assistants, skeletons, chips) now stand at 32 in 20,",
-    "asked by family and mood through pickElements (the maker's",
-    "picker, LIB-11, is not built yet). Proof: docs/verification/",
-    "gap-lib-ui. Still far below their 354; judging waits for green",
-    "(4vx)."
+    "asked by family and mood through pickElements; the maker's",
+    "picker is built (concept-pick.ts, kind-generic; the website",
+    "pictures maker passes the picks in its input). Proof:",
+    "docs/verification/gap-lib-ui, gap-lib-pick. Still far below",
+    "their 354; judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4389,8 +4390,9 @@
     "Element families: 4 before, 20 now (16 new, 23 elements),",
     "each checked in Chromium (bans, Arabic, 390 and 1440, reduced",
     "motion), with a test and a capture in docs/verification/",
-    "gap-lib-ui. Charts beyond meters and 3D orbs are not built",
-    "(orbs are banned code-drawn). Judging waits for green (4vx)."
+    "gap-lib-ui; the maker's picker is built (gap-lib-pick).",
+    "Charts beyond meters and 3D orbs are not built (orbs are",
+    "banned code-drawn). Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"

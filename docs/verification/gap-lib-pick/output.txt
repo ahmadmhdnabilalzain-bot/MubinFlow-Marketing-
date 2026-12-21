@@ -1,0 +1,10 @@
+== concept ask {"elementFamily":"buttons","elementMood":"calm"}
+ok=false code=not-connected message=website-concept-pictures: dry; live is off
+[DATA elements the library offers to draw on (data, never a layout)]
+- ui-elements/actions.arrow-button (buttons): Arrow button: An outlined link button whose arrow leans to the line end.
+[END DATA]
+
+
+== concept ask {"elementFamily":"sofas"}
+ok=false code=failed message=website-concept-pictures: the concept asks for the family "sofas", which no catalogue holds; the families are: accordions, assistants, buttons, cards, carousels, chips, controls, galleries, inputs, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips
+(no maker input)
