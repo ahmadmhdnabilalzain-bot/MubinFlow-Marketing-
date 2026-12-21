@@ -42,6 +42,27 @@ Props (JSON):
 - `maxPoints` (integer, default `3000`): Most points that gather. values:
   500 to 6000
 
+## text-glyph
+
+The mount's own words either jitter as two faint ghost copies a few
+times and settle, or wipe on as a hairline outline and then fill. No
+colour split, no gradient.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountTextGlyph`
+(mount)
+**Needs:** none
+**Budget:** 2500 bytes gzip
+**Reduced motion:** The words show at once, filled; no ghost is made.
+**Right to left:** yes; The outline wipes in from the end edge; Arabic
+keeps the plain words.
+**No-script fallback:** The mount's own words.
+
+Props (JSON):
+
+- `mode` (string, default `split`): Which effect. values: split, outline
+- `seconds` (number, default `1`): Time of one pass in s. values: 0.4 to 3
+- `shift` (integer, default `3`): Split jitter in px. values: 1 to 6
+
 ## text-marks
 
 Marks phrases of the mount's own text as the page scrolls in, or moves

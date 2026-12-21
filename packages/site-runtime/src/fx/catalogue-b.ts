@@ -1,6 +1,6 @@
 // Descriptors for the fx effects of the order maker, part two: paper,
 // site utilities, text and the camera. See catalogue-a.ts.
-import { num, obj, pick, str, type WebBlockDescriptor }
+import { bool, num, obj, pick, str, type WebBlockDescriptor }
   from "../web-blocks";
 
 const PKG = "@payroll/marketing-site-runtime";
@@ -104,6 +104,22 @@ export const FX_B: WebBlockDescriptor[] = [
     rtl: { supported: true, how: "The text keeps the page direction." },
     fallback: "The mount's own words, still selectable. " + GL,
     needs: ["none"] },
+  { id: "text-glyph", package: PKG, family: "text", kind: "mount",
+    mount: "mountTextGlyph",
+    what: "The mount's own words either jitter as two faint ghost " +
+      "copies a few times and settle, or wipe on as a hairline outline " +
+      "and then fill. No colour split, no gradient.",
+    props: obj({
+      mode: pick("split", ["split", "outline"], "Which effect"),
+      seconds: num(1, 0.4, 3, "Time of one pass in s"),
+      shift: num(3, 1, 6, "Split jitter in px", "integer"),
+    }),
+    budget: { gzipBytes: 2500 },
+    reducedMotion: "The words show at once, filled; no ghost is made.",
+    rtl: { supported: true, how: "The outline wipes in from the end " +
+      "edge; Arabic keeps the plain words." },
+    fallback: "The mount's own words.",
+    needs: ["none"] },
   { id: "text-marks", package: PKG, family: "text", kind: "mount",
     mount: "markPhrase",
     what: "Marks phrases of the mount's own text as the page scrolls " +
@@ -133,6 +149,25 @@ export const FX_B: WebBlockDescriptor[] = [
     reducedMotion: "The first phrase shows; no swapping.",
     rtl: { supported: true, how: "The flip turns the other way in dir=rtl." },
     fallback: "The phrases as a plain list.",
+    needs: ["none"] },
+  { id: "live-cursors", package: PKG, family: "interact", kind: "mount",
+    mount: "mountLiveCursors",
+    what: "Visitors on the same page see each other's pointers as small " +
+      "rings that glide; no names, no storage, off until the order " +
+      "turns it on and the site's own host runs the relay.",
+    props: obj({
+      on: bool(false, "Off by default; true turns the cursors on"),
+      relay: str("/mf-presence", "Path of the relay on the site's own " +
+        "host", { pattern: "^/[a-z0-9/_-]{1,40}$", minLength: 2,
+        maxLength: 41 }),
+      max: num(8, 1, 12, "Most other cursors drawn at once", "integer"),
+      lang: LANG,
+    }),
+    budget: { gzipBytes: 3000, frameMs: 4 },
+    reducedMotion: "Off: no ring is drawn, nothing is sent or heard.",
+    rtl: { supported: true, how: "Positions are shares of the box and " +
+      "mirror with dir; the button sits at the end edge." },
+    fallback: "The mount's own content, with no rings and no button.",
     needs: ["none"] },
   { id: "webcam-grid", package: PKG, family: "camera", kind: "mount",
     mount: "mountWebcamGrid",

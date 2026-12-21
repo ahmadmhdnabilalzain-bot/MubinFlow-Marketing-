@@ -1,6 +1,6 @@
-// Glitch, draw-on outline and gradient sheen text (cap-map TX08, TX09).
-// Registration in the block catalogue waits for capc-wire.
+// A mono split and an outline-then-fill for text (cap-map TX08, TX09).
+// The gradient sheen is not built: gradient text is banned (4se C).
 export * from "./plan";
-export * from "./glitch";
-export * from "./draw-on";
-export * from "./sheen";
+export * from "./split";
+export * from "./outline-fill";
+export * from "./mount";

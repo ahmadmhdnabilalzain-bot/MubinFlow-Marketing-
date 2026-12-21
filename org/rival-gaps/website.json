@@ -5880,12 +5880,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
-    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+    "Closed 2026-12-21: built as a mono split (two ghost copies of the",
+    "words in the text's own colour, no pink or cyan), entered as the block",
+    "text-glyph (mode split); a stand-in order's concept places it; free",
+    "build and capture. The colour (RGB) split is not built: neon, barred",
+    "by 4sd s2. Unit capc-text-glyph: docs/verification/capc-text-",
+    "glyph.txt; reach: docs/verification/gap-ban-fit-a.txt; tests:",
+    "tools/web-orders.test.mjs, tools/web-assemble-fx.test.mjs."
    ],
    "unit": "capc-text-glyph",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-a.txt"
   },
   {
    "id": "website.reactbits.tx09",
@@ -5904,9 +5909,11 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
-    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+    "Open: the draw-on then fill is built, with no SVG (CSS outline wipe",
+    "then fill) and entered as the block text-glyph (mode outline); proof:",
+    "docs/verification/gap-ban-fit-a.txt. The gradient sheen is not built:",
+    "gradient text is barred by 4se C (gate gradient-text). Unit capc-text-",
+    "glyph: docs/verification/capc-text-glyph.txt."
    ],
    "unit": "capc-text-glyph",
    "status": "open"
@@ -6009,13 +6016,28 @@
     ]
    },
    "ours": [
-    "No path a maker can call (cap-map web-c, probe.txt)."
+    "The live-cursors block (off by default): visitors of one",
+    "page see each other's pointers as small rings. No names,",
+    "no storage, no tracking. A free relay of one Node file the",
+    "site's own host runs (packages/site-runtime/relay)."
    ],
    "gap": [
-    "Build owner:4uo: Live visitor cursors (multiplayer presence)."
+    "Closed 2026-12-21: built (W-GAP-CURSORS, owner:4uo). A",
+    "concept can ask for the block; the assembler places it only",
+    "with props.on true, refuses it left off or pointed off the",
+    "site, and the page policy gains no host. Two real browsers",
+    "saw each other's pointer; reduced motion, a touch screen, Do",
+    "Not Track and no script stayed off; no cookie or storage.",
+    "Not run: a real order through the maker (no paid run; a",
+    "concept-to-page order with a relay is the lead's to run).",
+    "Proof: docs/verification/w-gap-cursors.txt;",
+    "tests: tools/web-live-cursors.test.mjs,",
+    "tools/presence-relay.test.mjs, tools/web-presence-browser.test.mjs,",
+    "packages/site-runtime/src/fx/live-cursors."
    ],
    "unit": "owner:4uo",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-gap-cursors.txt"
   },
   {
    "id": "website.reactbits.cu07",
@@ -6144,12 +6166,16 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4sd s2). Unit capc-electric:",
-    "docs/verification/capc-electric.txt."
+    "Closed 2026-12-21: reworked to the bans (hairline stroke, no glow,",
+    "neutral palette), entered as the block electric, and a stand-in",
+    "order's concept places it; free build and capture. Unit capc-electric:",
+    "docs/verification/capc-electric.txt; reach: docs/verification/gap-ban-",
+    "fit-a.txt; tests: tools/web-orders.test.mjs, tools/web-assemble-",
+    "fx.test.mjs."
    ],
    "unit": "capc-electric",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-a.txt"
   },
   {
    "id": "website.aceternity.cp03",
