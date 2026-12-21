@@ -43,6 +43,40 @@ export type PickResult =
 const known = (get: (s: CatalogueSource) => string[]): string[] =>
   [...new Set([...SOURCES.values()].flatMap(get))].sort();
 
+/** The family and mood values the registered catalogues hold. */
+export const validAsk = (): { families: string[]; moods: string[] } => ({
+  families: known((s) => s.families()),
+  moods: known((s) => s.pick({}).flatMap((e) => e.mood)) });
+
+/** What a concept writer is told about the two fields. */
+export function askGuide(): string {
+  const v = validAsk();
+  return "Each concept names `elementFamily` (the family of library "
+    + `elements its first screens draw on: one of ${v.families.join(", ")})`
+    + ` and \`elementMood\` (one of ${v.moods.join(", ")}), chosen from `
+    + "its brief, in lower case.";
+}
+
+/** Faults of a concept's family and mood, in words. `required`: a
+ * missing field is a fault too (the concept step), not only a wrong one. */
+export function askProblems(concept: unknown, at: string,
+  required = false): string[] {
+  const ask = askOf(concept);
+  const v = validAsk();
+  const out: string[] = [];
+  const one = (name: string, val: string | undefined, list: string[]) => {
+    if (val === undefined) {
+      if (required) out.push(`${at}: name ${name}, one of ${list.join(", ")}`);
+    } else if (!list.includes(val)) {
+      out.push(`${at}: ${name} "${val}" is not held by any catalogue; `
+        + `use one of ${list.join(", ")}`);
+    }
+  };
+  one("elementFamily", ask.family, v.families);
+  one("elementMood", ask.mood, v.moods);
+  return out;
+}
+
 /** Elements by family and mood for a concept, from every catalogue. An
  * unknown family or mood is refused in words, never guessed. */
 export function pickForConcept(concept: unknown): PickResult {

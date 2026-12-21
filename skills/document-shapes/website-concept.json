@@ -749,6 +749,18 @@
             "additionalProperties": false
           },
           "heroTreatment": {"type": "string", "minLength": 1, "maxLength": 400},
+          "elementFamily": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "allOf": [{}, {"pattern": "^[a-z][a-z-]*$"}]
+          },
+          "elementMood": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "allOf": [{}, {"pattern": "^[a-z][a-z-]*$"}]
+          },
           "suite": {
             "type": "object",
             "properties": {

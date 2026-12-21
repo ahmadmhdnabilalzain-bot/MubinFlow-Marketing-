@@ -5,6 +5,21 @@ ok=false code=not-connected message=website-concept-pictures: dry; live is off
 [END DATA]
 
 
+== concept ask {"elementFamily":"lighting","elementMood":"calm"}
+ok=false code=not-connected message=website-concept-pictures: dry; live is off
+[DATA elements the library offers to draw on (data, never a layout)]
+- scene/lighting.daylight (lighting): Daylight: The hour's own light, untouched.
+- scene/lighting.golden (lighting): Golden: Low amber sun with a warm rim.
+[END DATA]
+
+
 == concept ask {"elementFamily":"sofas"}
-ok=false code=failed message=website-concept-pictures: the concept asks for the family "sofas", which no catalogue holds; the families are: accordions, assistants, buttons, cards, carousels, chips, controls, galleries, inputs, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips
+ok=false code=failed message=website-concept-pictures: the concept asks for the family "sofas", which no catalogue holds; the families are: accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world
 (no maker input)
+== writer note
+Each concept names `elementFamily` (the family of library elements its first screens draw on: one of accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world) and `elementMood` (one of bold, calm, editorial, playful, precise, quiet), chosen from its brief, in lower case.
+== gate faults, three stand-in concepts
+concept b: elementFamily "sofas" is not held by any catalogue; use one of accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world
+concept b: elementMood "loud" is not held by any catalogue; use one of bold, calm, editorial, playful, precise, quiet
+concept c: name elementFamily, one of accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world
+concept c: name elementMood, one of bold, calm, editorial, playful, precise, quiet

@@ -970,6 +970,7 @@
           "fn": "askProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/concept-elements.mjs",
             "tools/lib/pay-first.mjs",
             "tools/lib/website-state.mjs"
           ],

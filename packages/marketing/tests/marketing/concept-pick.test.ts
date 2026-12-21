@@ -3,9 +3,10 @@
 // kind joins by registering, with no edit to the picker.
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
-  askOf, clearCatalogues, pickForConcept, picksText, registerCatalogue,
+  askGuide, askOf, askProblems, clearCatalogues, pickForConcept, picksText, registerCatalogue,
   registeredKinds,
 } from "../../src/marketing/services/concept-pick";
+import { families, pick } from "../../../env-scenes/src/catalogue";
 import {
   elementFamilies, pickElements,
 } from "../../../ui-library/src/elements/catalogue";
@@ -79,4 +80,25 @@ describe("the concept picker", () => {
       .toEqual({ family: "buttons", mood: undefined });
     expect(askOf(null)).toEqual({ family: undefined, mood: undefined });
   });
+
+  it("a scene catalogue registers as a second kind and is picked", () => {
+    registerCatalogue({ kind: "scene", families, pick });
+    const r = pickForConcept({ elementFamily: "finish",
+      elementMood: "bold" });
+    if (!r.ok) throw new Error(r.message);
+    expect(Object.keys(r.picks)).toEqual(["scene"]);
+    expect(r.picks.scene.every((e) => e.family === "finish")).toBe(true);
+  });
+
+  it("checks a concept's two fields and tells the writer the values",
+    () => {
+      expect(askProblems({ elementFamily: "buttons",
+        elementMood: "calm" }, "c1", true)).toEqual([]);
+      expect(askProblems({ elementFamily: "sofas" }, "c1").join())
+        .toMatch(/c1: elementFamily "sofas" is not held/);
+      expect(askProblems({}, "c1")).toEqual([]);
+      expect(askProblems({}, "c1", true).join("\n"))
+        .toMatch(/name elementFamily[\s\S]*name elementMood/);
+      expect(askGuide()).toMatch(/elementFamily[\s\S]*buttons/);
+    });
 });

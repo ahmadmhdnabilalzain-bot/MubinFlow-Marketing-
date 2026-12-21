@@ -17,6 +17,7 @@ import { ourFive, theirFive } from '../concept-bench.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
 import { conceptGateFaults } from './concept-gates.mjs';
+import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { judgeSet } from './concept-distinct-judge.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
@@ -130,7 +131,8 @@ async function startOf(w, order, base, kept, extra, bench0, version,
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
     shared: makerShared(base.shared, order, kept, extra, bench0,
-      screens || 'none named', distinct0, directions) };
+      screens || 'none named', distinct0,
+      [directions, elementNote()].filter(Boolean).join('\n')) };
 }
 
 /** A refusal's whole reasons, written in full to the run folder; the

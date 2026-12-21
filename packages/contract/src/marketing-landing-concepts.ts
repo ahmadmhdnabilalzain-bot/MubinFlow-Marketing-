@@ -96,6 +96,10 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   lookAndFeel: text(1, 400),
   type: z.strictObject({ families: text(1, 200), scale: text(1, 200) }),
   heroTreatment: text(1, 400),
+  /** The library family and mood the makers draw elements from
+   * (LIB-11); checked against the catalogues by the concept gates. */
+  elementFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
+  elementMood: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
   suite: Suite,
   productAndWork: text(1, 400),
   screenIds: z.array(text(1, 80)).max(6),

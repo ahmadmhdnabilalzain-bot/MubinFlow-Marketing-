@@ -18,6 +18,7 @@ const run = async (c) => {
 const base = { palette: ['112233'], layout: ['hero'], heroTreatment:
   'glass', lookAndFeel: 'calm', centralIdea: 'a stand-in idea' };
 for (const ask of [{ elementFamily: 'buttons', elementMood: 'calm' },
+  { elementFamily: 'lighting', elementMood: 'calm' },
   { elementFamily: 'sofas' }]) {
   const r = await run({ ...base, id: ask.elementFamily, ...ask });
   console.log(`== concept ask ${JSON.stringify(ask)}`);
@@ -25,3 +26,12 @@ for (const ask of [{ elementFamily: 'buttons', elementMood: 'calm' },
   const t = r.plan?.task ?? '';
   console.log(t.slice(t.indexOf('[DATA elements')) || '(no maker input)');
 }
+
+// the concept step's gate: a concept must name a held family and mood
+const { elementAskFaults, elementNote } = await import(
+  '../../../tools/lib/concept-elements.mjs');
+console.log('== writer note\n' + elementNote());
+console.log('== gate faults, three stand-in concepts');
+console.log(elementAskFaults([{ id: 'a', elementFamily: 'buttons',
+  elementMood: 'calm' }, { id: 'b', elementFamily: 'sofas',
+  elementMood: 'loud' }, { id: 'c' }]).join('\n'));
