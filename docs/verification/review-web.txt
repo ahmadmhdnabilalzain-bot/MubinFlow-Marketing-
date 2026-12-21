@@ -50,7 +50,7 @@ Round 2 (lead's list):
   Tests: tools/review-web-paper.test.mjs (failed on the old code).
   Read with no finding: flap, flip, layer-stack renderer and canvas
   source, mockup-studio still and live/still.
-5 bg-retro frame time: 5 ms alone, passed twice alone; 18.2 ms only in the
+5 bg-retro frame time: passed twice run alone; 18.2 ms only in one
   full run when test files share the 4 CPUs on SwiftShader. A software-GL
   artefact. The 16.7 ms number is unchanged and held when
   MARKETING_HARDWARE_GL=1; software GL checks the logic (finite, positive

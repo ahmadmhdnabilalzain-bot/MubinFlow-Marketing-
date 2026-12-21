@@ -102,7 +102,7 @@ describe.each(KINDS)("%s on a real GPU", (kind) => {
         expect(r.p90).toBeGreaterThanOrEqual(r.median);
         // the number is a hardware figure: software GL (SwiftShader,
         // which serve.ts launches) shares the CPU with the other test
-        // files and reads 18 ms in a full run, 5 ms alone
+        // files and read 18.2 ms in one full run
         if (HARDWARE_GL) expect(r.median).toBeLessThan(BUDGET_MS);
       }
     });
