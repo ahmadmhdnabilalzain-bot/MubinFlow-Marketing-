@@ -1,8 +1,8 @@
 // The capacity check of the social order asks W-CAPACITY's model
 // (tools/lib/capacity.mjs) with the client's own split (LEDGER 4wm,
 // 4wn): an empty queue meets 24 hours; a queue of many paid months in
-// the same hour does not, and the first day moves to 72 hours after the
-// month is ready, with the reason. No live call: the model is a
+// the same hour does not, and the first day moves to 5 working days after
+// the month is ready, with the reason. No live call: the model is a
 // simulation.
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
@@ -32,9 +32,9 @@ describe("the capacity check uses the capacity model", () => {
     const c = check(P2, NOW);
     expect(c.ok).toBe(false);
     if (!c.ok) {
-      expect(c.firstDay > "2026-12-24").toBe(true);
+      expect(c.firstDay > "2026-12-28").toBe(true);
       expect(c.why).toMatch(/60 other months/);
-      expect(c.why).toMatch(/72 hours after it is ready/);
+      expect(c.why).toMatch(/5 working days after it is ready/);
     }
   }, 120_000);
   it("follows the client's split: all-cinematic is never quicker than "

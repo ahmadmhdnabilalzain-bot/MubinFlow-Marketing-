@@ -1,14 +1,18 @@
-// The social month's calendar (LEDGER 4wm, 4sa): the client picks the
-// first publishing day, never earlier than 72 hours after payment; the
+// The social month's calendar (LEDGER 4wm, 4sa, 4xb): the client picks
+// the first publishing day, never earlier than 5 UAE working days
+// after payment (Monday to Friday, no UAE public holiday); the
 // whole month is spread from that day by the package's per-week mix, at
 // times chosen per platform from the pack's best-time knowledge
 // (skills/social-media-manager/frameworks/best-time-to-post.md: two
 // main windows per platform, a third rotated on a test basis, the UAE
 // overlays). Every piece is also shared as a story. All times are Gulf
 // times (UTC+4, no daylight saving).
+import { addWorkingDays } from "./social-work-days";
+
 export const HOUR = 3_600_000;
 export const DAY = 24 * HOUR;
-export const FLOOR_HOURS = 72;
+/** Working days between payment and the earliest first day (4xb). */
+export const FIRST_DAY_WORKING_DAYS = 5;
 export const GULF = "Asia/Dubai";
 const GULF_MS = 4 * HOUR;
 export const WEEKS = 4;
@@ -55,19 +59,18 @@ export const addDays = (day: string, n: number): string =>
   new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString()
     .slice(0, 10);
 
-/** The first moment a month may begin: 72 hours after payment, or
- * later when the month is not ready sooner (`readyAt`, 4wm). */
-export const floorOf = (paidAt: string, readyAt?: string): string =>
-  new Date(Math.max(Date.parse(paidAt) + FLOOR_HOURS * HOUR,
-    readyAt ? Date.parse(readyAt) + FLOOR_HOURS * HOUR : 0)).toISOString();
-
-/** The earliest first day to offer: the Gulf date of the floor, or the
- * next when the floor is past the last window of that day. */
-export function earliestFirstDay(floor: string): string {
-  const day = gulfDay(floor);
-  return Date.parse(gulfInstant(day, LAST_WINDOW)) >= Date.parse(floor)
-    ? day : addDays(day, 1);
+/** The first moment a month may begin: the start of the Gulf day that
+ * is 5 UAE working days after payment, or after the month is ready
+ * when that is later (`readyAt`, 4wm, 4xb). */
+export function floorOf(paidAt: string, readyAt?: string): string {
+  const from = Math.max(Date.parse(paidAt),
+    readyAt ? Date.parse(readyAt) : 0);
+  return gulfInstant(addWorkingDays(gulfDay(from),
+    FIRST_DAY_WORKING_DAYS), "00:00");
 }
+
+/** The earliest first day to offer: the Gulf date of the floor. */
+export const earliestFirstDay = (floor: string): string => gulfDay(floor);
 
 /** Why a chosen first day is refused, in words, or null. */
 export function firstDayFault(day: string, floor: string,
@@ -80,13 +83,15 @@ export function firstDayFault(day: string, floor: string,
   if (day >= first) return null;
   return paid
     ? `Your first publishing day cannot be before ${first}: it must be `
-      + "at least 72 hours after your payment."
-    : "Your first publishing day must be at least 72 hours after you "
-      + `pay. If you pay now the earliest day is ${first}.`;
+      + "at least 5 working days after your payment "
+      + "(weekends and UAE public holidays do not count)."
+    : "Your first publishing day must be at least 5 working days after "
+      + "you pay (weekends and UAE public holidays do not count). If you "
+      + `pay now the earliest day is ${first}.`;
 }
 
 /** What the intake shows beside the date picker before payment. */
-export const BEFORE_PAYMENT = "72 hours after you pay";
+export const BEFORE_PAYMENT = "5 working days after you pay";
 
 /** The clock time for a piece on a platform and day: the two main
  * windows alternate, the third is rotated every fifth piece; a Friday
@@ -187,10 +192,39 @@ export function slotsOf(firstDay: string, mix: Mix, n: number):
 export type Planned = { platform: string; kind: string; form?: Form;
   film?: unknown; motion?: unknown };
 
+const isVideo = (p: Planned): boolean => ["motion", "cinematic"]
+  .includes(formOf(p));
+
+/** No video before `from` (4xa: its script deadline, its making and one
+ * working day of review). A video that falls earlier swaps days with
+ * the first static or carousel that falls on or after `from`, so the
+ * statics and carousels fill the first days; with none to swap, it is
+ * moved to `from`. */
+function videosLate(pieces: Planned[], out: Slot[], from: string,
+  floor: string, best?: Best) {
+  const src = (p: string): Slot["timeSource"] =>
+    best?.[p] && best[p]!.length >= 2 ? "account-insights" : "default";
+  const put = (i: number, day: string) => {
+    const p = pieces[i]!.platform;
+    out[i] = slotAt(day, timeFor(p, day, i, best), floor, src(p));
+  };
+  const free = pieces.map((_p, i) => i).filter((i) => !isVideo(pieces[i]!)
+    && out[i]!.day >= from).sort((a, b) => out[a]!.day < out[b]!.day
+    ? -1 : 1);
+  pieces.forEach((p, i) => {
+    if (!isVideo(p) || out[i]!.day >= from) return;
+    const j = free.shift();
+    if (j === undefined) return put(i, from);
+    const [di, dj] = [out[i]!.day, out[j]!.day];
+    put(i, dj); put(j, di);
+  });
+}
+
 /** A slot for every piece of the month: from `firstDay` (never before
- * `floor`), by the package's mix, at the platform's own window. */
+ * `floor`), by the package's mix, at the platform's own window; no
+ * video before `videoFrom` when it is given (4xa). */
 export function planMonth(pieces: Planned[], firstDay: string,
-  floor: string, best?: Best): Slot[] {
+  floor: string, best?: Best, videoFrom?: string): Slot[] {
   const forms = pieces.map(formOf);
   const weeks = weeksOf(forms);
   const out: Slot[] = new Array(pieces.length);
@@ -203,6 +237,7 @@ export function planMonth(pieces: Planned[], firstDay: string,
         best?.[p] && best[p]!.length >= 2 ? "account-insights" : "default");
     });
   }
+  if (videoFrom) videosLate(pieces, out, videoFrom, floor, best);
   return out;
 }
 

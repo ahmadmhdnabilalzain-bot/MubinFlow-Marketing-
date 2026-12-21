@@ -15,10 +15,10 @@ import { MIX1, MIX2, monthRig } from "./social-month-kit";
 
 describe("the month is shown whole", () => {
   it("package 2: 30 pieces made, shown at once with one email", async () => {
-    const r = monthRig({ mix: MIX2, firstDay: "2026-12-26" });
+    const r = monthRig({ mix: MIX2, firstDay: "2026-12-28" });
     await r.tick();
     expect(r.calls.make).toBe(1);
-    expect(r.calls.firstDay).toBe("2026-12-26");
+    expect(r.calls.firstDay).toBe("2026-12-28");
     const st = (await r.state())!;
     expect(st.pieces).toHaveLength(30);
     const shown = new Set(st.pieces.map((p) => p.shownAt));
@@ -32,20 +32,20 @@ describe("the month is shown whole", () => {
       expect(p.hashtags!.length).toBeGreaterThan(0);
       expect(p.publishAt).toBeTruthy();
       expect(p.day).toBe(gulfDay(p.publishAt!));
-      expect(p.day >= "2026-12-26").toBe(true);
+      expect(p.day >= "2026-12-28").toBe(true);
     }
-    expect(st.pieces[0]!.day).toBe("2026-12-26");
+    expect(st.pieces[0]!.day).toBe("2026-12-28");
   });
   it("package 1: 16 pieces across four weeks", async () => {
-    const r = monthRig({ mix: MIX1, firstDay: "2026-12-26" });
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     await r.tick();
     const st = (await r.state())!;
     expect(st.pieces).toHaveLength(16);
     const days = st.pieces.map((p) => p.day).sort();
-    expect(days[15]! <= "2027-01-22").toBe(true);
+    expect(days[15]! <= "2027-01-25").toBe(true);
   });
   it("the deadline is recorded 24 hours after payment", async () => {
-    const r = monthRig({ mix: MIX1, firstDay: "2026-12-26" });
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     await r.tick();
     const m = (await r.state())!.making!;
     expect(Date.parse(m.deadline) - Date.parse(m.paidAt))
@@ -135,12 +135,12 @@ describe("a piece not approved by its slot moves", () => {
   it("is not published; it moves to the next free slot and the client "
     + "is told", async () => {
     // a regulated client: silence never approves (4ry)
-    const r = monthRig({ mix: MIX1, firstDay: "2026-12-24" });
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     r.facts.regulated = true;
     await r.tick();
     const first = (await r.state())!.pieces[0]!;
     const was = first.publishAt!;
-    r.hours(80); await r.tick(); // past the first slot
+    r.hours(200); await r.tick(); // past the first slot
     const now = (await r.state())!.pieces[0]!;
     expect(now.status).toBe("waiting");
     expect(now.moved).toBe(1);
@@ -154,11 +154,11 @@ describe("a piece not approved by its slot moves", () => {
     expect(story.publishAt).toBe(now.storyAt);
   });
   it("an approved piece is left to its slot", async () => {
-    const r = monthRig({ mix: MIX1, firstDay: "2026-12-24" });
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     await r.tick();
     r.acts.push({ id: "a1", piece: "p1", kind: "approve", at: "" });
     await r.tick();
-    r.hours(80); await r.tick();
+    r.hours(200); await r.tick();
     const p = (await r.state())!.pieces[0]!;
     expect(p.moved).toBeUndefined();
   });
@@ -173,19 +173,19 @@ describe("the first day, from intake to payment", () => {
       sector: "bakery", goals: "orders", tone: "warm", days: [] });
     return rec;
   }
-  it("before payment: 72 hours after you pay, earlier day refused",
+  it("before payment: 5 working days after you pay, earlier day refused",
     async () => {
       const rec = await opened();
       const now = "2026-12-21T08:00:00.000Z";
       const o = await offerFirstDay(rec, "c", "o", now);
-      expect(o.note).toBe("72 hours after you pay");
-      expect(o.earliest).toBe("2026-12-24");
+      expect(o.note).toBe("5 working days after you pay");
+      expect(o.earliest).toBe("2026-12-28");
       const no = await setFirstDay(rec, "c", "o", "2026-12-22", now);
       expect(no.ok).toBe(false);
-      const yes = await setFirstDay(rec, "c", "o", "2026-12-28", now);
-      expect(yes).toEqual({ ok: true, day: "2026-12-28" });
+      const yes = await setFirstDay(rec, "c", "o", "2026-12-30", now);
+      expect(yes).toEqual({ ok: true, day: "2026-12-30" });
     });
-  it("after payment the floor is the payment time plus 72 hours",
+  it("after payment the floor is 5 working days after the payment",
     async () => {
       const rec = await opened();
       await markSocialPaid(rec, "c", "o", { order: "o", paid: true,
@@ -194,8 +194,8 @@ describe("the first day, from intake to payment", () => {
       const later = "2026-12-22T08:00:00.000Z";
       const o = await offerFirstDay(rec, "c", "o", later);
       expect(o.paid).toBe(true);
-      expect(o.earliest).toBe("2026-12-24");
-      expect((await setFirstDay(rec, "c", "o", "2026-12-23", later)).ok)
+      expect(o.earliest).toBe("2026-12-28");
+      expect((await setFirstDay(rec, "c", "o", "2026-12-25", later)).ok)
         .toBe(false);
     });
   it("planted: a queue that cannot meet 24 hours moves the day and "
@@ -205,10 +205,10 @@ describe("the first day, from intake to payment", () => {
     const o = await offerFirstDay(rec, "c", "o", now,
       { ahead: 100, perHour: 2 });
     expect(o.moved).toBe(true);
-    expect(o.earliest > "2026-12-24").toBe(true);
+    expect(o.earliest > "2026-12-28").toBe(true);
     const why = await rec.get<{ why: string }>(CAPACITY, "c/o");
-    expect(why!.why).toMatch(/72 hours after it is ready/);
-    const no = await setFirstDay(rec, "c", "o", "2026-12-24", now,
+    expect(why!.why).toMatch(/5 working days after it is ready/);
+    const no = await setFirstDay(rec, "c", "o", "2026-12-28", now,
       { ahead: 100, perHour: 2 });
     expect(no.ok).toBe(false);
   });
@@ -217,7 +217,7 @@ describe("the first day, from intake to payment", () => {
       const r = monthRig({ mix: MIX1, firstDay: "2026-12-22" });
       await r.tick();
       const st = (await r.state())!;
-      expect(st.firstDay).toBe("2026-12-24");
+      expect(st.firstDay).toBe("2026-12-28");
       expect(await r.keys()).toContain("month/first-day");
     });
 });

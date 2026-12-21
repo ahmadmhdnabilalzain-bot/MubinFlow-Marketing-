@@ -9,6 +9,7 @@ import { appLine } from "../../lib/app-lines";
 import { withBase } from "../../lib/base-path";
 import { day as dayLabel } from "../../lib/format";
 import type { Month } from "../../server/social-view";
+import { MonthPlan } from "./month-plan";
 import type { PieceState } from "@payroll/marketing-worker-service";
 
 type L = "en" | "ar";
@@ -112,10 +113,13 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
   </Card>;
 }
 
-export function MonthView({ order, month, lang, at, approve, comment }: {
+export function MonthView({ order, month, lang, at, approve, comment,
+  approveScript, editScript }: {
   order: string; month: Month; lang: L; note: string; at: string;
   approve: (f: FormData) => Promise<void>;
-  comment: (f: FormData) => Promise<void> }) {
+  comment: (f: FormData) => Promise<void>;
+  approveScript: (f: FormData) => Promise<void>;
+  editScript: (f: FormData) => Promise<void> }) {
   const shown = month.pieces.filter((p) => p.shownAt);
   const by = (i: string) => new Intl.DateTimeFormat(lang === "ar"
     ? "ar-AE-u-nu-latn" : "en-GB", { timeZone: "Asia/Dubai",
@@ -130,6 +134,8 @@ export function MonthView({ order, month, lang, at, approve, comment }: {
       <p>{w(lang, "progress", { made: m.made, total: m.total })}</p>
       <p className="app-t-small mt-1">{w(lang, "deadline",
         { by: by(m.deadline) })}</p></Card> : null}
+    <MonthPlan month={month} order={order} l={lang} at={at}
+      approve={approveScript} edit={editScript} />
     {shown.length === 0 ? <p data-testid="empty">{w(lang, "empty")}</p>
       : <>
         <Calendar month={{ ...month, pieces: shown }} l={lang} />

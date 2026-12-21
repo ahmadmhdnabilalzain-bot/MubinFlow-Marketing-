@@ -1,6 +1,7 @@
 "use server";
-// The client's two acts on a post of the month page (LEDGER 4wm, 4ry):
-// approve it, or ask a change (two rounds). Each goes through the
+// The client's acts on the month page (LEDGER 4wm, 4ry, 4xa): approve a
+// post or ask a change (two rounds); approve or edit a video's script.
+// Each goes through the
 // seat's own client; the answer comes back to the same post.
 import { redirect } from "next/navigation";
 import { withoutBase } from "../../../../lib/base-path";
@@ -23,5 +24,9 @@ async function act(f: FormData, a: Parameters<typeof actOn>[4]) {
 
 export const approveMonthPiece = async (f: FormData) =>
   act(f, { kind: "approve" });
+export const approveScript = async (f: FormData) =>
+  act(f, { kind: "script-approve" });
+export const editScript = async (f: FormData) =>
+  act(f, { kind: "script-edit", text: text(f, "text") });
 export const commentMonthPiece = async (f: FormData) =>
   act(f, { kind: "comment", text: text(f, "text") });

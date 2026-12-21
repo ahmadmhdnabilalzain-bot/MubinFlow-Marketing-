@@ -98,14 +98,14 @@ describe("the checks", () => {
     expect(piecesForPackage(2, 28)).toBe(30);
     expect(piecesForPackage(2, 90)).toBe(30);
   });
-  it("takes a first day 72 hours after now and package 2's split (4wm, "
+  it("takes a first day 5 working days after now and package 2's split (4wm, "
     + "4wn)", () => {
     const now = "2026-12-21T08:00:00.000Z";
     const p2 = { ...ok, package: 2 };
     const code = (i: object) => { const c = checkSocialForm(
       { ...p2, ...i } as never, now); return c.ok ? "ok" : c.code; };
-    expect(code({ firstDay: "2026-12-24" })).toBe("ok");
-    expect(code({ firstDay: "2026-12-23" })).toBe("bad-first-day");
+    expect(code({ firstDay: "2026-12-28" })).toBe("ok");
+    expect(code({ firstDay: "2026-12-25" })).toBe("bad-first-day");
     expect(code({ firstDay: "soon" })).toBe("bad-first-day");
     expect(code({ videoSplit: { motion: 6, cinematic: 10 } })).toBe("ok");
     expect(code({ videoSplit: { motion: 5, cinematic: 10 } }))
@@ -113,9 +113,9 @@ describe("the checks", () => {
     const c = checkSocialForm({ ...ok, videoSplit: { motion: 8,
       cinematic: 8 } } as never, now);
     expect(c).toMatchObject({ ok: false, code: "bad-split" });
-    const w = checkSocialForm({ ...p2, firstDay: "2026-12-23" } as never,
+    const w = checkSocialForm({ ...p2, firstDay: "2026-12-25" } as never,
       now);
-    if (!w.ok) expect(w.message).toMatch(/72 hours after you pay/);
+    if (!w.ok) expect(w.message).toMatch(/5 working days after you pay/);
   });
 });
 

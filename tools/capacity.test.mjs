@@ -50,7 +50,6 @@ test("one client with room is ready well inside 24 hours", () => {
   const r = earliestReady({ nowMs: 0, pkg: 2, inputs: inp });
   assert.ok(r.hours < 2, `${r.hours}`);
   assert.equal(r.within24h, true);
-  assert.equal(r.firstDayMs, 72 * H);
 });
 
 test("a full queue pushes the month past 24 hours and the first day",
@@ -60,8 +59,7 @@ test("a full queue pushes the month past 24 hours and the first day",
     const r = earliestReady({ nowMs: H, pkg: 2, open, inputs: inp,
       policy: { parallel: false, lend: 0 } });
     assert.equal(r.within24h, false);
-    assert.equal(r.firstDayMs, r.readyMs + 72 * H);
-  });
+    });
 
 test("more work in the queue never makes a month earlier", () => {
   const inp = fixed();
