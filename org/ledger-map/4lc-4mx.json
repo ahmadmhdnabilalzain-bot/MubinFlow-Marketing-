@@ -1491,12 +1491,14 @@
  {
   "id": "4rf",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/rules-4rf.test.mjs",
+   "test: 4rf: a pair the judge rates under the bar is sent back to be remade; a missing, stale or short record is refused",
+   "test: 4rf: planted violations are each caught",
    "packages/worker-service/tests/logo-order.test.ts",
    "tools/logo-routes.test.mjs"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: another five distinct concepts"
  },
  {
@@ -1520,8 +1522,12 @@
  {
   "id": "4rj",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/stripe-only.test.ts",
+   "lab/w-q-pay-first/planted-faults.txt",
+   "docs/verification/pay-first-run.txt"
+  ],
   "why": "owner: Stripe only for payment"
  },
  {
@@ -1534,12 +1540,13 @@
  {
   "id": "4rl",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "packages/marketing/tests/marketing/combo-chat.test.ts",
+   "test: 4rl: facts of the client's own never spend a round, in any order",
    "packages/worker-service/tests/logo-order.test.ts",
    "packages/worker-service/tests/logo-ports.test.ts"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: fact corrections outside the revision rounds"
  },
  {
@@ -1715,8 +1722,13 @@
  {
   "id": "4se",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/ui-bans-items.test.mjs",
+   "tools/model-door.test.mjs",
+   "test: judges carry every item code cannot see, and the question",
+   "test: prompt coverage: every agent carries every standard and item"
+  ],
   "why": "register: 17 of 41 items are code with a planted fault"
  },
  {
@@ -1989,8 +2001,13 @@
  {
   "id": "4tp",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-make.test.mjs",
+   "tools/pre-make.test.mjs",
+   "test: 4tp: no tool calls a maker host except through the door",
+   "test: 4tp: the door asks the pre-make gate before it sends a call"
+  ],
   "why": "register: 1 of 4 items are code with a planted fault"
  },
  {
@@ -2033,8 +2050,12 @@
  {
   "id": "4tv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs",
+   "test: planted: a knowledge file outside the map fails the check",
+   "tools/pool-audit-full.test.mjs"
+  ],
   "why": "New knowledge lands in a segment; audit before confirmation.",
   "note": "Pool is the one home; lead audit."
  },
@@ -2078,8 +2099,13 @@
  {
   "id": "4ua",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "tools/rules-debt2-pool.test.mjs",
+   "test: while the hold is on nothing becomes final (4ts)",
+   "test: the shipped config holds the review until the lead flips it"
+  ],
   "why": "gen-loop review switch held; nothing final while held.",
   "note": "Review step held until zero bugs."
  },

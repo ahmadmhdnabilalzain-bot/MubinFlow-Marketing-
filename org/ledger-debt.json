@@ -727,15 +727,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rf",
-  "grade": "missing",
-  "unit": "distinct-concepts",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rg",
   "grade": "missing",
   "unit": "silence-reminders",
@@ -745,27 +736,9 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rj",
-  "grade": "missing",
-  "unit": "stripe-only",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rk",
   "grade": "missing",
   "unit": "W-Q W-C",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rl",
-  "grade": "missing",
-  "unit": "W-Q",
   "plan": "build the rule and a failing test; due on the lead's plan",
   "files": [],
   "due": "2026-12-22",
@@ -793,15 +766,6 @@
   "id": "4rp",
   "grade": "missing",
   "unit": "concepts-after-pay",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rq",
-  "grade": "missing",
-  "unit": "no-third-set",
   "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",
@@ -886,17 +850,6 @@
   "plan": "pack rule for every visual agent, a code checker, judge criteria",
   "files": [
    "docs/standards/ui-bans.md"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
-  "id": "4se",
-  "grade": "missing",
-  "unit": "ui-bans",
-  "plan": "file ui-bans-2, wire packs, checker items, machine-made judge",
-  "files": [
-   "docs/standards/ui-bans-2.md"
   ],
   "due": "2026-12-21",
   "added": "2026-12-20"
@@ -1260,17 +1213,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4tp",
-  "grade": "missing",
-  "unit": "W-LIB",
-  "plan": "pre-make gate in every make tool; banned paths removed",
-  "files": [
-   "tools/lib/element-library.mjs"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
   "id": "4tq",
   "grade": "missing",
   "unit": "W-LIB",
@@ -1326,17 +1268,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4tv",
-  "grade": "missing",
-  "unit": "W-POOL",
-  "plan": "outside-map check; lead audit filed",
-  "files": [
-   "tools/knowledge-pool.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4tw",
   "grade": "missing",
   "unit": "W-POOL",
@@ -1376,17 +1307,6 @@
   "plan": "service on every seat call; refusal and scan",
   "files": [
    "tools/knowledge-pool.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ua",
-  "grade": "missing",
-  "unit": "W-LOOP",
-  "plan": "review held switch; held test",
-  "files": [
-   "tools/gen-loop.test.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -1491,32 +1411,10 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4us",
-  "grade": "missing",
-  "unit": "W-CACHE",
-  "plan": "owner rule on the pool; unit W-CACHE",
-  "files": [
-   "docs/plan/phases.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4ut",
   "grade": "missing",
   "unit": "FIX-MAP",
   "plan": "owner rule on the pool; unit FIX-MAP",
-  "files": [
-   "docs/plan/phases.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4uv",
-  "grade": "missing",
-  "unit": "W-INGEST",
-  "plan": "owner rule on the pool; unit W-INGEST",
   "files": [
    "docs/plan/phases.md"
   ],
