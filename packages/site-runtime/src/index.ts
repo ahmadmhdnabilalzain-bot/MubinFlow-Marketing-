@@ -126,3 +126,7 @@ export * as textCycle from "./fx/text-cycle";
 // capc-text-marks
 export * as fxTextMarks from "./fx/text-marks";
 export * as fxSiteUtils from "./fx/site-utils";
+export {
+  mountBeam, pathThrough, mirrorPathD, beamProgress,
+  type Beam, type BeamOptions,
+} from "./fx/path-scrub";
