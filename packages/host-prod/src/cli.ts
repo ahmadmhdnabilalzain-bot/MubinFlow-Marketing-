@@ -3,6 +3,7 @@
 // here deploys anything.
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { parseConfig } from "./config";
 // The rest of the host is loaded only by the commands that run it, so
 // `migrate` stays small enough for a 512 MB machine (W-STAGING).
@@ -24,7 +25,9 @@ if (cmd !== "migrate") {
     "../../../tools/lib/rerank-client.mjs");
   const { denseStartupCheck } = await import(
     "../../../tools/lib/hybrid.mjs");
-  await startupCheck(); denseStartupCheck();
+  // the index is at the repository root, not where pnpm runs us
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  await startupCheck(); denseStartupCheck({ root });
 }
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
