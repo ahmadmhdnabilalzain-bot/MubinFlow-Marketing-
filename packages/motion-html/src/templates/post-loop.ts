@@ -2,7 +2,7 @@ import type { Piece } from "../compose";
 import { anim, type Anim } from "../runtime";
 import { esc, type BrandTokens } from "../tokens";
 import { lineBreaks } from "./scene";
-import { clampDuration, dirFor, words, type Common } from "./util";
+import { clampDuration, dirFor, urlName, words, type Common } from "./util";
 
 export type PostLoopInput = {
   /** The headline revealed over the slide. */
@@ -10,11 +10,6 @@ export type PostLoopInput = {
   /** Zero-based word positions set in the accent colour. */
   accentWords?: number[];
 } & Common;
-
-/** The picture's file name as a URL path piece: # ? % and a quote in a
- * name must not act as URL or CSS syntax. */
-const urlName = (file: string): string => esc(encodeURIComponent(
-  file.split("/").pop()!).replace(/'/g, "%27"));
 
 const sizeOf = (chars: number): number =>
   chars <= 24 ? 9.5 : chars <= 40 ? 8 : 6.5;

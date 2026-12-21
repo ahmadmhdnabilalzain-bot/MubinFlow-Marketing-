@@ -106,6 +106,13 @@ describe("the listing's four-cell row", () => {
     expect(await cells(CELLS_EN)).toEqual([4, 4]);
     expect(await cells(CELLS_AR, "ar")).toEqual([4, 4]);
   });
+  it("keeps prose split by a dot as prose (follow-ups 3a)", async () => {
+    const prose = "A bright corner villa with a private garden \u00B7 "
+      + "walking distance to the beach and the marina";
+    expect((await cells(prose))[0]).toBe(0);
+    expect(pageOf(input({ family: "listing", copy: { ...listCopy("en"),
+      body: prose } }))).toContain("walking distance to the beach");
+  });
   it("shows plain text when the body is not a row of values", async () => {
     const plain = "A corner villa with a garden.";
     expect((await cells(plain))[0]).toBe(0);
