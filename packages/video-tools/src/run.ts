@@ -1,8 +1,8 @@
 // Run the Python job as a separate process and check what it says.
-import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { runJob } from "./job-result";
 import {
   BeatGrid, LoudnessReport, Platform, ShotList,
 } from "./schema";
@@ -22,29 +22,11 @@ export function pythonPath(given?: string): string {
   return given ?? (env && existsSync(env) ? env : "python3");
 }
 
-function exec(python: string, args: string[], timeoutMs: number):
-  Promise<{ code: number; out: string; err: string }> {
-  return new Promise((resolve, reject) => {
-    const p = spawn(python, [JOB, ...args], { timeout: timeoutMs });
-    let out = "";
-    let err = "";
-    p.stdout.on("data", (d) => (out += d));
-    p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (code) => resolve({ code: code ?? 1, out, err }));
-  });
-}
-
 async function job<T extends z.ZodType>(schema: T, args: string[],
   opts: RunOptions): Promise<z.infer<T>> {
-  const r = await exec(pythonPath(opts.python), args,
+  const said = await runJob(pythonPath(opts.python), JOB, args,
     opts.timeoutMs ?? 10 * 60_000);
-  const line = r.out.trim().split("\n").pop() ?? "";
-  if (r.code === 2) throw new VideoToolsError(JSON.parse(line).error);
-  if (r.code !== 0) {
-    throw new VideoToolsError(`the job failed: ${r.err.slice(-400)}`);
-  }
-  return schema.parse(JSON.parse(line));
+  return schema.parse(said);
 }
 
 export type ShotOptions = RunOptions & {

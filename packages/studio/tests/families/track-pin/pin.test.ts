@@ -126,6 +126,32 @@ describe('the label', () => {
     expect(n.ink).toBe(true);
   });
 
+  it('centres a label wider than the safe zone and shrinks it to fit',
+    () => {
+      const long = { text: 'A very long place name that cannot fit on '
+        + 'one line of this picture at the size asked for', lang: 'en' };
+      for (const pt of [[2, 900], [540, 900], [1078, 900]]) {
+        const pr = resolveProps(trackPin, { track: trackOf([pt]),
+          text: long, dy: 0 }) as never;
+        const n = label(nodes(pr, 0));
+        const e = edges(n);
+        expect(e.l).toBeGreaterThanOrEqual(SAFE.left - 1e-6);
+        expect(e.r).toBeLessThanOrEqual(1080 - SAFE.right + 1e-6);
+        expect((e.l + e.r) / 2).toBeCloseTo(540, 6);
+        expect(n.style?.fontSize as number).toBeLessThan(44);
+      }
+    });
+
+  it('keeps the size asked for when the label fits', () => {
+    const n = label(nodes(pin(trackOf([[540, 900]])), 0));
+    expect(n.style?.fontSize).toBe(44);
+  });
+
+  it('centres a box that is wider than its range', () => {
+    expect(keepInside(0, 1000, 50, 500)).toBe(275);
+    expect(keepInside(900, 450, 50, 500)).toBe(275);
+  });
+
   it('keeps a box inside a range', () => {
     expect(keepInside(0, 100, 50, 500)).toBe(100);
     expect(keepInside(900, 100, 50, 500)).toBe(450);

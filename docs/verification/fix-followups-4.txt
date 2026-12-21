@@ -1,0 +1,67 @@
+fix-followups-4: live run, 21 December 2026
+Items 1 to 7 of docs/briefs/fix-followups-4.md. No fal call, no model
+step, no spend. No visual is called good here: the numbers are
+measurements, not a judgement of a picture.
+
+Item 2, 3, 5: Rive timeline animations and frames to disk in batches.
+Run through our real probeRive and renderRive in headless Chromium with
+@rive-app/canvas 2.61.0, by lab/cap-map/video-b/cm-vb-rive-play/proof.mjs
+(re-run: node --import tsx lab/cap-map/video-b/cm-vb-rive-play/proof.mjs
+[outDir], with RIVE_RUNTIME_DIR set to the runtime if not installed).
+Output of that run:
+
+contents: (as filed in cm-vb-rive-play.txt; five artboards, two of them, LayoutStatic and starSingle, with animations and no state machine)
+idle: 60 frames 384x384 @30fps artboard="birb" machine="birb" animation=null inputs=[{"name":"dance","kind":"boolean","value":false}] visible px min/max 57404/58382
+dance: 60 frames 384x384 @30fps artboard="birb" machine="birb" animation=null inputs=[{"name":"dance","kind":"boolean","value":true}] visible px min/max 57355/59392
+star: 60 frames 384x384 @30fps artboard="starSingle" machine=null animation="starBurst" inputs=[] visible px min/max 0/97850
+static: 60 frames 384x384 @30fps artboard="LayoutStatic" machine=null animation="Animation 1" inputs=[] visible px min/max 147290/147290
+slowDance: 60 frames 384x384 @30fps artboard="birb" machine=null animation="slowDance" inputs=[] visible px min/max 57355/59392
+refusal: The state machine "birb" has no input named "dancing". Its inputs are: dance (boolean), look up (trigger).
+refusal: 1800 frames of 4096x4096 draw 30,198,988,800 pixels; a run may draw at most 4,000,000,000. Use fewer frames or a smaller size.
+
+Reading: idle and dance (state machine) are byte for byte the frames
+filed in lab/cap-map/video-b/cm-vb-rive-play/idle and dance (cmp on
+all 120 files), so batching changed nothing for them. starSingle and
+LayoutStatic, refused before, now play their animation (machine null,
+animation named). The star animation moves (visible pixels 0 to 97850
+over the 60 frames; the test needs more than one distinct frame). The total-pixels
+limit refused 1800 frames of 4096x4096 in words before any file was
+written. A run of 130 frames at 96x96 is three batches of at most 60
+and wrote frame-0000 to frame-0129 with none missing.
+
+Item 7: the pin label wider than the safe zone. Real validateComposition
+and renderFile with the real fonts (lab/cap-map/video-b/cm-vb-track/
+label-fit.mts, run from packages/studio), a 53-character label at the
+size asked for (44 px at 1080 wide), the tracked point at the left edge,
+the middle and the right edge. White ink columns measured in the
+rendered frame; the safe zone runs 65 to 1015.
+Before the change: the render was refused, "words Jumeirah, Beach are
+cut by the frame" (label box -229..1015 at the left point).
+After the change:
+point x=2: ink columns 78..1000 of 1080 (safe 65..1015), centre 539
+point x=540: ink columns 78..1000 of 1080 (safe 65..1015), centre 539
+point x=1078: ink columns 79..1001 of 1080 (safe 65..1015), centre 540
+
+Reading: the label is shrunk to fit and centred (centre 539 to 540 of
+a 540 middle) wherever the point is, inside the safe zone.
+
+Item 4: the four Rive files are byte for byte files of
+rive-app/rive-wasm (MIT, Copyright Rive); source, path and sha256 are
+in the NOTICE files beside them. switch_event.riv is upstream's
+switch_event_example.riv. No file had to be replaced.
+
+Checks (this session):
+- packages/video-tools: tsc clean; vitest 71 pass, 15 skipped (the live
+  jobs need scenedetect and librosa, not installed here); pytest
+  tests/test_track.py 10 pass (OpenCV 5.1.0.95 in a venv).
+- packages/edit: tsc clean; vitest 158 pass, 2 skipped; hls-pack,
+  hls-pack-review and hls-pack-level 23 pass, with real ffmpeg: each rung
+  is encoded at level 3.0, 3.1 and 3.1 (ffprobe) as the manifest says.
+- packages/studio: tsc clean; tests/rive 35 pass (live, with the
+  runtime); tests/families/track-pin 14 pass; full run 1914 pass, 5
+  fail, all in tests/rendered.test.ts (globe and route components:
+  centring and contrast). The same 5 fail on the base commit without
+  these changes (checked by stashing them); not caused by this unit,
+  not fixed.
+- packages/site-runtime: tsc clean (it reads the HLS manifest).
+- node tools/check-lines.mjs: pass.
