@@ -301,6 +301,9 @@ Promise<AdsDoors> {
   return made;
 }
 
+/** The records the door reads and writes. */
+export type AdsRecords = Parameters<typeof recordAdsAct>[0];
+
 export type AdsActInput = Pick<AdsAct, "kind"> & (
   | { kind: "approve-creative"; creative: string }
   | { kind: "revise"; creative: string; note: string }
@@ -313,11 +316,17 @@ export type AdsActInput = Pick<AdsAct, "kind"> & (
 export async function actAds(h: ProdHost, seat: { client: string;
   name: string }, order: string, a: AdsActInput):
 Promise<{ ok: true } | { ok: false; why: string }> {
-  const rec = records(h);
+  return actOver(records(h), h.time.iso(), seat, order, a);
+}
+
+/** The same door over any records and instant: the production host's
+ * own, or a run folder's recorded ones (the screens' walk). */
+export async function actOver(rec: AdsRecords, at: string, seat: {
+  client: string; name: string }, order: string, a: AdsActInput):
+Promise<{ ok: true } | { ok: false; why: string }> {
   if (!await rec.get(ADS_ORDERS, `${seat.client}/${order}`)) {
     return { ok: false, why: "no such order" };
   }
-  const at = h.time.iso();
   await recordAdsAct(rec, seat.client, order, { ...a, at, by: seat.name,
     signedInAs: seat.client, id: hex(seat.client, order, JSON.stringify(a),
       at.slice(0, 16)).slice(0, 24) } as AdsAct);
@@ -328,8 +337,13 @@ Promise<{ ok: true } | { ok: false; why: string }> {
  * with its state and the changes left, and the money. No fee of ours. */
 export async function adsViewOf(h: ProdHost, client: string, order: string,
   plan: string) {
-  const s = await records(h).get<AdsState>(ADS_ORDER_STATE,
-    `${client}/${order}`);
+  return viewOver(records(h), client, order, plan);
+}
+
+/** The same view over any records. */
+export async function viewOver(rec: AdsRecords, client: string,
+  order: string, plan: string) {
+  const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
   if (!s?.plan || s.plan.id !== plan) return null;
   return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
     id: c.creative.id, platform: c.creative.platform,

@@ -10,6 +10,12 @@ Read for: a 3 to 5 second logo or wordmark animation with an alpha
 channel, from brief to FFmpeg finish. Methods:
 `b4-logo-and-type-3d.md`; Arabic: `three-d-arabic-text.md`.
 
+Fits: a 3 to 5 second logo or wordmark animation with an alpha channel, from
+brief to FFmpeg finish.
+
+Not for: a product film or a loop, which have their own playbooks
+(b4-playbook-product.md, b4-playbook-loop.md).
+
 ## Trigger
 
 The client's vector logo (and Arabic version if any), brand colours,

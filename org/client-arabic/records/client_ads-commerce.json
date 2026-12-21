@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "subject": "client:ads-commerce",
+ "textHash": [
+  "913161b8844e282269f8db01ceb3e8b6b2c8257ce6b91d1c2911",
+  "e07392623396"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-commerce.ready",
+   "ar": [
+    "منتجات متجركم جاهزة كإعلان كتالوج، مبني ومتوقف. عدد ",
+    "المنتجات فيه: {n}{left}. يستعمل مبلغ {total} درهم ",
+    "من مبلغ {all} درهم الذي وافقتم عليه دون زيادة، ",
+    "ويبقى متوقفًا حتى تطلبوا منا تشغيله."
+   ],
+   "en": [
+    "Your shop's products are ready as a catalogue ad, ",
+    "built and paused: {n} products are in it{left}. It ",
+    "uses AED {total} of the AED {all} you approved, ",
+    "never more, and it stays paused until you ask us to ",
+    "start it."
+   ]
+  },
+  {
+   "id": "client.ads-commerce.left",
+   "ar": [
+    "، وتركنا {out} خارجه لأن المتجر لا يوفر لها سعرًا ",
+    "أو صورة أو مخزونًا صالحًا"
+   ],
+   "en": [
+    ", {out} left out because the shop gives no usable ",
+    "price, picture or stock for them"
+   ]
+  }
+ ],
+ "date": "2026-12-21T03:00:35.355Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "913161b8844e282269f8db01ceb3e8b6b2c8257ce6b91d1c2911",
+    "e07392623396"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-commerce.ready",
+       "excerpt": "كتالوج",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجالوت",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"كتالوج\" is a standard accepted spelling of ",
+        "\"catalogue\" (also written \"كاتالوج\"), so the ",
+        "spell-checker's suggestion \"كجالوت\" is wrong and no ",
+        "fault stands."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:00:19.772Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«كتالوج» is the established Arabic loanword for ",
+        "\"catalogue\" (also written كتالوغ) and is correct ",
+        "here. The suggestion «كجالوت» is a spell-checker ",
+        "artefact."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:00:35.355Z"
+    }
+   ]
+  }
+ ]
+}

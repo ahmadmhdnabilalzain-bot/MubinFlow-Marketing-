@@ -84,20 +84,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ez",
-  "grade": "partial",
-  "unit": "U07",
-  "plan": [
-   "wire chain into host (packages/marketing, not U07's)"
-  ],
-  "files": [
-   "packages/social-chain/tests/chain.test.ts",
-   "packages/social-chain/tests/stops.test.ts",
-   "packages/e2e-agency/tests/agency.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4fe",
   "grade": "text only",
   "unit": "U07",
@@ -171,21 +157,6 @@
   ],
   "files": [
    "tools/skill-matrix.test.mjs",
-   "tools/landed-blender-mastery.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gx",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Fit and misfit lines: motion catalogue 17 and Blender 46",
-   "files still lack them; the numbers may only fall."
-  ],
-  "files": [
-   "tools/landed-f3.test.mjs",
-   "tools/landed-f1.test.mjs",
    "tools/landed-blender-mastery.test.mjs"
   ],
   "due": "2026-12-20"
@@ -458,21 +429,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4c",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "The rule and its test stand (marketingKindsWithoutCatalogue).",
-   "scope.ts, not in U03, must call it."
-  ],
-  "files": [
-   "packages/contract/src/marketing-product-ids.ts",
-   "packages/engine/tests/marketing/scope.test.ts",
-   "packages/contract/tests/marketing-product-media.test.ts"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4t",
   "grade": "text only",
   "unit": "w-g-ledger",
@@ -604,33 +560,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rn",
-  "grade": "missing",
-  "unit": "W-C",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rr",
-  "grade": "missing",
-  "unit": "site-text",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ry",
-  "grade": "missing",
-  "unit": "content-preview",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sa",
   "grade": "missing",
   "unit": "app-directions",
@@ -646,17 +575,6 @@
   "plan": "judge shots against the owner's two mock-ups",
   "files": [],
   "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sd",
-  "grade": "missing",
-  "unit": "ui-bans",
-  "plan": "pack rule for every visual agent, a code checker, judge criteria",
-  "files": [
-   "docs/standards/ui-bans.md"
-  ],
-  "due": "2026-12-21",
   "added": "2026-12-20"
  },
  {
@@ -693,17 +611,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sn",
-  "grade": "missing",
-  "unit": "launch-gate",
-  "plan": "capability map per rival per service; launch gate on gaps",
-  "files": [
-   "org"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sy",
   "grade": "missing",
   "unit": "W-Z",
@@ -723,18 +630,6 @@
   "files": [
    "docs/standards/logo-bans.md",
    "tools/lib/logo-gates.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4te",
-  "grade": "missing",
-  "unit": "W-I5",
-  "plan": "amend order, new brief version, read-back test for products pages",
-  "files": [
-   "jobs/mubinflow-ae-site/order.json",
-   "tools/lib/read-back-facts.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -771,28 +666,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4tn",
-  "grade": "missing",
-  "unit": "W-LIB",
-  "plan": "made-by path refused per kind, ground contact test, brief checklist",
-  "files": [
-   "tools/lib/element-library.mjs"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
-  "id": "4to",
-  "grade": "missing",
-  "unit": "W-I5",
-  "plan": "copy check allows AI only in product integration lines",
-  "files": [
-   "tools/lib/read-back-facts.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4tr",
   "grade": "missing",
   "unit": "W-T7",
@@ -801,39 +674,6 @@
    "tools/lib/pre-make.mjs"
   ],
   "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tu",
-  "grade": "missing",
-  "unit": "W-POOL",
-  "plan": "segment map; orphan and entry tests",
-  "files": [
-   "tools/knowledge-pool.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ty",
-  "grade": "missing",
-  "unit": "W-LOOP",
-  "plan": "one loop in code; skip refused",
-  "files": [
-   "tools/gen-loop.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4uc",
-  "grade": "missing",
-  "unit": "pool fixes",
-  "plan": "Pass marks to 90 in cd-rubric, quality-bar, judge-standards; test.",
-  "files": [
-   "org/cd-rubric.json"
-  ],
-  "due": "2026-12-22",
   "added": "2026-12-20"
  },
  {
@@ -865,28 +705,6 @@
   "plan": "open briefing chat, visual profile study, story per piece",
   "files": [
    "packages/marketing/src/marketing/social-order.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4um",
-  "grade": "missing",
-  "unit": "W-STUDY",
-  "plan": "profile study model bake-off, access probe, scenario bank",
-  "files": [
-   "docs/verification/social-study-bakeoff.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4un",
-  "grade": "missing",
-  "unit": "lead",
-  "plan": "move scheduling out of the campaign service; ads on all platforms",
-  "files": [
-   "docs/plan/phases.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -925,34 +743,12 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vl",
-  "grade": "partial",
-  "unit": "FIX-ISSUER and deploy set-up",
-  "plan": "Arabic trade name on invoices; contact env set on the host",
-  "files": [
-   "apps/web/src/server/signup-world.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4vn",
   "grade": "partial",
   "unit": "W-DOOR-SPLIT",
   "plan": "per-service rule cards, a check, live A/B; then Fable audit",
   "files": [
    "org/ledger-scope.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4vo",
-  "grade": "partial",
-  "unit": "W-DOOR-SPLIT",
-  "plan": "pool.mjs report per service with a shape test",
-  "files": [
-   "docs/verification/pool-report.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

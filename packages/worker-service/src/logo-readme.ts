@@ -2,35 +2,29 @@
 // in the zip as README.txt so the client who opens it knows where each
 // file goes. The wording makes no claim that any file is official or
 // accepted by an authority: the stamp is artwork for the client's own
-// stamp maker.
+// stamp maker. The lines live in the gated store (group `logo-readme`,
+// LEDGER 4me): the Arabic shows once its gate record passes.
+import { adsLine } from "./ads-lines";
+
 export const LOGO_KIT_PARTS = ["logo/", "business-cards/", "signature/",
   "stamp/", "guide/"] as const;
 
-const EN = [
-  "Your logo kit",
-  "",
-  "logo/            your logo. Use it on your sign, packaging, website",
-  "                 and social pages.",
-  "business-cards/  your business card drafts. Give them to a printer.",
-  "signature/       your email signature. Paste it into your email",
-  "                 settings.",
-  "stamp/           artwork for your company stamp, round and",
-  "                 rectangular, in blue and in black. Give it to your",
-  "                 own stamp maker; it is not an official stamp.",
-  "guide/           how to point your domain and set up hosting.",
-];
-const AR = [
-  "حقيبة شعارك",
-  "",
-  "logo/            شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك.",
-  "business-cards/  مسودات بطاقات العمل. سلّمها إلى المطبعة.",
-  "signature/       توقيع بريدك الإلكتروني. الصقه في إعدادات بريدك.",
-  "stamp/           تصميم ختم شركتك، دائري ومستطيل، بالأزرق وبالأسود.",
-  "                 سلّمه إلى صانع الأختام الذي تختاره؛ وهو ليس ختمًا",
-  "                 رسميًا.",
-  "guide/           كيفية ربط نطاقك وإعداد الاستضافة.",
-];
 
-/** The README of the kit, both languages, as the zip holds it. */
-export const logoKitReadme = (): string =>
-  `${[...EN, "", "----", "", ...AR].join("\n")}\n`;
+const PARTS: [string, string][] = [["logo/", "logo"],
+  ["business-cards/", "cards"], ["signature/", "signature"],
+  ["stamp/", "stamp"], ["guide/", "guide"]];
+const COLUMN = 17;
+/** One part: its folder, then its stored words, set in a column. */
+const part = (l: "en" | "ar", [folder, key]: [string, string]) =>
+  adsLine(`logo-readme.${key}`)[l].split("\n").map((t, i) =>
+    (i === 0 ? folder.padEnd(COLUMN) : " ".repeat(COLUMN)) + t);
+const rows = (l: "en" | "ar") => [adsLine("logo-readme.title")[l], "",
+  ...PARTS.flatMap((p) => part(l, p))];
+
+/** The README of the kit, both languages, as the zip holds it. The
+ * Arabic half is left out while the group has no passing record. */
+export const logoKitReadme = (): string => {
+  const en = rows("en"), ar = rows("ar");
+  const same = en.join("\n") === ar.join("\n");
+  return `${(same ? en : [...en, "", "----", "", ...ar]).join("\n")}\n`;
+};

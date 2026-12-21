@@ -8,6 +8,12 @@ camera artefact must be repaired. Hand work (difficult tracks,
 cloning through a moving camera) is not done; the agent specifies,
 checks, and cuts the shot or re-shoots where tracking fails.
 
+Fits: something that must stay attached to a moving feature, a shaky shot to
+steady, a thing to remove from a shot, or a camera artefact to repair.
+
+Not for: hand work such as difficult tracks or cloning through a moving
+camera; the agent specifies, checks, and cuts or re-shoots instead.
+
 ## Choose the tracker
 
 - **Point, one feature**: position only. A label following a product.

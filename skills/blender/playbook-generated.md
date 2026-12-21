@@ -9,6 +9,12 @@ finish. Example client: Sahaab Skin Clinic, a 15-second mood film
 for a brand piece; medical claims and before-and-after imagery are
 restricted and a doctor reviews content.
 
+Fits: films whose pictures come from a generation service and are assembled
+and finished in Blender.
+
+Not for: the generation itself, which is media-generation; this file is the
+finish only.
+
 ## Trigger
 
 A set of approved clips or stills from the generation specialist,

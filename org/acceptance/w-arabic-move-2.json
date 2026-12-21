@@ -1,0 +1,20 @@
+{
+  "unit": "w-arabic-move-2",
+  "branch": "claude/w-arabic-move-2",
+  "sha": "d1cda920",
+  "date": "2026-12-21",
+  "ledger": [
+    "4me"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test / vitest (listed in the output)",
+      "output": "org/acceptance/runs/w-arabic-move-2-tests.txt"
+    }
+  ],
+  "live": "lab/w-arabic/live/move-2-run.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks, read report and diff; merged",
+  "gaps": [],
+  "status": "done"
+}

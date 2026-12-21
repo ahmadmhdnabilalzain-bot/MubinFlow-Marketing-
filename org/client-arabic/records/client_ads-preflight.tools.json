@@ -1,0 +1,100 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-preflight",
+ "textHash": [
+  "590525bbe4245a05391b044679014b68e4a29eff9ed1dc930519",
+  "a02401e7e39b"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-preflight.intro",
+   "ar": "قبل صرف أي مبلغ، قرأت إعلاناتكم قارئات آلية.",
+   "en": [
+    "Before any money is spent, automated readers looked ",
+    "at your ads."
+   ]
+  },
+  {
+   "id": "client.ads-preflight.ranked",
+   "ar": " تُعرض الإعلانات في كل منصة من الأفضل إلى الأضعف.",
+   "en": " Within each platform the ads are shown best first."
+  },
+  {
+   "id": "client.ads-preflight.held",
+   "ar": [
+    " الإعلان الذي يتضمن ادعاءً لا نقبل نشره، مثل وعد ",
+    "بنتائج، يُعرض أخيرًا، ونقترح أن تطلبوا منا تغييره."
+   ],
+   "en": [
+    " An ad that makes a claim we would not run, such as ",
+    "a promise of results, is shown last; we suggest ",
+    "asking us to change it."
+   ]
+  },
+  {
+   "id": "client.ads-preflight.outro",
+   "ar": [
+    " هذه نصيحة وليست وعدًا بنتائج: القارئات آليات، ",
+    "وأرقامكم أنتم وحدها تبيّن ما ينفع. القرار لكم في أي ",
+    "الإعلانات توافقون عليه."
+   ],
+   "en": [
+    " This is advice, not a promise of results: the ",
+    "readers are automated, and only your own figures ",
+    "will show what works. You decide which ads to ",
+    "approve."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "hunspell",
+   "line": "client.ads-preflight.ranked",
+   "excerpt": "الأضعف",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "ألأضعف",
+   "clearedBecause": "correct: the weakest; not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.ads-preflight.ranked",
+   "excerpt": "الأضعف",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "ألأضعف",
+   "clearedBecause": "correct: the weakest; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.ads-preflight.ranked",
+   "excerpt": "الأضعف",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct: the weakest; not in the dictionary"
+  }
+ ]
+}

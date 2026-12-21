@@ -1,0 +1,148 @@
+{
+ "version": 1,
+ "subject": "client:ads-preflight",
+ "textHash": [
+  "590525bbe4245a05391b044679014b68e4a29eff9ed1dc930519",
+  "a02401e7e39b"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-preflight.intro",
+   "ar": "قبل صرف أي مبلغ، قرأت إعلاناتكم قارئات آلية.",
+   "en": [
+    "Before any money is spent, automated readers looked ",
+    "at your ads."
+   ]
+  },
+  {
+   "id": "client.ads-preflight.ranked",
+   "ar": " تُعرض الإعلانات في كل منصة من الأفضل إلى الأضعف.",
+   "en": " Within each platform the ads are shown best first."
+  },
+  {
+   "id": "client.ads-preflight.held",
+   "ar": [
+    " الإعلان الذي يتضمن ادعاءً لا نقبل نشره، مثل وعد ",
+    "بنتائج، يُعرض أخيرًا، ونقترح أن تطلبوا منا تغييره."
+   ],
+   "en": [
+    " An ad that makes a claim we would not run, such as ",
+    "a promise of results, is shown last; we suggest ",
+    "asking us to change it."
+   ]
+  },
+  {
+   "id": "client.ads-preflight.outro",
+   "ar": [
+    " هذه نصيحة وليست وعدًا بنتائج: القارئات آليات، ",
+    "وأرقامكم أنتم وحدها تبيّن ما ينفع. القرار لكم في أي ",
+    "الإعلانات توافقون عليه."
+   ],
+   "en": [
+    " This is advice, not a promise of results: the ",
+    "readers are automated, and only your own figures ",
+    "will show what works. You decide which ads to ",
+    "approve."
+   ]
+  }
+ ],
+ "date": "2026-12-21T03:04:11.495Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "590525bbe4245a05391b044679014b68e4a29eff9ed1dc930519",
+    "a02401e7e39b"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-preflight.ranked",
+       "excerpt": "الأضعف",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألأضعف",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads-preflight.ranked",
+       "excerpt": "الأضعف",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"الأضعف\" is correct. It is the definite superlative ",
+        "of \"ضعيف\", and the suggested \"ألأضعف\" is itself ",
+        "wrong, so the Hunspell flag is a false positive."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"الأضعف\" is a regular MSA word, \"al\" + the ",
+        "comparative \"أضعف\". The lexicon gap is a tool ",
+        "limitation, not a reader-noticeable error."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:03:46.364Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "The spelling is correct. The definite article takes ",
+        "hamzat al-wasl, which is never written as a hamza ",
+        "on the alif. The suggested form \"ألأضعف\" is itself ",
+        "a spelling error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "This is the regular elative (اسم التفضيل) of ضعيف, ",
+        "a standard Modern Standard Arabic word. The ",
+        "definite article is attached correctly, and it ",
+        "pairs properly with \"الأفضل\" in \"من الأفضل إلى ",
+        "الأضعف\". It is missing from the lexicon only, not ",
+        "from the language."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:04:11.495Z"
+    }
+   ]
+  }
+ ]
+}

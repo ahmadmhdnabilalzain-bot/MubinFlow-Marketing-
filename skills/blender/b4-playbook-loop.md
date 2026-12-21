@@ -11,6 +11,11 @@ Read for: a silent or music-timed loop for daily posting, from brief
 to FFmpeg finish. Methods: `b4-abstract-loops.md`; the line:
 `b4-daily-production-line.md`.
 
+Fits: a silent or music-timed loop for daily posting, from brief to finish.
+
+Not for: a logo sting or a product film, which have their own playbooks
+(b4-playbook-logo.md, b4-playbook-product.md).
+
 ## Trigger
 
 A subject or brand mood, a platform and length, a loop yes or no, and

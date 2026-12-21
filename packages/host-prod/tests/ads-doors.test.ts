@@ -6,8 +6,9 @@
 // sign-in's own client. Recorded stand-ins only: no real ad account.
 import { describe, expect, it } from "vitest";
 import {
-  ADS_ORDERS, openAdsOrder, queuedMessages,
+  ADS_ORDERS, memoryRecords, openAdsOrder, queuedMessages,
 } from "@payroll/marketing-worker-service";
+import { actOver, viewOver } from "../src/ads-doors";
 import {
   actAds, adsDoorsOf, allOrderWatch, machinesOf, metaInputsOf, wiringOf,
 } from "../src";
@@ -202,5 +203,38 @@ describe("the return from the ads connect marks the account", () => {
     expect(await a.returned("another", { profileId: "prof-1",
       accountId: "tt1" })).toBe(false);
     expect(await a.linked(CLIENT, ORDER)).toEqual([]);
+  });
+});
+
+describe("the page's door over any records (the screens' walk)", () => {
+  it("shows the plan and writes the client's act under the client; "
+    + "another client's order is no order", async () => {
+    const records = memoryRecords();
+    const at = "2026-12-21T06:00:00.000Z";
+    const seat = { client: CLIENT, name: "Noor" };
+    const a = { kind: "approve-creative" as const, creative: "cr-meta" };
+    expect(await actOver(records, at, seat, ORDER, a))
+      .toEqual({ ok: false, why: "no such order" });
+    await records.put(ADS_ORDERS, `${CLIENT}/${ORDER}`,
+      { paid: true, paidAt: at });
+    expect(await actOver(records, at, seat, ORDER, a)).toEqual({ ok: true });
+    expect(await actOver(records, at, { client: "another", name: "X" },
+      ORDER, a)).toEqual({ ok: false, why: "no such order" });
+    const rows = await records.list<{ signedInAs: string; by: string }>(
+      "ads-act-row");
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.value).toMatchObject({ signedInAs: CLIENT, by: "Noor" });
+    expect(await viewOver(records, CLIENT, ORDER, `${ORDER}-plan1`))
+      .toBeNull();
+    await records.put("ads-order", `${CLIENT}/${ORDER}`, { plan: {
+      id: `${ORDER}-plan1`, totalAed: 3000, startDate: "2026-12-22",
+      platforms: [] }, creatives: { "cr-meta": { rounds: 1,
+      status: "shown", creative: { id: "cr-meta", platform: "meta",
+        text: { en: "Fresh", ar: "طازج" } } } } });
+    expect(await viewOver(records, CLIENT, ORDER, `${ORDER}-plan1`))
+      .toMatchObject({ moneyAsked: false, moneyApproved: false,
+        creatives: [{ id: "cr-meta", left: 1, status: "shown" }] });
+    expect(await viewOver(records, CLIENT, ORDER, "another-plan"))
+      .toBeNull();
   });
 });

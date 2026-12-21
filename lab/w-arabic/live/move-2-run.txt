@@ -1,0 +1,84 @@
+
+## ads order: money ask
+EN: Your campaigns are built and paused. To start them, sign in and approve AED 3000 in all, up to AED 120 a day at most per platform. It is your own budget, paid to the platforms. Nothing is spent until you approve.
+AR: حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا على 3000 درهم إجمالًا، وبحد أقصى 120 درهم يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن يُصرف شيء قبل موافقتكم.
+
+## ads order: link accounts
+EN: To start, link your own ad accounts with one tap each: Facebook, TikTok. We never ask for a password.
+AR: للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: Facebook، TikTok. لا نطلب كلمة مرور أبدًا.
+
+## ads order: launched
+EN: Your campaigns have started within the AED 3000 you approved. They pause by themselves at that amount.
+AR: بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره 3000 درهم. تتوقف تلقائيًا عند هذا المبلغ.
+
+## ads: 80 per cent warning
+EN: Your ads have spent AED 2400 of the AED 3000 you approved. They pause by themselves at that amount; nothing goes beyond it.
+AR: صُرف مبلغ 2400 درهم من مبلغ 3000 درهم وافقتم عليه. تتوقف الحملات تلقائيًا عند هذا المبلغ ولا يُصرف شيء فوقه.
+
+## ads: pause at the total (next day)
+EN: Your TikTok ads have paused: they spent AED 1500 of the AED 1500 you approved. Nothing more is spent. This platform cannot hold a total by itself, so we stop it when one more day could pass the amount.
+AR: توقفت إعلانات TikTok: صُرف مبلغ 1500 درهم من مبلغ 1500 درهم وافقتم عليه. لن يُصرف شيء آخر. هذه المنصة لا تستطيع الالتزام بمبلغ إجمالي بنفسها، فنوقفها حين قد يتجاوز يوم آخر المبلغ.
+
+## ads: closed order
+EN: Your ads order is closed, so we paused every ad that was running. Nothing more is spent. Nothing starts again unless you ask us for a new one.
+AR: تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل. لن يُصرف أي مبلغ آخر. لن يبدأ شيء من جديد إلا إذا طلبتم منا طلبًا جديدًا.
+
+## ads: catalogue ready
+EN: Your shop's products are ready as a catalogue ad, built and paused: 24 products are in it, 3 left out because the shop gives no usable price, picture or stock for them. It uses AED 1500 of the AED 3000 you approved, never more, and it stays paused until you ask us to start it.
+AR: منتجات متجركم جاهزة كإعلان كتالوج، مبني ومتوقف. عدد المنتجات فيه: 24، وتركنا 3 خارجه لأن المتجر لا يوفر لها سعرًا أو صورة أو مخزونًا صالحًا. يستعمل مبلغ 1500 درهم من مبلغ 3000 درهم الذي وافقتم عليه دون زيادة، ويبقى متوقفًا حتى تطلبوا منا تشغيله.
+
+## ads: comment alarm, major and sensitive
+EN: Comments on your Facebook and Instagram ads have risen sharply, and many are unhappy or make serious claims. Nothing new is spent and no automatic reply goes out. Our plan now: one calm voice and one clear line; honest criticism is never hidden (only abuse, spam and personal details); the evidence is saved with its times. Please read the comments and tell us the line you want. Nothing restarts by itself: when it is calm, tell us in the app and your ads and replies start again. Silence never restarts them. This is a major rise, so please answer today. The subject is sensitive: please speak to us before anything is said in public.
+AR: ارتفعت التعليقات على your Facebook and Instagram ads ارتفاعًا حادًا، وكثير منها غاضب أو يتضمن ادعاءات جدية. لا يُصرف شيء جديد ولا يخرج أي رد تلقائي. خطتنا الآن: صوت هادئ واحد وعبارة واضحة واحدة؛ لا نخفي النقد الصادق (نخفي فقط الإساءة والرسائل المزعجة والبيانات الشخصية)؛ ونحفظ الأدلة مع أوقاتها. نرجو قراءة التعليقات وإخبارنا بالعبارة المناسبة لكم. لا يعود شيء من تلقاء نفسه: حين يهدأ الوضع أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا يعيدها أبدًا. الارتفاع كبير، فنرجو أن تردوا علينا اليوم. الموضوع حساس: نرجو أن تتواصلوا معنا قبل أن يُقال شيء علنًا.
+
+## ads: preflight advice
+EN: Before any money is spent, automated readers looked at your ads. Within each platform the ads are shown best first. An ad that makes a claim we would not run, such as a promise of results, is shown last; we suggest asking us to change it. This is advice, not a promise of results: the readers are automated, and only your own figures will show what works. You decide which ads to approve.
+AR: قبل صرف أي مبلغ، قرأت إعلاناتكم قارئات آلية. تُعرض الإعلانات في كل منصة من الأفضل إلى الأضعف. الإعلان الذي يتضمن ادعاءً لا نقبل نشره، مثل وعد بنتائج، يُعرض أخيرًا، ونقترح أن تطلبوا منا تغييره. هذه نصيحة وليست وعدًا بنتائج: القارئات آليات، وأرقامكم أنتم وحدها تبيّن ما ينفع. القرار لكم في أي الإعلانات توافقون عليه.
+
+## ads: weekly listening digest
+EN: Your weekly listening digest (2026-12-14 to 2026-12-20). We found 42 public mentions across your brand and the rivals you named (30 English, 12 Arabic). Share of voice over 42 public posts: Dunes Cafe 55%, Oasis Bites 45%. Against last week, Dunes Cafe is up 7 points. Feeling in Dunes Cafe's mentions: 20 positive, 4 negative, 18 neutral. These are public mentions we could find, not every mention.
+AR: ملخص الاستماع الأسبوعي (2026-12-14 إلى 2026-12-20). عدد الإشارات العامة لعلامتكم ولمنافسيكم المذكورين في طلبكم: 42 (‏30 بالإنجليزية، 12 بالعربية). حصة الحضور، محسوبة على المنشورات العامة وعددها 42: Dunes Cafe 55%، Oasis Bites 45%. بالمقارنة مع الأسبوع الماضي، ارتفعت حصة Dunes Cafe، والفرق بالنقاط: 7. المشاعر في الإشارات إلى Dunes Cafe: 20 إيجابي، 4 سلبي، 18 محايد. هذه إشارات عامة استطعنا إيجادها، وليست كل ما قيل.
+
+## ads: month report
+EN: Your first month of ads is complete (2026-11-21 to 2026-12-20). Spent AED 1,100 of the AED 3,000 you approved. This month beside the 30 days before we started: Facebook and Instagram: 12,000 people reached (before 9,000; up 33%), 420 clicks (before 300; up 40%), 31 results (before 20; up 55%). These are the figures each platform reports.
+AR: اكتمل شهركم الأول من الإعلانات (2026-11-21 إلى 2026-12-20). صُرف مبلغ 1,100 درهم من مبلغ 3,000 درهم الذي وافقتم عليه. هذا الشهر مقابل 30 يومًا قبل أن نبدأ: Facebook and Instagram: 12,000 أشخاص وصلنا إليهم (قبل 9,000؛ ارتفاع 33%)، 420 نقرات (قبل 300؛ ارتفاع 40%)، 31 نتائج (قبل 20؛ ارتفاع 55%). هذه هي الأرقام كما تعلنها كل منصة.
+
+## social: results report
+EN: Your report for 2026-12-01 to 2026-12-30. What we posted: 12 posts. What the platforms recorded: reach 900, there is no earlier period to compare with; 40 engagements; 7 link clicks. Enquiries: not measurable yet. We only know the enquiries you tell us about; send us the number you counted and we will add it. These are counts of activity, not money earned, and they cannot show that a post caused an enquiry.
+AR: تقريركم عن الفترة من 2026-12-01 إلى 2026-12-30. ما نشرناه: عدد المنشورات 12. ما سجّلته المنصات: الوصول 900، لا توجد مدة سابقة للمقارنة؛ عدد التفاعلات: 40؛ عدد النقرات على الروابط: 7. الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ أرسلوا لنا العدد الذي سجلتموه ونضيفه. هذه أعداد للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشورًا بعينه جلب استفسارًا.
+
+## support: management line, 3 days
+EN: This needs a decision from MubinFlow's management; you will hear back within 3 working days.
+AR: يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال ‏3 أيام عمل.
+
+## finish controls
+exposure: Brightness | السطوع
+contrast: Contrast | التباين
+saturation: Colour strength | قوة اللون
+warmth: Warmth | الدفء
+
+## logo kit README
+Your logo kit
+
+logo/            your logo. Use it on your sign, packaging, website
+                 and social pages.
+business-cards/  your business card drafts. Give them to a printer.
+signature/       your email signature. Paste it into your email
+                 settings.
+stamp/           artwork for your company stamp, round and
+                 rectangular, in blue and in black. Give it to your
+                 own stamp maker; it is not an official stamp.
+guide/           how to point your domain and set up hosting.
+
+----
+
+حقيبة شعارك
+
+logo/            شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك على مواقع التواصل الاجتماعي.
+business-cards/  هذه مسودات بطاقات العمل. سلّمها إلى المطبعة.
+signature/       توقيع بريدك الإلكتروني. أضفه إلى إعدادات بريدك.
+stamp/           تصميم ختم شركتك، دائري ومستطيل، بالأزرق وبالأسود.
+                 سلّمه إلى صانع الأختام الذي تختاره؛ وهو ليس ختمًا
+                 رسميًا.
+guide/           كيفية ربط نطاقك وإعداد الاستضافة.
+

@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { groupShown, storeLine, storeLineBoth } from './client-store.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REMIND_HOURS = 48;
@@ -77,20 +78,21 @@ const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 export function messageOf(q, reminder = false) {
   const opt = (lang) => (q.options.length === 0 ? '' : `\n${q.options
     .map((o, i) => `${i + 1}. ${o[lang]}`).join('\n')}\n`);
-  const hold = q.blocking ? { en: '\nSome of our work waits for your answer.',
-    ar: '\nيتوقف جزء من عملنا على إجابتكم.' } : { en: '', ar: '' };
-  const lead = reminder ? { en: 'Gentle reminder, still waiting for you.\n',
-    ar: 'تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم.\n' }
-    : { en: '', ar: '' };
-  const tap = { en: q.options.length > 0 ? 'Tap one answer, or reply in '
-    + 'your own words.' : 'Reply in your own words.',
-  ar: q.options.length > 0 ? 'اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم '
-    + 'بكلماتكم.' : 'اكتبوا ردكم بكلماتكم.' };
-  return {
-    en: `${lead.en}Question about your order: ${q.question.en}\n`
-      + `Why we ask: ${q.why.en}\n${opt('en')}${tap.en}${hold.en}`,
-    ar: `${lead.ar}سؤال عن طلبكم: ${q.question.ar}\n`
-      + `سبب السؤال: ${q.why.ar}\n${opt('ar')}${tap.ar}${hold.ar}` };
+  const none = { en: '', ar: '' };
+  const hold = q.blocking ? storeLine('client-questions.blocking') : none;
+  const lead = reminder ? storeLine('client-questions.reminder') : none;
+  const tap = storeLine(q.options.length > 0 ? 'client-questions.tapChoice'
+    : 'client-questions.tapFree');
+  const ask = (l) => storeLineBoth('client-questions.ask',
+    { q: q.question.en }, { q: q.question.ar })[l];
+  const why = (l) => storeLineBoth('client-questions.why',
+    { q: q.why.en }, { q: q.why.ar })[l];
+  const body = (l) => `${lead[l]}${ask(l)}\n${why(l)}\n${opt(l)}`
+    + `${tap[l]}${hold[l]}`;
+  const en = body('en');
+  // Until the group's gate record passes, the Arabic place holds the
+  // English whole: never a frame in one language round a text in another.
+  return { en, ar: groupShown('client-questions') ? body('ar') : en };
 }
 
 /** Fills the Arabic of a filed question: what the agent gave, else
@@ -108,7 +110,7 @@ export async function bilingual(q, translate) {
     }
     got = await translate(texts);
     if (!Array.isArray(got) || got.length !== texts.length
-      || got.some((t) => typeof t !== 'string' || !/[؀-ۿ]/.test(t))) {
+      || got.some((t) => typeof t !== 'string' || !/[\u0600-\u06FF]/.test(t))) {
       return { problems: ['the translation is not Arabic text for every '
         + 'part of the question'] };
     }

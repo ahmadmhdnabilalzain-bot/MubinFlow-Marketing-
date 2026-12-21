@@ -11,6 +11,12 @@ allows commercial use (see the licence rule in [tool-motion-libraries.md](
 tool-motion-libraries.md)); the product keeps it out by the owner's
 choice, so build with anime.js, MIT [S8800].
 
+Fits: a piece built in HyperFrames: lettering, graphics, charts, a photograph
+or a clip with graphics over it, rendered to MP4, WebM or MOV.
+
+Not for: choosing the tool (toolbox.md) or the shared determinism rules, which
+are in in-code.md.
+
 ## What it is
 
 A page of HTML whose timed elements carry `data-start` and

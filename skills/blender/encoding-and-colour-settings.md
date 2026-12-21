@@ -9,6 +9,12 @@ Each line is `name` (type; RNA default; hard range) then enum choices after a
 bar, then Blender's own description. Defaults are those of a fresh scene in bpy
 5.3.1, which can differ from what the interface or an operator sets [S40].
 
+Fits: looking up FFmpeg encoding choices and colour-management settings with
+their choices.
+
+Not for: deciding a delivery spec (delivery-and-export.md) or the colour
+pipeline (colour-ocio-aces.md).
+
 ## Choices read from Blender 5.3.1 [S40]
 
 - Containers: MPEG4, MKV, WEBM, AVI, DV, FLASH, MPEG1, MPEG2, OGG, QUICKTIME.

@@ -1,0 +1,28 @@
+{
+  "en": {
+    "ready": [
+      "Your shop's products are ready as a catalogue ",
+      "ad, built and paused: {n} products are in ",
+      "it{left}. It uses AED {total} of the AED ",
+      "{all} you approved, never more, and it stays ",
+      "paused until you ask us to start it."
+    ],
+    "left": [
+      ", {out} left out because the shop gives no ",
+      "usable price, picture or stock for them"
+    ]
+  },
+  "ar": {
+    "ready": [
+      "منتجات متجركم جاهزة كإعلان كتالوج، مبني ",
+      "ومتوقف. عدد المنتجات فيه: {n}{left}. يستعمل ",
+      "مبلغ {total} درهم من مبلغ {all} درهم الذي ",
+      "وافقتم عليه دون زيادة، ويبقى متوقفًا حتى ",
+      "تطلبوا منا تشغيله."
+    ],
+    "left": [
+      "، وتركنا {out} خارجه لأن المتجر لا يوفر لها ",
+      "سعرًا أو صورة أو مخزونًا صالحًا"
+    ]
+  }
+}

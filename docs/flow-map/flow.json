@@ -7660,7 +7660,7 @@
       "id": "blender",
       "path": "skills/blender",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8205,7 +8205,7 @@
       "id": "motion-design",
       "path": "skills/motion-design",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 0,
         "frameworks": 0,

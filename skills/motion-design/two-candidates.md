@@ -13,6 +13,13 @@ An agent judges from the idea sentence, the plan and sampled
 frames. Say which of these the verdict rests on; never claim to
 have watched the piece.
 
+Fits: picking three ideas from eight, picking the piece to finish, choosing
+what to show, and reviewing someone else's motion, always as a pair of
+candidates for one brief.
+
+Not for: scoring a single piece, which is scoring-sheet.md and comes
+afterwards.
+
 ## The six questions, in order
 
 Ask each of both candidates. The first question on which they

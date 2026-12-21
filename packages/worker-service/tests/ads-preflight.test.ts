@@ -109,7 +109,7 @@ describe("the result is advice, not a promise of results", () => {
       START);
     const w = adviceWords(a);
     expect(w.en).toContain("advice, not a promise of results");
-    expect(w.ar).toContain("نصيحة وليست وعداً بنتائج");
+    expect(w.ar).toContain("نصيحة وليست وعدًا بنتائج");
     expect(w.en).toContain("best first");
     expect(w.en).toContain("makes a claim we would not run");
     for (const t of [w.en, w.ar]) {
