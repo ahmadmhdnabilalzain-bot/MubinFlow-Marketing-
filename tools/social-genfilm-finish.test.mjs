@@ -89,6 +89,29 @@ test('the match is made before the join and the loudness after it',
       'graded');
     assert.match(finishText(x.finish), /s2 brought to the first shot/);
   });
+test('a film left over the true-peak limit is not called normalised',
+  async () => {
+    const log = [];
+    let measured = 0;
+    const d = { ...finishDoors(log), loudness: async () => {
+      measured += 1; return measured === 1 ? { integratedLufs: -25,
+        truePeakDb: -3 } : { integratedLufs: -14, truePeakDb: -0.4 }; } };
+    const x = await makeGenFilm({ w: { film: SILENT }, plate: Buffer.from(
+      'p'), id: 'p3', dir: tmp(), d });
+    assert.equal(x.finish.loudness.normalised, false);
+    assert.match(x.finish.loudness.reason, /over the -1 limit/);
+    assert.equal(finishText(x.finish).includes('Loudness set'), false);
+  });
+test('a film at or under the limit is normalised',
+  async () => {
+    let measured = 0;
+    const d = { ...finishDoors([]), loudness: async () => {
+      measured += 1; return measured === 1 ? { integratedLufs: -25,
+        truePeakDb: -3 } : { integratedLufs: -14, truePeakDb: -1 }; } };
+    const x = await makeGenFilm({ w: { film: SILENT }, plate: Buffer.from(
+      'p'), id: 'p3', dir: tmp(), d });
+    assert.equal(x.finish.loudness.normalised, true);
+  });
 test('shots already near are left; a film in range is not touched',
   async () => {
     const log = [];

@@ -21,6 +21,8 @@ const SAMPLE_FILES = [
   'packages/ui-library/src/elements/forms/words.ts',
   'packages/ui-library/src/elements/kit-words.ts',
   'packages/ui-library/src/elements/charts/words.ts',
+  'packages/ui-library/src/elements/bank/words.ts',
+  'packages/ui-library/src/elements/bank-motion/kinds.tsx',
 ];
 // our own tools that read them: image makers, our judging shoots, and a
 // count of the element specs
