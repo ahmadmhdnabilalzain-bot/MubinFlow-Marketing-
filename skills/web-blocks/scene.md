@@ -47,8 +47,8 @@ Props (JSON):
 ## env-scene
 
 A real-time three.js world behind text: sky, coast, desert terrain,
-interior, abstract shapes, a city avenue, an oasis, an arcade of
-arches or ribbons.
+interior, abstract shapes, dunes, a skyline, a product studio or an
+arcade of arches, lit by a chosen rig and finish.
 
 **Package:** `@payroll/marketing-env-scenes`, `envRenderer` (mount)
 **Needs:** none
@@ -61,10 +61,16 @@ arches or ribbons.
 Props (JSON):
 
 - `family` (string, default `sky`): Which world. values: sky, coast,
-  terrain, interior, abstract, city, oasis, arcade, ribbons
+  terrain, interior, abstract, dunes, skyline, studio, arcade
 - `time` (string, default `noon`): Time of day. values: dawn, noon, dusk,
   night
 - `accent` (string, default `#2b3fff`): Brand colour the scene picks up
+- `rig` (string, default `daylight`): How the world is lit; a rig other
+  than daylight replaces the time's light. values: daylight, golden,
+  overcast, softbox, moonlit, lamplit
+- `finish` (string, default `satin`): Surface of the hero pieces (shapes,
+  towers, vessel, arches). values: matte, satin, gloss, chrome, frosted,
+  brushed
 - `seed` (number, default `1`): Same seed, same world. values: 0 to 99999
 
 ## explode-product

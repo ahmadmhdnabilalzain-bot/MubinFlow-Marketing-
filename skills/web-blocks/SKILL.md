@@ -42,9 +42,9 @@ motion each block shows what its entry says.
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
   `screen-device`
 - [navigation](navigation.md): `nav-fx`
-- [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`
-  (not on client pages), `gallery-fx`, `mockup-screen-clip`,
-  `scene-sequence`, `shader-author-loop`, `stylise-picture`, `video-fx-clip`
+- [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
+  `gallery-fx`, `mockup-screen-clip`, `scene-sequence`,
+  `shader-author-loop`, `stylise-picture`, `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
   `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,

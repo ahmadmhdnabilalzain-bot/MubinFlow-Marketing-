@@ -1,25 +1,25 @@
-// One door for the nine families: validates the options and builds.
+// One door for the five families: validates the options and builds.
 import { buildAbstract } from "./abstract";
 import { buildArcade } from "./arcade";
-import { buildCity } from "./city";
-import { buildOasis } from "./oasis";
-import { buildRibbons } from "./ribbons";
 import { buildCoast } from "./coast";
+import { buildDunes } from "./dunes";
 import { buildInterior } from "./interior";
 import { buildSky } from "./sky";
+import { buildSkyline } from "./skyline";
+import { buildStudio } from "./studio";
 import { buildTerrain } from "./terrain";
-import { FAMILY_IDS, TIME_IDS, type EnvOptions, type EnvScene,
-  type FamilyId, type Three } from "./types";
+import { FAMILY_IDS, FINISH_IDS, RIG_IDS, TIME_IDS, type EnvOptions,
+  type EnvScene, type FamilyId, type Three } from "./types";
 
 const BUILDERS: Record<FamilyId, (T: Three, o: EnvOptions) => EnvScene> = {
   sky: buildSky, coast: buildCoast, terrain: buildTerrain,
-  interior: buildInterior, abstract: buildAbstract, city: buildCity,
-  oasis: buildOasis, arcade: buildArcade, ribbons: buildRibbons };
+  interior: buildInterior, abstract: buildAbstract, dunes: buildDunes,
+  skyline: buildSkyline, studio: buildStudio, arcade: buildArcade };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 export function envNormalise(raw: EnvOptions = {}): EnvOptions {
-  const { time, form, accent, seed } = raw;
+  const { time, form, accent, seed, rig, finish } = raw;
   if (typeof time === "string" && !(TIME_IDS as readonly string[])
     .includes(time)) throw new Error(`unknown time: ${time}`);
   if (typeof time === "number" && !Number.isFinite(time))
@@ -30,6 +30,10 @@ export function envNormalise(raw: EnvOptions = {}): EnvOptions {
     throw new Error(`accent must be #rrggbb: ${accent}`);
   if (seed !== undefined && !Number.isInteger(seed))
     throw new Error("seed must be an integer");
+  if (rig !== undefined && !(RIG_IDS as readonly string[]).includes(rig))
+    throw new Error(`unknown rig: ${rig}`);
+  if (finish !== undefined && !(FINISH_IDS as readonly string[])
+    .includes(finish)) throw new Error(`unknown finish: ${finish}`);
   return { ...raw };
 }
 

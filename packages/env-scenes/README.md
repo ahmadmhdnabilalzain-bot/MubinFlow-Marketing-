@@ -2,9 +2,10 @@
 
 Nine real-time three.js environments for a hero or a section behind
 text: sky and space, water and coast, desert terrain, an interior room,
-an abstract shape field, a city avenue, an oasis, an arcade of arches
-and ribbons. Each has a time of day, a camera path and a still
-fallback.
+an abstract shape field, wind-made dunes, a skyline avenue, a product
+studio and an arcade of arches. Each has a time of day, a camera path
+and a still fallback. Six lighting rigs and six material finishes light
+and surface any of them.
 
 ## Use
 
@@ -19,8 +20,14 @@ r.frame(seconds, scrollProgress);                // progress 0..1
 const poster = r.still();                        // first view, no motion
 ```
 
-- Families: `sky`, `coast`, `terrain`, `interior`, `abstract`, `city`,
-  `oasis`, `arcade`, `ribbons`.
+- Families: `sky`, `coast`, `terrain`, `interior`, `abstract`, `dunes`,
+  `skyline`, `studio`, `arcade`.
+- `rig`: `daylight` (the hour, default), `golden`, `overcast`,
+  `softbox`, `moonlit`, `lamplit`. A rig replaces the hour's light whole
+  (sun, fill, fog, rim); the hour then only places the sun's side.
+- `finish`: `matte`, `satin`, `gloss`, `chrome`, `frosted`, `brushed`:
+  the surface of the hero pieces (shapes, towers, vessel, arches).
+  Mirror-like finishes get a baked reflection room in `envRenderer`.
 - `time`: `dawn`, `noon`, `dusk`, `night`, or an hour 0..24; colours
   and sun are blended between keyframes.
 - `form`: `phone` builds lighter geometry (under 40 000 triangles, a

@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 79,
+  "count": 73,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -632,7 +632,7 @@
       "kind": "mount",
       "mount": "mountRelight",
       "what": [
-        "Gives a flat photo depth: pointer parallax, point and",
+        "Gives a flat photo depth: pointer depth shift, point and",
         "window light and shadows cast from a depth map."
       ],
       "props": {
@@ -921,8 +921,9 @@
       "mount": "envRenderer",
       "what": [
         "A real-time three.js world behind text: sky, coast,",
-        "desert terrain, interior, abstract shapes, a city",
-        "avenue, an oasis, an arcade of arches or ribbons."
+        "desert terrain, interior, abstract shapes, dunes, a",
+        "skyline, a product studio or an arcade of arches, lit by",
+        "a chosen rig and finish."
       ],
       "props": {
         "type": "object",
@@ -936,10 +937,10 @@
               "terrain",
               "interior",
               "abstract",
-              "city",
-              "oasis",
-              "arcade",
-              "ribbons"
+              "dunes",
+              "skyline",
+              "studio",
+              "arcade"
             ]
           },
           "time": {
@@ -956,6 +957,30 @@
             "type": "string",
             "default": "#2b3fff",
             "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "rig": {
+            "type": "string",
+            "default": "daylight",
+            "enum": [
+              "daylight",
+              "golden",
+              "overcast",
+              "softbox",
+              "moonlit",
+              "lamplit"
+            ]
+          },
+          "finish": {
+            "type": "string",
+            "default": "satin",
+            "enum": [
+              "matte",
+              "satin",
+              "gloss",
+              "chrome",
+              "frosted",
+              "brushed"
+            ]
           },
           "seed": {
             "type": "number",
@@ -1053,52 +1078,6 @@
       ],
       "needs": [
         "model",
-        "picture"
-      ]
-    },
-    {
-      "id": "feature-story",
-      "package": "@payroll/marketing-scroll-kit",
-      "family": "scroll",
-      "kind": "markup",
-      "mount": "featureStoryHtml",
-      "what": [
-        "A long scroll of features, each with its own picture",
-        "beside its words; two to eight features, every picture a",
-        "file of the order."
-      ],
-      "props": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "reveal": {
-            "type": "string",
-            "default": "scroll",
-            "enum": [
-              "scroll",
-              "none"
-            ]
-          }
-        }
-      },
-      "budget": {
-        "gzipBytes": 900
-      },
-      "reducedMotion": [
-        "Every feature shows at once, in place, no fade."
-      ],
-      "rtl": {
-        "supported": true,
-        "how": [
-          "Sides swap and spacing is logical, so the media sits on",
-          "the other edge."
-        ]
-      },
-      "fallback": [
-        "The sections as plain HTML: a heading, words and a",
-        "picture each, in order."
-      ],
-      "needs": [
         "picture"
       ]
     },
@@ -3247,198 +3226,6 @@
       ]
     },
     {
-      "id": "shader-lines",
-      "package": "@payroll/marketing-shader-library",
-      "family": "shaders",
-      "kind": "mount",
-      "mount": "marketingMountShader",
-      "what": [
-        "A full-frame WebGL2 lines shader: contour-flow,",
-        "thread-field, hatch-drift."
-      ],
-      "props": {
-        "type": "object",
-        "properties": {
-          "shader": {
-            "type": "string",
-            "default": "contour-flow",
-            "enum": [
-              "contour-flow",
-              "thread-field",
-              "hatch-drift"
-            ]
-          },
-          "speed": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 4
-          },
-          "scale": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0.25,
-            "maximum": 4
-          },
-          "intensity": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 2
-          },
-          "maxDpr": {
-            "type": "number",
-            "default": 1.5,
-            "minimum": 1,
-            "maximum": 3
-          },
-          "colour1": {
-            "type": "string",
-            "default": "#3a2f6b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "colour2": {
-            "type": "string",
-            "default": "#d9822b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "look": {
-            "type": "string",
-            "default": "",
-            "enum": [
-              "",
-              "contour-flow-lagoon",
-              "contour-flow-dune",
-              "contour-flow-night",
-              "thread-field-cool",
-              "thread-field-rose",
-              "thread-field-dune",
-              "hatch-drift-dune",
-              "hatch-drift-night",
-              "hatch-drift-lagoon"
-            ]
-          }
-        },
-        "additionalProperties": false
-      },
-      "budget": {
-        "gzipBytes": 31000,
-        "frameMs": 8
-      },
-      "reducedMotion": [
-        "One still frame (the shader's own still time)."
-      ],
-      "rtl": {
-        "supported": true,
-        "how": [
-          "No text; the picture is direction free."
-        ]
-      },
-      "fallback": [
-        "A CSS gradient or SVG still of the same palette in the",
-        "box."
-      ],
-      "needs": [
-        "none"
-      ]
-    },
-    {
-      "id": "shader-particles",
-      "package": "@payroll/marketing-shader-library",
-      "family": "shaders",
-      "kind": "mount",
-      "mount": "marketingMountShader",
-      "what": [
-        "A full-frame WebGL2 particles shader: ember-rise,",
-        "star-drift, dust-motes."
-      ],
-      "props": {
-        "type": "object",
-        "properties": {
-          "shader": {
-            "type": "string",
-            "default": "ember-rise",
-            "enum": [
-              "ember-rise",
-              "star-drift",
-              "dust-motes"
-            ]
-          },
-          "speed": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 4
-          },
-          "scale": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0.25,
-            "maximum": 4
-          },
-          "intensity": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 2
-          },
-          "maxDpr": {
-            "type": "number",
-            "default": 1.5,
-            "minimum": 1,
-            "maximum": 3
-          },
-          "colour1": {
-            "type": "string",
-            "default": "#3a2f6b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "colour2": {
-            "type": "string",
-            "default": "#d9822b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "look": {
-            "type": "string",
-            "default": "",
-            "enum": [
-              "",
-              "ember-rise-dune",
-              "ember-rise-rose",
-              "ember-rise-night",
-              "star-drift-night",
-              "star-drift-cool",
-              "star-drift-lagoon",
-              "dust-motes-rose",
-              "dust-motes-dune",
-              "dust-motes-lagoon"
-            ]
-          }
-        },
-        "additionalProperties": false
-      },
-      "budget": {
-        "gzipBytes": 31000,
-        "frameMs": 8
-      },
-      "reducedMotion": [
-        "One still frame (the shader's own still time)."
-      ],
-      "rtl": {
-        "supported": true,
-        "how": [
-          "No text; the picture is direction free."
-        ]
-      },
-      "fallback": [
-        "A CSS gradient or SVG still of the same palette in the",
-        "box."
-      ],
-      "needs": [
-        "none"
-      ]
-    },
-    {
       "id": "shader-pattern",
       "package": "@payroll/marketing-shader-library",
       "family": "shaders",
@@ -3494,102 +3281,6 @@
             "type": "string",
             "default": "#d9822b",
             "pattern": "^#[0-9a-fA-F]{6}$"
-          }
-        },
-        "additionalProperties": false
-      },
-      "budget": {
-        "gzipBytes": 31000,
-        "frameMs": 8
-      },
-      "reducedMotion": [
-        "One still frame (the shader's own still time)."
-      ],
-      "rtl": {
-        "supported": true,
-        "how": [
-          "No text; the picture is direction free."
-        ]
-      },
-      "fallback": [
-        "A CSS gradient or SVG still of the same palette in the",
-        "box."
-      ],
-      "needs": [
-        "none"
-      ]
-    },
-    {
-      "id": "shader-ripples",
-      "package": "@payroll/marketing-shader-library",
-      "family": "shaders",
-      "kind": "mount",
-      "mount": "marketingMountShader",
-      "what": [
-        "A full-frame WebGL2 ripples shader: pond-rings,",
-        "rain-glass, heat-shimmer."
-      ],
-      "props": {
-        "type": "object",
-        "properties": {
-          "shader": {
-            "type": "string",
-            "default": "pond-rings",
-            "enum": [
-              "pond-rings",
-              "rain-glass",
-              "heat-shimmer"
-            ]
-          },
-          "speed": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 4
-          },
-          "scale": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0.25,
-            "maximum": 4
-          },
-          "intensity": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 2
-          },
-          "maxDpr": {
-            "type": "number",
-            "default": 1.5,
-            "minimum": 1,
-            "maximum": 3
-          },
-          "colour1": {
-            "type": "string",
-            "default": "#3a2f6b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "colour2": {
-            "type": "string",
-            "default": "#d9822b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "look": {
-            "type": "string",
-            "default": "",
-            "enum": [
-              "",
-              "pond-rings-lagoon",
-              "pond-rings-night",
-              "pond-rings-rose",
-              "rain-glass-night",
-              "rain-glass-lagoon",
-              "rain-glass-warm",
-              "heat-shimmer-dune",
-              "heat-shimmer-warm",
-              "heat-shimmer-rose"
-            ]
           }
         },
         "additionalProperties": false
@@ -3945,102 +3636,6 @@
       ]
     },
     {
-      "id": "shader-waves",
-      "package": "@payroll/marketing-shader-library",
-      "family": "shaders",
-      "kind": "mount",
-      "mount": "marketingMountShader",
-      "what": [
-        "A full-frame WebGL2 waves shader: swell-layers,",
-        "dune-bands, cymatic-plate."
-      ],
-      "props": {
-        "type": "object",
-        "properties": {
-          "shader": {
-            "type": "string",
-            "default": "swell-layers",
-            "enum": [
-              "swell-layers",
-              "dune-bands",
-              "cymatic-plate"
-            ]
-          },
-          "speed": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 4
-          },
-          "scale": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0.25,
-            "maximum": 4
-          },
-          "intensity": {
-            "type": "number",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 2
-          },
-          "maxDpr": {
-            "type": "number",
-            "default": 1.5,
-            "minimum": 1,
-            "maximum": 3
-          },
-          "colour1": {
-            "type": "string",
-            "default": "#3a2f6b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "colour2": {
-            "type": "string",
-            "default": "#d9822b",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "look": {
-            "type": "string",
-            "default": "",
-            "enum": [
-              "",
-              "swell-layers-rose",
-              "swell-layers-lagoon",
-              "swell-layers-dune",
-              "dune-bands-dune",
-              "dune-bands-rose",
-              "dune-bands-night",
-              "cymatic-plate-cool",
-              "cymatic-plate-lagoon",
-              "cymatic-plate-dune"
-            ]
-          }
-        },
-        "additionalProperties": false
-      },
-      "budget": {
-        "gzipBytes": 31000,
-        "frameMs": 8
-      },
-      "reducedMotion": [
-        "One still frame (the shader's own still time)."
-      ],
-      "rtl": {
-        "supported": true,
-        "how": [
-          "No text; the picture is direction free."
-        ]
-      },
-      "fallback": [
-        "A CSS gradient or SVG still of the same palette in the",
-        "box."
-      ],
-      "needs": [
-        "none"
-      ]
-    },
-    {
       "id": "shatter-shards",
       "package": "@payroll/marketing-site-runtime",
       "family": "scene",
@@ -4231,60 +3826,6 @@
       "fallback": [
         "The poster <img> stays in the page. Needs WebGL; no",
         "WebGL, data saver or low memory keeps the still."
-      ],
-      "needs": [
-        "none"
-      ]
-    },
-    {
-      "id": "style-system",
-      "package": "@payroll/marketing-ui-library",
-      "family": "style",
-      "kind": "markup",
-      "mount": "marketingStyleVars",
-      "what": [
-        "A whole style for the site: type, colour, spacing,",
-        "motion and icon stroke, 11 to pick from."
-      ],
-      "props": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "style": {
-            "type": "string",
-            "default": "gulf-editorial",
-            "enum": [
-              "gulf-editorial",
-              "dune-minimal",
-              "lagoon-clinic",
-              "midnight-atelier",
-              "rose-salon",
-              "souk-ledger",
-              "atlas-bold",
-              "quiet-gallery",
-              "harbour-navy",
-              "orchard-fresh",
-              "void-signal"
-            ]
-          }
-        }
-      },
-      "budget": {
-        "gzipBytes": 1200
-      },
-      "reducedMotion": [
-        "The style's motion times are tokens; the page sets them",
-        "to zero when the visitor asks for less."
-      ],
-      "rtl": {
-        "supported": true,
-        "how": [
-          "Arabic gets its own family, no tracking, and logical",
-          "spacing."
-        ]
-      },
-      "fallback": [
-        "The same tokens as plain CSS custom properties on :root."
       ],
       "needs": [
         "none"

@@ -127,4 +127,17 @@ export const SETS = {
       + 'of its own.',
       ['1F2A2E', 'F1ECE2', 'B8892E']),
     blocks: ['lanyard', 'path-scrub'], pictures: 1 },
+  depth: { standIn: ME('majlis-lamps', 'Majlis Lamps'),
+    intake: intake('Majlis Lamps', 'Dubai, Al Serkal Avenue',
+      'A lighting studio on Al Serkal Avenue that makes brass and glass '
+      + 'lamps for homes and cafes.',
+      'Sell the lamp collection and book home lighting visits.'),
+    concept: concept('Light, moved', 'A lamp is judged by the light it '
+      + 'throws.', 'Place the block depth-relight once, in the hero, '
+      + 'holding the order\'s picture of the brass lamp as its <img> '
+      + '(heightScale 0.08, strength 0.03). It gives the photo a soft '
+      + 'point light that follows the pointer and a small depth shift. '
+      + 'Behind it the <img> stays as the fallback.',
+      ['1E1A16', 'F4EEE4', 'C2862F']),
+    blocks: ['depth-relight'], pictures: 1 },
 };
