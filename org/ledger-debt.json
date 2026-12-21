@@ -668,21 +668,6 @@
   "due": "2026-12-22"
  },
  {
-  "id": "4cc",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "No new agent without a bar. Three bars (film-producer, logo-",
-   "designer, business-kit-designer) are missing and",
-   "docs/assessment/bars is not in U03."
-  ],
-  "files": [
-   "docs/assessment/bars/",
-   "tools/skill-matrix.test.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4cg",
   "grade": "partial",
   "unit": "w-g-ledger",
@@ -945,17 +930,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4so",
-  "grade": "missing",
-  "unit": "launch-gate",
-  "plan": "capability map marks only these exceptions; test refuses others",
-  "files": [
-   "org"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sq",
   "grade": "missing",
   "unit": "launch-gate",
@@ -985,18 +959,6 @@
   "files": [
    "tools/lib/done-gate.mjs",
    "org/acceptance/"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4su",
-  "grade": "missing",
-  "unit": "W-T3",
-  "plan": "door attaches full rules and order brief to every call",
-  "files": [
-   "tools/lib/model-door.mjs",
-   "org/model-door.json"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -1284,17 +1246,6 @@
   "plan": "Pass marks to 90 in cd-rubric, quality-bar, judge-standards; test.",
   "files": [
    "org/cd-rubric.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ud",
-  "grade": "missing",
-  "unit": "pool fixes",
-  "plan": "Strip other picture models; gate: fal Nano Banana 3 only.",
-  "files": [
-   "skills/generation-specialist"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

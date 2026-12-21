@@ -1798,8 +1798,13 @@
  {
   "id": "4so",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-gaps.test.mjs",
+   "tools/rival-gaps.test.mjs",
+   "test: 4so: the 4so exception kinds are exactly the owner's three",
+   "test: planted: an exception must name 4so and a listed kind"
+  ],
   "why": "owner: the named exceptions to rival parity"
  },
  {
@@ -1846,8 +1851,14 @@
  {
   "id": "4su",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs",
+   "test: planted: an unsigned brief refuses the call",
+   "test: every agent carries the same rule set, not a slice",
+   "test: a call on an order carries the signed brief in full",
+   "test: planted: a brief older than its latest amendment is refused"
+  ],
   "why": "owner: every agent on an order carries the same rules and brief"
  },
  {
@@ -2140,8 +2151,12 @@
  {
   "id": "4ud",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/contra-pool.test.mjs",
+   "test: 4pc 4ud 4sg: no picture model but Nano Banana 3 is a route",
+   "test: 4pc: the picture check sees a planted picture route"
+  ],
   "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
   "note": "Generation pack still teaches other models; pool fix unit."
  },
