@@ -12,4 +12,10 @@ describe("the configuration", () => {
     expect(readConfig({ ...env, NODE_ENV: "development" }).ok).toBe(true);
     expect(readConfig({ ...env, NODE_ENV: "production" }).ok).toBe(false);
   });
+  it("refuses the recorded ads door in production", () => {
+    const env = { MARKETING_RUN_FOLDER: "/x",
+      MARKETING_ADS_FIXTURE: "/f.ts" };
+    expect(readConfig({ ...env, NODE_ENV: "development" }).ok).toBe(true);
+    expect(readConfig({ ...env, NODE_ENV: "production" }).ok).toBe(false);
+  });
 });

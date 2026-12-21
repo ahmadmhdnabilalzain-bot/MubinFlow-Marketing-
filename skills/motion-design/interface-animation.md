@@ -10,6 +10,12 @@ this file covers what the animation may show and how it moves. The
 still version of a product screen is the graphic designer's
 `product-interface` framework: stills there, motion here.
 
+Fits: animating a walkthrough of an app, a site or a dashboard: cursor, taps,
+typing, scrolling, zooms and moves between screens.
+
+Not for: device frames (device-frames.md) or capturing real software (video-
+production `software-demos.md`).
+
 ## Truth rules for screens
 
 1. **Labels and figures exact.** Every button label, menu item, price,

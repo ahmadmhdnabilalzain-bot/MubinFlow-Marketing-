@@ -1019,6 +1019,12 @@
       "page and we will hand the site over straight after."
     ]
   },
+  "finish-controls": {
+    "exposure": "Brightness",
+    "contrast": "Contrast",
+    "saturation": "Colour strength",
+    "warmth": "Warmth"
+  },
   "site-forms": {
     "name": "Full name",
     "email": "Email address",

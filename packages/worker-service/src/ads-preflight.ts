@@ -8,6 +8,7 @@
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import { queueClientMessage } from "./client-messages";
+import { adsLine } from "./ads-lines";
 import type { JobEnv } from "./jobs";
 
 export const ADVICE = "ads-preflight";
@@ -107,20 +108,12 @@ export async function preflight(read: PanelRead, cs: AdsCreative[],
 export function adviceWords(a: PreflightAdvice) {
   const held = a.creatives.some((c) => c.held);
   const ranked = a.creatives.some((c) => c.place !== null);
-  return {
-    en: "Before any money is spent, automated readers looked at your ads."
-      + (ranked ? " Within each platform the ads are shown best first."
-        : "") + (held ? " An ad that makes a claim we would not run, such "
-        + "as a promise of results, is shown last; we suggest asking us "
-        + "to change it." : "") + " This is advice, not a promise of "
-      + "results: the readers are automated, and only your own figures "
-      + "will show what works. You decide which ads to approve.",
-    ar: "قبل صرف أي مبلغ، قرأت إعلاناتكم قارئات آلية."
-      + (ranked ? " تُعرض الإعلانات في كل منصة من الأفضل إلى الأقل."
-        : "") + (held ? " الإعلان الذي يتضمن ادعاءً لا نقبل نشره، مثل "
-        + "وعد بنتائج، يُعرض أخيراً، ونقترح أن تطلبوا منا تغييره." : "")
-      + " هذه نصيحة وليست وعداً بنتائج: القارئات آليات، وأرقامكم أنتم "
-      + "وحدها تبيّن ما ينفع. القرار لكم في أي الإعلانات توافقون عليه." };
+  const part = (k: string) => adsLine(`ads-preflight.${k}`);
+  const ids = ["intro", ...(ranked ? ["ranked"] : []),
+    ...(held ? ["held"] : []), "outro"];
+  const w = ids.map(part);
+  return { en: w.map((x) => x.en).join(""),
+    ar: w.map((x) => x.ar).join("") };
 }
 
 /** Puts the ads in the advice's order: held ones last, ranked ones by

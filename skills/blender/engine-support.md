@@ -8,6 +8,12 @@ Rule: **never specify an effect from the refused list.** The engine
 refuses it by name and the job fails after the machine is paid for.
 Use the workaround column or route the shot elsewhere.
 
+Fits: checking what the finishing engine builds today, before specifying any
+effect.
+
+Not for: specifying an effect from the refused list; use the workaround column
+or route the shot elsewhere instead.
+
 ## Built
 
 - **Clips**: a movie strip trimmed to a source range. Speed and

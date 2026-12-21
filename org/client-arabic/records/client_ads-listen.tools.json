@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-listen",
+ "textHash": [
+  "74135ab04243fbde20066b6ca6322ecbc6b8510dd23e2d949699",
+  "ef8e944d722f"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-listen.noShareRival",
+   "ar": "لا حصة حضور بعد: سمّوا منافسًا واحدًا على الأقل.",
+   "en": "No share of voice yet: name at least one rival."
+  },
+  {
+   "id": "client.ads-listen.noShareTest",
+   "ar": [
+    "لا حصة حضور هذا الأسبوع: بحث أحد المنافسين لم ",
+    "يُختبر بعد."
+   ],
+   "en": [
+    "No share of voice this week: a rival's search is ",
+    "not tested yet."
+   ]
+  },
+  {
+   "id": "client.ads-listen.noShareNone",
+   "ar": "لا حصة حضور هذا الأسبوع: لم يُحصَ شيء.",
+   "en": "No share of voice this week: nothing was counted."
+  },
+  {
+   "id": "client.ads-listen.share",
+   "ar": [
+    "حصة الحضور، محسوبة على المنشورات العامة وعددها {n}: ",
+    "{rows}."
+   ],
+   "en": "Share of voice over {n} public posts: {rows}."
+  },
+  {
+   "id": "client.ads-listen.moveNoise",
+   "ar": [
+    " بالمقارنة مع الأسبوع الماضي، هذا ضمن التذبذب ",
+    "الأسبوعي المعتاد."
+   ],
+   "en": [
+    " Against last week this is within normal weekly ",
+    "movement."
+   ]
+  },
+  {
+   "id": "client.ads-listen.moveUp",
+   "ar": [
+    " بالمقارنة مع الأسبوع الماضي، ارتفعت حصة {own}، ",
+    "والفرق بالنقاط: {p}."
+   ],
+   "en": " Against last week, {own} is up {p} points."
+  },
+  {
+   "id": "client.ads-listen.moveDown",
+   "ar": [
+    " بالمقارنة مع الأسبوع الماضي، انخفضت حصة {own}، ",
+    "والفرق بالنقاط: {p}."
+   ],
+   "en": " Against last week, {own} is down {p} points."
+  },
+  {
+   "id": "client.ads-listen.feelingNone",
+   "ar": [
+    " لا نعرض تقسيمًا للمشاعر هذا الأسبوع: قراءتنا ليست ",
+    "موثوقة بعد."
+   ],
+   "en": [
+    " We show no sentiment split this week: our reading ",
+    "is not reliable enough yet."
+   ]
+  },
+  {
+   "id": "client.ads-listen.feeling",
+   "ar": [
+    " المشاعر في الإشارات إلى {own}: {pos} إيجابي، {neg} ",
+    "سلبي، {neu} محايد{hand}."
+   ],
+   "en": [
+    " Feeling in {own}'s mentions: {pos} positive, {neg} ",
+    "negative, {neu} neutral{hand}."
+   ]
+  },
+  {
+   "id": "client.ads-listen.hand",
+   "ar": " (تُقرأ يدويًا: هذا مؤشر وليس عدًّا)",
+   "en": " (read by hand: this is a guide, not a count)"
+  },
+  {
+   "id": "client.ads-listen.mix",
+   "ar": "‏{en} بالإنجليزية، {ar} بالعربية",
+   "en": "{en} English, {ar} Arabic"
+  },
+  {
+   "id": "client.ads-listen.empty",
+   "ar": [
+    "ملخص الاستماع الأسبوعي ({from} إلى {to}). لم نجد أي ",
+    "إشارة عامة هذا الأسبوع."
+   ],
+   "en": [
+    "Your weekly listening digest ({from} to {to}). We ",
+    "found no public mentions this week."
+   ]
+  },
+  {
+   "id": "client.ads-listen.digest",
+   "ar": [
+    "ملخص الاستماع الأسبوعي ({from} إلى {to}). عدد ",
+    "الإشارات العامة لعلامتكم ولمنافسيكم المذكورين في ",
+    "طلبكم: {counted} ({mix}). {share}{move}{feeling} ",
+    "هذه إشارات عامة استطعنا إيجادها، وليست كل ما قيل."
+   ],
+   "en": [
+    "Your weekly listening digest ({from} to {to}). We ",
+    "found {counted} public mentions across your brand ",
+    "and the rivals you named ({mix}). ",
+    "{share}{move}{feeling} These are public mentions we ",
+    "could find, not every mention."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 2
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.ads-listen.noShareRival",
+   "excerpt": "على الأقل",
+   "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+   "fix": "في الأقل",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.ads-listen.digest",
+   "excerpt": "كل ما",
+   "message": [
+    "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+    "المنصوبة على الظرفية"
+   ],
+   "fix": "كلّما",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  }
+ ]
+}

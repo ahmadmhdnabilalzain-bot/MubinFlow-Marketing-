@@ -38,6 +38,10 @@ export function readConfig(env: Env = process.env):
     return { ok: false, message: "The scripted sign-in is refused in "
       + "production: unset MARKETING_AUTH." };
   }
+  if (env.MARKETING_ADS_FIXTURE && env.NODE_ENV === "production") {
+    return { ok: false, message: "The recorded ads door is refused in "
+      + "production: unset MARKETING_ADS_FIXTURE." };
+  }
   const flag = env.MARKETING_DEV_SIGNIN === "1";
   if (flag && env.NODE_ENV === "production") {
     return { ok: false, message: "The development sign-in is refused in "

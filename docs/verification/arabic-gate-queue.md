@@ -1530,6 +1530,21 @@ then add the group to `org/client-arabic/gated.json`.
   AR: العنوان "{domain}" لا يبدو اسم نطاق (مثل اسمك.ae). يُرجى تصحيحه في صفحة
   طلبك وسنسلّم الموقع بعد ذلك مباشرة.
 
+### finish-controls (4 lines, gated)
+
+- `finish-controls.exposure`
+  EN: Brightness
+  AR: السطوع
+- `finish-controls.contrast`
+  EN: Contrast
+  AR: التباين
+- `finish-controls.saturation`
+  EN: Colour strength
+  AR: قوة اللون
+- `finish-controls.warmth`
+  EN: Warmth
+  AR: الدفء
+
 ### site-forms (13 lines, waiting)
 
 - `site-forms.name`
@@ -2203,6 +2218,130 @@ then add the group to `org/client-arabic/gated.json`.
   EN: {n} unread
   AR: {n} غير مقروء
 
+### ads-close (1 line, gated)
+
+- `ads-close.closed`
+  EN: Your ads order is closed, so we paused every ad that was running.
+  Nothing more is spent. Nothing starts again unless you ask us for a new one.
+  AR: تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل. لن يُصرف أي مبلغ آخر.
+  لن يبدأ شيء من جديد إلا إذا طلبتم منا طلبًا جديدًا.
+
+### ads-commerce (2 lines, gated)
+
+- `ads-commerce.ready`
+  EN: Your shop's products are ready as a catalogue ad, built and paused: {n}
+  products are in it{left}. It uses AED {total} of the AED {all} you approved,
+  never more, and it stays paused until you ask us to start it.
+  AR: منتجات متجركم جاهزة كإعلان كتالوج، مبني ومتوقف. عدد المنتجات فيه:
+  {n}{left}. يستعمل مبلغ {total} درهم من مبلغ {all} درهم الذي وافقتم عليه دون
+  زيادة، ويبقى متوقفًا حتى تطلبوا منا تشغيله.
+- `ads-commerce.left`
+  EN: , {out} left out because the shop gives no usable price, picture or
+  stock for them
+  AR: ، وتركنا {out} خارجه لأن المتجر لا يوفر لها سعرًا أو صورة أو مخزونًا
+  صالحًا
+
+### ads-core (3 lines, gated)
+
+- `ads-core.owesLink`
+  EN: link your own ad accounts
+  AR: ربط حساباتكم الإعلانية الخاصة
+- `ads-core.owesCreatives`
+  EN: approve your ads or tell us what to change
+  AR: الموافقة على إعلاناتكم أو إخبارنا بما نغيّره
+- `ads-core.owesMoney`
+  EN: approve your ad budget
+  AR: الموافقة على ميزانية إعلاناتكم
+
+### ads-crisis (6 lines, gated)
+
+- `ads-crisis.alert`
+  EN: Comments on {name} have risen sharply, and many are unhappy or make
+  serious claims. Nothing new is spent and no automatic reply goes out. Our
+  plan now: one calm voice and one clear line; honest criticism is never
+  hidden (only abuse, spam and personal details); the evidence is saved with
+  its times. Please read the comments and tell us the line you want. Nothing
+  restarts by itself: when it is calm, tell us in the app and your ads and
+  replies start again. Silence never restarts them.
+  AR: ارتفعت التعليقات على {name} ارتفاعًا حادًا، وكثير منها غاضب أو يتضمن
+  ادعاءات جدية. لا يُصرف شيء جديد ولا يخرج أي رد تلقائي. خطتنا الآن: صوت هادئ
+  واحد وعبارة واضحة واحدة؛ لا نخفي النقد الصادق (نخفي فقط الإساءة والرسائل
+  المزعجة والبيانات الشخصية)؛ ونحفظ الأدلة مع أوقاتها. نرجو قراءة التعليقات
+  وإخبارنا بالعبارة المناسبة لكم. لا يعود شيء من تلقاء نفسه: حين يهدأ الوضع
+  أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا يعيدها أبدًا.
+- `ads-crisis.major`
+  EN: This is a major rise, so please answer today.
+  AR: الارتفاع كبير، فنرجو أن تردوا علينا اليوم.
+- `ads-crisis.sensitive`
+  EN: The subject is sensitive: please speak to us before anything is said in
+  public.
+  AR: الموضوع حساس: نرجو أن تتواصلوا معنا قبل أن يُقال شيء علنًا.
+- `ads-crisis.notPaused`
+  EN: We could not pause {names} yet and are trying again. We will tell you
+  when it is done.
+  AR: لم نتمكن بعد من إيقاف {names} ونعيد المحاولة. سنخبركم عند الانتهاء.
+- `ads-crisis.liftedAll`
+  EN: Thank you: you lifted the hold. Your ads start again within the amount
+  you approved, and automatic replies resume.
+  AR: شكرًا لكم: رفعتم الإيقاف. تعود إعلاناتكم ضمن المبلغ الذي وافقتم عليه
+  وتُستأنف الردود التلقائية.
+- `ads-crisis.liftedOne`
+  EN: Thank you: that hold is lifted. Another one is still open, so nothing
+  restarts yet.
+  AR: شكرًا لكم: رُفع ذلك الإيقاف. ما زال آخر مفتوحًا، فلا يعود شيء بعد.
+
+### ads-listen (13 lines, gated)
+
+- `ads-listen.noShareRival`
+  EN: No share of voice yet: name at least one rival.
+  AR: لا حصة حضور بعد: سمّوا منافسًا واحدًا على الأقل.
+- `ads-listen.noShareTest`
+  EN: No share of voice this week: a rival's search is not tested yet.
+  AR: لا حصة حضور هذا الأسبوع: بحث أحد المنافسين لم يُختبر بعد.
+- `ads-listen.noShareNone`
+  EN: No share of voice this week: nothing was counted.
+  AR: لا حصة حضور هذا الأسبوع: لم يُحصَ شيء.
+- `ads-listen.share`
+  EN: Share of voice over {n} public posts: {rows}.
+  AR: حصة الحضور، محسوبة على المنشورات العامة وعددها {n}: {rows}.
+- `ads-listen.moveNoise`
+  EN: Against last week this is within normal weekly movement.
+  AR: بالمقارنة مع الأسبوع الماضي، هذا ضمن التذبذب الأسبوعي المعتاد.
+- `ads-listen.moveUp`
+  EN: Against last week, {own} is up {p} points.
+  AR: بالمقارنة مع الأسبوع الماضي، ارتفعت حصة {own}، والفرق بالنقاط: {p}.
+- `ads-listen.moveDown`
+  EN: Against last week, {own} is down {p} points.
+  AR: بالمقارنة مع الأسبوع الماضي، انخفضت حصة {own}، والفرق بالنقاط: {p}.
+- `ads-listen.feelingNone`
+  EN: We show no sentiment split this week: our reading is not reliable enough
+  yet.
+  AR: لا نعرض تقسيمًا للمشاعر هذا الأسبوع: قراءتنا ليست موثوقة بعد.
+- `ads-listen.feeling`
+  EN: Feeling in {own}'s mentions: {pos} positive, {neg} negative, {neu}
+  neutral{hand}.
+  AR: المشاعر في الإشارات إلى {own}: {pos} إيجابي، {neg} سلبي، {neu}
+  محايد{hand}.
+- `ads-listen.hand`
+  EN: (read by hand: this is a guide, not a count)
+  AR: (تُقرأ يدويًا: هذا مؤشر وليس عدًّا)
+- `ads-listen.mix`
+  EN: {en} English, {ar} Arabic
+  AR: ‏{en} بالإنجليزية، {ar} بالعربية
+- `ads-listen.empty`
+  EN: Your weekly listening digest ({from} to {to}). We found no public
+  mentions this week.
+  AR: ملخص الاستماع الأسبوعي ({from} إلى {to}). لم نجد أي إشارة عامة هذا
+  الأسبوع.
+- `ads-listen.digest`
+  EN: Your weekly listening digest ({from} to {to}). We found {counted} public
+  mentions across your brand and the rivals you named ({mix}).
+  {share}{move}{feeling} These are public mentions we could find, not every
+  mention.
+  AR: ملخص الاستماع الأسبوعي ({from} إلى {to}). عدد الإشارات العامة لعلامتكم
+  ولمنافسيكم المذكورين في طلبكم: {counted} ({mix}). {share}{move}{feeling} هذه
+  إشارات عامة استطعنا إيجادها، وليست كل ما قيل.
+
 ### ads-order (9 lines, gated)
 
 - `ads-order.held`
@@ -2252,6 +2391,110 @@ then add the group to `org/client-arabic/gated.json`.
   as shown. The money is never approved this way: you approve it yourself.
   AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
   أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
+
+### ads-preflight (4 lines, gated)
+
+- `ads-preflight.intro`
+  EN: Before any money is spent, automated readers looked at your ads.
+  AR: قبل صرف أي مبلغ، قرأت إعلاناتكم قارئات آلية.
+- `ads-preflight.ranked`
+  EN: Within each platform the ads are shown best first.
+  AR: تُعرض الإعلانات في كل منصة من الأفضل إلى الأضعف.
+- `ads-preflight.held`
+  EN: An ad that makes a claim we would not run, such as a promise of results,
+  is shown last; we suggest asking us to change it.
+  AR: الإعلان الذي يتضمن ادعاءً لا نقبل نشره، مثل وعد بنتائج، يُعرض أخيرًا،
+  ونقترح أن تطلبوا منا تغييره.
+- `ads-preflight.outro`
+  EN: This is advice, not a promise of results: the readers are automated, and
+  only your own figures will show what works. You decide which ads to approve.
+  AR: هذه نصيحة وليست وعدًا بنتائج: القارئات آليات، وأرقامكم أنتم وحدها تبيّن
+  ما ينفع. القرار لكم في أي الإعلانات توافقون عليه.
+
+### ads-preview (5 lines, gated)
+
+- `ads-preview.standIn`
+  EN: Fresh and made for you. Order today.
+  AR: طازج ومصنوع لكم. قدّموا طلبكم اليوم.
+- `ads-preview.platformLine`
+  EN: {name} up to AED {daily} a day for {days} days (AED {total})
+  AR: ‏{name}: بحد أقصى {daily} درهم في اليوم، وعدد الأيام: {days} (الإجمالي
+  {total} درهم)
+- `ads-preview.plan`
+  EN: Your ads plan is ready to see. Budget: AED {total} in all, from {start}:
+  {platforms}. Your ads: {ads}. Sign in and open the link to approve an ad or
+  tell us what to change. It is your own budget, paid to the platforms;
+  nothing is spent until you approve it.
+  AR: خِطَّة إعلاناتكم جاهزة للمعاينة. الميزانية {total} درهم إجمالًا ابتداءً
+  من {start}: {platforms}. إعلاناتكم: {ads}. سجّلوا الدخول وافتحوا الوصلة
+  للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ميزانيتكم الخاصة وتُدفع
+  للمنصات، ولن يُصرف شيء قبل موافقتكم.
+- `ads-preview.roundOk`
+  EN: We are changing this ad as you asked (change {n} of 2).
+  AR: نعدّل هذا الإعلان كما طلبتم (التعديل {n} من 2).
+- `ads-preview.roundOut`
+  EN: This ad has had its two changes. We would be glad to make you a new ad
+  instead.
+  AR: استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم إعلانًا جديدًا بدلًا منه.
+
+### ads-replies-door (4 lines, gated)
+
+- `ads-replies-door.heldOne`
+  EN: A message on your ads needs your own answer. We did not reply to it.
+  Please read it and answer in your own words.
+  AR: هناك رسالة على إعلاناتكم تحتاج إلى ردكم الشخصي. لم نرد عليها. يرجى
+  قراءتها والرد بكلماتكم.
+- `ads-replies-door.heldMany`
+  EN: {n} messages on your ads need your own answer. We did not reply to them.
+  Please read them and answer in your own words.
+  AR: هناك رسائل على إعلاناتكم تحتاج إلى ردكم الشخصي، وعددها {n}. لم نرد
+  عليها. يرجى قراءتها والرد بكلماتكم.
+- `ads-replies-door.address`
+  EN: Our address: {address}
+  AR: عنواننا: {address}
+- `ads-replies-door.hours`
+  EN: Our hours: {hours}
+  AR: ساعات عملنا: {hours}
+
+### ads-replies (1 line, gated)
+
+- `ads-replies.thanks`
+  EN: Thank you, we are glad you wrote.
+  AR: شكرا لك، يسعدنا تواصلك.
+
+### ads-report (9 lines, gated)
+
+- `ads-report.reach`
+  EN: people reached
+  AR: أشخاص وصلنا إليهم
+- `ads-report.clicks`
+  EN: clicks
+  AR: نقرات
+- `ads-report.results`
+  EN: results
+  AR: نتائج
+- `ads-report.fresh`
+  EN: new
+  AR: جديد
+- `ads-report.up`
+  EN: up {c}%
+  AR: ارتفاع {c}%
+- `ads-report.down`
+  EN: down {c}%
+  AR: انخفاض {c}%
+- `ads-report.bit`
+  EN: {now} {label} (before {was}; {delta})
+  AR: {now} {label} (قبل {was}؛ {delta})
+- `ads-report.gap`
+  EN: Where earlier figures are missing, we show none.
+  AR: حيث تغيب أرقام سابقة، لا نعرض شيئًا.
+- `ads-report.report`
+  EN: Your first month of ads is complete ({from} to {to}). Spent AED {spent}
+  of the AED {approved} you approved. This month beside the 30 days before we
+  started: {lines}{gap} These are the figures each platform reports.{roi}
+  AR: اكتمل شهركم الأول من الإعلانات ({from} إلى {to}). صُرف مبلغ {spent} درهم
+  من مبلغ {approved} درهم الذي وافقتم عليه. هذا الشهر مقابل 30 يومًا قبل أن
+  نبدأ: {lines}{gap} هذه هي الأرقام كما تعلنها كل منصة.{roi}
 
 ### ads-roi (21 lines, waiting)
 
@@ -2335,7 +2578,36 @@ then add the group to `org/client-arabic/gated.json`.
   لهذا الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل
   عميل، ابتداءً من {from}؛ وسنقرأ ذلك بعد أربعة أسابيع.
 
-### app-finish (4 lines, gated)
+### ads-run (5 lines, gated)
+
+- `ads-run.warning`
+  EN: Your ads have spent AED {spent} of the AED {cap} you approved. They
+  pause by themselves at that amount; nothing goes beyond it.
+  AR: صُرف مبلغ {spent} درهم من مبلغ {cap} درهم وافقتم عليه. تتوقف الحملات
+  تلقائيًا عند هذا المبلغ ولا يُصرف شيء فوقه.
+- `ads-run.days`
+  EN: Your {name} ads have finished their {days} days and are paused. They
+  spent AED {spent} of the AED {total} set.
+  AR: انتهت أيام إعلانات {name} وعددها {days} وتوقفت. صُرف مبلغ {spent} درهم
+  من مبلغ {total} درهم محدد.
+- `ads-run.unreadable`
+  EN: We could not read what your {name} ads spent, so we paused them to keep
+  your budget safe. We are fixing it and will tell you before they start
+  again.
+  AR: لم نتمكن من قراءة ما صرفته إعلانات {name}، فأوقفناها لحماية ميزانيتكم.
+  نعمل على إصلاح ذلك وسنخبركم قبل أن تعود.
+- `ads-run.early`
+  EN: This platform cannot hold a total by itself, so we stop it when one more
+  day could pass the amount.
+  AR: هذه المنصة لا تستطيع الالتزام بمبلغ إجمالي بنفسها، فنوقفها حين قد يتجاوز
+  يوم آخر المبلغ.
+- `ads-run.paused`
+  EN: Your {name} ads have paused: they spent AED {spent} of the AED {total}
+  you approved. Nothing more is spent.{early}
+  AR: توقفت إعلانات {name}: صُرف مبلغ {spent} درهم من مبلغ {total} درهم وافقتم
+  عليه. لن يُصرف شيء آخر.{early}
+
+### app-finish (4 lines, waiting)
 
 - `app-finish.title`
   EN: Finish your pictures
@@ -2350,13 +2622,13 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Export at two sizes
   AR: تصدير بحجمين
 
-### app-orders (1 line, gated)
+### app-orders (1 line, waiting)
 
 - `app-orders.study`
   EN: Your page study
   AR: دراسة صفحتك
 
-### app-setup (4 lines, gated)
+### app-setup (4 lines, waiting)
 
 - `app-setup.choices`
   EN: Your choices
@@ -2371,7 +2643,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What to expect
   AR: ما يمكن توقعه
 
-### app-start-ads (50 lines, gated)
+### app-start-ads (50 lines, waiting)
 
 - `app-start-ads.title`
   EN: Manage my paid ads
@@ -2528,7 +2800,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Everywhere
   AR: في كل مكان
 
-### app-start-social (41 lines, gated)
+### app-start-social (41 lines, waiting)
 
 - `app-start-social.instagram`
   EN: Instagram
@@ -2657,7 +2929,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: This could not be saved. Please try again.
   AR: تعذّر الحفظ. يرجى المحاولة مرة أخرى.
 
-### app-study (25 lines, gated)
+### app-study (25 lines, waiting)
 
 - `app-study.studying-your-page`
   EN: Studying your page
@@ -2735,7 +3007,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Sound is as heard by the reading model and is unverified.
   AR: الصوت كما سمعه النموذج القارئ ولم يُتحقق منه.
 
-### brand-guide (117 lines, gated)
+### brand-guide (117 lines, waiting)
 
 - `brand-guide.t001`
   EN: Brand guidelines
@@ -3100,7 +3372,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: orbit
   AR: مدار
 
-### cities (8 lines, gated)
+### cities (8 lines, waiting)
 
 - `cities.abu-dhabi`
   EN: Abu Dhabi
@@ -3127,7 +3399,28 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Umm Al Quwain
   AR: أم القيوين
 
-### email-footer (1 line, gated)
+### client-questions (6 lines, gated)
+
+- `client-questions.ask`
+  EN: Question about your order: {q}
+  AR: لدينا سؤال عن طلبكم: {q}
+- `client-questions.why`
+  EN: Why we ask: {q}
+  AR: سبب السؤال: {q}
+- `client-questions.blocking`
+  EN: Some of our work waits for your answer.
+  AR: يتوقف جزء من عملنا على إجابتكم.
+- `client-questions.reminder`
+  EN: Gentle reminder, still waiting for you. 
+  AR: تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم. 
+- `client-questions.tapChoice`
+  EN: Tap one answer, or reply in your own words.
+  AR: اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.
+- `client-questions.tapFree`
+  EN: Reply in your own words.
+  AR: اكتبوا ردكم بكلماتكم.
+
+### email-footer (1 line, waiting)
 
 - `email-footer.unsubscribe`
   EN: Unsubscribe
@@ -5209,7 +5502,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
 
-### invoice (16 lines, gated)
+### invoice (16 lines, waiting)
 
 - `invoice.invoice`
   EN: Invoice
@@ -5260,7 +5553,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Service
   AR: خدمة
 
-### logo-guide (41 lines, gated)
+### logo-guide (41 lines, waiting)
 
 - `logo-guide.title`
   EN: Your {name} logo and business kit: how to use it
@@ -5421,6 +5714,30 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Made for you by MubinFlow - Marketing.
   AR: أُعدّ لك عبر MubinFlow - Marketing.
 
+### logo-readme (6 lines, gated)
+
+- `logo-readme.title`
+  EN: Your logo kit
+  AR: حقيبة شعارك
+- `logo-readme.logo`
+  EN: your logo. Use it on your sign, packaging, website and social pages.
+  AR: شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك على مواقع التواصل
+  الاجتماعي.
+- `logo-readme.cards`
+  EN: your business card drafts. Give them to a printer.
+  AR: هذه مسودات بطاقات العمل. سلّمها إلى المطبعة.
+- `logo-readme.signature`
+  EN: your email signature. Paste it into your email settings.
+  AR: توقيع بريدك الإلكتروني. أضفه إلى إعدادات بريدك.
+- `logo-readme.stamp`
+  EN: artwork for your company stamp, round and rectangular, in blue and in
+  black. Give it to your own stamp maker; it is not an official stamp.
+  AR: تصميم ختم شركتك، دائري ومستطيل، بالأزرق وبالأسود. سلّمه إلى صانع الأختام
+  الذي تختاره؛ وهو ليس ختمًا رسميًا.
+- `logo-readme.guide`
+  EN: how to point your domain and set up hosting.
+  AR: كيفية ربط نطاقك وإعداد الاستضافة.
+
 ### logo-watch (5 lines, waiting)
 
 - `logo-watch.brief-confirm`
@@ -5439,7 +5756,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: approve your logo kit or tell us what to change
   AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
 
-### occasions (12 lines, gated)
+### occasions (12 lines, waiting)
 
 - `occasions.new-year`
   EN: New Year
@@ -5504,7 +5821,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: reply to our last question
   AR: الرد على سؤالنا الأخير
 
-### print-labels (50 lines, gated)
+### print-labels (50 lines, waiting)
 
 - `print-labels.profile`
   EN: Company profile
@@ -5656,6 +5973,26 @@ then add the group to `org/client-arabic/gated.json`.
 - `print-labels.signed`
   EN: Signature
   AR: التوقيع
+
+### scene-chat (5 lines, gated)
+
+- `scene-chat.colour`
+  EN: colour
+  AR: اللون
+- `scene-chat.speed`
+  EN: speed
+  AR: السرعة
+- `scene-chat.density`
+  EN: density
+  AR: الكثافة
+- `scene-chat.outside`
+  EN: This chat moves only the colour, speed and density of the scene. I
+  cannot change that here.
+  AR: هذه المحادثة تغيّر لون المشهد وسرعته وكثافته فقط، ولا يمكنني تغيير ذلك
+  هنا.
+- `scene-chat.missing`
+  EN: This scene has no {word} setting I can move.
+  AR: ليس في هذا المشهد إعداد {word} يمكنني تغييره.
 
 ### schedule-order (14 lines, waiting)
 
@@ -6204,7 +6541,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Videography
   AR: التصوير بالفيديو
 
-### service-names (1 line, gated)
+### service-names (1 line, waiting)
 
 - `service-names.social-content-scheduling`
   EN: Social media content and scheduling
@@ -6318,6 +6655,51 @@ then add the group to `org/client-arabic/gated.json`.
 - `setup-choices.item.brand-files`
   EN: The brand's own files
   AR: ملفات العلامة التجارية
+
+### social-report-roi (11 lines, gated)
+
+- `social-report-roi.reachNone`
+  EN: reach: not measurable yet, the platforms have sent no count
+  AR: الوصول: لا يمكن قياسه بعد، فلم ترسل المنصات أي رقم
+- `social-report-roi.reachAlone`
+  EN: reach {reach}, there is no earlier period to compare with
+  AR: الوصول {reach}، لا توجد مدة سابقة للمقارنة
+- `social-report-roi.reachChanged`
+  EN: reach changed by {change} per cent against the period before we started,
+  to {reach}
+  AR: تغيّر الوصول بنسبة {change} بالمئة مقارنة بالفترة التي سبقت بدايتنا،
+  ليبلغ {reach}
+- `social-report-roi.clicksNoPosts`
+  EN: link clicks: not measurable yet, nothing was posted in the period
+  AR: نقرات الروابط: لا يمكن قياسها بعد، فلم يُنشر شيء في الفترة
+- `social-report-roi.clicksNone`
+  EN: link clicks: the platforms recorded none
+  AR: نقرات الروابط: لم تسجّل المنصات أي نقرة
+- `social-report-roi.clickOne`
+  EN: 1 link click
+  AR: عدد النقرات على الروابط: 1
+- `social-report-roi.clicksMany`
+  EN: {n} link clicks
+  AR: عدد النقرات على الروابط: {n}
+- `social-report-roi.enquiriesNone`
+  EN: Enquiries: not measurable yet. We only know the enquiries you tell us
+  about; send us the number you counted and we will add it.
+  AR: الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ أرسلوا
+  لنا العدد الذي سجلتموه ونضيفه.
+- `social-report-roi.enquiriesOne`
+  EN: What you told us: 1 enquiry.
+  AR: ما أخبرتمونا به: عدد الاستفسارات 1.
+- `social-report-roi.enquiriesMany`
+  EN: What you told us: {n} enquiries.
+  AR: ما أخبرتمونا به: عدد الاستفسارات {n}.
+- `social-report-roi.report`
+  EN: Your report for {from} to {to}. What we posted: {posts}. What the
+  platforms recorded: {reach}; {eng}; {clicks}. {enq} These are counts of
+  activity, not money earned, and they cannot show that a post caused an
+  enquiry.
+  AR: تقريركم عن الفترة من {from} إلى {to}. ما نشرناه: عدد المنشورات {posts}.
+  ما سجّلته المنصات: {reach}؛ عدد التفاعلات: {eng}؛ {clicks}. {enq} هذه أعداد
+  للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشورًا بعينه جلب استفسارًا.
 
 ### social (42 lines, gated)
 
@@ -6487,7 +6869,47 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your order
   AR: طلبك
 
-### terms-plain (11 lines, gated)
+### support-answer (5 lines, gated)
+
+- `support-answer.daysOne`
+  EN: 1 working day
+  AR: يوم عمل واحد
+- `support-answer.daysTwo`
+  EN: {n} working days
+  AR: يومَي عمل ({n})
+- `support-answer.daysFew`
+  EN: {n} working days
+  AR: ‏{n} أيام عمل
+- `support-answer.daysMany`
+  EN: {n} working days
+  AR: ‏{n} يوم عمل
+- `support-answer.management`
+  EN: This needs a decision from MubinFlow's management; you will hear back
+  within {days}.
+  AR: يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال {days}.
+
+### support-decide (2 lines, gated)
+
+- `support-decide.approve`
+  EN: Management has approved your request. We will carry it out and write to
+  you with the details.
+  AR: وافقت الإدارة على طلبك. سننفذه ونراسلك بالتفاصيل.
+- `support-decide.decline`
+  EN: Management has looked at your request and cannot approve it. Everything
+  agreed in your order stays as it is.
+  AR: نظرت الإدارة في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق عليه في
+  طلب الخدمة كما هو.
+
+### support-entry (2 lines, gated)
+
+- `support-entry.ack`
+  EN: We have your message and will reply by e-mail.
+  AR: وصلتنا رسالتك وسنردّ عليك بالبريد الإلكتروني.
+- `support-entry.forward`
+  EN: Support entry {id}: {body}
+  AR: طلب دعم {id}: {body}
+
+### terms-plain (11 lines, waiting)
 
 - `terms-plain.chat_1`
   EN: We do the work you selected and asked for in the order chat.
@@ -6523,9 +6945,15 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Where a law gives you a right, the law applies.
   AR: وحيثما يمنحك القانون حقًّا، يسري القانون.
 
+### watermark (1 line, gated)
+
+- `watermark.mark`
+  EN: MubinFlow · Concept preview
+  AR: MubinFlow · معاينة
+
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1284 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1289 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 62
@@ -6541,7 +6969,7 @@ all and are served as they are. Lines per part:
 - health: 73
 - me.account: 6
 - me.adsFigures: 22
-- me.adsPreview: 23
+- me.adsPreview: 28
 - me.agent: 2
 - me.ask: 6
 - me.chat: 18
@@ -6837,205 +7265,6 @@ Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
 
-### ads order messages to clients (79 strings in 11 files)
-
-- `packages/worker-service/src/ads-close.ts`: 2 strings
-    ask us for a new one. | تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل.
-    لن يُصرف 
-    ask us for a new one. | أي مبلغ آخر. لن يبدأ شيء من جديد إلا إذا طلبتم منا
-    طلباً جديداً.
-- `packages/worker-service/src/ads-commerce.ts`: 2 strings
-    and it stays paused until you ask us to start it. | سعراً أو صورة أو
-    مخزوناً صالحاً
-    and it stays paused until you ask us to start it. | زيادة، ويبقى متوقفاً
-    إلى أن تطلبوا منا بدأه.
-- `packages/worker-service/src/ads-core.ts`: 4 strings
-    link your own ad accounts | ربط حساباتكم الإعلانية الخاصة
-    approve your ads or tell us what to change | الموافقة على إعلاناتكم أو
-    إخبارنا بما نغيّره
-    approve your ad budget | الموافقة على ميزانية 
-    approve your ad budget | إعلاناتكم
-- `packages/worker-service/src/ads-crisis.ts`: 19 strings
-    never again | أسوأ
-    never again | اسوأ
-    never again | مقرف
-    never again | فاشل
-    never again | لن أعود
-    before anything is said in public. | يتضمن ادعاءات جدية. لا يُصرف شيء جديد
-    ولا يخرج أي رد تلقائي. 
-    before anything is said in public. | خطتنا الآن: صوت هادئ واحد وعبارة
-    واضحة واحدة؛ لا نخفي النقد 
-    before anything is said in public. | الصادق (نخفي فقط الإساءة والرسائل
-    المزعجة والبيانات الشخصية)؛ 
-    before anything is said in public. | ونحفظ الأدلة مع أوقاتها. نرجو أن
-    تقرؤوا التعليقات وتخبرونا 
-    (none) | بالعبارة التي تريدونها. لا يعود شيء من تلقاء نفسه: حين يهدأ 
-    (none) | الوضع أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا 
-    (none) | يعيدها أبداً.
-    (none) | الارتفاع كبير، فنرجو أن تردوا علينا اليوم.
-    (none) | الموضوع حساس: نرجو أن تحدثونا قبل أي كلام علني.
-    and are trying again. We will tell you when it is done. | ونعيد المحاولة.
-    سنخبركم عند الانتهاء.
-    amount you approved, and automatic replies resume. | شكراً لكم: رفعتم
-    الإيقاف. تعود إعلاناتكم ضمن المبلغ الذي وافقتم 
-    amount you approved, and automatic replies resume. | عليه وتُستأنف الردود
-    التلقائية.
-    nothing restarts yet. | شكراً لكم: رُفع ذلك الإيقاف. ما زال آخر مفتوحاً،
-    فلا يعود شيء 
-    nothing restarts yet. | بعد.
-- `packages/worker-service/src/ads-listen.ts`: 12 strings
-    No share of voice this week: nothing was | لا حصة حضور بعد: سمّوا منافساً
-    واحداً على الأقل.
-    No share of voice this week: nothing was | لا حصة حضور هذا الأسبوع: بحث
-    أحد المنافسين لم يُختبر بعد.
-    No share of voice this week: nothing was | لا حصة حضور هذا الأسبوع: لم
-    يُحصَ شيء.
-    Against last week this is within normal weekly movement. | مقارنة بالأسبوع
-    الماضي، هذا ضمن التذبذب الأسبوعي المعتاد.
-    Against last week this is within normal weekly movement. | ارتفعت
-    Against last week this is within normal weekly movement. | انخفضت
-    reliable enough yet. | لا نعرض تقسيماً للمشاعر هذا الأسبوع: قراءتنا ليست
-    موثوقة بعد.
-    (read by hand: this is a guide, not a count) | (تُقرأ يدوياً: هذا مؤشر
-    وليس 
-    (read by hand: this is a guide, not a count) | عدّاً)
-    no public mentions this week. | إشارة عامة هذا الأسبوع.
-    mentions we could find, not every mention. | عدد الإشارات العامة لعلامتكم
-    ولمنافسيكم الذين سمّيتموهم: 
-    mentions we could find, not every mention. | إشارات عامة استطعنا إيجادها،
-    وليست كل ما قيل.
-- `packages/worker-service/src/ads-order-texts.ts`: 16 strings
-    and will ask you to link your own ad accounts. | استلمنا دفعتكم. نجهّز
-    الآن خدمة إعلاناتكم وسنطلب منكم ربط 
-    and will ask you to link your own ad accounts. | حساباتكم الإعلانية
-    الخاصة.
-    To start, link your own ad accounts with one tap each: | للبدء، اربطوا
-    حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: 
-    started or spent before then. | تبدأ خدمة الإعلانات بعد إتمام الدفع. لن
-    يبدأ شيء ولن يُصرف شيء 
-    started or spent before then. | قبل ذلك.
-    approved this way: you approve it yourself. | كما عُرضت. أما المبلغ فلا
-    يُعتمد بهذه الطريقة أبدًا: أنتم من 
-    approved this way: you approve it yourself. | توافقون عليه.
-    Nothing is spent until you approve. | حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا
-    الدخول ووافقوا على 
-    Nothing is spent until you approve. | منصة. هذه ميزانيتكم الخاصة وتُدفع
-    للمنصات. لن يُصرف شيء قبل 
-    Nothing is spent until you approve. | موافقتكم.
-    They pause by themselves at that amount. | درهم. تتوقف تلقائيًا عند هذا
-    المبلغ.
-    Nothing is spent beyond what you approved. | لم نتمكن من إتمام خطوة في
-    إعداد إعلاناتكم ونعمل على إصلاحها. 
-    Nothing is spent beyond what you approved. | لن يُصرف شيء يتجاوز ما وافقتم
-    عليه.
-    Please fill it in, so we can start your ads service. | استلمنا دفعتكم، لكن
-    نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه 
-    Please fill it in, so we can start your ads service. | حتى نتمكن من بدء
-    خدمة إعلاناتكم.
-    link an ad account that belongs to you. | لم نستخدمه ولم يبدأ أو يُصرف
-    شيء. يرجى ربط حساب إعلانات يخصكم.
-- `packages/worker-service/src/ads-preflight.ts`: 6 strings
-    will show what works. You decide which ads to approve. | قبل صرف أي مبلغ،
-    قرأت إعلاناتكم قارئات آلية.
-    will show what works. You decide which ads to approve. | تُعرض الإعلانات
-    في كل منصة من الأفضل إلى الأقل.
-    will show what works. You decide which ads to approve. | الإعلان الذي
-    يتضمن ادعاءً لا نقبل نشره، مثل 
-    will show what works. You decide which ads to approve. | وعد بنتائج، يُعرض
-    أخيراً، ونقترح أن تطلبوا منا تغييره.
-    will show what works. You decide which ads to approve. | هذه نصيحة وليست
-    وعداً بنتائج: القارئات آليات، وأرقامكم أنتم 
-    (none) | وحدها تبيّن ما ينفع. القرار لكم في أي الإعلانات توافقون عليه.
-- `packages/worker-service/src/ads-preview.ts`: 5 strings
-    Fresh and made for you. Order | طازج ومصنوع لكم. اطلبوا اليوم.
-    the platforms; nothing is spent until you approve it. | للموافقة على إعلان
-    أو إخبارنا بما نغيّره. الميزانية ميزانيتكم 
-    the platforms; nothing is spent until you approve it. | الخاصة وتُدفع
-    للمنصات، ولن يُصرف شيء قبل موافقتكم.
-    new ad instead. | استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم إعلاناً
-    جديداً 
-    new ad instead. | بدلاً منه.
-- `packages/worker-service/src/ads-replies.ts`: 1 strings
-    Thank you, we are glad you wrote. | شكرا لك، يسعدنا تواصلك.
-- `packages/worker-service/src/ads-report.ts`: 7 strings
-    people reached | وصلنا إلى
-    people reached | نقرات
-    people reached | نتائج
-    people reached | جديد
-    people reached | ارتفاع
-    people reached | انخفاض
-    show none. | حيث تغيب أرقام سابقة لا نعرض شيئاً.
-- `packages/worker-service/src/ads-run.ts`: 5 strings
-    They pause by themselves at that amount; nothing goes beyond it. | تتوقف
-    الحملات تلقائياً عند هذا المبلغ ولا يُصرف شيء فوقه.
-    you before they start again. | ميزانيتكم. نعمل على إصلاح ذلك وسنخبركم قبل
-    أن تعود.
-    when one more day could pass the amount. | هذه المنصة لا تستطيع الالتزام
-    بمبلغ إجمالي بنفسها، فنوقفها 
-    when one more day could pass the amount. | حين قد يتجاوز يوم آخر المبلغ.
-    (none) | درهماً التي وافقتم عليها. لن يُصرف شيء آخر.
-
-### messages and labels the code writes to clients (26 strings in 6 files)
-
-- `packages/contract/src/marketing-ads-form.ts`: 0 strings
-- `packages/finish-editor/src/controls.ts`: 4 strings
-    (none) | السطوع
-    (none) | التباين
-    Colour strength | قوة اللون
-    Colour strength | الدفء
-- `packages/host-prod/src/ads-replies-door.ts`: 2 strings
-    A message on your ads needs | هناك رسالة على إعلاناتكم تحتاج
-    A message on your ads needs | عليها. يرجى قراءتها والرد بكلماتكم.
-- `packages/marketing/src/marketing/services/scene-chat.ts`: 5 strings
-    (none) | اللون
-    (none) | السرعة
-    (none) | الكثافة
-    density of the scene. I cannot change that here. | هذه المحادثة تغيّر لون
-    المشهد وسرعته وكثافته فقط، ولا يمكنني 
-    density of the scene. I cannot change that here. | تغيير هذا الطلب هنا.
-- `packages/worker-service/src/logo-readme.ts`: 8 strings
-    guide/ how to point your domain and set up hosting. | حقيبة شعارك
-    guide/ how to point your domain and set up hosting. | logo/ شعارك. استخدمه
-    على لافتتك وعبواتك وموقعك وصفحاتك.
-    guide/ how to point your domain and set up hosting. | business-cards/
-    مسودات بطاقات العمل. سلّمها إلى المطبعة.
-    guide/ how to point your domain and set up hosting. | signature/ توقيع
-    بريدك الإلكتروني. الصقه في إعدادات بريدك.
-    guide/ how to point your domain and set up hosting. | stamp/ تصميم ختم
-    شركتك، دائري ومستطيل، بالأزرق وبالأسود.
-    guide/ how to point your domain and set up hosting. | سلّمه إلى صانع
-    الأختام الذي تختاره؛ وهو ليس ختمًا
-    (none) | رسميًا.
-    (none) | guide/ كيفية ربط نطاقك وإعداد الاستضافة.
-- `packages/worker-service/src/social-report-roi.ts`: 7 strings
-    reach: not measurable yet, the platforms have sent no count | الوصول: لا
-    يمكن قياسه بعد، فلم ترسل المنصات أي رقم
-    link clicks: not measurable yet, nothing was posted in the period | نقرات
-    الروابط: لا يمكن قياسها بعد، فلم يُنشر شيء في الفترة
-    link clicks: the platforms recorded none | نقرات الروابط: لم تسجّل المنصات
-    أي نقرة
-    us about; send us the number you counted and we will add it. |
-    الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ 
-    us about; send us the number you counted and we will add it. | أرسلوا لنا
-    العدد الذي سجلتموه ونضيفه.
-    earned, and they cannot show that a post caused an enquiry. | هذه أعداد
-    للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشوراً بعينه 
-    earned, and they cannot show that a post caused an enquiry. | جلب
-    استفساراً.
-
-### messages the flow tools write (6 strings in 2 files)
-
-- `tools/lib/client-questions.mjs`: 5 strings
-    \nSome of our work waits for your answer. | \nيتوقف جزء من عملنا على
-    إجابتكم.
-    Gentle reminder, still waiting for you.\n | تذكير لطيف: لا يزال هذا السؤال
-    بانتظار ردكم.\n
-    Reply in your own words. | اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم 
-    Reply in your own words. | بكلماتكم.
-    Reply in your own words. | اكتبوا ردكم بكلماتكم.
-- `tools/lib/watermark.mjs`: 1 strings
-    (none) | مبين فلو · معاينة
-
 ### site templates and samples (1234 strings in 26 files)
 
 - `packages/page-templates/src/blocks-site.ts`: 11 strings
@@ -7064,19 +7293,3 @@ Large site sets are gated per site, not per string.
 - `packages/ui-library/src/elements/index-views/sample.ts`: 12 strings
 - `packages/ui-library/src/samples-ar.ts`: 296 strings
 - `packages/ui-library/src/samples.ts`: 1 strings
-
-### support replies to clients (6 strings in 3 files)
-
-- `packages/marketing/src/marketing/services/support-answer.ts`: 2 strings
-    1 working day | يوم عمل واحد
-    1 working day | يومَي عمل
-- `packages/marketing/src/marketing/services/support-decide.ts`: 3 strings
-    it out and write to you with the details. | وافقت الإدارة على طلبك. سنقوم
-    بتنفيذه ونراسلك بالتفاصيل.
-    approve it. Everything agreed in your order stays as it is. | نظرت الإدارة
-    في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق 
-    approve it. Everything agreed in your order stays as it is. | عليه في طلبك
-    كما هو.
-- `packages/marketing/src/marketing/services/support-entry.ts`: 1 strings
-    We have your message and will reply by e-mail. | استلمنا رسالتك وسنرد عليك
-    عبر البريد الإلكتروني.

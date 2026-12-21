@@ -1,0 +1,17 @@
+{
+  "en": {
+    "closed": [
+      "Your ads order is closed, so we paused every ",
+      "ad that was running. Nothing more is spent. ",
+      "Nothing starts again unless you ask us for a ",
+      "new one."
+    ]
+  },
+  "ar": {
+    "closed": [
+      "تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان ",
+      "يعمل. لن يُصرف أي مبلغ آخر. لن يبدأ شيء من ",
+      "جديد إلا إذا طلبتم منا طلبًا جديدًا."
+    ]
+  }
+}

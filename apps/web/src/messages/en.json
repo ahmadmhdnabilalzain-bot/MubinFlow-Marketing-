@@ -672,7 +672,14 @@
         "linkedin": "LinkedIn",
         "x": "X",
         "pinterest": "Pinterest"
-      }
+      },
+      "failed": "We could not record that. Please try again.",
+      "said": {
+        "ad": "We have your approval of this ad. It shows here once saved.",
+        "change": "We have your note. A new version will show here.",
+        "money": "Your budget approval is received. It shows here once saved."
+      },
+      "refused": "Your account cannot do this. The account owner answers."
     },
     "chat": {
       "title": "Your website: let us talk it through",

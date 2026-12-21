@@ -14,6 +14,7 @@ import {
   type ApprovedFact, type HoldWhy, type Lang, type ReplyFacts,
 } from "./ads-reply-rules";
 import type { ServiceRecords } from "./records";
+import { adsLine } from "./ads-lines";
 
 /** One platform's door to its comments and messages. */
 export interface ReplyDoor {
@@ -36,10 +37,7 @@ export type RepliesDeps = {
   now(): string;
 };
 
-const THANKS_LINE: Record<Lang, string> = {
-  en: "Thank you, we are glad you wrote.",
-  ar: "شكرا لك، يسعدنا تواصلك.",
-};
+const THANKS_LINE: Record<Lang, string> = adsLine("ads-replies.thanks");
 
 /** The recorded stand-in for the reply model (4sm): it says only the
  * material it was given, or a short thank-you, in the person's language.

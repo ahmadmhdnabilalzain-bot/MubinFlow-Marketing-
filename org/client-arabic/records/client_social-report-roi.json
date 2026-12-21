@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "subject": "client:social-report-roi",
+ "textHash": [
+  "c962d85ee1366946b99ab7488acc3cea945ba289191920238d38",
+  "564e1979b145"
+ ],
+ "lines": [
+  {
+   "id": "client.social-report-roi.reachNone",
+   "ar": "الوصول: لا يمكن قياسه بعد، فلم ترسل المنصات أي رقم",
+   "en": [
+    "reach: not measurable yet, the platforms have sent ",
+    "no count"
+   ]
+  },
+  {
+   "id": "client.social-report-roi.reachAlone",
+   "ar": "الوصول {reach}، لا توجد مدة سابقة للمقارنة",
+   "en": [
+    "reach {reach}, there is no earlier period to ",
+    "compare with"
+   ]
+  },
+  {
+   "id": "client.social-report-roi.reachChanged",
+   "ar": [
+    "تغيّر الوصول بنسبة {change} بالمئة مقارنة بالفترة ",
+    "التي سبقت بدايتنا، ليبلغ {reach}"
+   ],
+   "en": [
+    "reach changed by {change} per cent against the ",
+    "period before we started, to {reach}"
+   ]
+  },
+  {
+   "id": "client.social-report-roi.clicksNoPosts",
+   "ar": [
+    "نقرات الروابط: لا يمكن قياسها بعد، فلم يُنشر شيء في ",
+    "الفترة"
+   ],
+   "en": [
+    "link clicks: not measurable yet, nothing was posted ",
+    "in the period"
+   ]
+  },
+  {
+   "id": "client.social-report-roi.clicksNone",
+   "ar": "نقرات الروابط: لم تسجّل المنصات أي نقرة",
+   "en": "link clicks: the platforms recorded none"
+  },
+  {
+   "id": "client.social-report-roi.clickOne",
+   "ar": "عدد النقرات على الروابط: 1",
+   "en": "1 link click"
+  },
+  {
+   "id": "client.social-report-roi.clicksMany",
+   "ar": "عدد النقرات على الروابط: {n}",
+   "en": "{n} link clicks"
+  },
+  {
+   "id": "client.social-report-roi.enquiriesNone",
+   "ar": [
+    "الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ",
+    "ما تخبروننا به؛ أرسلوا لنا العدد الذي سجلتموه ",
+    "ونضيفه."
+   ],
+   "en": [
+    "Enquiries: not measurable yet. We only know the ",
+    "enquiries you tell us about; send us the number you ",
+    "counted and we will add it."
+   ]
+  },
+  {
+   "id": "client.social-report-roi.enquiriesOne",
+   "ar": "ما أخبرتمونا به: عدد الاستفسارات 1.",
+   "en": "What you told us: 1 enquiry."
+  },
+  {
+   "id": "client.social-report-roi.enquiriesMany",
+   "ar": "ما أخبرتمونا به: عدد الاستفسارات {n}.",
+   "en": "What you told us: {n} enquiries."
+  },
+  {
+   "id": "client.social-report-roi.report",
+   "ar": [
+    "تقريركم عن الفترة من {from} إلى {to}. ما نشرناه: ",
+    "عدد المنشورات {posts}. ما سجّلته المنصات: {reach}؛ ",
+    "عدد التفاعلات: {eng}؛ {clicks}. {enq} هذه أعداد ",
+    "للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشورًا ",
+    "بعينه جلب استفسارًا."
+   ],
+   "en": [
+    "Your report for {from} to {to}. What we posted: ",
+    "{posts}. What the platforms recorded: {reach}; ",
+    "{eng}; {clicks}. {enq} These are counts of ",
+    "activity, not money earned, and they cannot show ",
+    "that a post caused an enquiry."
+   ]
+  }
+ ],
+ "date": "2026-12-21T02:56:09.703Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "c962d85ee1366946b99ab7488acc3cea945ba289191920238d38",
+    "564e1979b145"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.social-report-roi.reachNone",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.social-report-roi.clicksNoPosts",
+       "excerpt": "الفترة",
+       "message": [
+        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+        "نبيين"
+       ],
+       "fix": "المدّة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.social-report-roi.enquiriesNone",
+       "excerpt": "تخبروننا",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "وخبرتننا",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.social-report-roi.enquiriesNone",
+       "excerpt": "سجلتموه",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "سجلتماه",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.social-report-roi.enquiriesOne",
+       "excerpt": "أخبرتمونا",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "أخبرتمانا",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.social-report-roi.enquiriesMany",
+       "excerpt": "أخبرتمونا",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "أخبرتمانا",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.social-report-roi.report",
+       "excerpt": "الفترة",
+       "message": [
+        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+        "نبيين"
+       ],
+       "fix": "المدّة",
+       "ref": "F7"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» here means \"number\", which is the right word ",
+        "for a platform count. The checker's «رَقَم» (bank ",
+        "of a valley) does not apply in this context."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«الفترة» is the normal word for \"the period\" in a ",
+        "report, and the line is correct. The suggested ",
+        "«المدّة» is an equally good word, so the original ",
+        "is not a fault."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«تخبروننا» is correctly spelled: the plural ending ",
+        "«ون» is followed by the pronoun «نا». The Hunspell ",
+        "dictionary does not recognise the form, and its ",
+        "suggestion is a dual form that changes the meaning."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«سجلتموه» is a correct plural-addressee verb with ",
+        "an object pronoun. The suggested «سجلتماه» is a ",
+        "dual form and would be wrong here."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«أخبرتمونا» is correct. The suggested dual ",
+        "«أخبرتمانا» would be wrong for the clients ",
+        "addressed."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«أخبرتمونا» is correct for the same reason as F5. ",
+        "This is a dictionary false positive."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": "«الفترة» is the right word, as in F2."
+      }
+     ],
+     "at": "2026-12-21T02:55:52.538Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» is the ordinary MSA word for a number. The ",
+        "suggested «رَقَم» is a rare unrelated noun and ",
+        "would be wrong here."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«الفترة» is standard modern usage for a period of ",
+        "time and is common in UAE report language. The ",
+        "classical sense the checker cites does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«تخبروننا» is correctly spelt: the masculine plural ",
+        "present tense with the «نا» object suffix. The ",
+        "suggestion «وخبرتننا» is a different, wrong form."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«سجلتموه» is the correct plural past tense with the ",
+        "object «ه», agreeing with the plural address used ",
+        "throughout. The dual «سجلتماه» would break that ",
+        "agreement."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«أخبرتمونا» is the correct plural past tense with ",
+        "the object «نا» (the و is added before a suffix). ",
+        "The dual suggestion would break the plural address."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": "same as F5. «أخبرتمونا» is correct plural address."
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "same as F2. «الفترة» is correct MSA for the report ",
+        "period and matches the other lines."
+       ]
+      }
+     ],
+     "at": "2026-12-21T02:56:09.703Z"
+    }
+   ]
+  }
+ ]
+}

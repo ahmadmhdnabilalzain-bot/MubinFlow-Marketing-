@@ -8,6 +8,11 @@ flash, tracers, sparks, impacts, game cameras and slow motion. No real
 weapon, brand or person is copied; props are invented designs (a toy
 blaster, a laser-tag emitter, a sci-fi rifle).
 
+Fits: a game-style action look made of invented props: muzzle flash, tracers,
+sparks, impacts, game cameras and slow motion.
+
+Not for: any real weapon, brand or person; props are invented designs only.
+
 ## Choosing
 
 Kind of brief: what fits, what does not, and why. Say in the job note
