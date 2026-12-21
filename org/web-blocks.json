@@ -2613,8 +2613,9 @@
       "kind": "mount",
       "mount": "mountEvents",
       "what": [
-        "Binds appear, scroll, hover, mouse move, stages and",
-        "breakpoints to a scene's parameters."
+        "Binds appear, scroll, hover, mouse move, stages,",
+        "breakpoints and a pointer-scrubbed sequence to a scene's",
+        "parameters."
       ],
       "props": {
         "type": "object",
@@ -2642,7 +2643,11 @@
                     "appear",
                     "scrollInView",
                     "whileScrolling",
-                    "hover"
+                    "hover",
+                    "mouseMove",
+                    "stages",
+                    "breakpoints",
+                    "scrub"
                   ]
                 },
                 "param": {
@@ -2666,6 +2671,114 @@
                   "default": 400,
                   "minimum": 50,
                   "maximum": 5000
+                },
+                "axis": {
+                  "type": "string",
+                  "default": "x",
+                  "enum": [
+                    "x",
+                    "y"
+                  ]
+                },
+                "smoothMs": {
+                  "type": "number",
+                  "default": 120,
+                  "minimum": 0,
+                  "maximum": 2000
+                },
+                "touch": {
+                  "type": "string",
+                  "default": "ignore",
+                  "enum": [
+                    "ignore",
+                    "track",
+                    "tap",
+                    "drag"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 12,
+                  "default": [],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "default": "on"
+                      },
+                      "at": {
+                        "type": "number",
+                        "default": 0,
+                        "minimum": 0,
+                        "maximum": 60000
+                      },
+                      "duration": {
+                        "type": "number",
+                        "default": 400,
+                        "minimum": 0,
+                        "maximum": 5000
+                      },
+                      "to": {
+                        "type": "number",
+                        "default": 1,
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "loopMs": {
+                  "type": "number",
+                  "default": 0,
+                  "minimum": 0,
+                  "maximum": 120000
+                },
+                "autoplay": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "rules": {
+                  "type": "array",
+                  "maxItems": 6,
+                  "default": [],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "default": "wide"
+                      },
+                      "minWidth": {
+                        "type": "number",
+                        "default": 768,
+                        "minimum": 0,
+                        "maximum": 4000
+                      },
+                      "value": {
+                        "type": "number",
+                        "default": 1,
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "frames": {
+                  "type": "number",
+                  "default": 24,
+                  "minimum": 2,
+                  "maximum": 240
+                },
+                "mode": {
+                  "type": "string",
+                  "default": "position",
+                  "enum": [
+                    "position",
+                    "trail"
+                  ]
                 }
               },
               "additionalProperties": false
@@ -2793,8 +2906,8 @@
       "mount": "createSceneVariables",
       "what": [
         "Named number, colour and switch variables with variants",
-        "that drive any shader from a page control, a clock or",
-        "audio."
+        "that drive a shader block from a page control, a clock",
+        "or the microphone."
       ],
       "props": {
         "type": "object",
@@ -2802,6 +2915,98 @@
           "variant": {
             "type": "string",
             "default": ""
+          },
+          "variants": {
+            "type": "array",
+            "maxItems": 8,
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "default": "night"
+                },
+                "set": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 16,
+                  "default": [
+                    {
+                      "variable": "glow",
+                      "value": "1"
+                    }
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "variable": {
+                        "type": "string",
+                        "default": "glow"
+                      },
+                      "value": {
+                        "type": "string",
+                        "default": "1"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "drives": {
+            "type": "string",
+            "default": ""
+          },
+          "map": {
+            "type": "array",
+            "maxItems": 8,
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "variable": {
+                  "type": "string",
+                  "default": "glow"
+                },
+                "setting": {
+                  "type": "string",
+                  "default": "intensity",
+                  "enum": [
+                    "speed",
+                    "scale",
+                    "intensity",
+                    "colour0",
+                    "colour1",
+                    "colour2",
+                    "colour3",
+                    "colour4"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "source": {
+            "type": "string",
+            "default": "none",
+            "enum": [
+              "none",
+              "clock",
+              "audio"
+            ]
+          },
+          "sourceVariable": {
+            "type": "string",
+            "default": ""
+          },
+          "period": {
+            "type": "number",
+            "default": 8,
+            "minimum": 1,
+            "maximum": 120
           },
           "variables": {
             "type": "array",
@@ -2849,6 +3054,11 @@
                   "default": 0,
                   "minimum": -1000,
                   "maximum": 1000
+                },
+                "colour": {
+                  "type": "string",
+                  "default": "#ffffff",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
                 }
               },
               "additionalProperties": false
@@ -2861,7 +3071,8 @@
         "gzipBytes": 1000
       },
       "reducedMotion": [
-        "Values apply once; a clock binding stays at zero."
+        "Values apply once; a clock binding stays at zero and the",
+        "microphone toggle stays off."
       ],
       "rtl": {
         "supported": true,

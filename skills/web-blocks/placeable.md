@@ -323,12 +323,12 @@ first time.
   one post chain on a scene. props: lut:boolean=true, dither:blue |
   ordered="blue", reflect:boolean=false, bloom:boolean=true,
   dof:boolean=false. Budget: 9.0 KB gzip. RTL: yes.
-- scene-events: Binds appear, scroll, hover, mouse move, stages and
-  breakpoints to a scene's parameters. props: specs:array=[{"kind":"appear",
-  "param":"amount", "from":0, "to":1, "duration":400}] writes the CSS variable
-  --mf-<param> on the mount (a number from "from" to "to"); style the mount's
-  own children with it, e.g. style="opacity:var(--mf-amount,1)". Budget: 4.0
-  KB gzip. RTL: yes.
+- scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints
+  and a pointer-scrubbed sequence to a scene's parameters. props:
+  specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
+  "duration":400}] writes the CSS variable --mf-<param> on the mount (a number
+  from "from" to "to"); style the mount's own children with it, e.g.
+  style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
 - scene-sequence: Two to four shader looks joined by a transition, their
   speed eased, baked into one H.264 MP4 clip the page plays. props:
   looks:array=["jade-flute-glass-001", "ember-rays-011"],
@@ -337,10 +337,12 @@ first time.
   inOut | outCubic | outBack="inOut", width:number=640. Budget: 82.5 KB gzip.
   RTL: yes.
 - scene-variables: Named number, colour and switch variables with variants
-  that drive any shader from a page control, a clock or audio. props:
-  variant:string="", variables:array=[{"name":"glow", "kind":"number",
-  "min":0, "max":1.5, "default":0.8}] writes --mf-v-<name> on the mount; an
-  <input type=range data-mf-set=<name>> inside the mount drives it; style with
+  that drive a shader block from a page control, a clock or the microphone.
+  props: variant:string="", variants:array=[], drives:string="", map:array=[],
+  source:none | clock | audio="none", sourceVariable:string="",
+  period:number=8, variables:array=[{"name":"glow", "kind":"number", "min":0,
+  "max":1.5, "default":0.8}] writes --mf-v-<name> on the mount; an <input
+  type=range data-mf-set=<name>> inside the mount drives it; style with
   var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where
   video or WebGL is missing. props: glbUrl:string="/models/phone.glb",

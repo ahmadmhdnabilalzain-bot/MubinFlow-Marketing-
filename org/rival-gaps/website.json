@@ -6849,12 +6849,15 @@
     "and switches."
    ],
    "gap": [
-    "Built, unreached: checks.mjs refuses colour and",
-    "variants. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T33b."
+    "Closed 2026-12-21: scene-variables takes colours, variants,",
+    "a clock and a microphone toggle and drives a shader block;",
+    "built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-scene-bind.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T33b."
    ],
    "unit": "parity-scene-bind",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-scene-bind.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t34b",
@@ -6875,11 +6878,14 @@
     "scene-events has them; the block enum has four kinds."
    ],
    "gap": [
-    "Built, unreached: four of eight kinds are offered.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T34b."
+    "Closed 2026-12-21: scene-events offers all eight kinds;",
+    "built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-scene-bind.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T34b."
    ],
    "unit": "parity-scene-bind",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-scene-bind.txt"
   }
  ]
 }

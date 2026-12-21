@@ -12,7 +12,13 @@ const make = (mount: any): Adapter => (host, props, env) => {
     throw new Error(`the look ${look} is not one of ${shader}`);
   const settings = look ? { ...rest, ...marketingShaderLookSettings(look) }
     : rest;
-  mount(layer(host), shader, { settings, reducedMotion: env.reducedMotion });
+  const m = mount(layer(host), shader, { settings,
+    reducedMotion: env.reducedMotion });
+  let now = settings;
+  // scene-variables drives this shader through patch (stage/bind.ts)
+  (host as any).__mfShader = { patch: (s: Record<string, unknown>) => {
+    now = { ...now, ...s }; m.update(now); } };
+  document.dispatchEvent(new Event("mf:shader-ready"));
 };
 export const shaderLib = make(marketingMountShader);
 export const shaderExtra = make(extraMountShader);

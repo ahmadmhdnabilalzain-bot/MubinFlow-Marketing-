@@ -57,9 +57,34 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "scene-variables", package: PKG, family: "shaders", kind: "mount",
     mount: "createSceneVariables",
     what: "Named number, colour and switch variables with variants " +
-      "that drive any shader from a page control, a clock or audio.",
+      "that drive a shader block from a page control, a clock or " +
+      "the microphone.",
     props: obj({
       variant: str("", "Name of the variant to start on"),
+      variants: { type: "array", maxItems: 8, default: [],
+        description: "Named sets of values; a button with "
+          + "data-mf-variant=\"name\" in the mount switches to one",
+        items: obj({ name: str("night", "Variant name"),
+          set: { type: "array", minItems: 1, maxItems: 16,
+            default: [{ variable: "glow", value: "1" }],
+            description: "Variables it sets: a number, #rrggbb or "
+              + "true or false, as text",
+            items: obj({ variable: str("glow", "Variable it sets"),
+              value: str("1", "The value, as text") }) } }) },
+      drives: str("", "The id of a shader block on the page whose "
+        + "settings the variables move, such as shader-aurora"),
+      map: { type: "array", maxItems: 8, default: [],
+        description: "Which variable moves which shader setting",
+        items: obj({ variable: str("glow", "Variable name"),
+          setting: pick("intensity", ["speed", "scale", "intensity",
+            "colour0", "colour1", "colour2", "colour3", "colour4"],
+            "Shader setting it moves") }) },
+      source: pick("none", ["none", "clock", "audio"], "What moves "
+        + "sourceVariable by itself: a clock, or the visitor's "
+        + "microphone through a button the visitor presses"),
+      sourceVariable: str("", "The number variable the source moves"),
+      period: num(8, 1, 120, "Clock: seconds for one sweep up and "
+        + "back"),
       variables: { type: "array", minItems: 1, maxItems: 16,
         description: "The variable list",
         default: [{ name: "glow", kind: "number", min: 0, max: 1.5,
@@ -70,10 +95,13 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
           min: num(0, -1000, 1000, "Lowest value of a number"),
           max: num(1, -1000, 1000, "Highest value of a number"),
           default: num(0, -1000, 1000, "Starting value"),
+          colour: str("#ffffff", "Starting value of a colour",
+            { pattern: HEX }),
         }) },
     }),
     budget: { gzipBytes: 1000 },
-    reducedMotion: "Values apply once; a clock binding stays at zero.",
+    reducedMotion: "Values apply once; a clock binding stays at zero " +
+      "and the microphone toggle stays off.",
     rtl: { supported: true, how: "No text; variables are values only." },
     fallback: "The shader's CSS still; variables change nothing without " +
       "script.",

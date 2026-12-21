@@ -6,6 +6,10 @@ pointer-scrubbed frame sequence. Closes capability T34 of the web-a map.
 Plain TypeScript, no third-party runtime. It speaks to any scene through
 one interface: `setParam(name, value)`.
 
+An order reaches all eight kinds through the `scene-events` web block; the
+flat spec an order writes is turned into the package's own by
+`src/block-spec.ts`, which also gives the refusals in words.
+
 ## Use
 
 ```ts

@@ -25,12 +25,13 @@ V/w-cap-web-bake.txt, V/w-reach-adapters-{markup,stage,media}.txt
 ## Counts
 
 Rows 52 (a split technique has a letter).
-BARRED 4, BUILT 32, BUILT-UNREACHED 12, DEFERRED 2, MISSING 2.
+BARRED 4, BUILT 34, BUILT-UNREACHED 10, DEFERRED 2, MISSING 2.
 At the start of the audit T07b stood MISSING and T31b stood
 BUILT-UNREACHED (3 MISSING, 30 BUILT, 13 BUILT-UNREACHED). U3 and U11
-were built the same day, so they count BUILT now.
-Units: 12 specified, 2 built here (U3, U11), 10 left,
-covering 14 rows.
+were built the same day, so they count BUILT now, and U12 (T33b,
+T34b) the same.
+Units: 12 specified, 3 built here (U3, U11, U12), 9 left,
+covering 12 rows.
 
 ## Verdicts
 
@@ -77,9 +78,9 @@ covering 14 rows.
 | T31b | Particles form any SVG path | BUILT | E-T31b | U11 |
 | T32 | Further generative shaders (5) | BUILT | E-T32 | - |
 | T33a | Variables: number, switch, page input | BUILT | E-T33a | - |
-| T33b | Colour, variants, clock, audio | BUILT-UNREACHED | E-T33b | U12 |
+| T33b | Colour, variants, clock, audio | BUILT | E-T33b | U12 |
 | T34a | Appear, in view, scrolling, hover | BUILT | E-T34a | - |
-| T34b | Mouse, stages, breakpoints, scrub | BUILT-UNREACHED | E-T34b | U12 |
+| T34b | Mouse, stages, breakpoints, scrub | BUILT | E-T34b | U12 |
 | T35 | Multi-shot sequence, eased tracks | BUILT | E-T35 | - |
 | T36 | Custom GLSL from a brief, checked | BUILT | E-T36 | - |
 | T37 | Agent edits a scene by chat | BUILT | E-T37 | - |
@@ -135,9 +136,11 @@ covering 14 rows.
   tools/web-particle-path.test.mjs.
 - **E-T32** P/shader-extra; shader-extra block; V/w-cap-web-orders.
 - **E-T33a** scene-variables block; stage/drive.ts.
-- **E-T33b** shader-library variables*.ts; stage/checks.mjs:44 refuses.
+- **E-T33b** was unreached; built here: colour, variants, drives, clock,
+  audio toggle; V/parity-scene-bind; tools/web-scene-bind.test.mjs.
 - **E-T34a** scene-events block (4 kinds); V/w-reach-adapters-stage.
-- **E-T34b** P/scene-events has them; block enum holds four.
+- **E-T34b** was unreached; built here: all eight kinds; V/parity-scene-bind;
+  tools/web-scene-bind.test.mjs.
 - **E-T35** P/scene-sequence; scene-sequence block; V/w-cap-web-bake.
 - **E-T36** P/shader-author; shader-author-loop; web-bake-gen.test.mjs.
 - **E-T37** services/scene-chat.ts; V/cap-scene-chat; e2e scene-chat.
@@ -160,7 +163,7 @@ chains share nothing and can run at once.
 | --- | --- | --- |
 | A | U3 (built) | none (packages/video-fx only) |
 | B | U9 | none (layer-stack, markup stack) |
-| C | U12, U1 | shader-library web-blocks.ts, stage/drive.ts |
+| C | U12 (built), U1 | shader-library web-blocks.ts, stage/drive.ts |
 | D | U2, U5, U6, U10, U11 (built) | L/web-bake-blocks.mjs, L/web-notes.mjs |
 | E | U4, U7, U8 | L/web-runtime/registry.mjs; after D merges |
 
@@ -305,8 +308,9 @@ chains share nothing and can run at once.
 - Free proof: a stand-in shop mark formed and scattered in Chromium,
   frames differ; reduced motion shows the formed mark.
 
-### U12 parity-scene-bind (T33b, T34b, 3 h)
+### U12 parity-scene-bind (T33b, T34b, 3 h) BUILT
 
+- Built 21 December 2026; proof `docs/verification/parity-scene-bind.txt`.
 - Files: `packages/shader-library/src/web-blocks.ts` (scene-variables:
   colour value, `variants`, a `drives` shader block id, a `source` of
   clock or audio), `packages/scene-events/src/web-blocks.ts` (kinds
