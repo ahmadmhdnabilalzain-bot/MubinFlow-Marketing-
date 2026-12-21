@@ -43,3 +43,15 @@ describe("named looks", () => {
     expect(() => marketingShaderLookSettings("nope")).toThrow(/no such/);
   });
 });
+
+describe("the look catalogue", () => {
+  it("lists the 36 looks by family and mood", async () => {
+    const m = await import("../src/index");
+    expect(m.LOOK_CATALOGUE).toHaveLength(36);
+    expect(m.lookFamilies()).toEqual(["lines", "particles", "ripples",
+      "waves"]);
+    expect(m.pickLooks({ family: "waves" })).toHaveLength(9);
+    expect(m.pickLooks({ mood: "precise" }).every(
+      (e) => e.family === "lines")).toBe(true);
+  });
+});

@@ -2988,10 +2988,10 @@
    },
    "ours": "packages/scene-kit, site-runtime hero3d.",
    "gap": [
-    "Scenes: 5 families before, 9 after (city, oasis, arcade,",
-    "ribbons added), a live demo page for each, built by the order's",
-    "own build step and opened in a browser. Proof:",
-    "docs/verification/w-gap-lib-style.txt. Judging waits for green",
+    "Scenes: another unit (gap-lib-3d) grew the families to 9;",
+    "this unit added no scene family, but each family has an order-",
+    "built page that opens in a browser (proof:",
+    "docs/verification/w-gap-lib-style.txt). Judging waits for green",
     "(4vx)."
    ],
    "unit": "owner:4tr",

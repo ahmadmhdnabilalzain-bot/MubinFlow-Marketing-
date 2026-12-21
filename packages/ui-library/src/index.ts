@@ -33,3 +33,4 @@ export * from "./components/cta";
 export * from "./components/cards";
 export * from "./style-systems";
 export { WEB_BLOCKS as MARKETING_WEB_BLOCKS } from "./web-blocks";
+export * from "./style-catalogue";

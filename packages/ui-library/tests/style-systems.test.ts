@@ -1,7 +1,8 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { MarketingIcon, MARKETING_STYLE_SYSTEMS, MARKETING_WEB_BLOCKS,
+import { MarketingIcon, MARKETING_STYLE_CATALOGUE, MARKETING_STYLE_SYSTEMS,
+  MARKETING_WEB_BLOCKS, marketingPickStyles, marketingStyleFamilies,
   marketingContrast, marketingStyleById, marketingStyleFor,
   marketingStyleVars } from "../src";
 import { MARKETING_SHADER_LOOKS } from "../../shader-library/src";
@@ -120,5 +121,21 @@ describe("the page tokens and the order's block", () => {
     const b = MARKETING_WEB_BLOCKS.find((x) => x.id === "style-system")!;
     expect(b.props.properties!["style"]!.enum).toEqual(S.map((s) => s.id));
     expect(b.props.properties!["style"]!.default).toBe(S[0]!.id);
+  });
+});
+
+describe("the style catalogue", () => {
+  it("lists every style with the shape of the element catalogue", () => {
+    expect(MARKETING_STYLE_CATALOGUE).toHaveLength(S.length);
+    for (const e of MARKETING_STYLE_CATALOGUE) {
+      expect(Object.keys(e).sort()).toEqual(["family", "id", "mood",
+        "name", "summary", "tune", "unit"]);
+      expect(e.mood.length).toBeGreaterThan(0);
+    }
+    expect(marketingStyleFamilies()).toContain("clinic");
+    expect(marketingPickStyles({ family: "clinic" }).length)
+      .toBeGreaterThan(0);
+    expect(marketingPickStyles({ mood: "quiet" }).every(
+      (e) => e.mood.includes("quiet"))).toBe(true);
   });
 });

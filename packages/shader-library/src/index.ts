@@ -21,3 +21,5 @@ export { MARKETING_SHADER_LOOKS, marketingShaderLooks,
   marketingShaderLookSettings, type MarketingShaderLook }
   from "./named-looks";
 export { WEB_BLOCKS } from "./web-blocks";
+export { LOOK_CATALOGUE, lookFamilies, pickLooks, type LookCatalogueEntry }
+  from "./look-catalogue";
