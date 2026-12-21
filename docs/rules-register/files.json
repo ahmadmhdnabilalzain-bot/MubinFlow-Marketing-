@@ -24,12 +24,11 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 2,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ (order mubinflow-ae-site); Arabic checked ",
-    "by a tool, never a person;"
+    "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
+    "never has to repeat themselves."
    ],
    "check": "review",
    "reasonKey": "guidance",

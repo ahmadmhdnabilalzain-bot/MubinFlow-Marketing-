@@ -28147,6 +28147,150 @@
    "kinds": "all"
   },
   {
+   "id": "L-4xy",
+   "source": {
+    "ledger": "4xy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"let's wrap up the work here. I want to switch to my other ",
+    "account, save a checkpoint here, do a proper handover, ",
+    "full one, make sure even the chat is included in the repo ",
+    "somewhere so that the other session is not lost anywhere ",
+    "and I don't have to repeat myself.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): handover and chat record filed"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xz",
+   "source": {
+    "ledger": "4xz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"run a fable sub session to fix this matter once and for ",
+    "all. it has been 4 hours for me almost and the concepts ",
+    "didnt work out\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): Fable unit W-CONVERGE started"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ya",
+   "source": {
+    "ledger": "4ya",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i have an idea. lets remove all coming soon products and ",
+    "keep only the live ones\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "amend client brief v8 to v9 through the flow: live ",
+    "products only remake council and concepts from v9; gates ",
+    "and tests follow"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4yb",
+   "source": {
+    "ledger": "4yb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"think of it like how Odoo or other companies, they make ",
+    "modules for sales, for marketing ... For us, the ",
+    "difference is we actually expand it further ... It's an ",
+    "all-in-one solution for business sectors. This is ",
+    "basically what is MubinFlow. So when we say it's ",
+    "marketing, it basically covers everything related to ",
+    "marketing. When we say insurance brokers, it covers ",
+    "everything that any insurance broker would need.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "brief v9: brand definition, Vision section, actions, AI ",
+    "wording, rival set creative director studies the rival set ",
+    "before concepts"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yc",
+   "source": {
+    "ledger": "4yc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"no time limit. they have a whole day. and the concepts ",
+    "will be available in their page as well and they can ",
+    "select from there.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "no pick change lock on website orders; build starts on ",
+    "selection concepts selectable on the client's page within ",
+    "the day"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yd",
+   "source": {
+    "ledger": "4yd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Whatever Fable session will find, don't let him apply the ",
+    "fixes himself. It will cost me a lot. Open another ",
+    "subsession with either Haiku or Sonnet to do those fixes.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): W-CONVERGE stopped at spec; Sonnet ",
+    "worker applies"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
