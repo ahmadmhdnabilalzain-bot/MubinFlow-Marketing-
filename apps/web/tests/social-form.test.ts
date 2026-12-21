@@ -31,7 +31,9 @@ vi.mock("next-intl/server", () => ({
 vi.mock("../src/server/seat", () => ({
   requireSeat: async () => hoisted.seat.value }));
 vi.mock("../src/app/start/social/actions", () => ({
-  sendSocialForm: async () => undefined }));
+  sendSocialForm: async () => undefined,
+  sendFirstDay: async () => undefined,
+  sendVideoSplit: async () => undefined }));
 
 import { fileSocialForm, filedForm, ordersOf, startStudy }
   from "../src/server/data/social-form-write";
@@ -91,9 +93,29 @@ describe("the checks", () => {
     expect(code({ package: 3 })).toBe("bad-package");
     expect(code({ package: 0 })).toBe("bad-package");
   });
-  it("sizes four a week and seven a week", () => {
+  it("sizes the month: 16 for package 1, 30 for package 2 (4wn)", () => {
     expect(piecesForPackage(1, 28)).toBe(16);
-    expect(piecesForPackage(2, 28)).toBe(28);
+    expect(piecesForPackage(2, 28)).toBe(30);
+    expect(piecesForPackage(2, 90)).toBe(30);
+  });
+  it("takes a first day 72 hours after now and package 2's split (4wm, "
+    + "4wn)", () => {
+    const now = "2026-12-21T08:00:00.000Z";
+    const p2 = { ...ok, package: 2 };
+    const code = (i: object) => { const c = checkSocialForm(
+      { ...p2, ...i } as never, now); return c.ok ? "ok" : c.code; };
+    expect(code({ firstDay: "2026-12-24" })).toBe("ok");
+    expect(code({ firstDay: "2026-12-23" })).toBe("bad-first-day");
+    expect(code({ firstDay: "soon" })).toBe("bad-first-day");
+    expect(code({ videoSplit: { motion: 6, cinematic: 10 } })).toBe("ok");
+    expect(code({ videoSplit: { motion: 5, cinematic: 10 } }))
+      .toBe("bad-split");
+    const c = checkSocialForm({ ...ok, videoSplit: { motion: 8,
+      cinematic: 8 } } as never, now);
+    expect(c).toMatchObject({ ok: false, code: "bad-split" });
+    const w = checkSocialForm({ ...p2, firstDay: "2026-12-23" } as never,
+      now);
+    if (!w.ok) expect(w.message).toMatch(/72 hours after you pay/);
   });
 });
 

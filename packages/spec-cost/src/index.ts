@@ -18,3 +18,5 @@ export { outputFor, STORY_NETWORK }
 export type { Output } from "./network";
 export { quotePieces } from "./quote";
 export type { QuotePiece } from "./quote";
+export { costOfMix } from "./mix";
+export type { Mix, UnitCosts } from "./mix";

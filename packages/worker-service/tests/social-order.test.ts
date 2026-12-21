@@ -9,6 +9,7 @@ import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { plainProblems, queuedMessages } from "../src/client-messages";
 import { socialLine, socialLineIds } from "../src/social-order-lines";
+import { marketingClientLineHeld } from "@payroll/contract";
 import type { JobPorts } from "../src/types";
 import type {
   ClientAct, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -105,10 +106,13 @@ describe("the first set (4rp, 4rr, 4rs)", () => {
       expect(s.calls.make).toBe(1);
       const m = await r.msgs();
       const previews = m.filter((x) => x.kind === "preview");
-      expect(previews).toHaveLength(3);
+      // the month is shown whole: one preview email, one link (4wm)
+      expect(previews).toHaveLength(1);
+      expect(previews[0]!.link).toBe("/client/month/o1");
       for (const x of m) {
         expect(x.en).toMatch(/[A-Za-z]/);
-        expect(x.ar).toMatch(AR);
+        // a line added after the gate is held in English (4wa, 4wm)
+        if (!x.key.includes("month/")) expect(x.ar).toMatch(AR);
         expect(plainProblems(x.en + x.ar)).toEqual([]);
       }
       expect(previews.every((x) => x.link?.startsWith("/client/"))).toBe(true);
@@ -120,7 +124,7 @@ describe("the first set (4rp, 4rr, 4rs)", () => {
     await r.tick(); await r.tick(); r.hours(1); await r.tick();
     expect(s.calls.make).toBe(1);
     expect((await r.msgs()).filter((x) => x.kind === "preview"))
-      .toHaveLength(3);
+      .toHaveLength(1);
   });
   it("planted: a piece with no Arabic is returned, repaired, then held",
     async () => {
@@ -173,7 +177,7 @@ describe("reminder and silence (4ry)", () => {
         .toEqual([]);
       r.hours(1); await r.tick(); await r.tick();
       expect((await keys(r)).filter((k) => k.includes("reminder")))
-        .toHaveLength(3);
+        .toEqual(["month/reminder"]);
       r.hours(24); await r.tick();
       expect((await r.state())!.pieces.map((p) => p.status))
         .toEqual(["waiting", "waiting", "waiting"]);
@@ -260,9 +264,12 @@ describe("no message promises a person of ours (4qp)", () => {
       + "human|operator|manager|will call|get back to you", "i");
     for (const id of socialLineIds()) {
       const w = socialLine(id, { count: 3, day: "d", platform: "p",
-        hours: 48, left: 24 });
+        hours: 48, left: 24, by: "b", first: "f", to: "t", time: "9",
+        made: 1, total: 3 });
       expect(w.en).not.toMatch(person);
-      expect(w.ar).toMatch(AR);
+      if (!marketingClientLineHeld(`social.lines.${id}`)) {
+        expect(w.ar).toMatch(AR);
+      }
     }
   });
 });

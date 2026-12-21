@@ -13,7 +13,10 @@ import { appLine } from "../../../lib/app-lines";
 import { requireSeat } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { startPayment } from "../../checkout/[client]/actions";
-import { sendSocialForm } from "./actions";
+import { firstDayOffer } from "../../../server/social-view";
+import {
+  sendFirstDay, sendSocialForm, sendVideoSplit,
+} from "./actions";
 
 /** The Arabic line of this page (English until its group is gated). */
 const T = (k: string) => appLine("app-start-social", k, "ar");
@@ -115,13 +118,55 @@ export default async function SocialStart({ searchParams }:
     : q["package"]);
   const payable = done && order && seat.client
     ? (await world.flow.payState(seat.client, order)).ok : false;
-  const e = q["e"] ? (q["e"] in W ? q["e"] : "other") : null;
+  const own = ["first-day", "split", "bad-first-day", "bad-split"];
+  const e = q["e"] ? (q["e"] in W || own.includes(q["e"]) ? q["e"]
+    : "other") : null;
+  const offer = order && seat.client
+    ? await firstDayOffer(seat, seat.client, order) : undefined;
+  const fd = (k: string) => appLine("social", `start.firstday${k}`, lang);
   const at = q["p"] && (POSTING as readonly string[]).includes(q["p"])
     ? NAME[q["p"] as Posting][lang] : "";
   return <main
     className="app-scope mx-auto max-w-3xl px-4 pb-24 pt-6 md:px-8">
     <h1 className="app-t-h1">{w("title")}</h1>
     <p className="app-t-lead mt-1">{w("lead")}</p>
+    {order && offer && done ? <Card className="mt-6"
+      data-testid="first-day">
+      <form action={sendFirstDay} className="grid gap-3">
+        <input type="hidden" name="order" value={order} />
+        <h2 className="app-t-h3">{fd("")}</h2>
+        <p className="app-t-small">{fd(".hint")}</p>
+        {e === "first-day" ? <p role="alert" data-testid="first-day-error"
+          className="app-t-small text-app-bad">{q["m"] ?? ""}</p> : null}
+        <Field id="first-day" label={fd("")}>
+          <Input type="date" name="day" required min={offer.earliest}
+            defaultValue={q["fd"] ?? ""} /></Field>
+        {offer.paid ? null : <p className="app-t-small"
+          data-testid="first-day-note">{offer.note
+            ? fd(".after") : ""}</p>}
+        <Button type="submit" variant="secondary">{fd(".save")}</Button>
+      </form></Card> : null}
+    {order && offer && done && picked === 2 ? <Card className="mt-6"
+      data-testid="video-split"><form action={sendVideoSplit}
+        className="grid gap-3">
+        <input type="hidden" name="order" value={order} />
+        <h2 className="app-t-h3">{appLine("social", "start.split", lang)}
+        </h2>
+        <p className="app-t-small">{appLine("social", "start.split.hint",
+          lang)}</p>
+        {e === "split" ? <p role="alert" data-testid="split-error"
+          className="app-t-small text-app-bad">{q["m"] ?? ""}</p> : null}
+        <Field id="split-motion" label={appLine("social",
+          "start.split.motion", lang)}><Input type="number" name="motion"
+          min={0} max={16} defaultValue={q["sp"] ?? "8"} /></Field>
+        <Field id="split-cinematic" label={appLine("social",
+          "start.split.cinematic", lang)}><Input type="number"
+          name="cinematic" min={0} max={16}
+          defaultValue={q["sp"] ? String(16 - Number(q["sp"])) : "8"} />
+        </Field>
+        <Button type="submit" variant="secondary">{appLine("social",
+          "start.split.save", lang)}</Button>
+      </form></Card> : null}
     {!order ? <p className="mt-6" data-testid="none">{w("none")}</p>
       : done ? <Card className="mt-6" role="status" data-testid="done">
         <CardHeader title={w("done")} hint={w("doneBody")} />
@@ -183,6 +228,30 @@ export default async function SocialStart({ searchParams }:
               data-picked={String(picked) === k ? "1" : undefined}>
               {n[lang]}: <b dir="ltr">{cost(Number(k))}</b>{" "}
               {w("month")}</p>)}</div> : null}
+          {offer ? <fieldset className="grid gap-2"
+            data-testid="first-day-field">
+            <legend className="app-t-h3">{fd("")}</legend>
+            <p className="app-t-small">{fd(".hint")}</p>
+            {e === "bad-first-day" ? <p role="alert" className={
+              "app-t-small text-app-bad"}>{q["m"] ?? ""}</p> : null}
+            <Input type="date" name="firstDay" required
+              min={offer.earliest} defaultValue={q["fd"] ?? ""}
+              aria-label={fd("")} />
+            <p className="app-t-small">{fd(".after")}</p></fieldset> : null}
+          <fieldset className="grid gap-2" data-testid="split-field">
+            <legend className="app-t-h3">{appLine("social",
+              "start.split", lang)}</legend>
+            <p className="app-t-small">{appLine("social",
+              "start.split.hint", lang)}</p>
+            {e === "bad-split" ? <p role="alert" className={
+              "app-t-small text-app-bad"}>{q["m"] ?? ""}</p> : null}
+            <Input type="number" name="motion" min={0} max={16}
+              defaultValue="8" aria-label={appLine("social",
+                "start.split.motion", lang)} />
+            <Input type="number" name="cinematic" min={0} max={16}
+              defaultValue="8" aria-label={appLine("social",
+                "start.split.cinematic", lang)} />
+          </fieldset>
           <Button type="submit" size="lg" block>{w("send")}</Button>
         </form></Card>}
   </main>;

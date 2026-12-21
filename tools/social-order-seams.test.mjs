@@ -33,3 +33,9 @@ test('planted: a post that breaks the brand term is refused at every '
   assert.deepEqual(got.gated, { write: true, repair: true,
     revise: true });
 });
+test('hashtags: a banned tag is repaired by the writer, or the order '
+  + 'stops in words (4wm)', () => {
+  assert.equal(got.hashtags.fixed, 1);
+  assert.deepEqual(got.hashtags.tags, ['#bakery', '#UAE']);
+  assert.equal(got.hashtags.refused, true);
+});

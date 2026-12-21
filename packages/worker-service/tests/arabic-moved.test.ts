@@ -2,7 +2,8 @@
 // social order lines are read from the gated store. A group's Arabic is
 // shown once it has its gate record; until then the client reads the
 // English in its place, and never an unfilled slot.
-import { marketingClientArabicShown } from "@payroll/contract";
+import { marketingClientArabicShown, marketingClientLineHeld }
+  from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import * as say from "../src/schedule-order-texts";
 import { socialLine, socialLineIds } from "../src/social-order-lines";
@@ -41,8 +42,15 @@ describe("4me: the scheduling messages", () => {
 describe("4me: the social order lines", () => {
   it("each line is filled, in English or in the gated Arabic", () => {
     const vars = { day: "2027-01-04", platform: "instagram", count: 6,
-      hours: 48, left: 12 };
-    for (const id of socialLineIds()) shows("social", socialLine(id, vars));
+      hours: 48, left: 12, by: "x", first: "2027-01-04", to: "2027-01-05",
+      time: "12:30", made: 3, total: 6 };
+    for (const id of socialLineIds()) {
+      const w = socialLine(id, vars);
+      // a line added after the gate is held in English (4wa, 4wm)
+      if (marketingClientLineHeld(`social.lines.${id}`)) {
+        expect(w.ar).toBe(w.en);
+      } else shows("social", w);
+    }
   });
   it("a line with a slot that is not filled is refused", () => {
     expect(() => socialLine("making")).toThrow(/no count/);

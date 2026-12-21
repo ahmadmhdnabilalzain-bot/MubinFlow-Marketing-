@@ -10,8 +10,11 @@ import { makeFirstSet, releaseHeld } from "./social-order-make";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
 import { socialLine } from "./social-order-lines";
+import {
+  monthSilence, moveLate, showMonth, startMaking, watchWindow,
+} from "./social-month";
 import type {
-  ClientAct, SocialOrderPorts, SocialPiece, SocialRecord,
+  ClientAct, PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
 } from "./social-order-types";
 import type { JobResult } from "./types";
 
@@ -61,20 +64,28 @@ async function reviseDue(c: Ctx) {
   }
 }
 
+/** Silence: a piece shown with the month is spoken of once for the
+ * whole month; any other piece keeps its own words (4ry, 4wm). */
 async function watchSilence(c: Ctx) {
+  const at = c.rec.making?.shownAt;
+  const due = { remind: [] as PieceState[], approved: [] as PieceState[] };
   for (const p of c.rec.pieces) {
     const v = silenceApproves(p, c.regulated, c.at);
+    const month = p.shownAt === at && p.stage === "first";
     if (v) {
       p.status = "approved"; p.approvedBy = "silence";
-      await tell(c, `${p.id}/silence/${p.stage}`, "stage",
+      if (month) due.approved.push(p);
+      else await tell(c, `${p.id}/silence/${p.stage}`, "stage",
         socialLine("silence", { ...slots(p), hours: v.window }));
     } else if (reminderDue(p, c.at)) {
       p.reminded = true;
-      await tell(c, `${p.id}/reminder/${p.stage}`, "reminder",
+      if (month) due.remind.push(p);
+      else await tell(c, `${p.id}/reminder/${p.stage}`, "reminder",
         socialLine("reminder", { ...slots(p), left: Math.max(1, Math.round(
           WINDOW - hoursSince(p.shownAt!, c.at))) }), previewOf(c, p));
     }
   }
+  await monthSilence(c, due);
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
@@ -121,6 +132,7 @@ async function one(c: Ctx) {
   // 4re: nothing is made, and no paid call is made, before payment
   if (!f.paid) return waitsOnClient(c, "payment");
   await paidOn(c);
+  await startMaking(c, f);
   if (!c.rec.made) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
       `social-order:${c.order}`, c.at, c.zone,
@@ -129,9 +141,12 @@ async function one(c: Ctx) {
     if (!c.rec.made) return;
   }
   await releaseHeld(c);
+  await watchWindow(c);
+  await showMonth(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await reviseDue(c);
   await watchSilence(c);
+  await moveLate(c);
   await save(c);
   const all = c.rec.pieces;
   if (all.length > 0 && all.every((x) => x.status === "approved")
