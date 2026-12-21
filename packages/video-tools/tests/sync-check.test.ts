@@ -56,6 +56,13 @@ describe("judging a measurement", () => {
     expect(lost.reason).toContain("does not follow");
   });
 
+  it("shows a near-miss correlation to three places, with the limit", () => {
+    const near = judgeSync({ ...base, bestCorrelation: 0.398 });
+    expect(near.verdict).toBe("fail");
+    expect(near.reason).toContain("0.398");
+    expect(near.reason).toContain(`limit ${SYNC_CORR_MIN}`);
+  });
+
   it("holds when it cannot judge, and says why", () => {
     const why = (o: Partial<SyncMeasure>) => judgeSync({ ...base, ...o });
     const hold = "held for machine check";
@@ -87,6 +94,13 @@ describe("sync check on film", () => {
     expect(r.verdict).toBe("fail");
     expect(Math.abs(r.bestOffsetMs! - 400)).toBeLessThan(60);
   }, 120_000);
+
+  live("measures the same film to the same numbers twice", async () => {
+    const f = talking(tmp(), "same.mp4", 0);
+    const a = await syncCheck(f);
+    const b = await syncCheck(f);
+    expect(b).toEqual(a);
+  });
 
   live("holds a film with no face in it", async () => {
     const dir = tmp();

@@ -89,9 +89,10 @@ export function judgeSync(m: SyncMeasure): Judged {
   const off = m.bestOffsetMs as number;
   const r = m.bestCorrelation as number;
   const sum = `best offset ${off.toFixed(0)} ms, correlation ` +
-    r.toFixed(2);
+    r.toFixed(3);
   if (r < SYNC_CORR_MIN) {
-    return { verdict: "fail", reason: `mouth does not follow: ${sum}` };
+    return { verdict: "fail", reason:
+      `mouth does not follow (limit ${SYNC_CORR_MIN}): ${sum}` };
   }
   if (Math.abs(off) > SYNC_OFFSET_MAX_MS) {
     const dir = off > 0 ? "later" : "earlier";

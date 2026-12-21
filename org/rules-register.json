@@ -21529,13 +21529,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: text ",
-    "only). Lead conduct; no owned file can log a branch delete ",
-    "with a reason. Needs a wrapper or hook in the lead's ",
-    "tooling. Next: FIX-BRANCH-LOG: lead tool logs deletes"
+   "check": "code",
+   "evidence": [
+    "tools/branch-delete.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27092,6 +27088,29 @@
    "reason": [
     "fact (ledger map): the E2E brief is marked HELD and no ",
     "worker runs it"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wh",
+   "source": {
+    "ledger": "4wh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Leave them for later. Don't exclude them totally. The ",
+    "same way we do with 4K and Arabic ... It's not a lunch ",
+    "blocker.\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Build the trained character, enlarge and new frames, and ",
+    "relight (first as a Muse regeneration) after the launch."
    ],
    "kinds": "all"
   },

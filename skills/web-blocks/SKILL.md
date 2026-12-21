@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-71 blocks in 15 families.
+73 blocks in 15 families.
 
 ## How a block is placed
 
@@ -35,21 +35,21 @@ motion each block shows what its entry says.
 - [background](background.md): `bg-liquid`, `bg-retro`
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
-- [interact](interact.md): `audio-bed`, `glow-surfaces`, `loader-intro`,
-  `micro-tactile`, `paper-fx`, `scene-events`
+- [interact](interact.md): `audio-bed`, `glow-surfaces`, `lanyard`,
+  `loader-intro`, `micro-tactile`, `paper-fx`, `scene-events`
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,
   `distort-feedback`, `layer-stack`
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
   `screen-device`
 - [navigation](navigation.md): `nav-fx`
-- [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`
-  (not on client pages), `gallery-fx`, `mockup-screen-clip`,
-  `scene-sequence`, `shader-author-loop`, `stylise-picture`, `video-fx-clip`
+- [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
+  `gallery-fx`, `mockup-screen-clip`, `scene-sequence`,
+  `shader-author-loop`, `stylise-picture`, `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
   `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
-- [scroll](scroll.md): `keys-scroll`
+- [scroll](scroll.md): `keys-scroll`, `path-scrub`
 - [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
   pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
   `shader-sky`, `shader-solid`, `shader-vortex`, `shader-water`

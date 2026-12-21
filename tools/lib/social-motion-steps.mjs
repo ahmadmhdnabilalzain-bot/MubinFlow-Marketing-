@@ -5,6 +5,7 @@
 // `motion` (family, component, props, plus the keys below); this file
 // refuses what the studio would refuse, in words, before any render,
 // and builds the composition pieces. Run under tsx.
+import { dialogueRefusal } from './social-genfilm-plan.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -99,7 +100,7 @@ export async function stepsRefusal(motion) {
   }
   if (motion.dialogue && typeof motion.dialogue.line !== 'string') {
     bad('dialogue is { line, scene }: the line is the words spoken');
-  }
+  } else if (motion.dialogue) out.push(...dialogueRefusal(motion.dialogue));
   for (const k of ['alpha', 'loop']) {
     if (motion[k] !== undefined && motion[k] !== true) {
       bad(`${k} is true or left out`);
