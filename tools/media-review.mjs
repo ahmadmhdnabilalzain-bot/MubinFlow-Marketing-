@@ -234,8 +234,9 @@ export function judgementProblems(rec, read) {
   const by = /^Model: (\S+)\s*$/m.exec(text)?.[1] ?? '';
   const holds = by !== '' && seatRecordHolds(by, 'creative-director',
     REVIEW_MODEL);
-  return holds && /^Cost: USD /m.test(text) ? [] : [`${at}: ${rec.reviewFile} is not a `
-    + `${REVIEW_MODEL} review with its cost`];
+  return holds && /^Cost: USD /m.test(text) ? []
+    : [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
+      + 'with its cost'];
 }
 
 /** What the judge is sent, as repository pictures and outside files. */
