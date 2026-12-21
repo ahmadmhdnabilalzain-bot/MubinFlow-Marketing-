@@ -191,20 +191,6 @@
   "due": "2026-12-23"
  },
  {
-  "id": "4lr",
-  "grade": "text only",
-  "unit": "U11",
-  "plan": [
-   "Lead conduct; no owned file can log a branch delete with a reason.",
-   "Needs a wrapper or hook in the lead's tooling.",
-   "Next: FIX-BRANCH-LOG: lead tool logs deletes"
-  ],
-  "files": [
-   "tools/rules-u11.test.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4mh",
   "grade": "partial",
   "unit": "U11",

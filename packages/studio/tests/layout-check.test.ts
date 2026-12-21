@@ -1,5 +1,8 @@
 // The measuring pass's rules, on made-up measurements (no browser).
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { whenStudioReady } from '../src/ready';
+
+beforeAll(async () => { await whenStudioReady(); });
 import {
   checkCut, checkGround, checkOverlap, checkSize, groundContrast,
   type Ground, type LayoutRules,

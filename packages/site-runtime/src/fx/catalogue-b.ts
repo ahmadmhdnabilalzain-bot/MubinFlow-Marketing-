@@ -10,6 +10,38 @@ const GL = "Needs WebGL; none, a data saver or reduced motion keeps the " +
   "plain text.";
 
 export const FX_B: WebBlockDescriptor[] = [
+  { id: "lanyard", package: PKG, family: "interact", kind: "mount",
+    mount: "mountLanyard",
+    what: "A name badge hanging on a rope; the visitor can grab it, " +
+      "throw it and watch it swing to rest. The first three lines of " +
+      "the mount are its name, role and company.",
+    props: obj({
+      links: num(6, 3, 10, "Joints in the rope", "integer"),
+      length: num(1.2, 0.6, 2, "Rope length in metres"),
+    }),
+    budget: { gzipBytes: 9000, frameMs: 16 },
+    reducedMotion: "One posed badge on its rope; nothing moves.",
+    rtl: { supported: true, how: "The badge hangs centred; its words " +
+      "follow the page direction." },
+    fallback: "The three lines as plain text.",
+    needs: ["none"] },
+  { id: "path-scrub", package: PKG, family: "scroll", kind: "mount",
+    mount: "mountPathScrub",
+    what: "A line drawn down the page, through the mount's children " +
+      "taken as milestones, as the visitor scrolls, with a marker " +
+      "carried along it.",
+    props: obj({
+      colour: str("#b8892e", "Colour of the line",
+        { pattern: "^#[0-9a-fA-F]{6}$", minLength: 7, maxLength: 7 }),
+      weight: num(2, 1, 4, "Line width in px"),
+    }),
+    budget: { gzipBytes: 4000, frameMs: 16 },
+    reducedMotion: "The whole line is drawn and the marker rests at " +
+      "the end.",
+    rtl: { supported: true, how: "The line starts on the right and " +
+      "mirrors." },
+    fallback: "The children as a plain list.",
+    needs: ["none"] },
   { id: "paper-fx", package: PKG, family: "interact", kind: "mount",
     mount: "mountFlip",
     what: "A card that flips between two faces, or a card with a " +

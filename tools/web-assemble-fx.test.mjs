@@ -24,9 +24,9 @@ const one = (id, over, inner) => {
 const FOLDERS = fs.readdirSync('packages/site-runtime/src/fx')
   .filter((f) => fs.existsSync(`packages/site-runtime/src/fx/${f}/index.ts`));
 const SERVED = new Set(['bg-liquid', 'bg-retro', 'cursor-image', 'gallery-fx',
-  'electric', 'globe', 'glow-surfaces', 'micro-tactile', 'nav-fx', 'paper-fx',
-  'site-utils', 'text-cycle', 'text-gl', 'text-glyph', 'text-marks',
-  'text-swap',
+  'electric', 'globe', 'glow-surfaces', 'lanyard', 'micro-tactile',
+  'nav-fx', 'paper-fx', 'path-scrub', 'site-utils', 'text-cycle', 'text-gl',
+  'text-glyph', 'text-marks', 'text-swap',
   'webcam-grid']);
 
 test('every folder of fx is a block or is held out, with a reason', () => {
