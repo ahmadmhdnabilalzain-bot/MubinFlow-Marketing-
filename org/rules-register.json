@@ -15782,15 +15782,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: text ",
-    "only). Secret files and key patterns are tested (4dl ",
-    "scan). The client-name half is 3c (U02)."
-   ],
-   "also": [
-    "tools/rules-u03.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/rules-u03.test.mjs",
+    "tools/rules-u02.test.mjs",
+    "tools/secret-scan.test.mjs"
    ],
    "kinds": "all"
   },
@@ -18596,17 +18592,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Engine windows (5 d, 48 h, 24 h, 24 h) and email-code ",
-    "sign-in are tested. Left: ",
-    "packages/worker-service/src/silence.ts never passes stage ",
-    "final or the 24 h revision time; out of U08 files."
-   ],
-   "also": [
-    "packages/worker-service/tests/silence.test.ts"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/silence.test.ts",
+    "packages/engine/tests/marketing/silence.test.ts",
+    "apps/web/tests/sign-in-code.test.ts"
    ],
    "kinds": "all"
   },
@@ -24871,11 +24861,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "build the rule and a failing test"
+   "check": "code",
+   "evidence": [
+    "tools/cost-report.test.mjs",
+    "tools/cost-report.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25047,11 +25036,9 @@
     "card",
     "seo"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "build the rule and a failing test"
+   "check": "code",
+   "evidence": [
+    "tools/launch-services.test.mjs"
    ],
    "kinds": "all-but:website"
   },
@@ -25593,11 +25580,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "Factories facts from its repo; no names; read-back fact"
+   "check": "code",
+   "evidence": [
+    "tools/order-materials.test.mjs",
+    "tools/order-materials.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25655,11 +25641,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "game-asset and course rival rows marked exception; test"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25786,11 +25771,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "generated copies; drift test"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs",
+    "tools/pool-fix-role.test.mjs"
    ],
    "kinds": "all"
   },
