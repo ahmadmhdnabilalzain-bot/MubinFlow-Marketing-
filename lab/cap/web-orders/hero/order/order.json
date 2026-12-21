@@ -193,7 +193,7 @@
         ],
         "adjustments": [],
         "status": "final",
-        "finalHash": "3b9ba7047f0bd8d7247f50fedc85ab3d96a3d5613302fb4d9b46ed99261f1bd3"
+        "finalHash": "347a449c64bcfc0098dcd37aa509bf0e2715a3e44e0504a76194185aa901cc40"
       },
       "buildDir": "build",
       "origin": "https://sidr-salon.example",
@@ -216,8 +216,8 @@
           "atmos-hero",
           "portal-scene"
         ],
-        "runtimeGzip": 230185,
-        "hash": "sha256-GmLwBadfTwH9a2YHnr8+m12UVlJewYXgVKMKxyijyws="
+        "runtimeGzip": 183316,
+        "hash": "sha256-QEmxQgK1Xxcdz3Rv4MF3PCtnNXc4XvzqYyvMwQU1UvE="
       },
       "files": [
         "lab/cap/web-orders/hero/order/build/index.html"
@@ -227,9 +227,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-21T09:46:56.840+04:00",
-      "finished": "2026-12-21T09:48:02.506+04:00",
-      "costUsd": 0.23867130000000003,
+      "started": "2026-12-21T10:47:51.878+04:00",
+      "finished": "2026-12-21T10:49:18.574+04:00",
+      "costUsd": 0.1362833,
       "orderFileVersion": 1
     }
   ]
