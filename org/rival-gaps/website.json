@@ -3282,11 +3282,12 @@
    "ours": "none",
    "gap": "Not offered to clients.",
    "unit": "owner:4tj",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Templates not offered (4tj): exception candidate."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": "4tj: no templates or ready-made sites are sold."
+   }
   },
   {
    "id": "website.horizonx.cap08",
@@ -4334,11 +4335,12 @@
    "ours": "other four launch services.",
    "gap": "Linked, not built in; offer the link (4rk).",
    "unit": "owner:4so",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Hosting and domains linked only (4so): exception candidate."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "domains-hosting",
+    "why": "We never sell domains or hosting (4rz)."
+   }
   },
   {
    "id": "website.wix.cap43",
