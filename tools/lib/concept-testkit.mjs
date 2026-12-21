@@ -153,10 +153,10 @@ function wireAnswer(task, o) {
   }
   const sets = task.split('## Set ').slice(1).map((x) => ({ label: x[0],
     ids: [...x.matchAll(/### ([A-Z]\d)/g)].map((m) => m[1]),
-    ours: /The .+ way/.test(x) }));
+    ours: /Proof: Two live products/.test(x) }));
   const lose = o.lose > 0;
   if (lose) o.lose -= 1;
-  const first = sets.find((x) => x.ours !== lose);
+  const first = sets.find((x) => x.ours !== lose) ?? sets[0];
   const rest = sets.filter((x) => x !== first);
   const ids = [first, ...rest].flatMap((x) => x.ids);
   o.judged.push(task);
