@@ -12,6 +12,12 @@
       "by": "account-manager",
       "date": "2026-12-21"
     },
+    "clientApproval": {
+      "name": "owner",
+      "role": "owner",
+      "date": "2026-12-22",
+      "proof": "typed \"approved\" at 2026-12-22T00:01:00.863+04:00 through the signoff command"
+    },
     "openItems": [
       {
         "item": "Questions list is not sent as is: per 4bq/4fu no asking for figures the client holds (requests, capacity, reply times, close rates); no launch-date question (intake answered it); no ad-budget questions (no ads in order). Only approver, inbox, app address, accounts go out.",
