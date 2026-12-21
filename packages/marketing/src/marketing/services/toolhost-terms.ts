@@ -18,14 +18,21 @@ export function marketingBodyStrings(v: unknown): string[] {
   return [];
 }
 
+/** `text` without each maker credit the order's signed footer holds,
+ * where it stands as its own sentence (tools/lib/maker-credit.mjs). */
+function withoutCredits(text: string, credits: readonly string[]) {
+  return credits.reduce((t, c) => t.replace(new RegExp(
+    `(^|[\\n"“]|[.!?]\\s)${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`
+    + `(?=$|[\\s"”])`, "g"), "$1"), text);
+}
+
 /** The refusal for a brief that breaks an owner term, or null. */
 export function marketingTermsCheck(i: MarketingArtifactSubmitInput,
-  makerLine?: string) {
+  credits: readonly string[] = []) {
   if (!BRIEFS.includes(i.document.envelope.artifact)) return null;
-  // the signed maker credit, as its own line, names the company
-  const text = marketingBodyStrings(i.document.body).join("\n")
-    .split("\n").filter((l) => l.trim() !== makerLine).join("\n");
-  const why = marketingOwnerTermProblem(text, "brief");
+  const why = marketingOwnerTermProblem(
+    withoutCredits(marketingBodyStrings(i.document.body).join("\n"),
+      credits), "brief");
   return why === null ? null
     : marketingToolNo("not-ready", `owner terms: ${why}`);
 }

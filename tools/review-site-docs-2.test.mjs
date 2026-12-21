@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ownerTermsFaults } from './lib/owner-terms-gate.mjs';
-import { makerLineOf, withoutMakerLine } from './lib/maker-line.mjs';
+import { makerCredits } from './lib/maker-credit.mjs';
 import { copyFaults } from './lib/site-copy-gates.mjs';
 import { privacyFaults, privacyOf } from './lib/site-privacy.mjs';
 import { pageRows } from './lib/site-rows.mjs';
@@ -10,23 +10,22 @@ import { termFaults } from './lib/website-build-maker.mjs';
 
 const LINE = 'MubinFlow is made by QuotesDone Technologies, Dubai, United '
   + 'Arab Emirates.';
-const facts = { footer: { lines: [LINE] } };
+const facts = { footer: { lines: ['DET Licence', LINE] } };
 const bare = (t) => copyFaults({ english: t }, facts)
   .filter((f) => /brand/.test(f.fault)).length;
 
 test('only the whole signed maker line may name the brand alone', () => {
   assert.equal(bare(`Words.\n---\n${LINE}`), 0);
   for (const t of [LINE.slice(0, -1), 'MubinFlow is made by Acme.',
-    `${LINE} It is the best.`, LINE.replace('.', ', and more.'),
+    `In short ${LINE}`, LINE.replace('.', ', and more.'),
     'MubinFlow is made for you.']) assert.ok(bare(t) > 0, t);
-  assert.equal(makerLineOf(['DET Licence', LINE]), LINE);
-  assert.equal(withoutMakerLine(LINE, null), LINE);
+  assert.deepEqual(makerCredits(['DET Licence', LINE]), [LINE]);
 });
 
 test('without a signed footer the credit is refused', () => {
   assert.deepEqual(ownerTermsFaults(LINE, ['4sv']).map((f) => f.id), ['4sv']);
   assert.equal(termFaults(`<p>${LINE}</p>`).length, 1);
-  assert.equal(termFaults(`<p>${LINE}</p>`, LINE).length, 0);
+  assert.equal(termFaults(`<p>${LINE}</p>`, [LINE]).length, 0);
 });
 
 test('our order rules never reach page text', () => {

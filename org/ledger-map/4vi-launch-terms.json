@@ -812,11 +812,12 @@
  {
   "id": "4yr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/model-ids.test.mjs",
    "org/runtime.json"
   ],
-  "why": "W-MODELS-56 moves the seats, with a test"
+  "why": "a test fails when a seat, setting or default names a 5.5 model"
  },
  {
   "id": "4ys",
@@ -827,5 +828,15 @@
    "tools/lib/claude-uncapped.mjs"
   ],
   "why": "no Claude call is refused on cost; the rest is how the lead works"
+ },
+ {
+  "id": "4yt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs",
+   "tools/lib/done-gate.mjs"
+  ],
+  "why": "a done visual record without a trace is refused, whatever it says"
  }
 ]

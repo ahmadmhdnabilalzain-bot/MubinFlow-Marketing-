@@ -108,8 +108,8 @@ function uncheckedFault(env: MarketingToolEnv, i: Submit):
 export async function marketingSubmitFaults(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: Submit, checking = false): Promise<{
     faults: SubmitFault[]; plan?: SubmitPlan }> {
-  const early = submitDoor(env, i)
-    ?? marketingTermsCheck(i, env.opts.makerLine);
+  const early = submitDoor(env, i) ?? marketingTermsCheck(i,
+    env.opts.signedCredits);
   if (early && !early.ok) return { faults: [marketingFaultOf(early)] };
   const faults = await marketingCheckFaults(env, tx, i);
   if (!checking) {

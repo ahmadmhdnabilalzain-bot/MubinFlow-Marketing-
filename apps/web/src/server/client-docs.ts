@@ -49,7 +49,14 @@ Promise<SiteDocs | null> {
   if (!file) return null;
   const k = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!k.ok) return null;
-  const v = (await load()).siteDocsView(file);
+  const flow = await load();
+  let v: SiteDocs;
+  // the client's home reads this too: a broken or half-written file is
+  // logged and shows no documents, never a failed page
+  try { v = flow.siteDocsView(file); } catch (e) {
+    console.error(`documents unreadable for ${client}`, e);
+    return null;
+  }
   const some = v.facts.length > 0
     || v.docs.some((d) => d.state === "waiting");
   return some ? v : null;

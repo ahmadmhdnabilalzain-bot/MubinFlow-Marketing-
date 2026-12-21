@@ -1,16 +1,40 @@
+// The one signed maker credit may name the brand alone; only the exact
+// sentence of the order's own signed footer, nothing that starts like it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ownerTermsFaults } from './lib/owner-terms-gate.mjs';
-import { withoutMakerLine } from './lib/maker-line.mjs';
+import { makerCredits, withoutCredits } from './lib/maker-credit.mjs';
 
-const ids = (t) => ownerTermsFaults(t, ['4sv']).map((f) => f.id);
-const LINE = 'MubinFlow is made by QuotesDone Technologies.';
+const CREDIT = 'MubinFlow is made by Demo Works, Dubai, United Arab '
+  + 'Emirates.';
+const signed = makerCredits([CREDIT, 'Licence No. 1', '© 2026 Demo']);
+const ids = (t) => ownerTermsFaults(withoutCredits(t, signed), ['4sv'])
+  .map((f) => f.id);
 
-test('the signed maker line, taken out by its holder, passes', () => {
-  assert.deepEqual(ids(withoutMakerLine(`Words.\n${LINE}`, LINE)), []);
+test('only a whole maker sentence is taken from the footer', () => {
+  assert.deepEqual(signed, [CREDIT]);
+  assert.deepEqual(makerCredits(['MubinFlow is made by us and more']), []);
+  assert.deepEqual(makerCredits(['MubinFlow is the best.']), []);
 });
 
-test('without it every bare use of the brand is refused', () => {
-  for (const line of [LINE, 'MubinFlow is the best.',
-    'Try MubinFlow today.']) assert.deepEqual(ids(line), ['4sv']);
+test('the exact signed sentence passes, alone, quoted or listed', () => {
+  for (const t of [CREDIT, `Footer, exactly: "${CREDIT}" "Licence"`,
+    `Line one.\n---\n${CREDIT}\nLicence`, `Said so. ${CREDIT}`]) {
+    assert.deepEqual(ids(t), [], t);
+  }
+});
+
+test('anything else naming the brand alone is still refused', () => {
+  for (const t of [CREDIT.replace('.', ' for you.'),
+    CREDIT.replace('Demo Works', 'Other Works'),
+    'MubinFlow is made by Demo Works.', `Some say ${CREDIT}`,
+    `${CREDIT.slice(0, -1)}, the best.`, 'Try MubinFlow today.',
+    `${CREDIT} Try MubinFlow today.`]) {
+    assert.deepEqual(ids(t), ['4sv'], t);
+  }
+});
+
+test('with no signed credit, the sentence is refused', () => {
+  assert.deepEqual(ownerTermsFaults(CREDIT, ['4sv']).map((f) => f.id),
+    ['4sv']);
 });

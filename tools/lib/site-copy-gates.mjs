@@ -2,8 +2,8 @@
 // of a piece of copy at once. Reuses the owner-term gate; adds the site
 // rules: facts only, live products only, no price, never CRM or ERP,
 // smart before AI, no compliance claim, UAE only, no invented figures.
+import { makerCredits, withoutCredits } from './maker-credit.mjs';
 import { ownerTermsFaults } from './owner-terms-gate.mjs';
-import { makerLineOf, withoutMakerLine } from './maker-line.mjs';
 
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
@@ -61,8 +61,9 @@ export function copyFaults(parts, facts) {
     if (hits && /heading|title|cta/i.test(field)) out.push({ field,
       fault: 'AI leads here; "smart" leads, AI is mentioned in place' });
     // 4kl (never "AI") is held by the AI rule below instead (4to)
-    out.push(...ownerTermsFaults(withoutMakerLine(text,
-      makerLineOf(facts.footer?.lines))).filter((f) => f.id !== '4kl')
+    const credits = makerCredits(facts.footer?.lines);
+    out.push(...ownerTermsFaults(withoutCredits(text, credits))
+      .filter((f) => f.id !== '4kl')
       .map((f) => ({ field, fault: f.term })));
   }
   if (ai > 1) out.push({ field: 'english',

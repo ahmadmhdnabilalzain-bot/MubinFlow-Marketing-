@@ -81,7 +81,7 @@ test('a change sends back that one document, with the note', async () => {
     ['website-brief', 'arabic-brand-sheet']);
   const e = await statusOf(file, 'website-copy');
   assert.equal(e.status, 'changes-requested');
-  assert.match(e.openItems.at(-1).item, /Sundays/);
+  assert.match(e.openItems[0].item, /Sundays/);
   const v = siteDocsView(file);
   assert.equal(v.canApprove, false);
   assert.equal(v.docs[2].state, 'change-asked');

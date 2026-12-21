@@ -151,12 +151,25 @@ async function writePage(ctx, f, name) {
   return { name, en, ar: await gated(ctx, f, step, en, ar) };
 }
 
+/** Which field of the page each legal label becomes. */
+const LABEL = { title: 'titleAr', cta: 'ctaLabelAr', notice: 'arabic' };
+
+/** Every label sent comes back, and meets an ordinary page's rules. */
+const labelFaults = (f, sent) => (back) => {
+  const said = Object.fromEntries(sent.map(({ id }) => [LABEL[id],
+    String(back.find((l) => l.id === id)?.ar ?? '').trim()]));
+  return [...Object.entries(said).filter(([, v]) => !v)
+    .map(([k]) => `${k}: did not come back`),
+  ...faultLines(copyFaults(said, f)), ...faultLines(sizeFaults(said))];
+};
+
 /** A legal page: the client's text as filed, our Arabic labels through
  * the gate. */
-const legalPage = async (ctx, f, name) => ({ name,
-  lines: await gateOnce(ctx, stepOf(name), legalLines(f, name),
-    (back) => faultLines(sizeFaults({ titleAr: back
-      .find((l) => l.id === 'title')?.ar ?? '' }))) });
+export async function legalPage(ctx, f, name) {
+  const sent = legalLines(f, name);
+  return { name, lines: await gateOnce(ctx, stepOf(name), sent,
+    labelFaults(f, sent)) };
+}
 
 function pageRow({ name, en, ar }, f) {
   const home = name.toLowerCase() === 'home';
