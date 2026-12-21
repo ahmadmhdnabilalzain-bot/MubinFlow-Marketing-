@@ -148,23 +148,29 @@ header); asset download; knowledge only (a pack file written in our words).
    chains transcript, SRT, caption layers and the ASS burn. First proof:
    transcribe three UAE Arabic voice-overs and have the reader panel judge the
    words; do not claim accuracy before that.
+   Linux pod: HEADLESS, CPU or GPU (faster-whisper uses CUDA if present; pysubs2
+   CPU).
 
 2. Built-in SRT export and .otio import and export [S04, S03]
    Step: Knowledge only: document bpy.ops.sequencer.export_subtitles and
    bpy.ops.wm.otio_import and otio_export in vse-cutting.md after a scripted run
    on 5.3.1 shows both work with no window. Add the pip opentimelineio
    (Apache-2.0) only if a timeline must be written outside Blender.
+   Linux pod: HEADLESS (built-in operators; script test pending), CPU.
 
 3. Social video kit: reframe, beat markers, loop doctor [R01]
    Step: Pinned tool: install 1.1.0 in a throwaway profile, run its reframe and
    render-all-formats on the turntable scene, check lens re-fit on a vertical
    frame. Knowledge: write the lens-shift and zoom method into
    three-d-lighting-camera.md in our own words. Serves ledger 4df.
+   Linux pod: UI-ONLY until a script test proves otherwise; reframed renders
+   then use the scene's GPU or CPU.
 
 4. Sequencer traps and the channel re-layout script [S12]
    Step: Knowledge only first: re-prove each of the six traps on 5.3.1 and file
    the results in vse-cutting.md. Then vendor scripts/relayout_channels.py (MIT,
    keep its header) if the proof passes, with a test beside it.
+   Linux pod: HEADLESS (script runs with blender --background), CPU.
 
 5. Geometry-node catalogue from the API [S17]
    Step: Knowledge only: generate a node and socket reference for the nodes a
@@ -172,93 +178,137 @@ header); asset download; knowledge only (a pack file written in our words).
    boolean, curve primitives, grids) from bpy on the installed build, as
    compositor-nodes-*.md were made. Start with Sample Sound Frequencies for
    audio-reactive type and loops.
+   Linux pod: HEADLESS (nodes added by script), CPU to build, GPU only if
+   rendered.
 
 6. Arabic caption and loudness method [S11]
    Step: Knowledge only: add the method (SRT in logical order, ASS style with
    Encoding=178, shaping left to libass, two-pass loudnorm) to arabic-and-uae.md
    after a free render proves a burned frame. The repository is young (one
    star): take no code.
+   Linux pod: HEADLESS (ffmpeg and libass), CPU; transcription as item 1.
 
 7. Poly Haven assets and API [S08]
    Step: Asset download: CC0. Fetch with a descriptive User-Agent; record asset
    ids in the job note; start with the studio HDRIs (89 ids on the list hold
    "studio", for example brown_photostudio_01 to 07, blue_photo_studio,
    white_studio_01 to 06) for product films.
+   Linux pod: HEADLESS (HTTPS fetch), CPU.
 
 8. ambientCG materials, HDRIs, decals [S09]
    Step: Asset download: CC0 through its JSON API; record asset ids; credit line
    optional.
+   Linux pod: HEADLESS (HTTPS fetch), CPU.
 
 9. Kinetic recipes, entrances, staggers, loops [R02]
    Step: Pinned tool for trial; knowledge: list the 13 stagger orders, 14
    easings and 25 loop kinds as a preset table for motion-design hand-offs,
    rewritten and measured. Needs Blender 5.0 or later.
+   Linux pod: UI-ONLY panel until tested; recipes write data, so a script port
+   may work. CPU to build.
 
 10. Several background instances on one GPU [R16]
    Step: Knowledge only: describe the method in render-engines-and-cost.md and
    benchmark on the rented machine with one EEVEE film before any claim of
    speed. The GPL add-on itself is not needed.
+   Linux pod: HEADLESS (background instances), GPU for EEVEE: needs a GL-capable
+   GPU pod; CPU-only pods suit Cycles CPU only.
 
 11. Node tree to Python [R07]
    Step: Pinned tool at authoring time: convert any node group we keep into a
    pinned script, then the script, not the .blend, enters the pack.
+   Linux pod: AUTHORING TIME, not on the pod; operator, CPU.
 
 12. Type stubs for pack scripts [S06]
    Step: pip dev dependency of tools/ (MIT): add a checker that imports the pack
    scripts against stubs for 5.3. Do not ship it in the product.
+   Linux pod: DEV MACHINE only, not on the pod.
 
 13. Flamenco job types and shared storage [S07]
    Step: Knowledge only now (render-engines-and-cost.md). Standing up a farm
    costs money: an owner decision, with a recommendation from the lead.
+   Linux pod: HEADLESS workers on Linux; GPU for rendering; the farm is an owner
+   decision.
 
 14. Loop-perfect handheld [R03]
    Step: Pinned tool; trial on the product loop; keep our own turntable-loop
    script as the default.
+   Linux pod: UI-ONLY until tested; CPU to set up, GPU to render.
 
 15. Captured camera shake [R04]
    Step: Pinned tool at 0.5.1 (fixes the 5.0 driver change); trial on one
    product shot; judge by a viewer, not by the agent.
+   Linux pod: UI-ONLY until tested (shakes are drivers, so scriptable); GPU to
+   render.
 
 16. LUT round trip [R05]
    Step: Pinned tool; run a scripted export of a known grade to .cube and back;
    compare against the engine's own look-table maths (the pack quotes PSNR
    figures).
+   Linux pod: UI-ONLY operator until a script run passes; CPU.
 
 17. Licence rule for free sound [R06]
    Step: Knowledge only: sound designer uses a Freesound result only when tagged
    CC0 or CC-BY, records name and author, refuses the rest. The add-on is not
    adopted.
+   Linux pod: RULE only, nothing runs.
 
 18. CC0 asset libraries for nodes and props [S10]
    Step: Asset download: Charge, Bradley Node Presets, Cartesian Caramel's
    Everyday Nodes (CC0, Blender 5.3 remote libraries); fetch files by script,
    not through the asset browser.
+   Linux pod: HEADLESS (file fetch by script), CPU.
 
 19. Label and decal wrap [R08]
    Step: Pinned tool; test on a curved bottle in three-d-materials.md terms.
+   Linux pod: UI-ONLY until tested; CPU.
 
 20. Spline masks for a local grade [R09]
    Step: Pinned tool; the engine refuses local grades, so this feeds the
    documented workaround pass. Prove a mask can be created by script.
+   Linux pod: UI-ONLY for drawing; the mask result is data. CPU.
 
 21. Tracking helpers [R10, R11, R12]
    Step: Pinned tools; each needs a temp-override test for background mode.
    cv_autotrack is a 31 to 54 MB install: weigh against the job.
+   Linux pod: UI-ONLY clip operators until a temp-override test passes; CPU
+   (OpenCV).
 
 22. Sky presets [R13]
    Step: Pinned tool; built-in Sky Texture stays the default.
+   Linux pod: HEADLESS likely (world nodes by script); test; CPU to build.
 
 23. Studio light presets [R14, R15]
    Step: Pinned tools for trial; extract the light layouts as numbers into
    three-d-lighting-camera-choosing.md rather than depend on the UI.
+   Linux pod: UI-ONLY until tested; take the light numbers instead. CPU.
 
 24. Move bpy from 5.3.0 to 5.3.1 [S05]
    Step: Engine change by the lead: bump engines/blender-image after the scene
    kit and the free proofs pass; wheel is up to 417 MB.
+   Linux pod: HEADLESS (the engine route), GPU for Cycles and EEVEE.
 
 25. Control footage for video models [S13]
    Step: Study only, gated: adopt nothing until one of the two models of ledger
    4pa is shown to accept control input.
+   Linux pod: GATED, not on the pod.
+
+## Pod and licence check (RunPod, headless Linux)
+
+- Owner confirmed Blender runs headless on the RunPod machine through
+  packages/edit-remote/src/runpod.ts. Each pick above carries a "Linux pod"
+  line: HEADLESS means no UI needed, UI-ONLY means a panel or menu add-on that
+  must pass a script test first. Nothing was run, so HEADLESS is by design of
+  the tool, not by proof.
+- Picks that must not go on the pod as UI add-ons: 3, 9, 14, 15, 16, 19, 20, 21,
+  23. Use their method as data or scripts, or drop them.
+- GPU needed: EEVEE renders (item 10) and all Cycles or EEVEE final renders
+  (24). Everything else is CPU or optional GPU.
+- Licence: none of the 25 forbids commercial use. GPL items are copyleft (use as
+  a tool, copy no code); MIT, Apache and CC0 items may be vendored. The only
+  commercial-use blockers are noted-only: Freesound sounds not tagged CC0 or
+  CC-BY (including non-commercial tags), unread BlenderKit and Blender Studio
+  terms, no-licence repos.
 
 ## Biggest gaps
 
