@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T12:35Z
+Updated: 2026-12-21T13:10Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,12 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 13:10: merged FIX-SUITE-3 (Arabic tests) and W-WEB-FIX-POOL, both
+  accepted. Owner approved the Render upgrade: the database is now
+  paid basic_256mb (no expiry); the web service cannot move from free
+  to paid by API, so the owner upgrades it in the dashboard. Platform
+  error pages hold Arabic in code (sent to FIX-SUITE-3); loader-intro
+  block sent to W-WEB-FIX-SITE. Own site: concept attempt 7 running.
 - 12:35: merged W-STAGING (web app live on free Render; full host
   needs about 1 GB, owner asked for the paid size) and
   W-REVIEW-SCRIPTFIRST (5 bugs). Own site: two concept runs refused by
