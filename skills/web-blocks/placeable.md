@@ -143,7 +143,7 @@ first time.
   cap:integer=12, veil:halftone | dither="halftone", cell:integer=6,
   radius:integer=70 the mount's own <img> files are the pictures (trail: up to
   12; burn: the first one only). Budget: 4.5 KB gzip. RTL: yes.
-- depth-relight: Gives a flat photo depth: pointer parallax, point and
+- depth-relight: Gives a flat photo depth: pointer depth shift, point and
   window light and shadows cast from a depth map. props:
   heightScale:number=0.08, strength:number=0.03, focus:number=0.5,
   bump:number=1, reach:number=0.2, soft:number=0.5 the mount holds <img src=(a
@@ -169,11 +169,14 @@ first time.
   fragment:string="scene.frag", fallback:string="#e9d3a6", loop:number=8.
   Budget: 3.0 KB gzip. RTL: yes.
 - env-scene: A real-time three.js world behind text: sky, coast, desert
-  terrain, interior or abstract shapes. props: family:sky | coast | terrain |
-  interior | abstract="sky", time:dawn | noon | dusk | night="noon",
-  accent:string="#2b3fff", seed:number=1 draws a world behind the mount's
-  text; keep the text light and short, on the mount. Budget: 9.0 KB gzip. RTL:
-  yes.
+  terrain, interior, abstract shapes, dunes, a skyline, a product studio or an
+  arcade of arches, lit by a chosen rig and finish. props: family:sky | coast
+  | terrain | interior | abstract | dunes | skyline | studio | arcade="sky",
+  time:dawn | noon | dusk | night="noon", accent:string="#2b3fff",
+  rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight",
+  finish:matte | satin | gloss | chrome | frosted | brushed="satin",
+  seed:number=1 draws a world behind the mount's text; keep the text light and
+  short, on the mount. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on
   scroll, each with a label and an optional outline. props:
   glbUrl:string="/models/product.glb", prefix:string="",

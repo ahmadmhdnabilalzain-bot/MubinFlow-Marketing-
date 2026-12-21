@@ -3,6 +3,7 @@
 import type * as ThreeNs from "three";
 import { finish, makeBase } from "./base";
 import { detailFor } from "./budget";
+import { finishMaterial } from "./finishes";
 import { rng } from "./random";
 import type { EnvOptions, EnvScene, Three } from "./types";
 
@@ -15,7 +16,8 @@ export function buildAbstract(T: Three, o: EnvOptions): EnvScene {
   const accent = new T.Color(o.accent ?? "#2b3fff");
   const n = detailFor(o.form ?? "desktop").shapes, r = rng(o.seed ?? 5);
   const mesh = new T.InstancedMesh(new T.OctahedronGeometry(1, 0),
-    new T.MeshStandardMaterial({ roughness: 0.35, metalness: 0.4 }), n);
+    o.finish ? finishMaterial(T, o.finish, "#ffffff")
+      : new T.MeshStandardMaterial({ roughness: 0.35, metalness: 0.4 }), n);
   const shapes: Shape[] = [], hsl = { h: 0, s: 0, l: 0 };
   accent.getHSL(hsl);
   for (let i = 0; i < n; i++) {
