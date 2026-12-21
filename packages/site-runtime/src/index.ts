@@ -155,3 +155,4 @@ export {
   RETRO_KINDS, bgRetroPoster, mountBgRetro, planBgRetro, retroGradientCss,
   type RetroKind, type RetroMount, type RetroPlan, type RetroWant,
 } from "./fx/bg-retro";
+export * as fxGalleryFx from "./fx/gallery-fx";
