@@ -2,7 +2,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T16:35Z
+Updated: 2026-12-21T16:31Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -18,6 +18,43 @@ Read, in this order:
 4. docs/history/handover-archive.md for older state.
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
+
+## New lead's state (21 December, 16:31Z, new account)
+
+Lead session `session_01VEtrwk35GCShxK7z6Jiygu` on the integration
+branch. The old account's workers had stopped; none filed a final
+report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
+
+- W-OWN-SITE-4: session_01VEtrwjGJDiu9jEKeNUgsxd, branch
+  claude/w-own-site-3, brief docs/briefs/w-own-site-4.md.
+- FIX-SUITE-4: session_01VEtrwkhmSLqc6khqX7iTHm, branch
+  claude/fix-suite-3, brief docs/briefs/fix-suite-4.md.
+- W-REVIEW repo-survey-2: session_01VEtrwoMKhuvznH6HdQAZiK, branch
+  claude/w-review-repo-survey-2, brief docs/briefs/w-review.md.
+
+- 16:52Z: W-OWN-SITE-4 fixed the root cause (am-39, sector-pattern
+  list fed to maker and reviewer; tools/gate-lists-fed.test.mjs). The
+  owner said go; the lead runs website-concept from the worktree
+  /home/user/own-site (branch claude/w-own-site-3, MF_JOBS_ROOT=jobs,
+  log lab/w-site-mubinflow/preview/concept-make12.txt). It needs the
+  MubinFlow repo cloned read-only at
+  /home/user/ahmadmhdnabilalzain-bot/mubinflow (commit 58e0daba).
+- Keys: a card "Save the MubinFlow keys" was offered to the owner; a
+  session the lead starts cannot ask for keys, one the owner starts can.
+- Own site: attempt 11 of website-concept was refused by the flow's
+  gates; reasons 15-19 show the step never gave the creative director
+  the sector-pattern list its gate checks (wiring fault). W-OWN-SITE-4
+  fixes that at its cause, resumes (no rerun, 4xx), gets the coded
+  sign-off and renders concepts-written.md. No pictures (4xu).
+- Environment `MubinFlow-Marketing` (env_0192RPNYns8UFp1CKfdrxtCG,
+  personal, limited network: the service hosts plus package
+  registries) made at 16:45Z; setup script installs pnpm deps and the
+  reranker runtime and model (the creative director's search ran
+  keyword-only without it). Start new workers on it. Keys are not on
+  it yet: the owner adds them under Network secrets (the form cannot
+  open from a session). Workers started before 16:45 run on Default
+  (unrestricted, no keys). Site captures need any host: widen the
+  network when a unit needs them.
 
 ## Branches
 
@@ -85,7 +122,11 @@ re-run its checks, merge, accept (org/acceptance/<branch>.json).
    docs/briefs/w-repo-survey-2.md, report
    docs/verification/repo-survey-2.txt and docs/plan/repo-survey-2.md.
    Ten repositories the owner sent (geo-seo-claude, scroll-world,
-   thesvg, Motionsites claude-skill and six more). Then tell the
+   thesvg, Motionsites claude-skill and six more). DONE at 16:25:
+   commit d947add0d, report filed (2 ingested, 3 references, 4 and 6
+   and ouibounce refused, scroll-kit resize fix with a live phone
+   run). Still to do: re-run its checks, an independent review worker
+   (w-review), merge, accept. Then tell the
    owner in a few lines what was added and what was refused, and why.
 
 4. If any of the three stops before its report is on its branch (the

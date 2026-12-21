@@ -24570,18 +24570,18 @@
    ]
   },
   {
-   "file": "skills/judge-standards/reference-notes.md",
-   "sha": "96dc8011952239ee",
-   "service": "common",
-   "segment": "review-bar",
+   "file": "docs/references/website/rv-s2-works-with-marks.md",
+   "sha": "fb9a6892010708dd",
+   "service": "website",
+   "segment": "rules",
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 2,
     "3": 0,
     "4": 0,
     "5": 0,
-    "6": 0,
+    "6": 1,
     "7": 0,
     "8": 0,
     "9": 0,
@@ -24591,7 +24591,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 1,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -24603,21 +24603,23 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website"
+   ]
   },
   {
-   "file": "docs/standards/judge-standards.md",
-   "sha": "d696adc2f9d94247",
-   "service": "common",
-   "segment": "review-bar",
+   "file": "docs/references/website/rv-s2-film-chain-pages.md",
+   "sha": "b6554527e823dff8",
+   "service": "website",
+   "segment": "craft",
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 3,
     "3": 0,
     "4": 0,
     "5": 0,
-    "6": 0,
+    "6": 1,
     "7": 0,
     "8": 0,
     "9": 0,
@@ -24627,7 +24629,7 @@
    },
    "after": {
     "1": 0,
-    "2": 0,
+    "2": 2,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -24639,7 +24641,47 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "docs/references/website/rv-s2-first-screen-craft.md",
+   "sha": "0492c4f92849eec8",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 4,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 3,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }
