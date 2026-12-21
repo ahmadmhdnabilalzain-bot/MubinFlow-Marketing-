@@ -45,7 +45,7 @@ export function installFonts(dir, arabic = false) {
       const name = `${f.file}-${w}.${hashOf(buf)}.woff2`;
       fs.writeFileSync(path.join(to, name), buf);
       css.push(`@font-face{font-family:${f.family};font-style:normal;`
-        + `font-weight:${w};font-display:swap;`
+        + `font-weight:${w};font-display:swap;font-synthesis:none;`
         + `src:url(/${FONT_DIR}/${name}) format("woff2");`
         + `unicode-range:${f.range}}`);
       const first = arabic ? f.family !== 'Inter' : f.family === 'Inter';

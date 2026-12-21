@@ -37,6 +37,8 @@ export function draftOf(built) {
     try {
       const o = JSON.parse(owned(j));
       for (const k of Object.keys(o)) if (k.startsWith('_')) delete o[k];
+      // the old cool grey default of a peel's back (not the seat's)
+      if (o.flap === '#e4e7eb') delete o.flap;
       return `data-mf-props='${JSON.stringify(o).replace(/'/g,
         '\\u0027')}'`;
     } catch { return all; }

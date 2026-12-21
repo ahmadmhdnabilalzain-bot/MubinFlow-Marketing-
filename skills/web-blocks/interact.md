@@ -188,7 +188,7 @@ Props (JSON):
   values: 0.1 to 0.5
 - `seed` (integer, default `7`): Tear: shape of the torn edge. values: 1
   to 99
-- `flap` (string, default `#e4e7eb`): Peel: colour of the sticker's back
+- `flap` (string, default `#e6e6e6`): Peel: colour of the sticker's back
 
 ## scene-events
 

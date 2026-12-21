@@ -51,7 +51,7 @@ export const FX_B: WebBlockDescriptor[] = [
       perspective: num(1200, 400, 2400, "Flip depth in px", "integer"),
       perforation: num(0.25, 0.1, 0.5, "Tear: stub share of the width"),
       seed: num(7, 1, 99, "Tear: shape of the torn edge", "integer"),
-      flap: str("#e4e7eb", "Peel: colour of the sticker's back",
+      flap: str("#e6e6e6", "Peel: colour of the sticker's back",
         { pattern: "^#[0-9a-fA-F]{6}$", maxLength: 7 }),
     }),
     budget: { gzipBytes: 3500 },
