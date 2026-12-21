@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T07:28Z
+Updated: 2026-12-21T08:27Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,18 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 08:27: integration at the head below. Merged 12 units (seo
+  placements/themes/geo/checks, ads-forecast, logo-mockups, mark-3d,
+  relight-order, stack-layers, web-bc, w-reframe, w-captions), then
+  web-chain-c, logo-kit-wire, w-card-fix (round 2; 36 website clauses
+  wait for door room), film-long, film-b, w-blender-adopt and
+  fix-site-qa (built pages are opened and used; dead links, errors,
+  covered controls refuse the build). New rulings 4wi (reels up to
+  60 s), 4wj (client media 500 MB; 5 MB limit is git only). Open:
+  FIX-MERGE-FILM (film-a/b/long merge and logo-kit tests), blender
+  path over 80 chars (worker fixing), FIX-SUITE-3, W-RETRIEVAL,
+  W-CLIENT-MEMORY. reframe and captions tests need OpenCV and the
+  captions Python packages in the deploy.
 - 07:30: parity-static audit merged (docs/plan/parity/social-static.md,
   other-services.md; 13 open rows). Social static: no build gap. Ten
   build workers started (branches claude/gap-parity-*): geo-files,
