@@ -83,3 +83,16 @@ calls are seat calls (the Claude command line), none through an API key.
 
 SPEND: USD 23.6 in all (A/B 15.09 and 5.93; cache runs 2.54; one
 USD 0.01 check that the command answers).
+
+7. AFTER THE LAST BASE MERGE (21 newer commits, merged before the push)
+   node tools/pool.mjs audit --full: every per-service check PASS 0;
+   check 5 (model call paths) FAIL 1 on a file that merge brought in:
+   packages/ui-library/src/elements/kit-words.ts, where the label
+   services: "Services" reads to the scan as an unknown service name.
+   It is not a pool finding and is left for the unit that owns the
+   file or the scan. The audit of section 4 ran before that merge.
+   Full suite, run on the first merge: failures outside this unit in
+   the Arabic scope list, the vendored dictionary, a 16 MB export
+   under lab/reach, the domain-connect tests, one brief's standards
+   line, and 16 new UI-ban faults under lab/cap/web-orders. This
+   unit's own tests pass (57 of 57 in the last narrow run).
