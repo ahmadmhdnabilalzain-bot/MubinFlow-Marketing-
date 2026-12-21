@@ -635,6 +635,49 @@
           "to": "The site shows only the two live products, MubinFlow - Insurance Brokers and MubinFlow - Marketing. No roadmap, no coming-soon mark and no count of further products appears on any page, concept or picture (LEDGER 4ya)."
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "by": "MubinFlow owner",
+      "said": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "What MubinFlow is (brand definition, sectorWords and competitive position)",
+          "to": "MubinFlow is an all-in-one business solution, built sector by sector. Where most business software sells separate modules (sales, marketing, accounts), each MubinFlow product is a complete system for one sector, covering everything a business in that sector needs. MubinFlow - Marketing covers everything a company's marketing needs; MubinFlow - Insurance Brokers covers everything an insurance brokerage needs."
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Actions: MubinFlow - Insurance Brokers goes to a contact form (demo or inquiry); MubinFlow - Marketing goes straight into the client app, where prices are seen; no prices appear anywhere on the site"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "Vision (a section of About): We aim to be the strongest and most advanced software solution provider in the region. It states an aim, never a claim of fact"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Customers: UAE businesses of every company size; no wording that narrows MubinFlow to small businesses"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "The word AI (replaces Amendment 10): smart leads; AI appears only where it is accurate and in context, never in the headline idea or as the emphasis of a page or concept"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Competitors for the creative director's sector study: horizonx.so is a benchmark for scrolling and UI only, not a rival; direct rivals are large multi-solution software companies: Odoo (named by the owner), and for the owner to confirm Zoho, Microsoft Dynamics 365 and Salesforce; rivals are never named on the site"
+        },
+        {
+          "kind": "service",
+          "action": "keep",
+          "name": "Look, tone, pages, Privacy, Terms and footer stay as they are"
+        }
+      ]
     }
   ],
   "spend": {
