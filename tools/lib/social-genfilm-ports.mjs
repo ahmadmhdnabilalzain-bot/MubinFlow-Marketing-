@@ -12,6 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { characterOf, peoplePrompt } from './social-people.mjs';
+import { ONE_FACE } from './social-genfilm-plan.mjs';
+import { measureLibsProblem } from './genfilm-needs.mjs';
 import { readUsage, jobDir, withUsage, gatedHttp, writeCap }
   from './usage.mjs';
 
@@ -145,7 +147,7 @@ export async function genFilmPorts(o) {
       const p = c.ok && peoplePrompt({ character: c.character,
         scene: look });
       if (!p?.ok) throw new Error(p?.why ?? c.why);
-      return loop('picture', p.prompt, async (prompt) => {
+      return loop('picture', `${p.prompt}${ONE_FACE}`, async (prompt) => {
         const op = planned(m.planFalEndpoint(NB3, { prompt,
           aspect_ratio: '9:16', resolution: '1K', num_images: 1,
           output_format: 'png' }, { check, uploads: [] }));
@@ -202,8 +204,12 @@ export async function genFilmPorts(o) {
           bytes: Buffer.from(got.files[0]) };
       });
     },
-    sync: (f) => vt.syncCheck(f, { python: o.python,
-      model: o.faceModel }),
+    sync: async (f) => {
+      const need = measureLibsProblem();
+      if (need) throw new Error(need);
+      return vt.syncCheck(f, { python: o.python, model: o.faceModel });
+    },
+    faces: (file) => vt.countFaces(file, { python: o.python }),
     face: async (ref, files) => {
       const png = path.join(o.dir, 'speaker-ref.png');
       fs.writeFileSync(png, ref);

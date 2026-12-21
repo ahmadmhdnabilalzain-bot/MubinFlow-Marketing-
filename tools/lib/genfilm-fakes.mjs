@@ -36,6 +36,7 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2 } = {}) {
     }),
     probe: step('probe', async () => ({ lengthMs: 7000, frames: 210,
       width: 1080, height: 1920 })),
+    faces: step('faces', async () => 1),
     sync: step('sync', async () => ({ verdict: 'pass',
       reason: 'within the working limits' })),
     face: step('face', async () => ({ verdict: 'pass', shots: [] })) };

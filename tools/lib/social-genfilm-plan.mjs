@@ -11,6 +11,12 @@ export const LIMITS = { shots: 3, totalSeconds: 14, minShot: 2,
   maxShot: 8, line: 160, scene: 400 };
 const LANGS = ['en', 'ar'];
 
+/** Added to the speaker's picture prompt: the face measure and the
+ * voice binding both need exactly one face in the reference. */
+export const ONE_FACE = ' One person only: exactly one face in the '
+  + 'picture, facing the camera. No one else in the frame, no mirror, '
+  + 'no screen, poster or photograph showing a face.';
+
 const str = (x) => typeof x === 'string' && x.trim() !== '';
 
 function speakerFaults(sp, lines) {

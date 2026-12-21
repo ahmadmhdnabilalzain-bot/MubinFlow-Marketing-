@@ -34,10 +34,16 @@ const writer = arg('writer', 'real'), dub = arg('dub');
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'socfilm-'));
 process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
 process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
-const VT = '/tmp/claude-0/s/071036765293/scratchpad';
-const python = process.env.VIDEO_TOOLS_PYTHON ?? `${VT}/vt/bin/python`;
-const faceModel = process.env.VIDEO_TOOLS_FACE_MODEL
-  ?? `${VT}/models/face_landmarker.task`;
+// the measures' Python (requirements.txt and requirements-sync.txt) and
+// the MediaPipe face model: set both, there is no default on a host
+const python = process.env.VIDEO_TOOLS_PYTHON;
+const faceModel = process.env.VIDEO_TOOLS_FACE_MODEL;
+if (!python || !faceModel) {
+  console.error('set VIDEO_TOOLS_PYTHON (a Python with the video-tools '
+    + 'requirements) and VIDEO_TOOLS_FACE_MODEL (face_landmarker.task); '
+    + 'without them the mouth and face measures cannot run');
+  process.exit(2);
+}
 const C = 'dune-bakery', O = `o-film-${writer}${dub ? `-${dub}` : ''}`;
 const HOUR = 3_600_000;
 const brief = { business: 'Dune Bakery', sector: 'bakery, Al Quoz, Dubai',
