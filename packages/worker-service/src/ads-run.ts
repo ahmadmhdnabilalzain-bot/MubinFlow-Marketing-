@@ -10,6 +10,7 @@ import {
   type AdsState,
 } from "./ads-core";
 import { queueClientMessage } from "./client-messages";
+import { PLATFORM_NAMES } from "./platform-names";
 import type {
   AdsPlatform, AdsPlatformPlan, AdsPlan, AdsPorts,
 } from "./ads-ports";
@@ -215,14 +216,7 @@ export async function adsRunJobs(e: JobEnv, p: AdsPorts, client: string,
   return out;
 }
 
-const NAMES: Record<AdsPlatform, Words> = {
-  meta: { en: "Facebook and Instagram", ar: "فيسبوك وإنستغرام" },
-  tiktok: { en: "TikTok", ar: "تيك توك" },
-  google: { en: "Google", ar: "جوجل" },
-  snapchat: { en: "Snapchat", ar: "سناب شات" },
-  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  x: { en: "X", ar: "إكس" },
-  pinterest: { en: "Pinterest", ar: "بنترست" } };
+const NAMES = PLATFORM_NAMES;
 
 /** The 80 per cent warning: plain, the client's own money. */
 export const warningWords = (spent: number, cap: number): Words => ({

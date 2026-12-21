@@ -1,9 +1,28 @@
 import { describe, expect, it } from "vitest";
+import arStore from "../../../org/client-arabic/ar.json";
+import { clientGroupShown, filedArabic }
+  from "../../../org/client-arabic/lines";
 import { MICRO_SPECS, pageWindow, resolveTune, tuneDefaults, tuneIssues,
   type TuneSchema } from "../src";
 
 const IDS = ["switch", "checkbox", "range", "stepper", "tooltip", "input",
   "selector", "pagination", "breadcrumb", "accordion", "modal"];
+
+const camelOf = (e: string): string => e.toLowerCase()
+  .replace(/[^a-z0-9]+(.)?/g, (_, c: string) => (c ? c.toUpperCase() : ""));
+
+describe("filed words", () => {
+  it("every control word is filed in Arabic letters", () => {
+    for (const g of ["micro", "micro-words"]) {
+      const group = (arStore as Record<string, Record<string, unknown>>)[g]!;
+      const lines = Object.keys(group);
+      expect(lines.length).toBeGreaterThan(10);
+      for (const k of lines) {
+        expect(/[\u0600-\u06FF]/.test(filedArabic(`${g}.${k}`))).toBe(true);
+      }
+    }
+  });
+});
 
 describe("registry", () => {
   it("holds exactly the eleven controls", () => {
@@ -14,7 +33,9 @@ describe("registry", () => {
     expect(s.schema.length).toBeGreaterThanOrEqual(2);
     expect(tuneIssues(s.schema)).toEqual([]);
     expect(s.title.en).toBeTruthy();
-    expect(/[\u0600-\u06FF]/.test(s.title.ar)).toBe(true);
+    // the Arabic is the gated Arabic, or the English until it passes
+    expect(s.title.ar).toBe(clientGroupShown("micro.x")
+      ? filedArabic(`micro.${camelOf(s.title.en)}`) : s.title.en);
   });
 });
 

@@ -2,6 +2,7 @@
 // orbs, glow cards and animated chart bars. Plain HTML and CSS (no
 // script), English and Arabic (right to left), motion on transform and
 // opacity only; reduced motion shows the finished picture.
+import { clientLine } from "../../../org/client-arabic/lines";
 import { BASE_CSS, safeColour } from "./base";
 import { A } from "./pieces-a";
 import { B } from "./pieces-b";
@@ -12,20 +13,20 @@ const ALL = { ...A, ...B };
 
 export const UI_MOTION_CATALOGUE: CatalogueRow[] = [
   { id: "loader-dots", group: "loaders",
-    title: { en: "Dots loader", ar: "مؤشر النقاط" } },
+    title: clientLine("motion.dotsLoader") },
   { id: "loader-bar", group: "loaders",
-    title: { en: "Bar loader", ar: "مؤشر الشريط" } },
+    title: clientLine("motion.barLoader") },
   { id: "loader-ring", group: "loaders",
-    title: { en: "Ring loader", ar: "مؤشر الحلقة" } },
+    title: clientLine("motion.ringLoader") },
   { id: "thinking", group: "thinking",
-    title: { en: "AI thinking state", ar: "حالة تفكير الذكاء الاصطناعي" } },
+    title: clientLine("motion.thinkingState") },
   { id: "assistant-pill", group: "assistant",
-    title: { en: "Assistant pill", ar: "زر المساعد" } },
-  { id: "orb", group: "orbs", title: { en: "Orb", ar: "كرة متوهجة" } },
+    title: clientLine("motion.assistantPill") },
+  { id: "orb", group: "orbs", title: clientLine("motion.orb") },
   { id: "glow-card", group: "cards",
-    title: { en: "Glow card", ar: "بطاقة متوهجة" } },
+    title: clientLine("motion.glowCard") },
   { id: "chart-bars", group: "charts",
-    title: { en: "Animated chart bars", ar: "أعمدة بيانية متحركة" } },
+    title: clientLine("motion.animatedChartBars") },
 ];
 
 export const UI_MOTION_IDS = UI_MOTION_CATALOGUE.map((r) => r.id);

@@ -41,7 +41,9 @@ it("4qt: live scenario: a stubbed client with no host gets a zip and "
   const w = await world(20);
   await ready(w);
   await marketingRecordHosting(w.env, { client: C, jobNumber: w.job,
-    host: "none-yet", registrar: "not yet chosen", dnsHolder: "unknown",
+    host: "none-yet",
+    domain: "demo-bakery.ae",
+    registrar: "not yet chosen", dnsHolder: "unknown",
     at: w.now(), by: client });
   const out = path.join(tmp, "delivered");
   mkdirSync(out);

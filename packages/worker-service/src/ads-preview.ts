@@ -12,6 +12,7 @@ import type {
   AdsAct, AdsCreative, AdsPlan, AdsPlatform, AdsPreviewPort, AdsShown,
 } from "./ads-ports";
 import type { JobEnv } from "./jobs";
+import { PLATFORM_NAMES } from "./platform-names";
 
 export const SHOWN = "ads-shown", ACTS = "ads-act", ROUNDS = "ads-rounds",
   PIECES = "ads-pieces", ACT_ROWS = "ads-act-row";
@@ -56,11 +57,10 @@ async function actsOf(records: Env["records"], client: string,
     !seen.has(a.id) && !!seen.add(a.id));
 }
 
+// The preview speaks of the ad network (Meta), not of one app: the
+// other names are the platforms' own, in Latin letters.
 const NAMES: Record<AdsPlatform, { en: string; ar: string }> = {
-  meta: { en: "Meta", ar: "ميتا" }, tiktok: { en: "TikTok", ar: "تيك توك" },
-  google: { en: "Google", ar: "غوغل" }, snapchat: { en: "Snapchat",
-    ar: "سناب شات" }, linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  x: { en: "X", ar: "إكس" }, pinterest: { en: "Pinterest", ar: "بينترست" } };
+  ...PLATFORM_NAMES, meta: { en: "Meta", ar: "Meta" } };
 
 /** The mail: the plan, each ad's wording and the budget, at once. The
  * money is the client's own, paid to the platforms; no fee of ours. */
