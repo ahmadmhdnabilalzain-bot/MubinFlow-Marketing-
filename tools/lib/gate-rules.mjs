@@ -4,6 +4,7 @@
 // `artifact_check` runs it on a draft, and the maker's and reviewer's
 // task text is printed from it. A gate lives nowhere else, so the three
 // can never differ. Pure: nothing here runs a model or writes a file.
+import { CARD_ART, CARD_GATES } from './gate-rules-card.mjs';
 import { CONCEPT_GATES } from './gate-rules-concept.mjs';
 import { briefFaults, producedFaults } from './make-facts.mjs';
 
@@ -25,6 +26,7 @@ export const DOCUMENT_GATES = [
 
 /** Each gated step's gates. `*`: every other made document. */
 export const STEP_GATES = { 'website-concept': CONCEPT_GATES,
+  [CARD_ART]: CARD_GATES,
   '*': DOCUMENT_GATES };
 
 /** The gates of an artifact's step. */

@@ -99,6 +99,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
+import { cardsCommand } from './lib/cards-command.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
@@ -317,7 +318,7 @@ export async function main(argv) {
   const makeRecord = ['step', 'build'].includes(cmd)
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve',
+    'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve', 'cards',
     'owner-answer', 'owner-pick', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
@@ -337,7 +338,7 @@ export async function main(argv) {
     }
   }
   const opts = {};
-  const args = ['init', 'paid', 'next', 'reintake', 'council',
+  const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
     'amend', 'material', 'spend', 'stand-in', ...CLIENT_TALK, ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
@@ -354,6 +355,7 @@ export async function main(argv) {
   else if (CLIENT_TALK.includes(cmd)) {
     await clientCommand(cmd, file, opts, { read, write });
   }
+  else if (cmd === 'cards') await cardsCommand(file, opts, { read });
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'material') {
     await materialCommand(file, opts, { read, write });
