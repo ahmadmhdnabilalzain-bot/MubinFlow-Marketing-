@@ -58,3 +58,41 @@ Checks run
                                     or ingested
   node tools/check-ui-bans.mjs      1807 files, 0 breaches
   packages/scroll-kit: vitest 55 pass; tsc both configs clean
+
+FINAL REPORT TO THE NEXT LEAD (same content as the message sent)
+Branch claude/w-repo-survey-2. No pull request opened. No new npm package.
+Plan and table: docs/plan/repo-survey-2.md.
+
+Against the first read: 1 (geo-seo-claude) reference only, ours is
+deeper; 10 (ouibounce) refused for no licence file and age, not by a UI
+ban (cro-specialist prompts-and-overlays already allows desktop exit
+intent as a fallback); 3 (thesvg) gives a rule, no icons copied.
+2 and 8 ingested; 4 and 6 refused; 5, 7, 9 reference.
+
+Other checks run
+  Pass: pool, pool:ing, check:cache, skips, check:size.
+  Fail, none from these files:
+  - arabic step: hunspell missing in the container.
+  - check:v: 102 problems, missing live files of other briefs.
+  - typecheck: packages/shader-library tests/dpr-cap.test.ts (2 errors).
+  - rules register stale for LEDGER 4xv and 4xw (no rows). I rebuilt
+    it, saw only those, and reverted. Run:
+    node tools/rules-register.mjs build
+  - test:b stopped early (about 30 minutes): no full pass count. 31
+    "not ok" lines before then: register, OTIO and reframe/captions
+    real-tool tests, dictionary (hunspell), unassessed packs.
+
+Not done or not proven
+  - No catalogue block for the scroll page; the live run used the kit's
+    writer. Consider adding a block.
+  - No real phone. iOS video claims are tagged [unverified].
+  - Independent review worker (w-review) not run.
+  - Seven fields per repo are labelled lines, not a 7-column table
+    (80-character rule).
+
+For the next lead
+  - A logo catalogue package (thesvg) for the platform module is a new
+    npm package and your ruling.
+  - SaaS-Boilerplate's feature list (teams, roles, impersonation for
+    support) is a parity checklist for the platform review;
+    impersonation is security-sensitive.
