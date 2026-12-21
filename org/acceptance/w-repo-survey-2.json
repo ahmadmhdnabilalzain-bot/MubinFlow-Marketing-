@@ -16,9 +16,6 @@
   "live": "docs/verification/review-repo-survey-2.txt",
   "visual": false,
   "review": "independent W-REVIEW fixed 1 bug; lead re-ran checks; merged",
-  "gaps": [
-    "first-screen-craft s5: client strip needs permission pointer"
-  ],
-  "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "gaps": [],
+  "status": "done"
 }

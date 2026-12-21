@@ -1910,3 +1910,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   and sign-off of client brief v9 of order mubinflow-ae-site, recorded as an
   owner lift with these words; 4ua otherwise stands. The owner's typed sign-off
   of v9 (4yl) is recorded beside it.
+- 4yn: "the app should be really programmatic. So in the client or the customer
+  dashboard, it would show somewhere in his main, like when he goes to his
+  profile, it will show concept approved later on.

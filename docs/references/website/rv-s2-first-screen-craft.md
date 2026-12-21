@@ -112,7 +112,9 @@ Read these first; each overrides a number further down.
   40 px for cards.
 - Small proof pieces that earn trust: an announcement chip with one
   line, three overlapping avatars with one line of proof, two to four
-  figures with muted labels, a client strip at 40 to 50 per cent.
+  figures with muted labels, a client strip at 40 to 50 per cent
+  (a client's mark needs their written permission on record:
+  rv-s2-works-with-marks.md, section 5).
   Only real clients, real figures and real people; never invented.
 - A fine grain layer at 4 to 15 per cent opacity, never catching the
   pointer, joins picture and interface and hides banding.

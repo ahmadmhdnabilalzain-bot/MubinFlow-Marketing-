@@ -769,5 +769,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "one-step owner lift of 4ua"
+ },
+ {
+  "id": "4yn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "apps/web"
+  ],
+  "why": "client order timeline from records: to build"
  }
 ]

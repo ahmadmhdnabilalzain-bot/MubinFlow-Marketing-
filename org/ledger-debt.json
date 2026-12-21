@@ -1480,5 +1480,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yn",
+  "grade": "partial",
+  "unit": "W-CLIENT-TIMELINE",
+  "plan": [
+   "client dashboard timeline of every recorded order step",
+   "from the order's records; client language; internals hidden"
+  ],
+  "files": [
+   "apps/web"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

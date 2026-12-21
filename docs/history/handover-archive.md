@@ -1,4 +1,164 @@
-# HANDOVER archive
+# Handover archive
+
+## 21 December, new lead: detailed log (moved 20:25Z)
+
+### New lead's state (21 December, 16:31Z, new account)
+
+Lead session `session_01VEtrwk35GCShxK7z6Jiygu` on the integration
+branch. The old account's workers had stopped; none filed a final
+report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
+
+- W-OWN-SITE-4: session_01VEtrwjGJDiu9jEKeNUgsxd, branch
+  claude/w-own-site-3, brief docs/briefs/w-own-site-4.md.
+- FIX-SUITE-4: session_01VEtrwkhmSLqc6khqX7iTHm, branch
+  claude/fix-suite-3, brief docs/briefs/fix-suite-4.md.
+- W-REVIEW repo-survey-2: session_01VEtrwoMKhuvznH6HdQAZiK, branch
+  claude/w-review-repo-survey-2, brief docs/briefs/w-review.md.
+
+- 16:52Z: W-OWN-SITE-4 fixed the root cause (am-39, sector-pattern
+  list fed to maker and reviewer; tools/gate-lists-fed.test.mjs). The
+  owner said go; the lead runs website-concept from the worktree
+  /home/user/own-site (branch claude/w-own-site-3, MF_JOBS_ROOT=jobs,
+  log lab/w-site-mubinflow/preview/concept-make12.txt). It needs the
+  MubinFlow repo cloned read-only at
+  /home/user/ahmadmhdnabilalzain-bot/mubinflow (commit 58e0daba).
+- 17:01Z: the OLD account's lead (session_01MHFn2q...) and its
+  W-OWN-SITE-3 and FIX-SUITE-3 workers are still alive and pushing:
+  attempt 12 of website-concept (16:09-16:43, USD 10.71, refused on
+  two headlines) and fix-suite-3 tip cf3394388 (reported green). The
+  lead's run continues from attempt 12. Owner asked to stop the old
+  sessions. W-BUILD-REHEARSAL started (session_01VEtrwkErvouN7xWa8EAZEL,
+  branch claude/w-build-rehearsal, brief docs/briefs/
+  w-build-rehearsal.md, on the MubinFlow-Marketing environment).
+- 17:08Z: owner asked for a Fable sub-session (LEDGER 4xz): unit
+  W-CONVERGE, session_01VEtrwneEv2jtJ2cRwEMVMz, branch
+  claude/w-converge from claude/w-own-site-3, brief
+  docs/briefs/w-converge.md (gates as data, pre-submit check tool).
+- 18:14Z: keys saved on the MubinFlow-Marketing environment (fal,
+  Gemini relay, Google relay, RunPod x3, ElevenLabs, Higgsfield;
+  ScrapeCreators not); its setup script restored (plugins, pnpm,
+  reranker). Owner decisions 4ya (live products only), 4yb (brief v9
+  wording), 4yc (no pick window), 4yd (Fable specs, Sonnet builds).
+  Fable W-CONVERGE stopped at spec (USD 13.93, 773f2f8c,
+  docs/plan/w-converge-spec.md); W-CONVERGE-APPLY (Sonnet,
+  session_01VEtrwo86i78w8S3fZpsEwJ) builds it; artifact_patch only on
+  revise steps. Own-site spend so far USD 156.83, no concept approved.
+  Diagnosis to the owner: concept calls read ~1.3M tokens each, a
+  council plus 27-field documents; Gemini did it in one minute from
+  the brief. Proposed: a short concept path (brief v9 + one-page rival
+  note -> 4-5 concepts with first-screen pictures, visible-fact checks,
+  owner pick). All paid concept runs HELD for the owner's answer.
+- 18:34Z: owner approved the card concept path (4yg; Fable review
+  docs/plan/concept-path-review.md on claude/w-concept-path, USD
+  4.63) and ruled previews are made by Nano Banana with a fact check
+  (4yh); no fictional-client benchmark, own site first (4yf). Running:
+  W-CARDS-1 (session_01VEtrwmHBNCsexBKSW1KFBg, stage 1 text cards; the
+  lead runs the paid text run), W-CONVERGE-APPLY, FIX-SUITE-5
+  (session_01VEtrwk8wz2h8G8M49Ri7Ry), W-REVIEW build-rehearsal
+  (session_01VEtrwksogaLoZ6q65gQYN5), W-REVIEW own-site-4
+  (session_01VEtrwjzQGkp8FJjyxorfkL). W-BUILD-REHEARSAL done
+  (d3b13cc6: Arabic headline gate, start on pick, bar, 4yc); parked:
+  paid Arabic gate run for M6 and the old-window client copy.
+  W-OWN-SITE-4 done (Amendments 11, 12; live-only and AI-word gates).
+- 19:12Z: W-BUILD-REHEARSAL merged and accepted (review fixed 4).
+  W-REVIEW own-site-4 fixed 9; claude/w-own-site-3 fast-forwarded to
+  44d748f3f. W-CONVERGE-APPLY done (0096db58+; patch 271 B vs 68 KB;
+  size ceilings are monitors per 4yi; agent-file cap being converted);
+  needs an independent review, then merge. W-CARDS-1 built
+  (2124a5272; rehearsal READY 6 of 12, preflight USD 0.33 a round);
+  HELD before the paid run: its sheet used brief v8 text (business
+  line, an agency line) and had no rivals; the worker is making
+  amendments override the brief body and adding a rivals section
+  (Odoo, Zoho, Dynamics 365, Salesforce, from live home pages). The
+  lead runs the paid round from /home/user/cards (worktree,
+  lead/cards-run) once the sheet is right. Workers now run narrow
+  tests only; the lead runs the full set at integration.
+- Keys: a card "Save the MubinFlow keys" was offered to the owner; a
+  session the lead starts cannot ask for keys, one the owner starts can.
+- Own site: attempt 11 of website-concept was refused by the flow's
+  gates; reasons 15-19 show the step never gave the creative director
+  the sector-pattern list its gate checks (wiring fault). W-OWN-SITE-4
+  fixes that at its cause, resumes (no rerun, 4xx), gets the coded
+  sign-off and renders concepts-written.md. No pictures (4xu).
+- Environment `MubinFlow-Marketing` (env_0192RPNYns8UFp1CKfdrxtCG,
+  personal, limited network: the service hosts plus package
+  registries) made at 16:45Z; setup script installs pnpm deps and the
+  reranker runtime and model (the creative director's search ran
+  keyword-only without it). Start new workers on it. Keys are not on
+  it yet: the owner adds them under Network secrets (the form cannot
+  open from a session). Workers started before 16:45 run on Default
+  (unrestricted, no keys). Site captures need any host: widen the
+  network when a unit needs them.
+
+### Workers still running at handover (old account)
+
+Their sessions belong to the old account: the new lead cannot message
+them. Each was told to push everything and leave its final report in
+docs/verification on its branch. Fetch the branch, read the report,
+re-run its checks, merge, accept (org/acceptance/<branch>.json).
+
+1. W-OWN-SITE-3, branch `claude/w-own-site-3`, report
+   docs/verification/w-own-site-3.txt. The mubinflow.ae site (our own
+   website, order jobs/mubinflow-ae-site, judgeBy owner).
+   - Spend cap lifted at 16:25Z (commit 3f1e68f54 on its branch,
+     order spend cap "none", owner 4xx). Check that it is still "none"
+     after the worker's next push.
+   - Built today: whole-brief coverage gate (4xs,
+     tools/lib/brief-coverage.mjs, concept-whole-offer.mjs), fresh-eyes
+     sector check and sector study (4xt, tools/lib/fresh-eyes.mjs;
+     captures private in lab/private/sector-study), owner-pick door
+     before any picture (4xu, tools/lib/owner-pick.mjs), field-level
+     repair x3, fresh member per dropped seat and --resume (4xx).
+   - At 15:41 the council passed (resumed run 12); the creative
+     director was writing the five concepts. Deliverable:
+     jobs/mubinflow-ae-site/docs/concepts-written.md.
+   - NEXT: send the five written concepts to the owner as text. No
+     picture, preview or 3D until the owner names which to make; record
+     the pick with `owner-pick`. The owner judges as a customer; no
+     judge seat (4xe, 4xl).
+   - Spend on this job was about USD 67 at 15:31 (most from refused
+     council runs). No cap stops a run (4xx); report spend.
+   - The spend file may still carry `--cap 70` from 15:20; 4xx removes
+     it: check `spend` and remove the cap if the worker did not.
+2. FIX-SUITE-3, branch `claude/fix-suite-3`, report
+   docs/verification/fix-suite-3.txt. Slice 9: apps/web vitest had
+   16 fail / 1041 pass (bundle-imports x3, client-numbers
+   film-upload, e2e journeys, launch-walk social-content, rtl sign-up
+   x2, sign-orders x6, sign-brief-arabic, social-view); also the tsc
+   import '@payroll/marketing-piece-make' in
+   packages/host-prod/src/vendor-gate.ts and the contract test
+   marketing-floor-all "@zumadubai is in no group". DONE at 16:59:
+   tip cf3394388, web vitest 1059/1059, tsc clean, contract 3800/3800,
+   tools 6441/6451 (4t, and one test fixed after the run). Re-run,
+   review, merge, then merge PR #66. Also align the seo-geo-standard
+   list.md click-depth line to item 12 (2 clicks, owner list). Tests
+   that read
+   the live order must move onto a fixture copy; no assertion is
+   weakened.
+3. W-REPO-SURVEY-2, branch `claude/w-repo-survey-2`, brief
+   docs/briefs/w-repo-survey-2.md, report
+   docs/verification/repo-survey-2.txt and docs/plan/repo-survey-2.md.
+   Ten repositories the owner sent (geo-seo-claude, scroll-world,
+   thesvg, Motionsites claude-skill and six more). DONE at 16:25:
+   commit d947add0d, report filed (2 ingested, 3 references, 4 and 6
+   and ouibounce refused, scroll-kit resize fix with a live phone
+   run). Still to do: re-run its checks, an independent review worker
+   (w-review), merge, accept. Then tell the
+   owner in a few lines what was added and what was refused, and why.
+
+4. If any of the three stops before its report is on its branch (the
+   old account is near its weekly limit), start a fresh worker on the
+   new account from that branch with the same brief and the note
+   above. Workers report to the old lead session by message, so the
+   new lead reads results from the branch, never from a message.
+5. Unmerged leftovers found at handover, check before deleting:
+   claude/w-m-arabic (7 commits, 4me Arabic gating, 20 Dec),
+   claude/w-g-ledger (1 commit, W-G2 approvals map, 20 Dec): merge if
+   still wanted, else ask the owner to delete. claude/gs-wallet-pass
+   is held on purpose (wallet passes wait for signing keys).
+   claude/gap-lib-ui holds only a merge commit: nothing to take.
+
+
 
 This file is history. It holds the sections of `HANDOVER.md` from the
 START HERE note of 19 December 2026 (15:20 UTC) to the end, moved out

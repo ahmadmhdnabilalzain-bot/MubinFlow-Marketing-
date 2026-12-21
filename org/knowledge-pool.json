@@ -621,7 +621,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2256,
-   "bytes": 11258091
+   "bytes": 11258192
   },
   "social-content/studies": {
    "files": 2524,
@@ -665,7 +665,7 @@
   },
   "website/craft": {
    "files": 1732,
-   "bytes": 11299189
+   "bytes": 11299290
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "da5148e46ee5f6da",
+   "95eb2e315b1ca883",
    "rules",
-   239474
+   240188
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "36e204d38a498786",
+     "8af19c3f85565e42",
      "order-steps",
      13679
     ]
@@ -10890,9 +10890,9 @@
      "rv-s2-first-screen-craft.md": [
       "Playbook: first-screen craft numbers for Latin-...",
       "Use when a maker builds, or a reviewer judges,...",
-      "0492c4f92849eec8",
+      "4f50f3cfd8d88754",
       "studies",
-      9597
+      9698
      ],
      "rv-s2-works-with-marks.md": [
       "Playbook: other companies' marks on a page (\"w...",
