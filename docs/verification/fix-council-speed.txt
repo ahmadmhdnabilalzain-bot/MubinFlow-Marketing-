@@ -80,3 +80,15 @@ FOUND, NOT FIXED (outside this unit)
      with a model turn each (25 tool calls), which spends the brainstorm
      phase's 30 turns. Changing it would change what the model
      receives, so it is left to the lead.
+
+ADDED AT THE LEAD'S REQUEST
+  runner.ts: the run record now carries inputTokens, outputTokens and
+  cachedTokens only; SessionEnd keeps cacheWriteTokens, and the end
+  event (and so the usage line: the live runs above recorded
+  cacheWrite 222,570 and 210,424) still holds it. New test in
+  tests/runner.test.ts fails before the fix (run not done) and passes
+  after; packages/runner suite 267 pass, 1 skipped.
+  council-metering-timing.test.ts now points MF_SPEND_ROOT at its temp
+  folder and asserts the repository's spend/ files are unchanged.
+  Not touched: other runner tests (floor-seat, access-checklist) still
+  append to the repository's spend/<today>.jsonl; I removed those lines.
