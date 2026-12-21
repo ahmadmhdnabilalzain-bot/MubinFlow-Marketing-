@@ -47,7 +47,31 @@ b.style.cssText='position:absolute;top:0;width:40px;height:180px;'
 +'background:#fff';s.appendChild(b);
 window.seek=t=>{b.style.left=(20+240*t)+'px'};</script>`;
 
-/** A composition: one headline over the studio's stand-in footage. */
+/** A composition: one headline over the studio's stand-in footage. It
+ * has no motion blur and no depth of field, so it is not a finished
+ * piece (LEDGER 4ae) and the delivery route refuses it. */
+export const UNFINISHED = JSON.stringify({
+  canvas: { width: 360, height: 640, fps: 30, frames: 20 },
+  safe: { top: 90, bottom: 224, left: 22, right: 22 },
+  fonts: [
+    { id: "plex", lang: "en", weight: 400,
+      file: "../assets/fonts/IBMPlexSans-Regular.woff2", scale: 1 },
+    { id: "plex", lang: "en", weight: 700,
+      file: "../assets/fonts/IBMPlexSans-Bold.woff2", scale: 1 },
+    { id: "plex-ar", lang: "ar", weight: 400,
+      file: "../assets/fonts/IBMPlexSansArabic-Regular.woff2", scale: 1.17 },
+    { id: "plex-ar", lang: "ar", weight: 700,
+      file: "../assets/fonts/IBMPlexSansArabic-Bold.woff2", scale: 1.17 }],
+  sources: [{ id: "scene", kind: "footage",
+    path: "../assets/standin/scene.webm" }],
+  tracks: [{ id: "under", clips: [{ id: "under", component: "picture",
+    from: 0, to: 19, layer: 0, props: { source: "scene", push: 1.06 } }] },
+  { id: "words", clips: [{ id: "h", component: "headline", from: 0, to: 19,
+    layer: 3, props: { text: { text: "Made slowly.", lang: "en" },
+      size: 60, build: "word", y: 0.4, panel: "solid" } }] }],
+  cues: [],
+});
+
 export const COMPOSITION = JSON.stringify({
   canvas: { width: 360, height: 640, fps: 30, frames: 20 },
   safe: { top: 90, bottom: 224, left: 22, right: 22 },
@@ -68,6 +92,10 @@ export const COMPOSITION = JSON.stringify({
     layer: 3, props: { text: { text: "Made slowly.", lang: "en" },
       size: 60, build: "word", y: 0.4, panel: "solid" } }] }],
   cues: [],
+  render: { blurSamples: 2, shutter: 0.5 },
+  camera: { moves: [{ id: "drift", kind: "push", from: 0, to: 19,
+    props: { zoom: 1.05, dx: 0, dy: 0, travel: 0.9, ease: "sineInOut",
+      focus: 1.8, aperture: 8 } }] },
 });
 
 /** A shot: a small red box turning under one light, a second long. */

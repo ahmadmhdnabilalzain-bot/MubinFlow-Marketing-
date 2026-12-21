@@ -6,6 +6,10 @@
     "fps": 30,
     "frames": 120
   },
+  "render": {
+    "blurSamples": 2,
+    "shutter": 0.5
+  },
   "safe": {
     "top": 269,
     "bottom": 672,
