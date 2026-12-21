@@ -14,13 +14,49 @@ export const MIN_SHORT_SIDE = 240;
 export const TOP_SHORT_SIDE = 720;
 const BITS_PER_PIXEL = 0.07;
 const AUDIO_KBPS = 96;
-const CODECS = "avc1.4d401f";
+
+/** H.264 levels, lowest first: level_idc, most macroblocks a frame,
+ * most macroblocks a second, most kbit/s (Main profile). Table A-1 of
+ * the standard. */
+const LEVELS: readonly (readonly [number, number, number, number])[] = [
+  [10, 99, 1485, 64], [11, 396, 3000, 192], [12, 396, 6000, 384],
+  [13, 396, 11880, 768], [20, 396, 11880, 2000], [21, 792, 19800, 4000],
+  [22, 1620, 20250, 4000], [30, 1620, 40500, 10000],
+  [31, 3600, 108000, 14000], [32, 5120, 216000, 20000],
+  [40, 8192, 245760, 20000], [41, 8192, 245760, 50000],
+  [42, 8704, 522240, 50000], [50, 22080, 589824, 135000],
+  [51, 36864, 983040, 240000], [52, 36864, 2073600, 240000]];
+
+/** The lowest H.264 level that holds a picture of this size at this
+ * rate and peak video rate (kbit/s). Past level 5.2 it says 5.2. */
+export function levelFor(width: number, height: number, fps: number,
+  peakKbps = 0): number {
+  const wm = Math.ceil(width / 16), hm = Math.ceil(height / 16);
+  const fit = LEVELS.find(([, frame, perSec, kbps]) =>
+    wm * hm <= frame && wm * hm * fps <= perSec && peakKbps <= kbps &&
+    wm <= Math.sqrt(frame * 8) && hm <= Math.sqrt(frame * 8));
+  return (fit ?? LEVELS[LEVELS.length - 1]!)[0];
+}
+
+const levelName = (idc: number) => (idc / 10).toFixed(1);
+const PEAK = 1.2;
+
+/** The RFC 6381 codecs string of one rung: Main profile at the level
+ * its size and rate need, with AAC-LC when it carries sound. */
+export function codecsFor(r: Rung, fps: number, audio: boolean): string {
+  const idc = levelFor(r.width, r.height, packFps(fps),
+    (r.videoKbps ?? 0) * PEAK);
+  const video = `avc1.4d40${idc.toString(16).padStart(2, "0")}`;
+  return audio ? `${video},mp4a.40.2` : video;
+}
 
 export interface Rung {
   name: string; width: number; height: number;
   videoKbps: number; audioKbps: number;
 }
 export interface RungOut extends Rung {
+  /** What the rung needs of a player, as in the master playlist. */
+  codecs: string;
   playlist: string; bandwidth: number; averageBandwidth: number;
   segments: number;
 }
@@ -65,12 +101,14 @@ export function ladderFor(w: number, h: number, fps: number,
 export function rungArgs(input: string, r: Rung, fps: number,
   audio: boolean, dir: string): string[] {
   const f = packFps(fps), g = String(gopFrames(f));
+  const level = levelName(levelFor(r.width, r.height, f,
+    r.videoKbps * PEAK));
   const vf = `scale=${r.width}:${r.height}:flags=lanczos,fps=${f},` +
     "format=yuv420p";
   const rate = `${r.videoKbps}k`;
   return ["-i", input, "-vf", vf, "-c:v", "libx264", "-profile:v", "main",
-    "-level", "3.1", "-preset", "veryfast", "-b:v", rate, "-maxrate",
-    `${Math.round(r.videoKbps * 1.2)}k`, "-bufsize",
+    "-level", level, "-preset", "veryfast", "-b:v", rate, "-maxrate",
+    `${Math.round(r.videoKbps * PEAK)}k`, "-bufsize",
     `${r.videoKbps * 2}k`, "-g", g, "-keyint_min", g, "-sc_threshold",
     "0", "-force_key_frames", `expr:gte(t,n_forced*${SEGMENT_SECONDS})`,
     ...(audio ? ["-c:a", "aac", "-b:a", `${r.audioKbps}k`, "-ac", "2"]
@@ -126,11 +164,11 @@ export function compareGops(lists: Playlist[], fps: number):
  * first entry starts small. */
 export function masterPlaylist(rungs: RungOut[], fps: number,
   audio: boolean): string {
-  const codecs = audio ? `${CODECS},mp4a.40.2` : CODECS;
   const rows = [...rungs].sort((a, b) => a.bandwidth - b.bandwidth)
     .flatMap((r) => [`#EXT-X-STREAM-INF:BANDWIDTH=${r.bandwidth},` +
       `AVERAGE-BANDWIDTH=${r.averageBandwidth},RESOLUTION=${r.width}x` +
-      `${r.height},FRAME-RATE=${packFps(fps).toFixed(3)},CODECS="${codecs}"`,
+      `${r.height},FRAME-RATE=${packFps(fps).toFixed(3)},` +
+      `CODECS="${codecsFor(r, fps, audio)}"`,
       r.playlist]);
   return ["#EXTM3U", "#EXT-X-VERSION:7", "#EXT-X-INDEPENDENT-SEGMENTS",
     ...rows, ""].join("\n");
@@ -196,12 +234,14 @@ async function packRung(input: string, r: Rung, film: Film,
   await ffmpeg(rungArgs(input, r, film.fps, film.audio, dir));
   const list = parsePlaylist(fs.readFileSync(path.join(dir, "index.m3u8"),
     "utf8"));
-  return { list, out: { ...r, playlist: `${r.name}/index.m3u8`,
+  return { list, out: { ...r, codecs: codecsFor(r, film.fps, film.audio),
+    playlist: `${r.name}/index.m3u8`,
     segments: list.segments.length, ...measureRung(dir, list) } };
 }
 
 function writeOut(outDir: string, film: Film, outs: RungOut[]) {
-  const codecs = film.audio ? `${CODECS},mp4a.40.2` : CODECS;
+  const top = outs.reduce((a, b) => (b.height > a.height ? b : a));
+  const codecs = top.codecs;
   const manifest: HlsManifest = { master: "master.m3u8",
     poster: "poster.jpg", seconds: film.seconds, fps: packFps(film.fps),
     segmentSeconds: SEGMENT_SECONDS, audio: film.audio, codecs,
@@ -213,9 +253,34 @@ function writeOut(outDir: string, film: Film, outs: RungOut[]) {
   return manifest;
 }
 
+/** What a failed run must not leave: its rung folders, the playlist,
+ * the manifest and the poster. Other files in the folder stay. */
+function removeOwn(outDir: string, ladder: Rung[], made: boolean) {
+  for (const r of ladder) {
+    fs.rmSync(path.join(outDir, r.name), { recursive: true, force: true });
+  }
+  for (const f of ["master.m3u8", "hls.json", "poster.jpg"]) {
+    fs.rmSync(path.join(outDir, f), { force: true });
+  }
+  if (!made) return;
+  try { fs.rmdirSync(outDir); } catch { /* other files are in it */ }
+}
+
+async function packLadder(input: string, outDir: string, film: Film,
+  ladder: Rung[]): Promise<PackResult> {
+  const packed = [];
+  for (const r of ladder) packed.push(await packRung(input, r, film, outDir));
+  const same = compareGops(packed.map((p) => p.list), film.fps);
+  if (!same.ok) return { ok: false, reason: same.reason };
+  const manifest = writeOut(outDir, film, packed.map((p) => p.out));
+  await writePoster(input, path.join(outDir, "poster.jpg"), film.seconds);
+  return { ok: true, manifest, dir: outDir };
+}
+
 /** Packs `input` into `outDir`: master.m3u8, one folder a rung,
  * poster.jpg and hls.json. A source that cannot be laddered is
- * refused with the reason. */
+ * refused with the reason. A run that fails, or is refused after the
+ * rungs were made, takes its own files away again. */
 export async function packHls(input: string, outDir: string):
   Promise<PackResult> {
   const film = await probeFilm(input);
@@ -228,11 +293,13 @@ export async function packHls(input: string, outDir: string):
     return { ok: false, reason: `the short side is under ${MIN_SHORT_SIDE}` +
       " pixels, too small for a ladder" };
   }
-  const packed = [];
-  for (const r of ladder) packed.push(await packRung(input, r, film, outDir));
-  const same = compareGops(packed.map((p) => p.list), film.fps);
-  if (!same.ok) return { ok: false, reason: same.reason };
-  const manifest = writeOut(outDir, film, packed.map((p) => p.out));
-  await writePoster(input, path.join(outDir, "poster.jpg"), film.seconds);
-  return { ok: true, manifest, dir: outDir };
+  const made = !fs.existsSync(outDir);
+  try {
+    const done = await packLadder(input, outDir, film, ladder);
+    if (!done.ok) removeOwn(outDir, ladder, made);
+    return done;
+  } catch (e) {
+    removeOwn(outDir, ladder, made);
+    throw e;
+  }
 }

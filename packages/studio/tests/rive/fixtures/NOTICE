@@ -1,0 +1,23 @@
+Test fixtures for the Rive player. They are third-party sample files
+from Rive's own example folders; we did not make them.
+
+Source: https://github.com/rive-app/rive-wasm (master, read through
+jsDelivr on 21 December 2026), folder wasm/examples/parcel_example/.
+Licence: MIT, Copyright (c) 2020-2021 Rive, the licence in that
+repository's LICENSE file. The repository gives these example files no
+separate licence. The files are byte for byte the ones listed here.
+
+- look.riv, 14794 bytes, upstream name look.riv
+  sha256 c5cba2b19b3d77dc6df85de5fc80097ac6dd20b4947e2776f1e8088ed7d741c7
+- rating_animation.riv, 16229 bytes, upstream name rating_animation.riv
+  sha256 cb67c07896fa35da41a976b61499277ef2b009d6d8858c11bd671c0df5bc9630
+- switch_event.riv, 9218 bytes, upstream name switch_event_example.riv
+  sha256 9b9c68b6319e5a186f99bb94ba5b3001f8a272cc3a4fd6a688e67b8bdf7310b4
+
+MIT licence text (from the upstream LICENSE): permission is granted,
+free of charge, to use, copy, modify, merge, publish, distribute,
+sublicense and sell copies of the software and its associated files,
+provided the copyright notice and the permission notice are kept in
+all copies or substantial portions. The software is provided "as is",
+without warranty of any kind. Read the upstream LICENSE for the full
+text.
