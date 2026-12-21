@@ -97,6 +97,10 @@ variables at it:
     $P/pip install -r packages/video-tools/py/requirements.txt
     pnpm --filter @payroll/marketing-studio assets
 
+- Install the three files one after another, as above, never in one
+  `pip install -r a -r b -r c`: the captions and video-tools files pin
+  different `pytest` versions, so a single command stops with
+  `ResolutionImpossible`. (pytest is for their tests only.)
 - `tools/py/requirements.txt`: `opencv-python-headless` (the reframe
   step, `REFRAME_PYTHON`) and `pysubs2` (the caption writer).
 - `packages/captions/py/requirements.txt`: the speech job

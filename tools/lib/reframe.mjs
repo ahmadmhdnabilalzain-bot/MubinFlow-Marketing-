@@ -77,8 +77,11 @@ async function cutRatio({ film, plan, fps, id, dir }) {
   try {
     const { w, h } = plan.crop;
     const mp4 = path.join(dir, `${name}.mp4`);
+    // the master's sound rides with every crop (a reel without it is
+    // silent); a master with no sound gives a crop with none
     await ff(['-i', film, '-vf', `sendcmd=f=${cmds},crop=${w}:${h}:0:0`,
-      '-an', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', mp4]);
+      '-map', '0:v:0', '-map', '0:a:0?', '-c:a', 'aac', '-c:v',
+      'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', mp4]);
     const n = plan.path.length;
     const pick = `eq(n\\,0)+eq(n\\,${Math.floor(n / 2)})+eq(n\\,${n - 1})`;
     await ff(['-i', mp4, '-vf', `select='${pick}',tile=3x1:padding=8:`

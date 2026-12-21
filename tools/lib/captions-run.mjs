@@ -60,7 +60,10 @@ const esc = (p) => p.replace(/\\/g, '\\\\').replace(/:/g, '\\:')
 export function burn({ film, audio, ass, out, png, at }) {
   const vf = `ass=filename='${esc(ass)}':fontsdir='${esc(FONTS_DIR)}'`;
   const r = run('ffmpeg', ['-y', '-v', 'error', '-i', film, '-i', audio,
-    '-map', '0:v:0', '-map', '1:a:0', '-vf', vf, '-c:v', 'libx264',
+    '-map', '0:v:0', '-map', '1:a:0', '-vf', vf,
+    // a voice-over shorter than the film is padded with silence, so
+    // `-shortest` ends the file with the picture, never with the voice
+    '-af', 'apad', '-c:v', 'libx264',
     '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',
     '-shortest', '-movflags', '+faststart', out]);
   if (r.status !== 0) throw new Error(`the burn failed: ${r.stderr

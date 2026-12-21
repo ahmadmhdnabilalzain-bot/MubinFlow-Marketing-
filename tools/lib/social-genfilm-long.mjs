@@ -9,7 +9,8 @@
 // is made, counted with what the order has spent against its cap, and a
 // film that would pass the cap is refused in words. Nothing here calls
 // fal; the media-gen code is loaded on demand under tsx (as the ports).
-import { LIMITS, filmRefusal, fitSeconds, planShots, priceOf }
+import { LIMITS, MUSIC_MICROS, RATE, filmRefusal, fitSeconds, planShots,
+  priceOf }
   from './social-genfilm-plan.mjs';
 
 /** 4wi: standard 30 to 45 s; the film's ceiling is LIMITS.totalSeconds
@@ -114,18 +115,23 @@ export async function expandFilm(film) {
  * made: the shots at the model's rate (a spoken shot at the length its
  * voice will fit it to), the speech, the speaker's picture, and a dub
  * at `dubMicros(seconds)` when one is asked. */
-export function estimate(film, { dubMicros = () => 0 } = {}) {
+export function estimate(film, { dubMicros = () => 0,
+  voiceSeconds } = {}) {
   const plan = planShots(film);
   const words = (l) => l.trim().split(/\s+/).length;
   let chars = 0;
   const shots = plan.shots.map((s) => {
     if (!s.spoken) return s;
     chars += s.line.length;
-    return { ...s, seconds: fitSeconds(words(s.line) / 2.5, s.seconds) };
+    const voice = voiceSeconds ?? words(s.line) / 2.5;
+    return { ...s, seconds: fitSeconds(voice, s.seconds) };
   });
   const total = shots.reduce((a, s) => a + s.seconds, 0);
   const spoken = shots.find((s) => s.spoken);
-  const micros = priceOf({ shots, total }, { chars })
+  // worst case: every shot made twice (`retry`), and a paid music bed
+  const again = film.retry ? total * RATE : 0;
+  const bed = film.score ? Math.ceil(total * MUSIC_MICROS / 60) : 0;
+  const micros = priceOf({ shots, total }, { chars }) + again + bed
     + (film.dub && spoken ? dubMicros(spoken.seconds) : 0);
   return { micros, seconds: total, class: lengthClass(total) };
 }
@@ -134,9 +140,12 @@ const usd = (micros) => `$${(micros / 1e6).toFixed(2)}`;
 
 /** Words when the film's length (the spoken shot fitted to its voice)
  * passes the limit, or when its estimated spend with what the order has
- * spent passes the order's cap; [] when it may be made. Free. */
-export function spendRefusal(film, budget) {
-  const e = estimate(film, { dubMicros: budget?.dubMicros });
+ * spent passes the order's cap; [] when it may be made. Free. With
+ * `voiceSeconds` (the voice as made) the spoken shot is fitted to it
+ * and the film is checked again, before any shot is paid for. */
+export function spendRefusal(film, budget, voiceSeconds) {
+  const e = estimate(film, { dubMicros: budget?.dubMicros,
+    voiceSeconds });
   if (e.seconds > LIMITS.totalSeconds) return [`the film is ${e.seconds} s`
     + ` once the spoken shot is fitted to its voice; ${LIMITS.totalSeconds}`
     + ' s is the limit'];
