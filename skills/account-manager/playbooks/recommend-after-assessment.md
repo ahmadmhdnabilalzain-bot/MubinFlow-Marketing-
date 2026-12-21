@@ -33,15 +33,15 @@ this path.
 
 ## Social-media quote: two packages from one plan
 
-The calendar was planned once, for the 24-piece month. You do not
-re-plan. You offer two packages, each per week, a month being four
-weeks, at fixed prices (plain AED, no VAT is charged, LEDGER 4io):
+The calendar was planned once, for the 30-piece month. You do not
+re-plan. You offer two packages, counted per month, at fixed prices
+(plain AED, no VAT is charged, LEDGER 4io, 4wn):
 
-- **Package 1, AED 5,000 per period, 16 pieces**: each week a static
-  post, a carousel, a motion-graphics reel and a cinematic reel.
-- **Package 2, AED 8,000 per period, 24 pieces**: each week a static
-  post, a carousel, two motion-graphics reels and two cinematic
-  reels.
+- **Package 1, AED 5,000 per period, 16 pieces**: 4 static posts, 4
+  carousels, 4 motion-graphics reels and 4 cinematic reels.
+- **Package 2, AED 8,000 per period, 30 pieces**: 6 static posts, 8
+  carousels and 16 videos. The client picks the videos; the default
+  is 8 motion-graphics reels and 8 cinematic reels.
 
 Package 1 is a list of piece ids taken from the same calendar rows,
 so nothing is re-planned. The price is not worked out per client:
@@ -121,7 +121,7 @@ receives.
     be chosen until its prices are stated.
     Done when you hold an answer for each sum, dated.
 11. **Plan the tiers.** For a social-media client the tiers are the
-    two packages above (16 and 24 pieces), picked from the one
+    two packages above (16 and 30 pieces), picked from the one
     calendar. For other services: `lean`, `standard`, `ambitious`:
     a monthly
     sum for content and a monthly sum for boosting; which programme

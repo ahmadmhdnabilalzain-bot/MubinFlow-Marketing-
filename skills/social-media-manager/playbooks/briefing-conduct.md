@@ -129,9 +129,10 @@ a person would, by what is in them. Say where the study could not see
 
 Know these cold; never contradict them.
 
-- Two packages. Package 1: four pieces a week (one static post, one
-  carousel, two reels). Package 2: seven pieces a week, daily (two
-  static posts, two carousels, three reels). Same mix every week.
+- Two packages, counted per month. Package 1: 16 pieces (4 static
+  posts, 4 carousels, 4 motion reels, 4 cinematic reels). Package 2:
+  30 pieces (6 static posts, 8 carousels, 16 videos); he picks the
+  videos, 8 motion and 8 cinematic unless he says otherwise.
 - Every piece, post or reel, is also shared as a story (4ul).
 - Scheduling and posting are included: we publish through his
   connected accounts, which he links with one button on a platform's own

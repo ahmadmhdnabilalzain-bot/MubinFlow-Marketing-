@@ -33,7 +33,7 @@ date, and the recommendation is returned to the account manager.
 
 ## It is sound as a business
 - [ ] Each tier is a plan a client can read and an agency can
-      deliver: by platform, the kinds and pieces a week, each with a
+      deliver: by platform, the kinds and pieces a month, each with a
       reason. The sizing for its sum, dated, is only the ceiling; a
       tier that states the ceiling as its plan fails. A rhythm no
       account keeps fails.
@@ -65,7 +65,7 @@ date, and the recommendation is returned to the account manager.
 ## It can be chosen
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
-- [ ] A social-media client has two packages (16 and 24 pieces) at the
+- [ ] A social-media client has two packages (16 and 30 pieces) at the
       fixed prices of AED 5,000 and 8,000, the signed `cost-model`
       checked for margin, and the recommendation says the plans are
       made and, after the choice, the agency generates.
