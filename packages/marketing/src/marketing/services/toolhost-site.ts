@@ -11,7 +11,7 @@ import {
   type MarketingSiteLookInput,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingRefuse, type MarketingStoreOps,
+  marketingFileThere, marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
@@ -117,7 +117,7 @@ async function held(env: MarketingToolEnv, refs: string[]) {
   for (const r of refs) {
     const [who, purpose] = r.split("/");
     if (who !== client || purpose !== PICTURE_PURPOSE) return false;
-    if (!(await env.ports.files.read(client, r)).ok) return false;
+    if (!(await marketingFileThere(env.ports.files, client, r))) return false;
   }
   return true;
 }

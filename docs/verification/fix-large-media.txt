@@ -1,0 +1,13 @@
+# fix-large-media: a 600 MB clip through the store (LEDGER 4wj)
+
+Run on 2026-12-21, free: ffmpeg and ffprobe on this machine, the local-disk store, no paid service, no real order. The clip is made in a temp folder and removed; nothing large is committed. Memory is this process's (ffmpeg and ffprobe run as child programs and are not counted).
+
+clip made by ffmpeg: 619595349 bytes (590.9 MiB)
+process before: rss 411 MiB
+putFile: 619595349 bytes in 2176 ms; peak growth rss 0.6 MiB, buffers 18.0 MiB; ref demo-bakery/media/8a9d0ded19cc836430e1b72e.mp4
+analyse (reads the film from the store, ffprobe + frames + scan): 14346 ms; peak growth rss 13.6 MiB, buffers 7.6 MiB
+analysis: container mov,mp4,m4a,3gp,3g2,mj2, duration 62000 ms, video {"codec":"h264","width":1920,"height":1080,"frameRate":30,"scan":"progressive","pixelFormat":"yuv420p","primaries":"unknown","transfer":"unknown","matrix":"unknown","range":"unknown","startMs":0}
+readToFile: 619595349 bytes in 1583 ms; peak growth rss 15.5 MiB, buffers 40.1 MiB
+sha-256 of the clip equals that of the copy read back: true
+ffprobe of the copy read back: {"programs":[],"streams":[{"codec_name":"h264","width":1920,"height":1080},{"codec_name":"aac"}],"format":{"duration":"62.000000","size":"619595349","bit_rate":"79947786"}}
+worst peak growth of this process: 15.5 MiB for a file of 590.9 MiB (2.6%)
