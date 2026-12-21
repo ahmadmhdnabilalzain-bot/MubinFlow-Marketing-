@@ -18,3 +18,9 @@ export { renderForm, formArabicLines, FORM_KINDS, FORM_LANGS, FORM_LABELS,
   type FormLang } from "./forms";
 export { cardPage, nfcRecord, NTAG215_BYTES } from "./card-page";
 export type { Rec, RecBox, RecLine } from "./print";
+export { walletFiles, passImages, SIGNING_NOTE } from "./wallet";
+export { appleEntries, passJson, strings, PENDING } from "./wallet-apple";
+export { googleClaims } from "./wallet-google";
+export { emptyPort, signApple, saveLink, type PassSigner }
+  from "./wallet-port";
+export { writeZip, crc32 } from "./zip-write";

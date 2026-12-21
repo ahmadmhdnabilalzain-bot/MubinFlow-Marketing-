@@ -1,0 +1,55 @@
+Proof: gs-wallet-pass (free, no paid call, no real order, nothing signed)
+Date: 2026-12-21
+
+What was run: one fake-door logo order through the step loop,
+  node --import tsx tools/logo-live-run.mjs --dry --out <dir>
+(57 s). The order's "kit" step ran makeKit (tools/lib/logo-kit.mjs), which
+calls buildBusinessKit; the step ended "L1:kit:done". The order then
+stopped at its kit gates on the logo-ban faults that were already there
+(ban-116, 137, 74, 33, 105, 115, 146, 143); none names a wallet file.
+That stop is the existing, tolerated outcome of tools/logo-live-run.test.mjs.
+
+Change: for each confirmed person the kit now holds
+  wallet/<n>/apple-pass-unsigned.zip      pass.json, icon 29/58/87 px,
+      logo 160/320 px, en.lproj and ar.lproj pass.strings, manifest.json
+      of SHA-1 hashes. No signature file.
+  wallet/<n>/google-claims-unsigned.json  generic class and object, QR
+      of the same vCard as the card page, no token.
+  wallet/signing.txt                      what the client must supply.
+The signing port (packages/business-kit/src/wallet-port.ts) is empty:
+emptyPort.open is false, both signers refuse, signApple returns the
+bundle as it came, saveLink returns null. Nothing reads a key, a file
+or the environment. Identifiers read pass.pending.issuer / PENDING /
+ISSUER_ID_PENDING until the client supplies theirs.
+
+Read back from the order's own kit (the files above, opened again with
+the new checks, independent of the builder):
+  apple bundle entries: pass.json, icon.png, icon@2x.png, icon@3x.png,
+    logo.png, logo@2x.png, en.lproj/pass.strings, ar.lproj/pass.strings,
+    manifest.json
+  signature present: false
+  pass identifiers: pass.pending.issuer PENDING
+  barcode: PKBarcodeFormatQR, 680 chars; its vCard names both
+    "Salma Al Mansoori" and "سلمى المنصوري"
+  ar.lproj strings carry the Arabic name, title, organisation, about,
+    address (this client is a shop, so the address is allowed) and labels
+  check wallet:order (apple): ok, "files, hashes, barcode, unsigned"
+  check wallet:order (google): ok, "claims, class, barcode, unsigned"
+In the order the same two checks ran inside buildBusinessKit (names
+wallet:apple-1 and wallet:google-1) and passed, or the kit would have
+been refused (nothing written).
+
+Tests (packages/business-kit/tests/wallet.test.ts, 19 pass): zip round
+trip; bundle files and no signature; QR carries the vCard with both
+names; strings in both languages; held values and an office address
+stay out (a shop shows it); the check fails when a file changes after
+the manifest, on a signature made without a certificate, on a missing
+image, on a held value; Google claims, logo only from a client URL;
+the empty port refuses, leaves the bundle unsigned, and a stand-in
+signer in the test proves the port is wired; the kit builds the wallet
+files and fails without the wiring in kit.ts.
+
+Not proved, and why: installing a pass on a phone. It needs the client's
+Pass Type ID certificate (Apple) and issuer account (Google): an owner
+decision on accounts and spend. The row stays open, needs "owner".
+No picture of a pass was judged; no visual claim is made.

@@ -2030,20 +2030,24 @@
    },
    "ours": [
     "Card page, vCard, NFC record and QR exist",
-    "(packages/business-kit)."
+    "(packages/business-kit). Unsigned Apple pass bundle and",
+    "unsigned Google claims are built per person in the kit,",
+    "read back by their own checks, through an empty signing",
+    "port (wallet-port.ts)."
    ],
    "gap": [
-    "MISSING (L23). Needs the client's Pass Type ID certificate",
-    "or issuer account: OWNER decision on accounts and spend.",
-    "Unit builds unsigned bundles through an empty signing",
-    "port."
+    "Signing only. An installable Apple pass needs the",
+    "client's Pass Type ID certificate; a Google save link",
+    "needs the client's issuer account: OWNER decision on",
+    "accounts and spend. Built and proved unsigned."
    ],
    "unit": "parity-wallet-pass",
    "status": "open",
-   "needs": "build",
+   "needs": "owner",
    "needsNote": [
-    "Unsigned pass bundles; signing needs client certificate",
-    "(owner)."
+    "Built: unsigned bundles, proof docs/verification/",
+    "gs-wallet-pass.txt. Missing: client certificate and issuer",
+    "account (owner); then write a signer for the empty port."
    ]
   }
  ]

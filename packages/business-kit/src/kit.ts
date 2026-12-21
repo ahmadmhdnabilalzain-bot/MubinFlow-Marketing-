@@ -27,6 +27,7 @@ import { KitRefused, type DataSheet, type Lang, parseSheet } from "./types";
 import { vcard } from "./vcard";
 import { cardPage, cardRecOf, nfcRecord } from "./card-page";
 import { cardPageCheck } from "./card-check";
+import { WALLET_LABELS, walletFiles } from "./wallet";
 import { readZip, textOf } from "./zip";
 import { mm } from "./page";
 import { type FormRequest, formFiles } from "./kit-forms";
@@ -123,6 +124,7 @@ function contactFiles(id: Identity, en: View, ar: View | undefined,
   });
   if (en.people.length) out.push({ path: "signature/install.txt",
     bytes: Buffer.from(installGuide(en.name)), checks: [] });
+  out.push(...walletFiles(id, en, ar, held, sheet.logoUrl));
   return out;
 }
 
@@ -216,7 +218,8 @@ export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
     .flatMap((v) => [...allText(v), ...v.people.flatMap(
       (p) => [p.name, p.title])]), "client");
   arabic.push(...arabicLines([label("saveContact", "ar"),
-    label("scanToSave", "ar")], "label"));
+    label("scanToSave", "ar"), ...WALLET_LABELS.map(
+      (k) => label(k, "ar"))], "label"));
   return finish(sheet, files, checks, vs, arabic, notes);
 }
 
