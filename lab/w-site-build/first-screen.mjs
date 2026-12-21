@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { composeSite } from '../../tools/lib/site-build/compose.mjs';
 import { copyAssets } from '../../tools/lib/site-build/step.mjs';
+import { cropScreens } from '../../tools/lib/site-build/crop.mjs';
 import { media } from '../../tools/lib/site-build/maker.mjs';
 import { themeOf } from '../../tools/lib/site-build/theme.mjs';
 import { uiWords } from '../../tools/lib/site-build/ui-words.mjs';
@@ -69,7 +70,9 @@ const home = page('home', 'Home',
 const stubs = ['marketing', 'about', 'contact'].map((k) =>
   page(k, k, `# ${k}`, `# ${k}`));
 
-const { screens, mark } = media(await copyAssets(out, files), concept);
+const shown = media(await copyAssets(out, files), concept);
+const { mark } = shown;
+const screens = await cropScreens(out, shown.screens, ids);
 const ctx = { out, pages: [home, ...stubs], languages: ['en', 'ar'],
   formKey: 'contact', brand: 'MubinFlow', screens, mark, hero: null,
   files: fs.readdirSync(path.join(out, 'assets')).map((f) => `assets/${f}`),

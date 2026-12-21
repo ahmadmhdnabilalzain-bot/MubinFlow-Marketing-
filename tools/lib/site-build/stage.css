@@ -1,160 +1,111 @@
 /* The first screen: two groups of real screens, the words between them.
-Cool light only; the accent stays on the main button and the live dot. */
-.hero.st::before {
-  display: none;
-}
-.st-grid {
-  display: grid;
-  gap: 2rem;
-  padding: 2rem 1.25rem 3rem;
-  min-block-size: calc(100dvh - 4.5rem);
-  align-content: center;
-  background:
-    radial-gradient(
-      40% 58% at 16% 66%,
-      rgb(91 100 113/0.42),
-      rgb(91 100 113/0.12) 55%,
-      transparent 78%
-    ),
-    radial-gradient(
-      40% 58% at 84% 66%,
-      rgb(91 100 113/0.42),
-      rgb(91 100 113/0.12) 55%,
-      transparent 78%
-    ),
-    radial-gradient(
-      70% 16% at 50% 100%,
-      rgb(174 183 196/0.16),
-      rgb(174 183 196/0.05) 60%,
-      transparent 80%
-    );
-}
-.st-words {
-  text-align: center;
-}
-.st-words h1 {
-  font-size: clamp(2.2rem, 3.6vw, 3.6rem);
-  margin-inline: auto;
-}
-html[lang="ar"] .st-words h1 {
-  font-size: clamp(2.1rem, 3.2vw, 3.2rem);
-}
-.st-words .lede {
-  font-size: 1.1rem;
-  margin-inline: auto;
-}
-.st-words .acts {
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  margin-block-start: 1.25rem;
-}
-.st-name {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0 0 0.4rem;
-}
-.sec p.st-name,
-.st p.st-name {
-  color: var(--ink);
-}
-.st-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 500;
-  margin-inline-start: 0.5rem;
-}
-.st-live i {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 99px;
-  background: var(--accent);
-}
-.st p.st-note,
-.st-turn p.st-note {
-  display: inline-block;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 0.75rem;
-  padding: 0.15rem 0.6rem;
-  border-radius: 8px;
-  margin: 0 0 1rem;
-}
-.st-card {
-  margin: 0;
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--raised);
-  box-shadow:
-    6px 4px 0 var(--raised),
-    0 34px 60px -24px rgb(0 0 0/0.85);
-}
-.st-card img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-html[dir="rtl"] .st-card img {
-  object-position: top right;
-}
+The accent stays on the main button and the live dot. */
+.hero.st::before{display:none}
+.st-grid{--w:min(31vw,50dvh);--lit:rgb(174 183 196/.85);display:grid;
+gap:1rem;padding:1.25rem 1.25rem 3rem;
+background:radial-gradient(40% 46% at 18% 72%,rgb(36 122 140/.55),
+rgb(36 122 140/.18) 55%,transparent 80%),radial-gradient(40% 46% at 82% 72%,
+rgb(36 122 140/.55),rgb(36 122 140/.18) 55%,transparent 80%)}
+.st-words{text-align:center}
+.st-words h1{font-size:clamp(2rem,4.45vw,4rem);margin:0 auto .75rem;
+max-inline-size:none}
+html[lang=ar] .st-words h1{font-size:clamp(2rem,3.9vw,3.5rem);
+line-height:1.3}
+.st-words .lede,.st-turn .lede{font-variant-numeric:normal}
+.st-words .lede{font-size:.95rem;line-height:1.5;margin:0 auto;
+text-wrap:balance}
+.st-words .acts{justify-content:center;gap:.75rem;margin-block-start:1rem}
+.st-words .btn{min-height:48px;font-size:.95rem}
+.st-name{font-size:1.05rem;font-weight:600;color:var(--ink);margin:0 0 .3rem}
+.sec p.st-name,.st p.st-name{color:var(--ink)}
+.st-live{display:inline-flex;align-items:center;gap:.4rem;font-weight:500;
+margin-inline-start:.5rem}
+.st-live i{inline-size:8px;block-size:8px;border-radius:99px;
+background:var(--accent)}
+.st p.st-note,.st-turn p.st-note{display:inline-block;background:var(--ink);
+color:var(--bg);font-size:.75rem;padding:.1rem .6rem;border-radius:8px;
+margin:0 0 .6rem}
+.st-card{margin:0;border-radius:8px;overflow:hidden;background:var(--raised);
+border-block-start:1px solid var(--lit);
+box-shadow:-6px 4px 0 var(--lit),0 14px 28px rgb(0 0 0/.45),
+0 48px 90px -20px rgb(0 0 0/.85)}
+.st-card img{display:block;inline-size:100%;block-size:100%;
+object-fit:cover;object-position:top}
+/* phone and tablet: one cut screen from each product */
 @media(max-width:63.99rem){
-/* phone and tablet: one screen from each product, drawn large and cut
-to its readable top left part */
-.st-grid{gap:1.25rem}
-.st-stack .st-card{aspect-ratio:16/10;direction:ltr}
-.st-stack .st-card img{inline-size:175%;max-inline-size:none;block-size:auto;
-margin-inline-start:-4%}
-.st-stack .st-card:nth-child(n+2){display:none}
-.st-group + .st-group .st-card img{margin-inline-start:-36%}
+.st-grid{gap:.6rem;padding-block-start:.75rem}
+.st-words h1{font-size:1.75rem;margin-block-end:.5rem}
+html[lang=ar] .st-words h1{font-size:1.65rem}
+.st-words .lede{font-size:.82rem;line-height:1.4}
+.st-words .acts{gap:.4rem;margin-block-start:.6rem}
+.st-words .btn{min-height:44px;font-size:.82rem;padding:.3rem .9rem}
+.st p.st-name{font-size:.9rem;margin-block-end:.15rem}
+.st p.st-note{font-size:.68rem;margin-block-end:.4rem}
+.st-stack .st-card{aspect-ratio:16/9}
+.st-a .st-card:not(:last-child),.st-b .st-card:not(:first-child){
+display:none}
 }
 @media(min-width:64rem){
-.st-grid{position:relative;grid-template-columns:1fr 1fr;
-align-content:stretch;column-gap:2.5rem;padding:1.25rem 2.5rem 2.5rem}
-.st-words{position:absolute;inset-block-start:1.5rem;inset-inline:0;
-margin-inline:auto;inline-size:min(46rem,56vw);z-index:6}
-.st-words h1{font-size:clamp(2rem,3vw,3rem)}
-html[lang=ar] .st-words h1{font-size:clamp(1.9rem,2.8vw,2.8rem)}
-.st-words .lede{font-size:1rem;line-height:1.55;margin-block-end:0}
-.st-words .acts{flex-direction:row;justify-content:center;
-margin-block-start:1rem}
-.st-words .btn{white-space:nowrap;min-height:48px;font-size:.95rem}
-.st-group{display:flex;flex-direction:column;perspective:1400px;
-padding-block-start:3.5rem}
+.st-grid{position:relative;display:block;padding:0;
+min-block-size:max(calc(100dvh - 4.5rem),calc(22rem + var(--w)*.625 + 7rem))}
+.st-words{position:relative;z-index:6;padding-block-start:1.25rem;
+margin-inline:auto;inline-size:fit-content}
+.st-words h1{max-inline-size:15.5em}
+.st-words .lede{max-inline-size:44rem}
+.st-words .btn{white-space:nowrap}
+.st-group{position:absolute;inset-block-end:1.5rem;inline-size:49vw;
+display:flex;flex-direction:column;pointer-events:none}
+.st-a{inset-inline-start:1.5rem}
+.st-b{inset-inline-end:1.5rem;align-items:flex-end}
+.st-group .st-name{font-size:.95rem}
 .st-group>p{align-self:flex-start}
 .st-b>p{align-self:flex-end}
-.st-group .st-name{font-size:.95rem}
-.st-stack{position:relative;inline-size:100%;aspect-ratio:1/.68;
-margin-block-start:auto;transform-style:preserve-3d}
-.st-stack .st-card{position:absolute;aspect-ratio:16/10;
-transform:rotateY(11deg)}
-.st-b .st-card,html[dir=rtl] .st-a .st-card{transform:rotateY(-11deg)}
-html[dir=rtl] .st-b .st-card{transform:rotateY(11deg)}
-.st-a .st-card{inline-size:52%}
-/* a staircase: each panel steps forward and down over the one before */
+.st-stack{position:relative;inline-size:100%;
+block-size:calc(var(--w)*.625 + 9.6rem)}
+.st-stack .st-card{position:absolute;aspect-ratio:16/10;inline-size:var(--w)}
+/* a staircase: each panel steps forward and down, flatter as it comes */
 .st-a .st-card:nth-child(1){inset-inline-start:0;inset-block-start:0;
-z-index:1}
-.st-a .st-card:nth-child(2){inset-inline-start:16%;inset-block-start:17%;
-z-index:2}
-.st-a .st-card:nth-child(3){inset-inline-start:32%;inset-block-start:34%;
-z-index:3}
-.st-a .st-card:nth-child(4){inset-inline-start:48%;inset-block-start:51%;
-z-index:4}
-.st-b .st-card{inline-size:76%}
-/* a faint floor reflection of the two front screens, real content only */
-.st-a .st-card:nth-child(4),.st-b .st-card:nth-child(1){
--webkit-box-reflect:below 4px linear-gradient(transparent 72%,
-rgb(255 255 255/.04) 84%,rgb(255 255 255/.16))}
-.st-b .st-card:nth-child(1){inset-inline-start:6%;inset-block-start:26%;
-z-index:2}
-.st-b .st-card:nth-child(2){inset-inline-start:22%;inset-block-start:4%;
-z-index:1}
+z-index:1;
+transform:perspective(1500px) rotateY(22deg)}
+.st-a .st-card:nth-child(2){inset-inline-start:calc(var(--w)*.18);
+inset-block-start:3.2rem;z-index:2;
+transform:perspective(1500px) rotateY(15deg)}
+.st-a .st-card:nth-child(3){inset-inline-start:calc(var(--w)*.36);
+inset-block-start:6.4rem;z-index:3;
+transform:perspective(1500px) rotateY(9deg)}
+.st-a .st-card:nth-child(4){inset-inline-start:calc(var(--w)*.54);
+inset-block-start:9.6rem;z-index:4;
+transform:perspective(1500px) rotateY(3deg)}
+/* the second group: the front screen low, the one behind it high and
+out, so both are read */
+.st-b .st-card:nth-child(1){inset-inline-start:0;inset-block-end:0;z-index:2;
+inline-size:calc(var(--w)*.98);
+transform:perspective(1500px) rotateY(-4deg)}
+.st-b .st-card:nth-child(2){inset-inline-end:0;inset-block-end:9.6rem;
+z-index:1;inline-size:calc(var(--w)*.95);
+transform:perspective(1500px) rotateY(-18deg)}
+.st-b .st-card{box-shadow:6px 4px 0 var(--lit),0 14px 28px rgb(0 0 0/.45),
+0 48px 90px -20px rgb(0 0 0/.85)}
+html[dir=rtl] .st-a .st-card{scale:1}
+html[dir=rtl] .st-a .st-card:nth-child(1){
+transform:perspective(1500px) rotateY(-22deg)}
+html[dir=rtl] .st-a .st-card:nth-child(2){
+transform:perspective(1500px) rotateY(-15deg)}
+html[dir=rtl] .st-a .st-card:nth-child(3){
+transform:perspective(1500px) rotateY(-9deg)}
+html[dir=rtl] .st-a .st-card:nth-child(4){
+transform:perspective(1500px) rotateY(-3deg)}
+html[dir=rtl] .st-b .st-card:nth-child(1){
+transform:perspective(1500px) rotateY(4deg)}
+html[dir=rtl] .st-b .st-card:nth-child(2){
+transform:perspective(1500px) rotateY(18deg)}
+/* floor light under the two front screens */
+.st-grid::after{content:"";position:absolute;inset-inline:0;
+inset-block-end:0;block-size:3.5rem;z-index:0;pointer-events:none;
+background:radial-gradient(28% 100% at 28% 100%,rgb(150 196 208/.30),
+rgb(150 196 208/.08) 55%,transparent),radial-gradient(28% 100% at 72% 100%,
+rgb(150 196 208/.30),rgb(150 196 208/.08) 55%,transparent)}
 }
-/* the turns: the words stay, the screens pass; no empty scroll */
 .st-turn {
   display: grid;
   gap: 2rem;
@@ -202,7 +153,7 @@ z-index:1}
 }
 @keyframes forward {
   from {
-    transform: rotateY(14deg) scale(0.9);
+    transform: perspective(1500px) rotateY(14deg) scale(0.9);
   }
   to {
     transform: none;

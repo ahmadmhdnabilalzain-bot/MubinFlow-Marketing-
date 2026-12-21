@@ -23,6 +23,18 @@ function emptiest() {
   const tail = document.documentElement.scrollHeight - end;
   return Math.max(gap, tail) / innerHeight;
 }
+// no screen or group label may lie over the headline, lead or buttons
+function overlaps() {
+  const box = (e) => e.getBoundingClientRect();
+  const over = (a, b) => a.left < b.right && b.left < a.right
+    && a.top < b.bottom && b.top < a.bottom;
+  const words = [...document.querySelectorAll('.st-words :is(h1,.lede,.btn)')];
+  const art = [...document.querySelectorAll('.st-group :is(p,figure)')]
+    .filter((e) => box(e).width > 0);
+  return words.filter((w) => art.some((a) => over(box(w), box(a))))
+    .map((w) => w.textContent.trim().slice(0, 24));
+}
+
 const site = await serve(build);
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 const problems = [];
@@ -39,6 +51,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     const wide = await page.evaluate(() => document.documentElement
       .scrollWidth - innerWidth);
     if (wide > 0) problems.push(`${lang} ${w}: ${wide}px sideways`);
+    const covered = await page.evaluate(overlaps);
+    if (covered.length) problems.push(`${lang} ${w}: screen or label over ${
+      covered.join(', ')}`);
     for (const motion of ['reduce', 'no-preference']) {
       await page.emulateMedia({ reducedMotion: motion });
       const share = await page.evaluate(emptiest);
