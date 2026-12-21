@@ -14,7 +14,9 @@ import {
   type AdsStep,
 } from "./ads-core";
 import * as say from "./ads-order-texts";
-import type { AdsPlatform, AdsPorts, AdsTotals } from "./ads-ports";
+import type {
+  AdsPlan, AdsPlatform, AdsPorts, AdsTotals,
+} from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
 
 export * from "./ads-core";
@@ -80,10 +82,42 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
   return out;
 }
 
-/** The plan is made once and kept, so the client approves the same one. */
+const shape = (p: AdsPlan) => JSON.stringify([p.monthlyAed,
+  p.platforms.map((x) => [x.platform, x.dailyAed, x.days, x.totalAed])]);
+
+/** The plan is kept, so the client approves the same one. When the
+ * client changes the budget or drops a platform before anything has
+ * started, a new plan (a new id) is made: the creatives already
+ * approved stay, a campaign built for an unchanged share stays, and the
+ * money is asked again for the new plan only. */
 async function plan(r: AdsRun): Promise<Go> {
-  r.s.plan ??= makePlan(r.order, r.cfg.form, r.s.linked,
-    addDays(gulfDate(r.at), 1), r.at);
+  const no = r.s.planNo ?? 1, start = addDays(gulfDate(r.at), 1);
+  const made = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at, no);
+  const old = r.s.plan;
+  if (!old) { r.s.plan = made; r.s.planNo = no; return "next"; }
+  if (shape(old) === shape(made)
+    || Object.keys(r.s.launched).length > 0) return "next";
+  const next = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at,
+    no + 1);
+  const same = (x: AdsPlatform) => {
+    const a = old.platforms.find((p) => p.platform === x);
+    const b = next.platforms.find((p) => p.platform === x);
+    return !!a && !!b && a.totalAed === b.totalAed
+      && a.dailyAed === b.dailyAed && a.days === b.days;
+  };
+  for (const x of Object.keys(r.s.built) as AdsPlatform[]) {
+    if (!same(x)) delete r.s.built[x];
+  }
+  const kept = next.platforms.map((p) => p.platform);
+  for (const [id, c] of Object.entries(r.s.creatives)) {
+    if (!kept.includes(c.creative.platform)) delete r.s.creatives[id];
+  }
+  for (const x of Object.keys(r.s.held)) {
+    if (x !== "acts" && !kept.includes(x as AdsPlatform)) delete r.s.held[x];
+  }
+  delete r.s.link; delete r.s.moneyAsked; delete r.s.money;
+  delete r.s.held.money;
+  r.s.plan = next; r.s.planNo = no + 1;
   return "next";
 }
 
@@ -140,7 +174,7 @@ async function creatives(r: AdsRun): Promise<Go> {
     if (bare.length > 0) throw new Error("no creatives were made for "
       + bare.map((x) => x.platform).join(", "));
     r.s.link = shown.link;
-    for (const c of shown.creatives) r.s.creatives[c.id] = { creative: c,
+    for (const c of shown.creatives) r.s.creatives[c.id] ??= { creative: c,
       shownAt: r.at, status: "shown", rounds: 0 };
   }
   await acts(r);
@@ -172,6 +206,17 @@ async function build(r: AdsRun): Promise<Go> {
   let waiting = false;
   for (const pp of r.s.plan!.platforms) {
     if (r.s.built[pp.platform]) continue;
+    // a share under the platform's own minimum is refused: nothing is
+    // built, and the client is told once to raise the budget or drop it
+    const f = r.s.plan!.forecast?.platforms.find((x) =>
+      x.platform === pp.platform);
+    if (f?.refused) {
+      r.s.held[pp.platform] = [f.refused]; waiting = true;
+      await tell(r, `below-min/${r.s.plan!.id}/${pp.platform}`,
+        say.belowMinimum(pp.platform, pp.dailyAed,
+          f.minimum?.dailyAed ?? 0));
+      continue;
+    }
     const w = r.p.writers[pp.platform];
     if (!w) { r.s.held[pp.platform] = ["no campaign writer for this "
       + "platform yet"]; waiting = true; continue; }
