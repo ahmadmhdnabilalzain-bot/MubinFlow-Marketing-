@@ -28570,6 +28570,25 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yp",
+   "source": {
+    "ledger": "4yp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"So from now on, any new subsession you want to open, you ",
+    "can use Sonnet 5.6 instead of 5.5.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-u08.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

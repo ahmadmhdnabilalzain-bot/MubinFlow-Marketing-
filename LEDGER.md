@@ -4441,3 +4441,8 @@ The owner's words are in
   expansion as fixes: the menu follows the brief's pages (no Pricing,
   no Sign in, no Contact sales), and the Marketing side shows no
   invented figures.
+- **4yp** (2026-12-21) Owner: "So from now on, any new subsession you
+  want to open, you can use Sonnet 5.6 instead of 5.5." Rule: every new
+  worker sub-session is created on Sonnet 5.6; sessions already running
+  finish as they are. The app's own seats keep their set models: the
+  owner spoke of sub-sessions only.

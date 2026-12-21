@@ -23,7 +23,7 @@ measured.
 - Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
   400 only; type errors
 
-Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 67 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 

@@ -787,5 +787,15 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "owner picked card-s-3"
+ },
+ {
+  "id": "4yp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fn tests (Sonnet 5.6)",
+   "CLAUDE.md"
+  ],
+  "why": "worker model named in lead step 3; the test fails on 5.5"
  }
 ]

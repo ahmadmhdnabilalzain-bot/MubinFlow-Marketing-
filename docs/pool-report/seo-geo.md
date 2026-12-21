@@ -22,7 +22,7 @@ token is counted as four characters unless a line says it was measured.
 - Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
   400 only; type errors
 
-Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 

@@ -1916,3 +1916,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yo: Owner, after seeing the five card previews of mubinflow.ae (Nano Banana,
   run 2): "1 approved". The owner picks card-s-3, "The Working Proof" (headline
   "See complete business systems built for the...
+- 4yp: every new worker sub-session is created on Sonnet 5.6; sessions already
+  running finish as they are. The app's own seats keep their set models: the
+  owner spoke of sub-sessions only.
