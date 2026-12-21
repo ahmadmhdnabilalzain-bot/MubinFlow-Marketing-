@@ -7411,16 +7411,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG07b."
    ],
    "gap": [
-    "Open: glyphs.ts is built, not in the bg-retro enum; held out by",
-    "capc-wire. A lead ruling is needed. Unit parity-bg-glyphs in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-bg-glyphs",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add glyphs.ts to the bg-retro enum; lead ruling."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   },
   {
    "id": "website.reactbits.parity-bg-metal",
@@ -7440,16 +7438,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG08b."
    ],
    "gap": [
-    "Open: metal-paint.ts is built, not in the bg-liquid enum; it needs",
-    "a mask the order does not supply. Unit parity-bg-metal in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-bg-metal",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add metal-paint to bg-liquid; needs a mask."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   },
   {
    "id": "website.reactbits.parity-micro-squish",
@@ -7469,16 +7465,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP06b."
    ],
    "gap": [
-    "Open: squish.ts and scrub.ts are built, not in the micro-tactile",
-    "enum; held out for want of a script. Unit parity-micro-squish in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-micro-squish",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add squish and scrub to micro-tactile enum."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   },
   {
    "id": "website.reactbits.parity-paper-peel",
@@ -7552,16 +7546,14 @@
     "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP13c."
    ],
    "gap": [
-    "Open: exit.ts is built, not in the site-utils enum. A lead ruling",
-    "is needed first. Unit parity-utils-exit in",
-    "docs/plan/parity/web-c.md."
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-enums.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
    ],
    "unit": "parity-utils-exit",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Add exit.ts to the site-utils enum; lead ruling."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-web-enums.txt"
   }
  ]
 }
