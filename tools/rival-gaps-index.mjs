@@ -1,5 +1,5 @@
 // Writes docs/plan/rival-gaps.md from org/rival-gaps/*.json: counts of
-// rows open, building, closed and excepted. Never edited by hand.
+// rows open, building, closed, excepted and after launch. Never edited by hand.
 //   node tools/rival-gaps-index.mjs [--check]
 import fs from 'node:fs';
 import { SERVICES, counts, launchGate, readGaps }
@@ -16,7 +16,8 @@ export function indexText() {
     const d = readGaps(s), n = counts(d), g = launchGate(s, d);
     lines.push(`- **${s}**: ${d.rows.length} rows`,
       `  - open ${n.open}, building ${n.building}`,
-      `  - closed ${n['closed-with-proof']}, excepted ${n.exception}`,
+      `  - closed ${n['closed-with-proof']}, excepted ${n.exception}, `
+      + `after launch ${n['after-launch']}`,
       `  - gate: ${g.ok ? 'open' : 'refuses'}`);
   }
   return `${lines.join('\n')}\n`;

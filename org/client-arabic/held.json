@@ -176,6 +176,39 @@
     "A starting time: we learn your best hours as ",
     "your posts earn results."
    ]
+  },
+  "ads-order": {
+   "belowMinimum": [
+    "Your {name} ads were not set up: the share of your budget ",
+    "for {name} is AED {daily} a day, and {name} needs at least ",
+    "AED {minimum} a day. Nothing was spent. Please raise the ",
+    "monthly budget so every platform you chose reaches its ",
+    "minimum, or drop {name}. We will then make a new plan and ",
+    "ask you to approve it."
+   ]
+  },
+  "ads-run": {
+   "costClick": [
+    "Your {name} ads were paused after {days} days: each click ",
+    "was dearer than we expected, with AED {spent} of your own ",
+    "budget spent so far. Nothing was deleted. Tell us if you ",
+    "want them started again."
+   ],
+   "costThousand": [
+    "Your {name} ads were paused after {days} days: showing them ",
+    "was dearer than we expected, with AED {spent} of your own ",
+    "budget spent so far. Nothing was deleted. Tell us if you ",
+    "want them started again."
+   ]
+  },
+  "intake-website": {
+   "q.exports": [
+    "Would you like a video file of a moving scene to keep in your ",
+    "hand-off folder? Name the format (MP4 or WebM), the width (1280 ",
+    "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast ",
+    "files make the build much longer and heavier (1920 at 120 is the ",
+    "most we make). Say none if you do not need one."
+   ]
   }
  }
 }

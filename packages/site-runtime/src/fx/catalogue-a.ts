@@ -83,7 +83,7 @@ export const FX_A: WebBlockDescriptor[] = [
     mount: "mountElectric",
     what: "A hairline bolt of light that strikes now and then behind " +
       "the words, or a hairline border that ripples round the mount. " +
-      "One thin stroke in the words' own grey or paper, no glow.",
+      "One thin stroke, no glow.",
     props: obj({
       kind: pick("bolt", ["bolt", "border"], "A bolt or a border"),
       seed: num(7, 1, 99, "Changes the shape of the bolt or ripple",

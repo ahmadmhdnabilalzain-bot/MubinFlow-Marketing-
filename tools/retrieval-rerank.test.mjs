@@ -6,7 +6,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { assetOf, channelOf, scopeFor } from './lib/knowledge-meta.mjs';
-import { rerankHits, runtimeStatus } from './lib/rerank-client.mjs';
+import { rerankHits, resetStartupCheck, runtimeStatus, startupCheck }
+  from './lib/rerank-client.mjs';
 import { loadCorpus, loadQuestions, refOf, score, splitOf }
   from './lib/retrieval-set.mjs';
 import { reviewerBlock, stepSearchRanked, withSections }
@@ -142,4 +143,55 @@ test('the deploy install pins the runtime the script says it needs', () => {
   const docker = fs.readFileSync('engines/gpu-studio/Dockerfile', 'utf8');
   assert.match(docker, /rerank-requirements\.txt/);
   assert.match(docker, /rerank\.py --prefetch/);
+});
+
+const logs = () => { const l = { w: [], i: [] };
+  return { l, log: { warn: (m) => l.w.push(m), info: (m) => l.i.push(m) } }; };
+
+test('start-up check: logs once, a warning when the reranker is '
+  + 'unavailable', async () => {
+  process.env.RERANK = 'off';
+  try {
+    resetStartupCheck();
+    const { l, log } = logs();
+    const line = await startupCheck({ log });
+    assert.match(line, /reranker UNAVAILABLE.*filtered BM25.*switched off/);
+    assert.deepEqual(l.w, [line]);
+    assert.equal(await startupCheck({ log }), '', 'only once');
+    assert.equal(l.w.length, 1);
+  } finally { delete process.env.RERANK; resetStartupCheck(); }
+});
+
+test('start-up check: a model that will not load is a warning', async () => {
+  if (!runtimeStatus().ok) return;
+  resetStartupCheck();
+  const { l, log } = logs();
+  const line = await startupCheck({ log, probe: async () => {
+    throw new Error('the model did not load: offline'); } });
+  assert.match(line, /UNAVAILABLE.*offline/);
+  assert.equal(l.w.length, 1);
+  resetStartupCheck();
+});
+
+test('start-up check: says ready when the model loads', async () => {
+  if (!runtimeStatus().ok) return;
+  resetStartupCheck();
+  const { l, log } = logs();
+  assert.equal(await startupCheck({ log, probe: async () => {} }),
+    '[retrieval] reranker ready');
+  assert.deepEqual(l.w, []);
+  resetStartupCheck();
+});
+
+test('the production host checks at start and its image has the '
+  + 'reranker', () => {
+  const cli = fs.readFileSync('packages/host-prod/src/cli.ts', 'utf8');
+  assert.match(cli, /await startupCheck\(\)/);
+  const d = fs.readFileSync('packages/host-prod/deploy/Dockerfile', 'utf8');
+  for (const must of ['python3 python3-venv', 'rerank-requirements.txt',
+    'rerank.py --prefetch', 'rerank.py --check', 'RERANK_PYTHON']) {
+    assert.ok(d.includes(must), must);
+  }
+  assert.ok(fs.readFileSync('tools/lib/rerank-client.mjs', 'utf8')
+    .includes('RERANK_PYTHON'));
 });

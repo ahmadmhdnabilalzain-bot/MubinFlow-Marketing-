@@ -50,8 +50,8 @@ describe("WLA-03: the client's figures", () => {
       const m = await told(r);
       expect(m).toHaveLength(1);
       // four Gulf days read, two platforms, AED 40 each day
-      expect(m[0]!.en).toContain("AED 320 of the AED 3000 you approved");
-      expect(m[0]!.en).toContain("(10%)");
+      expect(m[0]!.en).toContain("AED 320 of the AED 12000 you approved");
+      expect(m[0]!.en).toContain("(2%)");
       expect(plainProblems(m[0]!.en)).toEqual([]);
       expect(m[0]!.en).not.toMatch(/fee|price|because of|thanks to/i);
       expect(m[0]!.ar.length).toBeGreaterThan(0);

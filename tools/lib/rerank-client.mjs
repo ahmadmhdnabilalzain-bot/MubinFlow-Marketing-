@@ -16,6 +16,10 @@ export const CANDIDATES = 30;
 const FIRST_MS = 120_000;
 const NEXT_MS = 20_000;
 
+/** The Python that has the runtime: RERANK_PYTHON (a venv, in the
+ * production image) or python3. */
+const python = () => process.env.RERANK_PYTHON || 'python3';
+
 let probed;
 /** Whether the runtime is there: { ok } or { ok: false, why }. */
 export function runtimeStatus() {
@@ -23,7 +27,7 @@ export function runtimeStatus() {
     return { ok: false, why: 'switched off (RERANK=off)' };
   }
   probed ??= (() => {
-    const r = spawnSync('python3', ['-c', 'import onnxruntime, tokenizers, '
+    const r = spawnSync(python(), ['-c', 'import onnxruntime, tokenizers, '
       + 'huggingface_hub'], { encoding: 'utf8', timeout: 20_000 });
     return r.status === 0 ? { ok: true } : { ok: false,
       why: `the onnx runtime is not installed (${(r.stderr || r.error?.message
@@ -38,7 +42,7 @@ export class Reranker {
 
   start() {
     if (this.proc) return;
-    const p = spawn('python3', [SCRIPT, '--serve'], {
+    const p = spawn(python(), [SCRIPT, '--serve'], {
       stdio: ['pipe', 'pipe', 'inherit'] });
     this.proc = p;
     let buf = '';
@@ -122,4 +126,46 @@ function fallback(hits, why) {
   const warning = `rerank not used, filtered BM25 order kept: ${why}`;
   console.warn(`[retrieval] ${warning}`);
   return { hits, rerank: { used: false, warning } };
+}
+
+let announced = false;
+/** Start-up check, run once by each long-lived process (app, worker,
+ * runner): logs one line saying the reranker is ready, or one warning
+ * saying why every search will keep the filtered BM25 order. `probe`
+ * loads the model (default: `rerank.py --check`); it is a seam for the
+ * test. Returns the line it logged. */
+export async function startupCheck({ log = console, probe } = {}) {
+  if (announced) return '';
+  announced = true;
+  const st = runtimeStatus();
+  let why = st.ok ? '' : st.why;
+  if (st.ok) {
+    try { await (probe ?? loadCheck)(); } catch (e) {
+      why = e instanceof Error ? e.message : String(e);
+    }
+  }
+  const line = why ? `[retrieval] reranker UNAVAILABLE, searches keep the `
+    + `filtered BM25 order: ${why}` : '[retrieval] reranker ready';
+  (why ? log.warn : log.info)(line);
+  return line;
+}
+
+/** For tests: lets the start-up check run again. */
+export const resetStartupCheck = () => { announced = false; };
+
+function loadCheck() {
+  return new Promise((resolve, reject) => {
+    const p = spawn(python(), [SCRIPT, '--check'], { stdio: ['ignore',
+      'pipe', 'pipe'] });
+    let err = '';
+    p.stderr.on('data', (d) => { err += d; });
+    const t = setTimeout(() => { p.kill(); reject(new Error(
+      'the model did not load in 120 s')); }, FIRST_MS);
+    p.on('exit', (c) => {
+      clearTimeout(t);
+      if (c === 0) resolve(); else reject(new Error(`the model did not `
+        + `load: ${err.trim().split('\n').at(-1)?.slice(0, 150)}`));
+    });
+    p.on('error', (e) => { clearTimeout(t); reject(e); });
+  });
 }

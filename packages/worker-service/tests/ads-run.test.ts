@@ -19,12 +19,18 @@ async function running(platforms: AdsPlatform[] = ["meta", "tiktok"]) {
     ({ platform: p, adAccount: null })) };
   const r = rig({ form, writes: platforms });
   const calls: string[] = [];
-  const t = { spend: (() => 0) as Spend, fail: new Set<AdsPlatform>() };
+  const t = { spend: (() => 0) as Spend, fail: new Set<AdsPlatform>(),
+    ins: null as null | ((x: AdsPlatform, d: string) => { clicks: number;
+      impressions: number }) };
   r.ports.run = {
     spend: async (_c, _o, x, campaign, d) => {
       calls.push(`spend:${x}:${campaign}:${d}`);
       if (t.fail.has(x)) throw new Error("the platform did not answer");
       return { spentAed: t.spend(x, d), results: 0 };
+    },
+    insights: async (_c, _o, x, _k, d) => {
+      if (!t.ins) throw new Error("no insights");
+      return t.ins(x, d);
     },
     pause: async (_c, _o, x, k) => { calls.push(`pause:${x}:${k}`); },
     totals: async () => ({ spendAed: 0, reach: 0, clicks: 0, results: 0 }) };
@@ -97,7 +103,7 @@ describe("the daily read", () => {
 describe("the warning and the pause at the approved total", () => {
   it("warns once at 80 per cent and pauses nothing", async () => {
     const r = await running();
-    r.t.spend = (_x, d) => d === D1 ? 1300 : 0;
+    r.t.spend = (_x, d) => d === D1 ? 5200 : 0;
     await r.run(day(1)); await r.run(day(1));
     const warn = (await r.msgs()).filter((m) => m.en.includes("spent AED"));
     expect(warn).toHaveLength(1);
@@ -106,7 +112,7 @@ describe("the warning and the pause at the approved total", () => {
   });
   it("sends no warning below 80 per cent", async () => {
     const r = await running();
-    r.t.spend = (_x, d) => d === D1 ? 1100 : 0;
+    r.t.spend = (_x, d) => d === D1 ? 4400 : 0;
     await r.run(day(1));
     expect((await r.msgs()).some((m) => m.en.includes("spent AED")))
       .toBe(false);
@@ -114,7 +120,7 @@ describe("the warning and the pause at the approved total", () => {
   it("pauses a platform at its total, once, and tells the client",
     async () => {
       const r = await running();
-      r.t.spend = (x, d) => x === "meta" && d === D1 ? 1500 : 0;
+      r.t.spend = (x, d) => x === "meta" && d === D1 ? 6000 : 0;
       await r.run(day(1)); await r.run(day(2));
       expect(r.paused()).toEqual(["pause:meta:meta-c1"]);
       const said = (await r.msgs()).filter((m) => m.en.includes("paused:"));
@@ -125,24 +131,24 @@ describe("the warning and the pause at the approved total", () => {
   it("pauses every platform when the whole approved total is reached",
     async () => {
       const r = await running();
-      r.t.spend = (x, d) => d !== D1 ? 0 : x === "meta" ? 1600 : 1400;
+      r.t.spend = (x, d) => d !== D1 ? 0 : x === "meta" ? 6400 : 5600;
       await r.run(day(1));
       expect(r.paused().sort()).toEqual(["pause:meta:meta-c1",
         "pause:tiktok:tiktok-c1"]);
-      expect(r.total).toBe(3000);
+      expect(r.total).toBe(12000);
     });
   it("pauses at the total itself, not one dirham under it", async () => {
     const r = await running();
-    r.t.spend = (x, d) => d !== D1 ? 0 : x === "meta" ? 1500 : 1499;
+    r.t.spend = (x, d) => d !== D1 ? 0 : x === "meta" ? 6000 : 5999;
     await r.run(day(1));
     expect(r.paused()).toEqual(["pause:meta:meta-c1"]);
-    r.t.spend = (x, d) => d !== D1 ? 0 : 1500;
+    r.t.spend = (x, d) => d !== D1 ? 0 : 6000;
     await r.run(day(1));
     expect(r.paused()).toContain("pause:tiktok:tiktok-c1");
   });
   it("a paused campaign is not read or paused again", async () => {
     const r = await running(["meta"]);
-    r.t.spend = (_x, d) => d === D1 ? 3001 : 0;
+    r.t.spend = (_x, d) => d === D1 ? 12001 : 0;
     await r.run(day(1));
     r.calls.length = 0;
     expect(await r.run(day(2))).toEqual([{ job: `ads-run:${ORDER}`,
@@ -154,10 +160,10 @@ describe("the warning and the pause at the approved total", () => {
 describe("a platform that cannot hold a total", () => {
   it("is paused before one more day could pass the total", async () => {
     const r = await running(["meta", "pinterest"]);
-    r.t.spend = (x) => x === "pinterest" ? 58 : 0;
-    await r.run(day(23)); // 24 December: 24 days read, 1392 spent
+    r.t.spend = (x) => x === "pinterest" ? 232 : 0;
+    await r.run(day(23)); // 24 December: 24 days read, 5568 spent
     expect(r.paused()).toEqual([]);
-    await r.run(day(24)); // 25 December: 1450 spent, 50 left, a day is 58
+    await r.run(day(24)); // 25 December: 5800 spent, 200 left, a day is 232
     expect(r.paused()).toEqual(["pause:pinterest:pinterest-c1"]);
     const said = (await r.msgs()).find((m) => m.en.includes("cannot hold"));
     expect(said?.en).toContain("Pinterest");
@@ -165,7 +171,7 @@ describe("a platform that cannot hold a total", () => {
   it("planted: a platform that holds its total is not stopped early",
     async () => {
       const r = await running(["meta", "tiktok"]);
-      r.t.spend = () => 58;
+      r.t.spend = () => 232;
       await r.run(day(24));
       expect(r.paused()).toEqual([]);
     });
@@ -183,7 +189,7 @@ describe("changes only inside the approved limits", () => {
     });
   it("notes a day above the daily limit and raises nothing", async () => {
     const r = await running();
-    r.t.spend = (x, d) => x === "meta" && d === D1 ? 70 : 0;
+    r.t.spend = (x, d) => x === "meta" && d === D1 ? 280 : 0;
     await r.run(day(1));
     expect((await r.rs())!.over).toEqual([`meta ${D1}`]);
     expect(r.paused()).toEqual([]);
@@ -225,5 +231,39 @@ describe("a figure that cannot be read", () => {
     r.t.spend = () => -5;
     expect((await r.run(day(1)))[0]!.state).toBe("retrying");
     expect((await r.rs())!.days.meta).toEqual({ [D1]: undefined });
+  });
+});
+
+describe("the cost rule: the forecast's pause after the first days", () => {
+  const dear = () => ({ clicks: 5, impressions: 4000 });
+  it("pauses a platform after 3 days when each click costs more than "
+    + "the range, and tells the client", async () => {
+    const r = await running(["meta"]);
+    r.t.spend = () => 40; r.t.ins = dear;
+    await r.run(day(1));
+    expect(r.paused()).toEqual([]);
+    await r.run(day(2));
+    expect(r.paused()).toEqual(["pause:meta:meta-c1"]);
+    const rec = (await r.rs())!.paused.meta!;
+    expect(rec.why).toBe("cost");
+    expect(rec.detail).toContain("click");
+    const said = (await r.msgs()).filter((m) => m.en.includes("each click"));
+    expect(said).toHaveLength(1);
+    expect(said[0]!.en).toContain("Nothing was deleted");
+    await r.run(day(3));
+    expect(r.paused()).toHaveLength(1);
+  });
+  it("does not pause a cost inside the range", async () => {
+    const r = await running(["meta"]);
+    r.t.spend = () => 40;
+    r.t.ins = () => ({ clicks: 40, impressions: 9000 });
+    await r.run(day(4));
+    expect(r.paused()).toEqual([]);
+  });
+  it("does not run on a day whose figures could not be read", async () => {
+    const r = await running(["meta"]);
+    r.t.spend = () => 40;
+    await r.run(day(4));
+    expect(r.paused()).toEqual([]);
   });
 });

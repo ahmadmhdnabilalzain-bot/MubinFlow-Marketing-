@@ -82,6 +82,33 @@ From a clean checkout (no `node_modules`):
   production: the app refuses to start its configuration with them.
 - Port: `next start -p <port>`; behind the proxy of section 9.
 
+## 3b. Python packages and fonts the machine installs
+
+The reframe step and the captions need Python packages, and the studio
+needs its fonts. None of these come with `pnpm install`; a machine
+without them says so in words and the part is "not connected". Install
+them in one virtual environment on the machine, then point the
+variables at it:
+
+    P=/opt/marketing-py/bin
+    python3 -m venv /opt/marketing-py
+    $P/pip install -r tools/py/requirements.txt
+    $P/pip install -r packages/captions/py/requirements.txt
+    $P/pip install -r packages/video-tools/py/requirements.txt
+    pnpm --filter @payroll/marketing-studio assets
+
+- `tools/py/requirements.txt`: `opencv-python-headless` (the reframe
+  step, `REFRAME_PYTHON`) and `pysubs2` (the caption writer).
+- `packages/captions/py/requirements.txt`: the speech job
+  (`CAPTIONS_PYTHON`). `packages/video-tools/py/requirements.txt`: the
+  shot, beat and face tools (`VIDEO_TOOLS_PYTHON`).
+- Set `REFRAME_PYTHON`, `CAPTIONS_PYTHON` and `VIDEO_TOOLS_PYTHON` to
+  `$P/python`.
+- The last command fetches the studio's fonts into
+  `packages/studio/assets`; run it on every fresh checkout.
+- `tools/reframe.test.mjs` and `tools/captions-wiring.test.mjs` name
+  the missing package or the unfetched fonts before they run.
+
 ## 4. Environment of the web app
 
 Status is **ready** where the code is complete and the value is only the

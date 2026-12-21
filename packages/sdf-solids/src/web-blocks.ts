@@ -30,8 +30,8 @@ const control = (c: (typeof SOLID_CONTROLS)[number]): JsonSchema => {
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "sdf-solid", package: "@payroll/marketing-sdf-solids",
     family: "scene", kind: "mount", mount: "solidRenderer",
-    what: "A raymarched 3D solid in clay, lacquer, metal, glass or " +
-      "matcap, drawn in one WebGL2 shader over the page picture.",
+    what: "A raymarched 3D solid drawn in one WebGL2 shader over the " +
+      "page picture.",
     props: obj(Object.fromEntries(SOLID_CONTROLS.map((c) =>
       [c.key, control(c)]))),
     budget: { gzipBytes: 6000, frameMs: 12 },

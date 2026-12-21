@@ -20,9 +20,8 @@ const HEX = "^#[0-9a-fA-F]{6}$";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "embed-target", package: "@payroll/marketing-embed-targets",
     family: "embed", kind: "bake", mount: "embedTarget",
-    what: "One shader file of the order written as the files for html, " +
-      "react, next, vue, svelte, framer, webflow or json, each with " +
-      "its own runtime, kept in the build's handoff folder for the " +
+    what: "One shader file of the order written for each target the " +
+      "target prop names, kept in the build's handoff folder for the " +
       "client's developer; the page lists them.",
     props: obj({
       target: pick("html", ["html", "react", "next", "vue", "svelte",

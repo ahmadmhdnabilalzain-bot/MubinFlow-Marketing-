@@ -5,8 +5,13 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
+137 commits touched the pool's map, scope, cards or door in the last day:
+- LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
+- Block props and long enums to enums.md, exports question held in English,
+  Arabic scope, README setup
+- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
+- Regenerate and re-ingest after merging the base
 - LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
@@ -16,10 +21,6 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
   W-SOCIAL-CALENDAR
 - Regenerate after blender path fix and logo naming merge
-- Shorten blender-export-pipelines to blender-export (paths under 80)
-- LEDGER 4wl: results feed the lessons loop; brief W-RESULT-LESSONS
-- LEDGER 4wk: repeat clients beat the previous period
-- Resolve film-long and film-b merge in the genfilm files; 4wj scope lead
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 

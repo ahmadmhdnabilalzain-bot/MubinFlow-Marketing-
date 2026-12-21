@@ -30,7 +30,7 @@ describe("ruling a: closing an order", () => {
     });
   it("does not pause again what the run already paused", async () => {
     const r = await running(["meta", "tiktok"]);
-    r.t.spend = (x, d) => x === "meta" && d === "2026-12-01" ? 1500 : 0;
+    r.t.spend = (x, d) => x === "meta" && d === "2026-12-01" ? 6000 : 0;
     await r.run(day(1));
     expect(r.paused()).toEqual(["pause:meta:meta-c1"]);
     r.calls.length = 0;
@@ -62,7 +62,7 @@ describe("ruling b: Google cannot hold a total", () => {
   it("is paused a day early, when one more day could pass the total",
     async () => {
       const r = await running(["meta", "google"]);
-      r.t.spend = (x) => x === "google" ? 58 : 0;
+      r.t.spend = (x) => x === "google" ? 232 : 0;
       await r.run(day(23));
       expect(r.paused()).toEqual([]);
       await r.run(day(24));

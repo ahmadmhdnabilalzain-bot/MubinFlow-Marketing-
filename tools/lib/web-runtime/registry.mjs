@@ -85,34 +85,31 @@ export const PICTURES_IN_MOUNT = ['cursor-image', 'gallery-fx',
   'feature-story'];
 /** What the model must know to use a block; added to its list line. */
 export const HINTS = {
-  'scene-events': 'writes the CSS variable --mf-<param> on the mount (a '
-    + 'number from "from" to "to"); style the mount\'s own children with '
-    + 'it, e.g. style="opacity:var(--mf-amount,1)"',
-  'scene-variables': 'writes --mf-v-<name> on the mount; an <input '
-    + 'type=range data-mf-set=<name>> inside the mount drives it; style '
-    + 'with var(--mf-v-<name>,<value>)',
-  'bg-liquid': 'draws behind the mount\'s words; give the mount a '
-    + 'height (min-height) and keep the words short',
-  'bg-retro': 'draws behind the mount\'s words; give the mount a height',
+  'scene-events': 'writes --mf-<param> on the mount (a number from "from" '
+    + 'to "to"); style the mount\'s children with it, e.g. '
+    + 'style="opacity:var(--mf-amount,1)"',
+  'scene-variables': 'writes --mf-v-<name> on the mount; an <input type=range '
+    + 'data-mf-set=<name>> in the mount drives it; use '
+    + 'var(--mf-v-<name>,<value>)',
+  'bg-liquid': 'draws behind the words; give the mount a min-height and '
+    + 'keep the words short',
+  'bg-retro': 'draws behind the words; give the mount a min-height',
   'cursor-image': 'the mount\'s own <img> files are the pictures (trail: '
     + 'up to 12; burn: the first one only)',
   'gallery-fx': 'masonry: children each hold <img width height alt>; '
     + 'expand: children each hold <img alt> and a <figcaption>; panels: '
     + 'children are <div class=fx-panel> with a <button> and a '
     + '<div class=fx-body>',
-  'electric': 'a hairline bolt or border drawn behind the mount\'s '
-    + 'words, in the words\' own grey or paper colour; give the mount a '
-    + 'height (min-height)',
-  'globe': 'draws the UAE globe behind a caption; give the mount a '
-    + 'height (min-height)',
-  'lanyard': 'the first three children are the badge\'s name, role and '
-    + 'company; give the mount a height (min-height 420px or more)',
-  'path-scrub': 'the mount\'s children are the milestones, top to '
-    + 'bottom; a line is drawn through them as the visitor scrolls; '
-    + 'draw no <svg> of your own',
-  'live-cursors': 'wrap the page\'s main content; props.on must be true '
-    + 'and a relay must answer at props.relay on the site\'s own host '
-    + '(none is placed for you); visitors see only rings, no names',
+  'electric': 'drawn behind the words in their own grey or paper '
+    + 'colour; give the mount a min-height',
+  'globe': 'behind a caption; give the mount a min-height',
+  'lanyard': 'the first three children are name, role and company; '
+    + 'min-height 420px or more',
+  'path-scrub': 'the children are the milestones, top to bottom; draw no '
+    + '<svg> of your own',
+  'live-cursors': 'wrap the main content; props.on must be true and a relay '
+    + 'must answer at props.relay on the site\'s own host (none '
+    + 'is placed for you); only rings, no names',
   'micro-tactile': 'the mount\'s text is the button\'s label; href is a '
     + 'page of this order that a confirmed press opens',
   'nav-fx': 'the mount is the <nav>; its <a> links are the items',
@@ -135,36 +132,35 @@ export const HINTS = {
     + 'in order',
   'webcam-grid': 'a camera button the visitor must press; keep a line '
     + 'that says what the camera is for',
-  'loader-intro': 'a thin strip at the foot of the screen that counts '
-    + 'the bytes of the order\'s own files; it never covers the page. '
-    + 'The mount holds the page\'s own lead words (kept), nothing else',
-  'keys-scroll': 'props.tracks: [{target: a selector inside the mount, '
-    + 'stops: [{at: 0..1 or an anchor name, look: {opacity, translateY, '
-    + 'scale...}}]}], at least 2 tracks of 3 stops, stops rising; '
-    + 'props.anchors: {name: 0..1} shared by every track',
-  'msdf-text': 'the mount\'s own words, as real HTML, are drawn from a '
-    + 'font atlas the build makes from the brand font; props.text must '
-    + 'equal those words (at most 120 letters); props.font is an optional '
-    + '.ttf or .otf file of the order. Give the mount a height',
+  'loader-intro': 'a strip at the foot counting the bytes of the order\'s '
+    + 'files; the mount holds the page\'s lead words, nothing '
+    + 'else',
+  'keys-scroll': 'props.tracks: [{target: a selector in the mount, stops: '
+    + '[{at: 0..1 or an anchor name, look: {opacity, '
+    + 'translateY, scale...}}]}], at least 2 tracks of 3 stops, '
+    + 'rising; props.anchors: {name: 0..1} shared by all tracks',
+  'msdf-text': 'the mount\'s words as real HTML are drawn from a font '
+    + 'atlas made from the brand font; props.text must equal '
+    + 'them (at most 120 letters); props.font is an optional '
+    + '.ttf or .otf of the order; give the mount a height',
   'ar-viewer': 'props.src is a plain .glb of the order (no Draco, '
-    + 'meshopt or KTX2) and props.poster a picture; the viewer is inside '
-    + 'the page script and adds about 200 KB gzip, so place few other '
-    + '3D blocks on the page. The mount\'s words must not speak of AR: '
-    + 'the block shows its own button only where the device has AR',
-  'audio-bed': 'sound that waits for a visible toggle; the build makes '
-    + 'the files. props.cues: [{id, voice: tick|chime|low|rise (or src: '
-    + 'a sound file of the order), on: click|hover with selector (#id, '
-    + '.class or tag of an element in the mount), or enter|leave with '
-    + 'chapter}], props.chapters: [{id, from, to}] as 0..1 of the '
-    + 'scroll, props.bed: "pad" for an ambient bed',
-  'env-scene': 'draws a world behind the mount\'s text; keep the text '
-    + 'light and short, on the mount',
-  'style-system': 'the mount wraps the page\'s words and wears the '
-    + 'style: its colours, fonts, spacing and motion reach everything '
-    + 'inside it as --mf-* variables',
-  'feature-story': 'children are <section data-feature=id> with a '
-    + '<div class=fs-words> and a <figure data-slot=id> holding one '
-    + '<img src alt width height> of the order; two to eight features',
+    + 'meshopt or KTX2), props.poster a picture; it adds about '
+    + '200 KB gzip, so place few other 3D blocks. The mount\'s '
+    + 'words must not speak of AR: its button shows only where '
+    + 'the device has AR',
+  'audio-bed': 'sound behind a visible toggle; the build makes the '
+    + 'files. props.cues: [{id, voice: tick|chime|low|rise (or '
+    + 'src: a sound file of the order), on: click|hover with '
+    + 'selector, or enter|leave with chapter}], props.chapters: '
+    + '[{id, from, to}] as 0..1 of the scroll, props.bed: "pad" '
+    + 'for an ambient bed',
+  'env-scene': 'behind the mount\'s text; keep the text light and short',
+  'style-system': 'the mount wraps the page\'s words; its colours, fonts, '
+    + 'spacing and motion reach everything inside as --mf-* '
+    + 'variables',
+  'feature-story': 'children are <section data-feature=id> with <div '
+    + 'class=fs-words> and <figure data-slot=id> holding one '
+    + '<img src alt width height> of the order; two to eight',
 };
 
 // Blocks of the web-b group that no page can place, and why. The

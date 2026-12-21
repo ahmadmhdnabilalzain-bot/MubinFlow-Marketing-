@@ -46,8 +46,8 @@ Props (JSON):
 
 ## path-scrub
 
-A line drawn down the page, through the mount's children taken as
-milestones, as the visitor scrolls, with a marker carried along it.
+A line drawn down the page through its milestones as the visitor
+scrolls, with a marker carried along it.
 
 **Package:** `@payroll/marketing-site-runtime`, `mountPathScrub`
 (mount)

@@ -47,8 +47,8 @@ Props (JSON):
 ## electric
 
 A hairline bolt of light that strikes now and then behind the words,
-or a hairline border that ripples round the mount. One thin stroke in
-the words' own grey or paper, no glow.
+or a hairline border that ripples round the mount. One thin stroke, no
+glow.
 
 **Package:** `@payroll/marketing-site-runtime`, `mountElectric`
 (mount)

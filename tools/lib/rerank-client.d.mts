@@ -12,3 +12,6 @@ export function rerankHits<H extends { doc: { heading: string;
   text: string } }>(query: string, hits: H[], o?: {
   cache?: Map<string, number>; reranker?: Reranker; why?: string }):
   Promise<{ hits: H[]; rerank: RerankInfo }>;
+export function startupCheck(o?: { log?: { warn(m: string): void;
+  info(m: string): void }; probe?: () => Promise<void> }): Promise<string>;
+export function resetStartupCheck(): void;
