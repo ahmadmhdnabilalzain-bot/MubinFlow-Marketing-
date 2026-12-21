@@ -73,8 +73,8 @@ answered (no address or secret in any committed file):
   reviews live. Work fast: send the lead each concept's pictures as
   soon as it is made (send_message with the picture paths), do not
   wait for all five.
-- Insurance Brokers wording: not answered yet; use the general wording
-  and list it as still open.
+- Insurance Brokers page (4xk): build it from
+  docs/briefs/site-v3-client/insurance-brokers.md.
 
 ## Done when
 

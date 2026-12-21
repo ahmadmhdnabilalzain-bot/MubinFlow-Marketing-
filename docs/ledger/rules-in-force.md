@@ -1786,3 +1786,19 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xf: "and i have gemini key cause you need it". The key is saved as a network
   secret for the Gemini relay (mf-gemini-relay.mubinflow.workers.dev), sent as
   Authorization Bearer by the proxy; the relay...
+- 4xg: the address lives only outside the repository (lab/private and the host
+  setting SITE_FORM_INBOX); code reads the setting by name.
+- 4xh: the site's Start button opens the client app on Render, read from the
+  setting SITE_APP_URL (staging today, the live service at launch), never
+  hard-coded.
+- 4xi: "yea all social accounts are mine". The four footer social accounts
+  (shown in Zernio under the owner's company name) are confirmed as the owner's
+  own for mubinflow.ae.
+- 4xj: for order mubinflow-ae-site there is no review window and no
+  silence-means- approve; the owner reviews live as each concept arrives, and
+  the site work starts now, in parallel with the last running units (changes
+  4xd's wait for a green suite, for this order only).
+- 4xk: the mubinflow.ae Insurance Brokers page describes that product from our
+  own-words summary (docs/briefs/site-v3-client/ insurance-brokers.md); the PDF
+  is not committed; no compliance claim, no demo names or figures; its call to
+  action is a walkthrough request through the site form.

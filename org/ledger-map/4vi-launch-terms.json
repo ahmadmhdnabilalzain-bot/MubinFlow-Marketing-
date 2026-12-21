@@ -497,5 +497,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "own-site review is live, owner-judged (4xe)"
+ },
+ {
+  "id": "4xk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "broker page copy from the summary, in the site run"
  }
 ]

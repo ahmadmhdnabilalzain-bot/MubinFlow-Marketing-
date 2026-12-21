@@ -1212,5 +1212,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xk",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Broker page built from the summary in the",
+   "mubinflow.ae order by W-OWN-SITE-3."
+  ],
+  "files": [
+   "docs/briefs/site-v3-client/insurance-brokers.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]
