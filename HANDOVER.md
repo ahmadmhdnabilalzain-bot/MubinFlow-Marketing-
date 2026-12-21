@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T20:25Z (new lead)
+Updated: 2026-12-21T22:12Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4ym).
+2. LEDGER.md, newest entries first (today: 4xe to 4yq).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 20:25Z)
+## Current state (21 December, 22:12Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4ym. Detailed log of the day:
@@ -37,13 +37,44 @@ docs/history/handover-archive.md (top).
   USD 0.62 (jobs/mubinflow-ae-site/docs/concept-cards.json on
   claude/w-cards-1). Shown to the owner; pick or steer pending.
   Gap: no MubinFlow - Marketing app screens on file (asked the owner).
-- Running: W-CARDS-2 (session_01VEtrwn29WnGPFkcAYR3QLb, branch
-  claude/w-cards-2): Nano Banana pictures for the cards (4yh); the lead
-  runs the paid command (all five in parallel, about 2 minutes).
-- Reviewed; merge into integration still to do: W-CONVERGE-APPLY with
-  its review (claude/w-review-converge, replay 57/57, patch 271 B);
-  W-CARDS-1 stage 1 (claude/w-cards-1; needs its independent review).
-  Both sit on claude/w-own-site-3 history (job records).
+- Owner picked card-s-3 "The Working Proof" (4yo). Card pictures: 5
+  Nano Banana first screens in 100 s, USD 1.48 (claude/w-cards-2,
+  jobs/mubinflow-ae-site/docs/card-preview).
+- Owner since then: new sub-sessions on Sonnet 5.6 (4yp); every held
+  review of order mubinflow-ae-site may run, one lift entry each (4yq,
+  "allow all"); the app's agents move from 5.5 to 5.6 (4yr, to be
+  written in LEDGER with the merge); websites have no five-minute
+  change window (4yc).
+- Known gap: the build step makes one static English page. The whole
+  site (5 pages, English and Arabic, 3D and motion) is W-SITE-BUILD.
+- PAID RUN STARTED 22:09Z on the lead's machine: `cards-expand --paid`
+  of card-s-3 (order mubinflow-ae-site, lift 4yq version 31). One lift
+  covers one review: if the review asks for changes, nothing is filed
+  and a new lift entry is needed. After it: `signoff`, the Arabic
+  headline gate, then pictures, design and build. If this session ended
+  before the result was pushed, run it again from the joined code.
+- Owner, 22:03Z: no limit on cost before launch, and tell them exactly
+  what is going on (4ys, in the joined code's LEDGER).
+- Joined on the lead's machine, NOT yet pushed (branch
+  lead/integrate-2): own-site-3 with review-converge, fix-suite-6,
+  cards 1 to 3 with their reviews, review-build-precheck,
+  review-client-timeline round 2, marketing-screens with the `screens`
+  command, LEDGER 4yp to 4ys. Full tools suite running on it.
+- Running (22:12Z), none may do a paid run or open a PR:
+  W-SITE-BUILD (session_01VEtrwm2YnYEWDq7cRQXT7w),
+  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, 3e76002cb) and its
+  review (session_01VEtrwnSE6vSWh7WsFx9nwe),
+  W-MODELS-56 (session_01VEtrwmb39QsbKpVGu4uEri),
+  W-CARDS-4 (session_01VEtrwmJfufpDQ6ZGNan3Rf) and its review
+  (session_01VEtrwjGDkccmKPW8V2eB6k),
+  W-CARDS-APP (session_01VEtrwmCHBJoFaEo3iihADS),
+  W-ACCEPT-REOPEN (session_01VEtrwmKpMjbHX2iESh68qY),
+  W-CLIENT-TIMELINE, now claude/w-client-approve-docs
+  (session_01VEtrwivSP8uQ5JyRZ61SzF); its round 3 is with the
+  reviewer (session_01VEtrwo3DXTegmR16E3xFYb).
+- host-prod "the payment reaches order.json and the build step runs"
+  fails because its made-up concept has no approved Arabic headline;
+  the gate is right, the test needs a filed concept.
 - Merged into integration: W-REPO-SURVEY-2, W-BUILD-REHEARSAL (with
   review), FIX-SUITE-5. Full tools run here: 6418 pass, 41 fail; most
   are machine tools absent here (ffmpeg prores/webm, pysubs2, opencv,
