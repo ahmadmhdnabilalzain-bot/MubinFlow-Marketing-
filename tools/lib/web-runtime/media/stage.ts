@@ -1,7 +1,9 @@
 // The order's own model on a light rig, for the blocks that show a
 // product hero (the KTX2 model, post-grade, atmos-hero). The file loads
 // with the plain glTF loader: Meshopt and Basis need WebAssembly, which
-// the page's script-src does not allow, so a model must be plain.
+// only a page that places the ktx2-model block may run ('wasm-unsafe-eval'
+// in its script-src), so every other block's model must be plain. That
+// block passes its own loader (KTX2 and Meshopt).
 import { fitDistance, withinBudget } from "@rt/scenes/math";
 import { BUDGET, disposeTree, sizeOf } from "@rt/scenes/turntable";
 import type { Ctx } from "@rt/scenes/mount";
@@ -11,15 +13,20 @@ export interface Stage {
   fit: (w: number, h: number) => void; dispose: () => void;
 }
 
-export async function stage(ctx: Ctx, url: string): Promise<Stage> {
+async function plain() {
+  const { GLTFLoader } = await import(
+    "three/examples/jsm/loaders/GLTFLoader.js");
+  return new GLTFLoader();
+}
+
+export async function stage(ctx: Ctx, url: string,
+  own?: { loadAsync: (u: string) => Promise<any> }): Promise<Stage> {
   const { THREE } = ctx;
   const max = ctx.form === "phone" ? BUDGET.phone : BUDGET.full;
   if (!withinBudget(await sizeOf(url), max)) {
     throw new Error(`model over ${max} bytes`);
   }
-  const { GLTFLoader } = await import(
-    "three/examples/jsm/loaders/GLTFLoader.js");
-  const gltf = await new GLTFLoader().loadAsync(url);
+  const gltf = await (own ?? await plain()).loadAsync(url);
   const scene = new THREE.Scene(), rig = new THREE.Group();
   rig.add(gltf.scene);
   scene.add(rig);
