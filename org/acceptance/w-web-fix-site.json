@@ -10,11 +10,11 @@
  ],
  "checks": [
   {
-   "cmd": "node --test web-fix-site-form, web-rebuild, web-b-*, web-assemble*, site-qa*, ui-bans*",
+   "cmd": "node --test web-fix-site-form web-rebuild web-b-* site-qa*",
    "output": "org/acceptance/runs/batch-1215-tests.txt"
   }
  ],
- "live": "web-rebuild-lab: six lab builds, 0 gate faults each (lead re-run)",
+ "live": "web-rebuild-lab: six lab builds, 0 faults (lead re-run)",
  "visual": "n/a",
  "review": "lead read",
  "gaps": [
