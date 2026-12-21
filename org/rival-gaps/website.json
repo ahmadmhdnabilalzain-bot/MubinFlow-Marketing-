@@ -4168,9 +4168,15 @@
     "one catalogue."
    ],
    "gap": [
-    "Breadth is far below theirs. Build the library for our",
-    "makers to draw on for every design; never sold as a pack",
-    "(4tj)."
+    "Library breadth: the form elements stood at 9 in 4 families;",
+    "23 new element specs in 16 new families (navigation, cards,",
+    "galleries, carousels, accordions, buttons, text-effects,",
+    "section-transitions, steppers, status, tooltips, toasts,",
+    "meters, assistants, skeletons, chips) now stand at 32 in 20,",
+    "asked by family and mood through pickElements (the maker's",
+    "picker, LIB-11, is not built yet). Proof: docs/verification/",
+    "gap-lib-ui. Still far below their 354; judging waits for green",
+    "(4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4380,8 +4386,11 @@
    },
    "ours": "packages/ui-library: about 15 components; cursor-library.",
    "gap": [
-    "Far fewer element types; add families our makers can use",
-    "per brief."
+    "Element families: 4 before, 20 now (16 new, 23 elements),",
+    "each checked in Chromium (bans, Arabic, 390 and 1440, reduced",
+    "motion), with a test and a capture in docs/verification/",
+    "gap-lib-ui. Charts beyond meters and 3D orbs are not built",
+    "(orbs are banned code-drawn). Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -6135,15 +6144,17 @@
     ]
    },
    "ours": [
-    "No path a maker can call (cap-map web-c, probe.txt)."
+    "Block path-scrub: a line drawn through the mount's",
+    "children as the visitor scrolls; an order places it."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4sf). Unit capc-path-scrub:",
-    "docs/verification/capc-path-scrub.txt."
+    "Closed 2026-12-21: the line is built at run time, no",
+    "authored <svg>; passes the bans as they stand; in the",
+    "catalogue; test tools/web-gap-ban-fit-b.test.mjs."
    ],
    "unit": "capc-path-scrub",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-b.txt"
   },
   {
    "id": "website.reactbits.cp04",
@@ -6269,15 +6280,17 @@
     ]
    },
    "ours": [
-    "No path a maker can call (cap-map web-c, probe.txt)."
+    "Block lanyard: a badge on a rope to grab and throw;",
+    "an order places it."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by size (1.6 MB gzip over the 450 KB page runtime). Unit",
-    "capc-lanyard: docs/verification/capc-lanyard.txt."
+    "Closed 2026-12-21: own rope solver replaces the physics",
+    "engine; page runtime 10 KB gzip under the 450 KB cap; in",
+    "the catalogue; test tools/web-gap-ban-fit-b.test.mjs."
    ],
    "unit": "capc-lanyard",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-b.txt"
   },
   {
    "id": "website.reactbits.cp11",

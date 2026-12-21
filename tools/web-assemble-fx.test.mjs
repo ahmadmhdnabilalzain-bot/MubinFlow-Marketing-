@@ -24,7 +24,8 @@ const one = (id, over, inner) => {
 const FOLDERS = fs.readdirSync('packages/site-runtime/src/fx')
   .filter((f) => fs.existsSync(`packages/site-runtime/src/fx/${f}/index.ts`));
 const SERVED = new Set(['bg-liquid', 'bg-retro', 'cursor-image', 'gallery-fx',
-  'globe', 'glow-surfaces', 'micro-tactile', 'nav-fx', 'paper-fx',
+  'globe', 'glow-surfaces', 'lanyard', 'micro-tactile', 'nav-fx',
+  'paper-fx', 'path-scrub',
   'site-utils', 'text-cycle', 'text-gl', 'text-marks', 'text-swap',
   'webcam-grid']);
 
@@ -57,7 +58,7 @@ test('each block is listed, valid and has an adapter and a mount', async () => {
 
 test('every block mounts from its placed data and keeps its words',
   async () => {
-    for (const chunk of [IDS.slice(0, 8), IDS.slice(8)]) {
+    for (const chunk of [IDS.slice(0, 6), IDS.slice(6, 12), IDS.slice(12)]) {
       const a = await run(pageOf(chunk));
       assert.equal(a.ok, true, JSON.stringify(a.faults));
       assert.equal(a.blocks.length, chunk.length);

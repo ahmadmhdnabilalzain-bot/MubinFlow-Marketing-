@@ -14,7 +14,7 @@ const ROWS = ['post-grade', 'clip-scrub', 'strands-hair', 'ktx2-model',
   'ui-motion-piece', 'layer-stack', 'blur-lens-effects', 'distort-effects',
   'distort-feedback', 'sdf-solid', 'shader-extra', 'scene-variables',
   'text-gl', 'cursor-image', 'bg-retro', 'gallery-fx', 'micro-tactile',
-  'paper-fx', 'webcam-grid', 'site-utils'];
+  'paper-fx', 'webcam-grid', 'site-utils', 'lanyard', 'path-scrub'];
 const all = Object.values(SETS).flatMap((s) => s.blocks);
 
 test('the orders ask for every block of the rows, each once', () => {

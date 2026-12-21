@@ -98,3 +98,12 @@ studio: whole package with the family listed temporarily: 1451 pass, 2 skip,
 1 fail: tests/families.test.ts "are the eight folders", which reads the
 folders of src/families and finds track-pin; only the lead's registration
 line settles it. Not caused by the unit's code.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- pin en: 6 frames sampled, 6 distinct, drawn in 6/6; ink 1 (1 inside safe); rest frame twice identical
+- pin ar: 6 frames sampled, 6 distinct, drawn in 6/6; ink 1 (1 inside safe); rest frame twice identical
+Spend: USD 0.
