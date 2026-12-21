@@ -20,6 +20,8 @@
 //   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
 //     (LEDGER 4pr: the client changed the list after confirming; only
 //     before any step is recorded; the old intake is kept superseded)
+//   node tools/visual-flow.mjs screens <order.json> --dir <folder>
+//     (files the folder's product screens as intake uploads; no call)
 //   node tools/visual-flow.mjs ask <order.json> --question <q.json>
 //     (an agent's question for the client: {question, why, options?,
 //     blocking, needs, by}; one bilingual message is queued; a blocking
@@ -114,6 +116,7 @@ import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { materialCommand } from './lib/visual-flow-material.mjs';
+import { screensCommand } from './lib/visual-flow-screens.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
@@ -319,7 +322,8 @@ export async function main(argv) {
   const makeRecord = ['step', 'build'].includes(cmd)
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve', 'cards',
+    'signoff', 'amend', 'material', 'screens', 'spend', 'stand-in', 'approve',
+    'cards',
     'cards-preview', 'owner-answer', 'owner-pick',
     ...CLIENT_TALK]
     .includes(cmd)) {
@@ -341,7 +345,8 @@ export async function main(argv) {
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
-    'cards-preview', 'amend', 'material', 'spend', 'stand-in', ...CLIENT_TALK,
+    'cards-preview', 'amend', 'material', 'screens', 'spend', 'stand-in',
+    ...CLIENT_TALK,
     ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
@@ -365,6 +370,9 @@ export async function main(argv) {
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'material') {
     await materialCommand(file, opts, { read, write });
+  }
+  else if (cmd === 'screens') {
+    await screensCommand(file, opts, { read, write });
   }
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'stand-in') {
