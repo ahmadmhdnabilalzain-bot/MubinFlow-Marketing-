@@ -179,21 +179,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4gx",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Fit and misfit lines: motion catalogue 17 and Blender 46",
-   "files still lack them; the numbers may only fall."
-  ],
-  "files": [
-   "tools/landed-f3.test.mjs",
-   "tools/landed-f1.test.mjs",
-   "tools/landed-blender-mastery.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4he",
   "grade": "partial",
   "unit": "U04",
