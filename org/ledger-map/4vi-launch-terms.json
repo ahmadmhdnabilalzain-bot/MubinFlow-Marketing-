@@ -283,8 +283,12 @@
   "id": "4wl",
   "class": "rule",
   "grade": "partial",
-  "evidence": [],
-  "why": "W-RESULT-LESSONS builds results into the lessons loop"
+  "evidence": [
+   "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+   "tools/result-lessons.test.mjs",
+   "docs/verification/result-lessons.txt"
+  ],
+  "why": "W-RESULT-LESSONS built; the lead grades after review"
  },
  {
   "id": "4wm",
