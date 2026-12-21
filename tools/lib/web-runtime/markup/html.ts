@@ -8,10 +8,24 @@ export type El = { tag: string; attrs: Record<string, string>;
 
 const VOID = new Set(["input", "img", "br", "hr", "source", "meta",
   "link", "wbr"]);
+// The same table as tools/lib/html-entities.mjs (a test holds them equal).
 const ENT: Record<string, string> = { amp: "&", lt: "<", gt: ">",
-  quot: "\"", "#39": "'", nbsp: " " };
-const unesc = (s: string): string =>
-  s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, k: string) => ENT[k]!);
+  quot: "\"", apos: "'", nbsp: " ", rsquo: "\u2019", lsquo: "\u2018",
+  rdquo: "\u201d", ldquo: "\u201c", sbquo: "\u201a", bdquo: "\u201e",
+  mdash: "\u2014", ndash: "\u2013", hellip: "\u2026", middot: "\u00b7",
+  bull: "\u2022", copy: "\u00a9", reg: "\u00ae", trade: "\u2122",
+  laquo: "\u00ab", raquo: "\u00bb", times: "\u00d7", deg: "\u00b0",
+  euro: "\u20ac" };
+export const unesc = (s: string): string => s.replace(
+  /&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m: string, e: string) => {
+    if (e[0] === "#") {
+      const n = e[1]!.toLowerCase() === "x" ? parseInt(e.slice(2), 16)
+        : parseInt(e.slice(1), 10);
+      return Number.isInteger(n) && n > 0 && n <= 0x10ffff
+        && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : m;
+    }
+    return ENT[e.toLowerCase()] ?? m;
+  });
 
 function attrsOf(src: string): Record<string, string> {
   const out: Record<string, string> = {};
