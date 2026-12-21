@@ -616,12 +616,12 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2744,
-   "bytes": 14591742
+   "files": 2745,
+   "bytes": 14598037
   },
   "logo-and-identity/studies": {
-   "files": 2245,
-   "bytes": 11192240
+   "files": 2246,
+   "bytes": 11198535
   },
   "social-content/studies": {
    "files": 2500,
@@ -655,6 +655,14 @@
    "files": 36,
    "bytes": 238666
   },
+  "social-content/craft": {
+   "files": 1559,
+   "bytes": 10288347
+  },
+  "social-campaigns/craft": {
+   "files": 1643,
+   "bytes": 10865700
+  },
   "website/craft": {
    "files": 1682,
    "bytes": 10985868
@@ -663,17 +671,9 @@
    "files": 886,
    "bytes": 6085988
   },
-  "social-content/craft": {
-   "files": 1558,
-   "bytes": 10282052
-  },
   "seo-geo/craft": {
    "files": 950,
    "bytes": 6592361
-  },
-  "social-campaigns/craft": {
-   "files": 1642,
-   "bytes": 10859405
   },
   "ugc-photo-video/craft": {
    "files": 1469,
@@ -10790,6 +10790,15 @@
     ]
    },
    "references": {
+    "ad-captions": {
+     "captions-craft.md": [
+      "Playbook: timed captions for a reel or a story",
+      "Use when a UAE client's video carries speech an...",
+      "408b30333a0c5c37",
+      "studies",
+      6295
+     ]
+    },
     "common": {
      "rv-k-roi-wording.md": [
       "Results wording for a small UAE client",
