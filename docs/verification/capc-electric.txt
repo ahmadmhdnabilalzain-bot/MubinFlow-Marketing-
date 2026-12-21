@@ -1,0 +1,58 @@
+capc-electric: lightning, electric border and electric outline
+(closes BG10)
+Run: 21 December 2026, headless Chromium (Playwright), canvas 2D.
+
+Code: packages/site-runtime/src/fx/electric/ (bolt, border, outline,
+flash, draw, index). Reuses rng from scenes/math and detectEnv from
+capabilities. Nothing in shader-library, fx-distort or site-runtime
+already drew lightning or an electric edge (searched first).
+Page: lab/cap-map/web-c/electric/index.html (entry.ts, run.mjs).
+Case: a UAE EV charging hub page (hero bolt, framed hub card, round
+open-24-hours badge). Re-run: node lab/cap-map/web-c/electric/run.mjs
+
+Tests (vitest, src/fx/electric, 4 files)
+  before the code: 4 files fail, 'Cannot find module', 0 tests run
+  after: 4 files pass, 20 tests pass
+  same seed gives the same branches ........ bolt.test.ts
+  flash rate under three a second .......... flash.test.ts and
+    electric.test.ts (asked every 10 ms for 60 s; the controller's
+    own strike log never holds three in any second)
+  still tier is one frozen bolt ............ electric.test.ts
+    (1 frame, 1 strike, no frame ever scheduled)
+
+Live run, 6 s each, strike requested every 10 ms to push the guard
+  desktop-1440: 1440x900, reduced motion off
+    tier live, strikes 12, peak per second 2
+    bolt frames 360, border 365, outline 365
+    page errors 0, horizontal scroll false, strikes accepted [true,true,true]
+    frames: frames/desktop-1440-1.png, frames/desktop-1440-2.png, frames/desktop-1440-3.png
+  phone-375: 375x812, reduced motion off
+    tier live, strikes 12, peak per second 2
+    bolt frames 360, border 362, outline 362
+    page errors 0, horizontal scroll false, strikes accepted [true,true,true]
+    frames: frames/phone-375-1.png, frames/phone-375-2.png, frames/phone-375-3.png
+  reduced-1440: 1440x900, reduced motion on
+    tier still, strikes 1, peak per second 0
+    bolt frames 0, border 1, outline 1
+    page errors 0, horizontal scroll false, strikes accepted [false,false,false]
+    frames: frames/reduced-1440-1.png, frames/reduced-1440-2.png, frames/reduced-1440-3.png
+
+Reading: live tier never exceeds 2 strikes in any second (limit is
+under 3). Reduced motion gives the still tier: one frozen bolt, the
+border and outline drawn once, no animation frame scheduled, and a
+later strike request is refused. 375 wide has no sideways scroll.
+Files: lab/cap-map/web-c/electric/frames/*.png, run.json.
+
+Found and fixed on the way: the first run showed a peak of 3. Cause:
+strike() read the clock twice, so a slow bolt build shifted the
+logged time, and frame jitter could squeeze three flashes into a
+second. Now one clock read, and the guard window is 1.1 s.
+
+Checks
+  site-runtime, all files: 62 pass, 1 skipped; 1 test fails:
+    tests/post-chain.test.ts (also fails on the base, not touched)
+  tsc --noEmit: clean. tsc -p tsconfig.node.json: 2 errors in
+    tests/web-b-alpha-review.test.ts (also on the base, not touched)
+  node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check:
+    ok
+Spend: none (no fal call; canvas only).
