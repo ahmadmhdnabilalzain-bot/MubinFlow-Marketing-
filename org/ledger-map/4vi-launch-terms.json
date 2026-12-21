@@ -461,5 +461,41 @@
    "tools/no-gemini-arabic.test.mjs"
   ],
   "why": "no key in code; Gemini calls go through the Arabic door"
+ },
+ {
+  "id": "4xg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "inbox only in the host setting, checked by the site run"
+ },
+ {
+  "id": "4xh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "Start reads SITE_APP_URL, checked by the site run"
+ },
+ {
+  "id": "4xi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "owner fact for the site footer"
+ },
+ {
+  "id": "4xj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "own-site review is live, owner-judged (4xe)"
  }
 ]

@@ -27656,6 +27656,51 @@
    "kinds": "all"
   },
   {
+   "id": "L-4xe",
+   "source": {
+    "ledger": "4xe",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for my website i dont want the judge to work. because i ",
+    "wanna be the judge\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Order judgeBy owner; test that no judge seat or floor ",
+    "judge runs; concepts stop at the owner."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xf",
+   "source": {
+    "ledger": "4xf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"and i have gemini key cause you need it\""
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/gemini-leak.test.mjs",
+    "tools/no-gemini-arabic.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

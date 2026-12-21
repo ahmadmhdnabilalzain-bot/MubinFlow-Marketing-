@@ -60,6 +60,22 @@ the website service for every client, so the bug is still fixed.
 5. Do not call any visual good or bad yourself (4tr). Report facts:
    what each concept is, its picture paths, its hard-check results.
 
+## The owner's answers to the client brief's open items
+
+Update jobs/mubinflow-ae-site/docs/client-brief.json openItems to
+answered (no address or secret in any committed file):
+- form inbox (4xg): the code reads the host setting SITE_FORM_INBOX;
+  the value is never committed.
+- Start button (4xh): opens the client app on Render, read from the
+  setting SITE_APP_URL (never hard-coded).
+- footer social accounts (4xi): confirmed as the owner's own.
+- review (4xj): no review window, no silence-means-approve; the owner
+  reviews live. Work fast: send the lead each concept's pictures as
+  soon as it is made (send_message with the picture paths), do not
+  wait for all five.
+- Insurance Brokers wording: not answered yet; use the general wording
+  and list it as still open.
+
 ## Done when
 
 The capture test and the owner-judge test pass; run4.txt is in

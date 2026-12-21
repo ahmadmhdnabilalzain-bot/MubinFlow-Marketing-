@@ -1778,3 +1778,11 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   mubinflow-ae-site, 4wq) is made through the coded flow before the Fable pool
   and whole-code audit. No new build unit starts that is not needed for the site
   or already running.
+- 4xe: for our own site (order mubinflow-ae-site, 4wq, 4xd) no model judges: no
+  creative director seat mark, no floor judge against rival sites, no pass or
+  reject verdict from any model. The flow still makes the concepts and then the
+  site, runs its hard checks (4sd bans, dead links, covered or unclickable
+  controls, console errors, accessibility, speed), and...
+- 4xf: "and i have gemini key cause you need it". The key is saved as a network
+  secret for the Gemini relay (mf-gemini-relay.mubinflow.workers.dev), sent as
+  Authorization Bearer by the proxy; the relay...

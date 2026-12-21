@@ -6,38 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-168 commits touched the pool's map, scope, cards or door in the last day:
+178 commits touched the pool's map, scope, cards or door in the last day:
+- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
+- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
+- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
+  wording
+- Merge w-ads-roi; LEDGER 4xd site first
+- Merge w-review-seo-ads r5; LEDGER 4xc
+- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
+- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
+  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
+- Merge w-logo-scope, w-ad-scripts r2; regen
+- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+  reach an order
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
-- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
-  named
-- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
-- Effects craft: ingests, index, dry run and retrieval file
-- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
-- Review bar: reflow
-- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
-  reading
-- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
-- Fix review bar line length; retrieval prefix
-- Motion craft: short step text for the craft key; regenerate reel segment and
-  pool pages
-- Move more props to enums.md for the new blocks; list the first-day and split
-  inputs
-- Review bar: wording for floating products and hand-over checks
+- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
+- W-PLAN-TRACE: applied rules, script shapes, prompt to plan, media to plan
 
 Ingest journal: 102 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4775 sources, 26383 KB.
+4783 sources, 26429 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 211 KB |
-| craft | 1685 | 10856 KB |
+| craft | 1692 | 10894 KB |
 | taste | 76 | 224 KB |
-| studies | 2691 | 13521 KB |
-| review-bar | 250 | 1290 KB |
-| order-steps | 45 | 282 KB |
+| studies | 2691 | 13523 KB |
+| review-bar | 251 | 1293 KB |
+| order-steps | 45 | 284 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +48,7 @@ Ingest journal: 102 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-2459 (12864 KB) are shared with some services; 537 (2969 KB) are this
+2467 (12909 KB) are shared with some services; 537 (2969 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,8 +68,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 393 KB | 100561 |
-| review | 223 KB | 57030 |
+| make | 394 KB | 100793 |
+| review | 223 KB | 57064 |
 | plan | 185 KB | 47410 |
 | study | 533 KB | 136362 |
 | all | 180 KB | 45959 |

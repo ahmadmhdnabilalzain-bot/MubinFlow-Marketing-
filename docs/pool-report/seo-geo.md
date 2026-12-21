@@ -5,7 +5,14 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-132 commits touched the pool's map, scope, cards or door in the last day:
+178 commits touched the pool's map, scope, cards or door in the last day:
+- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
+- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
+- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
+  wording
+- Merge w-ads-roi; LEDGER 4xd site first
+- Merge w-review-seo-ads r5; LEDGER 4xc
+- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
 - Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
   gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
 - Merge w-logo-scope, w-ad-scripts r2; regen
@@ -14,14 +21,6 @@ token is counted as four characters unless a line says it was measured.
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
 - Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 - W-PLAN-TRACE: applied rules, script shapes, prompt to plan, media to plan
-- Sound craft set ingested for the video services; sound plan test, dry run,
-  retrieval check
-- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
-  named
-- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
-- Effects craft: ingests, index, dry run and retrieval file
-- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
-- Review bar: reflow
 
 Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 

@@ -4103,3 +4103,19 @@ The owner's words are in
   (mf-gemini-relay.mubinflow.workers.dev), sent as Authorization Bearer
   by the proxy; the relay answers 200. No key in code or chat. 4mn
   (Gemini never touches Arabic) still holds.
+- **4xg** (2026-12-21) Owner gave the inbox for the mubinflow.ae form.
+  Rule: the address lives only outside the repository (lab/private and
+  the host setting SITE_FORM_INBOX); code reads the setting by name.
+- **4xh** (2026-12-21) Owner: "the start button should open the render
+  app link." Rule: the site's Start button opens the client app on
+  Render, read from the setting SITE_APP_URL (staging today, the live
+  service at launch), never hard-coded.
+- **4xi** (2026-12-21) Owner: "yea all social accounts are mine". The
+  four footer social accounts (shown in Zernio under the owner's company
+  name) are confirmed as the owner's own for mubinflow.ae.
+- **4xj** (2026-12-21) Owner, on a review window for his own site:
+  "working days? we will finish in an hour come on". Rule: for order
+  mubinflow-ae-site there is no review window and no silence-means-
+  approve; the owner reviews live as each concept arrives, and the
+  site work starts now, in parallel with the last running units
+  (changes 4xd's wait for a green suite, for this order only).
