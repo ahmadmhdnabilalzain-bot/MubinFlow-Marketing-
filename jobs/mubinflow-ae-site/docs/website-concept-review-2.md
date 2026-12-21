@@ -1,102 +1,94 @@
 VERDICT: changes-asked
 
-Nine of the ten earlier points are fixed. One is not fixed: point 4, the
-statement of council-2. The council stands and no re-sit is asked; the
-open point is one field the maker can correct. This revision brings in no
-new fault and breaks no signed fact.
+Nine of the eleven earlier points are fixed, and point 9 is fixed in its own
+field. Point 6 is still open, and the revision introduced one new mismatch.
+Both are wording changes on concept `card-s-3` and in `sourcesRead`. The
+picked idea stands, and the page is now a whole page.
 
 ## Earlier points
 
-### council-1, The Mechanism
+1. **Whole page in `layout`: fixed.** It runs from header to footer, one job
+   per section, with both product tours and the Products row.
+2. **Header routes: fixed.** Products leads to the Home row, and each card
+   leads to its product's page. Marketing keeps its own page and link.
+3. **Logo on the dark ground: fixed.** The paper wordmark is named, and the
+   picture leaves clear space for the official file.
+4. **Hero composition: fixed.** There are three equal columns, a four-line
+   headline, named front screens and a stated reading order. At 48 px the
+   headline fits its column.
+5. **Insurance Brokers demo label: fixed.** It is in `heroTreatment`,
+   `layout` and `pagePicture.prompt`, outside the image.
+6. **Marketing screens, origin and label: not fixed.** See change A.
+7. **Motion: fixed.** Both products move in turn, on listed screens only.
+   Reduced motion, phone and Arabic are stated, and scroll stays native.
+8. **Yellow doing two jobs: fixed.** It is now a small dot on the Live mark
+   and the fill of the main button.
+9. **Ownable device: fixed in `lookAndFeel`.** The wordmark's dash is a real
+   brand idea, and the surface roles and spacing are set. The picture does
+   not show it yet: see change B.
+10. **Arabic and phone: fixed.** Sizes, line height, mirrored sides and phone
+    order are stated. Font weights and the Arabic wording belong to the page
+    design and site copy.
+11. **Picture prompt: fixed.** The lettering ban covers screen surfaces only,
+    the lead is word for word, and blank surfaces cast no reflection. Every
+    section is drawn.
 
-1. `leadBelief`: fixed. It now reads "present itself as one precision
-   mechanism" and carries the council's idea.
-2. `heroTreatment` and `lookAndFeel`: fixed.
-   - Both fields now describe machined brushed and polished graphite with
-     engraved edges and no glass.
-   - The page-picture prompt says "all metal, no glass", which matches.
+## Changes asked
 
-### council-2, The Line
+**A. Label the Marketing screens as demo data (earlier point 6, still open).**
 
-3. `distinct.name`: fixed. The concept is now "The Line" and keeps no
-   textile word.
-4. Left over from a bilingual-axis concept: partly fixed.
-   - `leadBelief` is fixed. It now rests on one unbroken line from
-     enquiry to report.
-   - `angle` is fixed. It no longer says "in both scripts".
-   - `motion` is fixed. On the Arabic page the line draws in from the
-     right, with the stations on the right.
-   - `statement` is not fixed. It still reads S5, and the maker's note
-     keeps it "as the council gave it". S5 says English and Arabic carry
-     equal weight. This page acts out a single line of work from first
-     enquiry to final report, so S5 is not the statement it performs.
-     - Rule: 4qh, the concept holds one idea throughout.
-     - Change: set `statement` to S1 (the whole company, ahead of its
-       field) or to S4 (the platform engineered, motion guiding the eye).
-       S4 fits the line that draws itself down the page.
-5. `heroTreatment`: fixed.
-   - The columns are now frosted paper-toned ribs, matte, with no glass.
-   - The prompt adds "no glass, no caustics".
+The order already answers what the document leaves open. It records the
+Marketing screens, after the brief, as "real screens of the live app, demo
+with fictional data". The document calls their origin an open item and makes
+the label conditional. The first screen would then label one product's data as
+fictional and leave the other's looking real.
 
-### council-3, One Standard
+- `sourcesRead`, client-brief entry: replace "those screens come from the
+  owner's pick" with "those screens were recorded on the order after the
+  brief".
+- `sourcesRead`, product-screen-inventory entry: replace the open-item
+  sentence with "The Marketing screens were recorded on the order after the
+  brief: real screens of the live app, demo with fictional data."
+- `productAndWork`: end the Marketing sentence at "same label beside them".
+  Delete "if the inventory records example data".
+- `layout`, line 4: "Both products' screens carry Example: demo with
+  fictional data beside them".
+- `heroTreatment`: this version stays under 400 characters:
 
-6. `motion` and `lookAndFeel`: fixed. Both now state the Arabic page:
-   - the camera crosses the slab from right to left;
-   - the slab is mirrored and the light comes from the upper right;
-   - the grid reads from the right;
-   - the pad sits at the front right.
+  > Left: MubinFlow - Insurance Brokers, broker-home in front,
+  > company-fleet, company-medical, client-claims behind. Middle: headline
+  > in four lines, lead, both actions. Right: MubinFlow - Marketing,
+  > marketing-content-calendar in front, marketing-concepts behind. Equal
+  > height. Each group: Live mark, label Example: demo with fictional data
+  > beside it. Read: headline, screens, actions.
 
-   The layout rows say the same.
-7. Lead count: fixed. Counted on spaces, the message is 30 words, as
-   stated.
+- `pagePicture.prompt`: change "beside the Insurance Brokers group" to
+  "beside each group". In the Marketing section, add "same label" after the
+  two surfaces.
 
-### council-4, One Record
+**B. Draw the dash device in the picture (new, introduced by the revision).**
 
-8. `headline`, `centralIdea`, `angle` and `message`: fixed.
-   - "Your whole team on one record." speaks for the whole company.
-   - The three views now sit inside "In MubinFlow - Insurance Brokers",
-     both in the lead and on the hero label.
-   - The lead counts 31 words, as stated.
+`lookAndFeel` now says the wordmark's dash runs through every section as a
+hairline ending in the product name. `pagePicture.prompt` never asks for it,
+so the picture would leave out the one device that makes the page ours.
 
-### council-5, Built in Dubai
+- `pagePicture.prompt`: add "#5B6471 hairline leads to each heading."
+- The prompt is close to its 2000-character limit. Make room by cutting
+  "fine grain, ", "of any blank surface" and "again".
 
-9. `centralIdea` and eyebrow: fixed.
-   - The idea now reads "a platform for the whole country" and claims no
-     official status.
-   - The eyebrow now reads "From Dubai, one system for each sector".
-10. `lookAndFeel` and `heroTreatment`: fixed. Both now say one graphite
-    relief globe under one raking light. The lead counts 22 words, as
-    stated.
+## Staying inside the gates
 
-## Checked against the signed facts and the revision
-
-- Product names and statuses match the suite record in all five:
-  - two live, each with a Live mark that names it;
-  - six marked Coming soon, all six named on the first screen;
-  - every card opens its own product page.
-- Actions:
-  - "Start MubinFlow - Marketing" opens the client app.
-  - "Book a MubinFlow - Insurance Brokers demo" opens Contact with the
-    product chosen.
-- Footer: the three lines appear word for word, with Privacy and Terms and
-  no TRN.
-- Brand: each palette carries all seven kept colours. The wordmark choice
-  fits each ground.
-- Sector patterns: each concept names one from the list.
-- Wording: no price, no promised result and no AI wording.
-- Contrast: each named text colour on its ground meets AA, including
-  #5B6471 on #F4F6F8 at about 5.5:1.
-- Material worlds now hold apart: machined metal, light on paper, a
-  photographed still life, glass panes carrying the real screen, and a
-  relief globe. This meets 4rf.
-
-Once council-2's `statement` is corrected, the set is ready to approve.
+- Leave the idea fields, `statement`, `screenIds`, `status`, `logo`, `id` and
+  `palette` untouched.
+- Keep the `corrections` entries for `heroTreatment` and `layout` in step
+  with the new wording.
+- Neither change adds a product, a figure, a price or a claim.
 
 ---
 
 Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
-Model: claude-opus-5-5
-Tokens: 235402 in, 4288 out, 0 thinking
-Cost: USD 0.6808
+Model: claude-opus-5-6
+Tokens: 207385 in, 5456 out, 0 thinking
+Cost: USD 0.4587
