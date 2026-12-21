@@ -1018,5 +1018,117 @@
       "(for example yourname.ae). Please correct it on your order ",
       "page and we will hand the site over straight after."
     ]
+  },
+  "site-forms": {
+    "name": "Full name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "message": "Your message",
+    "send": "Send",
+    "trap": "Leave this empty",
+    "consent": [
+      "I agree that {business} may use my name, email address and phone ",
+      "number to reply to this enquiry and follow it up. I can ask them ",
+      "to stop at any time."
+    ],
+    "received": "Thank you. We have your message and will reply soon.",
+    "noConsent": "Please tick the box to agree before sending.",
+    "invalid": [
+      "Some details are missing or not valid. Please check them and ",
+      "send again."
+    ],
+    "spam": "We could not accept this message.",
+    "held": [
+      "We could not pass your message on just now. Please send it again ",
+      "in a few minutes."
+    ],
+    "wrongForm": "This form is not available."
+  },
+  "site-booking": {
+    "sun": "Sunday",
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday",
+    "sat": "Saturday",
+    "jan": "January",
+    "feb": "February",
+    "mar": "March",
+    "apr": "April",
+    "may": "May",
+    "jun": "June",
+    "jul": "July",
+    "aug": "August",
+    "sep": "September",
+    "oct": "October",
+    "nov": "November",
+    "dec": "December",
+    "when": "{day}, {span} UAE time (UTC+4)",
+    "hello": "Hello {name},",
+    "confirmedSubject": "Your booking is confirmed",
+    "confirmedLead": "Your booking is confirmed for",
+    "confirmedLinks": "Need a different time?",
+    "changedSubject": "Your booking has moved",
+    "changedLead": "Your booking has moved to",
+    "changedLinks": "Need another change?",
+    "cancelledSubject": "Your booking is cancelled",
+    "cancelledLead": "Your booking is cancelled. It was set for",
+    "heldSubject": "We have your request",
+    "heldLead": "We hold this time for you, and will confirm it shortly:",
+    "heldLinks": "You can already change or cancel it:",
+    "change": "Change",
+    "cancel": "Cancel"
+  },
+  "site-blog": {
+    "blog": "Blog"
+  },
+  "site-shop": {
+    "add": "Add to cart",
+    "total": "Total",
+    "name": "Full name",
+    "phone": "UAE mobile",
+    "emirate": "Emirate",
+    "address": "Delivery address",
+    "pay": "Pay on the secure page",
+    "refund": "Refund policy",
+    "delivery": "Delivery",
+    "cart": "Your cart",
+    "aed": "AED",
+    "abu-dhabi": "Abu Dhabi",
+    "dubai": "Dubai",
+    "sharjah": "Sharjah",
+    "ajman": "Ajman",
+    "umm-al-quwain": "Umm Al Quwain",
+    "ras-al-khaimah": "Ras Al Khaimah",
+    "fujairah": "Fujairah"
+  },
+  "fx-globe": {
+    "label": "Map of the UAE with pins and arcs between its emirates"
+  },
+  "fx-tactile": {
+    "digits": "0123456789",
+    "holdHint": "Hold Enter or press and hold for {s} seconds",
+    "holdDone": "Confirmed",
+    "holdCancel": "Cancelled, hold for longer",
+    "slideHint": "Use the arrow keys to slide to the end",
+    "slideDone": "Confirmed",
+    "switchOn": "On",
+    "switchOff": "Off",
+    "scrubHint": "Drag, use the arrow keys, or type a number"
+  },
+  "fx-webcam": {
+    "on": "Turn on camera",
+    "off": "Turn off camera",
+    "again": "Take another",
+    "note": "Your picture stays on this device. Nothing is recorded or sent.",
+    "label": "Your camera picture drawn as a grid of squares",
+    "stillLabel": "A sample picture drawn as a grid of squares",
+    "idle": "Showing a sample picture. The camera is off.",
+    "asking": "Waiting for your answer in the browser...",
+    "live": "The camera is on.",
+    "snapshot": "One picture taken. The camera is off.",
+    "denied": "The camera was not allowed. Showing a sample picture.",
+    "unavailable": "No camera is available. Showing a sample picture."
   }
 }
