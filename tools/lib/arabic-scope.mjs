@@ -46,6 +46,7 @@ export const RULES = [
     'briefing output check detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
+  S('tools/lib/cards-expand-standin.mjs', 'rehearsal stand-in, no client'),
   I('org/visual-evidence.json',
     'rival page titles quoted as evidence; no client sees it'),
   S('tools/live/web-b-reach/order.mjs', 'a made-up client in a live run'),

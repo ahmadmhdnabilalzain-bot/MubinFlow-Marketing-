@@ -79,10 +79,15 @@ test('a paid expansion is held until the owner lifts 4ua', () => {
 
 /** The order with one Marketing screen registered, or none. */
 function withScreen(file, on) {
-  if (!on) return;
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // the live order records its own screens: each case sets its own
+  if (!on) {
+    fs.writeFileSync(file, JSON.stringify({ ...order,
+      screenAssets: undefined }));
+    return;
+  }
   const shot = path.join(path.dirname(file), 'marketing-home.png');
   fs.writeFileSync(shot, 'png');
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   order.screenAssets = [{ id: 'marketing-home',
     product: 'MubinFlow - Marketing', file: shot }];
   fs.writeFileSync(file, JSON.stringify(order));

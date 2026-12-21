@@ -28630,6 +28630,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-4ys",
+   "source": {
+    "ledger": "4ys",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont put limits on cost. we still didnt launch and i ",
+    "wanna know exactly what is going on.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/claude-uncapped.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

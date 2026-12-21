@@ -98,8 +98,10 @@ test('4rd: no flow file writes a sign-off record or a person seat', () => {
     .filter((f) => f.endsWith('.mjs'));
   const hits = files.filter((f) => /kind: 'sign-off'/.test(
     fs.readFileSync(path.join(root, f), 'utf8')));
-  // the client's typed word, the make loop and a test kit: nowhere else
-  assert.deepEqual(hits.sort(), ['tools/lib/make-signoff.mjs',
+  // the client's typed word, the make loop and a test kit: nowhere else;
+  // expand-hold names the step a lift is read for and records no sign-off
+  assert.deepEqual(hits.sort(), ['tools/lib/expand-hold.mjs',
+    'tools/lib/make-signoff.mjs',
     'tools/lib/make-testkit.mjs',
     'tools/lib/visual-flow-make.mjs']);
   for (const f of ['tools/lib/step-loop.mjs', 'tools/lib/make-util.mjs',

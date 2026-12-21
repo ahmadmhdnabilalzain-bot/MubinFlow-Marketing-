@@ -1925,3 +1925,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yr: no agent file, setting or code default names a 5.5 Sonnet or Opus model
   for a new run; price rows of 5.5 stay, to cost past runs. This replaces the
   last sentence of 4yp.
+- 4ys: no money limit stands on any work before launch, a worker's brief
+  included (4ui, 4xx widened); the lead reports in plain words what is running,
+  what is finished, what is stuck and what was spent.
