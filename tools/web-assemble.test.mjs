@@ -209,3 +209,14 @@ test('the order\'s files reach the maker as data; the block list does '
   assert.ok(!n.includes('fluid-ink'));
   assert.match(fileNotes([]), /holds no files/);
 });
+
+test('the bundle resolves the physics engine from the runtime install',
+  async () => {
+    const { bundle } = await import('./lib/web-bundle.mjs');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rapier-'));
+    fs.writeFileSync(path.join(dir, 'sim.ts'), 'import R from '
+      + '"@dimforge/rapier3d-compat"; export const r = R;\n');
+    const code = await bundle(`import { r } from ${JSON.stringify(
+      path.join(dir, 'sim.ts'))}; console.log(r);`);
+    assert.ok(code.length > 100000, 'the engine is in the bundle');
+  });

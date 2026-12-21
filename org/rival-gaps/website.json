@@ -4516,12 +4516,14 @@
     "docs/plan/cap-map/web-b.md row L13."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cm-b-loader: docs/verification/cm-b-loader.txt."
+    "Closed 2026-12-21: loader-intro has a page-runtime adapter",
+    "(tools/lib/web-runtime/web-b), is placed by a real website order",
+    "through the coded flow and mounts in Chromium; proof:",
+    "docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-loader",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/web-adapt.txt"
   },
   {
    "id": "website.lusion.cap06",
@@ -4571,9 +4573,10 @@
     "docs/plan/cap-map/web-b.md row L18."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cm-b-ar: docs/verification/cm-b-ar.txt."
+    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
+    "script (model-viewer) that the page's one-script policy and the",
+    "450 KB runtime cap do not allow, and an order holds no usdz file;",
+    "see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-ar",
    "status": "open"
@@ -4625,9 +4628,9 @@
     "docs/plan/cap-map/web-b.md row I04."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cm-b-msdf: docs/verification/cm-b-msdf.txt."
+    "Open, condition 2 of 4vy: MSDF text needs a signed-distance",
+    "font atlas and a text shaper file; an order holds neither, and no",
+    "coded step makes them; see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-msdf",
    "status": "open"
@@ -4764,9 +4767,9 @@
     "docs/plan/cap-map/web-b.md row I10."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cm-b-audio: docs/verification/cm-b-audio.txt."
+    "Open, condition 2 of 4vy: the audio bed needs a manifest of",
+    "sound files and a visible toggle; an order holds no sound file and",
+    "no coded step makes one; see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-audio",
    "status": "open"
@@ -4791,12 +4794,14 @@
     "docs/plan/cap-map/web-b.md row A03."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cm-b-keys: docs/verification/cm-b-keys.txt."
+    "Closed 2026-12-21: keys-scroll has a page-runtime adapter",
+    "(tools/lib/web-runtime/web-b), is placed by a real website order",
+    "through the coded flow and mounts in Chromium; proof:",
+    "docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-keys",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/web-adapt.txt"
   },
   {
    "id": "website.apple.cap02",
@@ -4873,9 +4878,10 @@
     "docs/plan/cap-map/web-b.md row A07."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cm-b-ar: docs/verification/cm-b-ar.txt."
+    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
+    "script (model-viewer) that the page's one-script policy and the",
+    "450 KB runtime cap do not allow, and an order holds no usdz file;",
+    "see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-ar",
    "status": "open"

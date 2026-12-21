@@ -192,25 +192,33 @@ test('a block offers Arabic only once the gate has attested its words',
       assert.ok(!offers || !open.length,
         `${id}: offers ar but ${open.join(', ')} is not gated (4me)`);
     }
-    // the words files of the effects are queued, not gated, so
-    // none of the blocks offers ar today
-    assert.ok(mine.some((f) => ruleOf(f)?.kind === 'queued'));
+    // every fx file that holds Arabic has a scope rule
+    const unruled = mine.filter((f) => !ruleOf(f));
+    assert.ok(mine.every((f) => ruleOf(f)),
+      `fx files with Arabic but no scope rule: ${unruled.join(', ')}`);
   });
 
-test('a mount may be any element and may sit inside another mount',
+test('a mount may be any element', async () => {
+  const html = pageOf([], '<nav data-mf-block="nav-fx" data-mf-props='
+    + '\'{"mode":"dock"}\'><a href="#a">The roast</a></nav>'
+    + mountOf('bg-liquid'));
+  const a = await run(html);
+  assert.equal(a.ok, true, JSON.stringify(a.faults));
+  assert.deepEqual([...a.blocks].sort(), ['bg-liquid', 'nav-fx']);
+  for (const id of a.blocks) {
+    assert.match(a.html, new RegExp(`<[a-z0-9]+[^>]*data-mf-block="${id}"`
+      + '[^>]*\\sdata-mf-at'), `${id} was not placed`);
+  }
+  assert.match(a.html, /<\/nav>/);
+});
+
+test('a mount inside another mount fallback is refused in words',
   async () => {
-    const html = pageOf([], '<nav data-mf-block="nav-fx" data-mf-props='
-      + '\'{"mode":"dock"}\'><a href="#a">The roast</a></nav>'
-      + mountOf('bg-liquid').replace('<h2>Roasted on Thursday</h2>',
-        '<h2 data-mf-block="text-cycle">Roasted on Thursday</h2>'));
+    const html = pageOf([], mountOf('bg-liquid').replace(
+      '<h2>Roasted on Thursday</h2>',
+      '<h2 data-mf-block="text-cycle">Roasted on Thursday</h2>'));
     const a = await run(html);
-    assert.equal(a.ok, true, JSON.stringify(a.faults));
-    assert.deepEqual([...a.blocks].sort(),
-      ['bg-liquid', 'nav-fx', 'text-cycle']);
-    for (const id of a.blocks) {
-      assert.match(a.html, new RegExp(`<[a-z0-9]+[^>]*data-mf-block="${id}"`
-        + '[^>]*\\sdata-mf-at'), `${id} was not placed`);
-    }
-    assert.match(a.html, /<\/nav>/);
-    assert.match(a.html, /Roasted on Thursday<\/h2>/);
+    assert.equal(a.ok, false, 'a nested mount must be refused');
+    assert.match(JSON.stringify(a.faults),
+      /placed inside its fallback; place blocks side by side/);
   });

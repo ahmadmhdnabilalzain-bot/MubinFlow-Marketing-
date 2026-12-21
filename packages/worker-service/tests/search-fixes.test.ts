@@ -75,7 +75,10 @@ describe("shown first, approved, then applied", () => {
     expect(s.shown[0]).toMatchObject({ kind: "title", before: "About us",
       after: "New", finding: "title-missing" });
     expect(s.shown[0].title.en).toBeTruthy();
-    expect(s.shown[0].title.ar).toBeTruthy();
+    // the group has its passing Arabic gate record (4me): the Arabic
+    // line is Arabic, not the English standing in its place
+    expect(s.shown[0].title.ar).toMatch(/[\u0600-\u06FF]/);
+    expect(s.shown[0].title.ar).not.toBe(s.shown[0].title.en);
     expect(posts(x.r)).toHaveLength(0);
     expect(x.r.fake.db.get("page:1")!.title.raw).toBe("About us");
   });

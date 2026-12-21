@@ -38906,21 +38906,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3296",
-   "file": "org/knowledge-map.json",
-   "line": 3296,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-pool.json:10652",
    "file": "org/knowledge-pool.json",
    "line": 10652,
@@ -40263,42 +40248,12 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:787",
+   "id": "org/ledger-debt.json:758",
    "file": "org/ledger-debt.json",
-   "line": 787,
-   "words": [
-    "\"plan\": \"capability map marks only these exceptions; test ",
-    "refuses others\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:892",
-   "file": "org/ledger-debt.json",
-   "line": 892,
+   "line": 758,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:933",
-   "file": "org/ledger-debt.json",
-   "line": 933,
-   "words": [
-    "\"plan\": \"pre-make gate in every make tool; banned paths ",
-    "removed\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41510,48 +41465,6 @@
    ]
   },
   {
-   "id": "org/social-client-lines.json:4",
-   "file": "org/social-client-lines.json",
-   "line": 4,
-   "words": [
-    "\"languages (LEDGER 4rs). Plain words: no id, no rule ",
-    "number, never\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/social-client-lines.json:108",
-   "file": "org/social-client-lines.json",
-   "line": 108,
-   "words": [
-    "\"and a short guide on using them. We make your content; we ",
-    "do not \","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/social-client-lines.json:206",
-   "file": "org/social-client-lines.json",
-   "line": 206,
-   "words": [
-    "\"We make your content; we do not post it. Every post is ",
-    "yours to \","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
    "id": "org/step-record.json:38",
    "file": "org/step-record.json",
    "line": 38,
@@ -42121,9 +42034,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:1634",
+   "id": "org/web-blocks.json:1668",
    "file": "org/web-blocks.json",
-   "line": 1634,
+   "line": 1668,
    "words": [
     "\"never hides it.\""
    ],
@@ -42135,9 +42048,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:1812",
+   "id": "org/web-blocks.json:1846",
    "file": "org/web-blocks.json",
-   "line": 1812,
+   "line": 1846,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -42149,9 +42062,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4490",
+   "id": "org/web-blocks.json:4524",
    "file": "org/web-blocks.json",
-   "line": 4490,
+   "line": 4524,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],

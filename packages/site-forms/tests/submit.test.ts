@@ -2,6 +2,8 @@
 // connectors run on recorded stand-ins for HubSpot and Mailgun.
 import { describe, expect, it } from "vitest";
 import { spec, post, world, upserted, DOMAIN } from "./kit";
+import { clientLine }
+  from "../../../org/client-arabic/lines";
 
 const text = (r: { body?: Uint8Array } | undefined) =>
   new TextDecoder().decode(r?.body ?? new Uint8Array());
@@ -27,7 +29,7 @@ describe("submit to the CRM", () => {
     const ar: any = await w.form.submit(post({ lang: "ar",
       email: "huda@customers.example", name: "هدى القاسمي" }));
     expect(en.notice).toMatch(/^Thank you/);
-    expect(ar.notice).toMatch(/شكرًا/);
+    expect(ar.notice).toBe(clientLine("site-forms.received").ar);
   });
 });
 

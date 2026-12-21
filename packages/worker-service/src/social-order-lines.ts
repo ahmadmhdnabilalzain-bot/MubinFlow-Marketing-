@@ -1,13 +1,16 @@
 // What the client of a social content order reads (LEDGER 4rs): both
-// languages from org/social-client-lines.json, one place, with the
-// `{slot}` words filled. A missing line or an unfilled slot throws, so
-// no message leaves with a hole in it.
-import data from "../../../org/social-client-lines.json";
+// languages from the `social` group of the client Arabic store
+// (org/client-arabic/), with the `{slot}` words filled. The Arabic is
+// shown once the group has its gate record (4me); until then the client
+// reads the English. A missing line or an unfilled slot throws, so no
+// message leaves with a hole in it.
+import { marketingClientLine } from "@payroll/contract";
 
 export type Words = { en: string; ar: string };
-type Line = string | readonly string[];
-type Lines = Record<string, { en: Line; ar: Line }>;
-const LINES = data.lines as unknown as Lines;
+
+const IDS = ["intake", "payment", "making", "preview", "reminder",
+  "silence", "revising", "revised", "revision-used", "delivery", "done",
+  "hold", "busy-revising", "busy-approved"] as const;
 
 const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
@@ -27,20 +30,22 @@ const word = (n: string, v: string | number, lang: "en" | "ar") =>
   n === "day" ? dayIn(String(v), lang)
     : n === "platform" ? NAMES[String(v)] ?? String(v) : String(v);
 
-const join = (l: Line) => typeof l === "string" ? l : l.join("");
+type Vars = Readonly<Record<string, string | number>>;
 
 /** The line `id` in both languages, its slots filled from `vars`. */
-export function socialLine(id: string,
-  vars: Readonly<Record<string, string | number>> = {}): Words {
-  const row = LINES[id];
-  if (!row) throw new Error(`no social line ${id}`);
-  const fill = (l: Line, lang: "en" | "ar") => join(l).replace(
-    /\{(\w+)\}/g, (_m, n: string) => {
-      const v = vars[n];
-      if (v === undefined) throw new Error(`social line ${id}: no ${n}`);
-      return word(n, v, lang);
-    });
-  return { en: fill(row.en, "en"), ar: fill(row.ar, "ar") };
+export function socialLine(id: string, vars: Vars = {}): Words {
+  if (!(IDS as readonly string[]).includes(id)) {
+    throw new Error(`no social line ${id}`);
+  }
+  const fill = (lang: "en" | "ar") => Object.fromEntries(Object.entries(
+    vars).map(([n, v]) => [n, word(n, v, lang)]));
+  const key = `social.lines.${id}`;
+  const e = marketingClientLine(key, fill("en"));
+  const hole = /\{(\w+)\}/.exec(e.en);
+  if (hole) throw new Error(`social line ${id}: no ${hole[1]}`);
+  // Arabic day words only go where the Arabic is shown
+  return { en: e.en, ar: e.ar === e.en ? e.en
+    : marketingClientLine(key, fill("ar")).ar };
 }
 
-export const socialLineIds = (): string[] => Object.keys(LINES);
+export const socialLineIds = (): string[] => [...IDS];

@@ -3,6 +3,7 @@
 // when, whether it is paid or approved, and the revision rounds used.
 // Fact corrections are not rounds (4rl). The close marks the order's
 // record closed, so the order job runs no further step.
+import { marketingClientLine } from "@payroll/contract";
 import { logoState, roundsUsed, CLIENT_STEPS, type LogoEvent }
   from "./logo-order";
 import type { LogoEvents } from "./logo-ports";
@@ -13,17 +14,8 @@ export type LogoFacts = { order: string; paid: boolean; waiting: boolean;
   owes?: Words; waitingSince: string; lastClientActionAt: string;
   approved: boolean; roundsUsed: number; lastRoundAt?: string };
 
-const ASK: Record<string, Words> = {
-  "intake": { en: "answer our questions about your business",
-    ar: "الإجابة عن أسئلتنا حول نشاطك" },
-  "brief-confirm": { en: "confirm your brief",
-    ar: "تأكيد ملخص طلبك" },
-  "payment": { en: "complete your payment",
-    ar: "إتمام الدفع" },
-  "pick": { en: "pick your logo", ar: "اختيار شعارك" },
-  "review": { en: "approve your logo kit or tell us what to change",
-    ar: "اعتماد حقيبة شعارك أو إخبارنا بما نغيّره" },
-};
+const ASK = (step: string): Words =>
+  marketingClientLine(`logo-watch.${step}`);
 
 const stamp = (e: LogoEvent | undefined, fallback: string) =>
   e && "at" in e ? e.at : fallback;
@@ -46,7 +38,7 @@ export function logoOrderWatch(ev: LogoEvents, records: ServiceRecords,
         const rounds = list.filter((e) => e.kind === "revision-asked"
           && e.matter === "taste");
         out.push({ order, paid: list.some((e) => e.kind === "paid"),
-          waiting: asks, ...(asks ? { owes: ASK[st.step]! } : {}),
+          waiting: asks, ...(asks ? { owes: ASK(st.step) } : {}),
           waitingSince: seen.since, lastClientActionAt: seen.since,
           approved: list.some((e) => e.kind === "accepted"),
           roundsUsed: roundsUsed(list),

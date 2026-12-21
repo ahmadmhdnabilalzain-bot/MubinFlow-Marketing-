@@ -1419,6 +1419,40 @@
               "native",
               "motion"
             ]
+          },
+          "tracks": {
+            "type": "array",
+            "maxItems": 12,
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "default": ""
+                },
+                "stops": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "at": {},
+                      "look": {
+                        "type": "object"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "anchors": {
+            "type": "object",
+            "default": {}
           }
         },
         "additionalProperties": false

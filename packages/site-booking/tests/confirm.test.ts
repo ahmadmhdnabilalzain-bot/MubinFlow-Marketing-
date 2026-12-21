@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { MON, rig, who } from "./kit";
 import { MIN_MS } from "../src/uaetime";
+import { clientGroupShown, clientLine, filedArabic }
+  from "../../../org/client-arabic/lines";
 
 describe("confirmation and links", () => {
   it("confirms in English with change and cancel links", async () => {
@@ -21,9 +23,12 @@ describe("confirmation and links", () => {
     const r = await svc.book({ start: MON, ...who, lang: "ar" });
     if (!r.ok) throw new Error("setup");
     expect(r.message.dir).toBe("rtl");
-    expect(r.message.subject).toBe("تم تأكيد حجزك");
-    expect(r.message.body).toContain("الاثنين 21 ديسمبر 2026");
-    expect(r.message.body).toContain("بتوقيت الإمارات");
+    expect(r.message.subject).toBe(
+      clientLine("site-booking.confirmedSubject").ar);
+    expect(r.message.body).toContain(`${clientLine("site-booking.mon").ar} 21 `
+      + `${clientLine("site-booking.dec").ar} 2026`);
+    expect(r.message.body).toContain(
+      clientLine("site-booking.when", { day: "d", span: "s" }).ar.slice(4));
     expect(r.message.body).toContain("/booking/tok1/change");
   });
 
@@ -70,5 +75,13 @@ describe("confirmation and links", () => {
     const r = await svc.book({ start: MON, ...who });
     if (!r.ok) throw new Error("setup");
     expect(r.message.body).not.toMatch(/AED|price|\$|درهم|سعر/i);
+  });
+});
+
+describe("until the gate passes", () => {
+  it("the client reads the English where Arabic is not yet gated", () => {
+    const l = clientLine("site-booking.mon");
+    const shown = clientGroupShown("site-booking.mon");
+    expect(l.ar).toBe(shown ? filedArabic("site-booking.mon") : l.en);
   });
 });

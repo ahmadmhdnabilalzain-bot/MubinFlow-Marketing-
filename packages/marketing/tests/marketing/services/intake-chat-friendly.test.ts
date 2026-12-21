@@ -3,7 +3,8 @@
 // directions" is a normal answer, and confirming is one click or a
 // short yes in either language, with a friendly refusal otherwise.
 import { describe, expect, it } from "vitest";
-import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
+import { MARKETING_INTAKE_SERVICES, marketingClientArabicShown }
+  from "@payroll/contract";
 import {
   marketingChatMissing, marketingChatProblems, marketingIntakeSet,
   marketingIsConfirmWord,
@@ -114,7 +115,8 @@ describe("three directions", () => {
       const q = marketingIntakeSet(s).stages.flatMap((x) => x.questions)
         .find((x) => x.id === "references");
       expect(q?.en.join(" ")).toContain("show me three directions");
-      expect(q?.ar.join(" ")).toContain("ثلاثة اتجاهات");
+      expect(q?.ar.join(" ")).toContain(marketingClientArabicShown(
+        `intake-${s}`) ? "ثلاثة اتجاهات" : "three directions");
     }
   });
   it("lets a client with no references go on", async () => {

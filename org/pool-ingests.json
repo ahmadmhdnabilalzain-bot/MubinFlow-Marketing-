@@ -2227,113 +2227,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/web-blocks/SKILL.md",
-   "sha": "248e64d5015c5bf1",
-   "service": "website",
-   "services": [
-    "website"
-   ],
-   "segment": "craft",
-   "date": "2026-12-21",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "prefixChanged": [
-    "website"
-   ]
-  },
-  {
-   "file": "skills/web-blocks/embed.md",
-   "sha": "488807d7d35ada30",
-   "service": "website",
-   "services": [
-    "website"
-   ],
-   "segment": "craft",
-   "date": "2026-12-21",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "prefixChanged": [
-    "website"
-   ]
-  },
-  {
-   "file": "skills/web-blocks/pictures.md",
-   "sha": "1975ce64cc219ce9",
-   "service": "website",
-   "services": [
-    "website"
-   ],
-   "segment": "craft",
-   "date": "2026-12-21",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "prefixChanged": [
-    "website"
-   ]
-  },
-  {
    "file": "skills/web-blocks/placeable.md",
-   "sha": "901774809e8f9593",
+   "sha": "a582f0ae09092c3b",
    "service": "website",
    "services": [
     "website"
@@ -2342,7 +2237,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 17570,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -2367,8 +2262,8 @@
    ]
   },
   {
-   "file": "skills/web-blocks/embed.md",
-   "sha": "e62cc777686b3ce9",
+   "file": "skills/web-blocks/scroll.md",
+   "sha": "f37cfcd7a2775c7b",
    "service": "website",
    "services": [
     "website"
@@ -2377,7 +2272,7 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 0,
+    "2": 17570,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -2397,7 +2292,9 @@
     "8": 0,
     "10": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website"
+   ]
   },
   {
    "file": "skills/web-blocks/SKILL.md",
@@ -2470,8 +2367,43 @@
    ]
   },
   {
+   "file": "skills/web-blocks/pictures.md",
+   "sha": "1975ce64cc219ce9",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
    "file": "skills/web-blocks/placeable.md",
-   "sha": "179b1ef344a1c510",
+   "sha": "83cd112921e9a13d",
    "service": "website",
    "services": [
     "website"

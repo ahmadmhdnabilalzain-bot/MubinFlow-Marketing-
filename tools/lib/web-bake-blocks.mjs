@@ -36,6 +36,12 @@ export const BAKES = { 'stylise-picture': 'a picture and an SVG',
   'scene-sequence': 'a clip', 'shader-author-loop': 'a clip',
   'embed-target': 'the files of one target, linked' };
 export const BAKED_VIDEO = 'baked-video';
+/** Each mockup bake starts its own Chromium (software WebGL) and plays
+ * the recording on a device: measured here at about 6.2 s a bake, one
+ * after another (1 bake 6.8 s, 3 bakes 18.4 s). Three keep a page's
+ * bake step near 20 s; more would hold the build for a minute or
+ * more with a browser launched each time. */
+export const MOCKUP_BAKES_MAX = 3;
 
 const own = (file, files, id, key) => {
   const f = String(file ?? '').replace(/^\//, '');
@@ -126,6 +132,10 @@ export async function bakeAll(html, ctx, cat) {
   const mounts = parseMounts(html).filter((x) => cat.get(x.id)?.kind
     === 'bake' && !x.broken);
   const faults = [], baked = [];
+  const clips = mounts.filter((x) => x.id === 'mockup-screen-clip').length;
+  if (clips > MOCKUP_BAKES_MAX) return { html, baked, faults: [`the page `
+    + `places ${clips} mockup-screen-clip blocks; ${MOCKUP_BAKES_MAX} is `
+    + 'the most (each one is baked in its own browser, about 6 seconds)'] };
   let out = html;
   const t = await schemaTools();
   for (const m of mounts.reverse()) {

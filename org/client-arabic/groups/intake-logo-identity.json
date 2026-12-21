@@ -1,0 +1,173 @@
+{
+ "en": {
+  "name": "Logo and identity",
+  "stage.business-goal": "Business and goal",
+  "q.contact": [
+   "Who is the one person who approves the logo, and what is ",
+   "their name and best contact?"
+  ],
+  "q.offer": [
+   "In one plain sentence, what do you sell and who is your ",
+   "ideal buyer?"
+  ],
+  "q.goal": [
+   "What must the mark do for the business: win trust, look ",
+   "premium, stand out on a sign or work small on a phone?"
+  ],
+  "q.whyUs": [
+   "Why do your best customers choose you over your top two ",
+   "competitors? Name them if you can."
+  ],
+  "stage.taste-references": "Taste and references",
+  "q.references": [
+   "Share two or three logos or brands you love, even outside ",
+   "your industry, and tell me in a few words what you like ",
+   "about each. No sites in mind? Say: show me three ",
+   "directions."
+  ],
+  "q.feel": [
+   "If your brand walked into a room, how would it feel?"
+  ],
+  "q.feel.c0": "ultra-luxury and minimal",
+  "q.feel.c1": "bold, high-energy and modern",
+  "q.feel.c2": "warm, trustworthy and approachable",
+  "q.assets": [
+   "Do you have an old mark, brand colours, a tagline or ",
+   "photos of your sign or cards, or are we starting from ",
+   "scratch?"
+  ],
+  "stage.scope": "Scope",
+  "q.names": [
+   "Write your business name in English and in Arabic exactly ",
+   "as you want it to appear."
+  ],
+  "q.usages": [
+   "Where will the logo appear: sign, cards, vehicle, stamp, ",
+   "app icon, social avatar, invoices?"
+  ],
+  "q.avoid": [
+   "Is there anything we must avoid: colours, symbols or ",
+   "styles you dislike?"
+  ],
+  "q.language": [
+   "Which language should the work be in: English, Arabic or ",
+   "both? Arabic is written in Modern Standard Arabic."
+  ],
+  "q.deliverables": [
+   "Here is the exact list of what we will deliver. Please ",
+   "read it, then press Approve or say yes."
+  ],
+  "stage.technical-launch": "Technical and launch",
+  "q.approver": [
+   "Does anyone besides the approver need to see the routes, ",
+   "and how fast do you answer?"
+  ],
+  "q.files": [
+   "Which file types do you need at the end (print, screen, ",
+   "signage, stamp)?"
+  ],
+  "q.launch": "By what date do you need the final logo?",
+  "stage.local-details": "Local details",
+  "q.licence": [
+   "Does the name on your trade licence match the name you ",
+   "gave, and have you checked it can be registered as a mark? ",
+   "We do not give legal advice and never claim a mark is ",
+   "registrable."
+  ],
+  "dir.refined-wordmark": [
+   "Refined wordmark: the name drawn with care, English and ",
+   "Arabic."
+  ],
+  "dir.symbol-led-mark": [
+   "Symbol-led mark: a simple shape that works very small."
+  ],
+  "dir.arabic-calligraphic": [
+   "Arabic calligraphic: a hand-drawn Arabic letter style, ",
+   "paired with Latin."
+  ]
+ },
+ "ar": {
+  "name": "الشعار والهوية",
+  "stage.business-goal": "النشاط والهدف",
+  "q.contact": [
+   "من الشخص الوحيد الذي يعتمد الشعار، وما اسمه وأفضل وسيلة ",
+   "للتواصل معه؟"
+  ],
+  "q.offer": [
+   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
+   "لديك؟"
+  ],
+  "q.goal": [
+   "ما الذي يجب أن يحققه الشعار للنشاط: كسب الثقة، إظهار ",
+   "الرقي، التميّز على اللافتة أم الوضوح على شاشة الهاتف؟"
+  ],
+  "q.whyUs": [
+   "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+   "اذكرهما إن أمكن."
+  ],
+  "stage.taste-references": "الذوق والمراجع",
+  "q.references": [
+   "شاركنا شعارين أو ثلاثة أو علامات تجارية تعجبك، حتى من خارج ",
+   "مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء ",
+   "في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+  ],
+  "q.feel": [
+   "لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ",
+   "ستتركه؟"
+  ],
+  "q.feel.c0": "فخامة فائقة وبساطة",
+  "q.feel.c1": "جريئة ونشيطة وعصرية",
+  "q.feel.c2": "دافئة وموثوقة وقريبة من الناس",
+  "q.assets": [
+   "هل لديك شعار قديم أو ألوان للعلامة أو عبارة ترويجية أو صور ",
+   "للافتة أو البطاقات، أم سنبدأ من الصفر؟"
+  ],
+  "stage.scope": "النطاق",
+  "q.names": [
+   "اكتب اسم نشاطك بالإنجليزية وبالعربية تمامًا كما تريده أن ",
+   "يظهر."
+  ],
+  "q.usages": [
+   "أين سيظهر الشعار: لافتة، بطاقات، مركبة، ختم، أيقونة تطبيق، ",
+   "صورة حساب اجتماعي، فواتير؟"
+  ],
+  "q.avoid": [
+   "هل هناك ما يجب أن نتجنبه: ألوان أو رموز أو أساليب لا ",
+   "تحبها؟"
+  ],
+  "q.language": [
+   "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
+   "تُكتب العربية بالفصحى المعاصرة."
+  ],
+  "q.deliverables": [
+   "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
+   "على «موافقة» أو كتابة: نعم."
+  ],
+  "stage.technical-launch": "الجوانب التقنية والإطلاق",
+  "q.approver": [
+   "هل يحتاج أحد غير المعتمِد إلى الاطلاع على المقترحات، وما ",
+   "سرعة ردّك؟"
+  ],
+  "q.files": [
+   "ما أنواع الملفات التي تحتاجها في النهاية (طباعة، شاشة، ",
+   "لافتات، ختم)؟"
+  ],
+  "q.launch": "في أي تاريخ تحتاج إلى الشعار النهائي؟",
+  "stage.local-details": "التفاصيل المحلية",
+  "q.licence": [
+   "هل يطابق الاسم في رخصتك التجارية الاسم الذي ذكرته، وهل ",
+   "تحققت من إمكانية تسجيله علامة تجارية؟ لا نقدّم استشارة ",
+   "قانونية ولا ندّعي أن العلامة قابلة للتسجيل."
+  ],
+  "dir.refined-wordmark": [
+   "علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية والعربية."
+  ],
+  "dir.symbol-led-mark": [
+   "علامة يقودها الرمز: شكل بسيط يعمل بوضوح حتى بحجم صغير."
+  ],
+  "dir.arabic-calligraphic": [
+   "خط عربي فني: أسلوب حروف عربية مرسومة يُقرن بالحروف ",
+   "اللاتينية."
+  ]
+ }
+}

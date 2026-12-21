@@ -1,0 +1,1079 @@
+TAP version 13
+# AMENDED /tmp/ab-mIYRe8/order.json: amendment 1, 1 change(s)
+# Subtest: the agreed adjustment is put on the order, word for word
+ok 1 - the agreed adjustment is put on the order, word for word
+  ---
+  duration_ms: 3932.911498
+  type: 'test'
+  ...
+# AMENDED /tmp/ab-HDqWS6/order.json: amendment 1, 1 change(s)
+# Subtest: a second look files nothing twice
+ok 2 - a second look files nothing twice
+  ---
+  duration_ms: 17.773226
+  type: 'test'
+  ...
+# Subtest: planted: a changed word is another adjustment, not the same
+ok 3 - planted: a changed word is another adjustment, not the same
+  ---
+  duration_ms: 0.355505
+  type: 'test'
+  ...
+# AMENDED /tmp/ab-jtABBQ/order.json: amendment 1, 1 change(s)
+# REFUSED an adjustment names the concept by its id
+# REFUSED change 1: "to" is empty
+# REFUSED an adjustment says the change ("to")
+# Subtest: after the lock only the picked concept may be adjusted
+ok 4 - after the lock only the picked concept may be adjusted
+  ---
+  duration_ms: 31.343687
+  type: 'test'
+  ...
+# Subtest: planted: the flow's own checks refuse a bad adjustment
+ok 5 - planted: the flow's own checks refuse a bad adjustment
+  ---
+  duration_ms: 2.094566
+  type: 'test'
+  ...
+# AMENDED /tmp/ab-beKFoe/order.json: amendment 1, 1 change(s)
+# AMENDED /tmp/ab-beKFoe/order.json: amendment 2, 1 change(s)
+# Subtest: adjustments are taken oldest first
+ok 6 - adjustments are taken oldest first
+  ---
+  duration_ms: 35.24577
+  type: 'test'
+  ...
+# AMENDED /tmp/ab-vudBge/order.json: amendment 1, 1 change(s)
+# AMENDED /tmp/ab-vudBge/order.json: amendment 2, 1 change(s)
+# Subtest: the order port takes them: before the lock any, after it the pick's
+ok 7 - the order port takes them: before the lock any, after it the pick's
+  ---
+  duration_ms: 68.014639
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-zIMoWW/order.json
+# order opened: /tmp/make-concept-ILfCWG/order.json
+# Subtest: 4qf: five concepts give five PNGs, five prompts and five verdicts through the real make command
+ok 8 - 4qf: five concepts give five PNGs, five prompts and five verdicts through the real make command
+  ---
+  duration_ms: 19393.188752
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-ZxZmEn/order.json
+# Subtest: speed: concepts run concurrently, finish in about one concept's time, keep their rows in order and print progress
+ok 9 - speed: concepts run concurrently, finish in about one concept's time, keep their rows in order and print progress
+  ---
+  duration_ms: 8318.31172
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-Jf3X4H/order.json
+# Subtest: speed: concurrency 1 runs the concepts one after another
+ok 10 - speed: concurrency 1 runs the concepts one after another
+  ---
+  duration_ms: 8095.094629
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-VzY9ZS/order.json
+# Subtest: speed: the spend rule counts every concept together and stops the run
+ok 11 - speed: the spend rule counts every concept together and stops the run
+  ---
+  duration_ms: 8722.214746
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-z4gtqf/order.json
+# Subtest: 4qf: one concept the judge fails twice is held and the other four pass; the next step is the director's sign-off, never a person's go
+ok 12 - 4qf: one concept the judge fails twice is held and the other four pass; the next step is the director's sign-off, never a person's go
+  ---
+  duration_ms: 8082.395027
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-QCrOpW/order.json
+# Subtest: 4qf: no preview, no sign-off; every concept held still files the record but nothing is signed
+ok 13 - 4qf: no preview, no sign-off; every concept held still files the record but nothing is signed
+  ---
+  duration_ms: 7993.009317
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-MF6V1z/order.json
+# Subtest: 4qf: make concept-preview refuses before the concept is filed
+ok 14 - 4qf: make concept-preview refuses before the concept is filed
+  ---
+  duration_ms: 4725.972146
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-gsKIeW/order.json
+# Subtest: 4qf: --preflight checks the screens, the wordmark and the seats, and makes no writer, image or judge call
+ok 15 - 4qf: --preflight checks the screens, the wordmark and the seats, and makes no writer, image or judge call
+  ---
+  duration_ms: 7567.177681
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-2arCfI/order.json
+# Subtest: am-32: preflight holds every concept when the gateway would refuse, and passes with the no-cap rule
+ok 16 - am-32: preflight holds every concept when the gateway would refuse, and passes with the no-cap rule
+  ---
+  duration_ms: 7385.80512
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-Uc5QJg/order.json
+# Subtest: am-34: RECORDED and the record count every usage line of the run, the prompt calls included
+ok 17 - am-34: RECORDED and the record count every usage line of the run, the prompt calls included
+  ---
+  duration_ms: 7728.941064
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-1ENRc0/order.json
+# Subtest: am-35: the judge seat runs inside the run's usage context, so the judging hold finds the order
+ok 18 - am-35: the judge seat runs inside the run's usage context, so the judging hold finds the order
+  ---
+  duration_ms: 7065.736361
+  type: 'test'
+  ...
+# Subtest: am-36: preflight holds every concept while judging is held for the order, and passes once the owner lifted it
+ok 19 - am-36: preflight holds every concept while judging is held for the order, and passes once the owner lifted it
+  ---
+  duration_ms: 7811.866087
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-DHrqOi/order.json
+# Subtest: 4qf: a prompt over the length is cut by code, keeps its palette and headline, and costs no round
+ok 20 - 4qf: a prompt over the length is cut by code, keeps its palette and headline, and costs no round
+  ---
+  duration_ms: 14.643878
+  type: 'test'
+  ...
+# Subtest: 4qf: a prompt that cannot be cut to the target by loose sentences alone is still refused, never sent
+ok 21 - 4qf: a prompt that cannot be cut to the target by loose sentences alone is still refused, never sent
+  ---
+  duration_ms: 1.079064
+  type: 'test'
+  ...
+# Subtest: 4qh: a fail has three rounds, and the writer is told the two worst falls in plain words, not the verdict's JSON
+ok 22 - 4qh: a fail has three rounds, and the writer is told the two worst falls in plain words, not the verdict's JSON
+  ---
+  duration_ms: 10.954701
+  type: 'test'
+  ...
+# Subtest: 4qh: with no spend cap the run still stops at its hard stop, holding the concept with the reason
+ok 23 - 4qh: with no spend cap the run still stops at its hard stop, holding the concept with the reason
+  ---
+  duration_ms: 1.732877
+  type: 'test'
+  ...
+# Subtest: 4qh: a concept that crashes keeps the cost its paid calls made
+ok 24 - 4qh: a concept that crashes keeps the cost its paid calls made
+  ---
+  duration_ms: 1.091867
+  type: 'test'
+  ...
+# Subtest: 4qh: the estimate gives the one-pass base the hard stop multiplies by three
+ok 25 - 4qh: the estimate gives the one-pass base the hard stop multiplies by three
+  ---
+  duration_ms: 0.283726
+  type: 'test'
+  ...
+# Subtest: 4qf: the summary counts calls and cost, names every held concept with why, and is written beside the record
+ok 26 - 4qf: the summary counts calls and cost, names every held concept with why, and is written beside the record
+  ---
+  duration_ms: 9.360481
+  type: 'test'
+  ...
+# Subtest: 4qf: no concept passed gives a "none passed" outcome with the best image and its reasons, and the step is not signed
+ok 27 - 4qf: no concept passed gives a "none passed" outcome with the best image and its reasons, and the step is not signed
+  ---
+  duration_ms: 7.170949
+  type: 'test'
+  ...
+# Subtest: 4qf: through make, an all-held run writes the summary beside the record, says NONE PASSED and signs nothing
+ok 28 - 4qf: through make, an all-held run writes the summary beside the record, says NONE PASSED and signs nothing
+  ---
+  duration_ms: 21624.529588
+  type: 'test'
+  ...
+# Subtest: 4qf: the address bar, status words and menu come from the order, never from one client
+ok 29 - 4qf: the address bar, status words and menu come from the order, never from one client
+  ---
+  duration_ms: 1.396112
+  type: 'test'
+  ...
+# Subtest: 4qf: the order's own facts and a menu of pages beat the brief
+ok 30 - 4qf: the order's own facts and a menu of pages beat the brief
+  ---
+  duration_ms: 0.481085
+  type: 'test'
+  ...
+# Subtest: 4qj: no ledger id, and no other client's address, reaches a model in any built task or fault text
+ok 31 - 4qj: no ledger id, and no other client's address, reaches a model in any built task or fault text
+  ---
+  duration_ms: 2.456449
+  type: 'test'
+  ...
+# Subtest: 4ty: a passed preview files a loop record: pool, steps, final hash
+ok 32 - 4ty: a passed preview files a loop record: pool, steps, final hash
+  ---
+  duration_ms: 1.084817
+  type: 'test'
+  ...
+# Subtest: 4ty: a held preview files its record as held, nothing final
+ok 33 - 4ty: a held preview files its record as held, nothing final
+  ---
+  duration_ms: 0.989475
+  type: 'test'
+  ...
+# Subtest: 4qf: a good prompt has no fault
+ok 34 - 4qf: a good prompt has no fault
+  ---
+  duration_ms: 4.037553
+  type: 'test'
+  ...
+# Subtest: 4qj: each compliance or certification word is a fault, before any image call
+ok 35 - 4qj: each compliance or certification word is a fault, before any image call
+  ---
+  duration_ms: 6.273513
+  type: 'test'
+  ...
+# Subtest: 4qj: "Approved." alone is not a claim, and a good prompt stands
+ok 36 - 4qj: "Approved." alone is not a claim, and a good prompt stands
+  ---
+  duration_ms: 0.197431
+  type: 'test'
+  ...
+# Subtest: 4qj: the judge is told the image is the first screen only
+ok 37 - 4qj: the judge is told the image is the first screen only
+  ---
+  duration_ms: 0.184871
+  type: 'test'
+  ...
+# Subtest: 4qg: an Arabic letter in a prompt is a fault, before any image call, then rewritten once, then the concept is held
+ok 38 - 4qg: an Arabic letter in a prompt is a fault, before any image call, then rewritten once, then the concept is held
+  ---
+  duration_ms: 3.916684
+  type: 'test'
+  ...
+# Subtest: 4qg: a rewrite that drops the Arabic goes on to the image
+ok 39 - 4qg: a rewrite that drops the Arabic goes on to the image
+  ---
+  duration_ms: 1.10444
+  type: 'test'
+  ...
+# Subtest: 4qf: a prompt with "AI", one missing a palette hex or one over the limit is refused
+ok 40 - 4qf: a prompt with "AI", one missing a palette hex or one over the limit is refused
+  ---
+  duration_ms: 0.79038
+  type: 'test'
+  ...
+# Subtest: 4qf: an empty prompt is refused twice and held with its reason
+ok 41 - 4qf: an empty prompt is refused twice and held with its reason
+  ---
+  duration_ms: 0.480518
+  type: 'test'
+  ...
+# Subtest: 4qf: a judge fail remakes once with the whole verdict, then holds
+ok 42 - 4qf: a judge fail remakes once with the whole verdict, then holds
+  ---
+  duration_ms: 18.708268
+  type: 'test'
+  ...
+# Subtest: 4qf: a fail then a pass is passed after one remake, with the files kept
+ok 43 - 4qf: a fail then a pass is passed after one remake, with the files kept
+  ---
+  duration_ms: 2.4491
+  type: 'test'
+  ...
+# Subtest: 4qh: a mismatch the judge marks is a fail with its reason, and the judge is given the concept
+ok 44 - 4qh: a mismatch the judge marks is a fail with its reason, and the judge is given the concept
+  ---
+  duration_ms: 12.278668
+  type: 'test'
+  ...
+# Subtest: 4qf: the references are the wordmark, then the concept's screens
+ok 45 - 4qf: the references are the wordmark, then the concept's screens
+  ---
+  duration_ms: 1.445859
+  type: 'test'
+  ...
+# Subtest: 4qf: no wordmark file holds the concept before any call
+ok 46 - 4qf: no wordmark file holds the concept before any call
+  ---
+  duration_ms: 0.394137
+  type: 'test'
+  ...
+# Subtest: 4qf: the writer's task holds the concept's own pagePicture prompt as the starting draft, and says English only
+ok 47 - 4qf: the writer's task holds the concept's own pagePicture prompt as the starting draft, and says English only
+  ---
+  duration_ms: 0.192318
+  type: 'test'
+  ...
+# Subtest: 4qf: the wordmark is the PNG as it is, or the SVG rasterised; other files are refused
+ok 48 - 4qf: the wordmark is the PNG as it is, or the SVG rasterised; other files are refused
+  ---
+  duration_ms: 11.722661
+  type: 'test'
+  ...
+# Subtest: 4qf: a concept naming the paper mark gets the paper mark, from --brand-dir; one naming none gets the supplied wordmark
+ok 49 - 4qf: a concept naming the paper mark gets the paper mark, from --brand-dir; one naming none gets the supplied wordmark
+  ---
+  duration_ms: 4.203704
+  type: 'test'
+  ...
+# Subtest: 4qf: a concept naming a missing mark is held at preflight, never given another mark
+ok 50 - 4qf: a concept naming a missing mark is held at preflight, never given another mark
+  ---
+  duration_ms: 13.465735
+  type: 'test'
+  ...
+# Subtest: 4qf: the image call is the typed fal edit, 16:9 at 2K, with the references as data addresses, through the metered seam
+ok 51 - 4qf: the image call is the typed fal edit, 16:9 at 2K, with the references as data addresses, through the metered seam
+  ---
+  duration_ms: 233.998208
+  type: 'test'
+  ...
+# Subtest: 4qf: show lists the PNG, the English headline and the Arabic headlines as text; held concepts have no image
+ok 52 - 4qf: show lists the PNG, the English headline and the Arabic headlines as text; held concepts have no image
+  ---
+  duration_ms: 0.830283
+  type: 'test'
+  ...
+# Subtest: 4qf: runFalOp runs from a tool with the gateway context: submit, status, result, file, as one metered path
+ok 53 - 4qf: runFalOp runs from a tool with the gateway context: submit, status, result, file, as one metered path
+  ---
+  duration_ms: 2.31084
+  type: 'test'
+  ...
+# Subtest: 4qf: the sign-off is refused while no preview stands
+ok 54 - 4qf: the sign-off is refused while no preview stands
+  ---
+  duration_ms: 0.161966
+  type: 'test'
+  ...
+# Subtest: 4qf: the cost line prices the writer, the image and the judge from the price table, and the worst case of five
+ok 55 - 4qf: the cost line prices the writer, the image and the judge from the price table, and the worst case of five
+  ---
+  duration_ms: 0.298581
+  type: 'test'
+  ...
+# Subtest: am-28: the preview step holds no font code: no module guesses family names, and no preview file fetches a face
+ok 56 - am-28: the preview step holds no font code: no module guesses family names, and no preview file fetches a face
+  ---
+  duration_ms: 0.077448
+  type: 'test'
+  ...
+# Subtest: am-29: no weight is read from a type line: the image prompt carries the concept's type as words, never as a number to fetch
+ok 57 - am-29: no weight is read from a type line: the image prompt carries the concept's type as words, never as a number to fetch
+  ---
+  duration_ms: 0.249886
+  type: 'test'
+  ...
+# Subtest: am-30: the wordmark is rasterised through site-look's one Chromium finder, and says plainly when there is none
+ok 58 - am-30: the wordmark is rasterised through site-look's one Chromium finder, and says plainly when there is none
+  ---
+  duration_ms: 5.030413
+  type: 'test'
+  ...
+# Subtest: am-33: a call the gateway refused is held as "usage refused", never as a submit that went out
+ok 59 - am-33: a call the gateway refused is held as "usage refused", never as a submit that went out
+  ---
+  duration_ms: 1.699283
+  type: 'test'
+  ...
+# Subtest: am-34: the estimate prices the writer on the real task, its characters / 4 as input tokens, at the writer model's row
+ok 60 - am-34: the estimate prices the writer on the real task, its characters / 4 as input tokens, at the writer model's row
+  ---
+  duration_ms: 0.382434
+  type: 'test'
+  ...
+# Subtest: am-37: the writer is asked for 90% of the limit, the gate keeps the limit, and a length refusal says how much to cut
+ok 61 - am-37: the writer is asked for 90% of the limit, the gate keeps the limit, and a length refusal says how much to cut
+  ---
+  duration_ms: 0.865672
+  type: 'test'
+  ...
+# Subtest: am-38: the preflight prints the capture path and holds the concept when the floor capture of a local page fails
+ok 62 - am-38: the preflight prints the capture path and holds the concept when the floor capture of a local page fails
+  ---
+  duration_ms: 21.823718
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-2LI9xp/order.json
+# order opened: /tmp/make-concept-EaIjoA/order.json
+# Subtest: 4mq: a gate slip, then review changes, then approval files it
+ok 63 - 4mq: a gate slip, then review changes, then approval files it
+  ---
+  duration_ms: 18499.730312
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-i8rXN3/order.json
+# Subtest: 4mq: two gate slips are refused, in full, with no review
+ok 64 - 4mq: two gate slips are refused, in full, with no review
+  ---
+  duration_ms: 7215.440795
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-RZYTUn/order.json
+# Subtest: 4mq: a gate slip then three review asks are refused after four maker calls
+ok 65 - 4mq: a gate slip then three review asks are refused after four maker calls
+  ---
+  duration_ms: 12747.238687
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-6np1xY/order.json
+# order opened: /tmp/make-concept-jPbUiI/order.json
+# Subtest: 4mq: a refusal writes every reason in full to the run folder
+ok 66 - 4mq: a refusal writes every reason in full to the run folder
+  ---
+  duration_ms: 18930.816444
+  type: 'test'
+  ...
+# Subtest: 4py: the order context holds the suite record before the amendments, as the source of names
+ok 67 - 4py: the order context holds the suite record before the amendments, as the source of names
+  ---
+  duration_ms: 5175.245019
+  type: 'test'
+  ...
+# Subtest: am-16: the maker is told the suite record alone gives names
+ok 68 - am-16: the maker is told the suite record alone gives names
+  ---
+  duration_ms: 0.638139
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-stUEWv/order.json
+# order opened: /tmp/make-concept-ryTkDG/order.json
+# Subtest: am-17: a 2,000-character review reaches the maker whole and each review is filed apart
+ok 69 - am-17: a 2,000-character review reaches the maker whole and each review is filed apart
+  ---
+  duration_ms: 20660.837067
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-AcwNIt/order.json
+# Subtest: am-18: the first review is told to list everything; a later one is given the earlier lists and the scoping words
+ok 70 - am-18: the first review is told to list everything; a later one is given the earlier lists and the scoping words
+  ---
+  duration_ms: 9863.748418
+  type: 'test'
+  ...
+# Subtest: am-18: two review revisions, then a refusal on the third ask
+ok 71 - am-18: two review revisions, then a refusal on the third ask
+  ---
+  duration_ms: 9927.668533
+  type: 'test'
+  ...
+# Subtest: am-19: a good concept passes every signed gate
+ok 72 - am-19: a good concept passes every signed gate
+  ---
+  duration_ms: 1.87181
+  type: 'test'
+  ...
+# Subtest: am-19: a bare action label naming no product is a fault
+ok 73 - am-19: a bare action label naming no product is a fault
+  ---
+  duration_ms: 0.594884
+  type: 'test'
+  ...
+# Subtest: am-19: a product shown with another's action is a fault
+ok 74 - am-19: a product shown with another's action is a fault
+  ---
+  duration_ms: 0.218823
+  type: 'test'
+  ...
+# Subtest: am-19: two languages need a language switch in the layout
+ok 75 - am-19: two languages need a language switch in the layout
+  ---
+  duration_ms: 0.271225
+  type: 'test'
+  ...
+# Subtest: am-19: a header link outside the signed pages is a fault
+ok 76 - am-19: a header link outside the signed pages is a fault
+  ---
+  duration_ms: 0.271491
+  type: 'test'
+  ...
+# Subtest: am-19: the facts are read from the order, never a constant
+ok 77 - am-19: the facts are read from the order, never a constant
+  ---
+  duration_ms: 1.058333
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-Kg1uX4/order.json
+# order opened: /tmp/make-concept-jAR8SZ/order.json
+# Subtest: 4qo: the order runs create, edit, the bar test, and records it
+ok 78 - 4qo: the order runs create, edit, the bar test, and records it
+  ---
+  duration_ms: 16969.350884
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-E4T72f/order.json
+# Subtest: 4qo: a losing five goes back to the create pass once, with the judge's reasons
+ok 79 - 4qo: a losing five goes back to the create pass once, with the judge's reasons
+  ---
+  duration_ms: 7149.253027
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-mx3PkJ/order.json
+# Subtest: 4qo: a five that loses twice is recorded as lost, sent back only once, and its weakest concepts are marked narrow
+ok 80 - 4qo: a five that loses twice is recorded as lost, sent back only once, and its weakest concepts are marked narrow
+  ---
+  duration_ms: 7875.911915
+  type: 'test'
+  ...
+# Subtest: narrowOf marks our concepts ranked below the fresh best
+ok 81 - narrowOf marks our concepts ranked below the fresh best
+  ---
+  duration_ms: 0.267159
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-vhTo9d/order.json
+# Subtest: 4qh: a concept the editor marks narrow reaches the maker marked, and may be rewritten; any other keeps its idea
+ok 82 - 4qh: a concept the editor marks narrow reaches the maker marked, and may be rewritten; any other keeps its idea
+  ---
+  duration_ms: 10472.403999
+  type: 'test'
+  ...
+# Subtest: 4qo: the hard rules are checked in code after the making
+ok 83 - 4qo: the hard rules are checked in code after the making
+  ---
+  duration_ms: 0.457323
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-SCaMKx/order.json
+# Subtest: 4qo: directions that still break a rule after the edit are refused, nothing is made
+ok 84 - 4qo: directions that still break a rule after the edit are refused, nothing is made
+  ---
+  duration_ms: 6849.215092
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-zLy3kF/order.json
+# order opened: /tmp/make-concept-GFLXWv/order.json
+# Subtest: 4vu: the shipped flag is off; on, the director writes the five and one seat that wrote none checks them
+ok 85 - 4vu: the shipped flag is off; on, the director writes the five and one seat that wrote none checks them
+  ---
+  duration_ms: 15487.061786
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-W2mTKP/order.json
+# Subtest: 4vu: an independent seat that asks for changes returns the five to the maker
+ok 86 - 4vu: an independent seat that asks for changes returns the five to the maker
+  ---
+  duration_ms: 12128.390798
+  type: 'test'
+  ...
+# Subtest: 4vc: maker, director, judge and the independent seat read the same pool prefix
+ok 87 - 4vc: maker, director, judge and the independent seat read the same pool prefix
+  ---
+  duration_ms: 8685.817145
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-lRpoVV/order.json
+# Subtest: am-12: the five carry the kept palette and the logo by ground
+ok 88 - am-12: the five carry the kept palette and the logo by ground
+  ---
+  duration_ms: 9.872282
+  type: 'test'
+  ...
+# Subtest: next walks the chain from what the order records
+ok 89 - next walks the chain from what the order records
+  ---
+  duration_ms: 0.452385
+  type: 'test'
+  ...
+# Subtest: the signed brief decides the suite of our own site
+ok 90 - the signed brief decides the suite of our own site
+  ---
+  duration_ms: 3.889519
+  type: 'test'
+  ...
+# Subtest: the made document is judged against the order's suite record
+ok 91 - the made document is judged against the order's suite record
+  ---
+  duration_ms: 14.760309
+  type: 'test'
+  ...
+# Subtest: a concept's keys in another order are the same concept
+ok 92 - a concept's keys in another order are the same concept
+  ---
+  duration_ms: 2.301006
+  type: 'test'
+  ...
+# Subtest: am-14: a maker that corrects footer, suite status and an action keeps the idea and lists its corrections
+ok 93 - am-14: a maker that corrects footer, suite status and an action keeps the idea and lists its corrections
+  ---
+  duration_ms: 2.04763
+  type: 'test'
+  ...
+# Subtest: am-14: an idea rewritten into another is not the council's
+ok 94 - am-14: an idea rewritten into another is not the council's
+  ---
+  duration_ms: 4.745598
+  type: 'test'
+  ...
+# Subtest: am-14: the stored concept schema keeps the corrections list
+ok 95 - am-14: the stored concept schema keeps the corrections list
+  ---
+  duration_ms: 1.551106
+  type: 'test'
+  ...
+# Subtest: am-15: the review is given the suite record and the signed facts
+ok 96 - am-15: the review is given the suite record and the signed facts
+  ---
+  duration_ms: 0.399168
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-zj50cH/order.json
+# Subtest: am-15: maker start and review carry the brief, deliverables and website study
+ok 97 - am-15: maker start and review carry the brief, deliverables and website study
+  ---
+  duration_ms: 12441.053641
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-HicYXq/order.json
+# Subtest: no council run, no concept
+ok 98 - no council run, no concept
+  ---
+  duration_ms: 4417.160798
+  type: 'test'
+  ...
+# Subtest: a document that changes a council concept is revised once, then refused; nothing is filed
+ok 99 - a document that changes a council concept is revised once, then refused; nothing is filed
+  ---
+  duration_ms: 9516.154612
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-Fwz7Ef/order.json
+# Subtest: the five beaten by the owner's five are not written
+ok 100 - the five beaten by the owner's five are not written
+  ---
+  duration_ms: 382.377194
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-gxzXj5/order.json
+# Subtest: a gate fault is revised once and the document then stands, awaiting the owner's go
+ok 101 - a gate fault is revised once and the document then stands, awaiting the owner's go
+  ---
+  duration_ms: 11504.494425
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-tMa0AI/order.json
+# order opened: /tmp/make-concept-hI4bM5/order.json
+# Subtest: the creative director's review asks for changes: a revision, then the document stands; a third ask is a refusal
+ok 102 - the creative director's review asks for changes: a revision, then the document stands; a third ask is a refusal
+  ---
+  duration_ms: 21268.755583
+  type: 'test'
+  ...
+# order opened: /tmp/make-concept-vxReWE/order.json
+# Subtest: a document that speaks of the agent's tools is returned once
+ok 103 - a document that speaks of the agent's tools is returned once
+  ---
+  duration_ms: 8303.868169
+  type: 'test'
+  ...
+# Subtest: the picture steps wait for the director's sign-off, which needs a standing preview (4qp: no person's go)
+ok 104 - the picture steps wait for the director's sign-off, which needs a standing preview (4qp: no person's go)
+  ---
+  duration_ms: 7575.232329
+  type: 'test'
+  ...
+# Subtest: no retired rule of the old visual workflow is left
+ok 105 - no retired rule of the old visual workflow is left
+  ---
+  duration_ms: 784.985704
+  type: 'test'
+  ...
+# Subtest: a website file names no concept count other than five
+ok 106 - a website file names no concept count other than five
+  ---
+  duration_ms: 14.878306
+  type: 'test'
+  ...
+# Subtest: Blender is the website route only for an exact shape
+ok 107 - Blender is the website route only for an exact shape
+  ---
+  duration_ms: 3.680858
+  type: 'test'
+  ...
+# Subtest: "free of references" always comes with "the product stays"
+ok 108 - "free of references" always comes with "the product stays"
+  ---
+  duration_ms: 18.803738
+  type: 'test'
+  ...
+# Subtest: the checker itself catches the old rules
+ok 109 - the checker itself catches the old rules
+  ---
+  duration_ms: 0.287652
+  type: 'test'
+  ...
+# Subtest: init refuses to overwrite an order with a record
+ok 110 - init refuses to overwrite an order with a record
+  ---
+  duration_ms: 769.876634
+  type: 'test'
+  ...
+# Subtest: init re-opens an untouched order and keeps the old file
+ok 111 - init re-opens an untouched order and keeps the old file
+  ---
+  duration_ms: 686.940228
+  type: 'test'
+  ...
+# Subtest: our own site skips the chat only with a recorded stand-in brief
+ok 112 - our own site skips the chat only with a recorded stand-in brief
+  ---
+  duration_ms: 2187.810071
+  type: 'test'
+  ...
+# Subtest: a client job cannot use the stand-in, and needs the intake
+ok 113 - a client job cannot use the stand-in, and needs the intake
+  ---
+  duration_ms: 908.687928
+  type: 'test'
+  ...
+# Subtest: a signed intake of the chat opens a client job
+ok 114 - a signed intake of the chat opens a client job
+  ---
+  duration_ms: 451.084724
+  type: 'test'
+  ...
+# Subtest: an intake missing a gate is refused
+ok 115 - an intake missing a gate is refused
+  ---
+  duration_ms: 15.340533
+  type: 'test'
+  ...
+# Subtest: no step on an order that has no intake
+ok 116 - no step on an order that has no intake
+  ---
+  duration_ms: 3884.61321
+  type: 'test'
+  ...
+# order opened: /tmp/make-am6facts-gIzMgJ/order.json
+# Subtest: am-6: a file sent again is one file, read when any send was
+ok 117 - am-6: a file sent again is one file, read when any send was
+  ---
+  duration_ms: 1.302406
+  type: 'test'
+  ...
+# order opened: /tmp/make-am7remake-7WA4BI/order.json
+# Subtest: am-6: an unreadable claim on a re-sent file is caught
+ok 118 - am-6: an unreadable claim on a re-sent file is caught
+  ---
+  duration_ms: 9698.877016
+  type: 'test'
+  ...
+# order opened: /tmp/make-am7council-MmXVT0/order.json
+# Subtest: am-7: the read is made again while unused, the old one kept
+ok 119 - am-7: the read is made again while unused, the old one kept
+  ---
+  duration_ms: 2931.287187
+  type: 'test'
+  ...
+# order opened: /tmp/make-am7signed-9fbo6j/order.json
+# order opened: /tmp/make-am7shape-bn6Plu/order.json
+# Subtest: am-7: the read is refused again once the council or client used it
+ok 120 - am-7: the read is refused again once the council or client used it
+  ---
+  duration_ms: 3852.195322
+  type: 'test'
+  ...
+# order opened: /tmp/make-am7twice-HQj9pN/order.json
+# Subtest: am-7: bold statement labels are revised once, then accepted
+ok 121 - am-7: bold statement labels are revised once, then accepted
+  ---
+  duration_ms: 5347.780556
+  type: 'test'
+  ...
+# order opened: /tmp/make-am8ok-G8IVlT/order.json
+# order opened: /tmp/make-am8never-dj2YqB/order.json
+# Subtest: am-8: a read the reviewer returns is revised and signed
+ok 122 - am-8: a read the reviewer returns is revised and signed
+  ---
+  duration_ms: 9297.1975
+  type: 'test'
+  ...
+# order opened: /tmp/make-am8shape-8NLNBN/order.json
+# Subtest: am-8: a reviewer who never signs refuses at the limit, with words
+ok 123 - am-8: a reviewer who never signs refuses at the limit, with words
+  ---
+  duration_ms: 4675.726734
+  type: 'test'
+  ...
+# order opened: /tmp/make-am8keep-aZxgsk/order.json
+# Subtest: am-8: a revision meets the shape check too
+ok 124 - am-8: a revision meets the shape check too
+  ---
+  duration_ms: 3020.356233
+  type: 'test'
+  ...
+# Subtest: am-8: a failed remake keeps the filed read
+ok 125 - am-8: a failed remake keeps the filed read
+  ---
+  duration_ms: 5911.429219
+  type: 'test'
+  ...
+# Subtest: am-8: the read is told the latest client statement wins
+ok 126 - am-8: the read is told the latest client statement wins
+  ---
+  duration_ms: 0.290163
+  type: 'test'
+  ...
+# order opened: /tmp/make-am4count-onzduP/order.json
+# order opened: /tmp/make-am4twice-wbt1WH/order.json
+# Subtest: am-4: a wrong count of uploads is revised once, then accepted
+ok 127 - am-4: a wrong count of uploads is revised once, then accepted
+  ---
+  duration_ms: 11322.916088
+  type: 'test'
+  ...
+# order opened: /tmp/make-am4unread-AUMUxd/order.json
+# Subtest: am-4: a count that stays wrong is refused, nothing is filed
+ok 128 - am-4: a count that stays wrong is refused, nothing is filed
+  ---
+  duration_ms: 3468.282621
+  type: 'test'
+  ...
+# order opened: /tmp/make-am4true-ZPzJHS/order.json
+# order opened: /tmp/make-am5-0xXiBk/order.json
+# Subtest: am-4: a file said to be unreadable that the record has read is caught; a true unread claim and "3 hero images" are not
+ok 129 - am-4: a file said to be unreadable that the record has read is caught; a true unread claim and "3 hero images" are not
+  ---
+  duration_ms: 5237.300612
+  type: 'test'
+  ...
+# order opened: /tmp/make-am5twice-06ZGrH/order.json
+# order opened: /tmp/make-am5read-0NahXG/order.json
+# Subtest: am-5: talk of the agent's tools or session is revised once, then refused
+ok 130 - am-5: talk of the agent's tools or session is revised once, then refused
+  ---
+  duration_ms: 7165.019115
+  type: 'test'
+  ...
+# order opened: /tmp/make-am5read2-DfbVwA/order.json
+# order opened: /tmp/make-remake-3l3iNT/order.json
+# Subtest: am-5: the business read is checked the same way, and a read with talk of tools is revised once
+ok 131 - am-5: the business read is checked the same way, and a read with talk of tools is revised once
+  ---
+  duration_ms: 4239.939327
+  type: 'test'
+  ...
+# Subtest: am-5: the patterns of talk about tools and the session, in one place: what they catch and what they leave
+ok 132 - am-5: the patterns of talk about tools and the session, in one place: what they catch and what they leave
+  ---
+  duration_ms: 0.398399
+  type: 'test'
+  ...
+# Subtest: am-4: the facts the agents are given say what was sent and read
+ok 133 - am-4: the facts the agents are given say what was sent and read
+  ---
+  duration_ms: 0.139362
+  type: 'test'
+  ...
+# order opened: /tmp/make-noremake-RNP3Gb/order.json
+# Subtest: a brief not yet signed off is made again: the old document and records are kept, the order logs it
+ok 134 - a brief not yet signed off is made again: the old document and records are kept, the order logs it
+  ---
+  duration_ms: 5890.941939
+  type: 'test'
+  ...
+# Subtest: a brief signed off is not made again
+ok 135 - a brief signed off is not made again
+  ---
+  duration_ms: 3974.40829
+  type: 'test'
+  ...
+# order opened: /tmp/make-rules-frECDJ/order.json
+# order opened: /tmp/make-unknown-pEDndx/order.json
+# order opened: /tmp/make-nojob-sKwxuw/order.json
+# order opened: /tmp/make-readonce-hsifpH/order.json
+# Subtest: the rules: an artifact the command does not make is refused with a coded reason naming it
+ok 136 - the rules: an artifact the command does not make is refused with a coded reason naming it
+  ---
+  duration_ms: 18.857766
+  type: 'test'
+  ...
+# Subtest: the rules: a business read has five statements, a verdict is the first line, the client signs by the typed word only
+ok 137 - the rules: a business read has five statements, a verdict is the first line, the client signs by the typed word only
+  ---
+  duration_ms: 15.246838
+  type: 'test'
+  ...
+# Subtest: make is refused for an unknown artifact and for one it does not make; nothing is written
+ok 138 - make is refused for an unknown artifact and for one it does not make; nothing is written
+  ---
+  duration_ms: 6.858705
+  type: 'test'
+  ...
+# Subtest: a model call needs the order's job number and folder; the Arabic name is given, not guessed
+ok 139 - a model call needs the order's job number and folder; the Arabic name is given, not guessed
+  ---
+  duration_ms: 10.795695
+  type: 'test'
+  ...
+# order opened: /tmp/make-usage-QvI7rv/order.json
+# Subtest: the business read is not made again once the council has run on it (am-7: before that it can be)
+ok 140 - the business read is not made again once the council has run on it (am-7: before that it can be)
+  ---
+  duration_ms: 7707.450747
+  type: 'test'
+  ...
+# order opened: /tmp/make-readbad-di7OtI/order.json
+# Subtest: each agent call is metered under the order's job number and the order
+ok 141 - each agent call is metered under the order's job number and the order
+  ---
+  duration_ms: 1961.935127
+  type: 'test'
+  ...
+# order opened: /tmp/make-noread-qZB4eO/order.json
+# order opened: /tmp/make-brief-RZdEtA/order.json
+# Subtest: a read the account manager returns, or one that is too short, is not filed
+ok 142 - a read the account manager returns, or one that is too short, is not filed
+  ---
+  duration_ms: 7165.558763
+  type: 'test'
+  ...
+# Subtest: no client work without a signed business read
+ok 143 - no client work without a signed business read
+  ---
+  duration_ms: 12.489899
+  type: 'test'
+  ...
+# order opened: /tmp/make-arabic-dNBDJ7/order.json
+# Subtest: the brief waits for the client: the typed word signs, nothing else, and the assessment waits for the signed brief
+ok 144 - the brief waits for the client: the typed word signs, nothing else, and the assessment waits for the signed brief
+  ---
+  duration_ms: 8440.906368
+  type: 'test'
+  ...
+# order opened: /tmp/make-preflight-4P6Ox9/order.json
+# Subtest: the Arabic confirming word signs, as the intake's own confirm takes it
+ok 145 - the Arabic confirming word signs, as the intake's own confirm takes it
+  ---
+  duration_ms: 4032.904553
+  type: 'test'
+  ...
+# order opened: /tmp/make-pfnoread-cVFZBl/order.json
+# order opened: /tmp/make-model-WRzigl/order.json
+# Subtest: council --preflight passes once the three are made and signed, and refuses when any is missing
+ok 146 - council --preflight passes once the three are made and signed, and refuses when any is missing
+  ---
+  duration_ms: 5221.905089
+  type: 'test'
+  ...
+# Subtest: preflight refuses an order whose business read was never made
+ok 147 - preflight refuses an order whose business read was never made
+  ---
+  duration_ms: 20.008131
+  type: 'test'
+  ...
+# order opened: /tmp/make-returned-31zf5Y/order.json
+# Subtest: a trial may run the agents on one named Claude model, and no other vendor
+ok 148 - a trial may run the agents on one named Claude model, and no other vendor
+  ---
+  duration_ms: 1267.35667
+  type: 'test'
+  ...
+# order opened: /tmp/make-escalate-S72c64/order.json
+# Subtest: a document the signer returns is revised by its maker and signed again; the records say so
+ok 149 - a document the signer returns is revised by its maker and signed again; the records say so
+  ---
+  duration_ms: 2987.764106
+  type: 'test'
+  ...
+# order opened: /tmp/make-limit-j0ZoND/order.json
+# Subtest: 4rd: after two returns the seat above signs; no person is asked
+ok 150 - 4rd: after two returns the seat above signs; no person is asked
+  ---
+  duration_ms: 5323.978362
+  type: 'test'
+  ...
+# order opened: /tmp/make-kept-jSd9IR/order.json
+# Subtest: 4rd: the final seat returning it holds the document, filed with no record and no person asked
+ok 151 - 4rd: the final seat returning it holds the document, filed with no record and no person asked
+  ---
+  duration_ms: 4455.623279
+  type: 'test'
+  ...
+# Subtest: a brand is not translated (LEDGER 4pu): the Arabic name is in Arabic script or exactly the English name, kept and recorded
+ok 152 - a brand is not translated (LEDGER 4pu): the Arabic name is in Arabic script or exactly the English name, kept and recorded
+  ---
+  duration_ms: 0.466534
+  type: 'test'
+  ...
+# Subtest: a kept Latin name passes the real store and is recorded as kept; any other Latin name is refused
+ok 153 - a kept Latin name passes the real store and is recorded as kept; any other Latin name is refused
+  ---
+  duration_ms: 959.318899
+  type: 'test'
+  ...
+# Subtest: a new signed intake replaces the old; the old is kept
+ok 154 - a new signed intake replaces the old; the old is kept
+  ---
+  duration_ms: 919.825242
+  type: 'test'
+  ...
+# Subtest: refused once a step is recorded beyond init
+ok 155 - refused once a step is recorded beyond init
+  ---
+  duration_ms: 666.007443
+  type: 'test'
+  ...
+# Subtest: the new intake is checked as init checks it
+ok 156 - the new intake is checked as init checks it
+  ---
+  duration_ms: 759.896058
+  type: 'test'
+  ...
+# Subtest: refused for another order, a stand-in order, or no file
+ok 157 - refused for another order, a stand-in order, or no file
+  ---
+  duration_ms: 2190.127226
+  type: 'test'
+  ...
+# Subtest: init refuses a signed intake of another client or order
+ok 158 - init refuses a signed intake of another client or order
+  ---
+  duration_ms: 1442.909954
+  type: 'test'
+  ...
+# Subtest: the rule, alone
+ok 159 - the rule, alone
+  ---
+  duration_ms: 8.151847
+  type: 'test'
+  ...
+# Subtest: the flow refuses a clean original before paid and approved
+ok 160 - the flow refuses a clean original before paid and approved
+  ---
+  duration_ms: 3621.688964
+  type: 'test'
+  ...
+# Subtest: the preview goes to the client at any time
+ok 161 - the preview goes to the client at any time
+  ---
+  duration_ms: 3701.186682
+  type: 'test'
+  ...
+# Subtest: a preview of another job is not this job's preview
+ok 162 - a preview of another job is not this job's preview
+  ---
+  duration_ms: 3479.921736
+  type: 'test'
+  ...
+# Subtest: our own site's pictures are exempt
+ok 163 - our own site's pictures are exempt
+  ---
+  duration_ms: 3182.840998
+  type: 'test'
+  ...
+# Subtest: paid and approved, the original is released
+ok 164 - paid and approved, the original is released
+  ---
+  duration_ms: 7652.672219
+  type: 'test'
+  ...
+1..164
+# tests 164
+# suites 0
+# pass 164
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 213009.524208

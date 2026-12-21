@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:site-shop",
+ "textHash": [
+  "075791bb8d0057692e29b868f3d8686e498eb0e2ca922b6054d1",
+  "c5272282e3ba"
+ ],
+ "lines": [
+  {
+   "id": "client.site-shop.add",
+   "ar": "أضف إلى السلة",
+   "en": "Add to cart"
+  },
+  {
+   "id": "client.site-shop.total",
+   "ar": "المجموع",
+   "en": "Total"
+  },
+  {
+   "id": "client.site-shop.name",
+   "ar": "الاسم الكامل",
+   "en": "Full name"
+  },
+  {
+   "id": "client.site-shop.phone",
+   "ar": "رقم الجوال الإماراتي",
+   "en": "UAE mobile"
+  },
+  {
+   "id": "client.site-shop.emirate",
+   "ar": "الإمارة",
+   "en": "Emirate"
+  },
+  {
+   "id": "client.site-shop.address",
+   "ar": "عنوان التوصيل",
+   "en": "Delivery address"
+  },
+  {
+   "id": "client.site-shop.pay",
+   "ar": "ادفع في الصفحة الآمنة",
+   "en": "Pay on the secure page"
+  },
+  {
+   "id": "client.site-shop.refund",
+   "ar": "سياسة الاسترداد",
+   "en": "Refund policy"
+  },
+  {
+   "id": "client.site-shop.delivery",
+   "ar": "التوصيل",
+   "en": "Delivery"
+  },
+  {
+   "id": "client.site-shop.cart",
+   "ar": "سلتك",
+   "en": "Your cart"
+  },
+  {
+   "id": "client.site-shop.aed",
+   "ar": "د.إ",
+   "en": "AED"
+  },
+  {
+   "id": "client.site-shop.abu-dhabi",
+   "ar": "أبوظبي",
+   "en": "Abu Dhabi"
+  },
+  {
+   "id": "client.site-shop.dubai",
+   "ar": "دبي",
+   "en": "Dubai"
+  },
+  {
+   "id": "client.site-shop.sharjah",
+   "ar": "الشارقة",
+   "en": "Sharjah"
+  },
+  {
+   "id": "client.site-shop.ajman",
+   "ar": "عجمان",
+   "en": "Ajman"
+  },
+  {
+   "id": "client.site-shop.umm-al-quwain",
+   "ar": "أم القيوين",
+   "en": "Umm Al Quwain"
+  },
+  {
+   "id": "client.site-shop.ras-al-khaimah",
+   "ar": "رأس الخيمة",
+   "en": "Ras Al Khaimah"
+  },
+  {
+   "id": "client.site-shop.fujairah",
+   "ar": "الفجيرة",
+   "en": "Fujairah"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 2
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.site-shop.phone",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.site-shop.umm-al-quwain",
+   "excerpt": "القيوين",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "القويين",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  }
+ ]
+}
