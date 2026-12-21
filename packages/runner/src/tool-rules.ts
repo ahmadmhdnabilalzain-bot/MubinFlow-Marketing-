@@ -50,6 +50,7 @@ export const RULES: Record<MarketingToolName, Rule> = {
   artifact_read: { kinds: [...DONE, "meeting-r1", "meeting-r2"] },
   artifact_submit: { kinds: MAKE },
   artifact_check: { kinds: MAKE },
+  artifact_patch: { kinds: MAKE },
   review_record: { kinds: ["review"] },
   signoff_decide: { kinds: [...SIGN, "release"] },
   release_request: { kinds: ["release", "show"], whenRelease: MAKE },

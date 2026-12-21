@@ -30393,6 +30393,24 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
+    "submit.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** am-40: a for-review submit under host gates must ",
+    "follow a clean"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/toolhost-docs.ts",
    "rules": 1,
    "kinds": "all",
@@ -30879,7 +30897,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// What the tool host is made of, and how it refuses. ⏎ ",

@@ -40,7 +40,7 @@ import {
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { dirOf, docOf, json, refuse, rel, uae } from './make-util.mjs';
 import {
-  pointerOf, reviewPath, reviewShared,
+  changedPaths, pointerOf, reviewPath, reviewShared,
 } from './make-concept-reviews.mjs';
 import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
@@ -132,7 +132,8 @@ async function review(order, job, doc, deps, file, earlier, c = {}) {
     business: order.businessRead?.file });
   const r = await ask(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
-    reviewContext(order, c.directions), earlier), system);
+    reviewContext(order, c.directions), earlier,
+    c.before ? changedPaths(c.before, doc.record.body) : []), system);
   fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
@@ -191,6 +192,7 @@ async function judge(w, order, base, deps, c) {
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
   c.reviews.push(r);
+  c.before = body;
   if (r.verdict === 'approved' && c.seat) {
     const s = await independentCheck(deps, c.ctx, (body.landingConcepts
       ?? []).filter((x) => x.status === 'approved'), c.seat);

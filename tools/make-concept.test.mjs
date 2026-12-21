@@ -26,6 +26,10 @@ import {
 } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 test('am-12: the five carry the kept palette and the logo by ground',
   async () => {
     const m = await import('../packages/marketing/src/marketing/index.ts');

@@ -328,7 +328,8 @@ test('the real files carry the tools and no shell', () => {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['ad_build', 'ad_math', 'alarm_answer',
-      'artifact_check', 'artifact_read', 'artifact_submit', 'brand_kit',
+      'artifact_check', 'artifact_patch', 'artifact_read',
+      'artifact_submit', 'brand_kit',
       'comment_moderate',
       'consult', 'consult_answer', 'escalate', 'film_finish', 'hour_to_post',
       'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
@@ -793,11 +794,12 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
 // growth visible rather than fixed. Raised to 1310 when the proposal
 // draft joined the artifact list (the account manager's file is the
 // longest and each artifact adds a line to every file's tool schema).
-test('an agent file is at most 1310 lines', () => {
+// Raised to 1320 when `artifact_patch` joined the tools (4xx).
+test('an agent file is at most 1320 lines', () => {
   for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
     const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
       'utf8').split('\n').length;
-    assert.ok(n <= 1310, `${id} has ${n} lines`);
+    assert.ok(n <= 1320, `${id} has ${n} lines`);
   }
 });
 
