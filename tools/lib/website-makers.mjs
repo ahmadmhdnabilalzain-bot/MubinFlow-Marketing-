@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { pickedIdOf } from './concept-set.mjs';
 import { orderContext } from './order-context.mjs';
 import { conceptText, promptOf, WRITER }
   from './preview-prompt.mjs';
@@ -58,6 +59,9 @@ export function conceptOf(order, read = (f) => JSON.parse(
     r.artifact === 'website-concept');
   const doc = rec?.files?.[0] ? read(rec.files[0]) : null;
   const all = list(doc?.body?.landingConcepts);
+  // card path (4yg): the picked card or nothing, never another one
+  const card = pickedIdOf(order);
+  if (card) return all.find((c) => c.id === card);
   // the client's pick is recorded as `pick` (visual-flow-moves `pick`)
   const last = list(order.picks).at(-1);
   const id = last?.pick ?? last?.concept ?? last;

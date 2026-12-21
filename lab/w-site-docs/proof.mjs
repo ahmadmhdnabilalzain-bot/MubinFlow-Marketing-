@@ -1,0 +1,46 @@
+// Proof run (LEDGER 4kg) on a COPY of the order jobs/mubinflow-ae-site,
+// free stand-ins, from the picked concept to every need of
+// website-design and website-build that these four documents meet.
+// Restart shown: each step is its own process, state on disk only.
+// run: node --import tsx lab/w-site-docs/proof.mjs
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const root = path.resolve(import.meta.dirname, '..', '..');
+const top = fs.mkdtempSync(path.join(os.tmpdir(), 'w-site-docs-'));
+const dir = path.join(top, 'order');
+fs.cpSync(path.join(root, 'jobs', 'mubinflow-ae-site'), dir,
+  { recursive: true });
+const jobs = path.join(top, 'jobs');
+fs.mkdirSync(path.join(jobs, 'internal', 'INT-mubinflow-ae-site'),
+  { recursive: true });
+const file = path.join(dir, 'order.json');
+const state = path.join(top, 'state.json');
+const env = { ...process.env, MF_JOBS_ROOT: jobs,
+  MF_SPEND_ROOT: path.join(jobs, 'spend'), PROOF_STATE: state };
+
+const step = (name, ...args) => {
+  const r = spawnSync(process.execPath, ['--import', 'tsx',
+    path.join(import.meta.dirname, 'test', 'step.mjs'), file, name, ...args],
+  { cwd: root, env, encoding: 'utf8' });
+  process.stdout.write(`\n$ ${name} ${args.join(' ')}\n${r.stdout}${
+    r.stderr.slice(-1500)}`);
+};
+const DOCS = ['website-brief', 'measurement-plan', 'arabic-brand-sheet'];
+
+step('concept');
+for (const d of DOCS) step('make', d, 'held');
+step('make', 'website-copy', 'held');
+console.log('\n=== the lead writes the lift entries; new processes ===');
+for (const d of DOCS) step('make', d, 'lifted');
+console.log('\n=== the copy run dies on one page; a new process ===');
+step('make', 'website-copy', 'crash');
+step('make', 'website-copy', 'lifted');
+console.log('\n=== one client approval for the three documents ===');
+step('approve', 'website-documents');
+step('make', 'website-copy', 'lifted');
+step('needs');
+console.log(`\nCopy of the order: ${dir}`);
+fs.writeFileSync(path.join(top, 'where'), dir);

@@ -7,13 +7,14 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { cardPickOf, repickFaults } from './concept-set.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { logEvent, openMakeHost, refuse, rel } from './make-util.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const said = (v) => typeof v === 'string' && v.trim() !== '';
 
-export const cardPickOf = (order) => order?.ownerPick?.card;
+export { cardPickOf };
 
 export const pictureFingerprint = (file) => `sha256:${crypto
   .createHash('sha256').update(fs.readFileSync(file)).digest('hex')}`;
@@ -39,6 +40,7 @@ export function cardPickProblems(order, orderFile, pick, by) {
   }
   const ids = list(pick?.ids);
   if (ids.length !== 1) out.push('owner-pick: pick exactly one card');
+  else out.push(...repickFaults(order, ids[0]));
   if (!said(by)) out.push('owner-pick needs --by <owner>');
   if (!said(pick?.words)) {
     out.push('owner-pick: a card pick carries the owner\'s words');

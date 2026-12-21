@@ -24,7 +24,8 @@ export const READ_SIGNER = 'account-manager';
 
 /** The artifacts this command makes, in the order a job needs them. */
 export const MAKEABLE = [READ, 'client-brief', 'assessment-website',
-  'website-concept', 'concept-preview'];
+  'website-concept', 'concept-preview', 'website-brief',
+  'measurement-plan', 'arabic-brand-sheet', 'website-copy'];
 
 /** The statements of a read the council works from (at least five). */
 export const READ_STATEMENTS = 5;

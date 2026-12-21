@@ -13,8 +13,9 @@ import {
   MARKETING_CONCEPT_COUNT,
   MARKETING_PAGE_PICTURE_TARGET,
   MarketingLandingConcept,
-  checkFiveDistinct,
 } from "./marketing-landing-concepts";
+import { checkWantedConcepts, marketingWantedConcepts } from
+  "./marketing-concept-set";
 import { checkPictureWords, marketingPictureWords }
   from "./marketing-picture-words";
 
@@ -122,6 +123,9 @@ export const MarketingWebsiteConceptPicturesBody = z.strictObject({
   shortlist: Shortlist.optional(),
   clientPick: ClientPick.optional(),
   retired: marketingOrNotApplicable(marketingTable(Retired, { min: 1 })),
+  /** The concept card the owner picked (LEDGER 4yg): the pictures then
+   * hold that one concept, and it is the pick. */
+  cardPick: z.strictObject({ id: MarketingStepId }).optional(),
 });
 export type MarketingWebsiteConceptPicturesBody =
   z.infer<typeof MarketingWebsiteConceptPicturesBody>;
@@ -213,7 +217,7 @@ function checkClientPick(b: Body, ctx: Ctx) {
   if (!p) return;
   const have = b.pictures.map((x) => x.concept);
   const seen = b.shortlist ?? have;
-  if (have.length !== MARKETING_CONCEPT_COUNT
+  if (have.length !== marketingWantedConcepts(b.cardPick)
     || [...p.order].sort().join() !== [...seen].sort().join()) {
     fail(ctx, ["clientPick", "order"], "the client orders every picture "
       + "shown (the shortlist, else all five), once all five exist");
@@ -246,6 +250,8 @@ function checkClientPick(b: Body, ctx: Ctx) {
  * winner is a recommendation, never the build. Null until it is made. */
 export function marketingChosenDesign(b: MarketingWebsiteConceptPicturesBody,
   job: "client" | "agency-only"): string | null {
+  // the card was picked before the pictures: it is never asked again
+  if (b.cardPick) return b.cardPick.id;
   const p = b.clientPick;
   const want = job === "client" ? "client" : "owner";
   return p !== undefined && p.by.role === want ? p.pick : null;
@@ -255,7 +261,8 @@ export function marketingChosenDesign(b: MarketingWebsiteConceptPicturesBody,
 export const MarketingWebsiteConceptPictures = marketingArtifact(
   "website-concept-pictures", MarketingWebsiteConceptPicturesBody,
 ).superRefine((doc, ctx) => {
-  checkFiveDistinct(doc.body.concepts, ["concepts"], ctx);
+  checkWantedConcepts(doc.body.concepts, doc.body.cardPick,
+    ["concepts"], ctx);
   checkPictures(doc.body, ctx);
   checkRanking(doc.body, ctx);
   checkClientPick(doc.body, ctx);
@@ -286,4 +293,5 @@ export const MARKETING_WEBSITE_CONCEPT_PICTURES_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_CONCEPT_PICTURES_HEADER = [] as const;
+export const MARKETING_WEBSITE_CONCEPT_PICTURES_HEADER =
+  ["cardPick"] as const;

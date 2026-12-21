@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { signoffProblems } from './make-rules.mjs';
+import { SITE_APPROVAL, siteApproval, staleShown }
+  from './site-approval.mjs';
 import {
   approveDoc, confirmWordOf, docOf, json, logEvent, openMakeHost, refuse,
   uae,
@@ -15,7 +17,8 @@ function signOrder(order, artifact, who, typed, doc) {
   fs.writeFileSync(path.resolve(mark.doc), json({
     envelope: doc.envelope, body: doc.body }));
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
-    verdict: 'approved', typed: typed.trim(), round: 1, done: true,
+    verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
+    round: 1, done: true,
     at: uae(Date.now()), files: [mark.doc], findings: 0, points: [],
     returns: 0, decidedBy: null, costUsd: 0,
     orderFileVersion: order.orderVersion ?? 1 });
@@ -23,14 +26,43 @@ function signOrder(order, artifact, who, typed, doc) {
   order.signed.push(artifact);
 }
 
+/** `signoff <order> website-documents --typed <word> [--versions v]`:
+ * one typed word, on one page that shows them together, approves each
+ * waiting one at its version; none unless all pass. `--versions` is what
+ * the page showed (`a=1,b=2`): a newer version waiting is refused. */
+async function signSiteDocuments(fileName, opts, deps) {
+  const order = deps.read(fileName);
+  const step = siteApproval(order);
+  const isWord = await confirmWordOf(order);
+  const bad = step.due.flatMap((d) => signoffProblems(order, d.artifact,
+    opts.typed, opts.by, { isWord, agents: deps.agents,
+      ownSite: order.ownSite === true }));
+  bad.push(...step.blocked.map((a) => 'signoff-not-awaiting: '
+    + `${a} is not waiting for the client's sign-off`));
+  if (step.due.length === 0) bad.push('signoff-not-awaiting: nothing waits');
+  bad.push(...staleShown(step, opts.versions));
+  if (bad.length > 0) return refuse([...new Set(bad)]);
+  for (const d of step.due) {
+    await signOne(fileName, d.artifact, opts, deps);
+  }
+}
+
 /** `signoff <order> <artifact> --typed <word> [--by name]`: the
  * client's approval, by the typed confirming word alone. */
 export async function signoffCommand(fileName, artifact, opts, deps) {
+  if (artifact === SITE_APPROVAL) {
+    return signSiteDocuments(fileName, opts, deps);
+  }
   const order = deps.read(fileName);
   const isWord = await confirmWordOf(order);
   const bad = signoffProblems(order, artifact, opts.typed, opts.by,
     { isWord, agents: deps.agents, ownSite: order.ownSite === true });
   if (bad.length > 0) return refuse(bad);
+  await signOne(fileName, artifact, opts, deps);
+}
+
+async function signOne(fileName, artifact, opts, deps) {
+  const order = deps.read(fileName);
   const w = await openMakeHost(fileName, order);
   try {
     const who = { name: String(opts.by ?? order.client).slice(0, 80),

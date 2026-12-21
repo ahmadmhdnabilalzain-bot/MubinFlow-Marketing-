@@ -20982,7 +20982,7 @@
     "packages/contract/src/marketing-art-website-concept-pict",
     "ures.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "/** A page picture is as tall as a long page: height at ",
@@ -20994,7 +20994,8 @@
     [
      "packages/contract/tests/marketing-art-website-concept-pi",
      "ctures.test.ts"
-    ]
+    ],
+    "packages/contract/tests/marketing-concept-set.test.ts"
    ]
   },
   {
@@ -21189,19 +21190,6 @@
    ]
   },
   {
-   "id": "packages/contract/src/marketing-concept-card.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "/** One card. `id` and `lens` are set by code, never by ",
-    "the writer. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-concept-card.test.ts"
-   ]
-  },
-  {
    "id": "packages/contract/src/marketing-concept-more.ts",
    "rules": 1,
    "kinds": "all",
@@ -21222,6 +21210,21 @@
    "kinds": "all",
    "words": [
     "// refusal, never a change."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-concept-set.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Which concepts a document must hold (LEDGER 4yg): the ",
+    "loop's five,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28207,19 +28210,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/council-fields.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* so a repair can never edit another field of the draft. ",
-    "Returns the"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/review-own-site-4.test.ts"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/council-floor.ts",
    "rules": 1,
    "kinds": "all",
@@ -30850,22 +30840,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/toolhost-shape.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// each field expects. Only paths and the schema's own ",
-    "words, never the ⏎ * repairs them in one revision, never ",
-    "eight at a time. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-site-",
     "rivals.ts"
@@ -30914,23 +30888,6 @@
      "packages/marketing/tests/marketing/services/p2-workspace",
      ".test.ts"
     ]
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/toolhost-submi",
-    "t-checks.ts"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// gathered, so a refusal never names one check at a time."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31097,11 +31054,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// client and the task from the run, never from the input; ",
-    "it parses"
+    "it parses ⏎ /** What one issue says. A list of unknown ",
+    "keys is only counted, never"
    ],
    "check": "code",
    "evidence": [
