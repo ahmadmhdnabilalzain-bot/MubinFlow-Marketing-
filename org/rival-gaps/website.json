@@ -6617,15 +6617,18 @@
     ]
    },
    "ours": [
-    "tools/svg-to-3d.mjs and vectorise extrude; no block",
-    "takes a mark."
+    "mark-3d extrudes the client's own SVG mark (holes kept)",
+    "and a turning stage shows it (parity-mark-3d)."
    ],
    "gap": [
-    "Built, unreached: no order can place an extruded mark.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T13."
+    "Closed 2026-12-21: the block bakes the glb through the",
+    "order's assemble step and a stage mounts it; tests:",
+    "tools/web-mark-3d.test.mjs. No bevel: straight walls only.",
+    "Parity audit: docs/plan/parity/web-a.md T13."
    ],
    "unit": "parity-mark-3d",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-mark-3d.txt"
   },
   {
    "id": "website.horizonx.parity-t16",

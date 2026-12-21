@@ -39,4 +39,8 @@ export const NOTES = {
     + 'be an order video file; the page gets a clip',
   'mockup-screen-clip': 'a <p> caption in the client\'s words; '
     + '"recording" must be an order video file; the page gets a clip',
+  'mark-3d': 'the client\'s mark as <img src="an SVG file of the order" '
+    + 'alt="client words">; props.svg is that same file (filled shapes '
+    + 'only: no text, gradients, masks or filters); the page gets the '
+    + 'mark as a model turning on a stage. One per page',
 };

@@ -1,0 +1,52 @@
+parity-mark-3d live run (LEDGER 4kg), 2026-12-21
+Unit U6 (T13): a client's flat SVG mark extruded to a 3D model, placed by
+an order through the coded flow (assemble -> bake step -> turning stage).
+Real tool, real code path, one stand-in mark: a fictional shop mark for
+"Marsa Roasters" (an arch with a window and a dot), no client data.
+Free run only: software GL, no paid model, no real order (4wg), no judged
+seat. Numbers only; no look is called good (4tr).
+
+Path: block mark-3d (kind bake, packages/vectorise/src/web-blocks.ts) ->
+tools/lib/web-bake-mark.mjs calls svgToGlb of tools/svg-to-3d.mjs ->
+baked/mark-<hash>.glb in the build folder -> the mount becomes a
+post-grade stage (the order's model on a light rig that turns slowly, still
+under reduced motion); the SVG stays as the no-script <img>.
+
+$ node --import tsx tools/live/parity-mark-3d.mjs docs/verification/parity-mark-3d
+assembled ok=true; blocks: post-grade, mark-3d
+glb baked/mark-c6d66b6413.glb: {"triangles":480,"drawCalls":3,"textureBytes":0,"fileBytes":26448}
+budget phone: triangles 480/50000 ok; drawCalls 3/30 ok; textureBytes 0/25165824 ok; fileBytes 26448/1258291.2 ok
+budget desktop: triangles 480/150000 ok; drawCalls 3/60 ok; textureBytes 0/67108864 ok; fileBytes 26448/3145728 ok
+mount: post-grade stage; model prop points at the baked glb
+390px normal: {"canvases":1,"consoleErrors":0,"errors":[],"differ":29664,"of":150718,"dark":32952}
+1440px normal: {"canvases":1,"consoleErrors":0,"errors":[],"differ":40786,"of":592768,"dark":42079}
+390px reduced-motion: {"canvases":1,"consoleErrors":0,"errors":[],"differ":0,"of":150718,"dark":32260}
+1440px reduced-motion: {"canvases":1,"consoleErrors":0,"errors":[],"differ":0,"of":592768,"dark":43988}
+no script: {"img":true,"alt":"Marsa Roasters arch mark","loaded":true}
+
+Frames filed: docs/verification/parity-mark-3d/mark-390-normal.png and
+mark-1440-normal.png (second frame, 2.5 s after the first; the pixel
+counts above compare the two). 'differ' is pixels that changed by more
+than 24 in a channel; 'dark' is pixels that are not near white.
+
+Not built: a bevel. The extruder (packages/vectorise/src/extrude.ts)
+makes straight walls only; the block offers no bevel prop.
+
+$ node --import tsx --test tools/web-mark-3d.test.mjs
+ok 1 - the catalogue lists mark-3d as a bake with a note
+ok 2 - an order reaches it: the glb is baked and a stage mounts it
+ok 3 - the other stage can be chosen
+ok 4 - a hole in the mark is kept; depth changes the model
+ok 5 - the glb is under the phone budget
+ok 6 - a mark too heavy for a phone is refused in words
+ok 7 - a bad SVG is refused in words, nothing is baked
+ok 8 - the mark must be an svg file of the order
+ok 9 - the fallback needs the mark as a picture with its own alt
+ok 10 - a prop outside the choice is refused in words
+ok 11 - one mark to a page
+ok 12 - a piece that does not touch the base is refused as the tool does
+# tests 12
+# pass 12
+# fail 0
+
+The same file with the block, its maker and note taken out: 0 pass, 12 fail.

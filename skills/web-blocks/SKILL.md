@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-82 blocks in 16 families.
+83 blocks in 16 families.
 
 ## How a block is placed
 
@@ -44,7 +44,7 @@ motion each block shows what its entry says.
   `screen-device`
 - [navigation](navigation.md): `nav-fx`
 - [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
-  `gallery-fx`, `mockup-screen-clip`, `scene-sequence`,
+  `gallery-fx`, `mark-3d`, `mockup-screen-clip`, `scene-sequence`,
   `shader-author-loop`, `stylise-picture`, `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
