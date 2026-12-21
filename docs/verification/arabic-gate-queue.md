@@ -1640,13 +1640,13 @@ then add the group to `org/client-arabic/gated.json`.
   AR: {day}، {span} بتوقيت الإمارات (UTC+4)
 - `site-booking.hello`
   EN: Hello {name},
-  AR: مرحباً {name}،
+  AR: أهلًا {name}،
 - `site-booking.confirmedSubject`
   EN: Your booking is confirmed
   AR: تم تأكيد حجزك
 - `site-booking.confirmedLead`
   EN: Your booking is confirmed for
-  AR: تم تأكيد حجزك يوم
+  AR: تم تأكيد حجزك في يوم
 - `site-booking.confirmedLinks`
   EN: Need a different time?
   AR: هل تحتاج إلى موعد آخر؟
@@ -1670,7 +1670,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: استلمنا طلبك
 - `site-booking.heldLead`
   EN: We hold this time for you, and will confirm it shortly:
-  AR: نحجز لك هذا الموعد وسنؤكده قريباً:
+  AR: نحجز لك هذا الموعد وسنؤكده قريبًا:
 - `site-booking.heldLinks`
   EN: You can already change or cancel it:
   AR: يمكنك تغيير الموعد أو إلغاؤه من الآن:
@@ -1757,13 +1757,13 @@ then add the group to `org/client-arabic/gated.json`.
   AR: ٠١٢٣٤٥٦٧٨٩
 - `fx-tactile.holdHint`
   EN: Hold Enter or press and hold for {s} seconds
-  AR: اضغط باستمرار لمدة {s} ثوانٍ
+  AR: اضغط باستمرار مدة {s} ثوانٍ
 - `fx-tactile.holdDone`
   EN: Confirmed
   AR: تم التأكيد
 - `fx-tactile.holdCancel`
   EN: Cancelled, hold for longer
-  AR: تم الإلغاء، اضغط لفترة أطول
+  AR: تم الإلغاء، اضغط مدة أطول
 - `fx-tactile.slideHint`
   EN: Use the arrow keys to slide to the end
   AR: استخدم مفاتيح الأسهم للوصول إلى النهاية
@@ -1778,7 +1778,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: متوقف
 - `fx-tactile.scrubHint`
   EN: Drag, use the arrow keys, or type a number
-  AR: اسحب أو استخدم مفاتيح الأسهم أو اكتب رقماً
+  AR: اسحب أو استخدم مفاتيح الأسهم أو اكتب رقمًا
 
 ### fx-webcam (12 lines, waiting)
 
