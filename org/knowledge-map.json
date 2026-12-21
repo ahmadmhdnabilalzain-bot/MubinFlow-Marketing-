@@ -10792,13 +10792,6 @@
    "byName": true
   },
   {
-   "match": "skills/video-editing/SKILL.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/video-editing/arabic-titles.md",
    "services": [
     "ugc-photo-video"
@@ -11869,6 +11862,38 @@
    "services": [
     "social-content"
    ]
+  },
+  {
+   "match": "skills/video-editing/reframe-and-beat-cuts.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }

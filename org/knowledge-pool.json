@@ -624,12 +624,12 @@
    "bytes": 11188917
   },
   "social-content/studies": {
-   "files": 2498,
-   "bytes": 12770352
+   "files": 2500,
+   "bytes": 12782132
   },
   "social-campaigns/studies": {
-   "files": 2671,
-   "bytes": 13727534
+   "files": 2672,
+   "bytes": 13736029
   },
   "website/order-steps": {
    "files": 49,
@@ -676,8 +676,8 @@
    "bytes": 10855971
   },
   "ugc-photo-video/craft": {
-   "files": 1469,
-   "bytes": 9959605
+   "files": 1470,
+   "bytes": 9963018
   },
   "ugc-photo-video/studies": {
    "files": 981,
@@ -42980,9 +42980,9 @@
     "SKILL.md": [
      "Video editing",
      "Used by the social media manager, graphic desig...",
-     "b11967f98b74d2c4",
+     "0973d90477d8e3aa",
      "craft",
-     8367
+     8495
     ],
     "arabic-titles.md": [
      "Arabic and bilingual titles",
@@ -43239,6 +43239,13 @@
      "1bb90f0457c9b0c3",
      "craft",
      8747
+    ],
+    "reframe-and-beat-cuts.md": [
+     "Reframing a master edit and cutting on the beat",
+     "Read when one master edit must leave as 9:16, 4...",
+     "9a22800e2b02fdb1",
+     "craft",
+     3285
     ],
     "rhythm-by-format.md": [
      "Rhythm by format",

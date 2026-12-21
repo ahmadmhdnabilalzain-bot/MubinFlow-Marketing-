@@ -16,6 +16,9 @@ import { SEAM_PROPS, STEPS_TEXT, extraParts, makeOverlays, prepareMotion,
 import { alphaOut, batchOf, batchRefusal, dialogueOf, fillProps,
   loopOf } from './social-motion-after.mjs';
 import { isMade, makeLayers, stubLayers } from './social-layers.mjs';
+import { reframeFilm } from './reframe.mjs';
+import { beatCuts } from './beat-cuts.mjs';
+import { handoffFiles } from './edit-handoff.mjs';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 const studioDir = new URL('../../packages/studio/', import.meta.url)
@@ -229,7 +232,8 @@ export async function renderMotion({ motion, plate, id, dir, doors }) {
   }
 }
 
-/** The steps beside the film: alpha, loop, batch, dialogue. Each says
+/** The steps beside the film: alpha, loop, batch, dialogue, reframe,
+ * beats, handoff. Each says
  * what it made or why it could not; one failing does not stop the
  * film. */
 async function steps({ motion, rel, comp, id, dir, film, overlays }) {
@@ -245,5 +249,11 @@ async function steps({ motion, rel, comp, id, dir, film, overlays }) {
       overlays), id, dir }));
   if (motion.dialogue) put('dialogue', await dialogueOf({
     dialogue: motion.dialogue }));
+  if (motion.reframe) put('reframe', await reframeFilm({ film, id, dir,
+    spec: motion.reframe }));
+  if (motion.beats) put('beats', await beatCuts({ id, dir, spec:
+    motion.beats, seconds: CANVAS.frames / CANVAS.fps }));
+  if (motion.handoff) put('handoff', await handoffFiles({ film, id, dir,
+    reframe: out.record.reframe, beats: out.record.beats }));
   return out;
 }

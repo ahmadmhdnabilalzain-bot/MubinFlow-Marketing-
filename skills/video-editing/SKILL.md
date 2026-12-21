@@ -139,6 +139,8 @@ LEDGER 4a).
 - [Media management](media-management.md): read for ingest, naming, backups.
 - [Conform and interchange](conform-and-interchange.md): read for rates, relink.
 - [Export and delivery](export-and-delivery.md): read when exporting.
+- [Reframe and beat cuts](reframe-and-beat-cuts.md): read for 9:16, 4:5,
+  1:1 crops, cuts on the beat and the editor hand-off.
 - [Problem-solving](problem-solving.md): read when footage or pace is weak.
 - [Diagnosis: picture](diagnosis-picture.md): read for picture and file faults.
 - [Diagnosis: sound](diagnosis-sound.md): read for sound faults.
