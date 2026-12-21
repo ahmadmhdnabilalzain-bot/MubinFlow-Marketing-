@@ -62804,6 +62804,22 @@
    ]
   },
   {
+   "id": "skills/external/_blender-bridge/SKILL.md",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "job on the rented machine, never as a command typed by an ",
+    "agent; where ⏎ - A tool that returns `pass: false` is a ",
+    "finding. Fix it or report it. Never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/external/_bridge/SKILL.md",
    "rules": 11,
    "kinds": "all",
@@ -62811,6 +62827,383 @@
     "- **Ask the user for the brief in one message:** do not ",
     "ask. The signed ⏎ skills offer; where you do paste them ",
     "they must stay pure. Three.js is a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-animation/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-animation/SKILL.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "An action can animate multiple IDs through slots. Resolve ",
+    "the actual slot before editing curves. This example ",
+    "creates a curve only when auth ⏎ - The script transfers ",
+    "world rotation change from rest to an FK-style target. It ",
+    "keys quaternions and scales translation by the hip-height ",
+    "r"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-asset-qa/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-camera-framing/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-camera-framing/SKILL.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "- `--frames 1-96:4` includes the last frame. Use sparse ",
+    "sampling for layout, then `--frames 1-96` when every frame ",
+    "must pass. Check each sho ⏎ | Preserve a tracked or rigged ",
+    "camera | Audit it. Adjust its controls or framing in the ",
+    "source rig only when requested. |"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-compositing/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-core/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-core/SKILL.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "- **Open scene with unsaved edits** — use the available ",
+    "Blender bridge. Confirm scene, frame, mode and exact ",
+    "object names before edits. A ba ⏎ For WSL and Git Bash, ",
+    "the runner translates known path flags. Nested JSON values ",
+    "and raw expressions still need Blender-visible paths. Use ",
+    "`"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-core/references/api-changes-5x.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "| log output format | changed (5.0). Don't regex-parse the ",
+    "render progress | ⏎ | `bpy.data.all_ids` order | ",
+    "undocumented implementation detail; don't rely on it |"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-core/references/bpy-patterns.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "In Edit Mode use `bm = bmesh.from_edit_mesh(me)` … ",
+    "`bmesh.update_edit_mesh(me)` and don't free it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-core/references/workflows.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "Use this skill when the deliverable crosses several ",
+    "specialties. For one operation go directly to the relevant ",
+    "specialist through `blender-c"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-export-pipelines/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-export-pipelines/references/roblox.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "- `RenderFidelity=Automatic` creates LODs, so don't ship ",
+    "LOD meshes. Set `CollisionFidelity` ",
+    "(Box/Hull/Default/PreciseConvexDecomposition) o ⏎ - Each ",
+    "body part needs an **outer cage** `<Part>_OuterCage`. ",
+    "Don't delete cage verts or change cage UVs."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-export-pipelines/references/unity.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Apply Scalings **FBX All**, Forward **-Z**, Up **Y**. ",
+    "Static meshes: **Apply Transform** ",
+    "(`bake_space_transform=True`), which removes the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/external/blender-export-pipelines/references/veri",
+    "fy-delivery.md"
+   ],
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "`check_export.py` runs **only in a disposable background ",
+    "process**. It measures the source if requested and then ",
+    "resets that process before ⏎ - By default each frame ",
+    "compares the two sets of world positions in both ",
+    "directions. The largest nearest-vertex distance must stay ",
+    "within th"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-geometry-nodes/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "seo-geo",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-geometry-nodes/SKILL.md",
+   "rules": 1,
+   "kinds": "seo-geo",
+   "words": [
+    "- Set interface values with `--set Density=20 Seed=3 ",
+    "Mask=@paint_mask` only when those sockets exist. Object, ",
+    "material, image and collection"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-lighting-lookdev/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-lighting-lookdev/SKILL.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Keep the display transform consistent across variants. ",
+    "Add a neutral gray and reflective reference when comparing ",
+    "material response. Revie"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-rendering/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-rendering/SKILL.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Send a packed copy saved under a new name ",
+    "(`bpy.ops.file.pack_all()`), never the original `.blend`. ",
+    "Check that linked libraries and caches"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-simulation/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-video-editing/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "`npm run org` refuses it under skills/."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/blender-video-editing/SKILL.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- With `setup_scene=True` inspect the new camera, solver ",
+    "constraint, clip background and frame range. Do not retry ",
+    "Clip Editor operators in"
    ],
    "check": "review",
    "reasonKey": "guidance",
