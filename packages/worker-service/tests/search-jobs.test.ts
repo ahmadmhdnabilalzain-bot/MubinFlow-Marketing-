@@ -94,6 +94,11 @@ describe("the search order job", () => {
     const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
     expect(o.done).toContain("handover");
     expect(o.set?.approval?.seat).toBe(rules.seat);
+    // client memory: the order opened a record, the hand-over is in it
+    const rec = (await r.records.get<{ pieces: { id: string;
+      channel: string }[] }>("client-record", "c1"))!;
+    expect(rec.pieces).toMatchObject([{ id: "S1/handover",
+      channel: "search" }]);
     const kinds = (await queuedMessages(r.records, "c1")).map((x) => x.key);
     expect(kinds).toContain("search/S1/msg.done");
     expect(await r.tick()).toEqual([]);

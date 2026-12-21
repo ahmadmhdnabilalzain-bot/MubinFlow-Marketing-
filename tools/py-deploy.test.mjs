@@ -36,3 +36,16 @@ test('a missing package is named in words with its install line', () => {
   assert.match(w[1], /pysubs2/);
   assert.match(needText(w), /lacks what the test needs/);
 });
+
+test('the deploy image installs them too, and sets the variables', () => {
+  const t = read('packages/host-prod/deploy/Dockerfile');
+  for (const f of ['tools/py/requirements.txt',
+    'packages/captions/py/requirements.txt',
+    'packages/video-tools/py/requirements.txt']) {
+    assert.match(t, new RegExp(`pip install[^\\n]*\\\\\\s+-r ${f}`),
+      `Dockerfile: ${f}`);
+  }
+  for (const v of ['REFRAME_PYTHON', 'CAPTIONS_PYTHON',
+    'VIDEO_TOOLS_PYTHON']) assert.match(t, new RegExp(`${v}=/opt/`), v);
+  assert.ok(t.includes('marketing-studio assets'));
+});

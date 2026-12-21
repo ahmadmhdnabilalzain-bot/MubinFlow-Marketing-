@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Lean rules: `docs/briefs/attachments/lean-rules.md`; read it first.
+
 # W-RESULT-LESSONS: results teach the agents (LEDGER 4wl)
 
 Goal: what the client's results show (which formats, hooks, lengths,

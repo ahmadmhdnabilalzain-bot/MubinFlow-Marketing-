@@ -45,6 +45,18 @@ const say = (r, ok) => {
 };
 const own = { kind: 'client', id: 'owner' };
 
+/** The approved site joins the client's record (client memory), or
+ * the line says why it did not. */
+async function fileDelivery(order, file) {
+  if (!order.clientRecord?.dir) return;
+  const h = await import('./client-memory-hooks.mjs');
+  const w = h.websitePiece(order, file);
+  if (!w.piece) return console.log(`NOT FILED in client record: ${w.why}`);
+  const ids = h.fileDelivered(order.clientRecord.dir, [w.piece]);
+  console.log(ids.length ? `FILED ${ids[0]} in the client record`
+    : 'already in the client record');
+}
+
 /** The command of a delivery step; true when it was one. */
 export async function deliveryCommand(cmd, file, arg, opts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -88,6 +100,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
         approvedBy: { name: opts.by ?? 'owner', role: 'owner' },
         proof: 'the approve command of the flow tool' });
       say(r, `RECORDED approval of version ${opts.version}`);
+      if (r.ok) await fileDelivery(order, file);
     } else if (cmd === 'live-check') {
       await liveCheck(w, opts);
     } else if (cmd === 'launch') {

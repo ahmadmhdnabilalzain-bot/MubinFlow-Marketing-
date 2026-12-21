@@ -119,8 +119,9 @@ test('the question file is short lines, with refs that all resolve', () => {
 test('a third of the hard questions are held out', () => {
   const hard = loadQuestions().filter((q) => q.type !== 'exact');
   const held = hard.filter((q) => splitOf(q) === 'held');
-  assert.equal(hard.length, 102);
-  assert.ok(held.length >= 28 && held.length <= 40, `${held.length}`);
+  assert.equal(hard.filter((q) => !/^n[a-z]-/.test(q.id)).length, 102);
+  const h1 = held.filter((q) => !/^n[a-z]-/.test(q.id)).length;
+  assert.ok(h1 >= 28 && h1 <= 40, `${h1}`);
   assert.equal(splitOf({ id: 'x', type: 'exact' }), 'exact');
 });
 
@@ -128,7 +129,8 @@ test('the synonyms did not lower the held-out or the exact score', () => {
   const docs = loadCorpus();
   const s = score(loadQuestions(), docs, { filter: true, label: true });
   // before the round-2 list: held 50.0, exact 92.6 (recorded)
-  assert.ok(s.bySplit['hard held'].r3 >= 0.5, 'held-out recall at 3');
+  const held = s.bySplit['hard held-out (set 1)'];
+  assert.ok(held.r3 >= 0.5, 'held-out recall at 3');
   assert.ok(s.byType.exact.r3 >= 0.926, 'exact recall at 3');
 });
 

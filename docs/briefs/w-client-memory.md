@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Lean rules: `docs/briefs/attachments/lean-rules.md`; read it first.
+
 # W-CLIENT-MEMORY: a returning client never gets the same work twice
 
 Goal: every new order for a client knows what that client already

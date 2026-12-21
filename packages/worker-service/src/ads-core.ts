@@ -34,6 +34,9 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved"; how?: "client-signed-in" | "silence";
   rounds: number };
 
+export type AdsRetired = { platform: AdsPlatform; campaignId: string;
+  plan: string; replacedBy: string; at: string };
+
 export type AdsState = { step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
@@ -46,6 +49,9 @@ export type AdsState = { step: AdsStep; since: string;
   built: Partial<Record<AdsPlatform, AdsBuilt>>;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
+  /** Paused campaigns of an earlier plan, kept (never deleted): the
+   * client's view shows them as stopped, replaced by the new plan. */
+  retired?: AdsRetired[];
   launched: Partial<Record<AdsPlatform, { at: string }>>;
   seenActs: string[]; failures: Record<string, number>;
   held: Record<string, string[]> };

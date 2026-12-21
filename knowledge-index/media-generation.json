@@ -66,9 +66,9 @@
   ]},
   {"file":
    "judging.md",
-   "hash":"b59845162e",
+   "hash":"2303d60da6",
    "tags":[
-   "frames","sampled","show","clipping","viewer","frame","panel",
+   "sampled","frames","show","clipping","viewer","frame","panel",
    "attempt"
   ],"sections":[
    [1,1,"Judging a result"],
@@ -78,12 +78,13 @@
    [80,2,"Layers and craft"],
    [89,2,"Step 2: checks the samples can show"],
    [100,2,"Defect list: input or marker"],
-   [130,2,"Step 3: the verdict"],
-   [144,2,"Evidence format"],
-   [148,2,"Worked judgments"],
-   [166,2,"Failure modes"],
-   [174,2,"Measures a script can run on a generated clip (run here…"],
-   [195,2,"Choosing"]
+   [130,2,"People and movement: the performance signs"],
+   [141,2,"Step 3: the verdict"],
+   [155,2,"Evidence format"],
+   [159,2,"Worked judgments"],
+   [177,2,"Failure modes"],
+   [185,2,"Measures a script can run on a generated clip (run here…"],
+   [206,2,"Choosing"]
   ]},
   {"file":
    "model-parameters.md",
@@ -380,9 +381,9 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"c54b7ad1ba",
+   "hash":"723feae21e",
    "tags":[
-   "still","clip","moves","frame","camera","frames","shot","step"
+   "still","clip","moves","frame","shot","camera","frames","step"
   ],"sections":[
    [1,1,"Video from a still, or between frames"],
    [11,2,"Steps"],
@@ -392,12 +393,13 @@
    [74,2,"Edit and extend"],
    [84,2,"Sequences longer than one shot (the 15-second case)"],
    [104,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
-   [136,2,"Failure modes"],
-   [143,2,"Choosing"]
+   [136,2,"People and movement"],
+   [146,2,"Failure modes"],
+   [153,2,"Choosing"]
   ]},
   {"file":
    "video-from-text.md",
-   "hash":"f79f38913f",
+   "hash":"4b872e3303",
    "tags":[
    "shots","action","video","camera","models","subject","audio","clip"
   ],"sections":[
@@ -407,8 +409,9 @@
    [51,2,"Parameters that matter"],
    [57,2,"Shot lengths"],
    [68,2,"Worked piece: a background clip (fictional client Dalee…"],
-   [90,2,"Failure modes"],
-   [96,2,"Choosing"]
+   [90,2,"People and movement"],
+   [100,2,"Failure modes"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "voice-arabic.md",

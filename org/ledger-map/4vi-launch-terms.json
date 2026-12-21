@@ -345,5 +345,14 @@
    "tools/retrieval.test.mjs"
   ],
   "why": "W-RETRIEVAL round 3 adds embeddings and the 85 per cent floor"
+ },
+ {
+  "id": "4wu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-CRAFT slices cite craft in step plans with a test each"
  }
 ]

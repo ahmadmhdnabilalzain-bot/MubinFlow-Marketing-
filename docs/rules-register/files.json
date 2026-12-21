@@ -11747,7 +11747,7 @@
   },
   {
    "id": "evals/retrieval/questions.json",
-   "rules": 10,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "\"What must be answered before the business cards are ",
@@ -20572,7 +20572,7 @@
   },
   {
    "id": "packages/connect-zernio/src/campaign.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// Silence never approves a budget. Every rule is a ",
@@ -20593,9 +20593,11 @@
     "/** Refuses before sending unless the client approved this ",
     "plan. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/connect-zernio/tests/zernio.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26144,7 +26146,7 @@
   },
   {
    "id": "packages/host-prod/src/ads-doors.ts",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "* is a named hold (WLA-01), never canned text. */ ⏎ * link ",
@@ -26153,7 +26155,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-doors.test.ts"
+    "packages/host-prod/tests/ads-doors.test.ts",
+    "packages/host-prod/tests/ads-run-zernio.test.ts"
    ]
   },
   {
@@ -26215,6 +26218,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-run-door.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// currency is an error, never converted). A campaign is ",
+    "read or paused ⏎ // only when it is the one this order ",
+    "built for that platform: another"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-run-zernio.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/budget.ts",
    "rules": 1,
    "kinds": "all",
@@ -26273,7 +26290,7 @@
   },
   {
    "id": "packages/host-prod/src/config.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// them. A value of a secret is never in it. `parseConfig` ",
@@ -31835,6 +31852,19 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/prompt-performance.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// body or product action needs at least two of the four ",
+    "beats"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/prompt-performance.test.ts"
+   ]
+  },
+  {
    "id": "packages/media-gen/src/prompt-refs.ts",
    "rules": 4,
    "kinds": "all",
@@ -32992,6 +33022,20 @@
    ]
   },
   {
+   "id": "packages/piece-make/src/ff.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* operator sets `MARKETING_FFMPEG_MAX`. Pieces side by ",
+    "side must not"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/piece-make/tests/blender.test.ts",
+    "packages/piece-make/tests/dash-path.test.ts"
+   ]
+  },
+  {
    "id": "packages/piece-make/src/index.ts",
    "rules": 2,
    "kinds": "all",
@@ -33020,6 +33064,19 @@
    ]
   },
   {
+   "id": "packages/piece-make/src/par.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Vendor calls of one piece side by side, never more than ",
+    "a limit"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/piece-make/tests/parallel.test.ts"
+   ]
+  },
+  {
    "id": "packages/piece-make/src/readback.ts",
    "rules": 3,
    "kinds": "all",
@@ -33032,6 +33089,19 @@
    "evidence": [
     "packages/piece-make/tests/reel.test.ts",
     "packages/piece-make/tests/stills.test.ts"
+   ]
+  },
+  {
+   "id": "packages/piece-make/src/run.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The calls of this piece in flight, at most ",
+    "`refs.parallel`. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/piece-make/tests/judge-fixes.test.ts"
    ]
   },
   {
@@ -39294,12 +39364,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
-    "*/ ⏎ * most 30 days, the total of each never above its ",
-    "share. The plan holds"
+    "*/ ⏎ /** Paused campaigns of an earlier plan, kept (never ",
+    "deleted): the"
    ],
    "check": "code",
    "evidence": [
@@ -39395,12 +39465,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-order.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// approve wording (after a reminder), never money. Each ",
-    "tick takes the ⏎ * sign-in counts for nothing; money ",
-    "counts only when it was asked and"
+    "tick takes the ⏎ // never deleted: the old paused campaign ",
+    "is kept on the record"
    ],
    "check": "code",
    "evidence": [
@@ -39724,6 +39794,20 @@
    "evidence": [
     "packages/worker-service/tests/ads-decisions-replies.test.ts",
     "packages/worker-service/tests/ads-forecast.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-campaign.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a pause that did not happen is never recorded as one"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -80475,7 +80559,7 @@
   },
   {
    "id": "skills/media-generation/judging.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "gives, against the brief, with evidence, and cite it: ",
@@ -99211,6 +99295,69 @@
     "Not for: judging whether a shot is good (never a score), a ",
     "loop made to ⏎ - **Quiet run**: at least 9 quiet samples ",
     "in a row, 0.9 s"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/video-editing/performance-action.md",
+   "rules": 2,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "second (1 frame = 0.042 s). Action here means play and ",
+    "skill, never ⏎ first stops (7 to 14 frames), never ",
+    "together."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/video-editing/performance-faces.md",
+   "rules": 9,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "Read when a generated clip holds a person who must feel ",
+    "something: a ⏎ Three separate dials, each 1 to 5, kept in ",
+    "the shot notes, never put"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/video-editing/performance-failures.md",
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "`viewer-or-check`. Never write a sign as clear without a ",
+    "frame or a ⏎ - Doll stare: locked on the lens, never ",
+    "blinks. Check: frames at 1 s steps. Fix:"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/video-editing/performance-prompts.md",
+   "rules": 5,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "The builder owns the numbers: do not type time ranges into ",
+    "an action ⏎ as she smiles, never at the camera\"."
    ],
    "check": "review",
    "reasonKey": "guidance",

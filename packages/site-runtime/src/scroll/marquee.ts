@@ -8,7 +8,11 @@ import {
   cloneCount, marqueeDuration, marqueeKeyframes,
 } from "./math";
 
-export interface MarqueeOptions { speed?: number; reverse?: boolean }
+export interface MarqueeOptions {
+  speed?: number; reverse?: boolean;
+  /** True while the reader has stopped it: nothing resumes it. */
+  held?: () => boolean;
+}
 
 export function mountMarquee(strip: HTMLElement, env: Env,
   o: MarqueeOptions = {}): Block {
@@ -37,7 +41,8 @@ export function mountMarquee(strip: HTMLElement, env: Env,
   const anim = strip.animate(
     marqueeKeyframes(width, rtl, o.reverse === true),
     { duration: marqueeDuration(width, speed) * 1000, iterations: Infinity });
-  const go = (on: boolean) => (on ? anim.play() : anim.pause());
+  const go = (on: boolean) =>
+    (on && !o.held?.() ? anim.play() : anim.pause());
   const io = new IntersectionObserver((e) => go(e[0]!.isIntersecting));
   io.observe(view);
   const pause = () => go(false), play = () => go(true);

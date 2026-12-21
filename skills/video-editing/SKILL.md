@@ -155,6 +155,14 @@ LEDGER 4a).
 - [Reviewing a delivered file](export-review.md): read before a render
   goes to sign-off.
 - [Final check](final-check.md): read before any edit goes to sign-off.
+- [Faces and breath](performance-faces.md): read for emotion cues,
+  gaze, blink and breath in a generated person.
+- [Action and physics](performance-action.md): read for action beats,
+  weight, reflex timing and dance counts.
+- [Performance in a prompt](performance-prompts.md): read to write
+  the performance lines for Muse and Happy Wan.
+- [Performance failures](performance-failures.md): read to review a
+  generated person or movement.
 - [Sources](sources.md): read when a fact needs its source.
 - [Open tools depth](library/h9/index.md): Python audio and image
   measures, two check playbooks; read to measure by script.

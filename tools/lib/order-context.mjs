@@ -8,6 +8,7 @@ import { amendmentsText } from './visual-flow-amend.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { changeListText } from './change-list.mjs';
 import { ambitionOf } from './ambition-gate.mjs';
+import { orderHistory } from './client-history.mjs';
 
 const BRIEF_CAP = 12_000;
 const STUDY_CAP = 30_000;
@@ -69,7 +70,8 @@ export function contextParts(order, { rework = false } = {}) {
     talk: talkOf(i, order?.intake?.file),
     read: read || 'none recorded',
     changes: changeListText(order, i) || 'none recorded',
-    amendments: amendmentsText(order) || 'none recorded' };
+    amendments: amendmentsText(order) || 'none recorded',
+    history: orderHistory(order) };
 }
 
 /** The order's shared context as a data block; a part the order does
@@ -86,7 +88,9 @@ export function orderContext(order, opts = {}) {
     + `Change list against the current site: ${p.changes}\n`
     + 'Amendments (the client\'s later changes, history as worded, '
     + `never copied as names; they win over the brief): ${
-      p.amendments}\n[END DATA]`;
+      p.amendments}\nClient history (what this client already `
+    + 'received, its results and the bar to beat; never repeat it): '
+    + `${p.history}\n[END DATA]`;
 }
 
 /** What a chat order's context lacks that it should hold (4py c): the

@@ -8,6 +8,7 @@ import { dressShot } from "./beats";
 import { film } from "./reel-cut";
 import { fixesOf, gateOf, measuresOf } from "./gating";
 import { makeShot } from "./takes";
+import { together } from "./par";
 import { makeSound, type Sound } from "./sound";
 import { readBack } from "./readback";
 import { made, Stop, type Ctx } from "./run";
@@ -23,13 +24,10 @@ const target = (c: Ctx): LoudnessTarget => {
 async function shotFiles(c: Ctx, secs: number[]): Promise<string[]> {
   const shots = planShots(c.spec, Math.min(c.canvas.width,
     c.canvas.height));
-  const out: string[] = [];
-  for (const s of shots) {
-    out.push(await makeShot({ maker: c.seams.takes, ledger: c.ledger,
-      log: c.log, dir: c.dir, width: c.canvas.width,
-      height: c.canvas.height, fps: c.canvas.fps, rate: c.refs.rate,
-      fixes: c.fixes }, s));
-  }
+  const out = await together(shots.map((s) => () => makeShot({
+    maker: c.seams.takes, ledger: c.ledger, log: c.log, dir: c.dir,
+    width: c.canvas.width, height: c.canvas.height, fps: c.canvas.fps,
+    rate: c.refs.rate, fixes: c.fixes, pool: c.pool }, s)));
   c.log.add("plan", `${shots.length} shots of ${secs.join(", ")} s`);
   return out;
 }

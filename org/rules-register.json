@@ -27405,6 +27405,32 @@
    "kinds": "all"
   },
   {
+   "id": "L-4wu",
+   "source": {
+    "ledger": "4wu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"For any matter that i didnt share, feel free to add what ",
+    "will help our agents. Cgin, vfx , sfx, motion ",
+    "graphics,,,etc\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Craft files for CGI/VFX, sound, motion graphics and camera ",
+    "ingested; step plans cite them; a test per slice."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -64,6 +64,12 @@ export interface JobPorts {
    * none is named), each ready that many hours after it went out. */
   readPost(client: string, post: string, mark?: "1h" | "24h" | "72h"
     | "7d"): Promise<JobResult>;
+  /** The corrective steps due for a client on a Gulf day (the pacing
+   * watch); absent: none is watched. */
+  pacing?(client: string, today: string):
+  Promise<{ records: import("@payroll/engine/marketing")
+    .PeriodPacingRecord[]; channels: import("@payroll/engine/marketing")
+    .ChannelFigures[] }>;
   /** Starts the weekly trend watch of a client. */
   startTrendWatch(client: string, week: string): Promise<JobResult>;
   /** Refreshes the study of the rivals for a quarter. */

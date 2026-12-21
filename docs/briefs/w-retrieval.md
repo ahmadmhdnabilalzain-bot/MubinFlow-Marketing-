@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Lean rules: `docs/briefs/attachments/lean-rules.md`; read it first.
+
 # W-RETRIEVAL: measure and improve how agents find knowledge
 
 Goal: agents find the right knowledge section for a task, provably.

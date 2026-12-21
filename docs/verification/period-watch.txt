@@ -1,0 +1,22 @@
+PERIOD WATCH DRY RUN: FIXTURE client (invented figures)
+
+== 1. Dashboard: this period beside the previous (30 days) ==
+fell: fell, tone warn; Down 900 (30%): 2100, 3000 before.
+rose: rose, tone accent; Up 900 (30%): 3900, 3000 before.
+too few days: not-compared, tone neutral; Not compared: this period has 3 days read, and at least 7 are needed in each period.
+
+== 2. Pacing watch, day 15 of the period (2026-10-15) ==
+daily reach 95: on-pace. At day 15: 2850 so far, 3000 in the previous period at the same day (margin 15%).
+daily reach 70: behind. At day 15: 2100 so far, 3000 in the previous period at the same day (margin 15%).
+  recorded steps: more-of-winning-format, rework-losing-format
+  held: boost of p-7: the ads limit leaves no room or is not known; nothing is spent
+  client words: Your reach on instagram is 30% behind the previous period at the same day. We have added: Make more of the reel-15s format, which did best. Rework the carousel-5 format, which did worst. One boost is held back because of the ads limit. This is done before the period ends.
+  weekly message: Your reach on instagram is 30% behind the previous period at the same day. We have added: Make more of the reel-15s format, which did best. Rework the carousel-5 format, which did worst. One boost is held back because of the ads limit. This is done before the period ends.
+
+== 3. Monthly report: what fell, and the cause ==
+July: instagram reach: Down 600 (20%): 2400, 3000 before.
+  Likely cause: these dates touch the summer months (30 of the days), which may have played a part.
+October: instagram reach: Down 900 (30%): 2100, 3000 before.
+  Cause: not known from our records; we do not guess.
+National Day: instagram reach: Down 300 (10%): 2700, 3000 before.
+  Likely cause: these dates touch the National Day period (8 of the days), which may have played a part.

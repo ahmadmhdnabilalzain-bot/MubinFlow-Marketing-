@@ -4,6 +4,7 @@
 // back when it is disposed; without script nothing is wrapped.
 import { chooseForm, mountClipReveal, mountHScroll, mountMarquee, mountPin }
   from '@rt/scroll';
+import { clientLine } from '../../../org/client-arabic/lines';
 import type { Adapter, Done } from './core';
 
 const wrap = (host: HTMLElement, css = ''): HTMLElement => {
@@ -36,9 +37,26 @@ export const marquee: Adapter = (host, p, env) => {
   }
   const saved = host.style.overflow;
   if (!still) host.style.overflow = 'hidden';
-  const b = mountMarquee(strip, env, { speed: p.speed, reverse: p.reverse });
+  // moving content needs a way to stop it: a visible, labelled button
+  let held = false;
+  const b = mountMarquee(strip, env, { speed: p.speed, reverse: p.reverse,
+    held: () => held });
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.style.cssText = 'font:inherit;margin-block-end:.5em';
+  const say = (): void => {
+    btn.textContent = clientLine(`fx-marquee.${held ? 'play' : 'pause'}`)
+      .en;
+  };
+  say();
+  btn.addEventListener('click', () => {
+    held = !held; say();
+    for (const a of strip.getAnimations()) held ? a.pause() : a.play();
+  });
+  if (!still) host.prepend(btn);
   return { dispose: () => {
-    b.dispose(); host.style.overflow = saved; unwrap(host, strip);
+    b.dispose(); btn.remove(); host.style.overflow = saved;
+    unwrap(host, strip);
   } };
 };
 
