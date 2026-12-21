@@ -112,5 +112,5 @@ export const SETS = {
       'Place the block ktx2-model once, with the order\'s model as its '
       + 'url and the same file as its fallbackUrl.',
       ['2A1A12', 'F4E9DA', 'C0392B']),
-    blocks: ['ktx2-model'], pictures: 1, models: ['box'] },
+    blocks: ['ktx2-model'], pictures: 1, models: ['meshopt'] },
 };

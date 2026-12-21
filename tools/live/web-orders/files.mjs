@@ -32,13 +32,27 @@ export async function pictures(dir, slug, n) {
 
 /** The named models and the loop, copied from the made fixtures. */
 export async function media(dir, models = [], loop = false) {
-  const fx = await buildFixtures();
   const out = [];
+  // a Meshopt-compressed model, made by the asset pipe (needs wasm)
+  if (models.includes('meshopt')) {
+    const pipe = await import('../../../packages/asset-pipe/src/index.ts');
+    const block = pipe.SAMPLES.find((x) => x.name === 'architectural-block');
+    const tmp = fs.mkdtempSync(path.join(dir, 'pipe-'));
+    await pipe.buildSample({ ...block, name: 'tin' }, { outDir: tmp,
+      textures: 'webp' });
+    fs.copyFileSync(path.join(tmp, 'tin.glb'), path.join(dir,
+      'tin-meshopt-model.glb'));
+    fs.rmSync(tmp, { recursive: true, force: true });
+    out.push(path.join(dir, 'tin-meshopt-model.glb'));
+  }
+  const fx = await buildFixtures();
   const put = (from, to) => {
     fs.copyFileSync(path.join(fx.dir, from), path.join(dir, to));
     out.push(path.join(dir, to));
   };
-  for (const m of models) put(`${m}.glb`, `${m}-model.glb`);
+  for (const m of models.filter((x) => x !== 'meshopt')) {
+    put(`${m}.glb`, `${m}-model.glb`);
+  }
   if (loop) {
     put('loop.webm', 'saffron-loop.webm');
     put('poster.svg', 'saffron-poster.svg');
