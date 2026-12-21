@@ -1,0 +1,295 @@
+{
+ "version": 1,
+ "subject": "client:handover",
+ "textHash": [
+  "1cc1a41954c03f8013a70b324b8dbb07f53b9a97c4f075e9e341",
+  "ea9914e5aed2"
+ ],
+ "lines": [
+  {
+   "id": "client.handover.originNeeded",
+   "ar": [
+    "موقعك الإلكتروني جاهز. قبل أن نسلّمه نحتاج إلى ",
+    "عنوانه على الإنترنت (اسم النطاق)، مثل yourname.ae، ",
+    "لأنه يُكتب في الملفات التي تقرأها محركات البحث. ",
+    "يُرجى إضافته في صفحة طلبك وسنسلّم الموقع بعد ذلك ",
+    "مباشرة."
+   ],
+   "en": [
+    "Your website is built and ready. Before we hand it ",
+    "over we need the web address (domain name) it will ",
+    "use, for example yourname.ae: it is written into ",
+    "the files that search engines read. Please add it ",
+    "on your order page and we will hand the site over ",
+    "straight after."
+   ]
+  },
+  {
+   "id": "client.handover.originInvalid",
+   "ar": [
+    "العنوان \"{domain}\" لا يبدو اسم نطاق (مثل ",
+    "yourname.ae). يُرجى تصحيحه في صفحة طلبك وسنسلّم ",
+    "الموقع بعد ذلك مباشرة."
+   ],
+   "en": [
+    "The address \"{domain}\" does not look like a domain ",
+    "name (for example yourname.ae). Please correct it ",
+    "on your order page and we will hand the site over ",
+    "straight after."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:10:30.618Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "8a0c5baedcf581cbda2e2a169ceeefcc1ddcd99b0462cf57c031",
+    "17167dd83e0a"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.handover.originNeeded",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.handover.originNeeded",
+       "excerpt": "ذلك مباشرة",
+       "message": [
+        "gender_0006_dhalika: الكلمة \"مباشرة\"  مؤنثة، ربما ",
+        "عليك وضع اسم اشارة مؤنث: \"تلك مباشرة\"\n      "
+       ],
+       "fix": "تلك مباشرة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.handover.originInvalid",
+       "excerpt": "ذلك مباشرة",
+       "message": [
+        "gender_0006_dhalika: الكلمة \"مباشرة\"  مؤنثة، ربما ",
+        "عليك وضع اسم اشارة مؤنث: \"تلك مباشرة\"\n      "
+       ],
+       "fix": "تلك مباشرة",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.handover.originNeeded",
+       "fault": [
+        "the example domain \"اسمك.ae\" mixes Arabic letters ",
+        "with the Latin \".ae\". A web address must be Latin ",
+        "and ASCII only, and it displays out of order inside ",
+        "an RTL line. The English example is yourname.ae."
+       ],
+       "fix": [
+        "موقعك الإلكتروني جاهز. قبل أن نسلّمه نحتاج إلى ",
+        "عنوانه على الإنترنت (اسم النطاق)، مثل yourname.ae، ",
+        "لأنه يُكتب في الملفات التي تقرأها محركات البحث. ",
+        "يُرجى إضافته في صفحة طلبك وسنسلّم الموقع بعد ذلك ",
+        "مباشرة."
+       ]
+      },
+      {
+       "line": "client.handover.originInvalid",
+       "fault": "the same mixed-script example domain \"اسمك.ae\".",
+       "fix": [
+        "العنوان \"{domain}\" لا يبدو اسم نطاق (مثل ",
+        "yourname.ae). يُرجى تصحيحه في صفحة طلبك وسنسلّم ",
+        "الموقع بعد ذلك مباشرة."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is correct Modern Standard Arabic for ",
+        "\"ready\". The suggested verb derivation does not ",
+        "apply, and \"مُعدّ\" is only a preference."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"بعد ذلك\" is a fixed phrase, and \"ذلك\" refers to ",
+        "the completed step, not to \"مباشرة\". \"مباشرة\" is an ",
+        "adverb, so the tool's gender agreement rule does ",
+        "not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "the same as F2 for [client.handover.originInvalid]."
+      }
+     ],
+     "at": "2026-12-21T05:09:57.750Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "1cc1a41954c03f8013a70b324b8dbb07f53b9a97c4f075e9e341",
+    "ea9914e5aed2"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.handover.originNeeded",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.handover.originNeeded",
+       "excerpt": "ذلك مباشرة",
+       "message": [
+        "gender_0006_dhalika: الكلمة \"مباشرة\"  مؤنثة، ربما ",
+        "عليك وضع اسم اشارة مؤنث: \"تلك مباشرة\"\n      "
+       ],
+       "fix": "تلك مباشرة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.handover.originInvalid",
+       "excerpt": "ذلك مباشرة",
+       "message": [
+        "gender_0006_dhalika: الكلمة \"مباشرة\"  مؤنثة، ربما ",
+        "عليك وضع اسم اشارة مؤنث: \"تلك مباشرة\"\n      "
+       ],
+       "fix": "تلك مباشرة",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is correct Modern Standard Arabic for ",
+        "\"ready\", as in \"الموقع جاهز\". The checker's ",
+        "suggested \"مُعدّ\" is a style preference, not an ",
+        "error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"بعد ذلك مباشرة\" is correct. \"ذلك\" points back to ",
+        "the whole action just mentioned, so the masculine ",
+        "demonstrative is right. \"مباشرة\" is an adverbial ",
+        "accusative here, so the checker's gender-agreement ",
+        "rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "This is the same phrase as F2 and is correct for ",
+        "the same reason."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:10:18.467Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«جاهز» is standard Modern Standard Arabic for ",
+        "\"ready\" and is used this way in every register. The ",
+        "tool's rule rests on a rare derivation, so the word ",
+        "stays."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«ذلك» refers back to the act of adding the domain, ",
+        "not to «مباشرة». «مباشرة» is an adverb meaning \"at ",
+        "once\" and does not agree with the demonstrative, so ",
+        "«بعد ذلك مباشرة» is correct."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "This is the same construction as F2. «ذلك» points ",
+        "to the correction, and «مباشرة» is an adverb, so ",
+        "the line is correct."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:10:30.618Z"
+    }
+   ]
+  }
+ ]
+}

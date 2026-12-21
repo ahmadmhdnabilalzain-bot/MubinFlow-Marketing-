@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:site-empty",
+ "textHash": [
+  "b7da08ac1f873d64af0a59b1697026a9590d888ea221fcd476a0",
+  "d6970990e1f5"
+ ],
+ "lines": [
+  {
+   "id": "client.site-empty.blogNone",
+   "ar": "لا توجد مقالات بعد. ستظهر المقالات الجديدة هنا.",
+   "en": "There are no posts yet. New posts will appear here."
+  },
+  {
+   "id": "client.site-empty.cartNone",
+   "ar": "سلتك فارغة.",
+   "en": "Your cart is empty."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

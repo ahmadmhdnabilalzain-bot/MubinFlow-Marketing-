@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "subject": "client:setup-choices",
+ "textHash": [
+  "bd8cfd217f19007a9fed414eab758ed3bc52bc2fa58f230dc76c",
+  "3b5b0212d8f0"
+ ],
+ "lines": [
+  {
+   "id": "client.setup-choices.offers.legend",
+   "ar": "الأسعار أو العروض الخاصة في الحملة",
+   "en": "Prices or special offers in the campaign"
+  },
+  {
+   "id": "client.setup-choices.offers.yes",
+   "ar": "نعم، تُعرض",
+   "en": "Yes, show them"
+  },
+  {
+   "id": "client.setup-choices.offers.no",
+   "ar": "لا، لا تُعرض",
+   "en": "No, leave them out"
+  },
+  {
+   "id": "client.setup-choices.leads.legend",
+   "ar": "وجهة المهتمين",
+   "en": "Where interested people are sent"
+  },
+  {
+   "id": "client.setup-choices.leads.whatsapp",
+   "ar": "WhatsApp الخاص بي",
+   "en": "My WhatsApp"
+  },
+  {
+   "id": "client.setup-choices.leads.platform",
+   "ar": "الرسائل على المنصة نفسها",
+   "en": "Messages kept on the platform"
+  },
+  {
+   "id": "client.setup-choices.focus.legend",
+   "ar": "نطاق الاستهداف",
+   "en": "Where to focus"
+  },
+  {
+   "id": "client.setup-choices.focus.emirate",
+   "ar": "الإمارة المذكورة في رخصتي التجارية",
+   "en": "The emirate of my trade licence"
+  },
+  {
+   "id": "client.setup-choices.focus.uae",
+   "ar": "دولة الإمارات العربية المتحدة كاملة",
+   "en": "The whole UAE"
+  },
+  {
+   "id": "client.setup-choices.messages.legend",
+   "ar": "الرسائل",
+   "en": "Messages"
+  },
+  {
+   "id": "client.setup-choices.messages.agency",
+   "ar": "تتولى الوكالة الرد",
+   "en": "The agency replies"
+  },
+  {
+   "id": "client.setup-choices.messages.client",
+   "ar": "أتولى الرد بنفسي",
+   "en": "I reply"
+  },
+  {
+   "id": "client.setup-choices.comments.legend",
+   "ar": "تعليقات الجمهور",
+   "en": "Comments from the audience"
+  },
+  {
+   "id": "client.setup-choices.comments.agency",
+   "ar": "تتولى الوكالة الرد",
+   "en": "The agency replies"
+  },
+  {
+   "id": "client.setup-choices.comments.client",
+   "ar": "أتولى الرد بنفسي",
+   "en": "I reply"
+  },
+  {
+   "id": "client.setup-choices.consider",
+   "ar": "النظر في إنتاج محتوى باللغة العربية",
+   "en": "Consider Arabic for content creation"
+  },
+  {
+   "id": "client.setup-choices.item.pages-and-profiles",
+   "ar": "الصفحات والحسابات",
+   "en": "Pages and profiles"
+  },
+  {
+   "id": "client.setup-choices.item.advertising-accounts",
+   "ar": "الحسابات الإعلانية",
+   "en": "Advertising accounts"
+  },
+  {
+   "id": "client.setup-choices.item.analytics-and-tags",
+   "ar": "التحليلات والوسوم",
+   "en": "Analytics and tags"
+  },
+  {
+   "id": "client.setup-choices.item.search-console",
+   "ar": "«Search Console»",
+   "en": "Search console"
+  },
+  {
+   "id": "client.setup-choices.item.website-and-domain",
+   "ar": "الموقع الإلكتروني والنطاق",
+   "en": "Website and domain"
+  },
+  {
+   "id": "client.setup-choices.item.store-and-product-feed",
+   "ar": "المتجر وقائمة المنتجات",
+   "en": "Store and product feed"
+  },
+  {
+   "id": "client.setup-choices.item.customer-list-and-email",
+   "ar": "قائمة العملاء والبريد الإلكتروني",
+   "en": "Customer list and email"
+  },
+  {
+   "id": "client.setup-choices.item.crm-and-messaging",
+   "ar": "أنظمة إدارة العملاء (CRM) ومنصات المراسلة",
+   "en": "CRM and messaging platforms"
+  },
+  {
+   "id": "client.setup-choices.item.brand-files",
+   "ar": "الملفات الخاصة بالعلامة التجارية",
+   "en": "The brand's own files"
+  }
+ ],
+ "date": "2026-12-21T05:19:07.854Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "251722917e7d6c9effa07a86ebf1870a88847563a60054922f03",
+    "7a7d925b095b"
+   ],
+   "engineFaults": [
+    {
+     "source": "bilingual",
+     "line": "client.setup-choices.item.crm-and-messaging",
+     "excerpt": "CRM",
+     "message": "\"CRM\" is in the English source and not in the Arabic",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.setup-choices.item.brand-files",
+       "excerpt": "العلامة التجارية",
+       "message": "agreement: gender does not agree",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "dec1d8982b809219eb81ce02f9e788fa86ca64a4567229ec444a",
+    "3539856c1bb3"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.setup-choices.item.search-console",
+       "fault": [
+        "\"أداة بحث الموقع\" (\"site search tool\") is not the ",
+        "tool the English names. Search Console is a ",
+        "provider product, and a reader would take the ",
+        "Arabic as a search feature on their own website. It ",
+        "breaks the house rule that a provider's product or ",
+        "screen label is written in Latin exactly as the ",
+        "provider shows it, inside « »."
+       ],
+       "fix": "«Search Console»"
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-21T05:18:33.490Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "bd8cfd217f19007a9fed414eab758ed3bc52bc2fa58f230dc76c",
+    "3b5b0212d8f0"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:18:55.049Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:19:07.854Z"
+    }
+   ]
+  }
+ ]
+}

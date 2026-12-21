@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:notices",
  "textHash": [
-  "9c30d1ecc8895d5083a89b5d6ccc20ea35052d476ce71ea6e512",
-  "f58110ca272e"
+  "2b21b7ad0a3211de486788393595c2aa00092e7831880c04fea6",
+  "911c396e3f4d"
  ],
  "lines": [
   {
@@ -14,7 +14,7 @@
   },
   {
    "id": "client.notices.conceptsReadyBody",
-   "ar": "اطّلع على التصاميم واختر التصميم الذي يعجبك.",
+   "ar": "اطّلع على التصاميم واختر ما يعجبك.",
    "en": "Have a look and pick the one you like."
   },
   {
@@ -54,7 +54,7 @@
   },
   {
    "id": "client.notices.siteDeliveredBody",
-   "ar": "يصلك الموقع في ملف مضغوط مع خطوات واضحة لنشره.",
+   "ar": "يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.",
    "en": [
     "It comes as a zip with simple steps to put it ",
     "online."
@@ -62,7 +62,7 @@
   },
   {
    "id": "client.notices.siteLiveTitle",
-   "ar": "موقعك أصبح متاحًا على الإنترنت",
+   "ar": "موقعك أصبح مباشرًا",
    "en": "Your website is live"
   },
   {
@@ -72,7 +72,7 @@
   },
   {
    "id": "client.notices.reminderTitle",
-   "ar": "تذكير ودّي",
+   "ar": "تذكير بسيط",
    "en": "A small reminder"
   },
   {
@@ -153,7 +153,7 @@
   },
   {
    "id": "client.notices.uiUnread",
-   "ar": "‏{n} غير مقروءة",
+   "ar": "{n} غير مقروء",
    "en": "{n} unread"
   }
  ],

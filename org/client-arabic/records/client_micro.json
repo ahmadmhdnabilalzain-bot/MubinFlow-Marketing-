@@ -1,0 +1,348 @@
+{
+ "version": 1,
+ "subject": "client:micro",
+ "textHash": [
+  "6ca4cd929da14910082d3bec1d7589ceef3aeee51e26c81ae01b",
+  "a375f18c40b1"
+ ],
+ "lines": [
+  {
+   "id": "client.micro.style",
+   "ar": "النمط",
+   "en": "Style"
+  },
+  {
+   "id": "client.micro.maximumLength",
+   "ar": "الحد الأقصى للطول",
+   "en": "Maximum length"
+  },
+  {
+   "id": "client.micro.showCounter",
+   "ar": "إظهار العدّاد",
+   "en": "Show counter"
+  },
+  {
+   "id": "client.micro.layout",
+   "ar": "التخطيط",
+   "en": "Layout"
+  },
+  {
+   "id": "client.micro.speedMs",
+   "ar": "السرعة (مللي ثانية)",
+   "en": "Speed (ms)"
+  },
+  {
+   "id": "client.micro.placement",
+   "ar": "الموضع",
+   "en": "Placement"
+  },
+  {
+   "id": "client.micro.delayMs",
+   "ar": "التأخير (مللي ثانية)",
+   "en": "Delay (ms)"
+  },
+  {
+   "id": "client.micro.pagesBesideCurrent",
+   "ar": "الصفحات المجاورة",
+   "en": "Pages beside current"
+  },
+  {
+   "id": "client.micro.showFirstAndLast",
+   "ar": "إظهار الأولى والأخيرة",
+   "en": "Show first and last"
+  },
+  {
+   "id": "client.micro.separator",
+   "ar": "الفاصل",
+   "en": "Separator"
+  },
+  {
+   "id": "client.micro.itemsBeforeCollapsing",
+   "ar": "العناصر قبل الطيّ",
+   "en": "Items before collapsing"
+  },
+  {
+   "id": "client.micro.allowSeveralOpen",
+   "ar": "السماح بفتح أكثر من عنصر",
+   "en": "Allow several open"
+  },
+  {
+   "id": "client.micro.firstItemOpen",
+   "ar": "العنصر الأول مفتوح",
+   "en": "First item open"
+  },
+  {
+   "id": "client.micro.width",
+   "ar": "العرض",
+   "en": "Width"
+  },
+  {
+   "id": "client.micro.closeOnBackdropClick",
+   "ar": "الإغلاق بالنقر على الخلفية",
+   "en": "Close on backdrop click"
+  },
+  {
+   "id": "client.micro.size",
+   "ar": "الحجم",
+   "en": "Size"
+  },
+  {
+   "id": "client.micro.showOnOff",
+   "ar": "إظهار مفعّل / متوقف",
+   "en": "Show On / Off"
+  },
+  {
+   "id": "client.micro.cornerRadius",
+   "ar": "استدارة الزوايا",
+   "en": "Corner radius"
+  },
+  {
+   "id": "client.micro.mixedState",
+   "ar": "حالة مختلطة",
+   "en": "Mixed state"
+  },
+  {
+   "id": "client.micro.minimum",
+   "ar": "الحد الأدنى",
+   "en": "Minimum"
+  },
+  {
+   "id": "client.micro.maximum",
+   "ar": "الحد الأقصى",
+   "en": "Maximum"
+  },
+  {
+   "id": "client.micro.step",
+   "ar": "الخطوة",
+   "en": "Step"
+  },
+  {
+   "id": "client.micro.handleSize",
+   "ar": "حجم المقبض",
+   "en": "Handle size"
+  },
+  {
+   "id": "client.micro.showValue",
+   "ar": "إظهار القيمة",
+   "en": "Show value"
+  },
+  {
+   "id": "client.micro.switch",
+   "ar": "مفتاح تبديل",
+   "en": "Switch"
+  },
+  {
+   "id": "client.micro.checkbox",
+   "ar": "خانة اختيار",
+   "en": "Checkbox"
+  },
+  {
+   "id": "client.micro.range",
+   "ar": "شريط مدى",
+   "en": "Range"
+  },
+  {
+   "id": "client.micro.stepper",
+   "ar": "أداة الزيادة والإنقاص",
+   "en": "Stepper"
+  },
+  {
+   "id": "client.micro.tooltip",
+   "ar": "تلميح",
+   "en": "Tooltip"
+  },
+  {
+   "id": "client.micro.input",
+   "ar": "حقل إدخال",
+   "en": "Input"
+  },
+  {
+   "id": "client.micro.selector",
+   "ar": "محدّد",
+   "en": "Selector"
+  },
+  {
+   "id": "client.micro.pagination",
+   "ar": "ترقيم الصفحات",
+   "en": "Pagination"
+  },
+  {
+   "id": "client.micro.breadcrumb",
+   "ar": "مسار التنقل",
+   "en": "Breadcrumb"
+  },
+  {
+   "id": "client.micro.accordion",
+   "ar": "أكورديون",
+   "en": "Accordion"
+  },
+  {
+   "id": "client.micro.modal",
+   "ar": "نافذة منبثقة",
+   "en": "Modal"
+  }
+ ],
+ "date": "2026-12-21T05:05:17.047Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "9b8d54d039fea1299ffce89c2ea28ed8ea845be2bfac00a85936",
+    "4a9b40fffb84"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.micro.accordion",
+       "excerpt": "أكورديون",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«أكورديون» is a common loanword for this interface ",
+        "component. The reader will understand it, it is ",
+        "spelled correctly, and it is neither misleading nor ",
+        "a house-rule break. A calque such as «قائمة قابلة ",
+        "للطي» would be a style preference, not a fix for a ",
+        "fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:04:28.645Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.micro.stepper",
+       "fault": [
+        "\"عدّاد\" means \"counter\", and the same word already ",
+        "names the character counter in ",
+        "[client.micro.showCounter] (\"إظهار العدّاد\"). One ",
+        "Arabic word now stands for two different controls, ",
+        "and neither carries the meaning of a stepper, which ",
+        "raises and lowers a number."
+       ],
+       "fix": "أداة الزيادة والإنقاص"
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"أكورديون\" is an established loanword in Arabic ",
+        "interface terminology for this control. It is not ",
+        "spoken Gulf Arabic, and readers of Arabic ",
+        "interfaces will recognise it. It is not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:04:44.167Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "6ca4cd929da14910082d3bec1d7589ceef3aeee51e26c81ae01b",
+    "a375f18c40b1"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.micro.accordion",
+       "excerpt": "أكورديون",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«أكورديون» is a correctly spelled loanword, in ",
+        "common use for this interface component, and sits ",
+        "beside the other component names in this list. The ",
+        "lexicon gap is not an error. A reader would not be ",
+        "misled, and a paraphrase such as «قائمة قابلة للطي» ",
+        "would be a preference, not a fix."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:05:07.217Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«أكورديون» is the usual Arabic transliteration of ",
+        "the interface control's name. It is spelled ",
+        "correctly, is understood by Arabic readers of ",
+        "interface text, and has no standard native term ",
+        "that would read better. It is not a spoken Gulf ",
+        "word."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:05:17.047Z"
+    }
+   ]
+  }
+ ]
+}

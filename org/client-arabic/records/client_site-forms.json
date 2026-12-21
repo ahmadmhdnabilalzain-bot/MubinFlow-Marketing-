@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "subject": "client:site-forms",
+ "textHash": [
+  "b6301199bc61b457491cad9945428daf42f9495aab0669f529a1",
+  "48782ddf7c64"
+ ],
+ "lines": [
+  {
+   "id": "client.site-forms.name",
+   "ar": "الاسم الكامل",
+   "en": "Full name"
+  },
+  {
+   "id": "client.site-forms.email",
+   "ar": "البريد الإلكتروني",
+   "en": "Email address"
+  },
+  {
+   "id": "client.site-forms.phone",
+   "ar": "رقم الهاتف",
+   "en": "Phone number"
+  },
+  {
+   "id": "client.site-forms.message",
+   "ar": "رسالتك",
+   "en": "Your message"
+  },
+  {
+   "id": "client.site-forms.send",
+   "ar": "إرسال",
+   "en": "Send"
+  },
+  {
+   "id": "client.site-forms.trap",
+   "ar": "اتركه فارغًا",
+   "en": "Leave this empty"
+  },
+  {
+   "id": "client.site-forms.consent",
+   "ar": [
+    "أوافق على أن تستخدم {business} اسمي وبريدي ",
+    "الإلكتروني ورقم هاتفي للرد على هذا الاستفسار ",
+    "ومتابعته، ويمكنني أن أطلب منها التوقف عن ذلك في أي ",
+    "وقت."
+   ],
+   "en": [
+    "I agree that {business} may use my name, email ",
+    "address and phone number to reply to this enquiry ",
+    "and follow it up. I can ask them to stop at any ",
+    "time."
+   ]
+  },
+  {
+   "id": "client.site-forms.received",
+   "ar": "شكرًا لك. وصلتنا رسالتك وسنرد عليك قريبًا.",
+   "en": "Thank you. We have your message and will reply soon."
+  },
+  {
+   "id": "client.site-forms.noConsent",
+   "ar": "يرجى وضع علامة في المربع للموافقة قبل الإرسال.",
+   "en": "Please tick the box to agree before sending."
+  },
+  {
+   "id": "client.site-forms.invalid",
+   "ar": [
+    "بعض البيانات ناقصة أو غير صحيحة. يرجى مراجعتها ثم ",
+    "الإرسال مرة أخرى."
+   ],
+   "en": [
+    "Some details are missing or not valid. Please check ",
+    "them and send again."
+   ]
+  },
+  {
+   "id": "client.site-forms.spam",
+   "ar": "تعذّر قبول هذه الرسالة.",
+   "en": "We could not accept this message."
+  },
+  {
+   "id": "client.site-forms.held",
+   "ar": [
+    "تعذّر إيصال رسالتك الآن. يرجى إرسالها مرة أخرى بعد ",
+    "دقائق."
+   ],
+   "en": [
+    "We could not pass your message on just now. Please ",
+    "send it again in a few minutes."
+   ]
+  },
+  {
+   "id": "client.site-forms.wrongForm",
+   "ar": "هذا النموذج غير متاح.",
+   "en": "This form is not available."
+  }
+ ],
+ "date": "2026-12-21T04:59:54.441Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "3ec5df617e4445c21a2136036f8eae76c3a2bea2120904ce40f1",
+    "9b813e087c05"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.site-forms.phone",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم الهاتف\" is the standard form label for \"phone ",
+        "number\". The LanguageTool suggestion concerns the ",
+        "rare word \"رَقَم\" (the side of a valley), which is ",
+        "not meant here, so the finding is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-21T04:59:13.809Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.site-forms.name",
+       "fault": [
+        "\"الاسم\" means only \"name\", while the English asks ",
+        "for \"Full name\". A reader may enter a first name ",
+        "only, so the field asks for less than the form ",
+        "needs."
+       ],
+       "fix": "الاسم الكامل"
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here is raqm, meaning \"number\", so \"رقم ",
+        "الهاتف\" is the standard term for phone number. The ",
+        "tool's rule is about the homophone raqam (side of a ",
+        "valley), which this line does not use. Adding vowel ",
+        "marks would be wrong in a form label."
+       ]
+      }
+     ],
+     "at": "2026-12-21T04:59:27.209Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "b6301199bc61b457491cad9945428daf42f9495aab0669f529a1",
+    "48782ddf7c64"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.site-forms.phone",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here means \"number\", which is correct for ",
+        "\"رقم الهاتف\". The checker's homophone suggestion ",
+        "(رَقَم, the side of a valley) does not fit the ",
+        "context, so this is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-21T04:59:44.874Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here means number (رَقْم), and \"رقم الهاتف\" ",
+        "is the standard form-field label. The suggested ",
+        "\"رَقَم\" (side of a valley) does not fit this ",
+        "context, so the homophone flag is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-21T04:59:54.440Z"
+    }
+   ]
+  }
+ ]
+}

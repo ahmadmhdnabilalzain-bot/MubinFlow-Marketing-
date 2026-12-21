@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "subject": "client:site-words",
+ "textHash": [
+  "747bb89e7a91829bc6477ab1a520b32b1c320931d72d894a6b69",
+  "7f4b51d179bc"
+ ],
+ "lines": [
+  {
+   "id": "client.site-words.ar-button",
+   "ar": "اعرضه في مساحتك",
+   "en": "View in your space"
+  },
+  {
+   "id": "client.site-words.ar-hint",
+   "ar": "اسحب لتدوير النموذج",
+   "en": "Drag to turn the model"
+  },
+  {
+   "id": "client.site-words.ar-loading",
+   "ar": "جارٍ تحميل العرض ثلاثي الأبعاد",
+   "en": "Loading the 3D view"
+  },
+  {
+   "id": "client.site-words.ar-failed",
+   "ar": "تعذّر تحميل العرض ثلاثي الأبعاد",
+   "en": "The 3D view could not load"
+  },
+  {
+   "id": "client.site-words.sound-on",
+   "ar": "الصوت يعمل",
+   "en": "Sound on"
+  },
+  {
+   "id": "client.site-words.sound-off",
+   "ar": "الصوت متوقف",
+   "en": "Sound off"
+  },
+  {
+   "id": "client.site-words.play-film",
+   "ar": "تشغيل الفيلم",
+   "en": "Play film"
+  },
+  {
+   "id": "client.site-words.loader-busy",
+   "ar": "جارٍ التحميل",
+   "en": "Loading"
+  },
+  {
+   "id": "client.site-words.loader-skip",
+   "ar": "تخطّي",
+   "en": "Skip"
+  },
+  {
+   "id": "client.site-words.loader-done",
+   "ar": "اكتمل التحميل",
+   "en": "Loaded"
+  },
+  {
+   "id": "client.site-words.percent-arabic",
+   "ar": "٪",
+   "en": "%"
+  }
+ ],
+ "date": "2026-12-21T05:07:23.347Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "747bb89e7a91829bc6477ab1a520b32b1c320931d72d894a6b69",
+    "7f4b51d179bc"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:07:13.370Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:07:23.347Z"
+    }
+   ]
+  }
+ ]
+}

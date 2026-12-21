@@ -1,0 +1,202 @@
+{
+ "version": 1,
+ "subject": "client:site-shop",
+ "textHash": [
+  "075791bb8d0057692e29b868f3d8686e498eb0e2ca922b6054d1",
+  "c5272282e3ba"
+ ],
+ "lines": [
+  {
+   "id": "client.site-shop.add",
+   "ar": "أضف إلى السلة",
+   "en": "Add to cart"
+  },
+  {
+   "id": "client.site-shop.total",
+   "ar": "المجموع",
+   "en": "Total"
+  },
+  {
+   "id": "client.site-shop.name",
+   "ar": "الاسم الكامل",
+   "en": "Full name"
+  },
+  {
+   "id": "client.site-shop.phone",
+   "ar": "رقم الجوال الإماراتي",
+   "en": "UAE mobile"
+  },
+  {
+   "id": "client.site-shop.emirate",
+   "ar": "الإمارة",
+   "en": "Emirate"
+  },
+  {
+   "id": "client.site-shop.address",
+   "ar": "عنوان التوصيل",
+   "en": "Delivery address"
+  },
+  {
+   "id": "client.site-shop.pay",
+   "ar": "ادفع في الصفحة الآمنة",
+   "en": "Pay on the secure page"
+  },
+  {
+   "id": "client.site-shop.refund",
+   "ar": "سياسة الاسترداد",
+   "en": "Refund policy"
+  },
+  {
+   "id": "client.site-shop.delivery",
+   "ar": "التوصيل",
+   "en": "Delivery"
+  },
+  {
+   "id": "client.site-shop.cart",
+   "ar": "سلتك",
+   "en": "Your cart"
+  },
+  {
+   "id": "client.site-shop.aed",
+   "ar": "د.إ",
+   "en": "AED"
+  },
+  {
+   "id": "client.site-shop.abu-dhabi",
+   "ar": "أبوظبي",
+   "en": "Abu Dhabi"
+  },
+  {
+   "id": "client.site-shop.dubai",
+   "ar": "دبي",
+   "en": "Dubai"
+  },
+  {
+   "id": "client.site-shop.sharjah",
+   "ar": "الشارقة",
+   "en": "Sharjah"
+  },
+  {
+   "id": "client.site-shop.ajman",
+   "ar": "عجمان",
+   "en": "Ajman"
+  },
+  {
+   "id": "client.site-shop.umm-al-quwain",
+   "ar": "أم القيوين",
+   "en": "Umm Al Quwain"
+  },
+  {
+   "id": "client.site-shop.ras-al-khaimah",
+   "ar": "رأس الخيمة",
+   "en": "Ras Al Khaimah"
+  },
+  {
+   "id": "client.site-shop.fujairah",
+   "ar": "الفجيرة",
+   "en": "Fujairah"
+  }
+ ],
+ "date": "2026-12-21T05:01:15.312Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "075791bb8d0057692e29b868f3d8686e498eb0e2ca922b6054d1",
+    "c5272282e3ba"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.site-shop.phone",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.site-shop.umm-al-quwain",
+       "excerpt": "القيوين",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "القويين",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here means \"number\", which is what the ",
+        "English \"mobile\" line asks for. The homophone rule ",
+        "is about رَقَم (a valley bank) and does not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"أم القيوين\" is the standard spelling of the ",
+        "emirate's name. The checker's suggestion \"القويين\" ",
+        "is wrong, and the name is a proper noun that a ",
+        "spell-check dictionary does not cover."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:01:08.050Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» here means \"number\" (رَقْم), the standard ",
+        "Modern Standard Arabic word, as in «رقم الجوال». ",
+        "The homophone rule wrongly reads it as رَقَم (\"side ",
+        "of a valley\"), which makes no sense in this ",
+        "context. No change needed."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«أم القيوين» is the correct official spelling of ",
+        "the emirate. The suggested «القويين» is a ",
+        "dictionary artefact that would misspell the place ",
+        "name."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:01:15.312Z"
+    }
+   ]
+  }
+ ]
+}
