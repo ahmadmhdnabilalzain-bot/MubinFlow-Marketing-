@@ -13,7 +13,8 @@ const text = (v) => {
 const AR_LATER = '\u0642\u0631\u064a\u0628\u0627|\u0642\u0631\u064a'
   + '\u0628\u064b\u0627|\u062e\u0627\u0631\u0637\u0629\\s+'
   + '\u0627\u0644\u0637\u0631\u064a\u0642';
-const LATER = new RegExp('coming[- ]soon|roadmap|\\bnext up\\b|'
+export const LATER = new RegExp('(?:coming|launching|arriving)[- ]soon|'
+  + 'roadmap|\\bnext up\\b|'
   + `\\+\\s*\\d+\\s+(?:more|further)|${AR_LATER}`, 'i');
 // a negation counts only just before the word, inside its own clause
 const NOT_SAID = new RegExp('\\b(?:no|not|never|without|nothing|none)\\b'

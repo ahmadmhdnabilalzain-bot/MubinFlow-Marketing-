@@ -62,8 +62,11 @@ const textOf = (card) => FIELDS.map((f) => card[f]).join('\n');
 export function keptColourFaults(card, id, order) {
   const kept = brandKept(order)?.colours;
   if (!kept) return [];
-  return [...new Set([...String(card.look ?? '').matchAll(/#([0-9a-f]{6})\b/gi)]
-    .map((m) => m[1].toUpperCase()))].filter((h) => !kept.includes(h))
+  const full = (h) => (h.length === 3 ? [...h].map((c) => c + c).join('')
+    : h).toUpperCase();
+  return [...new Set([...String(card.look ?? '')
+    .matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)].map((m) => full(m[1])))]
+    .filter((h) => !kept.includes(h))
     .map((h) => `card ${id}: look names #${h}, which is not one of the `
       + `kept colours (${kept.map((k) => `#${k}`).join(', ')}) (am-23)`);
 }

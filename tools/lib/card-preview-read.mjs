@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { LATER } from './live-only.mjs';
 import { AI_WORD, ARABIC } from './preview-prompt.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -29,7 +30,8 @@ const PRICE = /\b(?:AED|USD|Dhs?)\b|[$\u00a3\u20ac]\s?\d|per month|\/mo\b/i;
 function missing(all, card, facts) {
   const want = [['headline', card.headline], ['lead', card.lead],
     ...facts.products.map((p) => ['product name', p]),
-    ...facts.actions.map((a) => ['action', a])];
+    ...facts.actions.map((a) => ['action', a]),
+    ...list(facts.marks).map((m) => ['status mark', m])];
   return want.filter(([, v]) => !all.includes(` ${flat(v)} `))
     .map(([what, v]) => `the ${what} "${v}" is missing or not exact`);
 }
@@ -71,7 +73,7 @@ function wrongNames(lines, card, facts) {
 
 /** A later product drawn on a site that shows only live ones (4ya). */
 const later = (lines, facts) => (facts.liveOnly ? lines.filter((l) =>
-  /coming[- ]soon|roadmap|\+\s*\d+\s+(?:more|further)/i.test(l))
+  LATER.test(l))
   .map((l) => `the line "${l}" shows a later product; only live ones`) : []);
 
 /** Banned lettering in the drawn lines. */

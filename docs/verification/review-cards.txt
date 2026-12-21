@@ -54,3 +54,14 @@ node --test tools/*.test.mjs (web-live-stub left out, it hangs here):
 # cancelled 4
 packages/contract vitest: 3808 of 3809 pass; tsc --noEmit clean.
 line length ok (max 80)
+
+## second round, 2026-12-21: low items. No paid call.
+# tests 88
+# pass 88
+# fail 0
+  card-p-2: passed (1 round(s), 3s, USD 0) 
+  card-p-3: passed (1 round(s), 3s, USD 0) 
+  card-b-1: held (0 round(s), 0s, USD 0) the card names no real screen
+  card-b-2: held (0 round(s), 0s, USD 0) the card names no real screen
+  card-s-1: held (0 round(s), 0s, USD 0) the card names no real screen
+2/5 passed; USD 0; <tmp>/prev3

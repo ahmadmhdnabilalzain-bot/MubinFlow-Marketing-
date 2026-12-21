@@ -57,7 +57,8 @@ function standIns(cards, facts) {
   const ask = async ({ card }) => {
     const c = cards.find((x) => x.id === card);
     return { costUsd: 0, text: JSON.stringify({ faults: [], lines: [
-      c.headline, c.lead, ...facts.products, ...facts.actions] }) };
+      c.headline, c.lead, ...facts.products, ...facts.actions,
+      ...facts.marks] }) };
   };
   return { image, ask };
 }

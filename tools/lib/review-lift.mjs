@@ -19,8 +19,10 @@ function ledgerSays(id, words, root) {
   try {
     const item = fs.readFileSync(path.join(root, 'LEDGER.md'), 'utf8')
       .split(/^(?=- \*\*)/m).find((t) => t.startsWith(`- **${id}**`));
-    return !!item && /Owner[^"\n]*(\n[^"\n]*)?"/.test(item)
-      && flat(item).includes(flat(words));
+    if (!item || !/Owner[^"\n]*(\n[^"\n]*)?"/.test(item)) return false;
+    // only what stands between quotation marks was said by the owner
+    return (flat(item).match(/"[^"]*"/g) ?? [])
+      .some((q) => q.includes(flat(words)));
   } catch { return false; }
 }
 
