@@ -13,6 +13,20 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 07:33: parity-web-a merged (docs/plan/parity/web-a.md; 2 units
+  built and closed: video-fx-extra, particle-path). Six more workers:
+  chain C (scene-bind then shader-pointer), stack-layers, and chain D
+  in parallel (image-look, mockup-still, mark-3d, relight-order; they
+  append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
+  Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 07:30: parity-static audit merged (docs/plan/parity/social-static.md,
+  other-services.md; 13 open rows). Social static: no build gap. Ten
+  build workers started (branches claude/gap-parity-*): geo-files,
+  logo-mockups, logo-packaging, logo-signage, logo-naming, seo-themes,
+  seo-weekly, seo-placements, ads-forecast, seo-checks (S19-S21).
+  Logo units each add one line to brand-kit kit-extra.ts: resolve at
+  merge. Not started (owner calls): wallet pass, live shopping, PR,
+  follower growth, live AI-engine asks, interiors scope. 19 running.
 - 07:28: integration at ca2e00eca. Merged and accepted 13 more
   (records in org/acceptance): fix-studio-rendered (554 rendered tests
   pass with MARKETING_STUDIO_CHROMIUM set and `pnpm --filter

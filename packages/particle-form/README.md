@@ -53,3 +53,10 @@ mountParticleForm(canvas, shape, { colour: "#f5d28a",
 `pnpm --filter @payroll/marketing-particle-form test` (pure maths, real
 Arabic and Latin shaping, and the mount in headless Chromium) and
 `pnpm --filter @payroll/marketing-particle-form live` for the live run.
+
+## On a client's page
+
+The `particle-form` block takes a `word` or a `path` (the `d` of one path
+of the client's own mark). A set `path` wins; the points are shaped at
+build time by `formFromPath`, so no font is needed. A path with no
+outline is refused in words.
