@@ -65,7 +65,10 @@ export const FAMILY_RULE = [
   "scope. Headline, idea and message speak for every product the brief",
   "lists; a feature of one product is never credited to the family; each",
   "hero note names its product; the first screen names every coming-soon",
-  'product or shows "+N coming soon".'
+  'product or shows "+N coming soon". Shape: every `layout` item is one',
+  "short line of at most 80 characters, so list sections, never prose;",
+  "`centralIdea` is at most 300 characters. A model that breaks a limit",
+  "is dropped; with the whole brief to carry, write less per item."
 ].join(" ");
 
 const data = (name: string, text: string) =>
