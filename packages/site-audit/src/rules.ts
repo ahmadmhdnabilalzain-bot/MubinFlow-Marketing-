@@ -104,6 +104,45 @@ export const RULES: Record<string, Meta> = {
     "Fix or remove each image address."],
   "no-contact-route": ["medium", CRO, "No way to get in touch on home",
     "Put a phone number, WhatsApp link, email or form on the home page."],
+  "cro-cta-missing": ["medium", CRO, "No call to action found",
+    "Add one clear action (book, call, order, WhatsApp) near the top."],
+  "cro-cta-below-fold": ["medium", CRO,
+    "The first call to action comes late in the page",
+    "Move one clear action into the first screen (a markup-order "
+    + "estimate, not a layout measure)."],
+  "cro-form-long": ["low", CRO, "Forms that ask for many fields",
+    "Ask only for what a reply needs (a name and one contact route); "
+    + "collect the rest after the first reply."],
+  "cro-no-trust-marks": ["low", CRO, "No trust marks on the home page",
+    "Show proof the client really holds: reviews, a licence number, "
+    + "a guarantee, years or clients served."],
+  "engine-raw-html-thin": ["medium", SEO,
+    "Pages that are nearly empty without script",
+    "Put the main text in the HTML itself; other search engines may "
+    + "not run script."],
+  "engine-bing-tag-missing": ["low", SEO,
+    "No Bing Webmaster Tools tag on the home page",
+    "If the site is not yet verified in Bing, add the msvalidate.01 tag "
+    + "(verification by file or DNS, which this audit cannot see, "
+    + "also counts)."],
+  "engine-video-no-markup": ["low", SEO,
+    "Pages with a video and no VideoObject markup",
+    "Add VideoObject JSON-LD (name, description, thumbnail, upload "
+    + "date) so video search can read the page."],
+  "store-no-product-schema": ["medium", SEO,
+    "Product pages with no Product markup",
+    "Add Product JSON-LD with an offer (price, AED, availability) that "
+    + "matches the page."],
+  "store-offer-incomplete": ["medium", SEO,
+    "Product markup missing its offer, price, currency or stock status",
+    "Give each Product an offer with price, priceCurrency and "
+    + "availability."],
+  "store-currency-not-aed": ["low", SEO,
+    "Product markup priced in a currency other than AED",
+    "Check the currency: a store selling in the UAE names AED."],
+  "store-price-mismatch": ["high", SEO,
+    "Price in the markup is not the price shown on the page",
+    "Make the markup read the same price the shopper sees."],
   "lcp-slow": ["medium", WEB, "Slow Largest Contentful Paint on a phone",
     "Find what is largest above the fold and make it load first."],
   "cls-high": ["medium", WEB, "Layout shifts while loading",

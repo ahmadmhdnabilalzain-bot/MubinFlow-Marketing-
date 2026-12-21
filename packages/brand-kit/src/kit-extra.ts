@@ -26,6 +26,7 @@ import { KitRefused } from "./refs";
 import { signageFiles } from "./signage";
 import { socialFiles } from "./social";
 import { coverFiles } from "./covers";
+import { mockupFiles } from "./mockups";
 import { coverPhotoFiles } from "./cover-photo";
 import { packagingFiles } from "./packaging-pdf";
 import type { Image } from "./raster";
@@ -134,7 +135,7 @@ export async function buildKitFull(raw: unknown,
   const pr = printFiles(id, lks, prof);
   const extra = [...vectorFiles(id, lks), ...jpgFiles(id, lks),
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
-    ...socialFiles(id), ...coverFiles(id),
+    ...socialFiles(id), ...coverFiles(id), ...mockupFiles(id),
     ...(opts.photo ? coverPhotoFiles(id, opts.photo) : []),
     ...await vectorPrintFiles(id, lks), ...await signageFiles(id),
     ...await packagingFiles(id),

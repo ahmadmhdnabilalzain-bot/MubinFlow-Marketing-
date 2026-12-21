@@ -13,10 +13,16 @@ import {
   ANSWER_CHECKS_PER_MONTH, figuresOf, noFacts, type ReportFacts,
   type SearchPlan,
 } from "./search-report";
+import { themeFiles } from "./search-theme-files";
+import { themeProblems, themesOf, type ThemeSet } from "./search-themes";
 import { fixApplies, fixRun, type FixDoors, type FixState }
   from "./search-fix-step";
 import { startWeekly, type WeeklyPorts, type WeeklyState }
   from "./search-weekly";
+import {
+  placementFiles, placementsStep, type PageRead, type PlacementList,
+} from "./search-placements";
+import { geoFilesOf, type GeoRead } from "./search-geo";
 import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
@@ -34,6 +40,7 @@ export const SEARCH_STEPS: readonly Step[] = [
   { id: "audit-onpage", who: "agent", seat: "seo-specialist" },
   { id: "audit-local", who: "agent", seat: "arabic-editor" },
   { id: "audit-geo", who: "agent", seat: "seo-specialist" },
+  { id: "themes", who: "agent", seat: "seo-specialist" },
   { id: "change-set", who: "agent", seat: "seo-specialist" },
   { id: "approval", who: "agent", seat: "performance-lead" },
   // 4sy: the same client steps as every other service
@@ -59,7 +66,11 @@ export type SearchOrder = {
   id: string; client: string; site: string; monthly: boolean;
   brief?: SearchBrief;
   done: string[]; paid: boolean; findings: FindingIn[];
+  /** Keyword themes and content briefs, made after the audits. */
+  themes?: ThemeSet;
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
+  /** The AI-visibility files made from the pages the geo audit read. */
+  geo?: Record<string, string>;
   stuck?: string;
   /** What one month of this order includes (the AI-answer checks). */
   plan?: SearchPlan;
@@ -75,6 +86,8 @@ export type SearchOrder = {
   fix?: FixState;
   /** The four weekly notes of a monthly order (S18). */
   weekly?: WeeklyState;
+  /** Places that may write about the client, with pitches left unsent. */
+  placements?: PlacementList;
   /** Closed by the scheduler after 30 silent days (4rg). */
   closed?: boolean; attempts: Record<string, number>; log: string[];
 };
@@ -95,6 +108,8 @@ export type Rules = { seat: string; escalateTo: string;
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
   audit(step: string, site: string): Promise<FindingIn[]>;
+  /** The pages the AI reading saw; the geo files come only from them. */
+  geoRead?(site: string): Promise<GeoRead>;
   approve(set: ChangeSet, seat: string): Promise<Approval>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
@@ -116,6 +131,9 @@ export interface SearchPorts {
   facts?(order: SearchOrder): Promise<ReportFacts>;
   /** The client's connected WordPress, or null when there is none. */
   fixes?: FixDoors;
+  /** Reads public pages that may list the client (read only). Absent:
+   * the pack holds no placement file. */
+  placementPages?(site: string): Promise<PageRead[]>;
 }
 
 /** The step that runs next, or null when the order is whole. */
@@ -169,6 +187,15 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   if (s.id.startsWith("fix-")) return fixRun(o, p, s.id, at);
   if (s.id.startsWith("audit-")) {
     o.findings.push(...await p.audit(s.id, o.site));
+    if (s.id === "audit-geo" && p.geoRead) {
+      const geo = geoFilesOf(await p.geoRead(o.site), o.brief, at);
+      if (Object.keys(geo).length > 0) o.geo = geo;
+    }
+  } else if (s.id === "themes") {
+    o.themes = themesOf({ site: o.site, at, findings: o.findings,
+      ...(o.brief ? { brief: o.brief } : {}) });
+    const bad = themeProblems(o.themes);
+    if (bad.length > 0) throw new Error(bad.join("; "));
   } else if (s.id === "change-set") {
     const lost = unwritten(o.findings);
     if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
@@ -186,7 +213,10 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "preview") {
     await show(o, p, at);
   } else if (s.id === "handover") {
-    o.pack = packFiles(o.set as ChangeSet);
+    const places = await placementsStep(o, p, at);
+    if (places) o.placements = places;
+    o.pack = { ...packFiles(o.set as ChangeSet, o.geo),
+      ...placementFiles(places), ...themeFiles(o.themes) };
     await p.store(o, o.pack);
     const z = deliveryZip(o.pack);
     await p.storeZip?.(o, z.name, z.bytes);

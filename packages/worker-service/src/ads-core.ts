@@ -13,6 +13,7 @@ import type {
 } from "./ads-ports";
 import * as say from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
+import { forecastPlan } from "./ads-forecast";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -70,9 +71,10 @@ export const addDays = (day: string, n: number) => new Date(Date.parse(
 /** The plan from the client's own monthly budget: split evenly over the
  * ticked platforms (the first takes the odd dirhams), spread over at
  * most 30 days, the total of each never above its share. The plan holds
- * no fee: the client's budget is paid to the platforms alone. */
+ * no fee: the client's budget is paid to the platforms alone. It
+ * carries the forecast: sourced estimate ranges, never promises. */
 export function makePlan(order: string, form: MarketingAdsForm,
-  linked: AdsLinked[], startDate: string): AdsPlan {
+  linked: AdsLinked[], startDate: string, at = startDate): AdsPlan {
   const n = form.platforms.length;
   const share = Math.floor(form.adBudget.monthlyAed / n);
   const shares = form.platforms.map((t, i) => ({ t, mine: share
@@ -86,9 +88,10 @@ export function makePlan(order: string, form: MarketingAdsForm,
     return { platform: t.platform, adAccountId: acc?.accountId ?? "",
       dailyAed, days, totalAed: Math.min(dailyAed * days, mine) };
   });
-  return { id: `${order}-plan1`, monthlyAed: form.adBudget.monthlyAed,
+  const plan = { id: `${order}-plan1`, monthlyAed: form.adBudget.monthlyAed,
     totalAed: platforms.reduce((t, x) => t + x.totalAed, 0),
     startDate, platforms };
+  return { ...plan, forecast: forecastPlan(plan, at) };
 }
 
 /** What the scheduler's order rules read of an ads order (the shape of

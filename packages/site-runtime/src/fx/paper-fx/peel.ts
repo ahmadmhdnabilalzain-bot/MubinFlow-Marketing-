@@ -8,6 +8,7 @@ import { frameLoop, makeBudget } from "../../interact/budget";
 import {
   asButton, ensurePositioned, keyHandler, listen, makeLayer,
 } from "./events";
+import { flapColour, flapCss } from "./flap";
 import {
   clamp, isRtl, mirror, polygon, type Pt, type Size,
 } from "./geometry";
@@ -50,7 +51,9 @@ export function peelShapes(fold: number, s: Size, rtl: boolean): PeelShapes {
     angle };
 }
 
-export interface PeelOptions { dir?: "ltr" | "rtl"; grab?: number }
+export interface PeelOptions {
+  dir?: "ltr" | "rtl"; grab?: number; flap?: string;
+}
 export interface Peel {
   fold: () => number;
   angle: () => number;
@@ -60,15 +63,11 @@ export interface Peel {
   dispose: () => void;
 }
 
-const FLAP_CSS = "position:absolute;inset:0;" +
-  "background:linear-gradient(105deg,#d9d4c7,#f4f1e8 60%,#c9c3b2);" +
-  "filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));";
-
 export function mountPeel(el: HTMLElement, env: Env,
   o: PeelOptions = {}): Peel {
   const rtl = o.dir ? o.dir === "rtl" : isRtl(el);
   const size = (): Size => ({ w: el.offsetWidth, h: el.offsetHeight });
-  const flap = makeLayer(FLAP_CSS, "peelFlap");
+  const flap = makeLayer(flapCss(flapColour(o.flap)), "peelFlap");
   ensurePositioned(el);
   el.appendChild(flap);
   const unbutton = asButton(el);

@@ -160,12 +160,16 @@ first time.
   cap:integer=12, veil:halftone | dither="halftone", cell:integer=6,
   radius:integer=70 the mount's own <img> files are the pictures (trail: up to
   12; burn: the first one only). Budget: 4.5 KB gzip. RTL: yes.
-- depth-relight: Gives a flat photo depth: pointer depth shift, point and
-  window light and shadows cast from a depth map. props:
+- depth-relight: Gives a flat photo depth: pointer depth shift, point,
+  window or cone (tri) light and shadows cast from a depth map. props:
+  light:point | window | tri="point", angle:number=30,
+  colour:string="#ffeecc", lightX:number=0.3, lightY:number=0.25,
   heightScale:number=0.08, strength:number=0.03, focus:number=0.5,
   bump:number=1, reach:number=0.2, soft:number=0.5 the mount holds <img src=(a
-  file of the order) alt=...>: that is its picture. Budget: 5.0 KB gzip. RTL:
-  yes.
+  file of the order) alt=...>: that is its picture FALLBACK: the order's own
+  picture as <img src="an order file" alt="client words">; "light" is point,
+  window or tri (a cone); the build writes the depth file, do not write one.
+  Budget: 5.0 KB gzip. RTL: yes.
 - distort-effects: Six distortions a layer of the stack may carry: liquify,
   swirl, polar, stretch, flow and shatter. props: effect:distort-liquify |
   distort-swirl | distort-polar | distort-stretch | distort-flow |
@@ -279,14 +283,18 @@ first time.
   role and company. props: links:integer=6, length:number=1.2 the first three
   children are the badge's name, role and company; give the mount a height
   (min-height 420px or more). Budget: 9.0 KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, text or colour laid over one canvas
-  with blend modes, masks and effect passes. props: width:number=1280,
-  height:number=720, layers:array=[{"id":"base", "kind":"solid",
-  "colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img
-  src="an order file" alt="..."> per image layer, one <p> per text layer (the
-  client's words), in layer order; a layer has only id, kind, colour, blend
-  and opacity: no src, its picture is the next <img> of the mount. Budget: 9.0
-  KB gzip. RTL: yes.
+- layer-stack: Layers of picture, video, 3D scene, text or colour laid over
+  one canvas with blend modes, masks and effect passes. props:
+  width:number=1280, height:number=720, layers:array=[{"id":"base",
+  "kind":"solid", "colour":"#10151c", "blend":"normal", "opacity":1}]
+  FALLBACK: one <img src="an order file" alt="..."> per image layer, one
+  <video src="an order clip"> per video layer, one <p> per text layer (the
+  client's words), in layer order; a scene layer (scene sdf-solid or
+  env-scene, with family, or shape and material) needs no markup but adds the
+  3D weight when env-scene; a layer may name an effect id (gaussian-blur,
+  bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
+  shape, material and effect: no src, its picture is the next <img> of the
+  mount. Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
   rings that glide; no names, no storage, off until the order turns it on and
   the site's own host runs the relay. props: on:boolean=false,
@@ -300,6 +308,13 @@ first time.
   the screen that counts the bytes of the order's own files; it never covers
   the page. The mount holds the page's own lead words (kept), nothing else.
   Budget: 4.0 KB gzip. RTL: yes.
+- mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes
+  kept, and shows it turning on a light rig. props: svg:string="mark.svg",
+  depth:number=0.05, pose:upright | flat="upright", stage:post-grade |
+  atmos-hero="post-grade" FALLBACK: the client's mark as <img src="an SVG file
+  of the order" alt="client words">; props.svg is that same file (filled
+  shapes only: no text, gradients, masks or filters); the page gets the mark
+  as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
   mount's text is the label, a confirmed press opens a page. props: mode:hold
   | slide="hold", ms:integer=1500, lang:en="en", href:string="" the mount's
@@ -340,11 +355,14 @@ first time.
   gooey="dock", max:number=1.7, radius:number=140, repeat:integer=4,
   blur:number=9 the mount is the <nav>; its <a> links are the items. Budget:
   3.5 KB gzip. RTL: yes.
-- paper-fx: A card that flips between two faces, or a card with a perforated
-  stub that tears off. props: mode:flip | tear="flip", ms:integer=600,
-  perspective:integer=1200, perforation:number=0.25, seed:integer=7 flip: two
+- paper-fx: A card that flips between two faces, a card with a perforated
+  stub that tears off, or a sticker whose corner peels. props: mode:flip |
+  tear | corner="flip", ms:integer=600, perspective:integer=1200,
+  perforation:number=0.25, seed:integer=7, flap:string="#e4e7eb" flip: two
   children, data-face=front and data-face=back; tear: the mount is the card
-  with a stub on its start edge. Budget: 3.5 KB gzip. RTL: yes.
+  with a stub on its start edge; corner: the mount is the sticker whose corner
+  peels; props.flap is a grey or brand colour for its back, never beige.
+  Budget: 3.5 KB gzip. RTL: yes.
 - particle-form: Particles that form a word or an SVG path (shaped at build
   time; a set path wins over the word), scatter from the pointer and flow
   home. props: word:string="دبي", path:string="", colour:string="#ffffff",
@@ -488,11 +506,13 @@ first time.
   props: glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin |
   pass="pin". Budget: 9.0 KB gzip. RTL: yes.
 - site-utils: A small page utility on the mount: a reading progress bar, a
-  header that hides on scroll down, a share button or squircle corners. props:
-  mode:progress | hide | share | squircle="progress",
-  colour:string="currentColor", height:integer=3, radius:integer=28 progress,
-  squircle: the mount's text is the label; hide: the mount is the <header>;
-  share: its text is the label. Budget: 2.5 KB gzip. RTL: yes.
+  header that hides on scroll down, a share button, squircle corners or
+  single-key shortcuts that move down, up and to search. props: mode:progress
+  | hide | share | squircle | keys="progress", colour:string="currentColor",
+  height:integer=3, radius:integer=28 progress, squircle: the mount's text is
+  the label; hide: the mount is the <header>; share: its text is the label;
+  keys: its text names the shortcuts (J down, K up, / search). Budget: 2.5 KB
+  gzip. RTL: yes.
 - strands-hair: Hair or fur strands on a dome or plane that sway with wind
   and bend away from the pointer. props: count:integer=2000, points:integer=8,
   length:number=1, width:number=0.01, root:string="#3a2a20",
@@ -528,7 +548,7 @@ first time.
   RTL: yes.
 - text-marks: Marks phrases of the mount's own text as the page scrolls in,
   or moves a focus from word to word. props: mode:mark | focus="mark",
-  kind:highlight | underline="highlight", duration:integer=700,
+  kind:highlight | underline | strike="highlight", duration:integer=700,
   interval:integer=1400, blur:number=3 mark: wrap each phrase to mark in <em>;
   focus: no markup needed. Budget: 3.5 KB gzip. RTL: yes.
 - text-preset: Twenty named per-glyph headline presets, ten in and ten out,

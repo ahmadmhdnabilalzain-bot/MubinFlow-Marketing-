@@ -1,0 +1,77 @@
+parity-seo-placements (S12) proof, run 2026-12-21
+Made-up bakery (bakery.example), made-up places only; the order ran
+on fakes through the coded flow (tick: payment, audits, change set,
+approval, preview, client approval, hand-over). No email, form or
+contact was made: the code holds no door that sends, and every
+pitch stays 'unsent' until the client's yes for that one place.
+Run: the same walk as tests/search-placements.test.ts ("the order
+reaches the placements"), printed, with node --import tsx from
+packages/worker-service. Pages are in-memory fixtures; the last line
+is one real read of a public page by the reader (GET, robots asked,
+kept out of the files; real pages read go in lab/private).
+
+----- output -----
+steps done: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview > client-approval > handover > fix-proposal
+pack files: change-set.en.md, guide.en.md, change-set.ar.md, guide.ar.md, change-set.json, README.md, placements/placements.en.md, placements/placements.ar.md, placements/placements.json
+zip paths with placements: placements/placements.en.md, placements/placements.ar.md, placements/placements.json
+
+targets: 3; skipped: 2
+- t1-chamber-three.example | association | https://chamber-three.example/members | read 2026-12-21 | unsent
+- t2-dir-two.example | directory | https://dir-two.example/food | read 2026-12-21 | unsent
+- t3-guide-one.example | roundup | https://guide-one.example/best-bakeries | read 2026-12-21 | unsent
+- skipped https://links-four.example/best: it trades in links
+- skipped https://news-five.example/best: not your sector
+
+sendable now (client yes needed): 0 ; messages sent: 0
+
+===== placements.en.md (first place) =====
+# Placements: places that may write about bakery.example
+
+Each place below was read on the date shown. The pitch for it is a draft. Nothing is sent to anyone without your yes for that place.
+
+https://bakery.example/ · 2026-12-21
+
+## 1. Sharjah Trade Association
+
+https://chamber-three.example/members
+An association or chamber · Read on 21 Dec 2026 · Status: not sent
+
+**A member's note for Sharjah Trade Association: bakery.example**
+
+Hello Sharjah Trade Association team,
+
+I read "Members | Sharjah Trade Association" and would like to ask how bakery.example, a business in food and drink in Sharjah, can take part in the work of Sharjah Trade Association. We can send a short description and a named contact.
+
+Thank you for your time. If you would rather not hear from us, tell us and we will not write again.
+
+Kind regards, bakery.example
+
+
+===== placements.ar.md (first place) =====
+# Placements: places that may write about bakery.example
+
+Each place below was read on the date shown. The pitch for it is a draft. Nothing is sent to anyone without your yes for that place.
+
+https://bakery.example/ · 2026-12-21
+
+## 1. Sharjah Trade Association
+
+https://chamber-three.example/members
+An association or chamber · Read on 21 Dec 2026 · Status: not sent
+
+**A member's note for Sharjah Trade Association: bakery.example**
+
+Hello Sharjah Trade Association team,
+
+I read "Members | Sharjah Trade Association" and would like to ask how bakery.example, a business in food and drink in Sharjah, can take part in the work of Sharjah Trade Association. We can send a short description and a named contact.
+
+Thank you for your time. If you would rather not hear from us, tell us and we will not write again.
+
+Kind regards, bakery.example
+
+
+live read (reader only): 1 page(s); title: Example Domain
+
+----- tests: vitest run (search placements, order, set, jobs, client) -----
+ Test Files  5 passed (5)
+      Tests  59 passed (59)

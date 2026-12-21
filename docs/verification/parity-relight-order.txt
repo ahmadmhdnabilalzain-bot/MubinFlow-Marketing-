@@ -1,0 +1,93 @@
+parity-relight-order: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-relight-order. Closes T26 (lights offered to
+the order), T26b (tri light) and T28 (depth bake) of
+docs/plan/parity/web-a.md. No model call, no paid service, no real
+order (4wg). Nothing is judged (4tr): every line below is a number.
+
+WHAT WAS BUILT
+- packages/depth-relight: a `tri` light (a cone: position, aim point,
+  half-angle, soft edge) in types.ts, shade.ts (coneMask, triAxis,
+  triCosines) and the WebGL2 shader (kind 2, a uAxis uniform), held to
+  the CPU model by the browser test. order-light.ts maps the block's
+  props to one light. web-blocks.ts: props light (point, window, tri),
+  angle (tri cone half-width), colour (#rrggbb), lightX, lightY.
+- tools/lib/web-runtime/stage/relight.ts: the adapter builds the light
+  from the props and reads the baked depth (data-mf-depth) when the
+  build wrote one, else the in-page stand-in depth.
+- tools/lib/web-bake-depth.mjs: the depth bake. The order's picture goes
+  to the depth port (estimateDepth); the answer is written as a 16-bit
+  PNG (red high byte, green low) beside the picture as
+  baked/depth-<hash>.png; the mount gets data-mf-depth. No model given,
+  or a model that fails: no file, the stand-in stays, and the record
+  names the failure. A data-mf-depth the page wrote itself is dropped.
+- Hooks: bakeAll (web-bake-blocks.mjs) runs the bake first;
+  web-assemble.mjs lists a block once in `blocks`; website-build-maker
+  passes deps.depthModel to assemble. web-notes.mjs has the fallback
+  note. org/web-blocks.json and skills/web-blocks regenerated
+  (npm run gen:web-blocks) and ingested (pool.mjs ingest-generated).
+- The real fal depth call is NOT made here; it waits for the lead's
+  pass. falDepthModel (existing) is the model to hand to deps.depthModel.
+
+TESTS (each fails without the change)
+- tools/web-relight-order.test.mjs: 8 passed. With the unit's tracked
+  changes stashed the same file gives 6 failed, 2 passed.
+- packages/depth-relight/tests/tri.test.ts: 9 passed (tri lights inside
+  its cone and not outside, follows its aim, soft vs hard rim, shader
+  packing, window bars vary across the picture, order props). With the
+  change stashed the tri tests fail (NaN: no such light).
+- packages/depth-relight/tests/browser.test.ts: new case, tri light
+  matches the CPU reference in Chromium (mean difference < 0.005).
+- packages/depth-relight, vitest run: 6 files, 54 tests passed; tsc
+  --noEmit (both projects): clean.
+- tools/web-depth-relight, web-assemble-stage, web-orders,
+  web-particle-path, web-bake-gen tests: pass.
+- The whole tools suite (node --test tools/*.test.mjs): 5802 passed,
+  29 failed. Re-running the failing files here gave 27 failed, and 26
+  on the tree before the unit; the one extra was video-paths 4ot (the
+  proof script cut a picture with ffmpeg), fixed by making the picture
+  in code, and it now passes. The 26 are the same tests on both trees.
+- tools/web-assemble.test.mjs: 1 failed (the physics-engine bundle
+  test, "the bundle resolves the physics engine from the runtime
+  install"); it fails the same way on the tree before this unit.
+
+LIVE RUN (node --import tsx tools/live/parity-relight-order.mjs)
+One picture made in code (not a client's), 480 x 320, lit through the
+order's own assemble() and opened in headless Chromium (software GL):
+point, window, tri (22 degrees), and tri with a baked depth file made by
+a stand-in model (a left-right ramp). Grid = mean luminance of the
+canvas in 6 x 4 cells; differences are the mean over the 24 cells.
+point: assembled ok=true; depth file: none
+window: assembled ok=true; depth file: none
+tri: assembled ok=true; depth file: none
+tri-baked-depth: assembled ok=true; depth file: baked/depth-a07ad2a72c.png
+point 390px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+point 1440px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+point 390px reduced-motion: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+window 390px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+window 1440px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+window 390px reduced-motion: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+tri 390px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+tri 1440px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+tri 390px reduced-motion: {"consoleErrors":0,"errors":[],"depthFileLoads":[],"lit":true}
+tri-baked-depth 390px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[200],"lit":true}
+tri-baked-depth 1440px normal: {"consoleErrors":0,"errors":[],"depthFileLoads":[200],"lit":true}
+tri-baked-depth 390px reduced-motion: {"consoleErrors":0,"errors":[],"depthFileLoads":[200],"lit":true}
+mean grid difference between frames (1440 px):
+  point vs window: 0.0932
+  point vs tri: 0.2047
+  window vs tri: 0.2465
+  tri vs tri-baked-depth: 0.0146
+tri light: brightest cell 0.737, darkest cell 0.106
+window light: brightest cell 0.687, darkest cell 0.241
+
+READ OF THE NUMBERS
+- Every run had 0 console errors at 390 and 1440 px, with and without
+  reduced motion. The baked run fetched its depth file (status 200) in
+  all three; the stand-in runs fetched none.
+- The three lights give different frames (differences 0.09 to 0.25).
+- The tri frame has a bright cone and a dark outside (cells 0.74 and
+  0.11); the window frame has no cell below 0.24 and bars across it.
+- A baked depth changes the frame against the stand-in depth.
+- Not run: a real depth model (the lead's pass), pointer motion in this
+  script (the package's own browser test covers it), video footage
+  relighting (deferred, 4wh).

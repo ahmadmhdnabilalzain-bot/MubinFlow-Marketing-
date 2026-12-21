@@ -28,6 +28,9 @@ function sourceProblem(s: SourceSpec | undefined, of = ""):
 string | null {
   if (s?.kind === "solid" && !parseColour(s.colour))
     return `${of}"${s.colour}" is not a hex colour`;
+  if (s?.kind === "canvas" && !(s.canvas && s.canvas.width > 0
+    && s.canvas.height > 0))
+    return `${of}the canvas has no size yet`;
   if (s?.kind !== "text") return null;
   const { size, weight } = s;
   if (size !== undefined && !(typeof size === "number" && size >= 1

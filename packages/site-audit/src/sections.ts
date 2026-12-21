@@ -8,7 +8,7 @@ export const SECTIONS: readonly Section[] = ["technical", "onpage",
   "local", "geo"];
 
 const ONPAGE = new RegExp("^(title|desc|h1|canonical|noindex|"
-  + "no-structured-data|jsonld|image-alt)");
+  + "no-structured-data|jsonld|image-alt|cro-|store-)");
 const LOCAL = /^(hreflang|arabic|lang-missing|no-contact-route)/;
 
 /** The section of a finding id (site audit rules and `ai-` readiness). */

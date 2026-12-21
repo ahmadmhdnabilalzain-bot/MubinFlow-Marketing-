@@ -166,8 +166,11 @@ export function setProblems(s: ChangeSet): string[] {
 }
 
 /** The pack's files: the change set in both languages, the guide, and
- * the summary. We guide; we do not host or sell domains (LEDGER 4rz). */
-export function packFiles(s: ChangeSet): Record<string, string> {
+ * the summary; with `geo` (made from pages the audit read) the four
+ * AI-visibility files under geo/. We guide; we do not host or sell
+ * domains (LEDGER 4rz). */
+export function packFiles(s: ChangeSet,
+  geo: Record<string, string> = {}): Record<string, string> {
   const files: Record<string, string> = {};
   for (const lang of ["en", "ar"] as const) {
     const ws = (id: string) => line(id)[lang];
@@ -194,9 +197,11 @@ export function packFiles(s: ChangeSet): Record<string, string> {
     files[`guide.${lang}.md`] = guide.join("\n");
   }
   files["change-set.json"] = JSON.stringify(s, null, 2) + "\n";
+  Object.assign(files, geo);
   const ro = line("pack.readme");
   files["README.md"] = [ro.en, ro.ar, "",
     "- change-set.en.md, change-set.ar.md", "- guide.en.md, guide.ar.md",
-    "- change-set.json", ""].join("\n");
+    "- change-set.json", ...Object.keys(geo).map((n) => `- ${n}`), ""]
+    .join("\n");
   return files;
 }

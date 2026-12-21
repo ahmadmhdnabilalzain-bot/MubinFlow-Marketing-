@@ -1,0 +1,86 @@
+parity-marks-strike, parity-utils-keys, parity-paper-peel: three held-out
+modes reach an order (closes TX14b, CP13b, CP11b)
+Run: 21 December 2026, headless Chromium (Playwright), Linux. The real
+assembler on a page that places the three blocks; no model step, no fal
+call, no order: spend USD 0.00. Nothing is judged (4tr).
+Script: node --import tsx tools/live/web-parity-fx/prove.mjs <out-dir>
+
+WHAT CHANGED
+ text-marks: the kind enum gains strike (catalogue-b.ts). The adapter
+   already passed kind through; marks.ts and contrast.ts held strike.
+ site-utils: mode gains keys. The adapter (fx/utils.ts) maps j and k to a
+   screen down and up (80 per cent of the height, instant), and / to the
+   first search or text field when the page has one. mountShortcuts never
+   fires while someone types, with a modifier held, or on an Arabic key
+   that is not Latin (its own tests). A mount with no words is refused
+   (checks.mjs): the words are the help line that names the keys.
+ paper-fx: mode gains corner (the sticker peel) and a flap prop. The
+   word peel stays on the ban-list test of web-assemble-fx.test.mjs,
+   which is unchanged; the mode is named corner. The old flap was a beige
+   gradient (4se E); fx/paper-fx/flap.ts makes the back one colour, a
+   cool grey by default, and the assembler refuses a beige or cream
+   props.flap in words. isBeige is kept in two places (the runtime and
+   checks.mjs); tools/web-parity-peel.test.mjs holds them together on
+   586 colours. A sticker lies flat until dragged or pressed, also under
+   reduced motion.
+ fixture: tools/live/web-capc-wire/mounts.mjs used strike as its example
+   of a refused value; it now uses wavy. The refusal test still runs.
+ regenerated: org/web-blocks.json, skills/web-blocks, the pool records.
+
+TESTS (fail on the base, pass now)
+ tools/web-parity-fx.test.mjs, 3 tests and tools/web-parity-peel.test.mjs,
+ 4 tests: base 0 pass (the enums refuse), now all pass.
+ packages/site-runtime fx/paper-fx/flap.test.ts, 4 tests; the folder's 46
+ tests pass. tools/web-assemble-fx.test.mjs: 12 pass.
+
+RUN OUTPUT (1440 and 375 wide, normal and reduced motion)
+assemble ok: true; blocks: 3
+1440 px, normal
+  ok   strike mark present: 1 mark
+  ok   the sweep ran or finished: animations 1
+  ok   peel flap is the colour asked for, not beige: rgb(11, 110, 79)
+  ok   peel starts flat: angle 0.0
+  ok   dragging the corner peels it: angle 144.0
+  ok   j moves down a screen: 0 -> 720
+  ok   k moves back up: 720 -> 0
+  ok   / focuses the search field: active q
+  ok   typing in the field is left alone: value jjkk, scrollY 0
+  ok   no console error: 0
+1440 px, reduced motion
+  ok   strike mark present: 1 mark
+  ok   no animation under reduced motion: animations 0
+  ok   peel flap is the colour asked for, not beige: rgb(11, 110, 79)
+  ok   peel starts flat: angle 0.0
+  ok   dragging the corner peels it: angle 180.0
+  ok   j moves down a screen: 0 -> 720
+  ok   k moves back up: 720 -> 0
+  ok   / focuses the search field: active q
+  ok   typing in the field is left alone: value jjkk, scrollY 0
+  ok   no console error: 0
+375 px, normal
+  ok   strike mark present: 1 mark
+  ok   the sweep ran or finished: animations 1
+  ok   peel flap is the colour asked for, not beige: rgb(11, 110, 79)
+  ok   peel starts flat: angle 0.0
+  ok   dragging the corner peels it: angle 144.0
+  ok   j moves down a screen: 0 -> 640
+  ok   k moves back up: 640 -> 0
+  ok   / focuses the search field: active q
+  ok   typing in the field is left alone: value jjkk, scrollY 0
+  ok   no console error: 0
+375 px, reduced motion
+  ok   strike mark present: 1 mark
+  ok   no animation under reduced motion: animations 0
+  ok   peel flap is the colour asked for, not beige: rgb(11, 110, 79)
+  ok   peel starts flat: angle 0.0
+  ok   dragging the corner peels it: angle 180.0
+  ok   j moves down a screen: 0 -> 640
+  ok   k moves back up: 640 -> 0
+  ok   / focuses the search field: active q
+  ok   typing in the field is left alone: value jjkk, scrollY 0
+  ok   no console error: 0
+all checks passed
+
+Not claimed: a real phone keyboard or touch, a screen reader reading the
+help line or the sticker, Arabic (right to left) peel in this run (the
+earlier proof capc-paper-fx.txt has it), and how any of it looks.
