@@ -6,7 +6,8 @@
 import { planGlyph } from "./plan";
 
 export interface OutlineFillOptions {
-  reducedMotion?: boolean; seconds?: number; fillSeconds?: number;
+  reducedMotion?: boolean; seconds?: number | undefined;
+  fillSeconds?: number;
   strokePx?: number;
 }
 export interface OutlineFill {

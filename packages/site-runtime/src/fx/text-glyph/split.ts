@@ -7,7 +7,8 @@
 import { planGlyph } from "./plan";
 
 export interface SplitOptions {
-  reducedMotion?: boolean; shiftPx?: number; seconds?: number;
+  reducedMotion?: boolean; shiftPx?: number | undefined;
+  seconds?: number | undefined;
   times?: number;
 }
 export interface Split {

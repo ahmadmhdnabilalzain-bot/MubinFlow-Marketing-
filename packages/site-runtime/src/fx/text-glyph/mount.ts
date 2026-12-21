@@ -3,7 +3,8 @@ import { outlineFill } from "./outline-fill";
 import { splitText } from "./split";
 
 export interface GlyphMount {
-  mode: "split" | "outline"; seconds?: number; shift?: number;
+  mode: "split" | "outline"; seconds?: number | undefined;
+  shift?: number | undefined;
 }
 const LINES = "h1,h2,h3,h4,h5,h6,p,span,li,div";
 
