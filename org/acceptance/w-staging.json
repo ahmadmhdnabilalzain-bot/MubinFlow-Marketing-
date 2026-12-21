@@ -1,0 +1,22 @@
+{
+  "unit": "W-STAGING",
+  "branch": "claude/w-staging",
+  "sha": "7dbc0f51",
+  "date": "2026-12-21",
+  "ledger": [
+    "4ww"
+  ],
+  "checks": [
+    {
+      "cmd": "host-prod vitest 372 pass, tsc clean",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-staging.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: read, re-ran checks, merged",
+  "gaps": [
+    "full host needs a paid size (owner decision)"
+  ],
+  "status": "done"
+}

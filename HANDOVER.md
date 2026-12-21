@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T12:20Z
+Updated: 2026-12-21T12:35Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,12 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 12:35: merged W-STAGING (web app live on free Render; full host
+  needs about 1 GB, owner asked for the paid size) and
+  W-REVIEW-SCRIPTFIRST (5 bugs). Own site: two concept runs refused by
+  the flow's gates; maker's revision prompt being fixed (gates kept).
+  Running: W-OWN-SITE-3, W-INSTANT-BUILD, W-WEB-FIX-SITE, -PLATFORM,
+  -POOL, FIX-SUITE-3.
 - 12:20: LEDGER 4xq (owner delegates technical web calls; lead set
   contrast, 44 px, fonts, no loader). Merged review-memory,
   script-first r2, social-doors, fix-suite-3 (perPeriod). Acceptance
