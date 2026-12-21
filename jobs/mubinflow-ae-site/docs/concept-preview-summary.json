@@ -8,48 +8,48 @@
     "image": 0,
     "judge": 0
   },
-  "costUsd": 2.9795,
+  "costUsd": 0.5882,
   "estimateUsd": 1.8884,
   "hardStopUsd": 5.6651,
   "held": [
     {
       "concept": "council-1",
       "rounds": 1,
-      "costUsd": 0.5875,
+      "costUsd": 0.1171,
       "reasons": [
-        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
       ]
     },
     {
       "concept": "council-2",
       "rounds": 1,
-      "costUsd": 0.5953,
+      "costUsd": 0.127,
       "reasons": [
-        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
       ]
     },
     {
       "concept": "council-3",
       "rounds": 1,
-      "costUsd": 0.6138,
+      "costUsd": 0.1165,
       "reasons": [
-        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
       ]
     },
     {
       "concept": "council-4",
       "rounds": 1,
-      "costUsd": 0.5968,
+      "costUsd": 0.1064,
       "reasons": [
-        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
       ]
     },
     {
       "concept": "council-5",
       "rounds": 1,
-      "costUsd": 0.586,
+      "costUsd": 0.1212,
       "reasons": [
-        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
       ]
     }
   ]
