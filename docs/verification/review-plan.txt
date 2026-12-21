@@ -1,0 +1,73 @@
+W-REVIEW plan: bug hunt on the plan-trace and ad-script work
+Date: 2026-12-21
+Scope: tools/lib plan-*, script-shapes, social-order-seams, social-film,
+social-genfilm*, social-loop; runner social-agents; engine ad-script*.
+No paid call: stand-in model steps only.
+
+Bugs found (test file: tools/review-plan.test.mjs unless stated)
+1. social-agents.ts Piece schema stripped `shape` and `adScript`: the
+   order's script check (a piece naming a shape MUST carry its script)
+   never saw them on the real writer path. Test:
+   packages/runner/tests/review-plan.test.ts (3 cases). Fixed: both kept
+   in the zod schema, the tool schema and WrittenPiece.
+2. script-shapes.mjs shapeFaults: a plan shorter than its stated length
+   passed (47 s of 60 s). Fixed: within 3 s of the stated length, as the
+   engine explainer rule already says.
+3. script-shapes.mjs windowsOf: a named shape on a `script` film threw
+   (film.shots undefined); the order's motionReasons crashed. Fixed: a
+   reason in words.
+4. script-shapes.mjs: the writer is told `short-film`; the plan knew
+   only `short film`. Fixed: both name the one shape.
+5. plan-picture.mjs: a picture prompt that dropped the product word
+   passed (2 of 3 plan words was enough). Fixed: a quarter of the plan's
+   words may go, so a short plan loses none; the fault names them.
+6. plan-words.mjs stem: cake/cakes, table/tables, close/closed,
+   bake/baking were different words, so a plan and its prompt or film
+   description falsely disagreed. Fixed.
+7. plan-sheet.mjs: a made shot with no plan line graded `match`
+   (empty plan covers 1), and a planned shot with no made shot was never
+   reported. Fixed: `unplanned` and `missing` rows, both returned.
+8. ad-script-shapes.ts explainerTiming: a line with words and t1 not
+   after t0 skipped the words-a-second rule. Fixed.
+9. tools/social-film.test.mjs: stale regex (the reason now starts
+   `motion:`); test brought up to date.
+
+Counts
+node, the 150 tests of plan-trace, seams, shape sync, film, genfilm,
+  loop and order seams: 148 pass, 1 fail (stale regex, item 9) before;
+  149 pass, 1 skipped, 0 fail after. New and neighbour files after:
+  review-plan.test.mjs (11, all new), ad-script*.test.mjs and
+  check-picture-plan.test.mjs: 65 tests, 65 pass.
+runner vitest: 297 tests, 1 fail before; 300 tests, 1 fail after. The
+  one fail is tests/tool-subsets.test.ts (web-developer proposal-draft
+  review 33116 > 33000), present before this work, outside this scope.
+engine vitest: 2817 pass before and after. tsc --noEmit clean in
+  runner and engine. check-lines ok.
+
+Live proof re-run after the fixes (scripted doors, no spend)
+$ node --import tsx tools/lib/plan-trace-cases.mjs   (exit 0)
+1. a plan that names a rule its step did not read, and has no cta beat, goes back to the writer before any call:
+   - motion: shot 2: applied[0]: "social/invented-rule" is not a section this step retrieved
+   - motion: the ad shape has the beats hook, problem, solution, proof, cta in that order; the plan has hook, problem, solution, proof
+   after the repair: made=true, doors called=true
+2. the film is made; its description leaves out the fourth shot:
+   shot ids on the calls: s1 s2 s3 s4 s5
+   the seat is not asked; the piece goes back: film: shot s4 of the plan is missing from the film: the description has nothing between 11 and 15 s
+   after the repair the sheet reads: s1:match s2:match s3:match s4:match s5:match
+   signed off=true, sheet filed=true; rows:
+   s1 | match | coverage 1 | length 3 s of 3, mouth pass
+   s2 | match | coverage 1 | length 4 s of 4
+   s3 | match | coverage 1 | length 4 s of 4
+   s4 | match | coverage 0.83 | length 4 s of 4
+   s5 | match | coverage 1 | length 5 s of 5
+3. a prompt that gained a crowd and a banner is refused:
+   - shot s1: the prompt adds 2 person word(s) the plan did not ask for (no extra people)
+   - shot s1: the prompt asks for words on screen the plan did not (banner, slogan)
+4. a post: a full picture prompt that adds a crowd and lettering, then one that keeps to the plan:
+   - the picture prompt adds a person the plan did not ask for
+   - the picture prompt asks for words in the picture the plan did not (sign, letter)
+   the clean prompt: 0 faults
+   the made picture does not show the plan: picture: the plan's picture is missing from the picture: the description of the picture does not show what the plan asked for
+   after the repair signed off=true
+$ node --import tsx tools/lib/ad-script-step-cases.mjs   (exit 0)
+{"good":{"ok":true,"pieces":5,"repairs":0},"planted":[{"rule":"missing-field","ok":true,"repairs":1,"named":true},{"rule":"no-proof","ok":true,"repairs":1,"named":true},{"rule":"no-proof","ok":true,"repairs":1,"named":true},{"rule":"long-sentence","ok":true,"repairs":1,"named":true},{"rule":"no-open-question","ok":true,"repairs":1,"named":true},{"rule":"many-asks","ok":true,"repairs":1,"named":tru

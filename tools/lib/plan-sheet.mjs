@@ -78,18 +78,40 @@ function rowOf({ made, planned, win, entries, checks }) {
   ...(reason ? { reason } : {}), measure: m };
 }
 
+// a made shot the plan has no line for cannot be held against the plan
+function unplanned(made, checks) {
+  return { shot: made.id, plan: { scene: '', seconds: made.seconds },
+    says: '', coverage: 0, status: 'unplanned', reason: 'the film holds '
+    + 'a shot the plan has no line for', measure: measuresOf(made,
+      made.seconds, checks) };
+}
+
+// a planned shot with no made shot: the film is shorter than its plan
+function neverMade(p, i, checks) {
+  const seconds = p.seconds ?? 4;
+  return { shot: `s${i + 1}`, plan: { scene: p.look?.asked ?? p.scene,
+    seconds }, says: '', coverage: 0, status: 'missing', reason: 'the '
+    + 'plan holds this shot and the film has no shot made for it',
+  measure: measuresOf({ seconds: 0 }, seconds, checks) };
+}
+
 /** The sheet: `film` is the film record (shots, checks, finish), `plan`
  * the writer's shots, `text` the film's written description. Returns
- * { rows, missing, partial }. A film with no timed description is
- * `unchecked` row by row: it cannot be compared with its plan. */
+ * { rows, missing, partial, unplanned }. A film with no timed
+ * description is `unchecked` row by row: it cannot be compared with its
+ * plan. A shot on one side only (planned and not made, made and not
+ * planned) is a row of its own, never a match. */
 export function sheetOf({ film, plan, text }) {
   const entries = entriesOf(text);
   const wins = windowsOf(film.shots);
-  const rows = film.shots.map((made, i) => rowOf({ made,
-    planned: plan[i] ?? { scene: '' }, win: wins[i], entries,
-    checks: film.checks }));
+  const rows = [...film.shots.map((made, i) => plan[i] === undefined
+    ? unplanned(made, film.checks) : rowOf({ made, planned: plan[i],
+      win: wins[i], entries, checks: film.checks })),
+  ...plan.slice(film.shots.length).map((p, k) => neverMade(p,
+    film.shots.length + k, film.checks))];
   return { rows, missing: rows.filter((r) => r.status === 'missing'),
     partial: rows.filter((r) => r.status === 'partial'),
+    unplanned: rows.filter((r) => r.status === 'unplanned'),
     film: { grade: film.finish?.grade?.length ?? 0,
       loudness: film.finish?.loudness ?? null } };
 }
@@ -109,6 +131,9 @@ export function sheetText(sheet) {
     + rows.join('\n');
 }
 
-/** Why the piece goes back: one reason per shot marked missing. */
-export const sheetReasons = (sheet) => sheet.missing.map((r) => `film: `
-  + `shot ${r.shot} of the plan is missing from the film: ${r.reason}`);
+/** Why the piece goes back: one reason per shot marked missing, one
+ * per made shot the plan has no line for. */
+export const sheetReasons = (sheet) => [...sheet.missing.map((r) => `film: `
+  + `shot ${r.shot} of the plan is missing from the film: ${r.reason}`),
+...(sheet.unplanned ?? []).map((r) => `film: shot ${r.shot} of the film `
+  + `has no line in the plan: ${r.reason}`)];
