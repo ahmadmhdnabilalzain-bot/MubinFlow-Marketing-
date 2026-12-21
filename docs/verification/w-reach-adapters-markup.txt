@@ -53,8 +53,10 @@ CHANGES OUTSIDE THE ADAPTERS (small, needed to reach an order)
 
 TESTS
  node --test tools/web-assemble*.test.mjs tools/web-adapters-markup.test.mjs
-  tools/website*.test.mjs tools/site-layer*.test.mjs: 121 tests, 121
-  pass, 0 fail, 0 skipped. New: tools/web-adapters-markup.test.mjs, 12
+  tools/website*.test.mjs tools/site-layer*.test.mjs: 129 tests, 129
+  pass, 0 fail, 0 skipped (run again after merging the stage group's
+  branch; the proof pages below were re-run after the merge: 12 of 12
+  runs with 0 console errors). New: tools/web-adapters-markup.test.mjs, 12
   tests (each of 15 blocks placed; no words refused; ban refusals;
   bad prop; file not of the order; unplaceable; block list notes; a
   bake writes its file; FAQPage; the whole page mounts in Chromium with
