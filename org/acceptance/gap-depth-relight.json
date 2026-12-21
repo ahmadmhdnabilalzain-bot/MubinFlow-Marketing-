@@ -16,7 +16,8 @@
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
   "gaps": [
-    "no door trace (only a model run through the door files one)"
+    "no door trace (only a model run through the door files one)",
+    "source ui-bans still reports mount.ts:65; fix in budget.ts"
   ],
   "status": "reopened",
   "reason": "reopened 2026-12-21: see gaps",

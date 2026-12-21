@@ -197,6 +197,28 @@ for (const compression of ['meshopt', 'draco']) {
     });
 }
 
+// the compressed bytes are destroyed, the glTF header stays readable
+const spoil = (glbBytes) => {
+  const out = Buffer.from(glbBytes);
+  out.fill(0xff, 20 + out.readUInt32LE(12) + 8);
+  return out;
+};
+
+for (const compression of ['meshopt', 'draco']) {
+  test(`ar-viewer: a ${compression} model that fails to decode is refused `
+    + 'and left as it was', async () => {
+    const ap = await import('../packages/asset-pipe/src/index.ts');
+    const made = await ap.optimise(await ap.exportGlb(ap.makeBottle()),
+      { compression, textures: 'none' });
+    const bytes = spoil(made.glb);
+    const o = order({ 'm.glb': bytes, 'poster.png': Buffer.alloc(900, 1) });
+    assert.match(await said(mount('ar-viewer', { src: 'm.glb',
+      poster: 'poster.png', alt: 'A bottle' },
+    '<img src="poster.png" alt="A bottle">'), o), /needs a decoder/);
+    assert.ok(fs.readFileSync(path.join(o.dir, 'm.glb')).equals(bytes));
+  });
+}
+
 const wavOf = (dir, name) => {
   const b = fs.readFileSync(path.join(dir, name));
   return { b, n: (b.length - 44) / 2, rate: b.readUInt32LE(24),
