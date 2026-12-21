@@ -61,6 +61,15 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'org/social-client-lines.json',
     'tools/lib/client-lines.mjs', 'tools/lib/preview-facts.mjs',
     'org/client-lines.json',
+    'packages/site-blog/src/render.ts',
+    'packages/site-booking/src/confirm.ts',
+    'packages/site-forms/src/block.ts',
+    'packages/site-forms/src/consent.ts',
+    'packages/site-forms/src/notices.ts',
+    'packages/site-shop/src/render.ts',
+    'packages/site-runtime/src/fx/globe/uae-map.ts',
+    'packages/site-runtime/src/fx/micro-tactile/copy.ts',
+    'packages/site-runtime/src/fx/webcam-grid/texts.ts',
   ]) {
     assert.ok(!found.includes(f), `${f} holds Arabic in code again`);
   }

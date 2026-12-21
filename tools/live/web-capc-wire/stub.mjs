@@ -15,6 +15,8 @@ export const draft = async () => ({ costUsd: 0, model: 'claude-sonnet-5-5',
 <meta name="description" content="Single-origin coffee roasted every \
 Thursday in Al Quoz, Dubai, and shipped fresh across the UAE.">
 <link rel="canonical" href="https://marsa-roasters.example/">
+<link rel="apple-touch-icon" \
+href="assets/marsa-roasters-copper-coffee-bean.png">
 <meta property="og:title" content="Marsa Roasters">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marsa-roasters.example/">

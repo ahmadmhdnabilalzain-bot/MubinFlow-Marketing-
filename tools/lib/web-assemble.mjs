@@ -32,8 +32,15 @@ const ids = (s) => [...s.matchAll(/'(sha256-[A-Za-z0-9+/=]+)'/g)]
   .map((m) => m[1]);
 const sri = (buf) => `sha256-${crypto.createHash('sha256').update(buf)
   .digest('base64')}`;
-export const cspOf = (hash) => ['default-src \'none\'',
-  `script-src '${hash}'`, 'style-src \'unsafe-inline\'',
+/** Lead ruling: only a page that places the ktx2-model block may carry
+ * 'wasm-unsafe-eval' (the Meshopt decoder is WebAssembly). The Basis
+ * transcoder also needs 'unsafe-eval' (embind builds functions from
+ * strings), which no page may carry: see the ktx2 adapter. */
+export const WASM_BLOCK = 'ktx2-model';
+export const WASM_SRC = '\'wasm-unsafe-eval\'';
+export const cspOf = (hash, wasm = false) => ['default-src \'none\'',
+  `script-src '${hash}'${wasm ? ` ${WASM_SRC}` : ''}`,
+  'style-src \'unsafe-inline\'',
   'img-src \'self\' data: blob:', 'media-src \'self\' blob:',
   'connect-src \'self\' blob: data:', 'font-src \'self\' data:',
   'worker-src blob:', 'base-uri \'none\'', 'form-action \'self\''
@@ -131,9 +138,10 @@ export async function assemble(html, ctx) {
   const code = await bundle(runtimeSource(done.entries, done.shapes));
   fs.mkdirSync(ctx.dir, { recursive: true });
   fs.writeFileSync(path.join(ctx.dir, RUNTIME), code);
+  const wasm = mounts.some((m) => m.id === WASM_BLOCK);
   const hash = sri(code);
   const tag = `<meta http-equiv="Content-Security-Policy"\n content="${
-    cspOf(hash)}">\n<script src="${RUNTIME}" defer\n integrity="${
+    cspOf(hash, wasm)}">\n<script src="${RUNTIME}" defer\n integrity="${
     hash}"></script>`;
   const out = assembledFaults(head(done.html, tag), ctx.dir, lim);
   return out.length ? { ok: false, faults: out } : { ok: true,
@@ -197,6 +205,9 @@ export function assembledFaults(html, dir, lim = LIMITS) {
   if (!csp) bad.push('no Content-Security-Policy meta');
   else if (ids(csp).join() !== want) bad.push('the CSP hash is not the '
     + 'hash of the runtime file');
+  if (csp?.includes(WASM_SRC) && !new RegExp(`data-mf-block\\s*=\\s*["']${
+    WASM_BLOCK}["']`).test(html)) bad.push(`${WASM_SRC} is allowed only `
+    + `on a page that places ${WASM_BLOCK}`);
   if (mine && !mine[1].includes(`integrity="${want}"`)) bad.push(
     'the script tag carries no matching integrity');
   if (/<script[^>]*src="https?:/i.test(html)) bad.push('an external script');

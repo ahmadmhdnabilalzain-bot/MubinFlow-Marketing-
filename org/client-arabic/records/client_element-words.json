@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "subject": "client:element-words",
+ "textHash": [
+  "96df023391a837c354d1988081c9c80c1d2fe802888b6be02385",
+  "e529ab32f8ce"
+ ],
+ "lines": [
+  {
+   "id": "client.element-words.switchLabel",
+   "ar": "عرض الفهرس على شكل",
+   "en": "Show the index as"
+  },
+  {
+   "id": "client.element-words.listLabel",
+   "ar": "الفهرس",
+   "en": "Index"
+  },
+  {
+   "id": "client.element-words.view.vertical",
+   "ar": "قائمة",
+   "en": "List"
+  },
+  {
+   "id": "client.element-words.view.horizontal",
+   "ar": "صف",
+   "en": "Row"
+  },
+  {
+   "id": "client.element-words.view.grid",
+   "ar": "شبكة",
+   "en": "Grid"
+  }
+ ],
+ "date": "2026-12-21T02:48:12.595Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "96df023391a837c354d1988081c9c80c1d2fe802888b6be02385",
+    "e529ab32f8ce"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:48:06.863Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:48:12.595Z"
+    }
+   ]
+  }
+ ]
+}

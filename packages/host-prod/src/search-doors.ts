@@ -39,13 +39,15 @@ const get = async (url: string) => {
 type Read = Awaited<ReturnType<typeof audit>>;
 
 /** The site audit, read once for a site and kept for the other three. */
-function reader(out: string, o: { maxPages?: number; gapMs?: number }) {
+function reader(out: string, o: { maxPages?: number; gapMs?: number;
+  allowLocal?: boolean }) {
   const seen = new Map<string, Promise<Read>>();
   return (site: string) => {
     if (!seen.has(site)) {
       seen.set(site, audit({ url: site, out: path.join(out, "audit"),
         maxPages: o.maxPages ?? 8, browser: false,
-        gapMs: o.gapMs ?? 1000 }));
+        gapMs: o.gapMs ?? 1000,
+        ...(o.allowLocal ? { allowLocal: true } : {}) }));
     }
     return seen.get(site)!;
   };
@@ -96,6 +98,9 @@ export function verdictOf(text: string): { verdict: "approved" | "returned";
 
 export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   gapMs?: number;
+  /** A site on this machine may be read: tests and proofs only; the
+   * production wiring never sets it. */
+  allowLocal?: boolean;
   /** The clock, and the doors the month report reads its figures from
    * (SEO-L3): Search Console when connected, and the trade names. */
   now?: () => string; gsc?: GscDoor; names?: FactsOpts["names"] };

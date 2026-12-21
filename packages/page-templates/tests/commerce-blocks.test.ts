@@ -6,6 +6,7 @@ import { MARKETING_BLOCKS, MARKETING_TEMPLATES, SITE_BLOCK_IDS,
   marketingBlockById, marketingLayoutFor, marketingSiteBlocksFor,
   marketingTemplateRender } from "../src/index";
 import { site } from "./site-kit";
+import { clientLine } from "../../../org/client-arabic/lines";
 
 const ALL = { enquiries: true, appointments: true, articles: true,
   selling: true };
@@ -86,7 +87,8 @@ describe.each(["en", "ar"] as const)("a built site in %s", (lang) => {
     expect(r.body).toContain('class="mf-form"');
   });
   it("the shop shows the client's own price and hides sold out", () => {
-    expect(r.body).toContain(lang === "en" ? "AED 45.00" : "45.00 د.إ");
+    expect(r.body).toContain(lang === "en" ? "AED 45.00"
+      : `45.00 ${clientLine("site-shop.aed").ar}`);
     expect(r.body).not.toContain("Sold out");
     expect(r.body).toContain(lang === "en"
       ? "Return within 7 days" : "الإرجاع خلال");

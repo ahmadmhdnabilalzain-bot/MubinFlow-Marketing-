@@ -3,7 +3,8 @@
 // left). Colours come only from the palette's custom properties.
 import { MARKETING_DEMOS } from "@payroll/marketing-site-shaders";
 import { MARKETING_EDITOR_CLIENT } from "./client";
-import { MARKETING_EDITOR_LANGS, MARKETING_EDITOR_WORDS,
+import { MARKETING_EDITOR_ARABIC_NAME, MARKETING_EDITOR_LANGS,
+  MARKETING_EDITOR_WORDS,
   type MarketingEditorLang } from "./i18n";
 import { MARKETING_EDITOR_PRESETS } from "./schema";
 
@@ -74,8 +75,8 @@ function presetPicker(o: MarketingEditorPageOptions): string {
 
 function langPicker(o: MarketingEditorPageOptions): string {
   const opts = MARKETING_EDITOR_LANGS.map((l) => `<option value="${l}"`
-    + `${l === o.lang ? " selected" : ""}>${l === "ar" ? "العربية"
-      : "English"}</option>`).join("");
+    + `${l === o.lang ? " selected" : ""}>${l === "ar"
+      ? MARKETING_EDITOR_ARABIC_NAME : "English"}</option>`).join("");
   return `<select id="lang" class="ctl" style="grid-column:auto;`
     + `width:auto">${opts}</select>`;
 }

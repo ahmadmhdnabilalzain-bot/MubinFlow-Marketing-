@@ -13,23 +13,16 @@ export const esc = (s: string): string => s.replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;",
     "'": "&#39;" })[c] ?? c);
 
-const WORDS = {
-  en: { add: "Add to cart", total: "Total", name: "Full name",
-    phone: "UAE mobile", emirate: "Emirate", address: "Delivery address",
-    pay: "Pay on the secure page", refund: "Refund policy",
-    delivery: "Delivery", cart: "Your cart", aed: "AED" },
-  ar: { add: "أضف إلى السلة", total: "المجموع", name: "الاسم الكامل",
-    phone: "رقم الجوال الإماراتي", emirate: "الإمارة",
-    address: "عنوان التوصيل", pay: "ادفع في الصفحة الآمنة",
-    refund: "سياسة الاسترداد", delivery: "التوصيل", cart: "سلتك",
-    aed: "د.إ" },
-} as const;
+const KEYS = ["add", "total", "name", "phone", "emirate", "address",
+  "pay", "refund", "delivery", "cart", "aed"] as const;
+const wordsOf = (l: Lang): Record<typeof KEYS[number], string> =>
+  Object.fromEntries(KEYS.map((k) =>
+    [k, clientLine(`site-shop.${k}`)[l]])) as Record<typeof KEYS[number],
+    string>;
+const WORDS = { en: wordsOf("en"), ar: wordsOf("ar") };
 
-const EMIRATE_AR: Record<(typeof EMIRATES)[number], string> = {
-  "abu-dhabi": "أبوظبي", "dubai": "دبي", "sharjah": "الشارقة",
-  "ajman": "عجمان", "umm-al-quwain": "أم القيوين",
-  "ras-al-khaimah": "رأس الخيمة", "fujairah": "الفجيرة",
-};
+const emirateName = (e: (typeof EMIRATES)[number], l: Lang): string =>
+  clientLine(`site-shop.${e}`)[l];
 
 /** Whole fils as the amount a buyer reads, 1250 -> 12.50. */
 export function money(fils: number, lang: Lang): string {
@@ -78,7 +71,7 @@ export function renderCheckout(
 ): string {
   const w = WORDS[lang];
   const opts = EMIRATES.filter((e) => policy.delivery[e]).map((e) =>
-    `<option value="${e}">${lang === "ar" ? EMIRATE_AR[e] : e} — `
+    `<option value="${e}">${emirateName(e, lang)} — `
     + `${w.delivery} ${money(policy.delivery[e]!.fils, lang)}</option>`);
   const field = (n: string, label: string) =>
     `<label>${label} <input name="${n}" autocomplete="${n}"></label>`;

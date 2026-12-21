@@ -6,6 +6,7 @@ import {
   MARKETING_ACCESS_LINES, MARKETING_SETUP_ITEMS,
   MarketingClientSettings,
 } from "../src/marketing-product-client";
+import { marketingClientArabicShown } from "../src/marketing-client-arabic";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
 const good = loadFixture("access-checklist");
@@ -55,7 +56,10 @@ describe("the set-up screen is the access checklist (4o)", () => {
   it("names every item in English and in Arabic", () => {
     for (const i of MARKETING_SETUP_ITEMS) {
       expect(i.en.length, i.line).toBeGreaterThan(2);
-      expect(i.ar, i.line).toMatch(/[؀-ۿ]/);
+      // Arabic once the group has a passing record, else the English.
+      if (marketingClientArabicShown("setup-choices")) {
+        expect(i.ar, i.line).toMatch(/[\u0600-\u06FF]/);
+      } else expect(i.ar, i.line).toBe(i.en);
     }
   });
   it("keeps the five settings as choices, never free text (4br)", () => {

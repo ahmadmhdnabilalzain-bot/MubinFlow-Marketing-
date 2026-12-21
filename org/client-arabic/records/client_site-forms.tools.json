@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:site-forms",
+ "textHash": [
+  "3ec5df617e4445c21a2136036f8eae76c3a2bea2120904ce40f1",
+  "9b813e087c05"
+ ],
+ "lines": [
+  {
+   "id": "client.site-forms.name",
+   "ar": "الاسم",
+   "en": "Full name"
+  },
+  {
+   "id": "client.site-forms.email",
+   "ar": "البريد الإلكتروني",
+   "en": "Email address"
+  },
+  {
+   "id": "client.site-forms.phone",
+   "ar": "رقم الهاتف",
+   "en": "Phone number"
+  },
+  {
+   "id": "client.site-forms.message",
+   "ar": "رسالتك",
+   "en": "Your message"
+  },
+  {
+   "id": "client.site-forms.send",
+   "ar": "إرسال",
+   "en": "Send"
+  },
+  {
+   "id": "client.site-forms.trap",
+   "ar": "اتركه فارغًا",
+   "en": "Leave this empty"
+  },
+  {
+   "id": "client.site-forms.consent",
+   "ar": [
+    "أوافق على أن تستخدم {business} اسمي وبريدي ",
+    "الإلكتروني ورقم هاتفي للرد على هذا الاستفسار ",
+    "ومتابعته، ويمكنني أن أطلب منها التوقف عن ذلك في أي ",
+    "وقت."
+   ],
+   "en": [
+    "I agree that {business} may use my name, email ",
+    "address and phone number to reply to this enquiry ",
+    "and follow it up. I can ask them to stop at any ",
+    "time."
+   ]
+  },
+  {
+   "id": "client.site-forms.received",
+   "ar": "شكرًا لك. وصلتنا رسالتك وسنرد عليك قريبًا.",
+   "en": "Thank you. We have your message and will reply soon."
+  },
+  {
+   "id": "client.site-forms.noConsent",
+   "ar": "يرجى وضع علامة في المربع للموافقة قبل الإرسال.",
+   "en": "Please tick the box to agree before sending."
+  },
+  {
+   "id": "client.site-forms.invalid",
+   "ar": [
+    "بعض البيانات ناقصة أو غير صحيحة. يرجى مراجعتها ثم ",
+    "الإرسال مرة أخرى."
+   ],
+   "en": [
+    "Some details are missing or not valid. Please check ",
+    "them and send again."
+   ]
+  },
+  {
+   "id": "client.site-forms.spam",
+   "ar": "تعذّر قبول هذه الرسالة.",
+   "en": "We could not accept this message."
+  },
+  {
+   "id": "client.site-forms.held",
+   "ar": [
+    "تعذّر إيصال رسالتك الآن. يرجى إرسالها مرة أخرى بعد ",
+    "دقائق."
+   ],
+   "en": [
+    "We could not pass your message on just now. Please ",
+    "send it again in a few minutes."
+   ]
+  },
+  {
+   "id": "client.site-forms.wrongForm",
+   "ar": "هذا النموذج غير متاح.",
+   "en": "This form is not available."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.site-forms.phone",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "camel",
+   "line": "client.site-forms.phone",
+   "excerpt": "رقم الهاتف",
+   "message": [
+    "dialect: reads as Maghreb Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": [
+    "misfire: a three-word label, plain MSA, used in the ",
+    "Gulf"
+   ]
+  }
+ ]
+}
