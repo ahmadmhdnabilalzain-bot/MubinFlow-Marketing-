@@ -130,3 +130,4 @@ export {
   mountBeam, pathThrough, mirrorPathD, beamProgress,
   type Beam, type BeamOptions,
 } from "./fx/path-scrub";
+export * as navFx from "./fx/nav-fx";
