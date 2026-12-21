@@ -66,7 +66,15 @@ export function createWarp(canvas: HTMLCanvasElement,
     preserveDrawingBuffer: true, alpha: true }) as
     WebGLRenderingContext | null;
   if (!gl) return null;
+  const free = (): void => {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  };
   try {
+    // A picture bigger than the GPU allows would draw nothing at all
+    // while the words are clear: leave the plain text showing instead.
+    const max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) as number,
+      ...(gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array));
+    if (source.width > max || source.height > max) { free(); return null; }
     const pr = link(gl), tex = upload(gl, source);
     const u = (n: string) => gl.getUniformLocation(pr, n);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -81,8 +89,8 @@ export function createWarp(canvas: HTMLCanvasElement,
       },
       dispose() {
         gl.deleteTexture(tex); gl.deleteProgram(pr);
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        free();
       },
     };
-  } catch { return null; }
+  } catch { free(); return null; }
 }

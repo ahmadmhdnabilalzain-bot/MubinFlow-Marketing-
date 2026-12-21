@@ -20,6 +20,9 @@ export interface Progress { el: HTMLElement; dispose: () => void }
 export function mountProgress(doc: Document, env: Env,
   o: ProgressOptions = {}): Progress {
   const win = doc.defaultView!;
+  // The bar fills the way the page reads: from the right on an Arabic page.
+  const rtl = o.rtl ??
+    win.getComputedStyle(doc.documentElement).direction === "rtl";
   const el = doc.createElement("div");
   el.setAttribute("role", "progressbar");
   el.setAttribute("aria-label", o.label ?? "Reading progress");
@@ -29,7 +32,7 @@ export function mountProgress(doc: Document, env: Env,
   s.cssText = `position:fixed;top:0;inset-inline:0;z-index:2147483000;`
     + `height:${o.height ?? 3}px;pointer-events:none;`
     + `background:${o.colour ?? "currentColor"};`
-    + `transform-origin:${o.rtl ? "right" : "left"} center;`
+    + `transform-origin:${rtl ? "right" : "left"} center;`
     + `transform:scaleX(0)`
     + (env.reducedMotion ? "" : ";transition:transform 80ms linear");
   doc.body.append(el);

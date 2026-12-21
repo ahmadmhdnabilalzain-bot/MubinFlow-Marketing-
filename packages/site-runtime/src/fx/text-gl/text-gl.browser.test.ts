@@ -209,3 +209,107 @@ describe("modes paint something", () => {
     expect(out.swarm).toBeGreaterThan(500);
   });
 });
+
+describe("review: the text must come back when the picture cannot stay", () => {
+  it("returns the plain text when the WebGL context is lost", async () => {
+    const out = await page.evaluate(async (env) => {
+      const el = document.getElementById("en")!;
+      const h = (window as never as Win).TG.mountTextGl(el, env as never,
+        { mode: "warp" })!;
+      const gl = h.canvas.getContext("webgl") as WebGLRenderingContext;
+      gl.getExtension("WEBGL_lose_context")!.loseContext();
+      await new Promise((r) => setTimeout(r, 150));
+      const out = { colour: getComputedStyle(el).color,
+        gone: !el.contains(h.canvas) };
+      h.dispose();
+      return out;
+    }, ENV);
+    expect(out).toEqual({ colour: "rgb(0, 0, 0)", gone: true });
+  });
+  it("returns the plain text when the box changes size", async () => {
+    const out = await page.evaluate(async (env) => {
+      const el = document.getElementById("en")!;
+      const h = (window as never as Win).TG.mountTextGl(el, env as never,
+        { mode: "ascii" })!;
+      await new Promise((r) => setTimeout(r, 100));
+      const still = el.contains(h.canvas);
+      el.style.width = "600px";
+      await new Promise((r) => setTimeout(r, 200));
+      const out = { still, colour: getComputedStyle(el).color,
+        gone: !el.contains(h.canvas) };
+      h.dispose(); el.style.width = "900px";
+      return out;
+    }, ENV);
+    expect(out).toEqual({ still: true, colour: "rgb(0, 0, 0)", gone: true });
+  });
+  it("a second mount on a mounted line leaves the text visible", async () => {
+    const out = await page.evaluate((env) => {
+      const el = document.getElementById("en")!;
+      const T = (window as never as Win).TG;
+      const a = T.mountTextGl(el, env as never, { mode: "ascii" })!;
+      const b = T.mountTextGl(el, env as never, { mode: "ascii" });
+      a.dispose(); b?.dispose();
+      return getComputedStyle(el).color;
+    }, ENV);
+    expect(out).toBe("rgb(0, 0, 0)");
+  });
+  it("a picture too big for the GPU leaves the text showing", async () => {
+    const out = await page.evaluate((env) => {
+      const probe = document.createElement("canvas")
+        .getContext("webgl") as WebGLRenderingContext;
+      const max = probe.getParameter(probe.MAX_TEXTURE_SIZE) as number;
+      const el = document.createElement("h2");
+      el.textContent = "Dubai";
+      el.style.cssText = `font:700 40px I;margin:0;width:${max + 400}px;` +
+        "color:#000";
+      document.body.append(el);
+      const h = (window as never as Win).TG.mountTextGl(el, env as never,
+        { mode: "warp" });
+      const out = { mounted: !!h, colour: getComputedStyle(el).color };
+      h?.dispose(); el.remove();
+      return out;
+    }, ENV);
+    expect(out).toEqual({ mounted: false, colour: "rgb(0, 0, 0)" });
+  });
+  it("a failed build frees the WebGL context it took", async () => {
+    const out = await page.evaluate((env) => {
+      const proto = HTMLCanvasElement.prototype, keep = proto.getContext;
+      const made: WebGLRenderingContext[] = [];
+      const tex = WebGLRenderingContext.prototype.texImage2D;
+      proto.getContext = function (this: HTMLCanvasElement, t: string,
+        ...rest: never[]) {
+        const c = (keep as Function).call(this, t, ...rest);
+        if (t === "webgl" && c) made.push(c);
+        return c;
+      } as never;
+      WebGLRenderingContext.prototype.texImage2D = function () {
+        throw new Error("no texture");
+      } as never;
+      const h = (window as never as Win).TG.mountTextGl(
+        document.getElementById("en")!, env as never, { mode: "warp" });
+      proto.getContext = keep;
+      WebGLRenderingContext.prototype.texImage2D = tex;
+      return { h, lost: made.map((g) => g.isContextLost()) };
+    }, ENV);
+    expect(out).toEqual({ h: null, lost: [true] });
+  });
+  it("a bordered line is drawn at its padding box, not its border box",
+    async () => {
+      const out = await page.evaluate((env) => {
+        const el = document.createElement("h2");
+        el.textContent = "Dubai Marina";
+        el.style.cssText = "font:700 40px I;margin:0;width:500px;" +
+          "border:14px solid #ccc;padding:6px 10px;color:#000";
+        document.body.append(el);
+        const h = (window as never as Win).TG.mountTextGl(el, env as never,
+          { mode: "ascii" })!;
+        const c = h.canvas, q = c.getBoundingClientRect();
+        const out = { bitmapW: c.width, bitmapH: c.height,
+          boxW: q.width, boxH: q.height };
+        h.dispose(); el.remove();
+        return out;
+      }, ENV);
+      expect(out.bitmapW).toBe(Math.ceil(out.boxW));
+      expect(out.bitmapH).toBe(Math.ceil(out.boxH));
+    });
+});

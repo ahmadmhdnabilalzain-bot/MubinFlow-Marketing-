@@ -28,6 +28,10 @@ interface Painter {
   dispose: () => void;
 }
 
+// Lines that already carry a picture: a second one would capture the
+// first one's clear colour as the line's own.
+const MOUNTED = new WeakSet<HTMLElement>();
+
 export const textGlWanted = (env: Env): boolean =>
   !env.reducedMotion && env.webgl;
 
@@ -99,12 +103,14 @@ function build(r: Raster, canvas: HTMLCanvasElement, o: TextGlOptions,
 export function mountTextGl(el: HTMLElement, env: Env,
   o: TextGlOptions): TextGl | null {
   if (!textGlWanted(env) || !el.textContent?.trim()) return null;
+  if (MOUNTED.has(el)) return null;
   const colour = getComputedStyle(el).color;
   const r = rasterise(el, env);
   const canvas = el.ownerDocument.createElement("canvas");
   const painter = build(r, canvas, o, colour);
   if (!painter) return null;
   const restore = hideText(el, canvas);
+  MOUNTED.add(el);
   return run(el, canvas, painter, o.mode, restore);
 }
 
@@ -144,11 +150,22 @@ function run(el: HTMLElement, canvas: HTMLCanvasElement, painter: Painter,
   const leave = () => { goal = 0; loop.wake(); };
   el.addEventListener("pointermove", move);
   el.addEventListener("pointerleave", leave);
+  // The picture is a fixed size and holds the only visible words: if
+  // the GPU drops it or the box changes size, the plain text returns.
+  canvas.addEventListener("webglcontextlost", stop);
+  const size = `${el.offsetWidth}x${el.offsetHeight}`;
+  const ro = typeof ResizeObserver === "function" ?
+    new ResizeObserver(() => {
+      if (`${el.offsetWidth}x${el.offsetHeight}` !== size) stop();
+    }) : null;
+  ro?.observe(el);
   function stop(): void {
     if (dead) return;
-    dead = true; loop();
+    dead = true; loop(); ro?.disconnect();
+    canvas.removeEventListener("webglcontextlost", stop);
     el.removeEventListener("pointermove", move);
     el.removeEventListener("pointerleave", leave);
+    MOUNTED.delete(el);
     painter.dispose(); restore();
   }
   return { mode, canvas, slow: () => slow, dispose: stop };

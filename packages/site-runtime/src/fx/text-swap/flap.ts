@@ -2,7 +2,7 @@
 // characters that clacks forward, one flap at a time, to its new
 // character. Joined scripts (Arabic) are never cut into letters: such
 // a phrase takes one cell a word and each cell flips once.
-import { isRtl, type Env } from "../../capabilities";
+import type { Env } from "../../capabilities";
 import { isCursive, splitGraphemes, splitWords } from "../../split-text";
 import { realClock, type Clock } from "./clock";
 import { announce, hide, makeLive } from "./live";
@@ -98,13 +98,19 @@ function flapTo(c: Cell, ch: string, animate: boolean): void {
   c.el.classList.add("mf-go");
 }
 
+// A board reads the way its phrase reads: Arabic words right to left,
+// Latin letters left to right, whatever the page direction. An explicit
+// `rtl` option wins.
+export const boardDir = (text: string, rtl?: boolean): "rtl" | "ltr" =>
+  rtl === undefined ? (isCursive(text) ? "rtl" : "ltr") : rtl ? "rtl" : "ltr";
+
 function build(el: HTMLElement, phrases: string[], cols: number,
-  stepMs: number, rtl: boolean) {
+  stepMs: number, rtl?: boolean) {
   const doc = el.ownerDocument;
   const root = doc.createElement("span");
   root.className = "mf-flap";
   root.style.setProperty("--mf-step", `${stepMs}ms`);
-  if (rtl) root.dir = "rtl";
+  root.dir = boardDir(phrases[0] ?? "", rtl);
   const cells = cellsOf(phrases[0] ?? "", cols).map((ch) => {
     const c = makeCell(doc, ch);
     c.el.toggleAttribute("data-wide", ch.length > 1);
@@ -113,7 +119,7 @@ function build(el: HTMLElement, phrases: string[], cols: number,
   const live = makeLive(doc, phrases[0] ?? "");
   root.append(...cells.map((c) => c.el));
   el.replaceChildren(root, live);
-  return { cells, live };
+  return { cells, live, root };
 }
 
 export function mountFlapBoard(el: HTMLElement, phrases: string[], env: Env,
@@ -122,15 +128,16 @@ export function mountFlapBoard(el: HTMLElement, phrases: string[], env: Env,
   const dwell = o.dwell ?? 3000, stepMs = o.stepMs ?? 60;
   const stagger = o.stagger ?? 40;
   ensureStyle(el.ownerDocument);
-  const { cells, live } = build(el, phrases, cols, stepMs,
-    o.rtl ?? isRtl(el));
+  const { cells, live, root } = build(el, phrases, cols, stepMs, o.rtl);
   let idx = 0, timers: Array<() => void> = [], dead = false;
   const clear = () => { timers.forEach((t) => t()); timers = []; };
   // Returns the time this phrase takes to settle.
   const show = (i: number): number => {
     clear();
+    if (phrases.length === 0) return 0;
     idx = ((i % phrases.length) + phrases.length) % phrases.length;
     announce(live, phrases[idx]!);
+    root.dir = boardDir(phrases[idx]!, o.rtl);
     const to = cellsOf(phrases[idx]!, cols);
     const plan = flapPlan(cells.map((c) => c.char), to, stagger,
       o.charset, o.maxSteps);

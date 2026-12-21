@@ -33,3 +33,8 @@ export function seeded(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+// A number from a caller, or the fallback when it is NaN or infinite:
+// a bad option must never make a run that cannot end.
+export const finiteOr = (n: number | undefined, fallback: number): number =>
+  typeof n === "number" && Number.isFinite(n) ? n : fallback;

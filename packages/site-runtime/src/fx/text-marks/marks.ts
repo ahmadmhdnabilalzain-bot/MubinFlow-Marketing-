@@ -83,7 +83,9 @@ function build(root: HTMLElement, range: Range, layer: HTMLElement,
   o: MarkOptions): HTMLElement[] {
   const kind = o.kind ?? "highlight";
   const edge = startEdge(getComputedStyle(root).direction);
-  const rr = root.getBoundingClientRect();
+  // The layer is the containing block: it starts at the padding edge,
+  // inside any border of the root.
+  const rr = layer.getBoundingClientRect();
   layer.textContent = "";
   return mergeLineRects([...range.getClientRects()]).map((b) => {
     const el = document.createElement("span");

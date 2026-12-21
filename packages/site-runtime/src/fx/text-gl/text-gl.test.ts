@@ -124,3 +124,16 @@ describe("gating and shader", () => {
     }
   });
 });
+
+describe("review: a ramp that is empty or holds emoji", () => {
+  it("an empty ramp falls back to the default, never prints undefined", () => {
+    const rows = asciiRows(Float32Array.from([0, 0.5, 1]), 3, 1, "");
+    expect(rows[0]).not.toContain("undefined");
+    expect(rows[0]!.length).toBe(3);
+  });
+  it("an emoji ramp is cut by character, not by UTF-16 half", () => {
+    const rows = asciiRows(Float32Array.from([0, 1]), 2, 1, "·🔥");
+    expect([...rows[0]!].every((c) => "·🔥".includes(c))).toBe(true);
+    expect(rows[0]).toBe("·🔥");
+  });
+});
