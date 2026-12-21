@@ -8,7 +8,7 @@ export function swapIn(host: HTMLElement, lang: string,
   old.setAttribute("data-mf-fallback", "");
   old.append(...host.childNodes);
   const box = document.createElement("div");
-  box.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+  box.setAttribute("dir", /^ar(-|$)/i.test(lang) ? "rtl" : "ltr");
   box.setAttribute("lang", lang);
   host.append(old, box);
   try {

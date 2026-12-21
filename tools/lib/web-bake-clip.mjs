@@ -14,6 +14,11 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   .replace(/</g, '&lt;');
 
+/** A short digest of a file's content: the name of what is baked from
+ * it, so two files of one length never share a baked file. */
+export const digest = (file) => crypto.createHash('sha256').update(
+  fs.readFileSync(file)).digest('hex').slice(0, 10);
+
 /** { html, files, width, height } or { faults }. `words` is the caption. */
 export async function bakeMockup({ props, dir, files, words }) {
   const rec = String(props.recording).replace(/^\//, '');
@@ -28,12 +33,13 @@ export async function bakeMockup({ props, dir, files, words }) {
   const { pageShoot } = await import(`${live}/driver.ts`);
   const { screenClip } = await import(path.join(ROOT,
     'packages/mockup-screen/src/index.ts'));
-  const size = fs.statSync(path.join(dir, rec)).size;
   const key = crypto.createHash('sha256').update(`${props.device}|${
-    props.longEdge}|${size}`).digest('hex').slice(0, 10);
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-mockup-'));
+    props.longEdge}|${digest(path.join(dir, rec))}`).digest('hex')
+    .slice(0, 10);
   const { browser, page } = await openPage(await bundle());
+  let root = null;
   try {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-mockup-'));
     const spec = { device: props.device, motion: 'drift', seconds: 3,
       fps: 30, name: `mockup-${key}`, fit: 'top', end: 'hold',
       longEdge: Math.min(props.longEdge, 640) };
@@ -52,6 +58,6 @@ export async function bakeMockup({ props, dir, files, words }) {
         + '</p></video>' };
   } finally {
     await browser.close();
-    fs.rmSync(root, { recursive: true, force: true });
+    if (root) fs.rmSync(root, { recursive: true, force: true });
   }
 }

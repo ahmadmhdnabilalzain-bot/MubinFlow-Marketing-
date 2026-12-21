@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
+import { scanText } from './check-ui-bans.mjs';
 import { segmentText } from './lib/web-pool-summary.mjs';
 
 const DIR = 'skills/web-blocks';
@@ -42,10 +43,18 @@ if (import.meta.url === `file://${process.argv[1]}` && bare) {
   process.exit(r.status ?? 1);
 }
 
+/** Why the bans (docs/standards/ui-bans-*.md) keep a block off client
+ * pages, from the same scan the assembler's list uses; or null. */
+export function banOf(d) {
+  const hit = scanText('index.html', `<div data-mf-block="${d.id}" `
+    + `data-x='${JSON.stringify(d.props)}'>`)[0];
+  return hit ? `${hit.why} (${hit.rule}, docs/standards/ui-bans-2.md)` : null;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const blocks = await collect();
   const files = { [JSON_FILE]: buildJson(blocks) };
-  for (const [name, text] of Object.entries(buildPages(blocks))) {
+  for (const [name, text] of Object.entries(buildPages(blocks, banOf))) {
     files[path.join(DIR, name)] = text;
   }
   // the website pool's block segment, from the catalogue just built

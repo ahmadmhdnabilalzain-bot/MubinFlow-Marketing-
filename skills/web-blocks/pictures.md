@@ -58,6 +58,10 @@ Props (JSON):
 
 ## depth-relight
 
+**Not on client pages:** a parallax effect (parallax,
+docs/standards/ui-bans-2.md). The assembler refuses this block; do not
+place it.
+
 Gives a flat photo depth: pointer parallax, point and window light and
 shadows cast from a depth map.
 
