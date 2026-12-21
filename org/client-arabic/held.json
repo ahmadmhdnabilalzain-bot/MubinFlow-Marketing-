@@ -350,10 +350,10 @@
     "You approved your brief"
    ],
    "brief-amended": [
-    "Your brief was changed"
+    "Your brief was updated"
    ],
    "concepts-shown": [
-    "Your concepts were shown to you"
+    "Your concepts are ready"
    ],
    "concepts-asked": [
     "You asked for five new concepts"
@@ -384,6 +384,27 @@
    ],
    "site-live": [
     "Your website went live"
+   ],
+   "concepts-written": [
+    "Your concept ideas were written"
+   ],
+   "concept-chosen": [
+    "You chose {name}"
+   ],
+   "group-changes": [
+    "{n} changes, last on {date}"
+   ],
+   "group-times": [
+    "{n} times, last on {date}"
+   ],
+   "now": [
+    "Now"
+   ],
+   "done": [
+    "Done"
+   ],
+   "show-all": [
+    "Show all"
    ]
   }
  }

@@ -76,9 +76,15 @@ async function orderRecord(s: Store, client: string,
     : undefined;
 }
 
+export type ClientTimeline = { entries: TimelineEntry[];
+  /** The job is a website: the flow's steps to come apply. */
+  website: boolean;
+  /** The order has a payment to make or made. */
+  pay: boolean };
+
 /** The timeline of the client's latest job (or order with no job). */
 export async function timelineOfClient(seat: Seat, client: string):
-Promise<Result<TimelineEntry[]>> {
+Promise<Result<ClientTimeline>> {
   const k = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!k.ok) return k;
   const jobs = await jobsOf(seat, client);
@@ -89,5 +95,8 @@ Promise<Result<TimelineEntry[]>> {
   const records = job
     ? await jobRecords(s, client, job.number, job.openedAt) : {};
   const all = orderTimeline({ ...records, order }, job?.number ?? null);
-  return yes(forPayments(all, paymentsOn()));
+  const kind = job ? await s.get(client, "job", job.number) : undefined;
+  return yes({ entries: forPayments(all, paymentsOn()),
+    website: kind?.ok === true && kind.record.kind === "website",
+    pay: paymentsOn() && order !== undefined });
 }

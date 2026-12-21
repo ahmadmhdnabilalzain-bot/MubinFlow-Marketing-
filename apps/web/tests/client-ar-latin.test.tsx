@@ -6,10 +6,14 @@
 // line fails here, with the route and the words.
 import { prerender } from "react-dom/static";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  marketingClientArabicLines, marketingClientLine,
+} from "@payroll/contract";
 import held from "../../../org/client-arabic/held.json";
 
 // LEDGER 4wa: the timeline's lines (4yn) are held in English until their
 // Arabic passes the gate. Only those pinned lines are let through here.
+const HELD_KEYS = Object.keys(held.lines.timeline);
 const HELD = Object.values(held.lines.timeline).map((v) => v.join(""))
   .sort((a, b) => b.length - a.length);
 
@@ -83,8 +87,9 @@ grossFils: 96_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 
 vi.mock("../src/server/data/mine-timeline", () => ({
-  timelineOfClient: async () => ok([{ step: "paid",
-    at: "2026-12-01T09:00:00.000Z", href: "/client/orders" }]),
+  timelineOfClient: async () => ok({ website: true, pay: true,
+    entries: [{ step: "paid", at: "2026-12-01T09:00:00.000Z",
+      href: "/client/orders" }] }),
 }));
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ok({ orders: [order],
@@ -227,5 +232,17 @@ describe("every client screen in Arabic holds no English sentence", () => {
     const html = await new Response(prelude as never).text();
     const found = strip(html).match(ENGLISH) ?? [];
     expect(found, `${name}: English on the Arabic page`).toEqual([]);
+  });
+});
+
+// The exemption above must not outlive its reason.
+describe("the timeline's held-line exemption", () => {
+  it("covers only lines that still have no gated Arabic", () => {
+    const gated = marketingClientArabicLines("timeline").map((l) => l.id);
+    for (const k of HELD_KEYS) {
+      const line = marketingClientLine(`timeline.${k}`);
+      expect(gated, k).not.toContain(`client.timeline.${k}`);
+      expect(line.ar, k).toBe(line.en);
+    }
   });
 });

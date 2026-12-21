@@ -3,28 +3,32 @@
 // record and its time; nothing is typed by hand. Only the kind, the
 // time and a link leave this file, so a cost, an agent, a model, a
 // review note or a refusal in a record can never reach the page.
+import { splitHeadline } from "./concept-rules";
 import { qualityOf, type BuildBody, type QaBody } from "./job-quality";
 
 type Page = "orders" | "brief" | "concepts" | "job";
 
 /** The steps in the order the work goes (ties and date-only times
- * follow it), each with the page its item is on. The client's words
- * for a step are the client line `timeline.<step>`. */
+ * follow it), each with the page that shows something of that step, or
+ * null where no page does (then no link). The client's words for a
+ * step are the client line `timeline.<step>`. */
 export const TIMELINE_STEPS = {
-  "order-placed": "orders", "paid": "orders", "brief-signed": "brief",
-  "brief-amended": "brief", "concepts-shown": "concepts",
-  "concepts-asked": "concepts", "concept-picked": "concepts",
-  "pictures-made": "job", "build-started": "job",
-  "build-finished": "job", "ready-for-review": "job",
-  "change-asked": "job", "approved": "job", "delivered": "job",
-  "site-live": "job",
-} as const satisfies Record<string, Page>;
+  "order-placed": null, "paid": "orders", "brief-signed": "brief",
+  "brief-amended": "brief", "concepts-written": null,
+  "concepts-shown": "concepts", "concepts-asked": "concepts",
+  "concept-picked": "concepts", "pictures-made": null,
+  "build-started": null, "build-finished": "job",
+  "ready-for-review": "job", "change-asked": "job", "approved": "job",
+  "delivered": "job", "site-live": "job",
+} as const satisfies Record<string, Page | null>;
 
 export type TimelineStep = keyof typeof TIMELINE_STEPS;
 /** `at` is a full time, or a day when the record holds only a day. */
-export type TimelineEntry = { step: TimelineStep; at: string;
-  href: string | null };
-export type TimelineFact = { step: TimelineStep; at: string };
+export type Name = { en: string; ar: string };
+export type TimelineFact = { step: TimelineStep; at: string;
+  /** The concept's own name, where the step is about one. */
+  name?: Name };
+export type TimelineEntry = TimelineFact & { href: string | null };
 
 export type TimelineDoc = { envelope: { artifact: string;
   version: number; status: string; date?: string | undefined;
@@ -40,7 +44,7 @@ export type TimelineRecords = {
   documents?: readonly TimelineDoc[];
   /** Times work on a step began (step records and effort rows). */
   starts?: readonly { artifact: string; at: string }[];
-  pick?: { firstAt: string } | undefined;
+  pick?: { firstAt: string; pick?: string } | undefined;
   more?: { at: string } | undefined;
   changes?: readonly { askedAt: string }[];
   approvals?: readonly { at: string }[];
@@ -81,19 +85,51 @@ function briefFacts(r: TimelineRecords): TimelineFact[] {
   return [...signed, ...amended];
 }
 
-const passed = (d: TimelineDoc) => {
-  const rows = (d.body as { previews?: { outcome?: string }[] }
-    | undefined)?.previews;
-  return rows?.some((p) => p.outcome === "passed") === true;
-};
+/** The rows of one list in a document's body. */
+const listOf = (d: TimelineDoc, key: string) =>
+  ((d.body as Record<string, unknown> | undefined)?.[key] ?? []) as
+    Record<string, unknown>[];
 
-/** Concepts, only once paid (LEDGER 4re). */
+const passed = (d: TimelineDoc, key: string) =>
+  listOf(d, key).some((p) => p["outcome"] === "passed");
+
+/** A concept's name is its headline, from whichever record holds it:
+ * the previews, the card pictures or the cards (LEDGER 4yg). */
+function nameOf(r: TimelineRecords, concept: string | undefined):
+  Name | undefined {
+  const rows = [
+    ...docsOf(r, "concept-preview").flatMap((d) => listOf(d, "previews")),
+    ...docsOf(r, "card-preview").flatMap((d) => listOf(d, "cards")),
+    ...docsOf(r, "concept-cards").flatMap((d) => listOf(d, "kept")
+      .map((k) => k["filled"] as Record<string, unknown> | undefined))];
+  const row = rows.find((x) => x && [x["concept"], x["card"], x["id"]]
+    .includes(concept));
+  const head = concept ? row?.["headline"] : undefined;
+  if (typeof head !== "string" || head === "") return undefined;
+  const { en, ar } = splitHeadline(head);
+  return { en, ar: ar || en };
+}
+
+function pickFacts(r: TimelineRecords): TimelineFact[] {
+  if (!r.pick) return [];
+  const name = nameOf(r, r.pick.pick);
+  return [{ step: "concept-picked", at: r.pick.firstAt,
+    ...(name ? { name } : {}) }];
+}
+
+/** Concepts, only once paid (LEDGER 4re): the cards of the card path
+ * and their pictures, or the concept previews. */
 function conceptFacts(r: TimelineRecords): TimelineFact[] {
   if (r.order && !r.order.paidAt) return [];
-  const shown = docsOf(r, "concept-preview").filter(passed)
+  const written = docsOf(r, "concept-cards").filter((d) =>
+    (d.body as { status?: string } | undefined)?.status === "ready")
+    .flatMap((d) => fact("concepts-written", timeOf(r, d, SAVED)));
+  const shown = [
+    ...docsOf(r, "concept-preview").filter((d) => passed(d, "previews")),
+    ...docsOf(r, "card-preview").filter((d) => passed(d, "cards"))]
     .flatMap((d) => fact("concepts-shown", timeOf(r, d, SAVED)));
-  return [...shown, ...fact("concepts-asked", r.more?.at),
-    ...fact("concept-picked", r.pick?.firstAt)];
+  return [...written, ...shown, ...fact("concepts-asked", r.more?.at),
+    ...pickFacts(r)];
 }
 
 function buildStart(r: TimelineRecords): string | undefined {
@@ -150,7 +186,9 @@ function sortTime(f: TimelineFact, all: readonly TimelineFact[]) {
     Date.parse(x.at)));
 }
 
-function hrefOf(page: Page, job: string | null): string | null {
+function hrefOf(page: Page | null, job: string | null):
+  string | null {
+  if (!page) return null;
   if (page === "orders") return "/client/orders";
   if (page === "brief") return "/client/brief";
   if (!job) return null;
@@ -164,7 +202,7 @@ export function orderTimeline(r: TimelineRecords, job: string | null):
   const all = timelineFacts(r);
   return all.map((f) => ({ f, t: sortTime(f, all) }))
     .sort((a, b) => b.t - a.t || rank(b.f.step) - rank(a.f.step))
-    .map(({ f }) => ({ step: f.step, at: f.at,
+    .map(({ f }) => ({ ...f,
       href: hrefOf(TIMELINE_STEPS[f.step], job) }));
 }
 

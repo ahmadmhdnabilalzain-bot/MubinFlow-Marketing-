@@ -1,50 +1,107 @@
-// The order's dated steps on the client's home page (LEDGER 4yn),
-// newest first. The words are client lines (`timeline.*`): a line with
-// no gated Arabic yet shows its English, marked as English (4me, 4wa).
-import { marketingClientLine } from "@payroll/contract";
+// The order's progress on the client's home page (LEDGER 4yn): the step
+// in progress, the steps to come, then what is done, newest first. The
+// words are client lines: one with no gated Arabic yet shows its
+// English, marked as English (4me, 4wa).
+import {
+  marketingClientLine, type MarketingClientVars,
+} from "@payroll/contract";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { Card, EmptyState } from "../app";
+import { Card, EmptyState, Status, Stepper, type Step } from "../app";
 import type { Locale } from "../../i18n/config";
-import { dateTime, day } from "../../lib/format";
-import type { TimelineEntry } from "../../lib/order-timeline";
+import { count, dateTime, day } from "../../lib/format";
+import type { Name, TimelineEntry } from "../../lib/order-timeline";
+import {
+  groupTimeline, stepsToCome, type TimelineRow,
+} from "../../lib/order-timeline-view";
 
-function Words({ id, locale }: { id: string; locale: Locale }) {
-  const line = marketingClientLine(`timeline.${id}`);
+/** The done rows shown before "Show all". */
+export const SHOWN_DONE = 5;
+
+function Words({ id, locale, vars, name }: { id: string;
+  locale: Locale; vars?: MarketingClientVars; name?: Name }) {
+  const line = marketingClientLine(id, vars);
   const english = locale === "en" || line.ar === line.en;
-  return <span lang={english ? "en" : "ar"}
-    dir={english ? "ltr" : "rtl"}>{line[locale]}</span>;
+  const [head, tail] = line[english ? "en" : "ar"].split("{name}");
+  return <span lang={english ? "en" : "ar"} dir={english ? "ltr" : "rtl"}
+    className="inline-block first-letter:uppercase">{head}
+    {name ? <bdi>{name[locale]}</bdi> : null}{tail}</span>;
 }
 
-function Row({ e, i, locale }: { e: TimelineEntry; i: number;
+const when = (l: Locale, at: string) =>
+  at.length === 10 ? day(l, at) : dateTime(l, at);
+
+function Open({ href, locale }: { href: string | null; locale: Locale }) {
+  return href ? <Link href={href} className={"app-t-label inline-flex "
+    + "min-h-11 w-fit items-center gap-1"}>
+    <Words id="timeline.open" locale={locale} />
+    <ChevronRight size={16} aria-hidden className="app-dir" />
+  </Link> : null;
+}
+
+/** One time, or the count of a group with its dates to open. */
+function Times({ row, locale }: { row: TimelineRow; locale: Locale }) {
+  if (row.times.length === 1) {
+    return <time dateTime={row.at} className="figure block">
+      {when(locale, row.at)}</time>;
+  }
+  const id = row.step === "brief-amended" ? "changes" : "times";
+  return <details data-testid="timeline-group">
+    <summary className="min-h-11 cursor-pointer py-2">
+      <Words id={`timeline.group-${id}`} locale={locale}
+        vars={{ n: count(locale, row.times.length),
+          date: day(locale, row.at) }} /></summary>
+    <ul className="m-0 grid list-none gap-1 p-0">{row.times.map((t, i) =>
+      <li key={`${t}-${i}`}><time dateTime={t} className="figure">
+        {when(locale, t)}</time></li>)}</ul>
+  </details>;
+}
+
+function doneStep(row: TimelineRow, i: number, locale: Locale): Step {
+  const id = row.name ? "concept-chosen" : row.step;
+  return { id: `${row.step}-${i}`, state: "done",
+    title: <span data-testid="timeline-entry" data-step={row.step}>
+      <Words id={`timeline.${id}`} locale={locale}
+        {...(row.name ? { name: row.name } : {})} /></span>,
+    note: <><Times row={row} locale={locale} />
+      <Open href={row.href} locale={locale} /></> };
+}
+
+/** The step in progress, marked "Now", and the steps after it. */
+function comingSteps(todo: ReturnType<typeof stepsToCome>,
+  locale: Locale): Step[] {
+  return todo.map((s, i) => ({ id: s.id,
+    state: i === 0 ? "current" as const : "upcoming" as const,
+    title: <span data-testid="timeline-next" data-step={s.id}
+      className="flex flex-wrap items-center gap-2">
+      <Words id={`order.${s.line}.${s.id}`} locale={locale} />
+      {i === 0 ? <Status tone="mark">
+        <Words id="timeline.now" locale={locale} /></Status> : null}
+    </span> }));
+}
+
+export function OrderTimeline({ entries, website, pay, locale }: {
+  entries: TimelineEntry[]; website: boolean; pay: boolean;
   locale: Locale }) {
-  return <li data-testid="timeline-entry" data-step={e.step}
-    className={"flex flex-col gap-1 py-3 sm:flex-row sm:items-center "
-      + "sm:justify-between sm:gap-4 "
-      + (i > 0 ? "shadow-[0_-1px_0_var(--app-line)]" : "")}>
-    <div className="min-w-0">
-      <p className="app-t-body"><Words id={e.step} locale={locale} /></p>
-      <time className="app-t-small figure" dateTime={e.at}>
-        {e.at.length === 10 ? day(locale, e.at)
-          : dateTime(locale, e.at)}</time>
-    </div>
-    {e.href ? <Link href={e.href} className={"app-t-label inline-flex "
-      + "min-h-11 w-fit shrink-0 items-center gap-1"}>
-      <Words id="open" locale={locale} />
-      <ChevronRight size={16} aria-hidden className="app-dir" />
-    </Link> : null}
-  </li>;
-}
-
-export function OrderTimeline({ entries, locale }: {
-  entries: TimelineEntry[]; locale: Locale }) {
+  const say = (id: string) => marketingClientLine(`timeline.${id}`)[locale];
+  const done = groupTimeline(entries).map((r, i) =>
+    doneStep(r, i, locale));
+  const todo = comingSteps(stepsToCome(entries, { website, pay }), locale);
+  const older = done.slice(SHOWN_DONE);
+  const labels = { doneLabel: say("done"), currentLabel: say("now") };
   return <section data-testid="order-timeline">
     <h2 className="app-t-h2 mb-3 mt-8">
-      <Words id="title" locale={locale} /></h2>
-    {entries.length === 0 ? <EmptyState
-      title={marketingClientLine("timeline.empty")[locale]} />
-      : <Card><ol className="m-0 list-none p-0">
-        {entries.map((e, i) => <Row key={`${e.step}-${e.at}-${i}`} i={i}
-          e={e} locale={locale} />)}</ol></Card>}
+      <Words id="timeline.title" locale={locale} /></h2>
+    {entries.length === 0 ? <EmptyState title={say("empty")} />
+      : <Card>
+        <Stepper {...labels} joined={older.length > 0}
+          steps={[...todo, ...done.slice(0, SHOWN_DONE)]} />
+        {older.length > 0 ? <details>
+          <summary data-testid="timeline-all" className={"app-t-label "
+            + "min-h-11 cursor-pointer py-3"}>
+            <Words id="timeline.show-all" locale={locale} /></summary>
+          <Stepper {...labels} steps={older} />
+        </details> : null}
+      </Card>}
   </section>;
 }

@@ -130,8 +130,9 @@ vi.mock("../src/server/data/mine-setup", () => ({
 }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
 vi.mock("../src/server/data/mine-timeline", () => ({
-  timelineOfClient: async () => ok([{ step: "order-placed",
-    at: "2026-12-01T09:00:00.000Z", href: "/client/orders" }]) }));
+  timelineOfClient: async () => ok({ website: true, pay: false,
+    entries: [{ step: "order-placed",
+      at: "2026-12-01T09:00:00.000Z", href: null }] }) }));
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => false }));
 

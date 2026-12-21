@@ -38,10 +38,13 @@ const ALL: TimelineRecords = {
     doc("client-brief", 1, {}, { clientApproval: { date: "2026-12-03" } }),
     doc("concept-preview", 1, { previews: [{ outcome: "passed" }] }),
     doc("website-visuals", 1), doc("website-build", 1, BUILD),
-    doc("qa-report", 1, QA)],
+    doc("qa-report", 1, QA),
+    doc("concept-cards", 1, { status: "ready", kept: [{ id: "card-a-1",
+      filled: { id: "card-a-1", headline: "Harbour light" } }] })],
   history: [saved("client-brief", 1, at(3), "client-approval"),
     { ...SECRET, at: at(4), kind: "order-file", ref: "amendment-1" },
     { ...SECRET, at: at(4, 12), kind: "order-file", ref: "spend-rule" },
+    saved("concept-cards", 1, at(4, 18)),
     saved("concept-preview", 1, at(5)), saved("website-visuals", 1, at(8)),
     saved("website-build", 1, at(10)),
     saved("qa-report", 1, at(11), "sign-off")],
@@ -56,7 +59,7 @@ const ALL: TimelineRecords = {
 };
 
 const html = (r: TimelineRecords, locale: "en" | "ar" = "en") =>
-  renderToStaticMarkup(<OrderTimeline locale={locale}
+  renderToStaticMarkup(<OrderTimeline locale={locale} website pay
     entries={orderTimeline(r, "C-0001-J001")} />);
 
 describe("the order timeline", () => {
@@ -73,7 +76,8 @@ describe("the order timeline", () => {
   });
   it("carries nothing of a record but its step, time and link", () => {
     for (const e of out) {
-      expect(Object.keys(e).sort()).toEqual(["at", "href", "step"]);
+      expect(Object.keys(e).filter((k) => k !== "name").sort())
+        .toEqual(["at", "href", "step"]);
     }
     expect(JSON.stringify(out) + html(ALL)).not.toMatch(/SECRET|USD/);
   });
@@ -84,6 +88,12 @@ describe("the order timeline", () => {
     expect(href("build-finished")).toBe("/client/job/C-0001-J001");
     expect(orderTimeline(ALL, null).find((e) =>
       e.step === "build-finished")?.href).toBeNull();
+  });
+  it("links nothing to a step no page shows", () => {
+    for (const s of ["order-placed", "pictures-made", "build-started",
+      "concepts-written"]) {
+      expect(out.find((e) => e.step === s)?.href, s).toBeNull();
+    }
   });
   it("shows no concept of an unpaid order (4re)", () => {
     const r = { ...ALL, order: { createdAt: at(1) } };
@@ -98,8 +108,7 @@ describe("the order timeline", () => {
   });
   it("takes the job's opening as the order with no order record", () => {
     expect(orderTimeline({ openedAt: at(1) }, "J"))
-      .toEqual([{ step: "order-placed", at: at(1),
-        href: "/client/orders" }]);
+      .toEqual([{ step: "order-placed", at: at(1), href: null }]);
   });
   it("says nothing of payment with payments off (4qq)", () => {
     expect(forPayments(out, true)).toEqual(out);
@@ -132,10 +141,12 @@ describe("the timeline's words", () => {
   it("marks a line with no Arabic yet as English for an Arabic reader",
     () => {
       const h = html(ALL, "ar");
-      for (const id of ids.filter((i) => i !== "empty")) {
+      for (const id of ids.filter((i) => i !== "empty"
+        && i !== "concept-picked")) {
         const l = marketingClientLine(`timeline.${id}`);
         if (l.ar === l.en) {
-          expect(h).toContain(`<span lang="en" dir="ltr">${l.en}</span>`);
+          expect(h).toContain(`lang="en" dir="ltr" class="inline-block `
+            + `first-letter:uppercase">${l.en}`);
         }
       }
     });

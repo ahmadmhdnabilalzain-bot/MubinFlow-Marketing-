@@ -112,7 +112,7 @@ export default async function ClientHome() {
       <Tile href="/client/orders" Icon={Receipt}
         title={t(pay ? "orders" : "ordersFree")} />
     </div>
-    {timeline.ok ? <OrderTimeline entries={timeline.value} locale={locale} />
+    {timeline.ok ? <OrderTimeline {...timeline.value} locale={locale} />
       : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }
