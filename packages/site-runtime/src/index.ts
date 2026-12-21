@@ -136,3 +136,5 @@ export * as navFx from "./fx/nav-fx";
 // capc-micro-tactile
 export * as microTactile from "./fx/micro-tactile";
 export * as fxTextSwap from "./fx/text-swap";
+// web-c text through a shader
+export * as textGl from "./fx/text-gl";
