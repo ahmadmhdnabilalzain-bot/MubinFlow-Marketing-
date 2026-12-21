@@ -1365,9 +1365,12 @@
  {
   "id": "4qu",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: client app under mubinflow.ae, API for mobile"
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/client-api.test.ts: every endpoint, with a bearer token",
+   "apps/web/tests/client-api.test.ts: one client never reads another's",
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next"
+  ]
  },
  {
   "id": "4qv",
@@ -1473,9 +1476,12 @@
  {
   "id": "4rd",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: nothing waits on a person; senior approvals"
+  "grade": "enforced",
+  "evidence": [
+   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a",
+   "tools/website-flow.test.mjs: 4rd: after two returns the seat above",
+   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above"
+  ]
  },
  {
   "id": "4re",
@@ -1523,13 +1529,6 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: Stripe only for payment"
- },
- {
-  "id": "4rk",
-  "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: what is inside an order; other services by link, concept lock"
  },
  {
   "id": "4rl",
@@ -1628,18 +1627,14 @@
   "fix": "None needed"
  },
  {
-  "id": "4ru",
-  "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no VAT anywhere"
- },
- {
   "id": "4rv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: a unit is done only with every gap closed, all green"
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: done with open gaps is a problem; not done may",
+   "tools/done-gate.test.mjs: a failing count in a done record is a problem",
+   "tools/done-gate.test.mjs: check output from another day is a problem"
+  ]
  },
  {
   "id": "4rw",
@@ -1716,9 +1711,12 @@
  {
   "id": "4sf",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "register: 4 of 10 items are code with a planted fault"
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs: hand-drawn SVG over 28 px fails; a 24 px",
+   "tools/check-ui-bans-more.test.mjs: every gate from the 200 has a",
+   "tools/rules-register.test.mjs: the register file is current"
+  ]
  },
  {
   "id": "4sg",
@@ -1749,16 +1747,24 @@
  {
   "id": "4sj",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: real-phone testing tool chosen later"
+  "grade": "partial",
+  "evidence": [
+   "tools/device-profiles.test.mjs: 4sj: the profiles are real",
+   "tools/device-profiles.test.mjs: planted 4sj: a report without the gap"
+  ],
+  "why": "profiles and gap line coded; a WebKit run needs the browser installed"
  },
  {
   "id": "4sk",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every agent call carries its packs and rules, proven"
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs: planted: a missing pack refuses the call",
+   "tools/model-door.test.mjs: the scan finds no call site that bypasses the",
+   "tools/model-door.test.mjs: planted: a raw call to a model host is named",
+   "tools/model-door.test.mjs: a call files its agent, pack hashes and rules",
+   "tools/model-door.test.mjs: a call with no roster role is refused, unsent"
+  ]
  },
  {
   "id": "4sl",
@@ -1799,11 +1805,14 @@
  {
   "id": "4sq",
   "class": "rule",
-  "grade": "missing",
+  "grade": "enforced",
   "supersededBy": "4up",
   "supersededPart": "the 30-session count (now 6 at once)",
-  "evidence": [],
-  "why": "owner: beat each rival's best output; gap list; 30 sessions"
+  "evidence": [
+   "tools/rival-gaps.test.mjs: the gate refuses a service with an open row",
+   "tools/rival-gaps.test.mjs: planted: one open row blocks an otherwise",
+   "tools/rival-gaps.test.mjs: planted: closed without proof, or with a"
+  ]
  },
  {
   "id": "4sr",
@@ -1815,9 +1824,12 @@
  {
   "id": "4ss",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: nothing visual shown before checker, door and review"
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: visual needs uiBans and doorTrace with a rules",
+   "tools/done-gate.test.mjs: visual cannot be done while the ui-bans tool",
+   "tools/check-ui-bans.test.mjs: ratchet: a new breach fails, an old one"
+  ]
  },
  {
   "id": "4st",
@@ -1836,9 +1848,12 @@
  {
   "id": "4sv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every product is named MubinFlow - <Product>"
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next",
+   "tools/check-product-names.test.mjs: planted: \"MubinFlow for X\"",
+   "tools/check-product-names.test.mjs: the repository itself has no"
+  ]
  },
  {
   "id": "4sw",
@@ -1945,9 +1960,11 @@
  {
   "id": "4ti",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no Figma or ChatGPT apps; unfinished never live"
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4ti: no assistant or Figma app row is open or",
+   "tools/rival-gaps.test.mjs: planted 4ti: an open app row fails; the"
+  ]
  },
  {
   "id": "4tj",
@@ -2055,9 +2072,13 @@
  {
   "id": "4tw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "Service sections, same segments each, shared section linked.",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: map levels: services, segments, files",
+   "tools/knowledge-pool.test.mjs: every service has the six segments, each",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments of a",
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs, or is"
+  ],
   "note": "Pool split by service (4rw)."
  },
  {
