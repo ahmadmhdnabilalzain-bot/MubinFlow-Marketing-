@@ -4421,3 +4421,9 @@ The owner's words are in
   sign-off of client brief v9 of order mubinflow-ae-site, recorded as
   an owner lift with these words; 4ua otherwise stands. The owner's
   typed sign-off of v9 (4yl) is recorded beside it.
+- **4yq** (2026-12-21) Owner, asked to allow one creative director
+  review of the picked concept of order mubinflow-ae-site: "Allow this
+  one review", then "allow all". Rule: the 4ua hold is lifted for every
+  seat review of order mubinflow-ae-site, one recorded entry a review
+  (org/gen-loop.json, as 4ym); every other order stays held until 4ua's
+  own condition is met.
