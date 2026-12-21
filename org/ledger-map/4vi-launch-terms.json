@@ -285,5 +285,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "W-SOCIAL-CALENDAR moves package 2 to 30 with a chosen split"
+ },
+ {
+  "id": "4wo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-CAPACITY sizes for 1-2 clients a day on today's set-up"
  }
 ]

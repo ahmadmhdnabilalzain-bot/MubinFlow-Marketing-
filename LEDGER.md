@@ -3965,3 +3965,11 @@ The owner's words are in
   the client choosing how the 16 split between motion and cinematic
   reels, 8 and 8 when the client does not choose. Counted per month.
   Unit W-SOCIAL-CALENDAR.
+- **4wo** (2026-12-21) Owner: "We wont get for now more than one
+  client a day. Maybe 2. So for me after we get 2-3 clients, i dont
+  mind upgrading to additional servers but for now we have a set up
+  with runpod. I think 60 gb". Rule: launch on the current set-up
+  (one app server, the RunPod pod with about 60 GB); size for one to
+  two new clients a day; capacity is raised (more servers, higher
+  vendor limits) only after the first two or three clients, on the
+  owner's approval. The capacity check refuses rather than overruns.
