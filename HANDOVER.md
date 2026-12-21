@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T09:02Z
+Updated: 2026-12-21T09:22Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,15 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 09:22: merged W-RETRIEVAL r2+r3 (rerank on, Dockerfile in
+  packages/host-prod/deploy), fix-large-media (4wj enforced),
+  w-review-web, W-GAP-TRIAGE (after-launch status; 254 rows left).
+  LEDGER 4wt (retrieval judged on paraphrase, 85% held-out floor).
+  Started W-VIDEO-ACTING (face, emotion, action physics; owner's Muse
+  links passed on), W-PACK-30 (packs to 16/30). Round 2s: calendar
+  (host-prod opener, insights times), large-media (platform streams,
+  Range, upload UI), review-seo (ads refusal enforced, pause rule),
+  review-web (form handlers, QA after handover), retrieval (embeddings).
 - 09:02: owner rulings 4wp (no verdict before the lift counts), 4wq
   (own site is the website judged run), 4wr (social judged run: one
   package 1 order for MubinFlow Marketing itself, one piece at a time),
