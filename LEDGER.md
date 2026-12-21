@@ -3998,3 +3998,6 @@ The owner's words are in
   keep the whole month within 24 hours (4wm). Nothing posts without
   the owner's approval of that piece. Which publisher (Postiz or
   Zernio) is pending with the owner.
+  Owner, same day: "It will be for mubinflow - marketing itself. So
+  the app will create content for itself." The client in this order is
+  MubinFlow Marketing, on its own social pages.
