@@ -7,6 +7,7 @@
 // Past rejections would enter as one positive line each; none are
 // written here. Pure: reads the order and its records, asks no model.
 import fs from 'node:fs';
+import path from 'node:path';
 import { briefItemsOf } from './brief-coverage.mjs';
 import { CARD_ART, CARD_GATES } from './gate-rules-card.mjs';
 import { gateLines } from './gate-rules.mjs';
@@ -108,9 +109,10 @@ export function assetLines(order) {
     String(u.name)))];
   const mark = /wordmark|logo|favicon|app-icon/i;
   const marks = names.filter((n) => mark.test(n));
-  const shots = names.filter((n) => /\.(png|jpe?g|webp)$/i.test(n)
-    && !mark.test(n)).map((n) => n.replace(/\.\w+$/, '')
-    .replace(/[-_]+/g, ' '));
+  const filed = list(order.screenAssets).map((a) => path.basename(a.file));
+  const shots = [...new Set([...names, ...filed])].filter((n) =>
+    /\.(png|jpe?g|webp)$/i.test(n) && !mark.test(n))
+    .map((n) => n.replace(/\.\w+$/, '').replace(/[-_]+/g, ' '));
   return [marks.length ? `Brand marks on file: ${marks.length} (wordmark `
     + 'in ink and paper, icons); code places them, never draw one.'
     : 'No logo on file.',

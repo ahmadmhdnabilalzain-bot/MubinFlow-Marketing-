@@ -49,7 +49,7 @@ const Field = (max: number) => text(1, max).superRefine((v, ctx) => {
 
 /** One card. `id` and `lens` are set by code, never by the writer. */
 export const MarketingConceptCard = z.strictObject({
-  id: z.string().regex(/^card-[a-z]{1,3}-[1-9]$/),
+  id: z.string().regex(/^card-[a-z]{1,3}[2-9]?-[1-9]$/),
   lens: z.enum(MARKETING_CARD_LENSES),
   /** The name and the angle, in one line. */
   idea: Field(160),

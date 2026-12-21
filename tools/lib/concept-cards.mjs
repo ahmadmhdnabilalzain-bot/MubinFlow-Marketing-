@@ -110,12 +110,13 @@ export function gateCards(order, cards) {
     return faults.length === 0;
   });
   const twins = new Set();
-  stands.forEach((b, j) => stands.slice(0, j).forEach((a) => {
-    if (!twins.has(a.id) && distinctCardFaults([a, b]).length > 0) {
-      twins.add(b.id);
-      dropped.push({ id: b.id, faults: distinctCardFaults([a, b]) });
-    }
-  }));
+  stands.forEach((b, j) => {
+    const a = stands.slice(0, j).find((x) => !twins.has(x.id)
+      && distinctCardFaults([x, b]).length > 0);
+    if (!a) return;
+    twins.add(b.id);
+    dropped.push({ id: b.id, faults: distinctCardFaults([a, b]) });
+  });
   return { kept: stands.filter((c) => !twins.has(c.id)), dropped };
 }
 

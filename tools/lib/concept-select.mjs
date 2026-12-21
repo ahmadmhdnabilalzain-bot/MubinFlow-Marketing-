@@ -69,6 +69,10 @@ export function parseScores(text) {
   }
 }
 
+/** A score counts only when every criterion is 1 to 5. */
+const scored = (s) => RUBRIC.every(([k]) => Number(s?.[k]) >= 1
+  && Number(s?.[k]) <= 5);
+
 const total = (s) => RUBRIC.reduce((n, [k]) => n + (Number(s?.[k]) || 0),
   0);
 
@@ -113,5 +117,7 @@ export async function rankCards(order, cards, sheetText, d) {
   const r = await call(d, 'creative-director', STEP_SELECT, { model: d.models
     .cd, system: rankSystem, task: rankTask(blind, t, sheetText) });
   const ranked = rankedOf(blind, parseScores(r.text));
-  return { kept: ranked.slice(0, KEEP), costUsd: r.costUsd ?? 0 };
+  // an unscored card was not chosen by anyone: it is never kept
+  return { kept: ranked.filter((x) => scored(x.scores)).slice(0, KEEP),
+    costUsd: r.costUsd ?? 0 };
 }

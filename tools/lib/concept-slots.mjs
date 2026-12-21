@@ -75,13 +75,18 @@ export function fillSlots(value, t) {
 export const fillCard = (card, t) => ({ ...card, ...Object.fromEntries(
   FIELDS.map((f) => [f, fillSlots(card[f], t).text])) });
 
+const SEP = '[\\s\\-\u2013\u2014]*';
+/** A name however it is spaced or dashed ("Acme Dental", "Acme-Dental"). */
+const spaced = (n) => n.split(/[\s\-\u2013\u2014]+/).filter(Boolean)
+  .map(esc).join(SEP);
+
 /** Why a card types a fact or uses a slot the order lacks; [] when
  * every fact is a slot. `at` names the card. */
 export function slotFaults(card, t) {
   const at = `card ${card.id ?? '?'}`;
   const out = [];
   const typed = [...t.products.flatMap((p) => [p.name, shortOf(p.name)]
-    .filter((n) => n.includes(' ') || n === p.name)),
+    .filter((n) => n.includes(' ') || n === p.name)), t.brand,
     ...Object.values(t.actions), ...Object.values(STATUS), ...t.facts]
     .filter(Boolean);
   for (const f of FIELDS) {
@@ -90,13 +95,15 @@ export function slotFaults(card, t) {
     for (const w of cardTypedFacts(v)) out.push(`${at}: ${f} types ${w}; `
       + 'facts are slots, set by code (4yg)');
     for (const n of typed) {
-      if (new RegExp(`(?<![\\w-])${esc(n)}(?![\\w-])`, STATUS.live === n
+      if (new RegExp(`(?<![\\w-])${spaced(n)}(?![\\w-])`, STATUS.live === n
         || STATUS.next === n || STATUS.coming === n ? '' : 'i')
         .test(bare)) {
         out.push(`${at}: ${f} types "${n}"; write the slot instead `
           + '({product:N}, {status:N}, {action:primary}) (4yg)');
       }
     }
+    if (/[{}]/.test(bare)) out.push(`${at}: ${f} has braces that are no `
+      + 'slot; they would be printed as typed (4yg)');
     for (const m of fillSlots(v, t).missing) {
       out.push(`${at}: ${f} uses ${m}, which this order has no value for`);
     }

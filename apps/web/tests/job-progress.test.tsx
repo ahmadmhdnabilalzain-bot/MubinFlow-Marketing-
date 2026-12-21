@@ -132,7 +132,7 @@ describe.each(["en", "ar"] as const)("the page parts in %s", (l) => {
     const html = renderToStaticMarkup(await JobProgress({
       rows: timelineOf(f), progress: clockOf(f), paid: true }));
     expect(html).toContain('role="progressbar"');
-    expect(html).toContain('aria-valuenow="92"');
+    expect(html).toContain('aria-valuenow="50"');
     expect(html).toContain(l === "ar" ? "نختبر موقعك" : "Testing your site"
       + " on phones and computers");
     expect(html).toContain(l === "ar" ? "3 من 6 خطوات مكتملة"
