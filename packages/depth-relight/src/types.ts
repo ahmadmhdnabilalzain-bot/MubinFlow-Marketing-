@@ -34,7 +34,19 @@ export interface WindowLight {
   bar: number;
 }
 
-export type Light = PointLight | WindowLight;
+/** A cone of light (a spot): from a point `x`, `y`, `z` as for a point
+ * light, aimed at `aimX`, `aimY` on the picture plane. It lights what is
+ * within `angle` degrees of the aim line; the last `edge` share of that
+ * angle (0..1) fades out, so 0 is a hard rim and 1 a fully soft one. */
+export interface TriLight {
+  kind: "tri"; x: number; y: number; z: number;
+  aimX: number; aimY: number; angle: number; edge: number;
+  colour: Colour; intensity: number;
+  /** Distance, in picture widths, at which the light is half spent. */
+  radius: number;
+}
+
+export type Light = PointLight | WindowLight | TriLight;
 
 export interface Settings {
   /** Relief height of a full-near pixel, in picture widths. */

@@ -39,4 +39,7 @@ export const NOTES = {
     + 'be an order video file; the page gets a clip',
   'mockup-screen-clip': 'a <p> caption in the client\'s words; '
     + '"recording" must be an order video file; the page gets a clip',
+  'depth-relight': 'the order\'s own picture as <img src="an order '
+    + 'file" alt="client words">; "light" is point, window or tri (a '
+    + 'cone); the build writes the depth file, do not write one',
 };

@@ -6742,16 +6742,19 @@
     ]
    },
    "ours": [
-    "depth-relight has point, window and flat; the order has",
-    "one point light."
+    "depth-relight has point, window, tri and flat; the order",
+    "offers point, window or tri with a colour (prop light)."
    ],
    "gap": [
-    "Built, unreached: window light and extra lights are not",
-    "offered. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T26."
+    "Closed 2026-12-21: the block's light prop reaches the",
+    "window light through the order's build, run in Chromium.",
+    "Tests: tools/web-relight-order.test.mjs,",
+    "packages/depth-relight/tests/tri.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T26."
    ],
    "unit": "parity-relight-order",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-relight-order.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t26b",
@@ -6768,14 +6771,21 @@
     ]
    },
    "ours": [
-    "depth-relight lights are point or window."
+    "depth-relight lights are point, window or tri (a cone",
+    "with an angle and a soft edge), in the CPU model and the",
+    "shader."
    ],
    "gap": [
-    "Missing: a tri light kind. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T26b."
+    "Closed 2026-12-21: the tri light lights inside its cone",
+    "and not outside, matches the shader in Chromium and is",
+    "offered by the order.",
+    "Tests: tools/web-relight-order.test.mjs,",
+    "packages/depth-relight/tests/tri.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T26b."
    ],
    "unit": "parity-relight-order",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-relight-order.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t28",
@@ -6792,14 +6802,21 @@
     ]
    },
    "ours": [
-    "depth-relight is built; the order uses a stand-in depth."
+    "depth-relight is built; the build bakes a depth file",
+    "beside the order's picture from the depth port, and the",
+    "page falls back to the stand-in without one."
    ],
    "gap": [
-    "Built, unreached: no depth bake step. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T28."
+    "Closed 2026-12-21 for the build and the page: no real",
+    "model call was made (the lead's pass runs it); the bake is",
+    "proved with a stand-in model.",
+    "Tests: tools/web-relight-order.test.mjs,",
+    "packages/depth-relight/tests/tri.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T28."
    ],
    "unit": "parity-relight-order",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-relight-order.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t31b",

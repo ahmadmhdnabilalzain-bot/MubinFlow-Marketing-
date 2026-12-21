@@ -700,12 +700,45 @@
       "kind": "mount",
       "mount": "mountRelight",
       "what": [
-        "Gives a flat photo depth: pointer depth shift, point and",
-        "window light and shadows cast from a depth map."
+        "Gives a flat photo depth: pointer depth shift, point,",
+        "window or cone (tri) light and shadows cast from a depth",
+        "map."
       ],
       "props": {
         "type": "object",
         "properties": {
+          "light": {
+            "type": "string",
+            "default": "point",
+            "enum": [
+              "point",
+              "window",
+              "tri"
+            ]
+          },
+          "angle": {
+            "type": "number",
+            "default": 30,
+            "minimum": 5,
+            "maximum": 85
+          },
+          "colour": {
+            "type": "string",
+            "default": "#ffeecc",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "lightX": {
+            "type": "number",
+            "default": 0.3,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lightY": {
+            "type": "number",
+            "default": 0.25,
+            "minimum": 0,
+            "maximum": 1
+          },
           "heightScale": {
             "type": "number",
             "default": 0.08,

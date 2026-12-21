@@ -160,12 +160,16 @@ first time.
   cap:integer=12, veil:halftone | dither="halftone", cell:integer=6,
   radius:integer=70 the mount's own <img> files are the pictures (trail: up to
   12; burn: the first one only). Budget: 4.5 KB gzip. RTL: yes.
-- depth-relight: Gives a flat photo depth: pointer depth shift, point and
-  window light and shadows cast from a depth map. props:
+- depth-relight: Gives a flat photo depth: pointer depth shift, point,
+  window or cone (tri) light and shadows cast from a depth map. props:
+  light:point | window | tri="point", angle:number=30,
+  colour:string="#ffeecc", lightX:number=0.3, lightY:number=0.25,
   heightScale:number=0.08, strength:number=0.03, focus:number=0.5,
   bump:number=1, reach:number=0.2, soft:number=0.5 the mount holds <img src=(a
-  file of the order) alt=...>: that is its picture. Budget: 5.0 KB gzip. RTL:
-  yes.
+  file of the order) alt=...>: that is its picture FALLBACK: the order's own
+  picture as <img src="an order file" alt="client words">; "light" is point,
+  window or tri (a cone); the build writes the depth file, do not write one.
+  Budget: 5.0 KB gzip. RTL: yes.
 - distort-effects: Six distortions a layer of the stack may carry: liquify,
   swirl, polar, stretch, flow and shatter. props: effect:distort-liquify |
   distort-swirl | distort-polar | distort-stretch | distort-flow |

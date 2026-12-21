@@ -41,6 +41,17 @@ describe.skipIf(!has)("relight in a browser", () => {
     const cpu = renderScene(photo, depth, { ...opts, lights, pointer: p });
     expect(meanDiff(await gl(p), cpu)).toBeLessThan(0.005);
   });
+  it("matches the CPU reference with a tri light", async () => {
+    const cone: Light[] = [{ kind: "tri", x: 0.3, y: 0.2, z: 0.5,
+      aimX: 0.55, aimY: 0.6, angle: 28, edge: 0.4, colour: [1, 0.95, 0.8],
+      intensity: 1.5, radius: 0.8 }];
+    const p = { x: -0.2, y: 0.1 };
+    const cpu = renderScene(photo, depth, { ...opts, lights: cone,
+      pointer: p });
+    const got = await gl(p, cone);
+    expect(meanDiff(got, cpu)).toBeLessThan(0.005);
+    expect(meanDiff(got, await gl(p, lights))).toBeGreaterThan(0.01);
+  });
   it("moves with the pointer and with the light", async () => {
     const a = await gl({ x: -1, y: 0 }), b = await gl({ x: 1, y: 0 });
     expect(meanDiff(a, b)).toBeGreaterThan(0.005);

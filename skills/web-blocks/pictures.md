@@ -58,8 +58,8 @@ Props (JSON):
 
 ## depth-relight
 
-Gives a flat photo depth: pointer depth shift, point and window light
-and shadows cast from a depth map.
+Gives a flat photo depth: pointer depth shift, point, window or cone
+(tri) light and shadows cast from a depth map.
 
 **Package:** `@payroll/marketing-depth-relight`, `mountRelight`
 (mount)
@@ -72,6 +72,15 @@ light.
 
 Props (JSON):
 
+- `light` (string, default `point`): The light: a point, sun through a
+  window, or a cone (tri). values: point, window, tri
+- `angle` (number, default `30`): Tri light: half-width of the cone, in
+  degrees. values: 5 to 85
+- `colour` (string, default `#ffeecc`): Colour of the light, as #rrggbb
+- `lightX` (number, default `0.3`): Point and tri light: across the
+  picture, 0 left to 1 right. values: 0 to 1
+- `lightY` (number, default `0.25`): Point and tri light: down the
+  picture, 0 top to 1 bottom. values: 0 to 1
 - `heightScale` (number, default `0.08`): Relief height in picture widths.
   values: 0 to 0.5
 - `strength` (number, default `0.03`): Depth shift at full pointer, in
