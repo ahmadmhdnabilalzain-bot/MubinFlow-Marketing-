@@ -52,7 +52,7 @@ export function marketingPeriodPacing(days: readonly DayLike[],
 }
 
 export type StepKind = "more-of-winning-format" | "rework-losing-format"
-  | "boost-winner";
+  | "boost-winner" | "review-plan";
 export type PlanStep = { kind: StepKind; about: string; words: string };
 export type PeriodPacingRecord = { platform: string; figure: MarketingDayFigure;
   periodStart: string; periodEnd: string; raisedOn: string;
@@ -86,13 +86,16 @@ export function marketingCorrectivePlan(p: PeriodPacing, f: PeriodPacingFacts):
     words: `Boost the best post (${f.winnerPost}) within the ads limit.` });
   else if (f.winnerPost) held.push(`boost of ${f.winnerPost}: the ads `
     + 'limit leaves no room or is not known; nothing is spent');
+  // with no format known to have won or lost, the plan itself is reviewed
+  if (steps.length === 0) steps.push({ kind: "review-plan",
+    about: p.figure, words: `Review this month's plan for ${p.figure}.` });
   const pct = Math.round(p.behindBy * 100);
   return { platform: f.platform, figure: p.figure,
     periodStart: f.periodStart, periodEnd: end, raisedOn: f.today,
     behindBy: p.behindBy, steps, held,
     clientWords: `Your ${p.figure} on ${f.platform} is ${pct}% behind `
       + `the previous period at the same day. We have added: ${steps
-        .map((s) => s.words).join(' ') || 'a review of the plan'} `
+        .map((s) => s.words).join(' ')} `
       + `${held.length ? 'One boost is held back because of the ads limit. '
         : ''}This is done before the period ends.` };
 }
@@ -104,4 +107,67 @@ export function marketingWeeklyPacingText(
   return records.length === 0
     ? "Every figure is on pace with the previous period."
     : records.map((r) => r.clientWords).join("\n");
+}
+
+type DaysByPlatform = ReadonlyMap<string, readonly Parameters<
+  typeof marketingActualRate>[0][number][]>;
+export type PacingInput = {
+  days: DaysByPlatform; startsOn: string; today: string;
+  /** Posts judged ahead or behind, with the kind of post. */
+  posts: readonly { kind: string; verdict: string }[];
+  adsCapLeft: number | null; figures: readonly MarketingDayFigure[] };
+
+/** The latest 30-day cycle of the chosen targets that has begun. */
+export function marketingPacingCycle(startsOn: string, today: string):
+  string | null {
+  if (startsOn === "" || today < startsOn) return null;
+  let s = startsOn;
+  while (marketingAddDays(s, 30) <= today) s = marketingAddDays(s, 30);
+  return s;
+}
+
+/** Every corrective record due on `today`, for every platform and
+ * figure: the one computation the dashboard and the clock's job share. */
+export function marketingPacingRecords(i: PacingInput):
+  PeriodPacingRecord[] {
+  const start = marketingPacingCycle(i.startsOn, i.today);
+  if (start === null) return [];
+  const kinds = (v: string) => [...new Set(i.posts.filter((p) =>
+    p.verdict === v).map((p) => p.kind))];
+  const out: PeriodPacingRecord[] = [];
+  for (const [platform, days] of i.days) {
+    for (const f of i.figures) {
+      const p = marketingPeriodPacing(days, f, start, 30, i.today);
+      const r = marketingCorrectivePlan(p, { platform, periodStart: start,
+        length: 30, today: i.today, winningFormats: kinds("ahead"),
+        losingFormats: kinds("behind"), adsCapLeft: i.adsCapLeft });
+      if (r) out.push(r);
+    }
+  }
+  return out;
+}
+
+export type ChannelFigures = { period: string; channel: string;
+  metrics: Record<string, number> };
+
+/** Each platform's figures for the 30-day cycle that began `start` and
+ * the one before it, as rates per 30 days, read from the same daily
+ * readings the dashboard reads (one source). A figure with too few days
+ * read is left out, never zero. The period is the cycle's first month. */
+export function marketingChannelFigures(days: DaysByPlatform,
+  figures: readonly MarketingDayFigure[], start: string): ChannelFigures[] {
+  const out: ChannelFigures[] = [];
+  for (const [channel, d] of days) {
+    for (const from of [marketingAddDays(start, -30), start]) {
+      const metrics: Record<string, number> = {};
+      for (const f of figures) {
+        const r = marketingActualRate(d, f, from,
+          marketingAddDays(from, 29), PACING_MIN_DAYS);
+        if (r.value !== null) metrics[f] = r.value;
+      }
+      if (Object.keys(metrics).length > 0) out.push({
+        period: from.slice(0, 7), channel, metrics });
+    }
+  }
+  return out;
 }

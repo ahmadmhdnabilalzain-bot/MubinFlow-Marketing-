@@ -80,7 +80,7 @@ export function windowOf(record, now, months = SUMMARY_MONTHS) {
     older: sorted.filter((p) => p.date < from).length };
 }
 
-const pct = (k, v) => (v < 1 && !/^(cp|cost)/.test(k)
+const pct = (k, v) => (/^(ctr|rate)/.test(k)
   ? `${(v * 100).toFixed(2)}%` : String(v));
 
 function resultsText(r) {
@@ -116,4 +116,13 @@ export function summaryText(record, now, o = {}) {
   }
   return [head(lines.length, recent.length - lines.length),
     ...lines].join('\n');
+}
+
+/** The record with one channel's figures for a period, read from the
+ * daily readings (the one source the dashboard reads too): `metrics`
+ * are rates per 30 days. Set again, the period's figures are replaced. */
+export function setChannelFigures(record, period, channel, metrics) {
+  const rest = (record.channels ?? []).filter((c) => !(c.period === period
+    && c.channel === channel));
+  return { ...record, channels: [...rest, { period, channel, metrics }] };
 }

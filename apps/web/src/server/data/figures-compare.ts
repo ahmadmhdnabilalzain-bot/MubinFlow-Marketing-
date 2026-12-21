@@ -6,8 +6,7 @@
 import { MARKETING_DAY_FIGURES, type MarketingDayFigure }
   from "@payroll/contract";
 import {
-  marketingAddDays, marketingChangeTone, marketingComparePeriods,
-  marketingCorrectivePlan, marketingPeriodPacing,
+  marketingChangeTone, marketingComparePeriods, marketingPacingRecords,
 } from "@payroll/engine/marketing";
 import type { CompareCard, PacingCard, Span } from "../../client/figures";
 import { dayPlus, type Loaded } from "./figures-load";
@@ -35,40 +34,17 @@ export function compareCards(l: Loaded, today: string,
   return out;
 }
 
-/** The latest 30-day cycle of the chosen targets that has begun. */
-function periodStart(startsOn: string, today: string): string | null {
-  if (startsOn === "" || today < startsOn) return null;
-  let s = startsOn;
-  while (marketingAddDays(s, 30) <= today) s = marketingAddDays(s, 30);
-  return s;
-}
-
-/** The kinds of posts judged ahead and behind (what won and lost). */
-function formatsOf(l: Loaded) {
-  const kind = new Map(l.marks.map((m) => [m.post, m.kind]));
-  const by = (v: string) => [...new Set(l.judgements.filter((j) =>
-    j.verdict === v).flatMap((j) => kind.get(j.post) ?? []))];
-  return { win: by("ahead"), lose: by("behind") };
-}
-
 /** The corrective steps for figures behind the previous period at the
- * same day, before the period ends. The ads cap is not read here, so a
- * boost is always held and said so. */
+ * same day, before the period ends: the engine's one computation. The
+ * ads cap is not read here, so a boost is always held and said so. */
 export function pacingCards(l: Loaded, today: string): PacingCard[] {
-  const start = periodStart(l.startsOn, today);
-  if (start === null) return [];
-  const { win, lose } = formatsOf(l);
-  const out: PacingCard[] = [];
-  for (const [platform, days] of l.days) {
-    for (const f of MARKETING_DAY_FIGURES) {
-      const p = marketingPeriodPacing(days, f, start, 30, today);
-      const r = marketingCorrectivePlan(p, { platform, periodStart: start,
-        length: 30, today, winningFormats: win, losingFormats: lose,
-        adsCapLeft: null });
-      if (r) out.push({ platform, figure: f, raisedOn: r.raisedOn,
-        periodEnd: r.periodEnd, behindPct: Math.round(r.behindBy * 100),
-        words: r.clientWords, held: r.held });
-    }
-  }
-  return out;
+  const kind = new Map(l.marks.map((m) => [m.post, m.kind]));
+  const posts = l.judgements.flatMap((j) => kind.has(j.post)
+    ? [{ kind: kind.get(j.post)!, verdict: j.verdict }] : []);
+  return marketingPacingRecords({ days: l.days, startsOn: l.startsOn,
+    today, posts, adsCapLeft: null, figures: MARKETING_DAY_FIGURES })
+    .map((r) => ({ platform: r.platform, figure: r.figure,
+      raisedOn: r.raisedOn, periodEnd: r.periodEnd,
+      behindPct: Math.round(r.behindBy * 100), words: r.clientWords,
+      held: r.held }));
 }

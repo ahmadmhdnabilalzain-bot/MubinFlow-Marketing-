@@ -14,6 +14,7 @@ const better = (k, a, b) => (LOWER_BETTER.test(k) ? a < b : a > b);
  * the pieces' metrics for that period, weighted by impressions when
  * every piece gives them. { channel: { period, metrics } } */
 export function lastFigures(record, keep = () => true) {
+  const read = channelFigures(record, keep);
   const by = {};
   for (const p of record.pieces) {
     const r = p.results;
@@ -26,7 +27,19 @@ export function lastFigures(record, keep = () => true) {
     const now = rs.filter((r) => r.period === period);
     out[ch] = { period, metrics: meanOf(now) };
   }
-  return out;
+  return { ...out, ...read };
+}
+
+/** Figures read from the daily readings win over the pieces' own: they
+ * are the same ones the dashboard shows (one source). */
+function channelFigures(record, keep) {
+  const by = {};
+  for (const c of record.channels ?? []) {
+    if (!keep({ period: c.period })) continue;
+    if (!by[c.channel] || c.period > by[c.channel].period) by[c.channel] = c;
+  }
+  return Object.fromEntries(Object.entries(by).map(([k, c]) => [k,
+    { period: c.period, metrics: c.metrics }]));
 }
 
 function meanOf(rs) {
@@ -42,7 +55,7 @@ function meanOf(rs) {
   return m;
 }
 
-const fig = (k, v) => (v < 1 && !LOWER_BETTER.test(k)
+const fig = (k, v) => (/^(ctr|rate)/.test(k)
   ? `${(v * 100).toFixed(2)}%` : String(Number(v.toFixed(2))));
 
 /** The brief's lines: last period's figure and the target, per channel

@@ -8,6 +8,7 @@ import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
 } from "@payroll/engine/marketing";
 import { queueClientMessage } from "./client-messages";
+import { openClientRecord } from "./client-memory";
 import {
   addDays, COLL, fresh, gulfDate, HOLDS, HOUR, makePlan, MAX_TRIES, NO_FORM,
   ORDERS, tell, type AdsOrderRecord, type AdsRun, type AdsState,
@@ -40,6 +41,7 @@ joined = true): Promise<AdsOrderRecord> {
   // The record is the order's own file, written on that proof only.
   const rec: AdsOrderRecord = { paid: true, paidAt: p.at, event: id };
   await e.records.put(ORDERS, key, rec);
+  await openClientRecord(e.records, p.client);
   if (joined) await queueClientMessage(e, { client: p.client, key:
     `ads/${p.order}/paid`, kind: "stage", at: p.at,
   ...say.paidAndStarting() });

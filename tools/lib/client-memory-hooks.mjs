@@ -49,10 +49,10 @@ export async function hashesOf(dir, files) {
   return out;
 }
 
-/** Files delivered pieces in the client's record; a piece already
- * there is left as it is. Returns the ids filed. */
-export function fileDelivered(dir, prints) {
-  let rec = readRecord(dir);
+/** The record with delivered pieces added (one already there is left
+ * as it is), and the ids filed. Pure: the host keeps the record. */
+export function addDelivered(record, prints) {
+  let rec = record;
   const filed = [];
   for (const p of prints) {
     if (rec.pieces.some((x) => x.id === p.id)) continue;
@@ -60,8 +60,14 @@ export function fileDelivered(dir, prints) {
     rec = addPiece(rec, { ...piece, ...(copy ? { copy } : {}) });
     filed.push(p.id);
   }
-  writeRecord(dir, rec);
-  return filed;
+  return { record: rec, filed };
+}
+
+/** Files delivered pieces in the client's record folder. */
+export function fileDelivered(dir, prints) {
+  const r = addDelivered(readRecord(dir), prints);
+  writeRecord(dir, r.record);
+  return r.filed;
 }
 
 const metricsOf = (r) => {
@@ -73,12 +79,12 @@ const metricsOf = (r) => {
   return m;
 };
 
-/** Attaches the results read (per-ad rows: `variantId` or `adId` is the
- * piece's id, `impressions`, `clicks`, `spend`) to the pieces they
- * belong to, for `period` (YYYY-MM). Rows for no piece of the record
- * are returned, never guessed at. */
-export function fileResults(dir, rows, period) {
-  let rec = readRecord(dir);
+/** The record with the results read attached (per-ad rows: `variantId`
+ * or `adId` is the piece's id, `impressions`, `clicks`, `spend`) to the
+ * pieces they belong to, for `period` (YYYY-MM). Rows for no piece of
+ * the record are returned, never guessed at. Pure. */
+export function attachRows(record, rows, period) {
+  let rec = record;
   const attached = []; const unmatched = [];
   for (const r of rows ?? []) {
     const id = [r.variantId, r.adId].find((x) => rec.pieces.some((p) =>
@@ -89,12 +95,17 @@ export function fileResults(dir, rows, period) {
       continue;
     }
     rec = attachResults(rec, id, { period: r.period ?? period,
-      impressions: r.impressions,
-      metrics });
+      impressions: r.impressions, metrics });
     attached.push(id);
   }
-  writeRecord(dir, rec);
-  return { attached, unmatched };
+  return { record: rec, attached, unmatched };
+}
+
+/** The same, on the record folder. */
+export function fileResults(dir, rows, period) {
+  const r = attachRows(readRecord(dir), rows, period);
+  writeRecord(dir, r.record);
+  return { attached: r.attached, unmatched: r.unmatched };
 }
 
 /** The approved website concept of an order as a delivered piece, or
@@ -122,10 +133,8 @@ export function websitePiece(order, orderFile, date = today()) {
 
 /** What the month's report lacks of the bar: each channel and metric
  * with results must be named with its verdict. [] with no results. */
-export function reportBarFaults(order, text, period) {
-  const c = order?.clientRecord;
-  if (!c?.dir) return [];
-  const lines = reportForPeriod(readRecord(c.dir), period);
+export function barFaultsOf(record, text, period) {
+  const lines = reportForPeriod(record, period);
   const t = String(text ?? '').toLowerCase();
   const verdict = /beaten|level|no bar|no earlier figure/;
   return lines.filter((l) => {
@@ -133,4 +142,9 @@ export function reportBarFaults(order, text, period) {
     return !(t.includes(ch) && t.includes(k) && verdict.test(t));
   }).map((l) => `the report does not state the bar for ${l.split(': ')[0]}`
     + `: it must say whether last period's figure was beaten (${l})`);
+}
+
+export function reportBarFaults(order, text, period) {
+  const c = order?.clientRecord;
+  return c?.dir ? barFaultsOf(readRecord(c.dir), text, period) : [];
 }

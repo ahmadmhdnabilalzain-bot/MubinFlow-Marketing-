@@ -20,11 +20,11 @@ import { designReasons, finishPost, gateDesign, peopleFrames }
 import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
 import { seedLines, winnersOf } from './social-winners.mjs';
-import { clientDirIn, fileDelivered, fileResults, hashesOf, socialPrint }
-  from './client-memory-hooks.mjs';
-import { historyOf } from './client-history.mjs';
-import { noveltyProblems } from './client-novelty.mjs';
-import { readRecord } from './client-record.mjs';
+import { socialMemory } from './social-order-memory.mjs';
+import { gateCopy, postingDays, writeBrief }
+  from './social-order-text.mjs';
+
+export { gateCopy, postingDays, writeBrief };
 import { asImages, socialLook } from './seat-eyes.mjs';
 import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
@@ -33,47 +33,9 @@ const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 
 const root = new URL('../../', import.meta.url).pathname;
-const DAY = 86_400_000;
-
-/** The next `n` working days (Monday to Friday, the UAE week) from
- * `at`, every second day, starting two days on. */
-export function postingDays(at, n) {
-  const out = [];
-  let t = Date.parse(at) + 2 * DAY;
-  while (out.length < n) {
-    const wd = new Date(t).getUTCDay();
-    if (wd !== 0 && wd !== 6) { out.push(new Date(t).toISOString()
-      .slice(0, 10)); t += 2 * DAY; } else t += DAY;
-  }
-  return out;
-}
-
-/** The signed brief the knowledge door reads for an order (LEDGER 4sk,
- * 4su): the brief the client confirmed after the read-back, as the
- * signed-off document the door's briefOf accepts. Written once. */
-export function writeBrief(jobsRoot, order, brief, date) {
-  const file = path.join(jobsRoot, order, 'docs', 'client-brief.json');
-  if (fs.existsSync(file)) return;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify({ envelope: { status: 'signed-off',
-    version: 1, date, signOff: { by: 'account-manager', date },
-    clientApproval: { name: brief.business, role: 'client-owner', date,
-      proof: 'read-back confirmed' } }, body: brief }, null, 1));
-}
-
 /** The social order's seams. Every model call goes through the door:
  * it is made under the order's job, step, role and order id, so the
  * usage line records the rules and the brief it carried. */
-/** The post copy leaves the writer only when it keeps the owner terms
- * (the one gate of every client-facing text, `post-copy`); a refused
- * post is thrown, never kept, shown or sent. English and Arabic. */
-export function gateCopy(w) {
-  gateClientText(w.caption.en, 'post-copy');
-  gateClientText(w.caption.ar, 'post-copy');
-  gateDesign(w.design);
-  return w;
-}
-
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
@@ -83,13 +45,6 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, memory = false }) {
   const jobOf = typeof job === 'function' ? job : () => job;
-  // client memory: what the client already received, in the brief every
-  // agent reads (writer, repair, the seat); the signed brief is plain
-  const memDir = (c) => clientDirIn(base, c);
-  const day = () => new Date().toISOString().slice(0, 10);
-  const briefOf = !memory ? plainBrief : async (c, o) => ({
-    ...await plainBrief(c, o),
-    clientHistory: historyOf(readRecord(memDir(c)), day()) });
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
     writeBrief(jobsRoot, o, await plainBrief(c, o),
@@ -104,6 +59,9 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   const sidecar = (c, o, id) => path.join(dir(c, o), `${id}.json`);
   const written = (c, o, id) => JSON.parse(fs.readFileSync(
     sidecar(c, o, id), 'utf8'));
+  // client memory (rules 4vc, 4vy): the agents read the history
+  const mem = socialMemory({ on: memory, base, dir, written });
+  const briefOf = mem.briefWith(plainBrief);
   const brandFor = async (c, o) => (await brandOf?.(c, o))
     ?? defaultBrand((await briefOf(c, o)).business);
   // the picture, then its layout: `pre` is a picture already in hand
@@ -205,10 +163,8 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   // to the writer with the earlier piece named, twice at most
   const fresh = async (c, o, w0, id) => {
     let cur = w0;
-    if (!memory) return cur;
     for (let tries = 0; ; tries++) {
-      const why = noveltyProblems([socialPrint(o, cur, id)],
-        readRecord(memDir(c)), day());
+      const why = mem.textProblems(c, o, cur, id);
       if (!why.length) return cur;
       if (tries === 2) throw new Error(`the post ${id} repeats the `
         + `client's earlier work: ${why.join('; ')}`);
@@ -219,10 +175,7 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   };
   // a picture within the named distance of an earlier one is refused
   const samePicture = async (c, o, id) => {
-    if (!memory) return;
-    const pictures = await hashesOf(dir(c, o), [`${id}.png`]);
-    const why = noveltyProblems([{ id: `${o}/${id}`, pictures }],
-      readRecord(memDir(c)), day());
+    const why = await mem.pictureProblems(c, o, id);
     if (why.length) throw new Error(why.join('; '));
   };
   return {
@@ -233,8 +186,7 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
         const win = await winnersOf(await performanceOf?.(c, o), { metric });
         if (win) keep(c, o, 'winners', win);
         // results read for earlier posts join the client's record
-        if (memory) fileResults(memDir(c), await performanceOf?.(c, o),
-          at.slice(0, 7));
+        mem.results(c, await performanceOf?.(c, o), at.slice(0, 7));
         const ws = await door('social-write', 'copywriter', c, o,
           async () => agents.write(await briefOf(c, o), postingDays(at,
             n), platform, catalogue, seedLines(win)));
@@ -349,14 +301,7 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
           bytes: fs.readFileSync(path.join(dir(c, o), f)),
           standIn: p.standIn })) })) });
       if (!z.ok) return { ok: false, message: z.reason };
-      // the delivered pieces join the client's record (client memory)
-      if (memory) {
-        const prints = await Promise.all(pieces.map(async (p) => ({
-          ...socialPrint(o, { ...written(c, o, p.id), caption: p.caption,
-            day: p.day, platform: p.platform, kind: p.kind }, p.id),
-          pictures: await hashesOf(dir(c, o), [`${p.id}.png`]) })));
-        fileDelivered(memDir(c), prints);
-      }
+      await mem.delivered(c, o, pieces);
       return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(
         'sha256').update(z.zip).digest('hex'), bytes: z.zip.length };
     },

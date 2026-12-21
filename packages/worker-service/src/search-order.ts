@@ -123,6 +123,11 @@ export interface SearchPorts {
    * the set is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
+  /** Client memory: the hand-over joins the client's record. */
+  handedOver?(order: SearchOrder, at: string): Promise<void>;
+  /** Client memory: the line that states the bar to beat, added to the
+   * month's report (empty when there is no earlier figure). */
+  barLine?(order: SearchOrder, at: string): Promise<string>;
   /** Reads Search Console for one week's days (the weekly note). */
   week?: WeeklyPorts["week"];
   /** Reads the month's figures for the report: Search Console when the
@@ -224,11 +229,14 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     startWeekly(o, at);
     await p.tell?.(o, `search/${o.id}/delivery`, "stage",
       searchLine("delivery"), at, searchPreviewLink(o));
+    await p.handedOver?.(o, at);
   } else if (s.id === "monthly-report") {
     if (!o.monthly || !p.report) throw new Error("no report sold");
     // read once: a retried step never asks the model again (the cap)
     o.facts ??= p.facts ? await p.facts(o) : noFacts();
-    o.log.push(await p.report(o));
+    const text = await p.report(o);
+    const bar = await p.barLine?.(o, at);
+    o.log.push(bar ? `${text}\n\n${bar}` : text);
     const fig = figuresOf(o.facts);
     o.log.push(`${fig.en}\n\n${fig.ar}`);
   }

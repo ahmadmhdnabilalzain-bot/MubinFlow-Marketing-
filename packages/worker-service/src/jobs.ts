@@ -3,6 +3,9 @@
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
 import { triage } from "./triage";
+import { recordPacing, weeklyPacing } from "./pacing-steps";
+import { localOf } from "./clock-time";
+import { fileChannelFigures } from "./client-memory";
 import { logoJobs } from "./logo-ports";
 import { scheduleJobs } from "./schedule-order";
 import { ADS_JOBS } from "./ads-jobs";
@@ -42,6 +45,12 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
   try {
     if (row.id === "read-day") return await eachPlatform(e, client, at,
       zone);
+    if (row.id === "pacing-watch") return await pacingWatch(e, client, at,
+      zone);
+    if (row.id === "pacing-week") {
+      await weeklyPacing(e, client, slot, at);
+      return { ok: true };
+    }
     if (row.id === "trend-watch") {
       return await e.ports.startTrendWatch(client, slot);
     }
@@ -53,6 +62,20 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     return { ok: false, code: "failed", message: String(
       (x as Error)?.message ?? x).slice(0, 300) };
   }
+}
+
+async function pacingWatch(e: JobEnv, client: string, at: string,
+  zone: string): Promise<JobResult> {
+  if (!e.ports.pacing) return { ok: true, note: "no pacing watch wired" };
+  const today = localOf(at, zone).date;
+  const read = await e.ports.pacing(client, today);
+  // one source: the record's figures are the dashboard's own days
+  for (const c of read.channels) {
+    await fileChannelFigures(e.records, client, c.period, c.channel,
+      c.metrics);
+  }
+  const n = await recordPacing(e, client, read.records, at);
+  return { ok: true, note: `${n} corrective step(s) added` };
 }
 
 async function eachPlatform(e: JobEnv, client: string, at: string,
