@@ -1,0 +1,76 @@
+// LEDGER 4yv: the owner lifted the review hold for one social order. A
+// generation step runs its review only under a lift that names it (the
+// order, the piece, its version, the step, the seat), spent by one use.
+// Anything less, or any doubt, stays held.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { claimGeneration, inPiece } from './lib/generation-lift.mjs';
+
+const ENTRY = { order: 'demo-social-1', artifact: 'social-piece-p1',
+  version: 1, step: 'social', agent: 'copywriter', lifted_by: 'owner',
+  date: '2026-12-22', ledger: '4zz', words: 'Yes to both' };
+
+function rig(entry = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lift-'));
+  fs.writeFileSync(path.join(dir, 'LEDGER.md'),
+    '- **4zz** (2026-12-22) Owner: "Yes to both".\n');
+  const cfg = { reviewHold: { held: true,
+    lifts: [{ ...ENTRY, ...entry }] } };
+  const ask = (o = {}) => inPiece({ order: 'demo-social-1', piece: 'p1',
+    runsDir: path.join(dir, 'lifts'), ...o },
+  () => claimGeneration(cfg, { kind: o.kind ?? 'social' }, dir));
+  return { dir, cfg, ask };
+}
+
+test('the named step opens once, then it is spent', () => {
+  const r = rig();
+  assert.deepEqual(r.ask(), { ledger: '4zz', words: 'Yes to both' });
+  assert.equal(r.ask(), null);
+});
+
+test('a second version needs its own entry', () => {
+  const r = rig();
+  r.ask();
+  r.cfg.reviewHold.lifts.push({ ...ENTRY, version: 2 });
+  assert.ok(r.ask());
+  assert.equal(r.ask(), null);
+});
+
+test('planted: another order, piece or step stays held', () => {
+  const r = rig();
+  assert.equal(r.ask({ order: 'demo-social-2' }), null);
+  assert.equal(r.ask({ piece: 'p2' }), null);
+  assert.equal(r.ask({ kind: 'picture' }), null);
+  assert.ok(r.ask(), 'the right one was not spent by the others');
+});
+
+test('planted: wrong words, seat or hand stay held', () => {
+  for (const bad of [{ words: 'Do anything' }, { ledger: '4zy' },
+    { agent: 'media-generation' }, { lifted_by: 'lead' }, { date: '' }]) {
+    assert.equal(rig(bad).ask(), null, JSON.stringify(bad));
+  }
+});
+
+test('an unreadable record counts as used', () => {
+  const r = rig();
+  fs.mkdirSync(path.join(r.dir, 'lifts'));
+  fs.writeFileSync(path.join(r.dir, 'lifts',
+    'social-piece-p1-social-v1.lift.json'), '{broken');
+  assert.equal(r.ask(), null);
+});
+
+test('the second shot of a film is its own step', () => {
+  const r = rig({ step: 'film-2', agent: 'media-generation' });
+  const got = inPiece({ order: 'demo-social-1', piece: 'p1',
+    runsDir: path.join(r.dir, 'lifts') }, () => [1, 2, 3].map(() =>
+    claimGeneration(r.cfg, { kind: 'film' }, r.dir)));
+  assert.deepEqual(got.map(Boolean), [false, true, false]);
+});
+
+test('outside a piece of an order nothing is lifted', () => {
+  const r = rig();
+  assert.equal(claimGeneration(r.cfg, { kind: 'social' }, r.dir), null);
+});

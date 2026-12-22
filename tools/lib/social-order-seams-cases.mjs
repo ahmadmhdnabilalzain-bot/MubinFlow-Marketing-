@@ -26,7 +26,7 @@ function run({ failFirst }) {
         ar: p.caption.ar } }; },
     revise: async (_b, p) => p };
   const seams = socialSeams({ agents, base, platform: 'instagram',
-    jobsRoot: path.join(base, 'jobs'), job: 'INT-social-t',
+    jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm' }) });
   return { seams, calls };
@@ -51,7 +51,7 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
   ['revise', { revise: async () => bad }]]) {
   const seams = socialSeams({ agents: { seat: async () => ({ ok: true }),
     ...agents }, base, platform: 'instagram',
-  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-g',
+  jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ business: 'K', sector: 'bakery',
     goals: 'orders', tone: 'warm' }) });
   const id = `o-g-${name}`;
@@ -61,7 +61,7 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
     && /4sv/.test(ok.message); continue; }
   const base1 = (await (socialSeams({ agents: { write: async () => [post],
     seat: async () => ({ ok: true }) }, base, platform: 'instagram',
-  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-g',
+  jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ business: 'K', sector: 'bakery', goals: 'o',
     tone: 'w' }) })).makeSet('c', id, 1, '2026-12-21T08:00:00Z')).pieces[0];
   gated[name] = await seams[name]('c', id, base1, 'x').then(() => false,
@@ -76,7 +76,7 @@ out.gated = gated;
   const mk = (repair) => socialSeams({ agents: { write: async () => [tags],
     seat: async () => ({ ok: true }), repair }, base, hashtags: true,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
-  job: 'INT-social-h', briefOf: async () => ({ business: 'K',
+  job: (o) => `INT-social-${o}`, briefOf: async () => ({ business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
   const good = await mk(async (_b, p, why) => { fixed++;
     return { ...p, hashtags: ['#bakery', '#UAE'] }; })

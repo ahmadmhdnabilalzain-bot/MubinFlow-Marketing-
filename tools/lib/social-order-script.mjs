@@ -98,7 +98,7 @@ export function scriptSeams(k) {
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
     /** One video, from its approved script and no other. */
-    async makeVideo(c, o, p, script) {
+    makeVideo: (c, o, p, script) => k.forPiece(o, p.id, async () => {
       const w = k.written(c, o, p.id);
       if (!isFilm(w) || scriptOf(w).en !== script.en) throw new Error(
         `${p.id}: the video is asked for from a script that is not the `
@@ -110,7 +110,7 @@ export function scriptSeams(k) {
       if (scriptOf(m.w).en !== script.en) throw new Error(`${p.id}: the `
         + 'render needed a change to the approved script');
       return { ...k.asPiece(p.id, m.w, r, m.film), day: p.day };
-    },
+    }),
     /** The writer's own checks on the client's edit: the text through
      * the client-text gate, the writer revising the plan to it, then the
      * gate, the motion and script rules, and the plan against the text.

@@ -12,7 +12,8 @@ import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
-import { withUsage, writeCap } from './usage.mjs';
+import { withUsage, writeCap, ORDER_ID, writeOrderId }
+  from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { attachFile, filesText } from './social-motion-files.mjs';
 import { requiredScriptReasons }
@@ -37,6 +38,7 @@ import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 import { inParallel } from './parallel.mjs';
+import { inPiece } from './generation-lift.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { scriptPiece, scriptSeams }
@@ -70,6 +72,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
+    if (ORDER_ID.test(o)) {
+      writeOrderId(jobDir(jobsRoot, jobOf(o)), o, 'social-content');
+    }
     writeBrief(jobsRoot, o, await plainBrief(c, o),
       new Date().toISOString().slice(0, 10));
     return withUsage({ job: jobOf(o), step, role, order: o,
@@ -209,6 +214,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     mem, door,
     agents, briefOf, platform, catFor, tagged, designed, vetted, fresh,
     jobOf, jobsRoot, peopleDoor });
+  // the piece being made, named for the owner's one-use lifts (4yv)
+  const forPiece = (o, id, fn) => inPiece({ order: o, piece: id,
+    runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') }, fn);
   // a written piece made whole: kept, pictured, filmed
   const whole = async (c, o, w, id, person, take = picture) => {
     keep(c, o, id, gateCopy(w));
@@ -218,7 +226,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     return asPiece(id, m.w, r, m.film);
   };
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
-    keep,
+    keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture });
   // one at a time, a video is its script until that is approved (4xa)
@@ -227,7 +235,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     : whole(c, o, w, id, person, pictured);
   return {
     ...script,
-    ...nextSeam(writeMonth, next),
+    ...nextSeam(writeMonth, next, forPiece),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     async makeSet(c, o, n, at, firstDay, mix) {
