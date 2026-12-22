@@ -29,8 +29,12 @@ const QUOTED = 'Quoted in our style sheet as a term never to be used. '
 const skeleton = (t) => String(t).trim().replace(/[\u064B-\u0652]/g, '')
   .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 
+/** An abbreviation in brackets stays out of the meaning: the gate asks
+ * for every English code to stand in the Arabic too. */
+const meaning = (en) => String(en ?? '').replace(/\s*\([A-Z]{2,}\)/g, '');
+
 const asSent = ({ quoted, ...l }) => (quoted
-  ? { ...l, en: `${QUOTED}${l.en ?? ''}` } : l);
+  ? { ...l, en: `${QUOTED}${meaning(l.en)}` } : l);
 
 /** One gate call for `lines`; a quoted term replaced is left out. */
 async function ask(ctx, lines, step) {
