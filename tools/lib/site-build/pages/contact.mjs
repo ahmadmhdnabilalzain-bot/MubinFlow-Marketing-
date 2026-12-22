@@ -1,11 +1,9 @@
 // Contact: the form first. Its fields are the ones the filed Privacy text
 // names (name, e-mail, message, the subject chosen) and every word of it
 // is website-copy's.
+import { slug } from './slug.mjs';
 import { esc } from '../html.mjs';
 import { wordsOf } from './words-of.mjs';
-
-const slug = (name) => String(name).split(' - ').at(-1).toLowerCase()
-  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** The server writes the subject above the message, so the box takes
  * that much less than the form handler's 2000. */

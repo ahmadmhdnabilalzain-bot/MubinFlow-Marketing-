@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-script bytes: 997834
-=======
-script bytes: 2539451
->>>>>>> origin/claude/w-site-pages
+script bytes: 2534333
 ok   stage not set, form: 503 {"ok":false,"code":"not-connected"}
 ok   nothing counted when refused: []
 ok   preview send: 200 {"ok":true,"notice":"Thank you. We have your message.","receipt":{"formId":"contact","submissionId":"proof-0001","at":"2
@@ -12,10 +8,5 @@ ok   other site: 403 {"ok":false}
 ok   click in preview: 204 
 ok   unknown event: 422 {"ok":false}
 ok   preview sends are kept apart, marked TEST: ["TEST contact_request_sent|product=insurance-brokers|language=en 1","TEST marketing_start_clicked|language=ar 1"]
-ok   longest Arabic message: 200 {"ok":true,"notice":"Thank you. We have your message and will reply soon.","receipt":{"formId":"contact","submissionId":
-ok   a forged subject: 422 {"ok":false,"code":"invalid-input"}
-ok   a huge body: 400 {"ok":false,"code":"invalid-input"}
-ok   a long click id: 422 {"ok":false}
-ok   one connection over the limit: 429 {"ok":false,"code":"too-many"}
 ok   20 at once, one repeat, one Arabic: ["marketing_start_clicked|language=ar 1","marketing_start_clicked|language=en 20"]
 all passed

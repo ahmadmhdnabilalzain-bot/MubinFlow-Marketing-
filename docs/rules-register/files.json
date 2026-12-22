@@ -35477,30 +35477,6 @@
    ]
   },
   {
-   "id": "packages/site-deploy/src/adapters/cloudflare-site.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "/** A counting fault never undoes a delivered enquiry. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/site-deploy/tests/cloudflare-site.test.ts"
-   ]
-  },
-  {
-   "id": "packages/site-deploy/src/adapters/cloudflare-site.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "/** A counting fault never undoes a delivered enquiry. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/site-deploy/tests/cloudflare-site.test.ts"
-   ]
-  },
-  {
    "id": "packages/site-deploy/src/adapters/sftp.ts",
    "rules": 1,
    "kinds": "website",
