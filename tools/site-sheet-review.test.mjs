@@ -22,7 +22,7 @@ test('the sample line carries no claim, has a gloss, is gated', async () => {
   const [web] = (await made()).body.register.channels;
   assert.notEqual(web.sampleLine, FACTS.concept.headline.ar);
   assert.match(web.whereAndWhy, /Sample line in English: "/);
-  assert.ok(gated.includes('sheet-sample'));
+  assert.ok(gated.includes('sheet-lines'));
 });
 
 test('a mixed audience, other channels, no placeholder', async () => {

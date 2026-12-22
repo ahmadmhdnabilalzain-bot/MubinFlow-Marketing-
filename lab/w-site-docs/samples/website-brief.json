@@ -24,7 +24,38 @@
       {
         "by": "marketing-strategist",
         "verdict": "agree",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "note": "agree. Checked against client-brief v9 and website-concept v33: both live products and actions, two separate goals, About Vision as an aim, exact footer, v9 bans. My two v2 notes are met: Marketing screens are in proof and legal text is marked re-edited. No signed marketing strategy exists; the brief says so. The notes below do not hold the document.",
+        "points": [
+          {
+            "id": "start-measure",
+            "text": "The second goal's measure says how it is kept apart, not what is counted. Say: clicks on Start MubinFlow - Marketing that open the client app, counted from the site. Count completed starts too only if the app can report them.",
+            "rule": "A measure names what is counted",
+            "kind": "note",
+            "section": "goals"
+          },
+          {
+            "id": "audience-need",
+            "text": "The first need is our positioning line. State the need: see in seconds a complete system for their sector and reach it in one step. Frame the second audience as brokerage teams judging how it serves their staff and clients.",
+            "rule": "An audience need states what the visitor wants, not our positioning",
+            "kind": "note",
+            "section": "audienceAndProof"
+          },
+          {
+            "id": "internal-detail",
+            "text": "The Marketing proof line shows a role id and a repository folder path in a document the client approves. Say 'agency' and '8 demo screen captures, fictional data, 2026-12-21'; keep the path in the hand-off.",
+            "rule": "4bn: the client is not shown how the work was made",
+            "kind": "note",
+            "section": "audienceAndProof"
+          },
+          {
+            "id": "concept-state",
+            "text": "Home's sections come from website-concept v33, which reads 'in review'. If the concept changes before its sign-off, re-read the Home row against the signed version before the client approves this brief.",
+            "rule": "Built from names versions the reader can rely on",
+            "kind": "note",
+            "section": "pages"
+          }
+        ]
       }
     ],
     "signOff": {
@@ -35,9 +66,33 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T05:06:31.992+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T05:16:41.679+04:00 through the signoff command"
     },
     "openItems": [
+      {
+        "item": "Second goal: state what is counted: clicks on Start MubinFlow - Marketing that open the client app, counted from the site. Count completed starts only if the app can report them. Keep apart from contact requests.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "start-measure"
+      },
+      {
+        "item": "Reword both needs as the visitor's: see in seconds a complete system for their sector and reach it in one step; brokerage teams judge how it serves their staff and clients.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "audience-need"
+      },
+      {
+        "item": "Before the client is shown this brief: in the Marketing proof line replace the role id and folder path with 'agency' and '8 demo screen captures, fictional data, 2026-12-21'. Keep the path in the hand-off.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "internal-detail"
+      },
+      {
+        "item": "Before the client approves this brief: check the Home row against the signed website-concept. The reviewer read v33 as in review; if the signed version differs, correct the row in a new version.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "concept-state"
+      },
       {
         "item": "Default language English is our assumption: please confirm.",
         "owner": "client",
@@ -385,6 +440,46 @@
         "version": 2,
         "text": "Privacy and Terms sections say 'text as filed' while their purpose says it is re-edited for language. Say 'as filed, re-edited for language only' so the build does not paste the old text.",
         "rule": "Amendment 8: Privacy and Terms re-edited for language only",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "start-measure",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "The second goal's measure says how it is kept apart, not what is counted. Say: clicks on Start MubinFlow - Marketing that open the client app, counted from the site. Count completed starts too only if the app can report them.",
+        "rule": "A measure names what is counted",
+        "kind": "note",
+        "section": "goals",
+        "state": "recorded"
+      },
+      {
+        "id": "audience-need",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "The first need is our positioning line. State the need: see in seconds a complete system for their sector and reach it in one step. Frame the second audience as brokerage teams judging how it serves their staff and clients.",
+        "rule": "An audience need states what the visitor wants, not our positioning",
+        "kind": "note",
+        "section": "audienceAndProof",
+        "state": "recorded"
+      },
+      {
+        "id": "internal-detail",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "The Marketing proof line shows a role id and a repository folder path in a document the client approves. Say 'agency' and '8 demo screen captures, fictional data, 2026-12-21'; keep the path in the hand-off.",
+        "rule": "4bn: the client is not shown how the work was made",
+        "kind": "note",
+        "section": "audienceAndProof",
+        "state": "recorded"
+      },
+      {
+        "id": "concept-state",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "Home's sections come from website-concept v33, which reads 'in review'. If the concept changes before its sign-off, re-read the Home row against the signed version before the client approves this brief.",
+        "rule": "Built from names versions the reader can rely on",
         "kind": "note",
         "section": "pages",
         "state": "recorded"
