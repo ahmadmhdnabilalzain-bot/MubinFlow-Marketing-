@@ -4,6 +4,7 @@
 // by Nano Banana 3 on fal, the approvals matrix and the durable zip.
 // The host-prod runner loads this when MARKETING_SOCIAL_MODEL is set
 // and hands the ports to `RunnerWiring.social`. Run under tsx.
+import fs from 'node:fs';
 import path from 'node:path';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
@@ -18,6 +19,11 @@ import { filesOfOrder } from './social-motion-files.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
 import { briefForAll, commentPorts }
   from './social-comment-ports.mjs';
+import { buyerGaps, drafter, positionedBrief }
+  from './social-buyer-profile.mjs';
+import { jobDir } from './social-pictures.mjs';
+import { writeBrief } from './social-order-text.mjs';
+import { withUsage } from './usage.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
@@ -51,13 +57,16 @@ export async function socialOrderWiring({ records, profile = records, model,
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
-  // nothing is written before the buyer is known (4zd)
-  requirePositioning = !given }) {
+  // the parts of the buyer nobody gave: researched and drafted by the
+  // marketing strategist (a test's own `positioner` stands in)
+  positioner,
+  // the reader of a client's comment (a test's own stands in)
+  sorter }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
-  const { sdkSession, doorSession, runnerSocialAgents } = await import(
-    runner);
+  const { sdkSession, doorSession, runnerSocialAgents,
+    runnerPositioningResearch } = await import(runner);
   const { recordsPorts } = await import(store);
   const runnerAgents = given ?? runnerSocialAgents({ root,
     session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
@@ -79,11 +88,31 @@ export async function socialOrderWiring({ records, profile = records, model,
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
   // every seat of a piece reads the client's one profile (4zq)
-  const briefOf = briefForAll(records, async (c, o) => briefWithProfile(
+  const all = briefForAll(records, async (c, o) => briefWithProfile(
     profile, c, await briefWithBrand(records, c, o, await signed(c, o))),
   profile);
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
+  const research = async (i) => runnerPositioningResearch({ root, model,
+    session: doorSession(sdkSession(), { model, estimateUsd: 0.3 }),
+    limits: { maxTurns: 24, maxSeconds: 300, maxCostMicros: 900_000 } })(i);
+  // a paid draft is metered under the order's job like every seat
+  const draftFor = (c, o, brief) => positioner ?? (given ? undefined
+    : async (asked) => {
+      const job = jobName(o);
+      fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
+      writeBrief(jobsRoot, o, brief, new Date().toISOString().slice(0, 10));
+      return withUsage({ job, step: 'social-positioning', order: o,
+        role: 'marketing-strategist', service: 'social-content',
+        root: jobsRoot }, () => drafter({ ask: claudeAsk, research,
+        brief })(asked));
+    });
+  // who buys is known to every seat, drafted when nobody said (4zd)
+  const briefOf = async (c, o) => {
+    const brief = await all(c, o);
+    return positionedBrief({ records, profile, client: c, order: o, brief,
+      draft: draftFor(c, o, brief) });
+  };
   const said = commentPorts({ records, profile, ask: claudeAsk, briefOf, base,
     jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
@@ -104,9 +133,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     // client or the maker
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
-    requirePositioning,
-    saidOf: async (c, o) => (await records.list('social-acts',
-      `${c}/${o}/`)).map((x) => x.value.text).filter(Boolean),
+    ...(sorter || !given ? { sorter: sorter ?? said.sort } : {}),
     proof: proof === true, ...(draw ? { draw } : {}),
     ...(trial ? { trial } : {}), ...(peopleDoor ? { peopleDoor } : {}),
     // the client's own files, kept on the order form (pu-file-door)
@@ -119,6 +146,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     watchFor: said.watchFor,
     job: jobName });
   return { ports: { ...recordsPorts(records, seams),
+    buyerGaps: async (c, o) => buyerGaps(profile, c, await all(c, o)),
     ...(given ? {} : { comments: said.comments,
       directions: said.directions }) }, agents };
 }

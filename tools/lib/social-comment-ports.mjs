@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { judgeNotes } from './app-lessons.mjs';
 import { briefWith, liveWishes, readBook } from './client-wishes.mjs';
-import { fileComment, repliesOf, takeComment, unreadComments }
+import { COMMENTS, fileComment, repliesOf, takeComment, unreadComments }
   from './comment-take.mjs';
+import { readComment } from './comment-reading.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { makeDirections } from './social-directions.mjs';
@@ -59,7 +60,19 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     return out && { row, answers: repliesOf(out),
       changesPiece: out.reading.changesPiece };
   };
+  // the one reading of a comment, for the maker: the one already filed,
+  // else read now by the same reader
+  const sort = async (client, order, words, piece) => {
+    const held = (await records.list(COMMENTS, `${client}/`))
+      .map((x) => x.value).find((x) => x.order === order
+        && x.words === words && x.reading?.ideaRefused !== undefined);
+    if (held) return held.reading;
+    return readComment({ model, comment: words, piece, service: 'social',
+      told: await briefOf(client, order),
+      ask: seat(client, 'account-manager', 'comment-read', order) });
+  };
   return {
+    sort,
     comments: {
       file: (row) => fileComment(records, row),
       /** Every unread comment of the client, in every service. */

@@ -18,7 +18,8 @@ export const MarketingDossierArea = z.enum(MARKETING_DOSSIER_AREAS);
 export type MarketingDossierArea = z.infer<typeof MarketingDossierArea>;
 
 export const MARKETING_DOSSIER_SOURCES = ["chat", "form", "document",
-  "link", "comment", "client-page", "brief", "owner"] as const;
+  "link", "comment", "client-page", "brief", "owner",
+  "research"] as const;
 
 export const MarketingDossierSource = z.strictObject({
   kind: z.enum(MARKETING_DOSSIER_SOURCES),

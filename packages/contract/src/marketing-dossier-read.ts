@@ -132,7 +132,9 @@ const whose = (f: MarketingDossierFact, product?: string) =>
 const where = (f: MarketingDossierFact) => f.source.kind === "document"
   ? `their document${f.source.page ? `, page ${f.source.page}` : ""}`
   : f.source.kind === "owner" ? "the owner"
-  : f.source.kind === "link" ? "a page they gave" : "their own words";
+  : f.source.kind === "link" ? "a page they gave"
+  : f.source.kind === "research" ? "our draft, confirmed by them"
+  : "their own words";
 
 /** A line as data: it can neither end the block nor open another. */
 export const marketingDossierData = (say: string) => say

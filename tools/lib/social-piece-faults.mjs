@@ -27,20 +27,32 @@ export function standInFaults(w, brief) {
 
 // "orders, stock and drivers": three or more named one after another
 const LIST = /(?:[\w-]+(?: [\w-]+)?, )+[\w-]+(?: [\w-]+)? and [\w-]+/g;
-const itemsOf = (t) => (t.match(LIST) ?? []).flatMap((x) =>
-  x.toLowerCase().split(/, | and /).map((i) => i.split(' ').at(-1)));
+const ARABIC_LIST = /(?:[^،.!؟\n]+، ?)+[^،.!؟\n]+? و\p{L}+/gu;
+const itemsOf = (t) => [
+  ...(t.match(LIST) ?? []).flatMap((x) => x.toLowerCase()
+    .split(/, | and /).map((i) => i.split(' ').at(-1))),
+  ...(t.match(ARABIC_LIST) ?? []).flatMap((x) => x.split(/، ?| و/)
+    .map((i) => i.trim().split(' ').at(-1).replace(/^ال/, '')))];
+
+const placesOf = (w, lang) => [w.design?.copy,
+  ...(w.design?.slides ?? [])]
+  .map((f) => Object.values(f?.[lang] ?? {}).join('. '))
+  .concat(w.caption?.[lang] ?? '').map((t) => t.toLowerCase());
+
+function listedTwice(places) {
+  // two places each holding a list, three of its names the same
+  const lists = places.map((t) => new Set(itemsOf(t)));
+  return places.filter((_, i) => lists.some((other, j) => i !== j
+    && [...lists[i]].filter((x) => other.has(x)).length >= 3));
+}
 
 /** The frames' and caption's words: the features are listed once only. */
 export function listFaults(w) {
-  const places = [w.design?.copy, ...(w.design?.slides ?? [])]
-    .map((f) => Object.values(f?.en ?? {}).join('. '))
-    .concat(w.caption?.en ?? '').map((t) => t.toLowerCase());
-  // two places each holding a list, three of its names the same
-  const lists = places.map((t) => new Set(itemsOf(t)));
-  const listing = places.filter((_, i) => lists.some((other, j) => i !== j
-    && [...lists[i]].filter((x) => other.has(x)).length >= 3));
-  return listing.length > 1 ? [`the list of features stands ${listing.length} `
-    + 'times (' + listing.map((t) => JSON.stringify(t.slice(0, 60)))
-      .join(', ') + '): once in a piece is enough, on one frame or in the '
-    + 'caption'] : [];
+  return ['en', 'ar'].flatMap((lang) => {
+    const listing = listedTwice(placesOf(w, lang));
+    return listing.length > 1 ? ['the list of features stands '
+      + `${listing.length} times (${listing.map((t) => JSON.stringify(
+        t.slice(0, 60))).join(', ')}): once in a piece is enough, on one `
+      + 'frame or in the caption'] : [];
+  });
 }

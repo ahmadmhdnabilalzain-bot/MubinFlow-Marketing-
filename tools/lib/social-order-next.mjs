@@ -36,16 +36,37 @@ function earlierLines(k, c, o, n) {
     const head = (was?.design?.copy?.en
       ?? was?.design?.copy?.ar)?.headline;
     const idea = was?.campaign?.idea;
-    if (idea) said.push(`The campaign idea, already chosen: ${
-      JSON.stringify(idea)}. Every piece carries it.`);
+    if (idea) said.push(`Piece ${i} stood on the idea ${
+      JSON.stringify(idea)}: this piece has an idea of its own.`);
     for (const no of was?.campaign?.refused ?? []) said.push(
       `The client passed over this idea, never come back to it: ${no}.`);
     if (caption) said.push(`Piece ${i} of this set said: ${
       JSON.stringify(caption)}${head ? `, under the headline ${
-      JSON.stringify(head)}` : ''}. Keep its one idea, from a new angle, on `
-      + 'a difference no earlier piece stood on.');
+      JSON.stringify(head)}` : ''}. Say something new, on a difference no `
+      + 'earlier piece stood on where the client has another.');
   }
   return said;
+}
+
+// each piece of the set gets an idea of its own, on a difference of its
+// own where the client has several: chosen one after another, each told
+// what the earlier ones took
+async function ideasOfSet(k, c, o, ns, comments) {
+  const lines = [];
+  const used = [];
+  const taken = [];
+  for (const i of ns) {
+    for (let p = 1; p <= i; p++) {
+      const was = k.saidBefore(c, o, `p${p}`)?.campaign;
+      if (was?.idea && !taken.includes(was.idea)) taken.push(was.idea);
+    }
+    const line = await k.chooseIdea?.(c, o, { id: `p${i + 1}`, used,
+      ...(comments.length ? { request: comments.join(' ') } : {}),
+      ...(taken.length ? { taken: [...taken] } : {}),
+      onIdea: (x) => { taken.push(x.line); used.push(x.difference); } });
+    if (line) lines.push({ n: i, line });
+  }
+  return lines;
 }
 
 /** The month (or one piece of it) written and vetted, before anything
@@ -63,11 +84,14 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   const notes = [...(one ? earlierLines(k, c, o, one.n) : []),
     ...(one?.comments ?? []).map(noteLine)];
   const brief = await k.briefOf(c, o);
-  // the set carries one idea: it is chosen before the first piece
-  const chosen = notes.some((x) => x.startsWith('The campaign idea'))
-    ? '' : await k.chooseIdea?.(c, o, { id: `p${(one?.n ?? 0) + 1}`,
-      passed: one?.comments?.join(' ') });
-  const seeds = [...seedLines(win), ...notes, ...(chosen ? [chosen] : [])];
+  // a comment may refuse a thing for good: sorted once, filed
+  for (const x of one?.comments ?? []) await k.sortOf?.(c, o, x);
+  // the ideas are chosen before a word is written
+  const chosen = await ideasOfSet(k, c, o, one ? [one.n]
+    : [...Array(n).keys()], one?.comments ?? []);
+  const lineOf = (i) => chosen.find((x) => x.n === i)?.line;
+  const seeds = [...seedLines(win), ...notes, ...chosen.map((x) => (one
+    ? x.line : `For piece ${x.n + 1} (${days[x.n]}): ${x.line}`))];
   const ask = async () => k.door('social-write', 'copywriter', c, o,
     async () => k.agents.write(brief, days, k.platform,
       await k.catFor(c, o), seeds, forms));
@@ -75,12 +99,15 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   const ws = one ? await keptAnswer(path.join(jobDir(k.jobsRoot,
     k.jobOf(o)), 'words', `${c}-${o}-p${one.n + 1}.json`),
   { brief: withoutScreens(brief), days, forms, seeds,
-    platform: k.platform }, ask) : await ask();
+    platform: k.platform }, ask) : await k.resume(c, o, 'month',
+    { brief: withoutScreens(brief), days, forms, seeds,
+      platform: k.platform }, ask);
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => k.wished(c, o, await k.tagged(c, o, await k.designed(c, o,
       await k.vetted(c, o, await k.fresh(c, o,
         gateCopy(w0, languagesOf(brief)), `p${(one?.n ?? i) + 1}`)),
-      undefined, `p${(one?.n ?? i) + 1}`, chosen))));
+      undefined, `p${(one?.n ?? i) + 1}`,
+      lineOf(one?.n ?? i) ?? ''))));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
   // (one piece alone makes its own, from the same invented person)
