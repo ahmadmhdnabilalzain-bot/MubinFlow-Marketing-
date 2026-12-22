@@ -27,7 +27,7 @@ async function Value({ label, value, hint }: { label: string;
   return <div data-testid="dns-value" className={"flex items-center "
     + "justify-between gap-3 rounded-app-control bg-app-sunken px-3 py-2"}>
     <div className="min-w-0"><p className="app-t-caption m-0">{label}</p>
-      <p className="app-t-body m-0 break-all">
+      <p className="app-t-body m-0 [overflow-wrap:anywhere]">
         <bdi dir="ltr" className="font-mono">{value}</bdi></p>
       {hint ? <p className="app-t-caption m-0">{hint}</p> : null}</div>
     <CopyButton value={value} what={label} labels={labels} /></div>;

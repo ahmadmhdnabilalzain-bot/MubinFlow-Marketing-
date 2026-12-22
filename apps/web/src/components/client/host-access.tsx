@@ -31,7 +31,7 @@ async function Outcome({ code, rights }: { code: string;
     data-code={code} className={"app-t-body mb-4 rounded-app-control px-4 "
       + `py-3 ${ok ? "bg-app-ok-wash text-app-ok"
         : "bg-app-bad-wash text-app-bad"}`}>
-    {has(key) || has(`${key}.1`)
+    {has(key)
       ? say(key, { rights: `\u2068${names.join(", ")}\u2069` })
       : say("outcome.other")}</p>;
 }

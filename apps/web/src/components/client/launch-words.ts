@@ -10,12 +10,12 @@ export async function launchWords(part: "access" | "domain") {
   const one = (key: string, v?: Values) =>
     t(key as never, v as never) as string;
   const has = (key: string) => t.has(key as never);
+  /** A plain string, or its numbered parts joined. */
   const say = (key: string, v?: Values): string => {
-    const parts: string[] = [];
-    for (let i = 1; has(`${key}.${i}`); i += 1) {
-      parts.push(one(`${key}.${i}`, v));
-    }
-    return parts.length ? parts.join(" ") : one(key, v);
+    const raw: unknown = t.raw(key as never);
+    return raw !== null && typeof raw === "object"
+      ? Object.keys(raw).map((i) => one(`${key}.${i}`, v)).join(" ")
+      : one(key, v);
   };
   return { say, has };
 }
