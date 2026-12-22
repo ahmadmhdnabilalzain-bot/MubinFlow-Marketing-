@@ -5,9 +5,16 @@
 import { siteApproval } from '../site-approval.mjs';
 import { keyOf } from './inputs.mjs';
 
-/** True when the client has approved the copy as it now stands. */
-export const approvedCopy = (order) =>
-  siteApproval(order).approved.includes('website-copy');
+const COPY = 'website-copy';
+
+/** True when the client's typed approval is the last word on the copy:
+ * the order's signed list also holds our own seats' sign-offs. */
+export function approvedCopy(order) {
+  const last = (order.records ?? []).findLast((r) => r.artifact === COPY
+    && (r.kind === 'make' || (r.kind === 'sign-off' && r.typed)));
+  return last?.kind === 'sign-off'
+    && siteApproval(order).approved.includes(COPY);
+}
 
 const gone = (c) => `website-copy legalChanges: ${c.page} (${c.language}): `
   + `the filed text no longer holds "${c.from}"`;
