@@ -12683,34 +12683,6 @@
    }
   },
   {
-   "match": "skills/copywriter/frameworks/ad-script-craft.md",
-   "services": [
-    "social-campaigns",
-    "social-content"
-   ],
-   "byName": true,
-   "in": {
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": "skills/copywriter/frameworks/ad-script-fields.md",
-   "services": [
-    "social-campaigns",
-    "social-content"
-   ],
-   "byName": true,
-   "in": {
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "skills/copywriter/library/l8/ad-script-shapes.md",
    "services": [
     "website",
@@ -12871,6 +12843,34 @@
    "match": "skills/generation-specialist/SKILL.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-craft.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-fields.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   }
  ]
 }
