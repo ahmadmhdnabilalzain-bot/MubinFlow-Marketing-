@@ -21,7 +21,7 @@ measured.
 - HANDOVER to current state (archive the day's log); close survey gap via
   ingest; register regenerated; LEDGER 4yn: client timeline (owner)
 
-Ingest journal: 181 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 191 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 

@@ -2659,22 +2659,22 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"3b66cb8f4a",
+   "hash":"d00977a2cc",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[
    [1,1,"Playbook: social post and carousel"],
    [7,2,"Trigger"],
    [16,2,"Inputs"],
-   [23,2,"Steps"],
-   [79,2,"Decision points"],
-   [92,2,"Size and the bar to beat"],
-   [111,2,"Quality gate"],
-   [119,2,"Output"],
-   [127,2,"Failure modes"],
-   [139,2,"Effort"],
-   [144,2,"Choosing"],
-   [158,2,"More traps"]
+   [24,2,"Steps"],
+   [80,2,"Decision points"],
+   [93,2,"Size and the bar to beat"],
+   [112,2,"Quality gate"],
+   [120,2,"Output"],
+   [128,2,"Failure modes"],
+   [140,2,"Effort"],
+   [145,2,"Choosing"],
+   [159,2,"More traps"]
   ]},
   {"file":
    "template-system.md",

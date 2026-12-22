@@ -20,7 +20,7 @@ token is counted as four characters unless a line says it was measured.
 - ar-viewer: the build unpacks Draco and meshopt models
 - Move Sonnet and Opus seats to 5.6 (4yr)
 
-Ingest journal: 458 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 461 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 

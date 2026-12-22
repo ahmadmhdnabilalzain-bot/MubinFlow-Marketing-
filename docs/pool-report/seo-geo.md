@@ -20,7 +20,7 @@ token is counted as four characters unless a line says it was measured.
 - HANDOVER to current state (archive the day's log); close survey gap via
   ingest; register regenerated; LEDGER 4yn: client timeline (owner)
 
-Ingest journal: 35 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 36 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
