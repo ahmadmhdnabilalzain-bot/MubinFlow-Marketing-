@@ -6,6 +6,7 @@ import { createFormHandler } from "@payroll/marketing-site-forms";
 import type { Doors, InboxPort, SubmitAnswer }
   from "@payroll/marketing-site-forms";
 import type { D1 } from "../d1-count";
+import type { Keys } from "../seal";
 import { d1Held, holdingInbox, retryHeld } from "../hold";
 import { mailDoor, type MailEnv } from "./cloudflare-mail";
 import { beat, readiness } from "./form-ready";
@@ -16,17 +17,27 @@ export type Limit = { limit(o: { key: string }):
 /** Only an explicit "preview" drops enquiries: a live site whose stage
  * was left unset refuses them instead of losing them. */
 export type Env = MailEnv & { COUNTS: D1; STAGE?: "live" | "preview";
-  LIMIT?: Limit };
+  LIMIT?: Limit;
+  /** The site-wide cap of counted clicks: no address is used. */
+  CLICKS?: Limit;
+  /** KV: one key per held request (seal.ts). */
+  HOLD_KEYS?: Keys };
 export type MailOf = (env: Env) => InboxPort | undefined;
 export type FormConfig = { id: string; client?: string };
 
-/** The connection's address goes to the limiter and nowhere else. Each
- * `use` has its own allowance. */
-export async function limited(req: Request, env: Env, use = ""):
-  Promise<boolean> {
+/** The connection's address goes to the form's limiter and nowhere
+ * else, as the Privacy page says of sending the form. */
+export async function limited(req: Request, env: Env): Promise<boolean> {
   if (!env.LIMIT) return false;
-  const key = use + (req.headers.get("cf-connecting-ip") ?? "unknown");
+  const key = req.headers.get("cf-connecting-ip") ?? "unknown";
   return !(await env.LIMIT.limit({ key })).success;
+}
+
+/** Counted clicks are capped for the whole site: nothing of the
+ * visitor's is read. */
+export async function busy(env: Env): Promise<boolean> {
+  return env.CLICKS
+    ? !(await env.CLICKS.limit({ key: "click:site" })).success : false;
 }
 
 const worker = () => {
@@ -43,9 +54,9 @@ function doorsFor(env: Env, mailOf: MailOf): Doors | undefined {
   if (env.STAGE === "preview") return { cap, clock, inbox: {
     deliver: async () => ({ ok: true, ref: "preview" }) } };
   const mail = env.STAGE === "live" && env.LIMIT ? mailOf(env) : undefined;
-  if (!mail) return undefined;
-  return { cap, clock, inbox: holdingInbox(d1Held(env.COUNTS), mail,
-    Date.now) };
+  if (!mail || !env.HOLD_KEYS) return undefined;
+  return { cap, clock, inbox: holdingInbox(
+    d1Held(env.COUNTS, env.HOLD_KEYS), mail, Date.now) };
 }
 
 /** The visitor's clock never counts: the page says only how long the
@@ -80,7 +91,10 @@ export async function runHeld(config: FormConfig, env: Env,
   mailOf: MailOf = mailDoor) {
   const mail = mailOf(env) ?? { deliver: async () => ({ ok: false,
     code: "not-connected", message: "sending is off" }) } as InboxPort;
-  await retryHeld(d1Held(env.COUNTS), { mail, cap: worker(),
-    client: config.client ?? "site" }, Date.now());
+  if (env.HOLD_KEYS) {
+    await retryHeld(d1Held(env.COUNTS, env.HOLD_KEYS), { mail,
+      cap: worker(), client: config.client ?? "site",
+      alertTo: env.SITE_FORM_INBOX }, Date.now());
+  }
   await beat(env.COUNTS, Date.now());
 }

@@ -11,6 +11,7 @@ const DAY = 86_400_000;
 
 function memory() {
   const rows = new Map<string, Held & { at: number }>();
+  const warned = new Set<string>();
   const store: HeldStore = {
     add: async (n, at) => { if (!rows.has(n.idempotencyKey)) rows.set(
       n.idempotencyKey, { id: n.idempotencyKey, tries: 0, note: n, at }); },
@@ -20,6 +21,9 @@ function memory() {
       for (const r of rows.values()) if (r.at < before) rows.delete(r.id);
     },
     list: async () => [...rows.values()],
+    overdue: async (before) => [...rows.values()]
+      .filter((r) => r.at < before && !warned.has(r.id)).map((r) => r.id),
+    warned: async (ids) => { for (const id of ids) warned.add(id); },
   };
   return { rows, store };
 }
@@ -66,4 +70,27 @@ describe("the 7-day hold", () => {
     expect(m.rows.size).toBe(0);
     expect(KEEP_MS).toBeLessThan(7 * DAY);
   });
+  test("at 5 days our team is told once, without what was typed",
+    async () => {
+      const m = memory();
+      const sent: InboxNote[] = [];
+      let up = false;
+      const port: InboxPort = { deliver: async (_c, _k, n) => {
+        if (n.subject === "s") return { ok: false, code: "x", message: "" };
+        if (up) sent.push(n);
+        return up ? { ok: true, ref: "m" }
+          : { ok: false, code: "x", message: "" };
+      } };
+      const to = { mail: port, cap: {}, client: "demo",
+        alertTo: "team@demo.example" };
+      await holdingInbox(m.store, port, () => 0).deliver({}, "demo", note);
+      await retryHeld(m.store, to, 4 * DAY);
+      await retryHeld(m.store, to, 5 * DAY + 1);
+      up = true;
+      await retryHeld(m.store, to, 5 * DAY + 2);
+      await retryHeld(m.store, to, 5 * DAY + 3);
+      expect(sent.map((n) => n.to)).toEqual(["team@demo.example"]);
+      expect(sent[0]!.text).toContain("1 form request");
+      expect(sent[0]!.text).not.toContain("t\n");
+    });
 });

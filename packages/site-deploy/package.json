@@ -13,7 +13,6 @@
   "dependencies": {
     "@payroll/contract": "workspace:*",
     "@payroll/marketing": "workspace:*",
-    "@payroll/marketing-connect-email": "workspace:*",
     "@payroll/marketing-site-forms": "workspace:*"
   },
   "devDependencies": {
