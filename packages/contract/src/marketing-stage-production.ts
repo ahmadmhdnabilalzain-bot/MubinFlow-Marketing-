@@ -113,13 +113,15 @@ import {
   MarketingWebsiteCopy,
 } from "./marketing-art-website-copy";
 import {
-  MARKETING_CARD_PREVIEW_HEADER,
-  MARKETING_CARD_PREVIEW_SECTIONS,
   MARKETING_CONCEPT_CARDS_HEADER,
   MARKETING_CONCEPT_CARDS_SECTIONS,
-  MarketingCardPreview,
   MarketingConceptCardsDoc,
 } from "./marketing-art-concept-cards";
+import {
+  MARKETING_CARD_PREVIEW_HEADER,
+  MARKETING_CARD_PREVIEW_SECTIONS,
+  MarketingCardPreview,
+} from "./marketing-art-card-preview";
 import {
   MARKETING_CONCEPT_PREVIEW_HEADER,
   MARKETING_CONCEPT_PREVIEW_SECTIONS,

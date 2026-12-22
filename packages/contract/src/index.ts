@@ -24,6 +24,7 @@ export * from "./marketing-art-brand-guidelines";
 export * from "./marketing-art-budget-allocation";
 export * from "./marketing-art-business-kit";
 export * from "./marketing-art-campaign-build";
+export * from "./marketing-art-card-preview";
 export * from "./marketing-art-client-brief";
 export * from "./marketing-art-client-report";
 export * from "./marketing-art-client-update";

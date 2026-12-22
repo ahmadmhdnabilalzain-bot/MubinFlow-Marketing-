@@ -347,7 +347,7 @@ async function judged(dir, c, r, e, k, a, callId, order) {
     units: a.units, requestId: a.requestId, basis: "reported", order,
     callId, outcome: "breach", status: 200, door: { ...recordOf(k),
       breach: faults } }));
-  throw new RuleBreach(k.agent, faults);
+  throw new RuleBreach(k.agent, faults, text);
 }
 
 /** What a call that went wrong cost, as far as can be told: a 5xx,

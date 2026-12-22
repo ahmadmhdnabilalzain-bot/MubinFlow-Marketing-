@@ -46,7 +46,7 @@ export function preflight(order, models) {
     usd: fresh }, { call: 'blind ranking', model: models.cd, usd: rank }];
   const one = calls.reduce((n, c) => n + c.usd, 0);
   return { sheetBytes: sheet.bytes, calls, oneRoundUsd: round(one),
-    worstCaseUsd: round(one * MAX_ROUNDS) };
+    worstCaseUsd: round(round(one) * MAX_ROUNDS) };
 }
 const round = (n) => Math.round(n * 1e4) / 1e4;
 

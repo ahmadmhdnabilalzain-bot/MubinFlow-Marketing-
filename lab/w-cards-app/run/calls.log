@@ -1,0 +1,39 @@
+2026-12-21T22:21:15.685Z 8594 start ask writer-or-rank
+2026-12-21T22:21:15.687Z 8594 start ask writer-or-rank
+2026-12-21T22:21:15.687Z 8594 start ask writer-or-rank
+2026-12-21T22:21:15.688Z 8594 done ask writer-or-rank
+2026-12-21T22:21:15.688Z 8594 done ask writer-or-rank
+2026-12-21T22:21:15.688Z 8594 done ask writer-or-rank
+2026-12-21T22:21:15.747Z 8594 start ask writer-or-rank
+2026-12-21T22:21:15.747Z 8594 done ask writer-or-rank
+2026-12-21T22:21:16.859Z 8594 start image 916
+2026-12-21T22:21:16.893Z 8594 start image 765
+2026-12-21T22:21:16.918Z 8594 start image 43
+2026-12-21T22:21:16.921Z 8594 start image 853
+2026-12-21T22:21:16.951Z 8594 start image 171
+2026-12-21T22:21:19.863Z 8594 done image 916
+2026-12-21T22:21:20.047Z 8594 start read card-b-2
+2026-12-21T22:21:20.047Z 8594 done read card-b-2
+2026-12-21T22:21:22.893Z 8594 done image 765
+2026-12-21T22:21:23.053Z 8594 start read card-s-3
+2026-12-21T22:21:23.053Z 8594 done read card-s-3
+2026-12-21T22:21:34.114Z 9327 start image 171
+2026-12-21T22:21:34.150Z 9327 start image 853
+2026-12-21T22:21:34.156Z 9327 start image 43
+2026-12-21T22:21:52.117Z 9327 done image 171
+2026-12-21T22:21:52.250Z 9327 start read card-s-1
+2026-12-21T22:21:52.254Z 9327 done read card-s-1
+2026-12-21T22:21:55.151Z 9327 done image 853
+2026-12-21T22:21:55.312Z 9327 start read card-p-1
+2026-12-21T22:21:55.312Z 9327 done read card-p-1
+2026-12-21T22:21:58.155Z 9327 done image 43
+2026-12-21T22:21:58.308Z 9327 start read card-p-2
+2026-12-21T22:21:58.308Z 9327 done read card-p-2
+2026-12-21T22:27:48.299Z 9327 start expand
+2026-12-21T22:27:58.163Z 9327 done expand {"ok":false,"code":"failed","message
+2026-12-21T22:29:27.280Z 15362 start expand
+2026-12-21T22:29:36.640Z 15362 done expand {"ok":false,"code":"failed","messag
+2026-12-21T22:32:29.300Z 17277 start expand
+2026-12-21T22:32:38.735Z 17277 done expand {"ok":false,"code":"failed","messag
+2026-12-21T22:33:36.362Z 17553 start expand
+2026-12-21T22:33:49.795Z 17553 done expand {"ok":false,"code":"failed","messag

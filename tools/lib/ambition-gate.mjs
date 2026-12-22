@@ -29,8 +29,15 @@ const PARTS = 'dots?|marks?|labels?|icons?|gaps?|lines?|rules?|corners?|'
   + 'radius|captions?|text|type|letters?|caps|screens?|buttons?|badges?|'
   + 'arrows?|shadows?|motions?|movements?|steps?|chips?|tags?|figures?';
 const IS_SMALL = new RegExp('\\b(?:is|are|as|being|be|was)\\s+(?:just\\s+|'
-  + `only\\s+)?(?:an?\\s+)?(?:${SIZE})\\b(?!\\s+(?:[\\w-]+\\s+)?(?:${
-    PARTS})\\b)`, 'gi');
+  + `only\\s+)?(?:an?\\s+)?(?:${SIZE})\\b`, 'gi');
+// the exemption: a part's name follows (not as the start of a compound)
+// and the subject is itself a part, never the client or its work
+const PART_AFTER = new RegExp(
+  `^\\s+(?:[\\w-]+\\s+)?(?:${PARTS})(?![\\w-])`, 'i');
+const PART_SUBJECT = new RegExp('^[\\s>*_#"\'`-]*(?:(?:the|a|an|each|every|'
+  + 'its|one|this|that|our|and|but|so)\\s+)*(?:[\\w\'’-]+[*_]*\\s+){0,2}?'
+  + `(?:${PARTS})(?![\\w-])[*_"'\`]*(?:\\s+(?:on|in|at|of|beside|under|`
+  + 'over|above|below|by|next to)\\s.*)?\\s*$', 'i');
 const JUST_A = /\b(?:just|only|merely|simply) an? [\w-]+/gi;
 const LOWERS = [/good enough/i, /does(?:n't| not) (?:need|deserve)/i,
   /\b(?:no|not|n't) need (?:a |any |for )?(?:premium|top|high|pro)/i,
@@ -73,14 +80,22 @@ export function ambitionOf(text) {
   return (end < 0 ? rest : rest.slice(0, end)).trim();
 }
 
-function hitsOf(re, line, cue) {
+function hitsOf(re, line, cue, exempt = () => false) {
   const out = [];
   for (const m of line.matchAll(re)) {
-    if (!cue.test(line.slice(Math.max(0, m.index - 40), m.index))) {
+    if (!cue.test(line.slice(Math.max(0, m.index - 40), m.index))
+      && !exempt(line, m)) {
       out.push(m[0]);
     }
   }
   return out;
+}
+
+/** "X is a small Y" where X and Y are both parts of a page. */
+function aboutAPart(line, m) {
+  const subject = line.slice(0, m.index).split(/[.,;:!?()—–]/).at(-1);
+  return PART_AFTER.test(line.slice(m.index + m[0].length))
+    && PART_SUBJECT.test(subject);
 }
 
 /** The words around a refused phrase, to name the sentence (the run
@@ -99,7 +114,8 @@ export function sizeFaults(text, where = 'the text') {
   for (const line of String(text ?? '').split('\n')) {
     const audience = AUDIENCE_LINE.test(line);
     const found = audience ? [] : [
-      ...hitsOf(SIZED, line, AUDIENCE), ...hitsOf(IS_SMALL, line, NEGATED),
+      ...hitsOf(SIZED, line, AUDIENCE),
+      ...hitsOf(IS_SMALL, line, NEGATED, aboutAPart),
       ...hitsOf(JUST_A, line, /$^/),
       ...hitsOf(AR_SIZED, line, AR_AUDIENCE),
       ...hitsOf(AR_JUST, line, /$^/)];
