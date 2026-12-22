@@ -5,7 +5,8 @@
  * form is added here when a headline brings it. */
 const ONE_PERSON = /(?:تؤديه|تؤديها|تديره|تديرها)(?![\u0621-\u065F])/;
 /** An imperative to one person that opens the line. */
-const ONE_ORDER = /^(?:شاهد|اكتشف|اطلب|ابدأ|احجز|تعرّف|تعرف)(?![\u0621-\u065F])/;
+const ONE_ORDER = new RegExp('^(?:شاهد|اكتشف|اطلب|ابدأ|احجز|تعرف|تعرّف)'
+  + '(?![\\u0621-\\u065F])');
 /** A plural-of-address ending. */
 const PLURAL = /(?:وا|ون|ونه|ونها|كم|وه)$/;
 
