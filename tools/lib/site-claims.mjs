@@ -44,8 +44,8 @@ const row = (id, claim, evidence) => ({ id, claim: claim.slice(0, 200),
   type: 'fact', evidence, checked: today(), confidence: 'confirmed',
   status: 'supported', approver: 'client' });
 
-/** The body with a row for each claim a filed source states, cited by its page. The
- * concept's own claim, c1, stays as it was. */
+/** The body with a row for each claim a filed source states, cited by
+ * its page. The concept's own claim, c1, stays as it was. */
 export function withClaims(f, body) {
   const rows = list(body.claimsList).filter((c) => c.id === 'c1');
   let last = 1;
@@ -54,7 +54,8 @@ export function withClaims(f, body) {
     const product = productOf(f, name);
     if (LEGAL.test(page.heading)) return page;
     const found = sentences(page.english.split(/^-{3,}$/m)[0]).map((s) =>
-      [s, product ? sourceOf(f, product, s) : plainSource(f, s)]).filter(([, source]) => source);
+      [s, product ? sourceOf(f, product, s) : plainSource(f, s)])
+      .filter(([, source]) => source);
     const ids = found.map(([s, source]) => {
       last += 1;
       const id = `c${last}`;
