@@ -16,6 +16,11 @@ const appAt = (host) => (host?.app ? `client-app: ${GIVEN}` : CLIENT_APP);
 export const destinationOf = (p, host) => (p.kind === 'app' ? appAt(host)
   : `/contact?product=${slugOf(p.short).slice(1)}#form`);
 
+/** Where a plain enquiry button goes: the contact page, or the form
+ * itself on a site whose brief has no contact page. */
+export const enquiryAt = (f) => (list(f.pages)
+  .some((n) => /^contact/i.test(n)) ? '/contact' : '#form');
+
 /** The products whose actions the page carries, in button order. */
 export function actionsOn(name, f) {
   if (isHome(name)) return list(f.products).filter((p) => p.kind)
@@ -49,7 +54,7 @@ export function callsOf(name, f, en, ar) {
   const acts = actionsOn(name, f);
   const first = { label: { en: t(en.ctaLabel), ar: t(ar.ctaLabelAr) },
     destination: acts[0] ? destinationOf(acts[0], f.host)
-      : /^contact/i.test(name) ? '/contact#form' : '/contact' };
+      : /^contact/i.test(name) ? '/contact#form' : enquiryAt(f) };
   return acts[1] ? [first, { label: { en: t(en.ctaLabel2),
     ar: t(ar.ctaLabel2Ar) }, destination: destinationOf(acts[1], f.host) }]
     : [first];
