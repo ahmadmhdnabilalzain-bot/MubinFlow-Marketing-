@@ -277,7 +277,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       if (!why.length) {
         // the words are sound: would a stranger understand and stop,
         // and would the buyer see their business and want it?
-        if (tries >= 2) return cur;
+        // the last words are read too, so none goes to pictures unread
+        if (tries >= 2) return (await buyerLook(c, o, cur, b), cur);
         const read = await buyerLook(c, o, cur, b);
         const cold = [...await coldLook(c, o, cur), ...buyerFaults(read)];
         if (!cold.length) return cur;
@@ -552,6 +553,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     },
     // the words of a change and nothing else: no picture is paid for, and
     // the change takes them up as they stand (4zd)
+    // what the buyer says of the words as they are kept now
+    async read(c, o, p) {
+      return buyerLook(c, o, written(c, o, p.id), await briefOf(c, o));
+    },
     async draft(c, o, p, request = p.request) {
       // asked again, the words are written anew
       const { w } = await rewritten(c, o, p, request, true);

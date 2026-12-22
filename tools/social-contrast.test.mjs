@@ -196,3 +196,23 @@ test('a draft nobody saw is never recorded as the client\'s refusal', () => {
   assert.deepEqual(w.campaign.refused, ['A']);
   assert.deepEqual(w.campaign.passedOver, ['A note under the mug']);
 });
+
+test('the words kept after the last repair are read by the buyer too',
+  async () => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'con-'));
+    const post = { kind: 'post', platform: 'instagram', day: '2027-01-04',
+      picture: 'A counter', campaign, caption: { en: 'Type it once.' } };
+    let reads = 0;
+    const seams = socialSeams({ base, platform: 'instagram',
+      jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
+      briefOf: async () => ({ business: 'K', sector: 'florist',
+        goals: 'orders', tone: 'warm', positioning: P }),
+      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+        repair: async (_b, p) => p, revise: async (_b, p) => p },
+      stranger: async () => null,
+      buyer: async () => (reads++, { memorable: false }),
+      pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
+      standIns: true });
+    await seams.makeSet('c', 'o-5', 1, '2026-12-28T08:00:00Z');
+    assert.ok(reads >= 3);
+  });

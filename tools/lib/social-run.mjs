@@ -40,6 +40,7 @@ export async function openRun({ records, folder, say, wiring = {},
     // the act's id is its moment: a second run never overwrites one
     act: (a) => ws.recordSocialAct(records, C, O,
       { ...a, id: `owner-${clock()}-${a.piece}` }, iso()),
+    read: async (id) => wired.ports.read(C, O, { id }),
     // the words of the change a piece waits for, before any picture
     draft: async (id) => {
       const rec = await records.get('social-order', `${C}/${O}`);

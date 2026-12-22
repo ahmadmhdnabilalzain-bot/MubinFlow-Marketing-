@@ -6,6 +6,7 @@
 //   node --import tsx tools/social-order-run.mjs next --spend
 //   node ... approve p1 | comment p1 "words" | script-approve p3
 //   node ... words p1 --spend   (the change in words only, no picture)
+//   node ... read p1 --spend    (the buyer's reading of the kept words)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
 import { lockRun } from './lib/run-lock.mjs';
@@ -30,17 +31,17 @@ const noneAsked = async () => {
 };
 const usage = (why) => { console.error(why); process.exit(2); };
 
-if (!['status', 'next', 'words', 'redraw', ...ACTS].includes(verb)) {
+if (!['status', 'next', 'words', 'read', 'redraw', ...ACTS].includes(verb)) {
   usage(`unknown: ${verb}`);
 }
-const PAID = ['next', 'words'];
+const PAID = ['next', 'words', 'read'];
 if (PAID.includes(verb) && !process.argv.includes('--spend')) {
   usage(`${verb} makes paid calls: add --spend`);
 }
 // the model is named by the environment, as on the host
 const model = process.env.MARKETING_SOCIAL_MODEL;
 if (PAID.includes(verb) && !model) usage('set MARKETING_SOCIAL_MODEL');
-if ([...ACTS, 'words', 'redraw'].includes(verb) && !piece) {
+if ([...ACTS, 'words', 'read', 'redraw'].includes(verb) && !piece) {
   usage(`${verb} needs a piece, as p1`);
 }
 const text = verb === 'script-edit' && extra
@@ -67,6 +68,7 @@ if (verb === 'words') {
   console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
     design: w.design, caption: w.caption }, null, 1));
 }
+if (verb === 'read') console.log(JSON.stringify(await run.read(piece)));
 if (verb === 'redraw') {
   console.log((await run.redraw(piece)).files.join(' '));
 }
