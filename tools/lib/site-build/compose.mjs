@@ -50,8 +50,11 @@ async function writeOne(t, ctx, check) {
 }
 
 /** A page sits in /en/ or /ar/: the shared files are named from the root. */
-const rootUrls = (html) => html.replace(
-  /((?:src|href|srcset)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
+export const rootUrls = (html) => html.replace(
+  /((?:src|href|srcset)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2')
+  // a block's own files (a model and its poster) are named there too
+  .replace(/data-mf-props='[^']*'/g, (m) => m.replace(/"assets\//g,
+    '"/assets/'));
 
 /** The root address sends a visitor to the English home. */
 function frontDoor(ctx) {

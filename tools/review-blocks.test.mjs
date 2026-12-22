@@ -8,7 +8,10 @@ import { blockSection } from './lib/site-build/blocks/index.mjs';
 import { filedOf } from './lib/site-build/blocks/filed.mjs';
 import { section } from './lib/site-build/layouts.mjs';
 import { parseCopy } from './lib/site-build/copy-parse.mjs';
+import { rootUrls } from './lib/site-build/compose.mjs';
 import { installFonts } from './lib/site-fonts.mjs';
+import { listed } from './lib/site-build/pages/product.mjs';
+import { englishTask } from './lib/site-copy-page.mjs';
 import { fontFaults } from './lib/site-qa-files.mjs';
 import { PRICES, PROOF, SECTIONS } from './fixtures/site-blocks-copy.mjs';
 
@@ -88,4 +91,24 @@ test('the font gate takes a direction\'s display pair, and no other', () => {
   page('@font-face{font-family:Other;src:url(/fonts/x.woff2)}');
   assert.match(fontFaults(dir, ['index.html']).join(), /family "other"/);
   assert.ok(fs.existsSync(path.join(dir, 'fonts/OFL-Bricolage-Grotesque.txt')));
+});
+
+test('a mounted block\'s files are named from the root', () => {
+  const out = rootUrls('<div data-mf-props=\'{"src":"assets/a.glb"}\'></div>');
+  assert.match(out, /"src":"\/assets\/a\.glb"/);
+});
+
+test('a product page sets a list section in its block, both languages', () => {
+  for (const [lang, id] of [['en', 'timeline'], ['ar', 'timeline']]) {
+    const html = listed(nodesOf(SECTIONS[id][lang]),
+      nodesOf(SECTIONS[id].en), { i: 0, lang, ctx: {} });
+    assert.match(html, /class="sec blk blk-timeline bk-c-precision"/);
+  }
+  const prose = nodesOf('## A\n\nText.');
+  assert.equal(listed(prose, prose, { i: 0, lang: 'en', ctx: {} }), null);
+});
+
+test('the writers are told the block shapes', () => {
+  const f = { concept: { headline: {} }, pages: [] };
+  assert.match(englishTask('Services', f), /- Name: what happens/);
 });

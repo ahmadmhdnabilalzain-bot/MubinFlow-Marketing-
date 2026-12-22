@@ -35,6 +35,6 @@ to{transform:rotateY(calc(var(--dir) * -14deg)) rotateX(5deg)}}
 .blk-object .bk-model{margin:0;background:var(--raised);
 border-radius:var(--bk-r);overflow:hidden}
 .blk-object .bk-view{position:relative;height:clamp(22rem,70vh,44rem)}
-.blk-object .bk-view>img{width:100%;height:100%;object-fit:contain;
+.blk-object .bk-view img{width:100%;height:100%;object-fit:contain;
 transform:none;border:0}
 .blk-object .bk-view>:not(img){width:100%;height:100%}

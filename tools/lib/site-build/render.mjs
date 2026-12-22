@@ -5,7 +5,8 @@ import path from 'node:path';
 import { arabicCss } from './arabic-css.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
-import { BLOCKS, blockCss } from './blocks/index.mjs';
+import { autoBlock, BLOCKS, blockCss } from './blocks/index.mjs';
+import { kindOf } from './pages/kind.mjs';
 import { indexFooter } from './blocks/footer.mjs';
 import { formSection } from './form.mjs';
 import { stageHero } from './stage.mjs';
@@ -181,6 +182,11 @@ const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
       urlOf(file)}">`;
   }).join('\n') : '');
 
+/** The blocks a page places: the plan's, or a product page's lists. */
+export const placedOn = (page, plan, ctx) => (kindOf(page, ctx)
+  === 'product' ? page.doc.en.sections.map(autoBlock).filter(Boolean)
+  : (plan?.sections ?? []).map((s) => s.layout));
+
 /** One page as a whole document. */
 export function renderPage(page, lang, plan, ctx) {
   const seo = page.copy.seo;
@@ -191,8 +197,8 @@ export function renderPage(page, lang, plan, ctx) {
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
-    blockCss((plan.sections ?? []).map((s) => s.layout), ctx.theme,
-      ctx.footer, ctx.direction),
+    blockCss(placedOn(page, plan, ctx), ctx.theme, ctx.footer,
+      ctx.direction),
     fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

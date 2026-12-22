@@ -13,7 +13,7 @@ import { uiWords } from './ui-words.mjs';
 import { themeOf } from './theme.mjs';
 import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
-import { formPageKey, linkFaults } from './render.mjs';
+import { formPageKey, linkFaults, placedOn } from './render.mjs';
 import { gateRounds } from './gate-rounds.mjs';
 import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
@@ -183,8 +183,7 @@ export async function buildSite(d) {
   if (fallbacks.length) return { ok: false, code: 'failed', cost,
     faults: fallbacks.map((f) => `design refused: ${f}`) };
   const direction = directionOf(d.concept, design.systemJson);
-  const placed = Object.values(plans).flatMap((p) => p.sections ?? [])
-    .map((s) => s.layout);
+  const placed = plan.pages.flatMap((p) => placedOn(p, plans[p.key], base));
   const forms = await materials(d.out, { theme, direction,
     count: formsFor(placed), ...d.formSize });
   const state = { cost, design, fallbacks, ctx: { ...base, theme,

@@ -86,3 +86,9 @@ export const BLOCK_SHAPES = 'A section may hold, under its paragraph, one '
   .filter((b) => !/the order/.test(b.copy))
   .map((b) => `- ${b.copy.replace(/^"## " heading, (optional )?paragraphs, /,
     '')};`).join('\n');
+
+/** The block a section of a page composed in code is set in: decided by
+ * the shape of its English list, so both languages take the same one.
+ * Null for prose, which keeps the page's own composition. */
+export const autoBlock = (nodes) => ['switch', 'compare', 'figures',
+  'timeline', 'bento'].find((id) => blockFits(id, nodes, {})) ?? null;

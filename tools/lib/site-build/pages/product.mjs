@@ -2,6 +2,7 @@
 // section of the copy, each with one screen. Code places; the words are
 // website-copy's own.
 import { esc } from '../html.mjs';
+import { autoBlock, blockFits, blockSection } from '../blocks/index.mjs';
 import { clickEvent } from './clicks.mjs';
 import { APP_PENDING } from './needs.mjs';
 import { appWindow, desk, DESK, label, name } from './opening.mjs';
@@ -24,6 +25,14 @@ function action(call, lang, href, event) {
 }
 
 /** `s`: { nodes, ids, i, p, lang, ctx } */
+/** A section whose words are a list takes the block made for it, else
+ * null. */
+export function listed(nodes, english, { i, lang, ctx }) {
+  const id = autoBlock(english);
+  return id && blockFits(id, nodes, {}) ? blockSection(id, nodes, {
+    n: i + 1, lang, direction: ctx.direction, forms: ctx.forms }) : null;
+}
+
 function scene({ nodes, ids, i, p, lang, ctx }) {
   const turns = p.window ? SCENES.window : SCENES.desk;
   const kind = ids.length > 1 ? 'pair' : turns[i % turns.length];
@@ -96,8 +105,9 @@ export function productBody(page, lang, ctx, linkOf) {
   const at = placed(p, page.doc.en.sections);
   const opening = p.window ? appWindow : desk;
   return [opening({ p, lead: doc.lead, lang, ctx, acts, ids: at.opening }),
-    ...doc.sections.map((nodes, i) => scene({ nodes, ids: at.scenes[i], i,
-      p, lang, ctx })),
+    ...doc.sections.map((nodes, i) => listed(nodes, page.doc.en.sections[i],
+      { i, lang, ctx }) ?? scene({ nodes, ids: at.scenes[i], i, p, lang,
+      ctx })),
     questions(page.copy.faq, lang), closing(p, lang, acts)]
     .filter(Boolean).join('\n');
 }
