@@ -23,7 +23,7 @@ Worked example (frames 0 to 29):
   "from": 0,
   "to": 29,
   "props": {
-    "plan": "{}"
+    "plan": "<1146 characters of path data>"
   }
 }
 ```

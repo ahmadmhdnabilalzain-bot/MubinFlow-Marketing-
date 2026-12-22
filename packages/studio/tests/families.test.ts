@@ -10,16 +10,16 @@ import {
 const DIR = path.join(import.meta.dirname, '..', 'src', 'families');
 
 describe('the families', () => {
-  it('are the twenty-two folders, each exporting its own id', () => {
+  it('are the twenty-three folders, each exporting its own id', () => {
     const dirs = fs.readdirSync(DIR, { withFileTypes: true })
       .filter((e) => e.isDirectory()).map((e) => e.name).sort();
     expect(FAMILIES.map((f) => f.id).sort()).toEqual(dirs);
-    expect(dirs).toEqual(['brand', 'camera', 'data-race', 'diagram',
+    expect(dirs).toEqual(['art', 'brand', 'camera', 'data-race', 'diagram',
       'finish', 'geo', 'graphics', 'joins', 'joins-fx', 'made', 'particles',
       'path-morph', 'physics2d', 'picture', 'puppet', 'recipes',
       'story', 'stylise', 'text-warp', 'track-pin', 'type-in-motion',
       'write-on']);
-    expect(FAMILIES).toHaveLength(22);
+    expect(FAMILIES).toHaveLength(23);
   });
 
   it('own only kinds that name them as their family', () => {

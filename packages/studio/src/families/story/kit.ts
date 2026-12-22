@@ -63,9 +63,16 @@ StyleValue> {
   return { opacity: 1 - k, transform: `translate(0px, ${-70 * k}px)` };
 }
 
+/** A layer's parts are named after it, so no two share a key. */
+const under = (key: string, n: StudioNode): StudioNode => ({ ...n,
+  key: `${key}.${n.key}`,
+  ...(n.children ? { children: n.children.map((c) => under(key, c)) }
+    : {}) });
+
 export const layer = (ctx: Ctx, key: string, children: StudioNode[],
   style: Record<string, StyleValue> = {}): StudioNode => ({ key, tag: 'div',
-  children, style: { position: 'absolute', left: 0, top: 0,
+  children: children.map((c) => under(key, c)),
+  style: { position: 'absolute', left: 0, top: 0,
     width: ctx.canvas.width, height: ctx.canvas.height, ...style } });
 
 export const box = (key: string, x: number, y: number, w: number,

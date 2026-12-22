@@ -6,4 +6,3 @@ import { CASE_LIST } from '../src/registry';
 export type { Case } from '../src/family';
 export const CASES = CASE_LIST;
 
-export const WINDOW = 130;

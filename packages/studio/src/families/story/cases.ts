@@ -30,7 +30,7 @@ export const cases: readonly Case[] = [
       names: [en('Quotes'), en('Clients'), en('Finance')],
       notes: [en('On its own'), en('On its own'), en('On its own')] } },
   { name: 'story systems joined', component: 'story-systems', rest: 80,
-    length: 100, props: { travel: 0, names: [en('Quotes'), en('Clients')],
+    length: 100, start: true, props: { travel: 0, names: [en('Quotes'), en('Clients')],
       notes: [en('On its own'), en('On its own')], one: en('One system'),
       labels: [en('Sales'), en('Finance')],
       values: [en('Leads and quotes'), en('Insurer statements')] } },

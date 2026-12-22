@@ -22,7 +22,7 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 466 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 470 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 

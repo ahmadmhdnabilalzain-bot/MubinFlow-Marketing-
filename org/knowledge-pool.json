@@ -657,15 +657,15 @@
   },
   "social-content/craft": {
    "files": 1607,
-   "bytes": 10560484
+   "bytes": 10560512
   },
   "social-campaigns/craft": {
    "files": 1691,
-   "bytes": 11145868
+   "bytes": 11145896
   },
   "website/craft": {
    "files": 1733,
-   "bytes": 11291486
+   "bytes": 11291514
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -40905,9 +40905,9 @@
     "art.md": [
      "Studio catalogue: Motion art",
      "Generated from the families of packages/studio...",
-     "31bc3dbc868d795a",
+     "55cb787ef66cb053",
      "craft",
-     997
+     1025
     ],
     "brand.md": [
      "Studio catalogue: Brand",

@@ -3,6 +3,7 @@
 import { defineComponent } from '../../component';
 import type { Ctx, StudioNode } from '../../node';
 import { p } from '../../props';
+import { exampleFilm } from './example';
 import { frameAt, type Film } from './film';
 import type { Item } from './items';
 
@@ -45,7 +46,8 @@ export const storyArt = defineComponent<Props>({
       + 'a cast, a carrier, a lock, type that acts and one camera.',
     notFor: 'Footage, people, or a list of features.',
     languages: ['en'],
-    example: { from: 0, to: 29, props: { plan: '{}' } },
+    example: { from: 0, to: 29,
+      props: { plan: JSON.stringify(exampleFilm()) } },
   },
   props: [p.str('plan', 'The film as JSON: direction, words, wordmark.')],
   render: (pr: Props, ctx: Ctx) => nodesAt(JSON.parse(pr.plan) as Film,

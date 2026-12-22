@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { MarketingStudioRenderer } from '../src/renderer';
-import { CASES, WINDOW } from './cases';
+import { CASES } from './cases';
 import {
   ROOT, inkContrast, insideSafe, open, sameBytes, signature, similarity,
   skipReason,
@@ -13,15 +13,22 @@ import {
 const reason = skipReason();
 if (reason) console.warn(`rendered tests skipped: ${reason}`);
 
+/** Frames between one case and the next. */
+const GAP = 2;
+
 const SAFE = { top: 269, bottom: 672, left: 65, right: 65 };
 const font = (id: string, lang: string, weight: number, file: string,
   scale = 1) => ({ id, lang, weight, file: `assets/fonts/${file}`, scale });
 
+/** Where each case starts: end to end, so all of them fit one film. */
+const STARTS = CASES.reduce((at, c) => [...at, at.at(-1)! + c.length + GAP],
+  [0]);
+
 function fixture(): unknown {
   const clips = CASES.map((c, i) => ({ id: `case-${i}`,
-    component: c.component, from: i * WINDOW, to: i * WINDOW + c.length - 1,
+    component: c.component, from: STARTS[i]!, to: STARTS[i]! + c.length - 1,
     layer: 5, props: c.props }));
-  const frames = CASES.length * WINDOW;
+  const frames = STARTS.at(-1)!;
   return {
     canvas: { width: 1080, height: 1920, fps: 30, frames }, safe: SAFE,
     fonts: [font('plex', 'en', 400, 'IBMPlexSans-Regular.woff2'),
@@ -44,7 +51,7 @@ describe.skipIf(reason !== null)('every component, rendered', () => {
   afterAll(async () => { await r?.close(); });
 
   CASES.forEach((c, i) => {
-    const at = (f: number) => i * WINDOW + f;
+    const at = (f: number) => STARTS[i]! + f;
     describe(c.name, () => {
       it('keeps every element in every frame of its clip', async () => {
         for (let f = c.name.startsWith('caption') ? 8 : 0; f < c.length;
