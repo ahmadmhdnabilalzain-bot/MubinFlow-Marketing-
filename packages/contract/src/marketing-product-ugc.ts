@@ -39,13 +39,13 @@ export const MarketingUgcRequest = z.strictObject({
   state: MarketingUgcState,
   postedAt: Timestamp,
   /** Whole days from a posting to its deadline; kept for a reopening. */
-  deadlineDays: z.number().int().min(1).max(30),
+  deadlineDays: z.number().int().min(1),
   deadline: Timestamp,
   hold: Hold,
   creator: text(1, 80).optional(),
   acceptedAt: Timestamp.optional(),
   /** The creators who went quiet on this request. */
-  silent: z.array(text(1, 80)).max(50).default([]),
+  silent: z.array(text(1, 80)).default([]),
   /** Set when the deadline passed with the payment taken: the operator
    * finds a creator; the job stays open until delivered (LEDGER 4ea). */
   escalated: z.boolean().default(false),

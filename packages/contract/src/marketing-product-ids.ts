@@ -93,6 +93,7 @@ export const MarketingSecretRef = z.string()
   .regex(/^secret:[a-z0-9-]{1,40}:[A-Za-z0-9_-]{4,80}$/);
 
 /** A stored file: a relative path from a safe set, never an address. */
+// bound: path
 export const MarketingFileRef = z.string().max(300)
   .regex(/^(?!\/)(?!.*\.\.)[a-z0-9_./-]+$/);
 
@@ -125,6 +126,7 @@ export function marketingData(aim: number, min = 1) {
 
 /** Outside text with a real maximum (see marketing-bounds). */
 export function boundedData(max: number, why: MarketingBound, min = 1) {
+  // bound: id: the helper; the reason is the caller's `why`
   return z.string().trim().min(min).max(max).regex(DATA)
     .meta({ bound: why });
 }

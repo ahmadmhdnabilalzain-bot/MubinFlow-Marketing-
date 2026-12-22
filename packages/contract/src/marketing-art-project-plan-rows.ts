@@ -50,7 +50,7 @@ export const MarketingPlanRaci = z.strictObject({
   deliverable: text(1, 120),
   r: MarketingAgentId,
   a: MarketingAgentId,
-  c: z.array(MarketingAgentId).max(2),
+  c: z.array(MarketingAgentId),
   i: z.array(MarketingAgentId),
 });
 

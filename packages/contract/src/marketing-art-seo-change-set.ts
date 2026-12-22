@@ -64,7 +64,7 @@ const Scope = marketingSection({
 const Rules = marketingSection({
   pattern: z.array(text(1, 300)).min(1),
   fieldsDrawnOn: z.array(text(1, 80)).min(1),
-  samples: z.array(text(1, 200)).length(5),
+  samples: z.array(text(1, 200)).min(1),
   edgeCases: z.array(text(1, 300)).min(1),
 });
 
@@ -118,7 +118,7 @@ const StrandRow = z.strictObject({
 export const MarketingSeoChangeSetBody = z.strictObject({
   scopeAndPurpose: Scope,
   changes: marketingTable(Change, { min: 1 }),
-  strands: marketingTable(StrandRow, { min: 1, max: 5 }),
+  strands: marketingTable(StrandRow, { min: 1 }),
   fieldChanges: marketingTable(Field, { min: 1 }),
   templateRules: Rules,
   redirects: z.union([

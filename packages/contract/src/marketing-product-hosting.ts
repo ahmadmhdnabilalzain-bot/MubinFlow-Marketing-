@@ -10,7 +10,8 @@ import { MarketingClientId } from "./marketing-product-ids";
 import {
   MARKETING_REVISION_ROUNDS, MarketingJobBy, MarketingJobNumber,
 } from "./marketing-product-job";
-import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_PATH_CHARS, boundedText }
+  from "./marketing-bounds";
 
 /** Where the client says the site is hosted. */
 export const MARKETING_HOST_ANSWERS = ["cloudflare", "uae-registrar",
@@ -99,9 +100,10 @@ export const MarketingLiveCheck = z.strictObject({
   at: Timestamp,
   https: z.boolean(),
   dnsPointsAtHost: z.boolean(),
-  pages: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS, "path"),
+  pages: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS,
+    "path"),
     status: z.number().int().min(0).max(599),
-    matchesBuild: z.boolean() })).max(500),
+    matchesBuild: z.boolean() })).max(MARKETING_RUNAWAY_ITEMS),
   passed: z.boolean(),
 }).superRefine((c, ctx) => {
   const all = c.https && c.dnsPointsAtHost && c.pages.length > 0

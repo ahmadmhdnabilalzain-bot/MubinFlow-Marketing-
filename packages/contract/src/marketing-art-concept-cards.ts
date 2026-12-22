@@ -26,21 +26,21 @@ const Kept = z.strictObject({
   }),
 });
 
-const Dropped = z.array(z.looseObject({ id: boundedText(1, 40, "id") })).max(60);
+const Dropped = z.array(z.looseObject({ id: boundedText(1, 40, "id") }));
 
 export const MarketingConceptCardsBody = z.strictObject({
   mode: z.enum(["paid", "rehearsal"]),
   rounds: z.number().int().min(1),
-  seats: z.array(z.looseObject({ lens: boundedText(1, 40, "id") })).max(20),
+  seats: z.array(z.looseObject({ lens: boundedText(1, 40, "id") })),
   drafted: z.number().int().min(0),
   gateDropped: Dropped,
   readerDropped: Dropped,
   costUsd: Money,
   sheetBytes: z.number().int().min(0),
   status: z.enum(["ready", "held"]),
-  reasons: z.array(text(1, 2000)).max(80),
+  reasons: z.array(text(1, 2000)),
   kept: marketingTable(Kept, { min: 0 }),
-  shown: z.array(MarketingStepId).max(5),
+  shown: z.array(MarketingStepId),
   spare: MarketingStepId.nullish(),
   at: z.iso.datetime(),
 });

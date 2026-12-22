@@ -12,6 +12,7 @@ const Iso = z.iso.datetime({ offset: true });
 export const MarketingPrepublishAsset = z.strictObject({
   id: boundedText(1, 80, "id"),
   kind: z.enum(["picture", "film", "audio"]),
+  // bound: platform: X alt text
   altText: z.string().max(1000).optional(),
 });
 

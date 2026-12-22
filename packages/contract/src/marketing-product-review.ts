@@ -39,7 +39,7 @@ export const MarketingArabicReview = z.strictObject({
   author: MarketingAgentId,
   reviewer: MarketingAgentId,
   verdict: z.enum(["passed", "failed", "unsure"]),
-  findings: z.array(MarketingFindingRef).max(50),
+  findings: z.array(MarketingFindingRef),
   textsVersion: z.number().int().min(1).optional(),
   at: Timestamp,
 }).superRefine((r, ctx) => {
@@ -156,7 +156,7 @@ export const MarketingPieceTexts = z.strictObject({
   version: z.number().int().min(1),
   captionData: boundedData(2200, "platform").optional(),
   speechScriptData: marketingData(5000).optional(),
-  onScreenData: z.array(marketingData(300)).max(50),
+  onScreenData: z.array(marketingData(300)),
   at: Timestamp,
 }).refine((t) => t.captionData !== undefined
   || t.speechScriptData !== undefined || t.onScreenData.length > 0,

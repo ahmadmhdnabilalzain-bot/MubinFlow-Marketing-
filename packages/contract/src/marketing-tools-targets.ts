@@ -23,13 +23,13 @@ export const MarketingTargetsProjectInput = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
   postsPerWeek: z.array(z.strictObject({
     kind: MarketingPublicPostKind,
-    perWeek: z.number().min(0).max(70),
+    perWeek: z.number().min(0),
   })).min(1).max(7),
   /** AED a month put behind posts; nought for none. */
   boostingAed: z.number().min(0).max(10_000_000),
   /** Handles of leaders on the same platform, read first with
    * `public_read`; used only where the client has no reading. */
-  leaders: z.array(handle).max(8).optional(),
+  leaders: z.array(handle).optional(),
   /** The day the targets start; the task's day if unset. */
   startsOn: IsoDate.optional(),
 }).superRefine((v, ctx) => {

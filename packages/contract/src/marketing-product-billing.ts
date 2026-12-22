@@ -40,7 +40,7 @@ export const MarketingPlanApproval = z.strictObject({
   charge: MarketingId.optional(),
   /** The posts the month's package holds (9, 17 or 30): the full
    * reworks of the month count this, not the posts due. */
-  packageSize: z.number().int().min(1).max(120).optional(),
+  packageSize: z.number().int().min(1).optional(),
 }).superRefine((p, ctx) => {
   if (!p.documents.some((d) => d.artifact === "budget-allocation")) {
     fail(ctx, ["documents"],

@@ -30,7 +30,7 @@ const Verdict = marketingSection({
   topThreeChanges: marketingTable(z.strictObject({
     change: text(1, 300),
     owners: z.array(MarketingAgentId).min(1),
-  }), { min: 3, max: 3 }),
+  }), { min: 1 }),
   cannotJudgeYet: marketingProse(800),
   testFeasible: z.strictObject({
     feasible: z.boolean(),

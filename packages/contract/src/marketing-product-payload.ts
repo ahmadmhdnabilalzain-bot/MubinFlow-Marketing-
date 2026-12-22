@@ -93,7 +93,7 @@ export const MarketingBoostPayload = z.strictObject({
   post: MarketingId,
   platform: MarketingAdPlatformId,
   amount: Money,
-  days: z.number().int().min(1).max(90),
+  days: z.number().int().min(1),
 });
 
 /** Activate a platform campaign at the total the platform enforces. */

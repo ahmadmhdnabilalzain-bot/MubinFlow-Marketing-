@@ -113,7 +113,7 @@ export const MarketingAttentionRoute = z.strictObject({
 
 /** The brief's section: three routes, the choice, the full case. */
 export const MarketingAttentionRoutes = marketingSection({
-  routes: marketingTable(MarketingAttentionRoute, { min: 3 }),
+  routes: marketingTable(MarketingAttentionRoute, { min: 2 }),
   chosen: text(1, 80),
   whyChosen: marketingProse(600),
   case: MarketingAttentionCase,

@@ -126,9 +126,9 @@ const shape = {
   costUsd: z.number().min(0),
   /** Every reference of the kind that has pictures, each judged. */
   references: z.array(z.strictObject({ id: boundedText(1, 80, "id"),
-    scores: MarketingFloorScores, originality: Score })).max(100),
+    scores: MarketingFloorScores, originality: Score })),
   /** References of the kind with no pictures: "not seen". */
-  notSeen: z.array(text(1, 80)).max(100),
+  notSeen: z.array(text(1, 80)),
   ours: MarketingFloorScores, oursOriginality: Score,
   /** The aspects scored beside the ten points (LEDGER 4nu): ours and
    * each reference's score, by aspect. */
@@ -145,8 +145,8 @@ const shape = {
    * that reference absent on the aspect, with a reason. */
   liveAbsent: z.partialRecord(z.enum(MARKETING_LIVE_ASPECTS),
     text(1, 200)).default({}),
-  liveGaps: z.array(text(1, 160)).max(300).default([]),
-  liveExcused: z.array(text(1, 160)).max(300).default([]),
+  liveGaps: z.array(text(1, 160)).default([]),
+  liveExcused: z.array(text(1, 160)).default([]),
   best: MarketingFloorScores,
   summary: z.strictObject({ ours: Summary, best: Summary }),
   oursOverall: z.number().min(0).max(10),
@@ -154,7 +154,7 @@ const shape = {
     ...MARKETING_FLOOR_CRITERIA, ...MARKETING_FLOOR_SUMMARIES]),
   ours: z.number(), floor: z.number() })),
   skipped: z.array(z.enum(MARKETING_FLOOR_CRITERIA)),
-  notes: z.array(text(1, 300)).max(12),
+  notes: z.array(text(1, 300)),
   /** The creative director's rubric (LEDGER 4oh): required of a pass
    * for the kinds it covers, from MARKETING_CD_FROM. */
   cd: MarketingCdVerdict.optional(),

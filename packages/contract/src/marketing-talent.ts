@@ -53,19 +53,19 @@ export const MarketingTalent = z.strictObject({
   name: text(2, 80),
   age: z.number().int().min(18).max(99),
   nationality: text(2, 60),
-  languages: z.array(text(2, 30)).min(1).max(10),
+  languages: z.array(text(2, 30)).min(1),
   availability: text(2, 300),
   address: Address,
-  accounts: z.array(Account).max(10),
+  accounts: z.array(Account),
   /** Followers and engagement come from the person, not the profile. */
   statedNotChecked: z.literal(true),
-  prices: z.array(Price).min(1).max(20),
+  prices: z.array(Price).min(1),
   /** The sealed IBAN's reference, and the only part ever shown. */
   ibanRef: boundedText(1, 200, "id"),
   ibanLast4: z.string().regex(/^[A-Z0-9]{4}$/),
   /** The UAE advertiser permit, kept private to the agency. */
   permit: text(1, 200).optional(),
-  samples: z.array(Sample).max(24),
+  samples: z.array(Sample),
   consentAt: Timestamp,
   createdAt: Timestamp,
 }).superRefine((r, ctx) => {

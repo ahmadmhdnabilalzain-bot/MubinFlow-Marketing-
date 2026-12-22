@@ -43,6 +43,7 @@ export const MarketingFilmFinishInput = z.strictObject({
   timeline: Ref.optional(),
   profile: boundedText(1, 80, "id").optional(),
   /** `export-picture`: the placements (delivery profiles) to write. */
+  // bound: guard: files one export call renders
   profiles: z.array(boundedText(1, 80, "id")).min(1).max(8).optional(),
   draft: z.boolean().optional(),
   times: z.array(z.number().min(0).max(MARKETING_FINISH_LIMITS.timeMax))

@@ -16,7 +16,7 @@ const Said = z.strictObject({
   round: z.union([z.literal(1), z.literal(2)]),
   by: MarketingAgentId,
   text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)).max(5),
+  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)),
 });
 
 const Action = z.strictObject({
@@ -39,14 +39,14 @@ export const MarketingMeetingNotesBody = z.strictObject({
     id: boundedText(1, 40, "id"),
     kind: MarketingMeetingKind,
     chair: MarketingAgentId,
-    attendees: z.array(MarketingAgentId).min(2).max(6),
+    attendees: z.array(MarketingAgentId).min(2),
     agenda: marketingProse(600),
     rounds: z.union([z.literal(1), z.literal(2)]),
   }),
-  contributions: marketingTable(Said, { max: 12 }),
-  decisions: z.array(text(1, 300)).max(10),
-  actions: marketingTable(Action, { max: 10 }),
-  dissent: marketingTable(Dissent, { max: 6 }),
+  contributions: marketingTable(Said),
+  decisions: z.array(text(1, 300)),
+  actions: marketingTable(Action),
+  dissent: marketingTable(Dissent),
 }).superRefine((b, ctx) => {
   const room = new Set<string>(b.meeting.attendees);
   b.contributions.forEach((c, i) => {

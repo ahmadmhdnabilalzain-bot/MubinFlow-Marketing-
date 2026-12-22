@@ -58,7 +58,8 @@ export const MarketingCouncilCore = z.strictObject({
   hash: z.string().regex(/^[a-f0-9]{64}$/),
   text: marketingData(120_000),
   files: z.array(boundedData(MARKETING_PATH_CHARS, "path")).min(1),
-  sections: z.array(z.strictObject({ file: boundedData(MARKETING_PATH_CHARS, "path"),
+  sections: z.array(z.strictObject({ file: boundedData(MARKETING_PATH_CHARS,
+    "path"),
     heading: marketingData(120) })),
   ruleIds: z.array(z.string().regex(/^[A-Z]\d{1,2}$/)).min(1),
 });
@@ -81,7 +82,7 @@ export const MarketingCouncilFloor = z.strictObject({
    * the general ones and the sector's own, one plain sentence each. */
   guidelines: z.strictObject({ status: z.enum(["pending", "written"]),
     items: z.array(z.strictObject({ id: boundedData(60, "id"),
-      sentence: marketingData(260), check: marketingData(20) })).max(200),
+      sentence: marketingData(260), check: marketingData(20) })),
   }).default({ status: "pending", items: [] }),
 }).superRefine((f, ctx) => {
   if ((f.guidelines.status === "written") !== (f.guidelines.items.length
@@ -112,7 +113,7 @@ export const MarketingCouncilInput = z.strictObject({
   statements: z.array(z.strictObject({ id: z.string()
     .regex(/^S\d{1,2}$/), text: Para })).min(MARKETING_COUNCIL_PICKS),
   /** The ids of the real product screens or outputs that may be shown. */
-  screens: z.array(marketingData(80)).max(60),
+  screens: z.array(marketingData(80)),
   core: MarketingCouncilCore,
   /** The floor sites and criteria of the client's sector (LEDGER 4mg). */
   floor: MarketingCouncilFloor,
@@ -121,16 +122,16 @@ export const MarketingCouncilInput = z.strictObject({
   brandSource: MarketingBrandSource,
   logoJob: z.strictObject({ delivered: z.boolean(), approved: z.boolean(),
     file: boundedData(MARKETING_PATH_CHARS, "path").optional(),
-    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).max(8).optional(),
+    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).optional(),
   }).optional(),
   /** What the signed brief records of the products (its stock record
    * and product lines): code sets the suite of every concept from it, so
    * a not-yet-live product is never shown as live. Names are given only
    * where the order has them; `comingCount` is a count, never names. */
   suiteRecord: z.strictObject({ live: z.array(marketingData(60)).min(1)
-    .max(8), next: z.array(marketingData(60)).max(4),
-  coming: z.array(marketingData(60)).max(12),
-  comingCount: z.number().int().min(1).max(20).optional() }).optional(),
+    , next: z.array(marketingData(60)),
+  coming: z.array(marketingData(60)),
+  comingCount: z.number().int().min(1).optional() }).optional(),
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
   /** Set when the brief lists more than one product (LEDGER 4ih). */
@@ -153,32 +154,32 @@ export type MarketingCouncilNote = z.infer<typeof MarketingCouncilNote>;
 export const MarketingCouncilConceptBody = z.strictObject({
   headline: Line, message: Line, leadBelief: Line,
   centralIdea: marketingData(300),
-  layout: z.array(marketingData(80)).min(3).max(20),
-  palette: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(2).max(8),
+  layout: z.array(marketingData(80)).min(1),
+  palette: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(2),
   lookAndFeel: marketingData(400),
   type: z.strictObject({ families: Line, scale: Line }),
   heroTreatment: marketingData(400),
-  suite: z.strictObject({ live: z.array(marketingData(60)).min(1).max(8),
+  suite: z.strictObject({ live: z.array(marketingData(60)).min(1),
     /** Products the brief records as not live yet (a Start that opens
      * Contact): never shown as live. */
-    next: z.array(marketingData(60)).max(4).default([]),
-    coming: z.array(marketingData(60)).max(12),
+    next: z.array(marketingData(60)).default([]),
+    coming: z.array(marketingData(60)),
     /** How many sectors are coming soon, when the order gives a count
      * and no names. */
-    comingCount: z.number().int().min(1).max(20).optional(),
+    comingCount: z.number().int().min(1).optional(),
     how: marketingData(400) }).refine((s) => s.live.length + s.next.length
     >= 2, { path: ["live"],
       message: "the suite shows at least two products, live or next" }),
   productAndWork: marketingData(400), motion: marketingData(400),
   statement: z.string().regex(/^S\d{1,2}$/),
   shows: z.enum(["product", "output", "none"]),
-  screenIds: z.array(boundedData(80, "id")).max(6),
+  screenIds: z.array(boundedData(80, "id")),
   sampleLabelled: z.boolean(),
   pagePicturePrompt: marketingData(1500),
   /** The recorded logo file the concept carries (LEDGER 4lu). */
   logo: marketingData(200),
   /** The ids of the core's items this concept meets or avoids. */
-  cites: z.array(marketingData(8)).min(1).max(12),
+  cites: z.array(marketingData(8)).min(1),
 });
 export type MarketingCouncilConceptBody =
   z.infer<typeof MarketingCouncilConceptBody>;
@@ -191,6 +192,7 @@ export type MarketingCouncilDraft = z.infer<typeof MarketingCouncilDraft>;
 
 /** Round 3: a member's cross-review: the drafts it backs, best first. */
 export const MarketingCouncilReview = z.strictObject({
+  // bound: rule: a member backs a set number on the ballot
   member: Slug, backs: z.array(Slug).max(MARKETING_COUNCIL_BACKS),
   comment: Long,
 });
@@ -218,6 +220,7 @@ export type MarketingCouncilBench = z.infer<typeof MarketingCouncilBench>;
 export const MarketingCouncilDistinct = z.strictObject({
   judge: Slug,
   rounds: z.array(z.strictObject({ picks: z.array(Slug),
+    // bound: rule: a pair is two concepts
     pairs: z.array(z.array(Slug).length(2)), why: marketingData(600),
     /** On a family brief: the verdict per concept on the scope. */
     scope: z.array(MarketingCouncilScope).optional() })),
@@ -278,6 +281,7 @@ export const MarketingCouncilRun = z.strictObject({
    * bench; the record says so. */
   ownerJudged: z.boolean().optional(),
   distinct: MarketingCouncilDistinct.optional(),
+  // bound: guard: refill rounds, so a council always ends
   refills: z.array(MarketingCouncilRefill).max(
     MARKETING_COUNCIL_REFILLS_MAX).optional(),
   repairs: z.array(MarketingCouncilRepair).optional(),

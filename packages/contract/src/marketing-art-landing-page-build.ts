@@ -13,12 +13,16 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingFileRef } from "./marketing-product-ids";
-import { MARKETING_PATH_CHARS, MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
+import {
+  MARKETING_PATH_CHARS, MARKETING_URL_CHARS, boundedText,
+} from "./marketing-bounds";
 
 const Summary = marketingSection({
   stagingUrl: boundedText(1, MARKETING_URL_CHARS, "url"),
-  liveUrl: z.strictObject({ url: boundedText(1, MARKETING_URL_CHARS, "url"), isLive: z.boolean() }),
-  buildReference: z.strictObject({ ref: boundedText(1, 120, "id"), date: IsoDate }),
+  liveUrl: z.strictObject({ url: boundedText(1, MARKETING_URL_CHARS, "url"),
+    isLive: z.boolean() }),
+  buildReference: z.strictObject({ ref: boundedText(1, 120, "id"),
+    date: IsoDate }),
   pages: marketingTable(z.strictObject({
     path: boundedText(1, MARKETING_PATH_CHARS, "path"),
     lang: Lang,

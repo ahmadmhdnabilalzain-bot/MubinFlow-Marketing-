@@ -65,7 +65,7 @@ const Body = z.strictObject({
   }),
   scorecard: marketingTable(ScoreRow, { min: 1 }),
   whatChangedAndWhy: marketingSection({
-    findings: marketingTable(Finding, { min: 1, max: 3 }),
+    findings: marketingTable(Finding, { min: 1 }),
     bridge: z.strictObject({
       total: MarketingMeasure,
       drivers: marketingTable(Driver, { min: 1 }),

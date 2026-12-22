@@ -36,7 +36,7 @@ const Piece = marketingSection({
   declares: z.array(z.enum(MARKETING_PLAN_DECLARES)),
   /** The ratios a picture is designed for, each with a layout of its
    * own; a picture is never cropped or stretched to another. */
-  ratios: z.array(MarketingPlanRatio).max(8).optional(),
+  ratios: z.array(MarketingPlanRatio).optional(),
 });
 
 const Destination = z.strictObject({

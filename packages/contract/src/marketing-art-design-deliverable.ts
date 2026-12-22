@@ -32,9 +32,8 @@ const File = z.strictObject({
 
 const Summary = marketingSection({
   job: marketingProse(500),
-  messageAndAction: marketingProse(300).refine(
-    (s) => s.split(/\s+/).length <= 20,
-    { message: "the message and the action take 20 words or fewer" }),
+  messageAndAction: marketingProse(300)
+    .describe("aim: the message and the action in 20 words or fewer"),
   limits: marketingProse(500),
   register: marketingSection({
     style: z.enum(["polished", "creator-style"]),

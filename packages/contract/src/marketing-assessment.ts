@@ -36,7 +36,7 @@ const Glance = z.strictObject({
   /** The follower count as the page shows it, not a collected figure. */
   followersShown: text(1, 40).optional(),
   lastPostDate: text(1, 40).optional(),
-  languages: z.array(text(1, 40)).min(1).max(4).optional(),
+  languages: z.array(text(1, 40)).min(1).optional(),
   /** A sign-in wall met: recorded, not worked around. */
   signInWall: z.boolean().optional(),
 });
@@ -101,7 +101,7 @@ const NotAssessed = z.strictObject({
   /** The platform or area, where it is a platform that cannot be read. */
   area: text(1, 80).optional(),
   /** What unlocks it: the sources allowed (marketing-site-survey). */
-  unlockedBy: z.array(MarketingUnlock).min(1).max(4).optional(),
+  unlockedBy: z.array(MarketingUnlock).min(1).optional(),
   /** Who can give what is missing; named for a platform area. */
   whoCanGive: text(1, 200).optional(),
   /** The whole assessment is not made yet: three findings are not
@@ -124,10 +124,10 @@ export const MarketingAssessmentBody = marketingSection({
   opportunities: marketingTable(Opportunity, { min: 1 }),
   notAssessed: marketingTable(NotAssessed, { min: 1 }),
   doNot: marketingTable(Against),
-  topThree: z.array(text(1, 40)).min(1).max(3),
+  topThree: z.array(text(1, 40)).min(1),
   /** "Read N of M pages" for each kind of page: the host's own numbers
    * (LEDGER 4bl). Absent only where the host holds no survey. */
-  coverage: marketingTable(MarketingCoverageRow, { max: 7 }).optional(),
+  coverage: marketingTable(MarketingCoverageRow).optional(),
 }).superRefine((b, ctx) => {
   const bad = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });

@@ -80,12 +80,12 @@ const Local = marketingOptionalSection({
 
 /** The body of the monthly ranking report, one key per section. */
 export const MarketingRankingReportBody = z.strictObject({
-  headline: marketingTable(marketingProse(400), { min: 1, max: 5 }),
+  headline: marketingTable(marketingProse(400), { min: 1 }),
   scorecard: marketingTable(Kpi, { min: 1 }),
   whatChangedAndWhy: marketingTable(Movement),
   workShipped: marketingTable(Shipped),
   rankings: marketingTable(Cluster, { min: 1 }),
-  strands: marketingTable(StrandLine, { min: 5, max: 5 }),
+  strands: marketingTable(StrandLine, { min: 5 }),
   localAndLinks: Local,
   methodNote: marketingSection({
     dataSources: z.array(text(1, 200)).min(1),

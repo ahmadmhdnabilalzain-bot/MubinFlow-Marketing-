@@ -57,8 +57,8 @@ export const MarketingLesson = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   scope: z.enum(["client", "agency"]),
-  roles: z.array(MarketingAgentId).min(1).max(12),
-  artifacts: z.array(MarketingArtifactId).max(24),
+  roles: z.array(MarketingAgentId).min(1),
+  artifacts: z.array(MarketingArtifactId),
   trigger: z.enum(MARKETING_LESSON_TRIGGERS),
   ground: z.enum(MARKETING_LESSON_GROUNDS),
   rule: MarketingLessonRule,
@@ -78,9 +78,9 @@ export const MarketingLesson = z.strictObject({
   reach: z.number().int().min(0).optional(),
   lastHitAt: Timestamp.optional(),
   /** A return's own words, kept only as quoted evidence. */
-  quotes: z.array(text(1, 300)).max(10).optional(),
+  quotes: z.array(text(1, 300)).optional(),
   /** Ids of later returns that added to an open proposal. */
-  also: z.array(text(1, 160)).max(20).optional(),
+  also: z.array(text(1, 160)).optional(),
 });
 export type MarketingLesson = z.infer<typeof MarketingLesson>;
 
@@ -88,8 +88,8 @@ export type MarketingLesson = z.infer<typeof MarketingLesson>;
 export const MarketingLessonProposeInput = z.strictObject({
   client: MarketingClientId,
   scope: z.enum(["client", "agency"]),
-  roles: z.array(MarketingAgentId).min(1).max(12),
-  artifacts: z.array(MarketingArtifactId).max(24),
+  roles: z.array(MarketingAgentId).min(1),
+  artifacts: z.array(MarketingArtifactId),
   trigger: z.enum(MARKETING_LESSON_TRIGGERS),
   ground: z.enum(MARKETING_LESSON_GROUNDS),
   rule: MarketingLessonRule,

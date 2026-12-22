@@ -5,7 +5,10 @@ import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingAgentId } from "./marketing-org";
-import { MarketingClientId, MarketingFileRef, MarketingHash, MarketingMediaKind, MarketingPlatformId } from "./marketing-product-ids";
+import {
+  MarketingClientId, MarketingFileRef, MarketingHash, MarketingMediaKind,
+  MarketingPlatformId,
+} from "./marketing-product-ids";
 import {
   MarketingOutputProfile,
   marketingProfileExcess,

@@ -98,6 +98,7 @@ const ClientPick = z.strictObject({
   heroCheck: HeroCheck.optional(),
   /** Every picture the client saw, best first: the shortlist when the
    * creative director held some back (4lo), else all five. */
+  // bound: rule: 4ku, five concepts
   order: z.array(MarketingStepId).min(1).max(MARKETING_CONCEPT_COUNT),
   turnedDown: z.array(z.strictObject({ concept: MarketingStepId,
     why: marketingProse(300) })),
@@ -111,6 +112,7 @@ const ClientPick = z.strictObject({
  * reach the client, all passed as premium. It gates what is shown; the
  * pick, not the director's winner, is what every later step builds. */
 const Shortlist = z.array(MarketingStepId).min(1)
+  // bound: rule: 4ku, five concepts
   .max(MARKETING_CONCEPT_COUNT);
 
 const CardPick = z.strictObject({

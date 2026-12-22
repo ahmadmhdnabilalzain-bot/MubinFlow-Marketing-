@@ -114,8 +114,10 @@ const Parts = {
       codec: boundedText(1, 40, "id"), width: z.number().int().min(1),
       height: z.number().int().min(1),
       frameRate: z.number().positive(), scan: text(1, 20),
-      pixelFormat: boundedText(1, 40, "id"), primaries: boundedText(1, 40, "id"),
-      transfer: boundedText(1, 40, "id"), matrix: boundedText(1, 40, "id"), range: text(1, 20),
+      pixelFormat: boundedText(1, 40, "id"), primaries: boundedText(1, 40,
+        "id"),
+      transfer: boundedText(1, 40, "id"), matrix: boundedText(1, 40, "id"),
+        range: text(1, 20),
       startMs: z.number().int(),
     }).optional(),
     audio: z.strictObject({
@@ -157,6 +159,7 @@ const Parts = {
     spectrumRef: MarketingFileRef.optional(),
   }),
   luminance: part({
+    // bound: guard: the frames one analysis can hold
     perFrame: z.array(unit).min(1).max(200000),
     flashes: z.array(z.strictObject({ atMs: ms, changedShare: unit })),
     flashesPerSecondMax: z.number().min(0),

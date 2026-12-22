@@ -4,7 +4,10 @@ import { z } from "zod";
 import { Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
-import { MarketingClientId, MarketingAdPlatformId, MarketingFileRef, MarketingPlatformId } from "./marketing-product-ids";
+import {
+  MarketingClientId, MarketingAdPlatformId, MarketingFileRef,
+  MarketingPlatformId,
+} from "./marketing-product-ids";
 import { boundedData } from "./marketing-product-ids";
 
 const Targeting = z.strictObject({

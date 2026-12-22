@@ -45,7 +45,7 @@ const Summary = marketingSection({
     number: MarketingMeasure,
     reasoning: marketingProse(800),
   })),
-  findings: marketingTable(Finding, { min: 3, max: 3 }),
+  findings: marketingTable(Finding, { min: 1 }),
   diagnosis: marketingProse(800),
 });
 
@@ -123,6 +123,7 @@ const MarketDemand = marketingSection({
   })),
   searchDemand: marketingTable(SearchTerm, { min: 1 }),
   seasonality: z.strictObject({
+    // bound: rule: one figure for each calendar month
     monthlyIndex: z.array(z.number().min(0)).length(12),
     peakMonths: z.array(z.number().int().min(1).max(12)).min(1),
   }),
@@ -195,14 +196,14 @@ const Leader = z.strictObject({
   followers: marketingKnown(z.number().int().min(0)),
   postsPerWeek: marketingKnown(Figure),
   byKind: z.array(z.strictObject({ kind: MarketingPublicPostKind,
-    perWeek: Figure })).max(7),
+    perWeek: Figure })),
   engagementPercent: marketingKnown(Figure),
   best: z.array(z.strictObject({ address: z.httpUrl(),
-    what: text(1, 200) })).max(3),
+    what: text(1, 200) })),
   siteOffers: marketingKnown(text(1, 300)),
   /** The pages of its own that were looked at: home and a service
    * page (LEDGER 4bl). */
-  looked: z.array(z.httpUrl()).max(6).optional(),
+  looked: z.array(z.httpUrl()).optional(),
 });
 
 /** What a platform's line says where no source can read it now. */
@@ -219,7 +220,7 @@ const Found = z.strictObject({
   name: text(1, 120),
   foundBy: z.enum(["web", "maps"]),
   siteShows: text(1, 300),
-  looked: z.array(z.httpUrl()).max(6).optional(),
+  looked: z.array(z.httpUrl()).optional(),
 });
 
 /** One business the search considered, and what became of it: the
@@ -239,15 +240,15 @@ const Leaders = marketingSection({
   field: text(1, 160),
   /** "no", or how the choice widened where fewer than five exist. */
   widened: marketingProse(300),
-  table: marketingTable(Leader, { max: 8 }),
-  found: marketingTable(Found, { max: 8 }),
+  table: marketingTable(Leader),
+  found: marketingTable(Found),
   /** Every business considered, with what became of it. */
-  trail: marketingTable(Candidate, { max: 80 }).optional(),
+  trail: marketingTable(Candidate).optional(),
   /** One line for each platform no source can read now. */
   notRead: marketingTable(z.strictObject({
     platform: MarketingPlatform,
     line: z.literal(MARKETING_LEADERS_NOT_READ),
-  }), { max: 11 }),
+  })),
 }).superRefine((l, ctx) => {
   if (l.table.length + l.found.length === 0) {
     ctx.addIssue({ code: "custom", path: ["found"],
@@ -310,7 +311,7 @@ const Obstacle = z.strictObject({
 });
 
 const Diagnosis = marketingSection({
-  obstacles: marketingTable(Obstacle, { min: 1, max: 3 }),
+  obstacles: marketingTable(Obstacle, { min: 1 }),
   match: marketingTextList(),
   differ: marketingTextList(),
   avoid: marketingTextList(),

@@ -95,7 +95,7 @@ const Progress = marketingSection({
     id: boundedText(1, 20, "id"),
     ageDays: z.number().min(0),
   }),
-  milestones: marketingTable(Milestone, { min: 3, max: 3 }),
+  milestones: marketingTable(Milestone, { min: 1 }),
   holidaysOrLeave: marketingTable(z.strictObject({
     what: text(1, 200),
     dates: z.array(IsoDate).min(1),

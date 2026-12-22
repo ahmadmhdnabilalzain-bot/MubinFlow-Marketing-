@@ -8,6 +8,7 @@ import { MarketingClientId, MarketingFileRef, marketingData }
   from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 import { boundedData } from "./marketing-product-ids";
+import { MARKETING_URL_CHARS } from "./marketing-bounds";
 
 /** The eight widths of never-list item L8, narrow to wide. */
 export const MARKETING_SITE_WIDTHS = [320, 375, 414, 768, 1024, 1280,
@@ -28,7 +29,7 @@ export const MARKETING_CHECK_LIMITS = {
   /** Scroll frames kept for each of the narrowest and widest width. */
   framesPerWidth: 4,
   maxPictureBytes: 1_500_000,
-  maxAddressChars: 2000,
+  maxAddressChars: MARKETING_URL_CHARS,
 } as const;
 
 /** What the films of one check may be: sizes, length, and how many
@@ -62,16 +63,20 @@ const Width = MarketingSiteWidthSchema;
  * The widths default to all eight. */
 export const MarketingSiteCheckInput = z.strictObject({
   preview: MarketingPreviewId.optional(),
+  // bound: url: the longest address a check opens
   address: z.string().min(8).max(MARKETING_CHECK_LIMITS.maxAddressChars)
     .optional(),
   /** A page of the preview, from its root; "/" if unset. */
+  // bound: path
   path: z.string().max(300).regex(/^\/(?![\/\\])[^\s\\]*$/).optional(),
   lang: z.enum(["en", "ar"]).optional(),
+  // bound: id: one entry for each width there is
   widths: z.array(Width).min(1).max(MARKETING_SITE_WIDTHS.length)
     .optional(),
   /** Also film the page, and up to three public https references. */
   film: z.strictObject({
     references: z.array(z.string().min(8)
+      // bound: url: the longest address a check opens
       .max(MARKETING_CHECK_LIMITS.maxAddressChars))
       .max(MARKETING_FILM_LIMITS.maxReferences).optional(),
   }).optional(),
@@ -106,6 +111,7 @@ export const MarketingSiteCheck = z.strictObject({
   id: boundedData(40, "id"),
   status: z.enum(["PASS", "FAIL", "INFO"]),
   evidence: marketingData(600, 0),
+  // bound: id: one entry for each of the never rules
   never: z.array(MarketingCheckNeverId).max(6),
 });
 export type MarketingSiteCheck = z.infer<typeof MarketingSiteCheck>;
@@ -128,6 +134,7 @@ export const MarketingSiteCheckFilm = z.strictObject({
   gpu: z.boolean(),
   renderer: marketingData(200, 0),
   ref: MarketingFileRef,
+  // bound: guard: frames of one film held in memory
   frames: z.array(MarketingFileRef).max(MARKETING_FILM_LIMITS.frames),
 });
 export type MarketingSiteCheckFilm = z.infer<typeof MarketingSiteCheckFilm>;
@@ -138,13 +145,17 @@ export const MarketingSiteCheckOutput = z.strictObject({
   address: marketingData(2000),
   lang: z.enum(["en", "ar"]),
   widths: z.array(Width).min(1),
+  // bound: guard: the checks one report holds
   checks: z.array(MarketingSiteCheck).min(1).max(40),
   pictures: z.array(MarketingSiteCheckPicture).max(8),
+  // bound: guard: eight frames at each of four widths
   frames: z.array(MarketingSiteCheckFrame).max(8 * 4),
   /** Scroll films, only when `film` was asked. */
+  // bound: guard: films one report holds
   films: z.array(MarketingSiteCheckFilm).max(2 + MARKETING_FILM_LIMITS
     .maxReferences).optional(),
   /** Pictures left out (too heavy), said, never hidden. */
+  // bound: guard: notes one report holds
   notes: z.array(marketingData(300)).max(20),
 });
 export type MarketingSiteCheckOutput =
@@ -154,10 +165,11 @@ export type MarketingSiteCheckOutput =
  * against the task's limit whatever comes of it. Key: task and number. */
 export const MarketingSiteCheckUse = z.strictObject({
   client: MarketingClientId,
-  task: z.string().min(1).max(120),
+  task: z.string().min(1).max(120), // bound: id
   n: z.number().int().min(1),
   target: z.enum(["preview", "own-site"]),
   /** The preview id, or the address checked. */
+  // bound: url: the longest address a check opens
   of: z.string().min(1).max(MARKETING_CHECK_LIMITS.maxAddressChars),
   at: Timestamp,
   /** Films this check was allowed to make, counted against the task. */

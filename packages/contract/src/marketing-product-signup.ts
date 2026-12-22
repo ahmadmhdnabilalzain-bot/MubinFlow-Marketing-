@@ -65,7 +65,8 @@ const SignupOrderBase = z.strictObject({
   /** The payment provider's invoice, kept after a paid event so the
    * client page and the operator can open it. */
   providerInvoice: z.strictObject({
-    id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS, "url").optional() }).optional(),
+    id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS,
+      "url").optional() }).optional(),
   notices: z.array(z.strictObject({
     kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
     at: Timestamp })),

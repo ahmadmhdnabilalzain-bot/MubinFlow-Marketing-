@@ -84,7 +84,8 @@ const Block = z.strictObject({
   }),
   formText: marketingOrNotApplicable(marketingProse(800)),
   titleAndDescription: marketingOrNotApplicable(marketingProse(800)),
-  variant: z.strictObject({ id: boundedText(1, 60, "id"), variable: text(1, 200) }),
+  variant: z.strictObject({ id: boundedText(1, 60, "id"), variable: text(1,
+    200) }),
 });
 
 const Claim = z.strictObject({

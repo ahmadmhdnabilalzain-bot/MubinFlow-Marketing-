@@ -7,14 +7,18 @@ import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingPlatform } from "./marketing-fields-b4b";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { boundedData } from "./marketing-product-ids";
+import { MARKETING_URL_CHARS, MARKETING_RUNAWAY_ITEMS }
+  from "./marketing-bounds";
 
 const count = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 
 /** A handle without its `@`, lower case, safe to use inside a key. */
+// bound: id: a platform handle
 export const MarketingPublicHandle = z.string().min(1).max(100)
   .regex(/^[a-z0-9._-]+$/);
 
 /** A post id from a source, safe to use inside a key. */
+// bound: id
 export const MarketingPublicPostId = z.string().min(1).max(100)
   .regex(/^[A-Za-z0-9_-]+$/);
 
@@ -31,7 +35,9 @@ export const MarketingPublicSource = z.strictObject({
 });
 export type MarketingPublicSource = z.infer<typeof MarketingPublicSource>;
 
-const address = z.url().max(500).refine((u) => u.startsWith("https://"),
+// bound: url
+const address = z.url()
+  .max(MARKETING_URL_CHARS).refine((u) => u.startsWith("https://"),
   "an address is https");
 
 /** The figures an account may give, as the names `notRead` uses. */
@@ -56,7 +62,7 @@ export const MarketingPublicAccount = z.strictObject({
   verified: z.boolean().optional(),
   readAt: Timestamp,
   source: MarketingPublicSource,
-  notRead: z.array(MarketingNotRead).max(20),
+  notRead: z.array(MarketingNotRead).max(MARKETING_RUNAWAY_ITEMS),
 }).superRefine((a, ctx) => {
   const named = new Set(a.notRead.map((n) => n.what));
   for (const f of MARKETING_ACCOUNT_FIGURES) {
@@ -121,7 +127,8 @@ export function marketingPublicPostKey(
 export const MarketingPublicUse = z.strictObject({
   task: text(1, 120),
   client: MarketingClientId,
-  accounts: z.array(z.string().max(160)).max(200),
+  // bound: id
+  accounts: z.array(z.string().max(160)).max(MARKETING_RUNAWAY_ITEMS),
   posts: count,
   day: IsoDate,
 });

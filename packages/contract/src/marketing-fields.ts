@@ -110,6 +110,7 @@ export function marketingTable<R extends z.ZodType>(
 ) {
   let t = z.array(row);
   if (bounds.min !== undefined) t = t.min(bounds.min);
+  // bound: rule: the reason is written where the caller sets it
   if (bounds.max !== undefined) t = t.max(bounds.max);
   return t;
 }

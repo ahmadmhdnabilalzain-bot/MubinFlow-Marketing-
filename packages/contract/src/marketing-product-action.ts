@@ -65,9 +65,11 @@ export const MarketingActionState = z.enum([
 /** What an action acts on, by id: a calendar slot, a campaign, a
  * reply class or a piece. */
 export const MarketingActionItem = z.discriminatedUnion("type", [
-  z.strictObject({ type: z.literal("calendar-slot"), id: boundedText(1, 120, "id") }),
+  z.strictObject({ type: z.literal("calendar-slot"), id: boundedText(1, 120,
+    "id") }),
   z.strictObject({ type: z.literal("campaign"), id: MarketingId }),
-  z.strictObject({ type: z.literal("reply-class"), id: boundedText(1, 120, "id") }),
+  z.strictObject({ type: z.literal("reply-class"), id: boundedText(1, 120,
+    "id") }),
   z.strictObject({ type: z.literal("piece"), id: MarketingId }),
 ]);
 

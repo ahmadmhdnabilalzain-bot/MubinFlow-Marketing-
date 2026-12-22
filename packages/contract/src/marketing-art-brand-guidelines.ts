@@ -13,7 +13,7 @@ const Lines = z.array(text(1, 300)).min(1);
 const WithReason = marketingTable(z.strictObject({
   reference: text(1, 200),
   reason: text(1, 200),
-}), { min: 5, max: 5 });
+}), { min: 1 });
 
 const Colour = z.strictObject({
   name: text(1, 60),
@@ -27,7 +27,7 @@ const Colour = z.strictObject({
 
 const PurposeAndPersonality = marketingSection({
   purpose: text(1, 300),
-  traits: marketingTable(Trait, { min: 3, max: 3 }),
+  traits: marketingTable(Trait, { min: 1 }),
   positioningLine: text(1, 300),
   /** An approved line stays in the sheet as a candidate; it is no
    * verbatim rule for every landing concept (LEDGER 4ll). */
@@ -51,14 +51,14 @@ const LogoSystem = marketingSection({
   }), { min: 1 }),
   colourVersions: Lines,
   fileList: Lines,
-  misuseExamples: z.array(text(1, 300)).length(5),
+  misuseExamples: z.array(text(1, 300)).min(1),
 });
 
 const DistinctiveAssets = marketingSection({
   assets: marketingTable(z.strictObject({
     asset: text(1, 200),
     rule: text(1, 300),
-  }), { min: 2, max: 3 }),
+  }), { min: 1 }),
   testResult: marketingProse(600),
 });
 
@@ -119,7 +119,7 @@ const MotionAndSound = marketingSection({
 });
 
 const Voice = marketingSection({
-  traits: marketingTable(Trait, { min: 3, max: 3 }),
+  traits: marketingTable(Trait, { min: 1 }),
   toneDial: text(1, 300),
   messagePillars: marketingTable(z.strictObject({
     pillar: text(1, 80),

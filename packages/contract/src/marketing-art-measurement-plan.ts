@@ -151,7 +151,7 @@ const BuildTask = z.strictObject({
 /** The body of the measurement plan, one key per template section. */
 export const MarketingMeasurementPlanBody = z.strictObject({
   baselineAudit: BaselineAudit,
-  decisions: marketingTable(Decision, { min: 3, max: 5 }),
+  decisions: marketingTable(Decision, { min: 1 }),
   kpiMap: marketingTable(Kpi, { min: 1 }),
   growthTargets: GrowthTargets,
   events: Events,

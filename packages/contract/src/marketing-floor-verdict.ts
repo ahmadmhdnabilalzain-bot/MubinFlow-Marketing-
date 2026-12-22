@@ -180,6 +180,7 @@ const shape = {
   costUsd: z.number().min(0),
   /** The order the four were shown in, blind: "ours" or a floor
    * site's address, first to last. */
+  // bound: rule: ours and the three sites of the floor
   shown: z.array(z.union([z.literal("ours"), Url])).length(4),
   ours: MarketingFloorScores,
   /** Originality is the judge's own score for each candidate (LEDGER
@@ -191,6 +192,7 @@ const shape = {
   absent: z.partialRecord(z.enum(MARKETING_FLOOR_CRITERIA),
     text(1, 200)).optional(),
   floor: z.array(z.strictObject({ url: Url, scores: MarketingFloorScores,
+    // bound: rule: the floor is the sites the judge was shown
     originality: Score })).length(MARKETING_FLOOR_SITES_SHOWN),
   /** The highest floor score on each point. */
   best: MarketingFloorScores,
@@ -207,23 +209,25 @@ const shape = {
   /** The sector's guidelines, each met or not met (LEDGER 4mj). Empty
    * only where none are written yet. Any not met sends the work back
    * like a low score: the outcome follows from the falls and these. */
-  guidelines: z.array(z.strictObject({ id: boundedText(1, 40, "id"), met: z.boolean(),
-    note: text(1, 300).optional() })).max(60),
+  guidelines: z.array(z.strictObject({ id: boundedText(1, 40, "id"),
+    met: z.boolean(),
+    note: text(1, 300).optional() })),
   /** Where ours is the picture of a concept (LEDGER 4qh): the judge's
    * mark on whether it shows the concept's layout, section order,
    * palette and hero. One not met sends ours back like a guideline. */
   matches: z.array(z.strictObject({
     point: z.enum(["layout", "order", "palette", "hero"]),
+    // bound: id: one entry for each of the four points
     met: z.boolean(), note: text(1, 300).optional() })).max(4).optional(),
   /** The floor sites ours re-skins (LEDGER 4mt): the judge's "yes" on
    * a site shown, or the layout fingerprint's match with any floor
    * site. Any one sends the work back whatever the scores; the reason
    * goes to the makers. */
   reskin: z.array(z.strictObject({ url: Url,
-    by: z.enum(["judge", "layout"]), reason: text(1, 300) })).max(60)
+    by: z.enum(["judge", "layout"]), reason: text(1, 300) }))
     .default([]),
   /** What the judge was not given (a film too large to send). */
-  notes: z.array(text(1, 300)).max(12),
+  notes: z.array(text(1, 300)),
   outcome: z.enum(["pass", "back", "held"]),
   at: Timestamp,
 };

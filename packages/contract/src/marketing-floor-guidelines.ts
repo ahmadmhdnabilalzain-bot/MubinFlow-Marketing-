@@ -47,7 +47,7 @@ export const MarketingFloorGuideline = z.strictObject({
   point: MarketingFloorPoint,
   sentence: marketingData(260, 25).refine((s) => !/[\r\n]/.test(s),
     "a guideline is one line"),
-  sites: z.array(SiteId).min(1).max(MARKETING_FLOOR_SITES_MAX),
+  sites: z.array(SiteId).min(1),
   check: MarketingFloorCheck,
 });
 export type MarketingFloorGuideline = z.infer<typeof MarketingFloorGuideline>;
@@ -60,11 +60,11 @@ export type MarketingFloorStudySite = z.infer<typeof MarketingFloorStudySite>;
 /** What the writer returns: the general set and each sector's extras. */
 export const MarketingFloorDraft = z.strictObject({
   general: z.array(MarketingFloorGuideline).min(1)
-    .max(MARKETING_FLOOR_GENERAL_MAX),
+    ,
   sectors: z.array(z.strictObject({ sector: Slug,
     guidelines: z.array(MarketingFloorGuideline).min(1)
-      .max(MARKETING_FLOOR_SECTOR_MAX) }))
-    .min(1).max(40),
+       }))
+    .min(1),
 });
 export type MarketingFloorDraft = z.infer<typeof MarketingFloorDraft>;
 
@@ -130,7 +130,7 @@ export const MarketingFloorGuidelines = z.strictObject({
   checker: z.strictObject({ vendor: boundedData(40, "id"),
     model: marketingData(80) }),
   rounds: z.number().int().min(0).max(MARKETING_FLOOR_ROUNDS_BACK_MAX),
-  sites: z.array(MarketingFloorStudySite).min(2).max(400),
+  sites: z.array(MarketingFloorStudySite).min(2),
   general: MarketingFloorDraft.shape.general,
   sectors: MarketingFloorDraft.shape.sectors,
 }).superRefine((g, ctx) => {

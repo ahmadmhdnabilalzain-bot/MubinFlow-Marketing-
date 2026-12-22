@@ -38,7 +38,7 @@ const Decision = marketingSection({
 });
 
 const Issues = z.union([
-  marketingTable(Issue, { min: 1, max: 5 }),
+  marketingTable(Issue, { min: 1 }),
   z.strictObject({ notApplicable: text(1, 300) }),
 ]);
 
@@ -50,7 +50,7 @@ const FieldVerdict = z.strictObject({
 
 const AttentionReview = marketingSection({
   platformExpertRead: MarketingReviewPlatformRead,
-  fields: marketingTable(FieldVerdict, { min: 6, max: 6 }),
+  fields: marketingTable(FieldVerdict, { min: 6 }),
   viewer: MarketingReviewViewer,
   onViewer: MarketingReviewOnViewer,
   besideTheCase: marketingProse(600),

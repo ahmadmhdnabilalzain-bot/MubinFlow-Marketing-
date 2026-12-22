@@ -52,7 +52,7 @@ export const MarketingSopBody = z.strictObject({
     told: marketingProse(400),
   }),
   toolsAndAccess: marketingProse(800),
-  steps: marketingTable(Step, { min: 7, max: 15 }),
+  steps: marketingTable(Step, { min: 1 }),
   decisionPoints: z.array(marketingProse(500)).min(1),
   qualityGate: marketingSection({
     checked: marketingProse(500),

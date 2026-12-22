@@ -17,7 +17,7 @@ const Field = marketingSection({
   speciality: text(1, 120),
   grade: text(1, 40),
   city: text(1, 60),
-  leaders: z.number().int().min(1).max(8),
+  leaders: z.number().int().min(1),
   /** "no", or how the choice widened where fewer than five exist. */
   widened: marketingProse(300),
 });
@@ -57,7 +57,7 @@ const NotCopy = z.strictObject({
  * paper: never shown to a client (LEDGER 4ba). */
 export const MarketingWinPlanBody = z.strictObject({
   field: Field,
-  strengths: marketingTable(Strong, { min: 1, max: 8 }),
+  strengths: marketingTable(Strong, { min: 1 }),
   noneDo: marketingTable(z.strictObject({
     what: marketingProse(300),
     basis: text(1, 300),

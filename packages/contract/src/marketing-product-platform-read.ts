@@ -5,7 +5,9 @@ import { IsoDate, Money, Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingOperation } from "./marketing-product-connection";
-import { MarketingClientId, MarketingPlatformId } from "./marketing-product-ids";
+import {
+  MarketingClientId, MarketingPlatformId,
+} from "./marketing-product-ids";
 import { boundedData } from "./marketing-product-ids";
 
 /** That a read was made of a platform, by which service. Key: its id.

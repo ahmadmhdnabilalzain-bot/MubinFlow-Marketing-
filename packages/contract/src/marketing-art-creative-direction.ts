@@ -126,7 +126,7 @@ const Production = marketingSection({
   options: marketingTable(z.strictObject({
     name: text(1, 80),
     scope: text(1, 300),
-  }), { min: 2, max: 2 }),
+  }), { min: 1 }),
 });
 
 const Testing = marketingSection({
@@ -141,7 +141,7 @@ const Testing = marketingSection({
 export const MarketingCreativeDirectionBody = z.strictObject({
   summary: Summary,
   theProblem: Problem,
-  territoriesExplored: marketingTable(Territory, { min: 3, max: 3 }),
+  territoriesExplored: marketingTable(Territory, { min: 1 }),
   theIdea: Idea,
   theStory: marketingTable(Beat, { min: 1 }),
   executionsByChannel: marketingTable(Execution, { min: 1 }),

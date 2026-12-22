@@ -22,7 +22,8 @@ const Effect = z.strictObject({
   ref: boundedText(1, 160, "id"),
 });
 
-const Stem = z.strictObject({ name: text(1, 60), ref: boundedText(1, 160, "id") });
+const Stem = z.strictObject({ name: text(1, 60), ref: boundedText(1, 160,
+  "id") });
 
 /** How far a mix may sit from the platform's loudness target, in LU. */
 export const MARKETING_LOUDNESS_TOLERANCE = 1.5;

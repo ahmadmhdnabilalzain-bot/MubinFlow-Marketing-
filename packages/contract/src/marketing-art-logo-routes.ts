@@ -35,7 +35,7 @@ const Views = marketingSection({
 const Hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
 const Colours = marketingSection({
-  hex: z.array(Hex).min(1).max(6),
+  hex: z.array(Hex).min(1),
   contrastRatio: z.number().min(1).max(21),
 });
 
@@ -47,7 +47,7 @@ const Route = z.strictObject({
   colours: Colours,
   sizeTests: marketingTable(SizeTest, { min: 4 }),
   views: Views,
-  mockups: z.array(text(1, 200)).min(2).max(3),
+  mockups: z.array(text(1, 200)).min(1),
   weakestPoint: marketingProse(400),
 }).superRefine((r, ctx) => {
   const sizes = r.sizeTests.map((t) => t.pixels);
@@ -72,7 +72,7 @@ const CheckRow = MarketingCheckRow.extend({
 
 /** Three marks are built; two are shown. */
 const Built = marketingSection({
-  names: z.array(text(1, 80)).length(3),
+  names: z.array(text(1, 80)).min(1),
   dropped: text(1, 80),
   droppedBecause: marketingProse(300),
 });
@@ -86,7 +86,7 @@ const Choice = marketingSection({
 export const MarketingLogoRoutesBody = z.strictObject({
   search: marketingProse(1200),
   built: Built,
-  routes: marketingTable(Route, { min: 2, max: 2 }),
+  routes: marketingTable(Route, { min: 2 }),
   checkPlan: marketingTable(CheckRow, { min: 1 }),
   choice: Choice,
 }).superRefine((b, ctx) => {

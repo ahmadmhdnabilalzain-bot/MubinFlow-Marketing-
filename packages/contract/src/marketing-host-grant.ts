@@ -36,6 +36,7 @@ export const MarketingHostGrant = z.strictObject({
   domain: boundedText(3, 253, "standard"),
   provider: boundedText(1, 120, "id"),
   method: MarketingGrantMethod,
+  // bound: security: a grant names only the three scopes
   scope: z.array(MarketingGrantScope).min(1).max(3),
   grantedAt: Timestamp,
   /** When the grant ends; absent only when `openEnded` is true. */
@@ -44,7 +45,8 @@ export const MarketingHostGrant = z.strictObject({
   revokedAt: Timestamp.optional(),
   /** Where the client's token is sealed, while the grant is held. */
   secretRef: MarketingSecretRef.optional(),
-  by: z.strictObject({ kind: z.literal("client"), id: boundedText(1, 80, "id") }),
+  by: z.strictObject({ kind: z.literal("client"), id: boundedText(1, 80,
+    "id") }),
 }).superRefine((g, ctx) => {
   const bad = (path: string, message: string) =>
     ctx.addIssue({ code: "custom", path: [path], message });

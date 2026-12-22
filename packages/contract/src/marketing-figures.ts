@@ -41,7 +41,8 @@ const figuresOf = <K extends readonly string[]>(names: K) =>
   typeof MarketingFigureValue>);
 
 const Failure = z.strictObject({
-  code: boundedText(1, 60, "id"), reason: text(1, 300), attempts: z.number().int().min(1),
+  code: boundedText(1, 60, "id"), reason: text(1, 300), attempts: z.number()
+    .int().min(1),
 });
 
 const Source = z.strictObject({
@@ -56,14 +57,14 @@ export const MarketingReadTotals = z.strictObject({
   videos: z.array(z.strictObject({ id: boundedText(1, 100, "id"),
     views: z.number().min(0).optional(), likes: z.number().min(0).optional(),
     comments: z.number().min(0).optional(),
-    shares: z.number().min(0).optional() })).max(100),
+    shares: z.number().min(0).optional() })),
 });
 export type MarketingReadTotals = z.infer<typeof MarketingReadTotals>;
 
 /** A figure worked out as the difference of two readings of totals,
  * with both readings named by their keys. */
 export const MarketingDerived = z.strictObject({
-  figures: z.array(z.enum(MARKETING_DAY_FIGURES)).min(1).max(10),
+  figures: z.array(z.enum(MARKETING_DAY_FIGURES)).min(1),
   between: z.tuple([text(1, 80), text(1, 80)]),
   how: text(1, 300),
 });
@@ -146,7 +147,7 @@ export const MarketingPostJudgement = z.strictObject({
   measure: z.enum(MARKETING_POST_FIGURES),
   actual: z.number().min(0).nullable(),
   median: z.number().min(0).nullable(),
-  peers: z.array(MarketingId).max(50),
+  peers: z.array(MarketingId),
   expected: z.strictObject({ low: z.number().min(0),
     high: z.number().min(0), basis: text(1, 300) }).optional(),
   reason: marketingProse(500),
@@ -164,7 +165,7 @@ export const MarketingLearningFinding = z.strictObject({
   label: text(1, 120),
   direction: z.enum(["better", "worse"]),
   strength: z.enum(["finding", "early-sign"]),
-  posts: z.array(MarketingId).min(1).max(100),
+  posts: z.array(MarketingId).min(1),
   figures: text(1, 400),
   says: marketingProse(500),
 }).superRefine((f, ctx) => {
@@ -179,7 +180,7 @@ export const MarketingLearningFinding = z.strictObject({
 export const MarketingLearningNote = z.strictObject({
   client: MarketingClientId,
   week: MarketingWeek,
-  findings: z.array(MarketingLearningFinding).min(1).max(30),
+  findings: z.array(MarketingLearningFinding).min(1),
   signedBy: z.literal("marketing-analyst"),
   signedAt: Timestamp,
 });

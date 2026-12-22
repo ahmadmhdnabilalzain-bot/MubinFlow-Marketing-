@@ -101,7 +101,7 @@ const Body = z.strictObject({
   }),
   qualityRules: marketingSection({
     reconciliation: marketingProse(500),
-    healthTiles: marketingTable(Tile, { min: 3, max: 3 }),
+    healthTiles: marketingTable(Tile, { min: 1 }),
   }),
   maintenance: marketingSection({
     refreshOwner: MarketingOwner,

@@ -20,10 +20,10 @@ const Preview = z.strictObject({
   verdict: text(1, 200).optional(),
   outcome: z.enum(["passed", "held", "awaiting-owner"]),
   /** The hard checks that ran on the concept, in plain words. */
-  hardChecks: z.array(text(1, 400)).max(40).optional(),
+  hardChecks: z.array(text(1, 400)).optional(),
   /** What the owner answered, once the owner has judged it. */
   ownerDecision: z.enum(["pick", "reject", "change"]).optional(),
-  reasons: z.array(text(1, 2000)).max(40),
+  reasons: z.array(text(1, 2000)),
   rounds: z.number().int().min(1).max(4),
   costUsd: z.number().min(0),
 });

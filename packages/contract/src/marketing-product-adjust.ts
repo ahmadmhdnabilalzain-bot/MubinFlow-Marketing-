@@ -5,10 +5,12 @@
 // agent from the provider's own help pages and checked by a second
 // agent; only a checked guide is kept for the next client.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Timestamp, text }
+  from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
-import { MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS, boundedText }
+  from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
   text: text(1, 4000), at: Timestamp });
@@ -19,7 +21,7 @@ const Say = z.strictObject({ from: z.enum(["client", "agent"]),
 export const MarketingAdjustChat = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  turns: z.array(Say).max(400),
+  turns: z.array(Say).max(MARKETING_RUNAWAY_ITEMS),
   pending: z.strictObject({ request: text(1, 600), at: Timestamp,
     /** A revision, or a new order (LEDGER 4ea). */
     route: z.enum(["revision", "request-routing"]).default("revision"),
@@ -34,14 +36,16 @@ export type MarketingAdjustChat = z.infer<typeof MarketingAdjustChat>;
 export const MarketingSceneChat = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  turns: z.array(Say).max(400),
+  turns: z.array(Say).max(MARKETING_RUNAWAY_ITEMS),
   pending: z.strictObject({ request: text(1, 600), at: Timestamp,
+    // bound: id: the changed field keys and values
     changes: z.record(z.string().max(60), z.union([z.string().max(60),
       z.number().finite(), z.boolean()])) }).optional(),
 });
 export type MarketingSceneChat = z.infer<typeof MarketingSceneChat>;
 
-const Both = z.strictObject({ en: text(1, 2000), ar: z.string().max(2000) });
+const Both = z.strictObject({ en: text(1, 2000), ar: z.string()
+  .max(MARKETING_RUNAWAY_CHARS) });
 
 /** One step of a built guide: its words, the picture it needs and the
  * cited help page it comes from. */
@@ -54,10 +58,12 @@ export const MarketingGuideStepDraft = z.strictObject({
 export const MarketingGuideDraft = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/),
   provider: Both, checked: z.boolean(), read: text(10, 10),
-  sources: z.array(z.strictObject({ url: boundedText(10, MARKETING_URL_CHARS, "url"),
-    about: text(1, 200) })).max(12),
-  root: Both, steps: z.array(MarketingGuideStepDraft).max(40),
-  nameServers: z.array(boundedText(3, 253, "standard")).max(8),
+  sources: z.array(z.strictObject({ url: boundedText(10, MARKETING_URL_CHARS,
+    "url"),
+    about: text(1, 200) })),
+  root: Both, steps: z.array(MarketingGuideStepDraft),
+  nameServers: z.array(boundedText(3, 253, "standard"))
+    .max(MARKETING_RUNAWAY_ITEMS),
   /** Built by the tool, not written by hand. */
   built: z.literal(true).optional(),
   /** Its Arabic passed the Arabic gate (LEDGER 4me). */
@@ -70,7 +76,7 @@ export const MarketingGuideCheck = z.strictObject({
   round: z.number().int().min(1).max(2), by: text(1, 60),
   passed: z.boolean(),
   steps: z.array(z.strictObject({ id: boundedText(1, 60, "id"), ok: z.boolean(),
-    note: text(1, 400) })).max(40),
+    note: text(1, 400) })),
   at: Timestamp,
 });
 export type MarketingGuideCheck = z.infer<typeof MarketingGuideCheck>;
@@ -90,6 +96,7 @@ export const MarketingGuideTask = z.strictObject({
   state: z.enum(MARKETING_GUIDE_TASK_STATES),
   rounds: z.number().int().min(0).max(2),
   draft: MarketingGuideDraft.optional(),
+  // bound: rule: 4qr, two revision rounds
   checks: z.array(MarketingGuideCheck).max(2),
   openedAt: Timestamp, closedAt: Timestamp.optional(),
   heldBecause: text(1, 600).optional(),

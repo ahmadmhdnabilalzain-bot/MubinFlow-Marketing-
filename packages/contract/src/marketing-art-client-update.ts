@@ -52,9 +52,9 @@ export const MarketingClientUpdateBody = z.strictObject({
   decisionsMade: marketingTable(Decision),
   progressAgainstThePlan: marketingSection({
     milestones: marketingTable(Milestone, { min: 1 }),
-    dueNextWeek: marketingTable(Deliverable, { min: 3, max: 3 }),
+    dueNextWeek: marketingTable(Deliverable, { min: 1 }),
   }),
-  resultsThisWeek: marketingTable(Result, { min: 3, max: 5 }),
+  resultsThisWeek: marketingTable(Result, { min: 1 }),
 });
 export type MarketingClientUpdateBody =
   z.infer<typeof MarketingClientUpdateBody>;

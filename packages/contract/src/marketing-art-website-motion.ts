@@ -28,7 +28,7 @@ const MotionConcept = z.strictObject({
 const Preview = z.strictObject({
   concept: MarketingStepId,
   file: boundedText(1, MARKETING_PATH_CHARS, "path"),
-  seconds: z.number().min(1).max(20),
+  seconds: z.number().min(1),
 });
 
 const Check = z.strictObject({

@@ -84,7 +84,7 @@ const EffectRow = z.strictObject({
 
 const Evidence = z.strictObject({
   id: FindingId,
-  sampleUrls: z.array(text(1, 200)).min(1).max(3),
+  sampleUrls: z.array(text(1, 200)).min(1),
   shownBy: text(1, 300),
 });
 
@@ -124,12 +124,12 @@ export const MarketingSeoAuditBody = z.strictObject({
   verdict: Verdict,
   baseline: marketingTable(BaselineRow),
   findings: Findings,
-  strands: marketingTable(StrandRow, { min: 5, max: 5 }),
+  strands: marketingTable(StrandRow, { min: 5 }),
   quickWins: marketingTable(z.strictObject({
     page: text(1, 120),
     exactEdit: text(1, 300),
     effort: MarketingMeasure,
-  }), { max: 10 }),
+  })),
   notAnIssue: marketingTable(z.strictObject({
     itemFlagged: text(1, 200),
     checkedHow: text(1, 200),

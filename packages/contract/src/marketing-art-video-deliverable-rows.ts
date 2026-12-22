@@ -42,6 +42,7 @@ export type MarketingCheckResult = z.infer<typeof MarketingCheckResult>;
 
 /** One item of the final check, with its evidence. */
 export const MarketingCheckItem = z.strictObject({
+  // bound: id: an item of the pack's numbered final check
   item: z.number().int().min(1).max(40),
   inputUsed: text(1, 120),
   result: MarketingCheckResult,

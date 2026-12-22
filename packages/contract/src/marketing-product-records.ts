@@ -3,7 +3,8 @@
 // acts are operator-only: no client screen or document shows a model,
 // an adapter, an engine or a device.
 import { z } from "zod";
-import { Money, Timestamp, text } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Money, Timestamp, text }
+  from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingWasteCause } from "./marketing-tools-make";
@@ -32,9 +33,13 @@ export const MarketingConnectorLedger = z.strictObject({
   id: MarketingHash,
   client: MarketingClientId,
   key: boundedText(1, 300, "id"),
+  // bound: id
   shape: z.string().max(200),
+  // bound: id
   op: z.string().max(80),
-  steps: z.record(z.string().max(80), z.string().max(2000)),
+  // bound: id
+  steps: z.record(z.string().max(80),
+    z.string().max(MARKETING_RUNAWAY_CHARS)),
   outcome: MarketingConnectorOutcome.optional(),
   /** The holder of the key and when its lease ends (ms since the
    * epoch); another caller may take it over once the lease has passed. */

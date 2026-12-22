@@ -8,7 +8,9 @@ import {
 } from "./marketing-fields";
 import { marketingHasArabic } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
-import { MARKETING_PATH_CHARS, MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
+import {
+  MARKETING_PATH_CHARS, MARKETING_URL_CHARS, boundedText,
+} from "./marketing-bounds";
 
 const ClusterId = z.string().regex(/^C\d+$/);
 

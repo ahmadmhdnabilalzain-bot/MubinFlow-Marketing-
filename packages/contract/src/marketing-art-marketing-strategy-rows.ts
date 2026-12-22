@@ -23,7 +23,7 @@ export const MarketingStrategyPageOne = marketingSection({
     action: text(1, 200),
     owner: MarketingOwner,
     date: IsoDate,
-  }), { min: 3, max: 5 }),
+  }), { min: 1 }),
   totalMonthlyBudget: Money,
   first30Days: marketingProse(600),
 });
@@ -41,7 +41,7 @@ export const MarketingStrategyObjectives = marketingSection({
     stage: text(1, 60),
     directionAndSize: text(1, 160),
     date: IsoDate,
-  }), { min: 1, max: 3 }),
+  }), { min: 1 }),
   kpiTree: marketingTable(z.strictObject({
     kpi: text(1, 120),
     parent: text(1, 80),
@@ -180,7 +180,7 @@ export const MarketingStrategyAgenda = marketingSection({
     hypothesis: text(1, 200),
     metric: text(1, 80),
     stopDate: IsoDate,
-  }), { min: 1, max: 5 }),
+  }), { min: 1 }),
 });
 
 /** Check days, update rhythm, review dates and who decides. */

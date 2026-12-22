@@ -23,7 +23,7 @@ export function marketingAlternativesBlock<I extends z.ZodType>(ids: I) {
     z.strictObject({
       covers: z.array(ids).min(1),
       chosen: marketingProse(400),
-      rejected: z.array(Rejected).length(2),
+      rejected: z.array(Rejected).min(1),
       reopenWhen: marketingProse(300),
     }),
     z.strictObject({

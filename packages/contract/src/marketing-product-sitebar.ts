@@ -21,10 +21,10 @@ export const MarketingSiteBar = z.strictObject({
     id: boundedText(1, 80, "id"),
     status: z.enum(["PASS", "FAIL", "INFO"]),
     evidence: text(0, 600),
-  })).max(100),
+  })),
   cold: z.strictObject({
-    sites: z.array(text(1, 200)).max(10),
-    scores: z.record(z.string(), z.array(Verdict).max(10)),
+    sites: z.array(text(1, 200)),
+    scores: z.record(z.string(), z.array(Verdict)),
   }),
 });
 export type MarketingSiteBar = z.infer<typeof MarketingSiteBar>;

@@ -34,7 +34,7 @@ const Platform = z.strictObject({
 
 const PurposeMix = marketingSection({
   objective: marketingProse(800),
-  stages: marketingTable(StageShare, { min: 1, max: 4 }),
+  stages: marketingTable(StageShare, { min: 1 }),
   platforms: marketingTable(Platform, { min: 1 }),
 }).superRefine((s, ctx) => {
   const sum = s.stages.reduce((a, r) => a + r.share, 0);
@@ -58,13 +58,13 @@ const PillarDetail = z.strictObject({
   purpose: marketingProse(500),
   proofSources: marketingTextList(400),
   formats: marketingTextList(200),
-  topics: z.array(text(1, 200)).length(10),
+  topics: z.array(text(1, 200)).min(1),
   constraints: marketingTextList(300),
 });
 
 const Pillars = marketingSection({
-  list: marketingTable(PillarRow, { min: 3, max: 5 }),
-  details: marketingTable(PillarDetail, { min: 3, max: 5 }),
+  list: marketingTable(PillarRow, { min: 1 }),
+  details: marketingTable(PillarDetail, { min: 1 }),
 }).superRefine((p, ctx) => {
   if (p.details.length !== p.list.length) {
     ctx.addIssue({ code: "custom", path: ["details"],
