@@ -23,30 +23,64 @@ export function folderSha(dir) {
   return `sha256:${h.digest('hex')}`;
 }
 
+/** The newest build record, its place among the order's builds and the
+ * stamp that names it; null when the order has none. */
+export function buildRecordOf(order) {
+  const all = (order.records ?? []).filter((r) =>
+    r.artifact === 'website-build' && r.buildDir);
+  const rec = all.at(-1);
+  return rec ? { rec, n: all.length,
+    stamp: `${all.length}|${rec.buildDir}|${rec.finished ?? ''}` } : null;
+}
+
+/** Why `version` cannot name the newest build record; [] when it can. A
+ * record that states its version is named by that one alone. */
+export function versionFaults(order, version) {
+  const b = buildRecordOf(order);
+  if (!b) return ['build match: the order has no built page'];
+  if (b.rec.version !== undefined && b.rec.version !== version) {
+    return [`build match: version ${version} is not the build record's `
+      + `version ${b.rec.version} (4qh)`];
+  }
+  return version < b.n ? [`build match: version ${version} is older than `
+    + `the build record, the order's build ${b.n} (4qh)`] : [];
+}
+
 /** The order's newest build: { dir, sha256 }, or null when none is on
  * disk. `dir` is as the record names it, beside the order file. */
 export function buildOf(order, orderFile) {
-  const rec = (order.records ?? []).findLast((r) =>
-    r.artifact === 'website-build' && r.buildDir);
+  const rec = buildRecordOf(order)?.rec;
   if (!rec || !orderFile) return null;
   const at = path.resolve(path.dirname(orderFile), rec.buildDir);
   return fs.existsSync(at)
     ? { dir: rec.buildDir, sha256: folderSha(at) } : null;
 }
 
-/** Captures the first desktop screen of the built folder into `to`. */
+/** The first screens of the built folder: desktop English into `to`,
+ * phone and Arabic (`ar/`) beside it; { phone, arabic } paths, null
+ * where the build has no such page. */
 export async function captureBuild(dir, to) {
   const { capture } = await import(new URL(
     '../../packages/web-capture/src/index.ts', import.meta.url).href);
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'build-capture-'));
   const site = await serve(dir);
+  const beside = (name) => to.replace(/\.png$/, `-${name}.png`);
+  const shoot = async (page, wanted) => {
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'build-capture-'));
+    try {
+      const r = await capture(`${site.origin}/${page}`,
+        { allowLocal: true, out });
+      if (!r.ok) throw new Error(`build match: capture ${r.why}`);
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      for (const [from, dest] of wanted) {
+        fs.copyFileSync(path.join(out, from), dest);
+      }
+    } finally { fs.rmSync(out, { recursive: true, force: true }); }
+  };
   try {
-    const r = await capture(`${site.origin}/`, { allowLocal: true, out });
-    if (!r.ok) throw new Error(`build match: capture ${r.why}`);
-    fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.copyFileSync(path.join(out, 'desktop-first.png'), to);
-  } finally {
-    await site.close();
-    fs.rmSync(out, { recursive: true, force: true });
-  }
+    await shoot('', [['desktop-first.png', to],
+      ['phone-first.png', beside('phone')]]);
+    const ar = fs.existsSync(path.join(dir, 'ar', 'index.html'));
+    if (ar) await shoot('ar/', [['desktop-first.png', beside('arabic')]]);
+    return { phone: beside('phone'), arabic: ar ? beside('arabic') : null };
+  } finally { await site.close(); }
 }

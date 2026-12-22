@@ -87,6 +87,8 @@ export const RULES = [
   G('tools/lib/site-legal.mjs', 'the labels beside a legal text go '
     + 'through the page gate on every order (legalLines, legalRow)'),
   S('tools/lib/cards-expand-standin.mjs', 'rehearsal stand-in, no client'),
+  S('tools/lib/site-standins-testkit.mjs',
+    'filler of the rehearsal stand-ins, no client'),
   I('org/visual-evidence.json',
     'rival page titles quoted as evidence; no client sees it'),
   S('tools/live/web-b-reach/order.mjs', 'a made-up client in a live run'),

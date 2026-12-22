@@ -129,19 +129,29 @@ export function auditMarkdownFull(name: string, siteAudit: string,
     siteAudit, "", visibility].join("\n");
 }
 
+/** The page a reading starts at. A whole site's root only sends on to
+ * the English home: a browser leaves it while it is being read. */
+function startOf(files: readonly SiteFile[]): SiteFile | undefined {
+  const all = pages(files).filter((f) =>
+    !/http-equiv="refresh"/i.test(text(f.bytes)));
+  return ["index.html", "en/index.html"].map((p) =>
+    all.find((f) => f.path === p)).find(Boolean) ?? all[0];
+}
+
 /** The scan report and the audit report of a finished site. */
 export async function buildSiteReports(name: string,
   files: readonly SiteFile[], tools: ReportTools = REAL_TOOLS):
   Promise<{ scan: string; audit: string }> {
-  const home = pages(files).find((f) => f.path === "index.html")
-    ?? pages(files)[0];
+  const home = startOf(files);
   if (!home) throw new Error("the site has no page to read");
   const { url, server } = await serveSite(files);
   const tmp = await mkdtemp(path.join(tmpdir(), "site-report-"));
   try {
-    const run = await tools.check({ url, lang: langOf(text(home.bytes)),
+    const start = url + home.path.replace(/(^|\/)index\.html$/, "$1");
+    const run = await tools.check({ url: start,
+      lang: langOf(text(home.bytes)),
       widths: [375, 1440], allowLocal: true, seconds: 150 });
-    const siteAudit = await tools.audit(url, tmp);
+    const siteAudit = await tools.audit(start, tmp);
     const robots = files.find((f) => f.path === "robots.txt");
     const vis = visibilityMarkdown(files, url, robots
       ? { status: 200, text: text(robots.bytes) }

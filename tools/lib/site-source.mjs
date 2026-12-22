@@ -63,7 +63,7 @@ function labelOf(deliverables, short, kind) {
 }
 
 /** Each live product with its own action and what it covers. */
-function productsOf(brief, live, deliverables) {
+export function productsOf(brief, live, deliverables) {
   const rules = [...list(brief?.constraintsAndPermits?.claimsRestrictions),
     ...list(brief?.offerAndSalesProcess?.heroStock)
       .map((s) => `${s.product}: ${s.source}`)];

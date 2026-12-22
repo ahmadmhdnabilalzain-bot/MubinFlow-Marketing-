@@ -2,6 +2,7 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
+import { tellGaveUps } from "./gave-up";
 import { triage } from "./triage";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
 import { localOf } from "./clock-time";
@@ -32,7 +33,9 @@ export type JobState = {
 /** What a pass over the jobs did, for the heartbeat. */
 export type JobRan = { job: string; slot: string;
   state: JobState["state"] | "waiting-client" | "waiting-time" | "held"
-    | "parked" };
+    | "parked";
+  /** Why, when it gave up. */
+  why?: string };
 
 export type JobEnv = {
   host: ServiceHost; ports: JobPorts; records: ServiceRecords;
@@ -169,7 +172,8 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     r, at);
     await e.records.put("job-state", key(client, name), next);
     if (next.state === "gave-up") await report(e, client, next, at);
-    return { job: name, slot, state: next.state };
+    return { job: name, slot, state: next.state,
+      ...(next.state === "gave-up" ? { why: next.lastError } : {}) };
   } finally {
     clearInterval(beat);
     await e.host.ports.store.releaseRunLease(e.host.run, client,
@@ -211,7 +215,9 @@ export async function runJobs(e: JobEnv, client: string, at: string):
             : row.id === "social-insights" ? insightsJobs
               : row.id === "schedule-order" ? scheduleJobs
               : ADS_JOBS[row.id] ?? orderJobs;
-      out.push(...await run(e, row, client, at, zone));
+      const ran = await run(e, row, client, at, zone);
+      await tellGaveUps(e, client, ran, at);
+      out.push(...ran);
       continue;
     }
     if (row.every === "after-post") {

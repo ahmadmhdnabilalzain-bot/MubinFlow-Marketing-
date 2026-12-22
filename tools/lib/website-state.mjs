@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
+import { buildRecordOf } from './build-folder.mjs';
+import { matchDue } from './build-match.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
 import { readText } from './read-text.mjs';
@@ -15,7 +17,7 @@ export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
   'council-record', 'website-concept', 'concept-preview',
   'website-concept-pictures', 'pick', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion', 'website-build',
-  'approve', 'hosting', 'launch'];
+  'build-match', 'approve', 'hosting', 'launch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -45,17 +47,21 @@ export function stateOf(order, floorReady = true) {
     'website-build')) step = orderIsPaid(order) || order.ownSite
     ? 'website-build' : 'payment';
   else if (signed.includes('website-build')) {
+    // the built site is compared with the approved picture first (4qh)
     step = order.approved ? (order.hosting ? 'launch' : 'hosting')
-      : 'approve';
+      : matchDue(order) ? 'build-match' : 'approve';
   }
   // a maker's work is filed but not judged: the judging is held (4sm)
-  const made = list(order.records).some((r) => r.artifact === step
-    && r.kind === 'make') && !signed.includes(step);
-  if (made && PICTURES.includes(step)) {
-    return { step: 'ready-to-judge', of: step,
+  const round = list(order.records).filter((r) => r.artifact === step
+    && r.kind === 'make').length;
+  if (round && !signed.includes(step) && PICTURES.includes(step)) {
+    return { step: 'ready-to-judge', of: step, round,
       ahead: aheadOf(order, step) };
   }
-  return { step, ahead: aheadOf(order, step) };
+  // each build record is compared afresh: its number names the run
+  const build = step === 'build-match' ? buildRecordOf(order) : null;
+  return { step, ahead: aheadOf(order, step),
+    ...(build ? { round: build.n } : {}) };
 }
 
 /** The steps after `step`; a static site holds no film, so its time

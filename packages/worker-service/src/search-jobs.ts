@@ -133,7 +133,10 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   }
   if (!nextStep(o)) await say(e, o, "msg.done", at);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
-  if (o.stuck) rec("gave-up", o.stuck);
+  if (o.stuck) {
+    out.push({ job: `search-order:${o.id}`, slot: o.stuck,
+      state: "gave-up", why: o.stuck });
+  }
   else if (r.waitingFor) rec("waiting-client", r.waitingFor);
   else rec("done", nextStep(o)?.id ?? "whole");
 }

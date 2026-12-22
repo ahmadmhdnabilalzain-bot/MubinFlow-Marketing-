@@ -19,7 +19,7 @@ describe("the order clock behind the build bar", () => {
     const r = memoryRecords();
     await put(r, "website-concept", at(0));
     const a = await orderClockOf(r, "c1", at(3));
-    expect(a).toEqual({ stage: "designing", waiting: false, left: 52,
+    expect(a).toEqual({ stage: "designing", waiting: false, left: 55,
       slower: false });
   });
   it("moves down as time passes inside a step", async () => {
@@ -40,7 +40,7 @@ describe("the order clock behind the build bar", () => {
     const r = memoryRecords();
     await put(r, "pick", at(0));
     const c = await orderClockOf(r, "c1", at(500));
-    expect(c).toEqual({ stage: "designing", waiting: true, left: 38,
+    expect(c).toEqual({ stage: "designing", waiting: true, left: 41,
       slower: false });
   });
   it("is the build, waiting, at the final approval", async () => {
@@ -53,7 +53,8 @@ describe("the order clock behind the build bar", () => {
     async () => {
       const r = memoryRecords();
       await put(r, "website-visuals", at(0), { ahead: ["website-design",
-        "website-motion-choice", "website-build", "approve"] });
+        "website-motion-choice", "website-build", "build-match",
+        "approve"] });
       const stat = await orderClockOf(r, "c1", at(0));
       const r2 = memoryRecords();
       await put(r2, "website-visuals", at(0));

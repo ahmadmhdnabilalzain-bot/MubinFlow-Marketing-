@@ -16,6 +16,7 @@ import { makePre } from '../../tools/lib/website-order-port.mjs';
 import { inOrder, readText, says, writesRead } from
   '../../tools/lib/make-testkit.mjs';
 import { runBound } from '../../tools/lib/website-steps.mjs';
+import { ownerJudges } from '../../tools/lib/judge-by.mjs';
 import { stateOf } from '../../tools/lib/website-state.mjs';
 import { conceptOf, makersFor } from '../../tools/lib/website-makers.mjs';
 import { config as loopOf, stepAsk } from
@@ -125,6 +126,82 @@ async function makeRead(file) {
   say('business read: made by the flow before the pictures');
 }
 
+/** What a confirmed intake states and the site documents need. */
+const FLOOR = { pages: { value: 'Home.' },
+  action: { value: 'Send the order form' },
+  contact: { value: 'The owner, on +971 4 000 0000' },
+  domain: { value: 'acme-clinics.example, to be connected' },
+  enquiries: { value: 'The order form, to the owner\'s email' } };
+
+/** The approved brief states each product's own action. */
+const withActions = (body) => ({ ...body, constraintsAndPermits: {
+  ...body.constraintsAndPermits, claimsRestrictions: [
+    ...body.constraintsAndPermits?.claimsRestrictions ?? [],
+    ...body.offerAndSalesProcess.heroStock.map((s) =>
+      `${s.product.split(' - ').at(-1)}: the action is to contact us`)] } });
+
+/** What the app holds for the made-up order: the brief the client
+ * approved, filed on its docs (order-inputs), and its intake. */
+function fileBrief(file) {
+  const to = path.join(path.dirname(file), 'docs', 'client-brief.json');
+  if (fs.existsSync(to)) return;
+  const order = fx.read(file);
+  const rec = order.records.findLast((r) => r.artifact === 'client-brief');
+  const date = AT.slice(0, 10);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fx.write(to, { envelope: { artifact: 'client-brief', version: 1, date,
+    status: 'signed-off', signOff: { by: 'account-manager', date },
+    clientApproval: { name: 'client', role: 'client', date,
+      proof: 'the made-up order: approved in the app' } },
+  body: withActions(fx.read(rec.files[0]).body) });
+  fx.write(order.intake.file, { floor: FLOOR, order: order.orderId, uploads: [],
+    signedBy: 'account-manager', clientConfirmedAt: date,
+    deliverables: { confirmedAt: date, list: ['One landing page.'] } });
+  fx.write(file, { ...order, records: order.records.map((r) =>
+    (r === rec ? { ...r, files: [to] } : r)) });
+}
+
+/** An order its owner judges keeps its signed concept, and its copy is
+ * not made here; a client's card order now has the copy made. */
+const BY_HAND = ['website-copy'];
+const SIDE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet'];
+
+function signByHand(file, docs, why) {
+  const order = fx.read(file);
+  const due = docs.filter((a) => !order.signed.includes(a));
+  if (due.length === 0) return;
+  fx.write(file, { ...order, signed: [...order.signed, ...due] });
+  say(`marked signed by hand (${why}): ${due.join(', ')}`);
+}
+
+/** The documents beside the design. A client's order has them made by
+ * the flow's `make` and the client's one approval, in the stand-in
+ * kit's own process (4tr). An order its owner judges stays by hand:
+ * its plan stands at in-review and no stand-in answers for the owner. */
+function makeSiteDocs(file) {
+  if (ownerJudges(fx.read(file))) {
+    signByHand(file, SIDE, 'the owner judges this order');
+    return signByHand(file, BY_HAND, 'the owner judges this order');
+  }
+  fileBrief(file);
+  const before = fx.read(file).signed;
+  const job = 'INT-rehearsal';
+  const { orderId } = fx.read(file);
+  fs.mkdirSync(path.join(process.env.MF_JOBS_ROOT, 'internal', job),
+    { recursive: true });
+  if (orderId) {
+    const link = path.join(process.env.MF_JOBS_ROOT, orderId);
+    fs.rmSync(link, { force: true });
+    fs.symlinkSync(path.dirname(file), link);
+  }
+  execFileSync('node', ['--import', 'tsx',
+    'tools/live/web-assemble/site-docs-make-testkit.mjs', file,
+    process.env.MF_JOBS_ROOT, job, [...SIDE, ...BY_HAND].join()],
+  { encoding: 'utf8' });
+  const made = fx.read(file).signed.filter((a) => !before.includes(a));
+  say(`made and approved by the flow: ${made.join(', ')}`);
+}
+
 /** Pictures to a built page: one card or five. */
 async function later(file, pictures) {
   await pictures(file);
@@ -134,10 +211,7 @@ async function later(file, pictures) {
   const { picks } = fx.read(file);
   say(`picks on file: ${picks.length} (${picks.at(-1).pick})`);
   await makeRead(file);
-  // the copy has no make step on any path (not in MAKEABLE)
-  const o = fx.read(file);
-  fx.write(file, { ...o, signed: [...o.signed, 'website-copy'] });
-  say('website-copy: marked signed by hand (no make step exists)');
+  makeSiteDocs(file);
   for (const step of ['website-visuals', 'website-design']) {
     await bound(file, step);
     const o = fx.read(file);
@@ -148,17 +222,13 @@ async function later(file, pictures) {
       colours: o.brand.colours.map((c) => c.hex) } } } : null,
     { design: picks.at(-1).pick });
   }
-  // documents beside the design that no step here makes
   const now = fx.read(file);
-  const missing = needsOf('website-build', now).needs
-    .filter((n) => !now.signed.includes(n));
   // the real order names neither folder: set on the copy only
   const assets = path.resolve('docs/briefs/site-v3-client');
-  fx.write(file, { ...now, signed: [...now.signed, ...missing],
+  fx.write(file, { ...now,
     screensDir: path.join(assets, 'screens/insurance-brokers'),
     brandDir: path.join(assets, 'brand') });
   say('screensDir and brandDir: set on the copy');
-  say(`marked signed by hand: ${missing.join(', ')}`);
   await bound(file, 'website-build', fx.PAGE);
   await reviewStands(file);
   const built = fx.read(file).records.findLast((r) =>
@@ -254,6 +324,9 @@ async function appRun() {
   say(`app pick: ${taken.status}; stored as the card pick ${
     fx.read(file).ownerPick.card.id}`);
   at(file, 'client picks a card');
+  // as the app holds them before the concept: the approved brief and
+  // the signed intake, which the card's lines are written from
+  fileBrief(file);
   await expandAndBuild(file);
 }
 

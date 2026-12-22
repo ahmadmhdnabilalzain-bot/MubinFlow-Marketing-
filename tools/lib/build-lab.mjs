@@ -29,9 +29,10 @@ export function weightKb(dir) {
   return Math.max(1, Math.round(n / 1024));
 }
 
-/** { lcpMs, cls, weightKb } of the build's index page, or null. */
-export async function labOf(dir) {
-  const page0 = path.join(dir, 'index.html');
+/** { lcpMs, cls, weightKb } of the build's home page, or null. `home` is
+ * its address: a whole site's root page only picks the language. */
+export async function labOf(dir, home = '/') {
+  const page0 = path.join(dir, home.replace(/\/$/, '/index.html'));
   if (!fs.existsSync(page0)) return null;
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ args: ['--no-sandbox'] });

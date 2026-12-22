@@ -36,7 +36,9 @@ export default async function Concepts({ params, searchParams }: {
           : q["e"] === "already-asked" ? "errAsked"
             : ["unavailable", "agent-refused"].includes(q["e"])
               ? "errChat"
-            : q["e"] === "locked" ? "errLocked" : "errOther")}</p> : null}
+            : q["e"] === "remaking" ? "askedTitle"
+              : q["e"] === "locked" ? "errLocked" : "errOther")}</p>
+      : null}
     {v?.more === "asked" ? <EmptyState className="mt-6"
       icon={<Images size={20} />} title={t("askedTitle")}
       body={t("asked")} /> : !v || v.concepts.length === 0

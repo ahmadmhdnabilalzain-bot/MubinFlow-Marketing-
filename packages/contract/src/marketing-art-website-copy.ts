@@ -77,7 +77,8 @@ const FirstScreen = z.strictObject({
     .min(1),
   products: z.array(text(1, 120)).min(1),
   liveMark: Both,
-  demoLabel: Both,
+  /** Only where a screen holds demo data. */
+  demoLabel: Both.optional(),
   menu: z.array(Both).min(1),
 });
 

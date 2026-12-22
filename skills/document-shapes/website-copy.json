@@ -718,7 +718,6 @@
           "actions",
           "products",
           "liveMark",
-          "demoLabel",
           "menu"
         ],
         "additionalProperties": false
