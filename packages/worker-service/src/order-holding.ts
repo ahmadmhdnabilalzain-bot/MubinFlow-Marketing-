@@ -21,27 +21,52 @@ export type Held = { e: JobEnv; row: JobRow; k: OrderKind;
   client: string; order: string; st: OrderState; at: string;
   zone: string; out: JobRan[]; rec: OrderRecord | undefined };
 
+type Team = { pictures: string[]; points: string[] };
+
+/** Our team is told once; the order's record says what they read. */
+async function toTeam(h: Held, of: string, message: string, team: Team) {
+  const { e, client, order, st, at } = h;
+  const mark = `${client}/${order}/${of}/${st.round ?? 1}`;
+  if (!await e.records.get("judge-told", mark)) {
+    await e.host.ports.notify.put(client, { to: { kind: "operator" },
+      kind: "to-read", refersTo: ["picture-held", order, of] });
+    await e.records.put("judge-told", mark, { at });
+  }
+  return `${message} | pictures: ${team.pictures.join(", ")} | points: ${
+    team.points.join("; ")}`;
+}
+
 /** A made step nobody has judged: its judge is asked. True once it is
- * signed; else the wait is kept and nothing says "working". */
+ * signed or remade (read the order again); else the wait is kept and
+ * nothing says "working". The judge's slot names the picture's round, so
+ * a remade one is judged and never skipped as done. */
 export async function heldStep(h: Held): Promise<boolean> {
   const { e, k, client, order, st, at } = h;
   const rk = `${client}/${order}`;
   const was = h.rec?.step === st.step ? h.rec : undefined;
   let why = was?.waiting?.why ?? "no judge is connected";
+  let waiting = was?.waiting;
   const judge = k.ports.judge, of = st.of;
   if (judge && of) {
-    const ran = await runSlot(e, h.row, client, `${order}:judge:${of}`,
-      `${k.record}:${order}:judge`, at, h.zone, async () => {
+    const ran = await runSlot(e, h.row, client,
+      `${order}:judge:${of}:${st.round ?? 1}`,
+      `${k.record}:${order}:judge:${st.round ?? 1}`, at, h.zone, async () => {
         const r = await guarded(e, { ...k, ports: { ...k.ports,
           run: () => judge.call(k.ports, client, order, of) } }, client,
         order, of, at);
-        if (!r.ok) why = r.message;
+        if (r.ok) return r;
+        why = r.message;
+        waiting = r.team ? { who: "team",
+          why: await toTeam(h, of, r.message, r.team) } : waitedFor(st, why);
         return r;
       });
     if (ran?.state === "done") return true;
+    if (ran?.state === "gave-up") h.out.push(ran);
+    const now = await k.ports.state(client, order);
+    if (ran && (now.round ?? 1) > (st.round ?? 1)) return true;
   }
   await keep(e, k, rk, { step: st.step, since: was?.since ?? at },
-    waitedFor(st, why));
+    waiting ?? waitedFor(st, why));
   h.out.push({ job: `website-order:${order}`, slot: st.step,
     state: "held" });
   return false;

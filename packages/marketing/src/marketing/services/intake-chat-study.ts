@@ -31,7 +31,7 @@ async function saveWebsite(ports: Ports, client: string, address: string,
 }
 
 const find = (id: string, fact: string): MarketingSiteFinding =>
-  ({ id, fact: marketingChatClean(fact, 400) });
+  ({ id, fact: marketingChatClean(fact) });
 
 function logoFact(home: MarketingSiteReading | undefined): string {
   const l = marketingLogoFound(home);
@@ -90,9 +90,9 @@ export async function marketingStudyOf(ports: Ports, client: string,
   const now = await ports.clock.now();
   const at = now.ok ? now.instant : new Date(0).toISOString();
   const why = (m: string): MarketingWebsiteStudy => ({ read: false,
-    address, at, why: marketingChatClean(m, 400),
+    address, at, why: marketingChatClean(m),
     findings: [find("site-unread", `The site could not be read: ${
-      marketingChatClean(m, 300)}`)] });
+      marketingChatClean(m)}`)] });
   const w = await saveWebsite(ports, client, address, at);
   if (!w.ok) return why(w.message);
   const s = await marketingSiteSurvey(ports, client, opts);
@@ -106,10 +106,10 @@ export async function marketingStudyOf(ports: Ports, client: string,
   return { read: true, address, at, pages: s.survey.total,
     pagesRead: s.survey.read, languages: s.survey.languages,
     byKind: s.survey.byKind.map((k) => ({ ...k })),
-    homeTitle: marketingChatClean(home?.title ?? "", 300),
+    homeTitle: marketingChatClean(home?.title ?? ""),
     homeWords: home?.words ?? 0,
     homeHeadings: (home?.headings ?? []).slice(0, 12)
-      .map((h) => marketingChatClean(h.text, 200)).filter(Boolean),
+      .map((h) => marketingChatClean(h.text)).filter(Boolean),
     linkedAccounts: s.accounts.linked, ...marketingLogoFound(home),
     findings: marketingStudyFindings(s, home, forms) };
 }

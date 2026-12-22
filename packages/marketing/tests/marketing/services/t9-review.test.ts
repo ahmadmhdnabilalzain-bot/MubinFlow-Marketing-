@@ -120,7 +120,7 @@ describe("media_render: what is stored and counted", () => {
   });
   it("has a bound per piece above the per-task bounds", async () => {
     const r = await t9Rig({ renders: { stills: 100, draft: 100,
-      final: 100 } });
+      final: 100 }, pieceRenders: { draft: 12 } });
     for (let t = 0; t < 7; t += 1) {
       const { host } = await r.run(t % 2 ? "film-editor" : "graphic-designer",
         t % 2 ? "video-deliverable" : "design-deliverable", "k1",

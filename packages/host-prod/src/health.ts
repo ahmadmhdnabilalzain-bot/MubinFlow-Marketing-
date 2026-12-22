@@ -94,22 +94,13 @@ async function costs(tx: Q, now: number, fallback: number) {
     + "client_budgets b on b.client = s.client where s.day = $1 order "
     + "by s.client", [gulfDay(now)]);
   const aed = (m: unknown) => n(m) / 1e6 * AED_PER_USD;
-  const held = (await tx.query("select distinct u.client, b.daily_micros "
-    + "d from queue_units u left join client_budgets b on b.client = "
-    + "u.client where u.state = 'held' and u.held_reason like "
-    + "'budget:%'")).rows;
-  const cap = new Map(held.map((x) => [String(x.client),
-    n(x.d ?? fallback)]));
   const rows = new Map(r.rows.map((x) => [String(x.client), x]));
-  const names = [...new Set([...rows.keys(), ...cap.keys()])].sort();
+  const names = [...rows.keys()].sort();
   const byClient = names.map((name) => {
     const x = rows.get(name);
-    const budget = x?.d === null || x?.d === undefined
-      ? cap.get(name) ?? null : n(x.d);
-    const used = n(x?.spent) + n(x?.reserved);
-    // a client with a unit held for the budget reads as its whole day
-    return { name, spentAed: aed(cap.has(name) ? budget : used),
-      budgetAed: budget === null ? null : aed(budget) };
+    const budget = n(x?.d ?? fallback);
+    return { name, spentAed: aed(n(x?.spent) + n(x?.reserved)),
+      budgetAed: aed(budget) };
   });
   const all = r.rows.reduce((a, x) => a + aed(x.spent), 0);
   return { byClient, byVendor: [{ name: "model", spentAed: all,

@@ -14,7 +14,12 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
+import { MATCH } from './build-match-key.mjs';
+import { buildMatchStep } from './build-match-step.mjs';
 import { CARDS } from './card-deps.mjs';
+import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
+import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
+import { launchView } from './site-launch-view.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -141,26 +146,46 @@ export function websiteOrderPort(client, files, flow, dry = false,
     takeClientActs(files[id], await picks.acts(c,
       jobNumberOf(files[id], id)));
   };
+  /** Where the domain stands goes back to the client's page. */
+  const reportDomain = async (c, id) => {
+    const view = launchView(readJson(files[id]));
+    if (view) await picks?.report?.(c, jobNumberOf(files[id], id), view);
+  };
   return {
     orders: async () => Object.keys(files),
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
       await takeActs(c, id);
+      await watchLaunch({ file: files[id], deps: makers[LAUNCH],
+        jobNumber: jobNumberOf(files[id], id) });
+      await reportDomain(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
         : standing(readJson(files[id]));
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
-      : judgeStep({ file: files[id], step, flow, deps: makers[JUDGE],
+      : judgeStep({ file: files[id], step, flow,
+        deps: makers[JUDGE] && { ...makers[JUDGE], make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);
+      if (LAUNCH_STEPS.includes(step)) {
+        const done = await siteLaunchStep({ file: files[id], step,
+          jobNumber, deps: makers[LAUNCH] });
+        await reportDomain(c, id);
+        return done;
+      }
       if (isCardStep(readJson(files[id]), step)) {
         return runCardStep(step, { file: files[id], deps: makers[CARDS],
           jobNumber, flow });
+      }
+      // the built pages against the approved picture (4qh)
+      if (step === 'build-match') {
+        return buildMatchStep({ file: files[id], flow, jobNumber,
+          deps: makers[MATCH], maker: makers['website-build'] });
       }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council

@@ -40,7 +40,7 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
     orchestrator: {
       maxRuns: MONTH_MAX_RUNS, leaseSeconds: 60, parallel: 6 },
     intake: { reader: reader.reader, maxBytes: reader.limits.maxBytes,
-      readerTimeoutMs: (reader.limits.maxSeconds + 30) * 1000,
+      readerTimeoutMs: (reader.limits.maxFileSeconds + 30) * 1000,
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) } });
   let world: ReturnType<typeof signupOf> | undefined;
@@ -55,7 +55,7 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
     figures: figuresJobs({ store: h.ports.store, read: (c, i) =>
       h.ports.connector.read(c, i), now: async () =>
       h.time.iso() }),
-    jobs: serviceJobs(h), newIntake: reader.newIntake,
+    jobs: serviceJobs(h),
     /** The sign-up service, made once. */
     signup: () => (world ??= signupOf(h, o.signup)) };
 }

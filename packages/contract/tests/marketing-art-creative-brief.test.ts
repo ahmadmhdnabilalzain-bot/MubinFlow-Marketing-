@@ -16,17 +16,21 @@ describe("creative-brief", () => {
     ["a count that is text", "body.deliverables.0.count", "1"],
     ["an owner that is not an agent", "body.deliverables.0.owner", "Hessa"],
     ["a due date that is words", "body.deliverables.0.due", "Monday"],
-    ["a proposition of 21 words", "body.proposition.proposition",
-      Array(21).fill("w").join(" ")],
     ["a language mix given for one language",
       "body.toneAndVoice.languageMix", "English first"],
+    ["a round due that is words", "body.reference.roundDates.0.due", "Monday"],
+  ])("rejects %s, at its path", (_n, p, value) => {
+    expect(path(p, value)).toBe(p);
+  });
+  it.each([
+    ["a proposition of 21 words", "body.proposition.proposition",
+      Array(21).fill("w").join(" ")],
     ["two traits", "body.toneAndVoice.traits",
       [{ is: "a", isNot: "b" }, { is: "c", isNot: "d" }]],
     ["two on-brief references", "body.references.onBrief",
       [{ reference: "a", reason: "b" }, { reference: "c", reason: "d" }]],
-    ["a round due that is words", "body.reference.roundDates.0.due", "Monday"],
-  ])("rejects %s, at its path", (_n, p, value) => {
-    expect(path(p, value)).toBe(p);
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
   describe("the optional blueprint fields", () => {
     const without = (p: string) => withPath(good, p, undefined);

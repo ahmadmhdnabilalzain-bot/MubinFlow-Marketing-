@@ -23,7 +23,7 @@ import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
-import { withUsage, setCap, ORDER_ID, writeOrderId }
+import { withUsage, ORDER_ID, writeOrderId }
   from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { attachFile, filesText } from './social-motion-files.mjs';
@@ -92,7 +92,7 @@ const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
 export function socialSeams({ agents: given, briefOf: plainBrief, base,
-  platform, job, jobsRoot, capUsd = 3, spend, catalogue, motion = REAL,
+  platform, job, jobsRoot, spend, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
@@ -121,7 +121,6 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     return more ? `${catalogue ?? ''}${more}` : catalogue;
   };
   const door = async (step, role, c, o, fn) => {
-    setCap(jobDir(jobsRoot, jobOf(o)), capUsd);
     if (ORDER_ID.test(o)) {
       writeOrderId(jobDir(jobsRoot, jobOf(o)), o, 'social-content');
     }
@@ -163,7 +162,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     business: (await briefOf(c, o)).business });
   const sceneDoor = async (c, o, w, cover, keepIt) => sceneSet({ w, cover,
     who: await whoOf(c, o), keep: keepIt, edit: (peopleDoor ?? falDoor({
-      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)), capUsd })).edit });
+      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)) })).edit });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
@@ -172,7 +171,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     scenes: sceneDoor,
     make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
       : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))),
-      people: !!w.design?.people,
+    people: !!w.design?.people,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
       dir: jobDir(jobsRoot, jobOf(o)) }),
@@ -331,7 +330,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
   const realPorts = async (c, o, d) => (await import(
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
-    dir: d, via: 'loop', capUsd,
+    dir: d, via: 'loop',
     brief: { ...await briefOf(c, o), order: o } });
   const filmOf = async (c, o, id, w, plate) => makeFilm({ w, id,
     mp: motion, plate: plate ?? platePng(c, o, id), dir: dir(c, o),

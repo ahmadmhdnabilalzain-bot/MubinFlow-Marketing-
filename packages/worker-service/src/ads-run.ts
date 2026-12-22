@@ -225,7 +225,9 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const worst = Math.max(0, ...Object.values(rs.failures) as number[],
     ...Object.values(rs.stuck ?? {}) as number[]);
   return { job, slot: today, state: !bad && !unpaused ? "done"
-    : worst >= MAX_TRIES ? "gave-up" : "retrying" };
+    : worst >= MAX_TRIES ? "gave-up" : "retrying",
+    ...(worst >= MAX_TRIES ? { why: "figures not read or a campaign not "
+      + "paused" } : {}) };
 }
 
 /** The last read of an order that closed: the days not yet settled of

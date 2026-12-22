@@ -31,6 +31,8 @@ const BRIEF = [{ heading: "The business",
   text: "A home bakery selling custom cakes in Dubai." },
 { heading: "Sections wanted", text: "Hero, signature cakes, how to "
   + "order, reviews, contact." }];
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 10">'
+  + '<rect width="40" height="10" fill="#C9A227"/></svg>';
 const BRAND = { kind: "existing", logo: { file: "logo.svg",
   from: "client-upload" }, colours: [{ hex: "C9A227",
   from: "client-upload" }], fonts: [], tone: [],
@@ -42,12 +44,14 @@ const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
 /** The chat to the signed intake: start, three client turns, the
  * client's yes, the hand-over. Returns each step's answer. */
 export async function briefChat(w: World, client: string, order: string,
-  lang: Lang) {
+  lang: Lang, colours = BRAND.colours.map((c) => c.hex)) {
+  const brand = { ...BRAND, colours: colours.map((hex) => ({ hex,
+    from: "client-upload" })) };
   const turns = [{ say: "What do you do, and who is it for?" },
     { say: "Pages, the goal and the language?", sector: SECTOR,
       floor: floor(lang), brief: BRIEF },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`, ready: true,
-      brief: BRIEF, brandSource: BRAND, ...GUARD, sector: SECTOR }];
+      brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => turns[Math.min(n++, turns.length - 1)] as never,
@@ -60,6 +64,9 @@ export async function briefChat(w: World, client: string, order: string,
     "Yes, that is everything. I like example.com/cakes."]) {
     said.push(await chat.reply(client, words));
   }
+  // the client sends the logo the brief names, as a client does
+  said.push(await chat.upload(client, [{ name: "logo.svg",
+    bytes: new TextEncoder().encode(LOGO) }], "Our logo."));
   const confirmed = await chat.confirm(client, "yes");
   const handed = confirmed.ok ? await chat.handOver(client) : confirmed;
   return { said, confirmed, handed, chat };

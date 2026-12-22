@@ -8,8 +8,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readPage, noindex } from './site-page.mjs';
 
-export const LIMITS = { title: [15, 65], description: [50, 170] };
-
 export function pagesOf(root) {
   const out = [];
   const walk = (d) => {
@@ -32,17 +30,9 @@ export const urlOf = (root, file, origin) => {
 function pageProblems(url, p, origin) {
   const e = [];
   const say = (m) => e.push(`${url}: ${m}`);
-  const [t0, t1] = LIMITS.title;
-  const [d0, d1] = LIMITS.description;
+  // lengths are the writer's aim (aims.mjs), never a fault (4za)
   if (!p.title) say('no title');
-  else if (p.title.length < t0 || p.title.length > t1) {
-    say(`title is ${p.title.length} characters, want ${t0} to ${t1}`);
-  }
   if (!p.description) say('no meta description');
-  else if (p.description.length < d0 || p.description.length > d1) {
-    say(`description is ${p.description.length} characters, `
-      + `want ${d0} to ${d1}`);
-  }
   if (!p.canonical) say('no canonical');
   else if (!p.canonical.startsWith(`${origin}/`)) {
     say(`canonical ${p.canonical} is not an absolute address on the site`);

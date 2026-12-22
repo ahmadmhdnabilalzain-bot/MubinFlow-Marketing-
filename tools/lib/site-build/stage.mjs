@@ -1,9 +1,16 @@
 // The home page's first screen, as the signed concept composes it: each
-// product's real screens stand as a group, one on each side of the
-// headline (the rest of the page is stage-scenes.mjs). Every word comes
-// from website-copy (`firstScreen`); a missing field stops the build.
+// product's real screens stand as a stack, one on each side of the
+// headline, the first screen in front (the rest of the page is
+// stage-scenes.mjs). Every word comes from website-copy (`firstScreen`); a
+// missing field stops the build.
+import fs from 'node:fs';
 import { nameLines } from './names.mjs';
+import { phoneFirst } from './pages/panel.mjs';
 import { esc, tagOf } from './html.mjs';
+
+/** The first screen's one script: a mouse moves the stacks' depth. */
+export const stageScript = fs.readFileSync(new URL('./stage-motion.js',
+  import.meta.url), 'utf8');
 
 /** The fields the first screen cannot be made without, per language. */
 export function stageFaults(first, languages) {
@@ -31,9 +38,25 @@ export function stageFaults(first, languages) {
   return out;
 }
 
-const shot = (s, alt, eager) => `<figure class="st-card"><img src="${s.src}" `
-  + `width="${s.w}" height="${s.h}" alt="${esc(alt)}"${eager
-    ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
+// how wide each picture is drawn, its crop included, so a phone and a wide
+// screen both take a sharp file (the dashboard is cut closest on a phone)
+const WIDE = '(min-width: 64rem) 40vw, ';
+const sizesOf = (id) => WIDE + (id === 'broker-home' ? '230vw' : '100vw');
+
+// a screen shown past its trimmed copy's foot is taken as filed (16:10)
+const WHOLE = new Set(['marketing-concepts']);
+const taken = (id, s) => (WHOLE.has(id) && /-cut\./.test(s.src)
+  ? { src: s.src.replace('-cut.', '.'), w: 2000, h: 1250 } : s);
+
+// the first screen is above the fold: nothing in it waits to load. A phone
+// is handed the front screen's own phone twin.
+const shot = (id, s, alt, front) => {
+  const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
+    esc(alt)}" data-sizes="${sizesOf(id)}"${
+    front ? ' fetchpriority="high"' : ''}>`;
+  return `<figure class="st-card" data-screen="${esc(id)}">${
+    front ? phoneFirst(s, img) : img}</figure>`;
+};
 
 const word = (v, lang, cls) => (v?.[lang]
   ? `<p class="${cls}">${esc(v[lang])}</p>` : '');
@@ -52,7 +75,8 @@ export const altOf = (g, lang) => [g.product[lang], g.note?.[lang]]
   .filter(Boolean).join(', ');
 
 const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
-  .map((id, i) => shot(screens[id], altOf(g, lang), i === 0)).join('\n');
+  .map((id, i) => shot(id, taken(id, screens[id]), altOf(g, lang), i === 0))
+  .join('\n');
 
 /** A product's action as a button, when the copy gives its label. A
  * counted one names its event, as on the product's own page. */

@@ -55,6 +55,7 @@ export const MarketingCouncilRecordBody = z.strictObject({
   members: marketingTable(Member, { min: MARKETING_COUNCIL_MIN_MEMBERS }),
   notes: marketingTable(Note, { min: MARKETING_COUNCIL_MIN_MEMBERS }),
   drafts: marketingTable(Draft, { min: MARKETING_CONCEPT_COUNT }),
+  // bound: rule: 4ku, the client sees five concepts
   five: z.array(MarketingStepId).length(MARKETING_CONCEPT_COUNT),
   timing: Timing,
 });

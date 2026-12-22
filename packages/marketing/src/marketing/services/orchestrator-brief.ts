@@ -8,8 +8,6 @@ import {
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingView } from "./orchestrator-facts";
 
-const MAX = 700;
-
 /** The words of the brief's facts for a maker's step on a judged piece;
  * "" for any other step, or where the brief is not on file. */
 export function marketingBriefLine(s: MarketingStep, v: MarketingView):
@@ -20,9 +18,8 @@ export function marketingBriefLine(s: MarketingStep, v: MarketingView):
   if (!doc) return "";
   const f = marketingBriefFacts(doc.body as Partial<
     MarketingClientBriefBody>);
-  const text = ` The brief's facts, the only facts a claim may rest on (the `
+  return ` The brief's facts, the only facts a claim may rest on (the `
     + `judge scores any other claim as unsupported): ${
       f.facts.join(" | ") || "(none)"}. Real results in the brief: ${
       f.results.join(" | ") || "(none)"}.`;
-  return text.slice(0, MAX);
 }

@@ -1,0 +1,17 @@
+/* cinematic: the object alone on a dark stage, lit from below */
+.blk-object .bk-head{grid-template-columns:1fr;text-align:center;
+justify-items:center}
+.blk-object .bk-head h2,.blk-object .bk-head p{grid-column:1;grid-row:auto}
+.blk-object .bk-head h2{font-size:clamp(3rem,9vw,8rem);max-width:12ch}
+.blk-object .bk-space{background:radial-gradient(60% 45% at 50% 85%,
+color-mix(in srgb,var(--accent) 35%,transparent),transparent)}
+.blk-object .bk-solid{max-width:66rem;
+transform:rotateX(16deg)}
+.blk-object .bk-ghost{display:none}
+.blk-object .bk-edge{display:none}
+.blk-object .bk-facts{text-align:center}
+@supports(animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+.blk-object .bk-solid{animation-name:bk-rise-flat}}}
+@keyframes bk-rise-flat{from{transform:rotateX(48deg) scale(.82)}
+to{transform:rotateX(4deg)}}

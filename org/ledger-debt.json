@@ -711,5 +711,87 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zd",
+  "grade": "partial",
+  "unit": "w-social-buyer",
+  "plan": [
+   "The writer is told who buys, what they use and what differs, and a",
+   "buyer's check reads the piece before a picture is paid for."
+  ],
+  "files": [
+   "tools/lib/social-idea.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4ze",
+  "grade": "partial",
+  "unit": "w-positioning",
+  "plan": [
+   "Onboarding asks who buys and why them; a research step adds the",
+   "market, with sources; every writer receives it."
+  ],
+  "files": [
+   "org/intake-fields.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zf",
+  "grade": "partial",
+  "unit": "w-positioning",
+  "plan": [
+   "The brand's positioning filed and told to every service."
+  ],
+  "files": [
+   "org/intake-fields.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zg",
+  "grade": "partial",
+  "unit": "w-positioning",
+  "plan": [
+   "The Marketing product's positioning filed and told to its set."
+  ],
+  "files": [
+   "org/intake-fields.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zh",
+  "grade": "partial",
+  "unit": "w-comments",
+  "plan": [
+   "A comment mends the piece, is kept for the client and is filed as a",
+   "lesson; a campaign direction is picked before design."
+  ],
+  "files": [
+   "packages/contract/src/marketing-lesson.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zi",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "The packs' photography and realism pages reach each picture and film",
+   "prompt, and a realism check refuses people that look generated."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]

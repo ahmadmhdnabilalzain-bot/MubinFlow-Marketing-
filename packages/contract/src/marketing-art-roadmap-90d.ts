@@ -34,7 +34,7 @@ const Quarter = marketingSection({
   startDate: IsoDate,
   endDate: IsoDate,
   monthlyBudget: Money,
-  outcomes: marketingTable(Outcome, { min: 3, max: 3 }),
+  outcomes: marketingTable(Outcome, { min: 1 }),
 });
 
 const Test = z.strictObject({
@@ -95,7 +95,7 @@ const Review = z.strictObject({
 
 const ReviewRhythm = marketingSection({
   weeklyCheckDay: MarketingWeekday,
-  reviews: marketingTable(Review, { min: 2, max: 2 }),
+  reviews: marketingTable(Review, { min: 1 }),
 });
 
 /** The body of the 90-day roadmap, one key per template section. */

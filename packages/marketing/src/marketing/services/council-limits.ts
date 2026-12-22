@@ -1,19 +1,28 @@
-// The hard limits of the fields a seat writes, read from the concept's
-// own schema (never typed by hand, so the prompt cannot drift from what
-// the schema refuses).
+// What a seat is told about the size of its fields, read from the
+// concept's own schema (never typed by hand, so the prompt cannot drift
+// from it). A text length is an aim, never a refusal (LEDGER 4za); a
+// list is bounded only where the schema still says so.
 import { MarketingCouncilConceptBody } from "@payroll/contract";
 
 type Check = { check?: string; minimum?: number; maximum?: number };
 type Node = { def: { checks?: { _zod: { def: Check } }[];
   element?: Node; innerType?: Node; shape?: Record<string, Node>;
   type?: string };
-  minLength?: number | null; maxLength?: number | null };
+  meta?: () => { aim?: number } | undefined };
 
 const bound = (n: Node, which: "minimum" | "maximum") => {
   const hit = (n.def.checks ?? []).map((c) => c._zod.def).find((d) =>
     d.check === (which === "minimum" ? "min_length" : "max_length"));
   return hit?.[which];
 };
+
+const aimOf = (n: Node | undefined) => n?.meta?.()?.aim;
+
+/** How many items, in the fewest words: the question has a budget. */
+function countOf(lo: number, hi: number | undefined): string {
+  if (hi !== undefined) return lo > 0 ? `${lo} to ${hi}` : `up to ${hi}`;
+  return lo > 0 ? `${lo}+` : "any";
+}
 
 /** Each limit, as the name of the field and its words. */
 function walk(shape: Record<string, Node>, skip: ReadonlySet<string>,
@@ -27,13 +36,12 @@ function walk(shape: Record<string, Node>, skip: ReadonlySet<string>,
     if (n.def.type === "array") {
       const lo = bound(n, "minimum") ?? 0;
       const hi = bound(n, "maximum");
-      const each = n.def.element?.maxLength;
-      const count = lo > 0 ? `${lo} to ${hi}` : `up to ${hi}`;
-      return [{ name, list: `${name} ${count} items${each ? `, ${each} each`
-        : ""}` }];
+      const each = aimOf(n.def.element);
+      return [{ name, list: `${name} ${countOf(lo, hi)}${each
+        ? ` of ${each}` : ""}` }];
     }
-    const max = n.maxLength;
-    return typeof max === "number" ? [{ name, chars: max }] : [];
+    const aim = aimOf(n);
+    return typeof aim === "number" ? [{ name, chars: aim }] : [];
   });
 }
 
@@ -60,6 +68,6 @@ export function conceptLimits(skip: readonly string[] = []): string {
   const chars = [...by].sort((a, b) => a[0] - b[0]).map(([n, names]) =>
     `${names.join(", ")} ${n}`);
   const lists = rows.flatMap((r) => r.list ? [r.list] : []);
-  return "Limits, counted; over or under is refused. Characters at "
-    + `most: ${chars.join("; ")}. Lists: ${lists.join("; ")}.`;
+  return "Aims, never refused. Characters: "
+    + `${chars.join("; ")}. Lists (items): ${lists.join("; ")}.`;
 }

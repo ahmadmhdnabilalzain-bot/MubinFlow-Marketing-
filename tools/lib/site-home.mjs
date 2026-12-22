@@ -8,7 +8,6 @@ import { resultFaults } from './site-claims.mjs';
 import { arabicGroup } from './site-lines-arabic.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const MAX = { heading: 120, text: 600, line: 300 };
 
 const EN = 'You write the home page sections of a UAE business website from '
   + 'the signed facts only: what the company is (a heading and one short '
@@ -18,18 +17,17 @@ const EN = 'You write the home page sections of a UAE business website from '
   + 'object {"heading","text","closing","products":[{"product","line"}]}.';
 
 const KEYS = { heading: 1, text: 1, closing: 1 };
-const fields = (a, write) => [['heading', a.heading, MAX.heading],
-  ['text', a.text, MAX.text], ['closing', a.closing, MAX.heading],
+const fields = (a, write) => [['heading', a.heading],
+  ['text', a.text], ['closing', a.closing],
   ...write.map((p) => [p, list(a.products)
-    .find((x) => x.product === p)?.line, MAX.line])];
+    .find((x) => x.product === p)?.line])];
 
 const englishFaults = (f, write) => (a) => fields(a, write).flatMap(
-  ([id, text, max]) => {
+  ([id, text]) => {
     // the repair is taken by the answer's own key, so a fault names it
     const at = (fault) => ({ field: id in KEYS ? id : 'products', fault });
     if (!String(text ?? '').trim()) return [at(`${id}: is empty`)];
-    return [...(text.length > max ? [`${id}: is over ${max} characters`]
-      : []), ...faultLines(copyFaults({ [id]: text }, f)),
+    return [...faultLines(copyFaults({ [id]: text }, f)),
     ...resultFaults(f, text).map((r) => r.fault)].map(at);
   });
 

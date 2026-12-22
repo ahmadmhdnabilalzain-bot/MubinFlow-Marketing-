@@ -1,3 +1,5 @@
+import { MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS }
+  from "@payroll/contract";
 // AI-answer check: shapes. The method (a fixed prompt set per client,
 // run on the same products, answers read for the brand, its place,
 // rivals and sources, reported as ranges, English and Arabic apart)
@@ -9,7 +11,7 @@ export const MARKETING_AI_ANSWER_LANGUAGES = ["en", "ar"] as const;
 export type MarketingAiAnswerLanguage =
   (typeof MARKETING_AI_ANSWER_LANGUAGES)[number];
 
-const text = z.string().trim().min(1).max(2000);
+const text = z.string().trim().min(1).max(MARKETING_RUNAWAY_CHARS);
 
 /** One prompt of the fixed set. */
 export const MarketingAiPrompt = z.object({
@@ -24,13 +26,14 @@ export type MarketingAiPrompt = z.infer<typeof MarketingAiPrompt>;
 /** The client's names: its brand (every written form, both scripts),
  * the rivals it named, and the domains that count as its own. */
 export const MarketingAiAnswerClient = z.object({
-  brand: z.array(text.max(80)).min(1).max(10),
+  brand: z.array(text).min(1).max(MARKETING_RUNAWAY_ITEMS),
   competitors: z.array(z.object({
-    name: text.max(80),
-    aliases: z.array(text.max(80)).max(10).default([]),
-  }).strict()).max(20).default([]),
+    name: text,
+    aliases: z.array(text).max(MARKETING_RUNAWAY_ITEMS).default([]),
+  }).strict()).max(MARKETING_RUNAWAY_ITEMS).default([]),
   ownDomains: z.array(z.string().trim().toLowerCase()
-    .regex(/^[a-z0-9.-]+\.[a-z]{2,}$/)).max(10).default([]),
+    .regex(/^[a-z0-9.-]+\.[a-z]{2,}$/))
+      .max(MARKETING_RUNAWAY_ITEMS).default([]),
 }).strict();
 export type MarketingAiAnswerClient =
   z.infer<typeof MarketingAiAnswerClient>;

@@ -13,6 +13,11 @@ import { JobStaging } from "../../../../components/client/job-staging";
 import { JobHosting } from "../../../../components/client/job-hosting";
 import { JobApproval, JobChanges, JobMotion, JobPay } from
   "../../../../components/client/job-cards";
+import { HostAccess } from "../../../../components/client/host-access";
+import { DomainSteps } from
+  "../../../../components/client/domain-steps";
+import { launchOf, launchOn } from
+  "../../../../server/data/mine-launch";
 import { JobScene } from "../../../../components/client/job-scene";
 import { sceneCard } from "../../../../server/data/mine-scene";
 import { pageTitle } from "../../../../lib/page-title";
@@ -45,6 +50,10 @@ export default async function JobPage({ params, searchParams }: {
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
+  const onCloudflare = launchOn() && v.hosting?.host === "cloudflare"
+    && Boolean(v.hosting.domain);
+  const launch = onCloudflare
+    ? await launchOf(seat, seat.client, job) : null;
   return <div className="app-rise grid gap-5">
     <Button asChild variant="quiet" size="sm" className="-ms-3 w-fit">
       <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
@@ -64,6 +73,11 @@ export default async function JobPage({ params, searchParams }: {
     <JobChanges {...p} />
     {scene.ok ? <JobScene job={job} card={scene.value} lang={lang} /> : null}
     <JobApproval {...p} />
-    <JobHosting v={v} job={job} />
+    <JobHosting v={v} job={job} launched={onCloudflare} />
+    {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
+      owner={seat.signer.role === "client-owner"} outcome={q.la}
+      rights={q.rights} />
+    <DomainSteps view={launch.value} approved={v.approval !== null}
+      registrar={v.hosting?.registrar ?? ""} /></> : null}
   </div>;
 }

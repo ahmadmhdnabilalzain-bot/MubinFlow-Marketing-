@@ -152,6 +152,16 @@ export const UGC = {
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const with_ = (f) => { const s = clone(CAFE); f(s); return s; };
 
+/** Scripts the old limits refused and rule 4za now accepts. */
+export const ONCE_REFUSED = [
+  ['a long sentence', with_((s) => { s.body[1].say = 'The order is poured '
+    + 'while you are still standing in the lobby waiting for the lift to '
+    + 'arrive and the rest of the team to wake up properly.'; })],
+  ['a long run with no question', with_((s) => { for (const l of [...s.lead,
+    ...s.body]) { l.open = false; l.say = l.say.replace('?', '.'); }
+    s.body[3].t1 = 40; })],
+];
+
 /** One planted bad script for each rule: `[rule, script]`. */
 export const BAD = [
   ['missing-field', with_((s) => { delete s.person.whyNow;
@@ -159,12 +169,6 @@ export const BAD = [
   ['no-proof', with_((s) => { s.body[1].claim = true;
     s.body[1].proof = 'P9'; })],
   ['no-proof', with_((s) => { s.proofRefs[0].status = 'never'; })],
-  ['long-sentence', with_((s) => { s.body[1].say = 'The order is poured '
-    + 'while you are still standing in the lobby waiting for the lift to '
-    + 'arrive and the rest of the team to wake up properly.'; })],
-  ['no-open-question', with_((s) => { for (const l of [...s.lead,
-    ...s.body]) { l.open = false; l.say = l.say.replace('?', '.'); }
-    s.body[3].t1 = 40; })],
   ['many-asks', with_((s) => { s.cta.say = 'Call us or book online '
     + 'today.'; })],
   ['no-picture', with_((s) => { s.body[2].picture = ''; })],

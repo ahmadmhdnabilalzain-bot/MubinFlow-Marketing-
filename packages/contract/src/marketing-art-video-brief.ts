@@ -15,6 +15,7 @@ import {
   checkBuiltFrom,
   requireBuiltFrom,
 } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Span = z.strictObject({ start: z.number().min(0), end: z.number() });
 
@@ -47,8 +48,8 @@ const CutDown = z.strictObject({
 });
 
 const Summary = marketingSection({
-  briefId: text(1, 60),
-  calendarId: text(1, 60),
+  briefId: boundedText(1, 60, "id"),
+  calendarId: boundedText(1, 60, "id"),
   platformAndPlacement: marketingProse(600),
   objective: marketingProse(1200),
   audience: marketingProse(400),

@@ -5,6 +5,7 @@
 // order shows none. "None of these" asks for one more set, once for an
 // order, never a revision round (4rf). The Identity port decides who
 // may read (the client's owner or member) and who may act (the owner).
+import { tooLong } from "@payroll/marketing-client-api/limits";
 import { randomUUID } from "node:crypto";
 import {
   marketingKeepShownOptions, type MarketingStoreOps,
@@ -106,7 +107,8 @@ export async function conceptsOf(seat: Seat, client: string,
     previewsOf(s, client, job), readMore(s, client, job)]);
   const now = (await k.value.ports.clock.now());
   const nowAt = now.ok ? now.instant : new Date().toISOString();
-  const waiting = more !== null && more.seenVersion >= shown.version;
+  // a pick already filed stands, whatever was asked beside it
+  const waiting = !p && more !== null && more.seenVersion >= shown.version;
   const show = paid && !waiting ? shown.rows : [];
   return yes({ order, job, cards: shown.cards === true,
     pick: paid && p ? { concept: p.pick,
@@ -161,10 +163,15 @@ Promise<Result<true>> {
   const g = await groundOf(seat, client, order);
   if (!g.ok) return g;
   const { s, job, at } = g.value;
-  const shown = (await previewsOf(s, client, job)).rows
-    .map((r) => r.concept);
+  const set = await previewsOf(s, client, job);
+  const more = await readMore(s, client, job);
+  if (more && more.seenVersion >= set.version) {
+    return no("remaking", "new ideas are being made; pick once they show");
+  }
+  const shown = set.rows.map((r) => r.concept);
   const bad = pickProblem(i.concept, shown);
   if (bad) return no(bad.code, bad.message);
+  if (tooLong(i.comments, "concept")) return no("too-long", TOO_LONG);
   const held = await readPickV(s, client, job);
   const rec = pickRecord(held?.record ?? null, { client, job, at,
     seat, shown, i });
@@ -173,10 +180,13 @@ Promise<Result<true>> {
     if (bad2) return bad2.code === "same" ? yes(true as const)
       : no(bad2.code, bad2.message);
   }
+  if (!held && await turnOf(g.value, client, set.version, "pick")
+    !== "pick") {
+    return no("remaking", "new ideas are being made; pick once they show");
+  }
   const w = held ? await s.replace(client, "concept-pick", rec,
     held.version) : await s.create(client, "concept-pick", rec);
-  if (!w.ok) return no(w.code === "exists" ? "already-picked" : w.code,
-    w.message);
+  if (!w.ok) return lostWrite(s, client, job, i.concept, w);
   const kept = await marketingKeepShownOptions(s, client, { order,
     step: STEP, shown, picked: i.concept }, at);
   if (kept.ok) await startAtPick(g.value.kit, client, order);
@@ -198,6 +208,30 @@ export async function startAtPick(k: { prod?: { queue: { enqueue(w: {
   } catch { /* the pick stays filed; the tick takes the order on */ }
 }
 
+const TOO_LONG = "shorten the words and send them again";
+
+/** A write another click or tab got to first: the same card is the
+ * client's pick already; another one is told the pick is made. */
+async function lostWrite(s: MarketingStoreOps, client: string,
+  job: string, concept: string,
+  w: { code: string; message: string }): Promise<Result<true>> {
+  const now = await readPick(s, client, job);
+  if (now?.pick === concept) return yes(true as const);
+  return now ? no("already-picked", LOCKED) : no(w.code, w.message);
+}
+
+/** Takes the set's one turn for `act`; the act that holds it. */
+async function turnOf(g: Ground, client: string, setVersion: number,
+  act: "pick" | "more"): Promise<"pick" | "more"> {
+  const w = await g.s.create(client, "concept-turn", { client,
+    jobNumber: g.job, setVersion, act, at: g.at });
+  if (w.ok) return act;
+  const had = await g.s.get(client, "concept-turn",
+    `${g.job}/${setVersion}`);
+  if (!had.ok) throw new Error(`concept turn: ${had.message}`);
+  return had.record.act;
+}
+
 /** The pick record: locked as it is made, a website order having no
  * change window (LEDGER 4yc). */
 function pickRecord(was: MarketingConceptPick | null, g: { client: string;
@@ -205,7 +239,7 @@ function pickRecord(was: MarketingConceptPick | null, g: { client: string;
   i: { concept: string; comments: string } }): MarketingConceptPick {
   return { client: g.client, jobNumber: g.job, pick: g.i.concept,
     order: orderWithPick(g.i.concept, g.shown),
-    comments: g.i.comments.trim().slice(0, 600),
+    comments: g.i.comments.trim(),
     by: { name: g.seat.signer.name, role: "client" },
     firstAt: was?.firstAt ?? g.at, lockedAt: was?.lockedAt
       ?? lockTime(g.at), changes: was ? was.changes + 1 : 0, at: g.at };
@@ -215,11 +249,9 @@ function pickRecord(was: MarketingConceptPick | null, g: { client: string;
  * a window set, the same concept again (nothing to change). */
 function changeProblem(was: MarketingConceptPick, pick: string,
   now: string) {
-  if (secondsLeft(was.firstAt, now) === 0) {
-    return { code: "locked", message: LOCKED };
-  }
-  return was.pick === pick ? { code: "same", message: "unchanged" }
-    : null;
+  if (was.pick === pick) return { code: "same", message: "unchanged" };
+  return secondsLeft(was.firstAt, now) === 0
+    ? { code: "locked", message: LOCKED } : null;
 }
 
 /** "None of these": one more set of five, once for an order, filed as
@@ -236,7 +268,11 @@ export async function moreConcepts(seat: Seat, client: string,
   if (await readPick(s, client, job)) {
     return no("already-picked", LOCKED);
   }
-  const words = why.trim().slice(0, 600);
+  const words = why.trim();
+  if (tooLong(words, "concept")) return no("too-long", TOO_LONG);
+  if (await turnOf(g.value, client, seen.version, "more") !== "more") {
+    return no("already-picked", LOCKED);
+  }
   const w = await s.create(client, "concept-more", { client,
     jobNumber: job, by: { name: seat.signer.name, role: "client" },
     why: words, seenVersion: seen.version, countsAsRevision: false, at });
@@ -245,7 +281,7 @@ export async function moreConcepts(seat: Seat, client: string,
       : w.message);
   const r = await s.create(client, "client-request", { id: randomUUID(),
     client, by: seat.signer, at, wordsData: "[five new concepts for "
-      + `${job}, not a revision round] ${words}`.slice(0, 2000) });
+      + `${job}, not a revision round] ${words}` });
   return r.ok ? yes(true as const) : no(r.code, r.message);
 }
 

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "broker-home",
+    "file": "broker-home.webp",
+    "title": "Broker home",
+    "shows":
+    "The brokerage's book at a glance: policies, premium and renewals due.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-quotes",
+    "file": "broker-quotes.webp",
+    "title": "Quotations",
+    "shows": "The quotations list: open quotes and where each one stands.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-renewals",
+    "file": "broker-renewals.webp",
+    "title": "Renewals desk",
+    "shows": "Policies ending in the next 90 days, grouped by the days left.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "client-claims",
+    "file": "client-claims.webp",
+    "title": "Client claims",
+    "shows": "A client starts a claim and follows its state.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "company-fleet",
+    "file": "company-fleet.webp",
+    "title": "Company fleet",
+    "shows": "A company's vehicles, their registrations and change requests.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "company-medical",
+    "file": "company-medical.webp",
+    "title": "Company group medical",
+    "shows": "A company's members in cover and the changes it can ask for.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-home-phone",
+    "file": "broker-home-phone.webp",
+    "title": "Broker home (phone)",
+    "shows":
+    "The phone view of the same screen, from its heading to a whole card.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-quotes-phone",
+    "file": "broker-quotes-phone.webp",
+    "title": "Quotations (phone)",
+    "shows":
+    "The phone view of the same screen, from its heading to a whole card.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-renewals-phone",
+    "file": "broker-renewals-phone.webp",
+    "title": "Renewals desk (phone)",
+    "shows":
+    "The phone view of the same screen, from its heading to a whole card.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "client-claims-phone",
+    "file": "client-claims-phone.webp",
+    "title": "Client claims (phone)",
+    "shows":
+    "The phone view of the same screen, from its heading to a whole card.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "company-fleet-phone",
+    "file": "company-fleet-phone.webp",
+    "title": "Company fleet (phone)",
+    "shows":
+    "The phone view of the same screen, from its heading to a whole card.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "company-medical-phone",
+    "file": "company-medical-phone.webp",
+    "title": "Company group medical (phone)",
+    "shows":
+    "The phone view of the same screen, from its heading to a whole card.",
+    "label": "Example: demo with fictional data"
+  }
+]

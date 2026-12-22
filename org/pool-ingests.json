@@ -25687,6 +25687,42 @@
    "prefixChanged": []
   },
   {
+   "file": "docs/standards/seo-geo-bans.md",
+   "sha": "7bb5e00734a46df3",
+   "service": "seo-geo",
+   "segment": "rules",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
    "file": "skills/web-blocks/placeable.md",
    "sha": "97a244352629e1a3",
    "service": "website",
@@ -25726,11 +25762,13 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md",
-   "sha": "259b2d89aea48437",
-   "service": "logo-and-identity",
-   "segment": "studies",
+   "file": "skills/web-blocks/placeable.md",
+   "sha": "babd8a1e0a153d27",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "rules",
    "date": "2026-12-22",
    "before": {
     "1": 0,
@@ -25738,7 +25776,7 @@
     "3": 0,
     "4": 0,
     "5": 0,
-    "6": 0,
+    "6": 6,
     "7": 0,
     "8": 0,
     "9": 0,
@@ -25766,42 +25804,6 @@
    "file": "skills/copywriter/playbooks/video-and-reel-scripts.md",
    "sha": "c83a31ddd7f6345f",
    "service": "social-content",
-   "segment": "craft",
-   "date": "2026-12-22",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 0,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 0,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/copywriter/uae.md",
-   "sha": "a071b9974ee41cfd",
-   "service": "common",
    "segment": "craft",
    "date": "2026-12-22",
    "before": {
@@ -25868,14 +25870,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/creative-director/checklists/signoff-review.md",
@@ -25914,9 +25909,10 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/creative-director/frameworks/imagery-motion.md",
-   "sha": "9bc1eacc10cc6f6e",
-   "service": "common",
+   "file":
+    "skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md",
+   "sha": "259b2d89aea48437",
+   "service": "social-content",
    "segment": "craft",
    "date": "2026-12-22",
    "before": {
@@ -25947,7 +25943,95 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content"
+   ]
+  },
+  {
+   "file": "skills/copywriter/uae.md",
+   "sha": "12cbd1bf3bfac18e",
+   "service": "common",
+   "segment": "rules",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/creative-director/frameworks/imagery-motion.md",
+   "sha": "9bc1eacc10cc6f6e",
+   "service": "common",
+   "segment": "taste",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/graphic-designer/playbooks/social-carousel.md",
@@ -26026,7 +26110,7 @@
    "file": "skills/social-media-manager/frameworks/bilingual-posting.md",
    "sha": "e79e1742b28d24ba",
    "service": "social-content",
-   "segment": "craft",
+   "segment": "rules",
    "date": "2026-12-22",
    "before": {
     "1": 0,
@@ -26056,7 +26140,9 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content"
+   ]
   },
   {
    "file": "skills/social-media-manager/frameworks/repurposing.md",
@@ -26098,7 +26184,45 @@
    "file": "skills/social-media-manager/library/m6/sector-approvals.md",
    "sha": "0328959215546017",
    "service": "social-content",
-   "segment": "studies",
+   "segment": "rules",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content"
+   ]
+  },
+  {
+   "file": "skills/social-media-manager/playbooks/direct-the-video.md",
+   "sha": "bca60eb3cc0c0398",
+   "service": "social-content",
+   "segment": "craft",
    "date": "2026-12-22",
    "before": {
     "1": 0,
@@ -26131,8 +26255,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/social-media-manager/playbooks/direct-the-video.md",
-   "sha": "bca60eb3cc0c0398",
+   "file": "skills/social-media-manager/playbooks/on-camera-direction.md",
+   "sha": "06fd72ceed924426",
    "service": "social-content",
    "segment": "craft",
    "date": "2026-12-22",
@@ -26205,7 +26329,48 @@
   {
    "file": "skills/sound-designer/playbooks/prompts-before-quote.md",
    "sha": "1abf1b4112686668",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/SKILL.md",
+   "sha": "9e5d32ad41d46e62",
    "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
    "segment": "craft",
    "date": "2026-12-22",
    "before": {
@@ -26239,9 +26404,208 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/copywriter/uae.md",
-   "sha": "12cbd1bf3bfac18e",
+   "file": "skills/studio-catalogue/data-race.md",
+   "sha": "3cebda0693acc851",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/diagram.md",
+   "sha": "8775f4cd993de648",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/reel-summary.md",
+   "sha": "3e250f1ec0e329dc",
+   "service": "social-content",
+   "services": [
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "rules",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/type-in-motion-2.md",
+   "sha": "d3de2e07557c4b9e",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "docs/standards/hand-offs.md",
+   "sha": "be5fd2304160a224",
    "service": "common",
+   "segment": "order-steps",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/copywriter/frameworks/ad-script-craft.md",
+   "sha": "ef97c86c5cc713c3",
+   "service": "social-content",
    "segment": "craft",
    "date": "2026-12-22",
    "before": {
@@ -26275,8 +26639,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/social-media-manager/playbooks/on-camera-direction.md",
-   "sha": "06fd72ceed924426",
+   "file": "skills/copywriter/frameworks/ad-script-fields.md",
+   "sha": "b6ae55379c8fa5da",
    "service": "social-content",
    "segment": "craft",
    "date": "2026-12-22",
@@ -26286,7 +26650,7 @@
     "3": 0,
     "4": 0,
     "5": 0,
-    "6": 2,
+    "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
@@ -26311,9 +26675,45 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/video-production/format-methods-stories.md",
-   "sha": "3101fff24592db84",
-   "service": "social-content",
+   "file": "skills/creative-director/checklists/script-review.md",
+   "sha": "91e26a39fe450396",
+   "service": "common",
+   "segment": "review-bar",
+   "date": "2026-12-22",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/document-shapes/SKILL.md",
+   "sha": "74097e0a528b6512",
+   "service": "common",
    "segment": "craft",
    "date": "2026-12-22",
    "before": {

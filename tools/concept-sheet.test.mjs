@@ -16,7 +16,7 @@ import { slotTable } from './lib/concept-slots.mjs';
 import { stockOf } from './lib/card-effects.mjs';
 import { otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
 import { amendedWords, briefWords } from './lib/concept-sheet.mjs';
-import { rivalsOf, RIVALS_MAX } from './lib/concept-rivals.mjs';
+import { rivalsOf } from './lib/concept-rivals.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 
@@ -103,7 +103,7 @@ test('the sheet carries the kept rivals, read and dated, and the craft '
   const o = ownOrder();
   const s = conceptSheet(o).text;
   const r = rivalsOf(o);
-  assert.ok(r.rivals.length >= 1 && r.rivals.length <= RIVALS_MAX);
+  assert.ok(r.rivals.length >= 1);
   assert.ok(s.includes('## Rivals the buyer also sees (read on their '
     + 'home pages, 2026-12-21)'));
   for (const x of r.rivals) assert.equal(count(s, `- ${x.name}:`), 1, x.name);
@@ -117,7 +117,7 @@ test('the sheet carries the kept rivals, read and dated, and the craft '
 });
 
 test('the rivals are the order\'s data: none recorded, no section; '
-  + 'seven recorded, six kept', () => {
+  + 'seven recorded, seven kept', () => {
   const o = otherOrder();
   assert.deepEqual(rivalsOf(o).rivals, []);
   assert.doesNotMatch(conceptSheet(o).text, /Rivals the buyer/);
@@ -128,8 +128,7 @@ test('the rivals are the order\'s data: none recorded, no section; '
       line: `line ${i}` })) }));
   const s = conceptSheet({ ...o, rivals: { file: f } }).text;
   assert.match(s, /read on their home pages, 2027-01-02/);
-  assert.equal(count(s, '- Rival'), 6);
-  assert.doesNotMatch(s, /Rival6/);
+  assert.equal(count(s, '- Rival'), 7);
 });
 
 test('an amendment overrides the brief body, field by field, the later '

@@ -1,4 +1,7 @@
-import { MarketingRegulatedSectors } from "@payroll/contract";
+import {
+  MarketingRegulatedSectors,
+  MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import { marketingArabicNormalise } from "./arabic-normalise";
 import { marketingArabicStems } from "./arabic-words";
@@ -36,7 +39,8 @@ export const MARKETING_LICENCE_FILLERS: readonly string[] = [
 const Input = z.strictObject({
   activities: z.array(z.unknown()),
   table: z.unknown(),
-  fillers: z.array(z.string().max(100)).max(500).optional(),
+  // bound: id: each entry is a name
+  fillers: z.array(z.string().max(100)).max(MARKETING_RUNAWAY_ITEMS).optional(),
 });
 // "al" and "wa-al": the article, alone or after the conjunction wa.
 const ARTICLE = ["ال", "وال"];

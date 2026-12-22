@@ -15,8 +15,6 @@ describe("request-routing", () => {
     ["a missing recommendation", "body.recommendation", undefined],
     ["an option price that is a number", "body.options.0.price", 10500],
     ["an option date that is words", "body.options.1.date", "21 November"],
-    ["one option only", "body.options",
-      [{ offer: "x", price: "1.00", date: "2026-11-01" }]],
     ["a price that is not hours at the rate", "body.change.price",
       "12500.00"],
     ["hours counted in days", "body.change.hours",
@@ -25,6 +23,12 @@ describe("request-routing", () => {
     const want = p === "body.options" ? p : p === "body.change.hours"
       ? "body.change.hours.unit" : p;
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["one option only", "body.options",
+      [{ offer: "x", price: "1.00", date: "2026-11-01" }]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
   it("rejects an effect line that is neither value nor not known", () => {
     expect(path("body.effect.margin", "low")).toBe("body.effect.margin");

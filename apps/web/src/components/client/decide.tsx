@@ -6,6 +6,8 @@ import { approvePiece, decideDocument, sayNo } from
   "../../app/client/actions";
 import { Button } from "../ui/button";
 import { Area } from "./form";
+import { WordGuard }
+  from "./word-guard";
 
 type About = { type: "piece"; action: string } | { type: "document";
   artifact: string; version: number; period?: string | undefined };
@@ -27,8 +29,10 @@ export async function NoBox({ about, to }: { about: About; to: string }) {
           <input type="hidden" name="period" value={about.period ?? ""} />
         </>}
       <input type="hidden" name="to" value={to} />
-      <Area name="comment" required maxLength={1500}
-        aria-label={t("comment")} placeholder={t("commentHint")} />
+      <WordGuard kind="change">
+        <Area name="comment" required
+          aria-label={t("comment")} placeholder={t("commentHint")} />
+      </WordGuard>
       <Button type="submit" variant="outline">{t("send")}</Button>
     </form>
   </details>;

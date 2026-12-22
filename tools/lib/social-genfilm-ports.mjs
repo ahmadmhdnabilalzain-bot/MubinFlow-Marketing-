@@ -16,8 +16,7 @@ import { ONE_FACE } from './social-genfilm-plan.mjs';
 import { planRestyleOp } from './social-genfilm-restyle.mjs';
 import { measureLibsProblem } from './genfilm-needs.mjs';
 import { finishPorts } from './social-genfilm-finish-ports.mjs';
-import { readUsage, readCap, spentUsd, jobDir, withUsage, gatedHttp,
-  setCap } from './usage.mjs';
+import { readUsage, jobDir, withUsage, gatedHttp } from './usage.mjs';
 
 const here = new URL('../../', import.meta.url);
 const mod = (rel) => import(new URL(rel, here).href);
@@ -121,7 +120,6 @@ export async function genFilmPorts(o) {
     'packages/host-prod/src/note-source.ts');
   const check = await motionNoteCheck()('agency');
   if (!check) throw new Error('the reference notes are not on disk');
-  setCap(jobDir(o.jobsRoot, o.job), o.capUsd === undefined ? 6 : o.capUsd);
   const ctx = () => ({ client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 900_000, filmDelivery: 'inline', ceilings: {},
     checklist: CHECKLIST, references: [], planId: planIdOf(o.jobsRoot,
@@ -152,11 +150,8 @@ export async function genFilmPorts(o) {
     return { bytes: r.content, costUsd: r.costUsd };
   };
   return {
-    /** The order's cap and what it has spent, for the film's spend
-     * check before anything is made (4wi); a dub's price by seconds. */
-    budget: async () => ({ noLimit: o.capUsd === null,
-      capUsd: readCap(jobDir(o.jobsRoot, o.job)),
-      spentUsd: spentUsd(readUsage(jobDir(o.jobsRoot, o.job))),
+    /** A dub's price by seconds, for the film's recorded estimate. */
+    budget: async () => ({
       dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
     animatic: (shots, out) => vt.animatic(shots, out,
       { width: 540, height: 960 }),
@@ -228,12 +223,6 @@ export async function genFilmPorts(o) {
     async restyle(a) {
       return loop('film', a.prompt, async (text) => {
         const op = planned(planRestyleOp(m, check, { ...a, prompt: text }));
-        const room = readCap(jobDir(o.jobsRoot, o.job))
-          - spentUsd(readUsage(jobDir(o.jobsRoot, o.job)));
-        if (o.capUsd !== null && op.cost / 1e6 > room) throw new Error(
-          'the clip costs '
-          + `${(op.cost / 1e6).toFixed(2)} USD and the order has `
-          + `${room.toFixed(2)} USD left`);
         const got = await send('social-film-restyle', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the clip made again', costUsd: got.cost / 1e6,
@@ -308,7 +297,7 @@ export async function genFilmPorts(o) {
             note: 'the dubbed shot', costUsd: (got.cost + dub.estimate)
               / 1e6, bytes: Buffer.from(got.files[0]) };
         } catch (e) {
-          held = String(e?.message ?? e).slice(0, 200);
+          held = String(e?.message ?? e);
           const bytes = layDub(film, dub.audio, o.dir);
           return { content: bytes, files: [], bytes,
             note: 'the dubbed shot, mouth not re-timed',

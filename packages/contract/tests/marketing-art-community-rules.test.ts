@@ -23,8 +23,6 @@ describe("community-rules", () => {
     expect(path(p, undefined)).toBe(p);
   });
   it.each([
-    ["two words to avoid", "body.scopeAndVoice.brandVoice.avoid",
-      ["cure", "best"]],
     ["a window that is text", "body.responseMatrix.0.window", "24 h any hour"],
     ["a handler that is not listed", "body.responseMatrix.1.handler",
       "robot"],
@@ -37,6 +35,12 @@ describe("community-rules", () => {
       "body.moderationRules.keywordReviewDate", "next month"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+  it.each([
+    ["two words to avoid", "body.scopeAndVoice.brandVoice.avoid",
+      ["cure", "best"]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
   it("rejects machine replies on a release below level 2", () => {
     expect(path("envelope.release.level", 1))

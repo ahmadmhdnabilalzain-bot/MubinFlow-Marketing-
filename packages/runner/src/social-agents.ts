@@ -142,7 +142,7 @@ const design = (langs: Lang[]) => ({ type: "object", required: ["copy"],
 properties: { family: str, slides: { type: "array",
   items: { type: "object", required: langs, properties: {
     ...per(langs, { type: "object" }).properties, picture: str,
-    screen: str } } },
+      screen: str } } },
   shape: { enum: ["4:5", "1:1"] }, look: str, sizes: { type: "array",
     items: str }, copy: per(langs, { type: "object" }),
   overlay: { type: "array", items: { type: "object" } },
@@ -305,8 +305,8 @@ const writerFor = (langs: Lang[]) => [
   + "the voice is the client's own, warm and local, with "
   + "something only this business could say. The picture is a scene in English "
   + "words for a photographer: a place, a subject, the light; no text, "
-  + "no logo, no face unless `design.people` is set, nothing generic "
-  + "or stock-looking. Its people, "
+  + "no logo, no face unless `design.people` is set, nothing generic or "
+  + "stock-looking. Its people, "
   + "place and things belong to one real moment of the audience's day; "
   + "nothing in it stands for something else. Keep `campaign` and every "
   + "slide's own `picture` unless the reasons ask for a change. "

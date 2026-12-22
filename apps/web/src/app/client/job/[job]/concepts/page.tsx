@@ -9,6 +9,8 @@ import { ConceptChat } from "./chat";
 import { conceptChatOf } from
   "../../../../../server/data/mine-concept-chat";
 import { moreAction, pickAction } from "./actions";
+import { WordGuard }
+  from "../../../../../components/client/word-guard";
 
 /** The five concept pictures, large; the client picks one (LEDGER 4qp). */
 export default async function Concepts({ params, searchParams }: {
@@ -18,6 +20,7 @@ export default async function Concepts({ params, searchParams }: {
   const { job } = await params;
   const q = await searchParams;
   const t = await getTranslations("appConcepts");
+  const refusal = await getTranslations("refusal");
   const ar = (await getLocale()) === "ar";
   const order = await orderOfJob(seat, seat.client, job);
   const r = order ? await conceptsOf(seat, seat.client, order) : null;
@@ -31,12 +34,15 @@ export default async function Concepts({ params, searchParams }: {
     <h1 className="app-t-h1">{t("title")}</h1>
     <p className="app-t-lead mt-1 max-w-[60ch]">{t("lead")}</p>
     {q["e"] ? <p role="alert" className="app-t-small mt-3 text-app-bad"
-      data-testid="concepts-error">{t(q["e"] === "already-picked"
+      data-testid="concepts-error">{q["e"] === "too-long"
+        ? refusal("too-long") : t(q["e"] === "already-picked"
         ? "errAlready" : q["e"] === "unpaid" ? "errUnpaid"
           : q["e"] === "already-asked" ? "errAsked"
             : ["unavailable", "agent-refused"].includes(q["e"])
               ? "errChat"
-            : q["e"] === "locked" ? "errLocked" : "errOther")}</p> : null}
+            : q["e"] === "remaking" ? "askedTitle"
+              : q["e"] === "locked" ? "errLocked" : "errOther")}</p>
+      : null}
     {v?.more === "asked" ? <EmptyState className="mt-6"
       icon={<Images size={20} />} title={t("askedTitle")}
       body={t("asked")} /> : !v || v.concepts.length === 0
@@ -80,8 +86,10 @@ export default async function Concepts({ params, searchParams }: {
         <div className="grid max-w-xl gap-2">
           <label htmlFor="comments" className="app-t-label">
             {t("likeLabel")}</label>
-          <Textarea id="comments" name="comments" maxLength={600} dir="auto"
-            rows={3} placeholder={t("likeHint")} />
+          <WordGuard kind="concept">
+            <Textarea id="comments" name="comments" dir="auto"
+              rows={3} placeholder={t("likeHint")} />
+          </WordGuard>
           <Button type="submit" size="lg" data-testid="pick">
             {t("pick")}</Button>
           <p className="app-t-small">{t("rounds")}</p>
@@ -93,8 +101,10 @@ export default async function Concepts({ params, searchParams }: {
       <input type="hidden" name="job" value={job} />
       <h2 className="app-t-h3">{t("moreTitle")}</h2>
       <p className="app-t-small">{t("moreNote")}</p>
-      <Textarea name="why" maxLength={600} dir="auto" rows={2}
-        aria-label={t("moreWhy")} placeholder={t("moreWhy")} />
+      <WordGuard kind="concept">
+        <Textarea name="why" dir="auto" rows={2}
+          aria-label={t("moreWhy")} placeholder={t("moreWhy")} />
+      </WordGuard>
       <Button type="submit" variant="secondary" size="lg"
         data-testid="more">{t("more")}</Button>
     </form> : null}

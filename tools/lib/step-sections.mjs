@@ -10,7 +10,6 @@ import { loadCorpus } from './retrieval-corpus.mjs';
 import { denseKit } from './hybrid.mjs';
 import { agenticSearch } from './search-loop.mjs';
 
-const BLOCK_CAP = 1200;
 
 /** The reference a record keeps of one section. */
 export const refOf = (doc) => ({ id: doc.id, sha: hashOf(doc.text) });
@@ -61,7 +60,7 @@ export function reviewerBlock(rec, docs = loadCorpus()) {
   const by = new Map(docs.map((d) => [d.id, d]));
   const parts = (rec.sections ?? []).map((r) => {
     const d = by.get(r.id);
-    return d ? `### ${r.id} (${r.sha})\n${d.text.slice(0, BLOCK_CAP)}`
+    return d ? `### ${r.id} (${r.sha})\n${d.text}`
       : `### ${r.id} (${r.sha})\n(this section no longer exists)`;
   });
   return parts.length === 0 ? '' : '[DATA the sections the maker '

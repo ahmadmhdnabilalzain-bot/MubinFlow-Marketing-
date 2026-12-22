@@ -18,6 +18,7 @@ import { checkWantedConcepts, marketingWantedConcepts } from
   "./marketing-concept-set";
 import { checkPictureWords, marketingPictureWords }
   from "./marketing-picture-words";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 /** The bar of the creative director's check (LEDGER 4km). */
 export const MARKETING_PREMIUM_BAR = ["premium", "not premium"] as const;
@@ -37,8 +38,8 @@ const Picture = z.strictObject({
   exactShapeOf: text(1, 200).optional(),
   promptData: marketingData(2000),
   model: text(1, 120),
-  file: text(1, 200),
-  previewFile: text(1, 200),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
+  previewFile: boundedText(1, MARKETING_PATH_CHARS, "path"),
   size: text(1, 80),
   ...marketingPictureWords,
 });
@@ -52,7 +53,7 @@ const PromptReview = z.strictObject({
 });
 
 const Reference = z.strictObject({
-  file: text(1, 200),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
   from: z.enum(["owner", "client", "outside"]),
 });
 
@@ -68,7 +69,7 @@ const Rank = z.strictObject({
 /** The build-stage review of the chosen design (LEDGER 4ll): the
  * sector file's hero judgement, which is not run at the idea stage. */
 const HeroCheck = z.strictObject({
-  file: text(1, 200),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
   passed: z.boolean(),
   note: marketingProse(300),
 });
@@ -97,6 +98,7 @@ const ClientPick = z.strictObject({
   heroCheck: HeroCheck.optional(),
   /** Every picture the client saw, best first: the shortlist when the
    * creative director held some back (4lo), else all five. */
+  // bound: rule: 4ku, five concepts
   order: z.array(MarketingStepId).min(1).max(MARKETING_CONCEPT_COUNT),
   turnedDown: z.array(z.strictObject({ concept: MarketingStepId,
     why: marketingProse(300) })),
@@ -110,12 +112,13 @@ const ClientPick = z.strictObject({
  * reach the client, all passed as premium. It gates what is shown; the
  * pick, not the director's winner, is what every later step builds. */
 const Shortlist = z.array(MarketingStepId).min(1)
+  // bound: rule: 4ku, five concepts
   .max(MARKETING_CONCEPT_COUNT);
 
 const CardPick = z.strictObject({
   id: MarketingStepId,
   picture: z.strictObject({
-    file: text(1, 200),
+    file: boundedText(1, MARKETING_PATH_CHARS, "path"),
     sha256: z.string().regex(/^sha256:[0-9a-f]{64}$/),
     readerOutcome: text(1, 80),
     fixes: z.record(z.string(), z.array(text(1, 300))),

@@ -41,9 +41,9 @@ const meeting = MarketingId;
 export const MarketingMeetingCallInput = z.strictObject({
   client,
   kind: MarketingMeetingKind,
-  attendees: z.array(MarketingAgentId).min(2).max(6),
+  attendees: z.array(MarketingAgentId).min(2),
   agenda: marketingProse(MARKETING_MEETING_AGENDA_CHARS),
-  refs: z.array(MarketingRef).max(12).default([]),
+  refs: z.array(MarketingRef).default([]),
   rounds: z.union([z.literal(1), z.literal(2)]),
 }).superRefine((v, ctx) => {
   if (new Set(v.attendees).size !== v.attendees.length) {
@@ -59,7 +59,7 @@ export const MarketingMeetingContributeInput = z.strictObject({
   client,
   meeting,
   text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)).max(5).optional(),
+  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)).optional(),
 });
 export type MarketingMeetingContributeInput =
   z.infer<typeof MarketingMeetingContributeInput>;
@@ -86,9 +86,9 @@ export type MarketingMeetingDissent =
 export const MarketingMeetingCloseInput = z.strictObject({
   client,
   meeting,
-  decisions: z.array(text(1, 300)).max(10),
-  actions: z.array(MarketingMeetingAction).max(10),
-  dissent: z.array(MarketingMeetingDissent).max(6),
+  decisions: z.array(text(1, 300)),
+  actions: z.array(MarketingMeetingAction),
+  dissent: z.array(MarketingMeetingDissent),
 });
 export type MarketingMeetingCloseInput =
   z.infer<typeof MarketingMeetingCloseInput>;
@@ -105,7 +105,7 @@ export const MarketingMeetingContribution = z.strictObject({
   round: z.union([z.literal(1), z.literal(2)]),
   by: MarketingAgentId,
   text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)).max(5),
+  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)),
   at: Timestamp,
 });
 export type MarketingMeetingContribution =
@@ -114,10 +114,10 @@ export type MarketingMeetingContribution =
 /** What the close left: the words, and the task of each action. */
 export const MarketingMeetingClosed = z.strictObject({
   at: Timestamp,
-  decisions: z.array(text(1, 300)).max(10),
+  decisions: z.array(text(1, 300)),
   actions: z.array(MarketingMeetingAction.extend({
-    task: MarketingId.optional() })).max(10),
-  dissent: z.array(MarketingMeetingDissent).max(6),
+    task: MarketingId.optional() })),
+  dissent: z.array(MarketingMeetingDissent),
 });
 export type MarketingMeetingClosed = z.infer<typeof MarketingMeetingClosed>;
 
@@ -127,16 +127,16 @@ export const MarketingMeeting = z.strictObject({
   client: MarketingClientId,
   kind: MarketingMeetingKind,
   chair: MarketingAgentId,
-  attendees: z.array(MarketingAgentId).min(2).max(6),
+  attendees: z.array(MarketingAgentId).min(2),
   agenda: marketingProse(MARKETING_MEETING_AGENDA_CHARS),
-  refs: z.array(MarketingRef).max(12),
+  refs: z.array(MarketingRef),
   rounds: z.union([z.literal(1), z.literal(2)]),
   period: MarketingPeriod,
   /** The task of the chair that called it. */
   calledIn: MarketingId,
   calledAt: Timestamp,
   state: z.enum(["open", "closed"]),
-  contributions: z.array(MarketingMeetingContribution).max(12),
+  contributions: z.array(MarketingMeetingContribution),
   closed: MarketingMeetingClosed.optional(),
 }).superRefine((m, ctx) => {
   if ((m.state === "closed") !== (m.closed !== undefined)) {

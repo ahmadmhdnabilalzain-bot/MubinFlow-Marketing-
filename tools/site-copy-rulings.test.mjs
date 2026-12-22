@@ -73,7 +73,11 @@ test('4 records: the Arabic gate, sources and cultural review', () => {
 test('1 the judge reads the headline from the signed order only', () => {
   const file = 'jobs/mubinflow-ae-site/order.json';
   if (!fs.existsSync(file)) return;
-  assert.ok(signedHeadlines(file).includes(LONG));
+  // the client took the first word off after signing (LEDGER 4zc): the
+  // judge reads the words that stand now, never the ones replaced
+  const now = LONG.replace('See c', 'C');
+  assert.ok(signedHeadlines(file).includes(now));
+  assert.ok(!signedHeadlines(file).includes(LONG));
   assert.deepEqual(signedHeadlines(undefined), []);
   const v = c.marketingCdFaultsOf({ headline: LONG, ctas: [], copy: [],
     facts: [], results: [], focal: null, signedHeadlines: [LONG] }, false);

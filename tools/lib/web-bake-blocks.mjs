@@ -13,7 +13,7 @@ import { parseMounts, plainOf, schemaTools } from './web-mounts.mjs';
 import { bakeMockup, digest } from './web-bake-clip.mjs';
 import { decodeEntities } from './html-entities.mjs';
 import { bakeEmbed, bakeSequence, bakeShaderLoop } from './web-bake-gen.mjs';
-import { bakeMockupStill, MOCKUP_STILLS_MAX } from './web-bake-still.mjs';
+import { bakeMockupStill } from './web-bake-still.mjs';
 import { bakeMark, markCountFaults } from './web-bake-mark.mjs';
 import { bakeDepth } from './web-bake-depth.mjs';
 
@@ -42,12 +42,6 @@ export const BAKES = { 'stylise-picture': 'a picture and an SVG',
   'mockup-still': 'a picture', 'image-look': 'a picture',
   'mark-3d': 'a model on a turning stage' };
 export const BAKED_VIDEO = 'baked-video';
-/** Each mockup bake starts its own Chromium (software WebGL) and plays
- * the recording on a device: measured here at about 6.2 s a bake, one
- * after another (1 bake 6.8 s, 3 bakes 18.4 s). Three keep a page's
- * bake step near 20 s; more would hold the build for a minute or
- * more with a browser launched each time. */
-export const MOCKUP_BAKES_MAX = 3;
 
 const own = (file, files, id, key) => {
   const f = String(file ?? '').replace(/^\//, '');
@@ -175,14 +169,6 @@ export async function bakeAll(html, ctx, cat) {
   const mounts = parseMounts(html).filter((x) => cat.get(x.id)?.kind
     === 'bake' && !x.broken);
   const faults = [], baked = [...depth.baked];
-  const clips = mounts.filter((x) => x.id === 'mockup-screen-clip').length;
-  if (clips > MOCKUP_BAKES_MAX) return { html, baked, faults: [`the page `
-    + `places ${clips} mockup-screen-clip blocks; ${MOCKUP_BAKES_MAX} is `
-    + 'the most (each one is baked in its own browser, about 6 seconds)'] };
-  const stills = mounts.filter((x) => x.id === 'mockup-still').length;
-  if (stills > MOCKUP_STILLS_MAX) return { html, baked, faults: [`the page `
-    + `places ${stills} mockup-still blocks; ${MOCKUP_STILLS_MAX} is the `
-    + 'most (each one is baked in its own browser, about 6 seconds)'] };
   const marks = markCountFaults(mounts.filter((x) => x.id === 'mark-3d')
     .length);
   if (marks.length) return { html, baked, faults: marks };

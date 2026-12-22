@@ -39,14 +39,6 @@ export async function routeGuard(o: GeneratingMediaOptions,
   return marketingOk({ key: k.key, at: now.instant });
 }
 
-/** Refuses a call whose estimate passes the cap the caller set. */
-export function withinCap(estimate: number, maxCost?: number) {
-  if (maxCost !== undefined && estimate > maxCost) return refuse(
-    `the estimate is ${estimate} millionths of a dollar, over the cap `
-    + `of ${maxCost}: nothing was sent`);
-  return undefined;
-}
-
 /** What a client-work route is about to use, for `clientWorkGuard`. */
 export type RouteUse = {
   /** Model and tier names, row key and any size, as written. */

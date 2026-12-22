@@ -69,7 +69,7 @@ test("a held repair round removes the stale index.html", async () => {
   assert.equal(fs.existsSync(stale), false);
 });
 
-test("open: draft, review on Opus, then the repair round again", async () => {
+test("open: draft, review on Opus, then two repair rounds", async () => {
   const log = [];
   const draft = async (r) => { log.push(`draft@${r.model}`);
     return { text: BAD, costUsd: 0.1 }; };
@@ -81,6 +81,7 @@ test("open: draft, review on Opus, then the repair round again", async () => {
     jobsRoot: dir, loop: config(false), clip: async () => [],
     qa: async () => [] })(ctx);
   assert.deepEqual(log, ["draft@claude-sonnet-5-6",
+    "review@claude-opus-5-6", "draft@claude-sonnet-5-6",
     "review@claude-opus-5-6", "draft@claude-sonnet-5-6",
     "review@claude-opus-5-6"]);
   assert.equal(out.ok, false);

@@ -81,6 +81,7 @@ export const MarketingMediaMakeInput = z.strictObject({
   asset: MarketingStepId,
   key: MarketingMakeKey.optional(),
   promptData: marketingData(L.promptMax).optional(),
+  // bound: platform: the image model's reference maximum
   references: z.array(text(1, 160)).max(L.referencesMax).optional(),
   redo: z.strictObject({
     replaces: z.number().int().min(1).max(L.attemptsMax),

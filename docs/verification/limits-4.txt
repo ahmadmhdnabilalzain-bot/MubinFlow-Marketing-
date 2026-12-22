@@ -1,0 +1,30 @@
+W-LIMITS-4 live proof, 22 Dec 2026.
+
+The real services and guards, run on large
+inputs with the in-memory store. No paid model call: where a model would
+answer (the chat agent, the reader of fields) a scripted stand-in answered;
+the plain text reader, the attach service, the intake chat, the change rule,
+the zip reader and the web API handler are the product's own code.
+
+1. brand file: 6291456 bytes
+   real reader: ok=true chars=6291456 ends=LASTBRANDWORD
+   attach: ok=true
+   status stored, cut false, left out 0; whole text file 6291456 chars, last
+   word kept true
+2. chat turn: 8502 chars, ok=true, client turns 3, words sent 1201, missing 0
+3. 120-field file: ok=true, values lost 0
+4. change note: 4999 chars; browser guard says tooLong=true; server: refused:
+   a change is 2000 characters or less; nothing was recorded
+5. zip bomb 30694 bytes: refused
+6. body of 70,000 characters: HTTP 413 {"error":{"code":"too-
+   big","message":"too large"}}
+7. twelve code requests from one address: 200 200 200 200 200 429 429 429 429
+   429 429 429
+
+What the run shows
+- 1 to 3: every word and every one of 120 fields arrives. The record's
+  own text holds its first 2,000 characters; the whole is kept beside it
+  as a text file.
+- 4: a change note has a real ceiling of 2,000 in the record (the
+  contract). Past it the client is told and nothing is stored or cut.
+- 5 to 7: the zip bomb, body size and rate guards still refuse.

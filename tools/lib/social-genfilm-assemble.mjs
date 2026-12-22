@@ -20,8 +20,7 @@ const r3 = (n) => Math.round(n * 1000) / 1000;
 const frame = (t) => Math.round(t * FPS) / FPS;
 const tried = async (fn) => {
   try { return await fn(); } catch (e) {
-    return { verdict: 'not run', reason: String(e?.message ?? e)
-      .slice(0, 200) };
+    return { verdict: 'not run', reason: String(e?.message ?? e) };
   }
 };
 

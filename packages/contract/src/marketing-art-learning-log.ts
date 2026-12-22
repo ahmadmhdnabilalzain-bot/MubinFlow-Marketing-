@@ -10,9 +10,10 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Test = z.strictObject({
-  testId: text(1, 40),
+  testId: boundedText(1, 40, "id"),
   hypothesis: marketingProse(500),
   variable: text(1, 200),
   variants: z.array(text(1, 200)).min(2),

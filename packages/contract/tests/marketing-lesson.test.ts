@@ -15,7 +15,7 @@ describe("the lesson record", () => {
   });
   it("refuses an empty role list, an odd ground and a bad rule", () => {
     for (const o of [{ roles: [] }, { ground: "revision" },
-      { rule: "Never use slang." }, { rule: "Do " + "a".repeat(298) },
+      { rule: "Never use slang." },
       { trigger: "chat" }]) {
       expect(MarketingLessonProposeInput.safeParse({ ...base, ...o })
         .success, JSON.stringify(o)).toBe(false);

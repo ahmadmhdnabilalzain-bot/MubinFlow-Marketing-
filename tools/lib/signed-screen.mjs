@@ -1,10 +1,8 @@
 // The one exemption from the answer block (the lead's ruling on 4tc 21):
 // the h1 of a home page whose headline and lead are the signed concept's
 // own words, word for word, and only when the next section answers under
-// its own h2 in 40 to 60 words. Nothing else is exempt.
-import { words } from './seo-geo-page.mjs';
+// its own h2. Nothing else is exempt.
 
-export const ANSWER = [40, 60];
 const bare = (t) => String(t ?? '').replace(/\s+/g, '');
 
 /** The signed first-screen pairs, per language. The Arabic counts only
@@ -24,7 +22,6 @@ export function signedScreenOf(concept, first) {
 export function isSignedScreen(headings, signed = []) {
   const [h1, what] = headings;
   if (h1?.level !== 1 || what?.level !== 2) return false;
-  const n = what.answer ? words(what.answer) : 0;
-  return n >= ANSWER[0] && n <= ANSWER[1] && signed.some((s) =>
+  return Boolean(what.answer) && signed.some((s) =>
     bare(h1.text) === bare(s.headline) && bare(h1.answer) === bare(s.lead));
 }

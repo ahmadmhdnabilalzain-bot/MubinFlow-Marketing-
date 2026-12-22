@@ -371,14 +371,12 @@ describe("conditions found true", () => {
   it.each([
     ["an empty list", []],
     ["an empty string", [""]],
-    ["a string over 300 characters", ["x".repeat(301)]],
-    ["more than 20 strings", Array.from({ length: 21 }, () => "a")],
     ["a row that is not text", [{ condition: "a" }]],
   ])("rejects %s", (_n, conditions) => {
     expect(issues(Strategy, doc({ conditions }))).not.toEqual([]);
   });
-  it("takes 20 strings of 300 characters", () => {
-    const conditions = Array.from({ length: 20 }, () => "x".repeat(300));
+  it("takes 30 strings of 400 characters (rule 4za)", () => {
+    const conditions = Array.from({ length: 30 }, () => "x".repeat(400));
     expect(issues(Strategy, doc({ conditions }))).toEqual([]);
   });
 });

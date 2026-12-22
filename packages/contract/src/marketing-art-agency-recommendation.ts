@@ -16,6 +16,7 @@ import {
 } from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
+import { boundedText } from "./marketing-bounds";
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
@@ -56,7 +57,7 @@ const Point = z.strictObject({
 const Today = z.enum(["yes", "after-connection", "not-yet"]);
 
 const Action = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   window: z.enum(["days-1-30", "days-31-60", "days-61-90"]),
   action: marketingNoPromise(400),
   discipline: MarketingDiscipline,
@@ -85,7 +86,7 @@ const Piece = z.strictObject({
     [keyof typeof MARKETING_PIECE_PRESENTS,
       ...(keyof typeof MARKETING_PIECE_PRESENTS)[]]),
   /** Seconds, for a film. */
-  lengthSeconds: z.number().int().min(1).max(600).optional(),
+  lengthSeconds: z.number().int().min(1).optional(),
   perWeek: z.number().int().min(1),
   /** The price of one piece in AED, the owner's (4ml): never its cost
    * times a number. Always stated (4bo): no tier shows "prices to
@@ -97,7 +98,7 @@ const Piece = z.strictObject({
 // A service sold apart from content, with its own price for the period.
 const Service = z.strictObject({
   service: MarketingWorkService,
-  workId: text(1, 40),
+  workId: boundedText(1, 40, "id"),
   name: text(1, 80),
   priceForPeriod: Money,
 });
@@ -206,11 +207,11 @@ const fils = (m: string) => Number(m.replace(".", ""));
 /** The body of the agency's recommendation. */
 const MarketingAgencyRecommendationBodyShape = marketingSection({
   summary: marketingNoPromise(1200),
-  threeThings: marketingTable(Three, { min: 3, max: 3 }),
-  whatWeSaw: marketingTable(Saw, { min: 1, max: 9 }),
+  threeThings: marketingTable(Three, { min: 1 }),
+  whatWeSaw: marketingTable(Saw, { min: 1 }),
   diagnosis: marketingTable(Point, { min: 1 }),
   programme: marketingTable(Action, { min: 3 }),
-  tiers: marketingTable(Tier, { min: 3, max: 3 }),
+  tiers: marketingTable(Tier, { min: 1 }),
   measures: Measures,
   notDoing: NotDoing,
   assumed: marketingOptionalSection({

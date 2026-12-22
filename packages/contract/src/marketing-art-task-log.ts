@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IsoDate, text } from "./primitives";
+import { IsoDate } from "./primitives";
 import {
   MarketingGulfTime,
   marketingProse,
@@ -9,10 +9,11 @@ import {
 import { MarketingParty, MarketingTaskState } from "./marketing-fields-b3";
 import { MarketingArtifactId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Move = z.strictObject({
   n: z.number().int().min(1),
-  taskId: text(1, 20),
+  taskId: boundedText(1, 20, "id"),
   artifactId: z.union([MarketingArtifactId, z.literal("none")]),
   owner: MarketingParty,
   from: MarketingTaskState,

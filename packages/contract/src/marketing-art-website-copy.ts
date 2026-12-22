@@ -8,6 +8,7 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const ARABIC = /[؀-ۿ]/;
 
@@ -41,15 +42,13 @@ const Seo = z.strictObject({
   descriptionAr: Meta,
 });
 
-/** The client's own legal text is carried whole; a written page is
- * held to PAGE_MAX below. */
+/** The client's own legal text is carried whole, so the aim is long. */
 const LEGAL_MAX = 30000;
-const PAGE_MAX = 2000;
 const LEGAL_PATH = /^\/(privacy|terms)/i;
 
 const Page = z.strictObject({
   heading: text(1, 120),
-  path: text(1, 200),
+  path: boundedText(1, MARKETING_PATH_CHARS, "path"),
   purpose: marketingProse(300),
   english: marketingProse(LEGAL_MAX),
   arabic: marketingProse(LEGAL_MAX),
@@ -61,7 +60,7 @@ const Page = z.strictObject({
   seo: Seo,
   /** A product page's questions and answers, beside its text. */
   faq: z.array(z.strictObject({ question: Line, answer: Passage }))
-    .min(3).max(4).optional(),
+    .min(1).optional(),
   /** A legal page with no Arabic original: linked, never translated. */
   englishOnly: z.literal(true).optional(),
   evidence: z.array(text(1, 40)),
@@ -77,7 +76,8 @@ const FirstScreen = z.strictObject({
     .min(1),
   products: z.array(text(1, 120)).min(1),
   liveMark: Both,
-  demoLabel: Both,
+  /** Only where a screen holds demo data. */
+  demoLabel: Both.optional(),
   menu: z.array(Both).min(1),
 });
 
@@ -115,7 +115,7 @@ const LegalChange = z.strictObject({
 });
 
 const Claim = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   claim: text(1, 200),
   type: z.enum(["fact", "number", "comparison", "superlative", "offer",
     "outcome", "testimonial", "price", "health", "finance", "tax"]),
@@ -146,12 +146,6 @@ function checkPages(b: Body, ctx: z.RefinementCtx) {
     if (p.englishOnly && !LEGAL_PATH.test(p.path)) {
       ctx.addIssue({ code: "custom", path: ["pages", i, "englishOnly"],
         message: "only a legal page is published in English alone" });
-    }
-    for (const k of ["english", "arabic", "gloss"] as const) {
-      if (!LEGAL_PATH.test(p.path) && p[k].length > PAGE_MAX) {
-        ctx.addIssue({ code: "custom", path: ["pages", i, k],
-          message: `a written page is at most ${PAGE_MAX} characters` });
-      }
     }
     p.evidence.forEach((x, j) => {
       if (!ids.includes(x)) {

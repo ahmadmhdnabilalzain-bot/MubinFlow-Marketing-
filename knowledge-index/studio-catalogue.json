@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e292563ab3",
+   "hash":"1d5438a0a0",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -63,7 +63,7 @@
   ]},
   {"file":
    "data-race.md",
-   "hash":"ad73c38922",
+   "hash":"dc20f25d6c",
    "tags":[
    "text","default","colour","numbers","lang","steps","whole","frames"
   ],"sections":[
@@ -72,7 +72,7 @@
   ]},
   {"file":
    "diagram.md",
-   "hash":"c2b5e7ae2f",
+   "hash":"f5031f064b",
    "tags":[
    "default","colour","number","line","text","lang","whole","frames"
   ],"sections":[
@@ -275,7 +275,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"556a2c1a7f",
+   "hash":"9ac98a127b",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
@@ -331,15 +331,15 @@
   ]},
   {"file":
    "type-in-motion-2.md",
-   "hash":"8d0fae2463",
+   "hash":"e17ff228cc",
    "tags":[
    "default","text","number","words","colour","frames","lang","none"
   ],"sections":[
    [1,1,"Studio catalogue: Type in motion (part 2)"],
    [6,2,"bilingual-pair"],
-   [56,2,"caption"],
-   [125,2,"fact-list"],
-   [194,2,"text-mask"]
+   [55,2,"caption"],
+   [124,2,"fact-list"],
+   [193,2,"text-mask"]
   ]},
   {"file":
    "type-in-motion-3.md",

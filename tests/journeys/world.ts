@@ -53,7 +53,10 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   freshSessions?: boolean;
   /** The website makers' model and picture seams, and the bar's ports:
    * the edges the website journey records (4sm). */
-  website?: object; bar?: WiringSeams["bar"] } = {}) {
+  website?: object; bar?: WiringSeams["bar"];
+  /** The concept path: the older council one unless a walk names the
+   * cards, which every order the app opens takes. */
+  conceptPath?: "cards" | "council" } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
@@ -76,11 +79,14 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
+  // the flow's tools read the jobs root from the worker's environment
+  if (o.website) process.env["MF_JOBS_ROOT"] = jobsRoot;
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
-    ...(o.website ? { MF_JOBS_ROOT: jobsRoot } : {}) },
-  // these walks drive the older council path, which orders opened
+    ...(o.website ? { MF_JOBS_ROOT: jobsRoot, MARKETING_BUILDS_DIR:
+      fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-")) } : {}) },
+  // most walks drive the older council path, which orders opened
   // before the card path still take
-  { conceptPath: "council",
+  { conceptPath: o.conceptPath ?? "council",
     ...(o.website ? { website: o.website } : {}),
     ...(o.bar ? { bar: o.bar } : {}) });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;

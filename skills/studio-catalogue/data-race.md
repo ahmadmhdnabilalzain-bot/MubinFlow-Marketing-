@@ -5,11 +5,10 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## data-bar-race
 
-Use for: A ranking that changes over steps: up to 12 rows grow and overtake
-one another on a single fixed scale, each row in its own slot (no two bars
-overlap), the step title above. Arabic reads right to left, bars growing from
-the right.
-Never for: A scale that changes part-way; more than 12 rows or 12 steps;
+Use for: A ranking that changes over steps: rows grow and overtake one another
+on a single fixed scale, each row in its own slot (no two bars overlap), the
+step title above. Arabic reads right to left, bars growing from the right.
+Never for: A scale that changes part-way; so many rows that names turn small;
 negative values; real figures presented as measured without a source.
 Languages: en and ar.
 
@@ -18,12 +17,12 @@ Properties:
 - `values` (text, required): One line of numbers for each step, in the order
   of labels; numbers split by commas, steps by semicolons.
 - `labels` (list of text {text, lang}, 1 or 2, required): One name for each
-  row (2 to 12), same language.
+  row (2 or more), same language.
 - `stepLabels` (list of text {text, lang}, 1 or 2, required): One title for
   each step, such as a week.
 - `max` (number, 0.0001 to 1000000000, optional): Top of the one scale; the
   largest value in the data when left out. Never below the data.
-- `highlight` (whole number, -1 to 11, default -1): Index of the row in the
+- `highlight` (whole number, -1 to 999, default -1): Index of the row in the
   accent colour, from 0; -1 colours them all.
 - `decimals` (whole number, 0 to 2, default 0): Digits after the point.
 - `unit` (text, optional): Text after each value, such as k or % (Latin).

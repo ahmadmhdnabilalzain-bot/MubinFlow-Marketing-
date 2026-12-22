@@ -12,8 +12,9 @@ import {
 /** Flow steps left out of each list of steps to come: internal checks,
  * or work that only follows a change (shown as "with us"). */
 export const OMITTED = {
-  // videos are made one by one from approved scripts
-  social: ["video"],
+  // videos are made one by one from approved scripts; a revision only
+  // follows a change
+  social: ["video", "revise"],
   logo: ["intake", "routes-more", "adjust", "fix", "revise",
     "kit-gates", "approval"],
   ads: ["running"],

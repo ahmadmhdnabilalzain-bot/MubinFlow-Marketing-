@@ -18,12 +18,8 @@ describe("ops-review", () => {
     ["a share that is words", "body.qualityAndCost.spend.0.share.value", "x"],
     ["spend that is a number", "body.qualityAndCost.spend.0.spend", 214],
     ["a rung of 5", "body.actions.0.rung", 5],
-    ["four actions", "body.actions",
-      Array.from({ length: 4 }, () => good.body.actions[0])],
     ["a period that ends before it starts",
       "body.logAndMethod.periodEnd", "2026-10-01"],
-    ["two spans, not three", "body.whereWorkWaits.spans",
-      good.body.whereWorkWaits.spans.slice(0, 2)],
     ["a load above 80 left on hold",
       "body.workloadAndCapacity.rows.0.decision", "hold"],
     ["no 'sold' line", "body.promiseReview.sold", undefined],
@@ -34,6 +30,15 @@ describe("ops-review", () => {
     const got = path(p, value);
     expect(got).toBe(p === "body.metrics.firstReview"
       ? "body.metrics.rows.0.previous" : p);
+  });
+  it.each([
+    ["four actions", "body.actions",
+      Array.from({ length: 4 }, () => good.body.actions[0])],
+    ["two spans, not three", "body.whereWorkWaits.spans",
+      good.body.whereWorkWaits.spans.slice(0, 2)],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    const got = path(p, value);
+    expect(got).toBe("");
   });
   const rows = "body.promiseReview.changedWithoutOrder";
   it.each([

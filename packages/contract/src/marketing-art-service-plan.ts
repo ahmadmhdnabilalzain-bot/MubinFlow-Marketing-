@@ -13,7 +13,7 @@ import { MarketingServiceRoute } from "./marketing-product-service-order";
 
 const Deliverable = z.strictObject({
   kind: text(1, 120),
-  count: z.number().int().min(1).max(500),
+  count: z.number().int().min(1),
   note: text(1, 300),
 });
 
@@ -40,6 +40,7 @@ const Apart = z.strictObject({
 const AD_SPEND = /\b(ad|ads|advertising|boost\w*)\b.*\bspend\b|\bad spend\b/i;
 
 const Scope = marketingSection({
+  // bound: standard: the two languages, ar and en
   languages: z.array(z.enum(["ar", "en"])).min(1).max(2),
   deliverables: marketingTable(Deliverable, { min: 1 }),
   roundsSold: z.literal(1),

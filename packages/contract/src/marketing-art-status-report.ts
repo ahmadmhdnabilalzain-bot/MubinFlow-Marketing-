@@ -10,6 +10,7 @@ import {
 import { MarketingColour } from "./marketing-fields-b3";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Overall = marketingSection({
   issued: MarketingGulfTime,
@@ -33,7 +34,7 @@ const Cause = z.enum(["missing-input", "unclear-brief",
   "waiting-for-signer", "capacity", "technical", "external"]);
 
 const Item = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   name: text(1, 120),
   owner: MarketingAgentId,
   colour: z.enum(["amber", "red"]),
@@ -91,10 +92,10 @@ const Progress = marketingSection({
   }),
   cycleTimeByClass: marketingTable(CycleRow),
   oldestInProgress: z.strictObject({
-    id: text(1, 20),
+    id: boundedText(1, 20, "id"),
     ageDays: z.number().min(0),
   }),
-  milestones: marketingTable(Milestone, { min: 3, max: 3 }),
+  milestones: marketingTable(Milestone, { min: 1 }),
   holidaysOrLeave: marketingTable(z.strictObject({
     what: text(1, 200),
     dates: z.array(IsoDate).min(1),

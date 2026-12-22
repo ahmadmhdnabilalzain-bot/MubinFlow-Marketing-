@@ -10,6 +10,10 @@ import { siteQaFaults } from './site-qa.mjs';
 import { FORM_HANDLER } from './site-form-bind.mjs';
 
 const isPage = (f) => /\.html?$/i.test(f) && !/(^|\/)404\.html$/i.test(f);
+/** A whole site's front door only sends the visitor on: the page it
+ * sends to is read, not the door. */
+const onlySends = (f) => /<meta[^>]+http-equiv="refresh"[^>]*>/i
+  .test(Buffer.from(f.bytes).toString('utf8'));
 
 /** `files`: [{ path, bytes }]; `qa` replaces the gate (tests). */
 export async function bundleQaFaults(files, { qa = siteQaFaults,
@@ -22,8 +26,10 @@ export async function bundleQaFaults(files, { qa = siteQaFaults,
       fs.writeFileSync(to, Buffer.from(f.bytes));
     }
     const out = [];
-    for (const f of files.map((x) => x.path).filter(isPage)) {
-      const faults = await qa(path.join(dir, f), { handlers });
+    for (const f of files.filter((x) => isPage(x.path) && !onlySends(x))
+      .map((x) => x.path)) {
+      // served from the site's root, as a visitor's browser reads it
+      const faults = await qa(path.join(dir, f), { handlers, root: dir });
       out.push(...faults.map((x) => `${f}: ${x}`));
     }
     return out;

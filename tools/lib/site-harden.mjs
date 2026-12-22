@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { installFonts, rewriteFamilies } from './site-fonts.mjs';
 import { hexOf, iconTags, makeIcons } from './site-icons.mjs';
+import { noteProvenance } from './site-provenance.mjs';
 import { optimisePictures } from './site-images.mjs';
 import { headersFile, htaccessFile, metaCsp } from './site-headers.mjs';
 import { measurePage, repairRules } from './site-repair.mjs';
@@ -87,12 +88,13 @@ async function one(dir, f, fonts, state) {
 }
 
 /** Hardens the folder; returns what was done, for the build record. */
-export async function hardenSite(dir, { name, origin }) {
+export async function hardenSite(dir, { name, origin, logo = null,
+  direction = null }) {
   const files = pagesOf(dir);
   // the Arabic face only where a page is Arabic
   const arabic = files.some((f) => /<html[^>]*\blang="ar|[\u0600-\u06FF]/
     .test(fs.readFileSync(path.join(dir, f), 'utf8')));
-  const fonts = installFonts(dir, arabic);
+  const fonts = installFonts(dir, arabic, direction);
   const hero0 = fs.readdirSync(dir).find((x) => /-hero-picture\./.test(x));
   const state = { hero: origin && hero0 ? `${origin}/${hero0}` : null };
   const pages = [];
@@ -100,10 +102,8 @@ export async function hardenSite(dir, { name, origin }) {
   files.sort((a, b) => (/(^|\/)404\.html$/.test(a) ? 1 : 0)
     - (/(^|\/)404\.html$/.test(b) ? 1 : 0));
   for (const f of files) pages.push(await one(dir, f, fonts, state));
-  const hero = fs.readdirSync(dir).find((x) => /-hero-picture\./.test(x));
   const look = state.look ?? { bg: [0, 0, 0], fg: [255, 255, 255] };
-  await makeIcons(dir, { name, look, from: hero ? path.join(dir, hero)
-    : null });
+  noteProvenance(dir, await makeIcons(dir, { name, look, from: logo }));
   const blocks = [...new Set(files.flatMap((f) => [...fs.readFileSync(
     path.join(dir, f), 'utf8').matchAll(/data-mf-block="([^"]+)"/g)]
     .map((x) => x[1])))];

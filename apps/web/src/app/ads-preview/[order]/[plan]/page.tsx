@@ -7,6 +7,8 @@ import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
 import { approveAd, approveBudget, changeAd } from "./actions";
+import { WordGuard }
+  from "../../../../components/client/word-guard";
 
 export const generateMetadata = pageTitle("adsPreview");
 const SM = "text-sm leading-relaxed";
@@ -33,7 +35,8 @@ export default async function AdsPreview({ params, searchParams }: {
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
-      {t(q.e === "role" ? "refused" : "failed")}</p> : told
+      {t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
+        : "failed")}</p> : told
       ? <p role="status" className={`${SM} rounded-xl border p-3`}>
         {t(`said.${told}` as never)}</p> : null}
     <Card><p className="font-medium" data-testid="budget">
@@ -58,8 +61,10 @@ export default async function AdsPreview({ params, searchParams }: {
           <input type="hidden" name="plan" value={plan} />
           <input type="hidden" name="creative" value={c.id} />
           <label className={SM}>{t("note")}
-            <textarea name="note" required maxLength={1500} dir="auto"
-              className="mt-1 w-full rounded-xl border p-2" /></label>
+            <WordGuard kind="other">
+              <textarea name="note" required dir="auto"
+                className="mt-1 w-full rounded-xl border p-2" />
+            </WordGuard></label>
           <Button type="submit" variant="outline">{t("change")}</Button>
           <p className={`${SM} text-ink-2`}>{t("left", { n: c.left })}</p>
         </form> : <p className={SM}>{t("none")}</p>}

@@ -28,8 +28,9 @@ import { scanText } from '../check-ui-bans.mjs';
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
  * runtime with its engines (three.js and the like) bundled in. */
-export const LIMITS = { declared: 120000, runtime: 450000, mounts: 8,
-  markup: 24 };
+// mounts: a browser keeps only about 8 to 16 live GPU contexts on a
+// page and drops the oldest, so a ninth drawing block can go blank
+export const LIMITS = { declared: 120000, runtime: 450000, mounts: 8 };
 
 const ids = (s) => [...s.matchAll(/'(sha256-[A-Za-z0-9+/=]+)'/g)]
   .map((m) => m[1]);
@@ -130,12 +131,10 @@ export async function assemble(html, ctx) {
     if (!m.broken && INNER.test(m.inner)) faults.push(`${m.id}: a block is `
       + 'placed inside its fallback; place blocks side by side');
   }
-  // markup blocks hold no GPU context: they have their own, larger cap
+  // markup blocks hold no GPU context: only their bytes are counted
   const live = rows.filter((r) => r.d?.kind !== 'markup').length;
   if (live > lim.mounts) faults.push(`the page places ${live} blocks `
     + `that draw; ${lim.mounts} is the most`);
-  if (mounts.length - live > lim.markup) faults.push(`the page places `
-    + `${mounts.length - live} markup blocks; ${lim.markup} is the most`);
   if (!faults.length && declared(rows) > lim.declared) faults.push(
     `the blocks declare ${declared(rows)} gzip bytes; the page may carry `
     + `${lim.declared}`);

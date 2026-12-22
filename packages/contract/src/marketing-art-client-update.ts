@@ -11,11 +11,12 @@ import {
 } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const Decision = z.strictObject({
   what: text(1, 400),
   decidedBy: MarketingPerson,
-  file: marketingKnown(text(1, 200)),
+  file: marketingKnown(boundedText(1, MARKETING_PATH_CHARS, "path")),
   date: IsoDate,
 });
 
@@ -51,9 +52,9 @@ export const MarketingClientUpdateBody = z.strictObject({
   decisionsMade: marketingTable(Decision),
   progressAgainstThePlan: marketingSection({
     milestones: marketingTable(Milestone, { min: 1 }),
-    dueNextWeek: marketingTable(Deliverable, { min: 3, max: 3 }),
+    dueNextWeek: marketingTable(Deliverable, { min: 1 }),
   }),
-  resultsThisWeek: marketingTable(Result, { min: 3, max: 5 }),
+  resultsThisWeek: marketingTable(Result, { min: 1 }),
 });
 export type MarketingClientUpdateBody =
   z.infer<typeof MarketingClientUpdateBody>;

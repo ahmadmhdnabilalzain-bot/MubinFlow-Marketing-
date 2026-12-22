@@ -6,6 +6,9 @@
 // (docs/research/local-reads.md s1 and s8, read 11 Dec 2026). The
 // permit number's format and the enforcement date are not found on an
 // official page, so neither is checked.
+import {
+  MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
@@ -21,7 +24,7 @@ import { MARKETING_DISCLOSURES } from "./preflight-words-more";
 const ART33 = "Executive Regulation Art. 33 item 7 (local-reads s8.2)";
 const PERMIT = "Advertiser permit pages (local-reads s1)";
 const Input = z.strictObject({
-  text: z.string().max(20000),
+  text: z.string().max(MARKETING_RUNAWAY_CHARS),
   today: marketingPreflightDate,
   /** Paid in money, gifted, unpaid, or not known. */
   return: z.enum(["paid", "gifted", "none", "unknown"]),
@@ -31,7 +34,7 @@ const Input = z.strictObject({
    * the picture or sound, is on the piece. */
   labelOutsideText: z.boolean().optional(),
   permit: z.strictObject({
-    number: z.string().min(1).max(60),
+    number: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS),
     expiresOn: marketingPreflightDate,
   }).optional(),
 });

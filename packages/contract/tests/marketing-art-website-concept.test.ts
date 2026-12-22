@@ -68,8 +68,8 @@ describe("a concept is a whole page design (LEDGER 4lj, 4ll)", () => {
     expect(first(at(0, "pagePicture", { target: "hero scene",
       prompt: "a hero" }))).toBe(`${L}.0.pagePicture.target`);
   });
-  it("needs a layout of sections in order, and a palette in HEX", () => {
-    expect(first(at(0, "layout", ["Hero"]))).toBe(`${L}.0.layout`);
+  it("takes a one-section layout; a palette stays in HEX", () => {
+    expect(first(at(0, "layout", ["Hero"]))).toBe("");
     expect(first(at(0, "palette", ["brown", "tan"])))
       .toBe(`${L}.0.palette.0`);
   });

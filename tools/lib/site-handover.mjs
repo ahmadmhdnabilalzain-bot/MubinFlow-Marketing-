@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { applyTechnicalLayer } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
-import { TOUCH_ICON } from './touch-icon.mjs';
+import { TOUCH_ICON } from './site-icons.mjs';
 import { checkSeoGeoDir, ORIGIN_GATES } from './seo-geo-gates.mjs';
 import { listFiles } from './seo-geo-site.mjs';
 
@@ -25,7 +25,6 @@ export const handoverMissing = (names) => HANDOVER_FILES
 
 const LABEL = '[a-z0-9]([a-z0-9-]*[a-z0-9])?';
 const HOST = new RegExp(`^${LABEL}(\\.${LABEL})+$`);
-const SHOWN = 12;
 
 /** `https://host` of what a client wrote as the domain ("Shop.ae",
  * "https://www.shop.ae/"), or null when it is not a domain name. */
@@ -41,17 +40,70 @@ export const addressOf = (rel) => `/${rel.replace(/(^|\/)index\.html?$/i,
 
 const isPage = (f) => /\.html?$/i.test(f) && !/(^|\/)404\.html$/i.test(f);
 
+/** A whole site's root page only sends the visitor to the English home:
+ * it is not a page of its own, so it gets no tags beyond its canonical. */
+function frontDoor(dir) {
+  const root = path.join(dir, 'index.html');
+  return fs.existsSync(path.join(dir, 'en', 'index.html'))
+    && fs.existsSync(root)
+    && /http-equiv="refresh"/i.test(fs.readFileSync(root, 'utf8'));
+}
+
+/** The same page in each language, as the build would have linked them
+ * had it known the address. */
+function alternatesOf(rel, pages) {
+  const [, rest] = /^(?:en|ar)\/(.+)$/.exec(rel) ?? [];
+  if (!rest) return {};
+  const both = ['en', 'ar'].filter((l) => pages.includes(`${l}/${rest}`));
+  if (both.length < 2) return {};
+  return { alternates: [...both, 'x-default'].map((l) => [l,
+    addressOf(`${l === 'x-default' ? 'en' : l}/${rest}`)]) };
+}
+
+/** Where a page stands: a home (the root's, or a language's) says so;
+ * any other names the way back to its home. */
+function placeOf(page, name) {
+  const home = /^\/(en|ar)\//.exec(page.path)?.[0] ?? '/';
+  if (page.path === home) return { ...page, home: true, homeLabel: name };
+  const { home: _was, homeLabel: _label, ...rest } = page;
+  return { ...rest, crumbs: [[name, home], [page.title, page.path]] };
+}
+
 function pageSpecs(dir, deps) {
   const specs = [];
-  for (const rel of listFiles(dir).filter(isPage)) {
+  const all = listFiles(dir).filter(isPage);
+  for (const rel of all) {
+    if (rel === 'index.html' && frontDoor(dir)) continue;
     const html = fs.readFileSync(path.join(dir, rel), 'utf8');
     const made = specFromPage({}, html, deps);
     if (!made.spec) return { why: made.why };
-    const page = { ...made.spec.pages[0], path: addressOf(rel) };
-    if (page.path !== '/') { delete page.home; delete page.homeLabel; }
+    const page = placeOf({ ...made.spec.pages[0], path: addressOf(rel),
+      ...alternatesOf(rel, all) }, deps.name);
     specs.push({ spec: made.spec, page });
   }
   return { specs };
+}
+
+/** The canonical link of the front door: the page it sends to. */
+function canonFrontDoor(dir, origin) {
+  if (!frontDoor(dir)) return;
+  const root = path.join(dir, 'index.html');
+  const html = fs.readFileSync(root, 'utf8');
+  if (/rel="canonical"/i.test(html)) return;
+  fs.writeFileSync(root, html.replace('</head>',
+    `<link rel="canonical" href="${origin}/en/">\n</head>`));
+}
+
+/** The hreflang links the build writes itself when it has the address. */
+function linkLanguages(dir, origin, pages) {
+  for (const p of pages.filter((x) => x.alternates)) {
+    const file = path.join(dir, p.path.replace(/\/$/, '/index.html'));
+    const html = fs.readFileSync(file, 'utf8');
+    if (/rel="alternate"[^>]*hreflang=/i.test(html)) continue;
+    const links = p.alternates.map(([l, to]) => '<link rel="alternate" '
+      + `hreflang="${l}" href="${origin}${to}">`).join('\n');
+    fs.writeFileSync(file, html.replace('</head>', `${links}\n</head>`));
+  }
 }
 
 /** { ok, files, problems, did, badDomain }: `files` as { path, bytes };
@@ -83,11 +135,13 @@ export function handoverSite({ files, domain, hero, now }) {
     const spec = { ...got.specs[0].spec, pages: got.specs.map((x) =>
       x.page) };
     const did = applyTechnicalLayer(dir, spec);
+    canonFrontDoor(dir, origin);
+    linkLanguages(dir, origin, spec.pages);
     // the other page gates ran at the build; these are the ones that
     // waited for the address
     const late = checkSeoGeoDir(dir, { origin, level: 'page' }).problems
       .filter((p) => ORIGIN_GATES.includes(p.gate));
-    const problems = late.slice(0, SHOWN).map((p) => `${p.gate} `
+    const problems = late.map((p) => `${p.gate} `
       + `${p.where}: ${p.message}`);
     // a handover that leaves a file out is not a handover
     problems.push(...handoverMissing(listFiles(dir)));

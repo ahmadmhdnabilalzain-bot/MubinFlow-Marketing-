@@ -15,6 +15,8 @@ import { MarketingFloorSector } from "./marketing-floor";
 import {
   MarketingCouncilFamily, MarketingCouncilRework, MarketingCouncilScope,
 } from "./marketing-council-family";
+import { MARKETING_PATH_CHARS } from "./marketing-bounds";
+import { boundedData } from "./marketing-product-ids";
 
 /** At least three members sit, on at least two different models (4nb:
  * every seat is Claude, so the second opinion is another model). */
@@ -31,8 +33,8 @@ export const MARKETING_COUNCIL_BACKS = 6;
 /** Each member drafts two. */
 export const MARKETING_COUNCIL_DRAFTS_MIN = 2;
 export const MARKETING_COUNCIL_DRAFTS_MAX = 2;
-/** Slips a run may absorb: any 5xx retry, repair turn or failed ask
- * counts one, shared by all seats; the third holds the run (LEDGER 4mq). */
+/** Slips each seat may absorb: a 5xx retry, repair turn or failed ask
+ * counts one; a seat's third holds the run (LEDGER 4mq, 4za). */
 export const MARKETING_COUNCIL_FAILURES_MAX = 2;
 /** Refill rounds a run may hold when the bans leave fewer than five. */
 export const MARKETING_COUNCIL_REFILLS_MAX = 2;
@@ -55,8 +57,9 @@ export type MarketingCouncilPhase = z.infer<typeof MarketingCouncilPhase>;
 export const MarketingCouncilCore = z.strictObject({
   hash: z.string().regex(/^[a-f0-9]{64}$/),
   text: marketingData(120_000),
-  files: z.array(marketingData(200)).min(1),
-  sections: z.array(z.strictObject({ file: marketingData(200),
+  files: z.array(boundedData(MARKETING_PATH_CHARS, "path")).min(1),
+  sections: z.array(z.strictObject({ file: boundedData(MARKETING_PATH_CHARS,
+    "path"),
     heading: marketingData(120) })),
   ruleIds: z.array(z.string().regex(/^[A-Z]\d{1,2}$/)).min(1),
 });
@@ -74,12 +77,12 @@ export const MarketingCouncilFloor = z.strictObject({
   sites: z.array(z.strictObject({ name: marketingData(80),
     url: z.url() })).min(1),
   criteria: z.strictObject({ status: z.enum(["pending", "written"]),
-    files: z.array(marketingData(200)) }),
+    files: z.array(boundedData(MARKETING_PATH_CHARS, "path")) }),
   /** The guidelines the makers follow and the gate checks (LEDGER 4mj):
    * the general ones and the sector's own, one plain sentence each. */
   guidelines: z.strictObject({ status: z.enum(["pending", "written"]),
-    items: z.array(z.strictObject({ id: marketingData(60),
-      sentence: marketingData(260), check: marketingData(20) })).max(200),
+    items: z.array(z.strictObject({ id: boundedData(60, "id"),
+      sentence: marketingData(260), check: marketingData(20) })),
   }).default({ status: "pending", items: [] }),
 }).superRefine((f, ctx) => {
   if ((f.guidelines.status === "written") !== (f.guidelines.items.length
@@ -110,7 +113,7 @@ export const MarketingCouncilInput = z.strictObject({
   statements: z.array(z.strictObject({ id: z.string()
     .regex(/^S\d{1,2}$/), text: Para })).min(MARKETING_COUNCIL_PICKS),
   /** The ids of the real product screens or outputs that may be shown. */
-  screens: z.array(marketingData(80)).max(60),
+  screens: z.array(marketingData(80)),
   core: MarketingCouncilCore,
   /** The floor sites and criteria of the client's sector (LEDGER 4mg). */
   floor: MarketingCouncilFloor,
@@ -118,17 +121,17 @@ export const MarketingCouncilInput = z.strictObject({
    * client had none, what the logo job delivered. */
   brandSource: MarketingBrandSource,
   logoJob: z.strictObject({ delivered: z.boolean(), approved: z.boolean(),
-    file: marketingData(200).optional(),
-    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).max(8).optional(),
+    file: boundedData(MARKETING_PATH_CHARS, "path").optional(),
+    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).optional(),
   }).optional(),
   /** What the signed brief records of the products (its stock record
    * and product lines): code sets the suite of every concept from it, so
    * a not-yet-live product is never shown as live. Names are given only
    * where the order has them; `comingCount` is a count, never names. */
   suiteRecord: z.strictObject({ live: z.array(marketingData(60)).min(1)
-    .max(8), next: z.array(marketingData(60)).max(4),
-  coming: z.array(marketingData(60)).max(12),
-  comingCount: z.number().int().min(1).max(20).optional() }).optional(),
+    , next: z.array(marketingData(60)),
+  coming: z.array(marketingData(60)),
+  comingCount: z.number().int().min(1).optional() }).optional(),
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
   /** Set when the brief lists more than one product (LEDGER 4ih). */
@@ -151,32 +154,32 @@ export type MarketingCouncilNote = z.infer<typeof MarketingCouncilNote>;
 export const MarketingCouncilConceptBody = z.strictObject({
   headline: Line, message: Line, leadBelief: Line,
   centralIdea: marketingData(300),
-  layout: z.array(marketingData(80)).min(3).max(20),
-  palette: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(2).max(8),
+  layout: z.array(marketingData(80)).min(1),
+  palette: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(2),
   lookAndFeel: marketingData(400),
   type: z.strictObject({ families: Line, scale: Line }),
   heroTreatment: marketingData(400),
-  suite: z.strictObject({ live: z.array(marketingData(60)).min(1).max(8),
+  suite: z.strictObject({ live: z.array(marketingData(60)).min(1),
     /** Products the brief records as not live yet (a Start that opens
      * Contact): never shown as live. */
-    next: z.array(marketingData(60)).max(4).default([]),
-    coming: z.array(marketingData(60)).max(12),
+    next: z.array(marketingData(60)).default([]),
+    coming: z.array(marketingData(60)),
     /** How many sectors are coming soon, when the order gives a count
      * and no names. */
-    comingCount: z.number().int().min(1).max(20).optional(),
+    comingCount: z.number().int().min(1).optional(),
     how: marketingData(400) }).refine((s) => s.live.length + s.next.length
     >= 2, { path: ["live"],
       message: "the suite shows at least two products, live or next" }),
   productAndWork: marketingData(400), motion: marketingData(400),
   statement: z.string().regex(/^S\d{1,2}$/),
   shows: z.enum(["product", "output", "none"]),
-  screenIds: z.array(marketingData(80)).max(6),
+  screenIds: z.array(boundedData(80, "id")),
   sampleLabelled: z.boolean(),
   pagePicturePrompt: marketingData(1500),
   /** The recorded logo file the concept carries (LEDGER 4lu). */
   logo: marketingData(200),
   /** The ids of the core's items this concept meets or avoids. */
-  cites: z.array(marketingData(8)).min(1).max(12),
+  cites: z.array(marketingData(8)).min(1),
 });
 export type MarketingCouncilConceptBody =
   z.infer<typeof MarketingCouncilConceptBody>;
@@ -189,6 +192,7 @@ export type MarketingCouncilDraft = z.infer<typeof MarketingCouncilDraft>;
 
 /** Round 3: a member's cross-review: the drafts it backs, best first. */
 export const MarketingCouncilReview = z.strictObject({
+  // bound: rule: a member backs a set number on the ballot
   member: Slug, backs: z.array(Slug).max(MARKETING_COUNCIL_BACKS),
   comment: Long,
 });
@@ -216,6 +220,7 @@ export type MarketingCouncilBench = z.infer<typeof MarketingCouncilBench>;
 export const MarketingCouncilDistinct = z.strictObject({
   judge: Slug,
   rounds: z.array(z.strictObject({ picks: z.array(Slug),
+    // bound: rule: a pair is two concepts
     pairs: z.array(z.array(Slug).length(2)), why: marketingData(600),
     /** On a family brief: the verdict per concept on the scope. */
     scope: z.array(MarketingCouncilScope).optional() })),
@@ -243,12 +248,12 @@ export type MarketingCouncilRepair = z.infer<typeof MarketingCouncilRepair>;
 
 /** A member as it sat: its vendor, its model, its time and cost. */
 export const MarketingCouncilSeat = z.strictObject({
-  id: Slug, vendor: marketingData(40), model: marketingData(80),
+  id: Slug, vendor: boundedData(40, "id"), model: marketingData(80),
   ms: z.number().int().min(0), costUsd: z.number().min(0),
   /** The core hash the member carried (said back to the council) and,
    * for a member that reads packs, the pack files it read. */
   core: z.strictObject({ hash: z.string(), readsPacks: z.boolean(),
-    filesRead: z.array(marketingData(200)) }).optional(),
+    filesRead: z.array(boundedData(MARKETING_PATH_CHARS, "path")) }).optional(),
   /** The item ids the member cited in the concepts it drafted. */
   cited: z.array(marketingData(8)),
   failures: z.array(z.strictObject({ phase: MarketingCouncilPhase,
@@ -260,14 +265,14 @@ const Ms = z.number().int().min(0);
 
 /** The whole council, accepted or refused. */
 export const MarketingCouncilRun = z.strictObject({
-  job: marketingData(40),
+  job: boundedData(40, "id"),
   status: z.enum(["accepted", "refused"]),
   refusedWhy: Para.optional(),
   coreHash: z.string().regex(/^[a-f0-9]{64}$/),
   seats: z.array(MarketingCouncilSeat),
   notes: z.array(MarketingCouncilNote),
   drafts: z.array(MarketingCouncilDraft),
-  dropped: z.array(z.strictObject({ id: marketingData(60),
+  dropped: z.array(z.strictObject({ id: boundedData(60, "id"),
     drafter: Slug, why: Para })),
   reviews: z.array(MarketingCouncilReview),
   picks: z.array(MarketingCouncilPick),
@@ -276,10 +281,12 @@ export const MarketingCouncilRun = z.strictObject({
    * bench; the record says so. */
   ownerJudged: z.boolean().optional(),
   distinct: MarketingCouncilDistinct.optional(),
+  // bound: guard: refill rounds, so a council always ends
   refills: z.array(MarketingCouncilRefill).max(
     MARKETING_COUNCIL_REFILLS_MAX).optional(),
   repairs: z.array(MarketingCouncilRepair).optional(),
-  /** Slips used against the run's budget; written when any was used. */
+  /** Each seat's limit, the run's total used, and whether a seat went
+   * past its limit; written when any slip was used. */
   failureBudget: z.strictObject({ limit: z.number().int().min(0),
     used: z.number().int().min(0), held: z.boolean() }).optional(),
   elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),

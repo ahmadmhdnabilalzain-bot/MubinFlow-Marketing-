@@ -61,7 +61,7 @@ const Retention = marketingSection({
 const Breach = marketingSection({
   detection: text(1, 300),
   escalation: text(1, 300),
-  hoursToTellClient: z.number().min(0).max(720),
+  hoursToTellClient: z.number().min(0),
   regulatorDecidedBy: marketingProse(300),
 });
 

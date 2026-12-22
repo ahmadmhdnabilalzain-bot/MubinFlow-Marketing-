@@ -16,12 +16,14 @@ export type MarketingArabicCopyCode =
   (typeof MARKETING_ARABIC_COPY_CODES)[number];
 
 const CopyInput = z.strictObject({
+  // bound: guard: one text checked in memory
   text: z.string().max(100_000),
   /** The digits the brief asks for; the first number sets them if
    * the brief says nothing. */
   numerals: z.enum(["arabic-indic", "western", "any-consistent"])
     .optional(),
   /** Brand and product terms, spelled as the brand sheet holds them. */
+  // bound: guard: compared word by word
   terms: z.array(z.string().min(1).max(300)).max(500).optional(),
 });
 

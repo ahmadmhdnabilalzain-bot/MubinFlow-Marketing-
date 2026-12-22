@@ -10,7 +10,6 @@ import { reachBFaults } from './web-reach-b.mjs';
 
 const root = path.resolve(import.meta.dirname, '..', '..');
 const FILE = /\.(glb|gltf|mp4|webm|png|jpe?g|webp|avif)$/i;
-export const MANIFEST_MAX = 8;
 
 const has = (inner, sel) => {
   const s = String(sel).trim();
@@ -44,8 +43,7 @@ export function manifestOf(files, dir) {
   return files.filter((f) => FILE.test(f)).map((f) => {
     const at = path.join(dir ?? '.', f);
     return { url: f, bytes: fs.existsSync(at) ? fs.statSync(at).size : 0 };
-  }).filter((i) => i.bytes > 0).sort((a, b) => b.bytes - a.bytes)
-    .slice(0, MANIFEST_MAX);
+  }).filter((i) => i.bytes > 0).sort((a, b) => b.bytes - a.bytes);
 }
 
 /** { faults, extra } for these two blocks; null for any other. */

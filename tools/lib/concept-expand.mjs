@@ -7,6 +7,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { cardPickOf, cardPictureProblems } from './card-pick.mjs';
+import {
+  noDemoLabel, orderCardLines, orderWords, withCardLines, withCardWords,
+} from './concept-card-lines.mjs';
 import { screenIdsOf } from './card-preview.mjs';
 import { screenAssetsOf } from './preview-screens.mjs';
 import { WRITTEN_MIN } from './step-loop.mjs';
@@ -15,7 +18,6 @@ import { groundFacts } from './concept-facts-ground.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const cut = (s, n) => (s.length > n ? s.slice(0, n).trim() : s);
 
 /** How many concepts the order's document holds: one on the card path,
  * else the loop's eight written and five approved. */
@@ -35,7 +37,8 @@ export function pickedCard(order) {
   return found.filled;
 }
 
-/** A concept names at most this many screens (the contract). */
+/** A concept names at most this many screens: the contract's own schema
+ * refuses more, and filed documents hold the same first ones. */
 const SCREENS_MAX = 6;
 
 /** The registered screens of the products the pick allows no invented
@@ -64,7 +67,6 @@ const PAGE_LAYOUT = (menu, products) => [
   'What we are: the offer in one plain line from the brief',
   ...products.map((p) => `${p}: a tour of its own screens`),
   'Products: each live product by name, its Live mark and its action',
-  'Closing: each live product\'s action once more',
   'Footer: maker, licence, copyright, Privacy and Terms',
   'Arabic: the first screen mirrored, right to left',
   'Phone: the order of the first screen at 390 px'];
@@ -75,16 +77,29 @@ export function cardConcept(order, card, brand, rule) {
   const menu = list(cardPickOf(order)?.fixes?.menu);
   const [, belief = card.idea] = card.idea.split(/:\s*/, 2);
   const draft = { id: card.id, statement: 'S1', status: 'approved',
-    headline: cut(card.headline, 200), message: cut(card.lead, 200),
-    leadBelief: cut(belief, 200), centralIdea: cut(card.idea, 300),
-    heroTreatment: cut(card.firstScreen, 400),
-    lookAndFeel: cut(card.look, 400), motion: cut(card.motion, 400),
+    headline: card.headline, message: card.lead,
+    leadBelief: belief, centralIdea: card.idea,
+    heroTreatment: withCardWords(card.firstScreen,
+      orderWords(order)),
+    lookAndFeel: card.look, motion: card.motion,
     sectorPattern: card.sectorPattern.split(':')[0].trim(),
     screenIds: screensFor(order, card),
-    layout: PAGE_LAYOUT(menu.length ? menu : ['Home'],
-      list(suiteRecordOf(order)?.live)).map((x) => cut(x, 80)),
+    layout: withCardLines(PAGE_LAYOUT(menu.length ? menu : ['Home'],
+      list(suiteRecordOf(order)?.live)),
+    orderCardLines(order)),
     palette: [], fit: 'fit', fitBy: 'creative-director' };
+  if (!orderWords(order).demo) noDemoLabel(draft);
   return groundFacts(draft, brand, rule);
+}
+
+/** The maker writes the other lines; ours are put back after it. */
+export function sealCardLines(order, body) {
+  const lines = orderCardLines(order);
+  for (const c of list(body?.landingConcepts)) {
+    c.layout = withCardLines(c.layout, lines);
+    c.heroTreatment = withCardWords(c.heroTreatment, orderWords(order));
+    if (!orderWords(order).demo) noDemoLabel(c);
+  }
 }
 
 /** The fields whose text the built page or its picture shows. */
@@ -137,7 +152,7 @@ export function cardExpandFaults(order, body) {
   for (const s of figureFaults(textOf(SHOWN.map((k) => c[k])),
     list(pick.fixes.noFigures), list(c.screenIds))) {
     out.push(`concept ${c.id}: no invented figures beside ${pick.fixes
-      .noFigures.join(', ')} (4yo): "${cut(s, 120)}"`);
+      .noFigures.join(', ')} (4yo): "${s}"`);
   }
   return out;
 }

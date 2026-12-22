@@ -40,7 +40,7 @@ export function reintake(file, opts) {
   let signed;
   try { signed = read(opts.intake); } catch (e) {
     return refuse([`the signed intake cannot be read: ${
-      e.message.slice(0, 120)}`]);
+      e.message}`]);
   }
   const bad = reintakeProblems(order, signed);
   if (!bad.length && !fs.existsSync(order.intake.file)) {

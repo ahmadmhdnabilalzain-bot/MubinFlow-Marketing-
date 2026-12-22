@@ -89,11 +89,11 @@ describe("am-11: the cites are ids of the core", () => {
     const d = read(text((c) => { c["cites"] = ["L1", "G52", "G1"]; }));
     expect(d.cites).toEqual(["L1", "G1"]);
   });
-  it("keeps the first 12 of a list too long", () => {
+  it("keeps every cite of a long list (rule 4za)", () => {
     const ids = Array.from({ length: 15 }, (_, n) => `L${n + 1}`);
     const wide = { ...input, core: { ...input.core, ruleIds: ids } };
     const d = read(text((c) => { c["cites"] = ids; }), wide);
-    expect(d.cites).toEqual(ids.slice(0, 12));
+    expect(d.cites).toEqual(ids);
   });
 });
 
@@ -136,22 +136,20 @@ describe("am-11: the suite is set from the order's record", () => {
 
 describe("am-11: the draft question states the hard limits", () => {
   const shape = MarketingCouncilConceptBody.shape;
-  it("reads each limit from the schema", () => {
+  it("reads each aim from the schema and calls none a refusal", () => {
     const l = conceptLimits(["logo"]);
-    expect(l).toContain(`${shape.centralIdea.maxLength};`);
-    expect(l).toContain(`${shape.lookAndFeel.maxLength};`);
-    expect(l).toMatch(/suite\.live 1 to 8 items, 60 each/);
-    expect(l).toMatch(/suite\.coming up to 12 items, 60 each/);
-    expect(l).toMatch(/layout 3 to 20 items, 80 each/);
-    expect(l).toMatch(/cites 1 to 12 items, 8 each/);
+    expect(l).toContain("Aims, never refused");
+    expect(l).toMatch(/centralIdea 300;/);
+    expect(l).toMatch(/suite\.live 1\+ of 60/);
+    expect(l).toMatch(/layout 1\+ of 80/);
     expect(l).toMatch(/1500/);
     expect(l).not.toContain("logo");
   });
   it("is in the question a model without a record is asked", () => {
     const p = draftPrompt(input, kept, [], false, ["S1"], [])
       .replace(/\s+/g, " ");
-    expect(p).toContain("Limits, counted");
-    expect(p).toMatch(/suite\.live 1 to 8 items, 60 each/);
+    expect(p).toContain("Aims, never refused");
+    expect(p).toMatch(/suite\.live 1\+ of 60/);
   });
   it("still fits the task limit on a real-length order", () => {
     const long = { ...kept, logo: "mubinflow-wordmark-ink.svg",

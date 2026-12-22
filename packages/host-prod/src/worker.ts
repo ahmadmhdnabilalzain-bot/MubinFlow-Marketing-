@@ -11,7 +11,6 @@ import {
   createService, spendGates, supportHook,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { releaseBudgetHeld } from "./budget";
 import { hostId } from "./host-id";
 import { pgRecords } from "./kv";
 import { pause } from "./pause";
@@ -26,7 +25,6 @@ const MIN = 60_000;
 /** Puts the passes that come by the clock: an alert pass each minute
  * (for the whole host), an alarm pass each hour for every client. */
 export async function putPasses(h: ProdHost, now = h.time.ms()) {
-  await releaseBudgetHeld(h, now);
   await releasePaidHeld(h.db, () => now,
     spendGates(h.ports.store, () => now).unit);
   const slot = new Date(now).toISOString();

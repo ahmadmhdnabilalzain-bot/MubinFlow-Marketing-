@@ -260,7 +260,7 @@ export async function approveDoc(w, artifact, version, who,
 /** One entry in the job's history (the store's own log). */
 export function logEvent(w, by, kind, step, ref, what) {
   return w.m.marketingLogEvent(w.env, { client: w.client, job: w.job,
-    by, kind, step, ref, what: what.slice(0, 280) });
+    by, kind, step, ref, what });
 }
 
 /** A check of the word a client typed: the confirming word of the
@@ -286,7 +286,7 @@ async function seedAccount(m, store, order, at) {
   const studied = order.intake?.kind === 'chat';
   const put = (c, r) => store.create(client, c, r);
   await put('profile', { ...profile, names: order.names,
-    sector: String(order.sector ?? 'website client').slice(0, 120),
+    sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
     languages: inScope(order.languages), links: [] });

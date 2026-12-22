@@ -38,15 +38,14 @@ export async function makeGenFilm({ w, plate, id, dir, d, files }) {
     fs.mkdirSync(dir, { recursive: true });
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d });
   } catch (e) {
-    return { error: String(e?.message ?? e).slice(0, 500) };
+    return { error: String(e?.message ?? e) };
   }
 }
 
 const at = (dir, name) => path.join(dir, name);
 const tried = async (fn) => {
   try { return await fn(); } catch (e) {
-    return { verdict: 'not run', reason: String(e?.message ?? e)
-      .slice(0, 200) };
+    return { verdict: 'not run', reason: String(e?.message ?? e) };
   }
 };
 const usd = (...xs) => Math.round(xs.reduce((a, x) => a + (x ?? 0), 0)
@@ -232,8 +231,8 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
 }
 
 async function run({ film, cut, plate, id, dir, d }) {
-  // the spend is estimated and counted against the order's cap before
-  // anything is made (4wi); a film that would pass it is refused
+  // the film's length is checked before anything is made (4wi); its
+  // price is recorded on the piece, never a stop (4ys)
   const budget = await d.budget?.();
   const over = spendRefusal(film, budget);
   if (over.length) throw new Error(over.join('; '));
@@ -245,7 +244,7 @@ async function run({ film, cut, plate, id, dir, d }) {
   const guest = await guestOf({ film, id, dir, d });
   const voice = await voiceOf({ film, id, dir, d });
   // the voice as made may run longer than the words promised: check the
-  // spend and the length again before any shot is paid for (4wi)
+  // length again before any shot is paid for (4wi)
   const again = voice ? spendRefusal(film, budget, voice.seconds) : [];
   if (again.length) throw new Error(again.join('; '));
   const made = await shots({ plan, film, plate, speaker, voice, guest, id,

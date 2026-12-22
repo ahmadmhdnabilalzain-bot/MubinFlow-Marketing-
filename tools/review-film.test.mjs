@@ -35,13 +35,14 @@ test('a dub whose mouth was not re-timed is not recorded as re-timed',
       && !/not re-timed/.test(e)), JSON.stringify(rec.edits));
   });
 
-test('a voice longer than the words promised is checked against the '
-  + 'cap again before any shot is paid for', async () => {
+test('no cap stops a film whose voice runs long: it is made and its '
+  + 'spend recorded (4ys)', async () => {
   const log = [];
   const d = fakePorts(log, { voiceSeconds: 8, cap: 0.5 });
   const { r } = await run(SPOKEN, d);
-  assert.match(r.error ?? '', /cap/);
-  assert.equal(log.filter((l) => l.name === 'shot').length, 0);
+  assert.equal(r.error, undefined, r.error);
+  assert.ok(log.some((l) => l.name === 'shot'));
+  assert.ok(r.spendUsd > 0.5, `spendUsd ${r.spendUsd}`);
 });
 
 test('a music bed that was paid for but could not be laid still counts '

@@ -33,9 +33,9 @@ export const MarketingWebsiteLaunchBody = z.strictObject({
     build: z.number().int().min(1),
     qa: z.number().int().min(1),
   }),
-  checklist: marketingTable(Check, { min: 5, max: 5 }),
+  checklist: marketingTable(Check, { min: 5 }),
   clientApprovalLine: marketingProse(500),
-  postLaunchWatch: marketingTable(Watch, { min: 3, max: 20 }),
+  postLaunchWatch: marketingTable(Watch, { min: 1 }),
 }).superRefine((b, ctx) => {
   const seen = b.checklist.map((c) => c.check);
   if (CHECKS.some((c) => !seen.includes(c as never))) {

@@ -6,10 +6,9 @@ import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingOperation } from "./marketing-product-connection";
 import {
-  MarketingClientId,
-  MarketingPlatformId,
-  marketingData,
+  MarketingClientId, MarketingPlatformId,
 } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 /** That a read was made of a platform, by which service. Key: its id.
  * Never changed; services count them against a quota together. */
@@ -28,7 +27,7 @@ export type MarketingPlatformRead = z.infer<typeof MarketingPlatformRead>;
 export const MarketingPlatformInvoice = z.strictObject({
   client: MarketingClientId,
   platform: MarketingPlatformId,
-  invoiceIdData: marketingData(200),
+  invoiceIdData: boundedData(200, "id"),
   period: MarketingPeriod,
   amount: Money,
   currency: z.string().regex(/^[A-Z]{3}$/),

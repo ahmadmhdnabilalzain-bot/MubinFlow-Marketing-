@@ -52,11 +52,13 @@ import {
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
-  MarketingConceptMore, marketingConceptMoreKey, marketingChatKey,
+  MarketingConceptMore, MarketingConceptTurn, marketingConceptMoreKey,
+  marketingConceptTurnKey, marketingChatKey,
   MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
+  MarketingHostAccess, MarketingLaunchDomain,
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
@@ -245,6 +247,8 @@ export const MARKETING_COLLECTIONS = {
   "concept-pick": def(MarketingConceptPick, marketingConceptPickKey),
   // One more set of five, once for each job (LEDGER 4rf).
   "concept-more": def(MarketingConceptMore, marketingConceptMoreKey, true),
+  // Which of the two a set of ideas got: the pick or the ask.
+  "concept-turn": def(MarketingConceptTurn, marketingConceptTurnKey, true),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),
   "order-file": def(MarketingOrderFile,
@@ -263,6 +267,10 @@ export const MARKETING_COLLECTIONS = {
   // The client's grant over their DNS and every change made under it
   // (LEDGER 4mb); the change log is only ever added to.
   "job-grant": def(MarketingHostGrant, (r) => r.id),
+  // The client's host access for the launch (a pointer, never the
+  // token) and where their domain stands: one of each for a job.
+  "job-host-access": def(MarketingHostAccess, (r) => r.jobNumber),
+  "job-launch-domain": def(MarketingLaunchDomain, (r) => r.jobNumber),
   "job-dns-change": def(MarketingDnsChange,
     (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
   // The floor gate's verdicts, round by round (LEDGER 4mg).

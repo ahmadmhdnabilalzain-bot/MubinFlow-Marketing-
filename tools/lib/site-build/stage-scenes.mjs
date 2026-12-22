@@ -1,9 +1,11 @@
-// Below the first screen of the staged home page: one held scene per
-// product (its panels come forward one after another, scroll driven),
-// the "what it is" statement, the products row and the closing. Every
-// word comes from website-copy; nothing here writes one.
+// Below the first screen of the staged home page: the "what it is"
+// statement, one tour per product, the copy's other sections and the
+// closing. Every word comes from website-copy; nothing here writes one,
+// and no seat plans any of it.
 import { esc, tagOf } from './html.mjs';
-import { actionLink, altOf, productName } from './stage.mjs';
+import { actionLink } from './stage.mjs';
+import { stageMore } from './stage-more.mjs';
+import { tour } from './stage-tour.mjs';
 
 const isOf = (name) => (nodes) => nodes[0]?.k !== 'p'
   && nodes[0]?.t?.includes(name);
@@ -12,39 +14,9 @@ const isOf = (name) => (nodes) => nodes[0]?.k !== 'p'
 export const sectionOf = (sections, g, lang) =>
   sections.find(isOf(g.product[lang]));
 
-function panel(g, p, id) {
-  const s = p.screens[id];
-  const line = g.lines?.[id]?.[p.lang];
-  return `<figure class="st-card"><img src="${s.src}" width="${s.w}" `
-    + `height="${s.h}" alt="${esc(altOf(g, p.lang))}" loading="lazy">${
-      line ? `<figcaption>${esc(line)}</figcaption>` : ''}</figure>`;
-}
-
-// only the name, the note and the action stand above the screen: the
-// product's paragraph is read under the company block, where it fits
-function say(g, i, p) {
-  const note = g.note?.[p.lang];
-  return `<div class="sc-say">\n${productName(g, p.lang, 'p')}${note
-    ? `\n<p class="st-note">${esc(note)}</p>` : ''}\n${
-    actionLink(g, p, i, 'btn alt')}\n</div>`;
-}
-
-/** One held scene per product. `p`: { lang, first, screens, links }. */
-export function stageScenes(p) {
-  return p.first.groups.map((g, i) => {
-    const held = g.screens.filter((id) => p.screens[id]);
-    // the first scene takes the opening's front screen, then peels back
-    const ids = i ? held : held.reverse();
-    return `<section class="sc sc-${i ? 'b' : 'a'} n${ids.length}"${
-      i ? '' : ' id="products"'}>\n`
-      + `<div class="sc-hold">\n${say(g, i, p)}\n`
-      + `<div class="sc-run">\n${ids.map((id) => panel(g, p, id))
-        .join('\n')}\n</div>\n</div>\n</section>`;
-  }).join('\n');
-}
-
-const texts = (nodes, cls) => nodes.map((n) => tagOf(n,
-  n.k === 'p' ? cls : '')).join('\n');
+/** One tour per product. `p`: { lang, first, screens, links }. */
+export const stageScenes = (p) => p.first.groups
+  .map((g, i) => tour(g, i, p)).join('\n');
 
 /** A product's entry: its line, then the home section headed with it. */
 function entry(g, i, p, home, sections) {
@@ -79,31 +51,37 @@ function answerOf(p, lead) {
   }\n</section>\n` : '';
 }
 
-/** The copy's sections that are not a product's own, under the company
- * block. Without it the first is the answer, set large once, and the
- * product names follow as anchors. */
-export function stageWhat(sections, p, lead, home) {
+const flow = (inner) => (inner ? `<div class="st-flow">\n${inner}\n</div>`
+  : '');
+
+const texts = (nodes, cls) => nodes.map((n) => tagOf(n,
+  n.k === 'p' ? cls : '')).join('\n');
+
+/** The statement that opens the page below its first screen, and the
+ * sections left for after the tours. Without the home block the copy's
+ * first section is the statement and the product names follow it. */
+function split(sections, p, lead, home) {
   const own = p.first.groups.map((g) => sectionOf(sections, g, p.lang));
-  const names = home ? '' : `\n<ul>${p.first.groups.map((g, i) => `<li><a `
+  const rest = sections.filter((s) => !own.includes(s));
+  if (home) return [stageAbout(p, lead, home, sections), rest];
+  const names = `\n<ul>${p.first.groups.map((g, i) => `<li><a `
     + `href="${esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`)
     .join('')}</ul>`;
-  const rest = sections.filter((s) => !own.includes(s));
-  const first = home ? stageAbout(p, lead, home, sections)
-    : answerOf(p, lead);
-  return first + rest.map((nodes, i) => {
-    const [head, ...body] = nodes;
-    const last = i === rest.length - 1 ? names : '';
-    return i === 0 && !home
-      ? `<section class="st-what">\n${texts(nodes, 'st-big')}${
-        last}\n</section>`
-      : `<section class="st-what st-more">\n${tagOf(head)}\n`
-        + `<div class="cols">\n${texts(body, '')}\n</div>${
-          last}\n</section>`;
-  }).join('\n');
+  const [answer = [], ...more] = rest;
+  return [`${answerOf(p, lead)}<section class="st-what">\n${
+    texts(answer, 'st-big')}${names}\n</section>`, more];
 }
 
-/** The closing: its own heading (else the signed line once more), both
- * actions, the light. */
+/** Everything between the first screen and the closing: what it is, the
+ * tours, then the copy's other sections. */
+export function stageBelow(sections, p, lead, home) {
+  const [statement, rest] = split(sections, p, lead, home);
+  return [flow(statement), stageScenes(p),
+    flow(stageMore(rest, p, sections))].filter(Boolean).join('\n');
+}
+
+/** The closing: its own heading (else the signed line once more) and
+ * both actions. */
 export function stageClose(p, home) {
   const line = home?.closing.heading[p.lang] ?? p.first.headline?.[p.lang];
   const both = p.first.groups.map((g, i) => actionLink(g, p, i,

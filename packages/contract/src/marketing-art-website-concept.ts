@@ -74,14 +74,15 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   theIdea: Idea,
   business: Business,
   sourcesRead: marketingTable(SourceRead, { min: 3 }),
-  lessonsShown: z.array(text(1, 40)).max(5),
+  lessonsShown: z.array(text(1, 40)),
   /** The brand every concept keeps, from the signed intake (4lu). */
   brand: MarketingBrandKept.optional(),
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
   /** The set the client turned down, when it asked for another five
    * (LEDGER 4rf); the new five must differ from it. */
-  earlierSets: z.array(z.array(MarketingEarlierConcept).max(8)).max(1)
+  // bound: rule: 4rf, only the set just refused
+  earlierSets: z.array(z.array(MarketingEarlierConcept)).max(1)
     .optional(),
   conceptReview: MarketingConceptReview,
   /** The concept card the owner picked (LEDGER 4yg): the document then

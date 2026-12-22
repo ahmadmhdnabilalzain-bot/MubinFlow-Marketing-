@@ -26,15 +26,14 @@ describe("media_render: bounds and records", () => {
         { ...scene(), ...final })))).toMatch(/^over-quota/);
       expect(r.media.log).toHaveLength(4);
     });
-  it("uses the contract's bound when none is set: 6, 3, 2", async () => {
-    const r = await t9Rig();
-    const { host } = await maker(r);
-    for (let i = 0; i < 6; i += 1) {
-      expect(ask(await host.call("media_render", scene())).ok).toBe(true);
-    }
-    expect(said(ask(await host.call("media_render", scene()))))
-      .toMatch(/^over-quota/);
-  });
+  it("stops no real job when none is set: a loop guard only (4za)",
+    async () => {
+      const r = await t9Rig();
+      const { host } = await maker(r);
+      for (let i = 0; i < 12; i += 1) {
+        expect(ask(await host.call("media_render", scene())).ok).toBe(true);
+      }
+    });
   it("counts each task apart", async () => {
     const r = await t9Rig({ renders: { stills: 1, draft: 1, final: 1 } });
     const a = await maker(r);

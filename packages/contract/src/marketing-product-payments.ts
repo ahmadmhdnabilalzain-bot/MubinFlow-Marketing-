@@ -1,14 +1,15 @@
 // What the payment provider tells the module. Never card data of any
 // kind: a card is held by the provider, and only its reference here.
 import { z } from "zod";
-import { Money, Timestamp, text } from "./primitives";
+import { Money, Timestamp } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 export { marketingLooksLikeCardNumber } from "./marketing-product-card";
 
 /** A reference that cannot be a card number: no run of 13 to 19 digits,
  * with or without spaces and dashes. */
-const REF = text(1, 120).refine(
+const REF = boundedText(1, 120, "id").refine(
   (v) => !/(?:\d[ -]?){13,19}/.test(v),
   { message: "a provider reference, never a card number" });
 
@@ -22,7 +23,7 @@ export const MarketingProviderCharge = z.strictObject({
   state: z.enum(["pending", "authorised", "succeeded", "failed", "released",
     "refunded"]),
   refundedAmount: Money,
-  idempotencyKey: text(8, 120),
+  idempotencyKey: boundedText(8, 120, "id"),
   at: Timestamp,
 }).refine((c) => Number(c.refundedAmount) <= Number(c.amount),
 { message: "a refund is not above the charge", path: ["refundedAmount"] });
@@ -38,7 +39,7 @@ export const MarketingPaymentEventKind = z.enum([
 /** A provider's event, once its signature is verified. Key: the
  * event's own id, which is also what de-duplicates it. */
 export const MarketingPaymentEvent = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   kind: MarketingPaymentEventKind,
   providerRef: REF,
   at: Timestamp,
@@ -49,7 +50,7 @@ export type MarketingPaymentEvent = z.infer<typeof MarketingPaymentEvent>;
 /** What was done for one provider event, kept so that it acts once.
  * Key: the event's own id. */
 export const MarketingProcessedEvent = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   providerRef: REF,
   kind: MarketingPaymentEventKind,

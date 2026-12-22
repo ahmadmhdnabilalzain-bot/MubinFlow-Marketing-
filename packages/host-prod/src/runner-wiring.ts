@@ -19,6 +19,7 @@ import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
 import { websiteMakers } from "./website-makers";
+import { siteLaunchDoors } from "./site-launch";
 import { barPorts, type BarPorts } from "./site-bar-step";
 
 export { askOf };
@@ -180,7 +181,12 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     campaigns: adsMachine(ads.ports, ads.env),
     watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
-      tools, ...(made ? { makers: made.makers } : {}),
+      tools, makers: { ...made?.makers,
+        ...(env.MARKETING_SITE_STAGING_ACCOUNT_ID
+          ? siteLaunchDoors(h, env) : {}) },
+      ...(env.MF_JOBS_ROOT ? { jobsRoot: env.MF_JOBS_ROOT } : {}),
+      ...(env.MARKETING_BUILDS_DIR ? { builds: env.MARKETING_BUILDS_DIR }
+        : {}),
       ...(seams.conceptPath ? { conceptPath: seams.conceptPath }
         : {}) } } : {}),
     ...(deliver ? { deliver } : {}),

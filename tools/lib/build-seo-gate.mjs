@@ -9,8 +9,6 @@ import path from 'node:path';
 import { checkSeoGeoDir } from './seo-geo-gates.mjs';
 import { CHROMES, missingTools } from './build-machine.mjs';
 
-const SHOWN = 25;
-
 /** Refusal lines for a build record; [] when the gates pass. */
 export function seoGeoRefusals(rec, orderFile, opts = {}) {
   if (!rec.buildDir) return ['website-build: the record names no buildDir, '
@@ -23,16 +21,14 @@ export function seoGeoRefusals(rec, orderFile, opts = {}) {
     config: { ...(rec.seoGeo ?? {}), ...(opts.config ?? {}) },
     lighthouse: rec.lighthouse && path.resolve(path.dirname(orderFile),
       rec.lighthouse) });
-  const lines = r.problems.slice(0, SHOWN).map((p) => `website-build: SEO `
+  const lines = r.problems.map((p) => `website-build: SEO `
     + `and GEO gate ${p.gate} (items ${p.items.join(', ')}) ${p.where}: `
     + p.message);
-  if (r.problems.length > SHOWN) lines.push(`website-build: and `
-    + `${r.problems.length - SHOWN} more SEO and GEO problems`);
   return lines;
 }
 
 /** The lab vitals run of a build (item 9): Lighthouse on this machine,
- * three visits per page, median, against the budget. It needs
+ * up to seven visits per page, against the budget. It needs
  * LIGHTHOUSE_BIN (or lighthouse on the PATH) and Chromium (CHROME_PATH);
  * without them the build is refused, never passed unmeasured. Only a
  * test or a dry machine sets SEO_GEO_VITALS=off, and says so. */
@@ -53,12 +49,13 @@ export async function vitalsRefusals(rec, orderFile, env = process.env) {
   try {
     const bad = await checkSiteVitals({ root: dir, paths: homes.length
       ? homes : ['/'], bin, chrome, tmp, cpu: env.LIGHTHOUSE_CPU,
-    runs: Number(env.LIGHTHOUSE_RUNS) || 3,
+    runs: Number(env.LIGHTHOUSE_RUNS) || undefined,
     ignore: (env.LIGHTHOUSE_IGNORE ?? '').split(',').filter(Boolean) });
     return bad.map((m) => `website-build: lab vitals (item 9): ${m}`);
   } catch (e) {
-    return [`website-build: the lab vitals run could not run (${String(
-      e.message).split('\n')[0]}): needs Lighthouse (LIGHTHOUSE_BIN) and `
-      + 'Chromium'];
+    const why = String(e.message).split('\n')[0];
+    return [`website-build: the lab vitals run could not run (${why})${
+      /too busy/.test(why) ? '' : ': needs Lighthouse (LIGHTHOUSE_BIN) and '
+        + 'Chromium'}`];
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }

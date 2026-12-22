@@ -4,6 +4,7 @@
 // against the task, asks the Site port, and returns the pictures by
 // reference with the facts that were measured. Nothing is typed into
 // the page; nothing is bought, published or sent to anyone.
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import {
   MARKETING_SITE_LIMITS, MarketingSiteFacts, MarketingSiteOutput,
   marketingLooksLikeCardNumber,
@@ -67,7 +68,7 @@ async function reserve(env: MarketingToolEnv, i: MarketingSiteLookInput,
   const { run, ports } = env;
   const rival = whose !== "client";
   const limit = rival ? env.opts.rivalLooks
-    ?? MARKETING_SITE_LIMITS.rivalsPerTask
+    ?? MARKETING_LOOP_GUARD.rivalLooks
     : env.opts.looks ?? MARKETING_SITE_LIMITS.perTask;
   let n = 0;
   let used = 0;

@@ -4,6 +4,7 @@
 // still fewer holds with the reasons: no short or weak set is shown.
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
+import { cardsForOrder } from './concept-card-lines.mjs';
 import { draftCards, gateCards, seatsOf, writerSystem, writerTask,
 } from './concept-cards.mjs';
 import { conceptSheet } from './concept-sheet.mjs';
@@ -79,7 +80,7 @@ export async function runCards(order, d) {
     rec.seats.push(...r.seats.map(({ cards: c, ...s }) => ({ ...s,
       round: rec.rounds, cards: c.length })));
     rec.drafted += r.cards.length;
-    cards = [...cards, ...r.cards];
+    cards = [...cards, ...cardsForOrder(order, r.cards)];
     const g = gateCards(order, cards);
     rec.gateDropped = g.dropped;
     ch = await choose(order, g.kept, sheet, d);

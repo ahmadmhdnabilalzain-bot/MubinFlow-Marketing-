@@ -8,6 +8,8 @@
 // Node loads it (never bundled): the service reaches queue and database
 // folders the bundler cannot follow, and a page that imported it would
 // fail to build. The seat checks stay here, in the bundle's own host.
+import { tooLong } from "@payroll/marketing-client-api/limits";
+
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type {
@@ -130,9 +132,13 @@ export async function actOn(seat: Seat, client: string, order: string,
     return no("too-long", "the script is too long: shorten it and send it "
       + "again");
   }
+  if (a.kind !== "script-edit" && "text" in a && tooLong(a.text, "other")) {
+    return no("too-long", "the words are too long: shorten them and send "
+      + "them again");
+  }
   const text = !("text" in a) ? ""
     : a.kind === "script-edit" ? a.text.trim()
-      : a.text.trim().slice(0, 600);
+      : a.text.trim();
   await (await node()).fileAct(client, order, "text" in a
     ? { piece, kind: a.kind, text } : { piece, kind: a.kind },
   new Date().toISOString());

@@ -17,7 +17,6 @@ const FOOTER = 'The footer holds the maker, the licence as given, '
   + 'copyright, Privacy and Terms.';
 const PALETTE = 'Colour only from the kept brand; yellow on the action '
   + 'only.';
-const CAP = 9000;
 
 /** The wire's input from the order and the council's run. */
 export function wireCtx(order, run, job, directorLed) {
@@ -25,9 +24,9 @@ export function wireCtx(order, run, job, directorLed) {
   const url = order.intake?.websiteStudy?.url ?? order.siteUrl ?? '';
   return { job, directorLed, ownerJudged: ownerJudges(order),
     vision: `${p.ambition}\n\nIn the client's own words:\n${p.talk}`,
-    leaders: leadersContext(), study: p.study.slice(0, CAP),
-    brief: p.brief.slice(0, CAP), siteUrl: url || 'the client\'s site',
-    siteText: p.study.slice(0, CAP),
+    leaders: leadersContext(), study: p.study,
+    brief: p.brief, siteUrl: url || 'the client\'s site',
+    siteText: p.study,
     council: JSON.stringify(list(run.picks).map((x) => ({
       headline: x.draft.headline, message: x.draft.message,
       centralIdea: x.draft.centralIdea,

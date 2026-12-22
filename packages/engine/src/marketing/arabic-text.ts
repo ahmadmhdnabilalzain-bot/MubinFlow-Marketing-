@@ -17,9 +17,11 @@ export type MarketingArabicTextCode =
   (typeof MARKETING_ARABIC_TEXT_CODES)[number];
 
 const TextInput = z.strictObject({
+  // bound: guard: one text checked in memory
   text: z.string().max(100_000),
   brand: MarketingTextBrandSheet,
   /** The signed-off text, when the copy has been edited since. */
+  // bound: guard: one text checked in memory
   approved: z.string().max(100_000).optional(),
 });
 

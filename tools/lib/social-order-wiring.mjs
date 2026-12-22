@@ -37,11 +37,11 @@ export async function briefWithBrand(records, c, o, brief) {
  * the knowledge pool carries it, unit R4); `motion` and `pictures`
  * replace the studio's render and the picture maker (a trial that
  * must not spend); `genPorts(c, o, dir)` the generated film's doors
- * (soc-film: a proof sends its own), `capUsd` the job's cap. `proof` lets
+ * (soc-film: a proof sends its own), `proof` lets
  * a studio proof reach a held family. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
-  motion, pictures, describe, genPorts, capUsd, spend, proof, draw, trial,
+  motion, pictures, describe, genPorts, spend, proof, draw, trial,
   peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
   designer = given ? undefined : designerAgent(claudeAsk),
   stranger = given ? undefined : strangerReader(claudeAsk),
@@ -87,7 +87,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     ...(standIns === undefined ? {} : { standIns }),
     ...(arabicGate ? { arabicGate } : {}),
     ...(genPorts ? { genPorts } : {}),
-    ...(capUsd === undefined ? {} : { capUsd, spend }),
+    ...(spend === undefined ? {} : { spend }),
     // the design step (cap map group social-static): the client's brand
     // and earlier per-ad results come from the host's records; `proof`
     // is the studio's flag for held families, set by code, never by a

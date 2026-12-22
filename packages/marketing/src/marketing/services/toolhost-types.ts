@@ -82,6 +82,9 @@ export type MarketingToolOptions = {
   meter?: Pick<MarketingMeter, "startAttemptIn">;
   /** Renders one task may make, by mode; the contract's if unset. */
   renders?: { stills: number; draft: number; final: number };
+  /** The same over every task of one piece; none: the loop guard. */
+  pieceRenders?: Partial<Record<"stills" | "draft" | "final" | "model",
+    number>>;
   /** Failed renders one task may have; the contract's if unset. */
   failedRenders?: number;
   /** Looks at the client's site one task may make; the contract's
@@ -123,6 +126,8 @@ export type MarketingToolOptions = {
    * own if unset), and the checks one task may make. */
   check?: MarketingCheckHost;
   checks?: number;
+  /** Films one task may make; none: the loop guard. */
+  films?: number;
   /** Right first time (4eb): the media package's gate (rules, prompt
    * lint, locks, route), the waste log (in memory if unset) and the
    * service a client's paid work is booked to ("marketing" if unset). */

@@ -153,7 +153,7 @@ export function readAmbitionFaults(text) {
   const t = String(text ?? '');
   const out = [];
   const a = ambitionOf(t);
-  if (a.length < 40) {
+  if (!a) {
     out.push('ambition: the read has no Ambition section (write it '
       + 'first: the biggest credible picture of what this client is and '
       + 'could become, in the client\'s own words where given) (4rb)');

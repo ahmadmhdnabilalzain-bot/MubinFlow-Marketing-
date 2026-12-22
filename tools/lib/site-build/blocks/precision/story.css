@@ -1,0 +1,20 @@
+/* precision: the screen held on a dark stage, the chapters large beside */
+.blk-story .bk-slab{border:0;box-shadow:var(--bk-lift)}
+.blk-story h3{font-size:clamp(2.4rem,4.4vw,4rem)}
+.blk-story li p{font-size:1.35rem}
+.blk-story li::before{font-size:clamp(3.5rem,6vw,5.5rem)}
+html[lang=en] .blk-story li::before{line-height:1}
+@media(min-width:60rem){
+.blk-story .bk-story:not(.bk-bare){grid-template-columns:8fr 4fr;
+column-gap:4rem}
+.blk-story .bk-story:not(.bk-bare) .bk-pin{align-content:stretch;
+padding-block:6vh}
+.blk-story .bk-story:not(.bk-bare) .bk-slab{align-self:center;
+margin-inline:clamp(1.5rem,3vw,3rem)}
+.blk-story .bk-story:not(.bk-bare) .bk-pin{background:radial-gradient(
+90% 60% at 50% 30%,color-mix(in srgb,var(--accent) 34%,#101214),#101214 70%);
+border-radius:var(--bk-r);height:88vh;height:88svh;inset-block-start:6vh;
+align-content:center}
+.blk-story .bk-story:not(.bk-bare) .bk-bar{
+margin:2rem clamp(1.5rem,3vw,3rem) 0;background:#ffffff33}
+.blk-story .bk-story:not(.bk-bare) li{min-height:70vh}}

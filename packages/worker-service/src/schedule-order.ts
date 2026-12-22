@@ -213,7 +213,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     }
     await e.records.put(COLL, key, s);
     return { job, slot: s.step, state: s.failures[s.step]! >= MAX_TRIES
-      ? "gave-up" : "retrying" };
+      ? "gave-up" : "retrying", why: s.held[s.step]![0]! };
   }
   await e.records.put(COLL, key, s);
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"

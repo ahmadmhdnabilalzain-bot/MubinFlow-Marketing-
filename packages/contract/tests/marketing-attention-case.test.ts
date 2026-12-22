@@ -32,10 +32,10 @@ describe("the case is written once, in the creative brief", () => {
   it("accepts the example", () => {
     expect(issues(MarketingCreativeBrief, good)).toEqual([]);
   });
-  it("refuses two routes, an unknown choice, a case of another route", () => {
+  it("takes two routes; the choice and its case still match", () => {
     const routes = good.body.attentionCase.routes;
     expect(first(MarketingCreativeBrief,
-      withPath(good, `${A}.routes`, routes.slice(0, 2)))).toBe(`${A}.routes`);
+      withPath(good, `${A}.routes`, routes.slice(0, 2)))).toBe("");
     expect(first(MarketingCreativeBrief,
       withPath(good, `${A}.chosen`, "Other"))).toBe(`${A}.chosen`);
     expect(first(MarketingCreativeBrief,

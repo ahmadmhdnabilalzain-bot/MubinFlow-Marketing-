@@ -10,6 +10,7 @@ import {
 import { MarketingAssetType, MarketingRatio } from "./marketing-fields-b4a";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Score = z.number().int().min(0).max(3);
 
@@ -31,7 +32,7 @@ const Beat = z.strictObject({
 });
 
 const Execution = z.strictObject({
-  assetId: text(1, 40),
+  assetId: boundedText(1, 40, "id"),
   channel: text(1, 120),
   type: MarketingAssetType,
   ratio: MarketingRatio,
@@ -125,7 +126,7 @@ const Production = marketingSection({
   options: marketingTable(z.strictObject({
     name: text(1, 80),
     scope: text(1, 300),
-  }), { min: 2, max: 2 }),
+  }), { min: 1 }),
 });
 
 const Testing = marketingSection({
@@ -140,7 +141,7 @@ const Testing = marketingSection({
 export const MarketingCreativeDirectionBody = z.strictObject({
   summary: Summary,
   theProblem: Problem,
-  territoriesExplored: marketingTable(Territory, { min: 3, max: 3 }),
+  territoriesExplored: marketingTable(Territory, { min: 1 }),
   theIdea: Idea,
   theStory: marketingTable(Beat, { min: 1 }),
   executionsByChannel: marketingTable(Execution, { min: 1 }),

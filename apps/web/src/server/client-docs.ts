@@ -1,6 +1,8 @@
 // The client's one approval of their website documents (LEDGER 4te,
 // 4yn): the order file of the seat's own client, read and written only
 // through the flow's functions (tools/lib/site-client.mjs).
+import { tooLong } from "@payroll/marketing-client-api/limits";
+
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -85,6 +87,7 @@ export async function askChange(seat: Seat, client: string,
 Promise<Out> {
   const file = await owned(seat, client);
   if (!file) return { ok: false, code: "not-ready" };
+  if (tooLong(note, "docNote")) return { ok: false, code: "too-long" };
   return (await load()).askDocChange(file, artifact,
     { note, by: seat.signer.name, shown });
 }

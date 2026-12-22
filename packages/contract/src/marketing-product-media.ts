@@ -1,6 +1,7 @@
 // A paid media call, and the customer material the module is given.
 import { z } from "zod";
-import { IsoDate, Timestamp, text } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, IsoDate, Timestamp, text }
+  from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingOutputKind } from "./marketing-output-ceilings";
 import {
@@ -21,6 +22,7 @@ import {
   marketingProfileExcess,
   marketingProfileMissing,
 } from "./marketing-product-media-profile";
+import { boundedText } from "./marketing-bounds";
 
 /** Where a media job stands. */
 export const MarketingMediaJobState = z.enum([
@@ -116,11 +118,14 @@ function checkState(j: Job, ctx: Ctx) {
  * it was held to them. The size made is the job's `rightSize`. */
 export const MarketingJobSizing = z.strictObject({
   destinations: z.array(z.strictObject({
+    // bound: id
     platform: z.string().min(1).max(40), kind: MarketingOutputKind,
   })).min(1),
   uses: z.array(z.strictObject({
+    // bound: id: a platform id
     platform: z.string().min(1).max(40), kind: MarketingOutputKind,
-    use: z.enum(["stated", "none"]), note: z.string().max(300),
+    use: z.enum(["stated", "none"]), note: z.string()
+      .max(MARKETING_RUNAWAY_CHARS),
     source: z.httpUrl().optional(), read: IsoDate.optional(),
   })),
   requested: z.strictObject({
@@ -141,8 +146,8 @@ export const MarketingMediaJob = z.strictObject({
   stepId: MarketingStepId,
   component: text(1, 80),
   kind: MarketingMediaKind,
-  provider: text(1, 60),
-  model: text(1, 80),
+  provider: boundedText(1, 60, "id"),
+  model: boundedText(1, 80, "id"),
   requestSheet: MarketingFileRef,
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,

@@ -1957,3 +1957,22 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   layout that no longer fits (measured, not counted), reading and access needs,
   safety, security and privacy, a law, or an owner rule. What a writer should
   aim for is told as an aim and never refused.
+- 4zb: a piece starts from a real moment of the audience's day with something at
+  stake; every object in the picture belongs to that moment, none stands for
+  something else; it opens with a hook and leaves a question; a carousel tells
+  its story in scenes, a product screen only where it is the proof; a stranger
+  who sees only the cover must understand it.
+- 4zc: the headline of mubinflow.ae reads "Complete business systems built for
+  the work you do.", the Arabic changed the same way. A client's change to words
+  already approved is filed on the order and read everywhere those words stand;
+  the approved design is kept.
+- 4zd: a piece speaks to the person who buys. Every order files who buys, what
+  they use today, what that costs them and what is different here; no writer
+  starts without it; the piece must make that buyer see the difference, and a
+  reader in the buyer's place checks it before a picture is paid for. Nothing
+  says the customer app is on an app store until he says it is.
+- 4ze: every client is asked in plain words who buys from them, what those
+  buyers use today and why they are different; the writer also does its own
+  research of the buyer and the market before writing; the work shows the client
+  is stronger, in a way that catches that buyer, and is never a list of
+  features.

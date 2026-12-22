@@ -103,7 +103,8 @@ export function pictureFaults(list) {
     const at = p.src.split('/').pop();
     if (p.lazy && p.top < p.fold) out.push(`picture: ${at} is lazy but `
       + 'sits above the fold');
-    if (!p.lazy && p.top >= p.fold * 1.2 && !p.mount) out.push(`picture: `
+    if (!p.lazy && p.top >= p.fold * 1.2 && !p.mount
+      && !p.opening) out.push(`picture: `
       + `${at} is below the fold and loads at once (loading=lazy)`);
     // a picture a block reads is left as the order supplied it: the
     // build leaves it alone (site-images), and the block draws it

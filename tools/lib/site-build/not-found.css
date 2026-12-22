@@ -1,0 +1,28 @@
+/* A wrong address: the number set large, then the two languages side by
+   side, each with its own words and ways on. */
+main.nf{margin-inline:var(--edge);padding-block:clamp(3rem,9vh,7rem) 5rem;
+min-block-size:62vh}
+.nf .nf-code{margin:0 0 2.5rem;font-size:clamp(7rem,24vw,19rem);
+font-weight:600;line-height:.85;letter-spacing:-.05em;max-inline-size:none;
+color:var(--accent);font-variant-numeric:tabular-nums}
+/* solid: an outline would draw the variable font's overlapping strokes */
+.nf-both{display:grid;gap:3rem}
+.nf-say{border-block-start:1px solid var(--line);padding-block-start:2rem}
+.nf .nf-say :is(h1,h2){font-size:clamp(1.75rem,3vw,2.75rem);
+margin:0 0 .75rem;color:var(--ink);max-inline-size:none}
+.nf .nf-say p{color:var(--muted);font-size:1.125rem;max-inline-size:44ch;
+margin:0}
+.nf-say .acts{margin-block-start:1.5rem}
+.nf-say[lang=ar]{font-family:IBM Plex Sans Arabic,system-ui,sans-serif}
+.nf .nf-say[lang=ar] :is(h2,p){line-height:1.7;letter-spacing:0}
+@media(min-width:56rem){
+.nf-both{grid-template-columns:1fr 1fr;column-gap:6vw}
+}
+/* no approved sentence yet: the two ways alone, one quiet row under the
+   English block, never an empty column beside it */
+.nf-both:has(.nf-quiet){grid-template-columns:minmax(0,1fr);row-gap:1.5rem}
+.nf .nf-quiet{border:0;padding:0}
+.nf-quiet .acts{margin:0;gap:0 2rem;justify-content:flex-end}
+.nf-quiet a{display:inline-flex;align-items:center;min-block-size:44px;
+min-inline-size:44px;color:var(--muted)}
+.nf-quiet a:hover{color:var(--ink)}

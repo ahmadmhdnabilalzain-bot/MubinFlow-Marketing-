@@ -18,8 +18,15 @@ const found = (value, what) => {
   return value;
 };
 
+/** The list after `start`; a long one takes several lines. */
 const lineOf = (concept, start) => list(concept.layout)
-  .find((l) => l.startsWith(start))?.slice(start.length).trim() ?? '';
+  .filter((l) => l.startsWith(start))
+  .map((l) => l.slice(start.length).trim()).join('; ')
+  .replaceAll('; + ', ' ').replaceAll('; = ', '');
+
+/** A menu entry's own words, whole; where it leads ("... to the Home
+ * row", "... page") is not part of them. */
+const menuWords = (m) => m.trim().replace(/\s+(to the\s.*|page)$/, '');
 
 /** The signed English of the first screen; null for a concept that
  * places no live products (no card). Throws on a line it lacks. */
@@ -36,9 +43,10 @@ export function englishOfScreen(concept) {
     lead: found(concept.message, 'lead'),
     actions: found(actions, 'action for each product'),
     liveMark: found(/(\w+) mark\b/.exec(hero)?.[1], 'Live mark'),
-    demoLabel: found(/label (.+?) beside/.exec(hero)?.[1], 'demo label'),
+    // only a screen with demo data carries the label
+    demoLabel: /label (.+?) beside/.exec(hero)?.[1] ?? null,
     menu: found(lineOf(concept, 'Menu leads:').split(/;\s*/)
-      .map((m) => m.split(' ')[0]).filter(Boolean), 'menu words') };
+      .map(menuWords).filter(Boolean), 'menu words') };
 }
 
 const linesOf = (en) => [
@@ -46,15 +54,14 @@ const linesOf = (en) => [
     en: en.headline }]),
   { id: 'lead', en: en.lead },
   ...en.actions.map((a, i) => ({ id: `action-${i + 1}`, en: a })),
-  { id: 'live', en: en.liveMark }, { id: 'demo', en: en.demoLabel },
+  { id: 'live', en: en.liveMark },
+  ...(en.demoLabel ? [{ id: 'demo', en: en.demoLabel }] : []),
   ...en.menu.map((m, i) => ({ id: `menu-${i + 1}`, en: m }))];
 
 /** Why the Arabic lines are refused: each sent one must come back. */
 const faultsOf = (f, en, sent) => (back) => sent.flatMap(({ id, en: said }) => {
   const ar = String(list(back).find((l) => l.id === id)?.ar ?? '').trim();
   if (!ARABIC.test(ar)) return [`${id}: has no Arabic line`];
-  const max = id === 'headline' || id === 'lead' ? 300 : 160;
-  if (ar.length > max) return [`${id}: is over ${max} characters`];
   return [...en.products.filter((p) => said.includes(p) && !ar.includes(p))
     .map((p) => `${id}: lost the name ${p}`),
   ...faultLines(copyFaults({ [id]: ar }, f))];
@@ -87,7 +94,7 @@ const fieldOf = (en, pageH1, gated) => {
   actions: en.actions.map((a, i) => ({ product: en.products[i],
     label: both(a, `action-${i + 1}`) })),
   products: en.products, liveMark: both(en.liveMark, 'live'),
-  demoLabel: both(en.demoLabel, 'demo'),
+  ...(en.demoLabel ? { demoLabel: both(en.demoLabel, 'demo') } : {}),
   menu: en.menu.map((m, i) => both(m, `menu-${i + 1}`)) };
 };
 
