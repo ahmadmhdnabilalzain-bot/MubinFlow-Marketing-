@@ -179,9 +179,10 @@ const { bibleOf, bibleText, viewPrompt, VIEWS } = await import(
   './lib/people-cast.mjs');
 const SHEET = 'One adult, in their late twenties, slim, wearing a shirt.';
 
-test('the cast takes the age the scene states, and says one age', () => {
+test('the cast takes its written age, and says one age', () => {
   const scene = 'The owner, a man in his mid-forties, walks the office.';
-  const c = { id: 'char-1', dress: 'smart-modest', sheet: SHEET };
+  const c = { id: 'char-1', dress: 'smart-modest', sheet: SHEET, sex: 'man',
+    age: 45 };
   assert.equal(castAge(c, scene), 45);
   const said = bibleText(bibleOf(c, scene));
   assert.match(said, /aged 45/);
@@ -206,13 +207,10 @@ test('a cover that stood in is not laid out or given scenes', async (t) => {
 const { personOf } = await import('./lib/social-scenes.mjs');
 const { mendOf } = await import('./lib/social-direct.mjs');
 
-test('the person is one age, the scene\'s; a chosen take is mended', (t) => {
+test('the age is written, not read off the scene; a take mends', (t) => {
   const w = { picture: 'The owner, a man aged 50, walks.',
     design: { people: { dress: 'smart-modest' } } };
-  const who = personOf(w, { business: 'B', order: 'o' });
-  assert.equal(who.age, 50);
-  assert.match(who.sheet, /aged 50/);
-  assert.doesNotMatch(who.sheet, /in their/);
+  assert.equal(personOf(w, { business: 'B', order: 'o' }).age, undefined);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   fs.mkdirSync(path.join(tmp, 'people'));

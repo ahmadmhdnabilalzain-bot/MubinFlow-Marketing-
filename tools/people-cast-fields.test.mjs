@@ -69,10 +69,10 @@ test('two people of one job; one person asked twice is one', async () => {
   fs.rmSync(dir, { recursive: true });
 });
 
-test('no cast id is an error, never the first folder', () => {
+test('no cast id is an error, never the first folder', async () => {
   const dir = tmp();
   fs.mkdirSync(path.join(dir, 'cast', 'x'), { recursive: true });
   assert.throws(() => personOnFile(dir), /no cast id was given/);
-  assert.throws(() => personOf({ dir }, {}), /no cast id was given/);
+  await assert.rejects(personOf({ dir }, {}), /no cast id was given/);
   fs.rmSync(dir, { recursive: true });
 });
