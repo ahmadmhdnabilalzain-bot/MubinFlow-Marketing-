@@ -961,5 +961,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "every client is asked who buys and why them; the writer researches"
+ },
+ {
+  "id": "4zf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "MubinFlow is a complete system per sector, never modules"
  }
 ]
