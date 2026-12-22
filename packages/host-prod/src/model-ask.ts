@@ -68,7 +68,8 @@ Promise<Ask | null> {
     const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
       service: o.service, actions: ACTIONS[o.service] ?? ["ad-copy"],
       task: `${system}\n\n${task}` }, (q) =>
-      u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
+      u.withUsage({ job, step: `${role}-${q.step}`, role, root,
+        service: o.service }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
           system: q.system as string, task: q.task as string })));
     if (r.held) throw new Error("review held (4ts): the draft is not final");

@@ -92,7 +92,8 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   name: "reply", description: "Your turn in the chat: what the client "
   + "reads, the answers the client just gave, changes to your draft "
   + "brief, and whether the brief is ready for review. Call it once.",
-  inputSchema: { type: "object", required: ["say"], properties: {
+  // `remember` is asked for every turn: left out, what they said is lost
+  inputSchema: { type: "object", required: ["say", "remember"], properties: {
     say: str, ...stagedReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
@@ -111,7 +112,8 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
     remember: { type: "array", items: str, description: "Each thing the "
       + "client typed this turn about their business, or that they will "
       + "not have or do, which no field holds: one short sentence in "
-      + "their own words. Never from a file, a page or research." },
+      + "their own words. Empty when there is none. Never from a file, a "
+      + "page or research." },
     noLogo: { type: "boolean", description: "True when the client has "
       + "said, in the chat, that it has no logo." },
     ready: { type: "boolean" }, positioning: positioningProp } } });
