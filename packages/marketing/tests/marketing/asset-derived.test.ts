@@ -100,3 +100,37 @@ describe("uploads and derived files", () => {
         "icon-192.png: changed since its asset record was made"]);
     });
 });
+
+describe("a site rebuilt with changed files of the same names", () => {
+  it("records the new bytes and ships them; the old record stands",
+    async () => {
+      const k = await filed();
+      const NEW = Buffer.from("icon-bytes-rebuilt");
+      const made = (b: Buffer) => k.rec({ path: "icon-192.png",
+        origin: "code-made", step: "site-icons", sha256: sha256Of(b) });
+      expect((await made(ICON)).ok).toBe(true);
+      expect((await made(NEW)).ok).toBe(true);
+      for (const bytes of [NEW, ICON]) {
+        const got = await k.lines([{ path: "icon-192.png", bytes }]);
+        expect(got.problems).toEqual([]);
+      }
+      const other = await k.lines([{ path: "icon-192.png",
+        bytes: Buffer.from("never recorded") }]);
+      expect(other.problems).toEqual(
+        ["icon-192.png: changed since its asset record was made"]);
+    });
+
+  it("a derived file follows the parent's new bytes", async () => {
+    const k = await filed();
+    const NEW = Buffer.from("<svg id='2'/>");
+    const parent = (b: Buffer) => k.rec({ path: "assets/mark.svg",
+      origin: "code-made", step: "monogram", sha256: sha256Of(b) });
+    await parent(LOGO);
+    await parent(NEW);
+    expect((await k.icon({ parent: "assets/mark.svg",
+      parentSha256: sha256Of(NEW) })).ok).toBe(true);
+    const got = await k.lines([{ path: "assets/mark.svg", bytes: NEW },
+      { path: "icon-192.png", bytes: ICON }]);
+    expect(got.problems).toEqual([]);
+  });
+});

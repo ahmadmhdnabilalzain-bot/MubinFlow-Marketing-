@@ -77,5 +77,8 @@ export const MarketingAssetRecord = z.strictObject({
   }
 });
 export type MarketingAssetRecord = z.infer<typeof MarketingAssetRecord>;
-export const marketingAssetKey = (r: { jobNumber: string; path: string }) =>
-  `${r.jobNumber}/${r.path}`;
+/** A record is of these bytes: a rebuild that changes a file of the
+ * same name records the new ones beside the old, each written once. */
+export const marketingAssetKey = (r: { jobNumber: string; path: string;
+  sha256?: string | undefined }) => `${r.jobNumber}/${r.path}${r.sha256
+  ? `@${r.sha256.slice(0, 16)}` : ""}`;

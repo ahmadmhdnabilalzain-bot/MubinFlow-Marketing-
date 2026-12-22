@@ -5,13 +5,11 @@
 // and copyright line from the licence file kept beside it. An asset
 // with no record, or a record that gives no line, is named, and the
 // delivery is refused. Nothing here claims what a licence allows.
-import {
-  MarketingAssetRecord, marketingAssetKey,
-} from "@payroll/contract";
+import { MarketingAssetRecord } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStoreOps }
   from "../ports";
 import {
-  changedProblem, derivedLine, parentProblem, sha256Of,
+  changedProblem, derivedLine, parentProblem, recordOf, sha256Of,
 } from "./asset-derived";
 import { marketingAssetPaths, type ZipLicenceLine } from "./zip-reports";
 import type { ZipEntry } from "./zip-write";
@@ -153,18 +151,18 @@ export async function marketingAssetLines(s: Ops, client: string,
     (x) => x.jobNumber === job);
   if (!got.ok) return { lines: [], problems: [got.message], texts: [],
     fonts: [] };
-  const by = new Map(got.records.map((x) => [marketingAssetKey(x.record),
-    x.record]));
+  const all = got.records.map((x) => x.record);
   const lines: ZipLicenceLine[] = [];
   const problems: string[] = [];
   const texts = new Map<string, ZipEntry>();
   const fonts: string[] = [];
   for (const p of marketingAssetPaths(files)) {
-    const rec = by.get(marketingAssetKey({ jobNumber: job, path: p }));
+    const f = files.find((x) => x.path === p);
+    const rec = recordOf(all, p, f && sha256Of(f.bytes));
     if (!rec) { problems.push(`${p}: no asset record`); continue; }
     const changed = changedProblem(rec, files);
     if (changed) { problems.push(`${p}: ${changed}`); continue; }
-    const l = derivedLine(rec, by, (r) => lineOf(r, ctx));
+    const l = derivedLine(rec, all, (r) => lineOf(r, ctx));
     if (typeof l === "string") problems.push(`${p}: ${l}`);
     else lines.push(l);
     if (rec.origin === "our-font") {

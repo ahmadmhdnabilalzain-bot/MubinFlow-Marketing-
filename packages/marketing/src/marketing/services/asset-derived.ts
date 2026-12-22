@@ -3,8 +3,7 @@
 // changed since, or an asset that changed since its own record, is
 // refused by name. Never a blanket allow.
 import { createHash } from "node:crypto";
-import { marketingAssetKey, type MarketingAssetRecord }
-  from "@payroll/contract";
+import type { MarketingAssetRecord } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import type { ZipLicenceLine } from "./zip-reports";
 import type { ZipEntry } from "./zip-write";
@@ -20,11 +19,21 @@ function against(r: MarketingAssetRecord,
     : `its parent ${r.parent} changed since it was made from it`;
 }
 
+/** The record of a path for these bytes; with none for them, the last
+ * made, so the refusal can say the file changed. */
+export function recordOf(all: readonly MarketingAssetRecord[],
+  path: string, sha256: string | undefined) {
+  const mine = all.filter((x) => x.path === path);
+  return mine.find((x) => x.sha256 === sha256)
+    ?? [...mine].sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+}
+
 export async function parentProblem(s: Pick<MarketingStoreOps, "list">,
   r: MarketingAssetRecord): Promise<string | null> {
   const got = await s.list(r.client, "asset-record", (x) =>
     x.jobNumber === r.jobNumber && x.path === r.parent);
-  return against(r, got.ok ? got.records[0]?.record : undefined);
+  return against(r, got.ok ? recordOf(got.records.map((x) => x.record),
+    r.parent ?? "", r.parentSha256) : undefined);
 }
 
 /** The bytes that ship are the bytes the record was made of. */
@@ -39,15 +48,14 @@ type LineOf = (r: MarketingAssetRecord) => ZipLicenceLine | string;
 
 /** The licence line of a record; a derived file takes its parent's. */
 export function derivedLine(r: MarketingAssetRecord,
-  by: ReadonlyMap<string, MarketingAssetRecord>, lineOf: LineOf,
+  all: readonly MarketingAssetRecord[], lineOf: LineOf,
   depth = 0): ZipLicenceLine | string {
   if (r.origin !== "derived") return lineOf(r);
-  const parent = by.get(marketingAssetKey({ jobNumber: r.jobNumber,
-    path: r.parent ?? "" }));
+  const parent = recordOf(all, r.parent ?? "", r.parentSha256);
   const why = against(r, parent);
   if (why) return why;
   if (depth > 3) return "its chain of parents is too long to follow";
-  const up = derivedLine(parent!, by, lineOf, depth + 1);
+  const up = derivedLine(parent!, all, lineOf, depth + 1);
   if (typeof up === "string") return up;
   return { path: r.path, licence: `Made by us from ${r.parent} `
     + `(${r.step}); ${up.licence}`, holder: up.holder };

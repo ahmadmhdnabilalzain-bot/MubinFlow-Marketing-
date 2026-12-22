@@ -95,13 +95,55 @@ const WORDS = [['live', /\w+ mark\b/, 'A Live mark on each live product.'],
     + 'data beside demo screens.']];
 const HERO_MAX = 400;
 
+// the label's own words, and the phrase that hangs it on the page
+const LABEL = 'Example:?\\s*demo with fictional data';
+const QUOTED = `["“]?${LABEL}["”]?`;
+const PHRASE = new RegExp(`\\s*(?:\\(\\s*${QUOTED}\\s*\\)|,?\\s*(?:with|`
+  + 'carrying|and|under)\\s+(?:the|a)\\s+(?:small\\s+)?(?:label|tag)\\s+'
+  + `${QUOTED}(?:\\s+beside[^.;,]*)?)`, 'gi');
+const SPEAKS = /demo with fictional|fictional data|demo (data|label|tag)/i;
+
+/** The text with no demo label: the phrase is taken out of its sentence;
+ * a sentence that is about the label goes whole. */
+export function withoutDemoLabel(value) {
+  return String(value ?? '').replace(PHRASE, '')
+    .split(/(?<=[.!?])\s+/)
+    .filter((s) => !SPEAKS.test(s)).join(' ').trim();
+}
+
+const PLAIN = ['lookAndFeel', 'motion', 'productAndWork', 'pagePicture'];
+
+/** Every other text a card or its concept shows, without the label. */
+export function noDemoLabel(c) {
+  for (const k of PLAIN) {
+    if (typeof c[k] === 'string') c[k] = withoutDemoLabel(c[k]);
+  }
+  if (Array.isArray(c.layout)) {
+    c.layout = c.layout.map((l) => String(l)
+      .replace(new RegExp(`[,;]?\\s*["“]?${LABEL}["”]?`, 'gi'), ''));
+  }
+  return c;
+}
+
 export function withCardWords(hero, has) {
-  const text = String(hero ?? '');
+  const text = has.demo ? String(hero ?? '') : withoutDemoLabel(hero);
   const add = WORDS.filter(([k, re]) => has[k] && !re.test(text))
     .map(([, , w]) => w);
   if (!add.length) return text;
   const tail = ` ${add.join(' ')}`;
   return `${text.slice(0, HERO_MAX - tail.length).trim()}${tail}`;
+}
+
+const CARD_TEXT = ['idea', 'firstScreen', 'headline', 'lead', 'look',
+  'motion'];
+
+/** The writers' cards as the order may show them (before the gates, the
+ * reader, the pictures and the client). */
+export function cardsForOrder(order, cards) {
+  if (orderWords(order).demo) return cards;
+  return cards.map((c) => ({ ...c, ...Object.fromEntries(CARD_TEXT
+    .filter((k) => typeof c[k] === 'string')
+    .map((k) => [k, withoutDemoLabel(c[k])])) }));
 }
 
 /** What an order holds that the two words speak of. */

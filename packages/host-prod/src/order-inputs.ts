@@ -15,10 +15,22 @@ export function keepSignedIntake(dir: string, bytes: Uint8Array): string {
   return file;
 }
 
+/** The file these bytes are kept in: the upload's name, or the name
+ * with a number where another upload already holds it. */
+function placeFor(dir: string, name: string, bytes: Uint8Array): string {
+  const ext = path.extname(name);
+  const stem = name.slice(0, name.length - ext.length);
+  for (let n = 1; ; n += 1) {
+    const at = path.join(dir, n === 1 ? name : `${stem}-${n}${ext}`);
+    if (!fs.existsSync(at) || fs.readFileSync(at).equals(bytes)) return at;
+  }
+}
+
 /** The client's own files (the logo above all) written where the flow
  * looks for them, `uploads/` beside the signed intake, each under its
- * own name only. A file the store cannot give is named, not skipped
- * silently: the build refuses an order whose named logo is missing. */
+ * own name only (two of one name are both kept). A file the store cannot
+ * give is named, not skipped silently: the build refuses an order whose
+ * named logo is missing. */
 export async function keepUploads(h: ProdHost, client: string,
   signed: string): Promise<void> {
   const { uploads = [] } = JSON.parse(fs.readFileSync(signed, "utf8")) as
@@ -33,7 +45,7 @@ export async function keepUploads(h: ProdHost, client: string,
       continue;
     }
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, name), got.bytes);
+    fs.writeFileSync(placeFor(dir, name, got.bytes), got.bytes);
   }
 }
 

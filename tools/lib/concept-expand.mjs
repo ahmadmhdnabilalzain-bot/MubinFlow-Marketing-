@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { cardPickOf, cardPictureProblems } from './card-pick.mjs';
 import {
-  orderCardLines, orderWords, withCardLines, withCardWords,
+  noDemoLabel, orderCardLines, orderWords, withCardLines, withCardWords,
 } from './concept-card-lines.mjs';
 import { screenIdsOf } from './card-preview.mjs';
 import { screenAssetsOf } from './preview-screens.mjs';
@@ -88,6 +88,7 @@ export function cardConcept(order, card, brand, rule) {
       list(suiteRecordOf(order)?.live)).map((x) => cut(x, 80)),
     orderCardLines(order)),
     palette: [], fit: 'fit', fitBy: 'creative-director' };
+  if (!orderWords(order).demo) noDemoLabel(draft);
   return groundFacts(draft, brand, rule);
 }
 
@@ -97,6 +98,7 @@ export function sealCardLines(order, body) {
   for (const c of list(body?.landingConcepts)) {
     c.layout = withCardLines(c.layout, lines);
     c.heroTreatment = withCardWords(c.heroTreatment, orderWords(order));
+    if (!orderWords(order).demo) noDemoLabel(c);
   }
 }
 
