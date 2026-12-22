@@ -12,6 +12,7 @@ import { returnedCopy } from './lib/site-copy-return.mjs';
 import { copyFaults } from './lib/site-copy-gates.mjs';
 import { arabicFaults, pageGroup, stepOf } from './lib/site-copy-page.mjs';
 import { gateGroups } from './lib/site-gate-lines.mjs';
+import { languageChanges } from './lib/site-legal-language.mjs';
 import { productTask } from './lib/site-product-page.mjs';
 import { revisedLines } from './lib/site-return-lines.mjs';
 import { FACTS, ORDER, ctxOf } from './lib/site-testkit.mjs';
@@ -122,4 +123,14 @@ test('a revised answer keeps 40 to 60 words, and is told', async () => {
   assert.match(told, /40 to 60 words/);
   const short = group.lines.map((l) => ({ ...l, ar: 'كعك.' }));
   assert.match(group.check(short).join(), /needs 40 to 60/);
+});
+
+test('the language seat is told the only letters it may add', async () => {
+  let told = '';
+  const seat = async ({ system }) => {
+    told = system;
+    return '{"changes":[]}';
+  };
+  await languageChanges({ cacheDir: tmp(), seat }, { legal });
+  assert.match(told, /waw, nun, alef and mim/);
 });

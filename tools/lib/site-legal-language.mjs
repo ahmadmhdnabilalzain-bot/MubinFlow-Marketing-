@@ -34,8 +34,11 @@ const sentences = (text) => String(text ?? '').split('\n')
 const RULES = 'This Arabic legal text of a UAE business addresses one '
   + 'person. For each sentence that does, answer the sentence addressing '
   + 'the reader in the plural. Change only verb and pronoun endings: no '
-  + 'word added, removed or swapped, no other correction. Copy `from` '
-  + 'exactly. Answer one JSON object {"changes":[{"from","to"}]}.';
+  + 'word added, removed or swapped, no other correction. The only '
+  + 'change allowed in a word is up to three of the plural letters waw, '
+  + 'nun, alef and mim put into it: leave out a sentence whose plural '
+  + 'needs anything else. Copy `from` exactly. Answer one JSON object '
+  + '{"changes":[{"from","to"}]}.';
 
 const faultsOf = (filed) => (a) => list(a.changes).flatMap(({ from, to }) => {
   if (!filed.includes(from)) return [`"${from}" is not a filed sentence`];
