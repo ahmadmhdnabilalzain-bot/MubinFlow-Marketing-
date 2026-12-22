@@ -96,7 +96,8 @@ test('the judge sees crops at full size and the tells', async () => {
   const v = await judgePeople({ bytes: png, models: { find: 'a',
     judge: 'b' }, ask: async (c) => { seen.push(c);
     return { text: c.step === 'locate' ? JSON.stringify({ boxes: [box] })
-      : '{"youngest":30,"believed":false,"tells":[{"where":"face","tell":"waxy"}]}' }; } });
+      : '{"youngest":30,"believed":false,'
+        + '"tells":[{"where":"face","tell":"waxy"}]}' }; } });
   assert.equal(seen[1].files.length, 2);
   assert.match(seen[1].task, /CRAFT picture-judge/);
   assert.equal(v.change, 'face: waxy');
