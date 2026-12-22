@@ -61,7 +61,7 @@ for (const [n, words] of COMMENTS.entries()) {
     .find((r) => r.row.id === `c${n + 1}`);
   const row = await records.get('client-comments', `${client}/c${n + 1}`);
   out.comments.push({ words, reading: row.reading, lessons: row.lessons,
-    replies: read?.replies, changesPiece: read?.changesPiece,
+    replies: read?.answers, changesPiece: read?.changesPiece,
     error: row.error });
   console.log(n + 1, row.status, row.error ?? '');
 }

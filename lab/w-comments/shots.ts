@@ -61,7 +61,7 @@ async function extras(folder: string) {
     direction: DIRECTION });
   const k = `${CLIENT}/${ORDER}`;
   const o = await rec.get<any>("social-order", k);
-  o.pieces[3].replies = [{ en: "We chose it to show the morning opening. "
+  o.pieces[3].answers = [{ en: "We chose it to show the morning opening. "
     + "We will change the picture.", ar: "" },
   { en: "Noted for all your work from now on: Never use the word see.",
     ar: "" }];

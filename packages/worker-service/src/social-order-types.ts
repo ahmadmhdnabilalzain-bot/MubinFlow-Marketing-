@@ -77,7 +77,7 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   check?: "todo" | "passed" | "returned" | "script";
   reasons?: string[]; checkedAt?: string;
   /** What we answered to the client's comments on this piece (4zh). */
-  replies?: Words[];
+  answers?: Words[];
   /** A video only (4xa): where its script stands. The video is made
    * only once the script is approved, never before. */
   scripting?: ScriptState };
@@ -107,7 +107,7 @@ export type CommentRow = { client: string; id: string; words: string;
 /** What one reading asks of the order: the lines to tell the client,
  * and whether the piece itself is to be changed. */
 export type CommentRead = { row: CommentRow; changesPiece: boolean;
-  replies: { id: string; vars: Record<string, string> }[] };
+  answers: { id: string; vars: Record<string, string> }[] };
 
 export type CommentPort = { file(row: CommentRow): Promise<unknown>;
   readAll(client: string): Promise<CommentRead[]> };

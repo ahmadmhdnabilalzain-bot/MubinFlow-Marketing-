@@ -54,7 +54,7 @@ export function commentPorts({ records, ask, briefOf, base, jobsRoot, jobOf,
       ask: seat(row.client, 'account-manager', 'comment-read', row.order),
       piece: piece && { picture: piece.picture, caption: piece.caption,
         design: piece.design?.copy }, terms: termsOf(told) });
-    return out && { row, replies: repliesOf(out),
+    return out && { row, answers: repliesOf(out),
       changesPiece: out.reading.changesPiece };
   };
   return {

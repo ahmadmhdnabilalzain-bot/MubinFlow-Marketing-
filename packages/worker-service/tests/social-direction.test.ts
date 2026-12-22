@@ -65,13 +65,13 @@ describe("campaign direction", () => {
   });
 });
 
-function withReader(replies: CommentRead["replies"], changes: boolean) {
+function withReader(answers: CommentRead["answers"], changes: boolean) {
   const s = stub();
   const filed: string[] = [];
   let pending: CommentRead[] = [];
   const comments: CommentPort = {
     file: async (row) => { filed.push(row.words);
-      pending.push({ row: { ...row }, changesPiece: changes, replies }); },
+      pending.push({ row: { ...row }, changesPiece: changes, answers }); },
     readAll: async () => { const out = pending; pending = []; return out; } };
   (s.ports as SocialOrderPorts).comments = comments;
   return { s, filed };
@@ -88,7 +88,7 @@ describe("a comment on a piece", () => {
     expect(filed).toEqual(["Why the keys?"]);
     expect(s.calls.revise).toBe(0);
     const p1 = (await r.state()).pieces.find((p: any) => p.id === "p1");
-    expect(p1.replies.map((x: any) => x.en)).toEqual(["We will change it."]);
+    expect(p1.answers.map((x: any) => x.en)).toEqual(["We will change it."]);
   });
 
   it("still revises the piece when the comment asks a change", async () => {
