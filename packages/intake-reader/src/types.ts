@@ -2,31 +2,27 @@
 // file, the seam to the model that sees pictures, and the plan a file
 // is turned into before pages are taken or seen.
 
-/** Limits for one file and for one intake. Data, so a caller can set
- * them and a test can lower them. */
+/** What guards one read: the file's size, and time, so nothing
+ * hangs. Pages, rows and fields are never limited (LEDGER 4za), and
+ * money never stops a read (LEDGER 4ys): spend is recorded. */
 export type ReaderLimits = {
-  /** Most pages read from one file. */
-  maxPages: number;
   /** Most bytes in one file. */
   maxBytes: number;
-  /** Seconds one file may take, model included. */
+  /** Seconds one question to the model may take. */
   maxSeconds: number;
+  /** Seconds all of one file's questions may take together. */
+  maxFileSeconds: number;
+  /** Pictures in one question; more are asked in further questions,
+   * never left out. */
+  pagesPerQuestion: number;
   /** What seeing one file is expected to cost, in millionths of a
-   * dollar; an expectation only, no cost limit stops the read (4ui). */
+   * dollar; an expectation only, no cost limit stops the read. */
   maxCostMicros: number;
-  /** Most pages seen by the model in one intake. */
-  maxSeenPagesPerIntake: number;
-  /** What one intake is expected to cost, in millionths of a dollar;
-   * an expectation only (LEDGER 4ui). */
-  maxCostMicrosPerIntake: number;
-  /** Most spreadsheet rows read from one sheet. */
-  maxRows: number;
 };
 
 export const DEFAULT_LIMITS: ReaderLimits = {
-  maxPages: 20, maxBytes: 8 * 1024 * 1024, maxSeconds: 90,
-  maxCostMicros: 1_000_000, maxSeenPagesPerIntake: 40,
-  maxCostMicrosPerIntake: 3_000_000, maxRows: 500,
+  maxBytes: 8 * 1024 * 1024, maxSeconds: 90, maxFileSeconds: 900,
+  pagesPerQuestion: 20, maxCostMicros: 1_000_000,
 };
 
 /** One thing the model is shown: a picture or a one-page PDF. */
@@ -77,10 +73,11 @@ export type FileRecord = {
 /** Where the records go. */
 export type ReaderSink = { file: (r: FileRecord) => void };
 
-/** One page of a plan: its text, or the pictures to be seen. */
+/** One page of a plan: its text, or the pictures to be seen (`more`
+ * holds the pictures of the page after the first). */
 export type PagePlan =
-  | { n: number; text: string; see?: undefined }
-  | { n: number; text: ""; see: SeePart };
+  | { n: number; text: string; see?: undefined; more?: undefined }
+  | { n: number; text: ""; see: SeePart; more?: SeePart[] };
 
 /** A file turned into pages, before anything is seen. */
 export type Plan = {
