@@ -21,7 +21,8 @@ const found = (value, what) => {
 /** The list after `start`; a long one takes several lines. */
 const lineOf = (concept, start) => list(concept.layout)
   .filter((l) => l.startsWith(start))
-  .map((l) => l.slice(start.length).trim()).join('; ');
+  .map((l) => l.slice(start.length).trim()).join('; ')
+  .replaceAll('; + ', ' ').replaceAll('; = ', '');
 
 /** A menu entry's own words, whole; where it leads ("... to the Home
  * row", "... page") is not part of them. */

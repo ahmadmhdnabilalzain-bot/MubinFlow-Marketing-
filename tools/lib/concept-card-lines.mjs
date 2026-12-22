@@ -21,15 +21,30 @@ function actionOf(p, floorAction) {
   return p.kind === 'app' ? `${label} ${p.name}` : `${label}: ${p.name}`;
 }
 
+/** An item too long for one line is carried on: `+ ` follows a space,
+ * `= ` follows a cut inside one very long word (site-first-screen joins
+ * them again). No client's words are too long (4za). */
+function wrapped(start, item) {
+  const out = [];
+  let rest = item;
+  let mark = '';
+  for (;;) {
+    const room = LINE_MAX - `${start} ${mark}`.length;
+    if (rest.length <= room) return [...out, `${start} ${mark}${rest}`];
+    const at = rest.lastIndexOf(' ', room);
+    out.push(`${start} ${mark}${rest.slice(0, at > 0 ? at : room)}`);
+    mark = at > 0 ? '+ ' : '= ';
+    rest = rest.slice(at > 0 ? at + 1 : room);
+  }
+}
+
 function linesOf(start, items) {
   const out = [];
   for (const item of items) {
     const next = `${out.at(-1)}; ${item}`;
     if (out.length && next.length <= LINE_MAX) out[out.length - 1] = next;
-    else out.push(`${start} ${item}`);
+    else out.push(...wrapped(start, item));
   }
-  const long = out.find((l) => l.length > LINE_MAX);
-  if (long) throw new Error(`card layout: too long for one line: ${long}`);
   return out;
 }
 
