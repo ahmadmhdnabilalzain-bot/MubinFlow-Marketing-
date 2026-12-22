@@ -15,8 +15,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 const CLIENT = path.join(ROOT, 'docs/briefs/site-v3-client');
 
 // the samples say the same stand-in lines on every page, which the SEO
-// gate refuses: each page's lines name it. The client app has no address
-// yet, so its action leads to the Marketing page for this free run.
+// gate refuses: each page's lines name it. The app's button is left as the
+// document has it: changed here, a fault in it was found only when paid.
 const named = (text, name) => text.split('\n').map((line) => (
   !line.trim() || /^(#\s|---|MubinFlow is made|DET |©)/.test(line)
     ? line : `${line} (${name})`)).join('\n');
@@ -32,9 +32,7 @@ function distinct({ body }) {
     const seo = Object.fromEntries(Object.entries(page.seo)
       .map(([k, v]) => [k, `${v} (${name})`]));
     return { ...page, seo, english: named(oneAi(page.english), name),
-      arabic: named(page.arabic, name), callsToAction: page.callsToAction
-        .map((c) => (/^client-app:/.test(c.destination)
-          ? { ...c, destination: '/marketing' } : c)) };
+      arabic: named(page.arabic, name) };
   }) } };
 }
 

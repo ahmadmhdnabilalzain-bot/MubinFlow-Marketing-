@@ -49,5 +49,5 @@ export function productFaults(page, ctx, languages) {
   if (!page.doc.en.sections.length) out.push(`${at}: no "## " section`);
   if (!product.screens.length) out.push(`${at}: no screens of ${
     product.name} on the order`);
-  return [...out, ...wordFaults(page)];
+  return [...out, ...wordFaults(page, ctx.facts)];
 }
