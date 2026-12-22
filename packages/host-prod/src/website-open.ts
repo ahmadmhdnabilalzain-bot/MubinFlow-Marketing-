@@ -13,7 +13,7 @@ import {
   applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
 } from "./runner-orders";
 import {
-  briefOnOrder, keepSignedIntake, namesOnOrder,
+  briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
 } from "./order-inputs";
 import { ensureJobFolder } from "./job-usage";
 
@@ -123,6 +123,7 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
     message: bytes.message };
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const signed = keepSignedIntake(path.dirname(file), bytes.bytes);
+  await keepUploads(h, p.client, signed);
   const r = await through(flow, ["init", file, "--intake", signed,
     "--client", p.client, "--order-id", p.order,
     "--signed", "client-brief", ...(d.conceptPath === "council" ? []

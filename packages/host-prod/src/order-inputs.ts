@@ -15,6 +15,28 @@ export function keepSignedIntake(dir: string, bytes: Uint8Array): string {
   return file;
 }
 
+/** The client's own files (the logo above all) written where the flow
+ * looks for them, `uploads/` beside the signed intake, each under its
+ * own name only. A file the store cannot give is named, not skipped
+ * silently: the build refuses an order whose named logo is missing. */
+export async function keepUploads(h: ProdHost, client: string,
+  signed: string): Promise<void> {
+  const { uploads = [] } = JSON.parse(fs.readFileSync(signed, "utf8")) as
+    { uploads?: { name: string; ref: string }[] };
+  const dir = path.join(path.dirname(signed), "uploads");
+  for (const u of uploads) {
+    const name = path.basename(u.name);
+    if (name.startsWith(".")) continue;
+    const got = await h.ports.files.read(client, u.ref);
+    if (!got.ok) {
+      console.warn(`upload ${name}: ${got.message}`);
+      continue;
+    }
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, name), got.bytes);
+  }
+}
+
 /** The newest version of the job's brief the client approved. */
 async function approvedBrief(h: ProdHost, client: string, job: string) {
   const l = await h.ports.store.list(client, "document", (d) =>

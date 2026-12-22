@@ -70,16 +70,20 @@ describe("opening a website order's file", () => {
           number: "C-0001-J001", n: 1, kind: "website", order: "o-1",
           title: "Website", revisionRounds: 2, openedAt: at,
           openedBy: { kind: "client", id: "noor" } } as never)];
+      const logo = await h.ports.files.put(CLIENT, { purpose: "other",
+        extension: "svg", bytes: new TextEncoder().encode("<svg/>") });
+      if (!logo.ok) throw new Error(logo.message);
+      const signed = { uploads: [{ name: "../logo.svg", ref: logo.ref }] };
       const ref = await h.ports.files.put(CLIENT, { purpose: "other",
-        extension: "txt", bytes: new TextEncoder().encode("{}") } as never);
+        extension: "txt", bytes: new TextEncoder().encode(
+          JSON.stringify(signed)) });
       if (!ref.ok) throw new Error(ref.message);
       made.push(await h.ports.store.create(CLIENT, "intake-chat", {
         client: CLIENT, service: "website", order: "o-1",
         status: "handed-over", sector: "food-drink", scenario: null,
         turns: [], brief: {}, briefVersion: 1, uploads: [], study: null,
         ready: true, startedAt: at, floor: {},
-        signedRef: (ref as { value?: { ref: string } }).value?.ref
-          ?? (ref as unknown as { ref: string }).ref } as never));
+        signedRef: ref.ref } as never));
       expect(made.filter((m) => !m.ok)).toEqual([]);
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
       const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-"));
@@ -98,6 +102,10 @@ describe("opening a website order's file", () => {
         ar: "Demo Software" });
       expect(on.jobNumber).toBe("C-0001-J001");
       expect(fs.existsSync(jobDir(jobsRoot, on.jobNumber) ?? "")).toBe(true);
+      // the client's files stand where the flow looks for them, by
+      // their own name only
+      expect(fs.readFileSync(path.join(dir, CLIENT, "uploads",
+        "logo.svg"), "utf8")).toBe("<svg/>");
       // where the model door looks for the order's brief
       expect(fs.realpathSync(path.join(jobsRoot, "o-1"))).toBe(
         fs.realpathSync(path.join(dir, CLIENT)));
