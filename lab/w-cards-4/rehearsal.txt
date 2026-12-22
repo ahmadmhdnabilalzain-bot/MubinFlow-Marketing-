@@ -1,12 +1,12 @@
 node --import tsx lab/w-cards-4/rehearse-make-testkit.mjs (lighthouse 12.8.2)
 == 1. command-line card order: copy of the real order ==
-OWNER-PICK /tmp/w-cards-4-s7nuMo/cli/order.json: card-s-3 "1 approved" sha256:4d
+OWNER-PICK /tmp/w-cards-4-cRiftB/cli/order.json: card-s-3 "1 approved" sha256:4d
 06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb
 owner-pick: card-s-3 of 5 cards shown
 expansion                          -> next: website-concept
 concepts in the document: 1
 sign-off website-concept           -> next: website-concept-pictures
-MADE /tmp/cards-expand-vLknIZ/order/order.json: website-concept-pictures from th
+MADE /tmp/cards-expand-YLz7tS/order/order.json: website-concept-pictures from th
 e picked card, USD 0
 pictures filled by code: model code, USD 0
 website-concept-pictures           -> next: website-visuals
@@ -16,7 +16,7 @@ picks on file: 1 (card-s-3)
 business read: made by the flow before the pictures
 marked signed by hand (the owner judges this order): website-brief, measurement-
 plan, arabic-brand-sheet
-marked signed by hand (card concepts lack its lines): website-copy
+marked signed by hand (the owner judges this order): website-copy
 website-visuals made (design card-s-3) -> next: website-design
 website-design made (design card-s-3) -> next: website-build
 screensDir and brandDir: set on the copy
@@ -31,7 +31,7 @@ client picks a card                -> next: website-concept
 expansion                          -> next: website-concept
 concepts in the document: 1
 sign-off website-concept           -> next: website-concept-pictures
-MADE /tmp/cards-expand-pMoLPY/order/order.json: website-concept-pictures from th
+MADE /tmp/cards-expand-GfK7Tn/order/order.json: website-concept-pictures from th
 e picked card, USD 0
 pictures filled by code: model code, USD 0
 website-concept-pictures           -> next: website-visuals
@@ -42,8 +42,7 @@ RECORDED business-read by marketing-strategist, signed by account-manager (USD 0
 .0084)
 business read: made by the flow before the pictures
 made and approved by the flow: assessment-website, measurement-plan, website-bri
-ef, arabic-brand-sheet
-marked signed by hand (card concepts lack its lines): website-copy
+ef, arabic-brand-sheet, website-copy
 website-visuals made (design card-p-4) -> next: ready-to-judge
 sign-off website-visuals           -> next: website-design
 website-design made (design card-p-4) -> next: ready-to-judge
@@ -63,7 +62,7 @@ picks on file: 1 (drum-glow)
 business read: made by the flow before the pictures
 marked signed by hand (the owner judges this order): website-brief, measurement-
 plan, arabic-brand-sheet
-marked signed by hand (card concepts lack its lines): website-copy
+marked signed by hand (the owner judges this order): website-copy
 website-visuals made (design drum-glow) -> next: website-design
 website-design made (design drum-glow) -> next: website-build
 screensDir and brandDir: set on the copy

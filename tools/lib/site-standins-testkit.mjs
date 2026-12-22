@@ -76,7 +76,7 @@ function restated(task) {
 /** Filler Arabic for each first-screen line, product names kept. */
 const screenAr = (task) => ({ lines: JSON.parse(task.slice(
   task.lastIndexOf('[{'))).map(({ id, en }) => ({ id, ar: [AR.split('،')[0],
-  ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
+  ...(en.match(/\b[A-Z]\w+ - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
   .join(' ') })) });
 
 const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])

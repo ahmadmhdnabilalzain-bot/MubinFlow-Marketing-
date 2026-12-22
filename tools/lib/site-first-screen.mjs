@@ -17,8 +17,10 @@ const found = (value, what) => {
   return value;
 };
 
+/** The list after `start`; a long one takes several lines. */
 const lineOf = (concept, start) => list(concept.layout)
-  .find((l) => l.startsWith(start))?.slice(start.length).trim() ?? '';
+  .filter((l) => l.startsWith(start))
+  .map((l) => l.slice(start.length).trim()).join('; ');
 
 /** The signed English of the first screen; null for a concept that
  * places no live products (no card). Throws on a line it lacks. */

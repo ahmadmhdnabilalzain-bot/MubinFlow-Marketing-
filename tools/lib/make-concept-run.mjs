@@ -36,7 +36,8 @@ import {
   reviewOf, reviewTask,
 } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
-import { cardConcept, pickedCard } from './concept-expand.mjs';
+import { cardConcept, pickedCard, sealCardLines }
+  from './concept-expand.mjs';
 import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
@@ -391,7 +392,8 @@ async function expandCard(w, fileName, order, life, base, deps, council,
     if (held) return refuse([held]);
   }
   c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
-  Object.assign(c, { extra: 0, directions: '', seat: '' });
+  Object.assign(c, { extra: 0, directions: '', seat: '',
+    seal: (body) => sealCardLines(order, body) });
   registerConceptGates(w, order, c.kept);
   return finishMake(w, fileName, order, from, base, deps, council, c, 0);
 }
@@ -408,6 +410,7 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
     + c.reviews.reduce((a, x) => a + x.costUsd, 0);
   const rec = recordOf(order, made.runs, c, cost);
   const { envelope, body } = made.doc.record;
+  c.seal?.(body);
   const bad = [...recordProblems(kept, [rec], deps.agents),
     ...(await refusalsOf(deps, kept, rec, { body }, life))];
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));

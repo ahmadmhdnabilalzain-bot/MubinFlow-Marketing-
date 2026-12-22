@@ -161,9 +161,8 @@ function fileBrief(file) {
     (r === rec ? { ...r, files: [to] } : r)) });
 }
 
-/** The copy cannot be made for a card order: the expanded concept
- * gives no action per product and no menu words, which the copy step
- * requires (site-first-screen). */
+/** An order its owner judges keeps its signed concept, and its copy is
+ * not made here; a client's card order now has the copy made. */
 const BY_HAND = ['website-copy'];
 const SIDE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet'];
 
@@ -182,7 +181,7 @@ function signByHand(file, docs, why) {
 function makeSiteDocs(file) {
   if (ownerJudges(fx.read(file))) {
     signByHand(file, SIDE, 'the owner judges this order');
-    return signByHand(file, BY_HAND, 'card concepts lack its lines');
+    return signByHand(file, BY_HAND, 'the owner judges this order');
   }
   fileBrief(file);
   const before = fx.read(file).signed;
@@ -197,10 +196,10 @@ function makeSiteDocs(file) {
   }
   execFileSync('node', ['--import', 'tsx',
     'tools/live/web-assemble/site-docs-make-testkit.mjs', file,
-    process.env.MF_JOBS_ROOT, job, SIDE.join()], { encoding: 'utf8' });
+    process.env.MF_JOBS_ROOT, job, [...SIDE, ...BY_HAND].join()],
+  { encoding: 'utf8' });
   const made = fx.read(file).signed.filter((a) => !before.includes(a));
   say(`made and approved by the flow: ${made.join(', ')}`);
-  signByHand(file, BY_HAND, 'card concepts lack its lines');
 }
 
 /** Pictures to a built page: one card or five. */
@@ -325,6 +324,9 @@ async function appRun() {
   say(`app pick: ${taken.status}; stored as the card pick ${
     fx.read(file).ownerPick.card.id}`);
   at(file, 'client picks a card');
+  // as the app holds them before the concept: the approved brief and
+  // the signed intake, which the card's lines are written from
+  fileBrief(file);
   await expandAndBuild(file);
 }
 
