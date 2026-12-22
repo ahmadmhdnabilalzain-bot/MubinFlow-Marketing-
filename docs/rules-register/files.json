@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -17243,11 +17243,12 @@
   },
   {
    "id": "packages/arabic-gate/src/seats-live.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// from org/runtime.json, never from a name in this code. ",
-    "No other"
+    "No other ⏎ // the seat is its own process: it must know ",
+    "the job it works for, so"
    ],
    "check": "code",
    "evidence": [
