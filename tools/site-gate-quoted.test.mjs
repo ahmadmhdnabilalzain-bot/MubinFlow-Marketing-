@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { gateOnce } from './lib/site-gate-lines.mjs';
 
 const LINES = [{ id: 'sample', ar: 'أرسلوا طلبكم.', en: 'Send.' },
-  { id: 'crm-not', ar: 'إدارة علاقات العملاء', en: 'CRM', quoted: true }];
+  { id: 'crm-not', ar: 'إدارة علاقات العملاء', quoted: true,
+    en: 'customer relationship management (CRM)' }];
 const run = async (answer, check) => {
   const calls = [];
   const ctx = { cacheDir: `/tmp/quoted-${process.pid}-${Math.random()}`,

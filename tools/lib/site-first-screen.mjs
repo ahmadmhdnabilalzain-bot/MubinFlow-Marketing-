@@ -4,6 +4,7 @@
 // headline's is the concept's own signed line. A missing line is refused.
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
+import { pairedFaults } from './site-engine-check.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -69,7 +70,8 @@ async function arabicOf(ctx, f, en) {
   const faults = faultsOf(f, en, sent);
   const said = await seatRepaired(ctx, { role: 'arabic-editor',
     step: 'first-screen-ar', system: RULES, facts: f,
-    task: JSON.stringify(sent) }, (a) => faults(a.lines)
+    task: JSON.stringify(sent) }, (a) => [...faults(a.lines),
+    ...pairedFaults(sent, a.lines, f.client)]
     .map((fault) => ({ field: 'lines', fault })));
   return { key: 'first-screen', step: 'first-screen', check: faults,
     lines: sent.map((l) =>
