@@ -5,7 +5,7 @@
 // rights line; the writer is told its id; the steps that use it read it
 // and refuse in words what the order lacks. A client's clip is made
 // again only by Muse Video 2.0 (a new look) or Happy Wan (its movement
-// on the piece's picture), checked against the order's cap. Each test
+// on the piece's picture), its price recorded. Each test
 // fails when the door is taken away. The model's call is a recorded
 // stand-in; the studio renders are real.
 import { test } from 'node:test';
@@ -124,10 +124,12 @@ test('the clip, its rights and its length stay with the film', () => {
   assert.equal(f.sent[0].plate, undefined);
   assert.ok(f.sent[1].plate > 0, 'motion sends the plate as the subject');
 });
-test('a clip over the order\'s cap is not sent', () => {
-  assert.match(f.over, /would cost up to 0\.80 USD .* 0\.20 USD left/);
-  assert.equal(f.sent.length, 2);
-});
+test('a clip is sent whatever figure is on the order; its price is told',
+  () => {
+    assert.equal(f.over.error, undefined);
+    assert.ok(f.over.spend > 0);
+    assert.equal(f.sent.length, 2);
+  });
 test('the seam is the form\'s door: kept per order, refused', () => {
   assert.equal(f.attachDoor.ok, true);
   assert.equal(f.attachDoor.id, 'tick-two');

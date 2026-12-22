@@ -39,7 +39,7 @@ export const layoutStep = ({ designer, door, briefOf, brandFor }) =>
       designer: (a) => door('social-design', 'graphic-designer', c, o,
         () => designer(a)) });
     if (!r.ok) throw new Error(`${id}: the design was not drawn: ${
-      r.reasons.slice(0, 4).join('; ')}`);
+      r.reasons.join('; ')}`);
     return r;
   };
 

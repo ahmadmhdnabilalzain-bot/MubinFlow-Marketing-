@@ -72,7 +72,7 @@ async function glbFacts(bytes) {
         + 'it again'] } : { facts: { triangles: spec.triangles,
         clips: spec.clips.map((c) => c.name) } };
     });
-  } catch (e) { return { why: [String(e.message).slice(0, 200)] }; }
+  } catch (e) { return { why: [String(e.message)] }; }
 }
 
 async function lottieFacts(bytes) {
@@ -81,8 +81,7 @@ async function lottieFacts(bytes) {
   const { probeLottie } = await import(pkg('studio/src/lottie/index.ts'));
   let p;
   try { p = probeLottie(JSON.parse(bytes.toString('utf8'))); } catch (e) {
-    return { why: [`the Lottie cannot be read: ${String(e.message)
-      .slice(0, 160)}`] };
+    return { why: [`the Lottie cannot be read: ${String(e.message)}`] };
   }
   const why = p.unsupported.map((u) => `the Lottie holds what the player `
     + `cannot draw: ${u}`);

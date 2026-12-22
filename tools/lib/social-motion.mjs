@@ -181,7 +181,7 @@ export async function renderClip(comp, dir) {
       'clip', dir);
     return r.ok ? { ok: true, file: r.film } : r;
   } catch (e) {
-    return { ok: false, message: String(e?.message ?? e).slice(0, 400) };
+    return { ok: false, message: String(e?.message ?? e) };
   }
 }
 

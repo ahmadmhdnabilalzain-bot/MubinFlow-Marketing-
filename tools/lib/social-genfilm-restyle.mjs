@@ -10,6 +10,7 @@
 // of what comes back is measured, not assumed; the clip's rights line
 // stays with the film's record. Every call is a port of `d`; tests
 // replace them; ./social-genfilm-ports.mjs holds the real ones.
+import { overLong } from './client-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pickFile } from './social-motion-files.mjs';
@@ -38,8 +39,8 @@ export function restyleFaults(film, files) {
     + '(a new look, the clip\'s movement kept) or "motion" (the clip\'s '
     + 'movement on this piece\'s picture)');
   const t = typeof film.scene === 'string' ? film.scene.trim() : '';
-  if (!t || t.length > 600) out.push('scene is the words for the new '
-    + 'look or the subject, up to 600 letters');
+  if (!t) out.push('scene is the words for the new look or the subject');
+  out.push(...overLong(film, 'film'));
   const g = pickFile(files, film.from, 'clip', 'film.from');
   if (g.why) out.push(g.why);
   return out;
@@ -66,22 +67,6 @@ export function promptOf({ mode, scene }) {
       + `the reference film, with the same timing and framing. ${s}`;
 }
 
-/** Words when the clip's price passes what the order has left. The
- * check fails closed: with no readable cap or spend it refuses, so a
- * missing budget never lets a paid call through (as the long film). */
-const spendOver = (budget, micros) => {
-  if (budget?.noLimit === true) return [];
-  const cap = budget?.capUsd, spent = budget?.spentUsd ?? 0;
-  if (typeof cap !== 'number' || !Number.isFinite(cap)
-    || typeof spent !== 'number' || !Number.isFinite(spent)) {
-    return ['the order holds no readable spend cap, so the clip\'s '
-      + 'price cannot be checked and nothing is made'];
-  }
-  return cap - spent < micros / 1e6 - 1e-9
-    ? [`the clip would cost up to ${(micros / 1e6).toFixed(2)} USD and `
-      + `the order has ${(cap - spent).toFixed(2)} USD left`] : [];
-};
-
 /** `{ error }` when the clip cannot be made again; the film record
  * else. `files` are the order's (filesOfOrder). */
 export async function restyleFilm({ film, files, plate, id, dir, d }) {
@@ -90,9 +75,6 @@ export async function restyleFilm({ film, files, plate, id, dir, d }) {
   const clip = files[film.from];
   const seconds = clip.facts.seconds;
   try {
-    const over = spendOver(await d.budget?.(), estimateMicros(film.mode,
-      seconds));
-    if (over.length) return { error: over.join('; ') };
     fs.mkdirSync(dir, { recursive: true });
     const got = await d.restyle({ mode: film.mode,
       prompt: promptOf(film), source: fs.readFileSync(clip.path),

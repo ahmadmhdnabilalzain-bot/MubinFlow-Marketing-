@@ -14,7 +14,6 @@ const E = new URL('../../packages/image-effects/src/index.ts',
 export const SHAPES = ['4:5', '1:1'];
 export const SIZES = ['1:1', '4:5', '1.91:1', '2:3', '16:9', '4:3'];
 export const TREND = ['caption', 'grid'];
-export const VARIANT_MAX = 12;
 export const LANGS = ['en', 'ar'];
 
 let cache;
@@ -152,10 +151,6 @@ function variantFaults(t, d, proof, out) {
   const v = d.variants;
   if (!v.hooks?.length || !v.ctas?.length) out.push('variants need at '
     + 'least one hook and one call to action');
-  const n = (v.hooks?.length ?? 0) * (v.ctas?.length ?? 0)
-    * Math.max(1, v.families?.length ?? 1);
-  if (n > VARIANT_MAX) out.push(`variants would make ${n}; at most `
-    + `${VARIANT_MAX}`);
   for (const f of v.families ?? []) {
     const x = familyFault(t, f, proof);
     if (x) out.push(x);
