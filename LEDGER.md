@@ -4508,3 +4508,23 @@ The owner's words are in
   the finished site; his approval of that site approves them, and nothing
   goes live before it. Every stop this test finds is mended in the app
   with a test that keeps it mended.
+- **4yy** (2026-12-22) Owner, on the social order (4yu): "for social media
+  content i need. Dont mix the 2 products"; "For mubinflow - insurance
+  brokers is possible"; and: "they are treated individually different on
+  social media. So the marketing product has its own videos and
+  everything. ... it's fine if we do 3 only. So one carousel, one motion
+  graphics, animation, and one cinematic. So we do those 3 for the
+  insurance brokers, and then once the app for the marketing is done, then
+  we do another 3 for the marketing." Rule: each product has its own
+  social set, and no set mixes in another product. The order is now three
+  pieces of MubinFlow - Insurance Brokers; the set of MubinFlow -
+  Marketing waits until its app is built. No static post is owed.
+- **4yz** (2026-12-22) Owner, on the social pieces: "don't focus on
+  Arabic. If there's one screen in Arabic, fine, but always 90% of the
+  client in UAE will prefer English. So unless someone mentions that in
+  the brief, that he strictly wants Arabic only, then that's how you do
+  it. But in regular case scenarios, 90% of requested content on media is
+  English." Rule: a social piece is made in English alone unless the
+  client's brief asks for Arabic; then it is made as the brief says. No
+  Arabic is written, checked, drawn or paid for when nobody asked for it.
+  Websites keep their own rule.

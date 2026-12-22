@@ -902,5 +902,23 @@
    "tools/site-approval.test.mjs"
   ],
   "why": "our site builds on signed documents; live only on his approval"
+ },
+ {
+  "id": "4yy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-one-product.test.mjs"
+  ],
+  "why": "each product has its own set; a piece that mixes two is refused"
+ },
+ {
+  "id": "4yz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-languages.test.mjs"
+  ],
+  "why": "social pieces are English unless the brief asks for Arabic"
  }
 ]

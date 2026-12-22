@@ -1,19 +1,22 @@
 // The intake of our own social order: the agency is the client, so the
 // order is built from our site's signed documents and nothing is typed
-// by hand. Four named pieces, made one at a time, goal brand awareness.
+// by hand. One product to an order (4yy): three named pieces of it, made
+// one at a time, goal brand awareness.
 // No payment is taken (`ownOrder`); no publisher account is needed: the
 // order ends when the approved pieces are handed over as files.
 import './ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ownBrand, ownScreens } from './social-own-brand.mjs';
+import { fullName, pageFacts, setOf } from './social-own-products.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const SOURCE = 'jobs/mubinflow-ae-site';
+const PRODUCT = 'Insurance Brokers';
 export const OWN = { client: 'mubinflow-social-1',
-  order: 'mubinflow-social-1', business: 'MubinFlow - Marketing',
-  goals: 'brand awareness', count: 4,
-  perPeriod: { static: 1, carousel: 1, motion: 1, cinematic: 1 } };
+  order: 'mubinflow-social-1', product: PRODUCT,
+  business: fullName(PRODUCT), goals: 'brand awareness', count: 3,
+  perPeriod: { carousel: 1, motion: 1, cinematic: 1 } };
 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 
@@ -61,17 +64,36 @@ function covers(said) {
       source: `${BRIEF}, snapshot.business` }));
 }
 
-/** The brief's facts with what is filed about our own products and the
- * proof we can show: the real screens, each said as what it shows. */
+// a promise of one product is not said of the other
+const MARKETING_ONLY = /;? ?the client approves every piece of work[^.;]*/g;
+
+/** The brief's facts for the one product: what it covers, what its page
+ * in the signed copy says it does, and its real screens. */
 export function ownFacts(facts, body) {
+  const { audience } = setOf(OWN.product);
   return { ...facts,
-    offers: covers(body.snapshot?.business ?? ''),
-    proof: [{ say: 'The client approves every piece of work and sees what '
-      + 'was done and its cost.',
-    source: `${BRIEF}, customers.idealCustomerObjection` },
-    ...ownScreens().map((s) => ({ say: `A real screen of the product, with `
-      + `made-up demo data: ${s.shows}`,
-    source: 'docs/briefs/site-v3-client/screens/marketing/screens.json' }))] };
+    audience: [{ say: audience, source: `${BRIEF}, products` }],
+    pain: (facts.pain ?? []).map((p) => ({ ...p,
+      say: p.say.replace(MARKETING_ONLY, '') })),
+    offers: covers(body.snapshot?.business ?? '')
+      .filter((o) => o.say.startsWith(`${OWN.business} `)),
+    proof: [...pageFacts(OWN.product),
+      ...ownScreens(OWN.product).map((s) => ({ say: 'A real screen of the '
+        + `product, with made-up demo data: ${s.shows}`,
+      source: s.file }))] };
+}
+
+const NAMES = /MubinFlow - [A-Z][A-Za-z ]*[a-z]/g;
+const ours = (line) => (line.match(NAMES) ?? [])
+  .every((n) => n.startsWith(OWN.business));
+
+/** The signed brief read for one product alone (4yy): our other
+ * products are taken out of what the social seats are told. */
+export function oneProduct(read, name = OWN.business) {
+  return { ...read, sector: String(read.sector ?? '').split(':')[0],
+    claimRules: [...(read.claimRules ?? []).filter(ours),
+      `Every piece of this set is about ${name}: no other product of `
+      + 'ours is named, shown or hinted at'] };
 }
 
 /** Opens the order in `records` through the flow's own doors. */
@@ -84,12 +106,12 @@ export async function openOwnOrder(records) {
   const { client, order: id, business, goals, count, perPeriod } = OWN;
   await ws.openSocialOrder(records, { client, order: id, business, count,
     perPeriod, oneByOne: true, ownOrder: true, regulated: false });
-  const read = briefOfBody(body, client);
+  const read = oneProduct(briefOfBody(body, client));
   const from = { ...read, ...offerOf(body),
     facts: ownFacts(read.facts, body) };
   await ws.confirmSocialBrief(records, client, id, { ...from, business,
     goals, days: [] });
   await records.put('social-brand', `${client}/${id}`,
     // our own wordmark and filed product screens, for the designed pieces
-    { ...ownBrand(), ...brandFrom(business, order.brand.colours) });
+    { ...ownBrand(OWN.product), ...brandFrom(business, order.brand.colours) });
 }

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gateClientText } from './owner-terms-gate.mjs';
+import { oneProductOnly } from './one-product.mjs';
 import { gateDesign } from './social-order-design.mjs';
 
 const DAY = 86_400_000;
@@ -41,6 +42,6 @@ export function gateCopy(w) {
   gateClientText(w.caption.en, 'post-copy');
   gateClientText(w.caption.ar, 'post-copy');
   gateDesign(w.design);
-  return w;
+  return oneProductOnly(w);
 }
 

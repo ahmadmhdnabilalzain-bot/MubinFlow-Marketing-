@@ -1,5 +1,5 @@
 // Our own social order, opened by its intake and run to delivery on
-// stand-ins (nothing spent): four named pieces one at a time, one
+// stand-ins (nothing spent): three named pieces one at a time, one
 // comment, one changed script, no payment or publisher needed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,7 +29,7 @@ test('the writer is told the colours, the offer and the rules', async () => {
   await openOwnOrder(records);
   const { brief } = await records.get('social-facts',
     'mubinflow-social-1/mubinflow-social-1');
-  assert.match(brief.offer, /MubinFlow - Marketing covers everything/);
+  assert.match(brief.offer, /MubinFlow - Insurance Brokers covers everything/);
   assert.ok(brief.claimRules.length > 0);
   assert.ok(!brief.mustNotSay.some((x) => /^Footer lines/.test(x)));
   assert.equal((await briefWithBrand(records, 'mubinflow-social-1',
@@ -41,7 +41,7 @@ test('the order runs from intake to delivery on stand-ins', () => {
     'tools/social-order-rehearsal.mjs'], { cwd: root, encoding: 'utf8',
     timeout: 280_000 });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.match(r.stdout, /p2 carousel approved, 8 file/);
+  assert.match(r.stdout, /p1 carousel approved, 8 file/);
   assert.match(r.stdout, /voice line now: One team, and you approve it/);
   assert.match(r.stdout, /stops with "review held \(4ts\)"/);
 });
