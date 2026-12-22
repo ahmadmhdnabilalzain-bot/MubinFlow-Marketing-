@@ -3,18 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import './lib/ts-load.mjs';
+import { C, O, orderIn } from './lib/social-lang-cases.mjs';
 import { filmLanguageFaults, languagesOf, onlyAsked }
   from './lib/social-languages.mjs';
 import { gateCopy } from './lib/social-order-text.mjs';
-const { OWN, openOwnOrder } = await import('./lib/social-own-order.mjs');
-const { socialOrderWiring } = await import(
-  './lib/social-order-wiring.mjs');
-const { standIns } = await import('./lib/social-rehearsal-standins.mjs');
-const { fileRecords } = await import(
-  '../packages/worker-service/src/records.ts');
 const { ownScreens } = await import('./lib/social-own-brand.mjs');
 const { guidesFor } = await import('./lib/social-guides.mjs');
 const { rulesFor, loopWriter } = await import('./lib/social-loop.mjs');
@@ -22,7 +14,6 @@ const { layoutTask } = await import('./lib/social-layout-brief.mjs');
 const { designFaults, normaliseDesign } = await import(
   './lib/social-design-spec.mjs');
 
-const { client: C, order: O } = OWN;
 const FORMS = ['a post (kind post)', 'a carousel (kind carousel)',
   'a reel with `motion`', 'a reel with `film`'];
 const NO_ARABIC = /arabic|[\u0600-\u06FF]/i;
@@ -31,36 +22,12 @@ const NO_ARABIC = /arabic|[\u0600-\u06FF]/i;
  * seams on the stand-ins; `languages` undefined is a silent brief. */
 async function made(languages, mix = { static: 1, carousel: 1, motion: 1,
   cinematic: 1 }) {
-  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'lang-'));
-  const records = fileRecords(path.join(folder, 'records'));
-  await openOwnOrder(records);
-  const key = `${C}/${O}`;
-  if (languages) {
-    const f = await records.get('social-facts', key);
-    await records.put('social-facts', key, { ...f,
-      brief: { ...f.brief, languages } });
-    // no filed screen has an Arabic twin: an Arabic order shows none
-    const b = await records.get('social-brand', key);
-    await records.put('social-brand', key, { ...b, screens: [] });
-  }
-  const fakes = standIns();
-  const gate = [];
-  const { ports } = await socialOrderWiring({ records, base: folder,
-    jobsRoot: path.join(folder, 'jobs'), model: 'stand-in',
-    agents: fakes.agents, pictures: fakes.pictures, motion: fakes.motion,
-    genPorts: async () => fakes.film, describe: fakes.describe,
-    arabicGate: async (lines) => { gate.push(lines.length);
-      return { approved: true, lines, record: {} }; },
-    catalogue: 'CATALOGUE', designer: fakes.designer });
-  process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
-  const count = Object.values(mix).reduce((a, x) => a + x, 0);
-  const set = await ports.makeSet(C, O, count, '2026-12-23T06:00:00Z',
-    '2026-12-28', mix);
-  assert.equal(set.ok, true, set.message);
-  const sent = await ports.deliver(C, O, set.pieces);
+  const r = await orderIn(languages);
+  const pieces = await r.make(mix);
+  const sent = await r.ports.deliver(C, O, pieces);
   assert.equal(sent.ok, true, sent.message);
-  const all = fs.readdirSync(folder, { recursive: true }).map(String);
-  return { pieces: set.pieces, gate, all };
+  const all = fs.readdirSync(r.folder, { recursive: true }).map(String);
+  return { pieces, gate: r.gate, all };
 }
 
 const arFiles = (r) => r.all.filter((f) => /-ar(-\w+)?\.|\.arabic/.test(f));
@@ -148,3 +115,16 @@ test('English takes every screen; Arabic only those with a twin', () => {
   assert.ok(en.every((s) => !s.fileAr));
   assert.deepEqual(ownScreens('Insurance Brokers', ['en', 'ar']), []);
 });
+
+test('our own Arabic order files no screen without an Arabic twin',
+  async () => {
+    const r = await orderIn(['en', 'ar']);
+    const facts = JSON.stringify(await r.records.get('social-facts',
+      `${C}/${O}`));
+    const brand = await r.records.get('social-brand', `${C}/${O}`);
+    assert.deepEqual(brand.screens, []);
+    assert.doesNotMatch(facts, /A real screen of the/);
+    const en = await orderIn();
+    assert.ok((await en.records.get('social-brand', `${C}/${O}`))
+      .screens.length > 0);
+  });

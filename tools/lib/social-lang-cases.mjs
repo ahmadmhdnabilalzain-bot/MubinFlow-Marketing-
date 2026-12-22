@@ -16,16 +16,8 @@ export const { client: C, order: O } = OWN;
 export async function orderIn(languages, tweak = () => {}) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'lang-'));
   const records = fileRecords(path.join(folder, 'records'));
-  await openOwnOrder(records);
-  const key = `${C}/${O}`;
-  if (languages) {
-    const f = await records.get('social-facts', key);
-    await records.put('social-facts', key, { ...f,
-      brief: { ...f.brief, languages } });
-    // no filed screen has an Arabic twin: an Arabic order shows none
-    const b = await records.get('social-brand', key);
-    await records.put('social-brand', key, { ...b, screens: [] });
-  }
+  // opened through the flow with these languages: brand and facts too
+  await openOwnOrder(records, languages);
   const fakes = standIns();
   tweak(fakes);
   const gate = [];
@@ -46,5 +38,5 @@ export async function orderIn(languages, tweak = () => {}) {
   };
   const written = (id) => JSON.parse(fs.readFileSync(path.join(folder,
     'pieces', C, O, `${id}.json`), 'utf8'));
-  return { folder, ports, fakes, gate, make, written };
+  return { folder, records, ports, fakes, gate, make, written };
 }

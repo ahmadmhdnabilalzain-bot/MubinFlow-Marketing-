@@ -43,6 +43,7 @@ export function ownScreens(product, languages = languagesOf()) {
   });
 }
 
-export const ownBrand = (product) => ({ name: fullName(product),
-  product, wordmark: ownWordmark(), screens: ownScreens(product),
+export const ownBrand = (product, languages) => ({ name: fullName(product),
+  product, wordmark: ownWordmark(),
+  screens: ownScreens(product, languages),
   colours: { ground: '#10151c', ink: '#f4f6f8', accent: '#f7c948' } });

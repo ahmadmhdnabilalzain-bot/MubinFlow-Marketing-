@@ -70,7 +70,7 @@ const MARKETING_ONLY = /;? ?the client approves every piece of work[^.;]*/g;
 
 /** The brief's facts for the one product: what it covers, what its page
  * in the signed copy says it does, and its real screens. */
-export function ownFacts(facts, body) {
+export function ownFacts(facts, body, languages) {
   const { audience } = setOf(OWN.product);
   return { ...facts,
     audience: [{ say: audience, source: `${BRIEF}, products` }],
@@ -79,7 +79,8 @@ export function ownFacts(facts, body) {
     offers: covers(body.snapshot?.business ?? '')
       .filter((o) => o.say.startsWith(`${OWN.business} `)),
     proof: [...pageFacts(OWN.product),
-      ...ownScreens(OWN.product).map((s) => ({ say: 'A real screen of the '
+      ...ownScreens(OWN.product, languages).map((s) => ({
+        say: 'A real screen of the '
         + `product, with made-up demo data: ${s.shows}`,
       source: s.file }))] };
 }
@@ -97,7 +98,7 @@ export function oneProduct(read, name = OWN.business) {
 }
 
 /** Opens the order in `records` through the flow's own doors. */
-export async function openOwnOrder(records) {
+export async function openOwnOrder(records, languages) {
   const ws = await import(
     '../../packages/worker-service/src/social-order-store.ts');
   const { briefOfBody } = await import(
@@ -108,10 +109,12 @@ export async function openOwnOrder(records) {
     perPeriod, oneByOne: true, ownOrder: true, regulated: false });
   const read = oneProduct(briefOfBody(body, client));
   const from = { ...read, ...offerOf(body),
-    facts: ownFacts(read.facts, body) };
+    ...(languages ? { languages } : {}),
+    facts: ownFacts(read.facts, body, languages) };
   await ws.confirmSocialBrief(records, client, id, { ...from, business,
     goals, days: [] });
   await records.put('social-brand', `${client}/${id}`,
     // our own wordmark and filed product screens, for the designed pieces
-    { ...ownBrand(OWN.product), ...brandFrom(business, order.brand.colours) });
+    { ...ownBrand(OWN.product, languages),
+      ...brandFrom(business, order.brand.colours) });
 }
