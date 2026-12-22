@@ -28,7 +28,7 @@ const say = (s) => process.stdout.write(`${s}\n`);
 const file = seedStage(out);
 const picture = await standInPicture(out);
 const flow = await import('./visual-flow.mjs');
-const draft = stub ? (await import('./live/web-reach-stage/stub.mjs')).draft
+const draft = stub ? (await import('./live/site-design-stub.mjs')).draft
   : claudeAsk;
 const makers = makersFor({ live: true, ask: stepAsk(draft),
   ...(stub ? { arabicGate: standInGate } : {}),
