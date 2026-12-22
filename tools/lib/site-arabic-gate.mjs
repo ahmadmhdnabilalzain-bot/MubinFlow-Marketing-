@@ -2,6 +2,7 @@
 // 4qg, 4mn): the Arabic editor and a second reviewer, both Claude, with
 // the writer seat repairing. Never Gemini. The corrected lines come back.
 import fs from 'node:fs';
+import { standingOf } from './site-gate-again.mjs';
 
 export const standInPageGate = async (lines) =>
   ({ approved: true, lines, models: ['stand-in'] });
@@ -21,6 +22,7 @@ export function livePageGate({ root, jobNumber, jobsRoot, brand }) {
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor) });
     return { approved: r.approved, lines: r.lines,
-      heldBecause: r.record.heldBecause };
+      heldBecause: r.record.heldBecause,
+      ...(r.approved ? {} : { standing: standingOf(r.record) }) };
   };
 }
