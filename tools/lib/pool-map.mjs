@@ -51,16 +51,24 @@ export function walkKnowledge(root) {
   return out.sort();
 }
 
+/** Does a rule's `match` cover a source? A pack's own path covers only
+ * whole names below it. This runs for every rule against every source,
+ * so the prefix is tried first and nothing is built. */
+function covers(match, rel) {
+  if (!rel.startsWith(match)) return false;
+  if (rel.length === match.length) return true;
+  const next = rel[match.length];
+  return next === "/" || next === "." || match.endsWith("/")
+    || !match.startsWith("skills/");
+}
+
 /** The rule of a source: the longest `match` that covers it. */
 export function ruleFor(sources, rel) {
   let best = null;
   const rank = (r) => r.match.length * 2 + (r.pattern ? 1 : 0);
   for (const r of sources) {
-    const under = r.match.endsWith("/") || !r.match.startsWith("skills/");
-    const ok = rel === r.match || (under ? rel.startsWith(r.match)
-      : rel.startsWith(`${r.match}/`) || rel.startsWith(`${r.match}.`));
-    if (ok && (!r.pattern || new RegExp([].concat(r.pattern).join(""))
-        .test(rel))
+    if (covers(r.match, rel)
+      && (!r.pattern || new RegExp([].concat(r.pattern).join("")).test(rel))
       && (!best || rank(r) > rank(best))) best = r;
   }
   return best;
