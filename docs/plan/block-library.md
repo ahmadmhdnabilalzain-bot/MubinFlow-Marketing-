@@ -52,8 +52,7 @@ beat them on number of designs.
 
 The design seat names one (`"direction"`), else it is read from the
 picked concept (`blocks/direction.mjs`), never at random. It picks each
-block's composition, the heading faces and the studio of the material
-pictures.
+block's composition and the heading faces.
 
 | Direction | Headings, Latin / Arabic | Composition |
 | --- | --- | --- |
@@ -61,11 +60,29 @@ pictures.
 | editorial | Fraunces / Amiri | spreads, rules, large pictures |
 | cinematic | Bricolage / Noto Kufi Arabic | dark stage, full bleed |
 
-Material pictures are solids ray-marched in code (`material.mjs`,
-`solids.mjs`) in the theme's colours: no model, no download. They add
-some seconds to a build. `object` turns the order's `productModel.file`
-(.glb) with the existing `ar-viewer`, else shows the tilted screen.
-Product pages composed in code set a list section in its block.
+A page declares at most that one heading pair beside the text pair: one
+filed subset each, checked byte for byte (`site-fonts.mjs`,
+`displayFaults`).
+
+## Tile pictures
+
+Every thing in a picture has a plain reason to be there, so nothing is
+drawn to fill a place. A tile's picture is, in this order:
+
+1. the client's own filed picture, named as the tile (`price-list.png`);
+2. one the paid picture step (`website-visuals`) made for the tile's
+   English words, filed as `tile-<hash>.png`;
+3. none: the tile is set in type (`blocks/type.css`).
+
+The build writes what is still wanted to `shot-list.json`
+(`blocks/shots.mjs`). Before a first build the step reads the filed
+copy's list sections instead. It makes at most six a run, each a paid
+call with its own review under the order's spend rule; the writer must
+name who, the moment, the thing and why, from the tile's words.
+
+`object` turns the order's `productModel.file` (.glb) with the existing
+`ar-viewer`, else shows the tilted screen. Product pages composed in code
+set a list section in its block.
 
 ## The blocks and how an order reaches them
 
@@ -119,5 +136,8 @@ The design seat was a stand-in: no model was called.
 - Contact, about, legal, the staged home and the single-page maker do
   not use these blocks.
 - Scroll motion depends on the browser; others get the still layout.
-- The material is abstract solids, not the client's own photographs.
+- No real picture run has made a tile picture: stand-ins only, and the
+  layouts were judged with the repository's product posters.
+- A second round of tiles is made only when the picture step runs again
+  after a build.
 - Next by gap: card rows, gallery, logo wall, team, forms, charts.
