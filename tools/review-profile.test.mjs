@@ -17,6 +17,8 @@ import { marketingEmptyDossier }
 import {
   briefWithProfile, changeDossier, readDossier, remember,
 } from './lib/client-dossier.mjs';
+import { marketingDossierOfIntake }
+  from '../packages/contract/src/marketing-dossier-intake.ts';
 import { fileDocument } from './lib/document-sheet.mjs';
 import { briefWith, keepReading, readBook }
   from './lib/client-wishes.mjs';
@@ -199,4 +201,30 @@ test('a newer copy under one name still retires the older', () => {
   d = add(d, fact('Old', { source: { kind: 'document', ref: 'doc-1' } }));
   d = marketingDossierDocument(d, doc('doc-2'));
   assert.deepEqual(says(d), []);
+});
+
+test('one product: the same words with and without its name are one line',
+  () => {
+    const d = add(add(empty(),
+      fact('Tower managers', { area: 'buyer', product: 'Lockers' }),
+      fact('A guard signs', { area: 'today' })),
+    fact('Tower managers', { area: 'buyer' }),
+    fact('A guard signs', { area: 'today', product: 'Lockers' }));
+    assert.equal(d.facts.length, 2);
+  });
+
+test('held lines strung together are not a new line', () => {
+  const d = add(add(empty(), fact('Tower managers'),
+    fact('Office managers')), fact('Office managers; Tower managers'));
+  assert.equal(d.facts.length, 2);
+});
+
+test('an earlier chat read again files only what the client typed', () => {
+  const at = AT;
+  const facts = marketingDossierOfIntake({ turns: [
+    { from: 'client', text: 'Here is our sheet.', at },
+    { from: 'client', text: '[the client uploaded a.txt: one morning]', at }],
+  uploads: [1], floor: { offer: { value: 'Installed in one morning' } } },
+  { kind: 'chat', ref: 'c' });
+  assert.deepEqual(facts, []);
 });

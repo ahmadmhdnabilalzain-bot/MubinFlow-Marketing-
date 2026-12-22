@@ -6,7 +6,7 @@ import {
 } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAddressesIn, marketingIntakeChat,
+  marketingAddressesIn, marketingIntakeChat, marketingProfileKeep,
   marketingWithoutRemoved,
 } from "../../../src/marketing";
 import { CLIENT, scriptedWith, verdicts, YES } from "./intake-chat-kit";
@@ -50,5 +50,26 @@ describe("a document the client removed", () => {
     const port = { read: async () => d, keep: async () => {} };
     const got = await marketingWithoutRemoved(port, st as never);
     expect(got.uploads[0]!.summary).not.toContain("Trays");
+  });
+});
+
+describe("what the agent reads out of a file", () => {
+  it("is not filed as the client's own words", async () => {
+    const kept: string[] = [];
+    const port = { read: async () => marketingEmptyDossier(CLIENT),
+      keep: async (_c: string, f: { say: string }[]) => {
+        kept.push(...f.map((x) => x.say));
+      } };
+    const st = { client: CLIENT, service: "website", turns: [
+      { from: "client", text: "Here is our sheet. We sell lockers.", at: AT },
+      { from: "client", text: "[the client uploaded a.txt: a long note",
+        at: AT },
+      { from: "client", text: "installed in one morning with one socket]",
+        at: AT },
+    ], uploads: [{ ref: "f-1", name: "a.txt", read: true }], floor: {
+      offer: { value: "Lockers installed in one morning with one socket" },
+      buyer: { value: "We sell lockers" } } };
+    await marketingProfileKeep(port, st as never);
+    expect(kept).toEqual(["We sell lockers"]);
   });
 });

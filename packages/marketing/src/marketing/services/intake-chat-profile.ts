@@ -1,6 +1,7 @@
 // The intake and the client's one profile (LEDGER 4zq): a chat starts
 // from what the profile holds, shows it and asks if it still stands,
 // never asks it again, and files what the client gives back into it.
+import { marketingToldCut } from "./told-cut";
 import {
   marketingDossierArea,
   marketingDossierBlock, marketingDossierFor, marketingDossierOfIntake,
@@ -98,7 +99,8 @@ function answerOf(says: string[]): string {
     }
     kept.push(say);
   }
-  return marketingChatClean(kept.join("; ")).slice(0, HELD);
+  // one line longer than an answer holds is told as shortened
+  return marketingToldCut(marketingChatClean(kept.join("; ")), HELD);
 }
 
 /** The floor answers the profile already holds for this service. */
@@ -173,9 +175,8 @@ prior?: MarketingIntakeChatState): Promise<string | undefined> {
   const product = marketingChatProduct(st, d);
   const from = { kind: "chat" as const,
     ref: `the ${st.service} intake chat` };
-  const of = (s: MarketingIntakeChatState) => marketingDossierOfIntake(
-    { ...s, floor: Object.fromEntries(Object.entries(s.floor)
-      .filter(([k]) => !s.prefilled?.[k])) }, from);
+  const of = (s: MarketingIntakeChatState) =>
+    marketingDossierOfIntake(s, from);
   // only what the client says in this turn may bring a removed line back
   const before = new Set(prior ? of(prior).map((f) => `${f.area}|${f.say}`)
     : []);

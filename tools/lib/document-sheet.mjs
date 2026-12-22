@@ -110,7 +110,9 @@ const PAGE = (who, words) => 'This is a web page whose address the client '
   + 'the client\'s own business. If it is another\'s (a rival, a site they '
   + 'like), answer no facts and say so in `leftOut`.\n'
   + `The client: ${data(who || 'not named yet')}\n`
-  + `What they wrote with the address: ${data(words || 'nothing')}\n`;
+  + `What they wrote with the address: ${data(words || 'nothing')}\n`
+  + 'What they wrote only tells whose page it is: write no fact from it, '
+  + 'it is filed from their chat. Write facts from the page alone.\n';
 
 async function oneChunk(ask, name, chunk, doc, kind, about) {
   const leftOut = [];

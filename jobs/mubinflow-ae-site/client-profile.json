@@ -765,247 +765,247 @@
   {
    "id": "f64-mxz56k7y",
    "area": "buyer",
+   "key": "positioning-buyer",
    "say": "The owner or manager of a UAE business in a sector we build for; decides: The owner or the manager; wants: Everything their trade needs covered, with less documentation and manual work",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "key": "positioning-buyer"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f65-mxz56k7y",
    "area": "today",
    "say": "Different systems for different parts of the same work",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f66-mxz56k7y",
    "area": "cost",
    "say": "Documentation and manual work that eat the team's time",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f67-mxz56k7y",
    "area": "difference",
    "say": "A complete solution built for one sector, instead of separate modules to join up",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f68-mxz56k7y",
    "area": "difference",
    "say": "We study the sector's requirements first, so one system covers them and there are no different systems to keep",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f69-mxz56k7y",
    "area": "difference",
    "say": "Less documentation and manual work, because more is automated",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f70-mxz56k7y",
    "area": "not-yet",
    "say": "Name no rival, and never say the only or the first",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f71-mxz56k7y",
    "area": "buyer",
+   "product": "Insurance Brokers",
+   "key": "positioning-buyer",
    "say": "The owner or manager of a UAE insurance brokerage; decides: The owner or the manager; wants: To run the whole brokerage with less paperwork and less manual work",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers",
-   "key": "positioning-buyer"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f72-mxz56k7y",
    "area": "today",
+   "product": "Insurance Brokers",
    "say": "Many brokerages run a separate quotation system, a CRM and an ERP that are not linked",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f73-mxz56k7y",
    "area": "today",
+   "product": "Insurance Brokers",
    "say": "Their clients usually have no app: only the company has a system",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f74-mxz56k7y",
    "area": "cost",
+   "product": "Insurance Brokers",
    "say": "Paperwork and manual work to carry the same work between systems that are not linked",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f75-mxz56k7y",
    "area": "difference",
+   "product": "Insurance Brokers",
    "say": "Quotations, CRM, finance and HR in one system with different access, instead of separate systems to join up",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f76-mxz56k7y",
    "area": "difference",
+   "product": "Insurance Brokers",
    "say": "Less paperwork and less manual work, because more of it is automated",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f77-mxz56k7y",
    "area": "difference",
+   "product": "Insurance Brokers",
    "say": "The brokerage's customers get their own separate app, unlike today when only the company has a system: individuals with their family, companies with their fleet",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f78-mxz56k7y",
    "area": "not-yet",
+   "product": "Insurance Brokers",
    "say": "The customer app is not on an app store",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f79-mxz56k7y",
    "area": "not-yet",
+   "product": "Insurance Brokers",
    "say": "Say many brokerages, never a number and never a named rival",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f80-mxz56k7y",
    "area": "product",
+   "product": "Marketing",
    "say": "MubinFlow - Marketing is a complete system for a company's marketing work, from social posts and ads to logos, websites and search content. Built for UAE businesses of every size, the system works in Arabic and English. Its screens bring planned content and creative ideas into one place.",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "brief",
     "ref": "jobs/mubinflow-ae-site/docs/website-copy.json, /marketing"
    },
-   "product": "Marketing"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f81-mxz56k7y",
    "area": "product",
+   "product": "Marketing",
    "say": "The MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "brief",
     "ref": "jobs/mubinflow-ae-site/docs/website-copy.json, /marketing"
    },
-   "product": "Marketing"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f82-mxz56k7y",
    "area": "product",
+   "product": "Marketing",
    "say": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in smart assistants' answers). You approve every piece before it is used. You also see what was done and its cost. Press Start MubinFlow - Marketing to open the app and begin working on your company's marketing.",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "brief",
     "ref": "jobs/mubinflow-ae-site/docs/website-copy.json, /marketing"
    },
-   "product": "Marketing"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f83-mxz56k7y",
    "area": "brand",
+   "key": "tone",
    "say": "Amendment 2: a big, ambitious, international technology company; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart', never as the emphasis (Amendment 12).",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "brief",
     "ref": "the signed client brief"
    },
-   "key": "tone"
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f84-mxz56k7y",
    "area": "refusal",
    "say": "No claim of compliance, certification or regulator acceptance.",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER, rule for everyone"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f85-mxz56k7y",
    "area": "refusal",
    "say": "Never mix the two products in one piece.",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4yy"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   },
   {
    "id": "f86-mxz56k7y",
    "area": "link",
    "say": "mubinflow.ae",
-   "at": "2026-12-22T20:14:07.582Z",
    "source": {
     "kind": "owner",
     "ref": "the site order"
-   }
+   },
+   "at": "2026-12-22T20:14:07.582Z"
   }
  ],
  "documents": [
@@ -1043,5 +1043,33 @@
    }
   }
  ],
- "approved": []
+ "approved": [
+  {
+   "id": "social/mubinflow-social-1/p1",
+   "product": "Insurance Brokers",
+   "service": "social content",
+   "order": "mubinflow-social-1",
+   "say": "Piece 1: one team, one place. Warmer light.",
+   "kind": "approved",
+   "at": "2026-12-23T06:03:00.000Z"
+  },
+  {
+   "id": "social/mubinflow-social-1/p2",
+   "product": "Insurance Brokers",
+   "service": "social content",
+   "order": "mubinflow-social-1",
+   "say": "Piece 2: one team, one place.",
+   "kind": "approved",
+   "at": "2026-12-23T06:05:00.000Z"
+  },
+  {
+   "id": "social/mubinflow-social-1/p3",
+   "product": "Insurance Brokers",
+   "service": "social content",
+   "order": "mubinflow-social-1",
+   "say": "Piece 3: one team, one place.",
+   "kind": "approved",
+   "at": "2026-12-23T06:07:00.000Z"
+  }
+ ]
 }

@@ -21,13 +21,18 @@ const AREA: Record<string, MarketingDossierArea> = {
 /** A field that is kept per client, or null when it is of the order. */
 export const marketingDossierArea = (field: string) => AREA[field] ?? null;
 
+import {
+  marketingDossierOwnWords, type MarketingDossierChatSaid,
+} from "./marketing-dossier-own.ts";
+
 type Value = { value?: unknown };
 type Line = { say: string; source?: string };
 type Positioned = { buyer?: { who?: string; decides?: string;
   wants?: string }; today?: Line[]; cost?: Line[]; difference?: Line[];
   proof?: Line[]; notYet?: Line[] };
 
-export type MarketingDossierIntake = {
+export type MarketingDossierIntake = MarketingDossierChatSaid & {
+  prefilled?: Record<string, unknown> | undefined;
   floor?: Record<string, Value> | undefined;
   positioning?: Positioned | undefined;
   brandSource?: { kind?: string; colours?: { hex: string }[];
@@ -71,15 +76,17 @@ export function marketingDossierOfIntake(i: MarketingDossierIntake,
   const make = (area: MarketingDossierArea, say: string, key?: string):
   MarketingDossierNewFact => ({ area, say, key, product: from.product,
     source: { kind: from.kind, ref: from.ref } });
+  const theirs = marketingDossierOwnWords(i);
   const floor = Object.entries(i.floor ?? {}).flatMap(([field, v]) => {
     const area = marketingDossierArea(field);
     const say = typeof v?.value === "string" ? v.value.trim() : "";
     return area && say && say.toLowerCase() !== "none"
       ? [make(area, say, field)] : [];
   });
-  return [...floor,
+  const said = [...floor.filter((f) => !i.prefilled?.[f.key ?? ""]),
     ...(i.sectorWords ? [make("business", i.sectorWords, "sector")] : []),
-    ...(i.positioning ? positioned(i.positioning, make) : []),
+    ...(i.positioning ? positioned(i.positioning, make) : [])];
+  return [...said.filter((f) => theirs(f.say)),
     ...(i.brandSource ? branded(i.brandSource, make) : []),
     ...(i.benchmarks ?? []).map((b) => make("answer",
       `Likes ${b.url ?? b.handle ?? "a named reference"}: ${b.like}`))];

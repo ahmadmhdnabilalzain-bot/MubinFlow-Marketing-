@@ -51,7 +51,9 @@ const bothAreWho = (a: { area: string; say: string },
 const repeats = (d: MarketingDossier, x: MarketingDossierFact,
   f: MarketingDossierNewFact) => x.area === f.area
   && (bothAreWho(x, f) || x.product === f.product || !x.product
-    && x.products?.includes(f.product ?? "") === true)
+    && x.products?.includes(f.product ?? "") === true
+    // with one product, its lines and the business's are the same book
+    || d.products.length < 2 && (!x.product || !f.product))
   && marketingSameLine(x.say, f.say, d.products);
 
 /** A line the client removed or replaced, by product, area and words,
@@ -93,8 +95,16 @@ function join(d: MarketingDossier, x: MarketingDossierFact,
 
 type Step = { row: MarketingDossierFact | null; changed: boolean };
 
+// an answer that only strings held lines together says nothing new
+const restates = (d: MarketingDossier, f: MarketingDossierNewFact) => {
+  const parts = f.say.split("; ").filter(Boolean);
+  return parts.length > 1 && parts.every((say) => d.facts.some((x) =>
+    marketingDossierLive(x) && repeats(d, x, { ...f, say })));
+};
+
 function addOne(d: MarketingDossier, f: MarketingDossierNewFact,
   at: string): Step {
+  if (restates(d, f)) return { row: null, changed: false };
   const held = d.facts.find((x) => marketingDossierLive(x)
     && repeats(d, x, f));
   if (held) return { row: null, changed: join(d, held, f) };
