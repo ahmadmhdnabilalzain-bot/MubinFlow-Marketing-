@@ -154,7 +154,8 @@ export async function genFilmPorts(o) {
   return {
     /** The order's cap and what it has spent, for the film's spend
      * check before anything is made (4wi); a dub's price by seconds. */
-    budget: async () => ({ noLimit: o.capUsd === null, capUsd: readCap(jobDir(o.jobsRoot, o.job)),
+    budget: async () => ({ noLimit: o.capUsd === null,
+      capUsd: readCap(jobDir(o.jobsRoot, o.job)),
       spentUsd: spentUsd(readUsage(jobDir(o.jobsRoot, o.job))),
       dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
     animatic: (shots, out) => vt.animatic(shots, out,
@@ -229,8 +230,9 @@ export async function genFilmPorts(o) {
         const op = planned(planRestyleOp(m, check, { ...a, prompt: text }));
         const room = readCap(jobDir(o.jobsRoot, o.job))
           - spentUsd(readUsage(jobDir(o.jobsRoot, o.job)));
-        if (o.capUsd !== null && op.cost / 1e6 > room) throw new Error('the clip costs '
-          + `${(op.cost / 1e6).toFixed(2)} USD and the order has `
+        if (o.capUsd !== null && op.cost / 1e6 > room) throw new Error(
+          'the clip costs ' + `${(op.cost / 1e6).toFixed(2)} USD and the `
+          + 'order has '
           + `${room.toFixed(2)} USD left`);
         const got = await send('social-film-restyle', op);
         return { content: Buffer.from(got.files[0]), files: [],
