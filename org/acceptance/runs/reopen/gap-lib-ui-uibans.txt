@@ -1,17 +1,39 @@
 filed: 2026-12-21
-ui-bans over the repo's lab/ and apps/ and this unit's built output
-$ node tools/check-ui-bans.mjs <live output of gap-lib-ui>
+ui-bans over the proof sheet output of gap-lib-ui
+$ node tools/check-ui-bans.mjs <sheet output>
+ui-bans: scanning 8 files
+ui-bans: scanned 8 of 8 files
+NEW <out>/actions-ar-dark.png.html [img-dims] 0 -> 9  13: <img> without width and height; 20: <img> without width and height; 31: <img> without width and height
+NEW <out>/actions-ar-dark.png.html [img-alt] 0 -> 9  13: <img> without alt; 20: <img> without alt; 31: <img> without alt
+NEW <out>/actions-ar-dark.png.html [spacing-scale] 0 -> 9  12: 10px is off the 4/8 scale; 19: 10px is off the 4/8 scale; 30: 10px is off the 4/8 scale
+NEW <out>/actions-ar-dark.png.html [img-size] 0 -> 9  13: image without width and height; 20: image without width and height; 31: image without width and height
+NEW <out>/actions-en-light.png.html [img-dims] 0 -> 9  13: <img> without width and height; 20: <img> without width and height; 31: <img> without width and height
+NEW <out>/actions-en-light.png.html [img-alt] 0 -> 9  13: <img> without alt; 20: <img> without alt; 31: <img> without alt
+NEW <out>/actions-en-light.png.html [spacing-scale] 0 -> 9  12: 10px is off the 4/8 scale; 19: 10px is off the 4/8 scale; 30: 10px is off the 4/8 scale
+NEW <out>/actions-en-light.png.html [img-size] 0 -> 9  13: image without width and height; 20: image without width and height; 31: image without width and height
+NEW <out>/charts-ar-dark.png.html [img-dims] 0 -> 13  13: <img> without width and height; 24: <img> without width and height; 35: <img> without width and height
+NEW <out>/charts-ar-dark.png.html [img-alt] 0 -> 13  13: <img> without alt; 24: <img> without alt; 35: <img> without alt
+NEW <out>/charts-ar-dark.png.html [spacing-scale] 0 -> 13  12: 10px is off the 4/8 scale; 23: 10px is off the 4/8 scale; 34: 10px is off the 4/8 scale
+NEW <out>/charts-ar-dark.png.html [img-size] 0 -> 13  13: image without width and height; 24: image without width and height; 35: image without width and height
+NEW <out>/charts-en-light.png.html [img-dims] 0 -> 13  13: <img> without width and height; 24: <img> without width and height; 35: <img> without width and height
+NEW <out>/charts-en-light.png.html [img-alt] 0 -> 13  13: <img> without alt; 24: <img> without alt; 35: <img> without alt
+NEW <out>/charts-en-light.png.html [spacing-scale] 0 -> 13  12: 10px is off the 4/8 scale; 23: 10px is off the 4/8 scale; 34: 10px is off the 4/8 scale
+NEW <out>/charts-en-light.png.html [img-size] 0 -> 13  13: image without width and height; 24: image without width and height; 35: image without width and height
+NEW <out>/feedback-ar-dark.png.html [img-dims] 0 -> 12  13: <img> without width and height; 24: <img> without width and height; 31: <img> without width and height
+NEW <out>/feedback-ar-dark.png.html [img-alt] 0 -> 12  13: <img> without alt; 24: <img> without alt; 31: <img> without alt
+NEW <out>/feedback-ar-dark.png.html [spacing-scale] 0 -> 12  12: 10px is off the 4/8 scale; 23: 10px is off the 4/8 scale; 30: 10px is off the 4/8 scale
+NEW <out>/feedback-ar-dark.png.html [img-size] 0 -> 12  13: image without width and height; 24: image without width and height; 31: image without width and height
+NEW <out>/feedback-en-light.png.html [img-dims] 0 -> 12  13: <img> without width and height; 24: <img> without width and height; 31: <img> without width and height
+NEW <out>/feedback-en-light.png.html [img-alt] 0 -> 12  13: <img> without alt; 24: <img> without alt; 31: <img> without alt
+NEW <out>/feedback-en-light.png.html [spacing-scale] 0 -> 12  12: 10px is off the 4/8 scale; 23: 10px is off the 4/8 scale; 30: 10px is off the 4/8 scale
+NEW <out>/feedback-en-light.png.html [img-size] 0 -> 12  13: image without width and height; 24: image without width and height; 31: image without width and height
+NEW <out>/layout-ar-dark.png.html [img-dims] 0 -> 15  13: <img> without width and height; 20: <img> without width and height; 31: <img> without width and height
+NEW <out>/layout-ar-dark.png.html [img-alt] 0 -> 15  13: <img> without alt; 20: <img> without alt; 31: <img> without alt
+NEW <out>/layout-ar-dark.png.html [spacing-scale] 0 -> 15  12: 10px is off the 4/8 scale; 19: 10px is off the 4/8 scale; 30: 10px is off the 4/8 scale
+NEW <out>/layout-ar-dark.png.html [img-size] 0 -> 15  13: image without width and height; 20: image without width and height; 31: image without width and height
+NEW <out>/layout-en-light.png.html [img-dims] 0 -> 15  13: <img> without width and height; 20: <img> without width and height; 31: <img> without width and height
+NEW <out>/layout-en-light.png.html [img-alt] 0 -> 15  13: <img> without alt; 20: <img> without alt; 31: <img> without alt
+NEW <out>/layout-en-light.png.html [spacing-scale] 0 -> 15  12: 10px is off the 4/8 scale; 19: 10px is off the 4/8 scale; 30: 10px is off the 4/8 scale
+NEW <out>/layout-en-light.png.html [img-size] 0 -> 15  13: image without width and height; 20: image without width and height; 31: image without width and height
+ui-bans: 8 files, 392 breaches, 32 new, 0 stale
 exit 1
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/feedback-en-ligh
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/feedback-en-ligh
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
-ui-bans: 8 files, 396 breaches, 36 new, 0 stale
-files under the unit's output: 16, of which pages/code: 8

@@ -95,35 +95,6 @@
   "due": "2026-12-23"
  },
  {
-  "id": "4ga",
-  "grade": "missing",
-  "unit": "U08",
-  "plan": [
-   "Price part enforced (flat 20%, rules-u08). Left: the creator",
-   "sign-up app, after the gate (4fv); the app sign-up page holds only",
-   "the client sign-up.",
-   "Next: W-TALENT-SIGNUP (running)"
-  ],
-  "files": [
-   "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
-  "id": "4gc",
-  "grade": "missing",
-  "unit": "U08",
-  "plan": [
-   "Price part enforced (20% of the shoot lines, rules-u08). Left:",
-   "the shooter sign-up app, after the gate (4fv).",
-   "Next: W-TALENT-SIGNUP (running)"
-  ],
-  "files": [
-   "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4gt",
   "grade": "partial",
   "unit": "U03",
@@ -137,24 +108,6 @@
    "tools/landed-blender-mastery.test.mjs"
   ],
   "due": "2026-12-23"
- },
- {
-  "id": "4he",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "Stored study is read, not searched (rivals.test). Still open: the",
-   "proposal needs [] and sits before the costing in onboarding.json.",
-   "Not closable by a worker: needing the costing makes a cycle for a",
-   "client who came by a proposal (client-brief needsWhen proposal;",
-   "cost-model needs generation-plan and production-plan, which need",
-   "client-brief). The lead decides how that client is modelled.",
-   "Next: FIX-PROPOSAL-COST: lead ruling in the brief"
-  ],
-  "files": [
-   "tools/rivals.test.mjs"
-  ],
-  "due": "2026-12-22"
  },
  {
   "id": "4hl",
@@ -415,9 +368,9 @@
   "grade": "partial",
   "unit": "w-g-ledger",
   "plan": [
-   "Retention days and kept copies are tested. The library",
-   "screen by month, platform and kind is absent: no 'library'",
-   "in apps/web/src."
+   "Data side done: marketingLibrary lists by month, platform and",
+   "kind (packages/marketing library.test). Still open: the screen,",
+   "whose look comes from our own design agents."
   ],
   "files": [
    "packages/contract/tests/marketing-product-kept.test.ts",
@@ -546,39 +499,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4si",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "owner-path acceptance run per rule; done gate in ledger-map",
-  "files": [
-   "org/ledger-map"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sj",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "reports name the real-phone gap; WebKit and mobile Chromium runs",
-  "files": [
-   "org/ledger-map"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sl",
-  "grade": "missing",
-  "unit": "launch-gate",
-  "plan": "per-service rival gate in launch-readiness; blind side-by-side",
-  "files": [
-   "docs/plan/launch-readiness.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sy",
   "grade": "missing",
   "unit": "W-Z",
@@ -641,7 +561,7 @@
   "files": [
    "tools/lib/pre-make.mjs"
   ],
-  "due": "2026-12-21",
+  "due": "2026-12-22",
   "added": "2026-12-20"
  },
  {
@@ -706,28 +626,6 @@
   "plan": "a report to the owner first; no code can test it",
   "files": [
    "LEDGER.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4vn",
-  "grade": "partial",
-  "unit": "W-DOOR-SPLIT",
-  "plan": "per-service rule cards, a check, live A/B; then Fable audit",
-  "files": [
-   "org/ledger-scope.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4vr",
-  "grade": "partial",
-  "unit": "W-ARABIC-GATE",
-  "plan": "arabic-gate runs under withScope('arabic-gate'), capped USD 15",
-  "files": [
-   "tools/lib/judging-hold.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -801,53 +699,6 @@
   "redatedBy": "4we"
  },
  {
-  "id": "4wb",
-  "grade": "partial",
-  "unit": "fix-self-serve",
-  "plan": "a 4wb self-serve exception kind in rival-gaps, logo rows moved",
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wc",
-  "grade": "partial",
-  "unit": "w-talent-signup",
-  "plan": "talent sign-up pages; client ordering of UGC and shoots off",
-  "files": [
-   "apps/web/src/app/join"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wd",
-  "grade": "partial",
-  "unit": "fix-self-serve",
-  "plan": "4wd exception kinds app-edits and studio-meetings; logo rows",
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wf",
-  "grade": "partial",
-  "unit": "fix-no-4k",
-  "plan": "no 4K in the export question; a 4K ask is made at 1920",
-  "files": [
-   "tools/lib/web-exports.mjs",
-   "org/intake/website.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4wh",
   "grade": "partial",
   "unit": "after-launch",
@@ -861,104 +712,6 @@
   "due": "2027-01-21",
   "added": "2026-12-21",
   "redatedBy": "4wh"
- },
- {
-  "id": "4wi",
-  "grade": "partial",
-  "unit": "parity-film-long",
-  "plan": [
-   "Reel films up to 60 s (standard 30-45 s) through the",
-   "film ask, spend capped and shown before making."
-  ],
-  "files": [
-   "tools/lib/social-genfilm-plan.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wk",
-  "grade": "partial",
-  "unit": "w-client-memory",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wl",
-  "grade": "partial",
-  "unit": "w-result-lessons",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wm",
-  "grade": "partial",
-  "unit": "w-social-calendar",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wn",
-  "grade": "partial",
-  "unit": "w-social-calendar",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wo",
-  "grade": "partial",
-  "unit": "w-capacity",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wp",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "Judged runs read no verdict made before the 4vx lift;",
-   "a test plants an old verdict and shows it is ignored."
-  ],
-  "files": [
-   "tools/lib/judging-hold.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
  },
  {
   "id": "4wq",
@@ -979,25 +732,12 @@
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "A one-at-a-time mode for the owner's test order: a",
-   "piece waits for approval or comments before the next."
+   "The one-at-a-time mode is built (social-one-by-one.test). Still",
+   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
+   "and the owner's order opened with oneByOne."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4ws",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "The 4wr test order publishes through connect-zernio;",
-   "a test shows no other publisher is wired."
-  ],
-  "files": [
-   "packages/connect-zernio/src/index.ts"
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
@@ -1012,20 +752,6 @@
   ],
   "files": [
    "tools/retrieval.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wu",
-  "grade": "partial",
-  "unit": "w-craft-pack",
-  "plan": [
-   "Craft files for CGI/VFX, sound, motion graphics and camera",
-   "ingested; step plans cite them; a test per slice."
-  ],
-  "files": [
-   "docs/briefs/w-craft-pack.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
@@ -1070,21 +796,7 @@
    "tools/lib/rival-gaps.mjs",
    "org/rival-gaps/logo.json"
   ],
-  "due": "2026-12-21",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wz",
-  "grade": "partial",
-  "unit": "w-ads-roi",
-  "plan": [
-   "Report shows cost per result, return and platform share;",
-   "14 after-sale rows to exception human-calls."
-  ],
-  "files": [
-   "packages/worker-service/src/ads-report.ts"
-  ],
-  "due": "2026-12-22",
+  "due": "2026-12-23",
   "added": "2026-12-21"
  },
  {

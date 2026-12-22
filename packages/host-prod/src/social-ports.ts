@@ -109,6 +109,7 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
     ...(seams.makePlan ? { makePlan: seams.makePlan } : {}),
     ...(seams.makeVideo ? { makeVideo: seams.makeVideo } : {}),
     ...(seams.checkScript ? { checkScript: seams.checkScript } : {}),
+    ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
     senior: seams.senior,
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,
@@ -148,6 +149,7 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
           || await confirmed(c, { id: o }),
         paid: hand?.paid === true || (pays.ok && pays.records.length > 0
           && order.state === "paid"),
+        ...(hand?.oneByOne ? { oneByOne: true } : {}),
         regulated: hand?.regulated ?? regulatedIn(prof.ok
           ? prof.record as never : undefined),
         count: hand?.count ?? (form ? piecesForPackage(form.package)

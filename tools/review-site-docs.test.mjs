@@ -16,8 +16,10 @@ import { metFromSources } from './lib/need-sources.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rsd-'));
 const many = (w, n = 45) => Array(n).fill(w).join(' ');
-const EN = (h) => `# ${h}\n\n${many('word')}\n\n## Part\n\n${many('word')}`;
-const AR = `# عنوان\n\n${many('كلمة')}\n\n## قسم\n\n${many('كلمة')}`;
+const EN = (h) => `# ${h}\n\n${many('word')}\n\n## Part\n\n${many('word')}`
+  + `\n\n## Next\n\n${many('word')}`;
+const AR = `# عنوان\n\n${many('كلمة')}\n\n## قسم\n\n${many('كلمة')}`
+  + `\n\n## تال\n\n${many('كلمة')}`;
 
 const FACTS = { client: 'Demo Clinic', sector: 'health',
   pages: ['Home', 'Contact'], live: [], notLive: [], stocked: false,

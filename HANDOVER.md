@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 23:38Z)
+## Current state (22 December, 00:27Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -41,29 +41,44 @@ docs/history/handover-archive.md (top).
 - SIGNED 22:57Z on that review through the flow's `step` command; the
   picked picture is filed; the client's own Privacy and Terms texts
   (English and Arabic) are filed with `legal`.
-- STOPPED at website-brief: v1 was returned by its review at 23:04Z
-  (USD 3.17). tools/lib/site-facts.mjs reads the first intake, not the
-  signed brief v9, so the Marketing page, the Vision and the footer were
-  missing. W-SITE-DOCS is fixing the source for all four documents; do
-  not run the other three before that is joined.
-- The source fix is written (claude/w-site-docs 2122e6851) and with its
-  reviewer (session_01VEtrwnSE6vSWh7WsFx9nwe, claude/w-review-site-docs).
-- Trial home page 1b548be61 was sent back at 23:24Z: it did not match
-  the picked picture, had an empty scroll band and printed order rules.
-- Two units sent back after review: w-accept-reopen (its WebGL check let
-  bad files through) and three of the lead's own fixes
-  (lead/fix-review-1, local worktree /home/user/fix-review).
-- Tests filled the disk with order copies in /tmp (29 GB, cleared); the
-  clean-up is in lead/fix-review-1. Run suites with their own TMPDIR.
-- NEXT after the fix: website-brief v2, measurement-plan,
-  arabic-brand-sheet, website-copy (each `make`), the client's approval,
+- website-brief v2 made, reviewed and SIGNED 23:59Z (USD 1.77). Its
+  code-filled rows still need: the Marketing screens in proof (the
+  signer bars them until then), "as filed" wording, repeated open items,
+  hand-off dates. W-SITE-DOCS fixes these and adds `firstScreen` to
+  website-copy; then a clean version for the client's approval.
+- measurement-plan v1 was RETURNED at 00:04Z by the account manager (10
+  points, USD 0.86): the code that fills it misses the reviewer's own
+  checklist. The reviewer session of the site documents fixes that
+  source, and checks arabic-brand-sheet and website-copy against their
+  reviewers' checklists before any paid run. A second review needs a
+  lift entry for measurement-plan version 2. The page guard is joined up
+  to 1c1ad1c51; join 7666a6b8a (claude/w-review-site-docs) next.
+- Home page first screen ACCEPTED by the lead at 77161e7f3 (it matches
+  the picked picture; shown to the owner). The sections below it were
+  sent back (flat stacks). W-SITE-BUILD keeps the home page; the other
+  six pages are W-SITE-PAGES (session_01VEtrwk7DZEPeKM8K2biM49,
+  claude/w-site-pages).
+- Joined at 4b5da48ca: page guard and firstScreen, card path 1 to 4 with
+  its review, the app's card path and director sign-off (review of the
+  sign-off still running), lead/fix-review-1, w-accept-reopen.
+- Full tools suite on f42d8b0f5: 45 red. The card path ones are green
+  since; video and caption files fail on tools this machine lacks (to be
+  proven in CI); six real ones are W-CARDS-4's (claude/w-suite-6).
+  Type check: 143 of 143 packages after a test fix.
+- ledger-map stays RED for 4qh (two-day cap): W-DEBT-A
+  (session_01VEtrwje1S3WWQecWDzH2vf) has it built, 6452fb2ac, and closes
+  three holes the lead found. W-DEBT-B
+  (session_01VEtrwmk9pr1C9zyuEixfXp) has the other open rules.
+- W-CARDS-APP proves a client order can walk from the concept to the
+  build with nobody present (stand-ins, PostgreSQL).
+- NEXT: the documents above (each `make`), the client's approval,
   the Arabic headline gate (it runs inside website-visuals), design and
   build. The client-app address for Marketing's Start is still open.
 - Reviews of this order are lifted one entry at a time (4yq): versions
-  31 to 33 of the concept and version 1 of website-brief are spent.
+  31 to 33 of the concept and 1 and 2 of website-brief are spent.
   Open: measurement-plan/account-manager, arabic-brand-sheet and
   website-copy/creative-director, all version 1. website-brief needs one
-  for version 2.
+  for version 3.
 - Joined and pushed with this file: cards 1 to 4 with their reviews,
   own-site-3, site documents and legal pages up to e2f63ce59, one
   client approval of three documents, client timeline, marketing

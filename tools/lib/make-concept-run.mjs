@@ -5,7 +5,7 @@
 // director's sign-off (our own site, LEDGER 4qp). A gate fault gets one
 // revision and a
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
-import { RuleBreach } from './model-door.mjs';
+import { askAgain } from './ask-again.mjs';
 import {
   FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
 } from './fresh-eyes.mjs';
@@ -68,14 +68,9 @@ async function ask(deps, step, job, task, system) {
 }
 
 /** The question, asked once more when its answer broke a rule it
- * carried: a run is never lost over one phrase of a judge's notes. */
-async function askJudge(deps, step, job, task, system) {
-  try { return await ask(deps, step, job, task, system); } catch (e) {
-    if (!(e instanceof RuleBreach)) throw e;
-    return ask(deps, step, job, `${task}\n\nYour last answer broke a `
-      + `rule. Say the same without it: ${e.faults.join('; ')}`, system);
-  }
-}
+ * carried; `verdict`: what the retry may not change (ask-again). */
+const askJudge = (deps, step, job, task, system, verdict) => askAgain(
+  (t) => ask(deps, step, job, t, system), task, verdict);
 
 /** The blind bench of the five against the owner's five, filed; the
  * record, or why the five are beaten. */
@@ -91,9 +86,11 @@ async function bench(job, five, deps, file, order) {
     landingConcepts: five } }), theirs);
   const { text: system } = buildSystem('creative-director');
   const task = benchTask(items, orderContext(order));
-  const r = await ask(deps, 'concept-bench', job, task, system);
-  const rec = benchRecord({ mapping, scores: parseScores(r.text,
-    Object.keys(mapping)), costUsd: r.costUsd, model: r.model ?? MODEL });
+  const scoresOf = (t) => parseScores(t, Object.keys(mapping));
+  const r = await askJudge(deps, 'concept-bench', job, task, system,
+    (t) => JSON.stringify(scoresOf(t)));
+  const rec = benchRecord({ mapping, scores: scoresOf(r.text),
+    costUsd: r.costUsd, model: r.model ?? MODEL });
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
   return rec;
@@ -125,7 +122,8 @@ async function distinctJudge(job, order, body, deps, file) {
   const call = deps.ask ?? claudeAsk;
   const rec = await judgeSet(five, (q) => withUsage({ job,
     step: 'concept-distinct', role: 'marketing-strategist',
-    service: 'website', root: deps.jobsRoot }, () => call(q)));
+    service: 'website', root: deps.jobsRoot }, () => call({ ...q,
+    step: 'review' })));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
 }
@@ -137,9 +135,13 @@ async function freshEyes(order, job, body, deps) {
   if (!order.freshEyes) return [];
   const five = (body.landingConcepts ?? []).filter((x) =>
     x.status === 'approved');
-  const r = await ask(deps, 'concept-fresh', job, freshTask(five),
-    FRESH_SYSTEM);
-  return freshFaults(freshAnswers(r.text), five, order.freshEyes);
+  const faultsOf = (t) => freshFaults(freshAnswers(t), five,
+    order.freshEyes);
+  // the verdict is which concept fails on what, not the reader's words
+  const r = await askJudge(deps, 'concept-fresh', job, freshTask(five),
+    FRESH_SYSTEM, (t) => faultsOf(t).map((f) => f.replace(
+      /: a reader who[\s\S]*?so the /, ': ')).join('|'));
+  return faultsOf(r.text);
 }
 
 /** The creative director's review of the document, filed under its own

@@ -13,7 +13,7 @@
    },
    {
     "id": "website/order-steps",
-    "sha": "a7b395b6ded8bac4"
+    "sha": "6bd9d1b3933d8108"
    }
   ]
  },
@@ -25,5 +25,5 @@
   "ledger": "4yq",
   "words": "allow all"
  },
- "docVersion": 1
+ "docVersion": 2
 }

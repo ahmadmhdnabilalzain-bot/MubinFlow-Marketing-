@@ -1,0 +1,6 @@
+filed: 2026-12-22
+# device profiles
+# Real-phone gap: no physical phone was used; touch, GPU, keyboard and browser chrome are unverified until the owner picks a device cloud (4sj).
+FAIL iphone-webkit: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh
+2 profiles, 1 problem(s)
+exit 1

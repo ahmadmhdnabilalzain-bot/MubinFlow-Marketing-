@@ -101713,8 +101713,8 @@
    "kinds": "website",
    "words": [
     "in Blender where the object is still; keep at most one ",
-    "real light ⏎ The `ar-viewer` block takes a plain .glb ",
-    "today (its build refuses"
+    "real light ⏎ The `ar-viewer` build unpacks a Draco or ",
+    "meshopt .glb and refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",

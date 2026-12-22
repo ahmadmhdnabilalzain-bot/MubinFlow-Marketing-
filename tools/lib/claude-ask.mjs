@@ -24,16 +24,24 @@ const release = (m) => /^claude-[a-z]+-(\d+)(?:-(\d{1,2})(?!\d))?/.exec(m)
   ?.slice(1).map((n) => Number(n ?? 0));
 const notOlder = (a, b) => !!a && !!b && (a[0] - b[0] || a[1] - b[1]) >= 0;
 
-/** The model that answered a call for `model`: the same id, or a newer
- * release of the same family (a 5.6 asked, a 5.7 of that family
- * served), which the provider may do without notice. An older release
- * or another family is not accepted. The usage line records the id. */
+// a release id: family, version, maybe a date and a window suffix
+const RELEASE = /^claude-[a-z]+-\d+(-\d{1,2})?(-\d{8})?(\[[^\]]*\])?$/;
+const sameId = (m, want) => {
+  const id = m.replace(/\[[^\]]*\]$/, '');
+  return id === want || id.replace(/-\d{8}$/, '') === want;
+};
+
+/** The model that answered a call for `model`: the same id (maybe dated
+ * or with a window suffix), or a newer release of the same family (a 5.6
+ * asked, a 5.7 of that family served), which the provider may do without
+ * notice. A namesake, an older release or another family is not
+ * accepted. The usage line records the id. */
 export function servedAs(model, served) {
   const want = String(model).replace(/\[.*$/, '');
-  const exact = served.find((m) => m.startsWith(want));
+  const exact = served.find((m) => sameId(m, want));
   if (exact) return exact;
   const fam = /^(claude-[a-z]+)-/.exec(want)?.[1];
-  return fam ? served.find((m) => m.startsWith(`${fam}-`)
+  return fam ? served.find((m) => m.startsWith(`${fam}-`) && RELEASE.test(m)
     && notOlder(release(m), release(want))) : undefined;
 }
 

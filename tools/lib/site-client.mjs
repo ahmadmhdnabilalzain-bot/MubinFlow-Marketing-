@@ -18,15 +18,26 @@ const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 /** Only what the client is to read: never the envelope, the reviews, the
  * copy's own check notes or its claim list. */
-function contentOf(artifact, body) {
+export function contentOf(artifact, body) {
   if (artifact !== 'website-copy') {
     const text = flatten(body).join('\n').slice(0, 60_000);
     // a figure nobody gave shows its reason, never a zero
     return { text: text.replace(/^( *)Gloss:/gm, '$1Meaning:')
       .replace(/^( *Not (?:Given|Known): )Not (?:given|known): /gm, '$1') };
   }
-  return { pages: (body.pages ?? []).map((p) => ({ path: p.path,
-    heading: p.heading, english: p.english, arabic: p.arabic })) };
+  const screen = body.firstScreen ? [screenPage(body.firstScreen)] : [];
+  return { pages: [...screen, ...(body.pages ?? []).map((p) => ({
+    path: p.path, heading: p.heading, english: p.english,
+    arabic: p.arabic }))] };
+}
+
+/** The first screen's words, shown as the first thing to approve. */
+function screenPage(s) {
+  const lines = [s.headline, s.lead, ...s.actions.map((a) => a.label),
+    s.liveMark, s.demoLabel, ...s.menu];
+  const text = (lang) => lines.map((l) => l[lang]).join('\n');
+  return { path: 'first-screen', heading: 'First screen', english: text('en'),
+    arabic: text('ar') };
 }
 
 function waitingDoc(artifact, mark) {

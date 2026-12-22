@@ -10,5 +10,5 @@ exit 0
 
 $ (packages/depth-relight) npx vitest run 
 exit 0
- Test Files  6 passed (6)
-      Tests  54 passed (54)
+ Test Files  7 passed (7)
+      Tests  58 passed (58)

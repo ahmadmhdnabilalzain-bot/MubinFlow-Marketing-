@@ -26,7 +26,7 @@ const BaselineFigure = z.strictObject({
   figure: text(1, 160),
   source: text(1, 160),
   window: z.strictObject({ from: IsoDate, to: IsoDate }),
-  value: MarketingMeasure,
+  value: marketingKnown(MarketingMeasure),
 });
 
 const Fault = z.strictObject({
