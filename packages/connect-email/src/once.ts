@@ -4,8 +4,9 @@
 // (a 429, a restart) resumes from its steps. The claim is made before
 // anything is sent, and a step is written before its request goes, so
 // a request whose answer was lost is never sent again.
-import { marketingOk, marketingRefuse, type MarketingAnswer }
-  from "@payroll/marketing/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingAnswer,
+} from "@payroll/marketing/common";
 import type { EmailCtx } from "./ctx";
 import { shapeOf, type Entry } from "./ledger";
 import type { Code } from "./mailgun";

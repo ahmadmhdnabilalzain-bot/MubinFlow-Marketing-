@@ -111,6 +111,11 @@ color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
 .foot .wrap{display:grid;gap:1.25rem}
 .foot .nav{margin-inline-start:0}
 .foot p{margin:0}
+/* the menu is a popover: always shown from 480px, behind a button below */
+.top .menu{display:none}
+.top .nav[popover]{display:flex;position:static;inset:auto;border:0;
+padding:0;background:transparent;color:inherit;overflow:visible;
+inline-size:auto;block-size:auto;margin:0;margin-inline-start:auto}
 @media(max-width:40rem){
 .lang{order:1;margin-inline-start:auto}
 .top .nav{order:2;width:100%;flex-wrap:wrap;overflow:visible;margin:0;
@@ -155,3 +160,17 @@ animation-range:entry 0% cover 45%}
 @keyframes rise{from{transform:translateY(48px)}to{transform:none}}
 @keyframes tilt{from{transform:rotateX(24deg) rotateY(-10deg) scale(.92)}
 to{transform:none}}
+@media(max-width:479.98px){
+.top .menu{display:inline-flex;order:2;min-height:44px;align-items:center;
+background:transparent;color:var(--ink);border:1px solid var(--line);
+border-radius:99px;padding-inline:1rem;font:inherit;cursor:pointer}
+.lang{margin-inline-start:auto}
+.top .wrap{column-gap:.75rem}
+.top .mark img{inline-size:8.5rem;block-size:auto}
+.top .nav[popover]:not(:popover-open){display:none}
+.top .nav[popover]:popover-open{position:fixed;inset:4.5rem 1rem auto;
+flex-direction:column;inline-size:auto;background:var(--raised);
+border:1px solid var(--line);border-radius:16px;padding:.5rem 1rem}
+.top .nav[popover] a{min-height:48px;justify-content:flex-start;
+font-size:1.125rem}
+}

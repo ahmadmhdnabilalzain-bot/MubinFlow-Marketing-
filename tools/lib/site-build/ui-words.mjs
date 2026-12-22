@@ -9,6 +9,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..', '..');
 
 const IDS = { skip: 'ui-words.skip', pages: 'ui-words.pages',
+  menu: 'ui-words.menu',
   name: 'site-forms.name', email: 'site-forms.email',
   phone: 'site-forms.phone', message: 'site-forms.message',
   send: 'site-forms.send', trap: 'site-forms.trap',

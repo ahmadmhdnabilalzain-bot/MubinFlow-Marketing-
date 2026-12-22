@@ -1,8 +1,6 @@
 // The site's server part: what it refuses, and that a site whose stage
 // was never set loses no enquiry. D1 itself is proven on the local
 // Cloudflare runtime (proof/site-worker.mjs).
-import { marketingMintCapabilities }
-  from "@payroll/marketing/capability";
 import { describe, expect, test } from "vitest";
 import { createSiteWorker, type Env } from "../src/adapters/cloudflare-site";
 
@@ -12,6 +10,7 @@ values: { language: ["en", "ar"] }, form: { id: "contact" } });
 
 const bumped: unknown[] = [];
 const COUNTS = { prepare: (sql: string) => ({ bind: (...v: unknown[]) => ({
+  all: async () => ({ results: [] }),
   run: async () => {
     if (sql.startsWith("INSERT INTO counts")) bumped.push(v[0]);
     return { meta: { changes: 1 } };
@@ -44,12 +43,8 @@ describe("the site's server part", () => {
 
 // review: what a visitor can send, and what a missing setting does
 const delivered: unknown[] = [];
-const made = marketingMintCapabilities({}, []);
-if (!made.ok) throw new Error("no capabilities");
-const doors = { cap: made.capabilities.worker, clock: { now: async () => ({
-  ok: true, instant: new Date().toISOString() }) },
-inbox: { deliver: async (...a: unknown[]) => {
-  delivered.push(a); return { ok: true, ref: "r" }; } } } as never;
+const mail = { deliver: async (...a: unknown[]) => {
+  delivered.push(a); return { ok: true as const, ref: "r" }; } };
 const contact = createSiteWorker({ events: {
   contact_request_sent: ["product", "language"],
   marketing_start_clicked: ["language"] },
@@ -57,8 +52,7 @@ values: { language: ["en", "ar"], product: ["marketing"] },
 form: { id: "contact", client: "demo-site",
   business: { en: "Demo", ar: "العرض" }, languages: ["en", "ar"],
   action: "/api/forms/contact", phone: "optional", message: "optional",
-  destination: "inbox", inbox: { to: "preview@demo.example" } } as never },
-  doors);
+  destination: "inbox" } as never }, () => mail);
 const enquiry = (over: Record<string, string> = {}) => new URLSearchParams({
   formId: "contact", lang: "ar", submissionId: "test-0000-0001",
   name: "TEST", email: "test@demo.example", message: "TEST", website: "",
@@ -93,7 +87,8 @@ describe("abuse and missing settings", () => {
     expect((await form({ STAGE: "live" })).status).toBe(503);
     expect(delivered).toEqual([]);
     const LIMIT = { limit: async () => ({ success: true }) };
-    expect((await form({ STAGE: "live", LIMIT })).status).toBe(200);
+    expect((await form({ STAGE: "live", LIMIT,
+      SITE_FORM_INBOX: "inbox@demo.example" })).status).toBe(200);
   });
   test("one connection over the limit is told to wait", async () => {
     const keys: string[] = [];

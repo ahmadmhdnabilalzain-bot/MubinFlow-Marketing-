@@ -1,8 +1,5 @@
-// What a visitor's browser may send the site's server part: how much,
-// how often, and in what shape. Nothing here is kept or logged.
-
-export type Limit = { limit(o: { key: string }):
-  Promise<{ success: boolean }> };
+// What a visitor's browser may send the site's server part: how much
+// and in what shape. Nothing here is kept or logged.
 
 /** Room for the longest message the form takes, written in Arabic
  * (each letter is six bytes once encoded). */
@@ -51,14 +48,4 @@ export function split(post: Record<string, string>):
     kind && `type: ${kind}`].filter(Boolean).join(", ");
   return { product, rest: { ...rest,
     message: [head, message].filter(Boolean).join("\n") } };
-}
-
-/** 200 to go on; 429 over the limit; 503 when a live site has no limit
- * set (the Privacy page says sends are limited). The address is the
- * limit's key and nothing else. */
-export async function allowed(req: Request, limit: Limit | undefined,
-  preview: boolean): Promise<200 | 429 | 503> {
-  if (!limit) return preview ? 200 : 503;
-  const key = req.headers.get("cf-connecting-ip") ?? "unknown";
-  return (await limit.limit({ key })).success ? 200 : 429;
 }

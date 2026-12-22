@@ -43,33 +43,36 @@ export function stageScenes(sections, p) {
   }).join('\n');
 }
 
-/** "What this is": the copy's sections that are not a product's own, set
- * large on the page grid, the product names as the answer. */
+const texts = (nodes, cls) => nodes.map((n) => tagOf(n,
+  n.k === 'p' ? cls : '')).join('\n');
+
+/** The copy's sections that are not a product's own: the first is the
+ * answer, set large once; the rest sit smaller in two columns. The
+ * product names follow as their anchors ("Products" leads here). */
 export function stageWhat(sections, p) {
   const own = p.first.groups.map((g) => sectionOf(sections, g, p.lang));
-  const names = p.first.groups.map((g, i) => `<li><a href="${
-    esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`).join('');
+  const names = `<ul>${p.first.groups.map((g, i) => `<li><a href="${
+    esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`).join('')}</ul>`;
   const rest = sections.filter((s) => !own.includes(s));
-  return rest.map((nodes, i) => `<section class="st-what">\n${
-    nodes.map((n) => tagOf(n, n.k === 'p' ? 'st-big' : '')).join('\n')}${
-    i === rest.length - 1 ? `\n<ul>${names}</ul>` : ''}\n</section>`)
-    .join('\n');
+  return rest.map((nodes, i) => {
+    const [head, ...body] = nodes;
+    const last = i === rest.length - 1 ? `\n${names}` : '';
+    const at = i === 0 ? ' id="products"' : '';
+    return i === 0
+      ? `<section class="st-what"${at}>\n${texts(nodes, 'st-big')}${
+        last}\n</section>`
+      : `<section class="st-what st-more">\n${tagOf(head)}\n`
+        + `<div class="cols">\n${texts(body, '')}\n</div>${
+          last}\n</section>`;
+  }).join('\n');
 }
 
-/** The products side by side with one screen each, then the closing. The
- * menu's "Products" leads to this row. */
+/** The closing: the signed line once more, both actions, the light. */
 export function stageClose(p) {
-  const tiles = p.first.groups.map((g, i) => {
-    const id = g.screens.find((s) => p.screens[s]);
-    return `<li><a href="${esc(p.about[i])}">\n${id
-      ? `<figure class="st-card"><img src="${p.screens[id].src}" width="${
-        p.screens[id].w}" height="${p.screens[id].h}" alt="" `
-        + 'loading="lazy"></figure>\n' : ''}${
-      productName(g, p.lang, 'p')}\n</a></li>`;
-  }).join('\n');
+  const line = p.first.headline?.[p.lang];
   const both = p.first.groups.map((g, i) => actionLink(g, p, i,
     i ? 'btn alt' : 'btn')).join('');
-  return `<section class="st-row" id="products">\n<ul>\n${tiles}\n`
-    + `</ul>\n</section>\n<section class="st-end">\n<div class="acts">${
+  return `<section class="st-end">\n${line
+    ? `<p class="st-big">${esc(line)}</p>\n` : ''}<div class="acts">${
       both}</div>\n</section>`;
 }

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { stageFaults } from './lib/site-build/stage.mjs';
 import { contentBox } from './lib/site-build/crop.mjs';
 import { stageOf } from './lib/site-build/stage-words.mjs';
+import { stageClose } from './lib/site-build/stage-scenes.mjs';
 
 const both = (t) => ({ en: t, ar: t });
 const group = { product: both('A'), live: both('Live'), note: both('Demo'),
@@ -55,4 +56,12 @@ test('the copy, concept and order make each product’s group', () => {
 
 test('no firstScreen in the copy gives no staged screen', () => {
   assert.equal(stageOf({}, { pages, concept }), null);
+});
+
+test('the closing repeats no picture and leads with a copy line', () => {
+  const first = { headline: both('The line'), groups: [group, group] };
+  const html = stageClose({ lang: 'en', first, links: ['/a', '/b'] });
+  assert.ok(!html.includes('<img'));
+  assert.match(html, /class="st-big">The line</);
+  assert.equal(html.match(/class="btn/g).length, 2);
 });

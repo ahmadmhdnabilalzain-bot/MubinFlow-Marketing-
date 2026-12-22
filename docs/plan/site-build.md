@@ -122,6 +122,24 @@ first screen, the contact page, `/about`, Privacy and Terms.
 - The `site-forms` Arabic lines have not passed the Arabic gate, so the
   form shows English, marked as English (`englishOnArabic`).
 
+## Home page (staged sites)
+
+One world, pure CSS in `tools/lib/site-build/` (no seat script):
+
+- First screen (`stage.css`): the headline, both actions, one stack of
+  real product screens per product on a lit floor.
+- Held scenes (`scenes.css`): one per product. The screen takes about
+  two thirds of the width and stands on the floor; the others come
+  forward as the page scrolls. The first one starts from its exact place,
+  size and angle in the opening (shared `--w`, `--dx`, `--dy`); check it
+  with `node lab/w-site-build/handover.mjs <build> <folder>`.
+- Then the copy's own sections, and a closing with the signed headline
+  and both actions, no pictures.
+- Reduced motion, older browsers and narrow windows: a plain sequence.
+- Below 480 px the menu is a `popover` button; no script.
+- The signed first screen is filed on the build record
+  (`seoGeo.signedScreen`), so later gate runs read the same words.
+
 ## Files
 `tools/lib/site-build/`: inputs, copy-parse, ui-words, theme, design,
 design-stage, seat-run, work-cache, css-guard, html, layouts, form,

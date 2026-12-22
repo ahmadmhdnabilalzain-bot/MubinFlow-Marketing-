@@ -30,7 +30,8 @@ test('an order rule of ours never reaches a composed page', () => {
 });
 
 const WORDS = Object.fromEntries(['name', 'email', 'subject', 'demo',
-  'inquiry', 'privacy', 'message', 'consent', 'send', 'success', 'invalid',
+  'question', 'enquiry', 'privacy', 'message', 'consent', 'send',
+  'success', 'invalid',
   'failed'].map((k) => [k, { en: k, ar: k }]));
 const contact = () => contactBody({ doc: { en: { lead: [], sections: [] } } },
   'en', { contactForm: WORDS, formKey: 'contact', first: { groups: [
