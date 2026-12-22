@@ -84,7 +84,8 @@ export function standInOrder(dir, job = path.join(ROOT,
       files: [write(`${artifact}.json`, doc)] })));
   approveAsStandIn(order);
   order.origin = 'https://mubinflow.ae';
-  order.brand = { ...order.brand, name: 'MubinFlow' };
+  // a test kit's own copy of the order; the intake wrote the real one
+  Object.assign(order, { brand: { ...order.brand, name: 'MubinFlow' } });
   // the business that receives the form's enquiries
   order.legalName = 'QuotesDone Technologies';
   order.socialLinks = SOCIAL;

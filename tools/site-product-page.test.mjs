@@ -14,9 +14,11 @@ import { SOURCE } from '../docs/briefs/site-v3-client/source.js';
 const own = SOURCE.en.footer;
 const F = { footer: { lines: [own.made, own.licence, own.copyright] },
   pages: ['Home', 'Marketing'], offerWords: 'Marketing work.',
-  products: [{ name: 'Suite - Marketing', short: 'Marketing', about: '' }],
+  products: [{ name: 'Suite - Marketing', short: 'Marketing', about: '' },
+    { name: 'Suite - Insurance Brokers', short: 'Insurance Brokers',
+      about: '' }],
   features: { 'Suite - Marketing': ['campaigns?'] } };
-const filed = lineOf(F, 'Suite - Marketing').en;
+const filed = lineOf(F, 'Suite - Insurance Brokers').en;
 
 test('only the order whose footer is filed gets the filed lines', () => {
   assert.equal(footerOf(F).ar.length, 3);
@@ -25,11 +27,13 @@ test('only the order whose footer is filed gets the filed lines', () => {
 });
 
 test('a product page names what it covers, once approved', () => {
-  const faults = (english) => productFaults(F, 'Marketing', english)
+  const faults = (english) => productFaults(F, 'Insurance Brokers',
+    english)
     .map((x) => x.fault).join(' ');
   assert.equal(faults(`# M\n\n${filed}`), '');
   assert.match(faults('We do everything.'), /everything.*filed line/);
-  assert.match(faults(`${filed} You approve it all.`), /more than once/);
+  assert.match(faults(`${filed} You approve it. We approve it.`),
+    /more than once/);
 });
 
 test('a result no source states is refused', () => {

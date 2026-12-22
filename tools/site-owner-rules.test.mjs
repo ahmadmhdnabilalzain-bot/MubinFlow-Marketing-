@@ -3,6 +3,7 @@
 // test runs once the site build is in the repo; the checker's own tests
 // run now.
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -130,4 +131,10 @@ test('4xj: the own-site order is never approved by time', () => {
     outcome: 'awaiting-owner', madeAt: '2000-01-01T00:00:00+04:00' }] } };
   const [row] = applyOwnerAnswers(waiting, []).body.previews;
   assert.equal(row.outcome, 'awaiting-owner');
+});
+
+test('4xk: the brokers overview PDF is not committed', () => {
+  const found = execFileSync('git', ['ls-files', 'docs/briefs/*.pdf'],
+    { cwd: root, encoding: 'utf8' });
+  assert.equal(found, '');
 });

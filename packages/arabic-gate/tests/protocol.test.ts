@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { parseReview, parseRewrite } from "../src/protocol";
 import { marketingArabicRules } from "../src/rules";
-import { marketingBilingualFaults } from "../src/engine-checks";
+import {
+  marketingBilingualFaults, marketingRewriteDrift,
+} from "../src/engine-checks";
 import { hunspellMisses } from "../src/tool-hunspell";
 import { LINES } from "./kit";
 
@@ -114,5 +116,23 @@ describe("a fault written with the line in brackets after the colon", () => {
     const a = parseReview("VERDICT: FAIL\nFAULT: [a.b] bad label FIX: «Save»");
     expect(a?.faults).toEqual([{ line: "a.b", fault: "bad label",
       fix: "«Save»" }]);
+  });
+});
+
+describe("a code written as its Arabic name (paid run, 22 December)", () => {
+  const en = "AI specialists make your posts for the HR team.";
+  const named = "يتولى متخصصون في الذكاء الاصطناعي إعداد منشورات فريق "
+    + "الموارد البشرية.";
+  const id = "a";
+  it("is the code, in the Arabic and after a rewrite", () => {
+    expect(marketingBilingualFaults({ id, en, ar: named })).toEqual([]);
+    const before = named.replace("الذكاء الاصطناعي", "AI");
+    expect(marketingRewriteDrift({ id, en, ar: before },
+      { id, en, ar: named })).toEqual([]);
+  });
+  it("is still asked for when it is neither", () => {
+    const ar = "يتولى متخصصون إعداد منشورات فريق الشركة.";
+    expect(marketingBilingualFaults({ id, en, ar }).map((f) => f.excerpt))
+      .toEqual(["AI", "HR"]);
   });
 });

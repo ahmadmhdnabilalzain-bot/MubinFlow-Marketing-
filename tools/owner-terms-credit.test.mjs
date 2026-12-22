@@ -38,3 +38,18 @@ test('with no signed credit, the sentence is refused', () => {
   assert.deepEqual(ownerTermsFaults(CREDIT, ['4sv']).map((f) => f.id),
     ['4sv']);
 });
+
+test('the signed credit in Arabic stands too, and no other wording', () => {
+  const credits = ['MubinFlow is made by QuotesDone Technologies, Dubai, '
+    + 'United Arab Emirates.'];
+  const left = (t) => withoutCredits(t, credits).includes('MubinFlow');
+  const place = '، دبي، الإمارات العربية المتحدة.';
+  assert.equal(left(`نص.\nمنصة MubinFlow من إنتاج QuotesDone Technologies${
+    place}\nرخصة`), false);
+  assert.equal(left(`MubinFlow من إنتاج QuotesDone Technologies${place}`),
+    false);
+  assert.equal(left(`MubinFlow من إنتاج شركة أخرى${place}`), true);
+  assert.equal(left('جربوا MubinFlow اليوم.'), true);
+  assert.equal(withoutCredits(`MubinFlow من إنتاج Acme${place}`, [])
+    .includes('MubinFlow'), true);
+});

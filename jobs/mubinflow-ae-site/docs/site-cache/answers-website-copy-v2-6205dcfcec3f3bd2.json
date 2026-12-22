@@ -1,0 +1,84 @@
+{
+  "answers": [
+    {
+      "point": "ar-legal-singular",
+      "done": "legalChanges now proposes plural wording for the singular address in the Arabic Privacy and Terms, meaning unchanged, while the page texts stay as filed until the client approves."
+    },
+    {
+      "point": "ar-menu-contact",
+      "done": "The first-screen menu item now reads «تواصلوا معنا», the same wording as the Arabic buttons on the Privacy and Terms pages."
+    },
+    {
+      "point": "ar-two-leads",
+      "done": "The first sentence of the lead now matches on the first screen and Home, but the Marketing sentence still differs: «احتياجات التسويق في شركتكم» against «احتياجات شركتكم التسويقية»."
+    },
+    {
+      "point": "legal-arabic-payroll",
+      "done": "No payroll change is proposed in either language, so the English Terms keep 'payroll advice' and the Arabic Terms keep «أو استشارة رواتب»."
+    },
+    {
+      "point": "legal-payroll-offered",
+      "done": "The Terms keep the payslip, the salary file and the 'not legal, tax or payroll advice' disclaimer, the Insurance Brokers copy keeps payroll, and no removal is proposed."
+    },
+    {
+      "point": "terms-subject-missing",
+      "done": "legalChanges proposes 'Enquiry' for 'Something else' and «استفسار» for «أمر آخر», and the page text keeps the old words until the client approves."
+    },
+    {
+      "point": "privacy-subject-label",
+      "done": "The form label and the Privacy text now both read «طلب متعلق بالخصوصية», because the form took the legal text's wording instead of the reverse."
+    },
+    {
+      "point": "gr-quote-term",
+      "done": "The broker page now uses «عرض سعر التأمين» and «عروض الأسعار», and its H2 reads «كيف يتحول عرض السعر إلى وثيقة تأمين؟»."
+    },
+    {
+      "point": "s1-1",
+      "done": "The form has a 'Product' / «المنتج» label and Privacy changes add the product in both languages, but the document still lists no product options for the field."
+    },
+    {
+      "point": "s1-2",
+      "done": "Marketing now names posts, ads, logos, websites, SEO and GEO, but keeps the filed 'AI specialists' wording rather than 'smart', and the approval-and-cost line appears in both the body and an FAQ."
+    },
+    {
+      "point": "s1-3",
+      "done": "Home now has About, a line per product and a closing heading in both languages, with both actions in its buttons; the Arabic Marketing line still addresses one person."
+    },
+    {
+      "point": "s1-4",
+      "done": "Home buttons now use the first-screen labels and the English body matches them, but the Arabic body still quotes «ابدؤوا مع» where the button says «ابدؤوا استخدام»."
+    },
+    {
+      "point": "s1-5",
+      "done": "'Results' / «النتائج» is gone from Home and claimsList has rows c1 to c10, but not every feature claim has its own row, and About, Contact, Privacy and Terms still carry empty evidence."
+    },
+    {
+      "point": "s1-6",
+      "done": "No removal of payslip, salary file or payroll is proposed in either language, and the open item now asks the client whether they offer wage protection, end-of-service pay and e-invoicing."
+    },
+    {
+      "point": "s1-7",
+      "done": "The Arabic footer drops «المنتجان» and uses the Privacy page's licence wording, but the document does not show that its company line was taken from source.js."
+    },
+    {
+      "point": "s1-8",
+      "done": "Insurance Brokers now has four FAQs and Marketing three, in English and Arabic, with English answers of 40 to 60 words and no prices."
+    },
+    {
+      "point": "s1-9",
+      "done": "The English Contact H1 is now 'Book a demo or ask a question', which is seven words."
+    },
+    {
+      "point": "s1-10",
+      "done": "Privacy and Terms have real SEO descriptions and English headings, but Privacy still has two Arabic names: «إشعار الخصوصية» in the page text and «سياسة الخصوصية» in its title."
+    },
+    {
+      "point": "s1-11",
+      "done": "The Home footer gloss and the Insurance Brokers price-quote gloss now follow the final Arabic, and the brief records the Arabic gate as passed."
+    },
+    {
+      "point": "s1-12",
+      "done": "The switch strings «العربية» and 'English' are added, and open items record that no phone, address or hours were invented and that no legal wording is cleared by the culture read."
+    }
+  ]
+}
