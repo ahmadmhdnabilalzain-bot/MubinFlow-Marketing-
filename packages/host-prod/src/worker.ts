@@ -13,6 +13,7 @@ import {
 import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
+import { pause } from "./pause";
 import { socialOf } from "./runner-wiring";
 import { adsDoorsOf } from "./ads-doors";
 import { registerSchedule } from "./schedule-doors";
@@ -60,11 +61,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   const passes = (async () => {
     while (!signal.aborted) {
       await putPasses(h).catch((e) => o.log?.(String(e)));
-      await new Promise<void>((done) => {
-        const t = setTimeout(done, MIN);
-        signal.addEventListener("abort", () => { clearTimeout(t); done(); },
-          { once: true });
-      });
+      await pause(MIN, signal);
     }
   })();
   await Promise.all([
