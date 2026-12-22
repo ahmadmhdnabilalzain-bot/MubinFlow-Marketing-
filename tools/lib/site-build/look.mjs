@@ -69,6 +69,8 @@ export function lookFaults(json, pages) {
 
 async function redo(said, c, state, deps) {
   const page = c.pages.find((p) => p.key === said.page);
+  // a page laid out in code has no plan of a seat to redo
+  if (c.composed?.(page)) return null;
   const task = `${pageTask({ ...c, system: JSON.stringify(state.design
     .systemJson) }, page)}\n\nYour design director saw the built page and `
     + `asks: ${said.say.slice(0, 800)}\nAnswer with the whole new JSON.`;

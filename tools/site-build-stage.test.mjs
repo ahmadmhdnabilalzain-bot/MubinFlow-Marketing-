@@ -8,7 +8,7 @@ import { scriptOf } from './lib/site-build/pages/script.mjs';
 import { CLIENT_APP } from './lib/site-cta.mjs';
 import { contentBox } from './lib/site-build/crop.mjs';
 import { stageOf } from './lib/site-build/stage-words.mjs';
-import { stageClose, stageWhat } from './lib/site-build/stage-scenes.mjs';
+import { stageBelow, stageClose } from './lib/site-build/stage-scenes.mjs';
 
 const both = (t) => ({ en: t, ar: t });
 const group = { product: both('A'), live: both('Live'), note: both('Demo'),
@@ -85,10 +85,10 @@ test('a home button counts under its product, and the script agrees', () => {
 test('the answer paragraph stays on the page when the first screen has '
   + 'its own line', () => {
   const lead = [{ k: 'h1', t: 'H' }, { k: 'p', t: 'The answer.' }];
-  const p = { lang: 'en', about: ['#a'],
+  const p = { lang: 'en', about: ['#a'], screens: {}, links: ['#a'],
     first: { lead: both('Short line.'), groups: [group] } };
   const sections = [[{ k: 'h2', t: 'What' }, { k: 'p', t: 'Text.' }]];
-  assert.match(stageWhat(sections, p, lead), /The answer\./);
+  assert.match(stageBelow(sections, p, lead), /The answer\./);
   const same = { ...p, first: { groups: [group] } };
-  assert.doesNotMatch(stageWhat(sections, same, lead), /The answer\./);
+  assert.doesNotMatch(stageBelow(sections, same, lead), /The answer\./);
 });
