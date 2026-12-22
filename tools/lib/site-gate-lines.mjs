@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
+import { engineFaults } from './site-engine-check.mjs';
 
 const ARABIC = /[\u0600-\u06FF]/;
 const MARK = /^\s*(?:(?:#{1,3}|[-*])\s+)?/;
@@ -39,7 +40,11 @@ const asSent = ({ quoted, ...l }) => (quoted
 /** One gate call for `lines`; a quoted term replaced is left out. */
 async function ask(ctx, lines, step) {
   const known = lines.filter((l) => l.quoted).map((l) => l.ar);
-  const r = await ctx.pageGate(lines.map(asSent), step, { known });
+  const sent = lines.map(asSent);
+  const bad = engineFaults(sent);
+  if (bad.length > 0) throw new Error(`${step}: a line cannot pass the `
+    + `free check, so no gate is paid: ${bad.join('; ')}`);
+  const r = await ctx.pageGate(sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
     r.heldBecause ?? 'not approved'}`);
   const back = new Map((r.lines ?? lines).map((l) => [l.id, l.ar]));
@@ -122,6 +127,13 @@ export async function gateGroups(ctx, step, groups) {
 const textLines = (text) => String(text).split('\n')
   .map((raw, at) => ({ at, mark: MARK.exec(raw)[0],
     text: raw.replace(MARK, '').trim() }));
+
+/** A page's lines as the gate is sent them: its text, then `ids`. */
+export function pageLines(en, ar, ids) {
+  const page = splitPage(ar.arabic ?? '', en.english);
+  return { page, lines: [...page.lines, ...ids.filter((id) => ar[id])
+    .map((id) => ({ id, ar: ar[id] }))] };
+}
 
 /** A page's Arabic as gate lines, and how to put the answer back. */
 export function splitPage(arabic, english) {

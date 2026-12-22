@@ -1,0 +1,59 @@
+{
+  "records": [
+    {
+      "artifact": "website-brief",
+      "role": "account-manager",
+      "kind": "make",
+      "model": "code",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T05:06:36.154+04:00",
+      "finished": "2026-12-22T05:06:36.154+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/website-brief.json": "f7c31c6f06a03de8883815fe91281344d2715c1bc45faac268a7ad07f005661c"
+      }
+    },
+    {
+      "artifact": "website-brief",
+      "role": "operations-manager",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "operations-manager",
+      "done": true,
+      "started": "2026-12-22T05:06:06.850+04:00",
+      "finished": "2026-12-22T05:06:36.108+04:00",
+      "costUsd": 0.796721,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "4yq",
+        "words": "allow all"
+      },
+      "fingerprints": {
+        "docs/website-brief.json": "f7c31c6f06a03de8883815fe91281344d2715c1bc45faac268a7ad07f005661c"
+      }
+    }
+  ],
+  "awaiting": {
+    "artifact": "website-brief",
+    "version": 3,
+    "since": "2026-12-22T05:06:36.156+04:00",
+    "doc": "jobs/mubinflow-ae-site/docs/website-brief.json"
+  }
+}

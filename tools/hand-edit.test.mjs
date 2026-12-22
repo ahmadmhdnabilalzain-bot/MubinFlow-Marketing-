@@ -80,3 +80,13 @@ test('a status change of the envelope is not a hand edit', () => {
   r.make('by the agent', 'signed-off');
   assert.equal(madeByAgent(r.first()), true);
 });
+
+// review: the director signs, then a hand edits, then the client signs
+test('a sign-off or review does not take over the made file', () => {
+  for (const kind of ['sign-off', 'review']) {
+    const r = rig();
+    r.add(kind);
+    r.make('by a hand');
+    assert.throws(() => r.add('sign-off'), /hand edit/, kind);
+  }
+});

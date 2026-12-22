@@ -76,6 +76,8 @@ sender takes; nothing is mailed from the runner.
   the token. Until the owner links the mailbox and the last variable is
   set, mail stays queued and the report says so.
 - `MARKETING_RUNNER`: `off` keeps the runner out of the `app` command.
+- `MARKETING_WORKER`: the `app` command also starts the worker, which
+  runs queued agent work (paid, within the budgets); `off` keeps it out.
 
 The app and the runner share the notification store (devices, the
 bell, held pushes) in the same database, so a device saved by the web

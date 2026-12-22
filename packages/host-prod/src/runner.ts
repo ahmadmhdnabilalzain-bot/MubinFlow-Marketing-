@@ -7,6 +7,7 @@
 // fails never stops the others.
 import type { ProdHost } from "./build";
 import { idFrom, logError } from "./error-log";
+import { hostId } from "./host-id";
 import { pause } from "./pause";
 import { claim, finish, slotOf, sweep } from "./runner-lease";
 import { runnerSteps, type RunnerStep, type RunnerWiring }
@@ -44,7 +45,7 @@ export async function runnerTick(h: ProdHost, steps: RunnerStep[],
 export async function serveRunner(h: ProdHost, signal: AbortSignal,
   o: { wiring?: RunnerWiring; id?: string; tickMs?: number;
     log?: (l: string) => void } = {}): Promise<void> {
-  const owner = o.id ?? `runner-${process.pid}`;
+  const owner = o.id ?? hostId("runner");
   const steps = runnerSteps(h, o.wiring, owner);
   while (!signal.aborted) {
     const r = await runnerTick(h, steps, owner).catch((x) => {

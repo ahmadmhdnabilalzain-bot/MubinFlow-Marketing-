@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { serveBackground } from "../src";
+import { hostId } from "../src/host-id";
 import { pgRecords } from "../src/kv";
 import { freshDb, host } from "./kit";
 
@@ -54,6 +55,30 @@ describe("the host's background", () => {
       const owners = (await beats(h)).map((b) => b.key).sort();
       expect(owners).toEqual(["first", "second"]);
     }, 120_000);
+
+  // a lease lets its own owner in again: one name for two halves, or
+  // for two containers both at process 1, would run a job twice at once
+  it("gives the runner and the worker names of their own", async () => {
+    const db = await freshDb();
+    await oneLife(await host(db), "one");
+    const holders = (await db.query("select value from host_kv where "
+      + "area = 'runner'")).rows.map((r) => String(r.value).split(" ")[0]);
+    expect(holders.length).toBeGreaterThan(0);
+    expect(holders).not.toContain("one");
+  }, 120_000);
+
+  it("names each process apart from every other", () => {
+    const names = [hostId("app"), hostId("app")];
+    expect(new Set(names).size).toBe(2);
+    for (const n of names) {
+      expect(n).toMatch(/^app-[A-Za-z0-9._:-]{1,70}$/);
+    }
+    for (const f of ["cli", "worker", "runner"]) {
+      const code = readFileSync(new URL(`../src/${f}.ts`,
+        import.meta.url), "utf8");
+      expect(code).not.toMatch(/-\$\{process\.pid\}/);
+    }
+  });
 
   it("leaves a half that is switched off to its own process", async () => {
     const db = await freshDb();

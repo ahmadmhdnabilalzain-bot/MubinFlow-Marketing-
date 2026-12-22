@@ -73,6 +73,24 @@ const FirstScreen = z.strictObject({
   menu: z.array(Both).min(1),
 });
 
+/** Every word of the contact form, so none is written by the build. The
+ * consent line says what the filed Privacy text says the tick agrees. */
+const ContactForm = z.strictObject({
+  name: Line, email: Line, subject: Line, demo: Line, inquiry: Line,
+  privacy: Line, message: Line, consent: Line, send: Line,
+  success: Line, invalid: Line, failed: Line,
+});
+
+/** A filed legal sentence that names something not offered, with the
+ * words the client is asked to take out. The page stays as filed. */
+const LegalChange = z.strictObject({
+  page: text(1, 40),
+  language: z.enum(["english", "arabic"]),
+  from: text(1, 2000),
+  to: text(1, 2000),
+  names: z.array(text(1, 60)).min(1),
+});
+
 const Claim = z.strictObject({
   id: text(1, 40),
   claim: text(1, 200),
@@ -143,6 +161,8 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   pages: marketingTable(Page, { min: 1 }),
   claimsList: marketingTable(Claim),
   firstScreen: FirstScreen.optional(),
+  contactForm: ContactForm.optional(),
+  legalChanges: z.array(LegalChange).optional(),
   /** One line under each screen of a product's scroll turn. */
   turns: z.array(z.strictObject({ product: text(1, 120),
     screen: text(1, 80), line: Line })).optional(),
@@ -174,4 +194,5 @@ export const MARKETING_WEBSITE_COPY_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen", "turns"] as const;
+export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen", "turns",
+  "contactForm", "legalChanges"] as const;

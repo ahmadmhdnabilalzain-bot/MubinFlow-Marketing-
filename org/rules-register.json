@@ -15844,15 +15844,9 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Only agents and signers can write the trail. Stamping a ",
-    "hand edit needs a field in the run record (src, not in ",
-    "U03)."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "tools/hand-edit.test.mjs",
     "packages/runner/tests/packs.test.ts",
     "packages/marketing/tests/marketing/audit-tamper.test.ts"
    ],
@@ -24214,7 +24208,8 @@
    ],
    "also": [
     "tools/no-person-waits.test.mjs",
-    "tools/released-by.test.mjs"
+    "tools/released-by.test.mjs",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -24311,7 +24306,8 @@
    ],
    "also": [
     "packages/marketing/tests/marketing/zip-delivery.test.ts",
-    "tools/no-hosting.test.mjs"
+    "tools/no-hosting.test.mjs",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -24449,7 +24445,8 @@
     "timed runner and some operator notices still open"
    ],
    "also": [
-    "packages/site-deploy/tests/live-auto.test.ts"
+    "packages/site-deploy/tests/live-auto.test.ts",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -27252,12 +27249,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The website judged run is the own-site order (4lc); the ",
-    "judged-run list names no other website order."
+   "check": "code",
+   "evidence": [
+    "tools/judged-runs.test.mjs",
+    "tools/judging-hold.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27280,10 +27275,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "The one-at-a-time mode is built (social-one-by-one.test). ",
-    "Still open: a one-piece maker (makeNext) in ",
-    "social-order-wiring.mjs, and the owner's order opened with ",
-    "oneByOne."
+    "Mode and one-piece maker built (social-one-by-one.test, ",
+    "social-order-next.test). Still open: the owner's order ",
+    "opened with oneByOne, when the pool is ready."
    ],
    "kinds": "all"
   },
@@ -27440,15 +27434,10 @@
     "logo",
     "card"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Add exception kind logo-scope for 4wy, a planted test, and ",
-    "mark the card, naming, strategy, packaging rows."
-   ],
-   "also": [
-    "tools/rival-gaps.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/logo-scope.test.mjs",
+    "packages/worker-service/tests/logo-scope.test.ts"
    ],
    "kinds": "logo-and-identity"
   },
@@ -27686,15 +27675,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
-    "test in its run."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28290,6 +28273,9 @@
     "sites dropped intake rival scan follows the same rule for ",
     "every client"
    ],
+   "also": [
+    "tools/intake-rival-scan.test.mjs"
+   ],
    "kinds": "all"
   },
   {
@@ -28500,6 +28486,29 @@
    "check": "code",
    "evidence": [
     "tools/done-gate.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yu",
+   "source": {
+    "ledger": "4yu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"in parallel you test another service such as the social ",
+    "media\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An order of four named pieces through the coded flow, ",
+    "opened with oneByOne for the owner's own page, with a test ",
+    "on its four kinds."
    ],
    "kinds": "all"
   },

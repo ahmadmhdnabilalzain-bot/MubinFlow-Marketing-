@@ -27,3 +27,9 @@ test('the piece is kept and the senior seat can read it', () => {
   assert.ok(got.files > 0);
   assert.equal(got.senior, true);
 });
+test('a piece outside the month is refused before anything is written',
+  () => {
+    assert.equal(got.past.ok, false);
+    assert.match(got.past.message, /not a piece of the month/);
+    assert.equal(got.asked.length, 2);
+  });

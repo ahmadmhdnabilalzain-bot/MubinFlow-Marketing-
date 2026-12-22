@@ -6,7 +6,7 @@ import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { sized } from './site-sentences.mjs';
 import { consentOf, dataRule, privacyOf } from './site-privacy.mjs';
 import {
-  DECISIONS, HAND_OFF, NOT_MEASURED, NOT_TAGGED, RECONCILE, SUBMIT_EVENT,
+  DECISIONS, handOffOf, NOT_MEASURED, NOT_TAGGED, RECONCILE, SUBMIT_EVENT,
   appProducts, buildList, dataSources, formProducts, startEvent, utmRules,
 } from './site-plan-rules.mjs';
 
@@ -100,12 +100,14 @@ function openOf(f) {
   ...(privacyOf(f.legal).months ? [] : [['How long data is kept is not '
     + 'known: 12 months is a proposed setting until your Privacy text states '
     + 'it.']]),
-  ...(appProducts(f).length ? [['The client app address is not known: the '
-    + 'client confirms it before the start buttons can open it.']] : []),
+  ...(appProducts(f).length && !f.host?.app ? [['The client app address is '
+    + 'not known: the client confirms it before the start buttons can open '
+    + 'it.']] : []),
   ...(f.legal?.privacy?.en ? [] : [['No Privacy text is filed: the data '
     + 'rule in this plan is a proposal.']]),
   [launchItem(f.launch), 'web-developer'],
-  ['The inbox address for requests is set in the order account.']]
+  ...(f.host?.inbox ? []
+    : [['The inbox address for requests is set in the order account.']])]
     .map(([item, owner]) => openItem(item, owner));
 }
 
@@ -116,7 +118,7 @@ export const planBody = (f) => ({ baselineAudit: baselineAudit(f),
     kpiMap: kpiRows(f),
     growthTargets: { tier: 'standard', rows: [], noBasisYet: [] },
     events: events(f), utmRules: utmRules(f),
-    dataSources: dataSources(),
+    dataSources: dataSources(f.host),
     attributionStance: { outcomeQuestion: 'How many contact requests?',
       channelQuestion: NOT_TAGGED('source'),
       campaignQuestion: NOT_TAGGED('link'), tolerances: RECONCILE },
@@ -136,6 +138,6 @@ export async function measurementPlan(order, f, ctx) {
   body.events.expected = await at('expected', body.events.expected, 800);
   const envelope = envelopeOf('measurement-plan', order, openOf(f),
     f.versions);
-  const handOff = HAND_OFF.map((h) => ({ ...h }));
+  const handOff = handOffOf(f.host);
   return { document: { envelope: { ...envelope, handOff }, body } };
 }
