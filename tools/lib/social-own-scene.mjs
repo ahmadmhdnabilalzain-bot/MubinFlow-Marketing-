@@ -4,7 +4,6 @@
 import { createRequire } from 'node:module';
 import { characterOf } from './social-people.mjs';
 import { agesIn } from './people-age.mjs';
-import { findScreens } from './social-pin-screen.mjs';
 
 const sharp = createRequire(new URL(
   '../../packages/asset-pipe/package.json', import.meta.url))('sharp');
@@ -22,7 +21,7 @@ export function ownCharacter(s, { business, order }, frame) {
 
 /** { slide index: take } for every slide with `own`. `doorFor(character)`
  * is the people door; `keep` returns a take already paid for. */
-export async function ownScenes({ w, who, doorFor, keep, pin }) {
+export async function ownScenes({ w, who, doorFor, keep, pin, see }) {
   const out = {};
   for (const [i, s] of (w.design?.slides ?? []).entries()) {
     if (!s.own) continue;
@@ -39,32 +38,33 @@ export async function ownScenes({ w, who, doorFor, keep, pin }) {
     // the take as paid for is kept; the closing in is redone from it
     const take = async (words, n) => {
       const r = await shot(words, n);
-      return s.monitors ? { ...r, bytes: await closeIn(r.bytes) } : r;
+      if (!s.monitors) return r;
+      // the seat that looks for screens says where the phone is
+      const [box] = (await see?.(r.bytes, 1, true))?.boxes ?? [];
+      return { ...r, bytes: await closeIn(r.bytes, box) };
     };
     out[i] = s.monitors ? await pin(s.monitors, take) : await take();
   }
   return out;
 }
 
-const PHONE_SHARE = 0.31, AT = 0.62, LIFT = 1.12;
+const PHONE_SHARE = 0.31, AT = 0.62, LIFT = 1.08;
 
 /** Closes in on the phone of a take until its screen can be read, and
- * lifts the shade a little so the frame is not black at a thumbnail. */
-export async function closeIn(bytes) {
+ * lifts the shade a little so the frame is not black at a thumbnail.
+ * `box`: where the screen is, as fractions of the picture. */
+export async function closeIn(bytes, box) {
   const { width, height } = await sharp(bytes).metadata();
-  const tall = (q) => q[3][1] - q[0][1] > 1.4 * (q[1][0] - q[0][0]);
-  const [q] = (await findScreens(bytes, { least: 0.008, faceOn: true }))
-    .filter(tall);
-  const lifted = (s) => s.linear(1, 6).modulate({ brightness: LIFT }).png()
-    .toBuffer();
-  if (!q) return lifted(sharp(bytes));
-  const part = Math.min(1, Math.max(0.4,
-    (q[1][0] - q[0][0]) / width / PHONE_SHARE));
+  // the shade is raised, the highlights kept
+  const lifted = (s) => s.linear(0.93, 22).modulate({ brightness: LIFT })
+    .png().toBuffer();
+  if (!box) return lifted(sharp(bytes));
+  const part = Math.min(1, Math.max(0.4, box.w / PHONE_SHARE));
   const [w, h] = [Math.floor(part * width), Math.floor(part * height)];
   const at = (mid, size, max, where) => Math.max(0,
-    Math.min(max - size, Math.round(mid - size * where)));
+    Math.min(max - size, Math.round(mid * max - size * where)));
   return lifted(sharp(bytes).extract({
-    left: at((q[0][0] + q[2][0]) / 2, w, width, 0.6),
-    top: at((q[0][1] + q[2][1]) / 2, h, height, AT), width: w, height: h })
+    left: at(box.x + box.w / 2, w, width, 0.6),
+    top: at(box.y + box.h / 2, h, height, AT), width: w, height: h })
     .resize(width, height));
 }

@@ -82,7 +82,8 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     // screens still blank, never from a stand-in
     const keep = (name, what, mk) => paidFor(fileOf(name, what), mk);
     const more = r.standIn ? {} : { ...await scenes?.(c, o, w,
-      r.blank ?? r.bytes, keep, pin), ...await own?.(c, o, w, keep, pin) };
+      r.blank ?? r.bytes, keep, pin),
+    ...await own?.(c, o, w, keep, pin, keptSeer(m?.see, fileOf)) };
     const f = await finish(c, o, id, w, { ...r, scenes: more });
     return { ...r, ...f, bytes: r.bytes, scenes: more };
   };
