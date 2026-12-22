@@ -5,7 +5,6 @@ border-radius:var(--bk-r);padding:clamp(1.5rem,3vw,2.75rem)}
 .blk-pricing h3{font-size:clamp(1.6rem,2.4vw,2.25rem)}
 .blk-pricing .bk-price{font-size:clamp(4.5rem,7.4vw,7rem)}
 html[lang=en] .blk-pricing .bk-price{letter-spacing:-.03em}
-.blk-pricing .bk-price small{display:block;margin-block-end:.5rem}
 .blk-pricing .bk-plan li{font-size:1.2rem;padding-block:1rem}
 .blk-pricing .bk-on{background:var(--ink)}
 @media(min-width:56rem){

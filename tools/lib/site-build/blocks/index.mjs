@@ -68,7 +68,8 @@ export function blockCss(ids, theme, footer, direction = 'precision') {
     import.meta.url)).filter((f) => fs.existsSync(f))
     .map((f) => fs.readFileSync(f, 'utf8'));
   return [`:root{--bk-r:${cutOf(theme)};--accent-text:${theme.accentText}}`,
-    css('common'), ...used.map(css), ...type, ...comp, css('type')].join('\n');
+    css('common'), ...used.map(css), ...type, ...comp, css('type'),
+    css('tablet')].join('\n');
 }
 
 /** The rules a page plan is told, one line per block it may use. */

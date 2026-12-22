@@ -57,7 +57,8 @@ export const bySectionShape = (page) => page.doc.en.sections
  * gives it. A page composed in code takes its blocks by shape. */
 export const placedSections = (pages, plans, ctx) => pages.flatMap((page) => {
   if (kindOf(page, ctx) === 'product') return bySectionShape(page);
-  return (plans[page.key]?.sections ?? []).map((s, section) => ({ page: page.key, section,
+  return (plans[page.key]?.sections ?? []).map((s, section) => ({
+    page: page.key, section,
     block: BLOCKS[s.layout] && s.layout, english: page.doc.en.sections[section],
     screen: ctx.screens[s.screen], filed: ctx.filed })).filter((p) => p.block);
 });
