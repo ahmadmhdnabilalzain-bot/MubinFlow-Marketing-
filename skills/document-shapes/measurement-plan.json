@@ -781,7 +781,23 @@
             "required": ["from", "to"],
             "additionalProperties": false
           },
-          "value": {"$ref": "#/$defs/__schema23"}
+          "value": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema23"},
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notKnown"],
+                "additionalProperties": false
+              }
+            ]
+          }
         },
         "required": ["figure", "source", "window", "value"],
         "additionalProperties": false
