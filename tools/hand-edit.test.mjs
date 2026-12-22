@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { madeByAgent } from './lib/hand-edit.mjs';
 import { makeDeps } from './visual-flow.mjs';
 
@@ -29,7 +30,7 @@ function rig() {
   make('by the agent');
   add('make');
   const first = () => read(file).records[0];
-  return { make, add, first };
+  return { make, add, first, doc, file };
 }
 
 test('the fingerprint is taken when the output is filed', () => {
@@ -43,6 +44,34 @@ test('a changed file is a hand edit and is not signed off', () => {
   r.make('by a hand');
   assert.equal(madeByAgent(r.first()), false);
   assert.throws(() => r.add('sign-off'), /hand edit.*not made by the agent/);
+});
+
+test('the same words with the fields in another order are no edit', () => {
+  const r = rig();
+  const { doc, file } = r;
+  const put = (body) => fs.writeFileSync(doc, JSON.stringify({ body }));
+  put({ one: 1, two: [{ a: 1, b: 2 }] });
+  r.add('make');
+  put({ two: [{ b: 2, a: 1 }], one: 1 });
+  assert.equal(madeByAgent(read(file).records.at(-1)), true);
+  put({ two: [{ b: 2, a: 3 }], one: 1 });
+  assert.equal(madeByAgent(read(file).records.at(-1)), false);
+});
+
+test('a stamp of the first kind is read, then renewed', () => {
+  const r = rig();
+  const { doc, file } = r;
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const [key] = Object.keys(order.records[0].fingerprints);
+  order.records[0].fingerprints[key] = createHash('sha256')
+    .update(JSON.stringify(JSON.parse(fs.readFileSync(doc)).body))
+    .digest('hex');
+  fs.writeFileSync(file, JSON.stringify(order));
+  const again = read(file);
+  assert.equal(madeByAgent(again.records[0]), true);
+  assert.match(again.records[0].fingerprints[key], /^v2:/);
+  r.make('by a hand');
+  assert.equal(madeByAgent(r.first()), false);
 });
 
 test('a removed file counts too, and the mark stays', () => {
