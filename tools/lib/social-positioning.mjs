@@ -35,7 +35,7 @@ function contrastFaults(campaign, filed, { opening, used = [], asked,
   if (wanted && lands !== bare(wanted)) {
     return [`the client wants the piece on ${JSON.stringify(wanted)}`];
   }
-  if (asked) return [];
+  if (asked || wanted) return [];
   if (opening && at > 0) {
     return ['the opening piece stands on a side point: build it on the main '
       + `contrast, today's first line against ${JSON.stringify(filed[0])}`];
