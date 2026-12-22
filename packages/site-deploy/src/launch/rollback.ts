@@ -14,7 +14,9 @@ export type BackInput = { options: DeployOptions; job: string;
 export async function rollbackSite(i: BackInput):
   Promise<Answer<{ url: string }>> {
   const { live, previous } = i.state;
-  if (!live || !previous) return stop("nothing-to-roll-back",
+  // after one step back, "previous" is the build that was taken down
+  const down = previous?.stamp === i.state.rolledBack;
+  if (!live || !previous || down) return stop("nothing-to-roll-back",
     "there is no earlier version", "triage");
   const names = namesOf(i.job, "live");
   const done = await withAccount(i.options, { client: i.host.client,

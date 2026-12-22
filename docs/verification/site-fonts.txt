@@ -11,3 +11,8 @@ machine shared (load about 10), so read the difference, not the last digit.
 
 Picture check: all 7 Arabic pages at 412 and 1440 px wide, full page, old
 fonts against new: 14 of 14 screenshots identical byte for byte.
+
+Later: Persian-keyboard digits, the ornate brackets and U+FDF4 were added
+to the kept letters. Faces 400/500/600 are now 21.7, 22.8 and 23.1 KB
+(67.5 KB together; each under the 24 KB limit). The timing and
+pictures above were taken before this and were not taken again.

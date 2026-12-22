@@ -68,9 +68,12 @@ export function takeLockedPick(file, rec, now) {
 }
 
 /** The exact build the client approved: the launch puts up no other. */
-function approvedBuild(order, file, version) {
+function approvedBuild(order, file, { version, at }) {
   const build = buildOf(order, file);
   if (!build || versionFaults(order, version).length > 0) return {};
+  // a build finished after the approval was never seen by the client
+  const finished = buildRecordOf(order).rec.finished;
+  if (Date.parse(finished) > Date.parse(at)) return {};
   return { stamp: buildRecordOf(order).stamp, sha256: build.sha256 };
 }
 
@@ -88,7 +91,7 @@ export function takeClientActs(file, acts) {
     : { ...order };
   if (fresh) next.approved = { by: acts.approval.approvedBy?.name,
     at: acts.approval.at, version: acts.approval.version,
-    ...approvedBuild(order, file, acts.approval.version) };
+    ...approvedBuild(order, file, acts.approval) };
   const h = acts.hosting;
   if (h && h.host !== 'none-yet' && !order.hosting) {
     next.hosting = { host: h.host, registrar: h.registrar,

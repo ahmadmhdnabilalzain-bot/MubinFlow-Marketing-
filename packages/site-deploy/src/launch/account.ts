@@ -35,10 +35,16 @@ export async function ensureDatabase(a: Account, name: string) {
 }
 
 export async function ensureKeys(a: Account, title: string) {
-  const had = arr(await a.call("GET", "/storage/kv/namespaces?per_page=100"))
-    .map(obj).find((n) => n["title"] === title);
-  return str((had ?? obj(await a.call("POST", "/storage/kv/namespaces",
-    { title })))["id"]);
+  // the host lists 100 a page and refuses a title twice
+  for (let page = 1; ; page += 1) {
+    const list = arr(await a.call("GET",
+      `/storage/kv/namespaces?per_page=100&page=${page}`)).map(obj);
+    const had = list.find((n) => n["title"] === title);
+    if (had) return str(had["id"]);
+    if (list.length < 100) break;
+  }
+  return str(obj(await a.call("POST", "/storage/kv/namespaces",
+    { title }))["id"]);
 }
 
 /** The project and the address the host gave it. */

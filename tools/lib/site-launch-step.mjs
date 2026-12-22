@@ -159,6 +159,13 @@ export async function planStep({ file, jobNumber, env = process.env }) {
     inbox: Boolean(order.hosting?.inbox ?? env.SITE_FORM_INBOX) });
 }
 
+/** For a release recorded without its form address. */
+async function builtAction(order, file, jobNumber) {
+  const at = await siteOf(order, file, jobNumber);
+  const { formOf } = await pkg('launch/checks.ts');
+  return formOf(at?.site.config ?? null)?.action;
+}
+
 const HOUR = 3_600_000;
 /** The alert's second route: our own host reads each live form, with the
  * launch's secret, at most hourly. A stuck request or a form that is not
@@ -169,13 +176,13 @@ export async function watchLaunch({ file, jobNumber, deps }) {
   const { live: up, watch } = order.siteLaunch ?? {};
   const now = (deps.tools?.now ?? Date.now)();
   if (!up?.mark || now - Date.parse(watch?.at ?? 0) < HOUR) return;
-  const at = await siteOf(order, file, jobNumber);
-  if (!at?.site.config) return;
-  const { formOf } = await pkg('launch/checks.ts');
+  // the live release's own form, whatever the newest build holds
+  const action = up.action ?? await builtAction(order, file, jobNumber);
+  if (!action) return;
   let said;
   try {
     const r = await (await httpOf(deps))({ method: 'GET',
-      url: up.url + formOf(at.site.config).action,
+      url: up.url + action,
       headers: { 'x-mf-launch-test': up.mark } });
     said = JSON.parse(new TextDecoder().decode(r.body));
   } catch { said = { ready: false, missing: ['no answer'] }; }

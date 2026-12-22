@@ -32,6 +32,9 @@ export type LiveInput = { site: Site; tools: Tools; stamp: string;
 export type Live = Answer<{ url: string; already: boolean }>;
 export type Stopped = Refusal & { steps?: string[] };
 
+/** A build put back twice is not switched in again for this long. */
+const HOLD_MS = 6 * 3_600_000;
+
 type Made = { files: ReturnType<typeof forPages>; fingerprint: string;
   host: string; names: ReturnType<typeof namesOf> };
 
@@ -43,6 +46,11 @@ function free(i: LiveInput, fingerprint: string, host: string | undefined):
   if (i.approved?.fingerprint !== fingerprint) return stop(
     "release-missing", "the client has not approved this exact build",
     "client");
+  const f = i.state.failed;
+  if (f && f.fingerprint === fingerprint && f.n >= 2
+    && i.tools.now() - f.at < HOLD_MS) return stop("rolled-back",
+    `this build was put back ${f.n} times: it is held for 6 hours`,
+    "triage");
   const needs = needsOf(i.site.files);
   if (needs.length) return stop("not-connected",
     `the site still lacks: ${needs.join("; ")}`, "client");
@@ -63,7 +71,7 @@ const hostRef = (i: LiveInput, project: string): HostRef => ({
 /** Project, domain and form Worker; nothing a visitor sees changes. */
 async function prepare(i: LiveInput, m: Made) {
   const ref = hostRef(i, m.names.project);
-  return withAccount(i.options, ref, async (http) => {
+  const done = await withAccount(i.options, ref, async (http) => {
     const a = account(http, i.host.accountId);
     const target = await ensureProject(a, m.names.project);
     if (await ensureDomain(a, m.names.project, m.host) !== "active") {
@@ -72,7 +80,12 @@ async function prepare(i: LiveInput, m: Made) {
     if (!i.site.config) return {};
     if (i.state.prepared?.fingerprint !== m.fingerprint) {
       const mark = i.tools.random();
-      const before = await workerVersion(a, m.names.script);
+      const before = i.state.live?.workerVersion
+        ?? i.state.prepared?.before
+        ?? await workerVersion(a, m.names.script);
+      // kept before the upload: a run cut half way still knows it
+      i.state.prepared = { fingerprint: "", mark, before };
+      i.save(i.state);
       await putForm({ http, accountId: i.host.accountId, names: m.names,
         config: i.site.config, stage: "live", inbox: i.inbox!,
         code: await i.tools.bundle(i.site.config),
@@ -85,18 +98,22 @@ async function prepare(i: LiveInput, m: Made) {
     await bindForm(a, m.names.project, m.names.script);
     return { formServer: await workerUrl(a, m.names.script) };
   });
+  if (!done.ok) await unprepare(i, m);
+  return done;
 }
 
 /** The form Worker back to what it was before this build. */
 async function unprepare(i: LiveInput, m: Made) {
   const before = i.state.prepared?.before;
   if (!before) return;
-  await withAccount(i.options, hostRef(i, m.names.project),
+  const back = await withAccount(i.options, hostRef(i, m.names.project),
     async (http) => {
       await restoreWorker(account(http, i.host.accountId), m.names.script,
         before);
       return {};
     });
+  // not restored: what it goes back to is still wanted
+  if (!back.ok) return;
   delete i.state.prepared;
   i.save(i.state);
 }
@@ -108,6 +125,7 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
   if (!kept.ok) return { answer: kept as Refusal };
   const { backup, record } = kept as unknown as
     { backup: Backup; record: BackupRecord };
+  if (i.state.live) backup.liveRef = i.state.live.deployId;
   const answer = await goLive(i.options, { host, files: m.files, backup,
     record, release: { classId: "publish-page-or-site-change",
       by: "client-owner", at: i.approved!.at,
@@ -127,9 +145,12 @@ async function proveOrRestore(i: LiveInput, m: Made, deployId: string,
   backup: Backup): Promise<string[]> {
   const read = { base: `https://${m.host}`, files: i.site.files };
   const form = formOf(i.site.config);
-  const bad = [...await pageChecks(i.options.http, read),
-    ...(form ? await formChecks(i.options.http, read, form,
-      i.tools.random(), i.state.prepared?.mark) : [])];
+  let bad: string[];
+  try {
+    bad = [...await pageChecks(i.options.http, read),
+      ...(form ? await formChecks(i.options.http, read, form,
+        i.tools.random(), i.state.prepared?.mark) : [])];
+  } catch { bad = [`${read.base} did not answer`]; }
   if (!bad.length) return [];
   const back = await withAccount(i.options, hostRef(i, m.names.project),
     async (_http, a) => {
@@ -154,6 +175,7 @@ async function record(i: LiveInput, m: Made, deployId: string) {
   i.state.live = { fingerprint: m.fingerprint, stamp: i.stamp, deployId,
     url: `https://${m.host}`, workerVersion: version,
     mark: i.state.prepared?.mark,
+    action: formOf(i.site.config)?.action,
     at: new Date(i.tools.now()).toISOString() };
   delete i.state.prepared;
   delete i.state.rolledBack;
@@ -163,6 +185,11 @@ async function record(i: LiveInput, m: Made, deployId: string) {
 export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
   const fingerprint = fingerprintOf(i.site.files);
   if (i.state.live?.fingerprint === fingerprint) {
+    // the same files under a later build number: done for that one too
+    if (i.state.live.stamp !== i.stamp) {
+      i.state.live = { ...i.state.live, stamp: i.stamp };
+      i.save(i.state);
+    }
     return ok({ url: i.state.live.url, already: true });
   }
   const host = builtFor(i.site.files);
@@ -184,7 +211,13 @@ export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
   }
   const { deployId } = answer as unknown as { deployId: string };
   const bad = await proveOrRestore(i, m, deployId, backup!);
-  if (bad.length) return stop("rolled-back", bad.join("; "), "triage");
+  if (bad.length) {
+    const was = i.state.failed?.fingerprint === fingerprint
+      ? i.state.failed.n : 0;
+    i.state.failed = { fingerprint, n: was + 1, at: i.tools.now() };
+    i.save(i.state);
+    return stop("rolled-back", bad.join("; "), "triage");
+  }
   await record(i, m, deployId);
   return ok({ url: `https://${m.host}`, already: false });
 }

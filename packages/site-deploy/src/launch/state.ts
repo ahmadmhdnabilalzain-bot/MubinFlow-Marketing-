@@ -13,7 +13,9 @@ export type Staged = { fingerprint: string; stamp: string; url: string;
 export type Released = Staged & { deployId: string;
   /** The secret our own calls to that version's form Worker carry. */
   mark?: string | undefined;
-  workerVersion?: string | undefined };
+  workerVersion?: string | undefined;
+  /** Where that version's form answers. */
+  action?: string | undefined };
 export type LaunchState = {
   staging?: Staged;
   /** The form Worker already put up for a build not yet switched. */
@@ -22,6 +24,8 @@ export type LaunchState = {
   live?: Released; previous?: Released;
   /** The build taken down by hand: it is not put up again. */
   rolledBack?: string;
+  /** Switches of one build that were put back, and when the last. */
+  failed?: { fingerprint: string; n: number; at: number };
 };
 
 export type Site = { job: string; client: string; files: SiteFile[];
