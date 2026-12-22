@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
+import { tempDir } from './lib/cards-test-kit.mjs';
 import path from 'node:path';
 import { inOrder, read, session } from './lib/make-testkit.mjs';
 import { scriptedAsk } from './lib/concept-testkit.mjs';
@@ -86,7 +86,7 @@ test('a review\'s model is read from the last Model line', () => {
 });
 
 test('a breach carries the answer it refused', async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fix-1-'));
+  const root = tempDir('fix-1-');
   const dir = path.join(root, 'internal', 'INT-fix-1');
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 1);

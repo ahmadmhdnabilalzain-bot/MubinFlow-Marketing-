@@ -1,9 +1,9 @@
 // LEDGER 4sk: every model call goes through the one knowledge door.
 import test from "node:test";
 import { plantBrief } from "./lib/brief-fixture.mjs";
+import { tempDir } from "./lib/cards-test-kit.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { agentOf, assemble as assembleRaw, checkOutput, DoorRefusal,
   packIds, registry,
@@ -23,7 +23,7 @@ const roster = fs.readdirSync(path.join(REPO, "agents"));
 
 /** A copy of the door's inputs, so a fault can be planted in it. */
 function plant(fn) {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), "door-"));
+  const d = tempDir("door-");
   for (const f of ["org/model-door.json", "org/mistakes-of-agents.json",
     "docs/standards/ui-bans.md", "docs/standards/ui-bans-2.md",
     "docs/standards/ui-bans-3.md", "docs/standards/logo-bans.md",
@@ -125,7 +125,7 @@ test("planted: a door call that never carries its knowledge", () => {
 });
 
 function job(role, service) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "doorjob-"));
+  const root = tempDir("doorjob-");
   const dir = path.join(root, "internal", "INT-door");
   fs.mkdirSync(dir, { recursive: true });
   plantBrief(root, "o-door");
@@ -233,7 +233,7 @@ test("an HTTP model call carries the door's text in its system part",
 // ---- LEDGER 4su: the same rules and the same brief for every agent ----
 
 const withBrief = (over) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "brief-"));
+  const root = tempDir("brief-");
   plantBrief(root, "o-same", over);
   return root;
 };
@@ -275,7 +275,7 @@ test("a call on an order carries the signed brief in full", () => {
 });
 
 test("planted: an order with no brief refuses the call", () => {
-  const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "nobrief-"));
+  const jobsRoot = tempDir("nobrief-");
   assert.throws(() => assemble("copywriter", REPO, { order: "o-none",
     jobsRoot }), /has no client brief/);
 });
@@ -316,7 +316,7 @@ test("planted: a model session outside the door is named", () => {
 });
 
 test("a call that makes the brief may go without one, and says so", () => {
-  const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "prebrief-"));
+  const jobsRoot = tempDir("prebrief-");
   const k = assemble("client-onboarding", REPO, { order: "o-new", jobsRoot,
     preBrief: true });
   assert.deepEqual(k.brief, { pending: true });
