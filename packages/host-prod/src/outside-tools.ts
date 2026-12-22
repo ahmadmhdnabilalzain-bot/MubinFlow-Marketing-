@@ -14,26 +14,46 @@ type Missing = (env: Env) => Promise<{ tool: string }[]>;
 const lib = (f: string) => import(pathToFileURL(path.resolve(
   import.meta.dirname, "../../../tools/lib", f)).href);
 
-const websiteMissing: Missing = async (env) => (await lib(
-  "outside-tools.mjs")).missingOutside({ env, service: "website" });
+/** The order types and parts whose tools are asked for. */
+export const TOOL_SERVICES = ["website", "social", "logo", "ads", "video",
+  "brand-kit"];
 
-/** Null when the order may run; else why it waits. Each tool raises one
+const missingFor = (service: string): Missing => async (env) => (await lib(
+  "outside-tools.mjs")).missingOutside({ env, service });
+
+const waits = (service: string) => service === "video"
+  ? "no video final is made" : `${service} orders wait`;
+
+/** Null when the work may run; else why it waits. Each tool raises one
  * alert a day. Only a host that says it must have them is asked. */
-export async function toolsHold(h: HoldHost, env: Env = process.env,
-  missing: Missing = websiteMissing): Promise<string | null> {
+export async function toolsHold(h: HoldHost, service: string,
+  env: Env = process.env, missing: Missing = missingFor(service)):
+Promise<string | null> {
   if (env["MARKETING_OUTSIDE_TOOLS"] !== "required") return null;
   const lacking = await missing(env);
   if (lacking.length === 0) return null;
   const at = h.time.iso();
   for (const { tool } of lacking) {
-    const id = `tool-missing:${tool}:${at.slice(0, 10)}`;
+    const id = `tool-missing:${service}:${tool}:${at.slice(0, 10)}`;
     if (await h.alerts.book.get(id)) continue;
     await h.alerts.book.put({ id, rule: "tool-missing", client: null,
       severity: "critical", subject: tool, raisedAt: at, sends: {},
-      message: `This host lacks ${tool}; website orders wait for it.` });
+      message: `This host lacks ${tool}: ${waits(service)}.` });
   }
   return `missing-tool: this host lacks ${lacking.map((m) => m.tool)
-    .join(", ")}; the order waits`;
+    .join(", ")}; ${waits(service)}`;
+}
+
+/** An order job's port that lists no order while a tool its steps spawn
+ * is missing: the orders wait and the client is told nothing. */
+export function holdOrders<P extends { orders(c: string):
+Promise<string[]> }>(h: HoldHost, service: string, port: P,
+  env: Env = process.env, missing?: Missing): P {
+  return { ...port, orders: async (c: string) => {
+    const list = await port.orders(c);
+    if (list.length === 0) return list;
+    return await toolsHold(h, service, env, missing) ? [] : list;
+  } };
 }
 
 /** Starts LanguageTool and waits until it answers, so no Arabic work is

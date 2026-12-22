@@ -96,7 +96,7 @@ WebsiteOrderPorts {
     },
     maySpend: async (c, id, step) => {
       // an order waits for a tool this host lacks, never fails on it
-      const why = await toolsHold(h);
+      const why = await toolsHold(h, "website");
       return why ? { ok: false, reason: why }
         : of(c).maySpend(c, id, step);
     },

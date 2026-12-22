@@ -6,6 +6,7 @@
 // door and the reply doors are seams, and with none nothing reaches an
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
+import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
 import { createZernio } from "@payroll/marketing-connect-zernio";
 import { zernioRunDoor } from "./ads-run-door";
@@ -280,7 +281,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
-  const ports: AdsPorts = { order, accounts: acc,
+  const ports: AdsPorts = { order: holdOrders(h, "ads", order),
+    accounts: acc,
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: { ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),

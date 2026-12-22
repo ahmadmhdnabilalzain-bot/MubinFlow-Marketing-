@@ -53,14 +53,18 @@ const { serveWorker } = await import("./worker");
 const { serveRunner } = await import("./runner");
 const { wiringOf } = await import("./runner-wiring");
 const { machinesOf, orderStarter } = await import("./order-machines");
-const { startArabicTools, toolsHold } = await import("./outside-tools");
+const { startArabicTools, toolsHold, TOOL_SERVICES } = await import(
+  "./outside-tools");
 // nothing is taken before LanguageTool answers
 const arabic = await startArabicTools();
 const built = await buildHost(config, { migrate: false });
 if (!built.ok) { console.error(built.message); process.exit(1); }
 const host = built.host;
-const lacking = await toolsHold(host);
-if (lacking) console.warn(lacking);
+// every missing tool is said at start, by name, with what waits for it
+for (const service of TOOL_SERVICES) {
+  const lacking = await toolsHold(host, service);
+  if (lacking) console.warn(lacking);
+}
 const port = cmd === "app" ? config.health.appPort
   : config.health.workerPort;
 const wiring = await wiringOf(host);

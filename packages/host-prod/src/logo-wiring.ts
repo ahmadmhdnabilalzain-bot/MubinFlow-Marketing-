@@ -15,6 +15,7 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { OrderMachine } from "./order-machines";
 import { keepLogoZip } from "./logo-zip";
+import { holdOrders } from "./outside-tools";
 import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
 
@@ -82,6 +83,7 @@ export function logoWiring(h: ProdHost, w: () => RunnerWiring,
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } };
   return { machine,
-    jobs: { logoOrders: logoOrderPorts(ev, makers, h.time.iso),
+    jobs: { logoOrders: holdOrders(h, "logo",
+      logoOrderPorts(ev, makers, h.time.iso)),
       logoClient: { events: ev } } };
 }
