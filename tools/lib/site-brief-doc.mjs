@@ -86,11 +86,11 @@ const openOf = (f) => (!f.versions?.['client-brief'] ? [] : [
   due('No marketing strategy is signed: this brief is built without one.',
     'account-manager')]);
 
-const HAND_OFF = [
+const handOff = () => [
   { to: 'creative-director', next: 'Design from these pages, actions and '
     + 'screens.' },
   { to: 'web-developer', next: 'Build the pages, the form and the footer '
-    + 'as listed.' }];
+    + 'as listed.' }].map((row) => ({ ...row, by: today() }));
 
 const personOf = (f) => (f.approver
   ? { name: 'Not known', role: f.approver.slice(0, 120) }
@@ -111,6 +111,6 @@ export async function websiteBrief(order, f, ctx) {
       delegate: person } };
   const envelope = envelopeOf('website-brief', order, openOf(f),
     f.versions);
-  return { document: { envelope: { ...envelope, handOff: HAND_OFF },
+  return { document: { envelope: { ...envelope, handOff: handOff() },
     body } };
 }

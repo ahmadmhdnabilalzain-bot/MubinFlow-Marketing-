@@ -61,7 +61,7 @@
    "name": "mubinflow-ae-site",
    "role": "owner",
    "date": "2026-12-22",
-   "proof": "typed \"yes\" at 2026-12-22T04:07:18.914+04:00 through the signoff command"
+   "proof": "typed \"yes\" at 2026-12-22T04:15:48.155+04:00 through the signoff command"
   },
   "openItems": [
    {
@@ -123,11 +123,13 @@
   "handOff": [
    {
     "to": "creative-director",
-    "next": "Design from these pages, actions and screens."
+    "next": "Design from these pages, actions and screens.",
+    "by": "2026-12-22"
    },
    {
     "to": "web-developer",
-    "next": "Build the pages, the form and the footer as listed."
+    "next": "Build the pages, the form and the footer as listed.",
+    "by": "2026-12-22"
    }
   ],
   "answers": [
@@ -541,6 +543,11 @@
      "item": "Demo screens of MubinFlow - Insurance Brokers (fictional data): 8 files on file"
     },
     {
+     "arrives": "2026-12-21",
+     "bringer": "web-developer",
+     "item": "Demo screens of MubinFlow - Marketing (fictional data): 8 captures made by the agency on 2026-12-21, filed in docs/briefs/site-v3-client/screens/marketing"
+    },
+    {
      "arrives": "2026-12-18",
      "bringer": "client",
      "item": "DET Dubai Trader Licence No. 1633275; no TRN"
@@ -698,7 +705,7 @@
     "priority": "must",
     "purpose": "The client's own Privacy text, in English and Arabic. Privacy and Terms: language-only re-edit, legal substance kept; any change of substance stops with the managing director.",
     "sections": [
-     "The Privacy text as filed"
+     "The Privacy text as filed, re-edited for language only"
     ]
    },
    {
@@ -707,7 +714,7 @@
     "priority": "must",
     "purpose": "The client's own Terms text, in English and Arabic. Privacy and Terms: language-only re-edit, legal substance kept; any change of substance stops with the managing director.",
     "sections": [
-     "The Terms text as filed"
+     "The Terms text as filed, re-edited for language only"
     ]
    }
   ]

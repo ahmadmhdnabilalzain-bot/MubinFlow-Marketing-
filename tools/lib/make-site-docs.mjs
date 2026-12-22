@@ -3,6 +3,7 @@
 // Built once, filed once: a restart carries on from the product store
 // and the kept seat answers, so nothing is paid twice. A wait (a held
 // review, a client's approval) is recorded on the order under `waits`.
+import { oneRowPerMatter } from './site-matters.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { recordMet } from './need-sources.mjs';
@@ -76,10 +77,12 @@ async function keepOpen(w, artifact, before, signed) {
   const have = new Set((now.openItems ?? []).map((o) => o.item));
   const lost = (before.record.envelope.openItems ?? [])
     .filter((o) => !have.has(o.item));
-  if (lost.length === 0) return signed;
-  const put = await w.store.replace(w.client, 'document', { ...signed.record,
-    envelope: { ...now, openItems: [...now.openItems ?? [], ...lost] } },
-  signed.version);
+  const openItems = oneRowPerMatter([...now.openItems ?? [], ...lost]);
+  if (JSON.stringify(openItems) === JSON.stringify(now.openItems ?? [])) {
+    return signed;
+  }
+  const put = await w.store.replace(w.client, 'document',
+    { ...signed.record, envelope: { ...now, openItems } }, signed.version);
   if (!put.ok) throw new Error(`open items: ${put.message}`);
   return docOf(w, artifact);
 }
