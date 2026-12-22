@@ -18,6 +18,13 @@ const jobs = path.join(top, 'jobs');
 fs.mkdirSync(path.join(jobs, 'internal', 'INT-mubinflow-ae-site'),
   { recursive: true });
 const file = path.join(dir, 'order.json');
+// the order names its documents by path: the copy must name its own,
+// or a sign-off here would write on the real order
+fs.writeFileSync(file, fs.readFileSync(file, 'utf8')
+  .replaceAll('jobs/mubinflow-ae-site/', `${dir}/`));
+const real = () => String(spawnSync('git', ['status', '--porcelain',
+  'jobs'], { cwd: root, encoding: 'utf8' }).stdout);
+const before = real();
 const state = path.join(top, 'state.json');
 const env = { ...process.env, MF_JOBS_ROOT: jobs,
   MF_SPEND_ROOT: path.join(jobs, 'spend'), PROOF_STATE: state };
@@ -43,5 +50,9 @@ console.log('\n=== one client approval for the three documents ===');
 step('approve', 'website-documents');
 step('make', 'website-copy', 'lifted');
 step('needs');
+if (real() !== before) {
+  console.log(`\nFAILED: the proof changed the real order:\n${real()}`);
+  process.exitCode = 1;
+}
 console.log(`\nCopy of the order: ${dir}`);
 fs.writeFileSync(path.join(top, 'where'), dir);
