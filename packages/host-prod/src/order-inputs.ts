@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ProdHost } from "./build";
+import { writeAtomic } from "./runner-orders";
 
 const BRIEF = "client-brief";
 
@@ -49,15 +50,19 @@ export async function keepUploads(h: ProdHost, client: string,
   }
 }
 
+const holdsFiles = (dir: string) =>
+  fs.existsSync(dir) && fs.readdirSync(dir).length > 0;
+
 /** A client's uploads folder is their order's brand folder, empty or
- * not, so the host's shared folder is never searched for their mark. A
- * folder already named stays. */
-export function brandOnOrder(orderFile: string): void {
+ * not as the order opens, so the host's shared folder is never searched
+ * for their mark. Later it is named only once it holds files. A folder
+ * already named stays. */
+export function brandOnOrder(orderFile: string, opening: boolean): void {
   const dir = path.join(path.dirname(orderFile), "uploads");
   const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
     { brandDir?: string };
-  if (order.brandDir) return;
-  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order,
+  if (order.brandDir || !opening && !holdsFiles(dir)) return;
+  writeAtomic(orderFile, `${JSON.stringify({ ...order,
     brandDir: dir }, null, 2)}\n`);
 }
 
@@ -83,7 +88,7 @@ export async function briefOnOrder(h: ProdHost, client: string,
   const file = path.join(path.dirname(orderFile), "docs", `${BRIEF}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order, records:
+  writeAtomic(orderFile, `${JSON.stringify({ ...order, records:
     [...records, { artifact: BRIEF, files: [file] }] }, null, 2)}\n`);
 }
 
@@ -97,6 +102,6 @@ export async function namesOnOrder(h: ProdHost, client: string,
   const a = await h.ports.store.get(client, "signup-account", client);
   if (order.names || !a.ok) return;
   const business = a.record.business;
-  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order,
+  writeAtomic(orderFile, `${JSON.stringify({ ...order,
     names: { en: business, ar: business } }, null, 2)}\n`);
 }

@@ -86,9 +86,9 @@ function linkOrder(root: string, order: string, dir: string) {
  * the client's trade name and the job's folder, under which every model
  * call is metered. Both are made once; a standing one is kept. */
 async function readyForDocs(h: ProdHost, d: OrderDeps, client: string,
-  file: string) {
+  file: string, opening = false) {
   await namesOnOrder(h, client, file);
-  brandOnOrder(file);
+  brandOnOrder(file, opening);
   const on = JSON.parse(fs.readFileSync(file, "utf8")) as
     { jobNumber?: string; orderId?: string };
   const job = on.jobNumber;
@@ -138,7 +138,7 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
       || "the flow refused to open the order" };
   }
   await keepRecords(h, p, file);
-  await readyForDocs(h, d, p.client, file);
+  await readyForDocs(h, d, p.client, file, true);
   await recordVerifiedPayment(h.db, p);
   await applyPayments(h.db, filesIn(dir));
   return { ok: true, file, opened: true };
