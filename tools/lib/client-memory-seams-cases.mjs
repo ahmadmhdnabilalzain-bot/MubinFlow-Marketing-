@@ -15,6 +15,8 @@ import { readRecord } from './client-record.mjs';
 const sharp = createRequire(new URL('../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cm-seams-'));
+// the delivery zip stays with the case's files, never in the tree
+process.env.MARKETING_ZIPS_DIR = path.join(base, 'zips');
 const AT = '2026-12-21T08:00:00Z';
 const png = (f) => sharp(Buffer.from(Array.from({ length: 4096 },
   (_, i) => f(i % 64, Math.floor(i / 64)))), { raw: { width: 64,

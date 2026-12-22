@@ -12858,6 +12858,11 @@
     "website"
    ],
    "byName": true
+  },
+  {
+   "match": "skills/generation-specialist/SKILL.md",
+   "services": "all",
+   "segment": "craft"
   }
  ]
 }
