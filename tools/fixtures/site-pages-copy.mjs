@@ -118,11 +118,12 @@ const STORE = JSON.parse(fs.readFileSync(new URL(
 const PLAIN = /^[\u0600-\u06FF\s\u060C.]{25,120}$/;
 // a word ending in a kaf addresses one person: the copy gate refuses it
 const SINGULAR = /ك(?![\u0621-\u064A])/;
-const POOL = Object.values(STORE).flatMap((g) => Object.values(g))
+const POOL = [...new Set(Object.values(STORE).flatMap((g) => Object.values(g))
   .map((v) => [v].flat().join('')).filter((v) => PLAIN.test(v)
-    && !SINGULAR.test(v) && !/الإمارات|سعر|شهادة|قريب/.test(v));
-const arOwn = (seed) => joined(Array.from({ length: 14 }, (_, i) =>
-  POOL[(seed * 17 + i) % POOL.length])).split(/\s+/).slice(0, 59).join(' ');
+    && !SINGULAR.test(v) && !/الإمارات|سعر|شهادة|قريب/.test(v)))];
+// block `n` takes the n-th run of 8, so no two blocks share a sentence
+const arOwn = (n) => joined(POOL.slice((n - 1) * 8, n * 8))
+  .split(/\s+/).slice(0, 59).join(' ');
 
 const aboutPage = (base) => ({ ...base,
   english: md('One business solution, built sector by sector',

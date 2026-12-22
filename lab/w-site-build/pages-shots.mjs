@@ -26,7 +26,7 @@ fs.rmSync(work, { recursive: true, force: true });
 fs.mkdirSync(work, { recursive: true });
 fs.mkdirSync(shots, { recursive: true });
 const { file, order, deps } = standInOrder(work);
-const filed = (a) => order.records.findLast((r) => r.artifact === a)
+const filed = (a) => order.records.findLast((r) => r.artifact === a && r.files)
   .files[0];
 // the filed captures of both products, as the order registers them
 order.screenAssets = JSON.parse(fs.readFileSync(
