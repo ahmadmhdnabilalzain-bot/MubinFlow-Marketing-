@@ -3,6 +3,7 @@
 // (or marked and checked) and the filed screen is laid there in
 // perspective, under the photograph's own light, grain and reflections.
 import { createRequire } from 'node:module';
+import { inventedForm } from './social-monitor-forms.mjs';
 
 const sharp = createRequire(new URL(
   '../../packages/asset-pipe/package.json', import.meta.url))('sharp');
@@ -198,22 +199,6 @@ export async function pinScreens(photo, pins) {
     .png().toBuffer();
 }
 
-const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-/** An older system as a plain invented form, no brand of anyone's. */
-export function inventedForm({ title, fields }) {
-  const rows = fields.map(([k, v], i) => `<text x="28" y="${130 + i * 96}"
-    font-size="24" fill="#4b5563">${xml(k)}</text><rect x="240"
-    y="${98 + i * 96}" width="560" height="50" fill="#fff"
-    stroke="#9ca3af"/><text x="256" y="${132 + i * 96}" font-size="26"
-    fill="#111827">${xml(v)}</text>`).join('');
-  return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"
-    width="860" height="540" font-family="sans-serif"><rect width="860"
-    height="540" fill="#eef0f3"/><rect width="860" height="64"
-    fill="#4b5563"/><text x="28" y="42" font-size="30"
-    fill="#fff">${xml(title)}</text>${rows}</svg>`)).png().toBuffer();
-}
-
 /** `monitors`, left to right, each `{ screen }` or `{ form }`, with its
  * marked `corners` where they cannot be found. */
 export async function pinMonitors(photo, monitors) {
@@ -227,3 +212,5 @@ export async function pinMonitors(photo, monitors) {
     async (m, i) => ({ corners: m.corners ?? found[i],
       screen: m.screen ?? await inventedForm(m.form) }))));
 }
+
+export { inventedForm };

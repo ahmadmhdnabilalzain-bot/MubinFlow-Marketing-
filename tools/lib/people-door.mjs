@@ -10,7 +10,7 @@ import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
 import { craftMap } from './craft-handover.mjs';
 import { adultsOnly } from './people-age.mjs';
-import { judgePeople } from './people-judge.mjs';
+import { judgePeople, QUESTION } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
 
 const here = new URL('../../', import.meta.url);
@@ -75,6 +75,10 @@ export function seatOf(job, d) {
   };
 }
 
+// our own screens are laid on afterwards (4zd)
+const BLANK = 'The plain white computer screens are asked for and are no '
+  + 'tell: judge everything else.';
+
 /** One take through the loop: draft (small), review, adjust, final. */
 async function takeOf(o, { task, uploads, people = true, role = ROLES }) {
   const { generateWith } = await import('./gen-loop-ports.mjs');
@@ -108,8 +112,10 @@ async function judgeOf(o, bytes, more = {}) {
   if (o.d.judge) return o.d.judge(bytes);
   const { loopConfig, loopModels } = await import('./gen-loop-config.mjs');
   const m = loopModels(o.d.config ?? loopConfig());
+  const blank = o.d.blankScreens && !more.question
+    ? { question: `${QUESTION} ${BLANK}` } : {};
   return judgePeople({ bytes, ask: seatOf(o.job, o.d),
-    models: { find: m.draft, judge: m.review }, ...more });
+    models: { find: m.draft, judge: m.review }, ...more, ...blank });
 }
 
 /** One believed scene with the accepted person, or an error: never

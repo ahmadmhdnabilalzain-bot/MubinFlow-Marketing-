@@ -83,7 +83,8 @@ async function drawAll(t, doc, k, tmp) {
       const r = await t.marketingRenderFrame({ frame, lang, index: i + 1,
         brand: k.brand, copy: framesOf(k.w.design)[i][lang], face: doc.face,
         height: k.height, photo: photoOf(k, i), business: k.business,
-        screens: k.screens }, path.join(tmp, file), k.browser);
+        screens: k.screens, ...(doc.thread ? { thread: { at: i,
+          of: doc.frames.length } } : {}) }, path.join(tmp, file), k.browser);
       faults.push(...r.faults.map((x) => `${lang} frame ${i + 1}: ${x}`));
       files.push(file);
     }
@@ -94,7 +95,7 @@ async function drawAll(t, doc, k, tmp) {
 async function tryDoc(t, asked, k) {
   const want = { frames: framesOf(k.w.design).length, height: k.height,
     screens: k.screens, photo: true };
-  const { doc, faults: cut } = await wholeScreens(
+  const { doc: set, faults: cut } = await wholeScreens(
     wholeCover(inStory(asked), k.w.picture), k.screens, k.languages[0],
     k.height, k.languages).catch((e) => {
     // a malformed document is told to the designer below; anything else
@@ -102,6 +103,8 @@ async function tryDoc(t, asked, k) {
     if (!t.marketingCheckDoc(asked, want).length) throw e;
     return { doc: asked, faults: [] };
   });
+  // what carries over and what is labelled come from the piece, by code
+  const doc = carried(set, k);
   const why = t.marketingCheckDoc(doc, want);
   if (!why.length) why.push(...sceneFaults(doc, k.scenes));
   if (why.length || cut.length) return { faults: [...why, ...cut] };
@@ -115,6 +118,21 @@ async function tryDoc(t, asked, k) {
     }
     return r;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+/** The document with the piece's carried line, and the example label on
+ * a photograph whose monitor shows our made-up data. */
+export function carried(doc, k) {
+  if (!Array.isArray(doc?.frames)) return doc;
+  const lists = [k.w.design.monitors,
+    ...(k.w.design.slides ?? []).map((s) => s.monitors)];
+  const label = (list) => list?.map((m) => (k.desktop ?? [])
+    .find((d) => d.id === m.screen)?.label).find(Boolean);
+  const { thread: _t, ...rest } = doc;
+  return { ...rest, ...(k.w.design.thread ? { thread: k.w.design.thread }
+    : {}), frames: doc.frames.map((f, i) => (f?.picture?.source === 'photo'
+    && label(lists[i]) ? { ...f, picture: { ...f.picture,
+      example: { en: label(lists[i]) } } } : f)) };
 }
 
 const done = (k, doc, files) => ({ ok: true, files, design: {
@@ -133,7 +151,7 @@ async function ask(t, k, designer) {
   for (let n = 0; n < TRIES; n++) {
     const task = layoutTask({ brief: k.brief, kind: k.w.kind,
       picture: coverTold(k.w.picture), frames: framesOf(k.w.design),
-      height: k.height,
+      height: k.height, thread: k.w.design.thread,
       screens: k.screens, notes: k.w.design.notes,
       standing: k.standing, faults, previous,
       idea: k.w.campaign?.idea, languages: k.languages });
@@ -167,11 +185,13 @@ export async function makeLayout({ id, w, art, scenes = {}, dir, brand,
   const shape = w.design.shape ?? '4:5';
   const k = { id, w, dir, brand, business, brief, shape, art: artFile,
     scenes: own,
+    desktop: brand.desktop ?? [],
     languages: languagesOf(brief),
     height: HEIGHTS[shape], screens: await Promise.all(
       screensOf(brand).map(async (s) => ({ ...s,
         ...await sizeOf(s.file) }))) };
   const key = sha(JSON.stringify([framesOf(w.design), w.picture, shape,
+    w.design.thread ?? '',
     w.design.notes, brand.colours, sha(art),
     Object.values(scenes).map((s) => sha(s.bytes)),
     k.screens.map((s) => sha(fs.readFileSync(s.file)))]));

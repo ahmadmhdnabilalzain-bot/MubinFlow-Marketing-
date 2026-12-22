@@ -100,7 +100,8 @@ export function kindFault(p) {
 /** The senior review, a repair and a change of a piece are its making
  * too: the owner's lift for that piece reaches what they make anew. */
 export const ofItsPiece = (seams, forPiece) => ({ ...seams,
-  ...Object.fromEntries(['senior', 'repair', 'revise'].map((k) => [k,
+  ...Object.fromEntries(['senior', 'repair', 'revise', 'draft',
+    'direct'].map((k) => [k,
     (c, o, p, ...rest) => forPiece(o, p.id,
       () => seams[k](c, o, p, ...rest))])) });
 

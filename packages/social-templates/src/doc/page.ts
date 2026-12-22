@@ -10,6 +10,7 @@ import { faceCss } from "./fonts";
 import { groundOf, isDarkGround, paletteOf, toneOf, type Palette }
   from "./palette";
 import { PAGE_CSS } from "./page-css";
+import { threadHtml } from "./thread";
 import { MARGIN, type DocBrand, type FrameDoc, type Line,
   type PictureDoc, type Screen } from "./types";
 
@@ -23,6 +24,8 @@ export interface FrameInput {
   photo?: string | null | undefined;
   business?: string | undefined;
   screens?: Screen[] | undefined;
+  /** Set on a set with a carried line: this frame's place in it. */
+  thread?: { at: number; of: number } | undefined;
   /** 1-based place in a carousel, for the `figure` slot. */
   index?: number | undefined;
 }
@@ -127,7 +130,9 @@ function markHtml(inp: FrameInput, p: Palette): string {
 
 /** A screen of made-up data says so wherever it is shown. */
 function labelHtml(inp: FrameInput, p: Palette): string {
-  const label = screenOf(inp, inp.frame.picture)?.label?.[inp.lang];
+  const pic = inp.frame.picture;
+  const label = screenOf(inp, pic)?.label?.[inp.lang]
+    ?? (pic?.source === "photo" ? pic.example?.[inp.lang] : undefined);
   if (!label) return "";
   const [v, side] = inp.frame.mark.corner.split("-") as [string, string];
   const other = side === "start" ? "end" : "start";
@@ -146,6 +151,7 @@ export function docPage(inp: FrameInput): string {
     + `${faceCss(inp.face ?? inp.brand.face ?? "sans")}\n`
     + `:root{--h:${inp.height}px}${PAGE_CSS}</style></head><body style="`
     + `background:${groundOf(p, inp.frame.ground)}">${pictureHtml(inp, p)}`
-    + `${rule}${stackHtml(inp, p)}${markHtml(inp, p)}${labelHtml(inp, p)}`
+    + `${rule}${threadHtml(inp.thread, inp.height, p.accent, ar)}`
+    + `${stackHtml(inp, p)}${markHtml(inp, p)}${labelHtml(inp, p)}`
     + "</body></html>";
 }

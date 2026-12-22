@@ -61,6 +61,7 @@ import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
   usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
+import { directStep, monitorsOf } from './social-direct.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
@@ -118,6 +119,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
   describePicture, filesOf: filesGiven, arabicGate,
+  // a test's writer for the direction of the pictures
+  directAsk,
+  // the seat that finds the blank screens of a photographed monitor
+  seeScreens,
   // the design agent: with one, every post and carousel is laid out for
   // its order (a test's own writer keeps the old family path)
   designer,
@@ -181,18 +186,22 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // the slides' own scenes, made from the cover's picture (4zb)
   const whoOf = async (c, o) => ({ order: o,
     business: (await briefOf(c, o)).business });
-  const sceneDoor = async (c, o, w, cover, keepIt) => sceneSet({ w, cover,
-    who: await whoOf(c, o), keep: keepIt, edit: (peopleDoor ?? falDoor({
-      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)) })).edit });
+  const sceneDoor = async (c, o, w, cover, keepIt, pin) => sceneSet({ w,
+    cover, pin, who: await whoOf(c, o), keep: keepIt,
+    edit: (a) => (peopleDoor ?? falDoor({ job: jobOf(o),
+      dir: jobDir(jobsRoot, jobOf(o)),
+      blankScreens: a.blankScreens })).edit(a) });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
       ? drawCover(w.picture, screened(await brandFor(c, o)),
         (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
-    make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
-      : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))),
-    people: !!w.design?.people,
+    monitors: monitorsOf({ brandFor, seeScreens, door }),
+    make: async (c, o, w, words = '') => pictures({ prompt: isFilm(w)
+      ? w.picture
+      : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))) + words,
+    people: !!w.design?.people, blankScreens: !!words,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
       dir: jobDir(jobsRoot, jobOf(o)) }),
@@ -280,7 +289,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       const why = [...strayArabic(cur, langs), ...!DESIGNED.has(cur.kind)
         ? (cur.design ? ['only a post or a carousel carries `design`'] : [])
         : lay ? await layoutReasons(cur, langs,
-          (await brandFor(c, o)).screens)
+          (await brandFor(c, o)).screens, (await brandFor(c, o)).desktop)
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
       const set = await setOfPiece(c, o, id, asked);
@@ -598,6 +607,15 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     },
     // the words of a change and nothing else: no picture is paid for, and
     // the change takes them up as they stand (4zd)
+    // the pictures are directed anew and every word stays (4zd)
+    async direct(c, o, p, review) {
+      const w = await directStep({ w: written(c, o, p.id), review, door,
+        brief: await briefOf(c, o), brand: await brandFor(c, o),
+        ...(directAsk ? { ask: directAsk } : {}), c, o, id: p.id });
+      w.answers = roundOf(p);
+      await keep(c, o, p.id, w);
+      return w;
+    },
     // what the buyer says of the words as they are kept now
     async read(c, o, p) {
       return buyerLook(c, o, written(c, o, p.id), await briefOf(c, o));

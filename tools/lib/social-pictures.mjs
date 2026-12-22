@@ -153,10 +153,11 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
 /** A people picture by the procedure (4zi): the person cast, made,
  * accepted and kept, then the scene from their views; shown only when
  * the judge believes it was shot, else without faces, else stand-in. */
-async function peoplePicture({ prompt, ratio, job, dir, model =
-  'nano_banana_3', character, order, ...d }) {
+async function peoplePicture({ prompt, ratio, job, dir, model, character,
+  order, ...d }) {
   try {
-    const { peopleShot, personOf } = await import('./people-door.mjs');
+    const { peopleShot, personOf, pictureModel } = await import(
+      './people-door.mjs');
     const { assetRecordOf } = await import('./gen-loop.mjs');
     let ask = d.ask;
     if (!ask && order) {
@@ -168,7 +169,9 @@ async function peoplePicture({ prompt, ratio, job, dir, model =
         role: 'media-generation', service: 'social-content' },
       () => seat(c));
     }
-    const o = { job, dir, ratio, model, d: { ...d, ask } };
+    // the model is the one the table names for people (4zm)
+    const o = { job, dir, ratio, model: model ?? pictureModel('people'),
+      d: { ...d, ask } };
     // the order's person: the one named, else the job's own
     const who = character ?? { id: `char-${job}`, dress: '',
       sheet: 'Their own everyday clothes, modest cut.' };

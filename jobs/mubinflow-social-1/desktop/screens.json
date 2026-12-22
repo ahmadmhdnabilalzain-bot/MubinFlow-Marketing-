@@ -1,0 +1,16 @@
+[
+ {
+  "id": "desktop-people",
+  "file": "broker-people.png",
+  "shows": "A staff member's record with leave balance and next pay.",
+  "label": "Example data",
+  "source": "own demo stand, fictional data, 22 December 2026"
+ },
+ {
+  "id": "desktop-clients",
+  "file": "broker-clients.png",
+  "shows": "The broker's clients: cover, next end date, overdue.",
+  "label": "Example data",
+  "source": "own demo stand, fictional data, 22 December 2026"
+ }
+]

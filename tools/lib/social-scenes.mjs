@@ -44,16 +44,22 @@ export function scenePrompt(asked, frame, character) {
 /** The slides' own pictures: { slide index: { bytes } }, made side by
  * side. `edit({ prompt, ratio, refs })` is the picture maker's door;
  * `keep(name, key, make)` returns a picture already paid for. */
-export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5' }) {
+export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
+  pin }) {
   const asked = (w.design?.slides ?? []).map((s, i) => [i, s.picture])
     .filter(([, scene]) => scene?.trim());
   if (!asked.length) return {};
   const character = personOf(w, who);
   const made = await Promise.all(asked.map(async ([i, scene]) => {
     const prompt = scenePrompt(scene, i + 1, character);
-    const r = await keep(`scene-${i + 2}`, `${w.picture} ${prompt}`,
-      () => edit({ prompt, ratio, refs: [{ label: 'cover',
-        bytes: cover }] }));
+    const take = (words = '', n = 0) => keep(`scene-${i + 2}`,
+      `${w.picture} ${prompt}${words && ' monitors'}${n ? ` take ${n}` : ''}`,
+      () => edit({ prompt: `${prompt}${words}`, ratio,
+        blankScreens: !!words,
+        refs: [{ label: 'cover', bytes: cover }] }));
+    // a slide whose monitors are planned has their screens pinned
+    const monitors = w.design.slides[i].monitors;
+    const r = await (monitors && pin ? pin(monitors, take) : take());
     return [i, r];
   }));
   return Object.fromEntries(made);

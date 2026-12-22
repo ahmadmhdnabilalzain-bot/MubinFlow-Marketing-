@@ -12,6 +12,8 @@ import { ideaChooser } from './social-ideas-first.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
+import { screenSeer } from './social-monitors.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { designerAgent } from './social-layout-agent.mjs';
 import { catalogueSummary } from './social-motion.mjs';
 import { filesOfOrder } from './social-motion-files.mjs';
@@ -47,6 +49,9 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
+  seeScreens = given ? undefined
+    : screenSeer(claudeAsk, loopModels(loopConfig()).draft),
+  directAsk,
   // nothing is written before the buyer is known (4zd)
   requirePositioning = !given }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
@@ -95,6 +100,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
     requirePositioning,
+    ...(seeScreens ? { seeScreens } : {}),
+    ...(directAsk ? { directAsk } : {}),
     saidOf: async (c, o) => (await records.list('social-acts',
       `${c}/${o}/`)).map((x) => x.value.text).filter(Boolean),
     proof: proof === true, ...(draw ? { draw } : {}),

@@ -237,6 +237,19 @@
    [86,2,"Choosing"]
   ]},
   {"file":
+   "photographed-people.md",
+   "hash":"89d2068ce4",
+   "tags":[
+   "light","person","camera","picture","skin","hair","source","cloth"
+  ],"sections":[
+   [1,1,"People who read as photographed"],
+   [14,2,"What makes a human real, under any camera"],
+   [23,2,"The photographer's brief"],
+   [45,2,"Kinds of picture"],
+   [62,2,"Character sheet first"],
+   [71,2,"Tells that mark a picture as made"]
+  ]},
+  {"file":
    "preflight.md",
    "hash":"134c3af877",
    "tags":[
@@ -286,22 +299,22 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"2f0eaddcf2",
+   "hash":"2693ffa65a",
    "tags":[
    "reference","product","character","shot","frame","keeping","same",
    "word"
   ],"sections":[
    [1,1,"References and consistency"],
    [11,2,"What a reference can do, by model"],
-   [21,3,"Nano Banana 3 reference roles"],
-   [36,3,"A set that keeps one product and one person"],
-   [56,2,"Counting"],
-   [65,2,"Rules"],
-   [89,2,"Quality of a reference (check before attaching)"],
-   [102,2,"Consistency across pieces"],
-   [120,2,"Continuity between shots: clothing, proportions, places…"],
-   [155,2,"Failure modes"],
-   [162,2,"Choosing"]
+   [24,3,"Nano Banana 3 reference roles"],
+   [39,3,"A set that keeps one product and one person"],
+   [59,2,"Counting"],
+   [68,2,"Rules"],
+   [97,2,"Quality of a reference (check before attaching)"],
+   [110,2,"Consistency across pieces"],
+   [128,2,"Continuity between shots: clothing, proportions, places…"],
+   [163,2,"Failure modes"],
+   [170,2,"Choosing"]
   ]},
   {"file":
    "request-sheet.md",
@@ -528,37 +541,37 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"723feae21e",
+   "hash":"f9a609308b",
    "tags":[
-   "still","clip","moves","frame","shot","camera","frames","step"
+   "still","clip","moves","shot","camera","frame","frames","step"
   ],"sections":[
    [1,1,"Video from a still, or between frames"],
    [11,2,"Steps"],
    [26,2,"Request anatomy"],
    [47,2,"First and last frames"],
-   [59,2,"Loops"],
-   [74,2,"Edit and extend"],
-   [84,2,"Sequences longer than one shot (the 15-second case)"],
-   [104,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
-   [136,2,"People and movement"],
-   [146,2,"Failure modes"],
-   [153,2,"Choosing"]
+   [63,2,"Loops"],
+   [78,2,"Edit and extend"],
+   [88,2,"Sequences longer than one shot (the 15-second case)"],
+   [108,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
+   [140,2,"People and movement"],
+   [150,2,"Failure modes"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "video-from-text.md",
-   "hash":"4b872e3303",
+   "hash":"8817938f0a",
    "tags":[
-   "shots","action","video","camera","models","subject","audio","clip"
+   "shots","video","action","camera","models","muse","subject","wording"
   ],"sections":[
    [1,1,"Requests for video from text"],
    [11,2,"The anatomy"],
    [29,2,"Rules that apply to both film models"],
-   [51,2,"Parameters that matter"],
-   [57,2,"Shot lengths"],
-   [68,2,"Worked piece: a background clip (fictional client Dalee…"],
-   [90,2,"People and movement"],
-   [100,2,"Failure modes"],
-   [106,2,"Choosing"]
+   [52,2,"Parameters that matter"],
+   [58,2,"Shot lengths"],
+   [69,2,"Worked piece: a background clip (fictional client Dalee…"],
+   [91,2,"People and movement"],
+   [101,2,"Failure modes"],
+   [107,2,"Choosing"]
   ]},
   {"file":
    "voice-arabic.md",

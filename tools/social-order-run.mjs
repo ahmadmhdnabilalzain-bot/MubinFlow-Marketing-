@@ -9,6 +9,8 @@
 //   node ... words p1 --review <file> --spend   (a review;
 //     with --new-ideas too; --only 2,3 mends those slides)
 //   node ... read p1 --spend    (the buyer's reading of the kept words)
+//   node ... direct p1 --review <file> --spend   (new scenes, monitors and
+//     the carried line to a review; every word stays)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
 import { lockRun } from './lib/run-lock.mjs';
@@ -33,17 +35,18 @@ const noneAsked = async () => {
 };
 const usage = (why) => { console.error(why); process.exit(2); };
 
-if (!['status', 'next', 'words', 'read', 'redraw', ...ACTS].includes(verb)) {
+if (!['status', 'next', 'words', 'read', 'redraw', 'direct', ...ACTS]
+  .includes(verb)) {
   usage(`unknown: ${verb}`);
 }
-const PAID = ['next', 'words', 'read'];
+const PAID = ['next', 'words', 'read', 'direct'];
 if (PAID.includes(verb) && !process.argv.includes('--spend')) {
   usage(`${verb} makes paid calls: add --spend`);
 }
 // the model is named by the environment, as on the host
 const model = process.env.MARKETING_SOCIAL_MODEL;
 if (PAID.includes(verb) && !model) usage('set MARKETING_SOCIAL_MODEL');
-if ([...ACTS, 'words', 'read', 'redraw'].includes(verb) && !piece) {
+if ([...ACTS, 'words', 'read', 'redraw', 'direct'].includes(verb) && !piece) {
   usage(`${verb} needs a piece, as p1`);
 }
 const text = verb === 'script-edit' && extra
@@ -64,6 +67,7 @@ const run = await openRun({ records, folder: path.join(home, 'work'),
     capUsd: null, spend: NO_CAP,
     // a redraw may not ask, or pay, anyone
     ...(verb === 'redraw' ? { designer: noneAsked, pictures: noneAsked,
+      seeScreens: noneAsked,
       peopleDoor: { make: noneAsked, edit: noneAsked } } : {}) } });
 if (verb === 'words') {
   const at = process.argv.indexOf('--review');
@@ -76,6 +80,14 @@ if (verb === 'words') {
       .split(',').filter(Boolean).map(Number));
   console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
     design: w.design, caption: w.caption, left: w.left }, null, 1));
+}
+if (verb === 'direct') {
+  const at = process.argv.indexOf('--review');
+  if (at < 0) usage('direct needs --review <file>');
+  const w = await run.direct(piece,
+    fs.readFileSync(process.argv[at + 1], 'utf8'));
+  console.log(JSON.stringify({ picture: w.picture, design: w.design },
+    null, 1));
 }
 if (verb === 'read') console.log(JSON.stringify(await run.read(piece)));
 if (verb === 'redraw') {
