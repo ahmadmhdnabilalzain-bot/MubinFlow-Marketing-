@@ -20,8 +20,10 @@ export const READ_TASK = 'You check the words of a picture before it is '
   + 'there. "under21": true when anyone to be shown is, or may well be, '
   + 'younger than 21: a child, baby, pupil, school student, teenager or '
   + 'youth, an age under 21 in any form, or a family word with such an age. '
-  + 'An adult with no age said is not under 21. The age of a thing (an old '
-  + 'shop, matured food) is not the age of a person.';
+  + 'An adult with no age said is not under 21. An age that belongs to a '
+  + 'thing is not an age of a person: "a 5-year-old bakery counter" is a '
+  + 'counter five years old, "dates aged 2 years" is food, "baby-blue" is a '
+  + 'colour; each of these alone has nobody under 21.';
 
 const REWRITE = {
   adults: 'Rewrite this picture so that every person in it is an adult of '
@@ -44,7 +46,7 @@ export const meteredAsk = (job, ask) => ask ?? (async (c) => {
   () => claudeAsk(c));
 });
 
-const shape = (text) => {
+export const shape = (text) => {
   try {
     const a = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
     return typeof a.people === 'boolean' && typeof a.under21 === 'boolean'

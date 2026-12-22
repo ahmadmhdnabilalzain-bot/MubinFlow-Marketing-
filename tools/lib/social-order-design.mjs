@@ -83,7 +83,10 @@ export async function peopleFrames({ ws, business, order, job, dir, door,
   const c = characterOf({ business, order,
     dress: ws[idx[0]].design.people.dress });
   if (!c.ok) throw new Error(c.why);
-  const set = await makePeopleSet({ character: c.character,
+  // the written fields of the post's own person go to the casting
+  const written = ws[idx[0]].design.people;
+  const set = await makePeopleSet({ character: { ...c.character,
+    ...(written.sex ? written : {}) },
     scenes: idx.map((i) => ws[i].picture), ratio,
     ...(door ?? falDoor({ job, dir })) });
   if (!set.ok) throw new Error(set.why);
