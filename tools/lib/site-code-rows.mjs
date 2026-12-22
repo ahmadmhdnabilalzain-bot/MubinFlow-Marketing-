@@ -6,6 +6,7 @@ import { clientWords } from './site-client-words.mjs';
 import { englishOfScreen } from './site-first-screen.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { rowsByCode } from './site-rows.mjs';
+import { turnScreens } from './site-turns.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const PAGE = ['name', 'action', 'priority', 'sections', 'screens'];
@@ -31,11 +32,13 @@ const briefRows = {
 const copyRows = {
   now: (f, concept) => ({ pages: f.pages
     .filter((p) => !missingLegal(f, p)).length,
+  turns: turnScreens(concept, f.products).map((s) => s.screen),
   screen: expectedScreen(concept),
   footer: list(f.footer?.lines).map(() => true) }),
   held: (body, f) => {
     const home = list(body.pages).find((p) => p.path === '/')?.english ?? '';
     return { pages: list(body.pages).length,
+      turns: list(body.turns).map((t) => t.screen),
       screen: english(body.firstScreen),
       footer: list(f.footer?.lines).map((line) => home.includes(line)) };
   },

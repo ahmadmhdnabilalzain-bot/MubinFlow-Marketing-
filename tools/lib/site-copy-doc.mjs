@@ -3,6 +3,7 @@
 // one fact sheet, so they agree; each answer is checked and kept.
 import { conceptOf } from './website-makers.mjs';
 import { englishOfScreen, firstScreen } from './site-first-screen.mjs';
+import { turnLines } from './site-turns.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import {
@@ -246,7 +247,9 @@ export async function websiteCopy(order, given, ctx) {
   const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
     ?? '')?.[1];
   const screen = await firstScreen(ctx, f, concept, h1);
+  const turns = await turnLines(ctx, f, concept);
   const body = { brief: await briefOf(ctx, f), pages,
+    ...(turns ? { turns } : {}),
     ...(screen ? { firstScreen: screen } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
