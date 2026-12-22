@@ -27,6 +27,13 @@ test('a scene stays a scene; a product cover names its screens', () => {
   assert.match(coverTold(ASK), /whole, edge to edge/);
 });
 
+test('planted: a symbol on a software cover goes back', () => {
+  const keys = 'A car key and a house key inside a gold loop on stone.';
+  assert.match(coverFaults(keys, brand.screens).join(),
+    /the product itself, not a scene/);
+  assert.deepEqual(coverFaults(keys, []), []);
+});
+
 test('planted: a screen nobody filed goes back to the writer', async () => {
   const w = { kind: 'post', picture: 'product: orders, client-claims, '
     + 'broker-renewals', design: { copy: { en: { headline: 'A' } } } };

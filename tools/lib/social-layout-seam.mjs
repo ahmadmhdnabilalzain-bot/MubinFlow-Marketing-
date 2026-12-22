@@ -31,8 +31,8 @@ export async function layoutReasons(w, languages = languagesOf(),
   if (w.kind === 'carousel' && !d.slides) out.push('a carousel needs '
     + 'design.slides: the frames after its cover');
   out.push(...await designFaults(d, { languages }));
-  out.push(...coverFaults(w.picture, screens));
-  if (d.people) out.push(...sceneProblems(w.picture));
+  out.push(...d.people ? sceneProblems(w.picture)
+    : coverFaults(w.picture, screens));
   return out;
 }
 

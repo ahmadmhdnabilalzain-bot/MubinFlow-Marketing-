@@ -1,9 +1,9 @@
 {
- "key": "1e3949e22e0a0943966468c88719b4de44eed2ba7253e3d8e5b060be75edd11d",
+ "key": "2d685a9597ac8aa52142d19829c5aba6aaef2e26691636854891047a89bd4928",
  "doc": {
   "v": 1,
   "face": "sans",
-  "note": "Not checked in a render. Only slides 2 and 4 changed. Slide 2 starts below the bar under the tabs and shows the two quote rows only. Slide 4 shows the filed claim with its Being reviewed status. In the render, check that the automatic edge adjustment does not pull the bar back in on slide 2, that the example label fits under both screens, and that the space below the shorter screen on slide 2 looks intended.",
+  "note": "Not checked in a render. Only the screen crops on slides 2 and 4 changed. Slide 2 starts just above the Daniel Malik name, below the bar and divider, stays inside the card's side borders and shows the two quote rows only. Slide 4 shows the My claims heading and the whole filed claim with its Being reviewed status, without the 'What happened?' area. In the render, check that the automatic edge adjustment keeps slide 2's top and side edges and slide 4's top edge where set.",
   "frames": [
    {
     "ground": "dark",
@@ -71,13 +71,13 @@
       "x": 72,
       "y": 430,
       "w": 936,
-      "h": 497
+      "h": 481
      },
      "crop": [
       0.045,
-      0.3626,
+      0.3668,
       0.91,
-      0.1483
+      0.1436
      ],
      "radius": 24
     },
@@ -185,13 +185,13 @@
       "x": 72,
       "y": 430,
       "w": 936,
-      "h": 608
+      "h": 591
      },
      "crop": [
-      0,
-      0.3773,
-      1,
-      0.1996
+      0.02,
+      0.386,
+      0.96,
+      0.186
      ],
      "radius": 24
     },
