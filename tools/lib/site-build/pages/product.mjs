@@ -89,8 +89,10 @@ export function placed(p, sections) {
     : p.screens);
   const scenes = paired.map((ids) => ids.slice(0, p.window ? 1 : 3));
   // the opening takes what no section shows: a page shows a screen once
+  // what the home page has not shown leads the opening
   const used = new Set(scenes.flat());
-  const spare = p.screens.filter((id) => !used.has(id));
+  const spare = [false, true].flatMap((signed) => p.screens.filter(
+    (id) => !used.has(id) && p.signed.includes(id) === signed));
   if (spare.length) return { opening: spare, scenes };
   // none to spare: it repeats, the first section's screen in front
   const front = scenes[0]?.[0];

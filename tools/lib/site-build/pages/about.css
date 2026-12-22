@@ -15,7 +15,8 @@ background:#f4f6f8}
 border:1px solid var(--line);border-radius:16px;padding:2rem 1rem}
 .ab-one:has(.ab-mobile){inline-size:100%;max-inline-size:30rem;
 justify-self:center;align-self:stretch;display:flex;flex-direction:column}
-.ab-shot.ab-mobile{flex:1;background:#f4f6f8}
+.ab-shot.ab-mobile{flex:1;background:#f4f6f8;display:flex;
+flex-direction:column;justify-content:center}
 .ab-spread{display:grid;grid-template-columns:minmax(0,1fr);
 column-gap:2rem;padding:0 var(--edge)}
 .ab-is{border-block-start:1px solid var(--line);padding-block:3rem 4rem}

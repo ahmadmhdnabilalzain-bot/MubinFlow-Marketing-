@@ -139,9 +139,9 @@ letters a line holds; a seat's own measure and size give way */
 .hero.st .st-words h1{--per:max(var(--word,8) + 2,var(--chars,48)/3 + 2);
 max-inline-size:none;margin:0;text-wrap:balance}
 @media(min-width:64rem){
-.hero.st .st-words h1{font-size:clamp(2rem,
+.hero.st .st-words h1{font-size:clamp(1.5rem,
 min(100cqi/(var(--per)*.54),8.4dvh),6rem)}
-html[lang=ar] .hero.st .st-words h1{font-size:clamp(2rem,
+html[lang=ar] .hero.st .st-words h1{font-size:clamp(1.5rem,
 min(100cqi/(var(--per)*.5),7.6dvh),5.4rem)}
 }
 /* wide: the front screen is cut close, so its figures read */
