@@ -11,6 +11,7 @@ import { copyDocFaults } from './site-page-checks.mjs';
 import { planFaults } from './site-plan-checks.mjs';
 import { eventNames } from './site-plan-rules.mjs';
 import { sheetFaults } from './site-sheet-checks.mjs';
+import { smartLeads } from './site-sheet-lines.mjs';
 import { screenFaults, turnFaults } from './site-screen-checks.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { legalOf } from './site-legal.mjs';
@@ -138,7 +139,9 @@ const eventFaults = (body, f) => {
 
 /** What the signed documents fix, row by row. */
 function signedFaults(order, artifact, body, document) {
-  if (artifact === 'arabic-brand-sheet') return sheetFaults(body);
+  if (artifact === 'arabic-brand-sheet') {
+    return sheetFaults(body, { smartLeads: smartLeads(factsOf(order)) });
+  }
   const f = factsOf(order);
   if (artifact === 'website-copy') {
     return [...copyDocFaults(f, body),

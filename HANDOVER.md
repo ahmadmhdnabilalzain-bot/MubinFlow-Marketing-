@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 01:13Z)
+## Current state (22 December, 01:22Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -83,6 +83,15 @@ docs/history/handover-archive.md (top).
   page opening. Site words in all shots are stand-ins.
 - For the owner at launch: the judging hold (4oj) stops every CLIENT
   order at the concept sign-off and again at visuals, design, motion.
+- arabic-brand-sheet 1 returned by the creative director (four points);
+  version 2's lift is filed, its source fix is with W-REVIEW site docs.
+- ALREADY ANSWERED by the owner, never ask again: the Start address
+  (4xh: setting SITE_APP_URL, Render service mubinflow-marketing-staging
+  today) and the contact inbox (4xg: setting SITE_FORM_INBOX, the value
+  is in no container now: needed on the host at go-live). Brief 3 says
+  "not given": W-SITE-DOCS corrects the source, then make brief 4.
+- Still the owner's: English as default language; who approves the
+  final preview (4xe and 4xj say the owner reviews live).
 - NEXT: the documents above (each `make`), the client's approval,
   the Arabic headline gate (it runs inside website-visuals), design and
   build. The client-app address for Marketing's Start is still open.
