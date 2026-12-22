@@ -9,11 +9,11 @@
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
 import { MATCH } from './build-match-key.mjs';
+import { conceptOf } from './concept-of.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
-import { pickedIdOf } from './concept-set.mjs';
 import { orderContext } from './order-context.mjs';
 import { conceptText, promptOf, WRITER }
   from './preview-prompt.mjs';
@@ -30,6 +30,7 @@ import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 import { CARDS, cardDeps } from './card-deps.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+export { conceptOf };
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
@@ -55,22 +56,6 @@ export const PICTURE_MAKERS = Object.keys(BRIEF);
 export const GAPS = {
   'website-motion': 'motion needs Gemini, which has no key here',
 };
-
-/** The picked concept (or the first) of the filed concept document. */
-export function conceptOf(order, read = (f) => JSON.parse(
-  fs.readFileSync(f, 'utf8'))) {
-  const rec = list(order.records).findLast((r) =>
-    r.artifact === 'website-concept');
-  const doc = rec?.files?.[0] ? read(rec.files[0]) : null;
-  const all = list(doc?.body?.landingConcepts);
-  // card path (4yg): the picked card or nothing, never another one
-  const card = pickedIdOf(order);
-  if (card) return all.find((c) => c.id === card);
-  // the client's pick is recorded as `pick` (visual-flow-moves `pick`)
-  const last = list(order.picks).at(-1);
-  const id = last?.pick ?? last?.concept ?? last;
-  return all.find((c) => c.id === id) ?? all[0];
-}
 
 const SYSTEM = 'You write one image prompt for a picture model. Answer '
   + 'with the prompt alone: plain text, English only, no title, no code '

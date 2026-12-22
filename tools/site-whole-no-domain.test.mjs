@@ -6,8 +6,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-// first: the site modules load through the build maker
-import './lib/website-build-maker.mjs';
 import { handoverSite } from './lib/site-handover.mjs';
 import { bundleQaFaults } from './lib/site-bundle-qa.mjs';
 import { ORIGIN_GATES } from './lib/seo-geo-gates.mjs';
