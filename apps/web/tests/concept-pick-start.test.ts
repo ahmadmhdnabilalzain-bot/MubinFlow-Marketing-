@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { pickConcept, startAtPick } from
+import { conceptsOf, pickConcept, startAtPick } from
   "../src/server/data/mine-concepts";
 import { CLIENT, jobWorld } from "./job-world";
 import { payOrder, seedPreviews } from "./concept-seed";
@@ -45,5 +45,14 @@ describe("the pick starts the order (LEDGER 4xm)", () => {
     async () => {
       const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
       expect(g.ok && g.record.lockedAt).toBe(g.ok && g.record.firstAt);
+    });
+  it("an ask for new ideas filed beside it never hides the pick",
+    async () => {
+      await w.kit.ports.store.create(CLIENT, "concept-more", { client:
+        CLIENT, jobNumber: w.job, seenVersion: 40, why: "x",
+        by: { name: "Noor Owner", role: "client" },
+        countsAsRevision: false, at: new Date().toISOString() } as never);
+      const v = await conceptsOf(w.owner, CLIENT, w.orderId);
+      expect(v.ok && v.value.concepts.length).toBe(5);
     });
 });
