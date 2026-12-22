@@ -39,6 +39,7 @@ export function standInSeat(log, dieAt = null) {
     }
     const ar = AR;
     const h1 = task.match(/picked Arabic headline "([^"]+)"/)?.[1]
+      ?.replace('تؤديه', 'تؤدونه').replace('شاهد ', 'شاهدوا ')
       ?? (page === 'Home' ? ar : AR.split('،')[0]);
     const [, under] = JSON.parse(task.split('[ENGLISH]\n')[1]
       .split('\n[END ENGLISH]')[0]).english.split('\n---\n');

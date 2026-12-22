@@ -76,14 +76,16 @@ async function arabicOf(ctx, f, en) {
   return Object.fromEntries(gated.map((l) => [l.id, l.ar.trim()]));
 }
 
-/** The `firstScreen` field, or undefined for a concept with none. */
-export async function firstScreen(ctx, f, concept) {
+/** The `firstScreen` field, or undefined for a concept with none.
+ * `pageH1`: the home page's Arabic heading, the plural of the signed
+ * line: the screen shows the same words. */
+export async function firstScreen(ctx, f, concept, pageH1) {
   const en = englishOfScreen(concept);
   if (!en) return undefined;
   const ar = await arabicOf(ctx, f, en);
   const both = (text, id) => ({ en: text, ar: ar[id] });
   return { headline: { en: en.headline,
-    ar: ar.headline ?? en.headlineAr },
+    ar: pageH1 || (ar.headline ?? en.headlineAr) },
   lead: both(en.lead, 'lead'),
   actions: en.actions.map((a, i) => ({ product: en.products[i],
     label: both(a, `action-${i + 1}`) })),
