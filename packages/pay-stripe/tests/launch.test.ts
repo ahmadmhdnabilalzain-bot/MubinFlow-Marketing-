@@ -35,6 +35,16 @@ describe("launch needs a closed rival gate", () => {
     const refused = launching.filter((s) => !launchGate(s, readGaps(s)).ok);
     expect(launchBlockers()).toEqual(refused);
   });
+  // every service is blocked today, so the two are compared row by row
+  it.each(["open", "building", "closed-with-proof", "exception",
+    "after-launch"])("agrees with the rival gate on a %s row", (status) => {
+    const data = readGaps("website") as { rows: { status: string }[] };
+    const rows = data.rows.map((r, i) =>
+      ({ ...r, status: i === 0 ? status : "exception" }));
+    const theirs = launchGate("website", { ...data, rows }).open.length > 0;
+    const ours = launchBlockers(["website"], { website: { rows } });
+    expect(ours.length > 0).toBe(theirs);
+  });
   it("counts a service with no gap file as blocked", () => {
     expect(launchBlockers(["no-such-service"])).toEqual(["no-such-service"]);
   });

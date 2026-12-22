@@ -21,9 +21,10 @@ const HOLDS = ["open", "building"];
 const TEST_KEY = /^(sk|rk)_test_/;
 
 /** The launch services that may not launch yet. */
-export function launchBlockers(services: string[] = LAUNCH): string[] {
+export function launchBlockers(services: string[] = LAUNCH,
+  gaps: Gaps = GAPS): string[] {
   return services.filter((s) =>
-    GAPS[s]?.rows.some((r) => HOLDS.includes(r.status)) ?? true);
+    gaps[s]?.rows.some((r) => HOLDS.includes(r.status)) ?? true);
 }
 
 /** Said on the payment page; the reason is for our log alone. */
