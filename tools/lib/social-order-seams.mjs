@@ -326,6 +326,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           return;
         }
         const bad = [...await motionReasons(cur, motion),
+          ...filmLanguageFaults(cur, await langsOf(c, o)),
           ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur);

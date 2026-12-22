@@ -8,7 +8,8 @@
 // approved. With these present the worker service never calls makeSet.
 import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
-import { languagesOf } from './social-languages.mjs';
+import { filmLanguageFaults, languagesOf }
+  from './social-languages.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
@@ -159,7 +160,8 @@ export function scriptSeams(k) {
             + `script. Make the plan say exactly this, and change nothing `
             + `else:\n${text}`, k.catalogue)), languagesOf(b));
         const why = [...(await motionReasons(w, k.motion)).map((x) =>
-          `motion: ${x}`), ...requiredScriptReasons(w.shape, w.adScript)
+          `motion: ${x}`), ...filmLanguageFaults(w, languagesOf(b)),
+        ...requiredScriptReasons(w.shape, w.adScript)
           .map((x) => `script: ${x}`), ...scriptFaults(text, w)];
         if (why.length) return { ok: false, reasons: why };
         await k.keep(c, o, p.id, w);
