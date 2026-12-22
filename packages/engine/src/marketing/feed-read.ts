@@ -19,6 +19,7 @@ export type MarketingFeedRead = { ok: true;
   rows: MarketingFeedRow[] };
 
 const Input = z.strictObject({
+  // bound: guard: one feed read in memory
   text: z.string().min(1).max(5_000_000),
   format: z.enum(["csv", "tsv", "xml"]).optional(),
 });

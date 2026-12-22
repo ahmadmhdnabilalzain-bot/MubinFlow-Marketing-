@@ -31,11 +31,14 @@ export const SHAPE_BEATS: Record<string, PlanBeat[]> = {
     { id: "step-2", start: [0.4, 0.5] },
     { id: "step-3", start: [0.55, 0.65] },
     { id: "proof", start: [0.65, 0.8] },
+    // bound: rule: the call to action is the last 8 seconds of the plan
     { id: "cta", start: [0.7, 1], max: 8 }],
+  // bound: rule: the hook is the first 4 seconds of a launch plan
   launch: [{ id: "hook", start: [0, 0], max: 4 },
     { id: "reveal", start: [0, 0.27] },
     { id: "product", start: [0.2, 0.7] },
     { id: "proof", start: [0.4, 0.9] },
+    // bound: rule: the call to action is the last 8 seconds of the plan
     { id: "cta", start: [0.7, 1], max: 8 }],
 };
 

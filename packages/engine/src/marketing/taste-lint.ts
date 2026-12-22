@@ -4,6 +4,9 @@
 // a person still scores the piece (taste-score.ts). The verdict follows
 // the pack's rule: a tell counts when several appear together, or one
 // appears with no reason on file.
+import {
+  MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import { marketingCarriesArabic } from "./arabic-normalise";
 import { marketingRefuse } from "./common";
@@ -23,12 +26,14 @@ export const MARKETING_TASTE_ENTRIES: readonly MarketingTasteEntry[] = [
   ...MARKETING_TASTE_GULF];
 
 const Input = z.strictObject({
+  // bound: guard: one text checked in memory
   text: z.string().max(200_000),
   /** Season of the piece; seasonal symbols pass in their season. */
-  season: z.string().trim().toLowerCase().max(40).optional(),
+  season: z.string().trim().toLowerCase()
+    .max(MARKETING_RUNAWAY_ITEMS).optional(),
   /** Entry id to the reason the tell stays; a person's reason. */
-  reasons: z.record(z.string().max(80),
-    z.string().trim().min(10).max(400)).optional(),
+  reasons: z.record(z.string().max(MARKETING_RUNAWAY_ITEMS),
+    z.string().trim().min(10).max(MARKETING_RUNAWAY_CHARS)).optional(),
 });
 
 /** One finding, with its place (UTF-16 offsets) and why. */

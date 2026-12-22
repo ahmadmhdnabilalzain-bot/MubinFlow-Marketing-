@@ -6,6 +6,9 @@
 // Meta and Google publish no UAE rate card (the Dubai Meta cost guide
 // at aliraza.co, read 2026-12-10, says the same), so no row ships
 // here: rows come from a rep quote, an export or the client's history.
+import {
+  MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -38,17 +41,17 @@ const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 
 /** One dated rate row, in dirhams. */
 export const MarketingRateRow = z.strictObject({
-  id: z.string().min(1).max(80),
+  id: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS),
   platform: z.enum(MARKETING_RATE_PLATFORMS),
   metric: z.enum(MARKETING_RATE_METRICS),
   /** The objective or placement, when the rate depends on it. */
-  segment: z.string().min(1).max(60).optional(),
+  segment: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   low: z.number().positive(),
   planning: z.number().positive(),
   high: z.number().positive(),
   basis: z.enum(MARKETING_RATE_BASES),
   /** Where it was read: a page, a quote reference, an export name. */
-  source: z.string().min(3).max(300),
+  source: z.string().min(3).max(MARKETING_RUNAWAY_CHARS),
   /** The date the source was read or the quote given. */
   dateRead: day,
   /** The last day the figure may be used without a fresh read. */

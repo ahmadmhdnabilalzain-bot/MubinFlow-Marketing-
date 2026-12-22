@@ -1,6 +1,7 @@
 // Owner rule 4za: a limit stays only where something real breaks past
 // it. Text lengths are aims for the writer, never refusals; every
-// ceiling on a length or a count in the contract says why it is real.
+// ceiling on a length or a count in the contract and the engine says
+// why it is real.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -9,7 +10,8 @@ import {
 } from "../src/index";
 import { text } from "../src/primitives";
 
-const SRC = join(__dirname, "../src");
+const ROOTS = ["../src", "../../engine/src"]
+  .map((r) => join(__dirname, r));
 /** The helpers that define the strict functions themselves. */
 const HELPERS = new Set(["marketing-bounds.ts"]);
 const KINDS = "id|path|url|standard|platform|security|rule|guard";
@@ -29,8 +31,8 @@ function reasoned(lines: string[], row: number): boolean {
     .some((l) => REASON.test(l));
 }
 
-function unexplained(file: string): string[] {
-  const source = readFileSync(join(SRC, file), "utf8");
+function unexplained(root: string, file: string): string[] {
+  const source = readFileSync(join(root, file), "utf8");
   const lines = source.split("\n");
   return [...source.matchAll(CEILING)].flatMap((m) => {
     const rest = source.slice(m.index, m.index + 80);
@@ -44,9 +46,11 @@ function unexplained(file: string): string[] {
 
 describe("limits that stay say why (rule 4za)", () => {
   it("has no ceiling on a length or a count without a reason", () => {
-    const files = readdirSync(SRC, { recursive: true, encoding: "utf8" })
-      .filter((f) => f.endsWith(".ts") && !HELPERS.has(f));
-    expect(files.flatMap(unexplained)).toEqual([]);
+    const found = ROOTS.flatMap((root) =>
+      readdirSync(root, { recursive: true, encoding: "utf8" })
+        .filter((f) => f.endsWith(".ts") && !HELPERS.has(f))
+        .flatMap((f) => unexplained(root, f)));
+    expect(found).toEqual([]);
   });
 });
 
