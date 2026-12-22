@@ -42,6 +42,7 @@ import { sectorNote } from './lib/reference-index.mjs';
 import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
 import { orderAsk } from './lib/order-context.mjs';
+import { signedHeadlines } from './lib/signed-headlines.mjs';
 
 const CD_KINDS = Object.keys(rubric.kinds);
 /** The pool service each kind's judge calls name (4vc). */
@@ -135,7 +136,8 @@ async function rubricStep(a, seat, judge) {
   const piece = a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
     path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece);
   const cd = await judgeCd({ kind: a.kind, lang: a.lang, judge: seat,
-    piece, brief: readBrief(a.brief), files: a.ours.map(file),
+    piece: { ...piece, signed: signedHeadlines(a.order) },
+    brief: readBrief(a.brief), files: a.ours.map(file),
     ask: (task, files) => judge({ task, files }) });
   return { fit, cd };
 }

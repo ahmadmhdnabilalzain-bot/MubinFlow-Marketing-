@@ -4,12 +4,16 @@
 import {
   DECISIONS, appProducts, eventNames,
 } from './site-plan-rules.mjs';
+import { privacyOf } from './site-privacy.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
 const baseline = (b, f) => {
   const want = list(f.baseline);
   const rows = list(b.baselineAudit?.baseline);
+  if (rows.length !== (want.length || 1)) {
+    return ['the baseline has a row the signed brief does not'];
+  }
   const same = !want.length || want.every((w) => rows.some((r) =>
     r.figure === String(w.number).slice(0, 160)
     && (typeof w.value?.value === 'number'
@@ -57,10 +61,30 @@ const owners = (b) => list(b.kpiMap)
   .filter((k) => !/Owner: [a-z-]+; read \w+ly\./.test(k.dataSource ?? ''))
   .map((k) => `the measure "${k.kpi}" names no owner and rhythm`);
 
+const targets = (b, f) => ((f.targetValue ?? null) === null
+  && (list(b.kpiMap).some((k) => k.target?.value !== undefined)
+    || list(b.growthTargets?.rows).length)
+  ? ['a target is set that no signed document gives'] : []);
+
+const events = (b) => list(b.events?.list).flatMap((e) => [
+  ...(e.valueAed === '0.00' ? [] : [`${e.event}: a value is invented`]),
+  ...list(e.parameters).filter((p) => !['product', 'language'].includes(p))
+    .map((p) => `${e.event}: the parameter ${p} is not allowed`)]);
+
+const cookies = (b, f) => (privacyOf(f.legal).noCookies
+  && /cookie/i.test(b.consentPrivacy?.personalDataRule
+    ?.replace(/"[^"]*"/g, '') ?? '')
+  ? ['the data rule speaks of a cookie the filed text rules out'] : []);
+
+const dates = (b) => (list(b.buildList).some((t) => t.due
+  < new Date().toISOString().slice(0, 10))
+  ? ['the build list has a date in the past'] : []);
+
 export function planFaults(document, f) {
   const b = document.body ?? {};
   return [...[baseline, products, decisions, counted, tags, attribution,
-    built, consent, owners].flatMap((check) => check(b, f)),
+    built, consent, owners,
+    targets, events, cookies, dates].flatMap((check) => check(b, f)),
   ...(list(document.envelope?.handOff).length ? []
     : ['the hand-off is empty'])].map((x) => `site-guard: ${x}`);
 }

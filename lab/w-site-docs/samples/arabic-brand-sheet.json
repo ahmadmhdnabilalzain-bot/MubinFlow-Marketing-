@@ -2,7 +2,7 @@
   "envelope": {
     "artifact": "arabic-brand-sheet",
     "client": "mubinflow-ae-site",
-    "version": 1,
+    "version": 2,
     "date": "2026-12-22",
     "author": "arabic-editor",
     "status": "signed-off",
@@ -21,7 +21,7 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T04:36:01.637+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T05:16:41.940+04:00 through the signoff command"
     },
     "openItems": [
       {
@@ -33,7 +33,80 @@
         "owner": "arabic-editor"
       }
     ],
-    "handOff": []
+    "handOff": [],
+    "answers": [
+      {
+        "point": "s1-1",
+        "done": "Stand-in answer: rebuilt from the signed documents."
+      },
+      {
+        "point": "s1-2",
+        "done": "Stand-in answer: rebuilt from the signed documents."
+      },
+      {
+        "point": "s1-3",
+        "done": "Stand-in answer: rebuilt from the signed documents."
+      },
+      {
+        "point": "s1-4",
+        "done": "Stand-in answer: rebuilt from the signed documents."
+      }
+    ],
+    "ledger": [
+      {
+        "id": "s1-1",
+        "by": "creative-director",
+        "version": 1,
+        "text": "numbersAndFormats, date: 21/12/2026 breaks the rule for site copy (ui-bans-3 item 154 and ruling 160: month named, Arabic month names in Arabic). Write it as 21 ديسمبر 2026. Keep the numeric form, day first, for data fields only, and say so in the row.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-2",
+        "by": "creative-director",
+        "version": 1,
+        "text": "wordsNotUsed omits the brief's rule on AI (Amendment 12; 4kl, 4to). Add AI and its Arabic: smart leads; AI only where accurate and in context, never in a headline idea or as the emphasis, never for our agency's own work. Give the Arabic word for smart to use.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-3",
+        "by": "creative-director",
+        "version": 1,
+        "text": "wordsNotUsed, CRM and ERP: useInstead is in English only, so the copywriter has no Arabic wording to use. Give the approved MSA phrase for the all-in-one system for the sector, with its English gloss, and list the Arabic equivalents of CRM and ERP as not used too.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-4",
+        "by": "creative-director",
+        "version": 1,
+        "text": "numbersAndFormats: time 14:30 departs from the pack's 12-hour clock for copy (uae-market/dates-phones-print.md), and unit 5 km is Latin inside Arabic text. Give the Arabic written form of each, or state the reason for keeping it.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      }
+    ],
+    "returns": 1,
+    "changed": [
+      "clientConfirmation",
+      "latinNamesInArabicLines",
+      "namesAndTerms",
+      "numbersAndFormats",
+      "register",
+      "wordsNotUsed"
+    ]
   },
   "body": {
     "clientConfirmation": {
@@ -83,19 +156,19 @@
       }
     ],
     "numbersAndFormats": {
-      "calendars": "Gregorian calendar.",
+      "calendars": "Gregorian calendar, Gulf month names in Arabic.",
       "digits": "western",
       "digitsRule": "Western digits everywhere, on screen and in links.",
       "formats": [
         {
           "kind": "date",
-          "readAloud": "Day, month, year",
-          "written": "21/12/2026"
+          "readAloud": "Day, month name, year. Numeric, day first (21/12/2026), in data fields only.",
+          "written": "21 ديسمبر 2026"
         },
         {
           "kind": "time",
-          "readAloud": "24-hour clock, UAE time",
-          "written": "14:30"
+          "readAloud": "12-hour clock with ص or م, UAE time; English copy writes 2:30pm.",
+          "written": "2:30 م"
         },
         {
           "kind": "price",
@@ -114,8 +187,8 @@
         },
         {
           "kind": "unit",
-          "readAloud": "Figure then unit",
-          "written": "5 km"
+          "readAloud": "The unit written in full; English 5 kilometres.",
+          "written": "5 كيلومترات"
         }
       ]
     },
@@ -136,14 +209,38 @@
       {
         "gloss": "customer records software",
         "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
-        "useInstead": "The all-in-one system for the sector",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)",
         "word": "CRM"
       },
       {
         "gloss": "resource planning software",
         "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
-        "useInstead": "The all-in-one system for the sector",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)",
         "word": "ERP"
+      },
+      {
+        "gloss": "customer relationship management (CRM)",
+        "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)",
+        "word": "إدارة علاقات العملاء"
+      },
+      {
+        "gloss": "enterprise resource planning (ERP)",
+        "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)",
+        "word": "تخطيط موارد المؤسسات"
+      },
+      {
+        "gloss": "artificial intelligence",
+        "reason": "The signed brief: smart leads. AI only where accurate and in context, never in a headline idea or as the emphasis, never for our agency's own work.",
+        "useInstead": "ذكي (smart)",
+        "word": "AI"
+      },
+      {
+        "gloss": "artificial intelligence",
+        "reason": "The signed brief: smart leads. AI only where accurate and in context, never in a headline idea or as the emphasis, never for our agency's own work.",
+        "useInstead": "ذكي (smart)",
+        "word": "الذكاء الاصطناعي"
       }
     ]
   }

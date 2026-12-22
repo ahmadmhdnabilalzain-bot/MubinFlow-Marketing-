@@ -446,20 +446,19 @@
  {
   "id": "4xa",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "script-first window built in W-SCRIPT-FIRST"
+   "packages/worker-service/tests/social-script.test.ts",
+   "packages/worker-service/tests/review-scriptfirst.test.ts"
+  ]
  },
  {
   "id": "4xb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "5 working days first day built in W-SCRIPT-FIRST"
+   "packages/worker-service/tests/social-calendar.test.ts"
+  ]
  },
  {
   "id": "4xc",
@@ -482,11 +481,10 @@
  {
   "id": "4xe",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "owner-judge test lands with W-OWN-SITE-3 (judgeBy owner)"
+   "tools/own-site-owner-judge.test.mjs"
+  ]
  },
  {
   "id": "4xf",
@@ -546,11 +544,10 @@
  {
   "id": "4xl",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "own-site-owner-judge test: CD runs, judge off"
+   "tools/own-site-owner-director.test.mjs"
+  ]
  },
  {
   "id": "4xm",
@@ -566,83 +563,69 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/web-fix-site.test.mjs: headers: both files",
-   "tools/web-fix-site.test.mjs: icons: a favicon set",
-   "tools/web-fix-site.test.mjs: pictures: AVIF and WebP",
-   "tools/web-fix-site.test.mjs: motion: a canvas gets a pause",
-   "tools/web-fix-site-form.test.mjs",
+   "tools/web-fix-site.test.mjs",
    "tools/web-rebuild.test.mjs"
-  ],
-  "why": "site QA gate: headers, icons, pictures, pause"
+  ]
  },
  {
   "id": "4xo",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "sign-off recorded in the order by W-OWN-SITE-3"
+   "tools/own-site-brief-signoff.test.mjs"
+  ]
  },
  {
   "id": "4xp",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs",
-   "tools/web-fix-site.test.mjs: motion: a canvas gets a pause",
-   "tools/web-rebuild.test.mjs"
-  ],
-  "why": "visuals win: motion made controllable, never removed"
+   "tools/web-fix-keeps-motion.test.mjs"
+  ]
  },
  {
   "id": "4xq",
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/web-fix-site.test.mjs: contrast: body 4.5:1",
-   "tools/web-fix-site.test.mjs: no loader: the rule",
-   "tools/web-fix-site.test.mjs: fonts: Inter and IBM Plex",
-   "tools/site-qa.test.mjs: the pure readers",
-   "tools/web-b-adapters.test.mjs: an order that places the loader"
-  ],
-  "why": "gate: contrast, 44 px targets, no preloader, fonts"
+   "tools/web-fix-site.test.mjs",
+   "tools/site-qa.test.mjs"
+  ]
  },
  {
   "id": "4xr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "whole-offer check in the concept door (W-OWN-SITE-3)"
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/concept-whole-offer.test.mjs"
+  ]
  },
  {
   "id": "4xs",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "brief-coverage check for every concept, all services (W-OWN-SITE-3)"
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/brief-coverage.test.mjs"
+  ]
  },
  {
   "id": "4xt",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "sector study and fresh-eyes check (W-OWN-SITE-3)"
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/own-site-owner-director.test.mjs"
+  ]
  },
  {
   "id": "4xu",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "written concepts first; no preview until owner picks"
+   "tools/owner-pick.test.mjs"
+  ]
  },
  {
   "id": "4xv",
@@ -665,11 +648,12 @@
  {
   "id": "4xx",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "repair in place and resume per part (W-OWN-SITE-3)"
+   "tools/converge.test.mjs",
+   "tools/review-converge.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4xy",
@@ -692,29 +676,29 @@
  {
   "id": "4ya",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "why": "brief amendment and concept remake pending (W-OWN-SITE-4)"
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/concept-gate-wiring.test.mjs"
+  ]
  },
  {
   "id": "4yb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "why": "brief v9 wording pending (W-OWN-SITE-4)"
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/review-own-site-4.test.mjs"
+  ]
  },
  {
   "id": "4yc",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/website-order-port.mjs"
-  ],
-  "why": "pick lock removal pending (W-BUILD-REHEARSAL)"
+   "tools/pick-lock.test.mjs",
+   "apps/web/tests/concepts.test.ts"
+  ]
  },
  {
   "id": "4yd",
@@ -746,20 +730,20 @@
  {
   "id": "4yg",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-cards-1.md"
-  ],
-  "why": "card path stage 1 in build (W-CARDS-1)"
+   "tools/gate-rules-card.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4yh",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/preview-run.mjs"
-  ],
-  "why": "card-path pictures by Nano Banana with a fact check: stage 2"
+   "tools/card-preview.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4yi",
@@ -809,11 +793,11 @@
  {
   "id": "4yn",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "apps/web"
-  ],
-  "why": "client order timeline from records: to build"
+   "apps/web/tests/timeline-records.test.ts",
+   "apps/web/tests/order-timeline.test.tsx"
+  ]
  },
  {
   "id": "4yo",
@@ -850,10 +834,8 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/model-ids.test.mjs",
-   "org/runtime.json"
-  ],
-  "why": "a test fails when a seat, setting or default names a 5.5 model"
+   "tools/model-ids.test.mjs"
+  ]
  },
  {
   "id": "4ys",
