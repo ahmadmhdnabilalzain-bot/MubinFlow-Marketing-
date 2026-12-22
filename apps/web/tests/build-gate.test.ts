@@ -50,3 +50,20 @@ describe("the approve button holds an unmatched build (4qh)", () => {
     expect(r).toBe(HELD);
   });
 });
+
+describe("the app's own copy of the build (4qh, review)", () => {
+  it("is held when it differs from the compared build", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "builds-"));
+    fs.mkdirSync(path.join(root, "j-1"));
+    fs.writeFileSync(path.join(root, "j-1", "index.html"), "other");
+    process.env["MARKETING_BUILDS_DIR"] = root;
+    const picture = path.join(root, "approved.png");
+    fs.writeFileSync(picture, "approved");
+    put({ ownerPick: { card: { id: "card-1", picture: "sha256:0",
+      pictureFile: picture } }, buildMatch: [{ version: 1,
+      build: { sha256: "sha256:compared" } }] });
+    await buildGate(kit([]), "c-1", "J-1", 1);
+    delete process.env["MARKETING_BUILDS_DIR"];
+    expect(String(log.mock.calls[0]?.[0])).toMatch(/delivered copy/);
+  });
+});

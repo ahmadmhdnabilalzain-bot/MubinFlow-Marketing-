@@ -24,3 +24,9 @@ REFUSED build match: the build of version 1 changed or is gone since it was co
 mpared; run build-match again (4qh)
  
 11278 v1.png
+
+Rehearsal 2026-12-22 on a scratch order (free, real capture):
+approve before compare -> REFUSED (not compared)
+build-match v1         -> match, capture filed as v1.png
+same build             -> no problem
+other delivered copy   -> REFUSED (delivered copy differs)
