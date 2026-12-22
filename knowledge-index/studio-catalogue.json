@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1d5438a0a0",
+   "hash":"ff4cebd499",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -35,7 +35,20 @@
    [480,3,"Flow diagram"],
    [488,3,"Track pin"],
    [495,3,"Layers made for the order"],
-   [516,3,"Reel summary"]
+   [516,3,"Story films"],
+   [541,3,"Motion art"],
+   [548,3,"Reel summary"]
+  ]},
+  {"file":
+   "art.md",
+   "hash":"edeae7afaa",
+   "tags":[
+   "colours","example","json","cast","catalogue","component","direction",
+   "frames"
+  ],"sections":[
+   [1,1,"Studio catalogue: Motion art"],
+   [6,2,"story-art"],
+   [31,2,"story-room"]
   ]},
   {"file":
    "brand.md",
@@ -298,6 +311,32 @@
    [171,3,"made"],
    [186,3,"Steps of a motion (optional keys of motion, beside the …"],
    [229,3,"The script of a spoken reel or story (optional key adSc…"]
+  ]},
+  {"file":
+   "story-2.md",
+   "hash":"39d4fac366",
+   "tags":[
+   "text","colour","default","lang","rrggbb","number","whole","accent"
+  ],"sections":[
+   [1,1,"Studio catalogue: Story films (part 2)"],
+   [6,2,"story-pile"],
+   [49,2,"story-clock"],
+   [89,2,"story-end"],
+   [125,2,"story-systems"],
+   [188,2,"story-app"]
+  ]},
+  {"file":
+   "story.md",
+   "hash":"017b047b33",
+   "tags":[
+   "text","default","colour","lang","number","whole","rrggbb","accent"
+  ],"sections":[
+   [1,1,"Studio catalogue: Story films"],
+   [6,2,"story-backdrop"],
+   [40,2,"story-words"],
+   [80,2,"story-chat"],
+   [133,2,"story-alerts"],
+   [186,2,"story-record"]
   ]},
   {"file":
    "stylise.md",
