@@ -23,7 +23,12 @@ const { client, order } = OWN;
 const at = '2026-12-23T06:00:00Z';
 const say = (k, v) => console.log(k, JSON.stringify(v));
 
-const none = () => { throw new Error('no paid picture in this lab'); };
+// no picture is bought: a picture beat gets a picture already on file
+const filed = async () => {
+  const f = process.env.LAB_PLATE;
+  if (!f) throw new Error('set LAB_PLATE to a filed picture');
+  return { bytes: fs.readFileSync(f), standIn: false };
+};
 
 /** The real copywriter's draft: the loop's own first step. A lab order
  * has no lift, so the loop's review stays held and no Opus runs. */
@@ -56,7 +61,7 @@ async function open() {
   };
   const read = strangerReader(claudeAsk);
   return socialOrderWiring({ records, model, base: path.join(work, 'base'),
-    jobsRoot: path.join(work, 'jobs'), pictures: none, memory: false,
+    jobsRoot: path.join(work, 'jobs'), pictures: filed, memory: false,
     agents: { ...real, write, repair: logged('repair'),
       storyboard: logged('storyboard') },
     stranger: async (a) => { const r = await read(a); say('stranger', r);

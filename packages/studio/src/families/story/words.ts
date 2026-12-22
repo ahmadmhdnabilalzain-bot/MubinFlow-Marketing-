@@ -24,7 +24,7 @@ function fitted(ctx: Ctx, pr: Props): { size: number; rows: string[] } {
     const rows = lines(ctx, pr.text.text, room(ctx), { lang, size });
     const over = rows.some((r) => wide(ctx, r, { lang, size }) > room(ctx));
     // three lines are set smaller, clear of the moment under them
-    const fits = rows.length < 3 || rows.length === 3 && size <= 96;
+    const fits = rows.length < 3 || (rows.length === 3 && size <= 96);
     if ((fits && !over) || size <= 40) return { size, rows };
   }
 }

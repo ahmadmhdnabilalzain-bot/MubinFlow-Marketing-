@@ -41,7 +41,7 @@ function beatClips(b, i, p, turn, k, before) {
     start: i ? 1 + early / 2 : -24,
     ...(b.light ? { light: b.light } : {}),
     ...(alone ? { size: 132, top: 560 } : {}),
-    ...(last ? { size: 80, top: 330, centre: 1 } : {}) });
+    ...(last ? { size: 84, top: 340, centre: 1 } : {}) });
   const art = drawn(b.show, { ...p, early, before }, k);
   return { head, art: art && clip(`a${i}`, art.component, p.from - early,
     to, art.layer ?? 3, { ...art.props, ...(art.still ? {} : k.look),

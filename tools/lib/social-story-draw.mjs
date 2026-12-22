@@ -33,7 +33,7 @@ const DRAW = {
   clock: (s, p) => ({ component: 'story-clock', props: { time: s.time,
     ...(s.day ? { day: tv(s.day) } : {}), start: 2 + p.early } }),
   picture: () => ({ component: 'picture', layer: 1, still: true,
-    props: { source: 'plate', push: 1.12, gain: 0.45, saturation: 0.85 } }),
+    props: { source: 'plate', push: 1.12, gain: 0.55, saturation: 0.85 } }),
   end: (s, _p, { brand, look }) => {
     const dark = parseInt(look.ground.slice(1, 3), 16) < 128;
     const mark = brand?.wordmark?.[dark ? 'onDark' : 'onLight'];
