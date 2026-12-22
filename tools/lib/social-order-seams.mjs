@@ -10,6 +10,7 @@ import { personOf, scenePrompt, sceneSet } from './social-scenes.mjs';
 import { ideaFaults, questionedFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
+import { listFaults, standInFaults } from './social-piece-faults.mjs';
 import { refusedFaults } from './social-refused.mjs';
 import { claimFaults, positioningFaults, requirePositioned }
   from './social-positioning.mjs';
@@ -237,7 +238,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const reading = async (c, o, w, b) => {
     const a = await door('social-buyer', 'creative-director', c, o,
       () => buyer({ w, positioning: b.positioning,
-        refused: refusedIdeas(c, o) }));
+        refused: refusedIdeas(c, o), facts: b.facts?.proof }));
     filed(c, o, { read: w.design?.copy, answer: a });
     return a;
   };
@@ -251,7 +252,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     return stranger && lay && DESIGNED.has(w.kind) && pics[0]
       ? { ...read, stranger: await look(c, o, w, pics.slice(0, 1)) } : read;
   };
-  const designed = async (c, o, w0, asked, id = 'p1', idea = '') => {
+  const designed = async (c, o, w0, asked, id = 'p1', idea = '',
+    locked = false) => {
     const own = (x) => lay ? leftToDesigner(x) : x;
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
@@ -265,6 +267,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
       const set = await setOfPiece(c, o, id, asked);
+      why.push(...standInFaults(cur, b), ...listFaults(cur));
       if (b.positioning) why.push(...refusedFaults(set.said, cur,
         set.passed));
       if (stranger || buyer) why.push(...ideaFaults(cur.campaign,
@@ -284,11 +287,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         if (!cold.length) return cur;
         why.push(...cold);
         // an idea that missed goes back to the ideas, not to the words
-        if (backToIdeas(read)) anew = await chooseIdea(c, o, { id,
+        if (backToIdeas(read) && !locked) anew = await chooseIdea(c, o, { id,
           request: asked, kind: cur.kind, passed: cur.campaign?.idea });
         if (anew) idea = anew;
       }
       // a designed order never falls back to a plain picture
+      // an accepted idea under review keeps its paid words, faults and all
+      if (tries === 2 && locked) return (filed(c, o, { left: why }), cur);
       if (tries === 2 && lay) throw new Error(`the ${cur.kind} for ${
         cur.day} cannot be designed: ${why.join('; ')}`);
       if (tries === 2) return { ...cur, design: undefined,
@@ -430,8 +435,28 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         async () => agents.revise(b, { ...old, caption: p.caption },
           chosen ? `${request}\n${chosen}` : request, catalogue)))),
     request, p.id, chosen));
-    passOver(w, old, request, old.answers !== roundOf({ ...p, request }));
+    passOver(w, old, request,
+      !again && old.answers !== roundOf({ ...p, request }));
     return { old, w, resumed };
+  };
+  const reviewed = async (c, o, p, review) => {
+    const old = written(c, o, p.id);
+    const b = await briefOf(c, o);
+    // the line is accepted; what is seen follows the review, not the old
+    // scene, and every repair is told it again
+    const idea = `the cover line, word for word: ${
+      JSON.stringify(old.design?.copy?.en?.headline ?? '')}. The lead's `
+      + `review rules what is seen and said: ${review}`;
+    const ask = `The idea is accepted, with ${idea}\nWrite the campaign, `
+      + 'the pictures and the words anew to it.';
+    const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
+      await gated(c, o, await door('social-revise', 'copywriter', c, o,
+        async () => agents.revise(b, { ...old, caption: p.caption }, ask,
+          catalogue)))), p.request, p.id, idea, true));
+    // the accepted cover line stands word for word
+    const line = old.design?.copy?.en?.headline;
+    if (line && w.design?.copy?.en) w.design.copy.en.headline = line;
+    return { w };
   };
   // every seam runs as this order's job: a paid call anywhere inside
   // names the job's folder, service and order without being told
@@ -557,10 +582,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     async read(c, o, p) {
       return buyerLook(c, o, written(c, o, p.id), await briefOf(c, o));
     },
-    async draft(c, o, p, request = p.request) {
-      // asked again, the words are written anew
-      const { w } = await rewritten(c, o, p, request, true);
-      if (DESIGNED.has(w.kind)) w.answers = roundOf({ ...p, request });
+    async draft(c, o, p, review = '', fresh = false) {
+      // asked again, the words are written anew; a review mends the kept
+      // ones, its idea and cover line accepted (4zd)
+      const { w } = review && !fresh ? await reviewed(c, o, p, review)
+        : await rewritten(c, o, p, review
+          ? `${p.request}\nThe lead's review: ${review}` : p.request, true);
+      if (DESIGNED.has(w.kind)) w.answers = roundOf(p);
       await keep(c, o, p.id, w);
       return w;
     },

@@ -42,11 +42,11 @@ export async function openRun({ records, folder, say, wiring = {},
       { ...a, id: `owner-${clock()}-${a.piece}` }, iso()),
     read: async (id) => wired.ports.read(C, O, { id }),
     // the words of the change a piece waits for, before any picture
-    draft: async (id) => {
+    draft: async (id, review, fresh) => {
       const rec = await records.get('social-order', `${C}/${O}`);
       const p = rec?.pieces.find((x) => x.id === id);
       if (!p?.request) throw new Error(`${id} waits for no change`);
-      return wired.ports.draft(C, O, p, p.request);
+      return wired.ports.draft(C, O, p, review, fresh);
     },
     redraw: async (id) => {
       const rec = await records.get('social-order', `${C}/${O}`);

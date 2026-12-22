@@ -103,6 +103,11 @@ const BOASTS = [[new RegExp('\\bthe (only|first|best) (system|platform|app|'
 const STORE = /app ?store|google play|play store|download (the|your) app/i;
 
 /** Claims the client's filed limits or plain honesty refuse. */
+// a list the client left open ("and many more") is never counted
+const COUNTED = new RegExp('\\b((two|three|four|five|\\d+) (separate )?'
+  + '(systems|tools|places|apps|records|programs)|typed (twice|three times|'
+  + 'four times))\\b', 'i');
+
 export function claimFaults(w, p) {
   if (!complete(p)) return [];
   const all = wordsOfPiece(w).join('\n');
@@ -111,5 +116,10 @@ export function claimFaults(w, p) {
   const offStore = linesOf(p.notYet).some((x) => STORE.test(x.say));
   if (offStore && STORE.test(all)) out.push(`"${STORE.exec(all)[0]}": `
     + 'the app is not on a store yet, so never say or hint that it is');
+  if (/many more/i.test(JSON.stringify(p.today ?? ''))
+    && COUNTED.test(wordsOfPiece(w))) {
+    out.push('the client\'s list of systems is open ("and many more"): put '
+      + 'never a number on it; name them, or say every one');
+  }
   return out;
 }

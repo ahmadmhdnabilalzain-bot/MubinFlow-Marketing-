@@ -216,3 +216,11 @@ test('the words kept after the last repair are read by the buyer too',
     await seams.makeSet('c', 'o-5', 1, '2026-12-28T08:00:00Z');
     assert.ok(reads >= 3);
   });
+
+test('the buyer is shown what the product is documented to do', async () => {
+  let task = '';
+  await buyerReader(async (c) => { task = c.task; return { text: '{}' }; })({
+    positioning: P, w: { picture: 'A counter' },
+    facts: [{ say: 'Statements are matched to payslips', source: 'd' }] });
+  assert.match(task, /matched to payslips/);
+});

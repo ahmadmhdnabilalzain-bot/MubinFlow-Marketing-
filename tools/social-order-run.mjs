@@ -6,6 +6,8 @@
 //   node --import tsx tools/social-order-run.mjs next --spend
 //   node ... approve p1 | comment p1 "words" | script-approve p3
 //   node ... words p1 --spend   (the change in words only, no picture)
+//   node ... words p1 --review <file> --spend   (a review;
+//     with --new-ideas too)
 //   node ... read p1 --spend    (the buyer's reading of the kept words)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
@@ -64,7 +66,10 @@ const run = await openRun({ records, folder: path.join(home, 'work'),
     ...(verb === 'redraw' ? { designer: noneAsked, pictures: noneAsked,
       peopleDoor: { make: noneAsked, edit: noneAsked } } : {}) } });
 if (verb === 'words') {
-  const w = await run.draft(piece);
+  const at = process.argv.indexOf('--review');
+  const w = await run.draft(piece,
+    at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : '',
+    process.argv.includes('--new-ideas'));
   console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
     design: w.design, caption: w.caption }, null, 1));
 }

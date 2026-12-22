@@ -15,6 +15,9 @@ const TASK = 'You are the buyer described below, at work, scrolling your '
   + 'seconds, from the first picture and its words alone, what is being '
   + 'sold? Then read the whole post and answer one JSON object: '
   + '{"myBusiness": true or false, "clearInThree": true or false, '
+  + '"coverShows": true or false (does the first picture alone, before any '
+  + 'word is read, show what the cover line says?), '
+  + '"standIns": ["each object that only stands for something"], '
   + '"repeats": ["each thing in the post that is like something under '
   + '<refused>"], "offered": "what is being offered, in '
   + 'one sentence", "offerClear": true or false, "differs": "how it '
@@ -61,11 +64,13 @@ export const backToIdeas = (a) => a?.myBusiness === false
  * order holds no whole positioning. Told the buyer and their today,
  * never the difference or the idea. */
 export const buyerReader = (ask, { config } = {}) => async ({ w,
-  positioning, refused = [] }) => {
+  positioning, refused = [], facts = [] }) => {
   if (missingPositioning(positioning).length) return null;
   const r = await ask({ model: loopModels(config ?? loopConfig()).draft,
     system: '', task: `${TASK}\n\n<buyer>${whoIs(positioning)}</buyer>\n\n`
       + (refused.length ? `<refused>${refused.join('\n')}</refused>\n\n` : '')
+      + (facts.length ? `<filed>What the product is documented to do: ${
+        facts.map((f) => f.say).join(' | ')}</filed>\n\n` : '')
       + `<post>${pieceAsRead(w)}</post>`, files: [], step: 'review' });
   return parseDoc(r.text);
 };
@@ -81,6 +86,10 @@ export function buyerFaults(a) {
     + 'business and how they run it in it: stand on the main contrast');
   if (a.clearInThree === false) out.push(`${took} In three seconds they `
     + 'could not tell what is being sold: the cover must say it');
+  if (a.coverShows === false) out.push(`${took} The first picture does not `
+    + 'show what the cover line says: make it show that very thing');
+  for (const x of [a.standIns ?? []].flat().filter(Boolean)) out.push(
+    `${took} An object only stands for something: ${x}. Show the real thing`);
   for (const x of [a.repeats ?? []].flat().filter(Boolean)) out.push(
     `${took} This repeats something the client refused: ${x}. Leave it out`);
   if (a.offerClear === false) out.push(`${took} The offer is not `
