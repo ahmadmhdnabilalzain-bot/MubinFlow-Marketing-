@@ -150,6 +150,27 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
   return { round, faults: [] };
 }
 
+/** What a rewritten line is compared with. A line a reader faulted
+ * against its English is meant to change, and both readers read it again,
+ * so the corrected line stands for itself; with no English to read
+ * against, it is the reader's own correction. Any other line is held to
+ * the words it came with (22 December: the editor asked for a missing
+ * clause and this check refused it, twice, so the text was lost). */
+function comparedWith(was: MarketingArabicLine, now: MarketingArabicLine,
+  asked: readonly Fault[]): MarketingArabicLine {
+  const its = asked.filter((f) => f.line === was.id);
+  if (its.length === 0) return was;
+  if (was.en !== undefined) return now;
+  const fix = its.find((f) => f.fix)?.fix;
+  return fix ? { ...was, ar: fix } : was;
+}
+
+/** Arabic that opens with a Latin name is set right to left by a mark:
+ * code puts it, no round is spent on asking the writer for it. */
+const led = (l: MarketingArabicLine): MarketingArabicLine =>
+  (/^\s*[A-Za-z]/u.test(l.ar) && hasArabic(l)
+    ? { ...l, ar: `\u200F${l.ar.trimStart()}` } : l);
+
 /** Runs the whole gate on one text and returns the record. */
 export async function marketingArabicApproved(
   input: { subject: string; lines: readonly MarketingArabicLine[];
@@ -165,6 +186,7 @@ export async function marketingArabicApproved(
   const now = d.now ?? (() => new Date().toISOString());
   let lines = input.lines.map((l) => ({ ...l }));
   let drift: MarketingArabicFinding[] = [];
+  let base = input.lines;
   const rounds: Round[] = [];
   let held: string | undefined;
   const earlier: string[] = [];
@@ -187,13 +209,15 @@ export async function marketingArabicApproved(
       held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
       break;
     }
-    const next = parseRewrite(await d.writer.ask(rewriteTask(lines,
+    const said = parseRewrite(await d.writer.ask(rewriteTask(lines,
       r.faults)), lines, new Set(r.faults.map((f) => f.line)));
+    const next = said?.map(led);
     if (!next) { held = "the writer answered in no readable form"; break; }
     r.round.rewrittenBy = { seat: d.writer.seat,
       model: d.writer.model };
-    drift = next.flatMap((l, i) => marketingRewriteDrift(
-      input.lines[i]!, l));
+    const asked = r.round.reviews.flatMap((v) => v.faults);
+    base = base.map((l, i) => comparedWith(l, next[i]!, asked));
+    drift = next.flatMap((l, i) => marketingRewriteDrift(base[i]!, l));
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
   }

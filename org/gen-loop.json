@@ -178,6 +178,16 @@
     "date": "2026-12-21",
     "ledger": "4yq",
     "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-copy",
+    "version": 4,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
    }
   ]
  },
