@@ -93,3 +93,21 @@ test('the maker is told to change only what the points name', () => {
   const refs = remakeRefs({ previous: [path.join(dir, 'p1.png')] });
   assert.equal(refs[0].bytes.toString(), 'p1.png');
 });
+
+test('a remake that fails or is not connected is paid once, then our team',
+  async () => {
+    for (const fail of [async () => ({ ok: false, code: 'not-connected' }),
+      async () => { throw new Error('down'); }]) {
+      const at = order([1]);
+      let paid = 0;
+      const make = () => {
+        paid += 1;
+        return fail();
+      };
+      await run(at, { make }).catch(() => {});
+      const o = JSON.parse(fs.readFileSync(at.file));
+      const r = await run({ ...at, o }, { make });
+      assert.equal(paid, 1);
+      assert.equal(r.team.points.length, 2);
+    }
+  });

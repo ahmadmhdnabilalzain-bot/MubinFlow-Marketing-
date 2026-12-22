@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { refusedBy } from './flow-step.mjs';
+import { writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
 
@@ -54,6 +55,14 @@ async function remake({ file, step, order, made, flow, jobNumber, deps },
   points) {
   if (!deps.make) return { ok: false, code: 'not-connected', message:
     `${step}: changes asked, and no maker is connected to remake it` };
+  // the one remake is on the order before it is paid: a failed or
+  // unconnected one is never paid again, our team takes it from here
+  const now = readOrder(file);
+  if (now.remakeTried?.includes(step)) {
+    return forTeam({ file, step, order: now }, points);
+  }
+  writeOrderFile(file, { ...now,
+    remakeTried: [...(now.remakeTried ?? []), step] });
   const out = await deps.make({ step, order, file, jobNumber,
     guidelines: guidelinesOf(premakeConfig()),
     remake: { points, previous: made.files } });
