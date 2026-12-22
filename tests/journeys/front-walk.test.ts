@@ -308,7 +308,7 @@ describe("the ads plan page the client is mailed to (phone screen, "
     const { p, ctx } = await as("owner");
     const text = await opened(p, PLAN);
     for (const w of ["Your ads plan", "Nothing is spent until you approve",
-      "AED 3000", "You can approve the budget once every ad is ready"]) {
+      "AED 12000", "You can approve the budget once every ad is ready"]) {
       expect(text).toContain(w);
     }
     expect(text).not.toMatch(/VAT|fee/i);
@@ -364,7 +364,7 @@ describe("the ads plan page the client is mailed to (phone screen, "
     await p.goto(`${app!.url}${PLAN}?lang=en`);
     expect(await has(p, "[data-testid=approve-money]")).toBe(1);
     expect(await p.locator("[data-testid=approve-money]").innerText())
-      .toContain("Approve AED 3000");
+      .toContain("Approve AED 12000");
     await shot(p, "ads-money-asked-en");
     await p.click("[data-testid=approve-money]");
     expect(await said(p)).toContain("Your budget approval is received");
@@ -392,7 +392,7 @@ describe("the ads plan page the client is mailed to (phone screen, "
       "approve-creative", "approve-money", "revise", "revise"]);
     expect(acts.filter((a) => a.kind === "approve-money")).toHaveLength(1);
     expect(acts.find((a) => a.kind === "approve-money")?.totalAed)
-      .toBe(3000);
+      .toBe(12000);
     expect(acts.filter((a) => a.kind === "revise")).toHaveLength(2);
     expect(acts.every((a) => a.by !== "")).toBe(true);
     expect(kept.log.indexOf("start:meta"))

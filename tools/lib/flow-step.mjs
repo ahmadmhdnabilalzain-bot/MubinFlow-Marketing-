@@ -1,0 +1,27 @@
+// One record filed by the flow's own `step`, keeping what it refused: an
+// owner's hold is a wait, never lifted or routed around.
+export async function refusedBy(flow, argv) {
+  const refused = [];
+  const log = console.log;
+  console.log = (...a) => {
+    const line = a.join(' ');
+    if (line.startsWith('REFUSED ')) refused.push(line.slice(8));
+    log(...a);
+  };
+  process.exitCode = 0;
+  try { await flow.main(argv); } finally {
+    console.log = log;
+    process.exitCode = 0;
+  }
+  return refused;
+}
+
+/** The refusal of a sign-off `step` did not take: a hold waits. */
+export function unsignedResult(artifact, why) {
+  const held = why.find((w) => w.startsWith('held'));
+  return held ? { ok: false, code: 'not-connected',
+    message: `${artifact}: ${held}` }
+    : { ok: false, code: 'failed',
+      message: `${artifact}: the flow refused the director's sign-off: `
+        + (why.join(' | ') || 'no reason given') };
+}

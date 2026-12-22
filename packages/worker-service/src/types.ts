@@ -123,11 +123,20 @@ export type OrderState = {
   /** The order waits for this time, not for the client (the five
    * minutes in which a pick may be changed, LEDGER 4rn). */
   until?: string;
+  /** The made step that waits for its judge (`ready-to-judge`). */
+  of?: string;
+  /** The site documents due for the client's one approval, as
+   * `artifact=version,...`. */
+  documents?: string;
 };
 
 /** The website flow's functions, as the job needs them. The real one
  * is made over the flow's own functions (tools/lib); tests stand in. */
 export interface WebsiteOrderPorts {
+  /** The creative director's judge of a made picture step (4kp);
+   * absent: such a step waits for our team. */
+  judge?(client: string, order: string, step: string):
+  Promise<JobResult>;
   orders(client: string): Promise<string[]>;
   state(client: string, order: string): Promise<OrderState>;
   /** Asks the spend rule before a paid step; a refusal holds it. */
