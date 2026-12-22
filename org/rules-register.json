@@ -28592,6 +28592,25 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zb",
+   "source": {
+    "ledger": "4zb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Whats the point of the keys here? Are they relevant?\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-idea.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "L-4zc",
    "source": {
     "ledger": "4zc",

@@ -34601,18 +34601,29 @@
   },
   {
    "id": "packages/runner/src/social-agents.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* plan.mjs refuses what it cannot make, in words, before ",
     "any call). */ ⏎ * checked by the order (ad-script.ts), so ",
     "the schema must keep them. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/social-no-limits.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/social-campaign.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// checked in words by tools/lib/social-idea.mjs, never by ",
+    "the shape."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/social-campaign.test.ts"
    ]
   },
   {
@@ -38044,8 +38055,22 @@
    ]
   },
   {
+   "id": "packages/social-templates/src/doc/render.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Shades the photograph under words that do not read, a ",
+    "step at a time,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/keepsake-listing.test.ts",
+    "packages/social-templates/tests/overlay.test.ts"
+   ]
+  },
+  {
    "id": "packages/social-templates/src/doc/types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// places words and pictures; it never holds a word of its ",

@@ -621,11 +621,11 @@
   },
   "logo-and-identity/studies": {
    "files": 2257,
-   "bytes": 11259071
+   "bytes": 11259078
   },
   "social-content/studies": {
    "files": 2527,
-   "bytes": 12935395
+   "bytes": 12935398
   },
   "social-campaigns/studies": {
    "files": 2694,
@@ -657,27 +657,27 @@
   },
   "social-content/craft": {
    "files": 1606,
-   "bytes": 10557913
+   "bytes": 10558170
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11156182
+   "bytes": 11156246
   },
   "website/craft": {
    "files": 1734,
-   "bytes": 11301785
+   "bytes": 11301842
   },
   "logo-and-identity/craft": {
    "files": 907,
-   "bytes": 6180017
+   "bytes": 6180067
   },
   "seo-geo/craft": {
    "files": 952,
-   "bytes": 6619124
+   "bytes": 6619174
   },
   "ugc-photo-video/craft": {
    "files": 1502,
-   "bytes": 10192547
+   "bytes": 10192594
   },
   "website/rules": {
    "files": 31,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1319936
+   "bytes": 1319950
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1205557
+   "bytes": 1205571
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1307480
+   "bytes": 1307494
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1251705
+   "bytes": 1251719
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1354154
+   "bytes": 1354168
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1280820
+   "bytes": 1280834
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "0c62fcdceee23356",
+   "5ed697cf0ee70807",
    "rules",
-   246184
+   248763
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "7bb3ce6badfb64c0",
+     "1322b1468856e526",
      "order-steps",
      13679
     ]
@@ -15103,9 +15103,9 @@
      "make-social-and-whatsapp-kit.md": [
       "Playbook: make the social and WhatsApp Business...",
       "The kit list has a social kit or WhatsApp Busin...",
-      "5a7a538308059190",
+      "259b2d89aea48437",
       "studies",
-      4011
+      4018
      ],
      "make-the-business-card.md": [
       "Playbook: make the business card",
@@ -19478,9 +19478,9 @@
      "video-and-reel-scripts.md": [
       "Playbook: video and reel scripts",
       "A `video-brief`, `content-calendar` row or ad p...",
-      "0d6d2f9ca7aec75a",
+      "c83a31ddd7f6345f",
       "craft",
-      12554
+      12537
      ],
      "website-order-copy-run.md": [
       "Playbook: the copy run on a website order",
@@ -19530,9 +19530,9 @@
     "uae.md": [
      "The UAE: what changes for the copywriter",
      "Verified: 2026-12-06",
-     "4af29559c59db9c8",
+     "12cbd1bf3bfac18e",
      "craft",
-     7864
+     7911
     ]
    },
    "costing-analyst": {
@@ -20314,9 +20314,9 @@
      "review-bar.md": [
       "The creative director's review bar",
       "Every maker and the director work to this bar....",
-      "ef59aa67f62105bf",
+      "88b12847201d1262",
       "review-bar",
-      7066
+      7073
      ],
      "script-review.md": [
       "Checklist: script review",
@@ -20335,9 +20335,9 @@
      "signoff-review.md": [
       "Checklist: sign-off (others' work)",
       "Use before signing off a `copy-deliverable`, `d...",
-      "332d6e730818a938",
+      "60a3050d2e4e108f",
       "review-bar",
-      4962
+      4969
      ],
      "vendor-and-craft-checks.md": [
       "Checks: vendors, coaching and craft standard",
@@ -20577,9 +20577,9 @@
      "imagery-motion.md": [
       "Imagery and motion direction",
       "Use it when defining a brand's photographic, il...",
-      "ae7827c3818b3c4f",
+      "9bc1eacc10cc6f6e",
       "craft",
-      5151
+      5154
      ],
      "logo-identity.md": [
       "Logo design and identity systems",
@@ -27936,9 +27936,9 @@
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "b0e3b413a7862869",
+      "1943dbb61cc20d41",
       "craft",
-      7749
+      7756
      ],
      "template-system.md": [
       "Playbook: brand template system",
@@ -36111,9 +36111,9 @@
      "google-ads-pmax-demand-gen-build.md": [
       "Playbook: Performance Max, Demand Gen and YouTu...",
       "Verified: 2026-12-13",
-      "b6c6250b33fd5770",
+      "0bee009792de3732",
       "craft",
-      8215
+      8222
      ],
      "google-policy-and-verification-uae.md": [
       "Playbook: Google Ads verification and restricte...",
@@ -39262,9 +39262,9 @@
      "bilingual-posting.md": [
       "Bilingual posting: one caption, two captions or...",
       "Use when a client's audience reads Arabic, Engl...",
-      "8ac22ab8b5a4d71b",
+      "e79e1742b28d24ba",
       "craft",
-      4652
+      4827
      ],
      "brand-safety.md": [
       "Brand safety, disclosure and AI labels",
@@ -39388,9 +39388,9 @@
      "repurposing.md": [
       "One post, every platform: fit by size, not by n...",
       "Use whenever a post goes to more than one platf...",
-      "cd179bd39cfa5988",
+      "a0f9f7a0d0010306",
       "craft",
-      5068
+      5075
      ],
      "response-matrix.md": [
       "Response matrix: who answers what",
@@ -39808,9 +39808,9 @@
       "sector-approvals.md": [
        "Content approvals in regulated sectors",
        "Verified: 2026-12-14",
-       "d082f8b8ee0c67e1",
+       "0328959215546017",
        "studies",
-       2973
+       2976
       ],
       "secure-and-hand-over-accounts.md": [
        "Playbook: secure accounts at onboarding and han...",
@@ -39937,9 +39937,9 @@
      "direct-the-video.md": [
       "Playbook: script, storyboard, shoot and edit a...",
       "A video (short vertical or long horizontal) is...",
-      "9b193b9c1c4c7ce5",
+      "bca60eb3cc0c0398",
       "craft",
-      5652
+      5659
      ],
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
@@ -39993,9 +39993,9 @@
      "on-camera-direction.md": [
       "Playbook: directing people on camera (founders,...",
       "A video needs a human face: the founder, a doct...",
-      "8f5d7e776d0b7b98",
+      "06fd72ceed924426",
       "craft",
-      5873
+      5880
      ],
      "paid-social-creative.md": [
       "Playbook: organic-style creative built for paid...",
@@ -40014,9 +40014,9 @@
      "platform-gbp.md": [
       "Playbook: Google Business Profile posts",
       "Verified: 2026-12-06",
-      "3809a8f35f0ca50d",
+      "56d62c82171016be",
       "craft",
-      6914
+      6921
      ],
      "platform-instagram.md": [
       "Playbook: Instagram",
@@ -40809,9 +40809,9 @@
      "prompts-before-quote.md": [
       "Voice and music prompts, before the quote",
       "Read first for a new social-media client's reel...",
-      "38ddc1c7478f14e0",
+      "1abf1b4112686668",
       "craft",
-      3378
+      3385
      ],
      "radio-and-audio-spot.md": [
       "Radio and audio spot",
@@ -44120,9 +44120,9 @@
     "format-methods-stories.md": [
      "Format methods: stories, people and events",
      "Read when the brief names a brand film, a found...",
-     "2d12a2b81b255d03",
+     "3101fff24592db84",
      "craft",
-     9978
+     9985
     ],
     "formats-and-trends.md": [
      "Formats and trends",
