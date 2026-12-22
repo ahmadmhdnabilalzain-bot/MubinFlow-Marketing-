@@ -8,6 +8,7 @@ import { changeTask, FACELESS, momentTask, unbanned, writeTask } from
   './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
+import { adultsOnly } from './people-age.mjs';
 import { judgePeople } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
 
@@ -111,6 +112,7 @@ async function judgeOf(o, bytes, more = {}) {
 /** One believed scene with the accepted person, or an error: never
  * one that looks made, never a person who is not on file. */
 export function peopleShot(o, { prompt, uploads = [], character }) {
+  adultsOnly(prompt);
   const person = requirePerson(o.dir, character ?? o.character);
   const refs = [...person.refs, ...uploads.filter((u) =>
     u.label !== 'character-sheet')];
@@ -131,6 +133,7 @@ export function peopleShot(o, { prompt, uploads = [], character }) {
 /** One take of a scene with the accepted person, judged and kept: the
  * blind side-by-side of the models uses it. */
 export async function oneTake(o, { prompt, character, label = 'one' }) {
+  adultsOnly(prompt);
   const person = requirePerson(o.dir, character);
   const task = writeTask(`${prompt}\n\nThe main person, unchanged: ${
     bibleText(person.bible)}`, prompt, o.model);
@@ -159,6 +162,7 @@ async function viewOf(o, bible, view, before, scene) {
 /** Steps 1 to 3: cast, make and accept, keep with the order. A person
  * already on file is reused as they are. */
 export async function personOf(o, character, scene = '') {
+  adultsOnly(scene);
   const had = personOnFile(o.dir, character.id);
   if (had) return had;
   const bible = bibleOf(character, scene);

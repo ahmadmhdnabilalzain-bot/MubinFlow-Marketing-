@@ -1,4 +1,12 @@
 {
+ "reason": {
+  "picture-write": "a brief that reads as a photograph or a film still",
+  "picture-edit": "a change that keeps the person and the light",
+  "picture-judge": "the tells a viewer notices, judged on accept rows",
+  "film-write": "the live-action sheet and the maker's own wording",
+  "film-judge": "faults that only show in motion and sound",
+  "people": "added whenever a person is in frame: casting, skin, light"
+ },
  "note": [
   "What a seat is handed before it writes, edits or judges a picture",
   "or a film shot (LEDGER 4zi): sections of the pool's guides, by kind",

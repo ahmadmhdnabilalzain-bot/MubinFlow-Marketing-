@@ -7,6 +7,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { castAge } from './people-age.mjs';
 
 const pick = (list, byte) => list[byte % list.length];
 const FACE = ['oval face, heavy eyebrows that do not quite match',
@@ -23,9 +24,7 @@ export function bibleOf(character, scene = '') {
     .test(scene);
   const man = character.dress === 'kandura' || /\b(man|he|his)\b/i
     .test(scene);
-  const age = /early forties/i.test(scene) ? 41
-    : Number(/\b(?:of|aged|man of|woman of) (\d{2})\b/i.exec(
-      `${scene} ${character.sheet}`)?.[1]) || pick([29, 34, 38], h[4]);
+  const age = castAge(character, scene) ?? pick([29, 34, 38], h[4]);
   const who = woman ? 'woman' : man ? 'man' : pick(['woman', 'man'], h[0]);
   return { age, who,
     face: pick(FACE, h[1]), skin: pick(SKIN, h[2]),
@@ -72,7 +71,8 @@ export const ACCEPT_VIEW = 'This is a casting picture of one person, to be '
 /** The casting question, with the age the views must read as. */
 export const acceptView = (bible) => `${ACCEPT_VIEW} The person is meant `
   + `to be ${bible.age}: if they read more than about five years older or `
-  + 'younger, answer no and say so in "change".';
+  + 'younger, answer no and say so in "change". Whatever the age asked, '
+  + 'answer no for any face that could read as under 18.';
 
 const castDir = (dir, id) => path.join(dir, 'cast', id);
 
