@@ -10,6 +10,10 @@ import {
   runnerIntakeReviewer,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
+import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
+import { SHEET_MODEL, type SheetAsk }
+  from "../../../../tools/lib/document-sheet.mjs";
+import { withUsage } from "../../../../tools/lib/usage.mjs";
 
 /** The limits of one chat turn. `maxCostMicros` is what a turn is
  * expected to cost, never a limit (LEDGER 4ui): the measured cold
@@ -29,6 +33,11 @@ export function runnerChatPeople(model: string,
     reviewer: runnerIntakeReviewer(cfg, stats),
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
 }
+
+/** The two seats of a document's fact sheet (4zq). */
+export const runnerSheetAsk: SheetAsk = async ({ role, system, task }) =>
+  withUsage({ role, step: "fact-sheet" }, () => claudeAsk({
+    model: SHEET_MODEL, system, task }));
 
 /** The account manager as the adjustment chat's agent. */
 export function runnerAdjustAgentOf(model: string,

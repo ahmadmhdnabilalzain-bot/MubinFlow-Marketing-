@@ -50,7 +50,9 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   records?: ServiceRecords;
   /** The social form record's answers (the content order's chat is
    * gated by its topics only when the host gives this). */
-  social?: NonNullable<MarketingIntakeChatDeps["social"]> };
+  social?: NonNullable<MarketingIntakeChatDeps["social"]>;
+  /** The client's one profile (4zq). */
+  profile?: MarketingIntakeChatDeps["profile"] };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {

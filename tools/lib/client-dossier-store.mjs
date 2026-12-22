@@ -1,0 +1,60 @@
+// What the Store holds from orders made before the profile (LEDGER
+// 4zq): every service's intake chat, the signed briefs and the files a
+// client uploaded. The Store names the client on every read, so one
+// client is never read for another.
+import {
+  marketingDossierOfBrief, marketingDossierOfIntake,
+} from '../../packages/contract/src/marketing-dossier-intake.ts';
+import {
+  MARKETING_INTAKE_SERVICES,
+} from '../../packages/contract/src/marketing-intake-stages.ts';
+import {
+  marketingChatKey,
+} from '../../packages/contract/src/marketing-intake-chat.ts';
+import { readDossier } from './client-dossier.mjs';
+import { fileDocument } from './document-sheet.mjs';
+
+/** Every intake chat the client has, with its service. */
+export async function chatsOf(store, client) {
+  const out = [];
+  for (const service of MARKETING_INTAKE_SERVICES) {
+    const r = await store.get(client, 'intake-chat',
+      marketingChatKey(client, service));
+    if (r.ok) out.push({ service, chat: r.record });
+  }
+  return out;
+}
+
+async function briefFacts(store, client) {
+  const r = await store.list(client, 'document', (d) =>
+    d.envelope.artifact === 'client-brief'
+    && d.envelope.status === 'signed-off');
+  return r.ok ? r.records.flatMap((x) => marketingDossierOfBrief(
+    x.record.body, `the signed brief of job ${x.record.jobNumber}`)) : [];
+}
+
+/** The reader of older Store records, for `readDossier`. */
+export const storeOlder = (store) => async (client) => [
+  ...(await chatsOf(store, client)).flatMap(({ service, chat }) =>
+    marketingDossierOfIntake(chat, { kind: 'chat',
+      ref: `the ${service} intake chat` })),
+  ...await briefFacts(store, client)];
+
+/** Files of earlier chats that no document of the profile holds: each
+ * is read again and given its sheet. `read(client, ref)` gives the
+ * bytes, `text(bytes, name)` the whole read text. */
+export async function fileOldUploads({ store, records, client, read,
+  text, ask }) {
+  const held = new Set((await readDossier(records, client)).documents
+    .map((d) => d.ref));
+  for (const { service, chat } of await chatsOf(store, client)) {
+    for (const u of chat.uploads.filter((x) => !held.has(x.ref))) {
+      held.add(u.ref);
+      const bytes = await read(client, u.ref);
+      if (!bytes) continue;
+      await fileDocument(records, client, { name: u.name, bytes,
+        ref: u.ref, text: await text(bytes, u.name), service,
+        order: chat.order, product: chat.product }, { ask });
+    }
+  }
+}

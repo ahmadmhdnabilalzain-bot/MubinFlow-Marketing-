@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { briefOfBook } from "./social-ports";
+import { giveFacts } from "../../../tools/lib/client-dossier.mjs";
+import { storeOlder } from "./client-profile";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { filesIn, loadTools, type OrderDeps,
@@ -166,7 +168,9 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const ask = env.MARKETING_SEARCH_OUT
     ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
-    out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h) }),
+    out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h),
+    profile: async (c) => (await giveFacts(pgRecords(h.db, h.time.iso), c,
+      { older: storeOlder(h.ports.store) })).block }),
   open: openSearch(h) } : undefined;
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);

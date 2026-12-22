@@ -6,6 +6,7 @@ import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingSiteFinding,
 } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
+import type { MarketingDossierPort } from "./intake-chat-profile";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import type { MarketingTurnFile } from "./intake-chat-facts";
 import type {
@@ -42,6 +43,8 @@ export type MarketingIntakeAgentInput = {
   positioning?: MarketingIntakeChatState["positioning"];
   /** The social order's own topics (SOC-03); absent for others. */
   social?: MarketingSocialGuide;
+  /** What the client's profile holds (4zq): never asked again. */
+  profile?: string;
 };
 
 /** The agent that holds the chat: the talk so far in, a turn out. */
@@ -78,6 +81,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   /** Reads the client's pages and the market before the brief is
    * written (4ze); without it the chat writes from the client alone. */
   research?: MarketingPositioningResearcher;
+  /** The client's one profile (4zq): read at the start, filed after. */
+  profile?: MarketingDossierPort | undefined;
   /** Tries the agent gets for one reply before it is refused. */
   tries?: number };
 

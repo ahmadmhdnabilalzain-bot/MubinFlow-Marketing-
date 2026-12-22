@@ -12,6 +12,7 @@ import { changeListText } from './change-list.mjs';
 import { ambitionOf } from './ambition-gate.mjs';
 import { orderHistory } from './client-history.mjs';
 import { bookFromFolder, wishContext } from './client-wishes.mjs';
+import { orderProfileBlock } from './client-dossier.mjs';
 import { lessonContext } from './lesson-context.mjs';
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
@@ -114,6 +115,7 @@ export function orderContext(order, opts = {}) {
     + 'received, its results and the bar to beat; never repeat it): '
     + `${p.history}\nSector patterns (the only values of a concept's `
     + `\`sectorPattern\`): ${p.patterns}\n${wishesOf(order)}`
+    + `${orderProfileBlock(order, { room: 12_000 }).trim()}\n`
     + `${lessonContext(serviceFolder(), 'website')}[END DATA]`;
 }
 

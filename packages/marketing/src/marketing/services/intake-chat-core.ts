@@ -10,6 +10,9 @@ import {
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
 import {
+  marketingProfileKeep, marketingProfileShown,
+} from "./intake-chat-profile";
+import {
   marketingDistinctFiles, marketingFactsText, marketingTurnFiles,
   marketingUploadFaults, type MarketingTurnFile,
 } from "./intake-chat-facts";
@@ -176,6 +179,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
       if (!w.ok) return marketingRefuse("store-failed", w.message);
     }
+    await marketingProfileKeep(d.profile, next);
     return keep(next);
   }
 
@@ -193,11 +197,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const r: Run = { cur: st0, notice: st0.notice, sa: sw, wrong: 0,
       bad: [] };
     const files = marketingTurnFiles(st0);
+    const known = await marketingProfileShown(d.profile, st0);
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       const input: MarketingIntakeAgentInput = inputOf(r.cur, r.notice,
-        r.sa);
+        r.sa, known);
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
         r.notice = `the agent failed: ${t.message}`.slice(0, 400);

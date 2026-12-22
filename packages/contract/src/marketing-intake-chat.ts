@@ -120,7 +120,9 @@ export const MarketingIntakeChatState = z.strictObject({
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */
   prefilled: z.record(marketingData(40), z.enum(["sign-up",
-    "site-study"])).optional(),
+    "site-study", "profile"])).optional(),
+  /** The product of the client this order is for (4yy, 4zq). */
+  product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).default([]),
   /** The style direction the client picked when it named no sites. */

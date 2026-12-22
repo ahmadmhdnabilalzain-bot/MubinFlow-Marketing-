@@ -47,6 +47,8 @@
   "guidelinesOrdered": false,
   "sector": "software",
   "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
+  "profile": { "file": "jobs/mubinflow-ae-site/client-profile.json",
+    "client": "mubinflow" },
   "client": "mubinflow-ae-site",
   "signed": [
     "assessment-website",

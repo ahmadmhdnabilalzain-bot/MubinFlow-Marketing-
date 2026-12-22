@@ -13,6 +13,7 @@ import {
   type MarketingIntakeService, type MarketingIntakeUpload,
   type MarketingSignedIntake,
 } from "@payroll/contract";
+import { marketingPrefillFromProfile } from "./intake-chat-profile";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatCore } from "./intake-chat-core";
 import {
@@ -46,7 +47,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   return {
     /** Opens the chat of an order; the agent speaks first. */
     async start(i: { client: string; order: string;
-      service: MarketingIntakeService }) {
+      service: MarketingIntakeService; product?: string | undefined }) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       if ((await load(marketingChatRef(i.client, i.service))).ok) {
@@ -57,13 +58,15 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         i.service, at);
       const st0 = MarketingIntakeChatState.parse({ client: i.client,
         order: i.order, service: i.service, status: "open",
+        ...(i.product ? { product: i.product } : {}),
         scenario: null, ready: false, turns: [], floor: pre.floor,
         ...(Object.keys(pre.prefilled).length > 0
           ? { prefilled: pre.prefilled } : {}),
         brief: {}, briefVersion: 0, uploads: [], study: null,
         startedAt: at });
-      const first = pre.site === null ? st0
-        : await surveyed(st0, pre.site, at);
+      const begun = await marketingPrefillFromProfile(d.profile, st0, at);
+      const first = pre.site === null ? begun
+        : await surveyed(begun, pre.site, at);
       return advance({ ...first, scenario: marketingChatScenario(first) });
     },
     /** The client says something; the agent answers. */
@@ -95,7 +98,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const ups: MarketingIntakeUpload[] = [];
       for (const f of files) {
-        const up = await keepFile(d, client, f, at);
+        const up = await keepFile(d, client, f, at, held.record);
         if (!up.ok) return up;
         ups.push(up.upload);
       }
@@ -201,7 +204,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
 }
 
 async function keepFile(d: MarketingIntakeChatDeps, client: string,
-  f: { name: string; bytes: Uint8Array }, at: string) {
+  f: { name: string; bytes: Uint8Array }, at: string,
+  st: MarketingIntakeChatState) {
   const name = marketingChatClean(f.name) || "file";
   const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
   const put = await d.ports.files.put(client, { purpose: "other",
@@ -209,6 +213,10 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
   if (!put.ok) return marketingRefuse("upload-refused", put.message);
   const r = d.reader ? await d.reader({ bytes: f.bytes, extension: ext,
     purpose: "other" }).catch(() => null) : null;
+  // the whole document becomes a fact sheet in the profile (4zq)
+  await d.profile?.file?.(client, { name, bytes: f.bytes, ref: put.ref,
+    text: r?.ok ? r.text : "", order: st.order, service: st.service,
+    product: st.product });
   const upload: MarketingIntakeUpload = { name, ref: put.ref,
     read: r?.ok === true, at,
     summary: r?.ok ? summaryOf(r.text) : "" };

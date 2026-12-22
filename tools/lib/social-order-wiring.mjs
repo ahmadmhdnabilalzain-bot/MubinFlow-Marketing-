@@ -13,6 +13,7 @@ import { loopWriter } from './social-loop.mjs';
 import { designerAgent } from './social-layout-agent.mjs';
 import { catalogueSummary } from './social-motion.mjs';
 import { filesOfOrder } from './social-motion-files.mjs';
+import { briefWithProfile } from './client-dossier.mjs';
 import { briefForAll, commentPorts }
   from './social-comment-ports.mjs';
 
@@ -70,12 +71,13 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
         'languages', 'positioning']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
-  const briefOf = briefForAll(records, async (c, o) => briefWithBrand(
-    records, c, o, await signed(c, o)));
+  // every seat of a piece reads the client's one profile (4zq)
+  const briefOf = briefForAll(records, async (c, o) => briefWithProfile(
+    records, c, await briefWithBrand(records, c, o, await signed(c, o))));
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const said = commentPorts({ records, ask: claudeAsk, briefOf, base,
-    jobsRoot, jobOf: jobName, ...(capUsd === undefined ? {} : { capUsd }) });
+    jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
     // client memory is on for every real order (rule 4vy)

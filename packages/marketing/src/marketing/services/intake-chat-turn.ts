@@ -33,8 +33,10 @@ export const stamp = async (p: ChatPorts) => {
 };
 
 export const inputOf = (st: MarketingIntakeChatState, notice?: string,
-  social?: MarketingSocialAnswers): MarketingIntakeAgentInput => ({
-  state: st, ...(social ? { social: marketingSocialGuide(social) } : {}),
+  social?: MarketingSocialAnswers, profile?: string):
+MarketingIntakeAgentInput => ({
+  state: st, ...(profile ? { profile } : {}),
+  ...(social ? { social: marketingSocialGuide(social) } : {}),
   floorMissing: marketingChatMissing(st),
   prefilled: Object.entries(st.prefilled ?? {}).map(([field, source]) =>
     ({ field, value: st.floor[field]?.value ?? "", source })),
