@@ -104,13 +104,13 @@ export function parseRecord(text) {
   }));
 }
 
-// Keeps what a file holds from before this log begins (an earlier session,
-// or the recovered part), so a refresh never loses it.
-function keepEarlier(old, blocks, logStart) {
-  const key = (b) => `${b.who}\n${b.body.replace(/\s+/g, ' ')}`;
+// Keeps every block a file already holds, so a day is never rewritten
+// shorter: the recovered part and an earlier session's log may be gone.
+function keepHeld(old, blocks) {
+  const key = (x) => `${x.who} ${x.when} ${x.body.replace(/\s+/g, '')}`;
   const have = new Set(blocks.map(key));
-  const kept = old.filter((b) => b.when <= logStart && !have.has(key(b)));
-  return [...kept, ...blocks].sort((a, b) => a.when.localeCompare(b.when));
+  const kept = old.filter((x) => !have.has(key(x)));
+  return [...kept, ...blocks].sort((x, y) => x.when.localeCompare(y.when));
 }
 
 function header(day) {
@@ -131,11 +131,11 @@ const render = (day, blocks) => [header(day), ...blocks.map((b) =>
 const baseOf = (out) => out
   .replace(/(-\d{4}-\d\d-\d\d(-evening)?)?\.md$/, '');
 
-function writeDay(file, day, blocks, logStart, scrub) {
+function writeDay(file, day, blocks, scrub) {
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   const old = parseRecord(before)
     .map((b) => ({ ...b, body: wrap(scrub(b.body)) }));
-  const all = keepEarlier(old, blocks, logStart);
+  const all = keepHeld(old, blocks);
   const text = render(day, all);
   if (text !== before) fs.writeFileSync(file, text);
   const count = (who) => all.filter((b) => b.who === who).length;
@@ -143,16 +143,20 @@ function writeDay(file, day, blocks, logStart, scrub) {
     written: text !== before };
 }
 
-// Days wholly before the log's first day are the recovered "evening" files.
+// A day wholly before the log's first day is a recovered "evening" file,
+// unless the day already has a file of its own.
+function dayFile(out, day, logStart) {
+  const plain = `${baseOf(out)}-${day}.md`;
+  const early = day < logStart.slice(0, 10) && !fs.existsSync(plain);
+  return early ? `${baseOf(out)}-${day}-evening.md` : plain;
+}
+
 export function writeRecord(messages, out, logStart, scrub) {
   const days = Map.groupBy(messages.map((m) => toBlock(m, scrub)),
     (b) => b.when.slice(0, 10));
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-  return [...days].map(([day, blocks]) => {
-    const tail = day < logStart.slice(0, 10) ? '-evening' : '';
-    const file = `${baseOf(out)}-${day}${tail}.md`;
-    return writeDay(file, day, blocks, logStart, scrub);
-  });
+  return [...days].map(([day, blocks]) =>
+    writeDay(dayFile(out, day, logStart), day, blocks, scrub));
 }
 
 function parseArgs(argv) {

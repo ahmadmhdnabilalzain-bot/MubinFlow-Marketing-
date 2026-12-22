@@ -122,6 +122,22 @@ test('a refresh keeps the recovered and earlier part', async () => {
     .map((b) => b.body), ['recovered', 'first', 'next', 'new account']);
 });
 
+test('a day is never rewritten shorter', async () => {
+  const gap = [{ who: 'Owner', at: at('23:00:00', '21'), text: 'late' }];
+  const rows = [lead('one', '01:00:00'), owner('two', '02:00:00'),
+    lead('three', '03:00:00')];
+  const first = await run(rows, { gap });
+  const less = await run([rows[0], lead('four', '04:00:00')],
+    { dir: first.dir });
+  assert.deepEqual(parseRecord(less.files['chat-2026-12-22.md'])
+    .map((b) => b.body), ['one', 'two', 'three', 'four']);
+  assert.equal(less.files['chat-2026-12-21-evening.md'],
+    first.files['chat-2026-12-21-evening.md']);
+  const again = await run([rows[0]], { dir: first.dir });
+  assert.equal(again.files['chat-2026-12-22.md'],
+    less.files['chat-2026-12-22.md']);
+});
+
 test('same input, same output; old days are not rewritten', async () => {
   const rows = [owner('old', '23:00:00', '21'), lead('new', '01:00:00')];
   const first = await run(rows);
