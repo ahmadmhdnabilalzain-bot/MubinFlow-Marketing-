@@ -54,11 +54,12 @@
  {
   "id": "4vn",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/ledger-map.test.mjs"
+   "tools/ledger-scope.test.mjs: the real doors",
+   "tools/door-split.test.mjs: ceilings once switched"
   ],
-  "why": "door split per service by W-DOOR-SPLIT"
+  "why": "doors carry own-service cards only; audit is lead conduct"
  },
  {
   "id": "4vo",
@@ -306,9 +307,13 @@
  {
   "id": "4wm",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-SOCIAL-CALENDAR builds 72 h floor, 24 h month, preview"
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/social-month.test.ts: 24 h, 48 h",
+   "apps/web/tests/month-plan.test.tsx: caption, hashtags, date",
+   "packages/worker-service/tests/social-calendar.test.ts: floor"
+  ],
+  "why": "24 h month, preview, clock; 72 h floor replaced by 4xa"
  },
  {
   "id": "4wn",
@@ -323,9 +328,13 @@
  {
   "id": "4wo",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-CAPACITY sizes for 1-2 clients a day on today's set-up"
+  "grade": "enforced",
+  "evidence": [
+   "tools/capacity.test.mjs: a full queue",
+   "apps/web/tests/social-capacity.test.ts: a crowded queue",
+   "packages/worker-service/tests/social-month.test.ts: first day"
+  ],
+  "why": "a queue that cannot make it moves the day and refuses"
  },
  {
   "id": "4wp",
@@ -351,11 +360,11 @@
  {
   "id": "4ws",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/connect-zernio/src/index.ts"
+   "tools/publisher-one.test.mjs: 4ws"
   ],
-  "why": "publishing goes only through the Zernio port"
+  "why": "one publisher: the Zernio port; no other vendor dependency"
  },
  {
   "id": "4wt",
