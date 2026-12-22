@@ -16,8 +16,9 @@ const STILL = `${PHONE},(min-width:64rem) and (prefers-reduced-motion:`
 const at = (media, f) => (f?.webp ? source(` media="${media}"${shape(f)}`,
   [f.webp].flat(), '100vw') : '');
 
-/** The screen's picture: on a phone its twin, else its detail, which
- * `media` may also ask for; else its whole rows. Every source is written
+/** The screen's picture: where `media` matches (a phone, or a narrow
+ * column) its phone twin, else its detail; else its whole rows.
+ * Every source is written
  * here and closed, so the picture step adds no picture inside. */
 export function shot(s, alt, media) {
   const row = s.rows ?? s;
@@ -26,8 +27,7 @@ export function shot(s, alt, media) {
   const wide = row.webp ? source('', row.webp, '(max-width: 63.99rem) '
     + '100vw, 60vw') : '';
   return `<div class="tr-shot"><div class="tr-face"><picture>${
-    at(PHONE, s.phone)}${at(media, s.detail)}${wide}${img
-  }</picture></div></div>`;
+    at(media, s.phone ?? s.detail)}${wide}${img}</picture></div></div>`;
 }
 
 function item(g, p, id, { media, note }) {

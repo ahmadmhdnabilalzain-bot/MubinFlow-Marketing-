@@ -94,6 +94,13 @@ margin:-11.26% 0 0;margin-inline-start:-40.57%}
 .st-stack [data-screen=broker-home] img{inline-size:245.23%;
 margin-block-start:-25.07%;margin-inline-start:-40.87%}
 }
+/* a phone twin is the screen as a phone lays it out, shown whole: the
+front card takes the twin's own shape */
+@media(max-width:40rem){
+.st-a .st-stack:has(picture>source[media]){aspect-ratio:1/1.452}
+.st-stack [data-screen] picture:has(>source[media]) img{inline-size:100%;
+margin:0;mask-image:none}
+}
 @media(min-width:40rem) and (max-width:63.99rem){
 .st-grid{grid-template-columns:1fr 1fr;column-gap:2rem}
 .st-words{grid-column:1/-1;inline-size:100%;max-inline-size:36rem;

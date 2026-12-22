@@ -105,11 +105,12 @@ test('a detail’s four sides cross nothing', async () => {
   assert.ok(flat([b.left + b.width - 2], down), 'right');
 });
 
-test('a phone is handed the twin first, before the detail', () => {
+test('a phone is handed the twin in place of the detail', () => {
   const s = { ...screen('a'), phone: { src: 'a-phone.png', w: 1290, h: 1000,
     webp: [{ src: 'a-phone.webp', w: 1290 }] } };
   const html = tour(group(['a']), 0, { ...p(['a']), screens: { a: s } });
-  assert.ok(html.indexOf('a-phone.webp') < html.indexOf('a-detail.webp'));
+  assert.match(html, /a-phone\.webp/);
+  assert.doesNotMatch(html, /a-detail\.webp/);
   assert.match(html, /media="\(max-width:40rem\)" width="1290"/);
 });
 

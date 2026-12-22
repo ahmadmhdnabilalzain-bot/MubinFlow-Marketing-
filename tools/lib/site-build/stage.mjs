@@ -5,6 +5,7 @@
 // missing field stops the build.
 import fs from 'node:fs';
 import { nameLines } from './names.mjs';
+import { phoneFirst } from './pages/panel.mjs';
 import { esc, tagOf } from './html.mjs';
 
 /** The first screen's one script: a mouse moves the stacks' depth. */
@@ -47,11 +48,15 @@ const WHOLE = new Set(['marketing-concepts']);
 const taken = (id, s) => (WHOLE.has(id) && /-cut\./.test(s.src)
   ? { src: s.src.replace('-cut.', '.'), w: 2000, h: 1250 } : s);
 
-// the first screen is above the fold: nothing in it waits to load
-const shot = (id, s, alt, front) => `<figure class="st-card" data-screen="${
-  esc(id)}"><img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
-  esc(alt)}" data-sizes="${sizesOf(id)}"${
-  front ? ' fetchpriority="high"' : ''}></figure>`;
+// the first screen is above the fold: nothing in it waits to load. A phone
+// is handed the front screen's own phone twin.
+const shot = (id, s, alt, front) => {
+  const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
+    esc(alt)}" data-sizes="${sizesOf(id)}"${
+    front ? ' fetchpriority="high"' : ''}>`;
+  return `<figure class="st-card" data-screen="${esc(id)}">${
+    front ? phoneFirst(s, img) : img}</figure>`;
+};
 
 const word = (v, lang, cls) => (v?.[lang]
   ? `<p class="${cls}">${esc(v[lang])}</p>` : '');

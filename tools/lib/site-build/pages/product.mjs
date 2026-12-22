@@ -11,7 +11,7 @@ import { wordsOf } from './words-of.mjs';
 import { productOf } from './product-facts.mjs';
 
 /** The scene compositions, in turn, each page its own; a section with
- * two screens always sets them as an offset pair. */
+ * two screens always sets them as an offset pair, three as a row. */
 export const SCENES = { desk: ['full', 'bleed', 'pair'],
   window: ['full', 'side'] };
 
@@ -26,7 +26,8 @@ function action(call, lang, href, event) {
 /** `s`: { nodes, ids, i, p, lang, ctx } */
 function scene({ nodes, ids, i, p, lang, ctx }) {
   const turns = p.window ? SCENES.window : SCENES.desk;
-  const kind = ids.length > 1 ? 'pair' : turns[i % turns.length];
+  const many = ids.length > 2 ? 'trio' : 'pair';
+  const kind = ids.length > 1 ? many : turns[i % turns.length];
   // beside the words a screen is shown for all it holds
   const variant = kind === 'side' ? 'tall' : 'rows';
   // st-card: the home page's turn motion, from the opening's own angle
@@ -58,7 +59,7 @@ export function questions(faq, lang) {
 
 /** Which screens stand where. A desk shows the signed ones and its
  * scenes come back to them; with further captures the scenes take those
- * first, two at most each, and leave the desk's large screen to the
+ * first, three at most each, and leave the desk's large screen to the
  * opening. A window opens on the signed two, the first section's in
  * front, and each section holds one screen. */
 export function placed(p, sections) {
@@ -66,7 +67,7 @@ export function placed(p, sections) {
   const paired = pairScreens(sections, more ? p.screens.slice(1)
     : p.screens);
   if (!p.window) return { opening: p.screens,
-    scenes: more ? paired.map((ids) => ids.slice(0, 2)) : paired };
+    scenes: more ? paired.map((ids) => ids.slice(0, 3)) : paired };
   const scenes = paired.map((ids) => ids.slice(0, 1));
   const front = scenes[0]?.[0];
   const signed = (p.signed ?? []).filter((id) => p.screens.includes(id));

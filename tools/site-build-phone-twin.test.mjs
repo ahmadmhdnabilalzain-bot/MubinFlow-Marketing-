@@ -9,6 +9,8 @@ import { createRequire } from 'node:module';
 import { focusScreens } from './lib/site-build/pages/focus.mjs';
 import { panel, phoneFirst, whole } from './lib/site-build/pages/panel.mjs';
 import { placed } from './lib/site-build/pages/product.mjs';
+import { stageHero } from './lib/site-build/stage.mjs';
+import { shot as tourShot } from './lib/site-build/stage-tour.mjs';
 import { productOf } from './lib/site-build/pages/product-facts.mjs';
 import { screenAssetsOf } from './lib/preview-screens.mjs';
 
@@ -87,4 +89,42 @@ test('further captures stand beside the sections, not on the desk', () => {
   const at = placed(p, sections);
   assert.equal(at.opening[0], 'broker-home');
   assert.deepEqual(at.scenes, [['broker-quotes'], ['client-claims']]);
+});
+
+test('the first screen hands a phone the front screen’s twin only', () => {
+  const g = { product: { en: DESK }, live: {}, note: {}, action: {},
+    screens: ['broker-home', 'client-claims'] };
+  const html = stageHero([{ k: 'h1', t: 'T' }], { lang: 'en', links: ['/a'],
+    first: { groups: [g] },
+    screens: { 'broker-home': shot, 'client-claims': shot } });
+  assert.equal(html.match(/p\.webp/g).length, 1);
+  assert.match(html, /data-screen="broker-home"><picture>/);
+  assert.match(html, /data-screen="client-claims"><img/);
+  const css = fs.readFileSync('tools/lib/site-build/stage.css', 'utf8');
+  assert.match(css, /max-width:40rem[\s\S]*aspect-ratio:1\/1\.452/);
+});
+
+test('a narrow column reads the twin, so no card is left out', () => {
+  const media = '(max-width:40rem),(prefers-reduced-motion:reduce)';
+  const html = tourShot({ ...shot, rows: shot }, 'A', media);
+  assert.ok(html.includes(`<source media="${media}" width="9"`));
+  assert.match(html, /p\.webp/);
+  assert.doesNotMatch(html, /d\.webp/);
+});
+
+test('three screens for one section stand as a row of three', () => {
+  const p = { screens: ['broker-home', 'company-fleet', 'company-medical',
+    'client-claims'], extra: ['broker-quotes'] };
+  p.screens.push('broker-quotes');
+  const at = placed(p, [[{ t: 'How does a quote become a policy?' }],
+    [{ t: 'What do your clients see?' }]]);
+  assert.deepEqual(at.scenes, [['broker-quotes'],
+    ['client-claims', 'company-fleet', 'company-medical']]);
+});
+
+test('the header keeps one line; a long tour name has its own', () => {
+  const read2 = (f) => fs.readFileSync(`tools/lib/site-build/${f}`, 'utf8');
+  assert.match(read2('base.css'), /max-width:56rem\)\{\n\.top \.wrap/);
+  assert.match(read2('scenes.css'),
+    /\.tr-held \.tr-head \.st-name\{flex-basis:100%\}/);
 });
