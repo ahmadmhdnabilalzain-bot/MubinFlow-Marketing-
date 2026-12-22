@@ -87,8 +87,9 @@ export function claimGeneration(cfg, job, root) {
   const stem = `${step.artifact}-${step.step}`;
   // one order id names one folder: no path of its own
   if (!/^[\w-]+$/.test(ctx.order)) return null;
-  const dirs = [path.join(root ?? ROOT, 'jobs', ctx.order, 'lifts'),
-    ctx.runsDir];
+  // the order's own folder can be the job's: one claim, not two
+  const dirs = [...new Set([path.join(root ?? ROOT, 'jobs', ctx.order,
+    'lifts'), ctx.runsDir].map((d) => path.resolve(d)))];
   step.version = versionOf(dirs, stem);
   const e = (cfg.reviewHold?.lifts ?? []).find((x) => names(x, step)
     && ledgerSays(x.ledger, x.words, root));
