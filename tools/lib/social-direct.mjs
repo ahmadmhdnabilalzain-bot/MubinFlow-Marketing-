@@ -21,13 +21,25 @@ const MEND = 'The last reference picture is the chosen take of this very '
   + 'change what the description says. The main person is the person of '
   + 'the first two references, not the one in the chosen take. ';
 
+const TAKE = /^[0-9a-f]{12}$/;
+const NONE = { words: '', refs: [] };
+
 /** A take the direction chose to mend: it rides with the cover's next
- * take as its composition. `dir` is the job's folder. */
-export function mendOf(w, dir) {
+ * take as its composition. `dir` is the job's folder. An id that is not
+ * a take's, or a picture that is not there, is no chosen take: a fresh
+ * picture is made and the reason logged; the order never stops on it. */
+export function mendOf(w, dir, log = console.warn) {
   const id = w.design?.base;
-  if (!id) return { words: '', refs: [] };
+  if (id === undefined) return NONE;
+  const file = typeof id === 'string' && TAKE.test(id)
+    && path.join(dir, 'people', `${id}.png`);
+  if (!file || !fs.existsSync(file)) {
+    log(`no chosen take (${JSON.stringify(id)}): ${file
+      ? 'its picture is not there' : 'not a take id'}; a new one is made`);
+    return NONE;
+  }
   return { words: MEND, refs: [{ label: 'chosen-take',
-    bytes: fs.readFileSync(path.join(dir, 'people', `${id}.png`)) }] };
+    bytes: fs.readFileSync(file) }] };
 }
 
 /** What the picture step needs for monitors: the screens and the seer. */
@@ -118,7 +130,7 @@ async function seatAsk() {
  * review of the loop is held or no sound answer comes. */
 export async function directStep({ w, review, brief, brand, door, c, o, id,
   ask, base }) {
-  if (base && !/^[0-9a-f]{12}$/.test(base)) throw new Error('a chosen '
+  if (base && !TAKE.test(base)) throw new Error('a chosen '
     + 'take is named by its id');
   if (!review?.trim()) throw new Error('a direction needs its review');
   if (!w.design?.copy) throw new Error(`${id} has no kept design`);

@@ -284,7 +284,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const designed = async (c, o, w0, asked, id = 'p1', idea = '',
     locked = false, words = false) => {
-    const own = (x) => lay ? leftToDesigner(x) : x;
+    const base = fs.existsSync(sidecar(c, o, id))
+      ? written(c, o, id).design?.base : undefined;
+    const own = (x) => lay ? leftToDesigner(x, base) : x;
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
     let cur = own(w0.design ? { ...w0,
@@ -454,7 +456,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       && !refusedFaults(set.said, old, set.passed).length;
     if (resumed) {
       const w = questionedFaults(request, old).length
-        ? await designed(c, o, old, request, p.id) : leftToDesigner(old);
+        ? await designed(c, o, old, request, p.id)
+        : leftToDesigner(old, old.design?.base);
       return { old, w, resumed };
     }
     // the client's words first; then, for a piece written again, the idea
