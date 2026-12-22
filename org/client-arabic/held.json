@@ -50,18 +50,18 @@
    ]
   },
   "social": {
-      "month.learnt": "What we have learnt about how you like things",
-      "direction.title": "Pick the idea for this campaign",
+      "month.learnt": ["What we have learnt about how you like things"],
+      "direction.title": ["Pick the idea for this campaign"],
       "direction.lead": [
         "Choose one before we design anything. ",
         "Every post will follow it."
       ],
-      "direction.pick": "Our pick",
-      "direction.choose": "Use this one",
-      "direction.other": "Or tell us what you would rather",
-      "direction.send": "Send",
-      "direction.chosen": "The idea of this campaign",
-      "learnt.title": "What we have learnt about how you like things",
+      "direction.pick": ["Our pick"],
+      "direction.choose": ["Use this one"],
+      "direction.other": ["Or tell us what you would rather"],
+      "direction.send": ["Send"],
+      "direction.chosen": ["The idea of this campaign"],
+      "learnt.title": ["What we have learnt about how you like things"],
       "learnt.lead": [
         "We keep these for all your work. ",
         "Remove any line that is not right."
@@ -71,10 +71,10 @@
         "When you tell us what you like, it appears here."
       ],
       "learnt.said": ["You said on {day}: ", "{words}"],
-      "learnt.remove": "Remove",
-      "learnt.facts": "About your business",
-      "learnt.right": "That is right",
-      "learnt.confirmed": "Confirmed",
+      "learnt.remove": ["Remove"],
+      "learnt.facts": ["About your business"],
+      "learnt.right": ["That is right"],
+      "learnt.confirmed": ["Confirmed"],
       "lines.direction-choose": [
         "Before we design anything, pick the idea for this campaign. {list} ",
         "We would pick number {pick}. Tap one, or tell us what you would ",
