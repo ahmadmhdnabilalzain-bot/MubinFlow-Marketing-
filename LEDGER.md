@@ -4661,8 +4661,8 @@ The owner's words are in
   this and make sure that the agents are using always the pool whenever
   it's needed. They don't improvise on such things." Rule: no agent of
   the app makes or judges work on its own guess where the pool holds a
-  guide: the guide for that work is handed over by code, the call is
-  refused without it, and the work says which guide it followed.
+  guide: the guide for that work is handed over by code, the work says
+  which guide it followed (a missing guide: see 4zo).
 - **4zm** (2026-12-22) Owner: "I don't mind if you use Muse 2 as well,
   and even Flux 3.1 for images ... why I said Nano Banana first, because
   especially with images related to websites, Nano Banana 3 generates the
@@ -4681,3 +4681,10 @@ The owner's words are in
   the storyline, hooks and stuff like that should be triggered. Every
   action should trigger something." Rule: knowledge is handed over by
   the action in hand, whatever the service ordered.
+- **4zo** (2026-12-22) Owner: "We cant stop the work if the agent didnt
+  find a referral in the pool, thats why he need find a solution or you
+  know audit whatever is missing and make sure it never happens". Rule,
+  which corrects 4zl: a missing guide never stops an order. The agent
+  takes the nearest guides, researches what they lack, and works from
+  that; the gap is recorded, checked and put into the pool, so the next
+  order finds it. Only our own tests are strict before a release.

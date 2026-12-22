@@ -1024,5 +1024,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "each action opens the guides written for it"
+ },
+ {
+  "id": "4zo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a missing guide is researched, used, recorded and filed"
  }
 ]

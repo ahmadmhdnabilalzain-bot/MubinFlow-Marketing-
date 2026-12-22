@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T19:35Z (lead)
+Updated: 2026-12-22T19:55Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zn).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zo).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 19:35Z)
+## Current state (22 December, 19:55Z)
 
 - 4zi, 4zj: people in our pictures look fake to the owner; his bar is a
   short video he sent. Cause: no code read the pool's picture guides, and
@@ -34,7 +34,8 @@ Rule 4uw: push this file at least every 30 minutes while work runs.
   cast, reference views, person on file, scenes on the best of Nano Banana 3,
   Flux 3.1 and Muse Image 2 (4zm), films on Muse Video 2; one film test.
 - claude/w-pool-use (worktree wt-pool): knowledge is opened by the
-  action in hand, not by the service ordered (4zl, 4zn). No
+  action in hand, not by the service ordered (4zl, 4zn); a missing guide is
+  researched, used, recorded and filed, never a stop (4zo). No
   picture of a person is paid for elsewhere until it is joined.
 - w-blocks is joined (df525b674).
 - Joined since: w-site-frame, w-join-5, w-limits-3. A join left a name
