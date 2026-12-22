@@ -68,6 +68,43 @@ describe("marketingArabicApproved", () => {
       expect(marketingArabicRecordPasses(r.record, r.lines)).toBe(false);
     });
 
+  it("takes the meaning a reader asked for, though the words differ",
+    async () => {
+      // 22 December: the editor asked for a missing clause, the word
+      // comparison refused it twice, and the paid text was lost
+      const lines = [{ id: "a", en: "Most business software is sold in "
+        + "separate modules.",
+      ar: "للتسويق جوانب كثيرة، ولتسويقكم نظام واحد يجمعها." }];
+      const asked = "تُباع معظم برامج الأعمال في وحدات منفصلة.";
+      const { p, writer } = run({ lines, editor: [failing("a", asked),
+        PASS], writer: [rewrite("a", asked)] });
+      const r = await p;
+      expect(r.approved).toBe(true);
+      expect(r.lines[0]!.ar).toBe(asked);
+      expect(writer.asked).toHaveLength(1);
+    });
+
+  it("still holds a line with no English to the reader's own words",
+    async () => {
+      const lines = [{ id: "a",
+        ar: "لا نشارك بياناتكم مع أي طرف آخر دون موافقتكم." }];
+      const flipped = "نشارك بياناتكم مع أي طرف آخر دون موافقتكم.";
+      const { p } = run({ lines, editor: [failing("a")],
+        writer: [rewrite("a", flipped)] });
+      expect((await p).approved).toBe(false);
+    });
+
+  it("puts the right-to-left mark itself before a Latin name", async () => {
+    const lines = [{ id: "a", en: "GoDaddy keeps the names of your sites.",
+      ar: "تحفظ GoDaddy أسماء مواقعكم." }];
+    const { p, writer } = run({ lines, editor: [failing("a"), PASS],
+      writer: [rewrite("a", "GoDaddy تحفظ أسماء مواقعكم.")] });
+    const r = await p;
+    expect(r.approved).toBe(true);
+    expect(r.lines[0]!.ar.startsWith("\u200F")).toBe(true);
+    expect(writer.asked).toHaveLength(1);
+  });
+
   it("holds the text after two rewrites that still fail", async () => {
     const { p, writer } = run({ editor: [failing("a")],
       writer: [rewrite("a", "سجّل الدخول إلى حسابك على جودادي مرة أخرى."),
