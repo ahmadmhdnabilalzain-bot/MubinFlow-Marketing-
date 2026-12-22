@@ -57,8 +57,9 @@ export async function vitalsRefusals(rec, orderFile, env = process.env) {
     ignore: (env.LIGHTHOUSE_IGNORE ?? '').split(',').filter(Boolean) });
     return bad.map((m) => `website-build: lab vitals (item 9): ${m}`);
   } catch (e) {
-    return [`website-build: the lab vitals run could not run (${String(
-      e.message).split('\n')[0]}): needs Lighthouse (LIGHTHOUSE_BIN) and `
-      + 'Chromium'];
+    const why = String(e.message).split('\n')[0];
+    return [`website-build: the lab vitals run could not run (${why})${
+      /too busy/.test(why) ? '' : ': needs Lighthouse (LIGHTHOUSE_BIN) and '
+        + 'Chromium'}`];
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }

@@ -911,5 +911,14 @@
    "tools/site-build-pages-gates.test.mjs"
   ],
   "why": "no length of a title or description refuses a finished site"
+ },
+ {
+  "id": "4zc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/client-wording.test.mjs"
+  ],
+  "why": "a client's later wording is read into every page of the build"
  }
 ]

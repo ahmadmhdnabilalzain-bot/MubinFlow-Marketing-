@@ -2045,5 +2045,24 @@
       "at": "2026-12-22T09:24:23.020Z",
       "note": "made, no model judge (4xe); the owner reviews the build"
     }
+  ],
+  "wording": [
+    {
+      "from": {
+        "en": "See complete business systems built for the work you do.",
+        "ar": "شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه."
+      },
+      "to": {
+        "en": "Complete business systems built for the work you do.",
+        "ar": "أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه."
+      },
+      "by": "owner",
+      "said": "Remove the word \"see\"",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    }
   ]
 }

@@ -9,6 +9,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { redirectRules } from './seo-geo-site.mjs';
 
 const run = promisify(execFile);
 // Same bands as packages/site-look/src/vitals.ts (good thresholds);
@@ -43,9 +44,19 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css',
   '.js': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.txt': 'text/plain', '.xml': 'text/xml' };
 
+/** The build's own `_redirects`, which the live host follows. */
+const redirectsOf = (root) => {
+  const f = path.join(root, '_redirects');
+  return new Map(redirectRules(fs.existsSync(f)
+    ? fs.readFileSync(f, 'utf8') : '').map((r) => [r.from, r]));
+};
+
 /** A static server over a build folder; resolves { url, close }. */
 export function serve(root) {
+  const moved = redirectsOf(root);
   const srv = http.createServer((req, res) => {
+    const to = moved.get(req.url.split('?')[0]);
+    if (to) { res.writeHead(to.code, { location: to.to }).end(); return; }
     let p = path.join(root, decodeURIComponent(req.url.split('?')[0]));
     if (!p.startsWith(root)) { res.writeHead(403).end(); return; }
     if (fs.existsSync(p) && fs.statSync(p).isDirectory()) {
@@ -99,17 +110,59 @@ export function medianOf(runs) {
   return out;
 }
 
+// Lighthouse's benchmark index of the mid-tier phone it stands in for:
+// its default slowdown of 4 on the desktop it was set for. A fixed 4 on
+// a slower or busier machine tests a phone nobody owns.
+export const PHONE = 430;
+const NEAR = 1.4;
+
+/** The slowdown that makes a machine of this index that phone. */
+export const slowdownFor = (index) => Math.max(1,
+  Math.round((index / PHONE) * 10) / 10);
+
+/** Whether a reading stood for that phone, not one far slower or
+ * faster: the machine's own speed is read again in every run. */
+export const fairReading = (lhr, cpu) => {
+  const index = lhr.environment?.benchmarkIndex;
+  if (!index) return true;
+  const phone = index / cpu;
+  return phone > PHONE / NEAR && phone < PHONE * NEAR;
+};
+
+const rest = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** A reader that takes fair readings only. A busy machine is waited for
+ * and read again; it is never held against the page. `set` is a
+ * slowdown fixed by the person who runs it. */
+export function fairReader(read, { set, tries = 12, pause = 20_000,
+  wait = rest } = {}) {
+  let cpu = Number(set) || 4;
+  return async (...a) => {
+    for (let n = 0; n < tries; n++) {
+      const lhr = await read(cpu, ...a);
+      if (set || fairReading(lhr, cpu)) return lhr;
+      const { benchmarkIndex: index } = lhr.environment;
+      if (index < PHONE / NEAR) await wait(pause);
+      cpu = slowdownFor(index);
+    }
+    throw new Error('this machine was too busy to read a page\'s speed: '
+      + 'run the step again when it is quieter');
+  };
+}
+
 /** Serves the build, reads each path and returns the problems. */
 export async function checkSiteVitals({ root, paths = ['/'], bin, chrome,
   tmp, runs = 3, cpu, ignore }) {
   const srv = await serve(path.resolve(root));
+  const read = fairReader((slow, address, out) => lighthouse(address,
+    { bin, chrome, out, cpu: slow }), { set: cpu });
   try {
     const e = [];
     for (const p of paths) {
       const all = [];
       for (let n = 0; n < runs; n++) {
         const out = path.join(tmp, `lh-${p.replace(/\W+/g, '_')}-${n}.json`);
-        all.push(await lighthouse(srv.url + p, { bin, chrome, out, cpu }));
+        all.push(await read(srv.url + p, out));
       }
       e.push(...budgetProblems(medianOf(all), p, ignore));
     }

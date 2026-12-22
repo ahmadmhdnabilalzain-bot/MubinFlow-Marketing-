@@ -18,10 +18,10 @@
   Content-Security-Policy: default-src 'none'; script-src 'sha256-02YzCLslJJdLolUmcyB+R2Z8JOt+SRWKNt8j0TkCrqg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300, must-revalidate
 /ar/
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-cbnVj2TaQ6gsg1vfT1saUFoAjqvUNiXxq7hjQKsBuSQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-bp8udBICqxTpdWuJ9ZVguVOGDQIy05u+Cp8hJ3L2kt4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300, must-revalidate
 /ar/index.html
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-cbnVj2TaQ6gsg1vfT1saUFoAjqvUNiXxq7hjQKsBuSQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-bp8udBICqxTpdWuJ9ZVguVOGDQIy05u+Cp8hJ3L2kt4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300, must-revalidate
 /ar/insurance-brokers.html
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
@@ -60,10 +60,10 @@
   Content-Security-Policy: default-src 'none'; script-src 'sha256-02YzCLslJJdLolUmcyB+R2Z8JOt+SRWKNt8j0TkCrqg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300, must-revalidate
 /en/
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-cbnVj2TaQ6gsg1vfT1saUFoAjqvUNiXxq7hjQKsBuSQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-bp8udBICqxTpdWuJ9ZVguVOGDQIy05u+Cp8hJ3L2kt4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300, must-revalidate
 /en/index.html
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-cbnVj2TaQ6gsg1vfT1saUFoAjqvUNiXxq7hjQKsBuSQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-bp8udBICqxTpdWuJ9ZVguVOGDQIy05u+Cp8hJ3L2kt4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300, must-revalidate
 /en/insurance-brokers.html
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'

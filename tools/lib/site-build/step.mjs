@@ -95,17 +95,26 @@ export function loopAsk(ctx, deps) {
 const boardOf = (order) => pictures(order, 'website-design').slice(0, 1)
   .map((f) => ({ name: path.basename(f), bytes: fs.readFileSync(f) }));
 
+/** The business's public name: what visitors, search engines and shared
+ * links read. The order's own id is never one. */
+export const publicName = (order, concept, given) => given
+  ?? order.brand?.name ?? order.names?.en ?? concept.suite?.name;
+
+const NAMELESS = { ok: false, code: 'refused', message: 'website-build: the '
+  + 'order has no public name for the business: file it as names.en',
+faults: ['no public name'] };
+
 /** The whole-site build; the maker's result. `gates`: { check,
  * textCheck, doc, hero }. */
 export async function siteStep(ctx, concept, deps, gates) {
+  const brand = publicName(ctx.order, concept, deps.name);
+  if (!brand) return NAMELESS;
   const out = path.join(dirOf(ctx.file), 'build');
   // an earlier round's pages never pass for this one
   for (const d of [out, `${out}-refused`]) {
     fs.rmSync(d, { recursive: true, force: true });
   }
   fs.mkdirSync(out, { recursive: true });
-  const brand = deps.name ?? ctx.order.brand?.name ?? concept.suite?.name
-    ?? ctx.order.client ?? 'site';
   const started = Date.now();
   const r = await buildSite({ order: ctx.order, concept, read: deps.read,
     differences: gates.differences,

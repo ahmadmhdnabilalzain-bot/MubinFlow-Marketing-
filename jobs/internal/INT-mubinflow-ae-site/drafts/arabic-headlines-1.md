@@ -1,1 +1,2 @@
 VERDICT: pass
+CLEAR F1: «تؤدونه» is spelled correctly. It is the second person plural present of «أدّى» (تؤدّون) with the attached object pronoun ـه, which refers back to «العمل». The hamza on the waw is right after a damma, and the nun stays because the verb is indicative. The suggested «تؤودنه» is not an Arabic word.

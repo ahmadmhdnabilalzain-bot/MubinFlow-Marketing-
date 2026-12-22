@@ -27,6 +27,7 @@ import { approvedCopy, withLegalChanges } from './legal-changes.mjs';
 import { keyFaults } from './text-keys.mjs';
 import { namesOf } from './names.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
+import { withWording } from '../client-wording.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -115,7 +116,8 @@ const preparedScreens = async (out, whole, ids, captures) => typed(
  * origin, brand, hero, board, qa, layout, harden }. */
 export async function buildSite(d) {
   const brief = docOf(d.order, 'website-brief', d.read);
-  const filed = docOf(d.order, 'website-copy', d.read);
+  const filed = withWording(docOf(d.order, 'website-copy', d.read),
+    d.order);
   if (!brief || !filed) return { ok: false, code: 'not-connected',
     faults: ['the order holds no filed website-brief and website-copy'] };
   const legal = withLegalChanges(filed, approvedCopy(d.order));
@@ -140,7 +142,8 @@ export async function buildSite(d) {
     events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }),
-    signedScreen: signedScreenOf(d.concept, copy.firstScreen) };
+    signedScreen: signedScreenOf(withWording(d.concept, d.order),
+      copy.firstScreen) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])], base.captures);

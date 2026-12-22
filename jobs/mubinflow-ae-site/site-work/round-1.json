@@ -1,24 +1,21 @@
 {
- "en/index.html": [],
+ "en/index.html": [
+  "radius-scale: 4 corner radii: 16, 8, 10, 12"
+ ],
  "ar/index.html": [
-  "arabic-body: Arabic line-height 1.3, under 1.6",
-  "arabic-body: Arabic line-height 1.5, under 1.6"
+  "radius-scale: 4 corner radii: 16, 8, 10, 12"
  ],
  "en/insurance-brokers.html": [],
- "ar/insurance-brokers.html": [
-  "arabic-body: Arabic line-height 1.3, under 1.6"
- ],
+ "ar/insurance-brokers.html": [],
  "en/marketing.html": [],
- "ar/marketing.html": [
-  "arabic-body: Arabic line-height 1.3, under 1.6"
- ],
+ "ar/marketing.html": [],
  "en/about.html": [],
- "ar/about.html": [
-  "arabic-body: Arabic line-height 1.3, under 1.6"
+ "ar/about.html": [],
+ "en/contact.html": [
+  "radius-scale: 4 corner radii: 16, 8, 4, 12"
  ],
- "en/contact.html": [],
  "ar/contact.html": [
-  "arabic-body: Arabic line-height 1.3, under 1.6"
+  "radius-scale: 4 corner radii: 16, 8, 4, 12"
  ],
  "en/privacy.html": [],
  "ar/privacy.html": [],

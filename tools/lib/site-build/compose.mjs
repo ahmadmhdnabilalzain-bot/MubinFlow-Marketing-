@@ -53,9 +53,11 @@ async function writeOne(t, ctx, check) {
 const rootUrls = (html) => html.replace(
   /((?:src|href|srcset)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
 
-/** The root address sends a visitor to the English home. */
-function frontDoor(ctx) {
+/** The root address sends a visitor to the English home: the host does
+ * it before any page loads; the page is for a host without that rule. */
+export function frontDoor(ctx) {
   const to = urlOf(ctx.pages[0].files.en);
+  fs.writeFileSync(path.join(ctx.out, '_redirects'), `/ ${to} 301\n`);
   const canon = ctx.origin
     ? `<link rel="canonical" href="${ctx.origin}${to}">\n` : '';
   fs.writeFileSync(path.join(ctx.out, 'index.html'), '<!doctype html>\n'

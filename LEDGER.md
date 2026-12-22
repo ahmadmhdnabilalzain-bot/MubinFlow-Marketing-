@@ -4517,3 +4517,9 @@ The owner's words are in
   counted), reading and access needs, safety, security and privacy, a
   law, or an owner rule. What a writer should aim for is told as an aim
   and never refused. Goes further than 4yi for client work.
+- **4zc** (2026-12-22) Owner, on the home page's headline "See complete
+  business systems built for the work you do.": "Remove the word "see"".
+  Rule: the headline of mubinflow.ae reads "Complete business systems
+  built for the work you do.", the Arabic changed the same way. A
+  client's change to words already approved is filed on the order and
+  read everywhere those words stand; the approved design is kept.

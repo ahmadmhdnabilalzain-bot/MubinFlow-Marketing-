@@ -4,6 +4,7 @@
 // the picked concept. Nothing here is guessed; what is absent stays so.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withWording } from './client-wording.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { currentWords } from './site-current.mjs';
@@ -141,7 +142,8 @@ export function factsOf(order) {
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
     amendments: list(order.amendments).map((a) => a.said),
     host: hostOf(order),
-    concept: concept ? { id: concept.id, headline: headlineOf(concept),
+    concept: concept ? { id: concept.id,
+      headline: headlineOf(withWording(concept, order)),
       message: concept.message, leadBelief: concept.leadBelief,
       centralIdea: concept.centralIdea, layout: list(concept.layout),
       motion: concept.motion, sectorPattern: concept.sectorPattern,
