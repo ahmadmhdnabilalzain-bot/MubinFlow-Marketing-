@@ -17,6 +17,7 @@ import {
 import type { ProdHost } from "./build";
 import { fileCardDocs } from "./card-filing";
 import { ensureJobFolder } from "./job-usage";
+import { toolsHold } from "./outside-tools";
 
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
@@ -93,7 +94,12 @@ WebsiteOrderPorts {
       await fileCards(c, id);
       return s;
     },
-    maySpend: (c, id, step) => of(c).maySpend(c, id, step),
+    maySpend: async (c, id, step) => {
+      // an order waits for a tool this host lacks, never fails on it
+      const why = await toolsHold(h);
+      return why ? { ok: false, reason: why }
+        : of(c).maySpend(c, id, step);
+    },
     run: async (c, id, step, at) => {
       await jobFolder(c, id);
       const r = await of(c).run(c, id, step, at) as { ok: boolean;

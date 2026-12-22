@@ -32,7 +32,8 @@ export type OrderRecord = {
 
 const MAX_STEPS = 12;
 
-const NOT_A_PAYMENT = /^(premake|held-by-read-back|held-by-question)/;
+const NOT_A_PAYMENT =
+  /^(premake|held-by-read-back|held-by-question|missing-tool)/;
 
 /** What differs between one kind of order and another: where its
  * record is kept, its door, and which steps are the client's or paid. */
