@@ -1978,9 +1978,13 @@
  {
   "id": "4ta",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "register: 64 of 150 items are code with a planted fault"
+  "grade": "enforced",
+  "evidence": [
+   "tools/logo-bans.test.mjs",
+   "tools/logo-bans-b.test.mjs",
+   "tools/logo-bans-order.test.mjs"
+  ],
+  "why": "standard carried by every seat; order gate step runs the bans"
  },
  {
   "id": "4tb",

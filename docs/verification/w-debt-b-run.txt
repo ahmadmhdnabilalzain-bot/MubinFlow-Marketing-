@@ -80,3 +80,18 @@ ok 57 - planted: a post that breaks the brand term is refused at every exit of t
 ok 58 - hashtags: a banned tag is repaired by the writer, or the order stops in words (4wm)
 # pass 58
 # fail 0
+## Hand-edit stamp on a copy of the real order
+records 20 stamped 19 marked 0
+website-brief next make and sign-off pass; marked 0
+measurement-plan next make and sign-off pass; marked 0
+website-concept next make and sign-off pass; marked 0
+HAND EDIT website-brief: docs/website-brief.json
+edited: marked 1
+restored: marked 0
+## 4wt floor run, 2026-12-22
+ok 1 - exact asks do not fall (whole pipeline)
+not ok 2 - held-out hard asks of set 2: top-3 recall of at least 85% # TODO th
+  error: 'recall at 3 is 0.7169811320754716'
+# pass 1
+# fail 0
+# todo 1

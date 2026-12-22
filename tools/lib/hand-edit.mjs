@@ -53,8 +53,10 @@ const keyOf = (dir, f) => path.relative(dir, path.resolve(f));
 /** A sign-off or a review reads a file; it did not make it. */
 const reads = (rec) => rec.kind === 'sign-off' || rec.kind === 'review';
 
-/** Marks the latest maker of each file that no longer matches it;
- * `remade` holds the files a record not yet filed is about to claim. */
+/** Marks the latest maker of each file that does not match it now; a
+ * file back at its stamped bytes (git restores it) is not one. What was
+ * ever seen stays in `handEdits`. `remade` holds the files a record not
+ * yet filed is about to claim. */
 function markHandEdits(dir, order, remade = new Set()) {
   const latest = new Map();
   for (const rec of recordsIn(order)) {
@@ -64,11 +66,20 @@ function markHandEdits(dir, order, remade = new Set()) {
     }
   }
   for (const [k, rec] of latest) {
-    if (remade.has(k) || rec.handEdited?.includes(k)
-      || holds(path.resolve(dir, k), rec, k)) continue;
-    rec.handEdited = [...(rec.handEdited ?? []), k];
-    console.log(`HAND EDIT ${rec.artifact}: ${k}`);
+    if (remade.has(k)) continue;
+    const same = holds(path.resolve(dir, k), rec, k);
+    const marked = rec.handEdited?.includes(k) === true;
+    if (same === marked) setMark(rec, k, !same);
   }
+}
+
+function setMark(rec, k, edited) {
+  const rest = (rec.handEdited ?? []).filter((x) => x !== k);
+  rec.handEdited = edited ? [...rest, k] : rest;
+  if (!rec.handEdited.length) delete rec.handEdited;
+  if (!edited) return;
+  rec.handEdits = [...(rec.handEdits ?? []), k];
+  console.log(`HAND EDIT ${rec.artifact}: ${k}`);
 }
 
 function refuseSignOff(order, rec) {
@@ -90,8 +101,10 @@ function stampNew(file, order) {
       .flatMap((r) => r.files.map((f) => keyOf(dir, f)))));
   for (const r of fresh) {
     refuseSignOff(order, r);
-    r.fingerprints = Object.fromEntries(r.files.map((f) =>
-      [keyOf(dir, f), fingerprint(path.resolve(f))]));
+    // a file not there now is not stamped: nothing to compare later
+    r.fingerprints = Object.fromEntries(r.files
+      .map((f) => [keyOf(dir, f), fingerprint(path.resolve(f))])
+      .filter(([, print]) => print !== 'missing'));
   }
 }
 

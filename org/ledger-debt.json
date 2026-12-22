@@ -462,18 +462,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ta",
-  "grade": "missing",
-  "unit": "W-N3",
-  "plan": "logo-bans standard, gates, seat coverage",
-  "files": [
-   "docs/standards/logo-bans.md",
-   "tools/lib/logo-gates.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4tg",
   "grade": "missing",
   "unit": "W-I5",
@@ -684,8 +672,9 @@
   "grade": "partial",
   "unit": "w-retrieval",
   "plan": [
-   "Hybrid keyword and embedding search with rerank; a test",
-   "floors held-out paraphrase top-3 recall at 85 per cent."
+   "Run of 2026-12-22 with the index built: held-out set 2 top-3",
+   "recall is 71.7 per cent against the 85 bar (the floor test is",
+   "todo). Next: a retrieval round to lift it, then drop the todo."
   ],
   "files": [
    "tools/retrieval.test.mjs"

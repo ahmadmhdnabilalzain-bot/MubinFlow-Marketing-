@@ -15,6 +15,7 @@ import { opened } from "./open-client";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
+import { holdOrders } from "./outside-tools";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -85,7 +86,8 @@ JobPorts {
   const f = figuresJobs({ store: h.ports.store, read: (c, i) =>
     h.ports.connector.read(c, i), now: async () => h.time.iso() });
   return { ...unjoinedJobs(), ...studyJobs(h),
-    socialOrders: socialBookPorts(h, social), platforms: f.platforms,
+    socialOrders: holdOrders(h, "social", socialBookPorts(h, social)),
+    platforms: f.platforms,
     posts: f.posts,
     readDay: async (client, platform, day) => {
       await h.queue.enqueue({ client, kind: "daily-read",
