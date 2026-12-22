@@ -34,7 +34,7 @@ export const cutsIn = (text: string): number =>
   [...text.matchAll(CUT)].filter((m) => isCut(m[1]!)).length;
 
 const MONEY = new RegExp("\\b(spent|cost)\\w*\\s*(>=|>)\\s*[\\w.]*"
-  + "(max|cap|limit|ceiling)", "i");
+  + "(max|cap|limit|ceiling)|\\bhold\\([^)]*[\"`](budget|cost)", "i");
 const files = allowed.files as unknown as
   Record<string, [number, keyof typeof allowed.reasons]>;
 
@@ -56,6 +56,7 @@ describe("no silent cut and no money stop (4za)", () => {
   });
 
   it("sees a money stop", () => {
+    expect(MONEY.test('await hold(db, u, "budget: spent")')).toBe(true);
     expect(MONEY.test("if (cost > n.ceiling) return;")).toBe(true);
     expect(MONEY.test("spent + next >= dailyCap")).toBe(false);
     expect(MONEY.test("if (spentMicros >= capMicros) hold();")).toBe(true);

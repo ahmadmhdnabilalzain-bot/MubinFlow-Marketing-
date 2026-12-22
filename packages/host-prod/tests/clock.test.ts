@@ -4,7 +4,6 @@ import { watchPass } from "@payroll/marketing-watch";
 import {
   hostServices, migrateAll, openClient, putPasses, serviceHost, serviceJobs,
 } from "../src";
-import { releaseBudgetHeld } from "../src/budget";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { CLIENT, consents, freshDb, hand, host, post, scriptedX }
   from "./kit";
@@ -67,7 +66,6 @@ describe("one clock", () => {
       }
       await watchPass({ port: h.alerts.port, book: h.alerts.book,
         notifiers: h.alerts.notifiers, now: h.time.iso });
-      await releaseBudgetHeld(h);
       await h.alerts.port.read(h.time.iso());
       const jobs = serviceJobs(h);
       await jobs.startTrendWatch(CLIENT, "2026-12-07");
