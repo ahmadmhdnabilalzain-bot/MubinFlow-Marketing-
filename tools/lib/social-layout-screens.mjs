@@ -2,7 +2,8 @@
 // crop ends on whole cards, and its box takes the crop's own shape, so
 // nothing is sliced at an edge. The designer chooses what is shown and
 // about where; code settles the exact edges.
-import { oneCard, rowsOf, sizeOf, wholeCrop } from './whole-crop.mjs';
+import { isColumn, wholeBand } from './screen-bands.mjs';
+import { oneCard, sizeOf, wholeCrop } from './whole-crop.mjs';
 
 const ID = /^screen:(.+)$/;
 // under this share of its box, a screen is no longer the slide's subject
@@ -24,7 +25,6 @@ function shaped(box, px, words) {
 
 const EDGE = 72; // the document's margin
 const AIR = 64; // between a wordmark and the words under it
-const SLIP = 1.01;
 const LOW = 1350 - 172; // the example label stands under a screen
 
 /** The words' box, moved down where it would crowd a wordmark above. */
@@ -33,21 +33,11 @@ function clear(box, mark) {
   return box.y < top ? { ...box, y: top } : box;
 }
 
-/** The whole cards that fill the box from side to side: a crop too tall
- * for it gives up cards at its foot, one after another. */
-async function filling(file, box, room) {
-  const first = await wholeCrop(file, box);
-  if (!first || !room) return first;
-  const most = first.width * room.h / room.w;
-  if (first.height <= most * SLIP) return first;
-  const rows = await rowsOf(file, first, most);
-  if (rows) return rows;
-  for (let part = 1; part > 0.3; part -= 0.1) {
-    const px = await wholeCrop(file, { ...first,
-      height: Math.round(most * part) });
-    if (px && px.height <= px.width * room.h / room.w * SLIP) return px;
-  }
-  return first;
+/** Whole cards about `box`: a phone screen is cut between its cards and
+ * rows and fills `room` from side to side, a wide one at empty lines. */
+async function whole(file, box, room, [W, H]) {
+  if (!isColumn(W, H)) return wholeCrop(file, box);
+  return wholeBand(file, box, room.h / room.w);
 }
 
 /** The frames of a set that show a screen, laid on one grid: the words
@@ -65,13 +55,30 @@ function onGrid(frames) {
   return frames.map((f) => (shows(f) ? { ...f,
     text: { ...f.text, box, valign, align },
     picture: { ...f.picture, box: { x: box.x, y, w: box.w,
-      h: LOW - y } } } : f));
+      h: LOW - y } } } : f.text?.box ? { ...f,
+    text: { ...f.text, box: clear(f.text.box, f.mark) } } : f));
+}
+
+/** The writer's brief with what each filed screen shows. */
+export const withScreens = (brief, brand) => (brand?.screens?.length
+  ? { ...brief, productScreens: brand.screens.map((s) => s.shows) }
+  : brief);
+export const withoutScreens = ({ productScreens: _, ...brief }) => brief;
+
+/** A frame of words alone among frames that show the product reads as
+ * unfinished: it is sent back. */
+function bare(frames) {
+  const shown = frames.filter((f) => ID.test(f.picture?.source ?? ''));
+  if (shown.length < 2) return [];
+  return frames.flatMap((f, i) => (f.picture ? [] : [`frames[${i}] is `
+    + 'words alone beside frames that show the product: give it the '
+    + 'screen nearest to its words']));
 }
 
 /** `doc` with its screens whole, and what could not be: a fault says
  * which frame, in the designer's terms. */
 export async function wholeScreens(doc, screens, lang) {
-  const faults = [];
+  const faults = bare(doc.frames ?? []);
   const set = onGrid(doc.frames ?? []);
   const frames = await Promise.all(set.map(async (f, i) => {
     const id = ID.exec(f.picture?.source ?? '')?.[1];
@@ -82,18 +89,18 @@ export async function wholeScreens(doc, screens, lang) {
     const { width: W, height: H } = await sizeOf(file);
     const [x, y, w, h] = f.picture.crop ?? [0, 0, 1, 1];
     const left = Math.round(x * W), top = Math.round(y * H);
-    const whole = await filling(file, { left, top,
+    const px0 = await whole(file, { left, top,
       width: Math.min(Math.round(w * W), W - left),
       height: Math.min(Math.round(h * H), H - top) },
-    set.length > 1 ? f.picture.box : null);
-    if (!whole) {
+    f.picture.box, [W, H]);
+    if (!px0) {
       faults.push(`frames[${i}]: the crop of ${id} cuts through its `
         + 'content and no whole part lies near: choose a crop around '
         + 'whole cards');
       return f;
     }
-    const card = await oneCard(file, whole);
-    const px = card ?? whole;
+    const card = await oneCard(file, px0);
+    const px = card ?? px0;
     const box = shaped(f.picture.box, px, f.text?.box);
     const asked = f.picture.box;
     if (box.w * box.h < asked.w * asked.h * SMALL) faults.push(`frames[${

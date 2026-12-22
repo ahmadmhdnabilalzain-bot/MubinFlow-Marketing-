@@ -1,9 +1,9 @@
 {
- "key": "8608ae14e0effd8ff0b2beb68064a8adb05889a2d20788e26f89579179c22504",
+ "key": "db49f110770356b062b730a0fce45bdc61677bcd5767617deeb8f810bfc46021",
  "doc": {
   "v": 1,
   "face": "sans",
-  "note": "Not checked in a render. Slide 5 now crops inside the list card to three whole invoice rows (client, policy, amount, status) at full text width. If the renderer widens the crop to the whole list again, this screen cannot meet the brief and needs a new capture of three or four rows. All five screens now start at y 464 on the same left and right edges. Check that slide 5 cuts no text at the top or bottom, that slide 2 shows no amount or VAT line, and that slide 4 has no floating button. Slide 2 still needs a new capture to show insurer, cover, 'Recommended' and premium. For the creative director: the invoice amounts on slide 5 also appear to include 5% VAT (worked out from the figures), although no VAT line or wording shows.",
+  "note": "Not checked in a render. Do not release the carousel yet. SLIDE 2 IS HELD: the supplied quotes screen does not show insurers side by side, so it needs a new capture of the motor comparison (insurer, cover and premium before VAT), or new words from the copywriter that describe only the existing list. SLIDE 5 now shows the first two whole insurer rows of the commission list (Hayat and Mizan), each with expected, on the statement and difference, and no VAT line. Check that neither edge cuts text. SLIDE 4 needs a render check: 'What happened?' must not be clipped at the top, and the cut claim card must not look like a fault.",
   "frames": [
    {
     "ground": "dark",
@@ -65,22 +65,6 @@
    },
    {
     "ground": "dark",
-    "picture": {
-     "source": "screen:broker-quotes",
-     "box": {
-      "x": 72,
-      "y": 464,
-      "w": 936,
-      "h": 589
-     },
-     "crop": [
-      0.0392,
-      0.2368,
-      0.9216,
-      0.1782
-     ],
-     "radius": 24
-    },
     "text": {
      "box": {
       "x": 72,
@@ -171,13 +155,13 @@
       "x": 72,
       "y": 464,
       "w": 936,
-      "h": 597
+      "h": 757
      },
      "crop": [
-      0.0379,
-      0.3843,
-      0.9242,
-      0.1809
+      0,
+      0.2438,
+      1,
+      0.2484
      ],
      "radius": 24
     },
@@ -216,18 +200,18 @@
    {
     "ground": "dark",
     "picture": {
-     "source": "screen:broker-insurance",
+     "source": "screen:broker-commission",
      "box": {
       "x": 72,
       "y": 464,
       "w": 936,
-      "h": 714
+      "h": 622
      },
      "crop": [
       0.045,
-      0.3767,
+      0.3125,
       0.91,
-      0.2136
+      0.1855
      ],
      "radius": 24
     },

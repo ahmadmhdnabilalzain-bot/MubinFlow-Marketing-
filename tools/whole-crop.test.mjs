@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { oneCard, wholeCrop } from './lib/whole-crop.mjs';
-import { wholeScreens } from './lib/social-layout-screens.mjs';
+import { wholeScreens, withScreens } from './lib/social-layout-screens.mjs';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
   import.meta.url))('sharp');
@@ -16,10 +16,10 @@ const card = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" `
   + `height="${h}" rx="16" fill="#fff" stroke="#e4e7ec" stroke-width="2"/>`
   + [0, 1, 2].map((i) => `<rect x="${x + 40}" y="${y + 50 + i * 70}" `
     + `width="${w * 0.5}" height="22" fill="#222"/>`).join('');
-const draw = async (name, inner) => {
+const draw = async (name, inner, H = 900) => {
   const file = path.join(dir, `${name}.png`);
   await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" '
-    + 'width="1200" height="900"><rect width="1200" height="900" '
+    + `width="1200" height="${H}"><rect width="1200" height="${H}" `
     + `fill="#f4f5f7"/>${inner}</svg>`)).png().toFile(file);
   return file;
 };
@@ -107,17 +107,28 @@ test('the screens of a set stand on one grid, edge to edge with the words',
 
 test('a list too tall for its box ends between two of its rows',
   async () => {
-    const list = await draw('list', '<rect x="80" y="60" width="600" '
+    const list = await draw('list', '<rect x="80" y="60" width="1040" '
       + 'height="800" rx="16" fill="#fff" stroke="#e4e7ec" '
       + 'stroke-width="2"/>' + [0, 1, 2, 3].map((i) => `<rect x="110" y="${
-        100 + i * 200}" width="300" height="24" fill="#222"/><rect x="100" `
-        + `y="${240 + i * 200}" width="560" height="2" fill="#dde1e6"/>`)
-      .join(''));
+        100 + i * 200}" width="300" height="24" fill="#222"/><rect x="80" `
+        + `y="${240 + i * 200}" width="1040" height="2" fill="#dde1e6"/>`)
+      .join(''), 2400);
     const r = await wholeScreens({ v: 1, frames: [0, 1].map(() => frame(
-      [0.05, 0.05, 0.55, 0.92], { x: 72, y: 424, w: 936, h: 600 })
+      [0.05, 0.02, 0.55, 0.33], { x: 72, y: 588, w: 936, h: 600 })
       .frames[0]) }, [{ id: 's', file: list }], 'en');
     const { crop, box } = r.doc.frames[0].picture;
-    const foot = (crop[1] + crop[3]) * 900;
-    assert.ok(foot > 425 && foot < 441, `${foot}`);
-    assert.ok(box.w > 760, `${box.w}`);
+    const foot = (crop[1] + crop[3]) * 2400;
+    assert.ok(Math.abs(foot - 640) < 12, `${foot}`);
+    assert.ok(box.w === 936, `${box.w}`);
   });
+
+test('planted: words alone in a set of screens go back; the writer is '
+  + 'told which screens there are', async () => {
+  const f = frame([0.05, 0.09, 0.9, 0.38], { x: 72, y: 600, w: 936,
+    h: 400 }).frames[0];
+  const r = await wholeScreens({ v: 1, frames: [f, f, { text: f.text }] },
+    screens, 'en');
+  assert.match(r.faults.join(), /frames\[2\] is words alone/);
+  assert.deepEqual(withScreens({ a: 1 }, { screens: [{ shows: 'x' }] }),
+    { a: 1, productScreens: ['x'] });
+});

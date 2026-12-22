@@ -311,6 +311,8 @@ const writerFor = (langs: Lang[]) => [
   + "seconds, with one invented speaker for a spoken "
   + "line, as the system text \"Generated film for reels and stories\" "
   + "says. A post or a carousel carries neither. A post or a carousel "
+  + "that names what the product shows names only what "
+  + "`productScreens` in the brief lists. A post or a carousel "
   + "may carry `design`: the picture laid out by a family, its words in "
   + `${langs.length > 1 ? "both languages" : namesOf(langs)}; `
   + "the options are in your system text (the heading "

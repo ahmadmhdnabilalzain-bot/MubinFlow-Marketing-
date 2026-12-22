@@ -1,6 +1,7 @@
 // Writing the month and making one piece of it (LEDGER 4wm, 4wr). The
 // month writer serves the whole set, the script-first plan and the
 // one-at-a-time order; `k` holds the doors of social-order-seams.mjs.
+import { withoutScreens } from './social-layout-screens.mjs';
 import path from 'node:path';
 import { inParallel } from './parallel.mjs';
 import { PARALLEL } from './social-order-form.mjs';
@@ -66,7 +67,7 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   // one piece at a time, a run that stopped later keeps its words
   const ws = one ? await keptAnswer(path.join(jobDir(k.jobsRoot,
     k.jobOf(o)), 'words', `${c}-${o}-p${one.n + 1}.json`),
-  { brief, days, forms, seeds, platform: k.platform }, ask) : await ask();
+  { brief: withoutScreens(brief), days, forms, seeds, platform: k.platform }, ask) : await ask();
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => k.tagged(c, o, await k.designed(c, o,
       await k.vetted(c, o, await k.fresh(c, o, gateCopy(w0, languagesOf(brief)),

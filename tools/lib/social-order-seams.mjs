@@ -4,6 +4,7 @@
 // org/approvals.json for the copy, and the delivery zip in the durable
 // zip folder. The pieces and their pictures are kept under `base`
 // (pieces/<client>/<order>/), so the client's screen can show them.
+import { withScreens } from './social-layout-screens.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -104,7 +105,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     sidecar(c, o, id), 'utf8'));
   // client memory (rules 4vc, 4vy): the agents read the history
   const mem = socialMemory({ on: memory, base, dir, written });
-  const briefOf = mem.briefWith(plainBrief);
+  const remembered = mem.briefWith(plainBrief);
+  // the writer knows which product screens there are to show, so a slide
+  // promises nothing its picture cannot prove
+  const briefOf = async (c, o) => withScreens(await remembered(c, o),
+    await brandOf?.(c, o));
   const brandFor = async (c, o) => (await brandOf?.(c, o))
     ?? defaultBrand((await briefOf(c, o)).business);
   const langsOf = async (c, o) => languagesOf(await briefOf(c, o));
