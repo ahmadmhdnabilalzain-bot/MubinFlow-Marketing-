@@ -1,12 +1,15 @@
 // One lit panel holding one screen. Screens are never mirrored.
 import { esc } from '../html.mjs';
 
-/** A phone's own, readable crop of a screen. */
+/** A phone's own, readable crop of a screen. The end tag keeps the
+ * picture step from wrapping the picture a second time, which would hand
+ * a phone the whole screen, cut at both sides. */
 const small = (f) => `<source media="(max-width:40rem)" srcset="${f.src}" `
-  + `width="${f.w}" height="${f.h}">`;
+  + `width="${f.w}" height="${f.h}"></source>`;
 
 export function panel(s, cls, alt, { eager, crop, sizes } = {}) {
-  const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
+  const rtl = /-ar(-cut)?\.\w+$/.test(s.src) ? ' class="pp-rtl"' : '';
+  const img = `<img${rtl} src="${s.src}" width="${s.w}" height="${s.h}" alt="${
     esc(alt)}"${alt ? '' : ' role="presentation"'}${
     eager ? ' fetchpriority="high"' : ' loading="lazy"'}${
     sizes ? ` data-sizes="${sizes}"` : ''}>`;

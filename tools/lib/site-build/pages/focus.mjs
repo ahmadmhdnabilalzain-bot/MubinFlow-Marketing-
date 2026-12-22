@@ -79,9 +79,14 @@ function heading(img) {
   return best ?? { x0: 0, y0: 0 };
 }
 
-/** The crop of `file`, in its own pixels. */
-export async function focusBox(file) {
-  const img = await grey(file);
+const mirrored = ({ W, H, at }) => ({ W, H,
+  at: (x, y) => at(W - 1 - x, y) });
+
+/** The crop of `file`, in its own pixels. A screen read right to left
+ * (`rtl`) is cut from its right side. */
+export async function focusBox(file, rtl = false) {
+  const seen = await grey(file);
+  const img = rtl ? mirrored(seen) : seen;
   const { x0, y0 } = heading(img);
   const { width: W, height: H } = await sharp(file).metadata();
   const k = W / img.W;
@@ -89,7 +94,8 @@ export async function focusBox(file) {
   const height = Math.round(width * SHAPE);
   const at = (v, most) => Math.min(Math.round(Math.max(0, v - PAD) * k),
     most);
-  return { left: at(x0, W - width), top: at(y0, H - height), width,
+  const near = at(x0, W - width);
+  return { left: rtl ? W - width - near : near, top: at(y0, H - height), width,
     height };
 }
 
@@ -101,7 +107,7 @@ export async function focusScreens(out, screens, ids, whole = screens) {
     if (!all[id]) continue;
     const from = whole[id].src;
     const file = path.join(out, from);
-    const box = await focusBox(file);
+    const box = await focusBox(file, /-ar$/.test(id));
     const src = from.replace(/(\.\w+)$/, '-focus.png');
     await sharp(file).extract(box).png().toFile(path.join(out, src));
     all[id] = { ...all[id], focus: { src, w: box.width, h: box.height } };

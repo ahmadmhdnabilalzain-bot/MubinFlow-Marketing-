@@ -17,7 +17,7 @@ import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
   'base.css');
-const STAGE = ['stage.css', 'scenes.css'].map((f) =>
+const STAGE = ['stage.css', 'scenes.css', 'stage-flow.css'].map((f) =>
   path.join(path.dirname(BASE), f));
 const other = (lang) => (lang === 'en' ? 'ar' : 'en');
 
@@ -138,7 +138,9 @@ function body(page, lang, plan, ctx) {
     p.count = (group) => homeCount(group, ctx);
     // the opening runs straight into its scenes; the answer follows them
     return [stageHero(doc.lead, p), stageScenes(p),
-      stageWhat(doc.sections, p, doc.lead, ctx.home),
+      // the English copy decides each section's shape for both languages
+      stageWhat(doc.sections, { ...p, english: page.doc.en.sections },
+        doc.lead, ctx.home, plan),
       stageClose(p, ctx.home)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
