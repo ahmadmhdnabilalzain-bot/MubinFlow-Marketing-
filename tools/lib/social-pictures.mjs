@@ -11,8 +11,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { config, premake } from './pre-make.mjs';
+import { AgeRefused } from './people-age.mjs';
+import { admit, makeReader } from './people-read.mjs';
+import { MODELS, needOf, pictureModel, SIZES } from './people-render.mjs';
 
-export const ENDPOINT = 'google/nano-banana-3';
 // A prompt is English and a picture holds no text of any language.
 export const TAIL = ' Editorial photograph, natural light, no text, no letters,'
   + ' no logos, no watermark, no people\'s faces.';
@@ -55,7 +57,10 @@ export function standInPng(size = 64) {
  * is metered and capped by the usage gateway): the loop's render port.
  * Returns { content, files, note, costUsd } or throws the reason. */
 async function render({ prompt, ratio, job, dir, planId, people,
-  stage }) {
+  stage, read }) {
+  const full = prompt + (people ? PEOPLE_TAIL : TAIL);
+  // nothing reaches the model unread for age
+  await admit(full, read ?? makeReader({ job, dir }));
   const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
   writeCap(dir, 3);
   const m = await import(new URL('../../packages/media-gen/src/index.ts',
@@ -64,10 +69,12 @@ async function render({ prompt, ratio, job, dir, planId, people,
     '../../packages/host-prod/src/note-source.ts', import.meta.url).href);
   const check = await motionNoteCheck()('agency');
   if (!check) throw new Error('the reference notes are not on disk');
-  const op = m.planFalEndpoint(ENDPOINT, {
-    prompt: prompt + (people ? PEOPLE_TAIL : TAIL),
-    aspect_ratio: ratio, resolution: stage === 'draft' ? '1K' : '2K',
-    num_images: 1, output_format: 'png' }, { check, uploads: [] });
+  // the model and its size from the one table, by the final's use
+  const model = pictureModel('place', needOf(ratio));
+  const maker = MODELS[model];
+  const op = m.planFalEndpoint(maker.make, { prompt: full,
+    aspect_ratio: ratio, ...maker.body(SIZES[stage === 'draft' ? 'draft'
+      : 'final']), output_format: 'png' }, { check, uploads: [] });
   if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
   const { guidelinesOf } = await import('./plan-guidelines.mjs');
   const files = guidelinesOf().files;
@@ -83,7 +90,7 @@ async function render({ prompt, ratio, job, dir, planId, people,
   const bytes = Buffer.from(got.files[0]);
   return { content: bytes, files: [{ name: 'picture.png', bytes }],
     note: 'the picture', costUsd: got.cost / 1e6,
-    model: 'nano_banana_3', route: 'fal' };
+    model, route: 'fal' };
 }
 
 /** One picture, through the five-step loop (LEDGER 4ty): Sonnet writes
@@ -112,6 +119,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   if (d.people && !d.render) {
     return peoplePicture({ prompt, ratio, job, dir, ...d });
   }
+  let tooYoung;
   try {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
@@ -129,7 +137,8 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       const bad = d.planCheck?.(plan) ?? [];
       if (bad.length) throw new Error(bad.join('; '));
       return (d.render ?? render)({ prompt: plan, stage, ratio, job, dir,
-        planId, people: d.people });
+        planId, people: d.people, read: d.read })
+        .catch((e) => { if (e.underAge) tooYoung = e; throw e; });
     };
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
@@ -138,6 +147,10 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
     { config: d.config,
       render: ({ plan, stage, planId }) => shot(plan, stage, planId) });
+    if (tooYoung) throw tooYoung;
+    // the made picture is looked at for age too (not a test's stand-in)
+    if (!d.render && !r.held) await adultPicture({ job, dir,
+      d: { ...d, ask }, bytes: r.content });
     if (r.held) return { ok: false, why: 'review held (4ts)',
       record: r.record };
     // `asset(where)` is the made asset's record for the store
@@ -146,18 +159,27 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       record: r.record, asset: (where) => assetRecordOf({
         content: r.content, record: r.record }, where) };
   } catch (e) {
-    return { ok: false, why: String(e?.message ?? e) };
+    return failed(tooYoung ?? e);
   }
+}
+
+const failed = (e) => ({ ok: false, why: String(e?.message ?? e),
+  ...(e?.underAge ? { underAge: true } : {}) });
+
+async function adultPicture({ job, dir, d, bytes }) {
+  const { ageOf } = await import('./people-verdict.mjs');
+  const seen = await ageOf({ job, dir, d }, bytes);
+  if (!seen.ok) throw new AgeRefused(
+    'the picture may show someone under age');
 }
 
 /** A people picture by the procedure (4zi): the person cast, made,
  * accepted and kept, then the scene from their views; shown only when
  * the judge believes it was shot, else without faces, else stand-in. */
 async function peoplePicture({ prompt, ratio, job, dir, model, character,
-  order, refs = [], ...d }) {
+  order, refs = [], scene, ...d }) {
   try {
-    const { peopleShot, personOf, pictureModel } = await import(
-      './people-door.mjs');
+    const { falDoor, needOf: use } = await import('./people-door.mjs');
     const { assetRecordOf } = await import('./gen-loop.mjs');
     let ask = d.ask;
     if (!ask && order) {
@@ -169,21 +191,21 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
         role: 'media-generation', service: 'social-content' },
       () => seat(c));
     }
-    // the model is the one the table names for people (4zm)
-    const o = { job, dir, ratio, model: model ?? pictureModel('people'),
-      d: { ...d, ask } };
+    // the model and size are the table's, by the final's use (4zm)
+    const door = falDoor({ ...d, ask, job, dir, need: use(ratio),
+      ...(model ? { model } : {}) });
     // the order's person: the one named, else the job's own
     const who = character ?? { id: `char-${job}`, dress: '',
       sheet: 'Their own everyday clothes, modest cut.' };
-    const person = await personOf(o, who, prompt);
-    const t = await peopleShot(o, { prompt, character: person.id,
-      uploads: refs });
+    const person = await door.person(who, scene ?? prompt);
+    const t = await door.edit({ prompt, ratio, refs, scene,
+      character: person.id });
     return { ok: true, bytes: t.bytes, costUsd: t.costUsd,
       record: t.loop, faceless: t.faceless, kept: t.record,
       asset: (where) => assetRecordOf({ content: t.bytes,
         record: t.loop }, where) };
   } catch (e) {
-    return { ok: false, why: String(e?.message ?? e) };
+    return failed(e);
   }
 }
 
@@ -191,7 +213,8 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
 export async function pictureOrStandIn(o) {
   const r = await makePicture(o);
   return r.ok ? { bytes: r.bytes, standIn: false }
-    : { bytes: standInPng(), standIn: true, why: r.why };
+    : { bytes: standInPng(), standIn: true, why: r.why,
+      ...(r.underAge ? { underAge: true } : {}) };
 }
 
 /** Where the order's job folder is, under MF_JOBS_ROOT. */

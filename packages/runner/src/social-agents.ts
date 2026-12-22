@@ -142,7 +142,8 @@ const design = (langs: Lang[]) => ({ type: "object", required: ["copy"],
 properties: { family: str, slides: { type: "array",
   items: { type: "object", required: langs, properties: {
     ...per(langs, { type: "object" }).properties, picture: str,
-      screen: str, monitors: { type: "array" } } } },
+      screen: str, monitors: { type: "array" },
+      people: { type: "object" } } } },
   monitors: { type: "array" }, thread: { enum: ["walk"] },
   shape: { enum: ["4:5", "1:1"] }, look: str, sizes: { type: "array",
     items: str }, copy: per(langs, { type: "object" }),
@@ -229,6 +230,11 @@ const Monitors = z.array(z.object({ screen: z.string().optional(),
     fields: z.array(z.array(z.string())).optional(),
     rows: z.array(z.union([z.string(), z.array(z.string())]))
       .optional() }).optional() })).max(4);
+// the main person as written fields: the casting never guesses them
+const Person = z.object({ who: z.string().optional(),
+  sex: z.enum(["man", "woman"]).optional(),
+  age: z.number().int().min(21).max(100).optional(),
+  dress: z.string().optional() });
 const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   shape: z.enum(["4:5", "1:1"]).optional(),
   copy: inEach(langs, DCopy), look: z.string().optional(),
@@ -242,7 +248,8 @@ const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   // with its cover, a carousel holds what the platforms take
   slides: z.array(inEach(langs, DCopy).extend({
     picture: z.string().min(5).optional(),
-    screen: z.string().optional(), monitors: Monitors.optional() }))
+    screen: z.string().optional(), monitors: Monitors.optional(),
+    people: Person.optional() }))
     .min(1).max(MOST_SLIDES - 1)
     .optional(),
   variants: z.object({ hooks: z.array(lineOf(langs)),
@@ -250,7 +257,7 @@ const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
     families: z.array(z.string()).optional() }).optional(),
   loop: z.object({ line: lineOf(langs), accentWords: z.unknown().optional() })
     .optional(),
-  people: z.object({ dress: z.string().optional() }).optional(),
+  people: Person.optional(),
   monitors: Monitors.optional(), thread: z.enum(["walk"]).optional(),
   seed: z.number().optional() });
 const pieceOf = (langs: Lang[]) => z.object({

@@ -23,8 +23,9 @@ import { MODELS, pictureModel } from './lib/people-door.mjs';
 import { acceptView, bibleOf, bibleText, personOnFile } from
   './lib/people-cast.mjs';
 
-const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
-  .character;
+const who = { ...characterOf({ business: 'Kestrel Bakery', order: 'o1' })
+  .character, sex: 'woman', age: 38, dress: 'abaya' };
+const small = async () => ({ text: '{"people":true,"under21":false}' });
 
 test('the words are a photographer\'s, the safety rules stay', () => {
   const p = peoplePrompt({ character: who, scene: 'A baker lifts a tray' });
@@ -95,7 +96,7 @@ test('the judge sees crops at full size and the tells', async () => {
   const v = await judgePeople({ bytes: png, models: { find: 'a',
     judge: 'b' }, ask: async (c) => { seen.push(c);
     return { text: c.step === 'locate' ? JSON.stringify({ boxes: [box] })
-      : '{"believed":false,"tells":[{"where":"face","tell":"waxy"}]}' }; } });
+      : '{"youngest":30,"believed":false,"tells":[{"where":"face","tell":"waxy"}]}' }; } });
   assert.equal(seen[1].files.length, 2);
   assert.match(seen[1].task, /CRAFT picture-judge/);
   assert.equal(v.change, 'face: waxy');
@@ -105,7 +106,7 @@ const PNG = Buffer.from('p');
 function testDoor(dir, sizes, verdict = true) {
   const model = fakeModel({});
   return falDoor({ job: 'INT-people', dir, check: {},
-    model: 'nano_banana_3',
+    model: 'nano_banana_3', small,
     media: { makeUpload: (_k, label) => ({ label }),
       planFalEndpoint: (_e, body) => (sizes.push(body.resolution), {}) },
     config: config(false), premake: openGate(),
@@ -121,25 +122,26 @@ test('a scene of a person with nobody accepted on file is refused',
     const sizes = [];
     const door = testDoor(dir, sizes);
     await assert.rejects(door.make({ prompt: 'a desk', ratio: '4:5' }),
-      /no accepted person on file/);
+      /no cast id was given/);
     await assert.rejects(door.edit({ prompt: 'a desk', ratio: '4:5',
-      refs: [] }), /no accepted person on file/);
+      refs: [], character: 'char-none' }), /no accepted person on file/);
     assert.deepEqual(sizes, [], 'nothing was rendered');
     await assert.rejects(testDoor(dir, sizes, false).person(who),
       /was not accepted/);
-    assert.equal(personOnFile(dir), null);
+    assert.equal(fs.readdirSync(path.join(dir, 'cast')).filter((f) =>
+      !f.endsWith('.json')).length, 0);
     fs.rmSync(dir, { recursive: true });
   });
 
-test('the age asked for is cast and judged on the reference views', () => {
-  const bible = bibleOf(who, 'a woman in her early forties');
+test('the cast age is judged on the reference views', () => {
+  const bible = bibleOf({ ...who, age: 42 });
   assert.equal(bible.age, 42);
   assert.match(bibleText(bible), /aged 42, who reads as that age/);
   assert.match(acceptView(bible), /meant to be 42/);
 });
 
-test('the age is a field or a real age phrase, never any number', () => {
-  assert.equal(castAge({ age: 44 }, 'a man of 12 policies'), 44);
+test('the age is a field, never a number in the prose', () => {
+  assert.equal(castAge({ age: 44 }, 'a man of 30 policies'), 44);
   assert.equal(castAge({}, 'she keeps a list of 12 policies, desk 30'), null);
   assert.equal(agesIn('a woman of 41, seated')[0], 41);
   assert.equal(agesIn('aged 52; a man 33 years old')[0], 52);
@@ -161,8 +163,8 @@ test('under age is refused in words or numbers, before any call',
       sizes);
     await assert.rejects(door.person({ ...who, age: 17 }), /refused/);
     await assert.rejects(door.person(who, 'a teenager'), /adults only/);
-    await assert.rejects(door.make({ prompt: 'a child', ratio: '4:5' }),
-      /adults only/);
+    await assert.rejects(door.make({ prompt: 'a child', ratio: '4:5',
+      character: 'x' }), /adults only/);
     assert.deepEqual(sizes, []);
   });
 
@@ -172,13 +174,15 @@ test('cast, views, file, scene: drafts small, finals 2K, kept',
     const sizes = [];
     const door = testDoor(dir, sizes);
     const person = await door.person(who, 'a woman at a desk');
+    const make = () => door.make({ prompt: 'a desk', ratio: '4:5',
+      character: person.id });
     assert.equal(person.bible.who, 'woman');
     assert.deepEqual(person.refs.map((r) => r.label), ['person-face',
       'person-full']);
     const renders = sizes.length;
     await door.person(who);
     assert.equal(sizes.length, renders, 'the person on file is reused');
-    const got = await door.make({ prompt: 'a desk', ratio: '4:5' });
+    const got = await make();
     assert.deepEqual(sizes.slice(-2), ['1K', '2K']);
     const kept = JSON.parse(fs.readFileSync(path.join(dir, 'people',
       `${got.record.id}.json`)));
@@ -201,10 +205,11 @@ test('the model follows the kind of picture, from one table', () => {
 test('the scene judge is told the cast age and the relation asked',
   async () => {
     let task = '';
-    const ask = async (c) => (c.step === 'locate' ? { text: '{"boxes":[]}' }
-      : (task = c.task, { text: '{"believed":true}' }));
+      const ask = async (c) => (c.step === 'locate' ? { text: '{"boxes":[]}' }
+      : (task = c.task, { text: '{"believed":true,"youngest":42}' }));
     await judgePeople({ bytes: PNG, ask, models: { find: 'a', judge: 'b' },
-      cut: () => [], age: 42, scene: 'two colleagues at a counter' });
+      cut: () => [{ name: 'c.jpg', bytes: PNG }], age: 42,
+      scene: 'two colleagues at a counter' });
     assert.match(task, /cast as 42 \(the cast sheet\)/);
     assert.match(task, /colleagues at a counter.*relation between the people/s);
     assert.match(BRIEF, /how far apart[\s\S]*never loose blank paper/);
@@ -222,8 +227,8 @@ test('the final\'s size picks the model, at both sides of the line', () => {
 test('an order without a cap gets none from the people door', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
   const door = testDoor(dir, []);
-  await door.person(who);
-  await door.make({ prompt: 'a desk', ratio: '4:5' });
+  const { id } = await door.person(who);
+  await door.make({ prompt: 'a desk', ratio: '4:5', character: id });
   assert.equal(fs.existsSync(path.join(dir, CAP_FILE)), false);
   fs.rmSync(dir, { recursive: true });
 });

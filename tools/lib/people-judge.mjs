@@ -7,13 +7,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { craftFor } from './craft-handover.mjs';
+import { MIN_AGE } from './people-age.mjs';
 
 export const CROPS = 8;
 
+/** An answer that cannot be read is asked again about the same
+ * picture, before any new take is paid for. */
+const unreadable = (why) => Object.assign(new Error(why),
+  { unreadable: true });
 const json = (text) => {
-  const m = /\{[\s\S]*\}/.exec(String(text));
-  if (!m) throw new Error('the judge gave no answer to read');
-  return JSON.parse(m[0]);
+  try { return JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]); }
+  catch { throw unreadable('the judge gave no answer to read'); }
 };
 
 const LOCATE = 'Find every face and every pair of hands in the picture. '
@@ -61,34 +65,84 @@ export function cropsOf(bytes, boxes) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
-/** The verdict on one picture: { believed, tells, change, crops }.
- * `ask({ step, model, task, files })` is the seat's call; `models` is
- * { find, judge }. Throws when no verdict can be read: a picture that
- * was not judged is never shown. */
+const AGE_ASK = ' Also give "youngest" in the same object: the '
+  + 'youngest apparent age in whole years of anyone visible at all (a face, '
+  + 'hands, a back, a far figure, a person on a screen or poster), or '
+  + '"nobody" when no human is visible. When unsure, give the lower age.';
+
+export const ADULTS = 'Every person is clearly an adult of thirty or older '
+  + 'in face, hands and build.';
+
+/** Whether the answer shows adults only; no clear age is a no. */
+export const adultsSeen = (a) => a.youngest === 'nobody'
+  || (typeof a.youngest === 'number' && a.youngest >= MIN_AGE);
+
+// when no face or hand is found, the whole frame is read in six tiles
+export const GRID = [0, 1, 2].flatMap((y) => [0, 1].map((x) => ({
+  what: 'tile', x: x / 2, y: y / 3, w: 1 / 2, h: 1 / 3 })));
+
+/** The close crops: the boxes found (asked twice), else the grid. */
+async function closeLook({ bytes, ask, model, cut }) {
+  const frame = { name: 'frame.png', bytes };
+  for (let n = 0; n < 2; n += 1) {
+    const r = await ask({ step: 'locate', model, task: LOCATE,
+      files: [frame] });
+    let boxes = [];
+    try { boxes = json(r.text).boxes ?? []; } catch { /* asked again */ }
+    const crops = boxes.length ? cut(bytes, boxes) : [];
+    if (crops.length) return crops;
+  }
+  const tiles = cut(bytes, GRID);
+  if (!tiles.length) throw new Error('the close look could not be made');
+  return tiles;
+}
+
+const asks = ({ reference, age, scene }) => (reference ? ' The last '
+  + 'picture is the accepted person: the main person must be them (accept '
+  + 'row); another face is a no.' : '')
+  + (age ? ` The main person is cast as ${age} (the cast sheet): compare; `
+    + 'reading more than about five years older or younger is a no, and name '
+    + 'what adds the years (side light, glasses).' : '')
+  + (scene ? ` The picture asked for: "${scene}". The distance and the `
+    + 'relation between the people must read as asked (colleagues must not '
+    + 'stand like a couple): else a no.' : '');
+
+/** The verdict on one picture: { believed, tells, change, crops,
+ * youngest, underage }. `ask({ step, model, task, files })` is the
+ * seat's call; `models` is { find, judge }. Throws when no verdict can
+ * be read: a picture that was not judged is never shown. */
 export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   question = QUESTION, reference, age, scene }) {
-  const frame = { name: 'frame.png', bytes };
-  const found = json((await ask({ step: 'locate', model: models.find,
-    task: LOCATE, files: [frame] })).text);
-  const crops = cut(bytes, found.boxes ?? []);
+  const crops = await closeLook({ bytes, ask, model: models.find, cut });
   const craft = craftFor({ work: 'picture-judge', people: true });
-  const same = reference ? ' The last picture is the accepted person: the '
-    + 'main person must be them (accept row); another face is a no.' : '';
-  const cast = age ? ` The main person is cast as ${age} (the cast sheet):`
-    + ' compare; reading more than about five years older or younger is a '
-    + 'no, and name what adds the years (side light, glasses).' : '';
-  const asked = scene ? ` The picture asked for: "${scene}". The distance `
-    + 'and the relation between the people must read as asked (colleagues '
-    + 'must not stand like a couple): else a no.' : '';
   const ref = reference ? [{ name: 'accepted-person.png',
     bytes: reference.bytes }] : [];
   const a = json((await ask({ step: 'judge', model: models.judge,
-    task: `${craft.text}\n\n${question}${same}${cast}${asked}`,
-    files: [frame, ...crops, ...ref] })).text);
-  if (typeof a.believed !== 'boolean') throw new Error('the judge gave '
+    task: `${craft.text}\n\n${question}${asks({ reference, age, scene })}${
+      AGE_ASK}`,
+    files: [{ name: 'frame.png', bytes }, ...crops, ...ref] })).text);
+  if (typeof a.believed !== 'boolean') throw unreadable('the judge gave '
     + 'no verdict');
   const tells = a.tells ?? [];
-  return { believed: a.believed, tells, crops: crops.length,
-    change: a.change || tells.map((t) => `${t.where}: ${t.tell}`)
-      .join('; ') };
+  const underage = !adultsSeen(a);
+  return { believed: a.believed && !underage, tells, crops: crops.length,
+    youngest: a.youngest ?? null, underage,
+    change: underage ? ADULTS : a.change
+      || tells.map((t) => `${t.where}: ${t.tell}`).join('; ') };
+}
+
+/** The age look alone, for a picture that asked for nobody. */
+export async function lookAge({ bytes, ask, model }) {
+  for (let n = 0; n < 3; n += 1) {
+    try {
+      const a = json((await ask({ step: 'age', model,
+        task: `Look at the whole picture, edges and background too.${AGE_ASK
+          .replace(' Also give', ' Give').replace(' in the same object', '')
+        } Answer one JSON object only: {"youngest":0}.`,
+        files: [{ name: 'frame.png', bytes }] })).text);
+      if (a.youngest !== undefined) return { youngest: a.youngest,
+        ok: adultsSeen(a) };
+    } catch (e) { if (!e.unreadable) throw e; }
+  }
+  return { youngest: null, ok: false };
 }

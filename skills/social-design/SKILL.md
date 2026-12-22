@@ -94,12 +94,14 @@ photograph with a caption.
   MP4) with a line of at most 40 characters rising over the finished post;
   accentWords are the words of the line to set in the accent colour, as the
   words themselves or zero-based positions.
-- people: { dress }. The picture shows one invented adult, never a real
-  person, in modest dress (smart-modest, casual-modest, abaya, kandura,
-  apron). Posts of one
-  order that carry people share one character; write each picture as a
-  scene (a baker lifting a tray, the same baker at the counter), with no
-  name, no likeness, no child, no uniform.
+- people: { who, sex, age, dress } of the main person: man or woman, 21
+  or more, in modest dress (smart-modest, casual-modest, abaya, kandura,
+  apron). The picture shows invented adults, never a real person. A slide
+  about another main person carries its own `people` with the same fields;
+  others in the picture are described in the scene. The same person across
+  the posts of one order shares one casting; write each picture as a scene
+  (a baker lifting a tray, the same baker at the counter), with no name, no
+  likeness, no child, no uniform.
 - seed: the winners seed this post follows (see below).
 
 ## Winners

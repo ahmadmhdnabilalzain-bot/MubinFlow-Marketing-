@@ -6,7 +6,10 @@
 // (pieces/<client>/<order>/), so the client's screen can show them.
 import { coverIds, drawCover } from './social-cover.mjs';
 import { falDoor } from './social-people.mjs';
-import { personOf, scenePrompt, sceneSet } from './social-scenes.mjs';
+import { doorsOf, personOf, scenePrompt, sceneSet }
+  from './social-scenes.mjs';
+import { adultShot } from './adult-shot.mjs';
+import { AgeRefused } from './people-age.mjs';
 import { ideaFaults, questionedFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
@@ -186,11 +189,37 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // the slides' own scenes, made from the cover's picture (4zb)
   const whoOf = async (c, o) => ({ order: o,
     business: (await briefOf(c, o)).business });
+  const doorOf = (o, more) => peopleDoor ?? falDoor({ job: jobOf(o),
+    dir: jobDir(jobsRoot, jobOf(o)), ...more });
   const sceneDoor = async (c, o, w, cover, keepIt, pin) => sceneSet({ w,
     cover, pin, who: await whoOf(c, o), keep: keepIt,
-    edit: async (a) => (peopleDoor ?? falDoor({ job: jobOf(o),
-      dir: jobDir(jobsRoot, jobOf(o)), blankScreens: a.blankScreens,
-      character: personOf(w, await whoOf(c, o))?.id })).edit(a) });
+    doors: doorsOf(doorOf(o), jobDir(jobsRoot, jobOf(o))),
+    edit: async (a) => doorOf(o, { blankScreens: a.blankScreens })
+      .edit(a) });
+  // the cover: who it shows is cast from written fields; a refusal for
+  // age rewrites the scene and never stops the order
+  const coverShot = async (c, o, w, words) => {
+    const base = isFilm(w) ? null : personOf(w, await whoOf(c, o));
+    const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
+    // a test's own picture maker asks no seat
+    const doors = doorsOf(pictures === pictureOrStandIn ? doorOf(o) : {},
+      jobDir(jobsRoot, jobOf(o)));
+    return adultShot({ ...doors, scene: w.picture, people: !!base,
+      shot: async (scene, people) => {
+        const who = people && base ? await doors.cast(base, { scene,
+          fields: w.design.people }) : null;
+        const r = await pictures({ prompt: isFilm(w) ? scene
+          : `${mend.words}${scenePrompt(scene, 0, who)}${words}`, scene,
+        ...(who ? { character: who } : {}), refs: mend.refs,
+        people: people && !!base, blankScreens: !!words,
+        ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
+        planCheck: (full) => picturePromptFaults({ ...w, picture: scene },
+          full),
+        dir: jobDir(jobsRoot, jobOf(o)) });
+        if (r.underAge) throw new AgeRefused(r.why);
+        return r;
+      } });
+  };
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
@@ -198,17 +227,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
     monitors: monitorsOf({ brandFor, seeScreens, door }),
-    make: async (c, o, w, words = '') => {
-      const who = isFilm(w) ? null : personOf(w, await whoOf(c, o));
-      const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
-      return pictures({ prompt: isFilm(w) ? w.picture
-        : `${mend.words}${scenePrompt(w.picture, 0, who)}${words}`,
-      ...(who ? { character: who } : {}), refs: mend.refs,
-      people: !!w.design?.people, blankScreens: !!words,
-      ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
-      planCheck: (full) => picturePromptFaults(w, full),
-      dir: jobDir(jobsRoot, jobOf(o)) });
-    },
+    make: (c, o, w, words = '') => coverShot(c, o, w, words),
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business,

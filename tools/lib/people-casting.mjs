@@ -1,0 +1,92 @@
+// Steps 1 to 3 of a person in pictures: cast, make and accept, keep with
+// the order. Each view is filed as soon as it is taken, and pieces made
+// at once for one order share one casting.
+import fs from 'node:fs';
+import path from 'node:path';
+import { changeTask } from './people-brief.mjs';
+import { acceptView, bibleOf, bibleText, filePerson, personOnFile, VIEWS,
+  viewPrompt } from './people-cast.mjs';
+import { adultsOnly, AgeRefused } from './people-age.mjs';
+import { judgeOf } from './people-verdict.mjs';
+import { pictureModel, VIEW_SIZES } from './people-render.mjs';
+import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
+import { takeOf } from './people-take.mjs';
+
+/** One plain reference view, taken again in the judge's words until it
+ * is accepted (three takes), edited from the views before it. */
+async function viewOf(o, { bible, id, view, before, scene }) {
+  let task = `Write the full prompt of one casting picture. Answer with the `
+    + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
+  const files = takeFiles(o.dir, `view ${id} ${view.id} ${bibleText(bible)}`);
+  const own = { ...o, ratio: view.ratio, model: pictureModel('cast') };
+  let last;
+  for (let n = 0; n < 3; n += 1) {
+    last = await turnTake({ turn: `cast-${view.id}-${n}`, files,
+      make: () => takeOf(own, { task, uploads: before, sizes: VIEW_SIZES,
+        role: 'The same person as image 1, unchanged: ' }),
+      judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
+      keep: o.dir && ((t, v, turn) => keepTake(o.dir, t, v, turn)) });
+    if (last.verdict.believed) return { ...last, id: view.id };
+    task = changeTask(task, last.prompt, last.verdict.change);
+  }
+  files.drop?.();
+  if (last.verdict.underage) throw new AgeRefused(
+    'the casting may show someone under age');
+  throw new Error(`the ${view.id} view of the person was not accepted`);
+}
+
+async function cast(o, character, scene) {
+  const had = personOnFile(o.dir, character.id);
+  const bible = bibleOf(character, scene);
+  // a person cast at another age than the piece now states is cast again
+  const stale = had && character.age !== undefined
+    && Math.abs(had.bible.age - character.age) > 5;
+  if (had && !stale) return had;
+  const views = [];
+  for (const view of VIEWS) {
+    views.push(await viewOf(o, { bible, id: character.id, view, scene,
+      before: views.slice(0, 1).map((v) => ({ label: 'person-face',
+        bytes: v.bytes })) }));
+  }
+  return filePerson(o.dir, character.id, bible, views);
+}
+
+const alive = (pid) => {
+  try { return process.kill(pid, 0); } catch { return false; }
+};
+
+/** Runs `make` while holding the order's claim on this cast id, so two
+ * runs never cast the same person side by side. */
+async function claimed(dir, id, make, wait = 2000) {
+  const file = path.join(dir, 'cast', `${id}.claim`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  for (;;) {
+    try {
+      fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
+      break;
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+      let pid;
+      try { pid = +fs.readFileSync(file, 'utf8'); } catch { continue; }
+      if (pid && !alive(pid)) fs.rmSync(file, { force: true });
+      else await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+  try { return await make(); } finally { fs.rmSync(file, { force: true }); }
+}
+
+const running = new Map();
+
+/** The accepted person for this cast id, made once. A person already on
+ * file is reused as they are. */
+export function personOf(o, character, scene = '') {
+  adultsOnly(scene);
+  if (!character?.id) throw new Error('no cast id was given: name the '
+    + 'character to cast');
+  const key = `${o.dir} ${character.id}`;
+  if (!running.has(key)) {
+    running.set(key, claimed(o.dir, character.id,
+      () => cast(o, character, scene)).finally(() => running.delete(key)));
+  }
+  return running.get(key);
+}

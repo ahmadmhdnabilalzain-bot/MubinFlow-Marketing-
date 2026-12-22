@@ -1,42 +1,105 @@
-// The age of a cast person (4zi): a field of the cast, set by the seat,
-// else a real age phrase in its words, never any number in the prose. A
-// cast person is an adult of 21 or more; a child or a teenager is
-// refused, in words or numbers, before any paid call.
+// The age of a cast person (4zi) and the word net for adults only. A
+// cast person is an adult of 21 or more. These words are the second
+// net: the first is the reading step of people-read.mjs, run on every
+// prompt that reaches a picture model.
 export const MIN_AGE = 21;
 const DECADE = { twenties: 20, thirties: 30, forties: 40, fifties: 50,
   sixties: 60, seventies: 70 };
 const PART = { early: 2, mid: 5, late: 8 };
-const PHRASES = [/\baged (\d{1,3})\b/gi,
-  /\b(\d{1,3})[- ]years?[- ]old\b/gi,
-  /\b(?:man|woman|person) of (\d{1,3})(?=$|[,.;:)]| (?:in|with|and|who)\b)/gi];
 const DECADES = new RegExp('\\b(early|mid|late)?[- ]?(twenties|thirties|'
   + 'forties|fifties|sixties|seventies)\\b', 'gi');
-const YOUNG = new RegExp('\\b(child|children|kids?|boys?|girls?|teens?|'
-  + 'teenaged?|teenagers?|toddlers?|bab(y|ies)|infants?|minors?|'
-  + 'school ?(boy|girl|child)(ren|s)?)\\b', 'i');
+const NUMBERS = ('one two three four five six seven eight nine ten eleven '
+  + 'twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen '
+  + 'twenty').split(' ');
+const NUMBER = new RegExp(`\\b(${NUMBERS.join('|')})\\b`, 'gi');
 
-/** Every age the words state, as numbers. */
-export const agesIn = (text) => [
-  ...PHRASES.flatMap((re) => [...text.matchAll(re)].map((m) => +m[1])),
-  ...[...text.matchAll(DECADES)].map((m) => DECADE[m[2].toLowerCase()]
-    + (PART[m[1]?.toLowerCase()] ?? 5))];
+/** Number words and Arabic digits as digits, short vowels dropped. */
+const plain = (text) => String(text)
+  .replace(/[\u064B-\u0652\u0640]/g, '')
+  .replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x660)
+  .replace(NUMBER, (w) => NUMBERS.indexOf(w.toLowerCase()) + 1);
+
+// what has an age and is no person
+const THING = 'bakery|counter|shop|store|business|company|firm|building|'
+  + 'house|villa|tree|palms?|car|table|cafe|restaurant|brand|office|'
+  + 'machine|oven|recipe|rug|carpet|door|wall|tradition|dates?|cheese|'
+  + 'honey|oud|wood|beef|meat|vinegar|leather|paper|stock|sign|clock';
+const SOMEONE = 'boy|girl|child|kid|man|woman|person|son|daughter|'
+  + 'customer|worker|owner|seller|baker|cashier|visitor|guest';
+const thingAfter = (rest) => {
+  const next = /^(?:[- ]+[a-z]+){0,3}/i.exec(rest)[0];
+  return new RegExp(`\\b(${THING})\\b`, 'i').test(next)
+    && !new RegExp(`\\b(${SOMEONE})s?\\b`, 'i').test(next);
+};
+const STATED = [
+  /\bage[d:]?\s+(\d{1,3})\b/gi,
+  /\b(\d{1,3})[- ]?(?:years?[- ]old\b|yrs?[- ]old\b|yo\b|y\/o\b|y\.o\.)/gi,
+  /\b(?:man|woman|person) of (\d{1,3})(?=$|[,.;:)]| (?:in|with|and|who)\b)/gi,
+  new RegExp('\\b(?:son|daughter|brother|sister|nephew|niece|boy|girl|'
+    + 'pupil)(?:,| of)?\\s+(\\d{1,2})\\b(?!\\s*(?:am|pm|:|%|[a-z]))', 'gi'),
+  /(?:عمره|عمرها|بعمر|عمر|في سن|يبلغ|تبلغ)(?: من العمر)?\s*(\d{1,3})/g,
+];
+const ofAThing = (t, m) => (/years?[- ]old|yrs/i.test(m[0])
+  && thingAfter(t.slice(m.index + m[0].length)))
+  || (/^age/i.test(m[0]) && new RegExp(`\\b(${THING})\\s+$`, 'i')
+    .test(t.slice(0, m.index)));
+
+/** Every age the words state of a person, as numbers. */
+export function agesIn(text) {
+  const t = plain(text);
+  return [
+    ...STATED.flatMap((re) => [...t.matchAll(re)]
+      .filter((m) => !ofAThing(t, m)).map((m) => +m[1])),
+    ...[...t.matchAll(DECADES)].map((m) => DECADE[m[2].toLowerCase()]
+      + (PART[m[1]?.toLowerCase()] ?? 5))];
+}
+
+const YOUNG = new RegExp('\\b(child|children|childlike|kids?|boys?|girls?|'
+  + 'teens?|pre-?teens?|tweens?|teenaged?|teenagers?|toddlers?|infants?|'
+  + 'newborns?|adolescents?|youngsters?|juveniles?|youths|minors|students?|'
+  + 'school ?(boy|girl|child)(ren|s)?|grand(child|children|son|daughter)|'
+  + 'little ones?|bab(y|ies)(?![- ](blue|pink|green|yellow|powder|spinach|'
+  + 'corn|carrots?|grand))|(a|school|young) pupils?(?! (of (the|his|her)|'
+  + 'dilat))|an? (minor|youth)(?=$|[,.;]| (at|in|with|and|who)\\b))\\b', 'i');
+const AR = '\\u0621-\\u064A';
+const ARABIC = new RegExp(`(?<![${AR}])(?:و|ف)?(?:ال|بال|لل|ل|ب)?`
+  + '(طفل(?:ة|ان|ين)?|[أا]طفال|رضيع(?:ة)?|مراهق(?:ة|ين|ون|ات)?|ولد|'
+  + '[أا]ولاد|بنت|بنات|صبي(?:ة|ان)?|تلميذ(?:ة|ات)?|تلاميذ|قاصر(?:ين)?|'
+  + 'حديث[ةي]? الولادة|(?:طالب(?:ة|ات)?|طلاب)(?= (?:في )?(?:ال)?مدرسة))'
+  + `(?:ها|ه|هم|ك|ي)?(?![${AR}])`);
+const NOBODY = new RegExp('\\b(no|without)\\s+(young\\s+)?(children|child|'
+  + 'kids?|minors?|teenagers?|babies)\\b', 'gi');
+
+/** The word that asks for someone young, or undefined. */
+export function youngWord(text) {
+  const t = plain(text).replace(NOBODY, '');
+  const hit = YOUNG.exec(t) ?? ARABIC.exec(t);
+  return hit?.[0] ?? agesIn(t).find((n) => n < MIN_AGE)?.toString();
+}
+
+/** A refusal for age: the order goes on by another way (adult-shot). */
+export class AgeRefused extends Error {
+  constructor(why) {
+    super(`refused: ${why}; adults only`);
+    this.underAge = true;
+  }
+}
 
 /** Refuses words that ask for anyone under age. */
 export function adultsOnly(text) {
-  const young = YOUNG.exec(text);
-  const low = agesIn(text).find((n) => n < MIN_AGE);
-  if (young || low !== undefined) throw new Error(`refused: "${
-    young?.[0] ?? low}" asks for someone under ${MIN_AGE}; adults only`);
+  const word = youngWord(text);
+  if (word !== undefined) throw new AgeRefused(
+    `"${word}" asks for someone under ${MIN_AGE}`);
 }
 
-/** The cast age: the field, else the words, else null. */
+/** The cast age: the written field, or null. */
 export function castAge(character, scene = '') {
   adultsOnly(`${scene} ${character.sheet ?? ''}`);
   const { age } = character;
-  // the written scene is deliberate; the sheet's age is drawn from a hash
-  if (age === undefined) return agesIn(scene)[0]
-    ?? agesIn(`${character.sheet ?? ''}`)[0] ?? null;
-  if (!Number.isInteger(age) || age < MIN_AGE || age > 100) throw new Error(
-    `refused: a cast person's age is a whole number from ${MIN_AGE}`);
+  if (age === undefined) return null;
+  if (!Number.isInteger(age) || age < MIN_AGE || age > 100) {
+    throw new AgeRefused(
+      `a cast person's age is a whole number from ${MIN_AGE}`);
+  }
   return age;
 }

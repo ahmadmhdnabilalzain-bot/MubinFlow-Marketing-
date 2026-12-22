@@ -6,6 +6,7 @@
 // Dress is modest (UAE audience). Refusals come back in words, before
 // any call is made. Every part that reaches fal is replaceable (`d`).
 import { createHash } from 'node:crypto';
+import { youngWord } from './people-age.mjs';
 import { standInPng } from './social-pictures.mjs';
 
 export const DRESS = {
@@ -39,9 +40,6 @@ const REAL = new RegExp('\\b(?:looks? like|look-?alike|likeness|resembl'
   + '\\w*|celebrit\\w*|famous|influencer|footballer|actor|actress|'
   + 'singer|politician|president|minister|sheikh|sheikha|ruler|royal|'
   + 'police|soldier|uniform|passport|id card)\\b', 'i');
-const MINOR = new RegExp('\\b(?:child|children|kid|kids|baby|babies|boy|'
-  + 'girl|toddler|teen\\w*|minor|infant|schoolchild\\w*|student)\\b',
-'i');
 const IMMODEST = new RegExp('\\b(?:swimwear|swimsuit|bikini|lingerie|'
   + 'underwear|shirtless|topless|low-cut|cleavage|sleeveless|shorts|'
   + 'miniskirt)\\b', 'i');
@@ -55,7 +53,9 @@ export function sceneFaults(scene) {
   if (CUE.test(scene) || REAL.test(scene)) out.push('the scene names or '
     + 'imitates a real person; a people picture shows an invented AI '
     + 'character only');
-  if (MINOR.test(scene)) out.push('a people picture shows adults only');
+  if (youngWord(scene) !== undefined) {
+    out.push('a people picture shows adults only');
+  }
   if (IMMODEST.test(scene)) out.push('dress stays modest: the scene asks '
     + 'for dress the audience would not expect');
   return out;
@@ -111,7 +111,7 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
     let got;
     try {
       got = await frameOf({ i, p, ratio, cast, first: frames[0], make,
-        edit });
+        edit, scene: scenes[i] });
     } catch (e) {
       got = { standIn: true, bytes: frames[0]?.bytes ?? standInPng(),
         why: String(e?.message ?? e) };
@@ -123,11 +123,12 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
   return { ok: true, character, frames };
 }
 
-function frameOf({ i, p, ratio, cast, first, make, edit }) {
+function frameOf({ i, p, ratio, cast, first, make, edit, scene }) {
   if (cast) {
     if (!cast.refs) throw new Error(`no accepted person: ${cast.why}`);
     // the door adds the accepted person's own views
-    return edit({ prompt: p.prompt, ratio, refs: [] });
+    return edit({ prompt: p.prompt, ratio, refs: [], scene,
+      character: cast.id });
   }
   if (i === 0) return make({ prompt: p.prompt, ratio });
   if (first.standIn) return { standIn: true, bytes: first.bytes };

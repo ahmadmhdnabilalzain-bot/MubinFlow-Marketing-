@@ -27,7 +27,9 @@ test('a frame render carries the plan id and the guideline checklist in '
   const seen = [];
   const model = fakeModel({});
   const door = falDoor({ job: 'INT-people', dir, media, check: {},
-    config: config(false), premake: { ...openGate(), requiredGuidelines:
+    config: config(false), small: async (c) => ({ text: c.step === 'read'
+      ? '{"people":true,"under21":false}'
+      : '{"sex":"man","age":38,"dress":"apron"}' }), premake: { ...openGate(), requiredGuidelines:
       FILES }, checklist: undefined,
     ask: async (c) => ({ callId: 'call-1', ...await model({ ...c,
       segments: [...String(c.carried).matchAll(/## segment (\S+)/g)]

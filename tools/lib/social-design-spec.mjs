@@ -6,6 +6,7 @@
 // writer as a reason. Nothing here draws: social-design.mjs does.
 import { createHash } from 'node:crypto';
 import { sceneFaults, DRESS } from './social-people.mjs';
+import { MIN_AGE } from './people-age.mjs';
 import { languagesOf } from './social-languages.mjs';
 
 const T = new URL('../../packages/social-templates/src/index.ts',
@@ -161,8 +162,18 @@ function variantFaults(t, d, proof, out) {
 }
 
 function peopleFaults(d, out) {
-  if (d.people.dress && !(d.people.dress in DRESS)) out.push('people.'
-    + `dress is one of ${Object.keys(DRESS).join(', ')}`);
+  const all = [['people', d.people], ...(d.slides ?? []).map((s, i) =>
+    [`slides[${i}].people`, s?.people])];
+  for (const [at, p] of all) {
+    if (!p) continue;
+    if (p.dress && !(p.dress in DRESS)) out.push(`${at}.dress is one of ${
+      Object.keys(DRESS).join(', ')}`);
+    if (p.sex && !['man', 'woman'].includes(p.sex)) out.push(
+      `${at}.sex is man or woman`);
+    if (p.age !== undefined && !(Number.isInteger(p.age) && p.age >= MIN_AGE
+      && p.age <= 100)) out.push(`${at}.age is a whole number from ${
+      MIN_AGE}: adults only`);
+  }
 }
 
 /** Why a people scene is refused, or []. */

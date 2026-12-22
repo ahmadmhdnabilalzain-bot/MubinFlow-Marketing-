@@ -21,11 +21,12 @@ const plainWords = (byLang) => Object.fromEntries(Object.entries(byLang)
 
 /** A slide whose picture is named as a product screen shows that screen:
  * no photograph is ever made of it. */
-function slideOf({ picture, screen, monitors, ...words }) {
+function slideOf({ picture, screen, monitors, people, ...words }) {
   const id = /^\s*(?:product|screen)\s*:\s*([\w-]+)/.exec(picture ?? '');
   return { ...plainWords(words), ...(id || screen ? { screen: id?.[1]
     ?? screen } : picture ? { picture,
-    ...(monitors ? { monitors } : {}) } : {}) };
+    ...(monitors ? { monitors } : {}),
+    ...(people ? { people } : {}) } : {}) };
 }
 
 /** With a designer at work, the writer names no family: it gives the

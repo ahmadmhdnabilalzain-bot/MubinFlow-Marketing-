@@ -17,18 +17,17 @@ const SKIN = ['warm olive', 'light brown', 'deep brown', 'fair'];
 const SIGNATURE = ['a small mole on the right cheek', 'one dimple',
   'a thin old scar through one eyebrow', 'thin reading glasses'];
 
-const SHEET_AGE = /\bin their (?:(?:early|mid|late)[ -])?\w+ies, /;
+const SHEET_AGE = /\bin their (?:(?:early|mid|late)[ -])?\w+ies, | aged \d+/;
 
-/** The bible of one invented person, the same for the same order. */
+/** The bible of one invented person, the same for the same order. Who
+ * they are is read from the cast's written fields, never from a scene. */
 export function bibleOf(character, scene = '') {
   const h = createHash('sha256').update(character.id).digest();
-  const woman = character.dress === 'abaya' || /\b(woman|she|her)\b/i
-    .test(scene);
-  const man = character.dress === 'kandura' || /\b(man|he|his)\b/i
-    .test(scene);
-  const age = castAge(character, scene) ?? pick([29, 34, 38], h[4]);
-  const who = woman ? 'woman' : man ? 'man' : pick(['woman', 'man'], h[0]);
-  return { age, who,
+  const age = castAge(character, scene);
+  const { sex } = character;
+  if (age === null || !['man', 'woman'].includes(sex)) throw new Error(
+    'the cast does not say who it is: sex and age are written fields');
+  return { age, who: sex, dress: character.dress ?? '',
     face: pick(FACE, h[1]), skin: pick(SKIN, h[2]),
     signature: pick(SIGNATURE, h[3]),
     // the age is said once, above: never a second, different one
@@ -99,19 +98,16 @@ export function filePerson(dir, id, bible, views) {
   return personOnFile(dir, id);
 }
 
-/** The accepted person of an order (by id, or the order's only one). */
+/** The accepted person of an order, by their cast id, or null. */
 export function personOnFile(dir, id) {
-  const root = dir && path.join(dir, 'cast');
-  if (!root || !fs.existsSync(root)) return null;
-  const ids = id ? [id] : fs.readdirSync(root);
-  for (const one of ids) {
-    const f = path.join(root, one, 'person.json');
-    const p = fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8'));
-    if (!p?.accepted) continue;
-    return { ...p, refs: VIEWS.map((v) => ({ label: `person-${v.id}`,
-      bytes: fs.readFileSync(path.join(root, one, `${v.id}.png`)) })) };
-  }
-  return null;
+  if (!id) throw new Error('no cast id was given: name the character '
+    + 'whose pictures these are');
+  const to = dir && castDir(dir, id);
+  const f = to && path.join(to, 'person.json');
+  const p = f && fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (!p?.accepted) return null;
+  return { ...p, refs: VIEWS.map((v) => ({ label: `person-${v.id}`,
+    bytes: fs.readFileSync(path.join(to, `${v.id}.png`)) })) };
 }
 
 /** The refusal of a scene with nobody accepted on file. */
