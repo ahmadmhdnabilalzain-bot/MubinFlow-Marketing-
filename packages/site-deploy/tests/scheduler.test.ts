@@ -8,6 +8,11 @@ import {
 import {
   operatorProblems, scanFolders,
 } from "./operator-scan";
+import { marketingClientArabicShown } from "@payroll/contract";
+
+// 4me: Arabic is served exactly when its group has a passing gate record.
+const arabic = (text: string | undefined) =>
+  /[\u0600-\u06FF]/.test(text ?? "");
 
 const live = site();
 beforeAll(() => live.start());
@@ -28,8 +33,8 @@ describe("4qt: reminders queue once and reach the channel once", () => {
     expect(s.channel.sent).toHaveLength(1);
     expect(s.channel.sent[0]?.to).toBe("owner@demobakery.example");
     expect(s.channel.sent[0]?.en).not.toBe("");
-    // 4me: Arabic is shown only once its group has a gate record.
-    expect(s.channel.sent[0]?.ar).not.toMatch(/[\u0600-\u06FF]/);
+    expect(arabic(s.channel.sent[0]?.ar))
+      .toBe(marketingClientArabicShown("order-notes"));
     w.jump(60 * DAY);
     await s.run();
     await s.run();
@@ -87,8 +92,8 @@ describe("4qz: the live check runs by itself on its schedule", () => {
     }
     expect(s.channel.sent).toHaveLength(1);
     expect(s.channel.sent[0]?.en).toContain(D);
-    // 4me: Arabic is shown only once its group has a gate record.
-    expect(s.channel.sent[0]?.ar).not.toMatch(/[\u0600-\u06FF]/);
+    expect(arabic(s.channel.sent[0]?.ar))
+      .toBe(marketingClientArabicShown("live"));
   });
   it("a spent schedule tells the client once that we still wait",
     async () => {
