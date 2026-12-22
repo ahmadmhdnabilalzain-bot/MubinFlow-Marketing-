@@ -18,6 +18,10 @@ const store = new AsyncLocalStorage();
 /** Runs `fn` as the making of one piece: { order, piece, runsDir }. */
 export const inPiece = (ctx, fn) => store.run({ ...ctx, seen: {} }, fn);
 
+/** Runs `fn` as the making of one step of an order's site: { order,
+ * artifact, runsDir }. */
+export const inStep = (ctx, fn) => store.run({ ...ctx, seen: {} }, fn);
+
 /** The seat whose work a generation of this kind is. */
 const seatOf = (kind) => (kind === 'social' ? 'copywriter'
   : 'media-generation');
@@ -57,10 +61,18 @@ const oneStep = (e, step) => e.artifact === step.artifact
  * use is still filed. */
 const itsPiece = (e, step) => Array.isArray(e.pieces)
   && e.pieces.some((p) => step.artifact === `social-piece-${p}`);
+/** The same for named steps of an order's site ("allow all", 4yq). */
+const itsStep = (e, step) => Array.isArray(e.artifacts)
+  && e.artifacts.includes(step.artifact);
 
 const names = (e, step) => e?.lifted_by === 'owner' && said(e.date)
   && said(e.words) && e.order === step.order
-  && (oneStep(e, step) || itsPiece(e, step));
+  && (oneStep(e, step) || itsPiece(e, step) || itsStep(e, step));
+
+/** True when the owner's lift opens the generations of this step. */
+export const stepLifted = (cfg, order, artifact, root) =>
+  (cfg.reviewHold?.lifts ?? []).some((e) => Array.isArray(e.artifacts)
+    && names(e, { order, artifact }) && ledgerSays(e.ledger, e.words, root));
 
 /** Claims the lift for the running generation, as { ledger, words }, or
  * null when it stays held. */
@@ -69,7 +81,8 @@ export function claimGeneration(cfg, job, root) {
   if (!ctx) return null;
   // a job may name its own step and seat (the order's design agent)
   const kind = job.liftStep ?? job.kind;
-  const step = { order: ctx.order, artifact: `social-piece-${ctx.piece}`,
+  const step = { order: ctx.order,
+    artifact: ctx.artifact ?? `social-piece-${ctx.piece}`,
     step: stepOf(ctx, kind), agent: job.seat ?? seatOf(kind) };
   const stem = `${step.artifact}-${step.step}`;
   // one order id names one folder: no path of its own

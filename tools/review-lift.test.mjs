@@ -20,7 +20,8 @@ const LIFT = real.reviewHold.lifts[0];
 test('the one named step opens, on the owner\'s quoted words', () => {
   assert.equal(real.reviewHold.held, true, 'the hold itself stands');
   // 4yq: the owner allows every review of this one order, an entry each
-  const site = real.reviewHold.lifts.filter((e) => !e.pieces);
+  const site = real.reviewHold.lifts.filter((e) => !e.pieces
+    && !e.artifacts);
   for (const e of site) {
     assert.equal(e.order, 'mubinflow-ae-site');
     assert.equal(e.lifted_by, 'owner');

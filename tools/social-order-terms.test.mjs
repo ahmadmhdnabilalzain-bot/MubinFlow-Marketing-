@@ -51,3 +51,21 @@ test('a run that stopped later uses its paid words again', async () => {
   assert.deepEqual(await keptAnswer(file, { a: 2 }, make), [3],
     'a new question is asked');
 });
+
+test('a caption is corrected a paragraph at a time, none is lost',
+  async () => {
+    const { arabicPass } = await import('./lib/social-arabic.mjs');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'para-'));
+    const w = { caption: { en: 'One.\n\nTwo.\n\nThree.',
+      ar: 'واحد.\n\nاثنان.\n\nثلاثة.' } };
+    const seen = [];
+    await arabicPass(async (lines) => { seen.push(...lines);
+      return { approved: true, lines: lines.map((l) => (l.en === 'Two.'
+        ? { ...l, ar: 'اثنان صحيحان.' } : l)) }; })(w, { dir, id: 'p1' });
+    assert.deepEqual(seen.map((l) => l.en), ['One.', 'Two.', 'Three.']);
+    assert.equal(w.caption.ar, 'واحد.\n\nاثنان صحيحان.\n\nثلاثة.');
+    await assert.rejects(arabicPass(async (lines) => ({ approved: false,
+      lines, heldBecause: 'x', record: { n: 1 } }))(w,
+    { dir, id: 'p2' }), /held: x/);
+    assert.ok(fs.existsSync(path.join(dir, 'p2.arabic-held.json')));
+  });
