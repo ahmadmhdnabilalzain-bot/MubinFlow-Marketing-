@@ -12,8 +12,13 @@ function inPage() {
   };
   const over = (a, b) => a.left < b.right - 1 && b.left < a.right - 1
     && a.top < b.bottom - 1 && b.top < a.bottom - 1;
-  const art = [...document.querySelectorAll('main figure')]
-    .map((e) => e.getBoundingClientRect());
+  // only what shows: a section clips a screen that runs past its end
+  const art = [...document.querySelectorAll('main figure')].map((e) => {
+    const r = e.getBoundingClientRect();
+    const box = e.closest('section').getBoundingClientRect();
+    return { left: r.left, right: r.right, top: Math.max(r.top, box.top),
+      bottom: Math.min(r.bottom, box.bottom) };
+  });
   for (const w of document.querySelectorAll('main :is(h1,h2,p,li,.btn)')) {
     if (drawn(w).some((l) => l.right > innerWidth + 1 || l.left < -1)) {
       out.push(`cut at the edge: "${w.textContent.trim().slice(0, 30)}"`);

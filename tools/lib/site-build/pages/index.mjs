@@ -19,7 +19,7 @@ export function homeMotion() {
 export function composed(page, lang, ctx, linkOf) {
   if (!productOf(page, ctx)) return null;
   return { body: productBody(page, lang, ctx, linkOf),
-    css: `${css('product.css')}\n${homeMotion()}` };
+    css: [css('product.css'), css('window.css'), homeMotion()].join('\n') };
 }
 
 export const isComposed = (page, ctx) => Boolean(productOf(page, ctx));

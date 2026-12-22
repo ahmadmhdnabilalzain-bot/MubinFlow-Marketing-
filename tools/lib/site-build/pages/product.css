@@ -71,7 +71,7 @@ padding:5rem 1.25rem;border-block-start:1px solid var(--line)}
 .pp-hero .pp-name{order:1}
 .pp-hero h1{order:2}
 .pp-hero .acts{order:3;margin:0 0 2rem}
-.pp-hero .pp-desk{order:4}
+.pp-hero :is(.pp-desk,.pp-app){order:4}
 .pp-hero .pp-demo{order:5;align-self:start;margin:2.5rem 0 1rem}
 .pp-hero .lede{order:6}
 }

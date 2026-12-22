@@ -25,6 +25,9 @@ fs.mkdirSync(shots, { recursive: true });
 const { file, order, deps } = standInOrder(work);
 const filed = (a) => order.records.findLast((r) => r.artifact === a)
   .files[0];
+// the filed captures of both products, as the order registers them
+order.screenAssets = JSON.parse(fs.readFileSync(
+  'docs/briefs/site-v3-client/screens/marketing/assets.json', 'utf8'));
 fs.writeFileSync(filed('website-copy'), JSON.stringify(
   { body: pagesCopyFixture() }));
 // the signed concept's own screens, not the stand-in list

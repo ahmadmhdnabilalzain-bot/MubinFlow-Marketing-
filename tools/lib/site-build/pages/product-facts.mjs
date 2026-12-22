@@ -5,15 +5,26 @@ import { wordFaults } from './words.mjs';
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
-/** The product group a page is about, or null. */
+/** The product's filed captures on the order, Arabic variants apart. */
+const capturesOf = (name, ctx) => (ctx.captures ?? [])
+  .filter((a) => a.product === name && ctx.screens[a.id]
+    && !a.id.endsWith('-ar'))
+  .map((a) => a.id);
+
+/** The product group a page is about, or null. The first product opens
+ * on its desk of signed screens; a later one with filed captures opens
+ * into its app and shows them all. */
 export function productOf(page, ctx) {
   const want = norm(page.name);
-  const group = ctx.first?.groups.find((g) => norm(g.product.en)
-    .endsWith(` - ${want}`));
-  if (!group) return null;
-  const screens = group.screens.filter((id) => ctx.screens[id]);
+  const at = ctx.first?.groups.findIndex((g) => norm(g.product.en)
+    .endsWith(` - ${want}`)) ?? -1;
+  if (at < 0) return null;
+  const group = ctx.first.groups[at];
+  const filed = at ? capturesOf(group.product.en, ctx) : [];
+  const screens = filed.length ? filed
+    : group.screens.filter((id) => ctx.screens[id]);
   return { name: group.product.en, live: group.live, note: group.note,
-    screens };
+    window: filed.length > 0, screens };
 }
 
 const WORDS = [['live', 'liveMark'], ['note', 'demoLabel']];

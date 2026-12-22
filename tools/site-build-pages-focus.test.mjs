@@ -25,7 +25,9 @@ async function screen(name, parts) {
 const menu = [1, 2, 3, 4].map((i) => rect(20, 80 * i, 90, 12, '#111'))
   .join('');
 const card = rect(260, 220, 1000, 500, '#111');
-const heading = rect(300, 130, 400, 32, '#111');
+// upright strokes, as a line of large letters is
+const heading = Array.from({ length: 50 }, (_, i) => rect(300 + i * 8, 130,
+  4, 32, '#111')).join('');
 
 test('the crop starts at the screen heading, not the menu', async () => {
   const box = await focusBox(await screen('app.png', menu + heading + card));
@@ -58,4 +60,11 @@ test('the crop is cut from the filed screen, not a trimmed copy', async () => {
     { w: { src: 'w.png' } });
   assert.equal(out.w.src, 'w-cut.png');
   assert.equal(out.w.focus.src, 'w-focus.png');
+});
+
+test('a tall outlined field is not taken for the heading', async () => {
+  const field = '<rect x="300" y="300" width="600" height="46" fill="none" '
+    + 'stroke="#111" stroke-width="2"/>';
+  const box = await focusBox(await screen('f.png', heading + field));
+  assert.ok(box.top <= 130, `top ${box.top}`);
 });

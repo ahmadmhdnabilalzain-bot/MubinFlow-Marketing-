@@ -8,7 +8,9 @@ const sharp = createRequire(new URL('../../../../packages/asset-pipe/'
 const SCAN = 720;
 const INK = 20;
 const JOIN = 7;
-const TALL = [10, 19];
+const TALL = [10, 21];
+// a line of letters fills its box; a card or a field is only its outline
+const FILLED = 0.3;
 const PART = 0.36;
 const SHAPE = 0.75;
 const PAD = 8;
@@ -37,12 +39,13 @@ function marks({ W, H, at }) {
 
 /** The box of the shape at `start`, which is wiped as it is walked. */
 function shape(on, W, start) {
-  const box = { x0: W, y0: Infinity, x1: 0, y1: 0 };
+  const box = { x0: W, y0: Infinity, x1: 0, y1: 0, n: 0 };
   const todo = [start];
   on[start] = 0;
   while (todo.length) {
     const i = todo.pop();
     const [x, y] = [i % W, Math.floor(i / W)];
+    box.n++;
     box.x0 = Math.min(box.x0, x);
     box.x1 = Math.max(box.x1, x);
     box.y0 = Math.min(box.y0, y);
@@ -57,10 +60,10 @@ function shape(on, W, start) {
 }
 
 /** Shaped like a heading: a line of large text under the top bar. */
-const isHeading = ({ x0, x1, y0, y1 }, H) => {
+const isHeading = ({ x0, x1, y0, y1, n }, H) => {
   const h = y1 - y0 + 1;
   return h >= TALL[0] && h <= TALL[1] && x1 - x0 > h * 2
-    && y0 > H * 0.09 && y0 < H * 0.6;
+    && n > (x1 - x0 + 1) * h * FILLED && y0 > H * 0.09 && y0 < H * 0.6;
 };
 
 /** The screen's heading: the tallest such line, the higher of equals. */

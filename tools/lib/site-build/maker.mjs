@@ -120,10 +120,12 @@ export async function buildSite(d) {
     legalName: d.order.legalName,
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
+    captures: d.order.screenAssets ?? [],
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
-    base.first.groups.flatMap((g) => g.screens));
+    [...new Set([...base.first.groups.flatMap((g) => g.screens),
+      ...base.captures.map((a) => a.id)])]);
   const bad = [...linkFaults(base),
     ...(base.first ? stageFaults(base.first, plan.languages) : []),
     ...composedFaults(plan.pages, base, plan.languages),
