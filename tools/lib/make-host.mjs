@@ -4,6 +4,8 @@
 // package runner that runs one agent step against both. Nothing here
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
+import { documentActions } from './actions.mjs';
+import { guideless } from './guideless.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { inScope } from './scope-languages.mjs';
@@ -165,16 +167,19 @@ function metered(inner, spec, deps, lc) {
   return { run: (r) => withUsage({ job: spec.jobNumber,
     service: spec.service,
     step: spec.name ?? spec.artifact, role: spec.agent,
-    root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
+    root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief',
+    actions: documentActions(spec.artifact,
+      { judge: spec.kind === 'sign-off' }) },
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
       query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
     async (k) => {
-      const end = await inner.run({ ...r, model,
+      const end = await guideless(inner).run({ ...r, model,
         system: withKnowledge(r.system, k),
         first: withPassages(r.first, k) });
       return { costUsd: end.costMicros / 1e6, units: unitsOf(end),
+        followed: end.followed,
         requestId: randomUUID(), answer: end };
     });
     return got.answer;

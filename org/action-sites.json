@@ -95,8 +95,7 @@
    "keyword-research",
    "article-answer"
   ],
-  "packages/host-prod/src/build.ts": ["client-message", "client-question"],
-  "packages/pilot/src/host.ts": ["client-message", "client-question"],
+   "packages/pilot/src/host.ts": ["judge:film-shot"],
   "packages/task-visitor/src/cli.ts": ["judge:page-layout"],
   "packages/package-plan/src/live.ts": [
    "film-script",
@@ -107,6 +106,7 @@
  },
  "byArtifact": {
   "document steps: the artifact names the actions": [
+   "packages/host-prod/src/build.ts",
    "tools/lib/make-host.mjs",
    "packages/runner/src/runner.ts"
   ]

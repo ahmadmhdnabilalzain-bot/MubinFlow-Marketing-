@@ -16,7 +16,9 @@ import { marketingClaudeCouncilMember } from "./council-member";
 import { knowledgeSystem } from "./door-session";
 
 // what these calls make or judge, for the guides (4zn)
-const ACTIONS = ["web-copy", "judge:web-copy"];
+// each seat declares its own: the writer makes, the checker judges
+const actionsOf = (role: string) => role === "web-developer"
+  ? ["judge:web-copy"] : ["web-copy"];
 
 export type MarketingFloorSeatsConfig = { root: string;
   /** What one call of the writer may spend, USD. */
@@ -41,7 +43,7 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     ...(renew ? { renew: () => marketingMeteredSeat(renew.call(inner), c) }
       : {}),
     async ask(a) {
-    const r = await withUsage({ actions: ACTIONS,
+    const r = await withUsage({ actions: actionsOf(c.role),
       job: c.job, step: c.step, role: c.role,
       service: c.service },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,

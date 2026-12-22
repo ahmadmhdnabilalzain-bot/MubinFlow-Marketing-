@@ -3440,6 +3440,10 @@
    "why": "the map of actions to guides, read by the door (4zn)"
   },
   {
+   "match": "org/artifact-actions.json",
+   "why": "which guides each document opens: code data"
+  },
+  {
    "match": "org/action-sites.json",
    "why": "which call sites declare which actions"
   },

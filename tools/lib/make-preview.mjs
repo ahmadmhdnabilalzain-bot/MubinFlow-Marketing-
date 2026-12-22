@@ -46,8 +46,8 @@ const ACTIONS = [
   'page-layout',
   'headline-hook',
   'colour-type',
-  'judge:page-layout',
 ];
+const JUDGES = ['judge:page-layout'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -56,7 +56,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 /** The seams of a run: the real ones, each replaceable by a test's. */
 export function seamsOf(order, opts, deps) {
   const model = deps.model ?? writerModel(root);
-  const meter = (role, fn) => withUsage({ actions: ACTIONS,
+  const meter = (role, fn) => withUsage({
+    actions: role === JUDGE ? JUDGES : ACTIONS,
     job: opts['job-number'],
     step: PREVIEW, role, service: 'website', root: deps.jobsRoot,
     spend: order.spend }, fn);

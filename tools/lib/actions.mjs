@@ -37,7 +37,33 @@ export function actionMap(root = ROOT) {
       ...(learned[id] ?? []).map((f) => [f])];
     a.judgeGuides = full(a.judgeGuides);
   }
+  const steps = documentRows(root);
+  for (const [id, r] of Object.entries(steps?.artifacts ?? {})) {
+    raw.actions[`doc-${id}`] = { is: `the ${id} document`, makes: ["text"],
+      guides: joined(r.guides).map((x) => [x]) };
+  }
   return raw;
+}
+
+/** org/artifact-actions.json: what each document step opens. */
+function documentRows(root) {
+  const p = path.join(root, "org", "artifact-actions.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null;
+}
+
+/** A step that judges: it is never a maker, whatever it declares. */
+export const judging = ({ stepKind, step } = {}) => stepKind === "review"
+  || /(^|[-_ :])(judge|review|reviewer|sign-off)([-_ :]|$)/i.test(step ?? "");
+
+/** The actions of a document step (an artifact, or a named step). */
+export function documentActions(name, { judge, root = ROOT } = {}) {
+  const map = documentRows(root);
+  const id = map?.steps?.[name] ?? name;
+  const row = map?.artifacts?.[id];
+  if (!row) return [];
+  const ids = [`doc-${id}`, ...row.actions];
+  return judge || judging({ step: name })
+    ? ids.map((x) => `judge:${x}`) : ids;
 }
 
 const store = new AsyncLocalStorage();
@@ -57,7 +83,10 @@ export function detect(text, map = actionMap()) {
 /** Whether a declaration can make what the call makes (`kind`: the loop
  * job's): the declared action must be what the call makes. */
 export function unfit(declared, kind, map) {
-  if (!kind || kind === "text" || kind === "3d") return false;
+  // only a loop kind says what is made; a runner step ("sign-off") does not
+  if (!["picture", "film", "website", "social", "logo"].includes(kind)) {
+    return false;
+  }
   return !declared.some((id) => map.actions[bare(id)]?.makes
     .includes(kind));
 }
@@ -199,9 +228,10 @@ function declarationGaps(declared, kind, map) {
 
 /** Everything one call carries for its actions. */
 export function forCall({ declared = [], text = "", kind, model, review,
-  root = ROOT }) {
+  step, root = ROOT }) {
   const map = actionMap(root);
-  const ids = resolve({ declared, text, kind, review, map });
+  const ids = resolve({ declared, text, kind,
+    review: review || judging({ step }), map });
   const got = guidesOfSafe(ids, { model, text, root });
   const gaps = [...declarationGaps(declared, kind, map), ...got.gaps];
   const block = guideBlock(ids, got.guides);

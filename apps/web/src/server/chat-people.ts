@@ -13,6 +13,9 @@ import {
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["client-message", "client-question"];
+// the delivered scene and the concepts are page work, talked over
+const SCENE = ["client-message", "page-layout"];
+const CONCEPT = ["client-message", "page-layout", "colour-type"];
 
 /** The limits of one chat turn. `maxCostMicros` is what a turn is
  * expected to cost, never a limit (LEDGER 4ui): the measured cold
@@ -48,7 +51,7 @@ export function runnerSceneAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerSceneAgent({ root, session: chatSession(
     doorSession(sdkSession(), { model, estimateUsd: 0.12,
-      actions: ACTIONS })), model,
+      actions: SCENE })), model,
     limits: CHAT_LIMITS });
 }
 
@@ -58,6 +61,6 @@ export function runnerConceptAgentOf(model: string,
   // through the knowledge door (LEDGER 4sk): packs and rules go in
   return runnerConceptAgent({ root, session: chatSession(
     doorSession(sdkSession(), { model, estimateUsd: 0.12,
-      actions: ACTIONS })), model,
+      actions: CONCEPT })), model,
     limits: CHAT_LIMITS });
 }

@@ -18,7 +18,7 @@ import { open as openSegment, poolRecord, mapAt, PoolRefusal,
 import { loadMap } from "./pool-map.mjs";
 import { retrieve, passageBlock } from "./pool-retrieve.mjs";
 import { isLean, leanRules } from "./rule-binding.mjs";
-import { forCall } from "./actions.mjs";
+import { forCall, judging } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -277,7 +277,7 @@ export function assemble(role, root = REPO, opts = {}) {
   const act = actionsOf(opts, root);
   // a film or picture maker is sent the rules that bind its action; the
   // reviewer and everything else get all of them (4zn)
-  const lean = opts.stepKind !== "review" && isLean(act.ids, root);
+  const lean = !judging(opts) && isLean(act.ids, root);
   const blocks = [...files.map((f) => [f.path, f.text]),
     ...mods.filter((x) => x.text && !x.dup).map((x) => [x.m.id, x.text])];
   const notice = poolNotice(services, root);
@@ -325,7 +325,7 @@ function actionsOf(opts, root) {
   }
   return forCall({ declared: opts.actions, kind: opts.kind,
     text: opts.actionText ?? opts.query ?? "", model: opts.renderModel,
-    review: opts.stepKind === "review", root });
+    review: opts.stepKind === "review", step: opts.step, root });
 }
 
 /** What the usage line records of a call's knowledge. */
@@ -371,9 +371,10 @@ function anthropicSystem(params, k) {
     ...(k.order ? [mark({ type: "text", text: k.order })] : [])];
 }
 
-/** The action's guides, in the last user message, before its words. */
+/** The action's guides, once, in the first user message: a later turn
+ * of a tool loop must open with its tool results. */
 function beforeTask(messages, key, block, guides) {
-  const last = messages?.findLast?.((x) => (x.role ?? "user") === "user");
+  const last = messages?.find?.((x) => (x.role ?? "user") === "user");
   if (!guides || !last) return;
   const own = typeof last[key] === "string" ? [block(last[key])]
     : last[key] ?? [];

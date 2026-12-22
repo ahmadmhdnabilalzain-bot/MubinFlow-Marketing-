@@ -1,6 +1,8 @@
 // Types of the usage gateway (tools/lib/usage.mjs) for the packages.
 export class UsageRefusal extends Error {}
 export type UsageCaller = {
+  /** What the call makes or judges, for its guides (4zn). */
+  actions?: readonly string[] | undefined;
   job?: string | undefined; step?: string | undefined;
   role?: string | undefined; root?: string | undefined;
   dir?: string | undefined; order?: string | undefined;
@@ -70,7 +72,7 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
   estimateUsd: number | ((k: DoorKnowledge) => number);
   expectTokensIn?: number | ((k: DoorKnowledge) => number);
   query?: string | undefined; stepKind?: string | undefined;
-  plan?: unknown },
+  plan?: unknown; actions?: readonly string[] | undefined },
 run: (knowledge: DoorKnowledge) => Promise<T>): Promise<T>;
 
 /** What the knowledge door hands a call (LEDGER 4sk): the text to put

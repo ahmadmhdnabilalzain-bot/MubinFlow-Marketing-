@@ -6,6 +6,7 @@
 // names its job, step and role with `withUsage`.
 import { runUnits, systemWith } from "../../../tools/lib/prompt-cache.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
+import { guideless } from "../../../tools/lib/guideless.mjs";
 import type { ModelSession } from "./types";
 
 /** The system text of a call with the door's knowledge: the stable
@@ -34,11 +35,13 @@ export function doorSession(inner: ModelSession,
     await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
       query: r.first, estimateUsd: spec.estimateUsd,
       actions: spec.actions }, async (k) => {
-      end = await inner.run({ ...r,
+      end = await guideless(inner).run({ ...r,
         system: knowledgeSystem(r.system, k),
         first: knowledgeMessage(r.first, k) });
       // `images`: the pictures the call carried (fix-seat-sees)
-      return { costUsd: end.costMicros / 1e6, units: { ...runUnits(end.usage),
+      return { costUsd: end.costMicros / 1e6,
+        followed: (end as { followed?: string }).followed,
+        units: { ...runUnits(end.usage),
         images: r.firstImages?.length ?? 0 } };
     });
     return end;

@@ -5,10 +5,12 @@
 // guide. The gap is kept (no client text) for the audit step, and the
 // judge of the work reads the same guide.
 import { AsyncLocalStorage } from "node:async_hooks";
-import { spawnSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { actionMap, guidesOfSafe, ROOT } from "./actions.mjs";
+import { promisify } from "node:util";
 import { checkGuide, gateGuide, renderGuide, SHAPE } from "./web-guide.mjs";
 
 export const CHEAP = "claude-haiku-5-5";
@@ -40,12 +42,16 @@ export function sourcesFor(id, root = ROOT) {
   return (raw[familyOf(id)] ?? []).map((u) => u.join ? u.join.join("") : u);
 }
 
-/** The app's web reader, on one page; null when it cannot be read. */
-export function readPage(url, root = ROOT) {
-  const r = spawnSync(process.execPath, [path.join(root, "tools",
-    "web.mjs"), "read", url, "--max-chars", "24000"], { encoding: "utf8",
-    timeout: 90_000, env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
-  return r.status === 0 && r.stdout.length > 600 ? r.stdout : null;
+/** The app's web reader, on one page; null when it cannot be read. It
+ * never blocks the process. */
+export async function readPage(url, root = ROOT) {
+  try {
+    const r = await promisify(execFile)(process.execPath, [path.join(root,
+      "tools", "web.mjs"), "read", url, "--max-chars", "24000"],
+    { encoding: "utf8", timeout: 50_000,
+      env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
+    return r.stdout.length > 600 ? r.stdout : null;
+  } catch { return null; }
 }
 
 /** The guides of the same family that are there. */
@@ -114,7 +120,9 @@ export function keep(dir, row) {
 
 export function readGaps(dir) {
   return (textAt(path.join(dir, "gaps.jsonl")) ?? "").split("\n")
-    .filter(Boolean).map((l) => JSON.parse(l));
+    .filter(Boolean).flatMap((l) => {
+      try { return [JSON.parse(l)]; } catch { return []; }
+    });
 }
 
 /** A stored guide file, held to the same check as a fresh one. */
@@ -135,24 +143,71 @@ export function stored(dir, id) {
   return open ? { guide: open, provisional: true } : null;
 }
 
+/** Bookkeeping never stops a call or loses a paid answer. */
+function quietly(what, fn) {
+  try { fn(); } catch (e) {
+    console.error(`guide gap: ${what} not kept (${e.code ?? e.name})`);
+  }
+}
+
+const poolOf = (root) => createHash("sha1").update(textAt(path.join(root,
+  "org", "knowledge-pool.json")) ?? "").digest("hex").slice(0, 12);
+
+/** True when research for this action failed lately: not again within a
+ * day, unless the pool has changed. */
+function failedLately(o, id) {
+  try {
+    const f = JSON.parse(textAt(fileOf(o.dir, "failed", id)));
+    return f.pool === poolOf(o.root)
+      && Date.now() - Date.parse(f.at) < 86_400_000;
+  } catch { return false; }
+}
+
+const save = (file, value) => quietly(path.basename(file), () => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(value, null, 1)}\n`);
+});
+
+/** The research, saved whether or not the order is still waiting. */
+async function researched(gap, o) {
+  let got;
+  try { got = await research(gap, o); } catch (e) {
+    got = { note: `research error: ${e.code ?? e.name}` };
+  }
+  if (got.guide) {
+    save(fileOf(o.dir, "provisional", gap.action), got.guide);
+  } else {
+    save(fileOf(o.dir, "failed", gap.action), { at: new Date()
+      .toISOString(), pool: poolOf(o.root), note: got.note });
+  }
+  return got;
+}
+
+function within(promise, ms) {
+  let timer;
+  const late = new Promise((done) => {
+    timer = setTimeout(done, ms, { note: "research still running" });
+  });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
 async function fillOne(gap, o) {
   const near = nearest(gap.action, o.root);
   let had = stored(o.dir, gap.action), used = had ? "stored" : "nearest";
   let note = null;
-  if (!had && !(await answers(near, o.task, gap, o))) {
-    const got = await research(gap, o);
+  if (!had && failedLately(o, gap.action)) note = "research failed lately";
+  else if (!had && !(await answers(near, o.task, gap, o))) {
+    const got = await within(researched(gap, o), o.waitMs);
     note = got.note ?? null;
     if (got.guide) {
-      fs.mkdirSync(path.join(o.dir, "provisional"), { recursive: true });
-      fs.writeFileSync(fileOf(o.dir, "provisional", gap.action),
-        `${JSON.stringify(got.guide, null, 1)}\n`);
       had = { guide: got.guide, provisional: true };
       used = "research";
     }
   }
-  keep(o.dir, { action: bare(gap.action), task: gap.is, missing: gap.why,
-    used, judged: gap.action.startsWith("judge:") ? "same guide"
-      : "by its judge, on the same guide", ...(note ? { note } : {}) });
+  quietly("gap", () => keep(o.dir, { action: bare(gap.action),
+    task: gap.is, missing: gap.why, used,
+    judged: gap.action.startsWith("judge:") ? "same guide"
+      : "by its judge, on the same guide", ...(note ? { note } : {}) }));
   return { gap, near, had, used, note };
 }
 
@@ -175,16 +230,17 @@ function byAction(gaps) {
 /** { block, record } for the gaps of one call. `ports.ask` is a metered
  * seat call, `ports.read` the web reader. Never throws for a gap. */
 export async function fillGaps(gaps, { task = "", dir = gapDir(), ask,
-  read = readPage, root = ROOT }) {
+  read = readPage, root = ROOT, waitMs = 60_000 }) {
   const done = [];
   for (const gap of byAction(gaps)) {
     try {
       done.push(await asFiller(() => fillOne(gap,
-        { task, dir, ask, read, root })));
+        { task, dir, ask, read, root, waitMs })));
     } catch (e) {
-      keep(dir, { action: bare(gap.action), task: gap.is,
-        missing: gap.why, used: "nearest", note: String(e.message)
-          .slice(0, 160) });
+      // a short code only: a message may quote the client
+      quietly("gap", () => keep(dir, { action: bare(gap.action),
+        task: gap.is, missing: gap.why, used: "nearest",
+        note: `error: ${e.code ?? e.name}` }));
       done.push({ gap, near: nearest(gap.action, root), had: null,
         used: "nearest" });
     }
@@ -198,9 +254,10 @@ export async function fillGaps(gaps, { task = "", dir = gapDir(), ask,
 /** What the seat or judge said of work made across a gap, for the audit:
  * the guide numbers only, none of the answer's words. */
 export function keepResults(dir, gaps, followed) {
-  const broke = /broke/i.test(followed);
+  // the judge's line has a shape: "broke G2: ..." or "none broken"
+  const broke = /(^|;)\s*broke\s+G\d+/i.test(followed);
   for (const id of new Set(gaps.map((g) => bare(g.action)))) {
-    keep(dir, { action: id, result: broke ? "judge found a breach"
-      : "followed" });
+    quietly("result", () => keep(dir, { action: id,
+      result: broke ? "judge found a breach" : "followed" }));
   }
 }

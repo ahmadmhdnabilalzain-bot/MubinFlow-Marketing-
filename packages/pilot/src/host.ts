@@ -39,8 +39,6 @@ import { openSources, type OpenedSources, type PilotSources }
   from "./real";
 import { taskSink } from "./sinks";
 
-// what these calls make or judge, for the guides (4zn)
-const ACTIONS = ["client-message", "client-question"];
 
 /** What a viewer that calls a provider needs of the host: the secrets
  * and the adapter capability to open its key. */
@@ -178,8 +176,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const runner: MarketingRunner = { run: (client, input) =>
     createRunner({ root: o.root, limits, clock, ids: host.ids,
       session: o.session ? o.session(input.task)
-        : doorSession(sdkSession(o.claude), { estimateUsd: 0.12,
-          actions: ACTIONS }),
+        : doorSession(sdkSession(o.claude), { estimateUsd: 0.12 }),
       services: storedServices(base.store),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
   const vh: ViewerHost = { secrets: base.secrets,
@@ -198,7 +195,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     files: base.files, clock,
       session: o.viewerSession ?? doorSession(sdkSession(o.claude),
         { estimateUsd: 0.12,
-          actions: ACTIONS }),
+          actions: ["judge:film-shot"] }),
       model: defaultViewerModel(o.root),
       sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
   const site = pick(o.site, base.site, () =>

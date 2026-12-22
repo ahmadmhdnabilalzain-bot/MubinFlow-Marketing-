@@ -342,7 +342,7 @@ function toLine(c, r, e, o) {
 function doorOf(c, dir) {
   const a = actionContext();
   try {
-    const k = assemble(c.role, undefined, { jobsRoot: c.root,
+    const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
       query: c.query, stepKind: c.stepKind, gate: c.gate,
       order: c.order ?? readOrderId(dir) ?? undefined,
@@ -478,7 +478,7 @@ const wordsOf = (j) => [j?.system, j?.messages, j?.contents,
   : JSON.stringify(x)).join("\n");
 
 /** A provider's JSON answer without the guides line, and the line. */
-function withoutGuides(buf) {
+export function withoutGuides(buf) {
   try {
     const j = JSON.parse(buf.toString("utf8"));
     const parts = j.content ?? j.candidates?.[0]?.content?.parts ?? [];
@@ -488,8 +488,13 @@ function withoutGuides(buf) {
       p.text = got.text;
       if (got.followed) said.push(got.followed);
     }
-    return said.length ? { followed: said.join("; "),
-      buf: Buffer.from(JSON.stringify(j)) } : { buf, followed: null };
+    if (!said.length) return { buf, followed: null };
+    // an empty text block must not go back to the model in a tool turn
+    const full = (x) => x.text !== "";
+    if (j.content) j.content = j.content.filter(full);
+    else parts.splice(0, parts.length, ...parts.filter(full));
+    return { followed: said.join("; "), empty: parts.length === 0
+      || j.content?.length === 0, buf: Buffer.from(JSON.stringify(j)) };
   } catch { return { buf, followed: null }; }
 }
 
@@ -562,11 +567,12 @@ export async function gatedFetch(url, init = {}) {
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
-  const callId = crypto.randomUUID();
+  let callId = crypto.randomUUID();
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let res;
-  try { res = await fetch(url, init); } catch (err) {
+  const send = () => fetch(url, init);
+  try { res = await send(); } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
     throw err;
@@ -574,10 +580,22 @@ export async function gatedFetch(url, init = {}) {
   let buf = Buffer.from(await res.arrayBuffer());
   const headers = Object.fromEntries([...res.headers]
     .map(([k, v]) => [k.toLowerCase(), v]));
-  const a = readAnswer(r, e, res.status, headers, buf);
+  let a = readAnswer(r, e, res.status, headers, buf);
   const good = res.status >= 200 && res.status < 300;
   if (k && good) {
-    const cut = withoutGuides(buf);
+    let cut = withoutGuides(buf);
+    // the line alone is no answer: asked once more, both calls counted
+    if (cut.empty) {
+      append(dir, toLine(c, r, e, { ...a, status: res.status, order,
+        callId, door, outcome: "ok" }));
+      callId = crypto.randomUUID();
+      append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
+        order, callId, basis: "pending", door }));
+      res = await send();
+      buf = Buffer.from(await res.arrayBuffer());
+      a = readAnswer(r, e, res.status, Object.fromEntries(res.headers), buf);
+      cut = withoutGuides(buf);
+    }
     buf = cut.buf;
     if (cut.followed && door?.pool) door.pool = { ...door.pool,
       guides: { ...door.pool.guides, followed: cut.followed } };
@@ -599,6 +617,17 @@ export async function gatedHttp(r) {
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
   return { status: res.status, headers,
     body: new Uint8Array(await res.arrayBuffer()) };
+}
+
+/** One run of a command seat; an answer that is the guides line alone is
+ * asked once more, and costs what both cost. */
+async function asked(run, k) {
+  const a = await run(k);
+  const at = typeof a?.text === "string" ? a : a?.answer;
+  if (typeof at?.text !== "string" || !at.text.includes("<guides>")
+    || takeFollowed(at.text).text !== "") return a;
+  const b = await run(k);
+  return { ...b, costUsd: (a.costUsd ?? 0) + (b.costUsd ?? 0) };
 }
 
 /** A paid call that is not an HTTP request of ours (the Claude command
@@ -636,14 +665,14 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
-  try { a = await run(k); } catch (err) {
+  try { a = await asked(run, k); } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
     throw err;
   }
   // the guides the seat says it followed, off the answer and onto the
   // call's record (4zn)
-  const followed = stripAnswer(a);
+  const followed = stripAnswer(a) ?? a?.followed ?? null;
   if (followed) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
   if (followed && k.gaps?.length && !isFilling()) {
