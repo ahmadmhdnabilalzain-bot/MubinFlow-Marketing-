@@ -25,7 +25,7 @@ import {
 } from "./runner-orders";
 import { pgRecords } from "./kv";
 import { allOrderWatch } from "./order-watch";
-import { outboxChannel } from "./runner-outbox";
+import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
@@ -129,6 +129,17 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
   }) };
 }
 
+/** A stopped step's record by mail to the operations address; with no
+ * address set it stays in the records and the log alone. */
+export function operationsMail(h: ProdHost,
+  env: Record<string, string | undefined> = process.env):
+Pick<JobPorts, "tellOperations"> {
+  return { tellOperations: async (a) => {
+    const to = env["MARKETING_OPERATIONS_EMAIL"];
+    if (to) await queueTeamAlert(h.db, { ...a, to }, h.time.iso());
+  } };
+}
+
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
     w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
@@ -136,7 +147,8 @@ export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   ...(w.schedule ? { scheduleOrders: w.schedule,
     insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
-    ports: { ...serviceJobs(h, w.social), ...orders, ...w.jobs } as JobPorts,
+    ports: { ...serviceJobs(h, w.social), ...orders, ...operationsMail(h),
+      ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
 }
 

@@ -15614,7 +15614,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -40690,11 +40690,12 @@
   },
   {
    "id": "packages/worker-service/src/jobs.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// a renewal that fails, or throws, never ends the work it ",
-    "keeps"
+    "* order's step (`again`) is never closed by giving up: it ",
+    "rests and is ⏎ // a renewal that fails, or throws, never ",
+    "ends the work it keeps"
    ],
    "check": "code",
    "evidence": [
@@ -40823,7 +40824,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/card-steps-words.test.ts",
-    "packages/worker-service/tests/gave-up.test.ts"
+    "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
   {
@@ -41414,11 +41415,12 @@
   },
   {
    "id": "packages/worker-service/src/types.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Steps still to come before the next one the client ",
-    "must take, in"
+    "/** The operations mail: a record of a stop, never a ",
+    "question that ⏎ /** Steps still to come before the next ",
+    "one the client must take, in"
    ],
    "check": "code",
    "evidence": [
@@ -41451,7 +41453,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/gave-up.test.ts",
+    "packages/worker-service/tests/stops.test.ts",
     "packages/worker-service/tests/website-order.test.ts"
    ]
   },

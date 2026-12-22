@@ -179,7 +179,8 @@ describe("a comment on a made video (4xa)", () => {
 });
 
 describe("a change that cannot be made", () => {
-  it("keeps the comment, tries three times, then says so", async () => {
+  it("keeps the comment, says so, and tries again ever more slowly",
+    async () => {
     const r = rig();
     let tries = 0;
     r.ports.revise = async () => {
@@ -194,8 +195,15 @@ describe("a change that cannot be made", () => {
     }
     expect((await r.pieces())[0]).toMatchObject({ status: "revising",
       request: "another view" });
-    expect(tries).toBe(3);
+    // three tries, then one each after 1 hour, 4 hours and a day; from
+    // there once a week (4qp: it waits for nobody, and spends little)
+    expect(tries).toBe(6);
     expect((await r.msgs()).some((m) => m.key.includes("delay/"))).toBe(
       true);
+    for (let i = 0; i < 6; i++) {
+      await r.tick();
+      r.hours(24);
+    }
+    expect(tries).toBe(7);
   });
 });

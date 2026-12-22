@@ -196,8 +196,11 @@ describe("the website order job", () => {
       expect(t.length).toBe(1);
       const d = (await queuedMessages(rec, "demo-bakery")).filter((x) =>
         x.kind === "delay");
-      expect(d.length).toBe(1);
-      expect(d[0]!.en).toContain("delay");
+      // the delay with its time, then, after the retry that failed too,
+      // that we still try: never a third
+      expect(d.map((x) => x.en)).toEqual([
+        expect.stringContaining("delay"),
+        expect.stringContaining("try again on our own")]);
       expect(notified.filter((n) => (n as { to: { kind: string } }).to
         .kind === "operator")).toEqual([]);
       await p.close();

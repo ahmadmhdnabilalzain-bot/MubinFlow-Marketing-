@@ -342,6 +342,19 @@
    ]
   },
   "delay": {
+   "still-trying": [
+    "We have not been able to finish {what} yet. We try again on our ",
+    "own, next in {time}. You do not need to do anything."
+   ],
+   "picture-again": [
+    "One of your pictures is not yet up to our standard. We will ",
+    "make a fresh one on our own. You do not need to do anything."
+   ],
+   "picture-stopped": [
+    "We could not bring one of your pictures up to our standard. ",
+    "We have stopped making new versions of it, so nothing more is ",
+    "spent on it, and it is not used."
+   ],
    "message-time": [
     "There is a short delay with {what}. We are on it and ",
     "expect to be back on track in {time}."

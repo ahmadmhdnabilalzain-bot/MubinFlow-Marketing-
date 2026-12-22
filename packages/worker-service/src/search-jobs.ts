@@ -3,6 +3,8 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
+import { restMinutes, tellDelay, tellStillTrying } from "./stops";
+import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { lessonsNote } from "./result-lessons-job";
@@ -18,7 +20,7 @@ import { fixAct } from "./search-fix-step";
 import { runWeekly, weeksDue } from "./search-weekly";
 import {
   clientStep, newOrder, nextStep, tick, type Rules, type SearchBrief,
-  type SearchOrder, type SearchPorts,
+  type SearchOrder, type SearchPorts, release,
 } from "./search-order";
 
 const COLLECTION = "search-order";
@@ -132,10 +134,14 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     await say(e, o, "msg.working", at);
   }
   if (!nextStep(o)) await say(e, o, "msg.done", at);
+  if (o.done.length > was) delete o.stops;
+  if (o.stuck) o.stuckAt = at;
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   if (o.stuck) {
-    out.push({ job: `search-order:${o.id}`, slot: o.stuck,
+    // the step alone names the slot; the whole reason is the why
+    out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,
       state: "gave-up", why: o.stuck });
+    await tellStop(e, o, at);
   }
   else if (r.waitingFor) rec("waiting-client", r.waitingFor);
   else rec("done", nextStep(o)?.id ?? "whole");
@@ -153,6 +159,31 @@ async function weekly(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     slot: `weekly-${n}`, state: "done" });
 }
 
+/** The first stop says when we try again; a later one that we still
+ * are. */
+async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
+  const key = `delay/search/${o.id}`;
+  if (o.stops) {
+    return tellStillTrying(e, o.client, `${key}/still`, at,
+      marketingClientLine("delay.work").en);
+  }
+  await tellDelay(e, o.client, key, at, "delay.message-time",
+    { what: marketingClientLine("delay.work").en,
+      time: timePhrase(restMinutes(0)) });
+}
+
+/** A stuck order rests, then has one more try by itself. */
+async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
+  at: string): Promise<boolean> {
+  // an order stuck before this rule starts its rest now
+  const since = o.stuckAt ?? (o.stuckAt = at);
+  const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
+  const go = Date.parse(at) >= due;
+  if (go) release(o, p.rules);
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  return go;
+}
+
 /** Takes each open search order of a client forward as far as it goes. */
 export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
   at: string): Promise<JobRan[]> {
@@ -161,7 +192,8 @@ export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
   const out: JobRan[] = [];
   for (const { value: o } of await e.records.list<SearchOrder>(
     COLLECTION)) {
-    if (o.client !== client || o.stuck) continue;
+    if (o.client !== client) continue;
+    if (o.stuck && !await rested(e, p, o, at)) continue;
     if (nextStep(o)) await one(e, p, o, at, out);
     if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
   }
