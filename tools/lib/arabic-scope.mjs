@@ -59,7 +59,18 @@ export const RULES = [
     'tools/lib/site-legal-offer.mjs'],
   'verb forms, headings and claim words the site text checks look for; '
     + 'never shown'),
-  G('tools/lib/site-copy-doc.mjs', 'the Vision heading the writer is told '
+  G('tools/lib/site-copy-fixed.mjs', 'the names of the two languages on '
+    + 'the switch, each in its own script'),
+  G('tools/lib/site-filed.mjs', 'the check that a filed line ends as a '
+    + 'sentence; the lines themselves are read from the client\'s source'),
+  G('tools/lib/site-lines-arabic.mjs', 'the term the Arabic seat is told to '
+    + 'use; its lines go through the gate'),
+  M('tools/lib/site-legal-subjects.mjs', 'fixed words matched in the filed '
+    + 'legal texts and proposed back to the client for approval'),
+  S('tools/lib/site-standins-parts.mjs', 'stand-in writer of the tests'),
+  M('tools/lib/site-legal-language.mjs', 'the plural letters an edit of '
+    + 'a filed legal text may add; no line of its own'),
+  G('tools/lib/site-copy-page.mjs', 'the Vision heading the writer is told '
     + 'to use: it goes through the page gate with its page on every order'),
   S('tools/lib/site-standins-testkit.mjs', 'stand-in writer of the tests'),
   G('tools/lib/site-sheet-lines.mjs', 'the brand sheet\'s Arabic lines: '

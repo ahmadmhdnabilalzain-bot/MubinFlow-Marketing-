@@ -5,6 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { clientWords } from './site-client-words.mjs';
 import { formEnglish, hasContact } from './site-contact-form.mjs';
 import { legalQuestions } from './site-legal-offer.mjs';
+import { codeChanges } from './site-legal-subjects.mjs';
 import { englishOfScreen } from './site-first-screen.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { planBody } from './site-plan-doc.mjs';
@@ -18,7 +19,7 @@ const pick = (row) => Object.fromEntries(PAGE
 
 const english = (s) => (s ? { headline: s.headline.en, lead: s.lead.en,
   actions: s.actions.map((a) => a.label.en), live: s.liveMark.en,
-  demo: s.demoLabel.en, menu: s.menu.map((m) => m.en) } : null);
+  demo: s.demoLabel?.en, menu: s.menu.map((m) => m.en) } : null);
 
 const expectedScreen = (concept) => {
   const en = englishOfScreen(concept);
@@ -39,7 +40,7 @@ const copyRows = {
   screen: expectedScreen(concept),
   footer: list(f.footer?.lines).map(() => true),
   form: hasContact(f) ? formEnglish(f) : null,
-  legal: legalQuestions(f).map((q) => q.from) }),
+  legal: [...legalQuestions(f), ...codeChanges(f)].map((q) => q.from) }),
   held: (body, f) => {
     const home = list(body.pages).find((p) => p.path === '/')?.english ?? '';
     return { pages: list(body.pages).length,
@@ -48,7 +49,8 @@ const copyRows = {
       footer: list(f.footer?.lines).map((line) => home.includes(line)),
       form: body.contactForm ? Object.fromEntries(Object.entries(
         body.contactForm).map(([k, v]) => [k, v.en])) : null,
-      legal: list(body.legalChanges).map((c) => c.from) };
+      legal: list(body.legalChanges).filter((c) => c.why !== 'language')
+        .map((c) => c.from) };
   },
 };
 

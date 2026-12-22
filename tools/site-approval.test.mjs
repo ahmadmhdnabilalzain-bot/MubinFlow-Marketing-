@@ -98,3 +98,10 @@ test('a seat\'s earlier sign-off does not stop the client\'s own', () => {
   assert.match(why('measurement-plan', [wait('measurement-plan')]),
     /signoff-signed/);
 });
+
+test('a change whose date cannot be read counts as a later return', () => {
+  for (const at of [undefined, 'soon']) {
+    assert.equal(clientApproved(state([make(), signOff()],
+      { docChanges: [{ artifact: BRIEF, at }] }), BRIEF), false);
+  }
+});

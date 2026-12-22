@@ -35,6 +35,9 @@ const ORDER = { client: 'demo-clinic', payments: [], records: [] };
 const seat = ({ step, task }) => {
   const home = task.startsWith('Page "Home"');
   if (step === 'contact-form-ar') return formSaid(task);
+  if (step === 'gloss') return JSON.stringify({ glosses: JSON.parse(task
+    .slice(task.lastIndexOf('[{'))).map(({ key }) =>
+    ({ key, gloss: 'Gloss' })) });
   if (step.includes('-ar')) {
     const ar = home ? AR.replace('عنوان', FACTS.concept.headline.ar) : AR;
     return JSON.stringify({ arabic: ar, gloss: 'Gloss', ctaLabelAr: 'اسأل',
