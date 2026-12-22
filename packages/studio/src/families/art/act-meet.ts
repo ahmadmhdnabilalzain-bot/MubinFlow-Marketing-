@@ -46,5 +46,5 @@ function moreTag(c: Ctx, at: number) {
   const k = snap(c.g, at + 6, 12);
   return [words('more', 'type', c.s.meet.more, { face: c.d.display,
     size: 66, fill: c.d.paper, opacity: clamp01(k) },
-  pose(540, 1330, -3, 1.4 - 0.4 * k))];
+  pose(540, 800, -3, 1.4 - 0.4 * k))];
 }

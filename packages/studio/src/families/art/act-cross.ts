@@ -28,7 +28,7 @@ function form(c: Ctx) {
   return who.flatMap(({ m, name, h }, i) => {
     const p = piece(c.d.lock, m, i, who.length, h.r, centreOfLock,
       LOCK_HALF, 1);
-    return character(`c${i}`, m, name, { x: p.x, y: p.y, r: h.r * 1.1,
+    return character(`c${i}`, m, name, { x: p.x, y: p.y, r: LOCK_HALF * 0.41,
       turned: 0, away: h.away, gaze: [0, 0], eyes: false,
       squash: 1 + 0.05 * hit, rot: 0 }, c.f, c.d.ground, i, p.outline);
   });
@@ -69,7 +69,7 @@ export function cross(c: Ctx): Out {
     ...(c.g > 20 ? app(k, c.s.cross.title, c.s.cross.steps, APP_X, APP_Y,
       c.g, 50) : [])], screen: [
     ...headline('h-cross', setLines(c.s.cross.line, c.d.display), c.g,
-      { at: 36, out: c.len - 7, face: c.d.display, ink: c.d.paper,
+      { at: 10, out: c.len - 7, face: c.d.display, ink: c.d.paper,
         accent: c.d.accent }),
-    ...(c.g < 20 ? nameOf(c, 1 - ramp(c.g, 10, 10), 1) : [])] };
+    ...(c.g < 15 ? nameOf(c, 1 - ramp(c.g, 6, 8), 1) : [])] };
 }

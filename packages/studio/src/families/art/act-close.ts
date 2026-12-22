@@ -21,12 +21,12 @@ export const closeKeys = (from: number): Key[] => [
 function sunk(c: Ctx): Item[] {
   const who = castOf(c);
   const t = inOut(c.g, 8, 22);
-  const y = lerp(centreOfLock[1], 1700, t);
-  const half = lerp(LOCK_HALF, 300, t);
+  const y = lerp(centreOfLock[1], 1560, t);
+  const half = lerp(LOCK_HALF, 230, t);
   const bob = Math.sin(c.g / 9) * 14;
   const parts = who.flatMap(({ m, name, h }, i) => {
     const p = piece(c.d.lock, m, i, who.length, h.r, [540, y + bob], half, 1);
-    return character(`c${i}`, m, name, { x: p.x, y: p.y, r: h.r, turned: 0,
+    return character(`c${i}`, m, name, { x: p.x, y: p.y, r: half * 0.41, turned: 0,
       away: h.away, gaze: [0, 0], eyes: false, rot: 0, bare: ramp(c.g, 10, 14)
     }, c.f, c.d.ground, i, p.outline);
   });
@@ -45,10 +45,11 @@ function mark(c: Ctx, wordmark: string): Item[] {
   const k = snap(c.g, 18, 18);
   if (c.g < 18) return [];
   const bars = castOf(c).map(({ m }, i) => {
-    const sweep = accel(c.g, 16 + i * 2, 14);
+    // each colour leaves the form and stretches into the name
+    const up = inOut(c.g, 16 + i * 2, 14);
     return shape(`bar${i}`, 'fx', roundRect(900, 40, 20), { fill: m.colour,
-      opacity: 1 - ramp(c.g, 30 + i, 8) }, pose(lerp(-500, 540, sweep),
-      790 + i * 40));
+      opacity: ramp(c.g, 16 + i * 2, 3) * (1 - ramp(c.g, 30 + i, 8)) },
+    pose(540, lerp(1560, 790 + i * 40, up), 0, 0.15 + 0.85 * up, 1));
   });
   const src = `data:image/svg+xml;charset=utf-8,${
     encodeURIComponent(wordmark)}`;

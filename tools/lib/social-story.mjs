@@ -5,6 +5,7 @@
 import { controlFaults, drawnFaults, figureFaults, idFaults }
   from './social-story-rules.mjs';
 import { paceOf } from './social-story-pace.mjs';
+import { artShape } from './social-art-story.mjs';
 import { actionFaults, answerFaults } from './social-story-truth.mjs';
 
 export const PURPOSES = ['hook', 'tension', 'turn', 'payoff', 'close'];
@@ -75,7 +76,8 @@ export function storyFaults(motion, { facts = '' } = {}) {
   if (marks.length) return marks;
   const arc = arcFaults(beats);
   if (arc.length) return arc;
-  const out = [...beats.flatMap((b, i) => drawnFaults(b.show, i + 1)),
+  const form = { art: artShape(motion.story) };
+  const out = [...beats.flatMap((b, i) => drawnFaults(b.show, i + 1, form)),
     ...varietyFaults(beats), ...figureFaults(beats, facts),
     ...idFaults(beats), ...answerFaults(beats),
     ...actionFaults(beats, facts)];

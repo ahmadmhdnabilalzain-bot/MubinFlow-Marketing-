@@ -38,7 +38,7 @@ function pieces(c: Ctx) {
       x: lerp(h.x + dx, to.x, rush), y: lerp(h.y + dy, to.y, rush),
       turned: face, gaze: face > 0.5 ? [h.away, 0] : gaze,
       eyes: c.d.eyes && c.g < LOCK_AT - 6, squash: punch,
-      r: t > 0 ? h.r * (1 + 0.1 * t) : h.r }), c.f, c.d.ground, i,
+      r: lerp(h.r, LOCK_HALF * 0.41, t) }), c.f, c.d.ground, i,
     t > 0 ? to.outline : undefined);
   });
 }

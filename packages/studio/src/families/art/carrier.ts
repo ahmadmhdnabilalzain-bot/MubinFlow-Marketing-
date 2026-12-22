@@ -33,15 +33,15 @@ export function along(start: Pt, hops: Hop[], g: number): Pt {
 export function bubble(id: string, text: string, who: string, face: Face,
   fill: string, ink: string, m: Mat, size = 64): Item[] {
   const w = Math.max(textWidth(text, face, size),
-    textWidth(who, face, 46)) + 100;
+    textWidth(who, face, 60)) + 100;
   const tail: Pt[] = [[-w / 2 + 60, 70], [-w / 2 + 130, 70],
     [-w / 2 + 40, 128]];
   return [shape(`${id}-tail`, 'carrier', tail, { fill }, m),
-    shape(`${id}-box`, 'carrier', roundRect(w, 184, 56), { fill }, m),
-    words(`${id}-who`, 'carrier', who, { face, size: 46, fill: ink,
-      opacity: 0.7 }, mulY(m, -30)),
+    shape(`${id}-box`, 'carrier', roundRect(w, 200, 60), { fill }, m),
+    words(`${id}-who`, 'carrier', who, { face, size: 60, fill: ink,
+      opacity: 0.72 }, mulY(m, -22)),
     words(`${id}-text`, 'carrier', text, { face, size, fill: ink },
-      mulY(m, 46))];
+      mulY(m, 58))];
 }
 
 const mulY = (m: Mat, y: number): Mat => {

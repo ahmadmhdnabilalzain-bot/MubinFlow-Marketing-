@@ -115,8 +115,8 @@ export async function catalogueSummary() {
   const { isOptional } = await import(pkg('studio/src/props.ts'));
   const by = new Map();
   for (const c of reg.COMPONENT_LIST) {
-    // the story family is built by code from a storyboard
-    if (c.meta.family === 'story') continue;
+    // these families are built by code from a storyboard
+    if (['story', 'art'].includes(c.meta.family)) continue;
     const given = SEAM_PROPS[c.meta.id] ?? [];
     const need = c.props.filter((s) => !isOptional(s)
       && !given.includes(s.name)).map((s) => s.name);

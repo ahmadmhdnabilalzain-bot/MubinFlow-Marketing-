@@ -17,7 +17,7 @@ const short = (x, n) => words(x) > 0 && words(x) <= n;
 const KINDS = {
   words: () => [],
   // as many as the client has, as far as a phone screen holds them
-  systems: (s) => [...bad(list(s.systems).length < 2
+  systems: (s, { art }) => [...bad(list(s.systems).length < 2
       || list(s.systems).length > 9
       || list(s.systems).some((x) => !short(x?.name, 3)
         || words(x?.note) > 4),
@@ -27,7 +27,9 @@ const KINDS = {
       && list(s.systems).some((x) => !x?.note),
     'systems: a `note` on every one or on none'),
     ...(s.one ? [...bad(!short(s.one.name, 5), 'one: a `name`'),
-      ...items(list(s.one.rows), 5, 6, 'rows', (r) => r?.value),
+      // the motion art form joins them without a list of rows
+      ...(art && !s.one.rows ? []
+        : items(list(s.one.rows), 5, 6, 'rows', (r) => r?.value)),
       ...bad(list(s.one.rows).some((r) => !short(r?.label, 2)),
       'one.rows: each with a `label` of 1 or 2 words')]
       : [])],
@@ -60,11 +62,11 @@ const KINDS = {
 
 export const SHOW_KINDS = Object.keys(KINDS);
 
-export function drawnFaults(show, n) {
+export function drawnFaults(show, n, form = {}) {
   const check = KINDS[show?.kind];
   if (!check) return [`beat ${n}: show.kind is one of ${
     Object.keys(KINDS).join(', ')}`];
-  return check(show).map((x) => `beat ${n}: ${x}`);
+  return check(show, form).map((x) => `beat ${n}: ${x}`);
 }
 
 const strings = (v, out = []) => {

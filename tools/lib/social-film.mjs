@@ -9,6 +9,8 @@ import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
 import { isStory, storyFaults } from './social-story.mjs';
 import { renderStory } from './social-story-render.mjs';
+import { renderArt } from './social-art.mjs';
+import { artShape } from './social-art-story.mjs';
 import { dialogueFilm } from './social-genfilm-plan.mjs';
 import { filmFaults } from './social-genfilm-long.mjs';
 import { takesText } from './social-genfilm-takes.mjs';
@@ -16,7 +18,10 @@ import { finishText } from './social-genfilm-finish.mjs';
 import { keepTrace, planFaults, traceOf } from './plan-trace.mjs';
 
 // a story film is drawn by its own composer; a single component by R3's
-const render = (a) => (a.motion?.story ? renderStory(a) : renderMotion(a));
+const render = (a) => {
+  if (!a.motion?.story) return renderMotion(a);
+  return artShape(a.motion.story) ? renderArt(a) : renderStory(a);
+};
 export const REAL = { refusal: motionRefusal, render };
 
 /** A reel or a story is a video; a post and a carousel are pictures. */

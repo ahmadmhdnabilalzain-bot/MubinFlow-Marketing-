@@ -538,6 +538,13 @@ steps, by family. Open the file of the family you need.
 - [story-app](story-2.md#story-app): A customer's own app on a phone in the
   scene: its name and what it does, tile by tile.
 
+### Motion art
+
+- [story-art](art.md#story-art): A whole story drawn as one motion piece from
+  a direction: a cast, a carrier, a lock, type that acts and one camera.
+- [story-room](art.md#story-room): Large dim shapes of the cast’s colours, far
+  behind it.
+
 ### Reel summary
 
 - [reel-summary](reel-summary.md): reel and story pieces of the pools.

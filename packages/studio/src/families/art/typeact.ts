@@ -10,7 +10,7 @@ export interface Line { text: string; size: number; key: boolean }
 
 const WIDE = SAFE.right - SAFE.left - 20;
 /** How far down from the top of the safe area a headline may reach. */
-export const ROOM = 480;
+export const ROOM = 440;
 
 /** The words as two or three lines, each as large as its width lets:
  * the line holding the key word is the largest. */
@@ -58,9 +58,9 @@ export function headline(id: string, lines: Line[], f: number,
     const line = y;
     y += l.size * 0.14;
     if (f < at) return [];
-    const push = l.key ? (a.strain ?? 0) * 38 * Math.sin(f / 2.3) : 0;
+    const push = l.key ? (a.strain ?? 0) * 18 * Math.sin(f / 2.3) : 0;
     const m: Mat = pose(540 + push, line - l.size * 0.3 - leave * 160,
-      shake(f, at, 1, 5) * 1.6, 1.5 - 0.5 * k);
+      shake(f, at, 1, 5) * 1.6, 1.14 - 0.14 * k);
     return [words(`${id}-${i}`, 'type', l.text, { face: a.face,
       size: l.size, fill: l.key ? a.accent : a.ink,
       opacity: ramp(f, at, 4) * (1 - leave) },

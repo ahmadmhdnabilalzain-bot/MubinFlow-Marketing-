@@ -13,7 +13,7 @@ import type { Key } from './camera';
 /** Where the question first appears. */
 export const ASK: Pt = [540, 860];
 /** Arrival frames, quickening, and who is visited. */
-const VISITS: [number, number][] = [[48, 0], [68, 1], [86, 3], [101, 2],
+export const VISITS: [number, number][] = [[48, 0], [68, 1], [86, 3], [101, 2],
   [113, 1], [122, 0], [130, 2], [137, 3]];
 export const FREEZE = 140;
 

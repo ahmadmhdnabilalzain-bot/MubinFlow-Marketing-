@@ -11,7 +11,9 @@ import { shape, type Item } from './items';
 import type { Ctx, Out } from './stage';
 import { actsOf, type Act, type Direction, type Script } from './types';
 
-export interface Film { d: Direction; s: Script; wordmark?: string }
+export interface Film { d: Direction; s: Script; wordmark?: string;
+  /** Draw one layer only: the composition sets them at two depths. */
+  only?: 'ground' | 'cast' }
 
 const ctx = (film: Film, act: Act, f: number): Ctx => ({ d: film.d,
   s: film.s, f, g: f - act.from, len: act.frames });
@@ -41,8 +43,10 @@ const ground = (colour: string): Item => shape('ground', 'ground',
   [[0, 0], [1080, 0], [1080, 1920], [0, 1920]], { fill: colour });
 
 export function frameAt(film: Film, f: number): Item[] {
+  if (film.only === 'ground') return [ground(film.d.ground)];
   const act = actAt(film.d, f);
   const out = play(film, act, f);
   const cam = cameraAt(cameraKeys(film), f);
-  return [ground(film.d.ground), ...through(cam, out.world), ...out.screen];
+  const under = film.only === 'cast' ? [] : [ground(film.d.ground)];
+  return [...under, ...through(cam, out.world), ...out.screen];
 }
