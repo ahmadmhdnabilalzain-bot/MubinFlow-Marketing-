@@ -37,11 +37,6 @@ background:radial-gradient(42% 46% at 70% 72%,rgb(36 110 136/.5),
 rgb(36 110 136/.14) 55%,transparent 80%)}
 html[dir=rtl] .ab-open{background:radial-gradient(42% 46% at 30% 72%,
 rgb(36 110 136/.5),rgb(36 110 136/.14) 55%,transparent 80%)}
-.ab-open h1{grid-column:1;grid-row:1/span 4;
-font-size:clamp(3rem,6vw,5.5rem)}
-.ab-open>:not(h1){grid-column:2}
-.ab-open p{font-size:clamp(1.4rem,2vw,1.9rem);max-inline-size:36ch;
-color:var(--ink)}
 .ab-is{display:grid;grid-template-columns:4fr 6fr;column-gap:5vw;
 padding-inline:var(--edge);padding-block:6rem}
 .ab-is h2{grid-column:1;grid-row:1/span 4;font-size:2rem}

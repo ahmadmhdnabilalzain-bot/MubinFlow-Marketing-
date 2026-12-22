@@ -100,7 +100,8 @@ justify-content:center;align-self:end}
 box-shadow:0 12px 18px rgb(0 0 0/.34);
 -webkit-box-reflect:below 4px linear-gradient(transparent 62%,
 rgb(0 0 0/.12) 78%,rgb(0 0 0/.36))}
-.sc .sc-say .st-note{flex:none}
+.sc .sc-say .st-name{white-space:nowrap;flex:none}
+.sc .sc-say .st-note{flex:0 1 auto;min-inline-size:0}
 .sc .btn{padding-inline:.9rem;text-align:center;flex:0 1 22rem;
 min-inline-size:0;max-inline-size:22rem}
 :where(:root:not(:lang(ar))) .sc .btn{font-size:clamp(.8rem,1vw,.95rem)}
