@@ -864,5 +864,16 @@
   "grade": "partial",
   "evidence": [],
   "why": "the owner's own social order: four named pieces, one at a time"
+ },
+ {
+  "id": "4yv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs",
+   "tools/judged-runs.test.mjs",
+   "tools/lib/host-settings.mjs"
+  ],
+  "why": "one more order is lifted by the owner; every other stays held"
  }
 ]

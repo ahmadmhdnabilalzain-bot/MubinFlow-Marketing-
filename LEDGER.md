@@ -4482,3 +4482,11 @@ The owner's words are in
   zernio now. Lets worry about the content first". The order's goal is
   brand awareness; it ends with the approved files, and publishing is
   taken up afterwards.
+- **4yv** (2026-12-22) Owner, asked (1) to add his two answers of 21
+  December to the website order (contact requests go to his inbox,
+  "Start" opens the app) and (2) to let our senior agents review each
+  of the four social pieces before he sees them, for that one order
+  only: "Yes to both". Rule: the order mubinflow-ae-site carries both
+  settings as given (4xg, 4xh), by name, never the value; and the
+  judging hold (4oj) and the review hold (4ts) are lifted for the order
+  mubinflow-social-1 (4yu) only. Every other order stays held.
