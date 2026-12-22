@@ -4,13 +4,13 @@
 // text goes to the maker and to the creative director's review.
 import fs from 'node:fs';
 import { liveOnly } from './live-only.mjs';
+import { guardContext } from './context-guard.mjs';
 import path from 'node:path';
 import { amendmentsText } from './visual-flow-amend.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { changeListText } from './change-list.mjs';
 import { ambitionOf } from './ambition-gate.mjs';
 import { orderHistory } from './client-history.mjs';
-
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
 const fileOf = (f) => {
@@ -20,7 +20,7 @@ const fileOf = (f) => {
 };
 
 /** The onboarding conversation: the intake's own text, or the
- * transcript file beside it; the latest part when it must be cut. */
+ * transcript file beside it, whole. */
 function talkOf(i, intakeFile) {
   const t = i.transcript;
   let v = typeof t === 'string' ? t : t?.text ?? '';
@@ -73,7 +73,7 @@ export function contextParts(order, { rework = false } = {}) {
   const ambition = ambitionOf(read) || 'none recorded';
   const study = i.websiteStudy ? text(i.websiteStudy)
     : 'none recorded';
-  return { ambition, suite: suiteLine(order),
+  const parts = { ambition, suite: suiteLine(order),
     brief: text({ brief: i.brief ?? {},
       deliverables: i.deliverables?.list ?? [] }),
     study: rework ? 'a full rework: the current site is read for '
@@ -83,6 +83,8 @@ export function contextParts(order, { rework = false } = {}) {
     changes: changeListText(order, i) || 'none recorded',
     amendments: amendmentsText(order) || 'none recorded',
     history: orderHistory(order), patterns: patternLine(order) };
+  return guardContext(parts, { brief: i.brief,
+    deliverables: i.deliverables, amendments: order?.amendments });
 }
 
 /** The order's shared context as a data block; a part the order does
