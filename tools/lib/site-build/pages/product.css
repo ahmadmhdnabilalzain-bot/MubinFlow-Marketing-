@@ -114,7 +114,7 @@ column-gap:2rem;align-items:start}
 /* never narrower than their text can be read: two where three will not
    stand */
 .pp-row{display:grid;gap:1.5rem;align-items:start;
-grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr))}
+grid-template-columns:repeat(auto-fit,minmax(min(100%,25.75rem),1fr))}
 .pp-row .pp-mobile{inline-size:100%;max-inline-size:30rem}
 .pp-trio .pp-shot:nth-child(2){margin-block-start:4rem}
 }

@@ -133,7 +133,7 @@ max-inline-size:none;margin:0;text-wrap:balance}
 .hero.st .st-words h1{font-size:clamp(1.5rem,
 min(100cqi/(var(--per)*.475),9.4dvh),6rem)}
 html[lang=ar] .hero.st .st-words h1{font-size:clamp(1.5rem,
-min(100cqi/(var(--per)*.44),8.6dvh),5.4rem)}
+min(100cqi/(var(--per)*.49),8.6dvh),5.4rem)}
 }
 /* the opening plays once: the front screen settles, then each screen
 behind rises out of it in turn */

@@ -1999,6 +1999,11 @@
       "id": "marketing-concepts-phone",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-phone.png"
+    },
+    {
+      "id": "marketing-content-calendar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar-phone.png"
     }
   ],
   "legalTexts": {

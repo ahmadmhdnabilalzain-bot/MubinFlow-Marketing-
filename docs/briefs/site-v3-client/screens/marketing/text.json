@@ -10,5 +10,6 @@
   "marketing-approvals": {"text": 12, "scale": 2},
   "marketing-results": {"text": 12, "scale": 2},
   "marketing-approvals-ar": {"text": 12, "scale": 2},
-  "marketing-results-ar": {"text": 12, "scale": 2}
+  "marketing-results-ar": {"text": 12, "scale": 2},
+  "marketing-content-calendar-phone": {"text": 12, "scale": 2}
 }

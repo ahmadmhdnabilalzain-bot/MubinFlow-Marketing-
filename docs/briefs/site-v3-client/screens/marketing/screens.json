@@ -68,5 +68,12 @@
     "title": "Concepts page (phone)",
     "shows": "The first two ideas as a phone shows them.",
     "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-content-calendar-phone",
+    "file": "marketing-content-calendar-phone.png",
+    "title": "Content calendar (phone)",
+    "shows": "The whole month's calendar, as a phone is handed it.",
+    "label": "Example: demo with fictional data"
   }
 ]
