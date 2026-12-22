@@ -160,6 +160,11 @@ export const storePicks = (store, now) => ({
   },
   report: (client, jobNumber, view) => keepDomain(store, client,
     { client, jobNumber, ...view }),
+  changeAsks: async (client, jobNumber) => {
+    const l = await store.list(client, 'job-adjustment',
+      (r) => r.jobNumber === jobNumber);
+    return l.ok ? l.records.map((x) => x.record) : [];
+  },
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',
       (r) => r.jobNumber === jobNumber);

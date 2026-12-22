@@ -12,6 +12,7 @@ import {
   afterChanges, pointsOf, remakeRefs, remakeTask, roundOf,
 } from './lib/picture-remake.mjs';
 import { composedSign } from './lib/picture-composed.mjs';
+import { takePictureAsks } from './lib/picture-again.mjs';
 import { signRecord, signStep } from './lib/picture-judge.mjs';
 import { filed, needsOf, refusals } from './visual-flow.mjs';
 import { orderAtPictures } from './lib/picture-remake-fixture.mjs';
@@ -115,7 +116,7 @@ test('refused every time, the order goes on without the picture',
     for (let pass = 0; pass < 4; pass += 1) {
       r = await refusedPass(file, { make });
     }
-    assert.deepEqual(models, ['flux_3_1', 'muse_image_2']);
+    assert.deepEqual(models, ['muse_image_2', 'flux_3_1']);
     assert.deepEqual(r, { ok: true, composed: true });
     const o = JSON.parse(fs.readFileSync(file));
     assert.ok(o.signed.includes(STEP));
@@ -126,6 +127,25 @@ test('refused every time, the order goes on without the picture',
     assert.match(fs.readFileSync(path.join(dir, 'docs',
       `${STEP}-composed.md`), 'utf8'), /p1\.png[\s\S]*the sky is flat/);
   });
+
+test('asking for another picture reopens the part, once', async () => {
+  const { dir, file, first } = scratch();
+  const make = async () => ({ records: [{ ...first,
+    ...made(dir, 1, 'no.png') }] });
+  for (let pass = 0; pass < 4; pass += 1) await refusedPass(file, { make });
+  const at = () => stateOf(JSON.parse(fs.readFileSync(file))).step;
+  assert.equal(at(), 'website-design');
+  assert.equal(takePictureAsks(file, [{ round: 1, request: 'Bigger type' }]),
+    false);
+  const asks = [{ round: 2, request: 'Please try another picture' }];
+  assert.equal(takePictureAsks(file, asks), true);
+  const o = JSON.parse(fs.readFileSync(file));
+  assert.equal(at(), STEP);
+  assert.ok(!o.signed.includes(STEP));
+  assert.deepEqual(o.modelsTried, {});
+  assert.ok(o.superseded.some((r) => r.composed));
+  assert.equal(takePictureAsks(file, asks), false);
+});
 
 test('a model that is not joined or fails is passed over, once', async () => {
   const { dir, file, first } = scratch();
