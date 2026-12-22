@@ -513,6 +513,26 @@ steps, by family. Open the file of the family you need.
   colours you choose: it waves, nods, and the tail swings and settles. The
   order builds the rig; you give colours and the motion.
 
+### Story films
+
+- [story-backdrop](story.md#story-backdrop): The moving ground a story film's
+  beats stand on: a drifting grid and two soft lights that travel at each
+  beat.
+- [story-words](story.md#story-words): The words of one beat of a story film,
+  set large and tight, rising line by line with one word lit in the accent.
+- [story-chat](story.md#story-chat): A message thread arriving bubble by
+  bubble, the moment a story film opens or turns on.
+- [story-alerts](story.md#story-alerts): Phone notifications landing on one
+  another, for a day that piles up or a system that answers.
+- [story-record](story.md#story-record): One record on a card, its rows
+  arriving and the decisive one lit: the answer a story film turns to.
+- [story-pile](story.md#story-pile): Files, sheets and notes landing askew
+  under a search, for the moment an answer cannot be found.
+- [story-clock](story-2.md#story-clock): A time of day set very large with its
+  day: the moment a story happens in.
+- [story-end](story-2.md#story-end): The last card of a story film: the
+  client's wordmark, one accent rule and the product's name.
+
 ### Reel summary
 
 - [reel-summary](reel-summary.md): reel and story pieces of the pools.
