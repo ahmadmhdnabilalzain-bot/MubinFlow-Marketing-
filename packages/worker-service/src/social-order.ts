@@ -1,4 +1,5 @@
 import { roundsOf } from "@payroll/engine/marketing";
+import { isOwnOrder } from "./own-order";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { isSocialClosed } from "./social-order-close";
@@ -7,9 +8,10 @@ import {
   type Ctx, type Kept,
 } from "./social-order-ctx";
 import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
-import { makeNextPiece } from "./social-one-by-one";
+import { makeNextPiece, makeScripted } from "./social-one-by-one";
 import {
-  makeApproved, takeScriptAct, watchScripts, watchVideos,
+  makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
+  watchVideos,
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
@@ -43,6 +45,10 @@ async function takeAct(c: Ctx, a: ClientAct) {
     await takeScriptAct(c, a);
     return c.p.settle(c.client, c.order, a.id);
   }
+  // a comment on a script still open revises it; it stays open
+  if (a.kind === "comment" && await takeScriptComment(c, a)) {
+    return c.p.settle(c.client, c.order, a.id);
+  }
   const p = c.rec.pieces.find((x) => x.id === a.piece
     && x.status === "waiting");
   if (!p) await busy(c, a);
@@ -64,13 +70,32 @@ async function takeAct(c: Ctx, a: ClientAct) {
   await c.p.settle(c.client, c.order, a.id);
 }
 
+async function reviseOne(c: Ctx, p: PieceState) {
+  const { rescript, ...next } = await c.p.revise(c.client, c.order, p,
+    p.request ?? "");
+  if (rescript) {
+    await reopenScript(c, Object.assign(p, next), rescript);
+    return;
+  }
+  Object.assign(p, next, { status: "waiting", stage: "final",
+    revised: roundsOf(p.revised) + 1 });
+  keepStory(c.rec, p);
+  await show(c, p, "revised");
+}
+
+/** A change is a paid job of its own: the comment is kept first, a
+ * failure is tried again after a wait, and the third tells the client. */
 async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
-    const next = await c.p.revise(c.client, c.order, p, p.request ?? "");
-    Object.assign(p, next, { status: "waiting", stage: "final",
-      revised: roundsOf(p.revised) + 1 });
-    keepStory(c.rec, p);
-    await show(c, p, "revised");
+    await save(c);
+    const ran = await runSlot(c.e, c.row, c.client, `${c.order}:revise`,
+      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
+      c.zone, async () => {
+        await reviseOne(c, p);
+        await save(c);
+        return { ok: true };
+      });
+    if (ran) c.out.push(ran);
   }
 }
 
@@ -144,7 +169,9 @@ async function one(c: Ctx) {
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
   // 4re: nothing is made, and no paid call is made, before payment
-  if (!f.paid) return waitsOnClient(c, "payment");
+  if (!f.paid && !(f.ownOrder && isOwnOrder(c.order))) {
+    return waitsOnClient(c, "payment");
+  }
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
@@ -178,6 +205,7 @@ async function one(c: Ctx) {
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await makeScripted(c);
   await reviseDue(c);
   await makeNextPiece(c, f);
   await finish(c, was,

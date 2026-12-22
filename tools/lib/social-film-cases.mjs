@@ -3,6 +3,7 @@
 // (4sm): the writer, the repair and the seat are scripted; the studio's
 // own refusal runs for real, the render and the picture are stand-ins
 // that write small files (the real render is the test's last case).
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -51,7 +52,8 @@ function rig(name, { writes, fix, renderFails = false, failFirst = 0 }) {
   };
   const { motionRefusal } = log.real ?? {};
   return { log, agents, pictures, render,
-    seams: (extra = {}) => socialSeams({ agents, pictures, base,
+    seams: (extra = {}) => socialSeams({ arabicGate: standInArabic,
+  agents, pictures, base,
       platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
       job: `INT-social-${name}`, briefOf: brief,
       catalogue: 'THE CATALOGUE SUMMARY',

@@ -108,6 +108,9 @@ export type SocialFacts = {
   briefConfirmed: boolean;
   /** The verified payment event came (never typed by a person). */
   paid: boolean;
+  /** Our own order (the agency is the client): no payment is taken, so
+   * none is waited for (4re). Set only by the own-order intake. */
+  ownOrder?: boolean;
   /** A person must release this client's public pieces. */
   regulated: boolean;
   /** Pieces in the package. */
@@ -184,7 +187,11 @@ export interface SocialOrderPorts {
     reasons: string[]): Promise<SocialPiece>;
   /** The revision the client asked for (two rounds, 4qr). */
   revise(client: string, order: string, p: SocialPiece, request: string):
-  Promise<SocialPiece>;
+  Promise<SocialPiece & {
+    /** A video whose words or scenes changed: not rendered; the client
+     * approves this script first. */
+    rescript?: { en: string; ar: string };
+  }>;
   /** The account's best hours per platform from its own insights, or
    * none (the starting hours stay, labelled as such). */
   bestHours?(client: string, order: string): Promise<Best | undefined>;

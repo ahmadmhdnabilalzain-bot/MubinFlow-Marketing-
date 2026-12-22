@@ -4,6 +4,8 @@
 # root). Nothing is sent out once they are installed: LanguageTool is a
 # server on 127.0.0.1 and CAMeL Tools reads local data.
 #   bash tools/arabic-tools-setup.sh [dir]     (default /opt/arabic-tools)
+# ARABIC_TOOLS_INSTALL_ONLY=1 installs and starts nothing (the image
+# build; the host then starts LanguageTool itself).
 # Then run the gate with:
 #   export ARABIC_TOOLS_PYTHON=<dir>/venv/bin/python
 #   export CAMELTOOLS_DATA=<dir>/camel_data
@@ -35,6 +37,8 @@ if [ ! -d "LanguageTool-$LT_VERSION" ]; then
   echo "$LT_SHA256  lt.zip" | sha256sum -c -
   unzip -q lt.zip
 fi
+rm -f lt.zip
+if [ -n "${ARABIC_TOOLS_INSTALL_ONLY:-}" ]; then exit 0; fi
 nohup java -cp "LanguageTool-$LT_VERSION/languagetool-server.jar" \
   org.languagetool.server.HTTPServer --port 8081 > lt.log 2>&1 &
 for _ in $(seq 1 30); do

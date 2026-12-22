@@ -10,6 +10,19 @@ export const LANGS = ["en", "ar"] as const;
 export type Lang = (typeof LANGS)[number];
 export const ARABIC = /[\u0600-\u06FF]/;
 
+/** The held client lines (LEDGER 4wa): new lines are shown in English
+ * in both languages until their Arabic passes the gate. Each is a
+ * pattern, its `{slot}` words free. */
+const HELD: RegExp[] = Object.values((JSON.parse(fs.readFileSync(
+  path.resolve(import.meta.dirname,
+    "../../org/client-arabic/held.json"), "utf8")) as { lines:
+  Record<string, Record<string, string[]>> }).lines).flatMap((g) =>
+  Object.values(g).map((parts) => new RegExp(`^${parts.join("")
+    .replace(/[.*+?^$()|[\]\\]/g, "\\$&")
+    .replace(/\{\w+\}/g, ".+?")}$`)));
+
+export const isHeldLine = (en: string) => HELD.some((r) => r.test(en));
+
 /** A journey that cannot go on: names the step and the open row of
  * org/workflow-gaps.json that records why. */
 export class MissingStep extends Error {
@@ -42,7 +55,8 @@ export class Trail {
     if (this.lang === "en" && isAr) {
       throw new Error(`the English line of ${step} holds Arabic: ${s}`);
     }
-    if (this.lang === "ar" && !isAr) {
+    // a held line is English by the owner's rule, not a gap
+    if (this.lang === "ar" && !isAr && !isHeldLine(w.en)) {
       this.notes.push(`${step}: the Arabic line is served in English `
         + `(row ${this.arRow})`);
     }

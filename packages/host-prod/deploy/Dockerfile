@@ -8,7 +8,7 @@ FROM node:22-trixie-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv \
-         curl ca-certificates ffmpeg libegl1 libgles2 \
+         curl ca-certificates ffmpeg libegl1 libgles2 ghostscript git \
     && rm -rf /var/lib/apt/lists/*
 
 # The reranker's pinned runtime in its own venv, and the model fetched
@@ -25,6 +25,23 @@ RUN python3 -m venv /opt/rerank/venv \
     && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --check \
     && /opt/rerank/venv/bin/python /opt/rerank/src/embed.py --prefetch \
     && /opt/rerank/venv/bin/python /opt/rerank/src/embed.py --check
+
+# The Arabic checkers of the gate (LEDGER 4vq): hunspell, CAMeL Tools
+# and LanguageTool, pinned by the script itself. The host starts
+# LanguageTool on loopback and restarts it; a website order waits when
+# any of them is missing (MARKETING_OUTSIDE_TOOLS).
+COPY tools/arabic-tools-setup.sh /opt/arabic-tools-setup.sh
+RUN ARABIC_TOOLS_INSTALL_ONLY=1 bash /opt/arabic-tools-setup.sh \
+      /opt/arabic-tools \
+    && rm -rf /var/lib/apt/lists/*
+ENV ARABIC_TOOLS_DIR=/opt/arabic-tools \
+    ARABIC_TOOLS_PYTHON=/opt/arabic-tools/venv/bin/python \
+    CAMELTOOLS_DATA=/opt/arabic-tools/camel_data \
+    LANGUAGETOOL_HEAP_MB=768 MARKETING_OUTSIDE_TOOLS=required
+
+# The program every model call spawns (tools/lib/claude-spawn.mjs).
+RUN npm install -g @anthropic-ai/claude-code@2.1.354 \
+    && npm cache clean --force && claude --version
 
 RUN corepack enable
 WORKDIR /app
@@ -48,6 +65,7 @@ ENV CHROME_PATH=$CHROMIUM LIGHTHOUSE_BIN=/usr/local/bin/lighthouse \
 RUN test -x "$CHROME_PATH" && "$CHROME_PATH" --version \
     && "$LIGHTHOUSE_BIN" --version \
     && node tools/build-machine-ready.mjs
+RUN node --import tsx tools/arabic-image-check.mjs
 # The meaning index, built once for every section (about 10 minutes on
 # four cores, 19 MB): lab/private/embeddings/ is generated, not committed.
 RUN node tools/build-embeddings.mjs

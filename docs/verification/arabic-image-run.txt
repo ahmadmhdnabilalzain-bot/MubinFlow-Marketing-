@@ -1,0 +1,16 @@
+# docker build of the Dockerfile's apt, Arabic, claude and check steps
+# (sandbox proxy certificate added): passed, "arabic checkers: right line
+# passes, wrong line found". The whole image was not built.
+
+## docker: the image's Arabic steps, 2026-12-22
+# with no network
+[{"tool":"hunspell","version":"Hunspell 1.7.2, ar_AE dictionary afbab3710dd4",
+"ran":true,"findings":2},{"tool":"languagetool","version":"LanguageTool
+6.6","ran":true,"findings":2},{"tool":"camel","version":"camel-tools 1.6.0;
+morp ...
+arabic checkers: right line passes, wrong line found
+# outside tools in this trimmed image
+website misses: []
+all misses: [{"tool":"blender"},{"tool":"reframe"},{"tool":"captions"},{"tool"
+:"video-tools"}]
+# LanguageTool taken away: exit 1, "LanguageTool did not answer"

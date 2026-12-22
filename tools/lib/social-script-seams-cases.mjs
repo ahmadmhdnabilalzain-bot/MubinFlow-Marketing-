@@ -4,6 +4,7 @@
 // screen, script-first (LEDGER 4xa, 4xb). Nothing is spent. Prints one
 // JSON line (the facts the test reads); with PROOF=1 also a timeline.
 //   node --import tsx tools/lib/social-script-seams-cases.mjs
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -39,7 +40,19 @@ const pkg = JSON.parse(fs.readFileSync(new URL('../../org/packages.json',
 // the stand-ins: the dry writer, a revise that applies a script edit
 const gen = [], dry = dryAgents(), edits = [];
 const voice = (t) => /^Voice: (.*)$/m.exec(t)?.[1];
-const agents = { ...dry.agents, revise: async (_b, p, req) => {
+const newWords = (p) => ({ ...p, film: { ...p.film,
+  shots: p.film.shots.map((s, i) => i === 0 ? { ...s,
+    line: 'A line nobody approved.' } : s) } });
+const agents = { ...dry.agents, repair: async (b, p, why) => (
+  why[0] === 'seat: say more' && p.film ? newWords(p)
+    : dry.agents.repair(b, p, why)), revise: async (_b, p, req) => {
+  if (req === 'new words' && p.film) {
+    return { ...p, film: { ...p.film, shots: p.film.shots.map((s, i) =>
+      i === 0 ? { ...s, line: 'Open from seven.' } : s) } };
+  }
+  if (req === 'warmer music') {
+    return { ...p, film: { ...p.film, score: { prompt: 'warm oud' } } };
+  }
   if (!/client edited the video script/.test(req) || !p.film) return p;
   edits.push(req);
   const line = voice(req);
@@ -58,7 +71,8 @@ const render = async ({ id, dir }) => {
 const glog = [];
 const ports = fakePorts(glog);
 ports.join = async (files, o) => { fs.writeFileSync(o, 'film'); };
-const wired = await socialOrderWiring({ records: recs, model: 'fake',
+const wired = await socialOrderWiring({ arabicGate: standInArabic,
+  records: recs, model: 'fake',
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
   pictures: dry.picture, motion: { refusal: REAL.refusal, render },
   catalogue: 'CATALOGUE', describe: async () => ({ text: 'DESCRIPTION' }),
@@ -145,6 +159,20 @@ say(`review screen ${gulf(T0 + 49 * H)}: every piece waiting `
   + `${out.review.allWaiting}, shown together ${out.review.shownTogether},`
   + ` videos made ${out.review.videosMade} of ${vids.length}, makeSet `
   + `calls ${setCalls}`);
+// after the videos are made: a comment on the words, one on the music
+await act({ piece: a.id, kind: 'comment', text: 'new words' }, T0 + 50 * H);
+await act({ piece: b.id, kind: 'comment', text: 'warmer music' },
+  T0 + 50 * H);
+await tick(T0 + 50 * H);
+st = await rec();
+out.changed = { words: by(a.id).scripting.status,
+  wordsHeld: by(a.id).status, wordsScript: by(a.id).scripting.text.en,
+  music: by(b.id).scripting.status, musicShown: by(b.id).status };
+// a seat's fix may not put new words into an approved video
+const before = shots();
+out.fix = { refused: await wired.ports.repair(CLIENT, order, by(b.id),
+  ['seat: say more']).then(() => '', (e) => e.message) };
+out.fix.rendered = shots() - before;
 out.messages = (await queuedMessages(recs, CLIENT)).map((m) => m.key
   .replace(`social/${order}/`, ''));
 for (const m of await queuedMessages(recs, CLIENT)) {

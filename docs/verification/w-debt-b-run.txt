@@ -80,3 +80,11 @@ ok 57 - planted: a post that breaks the brand term is refused at every exit of t
 ok 58 - hashtags: a banned tag is repaired by the writer, or the order stops in words (4wm)
 # pass 58
 # fail 0
+## Hand-edit stamp on a copy of the real order
+records 20 stamped 19 marked 0
+website-brief next make and sign-off pass; marked 0
+measurement-plan next make and sign-off pass; marked 0
+website-concept next make and sign-off pass; marked 0
+HAND EDIT website-brief: docs/website-brief.json
+edited: marked 1
+restored: marked 0

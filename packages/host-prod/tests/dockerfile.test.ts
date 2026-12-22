@@ -56,3 +56,32 @@ describe("production Dockerfile", () => {
     expect(body).toMatch(/apt-get install .*\blibegl1\b.*\blibgles2\b/);
   });
 });
+
+// Without these a live order stops at the Arabic gate (LEDGER 4vq).
+describe("production Dockerfile, the Arabic checkers", () => {
+  const setup = readFileSync(new URL(
+    "../../../tools/arabic-tools-setup.sh", import.meta.url), "utf8");
+  it("installs them with the pinned script, starting no server", () => {
+    expect(body).toMatch(
+      /^RUN ARABIC_TOOLS_INSTALL_ONLY=1 bash .*arabic-tools-setup\.sh/m);
+    expect(setup).toContain("ARABIC_TOOLS_INSTALL_ONLY");
+    expect(setup).toMatch(/camel-tools==1\.6\.0/);
+  });
+  it("says where they are, and that a host must have them", () => {
+    for (const v of ["ARABIC_TOOLS_DIR=/opt/arabic-tools",
+      "ARABIC_TOOLS_PYTHON=/opt/arabic-tools/venv/bin/python",
+      "CAMELTOOLS_DATA=/opt/arabic-tools/camel_data",
+      "LANGUAGETOOL_HEAP_MB=", "MARKETING_OUTSIDE_TOOLS=required"]) {
+      expect(body).toContain(v);
+    }
+  });
+  it("proves them at build with a wrong and a right line", () => {
+    expect(body).toMatch(/^RUN .*node .*tools\/arabic-image-check\.mjs/m);
+  });
+  it("installs the other programs a live order spawns", () => {
+    expect(body).toMatch(/apt-get install .*\bghostscript\b/);
+    expect(body).toMatch(/apt-get install .*\bgit\b/);
+    expect(body).toMatch(
+      /npm install -g .*@anthropic-ai\/claude-code@\d+\.\d+\.\d+/);
+  });
+});

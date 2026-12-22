@@ -14,7 +14,7 @@ const flat = (s) => String(s).replace(/\s+/g, ' ').trim();
 const said = (v) => typeof v === 'string' && v.trim() !== '';
 
 /** The LEDGER.md item `id` quotes the owner with these words. */
-function ledgerSays(id, words, root) {
+export function ledgerSays(id, words, root = ROOT) {
   if (!/^[0-9][0-9a-z]*$/.test(String(id))) return false;
   try {
     const item = fs.readFileSync(path.join(root, 'LEDGER.md'), 'utf8')

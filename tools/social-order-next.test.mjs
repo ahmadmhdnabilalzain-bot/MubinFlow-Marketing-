@@ -20,6 +20,7 @@ test('one call writes one piece for one day', () => {
 });
 test('the comments so far reach the writer', () => {
   assert.deepEqual(got.asked[0].notes, []);
+  assert.match(got.asked[1].notes.join(), /Piece 1 of this set.*Loaf 1/);
   assert.match(got.asked[1].notes.join(), /warmer light/);
 });
 test('the piece is kept and the senior seat can read it', () => {
@@ -27,9 +28,22 @@ test('the piece is kept and the senior seat can read it', () => {
   assert.ok(got.files > 0);
   assert.equal(got.senior, true);
 });
+test('a video is its script: nothing is made before approval', () => {
+  assert.deepEqual(got.rendered, []);
+  for (const v of got.videos) {
+    assert.equal(v.ok, true, v.message);
+    assert.equal(v.piece.kind, 'reel');
+    assert.deepEqual(v.piece.files, []);
+    assert.match(v.piece.script.en, /^Length: /);
+  }
+});
 test('a piece outside the month is refused before anything is written',
   () => {
     assert.equal(got.past.ok, false);
     assert.match(got.past.message, /not a piece of the month/);
     assert.equal(got.asked.length, 2);
   });
+test('planted: a stand-in picture is never a piece for the client', () => {
+  assert.equal(got.grey.ok, false);
+  assert.match(got.grey.message, /no real picture.*review held/);
+});

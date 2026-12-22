@@ -6,6 +6,7 @@
 // (recorded pages stand in for Instagram). The form keeps no price (4vf:
 // the order's package names it); the service replies to no one and runs
 // no ad (4uo).
+import { standInArabic } from "../../tools/lib/social-arabic.mjs";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import { recordedSource } from "../../packages/ig-study/src";
 import { NOW, rig } from "../../packages/ig-study/tests/kit";
@@ -102,7 +103,10 @@ export async function studyByStep(w: World, client: string,
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
   caption: { en: "Fresh bread, ready by 8 am.",
-    ar: "خبز طازج كل صباح" } };
+    ar: "خبز طازج كل صباح" },
+  // the writer is told to add them (4wm); the order refuses a piece
+  // without them
+  hashtags: ["#UAE", "#Dubai"] };
 
 /** The production reader of the brief (the signed client-brief
  * document, as `socialOf` passes it) in place of a hand-over record:
@@ -116,7 +120,8 @@ export async function useBookBrief(w: World) {
     days.map((day) => ({ ...wrote, day })),
   seat: async () => ({ ok: true }), repair: async (_b: unknown,
     p: object) => p, revise: async (_b: unknown, p: object) => p };
-  w.wiring.social = (await socialOrderWiring({ records: pgRecords(w.db,
+  w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
+  records: pgRecords(w.db,
     w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
   jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
     .ports;
