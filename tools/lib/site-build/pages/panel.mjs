@@ -20,7 +20,7 @@ export const shape = (f) => (f.h ? ` width="${f.w}" height="${f.h}"` : '');
 export const withCrop = (s, img) => (s.focus?.webp ? `<picture>${
   source(` media="(max-width:40rem)"${shape(s.focus)}`, [s.focus.webp].flat(),
     '100vw')}${
-  source('', s.webp, '(max-width: 63.99rem) 100vw, 60vw')}${img}</picture>`
+  source('', [s.webp].flat(), '100vw')}${img}</picture>`
   : img);
 
 export function panel(s, cls, alt, { eager, crop, sizes, measured } = {}) {

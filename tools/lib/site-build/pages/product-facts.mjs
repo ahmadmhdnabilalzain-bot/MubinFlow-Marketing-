@@ -30,6 +30,32 @@ export function productOf(page, ctx) {
     window: filed.length > 0, screens, signed: group.screens, extra };
 }
 
+/** What a phone reads of a screen: its twin, else a detail of whole
+ * cards. */
+const reads = (s) => s.phone ?? s.detail;
+const ratio = (s) => reads(s).h / reads(s).w;
+
+// shapes this close stand level as one scene
+const LEVEL = 0.1;
+
+/** For two products: one screen each that the home page does not show,
+ * of one shape; among level pairs the second's latest capture, then the
+ * nearer shape; null without. */
+export function scenePair(ctx) {
+  const shown = new Set((ctx.first?.groups ?? []).flatMap((g) => g.screens));
+  const [a, b] = (ctx.first?.groups ?? []).map((g) => capturesOf(
+    g.product.en, ctx).filter((id) => !shown.has(id)
+    && reads(ctx.screens[id]) && ctx.screens[id].type));
+  const all = (a ?? []).flatMap((x) => (b ?? []).map((y) => [x, y]));
+  const apart = ([x, y]) => Math.abs(ratio(ctx.screens[x])
+    - ratio(ctx.screens[y]));
+  const off = (m) => Number(apart(m) > LEVEL);
+  const best = all.sort((m, n) => off(m) - off(n)
+    || b.indexOf(n[1]) - b.indexOf(m[1]) || apart(m) - apart(n))[0];
+  return best ? ctx.first.groups.slice(0, 2).map((g, i) => ({
+    name: g.product.en, id: best[i] })) : null;
+}
+
 /** Each product's first screen, in the first screen's order. */
 export const leadScreens = (ctx) => (ctx.first?.groups ?? [])
   .map((g) => ({ name: g.product.en,

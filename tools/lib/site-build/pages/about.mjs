@@ -3,7 +3,7 @@
 // aim: a sentence that states it as fact is refused.
 import { esc, tagOf } from '../html.mjs';
 import { panel, screenIn, whole } from './panel.mjs';
-import { leadScreens } from './product-facts.mjs';
+import { leadScreens, scenePair } from './product-facts.mjs';
 import { wordsOf } from './words-of.mjs';
 
 const VISION = /[^.!?]*\bstrongest\b[^.!?]*/gi;
@@ -21,14 +21,14 @@ export function aboutFaults(page) {
 
 /** What the company is, beside a screen of each product, each labelled. */
 function opening(lead, lang, ctx) {
-  const family = leadScreens(ctx).map((p, i) => {
+  const family = (scenePair(ctx) ?? leadScreens(ctx)).map((p, i) => {
     const note = ctx.first.groups.find((g) => g.product.en === p.name)
       ?.note?.[lang];
     // two stand side by side, so a filed phone twin is what reads there
     const s = screenIn(ctx, p.id, lang);
-    const phone = Boolean(s.phone && s.type);
-    const shot = panel(whole(s, phone ? 'phone' : 'rows'),
-      `ab-shot ab-shot-${i + 1}${phone ? ' ab-mobile' : ''}`,
+    const cut = s.type && (s.phone ? 'phone' : s.detail && 'detail');
+    const shot = panel(whole(s, cut || 'rows'),
+      `ab-shot ab-shot-${i + 1}${cut ? ' ab-mobile' : ''}`,
       i ? '' : lead[0].t, { eager: true, crop: true, measured: true });
     return `<div class="ab-one">\n${shot}\n<p class="pp-demo">${
       esc(note)}</p>\n</div>`;

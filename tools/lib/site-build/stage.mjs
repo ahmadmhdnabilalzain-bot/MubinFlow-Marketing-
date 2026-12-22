@@ -89,6 +89,11 @@ export function actionLink(g, p, i, cls) {
     esc(g.action[p.lang])}</a>`;
 }
 
+/** The headline's length and longest word: its size and its column
+ * follow them. */
+const measureOf = (text) => `--chars:${text.length};--word:${Math.max(
+  ...text.split(/\s+/).map((w) => w.length))}`;
+
 /** The first screen: words between the two groups. `p`: { lang, first,
  * screens, links: [href] }. */
 export function stageHero(lead, p) {
@@ -105,7 +110,8 @@ export function stageHero(lead, p) {
       cards(g, p.lang, p.screens)}\n</div>\n</div>`).join('\n');
   const title = tagOf(head ? { k: 'h1', t: head } : h1);
   const lede = text ? tagOf(text, 'lede') : '';
-  return `<section class="hero st">\n<div class="st-grid">\n`
+  return `<section class="hero st" style="${measureOf(head ?? h1.t)}">\n`
+    + `<div class="st-grid">\n`
     + `<div class="st-words">\n${title}\n${lede}\n<div class="acts">${
       acts}</div>\n</div>\n${groups}\n</div>\n`
     + `</section>`;

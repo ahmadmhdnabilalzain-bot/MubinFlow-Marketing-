@@ -80,28 +80,22 @@ export function questions(faq, lang) {
   }</p></details>`).join('\n')}\n</section>`;
 }
 
-/** Which screens stand where. A desk shows the signed ones and its
- * scenes come back to them; with further captures the scenes take those
- * first, three at most each, and leave the desk's large screen to the
- * opening. A window opens on the signed two, the first section's in
- * front, and each section holds one screen. */
+/** Which screens stand where. With further captures the scenes take
+ * those first, three at most each, and leave the desk's large screen to
+ * the opening. A window holds one screen a section. */
 export function placed(p, sections) {
   const more = !p.window && p.extra?.length;
   const paired = pairScreens(sections, more ? p.screens.slice(1)
     : p.screens);
-  if (!p.window) return { opening: p.screens,
-    scenes: more ? paired.map((ids) => ids.slice(0, 3)) : paired };
-  const scenes = paired.map((ids) => ids.slice(0, 1));
-  const front = scenes[0]?.[0];
-  const signed = (p.signed ?? []).filter((id) => p.screens.includes(id));
-  if (signed.length) {
-    return { scenes, opening: [...signed.filter((id) => id === front),
-      ...signed.filter((id) => id !== front)] };
-  }
-  // the window is never empty: with no spare capture it repeats the first
+  const scenes = paired.map((ids) => ids.slice(0, p.window ? 1 : 3));
+  // the opening takes what no section shows: a page shows a screen once
   const used = new Set(scenes.flat());
   const spare = p.screens.filter((id) => !used.has(id));
-  return { opening: spare.length ? spare : p.screens.slice(0, 1), scenes };
+  if (spare.length) return { opening: spare, scenes };
+  // none to spare: it repeats, the first section's screen in front
+  const front = scenes[0]?.[0];
+  return { scenes, opening: [...p.screens.filter((id) => id === front),
+    ...p.screens.filter((id) => id !== front)] };
 }
 
 /** The last word: the name and its action on one line of the page's

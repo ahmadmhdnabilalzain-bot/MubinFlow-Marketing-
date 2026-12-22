@@ -3,6 +3,7 @@
 // closing. Every word comes from website-copy; nothing here writes one,
 // and no seat plans any of it.
 import { esc, tagOf } from './html.mjs';
+import { ANSWER } from '../signed-screen.mjs';
 import { actionLink } from './stage.mjs';
 import { stageMore } from './stage-more.mjs';
 import { tour } from './stage-tour.mjs';
@@ -27,13 +28,37 @@ function entry(g, i, p, home, sections) {
     tagOf(n, '')}`).join('')}</li>`;
 }
 
+const SENTENCE = /(?<=[.!?؟])\s+/;
+const bare = (t) => t.replace(/\s+/g, '');
+
+/** `text` without the opening sentences that `shown` already holds. */
+export function unseen(text, shown) {
+  const said = bare(shown ?? '');
+  const all = String(text ?? '').split(SENTENCE);
+  const from = all.findIndex((s) => !said.includes(bare(s)));
+  return from < 0 ? '' : all.slice(from).join(' ');
+}
+
+const counted = (t) => t.split(/\s+/).length;
+// the answer a search quotes under the heading
+const answers = (t) => counted(t) >= ANSWER[0] && counted(t) <= ANSWER[1];
+
+/** The section's paragraphs, what the first screen said left out; the
+ * one that can answer the heading leads. */
+function story(own, about, said) {
+  if (!own) return [about];
+  const rest = unseen(own, said);
+  if (rest === own) return [own, about];
+  return (answers(about) ? [about, rest] : [rest, about]).filter(Boolean);
+}
+
 /** The company: the concept's own heading and text, with the page's
  * answer paragraph first, and each product's entry. */
 export function stageAbout(p, lead, home, sections) {
   if (!home) return '';
   const said = p.first.lead?.[p.lang];
   const own = lead?.find((n) => n.k === 'p' && n.t !== said);
-  const text = [own?.t, home.about.text[p.lang]].filter(Boolean);
+  const text = story(own?.t, home.about.text[p.lang], said);
   const lines = p.first.groups
     .map((g, i) => entry(g, i, p, home, sections)).join('\n');
   return `<section class="st-what st-company">\n<h2>${
@@ -47,8 +72,9 @@ export function stageAbout(p, lead, home, sections) {
 function answerOf(p, lead) {
   const said = p.first.lead?.[p.lang];
   const own = said && lead?.find((n) => n.k === 'p' && n.t !== said);
-  return own ? `<section class="st-what">\n${tagOf(own, 'st-big')
-  }\n</section>\n` : '';
+  const rest = own && unseen(own.t, said);
+  return rest ? `<section class="st-what">\n${tagOf({ ...own, t: rest },
+    'st-big')}\n</section>\n` : '';
 }
 
 const flow = (inner) => (inner ? `<div class="st-flow">\n${inner}\n</div>`

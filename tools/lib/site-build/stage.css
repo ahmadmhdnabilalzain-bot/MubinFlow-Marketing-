@@ -3,6 +3,9 @@ a stack of real screens each side and the words between them. Each screen
 behind shows its heading strip only; at rest nothing moves. The accent stays
 on the main button and the live dot. */
 .hero.st::before{display:none}
+/* the grid keeps its own air: a seat's hero padding would push the
+buttons off the first screen */
+.hero.st{padding-block:0}
 .st-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
 padding:1.75rem 1.25rem 3.5rem}
 .st-words{text-align:center;container-type:inline-size;display:flex;
@@ -112,15 +115,13 @@ take their width from the screen's height too, so the three columns fill
 the first screen with the same air above and below */
 @media(min-width:64rem){
 .st-grid{--pad:clamp(3.5rem,7dvh,4.5rem);--side:var(--edge);
---w:max(14rem,min((min(100vw,128rem) - var(--side)*2 - 3rem)/3,
+--w:max(14rem,min((min(100vw,128rem) - var(--side)*2 - 3rem)*.29,
 (100dvh - 4.5rem - var(--pad)*2 - 8rem)/1.316));
 grid-template-columns:var(--w) minmax(0,1fr) var(--w);
 grid-template-areas:"a words b";column-gap:1.5rem;align-content:center;
 max-inline-size:128rem;margin-inline:auto;box-sizing:border-box;
 min-block-size:calc(100dvh - 4.5rem);padding:var(--pad) var(--side)}
 .st-words{grid-area:words;justify-content:space-between;gap:1rem}
-.st-words h1{font-size:clamp(2rem,min(11.6cqi,9dvh),6rem)}
-html[lang=ar] .st-words h1{font-size:clamp(2rem,min(11.6cqi,8.4dvh),5.4rem)}
 :where(:root:not(:lang(ar))) .st-words .lede{
 font-size:clamp(1rem,min(4.8cqi,2.5dvh),1.45rem)}
 :where(:lang(ar)) .st-words .lede{
@@ -132,6 +133,21 @@ font-size:clamp(1rem,calc(var(--w)*.052),1.45rem)}
 .st .st-group p.st-note{margin-block-end:2rem}
 .st-a{grid-area:a}
 .st-b{grid-area:b}
+}
+/* three or four even lines for a headline of any length: --per is the
+letters a line holds; a seat's own measure and size give way */
+.hero.st .st-words h1{--per:max(var(--word,8) + 2,var(--chars,48)/3 + 2);
+max-inline-size:none;margin:0;text-wrap:balance}
+@media(min-width:64rem){
+.hero.st .st-words h1{font-size:clamp(2rem,
+min(100cqi/(var(--per)*.54),8.4dvh),6rem)}
+html[lang=ar] .hero.st .st-words h1{font-size:clamp(2rem,
+min(100cqi/(var(--per)*.5),7.6dvh),5.4rem)}
+}
+/* wide: the front screen is cut close, so its figures read */
+@media(min-width:64rem){
+.st-stack [data-screen=broker-home] img{inline-size:255%;
+margin-block-start:-26%;margin-inline-start:-45.5%}
 }
 /* the opening plays once: the front screen settles, then each screen
 behind rises out of it in turn */
