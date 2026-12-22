@@ -266,6 +266,6 @@ export async function websiteCopy(order, given, seats) {
       .filter((p) => englishOnly(f, p))
       .map((p) => openItem(arabicItem(p)))], f.versions);
   return { document: { envelope: { ...envelope, handOff: [{ to:
-    'web-developer', by: today(), next: 'Build the pages and the first screen from this '
-    + 'copy, both languages, Arabic mirrored.' }] }, body } };
+    'web-developer', by: today(), next: 'Build the pages and the first '
+    + 'screen from this copy, both languages, Arabic mirrored.' }] }, body } };
 }
