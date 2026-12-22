@@ -6,7 +6,8 @@ import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
 import { legalBody } from './legal.mjs';
-import { stageHero, stageTurns } from './stage.mjs';
+import { stageClose, stageHero, stageTurns, stageWhat }
+  from './stage.mjs';
 import { vars } from './theme.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
@@ -54,6 +55,14 @@ const actionsOf = (page, lang, ctx) => {
   return links.length ? `<div class="acts">${links.join('')}</div>` : '';
 };
 
+/** The switch to the same page in the other language. */
+function langLink(page, lang, ctx) {
+  const o = other(lang);
+  return ctx.languages.includes(o) && !page.englishOnly
+    ? `<a class="lang" lang="${o}" hreflang="${o}" href="${
+      urlOf(page.files[o])}">${esc(ctx.words[lang].other)}</a>` : '';
+}
+
 /** The wordmark is above the fold at every width (a hero screen is not,
  * once a phone stacks it under the words), so it is fetched first. */
 function header(page, lang, ctx) {
@@ -70,26 +79,26 @@ function header(page, lang, ctx) {
   const brand = ctx.mark ? `<img src="${ctx.mark.src}" width="${ctx.mark.w}" `
     + `height="${ctx.mark.h}" alt="${esc(ctx.brand)}" fetchpriority="high">`
     : esc(ctx.brand);
-  const o = other(lang);
-  const to = ctx.languages.includes(o) && !page.englishOnly
-    ? `<a class="lang" lang="${o}" hreflang="${o}" href="${
-      urlOf(page.files[o])}">${esc(u.other)}</a>` : '';
+  const to = langLink(page, lang, ctx);
   return `<header class="top"><div class="wrap">\n<a class="mark" `
     + `href="${urlOf(home)}">${brand}</a>\n<nav class="nav" aria-label="${
       esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
 }
 
-function footer(lang, ctx) {
+function footer(page, lang, ctx) {
   const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
   // the wordmark is the way home; the menu names the other pages
   // an English-only page is named as such (its Arabic title says so)
-  const links = ctx.pages.filter((p) => p.key !== 'home').map((p) => {
+  // a staged site's footer carries the legal pages; the menu the rest
+  const links = ctx.pages.filter((p) => (ctx.first ? p.legal
+    : p.key !== 'home')).map((p) => {
     const en = lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '';
     return `<a href="${urlOf(p.files[lang])}"${en}>${
       esc(navLabel(p, lang))}</a>`;
   });
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
-    links.join('\n')}</nav>\n${lines.join('\n')}\n</div></footer>`;
+    links.join('\n')}${ctx.first
+    ? langLink(page, lang, ctx) : ''}</nav>\n${lines.join('\n')}\n</div></footer>`;
 }
 
 function body(page, lang, plan, ctx) {
@@ -108,7 +117,8 @@ function body(page, lang, plan, ctx) {
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
       links: ctx.first.groups.map((g) => linkOf(g.to, lang, ctx) ?? '') };
-    return `${stageHero(doc.lead, p)}\n${stageTurns(p)}`;
+    return [stageHero(doc.lead, p), stageWhat(doc.sections), stageTurns(p),
+      stageClose(p)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
     screen: screen(plan.heroScreen) })];
@@ -154,6 +164,6 @@ export function renderPage(page, lang, plan, ctx) {
     + `</head>\n<body class="p-${page.key}">\n<a class="skip" href="#main">${
       esc(ctx.words[lang].skip)}</a>\n${header(page, lang, ctx)}\n`
     + `<main id="main">\n${body(page, lang, plan, ctx)}\n</main>\n`
-    + `${footer(lang, ctx)}\n</body>\n</html>\n`;
+    + `${footer(page, lang, ctx)}\n</body>\n</html>\n`;
   return lang === 'ar' ? isolateLatin(doc) : doc;
 }

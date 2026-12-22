@@ -65,10 +65,18 @@ const page = (key, name, en, arabic) => ({ key, name,
   copy: { seo, callsToAction: [] },
   doc: { en: parseCopy(en, name), ar: parseCopy(arabic, name) } });
 const home = page('home', 'Home',
-  `# ${headEn}\n\n${concept.message}${foot(footer)}`,
+  `# ${headEn}\n\n${concept.message}\n\nEach MubinFlow product is a `
+  + 'complete system for one sector, covering everything a business in that '
+  + `sector needs.${foot(footer)}`,
   `# ${headAr}${foot(ar.footer)}`);
 const stubs = ['marketing', 'about', 'contact'].map((k) =>
   page(k, k, `# ${k}`, `# ${k}`));
+for (const [key, en, arabic] of [['privacy', footer.privacy,
+  ar.footer.privacy], ['terms', footer.terms, ar.footer.terms]]) {
+  const stub = page(key, en, `# ${en}`, `# ${arabic}`);
+  stubs.push({ ...stub, legal: true, copy: { callsToAction: [],
+    seo: { ...seo, titleAr: arabic } } });
+}
 
 const shown = media(await copyAssets(out, files), concept);
 const { mark } = shown;

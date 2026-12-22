@@ -159,3 +159,24 @@ rgb(150 196 208/.30),rgb(150 196 208/.08) 55%,transparent)}
     transform: none;
   }
 }
+/* below the first screen: 128px between sections, and the wordmark's
+dash as a hairline leading to each product's name */
+.st-what{padding:4rem 1.25rem;text-align:center;
+border-block-start:1px solid var(--line)}
+.st-big{font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.35;
+color:var(--ink);max-inline-size:30ch;margin:0 auto;text-wrap:balance;
+font-variant-numeric:normal}
+.st-say::before,.st-row li::before{content:"";display:block;
+inline-size:4rem;margin-block-end:1rem;
+border-block-start:2px solid color-mix(in srgb,var(--muted) 50%,
+var(--line))}
+.st-row{padding:4rem 1.25rem}
+.st-row ul{list-style:none;margin:0 auto;padding:0;display:grid;gap:1.5rem;
+max-inline-size:62rem}
+.st-row li{background:var(--raised);border-radius:16px;padding:2rem;
+display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.st-row .st-name{font-size:1.35rem;margin:0;flex:1}
+@media(min-width:48rem){.st-row ul{grid-template-columns:1fr 1fr}}
+.st-end{padding:4rem 1.25rem;display:flex;justify-content:center;
+border-block-start:1px solid var(--line)}
+.st-end .acts{margin:0;justify-content:center}

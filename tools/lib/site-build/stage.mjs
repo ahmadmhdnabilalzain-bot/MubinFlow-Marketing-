@@ -52,7 +52,7 @@ export function stageHero(lead, p) {
     + `st-${i ? 'b' : 'a'}">\n${name(g, p.lang, 'p')}\n${
       word(g.note, p.lang, 'st-note')}\n<div class="st-stack">\n${
       cards(g, p.lang, p.screens)}\n</div>\n</div>`).join('\n');
-  return `<section class="hero st" id="products">\n<div class="st-grid">\n`
+  return `<section class="hero st">\n<div class="st-grid">\n`
     + `<div class="st-words">\n${tagOf(h1)}\n${text ? tagOf(text, 'lede')
       : ''}\n<div class="acts">${acts}</div>\n</div>\n${groups}\n</div>\n`
     + `</section>`;
@@ -68,4 +68,29 @@ export function stageTurns(p) {
       esc(g.action[p.lang])}</a>` : ''}\n</div>\n<div class="st-run">\n${
     cards(g, p.lang, p.screens).replace(/fetchpriority="high"/g,
       'loading="lazy"')}\n</div>\n</section>`).join('\n');
+}
+
+/** The home copy's own sections between the first screen and the turns:
+ * "what this is", in the copy's words. */
+export function stageWhat(sections) {
+  return sections.map((nodes) => `<section class="st-what">\n${
+    nodes.map((n) => tagOf(n, n.k === 'p' ? 'st-big' : '')).join('\n')
+  }\n</section>`).join('\n');
+}
+
+const action = (g, p, i) => (g.action?.[p.lang]
+  ? `<a class="btn${i ? ' alt' : ''}" href="${esc(p.links[i])}">${
+    esc(g.action[p.lang])}</a>` : '');
+
+/** After the turns: the products side by side, then both actions. The
+ * menu's "Products" leads to this row. */
+export function stageClose(p) {
+  const cards = p.first.groups.map((g, i) => `<li>\n${
+    name(g, p.lang, 'h2')}\n${action(g, p, i).replace('class="btn"',
+    'class="btn alt"')}\n`
+    + '</li>').join('\n');
+  const both = p.first.groups.map((g, i) => action(g, p, i)).join('');
+  return `<section class="st-row" id="products">\n<ul>\n${cards}\n`
+    + `</ul>\n</section>\n<section class="st-end">\n<div class="acts">${
+      both}</div>\n</section>`;
 }
