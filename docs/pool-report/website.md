@@ -22,18 +22,18 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 467 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 473 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
-4924 sources, 27638 KB.
+4931 sources, 27671 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 277 KB |
-| craft | 1732 | 11024 KB |
+| rules | 32 | 278 KB |
+| craft | 1736 | 11033 KB |
 | taste | 94 | 297 KB |
-| studies | 2763 | 14351 KB |
+| studies | 2766 | 14374 KB |
 | review-bar | 242 | 1289 KB |
 | order-steps | 61 | 400 KB |
 
@@ -46,8 +46,8 @@ Ingest journal: 467 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## Common knowledge copied into it
 
-1781 sources (10601 KB) are common to every service and copied into this one;
-2385 (12458 KB) are shared with some services; 758 (4579 KB) are this
+1787 sources (10627 KB) are common to every service and copied into this one;
+2386 (12465 KB) are shared with some services; 758 (4579 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -67,10 +67,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 466 KB | 119418 |
+| make | 467 KB | 119548 |
 | review | 287 KB | 73461 |
 | plan | 251 KB | 64377 |
-| study | 605 KB | 154796 |
+| study | 605 KB | 154881 |
 | all | 244 KB | 62461 |
 
 - make opens: rules, craft, taste

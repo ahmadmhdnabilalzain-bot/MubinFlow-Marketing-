@@ -101,7 +101,8 @@ async function social(): Promise<string[]> {
     briefOf: async () => ({ languages: ["en"], business: "Demo Bakery",
       sector: "bakery", goals: "orders", tone: "warm" }) });
   await ports.makeNext(CLIENT, "o-1", 0, AT, [], MONTH)
-    .catch((e) => console.log(e.message));
+    
+    .catch(() => undefined);
   return s.prompts;
 }
 
@@ -113,7 +114,8 @@ async function logo(): Promise<string[]> {
   const st = { get: (k: string, d?: unknown) => files[k] ?? d,
     put: () => {}, save: () => {} };
   await l.makers({ st, ask: a.ask, profile: { records: await held(),
-    client: CLIENT } }).routes(CLIENT, "o-1", 1).catch((e) => console.log(e.message));
+    client: CLIENT } }).routes(CLIENT, "o-1", 1)
+    .catch(() => undefined);
   return a.prompts;
 }
 
@@ -126,7 +128,8 @@ async function search(): Promise<string[]> {
   order: { id: "S-1", client: CLIENT, site: "https://demo.example/",
     set: { items: [{ id: "title-missing",
       evidence: [{ url: "https://demo.example/a" }] }] } } as never })
-    .catch((e) => console.log(e.message));
+    
+    .catch(() => undefined);
   return a.prompts;
 }
 
@@ -138,7 +141,8 @@ async function ads(): Promise<string[]> {
   brief: async (c) => briefWithProfile(records, c, { business: "Demo",
     sector: "bakery", goals: "orders", tone: "warm" }) })(CLIENT, "o-1",
     { platforms: [{ platform: "meta-ads" }] } as never)
-    .catch((e) => console.log(e.message));
+    
+    .catch(() => undefined);
   return a.prompts;
 }
 

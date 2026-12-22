@@ -28647,13 +28647,10 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The writer is told who buys, what they use and what ",
-    "differs, and a buyer's check reads the piece before a ",
-    "picture is paid for."
+   "check": "code",
+   "evidence": [
+    "tools/social-positioning.test.mjs",
+    "tools/social-contrast.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28781,13 +28778,10 @@
    "applies": [
     "picture"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The packs' photography and realism pages reach each ",
-    "picture and film prompt, and a realism check refuses ",
-    "people that look generated."
+   "check": "code",
+   "evidence": [
+    "tools/craft-handover.test.mjs",
+    "tools/people-picture.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28830,13 +28824,9 @@
    "applies": [
     "picture"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Cast, reference views, person on file, scene, film: steps ",
-    "in code; a scene without an accepted person is refused by ",
-    "a test."
+   "check": "code",
+   "evidence": [
+    "tools/people-picture.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

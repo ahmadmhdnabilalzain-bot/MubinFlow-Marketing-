@@ -20,7 +20,8 @@ export const andList = (l: L, names: readonly string[]) =>
 type Source = MarketingDossierFact["source"];
 const from = (l: L, s: Source, at: string,
   names: ReadonlyMap<string, string>) => w(l, `from.${s.kind}`, {
-  ref: (names.get(s.ref) ?? s.ref).replace(/^https?:\/\//, ""), day: dayLabel(l, at.slice(0, 10)) })
+  ref: (names.get(s.ref) ?? s.ref).replace(/^https?:\/\//, ""),
+  day: dayLabel(l, at.slice(0, 10)) })
   + (s.page ? ` · ${w(l, "page", { page: s.page })}` : "");
 
 /** A row's one control: hidden on a desktop with a pointer until the

@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -21442,12 +21442,27 @@
   },
   {
    "id": "packages/contract/src/marketing-dossier-read.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// the product in hand and of the whole business, never ",
     "another ⏎ // task and what was left out is said: never a ",
     "silent cut."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-dossier-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A statement in parts of at most `room`, cut between ",
+    "sentences, and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26585,6 +26600,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/review-profile-seats.test.ts",
     "packages/host-prod/tests/wire-ads.test.ts"
    ]
   },
@@ -27074,6 +27090,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/review-profile-seats.test.ts",
     "packages/host-prod/tests/vendor-gate.test.ts"
    ]
   },
@@ -29368,7 +29385,7 @@
     "packages/marketing/src/marketing/services/intake-chat-pr",
     "ofile.ts"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// never asks it again, and files what the client gives ",
@@ -31983,11 +32000,41 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/fal-types-flux.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Every input field of every flux_3_1 endpoint on fal. Do ",
+    "not edit."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-gen/src/fal-types-muse.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "// Every input field of every muse_video_2_0 endpoint on ",
+    "fal. Do not edit."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/fal-types-museimage.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Every input field of every muse_image_2 endpoint on ",
     "fal. Do not edit."
    ],
    "check": "review",
@@ -32461,6 +32508,21 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/prompt-other.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/prompt-dialect-muse.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never a ban list, since naming an unwanted thing can ",
+    "bring it in."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -82080,7 +82142,7 @@
   },
   {
    "id": "skills/media-generation/SKILL.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "request anatomy per medium, references and consistency, ",
@@ -82300,6 +82362,22 @@
    ]
   },
   {
+   "id": "skills/media-generation/photographed-people.md",
+   "rules": 3,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "back, marks on the desk. Small disorder, never dirt or ",
+    "wreckage. ⏎ Choose by the kind of piece. Never one look ",
+    "for everything."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/media-generation/preflight.md",
    "rules": 6,
    "kinds": "social-content ugc-photo-video",
@@ -82509,7 +82587,7 @@
   },
   {
    "id": "skills/media-generation/video-from-image.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "start image; never recut a still to another ratio. ⏎ - One ",
@@ -82525,7 +82603,7 @@
   },
   {
    "id": "skills/media-generation/video-from-text.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use text to video only when no picture of the scene exists ",
