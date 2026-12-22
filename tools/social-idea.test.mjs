@@ -12,7 +12,7 @@ import { strangerFaults, strangerReader }
 import { layoutReasons, leftToDesigner }
   from './lib/social-layout-seam.mjs';
 import { sceneFaults } from './lib/social-layout.mjs';
-import { scenePrompt, sceneSet } from './lib/social-scenes.mjs';
+import { inStory, scenePrompt, sceneSet } from './lib/social-scenes.mjs';
 import { guidesFor, guidesOfPiece } from './lib/social-guides.mjs';
 
 const campaign = { idea: 'The call that comes on a Friday',
@@ -122,6 +122,15 @@ test('planted: a screen asked as a picture is never photographed, and '
   assert.equal(w.design.slides[1].en.headline, '2 * 3');
   assert.match((await layoutReasons(w, ['en'], [{ id: 'other' }])).join(),
     /no filed screen: client-home/);
+});
+
+test('a slide of type alone stays on the ground of the story', () => {
+  const line = { slot: 'headline', size: 100, tone: 'dark' };
+  const doc = { frames: [{ ground: 'dark', picture: { source: 'photo' } },
+    { ground: 'light', text: { stack: [line] } }] };
+  const [, last] = inStory(doc).frames;
+  assert.equal(last.ground, 'dark');
+  assert.equal(last.text.stack[0].tone, undefined);
 });
 
 test('the stranger is sent the made cover itself', async () => {

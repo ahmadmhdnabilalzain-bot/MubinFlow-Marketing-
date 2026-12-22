@@ -49,6 +49,9 @@ export type SocialPiece = {
   /** A video only: the writer's script, shown to the client before
    * the video is made (4xa). A static or a carousel has none. */
   script?: Words;
+  /** The change the client asked for, and how many were made before:
+   * the seat and the writer see it while the piece is made again. */
+  request?: string; revised?: number;
   /** Gulf clock time `HH:MM`, and the instants of the post and of
    * its story (4wm, 4sa). `day` is the Gulf date of the post. */
   time?: string; publishAt?: string; storyAt?: string;

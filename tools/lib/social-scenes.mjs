@@ -59,6 +59,19 @@ export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5' }) {
   return Object.fromEntries(made);
 }
 
+/** A slide of type alone stays in the world of the story: it stands on
+ * the cover's ground, never on a pale card after dark scenes. */
+export function inStory(doc) {
+  const [cover, ...later] = doc?.frames ?? [];
+  if (cover?.picture?.source !== 'photo') return doc;
+  const tone = ({ tone, ...l }) => ['light', 'dark'].includes(tone) ? l
+    : { ...l, ...(tone ? { tone } : {}) };
+  return { ...doc, frames: [cover, ...later.map((f) => f.picture
+    || f.ground === cover.ground || !f.text?.stack ? f
+    : { ...f, ground: cover.ground,
+      text: { ...f.text, stack: f.text.stack.map(tone) } })] };
+}
+
 /** Where a piece's scene is written for the renderer. */
 export const sceneFile = (dir, id, i) => path.join(dir,
   `${id}-scene-${i + 2}.png`);

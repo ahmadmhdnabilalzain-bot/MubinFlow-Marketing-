@@ -1,9 +1,8 @@
 {
- "key": "5ae21f748cd9760f2c1f5d24c1c5d79c84e78109b017d3a41e3d142e57916dad",
+ "key": "8879e3d60cc9cc2c9d57dfac6383230472e1cba392df78c3b20aa7e17aa9bc42",
  "doc": {
   "v": 1,
   "face": "sans",
-  "note": "On the keys: they are not relevant and have no role in this story. No layout here relies on them. Each object shown should have a job: the damaged car, the phone awaiting an answer and the warning triangle. In frame 3, the small dark object in his right hand is meant to be his phone but still reads as a key fob, and no crop can remove it without losing him or the car. That photograph must be remade with a clearly visible phone before release. Changes this round: frame 1 fills the canvas, so the red fragments show. Frame 5 fills the canvas, with dark words on the pale sky. Frame 6 now fills the canvas behind a full scrim, with light words at the top. Open before release: (1) Frame 3's photograph must be remade, as above. (2) Frame 6's photograph must be remade. The full picture shows his face and two near-identical dark saloons, which departs from its brief: close on the hand lowering the phone, shoulders out of focus, soft amber light behind. (3) The car differs between photographs: frame 3 has no number plate, and the damage in frame 5 looks different. (4) Frame 2's screen names motor, health and home cover but does not show cover explained. (5) Frame 4 shows where a claim starts, not its live status. (6) The cover headline has nine words, over the review limit unless it is the signed concept line. (7) Not yet checked in a render: head clearance, the wordmark on each photograph, including against the yellow road line on frame 6, and the line breaks on frame 1.",
   "frames": [
    {
     "ground": "dark",
@@ -11,15 +10,15 @@
      "source": "photo",
      "box": {
       "x": 0,
-      "y": 0,
+      "y": 164,
       "w": 1080,
-      "h": 1350
+      "h": 1186
      },
      "crop": [
       0,
       0,
       1,
-      1
+      0.879
      ],
      "radius": 0,
      "scrim": "top"
@@ -29,81 +28,38 @@
       "x": 72,
       "y": 72,
       "w": 936,
-      "h": 440
+      "h": 432
      },
      "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
-       "slot": "headline",
-       "size": 96,
+       "slot": "kicker",
+       "size": 28,
        "weight": 600,
-       "tone": "light",
+       "tone": "accent",
        "gap": 0
       },
       {
+       "slot": "headline",
+       "size": 92,
+       "weight": 700,
+       "tone": "light",
+       "gap": 4
+      },
+      {
        "slot": "support",
-       "size": 36,
+       "size": 32,
        "weight": 400,
        "tone": "light",
-       "gap": 16
+       "gap": 8
       }
      ]
     },
     "mark": {
-     "corner": "bottom-end",
-     "size": 26
-    }
-   },
-   {
-    "ground": "panel",
-    "picture": {
-     "source": "screen:client-home",
-     "box": {
-      "x": 72,
-      "y": 480,
-      "w": 936,
-      "h": 657
-     },
-     "crop": [
-      0.028,
-      0.517,
-      0.944,
-      0.2034
-     ],
-     "radius": 24
-    },
-    "text": {
-     "box": {
-      "x": 72,
-      "y": 72,
-      "w": 936,
-      "h": 372
-     },
-     "valign": "bottom",
-     "align": "start",
-     "accentWords": 0,
-     "stack": [
-      {
-       "slot": "headline",
-       "size": 88,
-       "weight": 600,
-       "tone": "auto",
-       "gap": 0
-      },
-      {
-       "slot": "support",
-       "size": 36,
-       "weight": 400,
-       "tone": "muted",
-       "gap": 20
-      }
-     ]
-    },
-    "mark": {
-     "corner": "bottom-end",
-     "size": 26
+     "corner": "bottom-start",
+     "size": 32
     }
    },
    {
@@ -117,10 +73,10 @@
       "h": 1350
      },
      "crop": [
+      0.03,
       0,
-      0,
-      1,
-      1
+      0.93,
+      0.93
      ],
      "radius": 0,
      "scrim": "top"
@@ -130,7 +86,7 @@
       "x": 72,
       "y": 72,
       "w": 936,
-      "h": 336
+      "h": 384
      },
      "valign": "top",
      "align": "start",
@@ -138,8 +94,8 @@
      "stack": [
       {
        "slot": "headline",
-       "size": 88,
-       "weight": 600,
+       "size": 104,
+       "weight": 700,
        "tone": "light",
        "gap": 0
       },
@@ -148,63 +104,64 @@
        "size": 36,
        "weight": 400,
        "tone": "light",
-       "gap": 16
+       "gap": 24
       }
      ]
     },
     "mark": {
-     "corner": "bottom-end",
-     "size": 26
+     "corner": "bottom-start",
+     "size": 32
     }
    },
    {
-    "ground": "panel",
+    "ground": "dark",
     "picture": {
-     "source": "screen:client-claims",
+     "source": "photo",
      "box": {
-      "x": 72,
-      "y": 480,
-      "w": 936,
-      "h": 614
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350
      },
      "crop": [
-      0.028,
-      0.157,
-      0.944,
-      0.19
+      0.05,
+      0,
+      0.9,
+      0.9
      ],
-     "radius": 24
+     "radius": 0,
+     "scrim": "top"
     },
     "text": {
      "box": {
       "x": 72,
       "y": 72,
       "w": 936,
-      "h": 372
+      "h": 416
      },
-     "valign": "bottom",
+     "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
        "slot": "headline",
-       "size": 88,
-       "weight": 600,
-       "tone": "auto",
+       "size": 100,
+       "weight": 700,
+       "tone": "light",
        "gap": 0
       },
       {
        "slot": "support",
        "size": 36,
        "weight": 400,
-       "tone": "muted",
-       "gap": 20
+       "tone": "light",
+       "gap": 24
       }
      ]
     },
     "mark": {
-     "corner": "bottom-end",
-     "size": 26
+     "corner": "bottom-start",
+     "size": 32
     }
    },
    {
@@ -219,7 +176,7 @@
      },
      "crop": [
       0.04,
-      0.08,
+      0,
       0.92,
       0.92
      ],
@@ -230,7 +187,7 @@
       "x": 72,
       "y": 72,
       "w": 936,
-      "h": 312
+      "h": 344
      },
      "valign": "top",
      "align": "start",
@@ -238,74 +195,57 @@
      "stack": [
       {
        "slot": "headline",
-       "size": 88,
-       "weight": 600,
+       "size": 112,
+       "weight": 700,
        "tone": "dark",
        "gap": 0
       },
       {
        "slot": "support",
-       "size": 36,
-       "weight": 400,
+       "size": 32,
+       "weight": 600,
        "tone": "dark",
-       "gap": 20
+       "gap": 12
       }
      ]
     },
     "mark": {
-     "corner": "bottom-end",
-     "size": 26
+     "corner": "bottom-start",
+     "size": 32
     }
    },
    {
-    "ground": "dark",
-    "picture": {
-     "source": "photo",
-     "box": {
-      "x": 0,
-      "y": 0,
-      "w": 1080,
-      "h": 1350
-     },
-     "crop": [
-      0,
-      0,
-      1,
-      1
-     ],
-     "radius": 0,
-     "scrim": "full"
-    },
+    "ground": "light",
     "text": {
      "box": {
       "x": 72,
-      "y": 72,
+      "y": 192,
       "w": 936,
-      "h": 312
+      "h": 912
      },
-     "valign": "top",
+     "valign": "middle",
      "align": "start",
-     "accentWords": 2,
+     "accentWords": 0,
      "stack": [
       {
        "slot": "headline",
-       "size": 88,
-       "weight": 600,
-       "tone": "light",
+       "size": 92,
+       "weight": 700,
+       "tone": "dark",
        "gap": 0
       },
       {
        "slot": "support",
-       "size": 36,
+       "size": 40,
        "weight": 400,
-       "tone": "light",
-       "gap": 20
+       "tone": "dark",
+       "gap": 48
       }
      ]
     },
     "mark": {
-     "corner": "bottom-end",
-     "size": 26
+     "corner": "bottom-start",
+     "size": 32
     }
    }
   ]

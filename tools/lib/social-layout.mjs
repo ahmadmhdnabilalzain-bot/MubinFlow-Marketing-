@@ -8,7 +8,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { layoutTask } from './social-layout-brief.mjs';
 import { coverTold, wholeCover } from './social-cover.mjs';
-import { sceneFile } from './social-scenes.mjs';
+import { inStory, sceneFile } from './social-scenes.mjs';
 import { sizeOf } from './whole-crop.mjs';
 import { wholeScreens } from './social-layout-screens.mjs';
 import { fileTag, languagesOf } from './social-languages.mjs';
@@ -93,7 +93,7 @@ async function drawAll(t, doc, k, tmp) {
 
 async function tryDoc(t, asked, k) {
   const { doc, faults: cut } = await wholeScreens(
-    wholeCover(asked, k.w.picture), k.screens, k.languages[0])
+    wholeCover(inStory(asked), k.w.picture), k.screens, k.languages[0])
     .catch(() => ({ doc: asked, faults: [] }));
   const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
     .length, height: k.height, screens: k.screens, photo: true });

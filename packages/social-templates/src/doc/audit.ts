@@ -120,7 +120,8 @@ export const MEASURE = `(() => {
 })()`;
 
 /** The contrast of each word box against the pixels behind it (the
- * page shot with the words hidden): [] when all of them read. */
+ * page shot with the words hidden): [] when all of them read. Each fault
+ * keeps its box, so a shade can be laid where it is needed. */
 export const CONTRAST = `async ({ shot, rects }) => {
   const img = new Image(); img.src = shot; await img.decode();
   const c = document.createElement("canvas");
@@ -146,9 +147,10 @@ export const CONTRAST = `async ({ shot, rects }) => {
     all.sort((a, b) => a - b);
     const worst = all[Math.floor(all.length * 0.05)];
     const need = q.size >= 64 ? 3 : 4.5;
-    if (worst < need) out.push(q.name + " reads at " + worst.toFixed(1)
+    if (worst < need) out.push({ y: q.y, h: q.h, light: fg > 0.4,
+      why: q.name + " reads at " + worst.toFixed(1)
       + " to 1 against what is behind it; it needs " + need
-      + " (darken the ground, add a scrim or change the tone)");
+      + " (darken the ground, add a scrim or change the tone)" });
   }
-  return [...new Set(out)];
+  return out;
 }`;

@@ -55,6 +55,20 @@ describe.skipIf(!marketingChromiumReady())("design document render", () => {
     f.text.stack[0]!.tone = "accent";
     expect((await draw(f)).faults.join()).toMatch(/to 1 against/);
   }, 60_000);
+  it("shades a bright photograph until the words read", async () => {
+    const photo = path.join(path.dirname(out()), "white.png");
+    // a one-pixel white picture
+    fs.writeFileSync(photo, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB"
+      + "CAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==",
+    "base64"));
+    const f = frame();
+    f.picture = { source: "photo", box: { x: 0, y: 0, w: 1080, h: 1350 } };
+    f.text.box = { x: 72, y: 80, w: 936, h: 400 };
+    f.mark = { corner: "bottom-end", size: 32 };
+    const r = await marketingRenderFrame({ frame: f, lang: "en", brand,
+      copy, height: 1350, photo }, out());
+    expect(r.faults).toEqual([]);
+  }, 60_000);
   it("names words that do not fit their box", async () => {
     const f = frame();
     f.text.box.h = 90;

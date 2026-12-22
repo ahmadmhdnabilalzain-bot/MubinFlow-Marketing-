@@ -80,7 +80,9 @@ async function reviseOne(c: Ctx, p: PieceState) {
   }
   // a changed piece is read by the senior seat like a new one; one that
   // does not pass is made again by the slot, and never shown
-  const v = await vetted(c, plain({ ...p, ...next }));
+  const v = await vetted(c, { ...plain({ ...p, ...next }),
+    ...(p.request ? { request: p.request } : {}),
+    revised: roundsOf(p.revised) });
   if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
     + `pass our own review: ${v.reasons.join("; ")}`);
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",

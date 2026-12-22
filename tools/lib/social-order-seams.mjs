@@ -439,7 +439,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       // its new script is the client's to approve first)
       const round = roundOf({ ...p, request });
       const resumed = DESIGNED.has(old.kind) && old.answers === round;
-      const w = resumed ? await designed(c, o, old, request)
+      const w = resumed ? (questionedFaults(request, old).length
+        ? await designed(c, o, old, request) : leftToDesigner(old))
         : await tagged(c, o, await designed(c, o, await vetted(c, o,
           await gated(c, o, await door('social-revise', 'copywriter', c, o,
             async () => agents.revise(await briefOf(c, o),
@@ -466,6 +467,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       const made = remake ? await madeFilm(c, o, p.id, w, again.bytes)
         : { w, film: isFilm(w) ? p.film : undefined };
       return { ...asPiece(p.id, made.w, again, made.film), day: p.day };
+    },
+    // the same piece drawn again after our renderer was mended: its words,
+    // pictures and design are the kept ones, so nothing is bought
+    async redraw(c, o, p) {
+      const w = written(c, o, p.id);
+      if (!usesLayout(w)) throw new Error(`${p.id} has no kept design`);
+      return { files: (await pictured(c, o, p.id, w)).files };
     },
     async deliver(c, o, pieces) {
       const [main, second] = await langsOf(c, o);
