@@ -9,7 +9,8 @@
 // left with no result for 30 minutes (the sender died) is not tried
 // again, since the mail may have gone: it is marked failed, outcome
 // unknown. Quiet hours (22:00 to 08:00 in the Gulf) hold all but a
-// site going live. The address is never written to a log, only its hash.
+// site going live and an alert to our own team. The address is never written
+// to a log, only its hash.
 import { createHash } from "node:crypto";
 import { quietAt } from "@payroll/marketing-notify";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
@@ -76,7 +77,8 @@ export async function mailCounts(db: SqlRunner) {
 async function one(h: ProdHost, t: MailTransport, id: string, row: Row,
   out: DrainOut): Promise<void> {
   const now = h.time.ms(), at = h.time.iso(), db = h.db;
-  if (quietAt(new Date(now)) && row.reason !== "site-live") {
+  const urgent = row.reason === "site-live" || row.reason === "team-alert";
+  if (quietAt(new Date(now)) && !urgent) {
     out.held += 1; return;
   }
   const tries = await triesOf(db, id), last = tries[tries.length - 1];

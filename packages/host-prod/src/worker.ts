@@ -14,6 +14,7 @@ import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
 import { pause } from "./pause";
+import { oneAtATime } from "./tick-lease";
 import { socialOf } from "./runner-wiring";
 import { adsDoorsOf } from "./ads-doors";
 import { registerSchedule } from "./schedule-doors";
@@ -54,6 +55,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   const service = createService({ host,
     jobs: { ...serviceJobs(h, social),
       ...(ads ? ads.jobs : {}) }, owner: id,
+    single: oneAtATime(h, id),
     records: pgRecords(h.db, h.time.iso),
     support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
       ?? path.join(root, "jobs") }),

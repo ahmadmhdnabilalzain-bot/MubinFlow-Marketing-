@@ -5,6 +5,7 @@
 import type { ProdHost } from "./build";
 import { serveRunner } from "./runner";
 import type { RunnerWiring } from "./runner-steps";
+import { tickWatchStep } from "./tick-lease";
 import { serveWorker } from "./worker";
 
 export type BackgroundOptions = { wiring: RunnerWiring; id: string;
@@ -24,8 +25,9 @@ export async function serveBackground(h: ProdHost, signal: AbortSignal,
   const tickMs = o.tickMs ? { tickMs: o.tickMs } : {};
   await Promise.all([
     env["MARKETING_RUNNER"] === "off" ? undefined : guard("runner",
-      serveRunner(h, signal, { id: o.id, wiring: o.wiring, log,
-        ...tickMs })),
+      serveRunner(h, signal, { id: o.id, log, ...tickMs, wiring: {
+        ...o.wiring, steps: [...(o.wiring.steps ?? []),
+          tickWatchStep(h, env)] } })),
     env["MARKETING_WORKER"] === "off" ? undefined : guard("worker",
       serveWorker(h, signal, { id: o.id, log })),
   ]);

@@ -744,11 +744,11 @@
  {
   "id": "4yi",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/sheet-ceiling-warns.test.mjs",
    "packages/runner/tests/tool-subsets.test.ts"
-  ],
-  "why": "tool-byte ceiling becomes a monitor (W-CONVERGE-APPLY)"
+  ]
  },
  {
   "id": "4yj",

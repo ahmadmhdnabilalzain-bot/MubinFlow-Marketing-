@@ -1329,7 +1329,8 @@
    "test: 4qp: no client order step is named for a person of ours",
    "test: 4qp: the website flow holds no state for a person of ours",
    "test: 4qp: planted owner steps and held states are caught",
-   "packages/host-prod/tests/background.test.ts"
+   "packages/host-prod/tests/background.test.ts",
+   "packages/host-prod/tests/tick-lease.test.ts"
   ],
   "why": "owner: no person from our side in any order step",
   "fix": [

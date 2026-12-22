@@ -835,20 +835,6 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4yi",
-  "grade": "partial",
-  "unit": "W-CONVERGE-APPLY",
-  "plan": [
-   "tool-byte ceiling records and warns, never fails",
-   "survey other size ceilings; set values from measured averages"
-  ],
-  "files": [
-   "packages/runner/tests/tool-subsets.test.ts"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
   "id": "4yj",
   "grade": "partial",
   "unit": "W-CARDS-1",

@@ -84,14 +84,14 @@ async function writeOne(seat, sheet, round, d) {
   }
 }
 
-/** One round of drafting: the sheet (refused past 8 KB), the three
+/** One round of drafting: the sheet (a warning past 8 KB, 4yi), the three
  * writers at once. { sheet, seats: [{ lens, model, cards, costUsd,
  * error? }], cards }. `d`: { ask, models, job, jobsRoot }. */
 export async function draftCards(order, d, round = 1) {
   const sheet = conceptSheet(order);
   if (sheet.bytes > SHEET_MAX_BYTES) {
-    throw new Error(`the concept sheet is ${sheet.bytes} bytes; ${
-      SHEET_MAX_BYTES} is the limit`);
+    console.warn(`WARNING the concept sheet is ${sheet.bytes} bytes, over ${
+      SHEET_MAX_BYTES}; drafting goes on (4yi)`);
   }
   const seats = await Promise.all(seatsOf(d.models).map((s) => writeOne(
     s, sheet.text, round, d)));
