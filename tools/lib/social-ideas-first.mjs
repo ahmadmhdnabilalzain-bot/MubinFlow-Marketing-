@@ -37,8 +37,8 @@ export const chosenLine = (idea, a, others) => 'Write this idea and no '
 
 /** `choose({ brief, request, passed, kind, door })`: the line for the
  * writer, or '' with no whole positioning. */
-export const ideaChooser = (ask, { config, onChoice } = {}) => async (
-  { brief, request, passed, kind, door }) => {
+export const ideaChooser = (ask, { config } = {}) => async (
+  { brief, request, passed, kind, door, onChoice }) => {
   if (missingPositioning(brief.positioning).length) return '';
   const call = async (task) => parseDoc((await ask({ task, system: '',
     model: loopModels(config ?? loopConfig()).draft, files: [],

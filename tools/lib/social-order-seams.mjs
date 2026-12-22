@@ -132,6 +132,12 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const names = org.agents.map((a) => a.id);
   const dir = (c, o) => path.join(base, 'pieces', c, o);
   const sidecar = (c, o, id) => path.join(dir(c, o), `${id}.json`);
+  // what a buyer chose and what a buyer read are kept with the work
+  const filed = (c, o, v) => {
+    fs.mkdirSync(dir(c, o), { recursive: true });
+    fs.appendFileSync(path.join(dir(c, o), 'buyer-readings.jsonl'),
+      `${JSON.stringify(v)}\n`);
+  };
   const written = (c, o, id) => JSON.parse(fs.readFileSync(
     sidecar(c, o, id), 'utf8'));
   // client memory (rules 4vc, 4vy): the agents read the history
@@ -223,8 +229,12 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     'creative-director', c, o, () => stranger({ w, files }));
   const coldLook = async (c, o, w) => (stranger && lay
     && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
-  const reading = (c, o, w, b) => door('social-buyer', 'creative-director',
-    c, o, () => buyer({ w, positioning: b.positioning }));
+  const reading = async (c, o, w, b) => {
+    const a = await door('social-buyer', 'creative-director', c, o,
+      () => buyer({ w, positioning: b.positioning }));
+    filed(c, o, { read: w.design?.copy, answer: a });
+    return a;
+  };
   const buyerLook = async (c, o, w, b) => (buyer && b.positioning
     && DESIGNED.has(w.kind) ? buyerFaults(await reading(c, o, w, b)) : []);
   // what a stranger said of the made cover, for the seat to weigh
@@ -331,8 +341,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     const b = await briefOf(c, o);
     if (requirePositioning) requirePositioned(b.positioning);
     if (!ideas || !b.positioning) return '';
-    return ideas({ brief: b, ...asked, door: (step, role, fn) => door(step,
-      role, c, o, fn) });
+    return ideas({ brief: b, ...asked, onChoice: (x) => filed(c, o, x),
+      door: (step, role, fn) => door(step, role, c, o, fn) });
   };
   const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
     mem, door, chooseIdea,
