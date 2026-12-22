@@ -5,13 +5,12 @@
 // approval shut until a later one matches.
 import { compareBuild } from './build-match-compare.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
-import { orderAsk } from './order-context.mjs';
 import { withUsage } from './usage.mjs';
 
 /** `deps`: { read, write, ask, capture }. */
 export async function buildMatchCommand(file, opts, deps) {
   const order = deps.read(file);
-  const raw = deps.ask ?? (async (a) => {
+  const ask = deps.ask ?? (async (a) => {
     const { claudeAsk } = await import('./claude-ask.mjs');
     return withUsage({ job: opts['job-number'], step: 'build-match',
       role: 'creative-director', service: 'website',
@@ -21,7 +20,7 @@ export async function buildMatchCommand(file, opts, deps) {
   let entry;
   try {
     entry = await compareBuild(order, file, opts,
-      { ask: orderAsk(raw, file), capture: deps.capture });
+      { ask, capture: deps.capture });
   } catch (e) { return refuse([e.message]); }
   const w = await openMakeHost(file, order);
   try {
