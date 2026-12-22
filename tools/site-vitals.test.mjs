@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { budgetProblems, serve, BUDGET, checkSiteVitals, fairReader,
-  fairReading, medianOf, PHONE, settledProblems, slowdownFor } from './lib/site-vitals.mjs';
+  fairReading, medianOf, PHONE, settledProblems, slowdownFor }
+  from './lib/site-vitals.mjs';
 import { CHROME } from './site-vitals.mjs';
 import { makeSite } from './lib/site-fixture.mjs';
 
