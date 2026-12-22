@@ -1,0 +1,28 @@
+{
+  "lines": [
+    {
+      "screen": "broker-home",
+      "en": "Gives your brokerage team a shared home for sales, service, claims and finance work."
+    },
+    {
+      "screen": "company-fleet",
+      "en": "Lets your corporate clients view their vehicle fleet and send vehicle changes to their account handler."
+    },
+    {
+      "screen": "company-medical",
+      "en": "Lets a client's HR team see medical members and e-cards, and send joiner, leaver and newborn requests."
+    },
+    {
+      "screen": "client-claims",
+      "en": "Lets your customers start an insurance claim and follow its progress from their own app."
+    },
+    {
+      "screen": "marketing-content-calendar",
+      "en": "Shows your month of posts with each day, time, picture and approval state, so you see what is waiting."
+    },
+    {
+      "screen": "marketing-concepts",
+      "en": "Presents website ideas as full pages, so you can compare them and choose a direction."
+    }
+  ]
+}

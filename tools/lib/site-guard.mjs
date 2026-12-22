@@ -17,6 +17,8 @@ import { conceptOf } from './website-makers.mjs';
 import { legalOf } from './site-legal.mjs';
 import { privacyFaults } from './site-privacy.mjs';
 import { screensItem } from './site-proof.mjs';
+import { formFaults } from './site-contact-form.mjs';
+import { legalChangeFaults } from './site-legal-offer.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const flat = (t) => String(t).toLowerCase().replace(/\s+/g, ' ');
@@ -145,7 +147,8 @@ function signedFaults(order, artifact, body, document) {
   const f = factsOf(order);
   if (artifact === 'website-copy') {
     return [...copyDocFaults(f, body),
-      ...screenFaults(f, conceptOf(order), body), ...turnFaults(f, body)];
+      ...screenFaults(f, conceptOf(order), body), ...turnFaults(f, body),
+      ...formFaults(f, body), ...legalChangeFaults(f, body)];
   }
   return artifact === 'website-brief' ? rowFaults(body, f)
     : [...eventFaults(body, f), ...planFaults(document, f)];

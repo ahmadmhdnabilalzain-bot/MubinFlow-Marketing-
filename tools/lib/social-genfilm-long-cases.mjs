@@ -4,6 +4,7 @@
 // spend are checked before anything is made, and a real order seam
 // (socialSeams) given a writer that asks for a script film reaches it.
 // Fake doors; nothing is sent.
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -84,7 +85,8 @@ const out = {};
       repair: async (_b, p, why) => { log.repairs.push(why);
         return fix(p); },
       seat: async () => ({ ok: true }), revise: async (_b, p) => p };
-    const seams = socialSeams({ agents, base, platform: 'instagram',
+    const seams = socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram',
       pictures: async () => ({ bytes: standInPng(), standIn: true }),
       jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
       briefOf: async () => ({ business: 'K', sector: 'bakery',

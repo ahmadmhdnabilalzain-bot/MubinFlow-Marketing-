@@ -1,6 +1,7 @@
 // Steps 4 to 7: the client is opened, studied, chooses a tier, pays,
 // and the owner answers what waits until the calendar is released.
 import { expect } from "vitest";
+import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { decide } from "./decide";
 import type { Road } from "./road";
@@ -22,6 +23,28 @@ export async function walk(r: Road, rounds = 40) {
 
 const name = (s: any) => `${s.kind} ${s.artifact} v${s.version}`;
 
+/** The plan screen's list for this period: the newest version of every
+ * plan document, those approved in an earlier round included (the
+ * pilot's helper would take the best of every period). */
+async function planDocuments(r: Road) {
+  const best = new Map<string, number>();
+  const take = (artifact: string, version: number) =>
+    best.set(artifact, Math.max(best.get(artifact) ?? 0, version));
+  const docs: any = await r.w.ports.store.list(r.client, "document",
+    (x: any) => x.period === r.period);
+  for (const { record } of docs.records) {
+    const e = record.envelope;
+    if (marketingScreenOf(e.artifact) !== "plan") continue;
+    if (["signed-off", "released"].includes(e.status)) {
+      take(e.artifact, e.version);
+    }
+  }
+  for (const y of r.waiting.filter((y) => y.screen === "plan")) {
+    take(y.artifact, y.version);
+  }
+  return [...best].map(([artifact, version]) => ({ artifact, version }));
+}
+
 /** What the client's owner decides for each step that waits. The plan
  * screen is approved once, when nothing else is still coming. */
 export async function answerOwner(r: Road) {
@@ -32,11 +55,8 @@ export async function answerOwner(r: Road) {
   for (const st of r.waiting) {
     if (st.screen === "plan" && (!planOnly || planDone)) continue;
     if (st.screen === "plan") planDone = true;
-    // the plan screen's own list of documents, for this period (the
-    // pilot's helper would take the best of every period)
     const x = st.screen === "plan" ? { kind: "plan", card: "pm_demo_a1",
-      documents: r.waiting.filter((y) => y.screen === "plan").map((y) => ({
-        artifact: y.artifact, version: y.version })) }
+      documents: await planDocuments(r) }
       : st.kind === "client-approve" ? { kind: "approve-document",
         artifact: st.artifact, version: st.version,
         ...(st.key ? { key: st.key } : {}) }
@@ -97,13 +117,13 @@ export async function openAndStudy(r: Road) {
 
 export async function chooseTier(r: Road) {
   const d = { client: r.client, period: r.period };
-  for (const [kind, artifact] of [["approve-document", "client-brief"],
-    ["release-document", "access-checklist"]]) {
-    const a: any = await decide(r.w, d, r.session, r.waiting,
-      { kind, artifact });
-    expect(a, JSON.stringify(a)).toMatchObject({ ok: true });
+  // the client confirms the drafted brief, then releases it
+  for (const kind of ["approve-document", "release-document"]) {
+    const x: any = await decide(r.w, d, r.session, r.waiting,
+      { kind, artifact: "client-brief" });
+    expect(x, JSON.stringify(x)).toMatchObject({ ok: true });
+    await walk(r);
   }
-  await walk(r);
   const a: any = await decide(r.w, d, r.session, r.waiting, { kind:
     "approve-document", artifact: "agency-recommendation",
   tier: "standard" });
@@ -119,8 +139,10 @@ export async function chooseTier(r: Road) {
 
 export async function payOrder(r: Road) {
   const { s, w } = r;
+  // the order is for the period the client planned: the spend gate
+  // looks for the order under that period's key
   const c = await s.flow.choose(r.client, "standard",
-    { start: w.time.iso().slice(0, 10), days: 30 });
+    { start: r.period.slice(0, 10), days: 30 });
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   const o = c.order;
   const p: any = await s.flow.pay(r.client, o.id, {

@@ -170,6 +170,12 @@
     "packages/media-gen/src/dialogue-shot.ts",
     "packages/media-gen/src/dub-relip.ts"
    ]
+  },
+  {
+   "why": "smoke run of the host: its model door is a stand-in",
+   "files": [
+    "tools/lib/host-smoke-world.mjs"
+   ]
   }
  ],
  "notGeneration": [
@@ -195,7 +201,8 @@
   {
    "why": "local open-source checkers; no model call, no work made",
    "files": [
-    "tools/lib/arabic-tools-tier.mjs"
+    "tools/lib/arabic-tools-tier.mjs",
+    "tools/lib/languagetool-server.mjs"
    ]
   },
   {
@@ -217,6 +224,7 @@
    "why": "a judge or beat check: it scores a made piece, makes none",
    "files": [
     "tools/cd-judge.mjs",
+    "tools/lib/build-match-command.mjs",
     "tools/concept-bench.mjs",
     "tools/cursors-beat.mjs",
     "tools/effects-beat.mjs",

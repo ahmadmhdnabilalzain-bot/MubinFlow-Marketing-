@@ -1,0 +1,21 @@
+/* The app window: words across the top, the app face on beneath them,
+   running into the fold. */
+.pp-app{position:relative}
+@media(min-width:64rem){
+.pp-window{display:flex;flex-direction:column;block-size:max(40rem,
+calc(100dvh - 4.5rem))}
+.pp-window .pp-say{inline-size:auto;margin:0;padding:4dvh var(--edge) 0;
+display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);
+column-gap:5vw;align-content:start}
+.pp-window .pp-name{grid-column:1/-1}
+.pp-window h1{grid-column:1;grid-row:2/span 3;margin:0}
+.pp-window .lede{grid-column:2}
+.pp-window .acts{grid-column:2;margin-block-start:1rem}
+.pp-window .pp-demo{grid-column:2;margin-block-start:1rem;
+justify-self:start}
+.pp-app{flex:1;min-block-size:0;margin-block-start:3dvh;
+perspective:2000px}
+.pp-main{position:absolute;inset-block-start:0;inset-inline:17vw;
+transform-origin:center top;transform:rotateX(9deg)}
+}
+@media(max-width:40rem){.pp-main{aspect-ratio:4/3}}

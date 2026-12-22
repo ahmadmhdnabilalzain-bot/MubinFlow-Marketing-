@@ -283,34 +283,12 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4qt",
-  "grade": "partial",
-  "unit": "zip-and-crm",
-  "plan": "timed follow-up runner and download still open",
-  "files": [
-   "packages/site-deploy/src"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4qv",
   "grade": "missing",
   "unit": "app-design",
   "plan": "app design language; screens judged vs leaders' screens",
   "files": [
    "docs/standards/app-design.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4qz",
-  "grade": "partial",
-  "unit": "no-operator",
-  "plan": "timed runner and some operator notices still open",
-  "files": [
-   "tools/lib/delivery-cli.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -342,21 +320,6 @@
    "packages/contract/tests/marketing-product-kept.test.ts",
    "packages/media-gen/tests/retain.test.ts",
    "packages/contract/tests/marketing-product-ids.test.ts"
-  ],
-  "due": "2026-12-22"
- },
- {
-  "id": "4aj",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "Only agents and signers can write the trail. Stamping a hand",
-   "edit needs a field in the run record (src, not in U03)."
-  ],
-  "files": [
-   "packages/runner/tests/packs.test.ts",
-   "org/external-skills.json",
-   "tools/check-external-skills.mjs"
   ],
   "due": "2026-12-22"
  },
@@ -472,18 +435,6 @@
   "files": [
    "org/workflow-gaps.json",
    "tools/workflow-gaps.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ta",
-  "grade": "missing",
-  "unit": "W-N3",
-  "plan": "logo-bans standard, gates, seat coverage",
-  "files": [
-   "docs/standards/logo-bans.md",
-   "tools/lib/logo-gates.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -680,27 +631,13 @@
   "redatedBy": "4wh"
  },
  {
-  "id": "4wq",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "The website judged run is the own-site order (4lc);",
-   "the judged-run list names no other website order."
-  ],
-  "files": [
-   "tools/lib/judging-hold.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4wr",
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "The one-at-a-time mode is built (social-one-by-one.test). Still",
-   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
-   "and the owner's order opened with oneByOne."
+   "Mode and one-piece maker built (social-one-by-one.test,",
+   "social-order-next.test). Still open: the owner's order opened",
+   "with oneByOne, when the pool is ready."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"
@@ -713,8 +650,9 @@
   "grade": "partial",
   "unit": "w-retrieval",
   "plan": [
-   "Hybrid keyword and embedding search with rerank; a test",
-   "floors held-out paraphrase top-3 recall at 85 per cent."
+   "Run of 2026-12-22 with the index built: held-out set 2 top-3",
+   "recall is 71.7 per cent against the 85 bar (the floor test is",
+   "todo). Next: a retrieval round to lift it, then drop the todo."
   ],
   "files": [
    "tools/retrieval.test.mjs"
@@ -746,21 +684,6 @@
   ],
   "files": [
    "docs/briefs/w-staging.md"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wy",
-  "grade": "partial",
-  "unit": "w-logo-scope",
-  "plan": [
-   "Add exception kind logo-scope for 4wy, a planted test,",
-   "and mark the card, naming, strategy, packaging rows."
-  ],
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
@@ -836,20 +759,6 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4xj",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
-   "with a test in its run."
-  ],
-  "files": [
-   "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4xk",
   "grade": "partial",
   "unit": "w-own-site-3",
@@ -861,20 +770,6 @@
    "docs/briefs/site-v3-client/insurance-brokers.md"
   ],
   "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yi",
-  "grade": "partial",
-  "unit": "W-CONVERGE-APPLY",
-  "plan": [
-   "tool-byte ceiling records and warns, never fails",
-   "survey other size ceilings; set values from measured averages"
-  ],
-  "files": [
-   "packages/runner/tests/tool-subsets.test.ts"
-  ],
-  "due": "2026-12-23",
   "added": "2026-12-21"
  },
  {

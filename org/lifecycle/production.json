@@ -100,7 +100,7 @@
       "feeds": ["card-preview", "website-concept"]
     },
     "card-preview": {
-      "needs": [{ "artifact": "concept-cards", "status": "signed-off" }],
+      "needs": [{ "artifact": "concept-cards", "status": "draft" }],
       "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",

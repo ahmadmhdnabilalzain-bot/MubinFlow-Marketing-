@@ -1971,19 +1971,20 @@
     ]
    },
    "ours": [
-    "No code for labels, cartons or dielines (brand matrix,",
-    "packaging row, code 0)."
+    "The logo service makes none (4wy)."
    ],
    "gap": [
-    "Closed (L19). packages/brand-kit/src/packaging.ts and",
-    "packaging-pdf.ts write a label and a carton sleeve as SVG",
-    "and PDF flats (3 mm bleed, cut and fold lines) into the kit",
-    "folder packaging/. Test: packages/brand-kit/tests/",
-    "packaging.test.ts."
+    "Not ours: packaging design is a separate service."
    ],
-   "unit": "parity-logo-packaging",
-   "status": "closed-with-proof",
-   "proof": "docs/verification/parity-logo-packaging.txt"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Packaging design is a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.skyne.com.cap-naming",
@@ -2001,16 +2002,20 @@
     ]
    },
    "ours": [
-    "The logo order's naming step (worker-service/src/logo-naming.ts):",
-    "from the brief's naming line, a positioning page and ten names",
-    "in English and Arabic; an old-to-new page when the brief names",
-    "an old mark. Words only, no domain work (4rz). Test:",
-    "packages/worker-service/tests/logo-naming.test.ts."
+    "The logo service makes none (4wy)."
    ],
-   "gap": "None: built and reached through the order (L20, L31).",
-   "unit": "parity-logo-naming",
-   "status": "closed-with-proof",
-   "proof": "docs/verification/parity-logo-naming.txt"
+   "gap": [
+    "Not ours: naming and strategy is a separate service."
+   ],
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming and strategy is a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.marrow.red.cap-signage",

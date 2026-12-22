@@ -10,7 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { makeDesign } from './social-design.mjs';
-import { designFaults, sceneProblems } from './social-design-spec.mjs';
+import { designFaults, familyOffered, sceneProblems }
+  from './social-design-spec.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { characterOf, makePeopleSet, falDoor }
   from './social-people.mjs';
@@ -25,7 +26,9 @@ export function designTexts(d) {
   const own = ['en', 'ar'].flatMap((l) => Object.values(d.copy?.[l] ?? {}));
   const tr = ['en', 'ar'].flatMap((l) => [d.trend?.reply?.[l],
     ...(d.trend?.labels?.[l] ?? [])]);
-  return [...own, ...tr, ...strs(d.loop?.line),
+  const frames = (d.slides ?? []).flatMap((s) => ['en', 'ar'].flatMap(
+    (l) => Object.values(s?.[l] ?? {})));
+  return [...own, ...frames, ...tr, ...strs(d.loop?.line),
     ...(d.variants?.hooks ?? []).flatMap(strs),
     ...(d.variants?.ctas ?? []).flatMap(strs)]
     .filter((x) => typeof x === 'string');
@@ -40,8 +43,12 @@ export function gateDesign(d) {
  * spec, the people scene, and a trial layout on a stand-in picture. */
 export async function designReasons(w, { proof, brand, business, trial }) {
   const d = w.design;
-  if (!d) return [];
-  const out = await designFaults(d, { proof });
+  // a carousel without its slides goes back, once a family can draw them
+  const bare = w.kind === 'carousel' && !d?.slides;
+  const missing = bare && await familyOffered(proof)
+    ? ['a carousel needs design.slides: the frames after its cover'] : [];
+  if (!d) return missing;
+  const out = [...missing, ...await designFaults(d, { proof })];
   if (d.people) out.push(...sceneProblems(w.picture));
   if (out.length) return out;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sd-trial-'));

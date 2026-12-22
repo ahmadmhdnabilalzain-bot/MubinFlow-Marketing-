@@ -13,8 +13,9 @@ import { paymentRecord } from "@payroll/marketing-signup";
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { fileCardDocs } from "./card-filing";
-import { publishSite } from "./site-publish";
+import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
+import { toolsHold } from "./outside-tools";
 
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
@@ -95,7 +96,12 @@ WebsiteOrderPorts {
       await fileCards(c, id);
       return s;
     },
-    maySpend: (c, id, step) => of(c).maySpend(c, id, step),
+    maySpend: async (c, id, step) => {
+      // an order waits for a tool this host lacks, never fails on it
+      const why = await toolsHold(h, "website");
+      return why ? { ok: false, reason: why }
+        : of(c).maySpend(c, id, step);
+    },
     judge: async (c, id, step) => {
       await jobFolder(c, id);
       return of(c).judge!(c, id, step);

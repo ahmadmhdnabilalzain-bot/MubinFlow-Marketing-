@@ -9,6 +9,7 @@ import { arabicSheet } from '../lib/site-sheet-doc.mjs';
 import { websiteCopy } from '../lib/site-copy-doc.mjs';
 import { openMakeHost } from '../lib/make-host.mjs';
 import { SIGNER } from '../lib/site-doc-frame.mjs';
+import { formSaid } from '../lib/site-testkit.mjs';
 
 const AR = 'حدّثنا عن نشاطك التجاري';
 const words = (w, n) => Array(n).fill(w).join(' ');
@@ -26,6 +27,7 @@ const FACTS = { client: 'Demo Bakery', sector: 'food-drink',
 
 const seat = async ({ step, task }) => {
   if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
+  if (step === 'contact-form-ar') return formSaid(task);
   const home = task.startsWith('Page "Home"');
   if (step.endsWith('-ar')) return JSON.stringify({
     arabic: page(home ? AR : 'اتصل', words('كعك', 45)), gloss: 'Cakes',

@@ -11,7 +11,10 @@ import { chromium, makeRun, startApp, type Server } from "./kit";
 
 type Page = import("playwright").Page;
 const REPO = path.resolve(import.meta.dirname, "../../../..");
-const OUT = path.join(REPO, "docs/screens/order-confirm");
+// a normal run writes to a temp folder; SIGN_SHOTS=1 files the pictures
+const OUT = process.env["SIGN_SHOTS"] === "1"
+  ? path.join(REPO, "docs/screens/order-confirm")
+  : fs.mkdtempSync(path.join(os.tmpdir(), "sign-orders-"));
 const ID = "mubinflow-ae-site";
 const OWNER = "boss@example.test";
 const PORT = 3193;

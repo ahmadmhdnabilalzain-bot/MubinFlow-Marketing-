@@ -1,6 +1,9 @@
 // A package that answers a format with another one: the format must
 // disappear from what the tools offer, and an export of it is refused.
 import { describe, expect, it, vi } from "vitest";
+// loaded once with the file (the mock below is hoisted above it): the
+// library's first load is slow and is not what the test times
+import * as m from "../src";
 
 vi.mock("@payroll/marketing-site-shaders", async (orig) => {
   const real = await orig<typeof import(
@@ -14,8 +17,7 @@ vi.mock("@payroll/marketing-site-shaders", async (orig) => {
 });
 
 describe("feature detection", () => {
-  it("drops a format the package answers with another", async () => {
-    const m = await import("../src");
+  it("drops a format the package answers with another", () => {
     expect(m.marketingOfferedFormats()).toEqual(["html", "react"]);
     const cat = m.marketingBuildCatalogue();
     const col = ["#101820", "#2d6bff"];

@@ -27,7 +27,7 @@ function signOrder(fileName, order, artifact, who, typed, doc) {
     returns: 0, decidedBy: null, costUsd: 0,
     orderFileVersion: order.orderVersion ?? 1 });
   order.awaiting = order.awaiting.filter((a) => a.artifact !== artifact);
-  order.signed.push(artifact);
+  order.signed = [...new Set([...order.signed, artifact])];
 }
 
 /** `signoff <order> website-documents --typed <word> [--versions v]`:

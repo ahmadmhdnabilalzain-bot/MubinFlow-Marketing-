@@ -44,7 +44,18 @@ export const arabicItem = (name) => `${name}: no Arabic original is on `
   + 'until you send your Arabic text.';
 
 const ONLY = 'This page is available in English only.';
-const AR_NAME = { privacy: 'سياسة الخصوصية', terms: 'الشروط' };
+/** One Arabic name for each page, everywhere it is named. */
+const AR_NAME = { privacy: 'سياسة الخصوصية', terms: 'شروط الاستخدام' };
+const EN_NAME = { privacy: 'Privacy policy', terms: 'Terms of use' };
+/** Our own search description of each page, never the legal text. */
+const ABOUT = {
+  privacy: { en: 'What we collect on this website, why, who sees it, how '
+    + 'long it is kept and how to ask us about your data.',
+  ar: 'ما نجمعه في هذا الموقع وسبب جمعه ومدة حفظه وكيف تسألون عن بياناتكم.' },
+  terms: { en: 'The terms that apply when you use this website and send us '
+    + 'a request through its form.',
+  ar: 'الشروط التي تسري عند استخدام هذا الموقع وإرسال طلب عبر نموذجه.' } };
+const keyOf = (name) => slugOf(name).slice(1);
 /** A plain notice of ours, never a translation of the legal text. */
 const AR_ONLY = 'هذه الصفحة متاحة باللغة الإنجليزية فقط.';
 
@@ -53,10 +64,13 @@ const AR_ONLY = 'هذه الصفحة متاحة باللغة الإنجليزي�
  * is never among them: its words are the client's and stay as filed. */
 export function legalLines(f, name) {
   const { ar } = textOf(f, name);
-  const own = AR_NAME[slugOf(name).slice(1)] ?? 'نص قانوني';
+  const own = AR_NAME[keyOf(name)] ?? 'نص قانوني';
+  const title = EN_NAME[keyOf(name)] ?? name;
+  const about = ABOUT[keyOf(name)];
   return [{ id: 'title', ar: ar ? own : `${own} (بالإنجليزية)`,
-    en: ar ? name : `${name} (in English)` },
-  { id: 'cta', ar: 'تواصل معنا', en: 'Contact' },
+    en: ar ? title : `${title} (in English)` },
+  { id: 'cta', ar: 'تواصلوا معنا', en: 'Contact us' },
+  ...(about ? [{ id: 'description', ar: about.ar, en: about.en }] : []),
   ...(ar ? [] : [{ id: 'notice', ar: AR_ONLY, en: ONLY }])];
 }
 
@@ -69,14 +83,17 @@ export function legalRow(f, name, lines) {
     if (!line) throw new Error(`site-legal: ${name}: no approved ${id}`);
     return line;
   };
-  return { heading: name, path: slugOf(name),
+  const about = ABOUT[keyOf(name)];
+  return { heading: EN_NAME[keyOf(name)] ?? name, path: slugOf(name),
     purpose: `The client's own ${name} text, word for word.`,
     english: en.trim(), arabic: ar ? ar.trim() : said('notice'),
     gloss: ar ? en.trim() : ONLY,
     ...(ar ? {} : { englishOnly: true }),
     callsToAction: [{ label: { en: 'Contact', ar: said('cta') },
       destination: '/contact' }],
-    seo: { titleEn: name, descriptionEn: `The ${name} page.`,
-      titleAr: said('title'), descriptionAr: said('title') },
+    seo: { titleEn: EN_NAME[keyOf(name)] ?? name,
+      descriptionEn: about?.en ?? `The ${name} page.`,
+      titleAr: said('title'),
+      descriptionAr: said(about ? 'description' : 'title') },
     evidence: [] };
 }

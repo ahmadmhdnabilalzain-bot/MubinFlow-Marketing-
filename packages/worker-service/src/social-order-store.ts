@@ -19,7 +19,8 @@ export type FactsRecord = SocialFacts & { client: string; order: string;
     at: string };
   /** The brief the client confirmed (read back to them first). */
   brief?: { business: string; sector: string; goals: string;
-    tone: string; days: string[] };
+    tone: string; days: string[]; mustNotSay?: string[];
+    claimRules?: string[]; offer?: string };
   /** When they confirmed it; absent on an order filed without one. */
   briefConfirmedAt?: string;
 };
@@ -31,6 +32,8 @@ const key = (c: string, o: string) => `${c}/${o}`;
 export async function openSocialOrder(r: ServiceRecords, o: {
   client: string; order: string; business: string; count: number;
   regulated: boolean; oneByOne?: boolean;
+  /** Our own order: see SocialFacts.ownOrder. */
+  ownOrder?: boolean;
   /** The package's per-month mix (org/packages.json, 4wm). */
   perPeriod?: NonNullable<SocialFacts["perPeriod"]> }) {
   const was = await r.get<FactsRecord>("social-facts", key(o.client,

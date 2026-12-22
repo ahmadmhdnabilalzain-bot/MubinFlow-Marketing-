@@ -15844,15 +15844,9 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Only agents and signers can write the trail. Stamping a ",
-    "hand edit needs a field in the run record (src, not in ",
-    "U03)."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "tools/hand-edit.test.mjs",
     "packages/runner/tests/packs.test.ts",
     "packages/marketing/tests/marketing/audit-tamper.test.ts"
    ],
@@ -24214,7 +24208,9 @@
    ],
    "also": [
     "tools/no-person-waits.test.mjs",
-    "tools/released-by.test.mjs"
+    "tools/released-by.test.mjs",
+    "packages/host-prod/tests/background.test.ts",
+    "packages/host-prod/tests/tick-lease.test.ts"
    ],
    "kinds": "all"
   },
@@ -24303,15 +24299,13 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "timed follow-up runner and download still open"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "packages/marketing/tests/marketing/zip-delivery.test.ts",
-    "tools/no-hosting.test.mjs"
+    "tools/no-hosting.test.mjs",
+    "packages/host-prod/tests/background.test.ts",
+    "packages/site-deploy/tests/scheduler.test.ts",
+    "apps/web/tests/thread-world.test.ts"
    ],
    "kinds": "all"
   },
@@ -24442,14 +24436,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "timed runner and some operator notices still open"
-   ],
-   "also": [
-    "packages/site-deploy/tests/live-auto.test.ts"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/live-auto.test.ts",
+    "packages/host-prod/tests/background.test.ts",
+    "packages/site-deploy/tests/scheduler.test.ts"
    ],
    "kinds": "all"
   },
@@ -27252,12 +27243,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The website judged run is the own-site order (4lc); the ",
-    "judged-run list names no other website order."
+   "check": "code",
+   "evidence": [
+    "tools/judged-runs.test.mjs",
+    "tools/judging-hold.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27280,10 +27269,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "The one-at-a-time mode is built (social-one-by-one.test). ",
-    "Still open: a one-piece maker (makeNext) in ",
-    "social-order-wiring.mjs, and the owner's order opened with ",
-    "oneByOne."
+    "Mode and one-piece maker built (social-one-by-one.test, ",
+    "social-order-next.test). Still open: the owner's order ",
+    "opened with oneByOne, when the pool is ready."
    ],
    "kinds": "all"
   },
@@ -27323,8 +27311,10 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Hybrid keyword and embedding search with rerank; a test ",
-    "floors held-out paraphrase top-3 recall at 85 per cent."
+    "Run of 2026-12-22 with the index built: held-out set 2 ",
+    "top-3 recall is 71.7 per cent against the 85 bar (the ",
+    "floor test is todo). Next: a retrieval round to lift it, ",
+    "then drop the todo."
    ],
    "also": [
     "tools/retrieval.test.mjs"
@@ -27440,15 +27430,10 @@
     "logo",
     "card"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Add exception kind logo-scope for 4wy, a planted test, and ",
-    "mark the card, naming, strategy, packaging rows."
-   ],
-   "also": [
-    "tools/rival-gaps.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/logo-scope.test.mjs",
+    "packages/worker-service/tests/logo-scope.test.ts"
    ],
    "kinds": "logo-and-identity"
   },
@@ -27686,15 +27671,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
-    "test in its run."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28249,14 +28228,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "tool-byte ceiling records and warns, never fails survey ",
-    "other size ceilings; set values from measured averages"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "tools/sheet-ceiling-warns.test.mjs",
     "packages/runner/tests/tool-subsets.test.ts"
    ],
    "kinds": "all"
@@ -28289,6 +28263,9 @@
     "sheet rivals read from order data; global leaders; weak ",
     "sites dropped intake rival scan follows the same rule for ",
     "every client"
+   ],
+   "also": [
+    "tools/intake-rival-scan.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28523,6 +28500,47 @@
     "An order of four named pieces through the coded flow, ",
     "opened with oneByOne for the owner's own page, with a test ",
     "on its four kinds."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yv",
+   "source": {
+    "ledger": "4yv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner: \"Yes to both\", asked (1) to add his two answers of ",
+    "21 December to the website order (contact requests go to ",
+    "his inbox, \"Start\" opens the app) and (2) to let our ",
+    "senior agents review each of the four social pieces before ",
+    "he sees them,"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/judging-hold.test.mjs",
+    "tools/judged-runs.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yw",
+   "source": {
+    "ledger": "4yw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Add all socials links\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-social-links.test.mjs"
    ],
    "kinds": "all"
   },

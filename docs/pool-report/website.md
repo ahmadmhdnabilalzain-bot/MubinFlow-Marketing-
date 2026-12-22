@@ -5,22 +5,22 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-38 commits touched the pool's map, scope, cards or door in the last day:
+162 commits touched the pool's map, scope, cards or door in the last day:
+- Reds of the package suites: KTX2 note, Resolve replay, screenshots
+- Regenerate and ingest what the joined branches left behind
+- All five social links on the owner's site order (4yw)
+- LEDGER 4yv: the owner's yes; host settings on the order, one social order
+  lifted
+- LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
+- 4wq: the judge door refuses a run not on the judged-run list
 - Regenerate after the joins
 - Fix review faults in seat records, ambition gate and judge retries
 - LEDGER 4yt: the model-call trace check stays
 - Order mubinflow-ae-site: the approved concept is filed
 - ar-viewer: the build unpacks Draco and meshopt models
 - Move Sonnet and Opus seats to 5.6 (4yr)
-- Merge the expansion review; record 4ys; list the new card files
-- LEDGER 4yr: the app's agents move to 5.6; regenerate after the merges
-- LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
-- LEDGER 4yp: new sub-sessions on Sonnet 5.6 (owner), held by a test
-- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
-- HANDOVER to current state (archive the day's log); close survey gap via
-  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
 
-Ingest journal: 452 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 458 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -44,8 +44,8 @@ Ingest journal: 452 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## Common knowledge copied into it
 
-1780 sources (10587 KB) are common to every service and copied into this one;
-2386 (12471 KB) are shared with some services; 758 (4579 KB) are this
+1781 sources (10600 KB) are common to every service and copied into this one;
+2385 (12458 KB) are shared with some services; 758 (4579 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 459 KB | 117389 |
-| review | 279 KB | 71377 |
-| plan | 243 KB | 62327 |
-| study | 597 KB | 152746 |
-| all | 236 KB | 60410 |
+| make | 458 KB | 117374 |
+| review | 279 KB | 71362 |
+| plan | 243 KB | 62312 |
+| study | 597 KB | 152731 |
+| all | 236 KB | 60395 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -81,7 +81,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 Empty segments: none.
 Left out of the pool on purpose:
-- a gate or hold of the checker, not guidance for making (18)
+- a gate or hold of the checker, not guidance for making (19)
 - selling prices: read by the engine, never by a maker (4)
 - service and pack scope: the map is built from it (4on, 4rw) (9)
 - the door's own registry: its documents are in the pool (5)
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 378155 | 94539 |
+| stable door prefix (cached) | 378096 | 94524 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads

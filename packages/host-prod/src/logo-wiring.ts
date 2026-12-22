@@ -7,7 +7,7 @@
 // model call, USD 0. The order's records are the host's own.
 import {
   logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder, standInMakers,
-  runJobs, type JobPorts, type LogoIntake, type NamingAgent, type RealKit,
+  runJobs, type JobPorts, type LogoIntake, type RealKit,
 } from "@payroll/marketing-worker-service";
 import { marketingChatKey } from "@payroll/contract";
 import { paymentRecord } from "@payroll/marketing-signup";
@@ -15,6 +15,7 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { OrderMachine } from "./order-machines";
 import { keepLogoZip } from "./logo-zip";
+import { holdOrders } from "./outside-tools";
 import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
 
@@ -36,9 +37,6 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
   const intake = { name: f["names"]?.value ?? "",
     feelings: f["feel"]?.value ?? "",
     uses: f["usages"]?.value ?? "",
-    // the brief's naming and old-mark lines, when the chat took them
-    ...(f["naming"]?.value ? { naming: f["naming"].value } : {}),
-    ...(f["oldmark"]?.value ? { oldMark: f["oldmark"].value } : {}),
     ...(st.sector ? { sector: st.sector } : {}),
     ...(st.directionPicked ? { direction: st.directionPicked } : {}) };
   return { intake,
@@ -48,17 +46,14 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
 export type LogoWiring = { machine: OrderMachine;
   jobs: Partial<JobPorts> };
 
-/** The logo order's machine and its jobs' ports. `naming` is the real
- * naming agent (logo-naming-agent.ts); without one the step keeps the
- * labelled stand-in. `real` is the real kit maker, given only when
- * visual making is open (4tr): the kit step then builds the full kit
- * (`buildKitFull`: mock-ups, signage, packaging and the rest). */
+/** The logo order's machine and its jobs' ports. `real` is the real kit
+ * maker, given only when visual making is open (4tr): the kit step then
+ * builds the full kit (`buildKitFull`: mock-ups, signage and the rest). */
 export function logoWiring(h: ProdHost, w: () => RunnerWiring,
-  owner: string, naming?: NamingAgent, real?: RealKit): LogoWiring {
+  owner: string, real?: RealKit): LogoWiring {
   const records = pgRecords(h.db, h.time.iso);
   const ev = logoEvents(records);
-  const makers = standInMakers(records, ev.list, keepLogoZip, naming,
-    real);
+  const makers = standInMakers(records, ev.list, keepLogoZip, real);
   const run = async (client: string, at: string) => (await runJobs(
     jobsEnv(h, w(), owner), client, at)).map((x) => x.slot);
   const machine: OrderMachine = { id: "logo",
@@ -82,6 +77,7 @@ export function logoWiring(h: ProdHost, w: () => RunnerWiring,
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } };
   return { machine,
-    jobs: { logoOrders: logoOrderPorts(ev, makers, h.time.iso),
+    jobs: { logoOrders: holdOrders(h, "logo",
+      logoOrderPorts(ev, makers, h.time.iso)),
       logoClient: { events: ev } } };
 }

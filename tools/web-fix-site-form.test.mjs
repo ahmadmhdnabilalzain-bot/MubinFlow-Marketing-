@@ -68,6 +68,11 @@ test('the runtime fills the form and follows the consent box',
       assert.match(await v('consentAt'), /^\d{13}$/);
       await p.uncheck('[name=consent]');
       assert.equal(await v('consentAt'), '');
+      // on send, how long the form was open: no clock time needed
+      await p.$eval('form', (f) => { f.addEventListener('submit',
+        (e) => e.preventDefault()); 
+        f.dispatchEvent(new Event('submit', { cancelable: true })); });
+      assert.match(await v('filledMs'), /^\d+$/);
       assert.deepEqual(errs, []);
     } finally { await b.close(); await site.close(); }
   });

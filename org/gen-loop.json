@@ -158,15 +158,38 @@
     "date": "2026-12-21",
     "ledger": "4yq",
     "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-copy",
+    "version": 2,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
    }
   ]
  },
  "kinds": [
-  "text", "picture", "film", "voice", "sound", "3d", "website", "logo",
-  "social", "seo", "campaign"
+  "text",
+  "picture",
+  "film",
+  "voice",
+  "sound",
+  "3d",
+  "website",
+  "logo",
+  "social",
+  "seo",
+  "campaign"
  ],
  "mediaKinds": [
-  "picture", "film", "voice", "sound", "3d"
+  "picture",
+  "film",
+  "voice",
+  "sound",
+  "3d"
  ],
  "testStubPool": {
   "support": [
@@ -248,10 +271,25 @@
   "when tools/lib/knowledge-pool.mjs lands."
  ],
  "sessionPassThrough": [
-  "^review-decision", "^council-record", "^qa-report", "^assessment-",
-  "^disclosure-record", "^request-routing", "log$", "^usage-report", "judg",
-  "score", "rank", "floor", "pair", "verdict", "picture-fit", "read-back",
-  "approval", "gate", "review"
+  "^review-decision",
+  "^council-record",
+  "^qa-report",
+  "^assessment-",
+  "^disclosure-record",
+  "^request-routing",
+  "log$",
+  "^usage-report",
+  "judg",
+  "score",
+  "rank",
+  "floor",
+  "pair",
+  "verdict",
+  "picture-fit",
+  "read-back",
+  "approval",
+  "gate",
+  "review"
  ],
  "sessionPassThroughNote": [
   "Joined with | into one pattern, tested on the step."

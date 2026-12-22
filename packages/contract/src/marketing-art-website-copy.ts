@@ -28,6 +28,9 @@ const Brief = marketingSection({
 
 const Both = z.strictObject({ en: text(1, 160), ar: text(1, 160) });
 
+const Line = z.strictObject({ en: text(1, 300), ar: text(1, 300) });
+const Passage = z.strictObject({ en: text(1, 600), ar: text(1, 600) });
+
 const Seo = z.strictObject({
   titleEn: text(1, 60),
   descriptionEn: text(1, 160),
@@ -53,6 +56,9 @@ const Page = z.strictObject({
     destination: text(1, 300),
   }), { min: 1 }),
   seo: Seo,
+  /** A product page's questions and answers, beside its text. */
+  faq: z.array(z.strictObject({ question: Line, answer: Passage }))
+    .min(3).max(4).optional(),
   /** A legal page with no Arabic original: linked, never translated. */
   englishOnly: z.literal(true).optional(),
   evidence: z.array(text(1, 40)),
@@ -61,7 +67,6 @@ const Page = z.strictObject({
 /** The first screen's words: English word for word from the signed
  * concept, Arabic from the Arabic gate. `products` head each group and
  * its section, in Latin letters in both languages. */
-const Line = z.strictObject({ en: text(1, 300), ar: text(1, 300) });
 const FirstScreen = z.strictObject({
   headline: Line,
   lead: Line,
@@ -72,6 +77,39 @@ const FirstScreen = z.strictObject({
   /** Only where a screen holds demo data. */
   demoLabel: Both.optional(),
   menu: z.array(Both).min(1),
+});
+
+/** Every word of the contact form, so none is written by the build. The
+ * consent line says what the filed Privacy text says the tick agrees. */
+const ContactForm = z.strictObject({
+  name: Line, email: Line, subject: Line, question: Line, demo: Line,
+  enquiry: Line,
+  privacy: Line, message: Line, consent: Line, send: Line,
+  success: Line, invalid: Line, failed: Line,
+  /** The product choice's label; its options are the live products. */
+  product: Line.optional(),
+});
+
+/** The picked concept's home sections: the company, one line for each
+ * product, and the closing that carries both actions. */
+const Home = z.strictObject({
+  about: z.strictObject({ heading: Line, text: Passage }),
+  products: z.array(z.strictObject({ product: text(1, 120), line: Line }))
+    .min(1),
+  closing: z.strictObject({ heading: Line }),
+});
+
+/** A filed legal sentence that names something not offered, with the
+ * words the client is asked to take out. The page stays as filed. */
+const LegalChange = z.strictObject({
+  page: text(1, 40),
+  language: z.enum(["english", "arabic"]),
+  from: text(1, 2000),
+  to: text(1, 2000),
+  names: z.array(text(1, 60)).min(1),
+  /** Why it is proposed; only code's own may add words. */
+  why: z.enum(["not-live", "subject", "product", "language"])
+    .optional(),
 });
 
 const Claim = z.strictObject({
@@ -144,6 +182,12 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   pages: marketingTable(Page, { min: 1 }),
   claimsList: marketingTable(Claim),
   firstScreen: FirstScreen.optional(),
+  contactForm: ContactForm.optional(),
+  home: Home.optional(),
+  /** Each language's name in its own script, for the switch. */
+  languageSwitch: z.strictObject({ ar: text(1, 40), en: text(1, 40) })
+    .optional(),
+  legalChanges: z.array(LegalChange).optional(),
   /** One line under each screen of a product's scroll turn. */
   turns: z.array(z.strictObject({ product: text(1, 120),
     screen: text(1, 80), line: Line })).optional(),
@@ -175,4 +219,5 @@ export const MARKETING_WEBSITE_COPY_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen", "turns"] as const;
+export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen", "turns",
+  "contactForm", "legalChanges", "home", "languageSwitch"] as const;

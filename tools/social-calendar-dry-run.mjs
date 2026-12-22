@@ -7,6 +7,7 @@
 // code. The records are left in a run folder for the app to show.
 //   node --import tsx tools/social-calendar-dry-run.mjs <run-folder>
 //     [package 1 or 2, default 2]
+import { standInArabic } from './lib/social-arabic.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -106,7 +107,8 @@ const render = async ({ id, dir }) => {
     sheet: path.join(dir, `${id}-sheet.png`),
     measures: { lengthMs: 2000, framesWritten: 30 }, frames: [0, 1000] };
 };
-const wired = await socialOrderWiring({ records: recs, model: 'fake',
+const wired = await socialOrderWiring({ arabicGate: standInArabic,
+  records: recs, model: 'fake',
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
   pictures: picture, motion: { refusal: REAL.refusal, render },
   catalogue: 'CATALOGUE', describe: async () => ({ text: 'DESCRIPTION' }),
@@ -117,6 +119,7 @@ const env = { records: recs, settings: SERVICE_DEFAULTS, owner: 'dry',
     notify: { put: async () => ({ ok: true }) },
     store: { get: async () => ({ ok: false }),
       acquireRunLease: async () => ({ ok: true }),
+      renewRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } };
 const row = JOBS.find((j) => j.id === 'social-order');
 const t0 = Date.now();

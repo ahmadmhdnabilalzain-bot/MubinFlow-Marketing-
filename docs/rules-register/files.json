@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -15167,22 +15167,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/barred-words.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"Words the naming step refuses in a name (LEDGER 4rz, ",
-    "4ro): a\", ⏎ \"code looks for; never shown to a client. Read ",
-    "by\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/en.json",
    "rules": 6,
    "kinds": "all",
@@ -15630,11 +15614,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"who the name is for and what it must say.\""
+    "letters.\" ⏎ \"pay (weekends and UAE public holidays do not ",
+    "count).\""
    ],
    "check": "code",
    "evidence": [
@@ -16655,17 +16640,15 @@
   },
   {
    "id": "org/intake/logo-identity.json",
-   "rules": 4,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, look\", ",
     "⏎ \"Is there anything we must avoid: colours, symbols or\","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/logo-scope.test.mjs"
    ]
   },
   {
@@ -16830,7 +16813,7 @@
   },
   {
    "id": "org/rival-gaps/logo.json",
-   "rules": 5,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "\"Card platforms are a separate service we do not offer ",
@@ -17597,21 +17580,6 @@
    ]
   },
   {
-   "id": "packages/brand-kit/src/packaging.ts",
-   "rules": 2,
-   "kinds": "logo-and-identity",
-   "words": [
-    "* size: a large minimum or clear space must not refuse the ",
-    "kit. A size ⏎ * the caller states is never grown; the ",
-    "preflight refuses it instead. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/brand-kit/tests/packaging.test.ts",
-    "packages/brand-kit/tests/review-packaging.test.ts"
-   ]
-  },
-  {
    "id": "packages/brand-kit/src/print-page.ts",
    "rules": 2,
    "kinds": "logo-and-identity",
@@ -17622,8 +17590,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/brand-kit/tests/packaging.test.ts",
-    "packages/brand-kit/tests/print-vector.test.ts"
+    "packages/brand-kit/tests/print-vector.test.ts",
+    "packages/brand-kit/tests/print.test.ts"
    ]
   },
   {
@@ -26506,6 +26474,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/background.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* that fails is logged and never stops the other. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/budget.ts",
    "rules": 1,
    "kinds": "all",
@@ -26571,11 +26553,9 @@
     "checks it; ⏎ * is \"not connected\": both answer by name, ",
     "never by silence. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/settings.test.ts"
    ]
   },
   {
@@ -26585,20 +26565,6 @@
    "words": [
     "// The seven platform connectors, each built only when it ",
     "is switched"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/deliver-due.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// the folder must still be the one approved (4qh)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26650,29 +26616,15 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/logo-naming-agent.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// a map only when the brief names an old mark (the step ",
-    "checks it)"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/logo-naming-wire.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/logo-wiring.ts",
    "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "* labelled stand-in. `real` is the real kit maker, given ",
-    "only when"
+    "* maker, given only when visual making is open (4tr): the ",
+    "kit step then"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/logo-naming-wire.test.ts",
     "packages/host-prod/tests/order-machines.test.ts"
    ]
   },
@@ -26708,16 +26660,14 @@
   },
   {
    "id": "packages/host-prod/src/order-inputs.ts",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* silently: the build refuses an order whose named logo is ",
-    "missing. */ ⏎ * not, so the host's shared folder is never ",
-    "searched for their mark. A"
+    "* name recorded the brand is kept as written (LEDGER 4pu): ",
+    "never ⏎ * translated, never the client's id. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/brand-on-order.test.ts",
     "packages/host-prod/tests/order-inputs.test.ts"
    ]
   },
@@ -26749,6 +26699,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/outside-tools.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* alert a day. Only a host that says it must have them is ",
+    "asked. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/outside-tools.test.ts"
    ]
   },
   {
@@ -26815,29 +26778,42 @@
    "kinds": "all",
    "words": [
     "// id). Each id is sent at most once: an attempt is ",
-    "claimed by one ⏎ // site going live. The address is never ",
-    "written to a log, only its hash."
+    "claimed by one ⏎ // site going live and an alert to our ",
+    "own team. The address is never written"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/tick-lease.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/runner-orders.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// an order waits for a tool this host lacks, never fails ",
+    "on it ⏎ * the file carries (a real order id is never the ",
+    "client's id), else the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-wire-green.test.ts",
+    "packages/host-prod/tests/website-wire.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/runner-outbox.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A mail to our own team, never to a client: it does not ",
+    "wait for the"
    ],
    "check": "review",
    "reasonKey": "guidance",
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/runner-orders.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "* the file carries (a real order id is never the client's ",
-    "id), else the ⏎ * client's one file that names no order ",
-    "yet. Never another's. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/delivery-refused.test.ts",
-    "packages/host-prod/tests/review-wire-green.test.ts"
    ]
   },
   {
@@ -26876,9 +26852,11 @@
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
     "set for a client who did not connect one. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/logo-naming-wire.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26926,16 +26904,44 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/site-assets.ts",
-   "rules": 1,
-   "kinds": "website",
+   "id": "packages/host-prod/src/settings-check.ts",
+   "rules": 2,
+   "kinds": "all",
    "words": [
-    "// nothing here accounts for stays unrecorded, and ",
-    "delivery refuses it."
+    "// that is not there, before the host takes work. Never a ",
+    "value. ⏎ /** What is missing; `ok` is false when the host ",
+    "must not take work. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/site-captures.test.ts"
+    "packages/host-prod/tests/settings.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/settings-doc.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Text folded to lines of at most `width`, later ones ",
+    "indented. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/settings.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/settings-list.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// whether it must be there, and what is off without it. ",
+    "Never a value. ⏎ /** `always`: nothing starts without it. ",
+    "`production`: a host that must"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/settings.test.ts"
    ]
   },
   {
@@ -27038,6 +27044,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/tick-lease.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a renewal on its way must not take the lease back after ",
+    "this"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-tick-lease.test.ts",
+    "packages/host-prod/tests/tick-lease.test.ts"
    ]
   },
   {
@@ -28068,18 +28088,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/asset-derived.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// refused by name. Never a blanket allow."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/asset-derived.test.ts"
    ]
   },
   {
@@ -35507,6 +35515,48 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/adapters/cloudflare-form.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "* was left unset refuses them instead of losing them. */ ⏎ ",
+    "/** The visitor's clock never counts: the page says only ",
+    "how long the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/cloudflare-mail.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// with any setting missing there is no door, and the form ",
+    "then refuses"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/mail-door.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/cloudflare-site.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A counting fault never undoes a delivered enquiry. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/cloudflare-site.test.ts",
+    "packages/site-deploy/tests/form-server.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/adapters/sftp.ts",
    "rules": 1,
    "kinds": "website",
@@ -35550,12 +35600,11 @@
   },
   {
    "id": "packages/site-deploy/src/build-folder.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "* new, so a reader never sees a part of either. */ ⏎ * as ",
-    "a zip must carry them, not only the pages the live check ",
-    "reads. */"
+    "* as a zip must carry them, not only the pages the live ",
+    "check reads. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35596,6 +35645,20 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/d1-count.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// at once are two, never one. Ids of counted sends go ",
+    "after their day."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-provision.test.ts",
+    "packages/site-deploy/tests/hold-batch.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/dns-access.ts",
    "rules": 1,
    "kinds": "website",
@@ -35607,6 +35670,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/form-deploy.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// key store must exist already; their ids are facts. ",
+    "Sending is left ⏎ // MAIL_SENDING is switched on by hand: ",
+    "an upload must not drop it"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-deploy.test.ts"
    ]
   },
   {
@@ -35642,12 +35719,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ * triage seat with both reasons (4ea: never a ",
-    "dead end). */"
+    "ten checks ⏎ * a site with anything on that list never ",
+    "goes live. */"
    ],
    "check": "code",
    "evidence": [
@@ -35667,6 +35744,21 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/hold.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// D1 takes at most 100 values; the rest are told of next ",
+    "run ⏎ /** Says how many are stuck, never what is in them. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-provision.test.ts",
+    "packages/site-deploy/tests/hold-batch.test.ts"
    ]
   },
   {
@@ -35761,6 +35853,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/seal.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* readable or not this row's. It never stops the retry ",
+    "run. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/hold-batch.test.ts",
+    "packages/site-deploy/tests/seal.test.ts"
    ]
   },
   {
@@ -40300,26 +40406,12 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/logo-naming.ts",
-   "rules": 3,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// a claim about a domain, a registration or a price: ",
-    "never in a name. ⏎ * one with its reason and never throws ",
-    "out of the order's run. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts"
-   ]
-  },
-  {
    "id": "packages/worker-service/src/logo-order.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "* client's own facts never does (4rl). */ ⏎ // positioning ",
-    "and names come before the routes, and only when the"
+    "* client's own facts never does (4rl). */ ⏎ // a different ",
+    "name: the job never runs the same slot twice in a row"
    ],
    "check": "code",
    "evidence": [
@@ -40342,7 +40434,7 @@
   },
   {
    "id": "packages/worker-service/src/logo-standin.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "/** The real kit maker, joined only when visual making is ",
@@ -40351,22 +40443,21 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts",
+    "packages/worker-service/tests/logo-scope.test.ts",
     "packages/worker-service/tests/logo-standin.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/logo-store.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "/** The brief's naming line: who the name is for and what ",
-    "it must say. ⏎ * proof, and whether the client is ",
-    "regulated (silence never approves"
+    "* proof, and whether the client is regulated (silence ",
+    "never approves"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts",
+    "packages/worker-service/tests/logo-scope.test.ts",
     "packages/worker-service/tests/logo-standin.test.ts"
    ]
   },
@@ -40380,7 +40471,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts",
     "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
@@ -40395,20 +40485,6 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/month-runs.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/order-holding.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* a remade one is judged and never skipped as done. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -40958,11 +41034,12 @@
   },
   {
    "id": "packages/worker-service/src/social-script.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// script, never before. Statics and carousels have no ",
-    "script step."
+    "script step. ⏎ /** The writer's checks on the client's ",
+    "words; never throws. */"
    ],
    "check": "code",
    "evidence": [

@@ -219,7 +219,10 @@ describe.skipIf(!has)("the exported snippet in a browser", () => {
     const slow = "let t=0;window.requestAnimationFrame=function(f){"
       + "return setTimeout(function(){f(t+=60)},0)};";
     const { page, ctx } = await open(slow, { force: true });
-    await page.waitForTimeout(3000);
+    // the runtime gives up after four full windows of slow frames: wait
+    // for that, however long this machine takes to draw them
+    await page.waitForFunction(() => document.querySelector(".mf-fx")
+      ?.getAttribute("data-fx") === "still", null, { timeout: 45_000 });
     expect(await state(page)).toMatchObject({ fx: "still",
       why: "over-budget", canvas: false });
     await ctx.close();

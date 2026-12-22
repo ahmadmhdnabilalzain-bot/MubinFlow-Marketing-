@@ -1,13 +1,11 @@
 // Each step is shown only the tools it needs (cost, LEDGER 4kg). The
 // table is `src/tool-rules.ts`; these tests fail when it drops a tool
-// a gate needs, when a schema grows past its ceiling (a step's bytes are
-// monitored, never a stop), or
-// when the compact form of a schema means something else.
+// a gate needs, or when the compact form of a schema means something else.
 import {
-  mkdirSync, readFileSync, readdirSync, writeFileSync,
+  existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MARKETING_AGENTS, MARKETING_TOOLS } from "@payroll/contract";
 import { readAgentFile } from "../src/definition";
 import { compactSchema, expandSchema } from "../src/schema-compact";
@@ -17,7 +15,8 @@ import { ALWAYS, LOOPS, RULES, STEP_KINDS } from "../src/tool-rules";
 import { sessionTools } from "../src/tools";
 import { ROOT } from "./kit";
 
-// One tool's schema, as the model is shown it, may not pass this. The
+// Owner rule 4yi: a size ceiling warns and is logged, never a stop.
+// One tool's schema, as the model is shown it: the
 // largest is release_request (its action classes, its document and
 // its payload shapes are the contract); artifact_submit was 20 KB
 // before its repeated lists were written once.
@@ -30,6 +29,24 @@ const MAKER_CEILING = 56_000;
 // meeting. The widest is a review by the web developer: 32 KB.
 const OTHER_CEILING = 33_000;
 const MONITOR = path.join(ROOT, "org", "monitor", "tool-bytes.json");
+
+/** Files the measurements. The date moves only when a figure does, so a
+ * run that measures the same leaves the tracked file alone. */
+function file(body: string): void {
+  const had = existsSync(MONITOR) ? readFileSync(MONITOR, "utf8") : "";
+  if (had.endsWith(`",\n${body}`)) return;
+  mkdirSync(path.dirname(MONITOR), { recursive: true });
+  const today = new Date().toISOString().slice(0, 10);
+  writeFileSync(MONITOR, `{\n"date": "${today}",\n${body}`);
+}
+
+/** Whether `n` passes its ceiling; a warning then, never an error. */
+function over(label: string, n: number, cap: number): boolean {
+  if (n < cap) return false;
+  console.warn(`WARNING tool bytes ${label}: ${n} is over its ceiling `
+    + `${cap}`);
+  return true;
+}
 
 type Art = { id: string; producer: string };
 const AGENT_IDS: string[] = MARKETING_AGENTS.map((a) => a.id);
@@ -170,10 +187,20 @@ describe("artifact_patch (4xx)", () => {
 });
 
 describe("the ceilings", () => {
-  it("hold for every tool's own schema", () => {
-    const a = FILES.get("creative-director")!;
-    for (const t of sessionTools(a)) {
-      expect(JSON.stringify(t).length, t.name).toBeLessThan(SINGLE_CEILING);
+  it("4yi: a size over its ceiling is a warning, never a stop", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      expect(over("planted", 2, 1)).toBe(true);
+      expect(over("small", 1, 2)).toBe(false);
+      expect(warn.mock.calls.map((c) => String(c[0]))).toEqual([
+        "WARNING tool bytes planted: 2 is over its ceiling 1"]);
+    } finally { warn.mockRestore(); }
+  });
+  it("are measured for every tool's own schema", () => {
+    for (const t of sessionTools(FILES.get("creative-director")!)) {
+      const n = JSON.stringify(t).length;
+      over(`tool ${t.name}`, n, SINGLE_CEILING);
+      expect(n, t.name).toBeGreaterThan(0);
     }
   });
   // Owner rule: an internal size ceiling is measured and monitored, it
@@ -200,16 +227,11 @@ describe("the ceilings", () => {
           if (g) g[3] += 1;
           else groups.set(key, [agent, k, n, 1, a.id]);
           if (n >= cap * 0.9) near.push([agent, a.id, k, String(n)]);
-          if (n >= cap) {
-            console.warn(`WARNING tool bytes ${agent} ${a.id} ${k}: ${n} `
-              + `is over its ceiling ${cap}`);
-          }
+          over(`${agent} ${a.id} ${k}`, n, cap);
         }
         expect(widest).toBeGreaterThan(0);
       }
-      mkdirSync(path.dirname(MONITOR), { recursive: true });
-      writeFileSync(MONITOR, `{\n"date": "${new Date().toISOString()
-        .slice(0, 10)}",\n"makerCeiling": ${MAKER_CEILING},\n`
+      file(`"makerCeiling": ${MAKER_CEILING},\n`
         + `"otherCeiling": ${OTHER_CEILING},\n"columns": ["agent", `
         + `"step", "bytes", "pairs", "first artifact"],\n"rows": [\n${
           [...groups.values()].map((r) => JSON.stringify(r)).join(",\n")

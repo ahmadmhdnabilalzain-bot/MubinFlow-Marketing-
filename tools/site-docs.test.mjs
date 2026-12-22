@@ -74,7 +74,8 @@ test('a copy run that dies pays only the missing calls again', async () => {
   await assert.rejects(websiteCopy(ORDER, FACTS, first), /died at/);
   const again = ctxOf(dir);
   await websiteCopy(ORDER, FACTS, again);
-  assert.deepEqual(again.calls, ['website-copy-contact-ar']);
+  assert.deepEqual(again.calls, ['website-copy-contact-ar',
+    'contact-form-ar']);
 });
 
 test('a held sign-off names the entry it waits for', async () => {
@@ -103,8 +104,13 @@ const orderFile = (order) => {
   return f;
 };
 
+/** An order whose signed website documents the client approved. */
+const approvedFile = (signed) => orderFile({ signed, records: signed
+  .map((artifact) => ({ artifact, kind: 'sign-off', role: 'client',
+    typed: 'yes' })) });
+
 test('a step waits cleanly for a held or unapproved document', async () => {
-  const file = orderFile({ signed: ['website-brief'] });
+  const file = approvedFile(['website-brief']);
   const made = [];
   const flow = { main: async ([, , artifact]) => {
     made.push(artifact);
@@ -119,8 +125,8 @@ test('a step waits cleanly for a held or unapproved document', async () => {
   assert.equal(out.code, 'not-connected');
   assert.match(out.message, /arabic-brand-sheet: held/);
   assert.doesNotMatch(out.message, /one client approval is due/);
-  const done = orderFile({ signed: ['website-brief', 'measurement-plan',
-    'arabic-brand-sheet', 'website-copy'] });
+  const done = approvedFile(['website-brief', 'measurement-plan',
+    'arabic-brand-sheet', 'website-copy']);
   assert.equal(await makePre(flow, done, 'website-build', 'INT-demo'), null);
 });
 

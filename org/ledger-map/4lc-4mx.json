@@ -1328,11 +1328,14 @@
    "test: 4qp planted violations are caught (the check can fail)",
    "test: 4qp: no client order step is named for a person of ours",
    "test: 4qp: the website flow holds no state for a person of ours",
-   "test: 4qp: planted owner steps and held states are caught"
+   "test: 4qp: planted owner steps and held states are caught",
+   "packages/host-prod/tests/background.test.ts",
+   "packages/host-prod/tests/tick-lease.test.ts"
   ],
   "why": "owner: no person from our side in any order step",
   "fix": [
-   "Open: timed runner; our own site pick still names the owner."
+   "Open: our own site pick still names the owner; operator notices.",
+   "The production host runs the timed runner and the service tick."
   ]
  },
  {
@@ -1365,17 +1368,17 @@
  {
   "id": "4qt",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/marketing/tests/marketing/zip-delivery.test.ts",
    "test: 4qt: nothing waits on the client getting a host",
    "tools/no-hosting.test.mjs",
-   "docs/verification/4qt-zip-delivery-run.txt"
+   "docs/verification/4qt-zip-delivery-run.txt",
+   "packages/host-prod/tests/background.test.ts",
+   "packages/site-deploy/tests/scheduler.test.ts",
+   "apps/web/tests/thread-world.test.ts"
   ],
-  "why": "owner: no hosting; zip delivery; own CRM with follow-ups",
-  "fix": [
-   "Open: the timed follow-up runner and the download."
-  ]
+  "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
  },
  {
   "id": "4qu",
@@ -1443,16 +1446,14 @@
  {
   "id": "4qz",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/site-deploy/tests/live-auto.test.ts",
-   "test: 4qz: the live check runs without a person and no screen confirms it"
+   "test: 4qz: the live check runs without a person and no screen confirms it",
+   "packages/host-prod/tests/background.test.ts",
+   "packages/site-deploy/tests/scheduler.test.ts"
   ],
-  "why": "owner: live check automatic, no person",
-  "fix": [
-   "Automatic check and the no-screen scan are tested; the timed",
-   "runner and some operator notices are still open."
-  ]
+  "why": "owner: live check automatic, no person"
  },
  {
   "id": "4ra",
@@ -1973,9 +1974,13 @@
  {
   "id": "4ta",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "register: 64 of 150 items are code with a planted fault"
+  "grade": "enforced",
+  "evidence": [
+   "tools/logo-bans.test.mjs",
+   "tools/logo-bans-b.test.mjs",
+   "tools/logo-bans-order.test.mjs"
+  ],
+  "why": "standard carried by every seat; order gate step runs the bans"
  },
  {
   "id": "4tb",

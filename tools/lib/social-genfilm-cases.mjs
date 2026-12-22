@@ -4,6 +4,7 @@
 // generated film: the writer's ask is vetted, the plate is made, the
 // film's door is called with the writer's props, the film record is on
 // the piece, the seat reads the measures, the zip carries the film.
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -30,7 +31,8 @@ function rig(name, writes, fix) {
     revise: async (_b, p) => p };
   const pictures = async (o) => { log.picture.push(o.ratio);
     return { bytes: standInPng(), standIn: true }; };
-  const seams = socialSeams({ agents, pictures, base,
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents, pictures, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
     job: `INT-social-${name}`, briefOf: brief, catalogue: 'CAT',
     describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
@@ -78,7 +80,8 @@ const AT = '2026-12-21T08:00:00Z';
   const agents = { write: async () => [reel('2026-12-25', SPOKEN)],
     repair: async (_b, p) => p, seat: async () => ({ ok: true }),
     revise: async (_b, p) => p };
-  const s = socialSeams({ agents, pictures: async () => ({
+  const s = socialSeams({ arabicGate: standInArabic,
+  agents, pictures: async () => ({
     bytes: standInPng(), standIn: true }), base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-fail',
   briefOf: brief, catalogue: 'CAT', ...bad });
@@ -111,7 +114,8 @@ const AT = '2026-12-21T08:00:00Z';
   probe: async () => ({ lengthMs: secs * 1000, frames: 90, width: 1080,
     height: 1920 }),
   face: async () => ({ verdict: n === 1 ? 'fail' : 'pass', shots: [] }) };
-  const seams = socialSeams({ agents: { write: async () => [reel(
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents: { write: async () => [reel(
     '2026-12-25', { ...SPOKEN, retry: true })], repair: async (_b, p) => p,
   seat: async (_b, _p, _w, film) => { r.log.seat.push(film);
     return { ok: true }; }, revise: async (_b, p) => p },
@@ -140,7 +144,8 @@ const AT = '2026-12-21T08:00:00Z';
     integratedLufs: -14, truePeakDb: -3 }), music: async () => ({
     bytes: Buffer.from('mp3'), costUsd: 0.0025 }),
   mix: async () => {} };
-  const seams = socialSeams({ agents: { write: async () => [reel7],
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents: { write: async () => [reel7],
     repair: async (_b, p) => p, seat: async (_b, _p, _w, film) => {
       r.log.seat.push(film); return { ok: true }; },
     revise: async (_b, p) => p }, pictures: async () => ({ bytes:
@@ -161,7 +166,8 @@ const AT = '2026-12-21T08:00:00Z';
   const r = rig('record', [reel('2026-12-25', SPOKEN)]);
   const doors = { ...fakePorts(r.log.calls), madeRecord, readAt:
     '2026-12-18', secrets: () => ['K Bakery Private'] };
-  const seams = socialSeams({ agents: { write: async () => [reel(
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents: { write: async () => [reel(
     '2026-12-25', SPOKEN)], repair: async (_b, p) => p, seat: async () => ({
     ok: true }), revise: async (_b, p) => p }, pictures: async () => ({
     bytes: standInPng(), standIn: true }), base, platform: 'instagram',
@@ -187,7 +193,8 @@ const AT = '2026-12-21T08:00:00Z';
   const v = await src('prompt-vocab.ts');
   const mg = await src('index.ts');
   const r = rig('look', [reel('2026-12-25', SPOKEN)]);
-  r.seams = socialSeams({ agents: { write: async () => [reel('2026-12-25',
+  r.seams = socialSeams({ arabicGate: standInArabic,
+  agents: { write: async () => [reel('2026-12-25',
     SPOKEN)], repair: async (_b, p) => p, seat: async () => ({ ok: true }),
   revise: async (_b, p) => p }, pictures: async () => ({
     bytes: standInPng(), standIn: true }), base, platform: 'instagram',
@@ -265,7 +272,8 @@ const AT = '2026-12-21T08:00:00Z';
   const calls = [];
   const secs = async (f) => (f.endsWith('-s1.mp4') ? 4 : f.endsWith(
     '-s2.mp4') ? 7 : 3);
-  const seams = socialSeams({ agents: { write: async () => [reel(
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents: { write: async () => [reel(
     '2026-12-25', film)], repair: async (_b, p) => p, seat: async () => ({
     ok: true }), revise: async (_b, p) => p }, pictures: async () => ({
     bytes: standInPng(), standIn: true }), base, platform: 'instagram',

@@ -133,6 +133,16 @@ async function report(e: JobEnv, client: string, s: JobState,
   await triage(e, client, s, at);
 }
 
+/** Keeps the job's lease while it works: a made step can take far
+ * longer than the lease, and a lapsed one is taken by another runner. */
+function renewing(e: JobEnv, client: string, purpose: string) {
+  const ttlSeconds = e.settings.leaseSeconds;
+  return setInterval(() => {
+    void e.host.ports.store.renewRunLease(e.host.run, client,
+      { owner: e.owner, ttlSeconds, purpose }).catch(() => undefined);
+  }, ttlSeconds * 1000 / 3);
+}
+
 /** Runs one job's slot under its lease; null when it is not due, or
  * another process holds it. */
 export async function runSlot(e: JobEnv, row: JobRow, client: string,
@@ -145,6 +155,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     client, { owner: e.owner, ttlSeconds: e.settings.leaseSeconds,
       purpose: `job-${row.id}` });
   if (!lease.ok) return null;
+  const beat = renewing(e, client, `job-${row.id}`);
   try {
     const again = await e.records.get<JobState>("job-state",
       key(client, name));
@@ -159,6 +170,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") await report(e, client, next, at);
     return { job: name, slot, state: next.state };
   } finally {
+    clearInterval(beat);
     await e.host.ports.store.releaseRunLease(e.host.run, client,
       { owner: e.owner, purpose: `job-${row.id}` });
   }

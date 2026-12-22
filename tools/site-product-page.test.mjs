@@ -1,0 +1,62 @@
+// The faults of the first paid copy, each a free code rule: the filed
+// line and footer word for word, no "everything", no unsourced result,
+// a claims row for each feature, one tanwin form, one quote term.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { footerOf, lineOf } from './lib/site-filed.mjs';
+import { productFaults } from './lib/site-product-page.mjs';
+import { resultFaults } from './lib/site-claims.mjs';
+import { withFixed } from './lib/site-copy-fixed.mjs';
+import { englishFaults } from './lib/site-copy-page.mjs';
+import { copyFaults } from './lib/site-copy-gates.mjs';
+import { SOURCE } from '../docs/briefs/site-v3-client/source.js';
+
+const own = SOURCE.en.footer;
+const F = { footer: { lines: [own.made, own.licence, own.copyright] },
+  pages: ['Home', 'Marketing'], offerWords: 'Marketing work.',
+  products: [{ name: 'Suite - Marketing', short: 'Marketing', about: '' }],
+  features: { 'Suite - Marketing': ['campaigns?'] } };
+const filed = lineOf(F, 'Suite - Marketing').en;
+
+test('only the order whose footer is filed gets the filed lines', () => {
+  assert.equal(footerOf(F).ar.length, 3);
+  assert.equal(footerOf({ footer: { lines: ['Other'] } }), null);
+  assert.equal(lineOf({ footer: { lines: [] } }, 'Marketing'), null);
+});
+
+test('a product page names what it covers, once approved', () => {
+  const faults = (english) => productFaults(F, 'Marketing', english)
+    .map((x) => x.fault).join(' ');
+  assert.equal(faults(`# M\n\n${filed}`), '');
+  assert.match(faults('We do everything.'), /everything.*filed line/);
+  assert.match(faults(`${filed} You approve it all.`), /more than once/);
+});
+
+test('a result no source states is refused', () => {
+  assert.match(resultFaults(F, 'Better results.')[0].fault, /results/);
+});
+
+test('a written H1 is at most seven words', () => {
+  const faults = englishFaults('About', { ...F, concept: {} })({
+    heading: 'one two three four five six seven eight', english: '' });
+  assert.ok(faults.some((x) => /over 7 words/.test(x.fault)));
+});
+
+test('footer, claims rows, tanwin and the switch are code\'s', () => {
+  const page = (path, heading, english, arabic) => ({ path, heading,
+    english, arabic, evidence: [], callsToAction: [] });
+  const body = withFixed(F, { claimsList: [], pages: [
+    page('/', 'Home', 'A\n\n---\nwrong', 'شكراً\n\n---\nخطأ'),
+    page('/marketing', 'M', 'Your campaigns are here.', 'أ')] });
+  assert.ok(body.pages[0].english.endsWith(own.copyright));
+  assert.ok(body.pages[0].arabic.includes(SOURCE.ar.footer.licence));
+  assert.ok(body.pages[0].arabic.startsWith('شكرًا'));
+  assert.equal(body.claimsList.length, 1);
+  assert.deepEqual(body.pages[1].evidence, [body.claimsList[0].id]);
+  assert.equal(body.languageSwitch.en, 'English');
+});
+
+test('the client\'s filed line is not judged by our copy rules', () => {
+  assert.deepEqual(copyFaults({ english: filed }, F), []);
+  assert.ok(copyFaults({ english: 'AI and AI.' }, F).length > 0);
+});

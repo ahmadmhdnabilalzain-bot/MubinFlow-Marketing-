@@ -87,6 +87,57 @@ function approve(c: Ctx, p: PieceState,
   delete s.returned;
 }
 
+/** The one-at-a-time owner is told a script is ready to approve. */
+export async function tellScript(c: Ctx, p: PieceState) {
+  const n = p.scripting?.edits ?? 0;
+  await tell(c, `${p.id}/script-ready${n > 0 ? `-${n}` : ""}`, "stage",
+    socialLine("script-ready", slots(p)), `/client/month/${c.order}`);
+}
+
+/** The writer's checks on the client's words; never throws. */
+async function checked(c: Ctx, p: PieceState, text: string) {
+  const unrun = { ok: false as const,
+    reasons: ["the writer's checks could not be run"] };
+  return (c.p.checkScript?.(c.client, c.order, p, text)
+    ?? Promise.resolve(unrun)).catch(() => unrun);
+}
+
+/** An edit that failed the checks is returned in words and not used.
+ * The checks' own words may name a rule or a tool: only plain words
+ * reach the client, in the record and in the message. */
+async function returnEdit(c: Ctx, p: PieceState, act: string,
+  reasons: string[]) {
+  const s = p.scripting!;
+  const generic = "it did not pass our checks on wording and on "
+    + "the plan";
+  s.returned = [...new Set(reasons.map((x) =>
+    plainProblems(x).length > 0 ? generic : x))];
+  const say = (why: string) => tell(c, `${p.id}/script-returned/${act}`,
+    "stage", socialLine("script-returned", { ...slots(p), why }));
+  await say(s.returned.join("; ")).catch(() => {
+    s.returned = [generic];
+    return say(generic);
+  });
+}
+
+/** A comment (not a full edited script) on a script still open: the
+ * writer revises it, and it waits for the owner again. False when the
+ * piece has no open script. */
+export async function takeScriptComment(c: Ctx,
+  a: ClientAct & { kind: "comment" }): Promise<boolean> {
+  const p = c.rec.pieces.find((x) => x.id === a.piece);
+  const s = p?.scripting;
+  if (!p || s?.status !== "open") return false;
+  const r = await checked(c, p, a.text);
+  if (r.ok) {
+    s.text = r.script; s.edits += 1; delete s.returned;
+    p.request = a.text;
+    await tellScript(c, p);
+  } else await returnEdit(c, p, a.id, r.reasons);
+  await save(c);
+  return true;
+}
+
 /** The client's act on a script: approve it, or edit it. An edit is
  * checked by the writer's own checks first; one that fails is returned
  * in words and not used, and one that cannot be checked is not used. */
@@ -102,30 +153,12 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
     await tell(c, `${p.id}/script-approved`, "stage",
       socialLine("script-approved", slots(p)));
   } else if (a.kind === "script-edit") {
-    const r = await (c.p.checkScript?.(c.client, c.order, p, a.text)
-      ?? Promise.resolve({ ok: false as const, reasons: [
-        "the writer's checks could not be run"] })).catch(() => ({
-      ok: false as const, reasons: ["the writer's checks could not be run"],
-    }));
+    const r = await checked(c, p, a.text);
     if (r.ok) {
       s.text = r.script; s.edits += 1; approve(c, p, "edited");
       await tell(c, `${p.id}/script-approved`, "stage",
         socialLine("script-approved", slots(p)));
-    } else {
-      // the checks' own words may name a rule or a tool: only plain
-      // words reach the client, in the record and in the message
-      const generic = "it did not pass our checks on wording and on "
-        + "the plan";
-      s.returned = [...new Set(r.reasons.map((x) =>
-        plainProblems(x).length > 0 ? generic : x))];
-      const say = (why: string) => tell(c,
-        `${p.id}/script-returned/${a.id}`, "stage",
-        socialLine("script-returned", { ...slots(p), why }));
-      await say(s.returned.join("; ")).catch(() => {
-        s.returned = [generic];
-        return say(generic);
-      });
-    }
+    } else await returnEdit(c, p, a.id, r.reasons);
   }
   await save(c);
 }
@@ -166,6 +199,17 @@ export async function watchVideos(c: Ctx) {
   }
 }
 
+/** A change of a made video's words or scenes: nothing is rendered; the
+ * new script waits for the client, and the video is made from it. */
+export async function reopenScript(c: Ctx, p: PieceState,
+  text: { en: string; ar: string }) {
+  p.scripting = { text, status: "open", openedAt: c.at, deadline: c.at,
+    edits: (p.scripting?.edits ?? 0) + 1 };
+  Object.assign(p, { status: "held", check: "script", script: text,
+    revised: p.revised + 1 });
+  await tellScript(c, p);
+}
+
 type Made = (c: Ctx, p: PieceState) => Promise<void>;
 
 /** Makes each video whose script is approved, once, in groups of four;
@@ -178,7 +222,8 @@ export async function makeApproved(c: Ctx, after: Made) {
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (p) => {
       const ran = await runSlot(c.e, c.row, c.client, `${c.order}:video`,
-        `social-order:${c.order}:video:${p.id}`, c.at, c.zone, async () => {
+        `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`, c.at,
+        c.zone, async () => {
           const s = p.scripting!;
           const m = await c.p.makeVideo!(c.client, c.order,
             { ...p, script: s.text }, s.text);

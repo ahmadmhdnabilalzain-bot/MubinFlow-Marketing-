@@ -5,6 +5,7 @@
 // order waits. `ask` is the seat call, wrapped in the usage gateway.
 import { generateWith } from './gen-loop-ports.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
+import { guidesFor } from './social-guides.mjs';
 
 export const RULES = 'You write social posts for a business in the United '
   + 'Arab Emirates, one for each day given. Each post has its own '
@@ -65,10 +66,11 @@ export class ReviewHeld extends Error {
 export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
   return async (brief, days, platform, _catalogue, winners = [],
     forms) => {
-    const won = winners.length ? `\nWinners of the client's earlier `
-      + `posts (traits only):\n${winners.join('\n')}` : '';
+    const won = winners.length ? `\nFrom the client's earlier pieces and `
+      + `comments:\n${winners.join('\n')}` : '';
     const r = await generateWith({ id: `${id}:write`, kind: 'social',
-      service: 'social', task: `${RULES}\n\nPlatform: ${platform}\n`
+      service: 'social', task: `${RULES}${guidesFor(forms, brief)}\n\n`
+        + `Platform: ${platform}\n`
         + `Days: ${forms ? days.map((d, i) => `${d}: ${forms[i]}`)
           .join(', ') : days.join(', ')}${won}\n<brief>${JSON.stringify(
           brief)}</brief>` }, ask, { config });

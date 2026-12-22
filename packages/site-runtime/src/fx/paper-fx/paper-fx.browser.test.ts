@@ -1,7 +1,10 @@
 // Chromium test: the three effects on the lab page, English and Arabic,
 // at 1440 and 375 wide and with reduced motion. With PAPER_FX_PROOF=1 it
 // also files the frames and a log under lab/cap-map/web-c/paper-fx/.
-import { mkdirSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -12,12 +15,18 @@ import { findChromium } from "../../../../site-look/src/chromium";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LAB = join(HERE, "../../../../../lab/cap-map/web-c/paper-fx");
 const PROOF = process.env["PAPER_FX_PROOF"] === "1";
+// only a proof run writes the tracked lab page; any other run builds
+// its copy in a temporary folder
+const SITE = PROOF ? LAB : mkdtempSync(join(tmpdir(), "paper-fx-"));
 const log: Record<string, unknown> = {};
 let browser: Browser;
 
 beforeAll(async () => {
+  if (!PROOF) {
+    copyFileSync(join(LAB, "index.html"), join(SITE, "index.html"));
+  }
   await build({ entryPoints: [join(HERE, "lab-entry.ts")], bundle: true,
-    format: "iife", outfile: join(LAB, "paper-fx.js"), logLevel: "silent" });
+    format: "iife", outfile: join(SITE, "paper-fx.js"), logLevel: "silent" });
   const exe = findChromium();
   browser = await chromium.launch(exe ? { executablePath: exe,
     args: ["--no-sandbox"] } : { args: ["--no-sandbox"] });
@@ -26,6 +35,7 @@ afterAll(async () => {
   await browser.close();
   if (PROOF) writeFileSync(join(LAB, "numbers.json"),
     JSON.stringify(log, null, 2) + "\n");
+  if (!PROOF) rmSync(SITE, { recursive: true, force: true });
 });
 
 async function open(w: number, h: number, reduced = false) {
@@ -34,7 +44,7 @@ async function open(w: number, h: number, reduced = false) {
   const p = await c.newPage();
   const errors: string[] = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  await p.goto("file://" + join(LAB, "index.html"));
+  await p.goto("file://" + join(SITE, "index.html"));
   await p.waitForFunction(() => (window as never as
     { __pfx?: unknown }).__pfx);
   return { c, p, errors };

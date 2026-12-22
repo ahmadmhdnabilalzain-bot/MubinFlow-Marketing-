@@ -57,7 +57,8 @@ test('b: the client\'s own legal text is carried word for word',
     const page = document.body.pages[1];
     assert.equal(page.english, en.trim());
     assert.equal(page.arabic, ar);
-    assert.ok(!ctx.calls.some((c) => c.includes('privacy')));
+    assert.ok(!ctx.calls.some((c) => c.includes('privacy')
+      && !c.startsWith('legal-language-')));
     valid('website-copy', document);
     const long = structuredClone(document);
     long.body.pages[0].english = 'word '.repeat(600);

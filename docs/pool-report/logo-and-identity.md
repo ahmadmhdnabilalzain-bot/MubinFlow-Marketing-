@@ -21,16 +21,16 @@ measured.
 - HANDOVER to current state (archive the day's log); close survey gap via
   ingest; register regenerated; LEDGER 4yn: client timeline (owner)
 
-Ingest journal: 67 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 68 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
-3573 sources, 19023 KB.
+3574 sources, 19036 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 224 KB |
-| craft | 906 | 6022 KB |
+| craft | 907 | 6035 KB |
 | taste | 140 | 387 KB |
 | studies | 2257 | 10995 KB |
 | review-bar | 208 | 1177 KB |
@@ -45,7 +45,7 @@ Ingest journal: 67 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1780 sources (10587 KB) are common to every service and copied into this one;
+1781 sources (10600 KB) are common to every service and copied into this one;
 1463 (6876 KB) are shared with some services; 330 (1577 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 322 KB | 82457 |
+| make | 322 KB | 82485 |
 | review | 237 KB | 60635 |
 | plan | 196 KB | 50262 |
 | study | 486 KB | 124507 |
@@ -82,7 +82,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 Empty segments: none.
 Left out of the pool on purpose:
-- a gate or hold of the checker, not guidance for making (18)
+- a gate or hold of the checker, not guidance for making (19)
 - selling prices: read by the engine, never by a maker (4)
 - service and pack scope: the map is built from it (4on, 4rw) (9)
 - the door's own registry: its documents are in the pool (5)

@@ -17,6 +17,8 @@ function fixture() {
   sh(root, 'clone', bare, work);
   sh(work, 'config', 'user.email', 't@example.com');
   sh(work, 'config', 'user.name', 't');
+  // a machine that signs its commits must not reach the fixture
+  sh(work, 'config', 'commit.gpgsign', 'false');
   fs.writeFileSync(path.join(work, 'a.txt'), 'a');
   sh(work, 'add', '.');
   sh(work, 'commit', '-m', 'init');

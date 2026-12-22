@@ -14,7 +14,7 @@ import {
 export const OMITTED = {
   // videos are made one by one from approved scripts
   social: ["video"],
-  logo: ["intake", "naming", "routes-more", "adjust", "fix", "revise",
+  logo: ["intake", "routes-more", "adjust", "fix", "revise",
     "kit-gates", "approval"],
   ads: ["running"],
 };
@@ -77,7 +77,7 @@ export type LogoRaw = { file?: { opened: string;
   events: LogoEvent[] };
 
 const LOGO_STEP: Partial<Record<LogoEvent["kind"], TimelineStep>> = {
-  "brief-confirmed": "logo-briefed", "naming-made": "logo-named",
+  "brief-confirmed": "logo-briefed",
   kit: "logo-files", approved: "logo-checked",
   delivered: "logo-delivered", "more-asked": "logo-more", picked: "logo-picked",
   feedback: "logo-changed", "revision-asked": "logo-changed",

@@ -11,6 +11,7 @@ import { standInAsk } from './lib/cards-standin.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './lib/concept-sheet.mjs';
 import { MODELS, otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
 import { usageContext } from './lib/usage.mjs';
+import { warnOver } from './lib/size-warn.mjs';
 
 const deps = (order, ask) => ({ ask: ask ?? standInAsk(order),
   models: MODELS, job: 'J1', jobsRoot: 'jobs' });
@@ -35,11 +36,11 @@ test('a writer reads the sheet and its lens: nothing else', () => {
   }
 });
 
-test('a draft call\'s input is under 20,000 tokens, the sheet under 8 KB',
+test('a draft call\'s input is under 20,000 tokens, the sheet measured',
   () => {
     for (const o of [ownOrder(), otherOrder()]) {
       const sheet = conceptSheet(o);
-      assert.ok(sheet.bytes < SHEET_MAX_BYTES);
+      warnOver('a test sheet', sheet.bytes, SHEET_MAX_BYTES);
       for (const seat of seatsOf(MODELS)) {
         const n = draftTokens(sheet.text, seat);
         assert.ok(n < DRAFT_TOKENS_MAX, `${seat.lens}: ${n} tokens`);

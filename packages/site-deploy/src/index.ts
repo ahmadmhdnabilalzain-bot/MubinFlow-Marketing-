@@ -60,6 +60,10 @@ export {
 export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
 export { runScheduler } from "./scheduler";
+export { provisionForm, type FormFacts } from "./form-provision";
+export { deployForm, planForm, type FormDeploy } from "./form-deploy";
+export { formActions, formServerFaults, FORM_SERVER }
+  from "./form-server";
 export type {
   LiveState, SchedulerDeps, SchedulerRecords, SchedulerReport,
 } from "./scheduler";

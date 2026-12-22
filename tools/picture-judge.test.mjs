@@ -116,3 +116,12 @@ test('the seat is asked for a review, with the signed concept', async () => {
   await reviewOf(o, STEP, made, file, { jobNumber: 'J-1', deps: { ask } });
   assert.equal(asked, null);
 });
+
+test('an order off the judged-run list is not judged (4wq)', async () => {
+  const off = { reviewHold: { held: false } };
+  assert.match(heldWhy(false, off, 'not on the judged-run list (4wq)'),
+    /4wq/);
+  const { file } = order();
+  const r = await judgeStep({ file, step: STEP, flow: {}, deps: {} });
+  assert.match(r.message, /judged-run list/);
+});

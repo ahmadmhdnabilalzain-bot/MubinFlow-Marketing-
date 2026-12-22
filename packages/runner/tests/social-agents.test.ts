@@ -52,8 +52,16 @@ describe("the design of a post", () => {
         pieces: [{ ...POST, kind: "reel", design: DESIGN, motion: {
           family: "f", component: "c", props: {} } }] }); });
       await expect(a.write(BRIEF, ["2026-12-28"], "instagram"))
-        .rejects.toThrow(/only a post carries `design`/);
+        .rejects.toThrow(/only a post or a carousel carries `design`/);
     });
+  it("a carousel keeps the frames after its cover", async () => {
+    const slides = [{ en: { headline: "Two" }, ar: { headline: "اثنان" } }];
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", {
+      pieces: [{ ...POST, kind: "carousel",
+        design: { ...DESIGN, slides } }] }); });
+    const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
+    expect(got[0]!.design?.slides).toEqual(slides);
+  });
   it("a trend gives its lines in both languages", async () => {
     const a = agentsOf(async (r) => { await r.dispatch("pieces", {
       pieces: [{ ...POST, design: { copy: DESIGN.copy, trend: {

@@ -134,7 +134,8 @@ test('a handle stays a handle: no page, no made-up address', () => {
   assert.equal(recs[0].url, undefined);
   assert.equal(recs[0].handle, '@pulse.studio');
   assert.equal(recs[0].dir, null);
-  const clone = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'), 'refs-'));
+  const tmp = fs.realpathSync(os.tmpdir());
+  const clone = fs.mkdtempSync(path.join(tmp, 'refs-'));
   const seen = [];
   const r = captureBenchmarks(recs, { refDir: clone,
     run: (a) => { seen.push(a); return 0; } });
@@ -151,7 +152,7 @@ test('a handle stays a handle: no page, no made-up address', () => {
 
 test('captures go into the private references clone, never here', () => {
   const rec = benchmarkRecords(signedFor('website'))[0];
-  const clone = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'),
+  const clone = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),
     'refs-'));
   assert.ok(benchmarkOut(clone, rec).startsWith(clone));
   assert.throws(() => benchmarkOut(path.join(root, 'lab', 'x'), rec),

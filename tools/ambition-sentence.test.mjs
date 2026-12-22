@@ -17,3 +17,11 @@ test('the refusal quotes the offending sentence', () => {
 test('clean text gives no fault', () => {
   assert.deepEqual(copyAmbitionFaults('A calm, exact page.'), []);
 });
+
+test('Arabic: the reader is told a step is not needed, as in English', () => {
+  assert.deepEqual(copyAmbitionFaults(
+    'لا تحتاجون إلى طلب عرض توضيحي حتى تبدؤوا العمل.'), []);
+  assert.equal(copyAmbitionFaults('العميل لا يحتاج إلى ذلك.').length, 1);
+  assert.equal(copyAmbitionFaults(
+    'لا تحتاجون إلى تصميم متقدم.').length, 1);
+});

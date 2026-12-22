@@ -9,8 +9,9 @@ export const CLIENT_APP = 'client-app: address not yet given';
 const isHome = (p) => p.toLowerCase() === 'home';
 const starts = (label) => label.split(' ')[0].toLowerCase();
 
-const appAt = (host) => (host?.app
-  ? `client-app: ${GIVEN} (${host.app.setting})` : CLIENT_APP);
+/** The setting's name is the builder's, in the brief's hand-off: a
+ * client document names no tool. */
+const appAt = (host) => (host?.app ? `client-app: ${GIVEN}` : CLIENT_APP);
 
 export const destinationOf = (p, host) => (p.kind === 'app' ? appAt(host)
   : `/contact?product=${slugOf(p.short).slice(1)}#form`);

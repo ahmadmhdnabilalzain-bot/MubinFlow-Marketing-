@@ -71,8 +71,13 @@ async function step(p: Ports, client: string, session: string, what: string,
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
-  const period = await marketingPeriodAt(p.store, client, day.date)
-    ?? startWith(day.date);
+  const held = await marketingPeriodAt(p.store, client, day.date);
+  // today alone is where a step filed before the client chose a period:
+  // a period the client states now replaces it
+  const stated = startWith(day.date);
+  const period = held === null
+    || (held === marketingDayPeriodKey(day.date) && stated !== null)
+    ? stated : held;
   if (period === null) return marketingActRefuse("facts-missing",
     "choose the period of the plan first: its start and its days");
   const tx = await marketingTx(p.store, client, async (s) => {

@@ -8,6 +8,7 @@ import { readBuildFilesOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import { marketingRecordAsset } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { eachClient } from "./each-client";
 import { releaseHeld, tellHeld } from "./release-hold";
 import { websiteOrders, type OrderDeps } from "./runner-orders";
 import { fileSiteAssets } from "./site-assets";
@@ -90,7 +91,7 @@ export async function deliverDue(h: ProdHost, d: Due):
 Promise<string[]> {
   const out: string[] = [];
   const all = await h.ports.store.operatorViewClientIds();
-  for (const c of all.ok ? all.clients : []) {
+  await eachClient(all.ok ? all.clients : [], async (c) => {
     const port = websiteOrders(h, d);
     for (const id of await port.orders(c)) {
       try {
@@ -100,6 +101,6 @@ Promise<string[]> {
         await tellHeld(h, c, id, (e as Error).message);
       }
     }
-  }
+  });
   return out;
 }

@@ -34,7 +34,8 @@ export async function setUp(r: Road) {
     await set.saveContentChoice({ ...base, choice: { mode: "boxes",
       kinds: ["image", "short-video"] } }),
     await set.saveBudgets({ ...base, contentCreating: "800.00",
-      boostingAndOthers: "400.00", days: 30 }),
+      boostingAndOthers: "400.00", start: r.period.slice(0, 10),
+      days: 30 }),
     await set.savePlatforms({ ...base, platforms: [
       { platform: "instagram", url: "https://instagram.example/rimal" },
       { platform: "x", url: "https://x.example/rimal" }] }),

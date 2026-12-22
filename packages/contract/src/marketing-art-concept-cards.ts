@@ -16,6 +16,8 @@ const Words = text(1, 2000);
 const Kept = z.strictObject({
   id: MarketingStepId, lens: text(1, 40), total: z.number().int(),
   scores: z.record(z.string(), z.unknown()),
+  /** The writer call that drafted it (LEDGER 4tz); internal. */
+  planCallId: text(1, 80).optional(),
   filled: z.strictObject({
     id: MarketingStepId, lens: text(1, 40), idea: Words,
     firstScreen: Words, headline: text(1, 200), lead: Words, look: Words,

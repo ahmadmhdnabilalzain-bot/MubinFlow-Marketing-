@@ -19,6 +19,7 @@ import { orderContext } from './order-context.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
 import { siteQaFaults } from './site-qa.mjs';
+import { QA_STANDINS } from './site-build/pages/needs.mjs';
 import { bindForms, FORM_HANDLER } from './site-form-bind.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
@@ -38,6 +39,10 @@ import { labOf } from './build-lab.mjs';
 import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { exportsOf, formatsOf } from './web-exports.mjs';
+import { hasSiteDocs } from './site-build/inputs.mjs';
+import { approvalFaults } from './site-approval.mjs';
+import { siteStep } from './site-build/step.mjs';
+import { isolateLatin } from './site-build/html.mjs';
 
 const PICTURE_FAULT = /\bpicture: /;
 const IMAGE = /\.(png|jpe?g|webp|svg)$/i;
@@ -96,8 +101,11 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
 // a line over 2000 characters is skipped by the scanner (minified
 // code): the page is broken into lines first, so none can hide
 /** The owner terms a page's words must keep (the brand written right). */
+// the isolation of a Latin name on an Arabic page is not a break in its
+// sentence: the signed credit is still read whole
 export const termFaults = (html, credits) => clientTextFaults(
-  withoutCredits(visibleText(html), credits), 'page-text')
+  withoutCredits(visibleText(String(html).replace(/<\/?bdi>/g, '')),
+    credits), 'page-text')
   .map((f) => `${f.id}: ${f.term}: "${f.line}"`);
 
 export const banFaults = (html) => scanText('index.html',
@@ -112,7 +120,7 @@ const HANDLER = new RegExp('\\son(click|load|error|mouse\\w*|key\\w*|focus|'
   + 'scroll|resize)\\s*=|javascript:', 'i');
 
 /** Why a page is not kept; [] when it stands. */
-export function pageFaults(html) {
+export function pageFaults(html, signed) {
   const out = [];
   if (!/^\s*<!doctype html>/i.test(html)) out.push('no doctype');
   if (!/<html[^>]*\blang="/i.test(html)) out.push('no language');
@@ -133,7 +141,7 @@ export function pageFaults(html) {
     out.push('a script (an event attribute or javascript: link)');
   }
   if (html.length < 2000) out.push('too short');
-  out.push(...answerBlockFaults(html, false));
+  out.push(...answerBlockFaults(html, false, signed));
   return out;
 }
 
@@ -163,6 +171,20 @@ function takeAssets(out, list = []) {
   });
 }
 
+/** A page's gates, without the one-page rules of the doctype and length:
+ * those stay in pageFaults, which a whole site's pages also pass. */
+const pageGates = (credits) => (html, signed) => [...pageFaults(html,
+  signed),
+  ...banFaults(html), ...termFaults(html, credits)];
+// the words are read as a page would hold them, so a ban on a word is
+// found before any seat is paid
+const asPage = (text) => text.split('\n').filter(Boolean)
+  .map((l) => `<p>${l.replace(/^[#\-* ]+/, '')}</p>`).join('\n');
+// (Latin names in Arabic are isolated as the pages do it)
+const textGates = (text) => [...banFaults(isolateLatin(asPage(text))),
+  ...termFaults(text),
+  ...(CLAIM_WORD.test(text) ? ['a claim of compliance'] : [])];
+
 /** The maker; `deps`: { live, ask, jobsRoot, read, loop, assets (file
  * paths of the order) }. The block list is not a dep: it is in the
  * system text, once, for every seat (4vc). The model
@@ -178,9 +200,22 @@ export function buildMaker(deps = {}) {
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };
+    const site = hasSiteDocs(ctx.order);
     const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
     if (has.refusal) return { ok: false, code: 'not-connected',
       message: `website-build: ${has.refusal}` };
+    // a signed website-brief and its copy: the whole site, every page
+    if (site) {
+      if (!deps.live) return { ok: false, code: 'not-connected',
+        message: 'website-build: dry; live is off' };
+      const unapproved = approvalFaults(ctx.order);
+      if (unapproved.length) return { ok: false, code: 'not-connected',
+        message: `website-build: ${unapproved.join('; ')}` };
+      return siteStep(ctx, c, deps, { check: pageGates(
+        creditsOfIntake(intakeFile(ctx.order))),
+        textCheck: textGates, doc: buildDoc,
+        hero: (out, name) => copyHero(ctx.order, out, name) });
+    }
     const known = orderContext(ctx.order);
     // the client's own video export (intake `exports`): the maker is
     // told to place the scene clip, the bake makes the files
@@ -222,7 +257,7 @@ export function buildMaker(deps = {}) {
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
     const qa = (f) => (deps.qa ?? siteQaFaults)(f,
-      { handlers: deps.handlers ?? [FORM_HANDLER] });
+      { handlers: deps.handlers ?? [FORM_HANDLER], ...QA_STANDINS });
     const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
@@ -343,7 +378,8 @@ export async function buildDoc(ctx, dir, deps = {}) {
     builtFrom: [], reviews: [], openItems: [], handOff: [] },
   body: { round: { round: 1, stagingUrl: 'build/index.html',
     buildReference: { ref: `build of ${ctx.jobNumber}`, date: day },
-    pages: [{ path: '/', lang: 'en', dir: 'ltr', state: 'new' }],
+    pages: deps.pages ?? [{ path: '/', lang: 'en', dir: 'ltr',
+      state: 'new' }],
     changedSinceLastRound: na('the first round') },
   buildAndTests: { checks: [{ check: 'Page kept after the build gates',
     result: 'pass', evidence: 'doctype, language, title, one h1, answer '

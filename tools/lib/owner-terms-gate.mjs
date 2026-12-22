@@ -191,7 +191,9 @@ export class OwnerTermsRefusal extends Error {
 }
 
 /** The visible words of a page: tags, scripts and styles removed. */
+// a title set on two lines after the name's dash is still one name
 export const visibleText = (html) => String(html)
+  .replace(/&nbsp;-<br\s*\/?>(?=\s*(?:<bdi>)?[\p{L}])/gu, ' - ')
   .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
   .replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g, ' ');
 

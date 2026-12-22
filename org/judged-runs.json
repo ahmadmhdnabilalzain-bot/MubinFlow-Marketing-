@@ -1,0 +1,47 @@
+{
+ "ledger": "4wq",
+ "note": [
+  "Every judged run: what, why, which rule, by whom. The judge door",
+  "refuses a run that is not here, before and after the hold is",
+  "lifted. An entry lifts nothing (org/judging-hold.json does that)."
+ ],
+ "runs": [
+  {
+   "order": "mubinflow-ae-site",
+   "service": "website",
+   "what": "our own website, made through the coded flow",
+   "why": "the website service is judged on our own site",
+   "rule": "4wq",
+   "by": "owner"
+  },
+  {
+   "order": "mubinflow-social-1",
+   "service": "social-content",
+   "what": "four pieces for MubinFlow - Marketing, one at a time",
+   "why": "the social content service is judged on our own page",
+   "rule": "4yv",
+   "by": "owner"
+  },
+  {
+   "scope": "pool-exam",
+   "what": "the exam of the knowledge pool",
+   "why": "the owner lifted the hold for it",
+   "rule": "4va",
+   "by": "owner"
+  },
+  {
+   "scope": "door-ab",
+   "what": "the A/B of the knowledge door",
+   "why": "the owner lifted the hold for it",
+   "rule": "4vh",
+   "by": "owner"
+  },
+  {
+   "scope": "arabic-gate",
+   "what": "the Arabic gate run",
+   "why": "the owner lifted the hold for it",
+   "rule": "4vr",
+   "by": "owner"
+  }
+ ]
+}

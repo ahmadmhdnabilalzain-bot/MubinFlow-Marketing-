@@ -18,6 +18,7 @@ export { BUILD_DONE, ownerSiteGate, type OwnerSiteFile }
   from "./owner-site";
 export { openClient, opened, type Opened } from "./open-client";
 export { putPasses, serveWorker } from "./worker";
+export { serveBackground } from "./background";
 export { startHealth } from "./serve";
 export { operatorService, OPERATOR, type OperatorService, type PriceRow }
   from "./operator";

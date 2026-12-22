@@ -3,6 +3,7 @@
 // results read attach to them, the next order's agents read the history,
 // a repeated idea or picture is refused. Run under tsx by
 // tools/client-memory-wiring.test.mjs; prints one line of JSON.
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,6 +15,8 @@ import { readRecord } from './client-record.mjs';
 const sharp = createRequire(new URL('../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cm-seams-'));
+// the delivery zip stays with the case's files, never in the tree
+process.env.MARKETING_ZIPS_DIR = path.join(base, 'zips');
 const AT = '2026-12-21T08:00:00Z';
 const png = (f) => sharp(Buffer.from(Array.from({ length: 4096 },
   (_, i) => f(i % 64, Math.floor(i / 64)))), { raw: { width: 64,
@@ -33,7 +36,8 @@ function seams(writes, perf, bytes, seen) {
       return queue.shift() ?? p; },
     seat: async (b) => { seen.seat.push(b); return { ok: true }; },
     revise: async (_b, p) => p };
-  return socialSeams({ agents, base, platform: 'instagram', memory: true,
+  return socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram', memory: true,
     jobsRoot: path.join(base, 'jobs'), job: 'INT-social-fx',
     pictures: async () => ({ bytes, standIn: false }),
     performanceOf: async () => perf,

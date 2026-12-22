@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { libs, designFaults, defaultBrand } from './social-design-spec.mjs';
+import { drawCarousel } from './social-carousel.mjs';
 
 const root = new URL('../../', import.meta.url);
 const href = (p) => new URL(p, root).href;
@@ -136,6 +137,7 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
     t.marketingTagPicture(artFile, business);
     const ctx = { brand: brand ?? defaultBrand(business), family,
       art: artFile, business, proof };
+    if (d.slides) return await drawCarousel(t, b, d, ctx, dir, id);
     const files = [], rec = { family, shape: d.shape ?? '4:5',
       look: d.look ? (looked ? d.look : standIn ? 'skipped (stand-in)'
         : 'not applied') : null };
