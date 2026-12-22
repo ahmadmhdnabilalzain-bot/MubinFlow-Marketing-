@@ -27,7 +27,9 @@ async function ask(ctx, lines, step) {
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
     r.heldBecause ?? 'not approved'}`);
   const back = new Map((r.lines ?? lines).map((l) => [l.id, l.ar]));
-  return lines.map((l) => ({ ...l, ar: back.get(l.id) ?? l.ar,
+  // a line the gate dropped stays dropped: the check must see it
+  return lines.filter((l) => back.has(l.id)).map((l) => ({ ...l,
+    ar: back.get(l.id),
     replaced: l.quoted && skeleton(back.get(l.id)) !== skeleton(l.ar) }));
 }
 
@@ -42,11 +44,14 @@ async function held(ctx, step, lines, check) {
   const clean = (rows) => rows.map(({ quoted, replaced, ...l }) => l);
   const faults = check(clean(first));
   const broken = lines.filter((l) => first.some((x) => x.id === l.id
-    && x.replaced) || named(faults, lines).includes(l));
+    && x.replaced) || !first.some((x) => x.id === l.id)
+    || named(faults, lines).includes(l));
   if (broken.length === 0) return { out: clean(first), faults };
   const again = new Map((await ask(ctx, broken, step))
     .map((l) => [l.id, l]));
-  const out = clean(first.map((l) => again.get(l.id) ?? l));
+  const had = new Map(first.map((l) => [l.id, l]));
+  const out = clean(lines.map((l) => again.get(l.id) ?? had.get(l.id))
+    .filter(Boolean));
   const lost = [...again.values()].filter((l) => l.replaced)
     .map((l) => `line ${l.id} was replaced`);
   return { out, faults: [...lost, ...check(out)] };
