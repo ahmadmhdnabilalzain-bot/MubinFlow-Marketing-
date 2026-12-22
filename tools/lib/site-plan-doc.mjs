@@ -4,7 +4,7 @@
 // and no baseline is invented.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { sized } from './site-sentences.mjs';
-import { consentOf, privacyOf } from './site-privacy.mjs';
+import { consentOf, dataRule, privacyOf } from './site-privacy.mjs';
 import {
   DECISIONS, HAND_OFF, NOT_MEASURED, NOT_TAGGED, RECONCILE, SUBMIT_EVENT,
   appProducts, buildList, dataSources, formProducts, startEvent, utmRules,
@@ -73,22 +73,24 @@ function covered(f) {
     + (app.length ? ` Clicks that open the client app: ${names(app)}.` : '');
 }
 
-function consentPrivacy(f) {
-  const months = consentOf(f.legal).retentionMonths;
-  const basis = privacyOf(f.legal).months
-    ? `As the filed Privacy text states, request emails stay ${months} months`
-      + ' in the company mailbox, by consent, and the company deletes them.'
-    : `Proposed: request emails stay ${months} months in the company mailbox,`
-      + ' until your Privacy text states it.';
-  return { ...consentOf(f.legal), modellingExpected: false,
-    personalDataRule: `No personal data in events or links. ${basis}`,
-    contentReview: { notApplicable: 'No regulated content in this order.' } };
-}
+const consentPrivacy = (f) => ({ ...consentOf(f.legal),
+  modellingExpected: false, personalDataRule: dataRule(f.legal),
+  contentReview: { notApplicable: 'No regulated content in this order.' } });
 
 const events = (f) => ({ expected: covered(f),
 list: [{ ...SUBMIT }, ...appProducts(f).map(startRow)],
 offline: { captureRoute:
   'None: the order holds no offline enquiry capture.', undercount: 0 } });
+
+function launchItem(launch) {
+  const said = String(launch ?? '').trim();
+  if (!said || /no fixed|not (?:fixed|set|known|decided)/i.test(said)) {
+    return 'No launch date is fixed: build dates are working dates and move '
+      + 'with staging.';
+  }
+  return `Launch as the client stated it: "${said.slice(0, 120)}". The `
+    + 'build list is worked back from it.';
+}
 
 function openOf(f) {
   return [['This plan rests on the signed client brief only; it is revised '
@@ -100,8 +102,9 @@ function openOf(f) {
     + 'it.']]),
   ...(appProducts(f).length ? [['The client app address is not known: the '
     + 'client confirms it before the start buttons can open it.']] : []),
-  ['No launch date is fixed: build dates are working dates and move with '
-    + 'staging.', 'web-developer'],
+  ...(f.legal?.privacy?.en ? [] : [['No Privacy text is filed: the data '
+    + 'rule in this plan is a proposal.']]),
+  [launchItem(f.launch), 'web-developer'],
   ['The inbox address for requests is set in the order account.']]
     .map(([item, owner]) => openItem(item, owner));
 }

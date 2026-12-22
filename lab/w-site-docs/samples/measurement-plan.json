@@ -126,7 +126,7 @@
     "notApplicable": "No regulated content in this order."
    },
    "modellingExpected": false,
-   "personalDataRule": "No personal data in events or links. As the filed Privacy text states, request emails stay 12 months in the company mailbox, by consent, and the company deletes them.",
+   "personalDataRule": "No personal data in events or links. As the filed Privacy text states for the company mailbox: \"Your message stays in our company mailbox for 12 months after our last message with you, then we delete it.\" The hosting copy: up to 7 days.",
    "retentionMonths": 12
   },
   "dataSources": {
