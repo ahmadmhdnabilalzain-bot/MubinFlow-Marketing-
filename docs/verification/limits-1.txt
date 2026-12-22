@@ -1,0 +1,27 @@
+Live proof, rule 4za (unit W-LIMITS-1). The contract's own schemas,
+called for real, on the base and on this branch; no model call.
+
+BEFORE (base e9b096c5)
+REFUSED   job title of 90 characters:  Too big: expected string to have <=80
+characters
+REFUSED   social report for a month with 2 posts: body.whatHappened.topThree
+Too small: expected array to have >=3 items
+REFUSED   consult answer of 2,000 characters: answer Too big: expected string
+to have <=600 characters
+REFUSED   email address of 255 characters:  Too big: expected string to have
+<=254 characters
+REFUSED   caption of 2,201 characters (platform maximum): captionData Too big:
+expected string to have <=2200 characters
+REFUSED   page path of 256 characters: body.pages.0.path Too big: expected
+string to have <=200 characters
+
+AFTER (e09c084f)
+ACCEPTED  job title of 90 characters
+ACCEPTED  social report for a month with 2 posts
+ACCEPTED  consult answer of 2,000 characters
+REFUSED   email address of 255 characters:  Too big: expected string to have
+<=254 characters
+REFUSED   caption of 2,201 characters (platform maximum): captionData Too big:
+expected string to have <=2200 characters
+REFUSED   page path of 256 characters: body.pages.0.path Too big: expected
+string to have <=255 characters
