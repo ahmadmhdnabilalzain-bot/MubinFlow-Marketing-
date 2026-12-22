@@ -28550,6 +28550,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zc",
+   "source": {
+    "ledger": "4zc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"See complete business systems built for the work you do.\""
+   ],
+   "applies": [
+    "arabic",
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/client-wording.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

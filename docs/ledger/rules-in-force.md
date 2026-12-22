@@ -1951,3 +1951,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   layout that no longer fits (measured, not counted), reading and access needs,
   safety, security and privacy, a law, or an owner rule. What a writer should
   aim for is told as an aim and never refused.
+- 4zc: the headline of mubinflow.ae reads "Complete business systems built for
+  the work you do.", the Arabic changed the same way. A client's change to words
+  already approved is filed on the order and read everywhere those words stand;
+  the approved design is kept.
