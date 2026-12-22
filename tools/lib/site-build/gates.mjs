@@ -1,0 +1,76 @@
+// The browser reads the site QA gate does not do, on every page: no
+// sideways scroll from 320 to 1440 px, and the paint and layout-shift
+// budget (LEDGER 4tc) on a phone width. Free: no model.
+import { launchQa } from '../site-qa.mjs';
+import { serve } from '../site-qa-serve.mjs';
+
+export const WIDTHS = [320, 390, 768, 1024, 1440];
+export const BUDGET = { lcp: 2500, cls: 0.1 };
+
+const WATCH = `window.__lcp=0;window.__cls=0;try{new PerformanceObserver(
+(l)=>{for(const e of l.getEntries())window.__lcp=e.startTime}).observe(
+{type:'largest-contentful-paint',buffered:true});new PerformanceObserver(
+(l)=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=
+e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}`;
+
+async function overflowOf(page, width) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.waitForTimeout(80);
+  return page.evaluate(() => document.documentElement.scrollWidth
+    - document.documentElement.clientWidth);
+}
+
+async function readPage(browser, url) {
+  const ctx = await browser.newContext({ viewport: { width: 390,
+    height: 844 }, isMobile: true });
+  try {
+    const page = await ctx.newPage();
+    await page.addInitScript(WATCH);
+    await page.goto(url, { waitUntil: 'load' });
+    await page.waitForTimeout(600);
+    const lab = await page.evaluate(() => ({ lcp: Math.round(window.__lcp),
+      cls: Math.round(window.__cls * 1000) / 1000 }));
+    const faults = [];
+    if (lab.lcp > BUDGET.lcp) faults.push(`largest paint ${lab.lcp} ms is `
+      + `over ${BUDGET.lcp}`);
+    if (lab.cls > BUDGET.cls) faults.push(`layout shift ${lab.cls} is over `
+      + BUDGET.cls);
+    for (const w of WIDTHS) {
+      const over = await overflowOf(page, w);
+      if (over > 1) faults.push(`${w} px: scrolls sideways by ${over} px`);
+    }
+    return { lab, faults };
+  } finally { await ctx.close(); }
+}
+
+/** { faults: Map file -> [..], lab: Map file -> {lcp, cls} }. */
+export async function layoutFaults(dir, files) {
+  const site = await serve(dir);
+  const browser = await launchQa();
+  const faults = new Map();
+  const lab = new Map();
+  try {
+    for (const f of files) {
+      const r = await readPage(browser, `${site.origin}/${f}`);
+      faults.set(f, r.faults);
+      lab.set(f, r.lab);
+    }
+  } finally { await browser.close(); await site.close(); }
+  return { faults, lab };
+}
+
+/** Runs `job` over `items`, `n` at a time, keeping the order. */
+export async function pool(items, n, job) {
+  const out = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next;
+      next += 1;
+      out[i] = await job(items[i], i);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(n, items.length) },
+    worker));
+  return out;
+}

@@ -131,7 +131,10 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
   try {
     const page = await ctx.newPage();
     const out = watch(page, base, ownIcons(fs.readFileSync(file, 'utf8')));
-    await page.goto(`${base}/${path.basename(file)}`,
+    // `d.root` is the site folder of a page that sits in a subfolder
+    const at = path.relative(d.root ?? path.dirname(path.resolve(file)),
+      path.resolve(file)).split(path.sep).join('/');
+    await page.goto(`${base}/${at}`,
       { waitUntil: 'domcontentloaded' });
     const early = await page.evaluate(readLoader);
     await page.waitForLoadState('load');
@@ -152,7 +155,7 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     ...pictureFaults(await page.evaluate(readPictures))];
     await page.evaluate(clickAll);
     await page.waitForTimeout(100);
-    const m = await motionRead(browser, base, file, width);
+    const m = await motionRead(browser, base, at, width);
     more.push(...motionFaults(m.normal),
       ...(m.reduced ? motionFaults(m.reduced) : []));
     return [...out, ...rest, ...more].map((f) => `${width} px: ${f}`);
@@ -170,7 +173,8 @@ export function launchQa() {
 
 /** The faults of one page file; [] when the page works. */
 export async function siteQaFaults(file, d = {}) {
-  const site = await serve(path.dirname(path.resolve(file)));
+  const site = await serve(d.root
+    ?? path.dirname(path.resolve(file)));
   const browser = await launchQa();
   const faults = [];
   const hrefs = new Map();

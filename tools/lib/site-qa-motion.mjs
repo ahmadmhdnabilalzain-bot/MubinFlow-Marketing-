@@ -19,7 +19,7 @@ const frames = async (page, ms) => {
 
 /** { normal, reduced }: what the page does in each mode. */
 export async function motionRead(browser, base, file, width) {
-  const url = `${base}/${path.basename(file)}`;
+  const url = `${base}/${file}`;
   const open = async (reducedMotion) => {
     const ctx = await browser.newContext({ viewport: { width, height: 900 },
       reducedMotion });

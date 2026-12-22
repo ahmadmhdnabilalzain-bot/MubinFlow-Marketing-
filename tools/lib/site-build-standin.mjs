@@ -1,0 +1,74 @@
+// Puts a copy of a website order in `dir` with the stand-in brief and
+// copy filed on it, for a free run of the real build step (no paid
+// call). The order given is never changed.
+import fs from 'node:fs';
+import path from 'node:path';
+import { pickedIdOf } from './concept-set.mjs';
+import { SCREENS, briefFixture, copyFixture } from './site-build-fixture.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..', '..');
+const CLIENT = path.join(ROOT, 'docs/briefs/site-v3-client');
+
+// the samples say the same stand-in lines on every page, which the SEO
+// gate refuses: each page's lines name it. The client app has no address
+// yet, so its action leads to the Marketing page for this free run.
+const named = (text, name) => text.split('\n').map((line) => (
+  !line.trim() || /^(#\s|---|MubinFlow is made|DET |©)/.test(line)
+    ? line : `${line} (${name})`)).join('\n');
+
+function distinct({ body }) {
+  return { body: { ...body, pages: body.pages.map((page) => {
+    const name = page.path.replace(/\W+/g, ' ').trim() || 'home';
+    const seo = Object.fromEntries(Object.entries(page.seo)
+      .map(([k, v]) => [k, `${v} (${name})`]));
+    return { ...page, seo, english: named(page.english, name),
+      arabic: named(page.arabic, name), callsToAction: page.callsToAction
+        .map((c) => (/^client-app:/.test(c.destination)
+          ? { ...c, destination: '/marketing' } : c)) };
+  }) } };
+}
+
+const MARKETING = ['marketing-content-calendar', 'marketing-concepts'];
+
+/** { file, order, deps } for the build maker. */
+export function standInOrder(dir, job = path.join(ROOT,
+  'jobs/mubinflow-ae-site'), { samples } = {}) {
+  fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
+  const write = (name, v) => {
+    const f = path.join(dir, 'docs', name);
+    fs.writeFileSync(f, JSON.stringify(v, null, 1));
+    return f;
+  };
+  const concept = JSON.parse(fs.readFileSync(path.join(job,
+    'docs/website-concept.json'), 'utf8'));
+  // `samples`: the site documents' own sample brief and copy, built with
+  // the concept's screens as signed
+  const sample = (name) => JSON.parse(fs.readFileSync(path.join(samples,
+    `${name}.json`), 'utf8'));
+  if (!samples) concept.body.landingConcepts[0].screenIds = SCREENS;
+  const order = JSON.parse(fs.readFileSync(path.join(job, 'order.json'),
+    'utf8'));
+  // the order's card pick (4yg) names the concept to build
+  const picked = pickedIdOf(order);
+  if (picked) concept.body.landingConcepts[0].id = picked;
+  order.records.push(...[['website-concept', concept], ['website-brief',
+    samples ? sample('website-brief') : { body: briefFixture() }],
+  ['website-copy', samples ? distinct(sample('website-copy'))
+    : { body: copyFixture() }]]
+    .map(([artifact, doc]) => ({ artifact, kind: 'make', done: true,
+      files: [write(`${artifact}.json`, doc)] })));
+  order.origin = 'https://mubinflow.ae';
+  order.brand = { ...order.brand, name: 'MubinFlow' };
+  // the business that receives the form's enquiries
+  order.legalName = 'QuotesDone Technologies';
+  order.screensDir = path.join(CLIENT, 'screens/insurance-brokers');
+  // the second product's screens, registered as the order's own
+  if (samples) order.screenAssets = MARKETING.map((id) => ({ id,
+    product: 'MubinFlow - Marketing',
+    file: path.join(CLIENT, 'screens/marketing', `${id}.png`) }));
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, JSON.stringify(order, null, 1));
+  return { file, order, deps: { brandDir: path.join(CLIENT, 'brand'),
+    jobsRoot: path.join(dir, 'jobs') } };
+}

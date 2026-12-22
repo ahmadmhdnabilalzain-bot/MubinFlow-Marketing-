@@ -1,0 +1,80 @@
+// The home page's first screen, as the signed concept composes it: each
+// product's real screens stand as a group, one on each side of the
+// headline (the rest of the page is stage-scenes.mjs). Every word comes
+// from website-copy (`firstScreen`); a missing field stops the build.
+import { esc, tagOf } from './html.mjs';
+
+/** The fields the first screen cannot be made without, per language. */
+export function stageFaults(first, languages) {
+  if (!first?.groups?.length) {
+    return ['website-copy home: no "firstScreen" groups'];
+  }
+  const out = [];
+  first.groups.forEach((g, i) => {
+    for (const k of ['product', 'live', 'note', 'action']) {
+      for (const lang of languages) {
+        if (!g[k]?.[lang]) out.push(`website-copy home: firstScreen group ${
+          i + 1} has no ${lang} "${k}"`);
+      }
+    }
+    // where the copy gives turn lines, every screen has its own
+    for (const id of (g.lines && g.screens) || []) {
+      for (const lang of languages) {
+        if (!g.lines[id]?.[lang]) out.push(`website-copy home: screen ${
+          id} has no ${lang} turn line`);
+      }
+    }
+    if (!g.screens?.length || !g.to) out.push(`website-copy home: `
+      + `firstScreen group ${i + 1} needs "screens" and "to"`);
+  });
+  return out;
+}
+
+const shot = (s, alt, eager) => `<figure class="st-card"><img src="${s.src}" `
+  + `width="${s.w}" height="${s.h}" alt="${esc(alt)}"${eager
+    ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
+
+const word = (v, lang, cls) => (v?.[lang]
+  ? `<p class="${cls}">${esc(v[lang])}</p>` : '');
+
+/** A product's name with its live mark. */
+export function productName(g, lang, tag) {
+  const live = g.live?.[lang] ? ` <span class="st-live"><i></i>${
+    esc(g.live[lang])}</span>` : '';
+  return `<${tag} class="st-name">${esc(g.product[lang])}${live}</${tag}>`;
+}
+
+/** What a screen's picture shows, in the page's language: the product
+ * and the copy's demo label. */
+export const altOf = (g, lang) => [g.product[lang], g.note?.[lang]]
+  .filter(Boolean).join(', ');
+
+const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
+  .map((id, i) => shot(screens[id], altOf(g, lang), i === 0)).join('\n');
+
+/** A product's action as a button, when the copy gives its label. */
+export const actionLink = (g, p, i, cls) => (g.action?.[p.lang]
+  ? `<a class="${cls}" href="${esc(p.links[i])}">${
+    esc(g.action[p.lang])}</a>` : '');
+
+/** The first screen: words between the two groups. `p`: { lang, first,
+ * screens, links: [href] }. */
+export function stageHero(lead, p) {
+  const [h1, ...rest] = lead;
+  // the copy's own first-screen words, where it gives them
+  const head = p.first.headline?.[p.lang];
+  const said = p.first.lead?.[p.lang];
+  const text = said ? { k: 'p', t: said } : rest.find((n) => n.k === 'p');
+  const acts = p.first.groups.map((g, i) => actionLink(g, p, i,
+    i ? 'btn alt' : 'btn')).join('');
+  const groups = p.first.groups.map((g, i) => `<div class="st-group `
+    + `st-${i ? 'b' : 'a'}">\n${productName(g, p.lang, 'p')}\n${
+      word(g.note, p.lang, 'st-note')}\n<div class="st-stack">\n${
+      cards(g, p.lang, p.screens)}\n</div>\n</div>`).join('\n');
+  const title = tagOf(head ? { k: 'h1', t: head } : h1);
+  const lede = text ? tagOf(text, 'lede') : '';
+  return `<section class="hero st">\n<div class="st-grid">\n`
+    + `<div class="st-words">\n${title}\n${lede}\n<div class="acts">${
+      acts}</div>\n</div>\n${groups}\n</div>\n`
+    + `</section>`;
+}

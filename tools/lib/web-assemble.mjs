@@ -144,21 +144,23 @@ export async function assemble(html, ctx) {
   if (done.faults.length) return { ok: false, faults: done.faults };
   const scenes = rows.some((r) => r.d?.id === 'layer-stack'
     && /"scene"\s*:/.test(JSON.stringify(r.props)));
+  // a site of several pages gives each page its own runtime file
+  const file = ctx.runtime ?? RUNTIME;
   const code = await bundle(runtimeSource(done.entries, done.shapes,
     await pauseWords(), scenes));
   fs.mkdirSync(ctx.dir, { recursive: true });
-  fs.writeFileSync(path.join(ctx.dir, RUNTIME), code);
+  fs.writeFileSync(path.join(ctx.dir, file), code);
   const wasm = mounts.some((m) => m.id === WASM_BLOCK);
   const hash = sri(code);
   const tag = `<meta http-equiv="Content-Security-Policy"\n content="${
-    cspOf(hash, wasm)}">\n<script src="${RUNTIME}" defer\n integrity="${
+    cspOf(hash, wasm)}">\n<script src="${file}" defer\n integrity="${
     hash}"></script>`;
-  const out = assembledFaults(head(done.html, tag), ctx.dir, lim);
+  const out = assembledFaults(head(done.html, tag), ctx.dir, lim, file);
   return out.length ? { ok: false, faults: out } : { ok: true,
     html: head(done.html, tag), baked: made.baked,
     blocks: [...new Set([...mounts.map((m) => m.id),
       ...made.baked.map((b) => b.id)])],
-    runtime: { file: RUNTIME, hash, gzip: zlib.gzipSync(code).length,
+    runtime: { file, hash, gzip: zlib.gzipSync(code).length,
       bytes: code.length }, declared: declared(rows) };
 }
 
@@ -190,7 +192,7 @@ async function place(html, mounts, rows, ctx) {
 }
 
 /** Why an assembled page is not kept: only our script, its hash, size. */
-export function assembledFaults(html, dir, lim = LIMITS) {
+export function assembledFaults(html, dir, lim = LIMITS, name = RUNTIME) {
   const bad = [];
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((s) => !/\stype\s*=\s*["']?application\/ld\+json["'\s>]/i
@@ -201,12 +203,12 @@ export function assembledFaults(html, dir, lim = LIMITS) {
   }
   if (scripts.length !== 1) bad.push(`${scripts.length} scripts; only ours`);
   const mine = scripts[0];
-  if (mine && (mine[2].trim() || !new RegExp(`\\ssrc="${RUNTIME}"`).test(
-    mine[1]))) bad.push(`the one script must be the file ${RUNTIME}, `
+  if (mine && (mine[2].trim() || !new RegExp(`\\ssrc="${name}"`).test(
+    mine[1]))) bad.push(`the one script must be the file ${name}, `
     + 'not inline code');
-  const file = path.join(dir, RUNTIME);
+  const file = path.join(dir, name);
   if (!fs.existsSync(file)) {
-    return [...bad, `${RUNTIME} is not beside the page`];
+    return [...bad, `${name} is not beside the page`];
   }
   const buf = fs.readFileSync(file);
   const want = sri(buf);
