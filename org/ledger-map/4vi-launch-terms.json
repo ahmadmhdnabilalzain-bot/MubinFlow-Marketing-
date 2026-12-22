@@ -968,5 +968,19 @@
   "grade": "partial",
   "evidence": [],
   "why": "MubinFlow is a complete system per sector, never modules"
+ },
+ {
+  "id": "4zg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "Marketing: one manager with our app in place of a full team"
+ },
+ {
+  "id": "4zh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a comment mends, is remembered, and teaches the app"
  }
 ]

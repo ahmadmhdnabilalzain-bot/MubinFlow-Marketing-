@@ -4608,3 +4608,26 @@ The owner's words are in
   of several; less paperwork, less manual work, more done by itself.
   "As much as possible" stands: no work is said to vanish. The other
   brands are never named in public work.
+- **4zg** (2026-12-22) Owner, on how the products are sold: "all my apps
+  are for sale, so I sell them for clients, for companies. The same way
+  Odoo and Zoho sell their system ... The only product that I have
+  different is the marketing. I don't sell the marketing, but at the
+  same time, each company needs marketing. So if everyone is using my
+  marketing, they can avoid actually having a full team. They can have
+  one marketing manager in the company who will use our app, and that's
+  it. So this is the only difference from the other products." Rule: a
+  sector product is sold to a company as its system, by a demo;
+  MubinFlow - Marketing is not sold that way: a company of any sector
+  uses it directly. Its buyer is the company that would otherwise need a
+  full marketing team; its difference is one marketing manager with our
+  app in place of that team. Said of the need for a team, never as a
+  promise about people's jobs.
+- **4zh** (2026-12-22) Owner: "think how you're gonna structure how this
+  whole workflow is running and what I'm commenting and stuff like that,
+  to adjust the code, do some upgrades so that with other clients things
+  go smoother." Rule: a client's comment does three jobs, by code: it
+  mends the piece, it is kept as that client's standing wish for all
+  later work, and where the app itself was at fault it is filed as a
+  lesson that ends in a check for every client. The client picks the
+  direction of a campaign from a few ideas in plain words before
+  anything is designed, once an order.

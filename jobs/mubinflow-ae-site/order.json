@@ -2281,6 +2281,40 @@
         "claude-sonnet-5-6",
         "claude-opus-5-6"
       ]
+    },
+    {
+      "from": {
+        "en": "into one system that connects with smart tools",
+        "ar": "في نظام واحد يتصل بالأدوات الذكية"
+      },
+      "to": {
+        "en": "into one smart system, with less paperwork and less manual work",
+        "ar": "في نظام ذكي واحد، مع تقليل المعاملات الورقية والعمل اليدوي"
+      },
+      "by": "owner",
+      "said": "reduce the documentation and keep things automated and the manual work",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "Its screens bring planned content and creative ideas into one place.",
+        "ar": "وتجمع شاشاته المحتوى المخطط له والأفكار الإبداعية في مكان واحد."
+      },
+      "to": {
+        "en": "One marketing manager can run it, with no need for a full team.",
+        "ar": "ويكفي مدير تسويق واحد لإدارته، دون الحاجة إلى فريق كامل."
+      },
+      "by": "owner",
+      "said": "They can have one marketing manager in the company who will use our app, and that's it.",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
     }
   ]
 }
