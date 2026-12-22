@@ -105,7 +105,7 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
             label: 'character-frame', bytes: frames[0].bytes }] });
     } catch (e) {
       got = { standIn: true, bytes: frames[0]?.bytes ?? standInPng(),
-        why: String(e?.message ?? e).slice(0, 200) };
+        why: String(e?.message ?? e) };
     }
     frames.push({ id: `${character.id}-f${i + 1}`, characterId: character.id,
       bytes: got.bytes, standIn: !!got.standIn, costUsd: got.costUsd ?? 0,
@@ -131,7 +131,6 @@ const here = new URL('../../', import.meta.url);
 export function falDoor({ job, dir, planId, ...d }) {
   const render = async (endpoint, ratio, uploads, plan, stage, pid) => {
     const u = await import('./usage.mjs');
-    u.writeCap(dir, d.capUsd ?? 1);
     const m = d.media ?? await import(new URL(
       'packages/media-gen/src/index.ts', here).href);
     const check = d.check ?? await (await import(new URL(

@@ -33,24 +33,17 @@ export async function floorPreflight(job, run = runFloor) {
   return { ok: true, worstUsd: Number(m[1]) };
 }
 
-/** The maker of the step: estimates first, refuses above `capUsd`,
- * runs the paid step only when `live` and within the cap. */
-export function floorMaker({ live = false, capUsd, run = runFloor,
-  extra = [] } = {}) {
+/** The maker of the step: estimates first and says the worst case, which
+ * stops nothing (4ys); runs the paid step only when `live`. */
+export function floorMaker({ live = false, run = runFloor, extra = [] } = {}) {
   const go = (args) => run([...args, ...extra]);
   return async (ctx) => {
     const pre = await floorPreflight(ctx.jobNumber, go);
     if (!pre.ok) return { ok: false, code: 'not-connected',
       message: `floor-guidelines: ${pre.why}` };
-    if (typeof capUsd !== 'number' || pre.worstUsd > capUsd) {
-      return { ok: false, code: 'not-connected', message: 'floor-'
-        + `guidelines: its worst case USD ${pre.worstUsd.toFixed(2)} is `
-        + `above the cap${typeof capUsd === 'number' ? ` USD ${capUsd}`
-          : ' (none given)'}; not run` };
-    }
     if (!live) return { ok: false, code: 'not-connected', message:
       `floor-guidelines: dry; worst case USD ${pre.worstUsd.toFixed(2)} `
-      + 'fits the cap, live is off' };
+      + 'and live is off' };
     const r = await go(['--job', ctx.jobNumber]);
     return r.code === 0 ? { ok: true } : { ok: false, code: 'failed',
       message: `floor-guidelines: the run did not finish: ${r.out

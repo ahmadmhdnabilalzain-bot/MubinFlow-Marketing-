@@ -54,7 +54,7 @@ try { confirmedReadBack(file); } catch (e) {
 }
 const o2 = JSON.parse(fs.readFileSync(file, 'utf8'));
 console.log(`scratch order ${file}, state ${stateOf(o2).step}, live ${live}`);
-const makers = makersFor({ live, jobsRoot, floorCapUsd: CAP,
+const makers = makersFor({ live, jobsRoot,
   brandDir: 'site-v2/public/brand',
   model: 'claude-sonnet-5-6' });
 const only = process.argv.find((a) => a.startsWith('--only='))

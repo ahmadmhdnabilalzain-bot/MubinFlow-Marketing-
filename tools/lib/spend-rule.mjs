@@ -1,40 +1,32 @@
-// The owner's spend rule for an order (LEDGER 4qb, am-21): no spending
-// cap on anything until the order is finished. The order may hold
-// `spend: { cap, until, by, said, date }`, recorded by `spend <order>
-// --no-cap | --cap <usd> --by <who> --said <words>` with the owner's or
-// client's words verbatim and logged in the job's history, as `amend`
-// does. `runStep` reads it through `limitsOf`: `cap: 'none'` lifts the
-// per-run cost limit, a number sets it, no rule keeps the default. The
-// turn and time limits stay in every case. Usage is still metered.
+// The owner's spend rule for an order (LEDGER 4qb, am-21, 4ys): what was
+// said about spend is recorded, `spend: { cap, until, by, said, date }`,
+// by `spend <order> --no-cap | --cap <usd> --by <who> --said <words>`,
+// with the words verbatim and logged in the job's history, as `amend`
+// does. No money figure stops a run; the turn and time limits (hang
+// guards) stay in every case, and usage is still metered.
 import {
   logEvent, openMakeHost, refuse, uae,
 } from './make-util.mjs';
 
-/** The default limits of one agent run, with USD 6 as its cost limit. */
-export const DEFAULT_LIMITS = { maxTurns: 60, maxSeconds: 1200,
-  maxCostMicros: 6_000_000 };
 /** "No cost limit": a number no run reaches, one the stores accept. */
 export const NO_COST_LIMIT = Number.MAX_SAFE_INTEGER;
+/** The limits of one agent run: turns and time guard against a hang;
+ * cost is reported, never a stop (4ys). */
+export const DEFAULT_LIMITS = { maxTurns: 60, maxSeconds: 1200,
+  maxCostMicros: NO_COST_LIMIT };
+/** The figure a call is noted at before it runs; an estimate only. */
+export const ESTIMATE_USD = 6;
 export const UNTIL = 'order-finished';
 
 const word = (v) => typeof v === 'string' && v.trim().length > 0;
-const capOf = (order) => order?.spend?.cap;
 
-/** The per-run limits an order's spend rule gives. */
-export function limitsOf(order) {
-  const cap = capOf(order);
-  if (cap === 'none') return { ...DEFAULT_LIMITS,
-    maxCostMicros: NO_COST_LIMIT };
-  if (typeof cap === 'number' && cap > 0) return { ...DEFAULT_LIMITS,
-    maxCostMicros: Math.round(cap * 1e6) };
+/** The per-run limits of an order: the same whatever it was told. */
+export function limitsOf() {
   return { ...DEFAULT_LIMITS };
 }
 
-/** The USD a call is held at before it runs: the limit, but for a run
- * with no cost limit the default one (an estimate only). */
-export const estimateUsdOf = (limits) => (limits.maxCostMicros
-  >= NO_COST_LIMIT ? DEFAULT_LIMITS.maxCostMicros : limits.maxCostMicros)
-  / 1e6;
+/** The USD noted for a run before it is made. */
+export const estimateUsdOf = () => ESTIMATE_USD;
 
 /** Every reason a spend rule is refused; [] when it stands. */
 export function spendProblems(opts) {
