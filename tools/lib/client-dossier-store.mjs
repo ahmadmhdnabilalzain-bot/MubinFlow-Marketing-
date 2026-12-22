@@ -38,12 +38,30 @@ export const productOfOrder = async (store, client, order) =>
   (await chatsOf(store, client)).find((x) => x.chat.order === order
     && x.chat.product)?.chat.product;
 
+const all = async (store, client, kind) => {
+  const r = await store.list?.(client, kind, () => true);
+  return r?.ok ? r.records.map((x) => x.record) : [];
+};
+
+/** The website's choices and approvals, as the Store keeps them. */
+const websiteApprovals = async (store, client) => [
+  ...(await all(store, client, 'concept-pick')).map((p) => ({
+    id: `website/${p.jobNumber}/pick`, service: 'website',
+    order: p.jobNumber, kind: 'chosen', at: p.at,
+    say: `Website concept ${p.pick}${p.comments
+      ? `; they said: ${p.comments}` : ''}` })),
+  ...(await all(store, client, 'job-approval')).map((a) => ({
+    id: `website/${a.jobNumber}/${a.version}`, service: 'website',
+    order: a.jobNumber, kind: 'approved', at: a.at,
+    say: `The website, version ${a.version}` }))];
+
 /** The reader of older Store records, for `readDossier`. */
-export const storeOlder = (store) => async (client) => [
+export const storeOlder = (store) => Object.assign(async (client) => [
   ...(await chatsOf(store, client)).flatMap(({ service, chat }) =>
     marketingDossierOfIntake(chat, { kind: 'chat',
       ref: `the ${service} intake chat` })),
-  ...await briefFacts(store, client)];
+  ...await briefFacts(store, client)],
+{ approved: (client) => websiteApprovals(store, client) });
 
 /** Files of earlier chats that no document of the profile holds: each
  * is read again and given its sheet. `read(client, ref)` gives the

@@ -17,6 +17,7 @@ import {
 } from '../../packages/contract/src/marketing-dossier-read.ts';
 import { oldBook, olderFacts } from './client-dossier-older.mjs';
 import { withoutGone } from './client-dossier-gone.mjs';
+import { approvalsOf, withApprovals } from './client-dossier-acts.mjs';
 
 export const DOSSIER = 'client-dossier';
 
@@ -73,12 +74,26 @@ function filled(dossier, older, rows, at) {
   return d;
 }
 
+// what they approved or chose since, in any service, is filed here
+async function filed(records, client, older) {
+  const taken = [...await approvalsOf(records, client),
+    ...await older?.approved?.(client) ?? []];
+  const at = new Date().toISOString();
+  const held = taken.length ? own(await records.get(DOSSIER, client), client)
+    ?? marketingEmptyDossier(client) : null;
+  if (held && withApprovals(held, taken, at)) {
+    await changeDossier(records, client,
+      (now) => withApprovals(now, taken, at));
+  }
+}
+
 /** The client's profile. On its first read it is filled from what
  * earlier orders already hold (chats, forms, old comment books), so a
  * client who came before the profile loses nothing. `older` reads the
  * records this store does not hold (the Store's chats and briefs), and
  * is read again each time it is given. */
 export async function readDossier(records, client, { older } = {}) {
+  await filed(records, client, older);
   const held = own(await records.get(DOSSIER, client), client);
   if (held && !older) return held;
   const found = await olderFacts(records, client, older);

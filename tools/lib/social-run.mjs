@@ -20,7 +20,7 @@ export async function openRun({ records, folder, say, wiring = {},
   process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
   const wired = await socialOrderWiring({ records, base: folder,
     // the agency's one profile, never a second book of its facts (4zq)
-    profile: ownProfile(), jobsRoot: path.join(folder, 'jobs'), ...wiring });
+    profile: ownProfile(records), jobsRoot: path.join(folder, 'jobs'), ...wiring });
   const make = wired.ports.makeNext;
   wired.ports.makeNext = async (...a) => {
     const made = await make(...a);
