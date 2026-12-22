@@ -5,8 +5,8 @@
 import { d1Store } from "../d1-count";
 import { createCounter, type Events, type Values } from "../site-count";
 import { plain, readPost, split } from "../site-post";
-import { busy, formReady, limited, runHeld, takeForm, type Env,
-  type FormConfig, type MailOf } from "./cloudflare-form";
+import { busy, formReady, isOurs, limited, runHeld, takeForm,
+  type Env, type FormConfig, type MailOf } from "./cloudflare-form";
 
 export type { Env } from "./cloudflare-form";
 export type SiteWorkerConfig = {
@@ -32,17 +32,18 @@ export function createSiteWorker(config: SiteWorkerConfig,
     .filter((e) => re.test(e));
   /** A counting fault never undoes a delivered enquiry. */
   async function countSent(env: Env, product: string, language: string,
-    sendId: string): Promise<void> {
+    sendId: string, test: boolean): Promise<void> {
     try {
       for (const event of named(SENT)) {
         await counter(env)({ event, sendId,
           params: { product, language },
-          test: env.STAGE === "preview" });
+          test: test || env.STAGE === "preview" });
       }
     } catch { console.error("count failed after a delivered enquiry"); }
   }
   async function form(req: Request, env: Env): Promise<Response> {
-    const submit = takeForm(config.form, env, mailOf);
+    const test = await isOurs(req, env);
+    const submit = takeForm(config.form, env, mailOf, test);
     if (!submit) return json({ ok: false, code: "not-connected" }, 503);
     if (await limited(req, env)) return json(
       { ok: false, code: "rate-limited" }, 429);
@@ -56,7 +57,7 @@ export function createSiteWorker(config: SiteWorkerConfig,
     const answer = await submit(rest);
     if (!answer.ok) return json(answer, 422);
     await countSent(env, product, rest["lang"] ?? "",
-      answer.receipt.submissionId);
+      answer.receipt.submissionId, test);
     return json(answer);
   }
   async function click(req: Request, env: Env): Promise<Response> {
@@ -80,9 +81,12 @@ export function createSiteWorker(config: SiteWorkerConfig,
       const is = url.pathname === `/api/forms/${config.form.id}` ? form
         : url.pathname === "/api/count" ? click : undefined;
       if (!is) return json({ ok: false }, 404);
-      // the go-live test request: reads only
+      // the go-live test request: reads only. Why it is not ready, and
+      // how many requests are stuck, are for our own callers alone
       if (is === form && req.method === "GET") {
-        return json(await formReady(env, mailOf));
+        const all = await formReady(env, mailOf);
+        return json(await isOurs(req, env) ? all
+          : { handler: all.handler, ready: all.ready });
       }
       if (req.method !== "POST") return json({ ok: false }, 405);
       const from = req.headers.get("origin");

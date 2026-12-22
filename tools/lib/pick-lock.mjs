@@ -7,6 +7,7 @@
 // same checks and the same keep as the owner's pick (visual-flow-moves
 // `pick`), by the client; never before.
 import { signedWithSite } from './site-approval.mjs';
+import { buildOf, buildRecordOf, versionFaults } from './build-folder.mjs';
 import fs from 'node:fs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
@@ -66,6 +67,16 @@ export function takeLockedPick(file, rec, now) {
   return { status: 'taken' };
 }
 
+/** The exact build the client approved: the launch puts up no other. */
+function approvedBuild(order, file, { version, at }) {
+  const build = buildOf(order, file);
+  if (!build || versionFaults(order, version).length > 0) return {};
+  // a build finished after the approval was never seen by the client
+  const finished = buildRecordOf(order).rec.finished;
+  if (Date.parse(finished) > Date.parse(at)) return {};
+  return { stamp: buildRecordOf(order).stamp, sha256: build.sha256 };
+}
+
 /** The client's final approval and hand-over choice reach the order
  * file (WL-10): `approved` from the job's approval record, `hosting`
  * from its hosting record unless it says "no host yet" (that order
@@ -73,16 +84,19 @@ export function takeLockedPick(file, rec, now) {
  * file already carries are left as they are. */
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const next = acts.approval && !order.approved
-    ? { ...signedWithSite(order, acts.approval) } : { ...order };
-  if (acts.approval && !order.approved) {
-    next.approved = { by: acts.approval.approvedBy?.name,
-      at: acts.approval.at, version: acts.approval.version };
-  }
+  // a later version's approval replaces the earlier one
+  const fresh = acts.approval && (!order.approved
+    || acts.approval.version > order.approved.version);
+  const next = fresh ? { ...signedWithSite(order, acts.approval) }
+    : { ...order };
+  if (fresh) next.approved = { by: acts.approval.approvedBy?.name,
+    at: acts.approval.at, version: acts.approval.version,
+    ...approvedBuild(order, file, acts.approval) };
   const h = acts.hosting;
   if (h && h.host !== 'none-yet' && !order.hosting) {
     next.hosting = { host: h.host, registrar: h.registrar,
-      dnsHolder: h.dnsHolder };
+      dnsHolder: h.dnsHolder,
+      ...(h.domain ? { domain: h.domain } : {}) };
   }
   if (next.approved === order.approved
     && next.hosting === order.hosting) return false;

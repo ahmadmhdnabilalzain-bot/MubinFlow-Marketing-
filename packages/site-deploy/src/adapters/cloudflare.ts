@@ -1,13 +1,14 @@
 // Cloudflare Pages through the v4 API and a zone- and project-scoped
 // token. A preview deployment (branch `staging`) is staging; the
 // production branch is live; rollback uses the deployment rollback
-// call. [unverified] The multipart shape of a direct upload was not
-// read live; the recorded test pins what this sends.
-import { createHash } from "node:crypto";
+// call. A direct upload is four calls (pages-upload.ts), then the
+// deployment with its manifest. [unverified] The shape was not read
+// against a real account; the tests pin what this sends.
 import type { Backup, HostAdapter, Probe } from "../adapter";
 import { HostError } from "../adapter";
 import { arr, callJson, obj, str } from "../api";
 import type { Http } from "../http";
+import { uploadAssets } from "./pages-upload";
 
 export type CloudflareOptions = {
   facts: Record<string, string>; secret: string; http: Http;
@@ -38,7 +39,7 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
         broad: false };
     },
     async backup(): Promise<Backup> {
-      const r = await get(`${root}/deployments?per_page=1`);
+      const r = await get(`${root}/deployments?env=production&per_page=1`);
       const ref = str(obj(arr(r["result"])[0])["id"]);
       return { files: [], liveRef: ref, limits: ["Pages keeps every "
         + "deployment; the restore point is the deployment now live"],
@@ -46,14 +47,11 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
         : "no earlier deployment: this is a first launch"] };
     },
     async deploy(files, target) {
-      const manifest = Object.fromEntries(files.map((f) => [`/${f.path}`,
-        createHash("sha256").update(f.bytes).digest("hex").slice(0, 32)]));
-      const form = new FormData();
-      form.set("manifest", JSON.stringify(manifest));
+      const jwt = str(obj((await get(`${root}/upload-token`))["result"])
+        ["jwt"]);
+      if (!jwt) throw new HostError("bad-answer", "no upload token");
+      const form = await uploadAssets(o.http, jwt, files);
       form.set("branch", target === "live" ? "main" : "staging");
-      for (const f of files) {
-        form.set(f.path, new Blob([f.bytes as BlobPart]), f.path);
-      }
       const r = await callJson(o.http, { method: "POST", headers: auth,
         url: `${root}/deployments`, body: form });
       const d = obj(r["result"]);
