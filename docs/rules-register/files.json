@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -15615,7 +15615,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 8,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -26631,6 +26631,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/dockerfile.test.ts",
     "packages/host-prod/tests/settings.test.ts"
    ]
   },
@@ -26803,7 +26804,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/outside-tools.test.ts"
+    "packages/host-prod/tests/outside-tools.test.ts",
+    "packages/host-prod/tests/review-stopped.test.ts"
    ]
   },
   {
@@ -26816,7 +26818,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/owner-site.test.ts"
+    "packages/host-prod/tests/owner-site.test.ts",
+    "packages/host-prod/tests/review-join-scope.test.ts"
    ]
   },
   {
@@ -26915,11 +26918,9 @@
    "words": [
     "// fails never stops the others."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-runner-pace.test.ts"
    ]
   },
   {
@@ -27089,8 +27090,23 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/social-asked.test.ts",
-    "packages/host-prod/tests/social-first-day-split.test.ts"
+    "packages/host-prod/tests/review-stopped.test.ts",
+    "packages/host-prod/tests/social-asked.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/stopped.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// for the work reads that we are on it, never that it ",
+    "goes on. ⏎ /** Why a walk must not place a run: no scope ",
+    "is stored for the period,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-join-scope.test.ts",
+    "packages/host-prod/tests/review-stopped.test.ts"
    ]
   },
   {
@@ -31849,11 +31865,41 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/fal-types-flux.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Every input field of every flux_3_1 endpoint on fal. Do ",
+    "not edit."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-gen/src/fal-types-muse.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "// Every input field of every muse_video_2_0 endpoint on ",
+    "fal. Do not edit."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/fal-types-museimage.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Every input field of every muse_image_2 endpoint on ",
     "fal. Do not edit."
    ],
    "check": "review",
@@ -32327,6 +32373,21 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/prompt-other.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/prompt-dialect-muse.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never a ban list, since naming an unwanted thing can ",
+    "bring it in."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -34153,21 +34214,21 @@
   },
   {
    "id": "packages/queue/src/claim.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// transaction holds is passed over, never waited for."
+    "// transaction holds is passed over, never waited for. ⏎ ",
+    "// an alert that cannot be filed never stops the units ",
+    "taken"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/queue/tests/review-lost.test.ts"
    ]
   },
   {
    "id": "packages/queue/src/execute.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// limit (a refusal puts the unit back with its earliest ",
@@ -40801,6 +40862,18 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/order-clock.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* on it, never that we are working. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-clock.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/order-holding.ts",
    "rules": 1,
    "kinds": "all",
@@ -40812,6 +40885,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-kind.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* is called only when the step's run really starts. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-missing-tool.test.ts"
    ]
   },
   {
@@ -41146,6 +41231,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/service.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an alert that cannot be filed never stops the client's ",
+    "turn"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/child.ts",
+    "packages/worker-service/tests/jobs.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/settings.ts",
    "rules": 1,
    "kinds": "all",
@@ -41187,6 +41286,22 @@
    "evidence": [
     "packages/worker-service/tests/review-calcap.test.ts",
     "packages/worker-service/tests/social-calendar.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-direction.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// is used and said plainly. A client who is silent is ",
+    "never blocked. ⏎ /** The three ideas shown and the one ",
+    "taken, added to and never changed"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -41259,6 +41374,21 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/social-order-fixes.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-order-comments.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// place. A reading that fails is tried again on a later ",
+    "tick, and never ⏎ * is left out, never sent. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -41415,13 +41545,25 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/types.ts",
-   "rules": 2,
+   "id": "packages/worker-service/src/stops.ts",
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "/** The operations mail: a record of a stop, never a ",
-    "question that ⏎ /** Steps still to come before the next ",
-    "one the client must take, in"
+    "* tried again only when something changed. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/stops.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/types.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* or null. A client never read is never walked, so it is ",
+    "alerted. */ ⏎ /** The operations mail: a record of a stop, ",
+    "never a question that"
    ],
    "check": "code",
    "evidence": [
@@ -41446,11 +41588,12 @@
   },
   {
    "id": "packages/worker-service/src/website-order.ts",
-   "rules": 1,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "// client. A step the client takes is never \"waiting on an ",
-    "operator\":"
+    "operator\": ⏎ * A step of ours is told as started only when ",
+    "it really starts. */"
    ],
    "check": "code",
    "evidence": [
@@ -81847,7 +81990,7 @@
   },
   {
    "id": "skills/media-generation/SKILL.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "request anatomy per medium, references and consistency, ",
@@ -82067,6 +82210,22 @@
    ]
   },
   {
+   "id": "skills/media-generation/photographed-people.md",
+   "rules": 3,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "back, marks on the desk. Small disorder, never dirt or ",
+    "wreckage. ⏎ Choose by the kind of piece. Never one look ",
+    "for everything."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/media-generation/preflight.md",
    "rules": 6,
    "kinds": "social-content ugc-photo-video",
@@ -82276,7 +82435,7 @@
   },
   {
    "id": "skills/media-generation/video-from-image.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "start image; never recut a still to another ratio. ⏎ - One ",
@@ -82292,7 +82451,7 @@
   },
   {
    "id": "skills/media-generation/video-from-text.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use text to video only when no picture of the scene exists ",
