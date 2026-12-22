@@ -34,11 +34,21 @@ export function tidy(raw: string): string {
 const stem = (s: string): string => s.toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, "");
 
+/** Words of a business name or sector that say nothing about it. */
+const EMPTY = ["agency", "company", "business", "services", "service",
+  "group", "with", "from", "their", "your", "more"];
+/** A phrase whole, then each telling word of it: "marketing agency"
+ * makes #DigitalMarketing related, not only #MarketingAgency. */
+const wordsOf = (phrase: string): string[] => [stem(phrase),
+  ...phrase.split(/[^\p{L}\p{N}]+/u).map(stem)
+    .filter((w) => w.length > 3 && !EMPTY.includes(w))];
+
 /** Whether a tag is about the client: its brand, its sector, a word of
  * its brief, or the UAE (the pack's three bands: broad, niche, brand). */
 export function related(tag: string, b: Basis): boolean {
   const t = stem(tag);
-  const known = [b.business, b.sector, ...(b.words ?? []), "uae", "dubai",
+  const known = [...[b.business, b.sector, ...(b.words ?? [])]
+    .flatMap(wordsOf), "uae", "dubai",
     "abudhabi", "sharjah", "ajman", "rak", "fujairah", "ummalquwain",
     "الإمارات", "دبي", "أبوظبي", "الشارقة"].map(stem).filter(
     (k) => k.length > 2);
@@ -68,4 +78,14 @@ export function checkHashtags(tags: readonly string[] | undefined,
       + "this business, its sector or the UAE.");
   }
   return faults.length ? { ok: false, faults } : { ok: true, tags: list };
+}
+
+/** The tags that stand, after the last try: a bad, double or surplus
+ * tag is left out, never the whole post held for it (4yx). */
+export function keptHashtags(tags: readonly string[] | undefined,
+  platform: string, b: Basis): Verdict {
+  const good = (tags ?? []).map(tidy).filter((t, i, all) =>
+    all.findIndex((x) => x.toLowerCase() === t.toLowerCase()) === i
+    && checkHashtags([t], platform, b).ok);
+  return checkHashtags(good.slice(0, limitOf(platform)), platform, b);
 }

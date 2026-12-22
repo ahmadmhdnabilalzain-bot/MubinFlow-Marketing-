@@ -18,6 +18,10 @@ const store = new AsyncLocalStorage();
 /** Runs `fn` as the making of one piece: { order, piece, runsDir }. */
 export const inPiece = (ctx, fn) => store.run({ ...ctx, seen: {} }, fn);
 
+/** Runs `fn` as the making of one step of an order's site: { order,
+ * artifact, runsDir }. */
+export const inStep = (ctx, fn) => store.run({ ...ctx, seen: {} }, fn);
+
 /** The seat whose work a generation of this kind is. */
 const seatOf = (kind) => (kind === 'social' ? 'copywriter'
   : 'media-generation');
@@ -49,18 +53,37 @@ function claim(dirs, name, body) {
 
 const said = (v) => typeof v === 'string' && v.trim() !== '';
 
+const oneStep = (e, step) => e.artifact === step.artifact
+  && e.version === step.version && e.step === step.step
+  && e.agent === step.agent;
+/** The owner lifted the hold for named pieces of an order, not for one
+ * review (4yv): a retry or a crash does not need their word again. Each
+ * use is still filed. */
+const itsPiece = (e, step) => Array.isArray(e.pieces)
+  && e.pieces.some((p) => step.artifact === `social-piece-${p}`);
+/** The same for named steps of an order's site ("allow all", 4yq). */
+const itsStep = (e, step) => Array.isArray(e.artifacts)
+  && e.artifacts.includes(step.artifact);
+
 const names = (e, step) => e?.lifted_by === 'owner' && said(e.date)
   && said(e.words) && e.order === step.order
-  && e.artifact === step.artifact && e.version === step.version
-  && e.step === step.step && e.agent === step.agent;
+  && (oneStep(e, step) || itsPiece(e, step) || itsStep(e, step));
+
+/** True when the owner's lift opens the generations of this step. */
+export const stepLifted = (cfg, order, artifact, root) =>
+  (cfg.reviewHold?.lifts ?? []).some((e) => Array.isArray(e.artifacts)
+    && names(e, { order, artifact }) && ledgerSays(e.ledger, e.words, root));
 
 /** Claims the lift for the running generation, as { ledger, words }, or
  * null when it stays held. */
 export function claimGeneration(cfg, job, root) {
   const ctx = store.getStore();
   if (!ctx) return null;
-  const step = { order: ctx.order, artifact: `social-piece-${ctx.piece}`,
-    step: stepOf(ctx, job.kind), agent: seatOf(job.kind) };
+  // a job may name its own step and seat (the order's design agent)
+  const kind = job.liftStep ?? job.kind;
+  const step = { order: ctx.order,
+    artifact: ctx.artifact ?? `social-piece-${ctx.piece}`,
+    step: stepOf(ctx, kind), agent: job.seat ?? seatOf(kind) };
   const stem = `${step.artifact}-${step.step}`;
   // one order id names one folder: no path of its own
   if (!/^[\w-]+$/.test(ctx.order)) return null;

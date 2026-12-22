@@ -63,7 +63,8 @@
   {
    "why": "the loop itself",
    "files": [
-    "tools/lib/gen-loop.mjs"
+    "tools/lib/gen-loop.mjs",
+    "tools/lib/gen-loop-plan.mjs"
    ]
   },
   {

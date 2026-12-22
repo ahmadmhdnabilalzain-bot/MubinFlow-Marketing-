@@ -1,12 +1,14 @@
 // Writing the month and making one piece of it (LEDGER 4wm, 4wr). The
 // month writer serves the whole set, the script-first plan and the
 // one-at-a-time order; `k` holds the doors of social-order-seams.mjs.
+import path from 'node:path';
 import { inParallel } from './parallel.mjs';
 import { PARALLEL } from './social-order-form.mjs';
 import { gateCopy, postingDays } from './social-order-text.mjs';
 import { seedLines, winnersOf } from './social-winners.mjs';
 import { peopleFrames } from './social-order-design.mjs';
 import { jobDir } from './social-pictures.mjs';
+import { keptAnswer } from './social-order-terms.mjs';
 import { formWords, mixOf, slotsOf } from
   '../../packages/worker-service/src/social-calendar.ts';
 
@@ -30,6 +32,9 @@ function earlierLines(k, c, o, n) {
     const was = k.saidBefore(c, o, `p${i}`);
     const caption = was?.caption?.en;
     const head = was?.design?.copy?.en?.headline;
+    const idea = was?.campaign?.idea;
+    if (idea) said.push(`The campaign idea, already chosen: ${
+      JSON.stringify(idea)}. Every piece carries it.`);
     if (caption) said.push(`Piece ${i} of this set said: ${
       JSON.stringify(caption)}${head ? `, under the headline ${
       JSON.stringify(head)}` : ''}. Keep its one idea, from a new angle.`);
@@ -51,9 +56,15 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   const { days, forms } = asked(n, at, firstDay, mix, one);
   const notes = [...(one ? earlierLines(k, c, o, one.n) : []),
     ...(one?.comments ?? []).map(noteLine)];
-  const ws = await k.door('social-write', 'copywriter', c, o,
-    async () => k.agents.write(await k.briefOf(c, o), days, k.platform,
-      await k.catFor(c, o), [...seedLines(win), ...notes], forms));
+  const brief = await k.briefOf(c, o);
+  const seeds = [...seedLines(win), ...notes];
+  const ask = async () => k.door('social-write', 'copywriter', c, o,
+    async () => k.agents.write(brief, days, k.platform,
+      await k.catFor(c, o), seeds, forms));
+  // one piece at a time, a run that stopped later keeps its words
+  const ws = one ? await keptAnswer(path.join(jobDir(k.jobsRoot,
+    k.jobOf(o)), 'words', `${c}-${o}-p${one.n + 1}.json`),
+  { brief, days, forms, seeds, platform: k.platform }, ask) : await ask();
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => k.tagged(c, o, await k.designed(c, o,
       await k.vetted(c, o, await k.fresh(c, o, gateCopy(w0),

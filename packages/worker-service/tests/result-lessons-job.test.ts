@@ -52,6 +52,7 @@ const withDoors = (r: ReturnType<typeof rig>, sector = "dates") => ({
   ...r.e, host: { run: {}, ports: { store: { get: async (_c: string,
     k: string) => k === "profile" ? { ok: true, record: { sector } }
     : { ok: false }, acquireRunLease: async () => ({ ok: true }),
+    renewRunLease: async () => ({ ok: true }),
   releaseRunLease: async () => ({ ok: true }) } } } }) as never as typeof r.e;
 
 async function adsMonth(r: ReturnType<typeof rig>) {

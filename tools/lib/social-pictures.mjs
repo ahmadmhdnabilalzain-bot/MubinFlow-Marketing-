@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { premake } from './pre-make.mjs';
+import { config, premake } from './pre-make.mjs';
 
 export const ENDPOINT = 'google/nano-banana-3';
 // A prompt is English and a picture holds no text of any language.
@@ -91,8 +91,13 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   ...d }) {
   // the pre-make gate (4tp, 4tr) is asked first: while visual making is
   // paused no call is made, not even the Sonnet draft
+  // the checklist is asked of the written prompt, inside the loop, which
+  // puts the guideline files in front of the writer of it (4tn)
+  const { guidelinesOf } = await import('./plan-guidelines.mjs');
+  const checklist = guidelinesOf(d.premake ?? config()).files;
   const refused = premake({ kind: 'pictures', madeBy: 'gateway',
-    inputs: [], prompt }, d.premake ? { config: d.premake } : {});
+    inputs: [], prompt, checklist }, d.premake ? { config: d.premake }
+    : {});
   if (refused.length) return { ok: false, rule: refused[0].rule,
     why: `picture making is refused (${refused[0].rule}): `
       + `${refused[0].why}; a labelled stand-in is used` };
@@ -117,6 +122,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     };
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
+      planCheck: d.planCheck,
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
     { config: d.config,

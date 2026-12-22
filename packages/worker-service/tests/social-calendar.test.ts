@@ -7,7 +7,7 @@ import {
   addDays, earliestFirstDay, firstDayFault, floorOf, formOf, gulfDay,
   gulfInstant, HOUR, planMonth, slotsOf, WINDOWS,
 } from "../src/social-calendar";
-import { checkHashtags, limitOf } from "../src/social-hashtags";
+import { checkHashtags, keptHashtags, limitOf } from "../src/social-hashtags";
 import {
   ALERT_HOURS, capacityOf, deadlineOf, progressOf, queueMonth, workOf,
 } from "../src/social-window";
@@ -258,5 +258,23 @@ describe("capacity before payment", () => {
       expect(c.why).toMatch(/100 units of work ahead/);
       expect(c.why).toMatch(/5 working days after it is ready/);
     }
+  });
+});
+
+describe("a bad hashtag never holds a post (22 December)", () => {
+  const shop = { business: "MubinFlow - Marketing",
+    sector: "marketing agency" };
+  it("knows a word of the sector in a tag", () => {
+    expect(checkHashtags(["#DigitalMarketing", "#UAE"], "instagram",
+      shop).ok).toBe(true);
+    expect(checkHashtags(["#agencylife"], "instagram", shop).ok)
+      .toBe(false);
+  });
+  it("leaves out what is banned, double, unrelated or too many", () => {
+    expect(keptHashtags(["#UAE", "#uae", "#viral", "#cryptocars",
+      "#DubaiMarketing", "#marketing", "#mubinflow"], "linkedin", shop))
+      .toEqual({ ok: true, tags: ["#UAE", "#DubaiMarketing",
+        "#marketing"] });
+    expect(keptHashtags(["#viral"], "instagram", shop).ok).toBe(false);
   });
 });

@@ -55,3 +55,22 @@ test('claim rules, the offer and the brand colours are pointed at', () => {
     assert.match(g, new RegExp('`' + k + '`'));
   }
 });
+
+test('each form shows the craft in other trades, none to copy, and no '
+  + 'family is named', () => {
+  for (const [form, trade] of [['a post (kind post)', /dental/],
+    ['a carousel (kind carousel)', /facilities/],
+    ['a reel with `motion` (kind reel)', /car wash/],
+    ['a reel with a generated `film` (kind reel)', /florist/]]) {
+    assert.match(forms(form), trade);
+    assert.match(forms(form), /copy no line, subject or picture/);
+  }
+  assert.match(forms('a post (kind post)'), /leave `family`/);
+});
+
+test('with filed facts the writer must give the idea and its reason', () => {
+  const g = guidesFor([], { facts: { audience: [] } });
+  assert.match(g, /"idea", "because"/);
+  assert.match(g, /when it holds none, claim none/);
+  assert.doesNotMatch(guidesFor([], {}), /"because"/);
+});

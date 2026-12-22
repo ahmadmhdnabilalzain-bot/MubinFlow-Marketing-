@@ -118,6 +118,7 @@ test('the engine holds a made step: no message, no second run',
       host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
         store: { get: async () => ({ ok: false }),
           acquireRunLease: async () => ({ ok: true }),
+          renewRunLease: async () => ({ ok: true }),
           releaseRunLease: async () => ({ ok: true }) } } } };
     const row = { id: 'website-order', every: 'order', hour: 0, what: '' };
     const tick = (at) => orderJobs(e, row, 'c', at, 'Asia/Dubai');
