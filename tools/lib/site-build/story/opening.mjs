@@ -1,0 +1,23 @@
+// A product page's own first screen, where its story files one: screens
+// the home page did not show, large beside the signed words.
+import { tagOf } from '../html.mjs';
+import { label, name } from '../pages/opening.mjs';
+import { shot, shown } from './shot.mjs';
+
+/** `o`: { p, lead, lang, acts, story } */
+export function storyOpening(o) {
+  const [h1, ...rest] = o.lead;
+  const lede = rest.find((n) => n.k === 'p');
+  const own = o.story.cover.own;
+  const desk = shot(shown(o.story, own.desk, o.lang), { alt: h1.t,
+    eager: true, cls: 'sty-desk',
+    sizes: '(min-width: 64rem) 55vw, 100vw' });
+  const phone = own.phone ? `<div class="sty-phone">${shot(shown(o.story,
+    own.phone, o.lang), { alt: h1.t, eager: true,
+    sizes: '(min-width: 64rem) 14vw, 40vw' })}</div>` : '';
+  return `<section class="hero st sty-own">\n<div class="sty-side">\n${
+    name(o.p, o.lang)}\n${tagOf(h1)}\n${lede ? tagOf(lede, 'lede') : ''
+  }\n<div class="acts">${o.acts}</div>\n</div>\n<div class="sty-b">\n<div `
+    + `class="sty-set">${desk}${phone}</div>\n${label(o.p, o.lang)}\n</div>`
+    + `\n</section>`;
+}

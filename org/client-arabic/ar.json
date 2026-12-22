@@ -1246,5 +1246,10 @@
       "كل رقم هنا هو ما أبلغ عنه Google Search Console. لا شيء ",
       "مقدَّر."
     ]
-  }
+  },
+ "site-story": {
+  "claim": "مطالبة",
+  "client": "عميل",
+  "company": "شركة"
+ }
 }

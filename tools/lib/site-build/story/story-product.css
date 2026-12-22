@@ -1,0 +1,32 @@
+/* A product page with a story: its last word is the same accent scene. */
+.pp-end{background:var(--accent);color:var(--accent-ink);border:0;
+padding-block:clamp(4rem,9vw,7rem);justify-content:center;
+flex-direction:column;text-align:center}
+.pp-end .pp-name{color:var(--accent-ink);font-size:clamp(1.75rem,4vw,3rem)}
+.pp-end .pp-live i{background:var(--accent-ink)}
+.pp-end .btn{background:var(--accent-ink);color:var(--paper);
+border-color:var(--accent-ink)}
+.pp-end :focus-visible{outline-color:var(--accent-ink)}
+.sty-own{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+align-items:center;overflow:clip;
+padding:clamp(2.5rem,6dvh,5rem) var(--edge) 5rem;
+background:radial-gradient(60% 55% at 72% 55%,
+color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%)}
+.sty-own::before{content:none}
+.sty-own h1{font-size:clamp(2.5rem,5vw,5rem);line-height:1.04;margin:0;
+text-wrap:balance}
+html[lang=ar] .sty-own h1{font-size:clamp(2.25rem,4.4vw,4.25rem);
+line-height:1.35}
+.sty-side{display:flex;flex-direction:column;align-items:flex-start;
+gap:1.25rem}
+.sty-side>*{margin:0}
+.sty-side .btn{text-align:center;justify-content:center}
+.sty-own .sty-set{padding-block-end:3rem}
+.sty-own .pp-demo{margin-block-start:1rem}
+@media(min-width:64rem){
+.sty-own{grid-template-columns:5fr 7fr;column-gap:4rem;
+min-block-size:min(46rem,calc(100dvh - 5rem))}
+.sty-own .sty-desk{transform:perspective(1800px) rotateY(-9deg)}
+html[dir=rtl] .sty-own .sty-desk{transform:perspective(1800px)
+rotateY(9deg)}
+}

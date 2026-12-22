@@ -31,6 +31,8 @@ import { withWording } from '../client-wording.mjs';
 import { filedOf } from './blocks/filed.mjs';
 import { directionOf } from './blocks/direction.mjs';
 import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
+import { filedStories, prepareStories, storyFaults }
+  from './story/file.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -150,6 +152,10 @@ export async function buildSite(d) {
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])], base.captures);
+  const stories = filedStories(base.captures);
+  const unfiled = storyFaults(stories);
+  if (unfiled.length) return { ok: false, code: 'failed', faults: unfiled };
+  base.stories = await prepareStories(d.out, stories);
   base.filed = filedOf(d.order, d.read);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;

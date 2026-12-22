@@ -1,0 +1,190 @@
+/* The sections under the first screen. */
+.sty-sec{padding:clamp(4.5rem,9vw,8rem) var(--edge);position:relative;
+overflow-x:clip}
+.sty-light{background:var(--paper);color:var(--deep);
+--muted:color-mix(in srgb,var(--deep) 72%,var(--paper));
+--line:color-mix(in srgb,var(--deep) 18%,var(--paper));
+--ink-on:var(--deep)}
+.sty-light :is(h2,h3){color:var(--deep)}
+.sty-light :focus-visible{outline-color:var(--deep)}
+.sty-warm{background:radial-gradient(60% 70% at 82% 30%,
+color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+var(--raised)}
+.sty-words{display:grid;gap:1.5rem;max-inline-size:80rem;
+margin:0 auto 3.5rem}
+.sty-words h2{font-size:clamp(2.1rem,4.4vw,4rem);margin:0}
+html[lang=en] .sty-words h2{letter-spacing:-.03em}
+.sty-words p{color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.3rem);
+margin:0 0 1rem;max-inline-size:40em}
+.sty-words a{text-decoration:none}
+@media(min-width:64rem){
+.sty-words{grid-template-columns:5fr 6fr;column-gap:4rem;align-items:start}
+}
+/* one record: the switch, then both readers side by side */
+.sty-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
+margin-block-end:2.5rem}
+.sty-switch label{position:relative;display:inline-flex;cursor:pointer;
+min-block-size:48px;min-inline-size:6rem}
+.sty-switch input{position:absolute;inset:0;inline-size:100%;
+block-size:100%;margin:0;opacity:0;cursor:pointer}
+.sty-switch span{display:inline-flex;align-items:center;flex:1;
+justify-content:center;padding:4px 24px;border-radius:99px;
+border:1px solid var(--line);font-weight:600}
+.sty-switch input:checked+span{background:var(--deep);color:var(--paper);
+border-color:var(--deep)}
+.sty-switch input:focus-visible+span{outline:3px solid var(--deep);
+outline-offset:3px}
+/* the three stand in one cell, so the page keeps its height */
+.sty-panels{display:grid;max-inline-size:86rem;margin-inline:auto}
+.sty-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);
+gap:2.5rem;visibility:hidden}
+.sty-rec:has(#rec-claim:checked) .p-claim,
+.sty-rec:has(#rec-person:checked) .p-person,
+.sty-rec:has(#rec-company:checked) .p-company{visibility:visible}
+@supports not selector(:has(a)){
+.sty-panel{grid-area:auto;visibility:visible}
+}
+.sty-view{margin:0;display:flex;flex-direction:column;gap:1.25rem;
+min-inline-size:0}
+.sty-view figcaption{color:var(--muted);max-inline-size:30em;
+font-size:1.05rem}
+.sty-wide .sty-glass{overflow:hidden;border-radius:16px;direction:ltr;
+background:#f4f6f8;box-shadow:var(--lift-high)}
+.sty-mine .sty-glass{max-inline-size:19rem;margin-inline:auto;
+inline-size:100%}
+.sty-mine .sty-glass>.sty-shot{border:9px solid #05070a;border-radius:32px;
+overflow:hidden;box-shadow:var(--lift)}
+.sty-ring{position:absolute;border:3px solid #10151c;border-radius:8px;
+box-shadow:0 0 0 5px var(--accent);margin-block-start:-8px;
+margin-inline-start:-8px;padding:4px 8px;box-sizing:content-box}
+@media(max-width:39.99rem){
+.sty-wide .sty-glass{aspect-ratio:1}
+.sty-wide .sty-shot{inline-size:240%;max-inline-size:none;
+margin-inline-start:var(--zx);margin-block-start:var(--zy)}
+}
+@media(min-width:64rem){
+.sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
+align-items:center}
+}
+@media(prefers-reduced-motion:no-preference){
+/* both sides light on the same beat, each time a record is chosen */
+.sty-rec:has(#rec-claim:checked) .p-claim .sty-ring,
+.sty-rec:has(#rec-person:checked) .p-person .sty-ring,
+.sty-rec:has(#rec-company:checked) .p-company .sty-ring{
+animation:sty-ping 1.4s .3s ease-out 3}
+}
+@keyframes sty-ping{0%{box-shadow:0 0 0 4px var(--accent),
+0 0 0 4px var(--accent)}70%,100%{box-shadow:0 0 0 5px var(--accent),
+0 0 0 26px transparent}}
+/* a flow: its steps in a row the reader swipes, or walks by scrolling */
+.sty-flow .sty-words{margin-block-end:2.5rem}
+.sty-run{overflow-x:auto;scroll-snap-type:x mandatory;container-type:
+inline-size;min-inline-size:0;padding-block:.5rem 1.5rem}
+.sty-run ol{display:flex;gap:2rem;margin:0;padding:0 .25rem;
+list-style:none;inline-size:max-content}
+.sty-run li{scroll-snap-align:start;inline-size:min(72vw,19rem);
+display:flex;flex-direction:column;gap:1rem}
+.sty-run .sty-hand,.sty-shelf .sty-hand,.sty-moment .sty-hand{
+aspect-ratio:390/780}
+.sty-num{display:inline-grid;place-items:center;inline-size:2.5rem;
+block-size:2.5rem;border-radius:99px;background:var(--accent);
+color:var(--accent-ink);font-weight:700}
+/* a wide screen shows every step at once when nothing walks them */
+@media(min-width:64rem){
+.sty-run ol{inline-size:auto}
+.sty-run li{flex:1;min-inline-size:0;inline-size:auto}
+}
+@media(min-width:64rem) and (min-height:40rem)
+and (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-flow{view-timeline:--flow block;block-size:calc(var(--steps)*70dvh);
+padding-block:0;overflow:visible}
+.sty-pin{position:sticky;inset-block-start:0;block-size:100dvh;
+overflow:clip;display:grid;grid-template-columns:4fr 7fr;column-gap:3rem;
+align-items:center;align-content:center}
+.sty-flow .sty-words{display:block;margin:0}
+.sty-flow .sty-words h2{margin-block-end:1.5rem}
+.sty-flow .sty-run{overflow:visible;grid-column:2;grid-row:1/span 2}
+.sty-flow .sty-run ol{inline-size:max-content}
+.sty-flow .sty-run li{flex:none;inline-size:min(24rem,calc((100dvh - 10rem)/2))}
+.sty-flow .sty-run ol{animation:sty-walk linear both;
+animation-timeline:--flow;animation-range:contain 4% contain 96%}
+html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
+.sty-flow .sty-note{grid-column:1}
+}
+}
+@keyframes sty-walk{to{transform:translateX(min(0px,calc(100cqi - 100%)))}}
+@keyframes sty-walk-back{to{transform:translateX(max(0px,
+calc(100% - 100cqi)))}}
+/* one screen, part by part */
+.sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
+.sty-on-phone{display:none}
+.sty-thread .sty-note,.sty-rec .sty-note{text-align:center}
+.sty-lit .sty-ring{border-color:var(--accent);box-shadow:0 0 0 4px
+color-mix(in srgb,var(--accent) 45%,transparent);margin-block-start:-4px;
+margin-inline-start:-4px;padding:0}
+@media(max-width:39.99rem){
+.sty-twin .sty-on-desk{display:none}
+.sty-twin .sty-on-phone{display:inline}
+.sty-twin .sty-desk{max-inline-size:22rem;margin-inline:auto;
+border-radius:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-lit .sty-ring{animation:sty-light linear both;
+animation-timeline:view();animation-range:
+cover calc(18% + var(--n)*9%) cover calc(27% + var(--n)*9%)}
+.sty-lit .sty-desk{animation:sty-flat linear both;animation-timeline:view();
+animation-range:entry 0% cover 40%}
+}
+}
+@keyframes sty-light{from{opacity:0;scale:1.08}}
+@keyframes sty-flat{from{transform:perspective(1600px) rotateX(14deg)
+scale(.94)}to{transform:perspective(1600px) rotateX(0)}}
+/* further screens, and a product's moment on the home page */
+.sty-shelf ul,.sty-moment ul{display:flex;gap:2rem;overflow-x:auto;
+scroll-snap-type:x mandatory;list-style:none;margin:0 auto 1.5rem;
+padding:0 .5rem 2rem;max-inline-size:72rem}
+.sty-shelf li,.sty-moment li{flex:0 0 min(70vw,19rem);
+scroll-snap-align:center}
+.sty-shelf .sty-note,.sty-moment .sty-note{text-align:center}
+@media(min-width:64rem){
+.sty-shelf ul,.sty-moment ul{display:grid;overflow:visible;
+grid-template-columns:repeat(3,minmax(0,19rem));
+justify-content:center;column-gap:4rem;align-items:start}
+.sty-shelf li:nth-child(2),.sty-moment li:nth-child(2){
+margin-block-start:4rem}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-shelf li,.sty-moment li{animation:sty-up linear both;
+animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+}
+.sty-moment h2{font-size:clamp(1.9rem,3.2vw,3rem)}
+.sty-moment h2 .st-live{display:flex;margin:.75rem 0 0}
+/* the last scene */
+.sty-end{background:var(--accent);color:var(--accent-ink);
+padding:clamp(5rem,11vw,10rem) var(--edge);text-align:center}
+.sty-end h2{font-size:clamp(2.6rem,7.4vw,7rem);margin:0 auto 4rem;
+max-inline-size:12em;line-height:1.02}
+html[lang=en] .sty-end h2{letter-spacing:-.035em}
+html[lang=ar] .sty-end h2{line-height:1.35}
+.sty-end p.sty-answer{font-size:clamp(1.05rem,1.6vw,1.35rem);
+max-inline-size:44em;margin:-2rem auto 4rem}
+.sty-end ul{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+list-style:none;margin:0 auto;padding:0;max-inline-size:72rem;
+text-align:start}
+.sty-end li{display:flex;flex-direction:column;align-items:flex-start;
+gap:1rem;border-block-start:2px solid var(--accent-ink);
+padding-block-start:1.5rem}
+.sty-end p,.sty-end .st-name{color:var(--accent-ink);margin:0}
+.sty-end .st-name{font-size:1.35rem;font-weight:700}
+.sty-end li p:not(.st-name){font-size:1.15rem;flex:1}
+.sty-end .st-live i{background:var(--accent-ink)}
+.sty-end .btn{background:var(--accent-ink);color:var(--paper);
+border-color:var(--accent-ink);text-align:center;justify-content:center}
+.sty-end :focus-visible{outline-color:var(--accent-ink)}
+@media(min-width:48rem){
+.sty-end ul{grid-template-columns:1fr 1fr;column-gap:4rem}
+}

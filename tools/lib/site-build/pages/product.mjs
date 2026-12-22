@@ -12,6 +12,8 @@ import { panel, screenIn, whole } from './panel.mjs';
 import { tooWide } from './type-size.mjs';
 import { wordsOf } from './words-of.mjs';
 import { productOf } from './product-facts.mjs';
+import { partFor } from '../story/parts.mjs';
+import { storyOpening } from '../story/opening.mjs';
 
 /** The scene compositions, in turn, each page its own; a section with
  * two screens always sets them as an offset pair, three as a row. */
@@ -146,10 +148,15 @@ export function productBody(page, lang, ctx, linkOf) {
   // the English copy pairs them, so both languages match
   const at = placed(p, page.doc.en.sections);
   const opening = p.window ? appWindow : desk;
-  return [opening({ p, lead: doc.lead, lang, ctx, acts, ids: at.opening }),
-    ...doc.sections.map((nodes, i) => listed(nodes, page.doc.en.sections[i],
-      { i, lang, ctx }) ?? scene({ nodes, ids: at.scenes[i], i, p, lang,
-      ctx })),
+  const story = ctx.stories?.[p.name];
+  const told = { lang, name: p.name, note: p.note[lang] };
+  const said = { p, lead: doc.lead, lang, ctx, acts, story };
+  return [story?.cover?.own ? storyOpening(said)
+    : opening({ ...said, ids: at.opening }),
+    ...doc.sections.map((nodes, i) => partFor(story,
+      page.doc.en.sections[i][0].t, nodes, told)
+      ?? listed(nodes, page.doc.en.sections[i], { i, lang, ctx })
+      ?? scene({ nodes, ids: at.scenes[i], i, p, lang, ctx })),
     questions(page.copy.faq, lang), closing(p, lang, acts)]
     .filter(Boolean).join('\n');
 }

@@ -1,0 +1,35 @@
+{
+ "product": "MubinFlow - Marketing",
+ "cover": {
+  "desk": "marketing-concepts",
+  "phones": [
+   "marketing-approvals-phone"
+  ],
+  "more": [
+   "marketing-dashboard-phone",
+   "marketing-results-phone",
+   "marketing-order-timeline-phone"
+  ],
+  "own": {
+   "desk": "marketing-content-calendar",
+   "phone": "marketing-approvals-phone"
+  }
+ },
+ "flow": {
+  "answers": "Content calendar and creative concepts",
+  "steps": [
+   "marketing-concepts-phone",
+   "marketing-approvals-phone",
+   "marketing-content-calendar-phone",
+   "marketing-results-phone"
+  ]
+ },
+ "shelf": {
+  "answers": "What does the marketing system cover?",
+  "screens": [
+   "marketing-dashboard-phone",
+   "marketing-order-timeline-phone",
+   "marketing-content-calendar-phone"
+  ]
+ }
+}
