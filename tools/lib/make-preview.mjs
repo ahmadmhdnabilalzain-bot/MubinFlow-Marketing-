@@ -107,7 +107,8 @@ async function factsOf(w, order, opts, deps, model) {
 async function safely(c, i, d, one) {
   try { return await one(c, i, d); } catch (e) {
     return { concept: c.id, headline: c.headline, outcome: 'held',
-      rounds: 1, reasons: [`the call failed: ${String(e.message)}`], costUsd: 0 };
+      rounds: 1, costUsd: 0,
+      reasons: [`the call failed: ${String(e.message)}`] };
   }
 }
 

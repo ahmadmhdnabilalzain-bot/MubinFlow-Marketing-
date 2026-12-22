@@ -50,7 +50,8 @@ const faultsOf = (f, sent) => (a) => list(a.lines).flatMap((
   const line = was && { ...was, en: en ?? was.en };
   if (!line) return [`${id}: is not a line of this part`];
   if (!ARABIC.test(ar ?? '')) return [`${id}: has no Arabic line`];
-  return [...(line.en === was.en ? [] : [...faultLines(copyFaults({ [id]: line.en }, f)),
+  return [...(line.en === was.en ? [] : [
+      ...faultLines(copyFaults({ [id]: line.en }, f)),
       ...resultFaults(f, line.en).map((r) => `${id}: ${r.fault}`)]),
     ...faultLines(copyFaults({ [id]: ar }, f)),
     ...pairedFaults([line], [{ id, ar }], f.client)];

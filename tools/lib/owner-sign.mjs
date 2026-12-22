@@ -120,7 +120,8 @@ export function viaFlow(args) {
       const ok = !err && lines.some((l) =>
         /^(SIGNED|CONFIRMED|RETURNED)/.test(l));
       resolve({ ok, lines: ok || lines.length > 0 ? lines
-        : [`REFUSED the step did not run: ${String(errOut || err?.message)}`] });
+        : ['REFUSED the step did not run: '
+          + String(errOut || err?.message)] });
     });
   });
 }

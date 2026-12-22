@@ -165,7 +165,7 @@ export async function councilInput(order, opts) {
     orderContext: `${leadersContext()}${orderContext(order,
       { rework: Boolean(scope.rework) })}`,
     ...(signed?.websiteStudy && !scope.rework ? { websiteStudy: text(
-      signed.websiteStudy).slice(0, 30_000) } : {}),
+      signed.websiteStudy) } : {}),
     statements: own5, ...scope,
     ...(suiteRecordOf(order) ? { suiteRecord: suiteRecordOf(order) } : {}),
     core: marketingReadCouncilCore(root, { sector: sector.slice(0, 2000),

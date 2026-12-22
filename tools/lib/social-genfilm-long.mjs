@@ -7,7 +7,8 @@
 // starts on its own, a video for each shot, a chained shot waiting for
 // the shot before it. The spend of the film is estimated before anything
 // is made and recorded on the piece; no spend stops it (4ys). Nothing
-// here calls fal; the media-gen code is loaded on demand under tsx (as the ports).
+// here calls fal; the media-gen code is loaded on demand under tsx (as
+// the ports).
 import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
 import { LIMITS, MUSIC_MICROS, RATE, filmRefusal, fitSeconds, planShots,
   priceOf }

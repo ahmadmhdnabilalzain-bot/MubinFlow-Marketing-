@@ -1,5 +1,6 @@
 // website-brief, built from the signed brief, its amendments and the
-// picked concept (W-SITE-DOCS). Code writes it, every line whole. A figure no signed document states reads
+// picked concept (W-SITE-DOCS). Code writes it, every
+// line whole. A figure no signed document states reads
 // "not given" with its reason: none is filled in.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { pageRows } from './site-rows.mjs';

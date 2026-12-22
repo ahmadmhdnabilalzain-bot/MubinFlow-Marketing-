@@ -10,7 +10,8 @@ export const openBlocking = (envelope) => list(envelope.ledger)
 
 const RULES = 'A reviewer returned a document and it has been rebuilt. '
   + 'For each point, say in one whole sentence (aim at most 280 '
-  + 'characters) what the new document now holds about it. Claim nothing it does not '
+  + 'characters) what the new document now holds about it. Claim nothing '
+  + 'it does not '
   + 'hold; where it does nothing, say "Not changed" and why. Answer one '
   + 'JSON object {"answers":[{"point","done"}]}.';
 
