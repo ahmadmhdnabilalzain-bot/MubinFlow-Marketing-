@@ -743,8 +743,9 @@
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "A one-at-a-time mode for the owner's test order: a",
-   "piece waits for approval or comments before the next."
+   "The one-at-a-time mode is built (social-one-by-one.test). Still",
+   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
+   "and the owner's order opened with oneByOne."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"
