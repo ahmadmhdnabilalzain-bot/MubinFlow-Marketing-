@@ -7,7 +7,7 @@ background:linear-gradient(transparent,
 color-mix(in srgb,var(--bg) 88%,transparent) 45%,var(--bg))}
 .blk-bento .bk-lead{color:var(--ink)}
 .blk-bento .bk-own{order:0;inset:var(--pad) var(--pad) 30% var(--pad);
-margin:0;border-radius:12px;box-shadow:0 40px 80px -20px #000a}
+margin:0;border-radius:12px;box-shadow:var(--bk-lift)}
 .blk-bento .bk-lead{min-height:34rem}
 .blk-bento .bk-lead h3{font-size:clamp(3rem,6.4vw,6rem);}
 @media(min-width:56rem){

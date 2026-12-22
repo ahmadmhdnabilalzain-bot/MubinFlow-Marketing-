@@ -13,7 +13,7 @@ border-radius:var(--bk-r) var(--bk-r) 0 0}
 @media(min-width:48rem){
 .blk-compare .bk-shot{margin:0}
 .blk-compare thead tr>:last-child,.blk-compare tbody tr>:last-child{
-box-shadow:0 30px 50px -20px #000c}}
+box-shadow:var(--bk-lift)}}
 @media(max-width:47.99rem){
 .blk-compare .bk-shot{aspect-ratio:4/3}
 .blk-compare table{margin-block-start:-2rem}}

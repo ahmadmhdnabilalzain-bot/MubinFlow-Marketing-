@@ -3,8 +3,7 @@
 border-radius:var(--bk-r)}
 .blk-object .bk-ghost,.blk-object .bk-edge,.blk-object .bk-base{display:none}
 .blk-object img,.blk-object .bk-solid{border-radius:8px}
-.blk-object img{box-shadow:0 50px 80px -40px
-color-mix(in srgb,var(--ink) 55%,transparent)}
+.blk-object img{box-shadow:var(--bk-lift)}
 .blk-object .bk-facts li{border-block-start:1px solid var(--ink);
 font-size:1.6rem}
 @media(min-width:64rem){

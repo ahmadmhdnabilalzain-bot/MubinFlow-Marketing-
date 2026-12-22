@@ -4,5 +4,5 @@
 border-radius:var(--bk-r)}
 .blk-pricing .bk-on{background:var(--accent);color:var(--accent-ink);
 padding-block:clamp(3rem,6vw,5rem);
-box-shadow:0 50px 90px -30px color-mix(in srgb,var(--accent) 55%,#000)}
+box-shadow:var(--bk-lift)}
 .blk-pricing .bk-on :is(h3,.bk-price,.bk-per,li){color:var(--accent-ink)}

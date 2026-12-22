@@ -2,6 +2,8 @@
 // phone and desktop, into lab/w-blocks/. Also reads paint time, layout
 // shift and sideways scroll. No model is called.
 //   node tools/live/site-blocks-shoot.mjs [id,id] [--look night]
+//     [--dir cinematic] [--widths 390,1440] [--out dir] [--photos]
+//     [--frames]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -29,24 +31,37 @@ for(const e of l.getEntries())if(!e.hadRecentInput)window.__c+=e.value})
 
 // --frames: motion on, the screen as a visitor sees it part way through
 const frames = args.includes('--frames');
+// six places down the block, from its first edge in to its last word
 async function framesOf(page, id, lang, w) {
-  const at = await page.$eval(`.blk-${id}`, (e) => [e.getBoundingClientRect()
-    .top + scrollY, e.offsetHeight]);
-  for (const [i, f] of [0.12, 0.45, 0.78].entries()) {
-    await page.evaluate((y) => scrollTo(0, y), at[0] + at[1] * f - 300);
-    await page.waitForTimeout(700);
+  const [top, high, seen] = await page.$eval(`.blk-${id}`, (e) => [
+    e.getBoundingClientRect().top + scrollY, e.offsetHeight, innerHeight]);
+  const from = top - seen * 0.7;
+  const to = Math.max(top, top + high - seen * 0.6);
+  for (let i = 0; i < 6; i += 1) {
+    await page.evaluate((y) => scrollTo(0, y), from + (to - from) * i / 5);
+    await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(out,
-      `${id}-${dir3}-${lang}-${w}-frame${i + 1}.jpg`), type: 'jpeg',
-    quality: 70 });
+      `${id}-${dir3}-${lang}-${w}-f${i}.jpg`), type: 'jpeg', quality: 60 });
   }
 }
 
 const report = [];
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shoot-'));
-const built = await buildBlocks(dir, { look,
-  ids: ids.filter((i) => i !== 'footer'), direction: dir3, harden: true,
-   system: { footer: 'index' }, pages: true,
-  ...JSON.parse(flag('--extra') ?? '{}') });
+const asked = { look, ids: ids.filter((i) => i !== 'footer'), direction: dir3,
+  harden: true, system: { footer: 'index' }, pages: true,
+  ...JSON.parse(flag('--extra') ?? '{}') };
+let built = await buildBlocks(dir, asked);
+// --photos: a filed picture for every tile, from the repository's own
+// product posters, to judge the layouts as they look with pictures
+const POSTERS = ['bottle', 'phone', 'lantern'].map((n) => new URL(
+  `../../skills/web-developer/templates/blender-products-starter/public/`
+  + `posters/${n}.jpg`, import.meta.url).pathname);
+if (built.ok && args.includes('--photos')) {
+  const tiles = Object.fromEntries(built.shots.map((s, i) => [s.id,
+    POSTERS[i % POSTERS.length]]));
+  fs.rmSync(built.out, { recursive: true, force: true });
+  built = await buildBlocks(dir, { ...asked, tiles });
+}
 if (!built.ok) throw new Error(JSON.stringify(built.faults));
 const server = await serve(built.out);
 const browser = await launchQa();
@@ -72,7 +87,7 @@ for (const lang of ['en', 'ar']) {
     report.push({ lang, width: w, ...facts });
     for (const id of ids) {
       const el = await page.$(id === 'footer' ? '.bk-foot' : `.blk-${id}`);
-      if (el && frames) await framesOf(page, id, lang, w);
+      if (el && frames && id !== "footer") await framesOf(page, id, lang, w);
       else if (el) await el.screenshot({ path: path.join(out,
         `${id}-${dir3}-${lang}-${w}.jpg`), type: 'jpeg', quality: 72 });
     }

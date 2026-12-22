@@ -10,7 +10,7 @@ border-radius:0;border-block-end-color:var(--accent)}
 .blk-switch .bk-pic{border-radius:var(--bk-r);aspect-ratio:4/3}
 .blk-switch ul{background:var(--raised);border-radius:var(--bk-r);
 margin-block-start:-3rem;margin-inline:1rem;position:relative;
-box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
+box-shadow:var(--bk-lift)}
 @media(min-width:56rem){
 .blk-switch .bk-panels>div{grid-template-columns:repeat(12,minmax(0,1fr));
 align-items:center;min-height:0}

@@ -6,6 +6,17 @@
 .blk-story .bk-story:not(.bk-bare){grid-template-columns:5fr 7fr}
 .blk-story .bk-story:not(.bk-bare) .bk-pin{grid-column:2;grid-row:1}
 .blk-story .bk-story:not(.bk-bare) .bk-chapters{grid-column:1;grid-row:1}}
-@media(min-width:60rem) and (min-height:44rem){
+@media(min-width:60rem){
 .blk-story .bk-bare .bk-pic{grid-column:1}
 .blk-story .bk-bare li::before,.blk-story .bk-bare .bk-say{grid-column:2}}
+/* the screen mounted like a print, whole, never cut */
+.blk-story .bk-story:not(.bk-bare) .bk-slab{aspect-ratio:auto;
+padding:clamp(1rem,2.5vw,2.25rem);background:var(--raised);
+box-shadow:var(--bk-lift)}
+.blk-story .bk-story:not(.bk-bare) .bk-slab img{height:auto;display:block;
+aspect-ratio:16/10}
+.blk-story li::before{font-family:var(--mf-display);
+font-size:clamp(5rem,11vw,10rem);color:transparent;
+-webkit-text-stroke:2px var(--accent-text)}
+.blk-story li p{font-size:1.4rem;color:var(--ink)}
+html[lang=en] .blk-story li::before{line-height:1}

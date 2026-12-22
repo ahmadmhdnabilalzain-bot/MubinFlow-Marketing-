@@ -2,7 +2,8 @@
    --dir turns a sideways movement round on an Arabic page. */
 :root{--dir:1}
 html[dir=rtl]{--dir:-1}
-.blk{--pad:clamp(1.25rem,3vw,2.5rem)}
+.blk{--pad:clamp(1.25rem,3vw,2.5rem);
+--bk-lift:0 40px 70px -40px color-mix(in srgb,var(--accent) 55%,transparent)}
 .bk-head{display:grid;gap:1.25rem;margin-block-end:clamp(2.5rem,6vw,5rem)}
 .bk-head h2{font-size:clamp(2.4rem,6.4vw,5.5rem);margin:0;max-width:16ch;
 line-height:1.02}

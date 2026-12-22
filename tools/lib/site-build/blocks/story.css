@@ -26,12 +26,11 @@ aspect-ratio:16/10}
 .blk-story .bk-bare .bk-say{order:3;padding:0 var(--pad) var(--pad)}
 .blk-story .bk-bare h3{font-size:clamp(2.2rem,4.4vw,4rem)}
 .blk-story .bk-bare li p{color:var(--ink);font-size:1.3rem}
-/* sheets gather only on a screen with room to read a whole one */
-@media(min-width:60rem) and (min-height:44rem){
-.blk-story .bk-bare li{position:sticky;grid-template-columns:1fr 1fr;
-grid-template-rows:auto 1fr;min-height:30rem;
-inset-block-start:calc(1rem + var(--i) * 3.25rem);
-margin-block-end:4rem;border-block-start:2px solid var(--accent)}
+/* with room, a sheet is words beside its picture */
+@media(min-width:60rem){
+.blk-story .bk-bare li{grid-template-columns:1fr 1fr;
+grid-template-rows:auto 1fr;min-height:24rem;
+border-block-start:2px solid var(--accent)}
 .blk-story .bk-bare .bk-pic{grid-column:2;grid-row:1/3;aspect-ratio:auto}
 .blk-story .bk-bare li::before,.blk-story .bk-bare .bk-say{grid-column:1}}
 @media(min-width:60rem){
@@ -49,6 +48,11 @@ animation-timeline:--bk-story;animation-range:contain}
 animation-timeline:--bk-story;animation-range:contain}
 .blk-story .bk-bar i{animation:bk-fill both cubic-bezier(0,0,1,1);
 animation-timeline:--bk-story;animation-range:contain}}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-story .bk-bare li{animation:bk-sheet both ease-out;
+animation-timeline:view();animation-range:entry 0% entry 60%}}}
+@keyframes bk-sheet{from{transform:translateY(3rem)}}
 @keyframes bk-fill{from{transform:scaleX(0)}}
 @keyframes bk-turn{
 0%{transform:rotateY(calc(var(--dir) * 16deg)) rotateX(6deg) scale(.94)}

@@ -35,7 +35,9 @@ export const blockFits = (id, nodes, given) => Boolean(contentOf(id, nodes,
 export function blockSection(id, nodes, p) {
   const data = contentOf(id, nodes, p);
   const how = DIRECTIONS.includes(p.direction) ? p.direction : 'precision';
-  return `<section class="sec blk blk-${id} bk-c-${how}" id="s${p.n}">\n`
+  // a block none of whose tiles has a picture is set in type (type.css)
+  const type = p.pics?.some(Boolean) ? '' : ' bk-type';
+  return `<section class="sec blk blk-${id} bk-c-${how}${type}" id="s${p.n}">\n`
     + `<div class="wrap">\n${BLOCKS[id].html(data, p)}\n</div>\n</section>`;
 }
 
@@ -62,10 +64,11 @@ export function blockCss(ids, theme, footer, direction = 'precision') {
   const type = direction === 'precision' ? [] : [':root{--mf-display:'
     + 'MfDisplay,MfDisplayAr,Inter,IBM Plex Sans Arabic,sans-serif}', TYPE];
   if (!used.length) return type.join('\n');
-  const comp = direction === 'precision' ? []
-    : used.map((id) => css(`${direction}/${id}`));
+  const comp = used.map((id) => new URL(`${direction}/${id}.css`,
+    import.meta.url)).filter((f) => fs.existsSync(f))
+    .map((f) => fs.readFileSync(f, 'utf8'));
   return [`:root{--bk-r:${cutOf(theme)};--accent-text:${theme.accentText}}`,
-    css('common'), ...used.map(css), ...type, ...comp].join('\n');
+    css('common'), ...used.map(css), ...type, ...comp, css('type')].join('\n');
 }
 
 /** The rules a page plan is told, one line per block it may use. */

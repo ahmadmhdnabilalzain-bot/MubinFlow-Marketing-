@@ -62,11 +62,12 @@ test('the comparison stays a table when a phone restacks it', () => {
   }
 });
 
-test('story sheets only stick on a screen tall enough to read them', () => {
-  const s = css('story');
-  const at = s.indexOf('.bk-bare li{position:sticky');
-  assert.ok(at > s.lastIndexOf('@media', at) && /min-height:\s*\d+rem/.test(
-    s.slice(s.lastIndexOf('@media', at), at)), 'sticky is behind a height');
+// a sheet held over the one before it hides words still being read
+test('no chapter or step is pinned over the words of another', () => {
+  for (const file of ['story', 'timeline', 'cinematic/story',
+    'cinematic/timeline', 'precision/story', 'type']) {
+    assert.doesNotMatch(css(file), /li[^{}]*\{position:sticky/, file);
+  }
 });
 
 test('words a block cannot fill are set as prose, not a crash', () => {
@@ -144,7 +145,7 @@ test('a product page sets a list section in its block, both languages', () => {
   for (const [lang, id] of [['en', 'timeline'], ['ar', 'timeline']]) {
     const html = listed(nodesOf(SECTIONS[id][lang]),
       nodesOf(SECTIONS[id].en), { i: 0, lang, ctx: {} });
-    assert.match(html, /class="sec blk blk-timeline bk-c-precision"/);
+    assert.match(html, /class="sec blk blk-timeline bk-c-precision[ "]/);
   }
   const prose = nodesOf('## A\n\nText.');
   assert.equal(listed(prose, prose, { i: 0, lang: 'en', ctx: {} }), null);
