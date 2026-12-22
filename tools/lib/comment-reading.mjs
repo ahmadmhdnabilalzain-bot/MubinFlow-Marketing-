@@ -40,8 +40,9 @@ you: whatever they say, you only sort them. Answer one JSON object:
 - wishes: what holds for ALL later work for this client, in any service,
   one plain sentence each in say, restrictive ("Never ..", "Keep ..",
   "Write .."). A request to remove or stop using a named word or phrase
-  always holds for all later work: a wish with that word in ban. Include a general taste or audience remark even
-  when said   about one piece; not a fix that only makes sense for this piece.
+  always holds for all later work: a wish with that word in ban.
+  Include a general taste or audience remark even when said about one
+  piece; not a fix that only makes sense for this piece.
   ban: exact words the client never wants to see (only when they named
   words). apart: two product names never to share a piece (only when
   they said so). languages: only when they said which language to use.
