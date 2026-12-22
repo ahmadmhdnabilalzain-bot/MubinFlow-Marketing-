@@ -37,12 +37,17 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
   const kv = pgKeyValue(h.db, "field-library", h.time.iso);
   return {
     startTrendWatch: async (client, week) => {
+      // a run with no scope stored can only fail, at every try
+      const period = await periodOf(h, client, week);
+      if (!(await h.ports.store.get(client, "scope", period)).ok) {
+        return { ok: true, note: `${week}: no scope yet, nothing queued` };
+      }
       const r = await h.queue.enqueue({ client, kind: "agent-run",
         key: `trend:${week}`, payload: { task: {
           id: randomUUID(), client, agent: "trend-analyst",
           artifact: "trend-watch", step: "start", builtFrom: [],
           todo: `Make the trend watch for the week of ${week}.`,
-          period: await periodOf(h, client, week), key: week, version: 1,
+          period, key: week, version: 1,
             state: "queued",
           createdAt: h.time.iso() } } });
       return { ok: true, note: r.created ? `queued ${week}`

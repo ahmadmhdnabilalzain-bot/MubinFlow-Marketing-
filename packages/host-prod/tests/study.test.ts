@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { marketingFixture } from "@payroll/marketing/marketing";
 import { serviceJobs } from "../src";
 import { CLIENT, freshDb, host } from "./kit";
 
@@ -7,6 +8,10 @@ describe("the trend watch and the rivals' study", () => {
     const db = await freshDb();
     const h = await host(db);
     const j = serviceJobs(h);
+    const scope = { ...marketingFixture("scope"), client: CLIENT,
+      period: "2026-12-07-1d" };
+    expect((await h.ports.store.create(CLIENT, "scope", scope as never)).ok)
+      .toBe(true);
     const a: any = await j.startTrendWatch(CLIENT, "2026-12-07");
     const b: any = await j.startTrendWatch(CLIENT, "2026-12-07");
     expect(a.ok && b.ok).toBe(true);
@@ -16,6 +21,15 @@ describe("the trend watch and the rivals' study", () => {
     const task = (r.rows[0]!.payload as any).task;
     expect(task).toMatchObject({ agent: "trend-analyst",
       artifact: "trend-watch", period: "2026-12-07-1d" });
+    await h.close();
+  });
+  it("queues no run that would fail for want of a scope", async () => {
+    const db = await freshDb();
+    const h = await host(db);
+    const a = await serviceJobs(h).startTrendWatch(CLIENT, "2026-12-07");
+    expect(a).toMatchObject({ ok: true });
+    const r = await db.query("select 1 from queue_units");
+    expect(r.rows).toHaveLength(0);
     await h.close();
   });
   it("answers with what it has, never 'not connected' (WL-3)", async () => {
