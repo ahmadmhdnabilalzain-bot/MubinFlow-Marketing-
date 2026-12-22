@@ -127,6 +127,12 @@ test('4he: the quote flow reads the stored study, not a search', () => {
   assert.ok(onb.order.includes('proposal'));
   assert.ok(onb.artifacts['cost-model'].feeds.includes('proposal'),
     'the costing feeds the proposal');
+  const needs = onb.artifacts.proposal.needs.map(
+    (n) => `${n.artifact}:${n.status}`);
+  assert.ok(needs.includes('cost-model:signed-off'),
+    'the proposal waits for the signed costing');
+  const at = (a) => onb.order.indexOf(a);
+  assert.ok(at('cost-model') < at('proposal'), 'costing comes first');
 });
 
 test('4hl: a study part may be a list of lines', () => {

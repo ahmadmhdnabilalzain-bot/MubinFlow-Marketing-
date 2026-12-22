@@ -1,11 +1,13 @@
 // The creative director's sign-off of a concept the director's review has
 // approved, filed by the flow's own `step` with no hand in between
 // (LEDGER 4ld, 4yg). A missing, held or changes-asked review signs
-// nothing (4ua): the order waits and says why.
+// nothing (4ua), nor does a concept changed since its review: the order
+// waits and says why.
 import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
+import { markOf } from './make-util.mjs';
 import { verdictOf } from './make-rules.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
 
@@ -30,7 +32,12 @@ export async function signConcept({ file, flow }) {
       + `director's approved review (verdict: ${verdict ?? 'none'})`);
   }
   const doc = path.resolve(made.files[0]);
-  const { version } = JSON.parse(textOf(doc)).envelope;
+  const text = textOf(doc);
+  if (made.docMark !== markOf(text)) {
+    return fail('not-connected', `${ART}: the concept changed since its `
+      + 'review; it is not signed');
+  }
+  const { version } = JSON.parse(text).envelope;
   const recFile = path.join(docsDir(file), `${ART}-sign-off.json`);
   fs.writeFileSync(recFile, JSON.stringify(directorSignOff(order, made, {
     version, model: /^Model: (\S+)\s*$/m.exec(review)?.[1] }), null, 2));

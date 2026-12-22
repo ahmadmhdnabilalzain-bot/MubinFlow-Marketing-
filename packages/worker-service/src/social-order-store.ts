@@ -30,7 +30,7 @@ const key = (c: string, o: string) => `${c}/${o}`;
 /** Opens an order: the brief is not yet confirmed and nothing is paid. */
 export async function openSocialOrder(r: ServiceRecords, o: {
   client: string; order: string; business: string; count: number;
-  regulated: boolean;
+  regulated: boolean; oneByOne?: boolean;
   /** The package's per-month mix (org/packages.json, 4wm). */
   perPeriod?: NonNullable<SocialFacts["perPeriod"]> }) {
   const was = await r.get<FactsRecord>("social-facts", key(o.client,
@@ -121,7 +121,7 @@ export { ordersOf as socialOrdersOf };
 /** What the order needs of the product beyond its records. */
 export type SocialSeams = Pick<SocialOrderPorts, "makeSet" | "senior"
   | "repair" | "revise" | "deliver" | "makePlan" | "makeVideo"
-  | "checkScript" | "attachFile">;
+  | "checkScript" | "attachFile" | "makeNext">;
 
 /** The ports of the job, over records, with the seams injected. */
 export function recordsPorts(r: ServiceRecords, s: SocialSeams):

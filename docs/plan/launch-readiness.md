@@ -297,3 +297,10 @@ entry and intake checks. Logo, social content, SEO and scheduling fail
 the chat entry; scheduling also fails the intake path. The chat code
 starts every chat as "website" and the chat page looks for a website
 order only. The test turns green when U1 lands.
+
+## Rival gate (LEDGER 4sl)
+
+A service launches when it takes real money. A live Stripe key is
+refused while any launch service has an open or building rival row
+(`packages/pay-stripe/src/launch-gate.ts`); test keys are unaffected.
+`node tools/rival-gaps-index.mjs` rewrites the list of what is open.

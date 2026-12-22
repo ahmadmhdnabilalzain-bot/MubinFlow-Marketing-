@@ -110,24 +110,6 @@
   "due": "2026-12-23"
  },
  {
-  "id": "4he",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "Stored study is read, not searched (rivals.test). Still open: the",
-   "proposal needs [] and sits before the costing in onboarding.json.",
-   "Not closable by a worker: needing the costing makes a cycle for a",
-   "client who came by a proposal (client-brief needsWhen proposal;",
-   "cost-model needs generation-plan and production-plan, which need",
-   "client-brief). The lead decides how that client is modelled.",
-   "Next: FIX-PROPOSAL-COST: lead ruling in the brief"
-  ],
-  "files": [
-   "tools/rivals.test.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4hl",
   "grade": "partial",
   "unit": "U04",
@@ -386,9 +368,9 @@
   "grade": "partial",
   "unit": "w-g-ledger",
   "plan": [
-   "Retention days and kept copies are tested. The library",
-   "screen by month, platform and kind is absent: no 'library'",
-   "in apps/web/src."
+   "Data side done: marketingLibrary lists by month, platform and",
+   "kind (packages/marketing library.test). Still open: the screen,",
+   "whose look comes from our own design agents."
   ],
   "files": [
    "packages/contract/tests/marketing-product-kept.test.ts",
@@ -513,39 +495,6 @@
   "unit": "app-directions",
   "plan": "judge shots against the owner's two mock-ups",
   "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4si",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "owner-path acceptance run per rule; done gate in ledger-map",
-  "files": [
-   "org/ledger-map"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sj",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "reports name the real-phone gap; WebKit and mobile Chromium runs",
-  "files": [
-   "org/ledger-map"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sl",
-  "grade": "missing",
-  "unit": "launch-gate",
-  "plan": "per-service rival gate in launch-readiness; blind side-by-side",
-  "files": [
-   "docs/plan/launch-readiness.md"
-  ],
   "due": "2026-12-22",
   "added": "2026-12-20"
  },
@@ -682,17 +631,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vr",
-  "grade": "partial",
-  "unit": "W-ARABIC-GATE",
-  "plan": "arabic-gate runs under withScope('arabic-gate'), capped USD 15",
-  "files": [
-   "tools/lib/judging-hold.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4vs",
   "grade": "partial",
   "unit": "W-INVOICE-DESIGN",
@@ -794,8 +732,9 @@
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "A one-at-a-time mode for the owner's test order: a",
-   "piece waits for approval or comments before the next."
+   "The one-at-a-time mode is built (social-one-by-one.test). Still",
+   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
+   "and the owner's order opened with oneByOne."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"

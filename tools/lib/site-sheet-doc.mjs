@@ -16,7 +16,7 @@ const FORMATS = [
   ['date', '21/12/2026', 'Day, month, year'],
   ['time', '14:30', '24-hour clock, UAE time'],
   ['price', 'No price is shown', 'Prices are not published'],
-  ['phone', '+971 4 000 0000', 'Country code first'],
+  ['phone', '+971 then the number', 'Country code first'],
   ['percentage', '50%', 'Figure then sign'],
   ['unit', '5 km', 'Figure then unit']];
 
@@ -48,14 +48,26 @@ export async function headlineAr(ctx, f) {
   return line.ar;
 }
 
+/** A line with no claim, addressed in the plural: the sheet's sample. */
+const SAMPLE = { ar: 'أرسلوا طلبكم عبر النموذج.',
+  en: 'Send your request through the form.' };
+
+async function sampleLine(ctx) {
+  const [line] = await gateOnce(ctx, 'sheet-sample',
+    [{ id: 'sample', ar: SAMPLE.ar, en: SAMPLE.en }]);
+  return line.ar;
+}
+
 export async function arabicSheet(order, f, ctx) {
   const names = [name('brand', f.client), ...f.live
     .filter((p) => p !== f.client).map((p) => name('product', p))];
   const body = { register: { channels: [{ channel: 'Website',
     register: 'msa', whereAndWhy: 'All pages: one register read by '
-      + 'every Arabic reader in the UAE.',
-    sampleLine: fit(await headlineAr(ctx, f), 300) }],
-  address: 'plural', addressRule: 'Speak to the business, plural.',
+      + 'every Arabic reader in the UAE. Sample line in English: '
+      + `"${SAMPLE.en}"`,
+    sampleLine: fit(await sampleLine(ctx), 300) }],
+  address: 'plural', addressRule: 'Speak to readers in the plural, which '
+    + 'covers a mixed audience; never to one man or one woman.',
   greetingsAndOccasions: 'No greeting or occasion line on the site.' },
   namesAndTerms: names,
   numbersAndFormats: { digits: 'western', digitsRule:
@@ -73,6 +85,8 @@ export async function arabicSheet(order, f, ctx) {
     'You confirm the names on your page.', onlyTheirReaderCanSettle:
     ['Whether any name should also have an Arabic form'] } };
   return { document: { envelope: envelopeOf('arabic-brand-sheet', order,
-    [openItem('Confirm that the names stay in Latin letters.')],
+    [openItem('Confirm that the names stay in Latin letters.'),
+      openItem('Social and e-mail are not in this order: their register is '
+        + 'set when ordered.', 'arabic-editor')],
     f.versions), body } };
 }

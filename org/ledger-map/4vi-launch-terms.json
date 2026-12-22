@@ -95,11 +95,12 @@
  {
   "id": "4vr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/judging-hold.test.mjs"
+   "tools/arabic-gate-scope.test.mjs: the gate's scope only",
+   "tools/arabic-gate-uncapped.test.mjs: no money cap stops a Claude call"
   ],
-  "why": "scope arabic-gate lifted; code scope added by W-ARABIC-GATE"
+  "why": "scope lifted; the USD 15 cap is superseded by 4ui, 4ys"
  },
  {
   "id": "4vs",

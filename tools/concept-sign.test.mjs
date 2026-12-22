@@ -7,13 +7,14 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { signConcept } from './lib/concept-sign.mjs';
 import { cardExpandStep } from './lib/card-expand-step.mjs';
+import { markOf } from './lib/make-util.mjs';
 
 function order(verdict, extra = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sign-'));
   fs.mkdirSync(path.join(dir, 'docs'));
   const at = (n) => path.join(dir, 'docs', n);
-  fs.writeFileSync(at('website-concept.json'),
-    JSON.stringify({ envelope: { version: 2 }, body: {} }));
+  const concept = JSON.stringify({ envelope: { version: 2 }, body: {} });
+  fs.writeFileSync(at('website-concept.json'), concept);
   if (verdict) {
     fs.writeFileSync(at('review.md'), `VERDICT: ${verdict}\nLooked at it.`
       + '\n\n---\n\nFiles sent\nModel: m-1\nCost: USD 0\n');
@@ -22,6 +23,7 @@ function order(verdict, extra = {}) {
   fs.writeFileSync(file, JSON.stringify({ orderVersion: 1, signed: [],
     records: [{ artifact: 'website-concept', role: 'creative-director',
       kind: 'make', round: 1, files: [at('website-concept.json')],
+      docMark: markOf(concept),
       reviewFile: at('review.md'), reviewFiles: [at('review.md')] }],
     ...extra }));
   return file;
@@ -84,4 +86,15 @@ test('an owner hold on judging is a wait with its reason', async () => {
       + 'by the owner (4oj)') } });
   assert.equal(got.code, 'not-connected');
   assert.match(got.message, /held by the owner \(4oj\)/);
+});
+
+test('a concept changed after its review is never signed', async () => {
+  const file = order('approved'); const seen = [];
+  fs.writeFileSync(path.join(path.dirname(file), 'docs',
+    'website-concept.json'),
+  JSON.stringify({ envelope: { version: 3 }, body: {} }));
+  const got = await signConcept({ file, flow: flow(seen) });
+  assert.equal(got.code, 'not-connected');
+  assert.match(got.message, /changed since its review/);
+  assert.equal(seen.length, 0);
 });
