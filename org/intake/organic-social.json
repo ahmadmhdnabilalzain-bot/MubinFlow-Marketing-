@@ -79,7 +79,7 @@
     {
      "id": "buyer",
      "field": "buyer",
-     "required": true,
+     "required": false,
      "source": [
       "social-media-manager/playbooks/",
       "competitor-and-benchmark-watch.md"
@@ -92,7 +92,7 @@
     {
      "id": "today",
      "field": "today",
-     "required": true,
+     "required": false,
      "source": [
       "social-media-manager/playbooks/",
       "competitor-and-benchmark-watch.md"
@@ -105,7 +105,7 @@
     {
      "id": "annoys",
      "field": "annoys",
-     "required": true,
+     "required": false,
      "source": [
       "social-media-manager/playbooks/",
       "competitor-and-benchmark-watch.md"
@@ -117,7 +117,7 @@
     {
      "id": "proof",
      "field": "proof",
-     "required": true,
+     "required": false,
      "source": [
       "social-media-manager/playbooks/",
       "competitor-and-benchmark-watch.md"
@@ -130,7 +130,7 @@
     {
      "id": "notReady",
      "field": "notReady",
-     "required": true,
+     "required": false,
      "source": [
       "social-media-manager/playbooks/",
       "competitor-and-benchmark-watch.md"
