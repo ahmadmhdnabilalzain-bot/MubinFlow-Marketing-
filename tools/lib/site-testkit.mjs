@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { partSaid } from './site-standins-parts.mjs';
+
 const contract = await import('../../packages/contract/src/index.ts');
 export const AR = 'حدّثنا عن نشاطك التجاري';
 const words = (w, n) => Array(n).fill(w).join(' ');
@@ -36,6 +38,9 @@ export function ctxOf(cacheDir, die = null) {
     calls.push(step);
     if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
     if (step === 'contact-form-ar') return formSaid(task);
+    if (/^(faq|home)-/.test(step)) {
+      return JSON.stringify(partSaid(step, task));
+    }
     const home = task.startsWith('Page "Home"');
     if (step.endsWith('-ar')) return JSON.stringify({
       arabic: AR_PAGE(home ? AR : 'اتصل'), gloss: 'Cakes for events',

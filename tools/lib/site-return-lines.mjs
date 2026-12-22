@@ -8,7 +8,7 @@ import { listed } from './site-copy-points.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
-const MAX = 300;
+const MAX = 600;
 
 /** Each part as [id, { en, ar }], in the field's own objects. */
 export const LINES_OF = {
@@ -18,6 +18,11 @@ export const LINES_OF = {
     ...s.menu.map((m, i) => [`menu-${i + 1}`, m])],
   turns: (turns) => turns.map((t, i) => [`turn-${i + 1}`, t.line]),
   contactForm: (form) => Object.entries(form),
+  home: (h) => [['about-heading', h.about.heading],
+    ['about-text', h.about.text], ['closing', h.closing.heading],
+    ...h.products.map((p, i) => [`line-${i + 1}`, p.line])],
+  faq: (faq) => faq.flatMap((x, i) => [[`q-${i + 1}`, x.question],
+    [`a-${i + 1}`, x.answer]]),
 };
 
 const RULES = 'A reviewer returned these lines of a UAE business website. '
@@ -37,12 +42,13 @@ const faultsOf = (f, sent) => (a) => list(a.lines).flatMap(({ id, ar }) => {
 
 /** The revised lines of one part as a gate group, and `build`, which
  * gives the field back with the gate's lines in it. */
-export async function revisedLines(ctx, f, part, field, points, version) {
+export async function revisedLines(ctx, f, part, field, points, version,
+  key = part) {
   const copy = structuredClone(field);
   const sent = LINES_OF[part](copy)
     .map(([id, { en, ar }]) => ({ id, en, ar }));
   const a = await seatRepaired(ctx, { role: 'arabic-editor', system: RULES,
-    step: `revise-${part}-v${version}`, facts: f,
+    step: `revise-${key}-v${version}`, facts: f,
     task: `Points:\n${listed(points)}\n[LINES]\n${JSON.stringify(sent)}\n`
       + '[END LINES]' }, faultsOf(f, sent));
   const lines = sent.map((l) => ({ ...l,
@@ -53,7 +59,7 @@ export async function revisedLines(ctx, f, part, field, points, version) {
     }
     return copy;
   };
-  return { build, group: { key: part, step: part, lines,
+  return { build, group: { key, step: key, lines,
     check: (back) => faultsOf(f, sent)({ lines: back })
       .map((x) => x.fault) } };
 }

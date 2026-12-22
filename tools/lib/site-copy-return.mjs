@@ -7,12 +7,16 @@ import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { legalChanges } from './site-legal-offer.mjs';
+import { formFaults } from './site-contact-form.mjs';
 import { arabicLinesOf, gateGroups } from './site-gate-lines.mjs';
 import { framed } from './site-copy-doc.mjs';
+import { completed } from './site-copy-parts.mjs';
+import { withFixed } from './site-copy-fixed.mjs';
 import { glossesOf } from './site-copy-gloss.mjs';
 import { pointsOf, routed } from './site-copy-points.mjs';
 import { revisedPage, revisedRow } from './site-return-page.mjs';
 import { LINES_OF, revisedLines } from './site-return-lines.mjs';
+import { withRulePoints } from './site-return-faults.mjs';
 
 const KEPT = ['legalChanges', 'claimsList'];
 
@@ -27,12 +31,20 @@ async function revisions(ctx, f, body, of, version) {
   const pages = f.pages.map((name) => ({ name, row: body.pages
     .find((p) => p.path === slugOf(name)) }))
     .filter(({ row }) => row && of.get(row.path)?.length);
-  const parts = Object.keys(LINES_OF).filter((k) => of.get(k)?.length);
+  const parts = Object.keys(LINES_OF).filter((k) => body[k] && of.get(k)
+    ?.length).map((part) => ({ part, field: body[part], points: of.get(part),
+    key: part }));
+  const faqs = pages.filter(({ row }) => row.faq).map(({ row }) =>
+    ({ part: 'faq', field: row.faq, points: of.get(row.path),
+      key: `faq-${row.path.slice(1)}`, path: row.path }));
   const all = await Promise.allSettled([
     ...pages.map(({ name, row }) =>
       revisedPage(ctx, f, row, name, of.get(row.path), version)),
-    ...parts.map(async (part) => ({ part, ...await revisedLines(ctx, f,
-      part, body[part], of.get(part), version) }))]);
+    ...[...parts, ...faqs].map(async (x) => {
+      const done = await revisedLines(ctx, f, x.part, x.field, x.points,
+        version, x.key);
+      return { ...done, part: x.part, path: x.path };
+    })]);
   const bad = all.filter((d) => d.status === 'rejected');
   if (bad.length > 0) throw new Error(bad.map((b) => b.reason.message)
     .join(' | '));
@@ -51,10 +63,14 @@ async function applied(ctx, f, body, done, version) {
   const gloss = await glossesOf(ctx, f, stale, `gloss-v${version}`);
   const rows = new Map(pages.map((p) => [p.row.path, revisedRow(f, p,
     said.get(p.group.key), gloss.get(p.group.key))]));
+  const built = (d) => d.build(said.get(d.group.key));
+  const faq = new Map(done.filter((d) => d.path).map((d) =>
+    [d.path, built(d)]));
   return { ...body,
-    ...Object.fromEntries(done.filter((d) => d.part).map((d) =>
-      [d.part, d.build(said.get(d.group.key))])),
-    pages: body.pages.map((p) => rows.get(p.path) ?? p) };
+    ...Object.fromEntries(done.filter((d) => d.part && !d.path).map((d) =>
+      [d.part, built(d)])),
+    pages: body.pages.map((p) => ({ ...rows.get(p.path) ?? p,
+      ...(faq.has(p.path) ? { faq: faq.get(p.path) } : {}) })) };
 }
 
 const homeH1 = (body) => /^# (.+)$/m.exec(body.pages
@@ -88,13 +104,16 @@ export async function returnedCopy(order, given, before, seats) {
     headline: { ...given.concept.headline, ar } } };
   const { of, unplaced } = await routed(ctx, f, pointsOf(envelope),
     partsOf(body), version);
-  const done = await revisions(ctx, f, body, of, version);
-  const next = withHeadline(await applied(ctx, f, body, done, version));
+  const done = await revisions(ctx, f, body,
+    withRulePoints(f, body, of), version);
+  const revised = withHeadline(await applied(ctx, f, body, done, version));
+  const next = await completed(ctx, f, revised,
+    formFaults(f, revised).length > 0);
   const changes = await legalChanges(ctx, f);
   const { legalChanges: _old, ...rest } = next;
-  const document = framed(order, f, { ...rest,
+  const document = framed(order, f, withFixed(f, { ...rest,
     brief: briefOf(order, f, body, ctx),
-    ...(changes.length ? { legalChanges: changes } : {}) }, changes,
+    ...(changes.length ? { legalChanges: changes } : {}) }), changes,
   unplaced.map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
   return { document };
 }

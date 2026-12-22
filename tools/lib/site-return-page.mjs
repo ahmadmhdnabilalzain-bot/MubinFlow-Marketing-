@@ -19,7 +19,8 @@ export function answerOf(row) {
 }
 
 const AGAIN = 'This page was returned by its reviewers. Change only what '
-  + 'the points name and keep every other word as it is, in both '
+  + 'the points name, and what breaks a rule above, and keep every other '
+  + 'word as it is, in both '
   + 'languages. `arabic` keeps the English shape and addresses the reader '
   + 'in the plural. Answer one JSON object with the same keys as PREVIOUS.';
 

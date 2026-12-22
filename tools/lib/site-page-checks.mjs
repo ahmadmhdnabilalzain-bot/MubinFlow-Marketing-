@@ -7,6 +7,7 @@ import { copyFaults } from './site-copy-gates.mjs';
 import { sectionsOf, shapeFaults } from './site-copy-shape.mjs';
 import { headlineFaults } from './site-headline.mjs';
 import { missingLegal } from './site-legal.mjs';
+import { productFaults, productOf } from './site-product-page.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const AR_HEAD = { Vision: /^## .*رؤي/m };
@@ -70,6 +71,15 @@ const banFaults = (f, row) => copyFaults({ heading: row.heading,
   descriptionEn: row.seo?.descriptionEn,
   descriptionAr: row.seo?.descriptionAr }, f);
 
+/** The sections the page must hold beside its text. */
+function partFaults(f, name, row, body) {
+  const home = name.toLowerCase() === 'home';
+  return [...(productOf(f, name) && !row.faq ? [{ field: 'faq',
+    fault: 'the product page has no questions and answers' }] : []),
+  ...(home && list(f.products).length && !body.home ? [{ field: 'home',
+    fault: 'the home sections are missing' }] : [])];
+}
+
 /** Every fault of the finished copy; a legal text is the client's own. */
 export function copyDocFaults(f, body) {
   return list(f.pages).filter((p) => !LEGAL.test(p) && !missingLegal(f, p))
@@ -79,6 +89,8 @@ export function copyDocFaults(f, body) {
       return [...namedFaults(f, name, row), ...footerFaultsOf(f, name, row),
         ...actionFaults(f, name, row), ...goalFaults(name, row),
         ...countFaults(row.english), ...parity(name, row),
+        ...productFaults(f, name, row.english), ...partFaults(f, name, row,
+          body),
         ...(name.toLowerCase() === 'home'
           ? headlineFaults(f.concept?.headline?.ar, row.arabic) : []),
         ...banFaults(f, row)].map((x) =>

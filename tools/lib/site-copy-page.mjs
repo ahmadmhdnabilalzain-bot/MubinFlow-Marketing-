@@ -15,6 +15,8 @@ import {
 } from './site-cta.mjs';
 import { productOf } from './site-rows.mjs';
 import { headlineFaults } from './site-headline.mjs';
+import { productFaults, productTask } from './site-product-page.mjs';
+import { resultFaults } from './site-claims.mjs';
 
 export const ROLE = 'copywriter';
 export const RULES = 'Write website copy for a UAE business. Use only '
@@ -49,7 +51,7 @@ const footerFaults = (page, f, text) => (isHome(page)
     .map((l) => ({ field: 'english', fault: `omits "${l}"` })) : []);
 
 export const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
-  aboutRule(page, f)}${ctaRule(page, f)}\n${
+  aboutRule(page, f)}${productTask(f, page)}${ctaRule(page, f)}\n${
   SHAPE}\n\`english\` holds that whole text.`
   + `\nAnswer {"heading","english","ctaLabel",`
   + `"titleEn" (60),"descriptionEn" (160)}.`;
@@ -95,6 +97,8 @@ export function englishFaults(page, f) {
       out.push({ field: 'heading', fault: 'is not the picked headline' });
     }
     return [...out, ...sizeFaults(a), ...ctaFaults(page, f, a),
+      ...h1Faults(page, a.heading), ...productFaults(f, page, a.english),
+      ...resultFaults(f, a.english),
       ...footerFaults(page, f, a.english),
       ...namedFaults(f, page, { english: a.english }),
       ...countFaults(a.english),
@@ -102,6 +106,13 @@ export function englishFaults(page, f) {
         home: isHome(page) }).map((x) => ({ field: 'english', fault: x }))];
   };
 }
+
+/** A written page's H1 is short; the signed home headline is as signed. */
+export const H1_WORDS = 7;
+const wordsIn = (t) => String(t ?? '').trim().split(/\s+/).length;
+const h1Faults = (page, heading) => (!isHome(page)
+  && wordsIn(heading) > H1_WORDS ? [{ field: 'heading',
+    fault: `is over ${H1_WORDS} words` }] : []);
 
 const arabicShape = (page, en, text) => shapeFaults(text, {
   count: sectionsOf(en.english), home: isHome(page) });
@@ -111,6 +122,9 @@ const headline = (page, en, text) => (isHome(page)
 const engineFields = (f, en, a) => engineFaults(
   pageLines(en, a, LINES).lines,
   f.client).map((fault) => ({ field: engineFieldOf(fault), fault }));
+
+/** One Arabic term for one concept. */
+const QUOTE_SLIPS = /تسعيرة|تسعيرات|اقتباس|كوتيشن/;
 
 export const arabicFaults = (f, page, en) => (a) => {
   const out = copyFaults({ arabic: a.arabic, ctaLabelAr: a.ctaLabelAr,
@@ -124,6 +138,8 @@ export const arabicFaults = (f, page, en) => (a) => {
   }
   if (!/[\u0600-\u06FF]/.test(a.arabic ?? '')) out.push({ field: 'arabic',
     fault: 'holds no Arabic' });
+  if (QUOTE_SLIPS.test(a.arabic ?? '')) out.push({ field: 'arabic',
+    fault: 'calls a quote something else: the term is «عرض سعر»' });
   return [...out, ...sizeFaults(a), ...engineFields(f, en, a),
     ...namedFaults(f, page,
     { arabic: a.arabic }), ...footerFaultsOf(f, page, { arabic: a.arabic }),

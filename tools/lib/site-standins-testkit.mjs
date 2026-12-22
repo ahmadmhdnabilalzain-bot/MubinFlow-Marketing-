@@ -11,6 +11,9 @@ const SAMPLE = 'This is stand-in text that only shows the shape of the '
 const AR_BLOCK = Array(12).fill('نرحب بكم في صفحتنا.').join(' ');
 
 /** A page text in the shape the writer is told to keep. */
+import { partSaid } from './site-standins-parts.mjs';
+import { repaired, shortened } from './site-standins-repair.mjs';
+
 export const pageText = (h1, first, block, part) =>
   `# ${h1}\n\n${first ? `${first} ` : ''}${block}\n\n## ${part} one`
   + `\n\n${block}\n\n## ${part} two\n\n${block}`;
@@ -28,6 +31,7 @@ export function standInSeat(log, dieAt = null) {
       return json(screenAr(task));
     }
     if (step.startsWith('turns-')) return json(turnsSaid(step, task));
+    if (/^(faq|home)-/.test(step)) return json(partSaid(step, task));
     if (step.startsWith('route-')) return json(routesFor(task));
     if (step.startsWith('gloss')) return json(glossSaid(task));
     if (step.startsWith('revise-')) return json(revisedSaid(task));
@@ -41,6 +45,7 @@ export function standInSeat(log, dieAt = null) {
         'Section').replace('## Section one', `## ${task.match(
         /Hold a "## ([^"]+)"/)?.[1] ?? 'Section one'}`).replace(
         /(## Vision\n\n)/, '$1We aim higher. ')
+        .replace('## ', `${filedIn(task)}## `)
         + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
         ctaLabel: one ?? 'Send the form', ctaLabel2: two, titleEn: page,
         descriptionEn: `The ${page} page.` });
@@ -61,6 +66,12 @@ export function standInSeat(log, dieAt = null) {
       descriptionAr: ar });
   };
 }
+
+/** The filed line a product page is told to carry. */
+const filedIn = (task) => {
+  const said = /word for word: "([^"]+)"/.exec(task)?.[1];
+  return said ? `${said}\n\n` : '';
+};
 
 const buttonsOf = (task) => [...task.matchAll(
   /(?:is the button|, the button) "([^"]+)"/g)].map((m) => m[1]);
@@ -109,8 +120,12 @@ const glossSaid = (task) => ({ glosses: JSON.parse(task.slice(
   ({ key, gloss: 'A fixture line standing in.' })) });
 
 /** A page comes back as it was, and no line is changed. */
-const revisedSaid = (task) => (task.includes('[PREVIOUS]')
-  ? block(task, 'PREVIOUS') : { lines: [] });
+const revisedSaid = (task) => {
+  if (!task.includes('[PREVIOUS]')) return { lines: [] };
+  const previous = block(task, 'PREVIOUS');
+  return task.startsWith('Page "Home"') ? repaired(previous, task)
+    : repaired(shortened(previous), task);
+};
 
 const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])
   .map((p) => p.id);

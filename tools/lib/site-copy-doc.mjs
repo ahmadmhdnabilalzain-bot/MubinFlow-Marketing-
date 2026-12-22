@@ -4,9 +4,7 @@
 import { conceptOf } from './website-makers.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
-import { englishOfScreen, firstScreenDraft } from './site-first-screen.mjs';
-import { turnsDraft } from './site-turns.mjs';
-import { contactFormDraft } from './site-contact-form.mjs';
+import { englishOfScreen } from './site-first-screen.mjs';
 import { legalChanges, legalOpenItems } from './site-legal-offer.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL } from './site-facts.mjs';
@@ -19,6 +17,8 @@ import { sized } from './site-sentences.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { headlineAr } from './site-sheet-doc.mjs';
 import { glossesOf } from './site-copy-gloss.mjs';
+import { withFixed } from './site-copy-fixed.mjs';
+import { lineParts } from './site-copy-parts.mjs';
 import { actionsOn } from './site-cta.mjs';
 import {
   HOME_STEP, ROLE, RULES, arabicFaults, arabicTask, englishFaults,
@@ -38,7 +38,8 @@ async function writePage(ctx, f, name) {
 }
 
 /** Which field of the page each legal label becomes. */
-const LABEL = { title: 'titleAr', cta: 'ctaLabelAr', notice: 'arabic' };
+const LABEL = { title: 'titleAr', cta: 'ctaLabelAr', notice: 'arabic',
+  description: 'descriptionAr' };
 
 /** Every label sent comes back, and meets an ordinary page's rules. */
 const labelFaults = (f, sent) => (back) => {
@@ -103,21 +104,12 @@ async function briefOf(ctx, f) {
       address: 'Plural, to the business.' } };
 }
 
-/** The first screen, the tour lines and the form, in one gate call. */
-async function screensAndTurns(ctx, f, concept, h1) {
-  const parts = [await firstScreenDraft(ctx, f, concept, h1),
-    await turnsDraft(ctx, f, concept), await contactFormDraft(ctx, f)];
-  const said = await gateGroups(ctx, 'website-copy-screens',
-    parts.filter(Boolean).map((p) => p.group));
-  return parts.map((p) => p?.build(said.get(p.group.key)));
-}
-
 /** The body in its envelope, with what still waits for the client. */
 export function framed(order, f, body, changes, extra = []) {
   const items = [
     ...f.pages.filter((p) => missingLegal(f, p)).map(legalItem),
     ...f.pages.filter((p) => englishOnly(f, p)).map(arabicItem),
-    ...legalOpenItems(changes), ...extra];
+    ...legalOpenItems(f, changes), ...extra];
   const envelope = envelopeOf('website-copy', order,
     items.map((x) => openItem(x)), f.versions);
   return { envelope: { ...envelope, handOff: [{ to: 'web-developer',
@@ -149,11 +141,14 @@ export async function websiteCopy(order, given, seats) {
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
   const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
     ?? '')?.[1];
-  const [screen, turns, form] = await screensAndTurns(ctx, f, concept, h1);
+  const { screen, turns, form, home, faqs } = await lineParts(ctx, f,
+    concept, h1);
   const changes = await legalChanges(ctx, f);
   const brief = { ...await briefOf(ctx, f),
     ...copyRecord(order, f, rivalsOf(order), ctx.gateRecords) };
-  const body = { brief, pages,
+  const body = { brief, pages: pages.map((p) => (faqs.has(p.path)
+    ? { ...p, faq: faqs.get(p.path) } : p)),
+    ...(home ? { home } : {}),
     ...(turns ? { turns } : {}),
     ...(screen ? { firstScreen: screen } : {}),
     ...(form ? { contactForm: form } : {}),
@@ -161,5 +156,5 @@ export async function websiteCopy(order, given, seats) {
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
-  return { document: framed(order, f, body, changes) };
+  return { document: framed(order, f, withFixed(f, body), changes) };
 }
