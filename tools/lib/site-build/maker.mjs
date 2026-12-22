@@ -17,6 +17,7 @@ import { gateRounds } from './gate-rounds.mjs';
 import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
+import { composedFaults, isComposed } from './pages/index.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -116,16 +117,19 @@ export async function buildSite(d) {
     words: await uiWords(d.order.legalName ?? brand),
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }) };
-  if (base.first) base.screens = await cropScreens(out, base.screens,
+  if (base.first) base.screens = await cropScreens(d.out, base.screens,
     base.first.groups.flatMap((g) => g.screens));
   const bad = [...linkFaults(base),
     ...(base.first ? stageFaults(base.first, plan.languages) : []),
+    ...composedFaults(plan.pages, base, plan.languages),
     ...copyFaults(plan.pages, d.textCheck),
     ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
     conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };
   const deps = { ask: d.ask, cache: d.cache };
+  // a page composed in code needs no page plan from a seat
+  c.composed = (page) => isComposed(page, base);
   const design = await designOf(c, plan, deps);
   const units = [design.system, ...design.pages];
   const cost = units.reduce((n, u) => n + u.cost, 0);

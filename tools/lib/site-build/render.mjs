@@ -9,6 +9,7 @@ import { legalBody } from './legal.mjs';
 import { stageClose, stageHero, stageTurns, stageWhat }
   from './stage.mjs';
 import { vars } from './theme.mjs';
+import { composed } from './pages/index.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
@@ -108,6 +109,8 @@ function footer(page, lang, ctx) {
 function body(page, lang, plan, ctx) {
   const doc = page.doc[lang];
   if (page.legal) return legalBody(doc);
+  const made = composed(page, lang, ctx, (d) => linkOf(d, lang, ctx));
+  if (made) return made.body;
   const acts = actionsOf(page, lang, ctx);
   // a screen is shown once on a page: repeated it reads as filler, and
   // the image step decides how a file loads once, by its name
@@ -158,6 +161,7 @@ export function renderPage(page, lang, plan, ctx) {
   const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
     page.key === 'home' && ctx.first ? fs.readFileSync(STAGE, 'utf8') : '',
+    composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
     ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

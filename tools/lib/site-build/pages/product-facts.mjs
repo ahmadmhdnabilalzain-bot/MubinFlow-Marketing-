@@ -1,0 +1,34 @@
+// What a product page is built from. A brief page is a product page when
+// a product of website-copy's first screen carries its name; its words
+// and screens are that product's. Nothing here writes a word.
+
+const norm = (s) => String(s ?? '').trim().toLowerCase();
+
+/** The product group a page is about, or null. */
+export function productOf(page, ctx) {
+  const want = norm(page.name);
+  const group = ctx.first?.groups.find((g) => norm(g.product.en)
+    .endsWith(` - ${want}`));
+  if (!group) return null;
+  const screens = group.screens.filter((id) => ctx.screens[id]);
+  return { name: group.product.en, live: group.live, note: group.note,
+    screens };
+}
+
+const WORDS = [['live', 'liveMark'], ['note', 'demoLabel']];
+
+/** Why a product page cannot be composed: every missing part by name. */
+export function productFaults(page, ctx, languages) {
+  const product = productOf(page, ctx);
+  if (!product) return [];
+  const at = `website-copy page "${page.name}"`;
+  const out = WORDS.flatMap(([key, field]) => languages
+    .filter((lang) => !product[key]?.[lang])
+    .map((lang) => `${at} (${product.name}): no ${lang} "${field}" in `
+      + 'firstScreen'));
+  if (!page.copy.callsToAction.length) out.push(`${at}: no call to action`);
+  if (!page.doc.en.sections.length) out.push(`${at}: no "## " section`);
+  if (!product.screens.length) out.push(`${at}: no screens of ${
+    product.name} on the order`);
+  return out;
+}

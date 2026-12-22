@@ -1,0 +1,69 @@
+// Builds the stand-in order with the inner pages (no paid call) and
+// photographs them. usage:
+//   node --import tsx lab/w-site-build/pages-shots.mjs <work> <shots> [key]
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { config as loopOf, stepAsk } from
+  '../../tools/lib/gen-loop-testkit.mjs';
+import { standInOrder } from '../../tools/lib/site-build-standin.mjs';
+import { standInAsk } from '../../tools/lib/site-build-fixture.mjs';
+import { buildMaker } from '../../tools/lib/website-build-maker.mjs';
+import { guidelinesOf } from '../../tools/lib/plan-guidelines.mjs';
+import { config } from '../../tools/lib/pre-make.mjs';
+import { serve } from '../../tools/lib/site-qa-serve.mjs';
+import { pagesCopyFixture } from '../../tools/fixtures/site-pages-copy.mjs';
+const SCREENS = ['broker-home', 'client-claims', 'company-fleet',
+  'company-medical', 'marketing-content-calendar', 'marketing-concepts'];
+import { measure } from './pages-measure.mjs';
+
+const [work, shots, key = 'insurance-brokers'] = process.argv.slice(2);
+fs.rmSync(work, { recursive: true, force: true });
+fs.mkdirSync(work, { recursive: true });
+fs.mkdirSync(shots, { recursive: true });
+const { file, order, deps } = standInOrder(work);
+const filed = (a) => order.records.findLast((r) => r.artifact === a)
+  .files[0];
+fs.writeFileSync(filed('website-copy'), JSON.stringify(
+  { body: pagesCopyFixture() }));
+// the signed concept's own screens, not the stand-in list
+const concept = JSON.parse(fs.readFileSync(filed('website-concept'), 'utf8'));
+concept.body.landingConcepts[0].screenIds = SCREENS;
+// the signed layout names the light wordmark for this dark ground
+concept.body.landingConcepts[0].logo = 'mubinflow-wordmark-paper.svg';
+fs.writeFileSync(filed('website-concept'), JSON.stringify(concept));
+const make = buildMaker({ ...deps, live: true, keep: true, look: null,
+  ask: stepAsk(standInAsk([])), loop: loopOf(false) });
+const r = await make({ step: 'website-build', order, file,
+  jobNumber: 'INT-pages', guidelines: guidelinesOf(config()) });
+const rec = r.records?.[0];
+if (!rec) console.log(JSON.stringify({ message: r.message,
+  faults: r.faults?.slice(0, 30) }, null, 1));
+const build = path.join(work, rec?.buildDir ?? 'build');
+const site = await serve(build);
+const browser = await chromium.launch({ args: ['--no-sandbox'] });
+const problems = [];
+for (const [w, h] of [[1440, 900], [390, 844], [1024, 768], [1920, 1080]]) {
+  for (const lang of ['en', 'ar']) {
+    const page = await browser.newPage({ viewport: { width: w, height: h },
+      deviceScaleFactor: w === 1440 || w === 390 ? 2 : 1,
+      reducedMotion: 'reduce' });
+    await page.goto(`${site.origin}/${lang}/${key}.html`,
+      { waitUntil: 'networkidle' });
+    const at = `${shots}/${key}-${lang}-${w}`;
+    await page.screenshot({ path: `${at}.jpg`, type: 'jpeg', quality: 72 });
+    const scene = page.locator('.pp-scene').first();
+    if (await scene.count()) {
+      await scene.scrollIntoViewIfNeeded();
+      await scene.screenshot({ path: `${at}-scene.jpg`, type: 'jpeg',
+        quality: 72 });
+    }
+    await page.screenshot({ path: `${at}-whole.jpg`, type: 'jpeg',
+      quality: 50, fullPage: true });
+    problems.push(...(await measure(page)).map((p) => `${lang} ${w}: ${p}`));
+    await page.close();
+  }
+}
+console.log(JSON.stringify(problems, null, 1));
+await browser.close();
+await site.close();
