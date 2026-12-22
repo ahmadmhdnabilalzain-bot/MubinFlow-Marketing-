@@ -1,0 +1,126 @@
+{
+ "note": [
+  "Where a seat is called and the actions each call declares in code",
+  "(LEDGER 4zl, 4zn). tools/actions-sites.test.mjs fails on a call site",
+  "that is in no list here or that does not declare its actions."
+ ],
+ "sites": {
+  "tools/lib/people-door.mjs": ["picture-person", "picture-edit"],
+  "tools/claude-seat.mjs": ["arabic-wording"],
+  "tools/lib/social-pictures.mjs": [
+   "picture-person",
+   "picture-place",
+   "picture-product"
+  ],
+  "tools/lib/social-genfilm-ports.mjs": [
+   "film-shot",
+   "talking-person",
+   "voice-over",
+   "music-sound"
+  ],
+  "tools/lib/website-makers.mjs": ["picture-place", "picture-product"],
+  "tools/lib/website-build-maker.mjs": [
+   "page-layout",
+   "web-copy",
+   "headline-hook",
+   "colour-type",
+   "diagram-icon"
+  ],
+  "tools/lib/site-build/step.mjs": [
+   "page-layout",
+   "web-copy",
+   "headline-hook",
+   "colour-type",
+   "diagram-icon"
+  ],
+  "tools/lib/site-seat.mjs": ["web-copy", "headline-hook", "page-layout"],
+  "tools/lib/social-order-wiring.mjs": [
+   "caption",
+   "headline-hook",
+   "carousel",
+   "film-script"
+  ],
+  "tools/lib/social-layout-agent.mjs": [
+   "carousel",
+   "colour-type",
+   "headline-hook"
+  ],
+  "tools/lib/make-preview.mjs": [
+   "page-layout",
+   "headline-hook",
+   "colour-type",
+   "judge:page-layout"
+  ],
+  "tools/lib/make-concept-run.mjs": [
+   "judge:page-layout",
+   "judge:headline-hook",
+   "judge:colour-type"
+  ],
+  "tools/lib/concept-wire.mjs": ["page-layout", "headline-hook"],
+  "tools/lib/concept-distinct-paid.mjs": ["judge:strategy"],
+  "tools/lib/approval-seats.mjs": ["judge:strategy"],
+  "tools/lib/picture-judge.mjs": [
+   "judge:picture-person",
+   "judge:picture-place"
+  ],
+  "tools/lib/read-back.mjs": ["client-message"],
+  "tools/lib/client-flow-commands.mjs": [
+   "client-message",
+   "client-question",
+   "arabic-wording"
+  ],
+  "tools/lib/gen-loop-chat.mjs": ["judge:client-message"],
+  "tools/lib/card-preview-command.mjs": ["judge:picture-product"],
+  "tools/lib/build-match-command.mjs": ["judge:page-layout"],
+  "tools/lib/bar-judge.mjs": ["judge:page-layout"],
+  "tools/lib/bar-fresh.mjs": ["judge:page-layout"],
+  "tools/lib/study-claude.mjs": ["strategy"],
+  "tools/lib/asset-3d/photo-model.mjs": ["picture-product"],
+  "tools/logo-live-run.mjs": ["logo-mark", "colour-type"],
+  "tools/profile-pictures.mjs": ["picture-person", "picture-product"],
+  "tools/social-briefing-ask.mjs": ["client-question"],
+  "tools/cd-judge.mjs": ["judge:page-layout"],
+  "tools/concept-bench.mjs": ["judge:page-layout"],
+  "tools/floor-gate.mjs": ["judge:page-layout"],
+  "tools/floor-all.mjs": ["judge:page-layout", "judge:web-copy"],
+  "tools/floor-social.mjs": ["judge:caption", "judge:carousel"],
+  "tools/media-review.mjs": ["judge:picture-person", "judge:film-shot"],
+  "tools/props-judge.mjs": ["judge:picture-product"],
+  "tools/scenes-judge.mjs": ["judge:picture-place"],
+  "tools/effects-imagery-judge.mjs": ["judge:picture-place"],
+  "apps/web/src/server/chat-people.ts": ["client-message", "client-question"],
+  "apps/web/scripts/w-briefs-run.ts": ["client-question"],
+  "packages/host-prod/src/model-ask.ts": [
+   "ad-copy",
+   "keyword-research",
+   "article-answer"
+  ],
+   "packages/pilot/src/host.ts": ["judge:film-shot"],
+  "packages/task-visitor/src/cli.ts": ["judge:page-layout"],
+  "packages/package-plan/src/live.ts": [
+   "film-script",
+   "carousel",
+   "headline-hook"
+  ],
+  "packages/runner/src/floor-seats.ts": ["web-copy", "judge:web-copy"]
+ },
+ "byArtifact": {
+  "document steps: the artifact names the actions": [
+   "packages/host-prod/src/build.ts",
+   "tools/lib/make-host.mjs",
+   "packages/runner/src/runner.ts"
+  ]
+ },
+ "none": {
+  "it checks a guide, and makes nothing for an order": [
+    "tools/lib/guide-audit.mjs"
+  ],
+  "a read or a sort of the client's own files: it makes nothing": [
+   "packages/intake-reader/src/sdk-see.ts",
+   "packages/runner/src/sorter.ts"
+  ],
+  "it asks through the seam social-pictures declares": [
+   "tools/lib/social-people.mjs"
+  ]
+ }
+}

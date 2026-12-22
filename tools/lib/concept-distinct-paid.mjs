@@ -7,9 +7,13 @@ import { judgeSet } from './concept-distinct-judge.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:strategy'];
+
 /** Rates every pair of `five`, writes the record to `out`; the record. */
 export async function paidJudge(five, job, out) {
-  const rec = await judgeSet(five, (q) => withUsage({ job,
+  const rec = await judgeSet(five, (q) => withUsage({ actions: ACTIONS,
+    job,
     step: 'concept-distinct', role: 'marketing-strategist',
     service: 'website' },
   () => claudeAsk(q)));

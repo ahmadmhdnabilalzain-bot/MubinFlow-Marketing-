@@ -24,6 +24,9 @@ import {
 import { gateClientText } from "../../../tools/lib/owner-terms-gate.mjs";
 import { ANSWERS } from "../../../tools/fixtures/w-briefs-answers.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["client-question"];
+
 const say = (s: string) => console.log(s);
 const SERVICE = process.argv[2] ?? "";
 const CAP = Number(process.argv[3] ?? "Infinity");
@@ -42,7 +45,8 @@ const w = await jobWorld();
 const stats = newStats();
 const cfg = { root: path.resolve(process.cwd(), "..", ".."),
   session: chatSession(doorSession(sdkSession(), { model:
-    "claude-sonnet-5-6", estimateUsd: 0.12 })), model: "claude-sonnet-5-6",
+    "claude-sonnet-5-6",
+    estimateUsd: 0.12, actions: ACTIONS })), model: "claude-sonnet-5-6",
   limits: { maxTurns: 12, maxSeconds: 240,
     maxCostMicros: Number.POSITIVE_INFINITY } };
 const base = runnerIntakeAgent(cfg, stats);

@@ -1,0 +1,957 @@
+===== form (a): characters, heading =====
+     15  === SYSTEM ===
+     38  ## Rules that bind you on every call
+   1307  ### docs/references/website/rv-s2-works-with-marks.md
+    439  ## 1. What a mark is, and what a catalogue licence is not
+   1713  ## 2. The rules
+    812  ## 3. How a mark is placed
+    310  ## 4. Marks in the connected-accounts screen of the app
+    385  ## 5. Not covered here
+    318  ## 6. Done when
+    328  ### docs/standards/ambition-copy.md
+    790  ## The rule
+   1091  ## What the check refuses
+    744  ## What each kind of work needs
+    355  ## Who carries it
+    392  ## Worked lines
+    435  ### docs/standards/creative-director-matrix-part-2.md
+   1065  ### CD10. Claims and rights in creative
+   1238  ### CD11. Brand guidelines
+   1315  ### CD12. Testing and learning
+    801  ### CD13. Category and rival creative audit
+    976  ### CD14. Talent, influencers and permits
+    850  ### CD15. Production direction and budgets
+    778  ### CD16. Platform-native creative
+    960  ### CD17. Creative operations at volume
+    886  ### CD18. UAE audience adaptation
+    314  ### docs/standards/product-policy-2.md
+    263  ### project-manager
+   3036  ### operations-manager
+    977  ### creative-director
+    785  ### copywriter
+    286  ### graphic-designer
+     34  ### social-media-manager
+     26  ### performance-lead
+    653  ### seo-specialist
+     22  ### ppc-specialist
+     93  ### docs/standards/product-policy-3.md
+   1607  ### cro-specialist
+     36  ### crm-email-specialist
+   2750  ### web-developer
+     21  ### logo-designer
+     28  ### business-kit-designer
+     25  ### community-manager
+     90  ### docs/standards/product-policy-4.md
+   2333  ## Standing releases
+   4085  ## Never automatic
+    535  ### docs/standards/product-policy-5.md
+    364  ## Settings
+   3717  ## Screens
+   2635  ## Services
+   1746  ## Conditional needs
+   9977  ### docs/standards/product-policy-6.md
+   1358  ### docs/standards/product-policy-7.md
+   7234  ## Lifecycle
+   8602  ### docs/standards/product-policy-8.md
+   3866  ### docs/standards/product-policy-9.md
+    514  ### docs/standards/product-policy.md
+     19  ## Action classes
+    630  ### all
+   1819  ### managing-director
+   4823  ### account-manager
+   1008  ### client-onboarding
+    976  ### marketing-strategist
+    484  ### docs/standards/quality-bar.md
+    706  ## 1. What the bar is for
+    355  ## 2. The area checklist
+   1370  ### How an area is checked
+   3267  ### The feeders
+   3679  ## 3. Critical failures
+   1525  ## 4. Who scores, and when
+   2330  ## 5. Against the market
+   2022  ## 6. The six tests
+   1131  ## 7. The delivery package
+    330  ## 8. The first two samples, and how the bar changes
+   2070  ### docs/standards/seo-geo-answer-blocks.md
+    822  ### docs/standards/seo-geo-bans.md
+    103  ## The owner's list, word for word
+   3102  ## 1. AI Crawler Access & Technical Architecture (1–20)
+   3945  ## 2. Content Structure & "Answer-First" Extractability (21–
+   2195  ## 3. Entity Graph, Schema.org & Structured Data (46–65)
+   1453  ## 4. Bilingual (English / Arabic) & International SEO/GEO (
+   4601  ## 5. Off-Site Authority, Brand Mentions & Media SEO (81–100
+   1484  ## The lead's rulings (LEDGER 4tc)
+    655  ## Further rulings (LEDGER 4tc)
+   3094  ## How each item is held
+   1086  ## Run it
+   1695  ## Where the gates run
+    625  ## Named gaps
+    368  ### docs/standards/ui-bans-2.md
+   1361  ## A. Where old guidance and 4sd disagreed: the ruling
+   1940  ## B. Against cheap and basic design
+   2402  ## C. Anything that looks machine-made: avoid all of it
+    374  ## D. How it is enforced
+   1807  ## E. Artwork, illustration and media (zero tolerance)
+    203  ### docs/standards/ui-bans-3.md
+     44  ## Part 1: the owner's text, word for word
+   1700  ## 1. Layout, grids and spatial architecture (1-20)
+   1783  ## 2. Typography and readability (21-40)
+   1940  ## 3. Color, surfaces and lighting (41-60)
+   1812  ## 4. Artwork, imagery and 3D graphics (61-80)
+   1936  ## 5. Iconography and micro-elements (81-100)
+   2011  ## 6. Motion, animation and physics (101-120)
+   2102  ## 7. Navigation, forms and UX flows (121-140)
+   2137  ## 8. Content, copywriting and bilingual craft (141-160)
+   2030  ## 9. Performance, engineering and responsiveness (161-180)
+   2172  ## 10. Brand authority and executive polish (181-200)
+   2650  ## Part 2: the lead's rulings (where the 200 meet earlier ru
+    289  ### docs/standards/ui-bans.md
+    954  ## 1. Layout and container anti-patterns
+    932  ## 2. Colour, lighting and shader anti-patterns
+   1118  ## 3. Typography and bilingual (EN / AR) anti-patterns
+    665  ## 4. Iconography and graphic anti-patterns
+    763  ## 5. Motion and interaction anti-patterns
+    493  ## How the lead reads it with the other rules
+   1299  ### org/product-names.json
+    482  ### skills/copywriter/uae.md
+   1862  ## Language
+   1659  ## Calendar and greetings
+   1414  ## National symbols and content that stays out
+    914  ## Price and offer wording
+    527  ## Messaging and consent
+    457  ## Healthcare, tax and other regulated copy
+    569  ## Buying behaviour that changes the words
+    794  ### skills/taste/ai-tells.md
+   1400  ## How to judge
+    200  ## The families
+    557  ### 1. Importance with nothing behind it
+    451  ### 2. Arguing with nobody
+    538  ### 3. Counting to three
+    472  ### 4. Dodging the plain verb
+    342  ### 5. Authority on loan
+    981  ### 6. The template shows
+    469  ### 7. One rhythm from start to end
+    433  ### 8. Feelings named, questions for hype
+    552  ### 9. Talking to the person who asked
+   1257  ### 10. Arabic that was English first
+   2855  ### 11. Filler, hedges and borrowed gravity
+    874  ## The verdict
+    548  ## When a sign stays
+    735  ## Failure modes
+    564  ### skills/taste/defaults.md
+    766  ## The habit
+    621  ## How to tell you are holding a default
+    804  ## What counts as a reason
+    284  ## The defaults, by kind of work
+   1281  ### Logo
+   1306  ### Website
+   1310  ### Social post
+   1147  ### Brochure, profile and report
+    915  ### Film
+    859  ### Copy
+   1057  ## The moves log
+    665  ## Escapes that have already become defaults
+    373  ## When the default is right
+    606  ## Failure modes
+    346  ### skills/taste/gulf-cliches.md
+   1242  ## The list
+    205  ## When a cliché is right
+    267  ## Respect checks
+    215  ## Failure modes
+    821  ## Choosing
+    567  ### skills/taste/slop-arabic.md
+    523  ## Register
+    538  ## Calques and translated idioms
+    243  ## Over-vowelling and diacritics
+    308  ## Rhythm and shape
+    306  ## Typography and mixing scripts
+    234  ## Cultural check
+    404  ## The attested-usage note
+    411  ## Failure modes
+    574  ## Choosing
+    195  ### skills/taste/slop-design-sound.md
+   1541  ## Design
+    955  ## Sound, music and voice
+    230  ## Failure modes
+    710  ## Choosing
+    473  ### skills/taste/slop-english.md
+    563  ## Staging instead of stating
+    589  ## Rhythm by rule
+    800  ## Inflation and borrowed authority
+    316  ## Formatting by rule
+    398  ## Leftovers
+    114  ## Wrong reader
+    170  ## Brand voice check
+    145  ## When not to edit
+    265  ## Failure modes
+    593  ## Choosing
+    496  ### skills/taste/slop-picture-film.md
+   1204  ## Stills
+    643  ## Clips
+    322  ## Edit and grade
+    307  ## Review method
+    278  ## Failure modes
+    628  ## Choosing
+    208  ### skills/web-blocks/placeable.md
+   1277  ## How to place a block
+   3896  ## What the build checks on your page
+  24108  ## Blocks you may place
+  13715  ### docs/ledger/rules-in-force.md
+    688  ### docs/standards/hand-offs.md
+   3424  ## 1. Five words, one meaning each
+   7021  ## 2. Release levels
+   3874  ## 3. Every template has the same frame
+     38  ## Open items
+   1979  ## Hand-off
+   1328  ## 4. Order of work
+   1284  ## 5. One home for each kind of fact
+    355  ## 6. Break-even is on contribution
+   1048  ### skills/ai-search/SKILL.md
+    459  ## How to use this pack
+    686  ## Operating rules
+    532  ## Who changes what
+   2554  ## Router
+    570  ### skills/client-onboarding/frameworks/scope-and-rounds.md
+    998  ## What a senior does, and refuses
+    947  ## The scope grid
+   1840  ## Revision rounds: definitions to confirm
+    867  ## Price and revision rules (owner rules; you state them, yo
+    705  ### A new decision-maker reopens a signed brief
+    346  ## Regulated-sector rounds
+    376  ## Deliverable acceptance
+    798  ## Scope changes: pointer
+    462  ## Common failures and how to catch them
+    573  ## Worked example: Daleel Home Care
+    377  ## Choosing
+    100  ## Traps
+    616  ### skills/seo-specialist/SKILL.md
+    655  ## Role
+   1199  ## How to judge
+    666  ## Make first, filter after
+    784  ## The agency's tools (use them, then judge)
+    207  ## Definition of done
+   1371  ## Escalate
+   1271  ## Acting alone
+     10  ## Router
+   3512  ### Playbooks
+   3092  ### Frameworks
+    360  ### Templates
+    386  ### Examples
+    507  ### Checklists
+    389  ### Reference
+    397  ### skills/seo-specialist/playbooks/content-gap-brief.md
+   1048  ## Steps
+   1178  ## The brief (fields)
+    398  ## Decision points
+    162  ## Quality gate
+    472  ## Settings read 2026-12-14
+    865  ## Advanced methods
+    260  ## More Choosing
+    230  ## Failure modes
+     86  ## Effort
+    586  ## Choosing what to brief
+    670  ### skills/seo-specialist/playbooks/site-order-seo-brief.md
+    247  ## 1. Join before design is final
+    584  ## 2. Page and keyword plan
+   1284  ## 3. URL plan, both languages
+    990  ## 4. Templates per page type
+    595  ## 5. Indexing plan
+    360  ## 6. Performance and rendering asks
+    539  ## 7. Launch gates and the first month
+    392  ## 8. Owner decisions
+   1206  ### skills/web-developer/SKILL.md
+    257  ## Step one: the never list
+   1266  ## Start here: a client's words, then the entry (named as in
+   1502  ## Operating principles
+    524  ## Definition of done
+    573  ## Escalate
+    977  ## Acting alone (level 1: the client releases, LEDGER 4a)
+   8741  ## Router
+   1181  ### skills/web-developer/playbooks/brief-to-build.md
+   2011  ## 1. Read the brief and ask once
+   1709  ## 2. Read the field
+    613  ## 3. Name the default, then move off it
+    938  ## 4. Write eight to twelve directions, one line each
+    719  ## 5. Write the material sheet
+    291  ## 6. Build the hero alone and review it cold
+   1502  ## 7. Write the spec, then build the rest
+    152  ## 8. Render and look at eight widths
+    379  ## 9. Filter
+    334  ## 10. Show, release, hand over
+    381  ## Revision
+   1367  ## Worked example: Wadi Falcon Tours (fictional)
+    714  ## Choosing
+    748  ## Failure modes
+    377  ### skills/web-developer/playbooks/handover-notes.md
+   1758  ## Steps
+    200  ## Rules
+    183  ## Failure modes
+    907  ## Choosing
+    840  ### skills/web-developer/playbooks/present-design-decisions.
+   1025  ## Steps
+    735  ## Answers to objections
+    476  ## Presentation rules
+    254  ## Decisions the client owns
+    207  ## Failure modes
+    435  ## Worked example: Sahaab Skin Clinic
+    864  ## Choosing
+   1126  ### skills/website-guide/SKILL.md
+    628  ## What is here
+    315  ## The owner's benchmark
+    476  ## How to use it
+   7756  ### mistakes-of-agents
+    913  ### seo-geo-rubric
+   2842  ## On the page: taste and strategy
+    422  ## Arabic craft
+   2040  ## Off the site: draft and plan only (ruling 4)
+    224  ## How a judge records it
+    521  ### ui-bans-judge
+     85  ## Picture judge (17 items)
+    257  ## Visual judge (334 items)
+     88  ## Copy judge (116 items)
+     65  ## Flow judge (10 items)
+    286  ### review-bar
+   1807  ## How the director scores a piece
+   3115  ## Sign-off: must pass (a single failure is a decline)
+    449  ## Sign-off: should pass
+   1433  ## Before hand-off: all artifacts
+    368  ## The knowledge pool: a map of what exists
+    939  ### website
+    768  ## Your knowledge packs
+     50  ## Passages of your service's pool for this task
+    178  ### skills/generation-specialist/playbooks/website-pictures-
+    584  ## Trigger
+    238  ## Inputs
+   5259  ## Steps
+   1440  ### skills/generation-specialist/templates/website-concept-p
+    304  ## Concepts
+     89  ### skills/generation-specialist/templates/website-visuals.m
+    225  ## Prompt review
+    380  ## Alternatives rejected
+    205  ## Open items
+    414  ## Hand-off
+   1776  ### skills/generation-specialist/templates/concept-preview.m
+     87  ### skills/generation-specialist/playbooks/picture-prompt.md
+    274  ## Choosing
+    871  ## Decision points
+    204  ## Quality gate
+     82  ## Output
+    667  ### skills/generation-specialist/frameworks/cut-cues-and-car
+   1294  ## The method
+    104  ### skills/generation-specialist/playbooks/website-pictures-
+    741  ## Accept rows (add to the plan's three or more)
+    616  ## Failure modes
+    217  ## Cost
+    403  ### skills/blender/website-product-hero-scene.md#L1-89 (6255
+    781  ## Trigger
+    219  ## Inputs
+   3698  ## Steps
+   1778  ### skills/generation-specialist/templates/website-visuals.m
+     72  ### skills/industry-playbooks/real-estate.md#L95-122 (f9025c
+   1017  ## Channels that carry the load, and the ones that waste mon
+    440  ## Offers that work and the usual mistakes
+     97  ### skills/generation-specialist/frameworks/picture-prompt-a
+    470  ## Decision rule
+    954  ## 1. Layout and container anti-patterns
+    932  ## 2. Colour, lighting and shader anti-patterns
+   1118  ## 3. Typography and bilingual (EN / AR) anti-patterns
+    665  ## 4. Iconography and graphic anti-patterns
+    763  ## 5. Motion and interaction anti-patterns
+    895  ## How the lead reads it with the other rules
+   1361  ## A. Where old guidance and 4sd disagreed: the ruling
+   1940  ## B. Against cheap and basic design
+   2402  ## C. Anything that looks machine-made: avoid all of it
+    374  ## D. How it is enforced
+   2044  ## E. Artwork, illustration and media (zero tolerance)
+     44  ## Part 1: the owner's text, word for word
+   1700  ## 1. Layout, grids and spatial architecture (1-20)
+   1783  ## 2. Typography and readability (21-40)
+   1940  ## 3. Color, surfaces and lighting (41-60)
+   1812  ## 4. Artwork, imagery and 3D graphics (61-80)
+   1936  ## 5. Iconography and micro-elements (81-100)
+   2011  ## 6. Motion, animation and physics (101-120)
+   2102  ## 7. Navigation, forms and UX flows (121-140)
+   2137  ## 8. Content, copywriting and bilingual craft (141-160)
+   2030  ## 9. Performance, engineering and responsiveness (161-180)
+   2172  ## 10. Brand authority and executive polish (181-200)
+   2925  ## Part 2: the lead's rulings (where the 200 meet earlier ru
+
+===== form (b): characters, heading =====
+     15  === SYSTEM ===
+     38  ## Rules that bind you on every call
+   1307  ### docs/references/website/rv-s2-works-with-marks.md
+    439  ## 1. What a mark is, and what a catalogue licence is not
+   1713  ## 2. The rules
+    812  ## 3. How a mark is placed
+    310  ## 4. Marks in the connected-accounts screen of the app
+    385  ## 5. Not covered here
+    318  ## 6. Done when
+    328  ### docs/standards/ambition-copy.md
+    790  ## The rule
+   1091  ## What the check refuses
+    744  ## What each kind of work needs
+    355  ## Who carries it
+    392  ## Worked lines
+    435  ### docs/standards/creative-director-matrix-part-2.md
+   1065  ### CD10. Claims and rights in creative
+   1238  ### CD11. Brand guidelines
+   1315  ### CD12. Testing and learning
+    801  ### CD13. Category and rival creative audit
+    976  ### CD14. Talent, influencers and permits
+    850  ### CD15. Production direction and budgets
+    778  ### CD16. Platform-native creative
+    960  ### CD17. Creative operations at volume
+    886  ### CD18. UAE audience adaptation
+    314  ### docs/standards/product-policy-2.md
+    263  ### project-manager
+   3036  ### operations-manager
+    977  ### creative-director
+    785  ### copywriter
+    286  ### graphic-designer
+     34  ### social-media-manager
+     26  ### performance-lead
+    653  ### seo-specialist
+     22  ### ppc-specialist
+     93  ### docs/standards/product-policy-3.md
+   1607  ### cro-specialist
+     36  ### crm-email-specialist
+   2750  ### web-developer
+     21  ### logo-designer
+     28  ### business-kit-designer
+     25  ### community-manager
+     90  ### docs/standards/product-policy-4.md
+   2333  ## Standing releases
+   4085  ## Never automatic
+    535  ### docs/standards/product-policy-5.md
+    364  ## Settings
+   3717  ## Screens
+   2635  ## Services
+   1746  ## Conditional needs
+   9977  ### docs/standards/product-policy-6.md
+   1358  ### docs/standards/product-policy-7.md
+   7234  ## Lifecycle
+   8602  ### docs/standards/product-policy-8.md
+   3866  ### docs/standards/product-policy-9.md
+    514  ### docs/standards/product-policy.md
+     19  ## Action classes
+    630  ### all
+   1819  ### managing-director
+   4823  ### account-manager
+   1008  ### client-onboarding
+    976  ### marketing-strategist
+    484  ### docs/standards/quality-bar.md
+    706  ## 1. What the bar is for
+    355  ## 2. The area checklist
+   1370  ### How an area is checked
+   3267  ### The feeders
+   3679  ## 3. Critical failures
+   1525  ## 4. Who scores, and when
+   2330  ## 5. Against the market
+   2022  ## 6. The six tests
+   1131  ## 7. The delivery package
+    330  ## 8. The first two samples, and how the bar changes
+   2070  ### docs/standards/seo-geo-answer-blocks.md
+    822  ### docs/standards/seo-geo-bans.md
+    103  ## The owner's list, word for word
+   3102  ## 1. AI Crawler Access & Technical Architecture (1–20)
+   3945  ## 2. Content Structure & "Answer-First" Extractability (21–
+   2195  ## 3. Entity Graph, Schema.org & Structured Data (46–65)
+   1453  ## 4. Bilingual (English / Arabic) & International SEO/GEO (
+   4601  ## 5. Off-Site Authority, Brand Mentions & Media SEO (81–100
+   1484  ## The lead's rulings (LEDGER 4tc)
+    655  ## Further rulings (LEDGER 4tc)
+   3094  ## How each item is held
+   1086  ## Run it
+   1695  ## Where the gates run
+    625  ## Named gaps
+    368  ### docs/standards/ui-bans-2.md
+   1361  ## A. Where old guidance and 4sd disagreed: the ruling
+   1940  ## B. Against cheap and basic design
+   2402  ## C. Anything that looks machine-made: avoid all of it
+    374  ## D. How it is enforced
+   1807  ## E. Artwork, illustration and media (zero tolerance)
+    203  ### docs/standards/ui-bans-3.md
+     44  ## Part 1: the owner's text, word for word
+   1700  ## 1. Layout, grids and spatial architecture (1-20)
+   1783  ## 2. Typography and readability (21-40)
+   1940  ## 3. Color, surfaces and lighting (41-60)
+   1812  ## 4. Artwork, imagery and 3D graphics (61-80)
+   1936  ## 5. Iconography and micro-elements (81-100)
+   2011  ## 6. Motion, animation and physics (101-120)
+   2102  ## 7. Navigation, forms and UX flows (121-140)
+   2137  ## 8. Content, copywriting and bilingual craft (141-160)
+   2030  ## 9. Performance, engineering and responsiveness (161-180)
+   2172  ## 10. Brand authority and executive polish (181-200)
+   2650  ## Part 2: the lead's rulings (where the 200 meet earlier ru
+    289  ### docs/standards/ui-bans.md
+    954  ## 1. Layout and container anti-patterns
+    932  ## 2. Colour, lighting and shader anti-patterns
+   1118  ## 3. Typography and bilingual (EN / AR) anti-patterns
+    665  ## 4. Iconography and graphic anti-patterns
+    763  ## 5. Motion and interaction anti-patterns
+    493  ## How the lead reads it with the other rules
+   1299  ### org/product-names.json
+    482  ### skills/copywriter/uae.md
+   1862  ## Language
+   1659  ## Calendar and greetings
+   1414  ## National symbols and content that stays out
+    914  ## Price and offer wording
+    527  ## Messaging and consent
+    457  ## Healthcare, tax and other regulated copy
+    569  ## Buying behaviour that changes the words
+    794  ### skills/taste/ai-tells.md
+   1400  ## How to judge
+    200  ## The families
+    557  ### 1. Importance with nothing behind it
+    451  ### 2. Arguing with nobody
+    538  ### 3. Counting to three
+    472  ### 4. Dodging the plain verb
+    342  ### 5. Authority on loan
+    981  ### 6. The template shows
+    469  ### 7. One rhythm from start to end
+    433  ### 8. Feelings named, questions for hype
+    552  ### 9. Talking to the person who asked
+   1257  ### 10. Arabic that was English first
+   2855  ### 11. Filler, hedges and borrowed gravity
+    874  ## The verdict
+    548  ## When a sign stays
+    735  ## Failure modes
+    564  ### skills/taste/defaults.md
+    766  ## The habit
+    621  ## How to tell you are holding a default
+    804  ## What counts as a reason
+    284  ## The defaults, by kind of work
+   1281  ### Logo
+   1306  ### Website
+   1310  ### Social post
+   1147  ### Brochure, profile and report
+    915  ### Film
+    859  ### Copy
+   1057  ## The moves log
+    665  ## Escapes that have already become defaults
+    373  ## When the default is right
+    606  ## Failure modes
+    346  ### skills/taste/gulf-cliches.md
+   1242  ## The list
+    205  ## When a cliché is right
+    267  ## Respect checks
+    215  ## Failure modes
+    821  ## Choosing
+    567  ### skills/taste/slop-arabic.md
+    523  ## Register
+    538  ## Calques and translated idioms
+    243  ## Over-vowelling and diacritics
+    308  ## Rhythm and shape
+    306  ## Typography and mixing scripts
+    234  ## Cultural check
+    404  ## The attested-usage note
+    411  ## Failure modes
+    574  ## Choosing
+    195  ### skills/taste/slop-design-sound.md
+   1541  ## Design
+    955  ## Sound, music and voice
+    230  ## Failure modes
+    710  ## Choosing
+    473  ### skills/taste/slop-english.md
+    563  ## Staging instead of stating
+    589  ## Rhythm by rule
+    800  ## Inflation and borrowed authority
+    316  ## Formatting by rule
+    398  ## Leftovers
+    114  ## Wrong reader
+    170  ## Brand voice check
+    145  ## When not to edit
+    265  ## Failure modes
+    593  ## Choosing
+    496  ### skills/taste/slop-picture-film.md
+   1204  ## Stills
+    643  ## Clips
+    322  ## Edit and grade
+    307  ## Review method
+    278  ## Failure modes
+    628  ## Choosing
+    208  ### skills/web-blocks/placeable.md
+   1277  ## How to place a block
+   3896  ## What the build checks on your page
+  24108  ## Blocks you may place
+  13715  ### docs/ledger/rules-in-force.md
+    688  ### docs/standards/hand-offs.md
+   3424  ## 1. Five words, one meaning each
+   7021  ## 2. Release levels
+   3874  ## 3. Every template has the same frame
+     38  ## Open items
+   1979  ## Hand-off
+   1328  ## 4. Order of work
+   1284  ## 5. One home for each kind of fact
+    355  ## 6. Break-even is on contribution
+   1048  ### skills/ai-search/SKILL.md
+    459  ## How to use this pack
+    686  ## Operating rules
+    532  ## Who changes what
+   2554  ## Router
+    570  ### skills/client-onboarding/frameworks/scope-and-rounds.md
+    998  ## What a senior does, and refuses
+    947  ## The scope grid
+   1840  ## Revision rounds: definitions to confirm
+    867  ## Price and revision rules (owner rules; you state them, yo
+    705  ### A new decision-maker reopens a signed brief
+    346  ## Regulated-sector rounds
+    376  ## Deliverable acceptance
+    798  ## Scope changes: pointer
+    462  ## Common failures and how to catch them
+    573  ## Worked example: Daleel Home Care
+    377  ## Choosing
+    100  ## Traps
+    616  ### skills/seo-specialist/SKILL.md
+    655  ## Role
+   1199  ## How to judge
+    666  ## Make first, filter after
+    784  ## The agency's tools (use them, then judge)
+    207  ## Definition of done
+   1371  ## Escalate
+   1271  ## Acting alone
+     10  ## Router
+   3512  ### Playbooks
+   3092  ### Frameworks
+    360  ### Templates
+    386  ### Examples
+    507  ### Checklists
+    389  ### Reference
+    397  ### skills/seo-specialist/playbooks/content-gap-brief.md
+   1048  ## Steps
+   1178  ## The brief (fields)
+    398  ## Decision points
+    162  ## Quality gate
+    472  ## Settings read 2026-12-14
+    865  ## Advanced methods
+    260  ## More Choosing
+    230  ## Failure modes
+     86  ## Effort
+    586  ## Choosing what to brief
+    670  ### skills/seo-specialist/playbooks/site-order-seo-brief.md
+    247  ## 1. Join before design is final
+    584  ## 2. Page and keyword plan
+   1284  ## 3. URL plan, both languages
+    990  ## 4. Templates per page type
+    595  ## 5. Indexing plan
+    360  ## 6. Performance and rendering asks
+    539  ## 7. Launch gates and the first month
+    392  ## 8. Owner decisions
+   1206  ### skills/web-developer/SKILL.md
+    257  ## Step one: the never list
+   1266  ## Start here: a client's words, then the entry (named as in
+   1502  ## Operating principles
+    524  ## Definition of done
+    573  ## Escalate
+    977  ## Acting alone (level 1: the client releases, LEDGER 4a)
+   8741  ## Router
+   1181  ### skills/web-developer/playbooks/brief-to-build.md
+   2011  ## 1. Read the brief and ask once
+   1709  ## 2. Read the field
+    613  ## 3. Name the default, then move off it
+    938  ## 4. Write eight to twelve directions, one line each
+    719  ## 5. Write the material sheet
+    291  ## 6. Build the hero alone and review it cold
+   1502  ## 7. Write the spec, then build the rest
+    152  ## 8. Render and look at eight widths
+    379  ## 9. Filter
+    334  ## 10. Show, release, hand over
+    381  ## Revision
+   1367  ## Worked example: Wadi Falcon Tours (fictional)
+    714  ## Choosing
+    748  ## Failure modes
+    377  ### skills/web-developer/playbooks/handover-notes.md
+   1758  ## Steps
+    200  ## Rules
+    183  ## Failure modes
+    907  ## Choosing
+    840  ### skills/web-developer/playbooks/present-design-decisions.
+   1025  ## Steps
+    735  ## Answers to objections
+    476  ## Presentation rules
+    254  ## Decisions the client owns
+    207  ## Failure modes
+    435  ## Worked example: Sahaab Skin Clinic
+    864  ## Choosing
+   1126  ### skills/website-guide/SKILL.md
+    628  ## What is here
+    315  ## The owner's benchmark
+    476  ## How to use it
+   7756  ### mistakes-of-agents
+    913  ### seo-geo-rubric
+   2842  ## On the page: taste and strategy
+    422  ## Arabic craft
+   2040  ## Off the site: draft and plan only (ruling 4)
+    224  ## How a judge records it
+    521  ### ui-bans-judge
+     85  ## Picture judge (17 items)
+    257  ## Visual judge (334 items)
+     88  ## Copy judge (116 items)
+     65  ## Flow judge (10 items)
+    286  ### review-bar
+   1807  ## How the director scores a piece
+   3115  ## Sign-off: must pass (a single failure is a decline)
+    449  ## Sign-off: should pass
+   1433  ## Before hand-off: all artifacts
+    368  ## The knowledge pool: a map of what exists
+    939  ### website
+    768  ## Your knowledge packs
+     50  ## Passages of your service's pool for this task
+    178  ### skills/generation-specialist/playbooks/website-pictures-
+    584  ## Trigger
+    238  ## Inputs
+   5259  ## Steps
+   1440  ### skills/generation-specialist/templates/website-concept-p
+    304  ## Concepts
+     89  ### skills/generation-specialist/templates/website-visuals.m
+    225  ## Prompt review
+    380  ## Alternatives rejected
+    205  ## Open items
+    414  ## Hand-off
+   1776  ### skills/generation-specialist/templates/concept-preview.m
+     87  ### skills/generation-specialist/playbooks/picture-prompt.md
+    274  ## Choosing
+    871  ## Decision points
+    204  ## Quality gate
+     82  ## Output
+    667  ### skills/generation-specialist/frameworks/cut-cues-and-car
+   1294  ## The method
+    104  ### skills/generation-specialist/playbooks/website-pictures-
+    741  ## Accept rows (add to the plan's three or more)
+    616  ## Failure modes
+    217  ## Cost
+    403  ### skills/blender/website-product-hero-scene.md#L1-89 (6255
+    781  ## Trigger
+    219  ## Inputs
+   3698  ## Steps
+   1778  ### skills/generation-specialist/templates/website-visuals.m
+     72  ### skills/industry-playbooks/real-estate.md#L95-122 (f9025c
+   1017  ## Channels that carry the load, and the ones that waste mon
+    440  ## Offers that work and the usual mistakes
+     97  ### skills/generation-specialist/frameworks/picture-prompt-a
+    470  ## Decision rule
+    954  ## 1. Layout and container anti-patterns
+    932  ## 2. Colour, lighting and shader anti-patterns
+   1118  ## 3. Typography and bilingual (EN / AR) anti-patterns
+    665  ## 4. Iconography and graphic anti-patterns
+    763  ## 5. Motion and interaction anti-patterns
+    895  ## How the lead reads it with the other rules
+   1361  ## A. Where old guidance and 4sd disagreed: the ruling
+   1940  ## B. Against cheap and basic design
+   2402  ## C. Anything that looks machine-made: avoid all of it
+    374  ## D. How it is enforced
+   2044  ## E. Artwork, illustration and media (zero tolerance)
+     44  ## Part 1: the owner's text, word for word
+   1700  ## 1. Layout, grids and spatial architecture (1-20)
+   1783  ## 2. Typography and readability (21-40)
+   1940  ## 3. Color, surfaces and lighting (41-60)
+   1812  ## 4. Artwork, imagery and 3D graphics (61-80)
+   1936  ## 5. Iconography and micro-elements (81-100)
+   2011  ## 6. Motion, animation and physics (101-120)
+   2102  ## 7. Navigation, forms and UX flows (121-140)
+   2137  ## 8. Content, copywriting and bilingual craft (141-160)
+   2030  ## 9. Performance, engineering and responsiveness (161-180)
+   2172  ## 10. Brand authority and executive polish (181-200)
+   2675  ## Part 2: the lead's rulings (where the 200 meet earlier ru
+    253  ## The guides for this action: picture-person
+    114  ### G1 from org/craft-handover.json
+     75  ### from skills/generation-specialist/frameworks/picture-pro
+    989  ## What it wants
+   1272  ## The scene
+    396  ## When the standard prompt is wrong
+     66  ### from skills/generation-specialist/playbooks/picture-prom
+   1429  ## Steps
+    204  ## Quality gate
+    477  ## Failure modes
+     68  ### from skills/generation-specialist/frameworks/picture-les
+   1637  ## 1. Campaign style lock for still sets
+    653  ## Choosing
+     57  ### from docs/benchmarks/makers/picture-nano-banana-3.md
+   1283  ## Edit and reference rules
+    695  ## Text and Arabic
+     51  ### from skills/media-generation/still-requests.md
+    825  ### Order and shape of the request
+     79  ### from skills/generation-specialist/frameworks/makers-pict
+    534  ## Edits and references
+     51  ### from skills/media-generation/still-requests.md
+   1166  ## Camera, lens and light words models respond to
+    620  ### Camera, lens and light
+    580  ### Photoreal skin and materials
+     37  ### from docs/standards/ui-bans-2.md
+   1806  ## E. Artwork, illustration and media (zero tolerance)
+    633  ### from skills/media-generation/photographed-people.md
+    407  ## What makes a human real, under any camera
+   1249  ## The photographer's brief
+    830  ## Kinds of picture
+    446  ## Character sheet first
+    493  ## Tells that mark a picture as made
+     59  ### from skills/media-generation/references-consistency.md
+   1210  ## Rules
+    541  ## Quality of a reference (check before attaching)
+     78  ### from skills/generation-specialist/playbooks/references-a
+   1757  ## Steps
+    157  ## Quality gate
+     66  ### from skills/generation-specialist/checklists/before-subm
+    887  ## The request
+    377  ## References
+     64  ### from skills/creative-director/library/j1/photo-direction
+   1740  ## Method: the shot brief in six calls
+     76  ### from skills/generation-specialist/frameworks/emirates-dr
+    306  ## The principle
+   1166  ## Dress: what to write
+    454  ## Skin, hair and faces
+     48  ### from skills/video-production/photography.md
+   2144  ## By subject
+
+===== form (c): characters, heading =====
+     97  === SYSTEM ===
+     32  ## Rules that bind this action
+    484  ### docs/standards/quality-bar.md
+    706  ## 1. What the bar is for
+    355  ## 2. The area checklist
+   1370  ### How an area is checked
+   3267  ### The feeders
+   3679  ## 3. Critical failures
+   1525  ## 4. Who scores, and when
+   2330  ## 5. Against the market
+   2022  ## 6. The six tests
+   1131  ## 7. The delivery package
+    332  ## 8. The first two samples, and how the bar changes
+    368  ### docs/standards/ui-bans-2.md
+   1361  ## A. Where old guidance and 4sd disagreed: the ruling
+   1940  ## B. Against cheap and basic design
+   2402  ## C. Anything that looks machine-made: avoid all of it
+    374  ## D. How it is enforced
+   1809  ## E. Artwork, illustration and media (zero tolerance)
+    203  ### docs/standards/ui-bans-3.md
+     44  ## Part 1: the owner's text, word for word
+   1700  ## 1. Layout, grids and spatial architecture (1-20)
+   1783  ## 2. Typography and readability (21-40)
+   1940  ## 3. Color, surfaces and lighting (41-60)
+   1812  ## 4. Artwork, imagery and 3D graphics (61-80)
+   1936  ## 5. Iconography and micro-elements (81-100)
+   2011  ## 6. Motion, animation and physics (101-120)
+   2102  ## 7. Navigation, forms and UX flows (121-140)
+   2137  ## 8. Content, copywriting and bilingual craft (141-160)
+   2030  ## 9. Performance, engineering and responsiveness (161-180)
+   2172  ## 10. Brand authority and executive polish (181-200)
+   2652  ## Part 2: the lead's rulings (where the 200 meet earlier ru
+    289  ### docs/standards/ui-bans.md
+    954  ## 1. Layout and container anti-patterns
+    932  ## 2. Colour, lighting and shader anti-patterns
+   1118  ## 3. Typography and bilingual (EN / AR) anti-patterns
+    665  ## 4. Iconography and graphic anti-patterns
+    763  ## 5. Motion and interaction anti-patterns
+    495  ## How the lead reads it with the other rules
+   1301  ### org/product-names.json
+    794  ### skills/taste/ai-tells.md
+   1400  ## How to judge
+    200  ## The families
+    557  ### 1. Importance with nothing behind it
+    451  ### 2. Arguing with nobody
+    538  ### 3. Counting to three
+    472  ### 4. Dodging the plain verb
+    342  ### 5. Authority on loan
+    981  ### 6. The template shows
+    469  ### 7. One rhythm from start to end
+    433  ### 8. Feelings named, questions for hype
+    552  ### 9. Talking to the person who asked
+   1257  ### 10. Arabic that was English first
+   2855  ### 11. Filler, hedges and borrowed gravity
+    874  ## The verdict
+    548  ## When a sign stays
+    737  ## Failure modes
+    564  ### skills/taste/defaults.md
+    766  ## The habit
+    621  ## How to tell you are holding a default
+    804  ## What counts as a reason
+    284  ## The defaults, by kind of work
+   1281  ### Logo
+   1306  ### Website
+   1310  ### Social post
+   1147  ### Brochure, profile and report
+    915  ### Film
+    859  ### Copy
+   1057  ## The moves log
+    665  ## Escapes that have already become defaults
+    373  ## When the default is right
+    608  ## Failure modes
+    346  ### skills/taste/gulf-cliches.md
+   1242  ## The list
+    205  ## When a cliché is right
+    267  ## Respect checks
+    215  ## Failure modes
+    823  ## Choosing
+    195  ### skills/taste/slop-design-sound.md
+   1541  ## Design
+    955  ## Sound, music and voice
+    230  ## Failure modes
+    712  ## Choosing
+    496  ### skills/taste/slop-picture-film.md
+   1204  ## Stills
+    643  ## Clips
+    322  ## Edit and grade
+    307  ## Review method
+    278  ## Failure modes
+    630  ## Choosing
+  13717  ### docs/ledger/rules-in-force.md
+   7758  ### mistakes-of-agents
+    521  ### ui-bans-judge
+     85  ## Picture judge (17 items)
+    257  ## Visual judge (334 items)
+     88  ## Copy judge (116 items)
+     67  ## Flow judge (10 items)
+    286  ### review-bar
+   1807  ## How the director scores a piece
+   3115  ## Sign-off: must pass (a single failure is a decline)
+    449  ## Sign-off: should pass
+   1434  ## Before hand-off: all artifacts
+    253  ## The guides for this action: picture-person
+    114  ### G1 from org/craft-handover.json
+     75  ### from skills/generation-specialist/frameworks/picture-pro
+    989  ## What it wants
+   1272  ## The scene
+    396  ## When the standard prompt is wrong
+     66  ### from skills/generation-specialist/playbooks/picture-prom
+   1429  ## Steps
+    204  ## Quality gate
+    477  ## Failure modes
+     68  ### from skills/generation-specialist/frameworks/picture-les
+   1637  ## 1. Campaign style lock for still sets
+    653  ## Choosing
+     57  ### from docs/benchmarks/makers/picture-nano-banana-3.md
+   1283  ## Edit and reference rules
+    695  ## Text and Arabic
+     51  ### from skills/media-generation/still-requests.md
+    825  ### Order and shape of the request
+     79  ### from skills/generation-specialist/frameworks/makers-pict
+    534  ## Edits and references
+     51  ### from skills/media-generation/still-requests.md
+   1166  ## Camera, lens and light words models respond to
+    620  ### Camera, lens and light
+    580  ### Photoreal skin and materials
+     37  ### from docs/standards/ui-bans-2.md
+   1806  ## E. Artwork, illustration and media (zero tolerance)
+    633  ### from skills/media-generation/photographed-people.md
+    407  ## What makes a human real, under any camera
+   1249  ## The photographer's brief
+    830  ## Kinds of picture
+    446  ## Character sheet first
+    493  ## Tells that mark a picture as made
+     59  ### from skills/media-generation/references-consistency.md
+   1210  ## Rules
+    541  ## Quality of a reference (check before attaching)
+     78  ### from skills/generation-specialist/playbooks/references-a
+   1757  ## Steps
+    157  ## Quality gate
+     66  ### from skills/generation-specialist/checklists/before-subm
+    887  ## The request
+    377  ## References
+     64  ### from skills/creative-director/library/j1/photo-direction
+   1740  ## Method: the shot brief in six calls
+     76  ### from skills/generation-specialist/frameworks/emirates-dr
+    306  ## The principle
+   1166  ## Dress: what to write
+    454  ## Skin, hair and faces
+     48  ### from skills/video-production/photography.md
+   2144  ## By subject

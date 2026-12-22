@@ -50,6 +50,12 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/usage.mjs',
+    why: 'the meter: its own ask only researches a missing guide' },
+  { file: 'tools/lib/guide-audit.mjs',
+    why: 'it checks a missing guide after the order; it makes no work' },
+  { file: 'tools/lib/actions-scan.mjs',
+    why: 'it reads call sites for their actions and asks nothing' },
   { file: 'tools/lib/build-match-command.mjs',
     why: 'the judge sees the built page beside the approved picture and '
       + 'reports differences; it writes nothing for the order' },

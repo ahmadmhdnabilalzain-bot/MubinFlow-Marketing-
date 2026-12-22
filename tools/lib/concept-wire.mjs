@@ -16,6 +16,9 @@ import { claudeAsk } from './claude-ask.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { withUsage } from './usage.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['page-layout', 'headline-hook'];
+
 const FLAG = new URL('../../org/concept-wire.json', import.meta.url);
 /** The flag file; MF_CONCEPT_WIRE_FILE names another one (tests). */
 const flagFile = () => process.env.MF_CONCEPT_WIRE_FILE || FLAG;
@@ -84,7 +87,8 @@ export function splitFresh(answer) {
 /** One metered call of a seat; `kind` 'review' marks judging notes. */
 export async function ask(deps, ctx, step, role, system, task, kind) {
   const call = deps.ask ?? claudeAsk;
-  return withUsage({ job: ctx.job, step, role, service: 'website',
+  return withUsage({ actions: ACTIONS,
+    job: ctx.job, step, role, service: 'website',
     root: deps.jobsRoot }, () => call({ model: MODEL, system, task,
     ...(kind ? { step: kind } : {}) }));
 }

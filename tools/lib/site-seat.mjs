@@ -13,6 +13,9 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { sharedTask } from './site-shared.mjs';
 import { withUsage } from './usage.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['web-copy', 'headline-hook', 'page-layout'];
+
 export const REPAIRS = 2;
 
 export const keyOf = (s) => crypto.createHash('sha256').update(s)
@@ -24,7 +27,8 @@ async function live(ctx, { step, role, system, message: task }) {
     role, service: 'website', root: ctx.jobsRoot,
     spend: ctx.order.spend }, fn);
   const ask = ctx.ask ?? claudeAsk;
-  const r = await generateWith({ id: `${ctx.jobNumber}:${step}`,
+  const r = await generateWith({ actions: ACTIONS,
+    id: `${ctx.jobNumber}:${step}`,
     kind: 'text', service: 'website', madeBy: 'gateway', task },
   (q) => meter(() => ask({ ...q, system: `${system}\n\n${q.system}` }),
     `${step}-${q.step}`), { config: ctx.loop });

@@ -44,6 +44,9 @@ import rubric from '../org/cd-rubric.json' with { type: 'json' };
 import { orderAsk } from './lib/order-context.mjs';
 import { signedHeadlines } from './lib/signed-headlines.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout', 'judge:web-copy'];
+
 const CD_KINDS = Object.keys(rubric.kinds);
 /** The pool service each kind's judge calls name (4vc). */
 export const SERVICE_OF_KIND = { page: 'website', 'card-page': 'website',
@@ -168,7 +171,8 @@ export async function main(argv) {
     (ev[id] ?? []).length > 0 && !pictures[id]);
   for (const id of refusedIds) console.log(`refused at source: ${id}`);
   const judge = checkedSeat(async ({ task, files }) => {
-    const r = await withUsage({ job: a.job, step: 'floor-all',
+    const r = await withUsage({ actions: ACTIONS,
+      job: a.job, step: 'floor-all',
       role: 'creative-director', service: SERVICE_OF_KIND[a.kind] },
     () => claudeAsk({ model: seat, system, task, files }));
     fs.appendFileSync(`${a.out}.answers.txt`,

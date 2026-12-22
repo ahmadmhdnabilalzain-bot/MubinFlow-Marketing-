@@ -50,6 +50,7 @@ import { buildQueue, kindTable, type HostQueue } from "./queue";
 import { studyStep } from "./study-record";
 import { PAY, TOKEN, sealVault, type Vault } from "./vault";
 
+
 /** What a caller may hand in besides the configuration: tests give
  * scripted seams, the real host gives none. */
 export type HostDeps = {

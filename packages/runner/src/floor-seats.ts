@@ -15,6 +15,11 @@ import {
 import { marketingClaudeCouncilMember } from "./council-member";
 import { knowledgeSystem } from "./door-session";
 
+// what these calls make or judge, for the guides (4zn)
+// by the phase, not the seat: every member both writes and reviews
+const actionsOf = (phase: string) => /review|judge|score|vote|rank/
+  .test(phase) ? ["judge:web-copy"] : ["web-copy"];
+
 export type MarketingFloorSeatsConfig = { root: string;
   /** What one call of the writer may spend, USD. */
   writerCallUsd: number;
@@ -38,7 +43,8 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     ...(renew ? { renew: () => marketingMeteredSeat(renew.call(inner), c) }
       : {}),
     async ask(a) {
-    const r = await withUsage({ job: c.job, step: c.step, role: c.role,
+    const r = await withUsage({ actions: actionsOf(a.phase),
+      job: c.job, step: c.step, role: c.role,
       service: c.service },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,
         stepKind: a.phase === "review" ? "review" : "make",
@@ -46,7 +52,9 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
           ?? c.estimateUsd }, async (k) => {
         // the door's knowledge and rules go into the seat's system
         const answer = await inner.ask({ ...a,
-          system: knowledgeSystem(a.system, k) });
+          system: [knowledgeSystem(a.system, k),
+            (k as { guides?: string }).guides].filter(Boolean)
+            .join("\n\n") });
         return { costUsd: answer.costUsd, requestId: randomUUID(), answer,
           units: (answer as { units?: object }).units ?? claudeUnits({}) };
       }));

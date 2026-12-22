@@ -17,6 +17,8 @@ import { open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { retrieve, passageBlock } from "./pool-retrieve.mjs";
+import { isLean, leanRules } from "./rule-binding.mjs";
+import { forCall, judging } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -272,18 +274,30 @@ export function assemble(role, root = REPO, opts = {}) {
   // for every agent, in the registry's order), then the order's brief
   // (the same for every agent on the order); the agent's own pack list
   // comes last (LEDGER 4sk, W-T6).
-  const prefix = ["## Rules that bind you on every call", "",
-    ...files.flatMap((f) => [`### ${f.path}`, f.text, ""]),
-    ...mods.filter((x) => x.text && !x.dup).flatMap((x) => [
-      `### ${x.m.id}`, x.text, ""]), poolNotice(services, root), "",
-  ].join("\n");
+  const act = actionsOf(opts, root);
+  // a film or picture maker is sent the rules that bind its action; the
+  // reviewer and everything else get all of them (4zn)
+  const lean = !judging(opts) && isLean(act.ids, root);
+  const blocks = [...files.map((f) => [f.path, f.text]),
+    ...mods.filter((x) => x.text && !x.dup).map((x) => [x.m.id, x.text])];
+  const notice = poolNotice(services, root);
+  const prefix = lean ? leanRules(blocks, act.ids, opts.actionText
+    ?? opts.query ?? "", root)
+    : ["## Rules that bind you on every call", "",
+      ...blocks.flatMap(([name, body]) => [`### ${name}`, body, ""]),
+      notice, ""].join("\n");
   // the order's brief comes after the role's own words (stable first:
   // the service's pool, the role, the order, the message; W-CACHE)
   const order = brief?.text ?? "";
   // the passages of this task come after the stable prefix, so the
   // prefix stays one cacheable block (4tz); their ids go on the record
-  const passages = opts.query ? retrieve({ services, role: agent,
-    kind: opts.stepKind, query: opts.query, root }) : [];
+  // the guides of the call's actions (4zn); retrieval by words is only
+  // an addition, and never repeats a file the guides already carry
+  const had = new Set((act.record.opened ?? []).map((x) => x.file));
+  const passages = opts.query && !lean ? retrieve({ services, role: agent,
+    kind: opts.stepKind, query: opts.query, root })
+    .filter((p) => !had.has(p.path)) : [];
+  pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
   // the system text (prefix, the call's own system, this tail) must be
@@ -292,7 +306,7 @@ export function assemble(role, root = REPO, opts = {}) {
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
     `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
   return { agent, packs, rules, pool, prefix, tail, order, passages,
-    gate: opts.gate,
+    gate: opts.gate, guides: act.block, gaps: act.gaps,
     passageBlock: passageBlock(passages),
     text: `${prefix}\n${tail}${order ? `\n${order}` : ""}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
@@ -303,17 +317,28 @@ export function assemble(role, root = REPO, opts = {}) {
         || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
+function actionsOf(opts, root) {
+  // a planted test repository with no action list declares nothing
+  if (opts.filling || (!opts.actions?.length
+    && !fs.existsSync(path.join(root, "org", "actions.json")))) {
+    return { ids: [], block: "", gaps: [], record: {} };
+  }
+  return forCall({ declared: opts.actions, kind: opts.kind,
+    text: opts.actionText ?? opts.query ?? "", model: opts.renderModel,
+    review: opts.stepKind === "review", step: opts.step, root });
+}
+
 /** What the usage line records of a call's knowledge. */
 export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
   rules: k.rules, rulesVersion: k.rules.version, pool: k.pool,
   briefHash: k.brief?.sha256 ?? null,
   ...(k.brief ? { brief: k.brief } : {}) });
 
-/** The message with this call's passages in front of it. The passages
- * are the only per-call part of the door's text, so they ride in the
- * message, after the cached system (LEDGER 4tz). */
-export const withPassages = (text, k) => k.passageBlock
-  ? `${k.passageBlock}\n\n${text}` : text;
+/** The message with this call's passages and then its action's guides in
+ * front of it: the guides stand next to the task (4zn), and the cached
+ * system text stays the same bytes for every task (LEDGER 4tz). */
+export const withPassages = (text, k) => [k.passageBlock, k.guides, text]
+  .filter(Boolean).join("\n\n");
 
 /** The system prompt with the door's text appended. */
 export const withKnowledge = (system, k) => systemWith(k, system);
@@ -346,6 +371,16 @@ function anthropicSystem(params, k) {
     ...(k.order ? [mark({ type: "text", text: k.order })] : [])];
 }
 
+/** The action's guides, once, in the first user message: a later turn
+ * of a tool loop must open with its tool results. */
+function beforeTask(messages, key, block, guides) {
+  const last = messages?.find?.((x) => (x.role ?? "user") === "user");
+  if (!guides || !last) return;
+  const own = typeof last[key] === "string" ? [block(last[key])]
+    : last[key] ?? [];
+  last[key] = [block(guides), ...own];
+}
+
 /** Puts the door's text into the system part of a model request body
  * (a JSON string); returns { body, delivered, why? }. A batch body
  * ({ requests: [{ params }] }) carries it in EACH request's params,
@@ -374,6 +409,10 @@ export function inject(provider, body, k) {
       for (const x of j.requests) x.params.system = anthropicSystem(
         x.params, k);
     } else j.system = anthropicSystem(j, k);
+    for (const x of j.requests?.map((r) => r.params) ?? [j]) {
+      beforeTask(x.messages, "content", (t) => ({ type: "text", text: t }),
+        k.guides);
+    }
     const bad = cacheMarkProblems(j);
     if (bad.length) return { body, delivered: false, why: bad[0] };
   } else if (provider === "google") {
@@ -384,6 +423,7 @@ export function inject(provider, body, k) {
       : cur?.parts ?? [];
     j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail },
       ...(k.order ? [{ text: k.order }] : [])] };
+    beforeTask(j.contents, "parts", (t) => ({ text: t }), k.guides);
   } else return { body, delivered: false,
     why: `no way to carry the pool in a ${provider} request` };
   return { body: JSON.stringify(j), delivered: true };
