@@ -132,3 +132,18 @@ two approval lines, lines listed by w-comments and w-positioning.
   first screen, yellow outlines that read as errors.
 - Film models: Muse Video 2 first; Happy Wan for a quiet spoken close-up
   (calmer hands and mouth, but it comes out quiet: raise the loudness).
+
+## 22 December, 21:50Z
+
+- Film p2, first full version (lab/w-motion-art/film.mp4 on its branch):
+  keep the structure and timing, not the look. The lead's own word
+  "funnier" caused it; the brand is calm. The direction step must read
+  the client's brand mood and refuse one that contradicts it.
+- Cover p1: a normal UAE office with people at their desks, the owner
+  mid-step with a coffee, four different screens readable on a phone.
+- Website at 768: one post blown up over two screens, grey boxes behind
+  phones, buttons over three lines, "Live" on its own line: sent back.
+- Picture spending of 21 and 22 December was USD 1.09 too low (large
+  pictures priced as small): corrected by a dated row. All figures are
+  estimates from price pages; the provider's bill is the exact one.
+- Independent reviews started for w-pool-use and w-real-people.
