@@ -39,11 +39,14 @@ export const BRIEF = [
   '- say how far apart the people are and what they are to each other '
     + '(colleagues at work, a client across a table), so it reads so;',
   '- vary the set dressing to the trade; never loose blank paper as filler, '
-    + 'no object twice;',
+    + 'no object twice; no keys or other clutter the scene does not name;',
   '- a used place with the small disorder of a working day; paper and '
     + 'screens at an angle or soft, never readable;',
   '- the mood the scene asks: a smile, a laugh, talk, listening, '
     + 'concentration; never tired and grave by default;',
+  '- no drink that could be taken for alcohol (no wine, no amber drink, no '
+    + 'heavy tumbler): water, coffee, or tea in a small clear glass on a '
+    + 'saucer, or no drink at all;',
   '- no signs, no invented business names, no landmark skyline, and no '
     + 'paper or screen near enough to be read;',
   '- the lens, aperture and distance; natural depth and fine grain. Never '

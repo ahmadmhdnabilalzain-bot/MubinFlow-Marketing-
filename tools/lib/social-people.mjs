@@ -7,6 +7,7 @@
 // any call is made. Every part that reaches fal is replaceable (`d`).
 import { createHash } from 'node:crypto';
 import { youngWord } from './people-age.mjs';
+import { drinkFault } from './scene-drink.mjs';
 import { standInPng } from './social-pictures.mjs';
 
 export const DRESS = {
@@ -45,7 +46,7 @@ const IMMODEST = new RegExp('\\b(?:swimwear|swimsuit|bikini|lingerie|'
   + 'miniskirt)\\b', 'i');
 
 /** The faults of a scene's words; [] when it may be made. */
-export function sceneFaults(scene) {
+export function sceneFaults(scene, { drink = false } = {}) {
   const out = [];
   if (typeof scene !== 'string' || !scene.trim()) {
     return ['the scene is empty'];
@@ -58,6 +59,8 @@ export function sceneFaults(scene) {
   }
   if (IMMODEST.test(scene)) out.push('dress stays modest: the scene asks '
     + 'for dress the audience would not expect');
+  if (!drink && drinkFault(scene)) out.push(`no drink that reads as `
+    + `alcohol: ${drinkFault(scene)}`);
   return out;
 }
 
