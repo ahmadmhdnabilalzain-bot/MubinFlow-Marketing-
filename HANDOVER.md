@@ -98,9 +98,9 @@ independent look, then the owner is told.
 Social: p1 carousel refused twice (keys as a symbol; not written for
 the buyer). The chosen idea now: "Your dashboard is a walk around the
 office." (the owner walks from the quotation screen to the CRM, the ERP,
-payroll and more; then he sits down: one screen). Words are judged first, then pictures, then he
-sees it. p2 script goes to him before the film is final (4xa). p3 film
-needs the real people.
+payroll and more; then he sits down: one screen). Words are judged
+first, then pictures, then he sees it. p2 script goes to him before the
+film is final (4xa). p3 film needs the real people.
 
 To ask the owner once: before 23 December, new due dates for 26 older
 rules (recommended yes), else the ledger-map test goes red; and whether
@@ -112,7 +112,8 @@ the few new Arabic lines may go through the paid Arabic check
 - Integration: `claude/magical-wright-yhgtbn` (tip at handover is the
   commit that adds this file). Draft PR #66 to main is open; merge it
   once the suite and the PR check are green (4bb).
-- Merge helper used by the last lead (not in the repo): fetch the
+- Merge helpers are in tools/lead/ (README there; a dirty tree stops a
+  join without a word: commit first). What they do: fetch the
   branch, merge, and on conflict take ours for generated files
   (docs/pool-report, docs/rules-register, docs/ledger/rules-in-force.md,
   org/knowledge-pool.json, knowledge-index, org/web-blocks.json,

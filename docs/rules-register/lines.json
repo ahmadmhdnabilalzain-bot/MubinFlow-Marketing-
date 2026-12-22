@@ -39980,8 +39980,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -39995,8 +39995,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40009,8 +40009,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40024,8 +40024,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40038,8 +40038,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40052,8 +40052,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40067,8 +40067,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40082,8 +40082,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40097,8 +40097,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40112,8 +40112,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40127,8 +40127,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40142,8 +40142,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40157,8 +40157,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40172,8 +40172,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40186,8 +40186,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40201,8 +40201,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40216,8 +40216,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40230,8 +40230,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40245,8 +40245,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40260,8 +40260,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40274,8 +40274,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40289,8 +40289,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40304,8 +40304,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40319,8 +40319,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40334,8 +40334,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40349,8 +40349,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40364,8 +40364,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40378,8 +40378,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40392,8 +40392,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40406,8 +40406,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40421,8 +40421,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40436,8 +40436,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40451,8 +40451,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40466,8 +40466,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40481,8 +40481,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40496,8 +40496,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40510,8 +40510,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40525,8 +40525,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40540,8 +40540,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40554,8 +40554,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40568,8 +40568,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40583,8 +40583,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40598,8 +40598,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40613,8 +40613,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40628,8 +40628,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40643,8 +40643,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40658,8 +40658,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40673,8 +40673,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40688,8 +40688,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40703,8 +40703,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40718,8 +40718,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40733,8 +40733,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40747,8 +40747,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40762,8 +40762,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40777,8 +40777,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -40792,8 +40792,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
    ]
   },
   {
@@ -41177,11 +41177,9 @@
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
    ]
   },
   {
