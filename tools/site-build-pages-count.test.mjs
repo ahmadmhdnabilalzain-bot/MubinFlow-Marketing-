@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCounter, eventsOf, memoryStore } from
-  './lib/site-build/count/core.mjs';
+  '../packages/site-deploy/src/site-count.ts';
 
 const plan = { body: { events: { list: [
   { event: 'contact_request_sent', parameters: ['product', 'language'] },
