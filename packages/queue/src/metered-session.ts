@@ -26,8 +26,8 @@ import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
 import { batchRun, type BatchHttp } from "./batch-session";
-import { costOf, priceOf, type ModelPrice, type PriceTable } from
-  "./vendor-data";
+import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
+  type PriceTable } from "./vendor-data";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
@@ -145,7 +145,8 @@ export function meteredSession(c: MeteredConfig): ModelSession {
           "content-type": "application/json" }, sleep,
         everyMs: c.batch?.everyMs ?? 60_000,
         looks: c.batch?.looks ?? 1440 }, r, price,
-      body(r, marked(msgs), c.maxTokens ?? price.maxOutput));
+      body(r, marked(msgs), c.maxTokens
+        ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
     }
     const usage = zero();
     let cost = 0, turns = 0;
@@ -153,7 +154,8 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       const stop = await before(c, r, turns, usage, cost);
       if (stop) return stop;
       const a = await post(http, sleep, c, key, r, body(r, marked(msgs),
-        c.maxTokens ?? price.maxOutput));
+        c.maxTokens
+          ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
       if ("error" in a) return fin("error", turns, usage, cost, a.error);
       turns += 1;
       cost += tally(price, a.json.usage ?? {}, usage);
