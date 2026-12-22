@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -21280,11 +21280,12 @@
   },
   {
    "id": "packages/contract/src/marketing-concept-more.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// (LEDGER 4rf): made once for an order, never a revision ",
-    "round. Written"
+    "round. Written ⏎ * new ones. Written once for a set, so ",
+    "the two never both stand. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26503,6 +26504,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/build-record.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// what our team must hear about it is told once (LEDGER ",
+    "4qh)."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/build-record.test.ts",
+    "packages/host-prod/tests/build-sync.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/build.ts",
    "rules": 1,
    "kinds": "all",
@@ -26566,6 +26581,20 @@
    "words": [
     "// The seven platform connectors, each built only when it ",
     "is switched"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/deliver-due.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the folder must still be the one approved (4qh)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26661,14 +26690,16 @@
   },
   {
    "id": "packages/host-prod/src/order-inputs.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "* name recorded the brand is kept as written (LEDGER 4pu): ",
-    "never ⏎ * translated, never the client's id. */"
+    "* give is named, not skipped silently: the build refuses ",
+    "an order whose ⏎ * not, so the host's shared folder is ",
+    "never searched for their mark. A"
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/brand-on-order.test.ts",
     "packages/host-prod/tests/order-inputs.test.ts"
    ]
   },
@@ -26798,8 +26829,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-wire-green.test.ts",
-    "packages/host-prod/tests/website-wire.test.ts"
+    "packages/host-prod/tests/delivery-refused.test.ts",
+    "packages/host-prod/tests/review-wire-green.test.ts"
    ]
   },
   {
@@ -26943,6 +26974,19 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/settings.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/site-assets.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// nothing here accounts for stays unrecorded, and ",
+    "delivery refuses it."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/site-captures.test.ts"
    ]
   },
   {
@@ -28089,6 +28133,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/asset-derived.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// refused by name. Never a blanket allow."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/asset-derived.test.ts"
    ]
   },
   {
@@ -35601,11 +35657,12 @@
   },
   {
    "id": "packages/site-deploy/src/build-folder.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "* as a zip must carry them, not only the pages the live ",
-    "check reads. */"
+    "* new, so a reader never sees a part of either. */ ⏎ * as ",
+    "a zip must carry them, not only the pages the live check ",
+    "reads. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40562,6 +40619,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/order-holding.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* a remade one is judged and never skipped as done. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/order-steps.ts",
    "rules": 1,
    "kinds": "all",
@@ -40572,7 +40643,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/card-steps-words.test.ts",
-    "packages/worker-service/tests/no-days-promised.test.ts"
+    "packages/worker-service/tests/gave-up.test.ts"
    ]
   },
   {
@@ -41200,8 +41271,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/website-order.test.ts",
-    "packages/worker-service/tests/website-waiting.test.ts"
+    "packages/worker-service/tests/gave-up.test.ts",
+    "packages/worker-service/tests/website-order.test.ts"
    ]
   },
   {
