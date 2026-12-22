@@ -426,11 +426,11 @@
  {
   "id": "4wy",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rival-gaps.test.mjs"
-  ],
-  "why": "logo-scope exception kind and its rows land in W-LOGO-SCOPE"
+   "tools/logo-scope.test.mjs",
+   "packages/worker-service/tests/logo-scope.test.ts"
+  ]
  },
  {
   "id": "4wz",
@@ -526,11 +526,10 @@
  {
   "id": "4xj",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "own-site review is live, owner-judged (4xe)"
+   "tools/site-owner-rules.test.mjs"
+  ]
  },
  {
   "id": "4xk",
@@ -759,9 +758,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/concept-sheet.mjs"
+   "tools/lib/concept-sheet.mjs",
+   "tools/intake-rival-scan.test.mjs",
+   "docs/verification/4yj-intake-rival-scan-run.txt"
   ],
-  "why": "card sheet rivals from order data (W-CARDS-1)"
+  "why": "intake scan and card sheet done; paid live search not yet run"
  },
  {
   "id": "4yk",
@@ -863,5 +864,16 @@
   "grade": "partial",
   "evidence": [],
   "why": "the owner's own social order: four named pieces, one at a time"
+ },
+ {
+  "id": "4yv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs",
+   "tools/judged-runs.test.mjs",
+   "tools/lib/host-settings.mjs"
+  ],
+  "why": "one more order is lifted by the owner; every other stays held"
  }
 ]

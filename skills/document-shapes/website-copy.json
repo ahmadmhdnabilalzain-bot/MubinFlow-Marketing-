@@ -6,7 +6,7 @@
     {"heading": "Claims list", "key": "claimsList"},
     {"heading": "Self-check", "key": "selfCheck"}
   ],
-  "headerKeys": ["firstScreen", "turns"],
+  "headerKeys": ["firstScreen", "turns", "contactForm", "legalChanges"],
   "body": {
     "type": "object",
     "properties": {
@@ -14,8 +14,10 @@
       "pages": {"$ref": "#/$defs/__schema22"},
       "claimsList": {"$ref": "#/$defs/__schema26"},
       "firstScreen": {"$ref": "#/$defs/__schema27"},
-      "turns": {"$ref": "#/$defs/__schema31"},
-      "selfCheck": {"$ref": "#/$defs/__schema32"}
+      "contactForm": {"$ref": "#/$defs/__schema31"},
+      "legalChanges": {"$ref": "#/$defs/__schema32"},
+      "turns": {"$ref": "#/$defs/__schema34"},
+      "selfCheck": {"$ref": "#/$defs/__schema35"}
     },
     "required": ["brief", "pages", "claimsList", "selfCheck"],
     "additionalProperties": false,
@@ -706,6 +708,58 @@
       },
       "__schema30": {"type": "string", "minLength": 1, "maxLength": 120},
       "__schema31": {
+        "type": "object",
+        "properties": {
+          "name": {"$ref": "#/$defs/__schema28"},
+          "email": {"$ref": "#/$defs/__schema28"},
+          "subject": {"$ref": "#/$defs/__schema28"},
+          "demo": {"$ref": "#/$defs/__schema28"},
+          "inquiry": {"$ref": "#/$defs/__schema28"},
+          "privacy": {"$ref": "#/$defs/__schema28"},
+          "message": {"$ref": "#/$defs/__schema28"},
+          "consent": {"$ref": "#/$defs/__schema28"},
+          "send": {"$ref": "#/$defs/__schema28"},
+          "success": {"$ref": "#/$defs/__schema28"},
+          "invalid": {"$ref": "#/$defs/__schema28"},
+          "failed": {"$ref": "#/$defs/__schema28"}
+        },
+        "required": [
+          "name",
+          "email",
+          "subject",
+          "demo",
+          "inquiry",
+          "privacy",
+          "message",
+          "consent",
+          "send",
+          "success",
+          "invalid",
+          "failed"
+        ],
+        "additionalProperties": false
+      },
+      "__schema32": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "page": {"type": "string", "minLength": 1, "maxLength": 40},
+            "language": {"type": "string", "enum": ["english", "arabic"]},
+            "from": {"type": "string", "minLength": 1, "maxLength": 2000},
+            "to": {"type": "string", "minLength": 1, "maxLength": 2000},
+            "names": {
+              "minItems": 1,
+              "type": "array",
+              "items": {"$ref": "#/$defs/__schema33"}
+            }
+          },
+          "required": ["page", "language", "from", "to", "names"],
+          "additionalProperties": false
+        }
+      },
+      "__schema33": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema34": {
         "type": "array",
         "items": {
           "type": "object",
@@ -718,7 +772,7 @@
           "additionalProperties": false
         }
       },
-      "__schema32": {
+      "__schema35": {
         "type": "object",
         "properties": {
           "preHandoffChecklistResult": {

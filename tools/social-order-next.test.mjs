@@ -37,3 +37,9 @@ test('a video is its script: nothing is made before approval', () => {
     assert.match(v.piece.script.en, /^Length: /);
   }
 });
+test('a piece outside the month is refused before anything is written',
+  () => {
+    assert.equal(got.past.ok, false);
+    assert.match(got.past.message, /not a piece of the month/);
+    assert.equal(got.asked.length, 2);
+  });

@@ -55,7 +55,8 @@ export const RULES = [
   S('tools/lib/site-testkit.mjs', 'fixture builder'),
   M(['tools/lib/site-headline.mjs', 'tools/lib/site-page-checks.mjs',
     'tools/lib/site-promises.mjs', 'tools/lib/site-turns.mjs',
-    'tools/lib/site-sheet-checks.mjs'],
+    'tools/lib/site-sheet-checks.mjs', 'tools/lib/site-contact-form.mjs',
+    'tools/lib/site-legal-offer.mjs'],
   'verb forms, headings and claim words the site text checks look for; '
     + 'never shown'),
   G('tools/lib/site-copy-doc.mjs', 'the Vision heading the writer is told '
@@ -113,7 +114,10 @@ export const RULES = [
     'tools/live/web-gs-enums/prove.mjs'], 'made-up clients in live runs'),
   M('tools/lib/social-order-script.mjs',
     'the Arabic question mark a caption is split on; no words'),
+  M('tools/lib/site-owner-facts.mjs',
+    'compliance-claim words looked for on a built page; never shown'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
+  S('tools/lib/social-order-next-cases.mjs', 'stand-in cases of a test'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
   F('packages/signup/src/issuer.ts',
     'the Arabic trade name of the issuer is a legal name (4vk)'),

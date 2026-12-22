@@ -1,0 +1,14 @@
+Owner rules for mubinflow.ae run on the real build step (stand-in
+order, no paid call) at claude/w-site-pages c64700c9, 2026-12-22.
+
+ok 1 - 4xg 4xh 4xi 4xk: the checker refuses each planted fault
+ok 2 - 4xh: no app address is written into the site code
+ok 3 - 4xg: the built site never carries the form inbox
+not ok 4 - 4xg: the form delivery reads SITE_FORM_INBOX by name
+not ok 5 - 4xh: Start opens the app named by SITE_APP_URL
+not ok 6 - 4xi: the built footer links the owner's accounts only
+ok 7 - 4xk: the brokers page claims nothing and asks a walkthrough
+ok 8 - 4xj: the own-site order is never approved by time
+# pass 5
+# fail 3
+# skipped 0

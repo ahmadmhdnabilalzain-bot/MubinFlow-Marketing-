@@ -3,10 +3,15 @@
 // one fact sheet, so they agree; each answer is checked and kept.
 import { conceptOf } from './website-makers.mjs';
 import { engineFaults } from './site-engine-check.mjs';
+import { LINES, engineFieldOf } from './site-arabic-fields.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
 import { englishOfScreen, firstScreenDraft } from './site-first-screen.mjs';
 import { turnsDraft } from './site-turns.mjs';
+import { contactFormDraft } from './site-contact-form.mjs';
+import {
+  legalChanges, legalOpenItems,
+} from './site-legal-offer.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import {
@@ -122,7 +127,7 @@ const headline = (page, en, text) => (isHome(page)
 
 const engineFields = (f, en, a) => engineFaults(
   pageLines(en, a, LINES).lines,
-  f.client).map((fault) => ({ field: 'arabic', fault }));
+  f.client).map((fault) => ({ field: engineFieldOf(fault), fault }));
 
 const arabicFaults = (f, page, en) => (a) => {
   const out = copyFaults({ arabic: a.arabic, ctaLabelAr: a.ctaLabelAr,
@@ -143,7 +148,6 @@ const arabicFaults = (f, page, en) => (a) => {
       .map((x) => ({ field: 'arabic', fault: x }))];
 };
 
-const LINES = ['ctaLabelAr', 'ctaLabel2Ar', 'titleAr', 'descriptionAr'];
 const keyFor = (name) => slugOf(name).slice(1).replace(/\W+/g, '-')
   || 'home';
 const stepOf = (name) =>
@@ -249,10 +253,10 @@ async function briefOf(ctx, f) {
       address: 'Plural, to the business.' } };
 }
 
-/** The first screen and the tour lines, in one gate call. */
+/** The first screen, the tour lines and the form, in one gate call. */
 async function screensAndTurns(ctx, f, concept, h1) {
   const parts = [await firstScreenDraft(ctx, f, concept, h1),
-    await turnsDraft(ctx, f, concept)];
+    await turnsDraft(ctx, f, concept), await contactFormDraft(ctx, f)];
   const said = await gateGroups(ctx, 'website-copy-screens',
     parts.filter(Boolean).map((p) => p.group));
   return parts.map((p) => p?.build(said.get(p.group.key)));
@@ -281,12 +285,15 @@ export async function websiteCopy(order, given, seats) {
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
   const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
     ?? '')?.[1];
-  const [screen, turns] = await screensAndTurns(ctx, f, concept, h1);
+  const [screen, turns, form] = await screensAndTurns(ctx, f, concept, h1);
+  const changes = await legalChanges(ctx, f);
   const brief = { ...await briefOf(ctx, f),
     ...copyRecord(order, f, rivalsOf(order), ctx.gateRecords) };
   const body = { brief, pages,
     ...(turns ? { turns } : {}),
     ...(screen ? { firstScreen: screen } : {}),
+    ...(form ? { contactForm: form } : {}),
+    ...(changes.length ? { legalChanges: changes } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
@@ -295,7 +302,8 @@ export async function websiteCopy(order, given, seats) {
       .filter((p) => missingLegal(f, p))
       .map((p) => openItem(legalItem(p))), ...f.pages
       .filter((p) => englishOnly(f, p))
-      .map((p) => openItem(arabicItem(p)))], f.versions);
+      .map((p) => openItem(arabicItem(p))),
+    ...legalOpenItems(changes).map((x) => openItem(x))], f.versions);
   return { document: { envelope: { ...envelope, handOff: [{ to:
     'web-developer', by: today(), next: 'Build the pages and the first '
     + 'screen from this copy, both languages, Arabic mirrored.' }] }, body } };

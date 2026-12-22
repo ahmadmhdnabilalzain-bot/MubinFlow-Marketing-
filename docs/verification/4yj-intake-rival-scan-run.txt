@@ -1,0 +1,25 @@
+4yj live run, 2026-12-22: the real visual-flow init on a signed
+intake, then the intake step with stand-in research ports. No paid
+call: the live search has not been run.
+
+order opened: order.json
+rival scan NOT RUN: no research key is stored (4yj) 
+rival scan filed: 2 kept, 0 dropped, rivals.json
+{
+  "readOn": "2026-12-22",
+  "rule": "4yj: the biggest companies worldwide doing the same kind of service; weak or basic sites dropped; at most six kept",
+  "rivals": [
+    {
+      "name": "alpha-erp",
+      "url": "https://alpha-erp.example",
+      "line": "One platform for the whole business"
+    },
+    {
+      "name": "beta-suite",
+      "url": "https://beta-suite.example",
+      "line": "One platform for the whole business"
+    }
+  ],
+  "dropped": []
+}
+

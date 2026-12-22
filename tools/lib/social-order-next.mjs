@@ -73,6 +73,9 @@ export function kindFault(p) {
 /** Piece `n` (from 0) of the month, alone, fed by the comments. */
 export const nextSeam = (writeMonth, whole) => ({
   async makeNext(c, o, n, at, comments, month) {
+    if (!(Number.isInteger(n) && n >= 0 && n < month.count)) {
+      return { ok: false, message: `${n}: not a piece of the month` };
+    }
     try {
       const { made, people } = await writeMonth(c, o, month.count, at,
         month.firstDay, month.mix, { n, comments });

@@ -31,23 +31,12 @@
    ]
   },
   "logo": {
-   "auto.naming": [
-    "your positioning page and name shortlist"
-   ],
    "msg.working-time": [
     "We are now working on {what}. We expect it in {time}."
    ],
    "msg.needs-you-time": [
     "Your turn: please {step}. We carry on at once when ",
     "you reply, and expect to finish in {time}."
-   ]
-  },
-  "logo-readme": {
-   "strategy": [
-    "Your positioning page and a shortlist of ten names in\n",
-    "English and Arabic. Words only: no domain has been checked\n",
-    "or held for any name. With an old mark, a page maps old to\n",
-    "new."
    ]
   },
   "social": {
@@ -539,9 +528,6 @@
    ],
    "logo-briefed": [
     "You confirmed your logo brief"
-   ],
-   "logo-named": [
-    "The naming work is ready"
    ],
    "logo-files": [
     "Your logo files were made"
