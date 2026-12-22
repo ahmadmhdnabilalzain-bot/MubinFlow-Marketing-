@@ -1,3 +1,5 @@
+ok   en: a double press of Start counts once 204 1
+ok   ar: a double press of Start counts once 204 1
 ok   en 1440: product preselected from the address marketing
 ok   en 1440: keyboard order name,email,product,kind,message,consent,BUTTON
 ok   en 1440: contrast

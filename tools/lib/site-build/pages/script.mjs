@@ -5,13 +5,19 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cspOf } from '../../web-assemble.mjs';
+import { clickEvent } from './clicks.mjs';
 import { kindOf } from './kind.mjs';
+
+const read = (name) => fs.readFileSync(new URL(`client/${name}`,
+  import.meta.url), 'utf8');
 
 /** The script a page carries, or null. */
 export function scriptOf(page, ctx) {
-  if (kindOf(page, ctx) !== 'contact') return null;
-  return fs.readFileSync(new URL('client/contact.js', import.meta.url),
-    'utf8');
+  const kind = kindOf(page, ctx);
+  if (kind === 'contact') return read('contact.js');
+  const counted = kind === 'product' && (page.copy.callsToAction ?? [])
+    .some((c) => clickEvent(page, ctx, c.destination));
+  return counted ? read('count.js') : null;
 }
 
 export function withScript(html, out, name, code) {

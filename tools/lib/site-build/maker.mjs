@@ -125,6 +125,7 @@ export async function buildSite(d) {
     captures: d.order.screenAssets ?? [],
     contactForm: (copy.body ?? copy).contactForm,
     clientApp: d.order.clientAppUrl,
+    events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }),
     signedScreen: signedScreenOf(d.concept, copy.firstScreen) };

@@ -2,6 +2,7 @@
 // section of the copy, each with one screen. Code places; the words are
 // website-copy's own.
 import { esc } from '../html.mjs';
+import { clickEvent } from './clicks.mjs';
 import { appWindow, desk, DESK, name } from './opening.mjs';
 import { pairScreens } from './pair.mjs';
 import { panel, screenIn } from './panel.mjs';
@@ -11,8 +12,13 @@ import { productOf } from './product-facts.mjs';
 /** The scene compositions, taken in turn. */
 export const SCENES = ['close', 'floor', 'rise'];
 
-const action = (call, lang, href) => `<a class="btn" href="${
-  esc(href)}">${esc(call.label[lang])}</a>`;
+/** A button; a counted one names its event for the page's script. */
+function action(call, lang, href, event) {
+  const count = event ? ` data-mf-block="count" data-count="${event
+  }" data-lang="${lang}"` : '';
+  return `<a class="btn" href="${esc(href)}"${count}>${
+    esc(call.label[lang])}</a>`;
+}
 
 /** `s`: { nodes, ids, i, p, lang, ctx } */
 function scene({ nodes, ids, i, p, lang, ctx }) {
@@ -45,7 +51,8 @@ export function productBody(page, lang, ctx, linkOf) {
   const p = productOf(page, ctx);
   const doc = page.doc[lang];
   const acts = page.copy.callsToAction.map((c) => action(c, lang,
-    linkOf(c.destination) ?? '')).join('');
+    linkOf(c.destination) ?? '', clickEvent(page, ctx, c.destination)))
+    .join('');
   // the English copy pairs them, so both languages match
   const at = placed(p, page.doc.en.sections);
   const opening = p.window ? appWindow : desk;

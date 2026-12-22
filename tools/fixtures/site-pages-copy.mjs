@@ -2,6 +2,7 @@
 // under site-guard's word bans. Arabic strings are ones already in the
 // repository (source.js, client lines): none is written here.
 import fs from 'node:fs';
+import { CLIENT_APP } from '../lib/site-cta.mjs';
 import { SOURCE } from '../../docs/briefs/site-v3-client/source.js';
 import { briefFixture, copyFixture } from
   '../lib/site-build-fixture.mjs';
@@ -108,6 +109,8 @@ const mkBlock = (i) => joined([0, 1, 2, 3, 4, 5].map((n) =>
   MK_AR[(n + i) % MK_AR.length])).split(/\s+/).slice(0, 52).join(' ');
 
 const marketingPage = (base) => ({ ...base,
+  callsToAction: [{ label: both(`Start ${MARKETING}`, `ابدأ ${MARKETING}`),
+    destination: CLIENT_APP }],
   english: md('Marketing you approve before it is used', MK.lead,
     MK.sections),
   arabic: md(AR.sectors.marketing.name, mkBlock(0),

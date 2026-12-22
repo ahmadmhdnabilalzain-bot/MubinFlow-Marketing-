@@ -31,6 +31,10 @@ const filed = (a) => order.records.findLast((r) => r.artifact === a)
 // the filed captures of both products, as the order registers them
 order.screenAssets = JSON.parse(fs.readFileSync(
   'docs/briefs/site-v3-client/screens/marketing/assets.json', 'utf8'));
+// the signed measurement plan's sample, filed as the order would hold it
+const plan = path.resolve(work, 'measurement-plan.json');
+fs.copyFileSync('lab/w-site-docs/samples/measurement-plan.json', plan);
+order.records.push({ artifact: 'measurement-plan', files: [plan] });
 fs.writeFileSync(filed('website-brief'), JSON.stringify(
   { body: pagesBriefFixture() }));
 fs.writeFileSync(filed('website-copy'), JSON.stringify(

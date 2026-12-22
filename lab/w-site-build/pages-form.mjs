@@ -67,6 +67,25 @@ async function run(lang, width) {
   await page.close();
 }
 
+/** A press of Start reaches the count, once, with nothing stored. */
+async function start(lang) {
+  const page = await browser.newPage();
+  await page.route('**/api/**', toWorker);
+  await page.goto(`${site.origin}/${lang}/marketing.html`,
+    { waitUntil: 'networkidle' });
+  const sent = page.waitForResponse('**/api/count');
+  await page.locator('a[data-count]').first().dblclick();
+  const status = (await sent).status();
+  const rows = await (await mf
+    .dispatchFetch('https://x.example/__counts')).json();
+  const n = rows.find((r) => r.key.endsWith(
+    `marketing_start_clicked|language=${lang}`))?.n;
+  check(`${lang}: a double press of Start counts once`,
+    status === 204 && n === 1, `${status} ${n}`);
+  await page.close();
+}
+
+for (const lang of ['en', 'ar']) await start(lang);
 for (const lang of ['en', 'ar']) {
   for (const width of [1440, 390]) await run(lang, width);
 }
