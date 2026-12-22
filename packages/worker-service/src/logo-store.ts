@@ -12,12 +12,7 @@ const FILE = "logo-order-file";
 /** The logo form's answers: the name, the sector, the feelings, the
  * uses and the style direction the client picked. */
 export type LogoIntake = { name: string; sector?: string;
-  feelings: string; uses: string; direction?: string;
-  /** The brief's naming line: who the name is for and what it must say.
-   * With it, the naming step runs (plan L20). */
-  naming?: string;
-  /** The old mark or name being replaced: adds the old-to-new page. */
-  oldMark?: string };
+  feelings: string; uses: string; direction?: string };
 
 /** What the order file keeps: who, when opened, the verified payment's
  * proof, and whether the client is regulated (silence never approves
@@ -85,11 +80,6 @@ async function openingEvents(r: ServiceRecords,
   const when = o.confirmedAt ? { at: o.confirmedAt } : {};
   for (const kind of ["intake", "brief-confirmed"] as const) {
     if (!have.has(kind)) await ev.add(o.client, o.order, { kind, ...when });
-  }
-  const ask = o.intake?.naming?.trim(), old = o.intake?.oldMark?.trim();
-  if ((ask || old) && !have.has("naming-asked")) {
-    await ev.add(o.client, o.order, { kind: "naming-asked",
-      rebrand: Boolean(old), ...when });
   }
 }
 

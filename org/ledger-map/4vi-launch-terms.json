@@ -423,11 +423,11 @@
  {
   "id": "4wy",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rival-gaps.test.mjs"
-  ],
-  "why": "logo-scope exception kind and its rows land in W-LOGO-SCOPE"
+   "tools/logo-scope.test.mjs",
+   "packages/worker-service/tests/logo-scope.test.ts"
+  ]
  },
  {
   "id": "4wz",
