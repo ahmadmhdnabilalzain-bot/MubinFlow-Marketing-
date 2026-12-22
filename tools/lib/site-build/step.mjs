@@ -17,6 +17,8 @@ import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
 
 const ROLE = 'web-developer';
+/** The pictures the built pages still ask for, beside the build. */
+export const SHOTS = 'shot-list.json';
 const list = (v) => (Array.isArray(v) ? v : []);
 const pictures = (order, artifact) => list(order.records)
   .findLast((r) => r.artifact === artifact)?.files
@@ -38,8 +40,13 @@ export function siteFiles(order, concept, deps) {
     === path.basename(f));
   return [...(mark ? [mark] : []), ...screens,
     ...filed.filter((f) => !same(f)),
-    ...pictures(order, 'website-visuals')];
+    ...pictures(order, 'website-visuals'), ...modelOf(order)];
 }
+
+/** The order's own 3D model of its product, when one is filed: the
+ * "object" block turns it. */
+const modelOf = (order) => [order.productModel?.file].filter((f) => f
+  && /\.glb$/i.test(f) && fs.existsSync(f));
 
 const sharp = createRequire(new URL('../../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
@@ -132,6 +139,8 @@ export async function siteStep(ctx, concept, deps, gates) {
       + `is not kept: ${r.faults.join('; ')}`,
     faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
   }
+  fs.writeFileSync(path.join(dirOf(ctx.file), SHOTS),
+    `${JSON.stringify(r.shots, null, 1)}\n`);
   return filed(ctx, deps, gates, { r, out, concept, started, brand });
 }
 

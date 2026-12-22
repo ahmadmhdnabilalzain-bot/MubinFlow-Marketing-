@@ -1,0 +1,20 @@
+/* cinematic: a full stage, the list laid over the lower picture */
+.blk-switch .bk-panels>div{grid-template-columns:1fr;position:relative;
+background:var(--bg)}
+.blk-switch .bk-pic{aspect-ratio:4/3;min-height:20rem}
+.blk-switch ul{display:grid;gap:0 2rem;margin-block-start:-4rem;
+position:relative;
+background:linear-gradient(transparent,var(--bg) 4rem)}
+.blk-switch li{padding-inline-start:0;padding-block:1.25rem}
+.blk-switch li+li{border:0}
+.blk-switch .bk-p1 li::before,.blk-switch li::before{position:static;
+display:block;width:3rem;height:5px;border:0;transform:none;
+background:var(--accent);margin-block-end:.75rem}
+.blk-switch .bk-p0 li::before{background:var(--line)}
+@media(min-width:56rem){
+.blk-switch .bk-panels>div{grid-template-columns:1fr;min-height:0}
+.blk-switch .bk-pic{aspect-ratio:21/10;min-height:0}
+.blk-switch ul{grid-template-columns:repeat(3,1fr);margin-block-start:-8rem;
+padding-inline:var(--pad);
+background:linear-gradient(transparent,var(--bg) 70%)}
+.blk-switch li+li+li+li{margin-block-start:1rem}}

@@ -1,0 +1,10 @@
+/* editorial: one column, centred, the lead quote in the display face */
+.blk-proof .bk-quotes{grid-template-columns:1fr;max-width:58rem;
+margin-inline:auto;text-align:center}
+.blk-proof figure{align-items:center;border-block-start:1px solid var(--ink)}
+.blk-proof figcaption{border:0;padding:0;align-items:center}
+.blk-proof .bk-first blockquote p{max-width:20ch;margin-inline:auto;
+font-family:var(--mf-display);font-size:clamp(2.6rem,6.4vw,5.5rem)}
+.blk-proof .bk-first::before{content:"";width:4rem;height:8px;
+background:var(--accent)}
+.blk-proof blockquote p{margin-inline:auto}

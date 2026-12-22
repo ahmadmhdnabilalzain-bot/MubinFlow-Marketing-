@@ -19,6 +19,7 @@ import { headlineFaults } from './site-headline.mjs';
 import { productFaults, productTask } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
 import { BLOCK, H1_WORDS } from './aims.mjs';
+import { BLOCK_SHAPES } from './site-build/blocks/index.mjs';
 
 export const ROLE = 'copywriter';
 export const RULES = 'Write website copy for a UAE business. Use only '
@@ -57,7 +58,8 @@ const headingRule = (page) => (isHome(page) ? ''
 
 export const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
   headingRule(page)}${aboutRule(page, f)}${productTask(f, page)}${
-  ctaRule(page, f)}\n${SHAPE}\n\`english\` holds that whole text.`
+  ctaRule(page, f)}\n${SHAPE}\n${BLOCK_SHAPES}\n\`english\` holds that whole `
+  + 'text.'
   + `\nAnswer {"heading","english","ctaLabel",`
   + `"titleEn" (aim ${TITLE_AIM}),"descriptionEn" (aim ${DESC_AIM})}.`;
 
@@ -65,7 +67,9 @@ export const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + 'Standard Arabic, meaning for meaning, names kept in Latin letters.'
   + '\n`arabic` keeps the English shape: the same "# " line, the same '
   + '"## " sections in the same order, each with its paragraph (aim '
-  + `${BLOCK[0]} to ${BLOCK[1]} words).` + secondAr(page, f)
+  + `${BLOCK[0]} to ${BLOCK[1]} words). Keep every "### " heading and `
+  + '"- " item, one for one, with the same ":" and "|" marks.'
+  + secondAr(page, f)
   + (isHome(page) && f.concept.headline.ar
     ? ` The "# " line is the picked Arabic headline "${
       f.concept.headline.ar}" addressed to the plural: change only the `

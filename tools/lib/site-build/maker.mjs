@@ -13,7 +13,7 @@ import { uiWords } from './ui-words.mjs';
 import { themeOf } from './theme.mjs';
 import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
-import { formPageKey, linkFaults } from './render.mjs';
+import { formPageKey, linkFaults, placedOn } from './render.mjs';
 import { gateRounds } from './gate-rounds.mjs';
 import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
@@ -28,6 +28,9 @@ import { keyFaults } from './text-keys.mjs';
 import { namesOf } from './names.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
 import { withWording } from '../client-wording.mjs';
+import { filedOf } from './blocks/filed.mjs';
+import { directionOf } from './blocks/direction.mjs';
+import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -106,10 +109,11 @@ const sceneOf = (json, theme) => {
 };
 
 /** The staged screens trimmed to content, each with its crops and,
- * where one is filed, its phone twin. */
-const preparedScreens = async (out, whole, ids, captures) => typed(
-  await focusScreens(out, await cropScreens(out, whole, ids), ids, whole),
-  captures);
+ * where one is filed, its phone twin; the home tours' own crops
+ * (`toured`) end on whole rows. */
+const preparedScreens = async (out, whole, ids, toured, captures) =>
+  typed(await rowScreens(out, await focusScreens(out,
+    await cropScreens(out, whole, ids), ids, whole), toured), captures);
 
 /** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
@@ -146,7 +150,9 @@ export async function buildSite(d) {
       copy.firstScreen) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
-      ...base.captures.map((a) => a.id)])], base.captures);
+      ...base.captures.map((a) => a.id)])],
+    base.first.groups.flatMap((g) => g.screens), base.captures);
+  base.filed = filedOf(d.order, d.read);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;
   base.switchWords = (copy.body ?? copy).languageSwitch;
@@ -159,7 +165,7 @@ export async function buildSite(d) {
     ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
-    differences: d.differences,
+    differences: d.differences, filed: base.filed,
     conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };
   const deps = { ask: d.ask, cache: d.cache };
   // a page composed in code needs no page plan from a seat: the staged
@@ -179,12 +185,17 @@ export async function buildSite(d) {
   // gated on a plain one; what passed is kept and not paid for again
   if (fallbacks.length) return { ok: false, code: 'failed', cost,
     faults: fallbacks.map((f) => `design refused: ${f}`) };
+  const direction = directionOf(d.concept, design.systemJson);
+  const shots = shotList(placedSections(plan.pages, plans, base),
+    base.screens, audienceOf(brief));
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
+    direction, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
     // one signature scene per page: the staged first screen, when the
     // signed copy gives one, replaces the WebGL scene
     scene: base.first ? null : sceneOf(design.systemJson, theme),
-    systemCss: design.systemJson.css ?? '', plans } };
+    systemCss: design.systemJson.css ?? '',
+    footer: design.systemJson.footer, plans } };
   const result = await gateRounds(state, plan, c, d, deps);
-  return { ...result, englishOnArabic: plan.languages.includes('ar')
+  return { ...result, shots, englishOnArabic: plan.languages.includes('ar')
     ? base.words.ar.english : [] };
 }

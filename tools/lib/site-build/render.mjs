@@ -6,6 +6,10 @@ import { arabicCss } from './arabic-css.mjs';
 import { oneScale } from './corners.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
+import { autoBlock, BLOCKS, blockCss } from './blocks/index.mjs';
+import { picturesOf } from './blocks/shots.mjs';
+import { kindOf } from './pages/kind.mjs';
+import { indexFooter } from './blocks/footer.mjs';
 import { formSection } from './form.mjs';
 import { stageHero } from './stage.mjs';
 import { stageBelow, stageClose } from './stage-scenes.mjs';
@@ -105,13 +109,18 @@ export function footer(page, lang, ctx) {
   // the wordmark is the way home; the menu names the other pages
   // an English-only page is named as such (its Arabic title says so)
   // a staged site's footer carries the legal pages; the menu the rest
-  const links = ctx.pages.filter((p) => (ctx.first ? p.legal
-    : p.key !== 'home')).map((p) => {
-    const en = lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '';
-    return `<a href="${urlOf(p.files[lang])}"${en}>${
-      esc(navLabel(p, lang))}</a>`;
-  });
+  const listed = ctx.pages.filter((p) => (ctx.first ? p.legal
+    : p.key !== 'home')).map((p) => ({ href: urlOf(p.files[lang]),
+    attrs: lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '',
+    label: navLabel(p, lang) }));
   const change = ctx.first ? langLink(page, lang, ctx) : '';
+  if (ctx.footer === 'index') {
+    return indexFooter({ links: listed, brand: ctx.brand,
+      direction: ctx.direction,
+      extra: `${change}\n${socialRow(ctx.social)}\n${lines.join('\n')}` });
+  }
+  const links = listed.map((l) => `<a href="${l.href}"${l.attrs}>${
+    esc(l.label)}</a>`);
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
     links.join('\n')}${change}</nav>\n${
     socialRow(ctx.social)}\n${lines.join('\n')}\n</div></footer>`;
@@ -152,10 +161,16 @@ function body(page, lang, plan, ctx) {
     const own = s.layout === 'band' || s.html?.includes('{{actions}}')
       ? actionsOf(page, lang, ctx) : '';
     const shot = screen(s.screen);
-    const layout = s.layout === 'showcase' && !shot ? 'prose' : s.layout;
+    const needs = s.layout === 'showcase'
+      || BLOCKS[s.layout]?.screen === 'required';
+    const layout = needs && !shot ? 'prose' : s.layout;
     // a screen already shown leaves its slot empty
     parts.push(section(nodes, { layout, html: s.html, screen: shot,
-      acts: own, accent: ctx.theme.accent, n: i + 1, flip }));
+      acts: own, accent: ctx.theme.accent, n: i + 1, flip, lang,
+      filed: ctx.filed, direction: ctx.direction,
+      pics: picturesOf(layout, page.doc.en.sections[i], { screen: shot,
+        filed: ctx.filed }, ctx.screens),
+      model: ctx.model }));
     if (layout === 'showcase') flip = !flip;
   });
   if (page.key === ctx.formKey) parts.push(formSection(lang, ctx.words[lang],
@@ -171,6 +186,11 @@ const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
       urlOf(file)}">`;
   }).join('\n') : '');
 
+/** The blocks a page places: the plan's, or a product page's lists. */
+export const placedOn = (page, plan, ctx) => (kindOf(page, ctx)
+  === 'product' ? page.doc.en.sections.map(autoBlock).filter(Boolean)
+  : (plan?.sections ?? []).map((s) => s.layout));
+
 /** One page as a whole document. */
 export function renderPage(page, lang, plan, ctx) {
   const seo = page.copy.seo;
@@ -182,6 +202,8 @@ export function renderPage(page, lang, plan, ctx) {
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
+    blockCss(placedOn(page, plan, ctx), ctx.theme, ctx.footer,
+      ctx.direction),
     fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

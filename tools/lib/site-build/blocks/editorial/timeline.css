@@ -1,0 +1,19 @@
+/* editorial: picture and words change sides down the page */
+.blk-timeline .bk-line{grid-template-columns:1fr;
+gap:clamp(3rem,7vw,6rem)}
+.blk-timeline li{padding:0}
+.blk-timeline li i{display:none}
+.blk-timeline li:nth-child(even){padding:0}
+.blk-timeline .bk-pic{aspect-ratio:4/3}
+.blk-timeline .bk-say{padding-block-start:1rem}
+.blk-timeline .bk-say::before{margin:0 0 .25rem;
+font-size:clamp(5rem,13vw,12rem);color:transparent;
+-webkit-text-stroke:2px var(--accent-text);
+font-family:var(--mf-display)}
+.blk-timeline h3{font-size:clamp(2.2rem,4.4vw,4rem)}
+.blk-timeline li p{font-size:1.35rem}
+@media(min-width:56rem){
+.blk-timeline li{display:grid;grid-template-columns:7fr 5fr;
+column-gap:5rem;align-items:center}
+.blk-timeline li:nth-child(even){grid-template-columns:5fr 7fr}
+.blk-timeline li:nth-child(even) .bk-pic{order:2}}

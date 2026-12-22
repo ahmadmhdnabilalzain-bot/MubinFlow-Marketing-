@@ -1,0 +1,20 @@
+/* editorial: a magazine spread, open on the page, pictures large */
+.blk-bento .bk-bento{gap:clamp(2.5rem,5vw,5rem) clamp(1.5rem,4vw,4rem)}
+.blk-bento .bk-t{background:none;overflow:visible;border-radius:0;
+color:var(--ink)}
+.blk-bento .bk-lead{color:var(--ink)}
+.blk-bento .bk-pic{border-radius:var(--bk-r);aspect-ratio:4/3}
+.blk-bento .bk-say{padding:1.25rem 0 0;
+border-block-end:1px solid var(--ink);padding-block-end:1rem}
+.blk-bento h3{font-size:clamp(2rem,3.4vw,3rem)}
+.blk-bento .bk-lead h3{font-size:clamp(3rem,6vw,5.5rem);}
+.blk-bento .bk-own{order:0;margin:0;background:var(--raised);
+padding:clamp(1rem,3vw,2.5rem) 0 0 0;aspect-ratio:auto}
+html[dir=ltr] .blk-bento .bk-own{padding-inline-start:clamp(1rem,3vw,2.5rem)}
+@media(min-width:56rem){
+.blk-bento .bk-t{grid-column:span 6}
+.blk-bento .bk-lead{grid-column:1/-1;grid-row:auto;display:grid;
+grid-template-columns:7fr 5fr;column-gap:4rem;align-items:end}
+.blk-bento .bk-lead .bk-own{min-height:0}
+.blk-bento .bk-t:nth-child(even){margin-block-start:6rem}
+.blk-bento .bk-t:nth-child(even) .bk-pic{aspect-ratio:4/5}}

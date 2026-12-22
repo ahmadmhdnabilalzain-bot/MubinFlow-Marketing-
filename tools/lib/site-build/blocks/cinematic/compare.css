@@ -1,0 +1,19 @@
+/* cinematic: the picture is the room, the table stands into it and the
+   client's column is lifted toward the reader */
+.blk-compare .bk-shot{width:100%;aspect-ratio:21/9;
+-webkit-mask-image:linear-gradient(#000 45%,transparent);
+mask-image:linear-gradient(#000 45%,transparent)}
+.blk-compare table{position:relative;margin-block-start:-6rem}
+.blk-compare tr>:last-child{background:var(--accent);
+color:var(--accent-ink);
+border-color:color-mix(in srgb,var(--accent-ink) 30%,var(--accent))}
+.blk-compare thead th:last-child{color:var(--accent-ink);
+border-radius:var(--bk-r) var(--bk-r) 0 0}
+.blk-compare tbody th{color:var(--ink)}
+@media(min-width:48rem){
+.blk-compare .bk-shot{margin:0}
+.blk-compare thead tr>:last-child,.blk-compare tbody tr>:last-child{
+box-shadow:var(--bk-lift)}}
+@media(max-width:47.99rem){
+.blk-compare .bk-shot{aspect-ratio:4/3}
+.blk-compare table{margin-block-start:-2rem}}
