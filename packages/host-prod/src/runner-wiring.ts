@@ -183,6 +183,7 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools, ...(made ? { makers: made.makers } : {}),
+      ...(env.MF_JOBS_ROOT ? { jobsRoot: env.MF_JOBS_ROOT } : {}),
       ...(seams.conceptPath ? { conceptPath: seams.conceptPath }
         : {}) } } : {}),
     ...(deliver ? { deliver } : {}),

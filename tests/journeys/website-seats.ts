@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -210,6 +211,19 @@ export function redate(env: Record<string, any>, date: string) {
   return out;
 }
 
+const SITE_DOCS = ["website-brief", "measurement-plan",
+  "arabic-brand-sheet", "website-copy"];
+
+/** A site document's seats, stood in: the flow's own `make` and the
+ * client's approval, in the stand-in kit's own process (4tr). */
+function siteDoc(jobsRoot: string, file: string, doc: string,
+  argv: string[]) {
+  const job = argv[argv.indexOf("--job-number") + 1]!;
+  execFileSync("node", ["--import", "tsx",
+    "tools/live/web-assemble/site-docs-make-testkit.mjs", file, jobsRoot,
+    job, doc], { encoding: "utf8", stdio: "pipe" });
+}
+
 export function seats(w: World, c: Ctx) {
   let file = "";
   return {
@@ -234,6 +248,9 @@ export function seats(w: World, c: Ctx) {
       (w.wiring.order as { flow?: unknown }).flow = { main: async (
         a: string[]) => {
         if (filed(a[1]!, a[0]!, a[2])) return;
+        if (a[0] === "make" && SITE_DOCS.includes(a[2]!)) {
+          return siteDoc(w.jobsRoot, a[1]!, a[2]!, a);
+        }
         const lines: string[] = [];
         const log = console.log;
         console.log = (...x: unknown[]) => { lines.push(x.join(" ")); };

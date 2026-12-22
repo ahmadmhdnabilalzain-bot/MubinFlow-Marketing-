@@ -60,7 +60,9 @@ export type OrderDeps = { files: Files; tools: Tools; makers?: object;
   flow?: unknown; dry?: boolean;
   /** The concept path new orders open on: the five cards (LEDGER 4yg)
    * unless a walk of the older council path names it. */
-  conceptPath?: "cards" | "council" };
+  conceptPath?: "cards" | "council";
+  /** Where the jobs' folders are (`MF_JOBS_ROOT`). */
+  jobsRoot?: string };
 
 /** The jobs table's website-order port, over every client's order file,
  * with the client's own pick joined at its lock. */
@@ -77,12 +79,12 @@ WebsiteOrderPorts {
       await fileCardDocs(h, c, d.tools.jobNumberOf(file, id), file);
     }
   };
-  /** A card step meters its calls and writes the picked concept under
-   * the job's folder, so it stands before the step runs. */
+  /** A step meters its calls under the job's folder, on either concept
+   * path, so it stands before the step runs. */
   const jobFolder = async (c: string, id: string) => {
     const file = d.files(c)[id];
-    const root = process.env["MF_JOBS_ROOT"];
-    if (!file || !root || d.conceptPath === "council") return;
+    const root = d.jobsRoot ?? process.env["MF_JOBS_ROOT"];
+    if (!file || !root) return;
     const made = await ensureJobFolder(h.ports.store, root, c,
       d.tools.jobNumberOf(file, id));
     if (!made.ok) console.warn(made.message);

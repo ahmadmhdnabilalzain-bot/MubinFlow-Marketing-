@@ -15,6 +15,7 @@ import {
 import {
   briefOnOrder, keepSignedIntake, namesOnOrder,
 } from "./order-inputs";
+import { ensureJobFolder } from "./job-usage";
 
 export type Opened = { ok: true; file: string; opened: boolean }
   | { ok: false; code: "no-intake" | "refused" | "no-tools";
@@ -71,6 +72,32 @@ async function keepRecords(h: ProdHost, p: PaidEvent, file: string) {
   await briefOnOrder(h, p.client, number, file);
 }
 
+/** The model door reads an order's brief and amendments under
+ * `<jobs root>/<order id>`: the order's folder stands there. */
+function linkOrder(root: string, order: string, dir: string) {
+  const at = path.join(root, order);
+  if (!/^[\w-]+$/.test(order) || fs.existsSync(at)) return;
+  fs.mkdirSync(root, { recursive: true });
+  fs.symlinkSync(dir, at);
+}
+
+/** What the site documents need of a new order on either concept path:
+ * the client's trade name and the job's folder, under which every model
+ * call is metered. Both are made once; a standing one is kept. */
+async function readyForDocs(h: ProdHost, d: OrderDeps, client: string,
+  file: string) {
+  await namesOnOrder(h, client, file);
+  const on = JSON.parse(fs.readFileSync(file, "utf8")) as
+    { jobNumber?: string; orderId?: string };
+  const job = on.jobNumber;
+  const root = d.jobsRoot ?? process.env["MF_JOBS_ROOT"];
+  if (!root) return;
+  if (on.orderId) linkOrder(root, on.orderId, path.dirname(file));
+  if (!job) return;
+  const made = await ensureJobFolder(h.ports.store, root, client, job);
+  if (!made.ok) console.warn(made.message);
+}
+
 /** Opens the order file of a paid website order, once; a file that
  * stands is left as it is. Then records the verified payment and puts
  * every recorded payment on the file: the payment is kept before the
@@ -82,6 +109,7 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
     message: "the flow's tools are not loaded" };
   const file = path.resolve(dir, p.client, "order.json");
   if (fs.existsSync(file)) {
+    await readyForDocs(h, d, p.client, file);
     await recordVerifiedPayment(h.db, p);
     await applyPayments(h.db, filesIn(dir));
     return { ok: true, file, opened: false };
@@ -106,7 +134,7 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
       || "the flow refused to open the order" };
   }
   await keepRecords(h, p, file);
-  if (d.conceptPath !== "council") await namesOnOrder(h, p.client, file);
+  await readyForDocs(h, d, p.client, file);
   await recordVerifiedPayment(h.db, p);
   await applyPayments(h.db, filesIn(dir));
   return { ok: true, file, opened: true };

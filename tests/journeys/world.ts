@@ -75,6 +75,8 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
+  // the flow's tools read the jobs root from the worker's environment
+  if (o.website) process.env["MF_JOBS_ROOT"] = jobsRoot;
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
     ...(o.website ? { MF_JOBS_ROOT: jobsRoot } : {}) },
   // these walks drive the older council path, which orders opened
