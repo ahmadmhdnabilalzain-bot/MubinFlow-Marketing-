@@ -9,7 +9,7 @@ export const LT_PORT = 8081;
 export const LT_VERSION = '6.6'; // as tools/arabic-tools-setup.sh pins it
 
 export const javaArgs = ({ dir, port = LT_PORT, heapMb = 768 }) => [
-  `-Xmx${heapMb}m`, '-cp',
+  `-Xmx${heapMb}m`, '-XX:+ExitOnOutOfMemoryError', '-cp',
   `${dir}/LanguageTool-${LT_VERSION}/languagetool-server.jar`,
   'org.languagetool.server.HTTPServer', '--port', String(port)];
 
