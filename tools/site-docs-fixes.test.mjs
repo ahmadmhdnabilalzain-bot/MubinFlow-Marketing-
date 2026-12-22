@@ -62,7 +62,8 @@ test('b: the client\'s own legal text is carried word for word',
     valid('website-copy', document);
     const long = structuredClone(document);
     long.body.pages[0].english = 'word '.repeat(600);
-    assert.throws(() => valid('website-copy', long), /at most 2000/);
+    // rule 4za: a long page is accepted, its size is an aim
+    valid('website-copy', long);
     assert.equal((await websiteBrief(ORDER, facts)).document.body.pages[1]
       .priority, 'must');
   });
