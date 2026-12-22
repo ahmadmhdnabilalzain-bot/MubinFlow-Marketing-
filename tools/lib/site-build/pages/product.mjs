@@ -41,7 +41,9 @@ function placed(p, sections) {
   if (!p.window) return { opening: p.screens, scenes: paired };
   const scenes = paired.map((ids) => ids.slice(0, 1));
   const used = new Set(scenes.flat());
-  return { opening: p.screens.filter((id) => !used.has(id)), scenes };
+  const spare = p.screens.filter((id) => !used.has(id));
+  // the window is never empty: with none to spare it repeats the first
+  return { opening: spare.length ? spare : p.screens.slice(0, 1), scenes };
 }
 
 /** The last word. A button still waiting for its address lands here. */
