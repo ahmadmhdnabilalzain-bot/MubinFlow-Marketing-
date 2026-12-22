@@ -3,6 +3,7 @@
 // that would not mirror in Arabic.
 import fs from 'node:fs';
 import { scanText } from '../../check-ui-bans.mjs';
+import { hiddenWords } from './css-hide.mjs';
 
 export const CSS_LIMIT = 4000;
 
@@ -20,10 +21,6 @@ const BANNED = [
   [/url\s*\(|@import|@font-face|expression\s*\(|<\//i, 'it may not load '
     + 'or embed anything'],
   [/(^|[\s;{])content\s*:/i, 'content: would add words'],
-  [new RegExp(['display\\s*:\\s*none', 'visibility\\s*:\\s*hidden',
-    'opacity\\s*:\\s*0(\\.0+)?\\s*(;|}|!|$)', 'color\\s*:\\s*transparent',
-    'font-size\\s*:\\s*0'].join('|'), 'i'),
-    'it may not hide words'],
   [new RegExp(['(^|[\\s;{])((margin|padding|border)-)?(left|right)\\s*:',
     '(^|[\\s;{])float\\s*:', 'text-align\\s*:\\s*(left|right)'].join('|'), 'i'),
     'use logical properties (inline-start, start) so Arabic mirrors'],
@@ -48,5 +45,5 @@ export function cssFaults(css) {
     .map(([, why]) => `css: ${why}`);
   if (css.length > CSS_LIMIT) out.push(`css: over ${CSS_LIMIT} characters`);
   if (!balanced(css)) out.push('css: braces do not balance');
-  return [...out, ...bans(css)];
+  return [...out, ...hiddenWords(css), ...bans(css)];
 }

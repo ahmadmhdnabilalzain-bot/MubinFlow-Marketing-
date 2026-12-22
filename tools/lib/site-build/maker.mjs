@@ -170,7 +170,7 @@ export async function buildSite(d) {
   // a refused design never reaches the client, so nothing is composed or
   // gated on a plain one; what passed is kept and not paid for again
   if (fallbacks.length) return { ok: false, code: 'failed', cost,
-    faults: fallbacks.map((f) => `design refused twice: ${f}`) };
+    faults: fallbacks.map((f) => `design refused: ${f}`) };
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
     // one signature scene per page: the staged first screen, when the
     // signed copy gives one, replaces the WebGL scene
