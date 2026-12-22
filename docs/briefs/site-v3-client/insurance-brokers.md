@@ -75,3 +75,12 @@ business on one dashboard.
 
 "Book a walkthrough": a live walkthrough on the broker's own lines of
 business. It uses the site form (SITE_FORM_INBOX, 4xg).
+
+## What the first summary left out
+
+- The team sees the sale, the premium and the margin at once, and growth
+  is measured in premium.
+- Every figure ties, from insurer statement to payslip.
+- Commission is accounted with VAT on commission and ledger journals.
+- Payroll and the salary file are made in one run.
+- HR keeps leave, attendance and staff documents.

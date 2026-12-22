@@ -5,6 +5,10 @@
 //   node --import tsx tools/social-order-run.mjs status
 //   node --import tsx tools/social-order-run.mjs next --spend
 //   node ... approve p1 | comment p1 "words" | script-approve p3
+//   node ... words p1 --spend   (the change in words only, no picture)
+//   node ... words p1 --review <file> --spend   (a review;
+//     with --new-ideas too; --only 2,3 mends those slides)
+//   node ... read p1 --spend    (the buyer's reading of the kept words)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
 import { lockRun } from './lib/run-lock.mjs';
@@ -29,16 +33,17 @@ const noneAsked = async () => {
 };
 const usage = (why) => { console.error(why); process.exit(2); };
 
-if (!['status', 'next', 'redraw', ...ACTS].includes(verb)) {
+if (!['status', 'next', 'words', 'read', 'redraw', ...ACTS].includes(verb)) {
   usage(`unknown: ${verb}`);
 }
-if (verb === 'next' && !process.argv.includes('--spend')) {
-  usage('next makes paid calls: add --spend');
+const PAID = ['next', 'words', 'read'];
+if (PAID.includes(verb) && !process.argv.includes('--spend')) {
+  usage(`${verb} makes paid calls: add --spend`);
 }
 // the model is named by the environment, as on the host
 const model = process.env.MARKETING_SOCIAL_MODEL;
-if (verb === 'next' && !model) usage('set MARKETING_SOCIAL_MODEL');
-if ([...ACTS, 'redraw'].includes(verb) && !piece) {
+if (PAID.includes(verb) && !model) usage('set MARKETING_SOCIAL_MODEL');
+if ([...ACTS, 'words', 'read', 'redraw'].includes(verb) && !piece) {
   usage(`${verb} needs a piece, as p1`);
 }
 const text = verb === 'script-edit' && extra
@@ -60,6 +65,19 @@ const run = await openRun({ records, folder: path.join(home, 'work'),
     // a redraw may not ask, or pay, anyone
     ...(verb === 'redraw' ? { designer: noneAsked, pictures: noneAsked,
       peopleDoor: { make: noneAsked, edit: noneAsked } } : {}) } });
+if (verb === 'words') {
+  const at = process.argv.indexOf('--review');
+  const argc = process.argv.length;
+  const w = await run.draft(piece,
+    at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : '',
+    process.argv.includes('--new-ideas'),
+    process.argv[process.argv.indexOf('--cover') + 1 || argc] ?? '',
+    (process.argv[process.argv.indexOf('--only') + 1 || argc] ?? '')
+      .split(',').filter(Boolean).map(Number));
+  console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
+    design: w.design, caption: w.caption, left: w.left }, null, 1));
+}
+if (verb === 'read') console.log(JSON.stringify(await run.read(piece)));
 if (verb === 'redraw') {
   console.log((await run.redraw(piece)).files.join(' '));
 }

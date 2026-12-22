@@ -1049,5 +1049,14 @@
   "grade": "partial",
   "evidence": [],
   "why": "one profile a client, read by every service"
+ },
+ {
+  "id": "4zr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/chat-record.test.mjs"
+  ],
+  "why": "the chat record tool and its test"
  }
 ]

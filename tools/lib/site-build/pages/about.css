@@ -10,8 +10,12 @@ align-items:start}
 .ab-shot img{aspect-ratio:16/10;object-fit:contain;object-position:50% 0;
 background:#f4f6f8}
 .ab-shot.ab-mobile img{aspect-ratio:auto;background:none}
-.ab-one:has(.ab-mobile){inline-size:100%;max-inline-size:28rem;
-justify-self:center}
+/* one scene: the two stand on one lit bed, level top and bottom */
+.ab-family:has(.ab-mobile){background:var(--raised,#1a212b);gap:2rem;
+border:1px solid var(--line);border-radius:16px;padding:2rem 1rem}
+.ab-one:has(.ab-mobile){inline-size:100%;max-inline-size:30rem;
+justify-self:center;align-self:stretch;display:flex;flex-direction:column}
+.ab-shot.ab-mobile{flex:1;background:#f4f6f8}
 .ab-spread{display:grid;grid-template-columns:minmax(0,1fr);
 column-gap:2rem;padding:0 var(--edge)}
 .ab-is{border-block-start:1px solid var(--line);padding-block:3rem 4rem}
@@ -36,7 +40,8 @@ margin-block-start:2rem;
 color:var(--body)}
 .ab-aim .acts{margin-block-start:2.5rem}
 @media(min-width:48rem){
-.ab-family{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ab-family:not(:has(.ab-mobile)){grid-template-columns:repeat(2,
+minmax(0,1fr))}
 .ab-spread{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:64rem){
@@ -46,13 +51,11 @@ column-gap:4rem;align-items:start}
 .ab-say h1{grid-row:1/span 4}
 .ab-say>:not(h1){grid-column:2}
 /* the two stand under the words, each at a size it can be read */
-.ab-family{justify-content:center;column-gap:4rem}
-.ab-family:has(.ab-mobile){grid-template-columns:repeat(2,28rem)}
+.ab-family{justify-content:center;column-gap:4rem;padding-block:3rem}
+.ab-family{column-gap:2rem}
 .ab-aim{padding-block:8rem}
 }
-/* a tablet swipes the two, so each keeps a size it can be read at */
-@media(min-width:40.0625rem) and (max-width:63.99rem){
-.ab-family:has(.ab-mobile){display:flex;gap:1rem;overflow-x:auto;
-scroll-snap-type:x mandatory}
-.ab-family>.ab-one:has(.ab-mobile){flex:0 0 26rem;scroll-snap-align:start}
+@media(min-width:72rem){
+.ab-family:has(.ab-mobile){grid-template-columns:repeat(2,
+minmax(0,30rem))}
 }

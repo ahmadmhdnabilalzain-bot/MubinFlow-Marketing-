@@ -76,6 +76,11 @@ padding-block:2rem 1.5rem;border-block-start:1px solid var(--rule)}
 .st-paths .st-say-2{order:3}
 .st-paths .st-under-2{order:4}
 .st-paths .btn{min-height:56px}
+/* the two questions and the closing line are one closing scene: one rule
+above it, none inside, and its buttons once at the foot */
+.st-flow>.st-paths,.st-end{--gap:2rem}
+.st-flow>.st-paths::before,.st-end::before{content:none}
+.st-flow>.st-places{padding-block-end:1rem}
 .st-end{display:flex;flex-direction:column;align-items:flex-start;gap:3rem}
 .st-end .st-big{font-size:clamp(2.2rem,6vw,6rem);max-inline-size:14em;
 font-weight:600}
@@ -105,8 +110,7 @@ column-gap:1.5rem;align-items:start}
 .st-places .st-act{box-sizing:border-box;align-self:stretch;
 padding-block:2.5rem;border-block-start:1px solid var(--rule)}
 .st-places .st-who{grid-column:1/5}
-.st-places .st-say-1,.st-places .st-say-2{grid-column:5/9}
-.st-places .st-act{grid-column:9/-1;justify-self:stretch;text-align:end}
+.st-places .st-say-1,.st-places .st-say-2{grid-column:5/-1}
 .st-paths .st-two{grid-template-columns:1fr 1fr;column-gap:3rem}
 .st-paths .st-say{padding-block-start:2.5rem}
 .st-paths .st-say-2{order:2}

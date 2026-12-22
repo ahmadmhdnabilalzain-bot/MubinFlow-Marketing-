@@ -7,6 +7,8 @@
 import path from 'node:path';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
+import { buyerReader } from './social-buyer.mjs';
+import { ideaChooser } from './social-ideas-first.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
@@ -46,7 +48,11 @@ export async function socialOrderWiring({ records, profile = records, model,
   motion, pictures, describe, genPorts, spend, proof, draw, trial,
   peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
   designer = given ? undefined : designerAgent(claudeAsk),
-  stranger = given ? undefined : strangerReader(claudeAsk) }) {
+  stranger = given ? undefined : strangerReader(claudeAsk),
+  buyer = given ? undefined : buyerReader(claudeAsk),
+  ideas = given ? undefined : ideaChooser(claudeAsk),
+  // nothing is written before the buyer is known (4zd)
+  requirePositioning = !given }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -97,6 +103,10 @@ export async function socialOrderWiring({ records, profile = records, model,
     // is the studio's flag for held families, set by code, never by a
     // client or the maker
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
+    ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
+    requirePositioning,
+    saidOf: async (c, o) => (await records.list('social-acts',
+      `${c}/${o}/`)).map((x) => x.value.text).filter(Boolean),
     proof: proof === true, ...(draw ? { draw } : {}),
     ...(trial ? { trial } : {}), ...(peopleDoor ? { peopleDoor } : {}),
     // the client's own files, kept on the order form (pu-file-door)

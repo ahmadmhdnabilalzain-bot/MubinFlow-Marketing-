@@ -111,7 +111,10 @@ export async function openOwnOrder(records, languages) {
   await ws.openSocialOrder(records, { client, order: id, business, count,
     perPeriod, oneByOne: true, ownOrder: true, regulated: false });
   const read = oneProduct(briefOfBody(body, client));
-  const from = { ...read, ...offerOf(body),
+  const { positioning } = setOf(OWN.product);
+  const from = { ...read, ...offerOf(body), positioning,
+    claimRules: [...read.claimRules,
+      ...positioning.notYet.map((x) => x.say)],
     ...(languages ? { languages } : {}),
     facts: ownFacts(read.facts, body, languages) };
   await ws.confirmSocialBrief(records, client, id, { ...from, business,
