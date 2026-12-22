@@ -73,6 +73,20 @@ describe("one piece at a time", () => {
 
 /** A one-at-a-time order whose first piece is a video (planPieces of
  * MIX1: index 8 is the first video). */
+describe("our own order", () => {
+  it("is made with no payment; a client's unpaid order waits", async () => {
+    const theirs = rig();
+    theirs.facts.paid = false;
+    await theirs.tick();
+    expect(theirs.asked).toHaveLength(0);
+    const ours = rig();
+    ours.facts.paid = false;
+    ours.facts.ownOrder = true;
+    await ours.tick();
+    expect((await ours.pieces()).map((p) => p.status)).toEqual(["waiting"]);
+  });
+});
+
 function videoRig() {
   const r = monthRig({ mix: MIX1, plan: true });
   r.facts.oneByOne = true;

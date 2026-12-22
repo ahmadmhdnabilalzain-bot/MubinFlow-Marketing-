@@ -108,6 +108,9 @@ export type SocialFacts = {
   briefConfirmed: boolean;
   /** The verified payment event came (never typed by a person). */
   paid: boolean;
+  /** Our own order (the agency is the client): no payment is taken, so
+   * none is waited for (4re). Set only by the own-order intake. */
+  ownOrder?: boolean;
   /** A person must release this client's public pieces. */
   regulated: boolean;
   /** Pieces in the package. */

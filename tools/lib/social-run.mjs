@@ -1,0 +1,47 @@
+// The job of our own social order on a given wiring: one tick of the
+// app's own job row, and the owner's word recorded through the app's own
+// door. The rehearsal gives stand-ins; the real run gives nothing.
+import './ts-load.mjs';
+import path from 'node:path';
+import { OWN } from './social-own-order.mjs';
+import { socialOrderWiring } from './social-order-wiring.mjs';
+
+const WS = '../../packages/worker-service/src/';
+const { client: C, order: O } = OWN;
+
+/** `wiring` is what socialOrderWiring takes beside the records and
+ * folders; `say` takes each line. A piece that cannot be made says why. */
+export async function openRun({ records, folder, say, wiring = {},
+  clock = () => Date.now() }) {
+  const ws = await import(`${WS}index.ts`);
+  const { socialOrderJobs } = await import(`${WS}social-order.ts`);
+  const { JOBS } = await import(`${WS}jobs-table.ts`);
+  const { SERVICE_DEFAULTS } = await import(`${WS}settings.ts`);
+  process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
+  const wired = await socialOrderWiring({ records, base: folder,
+    jobsRoot: path.join(folder, 'jobs'), ...wiring });
+  const make = wired.ports.makeNext;
+  wired.ports.makeNext = async (...a) => {
+    const made = await make(...a);
+    if (!made.ok) say(`  STOP: ${made.message}`);
+    return made;
+  };
+  const env = { records, settings: SERVICE_DEFAULTS, owner: 'social-run',
+    ports: { socialOrders: wired.ports }, host: { run: {}, ports: {
+      notify: { put: async () => ({ ok: true }) },
+      store: { get: async () => ({ ok: false }),
+        acquireRunLease: async () => ({ ok: true }),
+        releaseRunLease: async () => ({ ok: true }) } } } };
+  const row = JOBS.find((j) => j.id === 'social-order');
+  const iso = () => new Date(clock()).toISOString();
+  return { records, ws,
+    tick: () => socialOrderJobs(env, row, C, iso(), 'Asia/Dubai'),
+    // the act's id is its moment: a second run never overwrites one
+    act: (a) => ws.recordSocialAct(records, C, O,
+      { ...a, id: `owner-${clock()}-${a.piece}` }, iso()),
+    state: () => records.get('social-order', `${C}/${O}`) };
+}
+
+export const shape = (p) => `${p.id} ${p.form} ${p.status}`
+  + (p.scripting ? `, script ${p.scripting.status}` : '')
+  + `, ${p.files.length} file(s)`;

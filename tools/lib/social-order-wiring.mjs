@@ -51,7 +51,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     const f = await records.get('social-facts', `${c}/${o}`);
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);
     return { business: f.brief.business, sector: f.brief.sector,
-      goals: f.brief.goals, tone: f.brief.tone };
+      goals: f.brief.goals, tone: f.brief.tone,
+      ...(f.brief.mustNotSay ? { mustNotSay: f.brief.mustNotSay } : {}) };
   });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
