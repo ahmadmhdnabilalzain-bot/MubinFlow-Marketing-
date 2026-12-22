@@ -35572,11 +35572,9 @@
     "// at once are two, never one. Ids of counted sends go ",
     "after their day."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-provision.test.ts"
    ]
   },
   {
@@ -35662,6 +35660,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-deploy/tests/form-provision.test.ts",
     "packages/site-deploy/tests/hold.test.ts"
    ]
   },
