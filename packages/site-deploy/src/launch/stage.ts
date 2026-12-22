@@ -59,7 +59,8 @@ export async function stageSite(i: StageInput):
     const url = await upload(i, token, accountId, { user, pass });
     const bad = await faultsOf(i, url, basicAuth(user, pass));
     if (bad.length) return stop("staging-failed", bad.join("; "));
-    return ok({ staged: { fingerprint: fingerprintOf(i.site.files),
+    return ok({ staged: { fingerprint: fingerprintOf(i.site.files,
+      i.site.config),
       stamp: i.stamp, url, at: new Date(i.tools.now()).toISOString() } });
   } catch (e) {
     return stop("host-error", scrub((e as Error).message, token));

@@ -33,6 +33,21 @@ function orderOf(client: string) {
     : { file: "", order: {} };
 }
 
+type Print = { launchPrint(order: object, file: string):
+  { fingerprint: string; inbox: string | null } | null };
+
+/** What the job page shows for approval now, read from the order's own
+ * build; null when the job has no built site on disk. */
+export async function shownLaunch(client: string, job: string) {
+  const { file, order } = orderOf(client);
+  const named = (order as { jobNumber?: string }).jobNumber;
+  if (!file || (named && named !== job)) return null;
+  const m = await import(/* webpackIgnore: true */
+    /* turbopackIgnore: true */
+    pathToFileURL(path.join(repo(), "tools/lib/launch-print.mjs")).href);
+  return (m as unknown as Print).launchPrint(order, file);
+}
+
 export const HELD = { ok: false as const, code: "final-check",
   message: "our final checks are not finished" };
 
