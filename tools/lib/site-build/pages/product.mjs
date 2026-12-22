@@ -80,6 +80,18 @@ export function questions(faq, lang) {
   }</p></details>`).join('\n')}\n</section>`;
 }
 
+function fresh(p, scenes) {
+  const taken = new Set(scenes.flat());
+  const unseen = p.screens.filter((id) => !taken.has(id)
+    && !p.signed?.includes(id));
+  // two stay back for the opening's window
+  for (const [i, ids] of scenes.entries()) {
+    if (i && p.signed?.includes(ids[0]) && unseen.length > 2) {
+      scenes[i] = [unseen.pop()];
+    }
+  }
+}
+
 /** Which screens stand where. With further captures the scenes take
  * those first, three at most each, and leave the desk's large screen to
  * the opening. A window holds one screen a section. */
@@ -89,10 +101,12 @@ export function placed(p, sections) {
     : p.screens);
   const scenes = paired.map((ids) => ids.slice(0, p.window ? 1 : 3));
   // the opening takes what no section shows: a page shows a screen once
-  // what the home page has not shown leads the opening
+  // the home page has shown the signed screens: a later section of a
+  // window takes one the visitor has not seen, the latest filed first
+  if (p.window) fresh(p, scenes);
   const used = new Set(scenes.flat());
   const spare = [false, true].flatMap((signed) => p.screens.filter(
-    (id) => !used.has(id) && p.signed.includes(id) === signed));
+    (id) => !used.has(id) && p.signed?.includes(id) === signed));
   if (spare.length) return { opening: spare, scenes };
   // none to spare: it repeats, the first section's screen in front
   const front = scenes[0]?.[0];

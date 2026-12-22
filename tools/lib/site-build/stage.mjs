@@ -5,7 +5,7 @@
 // missing field stops the build.
 import fs from 'node:fs';
 import { nameLines } from './names.mjs';
-import { phoneFirst } from './pages/panel.mjs';
+import { source } from './pages/panel.mjs';
 import { esc, tagOf } from './html.mjs';
 
 /** The first screen's one script: a mouse moves the stacks' depth. */
@@ -51,11 +51,15 @@ const taken = (id, s) => (WHOLE.has(id) && /-cut\./.test(s.src)
 // the first screen is above the fold: nothing in it waits to load. A phone
 // is handed the front screen's own phone twin.
 const shot = (id, s, alt, front) => {
-  const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
-    esc(alt)}" data-sizes="${sizesOf(id)}"${
+  // in front, a filed twin is what reads at any width
+  const seen = front && s.phone ? s.phone : s;
+  const img = `<img src="${seen.src}" width="${seen.w}" height="${seen.h
+  }" alt="${esc(alt)}" data-sizes="${sizesOf(id)}"${
     front ? ' fetchpriority="high"' : ''}>`;
-  return `<figure class="st-card" data-screen="${esc(id)}">${
-    front ? phoneFirst(s, img) : img}</figure>`;
+  const framed = seen === s ? '' : ' st-framed';
+  return `<figure class="st-card${framed}" data-screen="${esc(id)}">${
+    framed ? `<picture>${source('', s.phone.webp, '100vw')}${img}</picture>`
+      : img}</figure>`;
 };
 
 const word = (v, lang, cls) => (v?.[lang]
@@ -89,10 +93,25 @@ export function actionLink(g, p, i, cls) {
     esc(g.action[p.lang])}</a>`;
 }
 
-/** The headline's length and longest word: its size and its column
- * follow them. */
-const measureOf = (text) => `--chars:${text.length};--word:${Math.max(
-  ...text.split(/\s+/).map((w) => w.length))}`;
+// three strips of heading stand behind the first product's front screen
+const STRIPS = 0.69;
+
+/** Each front screen's height to its width, where one is known. */
+function fronts({ first, screens }) {
+  const [a, b] = first.groups.map((g) => {
+    const s = screens[g.screens.find((id) => screens[id])];
+    const seen = s?.phone ?? s;
+    return seen?.w ? seen.h / seen.w : null;
+  });
+  return [a ? `--tall:${(STRIPS + a).toFixed(3)}` : '',
+    b ? `--front-b:${b.toFixed(3)}` : ''].filter(Boolean);
+}
+
+/** The headline's length and longest word, which its size and column
+ * follow, and the shapes of the screens in front. */
+const measureOf = (text, p) => [`--chars:${text.length}`, `--word:${
+  Math.max(...text.split(/\s+/).map((w) => w.length))}`,
+...fronts(p)].join(';');
 
 /** The first screen: words between the two groups. `p`: { lang, first,
  * screens, links: [href] }. */
@@ -110,7 +129,7 @@ export function stageHero(lead, p) {
       cards(g, p.lang, p.screens)}\n</div>\n</div>`).join('\n');
   const title = tagOf(head ? { k: 'h1', t: head } : h1);
   const lede = text ? tagOf(text, 'lede') : '';
-  return `<section class="hero st" style="${measureOf(head ?? h1.t)}">\n`
+  return `<section class="hero st" style="${measureOf(head ?? h1.t, p)}">\n`
     + `<div class="st-grid">\n`
     + `<div class="st-words">\n${title}\n${lede}\n<div class="acts">${
       acts}</div>\n</div>\n${groups}\n</div>\n`

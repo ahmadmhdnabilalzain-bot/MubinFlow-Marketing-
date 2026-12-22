@@ -36,16 +36,14 @@ const reads = (s) => s.phone ?? s.detail;
 const ratio = (s) => reads(s).h / reads(s).w;
 
 // shapes this close stand level as one scene
-const LEVEL = 0.1;
+const LEVEL = 0.15;
 
-/** For two products: one screen each that the home page does not show,
- * of one shape; among level pairs the second's latest capture, then the
- * nearer shape; null without. */
+/** For two products: one screen each of one shape; among level pairs the
+ * second's latest capture, then the nearer shape; null without. */
 export function scenePair(ctx) {
-  const shown = new Set((ctx.first?.groups ?? []).flatMap((g) => g.screens));
   const [a, b] = (ctx.first?.groups ?? []).map((g) => capturesOf(
-    g.product.en, ctx).filter((id) => !shown.has(id)
-    && reads(ctx.screens[id]) && ctx.screens[id].type));
+    g.product.en, ctx).filter((id) => reads(ctx.screens[id])
+    && ctx.screens[id].type));
   const all = (a ?? []).flatMap((x) => (b ?? []).map((y) => [x, y]));
   const apart = ([x, y]) => Math.abs(ratio(ctx.screens[x])
     - ratio(ctx.screens[y]));

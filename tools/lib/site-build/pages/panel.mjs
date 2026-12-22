@@ -45,7 +45,3 @@ export const screenIn = (ctx, id, lang) => ctx.screens[`${id}-${lang}`]
  * (`variant`), and on a phone its twin, else its detail. */
 export const whole = (s, variant = 'rows') => ({ ...s, ...s[variant],
   focus: s.phone ?? s.detail ?? s.focus });
-
-/** A picture drawn elsewhere, handing a phone the screen's twin. */
-export const phoneFirst = (s, img) => (s.phone
-  ? withCrop({ ...s, focus: s.phone }, img) : img);

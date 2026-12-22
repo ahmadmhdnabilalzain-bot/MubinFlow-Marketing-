@@ -5,7 +5,7 @@
  "marketing-order-timeline-ar": {"text": 12, "scale": 2},
  "marketing-concepts": {"text": 12, "scale": 2},
  "marketing-content-calendar": {"text": 12, "scale": 2},
- "marketing-content-calendar-phone": {"text": 12, "scale": 3},
+ "marketing-results-phone": {"text": 12, "scale": 2},
  "marketing-concepts-phone": {"text": 13, "scale": 3},
   "marketing-approvals": {"text": 12, "scale": 2},
   "marketing-results": {"text": 12, "scale": 2},
