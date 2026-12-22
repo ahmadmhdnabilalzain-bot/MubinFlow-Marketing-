@@ -129,3 +129,13 @@ test('the words are checked in Arabic too', () => {
   assert.match(productFaults(page, ctx, ['en', 'ar']).join(' | '),
     /arabic: a later product/);
 });
+
+test('the stand-in copy refuses no product page', () => {
+  const { ctx } = setup();
+  for (const key of ['insurance-brokers', 'marketing']) {
+    const page = ctx.pages.find((p) => p.key === key);
+    assert.deepEqual(productFaults(page, { ...ctx,
+      screens: { ...ctx.screens, 'marketing-concepts': {} } },
+    ['en', 'ar']), [], key);
+  }
+});

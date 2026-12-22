@@ -13,9 +13,10 @@ import { guidelinesOf } from '../../tools/lib/plan-guidelines.mjs';
 import { config } from '../../tools/lib/pre-make.mjs';
 import { serve } from '../../tools/lib/site-qa-serve.mjs';
 import { pagesCopyFixture } from '../../tools/fixtures/site-pages-copy.mjs';
+import { measure } from './pages-measure.mjs';
+
 const SCREENS = ['broker-home', 'client-claims', 'company-fleet',
   'company-medical', 'marketing-content-calendar', 'marketing-concepts'];
-import { measure } from './pages-measure.mjs';
 
 const [work, shots, key = 'insurance-brokers'] = process.argv.slice(2);
 fs.rmSync(work, { recursive: true, force: true });
@@ -40,6 +41,13 @@ const rec = r.records?.[0];
 if (!rec) console.log(JSON.stringify({ message: r.message,
   faults: r.faults?.slice(0, 30) }, null, 1));
 const build = path.join(work, rec?.buildDir ?? 'build');
+// a refused build writes no page: a picture of "not found" proves nothing
+const missing = ['en', 'ar'].filter((l) =>
+  !fs.existsSync(path.join(build, l, `${key}.html`)));
+if (missing.length) {
+  console.error(`no ${key} page was built (${missing.join(', ')})`);
+  process.exit(1);
+}
 const site = await serve(build);
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 const problems = [];

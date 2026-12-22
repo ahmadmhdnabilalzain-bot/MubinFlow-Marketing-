@@ -13,11 +13,13 @@ const PARTS = AR.sectors.insurance.line.split('، ')
   .filter((part) => !part.includes('الأسعار'));
 const LINE = PARTS.join('، ');
 const both = (en, ar) => ({ en, ar });
+/** Sentences joined by one full stop each. */
+const joined = (list) => list.map((t) => t.replace(/\.$/, '')).join('. ');
 
 /** A paragraph of 40 to 60 words made of the repository's own Arabic. */
-const arBlock = (i) => [LINE, AR.footer.tagline,
-  ...(i ? [PARTS[i % PARTS.length]] : []), LINE, AR.footer.tagline]
-  .join('. ').split(/\s+/).slice(0, 56).join(' ');
+const arBlock = (i) => joined([LINE, AR.footer.tagline,
+  ...(i ? [PARTS[i % PARTS.length]] : []), LINE, AR.footer.tagline])
+  .split(/\s+/).slice(0, 56).join(' ');
 
 export const firstScreenFixture = () => ({
   headline: both('See complete business systems built for the work you do.',
@@ -79,12 +81,46 @@ const brokersPage = (base) => ({ ...base,
     destination: '/contact?product=insurance-brokers#form' }],
 });
 
-/** The five-page fixture with the first screen and a clean Brokers page. */
+const MK = {
+  lead: `${MARKETING} brings your company's social posts, ads, logos, `
+    + 'website and search content into one place. Specialists prepare each '
+    + 'piece from your own brief. You see it, ask for what should be '
+    + 'different and approve it before anybody outside your company can '
+    + 'see it anywhere.',
+  sections: [
+    ['A calendar of what goes out', 'The content calendar shows every '
+      + 'post and ad by day, with its channel and where it stands. You '
+      + 'open a piece from the calendar, read it as your audience would, '
+      + 'and approve it or send it back with a note saying what should be '
+      + 'different before it goes out.'],
+    ['Concepts before production', 'The concepts screen shows the '
+      + 'directions prepared for a campaign side by side, with the words '
+      + 'and the picture of each. You choose one direction before the '
+      + 'pieces are produced, and the cost of each piece of work is shown '
+      + 'to you on the same screen as the work itself.'],
+  ],
+};
+
+// Arabic: the repository's own sentences, in an order no other page uses
+const MK_AR = ['وأنت تعتمد كل عمل قبل استخدامه', AR.footer.tagline, LINE];
+const mkBlock = (i) => joined([0, 1, 2, 3, 4, 5].map((n) =>
+  MK_AR[(n + i) % MK_AR.length])).split(/\s+/).slice(0, 52).join(' ');
+
+const marketingPage = (base) => ({ ...base,
+  english: md('Marketing you approve before it is used', MK.lead,
+    MK.sections),
+  arabic: md(AR.sectors.marketing.name, mkBlock(0),
+    [[AR.footer.product, mkBlock(1)], [AR.footer.about, mkBlock(2)]]),
+});
+
+const CLEAN = { '/insurance-brokers': brokersPage,
+  '/marketing': marketingPage };
+
+/** The five-page fixture with the first screen and clean product pages. */
 export function pagesCopyFixture() {
   const copy = copyFixture();
   copy.firstScreen = firstScreenFixture();
-  copy.pages = copy.pages.map((p) => (p.path === '/insurance-brokers'
-    ? brokersPage(p) : p));
+  copy.pages = copy.pages.map((p) => CLEAN[p.path]?.(p) ?? p);
   return copy;
 }
 
