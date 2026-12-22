@@ -41,7 +41,9 @@ the crop's shape. A screen's example label is drawn for you directly
 under it: leave 100 px free there. Words never lie over a screen. Over a
 photograph, set words on its calm part or behind a scrim, and choose a
 ground that matches the photograph's tone. A photograph fills the frame
-or most of it, so the scene is felt before the words are read. Never a template look: no
+or most of it, so the scene is felt before the words are read. Words, scrim and
+wordmark never cover a head, a face or the thing the story turns on:
+move the crop, or set the words elsewhere. Never a template look: no
 centred-title-over-gradient, no badge, no icon row, no decoration without
 a job. A carousel is one set: one wordmark corner and size, one type
 face, a rhythm that changes from frame to frame and closes on the name.`;
@@ -50,9 +52,10 @@ const screenLine = (s) => `- screen:${s.id}: ${s.shows}${s.width
   ? ` (${s.width} x ${s.height})` : ''}`;
 
 // a frame's words, and the scene photographed for it when it has one
-const frameLine = ({ picture, ...c }, i) => `Frame ${i + 1}: ${
+const frameLine = ({ picture, screen, ...c }, i) => `Frame ${i + 1}: ${
   JSON.stringify(c)}${picture ? ` Its own photograph (source "photo", `
-  + `photograph-of-frame-${i + 1}.png) shows: ${picture}` : ''}`;
+  + `photograph-of-frame-${i + 1}.png) shows: ${picture}` : ''}${screen
+  ? ` It shows screen:${screen}.` : ''}`;
 
 /** The task of one design call. `faults` are the last try's. */
 export function layoutTask({ brief, kind, picture, frames, height,

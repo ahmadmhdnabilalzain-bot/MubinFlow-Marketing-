@@ -43,7 +43,7 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
       createHash('sha256').update(what).digest('hex').slice(0, 12)}.png`);
     // a cover of the client's own screens is drawn free, never bought
     const r = pre ?? await cover?.(c, o, w)
-      ?? await paidFor(fileOf('paid',
+      ?? await paidFor(fileOf('shot',
         `${w.kind} ${w.picture}`), () => make(c, o, w));
     // a slide's scene is made from a real cover, never from a stand-in
     const more = r.standIn ? {} : await scenes?.(c, o, w, r.bytes,

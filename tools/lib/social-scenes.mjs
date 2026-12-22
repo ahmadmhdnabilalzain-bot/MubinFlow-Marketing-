@@ -11,6 +11,14 @@ const KEEP = 'Keep the world of the reference picture: the same place, '
   + 'in both looks the same. This is the next moment of the same story, '
   + 'seen from a new angle or distance, never the same frame again: ';
 
+// where the words and the wordmark will stand: a head under a headline
+// is lost, and no crop can bring it back
+const ROOM = ' Composition: upright 4:5. The upper two fifths of the frame '
+  + 'are calm, even background (sky, wall, shade) with no head, hand or '
+  + 'object in them; every person and object stands whole in the lower '
+  + 'three fifths, heads included, never cut by the frame at the neck. '
+  + 'The bottom edge is plain ground.';
+
 /** The invented person of this order, or null when none is shown. */
 export function personOf(w, { business, order }) {
   if (!w.design?.people) return null;
@@ -20,8 +28,9 @@ export function personOf(w, { business, order }) {
 }
 
 /** The prompt of the cover (`frame` 0) or of a later scene. */
-export function scenePrompt(scene, frame, character) {
-  if (!character) return `${frame ? KEEP : ''}${scene.trim()}${
+export function scenePrompt(asked, frame, character) {
+  const scene = `${asked.trim()}${ROOM}`;
+  if (!character) return `${frame ? KEEP : ''}${scene}${
     frame ? TAIL : ''}`;
   const p = peoplePrompt({ character, frame, scene:
     `${frame ? KEEP : ''}${scene}` });

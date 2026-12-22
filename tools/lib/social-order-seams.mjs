@@ -138,8 +138,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
       ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined)),
     scenes: sceneDoor,
-    make: async (c, o, w) => pictures({ prompt: scenePrompt(w.picture, 0,
-      personOf(w, await whoOf(c, o))), people: !!w.design?.people,
+    make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
+      : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))), people: !!w.design?.people,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
       dir: jobDir(jobsRoot, jobOf(o)) }),
@@ -428,19 +428,26 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     },
     async revise(c, o, p, request) {
       const old = written(c, o, p.id);
-      const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
+      // an answer already written for this request, by a run that stopped
+      // before it was drawn, is taken up where it stood (never a film:
+      // its new script is the client's to approve first)
+      const round = `${p.revised ?? 0} ${request}`;
+      const resumed = DESIGNED.has(old.kind) && old.answers === round;
+      const w = resumed ? leftToDesigner(old) : await tagged(c, o,
+        await designed(c, o, await vetted(c, o,
         await gated(c, o, await door('social-revise', 'copywriter', c, o,
           async () => agents.revise(await briefOf(c, o),
             { ...old, caption: p.caption }, request, catalogue))))));
       // what was asked reaches the designer, not only the writer
       if (lay && DESIGNED.has(w.kind) && w.design) w.design = {
         ...w.design, notes: `the client asked: ${request}` };
+      if (DESIGNED.has(w.kind)) w.answers = round;
       await keep(c, o, p.id, w);
       // new words or scenes: the client approves them before any render
       if (isFilm(w) && scriptOf(w).en !== scriptOf(old).en) {
         return { ...p, caption: w.caption, rescript: scriptOf(w) };
       }
-      const fresh = w.picture !== old.picture;
+      const fresh = resumed || w.picture !== old.picture;
       if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
       const again = fresh ? await pictured(c, o, p.id, w)
         : { standIn: p.standIn, ...(sameDesign(w, old) ? { files:

@@ -22,7 +22,8 @@ const LAID = 'Our own designer lays the piece out from your words, '
 
 const PEOPLE = 'A scene may show a person: then set `design.people` to '
   + '{"dress"}, one of smart-modest, casual-modest, abaya, kandura, '
-  + 'apron. They are invented, adult, never named or like anyone real. ';
+  + 'apron. They are invented, adult, never named or like anyone real; '
+  + 'their face may be seen, and a feeling on it carries the moment. ';
 
 const carousel = (langs) => 'For the carousel: kind "carousel" with '
   + '`design` as '
@@ -34,8 +35,8 @@ const carousel = (langs) => 'For the carousel: kind "carousel" with '
   + 'own `picture` beside its words, one more moment of the same scene '
   + 'with the same people, place and light (it is made from the cover\'s '
   + 'picture, so say only what changed): at least half of them do. The '
-  + 'rest show a product screen, only where it is the proof, or words '
-  + 'alone. Never a list of features, never the same frame twice. '
+  + 'rest show a product screen, only where it is the proof (its id '
+  + 'from `productScreens` in the slide\'s `screen`), or words alone. Never a list of features, never the same frame twice. '
   + PEOPLE + LAID;
 
 const STATIC = 'For the static post: kind "post" with `design` as '

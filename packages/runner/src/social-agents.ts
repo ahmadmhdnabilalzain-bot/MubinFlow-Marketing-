@@ -139,7 +139,7 @@ const design = (langs: Lang[]) => ({ type: "object", required: ["copy"],
   + "cover in `copy` and every later frame in `slides`.",
 properties: { family: str, slides: { type: "array",
   items: { type: "object", required: langs, properties: {
-    ...per(langs, { type: "object" }).properties, picture: str } } },
+    ...per(langs, { type: "object" }).properties, picture: str, screen: str } } },
   shape: { enum: ["4:5", "1:1"] }, look: str, sizes: { type: "array",
     items: str }, copy: per(langs, { type: "object" }),
   overlay: { type: "array", items: { type: "object" } },
@@ -231,7 +231,8 @@ const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   sizes: z.array(z.string()).optional(),
   // with its cover, a carousel holds what the platforms take
   slides: z.array(inEach(langs, DCopy).extend({
-    picture: z.string().min(5).optional() })).min(1).max(MOST_SLIDES - 1)
+    picture: z.string().min(5).optional(),
+    screen: z.string().optional() })).min(1).max(MOST_SLIDES - 1)
     .optional(),
   variants: z.object({ hooks: z.array(lineOf(langs)),
     ctas: z.array(lineOf(langs)),
@@ -301,7 +302,7 @@ const writerFor = (langs: Lang[]) => [
   + "the voice is the client's own, warm and local, with "
   + "something only this business could say. The picture is a scene in English "
   + "words for a photographer: a place, a subject, the light; no text, "
-  + "no logo, no face, nothing generic or stock-looking. Its people, "
+  + "no logo, no face unless `design.people` is set, nothing generic or stock-looking. Its people, "
   + "place and things belong to one real moment of the audience's day; "
   + "nothing in it stands for something else. Keep `campaign` and every "
   + "slide's own `picture` unless the reasons ask for a change. "

@@ -10,6 +10,22 @@ import { languagesOf, namesOf } from './social-languages.mjs';
 
 const DESIGNED = new Set(['post', 'carousel']);
 
+// marks a writer puts round a word to stress it would be drawn as they
+// are: the designer stresses words, so they come off
+const MARKS = /(\*\*|==|__|\*)(?=\S)(.+?)(?<=\S)\1/g;
+const plainWords = (byLang) => Object.fromEntries(Object.entries(byLang)
+  .map(([l, c]) => [l, c && typeof c === 'object' ? Object.fromEntries(
+    Object.entries(c).map(([k, v]) => [k, typeof v === 'string'
+      ? v.replace(MARKS, '$2') : v])) : c]));
+
+/** A slide whose picture is named as a product screen shows that screen:
+ * no photograph is ever made of it. */
+function slideOf({ picture, screen, ...words }) {
+  const id = /^\s*(?:product|screen)\s*:\s*([\w-]+)/.exec(picture ?? '');
+  return { ...plainWords(words), ...(id || screen ? { screen: id?.[1]
+    ?? screen } : picture ? { picture } : {}) };
+}
+
 /** With a designer at work, the writer names no family: it gives the
  * words, and the piece is laid out for this order. */
 export function leftToDesigner(w) {
@@ -18,7 +34,9 @@ export function leftToDesigner(w) {
   if (!DESIGNED.has(w.kind)) return { ...w, design: undefined };
   // any old layout option would send the piece past the designer
   const { family: _f, trend: _t, variants: _v, ...design } = w.design;
-  return { ...w, design };
+  return { ...w, design: { ...design,
+    ...(design.copy ? { copy: plainWords(design.copy) } : {}),
+    ...(design.slides ? { slides: design.slides.map(slideOf) } : {}) } };
 }
 
 /** Why a written post or carousel cannot go to the designer yet. */
@@ -33,6 +51,11 @@ export async function layoutReasons(w, languages = languagesOf(),
   out.push(...await designFaults(d, { languages }));
   out.push(...d.people ? sceneProblems(w.picture)
     : coverFaults(w.picture, screens));
+  const filed = new Set(screens.map((s) => s.id));
+  for (const s of d.slides ?? []) if (s.screen && !filed.has(s.screen)) {
+    out.push(`no filed screen: ${s.screen}; choose one of ${
+      [...filed].join(', ')}, or a scene`);
+  }
   for (const s of d.slides ?? []) if (d.people && s.picture) out.push(
     ...sceneProblems(s.picture));
   return out;

@@ -1,11 +1,16 @@
 // 4zb: a piece is a real moment of the audience's day. A symbol, a tour
 // of screens and a cover a stranger cannot read go back to the writer.
 import './lib/ts-load.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ideaFaults, tourFaults } from './lib/social-idea.mjs';
 import { strangerFaults, strangerReader }
   from './lib/social-stranger.mjs';
+import { layoutReasons, leftToDesigner }
+  from './lib/social-layout-seam.mjs';
 import { sceneFaults } from './lib/social-layout.mjs';
 import { scenePrompt, sceneSet } from './lib/social-scenes.mjs';
 import { guidesFor, guidesOfPiece } from './lib/social-guides.mjs';
@@ -73,7 +78,9 @@ test('scenes are made from the cover, kept, and hold the person',
     assert.equal(calls[0].refs[0].bytes, 'COVER');
     assert.match(calls[0].prompt, /same person[\s\S]*order book/);
     assert.match(scenePrompt('A desk', 1, null), /Keep the world/);
-    assert.equal(scenePrompt('A desk', 0, null), 'A desk');
+    // the words get calm room, and nobody loses their head to it
+    assert.match(scenePrompt('A desk', 0, null),
+      /^A desk Composition[\s\S]*heads included/);
   });
 
 test('a slide shows its own scene, and never one it has not', () => {
@@ -100,4 +107,31 @@ test('a repair is told the same guides as the first writing', () => {
     /at least three ideas[\s\S]*For the carousel/);
   assert.match(guidesOfPiece({ kind: 'reel', motion: {} }, {}),
     /For the motion piece/);
+});
+
+test('planted: a screen asked as a picture is never photographed, and '
+  + 'stress marks are not drawn', async () => {
+  const w = leftToDesigner({ kind: 'carousel', picture: 'A road at dawn',
+    design: { copy: { en: { headline: 'Can you ==find it?==' } },
+      slides: [{ en: { headline: '*One* record' },
+        picture: 'product: client-home' },
+      { en: { headline: '2 * 3' }, picture: 'The same road' }] } });
+  assert.equal(w.design.copy.en.headline, 'Can you find it?');
+  assert.deepEqual(w.design.slides[0], { en: { headline: 'One record' },
+    screen: 'client-home' });
+  assert.equal(w.design.slides[1].en.headline, '2 * 3');
+  assert.match((await layoutReasons(w, ['en'], [{ id: 'other' }])).join(),
+    /no filed screen: client-home/);
+});
+
+test('the stranger is sent the made cover itself', async () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'st-')),
+    'p1.png');
+  fs.writeFileSync(file, 'PNG');
+  let sent;
+  await strangerReader(async (c) => { sent = c.files;
+    return { text: '{}' }; })({ w: {}, files: [{ path: file,
+    mediaType: 'image/png' }] });
+  assert.equal(sent[0].name, 'p1.png');
+  assert.equal(String(sent[0].bytes), 'PNG');
 });

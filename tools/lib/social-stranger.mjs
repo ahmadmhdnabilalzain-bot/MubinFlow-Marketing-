@@ -3,6 +3,8 @@
 // and says what it is, what puzzles them and whether they would stop.
 // It is asked twice: of the written cover, before a picture is paid for,
 // and of the made cover, before the senior seat reads the piece.
+import fs from 'node:fs';
+import path from 'node:path';
 import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 
@@ -20,6 +22,10 @@ const TASK = 'You are scrolling your feed between two meetings. You have '
 const coverText = (w) => Object.values(w.design?.copy ?? {}).map((c) =>
   [c.kicker, c.headline, c.body].filter(Boolean).join(' / ')).join('\n');
 
+// a seat's picture is a path; a call carries the bytes
+const asFile = (f) => ({ name: path.basename(f.path), type: f.mediaType,
+  bytes: fs.readFileSync(f.path) });
+
 /** `read({ w, files })`: the stranger's answer. Without `files` they are
  * told what the picture would show. */
 export const strangerReader = (ask, { config } = {}) => async ({ w,
@@ -27,7 +33,8 @@ export const strangerReader = (ask, { config } = {}) => async ({ w,
   const seen = files.length ? 'The picture is attached.'
     : `The picture shows: ${w.picture}\nThe words on it: ${coverText(w)}`;
   const r = await ask({ model: loopModels(config ?? loopConfig()).draft,
-    system: '', task: `${TASK}\n\n<post>${seen}</post>`, files,
+    system: '', task: `${TASK}\n\n<post>${seen}</post>`,
+    files: files.map(asFile),
     step: 'review' });
   return parseDoc(r.text);
 };
