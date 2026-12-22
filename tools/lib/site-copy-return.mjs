@@ -17,6 +17,9 @@ import { ignored, pointsOf, routed } from './site-copy-points.mjs';
 import { revisedPage, revisedRow } from './site-return-page.mjs';
 import { LINES_OF, revisedLines } from './site-return-lines.mjs';
 import { withLineRules } from './site-return-line-faults.mjs';
+import { edited, textAt } from './site-edit-table.mjs';
+import { editGroups, exactEdits, keepEdits, reapplied, withProposals }
+  from './site-return-edits.mjs';
 import { withRulePoints } from './site-return-faults.mjs';
 
 /** The parts a writer rewrites here. The parts that code makes (the claims
@@ -85,17 +88,56 @@ function briefOf(order, f, body, ctx) {
   return { ...body.brief, ...records };
 }
 
+/** Points the code itself raises on the version that came back. */
+const ruled = (f, body) => [...withLineRules(f, body,
+  withRulePoints(f, body, new Map()))].flatMap(([part, its]) =>
+  its.map((p, i) => ({ id: `code-${part}-${i + 1}`,
+    text: `${part}: ${p.text}` })));
+
+/** The body with every exact correction in it, its new Arabic gated. */
+async function corrected(ctx, f, body, a, version) {
+  const next = withProposals(edited(body, a.edits), a.proposals);
+  const groups = editGroups(f, next, a.edits);
+  const said = await gateGroups(ctx, `website-copy-edits-v${version}`,
+    groups);
+  const put = groups.map((g) => ({ at: g.at, from: textAt(next, g.at),
+    to: g.join(said.get(g.key)) })).filter((e) => e.from !== e.to);
+  keepEdits(ctx, version, { ...a, edits: [...a.edits, ...put] });
+  return edited(next, put);
+}
+
+/** The document of a version settled by corrections alone. */
+async function settled(ctx, order, f, was, body, ask, version) {
+  const next = { ...body, brief: briefOf(order, f, body, ctx) };
+  return framed(order, f, await reglossedBody(ctx, f, was, next, version),
+    next.legalChanges ?? [], ask.map((u) =>
+      `Not changed for ${u.point}: ${u.why}`.slice(0, 300)));
+}
+
 export async function returnedCopy(order, given, before, seats) {
-  const { envelope, body } = before;
+  const { envelope } = before;
   const version = envelope.version + 1;
   const ctx = { ...seats, gateRecords: new Set(),
-    approved: arabicLinesOf(body) };
+    approved: arabicLinesOf(before.body) };
   conceptOf(order);
   // the concept's own Arabic, else the line version n already carried
-  const ar = given.concept.headline.ar || homeH1(body);
+  const ar = given.concept.headline.ar || homeH1(before.body);
   const f = { ...given, concept: { ...given.concept,
     headline: { ...given.concept.headline, ar } } };
-  const points = pointsOf(envelope);
+  const all = pointsOf(envelope);
+  const asked = all.length ? [...all, ...ruled(f, before.body)] : [];
+  const exact = asked.length ? await exactEdits(ctx, f, before.body, asked,
+    version) : { edits: [], proposals: [], write: [], ask: [] };
+  const body = asked.length ? await corrected(ctx, f, before.body, exact,
+    version) : before.body;
+  // a rule the corrections left broken is a writer's work after all
+  if (asked.length && exact.write.length === 0
+    && ruled(f, body).length === 0) {
+    return { document: await settled(ctx, order, f, before.body, body,
+      exact.ask, version) };
+  }
+  const points = all.filter((p) => exact.write.some((w) =>
+    w.point === p.id));
   const { of, unplaced } = await routed(ctx, f, points, partsOf(body),
     version);
   const done = await revisions(ctx, f, body,
@@ -106,11 +148,12 @@ export async function returnedCopy(order, given, before, seats) {
     formFaults(f, revised).length > 0, legalRows(ctx, f, revised));
   const changes = await legalChanges(ctx, f);
   const { legalChanges: _old, ...rest } = next;
-  const fixed = withFixed(f, { ...rest, brief: briefOf(order, f, body, ctx),
-    ...(changes.length ? { legalChanges: changes } : {}) });
+  const fixed = reapplied(ctx, withFixed(f, { ...rest,
+    brief: briefOf(order, f, body, ctx),
+    ...(changes.length ? { legalChanges: changes } : {}) }));
   const document = framed(order, f,
-    await reglossedBody(ctx, f, body, fixed, version), changes,
-    [...unplaced, ...ignored(points, of, body, fixed)]
+    await reglossedBody(ctx, f, before.body, fixed, version), changes,
+    [...exact.ask.map((u) => ({ id: u.point, why: u.why })), ...unplaced, ...ignored(points, of, body, fixed)]
       .map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
   return { document };
 }
