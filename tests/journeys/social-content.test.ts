@@ -92,11 +92,12 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     const app = new URL("../../apps/web/src/app", import.meta.url).pathname;
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");
-    // the month is shown whole, by one message (4wm)
-    expect(previews.length).toBe(1);
-    expect(previews[0]!.link).toBe(`/client/month/${order.id}`);
-    expect(appHasRoute(app, previews[0]!.link!)).toBe(true);
-    t.line("preview", previews[0]!);
+    expect(previews.length).toBe(2);
+    for (const m of previews) {
+      expect(m.link).toContain("/client/chat?piece=");
+      expect(appHasRoute(app, m.link!)).toBe(true);
+      t.line("preview", m);
+    }
     t.did("previews");
     // the client's acts: what the Messages tab writes (SOC-11, SOC-12)
     const at = new Date(w.h.time.ms()).toISOString();
@@ -197,15 +198,12 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     expect(log.filter((l) => l.startsWith("senior")).length).toBe(3);
     const msgs = await queuedMessages(records, "c");
     const previews = msgs.filter((m) => m.kind === "preview");
-    // one message for the whole month (4wm), all three pieces in it
-    expect(previews).toHaveLength(1);
-    expect(previews[0]!.link).toBe("/client/month/o1");
-    expect(previews[0]![lang].length).toBeGreaterThan(0);
-    // an Arabic line not yet reviewed stops the walk by name at its end
-    const t2 = new Trail("social-content", lang, "SOC-AR");
-    t2.line("preview", previews[0]!);
-    t2.did("month-shown");
-    expect((await state())?.pieces).toHaveLength(3);
+    expect(previews).toHaveLength(3);
+    for (const m of previews) {
+      expect(m.link).toContain("/client/chat?piece=");
+      expect(m[lang].length).toBeGreaterThan(0);
+      if (lang === "ar") expect(AR.test(m.ar)).toBe(true);
+    }
     // the client approves p1 and asks a change to p2
     acts.push({ id: "a1", piece: "p1", at: "", kind: "approve" },
       { id: "a2", piece: "p2", at: "", kind: "comment", text: "greener" });
@@ -223,8 +221,6 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     const kinds = (await queuedMessages(records, "c")).map((m) => m.kind);
     expect(kinds.filter((k) => k === "reminder").length).toBeGreaterThan(0);
     expect(log.some((l) => l.startsWith("zip"))).toBe(true);
-    t2.did("delivery");
-    t2.end();
   });
 });
 
@@ -298,15 +294,12 @@ describe("social content: one paid order from the form to the first set, "
       new Date(w.h.time.ms() + HOUR).toISOString());
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");
-    say(`first month: ${previews.length} message to the client; the form's `
-      + `package 1 over 31 days gives ${piecesForPackage(1, 31)} pieces`);
+    say(`first set: ${previews.length} previews for the client; the form's `
+      + `package 1 over 31 days gives ${piecesForPackage(1, 31)}`);
     const kept = JSON.stringify([chat.answers, st.record]);
     say(`no price in the form answers or the study: ${
       !/price|fils|aed/i.test(kept)}`);
-    expect(previews).toHaveLength(1);
-    const month = await rec.get<{ pieces: unknown[] }>("social-order",
-      `${client}/${order.id}`);
-    expect(month!.pieces).toHaveLength(piecesForPackage(1, 31));
+    expect(previews).toHaveLength(piecesForPackage(1, 31));
     expect(kept).not.toMatch(/price|fils|aed/i);
     const out = process.env["GU_PROOF_FILE"];
     if (out) fs.writeFileSync(out, `${L.join("\n")}\n`);

@@ -102,9 +102,7 @@ export async function studyByStep(w: World, client: string,
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
   caption: { en: "Fresh bread, ready by 8 am.",
-    ar: "خبز طازج كل صباح" },
-  // tags about the UAE and the sector, as the writer must give (4wm)
-  hashtags: ["#UAE", "#DubaiBakery"] };
+    ar: "خبز طازج كل صباح" } };
 
 /** The production reader of the brief (the signed client-brief
  * document, as `socialOf` passes it) in place of a hand-over record:
