@@ -109,6 +109,18 @@
  "exempt": [
   {
    "dir": "tools/lib",
+   "file": "visual-flow-args.mjs",
+   "export": "optionsOf",
+   "why": "parses the flags of a command; shows and drops no option"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-order-picture.mjs",
+   "export": "dropsSlides",
+   "why": "refuses a change that loses slides; writes nothing, drops no option"
+  },
+  {
+   "dir": "tools/lib",
    "file": "card-pick.mjs",
    "export": "cardPickProblems",
    "why": "checks a pick; writes nothing and drops no card"

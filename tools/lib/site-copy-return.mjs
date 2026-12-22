@@ -154,7 +154,8 @@ export async function returnedCopy(order, given, before, seats) {
     ...(changes.length ? { legalChanges: changes } : {}) }));
   const document = framed(order, f,
     await reglossedBody(ctx, f, before.body, fixed, version), changes,
-    [...kept.map((u) => ({ id: u.point, why: u.why })), ...unplaced, ...ignored(points, of, body, fixed)]
+    [...kept.map((u) => ({ id: u.point, why: u.why })), ...unplaced,
+      ...ignored(points, of, body, fixed)]
       .map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
   return { document };
 }

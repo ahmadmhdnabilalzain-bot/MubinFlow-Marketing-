@@ -41012,11 +41012,12 @@
    ]
   },
   {
-   "id": "org/option-sites.json:150",
+   "id": "org/option-sites.json:120",
    "file": "org/option-sites.json",
-   "line": 150,
+   "line": 120,
    "words": [
-    "\"why\": \"refuses a second pick; shows no set\""
+    "\"why\": \"refuses a change that loses slides; writes ",
+    "nothing, drops no option\""
    ],
    "kinds": "website",
    "check": "code",
@@ -41025,12 +41026,11 @@
    ]
   },
   {
-   "id": "org/option-sites.json:189",
+   "id": "org/option-sites.json:162",
    "file": "org/option-sites.json",
-   "line": 189,
+   "line": 162,
    "words": [
-    "\"why\": \"words library picks for a writer prompt; never ",
-    "shown to a client\""
+    "\"why\": \"refuses a second pick; shows no set\""
    ],
    "kinds": "website",
    "check": "code",
@@ -41042,6 +41042,20 @@
    "id": "org/option-sites.json:201",
    "file": "org/option-sites.json",
    "line": 201,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:213",
+   "file": "org/option-sites.json",
+   "line": 213,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""

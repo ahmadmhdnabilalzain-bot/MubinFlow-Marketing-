@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { LEGAL, slugOf } from './site-facts.mjs';
+import { enquiryAt } from './site-cta.mjs';
 
 /** A filed text as it was filed; a changed one is refused. */
 function read(entry) {
@@ -101,7 +102,7 @@ export function legalRow(f, name, lines) {
     gloss: ar ? en.trim() : ONLY,
     ...(ar ? {} : { englishOnly: true }),
     callsToAction: [{ label: { en: 'Contact', ar: said('cta') },
-      destination: '/contact' }],
+      destination: enquiryAt(f) }],
     seo: { titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
       descriptionEn: about?.en ?? `The ${name} page.`,
       titleAr: titled(f, said('title')),
