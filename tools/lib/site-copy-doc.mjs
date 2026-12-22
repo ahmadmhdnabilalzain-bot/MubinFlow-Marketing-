@@ -19,6 +19,7 @@ import {
 } from './site-cta.mjs';
 import { productOf } from './site-rows.mjs';
 import { sized } from './site-sentences.mjs';
+import { headlineFaults } from './site-headline.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { headlineAr } from './site-sheet-doc.mjs';
 
@@ -67,7 +68,9 @@ const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + '"## " sections in the same order, each with its paragraph of 40 to '
   + '60 words.' + secondAr(page, f)
   + (isHome(page) && f.concept.headline.ar
-    ? ` Use the picked Arabic headline "${f.concept.headline.ar}".` : '')
+    ? ` The "# " line is the picked Arabic headline "${
+      f.concept.headline.ar}" addressed to the plural: change only the `
+      + 'address, never another word.' : '')
   + (isHome(page) && f.footer?.lines?.length ? ' End with "---" and the '
     + 'footer lines, keeping every number and ©.' : '')
   + ' Address the reader in the plural. Promise no reply time.'
@@ -109,8 +112,9 @@ function englishFaults(page, f) {
 }
 
 const arabicShape = (page, en, text) => shapeFaults(text, {
-  count: sectionsOf(en.english), home: isHome(page),
-  heading: isHome(page) ? en.arabicHeadline : undefined });
+  count: sectionsOf(en.english), home: isHome(page) });
+const headline = (page, en, text) => (isHome(page)
+  ? headlineFaults(en.arabicHeadline, text) : []);
 
 const arabicFaults = (f, page, en) => (a) => {
   const out = copyFaults({ arabic: a.arabic, ctaLabelAr: a.ctaLabelAr,
@@ -126,7 +130,7 @@ const arabicFaults = (f, page, en) => (a) => {
     fault: 'holds no Arabic' });
   return [...out, ...sizeFaults(a), ...namedFaults(f, page,
     { arabic: a.arabic }), ...footerFaultsOf(f, page, { arabic: a.arabic }),
-  ...arabicShape(page, en, a.arabic)
+  ...headline(page, en, a.arabic), ...arabicShape(page, en, a.arabic)
       .map((x) => ({ field: 'arabic', fault: x }))];
 };
 
@@ -138,6 +142,7 @@ const HOME_STEP = stepOf('home');
 /** The page's Arabic through the gate; its corrected lines are kept,
  * and they meet the same rules as the writer's own. */
 async function gated(ctx, f, step, en, ar) {
+  const signed = step === HOME_STEP ? f.concept.headline.ar : null;
   const page = splitPage(ar.arabic, en.english);
   const lines = [...page.lines,
     ...LINES.filter((id) => ar[id])
@@ -149,6 +154,8 @@ async function gated(ctx, f, step, en, ar) {
     const { gloss, ...shown } = rebuilt(back);
     return [...faultLines(copyFaults(shown, f)),
       ...faultLines(sizeFaults(shown)),
+      ...faultLines(signed === null ? []
+        : headlineFaults(signed, shown.arabic)),
       ...shapeFaults(shown.arabic, { count: sectionsOf(en.english),
         home: step === HOME_STEP })];
   }));
@@ -236,7 +243,9 @@ export async function websiteCopy(order, given, ctx) {
   const byName = new Map(done.map((d) => [d.value.name, d.value]));
   const pages = wanted.map((p) => (LEGAL.test(p)
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
-  const screen = await firstScreen(ctx, f, concept);
+  const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
+    ?? '')?.[1];
+  const screen = await firstScreen(ctx, f, concept, h1);
   const body = { brief: await briefOf(ctx, f), pages,
     ...(screen ? { firstScreen: screen } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
