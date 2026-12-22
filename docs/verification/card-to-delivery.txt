@@ -1,5 +1,5 @@
-Card pick to delivery, run of 2026-12-22 (branch claude/w-card-finish, after the
-independent review fixes)
+Card pick to delivery, run of 2026-12-22 (branch claude/w-card-finish,
+after the independent review fixes)
 
 Command: GU_PROOF_FILE=<file> npx vitest run
     tests/journeys/website-launch.test.ts
