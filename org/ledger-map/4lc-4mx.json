@@ -1810,9 +1810,12 @@
  {
   "id": "4sl",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: beat every filed rival on every aspect before launch"
+  "grade": "enforced",
+  "evidence": [
+   "packages/pay-stripe/tests/launch.test.ts",
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "live Stripe key refused while any rival row is open"
  },
  {
   "id": "4sm",
