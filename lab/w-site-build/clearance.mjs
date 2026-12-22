@@ -1,5 +1,6 @@
 // The scene's words against every screen, every few pixels of scroll:
-// visible words and a screen must stay 24px apart. Also the settled
+// visible words and a screen must stay 24px apart, and no word may run
+// off the side. Also the settled
 // screen's share of the stage height.
 // usage: node lab/w-site-build/clearance.mjs <build> [en|ar]
 import { chromium } from 'playwright';
@@ -28,7 +29,8 @@ const gapsNow = () => {
     min = Math.min(min, Math.max(s.left - w.right, w.left - s.right,
       s.top - w.bottom, w.top - s.bottom));
   }
-  return min;
+  const off = words.some((w) => w.left < 0 || w.right > innerWidth);
+  return { gap: min, off };
 };
 
 /** The first screen's share of the stage once it has arrived. */
@@ -54,16 +56,18 @@ for (const [width, height] of SIZES) {
     .offsetTop);
   let worst = { gap: Infinity, y: 0 };
   let under = 0;
+  let offScreen = 0;
   for (let y = 0; y <= total; y += 30) {
     await page.evaluate((to) => scrollTo(0, to), y);
     await page.waitForTimeout(30);
-    const gap = await page.evaluate(gapsNow);
+    const { gap, off } = await page.evaluate(gapsNow);
+    if (off) offScreen += 1;
     if (gap < 24) under += 1;
     if (gap < worst.gap) worst = { gap: Math.round(gap), y };
     tallest = Math.max(tallest, await page.evaluate(settled));
   }
   console.log(JSON.stringify({ lang, width, height, framesUnder24: under,
-    worst, screenShare: tallest }));
+    framesOffScreen: offScreen, worst, screenShare: tallest }));
   await page.close();
 }
 await browser.close();

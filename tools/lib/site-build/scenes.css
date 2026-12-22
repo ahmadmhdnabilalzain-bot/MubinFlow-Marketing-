@@ -73,7 +73,7 @@ padding-inline:var(--edge);align-items:center}
 .sc-b .sc-say{order:2}
 .sc-b .sc-hold::before{translate:-32% 0}
 html[dir=rtl] .sc-b .sc-hold::before{translate:32% 0}
-.sc .btn,.st-end .btn{white-space:nowrap}
+.st-end .btn{white-space:nowrap}
 }
 @media(min-width:64rem) and (min-height:36rem) and
 (prefers-reduced-motion:no-preference){

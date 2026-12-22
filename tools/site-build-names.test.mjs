@@ -8,7 +8,8 @@ const NAME = 'MubinFlow - Insurance Brokers';
 const KEPT = 'MubinFlow&nbsp;- Insurance&nbsp;Brokers';
 
 test('a title sets the name on two lines, the dash on the first', () => {
-  assert.equal(nameLines(NAME), 'MubinFlow&nbsp;-<br>Insurance&nbsp;Brokers');
+  assert.equal(nameLines(NAME),
+    '<span dir="ltr">MubinFlow&nbsp;-<br>Insurance&nbsp;Brokers</span>');
   assert.equal(nameLines('MubinFlow'), 'MubinFlow');
 });
 

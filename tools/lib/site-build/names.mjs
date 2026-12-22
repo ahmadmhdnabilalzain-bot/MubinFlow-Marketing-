@@ -12,8 +12,13 @@ const partsOf = (name) => {
     together(rest.join(DASH))] : undefined;
 };
 
-/** A name as a title, always on its two lines. */
-export const nameLines = (name) => partsOf(name)?.join('<br>') ?? esc(name);
+/** A name as a title, always on its two lines. Marked left to right as
+ * one run: hardening isolates each line's words, which an Arabic page
+ * would otherwise set in reverse. */
+export const nameLines = (name) => {
+  const parts = partsOf(name);
+  return parts ? `<span dir="ltr">${parts.join('<br>')}</span>` : esc(name);
+};
 
 // whole elements whose text takes no markup or entities of ours
 const KEEP = '<(script|style|title|option|textarea)\\b[\\s\\S]*?</\\2>';
