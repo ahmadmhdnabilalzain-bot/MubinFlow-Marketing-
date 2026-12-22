@@ -18,7 +18,7 @@ const larger = (all, lead, n, unit) => (Number(n)
   * (unit === 'px' ? 1 : LEAST_PX) < LEAST_PX ? `${lead}${LEAST_PX}px` : all);
 
 const bodyOf = (selector, body) => body
-  .replace(/(^|[;\s])letter-spacing\s*:[^;]*;?/gi, '$1')
+  .split(';').filter((d) => !/^\s*letter-spacing\s*:/i.test(d)).join(';')
   .replace(/(line-height\s*:\s*)([\d.]+)(%)?(?=\s*(?:;|!|$))/gi,
     taller(selector))
   .replace(/(font-size\s*:\s*)([\d.]+)(px|rem)(?=\s*(?:;|!|$))/gi, larger);

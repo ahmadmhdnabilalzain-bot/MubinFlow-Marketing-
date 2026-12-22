@@ -3,6 +3,7 @@
 // that would not mirror in Arabic.
 import fs from 'node:fs';
 import { scanText } from '../../check-ui-bans.mjs';
+import { arabicCss } from './arabic-css.mjs';
 import { hiddenWords } from './css-hide.mjs';
 
 export const CSS_LIMIT = 4000;
@@ -37,12 +38,16 @@ const balanced = (css) => {
   return depth === 0;
 };
 
+const breaches = (css) => [...BANNED.filter(([re]) => re.test(css))
+  .map(([, why]) => `css: ${why}`), ...hiddenWords(css)];
+
+/** What is wrong with a seat's CSS, as written and as an Arabic page
+ * takes it: a change made after the check could undo the check. */
 export function cssFaults(css) {
   if (css === undefined || css === '') return [];
   if (typeof css !== 'string') return ['css: not a string'];
-  const out = BANNED.filter(([re]) => re.test(css))
-    .map(([, why]) => `css: ${why}`);
+  const out = [...new Set([...breaches(css), ...breaches(arabicCss(css))])];
   if (css.length > CSS_LIMIT) out.push(`css: over ${CSS_LIMIT} characters`);
   if (!balanced(css)) out.push('css: braces do not balance');
-  return [...out, ...hiddenWords(css), ...bans(css)];
+  return [...out, ...bans(css)];
 }
