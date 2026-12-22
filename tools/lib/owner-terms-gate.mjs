@@ -192,7 +192,13 @@ export class OwnerTermsRefusal extends Error {
 
 /** The visible words of a page: tags, scripts and styles removed. */
 // a title set on two lines after the name's dash is still one name
+// a product name held in two boxes (site-build/names.mjs) is one name
+const HELD_NAME = new RegExp('<span class="nm"(?: dir="ltr")?><span>'
+  + '((?:[^<]|</?bdi>)*)</span> <span>((?:[^<]|</?bdi>)*)</span></span>',
+'g');
+
 export const visibleText = (html) => String(html)
+  .replace(HELD_NAME, (all, a, b) => `${a} ${b}`.replace(/<\/?bdi>/g, ''))
   .replace(/&nbsp;-<br\s*\/?>(?=\s*(?:<bdi>)?[\p{L}])/gu, ' - ')
   .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
   .replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g, ' ');

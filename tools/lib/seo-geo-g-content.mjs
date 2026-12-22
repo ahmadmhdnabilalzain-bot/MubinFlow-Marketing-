@@ -3,7 +3,7 @@
 // FAQ length (34), dates and authors on articles (35), duplicate copy
 // (38). Words are counted on spaces, in English and in Arabic.
 import { indexable, isArticle, msg } from './seo-geo-util.mjs';
-import { words } from './seo-geo-page.mjs';
+import { words, opensQuestions } from './seo-geo-page.mjs';
 import { isSignedScreen } from './signed-screen.mjs';
 
 const HOME = /\/\/[^/]+\/((en|ar)\/)?(index(\.html)?)?$/;
@@ -18,6 +18,7 @@ const MAX_RUN = 400;
 const LEGAL = /\/(privacy|terms)(\.html)?$/;
 
 function blufOf(pg, h) {
+  if (opensQuestions(h)) return [];
   const at = `${pg.url} h${h.level} "${h.text.slice(0, 40)}"`;
   if (h.answer === null) return [msg(at, 'no answer paragraph directly '
     + 'under the heading')];

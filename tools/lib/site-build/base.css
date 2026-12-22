@@ -34,7 +34,11 @@ color:var(--muted)}
 .nav a[aria-current=page]{color:var(--ink);
 border-block-end:2px solid var(--accent)}
 .lang{border:1px solid var(--line);border-radius:99px;padding-inline:1rem}
-.nm{white-space:nowrap}
+/* a product name: one box that moves whole, broken after its dash only
+   when the box is narrower than the name */
+.nm,.nm>span{display:inline-block;max-inline-size:100%;
+text-decoration:inherit}
+.nm>span:first-child{white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.75rem}
 .btn{display:inline-flex;align-items:center;min-height:52px;
 padding:.5rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;
@@ -112,6 +116,19 @@ color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
 .foot .wrap{display:grid;gap:1.25rem}
 .foot .nav{margin-inline-start:0}
 .foot p{margin:0}
+/* one footer on every page, on twelve columns: the client's lines at the
+   start, the links and accounts at the end */
+@media(min-width:64rem){
+.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
+gap:.5rem 2rem;align-items:center}
+.foot p{grid-column:1/7}
+.foot p:first-of-type{grid-row:1}
+.foot p:last-of-type{grid-row:2}
+.foot p:only-of-type{grid-row:1/span 2}
+.foot .wrap>:is(.nav,.social){grid-column:7/-1;justify-self:end}
+.foot .wrap>.nav{grid-row:1}
+.foot .wrap>.social{grid-row:2}
+}
 /* the menu is a popover: always shown from 480px, behind a button below */
 .top .menu{display:none}
 .top .nav[popover]{display:flex;position:static;inset:auto;border:0;
