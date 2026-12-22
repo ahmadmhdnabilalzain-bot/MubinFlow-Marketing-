@@ -19,7 +19,7 @@ export const idsOf = (s) => [...new Set([
   s.cover?.desk, ...s.cover?.phones ?? [], ...s.cover?.more ?? [],
   s.cover?.own?.desk, s.cover?.own?.phone,
   ...s.flow?.steps ?? [], s.thread?.screen, s.thread?.phone,
-  s.sheet?.screen, ...Object.values(s.small ?? {}),
+  ...s.wall?.pieces ?? [], ...Object.values(s.small ?? {}),
   ...s.shelf?.screens ?? [],
   ...(s.records ?? []).flatMap((r) => r.views.map((v) => v.screen)),
 ].filter(Boolean))];
@@ -34,12 +34,17 @@ export function filedStories(captures = []) {
   });
 }
 
+/** A piece is a named part of a filed screen. */
+const source = (s, id) => ({ from: s.pieces?.[id]?.from ?? id,
+  crop: s.pieces?.[id]?.crop ?? s.crops?.[id] });
+
 const found = (dir, name) => ['webp', 'png', 'jpg']
   .map((e) => path.join(dir, `${name}.${e}`)).find((f) => fs.existsSync(f));
 
 /** Why the stories cannot be built: every screen not filed, by name. */
 export function storyFaults(stories) {
-  return stories.flatMap((s) => idsOf(s).filter((id) => !found(s.dir, id))
+  return stories.flatMap((s) => idsOf(s)
+    .filter((id) => !found(s.dir, source(s, id).from))
     .map((id) => `${STORY_FILE} of ${s.product}: no screen file "${id}"`));
 }
 
@@ -87,9 +92,9 @@ const arabic = (dir, id) => found(dir, `${id}-ar`)
 async function screens(out, s) {
   const all = {};
   for (const id of idsOf(s)) {
-    const crop = s.crops?.[id];
-    const en = await sizes(out, found(s.dir, id), id, crop);
-    const local = arabic(s.dir, id);
+    const { from, crop } = source(s, id);
+    const en = await sizes(out, found(s.dir, from), id, crop);
+    const local = arabic(s.dir, from);
     all[id] = { en, ar: local
       ? await sizes(out, local, `${id}-ar`, crop) : en };
   }

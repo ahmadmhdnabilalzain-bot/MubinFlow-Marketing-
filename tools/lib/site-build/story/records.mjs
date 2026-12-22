@@ -9,12 +9,9 @@ import { rings, shot, shown, within } from './shot.mjs';
 const KEY = { claim: 'recordClaim', person: 'recordClient',
   company: 'recordCompany' };
 
-/** A record's label in the page's language, or in English, marked. */
-function label(id, lang, words) {
-  const key = KEY[id] ?? id;
-  const own = said(words, lang, key);
-  return own ? esc(own) : `<span lang="en">${esc(words.en[key])}</span>`;
-}
+/** A record's label in the page's language; null where there is none
+ * that has passed the language's gate. */
+const label = (id, lang, words) => said(words, lang, KEY[id] ?? id);
 
 // on a phone a desk screen is read close, round its shared value
 const ZOOM = 2.4;
@@ -42,14 +39,20 @@ function view(v, story, p, i) {
     picture}</div><figcaption>${esc(line)}</figcaption></figure>`;
 }
 
-/** The switch and its panels. */
+/** The switch and its panels. Where a label is missing in this language
+ * there is no switch: every record stands, one under the other, so both
+ * languages are shown the same screens. */
 function switcher(story, p) {
-  const tabs = story.records.map((r, i) => `<label><input type="radio" `
-    + `name="sty-rec" id="rec-${r.id}"${i ? '' : ' checked'}><span>${
-      label(r.id, p.lang, p.words)}</span></label>`).join('');
+  const names = story.records.map((r) => label(r.id, p.lang, p.words));
   const panels = story.records.map((r) => `<div class="sty-panel p-${
     r.id}">${r.views.map((v, i) => view(v, story, p, i)).join('\n')
   }</div>`).join('\n');
+  if (!names.every(Boolean)) {
+    return `<div class="sty-panels sty-all">\n${panels}\n</div>`;
+  }
+  const tabs = story.records.map((r, i) => `<label><input type="radio" `
+    + `name="sty-rec" id="rec-${r.id}"${i ? '' : ' checked'}><span>${
+      esc(names[i])}</span></label>`).join('');
   return `<div class="sty-switch">${tabs}</div>\n<div class="sty-panels">\n`
     + `${panels}\n</div>`;
 }

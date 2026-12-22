@@ -10,13 +10,13 @@ const words = (nodes) => `<div class="sty-words">\n${tagOf(nodes[0])}\n<div>${
 
 const note = (p) => `<p class="sty-note">${esc(p.note ?? '')}</p>`;
 
-/** A step's name over its screen, or its number. */
+/** A step's name over its screen; its number where the page's language
+ * has no name that passed its gate. */
 function step(story, i, p) {
   const key = story.flow.names?.[i];
   const own = key && said(p.words, p.lang, key);
-  if (own) return `<span class="sty-step">${esc(own)}</span>`;
-  return key ? `<span class="sty-step" lang="en">${esc(p.words.en[key])
-  }</span>` : `<span class="sty-num" aria-hidden="true">${i + 1}</span>`;
+  return own ? `<span class="sty-step">${esc(own)}</span>`
+    : `<span class="sty-num" aria-hidden="true">${i + 1}</span>`;
 }
 
 /** Phones in the order of the work; a wide screen walks along them as the
@@ -55,20 +55,25 @@ function shelf(nodes, story, p) {
     sizes: '(min-width: 64rem) 40vw, 80vw' })}</li>`).join('\n');
   return `<section class="sty-sec sty-light sty-shelf${
     story.shelf.wide ? ' sty-pair' : ''}">\n${words(nodes)}\n`
-    + `<ul>\n${items}\n</ul>\n${note(p)}\n</section>`;
+    + `<div class="sty-stack">\n<ul>\n${items}\n</ul>\n${note(p)
+    }\n</div>\n</section>`;
 }
 
-const KINDS = { flow, thread, shelf, sheet };
-
-/** One screen shown large, as a sheet of work. */
-function sheet(nodes, story, p) {
-  const pic = shown(story, story.sheet.screen, p.lang);
-  const tall = pic.h > pic.w;
-  return `<section class="sty-sec sty-sheet${tall ? ' sty-detail' : ''}">\n${
-    words(nodes)}\n${shot(pic, { alt: nodes[0].t, cls: 'sty-desk',
-    sizes: tall ? '(min-width: 64rem) 34vw, 100vw'
-      : '(min-width: 64rem) 70vw, 100vw' })}\n${note(p)}\n</section>`;
+/** Several finished pieces, each as a card at its own shape. */
+export function wall(ids, story, p, alt) {
+  const items = ids.map((id) => {
+    const pic = shown(story, id, p.lang);
+    return `<li style="--r:${(pic.w / pic.h).toFixed(3)}">${shot(pic, { alt,
+      cls: 'sty-card', sizes: '(min-width: 64rem) 30vw, 72vw' })}</li>`;
+  }).join('\n');
+  return `<ul class="sty-wall">\n${items}\n</ul>`;
 }
+
+const pieces = (nodes, story, p) => `<section class="sty-sec sty-sheet">\n${
+  words(nodes)}\n${wall(story.wall.pieces, story, p, nodes[0].t)}\n${
+  note(p)}\n</section>`;
+
+const KINDS = { flow, thread, shelf, wall: pieces };
 
 /** The part that answers a section, by its English heading; null when the
  * story has none for it. `p`: { lang, name, note }. */

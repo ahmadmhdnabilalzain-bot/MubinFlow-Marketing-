@@ -20,7 +20,15 @@ line-height:1.35}
 .sty-side{display:flex;flex-direction:column;align-items:flex-start;
 gap:1.25rem}
 .sty-side>*{margin:0}
-.sty-side .btn{text-align:center;justify-content:center}
+.sty-side .btn{text-align:center;justify-content:center;
+text-wrap:balance}
+.sty-detail>.sty-shot,.sty-detail>.sty-note{max-inline-size:20rem;
+margin-inline:auto}
+.sty-own .sty-set>.sty-piece{aspect-ratio:auto;max-inline-size:22rem;
+margin-inline:auto;transform:none}
+.sty-own .sty-piece img{block-size:auto}
+.sty-own .sty-b:has(.sty-piece){inline-size:100%;max-inline-size:22rem;
+margin-inline:auto}
 .sty-own .sty-set{padding-block-end:3rem;padding-inline-end:1rem}
 .sty-own .sty-set>.sty-square{aspect-ratio:1}
 .sty-own .sty-set>.sty-square img{object-fit:cover}
@@ -32,7 +40,8 @@ column-gap:5rem;align-items:center;max-inline-size:80rem;
 margin-inline:auto}
 .sty-detail .sty-words{display:block;margin:0}
 .sty-detail .sty-words h2{margin-block-end:2rem}
-.sty-detail>.sty-shot{margin:0;grid-column:2;grid-row:1}
+.sty-detail>.sty-shot{margin:0;grid-column:2;grid-row:1;
+inline-size:100%}
 .sty-detail .sty-note{grid-column:2}
 .sty-own{grid-template-columns:5fr 7fr;column-gap:4rem;
 min-block-size:min(46rem,calc(100dvh - 5rem))}
