@@ -62,6 +62,8 @@ async function open() {
   const read = strangerReader(claudeAsk);
   return socialOrderWiring({ records, model, base: path.join(work, 'base'),
     jobsRoot: path.join(work, 'jobs'), pictures: filed, memory: false,
+    // no paid call looks at the video: a person does
+    describe: async () => ({ text: 'not described in the lab' }),
     agents: { ...real, write, repair: logged('repair'),
       storyboard: logged('storyboard') },
     stranger: async (a) => { const r = await read(a); say('stranger', r);
