@@ -6,6 +6,10 @@ import { panel, screenIn } from './panel.mjs';
 
 /** The places of the desk's panels, by their order. */
 export const DESK = ['wall', 'a', 'b'];
+// as product.css places them; the third is not shown on a phone
+const WIDE = '(max-width: 63.99rem)';
+const SHOWN = [`${WIDE} 100vw, 60vw`, `${WIDE} 60vw, 28vw`,
+  `${WIDE} 1px, 24vw`];
 
 /** Not a paragraph: a product name and its mark mix scripts in Arabic. */
 export const name = (p, lang) => `<div class="pp-name">${esc(p.name)} <span `
@@ -23,7 +27,7 @@ function words(o) {
 export function desk(o) {
   const panels = o.ids.slice(0, DESK.length).map((id, i) => panel(
     screenIn(o.ctx, id, o.lang), i ? `pp-front pp-${DESK[i]}` : 'pp-wall',
-    i ? '' : o.lead[0].t, { eager: i === 0 })).join('\n');
+    i ? '' : o.lead[0].t, { eager: i === 0, sizes: SHOWN[i] })).join('\n');
   return `<section class="pp-hero">\n${words(o)}\n<div class="pp-desk">\n${
     panels}\n</div>\n</section>`;
 }
