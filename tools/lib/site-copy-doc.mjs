@@ -9,7 +9,9 @@ import {
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce, splitPage } from './site-gate-lines.mjs';
 import { SHAPE, sectionsOf, shapeFaults } from './site-copy-shape.mjs';
-import { footerFaultsOf, namedFaults } from './site-page-checks.mjs';
+import {
+  countFaults, footerFaultsOf, namedFaults,
+} from './site-page-checks.mjs';
 import {
   actionsOn, callsOf, ctaFaults, ctaRule, secondAr,
 } from './site-cta.mjs';
@@ -98,6 +100,7 @@ function englishFaults(page, f) {
     return [...out, ...sizeFaults(a), ...ctaFaults(page, f, a),
       ...footerFaults(page, f, a.english),
       ...namedFaults(f, page, { english: a.english }),
+      ...countFaults(a.english),
       ...shapeFaults(a.english, { heading: a.heading,
         home: isHome(page) }).map((x) => ({ field: 'english', fault: x }))];
   };

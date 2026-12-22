@@ -23,6 +23,10 @@ export function namedFaults(f, name, { english, arabic }) {
       ? [{ field: 'arabic', fault: `needs the ${s.name} section` }] : [])]);
 }
 
+/** The writer is told 2 or 3 sections: a page cut below is not whole. */
+export const countFaults = (english) => (sectionsOf(english) >= 2 ? []
+  : [{ field: 'english', fault: 'has fewer than 2 "## " sections' }]);
+
 /** The home page ends with "---" and the signed footer, both ways. */
 export function footerFaultsOf(f, name, { english, arabic }) {
   const lines = list(f.footer?.lines);
@@ -46,6 +50,11 @@ const actionFaults = (f, name, row) => actionsOn(name, f).flatMap((p) => {
     : [{ field: 'action', fault: `the action of ${p.name} is missing` }];
 });
 
+/** The contact request is the lead goal: its page carries the form. */
+const goalFaults = (name, row) => (!/^contact/i.test(name)
+  || list(row.callsToAction).some((c) => c.destination === '/contact#form')
+  ? [] : [{ field: 'action', fault: 'the contact form action is missing' }]);
+
 const parity = (name, row) => shapeFaults(row.arabic, { count:
   sectionsOf(row.english), home: name.toLowerCase() === 'home' })
   .filter((x) => /sections|heading/.test(x))
@@ -67,7 +76,8 @@ export function copyDocFaults(f, body) {
       const row = list(body.pages).find((p) => p.path === slugOf(name));
       if (!row) return [];
       return [...namedFaults(f, name, row), ...footerFaultsOf(f, name, row),
-        ...actionFaults(f, name, row), ...parity(name, row),
+        ...actionFaults(f, name, row), ...goalFaults(name, row),
+        ...countFaults(row.english), ...parity(name, row),
         ...banFaults(f, row)].map((x) =>
         `site-guard: ${name}: ${x.field}: ${x.fault}`);
     });
