@@ -495,7 +495,14 @@
             },
             "required": ["register", "digits", "address"],
             "additionalProperties": false
-          }
+          },
+          "outlook": {"type": "string", "minLength": 1, "maxLength": 800},
+          "attentionCase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "records": {"type": "string", "minLength": 1, "maxLength": 2000}
         },
         "required": ["concept", "reader", "singleAction", "arabic"],
         "additionalProperties": false

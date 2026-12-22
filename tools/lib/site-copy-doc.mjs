@@ -2,6 +2,8 @@
 // Arabic through the Arabic gate. Pages are written side by side from
 // one fact sheet, so they agree; each answer is checked and kept.
 import { conceptOf } from './website-makers.mjs';
+import { rivalsOf } from './concept-rivals.mjs';
+import { copyRecord } from './site-copy-record.mjs';
 import { englishOfScreen, firstScreen } from './site-first-screen.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
@@ -223,7 +225,8 @@ async function briefOf(ctx, f) {
       address: 'Plural, to the business.' } };
 }
 
-export async function websiteCopy(order, given, ctx) {
+export async function websiteCopy(order, given, seats) {
+  const ctx = { ...seats, gateRecords: new Set() };
   // a line the concept lacks is refused before any seat is paid
   const concept = conceptOf(order);
   englishOfScreen(concept);
@@ -246,15 +249,20 @@ export async function websiteCopy(order, given, ctx) {
   const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
     ?? '')?.[1];
   const screen = await firstScreen(ctx, f, concept, h1);
-  const body = { brief: await briefOf(ctx, f), pages,
+  const brief = { ...await briefOf(ctx, f),
+    ...copyRecord(order, f, rivalsOf(order), ctx.gateRecords) };
+  const body = { brief, pages,
     ...(screen ? { firstScreen: screen } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
-  return { document: { envelope: envelopeOf('website-copy', order,
+  const envelope = envelopeOf('website-copy', order,
     [...f.pages
       .filter((p) => missingLegal(f, p))
       .map((p) => openItem(legalItem(p))), ...f.pages
       .filter((p) => englishOnly(f, p))
-      .map((p) => openItem(arabicItem(p)))], f.versions), body } };
+      .map((p) => openItem(arabicItem(p)))], f.versions);
+  return { document: { envelope: { ...envelope, handOff: [{ to:
+    'web-developer', next: 'Build the pages and the first screen from this '
+    + 'copy, both languages, Arabic mirrored.' }] }, body } };
 }
