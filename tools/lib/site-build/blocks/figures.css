@@ -6,7 +6,7 @@ background:var(--raised);border-radius:var(--bk-r)}
 .blk-figures .bk-pic img{width:100%;height:100%;object-fit:cover}
 .blk-figures .bk-num{font-weight:600;font-size:clamp(5rem,12vw,10rem);
 font-variant-numeric:tabular-nums;padding-inline:var(--pad);
-margin-block-start:-.35em;position:relative;color:var(--ink)}
+margin-block-start:.1em;position:relative;color:var(--ink)}
 html[lang=en] .blk-figures .bk-num{letter-spacing:-.05em;line-height:.95}
 .blk-figures li:first-child .bk-num{color:var(--accent-text)}
 .blk-figures .bk-label{font-size:clamp(1.25rem,2.2vw,1.8rem);

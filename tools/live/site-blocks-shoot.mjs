@@ -65,7 +65,7 @@ if (built.ok && args.includes('--photos')) {
 if (!built.ok) throw new Error(JSON.stringify(built.faults));
 const server = await serve(built.out);
 const browser = await launchQa();
-for (const lang of ['en', 'ar']) {
+for (const lang of (flag('--langs') ?? 'en,ar').split(',')) {
   for (const w of widths) {
     const ctx = await browser.newContext({ viewport: { width: w,
       height: w < 600 ? 780 : 900 },
