@@ -6,6 +6,7 @@ import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
 import { englishOfScreen, firstScreenDraft } from './site-first-screen.mjs';
 import { turnsDraft } from './site-turns.mjs';
+import { contactFormDraft } from './site-contact-form.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import {
@@ -246,10 +247,10 @@ async function briefOf(ctx, f) {
       address: 'Plural, to the business.' } };
 }
 
-/** The first screen and the tour lines, in one gate call. */
+/** The first screen, the tour lines and the form, in one gate call. */
 async function screensAndTurns(ctx, f, concept, h1) {
   const parts = [await firstScreenDraft(ctx, f, concept, h1),
-    await turnsDraft(ctx, f, concept)];
+    await turnsDraft(ctx, f, concept), await contactFormDraft(ctx, f)];
   const said = await gateGroups(ctx, 'website-copy-screens',
     parts.filter(Boolean).map((p) => p.group));
   return parts.map((p) => p?.build(said.get(p.group.key)));
@@ -278,12 +279,13 @@ export async function websiteCopy(order, given, seats) {
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
   const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
     ?? '')?.[1];
-  const [screen, turns] = await screensAndTurns(ctx, f, concept, h1);
+  const [screen, turns, form] = await screensAndTurns(ctx, f, concept, h1);
   const brief = { ...await briefOf(ctx, f),
     ...copyRecord(order, f, rivalsOf(order), ctx.gateRecords) };
   const body = { brief, pages,
     ...(turns ? { turns } : {}),
     ...(screen ? { firstScreen: screen } : {}),
+    ...(form ? { contactForm: form } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };

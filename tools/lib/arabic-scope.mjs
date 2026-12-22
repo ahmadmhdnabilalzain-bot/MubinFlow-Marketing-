@@ -55,7 +55,7 @@ export const RULES = [
   S('tools/lib/site-testkit.mjs', 'fixture builder'),
   M(['tools/lib/site-headline.mjs', 'tools/lib/site-page-checks.mjs',
     'tools/lib/site-promises.mjs', 'tools/lib/site-turns.mjs',
-    'tools/lib/site-sheet-checks.mjs'],
+    'tools/lib/site-sheet-checks.mjs', 'tools/lib/site-contact-form.mjs'],
   'verb forms, headings and claim words the site text checks look for; '
     + 'never shown'),
   G('tools/lib/site-copy-doc.mjs', 'the Vision heading the writer is told '

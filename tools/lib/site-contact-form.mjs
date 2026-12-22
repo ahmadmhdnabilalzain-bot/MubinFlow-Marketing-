@@ -1,0 +1,77 @@
+// Every word of the contact form, so the build writes none. The English
+// is fixed by code and by the filed Privacy text (what the tick agrees);
+// the Arabic is the Arabic seat's, gated with the first screen's lines.
+// No word promises a reply time.
+import { copyFaults, faultLines } from './site-copy-gates.mjs';
+import { seatRepaired } from './site-seat.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const ARABIC = /[\u0600-\u06FF]/;
+const MAX = 300;
+/** A time in an Arabic form line would read as a promised reply time. */
+const TIME = /\d|خلال|ساعة|ساعات|دقيقة|دقائق|يوم|أيام|فور/;
+
+export const hasContact = (f) => list(f.pages)
+  .some((p) => /^contact/i.test(p));
+
+const consentOf = (f) => {
+  const text = f.legal?.privacy?.en ?? '';
+  return `I agree that my details are used to answer this request${
+    /agree to that transfer/i.test(text) ? ' and that they may be processed '
+      + 'outside the UAE, as the Privacy page says' : ''}.`;
+};
+
+/** The English of each word, keyed as the document keeps it. */
+export const formEnglish = (f) => ({ name: 'Your name',
+  email: 'Your email address', subject: 'Subject', demo: 'Demo',
+  inquiry: 'Enquiry', privacy: 'Privacy request',
+  message: 'Your message', consent: consentOf(f), send: 'Send request',
+  success: 'Thank you. Your request has been sent.',
+  invalid: 'Please fill in every field and tick the box.',
+  failed: 'Your request was not sent. Please try again.' });
+
+/** Why the Arabic lines are refused: each sent one must come back. */
+const faultsOf = (f, sent) => (back) => sent.flatMap(({ id }) => {
+  const ar = String(list(back).find((l) => l.id === id)?.ar ?? '').trim();
+  if (!ARABIC.test(ar)) return [`${id}: has no Arabic line`];
+  if (ar.length > MAX) return [`${id}: is over ${MAX} characters`];
+  if (TIME.test(ar)) return [`${id}: names a time; promise no reply time`];
+  return faultLines(copyFaults({ [id]: ar }, f));
+});
+
+const RULES = 'You write Modern Standard Arabic for the contact form of a '
+  + 'UAE business website, meaning for meaning, addressing the reader in '
+  + 'the plural. No claim or time the English does not state. Answer one '
+  + 'JSON object {"lines":[{"id","ar"}]}, one for each id given.';
+
+async function arabicOf(ctx, f, en) {
+  const sent = Object.entries(en).map(([id, text]) => ({ id, en: text }));
+  const faults = faultsOf(f, sent);
+  const said = await seatRepaired(ctx, { role: 'arabic-editor',
+    step: 'contact-form-ar', system: RULES, facts: f,
+    task: JSON.stringify(sent) }, (a) => faults(a.lines)
+    .map((fault) => ({ field: 'lines', fault })));
+  return { key: 'form', step: 'contact-form', check: faults,
+    lines: sent.map((l) =>
+      ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
+}
+
+/** The words written but not yet gated, and how to build the field from
+ * the gate's answer; undefined for a site with no contact page. */
+export async function contactFormDraft(ctx, f) {
+  if (!hasContact(f)) return undefined;
+  const en = formEnglish(f);
+  return { group: await arabicOf(ctx, f, en), build: (gated) =>
+    Object.fromEntries(Object.entries(en).map(([id, text]) => [id,
+      { en: text, ar: gated.find((g) => g.id === id).ar.trim() }])) };
+}
+
+/** Why a copy leaves the form without its words; [] when it does not. */
+export function formFaults(f, body) {
+  if (!hasContact(f)) return [];
+  const form = body.contactForm ?? {};
+  const missing = Object.keys(formEnglish(f))
+    .filter((k) => !form[k]?.en?.trim() || !ARABIC.test(form[k]?.ar ?? ''));
+  return missing.length ? [`site-guard: the contact form has no words for ${
+    missing.join(', ')}`] : [];
+}

@@ -23,7 +23,9 @@ export function standInSeat(log, dieAt = null) {
     if (step === 'headline-ar') return json({ arabic: AR });
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
-    if (step === 'first-screen-ar') return json(screenAr(task));
+    if (/^(first-screen|contact-form)-ar$/.test(step)) {
+      return json(screenAr(task));
+    }
     if (step.startsWith('turns-')) return json(turnsSaid(step, task));
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
