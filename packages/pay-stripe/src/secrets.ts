@@ -6,6 +6,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import type { PayPort } from "@payroll/marketing-signup";
 import { stripePay, type Http } from "./index";
+import { assertLaunchable } from "./launch-gate";
 
 /** The purpose both secrets are sealed under. */
 export const PURPOSE = "payment-provider";
@@ -30,6 +31,7 @@ export async function choosePay(s: StripeSecrets, scripted: PayPort,
   const [key, hook] = await Promise.all([open(s, s.keyRef),
     open(s, s.webhookRef)]);
   if (!key || !hook) return { port: scripted, name: "scripted" };
+  assertLaunchable(key);
   return { name: "stripe", port: stripePay({
     key: () => open(s, s.keyRef), webhookSecret: () => open(s, s.webhookRef),
     ...(http ? { http } : {}) }) };
