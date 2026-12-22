@@ -15,7 +15,8 @@ import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
-import { judgingHeld } from './judging-hold.mjs';
+import { unlisted } from './judged-runs.mjs';
+import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
@@ -28,9 +29,10 @@ const wait = (step, why) => ({ ok: false, code: 'not-connected',
 
 /** Why the owner's holds keep the seat silent, or null. A judgement
  * that signs is both a judging run (4oj) and the review step (4ua). */
-export function heldWhy(judging = judgingHeld(), cfg = loopConfig()) {
+export function heldWhy(judging = judgingHeld(), cfg = loopConfig(),
+  off = null) {
   const why = [judging && 'judging is held by the owner (4oj)',
-    reviewHeld(cfg) && 'the review step is held by the owner (4ua)']
+    reviewHeld(cfg) && 'the review step is held by the owner (4ua)', off]
     .filter(Boolean);
   return why.length ? why.join('; ') : null;
 }
@@ -105,7 +107,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return { ok: false, code: 'failed',
       message: `${step}: no made picture step to judge` };
   }
-  const held = heldWhy();
+  // the judged-run list (4wq) stands after any lift
+  const held = heldWhy(judgingHeld(), loopConfig(),
+    unlisted(order.orderId, currentScope()));
   if (held) {
     return wait(step, `waits for the creative director's review: ${held}`);
   }

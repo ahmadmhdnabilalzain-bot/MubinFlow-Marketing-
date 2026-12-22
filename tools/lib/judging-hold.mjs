@@ -22,6 +22,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unlisted } from './judged-runs.mjs';
 import { jobDir, ORDER_ID, readOrderId, usageContext } from './usage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -125,8 +126,9 @@ export function scopeOpen(scope = currentScope(), root = ROOT) {
 
 /** True when judging may run now: not held, or the scope of this run
  * is lifted by the owner. The hold itself (judgingHeld) is unchanged. */
-export const judgingOpenHere = (root = ROOT) => !judgingHeld(root)
-  || scopeOpen(currentScope(), root);
+export const judgingOpenHere = (root = ROOT) =>
+  !unlisted(runOrderId(), currentScope(), root)
+  && (!judgingHeld(root) || scopeOpen(currentScope(), root));
 
 /** The order id the running job holds (its job folder's order record),
  * or null: no job, no folder, no record. */
@@ -143,12 +145,20 @@ export function judgingHeld(root = ROOT) {
   return p === null || p.length > 0;
 }
 
+const refuseUnlisted = (what, order) => {
+  const why = unlisted(order, currentScope(), ROOT);
+  if (why) throw new Error(`${what} not run: ${why}`);
+};
+
 /** Throws while judging is held, unless the owner lifted the hold for
- * the order of this run (order lift); `what` names the run refused. */
+ * the order of this run (order lift); `what` names the run refused.
+ * A run that may open must also be on the judged-run list (4wq): it
+ * stands after the lift too, and opens nothing by itself. */
 export function assertJudgingOpen(what, order = runOrderId()) {
-  if (!judgingHeld()) return;
+  if (currentScope()) refuseUnlisted(what, order);
+  if (!judgingHeld()) return refuseUnlisted(what, order);
   if (scopeOpen(currentScope(), ROOT)) return;
-  if (allowed(order, ROOT)) return;
+  if (allowed(order, ROOT)) return refuseUnlisted(what, order);
   const p = pending(ROOT);
   const more = p && p.length
     ? `; rules still unproven: ${p.join(', ')}` : '';

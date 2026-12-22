@@ -38470,26 +38470,27 @@
    ]
   },
   {
+   "id": "org/judged-runs.json:5",
+   "file": "org/judged-runs.json",
+   "line": 5,
+   "words": [
+    "\"refuses a run that is not here, before and after the hold ",
+    "is\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/knowledge-map.json:962",
    "file": "org/knowledge-map.json",
    "line": 962,
    "words": [
     "\"item\": \"- Never ship a component library's defaults\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3496",
-   "file": "org/knowledge-map.json",
-   "line": 3496,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
    ],
    "kinds": "all",
    "check": "code",
@@ -38532,6 +38533,21 @@
    "id": "org/knowledge-map.json:3508",
    "file": "org/knowledge-map.json",
    "line": 3508,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3512",
+   "file": "org/knowledge-map.json",
+   "line": 3512,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -39909,9 +39925,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:507",
+   "id": "org/ledger-debt.json:492",
    "file": "org/ledger-debt.json",
-   "line": 507,
+   "line": 492,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -39924,9 +39940,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:658",
+   "id": "org/ledger-debt.json:643",
    "file": "org/ledger-debt.json",
-   "line": 658,
+   "line": 643,
    "words": [
     "\"plan\": \"drop 4K from the export question and refuse 4K ",
     "bakes\","
@@ -39939,9 +39955,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:842",
+   "id": "org/ledger-debt.json:813",
    "file": "org/ledger-debt.json",
-   "line": 842,
+   "line": 813,
    "words": [
     "\"tool-byte ceiling records and warns, never fails\","
    ],

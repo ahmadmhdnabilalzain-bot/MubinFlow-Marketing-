@@ -346,21 +346,6 @@
   "due": "2026-12-22"
  },
  {
-  "id": "4aj",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "Only agents and signers can write the trail. Stamping a hand",
-   "edit needs a field in the run record (src, not in U03)."
-  ],
-  "files": [
-   "packages/runner/tests/packs.test.ts",
-   "org/external-skills.json",
-   "tools/check-external-skills.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4ar",
   "grade": "partial",
   "unit": "w-g-ledger",
@@ -680,27 +665,13 @@
   "redatedBy": "4wh"
  },
  {
-  "id": "4wq",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "The website judged run is the own-site order (4lc);",
-   "the judged-run list names no other website order."
-  ],
-  "files": [
-   "tools/lib/judging-hold.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4wr",
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "The one-at-a-time mode is built (social-one-by-one.test). Still",
-   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
-   "and the owner's order opened with oneByOne."
+   "Mode and one-piece maker built (social-one-by-one.test,",
+   "social-order-next.test). Still open: the owner's order opened",
+   "with oneByOne, when the pool is ready."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"

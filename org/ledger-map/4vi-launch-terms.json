@@ -350,9 +350,12 @@
  {
   "id": "4wq",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-JUDGED-RUNS uses the own-site order as the website run"
+  "grade": "enforced",
+  "evidence": [
+   "tools/judged-runs.test.mjs",
+   "tools/judging-hold.test.mjs"
+  ],
+  "why": "the judge door refuses a run that is not on the list"
  },
  {
   "id": "4wr",

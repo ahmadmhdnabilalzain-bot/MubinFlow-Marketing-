@@ -170,10 +170,10 @@ import {
   councilProblems, designBuildProblems, heldNeeds, onlyWhenProblems,
   orderIsPaid, payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
+import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+const read = readOrderFile, write = writeOrderFile; // stamped (4aj)
 
 const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
