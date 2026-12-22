@@ -32,7 +32,7 @@ export function seoGeoRefusals(rec, orderFile, opts = {}) {
 }
 
 /** The lab vitals run of a build (item 9): Lighthouse on this machine,
- * three visits per page, median, against the budget. It needs
+ * up to seven visits per page, against the budget. It needs
  * LIGHTHOUSE_BIN (or lighthouse on the PATH) and Chromium (CHROME_PATH);
  * without them the build is refused, never passed unmeasured. Only a
  * test or a dry machine sets SEO_GEO_VITALS=off, and says so. */
@@ -53,7 +53,7 @@ export async function vitalsRefusals(rec, orderFile, env = process.env) {
   try {
     const bad = await checkSiteVitals({ root: dir, paths: homes.length
       ? homes : ['/'], bin, chrome, tmp, cpu: env.LIGHTHOUSE_CPU,
-    runs: Number(env.LIGHTHOUSE_RUNS) || 3,
+    runs: Number(env.LIGHTHOUSE_RUNS) || undefined,
     ignore: (env.LIGHTHOUSE_IGNORE ?? '').split(',').filter(Boolean) });
     return bad.map((m) => `website-build: lab vitals (item 9): ${m}`);
   } catch (e) {

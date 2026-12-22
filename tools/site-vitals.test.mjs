@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { budgetProblems, serve, BUDGET, checkSiteVitals, fairReader,
-  fairReading, medianOf, PHONE, slowdownFor } from './lib/site-vitals.mjs';
+  fairReading, medianOf, PHONE, settledProblems, slowdownFor } from './lib/site-vitals.mjs';
 import { CHROME } from './site-vitals.mjs';
 import { makeSite } from './lib/site-fixture.mjs';
 
@@ -62,6 +62,18 @@ test('a busy machine is waited for, then read at its speed', async () => {
   const never = fairReader(async () => at(1), { tries: 2,
     wait: async () => {} });
   await assert.rejects(never(), /too busy/);
+});
+
+test('a slow page is refused, a disturbed visit is not', async () => {
+  const over = async (times) => {
+    let seen = 0;
+    const bad = await settledProblems(async (n) => { seen += 1;
+      return lhr({ 'total-blocking-time': times[n] }); }, times.length,
+    (r) => budgetProblems(r));
+    return [bad.length, seen];
+  };
+  assert.deepEqual(await over([900, 1300, 90, 800]), [0, 3]);
+  assert.deepEqual(await over([900, 700, 800]), [1, 3]);
 });
 
 test('an ignored audit is left out, others still count', () => {

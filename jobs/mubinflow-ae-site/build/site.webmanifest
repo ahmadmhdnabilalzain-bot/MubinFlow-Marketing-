@@ -1,6 +1,6 @@
 {
-  "name": "mubinflow-ae-site",
-  "short_name": "mubinflow-ae-site",
+  "name": "MubinFlow",
+  "short_name": "MubinFlow",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -16,7 +16,7 @@ AddType application/manifest+json .webmanifest
     Header always set Cache-Control "public, max-age=300, must-revalidate"
   </If>
   <If "%{REQUEST_URI} =~ m#^(/ar/|/ar/index\.html)$#">
-    Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-bp8udBICqxTpdWuJ9ZVguVOGDQIy05u+Cp8hJ3L2kt4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-bEbXIsS5GMsJbgAPXOZEz+l4THLiQUHwxx90OVufwL4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     Header always set Cache-Control "public, max-age=300, must-revalidate"
   </If>
   <If "%{REQUEST_URI} =~ m#^(/ar/insurance-brokers\.html|/ar/insurance-brokers)$#">
@@ -44,7 +44,7 @@ AddType application/manifest+json .webmanifest
     Header always set Cache-Control "public, max-age=300, must-revalidate"
   </If>
   <If "%{REQUEST_URI} =~ m#^(/en/|/en/index\.html)$#">
-    Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-bp8udBICqxTpdWuJ9ZVguVOGDQIy05u+Cp8hJ3L2kt4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-bEbXIsS5GMsJbgAPXOZEz+l4THLiQUHwxx90OVufwL4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     Header always set Cache-Control "public, max-age=300, must-revalidate"
   </If>
   <If "%{REQUEST_URI} =~ m#^(/en/insurance-brokers\.html|/en/insurance-brokers)$#">

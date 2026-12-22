@@ -18,14 +18,16 @@
 (() => {
   const hero = document.querySelector('.hero.st');
   if (!hero) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // asked on a move, never at load: asking makes the browser lay out the
+  // whole page before it has painted
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const set = (x, y) => {
     hero.style.setProperty('--px', x);
     hero.style.setProperty('--py', y);
   };
   const at = (v, from, size) => (((v - from) / size) * 2 - 1).toFixed(3);
   hero.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || still.matches) return;
+    if (e.pointerType !== 'mouse' || still()) return;
     const r = hero.getBoundingClientRect();
     set(at(e.clientX, r.left, r.width), at(e.clientY, r.top, r.height));
   }, { passive: true });
