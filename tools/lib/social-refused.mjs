@@ -35,15 +35,18 @@ export function doubtedWords(said = []) {
 }
 
 // moments of a kind: once an idea built on one is refused, no other is
-const MOMENTS = [['an incoming call from a client',
-  /\b(the call|calls|calling|rings|ringing|on the line)\b/i]];
+const MOMENTS = [['an incoming call from a client', new RegExp(
+  ['\\b(the|a) (phone )?call\\b', '\\bon the (line|phone)\\b', '\\bringing\\b',
+    '\\b(client|customer|phone)s?\\b[^.]{0,30}\\b(calls|calling|rings)\\b']
+    .join('|'), 'i')]];
 
 function momentFaults(w, passed) {
   const opening = [w.campaign?.idea, w.campaign?.scene?.moment,
-    w.design?.copy?.en?.headline].join(' ');
+    w.design?.copy?.en?.headline].join(' . ');
   return MOMENTS.filter(([, re]) => passed.some((x) => re.test(x))
-    && re.test(opening)).map(([what]) => `the client refused an idea built `
-    + `on ${what}: open on another kind of moment`);
+    && re.test(opening)).map(([what, re]) => `the client refused an idea `
+    + `built on ${what}: open on another kind of moment, and do not write `
+    + `"${opening.match(re)[0]}"`);
 }
 
 /** A doubted thing listed again or asked of the photographer, and a kind
