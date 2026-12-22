@@ -18,6 +18,7 @@ import { hostOf } from './host-settings.mjs';
 import { mentionedIn } from './site-legal-offer.mjs';
 import { sourceText } from './site-product-sources.mjs';
 import { dossierOfOrder } from './client-dossier.mjs';
+import { withoutGone } from './client-dossier-gone.mjs';
 import {
   marketingDossierFor,
 } from '../../packages/contract/src/marketing-dossier-read.ts';
@@ -129,6 +130,11 @@ function profileOf(order) {
 }
 
 export function factsOf(order) {
+  // what the client removed is not read from the older intake or brief
+  return withoutGone(dossierOfOrder(order), signedFacts(order));
+}
+
+function signedFacts(order) {
   const intake = intakeFile(order);
   const brief = docFrom(order, 'client-brief')?.body ?? null;
   const concept = conceptOf(order);

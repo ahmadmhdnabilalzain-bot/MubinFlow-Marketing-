@@ -14,6 +14,9 @@ import {
 } from "@payroll/marketing-worker-service";
 import path from "node:path";
 import {
+  read as readPage, shutOut,
+} from "../../../../packages/web-read/src/index";
+import {
   changeDossier, readDossier, remember,
 } from "../../../../tools/lib/client-dossier.mjs";
 import {
@@ -26,7 +29,9 @@ export type ProfileHost = { ports: Pick<MarketingPorts, "store"
   | "files">; records: ServiceRecords;
   reader?: MarketingIntakeReader | undefined;
   /** The sheet's two seats; absent: a document is kept unread. */
-  ask?: SheetAsk | undefined };
+  ask?: SheetAsk | undefined;
+  /** A page's text by its address; absent: our guarded web reader. */
+  page?: ((url: string) => Promise<string>) | undefined };
 
 /** The one profile store, the same as every service reads: the service
  * folder, else the production host's database, else the app's. */
@@ -62,6 +67,31 @@ export async function sheetOldUploads(h: ProfileHost, client: string) {
     } });
 }
 
+// public addresses only, judged at every hop (the reader's own guard)
+async function webText(url: string): Promise<string> {
+  const proxy = process.env["HTTPS_PROXY"] ?? process.env["https_proxy"];
+  const r = await readPage(url, proxy ? { upstream: proxy } : {});
+  return r.status >= 200 && r.status < 300 && r.markdown.trim()
+    ? [r.title, r.markdown, ...r.notes.filter((n) => n.includes("cut"))]
+      .filter(Boolean).join("\n\n") : "";
+}
+
+/** A page the client gave, read and filed as a document. A social
+ * account's address is kept as their link, never read. */
+export async function fileLink(h: ProfileHost, client: string,
+  l: Parameters<NonNullable<MarketingDossierPort["link"]>>[1]) {
+  if (shutOut(l.url)) return;
+  const text = await (h.page ?? webText)(l.url).catch(() => "");
+  await fileDocument(h.records, client, { name: l.url, kind: "link",
+    ref: l.url, text, words: l.words, service: l.service, order: l.order,
+    product: l.product, ...(text ? {} : { bytes: Buffer.from(l.url) }) },
+  h.ask ? { ask: h.ask } : {});
+}
+
+const noted = (e: Error) => {
+  console.error(`the client's profile was not written: ${e.message}`);
+};
+
 /** The chat's door to the profile. */
 export function profilePort(h: ProfileHost): MarketingDossierPort {
   return {
@@ -69,10 +99,12 @@ export function profilePort(h: ProfileHost): MarketingDossierPort {
     keep: async (client, facts) => {
       await remember(h.records, client, facts);
     },
+    // a sheet that cannot be filed never stops the chat
     file: async (client, doc) => {
       await fileDocument(h.records, client, doc,
-        h.ask ? { ask: h.ask } : {});
+        h.ask ? { ask: h.ask } : {}).catch(noted);
     },
+    link: async (client, l) => { await fileLink(h, client, l).catch(noted); },
   };
 }
 

@@ -13,7 +13,9 @@ import {
   type MarketingIntakeService, type MarketingIntakeUpload,
   type MarketingSignedIntake,
 } from "@payroll/contract";
-import { marketingPrefillFromProfile } from "./intake-chat-profile";
+import {
+  marketingPrefillFromProfile, marketingProfileLinks,
+} from "./intake-chat-profile";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatCore } from "./intake-chat-core";
 import {
@@ -78,6 +80,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (said.length === 0) {
         return marketingRefuse("empty", "say something");
       }
+      await marketingProfileLinks(d.profile, held.record, words);
       return advance({ ...held.record,
         turns: [...held.record.turns, ...said] });
     },
@@ -107,6 +110,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const texts = [...marketingWordParts(words),
         ...marketingPackNotes(notes)];
       const st = held.record;
+      await marketingProfileLinks(d.profile, st, words);
       return advance({ ...st, uploads: [...st.uploads, ...ups],
         turns: [...st.turns, ...texts.map((text) =>
           ({ from: "client" as const, text, at }))] });

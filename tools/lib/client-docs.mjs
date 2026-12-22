@@ -1,40 +1,29 @@
-// A document a client gave is read once, kept as facts with its source,
-// and handed to the seats of every service (LEDGER 4zd). One function for
-// all services, never one each.
-import fs from 'node:fs';
-import path from 'node:path';
+// A document a client gave reaches the seats of every service through one
+// place alone, the client's profile (LEDGER 4zd, 4zq): it is read once,
+// kept there as facts with its source, and no service reads a document
+// of its own. Here: what a profile holds of a document for a product,
+// and the check that a seat's brief carries it.
+import {
+  marketingDossierData, marketingDossierFor,
+} from '../../packages/contract/src/marketing-dossier-read.ts';
 
-const root = path.resolve(import.meta.dirname, '../..');
-const readFiled = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+/** The profile's facts from documents, for one product. */
+export const documentFacts = (dossier, product) =>
+  marketingDossierFor(dossier, { product }).facts.filter((f) =>
+    f.source.kind === 'document');
 
-// the list lines and paragraphs under the document's sections
-const blocks = (text) => text.split(/\n(?=- |#)|\n\s*\n/)
-  .map((x) => x.replace(/\s+/g, ' ').trim().replace(/^- /, ''))
-  .filter((x) => x && !x.startsWith('#') && !x.startsWith('Source:'));
-
-/** Each statement of a filed summary, in the shape of the page's facts. */
-export function documentFacts(file, read = readFiled) {
-  return blocks(read(file)).map((say) => ({ say,
-    source: `${file}, the client's document` }));
-}
-
-export function withDocuments(brief, files, read = readFiled) {
-  return { ...brief, facts: { ...brief.facts, proof: [
-    ...brief.facts?.proof ?? [],
-    ...files.flatMap((f) => documentFacts(f, read))] } };
-}
-
-/** Throws, naming the file, when a service's seats lack a document. */
-export function assertDocumentsGiven(brief, files, service,
-  read = readFiled) {
-  const told = new Set(Object.values(brief.facts ?? {}).flat()
-    .map((f) => f.say));
-  const missing = files.filter((f) => documentFacts(f, read)
-    .some((x) => !told.has(x.say)));
-  if (missing.length) {
-    throw new Error(`the ${service} seats were not given the filed `
-      + `document(s): ${missing.join(', ')}`);
-  }
+/** Throws, naming how many and where from, when a service's brief lacks
+ * a fact the client's documents gave for its product. */
+export function assertDocumentsGiven(brief, dossier, product, service) {
+  const told = new Set((brief.clientFacts ?? []).map((f) => f.say));
+  const missing = documentFacts(dossier, product).filter((f) =>
+    !told.has(marketingDossierData(f.say)));
+  if (!missing.length) return;
+  const names = new Map(dossier.documents.map((d) => [d.id, d.name]));
+  const from = [...new Set(missing.map((f) =>
+    names.get(f.source.ref) ?? f.source.ref))];
+  throw new Error(`the ${service} seats were not given ${missing.length} `
+    + `fact(s) of the client's document(s): ${from.join(', ')}`);
 }
 
 const wordsOf = (t) => String(t).toLowerCase().match(/[a-z0-9]{3,}/g) ?? [];

@@ -100,20 +100,29 @@ function factOf(f, leftOut, doc, kind) {
 // the document cannot close its own data block
 const data = (s) => s.replace(/\[(END )?(DATA|THE SHEET|SHEET)\]/gi,
   '($1$2)');
-const task = (name, chunk, extra = '') => `Document: ${data(name)}\n\n${
-  '[DATA]'}\n${data(chunk)}\n[END DATA]${extra}`;
+const task = (name, chunk, extra = '', about = '') => `Document: ${
+  data(name)}\n${about}\n[DATA]\n${data(chunk)}\n[END DATA]${extra}`;
 
-async function oneChunk(ask, name, chunk, doc, kind) {
+// a page may be the client's own, or one they merely like: what the
+// client wrote beside it tells which
+const PAGE = (who, words) => 'This is a web page whose address the client '
+  + 'gave. It may be their own or somebody else\'s. Write facts only about '
+  + 'the client\'s own business. If it is another\'s (a rival, a site they '
+  + 'like), answer no facts and say so in `leftOut`.\n'
+  + `The client: ${data(who || 'not named yet')}\n`
+  + `What they wrote with the address: ${data(words || 'nothing')}\n`;
+
+async function oneChunk(ask, name, chunk, doc, kind, about) {
   const leftOut = [];
   const wrote = jsonOf((await ask({ role: 'client-onboarding',
-    system: WRITER, task: task(name, chunk) })).text);
+    system: WRITER, task: task(name, chunk, '', about) })).text);
   const facts = (wrote.facts ?? []).map((f) => factOf(f, leftOut, doc, kind))
     .filter(Boolean);
   const sheet = facts.map((f, i) => `${i + 1}. [${f.area}, page ${
     f.source.page ?? '?'}${f.product ? `, ${f.product}` : ''}] ${f.say}`);
   const checked = jsonOf((await ask({ role: 'account-manager',
     system: CHECKER, task: task(name, chunk,
-      `\n\n[THE SHEET]\n${sheet.join('\n')}\n[END SHEET]`) })).text);
+      `\n\n[THE SHEET]\n${sheet.join('\n')}\n[END SHEET]`, about) })).text);
   const lost = (checked.lost ?? []).map((f) =>
     factOf(f, leftOut, doc, kind))
     .filter(Boolean);
@@ -125,10 +134,12 @@ async function oneChunk(ask, name, chunk, doc, kind) {
 
 /** The sheet of a read document: the writer's facts and what the check
  * found lost. `ask({role, system, task})` is the metered seat call. */
-export async function sheetOf({ ask, name, text, doc, kind }) {
+export async function sheetOf({ ask, name, text, doc, kind, who,
+  words }) {
+  const about = kind === 'link' ? PAGE(who, words) : '';
   const out = { facts: [], lost: [], leftOut: [] };
   for (const chunk of chunksOf(text)) {
-    const r = await oneChunk(ask, name, chunk, doc, kind);
+    const r = await oneChunk(ask, name, chunk, doc, kind, about);
     for (const k of Object.keys(out)) out[k].push(...r[k]);
   }
   return out;
@@ -156,7 +167,8 @@ export async function fileDocument(records, client, d, { ask, now } = {}) {
   if (!why) {
     try {
       made = await sheetOf({ ask, name: d.name, text: d.text, doc: id,
-        kind: d.kind });
+        kind: d.kind, words: d.words, who: held.facts.find((f) =>
+          f.area === 'business' && !f.removedAt && !f.replacedBy)?.say });
     } catch (e) { why = `the sheet was not made: ${e.message}`; }
   }
   return keep(records, client, base, made, why.slice(0, 400), at);

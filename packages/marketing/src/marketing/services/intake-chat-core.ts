@@ -11,7 +11,7 @@ import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
 import {
   marketingPrefillFromProfile, marketingProfileKeep,
-  marketingProfileShown,
+  marketingProfileShown, marketingWithoutRemoved,
 } from "./intake-chat-profile";
 import {
   marketingDistinctFiles, marketingFactsText, marketingTurnFiles,
@@ -77,7 +77,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The reviewer's yes or no on the brief now, kept on the state. */
   async function review(st: State, at: string) {
-    const v = await d.reviewer(reviewInput(st)).catch(asError);
+    const v = await d.reviewer(reviewInput(
+      await marketingWithoutRemoved(d.profile, st))).catch(asError);
     if (v instanceof Error) return { error: v.message };
     const r: MarketingIntakeReview = { enough: v.enough,
       gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
@@ -206,8 +207,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      const input: MarketingIntakeAgentInput = inputOf(r.cur, r.notice,
-        r.sa, known);
+      const input: MarketingIntakeAgentInput = inputOf(
+        await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
+        known);
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
         r.notice = `the agent failed: ${t.message}`.slice(0, 400);

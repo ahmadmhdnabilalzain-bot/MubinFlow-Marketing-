@@ -4,6 +4,8 @@
 import {
   profileStore, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
+import fs from "node:fs";
+import path from "node:path";
 import {
   briefWithProfile, dossierOfOrder, giveFacts, readDossier,
   type ProfileBrief,
@@ -33,6 +35,31 @@ export async function profiled<B extends ProfileBrief>(
   return briefWithProfile(records, client, brief,
     { older: storeOlder(store), ...(product ? { product } : {}) });
 }
+
+const SNAPSHOT = "client-profile.json";
+
+/** A website order's tools run over its folder, not this host's store:
+ * before each step the client's profile is written beside the order file
+ * and named in it. An order that names a profile of its own (our own
+ * site's) keeps it. */
+export async function orderProfile(h: ProdHost, client: string,
+  file: string, env: Env = process.env): Promise<void> {
+  const order = JSON.parse(fs.readFileSync(file, "utf8")) as {
+    profile?: { file?: string; snapshot?: boolean } };
+  if (order.profile && !order.profile.snapshot) return;
+  const d = await readDossier(profileRecords(h, env), client,
+    { older: storeOlder(h.ports.store) });
+  if (!d.facts.length && !d.documents.length) return;
+  const at = path.join(path.dirname(file), SNAPSHOT);
+  whole(at, JSON.stringify(d));
+  whole(file, `${JSON.stringify({ ...order,
+    profile: { file: at, client, snapshot: true } }, null, 1)}\n`);
+}
+
+const whole = (file: string, text: string) => {
+  fs.writeFileSync(`${file}.${process.pid}.tmp`, text);
+  fs.renameSync(`${file}.${process.pid}.tmp`, file);
+};
 
 /** What each service is given of a client, all from the one store. */
 export function profileDoors(h: ProdHost, env: Env = process.env) {
