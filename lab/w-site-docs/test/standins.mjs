@@ -24,6 +24,7 @@ export function standInSeat(log, dieAt = null) {
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
     if (step === 'first-screen-ar') return json(screenAr(task));
+    if (step.startsWith('turns-')) return json(turnsSaid(step, task));
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
       const home = page === 'Home';
@@ -76,6 +77,12 @@ const screenAr = (task) => ({ lines: JSON.parse(task.slice(
   task.lastIndexOf('[{'))).map(({ id, en }) => ({ id, ar: [AR.split('،')[0],
   ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
   .join(' ') })) });
+
+/** Filler lines for each screen of the tour. */
+const turnsSaid = (step, task) => ({ lines: JSON.parse(task.slice(
+  task.lastIndexOf('\n[') + 1)).map((l) => (step.startsWith('turns-en')
+  ? { screen: l.screen, en: 'The team sees this work in one place.' }
+  : { id: l.id, ar: 'ترون هذا العمل في مكان واحد.' })) });
 
 const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])
   .map((p) => p.id);
