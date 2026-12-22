@@ -2,9 +2,7 @@
 // S11): themes.en.md, themes.ar.md and themes.json. The words that
 // have Arabic are store lines; a label the store has no Arabic for
 // stays English in both files until the store holds it (4me).
-import {
-  MARKETING_POSITIONING_RULE, marketingClientLine,
-} from "@payroll/contract";
+import { marketingClientLine } from "@payroll/contract";
 import type { Term, Theme, ThemeSet } from "./search-themes";
 
 const NO_VOLUME = "No volume data: these are words people may type, "
@@ -40,7 +38,7 @@ function sheet(s: ThemeSet, l: "en" | "ar"): string {
     .join("\n");
   // said in the client's own words, so it is not translated here
   if (s.writeFor) head.push("## Write for", "", ...s.writeFor
-    .map((x) => `- ${x}`), "", MARKETING_POSITIONING_RULE, "");
+    .map((x) => `- ${x}`), "");
   const body = s.themes.flatMap((t) => [`## ${t.title[l]}`, "",
     `Basis: ${t.basis}`, "", ...table(t.terms), "### Brief", "",
     ...briefLines(t, l)]);

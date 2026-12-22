@@ -186,7 +186,6 @@ describe("who the pages are written for (4zd)", () => {
       const sheet = files[`themes/themes.${l}.md`]!;
       expect(sheet).toContain("## Write for");
       expect(sheet).toContain("Buyer: owners of small cafes");
-      expect(sheet).toContain("only lists features is weak");
     }
     expect(themeFiles(make())["themes/themes.en.md"])
       .not.toContain("Write for");
