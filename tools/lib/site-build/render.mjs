@@ -96,9 +96,9 @@ function footer(page, lang, ctx) {
     return `<a href="${urlOf(p.files[lang])}"${en}>${
       esc(navLabel(p, lang))}</a>`;
   });
+  const change = ctx.first ? langLink(page, lang, ctx) : '';
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
-    links.join('\n')}${ctx.first
-    ? langLink(page, lang, ctx) : ''}</nav>\n${lines.join('\n')}\n</div></footer>`;
+    links.join('\n')}${change}</nav>\n${lines.join('\n')}\n</div></footer>`;
 }
 
 function body(page, lang, plan, ctx) {
