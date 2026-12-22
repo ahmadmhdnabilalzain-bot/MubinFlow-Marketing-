@@ -1796,6 +1796,66 @@
       "id": "marketing-results",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png"
+    },
+    {
+      "id": "broker-home",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp"
+    },
+    {
+      "id": "broker-quotes",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp"
+    },
+    {
+      "id": "broker-renewals",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp"
+    },
+    {
+      "id": "client-claims",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp"
+    },
+    {
+      "id": "company-fleet",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp"
+    },
+    {
+      "id": "company-medical",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp"
+    },
+    {
+      "id": "broker-home-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-home-phone.webp"
+    },
+    {
+      "id": "broker-quotes-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.webp"
+    },
+    {
+      "id": "broker-renewals-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.webp"
+    },
+    {
+      "id": "client-claims-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/client-claims-phone.webp"
+    },
+    {
+      "id": "company-fleet-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet-phone.webp"
+    },
+    {
+      "id": "company-medical-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-medical-phone.webp"
     }
   ],
   "legalTexts": {

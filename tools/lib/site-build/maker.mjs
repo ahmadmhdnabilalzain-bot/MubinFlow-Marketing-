@@ -20,7 +20,6 @@ import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
 import { composedFaults, isComposed } from './pages/index.mjs';
 import { focusScreens } from './pages/focus.mjs';
-import { rowScreens } from './rows.mjs';
 import { needsOf } from './pages/needs.mjs';
 import { serverConfig } from './pages/server.mjs';
 import { approvedCopy, withLegalChanges } from './legal-changes.mjs';
@@ -104,11 +103,10 @@ const sceneOf = (json, theme) => {
   return null;
 };
 
-/** The staged screens trimmed to content, each with its phone crop;
- * the home tours' own crops end on whole rows. */
-const preparedScreens = async (out, whole, ids, toured) => rowScreens(out,
-  await focusScreens(out, await cropScreens(out, whole, ids), ids, whole),
-  toured);
+/** The staged screens trimmed to content, each with its crops and,
+ * where one is filed, its phone twin. */
+const preparedScreens = async (out, whole, ids) => focusScreens(out,
+  await cropScreens(out, whole, ids), ids, whole);
 
 /** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
@@ -143,8 +141,7 @@ export async function buildSite(d) {
     signedScreen: signedScreenOf(d.concept, copy.firstScreen) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
-      ...base.captures.map((a) => a.id)])],
-    base.first.groups.flatMap((g) => g.screens));
+      ...base.captures.map((a) => a.id)])]);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;
   base.switchWords = (copy.body ?? copy).languageSwitch;

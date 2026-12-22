@@ -2,7 +2,7 @@
 // heading, a little over a third of the width.
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { detailBox, rowsBox } from './rows.mjs';
+import { detailBox, rowsBox } from '../rows.mjs';
 
 const sharp = createRequire(new URL('../../../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
@@ -140,20 +140,30 @@ async function cleanCrops(out, from, heading) {
   return detail ? { ...made, detail } : made;
 }
 
+/** A phone twin, filed as `<id>-phone`: the same screen as the product
+ * lays it out on a phone, already ending on a whole card. */
+async function twin(out, s) {
+  if (!s) return {};
+  const webps = [await webp(out, s.src, Math.round(s.w / 2), '-half'),
+    await webp(out, s.src, undefined, '')];
+  return { phone: { src: s.src, w: s.w, h: s.h, webp: webps } };
+}
+
 /** `screens` with a `focus` crop on each of `ids`, cut from the screen
  * as filed (`whole`): a trimmed copy reads at another scale. Both come in
  * WebP too, as the page writes this picture's sources itself. */
 export async function focusScreens(out, screens, ids, whole = screens) {
   const all = { ...screens };
   for (const id of ids) {
-    if (!all[id]) continue;
+    if (!all[id] || id.endsWith('-phone')) continue;
     const from = whole[id].src;
     const box = await focusBox(path.join(out, from), /-ar$/.test(id));
     const focus = await cut(out, from, box, 'focus');
     const full = await webp(out, all[id].src, undefined, '-full');
     const half = await webp(out, all[id].src, HALF, '-half');
     all[id] = { ...all[id], webp: [half, full], focus,
-      ...await cleanCrops(out, from, box.top) };
+      ...await cleanCrops(out, from, box.top),
+      ...await twin(out, whole[`${id}-phone`]) };
   }
   return all;
 }

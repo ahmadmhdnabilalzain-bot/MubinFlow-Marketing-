@@ -1,8 +1,10 @@
 // A product's tour: its real screens, each with its own turn line. Three
 // screens or more are held and turn over one another as the reader
 // scrolls; a pair stands large, one after the other, offset on the grid.
-// A crop ends on whole cards and rows (rows.mjs).
+// A crop ends on whole cards and rows (rows.mjs); a phone is handed the
+// screen's own phone twin where one is filed.
 import { esc } from './html.mjs';
+import { shape, source } from './pages/panel.mjs';
 import { actionLink, altOf, productName } from './stage.mjs';
 
 const PHONE = '(max-width:40rem)';
@@ -10,15 +12,21 @@ const PHONE = '(max-width:40rem)';
 const STILL = `${PHONE},(min-width:64rem) and (prefers-reduced-motion:`
   + 'reduce)';
 
-/** The screen's picture: `near` where `media` matches, else `row`. The
- * sources are written here, so the picture step leaves it as it is. */
+/** One source of the picture for `media`, or none without a file. */
+const at = (media, f) => (f?.webp ? source(` media="${media}"${shape(f)}`,
+  [f.webp].flat(), '100vw') : '');
+
+/** The screen's picture: on a phone its twin, else its detail, which
+ * `media` may also ask for; else its whole rows. Every source is written
+ * here and closed, so the picture step adds no picture inside. */
 export function shot(s, alt, media) {
-  const row = s.row ?? s;
+  const row = s.rows ?? s;
   const img = `<img src="${row.src}" width="${row.w}" height="${row.h
   }" alt="${esc(alt)}" loading="lazy">`;
-  const near = s.near ? `<source media="${media}" srcset="${s.near.src
-  }" width="${s.near.w}" height="${s.near.h}">` : '';
-  return `<div class="tr-shot"><div class="tr-face"><picture>${near}${img
+  const wide = row.webp ? source('', row.webp, '(max-width: 63.99rem) '
+    + '100vw, 60vw') : '';
+  return `<div class="tr-shot"><div class="tr-face"><picture>${
+    at(PHONE, s.phone)}${at(media, s.detail)}${wide}${img
   }</picture></div></div>`;
 }
 

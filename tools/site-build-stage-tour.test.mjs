@@ -7,15 +7,18 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { tour } from './lib/site-build/stage-tour.mjs';
-import { nearOf, rowScreens, rowsOf } from './lib/site-build/rows.mjs';
+import { detailBox, rowsBox } from './lib/site-build/rows.mjs';
 import { designOf } from './lib/site-build/design-stage.mjs';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
   import.meta.url))('sharp');
 const both = (t) => ({ en: t, ar: t });
+const file = (src, w, h) => ({ src, w, h, webp: [{ src: `${src}.webp`,
+  w }] });
 const screen = (id) => ({ src: `${id}.png`, w: 20, h: 10,
-  row: { src: `${id}-row.webp`, w: 20, h: 9 },
-  near: { src: `${id}-near.webp`, w: 9, h: 6 } });
+  rows: file(`${id}-rows.png`, 20, 9),
+  detail: { ...file(`${id}-detail.png`, 9, 6),
+    webp: { src: `${id}-detail.webp`, w: 9 } } });
 const group = (ids) => ({ product: both('Acme - Desk'), live: both('Live'),
   note: both('Demo'), action: both('Book'), screens: ids,
   lines: Object.fromEntries(ids.map((id) => [id, both(`Line ${id}.`)])) });
@@ -29,10 +32,10 @@ test('three screens or more are held; each once with its line', () => {
   assert.match(html, /class="tr tr-held n4" id="products"/);
   assert.equal(count(html, /<figure class="tr-item">/g), 4);
   for (const id of ids) {
-    assert.equal(count(html, new RegExp(`src="${id}-row\\.webp"`, 'g')), 1);
-    assert.ok(html.indexOf(`Line ${id}.`) > html.indexOf(`${id}-row`));
+    assert.equal(count(html, new RegExp(`src="${id}-rows\\.png"`, 'g')), 1);
+    assert.ok(html.indexOf(`Line ${id}.`) > html.indexOf(`${id}-rows`));
   }
-  assert.ok(html.indexOf('a-row') < html.indexOf('b-row'), 'lead first');
+  assert.ok(html.indexOf('a-rows') < html.indexOf('b-rows'), 'lead first');
   assert.equal(count(html, />Demo</g), 1);
 });
 
@@ -71,46 +74,48 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" `
   + '<g fill="#111"><rect x="70" y="120" width="220" height="60"/>'
   + '<rect x="70" y="220" width="200" height="50"/></g></svg>';
 
-async function grey() {
-  const { data, info } = await sharp(Buffer.from(svg)).grayscale().raw()
-    .toBuffer({ resolveWithObject: true });
-  const ink = new Uint8Array(info.width * info.height);
-  for (let y = 1; y < info.height; y += 1) {
-    for (let x = 1; x < info.width; x += 1) {
-      const i = y * info.width + x;
-      const v = data[i * info.channels];
-      ink[i] = Math.abs(v - data[(i - 1) * info.channels]) > 3 || Math.abs(v
-        - data[(i - info.width) * info.channels]) > 3 ? 1 : 0;
-    }
-  }
-  return { W: info.width, H: info.height, ink };
-}
+const drawn = async () => {
+  const at = fs.mkdtempSync(path.join(os.tmpdir(), 'rows-'));
+  await sharp(Buffer.from(svg)).png().toFile(path.join(at, 's.png'));
+  return path.join(at, 's.png');
+};
 
 test('a crop ends under a whole card, never through the next', async () => {
-  const [top, end] = rowsOf(await grey());
-  assert.equal(top, 0);
-  assert.ok(end > 310 && end < 340, `ends at ${end}`);
+  const box = await rowsBox(await drawn(), 0.6);
+  const end = box.top + box.height;
+  assert.ok(end > 310 && end <= 340, `ends at ${end}`);
 });
 
 test('a detail’s four sides cross nothing', async () => {
-  const img = await grey();
-  const b = nearOf(img);
+  const at = await drawn();
+  const b = await detailBox(at);
   assert.ok(b, 'a detail is found');
-  for (let x = b.x0; x <= b.x1; x += 1) {
-    assert.equal(img.ink[b.y0 * img.W + x] + img.ink[b.y1 * img.W + x], 0);
-  }
-  for (let y = b.y0; y <= b.y1; y += 1) {
-    assert.equal(img.ink[y * img.W + b.x0] + img.ink[y * img.W + b.x1], 0);
-  }
+  const { data, info } = await sharp(at).grayscale().raw()
+    .toBuffer({ resolveWithObject: true });
+  const v = (x, y) => data[(y * info.width + x) * info.channels];
+  const flat = (xs, ys) => new Set(xs.flatMap((x) => ys.map((y) => v(x,
+    y)))).size === 1;
+  const span = (from, n) => Array.from({ length: n - 4 }, (_, i) => from
+    + i + 2);
+  const across = span(b.left, b.width);
+  const down = span(b.top, b.height);
+  assert.ok(flat(across, [b.top + 1]), 'top');
+  assert.ok(flat(across, [b.top + b.height - 2]), 'foot');
+  assert.ok(flat([b.left + 1], down), 'left');
+  assert.ok(flat([b.left + b.width - 2], down), 'right');
 });
 
-test('the crops are written beside the screen', async () => {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rows-'));
-  await sharp(Buffer.from(svg)).png().toFile(path.join(out, 's.png'));
-  const all = await rowScreens(out, { s: { src: 's.png' } }, ['s', 'none']);
-  assert.equal(all.s.row.src, 's-row.webp');
-  assert.ok(all.s.row.h < 500);
-  assert.ok(fs.existsSync(path.join(out, all.s.near.src)));
+test('a phone is handed the twin first, before the detail', () => {
+  const s = { ...screen('a'), phone: { src: 'a-phone.png', w: 1290, h: 1000,
+    webp: [{ src: 'a-phone.webp', w: 1290 }] } };
+  const html = tour(group(['a']), 0, { ...p(['a']), screens: { a: s } });
+  assert.ok(html.indexOf('a-phone.webp') < html.indexOf('a-detail.webp'));
+  assert.match(html, /media="\(max-width:40rem\)" width="1290"/);
+});
+
+test('every source is closed, so no picture is put inside', () => {
+  const html = tour(group(['a']), 0, p(['a']));
+  assert.equal(count(html, /<source /g), count(html, /<\/source>/g));
 });
 
 test('a page composed in code asks no seat for a plan', async () => {

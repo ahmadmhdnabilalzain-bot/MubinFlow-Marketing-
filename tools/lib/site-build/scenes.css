@@ -21,7 +21,7 @@ background:var(--rule)}
 .tr-head .btn{min-height:52px}
 .tr-item{margin:0;min-inline-size:0;display:grid;gap:1rem;
 align-content:start}
-.tr-face{border-radius:12px;overflow:hidden;background:var(--paper);
+.tr-face{border-radius:10px;overflow:hidden;background:var(--paper);
 border:1px solid #434c59;box-shadow:0 40px 80px -40px rgb(0 0 0/.34)}
 .tr .tr-face picture{display:block}
 /* every crop ends on a whole row: nothing is cut or faded here */
@@ -87,7 +87,7 @@ padding-inline:1.25rem;font-size:clamp(.85rem,1.05vw,1rem)}
 .tr-held .tr-item{display:contents}
 .tr-held .tr-shot{grid-column:2;grid-row:1/-1;align-self:center;
 justify-self:end;inline-size:min(100%,138dvh);overflow:hidden;
-border-radius:12px}
+border-radius:10px}
 /* one frame for all, so each screen covers the one before it */
 .tr-held .tr-face{aspect-ratio:16/10;box-sizing:border-box}
 .tr-held figcaption,.tr-held .tr-item:first-of-type figcaption{

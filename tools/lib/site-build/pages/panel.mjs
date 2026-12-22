@@ -5,18 +5,19 @@ import { esc } from '../html.mjs';
 const set = (list) => list.map((v, i) => `${i ? '/' : ''}${v.src} ${v.w}w`)
   .join(', ');
 
-const source = (attrs, list, sizes) => `<source${attrs} type="image/webp" `
-  + `srcset="${set(list)}" sizes="${sizes}"></source>`;
+export const source = (attrs, list, sizes) => `<source${attrs}`
+  + ` type="image/webp" srcset="${set(list)}" sizes="${sizes}"></source>`;
 
-/** `img`, with a phone's own readable crop of the screen. The sources are
+/** `img`, with what a phone reads: its own twin of the screen, else a
+ * readable crop of it. The sources are
  * written here, each closed: the picture step then leaves the picture as
  * it is, and does not wrap a second one that would hand a phone the
  * whole screen, cut at both sides. */
 // the crop's own shape, so the phone holds its room before it loads
-const shape = (f) => (f.h ? ` width="${f.w}" height="${f.h}"` : '');
+export const shape = (f) => (f.h ? ` width="${f.w}" height="${f.h}"` : '');
 
 export const withCrop = (s, img) => (s.focus?.webp ? `<picture>${
-  source(` media="(max-width:40rem)"${shape(s.focus)}`, [s.focus.webp],
+  source(` media="(max-width:40rem)"${shape(s.focus)}`, [s.focus.webp].flat(),
     '100vw')}${
   source('', s.webp, '(max-width: 63.99rem) 100vw, 60vw')}${img}</picture>`
   : img);
@@ -28,7 +29,8 @@ export function panel(s, cls, alt, { eager, crop, sizes } = {}) {
     eager ? ' fetchpriority="high"' : ' loading="lazy"'}${
     sizes ? ` data-sizes="${sizes}"` : ''}>`;
   // a crop that ends between things needs no fade over its far side
-  const clean = s.detail ? ' pp-clean' : '';
+  const clean = `${s.detail || s.phone ? ' pp-clean' : ''}${
+    s.phone && crop ? ' pp-phone' : ''}`;
   return `<figure class="pp-panel ${cls}${clean}">${
     crop ? withCrop(s, img) : img}</figure>`;
 }
@@ -39,6 +41,10 @@ export const screenIn = (ctx, id, lang) => ctx.screens[`${id}-${lang}`]
   ?? ctx.screens[id];
 
 /** A screen as a composed page shows it: its crop ending on whole rows
- * (`variant`), and on a phone the detail of whole cards. */
+ * (`variant`), and on a phone its twin, else its detail. */
 export const whole = (s, variant = 'rows') => ({ ...s, ...s[variant],
-  focus: s.detail ?? s.focus });
+  focus: s.phone ?? s.detail ?? s.focus });
+
+/** A picture drawn elsewhere, handing a phone the screen's twin. */
+export const phoneFirst = (s, img) => (s.phone
+  ? withCrop({ ...s, focus: s.phone }, img) : img);

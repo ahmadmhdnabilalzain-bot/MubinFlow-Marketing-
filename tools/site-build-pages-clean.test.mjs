@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { detailBox, rowsBox } from './lib/site-build/pages/rows.mjs';
+import { detailBox, rowsBox } from './lib/site-build/rows.mjs';
 import { panel, whole } from './lib/site-build/pages/panel.mjs';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',

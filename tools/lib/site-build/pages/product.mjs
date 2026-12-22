@@ -57,11 +57,16 @@ export function questions(faq, lang) {
 }
 
 /** Which screens stand where. A desk shows the signed ones and its
- * scenes come back to them. A window opens on the signed two, the first
- * section's in front, and each section holds one screen. */
+ * scenes come back to them; with further captures the scenes take those
+ * first, two at most each, and leave the desk's large screen to the
+ * opening. A window opens on the signed two, the first section's in
+ * front, and each section holds one screen. */
 export function placed(p, sections) {
-  const paired = pairScreens(sections, p.screens);
-  if (!p.window) return { opening: p.screens, scenes: paired };
+  const more = !p.window && p.extra?.length;
+  const paired = pairScreens(sections, more ? p.screens.slice(1)
+    : p.screens);
+  if (!p.window) return { opening: p.screens,
+    scenes: more ? paired.map((ids) => ids.slice(0, 2)) : paired };
   const scenes = paired.map((ids) => ids.slice(0, 1));
   const front = scenes[0]?.[0];
   const signed = (p.signed ?? []).filter((id) => p.screens.includes(id));

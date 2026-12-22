@@ -1,163 +1,130 @@
-// The crops a home tour shows. `row` ends a screen on a whole card or
-// row; `near` is a phone's readable detail: a box whose four sides cross
-// nothing, so no word, card or button is ever cut.
-import path from 'node:path';
+// Crops that end between things, never through them: a box is taken
+// only where its edges cross no ink. Two kinds: a screen ending on a
+// whole row, and a readable detail of whole cards and lines. The home
+// tours and the inner pages both take these.
 import { createRequire } from 'node:module';
+import { contentBox } from './crop.mjs';
 
 const sharp = createRequire(new URL('../../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
-const SCAN = 800;
+const SCAN = 720;
 // card borders on app screens are faint: a small step counts
 const EDGE = 3;
-// how far ink keeps an edge away: across, wider than a word space
-const AWAY = [3, 3];
-// a box with less ink than this share of it says nothing
-const SAYS = 0.012;
-const WIDTHS = [0.36, 0.66];
-const TALL = [0.45, 1.05];
-const STEP = 4;
+// a last block this low is a heading left without what it heads
+const ORPHAN = 14;
 
-async function scan(file) {
+/** How much ink any box of the screen holds, by a running sum. */
+async function inkOf(file) {
   const { data, info } = await sharp(file).resize({ width: SCAN })
     .grayscale().raw().toBuffer({ resolveWithObject: true });
-  const { width: W, height: H } = info;
-  const ink = new Uint8Array(W * H);
-  for (let y = 1; y < H; y += 1) {
-    for (let x = 1; x < W; x += 1) {
+  const [W, H] = [info.width, info.height];
+  const sum = new Int32Array((W + 1) * (H + 1));
+  const step = (v, at) => Math.abs(v - data[at]) > EDGE;
+  for (let y = 0; y < H; y++) {
+    let row = 0;
+    for (let x = 0; x < W; x++) {
       const v = data[y * W + x];
-      ink[y * W + x] = Math.abs(v - data[y * W + x - 1]) > EDGE
-        || Math.abs(v - data[(y - 1) * W + x]) > EDGE ? 1 : 0;
+      if ((x && step(v, y * W + x - 1)) || (y && step(v, y * W - W + x))) {
+        row++;
+      }
+      sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row;
     }
   }
+  const at = (x, y) => sum[y * (W + 1) + x];
+  const ink = (x0, y0, x1, y1) => at(x1, y1) - at(x1, y0) - at(x0, y1)
+    + at(x0, y0);
   return { W, H, ink };
 }
 
-/** Ink counts left of and above each point: any box sums in one step. */
-function sums({ W, H, ink }) {
-  const s = new Int32Array((W + 1) * (H + 1));
-  for (let y = 0; y < H; y += 1) {
-    for (let x = 0; x < W; x += 1) {
-      s[(y + 1) * (W + 1) + x + 1] = ink[y * W + x] + s[y * (W + 1) + x + 1]
-        + s[(y + 1) * (W + 1) + x] - s[y * (W + 1) + x];
+/** Whether a box may end at row `y`: nothing crosses, and what stands
+ * last above it is more than a heading. */
+function ends({ ink }, x0, x1, top, y) {
+  if (ink(x0, y - 2, x1, y)) return false;
+  let at = y - 2;
+  while (at > top && !ink(x0, at - 1, x1, at)) at--;
+  let from = at;
+  while (from > top && ink(x0, from - 1, x1, from)) from--;
+  return at - from >= ORPHAN;
+}
+
+/** Every row a box from column x0 to x1 could start or end between. */
+function rowsOf({ H, ink }, x0, x1) {
+  const out = [];
+  for (let y = Math.round(H * 0.08); y < H - 2; y++) {
+    if (!ink(x0, y, x1, y + 2)) out.push(y);
+  }
+  return out;
+}
+
+/** Dense and large on a phone: ink wanted, width, odd shapes and a
+ * start far from the screen's opening held against a box. */
+const score = (img, b) => img.ink(b.x0, b.y0, b.x0 + b.w, b.y0 + b.h)
+  / (b.w * b.h) * 4 - (b.w / img.W) * 3
+  - Math.abs(b.h / b.w - 0.8) * 0.3 - (b.y0 / img.H) * 0.5
+  - (b.x0 / img.W) * 0.3;
+
+/** The boxes of one pair of columns, each given to `take`. */
+function boxes(img, x0, w, take) {
+  const rows = rowsOf(img, x0, x0 + w);
+  const starts = rows.filter((y, i) => y >= img.from && y <= img.H * 0.45
+    && rows[i + 1] !== y + 1);
+  for (const y0 of starts) {
+    for (const row of rows) {
+      const [y1, h] = [row + 2, row + 2 - y0];
+      if (h < w * 0.45 || h > w * 1.05) continue;
+      if (img.ink(x0, y0, x0 + 2, y1) || img.ink(x0 + w - 2, y0, x0 + w, y1)
+        || !ends(img, x0, x0 + w, y0, y1)) continue;
+      take({ x0, y0, w, h });
     }
   }
-  const clamp = (v, most) => Math.max(0, Math.min(most, v));
-  return (x0, y0, x1, y1) => {
-    const [a, b] = [clamp(x0, W), clamp(y0, H)];
-    const [c, d] = [clamp(x1, W), clamp(y1, H)];
-    return s[d * (W + 1) + c] - s[b * (W + 1) + c] - s[d * (W + 1) + a]
-      + s[b * (W + 1) + a];
-  };
 }
 
-/** The longest run of ink along row `y`. */
-function longest({ W, ink }, y) {
-  let [best, run] = [0, 0];
-  for (let x = 0; x < W; x += 1) {
-    run = ink[y * W + x] ? run + 1 : 0;
-    best = Math.max(best, run);
-  }
-  return best;
-}
+const scaled = async (file, img, b) => {
+  const k = (await sharp(file).metadata()).width / img.W;
+  return { left: Math.round(b.x0 * k), top: Math.round(b.y0 * k),
+    width: Math.floor(b.w * k), height: Math.floor(b.h * k) };
+};
 
-/** The first and end rows of a screen that ends on a whole card: cut
- * under the lowest wide edge that has clear ground below it. A screen
- * with no such row is whole. */
-export function rowsOf(img) {
-  const { W, H } = img;
-  const box = sums(img);
-  const clear = (y) => y >= 0 && y < H && box(0, y, W, y + 1) === 0;
-  let top = 0;
-  for (let y = 1; y < H * 0.04; y += 1) {
-    if (!clear(y) && clear(y + 1) && clear(y + 2) && clear(y + 3)) {
-      top = y + 2;
-    }
-  }
-  if (clear(H - 1) && clear(H - 2)) return [top, H];
-  for (let y = H - 3; y > H * 0.35; y -= 1) {
-    if (clear(y - 1) || !clear(y) || !clear(y + 1) || !clear(y + 2)) continue;
-    if (longest(img, y - 1) < W * 0.2) continue;
-    let end = y;
-    while (end < y + W * 0.02 && clear(end + 1)) end += 1;
-    return [top, end];
-  }
-  return [top, H];
-}
-
-/** Whether nothing comes near the line, across or down. */
-const free = (box, x0, y0, x1, y1) => box(x0 - AWAY[0], y0 - AWAY[1],
-  x1 + AWAY[0], y1 + AWAY[1]) === 0;
-
-/** The best box between two clear columns: most content for its width. */
-function between(box, H, x0, x1, best) {
-  const w = x1 - x0;
-  const rows = [];
-  for (let y = AWAY[1]; y < H - AWAY[1]; y += STEP) {
-    if (free(box, x0, y, x1, y + 1)) rows.push(y);
-  }
-  let found = best;
-  for (const y0 of rows) {
-    for (const y1 of rows) {
-      const h = y1 - y0;
-      if (h < w * TALL[0] || h > w * TALL[1]) continue;
-      // nearer the top wins among equals: a screen opens on its heading
-      const ink = box(x0, y0, x1, y1);
-      if (ink < w * h * SAYS) continue;
-      const score = (ink / w) * (1 - y0 / (H * 3));
-      if (found && score <= found.score) continue;
-      if (!free(box, x0, y0, x0 + 1, y1) || !free(box, x1, y0, x1 + 1, y1)) {
-        continue;
-      }
-      found = { x0, y0, x1, y1, score };
-    }
-  }
-  return found;
-}
-
-/** A phone's detail: { x0, y0, x1, y1 } in scan pixels, or null. */
-export function nearOf(img) {
-  const { W, H } = img;
-  const box = sums(img);
+/** The best clean box starting no higher than row `from`. */
+function bestBox(img, from) {
   let best = null;
-  for (let x0 = AWAY[0]; x0 < W * 0.6; x0 += STEP) {
-    for (let w = W * WIDTHS[0]; w <= W * WIDTHS[1]; w += 2) {
-      const x1 = Math.round(x0 + w);
-      if (x1 < W - AWAY[0]) best = between(box, H, x0, x1, best);
-    }
+  const take = (b) => {
+    const n = score(img, b);
+    if (!best || n > best.n) best = { ...b, n };
+  };
+  for (let x0 = 0; x0 < img.W * 0.6; x0 += 2) {
+    for (let w = Math.round(img.W * 0.28); w <= img.W * 0.56
+      && x0 + w <= img.W; w += 3) boxes({ ...img, from }, x0, w, take);
   }
   return best;
 }
 
-async function cut(out, from, tag, area) {
-  const src = from.replace(/(-cut)?\.\w+$/, `${tag}.webp`);
-  await sharp(path.join(out, from)).extract(area)
-    .resize({ width: 1600, withoutEnlargement: true })
-    .webp({ quality: 90 }).toFile(path.join(out, src));
-  const k = Math.min(1, 1600 / area.width);
-  return { src, w: Math.round(area.width * k),
-    h: Math.round(area.height * k) };
+/** The part of a screen a phone reads, or null where no box is clean.
+ * Over the screen's own heading is the app's top bar, so a box starts
+ * there or below, unless nothing there is clean. */
+export async function detailBox(file, heading = 0) {
+  const img = await inkOf(file);
+  const k = img.W / (await sharp(file).metadata()).width;
+  const best = bestBox(img, heading * k - img.H * 0.06) ?? bestBox(img, 0);
+  return best && scaled(file, img, best);
 }
 
-/** `screens` with `row` and, where one is clean, `near` on each of
- * `ids`. */
-export async function rowScreens(out, screens, ids) {
-  const all = { ...screens };
-  for (const id of ids) {
-    if (!all[id]) continue;
-    const from = all[id].src;
-    const file = path.join(out, from);
-    const img = await scan(file);
-    const { width: W, height: H } = await sharp(file).metadata();
-    const k = W / img.W;
-    const at = (v, most) => Math.min(most, Math.round(v * k));
-    const area = (x0, y0, x1, y1) => ({ left: at(x0, W - 1),
-      top: at(y0, H - 1), width: at(x1, W) - at(x0, W - 1),
-      height: at(y1, H) - at(y0, H - 1) });
-    const [top, end] = rowsOf(img);
-    const row = await cut(out, from, '-row', area(0, top, img.W, end));
-    const box = nearOf(img);
-    all[id] = { ...all[id], row, ...(box ? { near: await cut(out, from,
-      '-near', area(box.x0, box.y0, box.x1, box.y1)) } : {}) };
-  }
-  return all;
+/** The screen's content, no taller than `shape` times its width, ending
+ * on the last clean row; null where there is none. */
+export async function rowsBox(file, shape) {
+  const img = await inkOf(file);
+  const { width: W, height: H } = await sharp(file).metadata();
+  const c = await contentBox(file) ?? { left: 0, top: 0, width: W };
+  const k = W / img.W;
+  const [x0, x1] = [Math.round(c.left / k),
+    Math.min(img.W, Math.round((c.left + c.width) / k))];
+  const top = Math.round(c.top / k);
+  // an app's whole frame that fits is left as captured: its side bar
+  // leaves no clean row, and its end is the screen's own
+  if (c.width === W && H <= W * shape + 2) return null;
+  let y = Math.min(img.H, Math.round(top + (x1 - x0) * shape));
+  while (y > top + ORPHAN && !ends(img, x0, x1, top, y)) y--;
+  if (y <= top + ORPHAN) return null;
+  return { left: c.left, top: c.top, width: c.width,
+    height: Math.min(H - c.top, Math.round((y - top) * k)) };
 }

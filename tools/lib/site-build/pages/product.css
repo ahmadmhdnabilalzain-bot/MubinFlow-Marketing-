@@ -69,6 +69,8 @@ border-block-start:1px solid var(--line)}
 }
 @media(max-width:40rem){
 .pp-desk .pp-front{display:none}
+/* a phone twin is shown whole, in its own shape */
+.pp-panel.pp-phone img{aspect-ratio:auto}
 .pp-faq summary{padding-block:.75rem;font-size:1.125rem}
 .pp-end .pp-name{font-size:1rem}
 .pp-scene .pp-say h2{font-size:1.75rem}
