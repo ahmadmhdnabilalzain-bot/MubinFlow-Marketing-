@@ -793,5 +793,19 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zj",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "The judge of a people picture reads face and hand crops against the",
+   "bar, and a picture that looks made is refused."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]

@@ -28794,6 +28794,28 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4zj",
+   "source": {
+    "ledger": "4zj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"This is ai generated and looking real. Thats what i am ",
+    "expecting in terms of realism of people\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The judge of a people picture reads face and hand crops ",
+    "against the bar, and a picture that looks made is refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -4638,3 +4638,9 @@ The owner's words are in
   is handed the photography and realism knowledge of the packs, by code;
   a picture whose people look generated is refused before the client
   sees it.
+- **4zj** (2026-12-22) Owner, sharing a short video of a woman talking
+  in a car (youtube.com/shorts/xm8O3O0FzZ8): "This is ai generated and
+  looking real. Thats what i am expecting in terms of realism of
+  people". Rule: that is the bar for people in pictures and films. The
+  judge compares a picture of a person with that bar, and one that
+  looks made does not reach the client.
