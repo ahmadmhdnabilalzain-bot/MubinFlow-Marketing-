@@ -1,3 +1,6 @@
+/** Files one chat's record holds (the contract's ceiling). */
+const UPLOADS_HELD = 40;
+
 // The intake chat (LEDGER 4lm, 4lq, 4ls): a web agency's discovery
 // meeting held by the client-onboarding agent. The agent decides every
 // question and writes the draft brief in its own headings. The code
@@ -85,6 +88,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!held.ok) return held;
       if (!at || files.length === 0) {
         return marketingRefuse("empty", "no file given");
+      }
+      if (held.record.uploads.length + files.length > UPLOADS_HELD) {
+        return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
+          + "files; nothing was taken");
       }
       const ups: MarketingIntakeUpload[] = [];
       for (const f of files) {

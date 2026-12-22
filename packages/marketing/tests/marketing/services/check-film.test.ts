@@ -185,9 +185,10 @@ describe("site_check film", () => {
     expect(gpuCheck(a)).toBeUndefined();
   });
 
-  it("counts films against the task: 24 a task", async () => {
+  it("stops filming only at the films guard of a task", async () => {
     const { p, asks } = port();
     const { env } = await rig(p);
+    env.opts.films = 24;
     const film = { references: [REF, "https://b.example/",
       "https://c.example/"] };
     for (let k = 0; k < 4; k++) {

@@ -8,6 +8,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import { marketingKeyedId } from "./common";
 import { marketingPieceIdFor, marketingSlotKindIn } from "./piece-id";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
@@ -39,7 +40,12 @@ const isMode = (stepId: string, mode: Mode) =>
 export type MarketingRenderLeft = Record<Mode, number>;
 
 function bound(env: MarketingToolEnv): MarketingRenderLeft {
-  return { ...MARKETING_RENDER_LIMITS.perTask, ...env.opts.renders };
+  return { ...MARKETING_LOOP_GUARD.renders, ...env.opts.renders };
+}
+
+/** The same over every task of one piece. */
+function pieceBound(env: MarketingToolEnv): MarketingRenderLeft {
+  return { ...MARKETING_LOOP_GUARD.pieceRenders, ...env.opts.pieceRenders };
 }
 
 // A model is its own kind.
@@ -115,7 +121,7 @@ async function countsOf(tx: MarketingStoreOps, env: MarketingToolEnv,
 function refusedFor(env: MarketingToolEnv, mode: Mode, c: Counts):
   string | null {
   const limit = bound(env)[mode];
-  const piece = MARKETING_RENDER_LIMITS.perPiece[mode];
+  const piece = pieceBound(env)[mode];
   const failed = env.opts.failedRenders
     ?? MARKETING_RENDER_LIMITS.failedPerTask;
   const why = c.failed >= failed ? `${c.failed} renders of this task `
@@ -197,7 +203,7 @@ async function left(tx: MarketingStoreOps, env: MarketingToolEnv,
   const n = (m: Mode) => Math.max(0, Math.min(b[m]
     - rows.filter((j) => isMode(j.stepId, m)
       && j.task === env.run.task.id).length,
-  MARKETING_RENDER_LIMITS.perPiece[m]
+  pieceBound(env)[m]
     - rows.filter((j) => isMode(j.stepId, m)).length));
   return { stills: n("stills"), draft: n("draft"), final: n("final"),
     model: n("model") };
