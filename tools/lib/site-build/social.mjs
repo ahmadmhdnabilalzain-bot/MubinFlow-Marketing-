@@ -12,11 +12,16 @@ const NAMES = { linkedin: 'LinkedIn', instagram: 'Instagram',
 const icon = ([width, d]) => `<svg viewBox="0 0 ${width} 512" width="22" `
   + `height="22" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 
+// CC BY 4.0: the credit travels with the marks into the built page
+export const CREDIT = '<!-- Icons: Font Awesome Free 6.7.2, '
+  + 'fontawesome.com/license/free, CC BY 4.0 -->';
+
 /** A list of icon links, or '' when the order files none. */
 export function socialRow(links) {
   const own = (Array.isArray(links) ? links : []).filter((l) =>
     NAMES[l?.platform] && /^https:\/\//.test(l.url ?? ''));
-  return own.length ? `<ul class="social">${own.map((l) => `<li><a href="${
+  return own.length ? `${CREDIT}\n<ul class="social">${
+    own.map((l) => `<li><a href="${
     esc(l.url)}" rel="me noopener" lang="en" aria-label="${
     NAMES[l.platform]}">${icon(ICONS[l.platform])}</a></li>`).join('')
   }</ul>` : '';
