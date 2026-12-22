@@ -18,7 +18,7 @@ import { keepLogoZip } from "./logo-zip";
 import { holdOrders } from "./outside-tools";
 import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
-import { profileDoors } from "./client-profile";
+import { profiled, profileRecords } from "./client-profile";
 
 export const LOGO_SERVICE = "logo-identity";
 
@@ -35,13 +35,17 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
   if (!c.ok) return undefined;
   const st = c.record as unknown as Chat;
   const f = st.floor ?? {};
-  const intake = { name: f["names"]?.value ?? "",
-    feelings: f["feel"]?.value ?? "",
-    uses: f["usages"]?.value ?? "",
-    ...(st.sector ? { sector: st.sector } : {}),
-    ...(st.directionPicked ? { direction: st.directionPicked } : {}) };
-  const given = await profileDoors(h).facts(client, "design");
-  const facts = given.facts.map((x) => `${x.area}: ${x.say}`);
+  // with the client's one profile in, and what they removed out (4zq)
+  const { clientFacts, approvedBefore: _a, factsLeftOut: _l,
+    mustNotSay, ...intake } = await profiled<LogoIntake
+  & { mustNotSay?: string[] }>(profileRecords(h), h.ports.store, client, {
+      name: f["names"]?.value ?? "", feelings: f["feel"]?.value ?? "",
+      uses: f["usages"]?.value ?? "",
+      ...(st.sector ? { sector: st.sector } : {}),
+      ...(st.directionPicked ? { direction: st.directionPicked } : {}) },
+  undefined, "design");
+  const facts = [...(clientFacts ?? []).map((x) => `${x.about}: ${x.say}`),
+    ...(mustNotSay ?? []).map((x) => `never: ${x}`)];
   return { intake: { ...intake, ...(facts.length ? { facts } : {}) },
     ...(st.confirmedAt ? { confirmedAt: st.confirmedAt } : {}) };
 }

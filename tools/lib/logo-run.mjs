@@ -18,6 +18,7 @@ import { logoLook } from './seat-eyes.mjs';
 import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
+import { briefWithProfile } from './client-dossier.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -78,7 +79,14 @@ export function currentRoute(st) {
   return { ...r, svg: drawRoute(r, st.get('sheet.json').tradeName.en) };
 }
 
-export function makers({ st, ask, seatAsk, readBack }) {
+/** `profile` is the client's one profile (4zq): { records, client }. The
+ * routes are made from the form's brief with it in. */
+export function makers({ st, ask, seatAsk, readBack, profile }) {
+  const briefed = async () => {
+    const brief = st.get('brief.json');
+    return profile ? briefWithProfile(profile.records, profile.client,
+      brief, { task: 'design' }) : brief;
+  };
   const ok = { ok: true };
   const fail = (message) => ({ ok: false, code: 'failed', message });
   return {
@@ -90,7 +98,7 @@ export function makers({ st, ask, seatAsk, readBack }) {
       const earlier = sets.flatMap((s) => s.routes.map((r) => r.mark));
       const sector = st.get('sheet.json').sector;
       if (!sector) return fail('the sheet records no sector (4ta ruling 8)');
-      const r = await makeRoutes({ brief: st.get('brief.json'),
+      const r = await makeRoutes({ brief: await briefed(),
         name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector });
       if (!r.ok) {
         st.save(`routes/problems-set${set}.txt`, r.problems.join('\n'));

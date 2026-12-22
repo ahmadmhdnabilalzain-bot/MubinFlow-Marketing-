@@ -27,4 +27,5 @@ export function giveFacts(records: Records, client: string,
   facts: MarketingDossierFact[]; left: string[]; block: string }>;
 export function briefWithProfile<B extends ProfileBrief>(records: Records,
   client: string, brief: B, ask?: ProfileAsk): Promise<B
-  & { clientFacts?: ClientFact[]; factsLeftOut?: string[] }>;
+  & { clientFacts?: ClientFact[]; factsLeftOut?: string[];
+  approvedBefore?: { kind: string; service: string; say: string }[] }>;

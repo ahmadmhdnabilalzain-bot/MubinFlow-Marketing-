@@ -29,11 +29,12 @@ ServiceRecords => profileStore(env, () => pgRecords(h.db, h.time.iso));
  * the order's chat is about. */
 export async function profiled<B extends ProfileBrief>(
   records: ServiceRecords, store: ProdHost["ports"]["store"],
-  client: string, brief: B, order?: string) {
+  client: string, brief: B, order?: string,
+  task: "design" | "write" = "write") {
   const product = order
     ? await productOfOrder(store, client, order) : undefined;
   return briefWithProfile(records, client, brief,
-    { older: storeOlder(store), ...(product ? { product } : {}) });
+    { task, older: storeOlder(store), ...(product ? { product } : {}) });
 }
 
 const SNAPSHOT = "client-profile.json";
