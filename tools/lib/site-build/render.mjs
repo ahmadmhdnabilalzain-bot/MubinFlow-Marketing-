@@ -5,6 +5,7 @@ import path from 'node:path';
 import { arabicCss } from './arabic-css.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
+import { BLOCKS, blockCss } from './blocks/index.mjs';
 import { formSection } from './form.mjs';
 import { stageHero } from './stage.mjs';
 import { stageBelow, stageClose } from './stage-scenes.mjs';
@@ -151,10 +152,13 @@ function body(page, lang, plan, ctx) {
     const own = s.layout === 'band' || s.html?.includes('{{actions}}')
       ? actionsOf(page, lang, ctx) : '';
     const shot = screen(s.screen);
-    const layout = s.layout === 'showcase' && !shot ? 'prose' : s.layout;
+    const needs = s.layout === 'showcase'
+      || BLOCKS[s.layout]?.screen === 'required';
+    const layout = needs && !shot ? 'prose' : s.layout;
     // a screen already shown leaves its slot empty
     parts.push(section(nodes, { layout, html: s.html, screen: shot,
-      acts: own, accent: ctx.theme.accent, n: i + 1, flip }));
+      acts: own, accent: ctx.theme.accent, n: i + 1, flip, lang,
+      filed: ctx.filed }));
     if (layout === 'showcase') flip = !flip;
   });
   if (page.key === ctx.formKey) parts.push(formSection(lang, ctx.words[lang],
@@ -180,6 +184,7 @@ export function renderPage(page, lang, plan, ctx) {
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
+    blockCss((plan.sections ?? []).map((s) => s.layout), ctx.theme),
     fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

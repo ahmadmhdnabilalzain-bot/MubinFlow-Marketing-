@@ -3,6 +3,7 @@
 // the same layout and mirror through logical CSS properties.
 import { esc, mount, tagOf } from './html.mjs';
 import { fillSlots } from './slots.mjs';
+import { BLOCKS, blockFits, blockSection } from './blocks/index.mjs';
 
 const of = (nodes, ...k) => nodes.filter((n) => k.includes(n.k));
 const head = (nodes) => tagOf(nodes[0]);
@@ -46,6 +47,8 @@ export const NEEDS = {
   steps: (n) => of(n, 'li').length >= 2,
   faq: (n) => of(n, 'h3').length >= 1 && of(n, 'li').length === 0,
   band: (n) => of(n, 'li', 'h3').length === 0,
+  ...Object.fromEntries(Object.keys(BLOCKS).map((id) => [id,
+    (n, screen, filed) => blockFits(id, n, { screen, filed })])),
 };
 
 const BODY = {
@@ -68,8 +71,10 @@ const CLASS = { showcase: 'show' };
 const plain = (nodes) => `<div class="words">${of(nodes, 'p', 'h3')
   .map((n) => tagOf(n)).join('\n')}\n${list(nodes)}</div>`;
 
-/** One section. `p`: { layout, html, screen, acts, accent, flip }. */
+/** One section. `p`: { layout, html, screen, acts, accent, flip, n, lang,
+ * filed }. */
 export function section(nodes, p) {
+  if (BLOCKS[p.layout]) return blockSection(p.layout, nodes, p);
   if (p.html && nodes[0].k === 'h2') {
     return `<section class="sec own" id="s${p.n}">\n<div class="wrap">\n${
       fillSlots(p.html, nodes, { figure: figure(p.screen, nodes[0].t),

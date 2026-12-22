@@ -51,6 +51,7 @@ export function themeOf(palette, choice = {}) {
     ?? [...pool].sort((a, b) => chroma(b) - chroma(a))[0];
   const accentInk = contrast(bg, accent) >= contrast(ink, accent) ? bg : ink;
   return { bg, raised, ink, accent, accentInk,
+    accentText: readable(accent, [bg, raised], ink),
     muted: readable(mix(ink, bg, 0.35), [bg, raised], ink),
     line: mix(bg, ink, 0.18), glow: mix(bg, accent, 0.35),
     ground: dark ? 'dark' : 'light' };

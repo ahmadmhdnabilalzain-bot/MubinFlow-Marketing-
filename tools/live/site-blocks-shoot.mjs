@@ -1,0 +1,60 @@
+// Pictures the section blocks as an order builds them, both languages,
+// phone and desktop, into lab/w-blocks/. Also reads paint time, layout
+// shift and sideways scroll. No model is called.
+//   node tools/live/site-blocks-shoot.mjs [id,id] [--look night]
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { buildBlocks } from '../fixtures/site-blocks.mjs';
+import { launchQa } from '../lib/site-qa.mjs';
+import { serve } from '../lib/site-qa-serve.mjs';
+import { BLOCKS } from '../lib/site-build/blocks/index.mjs';
+
+const args = process.argv.slice(2);
+const flag = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
+const given = args[0] && !args[0].startsWith('--') ? args[0] : null;
+const ids = given?.split(',') ?? Object.keys(BLOCKS);
+const look = flag('--look') ?? 'sand';
+const widths = (flag('--widths') ?? '390,1440').split(',').map(Number);
+const out = path.resolve('lab/w-blocks');
+fs.mkdirSync(out, { recursive: true });
+
+const WATCH = `window.__l=0;window.__c=0;new PerformanceObserver((l)=>{for(
+const e of l.getEntries())window.__l=e.startTime}).observe({type:
+'largest-contentful-paint',buffered:true});new PerformanceObserver((l)=>{
+for(const e of l.getEntries())if(!e.hadRecentInput)window.__c+=e.value})
+.observe({type:'layout-shift',buffered:true})`;
+
+const report = [];
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shoot-'));
+const built = await buildBlocks(dir, { ids, look,
+  ...JSON.parse(flag('--extra') ?? '{}') });
+if (!built.ok) throw new Error(JSON.stringify(built.faults));
+const server = await serve(built.out);
+const browser = await launchQa();
+for (const lang of ['en', 'ar']) {
+  for (const w of widths) {
+    const ctx = await browser.newContext({ viewport: { width: w,
+      height: w < 600 ? 780 : 900 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.addInitScript(WATCH);
+    await page.goto(`${server.origin}/${lang}/index.html`,
+      { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(500);
+    const facts = await page.evaluate(() => ({ lcp: Math.round(window.__l),
+      cls: Math.round(window.__c * 1000) / 1000,
+      over: document.documentElement.scrollWidth - innerWidth }));
+    report.push({ lang, width: w, ...facts });
+    for (const id of ids) {
+      const el = await page.$(`.blk-${id}`);
+      if (el) await el.screenshot({ path: path.join(out,
+        `${id}-${look}-${lang}-${w}.jpg`), type: 'jpeg', quality: 72 });
+    }
+    await ctx.close();
+  }
+}
+await browser.close();
+await server.close();
+fs.rmSync(dir, { recursive: true, force: true });
+console.log(JSON.stringify(report));

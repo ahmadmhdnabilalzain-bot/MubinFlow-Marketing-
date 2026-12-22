@@ -4,6 +4,7 @@
 import { cssFaults } from './css-guard.mjs';
 import { NEEDS } from './layouts.mjs';
 import { slotFaults } from './slots.mjs';
+import { BLOCKS, blockFits, blockGuide } from './blocks/index.mjs';
 
 export const SCENES = ['shader-light', 'env-scene', 'none'];
 export const HEROES = ['stage', 'split', 'type'];
@@ -40,17 +41,26 @@ export function systemTask(c) {
     .join('\n\n');
 }
 
-const outline = (page) => [`page ${page.key} (${page.name}): `
+const outline = (page, filed) => [`page ${page.key} (${page.name}): `
   + `${page.purpose}; visitor action: ${page.action}`,
 `opening: ${page.doc.en.lead.map((n) => n.k).join(' ')}: "${
   page.doc.en.lead[0].t}"`,
 ...page.doc.en.sections.map((s, i) => `section ${i + 1}: `
   + `"${s[0].t}" holds ${s.slice(1).map((n) => n.k).join(' ')
-    || 'nothing else'}; may use: ${fits(s, true).join(' ')}`)].join('\n');
+    || 'nothing else'}; may use: ${fits(s, true, filed).join(' ')}`)]
+  .join('\n');
+
+/** When to use the blocks this page's words can fill, and when not. */
+function guideOf(page, filed) {
+  const can = page.doc.en.sections.flatMap((s) => fits(s, true, filed));
+  const guide = blockGuide(can);
+  return guide ? [`Section blocks (designed, animated):\n${guide}`] : [];
+}
 
 /** The layouts a section may take (showcase needs a screen). */
-export const fits = (nodes, screens) => (nodes[0]?.k !== 'h2' ? ['prose']
-  : Object.keys(NEEDS).filter((k) => NEEDS[k](nodes, screens)));
+export const fits = (nodes, screens, filed) => (nodes[0]?.k !== 'h2'
+  ? ['prose']
+  : Object.keys(NEEDS).filter((k) => NEEDS[k](nodes, screens, filed)));
 
 /** The task of one page's plan. */
 export function pageTask(c, page) {
@@ -58,7 +68,8 @@ export function pageTask(c, page) {
     + 'other pages and follows the concept.',
   data('the concept', c.conceptText), ...toMend(c),
   data('the site system', c.system),
-  data('the page', outline(page)),
+  data('the page', outline(page, c.filed)),
+  ...guideOf(page, c.filed),
   `Product screens (real, shown unaltered): ${c.screenIds.join(', ')
     || 'none'}.`,
   'Design each section yourself where the layouts listed would look '
@@ -94,7 +105,19 @@ export function systemFaults(s) {
 const screenFault = (id, ids) => (id && !ids.includes(id)
   ? [`screen "${id}" is not supplied`] : []);
 
-export function planFaults(p, page, ids) {
+/** Why a picked layout cannot hold a section, in either language. */
+function layoutFaults(s, i, page, filed) {
+  const en = page.doc.en.sections[i];
+  const can = fits(en, s.screen, filed);
+  const ar = page.doc.ar?.sections[i] ?? en;
+  if (!can.includes(s.layout)) return [`section ${i + 1}: layout "${
+    s.layout}" cannot hold its content; one of ${can.join(', ')}`];
+  return BLOCKS[s.layout] && !blockFits(s.layout, ar, { screen: s.screen,
+    filed }) ? [`section ${i + 1}: the Arabic words cannot fill "${
+    s.layout}"; choose another`] : [];
+}
+
+export function planFaults(p, page, ids, filed) {
   if (!p) return ['the answer is not one JSON object'];
   const sections = page.doc.en.sections;
   const out = [...cssFaults(p.css)];
@@ -106,11 +129,11 @@ export function planFaults(p, page, ids) {
     out.push(...screenFault(s.screen, ids));
     if (s.html !== undefined) out.push(...slotFaults(s.html, s.screen)
       .map((f) => `section ${i + 1}: ${f}`));
-    else if (!fits(sections[i], s.screen).includes(s.layout)) out.push(
-      `section ${i + 1}: layout "${s.layout}" cannot hold its content; `
-      + `one of ${fits(sections[i], s.screen).join(', ')}`);
-    else if (i && s.layout && p.sections[i - 1].layout === s.layout) out.push(
-      `section ${i + 1}: the layout "${s.layout}" twice in a row`);
+    else {
+      out.push(...layoutFaults(s, i, page, filed));
+      if (i && s.layout && p.sections[i - 1].layout === s.layout) out.push(
+        `section ${i + 1}: the layout "${s.layout}" twice in a row`);
+    }
   });
   return out;
 }
