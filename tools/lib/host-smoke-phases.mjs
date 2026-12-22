@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as w from './host-smoke-world.mjs';
+import { gatedFetch } from './usage.mjs';
 
 const MIN = 60_000;
 const stood = (file) => fs.existsSync(path.join(path.dirname(file),
@@ -101,23 +102,39 @@ async function toolGone(c) {
   const alert = c.db.sql('select count(*) from host_kv where '
     + 'area = \'alerts\' and key like \'%tool-missing:website:languagetool%\'');
   c.check(Number(alert) > 0, 'the team has an alert naming languagetool');
+  told(c);
   clearInterval(keep);
-  c.check(await w.until(() => lt(c).length === 1, MIN) && c.a.text()
+  await toolBack(c);
+}
+
+/** What the client of the held order was told. */
+function told(c) {
+  const said = c.db.sql('select value from host_kv where area = '
+    + '\'svc/client-message\' and value like \'%smoke-b%\'');
+  c.check(!/working on/i.test(said) && /not under way yet/i.test(said),
+    'its client is told it waits, never that work has started');
+}
+
+/** The tool is back: the order is taken up with no second payment. */
+async function toolBack(c) {
+  const answers = () => gatedFetch(`http://127.0.0.1:${c.ltPort}/v2/`
+    + 'languages').then((r) => r.ok).catch(() => false);
+  c.check(await w.until(answers, 2 * MIN, 500) && c.a.text()
     .includes('starting again'), 'the host started LanguageTool again');
-  const next = Date.parse(jobState(c, 'smoke-b')?.nextTryAt ?? '');
-  c.say(`  the order tries again ${Math.round((next - Date.now()) / MIN)} `
-    + 'minutes from now (the retry of a waiting job); waiting');
-  await w.pause(Math.max(20_000, next - Date.now() + 5000));
-  payEvent(c, 'smoke-b', 2);
-  c.check(await w.until(() => stood(c.files['smoke-b']), 4 * MIN),
-    'order smoke-b took its step once LanguageTool answered again');
+  const t0 = Date.now();
+  const got = await w.until(() => stood(c.files['smoke-b']), 3 * MIN);
+  const s = Math.round((Date.now() - t0) / 1000);
+  // one minute to take it up, then the step itself
+  c.check(got && s <= 100, `order smoke-b took its step ${s} s after `
+    + 'LanguageTool answered again');
 }
 
 async function twoHosts(c) {
   c.say('\n3. A second host over the same database and orders');
-  // one machine here, so the second host uses the first's LanguageTool
-  c.b = await start(c, 'host-b', { ARABIC_TOOLS_DIR: '' });
+  c.b = await start(c, 'host-b');
   await healthy(c, c.b);
+  c.check(lt(c).length === 1 && c.b.text().includes('using the one'),
+    'the second host uses the LanguageTool already running');
   c.files['smoke-c'] = w.addOrder(c.env, 'smoke-c');
   payEvent(c, 'smoke-c', 1);
   c.check(await w.until(() => stood(c.files['smoke-c']), 3 * MIN),

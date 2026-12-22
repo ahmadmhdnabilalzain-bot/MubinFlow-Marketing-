@@ -6,8 +6,7 @@
 // a killed LanguageTool is restarted while an order waits; two hosts run
 // no job twice; SIGTERM lets a running step end and a restart takes the
 // work up. Its output is filed in docs/verification/host-smoke.txt.
-// It needs PostgreSQL, Java and the Arabic tools; about 25 minutes (15
-// of them one retry wait).
+// It needs PostgreSQL, Java and the Arabic tools; about 10 minutes.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
