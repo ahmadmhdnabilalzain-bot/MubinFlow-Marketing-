@@ -6,13 +6,16 @@ import { sizeOf, wholeCrop } from './whole-crop.mjs';
 
 const ID = /^screen:(.+)$/;
 // under this share of its box, a screen is no longer the slide's subject
-const SMALL = 0.6;
+const SMALL = 0.5;
+// past this a screen reads soft (packages/social-templates doc/audit.ts
+// measures the drawn slide against 1.3)
+const SHARP = 1.28;
 const share = (v) => Math.round(v * 1e4) / 1e4;
 
 /** `box` drawn in to the shape of `px`, kept against the words: a screen
  * under them holds its top edge, one above them its foot. */
 function shaped(box, px, words) {
-  const k = Math.min(box.w / px.width, box.h / px.height);
+  const k = Math.min(box.w / px.width, box.h / px.height, SHARP);
   const [w, h] = [Math.round(px.width * k), Math.round(px.height * k)];
   const under = !words || box.y >= words.y;
   return { x: box.x, y: under ? box.y : box.y + box.h - h, w, h };

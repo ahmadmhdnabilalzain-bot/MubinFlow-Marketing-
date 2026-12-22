@@ -3,6 +3,7 @@
  "doc": {
   "v": 1,
   "face": "sans",
+  "note": "One point is only partly met. The insurer quote cards cannot be shown whole without their premium, VAT and total rows. Slide 2 therefore uses a complete 'Get a new quote' card with no amounts, but it shows no insurer name or cover type. To show those, the quote view needs to be re-captured without the price rows.",
   "frames": [
    {
     "ground": "dark",
@@ -65,18 +66,18 @@
    {
     "ground": "light",
     "picture": {
-     "source": "screen:broker-quotes",
+     "source": "screen:client-home",
      "box": {
       "x": 72,
-      "y": 895,
+      "y": 805,
       "w": 936,
-      "h": 331
+      "h": 421
      },
      "crop": [
-      0.581,
-      0.7123,
-      0.178,
-      0.1005
+      0.5855,
+      0.4061,
+      0.1707,
+      0.123
      ],
      "radius": 24,
      "shadow": true
@@ -86,7 +87,7 @@
       "x": 72,
       "y": 176,
       "w": 880,
-      "h": 671
+      "h": 581
      },
      "valign": "bottom",
      "align": "start",
@@ -119,9 +120,9 @@
      "source": "screen:client-home-phone",
      "box": {
       "x": 72,
-      "y": 659,
-      "w": 840,
-      "h": 567
+      "y": 594,
+      "w": 936,
+      "h": 632
      },
      "crop": [
       0.0205,
@@ -135,9 +136,9 @@
     "text": {
      "box": {
       "x": 72,
-      "y": 160,
+      "y": 176,
       "w": 880,
-      "h": 460
+      "h": 394
      },
      "valign": "top",
      "align": "start",
@@ -145,7 +146,7 @@
      "stack": [
       {
        "slot": "headline",
-       "size": 104,
+       "size": 96,
        "weight": 700,
        "tone": "auto",
        "gap": 0
@@ -155,7 +156,7 @@
        "size": 36,
        "weight": 400,
        "tone": "muted",
-       "gap": 32
+       "gap": 24
       }
      ]
     },
@@ -170,15 +171,15 @@
      "source": "screen:client-claims-phone",
      "box": {
       "x": 72,
-      "y": 697,
+      "y": 688,
       "w": 936,
-      "h": 529
+      "h": 538
      },
      "crop": [
-      0.0205,
-      0.6939,
-      0.959,
-      0.2504
+      0.0154,
+      0.6904,
+      0.9692,
+      0.2575
      ],
      "radius": 24,
      "shadow": true
@@ -188,7 +189,7 @@
       "x": 72,
       "y": 176,
       "w": 880,
-      "h": 480
+      "h": 464
      },
      "valign": "top",
      "align": "start",
@@ -221,9 +222,9 @@
      "source": "screen:broker-home",
      "box": {
       "x": 72,
-      "y": 826,
-      "w": 660,
-      "h": 400
+      "y": 659,
+      "w": 936,
+      "h": 567
      },
      "crop": [
       0.5752,
@@ -237,9 +238,9 @@
     "text": {
      "box": {
       "x": 72,
-      "y": 176,
+      "y": 160,
       "w": 880,
-      "h": 600
+      "h": 459
      },
      "valign": "top",
      "align": "start",

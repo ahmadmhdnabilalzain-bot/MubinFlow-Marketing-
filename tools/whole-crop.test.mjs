@@ -72,3 +72,11 @@ test('a box too shallow for the whole cards goes back with the shape',
       y: 600, w: 936, h: 120 }), screens, 'en');
     assert.match(r.faults.join(), /give a box of that shape, about 936 x/);
   });
+
+test('a small card is never enlarged until it reads soft', async () => {
+  const r = await wholeScreens(frame([0.05, 0.09, 0.44, 0.38], { x: 72,
+    y: 600, w: 936, h: 640 }), screens, 'en');
+  const { box, crop } = r.doc.frames[0].picture;
+  assert.ok(box.w / (crop[2] * 1200) <= 1.3, JSON.stringify(box));
+  assert.deepEqual(r.faults, []);
+});
