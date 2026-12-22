@@ -5,7 +5,8 @@ import path from "node:path";
 import { capacityCheck } from "./social-capacity-node";
 import {
   confirmFact, fileComment, fileRecords, liveFacts, liveWishes,
-  offerFirstDay, openLessons, readBook, removeLine, recordSocialAct, setFirstDay, setSplit,
+  offerFirstDay, openLessons, readBook, removeLine,
+  recordSocialAct, setFirstDay, setSplit,
   socialPieces,
   type PieceState, type ServiceRecords, type SocialRecord,
 } from "@payroll/marketing-worker-service";

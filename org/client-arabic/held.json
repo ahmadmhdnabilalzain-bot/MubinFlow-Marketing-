@@ -66,14 +66,35 @@
       "learnt.facts": "About your business",
       "learnt.right": "That is right",
       "learnt.confirmed": "Confirmed",
-      "lines.direction-choose": ["Before we design anything, pick the idea for this campaign. ", "{list} We would pick number {pick}. Tap one, or tell us what you ", "would rather. With no answer in {hours} hours we use number {pick}."],
-      "lines.direction-reminder": ["Your campaign idea is waiting for you. With no answer in ", "{left} hours we use the one we recommended."],
-      "lines.direction-chosen": ["Thank you. We are building your posts on this idea: {idea}"],
-      "lines.direction-silence": ["We did not hear from you, so we are using the idea we ", "recommended: {idea}"],
+      "lines.direction-choose": [
+        "Before we design anything, pick the idea for this campaign. {list} ",
+        "We would pick number {pick}. Tap one, or tell us what you would ",
+        "rather. With no answer in {hours} hours we use number {pick}."
+      ],
+      "lines.direction-reminder": [
+        "Your campaign idea is waiting for you. With no answer in {left} ",
+        "hours we use the one we recommended."
+      ],
+      "lines.direction-chosen": [
+        "Thank you. We are building your posts on this idea: {idea}"
+      ],
+      "lines.direction-silence": [
+        "We did not hear from you, so we are using the idea we recommended: ",
+        "{idea}"
+      ],
       "lines.answer": ["{answer}"],
+      "lines.comment-noted": [
+        "We have your note. Your post is unchanged: approve it, or tell us ",
+        "what to change."
+      ],
       "lines.wish-noted": ["Noted for all your work from now on: {wish}"],
-      "lines.wish-replaced": ["Noted: {wish} This replaces what you told us before: {old}"],
-      "lines.fact-check": ["We want to have this right about you: {fact} Please ", "confirm it or remove it on your list."],
+      "lines.wish-replaced": [
+        "Noted: {wish} This replaces what you told us before: {old}"
+      ],
+      "lines.fact-check": [
+        "We want to have this right about you: {fact} Please confirm it or ",
+        "remove it on your list."
+      ],
    "lines.month-making": [
     "Payment received. We are making your whole month, ",
     "{count} posts, now. It will be ready within 24 hours, by ",

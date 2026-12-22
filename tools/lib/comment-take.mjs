@@ -66,7 +66,7 @@ export async function takeComment({ records, ask, model, row, told,
 /** What the client is told of one reading: the answers to what they
  * asked, what we noted, what we replaced, and each fact played back. */
 export function repliesOf({ reading, kept }) {
-  return [
+  const lines = [
     ...reading.questions.filter((q) => q.answer).map((q) => ({
       id: 'answer', vars: { answer: q.answer } })),
     ...kept.wishes.filter((w) => !w.older.length).map((w) => ({
@@ -77,4 +77,7 @@ export function repliesOf({ reading, kept }) {
     ...kept.facts.map((f) => ({ id: 'fact-check',
       vars: { fact: f.say } })),
   ];
+  // nothing to change and nothing to say still gets an answer
+  return lines.length || reading.changesPiece ? lines
+    : [{ id: 'comment-noted', vars: {} }];
 }

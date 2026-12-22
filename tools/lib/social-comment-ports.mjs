@@ -10,6 +10,7 @@ import { fileComment, repliesOf, takeComment, unreadComments }
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { makeDirections } from './social-directions.mjs';
+import { writeBrief } from './social-order-text.mjs';
 import { setCap, withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
 
@@ -34,20 +35,23 @@ const pieceFile = (base, c, o, id) => {
 
 export function commentPorts({ records, ask, briefOf, base, jobsRoot, jobOf,
   capUsd = 3, model = loopModels(loopConfig()).draft }) {
-  const metered = (role, step, o, fn) => {
+  const metered = async (client, role, step, o, fn) => {
     const job = jobOf(o ?? 'comments');
     setCap(jobDir(jobsRoot, job), capUsd);
+    // the usage door reads the order's signed brief, as for every seat
+    if (o) writeBrief(jobsRoot, o, await briefOf(client, o),
+      new Date().toISOString().slice(0, 10));
     return withUsage({ job, step, role, order: o,
       service: 'social-content', root: jobsRoot }, fn);
   };
-  const seat = (role, step, o) => (r) => metered(role, step, o,
-    () => ask(r));
+  const seat = (client, role, step, o) => (r) => metered(client, role,
+    step, o, () => ask(r));
   const readOne = async (row) => {
     const told = row.order
       ? await briefOf(row.client, row.order).catch(() => ({})) : {};
     const piece = pieceFile(base, row.client, row.order, row.piece);
     const out = await takeComment({ records, model, row, told,
-      ask: seat('account-manager', 'comment-read', row.order),
+      ask: seat(row.client, 'account-manager', 'comment-read', row.order),
       piece: piece && { picture: piece.picture, caption: piece.caption,
         design: piece.design?.copy }, terms: termsOf(told) });
     return out && { row, replies: repliesOf(out),
@@ -68,11 +72,11 @@ export function commentPorts({ records, ask, briefOf, base, jobsRoot, jobOf,
     },
     directions: async (c, o) => makeDirections({ model,
       brief: await briefOf(c, o),
-      ask: seat('marketing-strategist', 'social-direction', o) }),
+      ask: seat(c, 'marketing-strategist', 'social-direction', o) }),
     /** What makes the piece be refused before the client sees it. */
     wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
       wishes: liveWishes(await readBook(records, c)),
-      ask: seat('creative-director', 'wish-check', o) }),
+      ask: seat(c, 'creative-director', 'wish-check', o) }),
     watchFor: () => judgeNotes(records, 'social'),
   };
 }
