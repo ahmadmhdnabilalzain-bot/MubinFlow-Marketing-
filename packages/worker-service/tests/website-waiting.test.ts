@@ -144,7 +144,8 @@ describe("a judge that asks for changes", () => {
     expect((await r.record())?.step).toBe("approve");
   });
 
-  it("tells our team once, with both pictures and the points", async () => {
+  it("asks nobody: keeps both pictures and tells the client once",
+    async () => {
     const told: unknown[] = [];
     const r = rig(at(2), { judge: async () => ({ ok: false,
       code: "not-connected", message: "still asks for changes",
@@ -153,11 +154,12 @@ describe("a judge that asks for changes", () => {
     await r.tick();
     await r.tick();
     await r.tick();
-    expect(told).toEqual([expect.objectContaining({
-      to: { kind: "operator" } })]);
+    expect(told).not.toContainEqual(expect.objectContaining({
+      to: { kind: "operator" } }));
+    expect((await queuedMessages(r.rec)).map((m) => m.en)).toEqual([
+      expect.stringMatching(/make a fresh one on our own/)]);
     const w = (await r.record())?.waiting;
     expect(w?.who).toBe("team");
     expect(w?.why).toMatch(/a\.png, b\.png.*client approval mark/);
-    expect(await queuedMessages(r.rec)).toEqual([]);
   });
 });

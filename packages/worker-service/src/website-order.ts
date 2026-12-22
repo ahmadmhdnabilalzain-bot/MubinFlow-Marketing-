@@ -7,7 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
-import { tellGaveUps } from "./gave-up";
+import { recordStops } from "./stops";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { waitedFor } from "./order-waiting";
@@ -160,6 +160,6 @@ export async function orderNow(e: JobEnv, row: JobRow, client: string,
   const out: JobRan[] = [];
   const k = websiteKind(e);
   if (k) await one(e, row, k, client, order, at, zone, out);
-  await tellGaveUps(e, client, out, at);
+  await recordStops(e, client, out, at);
   return out;
 }

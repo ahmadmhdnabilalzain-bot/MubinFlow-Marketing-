@@ -4,7 +4,7 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
-import { tellGaveUps } from "./gave-up";
+import { recordStops } from "./stops";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
@@ -371,6 +371,6 @@ export async function adsOrderJobs(e: JobEnv, p: AdsPorts, client: string,
     const ran = await one(e, p, client, order, at);
     if (ran) out.push(ran);
   }
-  await tellGaveUps(e, client, out, at);
+  await recordStops(e, client, out, at);
   return out;
 }

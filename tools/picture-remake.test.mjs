@@ -1,6 +1,6 @@
 // "changes-asked" never strands an order (LEDGER 4kf, 4kp): one remake of
-// what the points name, judged again, then our team. The holds are
-// untouched: the review and the picture here are stand-ins.
+// what the points name, judged again, then held and made afresh once.
+// The review and the picture here are stand-ins.
 import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,15 +64,41 @@ test('the first changes-asked remakes once, from the points', async () => {
     [2, 1]);
 });
 
-test('still not right after the remake goes to our team', async () => {
+test('still not right after the remake is held, not remade again', async () => {
   const at = order([1, 2]);
   const make = async () => { throw new Error('never a third picture'); };
   const r = await run(at, { make });
   assert.deepEqual(r.team.pictures, ['p1.png', 'p2.png']);
   assert.equal(r.team.points.length, 2);
   const note = fs.readFileSync(path.join(at.dir, 'docs',
-    `${STEP}-team.md`), 'utf8');
+    `${STEP}-held.md`), 'utf8');
   assert.match(note, /p1\.png[\s\S]*p2\.png[\s\S]*the sky is flat/);
+});
+
+test('a day later one fresh picture is made, and never another', async () => {
+  const at = order([1, 2]);
+  let made3 = 0;
+  const make = async (ctx) => {
+    made3 += 1;
+    assert.equal(ctx.remake, undefined);
+    return { records: [made(at.dir, 1, `fresh${made3}.png`)] };
+  };
+  let now = Date.parse('2026-12-07T04:00:00Z');
+  const deps = { make, now: () => now };
+  const first = await run(at, deps);
+  assert.equal(first.team.final, false);
+  now += 23 * 3_600_000;
+  await run(at, deps);
+  assert.equal(made3, 0);
+  now += 2 * 3_600_000;
+  assert.match((await run(at, deps)).message, /made afresh/);
+  assert.equal(made3, 1);
+  assert.equal(roundOf(JSON.parse(fs.readFileSync(at.file)), STEP), 3);
+  const last = await run(at, deps);
+  now += 72 * 3_600_000;
+  await run(at, deps);
+  assert.equal(last.team.final, true);
+  assert.equal(made3, 1);
 });
 
 test('a remade step waits for its judge again, as round 2', () => {
@@ -94,7 +120,7 @@ test('the maker is told to change only what the points name', () => {
   assert.equal(refs[0].bytes.toString(), 'p1.png');
 });
 
-test('a remake that fails or is not connected is paid once, then our team',
+test('a remake that fails or is not connected is paid once, then held',
   async () => {
     for (const fail of [async () => ({ ok: false, code: 'not-connected' }),
       async () => { throw new Error('down'); }]) {
