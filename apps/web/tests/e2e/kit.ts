@@ -56,7 +56,7 @@ export async function signInAs(page: import("playwright").Page,
   await page.click("form:has(select) button");
   // the page is idle before the answer arrives: wait for the sign-in to
   // have moved on, or the next page asked for is overtaken by its home
-  await page.waitForURL((u) => !u.pathname.endsWith("/sign-in"),
+  await page.waitForURL((u: URL) => !u.pathname.endsWith("/sign-in"),
     { timeout: 90_000 });
   await page.waitForLoadState("networkidle");
 }

@@ -58,7 +58,7 @@ async function signIn(p: Page, email: string) {
   await p.fill("#code", /\d{6}/.exec(note)![0]);
   await p.click("form:has(#code) button");
   // signed in only once the page has moved on from the code form
-  await p.waitForURL((u) => !u.pathname.endsWith("/sign-in"));
+  await p.waitForURL((u: URL) => !u.pathname.endsWith("/sign-in"));
   await p.waitForLoadState("networkidle");
 }
 
