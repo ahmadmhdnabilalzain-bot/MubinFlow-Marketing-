@@ -76,6 +76,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
    * kept as it is made, so a crash and a retry never remake it. */
   check?: "todo" | "passed" | "returned" | "script";
   reasons?: string[]; checkedAt?: string;
+  /** What we answered to the client's comments on this piece (4zh). */
+  replies?: Words[];
   /** A video only (4xa): where its script stands. The video is made
    * only once the script is approved, never before. */
   scripting?: ScriptState };
@@ -93,12 +95,30 @@ export type ScriptState = { text: Words;
   /** When the owner was alerted that the video is still not made. */
   alerted?: string };
 
+/** The three ideas of a campaign, and the one chosen (4zh). */
+export type Direction = { options: { say: string; why: string }[];
+  pick: number; shownAt: string; reminded: boolean; chosen?: string;
+  by?: "client" | "own-words" | "silence"; chosenAt?: string };
+
+/** A client's comment as filed, in whatever service it was made. */
+export type CommentRow = { client: string; id: string; words: string;
+  at: string; piece: string; order: string; service: string };
+
+/** What one reading asks of the order: the lines to tell the client,
+ * and whether the piece itself is to be changed. */
+export type CommentRead = { row: CommentRow; changesPiece: boolean;
+  replies: { id: string; vars: Record<string, string> }[] };
+
+export type CommentPort = { file(row: CommentRow): Promise<unknown>;
+  readAll(client: string): Promise<CommentRead[]> };
+
 /** What the job remembers of an order. */
 export type SocialRecord = { step: string; since: string;
   /** The month's making window, and the first day it runs from. */
   making?: Making; firstDay?: string; mix?: Mix;
   /** The account's best hours per platform, when it has insights. */
   best?: Best;
+  direction?: Direction;
   /** The script window (4xa): opened once, with the plan. */
   scripts?: { openedAt: string; deadline: string; closedTold?: string;
     /** The earliest day a video may be placed (4xa). */
@@ -134,7 +154,8 @@ export type SocialFacts = {
 /** An act of the client on a piece, written by the app. */
 export type ClientAct = { id: string; piece: string; at: string } & (
   | { kind: "approve" } | { kind: "comment"; text: string }
-  | { kind: "script-approve" } | { kind: "script-edit"; text: string });
+  | { kind: "script-approve" } | { kind: "script-edit"; text: string }
+  | { kind: "direction"; text: string });
 
 /** The seat's answer: passed (with the piece as it was made good, when
  * the seat had it fixed on the way), or returned with reasons. */
@@ -198,6 +219,12 @@ export interface SocialOrderPorts {
      * approves this script first. */
     rescript?: { en: string; ar: string };
   }>;
+  /** Reads and keeps the client's comments (4zh). */
+  comments?: CommentPort;
+  /** Three campaign ideas in plain words (4zh); without it the order
+   * makes its pieces straight away. */
+  directions?(client: string, order: string): Promise<{
+    options: Direction["options"]; pick: number }>;
   /** The account's best hours per platform from its own insights, or
    * none (the starting hours stay, labelled as such). */
   bestHours?(client: string, order: string): Promise<Best | undefined>;

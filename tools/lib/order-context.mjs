@@ -10,6 +10,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 import { changeListText } from './change-list.mjs';
 import { ambitionOf } from './ambition-gate.mjs';
 import { orderHistory } from './client-history.mjs';
+import { bookFromFolder, wishContext } from './client-wishes.mjs';
 
 const BRIEF_CAP = 12_000;
 const STUDY_CAP = 30_000;
@@ -89,6 +90,13 @@ export function contextParts(order, { rework = false } = {}) {
     history: orderHistory(order), patterns: patternLine(order) };
 }
 
+const serviceFolder = () => process.env.MARKETING_SERVICE_FOLDER
+  ?? process.env.MARKETING_RUN_FOLDER;
+
+/** What the client asked of all their work, from their comments. */
+const wishesOf = (order) => wishContext(bookFromFolder(serviceFolder(),
+  order?.client));
+
 /** The order's shared context as a data block; a part the order does
  * not hold says so. */
 export function orderContext(order, opts = {}) {
@@ -106,7 +114,7 @@ export function orderContext(order, opts = {}) {
       p.amendments}\nClient history (what this client already `
     + 'received, its results and the bar to beat; never repeat it): '
     + `${p.history}\nSector patterns (the only values of a concept's `
-    + `\`sectorPattern\`): ${p.patterns}\n[END DATA]`;
+    + `\`sectorPattern\`): ${p.patterns}\n${wishesOf(order)}[END DATA]`;
 }
 
 /** What a chat order's context lacks that it should hold (4py c): the

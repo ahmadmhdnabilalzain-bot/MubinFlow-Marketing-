@@ -37,6 +37,7 @@ import { qualityOf, type BuildBody, type QaBody }
   from "../lib/job-quality";
 import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
+import { loadServer } from "./load";
 import type { Seat } from "./seat";
 import { buildGate } from "./build-gate";
 
@@ -220,6 +221,12 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
 /** A change the client asks for: one round, one patch step. */
 export async function askChange(k: HostKit, seat: Seat, client: string,
   job: string, f: FormData) {
+  // the words are kept before anything is decided about them (4zh)
+  const notes = await loadServer<typeof import("./social-view-node")>(
+    "social-view-node.ts");
+  await notes.noteComment(client, { id: `site-${job}-${Date.now()}`,
+    words: text(f, "request"), at: new Date().toISOString(), piece: job,
+    order: "", service: "website" });
   const g = await guardChange(k, seat, client, job, text(f, "request"));
   if (g) return g;
   return marketingAdjustmentAsked(envOf(k), client, job, byClient(seat),

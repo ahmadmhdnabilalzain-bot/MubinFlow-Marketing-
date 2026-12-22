@@ -9,6 +9,8 @@ import {
 } from "./social-order-ctx";
 import { carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
+import { directionSettled } from "./social-direction";
+import { noted, readLeftOver } from "./social-order-comments";
 import { checkMade, makeNextPiece, makeScripted } from "./social-one-by-one";
 import {
   makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
@@ -46,6 +48,9 @@ async function takeAct(c: Ctx, a: ClientAct) {
     await takeScriptAct(c, a);
     return c.p.settle(c.client, c.order, a.id);
   }
+  // a comment is read for what it teaches before anything is changed
+  const read = a.kind === "comment"
+    ? await noted(c, a, a.piece, a.text) : undefined;
   // a comment on a script still open revises it; it stays open
   if (a.kind === "comment" && await takeScriptComment(c, a)) {
     return c.p.settle(c.client, c.order, a.id);
@@ -56,6 +61,8 @@ async function takeAct(c: Ctx, a: ClientAct) {
   if (p && a.kind === "approve") {
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
+  } else if (p && a.kind === "comment" && read?.changesPiece === false) {
+    // a question only: answered in words, and no round is used
   } else if (p && a.kind === "comment") {
     const d = freeChange(c.rec.pieces, p, a.text);
     if (d.ok) {
@@ -183,6 +190,7 @@ async function one(c: Ctx) {
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
+  if (!await directionSettled(c)) return save(c);
   if (f.oneByOne) return oneByOne(c, f, was);
   await startMaking(c, f);
   if (!c.rec.made) {
@@ -238,6 +246,7 @@ export async function socialOrderJobs(e: JobEnv, row: JobRow,
   const p = e.ports.socialOrders;
   if (!p) return [];
   const out: JobRan[] = [];
+  await readLeftOver(e, p, client, at);
   for (const order of await p.orders(client)) {
     const rec = await e.records.get<Kept>(COLLECTION,
       `${client}/${order}`) ?? { step: "start", since: at, pieces: [] };

@@ -1,0 +1,78 @@
+// The doors of comments, standing wishes and the campaign's direction
+// for the social order on a host (LEDGER 4zh). Each model call is made
+// under the order's job, so it is metered like every other.
+import fs from 'node:fs';
+import path from 'node:path';
+import { judgeNotes } from './app-lessons.mjs';
+import { briefWith, liveWishes, readBook } from './client-wishes.mjs';
+import { fileComment, repliesOf, takeComment, unreadComments }
+  from './comment-take.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
+import { jobDir } from './social-pictures.mjs';
+import { makeDirections } from './social-directions.mjs';
+import { setCap, withUsage } from './usage.mjs';
+import { refuseByWishes } from './wish-checks.mjs';
+
+/** The brief every writer, designer and judge reads: the client's
+ * standing wishes and confirmed facts, and the direction they chose. */
+export const briefForAll = (records, briefOf) => async (c, o) => {
+  const brief = briefWith(await briefOf(c, o), await readBook(records, c));
+  const chosen = (await records.get('social-order', `${c}/${o}`))
+    ?.direction?.chosen;
+  return chosen ? { ...brief, campaignDirection: chosen } : brief;
+};
+
+/** The names that may never reach a lesson of another client. */
+const termsOf = (b) => [b.business, ...(b.productNames ?? [])];
+
+const pieceFile = (base, c, o, id) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(base, 'pieces', c, o,
+      `${id}.json`), 'utf8'));
+  } catch { return undefined; }
+};
+
+export function commentPorts({ records, ask, briefOf, base, jobsRoot, jobOf,
+  capUsd = 3, model = loopModels(loopConfig()).draft }) {
+  const metered = (role, step, o, fn) => {
+    const job = jobOf(o ?? 'comments');
+    setCap(jobDir(jobsRoot, job), capUsd);
+    return withUsage({ job, step, role, order: o,
+      service: 'social-content', root: jobsRoot }, fn);
+  };
+  const seat = (role, step, o) => (r) => metered(role, step, o,
+    () => ask(r));
+  const readOne = async (row) => {
+    const told = row.order
+      ? await briefOf(row.client, row.order).catch(() => ({})) : {};
+    const piece = pieceFile(base, row.client, row.order, row.piece);
+    const out = await takeComment({ records, model, row, told,
+      ask: seat('account-manager', 'comment-read', row.order),
+      piece: piece && { picture: piece.picture, caption: piece.caption,
+        design: piece.design?.copy }, terms: termsOf(told) });
+    return out && { row, replies: repliesOf(out),
+      changesPiece: out.reading.changesPiece };
+  };
+  return {
+    comments: {
+      file: (row) => fileComment(records, row),
+      /** Every unread comment of the client, in every service. */
+      async readAll(client) {
+        const out = [];
+        for (const row of await unreadComments(records, client)) {
+          const read = await readOne(row);
+          if (read) out.push(read);
+        }
+        return out;
+      },
+    },
+    directions: async (c, o) => makeDirections({ model,
+      brief: await briefOf(c, o),
+      ask: seat('marketing-strategist', 'social-direction', o) }),
+    /** What makes the piece be refused before the client sees it. */
+    wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
+      wishes: liveWishes(await readBook(records, c)),
+      ask: seat('creative-director', 'wish-check', o) }),
+    watchFor: () => judgeNotes(records, 'social'),
+  };
+}

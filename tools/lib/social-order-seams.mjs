@@ -86,6 +86,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   designer,
   // the stranger who sees only the cover (4zb); none in a test's order
   stranger,
+  // the client's standing wishes and the app's open lessons (4zh)
+  wishFaults, watchFor,
   // may the maker's labelled stand-in pass as a piece? Only a test's
   standIns = pictures !== pictureOrStandIn }) {
   const agents = inTerms(carryRetrieved(given));
@@ -294,12 +296,28 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
     catalogue });
+  // a written piece that breaks a standing wish goes back to the writer
+  // twice, then the order stops: the client never sees it (4zh)
+  const wished = async (c, o, w0) => {
+    let cur = w0;
+    for (let tries = 0; wishFaults; tries++) {
+      const why = await wishFaults(c, o, cur);
+      if (!why.length) return cur;
+      if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
+        + `breaks a standing wish: ${why.join('; ')}`);
+      cur = await gated(c, o, await door('social-repair', 'copywriter',
+        c, o, async () => agents.repair(await briefOf(c, o), cur, why,
+          await catFor(c, o))));
+    }
+    return cur;
+  };
   // the month written and vetted, before anything is made
   const saidBefore = (c, o, id) => fs.existsSync(sidecar(c, o, id))
     ? written(c, o, id) : undefined;
   const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
     mem, door,
     agents, briefOf, platform, catFor, tagged, designed, vetted, fresh,
+    wished,
     jobOf, jobsRoot, peopleDoor });
   // the piece being made, named for the owner's one-use lifts (4yv)
   const forPiece = (o, id, fn) => inPiece({ order: o, piece: id,
@@ -348,6 +366,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       let film = p.film;
       let reasons = [];
       let sheet;
+      // judged again as drawn: a wish may be newer than the piece
+      const broken = await wishFaults?.(c, o, cur) ?? [];
+      if (broken.length) return { ok: false, reasons: broken };
+      const notes = await watchFor?.() ?? [];
+      const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
@@ -368,7 +391,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           asImages(socialLook({ picture })));
         const read = await seenBy(c, o, cur, pics);
         const a = await door('social-seat', i.seat, c, o,
-          () => agents.seat(b, read, i.seat, facts, pics));
+          () => agents.seat(seatBrief, read, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
         return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
           : { verdict: 'return', reasons: a.reasons };
