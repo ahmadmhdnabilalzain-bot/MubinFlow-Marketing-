@@ -186,6 +186,26 @@ translate:-.5rem 0}
 html[dir=rtl] .sty-stack li:last-child{rotate:-5deg;
 translate:.5rem 0}
 .sty-stack ul{column-gap:2rem;padding-block:3rem 4rem}
+/* a few pieces stand one under another on a phone: none is cut */
+@media(max-width:39.99rem){
+.sty-wall:not(.sty-collage,.sty-month){flex-direction:column;
+overflow:visible;mask-image:none}
+.sty-wall:not(.sty-collage,.sty-month) li{flex:none;inline-size:100%;
+max-inline-size:22rem;margin-inline:auto}
+}
+/* a month of dated pieces, all in view, the idea behind them below */
+.sty-sheet .sty-month{display:grid;grid-template-columns:1fr 1fr;
+gap:1rem;overflow:visible;mask-image:none;max-inline-size:76rem}
+.sty-sheet .sty-month li{max-inline-size:none;min-inline-size:0;margin:0}
+.sty-sheet .sty-month li:last-child{grid-column:1/-1}
+@media(min-width:64rem){
+.sty-sheet .sty-month{grid-template-columns:repeat(4,minmax(0,1fr));
+gap:1.5rem}
+.sty-sheet .sty-month li:nth-child(even):not(:last-child){
+margin-block-start:2rem}
+.sty-sheet .sty-month li:last-child{grid-column:2/span 2;
+margin-block-start:2rem}
+}
 /* a row that runs on fades at its far edge, and keeps a bar */
 @media(max-width:63.99rem){
 .sty-run,.sty-wall,.sty-stack ul{scrollbar-width:thin;

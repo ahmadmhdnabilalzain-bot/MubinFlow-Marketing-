@@ -69,7 +69,7 @@ export function wall(ids, story, p, alt, cls = '') {
   const items = ids.map((id) => {
     const pic = shown(story, id, p.lang);
     return `<li style="--r:${(pic.w / pic.h).toFixed(3)}">${shot(pic, { alt,
-      cls: 'sty-card', eager: cls !== '',
+      cls: 'sty-card', eager: cls === ' sty-collage',
       sizes: '(min-width: 64rem) 30vw, 72vw' })}</li>`;
   }).join('\n');
   return `<ul class="sty-wall${cls}" tabindex="0" aria-label="${
@@ -77,7 +77,8 @@ export function wall(ids, story, p, alt, cls = '') {
 }
 
 const pieces = (nodes, story, p) => `<section class="sty-sec sty-sheet">\n${
-  words(nodes)}\n${wall(story.wall.pieces, story, p, nodes[0].t)}\n${
+  words(nodes)}\n${wall(story.wall.pieces, story, p, nodes[0].t,
+    story.wall.month ? ' sty-month' : '')}\n${
   note(p)}\n</section>`;
 
 const KINDS = { flow, thread, shelf, wall: pieces };

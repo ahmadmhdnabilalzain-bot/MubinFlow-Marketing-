@@ -9,7 +9,8 @@
   "own": {
    "desk": "broker-renewals",
    "phone": "broker-renewals-phone"
-  }
+  },
+  "about": "broker-insurance"
  },
  "flow": {
   "answers": "How does a quote become a policy?",

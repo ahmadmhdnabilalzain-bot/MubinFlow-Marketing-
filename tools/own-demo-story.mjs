@@ -118,7 +118,8 @@ async function shelf(browser, lang) {
 const story = (marks) => ({
   product: 'MubinFlow - Insurance Brokers',
   cover: { desk: 'broker-home', phones: ['flow-3', 'flow-5'],
-    own: { desk: 'broker-renewals', phone: 'broker-renewals-phone' } },
+    own: { desk: 'broker-renewals', phone: 'broker-renewals-phone' },
+    about: 'broker-insurance' },
   flow: { answers: 'How does a quote become a policy?',
     steps: [1, 2, 3, 4, 5].map((n) => `flow-${n}`),
     names: ['stepAbout', 'stepPapers', 'stepQuotes', 'stepPay',

@@ -18,6 +18,7 @@ export const STORY_FILE = 'story.json';
 export const idsOf = (s) => [...new Set([
   s.cover?.desk, ...s.cover?.phones ?? [], ...s.cover?.more ?? [],
   s.cover?.own?.desk, s.cover?.own?.phone, ...s.cover?.own?.wall ?? [],
+  s.cover?.about,
   ...s.flow?.steps ?? [], s.thread?.screen, s.thread?.phone,
   ...s.wall?.pieces ?? [], ...Object.values(s.small ?? {}),
   ...s.shelf?.screens ?? [],

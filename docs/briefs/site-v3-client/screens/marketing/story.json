@@ -15,7 +15,8 @@
     "idea-1",
     "idea-2"
    ]
-  }
+  },
+  "about": "marketing-dashboard"
  },
  "pieces": {
   "post-14": {
@@ -71,6 +72,15 @@
     0.308,
     0.448
    ]
+  },
+  "post-18": {
+   "from": "marketing-approvals",
+   "crop": [
+    0.017,
+    0.016,
+    0.475,
+    0.732
+   ]
   }
  },
  "crops": {
@@ -89,9 +99,12 @@
  },
  "wall": {
   "answers": "Content calendar and creative concepts",
+  "month": true,
   "pieces": [
    "post-14",
    "post-16",
+   "post-18",
+   "post-approve",
    "idea-3"
   ]
  },
@@ -99,12 +112,10 @@
   "answers": "What does the marketing system cover?",
   "wide": true,
   "screens": [
-   "marketing-order-timeline",
    "marketing-results"
   ]
  },
  "small": {
-  "marketing-results": "marketing-results-phone",
-  "marketing-order-timeline": "marketing-order-timeline-phone"
+  "marketing-results": "marketing-results-phone"
  }
 }

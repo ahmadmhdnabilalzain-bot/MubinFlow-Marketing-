@@ -18,6 +18,7 @@ export function storyCss(page, ctx) {
     return toldHome(ctx) ? [read('story.css'), read('story-parts.css')]
       .join('\n') : '';
   }
+  if (page.key === 'about') return toldHome(ctx) ? read('story-about.css') : '';
   return productTold(page, ctx) ? [read('story.css'), read(
     'story-parts.css'), read('story-product.css')].join('\n') : '';
 }
