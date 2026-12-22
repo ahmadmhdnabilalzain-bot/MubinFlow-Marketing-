@@ -11,7 +11,7 @@ import {
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit } from "./kit";
 import { connectDriver } from "./connect";
-import { useHostRecords } from "./social-view-node";
+import { useHostRecords } from "./host-records";
 import { withEvidence } from "./visual-evidence";
 
 /** What a caller may give besides the file: tests give scripted seams,

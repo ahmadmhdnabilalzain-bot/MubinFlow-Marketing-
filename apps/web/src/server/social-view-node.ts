@@ -2,6 +2,7 @@
 // service: loaded as Node loads it (never bundled), by social-view.ts.
 // It holds no seat and no host: the seat checks stay in social-view.ts.
 import path from "node:path";
+import { hostRecords } from "./host-records";
 import { capacityCheck } from "./social-capacity-node";
 import {
   fileRecords, offerFirstDay, recordSocialAct, setFirstDay, setSplit,
@@ -14,17 +15,9 @@ export const serviceFolder = (): string | null =>
   process.env["MARKETING_SERVICE_FOLDER"]
   ?? process.env["MARKETING_RUN_FOLDER"] ?? null;
 
-const slot = globalThis as unknown as
-  { __mubinHostRecords?: ServiceRecords | undefined };
-
-/** The production host names its database here: every read and write of
- * the service's records then goes where the worker looks. */
-export function useHostRecords(r: ServiceRecords | undefined) {
-  slot.__mubinHostRecords = r;
-}
-
 export function serviceRecords(): ServiceRecords | null {
-  if (slot.__mubinHostRecords) return slot.__mubinHostRecords;
+  const held = hostRecords();
+  if (held) return held;
   const f = serviceFolder();
   return f ? fileRecords(path.join(f, "service")) : null;
 }
