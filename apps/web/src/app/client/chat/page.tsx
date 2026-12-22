@@ -28,6 +28,8 @@ import {
   approveChat, approvePiece, commentPiece, confirmChat, handOverChat,
   sendChat, sendThread, startChat, uploadChat,
 } from "./actions";
+import { WordGuard }
+  from "../../../components/client/word-guard";
 
 export const generateMetadata = pageTitle("clientChat");
 
@@ -114,8 +116,10 @@ export default async function Messages({ searchParams }: {
           className="grid gap-2">{svcField}
           <input type="hidden" name="chat" value={th.reply.chat} />
           <input type="hidden" name="job" value={th.reply.job ?? ""} />
-          <Textarea name="text" dir="auto" maxLength={2000} required
-            aria-label={t("say")} placeholder={t("say")} />
+          <WordGuard kind="chat">
+            <Textarea name="text" dir="auto" required
+              aria-label={t("say")} placeholder={t("say")} />
+          </WordGuard>
           <Button type="submit">{th.reply.chat === "intake"
             ? t("sendIntake") : t("sendAdjust", { job: th.reply.job })}
           </Button>
@@ -129,8 +133,10 @@ export default async function Messages({ searchParams }: {
             <input type="file" name="files" multiple
               aria-label={c("files")}
               className="min-h-11 w-full min-w-0 text-sm" />
-            <Textarea name="text" dir="auto" maxLength={1500}
-              aria-label={c("say")} />
+            <WordGuard kind="chat">
+              <Textarea name="text" dir="auto"
+                aria-label={c("say")} />
+            </WordGuard>
             <Button type="submit" variant="secondary">{c("upload")}
             </Button>
           </form></details> : null}</Card>

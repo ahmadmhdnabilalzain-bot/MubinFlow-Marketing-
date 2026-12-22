@@ -1,6 +1,8 @@
 import { Button, Field, Input, Textarea } from "../../components/app";
 import { cn } from "../../lib/cn";
 import { sendSupport } from "./actions";
+import { WordGuard }
+  from "../../components/client/word-guard";
 
 const SELECT = "app-focus min-h-11 w-full rounded-app-control bg-app-surface "
   + "px-3.5 text-[0.9375rem] text-app-ink shadow-app-ring-strong "
@@ -38,9 +40,11 @@ export function SupportForm({ w, email, orders, error }: { w: FormWords;
         required {...(email ? { defaultValue: email, readOnly: true }
           : {})} className={cn(email && "text-app-text-2")} />
     </Field>
-    <Field id="message" label={w.message} hint={w.messageHint}>
-      <Textarea name="message" required maxLength={2000} dir="auto" />
-    </Field>
+    <WordGuard kind="support">
+      <Field id="message" label={w.message} hint={w.messageHint}>
+        <Textarea name="message" required dir="auto" />
+      </Field>
+    </WordGuard>
     <Button type="submit" size="lg" block>{w.send}</Button>
   </form>;
 }

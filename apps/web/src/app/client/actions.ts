@@ -9,6 +9,7 @@ import { redirect } from "next/navigation";
 import { POSTING } from "../../lib/platforms";
 import { marketingRequestRevision } from
   "@payroll/marketing/marketing";
+import { tooLong } from "@payroll/marketing-client-api/limits";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
 import { saveAnswersOf } from "../../server/data/mine-answers";
 import { helpRaise } from "../../server/data/help";
@@ -39,6 +40,9 @@ async function seatOf() {
   return { seat, s, base: { session: seat.session, client: seat.client } };
 }
 
+const TOO_LONG = { ok: false, code: "too-long",
+  message: "shorten the words and send them again" };
+
 /** Step 1: the business. */
 export async function saveBusiness(f: FormData) {
   const { seat, s, base } = await seatOf();
@@ -63,10 +67,12 @@ export async function saveFiles(f: FormData) {
     // the notes box holds the client's own words; the business step's
     // line and the answers to questions are kept beside them
     const held = await readNotes(seat.client);
+    const composed = composeNotes({ ...held, notes });
+    if (tooLong(composed, "setupNotes")) back(to, TOO_LONG);
     const d = await s.intake.saveDetails({ ...base,
       ...(website ? { website } : {}),
       ...(notes || held.where || Object.keys(held.answers).length > 0
-        ? { notesData: composeNotes({ ...held, notes }) } : {}) });
+        ? { notesData: composed } : {}) });
     if (!d.ok) back(to, d);
   }
   const files: { purpose: string; ref: string }[] = [];
@@ -183,13 +189,14 @@ export async function sayNo(f: FormData) {
   const to = text(f, "to") || "/client/waiting";
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to put right" });
+  if (tooLong(words, "change")) back(to, TOO_LONG);
   const about = text(f, "type") === "piece"
     ? { type: "piece", action: text(f, "action") }
     : { type: "document", artifact: text(f, "artifact"),
       version: Number(text(f, "version")),
       ...(text(f, "period") ? { period: text(f, "period") } : {}) };
   back(to, await s.changes.ask({ ...base, id: randomUUID(), about,
-    wordsData: words.slice(0, 2000) }));
+    wordsData: words }));
 }
 
 const QUICK_WORDS: Record<string, string> = {
@@ -209,12 +216,13 @@ export async function askRevision(f: FormData) {
   const words = [quick, text(f, "comment")].filter(Boolean).join(" ");
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to change" });
+  if (tooLong(words, "change")) back(to, TOO_LONG);
   const k = await kit();
   const r = await marketingRequestRevision({ store: k.ports.store,
     changes: (await services()).changes }, { client: seat.client,
     period: text(f, "period"),
     piece: text(f, "post"), action: text(f, "action"), id: randomUUID(),
-    session: base.session, words: words.slice(0, 1900),
+    session: base.session, words,
     ...(kind === "minor" || kind === "full" ? { chosen: kind } : {}) });
   back(to, r.ok ? { ok: true } : { ok: false, code: r.code,
     message: r.message });
