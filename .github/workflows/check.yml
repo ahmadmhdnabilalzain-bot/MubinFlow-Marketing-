@@ -37,6 +37,8 @@ jobs:
       - run: npm run check:b
       - run: npm run gen:check
       - run: npm run typecheck
+      # types alone do not show what the bundler cannot follow
+      - run: pnpm --filter @payroll/marketing-web build
   package-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30

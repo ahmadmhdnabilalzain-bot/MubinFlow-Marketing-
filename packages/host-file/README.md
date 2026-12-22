@@ -27,6 +27,7 @@ Everything is plain JSON, one object per line, top-level keys sorted.
   LOCK                 pid of the process holding the folder
   ids.jsonl            {"n":..,"next":..,"sum":..}: the next id number
   store/<client>.jsonl one line per committed write or transaction
+  store/<client>.0002.jsonl  the next part, once the first is full
   store/_invoices.jsonl  invoice-number writes, all clients, in order
   audit/<client>.jsonl one line per entry: {"entry":{..},"key":..}
   audit/<client>.head  {"hash":..,"seq":..}: how far the trail got
@@ -73,6 +74,17 @@ for a real one.
 About 0.5 ms a write (synced) and 0.1 ms a line to open, on the test
 machine: 2,000 writes opened in 220 ms. A journal only grows; compacting
 it is not built.
+
+## Parts
+
+A store or audit journal is kept in parts of at most 4 MB:
+`<client>.jsonl`, then `<client>.0002.jsonl` and so on. `n` runs on
+from one part to the next, so the parts in order are one journal. Only
+the last part may end in a torn line; a missing or damaged part refuses
+the folder, naming the file. A single file already over the limit is
+split on opening, on whole lines, the later parts written first, so a
+crash leaves nothing lost. A single line over the limit has a part of
+its own. `ids.jsonl` is not split.
 
 ## Tests
 

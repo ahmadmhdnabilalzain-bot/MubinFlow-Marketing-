@@ -22,15 +22,16 @@ const worker = createSiteWorker({ events: {}, values: {},
 const env = (over: Partial<Env> = {}): Env => ({ COUNTS: COUNTS(NOW),
   STAGE: "live", LIMIT: { limit: async () => ({ success: true }) },
   HOLD_KEYS: {} as never,
-  SITE_FORM_INBOX: "inbox@demo.example", ...over });
+  SITE_FORM_INBOX: "inbox@demo.example", LAUNCH_TEST: "k1", ...over });
 const through = (e: Env): Http => async (r) => {
   const res = await worker.fetch(new Request(r.url, { method: r.method,
     headers: r.headers }), e);
   return { status: res.status, headers: {},
     body: new Uint8Array(await res.arrayBuffer()) };
 };
-const faults = (e: Env) => formServerFaults(through(e),
-  "https://demo.example", ["/api/forms/contact"]);
+const faults = (e: Env, key: string | undefined = "k1") =>
+  formServerFaults(through(e), "https://demo.example",
+    ["/api/forms/contact"], key);
 
 describe("the form server answers before a site goes live", () => {
   it("finds the forms of a build", () => {
@@ -57,6 +58,10 @@ describe("the form server answers before a site goes live", () => {
   ])("is not ready: %s", async (_n, over, word) => {
     expect((await faults(env(over as Partial<Env>))).join())
       .toContain(word);
+  });
+  it("tells a caller without the secret no reason", async () => {
+    expect(await faults(env({ COUNTS: COUNTS(undefined) }), ""))
+      .toEqual(["https://demo.example/api/forms/contact is not ready"]);
   });
   it("is not fooled by a host that answers everything", async () => {
     const http: Http = async () => ({ status: 200, headers: {},

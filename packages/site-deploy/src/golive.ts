@@ -10,7 +10,7 @@ import { type DeployOptions, type HostRef, withHost } from "./credential";
 import { type Http, text } from "./http";
 import { type BuildFolder, writeBuild } from "./build-folder";
 import { formActions, formServerFaults } from "./form-server";
-import { checkRelease, hashOf, type ReleaseRecord } from "./release";
+import { checkRelease, fingerprintOf, type ReleaseRecord } from "./release";
 
 // "seo-geo" is the owner's SEO and GEO blacklist as gates (4tc): the
 // caller runs tools/check-seo-geo.mjs over the built files and passes
@@ -64,6 +64,9 @@ export type GoLiveInput = {
   /** Where the site's server part answers before the switch; needed
    * when the build has a form. */
   formServer?: string;
+  /** The launch's secret: with it the server part says why it is not
+   * ready. */
+  formKey?: string;
   /** Where the live check finds the built files (LEDGER 4lo). */
   build?: BuildFolder;
   watch?: { minutes: number; everyMinutes: number;
@@ -96,7 +99,7 @@ export function freeChecks(i: GoLiveInput): Answer {
   if (!i.stagingProved) return refuse("staging-not-proved", "staging was "
     + "not read as a visitor and a crawler would", "retry");
   const r = checkRelease(i.release, "publish-page-or-site-change",
-    hashOf(i.files.map((f) => [f.path, f.bytes.length])));
+    fingerprintOf(i.files));
   if (!r.ok) return r;
   if (!isFresh(i.record, i.now)) return refuse("restore-point-stale",
     "retake the live restore point: it must be under an hour old", "retry");
@@ -137,7 +140,8 @@ async function formCheck(http: Http, i: GoLiveInput, forms: string[]):
   if (!forms.length) return ok({});
   if (!i.formServer) return refuse("not-connected", "the site has a form "
     + "and no address of its server part was given", "client");
-  const bad = await formServerFaults(http, i.formServer, forms);
+  const bad = await formServerFaults(http, i.formServer, forms,
+    i.formKey);
   return bad.length ? refuse("not-connected", bad.join("; "), "retry")
     : ok({});
 }
@@ -154,7 +158,7 @@ export async function goLive(
     const d = await a.deploy(i.files, "live");
     const bad = [...await smokeTest(o.http, i.smoke),
       // the live address must reach the same handler
-      ...await formServerFaults(o.http, i.smoke.base, forms),
+      ...await formServerFaults(o.http, i.smoke.base, forms, i.formKey),
       ...await watchLive(i, o.http)];
     if (bad.length) return putBack(a, i, d, bad);
     if (i.build) writeBuild(i.build, i.files);

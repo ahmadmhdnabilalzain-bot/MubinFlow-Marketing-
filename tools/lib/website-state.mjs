@@ -6,6 +6,7 @@ import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
+import { launchDue, launchRound, LIVE } from './site-launch-due.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
 import { readText } from './read-text.mjs';
@@ -26,6 +27,11 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
  * moves (pick, motion choice, payment, approval) named as steps. */
 export function stateOf(order, floorReady = true) {
   const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
+  // staging and live are coded steps of the order (W-GO-LIVE); a new
+  // build of a live site goes the same way
+  const due = launchDue(order);
+  if (due) return { step: due, round: launchRound(order),
+    ahead: due === LIVE ? [] : ['approve', 'hosting', LIVE] };
   if (order.live === true) return { step: 'done', done: true };
   const flow = nextStep(order, floorReady, doc).step;
   const signed = list(order.signed);
