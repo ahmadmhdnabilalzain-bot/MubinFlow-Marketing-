@@ -1,0 +1,41 @@
+// The creative director's sign-off of a concept the director's review has
+// approved, filed by the flow's own `step` with no hand in between
+// (LEDGER 4ld, 4yg). A missing, held or changes-asked review signs
+// nothing (4ua): the order waits and says why.
+import fs from 'node:fs';
+import path from 'node:path';
+import { docsDir, readOrder } from './card-record.mjs';
+import { verdictOf } from './make-rules.mjs';
+import { directorSignOff } from './visual-flow-make.mjs';
+
+const ART = 'website-concept';
+const fail = (code, message) => ({ ok: false, code, message });
+const textOf = (f) => (f && fs.existsSync(f)
+  ? fs.readFileSync(f, 'utf8') : '');
+
+/** The concept's make record still waiting for its signature, or null. */
+export const unsigned = (order) => ((order.signed ?? []).includes(ART)
+  ? null : (order.records ?? []).find((r) => r.artifact === ART
+    && r.kind === 'make') ?? null);
+
+export async function signConcept({ file, flow }) {
+  const order = readOrder(file);
+  if ((order.signed ?? []).includes(ART)) return { ok: true };
+  const made = unsigned(order);
+  const review = textOf(made?.reviewFile);
+  const verdict = verdictOf(review.split('\n---\n\nFiles sent')[0].trim());
+  if (verdict !== 'approved') {
+    return fail('not-connected', `${ART}: waits for the creative `
+      + `director's approved review (verdict: ${verdict ?? 'none'})`);
+  }
+  const doc = path.resolve(made.files[0]);
+  const { version } = JSON.parse(textOf(doc)).envelope;
+  const recFile = path.join(docsDir(file), `${ART}-sign-off.json`);
+  fs.writeFileSync(recFile, JSON.stringify(directorSignOff(order, made, {
+    version, model: /^Model: (\S+)\s*$/m.exec(review)?.[1] }), null, 2));
+  process.exitCode = 0;
+  await flow.main(['step', file, recFile, '--doc', doc]);
+  process.exitCode = 0;
+  return (readOrder(file).signed ?? []).includes(ART) ? { ok: true }
+    : fail('failed', `${ART}: the flow refused the director's sign-off`);
+}
