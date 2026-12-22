@@ -23,7 +23,10 @@ export function standInSeat(log, dieAt = null) {
     if (step === 'headline-ar') return json({ arabic: AR });
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
-    if (step === 'first-screen-ar') return json(screenAr(task));
+    if (step.startsWith('legal-fix-')) return json(cutSaid(task));
+    if (/^(first-screen|contact-form)-ar$/.test(step)) {
+      return json(screenAr(task));
+    }
     if (step.startsWith('turns-')) return json(turnsSaid(step, task));
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
@@ -120,3 +123,12 @@ export function reviewingSession(client, now, log) {
     return END;
   } };
 }
+
+/** The cuts a writer makes in the legal sentences of the proof order. */
+const CUTS = [[', payslip, salary file', ''], [', such as the Wage '
+  + 'Protection System, end-of-service pay or e-invoicing', ''],
+[', tax or payroll', ' or tax'], [' وقسيمة الراتب وملف الرواتب', ''],
+['، مثل نظام حماية الأجور أو مكافأة نهاية الخدمة أو الفوترة الإلكترونية', '']];
+const cutSaid = (task) => ({ to: CUTS.reduce((s, [a, b]) => s.replace(a, b),
+  JSON.parse(task.slice(task.indexOf('{'), task.indexOf('}') + 1))
+    .sentence) });

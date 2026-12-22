@@ -1,0 +1,49 @@
+// website-copy holds every word of the contact form in both languages,
+// promises no reply time, and a copy without them is refused.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  contactFormDraft, formEnglish, formFaults,
+} from './lib/site-contact-form.mjs';
+
+const facts = (privacy, pages = ['Home', 'Contact']) => ({ pages,
+  legal: { privacy: { en: privacy } }, bans: [], forbidden: [], live: [],
+  notLive: [], rivals: [] });
+const TICK = 'You agree to that transfer when you tick the box.';
+const seat = (ar) => async ({ task }) => JSON.stringify({ lines: JSON
+  .parse(task.slice(task.indexOf('[{'), task.indexOf('}]') + 2))
+  .map(({ id }) => ({ id, ar: ar(id) })) });
+const ctx = (ar) => ({ seat: seat(ar),
+  cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'form-')) });
+const word = () => 'أرسلوا طلبكم';
+
+test('the words follow the signed facts and name no time', async () => {
+  const en = formEnglish(facts(TICK));
+  assert.match(en.consent, /outside the UAE/);
+  assert.doesNotMatch(formEnglish(facts('')).consent, /outside/);
+  assert.equal(en.inquiry, 'Enquiry');
+  assert.doesNotMatch(Object.values(en).join(' '),
+    /inquir|within|hours?\b|days?\b|shortly|soon/i);
+});
+
+test('every word comes back in both languages', async () => {
+  const f = facts(TICK);
+  const draft = await contactFormDraft(ctx(word), f);
+  const form = draft.build(draft.group.lines);
+  assert.deepEqual(Object.keys(form), Object.keys(formEnglish(f)));
+  assert.deepEqual(formFaults(f, { contactForm: form }), []);
+});
+
+test('a missing word or form is refused', () => {
+  const f = facts(TICK);
+  assert.match(formFaults(f, {})[0], /contact form has no words/);
+  assert.deepEqual(formFaults(facts(TICK, ['Home']), {}), []);
+});
+
+test('an Arabic reply time is refused', async () => {
+  await assert.rejects(contactFormDraft(ctx((id) => (id === 'success'
+    ? 'نرد خلال يوم' : word())), facts(TICK)), /reply time/);
+});
