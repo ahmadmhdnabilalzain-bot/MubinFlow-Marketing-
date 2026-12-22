@@ -1,0 +1,136 @@
+// LEDGER 4zi: a people picture is a photographer's brief, made from the
+// person's sheet, 2K when final, judged by crops, and shown only when it
+// reads as photographed. No model is called.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BRIEF, kindOfPicture, writeTask } from './lib/people-brief.mjs';
+import { cropsOf, judgePeople } from './lib/people-judge.mjs';
+import { shootJudged } from './lib/people-shoot.mjs';
+import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
+  './lib/social-people.mjs';
+import { openGate } from './lib/pre-make.mjs';
+import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
+import { falDoor } from './lib/people-door.mjs';
+import { personOnFile } from './lib/people-cast.mjs';
+
+const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
+  .character;
+
+test('the words are a photographer\'s, the safety rules stay', () => {
+  const p = peoplePrompt({ character: who, scene: 'A baker lifts a tray' });
+  assert.doesNotMatch(p.prompt, /AI character/i);
+  assert.match(p.prompt, /invented adult, nobody known, dressed modestly/);
+  assert.match(sceneFaults('a child at the desk').join(), /adults only/);
+  assert.match(sceneFaults('she looks like a famous actress').join(),
+    /real person/);
+  assert.match(BRIEF, /light source/);
+  assert.match(writeTask('A desk'), /well-shot film/);
+  assert.match(writeTask('A desk'), /pores, fine lines/);
+  assert.equal(kindOfPicture('talking to the camera'), 'phone');
+});
+
+test('every frame follows an accepted person, never a scene', async () => {
+  const refs = [];
+  const set = await makePeopleSet({ character: who, scenes: ['a desk',
+    'a counter'], make: async () => assert.fail('no frame without sheet'),
+  person: async () => ({ refs: [{ bytes: Buffer.from('face') }] }),
+  edit: async (a) => { refs.push(a.refs.length);
+    return { bytes: Buffer.from('frame') }; } });
+  assert.deepEqual(refs, [0, 0]);
+  assert.equal(set.frames.length, 2);
+});
+
+const takes = (verdicts) => {
+  const turns = [];
+  const make = (turn) => async () => (turns.push(turn),
+    { bytes: Buffer.from(turn), costUsd: 1 });
+  return { turns, ports: { first: make('first'), change: make('change'),
+    fresh: make('fresh'), faceless: make('faceless'),
+    judge: async () => ({ believed: verdicts.shift(), change: 'pores' }) } };
+};
+
+test('a no is changed twice, then a fresh moment, then no faces',
+  async () => {
+    const t = takes([false, false, false, false, true]);
+    const got = await shootJudged(t.ports);
+    assert.deepEqual(t.turns, ['first', 'change', 'change', 'fresh',
+      'faceless']);
+    assert.equal(got.faceless, true);
+    assert.equal(got.costUsd, 5);
+  });
+
+test('what still looks made is never handed back', async () => {
+  const t = takes([false, false, false, false, false]);
+  await assert.rejects(shootJudged(t.ports), /no take reads/);
+});
+
+test('the judge sees crops at full size and the tells', async () => {
+  const png = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i',
+    'testsrc=size=400x500', '-frames:v', '1', '-f', 'image2pipe', '-c:v',
+    'png', '-']).stdout;
+  const box = { what: 'face', x: 0.1, y: 0.1, w: 0.2, h: 0.2 };
+  assert.equal(cropsOf(png, [box]).length, 1);
+  const seen = [];
+  const v = await judgePeople({ bytes: png, models: { find: 'a',
+    judge: 'b' }, ask: async (c) => { seen.push(c);
+    return { text: c.step === 'locate' ? JSON.stringify({ boxes: [box] })
+      : '{"believed":false,"tells":[{"where":"face","tell":"waxy"}]}' }; } });
+  assert.equal(seen[1].files.length, 2);
+  assert.match(seen[1].task, /CRAFT picture-judge/);
+  assert.equal(v.change, 'face: waxy');
+});
+
+const PNG = Buffer.from('p');
+function testDoor(dir, sizes, verdict = true) {
+  const model = fakeModel({});
+  return falDoor({ job: 'INT-people', dir, check: {},
+    media: { makeUpload: (_k, label) => ({ label }),
+      planFalEndpoint: (_e, body) => (sizes.push(body.resolution), {}) },
+    config: config(false), premake: openGate(),
+    judge: async () => ({ believed: verdict, tells: [], change: 'x' }),
+    ask: (c) => model({ ...c, segments: [...String(c.carried).matchAll(
+      /## segment (\S+)/g)].map((m) => ({ id: m[1] })) }),
+    run: async () => ({ ok: true, files: [PNG], cost: 1 }) });
+}
+
+test('a scene of a person with nobody accepted on file is refused',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+    const sizes = [];
+    const door = testDoor(dir, sizes);
+    await assert.rejects(door.make({ prompt: 'a desk', ratio: '4:5' }),
+      /no accepted person on file/);
+    await assert.rejects(door.edit({ prompt: 'a desk', ratio: '4:5',
+      refs: [] }), /no accepted person on file/);
+    assert.deepEqual(sizes, [], 'nothing was rendered');
+    await assert.rejects(testDoor(dir, sizes, false).person(who),
+      /was not accepted/);
+    assert.equal(personOnFile(dir), null);
+    fs.rmSync(dir, { recursive: true });
+  });
+
+test('cast, views, file, scene: drafts small, finals 2K, kept',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+    const sizes = [];
+    const door = testDoor(dir, sizes);
+    const person = await door.person(who, 'a woman at a desk');
+    assert.equal(person.bible.who, 'woman');
+    assert.deepEqual(person.refs.map((r) => r.label), ['person-face',
+      'person-full']);
+    const renders = sizes.length;
+    await door.person(who);
+    assert.equal(sizes.length, renders, 'the person on file is reused');
+    const got = await door.make({ prompt: 'a desk', ratio: '4:5' });
+    assert.deepEqual(sizes.slice(-2), ['1K', '2K']);
+    const kept = JSON.parse(fs.readFileSync(path.join(dir, 'people',
+      `${got.record.id}.json`)));
+    assert.equal(kept.size, '2K');
+    assert.equal(kept.model, 'nano_banana_3');
+    assert.ok(kept.prompt && kept.verdict.believed);
+    fs.rmSync(dir, { recursive: true });
+  });

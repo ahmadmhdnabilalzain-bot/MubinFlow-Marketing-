@@ -134,7 +134,7 @@ export async function genFilmPorts(o) {
   };
   const planned = (op) => { if (op.ok === false) throw new Error(
     `plan refused: ${op.message}`); return op; };
-  const loop = async (kind, prompt, build) => {
+  const loop = async (kind, prompt, build, more = {}) => {
     if (o.via !== 'loop') return build(prompt);
     const { generateWith } = await import('./gen-loop-ports.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
@@ -143,7 +143,8 @@ export async function genFilmPorts(o) {
       service: 'social-content', root: o.jobsRoot },
     () => claudeAsk(c)));
     const r = await generateWith({ id: `${o.job}:${kind}`, kind,
-      service: 'social', madeBy: 'gateway', task: 'Write the full prompt '
+      service: 'social', madeBy: 'gateway', ...more,
+      task: 'Write the full prompt '
         + `of one ${kind}. Answer with the prompt only.\n\n${prompt}` },
     ask, { config: o.config, render: ({ plan }) => build(plan) });
     if (r.held) throw new Error('review held (4ts): the film is not made');
@@ -165,7 +166,7 @@ export async function genFilmPorts(o) {
       const op = planned(m.planFalEndpoint(NB3, { prompt: `${prompt} `
         + 'Editorial photograph, natural light, no text, no letters, no '
         + 'logos, no people\'s faces.', aspect_ratio: ratio,
-      resolution: '1K', num_images: 1, output_format: 'png' },
+      resolution: '2K', num_images: 1, output_format: 'png' },
       { check, uploads: [] }));
       const got = await send('social-film-plate', op);
       return { bytes: Buffer.from(got.files[0]), standIn: false,
@@ -179,13 +180,13 @@ export async function genFilmPorts(o) {
       if (!p?.ok) throw new Error(p?.why ?? c.why);
       return loop('picture', `${p.prompt}${ONE_FACE}`, async (prompt) => {
         const op = planned(m.planFalEndpoint(NB3, { prompt,
-          aspect_ratio: '9:16', resolution: '1K', num_images: 1,
+          aspect_ratio: '9:16', resolution: '2K', num_images: 1,
           output_format: 'png' }, { check, uploads: [] }));
         const got = await send('social-film-speaker', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the speaker', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      });
+      }, { people: true });
     },
     async speech({ text, voice, language }) {
       const op = planned(m.planFalSpeech({ text, voice, language }));

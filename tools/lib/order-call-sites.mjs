@@ -110,7 +110,7 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/pool-exam-run.mjs',
     why: 'a pool exam case sits through the knowledge door; no order '
       + 'exists (4tz)' },
-  { file: 'tools/lib/social-people.mjs',
+  { file: 'tools/lib/people-door.mjs',
     why: 'the picture writer gets the prompt its caller built for one '
       + 'AI character; it is not given the order itself (4vy)' },
   { file: 'tools/lib/social-genfilm-ports.mjs',

@@ -789,7 +789,10 @@
    "prompt, and a realism check refuses people that look generated."
   ],
   "files": [
-   "tools/lib/social-people.mjs"
+   "tools/lib/social-people.mjs",
+   "tools/lib/people-door.mjs",
+   "tools/craft-handover.test.mjs",
+   "tools/people-picture.test.mjs"
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
