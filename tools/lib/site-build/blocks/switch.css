@@ -2,7 +2,7 @@
 .blk-switch .bk-switch{display:flex;flex-wrap:wrap;justify-content:center;
 gap:0;position:relative}
 .blk-switch input{position:absolute;width:44px;height:44px;margin:0;opacity:0;
-pointer-events:none}
+inset-inline-start:-200vw}
 .blk-switch label{min-height:60px;min-width:10rem;display:flex;
 align-items:center;justify-content:center;cursor:pointer;font-weight:600;
 padding:.5rem clamp(1.5rem,4vw,3.5rem);color:var(--muted);

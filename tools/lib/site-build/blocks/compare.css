@@ -40,5 +40,5 @@ font-weight:500;margin-block-end:.25rem}
 animation-timeline:view();animation-range:entry 0% cover 35%}
 .blk-compare .bk-shot img{animation:bk-zoom both linear;
 animation-timeline:view();animation-range:entry 0% cover 60%}}}
-@keyframes bk-slide{from{transform:translateX(calc(var(--dir) * 2.5rem))}}
+@keyframes bk-slide{from{transform:translateY(2rem)}}
 @keyframes bk-zoom{from{transform:scale(1.3)}}
