@@ -28,6 +28,9 @@ export function standInSeat(log, dieAt = null) {
       return json(screenAr(task));
     }
     if (step.startsWith('turns-')) return json(turnsSaid(step, task));
+    if (step.startsWith('route-')) return json(routesFor(task));
+    if (step.startsWith('gloss')) return json(glossSaid(task));
+    if (step.startsWith('revise-')) return json(revisedSaid(task));
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
       const home = page === 'Home';
@@ -90,6 +93,25 @@ const turnsSaid = (step, task) => ({ lines: JSON.parse(task.slice(
   ? { screen: l.screen, en: 'The team sees this work in one place.' }
   : { id: l.id, ar: 'ترون هذا العمل في مكان واحد.' })) });
 
+const block = (task, name) => JSON.parse(task.split(`[${name}]\n`)[1]
+  .split(`\n[END ${name}]`)[0]);
+
+/** A paid router reads each point; the stand-in places each on every
+ * part, so a rehearsal touches them all. */
+const routesFor = (task) => {
+  const parts = JSON.parse(task.split('\n')[0].replace('Parts: ', ''));
+  return { routes: block(task, 'POINTS').map(({ id }) =>
+    ({ point: id, parts })) };
+};
+
+const glossSaid = (task) => ({ glosses: JSON.parse(task.slice(
+  task.lastIndexOf('[{'))).map(({ key }) =>
+  ({ key, gloss: 'A fixture line standing in.' })) });
+
+/** A page comes back as it was, and no line is changed. */
+const revisedSaid = (task) => (task.includes('[PREVIOUS]')
+  ? block(task, 'PREVIOUS') : { lines: [] });
+
 const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])
   .map((p) => p.id);
 
@@ -99,23 +121,45 @@ const END = { reason: 'finished', turns: 1, costMicros: 0,
 const call = async (r, name, input) =>
   (await r.dispatch(name, input)).text;
 
+/** A long document is decided only once every part is read. */
+async function readAll(r, client, artifact) {
+  const text = await call(r, 'artifact_read', { client, artifact });
+  const names = [...new Set([...String(text).matchAll(
+    /"name":"(\w+)"/g)].map((m) => m[1]))];
+  const parts = [...['ledger', 'answers', 'reviews'].map((kind) =>
+    ({ kind })), ...names.map((n) => ({ kind: 'sections', names: [n] }))];
+  for (const part of parts) {
+    for (let page = 1, more = true; more; page += 1) {
+      const said = String(await call(r, 'artifact_read', { client, artifact,
+        part, ...(page > 1 ? { cursor: page } : {}) }));
+      more = Number(/"pages":(\d+)/.exec(said)?.[1] ?? 1) > page;
+    }
+  }
+}
+
 /** Reads the document, then records a review or passes it. */
 export function reviewingSession(client, now, log) {
   return { async run(r) {
     const names = r.tools.map((t) => t.name);
     const { artifact, version } = now;
     const ref = { artifact, version };
-    await call(r, 'artifact_read', { client, artifact });
+    if (!names.includes('signoff_decide')) {
+      await readAll(r, client, artifact);
+    }
     if (names.includes('signoff_decide')) {
       const { signs } = await import(
         './make-testkit.mjs');
       log.push(`sign ${artifact}`);
       // a reviewer's open notes are carried as open items
       return signs(client, artifact, 'pass', version,
-        openIds(now, 'marketing-strategist', 'note')).run(r);
+        ['marketing-strategist', 'arabic-editor', 'gulf-reader']
+          .flatMap((by) => openIds(now, by, 'note'))).run(r);
     }
     log.push(`review ${artifact}`);
-    const agent = artifact === 'website-brief' ? 'marketing-strategist' : '';
+    // each reader closes only its own points, in the order they read
+    const nth = log.filter((l) => l === `review ${artifact}`).length - 1;
+    const agent = { 'website-brief': ['marketing-strategist'],
+      'website-copy': ['arabic-editor', 'gulf-reader'] }[artifact]?.[nth] ?? '';
     const closes = openIds(now, agent).map((point) =>
       ({ point, how: 'fixed' }));
     await call(r, 'review_record', { client, ref, verdict: 'agree',

@@ -10,7 +10,8 @@ const ONE_ORDER = new RegExp('^(?:شاهد|اكتشف|اطلب|ابدأ|احجز
 /** A plural-of-address ending. */
 const PLURAL = /(?:وا|ون|ونه|ونها|كم|وه)$/;
 
-const words = (t) => String(t).replace(/[\u064B-\u065F.،!؟]/g, '')
+/** Vowel marks, stops and the direction mark are not words. */
+const words = (t) => String(t).replace(/[\u200F\u064B-\u065F.،!؟]/g, '')
   .split(/\s+/).filter(Boolean);
 const moved = (from, to) => from === to
   || (to.slice(0, 3) === from.slice(0, 3) && PLURAL.test(to));

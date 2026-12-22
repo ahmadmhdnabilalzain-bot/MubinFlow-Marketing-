@@ -59,7 +59,7 @@ export const RULES = [
     'tools/lib/site-legal-offer.mjs'],
   'verb forms, headings and claim words the site text checks look for; '
     + 'never shown'),
-  G('tools/lib/site-copy-doc.mjs', 'the Vision heading the writer is told '
+  G('tools/lib/site-copy-page.mjs', 'the Vision heading the writer is told '
     + 'to use: it goes through the page gate with its page on every order'),
   S('tools/lib/site-standins-testkit.mjs', 'stand-in writer of the tests'),
   G('tools/lib/site-sheet-lines.mjs', 'the brand sheet\'s Arabic lines: '
