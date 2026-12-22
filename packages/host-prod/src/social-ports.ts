@@ -11,7 +11,7 @@
 import { marketingChatKey } from "@payroll/contract";
 import { storeBriefConfirmed } from "@payroll/marketing-signup";
 import {
-  fileRecords, FIRST_DAY, recordsPorts, SPLIT, type ServiceRecords,
+  FIRST_DAY, recordsPorts, SPLIT, type ServiceRecords,
   type SocialFacts,
   type SocialOrderPorts, type SocialSeams,
 } from "@payroll/marketing-worker-service";
@@ -23,22 +23,16 @@ import {
 } from "./social-form";
 import { requestedLanguages }
   from "../../../tools/lib/social-languages.mjs";
-import path from "node:path";
 import { briefFacts, plain, socialRules, type FactsBody }
   from "./social-brief-facts";
 
 /** The service id of the content package at sign-up. */
 export const SOCIAL_SERVICE = "organic-social";
 
-type Env = Record<string, string | undefined>;
-
-/** Where the client's acts are: the folder the app writes them to
- * (the app's `social-view-node`), else the host's database. */
-export function socialActRecords(h: ProdHost, env: Env = process.env):
-ServiceRecords {
-  const f = env["MARKETING_SERVICE_FOLDER"] ?? env["MARKETING_RUN_FOLDER"];
-  return f ? fileRecords(path.join(f, "service"))
-    : pgRecords(h.db, h.time.iso);
+/** Where the client's acts are: the host's database, where the app on
+ * this host files them (its `host-prod.ts`), whatever folder is set. */
+export function socialActRecords(h: ProdHost): ServiceRecords {
+  return pgRecords(h.db, h.time.iso);
 }
 
 const off = (what: string) => async () => ({ ok: false as const,
@@ -136,12 +130,12 @@ type Wiring = SocialSeams & Partial<Pick<SocialOrderPorts, "orders"
 
 /** The production ports. `base` holds the seams (the runner's social
  * wiring), else none; `acts` and `settle` are over the act source. */
-export function socialBookPorts(h: ProdHost, base?: Wiring,
-  env: Env = process.env): SocialOrderPorts {
+export function socialBookPorts(h: ProdHost, base?: Wiring):
+SocialOrderPorts {
   const store = h.ports.store;
   const confirmed = storeBriefConfirmed(store);
   const seams: SocialSeams = base ?? NO_SEAMS;
-  const acts = recordsPorts(socialActRecords(h, env), seams);
+  const acts = recordsPorts(socialActRecords(h), seams);
   const orderOf = async (c: string, o: string) => {
     const r = await store.get(c, "signup-order", o);
     return r.ok && r.record.service === SOCIAL_SERVICE
@@ -179,7 +173,7 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
       const form = await readSocialForm(pgRecords(h.db, h.time.iso), c, o);
       // the first day and the video split: the form's, or a later
       // change the client made on the app (4wm, 4wn)
-      const ar = socialActRecords(h, env);
+      const ar = socialActRecords(h);
       const day = await ar.get<{ day: string }>(FIRST_DAY, `${c}/${o}`);
       const sp = await ar.get<{ motion: number; cinematic: number }>(SPLIT,
         `${c}/${o}`);

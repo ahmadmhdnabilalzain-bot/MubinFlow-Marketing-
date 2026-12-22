@@ -19,6 +19,7 @@ import { socialOf } from "./runner-wiring";
 import { adsDoorsOf } from "./ads-doors";
 import { registerSchedule } from "./schedule-doors";
 import { serviceHost, serviceJobs } from "./service-host";
+import { unitStopped } from "./stopped";
 
 const MIN = 60_000;
 
@@ -69,6 +70,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
     runWorker({ db: h.db, now, handlers: h.queue.handlers, id,
       slots: h.config.queue.slots, idleMs: h.config.queue.idleMs,
       budgetFallback: h.config.queue.dailyBudgetMicros,
+      onStopped: unitStopped(h),
       maySpend: spendGates(h.ports.store, now).unit,
       settings: h.queue.settings, beat: intervalBeat(h.db, now,
         h.queue.settings) }, signal),

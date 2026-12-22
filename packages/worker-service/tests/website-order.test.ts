@@ -95,7 +95,7 @@ describe("the website order job", () => {
     const { s, p, rec, notified } = rig(o);
     await s.tick();
     const m = await queuedMessages(rec, "demo-bakery");
-    expect(m.length).toBeGreaterThan(1);
+    expect(m.length).toBeGreaterThan(0);
     for (const x of m) {
       expect(plainProblems(x.en)).toEqual([]);
       expect(plainProblems(x.ar)).toEqual([]);
@@ -246,5 +246,32 @@ describe("the website order job", () => {
     expect(r?.ahead).toEqual([]);
     expect(o.ran).toEqual(["website-visuals", "website-build"]);
     await p.close();
+  });
+
+  it("an order held for our missing tool is told as waiting, never as "
+    + "started, and is taken up within a minute of the tool", async () => {
+    const o = stubOrder(["website-design"]);
+    let there = false;
+    o.ports.maySpend = async () => there ? { ok: true } : { ok: false,
+      reason: "missing-tool: this host lacks camel; website orders wait" };
+    const { s, rec, c } = rig(o);
+    await s.tick();
+    const said = async () => (await queuedMessages(rec, "demo-bakery"))
+      .map((x) => x.en).join("\n");
+    expect(await said()).not.toMatch(/working on/i);
+    expect(await said()).toMatch(/not under way yet/i);
+    there = true;
+    c.hours(1 / 60);
+    await s.tick();
+    expect(o.ran).toEqual(["website-design"]);
+    expect(await said()).toMatch(/now working on/i);
+  });
+
+  it("an unpaid step is never told as started", async () => {
+    const o = stubOrder(["website-design"], { spend: false });
+    const { s, rec } = rig(o);
+    await s.tick();
+    expect((await queuedMessages(rec, "demo-bakery")).map((x) => x.en)
+      .join()).not.toMatch(/working on/i);
   });
 });

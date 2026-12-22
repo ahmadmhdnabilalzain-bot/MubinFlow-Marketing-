@@ -339,6 +339,16 @@
    "needs-you-time": [
     "Your turn: please {step}. We carry on at once when you ",
     "reply, and expect to finish in {time}."
+   ],
+   "waiting-us": [
+    "Your order is waiting on our side, so work on this step is ",
+    "not under way yet. Our team is on it and you do not need to ",
+    "do anything. We will tell you when work starts."
+   ],
+   "looking-into-it": [
+    "Something on our side is holding your work. Our team is on it ",
+    "and you do not need to do anything. We will tell you when it ",
+    "carries on."
    ]
   },
   "delay": {
@@ -778,6 +788,36 @@
    ],
    "wrongMessage": [
     "Please write your message."
+   ]
+  },
+  "app-client-job": {
+   "held-step": [
+    "We are on it: this step is waiting on our side"
+   ],
+   "held-note": [
+    "Work on this step is not under way yet. Our team is on it, ",
+    "and you do not need to do anything."
+   ]
+  },
+  "app-client-chat": {
+   "answers-in": [
+    "Thank you. Your answers are in. We will tell you when work ",
+    "on your order starts."
+   ]
+  },
+  "app-setup": {
+   "start-label": [
+    "Start of the period"
+   ],
+   "days-label": [
+    "Number of days"
+   ],
+   "days-hint": [
+    "The two sums below are for these days. Leave 30 if you are not ",
+    "sure."
+   ],
+   "period-fixed": [
+    "Your current period starts on {start} and runs for {days} days."
    ]
   }
  }

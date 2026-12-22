@@ -42,6 +42,7 @@ own (its value); the part that uses it is "not connected" without it.
   check uses python3, and fails without CAMeL.
 - `CAMELTOOLS_DATA`: CAMeL's data folder. Without it: CAMeL has no data.
 - `LANGUAGETOOL_PORT`: port of LanguageTool on this machine. Without it: 8081.
+- `ARABIC_CAMEL_AT_ONCE`: Arabic word checks run at once. Without it: 1.
 - `LANGUAGETOOL_HEAP_MB`: memory limit of LanguageTool. Without it: 768 MB.
 - `MARKETING_BUILDS_DIR`: folder of the built sites. Without it: no live check
   and no zip delivery.

@@ -13,13 +13,15 @@ PASS the host runs one LanguageTool of its own
 PASS the payment of order smoke-b was taken while LanguageTool was down
 PASS order smoke-b waits: no step made
 PASS the team has an alert naming languagetool
+PASS its client is told it waits, never that work has started
 PASS the host started LanguageTool again
-  the order tries again 14 minutes from now (the retry of a waiting job); waiting
-PASS order smoke-b took its step once LanguageTool answered again
+PASS order smoke-b was taken up 50 s after LanguageTool answered again
+PASS order smoke-b took its step 51 s after LanguageTool answered again
 
 3. A second host over the same database and orders
 PASS host-b: health answers ok
   35 parts, 25 off or not connected: connector:meta, connector:tiktok, connector:youtube, connector:gbp, connector:linkedin, connector:snapchat, connector:x, vendor:public-provider, vendor:google, vendor:media:google, vendor:media:fal, vendor:media:elevenlabs, vendor:media:runpod, payments, email, whatsapp, vendor:model, finishing:blender, finishing:resolve, notifier, service-terms, site-host, site-integration, film, mail
+PASS the second host uses the LanguageTool already running
 PASS order smoke-c took its step
 PASS its records are filed once each
 PASS smoke-c made 5 model calls, as one order on one host did (5): no step ran twice
@@ -37,4 +39,5 @@ PASS work that came while the host was down (smoke-e) is taken up
 PASS the finished step of smoke-d was not made again
 PASS an idle host ends on SIGTERM
 PASS no step of any host failed (0 error lines)
+kept: /tmp/host-smoke-YIBwsy
 RESULT: all checks passed

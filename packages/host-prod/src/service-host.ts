@@ -11,11 +11,11 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { opened } from "./open-client";
-import { notOrdered, ordered } from "./ordered";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
+import { readBlocked, walkBlocked } from "./stopped";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -35,9 +35,9 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       if (!first.ok) return first;
       const open = await opened(h, r.client);
       if (!open.ok) return open;
-      if (!await ordered(h, r.client, r.period)) {
-        return { ok: false, message: notOrdered(r.period) };
-      }
+      // no scope stored: a run placed now could only fail
+      const stuck = await walkBlocked(h, r.client, r.period);
+      if (stuck) return { ok: false, message: stuck };
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
@@ -45,6 +45,7 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       return w.ok ? { ok: true, walk: w.walk }
         : { ok: false, message: w.message };
     },
+    unreadable: (client, why) => readBlocked(h, client, why),
     collect: async (client, period) => {
       const open = await opened(h, client);
       if (!open.ok) return;

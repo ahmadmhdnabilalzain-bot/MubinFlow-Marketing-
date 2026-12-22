@@ -17,6 +17,9 @@ export type OrderClock = {
   left: number;
   /** The step has run past its expected time. */
   slower: boolean;
+  /** Something on our side stops the step: the client is told we are
+   * on it, never that we are working. */
+  held?: true;
 };
 
 const AUTO = Object.keys(AUTO_STEPS);
@@ -56,8 +59,11 @@ export async function orderClockOf(records: ServiceRecords, client: string,
     || open.ahead!.includes(s)) : rest;
   const built = at >= FIRST_BUILD || (at < 0 && !EARLY.includes(open.step));
   const cur = at >= 0 ? minutesFor([open.step], table) : 0;
+  const held = !waiting && ["team", "owner"].includes(
+    open.waiting?.who ?? "");
   return { stage: built ? "building" : "designing", waiting,
     left: Math.max(0, Math.round(minutesFor(ahead, table)
-      - (waiting ? 0 : spent))),
-    slower: !waiting && at >= 0 && isSlow(spent, cur) };
+      - (waiting || held ? 0 : spent))),
+    slower: !waiting && !held && at >= 0 && isSlow(spent, cur),
+    ...(held ? { held: true as const } : {}) };
 }

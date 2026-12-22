@@ -154,7 +154,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   const built = await builtVersion(s, client, job);
   const now = new Date().toISOString();
   const node = await loadServer<typeof OrderNode>("order-clock-node.ts");
-  const order = await node.orderClockFor(client, now);
+  const order = await node.orderClockFor(client, now, k.records);
   const facts = { ...prog.facts, built: built > 0,
     buildStarted: order?.stage === "building" };
   return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,

@@ -13,8 +13,7 @@ describe("the trend watch and the rivals' study", () => {
     const h = await host(db);
     const a: any = await serviceJobs(h).startTrendWatch(CLIENT,
       "2026-12-07");
-    expect(a).toMatchObject({ ok: true,
-      note: "gap: no order for 2026-12-07-1d yet" });
+    expect(a).toMatchObject({ ok: false, code: "not-connected" });
     expect(await runs(db)).toHaveLength(0);
     await h.close();
   });

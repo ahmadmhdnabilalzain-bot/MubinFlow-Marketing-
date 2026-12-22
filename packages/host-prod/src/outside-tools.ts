@@ -5,9 +5,22 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { ProdHost } from "./build";
+import { pgRecords } from "./kv";
 
 export type HoldHost = { time: Pick<ProdHost["time"], "iso">;
-  alerts: Pick<ProdHost["alerts"], "book"> };
+  alerts: Pick<ProdHost["alerts"], "book">; db?: ProdHost["db"] };
+
+/** Whose orders are held now, so the step of every minute asks again;
+ * each service's hold is its own. */
+async function noteHeld(h: HoldHost, client: string, service: string,
+  waits: boolean) {
+  if (!h.db) return;
+  const r = pgRecords(h.db, h.time.iso), key = `${client}/${service}`;
+  const was = await r.get<{ waits: boolean }>("tool-wait", key);
+  if ((was?.waits ?? false) !== waits) {
+    await r.put("tool-wait", key, { waits });
+  }
+}
 type Env = Record<string, string | undefined>;
 type Missing = (env: Env) => Promise<{ tool: string }[]>;
 
@@ -51,8 +64,10 @@ Promise<string[]> }>(h: HoldHost, service: string, port: P,
   env: Env = process.env, missing?: Missing): P {
   return { ...port, orders: async (c: string) => {
     const list = await port.orders(c);
-    if (list.length === 0) return list;
-    return await toolsHold(h, service, env, missing) ? [] : list;
+    const held = list.length > 0
+      && await toolsHold(h, service, env, missing) !== null;
+    await noteHeld(h, c, service, held);
+    return held ? [] : list;
   } };
 }
 

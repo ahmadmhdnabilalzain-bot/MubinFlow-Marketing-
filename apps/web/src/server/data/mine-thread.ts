@@ -115,7 +115,7 @@ async function gather(k: HostKit, seat: Seat, client: string,
     if (a.ok) adjust.push({ job, turns: a.record.turns,
       open: await adjustOpen(k, client, job) });
   }
-  const svc = (await serviceMessages(client)).map((x): Said => ({
+  const svc = (await serviceMessages(client, k.records)).map((x): Said => ({
     id: `svc/${x.key}`, reason: x.key.endsWith("/delivery") ? "delivery"
       : x.kind, text: { en: x.en, ar: x.ar }, at: x.at,
     direction: "out", ...(x.link ? { link: x.link } : {}),

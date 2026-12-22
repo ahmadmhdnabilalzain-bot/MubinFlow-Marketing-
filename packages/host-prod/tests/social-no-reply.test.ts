@@ -3,12 +3,13 @@
 // a reply step or a reply door is ever added to the content order:
 // the door list of the ports it is given, the calls it makes while a
 // whole order runs, and the words of its own sources.
+import { pgRecords } from "../src/kv";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  fileRecords, JOBS, recordSocialAct, socialOrderJobs, type SocialPiece,
+  JOBS, recordSocialAct, socialOrderJobs, type SocialPiece,
   type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import { jobsEnv } from "../src/runner-steps";
@@ -118,7 +119,7 @@ describe("SOC-22: a whole order never reads or answers the public",
       const tick = (at: string) => socialOrderJobs(
         { ...env, ports } as never, job, CLIENT, at, "Asia/Dubai");
       await tick(iso(0));
-      const recs = fileRecords(path.join(FOLDER, "service"));
+      const recs = pgRecords(w.h.db, w.h.time.iso);
       for (let i = 1; i <= 12; i++) {
         await recordSocialAct(recs, CLIENT, w.order,
           { piece: `p${i}`, kind: "approve" }, iso(1));

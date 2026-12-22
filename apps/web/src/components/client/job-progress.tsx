@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { Card, CardHeader } from "../app";
+import { appLine } from "../../lib/app-lines";
 import { cn } from "../../lib/cn";
 import { minutesWords, type Progress } from "../../lib/job-clock";
 import type { Stage, StageRow } from "../../lib/job-stage";
@@ -12,14 +13,18 @@ import { AutoRefresh } from "./auto-refresh";
 export async function JobProgress({ rows, progress, paid }:
   { rows: StageRow[]; progress: Progress; paid: boolean }) {
   const t = await getTranslations("me.jobProgress");
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const held = (k: string) => appLine("app-client-job", k, lang);
   const running = progress.current !== "ready"
     && progress.current !== "live" && paid;
   const note = (s: Stage) => s === "paid" && !paid ? t("note.paid")
-    : t(`note.${s}` as never);
+    : progress.held && paid ? <span dir="auto">{held("held-note")}</span>
+      : t(`note.${s}` as never);
   return <Card data-testid="progress">
     <CardHeader level={2} title={t("title")} />
     {running ? <AutoRefresh seconds={5} /> : null}
-    <Bar p={progress} t={t as never} />
+    <Bar p={progress} t={t as never}
+      held={progress.held && paid ? held("held-step") : null} />
     <ol className="m-0 list-none p-0">{rows.map((r, i) =>
       <li key={r.stage} data-testid="stage" data-stage={r.stage}
         data-state={r.state}
@@ -54,15 +59,17 @@ type T = (k: string, v?: Record<string, string | number>) => string;
 /** The bar: the step in plain words, steps done of total, the time
  * left in minutes or hours. A step that runs long is never a failure:
  * the client reads that it takes a little longer. */
-function Bar({ p, t }: { p: Progress; t: T }) {
+function Bar({ p, t, held }:
+  { p: Progress; t: T; held: string | null }) {
   const w = minutesWords(p.left);
   const left = p.current === "live" || p.current === "ready"
-    || p.waiting ? null : p.slower || p.left === 0 ? t("slower")
+    || p.waiting || held ? null : p.slower || p.left === 0 ? t("slower")
       : w.hours === 0 ? t("leftMinutes", { n: w.minutes })
         : t("leftHours", { h: w.hours, m: w.minutes });
   return <div data-testid="bar" className="mb-4 grid gap-1.5">
     <p className="app-t-label m-0" data-testid="bar-step">
-      {p.waiting ? t("yourTurn") : t(`doing.${p.current}`)}</p>
+      {p.waiting ? t("yourTurn") : held
+        ? <span dir="auto">{held}</span> : t(`doing.${p.current}`)}</p>
     <div role="progressbar" aria-valuemin={0} aria-valuemax={100}
       aria-valuenow={p.percent} aria-label={t("title")}
       className="h-2 overflow-hidden rounded-full bg-app-line-strong">

@@ -17,7 +17,8 @@ Promise<number> {
   const free = o.slots - busy;
   if (free <= 0) return 0;
   const units = await claim(o.db, o.now, o.id, free,
-    o.settings ?? QUEUE_DEFAULTS);
+    o.settings ?? QUEUE_DEFAULTS,
+    async (u) => o.onStopped?.(u, "lease-lost"));
   await Promise.all(units.map(async (u) => {
     const how = await execute(o, u);
     o.onDone?.(u.kind, u.client, how);

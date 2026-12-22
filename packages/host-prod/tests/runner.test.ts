@@ -82,6 +82,7 @@ describe("three days of the clock's work, by two runners", () => {
       const stepsB = runnerSteps(w.b, w.wiring(w.b), "b");
       const sched = (ss: RunnerStep[]) => ss.map((s) => s.id);
       expect(sched(stepsA)).toEqual(["scheduler", "paid", "jobs",
+        "tool-wait",
         "lessons-export", "site-bar", "delivery", "mail-outbox",
         "renewal-notice", "notify-watch"]);
       let liveAt = 0;
