@@ -3,6 +3,7 @@
 import { describe, expect, test } from "vitest";
 import { goLiveSite, rollbackSite, stageSite, type LiveInput, type Site }
   from "../src/launch";
+import { fingerprintOf, inboxPrint } from "../src/release";
 import { fakeCloudflare } from "./fake-cloudflare";
 import { approvalOf, build, STAGING_ENV, store, tools }
   from "./launch-site";
@@ -77,5 +78,39 @@ describe("an approval covers the form's settings", () => {
     expect(liveWorker()).toContain("cakes");
     expect(liveWorker()).not.toContain("bread");
     expect(JSON.stringify(box.state)).not.toContain(KEY);
+  });
+});
+
+// approved with one inbox named (or none), launched with another
+const shownWith = (inbox: string | null) => ({
+  fingerprint: fingerprintOf(first.files, first.config, inbox),
+  inbox: inboxPrint(inbox), at: new Date().toISOString() });
+
+describe("an approval covers the form's inbox", () => {
+  test.each([["changed", "old@demo.example", /changed since/],
+    ["unknown then", null, /not known when you approved/]])(
+    "an inbox %s asks again, in words without the address",
+    async (_n, then, words) => {
+      const before = cf.calls.length;
+      const r = await goLiveSite(input(first, "1",
+        { approved: shownWith(then), inbox: "new@demo.example" }));
+      expect(r).toMatchObject({ code: "release-missing", next: "client",
+        message: expect.stringMatching(words) });
+      expect(JSON.stringify(r)).not.toContain("@");
+      expect(cf.calls).toHaveLength(before);
+    });
+
+  test("no inbox at approval or at launch waits and says so",
+    async () => {
+      expect(await goLiveSite(input(first, "1",
+        { approved: shownWith(null), inbox: undefined, save: () => {},
+          state: { staging: { stamp: "1", url: "u", at: "t", fingerprint:
+            fingerprintOf(first.files, first.config) } } })))
+        .toMatchObject({ code: "not-connected",
+          message: expect.stringContaining("inbox is not set") });
+    });
+
+  test("the launch state holds no address", () => {
+    expect(JSON.stringify(box.state)).not.toContain("@demo.example");
   });
 });

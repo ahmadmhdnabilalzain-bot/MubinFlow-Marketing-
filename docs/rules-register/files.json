@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -35733,6 +35733,21 @@
    "kinds": "website",
    "words": [
     "// step, never a throw."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/fingerprint.mjs",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "/** The inbox the form mails to, as a hash: it is never ",
+    "kept or printed ⏎ // never the client's choice."
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -27,7 +27,8 @@ export {
 export type { Change, DnsProvider, DnsRecord, Plan, Snapshot } from "./dns";
 export { cloudflareDns } from "./cloudflare-dns";
 export { NEVER_TOUCHED, registrarSteps } from "./registrar";
-export { checkRelease, fingerprintOf, hashOf } from "./release";
+export { checkRelease, fingerprintOf, hashOf, inboxPrint }
+  from "./release";
 export type { ReleaseRecord } from "./release";
 export {
   freeChecks, goLive, PRE_LAUNCH, preLaunchGate, smokeTest,

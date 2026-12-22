@@ -50,7 +50,11 @@ settings put back; the approval is one of the folder alone:
 3b: site-live -> site launch: the client has not approved this exact site and
         its contact form settings: ask them to approve it again
     live address: no site
-the recorded approval is back:
+the host inbox changed after the approval:
+3c: site-live -> site launch: the contact form's inbox changed since you
+        approved: please approve it again
+    live address: no site
+the recorded approval and inbox are back:
 4 DNS set, hourly job not yet run: site-live -> site launch:
         https://mf-mf-demo-1-form.team.workers.dev/api/forms/contact is not
         ready: schedule (the hourly run has not happened)
@@ -75,4 +79,5 @@ form product on the live Worker after the roll back: cakes
 mail sent by the launch checks: 0
 team notices: 1
     site-live: /ar/contact/ answered 500
+an inbox address on the order file or in this record: false
 a token on the order file: false

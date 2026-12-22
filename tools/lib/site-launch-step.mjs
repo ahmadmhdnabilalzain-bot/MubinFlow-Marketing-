@@ -9,6 +9,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
+import { inboxOf } from './launch-print.mjs';
 import { BACK, LIVE, STAGING } from './site-launch-due.mjs';
 
 const pkg = (p) => import(new URL(`../../packages/site-deploy/src/${p}`,
@@ -68,7 +69,8 @@ async function stage(ctx, at) {
 /** What the client approved, as recorded then. A record without the
  * fingerprint covers no form settings, so it approves nothing. */
 const approvalOf = (order) => order.approved?.fingerprint
-  ? { fingerprint: order.approved.fingerprint, at: order.approved.at }
+  ? { fingerprint: order.approved.fingerprint, at: order.approved.at,
+    inbox: order.approved.inbox }
   : undefined;
 
 const hostOf = (order) => ({ client: order.client,
@@ -98,7 +100,7 @@ async function live(ctx, at) {
   const r = await goLiveSite({ site: at.site, stamp: at.stamp,
     tools: toolsOf(deps), options: deps.options, host: hostOf(order),
     domain: order.hosting.domain, registrar: order.hosting.registrar,
-    inbox: order.hosting.inbox ?? env.SITE_FORM_INBOX,
+    inbox: inboxOf(order, env) ?? undefined,
     mailSending: env[SENDING] === 'on',
     approved: approvalOf(order),
     gates: `${at.stamp} filed through the flow's gates`,
@@ -151,7 +153,7 @@ export async function planStep({ file, jobNumber, env = process.env }) {
   const { planLaunch } = await pkg('launch/index.ts');
   return planLaunch({ job: jobNumber, env, hasForm: at.site.config !== null,
     domain: order.hosting?.domain, access: Boolean(order.hostAccess?.ref),
-    inbox: Boolean(order.hosting?.inbox ?? env.SITE_FORM_INBOX) });
+    inbox: Boolean(inboxOf(order, env)) });
 }
 
 /** For a release recorded without its form address. */

@@ -38,7 +38,7 @@ import { qualityOf, type BuildBody, type QaBody }
 import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
-import { buildGate } from "./build-gate";
+import { buildGate, shownLaunch } from "./build-gate";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
   now: () => new Date().toISOString(),
@@ -161,7 +161,9 @@ export async function jobView(k: HostKit, client: string, job: string,
     waiting }, order: pay.order ?? null, paid,
   hosting: h.ok ? h.record : null,
   rounds: rounds.ok ? rounds.records.map((r) => r.record) : [],
-  approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
+  approval: ap.ok ? ap.records.map((r) => r.record).sort((x, y) =>
+    x.version - y.version || x.at.localeCompare(y.at)).at(-1) ?? null : null,
+  shown: (await shownLaunch(client, job))?.fingerprint ?? null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
   // LEDGER 4qy: no new order is shown, priced or paid
@@ -226,9 +228,10 @@ export async function askChange(k: HostKit, seat: Seat, client: string,
     text(f, "request"));
 }
 
-/** The client's approval of the final version. */
+/** The client's approval of the final version. `posted` is what the page
+ * showed: it counts only if it is what stands now. */
 export async function approveFinal(k: HostKit, seat: Seat, client: string,
-  job: string) {
+  job: string, posted = "") {
   const d = await k.ports.store.list(client, "document", (x) =>
     x.jobNumber === job && x.envelope.artifact === "website-build");
   const version = d.ok ? d.records.reduce((m, x) =>
@@ -237,10 +240,17 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
     message: "there is no build to approve yet" };
   const held = await buildGate(k, client, job, version); // LEDGER 4qh
   if (held) return held;
+  const now = await shownLaunch(client, job);
+  if (now && posted !== now.fingerprint) {
+    return { ok: false as const, code: "approve-again", message: "the site "
+      + "changed since the page was opened: check it and approve again" };
+  }
   const env = envOf(k);
   return marketingFinalApproval(env, byClient(seat), { client,
     jobNumber: job, version, at: env.now(), approvedBy: {
       name: seat.signer.name, role: seat.signer.role },
+    ...(now ? { fingerprint: now.fingerprint,
+      ...(now.inbox ? { inbox: now.inbox } : {}) } : {}),
     proof: "the approve button on the job page" });
 }
 

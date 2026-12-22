@@ -82,6 +82,10 @@ export const MarketingFinalApproval = z.strictObject({
   version: z.number().int().min(1),
   approvedBy: z.strictObject({ name: text(1, 80), role: text(1, 120) }),
   at: Timestamp,
+  /** What the approve button's page showed: the hash of the built files,
+   * the form's settings and its inbox; and of the inbox alone. */
+  fingerprint: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  inbox: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   /** Where the approval was given: the chat message or the form. */
   proof: text(1, 300),
 });

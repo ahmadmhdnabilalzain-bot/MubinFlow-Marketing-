@@ -119,6 +119,12 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
     if (floor.length > 0) {
       return marketingRefuse("floor-gate", floor.join("; "));
     }
+    const had = await tx.list(a.client, "job-approval", (x) =>
+      x.jobNumber === a.jobNumber && x.version === a.version);
+    if (!had.ok) return had;
+    if (had.records.some((x) => x.record.fingerprint === a.fingerprint)) {
+      return marketingRefuse("exists", "this version is already approved");
+    }
     const put = await tx.create(a.client, "job-approval", a);
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: a.client,

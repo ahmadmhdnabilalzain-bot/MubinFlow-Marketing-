@@ -1,6 +1,6 @@
 // A made-up client's built site, in two languages with a contact page,
 // and what a launch of it is given. No real client, no real address.
-import { fingerprintOf } from "../src/release";
+import { fingerprintOf, inboxPrint } from "../src/release";
 import type { LaunchState, Site, Tools } from "../src/launch";
 // @ts-expect-error a flow tool in plain JavaScript
 import { headersFile } from "../../../tools/lib/site-headers.mjs";
@@ -48,6 +48,7 @@ export function store() {
   return box;
 }
 
+export const INBOX = "inbox@demo.example";
 export const approvalOf = (site: Site) => ({
-  fingerprint: fingerprintOf(site.files, site.config),
-  at: new Date().toISOString() });
+  fingerprint: fingerprintOf(site.files, site.config, INBOX),
+  inbox: inboxPrint(INBOX), at: new Date().toISOString() });

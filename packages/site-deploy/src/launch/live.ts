@@ -8,7 +8,7 @@ import { backUp, type BackupRecord } from "../backup";
 import { withAccount, type DeployOptions, type HostRef }
   from "../credential";
 import { goLive, type PreLaunch } from "../golive";
-import { fingerprintOf } from "../release";
+import { fingerprintOf, inboxPrint } from "../release";
 import { account, bindForm, ensureDomain, ensureProject, restoreWorker,
   workerUrl, workerVersion } from "./account";
 import { builtFor, formChecks, formOf, pageChecks } from "./checks";
@@ -25,7 +25,9 @@ export type LiveInput = { site: Site; tools: Tools; stamp: string;
   domain: string; registrar: string; inbox?: string | undefined;
   mailSending: boolean;
   /** The client's approval of the build and form settings. */
-  approved?: { fingerprint: string; at: string } | undefined;
+  approved?: { fingerprint: string; at: string;
+    /** The hash of the inbox named then; null: none was. */
+    inbox?: string | null | undefined } | undefined;
   /** How the build passed the flow's own gates. */
   gates: string;
   state: LaunchState; save(s: LaunchState): void };
@@ -38,14 +40,26 @@ const HOLD_MS = 6 * 3_600_000;
 type Made = { files: ReturnType<typeof forPages>; fingerprint: string;
   host: string; names: ReturnType<typeof namesOf> };
 
+/** Why the approval on record does not cover what would go up now. */
+function unapproved(i: LiveInput): string {
+  const was = i.approved?.inbox ?? null;
+  if (i.approved && i.site.config && was !== inboxPrint(i.inbox)) {
+    return "the contact form's inbox " + (was ? "changed since you "
+      + "approved" : "was not known when you approved")
+      + ": please approve it again";
+  }
+  return "the client has not approved this exact site and its contact "
+    + "form settings: ask them to approve it again";
+}
+
 /** Everything that can be refused without a call. */
 function free(i: LiveInput, fingerprint: string, host: string | undefined):
   Refusal | null {
   // asked first: a change after approval is the client's to approve
   if (i.approved?.fingerprint !== fingerprint) return stop(
-    "release-missing", "the client has not approved this exact site and "
-    + "its contact form settings: ask them to approve it again", "client");
-  if (i.state.staging?.fingerprint !== fingerprint) return stop(
+    "release-missing", unapproved(i), "client");
+  if (i.state.staging?.fingerprint
+    !== fingerprintOf(i.site.files, i.site.config)) return stop(
     "staging-not-proved", "this build has not passed staging");
   const f = i.state.failed;
   if (f && f.fingerprint === fingerprint && f.n >= 2
@@ -130,8 +144,8 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
   const answer = await goLive(i.options, { host, files: m.files, backup,
     record, release: { classId: "publish-page-or-site-change",
       by: "client-owner", at: i.approved!.at,
-      planHash: fingerprintOf(m.files, i.site.config) },
-    config: i.site.config,
+      planHash: fingerprintOf(m.files, i.site.config, i.inbox) },
+    config: i.site.config, inbox: i.inbox ?? null,
     preLaunch: evidenceOf(i.site.files, i.state.staging!, i.gates,
       i.site.config !== null) as PreLaunch,
     stagingProved: true, now: i.tools.now(),
@@ -185,7 +199,7 @@ async function record(i: LiveInput, m: Made, deployId: string) {
 }
 
 export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
-  const fingerprint = fingerprintOf(i.site.files, i.site.config);
+  const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
   if (i.state.live?.fingerprint === fingerprint) {
     // the same files and settings, a later build number: done for it too
     if (i.state.live.stamp !== i.stamp) {

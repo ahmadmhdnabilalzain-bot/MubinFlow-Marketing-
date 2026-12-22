@@ -43,7 +43,8 @@ async function approval(s: Ops, c: string, job: string) {
   }
   const all = await s.list(c, "job-approval", (x) => x.jobNumber === job);
   const last = all.ok ? all.records.map((x) => x.record)
-    .sort((a, b) => a.version - b.version).at(-1) : undefined;
+    .sort((a, b) => a.version - b.version
+      || a.at.localeCompare(b.at)).at(-1) : undefined;
   if (!last) {
     return [...out, "the client has not approved the final version"];
   }

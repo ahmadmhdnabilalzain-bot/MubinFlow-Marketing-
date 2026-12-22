@@ -60,6 +60,8 @@ export type GoLiveInput = {
   host: HostRef; files: SiteFile[]; backup: Backup;
   /** The form's server settings released with the files; null: none. */
   config: string | null;
+  /** The inbox its form mails to, released with them. */
+  inbox?: string | null;
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
   now: number;
@@ -101,7 +103,7 @@ export function freeChecks(i: GoLiveInput): Answer {
   if (!i.stagingProved) return refuse("staging-not-proved", "staging was "
     + "not read as a visitor and a crawler would", "retry");
   const r = checkRelease(i.release, "publish-page-or-site-change",
-    fingerprintOf(i.files, i.config));
+    fingerprintOf(i.files, i.config, i.inbox ?? null));
   if (!r.ok) return r;
   if (!isFresh(i.record, i.now)) return refuse("restore-point-stale",
     "retake the live restore point: it must be under an hour old", "retry");
