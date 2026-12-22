@@ -3,7 +3,6 @@
 - Client: Zahra Home Furnishing (fictional)
 - Version: v1, 2026-12-10
 - Author: `generation-specialist`
-- Sign-off: `creative-director`, on the client's pick
 - Status: signed off
 - Built from: `concept-cards` v1 (signed off)
 

@@ -12,7 +12,6 @@ apply write "Not applicable:" and why.
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
 - Author: `generation-specialist`
-- Sign-off: `creative-director`, on the client's pick
 - Status: draft | signed off | superseded
 - Built from: `concept-cards` v<n> (signed off, required)
 

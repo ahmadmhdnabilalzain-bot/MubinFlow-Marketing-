@@ -1,5 +1,5 @@
 {
-  "note": "signOff null: none. consumers all: every agent. approval: org.json.",
+  "note": "signOff null: none. consumers all: everyone. approval: org.json.",
   "artifacts": [
     {
       "id": "proposal-draft",
@@ -978,7 +978,8 @@
       "stage": "production",
       "inProduct": true,
       "producer": "creative-director",
-      "signOff": "account-manager",
+      "signOff": null,
+      "settledBy": "client-pick",
       "consumers": [
         "generation-specialist",
         "account-manager"
@@ -990,7 +991,8 @@
       "stage": "production",
       "inProduct": true,
       "producer": "generation-specialist",
-      "signOff": "creative-director",
+      "signOff": null,
+      "settledBy": "client-pick",
       "consumers": [
         "creative-director",
         "account-manager"

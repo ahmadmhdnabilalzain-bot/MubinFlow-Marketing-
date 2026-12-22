@@ -546,15 +546,14 @@
   ]},
   {"file":
    "zahra-concept-cards.md",
-   "hash":"785d310cdc",
+   "hash":"861fda0dc7",
    "tags":[
-   "cards","client","account-manager","items","nothing","open","pick",
-   "priced"
+   "cards","client","items","nothing","open","priced","rooms","shown"
   ],"sections":[
    [1,1,"Concept cards (concept-cards)"],
-   [10,2,"Cards"],
-   [20,2,"Open items"],
-   [25,2,"Hand-off"]
+   [9,2,"Cards"],
+   [19,2,"Open items"],
+   [24,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -2611,10 +2610,9 @@
   ]},
   {"file":
    "concept-cards.md",
-   "hash":"53224ca7d9",
+   "hash":"d044642161",
    "tags":[
-   "card","client","picks","signed","client's","shown","account-manager",
-   "brief"
+   "card","client","picks","shown","signed","brief","checks","client's"
   ],"sections":[
    [1,1,"Template: concept-cards"]
   ]},

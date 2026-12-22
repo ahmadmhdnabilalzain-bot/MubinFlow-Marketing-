@@ -5,8 +5,7 @@
 // loses nothing and files nothing twice.
 import fs from "node:fs";
 import path from "node:path";
-import { MARKETING_ARTIFACTS, MarketingStoredDocument }
-  from "@payroll/contract";
+import { MarketingStoredDocument } from "@payroll/contract";
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 
@@ -60,21 +59,36 @@ function envelope(name: Name, client: string, date: string) {
     handOff: d.to.map((to) => ({ to, next: "takes the record on" })) };
 }
 
-/** Cards are settled by the client's own pick (LEDGER 4yg): the pick
- * itself files each record's sign-off under the catalogue's signer. */
-async function signPicked(h: ProdHost, client: string, job: string) {
+type Pick = { card?: string; by: string; at: string; words?: string };
+type Order = { job?: string; ownerPick?: Pick };
+
+/** The client's own act, as the record that settles both cards. */
+function proofOf(order: Order, pick: Pick) {
+  return { name: pick.by.slice(0, 80),
+    role: order.job === "client" ? "client" : "owner",
+    date: pick.at.slice(0, 10), proof: (`picked ${pick.card} at ${pick.at}`
+      + (pick.words ? `: "${pick.words}"` : "")).slice(0, 300) };
+}
+
+/** No seat signs a card record: the client's pick closes each one
+ * (LEDGER 4yg), with the pick itself as the proof. */
+async function closePicked(h: ProdHost, client: string, job: string,
+  orderFile: string) {
+  const order = readJson(orderFile) as Order;
+  const pick = order.ownerPick;
+  if (!pick?.card) return;
   const l = await h.ports.store.list(client, "document", (d) =>
     d.jobNumber === job && d.envelope.status === "in-review"
     && d.envelope.artifact in DOCS);
   if (!l.ok) throw new Error(`card records: ${l.message}`);
   for (const { record, version } of l.records) {
-    const signer = MARKETING_ARTIFACTS.find((a) =>
-      a.id === record.envelope.artifact)!.signOff!;
     const envelope = { ...record.envelope, status: "signed-off" as const,
-      signOff: { by: signer, date: h.time.iso().slice(0, 10) } };
-    const put = await h.ports.store.replace(client, "document",
-      { ...record, envelope }, version);
-    if (!put.ok) throw new Error(`card sign-off: ${put.message}`);
+      clientApproval: proofOf(order, pick) };
+    const next = MarketingStoredDocument.safeParse({ ...record, envelope });
+    if (!next.success) throw new Error(`card close: ${why(next)}`);
+    const put = await h.ports.store.replace(client, "document", next.data,
+      version);
+    if (!put.ok) throw new Error(`card close: ${put.message}`);
   }
 }
 
@@ -108,7 +122,5 @@ export async function fileCardDocs(h: ProdHost, client: string,
   for (const name of await missing(h, client, job, orderFile)) {
     await fileOne(h, client, job, docs, name);
   }
-  const pick = readJson(orderFile)["ownerPick"] as
-    { card?: string } | undefined;
-  if (pick?.card) await signPicked(h, client, job);
+  await closePicked(h, client, job, orderFile);
 }
