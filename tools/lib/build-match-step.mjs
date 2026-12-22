@@ -167,5 +167,10 @@ export async function buildMatchStep(ctx) {
     const again = await repair(ctx, entry.note);
     if (!again.ok) return { ...again, ...built };
     built = { rebuilt: true, ...(again.doc ? { doc: again.doc } : {}) };
+    // the same files again: comparing them would pay for the same answer
+    if (buildOf(readOrder(file), file)?.sha256 === entry.build?.sha256) {
+      return { ...give(file, `the repair built the same page, so our own `
+        + `page code is at fault: ${entry.note}`), ...built };
+    }
   }
 }

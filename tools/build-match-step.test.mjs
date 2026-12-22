@@ -214,3 +214,21 @@ test('the state names which build the comparison is of', () => {
   assert.equal(at([...base.records, { ...base.records[0],
     finished: 'b' }]).round, 2);
 });
+
+test('a repair that builds the same page stops unpaid: our own code',
+  async () => {
+    const w = world();
+    const asked = [];
+    const b = builder(w);
+    const same = async (ctx) => {
+      const made = await b.maker(ctx);
+      put(path.join(w.dir, 'build', 'index.html'), page(1));
+      return made;
+    };
+    const r = await run(w, { ask: seat(['differs'], asked) },
+      { ...b, maker: same });
+    assert.equal(asked.length, 1);
+    assert.equal(r.told, true);
+    assert.equal(r.rebuilt, true);
+    assert.match(r.message, /same page.*our own page code/);
+  });
