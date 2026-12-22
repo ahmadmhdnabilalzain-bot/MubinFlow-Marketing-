@@ -80,8 +80,8 @@
 //     records it done)
 //   node --import tsx tools/visual-flow.mjs approve <order.json>
 //     --version n   (the client's final approval, LEDGER 4lo)
-//   node tools/visual-flow.mjs build-match <order.json> <capture.png>
-//     --version n [--concept id] [--by owner --verdict match|differs]
+//   node tools/visual-flow.mjs build-match <order.json> --version n
+//     [--concept id] [--by owner --verdict match|differs]
 //     (LEDGER 4qh: the built page against the approved picture; the
 //     approve command is refused until it matches)
 //   node --import tsx tools/visual-flow.mjs live-check <order.json>
@@ -390,7 +390,7 @@ export async function main(argv) {
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
     'cards-preview', 'cards-expand', 'amend', 'material', 'screens',
-    'legal', 'spend',
+    'legal', 'spend', 'build-match',
     'stand-in', ...CLIENT_TALK,
     ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
@@ -432,7 +432,7 @@ export async function main(argv) {
     await ownerPickCommand(file, rec, opts, { read, write });
   }
   else if (cmd === 'build-match') {
-    await buildMatchCommand(file, rec, opts, { read, write });
+    await buildMatchCommand(file, opts, { read, write });
   }
   else if (cmd === 'owner-answer') {
     await ownerAnswerCommand(file, { ...opts, answers: rec }, { read, write });

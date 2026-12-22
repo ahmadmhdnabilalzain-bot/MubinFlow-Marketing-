@@ -96,7 +96,8 @@ export async function deliveryCommand(cmd, file, arg, opts) {
         : `RECORDED adjustment round ${r.round}`);
     } else if (cmd === 'approve') {
       // a concept binds the build (4qh)
-      const unmatched = buildMatchProblems(order, Number(opts.version));
+      const unmatched = buildMatchProblems(order, Number(opts.version),
+        path.resolve(file));
       if (unmatched.length > 0) {
         for (const x of unmatched) console.log(`REFUSED ${x}`);
         process.exitCode = 1;

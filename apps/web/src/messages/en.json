@@ -51,6 +51,7 @@
     "not-permitted": "That is not open to you.",
     "not-found": "We could not find that.",
     "other": "That did not go through. Try again, or ask us for help.",
+    "final-check": "We are finishing our final checks on this version. You can approve it shortly.",
     "hash-changed": "This changed since you looked. Please look again.",
     "action-closed": "This is already closed.",
     "not-asked": "We are not waiting on you for this.",

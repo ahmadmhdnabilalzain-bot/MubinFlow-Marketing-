@@ -1,14 +1,14 @@
-// `visual-flow.mjs build-match <order.json> <capture.png> --version n
-// [--concept id] [--by owner --verdict match|differs --note ..]`
-// (LEDGER 4qh): files one comparison of the built page's capture with
-// the picture the owner approved. A `differs` entry is filed too, and
-// keeps the final approval shut until a later one matches.
-import { compareBuild } from './build-match.mjs';
+// `visual-flow.mjs build-match <order.json> --version n [--concept id]
+// [--by owner --verdict match|differs --note ..]` (LEDGER 4qh):
+// captures the built page and files one comparison with the picture the
+// owner approved. A `differs` entry is filed too, and keeps the final
+// approval shut until a later one matches.
+import { compareBuild } from './build-match-compare.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 
-/** `deps`: { read, write, ask }. */
-export async function buildMatchCommand(file, capture, opts, deps) {
+/** `deps`: { read, write, ask, capture }. */
+export async function buildMatchCommand(file, opts, deps) {
   const order = deps.read(file);
   const ask = deps.ask ?? (async (a) => {
     const { claudeAsk } = await import('./claude-ask.mjs');
@@ -19,7 +19,8 @@ export async function buildMatchCommand(file, capture, opts, deps) {
   });
   let entry;
   try {
-    entry = await compareBuild(order, capture, opts, { ask });
+    entry = await compareBuild(order, file, opts,
+      { ask, capture: deps.capture });
   } catch (e) { return refuse([e.message]); }
   const w = await openMakeHost(file, order);
   try {

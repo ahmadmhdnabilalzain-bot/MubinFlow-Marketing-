@@ -1247,7 +1247,8 @@
   "grade": "enforced",
   "evidence": [
    "tools/build-match.test.mjs",
-   "test: 4qh: the approve command is shut until build-match passes",
+   "apps/web/tests/build-gate.test.ts",
+   "test: 4qh: approve is shut until build-match captured the build",
    "test: 4qh: the go keeps the picked preview, file and fingerprint"
   ]
  },
