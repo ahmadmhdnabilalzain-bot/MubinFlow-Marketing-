@@ -102,6 +102,7 @@ test('a repair under review carries the review, not the old scene',
       'Show one screen');
     assert.equal(got.design.copy.en.headline, 'Typed once.');
     assert.match(why.join(), /Show one screen/);
+    assert.match(why.join(), /stand-in/);
     assert.match(why.join(), /Typed once\./);
     assert.doesNotMatch(why.join(), /Three people with paper/);
   });
