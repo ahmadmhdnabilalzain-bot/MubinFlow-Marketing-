@@ -63,7 +63,21 @@ const regulatedIn = (p: { regulated?: { verdict?: string } } | undefined) =>
 
 type BriefBody = { sectorWords?: string; snapshot?: { tradeName?: string;
   serviceLines?: string[] }; businessGoal?: { quote?: string };
-  brandAndAssets?: { toneOfVoiceObserved?: string } };
+  brandAndAssets?: { toneOfVoiceObserved?: string;
+    forbiddenClaims?: string[] };
+  constraintsAndPermits?: { claimsRestrictions?: string[] } };
+
+/** The writer's brief from the body of a signed client brief: what the
+ * client forbids travels with it. `client` names a brief with no name. */
+export function briefOfBody(b: BriefBody, client: string) {
+  const mustNotSay = [...b.brandAndAssets?.forbiddenClaims ?? [],
+    ...b.constraintsAndPermits?.claimsRestrictions ?? []];
+  return { business: b.snapshot?.tradeName ?? client,
+    sector: b.sectorWords ?? (b.snapshot?.serviceLines ?? []).join("; "),
+    goals: b.businessGoal?.quote ?? "",
+    tone: b.brandAndAssets?.toneOfVoiceObserved ?? "",
+    ...(mustNotSay.length ? { mustNotSay } : {}) };
+}
 
 /** The brief the writer and the seats are given, read from the order's
  * signed-off client-brief document (not from a record of the order). */
@@ -78,11 +92,7 @@ export function briefOfBook(h: ProdHost) {
     const doc = docs?.ok ? docs.records[docs.records.length - 1]?.record
       : undefined;
     if (!doc) throw new Error(`order ${o}: no confirmed brief`);
-    const b = doc.body as BriefBody;
-    return { business: b.snapshot?.tradeName ?? c,
-      sector: b.sectorWords ?? (b.snapshot?.serviceLines ?? []).join("; "),
-      goals: b.businessGoal?.quote ?? "",
-      tone: b.brandAndAssets?.toneOfVoiceObserved ?? "" };
+    return briefOfBody(doc.body as BriefBody, c);
   };
 }
 

@@ -194,7 +194,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
     catalogue });
   // the month written and vetted, before anything is made
-  const writeMonth = monthWriter({ performanceOf, metric, keep, mem, door,
+  const saidBefore = (c, o, id) => fs.existsSync(sidecar(c, o, id))
+    ? written(c, o, id) : undefined;
+  const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
+    mem, door,
     agents, briefOf, platform, catFor, tagged, designed, vetted, fresh,
     jobOf, jobsRoot, peopleDoor });
   // a written piece made whole: kept, pictured, filmed

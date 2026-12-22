@@ -23,6 +23,17 @@ function asked(n, at, firstDay, mix, one) {
   return { days: [days[one.n]], forms: forms && [forms[one.n]] };
 }
 
+// the set holds one idea: each later piece is told what was said before
+function earlierLines(k, c, o, n) {
+  const said = [];
+  for (let i = 1; i <= n; i++) {
+    const caption = k.saidBefore(c, o, `p${i}`)?.caption?.en;
+    if (caption) said.push(`Piece ${i} of this set said: ${
+      JSON.stringify(caption)}. Keep its one idea, from a new angle.`);
+  }
+  return said;
+}
+
 /** The month (or one piece of it) written and vetted, before anything
  * is made. `one` = { n, comments }. */
 export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
@@ -35,7 +46,8 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   // results read for earlier posts join the client's record
   k.mem.results(c, await k.performanceOf?.(c, o), at.slice(0, 7));
   const { days, forms } = asked(n, at, firstDay, mix, one);
-  const notes = (one?.comments ?? []).map(noteLine);
+  const notes = [...(one ? earlierLines(k, c, o, one.n) : []),
+    ...(one?.comments ?? []).map(noteLine)];
   const ws = await k.door('social-write', 'copywriter', c, o,
     async () => k.agents.write(await k.briefOf(c, o), days, k.platform,
       await k.catFor(c, o), [...seedLines(win), ...notes], forms));

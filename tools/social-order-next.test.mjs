@@ -20,6 +20,7 @@ test('one call writes one piece for one day', () => {
 });
 test('the comments so far reach the writer', () => {
   assert.deepEqual(got.asked[0].notes, []);
+  assert.match(got.asked[1].notes.join(), /Piece 1 of this set.*Loaf 1/);
   assert.match(got.asked[1].notes.join(), /warmer light/);
 });
 test('the piece is kept and the senior seat can read it', () => {

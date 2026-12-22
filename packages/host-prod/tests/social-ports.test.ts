@@ -12,7 +12,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
 import { jobsEnv } from "../src/runner-steps";
-import { briefOfBook, socialBookPorts } from "../src/social-ports";
+import { briefOfBody, briefOfBook, socialBookPorts } from "../src/social-ports";
 import { CLIENT, type host } from "./kit";
 import { pay, world } from "./social-world";
 
@@ -186,4 +186,11 @@ describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {
     expect(k.calls.deliver).toBe(0);
     await w.h.close();
   }, 60_000);
+});
+
+it("what the signed brief forbids travels with the writer's brief", () => {
+  const got = briefOfBody({ brandAndAssets: { forbiddenClaims: ["Any price"] },
+    constraintsAndPermits: { claimsRestrictions: ["No results"] } }, "c");
+  expect(got.mustNotSay).toEqual(["Any price", "No results"]);
+  expect(briefOfBody({}, "c")).not.toHaveProperty("mustNotSay");
 });
