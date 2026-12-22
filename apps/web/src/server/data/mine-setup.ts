@@ -1,7 +1,8 @@
 // The set-up as it stands: what each step has kept, read through the
 // ports with the seat's own check of the client.
 import { marketingPeriodOf } from "@payroll/contract";
-import { marketingPeriodAt } from "@payroll/marketing/marketing";
+import { marketingBudgetPeriodFor }
+  from "@payroll/marketing/marketing";
 import type { Seat } from "../seat";
 import { POSTING } from "../../lib/platforms";
 import { seatFor, yes, type Result } from "./common";
@@ -21,7 +22,7 @@ export async function setupOf(seat: Seat, client: string):
   const { store, clock } = s.value.ports;
   const day = await clock.localDate();
   const period = day.ok
-    ? await marketingPeriodAt(store, client, day.date) ?? "" : "";
+    ? await marketingBudgetPeriodFor(store, client, day.date) ?? "" : "";
   // a day alone is no period: the client has not stated one yet
   const fixed = period.endsWith("-1d") ? null : marketingPeriodOf(period);
   const [pr, it, ch, bu, se, cons] = await Promise.all([

@@ -40,7 +40,9 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
       // a run with no scope stored can only fail, at every try
       const period = await periodOf(h, client, week);
       if (!(await h.ports.store.get(client, "scope", period)).ok) {
-        return { ok: true, note: `${week}: no scope yet, nothing queued` };
+        // not done: the week is asked again, so none is lost
+        return { ok: false, code: "not-connected",
+          message: `${week}: no scope yet, nothing queued` };
       }
       const r = await h.queue.enqueue({ client, kind: "agent-run",
         key: `trend:${week}`, payload: { task: {

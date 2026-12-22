@@ -51,14 +51,15 @@ select * from taken`;
  * fail. A worker that comes back later holds a token that no longer
  * matches, so what it reports is refused. */
 export async function reclaimLapsed(tx: SqlQuery, now: number,
-  retries: number): Promise<number> {
+  retries: number, failed: Unit[] = []): Promise<number> {
   const r = await tx.query(`update queue_units set `
     + `state = case when lease_losses < $2 then 'queued' else 'failed' end,`
     + ` lease_losses = lease_losses + 1, lease_token = null, `
     + `lease_owner = null, lease_until_ms = null, not_before_ms = $1, `
     + `finished_ms = case when lease_losses < $2 then null else $1 end, `
     + `last_cause = 'lease-lost' where state = 'running' `
-    + `and lease_until_ms < $1 returning id`, [now, retries]);
+    + `and lease_until_ms < $1 returning ${COLS}`, [now, retries]);
+  failed.push(...r.rows.map(unitOf).filter((u) => u.state === "failed"));
   return r.rows.length;
 }
 
@@ -77,13 +78,16 @@ async function takeOne(tx: SqlQuery, t: number, worker: string,
   return r.rows[0] ? unitOf(r.rows[0]) : null;
 }
 
-/** Takes up to `n` units for a worker, each with a lease of its own. */
+/** Takes up to `n` units for a worker, each with a lease of its own.
+ * `lost` is told the units this claim failed for good. */
 export async function claim(db: SqlRunner, now: Clock, worker: string,
-  n = 1, s: QueueSettings = QUEUE_DEFAULTS): Promise<Unit[]> {
-  return db.transaction(async (tx) => {
+  n = 1, s: QueueSettings = QUEUE_DEFAULTS,
+  lost?: (u: Unit) => Promise<void>): Promise<Unit[]> {
+  const failed: Unit[] = [];
+  const taken = await db.transaction(async (tx) => {
     await tx.query("select pg_advisory_xact_lock(7102)");
     const t = now();
-    await reclaimLapsed(tx, t, s.leaseLossRetries);
+    await reclaimLapsed(tx, t, s.leaseLossRetries, failed);
     const out: Unit[] = [];
     for (let i = 0; i < n; i++) {
       const unit = await takeOne(tx, t, worker, s);
@@ -92,4 +96,7 @@ export async function claim(db: SqlRunner, now: Clock, worker: string,
     }
     return out;
   });
+  // an alert that cannot be filed never stops the units taken
+  for (const u of failed) await lost?.(u).catch(() => undefined);
+  return taken;
 }

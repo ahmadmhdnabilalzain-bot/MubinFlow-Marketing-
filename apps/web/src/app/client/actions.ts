@@ -125,13 +125,13 @@ const money = (v: string) => /^\d+$/.test(v) ? `${v}.00`
   : /^\d+\.\d$/.test(v) ? `${v}0` : v;
 
 /** The period the budget form states: its start and its days, thirty
- * when none or no sensible number is given. Nothing where the form
- * shows a period already fixed. */
+ * when no number is given; a number too long is refused by the door,
+ * never changed. Nothing where the form shows a period already fixed. */
 function periodOf(f: FormData) {
   if (!f.has("days")) return {};
   const start = text(f, "start"), days = Number(text(f, "days"));
   return { ...(/^\d{4}-\d{2}-\d{2}$/.test(start) ? { start } : {}),
-    days: Number.isInteger(days) && days >= 1 && days <= 366 ? days : 30 };
+    days: Number.isInteger(days) && days >= 1 ? days : 30 };
 }
 
 /** Step 5: the two sums for the plan's period; each may be left empty. */

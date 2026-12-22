@@ -83,7 +83,10 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
   const s = d.settings ?? QUEUE_DEFAULTS;
   const h = d.handlers[u.kind];
   if (!h) {
-    await fail(d.db, d.now, u, `no handler for ${u.kind}`, false, s);
+    const cause = `no handler for ${u.kind}`;
+    if (await fail(d.db, d.now, u, cause, false, s)) {
+      await d.onStopped?.(u, cause).catch(() => undefined);
+    }
     return "failed";
   }
   const plan = h.plan(u), day = gulfDay(d.now());

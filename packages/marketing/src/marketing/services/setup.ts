@@ -12,7 +12,7 @@ import {
   marketingDayPeriodKey, marketingPeriodFrom, marketingPeriodKey,
 } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
-import { marketingPeriodAt } from "./period-at";
+import { marketingBudgetPeriodFor } from "./period-at";
 import {
   marketingDoor, marketingKeyedId, marketingRefuseInternal,
   marketingSafely,
@@ -71,7 +71,7 @@ async function step(p: Ports, client: string, session: string, what: string,
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
-  const held = await marketingPeriodAt(p.store, client, day.date);
+  const held = await marketingBudgetPeriodFor(p.store, client, day.date);
   // a day alone is where a step filed before the client chose a period:
   // a period the client states now replaces it
   const stated = startWith(day.date);
@@ -158,6 +158,14 @@ async function budgets(p: Ports, input: unknown): Promise<Said> {
   if (i.contentCreating === undefined && i.boostingAndOthers === undefined) {
     return marketingOk({ already: true });
   }
+  const today = await p.clock.localDate();
+  if (!today.ok) return marketingActRefuse("no-clock", today.message);
+  const stated = i.days === undefined ? null
+    : marketingPeriodFrom(i.start ?? today.date, i.days);
+  if (stated && stated.end < today.date) {
+    return marketingActRefuse("facts-missing", "that period has already "
+      + "ended: choose a later start or more days");
+  }
   return step(p, i.client, i.session, "budgets", async (s, now, period) => {
     const w = await put(s, i.client, "period-budget", period, {
       client: i.client, period, enteredAt: now,
@@ -168,11 +176,7 @@ async function budgets(p: Ports, input: unknown): Promise<Said> {
         : { days: i.days }) });
     return w.ok ? marketingSetupRescope(s, i.client, period)
       : { ok: false, message: w.message };
-  }, (day) => {
-    const own = i.days === undefined ? null
-      : marketingPeriodFrom(i.start ?? day, i.days);
-    return own ? marketingPeriodKey(own) : null;
-  });
+  }, () => stated ? marketingPeriodKey(stated) : null);
 }
 
 async function platforms(p: Ports, input: unknown): Promise<Said> {

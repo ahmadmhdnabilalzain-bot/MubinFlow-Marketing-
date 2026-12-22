@@ -60,3 +60,17 @@ export async function marketingPeriodAt(
   return tasks.ok ? latestStart(tasks.records.map((r) => r.record.period))
     : null;
 }
+
+/** The period the set-up is about: the one that holds `day`, else the
+ * next one the client has stated a budget for, so that a start chosen
+ * for later is not asked again; else what a day alone holds. */
+export async function marketingBudgetPeriodFor(
+  ops: Pick<MarketingStoreOps, "list">, client: string, day: string):
+  Promise<string | null> {
+  const held = await marketingPeriodAt(ops, client, day);
+  if (held !== null && !held.endsWith("-1d")) return held;
+  const later = await ops.list(client, "period-budget",
+    (b) => b.period.slice(0, 10) > day);
+  const keys = later.ok ? later.records.map((r) => r.record.period) : [];
+  return keys.sort()[0] ?? held;
+}

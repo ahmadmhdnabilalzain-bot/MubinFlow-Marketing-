@@ -33,6 +33,9 @@ async function tellClient(h: ProdHost, client: string, key: string) {
 
 type Tries = { n: number; since: number };
 
+const dayOf = (h: ProdHost) => new Date(h.time.ms() + 4 * 3_600_000)
+  .toISOString().slice(0, 10);
+
 async function count(h: ProdHost, area: string, key: string) {
   const r = pgRecords(h.db, h.time.iso);
   const was = await r.get<Tries>(area, key);
@@ -42,9 +45,12 @@ async function count(h: ProdHost, area: string, key: string) {
   return now;
 }
 
-/** Someone waits for work: a budget is stated or an order is paid. */
+/** Someone waits for work: a budget whose period has begun, or a paid
+ * order. A period the client set for later is not waited for yet. */
 async function expectsWork(h: ProdHost, client: string) {
-  const b = await h.ports.store.list(client, "period-budget");
+  const today = dayOf(h);
+  const b = await h.ports.store.list(client, "period-budget",
+    (x) => x.period.slice(0, 10) <= today);
   const o = await h.ports.store.list(client, "signup-order",
     (x) => x.state === "paid");
   return (b.ok && b.records.length > 0) || (o.ok && o.records.length > 0);
@@ -62,10 +68,12 @@ export async function walkBlocked(h: ProdHost, client: string,
   const t = await count(h, "stuck-walk", client);
   if (t.n >= STUCK_TRIES && h.time.ms() - t.since >= STUCK_AFTER_MS
     && await expectsWork(h, client)) {
-    await tellTeam(h, `work-stopped:no-scope:${client}`, client, "no scope",
+    // one for each time it goes missing, not one for ever
+    await tellTeam(h, `work-stopped:no-scope:${client}:${t.since}`, client,
+      "no scope",
       `No work runs for ${client}: no scope is stored for ${period} `
       + `after ${t.n} tries. The set-up of this client needs a look.`);
-    await tellClient(h, client, "stopped/no-scope");
+    await tellClient(h, client, `stopped/no-scope/${t.since}`);
   }
   return why;
 }
@@ -73,18 +81,19 @@ export async function walkBlocked(h: ProdHost, client: string,
 /** The kinds of work a client sits waiting for. */
 const WAITED_FOR = ["profile-study", "website-order-start"];
 
-/** A unit that is out of tries: told once for each client, kind and
- * reason (ids and dates left out of the reason's name). */
+/** A unit that is out of tries: told once a day for each client, kind
+ * and reason (ids and dates left out of the reason's name). */
 export const unitStopped = (h: ProdHost) =>
   async (u: Pick<Unit, "client" | "kind">, cause: string) => {
     const reason = cause.replace(/[0-9a-f]*\d[0-9a-f-]*/g, "")
       .replace(/\s+/g, " ").slice(0, 80);
     const client = u.client === "host" ? null : u.client;
-    await tellTeam(h, `work-stopped:${u.kind}:${u.client}:${reason}`,
+    const day = dayOf(h);
+    await tellTeam(h, `work-stopped:${u.kind}:${u.client}:${day}:${reason}`,
       client, u.kind, `Work of the kind ${u.kind} for ${u.client} stopped `
       + `after its last try: ${cause.slice(0, 200)}`);
     if (client && (WAITED_FOR.includes(u.kind) || /no scope/.test(cause))) {
-      await tellClient(h, client, `stopped/${u.kind}`);
+      await tellClient(h, client, `stopped/${u.kind}/${day}`);
     }
   };
 

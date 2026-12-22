@@ -92,7 +92,10 @@ describe("production Dockerfile, what goes into the build", () => {
       new URL("../../../.dockerignore", import.meta.url), "utf8")
       .split("\n");
     for (const p of ["**/node_modules", "**/.env", "**/.env.*",
-      "**/*.pem", "**/*.p12", "**/credentials.json", "lab/private"]) {
+      "**/*.pem", "**/*.p12", "**/credentials.json", "lab/private",
+      // a clone's remote address may carry a token
+      "**/.git/config", "**/.git/logs", "**/.npmrc", "**/*.key",
+      "**/.claude/settings.local.json"]) {
       expect(ignore).toContain(p);
     }
   });

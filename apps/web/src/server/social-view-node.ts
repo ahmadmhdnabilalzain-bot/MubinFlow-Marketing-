@@ -14,7 +14,17 @@ export const serviceFolder = (): string | null =>
   process.env["MARKETING_SERVICE_FOLDER"]
   ?? process.env["MARKETING_RUN_FOLDER"] ?? null;
 
+const slot = globalThis as unknown as
+  { __mubinHostRecords?: ServiceRecords | undefined };
+
+/** The production host names its database here: every read and write of
+ * the service's records then goes where the worker looks. */
+export function useHostRecords(r: ServiceRecords | undefined) {
+  slot.__mubinHostRecords = r;
+}
+
 export function serviceRecords(): ServiceRecords | null {
+  if (slot.__mubinHostRecords) return slot.__mubinHostRecords;
   const f = serviceFolder();
   return f ? fileRecords(path.join(f, "service")) : null;
 }

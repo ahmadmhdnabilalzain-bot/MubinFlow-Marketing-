@@ -184,10 +184,12 @@ RunnerStep {
   return { id: "tool-wait", everyMs: MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
     await eachClient(await clientsOf(h)(), async (c) => {
-      const held = await env.records.get<{ waits: boolean }>("tool-wait", c);
+      const held = await env.records.list<{ waits: boolean }>("tool-wait",
+        `${c}/`);
       const jobs = await env.records.list<{ lastError?: string }>(
         "job-state", `${c}/`);
-      if (!held?.waits && !jobs.some((j) => j.value.lastError
+      if (!held.some((x) => x.value.waits) && !jobs.some((j) => j.value
+        .lastError
         ?.startsWith("not connected: missing-tool"))) return;
       out.push(...await runJobs(env, c, h.time.iso()));
     });

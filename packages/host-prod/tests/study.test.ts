@@ -27,7 +27,8 @@ describe("the trend watch and the rivals' study", () => {
     const db = await freshDb();
     const h = await host(db);
     const a = await serviceJobs(h).startTrendWatch(CLIENT, "2026-12-07");
-    expect(a).toMatchObject({ ok: true });
+    // not done for the week: it is asked again once a scope is stored
+    expect(a).toMatchObject({ ok: false, code: "not-connected" });
     const r = await db.query("select 1 from queue_units");
     expect(r.rows).toHaveLength(0);
     await h.close();
