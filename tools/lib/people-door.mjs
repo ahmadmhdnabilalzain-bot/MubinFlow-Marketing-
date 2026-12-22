@@ -8,11 +8,14 @@ import { changeTask, FACELESS, momentTask, unbanned, writeTask } from
   './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
+import { craftMap } from './craft-handover.mjs';
 import { adultsOnly } from './people-age.mjs';
 import { judgePeople } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
 
 const here = new URL('../../', import.meta.url);
+/** The model for a kind of picture, from the one table (4zm). */
+export const pictureModel = (kind) => craftMap().pictureModels[kind].model;
 export const SIZES = { draft: '1K', final: '2K' };
 export const MODELS = {
   nano_banana_3: { make: 'google/nano-banana-3',
@@ -149,7 +152,8 @@ async function viewOf(o, bible, view, before, scene) {
   let task = `Write the full prompt of one casting picture. Answer with the `
     + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
   for (let n = 0; n < 3; n += 1) {
-    const t = await takeOf({ ...o, ratio: view.ratio }, { task,
+    const t = await takeOf({ ...o, ratio: view.ratio,
+      model: pictureModel('cast') }, { task,
       uploads: before, role: 'The same person as image 1, unchanged: ' });
     const verdict = await judgeOf(o, t.bytes, { question: acceptView(bible) });
     if (o.dir) keepTake(o.dir, t, verdict, `cast-${view.id}-${n}`);
@@ -176,7 +180,7 @@ export async function personOf(o, character, scene = '') {
 
 /** `{ make, edit, person }` for `makePeopleSet`. `d` replaces the
  * network (`media`, `run`, `http`), the seat (`ask`) and the judge. */
-export function falDoor({ job, dir, planId, model = 'nano_banana_3',
+export function falDoor({ job, dir, planId, model = pictureModel('people'),
   ...d }) {
   const o = { job, dir, planId, model, d };
   return {

@@ -17,6 +17,8 @@ import { openGate } from './lib/pre-make.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { adultsOnly, agesIn, castAge } from './lib/people-age.mjs';
+import { craftMap } from './lib/craft-handover.mjs';
+import { MODELS, pictureModel } from './lib/people-door.mjs';
 import { acceptView, bibleOf, bibleText, personOnFile } from
   './lib/people-cast.mjs';
 
@@ -102,6 +104,7 @@ const PNG = Buffer.from('p');
 function testDoor(dir, sizes, verdict = true) {
   const model = fakeModel({});
   return falDoor({ job: 'INT-people', dir, check: {},
+    model: 'nano_banana_3',
     media: { makeUpload: (_k, label) => ({ label }),
       planFalEndpoint: (_e, body) => (sizes.push(body.resolution), {}) },
     config: config(false), premake: openGate(),
@@ -183,3 +186,13 @@ test('cast, views, file, scene: drafts small, finals 2K, kept',
     assert.ok(kept.prompt && kept.verdict.believed);
     fs.rmSync(dir, { recursive: true });
   });
+
+test('the model follows the kind of picture, from one table', () => {
+  const rows = craftMap().pictureModels;
+  for (const [kind, row] of Object.entries(rows)) {
+    assert.ok(MODELS[row.model], `${kind}: not an allowed picture model`);
+    assert.ok(row.reason.length > 8, `${kind}: no reason`);
+  }
+  assert.equal(pictureModel('people'), 'muse_image_2');
+  assert.equal(pictureModel('layers'), 'nano_banana_3');
+});

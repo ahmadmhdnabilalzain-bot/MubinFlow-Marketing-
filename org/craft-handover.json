@@ -255,6 +255,16 @@
   ["grok", [["docs/benchmarks/makers/video-grok.md"]]],
   ["flux", [["docs/benchmarks/makers/video-flux.md"]]]
  ],
+ "pictureModels": {
+  "cast": {"model": "nano_banana_3",
+   "reason": "the only model the casting views were proved on"},
+  "people": {"model": "muse_image_2",
+   "reason": "first in 6 of 6 unlabelled scenes, one judge; under 2K"},
+  "place": {"model": "nano_banana_3", "reason": "not yet compared"},
+  "product": {"model": "nano_banana_3", "reason": "not yet compared"},
+  "layers": {"model": "nano_banana_3",
+   "reason": "4zm: parts lifted out in layers"}
+ },
  "defaultModel": {"picture": "nano_banana_3", "film": "muse_video_2_0"},
  "notRead": [
   {
