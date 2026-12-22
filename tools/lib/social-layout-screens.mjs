@@ -67,11 +67,15 @@ function onGrid(frames, height) {
 }
 
 /** The writer's brief with what each filed screen shows. */
-export const withScreens = (brief, brand) => (brand?.screens?.length
-  ? { ...brief, productScreens: brand.screens.map((s) =>
-    `${s.id}: ${s.shows}`) }
-  : brief);
-export const withoutScreens = ({ productScreens: _, ...brief }) => brief;
+const listed = (rows) => rows.map((s) => `${s.id}: ${s.shows}`);
+export const withScreens = (brief, brand) => ({ ...brief,
+  ...(brand?.screens?.length
+    ? { productScreens: listed(brand.screens) } : {}),
+  // desktop captures, for a monitor photographed in a scene
+  ...(brand?.desktop?.length
+    ? { monitorScreens: listed(brand.desktop) } : {}) });
+export const withoutScreens = ({ productScreens: _, monitorScreens: _m,
+  ...brief }) => brief;
 
 /** A frame of words alone among frames that show the product reads as
  * unfinished: it is sent back. */

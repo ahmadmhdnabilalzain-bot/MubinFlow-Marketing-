@@ -616,44 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14718782
+   "files": 2768,
+   "bytes": 14713514
   },
   "logo-and-identity/studies": {
-   "files": 2260,
-   "bytes": 11282430
+   "files": 2262,
+   "bytes": 11277162
   },
   "social-content/studies": {
-   "files": 2528,
-   "bytes": 12945767
+   "files": 2531,
+   "bytes": 12950484
   },
   "social-campaigns/studies": {
-   "files": 2697,
-   "bytes": 13885341
-  },
-  "website/craft": {
-   "files": 1736,
-   "bytes": 11298150
-  },
-  "logo-and-identity/craft": {
-   "files": 911,
-   "bytes": 6193707
-  },
-  "social-content/craft": {
-   "files": 1608,
-   "bytes": 10553669
-  },
-  "seo-geo/craft": {
-   "files": 956,
-   "bytes": 6632814
-  },
-  "social-campaigns/craft": {
-   "files": 1694,
-   "bytes": 11152532
-  },
-  "ugc-photo-video/craft": {
-   "files": 1504,
-   "bytes": 10189482
+   "files": 2699,
+   "bytes": 13880073
   },
   "website/order-steps": {
    "files": 61,
@@ -679,6 +655,30 @@
    "files": 36,
    "bytes": 243273
   },
+  "social-content/craft": {
+   "files": 1605,
+   "bytes": 10548783
+  },
+  "social-campaigns/craft": {
+   "files": 1691,
+   "bytes": 11147646
+  },
+  "website/craft": {
+   "files": 1733,
+   "bytes": 11293264
+  },
+  "logo-and-identity/craft": {
+   "files": 907,
+   "bytes": 6179936
+  },
+  "seo-geo/craft": {
+   "files": 952,
+   "bytes": 6619043
+  },
+  "ugc-photo-video/craft": {
+   "files": 1501,
+   "bytes": 10184596
+  },
   "website/rules": {
    "files": 32,
    "bytes": 284256
@@ -688,8 +688,8 @@
    "bytes": 5538209
   },
   "seo-geo/studies": {
-   "files": 835,
-   "bytes": 4601151
+   "files": 834,
+   "bytes": 4591166
   },
   "social-content/rules": {
    "files": 33,
@@ -2297,7 +2297,7 @@
       "Flux 3.1 Image (Black Forest Labs): the maker's...",
       "Read 2026-12-22 for people in pictures (4zi, 4z...",
       "0577bd0684b74f42",
-      "craft",
+      "studies",
       1265
      ],
      "picture-gpt-image-2-6.md": [
@@ -2318,7 +2318,7 @@
       "Muse Image 2 (Meta): the maker's guide and fal",
       "Read 2026-12-22 for people in pictures (4zi, 4z...",
       "6cb52f4433e4af2c",
-      "craft",
+      "studies",
       1260
      ],
      "picture-nano-banana-3.md": [
@@ -2451,7 +2451,7 @@
       "Muse Video 2: the maker's guide and fal's pages",
       "Read 2026-12-22 for people in film (4zi). Own w...",
       "a2740ccd1ef4a7e0",
-      "craft",
+      "studies",
       2192
      ]
     },
@@ -32575,9 +32575,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "099e645d5a48a065",
+     "86e310a682edea53",
      "craft",
-     9054
+     8885
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -44149,7 +44149,7 @@
      "Format methods: stories, people and events",
      "Read when the brief names a brand film, a found...",
      "3101fff24592db84",
-     "studies",
+     "craft",
      9985
     ],
     "formats-and-trends.md": [

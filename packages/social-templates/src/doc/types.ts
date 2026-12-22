@@ -42,6 +42,8 @@ export interface PictureDoc {
   ar?: Pick<PictureDoc, "crop" | "box" | "radius">;
   scrim?: (typeof SCRIMS)[number];
   shadow?: boolean;
+  /** Set by code on a photograph whose monitor shows made-up data. */
+  example?: { en: string; ar?: string };
 }
 
 export interface Line { slot: Slot; size: number; weight?: number;
@@ -61,7 +63,10 @@ export interface FrameDoc {
   rule?: Box;
 }
 
-export interface DesignDoc { v: 1; face?: Face; frames: FrameDoc[] }
+/** One element carried across a carousel's frames. */
+export const THREADS = ["walk"] as const;
+export interface DesignDoc { v: 1; face?: Face; frames: FrameDoc[];
+  thread?: (typeof THREADS)[number] }
 
 /** A filed product screen the designer may place. */
 export interface Screen { id: string; file: string; fileAr?: string;

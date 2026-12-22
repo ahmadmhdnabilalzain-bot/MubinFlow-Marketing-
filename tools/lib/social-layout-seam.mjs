@@ -6,6 +6,7 @@ import path from 'node:path';
 import { coverFaults } from './social-cover.mjs';
 import { makeLayout, usesLayout } from './social-layout.mjs';
 import { designFaults, sceneProblems } from './social-design-spec.mjs';
+import { monitorFaults } from './social-monitors.mjs';
 import { languagesOf, namesOf } from './social-languages.mjs';
 
 const DESIGNED = new Set(['post', 'carousel']);
@@ -20,10 +21,11 @@ const plainWords = (byLang) => Object.fromEntries(Object.entries(byLang)
 
 /** A slide whose picture is named as a product screen shows that screen:
  * no photograph is ever made of it. */
-function slideOf({ picture, screen, ...words }) {
+function slideOf({ picture, screen, monitors, ...words }) {
   const id = /^\s*(?:product|screen)\s*:\s*([\w-]+)/.exec(picture ?? '');
   return { ...plainWords(words), ...(id || screen ? { screen: id?.[1]
-    ?? screen } : picture ? { picture } : {}) };
+    ?? screen } : picture ? { picture,
+    ...(monitors ? { monitors } : {}) } : {}) };
 }
 
 /** With a designer at work, the writer names no family: it gives the
@@ -41,7 +43,7 @@ export function leftToDesigner(w) {
 
 /** Why a written post or carousel cannot go to the designer yet. */
 export async function layoutReasons(w, languages = languagesOf(),
-  screens = []) {
+  screens = [], desktop = []) {
   const d = w.design;
   if (!d) return [`a ${w.kind} needs design.copy in ${
     namesOf(languages)}: our designer lays the words out`];
@@ -51,6 +53,10 @@ export async function layoutReasons(w, languages = languagesOf(),
   out.push(...await designFaults(d, { languages }));
   out.push(...d.people ? sceneProblems(w.picture)
     : coverFaults(w.picture, screens));
+  out.push(...monitorFaults(d.monitors, desktop));
+  for (const [i, s] of (d.slides ?? []).entries()) {
+    out.push(...monitorFaults(s.monitors, desktop, `slides[${i}].monitors`));
+  }
   const filed = new Set(screens.map((s) => s.id));
   for (const s of d.slides ?? []) if (s.screen && !filed.has(s.screen)) {
     out.push(`no filed screen: ${s.screen}; choose one of ${

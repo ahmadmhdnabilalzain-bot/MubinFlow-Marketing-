@@ -1,0 +1,54 @@
+{
+ "id": "ddb7102c4244",
+ "turn": "cast-face-0",
+ "prompt": "Create an upright 4:5 photograph: a close head-and-shoulders still from a live-action feature film, showing one invented adult man, nobody known. He is 28, reads as that age and no older, and is alone in the frame.\n\nHe is slim, with a distinctly round face: full round cheeks and a short, soft jaw. His nose is slightly crooked, the bridge bending a little to one side. He has deep brown skin, slightly uneven eyebrows and one dimple. His short dark hair is lightly flecked with grey, with an uneven hairline and a few stray hairs catching the light.\n\nHe wears his own everyday long-sleeved shirt in faded sage green, modest cut, open at the collar button and creased from the day.\n\nCatch him mid-action, his head just turning and his mouth beginning to answer a question from beyond the edge of the frame, so that the single dimple shows. His brow is relaxed. His eyes are sharply focused, with one catchlight in each.\n\nCompose him large and centred in the lower three fifths, seen at his eye height, his whole head clearly inside the frame and his shoulders running out through the bottom edge. The upper two fifths are calm, plain, dark navy-charcoal wall, kept empty. Use an 85 mm lens at T2.8, on 35 mm motion picture stock with gentle grain.\n\nThe light and wall colour are those of a real, busy UAE insurance brokerage office in mid-morning. Tall windows along the left side, out of frame, give warm natural daylight that lights his face brightly and crisply, so it reads clearly at thumbnail size, with a gentle sheen on the forehead and cheekbone, soft shade on the far side and a faint warm amber accent along the shaded edge. Behind him is only the deep navy-charcoal wall, evenly toned and softly out of focus.\n\nHis skin is that of a 28-year-old in this light: a smooth forehead and smooth skin under the eyes, visible pores, uneven tone, slight shine, a faint stubble shadow and small natural asymmetry. Everything he wears is plain and unmarked.",
+ "model": "nano_banana_3",
+ "size": "2K",
+ "verdict": {
+  "believed": true,
+  "tells": [
+   {
+    "where": "cheek beside the mouth, image right",
+    "tell": "the dimple is a short, dark, hard-edged vertical mark that reads slightly like a dent or scar rather than a soft fold; visible at full zoom only"
+   },
+   {
+    "where": "temple and outer cheek, image right",
+    "tell": "the sheen has a uniform, pebbled grain that looks a little like embossed texture instead of varied pores"
+   },
+   {
+    "where": "jaw and chin edge, image left",
+    "tell": "the outline against the collar and dark wall is slightly crisp and jagged, a faint cut-out feel at full zoom"
+   },
+   {
+    "where": "hair, top and image left",
+    "tell": "fine stray hairs are thin, pale and wiry, a little sharper than the hair mass beneath them"
+   },
+   {
+    "where": "background wall",
+    "tell": "a faint regular woven or grid-like noise pattern in the dark gradient, not quite like film grain"
+   },
+   {
+    "where": "shirt collar, image left near the placket",
+    "tell": "a small pale fleck and slightly uneven stitching at the collar edge"
+   },
+   {
+    "where": "eyes",
+    "tell": "catchlights are small and window-like and broadly agree; gaze goes off camera to image left and reads as natural"
+   },
+   {
+    "where": "teeth",
+    "tell": "slightly uneven and naturally shaded; no fault a viewer would notice"
+   },
+   {
+    "where": "ear",
+    "tell": "the folds are soft and simplified but anatomically plausible"
+   },
+   {
+    "where": "hands",
+    "tell": "out of frame, nothing to judge"
+   }
+  ],
+  "crops": 1,
+  "change": "cheek beside the mouth, image right: the dimple is a short, dark, hard-edged vertical mark that reads slightly like a dent or scar rather than a soft fold; visible at full zoom only; temple and outer cheek, image right: the sheen has a uniform, pebbled grain that looks a little like embossed texture instead of varied pores; jaw and chin edge, image left: the outline against the collar and dark wall is slightly crisp and jagged, a faint cut-out feel at full zoom; hair, top and image left: fine stray hairs are thin, pale and wiry, a little sharper than the hair mass beneath them; background wall: a faint regular woven or grid-like noise pattern in the dark gradient, not quite like film grain; shirt collar, image left near the placket: a small pale fleck and slightly uneven stitching at the collar edge; eyes: catchlights are small and window-like and broadly agree; gaze goes off camera to image left and reads as natural; teeth: slightly uneven and naturally shaded; no fault a viewer would notice; ear: the folds are soft and simplified but anatomically plausible; hands: out of frame, nothing to judge"
+ }
+}

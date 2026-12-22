@@ -17,6 +17,8 @@ const SKIN = ['warm olive', 'light brown', 'deep brown', 'fair'];
 const SIGNATURE = ['a small mole on the right cheek', 'one dimple',
   'a thin old scar through one eyebrow', 'thin reading glasses'];
 
+const SHEET_AGE = /\bin their (?:(?:early|mid|late)[ -])?\w+ies, /;
+
 /** The bible of one invented person, the same for the same order. */
 export function bibleOf(character, scene = '') {
   const h = createHash('sha256').update(character.id).digest();
@@ -28,7 +30,9 @@ export function bibleOf(character, scene = '') {
   const who = woman ? 'woman' : man ? 'man' : pick(['woman', 'man'], h[0]);
   return { age, who,
     face: pick(FACE, h[1]), skin: pick(SKIN, h[2]),
-    signature: pick(SIGNATURE, h[3]), sheet: character.sheet };
+    signature: pick(SIGNATURE, h[3]),
+    // the age is said once, above: never a second, different one
+    sheet: String(character.sheet ?? '').replace(SHEET_AGE, '') };
 }
 
 export const bibleText = (b) => `An adult ${b.who} aged ${b.age}, who `
@@ -43,6 +47,11 @@ const MASTER = 'Shot in the light of the place described below, caught '
   + 'grain. An invented adult, nobody known. Every object plain and '
   + 'unmarked.';
 
+// a casting picture is one person: the scene lends its light, no more
+const ALONE = 'This one person is alone in the frame: nobody else, no '
+  + 'other desk or screen with a person. Take only the light and the wall '
+  + 'colour from this place, and nothing that happens in it:';
+
 /** The views made, in order; each one hop from the first. */
 export const VIEWS = [
   { id: 'face', ratio: '4:5', words: 'A close head-and-shoulders still from '
@@ -53,7 +62,7 @@ export const VIEWS = [
 ];
 
 export const viewPrompt = (bible, view, place = '') => `${view.words} ${
-  bibleText(bible)} ${MASTER}${place ? ` The place: ${place}` : ''}`;
+  bibleText(bible)} ${MASTER}${place ? ` ${ALONE} ${place}` : ''}`;
 
 /** The roles the references are given in a scene. */
 export const ROLES = 'Image 1 is the main person\'s face and image 2 the '

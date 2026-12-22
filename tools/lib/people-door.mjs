@@ -10,7 +10,7 @@ import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
 import { craftMap } from './craft-handover.mjs';
 import { adultsOnly } from './people-age.mjs';
-import { judgePeople } from './people-judge.mjs';
+import { judgePeople, QUESTION } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
 
 const here = new URL('../../', import.meta.url);
@@ -84,6 +84,10 @@ export function seatOf(job, d) {
   };
 }
 
+// our own screens are laid on afterwards (4zd)
+const BLANK = 'The plain white computer screens are asked for and are no '
+  + 'tell: judge everything else.';
+
 /** One take through the loop: draft (small), review, adjust, final. */
 async function takeOf(o, { task, uploads, people = true, role = ROLES }) {
   const { generateWith } = await import('./gen-loop-ports.mjs');
@@ -117,8 +121,10 @@ async function judgeOf(o, bytes, more = {}) {
   if (o.d.judge) return o.d.judge(bytes);
   const { loopConfig, loopModels } = await import('./gen-loop-config.mjs');
   const m = loopModels(o.d.config ?? loopConfig());
+  const blank = o.d.blankScreens && !more.question
+    ? { question: `${QUESTION} ${BLANK}` } : {};
   return judgePeople({ bytes, ask: seatOf(o.job, o.d),
-    models: { find: m.draft, judge: m.review }, ...more });
+    models: { find: m.draft, judge: m.review }, ...more, ...blank });
 }
 
 /** One believed scene with the accepted person, or an error: never
@@ -179,8 +185,11 @@ async function viewOf(o, bible, view, before, scene) {
 export async function personOf(o, character, scene = '') {
   adultsOnly(scene);
   const had = personOnFile(o.dir, character.id);
-  if (had) return had;
   const bible = bibleOf(character, scene);
+  // a person cast at another age than the piece now states is cast again
+  const stale = had && character.age !== undefined
+    && Math.abs(had.bible.age - character.age) > 5;
+  if (had && !stale) return had;
   const views = [];
   for (const view of VIEWS) {
     views.push(await viewOf(o, bible, view, views.slice(0, 1).map((v) => ({
@@ -192,8 +201,9 @@ export async function personOf(o, character, scene = '') {
 /** `{ make, edit, person }` for `makePeopleSet`. `d` replaces the
  * network (`media`, `run`, `http`), the seat (`ask`) and the judge. */
 export function falDoor({ job, dir, planId, need,
-  model = pictureModel('people', need), ...d }) {
-  const o = { job, dir, planId, model, d };
+  model = pictureModel('people', need), character, ...d }) {
+  // the same cast person in every picture of the order
+  const o = { job, dir, planId, model, d, character };
   return {
     make: async ({ prompt, ratio }) => peopleShot({ ...o, ratio },
       { prompt }),

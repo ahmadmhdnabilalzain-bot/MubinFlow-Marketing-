@@ -52,14 +52,15 @@ const screenLine = (s) => `- screen:${s.id}: ${s.shows}${s.width
   ? ` (${s.width} x ${s.height})` : ''}`;
 
 // a frame's words, and the scene photographed for it when it has one
-const frameLine = ({ picture, screen, ...c }, i) => `Frame ${i + 1}: ${
+const frameLine = ({ picture, screen, monitors: _m, ...c }, i) => `Frame ${
+  i + 1}: ${
   JSON.stringify(c)}${picture ? ` Its own photograph (source "photo", `
   + `photograph-of-frame-${i + 1}.png) shows: ${picture}` : ''}${screen
   ? ` It shows screen:${screen}.` : ''}`;
 
 /** The task of one design call. `faults` are the last try's. */
 export function layoutTask({ brief, kind, picture, frames, height,
-  screens, notes, standing, faults, previous, idea,
+  screens, notes, standing, faults, previous, idea, thread,
   languages = languagesOf() }) {
   const said = faults?.length ? `\n\nYour last document was refused. Fix `
     + `exactly this:\n- ${faults.join('\n- ')}\nIt was:\n${previous}` : '';
@@ -72,6 +73,10 @@ export function layoutTask({ brief, kind, picture, frames, height,
     `Client: ${JSON.stringify({ business: brief.business,
       sector: brief.sector, goals: brief.goals, tone: brief.tone })}`,
     ...(idea ? [`The campaign idea: ${idea}`] : []),
+    ...(thread ? ['One accent line, drawn by the renderer, runs across '
+      + `every frame between y ${height - 170} and ${height - 126} and ends `
+      + `in a chair on the last: keep every words box and every screen above `
+      + `y ${height - 172}.`] : []),
     `This piece is a ${kind} of ${frames.length} frame(s). The `
     + `photograph of frame 1 (first picture, source "photo") shows: ${
       picture} On a later frame "photo" is that frame's own photograph.`,

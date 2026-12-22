@@ -48,6 +48,13 @@ export async function openRun({ records, folder, say, wiring = {},
       if (!p?.request) throw new Error(`${id} waits for no change`);
       return wired.ports.draft(C, O, p, review, fresh, cover, only);
     },
+    // new pictures for the change a piece waits for; its words stay
+    direct: async (id, review, base) => {
+      const rec = await records.get('social-order', `${C}/${O}`);
+      const p = rec?.pieces.find((x) => x.id === id);
+      if (!p?.request) throw new Error(`${id} waits for no change`);
+      return wired.ports.direct(C, O, p, review, base);
+    },
     redraw: async (id) => {
       const rec = await records.get('social-order', `${C}/${O}`);
       const p = rec?.pieces.find((x) => x.id === id);
