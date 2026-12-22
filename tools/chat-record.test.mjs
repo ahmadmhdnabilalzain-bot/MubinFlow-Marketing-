@@ -42,7 +42,7 @@ async function run(rows, { dir = tmp(), tail = '', gap, words } = {}) {
     const file = path.join(dir, 'words.txt');
     fs.writeFileSync(file, words.join('\n'));
     argv.push('--private', file);
-  }
+  } else argv.push('--no-private');
   await main(argv);
   const out = path.join(dir, 'out');
   const files = Object.fromEntries(fs.readdirSync(out).sort()
@@ -76,6 +76,9 @@ test('harness rows and blocks are left out', () => {
     lead('Tool loaded.', '01:00:00'),
     owner('[Image: original 10x10]', '01:00:00'),
     owner('[Request interrupted by user]', '01:00:00'),
+    owner('<local-command-stdout>ok</local-command-stdout>', '01:00:00'),
+    owner('<command-name>/model</command-name>', '01:00:00'),
+    owner('Base directory for this skill: /x\n\n# Skill', '01:00:00'),
   ]), []);
   const synthetic = lead('No response requested.', '01:00:00');
   synthetic.message.model = '<synthetic>';
@@ -213,6 +216,36 @@ test('private words are replaced, whole words only', async () => {
 });
 
 const squash = (s) => s.replace(/\s+/g, '');
+
+test('a word made private later is masked in filed blocks too', async () => {
+  // The wrap splits the two-word name at its space and the long one inside.
+  const two = `${'a'.repeat(70)} Quux Lantern end`;
+  const long = `${'b'.repeat(75)}Vexillum/end`;
+  const gap = [{ who: 'Owner', at: at('23:00:00', '21'), text: two }];
+  const rows = [lead('start', '01:00:00'), lead(two, '02:00:00'),
+    owner(long, '02:00:00')];
+  const first = await run(rows, { gap });
+  const words = ['quux lantern', `${'b'.repeat(75)}vexillum`];
+  const { files } = await run(rows, { dir: first.dir, words });
+  for (const [name, text] of Object.entries(files)) {
+    assert.doesNotMatch(squash(text), /quux|lantern|vexillum/i, name);
+    assert.equal(parseRecord(text).length,
+      parseRecord(first.files[name]).length, name);
+  }
+});
+
+test('within the log a fresh block replaces the filed one', async () => {
+  const start = lead('start', '01:00:00');
+  const first = await run([start, lead('old wording', '02:00:00')]);
+  const { files } = await run([start, lead('new wording', '02:00:00'),
+    lead('second', '02:00:30')], { dir: first.dir });
+  assert.deepEqual(parseRecord(files['chat-2026-12-22.md'])
+    .map((b) => b.body), ['start', 'new wording', 'second']);
+});
+
+test('it refuses to run without --private or --no-private', async () => {
+  await assert.rejects(main(['log.jsonl', 'out.md']), /--private/);
+});
 
 test('long lines wrap at 80 and nothing is lost', () => {
   const long = 'word '.repeat(40).trim();
