@@ -10,7 +10,11 @@
    "post-16"
   ],
   "own": {
-   "desk": "post-approve"
+   "wall": [
+    "post-approve",
+    "idea-1",
+    "idea-2"
+   ]
   }
  },
  "pieces": {
@@ -20,7 +24,7 @@
     0.02,
     0.016,
     0.47,
-    0.66
+    0.735
    ]
   },
   "post-16": {
@@ -29,7 +33,7 @@
     0.51,
     0.016,
     0.47,
-    0.66
+    0.735
    ]
   },
   "post-approve": {
@@ -38,7 +42,7 @@
     0.508,
     0.016,
     0.475,
-    0.73
+    0.732
    ]
   },
   "idea-1": {
@@ -86,8 +90,8 @@
  "wall": {
   "answers": "Content calendar and creative concepts",
   "pieces": [
-   "idea-1",
-   "idea-2",
+   "post-14",
+   "post-16",
    "idea-3"
   ]
  },
@@ -95,11 +99,12 @@
   "answers": "What does the marketing system cover?",
   "wide": true,
   "screens": [
-   "marketing-results",
-   "marketing-order-timeline"
+   "marketing-order-timeline",
+   "marketing-results"
   ]
  },
  "small": {
-  "marketing-results": "marketing-results-phone"
+  "marketing-results": "marketing-results-phone",
+  "marketing-order-timeline": "marketing-order-timeline-phone"
  }
 }

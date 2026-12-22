@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { at, click, DESK, open, PHONE, rowBoxes, scrollTo_, shoot, top }
+import { at, click, DESK, open, PHONE, scrollTo_, shoot, top }
   from './lib/demo-capture.mjs';
 
 const SITE = process.argv[2] ?? path.join(import.meta.dirname, '..',
@@ -115,41 +115,16 @@ async function shelf(browser, lang) {
   }
 }
 
-/** The claim followed day by day, on a desk and on a phone. */
-async function thread(browser, lang) {
-  const out = {};
-  for (const [key, size] of [['rows', DESK], ['phoneRows', PHONE]]) {
-    const { context, page, go } = await at(browser, size, lang, 'broker');
-    await go('#/broker-claimdesk/claim/clm-035');
-    if (key === 'phoneRows') {
-      // from the first day's row down, in either language
-      await page.evaluate(() => {
-        const day = [...document.querySelectorAll('main *')].find((e) => [
-          ...e.childNodes].some((n) => n.nodeType === 3
-          && /^\s*12 \S+ 2026/.test(n.textContent)));
-        scrollTo(0, day.getBoundingClientRect().top + scrollY - 110);
-      });
-      await page.waitForTimeout(700);
-      await snap(page, `thread-phone${suffix(lang)}`);
-    }
-    out[key] = await page.evaluate(rowBoxes);
-    await context.close();
-  }
-  return out;
-}
-
-const story = (marks, rows) => ({
+const story = (marks) => ({
   product: 'MubinFlow - Insurance Brokers',
   cover: { desk: 'broker-home', phones: ['flow-3', 'flow-5'],
-    own: { desk: 'broker-renewals', phone: 'broker-quotes-phone' } },
+    own: { desk: 'broker-renewals', phone: 'broker-renewals-phone' } },
   flow: { answers: 'How does a quote become a policy?',
     steps: [1, 2, 3, 4, 5].map((n) => `flow-${n}`),
     names: ['stepAbout', 'stepPapers', 'stepQuotes', 'stepPay',
       'stepPolicy'] },
   thread: { answers: 'What does your brokerage team work on?',
-    screen: 'view-claim-broker', phone: 'thread-phone',
-    rows: { en: rows.en.rows, ar: rows.ar.rows },
-    phoneRows: { en: rows.en.phoneRows, ar: rows.ar.phoneRows } },
+    screen: 'broker-quotes', phone: 'broker-quotes-phone' },
   shelf: { answers: 'What do your clients see?',
     screens: SHELF.map((v) => v.id) },
   records: ['claim', 'person', 'company'].map((id) => ({ id,
@@ -160,33 +135,19 @@ const story = (marks, rows) => ({
 
 const browser = await chromium.launch(proxy
   ? { proxy: { server: proxy } } : {});
-// ONLY=thread retakes one part and keeps the rest of story.json
-async function retake() {
-  const file = path.join(SITE, 'story.json');
-  const kept = JSON.parse(fs.readFileSync(file, 'utf8'));
-  for (const lang of LANGS) {
-    const t = await thread(browser, lang);
-    kept.thread.rows[lang] = t.rows;
-    kept.thread.phoneRows[lang] = t.phoneRows;
-  }
-  fs.writeFileSync(file, `${JSON.stringify(kept, null, 1)}\n`);
-}
-
 async function all() {
   await flow(browser);
   const marks = {};
-  const rows = {};
   for (const lang of LANGS) {
     await shelf(browser, lang);
-    rows[lang] = await thread(browser, lang);
     marks[lang] = await views(browser, lang);
   }
   fs.writeFileSync(path.join(SITE, 'story.json'),
-    `${JSON.stringify(story(marks, rows), null, 1)}\n`);
+    `${JSON.stringify(story(marks), null, 1)}\n`);
 }
 
 try {
-  await (process.env.ONLY === 'thread' ? retake() : all());
+  await all();
 } finally {
   await browser.close();
 }

@@ -121,20 +121,3 @@ export async function at(browser, size, lang, door) {
   };
   return { context, page, go };
 }
-
-/** The day-by-day rows of the claim, as parts of its screen. */
-export function rowBoxes() {
-  const rows = [...document.querySelectorAll('main li, main article, '
-    + 'main div')].filter((e) => {
-    const s = getComputedStyle(e);
-    const r = e.getBoundingClientRect();
-    return parseFloat(s.borderTopWidth) && r.height < 140 && r.width > 280
-      && /\d{1,2} \S+ 2026[,،] \d{2}:\d{2}/.test(e.innerText)
-      && r.bottom < innerHeight;
-  });
-  return rows.map((e) => {
-    const r = e.getBoundingClientRect();
-    return [r.left / innerWidth, r.top / innerHeight, r.width / innerWidth,
-      r.height / innerHeight].map((v) => +v.toFixed(4));
-  });
-}

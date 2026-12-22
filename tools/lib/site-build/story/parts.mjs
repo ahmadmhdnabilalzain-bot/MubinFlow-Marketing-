@@ -49,24 +49,31 @@ function thread(nodes, story, p) {
 }
 
 function shelf(nodes, story, p) {
-  const cls = story.shelf.wide ? 'sty-desk' : 'sty-hand';
+  // wide screens fill the row, each as tall as the others
+  if (story.shelf.wide) {
+    return `<section class="sty-sec sty-light sty-shelf">\n${words(nodes)
+    }\n${wall(story.shelf.screens, story, p, nodes[0].t)}\n${note(p)
+    }\n</section>`;
+  }
   const items = story.shelf.screens.map((id) => `<li>${shot(shown(story, id,
-    p.lang), { alt: nodes[0].t, cls,
-    sizes: '(min-width: 64rem) 40vw, 80vw' })}</li>`).join('\n');
-  return `<section class="sty-sec sty-light sty-shelf${
-    story.shelf.wide ? ' sty-pair' : ''}">\n${words(nodes)}\n`
-    + `<div class="sty-stack">\n<ul>\n${items}\n</ul>\n${note(p)
+    p.lang), { alt: nodes[0].t, cls: 'sty-hand',
+    sizes: '(min-width: 64rem) 30vw, 80vw' })}</li>`).join('\n');
+  return `<section class="sty-sec sty-light sty-shelf">\n${words(nodes)}\n`
+    + `<div class="sty-stack">\n<ul tabindex="0" aria-label="${
+    esc(nodes[0].t)}">\n${items}\n</ul>\n${note(p)
     }\n</div>\n</section>`;
 }
 
 /** Several finished pieces, each as a card at its own shape. */
-export function wall(ids, story, p, alt) {
+export function wall(ids, story, p, alt, cls = '') {
   const items = ids.map((id) => {
     const pic = shown(story, id, p.lang);
     return `<li style="--r:${(pic.w / pic.h).toFixed(3)}">${shot(pic, { alt,
-      cls: 'sty-card', sizes: '(min-width: 64rem) 30vw, 72vw' })}</li>`;
+      cls: 'sty-card', eager: cls !== '',
+      sizes: '(min-width: 64rem) 30vw, 72vw' })}</li>`;
   }).join('\n');
-  return `<ul class="sty-wall">\n${items}\n</ul>`;
+  return `<ul class="sty-wall${cls}" tabindex="0" aria-label="${
+    esc(alt)}">\n${items}\n</ul>`;
 }
 
 const pieces = (nodes, story, p) => `<section class="sty-sec sty-sheet">\n${

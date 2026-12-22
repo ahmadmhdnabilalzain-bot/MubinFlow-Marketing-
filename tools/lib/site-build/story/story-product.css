@@ -22,17 +22,20 @@ gap:1.25rem}
 .sty-side>*{margin:0}
 .sty-side .btn{text-align:center;justify-content:center;
 text-wrap:balance}
-.sty-detail>.sty-shot,.sty-detail>.sty-note{max-inline-size:20rem;
-margin-inline:auto}
-.sty-own .sty-set>.sty-piece{aspect-ratio:auto;max-inline-size:22rem;
-margin-inline:auto;transform:none}
-.sty-own .sty-piece img{block-size:auto}
-.sty-own .sty-b:has(.sty-piece){inline-size:100%;max-inline-size:22rem;
-margin-inline:auto}
-.sty-own .sty-set{padding-block-end:3rem;padding-inline-end:1rem}
-.sty-own .sty-set>.sty-square{aspect-ratio:1}
-.sty-own .sty-set>.sty-square img{object-fit:cover}
-.sty-own .pp-demo{margin-block-start:1rem}
+/* finished work, set in depth: the piece being approved in front */
+.sty-collage{display:grid;grid-template-columns:5fr 7fr;gap:1rem;
+list-style:none;margin:0;padding:0;overflow:visible;mask-image:none}
+.sty-collage li{min-inline-size:0;align-self:center}
+.sty-collage li:first-child{grid-row:span 2}
+@media(min-width:64rem){
+.sty-collage{perspective:1800px}
+.sty-collage li:first-child{transform:rotateY(8deg) translateZ(40px)}
+.sty-collage li:nth-child(2){transform:rotateY(-9deg)}
+.sty-collage li:nth-child(3){transform:rotateY(-9deg) translateX(-24px)}
+html[dir=rtl] .sty-collage li:first-child{transform:rotateY(-8deg)
+translateZ(40px)}
+html[dir=rtl] .sty-collage li:nth-child(n+2){transform:rotateY(9deg)}
+}
 @media(min-width:64rem){
 .sty-own .sty-set{padding-inline-end:3rem}
 .sty-detail{display:grid;grid-template-columns:1fr minmax(0,30rem);

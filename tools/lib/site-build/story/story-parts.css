@@ -1,5 +1,5 @@
 /* The sections under the first screen. */
-.sty-sec{padding:clamp(4.5rem,9vw,8rem) var(--edge);position:relative;
+.sty-sec{padding:clamp(3rem,6.5vw,6.5rem) var(--edge);position:relative;
 overflow-x:clip}
 .sty-light{background:var(--paper);color:var(--deep);
 --muted:color-mix(in srgb,var(--deep) 72%,var(--paper));
@@ -11,7 +11,7 @@ overflow-x:clip}
 color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
 var(--raised)}
 .sty-words{display:grid;gap:1.5rem;max-inline-size:80rem;
-margin:0 auto 3.5rem}
+margin:0 auto 2.5rem}
 .sty-words h2{font-size:clamp(2.1rem,4.4vw,4rem);margin:0}
 html[lang=en] .sty-words h2{letter-spacing:-.03em}
 .sty-words p{color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.3rem);
@@ -152,10 +152,10 @@ animation-range:entry 0% cover 40%}
 @keyframes sty-flat{from{transform:perspective(1600px) rotateX(14deg)
 scale(.94)}to{transform:perspective(1600px) rotateX(0)}}
 /* further screens, side by side and staggered */
-.sty-shelf ul{display:flex;gap:2rem;overflow-x:auto;
+.sty-stack ul{display:flex;gap:2rem;overflow-x:auto;
 scroll-snap-type:x mandatory;list-style:none;margin:0 auto 1.5rem;
 padding:0 .5rem 2rem;max-inline-size:72rem}
-.sty-shelf li{flex:0 0 min(70vw,19rem);scroll-snap-align:center}
+.sty-stack li{flex:0 0 min(70vw,19rem);scroll-snap-align:center}
 .sty-moment .sty-note,.sty-sheet .sty-note,.sty-thread .sty-note{
 max-inline-size:72rem;margin-inline:auto}
 .sty-thread .sty-note{max-inline-size:80rem}
@@ -167,32 +167,37 @@ margin:0 auto 1.5rem}
 padding:1px 1px 1rem;scroll-snap-type:x mandatory;align-items:flex-start}
 .sty-wall li{flex:0 0 min(72vw,22rem);scroll-snap-align:start}
 @media(min-width:64rem){
-.sty-wall{overflow:visible;justify-content:center}
+.sty-wall{overflow:visible;justify-content:safe center;margin-inline:auto}
 .sty-wall li{flex:var(--r) 1 0;min-inline-size:0;
 max-inline-size:calc(var(--r)*72dvh)}
 .sty-wall li:nth-child(2){margin-block-start:3rem}
 }
 @media(min-width:64rem){
-.sty-shelf ul{display:grid;overflow:visible;
+.sty-stack ul{display:grid;overflow:visible;
 grid-template-columns:repeat(3,minmax(0,19rem));
 justify-content:center;column-gap:4rem;align-items:start}
-.sty-pair ul{grid-template-columns:repeat(2,minmax(0,32rem))}
-.sty-shelf:not(.sty-pair) li:nth-child(2){z-index:2;scale:1.1}
-.sty-shelf:not(.sty-pair) li:nth-child(odd){margin-block-start:4rem}
-.sty-shelf:not(.sty-pair) li:first-child{rotate:-7deg;
-translate:4rem 0}
-.sty-shelf:not(.sty-pair) li:last-child{rotate:7deg;translate:-4rem 0}
-html[dir=rtl] .sty-shelf:not(.sty-pair) li:first-child{rotate:7deg;
-translate:-4rem 0}
-html[dir=rtl] .sty-shelf:not(.sty-pair) li:last-child{rotate:-7deg;
-translate:4rem 0}
-.sty-shelf:not(.sty-pair) ul{column-gap:0;padding-block:3rem 4rem}
-.sty-pair li:nth-child(2){margin-block-start:4rem}
-@media(max-width:63.99rem){.sty-pair li{flex-basis:min(85vw,34rem)}}
+.sty-stack li:nth-child(2){z-index:2;scale:1.06}
+.sty-stack li:nth-child(odd){margin-block-start:4rem}
+.sty-stack li:first-child{rotate:-5deg;
+translate:.5rem 0}
+.sty-stack li:last-child{rotate:5deg;translate:-.5rem 0}
+html[dir=rtl] .sty-stack li:first-child{rotate:5deg;
+translate:-.5rem 0}
+html[dir=rtl] .sty-stack li:last-child{rotate:-5deg;
+translate:.5rem 0}
+.sty-stack ul{column-gap:2rem;padding-block:3rem 4rem}
+/* a row that runs on fades at its far edge, and keeps a bar */
+@media(max-width:63.99rem){
+.sty-run,.sty-wall,.sty-stack ul{scrollbar-width:thin;
+scrollbar-color:var(--accent) transparent;
+mask-image:linear-gradient(90deg,#000 0 84%,#0006 94%,#000 100%)}
+html[dir=rtl] :is(.sty-run,.sty-wall,.sty-stack ul){
+mask-image:linear-gradient(270deg,#000 0 84%,#0006 94%,#000 100%)}
+}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
-.sty-shelf ul{animation:sty-up linear both;animation-timeline:view();
+.sty-stack ul{animation:sty-up linear both;animation-timeline:view();
 animation-range:entry 0% entry 60%}
 .sty-sheet>.sty-shot,.sty-wall{animation:sty-flat linear both;
 animation-timeline:view();animation-range:entry 0% cover 40%}
@@ -202,7 +207,7 @@ animation-timeline:view();animation-range:entry 0% cover 40%}
 .sty-moment h2 .st-live,.sty-end .st-live{white-space:nowrap}
 /* the last scene */
 .sty-end{background:var(--accent);color:var(--accent-ink);
-padding:clamp(5rem,11vw,10rem) var(--edge);text-align:center}
+padding:clamp(3.5rem,8vw,8rem) var(--edge);text-align:center}
 .sty-end h2{font-size:clamp(2.6rem,7.4vw,7rem);margin:0 auto 4rem;
 max-inline-size:12em;line-height:1.02}
 html[lang=en] .sty-end h2{letter-spacing:-.035em}
