@@ -45,11 +45,15 @@ export function coverFaults(picture, screens) {
     + 'screens, in the order of the story'])];
 }
 
-/** One card of a screen as a picture: { src, ratio }. */
-async function cardOf(screen) {
+/** One card of a screen as a picture: { src, ratio }. An Arabic screen
+ * is laid out mirrored, and so is the place of its card. */
+async function cardOf(of, lang) {
+  const ar = lang === 'ar' && Boolean(of.fileAr);
+  const screen = ar ? { ...of, file: of.fileAr, name: of.nameAr } : of;
   const { width, height } = await sharp(screen.file).metadata();
   const [x, y, w, h] = screen.card ?? [0, 0.2, 1, 0.2];
-  const asked = { left: Math.round(x * width), top: Math.round(y * height),
+  const asked = { left: Math.round((ar ? 1 - x - w : x) * width),
+    top: Math.round(y * height),
     width: Math.round(w * width), height: Math.round(h * height) };
   const band = await wholeBand(screen.file, asked) ?? asked;
   const box = await oneCard(screen.file, band) ?? band;
@@ -93,7 +97,11 @@ function card(c, p) {
       c.src}"></div>`;
 }
 
-const page = (cards, places, { ground, accent, ink, note }) => `<!doctype html>
+// Arabic is read from the right: the story starts there
+const mirror = (p) => ({ ...p, x: W - p.x, turn: -p.turn });
+
+const page = (cards, places, { ground, accent, ink, note, rtl }) =>
+  `<!doctype html>
 <style>
 *{margin:0;box-sizing:border-box}
 body{width:${W}px;height:${H}px;overflow:hidden;position:relative;
@@ -101,7 +109,8 @@ background:radial-gradient(900px 420px at 50% 74%,#2a3240 0,transparent 72%),
 linear-gradient(${ground} 0 52%,#0b0e13 100%)}
 svg,.card,.floor,b,p{position:absolute}
 b,p{font:500 25px Inter,sans-serif;color:${ink}}
-p{left:72px;top:${NOTE - 26}px;font-size:24px;font-weight:400;opacity:.72}
+p{${rtl ? 'right' : 'left'}:72px;top:${NOTE - 26}px;font-size:24px;
+font-weight:400;opacity:.72}
 svg{left:0;top:0}
 .card{border-radius:18px;overflow:hidden;
 box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14)}
@@ -113,7 +122,8 @@ box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14)}
 filter:blur(18px)}</style>${ring(accent)}${
   // the far cards first, so the near ones stand before them
   cards.map((c, i) => [c, places[i]]).sort((a, b) => a[1].foot - b[1].foot)
-    .map(([c, p]) => card(c, p)).join('')}<p>${note}</p>`;
+    .map(([c, p]) => card(c, p)).join('')}<p dir="${
+  rtl ? 'rtl' : 'ltr'}">${note}</p>`;
 
 const COLOURS = { ground: '#10151C', accent: '#F7C948', ink: '#F4F6F8' };
 
@@ -122,9 +132,13 @@ const noteOf = (brand, lang) => brand.screens.find((s) => s.label)
   ?.label?.[lang] ?? '';
 
 /** What the designer is told the picture is. */
-export const coverTold = (picture) => (coverIds(picture)
+export const coverShows = (picture) => (coverIds(picture)
   ? 'the product itself: real cards of its screens standing round one lit '
-    + 'loop, each named, in the order of the story, with the example line '
+    + 'loop' : picture);
+
+export const coverTold = (picture) => (coverIds(picture)
+  ? `${coverShows(picture)}, each named, in the order of the story, with `
+    + 'the example line '
     + 'at the foot. Frame 1 shows it whole, edge to edge, uncropped and '
     + `with no scrim, and its words end above y ${CLEAR}. It stands on `
     + 'frame 1 alone' : picture);
@@ -132,22 +146,22 @@ export const coverTold = (picture) => (coverIds(picture)
 /** A product cover is shown whole: its names and its example line stand
  * at its edges. */
 export function wholeCover(doc, picture) {
-  if (!coverIds(picture)) return doc;
+  if (!coverIds(picture) || !Array.isArray(doc?.frames)) return doc;
   return { ...doc, frames: doc.frames.map((f, i) => {
-    if (i || f.picture?.source !== 'photo') return f;
+    if (i || f?.picture?.source !== 'photo') return f;
     const { crop: _c, scrim: _s, ...rest } = f.picture;
-    return { ...f, picture: { ...rest, radius: 0,
+    return { ...f, picture: { ...rest, asIs: true, radius: 0,
       box: { x: 0, y: 0, w: W, h: H } } };
   }) };
 }
 
 /** The cover drawn by a browser of its own. */
-export async function drawCover(picture, brand) {
+export async function drawCover(picture, brand, lang = 'en') {
   const t = await import(new URL(
     '../../packages/social-templates/src/index.ts', import.meta.url).href);
   const browser = await t.marketingLaunch();
   try {
-    return { bytes: await productCover({ picture, brand, browser }),
+    return { bytes: await productCover({ picture, brand, browser, lang }),
       standIn: false };
   } finally { await browser.close(); }
 }
@@ -157,12 +171,14 @@ export async function productCover({ picture, brand, browser,
   lang = 'en' }) {
   const by = new Map(brand.screens.map((s) => [s.id, s]));
   const cards = await Promise.all(coverIds(picture)
-    .map((id) => cardOf(by.get(id))));
+    .map((id) => cardOf(by.get(id), lang)));
   const at = await browser.newPage({ viewport: { width: W, height: H },
     deviceScaleFactor: 2 });
   try {
-    await at.setContent(page(cards, PLACES[cards.length], {
-      ...COLOURS, ...brand.colours, note: noteOf(brand, lang) }));
+    const rtl = lang === 'ar';
+    const places = PLACES[cards.length];
+    await at.setContent(page(cards, rtl ? places.map(mirror) : places, {
+      ...COLOURS, ...brand.colours, rtl, note: noteOf(brand, lang) }));
     await at.evaluate(() => document.fonts.ready);
     return await at.screenshot({ type: 'png' });
   } finally { await at.close(); }

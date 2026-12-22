@@ -28,7 +28,7 @@ import { requiredScriptReasons }
 import { carryRetrieved, fileSheet, missingReasons, pictureReasons }
   from './plan-trace-seams.mjs';
 import { picturePromptFaults } from './plan-picture.mjs';
-import { designReasons, finishPost }
+import { designerNotes, designReasons, finishPost }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
@@ -139,7 +139,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
-      ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined)),
+      ? drawCover(w.picture, screened(await brandFor(c, o)),
+        (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
     make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
       : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))), people: !!w.design?.people,
@@ -391,7 +392,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         if (p.request && DESIGNED.has(cur.kind)) cur.answers = roundOf(p);
         // what the judge said reaches the designer, not only the writer
         if (lay && usesLayout(cur)) cur.design = { ...cur.design,
-          notes: `our creative director returned it: ${why.join('; ')}` };
+          notes: designerNotes(why, p.request) };
         if (dropsSlides(was, cur)) {
           reasons = [bareCarousel(cur)];
           cur = was;
@@ -423,6 +424,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
             { ...old, caption: p.caption }, reasons, catalogue))))));
       if (!sameScript(old, w)) throw new Error(`${p.id}: ${SCRIPT_KEPT}`);
       if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
+      // why it came back reaches the designer too
+      if (lay && usesLayout(w)) w.design = { ...w.design,
+        notes: designerNotes(reasons, p.request) };
       await keep(c, o, p.id, w);
       // a render the studio refuses goes back to the writer (madeFilm)
       const made = isFilm(w) && !sameMotion(w, old)
@@ -448,7 +452,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         request));
       // what was asked reaches the designer, not only the writer
       if (lay && !resumed && DESIGNED.has(w.kind) && w.design) w.design = {
-        ...w.design, notes: `the client asked: ${request}` };
+        ...w.design, notes: designerNotes([], request) };
       if (DESIGNED.has(w.kind)) w.answers = round;
       await keep(c, o, p.id, w);
       // new words or scenes: the client approves them before any render

@@ -62,7 +62,9 @@ export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5' }) {
 /** A slide of type alone stays in the world of the story: it stands on
  * the cover's ground, never on a pale card after dark scenes. */
 export function inStory(doc) {
-  const [cover, ...later] = doc?.frames ?? [];
+  // a malformed document is left for the check to name
+  if (!Array.isArray(doc?.frames) || !doc.frames.every(Boolean)) return doc;
+  const [cover, ...later] = doc.frames;
   if (cover?.picture?.source !== 'photo') return doc;
   const tone = ({ tone, ...l }) => ['light', 'dark'].includes(tone) ? l
     : { ...l, ...(tone ? { tone } : {}) };

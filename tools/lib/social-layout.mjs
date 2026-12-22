@@ -92,11 +92,17 @@ async function drawAll(t, doc, k, tmp) {
 }
 
 async function tryDoc(t, asked, k) {
+  const want = { frames: framesOf(k.w.design).length, height: k.height,
+    screens: k.screens, photo: true };
   const { doc, faults: cut } = await wholeScreens(
-    wholeCover(inStory(asked), k.w.picture), k.screens, k.languages[0])
-    .catch(() => ({ doc: asked, faults: [] }));
-  const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
-    .length, height: k.height, screens: k.screens, photo: true });
+    wholeCover(inStory(asked), k.w.picture), k.screens, k.languages[0],
+    k.height, k.languages).catch((e) => {
+    // a malformed document is told to the designer below; anything else
+    // is our fault, and never passes as a screen left uncut
+    if (!t.marketingCheckDoc(asked, want).length) throw e;
+    return { doc: asked, faults: [] };
+  });
+  const why = t.marketingCheckDoc(doc, want);
   if (!why.length) why.push(...sceneFaults(doc, k.scenes));
   if (why.length || cut.length) return { faults: [...why, ...cut] };
   const lost = unplaced(doc, framesOf(k.w.design), k.languages);

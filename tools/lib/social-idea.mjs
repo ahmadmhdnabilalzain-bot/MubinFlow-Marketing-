@@ -33,6 +33,10 @@ const PARTS = { who: 'the person', moment: 'the moment',
   trouble: 'what is at stake for them' };
 const empty = (x) => typeof x !== 'string' || !x.trim();
 
+// an answer is read loosely: anything but a list of things names none
+const thingsOf = (c) => (Array.isArray(c?.things)
+  ? c.things.filter(Boolean) : []);
+
 /** Why this campaign is not an idea yet, in words the writer can use. */
 export function ideaFaults(campaign) {
   if (!campaign) return ['the piece names no `campaign`: give the idea, '
@@ -44,9 +48,10 @@ export function ideaFaults(campaign) {
   }
   if (empty(campaign.question)) out.push('campaign.question is empty: '
     + 'say what the reader is left wanting to ask');
-  if (!campaign.things?.length) out.push('campaign.things is empty: list '
+  const things = thingsOf(campaign);
+  if (!things.length) out.push('campaign.things is empty: list '
     + 'what the pictures show and why each is naturally there');
-  for (const x of campaign.things ?? []) if (empty(x?.why)) out.push(
+  for (const x of things) if (empty(x?.why)) out.push(
     `"${x?.thing}" has no reason to be in the picture: give it one from `
     + 'the scene, or leave it out');
   return out;
@@ -70,8 +75,10 @@ const headsOf = ({ thing }) => String(thing).split(/,|\band\b|\//)
  * reason the writer now gives, the client has already asked about it. */
 export function questionedFaults(asked, w) {
   if (!asked || !DOUBT.test(asked)) return [];
-  const said = wordsOf(asked);
-  const heads = (w.campaign?.things ?? []).flatMap(headsOf);
+  // "Why the lamp? Keep the keys." doubts the lamp alone
+  const said = wordsOf(asked.split(/[.!?;\n]|\bbut\b/i)
+    .filter((s) => DOUBT.test(s)).join(' '));
+  const heads = thingsOf(w.campaign).flatMap(headsOf);
   return [...new Set(heads)].filter((h) => h.length > 2 && said.has(h))
     .map((h) => `the client already questioned the ${h} ("${asked}"): `
       + 'take it out of `things`, of every `picture` and of the words');

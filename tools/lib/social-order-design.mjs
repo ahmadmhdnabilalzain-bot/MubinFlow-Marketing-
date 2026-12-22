@@ -17,6 +17,13 @@ import { characterOf, makePeopleSet, falDoor }
   from './social-people.mjs';
 import { usesLayout } from './social-layout.mjs';
 
+/** What the designer is told of a new round: what the client asked and
+ * what our director faulted, neither pushing the other out. */
+export const designerNotes = (faults = [], request) => [
+  ...(request ? [`the client asked: ${request}`] : []),
+  ...(faults.length ? [`our creative director returned it: ${
+    faults.join('; ')}`] : [])].join('. ');
+
 const strs = (x) => typeof x === 'string' ? [x] : x && typeof x === 'object'
   ? Object.values(x).filter((v) => typeof v === 'string') : [];
 
