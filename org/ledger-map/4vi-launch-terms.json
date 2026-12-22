@@ -929,5 +929,14 @@
    "tools/site-build-pages-gates.test.mjs"
   ],
   "why": "no length of a title or description refuses a finished site"
+ },
+ {
+  "id": "4zb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-cover.test.mjs"
+  ],
+  "why": "a software client's cover is its own screens, never a symbol"
  }
 ]

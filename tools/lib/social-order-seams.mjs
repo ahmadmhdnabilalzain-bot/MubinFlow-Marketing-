@@ -4,6 +4,8 @@
 // org/approvals.json for the copy, and the delivery zip in the durable
 // zip folder. The pieces and their pictures are kept under `base`
 // (pieces/<client>/<order>/), so the client's screen can show them.
+import { coverIds, drawCover } from './social-cover.mjs';
+import { screensOf } from './social-layout.mjs';
 import { withScreens } from './social-layout-screens.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,6 +64,7 @@ const root = new URL('../../', import.meta.url).pathname;
 const SCRIPT_KEPT = 'the fix would change the approved script: our '
   + 'team decides';
 const DESIGNED = new Set(['post', 'carousel']);
+const screened = (brand) => ({ ...brand, screens: screensOf(brand) });
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
@@ -120,7 +123,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     catalogue });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
-    standIns,
+    standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
+      ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined)),
     make: (o, w) => pictures({ prompt: w.picture,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
@@ -186,7 +190,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     for (let tries = 0; ; tries++) {
       const why = [...strayArabic(cur, langs), ...!DESIGNED.has(cur.kind)
         ? (cur.design ? ['only a post or a carousel carries `design`'] : [])
-        : lay ? await layoutReasons(cur, langs)
+        : lay ? await layoutReasons(cur, langs,
+          (await brandFor(c, o)).screens)
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
       if (!why.length) return cur;

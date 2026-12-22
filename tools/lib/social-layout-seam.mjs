@@ -3,6 +3,7 @@
 // behind the order's door (seat graphic-designer).
 import fs from 'node:fs';
 import path from 'node:path';
+import { coverFaults } from './social-cover.mjs';
 import { makeLayout, usesLayout } from './social-layout.mjs';
 import { designFaults, sceneProblems } from './social-design-spec.mjs';
 import { languagesOf, namesOf } from './social-languages.mjs';
@@ -21,7 +22,8 @@ export function leftToDesigner(w) {
 }
 
 /** Why a written post or carousel cannot go to the designer yet. */
-export async function layoutReasons(w, languages = languagesOf()) {
+export async function layoutReasons(w, languages = languagesOf(),
+  screens = []) {
   const d = w.design;
   if (!d) return [`a ${w.kind} needs design.copy in ${
     namesOf(languages)}: our designer lays the words out`];
@@ -29,6 +31,7 @@ export async function layoutReasons(w, languages = languagesOf()) {
   if (w.kind === 'carousel' && !d.slides) out.push('a carousel needs '
     + 'design.slides: the frames after its cover');
   out.push(...await designFaults(d, { languages }));
+  out.push(...coverFaults(w.picture, screens));
   if (d.people) out.push(...sceneProblems(w.picture));
   return out;
 }
@@ -43,7 +46,7 @@ export const layoutStep = ({ designer, door, briefOf, brandFor }) =>
       designer: (a) => door('social-design', 'graphic-designer', c, o,
         () => designer(a)) });
     if (!r.ok) throw new Error(`${id}: the design was not drawn: ${
-      r.reasons.slice(0, 4).join('; ')}`);
+      r.reasons.join('; ')}`);
     return r;
   };
 

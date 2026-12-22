@@ -4,49 +4,63 @@
     "file": "broker-home.png",
     "title": "Broker home",
     "shows": "Policies in force, renewals due, what needs attention.",
-    "label": "Example: demo with fictional data"
+    "label": "Example: demo with fictional data",
+    "name": "Overview",
+    "card": [0, 0.2, 1, 0.2]
   },
   {
     "id": "broker-insurance",
     "file": "broker-insurance.png",
     "title": "Premiums",
     "shows": "Premium invoices: client, policy, amount, status.",
-    "label": "Example: demo with fictional data"
+    "label": "Example: demo with fictional data",
+    "name": "Invoice",
+    "card": [0, 0.37, 1, 0.2]
   },
   {
     "id": "broker-quotes",
     "file": "broker-quotes.png",
     "title": "Quotations",
     "shows": "Under the search, two quotes shared with clients.",
-    "label": "Example: demo with fictional data"
+    "label": "Example: demo with fictional data",
+    "name": "Quote",
+    "card": [0, 0.355, 1, 0.165]
   },
   {
     "id": "broker-renewals",
     "file": "broker-renewals.png",
     "title": "Renewals desk",
     "shows": "Renewals by days left, 45 to 15, and reminders.",
-    "label": "Example: demo with fictional data"
+    "label": "Example: demo with fictional data",
+    "name": "Renewal",
+    "card": [0, 0.232, 1, 0.21]
   },
   {
     "id": "broker-commission",
     "file": "broker-commission.png",
     "title": "Commission",
     "shows": "Commission by insurer: expected, stated, gap.",
-    "label": "Example: demo with fictional data"
+    "label": "Example: demo with fictional data",
+    "name": "Commission",
+    "card": [0, 0.3, 1, 0.2]
   },
   {
     "id": "client-home",
     "file": "client-home.png",
     "title": "Client home",
     "shows": "A client's app: cover, claims and quick actions.",
-    "label": "Example: demo with fictional data"
+    "label": "Example: demo with fictional data",
+    "name": "Client app",
+    "card": [0, 0.14, 1, 0.2]
   },
   {
     "id": "client-claims",
     "file": "client-claims.png",
     "title": "Client claims",
     "shows": "Start a claim, and a filed one being reviewed.",
-    "label": "Example: demo with fictional data"
+    "label": "Example: demo with fictional data",
+    "name": "Claim",
+    "card": [0, 0.42, 1, 0.15]
   },
   {
     "id": "company-fleet",

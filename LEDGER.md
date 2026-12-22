@@ -4537,3 +4537,11 @@ The owner's words are in
   counted), reading and access needs, safety, security and privacy, a
   law, or an owner rule. What a writer should aim for is told as an aim
   and never refused. Goes further than 4yi for client work.
+- **4zb** (2026-12-22) Owner, on the carousel's cover (a car key, a house
+  key and a folder inside a gold loop): "Whats the point of the keys
+  here? Are they relevant?" and "Why did the agent come up with this
+  idea?". Cause: the writer was told to describe a scene for a
+  photographer, which suits a shop and not software. Rule: a first
+  picture shows the thing that is offered, clear in one second without
+  the caption, never a symbol that has to be explained. A product that
+  lives on a screen is shown by its own real screens, drawn by code.

@@ -32,12 +32,15 @@ async function paidFor(file, make) {
 }
 
 /** `make(o, w)` pays the picture maker; `finish(c, o, id, w, r)` lays the
- * picture out. `standIns`: may a labelled stand-in pass as a piece? */
-export function pictureSteps({ make, finish, dir, standIns }) {
+ * picture out. `cover(c, o, w)`: a picture drawn from the client's own
+ * screens, or nothing. `standIns`: may a labelled stand-in pass as a piece? */
+export function pictureSteps({ make, finish, dir, standIns, cover }) {
   const picture = async (c, o, id, w, pre) => {
     const key = createHash('sha256').update(`${w.kind} ${w.picture}`)
       .digest('hex').slice(0, 12);
-    const r = pre ?? await paidFor(path.join(dir(c, o),
+    // a cover of the client's own screens is drawn free, never bought
+    const r = pre ?? await cover?.(c, o, w)
+      ?? await paidFor(path.join(dir(c, o),
       `${id}-paid-${key}.png`), () => make(o, w));
     const f = await finish(c, o, id, w, r);
     return { ...r, ...f, bytes: r.bytes };

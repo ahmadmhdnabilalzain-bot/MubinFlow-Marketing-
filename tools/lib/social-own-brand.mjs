@@ -38,6 +38,8 @@ export function ownScreens(product, languages = languagesOf()) {
     const ar = rows.find((x) => x.id === `${r.id}-ar`);
     if (!(ar && said) && languages.includes('ar')) return [];
     return [{ id: r.id, file: file(r.file), shows: r.shows,
+      ...(r.name ? { name: r.name } : {}), ...(r.card ? { card: r.card }
+        : {}),
       ...(ar && said ? { fileAr: file(ar.file) } : {}),
       label: { en: r.label, ...(ar && said ? { ar: said } : {}) } }];
   });

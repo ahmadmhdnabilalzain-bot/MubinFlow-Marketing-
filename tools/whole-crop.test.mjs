@@ -130,8 +130,9 @@ test('planted: words alone in a set of screens go back; the writer is '
   const r = await wholeScreens({ v: 1, frames: [f, f, { text: f.text }] },
     screens, 'en');
   assert.match(r.faults.join(), /frames\[2\] is without a screen/);
-  assert.deepEqual(withScreens({ a: 1 }, { screens: [{ shows: 'x' }] }),
-    { a: 1, productScreens: ['x'] });
+  assert.deepEqual(withScreens({ a: 1 }, { screens: [{ id: 's',
+    shows: 'x' }] }),
+    { a: 1, productScreens: ['s: x'] });
 });
 
 test('a part of a phone screen never ends on a heading with nothing '

@@ -61,7 +61,8 @@ function onGrid(frames) {
 
 /** The writer's brief with what each filed screen shows. */
 export const withScreens = (brief, brand) => (brand?.screens?.length
-  ? { ...brief, productScreens: brand.screens.map((s) => s.shows) }
+  ? { ...brief, productScreens: brand.screens.map((s) =>
+    `${s.id}: ${s.shows}`) }
   : brief);
 export const withoutScreens = ({ productScreens: _, ...brief }) => brief;
 
