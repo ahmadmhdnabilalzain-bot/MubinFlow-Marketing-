@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
 import { javaArgs, superviseLanguageTool }
   from './lib/languagetool-server.mjs';
 
@@ -54,4 +55,25 @@ test('one setting moves the server, the probe and the gate', () => {
   const tier = fs.readFileSync(
     new URL('./lib/arabic-tools-tier.mjs', import.meta.url), 'utf8');
   assert.ok(!tier.includes('127.0.0.1:8081'), 'the tier asks one port');
+});
+
+test('a second host uses the server already running, and starts its own '
+  + 'when that one goes', async () => {
+  const port = PORT + 2;
+  const first = http.createServer((q, r) => r.end('{}'));
+  await new Promise((done) => first.listen(port, '127.0.0.1', done));
+  const said = [];
+  const lt = superviseLanguageTool({ port, retryMs: 50,
+    command: [process.execPath, ['-e', SERVER.replace(`${PORT}`, `${port}`)]],
+    log: (l) => said.push(l) });
+  try {
+    assert.equal(await lt.ready(5000), true);
+    assert.equal(lt.pid(), undefined, 'it started no server of its own');
+    assert.match(said.join(), /using the one/);
+    first.closeAllConnections();
+    await new Promise((done) => first.close(done));
+    await new Promise((done) => setTimeout(done, 400));
+    assert.equal(await lt.ready(10_000), true);
+    assert.ok(lt.pid(), 'its own server now');
+  } finally { first.close(); await lt.stop(); }
 });

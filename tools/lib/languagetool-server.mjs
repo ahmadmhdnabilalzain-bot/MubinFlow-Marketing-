@@ -28,14 +28,27 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 export function superviseLanguageTool({ dir, port = LT_PORT, heapMb,
   retryMs = 2000, log = console.log,
   command = ['java', javaArgs({ dir, port, heapMb })] }) {
-  let child, timer, stopped = false;
+  let child, timer, stopped = false, borrowed = false;
+  const later = () => {
+    timer = setTimeout(() => { timer = undefined; start(); }, retryMs);
+  };
   const again = (why) => {
     child = undefined;
     if (stopped || timer) return;
     log(`languagetool: ${why}; starting again`);
-    timer = setTimeout(() => { timer = undefined; start(); }, retryMs);
+    later();
   };
-  function start() {
+  // another host on this machine may run one already: it is used, and
+  // watched, and ours is started only when it answers no more
+  async function start() {
+    const there = await languageToolAnswers(port);
+    if (stopped) return;
+    if (there) {
+      if (!borrowed) log(`languagetool: using the one on port ${port}`);
+      borrowed = true;
+      return later();
+    }
+    borrowed = false;
     child = spawn(command[0], command[1], { stdio: 'ignore' });
     child.once('error', (e) => again(e.message));
     child.once('exit', (code, sig) => again(`ended (${sig ?? code})`));
@@ -43,7 +56,7 @@ export function superviseLanguageTool({ dir, port = LT_PORT, heapMb,
   const answers = () => languageToolAnswers(port);
   async function ready(timeoutMs = 120_000) {
     for (const end = Date.now() + timeoutMs; Date.now() < end;) {
-      if (child?.pid && await answers()) return true;
+      if ((child?.pid || borrowed) && await answers()) return true;
       await pause(Math.min(retryMs, 500));
     }
     return false;
