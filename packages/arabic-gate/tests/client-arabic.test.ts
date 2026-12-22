@@ -42,7 +42,10 @@ describe("the client Arabic groups and their records", () => {
     for (const g of gated) {
       for (const l of marketingClientArabicLines(g)) {
         const line = marketingClientLine(l.id.replace(/^client\./, ""));
-        expect(line.ar, `${l.id} is shown in English`).not.toBe(line.en);
+        // a brand name the same in both languages cannot fall back
+        if (l.ar !== l.en) {
+          expect(line.ar, `${l.id} is shown in English`).not.toBe(line.en);
+        }
         expect(line.ar, l.id).toBe(l.ar.replace(/\{(\w+)\}/g, "{$1}"));
       }
     }
