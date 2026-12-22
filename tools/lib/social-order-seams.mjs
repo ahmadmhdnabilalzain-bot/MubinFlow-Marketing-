@@ -77,15 +77,18 @@ const DESIGNED = new Set(['post', 'carousel']);
 const roundOf = (p) => `${p.revised ?? 0} ${p.request}`;
 // the idea the client passed over is kept with the piece by code, so no
 // later piece comes back to it (4zd)
-function passOver(w, old, request) {
+// a draft nobody was shown is passed over, never called the client's refusal
+export function passOver(w, old, request, shown = true) {
   const idea = old.campaign?.idea;
   if (!idea || !w.campaign || w.campaign.idea === idea) return;
-  const line = `${idea} (the client: ${JSON.stringify(request)})`;
+  const line = shown
+    ? `${idea} (the client: ${JSON.stringify(request)})` : idea;
   const before = [old.campaign.passedOver ?? [],
     w.campaign.passedOver ?? []].flat();
   w.campaign = { ...w.campaign,
     passedOver: [...new Set([...before, line])],
-    refused: [...new Set([...old.campaign.refused ?? [], line])] };
+    refused: [...new Set([...old.campaign.refused ?? [],
+      ...(shown ? [line] : [])])] };
 }
 const screened = (brand) => ({ ...brand, screens: screensOf(brand) });
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
@@ -426,7 +429,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         async () => agents.revise(b, { ...old, caption: p.caption },
           chosen ? `${request}\n${chosen}` : request, catalogue)))),
     request, p.id, chosen));
-    passOver(w, old, request);
+    passOver(w, old, request, old.answers !== roundOf({ ...p, request }));
     return { old, w, resumed };
   };
   // every seam runs as this order's job: a paid call anywhere inside

@@ -12,7 +12,8 @@ import { doubtedWords, refusedFaults } from './lib/social-refused.mjs';
 import { backToIdeas, buyerFaults, buyerReader }
   from './lib/social-buyer.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
-import { socialSeams } from './lib/social-order-seams.mjs';
+import { passOver, socialSeams }
+  from './lib/social-order-seams.mjs';
 import { SETS } from './lib/social-own-products.mjs';
 
 const l = (say) => ({ say, source: 'test' });
@@ -187,3 +188,11 @@ test('a change keeps its words, and taken up again asks no model',
     await seams.revise('c', 'o-4', p, 'Say it shorter');
     assert.equal(calls, 0);
   });
+
+test('a draft nobody saw is never recorded as the client\'s refusal', () => {
+  const old = { campaign: { idea: 'A note under the mug', refused: ['A'] } };
+  const w = { campaign: { idea: 'Three books' } };
+  passOver(w, old, 'Shorter', false);
+  assert.deepEqual(w.campaign.refused, ['A']);
+  assert.deepEqual(w.campaign.passedOver, ['A note under the mug']);
+});
