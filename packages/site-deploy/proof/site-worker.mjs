@@ -59,6 +59,22 @@ await check('unknown event', post(mf, '/api/count',
 await counts(mf, 'preview sends are kept apart, marked TEST', [
   'TEST contact_request_sent|product=insurance-brokers|language=en 1',
   'TEST marketing_start_clicked|language=ar 1']);
+const from = { 'cf-connecting-ip': '203.0.113.9' };
+await check('longest Arabic message', post(mf, '/api/forms/contact',
+  enquiry({ lang: 'ar', message: 'ب'.repeat(1900),
+    submissionId: 'proof-0004' }), from), 200);
+await check('a forged subject', post(mf, '/api/forms/contact',
+  enquiry({ product: 'x\nName: y' }), from), 422);
+await check('a huge body', post(mf, '/api/forms/contact',
+  enquiry({ message: 'x'.repeat(70_000) }), from), 400);
+await check('a long click id', post(mf, '/api/count',
+  { event: 'marketing_start_clicked', language: 'ar',
+    sendId: 'z'.repeat(500) }), 422);
+for (let i = 0; i < 3; i += 1) {
+  await post(mf, '/api/forms/contact', enquiry(), from);
+}
+await check('one connection over the limit', post(mf,
+  '/api/forms/contact', enquiry(), from), 429);
 await mf.dispose();
 
 // the counting itself, on D1: live stage, clicks need no inbox

@@ -35,4 +35,6 @@ export const script = bundle.outputFiles[0].text;
 
 export const serve = (STAGE) => new Miniflare({ modules: true, script,
   compatibilityDate: '2026-07-01', compatibilityFlags: ['nodejs_compat'],
-  d1Databases: ['COUNTS'], bindings: STAGE ? { STAGE } : {} });
+  d1Databases: ['COUNTS'], bindings: STAGE ? { STAGE } : {},
+  ratelimits: { LIMIT: { namespace_id: '1001',
+    simple: { limit: 6, period: 60 } } } });

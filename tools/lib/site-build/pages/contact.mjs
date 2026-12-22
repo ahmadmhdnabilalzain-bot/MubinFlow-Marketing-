@@ -7,6 +7,10 @@ import { wordsOf } from './words-of.mjs';
 const slug = (name) => String(name).split(' - ').at(-1).toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** The server writes the subject above the message, so the box takes
+ * that much less than the form handler's 2000. */
+export const MESSAGE_MAX = 1900;
+
 export const contactFaults = (page, ctx) => (ctx.contactForm ? [] : [
   `website-copy holds no contactForm: page "${page.name}" cannot be built`]);
 
@@ -40,7 +44,8 @@ function form(w, lang, ctx) {
       input('email', w.email[lang], 'email', 'email')}\n${
       subject(w, lang, ctx.first.groups)}\n`
     + `<label for="f-message">${esc(w.message[lang])}</label>\n<textarea `
-    + 'id="f-message" name="message" rows="5" required maxlength="2000">'
+    + `id="f-message" name="message" rows="5" required maxlength="${
+      MESSAGE_MAX}">`
     + '</textarea>\n<label class="ct-consent"><input type="checkbox" '
     + `name="consent" value="yes" required> <span>${
       esc(w.consent[lang])}</span></label>\n`

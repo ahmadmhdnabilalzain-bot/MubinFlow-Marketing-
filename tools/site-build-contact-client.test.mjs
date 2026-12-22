@@ -1,0 +1,52 @@
+// The contact page's own script, run against a stand-in page: a visitor
+// whose browser kept the tick, or whose first send was held, can still
+// send.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const code = fs.readFileSync(new URL(
+  './lib/site-build/pages/client/contact.js', import.meta.url), 'utf8');
+
+function page(answers) {
+  const sent = [];
+  const on = {};
+  const button = { disabled: false };
+  const form = { action: '/api/forms/contact', noValidate: false,
+    dataset: { form: 'contact', lang: 'en' },
+    elements: { product: { options: [], value: '' }, consent: {
+      checked: true, addEventListener: () => {} } },
+    querySelector: () => button, querySelectorAll: () => [],
+    addEventListener: (k, fn) => { on[k] = fn; } };
+  vm.runInNewContext(code, { document: { querySelector: () => form },
+    location: { search: '' }, URLSearchParams, Date, Math, Object,
+    String, FormData: class { *[Symbol.iterator]() {} },
+    fetch: async (_url, o) => {
+      sent.push(Object.fromEntries(o.body));
+      const [ok, code] = answers[sent.length - 1];
+      return { ok, json: async () => ({ ok, code }) };
+    } });
+  const press = () => on.submit({ preventDefault: () => {} });
+  return { sent, press };
+}
+
+test('a tick the browser kept still carries its time', async () => {
+  const p = page([[true]]);
+  await p.press();
+  assert.match(p.sent[0].consentAt, /^\d+$/);
+});
+
+test('after a held send the next one is a new send', async () => {
+  const p = page([[false, 'held'], [true]]);
+  await p.press();
+  await p.press();
+  assert.notEqual(p.sent[0].submissionId, p.sent[1].submissionId);
+});
+
+test('after another refusal the send keeps its id', async () => {
+  const p = page([[false, 'invalid-input'], [true]]);
+  await p.press();
+  await p.press();
+  assert.equal(p.sent[0].submissionId, p.sent[1].submissionId);
+});
