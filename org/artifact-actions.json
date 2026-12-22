@@ -1,0 +1,704 @@
+{
+ "note": [
+  "What each document step opens (LEDGER 4zn): one row an artifact of",
+  "org/artifacts.json. tools/review-fixes.test.mjs fails without one."
+ ],
+ "steps": {
+  "business-read": "client-brief",
+  "business-read-review": "client-brief"
+ },
+ "artifacts": {
+  "proposal-draft": {
+   "actions": [],
+   "guides": [
+    "skills/managing-director/templates/proposal-draft.md",
+    "skills/managing-director/frameworks/proposal-and-sow-anatomy.md"
+   ]
+  },
+  "proposal": {
+   "actions": [],
+   "guides": [
+    "skills/managing-director/frameworks/proposal-and-sow-anatomy.md",
+    "skills/managing-director/checklists/proposal-checks.md"
+   ]
+  },
+  "security-questionnaire-answers": {
+   "actions": [],
+   "guides": [
+    "skills/operations-manager/templates/security-questionnaire-answers.md",
+    "skills/operations-manager/frameworks/questionnaire-answers-structure.md"
+   ]
+  },
+  "client-brief": {
+   "actions": ["client-question"],
+   "guides": [
+    "skills/client-onboarding/playbooks/discovery-interview.md",
+    "skills/client-onboarding/frameworks/plain-word-intake.md"
+   ]
+  },
+  "access-checklist": {
+   "actions": [],
+   "guides": [
+    "skills/client-onboarding/templates/access-checklist.md",
+    "skills/client-onboarding/playbooks/collect-access-assets.md"
+   ]
+  },
+  "onboarding-pack": {
+   "actions": [],
+   "guides": [
+    "skills/client-onboarding/templates/onboarding-pack.md",
+    "skills/client-onboarding/frameworks/enterprise-onboarding.md"
+   ]
+  },
+  "resource-confirmation": {
+   "actions": [],
+   "guides": [
+    "skills/operations-manager/templates/resource-confirmation.md",
+    "skills/operations-manager/frameworks/resource-models.md"
+   ]
+  },
+  "arabic-brand-sheet": {
+   "actions": [],
+   "guides": [
+    "skills/arabic-editor/playbooks/build-arabic-brand-sheet.md",
+    "skills/arabic-editor/templates/arabic-brand-sheet.md"
+   ]
+  },
+  "assessment-social": {
+   "actions": [],
+   "guides": [
+    "skills/social-media-manager/templates/assessment-social.md",
+    "skills/social-media-manager/playbooks/social-commerce-and-dm-funnels.md"
+   ]
+  },
+  "assessment-copy": {
+   "actions": [],
+   "guides": [
+    "skills/copywriter/templates/assessment-copy.md",
+    "skills/copywriter/playbooks/arabic-copy-and-transcreation.md"
+   ]
+  },
+  "assessment-design": {
+   "actions": [],
+   "guides": [
+    "skills/graphic-designer/templates/assessment-design.md",
+    "skills/graphic-designer/playbooks/present-and-defend-design.md"
+   ]
+  },
+  "assessment-arabic": {
+   "actions": [],
+   "guides": [
+    "skills/arabic-editor/templates/assessment-arabic.md",
+    "skills/arabic-editor/playbooks/run-the-arabic-gate.md"
+   ]
+  },
+  "assessment-search": {
+   "actions": [],
+   "guides": [
+    "skills/seo-specialist/templates/assessment-search.md",
+    "skills/seo-specialist/playbooks/search-console-settings.md"
+   ]
+  },
+  "assessment-paid": {
+   "actions": [],
+   "guides": [
+    "skills/ppc-specialist/templates/assessment-paid.md",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md"
+   ]
+  },
+  "assessment-conversion": {
+   "actions": [],
+   "guides": [
+    "skills/cro-specialist/templates/assessment-conversion.md",
+    "skills/cro-specialist/playbooks/store-conversion.md"
+   ]
+  },
+  "assessment-lifecycle": {
+   "actions": [],
+   "guides": [
+    "skills/crm-email-specialist/templates/assessment-lifecycle.md",
+    "skills/crm-email-specialist/playbooks/lifecycle-report.md"
+   ]
+  },
+  "assessment-website": {
+   "actions": [],
+   "guides": [
+    "skills/web-developer/templates/assessment-website.md",
+    "skills/web-developer/checklists/assessment-checks.md"
+   ]
+  },
+  "win-plan": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-strategist/playbooks/win-plan.md",
+    "skills/marketing-strategist/templates/win-plan.md"
+   ]
+  },
+  "agency-recommendation": {
+   "actions": [],
+   "guides": [
+    "skills/account-manager/templates/agency-recommendation.md",
+    "skills/account-manager/checklists/recommendation-checks.md"
+   ]
+  },
+  "cost-model": {
+   "actions": [],
+   "guides": [
+    "skills/costing-analyst/templates/cost-model.md",
+    "skills/costing-analyst/playbooks/cost-the-post-mix.md"
+   ]
+  },
+  "research-dossier": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-strategist/templates/research-dossier.md",
+    "skills/marketing-strategist/playbooks/gulf-audience-research.md"
+   ]
+  },
+  "competitor-watch": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-strategist/playbooks/competitor-watch.md",
+    "skills/marketing-strategist/templates/competitor-watch.md"
+   ]
+  },
+  "marketing-strategy": {
+   "actions": ["strategy"],
+   "guides": [
+    "skills/marketing-strategist/templates/marketing-strategy.md",
+    "skills/marketing-strategist/playbooks/strategy-document.md"
+   ]
+  },
+  "roadmap-90d": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-strategist/playbooks/roadmap-90d.md",
+    "skills/marketing-strategist/templates/roadmap-90d.md"
+   ]
+  },
+  "content-pillars": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-strategist/playbooks/content-pillars-campaigns.md",
+    "skills/marketing-strategist/templates/content-pillars.md"
+   ]
+  },
+  "measurement-plan": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-analyst/playbooks/measurement-method.md",
+    "skills/marketing-analyst/playbooks/measurement-plan.md"
+   ]
+  },
+  "budget-allocation": {
+   "actions": ["strategy"],
+   "guides": [
+    "skills/performance-lead/playbooks/budget-allocation.md",
+    "skills/performance-lead/templates/budget-allocation.md"
+   ]
+  },
+  "project-plan": {
+   "actions": [],
+   "guides": [
+    "skills/project-manager/playbooks/project-dashboard.md",
+    "skills/project-manager/playbooks/project-plan.md"
+   ]
+  },
+  "status-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/project-manager/templates/status-report.md",
+    "skills/project-manager/playbooks/stakeholder-map-and-contact-report.md"
+   ]
+  },
+  "task-log": {
+   "actions": [],
+   "guides": [
+    "skills/project-manager/frameworks/task-state-machine.md",
+    "skills/project-manager/templates/task-log.md"
+   ]
+  },
+  "work-request": {
+   "actions": [],
+   "guides": [
+    "skills/account-manager/templates/work-request.md",
+    "skills/account-manager/playbooks/present-the-plan-and-field-work.md"
+   ]
+  },
+  "request-routing": {
+   "actions": [],
+   "guides": [
+    "skills/account-manager/templates/request-routing.md",
+    "skills/account-manager/playbooks/request-to-brief.md"
+   ]
+  },
+  "brand-guidelines": {
+   "actions": ["colour-type"],
+   "guides": [
+    "skills/creative-director/playbooks/brand-guidelines.md",
+    "skills/creative-director/templates/brand-guidelines.md"
+   ]
+  },
+  "creative-direction": {
+   "actions": [],
+   "guides": [
+    "skills/creative-director/playbooks/creative-direction.md",
+    "skills/creative-director/templates/creative-direction.md"
+   ]
+  },
+  "creative-brief": {
+   "actions": [],
+   "guides": [
+    "skills/creative-director/playbooks/creative-brief.md",
+    "skills/creative-director/templates/creative-brief.md"
+   ]
+  },
+  "review-decision": {
+   "actions": [],
+   "guides": [
+    "skills/creative-director/playbooks/review-decision.md",
+    "skills/creative-director/templates/review-decision.md"
+   ]
+  },
+  "disclosure-record": {
+   "actions": [],
+   "guides": ["skills/quality-reviewer/templates/disclosure-record.md"]
+  },
+  "copy-deliverable": {
+   "actions": ["web-copy", "caption"],
+   "guides": [
+    "skills/copywriter/templates/copy-deliverable.md",
+    "skills/copywriter/playbooks/arabic-copy-and-transcreation.md"
+   ]
+  },
+  "design-deliverable": {
+   "actions": ["page-layout", "colour-type"],
+   "guides": [
+    "skills/graphic-designer/templates/design-deliverable.md",
+    "skills/graphic-designer/playbooks/present-and-defend-design.md"
+   ]
+  },
+  "production-plan": {
+   "actions": [],
+   "guides": [
+    "skills/film-producer/playbooks/write-the-production-plan.md",
+    "skills/film-producer/templates/production-plan.md"
+   ]
+  },
+  "generation-plan": {
+   "actions": ["film-shot", "picture-person"],
+   "guides": [
+    "skills/generation-specialist/playbooks/write-the-generation-plan.md",
+    "skills/generation-specialist/templates/generation-plan.md"
+   ]
+  },
+  "rough-cut": {
+   "actions": [],
+   "guides": [
+    "skills/film-editor/playbooks/build-the-rough-cut.md",
+    "skills/film-editor/checklists/rough-cut-check.md"
+   ]
+  },
+  "grade-pass": {
+   "actions": [],
+   "guides": [
+    "skills/colourist/playbooks/grade-to-the-real-place.md",
+    "skills/colourist/playbooks/grade-generated-footage.md"
+   ]
+  },
+  "sound-pass": {
+   "actions": ["music-sound", "voice-over"],
+   "guides": [
+    "skills/sound-designer/playbooks/trending-sound-request.md",
+    "skills/sound-designer/playbooks/sound-off-and-silence.md"
+   ]
+  },
+  "composite-pass": {
+   "actions": [],
+   "guides": [
+    "skills/compositor/playbooks/when-not-to-composite.md",
+    "skills/compositor/playbooks/write-the-composite-pass.md"
+   ]
+  },
+  "video-deliverable": {
+   "actions": [],
+   "guides": [
+    "skills/film-editor/templates/video-deliverable.md",
+    "skills/film-editor/frameworks/code-rendered-video.md"
+   ]
+  },
+  "content-calendar": {
+   "actions": ["strategy", "caption"],
+   "guides": ["skills/social-media-manager/checklists/calendar-review.md"]
+  },
+  "trend-watch": {
+   "actions": [],
+   "guides": [
+    "skills/trend-analyst/playbooks/weekly-trend-watch.md",
+    "skills/trend-analyst/checklists/trend-watch-review.md"
+   ]
+  },
+  "video-brief": {
+   "actions": ["film-script"],
+   "guides": [
+    "skills/social-media-manager/playbooks/video-brief.md",
+    "skills/social-media-manager/checklists/video-brief-review.md"
+   ]
+  },
+  "community-rules": {
+   "actions": [],
+   "guides": [
+    "skills/community-manager/playbooks/write-community-rules.md",
+    "skills/community-manager/checklists/community-rules-review.md"
+   ]
+  },
+  "publishing-log": {
+   "actions": [],
+   "guides": ["skills/social-media-manager/templates/publishing-log.md"]
+  },
+  "engagement-log": {
+   "actions": [],
+   "guides": [
+    "skills/community-manager/checklists/engagement-log-review.md",
+    "skills/community-manager/templates/engagement-log.md"
+   ]
+  },
+  "seo-audit": {
+   "actions": [],
+   "guides": [
+    "skills/seo-specialist/playbooks/seo-audit-run.md",
+    "skills/seo-specialist/templates/seo-audit.md"
+   ]
+  },
+  "keyword-map": {
+   "actions": ["keyword-research"],
+   "guides": [
+    "skills/seo-specialist/templates/keyword-map.md",
+    "skills/seo-specialist/playbooks/keyword-competitor-data.md"
+   ]
+  },
+  "seo-change-set": {
+   "actions": [],
+   "guides": [
+    "skills/seo-specialist/templates/seo-change-set.md",
+    "skills/seo-specialist/playbooks/on-page-change-set.md"
+   ]
+  },
+  "paid-media-plan": {
+   "actions": ["strategy", "ad-copy"],
+   "guides": [
+    "skills/ppc-specialist/playbooks/paid-media-plan.md",
+    "skills/ppc-specialist/templates/paid-media-plan.md"
+   ]
+  },
+  "campaign-build": {
+   "actions": ["ad-copy"],
+   "guides": [
+    "skills/ppc-specialist/playbooks/snapchat-campaign-build.md",
+    "skills/ppc-specialist/playbooks/meta-campaign-build.md"
+   ]
+  },
+  "cro-audit": {
+   "actions": [],
+   "guides": [
+    "skills/cro-specialist/playbooks/cro-audit.md",
+    "skills/cro-specialist/templates/cro-audit.md"
+   ]
+  },
+  "experiment-plan": {
+   "actions": [],
+   "guides": [
+    "skills/cro-specialist/playbooks/experiment-plan.md",
+    "skills/cro-specialist/frameworks/bilingual-experiment-design.md"
+   ]
+  },
+  "landing-page-spec": {
+   "actions": [],
+   "guides": [
+    "skills/cro-specialist/playbooks/landing-page-spec.md",
+    "skills/cro-specialist/templates/landing-page-spec.md"
+   ]
+  },
+  "landing-page-build": {
+   "actions": [],
+   "guides": [
+    "skills/web-developer/playbooks/landing-page-build.md",
+    "skills/web-developer/templates/landing-page-build.md"
+   ]
+  },
+  "qa-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/web-developer/templates/qa-report.md",
+    "skills/web-developer/playbooks/pre-launch-qa.md"
+   ]
+  },
+  "website-brief": {
+   "actions": [],
+   "guides": [
+    "skills/account-manager/templates/website-brief.md",
+    "skills/account-manager/playbooks/request-to-brief.md"
+   ]
+  },
+  "website-concept": {
+   "actions": [],
+   "guides": [
+    "skills/creative-director/playbooks/website-concept-pictures.md",
+    "skills/creative-director/templates/website-concept.md"
+   ]
+  },
+  "concept-cards": {
+   "actions": [],
+   "guides": [
+    "skills/creative-director/templates/concept-cards.md",
+    "skills/creative-director/playbooks/website-concept-pictures.md"
+   ]
+  },
+  "card-preview": {
+   "actions": [],
+   "guides": [
+    "skills/generation-specialist/templates/card-preview.md",
+    "skills/generation-specialist/templates/concept-preview.md"
+   ]
+  },
+  "concept-preview": {
+   "actions": [],
+   "guides": [
+    "skills/generation-specialist/templates/concept-preview.md",
+    "skills/generation-specialist/playbooks/website-pictures-from-concept.md"
+   ]
+  },
+  "website-copy": {
+   "actions": ["web-copy"],
+   "guides": [
+    "skills/copywriter/playbooks/website-order-copy-run.md",
+    "skills/copywriter/frameworks/website-system-copy.md"
+   ]
+  },
+  "website-concept-pictures": {
+   "actions": ["picture-place", "picture-product"],
+   "guides": [
+    "skills/generation-specialist/playbooks/website-pictures-from-concept.md",
+    "skills/generation-specialist/templates/website-concept-pictures.md"
+   ]
+  },
+  "website-visuals": {
+   "actions": ["picture-place", "picture-product"],
+   "guides": [
+    "skills/generation-specialist/templates/website-visuals.md",
+    "skills/generation-specialist/playbooks/website-pictures-from-concept.md"
+   ]
+  },
+  "website-design": {
+   "actions": ["page-layout", "colour-type"],
+   "guides": [
+    "skills/graphic-designer/templates/website-design.md",
+    "skills/graphic-designer/playbooks/present-and-defend-design.md"
+   ]
+  },
+  "council-record": {
+   "actions": [],
+   "guides": ["skills/creative-director/templates/council-record.md"]
+  },
+  "website-motion-choice": {
+   "actions": [],
+   "guides": [
+    "skills/account-manager/templates/website-motion-choice.md",
+    "skills/account-manager/templates/website-brief.md"
+   ]
+  },
+  "website-motion": {
+   "actions": ["motion-script"],
+   "guides": [
+    "skills/web-developer/templates/website-motion.md",
+    "skills/web-developer/frameworks/open-motion-stack.md"
+   ]
+  },
+  "website-build": {
+   "actions": ["page-layout"],
+   "guides": [
+    "skills/web-developer/templates/website-build.md",
+    "skills/web-developer/playbooks/wordpress-build-maintain.md"
+   ]
+  },
+  "website-launch": {
+   "actions": [],
+   "guides": [
+    "skills/project-manager/templates/website-launch.md",
+    "skills/project-manager/playbooks/launch-runbook.md"
+   ]
+  },
+  "lifecycle-map": {
+   "actions": [],
+   "guides": [
+    "skills/crm-email-specialist/playbooks/lifecycle-map.md",
+    "skills/crm-email-specialist/templates/lifecycle-map.md"
+   ]
+  },
+  "email-campaign": {
+   "actions": ["client-message", "headline-hook"],
+   "guides": [
+    "skills/crm-email-specialist/playbooks/email-campaign.md",
+    "skills/crm-email-specialist/templates/email-campaign.md"
+   ]
+  },
+  "optimisation-plan": {
+   "actions": [],
+   "guides": ["skills/performance-lead/templates/optimisation-plan.md"]
+  },
+  "learning-log": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-analyst/playbooks/monthly-learning-log.md",
+    "skills/marketing-analyst/templates/learning-log.md"
+   ]
+  },
+  "performance-dashboard": {
+   "actions": ["report"],
+   "guides": [
+    "skills/marketing-analyst/templates/performance-dashboard.md",
+    "skills/marketing-analyst/playbooks/dashboard-build.md"
+   ]
+  },
+  "performance-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/marketing-analyst/templates/performance-report.md",
+    "skills/marketing-analyst/playbooks/report-automation.md"
+   ]
+  },
+  "social-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/social-media-manager/templates/social-report.md",
+    "skills/social-media-manager/playbooks/social-commerce-and-dm-funnels.md"
+   ]
+  },
+  "ranking-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/seo-specialist/templates/ranking-report.md",
+    "skills/seo-specialist/playbooks/monitoring-report.md"
+   ]
+  },
+  "paid-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/ppc-specialist/templates/paid-report.md",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md"
+   ]
+  },
+  "lifecycle-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/crm-email-specialist/playbooks/lifecycle-report.md",
+    "skills/crm-email-specialist/templates/lifecycle-report.md"
+   ]
+  },
+  "client-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/marketing-analyst/playbooks/monthly-client-report.md",
+    "skills/marketing-analyst/templates/client-report.md"
+   ]
+  },
+  "effectiveness-case": {
+   "actions": [],
+   "guides": [
+    "skills/marketing-analyst/playbooks/effectiveness-case.md",
+    "skills/marketing-analyst/templates/effectiveness-case.md"
+   ]
+  },
+  "client-update": {
+   "actions": ["client-message"],
+   "guides": [
+    "skills/account-manager/templates/client-update.md",
+    "skills/account-manager/frameworks/client-context.md"
+   ]
+  },
+  "account-plan": {
+   "actions": [],
+   "guides": [
+    "skills/account-manager/playbooks/inherited-account-and-billing.md",
+    "skills/account-manager/playbooks/account-health.md"
+   ]
+  },
+  "escalation": {
+   "actions": [],
+   "guides": [
+    "skills/account-manager/playbooks/escalation-talks.md",
+    "skills/account-manager/templates/escalation.md"
+   ]
+  },
+  "ops-review": {
+   "actions": [],
+   "guides": [
+    "skills/operations-manager/playbooks/ops-review.md",
+    "skills/operations-manager/templates/ops-review.md"
+   ]
+  },
+  "usage-report": {
+   "actions": ["report"],
+   "guides": [
+    "skills/operations-manager/templates/usage-report.md",
+    "skills/operations-manager/playbooks/usage-recording.md"
+   ]
+  },
+  "sop": {
+   "actions": [],
+   "guides": [
+    "skills/operations-manager/playbooks/sop-writing.md",
+    "skills/operations-manager/templates/sop.md"
+   ]
+  },
+  "agency-scorecard": {
+   "actions": [],
+   "guides": [
+    "skills/managing-director/templates/agency-scorecard.md",
+    "skills/managing-director/playbooks/monthly-agency-review.md"
+   ]
+  },
+  "service-plan": {
+   "actions": [],
+   "guides": [
+    "skills/project-manager/templates/service-update.md",
+    "skills/project-manager/templates/service-plan.md"
+   ]
+  },
+  "service-update": {
+   "actions": [],
+   "guides": [
+    "skills/project-manager/templates/service-update.md",
+    "skills/project-manager/templates/service-plan.md"
+   ]
+  },
+  "logo-brief": {
+   "actions": [],
+   "guides": [
+    "skills/logo-designer/templates/logo-brief.md",
+    "skills/logo-designer/playbooks/logo-method.md"
+   ]
+  },
+  "logo-routes": {
+   "actions": ["logo-mark"],
+   "guides": [
+    "skills/logo-designer/templates/logo-routes.md",
+    "skills/logo-designer/playbooks/present-the-routes.md"
+   ]
+  },
+  "business-kit": {
+   "actions": [],
+   "guides": [
+    "skills/business-kit-designer/templates/business-kit.md",
+    "skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md"
+   ]
+  },
+  "meeting-notes": {
+   "actions": [],
+   "guides": [
+    "skills/project-manager/templates/meeting-notes.md",
+    "skills/project-manager/playbooks/meeting-wip.md"
+   ]
+  }
+ }
+}

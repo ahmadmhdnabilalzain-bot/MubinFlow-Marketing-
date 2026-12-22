@@ -21,6 +21,9 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
+import { actionContext, shaped, stripAnswer, takeFollowed }
+  from "./actions.mjs";
+import { fillGaps, gapDir, isFilling, keepResults } from "./action-gaps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
@@ -338,12 +341,16 @@ function toLine(c, r, e, o) {
 /** The knowledge door (LEDGER 4sk): what a call of this caller's role
  * carries, or a refusal that is logged and thrown. */
 function doorOf(c, dir) {
+  const a = actionContext();
   try {
-    const k = assemble(c.role, undefined, { jobsRoot: c.root,
+    const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
       query: c.query, stepKind: c.stepKind, gate: c.gate,
       order: c.order ?? readOrderId(dir) ?? undefined,
-      preBrief: c.preBrief });
+      preBrief: c.preBrief, kind: c.kind ?? a.kind,
+      actionText: c.actionText ?? c.query,
+      renderModel: c.renderModel ?? a.model, filling: isFilling(),
+      actions: [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])] });
     if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
       + "no pool record");
     return k;
@@ -356,6 +363,24 @@ function doorOf(c, dir) {
     }
     throw err;
   }
+}
+
+/** A guide that is missing does not stop the call (4zo): the nearest
+ * guides, or a provisional one from research, go with it, and the gap is
+ * kept for the audit step. */
+async function withGapsFilled(k, c) {
+  if (!k.gaps?.length || isFilling()) return k;
+  const got = await fillGaps(k.gaps, { task: c.actionText ?? c.query ?? "",
+    dir: gapDir(process.env, c.root), ask: seatAsk });
+  k.pool.guides = { ...k.pool.guides, gaps: got.record };
+  return { ...k, guides: [k.guides, got.block].filter(Boolean)
+    .join("\n\n") };
+}
+
+/** The research and check seats: metered like any call. */
+async function seatAsk(q) {
+  const { claudeAsk } = await import("./claude-ask.mjs");
+  return (await claudeAsk({ ...q, step: "guide-gap" })).text;
 }
 
 /** A review's notes judge work, they are not client copy: the copy's
@@ -448,6 +473,32 @@ function promptOf(j) {
 /** Providers whose calls are an agent's thinking: they pass the door. */
 const DOOR_PROVIDERS = new Set(["anthropic", "google"]);
 
+/** The words of a request: its messages or parts and its system. */
+const wordsOf = (j) => [j?.system, j?.messages, j?.contents,
+  j?.requests].filter(Boolean).map((x) => typeof x === "string" ? x
+  : JSON.stringify(x)).join("\n");
+
+/** A provider's JSON answer without the guides line, and the line. */
+export function withoutGuides(buf) {
+  try {
+    const j = JSON.parse(buf.toString("utf8"));
+    const parts = j.content ?? j.candidates?.[0]?.content?.parts ?? [];
+    const said = [];
+    for (const p of parts.filter((x) => typeof x.text === "string")) {
+      const got = takeFollowed(p.text);
+      p.text = got.text;
+      if (got.followed) said.push(got.followed);
+    }
+    if (!said.length) return { buf, followed: null };
+    // an empty text block must not go back to the model in a tool turn
+    const full = (x) => x.text !== "";
+    if (j.content) j.content = j.content.filter(full);
+    else parts.splice(0, parts.length, ...parts.filter(full));
+    return { followed: said.join("; "), empty: parts.length === 0
+      || j.content?.length === 0, buf: Buffer.from(JSON.stringify(j)) };
+  } catch { return { buf, followed: null }; }
+}
+
 /** The text a model answered, from the provider's JSON; null if none. */
 function textOfAnswer(provider, buf) {
   try {
@@ -496,8 +547,10 @@ export async function gatedFetch(url, init = {}) {
   // only a call that SENDS text can carry the pool: reading a batch's
   // results sends none, and its line files no pool (W-DOOR)
   const sends = r.method === "POST";
-  const k = DOOR_PROVIDERS.has(r.provider) && sends ? doorOf(c, dir)
-    : null;
+  const words = sends ? wordsOf(r.json) : "";
+  const k = DOOR_PROVIDERS.has(r.provider) && sends
+    ? await withGapsFilled(doorOf({ ...c,
+      actionText: c.actionText ?? words }, dir), c) : null;
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
   // a call that cannot carry the pool is refused, never sent; a picture
@@ -515,21 +568,38 @@ export async function gatedFetch(url, init = {}) {
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
-  const callId = crypto.randomUUID();
+  let callId = crypto.randomUUID();
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
-  let res;
-  try { res = await fetch(url, init); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
-      door }));
-    throw err;
+  let res, buf, a, good, cut;
+  // the guides line alone is no answer: asked once more, both counted,
+  // and the second answer is treated as the first
+  for (let asks = 0; ; asks += 1) {
+    try { res = await fetch(url, init); } catch (err) {
+      append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+        door }));
+      throw err;
+    }
+    buf = Buffer.from(await res.arrayBuffer());
+    const headers = Object.fromEntries([...res.headers]
+      .map(([k, v]) => [k.toLowerCase(), v]));
+    a = readAnswer(r, e, res.status, headers, buf);
+    good = res.status >= 200 && res.status < 300;
+    cut = k && good ? withoutGuides(buf) : { buf };
+    if (!cut.empty || asks > 0) break;
+    append(dir, toLine(c, r, e, { ...a, status: res.status, order,
+      callId, door, outcome: "ok" }));
+    checkCap(c, dir, e, r.provider);
+    callId = crypto.randomUUID();
+    append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
+      order, callId, basis: "pending", door }));
   }
-  const buf = Buffer.from(await res.arrayBuffer());
   const headers = Object.fromEntries([...res.headers]
     .map(([k, v]) => [k.toLowerCase(), v]));
-  const a = readAnswer(r, e, res.status, headers, buf);
-  const good = res.status >= 200 && res.status < 300;
   if (k && good) {
+    buf = cut.buf;
+    if (cut.followed && door?.pool) door.pool = { ...door.pool,
+      guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
     await judged(dir, c, r, e, k, { ...a, costUsd: (a.micros ?? 0) / 1e6,
       text: textOfAnswer(r.provider, buf) }, callId, order);
   }
@@ -550,6 +620,17 @@ export async function gatedHttp(r) {
     body: new Uint8Array(await res.arrayBuffer()) };
 }
 
+/** One run of a command seat; an answer that is the guides line alone is
+ * asked once more, and costs what both cost. */
+async function asked(run, k) {
+  const a = await run(k);
+  const at = typeof a?.text === "string" ? a : a?.answer;
+  if (typeof at?.text !== "string" || !at.text.includes("<guides>")
+    || takeFollowed(at.text).text !== "") return a;
+  const b = await run(k);
+  return { ...b, costUsd: (a.costUsd ?? 0) + (b.costUsd ?? 0) };
+}
+
 /** A paid call that is not an HTTP request of ours (the Claude command
  * line, which holds the credential itself): the same gateway as
  * `gatedFetch`. `spec` is { provider, model, estimateUsd }, the
@@ -562,10 +643,12 @@ export async function gatedHttp(r) {
 export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
-    stepKind: spec.stepKind, answers: spec.answers }) };
+    stepKind: spec.stepKind, answers: spec.answers,
+    actions: spec.actions && [...(usageContext().actions ?? []),
+      ...spec.actions], actionText: spec.actionText }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
-  const k = doorOf(c, dir);
+  const k = await withGapsFilled(doorOf(c, dir), c);
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -583,10 +666,18 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
-  try { a = await run(k); } catch (err) {
+  try { a = await asked(run, k); } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
     throw err;
+  }
+  // the guides the seat says it followed, off the answer and onto the
+  // call's record (4zn)
+  const followed = shaped(stripAnswer(a) ?? a?.followed);
+  if (followed) door.pool = { ...door.pool,
+    guides: { ...door.pool.guides, followed } };
+  if (followed && k.gaps?.length && !isFilling()) {
+    keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
   await judged(dir, c, r, e, k, a, callId, order);
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),

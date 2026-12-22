@@ -9,6 +9,7 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
+import { withActions } from "./actions.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
 import { fitPlan } from "./gen-loop-plan.mjs";
 import { current } from "./pre-make.mjs";
@@ -44,9 +45,12 @@ async function ask(ctx, step, model, task, files = []) {
   const system = FORM[step];
   const want = step === "review" ? isOpus : isSonnet;
   if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
-  const a = await ctx.ports.model({ step, model, system, carried: seg,
+  // the job's actions reach the door whichever seam the site wired
+  const a = await withActions({ actions: ctx.job.actions,
+    kind: ctx.job.kind, model: ctx.job.model }, () => ctx.ports.model({
+    step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
-    segments: ctx.pool.segments, job: ctx.job });
+    segments: ctx.pool.segments, job: ctx.job }));
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
   // a render made from this text names this call as its plan (4tz)

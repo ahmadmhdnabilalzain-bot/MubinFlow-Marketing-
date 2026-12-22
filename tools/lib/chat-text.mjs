@@ -2,7 +2,10 @@
 // line wraps. The record is public, so every message passes through here.
 const WIDTH = 80;
 const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
-const NOISE = /^(Tool loaded\.$|\[Image: original|\[Request interrupted)/;
+// Harness text that arrives in a person's turn: never something they said.
+const NOISE = new RegExp('^(Tool loaded\\.$|\\[Image: original'
+  + '|\\[Request interrupted|<local-command-|<command-(name|message)>'
+  + '|Base directory for this skill:)');
 
 // One text block, or '' when the harness wrote it and not a person.
 export function cleanBlock(text) {
@@ -64,9 +67,15 @@ const RULES = [
     '[local path]'],
 ];
 
+// A filed line may have been wrapped inside the word, so a line break (with
+// its indent or quote mark) is allowed between any two of its characters.
+const BREAK = '(?:\\n[ \\t>]*)?';
+const GAP = '(?:[\\s_-]|\\n[ \\t]*>)+';
+const literal = (c) => c.replace(/[.*+?^${}()|[\]\\]/, '\\$&');
+
 function wordRule(word) {
-  const body = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    .replace(/\s+/g, '[\\s_-]+');
+  const body = word.split(/\s+/)
+    .map((part) => [...part].map(literal).join(BREAK)).join(GAP);
   return ['private word',
     new RegExp(`(?<![A-Za-z])${body}(?:s)?(?![A-Za-z])`, 'gi'),
     '[another project]'];

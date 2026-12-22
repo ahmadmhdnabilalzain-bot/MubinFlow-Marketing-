@@ -7,6 +7,13 @@
  ],
  "infra": [
   {
+   "why": "the audit seat of a missing guide (4zo): it makes no order work",
+   "files": [
+    "tools/lib/guide-audit.mjs",
+    "tools/lib/actions-scan.mjs"
+   ]
+  },
+  {
    "why": "hands the card steps their seams; makes no call itself",
    "files": [
     "tools/lib/card-deps.mjs"

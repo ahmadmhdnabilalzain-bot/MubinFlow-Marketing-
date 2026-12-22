@@ -1,0 +1,620 @@
+{
+ "note": [
+  "Actions and the guides each opens (LEDGER 4zl, 4zn). Code:",
+  "tools/lib/actions.mjs. \"craft\" names a work of craft-handover.json;",
+  "\"signals\" recognise an action on a call's own words; a long one is",
+  "{\"join\": [...]}. \"@x/\" is a folder of \"dirs\". Checked by",
+  "tools/actions.test.mjs."
+ ],
+ "dirs": {
+  "gen": "skills/generation-specialist",
+  "copy": "skills/copywriter",
+  "media": "skills/media-generation",
+  "social": "skills/social-media-manager",
+  "judge": "skills/judge-standards",
+  "mkt": "skills/marketing-strategist",
+  "sound": "skills/sound-designer",
+  "seo": "skills/seo-specialist",
+  "arabic": "skills/arabic-editor",
+  "logo": "skills/logo-designer",
+  "design": "skills/design-foundations",
+  "graphic": "skills/graphic-designer",
+  "motion": "skills/motion-design",
+  "analyst": "skills/marketing-analyst",
+  "client": "skills/client-onboarding",
+  "account": "skills/account-manager",
+  "web": "skills/web-developer",
+  "words": "docs/benchmarks/words",
+  "bench": "docs/benchmarks",
+  "taste": "skills/taste"
+ },
+ "actions": {
+  "picture-person": {
+   "is": "the prompt or direction for a picture with a person",
+   "makes": ["text", "picture", "website", "social"],
+   "why": "the owner's bar: a person reads as photographed (4zi)",
+   "craft": {"work": "picture-write", "people": true},
+   "signals": [
+    {
+     "join": [
+      "\\b(prompt|photo(graph)?s?|picture|image|render)s?\\",
+      "b[^\\n]{0,160}\\b(people|person|man|woman|men|women|",
+      "child(ren)?|family|team|staff|customers?|owner|adv",
+      "is[eo]r|broker|couple|faces?|portrait)\\b"
+     ]
+    },
+    {
+     "join": [
+      "\\b(people|person|man|woman|men|women|child(ren)?|f",
+      "amily|team|staff|customers?|owner|advis[eo]r|broke",
+      "r|couple|faces?|portrait)\\b[^\\n]{0,80}\\b(picture|p",
+      "hotograph|photo)\\b"
+     ]
+    }
+   ],
+   "judge": {"craft": {"work": "picture-judge", "people": true}}
+  },
+  "picture-place": {
+   "is": "the prompt for a picture of a room, street or place",
+   "makes": ["text", "picture", "website", "social"],
+   "why": "a place must read as that place",
+   "craft": {"work": "picture-write"},
+   "guides": [
+    ["@gen/frameworks/emirates-dress-settings.md", "Settings: what to write"],
+    [
+     "@gen/playbooks/product-and-place-fidelity.md",
+     "The client's own pictures are the real product",
+     "Places across a film"
+    ]
+   ],
+   "signals": [
+    {
+     "join": [
+      "\\b(prompt|photo(graph)?s?|picture|image|render)s?\\",
+      "b[^\\n]{0,120}\\b(of|showing) (an? |the )?(office|sh",
+      "op|room|street|skyline|interior|building|clinic|vi",
+      "lla)"
+     ]
+    }
+   ],
+   "judge": {"craft": {"work": "picture-judge"}}
+  },
+  "picture-product": {
+   "is": "the prompt for a picture of a product",
+   "makes": ["text", "picture", "website", "social"],
+   "why": "the client's product must stay true",
+   "craft": {"work": "picture-write"},
+   "guides": [
+    ["@media/product-fidelity.md"],
+    ["@gen/playbooks/product-and-place-fidelity.md", "Steps"]
+   ],
+   "signals": [
+    {
+     "join": [
+      "\\b(prompt|photo(graph)?s?|picture|image|render)s?\\",
+      "b[^\\n]{0,100}\\b(product|bottle|packshot|jar|packag",
+      "e)s?\\b"
+     ]
+    }
+   ],
+   "judge": {"craft": {"work": "picture-judge"}}
+  },
+  "picture-edit": {
+   "is": "an edit or repair of a picture that exists",
+   "makes": ["text", "picture", "website", "social"],
+   "why": "an edit changes only what is asked",
+   "craft": {"work": "picture-edit"},
+   "signals": [
+    {
+     "join": [
+      "\\b(edit|retouch|repair|inpaint)\\w* (this|the) (pic",
+      "ture|photo|image)"
+     ]
+    }
+   ],
+   "judge": {"craft": {"work": "picture-judge"}}
+  },
+  "picture-layers": {
+   "is": "a background removed or a layer lifted out",
+   "makes": ["text", "picture", "website", "social"],
+   "why": "edges decide if it looks pasted",
+   "guides": [
+    ["@bench/makers/finish-background.md"],
+    ["@graphic/frameworks/cutouts-and-masters.md"]
+   ],
+   "signals": [
+    {
+     "join": [
+      "\\b(background removal|remove the background|cut[- ",
+      "]?out|transparent layer)\\b"
+     ]
+    }
+   ]
+  },
+  "film-shot": {
+   "is": "the prompt for one film shot",
+   "makes": ["text", "film", "social"],
+   "why": "movement and faces are where film reads as made",
+   "craft": {"work": "film-write", "people": true},
+   "signals": [
+    "\\b(film|video) (shot|clip) prompt",
+    "\\bprompt\\b[^\\n]{0,60}\\b(film shot|video clip|reel shot)"
+   ],
+   "judge": {"craft": {"work": "film-judge", "people": true}}
+  },
+  "talking-person": {
+   "is": "a person speaking to camera",
+   "makes": ["text", "film", "social"],
+   "why": "lips, eyes and pace give a made speaker away",
+   "craft": {"work": "film-write", "people": true},
+   "guides": [
+    [
+     "@gen/playbooks/speech-to-camera.md",
+     "Steps",
+     "Quality gate",
+     "Failure modes"
+    ],
+    ["skills/video-editing/performance-faces.md"]
+   ],
+   "signals": ["\\b(to camera|talking head|lip[- ]?sync|speaks on screen)\\b"],
+   "judge": {"craft": {"work": "film-judge", "people": true}}
+  },
+  "film-script": {
+   "is": {
+    "join": [
+     "a film or reel script or scenario: hook, story, be",
+     "ats, spoken lines"
+    ]
+   },
+   "makes": ["text", "film", "social"],
+   "why": "the owner: a scenario must open storyline and hooks (4zn)",
+   "guides": [
+     ["@words/ws5-creator-founder-scripts.md"],
+    ["@copy/frameworks/hook-starter-bank.md"],
+    [
+     "@copy/frameworks/ad-script-craft.md",
+     "4. The hook (about 1.5 seconds)",
+     "5. The lead and the stakes",
+     "6. The body loop",
+     "7. The call to action",
+     "8. A picture for every line",
+     "9. Words for the ear",
+     "10. Delivery and length"
+    ],
+    ["@words/ws2-story-for-ads.md"],
+    [
+     "@copy/frameworks/verbal-hooks-retention.md",
+     "What the first seconds must do",
+     "The hook list (one list, one count rule)"
+    ],
+    ["@copy/playbooks/video-and-reel-scripts.md", "Steps", "Quality gate"]
+   ],
+   "signals": [
+    "\\b(film|video|reel|spoken|radio) (scenario|script)\\b",
+    "\\bscenario\\b[^\\n]{0,60}\\b(film|video|reel)\\b",
+    "\\b(storyboard|spoken lines|beats? of the (film|reel))\\b"
+   ],
+   "judgeGuides": [
+    ["@copy/frameworks/ad-script-craft.md", "Failure modes"],
+    ["@taste/great-hook-script-story.md"],
+    ["@judge/standards-story.md"]
+   ]
+  },
+  "motion-script": {
+   "is": "a motion-graphics script or specification",
+   "makes": ["text", "film", "social"],
+   "why": "motion without a story and timing is noise",
+   "guides": [
+    ["@motion/method.md"],
+    ["@motion/holds-and-ambient-motion.md"],
+    ["@motion/recipes-hook-product.md"]
+   ],
+   "signals": ["\\b(motion[- ]graphics?|kinetic type|motion spec)"],
+   "judgeGuides": [
+    ["@motion/motion-judgement.md"],
+    ["@motion/craft-faults-and-fixes.md"]
+   ]
+  },
+  "voice-over": {
+   "is": "words to be heard, and how they are spoken",
+   "makes": ["text", "film", "social"],
+   "why": "writing for the ear differs from the page",
+   "guides": [
+    ["@arabic/frameworks/writing-for-the-ear.md"],
+    [
+     "@copy/frameworks/ad-script-craft.md",
+     "9. Words for the ear",
+     "10. Delivery and length"
+    ],
+    ["@sound/playbooks/direct-a-voice-take.md"],
+    ["@media/voice.md"]
+   ],
+   "signals": ["\\bvoice[- ]?over\\b", "\\bnarrat(or|ion) (script|lines)\\b"],
+   "judgeGuides": [
+    ["@sound/checklists/review-check.md"],
+    ["@sound/frameworks/generated-audio-faults.md"]
+   ]
+  },
+  "music-sound": {
+   "is": "a music or sound-effects brief or prompt",
+   "makes": ["text", "film", "social"],
+   "why": "sound carries half of a film",
+   "guides": [
+    ["@media/sound-and-music.md"],
+    ["@sound/playbooks/music-for-the-piece.md"],
+    ["@sound/frameworks/sound-prompt-patterns-by-model.md"]
+   ],
+   "signals": ["\\b(music|sound effects?|sfx) (prompt|brief|bed)\\b"],
+   "judgeGuides": [["@sound/checklists/sound-craft-review-bar.md"]]
+  },
+  "caption": {
+   "is": "a social post caption",
+   "makes": ["text", "social"],
+   "why": "the first line decides if the post is read",
+   "guides": [
+    [
+     "@copy/playbooks/social-captions.md",
+     "Steps",
+     "Quality gate",
+     "Failure modes"
+    ],
+    ["@social/frameworks/hashtags-and-keywords.md"],
+    ["@copy/frameworks/machine-text-marks.md", "The marks"]
+   ],
+   "signals": [
+    {
+     "join": [
+      "\\bcaptions?\\b[^\\n]{0,60}\\b(post|instagram|linkedin",
+      "|tiktok|social)\\b"
+     ]
+    },
+    "\\b(write|draft)\\b[^\\n]{0,40}\\bcaptions?\\b"
+   ],
+   "judgeGuides": [["@judge/standards-post.md"], ["@taste/great-words.md"]]
+  },
+  "carousel": {
+   "is": "a carousel's story and the words on each slide",
+   "makes": ["text", "social"],
+   "why": "a carousel is a story told by swiping",
+   "guides": [
+    ["@social/playbooks/carousel-and-thumbnail-brief.md"],
+    ["@graphic/playbooks/social-carousel.md"],
+    [
+     "@copy/frameworks/writing-for-screen.md",
+     "1. On-screen words are read against the clock"
+    ]
+   ],
+   "signals": ["\\bcarousel\\b"],
+   "judgeGuides": [["@judge/standards-post.md"]]
+  },
+  "headline-hook": {
+   "is": "a headline, opening line or hook",
+   "makes": ["text", "website", "social"],
+   "why": "most readers only see this line",
+   "guides": [
+     ["@words/ws1-hooks-first-seconds.md"],
+    [
+     "@copy/frameworks/headlines-hooks-ctas.md",
+     "What a first line must do",
+     "Page headline forms, with the condition for each",
+     "Calls to action",
+     "Traps"
+    ],
+    ["@copy/frameworks/hook-starter-bank.md"]
+   ],
+   "signals": ["\\b(headline|tagline|hook)s?\\b"],
+   "judgeGuides": [
+    ["@copy/frameworks/headlines-hooks-ctas.md", "Failure modes"],
+    ["@taste/great-words.md"]
+   ]
+  },
+  "web-copy": {
+   "is": "the words of a web page or section",
+   "makes": ["text", "website"],
+   "why": "page words sell or lose the visitor",
+   "guides": [
+    [
+     "@copy/frameworks/website-copy-kit.md",
+     "Value line",
+     "First screen",
+     "Cards",
+     "Call-to-action ladder",
+     "Proof blocks",
+     "Tone by page",
+     "Traps",
+     "Quality gate"
+    ],
+    [
+     "@copy/playbooks/landing-page-copy.md",
+     "Steps",
+     "Trust details for the UAE"
+    ],
+    ["@copy/frameworks/machine-text-marks.md", "The marks"]
+   ],
+   "signals": [
+    {
+     "join": [
+      "\\b(web ?site|web ?page|landing[- ]page|page sectio",
+      "n|hero)\\b[^\\n]{0,60}\\b(copy|words|text)\\b"
+     ]
+    },
+    {
+     "join": [
+      "\\b(copy|words)\\b[^\\n]{0,60}\\b(web ?page|landing pa",
+      "ge|hero|section)\\b"
+     ]
+    }
+   ],
+   "judgeGuides": [["@judge/standards-page.md"], ["@taste/slop-english.md"]]
+  },
+  "page-layout": {
+   "is": "the layout of a page or one of its sections",
+   "makes": ["text", "website"],
+   "why": "layout is where a page looks machine-made",
+   "guides": [
+    ["skills/website-guide/minimum-bar.md"],
+    ["@web/frameworks/page-patterns-from-teardown.md"],
+    ["@design/space/grids-and-widths.md"],
+    [
+     "docs/standards/ui-bans-2.md",
+     "C. Anything that looks machine-made: avoid all of it"
+    ]
+   ],
+   "signals": [
+    "\\b(page|section) layout\\b",
+    "\\blay ?out\\b[^\\n]{0,40}\\b(page|section|hero)\\b"
+   ],
+   "judgeGuides": [
+    ["@judge/standards-page.md"],
+    ["@design/experience/senior-page-review.md"]
+   ]
+  },
+  "logo-mark": {
+   "is": "a logo mark: ideas, routes or drawing",
+   "makes": ["text", "logo"],
+   "why": "a mark lasts for years and must work small",
+   "guides": [
+    ["@logo/playbooks/logo-method.md"],
+    ["@logo/frameworks/beyond-the-literal.md"],
+    ["@logo/frameworks/marks-that-scale.md"],
+    ["@logo/frameworks/arabic-latin-pairing.md"]
+   ],
+   "signals": ["\\b(logo (mark|route|design|concept)s?|wordmark|monogram)\\b"],
+   "judgeGuides": [
+    ["@logo/frameworks/judging-a-mark.md"],
+    ["@judge/standards-logo.md"]
+   ]
+  },
+  "colour-type": {
+   "is": "a choice of colours and type faces",
+   "makes": ["text", "logo", "website", "social"],
+   "why": "default palettes and fonts look generic",
+   "guides": [
+    ["@design/fonts/choose-by-register.md"],
+    ["@design/fonts/pairings-tested.md"],
+    ["@graphic/frameworks/colour.md"]
+   ],
+   "signals": ["\\b(palette|colour scheme|typeface|font pairing)\\b"],
+   "judgeGuides": [["@design/type/hierarchy-and-numerals.md"]]
+  },
+  "diagram-icon": {
+   "is": "a diagram, chart or icon",
+   "makes": ["text", "website", "social"],
+   "why": "a figure must say one thing truly",
+   "guides": [
+    ["@graphic/frameworks/data-charts.md"],
+    ["@graphic/frameworks/callouts-comparisons.md"],
+    ["@design/interface/icons-shadows-radii-borders.md"]
+   ],
+   "signals": ["\\b(diagram|infographic|icon set|chart of)\\b"],
+   "judgeGuides": [["@design/interface/icons-shadows-radii-borders.md"]]
+  },
+  "app-screen": {
+   "is": "an app screen, shown in a device frame",
+   "makes": ["text", "picture", "website", "social"],
+   "why": "a screen in a frame must be real",
+   "guides": [
+    ["@motion/device-frames.md"],
+    ["@graphic/frameworks/product-interface.md"]
+   ],
+   "signals": ["\\b(app screen|phone mock-?up|device frame)\\b"],
+   "judgeGuides": [["@judge/standards-ui-component.md"]]
+  },
+  "ad-copy": {
+   "is": "the words of a paid advert",
+   "makes": ["text", "social"],
+   "why": "paid words are checked by the platform and cost per click",
+   "guides": [
+     ["@words/ws3-direct-response.md"],
+    ["@copy/playbooks/paid-ad-copy.md"],
+    ["@copy/frameworks/static-ad-copy-formats.md"],
+    ["@copy/frameworks/policy-safe-wording.md"]
+   ],
+   "signals": [
+    {
+     "join": [
+      "\\b(ad copy|advert(isement)? (copy|text)|(google|me",
+      "ta|search) ads?)\\b"
+     ]
+    }
+   ],
+   "judgeGuides": [["@judge/standards-ad.md"]]
+  },
+  "keyword-research": {
+   "is": "search words and the page each belongs to",
+   "makes": ["text"],
+   "why": "wrong words bring wrong visitors",
+   "guides": [
+    ["@seo/playbooks/keyword-research.md"],
+    ["@seo/templates/keyword-map.md"],
+    ["@seo/frameworks/search-intent-serp.md"]
+   ],
+   "signals": ["\\bkeyword (research|map|list|cluster)s?\\b"],
+   "judgeGuides": [["@seo/checklists/seo-geo-rubric.md"]]
+  },
+  "article-answer": {
+   "is": "an article or an answer block for search and AI",
+   "makes": ["text"],
+   "why": "an answer engine quotes only a plain true answer",
+   "guides": [
+    ["@copy/playbooks/seo-article.md"],
+    ["@seo/frameworks/answer-engine-optimisation.md"],
+    ["@copy/frameworks/writing-for-search-and-ai.md"]
+   ],
+   "signals": ["\\b(article|blog post|answer block|faq answers?)\\b"],
+   "judgeGuides": [
+    ["@seo/checklists/seo-geo-rubric.md"],
+    ["@taste/slop-english.md"]
+   ]
+  },
+  "blog-brief": {
+   "is": "the brief a writer is given for an article",
+   "makes": ["text"],
+   "why": "a thin brief gives a thin article",
+   "guides": [
+    ["@seo/playbooks/content-gap-brief.md"],
+    ["@seo/frameworks/search-intent-serp.md"]
+   ],
+   "signals": ["\\b(blog|content|article) brief\\b"],
+   "judgeGuides": [["@seo/checklists/pre-handoff.md"]]
+  },
+  "alt-titles": {
+   "is": "alt text, page titles and descriptions",
+   "makes": ["text", "website"],
+   "why": "search and screen readers read these",
+   "guides": [
+    ["@seo/frameworks/titles-media.md"],
+    [
+     "@copy/frameworks/writing-for-screen.md",
+     "3. Titles and descriptions that are searchable and true",
+     "4. Say what the picture is"
+    ]
+   ],
+   "signals": ["\\b(alt text|meta description|page titles?|title tags?)\\b"],
+   "judgeGuides": [["@seo/checklists/change-set-review.md"]]
+  },
+  "strategy": {
+   "is": "strategy and positioning",
+   "makes": ["text"],
+   "why": "every later word follows from it",
+   "guides": [
+    ["@mkt/frameworks/strategy-kernel.md"],
+    ["@mkt/playbooks/positioning-messaging.md"],
+    ["@mkt/frameworks/named-rejections.md"]
+   ],
+   "signals": ["\\b(positioning|marketing strategy|go[- ]to[- ]market)\\b"],
+   "judgeGuides": [["@mkt/checklists/review-checks.md"]]
+  },
+  "client-question": {
+   "is": "a question put to the client",
+   "makes": ["text"],
+   "why": "a bad question wastes the client's one answer",
+   "guides": [
+    ["@client/frameworks/question-design.md"],
+    ["@client/frameworks/plain-word-intake.md"]
+   ],
+   "signals": ["\\bask the client\\b", "\\bquestions? (for|to) the client\\b"],
+   "judgeGuides": [["@client/frameworks/client-words.md"]]
+  },
+  "client-message": {
+   "is": "a message sent to the client",
+   "makes": ["text"],
+   "why": "the client judges the agency by its messages",
+   "guides": [
+    ["@client/frameworks/client-words.md"],
+    ["@account/frameworks/expectation-management.md"],
+    ["@account/frameworks/bad-news-recovery.md"]
+   ],
+   "signals": ["\\b(message|email|reply) to the client\\b"],
+   "judgeGuides": [["@client/frameworks/client-words.md"]]
+  },
+  "arabic-wording": {
+   "is": "words written in Arabic",
+   "makes": ["text", "website", "social", "film", "logo"],
+   "why": "translated-sounding Arabic is seen at once",
+   "guides": [
+     ["@words/ws4-arabic-gulf-copy.md"],
+    [
+     "@copy/frameworks/arabic-craft.md",
+     "Register: formal Modern Standard Arabic",
+     "Write it in Arabic",
+     "Gendered address",
+     "Numerals and punctuation",
+     "Failure modes"
+    ],
+    ["@arabic/frameworks/machine-and-translated-arabic.md"],
+    ["@arabic/frameworks/registers.md"]
+   ],
+   "signals": [
+    "[\\u0621-\\u064A]{3,}[^\\n]{0,10}[\\u0621-\\u064A]{3,}",
+    "\\b(in|into) Arabic\\b",
+    "\\bArabic (copy|caption|wording|words)\\b"
+   ],
+   "judgeGuides": [
+    ["@arabic/frameworks/checklist-marks.md"],
+    ["@arabic/frameworks/severity-ranking.md"],
+    ["@taste/slop-arabic.md"]
+   ]
+  },
+  "report": {
+   "is": "a performance or progress report",
+   "makes": ["text"],
+   "why": "a report must say what happened and what next",
+   "guides": [
+    ["@analyst/templates/client-report.md"],
+    ["@analyst/frameworks/insight-writing.md"],
+    ["@analyst/frameworks/analysis-traps.md"]
+   ],
+   "signals": ["\\b(monthly|weekly|performance|ranking) report\\b"],
+   "judgeGuides": [
+    ["@judge/standards-report.md"],
+    ["@analyst/checklists/report-review.md"]
+   ]
+  }
+ },
+ "families": {
+  "picture": [
+   "picture-person",
+   "picture-place",
+   "picture-product",
+   "picture-edit",
+   "picture-layers"
+  ],
+  "film": [
+   "film-shot",
+   "talking-person",
+   "film-script",
+   "motion-script"
+  ],
+  "sound": [
+   "voice-over",
+   "music-sound",
+   "talking-person"
+  ],
+  "words": [
+   "headline-hook",
+   "web-copy",
+   "caption",
+   "carousel",
+   "ad-copy",
+   "client-message",
+   "client-question",
+   "report",
+   "strategy",
+   "arabic-wording"
+  ],
+  "page": [
+   "page-layout",
+   "colour-type",
+   "diagram-icon",
+   "app-screen",
+   "logo-mark"
+  ],
+  "search": [
+   "keyword-research",
+   "article-answer",
+   "blog-brief",
+   "alt-titles"
+  ]
+ }
+}

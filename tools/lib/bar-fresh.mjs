@@ -5,6 +5,9 @@
 // their ambition, and the ask. No pack, no rule, no repository text.
 import fs from 'node:fs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
+
 export const FRESH_SYSTEM = 'You are a world-class creative director at '
   + 'a top agency.';
 
@@ -57,7 +60,8 @@ export async function freshConcepts(input, d = {}) {
     return claudeAsk(q);
   });
   const { withUsage } = await import('./usage.mjs');
-  const r = await withUsage({ job: input.job, step: 'bar-fresh',
+  const r = await withUsage({ actions: ACTIONS,
+    job: input.job, step: 'bar-fresh',
     service: input.service,
     role: 'generation-specialist' }, () => ask({ model,
     system: FRESH_SYSTEM, task }));

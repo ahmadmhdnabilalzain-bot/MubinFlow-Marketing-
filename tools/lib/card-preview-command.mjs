@@ -17,6 +17,9 @@ import { gatewayFaults } from './preview-preflight.mjs';
 import { estimate, readPrices } from './preview-cost.mjs';
 import { withUsage } from './usage.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:picture-product'];
+
 const ROOT = new URL('../../', import.meta.url);
 const USAGE = 'usage: node tools/visual-flow.mjs cards-preview '
   + '<order.json> --preflight | --rehearse | --paid --job-number <n> '
@@ -108,7 +111,8 @@ function inputsOf(orderFile, opts, order) {
 
 /** The paid run, every call on the job's spend line. */
 async function paidRun(cards, i, model) {
-  const ctx = { job: i.opts['job-number'], step: 'cards-preview',
+  const ctx = { actions: ACTIONS,
+    job: i.opts['job-number'], step: 'cards-preview',
     service: 'website', role: 'generation-specialist',
     root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
   return withUsage(ctx, () => runCardPreviews(cards, i,

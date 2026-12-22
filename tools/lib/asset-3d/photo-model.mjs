@@ -7,6 +7,9 @@
 import { gatedFetch } from "../../lib/usage.mjs";
 import { generateWith } from "../gen-loop-ports.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["picture-product"];
+
 export const PICTURE = 'google/nano-banana-3';
 export const MESH = 'fal-ai/hunyuan-3d/v3.1/pro/image-to-3d';
 const QUEUE = 'https://queue.fal.run';
@@ -86,7 +89,8 @@ export async function makeModel3d(what, job, d) {
       bytes: await get(pic) }], note: 'the picture and its model',
     model: 'hunyuan-3d-v3.1', route: 'fal' };
   };
-  return generateWith({ id: job, kind: '3d', service: d.service,
+  return generateWith({ actions: ACTIONS,
+    id: job, kind: '3d', service: d.service,
     madeBy: 'gateway-picture+image-to-3d+blender-clean',
     premakeKind: 'models-3d', premakeConfig: d.premake,
     task: 'Write the description of one product for a studio picture '

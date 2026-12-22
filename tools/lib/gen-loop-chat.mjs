@@ -17,6 +17,9 @@ import { orderAsk } from "./order-context.mjs";
 import { clientTextFaults } from "./owner-terms-gate.mjs";
 import { usageContext, withUsage } from "./usage.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["judge:client-message"];
+
 /** The owner-terms gate at the chat's exit: a fault per line. */
 const ownerTerms = (t) => clientTextFaults(t, "reply").map((f) =>
   `${f.id}: the term "${f.term}" (line ${f.line})`);
@@ -45,7 +48,8 @@ async function held(inner, r, first, model) {
 async function review(o, pool, models, ctx, said, cost) {
   const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
   const ask = orderAsk(raw, o.orderFile);
-  const a = await withUsage({ ...ctx, step: `${ctx.step}-review`,
+  const a = await withUsage({ actions: ACTIONS,
+    ...ctx, step: `${ctx.step}-review`,
     stepKind: "review" }, () =>
     ask({ model: models.review, system: FORM, step: "review",
       task: `${carried(pool.segments)}\n\n--- reply ---\n${said}` }));
