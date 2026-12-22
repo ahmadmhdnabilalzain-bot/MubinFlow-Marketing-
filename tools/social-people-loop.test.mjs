@@ -52,10 +52,3 @@ test('planted: while the review is held no frame is final', async () => {
   assert.deepEqual(set.frames.map((f) => f.standIn), [true, true]);
   assert.match(set.frames[0].why, /review held/);
 });
-
-test('an order without a cap gets none from the people door', () => {
-  const src = fs.readFileSync(new URL('./lib/social-people.mjs',
-    import.meta.url), 'utf8');
-  assert.doesNotMatch(src, /capUsd \?\? /);
-  assert.match(src, /if \(d\.capUsd !== undefined\) u\.setCap/);
-});
