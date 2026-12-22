@@ -7,7 +7,8 @@
 export const GROUNDS = ["dark", "panel", "light", "accent"] as const;
 export const TONES = ["auto", "muted", "accent", "light", "dark"] as const;
 export const SLOTS = ["kicker", "headline", "support", "figure"] as const;
-export const SCRIMS = ["top", "bottom", "start", "full"] as const;
+export const SCRIMS = ["top", "bottom", "start", "full",
+  "both"] as const;
 export const FACES = ["sans", "plex"] as const;
 export const WEIGHTS = [400, 500, 600, 700, 800] as const;
 

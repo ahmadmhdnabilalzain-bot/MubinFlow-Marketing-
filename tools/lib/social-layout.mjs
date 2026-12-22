@@ -4,6 +4,8 @@
 // at most. A piece that cannot be designed is refused, never passed as a
 // plain picture. The same words and picture are never designed twice.
 import fs from 'node:fs';
+import { carried } from './social-carried.mjs';
+import { toneStep } from './social-seam.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { layoutTask } from './social-layout-brief.mjs';
@@ -86,6 +88,11 @@ async function drawAll(t, doc, k, tmp) {
         screens: k.screens, ...(doc.thread ? { thread: { at: i,
           of: doc.frames.length } } : {}) }, path.join(tmp, file), k.browser);
       faults.push(...r.faults.map((x) => `${lang} frame ${i + 1}: ${x}`));
+      if (frame.picture?.source === 'photo' && !r.faults.length) {
+        const y = await toneStep(path.join(tmp, file));
+        if (y) faults.push(`${lang} frame ${i + 1}: a straight tone step `
+          + `at y ${y}: the picture must run to the edge`);
+      }
       files.push(file);
     }
   }
@@ -120,20 +127,7 @@ async function tryDoc(t, asked, k) {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
-/** The document with the piece's carried line, and the example label on
- * a photograph whose monitor shows our made-up data. */
-export function carried(doc, k) {
-  if (!Array.isArray(doc?.frames)) return doc;
-  const lists = [k.w.design.monitors,
-    ...(k.w.design.slides ?? []).map((s) => s.monitors)];
-  const label = (list) => list?.map((m) => (k.desktop ?? [])
-    .find((d) => d.id === m.screen)?.label).find(Boolean);
-  const { thread: _t, ...rest } = doc;
-  return { ...rest, ...(k.w.design.thread ? { thread: k.w.design.thread }
-    : {}), frames: doc.frames.map((f, i) => (f?.picture?.source === 'photo'
-    && label(lists[i]) ? { ...f, picture: { ...f.picture,
-      example: { en: label(lists[i]) } } } : f)) };
-}
+export { carried };
 
 const done = (k, doc, files) => ({ ok: true, files, design: {
   layout: true, shape: k.shape, frames: doc.frames.length,

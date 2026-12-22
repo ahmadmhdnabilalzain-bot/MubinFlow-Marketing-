@@ -13,8 +13,12 @@ body{position:relative;font-family:"Doc Latin","Doc Arabic",sans-serif;
   0 0 0 1px rgba(127,127,127,.22)}
 .scrim{position:absolute;inset:0}
 .scrim.full{background:color-mix(in srgb,var(--sc) 62%,transparent)}
-.scrim.top{background:linear-gradient(to bottom,var(--sc) 0,
+.scrim.top{background:linear-gradient(to bottom,var(--sc) 0,var(--sc) 3%,
   color-mix(in srgb,var(--sc) 82%,transparent) 34%,transparent 68%)}
+.scrim.both{background:linear-gradient(to bottom,var(--sc) 0,
+  var(--sc) 3%,color-mix(in srgb,var(--sc) 86%,transparent) 32%,
+  transparent 58%),linear-gradient(to top,var(--sc) 0,
+  color-mix(in srgb,var(--sc) 70%,transparent) 9%,transparent 22%)}
 .scrim.bottom{background:linear-gradient(to top,var(--sc) 0,
   color-mix(in srgb,var(--sc) 82%,transparent) 34%,transparent 68%)}
 .scrim.start{background:linear-gradient(to right,var(--sc) 0,

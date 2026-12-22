@@ -37,11 +37,11 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 
 /** The screens seen in a take are kept beside it: a redraw asks nobody. */
 function keptSeer(see, fileOf) {
-  return see && (async (bytes, n) => {
+  return see && (async (bytes, n, phone) => {
     const file = fileOf('screens', `${n} ${sha(bytes)}`)
       .replace(/png$/, 'json');
     if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file));
-    const found = await see(bytes, n);
+    const found = await see(bytes, n, phone);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify(found));
     return found;
@@ -52,10 +52,11 @@ function keptSeer(see, fileOf) {
  * lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
  * own screens, or nothing. `scenes(c, o, w, cover, keep, pin)`: the
  * pictures of the slides that carry their own. `monitors(c, o)`: { desktop,
- * see } of the screens laid on photographed monitors. `standIns`: may a
+ * see } of the screens laid on photographed monitors. `chosen(c, o, w)`:
+ * the take locked as the cover, or null. `standIns`: may a
  * labelled stand-in pass as a piece? */
 export function pictureSteps({ make, finish, dir, standIns, cover,
-  scenes, monitors }) {
+  scenes, monitors, chosen, own }) {
   const picture = async (c, o, id, w, pre) => {
     const fileOf = (name, what) => path.join(dir(c, o),
       `${id}-${name}-${sha(what)}.png`);
@@ -63,7 +64,10 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     const pin = (list, take) => monitored({ monitors: list, make: take,
       desktop: m?.desktop, see: keptSeer(m?.see, fileOf) });
     // the cover's take; a retake for its monitors is kept beside it
+    const locked = await chosen?.(c, o, w);
     const shot = () => pin(w.design?.monitors, async (words, n) => {
+      // a take chosen by eye is the cover as it is, never bought again
+      if (locked) return locked;
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
         w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),
@@ -76,9 +80,9 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     if (!pre && r.standIn && !standIns) return r;
     // a slide's scene is made from the real cover as it was shot, its
     // screens still blank, never from a stand-in
-    const more = r.standIn ? {} : await scenes?.(c, o, w,
-      r.blank ?? r.bytes,
-      (name, what, mk) => paidFor(fileOf(name, what), mk), pin) ?? {};
+    const keep = (name, what, mk) => paidFor(fileOf(name, what), mk);
+    const more = r.standIn ? {} : { ...await scenes?.(c, o, w,
+      r.blank ?? r.bytes, keep, pin), ...await own?.(c, o, w, keep, pin) };
     const f = await finish(c, o, id, w, { ...r, scenes: more });
     return { ...r, ...f, bytes: r.bytes, scenes: more };
   };

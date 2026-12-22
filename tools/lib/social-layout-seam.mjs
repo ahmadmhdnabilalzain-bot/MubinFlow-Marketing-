@@ -21,6 +21,10 @@ const plainWords = (byLang) => Object.fromEntries(Object.entries(byLang)
 
 /** A slide whose picture is named as a product screen shows that screen:
  * no photograph is ever made of it. */
+// a client's own scene is the direction's too: carried, never written
+const kept1 = (s, had) => had?.own ? { ...s, own: had.own,
+  ...(had.monitors ? { monitors: had.monitors } : {}) } : s;
+
 function slideOf({ picture, screen, monitors, people, ...words }) {
   const id = /^\s*(?:product|screen)\s*:\s*([\w-]+)/.exec(picture ?? '');
   return { ...plainWords(words), ...(id || screen ? { screen: id?.[1]
@@ -31,18 +35,21 @@ function slideOf({ picture, screen, monitors, people, ...words }) {
 
 /** With a designer at work, the writer names no family: it gives the
  * words, and the piece is laid out for this order. */
-export function leftToDesigner(w, base) {
+export function leftToDesigner(w, had) {
   if (!w.design) return w;
   // only a post or a carousel is laid out: stray design is dropped
   if (!DESIGNED.has(w.kind)) return { ...w, design: undefined };
   // any old layout option would send the piece past the designer
-  // `base` is the direction step's alone: a writer's is dropped, and the
-  // kept piece's is carried over
-  const { family: _f, trend: _t, variants: _v, base: _b,
+  // `base` and `lock` are the direction's alone: a writer's are dropped,
+  // and the kept piece's are carried over
+  const { family: _f, trend: _t, variants: _v, base: _b, lock: _l,
     ...design } = w.design;
-  return { ...w, design: { ...design, ...(base ? { base } : {}),
+  const kept = Object.fromEntries(['base', 'lock']
+    .filter((k) => had?.[k]).map((k) => [k, had[k]]));
+  return { ...w, design: { ...design, ...kept,
     ...(design.copy ? { copy: plainWords(design.copy) } : {}),
-    ...(design.slides ? { slides: design.slides.map(slideOf) } : {}) } };
+    ...(design.slides ? { slides: design.slides.map(({ own: _o, ...s }, i) =>
+      kept1(slideOf(s), had?.slides?.[i])) } : {}) } };
 }
 
 /** Why a written post or carousel cannot go to the designer yet. */

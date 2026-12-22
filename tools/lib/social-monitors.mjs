@@ -46,7 +46,14 @@ export const monitorClause = (n) => ` Exactly ${COUNT[n]} computer monitor${
   + 'or plant stands in front of any screen, and no screen leaves the '
   + 'frame. No other screen or white panel anywhere in the picture.';
 
-const LOCATE = (n) => `The picture should hold ${n} computer monitor(s) `
+const PHONE = ' One smartphone held in a hand, seen from behind the holder'
+  + '\'s shoulder, its screen facing the camera, large in the frame (a '
+  + 'fifth of its width or more), upright, completely plain bright white '
+  + 'with nothing on it, all four corners clear of fingers. No other lit '
+  + 'screen anywhere.';
+
+const LOCATE = (n, phone) => `The picture should hold ${n} ${phone
+  ? 'smartphone(s)' : 'computer monitor(s)'} `
   + 'with blank white screens facing the camera. Give one box round the '
   + 'lit screen area (not the stand) of each, a little generous, left to '
   + 'right, each number a fraction of the picture. Answer one JSON object '
@@ -55,8 +62,8 @@ const LOCATE = (n) => `The picture should hold ${n} computer monitor(s) `
   + 'few or too many, or a screen that already shows something; else "".';
 
 /** The seat that looks for the screens: `ask` as claudeAsk. */
-export const screenSeer = (ask, model) => async (bytes, n) => {
-  const { text } = await ask({ step: 'locate', model, task: LOCATE(n),
+export const screenSeer = (ask, model) => async (bytes, n, phone) => {
+  const { text } = await ask({ step: 'locate', model, task: LOCATE(n, phone),
     files: [{ name: 'picture.png', bytes }] });
   const found = /\{[\s\S]*\}/.exec(String(text));
   if (!found) throw new Error('the screens could not be looked for');
@@ -66,7 +73,7 @@ export const screenSeer = (ask, model) => async (bytes, n) => {
 const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(v)));
 
 /** The one lit screen inside a box, as corners of the whole picture. */
-async function screenIn(photo, box, { width: W, height: H }) {
+async function screenIn(photo, box, { width: W, height: H }, faceOn) {
   const pad = 0.12;
   const left = clamp((box.x - box.w * pad) * W, W - 2);
   const top = clamp((box.y - box.h * pad) * H, H - 2);
@@ -76,8 +83,9 @@ async function screenIn(photo, box, { width: W, height: H }) {
   const cut = await sharp(photo).extract({ left, top, width, height })
     .png().toBuffer();
   const area = (q) => (q[1][0] - q[0][0]) * (q[3][1] - q[0][1]);
-  const [best] = (await findScreens(cut, { least: 0.2 }))
-    .sort((a, b) => area(b) - area(a));
+  const biggest = async (how) => (await findScreens(cut, { least: 0.2,
+    ...how })).sort((a, b) => area(b) - area(a))[0];
+  const best = await biggest({}) ?? (faceOn && await biggest({ faceOn }));
   return best?.map(([x, y]) => [x + left, y + top]) ?? null;
 }
 
@@ -90,17 +98,20 @@ const grown = (q, size, by = 2) => {
 };
 
 /** The corners of the `n` screens, or an error that says which is not
- * whole. Without `see` the whole picture is searched. */
-export async function findMonitors(photo, n, see) {
+ * whole. Without `see` the whole picture is searched. `fixed`: a picture
+ * that cannot be taken again, where a covered corner is completed for a
+ * screen seen face on. */
+export async function findMonitors(photo, n, see, fixed = false, phone) {
   const size = await sharp(photo).metadata();
   let found;
   if (see) {
-    const a = await see(photo, n);
-    if (a.problem) throw new Error(a.problem);
+    const a = await see(photo, n, phone);
+    if (a.problem && !fixed) throw new Error(a.problem);
     const boxes = [...a.boxes ?? []].sort((p, q) => p.x - q.x);
     if (boxes.length !== n) throw new Error(`${boxes.length} screens seen, `
       + `${n} planned`);
-    found = await Promise.all(boxes.map((b) => screenIn(photo, b, size)));
+    found = await Promise.all(boxes.map((b) => screenIn(photo, b, size,
+      fixed)));
   } else found = await findScreens(photo);
   if (found.length !== n || found.some((q) => !q)) throw new Error(
     `${found.filter(Boolean).length} of ${n} blank screens have all four `
@@ -111,8 +122,12 @@ export async function findMonitors(photo, n, see) {
 }
 
 /** The picture with every planned monitor showing what the piece names. */
-export async function pinPlan(photo, monitors, desktop, see) {
-  const corners = await findMonitors(photo, monitors.length, see);
+const isPhone = (monitors, desktop) => monitors.every((m) =>
+  desktop.find((d) => d.id === m.screen)?.phone);
+
+export async function pinPlan(photo, monitors, desktop, see, fixed) {
+  const corners = await findMonitors(photo, monitors.length, see, fixed,
+    isPhone(monitors, desktop));
   const pins = await Promise.all(monitors.map(async (m, i) => ({
     corners: corners[i], screen: m.screen
       ? desktop.find((d) => d.id === m.screen).file
@@ -128,15 +143,17 @@ export async function monitored({ monitors, desktop = [], make, see }) {
   if (faults.length) throw new Error(faults.join('; '));
   let why = '';
   for (let take = 0; take < TAKES; take++) {
-    const r = await make(monitorClause(monitors.length) + (why
+    const r = await make((isPhone(monitors, desktop) ? PHONE
+      : monitorClause(monitors.length)) + (why
       && ` The last picture failed because ${why}: frame it so this cannot `
       + 'happen.'), take);
     if (r.standIn) return r;
     try {
-      const made = await pinPlan(r.bytes, monitors, desktop, see);
+      const made = await pinPlan(r.bytes, monitors, desktop, see, r.fixed);
       return { ...r, bytes: made.bytes, corners: made.corners,
         takes: take + 1 };
     } catch (e) { why = e.message; }
+    if (r.fixed) break;
   }
   return { standIn: true, bytes: Buffer.alloc(0),
     why: `no picture took the monitors after ${TAKES} takes: ${why}` };

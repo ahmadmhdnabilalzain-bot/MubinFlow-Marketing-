@@ -147,7 +147,7 @@ test('the carried line keeps its band and meets at every edge', () => {
     frame(600)] });
   const want = { frames: 3, height: 1350, screens: [], photo: true };
   assert.deepEqual(marketingCheckDoc(doc(400), want), []);
-  assert.match(marketingCheckDoc(doc(1250), want)[0], /carried line/);
+  assert.deepEqual(marketingCheckDoc(doc(1270), want), []);
   const PATH = /d="M ([\d.]+) ([\d.]+).*?([\d.]+) ([\d.]+)"/;
   const ends = [0, 1, 2].map((at) => PATH
     .exec(threadHtml({ at, of: 3 }, 1350, '#f7c948', false)).slice(1)
@@ -155,6 +155,7 @@ test('the carried line keeps its band and meets at every edge', () => {
   assert.equal(ends[0][2], 1080);
   assert.deepEqual([ends[1][0], ends[1][2]], [0, 1080]);
   assert.ok(ends[2][2] < 1080, 'it comes to rest before the last edge');
+  assert.ok(ends[0][1] > 1350 - 50, 'under the name, clear of feet');
   assert.equal(new Set(ends.flatMap((e) => [e[1], e[3]])).size, 1);
   assert.ok(ends[0][1] > threadTop(1350));
 });
@@ -243,7 +244,7 @@ test('a writer\'s base is dropped; only the kept piece\'s is carried', () => {
   const w = { kind: 'post', design: { copy: { en: { headline: 'A' } },
     base: '../../x' } };
   assert.equal('base' in leftToDesigner(w).design, false);
-  assert.equal(leftToDesigner(w, '0123456789ab').design.base,
+  assert.equal(leftToDesigner(w, { base: '0123456789ab' }).design.base,
     '0123456789ab');
 });
 
@@ -254,4 +255,187 @@ test('a cover scene never names both sexes: the cast is read from it', () => {
     + 'colleague looks up from her chair.'), /name only the main person/);
   assert.doesNotMatch(faults('The owner, a man aged 50, walks the aisle '
     + 'while a colleague looks up from their chair.'), /name only/);
+});
+
+const { lockStep, lockedShot, cropAround, CROP } = await import(
+  './lib/social-lock.mjs');
+
+const takeOn = async (dir, believed = true) => {
+  fs.mkdirSync(path.join(dir, 'people'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'people', '0123456789ab.png'),
+    await room(''));
+  fs.writeFileSync(path.join(dir, 'people', '0123456789ab.json'),
+    JSON.stringify({ verdict: { believed, tells: [] } }));
+};
+
+test('a locked take is the cover itself and its man the cast', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  await takeOn(tmp);
+  const who = { id: 'char-1', dress: 'smart-modest', sheet: SHEET, age: 50,
+    sex: 'man' };
+  const ask = async () => ({ text: JSON.stringify({
+    head: { x: 0.4, y: 0.3, w: 0.2, h: 0.2 },
+    person: { x: 0.35, y: 0.3, w: 0.3, h: 0.6 }, face: 'long face',
+    skin: 'olive', signature: 'a mole' }) });
+  const w = await lockStep({ w: { picture: 'A man aged 50 walks.',
+    design: {} }, dir: tmp, take: '0123456789ab', character: who, ask });
+  assert.deepEqual(w.design.lock, { take: '0123456789ab' });
+  const filed = JSON.parse(fs.readFileSync(path.join(tmp, 'cast', 'char-1',
+    'person.json')));
+  assert.equal(filed.bible.signature, 'a mole');
+  assert.equal(filed.bible.age, 50);
+  const shot = await lockedShot(w, tmp);
+  const size = await sharp(shot.bytes).metadata();
+  assert.equal(size.width, Math.round(CROP.w * 1000));
+  assert.equal(await lockedShot({ design: {} }, tmp), null);
+  assert.equal(await lockedShot({ design: { lock: { take: '../x' } } }, tmp,
+    () => {}), null);
+});
+
+test('only a believed take is locked, its crop inside', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  await takeOn(tmp, false);
+  await assert.rejects(lockStep({ w: {}, dir: tmp, take: '0123456789ab' }),
+    /believed/);
+  await assert.rejects(lockStep({ w: {}, dir: tmp, take: '/etc/x' }),
+    /no such take/);
+  const c = cropAround({ x: 0.9, y: 0, w: 0.1, h: 0.2 }, 4 / 5, 3,
+    { width: 1000, height: 800 });
+  assert.ok(c.left + c.width <= 1000 && c.top >= 0);
+  assert.ok(Math.abs(c.width / c.height - 0.8) < 0.01);
+});
+
+test('a locked cover is never bought again', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const kept = await room('');
+  const steps = pictureSteps({ dir: () => tmp, standIns: false,
+    make: async () => { throw new Error('bought'); },
+    chosen: async () => ({ bytes: kept, blank: kept, standIn: false }),
+    finish: async (c, o, id, w, r) => ({ art: r.bytes }) });
+  const r = await steps.pictured('c', 'o', 'p1', { kind: 'post',
+    picture: 'x', design: {} });
+  assert.ok(r.art.equals(kept));
+});
+
+const { pinPlan } = await import('./lib/social-monitors.mjs');
+
+test('a locked picture has a covered corner completed, face on', async () => {
+  const covered = await room(`${lit(100, 300)}<circle cx="335" cy="440"
+    r="45" fill="#2b1d16"/>`);
+  const see = async () => ({ boxes: [{ x: 0.09, y: 0.37, w: 0.26, h: 0.2 }],
+    problem: 'a head covers a corner' });
+  await assert.rejects(findMonitors(covered, 1, see), /head/);
+  const [q] = await findMonitors(covered, 1, see, true);
+  assert.ok(q[1][0] >= 339 && q[2][1] >= 449, `${q}`);
+  const made = await pinPlan(covered, [PLAN[0]], [], see, true);
+  const { data } = await sharp(made.bytes).extract({ left: 330, top: 440,
+    width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
+  assert.ok(data[0] < 80, 'what covers the screen stays on top');
+});
+
+const { pinScreens } = await import('./lib/social-pin-screen.mjs');
+
+test('a lit face in front of a screen is never painted over', async () => {
+  const photo = await room(`${lit(100, 300)}<circle cx="335" cy="440"
+    r="45" fill="#d9a98a"/>`);
+  const screen = await room('<rect width="1000" height="800" fill="#0a0"/>');
+  const out = await pinScreens(photo, [{ screen,
+    corners: [[100, 300], [339, 300], [339, 449], [100, 449]] }]);
+  const at = async (left, top) => (await sharp(out).extract({ left, top,
+    width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true })).data;
+  assert.deepEqual([...await at(320, 430)].slice(0, 3), [217, 169, 138]);
+  assert.ok((await at(150, 330))[0] < 40, 'the blank screen is filled');
+});
+
+test('a carried carousel stands on one ground', () => {
+  const k = { w: { design: { thread: 'walk' } } };
+  const doc = { frames: [{ ground: 'dark' }, { ground: 'panel' }] };
+  assert.deepEqual(carried(doc, k).frames.map((f) => f.ground),
+    ['dark', 'dark']);
+  assert.deepEqual(carried(doc, { w: { design: {} } }).frames[1],
+    { ground: 'panel' });
+});
+
+const { toneStep } = await import('./lib/social-seam.mjs');
+const { reworded } = await import('./lib/social-direct.mjs');
+const { ownCharacter, ownScenes } = await import('./lib/social-own-scene.mjs');
+
+test('a picture that stops short of the frame is found', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const draw = async (name, body) => {
+    fs.writeFileSync(path.join(tmp, name), await room(body));
+    return toneStep(path.join(tmp, name));
+  };
+  assert.equal(await draw('a.png', '<rect y="90" width="1000" '
+    + 'height="710" fill="#30384a"/>'), 90);
+  assert.equal(await draw('b.png', lit(100, 300)), 0);
+});
+
+test('a photograph runs to every edge, laid out as the others', () => {
+  const photo = { ground: 'dark', picture: { source: 'photo',
+    box: { x: 0, y: 90, w: 1080, h: 1350 } }, text: { stack: [
+    { slot: 'kicker', size: 28 }] } };
+  const card = { ground: 'panel', picture: { source: 'screen:x' },
+    text: { stack: [] } };
+  const k = { scenes: { 0: {}, 1: {} }, w: { design: { thread: 'walk' } } };
+  const [a, b, c] = carried({ frames: [photo, card, photo] }, k).frames;
+  assert.equal(a.picture.box.y, 0);
+  assert.equal(a.text.stack[0].size, 44);
+  assert.equal(b.picture.source, 'photo');
+  assert.deepEqual(b.text, c.text);
+});
+
+test('words are set exactly, and nothing else moves', () => {
+  const w = reworded(written, { cover: { body: 'One line.' },
+    slides: { 3: { body: 'Short.' } } });
+  assert.equal(w.design.copy.en.body, 'One line.');
+  assert.equal(w.design.copy.en.headline, 'Kept');
+  assert.equal(w.design.slides[1].en.body, 'Short.');
+  assert.equal(w.picture, written.picture);
+  assert.throws(() => reworded(written, { cover: { x: 'y' } }), /words/);
+});
+
+test('a screen card becomes a photograph only with our screen', () => {
+  const desk = [{ id: 'desktop-a', shows: 'a' }];
+  const w = { design: { slides: [{ screen: 'home', en: {} }] } };
+  const ask = (m) => directionFaults({ slides: { 2: { picture: SCENE,
+    monitors: m } } }, w, desk);
+  assert.match(ask([PLAN[0]]).join(), /no photograph/);
+  assert.deepEqual(ask([{ screen: 'desktop-a' }]), []);
+  const next = directed({ picture: 'old', ...w }, { slides: { 2: {
+    picture: SCENE, client: true, monitors: [{ screen: 'desktop-a' }] } } });
+  assert.equal(next.picture, 'old');
+  assert.equal(next.design.slides[0].own, SCENE);
+  assert.equal('screen' in next.design.slides[0], false);
+});
+
+test('a client in a frame is cast and seen as their own person', async () => {
+  const s = { own: 'A woman aged 38 at home holds a phone.' };
+  const who = { business: 'B', order: 'o' };
+  const c = ownCharacter(s, who, 3);
+  assert.equal(c.age, undefined, 'cast by the seat, not read off words');
+  assert.notEqual(c.id, personOf({ design: { people: {
+    dress: 'smart-modest' } } }, who).id);
+  const said = [];
+  const out = await ownScenes({ w: { design: { slides: [{}, s] } }, who,
+    keep: (name, what, mk) => mk(), pin: null, doorFor: (x) => ({
+      person: async (p) => (said.push(`cast ${p.id}`), { id: p.id }),
+      edit: async () => ({ bytes: said.push('scene') }) }) });
+  assert.equal(said.length, 2);
+  assert.match(said[0], /^cast char-/);
+  assert.equal(out[1].standIn, false);
+});
+
+const { closeIn } = await import('./lib/social-own-scene.mjs');
+
+test('a small phone is closed in on until it can be read', async () => {
+  const far = await room('<rect x="450" y="380" width="100" height="200" '
+    + 'fill="#eeeeee"/>');
+  const [q] = await findMonitors(await closeIn(far), 1);
+  assert.ok(q[1][0] - q[0][0] > 240, `${q}`);
+  assert.ok(q[0][1] > 220, 'room for the headline above it');
 });

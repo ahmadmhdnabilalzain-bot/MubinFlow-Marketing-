@@ -143,7 +143,7 @@ export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
       character: await idFor(own, cast, a) });
   };
   return { make: shot, edit: shot, cast, read,
-    person: async (who, scene = '') => personOf(o,
-      await cast(who, { scene }), scene),
+    person: async (who, scene = '', fields) => personOf(o,
+      await cast(who, { scene, fields }), scene),
     rewrite: d.rewrite ?? makeRewriter({ job, ask: d.small }) };
 }

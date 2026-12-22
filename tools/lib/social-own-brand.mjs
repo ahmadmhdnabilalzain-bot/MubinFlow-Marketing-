@@ -52,7 +52,7 @@ export function ownDesktop(order) {
   if (!fs.existsSync(path.join(root, at, 'screens.json'))) return [];
   return JSON.parse(read(`${at}/screens.json`)).map((r) => ({ id: r.id,
     file: `${at}/${r.file}`, shows: r.shows, label: r.label,
-    source: r.source }));
+    source: r.source, ...(r.phone ? { phone: true } : {}) }));
 }
 
 export const ownBrand = (product, languages) => ({ name: fullName(product),
