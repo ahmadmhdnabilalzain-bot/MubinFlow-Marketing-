@@ -3,6 +3,7 @@
 // The store's own `client-return` move sends that one document back,
 // with the note on it as an open item, so the next `make` has its maker
 // revise it and file it to wait again. The others stay waiting.
+import { waitFile } from './wait-file.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -54,7 +55,7 @@ export async function returnSiteDoc(fileName, artifact, opts, deps) {
     const bad = await sendBack(w, artifact, version, who, note);
     if (bad) return refuse([`signoff-store: ${bad}`]);
     const doc = (await docOf(w, artifact, version)).record;
-    fs.writeFileSync(path.resolve(mark.doc), json({
+    fs.writeFileSync(waitFile(fileName, order, mark.doc), json({
       envelope: doc.envelope, body: doc.body }));
     order.awaiting = order.awaiting.filter((a) => a !== mark);
     order.docChanges = [...(order.docChanges ?? []),
