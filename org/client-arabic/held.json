@@ -755,6 +755,21 @@
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
    ]
+  },
+  "app-setup": {
+   "start-label": [
+    "Start of the period"
+   ],
+   "days-label": [
+    "Number of days"
+   ],
+   "days-hint": [
+    "The two sums below are for these days. Leave 30 if you are not ",
+    "sure."
+   ],
+   "period-fixed": [
+    "Your current period starts on {start} and runs for {days} days."
+   ]
   }
  }
 }

@@ -72,12 +72,12 @@ async function step(p: Ports, client: string, session: string, what: string,
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
   const held = await marketingPeriodAt(p.store, client, day.date);
-  // today alone is where a step filed before the client chose a period:
+  // a day alone is where a step filed before the client chose a period:
   // a period the client states now replaces it
   const stated = startWith(day.date);
-  const period = held === null
-    || (held === marketingDayPeriodKey(day.date) && stated !== null)
-    ? stated : held;
+  const today = marketingDayPeriodKey(day.date);
+  const period = held === null || (held.endsWith("-1d") && stated !== null
+    && (held === today || !stated.endsWith("-1d"))) ? stated : held;
   if (period === null) return marketingActRefuse("facts-missing",
     "choose the period of the plan first: its start and its days");
   const tx = await marketingTx(p.store, client, async (s) => {
@@ -163,7 +163,9 @@ async function budgets(p: Ports, input: unknown): Promise<Said> {
       client: i.client, period, enteredAt: now,
       budgets: { contentCreating: i.contentCreating ?? "0.00",
         boostingAndOthers: i.boostingAndOthers ?? "0.00" },
-      ...(i.days === undefined ? {} : { days: i.days }) });
+      // the days are kept only with the period they were stated for
+      ...(i.days === undefined || !period.endsWith(`-${i.days}d`) ? {}
+        : { days: i.days }) });
     return w.ok ? marketingSetupRescope(s, i.client, period)
       : { ok: false, message: w.message };
   }, (day) => {

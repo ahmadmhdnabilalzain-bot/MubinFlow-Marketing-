@@ -124,11 +124,22 @@ export async function saveContent(f: FormData) {
 const money = (v: string) => /^\d+$/.test(v) ? `${v}.00`
   : /^\d+\.\d$/.test(v) ? `${v}0` : v;
 
+/** The period the budget form states: its start and its days, thirty
+ * when none or no sensible number is given. Nothing where the form
+ * shows a period already fixed. */
+function periodOf(f: FormData) {
+  if (!f.has("days")) return {};
+  const start = text(f, "start"), days = Number(text(f, "days"));
+  return { ...(/^\d{4}-\d{2}-\d{2}$/.test(start) ? { start } : {}),
+    days: Number.isInteger(days) && days >= 1 && days <= 366 ? days : 30 };
+}
+
 /** Step 5: the two sums for the plan's period; each may be left empty. */
 export async function saveBudgets(f: FormData) {
   const { s, base } = await seatOf();
   const c = money(text(f, "content")), b = money(text(f, "boost"));
   back("/client/setup?step=budgets", await s.setup.saveBudgets({ ...base,
+    ...periodOf(f),
     ...(c ? { contentCreating: c } : {}),
     ...(b ? { boostingAndOthers: b } : {}) }));
 }

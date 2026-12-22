@@ -6,12 +6,30 @@
 // latest start wins when periods overlap. None found: null, and the
 // caller says so; it never invents a month.
 import {
-  marketingPeriodHas, marketingPeriodKey, type MarketingPlanPeriod,
+  marketingPeriodFrom, marketingPeriodHas, marketingPeriodKey,
+  marketingPeriodOf, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 
+// latest start first; of one start, the longer period
 const latestStart = (keys: string[]): string | null =>
-  keys.sort((a, b) => b.localeCompare(a))[0] ?? null;
+  keys.sort((a, b) => b.slice(0, 10).localeCompare(a.slice(0, 10))
+    || Number(b.slice(11, -1)) - Number(a.slice(11, -1)))[0] ?? null;
+
+/** A budget saved with no period stated sits under its day alone: it
+ * holds the default days from that date. */
+export const DEFAULT_PERIOD_DAYS = 30;
+
+function budgetHas(b: { period: string; days?: number | undefined },
+  day: string): boolean {
+  const p = marketingPeriodOf(b.period);
+  if (!p || p.days !== 1 || b.days !== undefined) {
+    return marketingPeriodHas(b.period, day);
+  }
+  const own = marketingPeriodFrom(p.start, DEFAULT_PERIOD_DAYS);
+  return own !== null
+    && marketingPeriodHas(marketingPeriodKey(own), day);
+}
 
 /** The key of the period of this client that holds `day`, or null. */
 export async function marketingPeriodAt(
@@ -24,7 +42,7 @@ export async function marketingPeriodAt(
     return latestStart(plans.records.map((r) => r.record.period));
   }
   const budgets = await ops.list(client, "period-budget",
-    (b) => holds(b.period));
+    (b) => budgetHas(b, day));
   if (budgets.ok && budgets.records.length > 0) {
     return latestStart(budgets.records.map((r) => r.record.period));
   }
