@@ -108,3 +108,10 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
 - `order.working-time`, `order.needs-you-time`, `delay.message-time`,
   `logo.msg.working-time`, `logo.msg.needs-you-time`: held lines in
   `org/client-arabic/held.json` (4wa), English in both languages.
+
+## Client launch screens (`me.launch`), awaiting the gate
+
+- `me.launch.access.*` and `me.launch.domain.*`: the host access guide,
+  its answers and the domain steps. Plain Modern Standard wording, no
+  native reader yet, no gate record. Product names and the permission
+  names stay in English as Cloudflare shows them.

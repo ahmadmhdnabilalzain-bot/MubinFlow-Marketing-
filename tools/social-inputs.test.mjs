@@ -27,7 +27,8 @@ test('audience, pain, offer and proof each carry their source', () => {
     assert.ok(f[k].length, k);
     assert.ok(f[k].every((x) => x.say && x.source), k);
   }
-  assert.match(f.offers.map((x) => x.say).join(), /everything a company's /);
+  assert.match(f.offers.map((x) => x.say).join(),
+    /Insurance Brokers covers everything an insurance brokerage needs/);
   assert.ok(f.proof.some((x) => /real screen/.test(x.say)));
   // the old site's copy (other sectors, coming soon) is not a source
   assert.doesNotMatch(JSON.stringify(f), /source\.js|AI specialists/);
@@ -41,5 +42,8 @@ test('no website instruction reaches a social prompt', () => {
 
 test('the design brand holds our wordmark and labelled screens', () => {
   assert.match(got.brand.wordmark.onDark, /<svg/);
-  assert.ok(got.brand.screens.every((s) => s.label.en && s.label.ar));
+  assert.ok(got.brand.screens.length > 0);
+  // an Arabic label goes with an Arabic twin, never without one
+  assert.ok(got.brand.screens.every((s) => s.label.en
+    && Boolean(s.label.ar) === Boolean(s.fileAr)));
 });

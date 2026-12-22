@@ -13,9 +13,6 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
   webp: 'image/webp' };
-/** The most mockup-still blocks one page may place: each is baked in
- * its own browser, about 6 seconds apiece (as the screen clips). */
-export const MOCKUP_STILLS_MAX = 3;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   .replace(/</g, '&lt;');
 

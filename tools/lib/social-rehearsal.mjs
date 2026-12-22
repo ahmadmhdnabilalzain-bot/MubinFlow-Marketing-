@@ -81,7 +81,7 @@ async function drive(run, say) {
 async function report(run, rec, fakes, say) {
   const count = (k) => fakes.log.filter((l) => l.call === k).length;
   const writes = fakes.log.filter((l) => l.call === 'write');
-  say('the Arabic gate is a stand-in here: no Arabic was checked');
+  say('the brief names no language: English only, no Arabic made');
   say(`writer was told: goal "${writes[0]?.goals}", `
     + `${writes[0]?.forbidden} forbidden things, `
     + `${writes.at(-1)?.notes} notes on the last piece`);
@@ -97,8 +97,9 @@ async function report(run, rec, fakes, say) {
 
 /** What was handed over, and what the changed script became. */
 function handedOver(folder, rec, say) {
-  const voice = /^Voice: (.*)$/m.exec(rec.pieces[3]?.scripting?.text.en)?.[1];
-  say(`changed script of p4, voice line now: ${voice}`);
+  const film = rec.pieces.find((p) => p.form === 'cinematic');
+  const voice = /^Voice: (.*)$/m.exec(film?.scripting?.text.en)?.[1];
+  say(`changed script of ${film?.id}, voice line now: ${voice}`);
   const dir = path.join(folder, 'zips');
   const zips = fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true })
     .filter((f) => String(f).endsWith('.zip')) : [];
@@ -141,7 +142,7 @@ export async function rehearse(say) {
   await realWriter(run.records, say);
   const good = Boolean(rec.delivered) && rec.pieces.length === OWN.count
     && rec.pieces.every((p) => p.status === 'approved');
-  say(good ? 'RESULT: four pieces approved and handed over.'
+  say(good ? 'RESULT: every piece approved and handed over.'
     : 'RESULT: NOT delivered.');
   return good;
 }

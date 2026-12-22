@@ -3,6 +3,7 @@
 // marketing package does the rule; this file reads the page and the
 // job's state to name the step, and hands over. Loaded by file
 // address (load.ts).
+import { tooLong } from "@payroll/marketing-client-api/limits";
 import {
   marketingOrderFacts, marketingRaiseTicket,
   type MarketingTicketInput,
@@ -49,8 +50,10 @@ export async function raiseHelp(k: HostKit, client: string,
   const page = pathOf(String(f.get("page") ?? ""));
   if (!page.startsWith("/client")) return { ok: false as const,
     code: "bad-page", message: "that page is not one of yours" };
-  const input: MarketingTicketInput = { kind, page,
-    words: String(f.get("words") ?? "").trim(),
+  const words = String(f.get("words") ?? "").trim();
+  if (tooLong(words, "support")) return { ok: false as const,
+    code: "too-long", message: "shorten the words and send them again" };
+  const input: MarketingTicketInput = { kind, page, words,
     lang: String(f.get("lang")) === "ar" ? "ar" : "en",
     ...(await stepOfPage(k, client, page).then((s) => s ? { step: s }
       : {})) };

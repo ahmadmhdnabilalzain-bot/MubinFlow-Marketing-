@@ -4508,6 +4508,26 @@ The owner's words are in
   the finished site; his approval of that site approves them, and nothing
   goes live before it. Every stop this test finds is mended in the app
   with a test that keeps it mended.
+- **4yy** (2026-12-22) Owner, on the social order (4yu): "for social media
+  content i need. Dont mix the 2 products"; "For mubinflow - insurance
+  brokers is possible"; and: "they are treated individually different on
+  social media. So the marketing product has its own videos and
+  everything. ... it's fine if we do 3 only. So one carousel, one motion
+  graphics, animation, and one cinematic. So we do those 3 for the
+  insurance brokers, and then once the app for the marketing is done, then
+  we do another 3 for the marketing." Rule: each product has its own
+  social set, and no set mixes in another product. The order is now three
+  pieces of MubinFlow - Insurance Brokers; the set of MubinFlow -
+  Marketing waits until its app is built. No static post is owed.
+- **4yz** (2026-12-22) Owner, on the social pieces: "don't focus on
+  Arabic. If there's one screen in Arabic, fine, but always 90% of the
+  client in UAE will prefer English. So unless someone mentions that in
+  the brief, that he strictly wants Arabic only, then that's how you do
+  it. But in regular case scenarios, 90% of requested content on media is
+  English." Rule: a social piece is made in English alone unless the
+  client's brief asks for Arabic; then it is made as the brief says. No
+  Arabic is written, checked, drawn or paid for when nobody asked for it.
+  Websites keep their own rule.
 - **4za** (2026-12-22) Owner: "Limits that dont make sense should be
   removed from the code totally". Said when a finished website was
   refused for one description of 156 characters where a check wanted
@@ -4517,3 +4537,147 @@ The owner's words are in
   counted), reading and access needs, safety, security and privacy, a
   law, or an owner rule. What a writer should aim for is told as an aim
   and never refused. Goes further than 4yi for client work.
+- **4zb** (2026-12-22) Owner, on the carousel's cover (a car key, a house
+  key and a folder inside a gold loop): "Whats the point of the keys
+  here? Are they relevant?" and "Why did the agent come up with this
+  idea?". The lead then made the cover of product screens; the owner:
+  "it's totally fine to have a photograph of a scene, but the thing is,
+  why the keys? ... I encourage generating images with Nano Banana ...
+  we're not gonna be just always taking screenshots from the app itself
+  ... they always create a scenario ... brand awareness need to be
+  delivered into a way that the audience would be interested in reading
+  ... Marketing is about how to connect the customers to you so that they
+  feel like they want to ask something ... you're gonna end up with
+  repetition 100%. That's why creativity is very important." Rule: a
+  piece starts from a real moment of the audience's day with something
+  at stake; every object in the picture belongs to that moment, none
+  stands for something else; it opens with a hook and leaves a question;
+  a carousel tells its story in scenes, a product screen only where it
+  is the proof; a stranger who sees only the cover must understand it.
+- **4zc** (2026-12-22) Owner, on the home page's headline "See complete
+  business systems built for the work you do.": "Remove the word "see"".
+  Rule: the headline of mubinflow.ae reads "Complete business systems
+  built for the work you do.", the Arabic changed the same way. A
+  client's change to words already approved is filed on the order and
+  read everywhere those words stand; the approved design is kept.
+- **4zd** (2026-12-22) Owner, on the first carousel of Insurance Brokers
+  (a client's phone call after a crash): "I feel it's a bit silly and
+  it's exaggerating a bit ... they will not be like amazed, because who
+  are the targets for this actually? It's insurance brokers ... I want
+  them to buy the system from me. So think of me like Zoho or Odoo". The
+  market as he tells it: brokers run a separate quotation system
+  connected to the insurers, a CRM, a separate ERP, many staff, and the
+  leads, renewals and notifications are not linked; their clients
+  usually have no app. The difference: "it's like an all-in-one. You can
+  do the quotations there, you can do the CRM and the finance and the HR
+  stuff"; it is one system with different access, not three apps; the
+  brokerage's own side is not on the app stores; its customers get a
+  separate app, where they sign up as an individual (family included) or
+  a company (fleets included). Rule: a piece speaks to the person who
+  buys. Every order files who buys, what they use today, what that costs
+  them and what is different here; no writer starts without it; the
+  piece must make that buyer see the difference, and a reader in the
+  buyer's place checks it before a picture is paid for. Nothing says the
+  customer app is on an app store until he says it is.
+- **4ze** (2026-12-22) Owner, going on from 4zd: "now the writer should
+  ask ... with other clients, not me only ... like the target precisely.
+  So who is your customer? And why you are different. So apart from what
+  the client answers, the writer need to do his own research as well ...
+  If you just list the features of it, then you're not doing a great job
+  as a marketing guy. You need to also show somehow that you're stronger
+  than the rest, better than the rest, but in a catchy way that will get
+  in the ... targeted people ... there should be some adjustments in the
+  code for the app writer, because this is very sensitive." Rule: every
+  client is asked in plain words who buys from them, what those buyers
+  use today and why they are different; the writer also does its own
+  research of the buyer and the market before writing; the work shows
+  the client is stronger, in a way that catches that buyer, and is never
+  a list of features. Every strength rests on the client's answer or a
+  source; no rival is named.
+- **4zf** (2026-12-22) Owner, on the brand: "mubinflow in general ... is
+  having like it's a brand name. Think of it like Odoo or Zoho. The
+  difference is, like, I don't have modules, I have full developed
+  solutions per sector ... I check a sector as it is, and I think of
+  their requirements, and I build products for them that are all-in-one
+  solutions. So they don't have different systems, and I can, as much as
+  possible, reduce the documentation and keep things automated and the
+  manual work ... it's more about the efficiency and covering all their
+  needs. That's the concept of my brand". Rule: this is the positioning
+  of MubinFlow for every service we do for it: a complete system built
+  for one sector from its real needs, never modules; one system in place
+  of several; less paperwork, less manual work, more done by itself.
+  "As much as possible" stands: no work is said to vanish. The other
+  brands are never named in public work.
+- **4zg** (2026-12-22) Owner, on how the products are sold: "all my apps
+  are for sale, so I sell them for clients, for companies. The same way
+  Odoo and Zoho sell their system ... The only product that I have
+  different is the marketing. I don't sell the marketing, but at the
+  same time, each company needs marketing. So if everyone is using my
+  marketing, they can avoid actually having a full team. They can have
+  one marketing manager in the company who will use our app, and that's
+  it. So this is the only difference from the other products." Rule: a
+  sector product is sold to a company as its system, by a demo;
+  MubinFlow - Marketing is not sold that way: a company of any sector
+  uses it directly. Its buyer is the company that would otherwise need a
+  full marketing team; its difference is one marketing manager with our
+  app in place of that team. Said of the need for a team, never as a
+  promise about people's jobs.
+- **4zh** (2026-12-22) Owner: "think how you're gonna structure how this
+  whole workflow is running and what I'm commenting and stuff like that,
+  to adjust the code, do some upgrades so that with other clients things
+  go smoother." Rule: a client's comment does three jobs, by code: it
+  mends the piece, it is kept as that client's standing wish for all
+  later work, and where the app itself was at fault it is filed as a
+  lesson that ends in a check for every client. The client picks the
+  direction of a campaign from a few ideas in plain words before
+  anything is designed, once an order.
+- **4zi** (2026-12-22) Owner, on the people in the social pictures: "Why
+  the people in the picture looks fake? I gave you plenty of knowledge
+  related to prompting generation so that in such cases they are
+  realistic 100%". Rule: the seat that writes a picture or film prompt
+  is handed the photography and realism knowledge of the packs, by code;
+  a picture whose people look generated is refused before the client
+  sees it.
+- **4zj** (2026-12-22) Owner, sharing a short video of a woman talking
+  in a car (youtube.com/shorts/xm8O3O0FzZ8): "This is ai generated and
+  looking real. Thats what i am expecting in terms of realism of
+  people". Rule: that is the bar for people in pictures and films. The
+  judge compares a picture of a person with that bar, and one that
+  looks made does not reach the client.
+- **4zk** (2026-12-22) Owner: "Muse2 is our default video generation
+  that's gonna be used with the FAL API. Also, there's a procedure always
+  how you generate pictures of people, like the models, and how you use
+  them later ... So there's a guide of using image prompting in general
+  and even video generations. It's not like you just write a prompt and
+  that's it." Confirms 4pa and 4pc (films on Muse Video 2, pictures on
+  Nano Banana 3). Rule: a person is made by steps in code: cast, plain
+  reference views accepted, kept on file, then scenes and films made from
+  them by the written guides. A scene of a person with no accepted person
+  on file is refused.
+- **4zl** (2026-12-22) Owner: "It's about the skin, the look in general.
+  It's not about the camera. It can be a cinematic camera ... This is how
+  all our videos or images will come out. It's not accepted that our
+  people ... They're looking fake. So do your research. You have to solve
+  this and make sure that the agents are using always the pool whenever
+  it's needed. They don't improvise on such things." Rule: no agent of
+  the app makes or judges work on its own guess where the pool holds a
+  guide: the guide for that work is handed over by code, the call is
+  refused without it, and the work says which guide it followed.
+- **4zm** (2026-12-22) Owner: "I don't mind if you use Muse 2 as well,
+  and even Flux 3.1 for images ... why I said Nano Banana first, because
+  especially with images related to websites, Nano Banana 3 generates the
+  images in layers where you can isolate stuff ... That was the only
+  reason. But ... other models are really good, especially Flux 3.1 for
+  realism with people. Even Muse 2 ... For videos, we have Muse 2 and
+  Happy 1. Those are the only two we're gonna use." Rule, in place of
+  4pc: pictures may be made by Nano Banana 3, Flux 3.1 and Muse Image 2,
+  chosen by the kind of picture; Nano Banana 3 where parts are lifted
+  out (websites). Films stay on Muse Video 2 and Happy Wan (4pa).
+- **4zn** (2026-12-22) Owner: "agents knowing what is there in the pool,
+  and they get triggered when such thing is happening ... it's a website
+  order, but if in the website there is a picture of humans ... then
+  automatically the skills of image generation should be triggered ...
+  If they are writing a scenario, automatically the knowledge related to
+  the storyline, hooks and stuff like that should be triggered. Every
+  action should trigger something." Rule: knowledge is handed over by
+  the action in hand, whatever the service ordered.

@@ -168,7 +168,7 @@ describe("7. standing releases and a switch", () => {
   it("a record that would not be valid has its own skip code", () => {
     const r = marketingStandingFromPlan({ ...plan, level: 2,
       stated: { "released-content-calendar": {
-        platforms: "x".repeat(1100) } } });
+        platforms: "x".repeat(100_001) } } });
     if (!r.ok) throw new Error(r.message);
     expect(r.skipped).toContainEqual(expect.objectContaining({
       kind: "released-content-calendar", code: "record-invalid" }));

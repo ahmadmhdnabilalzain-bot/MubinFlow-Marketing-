@@ -10,6 +10,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Reader = z.strictObject({ who: MarketingOwner, role: text(1, 120) });
 
@@ -48,7 +49,7 @@ const Source = z.strictObject({
   connector: text(1, 200),
   refreshRoute: text(1, 200),
   freshness: text(1, 80),
-  joinKey: text(1, 120),
+  joinKey: boundedText(1, 120, "id"),
   owner: MarketingOwner,
 });
 
@@ -100,7 +101,7 @@ const Body = z.strictObject({
   }),
   qualityRules: marketingSection({
     reconciliation: marketingProse(500),
-    healthTiles: marketingTable(Tile, { min: 3, max: 3 }),
+    healthTiles: marketingTable(Tile, { min: 1 }),
   }),
   maintenance: marketingSection({
     refreshOwner: MarketingOwner,

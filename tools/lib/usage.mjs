@@ -1,7 +1,8 @@
 // The metered gateway (LEDGER 4la): every paid call of the agency goes
 // through `gatedFetch` (or `gatedHttp`, the same for the media-gen
-// seam). A paid call needs a job number and a step; it is refused when
-// it would take the job past its cap; and each call, whether it
+// seam). A paid call needs a job number and a step; an internal job with
+// no order is refused when it would take it past its cap, work on an
+// order never is (4ys); and each call, whether it
 // worked or not, adds one line to the job folder's usage.jsonl. The
 // file is only ever appended to. Before a paid call is sent a
 // "pending" line is written (write-ahead); the answer's line closes
@@ -271,9 +272,17 @@ function budgetReason(c, dir, next, provider) {
       + `${budget.toFixed(4)}` : null;
 }
 
+/** Work on an order: the call names one, the job folder holds one, or
+ * the job is a client's. No money figure stops it (4ys): its spend is
+ * recorded and reported. An internal job with no order (a proof, an
+ * experiment) keeps the ceiling it was given. */
+const orderWork = (c, dir) => Boolean(c.order || readOrderId(dir))
+  || /^C-\d{4}-J/.test(c.job ?? '');
+
 /** The reason a paid call to `provider` of up to `next` USD is refused
  * by the cap, or null. Sends nothing, writes nothing. */
 function capReason(c, dir, provider, next) {
+  if (orderWork(c, dir)) return null; // 4ys: no figure stops an order
   const run = budgetReason(c, dir, next, provider);
   if (run) return run;
   if (isUncapped(provider)) return null; // LEDGER 4ui: no cap for Claude

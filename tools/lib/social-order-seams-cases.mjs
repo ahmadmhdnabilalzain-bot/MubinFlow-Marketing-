@@ -29,7 +29,8 @@ function run({ failFirst }) {
   const seams = socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-    briefOf: async () => ({ business: 'K', sector: 'bakery',
+    briefOf: async () => ({ languages: ['en', 'ar'],
+    business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm' }) });
   return { seams, calls };
 }
@@ -55,7 +56,8 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
   agents: { seat: async () => ({ ok: true }),
     ...agents }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-  briefOf: async () => ({ business: 'K', sector: 'bakery',
+  briefOf: async () => ({ languages: ['en', 'ar'],
+    business: 'K', sector: 'bakery',
     goals: 'orders', tone: 'warm' }) });
   const id = `o-g-${name}`;
   const ok = await seams.makeSet('c', id, 1, '2026-12-21T08:00:00Z')
@@ -66,7 +68,8 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
   agents: { write: async () => [post],
     seat: async () => ({ ok: true }) }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-  briefOf: async () => ({ business: 'K', sector: 'bakery', goals: 'o',
+  briefOf: async () => ({ languages: ['en', 'ar'],
+    business: 'K', sector: 'bakery', goals: 'o',
     tone: 'w' }) })).makeSet('c', id, 1, '2026-12-21T08:00:00Z')).pieces[0];
   gated[name] = await seams[name]('c', id, base1, 'x').then(() => false,
     (e) => /4sv/.test(e.message));
@@ -81,7 +84,8 @@ out.gated = gated;
   agents: { write: async () => [tags],
     seat: async () => ({ ok: true }), repair }, base, hashtags: true,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
-  job: (o) => `INT-social-${o}`, briefOf: async () => ({ business: 'K',
+  job: (o) => `INT-social-${o}`, briefOf: async () => ({
+    languages: ['en', 'ar'], business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
   const good = await mk(async (_b, p, why) => { fixed++;
     return { ...p, hashtags: ['#bakery', '#UAE'] }; })

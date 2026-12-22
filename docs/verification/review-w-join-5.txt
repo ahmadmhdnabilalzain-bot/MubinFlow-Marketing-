@@ -1,0 +1,20 @@
+w-join-5, 2026-12-22: the live scenarios and suites after the four joins.
+Stand-ins only: no paid call, nothing deployed, no real mail.
+
+Launch screens, live run (apps/web/scripts/launch-screens-run.ts):
+the local app, the real order port, a stand-in host; English and Arabic,
+phone and desk; no sideways scroll on any of the 28 pictures.
+live address: https://www.demo.example; mail sent: 0
+token in any page or response: false
+token in the order file: false
+token in the store on disk: false
+token in the process log: false
+token in team notices: false
+
+Journeys (tests/journeys, one file at a time, three in parallel):
+20 of 21 files pass. website-concepts: 1 pass, 1 fail (the Arabic step),
+the same result on the base branch.
+
+vitest, after the last fix:
+  apps/web            1219 pass
+  packages/marketing  2996 pass

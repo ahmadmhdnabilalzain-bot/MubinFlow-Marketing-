@@ -10,6 +10,8 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_RUNAWAY_ITEMS, boundedText }
+  from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
   text: text(1, 4000), at: Timestamp });
@@ -20,7 +22,7 @@ const Say = z.strictObject({ from: z.enum(["client", "agent"]),
 export const MarketingConceptChat = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  turns: z.array(Say).max(400),
+  turns: z.array(Say).max(MARKETING_RUNAWAY_ITEMS),
   pending: z.strictObject({ concept: text(1, 60), change: text(1, 600),
     at: Timestamp }).optional(),
   notice: text(1, 1200).optional(),
@@ -38,7 +40,8 @@ export const MarketingConceptAdjustment = z.strictObject({
   change: text(1, 600),
   /** The client's own words that confirmed it. */
   said: text(1, 4000),
-  by: z.strictObject({ kind: z.literal("client"), id: text(1, 80) }),
+  by: z.strictObject({ kind: z.literal("client"), id: boundedText(1, 80,
+    "id") }),
   at: Timestamp,
 });
 export type MarketingConceptAdjustment =

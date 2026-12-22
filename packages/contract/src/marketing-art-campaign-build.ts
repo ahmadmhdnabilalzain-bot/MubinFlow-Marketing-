@@ -11,12 +11,13 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Account = marketingSection({
   platform: text(1, 80),
   accountName: text(1, 120),
   currency: z.literal("AED"),
-  timeZone: text(1, 60),
+  timeZone: boundedText(1, 60, "id"),
   trackingTemplate: text(1, 300),
   utmRules: text(1, 300),
   conversions: marketingTable(z.strictObject({

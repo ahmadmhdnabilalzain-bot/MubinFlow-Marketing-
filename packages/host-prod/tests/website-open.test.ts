@@ -10,7 +10,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadTools } from "../src";
 import { openWebsiteOrder } from "../src/website-open";
-// @ts-expect-error plain module of the flow's tools
 import { jobDir } from "../../../tools/lib/usage.mjs";
 import { CLIENT, freshDb, host } from "./kit";
 

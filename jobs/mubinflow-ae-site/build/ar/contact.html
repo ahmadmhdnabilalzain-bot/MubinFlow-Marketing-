@@ -208,25 +208,43 @@ picture:has(>source[media]) img{mask-image:linear-gradient(to right,
 picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
 #000 76%,rgb(0 0 0/.55) 90%,transparent)}}
 
-/* The calm pages: one opening each, the same floor and cool light. */
-.pl{--lit:rgb(174 183 196/.6);position:relative;overflow:clip;
-isolation:isolate}
-.pl::after{content:"";position:absolute;z-index:-1;inset-inline:0;
-inset-block-end:0;block-size:12rem;pointer-events:none;
-background:linear-gradient(transparent,rgb(174 183 196/.11) 40%,
-rgb(91 100 113/.05) 70%,transparent)}
+/* a tablet keeps the header on one line: a smaller mark, closer links */
+@media(min-width:40.0625rem) and (max-width:56rem){
+.top .wrap{column-gap:.75rem}
+.top .nav{gap:.25rem}
+.top .mark img{inline-size:8.5rem;block-size:auto}
+.top .nav a{padding-inline:.25rem;font-size:.95rem;white-space:nowrap}
+}
+
+/* What every inner page shares: one hairline, one reading colour (a plain
+   value, so the contrast check reads it), and a footer on the same twelve
+   columns as the closing action above it. */
+:root{--line:#5b6471;--body:#c9ced6}
+@media(min-width:64rem){
+.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
+gap:.5rem 2rem;align-items:center}
+.foot p{grid-column:1/7}
+.foot p:first-of-type{grid-row:1}
+.foot p:last-of-type{grid-row:2}
+.foot p:only-of-type{grid-row:1/span 2}
+.foot :is(.nav,.social){grid-column:7/-1;justify-self:end}
+.foot .nav{grid-row:1}
+.foot .social{grid-row:2}
+}
+.sec::after{display:none}
+
+/* The calm pages: one opening each, on a plain ground. */
+.pl{position:relative;overflow:clip}
 .pl h1{font-size:clamp(2.25rem,4.4vw,4.25rem);max-inline-size:12em}
 html[lang=ar] .pl h1{font-size:clamp(2.1rem,4vw,3.9rem);line-height:1.6}
-.pl .lede{color:var(--muted)}
+.pl .lede{color:var(--body)}
 
 .ct{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
-padding:3rem var(--edge) 6rem;background:radial-gradient(50% 45% at 62% 60%,
-rgb(36 110 136/.45),rgb(36 110 136/.14) 55%,transparent 80%)}
-.ct-say p{color:var(--muted);font-size:1.15rem}
-.ct-say h2{font-size:1.25rem;margin-block-start:2rem}
+padding:3rem var(--edge) 6rem}
+.ct p{color:var(--body);font-size:1.125rem}
+.ct-say .lede,.ct-say p{margin:0}
 .ct-form{display:grid;gap:.5rem;padding:1.5rem;border-radius:16px;
-border:1px solid var(--lit);
-background:linear-gradient(160deg,#232b36,#151b23 60%,#10151c)}
+border:1px solid var(--line);background:#161d26;align-content:start}
 .ct-form label{font-weight:500;margin-block-start:.75rem}
 .ct-form :is(input,select,textarea){font:inherit;color:var(--ink);
 background:var(--bg);border:1px solid #7b8494;border-radius:8px;
@@ -235,25 +253,60 @@ padding:.75rem .9rem;min-block-size:48px;inline-size:100%}
 .ct-form [aria-invalid=true]{border:2px solid #ff9a8a}
 .ct-kind{display:grid;gap:.5rem}
 .ct-list{position:relative;display:block}
-.ct-form select{appearance:none;padding-inline-end:2.5rem}
+.ct-form select{appearance:none;padding-inline-end:2.25rem}
 .ct-list::after{content:"";position:absolute;inset-inline-end:1rem;
 inset-block-start:40%;inline-size:8px;block-size:8px;pointer-events:none;
 border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.ct-form .ct-consent{display:flex;gap:.75rem;align-items:start;
-font-weight:400;line-height:1.7}
-.ct-form .ct-consent input{inline-size:24px;block-size:24px;
-min-block-size:0;flex:none;accent-color:#aeb7c4}
+.ct-form .ct-consent{display:flex;gap:.25rem;align-items:start;
+font-weight:400;line-height:1.7;margin-inline-start:-12px}
+/* a 20 px box drawn over an input that fills a 44 px target */
+.ct-box{position:relative;flex:none;inline-size:44px;block-size:44px;
+margin-block-start:-8px}
+.ct-form .ct-box input{position:absolute;inset:0;margin:0;opacity:0;
+min-block-size:44px;block-size:44px;cursor:pointer}
+.ct-box i{position:absolute;inset:12px;border:1px solid #aeb7c4;
+border-radius:4px;background:var(--bg);pointer-events:none}
+.ct-box input:checked+i{background:var(--ink);border-color:var(--ink)}
+.ct-box input:checked+i::after{content:"";position:absolute;left:6px;
+top:2px;inline-size:5px;block-size:10px;border:solid var(--bg);
+border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ct-box input:focus-visible+i{outline:3px solid var(--ink);
+outline-offset:3px}
+.ct-box input[aria-invalid=true]+i{border:2px solid #ff9a8a}
+.ct-consent>span:last-child{padding-block-start:0}
 .ct-trap{position:absolute;inset-inline-start:-200vw;inline-size:1px;
 opacity:0}
 .ct-form .btn{justify-content:center;margin-block-start:1.25rem;
 font:inherit;font-weight:600;cursor:pointer}
 .ct-state{margin:1rem 0 0;padding:.75rem 1rem;border-radius:8px;
-border:1px solid var(--lit);color:var(--ink)}
+border:1px solid var(--line);color:var(--ink)}
 .sec p.ct-state,p.ct-state{color:var(--ink)}
+.ct-more{display:flex;flex-direction:column;
+justify-content:space-between}
+.ct-q{border-block-start:1px solid var(--line);padding-block:1.5rem}
+.ct-q:last-child{border-block-end:1px solid var(--line)}
+.ct-q h2{font-size:1.25rem;margin:0 0 .75rem}
+.ct-q p{margin:0}
+/* the longest product name stays whole in its field */
+@media(max-width:40rem){
+.ct-form{padding:1.25rem 1rem}
+.ct-form select{font-size:1rem;padding-inline:.6rem 1.75rem}
+.ct-list::after{inset-inline-end:.75rem}
+}
+@media(max-width:22.5rem){
+.ct-form{padding-inline:0;border-inline:0;border-radius:0;
+background:none}
+}
 @media(min-width:64rem){
-.ct{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:6vw;
-padding:10dvh var(--edge) 8rem;align-items:start}
-.ct-form{padding:2.5rem}
+.ct{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+grid-template-rows:auto 1fr;column-gap:4rem;row-gap:3rem;
+padding:5rem var(--edge) 6rem}
+.ct-say{grid-column:1;grid-row:1}
+.ct-form{grid-column:2;grid-row:1/span 2;padding:2.5rem;display:flex;
+flex-direction:column}
+/* the message takes the room left, so both columns end level */
+.ct-form textarea{flex:1}
+.ct-more{grid-column:1;grid-row:2}
 }
 
 .top{border-block-end:0.5px solid color-mix(in srgb,var(--ink)
@@ -282,7 +335,7 @@ h2{inline-size:fit-content;max-inline-size:100%;border-block-start:0.5px solid
 h3{font-weight:500;line-height:1.3;color:var(--ink)}.prose{max-inline-size:60ch;line-height:1.65;color:var(--muted)}.show{column-gap:64px;row-gap:96px;align-items:center}.device,.frame{background:var(--raised);border:0.5px
 solid color-mix(in srgb,var(--ink)
 6%,transparent);border-block-start-color:color-mix(in srgb,var(--ink)
-16%,transparent);border-radius:12px;overflow:clip}.rows>*,.steps>*,.faq>*{background:transparent;border:0;border-block-end:0.5px
+16%,transparent);border-radius:8px;overflow:clip}.rows>*,.steps>*,.faq>*{background:transparent;border:0;border-block-end:0.5px
 solid color-mix(in srgb,var(--ink)
 6%,transparent);border-radius:0;padding-block:32px}.statement{font-size:clamp(1.75rem,1rem
 +
@@ -309,7 +362,7 @@ translateY(0)}}}}
  integrity="sha256-02YzCLslJJdLolUmcyB+R2Z8JOt+SRWKNt8j0TkCrqg="></script>
 <link rel="canonical" href="https://mubinflow.ae/ar/contact.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="mubinflow-ae-site">
+<meta property="og:site_name" content="MubinFlow">
 <meta property="og:locale" content="ar_AE">
 <meta property="og:url" content="https://mubinflow.ae/ar/contact.html">
 <meta property="og:title" content="احجزوا عرضًا توضيحيًا: MubinFlow - Insurance
@@ -319,7 +372,7 @@ Brokers | دبي">
 من منتجاتنا نظام متكامل لقطاع واحد، مصمم لمنشآت الأعمال في الإمارات العربية
 المتحدة بمختلف أحجامها. ويتولى فريقنا الرد على كل طلب يصل إلينا.">
 <meta property="og:image" content="https://mubinflow.ae/assets/broker-home.png">
-<meta property="og:image:alt" content="mubinflow-ae-site">
+<meta property="og:image:alt" content="MubinFlow">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="احجزوا عرضًا توضيحيًا: MubinFlow - Insurance
 Brokers | دبي">
@@ -330,14 +383,14 @@ Brokers | دبي">
 <meta name="twitter:image"
 content="https://mubinflow.ae/assets/broker-home.png">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"mubinflow-ae-site","url":"https://mubinflow.ae","brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"mubinflow-ae-site"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"mubinflow-ae-site","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/contact.html#webpage","url":"https://mubinflow.ae/ar/contact.html","name":"احجزوا\u0020عرضًا\u0020توضيحيًا:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020|\u0020دبي","description":"استخدموا\u0020نموذج\u0020التواصل\u0020هذا\u0020لحجز\u0020عرض\u0020توضيحي\u0020لنظام\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers،\u0020أو\u0020لإرسال\u0020سؤال\u0020عن\u0020أعمالكم.\u0020كل\u0020منتج\u0020من\u0020منتجاتنا\u0020نظام\u0020متكامل\u0020لقطاع\u0020واحد،\u0020مصمم\u0020لمنشآت\u0020الأعمال\u0020في\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها.\u0020ويتولى\u0020فريقنا\u0020الرد\u0020على\u0020كل\u0020طلب\u0020يصل\u0020إلينا.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"mubinflow-ae-site","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"احجزوا\u0020عرضًا\u0020توضيحيًا:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020|\u0020دبي","item":"https://mubinflow.ae/ar/contact.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/contact.html#webpage","url":"https://mubinflow.ae/ar/contact.html","name":"احجزوا\u0020عرضًا\u0020توضيحيًا:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020|\u0020دبي","description":"استخدموا\u0020نموذج\u0020التواصل\u0020هذا\u0020لحجز\u0020عرض\u0020توضيحي\u0020لنظام\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers،\u0020أو\u0020لإرسال\u0020سؤال\u0020عن\u0020أعمالكم.\u0020كل\u0020منتج\u0020من\u0020منتجاتنا\u0020نظام\u0020متكامل\u0020لقطاع\u0020واحد،\u0020مصمم\u0020لمنشآت\u0020الأعمال\u0020في\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها.\u0020ويتولى\u0020فريقنا\u0020الرد\u0020على\u0020كل\u0020طلب\u0020يصل\u0020إلينا.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"احجزوا\u0020عرضًا\u0020توضيحيًا:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020|\u0020دبي","item":"https://mubinflow.ae/ar/contact.html"}]}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#10151c">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400.6010e7fd.woff2"
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400.8974b3c6.woff2"
 as="font" type="font/woff2" crossorigin>
 <style data-mf-harden>
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-400.8909904a.woff2)
@@ -347,17 +400,14 @@ format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,
 @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-600.f9a06e79.woff2)
 format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:IBM Plex Sans
-Arabic;font-style:normal;font-weight:400;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-400.6010e7fd.woff2)
+Arabic;font-style:normal;font-weight:400;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-400.8974b3c6.woff2)
 format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:IBM Plex Sans
-Arabic;font-style:normal;font-weight:500;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-500.90aef64f.woff2)
+Arabic;font-style:normal;font-weight:500;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-500.b08a6feb.woff2)
 format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:IBM Plex Sans
-Arabic;font-style:normal;font-weight:600;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-600.16734a5a.woff2)
+Arabic;font-style:normal;font-weight:600;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-600.1587ea03.woff2)
 format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
-form:nth-child(2) > label:nth-child(10) >
-input:nth-child(1){min-block-size:44px;min-inline-size:44px}
 </style>
 <!-- mf-harden:end -->
 </head>
@@ -365,7 +415,7 @@ input:nth-child(1){min-block-size:44px;min-inline-size:44px}
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="/ar/"><img src="/assets/mubinflow-wordmark-paper.svg"
-width="5739" height="795" alt="mubinflow-ae-site" fetchpriority="high"></a>
+width="5739" height="795" alt="MubinFlow" fetchpriority="high"></a>
 <button type="button" class="menu" popovertarget="site-menu">القائمة</button>
 <nav class="nav" id="site-menu" popover aria-label="الصفحات">
 <a href="/ar/">الرئيسية</a>
@@ -386,27 +436,6 @@ class="nm">MubinFlow - Insurance</span> Brokers</bdi>، أو لإرسال سؤا
 أعمالكم. كل منتج من منتجاتنا نظام متكامل لقطاع واحد، مصمم لمنشآت الأعمال في
 الإمارات العربية المتحدة بمختلف أحجامها. ويتولى فريقنا الرد على كل طلب يصل
 إلينا.</p>
-<h2>ماذا يتضمن العرض التوضيحي لنظام <bdi><span class="nm">MubinFlow -
-Insurance</span> Brokers</bdi>؟</h2>
-<p>العرض التوضيحي لنظام <bdi><span class="nm">MubinFlow - Insurance</span>
-Brokers</bdi> جولة مباشرة داخل النظام تستعرض تجارب العملاء الأفراد والشركات
-وشركة الوساطة، معدّة وفق خطوط أعمالكم. ويضم هذا النظام المبيعات والخدمة
-والمطالبات والمالية والرواتب في مكان واحد. اختاروا <bdi><span
-class="nm">MubinFlow - Insurance</span> Brokers</bdi> في النموذج لطلب العرض
-الخاص بكم.</p>
-<h2>كيف تبدؤون استخدام <bdi><span class="nm">MubinFlow -
-Marketing</span></bdi>؟</h2>
-<p>تبدؤون استخدام <bdi><span class="nm">MubinFlow - Marketing</span></bdi>
-بالضغط على زر «ابدؤوا استخدام <bdi><span class="nm">MubinFlow -
-Marketing</span></bdi>» في هذه الصفحة أو في صفحة التسويق، وهو يفتح تطبيق
-العملاء، ولا حاجة إلى طلب عرض توضيحي قبل ذلك. يغطي <bdi><span
-class="nm">MubinFlow - Marketing</span></bdi> احتياجات شركتكم التسويقية من مكان
-واحد. وأنتم تعتمدون بأنفسكم كل عمل، وتطّلعون على ما أُنجز وعلى تكلفته.</p>
-<h2>من يستلم طلبكم؟</h2>
-<p>يصل طلبكم المرسل عبر نموذج التواصل إلى فريقنا بالبريد الإلكتروني. وشركة
-<bdi>QuotesDone Technologies</bdi>، ومقرها دبي في الإمارات العربية المتحدة، هي
-مطوّرة كلا المنتجَين. اذكروا في رسالتكم اسم شركتكم وقطاعكم والعمل الذي تريدون أن
-يتولاه نظام واحد، ليتمكن الفريق من الرد وأعمالكم نصب عينيه.</p>
 </div>
 <form id="contact" class="ct-form" action="/api/forms/contact" method="post"
 data-handler="site-forms" data-mf-block="contact-form" data-form="contact"
@@ -431,10 +460,10 @@ Marketing</bdi></option><option value="privacy-request">طلب متعلق
 <label for="f-message">رسالتكم</label>
 <textarea id="f-message" name="message" rows="5" required
 maxlength="1900"></textarea>
-<label class="ct-consent"><input type="checkbox" name="consent" value="yes"
-required> <span>أوافق على استخدام بياناتي للرد على هذا الطلب، وعلى أنه قد تجري
-معالجتها خارج دولة الإمارات العربية المتحدة، كما هو مبيّن في إشعار
-الخصوصية.</span></label>
+<label class="ct-consent"><span class="ct-box"><input type="checkbox"
+name="consent" value="yes" required><i></i></span> <span>أوافق على استخدام
+بياناتي للرد على هذا الطلب، وعلى أنه قد تجري معالجتها خارج دولة الإمارات العربية
+المتحدة، كما هو مبيّن في إشعار الخصوصية.</span></label>
 <input class="ct-trap" name="website" tabindex="-1" autocomplete="off"
 aria-hidden="true">
 <button class="btn" type="submit">أرسلوا طلبكم</button>
@@ -443,6 +472,35 @@ aria-hidden="true">
 hidden>لم يُرسل طلبكم. يُرجى المحاولة مرة أخرى.</p><p class="ct-state"
 data-state="success" hidden>شكرًا لكم. أُرسل طلبكم.</p></div>
 </form>
+<div class="ct-more">
+<div class="ct-q">
+<h2>ماذا يتضمن العرض التوضيحي لنظام <bdi><span class="nm">MubinFlow -
+Insurance</span> Brokers</bdi>؟</h2>
+<p>العرض التوضيحي لنظام <bdi><span class="nm">MubinFlow - Insurance</span>
+Brokers</bdi> جولة مباشرة داخل النظام تستعرض تجارب العملاء الأفراد والشركات
+وشركة الوساطة، معدّة وفق خطوط أعمالكم. ويضم هذا النظام المبيعات والخدمة
+والمطالبات والمالية والرواتب في مكان واحد. اختاروا <bdi><span
+class="nm">MubinFlow - Insurance</span> Brokers</bdi> في النموذج لطلب العرض
+الخاص بكم.</p>
+</div>
+<div class="ct-q">
+<h2>كيف تبدؤون استخدام <bdi><span class="nm">MubinFlow -
+Marketing</span></bdi>؟</h2>
+<p>تبدؤون استخدام <bdi><span class="nm">MubinFlow - Marketing</span></bdi>
+بالضغط على زر «ابدؤوا استخدام <bdi><span class="nm">MubinFlow -
+Marketing</span></bdi>» في هذه الصفحة أو في صفحة التسويق، وهو يفتح تطبيق
+العملاء، ولا حاجة إلى طلب عرض توضيحي قبل ذلك. يغطي <bdi><span
+class="nm">MubinFlow - Marketing</span></bdi> احتياجات شركتكم التسويقية من مكان
+واحد. وأنتم تعتمدون بأنفسكم كل عمل، وتطّلعون على ما أُنجز وعلى تكلفته.</p>
+</div>
+<div class="ct-q">
+<h2>من يستلم طلبكم؟</h2>
+<p>يصل طلبكم المرسل عبر نموذج التواصل إلى فريقنا بالبريد الإلكتروني. وشركة
+<bdi>QuotesDone Technologies</bdi>، ومقرها دبي في الإمارات العربية المتحدة، هي
+مطوّرة كلا المنتجَين. اذكروا في رسالتكم اسم شركتكم وقطاعكم والعمل الذي تريدون أن
+يتولاه نظام واحد، ليتمكن الفريق من الرد وأعمالكم نصب عينيه.</p>
+</div>
+</div>
 </section>
 </main>
 <footer class="foot"><div class="wrap">

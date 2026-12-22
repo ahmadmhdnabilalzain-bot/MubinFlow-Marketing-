@@ -8,6 +8,8 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_PATH_CHARS, boundedText }
+  from "./marketing-bounds";
 
 const Sha = z.string().regex(/^[0-9a-f]{64}$/);
 
@@ -25,8 +27,9 @@ export const MarketingJobDelivery = z.strictObject({
   stored: text(1, 300),
   sha256: Sha,
   bytes: z.number().int().min(1),
-  files: z.array(z.strictObject({ path: text(1, 300),
-    bytes: z.number().int().min(0) })).min(1).max(5000),
+  files: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS,
+    "path"),
+    bytes: z.number().int().min(0) })).min(1).max(MARKETING_RUNAWAY_ITEMS),
   at: Timestamp,
 });
 export type MarketingJobDelivery = z.infer<typeof MarketingJobDelivery>;
@@ -37,7 +40,7 @@ export const marketingDeliveryKey = (d:
  * received. Written once. Key: its id. Nothing here is sent by the
  * record itself; a channel sends what is queued. */
 export const MarketingClientMessage = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   jobNumber: MarketingJobNumber.optional(),
   direction: z.enum(["out", "in"]),
@@ -47,7 +50,8 @@ export const MarketingClientMessage = z.strictObject({
   text: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) }),
   /** Where it goes when the client's own sign-up address is not the
    * one (a visitor's e-mail, the owner's management address). */
-  to: z.email().max(200).optional(),
+  // bound: standard: RFC 5321
+  to: z.email().max(254).optional(),
   /** The delivery record it carries a download for. */
   delivery: text(1, 120).optional(),
   at: Timestamp,
@@ -75,12 +79,13 @@ export const MarketingReminder = z.strictObject({
  * its id. `no-host-yet` is raised when a zip is delivered, reminds the
  * client after 30 and 90 days, and closes when a host is connected. */
 export const MarketingFollowUp = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
   kind: z.literal("no-host-yet"),
   state: z.enum(["open", "closed"]),
   raisedAt: Timestamp,
+  // bound: security: a client is not sent endless reminders
   reminders: z.array(MarketingReminder).min(1).max(6),
   closedAt: Timestamp.optional(),
   closedBy: text(1, 80).optional(),

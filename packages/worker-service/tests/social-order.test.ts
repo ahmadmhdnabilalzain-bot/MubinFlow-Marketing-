@@ -197,6 +197,22 @@ describe("reminder and silence (4ry)", () => {
 });
 
 describe("two revision rounds (4qr)", () => {
+  it("a change that fails our own review is never shown", async () => {
+    let strict = false;
+    const s = stub({ senior: (p) => (strict && p.id === "p1"
+      ? ["the change broke the headline"] : []) });
+    const r = rig(s);
+    await r.tick();
+    const seen = s.calls.senior;
+    strict = true;
+    act(s, { kind: "comment", piece: "p1", text: "change the colour" });
+    await r.tick();
+    expect(s.calls.senior).toBeGreaterThan(seen);
+    expect((await keys(r)).some((k) => k.startsWith("p1/revised")))
+      .toBe(false);
+    expect((await r.state())!.pieces[0]!.status).toBe("revising");
+  });
+
   it("is made twice, previewed again; a third is declined politely",
     async () => {
       const s = stub();

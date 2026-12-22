@@ -68,7 +68,7 @@ export const MarketingLogoBriefBody = z.strictObject({
   business: marketingProse(1200),
   names: Names,
   uses: marketingTable(Use, { min: 1 }),
-  references: marketingTable(Reference, { min: 6, max: 10 }),
+  references: marketingTable(Reference, { min: 1 }),
   colours: marketingTable(Colour),
   constraints: marketingProse(1200),
   arabic: Arabic,

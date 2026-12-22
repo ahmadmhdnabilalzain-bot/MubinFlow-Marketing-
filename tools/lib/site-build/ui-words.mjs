@@ -13,7 +13,20 @@ const IDS = { skip: 'ui-words.skip', pages: 'ui-words.pages',
   name: 'site-forms.name', email: 'site-forms.email',
   phone: 'site-forms.phone', message: 'site-forms.message',
   send: 'site-forms.send', trap: 'site-forms.trap',
-  consent: 'site-forms.consent' };
+  consent: 'site-forms.consent',
+  required: 'ui-words.required', faq: 'site-frame.faq',
+  notFoundTitle: 'site-frame.notFoundTitle',
+  notFoundText: 'site-frame.notFoundText',
+  wrongName: 'site-frame.wrongName', wrongEmail: 'site-frame.wrongEmail',
+  wrongMessage: 'site-frame.wrongMessage',
+  wrongConsent: 'site-forms.noConsent' };
+
+/** A line in a page's own language, or null while its Arabic is not
+ * approved (4wa): the page then does without it, never invents one. */
+export const said = (words, lang, key) => {
+  const line = words?.[lang]?.[key];
+  return line && (lang === 'en' || line !== words.en?.[key]) ? line : null;
+};
 
 /** { en: {...}, ar: {...} }; {business} is filled with `business`.
  * `ar.english`: the ids still shown in English because their group has

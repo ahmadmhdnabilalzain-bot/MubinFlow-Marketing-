@@ -5,7 +5,6 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { text } from "./primitives";
 import { marketingArtifact } from "./marketing-envelope";
 import {
   MarketingCasePointer,
@@ -24,9 +23,10 @@ import {
   MarketingPieceCost,
   MarketingVideoChange,
 } from "./marketing-art-video-deliverable-rows";
+import { boundedText } from "./marketing-bounds";
 
 const Summary = marketingSection({
-  pieceId: text(1, 60),
+  pieceId: boundedText(1, 60, "id"),
   job: marketingProse(300),
   leadingPiece: z.boolean(),
 });

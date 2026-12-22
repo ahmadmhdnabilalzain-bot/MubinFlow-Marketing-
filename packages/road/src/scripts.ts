@@ -3,6 +3,9 @@
 // asks for through the real tool host. The pilot's scripted model
 // (its sample documents, the sizing of a tier) is reused whole.
 import type { MarketingTask } from "@payroll/contract";
+import {
+  marketingCatalogueEntry, marketingShowerOf,
+} from "@payroll/engine/marketing";
 import type { ModelSession, SessionRequest }
   from "@payroll/marketing-runner";
 import { COMPOSITION } from "../../media-studio/tests/kit";
@@ -21,7 +24,16 @@ export function taskOfMessage(first: string): MarketingTask {
   version: Number(field(first, "version to write or act on")),
   period: field(first, "period")!, todo,
   key: field(first, "key"), builtFrom: builtOf(first),
+  agent: showerOf(field(first, "step"), field(first, "artifact")!),
   } as unknown as MarketingTask;
+}
+
+/** The message names no agent; the one script that needs it is `show`,
+ * which only the document's own shower takes. */
+function showerOf(step: string | undefined, artifact: string) {
+  const e = step === "show" ? marketingCatalogueEntry(artifact as
+    Parameters<typeof marketingCatalogueEntry>[0]) : undefined;
+  return e ? marketingShowerOf(e) : undefined;
 }
 
 /** The documents the task is built from, as the message lists them. */

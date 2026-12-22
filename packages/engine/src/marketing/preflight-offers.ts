@@ -2,6 +2,9 @@
 // date, and an earlier price is backed by a record. Sources: S12
 // Cabinet Decision 66 of 2023 (price display, retrieved 6 Dec 2026);
 // skills/compliance/free-delivery-and-dated-claims.md (period, stock).
+import {
+  MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
@@ -21,20 +24,21 @@ import { MARKETING_OFFER_WORDS, MARKETING_WAS_WORDS,
 const SRC = "S12 Cabinet Decision 66 of 2023 (price display)";
 const PERIOD = "skills/compliance/free-delivery-and-dated-claims.md";
 const Offer = z.strictObject({
-  price: z.string().min(1).max(40).optional(),
+  price: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   termsShown: z.boolean().optional(),
   endsOn: marketingPreflightDate.optional(),
   stockCount: z.number().int().positive().optional(),
   /** The earlier price and the date it was last charged. */
-  earlierPrice: z.strictObject({ price: z.string().min(1).max(40),
+  earlierPrice: z.strictObject({ price: z.string()
+    .min(1).max(MARKETING_RUNAWAY_ITEMS),
     lastChargedOn: marketingPreflightDate }).optional(),
 });
 const Input = z.strictObject({
-  text: z.string().max(20000),
+  text: z.string().max(MARKETING_RUNAWAY_CHARS),
   today: marketingPreflightDate,
   offer: Offer.optional(),
   /** The client's refund and returns terms, as evidence. */
-  terms: z.array(z.unknown()).max(20).optional(),
+  terms: z.array(z.unknown()).max(MARKETING_RUNAWAY_ITEMS).optional(),
 });
 const CUR = "(?:aed|dhs?|dirhams?|درهم|د ا)";
 const PRICE_RE = new RegExp(`${CUR}\\s*\\d|\\d[\\d.,]*\\s*${CUR}`);

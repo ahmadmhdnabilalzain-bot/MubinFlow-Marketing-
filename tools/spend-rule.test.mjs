@@ -44,17 +44,16 @@ const order = () => {
 };
 const NAME = { 'name-ar': 'مخبز الصباح' };
 
-test('am-21: no rule keeps the default, a number sets it, none lifts it',
-  () => {
-    assert.deepEqual(limitsOf({}), DEFAULT_LIMITS);
-    assert.equal(limitsOf({ spend: { cap: 3 } }).maxCostMicros, 3_000_000);
-    const none = limitsOf({ spend: { cap: 'none' } });
-    assert.equal(none.maxCostMicros, NO_COST_LIMIT);
-    assert.equal(none.maxTurns, DEFAULT_LIMITS.maxTurns);
-    assert.equal(none.maxSeconds, DEFAULT_LIMITS.maxSeconds);
-    assert.equal(estimateUsdOf(none), 6, 'default, as an estimate only');
-    assert.equal(estimateUsdOf(limitsOf({ spend: { cap: 3 } })), 3);
-  });
+test('am-21, 4ys: no spend rule of an order stops a run; the turn and '
+  + 'time guards stay', () => {
+  for (const order of [{}, { spend: { cap: 3 } }, { spend: { cap: 'none' } }]) {
+    const l = limitsOf(order);
+    assert.deepEqual(l, DEFAULT_LIMITS);
+    assert.equal(l.maxCostMicros, NO_COST_LIMIT);
+    assert.ok(l.maxTurns > 0 && l.maxSeconds > 0);
+  }
+  assert.equal(estimateUsdOf(), 6, 'an estimate only');
+});
 
 test('am-21: the spend command records the rule and logs it', async () => {
   const w = order();
@@ -117,12 +116,11 @@ test('am-21: a no-cap order runs its agents with no cost limit',
     }
   });
 
-test('am-21: a numbered cap and the default apply to a run', async () => {
-  for (const l of await limitsSeen({ cap: 9, until: 'order-finished' })) {
-    assert.equal(l.maxCostMicros, 9_000_000);
-  }
-  for (const l of await limitsSeen()) {
-    assert.equal(l.maxCostMicros, 6_000_000);
+test('4ys: a numbered cap stops no run of an order either', async () => {
+  for (const rule of [{ cap: 9, until: 'order-finished' }, undefined]) {
+    for (const l of await limitsSeen(rule)) {
+      assert.equal(l.maxCostMicros, NO_COST_LIMIT);
+    }
   }
 });
 

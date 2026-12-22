@@ -10,6 +10,7 @@ import {
   MarketingPlatformId,
   marketingData,
 } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/);
 
@@ -20,7 +21,7 @@ export const MarketingReplyClass = slug;
 export const MarketingRemovePostPayload = z.strictObject({
   type: z.literal("remove-post"),
   post: MarketingId,
-  platformPostIdData: marketingData(200),
+  platformPostIdData: boundedData(200, "id"),
 });
 
 /** Hide or delete a comment, with the reply class that applies. */
@@ -92,7 +93,7 @@ export const MarketingBoostPayload = z.strictObject({
   post: MarketingId,
   platform: MarketingAdPlatformId,
   amount: Money,
-  days: z.number().int().min(1).max(90),
+  days: z.number().int().min(1),
 });
 
 /** Activate a platform campaign at the total the platform enforces. */

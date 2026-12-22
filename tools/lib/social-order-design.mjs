@@ -17,6 +17,13 @@ import { characterOf, makePeopleSet, falDoor }
   from './social-people.mjs';
 import { usesLayout } from './social-layout.mjs';
 
+/** What the designer is told of a new round: what the client asked and
+ * what our director faulted, neither pushing the other out. */
+export const designerNotes = (faults = [], request) => [
+  ...(request ? [`the client asked: ${request}`] : []),
+  ...(faults.length ? [`our creative director returned it: ${
+    faults.join('; ')}`] : [])].join('. ');
+
 const strs = (x) => typeof x === 'string' ? [x] : x && typeof x === 'object'
   ? Object.values(x).filter((v) => typeof v === 'string') : [];
 
@@ -42,21 +49,23 @@ export function gateDesign(d) {
 
 /** Faults of a post's design in words, before any picture is made: the
  * spec, the people scene, and a trial layout on a stand-in picture. */
-export async function designReasons(w, { proof, brand, business, trial }) {
+export async function designReasons(w, { proof, brand, business, trial,
+  languages }) {
   const d = w.design;
   // a carousel without its slides goes back, once a family can draw them
   const bare = w.kind === 'carousel' && !d?.slides;
   const missing = bare && await familyOffered(proof)
     ? ['a carousel needs design.slides: the frames after its cover'] : [];
   if (!d) return missing;
-  const out = [...missing, ...await designFaults(d, { proof })];
+  const out = [...missing, ...await designFaults(d, { proof,
+    languages })];
   if (d.people) out.push(...sceneProblems(w.picture));
   if (out.length) return out;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sd-trial-'));
   try {
     const t = await (trial ?? makeDesign)({ id: 'trial', d: { ...d,
       loop: undefined }, art: standInPng(64), standIn: true, dir, brand,
-    proof, business });
+    proof, business, languages });
     return t.ok ? [] : t.reasons;
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
@@ -91,7 +100,8 @@ export async function finishPost({ id, w, r, dir, draw, layout,
     r.bytes); return [`${id}.png`]; };
   if (!w.design) return { files: plain(), standIn: r.standIn };
   if (layout && usesLayout(w)) {
-    const l = await layout({ id, w, art: r.bytes, dir });
+    const l = await layout({ id, w, art: r.bytes,
+      scenes: r.scenes, dir });
     return { files: l.files, standIn: r.standIn, design: l.design };
   }
   const d = await draw({ id, d: w.design, art: r.bytes, standIn:

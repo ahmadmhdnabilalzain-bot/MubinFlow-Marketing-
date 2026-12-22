@@ -16,7 +16,7 @@ const Source = z.enum(["log", "platform", "analytics"]);
 
 const ExecutiveSummary = marketingSection({
   resultAgainstGoal: marketingProse(600),
-  reasons: marketingTable(marketingProse(400), { min: 2, max: 2 }),
+  reasons: marketingTable(marketingProse(400), { min: 1 }),
   biggestRisk: marketingProse(400),
   decisionRequested: marketingProse(400),
   nextMonthPlan: marketingProse(500),
@@ -111,7 +111,7 @@ export const MarketingClientReportBody = z.strictObject({
   executiveSummary: ExecutiveSummary,
   resultsAgainstGoal: ResultsAgainstGoal,
   channelPerformance: ChannelPerformance,
-  theStoryOfTheMonth: marketingTable(Story, { min: 2, max: 3 }),
+  theStoryOfTheMonth: marketingTable(Story, { min: 1 }),
   learningsAndTests: marketingTable(z.strictObject({
     testOrLearning: text(1, 200),
     result: text(1, 300),

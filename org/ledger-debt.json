@@ -711,5 +711,157 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zd",
+  "grade": "partial",
+  "unit": "w-social-buyer",
+  "plan": [
+   "The writer is told who buys, what they use and what differs, and a",
+   "buyer's check reads the piece before a picture is paid for."
+  ],
+  "files": [
+   "tools/lib/social-idea.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4ze",
+  "grade": "partial",
+  "unit": "w-positioning",
+  "plan": [
+   "Onboarding asks who buys and why them; a research step adds the",
+   "market, with sources; every writer receives it."
+  ],
+  "files": [
+   "org/intake-fields.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zf",
+  "grade": "partial",
+  "unit": "w-positioning",
+  "plan": [
+   "The brand's positioning filed and told to every service."
+  ],
+  "files": [
+   "org/intake-fields.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zg",
+  "grade": "partial",
+  "unit": "w-positioning",
+  "plan": [
+   "The Marketing product's positioning filed and told to its set."
+  ],
+  "files": [
+   "org/intake-fields.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zh",
+  "grade": "partial",
+  "unit": "w-comments",
+  "plan": [
+   "A comment mends the piece, is kept for the client and is filed as a",
+   "lesson; a campaign direction is picked before design."
+  ],
+  "files": [
+   "packages/contract/src/marketing-lesson.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zi",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "The packs' photography and realism pages reach each picture and film",
+   "prompt, and a realism check refuses people that look generated."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zj",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "The judge of a people picture reads face and hand crops against the",
+   "bar, and a picture that looks made is refused."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zk",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "Cast, reference views, person on file, scene, film: steps in code; a",
+   "scene without an accepted person is refused by a test."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zl",
+  "grade": "partial",
+  "unit": "w-pool-use",
+  "plan": [
+   "Every call site names its guides; a call without them is refused;",
+   "a guide no site reads turns the check red."
+  ],
+  "files": [
+   "org/gen-loop-sites.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zm",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "Flux 3.1 and Muse Image 2 join the allow-list; the kind of picture",
+   "chooses the model by a judged test."
+  ],
+  "files": [
+   "packages/media-gen/src/gen-models.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zn",
+  "grade": "partial",
+  "unit": "w-pool-use",
+  "plan": [
+   "A map from action to guides; each call names its actions and is",
+   "handed their guides; a call without them is refused."
+  ],
+  "files": [
+   "tools/lib/gen-loop-pool.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]

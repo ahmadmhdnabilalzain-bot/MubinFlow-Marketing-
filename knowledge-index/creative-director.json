@@ -304,7 +304,7 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"80f70224cf",
+   "hash":"6b23c3e118",
    "tags":[
    "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
@@ -316,9 +316,9 @@
   ]},
   {"file":
    "script-review.md",
-   "hash":"c26195d545",
+   "hash":"7d8400e591",
    "tags":[
-   "lines","script","seconds","every","words","lead","shape","body"
+   "lines","every","script","seconds","words","lead","shape","body"
   ],"sections":[
    [1,1,"Checklist: script review"],
    [11,2,"The check list"],
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"50c2daa0a5",
+   "hash":"d2f9b7eeb4",
    "tags":[
    "file","arabic","every","check","failed","field","piece","record"
   ],"sections":[
@@ -976,7 +976,7 @@
   ]},
   {"file":
    "imagery-motion.md",
-   "hash":"0d4e1846ea",
+   "hash":"186a63c9da",
    "tags":[
    "second","motion","product","assets","direction","fits","imagery",
    "logo"

@@ -72,7 +72,7 @@ function guardrailProblems(s, set) {
 
 const readJson = (file) => {
   try { return { ok: true, json: JSON.parse(fs.readFileSync(file, 'utf8')) };
-  } catch (e) { return { ok: false, why: e.message.slice(0, 120) }; }
+  } catch (e) { return { ok: false, why: e.message }; }
 };
 
 function brandProblems(s) {

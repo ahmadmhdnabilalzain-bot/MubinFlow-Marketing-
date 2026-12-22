@@ -14,12 +14,11 @@ describe("consult input", () => {
     expect(ok(MarketingConsultInput, { ...ask, options: ["a", "b", "c",
       "d"], ref: { artifact: "copy-deliverable", version: 1 } })).toBe(true);
   });
-  it("refuses a long question, a fifth option, a long option", () => {
+  it("takes a long question, five options and a long option (4za)", () => {
     const bad = (v: object) => ok(MarketingConsultInput, { ...ask, ...v });
-    expect(bad({ question: "x".repeat(401) })).toBe(false);
-    expect(bad({ question: "x".repeat(400) })).toBe(true);
-    expect(bad({ options: ["a", "b", "c", "d", "e"] })).toBe(false);
-    expect(bad({ options: ["x".repeat(121)] })).toBe(false);
+    expect(bad({ question: "x".repeat(900) })).toBe(true);
+    expect(bad({ options: ["a", "b", "c", "d", "e"] })).toBe(true);
+    expect(bad({ options: ["x".repeat(200)] })).toBe(true);
     expect(bad({ options: [] })).toBe(false);
     expect(bad({ extra: 1 })).toBe(false);
   });
@@ -27,12 +26,14 @@ describe("consult input", () => {
 
 describe("consult_answer input", () => {
   const a = { client: "c1", consult: "k1", answer: "Warm." };
-  it("takes an answer of at most 600 and an option index", () => {
+  it("takes a long answer and any option index (rule 4za)", () => {
     expect(ok(MarketingConsultAnswerInput, a)).toBe(true);
-    expect(ok(MarketingConsultAnswerInput, { ...a, choice: 3 })).toBe(true);
-    expect(ok(MarketingConsultAnswerInput, { ...a, choice: 4 })).toBe(false);
+    expect(ok(MarketingConsultAnswerInput, { ...a, choice: 7 })).toBe(true);
+    expect(ok(MarketingConsultAnswerInput, { ...a, choice: -1 })).toBe(false);
     expect(ok(MarketingConsultAnswerInput, { ...a,
-      answer: "x".repeat(601) })).toBe(false);
+      answer: "x".repeat(2000) })).toBe(true);
+    expect(ok(MarketingConsultAnswerInput, { ...a, answer: " " }))
+      .toBe(false);
   });
 });
 

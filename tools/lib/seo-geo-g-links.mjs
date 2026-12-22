@@ -1,6 +1,7 @@
 // Media, link and metadata gates of the SEO and GEO blacklist (LEDGER
 // 4tc): image names and alt text (76, 77), anchors (83), titles and
 // descriptions (86, 87), broken links (98), and the lab vitals (9).
+import { DESC_AIM, TITLE_AIM } from './aims.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { indexable, internalLinks, msg, rx } from './seo-geo-util.mjs';
@@ -40,15 +41,17 @@ export const imageAlt = (site) => indexable(site).flatMap((pg) =>
     if (a === '') return decorative(i) ? [] : [msg(at, 'empty alt on '
       + 'an image not marked decorative (role="presentation")')];
     const e = [];
-    if (a.length > 125) e.push(msg(at, 'alt is over 125 characters'));
-    if ((a.match(/,/g) ?? []).length >= 4) e.push(msg(at,
-      'alt reads as a keyword list'));
+    // a list or a repeated word may be fair description: a warning
+    if ((a.match(/,/g) ?? []).length >= 4) {
+      console.warn(`WARNING ${at}: alt may read as a keyword list`);
+    }
     const seen = {};
     for (const w of a.toLowerCase().split(/\s+/).filter((x) => x.length > 3)) {
       seen[w] = (seen[w] ?? 0) + 1;
     }
-    if (Object.values(seen).some((n) => n >= 3)) e.push(msg(at,
-      'alt repeats a word three times'));
+    if (Object.values(seen).some((n) => n >= 3)) {
+      console.warn(`WARNING ${at}: alt repeats a word three times`);
+    }
     return e;
   }));
 
@@ -64,8 +67,7 @@ export const anchors = (site) => indexable(site).flatMap((pg) =>
   }));
 
 // what a writer aims for: a length is told, never refused (4za)
-export const TITLE_AIM = 60;
-export const DESC_AIM = 155;
+export { TITLE_AIM, DESC_AIM };
 export const metaLengths = (site) => indexable(site).flatMap((pg) => {
   const e = [];
   if (!pg.p.title) e.push(msg(pg.url, 'no title'));

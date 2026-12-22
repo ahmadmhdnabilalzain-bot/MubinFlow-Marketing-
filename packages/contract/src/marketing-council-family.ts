@@ -18,7 +18,7 @@ export type MarketingFamilyProduct = z.infer<typeof MarketingFamilyProduct>;
 /** The brief lists more than one product: a family brief. `screenOf`
  * names the product (by id) each given screen belongs to. */
 export const MarketingCouncilFamily = z.strictObject({
-  products: z.array(MarketingFamilyProduct).min(2).max(14),
+  products: z.array(MarketingFamilyProduct).min(2),
   screenOf: z.record(marketingData(80), Id),
 });
 export type MarketingCouncilFamily = z.infer<typeof MarketingCouncilFamily>;
@@ -26,7 +26,7 @@ export type MarketingCouncilFamily = z.infer<typeof MarketingCouncilFamily>;
 /** A rework: the current site's own copy, as lines (a line has at
  * least four words), the material no statement or concept may quote. */
 export const MarketingCouncilRework = z.strictObject({
-  oldCopy: z.array(marketingData(400)).max(800),
+  oldCopy: z.array(marketingData(400)),
 });
 export type MarketingCouncilRework = z.infer<typeof MarketingCouncilRework>;
 

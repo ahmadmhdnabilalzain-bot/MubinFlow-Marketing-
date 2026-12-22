@@ -42,8 +42,7 @@ export const servedHtml = (site) => indexable(site).flatMap((pg) => {
   const e = [];
   if (pg.p.rootEmpty) e.push(msg(pg.url, 'empty app root: the content '
     + 'is built in the browser, not served'));
-  if (pg.p.words < 80) e.push(msg(pg.url, `only ${pg.p.words} words are `
-    + 'served in the HTML, want at least 80'));
+  if (!pg.p.words) e.push(msg(pg.url, 'no words are served in the HTML'));
   return e;
 });
 

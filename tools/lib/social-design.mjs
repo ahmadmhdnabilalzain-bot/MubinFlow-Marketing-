@@ -4,11 +4,13 @@
 // spec (family, headline runs, look, overlay, trend, sizes, variants,
 // loop) is drawn here, in order: look on the picture, then the layout,
 // then the overlay, then the other sizes, the variants and the loop.
-// `pN.png` is the finished English post, `pN-ar.png` the Arabic one.
+// `pN.png` is the finished post in the order's main language; with two
+// languages, `pN-ar.png` is the Arabic one.
 import fs from 'node:fs';
 import path from 'node:path';
 import { libs, designFaults, defaultBrand } from './social-design-spec.mjs';
 import { drawCarousel } from './social-carousel.mjs';
+import { fileTag, languagesOf } from './social-languages.mjs';
 
 const root = new URL('../../', import.meta.url);
 const href = (p) => new URL(p, root).href;
@@ -57,7 +59,7 @@ async function overlayOn(t, b, d, inp, out) {
 async function sizesOf(t, b, d, lang, ctx, dir, id) {
   const done = [];
   for (const shape of d.sizes ?? []) {
-    const f = path.join(dir, `${id}${lang === 'ar' ? '-ar' : ''}-${
+    const f = path.join(dir, `${id}${fileTag(lang, ctx.languages)}-${
       slug(shape)}.png`);
     const r = await t.marketingReflowSlide({ shape, lang, brand: ctx.brand,
       copy: d.copy[lang], photo: ctx.art, business: ctx.business }, f, b);
@@ -74,8 +76,9 @@ async function variantsOf(t, b, d, ctx, dir, id) {
   const chain = await import(href('packages/social-chain/src/index.ts'));
   const v = d.variants;
   const set = chain.variantsOf({ kind: 'post', shape: d.shape ?? '4:5',
-    lang: 'en', brand: ctx.brand, business: ctx.business,
-    ...(ctx.proof ? { proof: true } : {}), slides: [d.copy.en],
+    lang: ctx.languages[0], brand: ctx.brand, business: ctx.business,
+    ...(ctx.proof ? { proof: true } : {}),
+    slides: [d.copy[ctx.languages[0]]],
     axes: { hooks: v.hooks, ctas: v.ctas, pictures: [ctx.art],
       families: v.families?.length ? v.families : [ctx.family] } });
   const out = [];
@@ -120,8 +123,8 @@ async function loopOf(d, file, dir, id, brand) {
  * it is a labelled stand-in (it takes no look). Returns { ok, files,
  * design } or { ok: false, reasons }. Files are written under `dir`. */
 export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
-  business, io = {} }) {
-  const faults = await designFaults(d, { proof });
+  business, io = {}, languages = languagesOf() }) {
+  const faults = await designFaults(d, { proof, languages });
   if (faults.length) return { ok: false, reasons: faults };
   const { t } = await libs();
   const b = await t.marketingLaunch();
@@ -136,18 +139,18 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
     fs.writeFileSync(artFile, looked ?? art);
     t.marketingTagPicture(artFile, business);
     const ctx = { brand: brand ?? defaultBrand(business), family,
-      art: artFile, business, proof };
+      art: artFile, business, proof, languages };
     if (d.slides) return await drawCarousel(t, b, d, ctx, dir, id);
     const files = [], rec = { family, shape: d.shape ?? '4:5',
       look: d.look ? (looked ? d.look : standIn ? 'skipped (stand-in)'
         : 'not applied') : null };
-    for (const lang of ['en', 'ar']) {
-      const f = path.join(dir, `${id}${lang === 'ar' ? '-ar' : ''}.png`);
+    for (const lang of languages) {
+      const f = path.join(dir, `${id}${fileTag(lang, languages)}.png`);
       const { r, inp } = await drawMain(t, b, d, lang, ctx, f);
       if (r.overflow.length) return { ok: false, reasons: [`${lang} `
         + `slide: ${r.overflow.join('; ')}`] };
       const placed = await overlayOn(t, b, d, inp, f);
-      if (lang === 'en') rec.overlay = placed;
+      if (lang === languages[0]) rec.overlay = placed;
       files.push(path.basename(f));
       rec.sizes = [...(rec.sizes ?? []), ...await sizesOf(t, b, d, lang,
         ctx, dir, id)];
@@ -167,6 +170,6 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
     if (d.trend) rec.trend = d.trend.format;
     return { ok: true, files, design: rec };
   } catch (e) {
-    return { ok: false, reasons: [String(e?.message ?? e).slice(0, 300)] };
+    return { ok: false, reasons: [String(e?.message ?? e)] };
   } finally { await b.close(); }
 }

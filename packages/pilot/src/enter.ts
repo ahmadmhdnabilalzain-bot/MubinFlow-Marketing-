@@ -258,7 +258,6 @@ export async function enterIntake(p: Pilot, d: Decisions,
     files.push({ purpose: f.purpose, ref: put.ref });
   }
   if (files.length > 0) {
-    p.newIntake();
     const a = await p.intake.attach({ session: s, client: d.client,
       files });
     if (!a.ok) return fail(said(a));

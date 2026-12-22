@@ -3,6 +3,7 @@ import {
   MarketingAgentId,
   MarketingHash,
   Timestamp,
+  MARKETING_RUNAWAY_ITEMS,
 } from "@payroll/contract";
 import { z } from "zod";
 import { marketingRefuse } from "./common";
@@ -22,15 +23,17 @@ type Refused = MarketingRefusal<MarketingArabicReadyCode>;
 
 const Who = ["arabic-editor", "gulf-reader", "maker", "client",
   "operator"] as const;
+// bound: guard: one text checked in memory
 const Text = z.string().max(200_000);
 const unit = z.number().min(0).max(1);
 /** The fields of the contract's MarketingArabicReview the gate reads;
  * the ids are checked against the contract's agent ids below, after
  * normalising, so that two spellings of one id are one person. */
 const Review = z.looseObject({
-  author: z.string().max(80), reviewer: z.string().max(80),
+  // bound: id: each entry is a name
+  author: z.string().max(80), reviewer: z.string().max(MARKETING_RUNAWAY_ITEMS),
   verdict: z.enum(["passed", "failed", "unsure"]),
-  findings: z.array(z.string()).max(50),
+  findings: z.array(z.string()).max(MARKETING_RUNAWAY_ITEMS),
   textsVersion: z.number().int().min(1).optional() });
 /** The viewer's answer on the speech, as the contract's report gives it. */
 const Viewer = z.discriminatedUnion("result", [
@@ -43,7 +46,9 @@ const Viewer = z.discriminatedUnion("result", [
     result: z.literal("not-answered") })]);
 const Compare = z.strictObject({
   transcriptThresholds: z.strictObject({ fail: z.number() }),
+  // bound: guard: compared word by word
   protectedTerms: z.array(z.string().max(300)).min(1).max(500),
+  // bound: guard: compared word by word
   neverDiffer: z.array(z.string().max(100)).max(2000).optional() });
 const Speech = z.strictObject({
   transcript: Text.optional(), compare: Compare,
@@ -55,7 +60,7 @@ const ReadyInput = z.strictObject({
   carriesArabic: z.boolean().optional(),
   texts: z.strictObject({ caption: Text.optional(),
     speechScript: Text.optional(),
-    onScreen: z.array(Text).max(100).optional() }),
+    onScreen: z.array(Text).max(MARKETING_RUNAWAY_ITEMS).optional() }),
   brandSheetConfirmed: z.boolean().optional(),
   textsVersion: z.number().int().min(1).optional(),
   review: Review.optional(),

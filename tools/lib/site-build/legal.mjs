@@ -13,6 +13,8 @@ export function legalBody(doc) {
     out += `${tagOf(n)}\n`;
   }
   if (open) out += '</ul>\n';
-  return `<section class="sec prose legal">\n<div class="wrap">\n`
-    + `<div class="words">\n${out}</div>\n</div>\n</section>`;
+  // class names of its own: a design system styles .sec, .prose and .wrap
+  // for marketing sections, and a legal text must not take that measure
+  return `<section class="pl legal">\n<div class="lg">\n`
+    + `<div class="lg-text">\n${out}</div>\n</div>\n</section>`;
 }

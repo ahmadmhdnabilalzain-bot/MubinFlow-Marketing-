@@ -4,7 +4,7 @@
 import { sheetPlan, slidesPlan, wordPlan } from "./office";
 import { pdfPlan } from "./pdf";
 import { svgPlan } from "./svg";
-import type { FileKind, Plan, ReaderLimits } from "./types";
+import type { FileKind, Plan } from "./types";
 
 const starts = (b: Uint8Array, s: string, at = 0) =>
   [...s].every((c, i) => b[at + i] === c.charCodeAt(0));
@@ -43,14 +43,14 @@ function textPlan(b: Uint8Array): Plan | null {
 /** The plan of a file's pages; null if the file is not what its
  * extension says or cannot be opened. */
 export async function planOf(
-  b: Uint8Array, ext: string, lim: ReaderLimits,
+  b: Uint8Array, ext: string,
 ): Promise<Plan | null> {
   switch (kindOf(ext)) {
     case "text": return textPlan(b);
-    case "pdf": return starts(b, "%PDF") ? pdfPlan(b, lim) : null;
+    case "pdf": return starts(b, "%PDF") ? pdfPlan(b) : null;
     case "word": return wordPlan(b);
     case "slides": return slidesPlan(b);
-    case "sheet": return sheetPlan(b, lim);
+    case "sheet": return sheetPlan(b);
     case "picture": {
       if (ext === "svg") return svgPlan(b);
       const mediaType = pictureType(b);

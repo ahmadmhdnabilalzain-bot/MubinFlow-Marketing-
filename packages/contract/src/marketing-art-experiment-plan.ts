@@ -11,15 +11,16 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId } from "./marketing-org";
+import { boundedText } from "./marketing-bounds";
 
 const Test = marketingSection({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   name: text(1, 160),
   owner: MarketingOwner,
   plannedStart: IsoDate,
   plannedEnd: IsoDate,
   linkedFinding: z.strictObject({
-    id: text(1, 20),
+    id: boundedText(1, 20, "id"),
     grade: z.enum(["A", "B", "C"]),
     evidence: text(1, 400),
   }),

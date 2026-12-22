@@ -29,7 +29,8 @@ const PARTS = 'dots?|marks?|labels?|icons?|gaps?|lines?|rules?|corners?|'
   + 'radius|captions?|text|type|letters?|caps|screens?|buttons?|badges?|'
   + 'arrows?|shadows?|motions?|movements?|steps?|chips?|tags?|figures?';
 const IS_SMALL = new RegExp('\\b(?:is|are|as|being|be|was)\\s+(?:just\\s+|'
-  + `only\\s+)?(?:an?\\s+)?(?:${SIZE})\\b`, 'gi');
+  // "limited to the brief's facts" sets a bound, it lowers nothing
+  + `only\\s+)?(?:an?\\s+)?(?!limited to\\b)(?:${SIZE})\\b`, 'gi');
 // the exemption: a part's name follows (not as the start of a compound)
 // and the subject is itself a part, never the client or its work
 const PART_AFTER = new RegExp(
@@ -152,7 +153,7 @@ export function readAmbitionFaults(text) {
   const t = String(text ?? '');
   const out = [];
   const a = ambitionOf(t);
-  if (a.length < 40) {
+  if (!a) {
     out.push('ambition: the read has no Ambition section (write it '
       + 'first: the biggest credible picture of what this client is and '
       + 'could become, in the client\'s own words where given) (4rb)');

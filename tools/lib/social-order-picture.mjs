@@ -31,15 +31,24 @@ async function paidFor(file, make) {
   return r;
 }
 
-/** `make(o, w)` pays the picture maker; `finish(c, o, id, w, r)` lays the
- * picture out. `standIns`: may a labelled stand-in pass as a piece? */
-export function pictureSteps({ make, finish, dir, standIns }) {
+/** `make(c, o, w)` pays the picture maker; `finish(c, o, id, w, r)` lays the
+ * picture out. `cover(c, o, w)`: a picture drawn from the client's own
+ * screens, or nothing. `scenes(c, o, w, cover, keep)`: the pictures of
+ * the slides that carry their own. `standIns`: may a labelled stand-in
+ * pass as a piece? */
+export function pictureSteps({ make, finish, dir, standIns, cover,
+  scenes }) {
   const picture = async (c, o, id, w, pre) => {
-    const key = createHash('sha256').update(`${w.kind} ${w.picture}`)
-      .digest('hex').slice(0, 12);
-    const r = pre ?? await paidFor(path.join(dir(c, o),
-      `${id}-paid-${key}.png`), () => make(o, w));
-    const f = await finish(c, o, id, w, r);
+    const fileOf = (name, what) => path.join(dir(c, o), `${id}-${name}-${
+      createHash('sha256').update(what).digest('hex').slice(0, 12)}.png`);
+    // a cover of the client's own screens is drawn free, never bought
+    const r = pre ?? await cover?.(c, o, w)
+      ?? await paidFor(fileOf('shot',
+        `${w.kind} ${w.picture}`), () => make(c, o, w));
+    // a slide's scene is made from a real cover, never from a stand-in
+    const more = r.standIn ? {} : await scenes?.(c, o, w, r.bytes,
+      (name, what, m) => paidFor(fileOf(name, what), m)) ?? {};
+    const f = await finish(c, o, id, w, { ...r, scenes: more });
     return { ...r, ...f, bytes: r.bytes };
   };
   // one at a time: a carousel is refused before its picture is paid for,

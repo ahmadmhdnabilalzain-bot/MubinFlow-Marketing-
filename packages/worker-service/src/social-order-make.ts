@@ -23,7 +23,7 @@ const QUEUE = "senior-queue";
 /** The seat of the client-comms matter (org/approvals.json). */
 const SEAT = "account-manager";
 
-const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
+export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   platform: p.platform, day: p.day, caption: { ...p.caption },
   files: [...p.files], standIn: p.standIn,
   ...(p.film ? { film: { ...p.film } } : {}),
@@ -35,7 +35,7 @@ type Verdict = { piece: SocialPiece } | { reasons: string[] };
 
 /** The senior seat judges a piece before the client sees it; a piece
  * it returns is made again once with its reasons, then held. */
-async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
+export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
   let cur = piece;
   for (let tries = 0; tries < 2; tries++) {
     const a = await c.p.senior(c.client, c.order, cur);

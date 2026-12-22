@@ -10,8 +10,8 @@ import {
   type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { budgetWait } from "./budget";
 import { opened } from "./open-client";
+import { notOrdered, ordered } from "./ordered";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
@@ -35,8 +35,9 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       if (!first.ok) return first;
       const open = await opened(h, r.client);
       if (!open.ok) return open;
-      const wait = await budgetWait(h, r.client, h.time.ms());
-      if (wait) return { ok: false, message: wait };
+      if (!await ordered(h, r.client, r.period)) {
+        return { ok: false, message: notOrdered(r.period) };
+      }
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
@@ -52,8 +53,8 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
     },
     busy: async () => (await h.db.query("select distinct client from "
       + "queue_units where kind = 'agent-run' and (state in ('queued', "
-      + "'running') or (state = 'held' and (held_reason like 'budget:%' "
-      + "or held_reason like 'payment:%')))"))
+      + "'running') or (state = 'held' and "
+      + "held_reason like 'payment:%'))"))
       .rows.map((x) => String(x.client)),
     runDue: async () => {
       const all = await h.ports.store.operatorViewClientIds();

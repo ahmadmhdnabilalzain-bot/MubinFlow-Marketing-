@@ -13,11 +13,11 @@ export function legalPageBody(page, lang) {
     tagOf(h).replace(/^<h2>|<\/h2>$/g, '')}</a></li>`).join('\n');
   if (heads.length < 2) return text;
   // the title and what stands under it come first, at every width
-  const open = '<div class="words">\n';
+  const open = '<div class="lg-text">\n';
   const [from, to] = [text.indexOf(open), text.indexOf('<h2 id="c1">')];
   const top = text.slice(from + open.length, to)
     .replace('<h1>', '<h1 id="h-page">');
-  return `${text.slice(0, from)}<div class="words lead">\n${top}</div>\n`
+  return `${text.slice(0, from)}<div class="lg-text lg-lead">\n${top}</div>\n`
     + `<nav class="toc" aria-labelledby="h-page">\n<ol>\n${list}\n</ol>\n`
     + `</nav>\n${open}${text.slice(to)}`;
 }

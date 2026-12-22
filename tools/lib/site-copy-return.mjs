@@ -111,7 +111,7 @@ async function settled(ctx, order, f, was, body, ask, version) {
   const next = { ...body, brief: briefOf(order, f, body, ctx) };
   return framed(order, f, await reglossedBody(ctx, f, was, next, version),
     next.legalChanges ?? [], ask.map((u) =>
-      `Not changed for ${u.point}: ${u.why}`.slice(0, 300)));
+      `Not changed for ${u.point}: ${u.why}`));
 }
 
 export async function returnedCopy(order, given, before, seats) {
@@ -156,6 +156,6 @@ export async function returnedCopy(order, given, before, seats) {
     await reglossedBody(ctx, f, before.body, fixed, version), changes,
     [...kept.map((u) => ({ id: u.point, why: u.why })), ...unplaced,
       ...ignored(points, of, body, fixed)]
-      .map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
+      .map((u) => `Not changed for ${u.id}: ${u.why}`));
   return { document };
 }

@@ -1,4 +1,4 @@
-import { MarketingPeriod } from "@payroll/contract";
+import { MarketingPeriod, MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { z } from "zod";
 
 /** The cadences of a document that starts by itself, each period. */
@@ -23,7 +23,7 @@ export const MarketingTriggerFrom = z.union([
  * One trigger gives one start. */
 export const MarketingTrigger = z.object({
   artifact: z.string(),
-  key: z.string().min(1).max(80),
+  key: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS),
   period: MarketingPeriod,
   from: MarketingTriggerFrom,
   /** The conditions (`whenId`s) the thing the trigger names declares:

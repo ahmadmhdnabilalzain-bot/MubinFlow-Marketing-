@@ -23,7 +23,7 @@ measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 116 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 118 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -31,9 +31,9 @@ Ingest journal: 116 ingests on 2026-12-20, 2026-12-21.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 26 | 190 KB |
-| craft | 1502 | 9954 KB |
-| taste | 40 | 125 KB |
+| rules | 27 | 198 KB |
+| craft | 1500 | 9941 KB |
+| taste | 41 | 130 KB |
 | studies | 988 | 5408 KB |
 | review-bar | 226 | 1251 KB |
 | order-steps | 36 | 238 KB |
@@ -58,7 +58,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 39 rule and order-step files
+The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 141 cards of 95 owner rules (13310 characters) bind this service;
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 343 KB | 87827 |
-| review | 193 KB | 49404 |
-| plan | 162 KB | 41397 |
-| study | 287 KB | 73421 |
-| all | 157 KB | 40273 |
+| make | 351 KB | 89784 |
+| review | 201 KB | 51415 |
+| plan | 169 KB | 43375 |
+| study | 295 KB | 75399 |
+| all | 165 KB | 42251 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 323536 | 80884 |
+| stable door prefix (cached) | 331427 | 82857 |
 | pack list after it | 462 | 116 |
 
-By size, 92.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.3 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

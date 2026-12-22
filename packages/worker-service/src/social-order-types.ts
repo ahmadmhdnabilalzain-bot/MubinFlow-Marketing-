@@ -24,10 +24,13 @@ export type PieceDesign = { family?: string; shape?: string;
   variants?: unknown[]; loop?: unknown; trend?: string; seed?: number;
   people?: string | boolean; skipped?: string[] };
 
-/** One post as the order carries it: both languages, its pictures. */
+/** Words in the order's languages alone (4yz). */
+export type Caption = Partial<Words>;
+
+/** One post as the order carries it, its pictures. */
 export type SocialPiece = {
   id: string; kind: "post" | "carousel" | "story" | "reel";
-  platform: string; day: string; caption: Words;
+  platform: string; day: string; caption: Caption;
   /** Names of the picture files; the bytes are the door's. */
   files: string[];
   /** True when a labelled stand-in is in place of a made picture. */
@@ -41,11 +44,14 @@ export type SocialPiece = {
   form?: "static" | "carousel" | "motion" | "cinematic";
   /** Hashtags the copywriter wrote from the pack (4wm). */
   hashtags?: string[];
-  /** The hook of the piece, both languages (4xa, month plan). */
-  hook?: Words;
+  /** The hook of the piece (4xa, month plan). */
+  hook?: Caption;
   /** A video only: the writer's script, shown to the client before
    * the video is made (4xa). A static or a carousel has none. */
   script?: Words;
+  /** The change the client asked for, and how many were made before:
+   * the seat and the writer see it while the piece is made again. */
+  request?: string; revised?: number;
   /** Gulf clock time `HH:MM`, and the instants of the post and of
    * its story (4wm, 4sa). `day` is the Gulf date of the post. */
   time?: string; publishAt?: string; storyAt?: string;

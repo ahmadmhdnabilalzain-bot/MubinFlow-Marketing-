@@ -27,8 +27,6 @@ describe("project-plan", () => {
       "2027-01-19"],
     ["a percent over 100", "body.criticalPathAndBuffers.projectBuffer"
       + ".percentOfPath", 125],
-    ["three C in a matrix row", "body.responsibilityMatrix.0.c",
-      ["wd", "ppc-specialist", "copywriter"]],
     ["a task that ends before it starts",
       "body.taskSchedule.dates.1.end", "2027-01-10"],
     ["a predecessor that is no task", "body.taskSchedule.dates.2.after",
@@ -42,5 +40,11 @@ describe("project-plan", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     const want = p.endsWith(".after") ? `${p}.0` : p;
     expect(path(p, value)).toBe(want);
+  });
+
+  it("takes three consulted in a matrix row (rule 4za)", () => {
+    const c = good.body.responsibilityMatrix[0].c[0];
+    expect(path("body.responsibilityMatrix.0.c", [c, c, c]))
+      .not.toBe("body.responsibilityMatrix.0.c");
   });
 });

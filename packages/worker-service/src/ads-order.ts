@@ -9,6 +9,7 @@ import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
 } from "@payroll/engine/marketing";
+import { marketingToldCut } from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
 import {
@@ -289,8 +290,9 @@ async function launch(r: AdsRun): Promise<Go> {
     .filter((c) => c.status === "approved").map((c) => ({
       id: `${r.order}/${c.creative.id}`, date: gulfDate(r.at),
       channel: c.creative.platform, format: "ad",
-      idea: c.creative.text.en.slice(0, 120),
-      hook: c.creative.text.en.split(/(?<=[.!?])\s/)[0]!.slice(0, 120) })));
+      idea: marketingToldCut(c.creative.text.en, 120),
+      hook: marketingToldCut(
+        c.creative.text.en.split(/(?<=[.!?])\s/)[0]!, 120) })));
   await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
   r.s.step = "running";
   return "next";

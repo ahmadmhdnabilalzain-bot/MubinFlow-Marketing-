@@ -16,6 +16,7 @@ import { marketingCloseNoHostIn } from "./client-followup";
 import type { MarketingStoreOps } from "../ports/store";
 import { marketingVisualProblems } from "./floor-gate";
 import { marketingEnsureReferences } from "./references";
+import { marketingToldCut } from "./told-cut";
 
 type A = Promise<MarketingAnswer<object, string>>;
 type Env = MarketingJobEnv;
@@ -72,8 +73,8 @@ export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: a.client,
       job: a.jobNumber, by, kind: "adjustment", ref: `round ${round}`,
-      what: `Round ${round} of ${MARKETING_REVISION_ROUNDS} asked: `
-        + a.request.slice(0, 300) });
+      what: marketingToldCut(`Round ${round} of ${
+        MARKETING_REVISION_ROUNDS} asked: ${a.request}`, 300) });
     return ev.ok ? marketingOk({ round }) : ev;
   });
 }
@@ -96,7 +97,7 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: k.client,
       job: k.jobNumber, by, kind: "adjustment", ref: `round ${k.round}`,
-      what: `Round ${k.round} done: ${change}`.slice(0, 300) });
+      what: marketingToldCut(`Round ${k.round} done: ${change}`, 300) });
     return ev.ok ? marketingOk() : ev;
   });
 }

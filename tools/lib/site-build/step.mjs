@@ -17,6 +17,8 @@ import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
 
 const ROLE = 'web-developer';
+/** The pictures the built pages still ask for, beside the build. */
+export const SHOTS = 'shot-list.json';
 const list = (v) => (Array.isArray(v) ? v : []);
 const pictures = (order, artifact) => list(order.records)
   .findLast((r) => r.artifact === artifact)?.files
@@ -38,8 +40,13 @@ export function siteFiles(order, concept, deps) {
     === path.basename(f));
   return [...(mark ? [mark] : []), ...screens,
     ...filed.filter((f) => !same(f)),
-    ...pictures(order, 'website-visuals')];
+    ...pictures(order, 'website-visuals'), ...modelOf(order)];
 }
+
+/** The order's own 3D model of its product, when one is filed: the
+ * "object" block turns it. */
+const modelOf = (order) => [order.productModel?.file].filter((f) => f
+  && /\.glb$/i.test(f) && fs.existsSync(f));
 
 const sharp = createRequire(new URL('../../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
@@ -95,17 +102,26 @@ export function loopAsk(ctx, deps) {
 const boardOf = (order) => pictures(order, 'website-design').slice(0, 1)
   .map((f) => ({ name: path.basename(f), bytes: fs.readFileSync(f) }));
 
+/** The business's public name: what visitors, search engines and shared
+ * links read. The order's own id is never one. */
+export const publicName = (order, concept, given) => given
+  ?? order.brand?.name ?? order.names?.en ?? concept.suite?.name;
+
+const NAMELESS = { ok: false, code: 'refused', message: 'website-build: the '
+  + 'order has no public name for the business: file it as names.en',
+faults: ['no public name'] };
+
 /** The whole-site build; the maker's result. `gates`: { check,
  * textCheck, doc, hero }. */
 export async function siteStep(ctx, concept, deps, gates) {
+  const brand = publicName(ctx.order, concept, deps.name);
+  if (!brand) return NAMELESS;
   const out = path.join(dirOf(ctx.file), 'build');
   // an earlier round's pages never pass for this one
   for (const d of [out, `${out}-refused`]) {
     fs.rmSync(d, { recursive: true, force: true });
   }
   fs.mkdirSync(out, { recursive: true });
-  const brand = deps.name ?? ctx.order.brand?.name ?? concept.suite?.name
-    ?? ctx.order.client ?? 'site';
   const started = Date.now();
   const r = await buildSite({ order: ctx.order, concept, read: deps.read,
     differences: gates.differences,
@@ -120,9 +136,11 @@ export async function siteStep(ctx, concept, deps, gates) {
     // refused pages are set aside to troubleshoot, never left in `build`
     if (!deps.keep) fs.renameSync(out, `${out}-refused`);
     return { ok: false, code: r.code, message: `website-build: the site `
-      + `is not kept: ${r.faults.slice(0, 8).join('; ')}`,
+      + `is not kept: ${r.faults.join('; ')}`,
     faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
   }
+  fs.writeFileSync(path.join(dirOf(ctx.file), SHOTS),
+    `${JSON.stringify(r.shots, null, 1)}\n`);
   return filed(ctx, deps, gates, { r, out, concept, started, brand });
 }
 

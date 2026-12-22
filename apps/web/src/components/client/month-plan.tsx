@@ -6,9 +6,10 @@
 import { Badge, Button, Card, Textarea } from "../app";
 import { appLine } from "../../lib/app-lines";
 import { day as dayLabel } from "../../lib/format";
-import { SCRIPT_TEXT_MAX } from "../../lib/script-limits";
 import type { Month } from "../../server/social-view";
 import type { PieceState } from "@payroll/marketing-worker-service";
+import { WordGuard }
+  from "./word-guard";
 
 type L = "en" | "ar";
 type Send = (f: FormData) => Promise<void>;
@@ -37,8 +38,10 @@ function Script({ p, order, l, approve, edit }: { p: PieceState;
         <form action={edit} className="grid gap-2">{hidden}
           <label htmlFor={`s-${p.id}`} className="app-t-label">
             {w(l, "script.edit")}</label>
-          <Textarea id={`s-${p.id}`} name="text" dir="auto" required
-            maxLength={SCRIPT_TEXT_MAX} defaultValue={s.text.en} />
+          <WordGuard kind="script">
+            <Textarea id={`s-${p.id}`} name="text" dir="auto" required
+              defaultValue={s.text.en} />
+          </WordGuard>
           <Button type="submit" variant="secondary" block
             data-testid="edit-script">{w(l, "script.send")}</Button>
         </form></>}
@@ -69,11 +72,13 @@ export function MonthPlan({ month, order, l, at, approve, edit }: {
         <p className="app-t-small">{w(l, "at", { day: dayLabel(l, p.day),
           time: p.time ?? "" })}</p>
         {p.hook ? <p dir="auto" className="app-t-body font-medium">
-          {p.hook[l]}</p> : null}
-        <p dir="ltr" lang="en" className="app-t-body whitespace-pre-line">
-          {p.caption.en}</p>
-        <p dir="rtl" lang="ar" className="app-t-body whitespace-pre-line">
-          {p.caption.ar}</p>
+          {p.hook[l] ?? p.hook.en ?? p.hook.ar}</p> : null}
+        {p.caption.en ? <p dir="ltr" lang="en"
+          className="app-t-body whitespace-pre-line">
+          {p.caption.en}</p> : null}
+        {p.caption.ar ? <p dir="rtl" lang="ar"
+          className="app-t-body whitespace-pre-line">
+          {p.caption.ar}</p> : null}
         {p.hashtags?.length ? <p dir="auto" className="app-t-small">
           {p.hashtags.join(" ")}</p> : null}
         {p.scripting ? <Script p={p} order={order} l={l}

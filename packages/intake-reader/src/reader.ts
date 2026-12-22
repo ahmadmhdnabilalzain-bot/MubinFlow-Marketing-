@@ -6,11 +6,10 @@ import { createHash } from "node:crypto";
 import type { MarketingIntakeReader } from "@payroll/marketing/marketing";
 import { compose } from "./compose";
 import { kindOf, planOf } from "./plan";
-import { rangeNote } from "./pdf";
 import { svgRefusal } from "./svg";
-import { seePages, type Budget } from "./session";
+import { seePages } from "./session";
 import {
-  DEFAULT_LIMITS, type FileKind, type FileRecord, type Plan,
+  DEFAULT_LIMITS, type FileKind, type FileRecord,
   type ReaderLimits, type ReaderSink, type See,
 } from "./types";
 
@@ -24,24 +23,21 @@ export type ReaderOptions = {
 type Reply = Awaited<ReturnType<MarketingIntakeReader>>;
 type In = Parameters<MarketingIntakeReader>[0];
 
-/** Makes the reader, and `newIntake`, which starts a new intake's
- * budget; the pilot calls it when a client's intake begins. */
+/** Makes the reader. */
 export function createIntakeReader(o: ReaderOptions = {}) {
   const lim: ReaderLimits = { ...DEFAULT_LIMITS, ...o.limits };
-  const budget: Budget = { pages: 0, cost: 0 };
   const now = o.now ?? Date.now;
   const reader: MarketingIntakeReader = async (i) => {
     const t0 = now();
     const rec = blank(i, kindOf(i.extension.toLowerCase()));
     let reply: Reply = { ok: false, reason: "unreadable" };
-    try { reply = await run(i, rec, o.see, lim, budget); }
+    try { reply = await run(i, rec, o.see, lim, now); }
     catch { rec.outcome = "unreadable"; }
     rec.ms = now() - t0;
     try { o.sink?.file(rec); } catch { /* the record is not the file */ }
     return reply;
   };
-  return { reader, limits: lim,
-    newIntake: () => { budget.pages = 0; budget.cost = 0; } };
+  return { reader, limits: lim };
 }
 
 function blank(i: In, kind: FileKind): FileRecord {
@@ -54,7 +50,7 @@ function blank(i: In, kind: FileKind): FileRecord {
 
 async function run(
   i: In, rec: FileRecord, see: See | undefined, lim: ReaderLimits,
-  b: Budget,
+  now: () => number,
 ): Promise<Reply> {
   if (rec.kind === "unknown") {
     rec.outcome = "unsupported";
@@ -69,11 +65,10 @@ async function run(
     rec.leftOut.push(refused);
     return { ok: false, reason: "unreadable" };
   }
-  const plan = await planOf(i.bytes, rec.extension, lim);
-  if (!plan) return { ok: false, reason: "unreadable" };
-  const kept = limitPages(plan, lim);
+  const kept = await planOf(i.bytes, rec.extension);
+  if (!kept) return { ok: false, reason: "unreadable" };
   rec.leftOut.push(...kept.leftOut);
-  const s = await seePages(see, kept.pages, i.purpose, lim, b);
+  const s = await seePages(see, kept.pages, i.purpose, lim, now);
   rec.model = s.model; rec.costMicros = s.costMicros; rec.fields = s.fields;
   rec.leftOut.push(...s.notes);
   const c = compose({ pages: kept.pages, seen: s.seen, failed: s.failed,
@@ -91,11 +86,4 @@ async function run(
   rec.outcome = "read";
   return { ok: true, text: c.text, fields: s.fields,
     ...(c.truncated ? { truncated: true } : {}) };
-}
-
-function limitPages(plan: Plan, lim: ReaderLimits): Plan {
-  if (plan.pages.length <= lim.maxPages) return plan;
-  const n = plan.pages.length;
-  return { ...plan, pages: plan.pages.slice(0, lim.maxPages),
-    leftOut: [...plan.leftOut, rangeNote(lim.maxPages + 1, n)] };
 }

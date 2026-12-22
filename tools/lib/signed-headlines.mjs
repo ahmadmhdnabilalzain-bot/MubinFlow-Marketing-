@@ -2,6 +2,7 @@
 // concept's own, and in Arabic the line the Arabic gate passed for the
 // site. Read from the order, never from the piece being judged.
 import fs from 'node:fs';
+import { withWording } from './client-wording.mjs';
 import { headlineOf } from './site-facts.mjs';
 import { conceptOf } from './website-makers.mjs';
 
@@ -18,5 +19,6 @@ export function signedHeadlines(orderFile) {
   const file = order.signed.includes('website-copy') && copyFile(order);
   const gated = file && JSON.parse(fs.readFileSync(file, 'utf8'))
     .body?.firstScreen?.headline?.ar;
-  return [concept.en, gated || concept.ar].filter(Boolean);
+  return withWording([concept.en, gated || concept.ar].filter(Boolean),
+    order);
 }

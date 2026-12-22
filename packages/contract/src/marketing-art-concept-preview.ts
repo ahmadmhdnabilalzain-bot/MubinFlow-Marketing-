@@ -4,6 +4,7 @@ import { marketingTable } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import { MarketingStepId } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** One concept's preview image (LEDGER 4qf, 4qg): the PNG that Nano
  * Banana 3 made from the concept's image prompt, the last round's prompt
@@ -19,10 +20,10 @@ const Preview = z.strictObject({
   verdict: text(1, 200).optional(),
   outcome: z.enum(["passed", "held", "awaiting-owner"]),
   /** The hard checks that ran on the concept, in plain words. */
-  hardChecks: z.array(text(1, 400)).max(40).optional(),
+  hardChecks: z.array(text(1, 400)).optional(),
   /** What the owner answered, once the owner has judged it. */
   ownerDecision: z.enum(["pick", "reject", "change"]).optional(),
-  reasons: z.array(text(1, 2000)).max(40),
+  reasons: z.array(text(1, 2000)),
   rounds: z.number().int().min(1).max(4),
   costUsd: z.number().min(0),
 });
@@ -32,7 +33,7 @@ export type MarketingConceptPreviewRow = z.infer<typeof Preview>;
  * fingerprint of the concept set they were made for and what they cost
  * are header facts. */
 export const MarketingConceptPreviewBody = z.strictObject({
-  fingerprint: text(1, 40),
+  fingerprint: boundedText(1, 40, "id"),
   costUsd: z.number().min(0),
   previews: marketingTable(Preview, { min: 1 }),
 });

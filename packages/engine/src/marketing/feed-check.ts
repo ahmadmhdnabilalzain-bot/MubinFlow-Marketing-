@@ -6,6 +6,7 @@
 // for the currency of the target country). Image sizes are not in a
 // feed: the caller passes what it measured, and an image not
 // measured is reported as such, never passed.
+import { MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { z } from "zod";
 import { amRead, amRefuse } from "./admath-input";
 import type { MarketingAdMathRefusal } from "./admath-input";
@@ -19,9 +20,11 @@ const Size = z.strictObject({ width: z.number().int().positive(),
   height: z.number().int().positive(),
   bytes: z.number().int().positive().optional() });
 const Input = z.strictObject({
+  // bound: guard: one feed read in memory
   text: z.string().min(1).max(5_000_000),
   format: z.enum(["csv", "tsv", "xml"]).optional(),
-  targets: z.array(z.enum(MARKETING_FEED_TARGETS)).min(1).max(2)
+  targets: z.array(z.enum(MARKETING_FEED_TARGETS))
+    .min(1).max(MARKETING_RUNAWAY_ITEMS)
     .default(["google", "meta"]),
   country: z.enum(["AE"]).optional(),
   /** Measured size of each image, keyed by its URL. */

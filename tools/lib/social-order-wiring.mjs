@@ -5,6 +5,8 @@
 // The host-prod runner loads this when MARKETING_SOCIAL_MODEL is set
 // and hands the ports to `RunnerWiring.social`. Run under tsx.
 import path from 'node:path';
+import { guidesOfPiece } from './social-guides.mjs';
+import { strangerReader } from './social-stranger.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
@@ -33,13 +35,14 @@ export async function briefWithBrand(records, c, o, brief) {
  * the knowledge pool carries it, unit R4); `motion` and `pictures`
  * replace the studio's render and the picture maker (a trial that
  * must not spend); `genPorts(c, o, dir)` the generated film's doors
- * (soc-film: a proof sends its own), `capUsd` the job's cap. `proof` lets
+ * (soc-film: a proof sends its own), `proof` lets
  * a studio proof reach a held family. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
-  motion, pictures, describe, genPorts, capUsd, spend, proof, draw, trial,
+  motion, pictures, describe, genPorts, spend, proof, draw, trial,
   peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
-  designer = given ? undefined : designerAgent(claudeAsk) }) {
+  designer = given ? undefined : designerAgent(claudeAsk),
+  stranger = given ? undefined : strangerReader(claudeAsk) }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -49,7 +52,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   const runnerAgents = given ?? runnerSocialAgents({ root,
     session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
     model, limits: { maxTurns: 12, maxSeconds: 240,
-      maxCostMicros: 400_000 } });
+      maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the
   // creative director's seat, the repair and the revision stay as they
   // were (a judge is not a generation; repair and revise follow the
@@ -61,7 +64,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);
     return { business: f.brief.business, sector: f.brief.sector,
       goals: f.brief.goals, tone: f.brief.tone,
-      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer', 'facts']
+      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer', 'facts',
+        'languages']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
   const briefOf = async (c, o) => briefWithBrand(records, c, o,
@@ -77,12 +81,12 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     ...(standIns === undefined ? {} : { standIns }),
     ...(arabicGate ? { arabicGate } : {}),
     ...(genPorts ? { genPorts } : {}),
-    ...(capUsd === undefined ? {} : { capUsd, spend }),
+    ...(spend === undefined ? {} : { spend }),
     // the design step (cap map group social-static): the client's brand
     // and earlier per-ad results come from the host's records; `proof`
     // is the studio's flag for held families, set by code, never by a
     // client or the maker
-    ...(designer ? { designer } : {}),
+    ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     proof: proof === true, ...(draw ? { draw } : {}),
     ...(trial ? { trial } : {}), ...(peopleDoor ? { peopleDoor } : {}),
     // the client's own files, kept on the order form (pu-file-door)

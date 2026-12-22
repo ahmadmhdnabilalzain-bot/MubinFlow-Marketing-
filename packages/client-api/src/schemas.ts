@@ -2,6 +2,7 @@
 // the later mobile app reads these shapes; the OpenAPI file is made
 // from them. No price, cost or payment field is named here (LEDGER
 // 4qq, 4qp): a test walks every response for one.
+import { WORDS_MAX } from "./limits";
 import { z } from "zod";
 
 export const ApiError = z.strictObject({
@@ -133,7 +134,7 @@ export const Messages = z.strictObject({
 });
 export type Messages = z.infer<typeof Messages>;
 export const MessageBody = z.strictObject({
-  text: z.string().trim().min(1).max(4000) });
+  text: z.string().trim().min(1).max(WORDS_MAX.chat) });
 /** A reply: `chat` and `job` name the chat; when absent, the chat
  * that takes a reply now. */
 export const ReplyBody = MessageBody.extend({
@@ -222,7 +223,7 @@ export const Concepts = z.strictObject({
 export type Concepts = z.infer<typeof Concepts>;
 export const PickBody = z.strictObject({
   concept: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
-  comments: z.string().trim().max(600).optional(),
+  comments: z.string().trim().max(WORDS_MAX.concept).optional(),
 });
 
 /** The confirmed brief, read back in plain words (LEDGER 4qp). */
@@ -235,7 +236,7 @@ export const Brief = z.strictObject({
 });
 export type Brief = z.infer<typeof Brief>;
 export const MoreBody = z.strictObject({
-  why: z.string().trim().max(600).optional() });
+  why: z.string().trim().max(WORDS_MAX.concept).optional() });
 
 /** The support page's form (LEDGER 4rm): what the form takes, and what
  * a signed-in client is shown before filling it in. */
@@ -243,7 +244,7 @@ export const SupportTopic = z.enum(["complaint", "payment", "delivery",
   "account", "other"]);
 export const SupportBody = z.strictObject({ topic: SupportTopic,
   order: z.string().trim().max(80).optional(),
-  message: z.string().trim().min(1).max(2000),
+  message: z.string().trim().min(1).max(WORDS_MAX.support),
   lang: z.enum(["en", "ar"]).optional() });
 export type SupportBody = z.infer<typeof SupportBody>;
 export const SupportForm = z.strictObject({ email: z.string(),

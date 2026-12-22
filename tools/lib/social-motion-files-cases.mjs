@@ -32,7 +32,7 @@ out.checks = {
   glb: await brief('cube.glb', glb), lottie: await brief('t.json', lottie),
   rive: await brief('b.riv', rive), clip: await brief('c.mp4', clip),
   junk: await brief('notes.txt', junk),
-  heavy: await brief('heavy.glb', cubeGlb(20000)),
+  heavy: await brief('heavy.glb', cubeGlb(50000)),
   short: await brief('short.mp4', testClip(2)),
   bigLottie: await brief('big.json', Buffer.from(`{"v":"5","pad":"${
     'x'.repeat(600_000)}"}`)),

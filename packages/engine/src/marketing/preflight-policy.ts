@@ -6,6 +6,9 @@
 // Health and wellness (local-reads s3): weight-loss ads are for people
 // aged 18 or over. Meta's own sector lists are not held here: the
 // blind reader is given the platform's current page by the caller.
+import {
+  MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
@@ -24,26 +27,28 @@ import {
 } from "./preflight-words-more";
 
 const Input = z.strictObject({
-  text: z.string().max(20000),
+  text: z.string().max(MARKETING_RUNAWAY_CHARS),
   today: marketingPreflightDate,
   /** Sectors the client record names (for example "health"). */
-  declaredSectors: z.array(z.string().min(1).max(40)).max(20).default([]),
+  // bound: id: each entry is a name
+  declaredSectors: z.array(z.string().min(1).max(40))
+    .max(MARKETING_RUNAWAY_ITEMS).default([]),
   approvals: z.array(z.strictObject({
-    sector: z.string().min(1).max(40),
-    authority: z.string().min(1).max(200),
-    ref: z.string().min(1).max(200),
+    sector: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS),
+    authority: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+    ref: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
     expiresOn: marketingPreflightDate.optional(),
-  })).max(50).default([]),
+  })).max(MARKETING_RUNAWAY_ITEMS).default([]),
   /** A written exception for a banned sector: the client's own legal
    * line. */
   exceptions: z.array(z.strictObject({
-    sector: z.string().min(1).max(40),
-    by: z.string().min(1).max(100),
-  })).max(20).default([]),
+    sector: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS),
+    by: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+  })).max(MARKETING_RUNAWAY_ITEMS).default([]),
   /** The lowest age the audience is set to, when it is set. */
   audienceMinAge: z.number().int().min(13).max(99).optional(),
   /** The client's delivery and warranty terms, as evidence. */
-  terms: z.array(z.unknown()).max(20).optional(),
+  terms: z.array(z.unknown()).max(MARKETING_RUNAWAY_ITEMS).optional(),
 });
 
 /** The first hit for each sector. */

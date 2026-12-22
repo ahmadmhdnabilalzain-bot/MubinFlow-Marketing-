@@ -1,0 +1,73 @@
+/* A block with no picture is set in type: size, ground and rule carry it.
+   Nothing is drawn to fill the place (LEDGER 4zb). */
+.blk-bento .bk-bare-t{min-height:15rem;justify-content:flex-end;
+background:var(--raised)}
+.blk-bento .bk-bare-t h3{font-size:clamp(2.2rem,4vw,3.75rem)}
+.blk-bento .bk-bare-t p{font-size:1.25rem;color:var(--ink)}
+.blk-bento.bk-c-precision .bk-t:nth-child(2).bk-bare-t{background:var(--ink)}
+.blk-bento.bk-c-precision .bk-t:nth-child(2).bk-bare-t :is(h3,p){
+color:var(--bg)}
+.blk-bento.bk-c-precision .bk-t:nth-child(3).bk-bare-t{
+background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+.blk-bento.bk-c-editorial.bk-type .bk-bento{gap:0}
+.blk-bento.bk-c-editorial.bk-type .bk-bare-t{grid-column:1/-1;margin:0;
+min-height:0;background:none;border-block-start:1px solid var(--ink)}
+.blk-bento.bk-c-editorial.bk-type .bk-bare-t .bk-say{border:0;
+padding-block:2rem;display:grid;gap:.5rem 4rem;align-items:baseline}
+.blk-bento.bk-c-editorial.bk-type .bk-bare-t h3{margin:0;
+font-size:clamp(2.75rem,6vw,5.5rem)}
+.blk-bento.bk-c-editorial.bk-type .bk-bare-t p{font-size:1.5rem}
+.blk-bento.bk-c-cinematic .bk-bare-t{min-height:19rem;
+background:radial-gradient(120% 90% at 100% 0,
+color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),
+var(--raised);border-block-start:2px solid var(--accent)}
+.blk-bento.bk-c-cinematic .bk-bare-t .bk-say{background:none;padding:var(--pad)}
+.blk-bento.bk-c-cinematic .bk-bare-t h3{font-size:clamp(2.5rem,4.6vw,4.5rem)}
+.blk-switch.bk-type .bk-panels>div{grid-template-columns:1fr;min-height:0}
+.blk-switch.bk-type ul{margin:0;grid-column:1/-1;box-shadow:none;
+padding:clamp(1rem,4vw,3.5rem)}
+.blk-switch.bk-type li{font-size:clamp(1.6rem,3.6vw,3.25rem)}
+.blk-switch.bk-type.bk-c-editorial ul{background:none;padding-inline:0;
+margin:0;align-self:auto}
+.blk-switch.bk-type.bk-c-editorial li{font-family:var(--mf-display);
+border-block-start:1px solid var(--ink)}
+.blk-switch.bk-type.bk-c-cinematic ul{background:none;padding-inline:0;
+gap:1rem;margin:0}
+.blk-switch.bk-type.bk-c-cinematic li{background:var(--raised);
+border-radius:var(--bk-r);padding:var(--pad);margin:0;
+font-size:clamp(1.6rem,2.8vw,2.5rem);border-block-start:3px solid var(--line)}
+.blk-switch.bk-type.bk-c-cinematic .bk-p1 li{border-color:var(--accent)}
+.blk-switch.bk-type.bk-c-cinematic li::before{display:none}
+.blk-timeline.bk-type .bk-say::before{margin:0 0 .5rem}
+.blk-timeline.bk-type .bk-line li p{font-size:1.25rem}
+.blk-figures.bk-type .bk-num{margin-block-start:0;padding-block-start:1.5rem}
+.blk-figures.bk-type.bk-c-cinematic li{min-height:0}
+.blk-figures.bk-type.bk-c-editorial .bk-num{padding:0}
+@media(min-width:56rem){
+.blk-bento.bk-c-editorial.bk-type .bk-bare-t .bk-say{
+grid-template-columns:7fr 5fr}
+.blk-timeline.bk-type.bk-c-editorial .bk-line{gap:0}
+.blk-timeline.bk-type.bk-c-editorial li{display:block;
+border-block-start:1px solid var(--ink)}
+.blk-timeline.bk-type.bk-c-editorial .bk-say{display:grid;
+grid-template-columns:4fr 4fr 4fr;column-gap:3rem;align-items:center;
+padding-block:1.5rem}
+.blk-timeline.bk-type.bk-c-editorial .bk-say::before{margin:0;
+grid-row:1}
+.blk-timeline.bk-type.bk-c-editorial :is(h3,p){margin:0}
+.blk-timeline.bk-type.bk-c-cinematic li{grid-template-columns:1fr;
+min-height:22rem}
+.blk-timeline.bk-type.bk-c-cinematic .bk-say{display:grid;
+grid-template-columns:5fr 7fr;column-gap:3rem;align-items:center;
+align-content:center}
+.blk-timeline.bk-type.bk-c-cinematic .bk-say::before{grid-row:1/3;
+font-size:clamp(8rem,18vw,17rem)}
+html[lang=en] .blk-timeline.bk-type.bk-c-cinematic .bk-say::before{
+line-height:1}
+.blk-timeline.bk-type.bk-c-cinematic h3{align-self:end;
+font-size:clamp(3rem,6vw,5.5rem)}
+.blk-timeline.bk-type.bk-c-cinematic p{align-self:start}}
+@media(min-width:56rem){
+.blk-timeline.bk-type.bk-c-precision .bk-say::before{
+font-size:clamp(6rem,10vw,9rem)}
+.blk-timeline.bk-type.bk-c-precision h3{font-size:clamp(2rem,3vw,2.75rem)}}

@@ -6,6 +6,7 @@ import {
   marketingPeriodsApart,
   MarketingServiceId,
   MarketingStatus,
+  MARKETING_RUNAWAY_ITEMS,
 } from "@payroll/contract";
 import {
   marketingCatalogueEntry,
@@ -96,7 +97,7 @@ const HaveShape = z.object({
   status: MarketingStatus,
   clientApproved: z.boolean(),
   period: MarketingPeriod.optional(),
-  key: z.string().min(1).max(80).optional(),
+  key: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
 });
 export const MarketingStartOptionsShape = z.object({
   scope: z.array(MarketingServiceId),
@@ -104,7 +105,7 @@ export const MarketingStartOptionsShape = z.object({
   conditions: z.array(z.string()),
   version: z.union([z.literal(1), z.literal(2)]).optional(),
   week: z.string().regex(/^\d{4}-W\d{2}$/).optional(),
-  key: z.string().min(1).max(80).optional(),
+  key: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   /** The job's order (LEDGER 4lt) and the payment of each order: the
    * build waits for its own order's payment. */
   order: z.string().optional(),

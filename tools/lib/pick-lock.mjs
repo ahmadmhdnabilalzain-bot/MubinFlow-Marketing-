@@ -93,6 +93,16 @@ const newer = (a, was) => !was || a.version > was.version
  * from its hosting record unless it says "no host yet" (that order
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
+/** The client's host access, as a pointer and an account: given,
+ * replaced or removed on their page. No record leaves the order. */
+function joinAccess(next, access) {
+  if (!access) return;
+  if (access.secretRef) {
+    next.hostAccess = { ref: access.secretRef,
+      accountId: access.accountId };
+  } else delete next.hostAccess;
+}
+
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const fresh = acts.approval && newer(acts.approval, order.approved);
@@ -108,10 +118,24 @@ export function takeClientActs(file, acts) {
       dnsHolder: h.dnsHolder,
       ...(h.domain ? { domain: h.domain } : {}) };
   }
-  if (next.approved === order.approved
-    && next.hosting === order.hosting) return false;
+  joinAccess(next, acts.access);
+  if (next.approved === order.approved && next.hosting === order.hosting
+    && JSON.stringify(next.hostAccess)
+      === JSON.stringify(order.hostAccess)) return false;
   writeAtomic(file, JSON.stringify(next, null, 2) + '\n');
   return true;
+}
+
+/** Where the client's domain stands, filed for their page; a reading
+ * that changed nothing writes nothing. */
+async function keepDomain(store, client, record) {
+  const had = await store.get(client, 'job-launch-domain',
+    record.jobNumber);
+  if (!had.ok) return store.create(client, 'job-launch-domain', record);
+  if (Object.keys(record).every((k) => had.record[k] === record[k])) {
+    return had;
+  }
+  return store.replace(client, 'job-launch-domain', record, had.version);
 }
 
 /** The pick and adjustment records of a store, for the order port:
@@ -130,9 +154,12 @@ export const storePicks = (store, now) => ({
     const top = a.ok ? a.records.map((x) => x.record)
       .sort((x, y) => y.version - x.version
         || y.at.localeCompare(x.at))[0] : undefined;
+    const x = await store.get(client, 'job-host-access', jobNumber);
     return { approval: top ?? null,
-      hosting: h.ok ? h.record : null };
+      hosting: h.ok ? h.record : null, access: x.ok ? x.record : null };
   },
+  report: (client, jobNumber, view) => keepDomain(store, client,
+    { client, jobNumber, ...view }),
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',
       (r) => r.jobNumber === jobNumber);

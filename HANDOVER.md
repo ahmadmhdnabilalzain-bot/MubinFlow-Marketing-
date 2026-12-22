@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T15:48Z (lead)
+Updated: 2026-12-22T19:35Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zb).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zn).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,36 +25,74 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 15:48Z)
+## Current state (22 December, 19:35Z)
+
+- 4zi, 4zj: people in our pictures look fake to the owner; his bar is a
+  short video he sent. Cause: no code read the pool's picture guides, and
+  our fixed words asked for "clean" pictures of an "AI character".
+  claude/w-real-people (worktree wt-real) mends it by the written steps (4zk):
+  cast, reference views, person on file, scenes on the best of Nano Banana 3,
+  Flux 3.1 and Muse Image 2 (4zm), films on Muse Video 2; one film test.
+- claude/w-pool-use (worktree wt-pool): knowledge is opened by the
+  action in hand, not by the service ordered (4zl, 4zn). No
+  picture of a person is paid for elsewhere until it is joined.
+- w-blocks is joined (df525b674).
+- Joined since: w-site-frame, w-join-5, w-limits-3. A join left a name
+  nobody defines in the design step; mended, and `npm run defined` finds
+  such names in every tool from now on.
+- Website: w-site-inner round 5 accepted; on its last round (new captures
+  of our Marketing app: no "Behind", a fuller calendar; phone and Arabic
+  captures; About's cards). Then: join, free rebuild, every page looked
+  at, an independent look, and only then the owner is told.
+- Also running: claude/w-no-operator (no stopped order waits for a person
+  who is not there), w-host-2, w-approve-form.
+- The owner refused the first carousel: it was not written for the buyer.
+  4zd to 4zh hold his positioning (sell complete systems per sector,
+  never modules; Marketing is one manager with our app in place of a
+  team). Built by: claude/w-social-buyer (writer, buyer's check, new
+  carousel), claude/w-positioning (questions, research, every service),
+  claude/w-comments (a comment mends, is remembered, teaches; a campaign
+  direction is picked first), claude/w-motion-story (film form). Two more
+  lines are filed for the site: less paperwork, and one manager.
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4zb.
+LEDGER 4xy to 4zj.
 
-- Own site (order mubinflow-ae-site): text, pictures and design are
-  filed; concept card-s-3 (4yo). Nothing waits for the owner before the
-  finished site (4yx). All pages are joined and looked at in both
-  languages; the paid build started 15:43Z: `node --import tsx
-  tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
-  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
-  an independent review, then tell the owner it is ready.
+- Own site (order mubinflow-ae-site): the whole-site build passed every
+  gate of the flow at 16:50Z (jobs/mubinflow-ae-site/build). Nothing
+  waits for the owner before the finished site (4yx). Not shown yet: an
+  independent review runs, and four faults seen by the lead are being
+  mended on claude/w-site-inner (headline in five lines at 1440, a
+  paragraph said twice on the home page, one picture twice on Marketing,
+  About's two screens) with the reviewer's findings on those pages;
+  claude/w-site-frame mends the legal pages, 404, form, menu, product
+  names, footer and share pictures. Then join both, build again (seat
+  answers are cached,
+  so it is free), look, and tell the owner. The command: `node --import
+  tsx tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
+  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below).
+- 4zc: the owner's change to approved words: `node --import tsx
+  tools/client-wording.mjs <order.json> <change.json>`; the design is
+  not paid for again.
 - Social test (4yy, worktree /home/user/wt-social, branch
   claude/w-social-design, not yet joined): three pieces of Insurance
   Brokers: carousel, motion graphics, cinematic; English only (4yz).
   4zb: a photographed scene is wanted; every piece carries a scenario
   and a hook, never app screenshots alone, never an object that only
-  stands for something. Carousel p1 (a client's call after a crash) was
-  shown to the owner at 15:20Z and waits for approve or comment:
+  stands for something. Carousel p1 is
+  being written afresh for the buyer (4zd); approve later with
   `node --import tsx tools/social-order-run.mjs approve p1`. `redraw p1`
-  draws it again free. p2's open script was written on the refused idea:
-  it is written again before the owner sees it (4xa). The Marketing set
+  draws it again free. p2 (motion) was one line on one template:
+  claude/w-motion-story makes it a story of several beats; its script
+  is then written again
+  before the owner sees it (4xa). The Marketing set
   waits for its app.
 - Limits that make no sense are removed (4za): claude/w-limits-1 and
-  claude/w-limits-4 are done, claude/w-limits-3 is finishing.
+  claude/w-limits-4 and claude/w-limits-3 are done; 3 is joined with 1.
 - W-JOIN-5 session_01VEtrwk3xLW43hwfsJW1KW2 reviews and joins limits-1,
   limits-4, launch-screens and full-suite into claude/w-join-5;
   W-REVIEW-SOCIAL-DESIGN session_01VEtrwkGVQhoeT6HZRhx9je reviews the
-  social branch: both were waiting for a free place at 15:20Z (one
-  message starts them). W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
+  social branch: both run. W-FULL-SUITE is finished and archived.
 - Helpers in this session: claude/w-host-2 (reviewed; live run left),
   claude/w-blocks (block library), claude/w-approve-form (an approval
   also covers the form's settings).

@@ -107,8 +107,8 @@ async function factsOf(w, order, opts, deps, model) {
 async function safely(c, i, d, one) {
   try { return await one(c, i, d); } catch (e) {
     return { concept: c.id, headline: c.headline, outcome: 'held',
-      rounds: 1, reasons: [`the call failed: ${String(e.message)
-        .slice(0, 300)}`], costUsd: 0 };
+      rounds: 1, costUsd: 0,
+      reasons: [`the call failed: ${String(e.message)}`] };
   }
 }
 
@@ -214,7 +214,7 @@ async function fileIt(w, fileName, order, life, k, deps) {
       k.rows.length} passed (USD ${k.cost.toFixed(4)})`);
   deps.write(fileName, order);
   for (const r of k.rows) console.log(`  ${r.concept}: ${r.outcome}${
-    r.outcome === 'held' ? ` (${r.reasons.join('; ').slice(0, 200)})`
+    r.outcome === 'held' ? ` (${r.reasons.join('; ')})`
       : r.outcome === 'awaiting-owner' ? ` (${r.image})` : ''}`);
   console.log(`RECORDED ${PREVIEW} make by ${WRITER}: ${passed} of ${
     k.rows.length} passed (USD ${k.cost.toFixed(4)}); ${rel(k.docFile)}`);

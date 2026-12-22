@@ -11,9 +11,10 @@ the copywriter's craft and points to the home for the rest.
 
 ## Language
 
-1. Write both languages as separate pieces; Arabic is read by Emiratis,
-   other Arabs and many expatriates, English by everyone else. Pick the
-   register per [Arabic craft](frameworks/arabic-craft.md).
+1. Write each language of the order as a separate piece (a website keeps
+   its own rule). Arabic is read by Emiratis, other Arabs and many
+   expatriates, English by everyone else. Pick the register per
+   [Arabic craft](frameworks/arabic-craft.md).
 2. Arabic is required in some consumer-facing material (invoices,
    e-commerce product information); the rule and its limits are in
    `consumer-protection.md` of the compliance pack. For a client

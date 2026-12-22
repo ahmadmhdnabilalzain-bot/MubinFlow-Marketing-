@@ -9,7 +9,7 @@ body{position:relative;font-family:"Doc Latin","Doc Arabic",sans-serif;
 .pic{overflow:hidden}
 .pic img{position:absolute;display:block;max-width:none}
 .pic img.flip{transform:scaleX(-1)}
-.pic.lift{box-shadow:0 48px 96px -32px rgba(0,0,0,.45),
+.pic.lift{box-shadow:0 32px 64px -32px rgba(0,0,0,.24),
   0 0 0 1px rgba(127,127,127,.22)}
 .scrim{position:absolute;inset:0}
 .scrim.full{background:color-mix(in srgb,var(--sc) 62%,transparent)}

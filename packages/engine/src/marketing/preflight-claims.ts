@@ -2,6 +2,9 @@
 // finance words each need evidence attached, in date, or they hold.
 // Sources are in preflight-words.ts; the substantiation record fields
 // follow skills/compliance/comparative-and-endorsements.md s2.
+import {
+  MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
@@ -25,18 +28,18 @@ import {
 
 const Evidence = z.strictObject({
   /** The exact wording the record supports. */
-  wording: z.string().min(1).max(300),
+  wording: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   /** The topic it covers; "any" covers every claim in that wording. */
   topic: z.enum(["superlative", "number", "comparative", "health",
     "finance", "guarantee", "safety", "endorsement", "risk-reduction"]),
-  source: z.string().min(1).max(300),
-  checkedBy: z.string().min(1).max(100),
+  source: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+  checkedBy: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   expiresOn: marketingPreflightDate,
 });
 const Input = z.strictObject({
-  text: z.string().max(20000),
+  text: z.string().max(MARKETING_RUNAWAY_CHARS),
   today: marketingPreflightDate,
-  evidence: z.array(Evidence).max(200).default([]),
+  evidence: z.array(Evidence).max(MARKETING_RUNAWAY_ITEMS).default([]),
   /** Products for babies and children raise the level. */
   audience: z.enum(["general", "babies-children"]).default("general"),
 });

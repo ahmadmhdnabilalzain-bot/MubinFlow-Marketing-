@@ -8,6 +8,8 @@
 // approved. With these present the worker service never calls makeSet.
 import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
+import { filmLanguageFaults, languagesOf, strayArabic }
+  from './social-languages.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
@@ -72,8 +74,8 @@ export const sameScript = (old, w) => !isFilm(old)
   || scriptOf(old).en === scriptOf(w).en;
 
 /** The first sentence of the caption: the hook the plan shows. */
-const hookOf = (w) => ({ en: w.caption.en.split(/(?<=[.!?])\s/)[0],
-  ar: w.caption.ar.split(/(?<=[.!?؟])\s/)[0] });
+const hookOf = (w) => Object.fromEntries(Object.entries(w.caption)
+  .map(([l, t]) => [l, t.split(/(?<=[.!?؟])\s/)[0]]));
 
 const take = (text, label) => [...String(text).matchAll(new RegExp(
   `^${label}: (.*)$`, 'gm'))].map((m) => m[1].trim());
@@ -103,7 +105,7 @@ export function scriptFaults(text, w) {
 /** A video as its plan only: the script the client approves; nothing
  * is rendered and no picture is paid for. */
 export async function scriptPiece(c, o, id, w, keep) {
-  await keep(c, o, id, gateCopy(w));
+  await keep(c, o, id, w);
   return { id, kind: w.kind, platform: w.platform, day: w.day,
     caption: w.caption, form: formOfWritten(w),
     ...(w.hashtags ? { hashtags: w.hashtags } : {}),
@@ -121,7 +123,7 @@ export function scriptSeams(k) {
         const pieces = await inParallel(made, PARALLEL, async (w, i) => {
           const id = `p${i + 1}`;
           if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
-          await k.keep(c, o, id, gateCopy(w));
+          await k.keep(c, o, id, w);
           const r = await k.picture(c, o, id, w, people[i]);
           await k.samePicture(c, o, id);
           return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
@@ -151,13 +153,16 @@ export function scriptSeams(k) {
       try {
         gateClientText(text, 'post-copy');
         const old = k.written(c, o, p.id);
+        const b = await k.briefOf(c, o);
         const w = gateCopy(await k.door('social-revise', 'copywriter', c,
-          o, async () => k.agents.revise(await k.briefOf(c, o),
+          o, async () => k.agents.revise(b,
             { ...old, caption: p.caption }, 'The client edited the video '
             + `script. Make the plan say exactly this, and change nothing `
-            + `else:\n${text}`, k.catalogue)));
+            + `else:\n${text}`, k.catalogue)), languagesOf(b));
         const why = [...(await motionReasons(w, k.motion)).map((x) =>
-          `motion: ${x}`), ...requiredScriptReasons(w.shape, w.adScript)
+          `motion: ${x}`), ...filmLanguageFaults(w, languagesOf(b)),
+        ...strayArabic(w, languagesOf(b)),
+        ...requiredScriptReasons(w.shape, w.adScript)
           .map((x) => `script: ${x}`), ...scriptFaults(text, w)];
         if (why.length) return { ok: false, reasons: why };
         await k.keep(c, o, p.id, w);

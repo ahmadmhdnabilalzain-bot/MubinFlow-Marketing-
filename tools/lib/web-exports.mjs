@@ -4,6 +4,7 @@
 // is one optional intake field, `exports`, in the client's words; this
 // reads it into a format, a width and a frame rate. What the choice
 // costs (time, weight) is said in the intake question itself (4me).
+import { overNote } from './client-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -26,6 +27,8 @@ const NONE = /^\s*(?:none|no|nothing|page clip only|no thanks?)\W*$/i;
 export function parseExports(text) {
   const t = String(text ?? '').trim();
   if (!t || NONE.test(t)) return null;
+  const long = overNote(t, 'the export wish');
+  if (long) throw new Error(long);
   const web = /webm/i.test(t), mp = /mp4/i.test(t);
   const format = web && mp ? 'both' : web ? 'webm' : 'mp4';
   const size = SIZES.find(([re]) => re.test(t));
@@ -35,7 +38,7 @@ export function parseExports(text) {
   const rate = /\b(\d{2,3})\s*(?:fps|f\/s|frames|hz)/i.exec(t);
   const fps = rate ? Number(rate[1]) : 30;
   const capped = width < asked ? { reason: NO_4K } : {};
-  return { format, width, fps, words: t.slice(0, 200), ...capped };
+  return { format, width, fps, words: t, ...capped };
 }
 
 const readJson = (f) => {

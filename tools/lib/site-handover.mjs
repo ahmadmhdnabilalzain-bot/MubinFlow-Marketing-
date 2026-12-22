@@ -25,7 +25,6 @@ export const handoverMissing = (names) => HANDOVER_FILES
 
 const LABEL = '[a-z0-9]([a-z0-9-]*[a-z0-9])?';
 const HOST = new RegExp(`^${LABEL}(\\.${LABEL})+$`);
-const SHOWN = 12;
 
 /** `https://host` of what a client wrote as the domain ("Shop.ae",
  * "https://www.shop.ae/"), or null when it is not a domain name. */
@@ -142,7 +141,7 @@ export function handoverSite({ files, domain, hero, now }) {
     // waited for the address
     const late = checkSeoGeoDir(dir, { origin, level: 'page' }).problems
       .filter((p) => ORIGIN_GATES.includes(p.gate));
-    const problems = late.slice(0, SHOWN).map((p) => `${p.gate} `
+    const problems = late.map((p) => `${p.gate} `
       + `${p.where}: ${p.message}`);
     // a handover that leaves a file out is not a handover
     problems.push(...handoverMissing(listFiles(dir)));

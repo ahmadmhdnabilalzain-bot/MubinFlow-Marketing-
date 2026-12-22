@@ -10,10 +10,11 @@ import {
 } from "./marketing-fields";
 import { MarketingLogId } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Post = z.strictObject({
   logId: MarketingLogId,
-  calendarId: text(1, 60),
+  calendarId: boundedText(1, 60, "id"),
   platform: text(1, 40),
   planned: MarketingGulfTime,
   published: MarketingGulfTime,

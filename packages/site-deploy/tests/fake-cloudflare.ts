@@ -37,6 +37,8 @@ export function fakeCloudflare() {
   const assets = new Map<string, Uint8Array>();
   const dns = new Set<string>();
   const fail: { on?: ((r: HttpRequest) => boolean) | undefined } = {};
+  /** What an account key may not open: API paths, and dead tokens. */
+  const deny = { paths: new Set<string>(), tokens: new Set<string>() };
   let n = 0;
   const id = (p: string) => `${p}-${++n}`;
 
@@ -144,6 +146,8 @@ export function fakeCloudflare() {
 
   async function pages(r: HttpRequest, path: string) {
     const [, , , name = "", tail, dep, verb] = path.split("/");
+    if (!name && r.method === "GET") return good(
+      [...projects.keys()].map((n) => ({ name: n })));
     if (!name) {
       const b = JSON.parse(r.body as string);
       projects.set(b.name, { deployments: new Map(), services: {},
@@ -182,6 +186,16 @@ export function fakeCloudflare() {
     return good({ id: d, url: `https://${d}.${name}.pages.dev` });
   }
 
+  function refusal(r: HttpRequest, path: string) {
+    const auth = r.headers?.["authorization"]
+      ?? r.headers?.["Authorization"] ?? "";
+    if (deny.tokens.has(auth.replace(/^Bearer /, ""))) {
+      return out(401, JSON.stringify({ success: false }));
+    }
+    return [...deny.paths].some((p) => path.startsWith(p))
+      ? out(403, JSON.stringify({ success: false })) : undefined;
+  }
+
   async function api(r: HttpRequest): Promise<HttpResponse> {
     const url = new URL(r.url);
     const body = typeof r.body === "string" ? JSON.parse(r.body) : {};
@@ -194,6 +208,10 @@ export function fakeCloudflare() {
       return good(true);
     }
     const path = url.pathname.replace(/^\/client\/v4\/accounts\/[^/]+/, "");
+    const refused = refusal(r, path);
+    if (refused) return refused;
+    if (path === "/workers/scripts" && r.method === "GET") return good(
+      [...scripts.keys()].map((id) => ({ id })));
     if (path.startsWith("/workers/")) return workers(r, path);
     if (path.startsWith("/pages/")) return pages(r, path);
     if (path === "/storage/kv/namespaces") {
@@ -228,5 +246,5 @@ export function fakeCloudflare() {
       await workerOf(s).scheduled({}, envOf(s));
     }
   };
-  return { http, calls, mailed, dns, fail, tick, scripts, projects, dbs };
+  return { http, calls, mailed, dns, deny, fail, tick, scripts, projects, dbs };
 }

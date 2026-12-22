@@ -83,13 +83,26 @@ const hostRef = (i: LiveInput, project: string): HostRef => ({
   client: i.host.client, ref: i.host.ref, type: "cloudflare",
   facts: { accountId: i.host.accountId, projectName: project } });
 
+/** What the host said of the domain, kept for the client's page. */
+function noteDomain(i: LiveInput, host: string, target: string,
+  seen: boolean) {
+  const at = new Date(i.tools.now()).toISOString();
+  const was = i.state.domain;
+  i.state.domain = { host, target, checkedAt: at,
+    ...(seen ? { seenAt: was?.seenAt ?? at } : {}) };
+  i.save(i.state);
+}
+
 /** Project, domain and form Worker; nothing a visitor sees changes. */
 async function prepare(i: LiveInput, m: Made) {
   const ref = hostRef(i, m.names.project);
   const done = await withAccount(i.options, ref, async (http) => {
     const a = account(http, i.host.accountId);
     const target = await ensureProject(a, m.names.project);
-    if (await ensureDomain(a, m.names.project, m.host) !== "active") {
+    const seen = await ensureDomain(a, m.names.project, m.host)
+      === "active";
+    noteDomain(i, m.host, target, seen);
+    if (!seen) {
       return { waits: domainSteps(m.host, target, i.registrar) };
     }
     if (!i.site.config) return {};

@@ -1,0 +1,8 @@
+/* editorial: the index in two columns, the name in the display face */
+.bk-foot .bk-index{border-block-start:1px solid var(--ink)}
+.bk-foot .bk-index i{display:none}
+.bk-foot .bk-index a{font-weight:500;justify-content:center}
+.bk-foot .wrap{text-align:center}
+.bk-foot .nav{justify-content:center}
+.bk-foot .bk-name{color:var(--accent-text);font-family:var(--mf-display)}
+@media(min-width:48rem){.bk-foot .bk-index{grid-template-columns:1fr 1fr}}

@@ -21,8 +21,6 @@ describe("performance-report", () => {
     ["no signal that it worked", "body.recommendations.0.signal",
       undefined],
     ["a score row that is text", "body.scorecard.1.thisWeek", "420"],
-    ["four findings", "body.whatChangedAndWhy.findings",
-      [1, 2, 3, 4].map(() => good.body.whatChangedAndWhy.findings[0])],
     ["drivers that miss the total", "body.whatChangedAndWhy.bridge.total",
       { value: 9000, unit: "aed" }],
   ])("rejects %s, at its path", (_n, p, value) => {
@@ -32,6 +30,13 @@ describe("performance-report", () => {
     expect(got).toBe(
       p === "body.whatChangedAndWhy.bridge.total"
         ? "body.whatChangedAndWhy.bridge.total.value" : want);
+  });
+  it.each([
+    ["four findings", "body.whatChangedAndWhy.findings",
+      [1, 2, 3, 4].map(() => good.body.whatChangedAndWhy.findings[0])],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    const got = path(p, value);
+    expect(got).toBe("");
   });
   it("rejects a ranking out of order", () => {
     const recs = structuredClone(good.body.recommendations).reverse();

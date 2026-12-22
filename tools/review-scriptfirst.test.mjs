@@ -57,7 +57,7 @@ for (const [name, budget] of [['no budget at all', async () => undefined],
   ['a cap that is missing', async () => ({ spentUsd: 0 })],
   ['spend that is not a number', async () => ({ capUsd: 1,
     spentUsd: NaN })]]) {
-  test(`a clip is not made against ${name}`, async () => {
+  test(`no money figure stops a clip: ${name} (4ys)`, async () => {
     const log = [];
     const dir = tmp();
     fs.writeFileSync(path.join(dir, 'c.mp4'), 'x');
@@ -65,8 +65,8 @@ for (const [name, budget] of [['no budget at all', async () => undefined],
       path: path.join(dir, 'c.mp4') } };
     const r = await restyleFilm({ film, files, plate: Buffer.from('p'),
       id: 'r', dir: path.join(dir, 'out'), d: ports(budget, log) });
-    assert.ok(r.error, 'refused in words');
-    assert.deepEqual(log, [], 'nothing was sent');
+    assert.equal(r.error, undefined, r.error);
+    assert.deepEqual(log, ['sent'], 'made, its price recorded');
   });
 }
 

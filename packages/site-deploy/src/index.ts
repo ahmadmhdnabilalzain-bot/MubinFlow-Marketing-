@@ -60,6 +60,8 @@ export {
 } from "./live-auto";
 export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
+export { checkLaunchAccess, LAUNCH_RIGHTS } from "./launch/access";
+export type { AccessCheck, LaunchRight } from "./launch/access";
 export { runScheduler } from "./scheduler";
 export { provisionForm, type FormFacts } from "./form-provision";
 export { deployForm, planForm, type FormDeploy } from "./form-deploy";

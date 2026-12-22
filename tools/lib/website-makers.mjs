@@ -9,6 +9,8 @@
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
 import { MATCH } from './build-match-key.mjs';
+import { tileBrief } from './site-build/blocks/shots.mjs';
+import { wantedTiles } from './tile-pictures.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
@@ -93,40 +95,53 @@ function pictureMaker(step, deps) {
     if (refs.length === 0) return { ok: false, code: 'not-connected',
       message: `${step}: the order has no wordmark file to work from` };
     const started = Date.now();
+    const out = path.join(dirOf(ctx.file), 'pictures');
+    fs.mkdirSync(out, { recursive: true });
     // the five-step loop (4ty): Sonnet writes the prompt, the picture
     // model renders it, Opus reviews the render, Sonnet adjusts the
     // prompt, the final is rendered from it
     let pics = 0;
-    const r = await generateWith({ id: `${ctx.jobNumber}:${step}`,
-      kind: 'picture', service: 'website', madeBy: 'gateway',
-      premakeConfig: deps.premake, task },
+    const made = (asked, id) => generateWith({ id:
+      `${ctx.jobNumber}:${id}`, kind: 'picture', service: 'website',
+    madeBy: 'gateway', premakeConfig: deps.premake, task: asked },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
-      `${step}-${q.step}`),
+      `${id}-${q.step}`),
     { config: deps.loop, render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
       const pic = await meter(() => image({ prompt: promptOf(plan), refs,
-        planId }),
-        `${step}-render-${stage}`);
+        planId }), `${id}-render-${stage}`);
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,
         model: 'nano_banana_3', route: 'fal' };
     } });
+    const r = await made(task, step);
     if (r.held) return { ok: false, code: 'not-connected', message:
       `${step}: review held (4ts): the draft is not final`,
     plan: { draft: r.draft } };
-    const out = path.join(dirOf(ctx.file), 'pictures');
-    fs.mkdirSync(out, { recursive: true });
     // the first picture stays on disk beside the remade one
     const png = path.join(out,
       `${step}-${c.id}${ctx.remake ? '-2' : ''}.png`);
     fs.writeFileSync(png, r.content);
-    const cost = r.costUsd + pics;
+    // then one picture for each tile the pages ask for (4zb)
+    const tiles = [];
+    let loops = r.costUsd;
+    const wanted = step === 'website-visuals' ? wantedTiles(ctx.order,
+      dirOf(ctx.file), { read: deps.read, have: fs.readdirSync(out) }) : [];
+    for (const s of wanted) {
+      const t = await made(`${tileBrief(s)}\n\n${orderContext(ctx.order)}`,
+        s.id);
+      loops += t.costUsd ?? 0;
+      if (t.held) continue;
+      tiles.push(path.join(out, `${s.id}.png`));
+      fs.writeFileSync(tiles.at(-1), t.content);
+    }
+    const cost = loops + pics;
     // every step after the pick builds the picked design (order-wiring)
     return { records: [{ artifact: step, role: WRITER, kind: 'make',
       design: c.id, model: r.record.draftModel, loop: r.record, round: 1,
-      files: [path.relative(
-        process.cwd(), png)], findings: 0, points: [], returns: 0,
+      files: [png, ...tiles].map((f) => path.relative(process.cwd(), f)),
+      findings: 0, points: [], returns: 0,
       decidedBy: null, done: true, started: uae(started),
       finished: uae(Date.now()), costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }], cost };
@@ -155,7 +170,7 @@ export function makersFor(deps = {}) {
   const cards = cardDeps(deps);
   if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
-    capUsd: deps.floorCapUsd, extra: deps.floorArgs ?? [],
+    extra: deps.floorArgs ?? [],
     ...(deps.floorRun ? { run: deps.floorRun }
       : {}) });
   for (const [s, why] of Object.entries(GAPS)) {

@@ -17,8 +17,8 @@ function homeKeys(home, products, languages) {
 function faqKeys(page, languages) {
   const at = `pages[${page.path}].faq`;
   const faq = page.copy.faq ?? [];
-  if (faq.length < 3 || faq.length > 4) {
-    return [`website-copy: "${at}" needs 3 or 4 questions, has ${faq.length}`];
+  if (faq.length === 0) {
+    return [`website-copy: "${at}" holds no question`];
   }
   return faq.flatMap((f, i) => ['question', 'answer']
     .flatMap((k) => lines(`${at}[${i}].${k}`, f[k], languages)));

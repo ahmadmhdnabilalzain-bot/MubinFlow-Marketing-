@@ -13,6 +13,7 @@ import {
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
+import { marketingToldCut } from "./told-cut";
 
 /** The points a live piece (no words, no menu, no page) can be judged
  * on; the rest of the ten stay null and are not compared. */
@@ -156,8 +157,10 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
     oursOriginality: at("ours").originality,
     rivalOriginality: at("rival").originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? "win" : "lose",
-    reasons: { ours: marketingWrapLines(at("ours").reason.slice(0, 700)),
-      rival: marketingWrapLines(at("rival").reason.slice(0, 700)),
-      verdict: marketingWrapLines(a.verdict.slice(0, 700)) },
+    reasons: {
+      ours: marketingWrapLines(marketingToldCut(at("ours").reason, 700)),
+      rival: marketingWrapLines(marketingToldCut(
+        at("rival").reason, 700)),
+      verdict: marketingWrapLines(marketingToldCut(a.verdict, 700)) },
     at: d.now() });
 }

@@ -48,8 +48,8 @@ describe("seo-audit", () => {
   ])("rejects %s, at its path", (_n, p, value, want) => {
     expect(path(p, value)).toBe(want);
   });
-  it("rejects eleven quick wins", () => {
+  it("takes eleven quick wins (rule 4za)", () => {
     const rows = Array.from({ length: 11 }, () => good.body.quickWins[0]);
-    expect(path("body.quickWins", rows)).toBe("body.quickWins");
+    expect(path("body.quickWins", rows)).toBe("");
   });
 });

@@ -28531,6 +28531,48 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yy",
+   "source": {
+    "ledger": "4yy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for social media content i need. Dont mix the 2 products\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-one-product.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yz",
+   "source": {
+    "ledger": "4yz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"don't focus on Arabic. If there's one screen in Arabic, ",
+    "fine, but always 90% of the client in UAE will prefer ",
+    "English. So unless someone mentions that in the brief, ",
+    "that he strictly wants Arabic only, then that's how you do ",
+    "it. But in regular case scenarios, 90% of requested ",
+    "content on media is English.\""
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-languages.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "L-4za",
    "source": {
     "ledger": "4za",
@@ -28548,6 +28590,343 @@
     "tools/site-build-pages-gates.test.mjs"
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-4zb",
+   "source": {
+    "ledger": "4zb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Whats the point of the keys here? Are they relevant?\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-idea.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zc",
+   "source": {
+    "ledger": "4zc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"See complete business systems built for the work you do.\""
+   ],
+   "applies": [
+    "arabic",
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/client-wording.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zd",
+   "source": {
+    "ledger": "4zd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I feel it's a bit silly and it's exaggerating a bit ... ",
+    "they will not be like amazed, because who are the targets ",
+    "for this actually? It's insurance brokers ... I want them ",
+    "to buy the system from me. So think of me like Zoho or ",
+    "Odoo\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The writer is told who buys, what they use and what ",
+    "differs, and a buyer's check reads the piece before a ",
+    "picture is paid for."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4ze",
+   "source": {
+    "ledger": "4ze",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"now the writer should ask ... with other clients, not me ",
+    "only ... like the target precisely. So who is your ",
+    "customer? And why you are different. So apart from what ",
+    "the client answers, the writer need to do his own research ",
+    "as well ... If you just list the features of it, then ",
+    "you're not doing a great job as a marketing guy. You need ",
+    "to also show somehow that you're stronger than the rest, ",
+    "better than the rest, but in a catchy way that will get in ",
+    "the ... targeted people ... there should be some"
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Onboarding asks who buys and why them; a research step ",
+    "adds the market, with sources; every writer receives it."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zf",
+   "source": {
+    "ledger": "4zf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"mubinflow in general ... is having like it's a brand ",
+    "name. Think of it like Odoo or Zoho. The difference is, ",
+    "like, I don't have modules, I have full developed ",
+    "solutions per sector ... I check a sector as it is, and I ",
+    "think of their requirements, and I build products for them ",
+    "that are all-in-one solutions. So they don't have ",
+    "different systems, and I can, as much as possible, reduce ",
+    "the documentation and keep things automated and the manual ",
+    "work ... it's more about the efficiency and covering all"
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The brand's positioning filed and told to every service."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zg",
+   "source": {
+    "ledger": "4zg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all my apps are for sale, so I sell them for clients, for ",
+    "companies. The same way Odoo and Zoho sell their system ",
+    "... The only product that I have different is the ",
+    "marketing. I don't sell the marketing, but at the same ",
+    "time, each company needs marketing. So if everyone is ",
+    "using my marketing, they can avoid actually having a full ",
+    "team. They can have one marketing manager in the company ",
+    "who will use our app, and that's it. So this is the only ",
+    "difference from the other products.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The Marketing product's positioning filed and told to its ",
+    "set."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zh",
+   "source": {
+    "ledger": "4zh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"think how you're gonna structure how this whole workflow ",
+    "is running and what I'm commenting and stuff like that, to ",
+    "adjust the code, do some upgrades so that with other ",
+    "clients things go smoother.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A comment mends the piece, is kept for the client and is ",
+    "filed as a lesson; a campaign direction is picked before ",
+    "design."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zi",
+   "source": {
+    "ledger": "4zi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Why the people in the picture looks fake? I gave you ",
+    "plenty of knowledge related to prompting generation so ",
+    "that in such cases they are realistic 100%\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The packs' photography and realism pages reach each ",
+    "picture and film prompt, and a realism check refuses ",
+    "people that look generated."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zj",
+   "source": {
+    "ledger": "4zj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"This is ai generated and looking real. Thats what i am ",
+    "expecting in terms of realism of people\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The judge of a people picture reads face and hand crops ",
+    "against the bar, and a picture that looks made is refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zk",
+   "source": {
+    "ledger": "4zk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Muse2 is our default video generation that's gonna be ",
+    "used with the FAL API. Also, there's a procedure always ",
+    "how you generate pictures of people, like the models, and ",
+    "how you use them later ... So there's a guide of using ",
+    "image prompting in general and even video generations. ",
+    "It's not like you just write a prompt and that's it.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Cast, reference views, person on file, scene, film: steps ",
+    "in code; a scene without an accepted person is refused by ",
+    "a test."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zl",
+   "source": {
+    "ledger": "4zl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's about the skin, the look in general. It's not about ",
+    "the camera. It can be a cinematic camera ... This is how ",
+    "all our videos or images will come out. It's not accepted ",
+    "that our people ... They're looking fake. So do your ",
+    "research. You have to solve this and make sure that the ",
+    "agents are using always the pool whenever it's needed. ",
+    "They don't improvise on such things.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every call site names its guides; a call without them is ",
+    "refused; a guide no site reads turns the check red."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zm",
+   "source": {
+    "ledger": "4zm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I don't mind if you use Muse 2 as well, and even Flux 3.1 ",
+    "for images ... why I said Nano Banana first, because ",
+    "especially with images related to websites, Nano Banana 3 ",
+    "generates the images in layers where you can isolate stuff ",
+    "... That was the only reason. But ... other models are ",
+    "really good, especially Flux 3.1 for realism with people. ",
+    "Even Muse 2 ... For videos, we have Muse 2 and Happy 1. ",
+    "Those are the only two we're gonna use.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Flux 3.1 and Muse Image 2 join the allow-list; the kind of ",
+    "picture chooses the model by a judged test."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zn",
+   "source": {
+    "ledger": "4zn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"agents knowing what is there in the pool, and they get ",
+    "triggered when such thing is happening ... it's a website ",
+    "order, but if in the website there is a picture of humans ",
+    "... then automatically the skills of image generation ",
+    "should be triggered ... If they are writing a scenario, ",
+    "automatically the knowledge related to the storyline, ",
+    "hooks and stuff like that should be triggered. Every ",
+    "action should trigger something.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A map from action to guides; each call names its actions ",
+    "and is handed their guides; a call without them is ",
+    "refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",

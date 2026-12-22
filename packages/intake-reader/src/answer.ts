@@ -38,11 +38,11 @@ export const SYSTEM = [
 ].join(" ");
 
 const Page = z.strictObject({ page: z.number().int().min(1),
-  lines: z.array(z.string().max(2000)).max(600) });
+  lines: z.array(z.string()) });
 const Fld = z.strictObject({ field: z.enum(FIELD_NAMES),
-  value: z.string().min(1).max(300), page: z.number().int().min(1) });
+  value: z.string().min(1), page: z.number().int().min(1) });
 const Answer = z.strictObject({
-  pages: z.array(Page).max(60), fields: z.array(Fld).max(80) });
+  pages: z.array(Page), fields: z.array(Fld) });
 export type Answered = z.infer<typeof Answer>;
 
 /** The text part of the question: what to copy, what is given. */

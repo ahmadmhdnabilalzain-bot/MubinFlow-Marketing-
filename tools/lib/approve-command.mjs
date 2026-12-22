@@ -17,7 +17,7 @@ const root = new URL('../../', import.meta.url).pathname;
 function docText(order, subject, opts) {
   const rec = [...(order.records ?? [])].reverse().find((r) =>
     r.artifact === subject && r.files?.[0] && fs.existsSync(r.files[0]));
-  if (rec) return fs.readFileSync(rec.files[0], 'utf8').slice(0, 20000);
+  if (rec) return fs.readFileSync(rec.files[0], 'utf8');
   return String(opts.about ?? '');
 }
 
@@ -60,7 +60,7 @@ export async function approveCommand(file, subject, opts, deps) {
     now: () => new Date().toISOString() });
   if (matrix.decisions?.[subject]) {
     order.decisions = [...(order.decisions ?? []), { subject,
-      status: r.status, by: r.by, about: String(opts.about).slice(0, 300) }];
+      status: r.status, by: r.by, about: String(opts.about) }];
   }
   deps.write(file, order);
   for (const x of r.records) {

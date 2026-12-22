@@ -11,6 +11,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Line = marketingProse(500);
 const Pass = z.enum(["pass", "fail"]);
@@ -141,7 +142,7 @@ const Rollback = marketingSection({
 });
 
 const Defect = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   severity: z.enum(["blocker", "major", "minor"]),
   where: text(1, 200),
   evidence: text(1, 300),

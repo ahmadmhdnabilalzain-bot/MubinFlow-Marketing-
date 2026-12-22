@@ -3,7 +3,7 @@
 // whole sentences; nothing a client approves is cut.
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { missingLegal } from './site-legal.mjs';
-import { sized } from './site-sentences.mjs';
+import { whole } from './site-sentences.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const stop = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
@@ -111,13 +111,9 @@ export const rowsByCode = (f) => f.pages.map((name) => {
     ...(screens.length ? { screens } : {}) };
 });
 
-export async function pageRows(f, ctx) {
-  const rows = [];
-  for (const { name, ...code } of rowsByCode(f)) {
+export function pageRows(f) {
+  return rowsByCode(f).map(({ name, ...code }) => {
     const { must, may } = sentencesOf(name, f);
-    rows.push({ name, purpose: await sized(ctx, f, { field:
-      `purpose-${slugOf(name).slice(1) || 'home'}`, must, may, max: 300 }),
-    ...code });
-  }
-  return rows;
+    return { name, purpose: whole(must, may), ...code };
+  });
 }

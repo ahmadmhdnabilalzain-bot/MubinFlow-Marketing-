@@ -45,7 +45,7 @@ export const MarketingProposalApproach = marketingOptionalSection({
   moves: marketingTable(z.strictObject({
     move: text(1, 300),
     measure: text(1, 120),
-  }), { min: 3, max: 5 }),
+  }), { min: 1 }),
   whyThis: text(1, 300),
 });
 

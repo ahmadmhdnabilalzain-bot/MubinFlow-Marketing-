@@ -43,7 +43,7 @@ export function marketingMakeLead(i: MarketingLeadInput): MarketingLeadAnswer {
     ...(email ? { email } : {}),
     ...(phone ? { phone } : {}),
     ...(i.handle ? { handle: i.handle } : {}),
-    note: i.text.slice(0, 500),
+    note: i.text,
     consent: { basis: i.basis, at: i.at },
   });
   return lead.success ? { ok: true, lead: lead.data }

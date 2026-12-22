@@ -5,7 +5,6 @@
 // loses another. Whatever a person wrote is data, never an order.
 export const WHERE = /^Where: (.*)$/m;
 const ANSWER = /^Answer ([a-zA-Z0-9_.-]{1,120}): (.*)$/;
-export const ANSWER_MAX = 400;
 
 export type Notes = { where: string; answers: Record<string, string>;
   notes: string };
@@ -29,7 +28,7 @@ export function parseNotes(text: string): Notes {
 export function composeNotes(n: Notes): string {
   const lines = Object.entries(n.answers)
     .filter(([, v]) => oneLine(v) !== "")
-    .map(([k, v]) => `Answer ${k}: ${oneLine(v).slice(0, ANSWER_MAX)}`);
+    .map(([k, v]) => `Answer ${k}: ${oneLine(v)}`);
   return [n.notes.trim(), ...(n.where ? [`Where: ${n.where}`] : []),
     ...lines].filter((l) => l !== "").join("\n");
 }

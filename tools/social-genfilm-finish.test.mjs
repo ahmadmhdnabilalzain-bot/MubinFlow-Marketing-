@@ -57,8 +57,9 @@ test('score is { prompt } with the scene bans', () => {
   assert.deepEqual(filmRefusal({ ...SILENT, score: { prompt: 'Calm oud' } }),
     []);
   assert.match(scoreFaults({ score: 'oud' }).join(), /score is \{ prompt/);
-  assert.match(scoreFaults({ score: { prompt: 'x'.repeat(201) } })
-    .join(), /score is/);
+  assert.deepEqual(scoreFaults({ score: { prompt: 'Calm oud, soft. '
+    .repeat(30) } }), []);
+  assert.match(scoreFaults({ score: { prompt: ' ' } }).join(), /score is/);
   assert.match(scoreFaults({ score: { prompt: 'a song by Sheikh '
     + 'Hamdan' } }).join(), /real person/);
   assert.match(filmRefusal({ ...SILENT, score: {} }).join(), /score is/);

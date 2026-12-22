@@ -11,6 +11,8 @@ import { day as dayLabel } from "../../lib/format";
 import type { Month } from "../../server/social-view";
 import { MonthPlan } from "./month-plan";
 import type { PieceState } from "@payroll/marketing-worker-service";
+import { WordGuard }
+  from "./word-guard";
 
 type L = "en" | "ar";
 const FILM = /\.(mp4|webm)$/i;
@@ -36,7 +38,8 @@ function Media({ p, order, l }: { p: PieceState; order: string; l: L }) {
   const img = (_f: string, i: number) =>
     // eslint-disable-next-line @next/next/no-img-element
     <img key={i} src={url(order, p.id, i)} width={720} height={900}
-      alt={p.caption.en.slice(0, 80)} className={"aspect-[4/5] w-full "
+      alt={(p.caption.en ?? p.caption.ar ?? "").slice(0, 80)}
+      className={"aspect-[4/5] w-full "
         + "shrink-0 snap-center rounded-app-card bg-app-sunken "
         + "object-cover"} />;
   return many ? <div role="group" className={"flex snap-x "
@@ -88,10 +91,12 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
         : "insights"}`)}</p> : null}
     <Media p={p} order={order} l={l} />
     {p.standIn ? <p className="app-t-small">{w(l, "standin")}</p> : null}
-    <p dir="ltr" lang="en" className="app-t-body whitespace-pre-line">
-      {p.caption.en}</p>
-    <p dir="rtl" lang="ar" className="app-t-body whitespace-pre-line">
-      {p.caption.ar}</p>
+    {p.caption.en ? <p dir="ltr" lang="en"
+      className="app-t-body whitespace-pre-line">
+      {p.caption.en}</p> : null}
+    {p.caption.ar ? <p dir="rtl" lang="ar"
+      className="app-t-body whitespace-pre-line">
+      {p.caption.ar}</p> : null}
     {p.hashtags?.length ? <p dir="auto" className="app-t-small"
       aria-label={w(l, "hashtags")} data-testid="hashtags">
       {p.hashtags.join(" ")}</p> : null}
@@ -105,8 +110,10 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
       <form action={comment} className="grid gap-2">{hidden}
         <label htmlFor={`c-${p.id}`} className="app-t-label">
           {w(l, "change")}</label>
-        <Textarea id={`c-${p.id}`} name="text" dir="auto" required
-          maxLength={600} />
+        <WordGuard kind="other">
+          <Textarea id={`c-${p.id}`} name="text" dir="auto" required
+            />
+        </WordGuard>
         <Button type="submit" variant="secondary" block
           data-testid="change-piece">{w(l, "send")}</Button></form>
     </div> : null}

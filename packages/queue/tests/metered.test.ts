@@ -90,7 +90,7 @@ describe("the metered session", () => {
     });
 
   it("waits out a 429, tells the limiter, and ends in the provider's "
-    + "words after two waits", async () => {
+    + "words after eight longer waits", async () => {
     const x = await rig();
     const slow: (number | undefined)[] = [], waits: number[] = [];
     const s = meteredSession({ ...x, holder: "operator",
@@ -101,8 +101,9 @@ describe("the metered session", () => {
         `rate_limit_error ${SECRET}`, message: "slow" } }, 429,
       { "retry-after": "7" }) });
     const end = await s.run(request().r);
-    expect(waits).toEqual([7000, 7000]);
-    expect(slow).toEqual([7, 7, 7]);
+    expect(waits).toEqual([7000, 7000, 7000, 8000, 16000, 32000,
+      60000, 60000]);
+    expect(slow).toEqual(Array(9).fill(7));
     expect(end.error).toMatch(/answered 429/);
     expect(end.error).not.toContain(SECRET);
   });

@@ -10,6 +10,8 @@ import { MarketingClientId } from "./marketing-product-ids";
 import {
   MARKETING_REVISION_ROUNDS, MarketingJobBy, MarketingJobNumber,
 } from "./marketing-product-job";
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_PATH_CHARS, boundedText }
+  from "./marketing-bounds";
 
 /** Where the client says the site is hosted. */
 export const MARKETING_HOST_ANSWERS = ["cloudflare", "uae-registrar",
@@ -35,7 +37,7 @@ export const MarketingJobHosting = z.strictObject({
   host: MarketingHostAnswer,
   registrar: text(1, 120),
   /** The client's domain; absent while the host is `none-yet`. */
-  domain: text(3, 253).optional(),
+  domain: boundedText(3, 253, "standard").optional(),
   dnsHolder: MarketingDnsHolder,
   at: Timestamp,
   by: MarketingJobBy,
@@ -96,15 +98,16 @@ export type MarketingFinalApproval = z.infer<typeof MarketingFinalApproval>;
 export const MarketingLiveCheck = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  domain: text(3, 253),
+  domain: boundedText(3, 253, "standard"),
   /** The version of the website-build that was served. */
   version: z.number().int().min(1),
   at: Timestamp,
   https: z.boolean(),
   dnsPointsAtHost: z.boolean(),
-  pages: z.array(z.strictObject({ path: text(1, 200),
+  pages: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS,
+    "path"),
     status: z.number().int().min(0).max(599),
-    matchesBuild: z.boolean() })).max(500),
+    matchesBuild: z.boolean() })).max(MARKETING_RUNAWAY_ITEMS),
   passed: z.boolean(),
 }).superRefine((c, ctx) => {
   const all = c.https && c.dnsPointsAtHost && c.pages.length > 0

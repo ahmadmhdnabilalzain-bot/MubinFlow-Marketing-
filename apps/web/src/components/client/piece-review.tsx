@@ -4,6 +4,8 @@
 // reader's language (the `social` group of org/client-arabic/).
 import { Badge, Button, Card, Textarea } from "../app";
 import type { PieceState } from "@payroll/marketing-worker-service";
+import { WordGuard }
+  from "./word-guard";
 
 export type ReviewWords = Record<"title" | "captionEn" | "captionAr"
   | "approve" | "change" | "hint" | "send" | "standIn" | "waiting"
@@ -29,12 +31,14 @@ export function PieceReview({ piece, order, words, picture, approve,
       className="aspect-[4/5] w-full rounded-app-card object-cover" />
     {piece.standIn ? <p className="app-t-small">{words.standIn}</p> : null}
     <div className="grid gap-3">
-      <div><p className="app-t-label">{words.captionEn}</p>
+      {piece.caption.en ? <div>
+        <p className="app-t-label">{words.captionEn}</p>
         <p dir="ltr" lang="en" className="app-t-body whitespace-pre-line">
-          {piece.caption.en}</p></div>
-      <div><p className="app-t-label">{words.captionAr}</p>
+          {piece.caption.en}</p></div> : null}
+      {piece.caption.ar ? <div>
+        <p className="app-t-label">{words.captionAr}</p>
         <p dir="rtl" lang="ar" className="app-t-body whitespace-pre-line">
-          {piece.caption.ar}</p></div>
+          {piece.caption.ar}</p></div> : null}
     </div>
     {waiting ? <div className="grid gap-4 border-t border-app-line pt-4">
       <form action={approve}>{hidden}
@@ -43,8 +47,10 @@ export function PieceReview({ piece, order, words, picture, approve,
       <form action={comment} className="grid gap-2">{hidden}
         <label htmlFor="change" className="app-t-label">{words.change}
         </label>
-        <Textarea id="change" name="text" dir="auto" maxLength={600}
-          required placeholder={words.hint} />
+        <WordGuard kind="other">
+          <Textarea id="change" name="text" dir="auto"
+            required placeholder={words.hint} />
+        </WordGuard>
         <Button type="submit" variant="secondary" block
           data-testid="change-piece">{words.send}</Button></form>
     </div> : null}

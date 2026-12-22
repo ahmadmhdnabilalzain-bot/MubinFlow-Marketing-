@@ -1946,8 +1946,33 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   once our seats have signed them, and he reads them in the finished site; his
   approval of that site approves them, and nothing goes live before it. Every
   stop this test finds is mended in the app with a test that keeps it mended.
+- 4yy: each product has its own social set, and no set mixes in another product.
+  The order is now three pieces of MubinFlow - Insurance Brokers; the set of
+  MubinFlow - Marketing waits until its app is built. No static post is owed.
+- 4yz: a social piece is made in English alone unless the client's brief asks
+  for Arabic; then it is made as the brief says. No Arabic is written, checked,
+  drawn or paid for when nobody asked for it. Websites keep their own rule.
 - 4za: such a limit is taken out of the code, not raised. A limit stays only
   where something real breaks past it: a platform's or provider's own maximum, a
   layout that no longer fits (measured, not counted), reading and access needs,
   safety, security and privacy, a law, or an owner rule. What a writer should
   aim for is told as an aim and never refused.
+- 4zb: a piece starts from a real moment of the audience's day with something at
+  stake; every object in the picture belongs to that moment, none stands for
+  something else; it opens with a hook and leaves a question; a carousel tells
+  its story in scenes, a product screen only where it is the proof; a stranger
+  who sees only the cover must understand it.
+- 4zc: the headline of mubinflow.ae reads "Complete business systems built for
+  the work you do.", the Arabic changed the same way. A client's change to words
+  already approved is filed on the order and read everywhere those words stand;
+  the approved design is kept.
+- 4zd: a piece speaks to the person who buys. Every order files who buys, what
+  they use today, what that costs them and what is different here; no writer
+  starts without it; the piece must make that buyer see the difference, and a
+  reader in the buyer's place checks it before a picture is paid for. Nothing
+  says the customer app is on an app store until he says it is.
+- 4ze: every client is asked in plain words who buys from them, what those
+  buyers use today and why they are different; the writer also does its own
+  research of the buyer and the market before writing; the work shows the client
+  is stronger, in a way that catches that buyer, and is never a list of
+  features.

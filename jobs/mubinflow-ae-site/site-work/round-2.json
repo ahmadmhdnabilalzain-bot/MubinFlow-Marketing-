@@ -1,14 +1,22 @@
 {
- "en/index.html": [],
- "ar/index.html": [],
+ "en/index.html": [
+  "radius-scale: 4 corner radii: 16, 8, 10, 12"
+ ],
+ "ar/index.html": [
+  "radius-scale: 4 corner radii: 16, 8, 10, 12"
+ ],
  "en/insurance-brokers.html": [],
  "ar/insurance-brokers.html": [],
  "en/marketing.html": [],
  "ar/marketing.html": [],
  "en/about.html": [],
  "ar/about.html": [],
- "en/contact.html": [],
- "ar/contact.html": [],
+ "en/contact.html": [
+  "radius-scale: 4 corner radii: 16, 8, 4, 12"
+ ],
+ "ar/contact.html": [
+  "radius-scale: 4 corner radii: 16, 8, 4, 12"
+ ],
  "en/privacy.html": [],
  "ar/privacy.html": [],
  "en/terms.html": [],

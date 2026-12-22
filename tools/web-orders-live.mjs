@@ -1,7 +1,7 @@
 // Live proof of W-CAP-WEB-ORDERS (LEDGER 4vy, 4kg): one stand-in UAE
 // website order through the flow's own port at its build step, with a
 // real Sonnet call on the session (4us) for the draft and the review
-// held (4ts), as tools/web-assemble-live.mjs does; the concept asks
+// held (4ts); the concept asks
 // for blocks no order had placed. Then the page is measured.
 //   node --import tsx tools/web-orders-live.mjs <set> <out-dir>
 import fs from 'node:fs';

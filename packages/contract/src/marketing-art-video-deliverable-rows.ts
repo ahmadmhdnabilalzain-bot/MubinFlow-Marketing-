@@ -9,6 +9,7 @@ import {
 import {
   MarketingHash, MarketingStepId, MarketingUsdMicros,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The creative file pattern: lower case, language and version last. */
 export const MARKETING_FILE_NAME = new RegExp(
@@ -16,7 +17,7 @@ export const MARKETING_FILE_NAME = new RegExp(
 
 /** One file of the delivery sheet, with what was measured on it. */
 export const MarketingDeliveredFile = z.strictObject({
-  destinationId: text(1, 20),
+  destinationId: boundedText(1, 20, "id"),
   fileName: z.string().regex(MARKETING_FILE_NAME),
   placement: text(1, 160),
   rightSize: text(1, 200),
@@ -41,6 +42,7 @@ export type MarketingCheckResult = z.infer<typeof MarketingCheckResult>;
 
 /** One item of the final check, with its evidence. */
 export const MarketingCheckItem = z.strictObject({
+  // bound: id: an item of the pack's numbered final check
   item: z.number().int().min(1).max(40),
   inputUsed: text(1, 120),
   result: MarketingCheckResult,
@@ -65,7 +67,7 @@ export const MarketingMakerScore = z.strictObject({
 
 /** One licence, consent or release of the manifest, by id. */
 export const MarketingManifestRow = z.strictObject({
-  id: text(1, 60),
+  id: boundedText(1, 60, "id"),
   kind: z.enum(["licence", "consent", "release"]),
   covers: text(1, 200),
   holder: text(1, 120),
@@ -82,7 +84,7 @@ export const MarketingAiUse = z.strictObject({
 
 /** What one destination needs by way of disclosure. */
 export const MarketingDisclosure = z.strictObject({
-  destinationId: text(1, 20),
+  destinationId: boundedText(1, 20, "id"),
   disclosure: text(1, 300),
 });
 

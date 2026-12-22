@@ -8,6 +8,7 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import { MarketingStepId } from "./marketing-product-ids";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 /** Who checks a motion concept before the creative director picks. */
 export const MARKETING_MOTION_REVIEWERS = ["quality-reviewer",
@@ -26,8 +27,8 @@ const MotionConcept = z.strictObject({
 /** Each concept is shown as a short preview, not described only. */
 const Preview = z.strictObject({
   concept: MarketingStepId,
-  file: text(1, 200),
-  seconds: z.number().min(1).max(20),
+  file: boundedText(1, MARKETING_PATH_CHARS, "path"),
+  seconds: z.number().min(1),
 });
 
 const Check = z.strictObject({

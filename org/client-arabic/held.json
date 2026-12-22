@@ -8,6 +8,20 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "app-start-social": {
+   "language-of-your-posts": [
+    "Language of your posts"
+   ],
+   "english": [
+    "English"
+   ],
+   "arabic": [
+    "Arabic"
+   ],
+   "english-and-arabic": [
+    "English and Arabic"
+   ]
+  },
   "app-pages": {
    "problemTitle": [
     "This page did not load"
@@ -729,6 +743,28 @@
    "fix.store-price-mismatch": [
     "Make the markup read the same price the shopper ",
     "sees."
+   ]
+  },
+  "site-frame": {
+   "faq": [
+    "Frequently asked questions"
+   ],
+   "notFoundTitle": [
+    "This page is not here"
+   ],
+   "notFoundText": [
+    "The address may be mistyped, or the page may have moved. ",
+    "You can carry on from the home page or contact us."
+   ],
+   "wrongName": [
+    "Please enter your name."
+   ],
+   "wrongEmail": [
+    "Please enter a full email address, such as ",
+    "name@company.ae."
+   ],
+   "wrongMessage": [
+    "Please write your message."
    ]
   }
  }

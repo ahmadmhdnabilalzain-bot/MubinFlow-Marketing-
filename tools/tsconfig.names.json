@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "allowJs": true, "checkJs": true, "noEmit": true,
+    "noResolve": true, "skipLibCheck": true, "strict": false,
+    "target": "esnext", "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["esnext", "dom", "dom.iterable"], "types": ["node"]
+  },
+  "include": ["**/*.mjs"]
+}

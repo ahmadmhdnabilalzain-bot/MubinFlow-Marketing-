@@ -10,6 +10,9 @@
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
 import {
+  marketingSaidFor, marketingWords, marketingWordTurns,
+} from "./chat-words";
+import {
   marketingChatClean,
 } from "./intake-chat-fields";
 import type {
@@ -54,7 +57,7 @@ const ASKS = /[?؟]/;
 function judge(t: MarketingConceptAgentTurn,
   pending: { concept: string; change: string } | undefined,
   shown: readonly MarketingConceptShown[]): string | null {
-  const say = marketingChatClean(t.say, 4000);
+  const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
     const change = marketingChatClean(t.request.change, MAX_CHANGE + 1);
@@ -107,13 +110,15 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       lockedTo?: string | undefined }):
   Promise<Answer> {
     const at = await stamp();
-    const said = marketingChatClean(words, 4000);
-    if (!at || said === "") return marketingRefuse("empty", "say something");
+    const said = at ? marketingWordTurns("client" as const, words, at) : [];
+    if (!at || said.length === 0) {
+      return marketingRefuse("empty", "say something");
+    }
     const had = await store.get(client, "concept-chat", job);
     const base: MarketingConceptChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
-    const st: MarketingConceptChat = { ...base, turns: [...base.turns,
-      { from: "client", text: said, at }] };
+    const st: MarketingConceptChat = { ...base,
+      turns: [...base.turns, ...said] };
     const version = had.ok ? had.version : null;
     let notice: string | undefined;
     for (let n = 0; n < (d.tries ?? 3); n++) {
@@ -130,7 +135,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       }
       const j = judge(t, st.pending, ctx.concepts);
       if (j !== null) { notice = j; continue; }
-      return conclude(st, version, t, by, at, said);
+      return conclude(st, version, t, by, at, marketingSaidFor(words));
     }
     const held: MarketingConceptChat = { ...st,
       notice: (notice ?? "no turn").slice(0, 1200) };
@@ -141,9 +146,9 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
   async function conclude(st: MarketingConceptChat, version: number | null,
     t: MarketingConceptAgentTurn, by: { kind: "client"; id: string },
     at: string, said: string): Promise<Answer> {
-    const say = marketingChatClean(t.say, 4000);
+    const say = marketingWords(t.say);
     const next: MarketingConceptChat = { ...st,
-      turns: [...st.turns, { from: "agent", text: say, at }] };
+      turns: [...st.turns, ...marketingWordTurns("agent", say, at)] };
     delete (next as { notice?: string }).notice;
     let n: number | undefined;
     if (t.confirmed === true && st.pending) {

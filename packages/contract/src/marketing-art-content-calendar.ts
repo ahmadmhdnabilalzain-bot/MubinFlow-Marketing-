@@ -27,6 +27,7 @@ import {
   checkHookLanguage,
   requireBuiltFrom,
 } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Cadence = z.strictObject({
   platform: MarketingPlatform,
@@ -49,13 +50,9 @@ const Moment = z.strictObject({
   sourceTags: z.array(text(1, 20)),
 });
 
-/** A calendar that runs across two months, up to six weeks (a
- * four-week campaign): the first day and the last. */
+/** A calendar that runs into the next month (a campaign of some
+ * weeks): the first day and the last. */
 const Span = z.strictObject({ from: IsoDate, to: IsoDate });
-const DAY = 86_400_000;
-const MAX_SPAN_DAYS = 42;
-const days = (a: string, b: string) =>
-  (Date.parse(b) - Date.parse(a)) / DAY + 1;
 const monthOf = (d: string) => d.slice(0, 7);
 const nextMonth = (m: string) => {
   const [y, n] = m.split("-").map(Number) as [number, number];
@@ -74,9 +71,6 @@ function checkSpan(h: z.infer<typeof Header>, ctx: z.RefinementCtx) {
   const bad = (message: string) =>
     ctx.addIssue({ code: "custom", path, message });
   if (s.to < s.from) bad("the span ends after it starts");
-  else if (days(s.from, s.to) > MAX_SPAN_DAYS) {
-    bad("a span is six weeks at most");
-  }
   if (monthOf(s.from) !== h.month) bad("the span starts in the month");
   if (!monthsOf(h).includes(monthOf(s.to))) {
     bad("the span ends in the month or the one after it");
@@ -176,7 +170,7 @@ const Message = z.strictObject({
 
 const Approval = z.strictObject({
   id: MarketingPostId,
-  assetIds: z.array(text(1, 80)).min(1),
+  assetIds: z.array(boundedText(1, 80, "id")).min(1),
   publishStatus: z.enum(["planned", "brief-sent", "in-design", "in-copy",
     "final", "scheduled", "published", "pulled"]),
   clientApproval: text(1, 120),
@@ -184,7 +178,7 @@ const Approval = z.strictObject({
 
 const Reserve = marketingSection({
   reservePosts: marketingTable(z.strictObject({
-    id: text(1, 40),
+    id: boundedText(1, 40, "id"),
     description: text(1, 200),
     case: MarketingShortCase,
   }), { min: 2 }),

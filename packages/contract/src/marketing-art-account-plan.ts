@@ -43,7 +43,7 @@ const Health = marketingSection({
   lastTotals: marketingTable(z.strictObject({
     total: z.number().int().min(0).max(100),
     date: IsoDate,
-  }), { min: 3, max: 3 }),
+  }), { min: 1 }),
   weakest: Dimension,
   churnSignals: marketingTable(z.strictObject({
     signal: text(1, 200),

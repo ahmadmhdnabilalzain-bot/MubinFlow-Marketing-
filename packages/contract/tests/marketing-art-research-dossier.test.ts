@@ -26,10 +26,10 @@ describe("research-dossier", () => {
     expect(path(p, value)).toBe(p);
   });
 
-  it("rejects two findings, at the list", () => {
+  it("takes two findings, at the list (rule 4za)", () => {
     const two = good.body.summary.findings.slice(0, 2);
     expect(path("body.summary.findings", two))
-      .toBe("body.summary.findings");
+      .toBe("");
   });
 
   it("rejects a volume whose low end is above its high end", () => {

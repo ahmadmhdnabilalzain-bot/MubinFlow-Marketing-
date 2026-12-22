@@ -1,4 +1,4 @@
-# mubinflow-ae-site
+# MubinFlow
 
 > MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place. Each product is a complete system for one sector, covering everything a business in it needs. Built for UAE businesses of every size, in Arabic and English.
 

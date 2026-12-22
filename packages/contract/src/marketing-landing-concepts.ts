@@ -12,6 +12,7 @@ import { marketingProse } from "./marketing-fields";
 import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import { marketingConceptBrandProblems } from "./marketing-brand-source";
 import type { MarketingBrandKept } from "./marketing-brand-source";
+import { boundedText } from "./marketing-bounds";
 
 /** Five approved concepts for the landing page (LEDGER 4ku). */
 export const MARKETING_CONCEPT_COUNT = 5;
@@ -33,8 +34,8 @@ export const MarketingLandingConcept = z.strictObject({
   id: MarketingStepId,
   centralIdea: text(1, 300),
   headline: text(1, 200),
-  layout: z.array(text(1, 80)).min(3).max(20),
-  palette: z.array(Hex).min(2).max(8),
+  layout: z.array(text(1, 80)).min(1),
+  palette: z.array(Hex).min(2),
   /** The recorded logo the concept keeps (LEDGER 4lu). */
   logo: text(1, 200).optional(),
 });
@@ -43,10 +44,10 @@ export type MarketingLandingConcept = z.infer<typeof MarketingLandingConcept>;
 /** How the suite is shown (LEDGER 4lk): the live products and the coming
  * ones, by name. A concept that covers one product is refused. */
 const Suite = z.strictObject({
-  live: z.array(text(1, 60)).min(1).max(8),
-  next: z.array(text(1, 60)).max(4).default([]),
-  coming: z.array(text(1, 60)).max(12),
-  comingCount: z.number().int().min(1).max(20).optional(),
+  live: z.array(text(1, 60)).min(1),
+  next: z.array(text(1, 60)).default([]),
+  coming: z.array(text(1, 60)),
+  comingCount: z.number().int().min(1).optional(),
   how: text(1, 400),
 }).refine((s) => s.live.length + s.next.length >= 2, {
   path: ["live"], message: "a concept that covers one product is "
@@ -105,7 +106,7 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   lookFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
   suite: Suite,
   productAndWork: text(1, 400),
-  screenIds: z.array(text(1, 80)).max(6),
+  screenIds: z.array(boundedText(1, 80, "id")),
   /** Recorded only: no floor at the idea stage (LEDGER 4ll, 4lm). */
   shows: z.enum(MARKETING_PRODUCT_SHOWS).optional(),
   motion: text(1, 400),
@@ -118,7 +119,7 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   fit: z.enum(["fit", "not fit"]),
   fitBy: z.literal("creative-director"),
   /** Listed by the maker for each field it changed (am-14). */
-  corrections: z.array(MarketingConceptCorrection).max(20).optional(),
+  corrections: z.array(MarketingConceptCorrection).optional(),
   /** The concept's angle, and the sector pattern it builds on (4xt). */
   angle: marketingProse(300).optional(),
   sectorPattern: marketingProse(120).optional(),
@@ -316,9 +317,9 @@ export const MarketingOwnerGo = z.strictObject({
    * preview image, the concept's own fingerprint and the last image
    * prompt, as the reference of every later step. */
   previews: z.array(z.strictObject({ concept: MarketingStepId,
-    image: text(1, 200), fingerprint: text(1, 40),
+    image: text(1, 200), fingerprint: boundedText(1, 40, "id"),
     prompt: text(1, 4000) })).optional(),
-  fingerprint: text(1, 40),
+  fingerprint: boundedText(1, 40, "id"),
   by: z.strictObject({ name: text(1, 80), role: z.literal("owner") }),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
