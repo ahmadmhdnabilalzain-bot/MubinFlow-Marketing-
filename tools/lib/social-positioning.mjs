@@ -116,6 +116,10 @@ export function claimFaults(w, p) {
   const offStore = linesOf(p.notYet).some((x) => STORE.test(x.say));
   if (offStore && STORE.test(all)) out.push(`"${STORE.exec(all)[0]}": `
     + 'the app is not on a store yet, so never say or hint that it is');
+  if (/never say portal/i.test(JSON.stringify(p.notYet ?? ''))
+    && /\bportals?\b/i.test(wordsOfPiece(w))) {
+    out.push('never say portal: the clients get "their own app"');
+  }
   if (/many more/i.test(JSON.stringify(p.today ?? ''))
     && COUNTED.test(wordsOfPiece(w))) {
     out.push('the client\'s list of systems is open ("and many more"): put '

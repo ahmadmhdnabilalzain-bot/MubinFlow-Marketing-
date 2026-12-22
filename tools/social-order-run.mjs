@@ -67,9 +67,11 @@ const run = await openRun({ records, folder: path.join(home, 'work'),
       peopleDoor: { make: noneAsked, edit: noneAsked } } : {}) } });
 if (verb === 'words') {
   const at = process.argv.indexOf('--review');
+  const argc = process.argv.length;
   const w = await run.draft(piece,
     at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : '',
-    process.argv.includes('--new-ideas'));
+    process.argv.includes('--new-ideas'),
+    process.argv[process.argv.indexOf('--cover') + 1 || argc] ?? '');
   console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
     design: w.design, caption: w.caption, left: w.left }, null, 1));
 }

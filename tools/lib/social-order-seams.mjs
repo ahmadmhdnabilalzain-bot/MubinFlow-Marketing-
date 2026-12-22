@@ -78,6 +78,16 @@ const DESIGNED = new Set(['post', 'carousel']);
 const roundOf = (p) => `${p.revised ?? 0} ${p.request}`;
 // the idea the client passed over is kept with the piece by code, so no
 // later piece comes back to it (4zd)
+// one comment of the client refuses the one idea it was said of: what was
+// later recorded under the same words was a draft of ours
+export function refusedOf(campaigns) {
+  const seen = new Map();
+  for (const line of campaigns.flatMap((x) => x?.refused ?? [])) {
+    const said = line.split(' (the client: ')[1] ?? line;
+    if (!seen.has(said)) seen.set(said, line);
+  }
+  return [...seen.values()];
+}
 // a draft nobody was shown is passed over, never called the client's refusal
 export function passOver(w, old, request, shown = true) {
   const idea = old.campaign?.idea;
@@ -372,8 +382,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     ? fs.readdirSync(dir(c, o)).filter((f) => /^p\d+\.json$/.test(f)) : [])
     .map((f) => ({ id: f.slice(0, -5),
       ...written(c, o, f.slice(0, -5)).campaign }));
-  const refusedIdeas = (c, o) => [...new Set(campaigns(c, o)
-    .flatMap((x) => x.refused ?? []))];
+  const refusedIdeas = (c, o) => refusedOf(campaigns(c, o));
   const setOfPiece = async (c, o, id, asked) => ({ opening: id === 'p1',
     used: campaigns(c, o).filter((x) => Number(x.id.slice(1))
       < Number(id?.slice(1))).map((x) => x.difference).filter(Boolean),
@@ -431,7 +440,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // the client's words first; then, for a piece written again, the idea
     // a buyer chose among four or more (4zd)
     const chosen = await chooseIdea(c, o, { id: p.id, request,
-      passed: old.campaign?.idea, kind: old.kind });
+      passed: old.answers === roundOf({ ...p, request: p.request })
+        ? undefined : old.campaign?.idea, kind: old.kind });
     const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
       await gated(c, o, await door('social-revise', 'copywriter', c, o,
         async () => agents.revise(b, { ...old, caption: p.caption },
@@ -441,13 +451,14 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       !again && old.answers !== roundOf({ ...p, request }));
     return { old, w, resumed };
   };
-  const reviewed = async (c, o, p, review) => {
+  const reviewed = async (c, o, p, review, cover) => {
     const old = written(c, o, p.id);
     const b = await briefOf(c, o);
     // the line is accepted; what is seen follows the review, not the old
     // scene, and every repair is told it again
     const idea = `the cover line, word for word: ${
-      JSON.stringify(old.design?.copy?.en?.headline ?? '')}. The lead's `
+      JSON.stringify(cover || (old.design?.copy?.en?.headline ?? ''))}. `
+      + `The lead's `
       + `review rules what is seen and said: ${review}`;
     const ask = `The idea is accepted, with ${idea}\nWrite the campaign, `
       + 'the pictures and the words anew to it.';
@@ -456,7 +467,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         async () => agents.revise(b, { ...old, caption: p.caption }, ask,
           catalogue)))), p.request, p.id, idea, true));
     // the accepted cover line stands word for word
-    const line = old.design?.copy?.en?.headline;
+    const line = cover || old.design?.copy?.en?.headline;
     if (line && w.design?.copy?.en) w.design.copy.en.headline = line;
     return { w };
   };
@@ -584,10 +595,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     async read(c, o, p) {
       return buyerLook(c, o, written(c, o, p.id), await briefOf(c, o));
     },
-    async draft(c, o, p, review = '', fresh = false) {
+    async draft(c, o, p, review = '', fresh = false, cover = '') {
       // asked again, the words are written anew; a review mends the kept
       // ones, its idea and cover line accepted (4zd)
-      const { w } = review && !fresh ? await reviewed(c, o, p, review)
+      const { w } = review && !fresh ? await reviewed(c, o, p, review, cover)
         : await rewritten(c, o, p, review
           ? `${p.request}\nThe lead's review: ${review}` : p.request, true);
       if (DESIGNED.has(w.kind)) w.answers = roundOf(p);

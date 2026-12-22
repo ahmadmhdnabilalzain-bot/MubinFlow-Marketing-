@@ -12,9 +12,10 @@ import { doubtedWords, refusedFaults } from './lib/social-refused.mjs';
 import { backToIdeas, buyerFaults, buyerReader }
   from './lib/social-buyer.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
-import { passOver, socialSeams }
+import { passOver, refusedOf, socialSeams }
   from './lib/social-order-seams.mjs';
 import { SETS } from './lib/social-own-products.mjs';
+import { claimFaults } from './lib/social-positioning.mjs';
 
 const l = (say) => ({ say, source: 'test' });
 const P = { buyer: l('The owner of a UAE florist'),
@@ -223,4 +224,43 @@ test('the buyer is shown what the product is documented to do', async () => {
     positioning: P, w: { picture: 'A counter' },
     facts: [{ say: 'Statements are matched to payslips', source: 'd' }] });
   assert.match(task, /matched to payslips/);
+});
+
+test('our own drafts are no refusal of the client', () => {
+  const said = 'too silly';
+  const refused = [`The call (the client: "${said}")`,
+    `A draft nobody saw (the client: "${said}")`,
+    'Another one (the client: "no keys")'];
+  assert.deepEqual(refusedOf([{ refused }, { refused: [refused[1]] }]),
+    [refused[0], refused[2]]);
+});
+
+test('the idea chooser is not told an unseen draft is over', async () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'con-'));
+  const post = { kind: 'post', platform: 'instagram', day: '2027-01-04',
+    picture: 'A counter', campaign, caption: { en: 'Type it once.' } };
+  const passed = [];
+  const seams = socialSeams({ base, platform: 'instagram',
+    jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
+    briefOf: async () => ({ business: 'K', sector: 'florist',
+      goals: 'orders', tone: 'warm', positioning: P }),
+    agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      repair: async (_b, p) => p, revise: async (_b, p) => p },
+    ideas: async (a) => (passed.push(a.passed), ''), stranger: async () => null,
+    pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
+    standIns: true });
+  const made = await seams.makeSet('c', 'o-8', 1, '2026-12-28T08:00:00Z');
+  const p = { ...made.pieces[0], request: 'Shorter' };
+  await seams.draft('c', 'o-8', p);
+  passed.length = 0;
+  await seams.draft('c', 'o-8', p);
+  assert.doesNotMatch(String(passed[0]), /Typed three times/);
+});
+
+test('their own app: never a portal, never an app store', () => {
+  const p = SETS['Insurance Brokers'].positioning;
+  const w = (en) => ({ caption: { en } });
+  assert.match(claimFaults(w('Clients use a portal.'), p).join(),
+    /their own app/);
+  assert.deepEqual(claimFaults(w('Clients get their own app.'), p), []);
 });

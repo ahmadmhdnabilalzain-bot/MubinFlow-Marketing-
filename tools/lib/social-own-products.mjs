@@ -33,7 +33,8 @@ const BROKERS = {
     'The brokerage\'s own side is not on the app stores'),
   notYet: own('Never say the customer app is on an app store today',
     'Say "many brokerages": never a number, never a named rival, never '
-    + '"the only" or "the first"'),
+    + '"the only" or "the first"',
+    'The brokerage\'s clients get "their own app": never say portal'),
 };
 
 export const SETS = {
