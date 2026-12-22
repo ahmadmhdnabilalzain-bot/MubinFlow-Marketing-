@@ -12,8 +12,12 @@ const source = (attrs, list, sizes) => `<source${attrs} type="image/webp" `
  * written here, each closed: the picture step then leaves the picture as
  * it is, and does not wrap a second one that would hand a phone the
  * whole screen, cut at both sides. */
+// the crop's own shape, so the phone holds its room before it loads
+const shape = (f) => (f.h ? ` width="${f.w}" height="${f.h}"` : '');
+
 export const withCrop = (s, img) => (s.focus?.webp ? `<picture>${
-  source(' media="(max-width:40rem)"', [s.focus.webp], '100vw')}${
+  source(` media="(max-width:40rem)"${shape(s.focus)}`, [s.focus.webp],
+    '100vw')}${
   source('', s.webp, '(max-width: 63.99rem) 100vw, 60vw')}${img}</picture>`
   : img);
 
@@ -23,7 +27,9 @@ export function panel(s, cls, alt, { eager, crop, sizes } = {}) {
     s.h}" alt="${esc(alt)}"${alt ? '' : ' role="presentation"'}${
     eager ? ' fetchpriority="high"' : ' loading="lazy"'}${
     sizes ? ` data-sizes="${sizes}"` : ''}>`;
-  return `<figure class="pp-panel ${cls}">${
+  // a crop that ends between things needs no fade over its far side
+  const clean = s.detail ? ' pp-clean' : '';
+  return `<figure class="pp-panel ${cls}${clean}">${
     crop ? withCrop(s, img) : img}</figure>`;
 }
 
@@ -31,3 +37,8 @@ export function panel(s, cls, alt, { eager, crop, sizes } = {}) {
  * filed under "<id>-ar". */
 export const screenIn = (ctx, id, lang) => ctx.screens[`${id}-${lang}`]
   ?? ctx.screens[id];
+
+/** A screen as a composed page shows it: its crop ending on whole rows
+ * (`variant`), and on a phone the detail of whole cards. */
+export const whole = (s, variant = 'rows') => ({ ...s, ...s[variant],
+  focus: s.detail ?? s.focus });
