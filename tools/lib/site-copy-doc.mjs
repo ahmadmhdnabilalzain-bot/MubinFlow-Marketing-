@@ -3,6 +3,7 @@
 // one fact sheet, so they agree; each answer is checked and kept.
 import { conceptOf } from './website-makers.mjs';
 import { engineFaults } from './site-engine-check.mjs';
+import { LINES, engineFieldOf } from './site-arabic-fields.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
 import { englishOfScreen, firstScreenDraft } from './site-first-screen.mjs';
@@ -126,7 +127,7 @@ const headline = (page, en, text) => (isHome(page)
 
 const engineFields = (f, en, a) => engineFaults(
   pageLines(en, a, LINES).lines,
-  f.client).map((fault) => ({ field: 'arabic', fault }));
+  f.client).map((fault) => ({ field: engineFieldOf(fault), fault }));
 
 const arabicFaults = (f, page, en) => (a) => {
   const out = copyFaults({ arabic: a.arabic, ctaLabelAr: a.ctaLabelAr,
@@ -147,7 +148,6 @@ const arabicFaults = (f, page, en) => (a) => {
       .map((x) => ({ field: 'arabic', fault: x }))];
 };
 
-const LINES = ['ctaLabelAr', 'ctaLabel2Ar', 'titleAr', 'descriptionAr'];
 const keyFor = (name) => slugOf(name).slice(1).replace(/\W+/g, '-')
   || 'home';
 const stepOf = (name) =>

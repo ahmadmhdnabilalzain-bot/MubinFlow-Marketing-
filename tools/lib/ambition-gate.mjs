@@ -53,7 +53,10 @@ const AR_NOUN = 'نظام|موقع|منصة|شركة|عميل|مشروع|منت�
   + 'عمل|علامة|حل';
 const AR_SIZED = new RegExp(`(?:${AR_NOUN})\\s+(?:${AR_SIZE})`, 'g');
 const AR_JUST = /مجرد\s+\S+/g;
-const AR_LOWERS = [/لا (?:يحتاج|تحتاج|يستحق|تستحق)/, /يكفي/,
+// "you do not need to ask for a demo" tells the reader of a step, as in
+// English; "you do not need an advanced design" still lowers the bar
+const AR_LOWERS = [/لا (?:يحتاج|تحتاج(?!ون)|يستحق|تستحق)/, /يكفي/,
+  /لا تحتاجون (?:\S+ ){0,3}(?:متقدم|فاخر|احترافي|متميز|مميز|راق)/,
   /مستوى (?:أقل|متدن)/, /نسخة (?:مصغرة|مخفضة)/];
 // a cue just before a size word that makes it a fact about the buyers
 const AUDIENCE = new RegExp('\\b(?:of|for|to|serving|among|sells? to|'

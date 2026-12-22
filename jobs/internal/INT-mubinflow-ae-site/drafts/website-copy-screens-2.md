@@ -1,0 +1,4 @@
+VERDICT: pass
+CLEAR F1 [first-screen.menu-5]: «تواصل معنا» is the standard contact menu label. It is a verbal-noun heading (or an imperative), so the rule against starting with an indefinite noun gives no reason to reorder it, and «معنا تواصل» would be wrong for a menu.
+CLEAR F2 [first-screen.action-1]: «احجزوا» is the correct plural imperative of «حجز» in Modern Standard Arabic, with hamzat wasl and the alif after the plural waw. The checker's lexicon simply lacks the form.
+CLEAR F3 [turns.turn-3]: «والمغادرين» is the correct genitive sound masculine plural of «مُغادِر», joined to «المنضمين» after «طلبات».

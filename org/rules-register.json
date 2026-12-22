@@ -28536,6 +28536,24 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yw",
+   "source": {
+    "ledger": "4yw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Add all socials links\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-social-links.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

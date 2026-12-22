@@ -1,5 +1,38 @@
 # Handover archive
 
+## 22 December, early (moved from HANDOVER.md 03:14Z)
+
+- website-brief v2 made, reviewed and SIGNED 23:59Z (USD 1.77). Its
+  code-filled rows still need: the Marketing screens in proof (the
+  signer bars them until then), "as filed" wording, repeated open items,
+  hand-off dates. W-SITE-DOCS fixes these and adds `firstScreen` to
+  website-copy; then a clean version for the client's approval.
+- measurement-plan v1 was RETURNED at 00:04Z by the account manager (10
+  points, USD 0.86): the code that fills it misses the reviewer's own
+  checklist. The reviewer session of the site documents fixes that
+  source, and checks arabic-brand-sheet and website-copy against their
+  reviewers' checklists before any paid run. A second review needs a
+  lift entry for measurement-plan version 2. The page guard is joined up
+  to 1c1ad1c51; join 7666a6b8a (claude/w-review-site-docs) next.
+- Home page first screen ACCEPTED by the lead at 77161e7f3 (it matches
+  the picked picture; shown to the owner). The sections below it were
+  sent back (flat stacks). W-SITE-BUILD keeps the home page; the other
+  six pages are W-SITE-PAGES (session_01VEtrwk7DZEPeKM8K2biM49,
+  claude/w-site-pages).
+- Joined at 4b5da48ca: page guard and firstScreen, card path 1 to 4 with
+  its review, the app's card path and director sign-off (review of the
+  sign-off still running), lead/fix-review-1, w-accept-reopen.
+- Full tools suite on f42d8b0f5: 45 red. The card path ones are green
+  since; video and caption files fail on tools this machine lacks (to be
+  proven in CI); six real ones are W-CARDS-4's (claude/w-suite-6).
+  Type check: 143 of 143 packages after a test fix.
+- ledger-map stays RED for 4qh (two-day cap): W-DEBT-A
+  (session_01VEtrwje1S3WWQecWDzH2vf) has it built, 6452fb2ac, and closes
+  three holes the lead found. W-DEBT-B
+  (session_01VEtrwmk9pr1C9zyuEixfXp) has the other open rules.
+- W-CARDS-APP proves a client order can walk from the concept to the
+  build with nobody present (stand-ins, PostgreSQL).
+
 ## 21 December, new lead: detailed log (moved 20:25Z)
 
 ### New lead's state (21 December, 16:31Z, new account)
