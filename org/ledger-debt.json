@@ -110,24 +110,6 @@
   "due": "2026-12-23"
  },
  {
-  "id": "4he",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "Stored study is read, not searched (rivals.test). Still open: the",
-   "proposal needs [] and sits before the costing in onboarding.json.",
-   "Not closable by a worker: needing the costing makes a cycle for a",
-   "client who came by a proposal (client-brief needsWhen proposal;",
-   "cost-model needs generation-plan and production-plan, which need",
-   "client-brief). The lead decides how that client is modelled.",
-   "Next: FIX-PROPOSAL-COST: lead ruling in the brief"
-  ],
-  "files": [
-   "tools/rivals.test.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4hl",
   "grade": "partial",
   "unit": "U04",
@@ -513,17 +495,6 @@
   "unit": "app-directions",
   "plan": "judge shots against the owner's two mock-ups",
   "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4si",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "owner-path acceptance run per rule; done gate in ledger-map",
-  "files": [
-   "org/ledger-map"
-  ],
   "due": "2026-12-22",
   "added": "2026-12-20"
  },

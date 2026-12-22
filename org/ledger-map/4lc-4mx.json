@@ -1,6 +1,7 @@
 [
  {
   "id": "4lc",
+  "ownerPath": true,
   "class": "rule",
   "grade": "enforced",
   "evidence": [
@@ -1780,10 +1781,14 @@
  },
  {
   "id": "4si",
+  "ownerPath": true,
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: a rule is done only after prompt, check, live and owner run"
+  "grade": "enforced",
+  "evidence": [
+   "tools/owner-path.test.mjs",
+   "tools/done-gate.test.mjs"
+  ],
+  "why": "done gate asks for a filed owner-path run where a row says so"
  },
  {
   "id": "4sj",
