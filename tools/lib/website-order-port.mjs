@@ -3,8 +3,8 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
-import { clientApproved, SITE_APPROVAL, SITE_APPROVED, siteApproval }
-  from './site-approval.mjs';
+import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
+  siteApproval } from './site-approval.mjs';
 import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +35,7 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
   'website-copy'];
 const held = (o, a) => (SITE_APPROVED.includes(a)
-  ? clientApproved(o, a) : o.signed?.includes(a));
+  ? buildable(o, a) : o.signed?.includes(a));
 const missing = (o) => SITE.filter((a) => !held(o, a));
 // a card order holds no council: its first later step makes the read
 const readFirst = (o) => (o.businessRead ? [] : ['business-read']);
@@ -67,7 +67,9 @@ function approvalNeed(order) {
  * is due for, once all of them wait. */
 function standing(order) {
   const { due, blocked } = siteApproval(order);
+  // on our own site they are read in the finished site: nothing is due yet
   const documents = due.length > 0 && blocked.length === 0
+    && !due.every((d) => readInSite(order, d.artifact))
     ? due.map((d) => `${d.artifact}=${d.version}`).join(',') : null;
   return { ...stateOf(order), ...(documents ? { documents } : {}) };
 }

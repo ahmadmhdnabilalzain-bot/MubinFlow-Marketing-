@@ -893,5 +893,14 @@
    "tools/site-social-links.test.mjs"
   ],
   "why": "the order files all five accounts; the build links only those"
+ },
+ {
+  "id": "4yx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-approval.test.mjs"
+  ],
+  "why": "our site builds on signed documents; live only on his approval"
  }
 ]

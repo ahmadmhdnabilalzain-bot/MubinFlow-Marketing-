@@ -3,8 +3,8 @@
 // page that showed an older version is refused.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clientApproved, siteApproval, staleShown }
-  from './lib/site-approval.mjs';
+import { approvalFaults, clientApproved, signedWithSite, SITE_APPROVED,
+  siteApproval, staleShown } from './lib/site-approval.mjs';
 import { signoffProblems } from './lib/make-rules.mjs';
 
 const wait = (artifact, version = 1) => ({ artifact, version, doc: 'd' });
@@ -104,4 +104,32 @@ test('a change whose date cannot be read counts as a later return', () => {
     assert.equal(clientApproved(state([make(), signOff()],
       { docChanges: [{ artifact: BRIEF, at }] }), BRIEF), false);
   }
+});
+
+const OWN = { judgeBy: 'owner', ownSite: true };
+const SINCE = '2026-12-22T10:00:00+04:00';
+const waits = SITE_APPROVED.map((a) => ({ ...wait(a), since: SINCE }));
+
+test('4yx: our own site is built without waiting for the owner', () => {
+  const order = { ...OWN, signed: [], records: [], awaiting: waits };
+  assert.deepEqual(approvalFaults(order), []);
+  assert.equal(clientApproved(order, BRIEF), false);
+  // a client's order waits, and so does a document our seats never signed
+  assert.equal(approvalFaults({ ...order, ownSite: false }).length, 3);
+  assert.equal(approvalFaults({ ...order, judgeBy: undefined }).length, 3);
+  assert.deepEqual(approvalFaults({ ...order, awaiting: waits.slice(1) }),
+    ['the client has not approved website-brief']);
+});
+
+test('4yx: approving the finished site approves what was read in it', () => {
+  const built = { artifact: 'website-build', kind: 'make',
+    at: '2026-12-22T12:00:00+04:00' };
+  const late = { ...waits[2], since: '2026-12-22T13:00:00+04:00' };
+  const order = { ...OWN, signed: [], awaiting: [...waits.slice(0, 2), late],
+    records: [make(BRIEF), built] };
+  const next = signedWithSite(order, { at: '2026-12-22T14:00:00+04:00' });
+  assert.equal(clientApproved(next, BRIEF), true);
+  assert.deepEqual(next.awaiting.map((a) => a.artifact), ['website-copy']);
+  const client = { ...order, judgeBy: undefined };
+  assert.equal(signedWithSite(client, { at: SINCE }), client);
 });

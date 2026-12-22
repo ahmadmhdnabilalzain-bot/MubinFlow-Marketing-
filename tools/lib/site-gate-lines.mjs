@@ -140,7 +140,9 @@ async function judged(ctx, step, due) {
 export async function gateGroups(ctx, step, groups) {
   const filed = groups.map((g) => ({ ...g,
     file: recordFile(ctx, g.step, g.lines) }));
-  const due = filed.filter((g) => !fs.existsSync(g.file));
+  // a kept answer is read by today's rules: a new rule asks again
+  const due = filed.filter((g) => !fs.existsSync(g.file)
+    || g.check(read(g.file)).length > 0);
   const failed = [];
   for (const r of due.length ? await judged(ctx, step, due) : []) {
     if (r.faults.length === 0) keep(ctx, r.g.file, r.lines);

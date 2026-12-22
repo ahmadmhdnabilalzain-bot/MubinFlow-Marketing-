@@ -4496,3 +4496,15 @@ The owner's words are in
   mubinflow.ae links all five accounts of the client material
   (Instagram, LinkedIn, TikTok, YouTube, Facebook), Facebook included
   (completes 4xi); the two host settings (4yv) stay as they are.
+- **4yx** (2026-12-22) Owner, told that the website text would be shown
+  to him next: "No, you shouldn't be sending me the website text only.
+  You should tell me the website is done, and we will just just check if
+  everything is fine." And: "in regular case scenario, this is not
+  acceptable at all. Not a single client would deal with us this way. So
+  I'm hoping that you're actually using this test to actually fix the
+  system permanently, so the app was always really smooth from the first
+  shot." Rule: for our own site (4xe) no document waits for the owner:
+  the build goes on once our seats have signed them, and he reads them in
+  the finished site; his approval of that site approves them, and nothing
+  goes live before it. Every stop this test finds is mended in the app
+  with a test that keeps it mended.
