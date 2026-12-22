@@ -33,9 +33,9 @@ test('the events are the signed plan\'s, never a list of our own', () => {
 test('a send is one number on the UAE day', async () => {
   const { store, count } = setup();
   assert.deepEqual(await count(send), { counted: true });
-  assert.deepEqual(store.totals(), {
-    '2026-12-23|contact_request_sent|product=insurance-brokers'
-    + '|language=en': 1 });
+  const key = '2026-12-23|contact_request_sent'
+    + '|product=insurance-brokers|language=en';
+  assert.deepEqual(store.totals(), { [key]: 1 });
 });
 
 test('a double send is counted once', async () => {
