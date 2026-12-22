@@ -1,6 +1,7 @@
 // The build's notes of its own fonts and of icons cut from a picture.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -36,3 +37,19 @@ test('icons are noted with their picture, a monogram is not', () => {
     ['favicon.ico', 'icon-192.png']);
   assert.deepEqual(of(null), []);
 });
+
+test('resized picture copies are noted with the picture they came from',
+  () => {
+    const h8 = crypto.createHash('sha256').update('h').digest('hex')
+      .slice(0, 8);
+    const { out } = built({ 'x-hero-picture.png': 'h' });
+    fs.mkdirSync(path.join(out, 'img'));
+    for (const n of [`x-hero-picture.${h8}-480.avif`,
+      'x-hero-picture.00000000-480.webp']) {
+      fs.writeFileSync(path.join(out, 'img', n), 'v');
+    }
+    const got = noteProvenance(out, null).filter((n) => n.parent);
+    assert.deepEqual(got.map((n) => [n.path, n.parent, n.step]),
+      [[`img/x-hero-picture.${h8}-480.avif`, 'x-hero-picture.png',
+        'optimise-pictures']]);
+  });
