@@ -3,8 +3,21 @@
 # (W-RETRIEVAL). Build from the repository root:
 #   docker build -f packages/host-prod/deploy/Dockerfile .
 # NOT built or pushed by the unit that wrote it: the lead decides when.
+# Everything runs as the user `node` (uid 1000): a disk mounted for the
+# run folders must be writable by it.
 # Debian 13: its Python 3.13 is what the pinned numpy 2.5 needs.
-FROM node:22-trixie-slim
+# Base image by digest, system packages from one dated Debian snapshot,
+# Python packages under full version lists: move them together.
+FROM node:22-trixie-slim@sha256:45721e27b64d8e502e2f73c1662ecc4ec1e21da6c750402cbff7b508b4e42298
+
+ARG DEBIAN_SNAPSHOT=20261221T000000Z
+RUN S="$DEBIAN_SNAPSHOT" H=http://snapshot.debian.org/archive \
+    && sed -i \
+         -e "s|http://deb.debian.org/debian-security|$H/debian-security/$S|" \
+         -e "s|http://deb.debian.org/debian|$H/debian/$S|" \
+         /etc/apt/sources.list.d/debian.sources \
+    && echo 'Acquire::Check-Valid-Until "false";' \
+         > /etc/apt/apt.conf.d/99snapshot
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv \
@@ -18,9 +31,11 @@ RUN apt-get update \
 ENV RERANK_PYTHON=/opt/rerank/venv/bin/python HF_HOME=/opt/rerank/hf
 COPY tools/rerank-requirements.txt tools/rerank.py tools/embed.py \
      /opt/rerank/src/
+COPY packages/host-prod/deploy/rerank-constraints.txt /opt/rerank/src/
 RUN python3 -m venv /opt/rerank/venv \
     && /opt/rerank/venv/bin/pip install --no-cache-dir \
          -r /opt/rerank/src/rerank-requirements.txt \
+         -c /opt/rerank/src/rerank-constraints.txt \
     && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --prefetch \
     && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --check \
     && /opt/rerank/venv/bin/python /opt/rerank/src/embed.py --prefetch \
@@ -30,7 +45,7 @@ RUN python3 -m venv /opt/rerank/venv \
 # and LanguageTool, pinned by the script itself. The host starts
 # LanguageTool on loopback and restarts it; a website order waits when
 # any of them is missing (MARKETING_OUTSIDE_TOOLS).
-COPY tools/arabic-tools-setup.sh /opt/arabic-tools-setup.sh
+COPY tools/arabic-tools-setup.sh tools/arabic-tools-constraints.txt /opt/
 RUN ARABIC_TOOLS_INSTALL_ONLY=1 bash /opt/arabic-tools-setup.sh \
       /opt/arabic-tools \
     && rm -rf /var/lib/apt/lists/*
@@ -43,9 +58,14 @@ ENV ARABIC_TOOLS_DIR=/opt/arabic-tools \
 RUN npm install -g @anthropic-ai/claude-code@2.1.354 \
     && npm cache clean --force && claude --version
 
-RUN corepack enable
+# The host runs as the ordinary user `node`: what it writes is its own,
+# from the start, so no layer is copied again to hand it over.
+RUN corepack enable \
+    && install -d -o node -g node /app /opt/marketing-py \
+    && chown -R node:node /opt/rerank/hf
 WORKDIR /app
-COPY . .
+USER node
+COPY --chown=node:node . .
 RUN pnpm install --frozen-lockfile
 
 # Chromium and Lighthouse, so the website build's vitals gate and the QA
@@ -55,10 +75,12 @@ RUN pnpm install --frozen-lockfile
 # libraries it needs. Lighthouse is pinned to one version. The checks at
 # the end fail the build of the image if either is not where it is said.
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
+USER root
 RUN pnpm exec playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/* \
     && npm install -g lighthouse@13.9.1 \
     && npm cache clean --force
+USER node
 ARG CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
 ENV CHROME_PATH=$CHROMIUM LIGHTHOUSE_BIN=/usr/local/bin/lighthouse \
     MARKETING_SITE_CHROMIUM=$CHROMIUM MARKETING_STUDIO_CHROMIUM=$CHROMIUM
@@ -73,14 +95,15 @@ RUN node tools/build-embeddings.mjs
 RUN pnpm --filter @payroll/marketing-web build
 
 # The reframe, caption and video tools (runbook section 3b): one venv
-# with the three pinned requirement files, the three python variables,
+# with the three pinned requirement files under one full version list
+# (processor-only torch), the three python variables,
 # and the studio fonts, fetched now so a start never downloads them.
 RUN python3 -m venv /opt/marketing-py \
     && /opt/marketing-py/bin/pip install --no-cache-dir \
+         --extra-index-url https://download.pytorch.org/whl/cpu \
+         -c packages/host-prod/deploy/media-constraints.txt \
          -r tools/py/requirements.txt \
-    && /opt/marketing-py/bin/pip install --no-cache-dir \
          -r packages/captions/py/requirements.txt \
-    && /opt/marketing-py/bin/pip install --no-cache-dir \
          -r packages/video-tools/py/requirements.txt \
     && pnpm --filter @payroll/marketing-studio assets
 ENV REFRAME_PYTHON=/opt/marketing-py/bin/python \

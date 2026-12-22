@@ -113,3 +113,60 @@ describe("production start", () => {
     expect(start).not.toMatch(/^[^#\n]*\bpnpm\b/m);
   });
 });
+
+describe("production Dockerfile, pinned and unprivileged", () => {
+  const read = (f: string) => readFileSync(
+    new URL(`../../../${f}`, import.meta.url), "utf8");
+  const pins = (f: string) => new Map(read(f).split("\n")
+    .filter((l) => l && !l.startsWith("#"))
+    .map((l) => l.split("==") as [string, string]));
+  it("ends as an ordinary user", () => {
+    const users = [...body.matchAll(/^USER (\S+)$/gm)].map((m) => m[1]);
+    expect(users.at(-1)).toBe("node");
+  });
+  it("pins the base image by its digest", () => {
+    expect(body).toMatch(/^FROM node:22-trixie-slim@sha256:[0-9a-f]{64}$/m);
+  });
+  it("takes system packages from one dated snapshot, before the first "
+    + "install", () => {
+    expect(body).toMatch(/^ARG DEBIAN_SNAPSHOT=\d{8}T\d{6}Z$/m);
+    expect(body.indexOf("snapshot.debian.org"))
+      .toBeGreaterThan(0);
+    expect(body.indexOf("snapshot.debian.org"))
+      .toBeLessThan(body.indexOf("apt-get install"));
+  });
+  it("installs every venv under its full list of versions", () => {
+    for (const f of ["rerank-constraints.txt", "media-constraints.txt"]) {
+      expect(body).toContain(f);
+      const list = pins(`packages/host-prod/deploy/${f}`);
+      expect(list.size).toBeGreaterThan(10);
+      for (const v of list.values()) expect(v).toMatch(/^\d/);
+    }
+    expect(read("tools/arabic-tools-setup.sh"))
+      .toContain("arabic-tools-constraints.txt");
+    expect(body).toMatch(/^COPY .*arabic-tools-constraints\.txt/m);
+  });
+  it("keeps the three media requirement files agreeing with each other "
+    + "and with the full list", () => {
+    const all = pins("packages/host-prod/deploy/media-constraints.txt");
+    for (const f of ["tools/py", "packages/captions/py",
+      "packages/video-tools/py"]) {
+      for (const [name, v] of pins(`${f}/requirements.txt`)) {
+        const got = all.get(name.replace(/\[.*\]/, ""));
+        expect(got?.split("+")[0], `${f}: ${name}`).toBe(v);
+      }
+    }
+  });
+  it("uses processor-only torch, and no graphics card library", () => {
+    const setup = read("tools/arabic-tools-setup.sh");
+    expect(setup).toMatch(/download\.pytorch\.org\/whl\/cpu/);
+    expect(body).toMatch(/download\.pytorch\.org\/whl\/cpu/);
+    for (const f of ["tools/arabic-tools-constraints.txt",
+      "packages/host-prod/deploy/media-constraints.txt"]) {
+      expect([...pins(f).keys()].filter((n) => /^(nvidia|cuda)/.test(n)))
+        .toEqual([]);
+    }
+    expect(pins("packages/host-prod/deploy/media-constraints.txt")
+      .get("torch")).toMatch(/\+cpu$/);
+  });
+});
