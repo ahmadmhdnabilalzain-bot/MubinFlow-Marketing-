@@ -13,6 +13,7 @@ import { screenFaults } from './site-screen-checks.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { legalOf } from './site-legal.mjs';
 import { privacyFaults } from './site-privacy.mjs';
+import { screensItem } from './site-proof.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const flat = (t) => String(t).toLowerCase().replace(/\s+/g, ' ');
@@ -60,10 +61,20 @@ const held = (ban, rows) => {
   });
 };
 
+/** A page may name a product's screens only when proof covers them. */
+const unproved = (body, products) => {
+  const named = list(body.pages).flatMap((p) => list(p.screens)).join('\n');
+  const proof = JSON.stringify(body.audienceAndProof?.proof ?? []);
+  return products.filter((n) => named.includes(`${n} (`)
+    && !proof.includes(screensItem(n)))
+    .map((n) => `site-guard: the screens of ${n} have no proof row`);
+};
+
 function briefFaults(body, e) {
   const names = list(body.pages).map((p) => p.name);
   const about = (s) => list(body.pages).find((p) => p.name === s.page);
   return [...missing('page', e.pages, names.join(' | ')),
+    ...unproved(body, e.products),
     ...e.sections.filter((s) => !flat(JSON.stringify(about(s) ?? ''))
       .includes(flat(s.section))).map((s) => `site-guard: section "${
       s.section}" of ${s.page} is not in the document`),

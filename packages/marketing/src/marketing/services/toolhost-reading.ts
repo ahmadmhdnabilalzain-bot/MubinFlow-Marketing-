@@ -28,7 +28,7 @@ function facts(d: Doc) {
   const open = (e.ledger ?? []).filter((p) => p.state === "open");
   return { artifact: e.artifact, version: e.version, status: e.status,
     author: e.author, date: e.date, returns: e.returns ?? 0,
-    changed: e.changed ?? [],
+    changed: e.changed ?? [], builtFrom: e.builtFrom,
     reviews: e.reviews.map((r) => ({ by: r.by, verdict: r.verdict,
       ...(r.carried === undefined ? {} : { carriedFrom: r.carried }) })),
     openBlocking: open.filter((p) => p.kind === "blocking").length,
