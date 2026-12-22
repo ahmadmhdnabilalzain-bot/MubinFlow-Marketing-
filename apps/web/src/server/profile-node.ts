@@ -77,11 +77,16 @@ async function webText(url: string): Promise<string> {
       .filter(Boolean).join("\n\n") : "";
 }
 
+// their terms forbid reading them by machine: never opened
+const SOCIAL = new RegExp("^https?://([^/]*\\.)?(instagram|facebook|"
+  + "tiktok|snapchat|linkedin|youtube|twitter|x|wa)\\.(com|me)([/?#]|$)",
+"i");
+
 /** A page the client gave, read and filed as a document. A social
- * account's address is kept as their link, never read. */
+ * account's address stays in their words and is never opened. */
 export async function fileLink(h: ProfileHost, client: string,
   l: Parameters<NonNullable<MarketingDossierPort["link"]>>[1]) {
-  if (shutOut(l.url)) return;
+  if (SOCIAL.test(l.url) || shutOut(l.url)) return;
   const text = await (h.page ?? webText)(l.url).catch(() => "");
   await fileDocument(h.records, client, { name: l.url, kind: "link",
     ref: l.url, text, words: l.words, service: l.service, order: l.order,

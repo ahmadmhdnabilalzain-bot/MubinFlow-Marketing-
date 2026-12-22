@@ -188,6 +188,10 @@ export function marketingDossierChange(d: MarketingDossier, id: string,
   return dossier;
 }
 
+// a file or a page the client gave, by its id
+const fromDocument = (s: MarketingDossierSource, id: string) =>
+  (s.kind === "document" || s.kind === "link") && s.ref === id;
+
 /** Files a document. A newer copy that was read, under the same name
  * and for the same product, takes the older one's facts out of use. */
 export function marketingDossierDocument(d: MarketingDossier,
@@ -199,7 +203,7 @@ export function marketingDossierDocument(d: MarketingDossier,
     && x.product === product)) {
     old.removedAt = doc.at;
     for (const f of dossier.facts) {
-      if (f.source.kind === "document" && f.source.ref === old.id) {
+      if (fromDocument(f.source, old.id)) {
         f.replacedBy ??= doc.id;
       }
     }
@@ -220,7 +224,7 @@ export function marketingDossierDocumentRemove(d: MarketingDossier,
   for (const f of dossier.facts) {
     const all = [f.source, ...f.also ?? []];
     const [first, ...rest] = all.filter((s) =>
-      !(s.kind === "document" && s.ref === id));
+      !fromDocument(s, id));
     if (all.length === rest.length + (first ? 1 : 0)) continue;
     if (!first) {
       if (!f.removedAt) Object.assign(f, { removedAt: at, withDocument: id });
@@ -243,5 +247,5 @@ export function marketingDossierApproved(d: MarketingDossier,
 export const marketingDossierUncovered = (d: MarketingDossier) =>
   d.documents.filter((x) => !x.removedAt && (!x.sheet
     || !d.facts.some((f) => [f.source, ...f.also ?? []].some((s) =>
-      s.kind === "document" && s.ref === x.id))))
+      fromDocument(s, x.id)))))
     .map((x) => `${d.client}: the document "${x.name}" has no fact sheet`);
