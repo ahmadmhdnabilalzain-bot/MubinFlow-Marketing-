@@ -7,6 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
+import { idle } from "./idle";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
@@ -52,16 +53,6 @@ export type TickReport = {
 };
 
 type Slots = { free: number; active: Set<Promise<void>> };
-
-/** Waits `ms`, or until told to stop (also when already told). */
-function idle(ms: number, signal: AbortSignal): Promise<void> {
-  if (signal.aborted) return Promise.resolve();
-  return new Promise((done) => {
-    const t = setTimeout(done, ms);
-    signal.addEventListener("abort", () => { clearTimeout(t); done(); },
-      { once: true });
-  });
-}
 
 export function createService(o: ServiceOptions) {
   const settings = serviceSettings(o.settings);

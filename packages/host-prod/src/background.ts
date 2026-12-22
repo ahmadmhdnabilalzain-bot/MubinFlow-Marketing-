@@ -24,8 +24,10 @@ export async function serveBackground(h: ProdHost, signal: AbortSignal,
   const tickMs = o.tickMs ? { tickMs: o.tickMs } : {};
   await Promise.all([
     env["MARKETING_RUNNER"] === "off" ? undefined : guard("runner",
-      serveRunner(h, signal, { id: o.id, wiring: o.wiring, log,
-        ...tickMs })),
+      // a name of its own: with the worker's, one lease would let
+      // both halves run a client's job at the same time
+      serveRunner(h, signal, { id: `${o.id}-runner`, wiring: o.wiring,
+        log, ...tickMs })),
     env["MARKETING_WORKER"] === "off" ? undefined : guard("worker",
       serveWorker(h, signal, { id: o.id, log })),
   ]);
