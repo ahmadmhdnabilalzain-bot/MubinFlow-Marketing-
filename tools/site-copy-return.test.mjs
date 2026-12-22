@@ -76,3 +76,63 @@ test('a direction mark is not a word of the headline', () => {
   const h = 'MubinFlow يرتب تسويقكم';
   assert.deepEqual(headlineFaults(h, `# ‏${h}`), []);
 });
+
+const second = { ...POINT, id: 'p2', text: 'Contact: shorten it.' };
+const notChanged = (doc, id) => doc.envelope.openItems
+  .find((o) => o.item.startsWith(`Not changed for ${id}:`));
+
+/** `seats`, with some answers replaced. */
+function planted(over, route = ['/contact']) {
+  const s = seats(route);
+  const base = s.seat;
+  s.seat = async (spec) => (over[spec.step]
+    ? JSON.stringify(over[spec.step](spec.task, s.seen))
+    : base(spec));
+  return s;
+}
+const asWas = (task) => JSON.parse(task.split('[PREVIOUS]\n')[1]
+  .split('\n[END PREVIOUS]')[0]);
+
+test('two points on one page reach one writer call', async () => {
+  const v1 = await first();
+  const routes = ['p1', 'p2'].map((point) =>
+    ({ point, parts: ['/contact'] }));
+  const s = planted({ 'route-v2': () => ({ routes }) });
+  const before = returned(v1);
+  before.envelope.ledger = [POINT, second];
+  await returnedCopy(ORDER, FACTS, before, s);
+  assert.match(s.seen.tasks['revise-contact-v2'], /p1: .*\n- p2: /);
+});
+
+test('a point the writer ignores is told as not changed', async () => {
+  const v1 = await first();
+  const s = planted({ 'revise-contact-v2': asWas });
+  const v2 = (await returnedCopy(ORDER, FACTS, returned(v1), s)).document;
+  assert.ok(notChanged(v2, 'p1'), JSON.stringify(v2.envelope.openItems));
+});
+
+test('a part nothing rewrites is no place for a point', async () => {
+  const v1 = await first();
+  for (const part of ['claimsList', 'legalChanges', '/no-such-page']) {
+    const same = () => ({ routes: [{ point: 'p1', parts: [part] }] });
+    const s = planted({ 'route-v2': same, 'route-v2-repair-1': same,
+      'route-v2-repair-2': same });
+    await assert.rejects(returnedCopy(ORDER, FACTS, returned(v1), s),
+      /route-v2: still wrong.*not listed/);
+  }
+});
+
+test('a run that dies halfway pays only for what is left', async () => {
+  const v1 = await first();
+  const s = planted({ 'gloss-v2': () => { throw new Error('died'); } });
+  await assert.rejects(returnedCopy(ORDER, FACTS, returned(v1), s), /died/);
+  const again = seats();
+  again.cacheDir = s.cacheDir;
+  const v2 = (await returnedCopy(ORDER, FACTS, returned(v1), again))
+    .document;
+  assert.deepEqual(again.seen.calls, ['gloss-v2']);
+  assert.deepEqual(again.seen.gated, []);
+  const whole = (await returnedCopy(ORDER, FACTS, returned(v1), seats()))
+    .document;
+  assert.deepEqual(v2.body, whole.body);
+});
