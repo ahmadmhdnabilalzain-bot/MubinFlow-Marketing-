@@ -1097,6 +1097,171 @@
         "waiting": "Waiting for you",
         "approved": "Approved"
       }
+    },
+    "launch": {
+      "access": {
+        "title": "Access to your Cloudflare account",
+        "lead": {
+          "1": "Your website goes into your own Cloudflare account.",
+          "2": "To put it there and update it, we need one access",
+          "3": "key with four permissions and nothing more."
+        },
+        "guideTitle": "How to make the access key",
+        "guide": {
+          "signIn": "Sign in to your own account at dash.cloudflare.com.",
+          "accountId": {
+            "1": "Open Workers & Pages once. Your Account ID",
+            "2": "is there, under Account Details. Copy it."
+          },
+          "tokens": {
+            "1": "Open My Profile, then API Tokens. Choose",
+            "2": "Create Token, then Create Custom Token."
+          },
+          "permissions": "Add these four permissions, exactly as written:",
+          "resources": {
+            "1": "Under Account Resources,",
+            "2": "include your own account only."
+          },
+          "copy": {
+            "1": "Create the token and copy it. Cloudflare",
+            "2": "shows it only once. Paste it below."
+          }
+        },
+        "endDate": {
+          "1": "If you set an end date on the token, we",
+          "2": "cannot update your website after that date."
+        },
+        "accountId": "Account ID",
+        "accountIdHint": "32 letters and numbers.",
+        "token": "Access token",
+        "tokenHint": "Paste it here only. It is not shown again.",
+        "safe": {
+          "1": "We keep the token encrypted, and this page never shows",
+          "2": "it. Never send it by chat or email. Before we accept",
+          "3": "it, we check that it opens each of the four parts."
+        },
+        "send": "Check and save access",
+        "held": "Access is held",
+        "givenOn": "Given on {date}.",
+        "replace": "Replace the access",
+        "remove": "Remove access",
+        "removeWarn": {
+          "1": "Your website stays online, but we cannot update it or go back",
+          "2": "to an earlier version until you give access again. Also delete",
+          "3": "the token in Cloudflare, under My Profile, API Tokens."
+        },
+        "removeConfirm": "Yes, remove access",
+        "removedOn": "Access removed on {date}.",
+        "ownerOnly": "Only the account owner can give or remove this access.",
+        "outcome": {
+          "saved": "Access checked and saved.",
+          "removed": "Access removed. We no longer hold the token.",
+          "account-id": {
+            "1": "That is not an Account ID. It is 32 letters and",
+            "2": "numbers, under Account Details in Workers & Pages."
+          },
+          "token-missing": "Paste the access token, with no spaces.",
+          "token-rejected": {
+            "1": "Cloudflare did not accept the token. It may have expired,",
+            "2": "or only part of it was copied. Nothing was changed."
+          },
+          "scope-too-narrow": {
+            "1": "The token is missing a permission. Add {rights} with",
+            "2": "Edit, then paste the token again. Nothing was changed."
+          },
+          "nothing-opens": {
+            "1": "The token opens none of the four parts of this account.",
+            "2": "Check the Account ID, that the token includes your",
+            "3": "account, and the four permissions. Nothing was changed."
+          },
+          "not-found": {
+            "1": "Cloudflare does not know that Account ID for this",
+            "2": "token. Check both and try again. Nothing was changed."
+          },
+          "rate-limited": {
+            "1": "Cloudflare asked us to wait. Try again",
+            "2": "a little later. Nothing was changed."
+          },
+          "host-error": {
+            "1": "Cloudflare had a problem just now.",
+            "2": "Try again. Nothing was changed."
+          },
+          "not-held": "No access is held.",
+          "other": {
+            "1": "We could not do that, and nothing was",
+            "2": "changed. Try again, or ask us for help."
+          }
+        }
+      },
+      "domain": {
+        "title": "Your domain",
+        "beforeApproval": {
+          "1": "After you approve your website, we set it up in your",
+          "2": "account. The steps for your domain then appear here."
+        },
+        "needAccess": {
+          "1": "Give access above first. We cannot",
+          "2": "set up your website without it."
+        },
+        "preparing": {
+          "1": "Your approval is in. The steps for your domain appear",
+          "2": "here once your website is set up in your account."
+        },
+        "state": {
+          "waiting": "Waiting for your record",
+          "seen": "Record seen",
+          "live": "Website live"
+        },
+        "done": "done",
+        "current": "now",
+        "next": {
+          "waiting": {
+            "1": "Make the changes below where you manage your domain. We",
+            "2": "check again by ourselves, so there is nothing to press. A",
+            "3": "change at a domain provider can take a while to be seen."
+          },
+          "seen": {
+            "1": "We can see your record. The website is not",
+            "2": "live yet: we call it live only after we have",
+            "3": "put it on your address and read it there."
+          },
+          "live": "Your website is live at your own address."
+        },
+        "signIn": {
+          "1": "Sign in to your {registrar} account yourself,",
+          "2": "open your domain and then its DNS settings."
+        },
+        "writeDown": "Write down what is there now before you change anything.",
+        "record": "Add or change this record:",
+        "type": "Type",
+        "name": "Name",
+        "value": "Value",
+        "nameHint": "Some providers want only www in the Name box.",
+        "forward": "Forward {bare} to the address below.",
+        "forwardTo": "Forward to",
+        "apexDns": {
+          "1": "{host} without www needs its DNS at Cloudflare.",
+          "2": "Add the domain to your Cloudflare account."
+        },
+        "apexCopy": {
+          "1": "Before you change name servers, copy every record you",
+          "2": "have now to Cloudflare, the mail records above all."
+        },
+        "apexRecord": "Then add this record at Cloudflare:",
+        "mail": {
+          "1": "Leave the mail records (MX, SPF, DKIM, DMARC) as they",
+          "2": "are, and do not turn on Email Routing: it replaces them."
+        },
+        "never": {
+          "1": "Do not change the owner, contacts or transfer settings.",
+          "2": "Never send us your registrar password or code."
+        },
+        "used": "The record used",
+        "checked": "Last checked: {time}",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Select and copy"
+      }
     }
   },
   "services": {

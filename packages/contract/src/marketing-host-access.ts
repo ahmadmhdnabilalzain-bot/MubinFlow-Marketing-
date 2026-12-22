@@ -1,0 +1,47 @@
+// The client's own host access for the launch of their site, and where
+// their domain stands. The access record holds a pointer into the
+// Secrets port, never the token; the domain record is what the launch
+// last read, so the client's page shows facts and no guess.
+import { z } from "zod";
+import { Timestamp, text } from "./primitives";
+import { MarketingClientId, MarketingSecretRef } from
+  "./marketing-product-ids";
+import { MarketingJobNumber } from "./marketing-product-job";
+
+/** A Cloudflare account ID: 32 hex characters. */
+export const MARKETING_ACCOUNT_ID = /^[0-9a-f]{32}$/i;
+
+/** One record for each job, replaced when the client gives new access
+ * or removes it. Held: `secretRef` is set. Removed: `removedAt` is. */
+export const MarketingHostAccess = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  accountId: z.string().regex(MARKETING_ACCOUNT_ID),
+  secretRef: MarketingSecretRef.optional(),
+  givenAt: Timestamp,
+  removedAt: Timestamp.optional(),
+  by: z.strictObject({ kind: z.literal("client"), id: text(1, 80) }),
+}).superRefine((a, ctx) => {
+  if ((a.secretRef === undefined) !== (a.removedAt !== undefined)) {
+    ctx.addIssue({ code: "custom", path: ["secretRef"],
+      message: "access is held with its pointer, or removed" });
+  }
+});
+export type MarketingHostAccess = z.infer<typeof MarketingHostAccess>;
+
+export const MARKETING_DOMAIN_STATES = ["waiting", "seen", "live"] as const;
+
+/** Where the client's domain stands. `target` is the address their DNS
+ * record points to. Waiting: the record is not seen yet. Seen: the
+ * host sees it and the site is not yet switched on. Live: it is. */
+export const MarketingLaunchDomain = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  state: z.enum(MARKETING_DOMAIN_STATES),
+  /** The address the site was built for, such as `www.example.ae`. */
+  host: text(3, 253),
+  target: text(3, 253),
+  /** When the launch last asked the host about the domain. */
+  checkedAt: Timestamp,
+});
+export type MarketingLaunchDomain = z.infer<typeof MarketingLaunchDomain>;

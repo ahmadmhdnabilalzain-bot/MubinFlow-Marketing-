@@ -19,6 +19,7 @@ import { buildMatchStep } from './build-match-step.mjs';
 import { CARDS } from './card-deps.mjs';
 import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
 import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
+import { launchView } from './site-launch-view.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -145,6 +146,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
     takeClientActs(files[id], await picks.acts(c,
       jobNumberOf(files[id], id)));
   };
+  /** Where the domain stands goes back to the client's page. */
+  const reportDomain = async (c, id) => {
+    const view = launchView(readJson(files[id]));
+    if (view) await picks?.report?.(c, jobNumberOf(files[id], id), view);
+  };
   return {
     orders: async () => Object.keys(files),
     state: async (c, id) => {
@@ -153,6 +159,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
       await takeActs(c, id);
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
+      await reportDomain(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
         : standing(readJson(files[id]));
     },
@@ -166,8 +173,10 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);
       if (LAUNCH_STEPS.includes(step)) {
-        return siteLaunchStep({ file: files[id], step, jobNumber,
-          deps: makers[LAUNCH] });
+        const done = await siteLaunchStep({ file: files[id], step,
+          jobNumber, deps: makers[LAUNCH] });
+        await reportDomain(c, id);
+        return done;
       }
       if (isCardStep(readJson(files[id]), step)) {
         return runCardStep(step, { file: files[id], deps: makers[CARDS],

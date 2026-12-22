@@ -72,7 +72,8 @@ const GATED = ['signup.checkout', 'signup.hosted', 'me.job',
 const LISTED = ['me.jobProgress', 'me.figures.posts',
   'me.questions.groups', 'me.money.line', 'me.waiting.otherTitle',
   'titles', 'me.plan.yours', 'me.plan.perPackage', 'me.chat.agent',
-  'me.chat.you', 'me.chat.attach', 'me.figures.heroPath'];
+  'me.chat.you', 'me.chat.attach', 'me.figures.heroPath',
+  'me.launch'];
 
 function appSection() {
   const dir = 'apps/web/src/messages/';
