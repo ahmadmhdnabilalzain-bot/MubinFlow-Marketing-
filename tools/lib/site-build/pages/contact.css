@@ -31,6 +31,6 @@ border:1px solid var(--lit);color:var(--ink)}
 .sec p.ct-state,p.ct-state{color:var(--ink)}
 @media(min-width:64rem){
 .ct{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:6vw;
-padding:10dvh 6vw 8rem;align-items:start}
+padding:10dvh max(1.25rem,50% - 38rem) 8rem;align-items:start}
 .ct-form{padding:2.5rem}
 }
