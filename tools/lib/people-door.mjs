@@ -8,23 +8,14 @@ import { changeTask, FACELESS, momentTask, unbanned, writeTask } from
   './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
-import { craftMap } from './craft-handover.mjs';
 import { adultsOnly } from './people-age.mjs';
+import { enlarge, pictureFor } from './people-size.mjs';
 import { judgePeople } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
 
 const here = new URL('../../', import.meta.url);
 /** The model for a kind of picture, from the one table (4zm). */
-/** `need` is the final's largest use, { width, height } in pixels: a
- * picture is never enlarged to fill it. */
-export function pictureModel(kind, need) {
-  const row = craftMap().pictureModels[kind];
-  const pixels = need ? need.width * need.height : 0;
-  if (!row.coversPixels || pixels <= row.coversPixels) return row.model;
-  if (pixels > row.largerUpToPixels) throw new Error(
-    `no picture model makes ${need.width}x${need.height} without enlarging`);
-  return row.larger;
-}
+export const pictureModel = (kind, need) => pictureFor(kind, need).model;
 export const SIZES = { draft: '1K', final: '2K' };
 export const MODELS = {
   nano_banana_3: { make: 'google/nano-banana-3',
@@ -100,8 +91,10 @@ async function takeOf(o, { task, uploads, people = true, role = ROLES }) {
       ? role.replace('Image 1', '@Image1').replace('image 2', '@Image2')
       : role;
     const prompt = tagged && uploads.length ? `${tagged}${words}` : words;
-    sent = { prompt, size: SIZES[stage], model, planId };
-    const got = await renderPeople({ model, size: SIZES[stage], prompt,
+    const size = stage === 'final' ? o.finalSize ?? SIZES.final
+      : SIZES[stage];
+    sent = { prompt, size, model, planId };
+    const got = await renderPeople({ model, size, prompt,
       ratio, uploads, step: `social-people-${stage}`,
       planId: planId ?? o.planId, job, d });
     return { content: got.bytes, files: [{ name: 'picture.png',
@@ -109,8 +102,10 @@ async function takeOf(o, { task, uploads, people = true, role = ROLES }) {
     model, route: 'fal' };
   } });
   if (r.held) throw new Error('review held (4ts): the frame is a stand-in');
+  const big = o.enlarge && { bytes: enlarge(r.content, o.enlarge),
+    enlarged: { ...o.enlarge, from: sent.size, by: 'lanczos' } };
   return { ...sent, bytes: r.content, costUsd: r.costUsd,
-    loop: r.record };
+    loop: r.record, ...big };
 }
 
 async function judgeOf(o, bytes, more = {}) {
@@ -191,9 +186,10 @@ export async function personOf(o, character, scene = '') {
 
 /** `{ make, edit, person }` for `makePeopleSet`. `d` replaces the
  * network (`media`, `run`, `http`), the seat (`ask`) and the judge. */
-export function falDoor({ job, dir, planId, need,
-  model = pictureModel('people', need), ...d }) {
-  const o = { job, dir, planId, model, d };
+export function falDoor({ job, dir, planId, need, model, ...d }) {
+  const p = pictureFor('people', need);
+  const o = { job, dir, planId, d, model: model ?? p.model,
+    finalSize: p.size, enlarge: p.enlarge };
   return {
     make: async ({ prompt, ratio }) => peopleShot({ ...o, ratio },
       { prompt }),
