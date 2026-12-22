@@ -25,6 +25,8 @@ text-wrap:balance}
 .sc .st-card{aspect-ratio:16/10;padding:8px;border-radius:16px;
 border:1px solid var(--lit);display:flex;flex-direction:column;
 background:linear-gradient(160deg,#3a4452,#232b36 45%,#10151c)}
+/* the hardening wraps each picture: the image stays the flex child */
+.sc .st-card picture{display:contents}
 .sc .st-card img{border-radius:8px;flex:1;min-block-size:0}
 .sc figcaption{padding:.5rem .25rem 0;color:var(--ink);font-size:1rem;
 line-height:1.7}
@@ -87,7 +89,8 @@ animation-timeline:--scene;animation-range:entry 40% contain 20%}
 }
 }
 @keyframes forward{
-from{opacity:0;transform:translateX(16%) scale(.86) rotateY(-16deg)}
+from{opacity:0;transform:translateX(16%) scale(.86)
+rotateY(var(--turn,-16deg)) translateY(var(--lift,0))}
 40%{opacity:1}
 to{opacity:1;transform:none}}
 @keyframes light-out{from{transform:none}to{transform:translateX(40%)}}

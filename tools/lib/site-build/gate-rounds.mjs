@@ -75,10 +75,11 @@ async function repair(state, plan, faults, round, c, deps) {
 
 /** The flow's own SEO and GEO page gates (4tc), by page file, so a
  * refusal is met here and not after the record is filed. */
-function seoFaults(dir, origin) {
+function seoFaults(dir, { origin, signedScreen }) {
   const out = new Map();
   if (!origin) return out;
-  for (const p of checkSeoGeoDir(dir, { origin, level: 'page' }).problems) {
+  for (const p of checkSeoGeoDir(dir, { origin, level: 'page',
+    config: { signedScreen } }).problems) {
     const at = new URL(p.where, origin).pathname.replace(/^\//, '');
     const file = /(^|\/)$/.test(at) ? `${at}index.html` : at;
     out.set(file, [...(out.get(file) ?? []), `seo ${p.gate}: ${p.message}`]);
@@ -98,7 +99,7 @@ async function composed(state, plan, d) {
   }
   const files = siteFileFaults(d.out);
   if (files.length) faults = new Map([['index.html', files]]);
-  for (const [f, l] of seoFaults(d.out, state.ctx.origin)) {
+  for (const [f, l] of seoFaults(d.out, state.ctx)) {
     faults.set(f, [...(faults.get(f) ?? []), ...l]);
   }
   return { faults, lab };

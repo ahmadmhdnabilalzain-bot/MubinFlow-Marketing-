@@ -23,7 +23,7 @@ async function writeOne(t, ctx, check) {
   const html = renderPage(t.page, t.lang, ctx.plans[t.page.key], ctx);
   // the client's legal text is carried as it is: the wording gates are
   // for our words, and the page's own frame is gated on every other page
-  const bad = t.page.legal ? [] : check(html);
+  const bad = t.page.legal ? [] : check(html, ctx.signedScreen);
   if (bad.length) return bad;
   const runtime = `mf-${t.file.replace('.html', '').replace('/', '-')}.js`;
   const built = await assemble(html, { dir: ctx.out, files: ctx.files,

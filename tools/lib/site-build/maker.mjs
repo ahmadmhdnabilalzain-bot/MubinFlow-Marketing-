@@ -17,6 +17,7 @@ import { gateRounds } from './gate-rounds.mjs';
 import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
+import { signedScreenOf } from '../signed-screen.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -115,7 +116,8 @@ export async function buildSite(d) {
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
-      assets: d.order.screenAssets }) };
+      assets: d.order.screenAssets }),
+    signedScreen: signedScreenOf(d.concept, copy.firstScreen) };
   if (base.first) base.screens = await cropScreens(d.out, base.screens,
     base.first.groups.flatMap((g) => g.screens));
   const bad = [...linkFaults(base),

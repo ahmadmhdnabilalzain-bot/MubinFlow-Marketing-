@@ -2,6 +2,7 @@
 // check on a writer's output: Markdown (# and ##) or HTML (h1, h2). The
 // same 40 to 60 words the site gate `bluf` enforces on a built page.
 import { readSeoPage, words } from './seo-geo-page.mjs';
+import { isSignedScreen } from './signed-screen.mjs';
 
 export const BLOCK = [40, 60];
 // The first screen of a landing page (4qj) is exempt: a headline of 4 to
@@ -45,8 +46,11 @@ function markdownFaults(text) {
   return out;
 }
 
-function htmlFaults(html, exempt) {
-  return readSeoPage(html).headings.flatMap((h, i) => {
+function htmlFaults(html, exempt, signed) {
+  const all = readSeoPage(html).headings;
+  const home = /<body[^>]*class="p-home"/.test(html);
+  return all.flatMap((h, i) => {
+    if (i === 0 && home && isSignedScreen(all, signed)) return [];
     if (exempt && i === 0 && h.level === 1 && h.answer !== null
       && isFirstScreen(h.text, h.answer)) return [];
     const label = `h${h.level} "${h.text.slice(0, 40)}"`;
@@ -59,8 +63,8 @@ function htmlFaults(html, exempt) {
 /** Faults of a written text, [] when every H1 and H2 has its block.
  * `exemptFirst` false: the first screen is not exempt either, as the
  * site gate `bluf` reads a built page (the website maker uses it). */
-export function answerBlockFaults(text, exemptFirst = true) {
+export function answerBlockFaults(text, exemptFirst = true, signed) {
   const s = String(text ?? '');
-  return /<h[12]\b/i.test(s) ? htmlFaults(s, exemptFirst)
+  return /<h[12]\b/i.test(s) ? htmlFaults(s, exemptFirst, signed)
     : markdownFaults(s);
 }

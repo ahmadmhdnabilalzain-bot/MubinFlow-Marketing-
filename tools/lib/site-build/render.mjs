@@ -122,6 +122,9 @@ function body(page, lang, plan, ctx) {
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
       links: ctx.first.groups.map((g) => linkOf(g.to, lang, ctx) ?? '') };
+    // each product's own page, where the brief has one
+    p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en
+      .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
     return [stageHero(doc.lead, p), stageWhat(doc.sections, p),
       stageScenes(doc.sections, p), stageClose(p)].join('\n');
   }

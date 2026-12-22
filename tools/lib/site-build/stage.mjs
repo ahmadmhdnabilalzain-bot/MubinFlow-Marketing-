@@ -17,6 +17,13 @@ export function stageFaults(first, languages) {
           i + 1} has no ${lang} "${k}"`);
       }
     }
+    // where the copy gives turn lines, every screen has its own
+    for (const id of (g.lines && g.screens) || []) {
+      for (const lang of languages) {
+        if (!g.lines[id]?.[lang]) out.push(`website-copy home: screen ${
+          id} has no ${lang} turn line`);
+      }
+    }
     if (!g.screens?.length || !g.to) out.push(`website-copy home: `
       + `firstScreen group ${i + 1} needs "screens" and "to"`);
   });
