@@ -6,6 +6,15 @@ import { serve } from '../../tools/lib/site-qa-serve.mjs';
 
 const [build, dir] = process.argv.slice(2);
 
+async function walk() {
+  for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
+    scrollTo(0, y);
+    await new Promise((r) => setTimeout(r, 60));
+  }
+  scrollTo(0, 0);
+  await Promise.all([...document.images].map((i) => i.decode()
+    .catch(() => {})));
+}
 // the tallest run of the page, as a share of the screen, with no words,
 // picture or control in it: above 0.4 it reads as an empty band
 function emptiest() {
@@ -14,6 +23,14 @@ function emptiest() {
     .map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0)
     .map((r) => [r.top + scrollY, r.bottom + scrollY])
     .sort((a, b) => a[0] - b[0]);
+  // a held scene fills the screen for its whole length
+  for (const s of document.querySelectorAll('.sc')) {
+    if (getComputedStyle(s.firstElementChild).position === 'sticky') {
+      const r = s.getBoundingClientRect();
+      boxes.push([r.top + scrollY, r.bottom + scrollY]);
+    }
+  }
+  boxes.sort((a, b) => a[0] - b[0]);
   let end = 0;
   let gap = 0;
   for (const [top, bottom] of boxes) {
@@ -54,6 +71,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     await page.goto(`${site.origin}/${lang}/`, { waitUntil: 'networkidle' });
     await page.screenshot({ path: `${dir}/first-screen-${lang}-${w}.jpg`,
       type: 'jpeg', quality: 72 });
+    // lazy pictures load as the page is walked
+    await page.evaluate(walk);
     await page.screenshot({ path: `${dir}/whole-${lang}-${w}.jpg`,
       type: 'jpeg', quality: 50, fullPage: true });
     const wide = await page.evaluate(() => document.documentElement

@@ -6,15 +6,16 @@ import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
 import { legalBody } from './legal.mjs';
-import { stageClose, stageHero, stageTurns, stageWhat }
-  from './stage.mjs';
+import { stageHero } from './stage.mjs';
+import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
   'base.css');
-const STAGE = path.join(path.dirname(BASE), 'stage.css');
+const STAGE = ['stage.css', 'scenes.css'].map((f) =>
+  path.join(path.dirname(BASE), f));
 const other = (lang) => (lang === 'en' ? 'ar' : 'en');
 
 /** The page the contact form sits on: the brief's contact page. */
@@ -124,8 +125,8 @@ function body(page, lang, plan, ctx) {
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
       links: ctx.first.groups.map((g) => linkOf(g.to, lang, ctx) ?? '') };
-    return [stageHero(doc.lead, p), stageWhat(doc.sections), stageTurns(p),
-      stageClose(p)].join('\n');
+    return [stageHero(doc.lead, p), stageWhat(doc.sections, p),
+      stageScenes(doc.sections, p), stageClose(p)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
     screen: screen(plan.heroScreen) })];
@@ -160,7 +161,8 @@ export function renderPage(page, lang, plan, ctx) {
   const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
   const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
-    page.key === 'home' && ctx.first ? fs.readFileSync(STAGE, 'utf8') : '',
+    ...(page.key === 'home' && ctx.first
+      ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
     ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
     .filter(Boolean).join('\n');

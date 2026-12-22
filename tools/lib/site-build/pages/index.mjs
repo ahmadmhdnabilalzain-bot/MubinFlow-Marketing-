@@ -10,8 +10,9 @@ const css = (name) => fs.readFileSync(new URL(name, import.meta.url),
 /** The home page's scroll motion, taken from its own stylesheet so there
  * is one motion and no copy of it. */
 export function homeMotion() {
-  const found = /@keyframes forward \{[\s\S]*?\n\}/.exec(css('../stage.css'));
-  if (!found) throw new Error('stage.css holds no "forward" motion');
+  const found = /@keyframes forward\s*\{[\s\S]*?\}\s*\}/
+    .exec(css('../scenes.css'));
+  if (!found) throw new Error('scenes.css holds no "forward" motion');
   return found[0];
 }
 

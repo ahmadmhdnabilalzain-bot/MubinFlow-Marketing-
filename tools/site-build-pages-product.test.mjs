@@ -165,7 +165,8 @@ test('scenes use the home page motion, with no second one', () => {
 });
 
 test('the home motion is read from the home stylesheet', () => {
-  assert.match(homeMotion(), /^@keyframes forward \{[\s\S]*transform: none/);
+  assert.match(homeMotion(), /^@keyframes forward[^{]*\{/);
+  assert.match(homeMotion(), /transform:\s*none\}\s*\}$/);
 });
 
 test('a scene is not a scroll box, or its motion never runs', () => {
