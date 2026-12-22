@@ -29,7 +29,7 @@ const CRAFT = `The bar is the work of the best global technology brands:
 one idea a frame, very large type, generous empty space, a strict grid,
 the accent colour used once. The product is shown as the real screen,
 cropped to the few cards that prove the headline, large enough to read
-on a phone (a phone screen's crop reads best),  never
+on a phone, never
 in a fake device. It must show the very thing the frame's words name: a
 phrase about quick actions needs the quick actions in the crop. Take the
 full width of a card, and as many cards as the space holds. In a carousel

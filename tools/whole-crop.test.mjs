@@ -69,7 +69,7 @@ test('the box takes the shape of the whole cards and keeps its top',
 test('a box too shallow for the whole cards goes back with the shape',
   async () => {
     const r = await wholeScreens(frame([0.05, 0.09, 0.9, 0.2], { x: 72,
-      y: 600, w: 936, h: 120 }), screens, 'en');
+      y: 600, w: 936, h: 90 }), screens, 'en');
     assert.match(r.faults.join(), /give a box of that shape, about 936 x/);
   });
 

@@ -3,63 +3,63 @@
     "id": "broker-home",
     "file": "broker-home.png",
     "title": "Broker home",
-    "shows": "Policies in force, renewals due in 15, 30 and 45 days, and what needs attention, one card each (leave out the card that names VAT).",
+    "shows": "Policies in force, renewals due, what needs attention.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "broker-insurance",
     "file": "broker-insurance.png",
     "title": "Premiums",
-    "shows": "Premium invoices, one row each: number, client, policy, amount and status.",
+    "shows": "Premium invoices: client, policy, amount, status.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "broker-quotes",
     "file": "broker-quotes.png",
     "title": "Quotations",
-    "shows": "Two motor quotations shared with their clients, each with its date and amount, under New quotation and the counts of open, waiting and accepted.",
+    "shows": "Two quotations shared with clients: date, amount.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "broker-renewals",
     "file": "broker-renewals.png",
     "title": "Renewals desk",
-    "shows": "Renewals grouped by the days left, a card for 45, 30, 15 and 46 to 90 days, then the reminders already out.",
+    "shows": "Renewals by days left, 45 to 15, and reminders.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "broker-commission",
     "file": "broker-commission.png",
     "title": "Commission",
-    "shows": "Commission from each insurer: expected, on the statement, the difference and the open lines.",
+    "shows": "Commission by insurer: expected, stated, gap.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "client-home",
     "file": "client-home.png",
     "title": "Client home",
-    "shows": "A client's own app: policies in force, payments due and open claims, then quick actions (start a claim, pay, get a new quote, find a hospital).",
+    "shows": "A client's app: cover, claims and quick actions.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "client-claims",
     "file": "client-claims.png",
     "title": "Client claims",
-    "shows": "A client starts a claim by what happened, and sees a filed claim being reviewed.",
+    "shows": "Start a claim, and a filed one being reviewed.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "company-fleet",
     "file": "company-fleet.png",
     "title": "Company fleet",
-    "shows": "A company's vehicles with their registration dates and certificates.",
+    "shows": "A company's vehicles, dates and certificates.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "company-medical",
     "file": "company-medical.png",
     "title": "Group medical",
-    "shows": "A company's group medical members with their status and e-cards.",
+    "shows": "Group medical members: status and e-cards.",
     "label": "Example: demo with fictional data"
   }
 ]

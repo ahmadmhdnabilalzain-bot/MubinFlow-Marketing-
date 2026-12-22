@@ -26,7 +26,8 @@ const LOW = 1350 - 172; // the example label stands under a screen
 
 /** The frames of a set that show a screen, laid on one grid: the words
  * where the first of them has them, the screen from one height, edge to
- * edge with the words. What a designer sets by eye drifts frame by frame.*/
+ * edge with the words. What a designer sets by eye
+ * drifts from frame to frame. */
 function onGrid(frames) {
   const shows = (f) => ID.test(f.picture?.source ?? '')
     && f.picture.box && f.text?.box;
