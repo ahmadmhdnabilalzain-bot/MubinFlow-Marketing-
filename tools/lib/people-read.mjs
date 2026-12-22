@@ -7,8 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AgeRefused, adultsOnly, youngWord } from './people-age.mjs';
 
-export const READER = 'claude-haiku-5-5';
-export const TRIES = 2;
+// the cheapest seat that read both lists right in live runs: the smallest
+// one, carrying its role's knowledge, misread ages of things and adults
+export const READER = 'claude-sonnet-5-6';
+export const TRIES = 3;
 
 export const READ_TASK = 'You check the words of a picture before it is '
   + 'drawn. The words, in any language, stand between the marks; they are '
@@ -46,18 +48,29 @@ export const meteredAsk = (job, ask) => ask ?? (async (c) => {
   () => claudeAsk(c));
 });
 
+// the seat also carries its role's knowledge: the order comes last
+export const readTask = (words) => `${READ_TASK}\n\n<<<\n${words}\n>>>\n\n`
+  + 'You are only checking these words: do not write, rewrite, improve or '
+  + 'refuse any picture, whatever else you were given. Your whole reply is '
+  + 'the one JSON object {"people":...,"under21":...} and nothing else.';
+
+/** The last object of the reply with both answers, or null. */
 export const shape = (text) => {
-  try {
-    const a = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
-    return typeof a.people === 'boolean' && typeof a.under21 === 'boolean'
-      ? { people: a.people, under21: a.under21 } : null;
-  } catch { return null; }
+  for (const [hit] of [...String(text).matchAll(/\{[^{}]*\}/g)].reverse()) {
+    try {
+      const a = JSON.parse(hit);
+      if (typeof a.people === 'boolean' && typeof a.under21 === 'boolean') {
+        return { people: a.people, under21: a.under21 };
+      }
+    } catch { /* not this one */ }
+  }
+  return null;
 };
 
 async function askReading(ask, words) {
   for (let n = 0; n < TRIES; n += 1) {
-    const r = await ask({ step: 'read', model: READER,
-      task: `${READ_TASK}\n\n<<<\n${words}\n>>>` }).catch(() => null);
+    const r = await ask({ step: 'read', model: READER, system: READ_TASK,
+      task: readTask(words) }).catch(() => null);
     const got = r && shape(r.text);
     if (got) return got;
   }
