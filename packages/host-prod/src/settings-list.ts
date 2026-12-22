@@ -48,6 +48,7 @@ const HOST = rows("optional", [
     "the Arabic check uses python3, and fails without CAMeL"],
   ["CAMELTOOLS_DATA", "CAMeL's data folder", "CAMeL has no data"],
   ["LANGUAGETOOL_PORT", "port of LanguageTool on this machine", "8081"],
+  ["ARABIC_CAMEL_AT_ONCE", "Arabic word checks run at once", "1"],
   ["LANGUAGETOOL_HEAP_MB", "memory limit of LanguageTool", "768 MB"],
   ["MARKETING_BUILDS_DIR", "folder of the built sites",
     "no live check and no zip delivery"],

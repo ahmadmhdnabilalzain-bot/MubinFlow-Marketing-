@@ -1,11 +1,16 @@
 // Every outside program and Python package a live order needs, with a
 // probe for each. A host that lacks one says so by name and the order
 // waits; build-machine-ready --all prints the list.
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { languageToolAnswers } from './languagetool-server.mjs';
 
-const ran = (cmd, args) => spawnSync(cmd, args, { stdio: 'ignore',
-  timeout: 60_000 }).status === 0;
+// beside the process, never in its way: a host keeps answering while a
+// package that takes seconds to load is asked for
+const ran = (cmd, args) => new Promise((done) => {
+  const child = spawn(cmd, args, { stdio: 'ignore', timeout: 60_000 });
+  child.on('error', () => done(false));
+  child.on('exit', (code) => done(code === 0));
+});
 const py = (env, name, modules) => [env[name] ?? 'python3',
   ['-c', `import ${modules}`]];
 const WEB = ['website'];

@@ -64,7 +64,7 @@ export async function runTools(lines) {
   const cleared = loadCleared();
   const hs = checkLines(lines.map((l) => ({ id: l.id, ar: l.ar })));
   const lt = await gate.marketingRunLanguageTool(lines);
-  const cm = gate.marketingRunCamel(lines, ["--dialect-uae"]);
+  const cm = await gate.marketingRunCamel(lines, ["--dialect-uae"]);
   const raw = [
     ...hs.findings.map((f) => ({ tool: "hunspell", line: f.line,
       excerpt: f.excerpt, message: `${f.rule}: ${f.message}`,
