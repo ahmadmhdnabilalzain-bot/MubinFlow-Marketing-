@@ -101,13 +101,19 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     }
     raf = requestAnimationFrame(tick);
   };
+  let inView = true;
   const onVisible = (): void => {
-    const hidden = document.visibilityState === "hidden";
+    const hidden = document.visibilityState === "hidden" || !inView;
     budget.setHidden(hidden);
     cancelAnimationFrame(raf);
     if (!hidden && state.mode === "shader" && !stopped)
       raf = requestAnimationFrame(tick);
   };
+  const watch = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver((es) => {
+      const next = es[es.length - 1]?.isIntersecting ?? inView;
+      if (next !== inView) { inView = next; onVisible(); }
+    }) : null;
   if (choice.mode === "static") still();
   else {
     const host = canvas.parentElement;
@@ -115,11 +121,13 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
       feed = createPointerFeed(host,
         () => canvas.getBoundingClientRect(), opts.pointer);
     document.addEventListener("visibilitychange", onVisible);
+    watch?.observe(canvas);
     raf = requestAnimationFrame(tick);
   }
   const stop = (): void => {
     stopped = true; cancelAnimationFrame(raf);
     document.removeEventListener("visibilitychange", onVisible);
+    watch?.disconnect();
     feed?.dispose(); feed = null;
   };
   return {

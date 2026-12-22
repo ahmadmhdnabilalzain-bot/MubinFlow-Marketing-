@@ -35,7 +35,7 @@ var(--mf-hl);}
 .mf-cmd-h{font-size:.75rem;font-weight:700;letter-spacing:.04em;
 text-transform:uppercase;color:var(--mf-fg-2);padding:6px 12px;}
 .mf-root[lang="ar"] .mf-cmd-h{letter-spacing:0;text-transform:none;
-font-size:.875rem;}
+font-size:1rem;}
 .mf-command ul{display:grid;gap:2px;}
 .mf-command li a{display:flex;align-items:center;gap:12px;
 min-block-size:var(--mf-target);padding:8px 12px;text-decoration:none;

@@ -161,18 +161,63 @@ test('ar-viewer: a plain model of the order is placed, the viewer is '
 
 test('ar-viewer: a model that needs a decoder, AR words in the mount, a '
   + 'blank alt, a missing model are each refused in words', async () => {
-  const o = order({ 'p.glb': glb(), 'm.glb': glb(['EXT_meshopt_compression']),
+  const o = order({ 'p.glb': glb(), 'm.glb': glb(['KHR_texture_basisu']),
     'poster.png': Buffer.alloc(900, 1) });
   const t = (props, inner = '<img src="poster.png" alt="x">') => said(
     mount('ar-viewer', { poster: 'poster.png', alt: 'A bottle', ...props },
       inner), o);
-  assert.match(await t({ src: 'm.glb' }), /needs a decoder \(EXT_meshopt/);
+  assert.match(await t({ src: 'm.glb' }),
+    /needs a decoder \(KHR_texture_basisu/);
   assert.match(await t({ src: 'p.glb' }, '<p>See it in your space</p>'),
     /must not speak of AR/);
   assert.match(await t({ src: 'p.glb', alt: ' ' }), /"alt" must say/);
   assert.match(await t({ src: 'gone.glb' }), /must be a file of this order/);
   assert.equal(await t({ src: 'p.glb' }), undefined);
 });
+
+for (const compression of ['meshopt', 'draco']) {
+  test(`ar-viewer: a ${compression} model is unpacked, then placed`,
+    async () => {
+      const ap = await import('../packages/asset-pipe/src/index.ts');
+      const made = await ap.optimise(await ap.exportGlb(ap.makeBottle()),
+        { compression, textures: 'none' });
+      const o = order({ 'm.glb': Buffer.from(made.glb),
+        'poster.png': Buffer.alloc(900, 1) });
+      const r = await run(mount('ar-viewer', { src: 'm.glb',
+        poster: 'poster.png', alt: 'A bottle' },
+      '<img src="poster.png" alt="A bottle">'), o);
+      assert.equal(r.ok, true, String(r.faults));
+      const io = await ap.makeIO();
+      const doc = await io.readBinary(fs.readFileSync(
+        path.join(o.dir, 'm.glb')));
+      const used = doc.getRoot().listExtensionsUsed()
+        .map((e) => e.extensionName);
+      assert.deepEqual(used.filter((n) => /meshopt|draco/i.test(n)), []);
+      assert.ok(doc.getRoot().listMeshes().length > 0);
+    });
+}
+
+// the compressed bytes are destroyed, the glTF header stays readable
+const spoil = (glbBytes) => {
+  const out = Buffer.from(glbBytes);
+  out.fill(0xff, 20 + out.readUInt32LE(12) + 8);
+  return out;
+};
+
+for (const compression of ['meshopt', 'draco']) {
+  test(`ar-viewer: a ${compression} model that fails to decode is refused `
+    + 'and left as it was', async () => {
+    const ap = await import('../packages/asset-pipe/src/index.ts');
+    const made = await ap.optimise(await ap.exportGlb(ap.makeBottle()),
+      { compression, textures: 'none' });
+    const bytes = spoil(made.glb);
+    const o = order({ 'm.glb': bytes, 'poster.png': Buffer.alloc(900, 1) });
+    assert.match(await said(mount('ar-viewer', { src: 'm.glb',
+      poster: 'poster.png', alt: 'A bottle' },
+    '<img src="poster.png" alt="A bottle">'), o), /needs a decoder/);
+    assert.ok(fs.readFileSync(path.join(o.dir, 'm.glb')).equals(bytes));
+  });
+}
 
 const wavOf = (dir, name) => {
   const b = fs.readFileSync(path.join(dir, name));
