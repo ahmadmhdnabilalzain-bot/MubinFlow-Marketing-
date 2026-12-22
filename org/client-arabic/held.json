@@ -30,7 +30,7 @@
     "Your documents"
    ],
    "read": [
-    "Read: {n} points kept"
+    "Points kept: {n}"
    ],
    "unread": [
     "Not read yet"
@@ -72,7 +72,7 @@
     "From your comment, {day}"
    ],
    "from.client-page": [
-    "You changed this here, {day}"
+    "You wrote this here, {day}"
    ],
    "from.brief": [
     "From {ref}, {day}"
@@ -124,6 +124,36 @@
    ],
    "area.not-yet": [
     "Not ready yet"
+   ],
+   "add": [
+    "Add something"
+   ],
+   "addAbout": [
+    "What it is about"
+   ],
+   "also": [
+    "said {n} more time(s)"
+   ],
+   "both": [
+    "About {names}"
+   ],
+   "pages": [
+    "Pages: {n}"
+   ],
+   "full": [
+    "read in full"
+   ],
+   "partly": [
+    "Pages not read: {n}"
+   ],
+   "missed": [
+    "What was left out ({n})"
+   ],
+   "removeDocument": [
+    "Takes this out, with everything that came only from it."
+   ],
+   "removeAll": [
+    "Remove it all"
    ]
   },
   "app-start-social": {

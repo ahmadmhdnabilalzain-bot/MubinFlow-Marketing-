@@ -3,7 +3,8 @@
 // removes. Loaded by Node as it is (see `loadServer`), never bundled.
 import {
   marketingDossierChange, marketingDossierConfirm,
-  marketingDossierRemove, type MarketingDossier,
+  marketingDossierDocumentRemove, marketingDossierRemove,
+  type MarketingDossier, type MarketingDossierArea,
 } from "@payroll/contract";
 import type {
   MarketingDossierPort, MarketingIntakeReader, MarketingPorts,
@@ -108,21 +109,38 @@ export function profilePort(h: ProfileHost): MarketingDossierPort {
   };
 }
 
-export type ProfileAct = { kind: "remove" | "confirm"; id: string }
-  | { kind: "change"; id: string; say: string };
+export type ProfileAct =
+  | { kind: "remove" | "confirm" | "remove-document"; id: string }
+  | { kind: "change"; id: string; say: string }
+  | { kind: "add"; area: MarketingDossierArea; say: string;
+    product?: string | undefined };
+
+const done = (d: MarketingDossier, a: Exclude<ProfileAct,
+  { kind: "add" }>, at: string): MarketingDossier | null => {
+  if (a.kind === "remove") return marketingDossierRemove(d, a.id, at);
+  if (a.kind === "remove-document") {
+    return marketingDossierDocumentRemove(d, a.id, at);
+  }
+  return a.kind === "confirm" ? marketingDossierConfirm(d, a.id, at)
+    : marketingDossierChange(d, a.id, "say" in a ? a.say : "", at);
+};
 
 /** What the client does on their profile; false when there is no such
  * line. Only their own record is ever opened. */
 export async function profileAct(h: ProfileHost, client: string,
   a: ProfileAct, at = new Date().toISOString()): Promise<boolean> {
   await profileOf(h, client);
-  let done = false;
+  if (a.kind === "add") {
+    return (await remember(h.records, client, [{ area: a.area, say: a.say,
+      ...(a.product ? { product: a.product } : {}),
+      source: { kind: "client-page", ref: "your profile" } }], at))
+      .length > 0;
+  }
+  let changed = false;
   await changeDossier(h.records, client, (d) => {
-    const next = a.kind === "remove" ? marketingDossierRemove(d, a.id, at)
-      : a.kind === "confirm" ? marketingDossierConfirm(d, a.id, at)
-        : marketingDossierChange(d, a.id, "say" in a ? a.say : "", at);
-    done = next !== null;
+    const next = done(d, a, at);
+    changed = next !== null;
     return next;
   });
-  return done;
+  return changed;
 }

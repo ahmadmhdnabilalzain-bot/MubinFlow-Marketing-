@@ -145,6 +145,17 @@ export async function sheetOf({ ask, name, text, doc, kind, who,
   return out;
 }
 
+// how long it is, and what the reader says it could not read
+export function pagesOf(text) {
+  const t = String(text ?? '');
+  const marks = new Set([...t.matchAll(/^\[Page (\d+)[, ]/gm)].map((m) =>
+    m[1]));
+  const unread = [...t.matchAll(/^\[([^\]\n]*\bnot read\b[^\]\n]*)\]$/gm)]
+    .map((m) => m[1].slice(0, 400));
+  return { ...(marks.size ? { pages: marks.size } : {}),
+    ...(unread.length ? { unread } : {}) };
+}
+
 const hash = (b) => createHash('sha256').update(b).digest('hex');
 
 /** Files one document of a client with its sheet. `text` is the whole
@@ -160,7 +171,8 @@ export async function fileDocument(records, client, d, { ask, now } = {}) {
   if (before) return { document: before, added: [], lost: 0 };
   const base = { id, name: d.name.slice(0, 200), kind: d.kind ?? 'file',
     ref: d.ref ?? d.name, sha256, at, order: d.order ?? '',
-    service: d.service, ...(d.product ? { product: d.product } : {}) };
+    service: d.service, ...(d.product ? { product: d.product } : {}),
+    ...pagesOf(d.text) };
   let made = null;
   let why = d.text?.trim() ? '' : 'no text could be read from it';
   if (!why && !ask) why = 'no reader is connected to make its sheet';

@@ -92,6 +92,9 @@ export const MarketingDossierDocument = z.strictObject({
   service: text(1, 60),
   /** Absent: the document could not be read; `why` says so. */
   sheet: MarketingDossierSheet.optional(),
+  /** Its pages, and the reader's own notes of what it could not read. */
+  pages: z.number().int().min(1).optional(),
+  unread: z.array(text(1, 400)).optional(),
   why: text(1, 400).optional(),
   removedAt: Timestamp.optional(),
 });
