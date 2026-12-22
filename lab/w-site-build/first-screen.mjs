@@ -90,5 +90,5 @@ const ctx = { out, pages: [home, ...stubs], languages: ['en', 'ar'],
   plans: Object.fromEntries([home, ...stubs].map((p) => [p.key,
     { hero: 'type', heroScreen: null, sections: [], css: '' }])) };
 const faults = await composeSite(ctx, { pages: ctx.pages,
-  languages: ctx.languages }, { check: () => [], harden: false });
+  languages: ctx.languages }, { check: () => [] });
 console.log(JSON.stringify([...faults].filter(([, f]) => f.length)));
