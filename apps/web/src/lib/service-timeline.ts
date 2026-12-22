@@ -13,8 +13,8 @@ import {
  * or work that only follows a change (shown as "with us"). */
 export const OMITTED = {
   // videos are made one by one from approved scripts; a revision only
-  // follows a change
-  social: ["video", "revise"],
+  // follows a change; the campaign ideas are chosen on the month page
+  social: ["video", "revise", "direction"],
   logo: ["intake", "routes-more", "adjust", "fix", "revise",
     "kit-gates", "approval"],
   ads: ["running"],
