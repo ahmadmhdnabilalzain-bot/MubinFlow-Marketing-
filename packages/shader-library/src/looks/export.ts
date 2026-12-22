@@ -2,7 +2,8 @@
 // component or a Svelte component. Each carries the fragment shader and
 // the baked numbers of the chosen settings; no library, no request.
 // Shows the still first; draws live only with WebGL2, no reduced-motion
-// request and no low-power hint; pauses when hidden; cleans up.
+// request and no low-power hint; pauses when hidden or off screen;
+// cleans up.
 import { LOOK_VERTEX, LOOP_SECONDS, marketingLookFragment } from "./glsl";
 import { marketingLookSchema, marketingLookNormalise,
   type MarketingLookSettings } from "./schema";
@@ -18,6 +19,7 @@ const pascal = (s: string): string => s.split(/[^a-z0-9]+/i)
   .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 
 const MOUNT = `function mfLook(box, cfg) {
+  if (typeof IntersectionObserver !== "function") return () => {};
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator, con = nav.connection || {};
   const low = con.saveData || (nav.deviceMemory && nav.deviceMemory <= 2)
@@ -45,9 +47,9 @@ const MOUNT = `function mfLook(box, cfg) {
   gl.uniform1fv(u("u_s"), cfg.s); gl.uniform3fv(u("u_c"), cfg.c);
   gl.uniform3f(u("u_b"), ...cfg.b); gl.uniform1f(u("u_n"), cfg.n);
   gl.uniform1f(u("u_g"), cfg.g); gl.uniform1f(u("u_e"), cfg.e);
-  let mx = .5, my = .5, raf = 0, vis = true;
+  let mx = .5, my = .5, raf = 0, vis = true, seen = true;
   const draw = (t) => {
-    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1);
+    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(box.clientWidth * dpr));
     const h = Math.max(1, Math.round(box.clientHeight * dpr));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -64,16 +66,19 @@ const MOUNT = `function mfLook(box, cfg) {
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
-  const tick = (now) => { if (vis) draw(now / 1000);
+  const tick = (now) => { if (vis && seen) draw(now / 1000);
     raf = requestAnimationFrame(tick); };
   const mv = (e) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };
   const vc = () => { vis = document.visibilityState !== "hidden"; };
+  const io = new IntersectionObserver((es) => {
+    seen = es[es.length - 1].isIntersecting; });
+  io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
   raf = requestAnimationFrame(tick);
-  return () => { free();
+  return () => { free(); io.disconnect();
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
@@ -86,6 +91,7 @@ type MfNav = Navigator & { deviceMemory?: number;
   connection?: { saveData?: boolean } };
 
 function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
+  if (typeof IntersectionObserver !== "function") return () => {};
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator as MfNav, con = nav.connection ?? {};
   const low = con.saveData || (nav.deviceMemory && nav.deviceMemory <= 2)
@@ -115,9 +121,9 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   gl.uniform3f(u("u_b"), cfg.b[0]!, cfg.b[1]!, cfg.b[2]!);
   gl.uniform1f(u("u_n"), cfg.n); gl.uniform1f(u("u_g"), cfg.g);
   gl.uniform1f(u("u_e"), cfg.e);
-  let mx = .5, my = .5, raf = 0, vis = true;
+  let mx = .5, my = .5, raf = 0, vis = true, seen = true;
   const draw = (t: number) => {
-    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1);
+    const dpr = Math.min(cfg.maxDpr, devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(box.clientWidth * dpr));
     const h = Math.max(1, Math.round(box.clientHeight * dpr));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -134,16 +140,19 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
-  const tick = (now: number) => { if (vis) draw(now / 1000);
+  const tick = (now: number) => { if (vis && seen) draw(now / 1000);
     raf = requestAnimationFrame(tick); };
   const mv = (e: PointerEvent) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };
   const vc = () => { vis = document.visibilityState !== "hidden"; };
+  const io = new IntersectionObserver((es) => {
+    seen = es[es.length - 1]!.isIntersecting; });
+  io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
   raf = requestAnimationFrame(tick);
-  return () => { free();
+  return () => { free(); io.disconnect();
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;

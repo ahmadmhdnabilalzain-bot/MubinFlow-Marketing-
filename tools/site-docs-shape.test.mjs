@@ -30,10 +30,12 @@ test('every break of the shape is told at once', () => {
 test('the sample copy builds: the builder reads every page', () => {
   const doc = JSON.parse(fs.readFileSync(new URL(
     '../lab/w-site-docs/samples/website-copy.json', import.meta.url)));
-  // Privacy and Terms wait for the client's own text
-  assert.deepEqual(doc.body.pages.map((p) => p.path),
-    ['/', '/insurance-brokers', '/about', '/contact']);
-  for (const p of doc.body.pages) {
+  assert.deepEqual(doc.body.pages.map((p) => p.path), ['/',
+    '/insurance-brokers', '/marketing', '/about', '/contact', '/privacy',
+    '/terms']);
+  // legal pages are the client's text, not ours to shape
+  for (const p of doc.body.pages.filter((x) =>
+    !/privacy|terms/.test(x.path))) {
     const en = parseCopy(p.english, p.heading);
     const ar = parseCopy(p.arabic);
     assert.deepEqual(pairFaults(p.path, en, ar), [], p.path);

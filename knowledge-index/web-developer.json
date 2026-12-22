@@ -1530,19 +1530,19 @@
  {"dir":"frameworks","files":[
   {"file":
    "3d-asset-rules.md",
-   "hash":"c314f6ee8f",
+   "hash":"1a7ac96a26",
    "tags":[
    "model","judgment","colour","draco","lighting","scene","textures",
    "file"
   ],"sections":[
    [1,1,"3D asset rules for a live page"],
    [9,2,"The rules"],
-   [66,2,"The build step"],
-   [75,3,"The commands, from the tool's own reference"],
-   [106,2,"Choosing"],
-   [127,2,"Free checks before the model is accepted"],
-   [135,2,"Asking the team for a model"],
-   [143,2,"Failure modes"]
+   [65,2,"The build step"],
+   [74,3,"The commands, from the tool's own reference"],
+   [105,2,"Choosing"],
+   [126,2,"Free checks before the model is accepted"],
+   [134,2,"Asking the team for a model"],
+   [142,2,"Failure modes"]
   ]},
   {"file":
    "ab-test-hooks.md",

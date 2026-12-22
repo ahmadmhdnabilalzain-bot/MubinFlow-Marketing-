@@ -29,6 +29,8 @@ const Page = z.strictObject({
   purpose: marketingProse(300),
   action: text(1, 200),
   priority: z.enum(["must", "should", "later"]),
+  sections: z.array(text(1, 300)).optional(),
+  screens: z.array(text(1, 300)).optional(),
 });
 
 const Audience = z.strictObject({

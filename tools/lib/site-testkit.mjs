@@ -9,7 +9,7 @@ const contract = await import('../../packages/contract/src/index.ts');
 export const AR = 'حدّثنا عن نشاطك التجاري';
 const words = (w, n) => Array(n).fill(w).join(' ');
 const page = (h1, block) => `# ${h1}\n\n${block}\n\n## ${h1} part`
-  + `\n\n${block}`;
+  + `\n\n${block}\n\n## ${h1} more\n\n${block}`;
 const EN_BLOCK = `Cakes made for your event. ${words('cake', 42)}`;
 const AR_PAGE = (h1) => page(h1, words('كعك', 45));
 export const ORDER = { client: 'demo-bakery', payments: [], records: [] };

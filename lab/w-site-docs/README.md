@@ -6,8 +6,11 @@ each step is its own process, so state carries on from disk only. The
 signed website-concept is stood in from the picked card (signing it is
 other work), and the lift entries live only in the proof's memory.
 
-`samples/` holds the website-brief and website-copy it made, for the
-page builder. Privacy and Terms are not in them: no client text is on
-file, so both are open items and the brief marks them "later". The English
-and Arabic text is stand-in filler, not site copy: the Arabic is one
-line of a contract fixture repeated.
+`samples/` holds the four documents it made, the brief as version 2,
+rebuilt from the returned version 1. English and Arabic page text and the
+answers to the review points are stand-in filler, not site copy.
+
+One source rule: the latest signed client brief with its amendments,
+then the picked concept, then the intake for what neither says. Before
+any review, `site-guard.mjs` refuses a document that leaves out a page,
+section, footer line, ban or live product the signed brief names.

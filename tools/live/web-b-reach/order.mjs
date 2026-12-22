@@ -3,7 +3,9 @@
 // model call and no spend: the page is written here, the way the maker
 // is told to write mounts, and the real assembler builds it. Fictional
 // client: Marsa Roasters, Dubai.
-//   node --import tsx tools/live/web-b-reach/order.mjs <out-dir>
+// With a compression (meshopt or draco) the model goes in compressed,
+// to prove the build unpacks it.
+//   node --import tsx tools/live/web-b-reach/order.mjs <out-dir> [how]
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -31,7 +33,8 @@ export const BODY = [
     + 'Saturday.</p></section>',
   mount('ar-viewer', { src: 'bottle.glb', poster: 'poster.png',
     alt: 'A copper coffee bottle', lang: 'en' },
-  '<img src="poster.png" alt="A copper coffee bottle">'
+  '<img src="poster.png" width="640" height="640" '
+    + 'alt="A copper coffee bottle" style="max-width:100%;height:auto">'
     + '<p>The Marsa bottle, 500 ml</p>', 'min-height:360px'),
   mount('audio-bed', { lang: 'en', bed: 'pad', volume: 0.6,
     cues: [
@@ -52,12 +55,14 @@ const page = () => `<!doctype html>\n<html lang="en" dir="ltr"><head>`
   + `.card{padding:16px;border:1px solid #cdbfa8}</style></head>`
   + `<body>${BODY}</body></html>`;
 
-export async function buildOrder(dir) {
+export async function buildOrder(dir, compression) {
   fs.mkdirSync(dir, { recursive: true });
   const ap = await import(path.join(root,
     'packages/asset-pipe/src/index.ts'));
-  fs.writeFileSync(path.join(dir, 'bottle.glb'),
-    await ap.exportGlb(ap.makeBottle()));
+  const plain = await ap.exportGlb(ap.makeBottle());
+  fs.writeFileSync(path.join(dir, 'bottle.glb'), compression
+    ? (await ap.optimise(plain, { compression, textures: 'none' })).glb
+    : plain);
   await sharp({ create: { width: 640, height: 640, channels: 3,
     background: '#b8743c' } }).png().toFile(path.join(dir, 'poster.png'));
   const files = ['bottle.glb', 'poster.png'];
@@ -69,7 +74,7 @@ export async function buildOrder(dir) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const out = path.resolve(process.argv[2] ?? 'lab/reach/web-b-reach/build');
-  const b = await buildOrder(out);
+  const b = await buildOrder(out, process.argv[3]);
   console.log(JSON.stringify({ build: out, blocks: b.blocks,
     runtimeGzip: b.runtime.gzip, hash: b.runtime.hash,
     files: fs.readdirSync(out) }));

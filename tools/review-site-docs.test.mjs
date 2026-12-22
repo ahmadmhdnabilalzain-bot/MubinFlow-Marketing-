@@ -16,8 +16,10 @@ import { metFromSources } from './lib/need-sources.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rsd-'));
 const many = (w, n = 45) => Array(n).fill(w).join(' ');
-const EN = (h) => `# ${h}\n\n${many('word')}\n\n## Part\n\n${many('word')}`;
-const AR = `# عنوان\n\n${many('كلمة')}\n\n## قسم\n\n${many('كلمة')}`;
+const EN = (h) => `# ${h}\n\n${many('word')}\n\n## Part\n\n${many('word')}`
+  + `\n\n## Next\n\n${many('word')}`;
+const AR = `# عنوان\n\n${many('كلمة')}\n\n## قسم\n\n${many('كلمة')}`
+  + `\n\n## تال\n\n${many('كلمة')}`;
 
 const FACTS = { client: 'Demo Clinic', sector: 'health',
   pages: ['Home', 'Contact'], live: [], notLive: [], stocked: false,
@@ -92,7 +94,7 @@ test('the sheet and the copy share one paid headline check', async () => {
   assert.equal(steps.filter((s) => s === 'headline-ar').length, 1);
 });
 
-test('invented claims and figures in Arabic are refused', () => {
+test('invented claims and figures in Arabic are refused', async () => {
   for (const [text, fault] of [
     ['نحن ممتثلون لكل اللوائح', /compliance/],
     ['عيادة حاصلة على شهادة اعتماد', /compliance/],
@@ -118,21 +120,21 @@ test('a page over the field size is refused, never cut', async () => {
   await assert.rejects(websiteCopy(ORDER, FACTS, ctx), /2000 characters/);
 });
 
-test('an order with no stocked products can still be written', () => {
+test('an order with no stocked products can still be written', async () => {
   assert.deepEqual(factsProblems(FACTS), []);
   assert.match(factsProblems({ ...FACTS, stocked: true }).join(),
     /no live product/);
 });
 
 test('the brief invents no audience and the sheet no suite', async () => {
-  const body = websiteBrief(ORDER, FACTS).document.body;
+  const body = (await websiteBrief(ORDER, FACTS)).document.body;
   assert.doesNotMatch(body.audienceAndProof.audiences[0].who, /Owners/);
   const sheet = await arabicSheet(ORDER, FACTS, ctxOf(tmp(),
     async (lines) => ({ approved: true, lines })));
   assert.doesNotMatch(JSON.stringify(sheet.document), /all-in-one/);
 });
 
-test("another order's or an unconfirmed intake meets no need", () => {
+test("another order's or an unconfirmed intake meets no need", async () => {
   const good = { order: 'a', signedBy: 'x', clientConfirmedAt: '2026-01-01',
     floor: { domain: { value: 'a.test' }, enquiries: { value: 'Form' } } };
   const met = (intake) => {
@@ -150,8 +152,9 @@ test("another order's or an unconfirmed intake meets no need", () => {
 test('a clinic with no stock passes the contract on all four', async () => {
   const contract = await import('../packages/contract/src/index.ts');
   const ctx = ctxOf(tmp(), async (lines) => ({ approved: true, lines }));
-  for (const [id, made] of [['website-brief', websiteBrief(ORDER, FACTS)],
-    ['measurement-plan', measurementPlan(ORDER, FACTS)],
+  for (const [id, made] of [['website-brief',
+    (await websiteBrief(ORDER, FACTS))],
+    ['measurement-plan', (await measurementPlan(ORDER, FACTS))],
     ['arabic-brand-sheet', await arabicSheet(ORDER, FACTS, ctx)],
     ['website-copy', await websiteCopy(ORDER, FACTS, ctx)]]) {
     const r = contract.marketingSchemaFor(id).safeParse(made.document);

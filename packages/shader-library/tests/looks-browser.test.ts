@@ -110,6 +110,40 @@ describe.skipIf(!has)("the exports run", () => {
     // A drawn picture does not compress like a flat or empty box.
     expect(shot.length).toBeGreaterThan(9000);
   });
+  it("adds nothing, and throws nothing, with no IntersectionObserver",
+    async () => {
+      const e = marketingLookExport(l, v, "html");
+      const p = await browser.newPage();
+      const errors: string[] = [];
+      p.on("pageerror", (x) => errors.push(x.message));
+      await p.addInitScript("delete window.IntersectionObserver;");
+      await p.route("http://look.test/", (r) => r.fulfill({
+        contentType: "text/html", body: `<body>${e.code}</body>` }));
+      await p.goto("http://look.test/");
+      await p.waitForTimeout(400);
+      expect(errors).toEqual([]);
+      expect(await p.locator("canvas").count()).toBe(0);
+      await p.close();
+    });
+  it("boots the editor page with no IntersectionObserver", async () => {
+    const out = path.resolve(__dirname, "../.tmp-editor.html");
+    execFileSync("npx", ["tsx", "live/build-editor.ts", out],
+      { cwd: path.resolve(__dirname, ".."), stdio: "pipe" });
+    try {
+      const p = await browser.newPage();
+      const errors: string[] = [];
+      p.on("pageerror", (x) => errors.push(x.message));
+      await p.addInitScript("delete window.IntersectionObserver;");
+      await p.goto(`file://${out}`);
+      await p.waitForTimeout(400);
+      await p.close();
+      expect(errors).toEqual([]);
+    } finally { rmSync(out, { force: true }); }
+  }, 60_000);
+  it("guards the typed mount the React export carries", () => {
+    const e = marketingLookExport(l, v, "react");
+    expect(e.code).toContain('typeof IntersectionObserver !== "function"');
+  });
   it("the React export compiles under strict TypeScript", () => {
     const e = marketingLookExport(l, v, "react");
     const dir = path.resolve(__dirname, "../.tmp-export");

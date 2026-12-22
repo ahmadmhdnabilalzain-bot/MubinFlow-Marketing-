@@ -1,0 +1,51 @@
+// The calls to action of each written page (W-SITE-DOCS): the signed
+// action of each product, never one button for all. Pure.
+import { slugOf } from './site-facts.mjs';
+import { productOf } from './site-rows.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+export const CLIENT_APP = 'client-app: address not yet given';
+const isHome = (p) => p.toLowerCase() === 'home';
+const starts = (label) => label.split(' ')[0].toLowerCase();
+
+export const destinationOf = (p) => (p.kind === 'app' ? CLIENT_APP
+  : `/contact?product=${slugOf(p.short).slice(1)}#form`);
+
+/** The products whose actions the page carries, in button order. */
+export function actionsOn(name, f) {
+  if (isHome(name)) return list(f.products).filter((p) => p.kind)
+    .sort((a, b) => (a.kind === 'app') - (b.kind === 'app')).slice(0, 2);
+  const own = productOf(name, f);
+  return own?.kind ? [own] : [];
+}
+
+/** What the writer is told of the page's buttons. */
+export function ctaRule(name, f) {
+  const [one, two] = actionsOn(name, f);
+  if (!one) return '';
+  return `\n\`ctaLabel\` is the button "${one.label}" for ${one.name}.`
+    + (two ? ` Also answer "ctaLabel2", the button "${two.label}" for `
+      + `${two.name}.` : '');
+}
+
+export function ctaFaults(name, f, a, keys = ['ctaLabel', 'ctaLabel2']) {
+  return actionsOn(name, f).flatMap((p, i) => {
+    const said = String(a[keys[i]] ?? '').trim().toLowerCase();
+    return said.startsWith(starts(p.label)) ? [] : [{ field: keys[i],
+      fault: `must be the "${p.label}" action of ${p.name}` }];
+  });
+}
+
+export const secondAr = (name, f) => (actionsOn(name, f).length > 1
+  ? ' Also answer "ctaLabel2Ar" for the second button.' : '');
+
+export function callsOf(name, f, en, ar) {
+  const t = (v) => String(v).trim();
+  const acts = actionsOn(name, f);
+  const first = { label: { en: t(en.ctaLabel), ar: t(ar.ctaLabelAr) },
+    destination: acts[0] ? destinationOf(acts[0])
+      : /^contact/i.test(name) ? '/contact#form' : '/contact' };
+  return acts[1] ? [first, { label: { en: t(en.ctaLabel2),
+    ar: t(ar.ctaLabel2Ar) }, destination: destinationOf(acts[1]) }]
+    : [first];
+}
