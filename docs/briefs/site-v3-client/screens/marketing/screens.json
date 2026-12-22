@@ -54,5 +54,19 @@
     "title": "Results",
     "shows": "Each target against its path, ahead or behind, with charts.",
     "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-content-calendar-phone",
+    "file": "marketing-content-calendar-phone.png",
+    "title": "Content calendar (phone)",
+    "shows": "The month's first post as a phone shows it.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-concepts-phone",
+    "file": "marketing-concepts-phone.png",
+    "title": "Concepts page (phone)",
+    "shows": "The first two ideas as a phone shows them.",
+    "label": "Example: demo with fictional data"
   }
 ]

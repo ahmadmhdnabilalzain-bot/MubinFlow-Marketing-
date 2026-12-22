@@ -21,7 +21,16 @@ const websiteShots = (job: string): Shot[] => [
   { name: "order-timeline", url: job, ar: true },
   { name: "concepts", url: `${job}/concepts` },
   { name: "content-calendar", url: `/client/month/${ORDER}`,
-    from: "Calendar" }];
+    from: "Posts", clip: { to: "Also shared as a story", cards: 2 } }];
+
+/** The month's first post and the first two ideas, as a phone shows
+ * them. */
+const phoneShots = (job: string): Shot[] => [{ name: "content-calendar",
+  url: `/client/month/${ORDER}`, phone: true, from: "Posts",
+  clip: { to: "Also shared as a story", cards: 1 } },
+{ name: "concepts", url: `${job}/concepts`, phone: true,
+  from: "Choose your direction", clip: { to: "Order today, collect warm",
+    cards: 1 } }];
 
 const FIGURE_SHOTS: Shot[] = [
   { name: "results", url: "/client/figures", from: "Your targets" },
@@ -42,7 +51,7 @@ async function run(browser: Browser, folder: string, port: number,
   shots: Shot[], env: Record<string, string> = {}) {
   const app = await startApp(folder, port, env);
   try {
-    const p = await openPage(browser);
+    const p = await openPage(browser, shots[0]?.phone);
     await signInAs(p, app.url, "owner");
     for (const s of shots) await shoot(p, app.url, OUT, s);
   } finally { app.stop(); }
@@ -60,6 +69,10 @@ async function main() {
     await run(browser, w.folder, 3161, websiteShots(
       `/client/job/${w.job}`), { MARKETING_SERVICE_FOLDER: w.folder,
       MARKETING_SIGNUP: "scripted", MARKETING_SIGNUP_DEMO_TIERS: "1" });
+    await run(browser, w.folder, 3165, phoneShots(
+      `/client/job/${w.job}`), {
+      MARKETING_SERVICE_FOLDER: w.folder, MARKETING_SIGNUP: "scripted",
+      MARKETING_SIGNUP_DEMO_TIERS: "1" });
     await run(browser, figures, 3163, FIGURE_SHOTS);
   } finally { await browser.close(); }
 }

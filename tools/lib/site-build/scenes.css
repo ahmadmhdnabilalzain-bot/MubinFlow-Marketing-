@@ -48,6 +48,13 @@ others side by side under it, each from the same line */
 .tr-held .tr-item{grid-column:span 4;align-content:start}
 .tr-held.n3 .tr-item{grid-column:span 6}
 .tr-held .tr-item:first-of-type{grid-column:1/-1}
+/* side by side they end on one line: each frame is as tall as the tallest,
+and a shorter screen's own ground fills it */
+.tr-held .tr-item:not(:first-of-type){grid-row:span 2;row-gap:1rem;
+grid-template-rows:subgrid;align-content:stretch}
+.tr-held .tr-item:not(:first-of-type) :is(.tr-shot,.tr-face){
+display:flex;flex-direction:column}
+.tr-held .tr-item:not(:first-of-type) .tr-face{flex:1;background:#f4f6f8}
 /* a long name takes its own line, the note and action under it */
 .tr-held .tr-head{flex-wrap:wrap}
 .tr-held .tr-head .st-name{flex-basis:100%}
@@ -145,6 +152,8 @@ border-block-start:1px solid var(--rule)}
 border-block-start:1px solid var(--rule)}
 .tr-held .tr-item figcaption{order:0}
 }
+.tr-square{inline-size:100%;max-inline-size:44rem;justify-self:center;
+margin-inline:auto}
 @keyframes tr-land{from{transform:perspective(1800px) rotateX(20deg)
 scale(.9)}to{transform:none}}
 @keyframes tr-rise{from{transform:translateY(101%)}to{transform:none}}

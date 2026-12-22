@@ -12,6 +12,8 @@ const SCAN = 720;
 const EDGE = 3;
 // a last block this low is a heading left without what it heads
 const ORPHAN = 14;
+// a crop under this part of the height asked for shows too little
+const LEAST = 0.4;
 
 /** How much ink any box of the screen holds, by a running sum. */
 async function inkOf(file) {
@@ -124,7 +126,8 @@ export async function rowsBox(file, shape) {
   if (c.width === W && H <= W * shape + 2) return null;
   let y = Math.min(img.H, Math.round(top + (x1 - x0) * shape));
   while (y > top + ORPHAN && !ends(img, x0, x1, top, y)) y--;
-  if (y <= top + ORPHAN) return null;
+  // a sliver is a heading with what it heads cut away
+  if (y <= top + ORPHAN || y - top < (x1 - x0) * shape * LEAST) return null;
   return { left: c.left, top: c.top, width: c.width,
     height: Math.min(H - c.top, Math.round((y - top) * k)) };
 }

@@ -1,5 +1,6 @@
 // One lit panel holding one screen. Screens are never mirrored.
 import { esc } from '../html.mjs';
+import { measure } from './type-size.mjs';
 
 // a page's own root: only the first address of a list is rooted for it
 const set = (list) => list.map((v, i) => `${i ? '/' : ''}${v.src} ${v.w}w`)
@@ -22,12 +23,12 @@ export const withCrop = (s, img) => (s.focus?.webp ? `<picture>${
   source('', s.webp, '(max-width: 63.99rem) 100vw, 60vw')}${img}</picture>`
   : img);
 
-export function panel(s, cls, alt, { eager, crop, sizes } = {}) {
+export function panel(s, cls, alt, { eager, crop, sizes, measured } = {}) {
   const rtl = /-ar(-cut)?\.\w+$/.test(s.src) ? ' class="pp-rtl"' : '';
   const img = `<img${rtl} src="${s.src}" width="${s.w}" height="${
     s.h}" alt="${esc(alt)}"${alt ? '' : ' role="presentation"'}${
     eager ? ' fetchpriority="high"' : ' loading="lazy"'}${
-    sizes ? ` data-sizes="${sizes}"` : ''}>`;
+    sizes ? ` data-sizes="${sizes}"` : ''}${measured ? measure(s) : ''}>`;
   // a crop that ends between things needs no fade over its far side
   const clean = `${s.detail || s.phone ? ' pp-clean' : ''}${
     s.phone && crop ? ' pp-phone' : ''}`;

@@ -111,10 +111,35 @@ column-gap:2rem;align-items:start}
 .pp-pair .pp-extra{grid-column:7/-1;margin-block-start:8rem}
 .pp-pair .pp-demo{grid-column:1/7;grid-row:2}
 /* three screens, one for each who reads them, the middle one set lower */
-.pp-trio>.pp-stand{grid-template-columns:repeat(3,minmax(0,1fr));
-column-gap:2rem;align-items:start}
+/* never narrower than their text can be read: two where three will not
+   stand */
+.pp-row{display:grid;gap:1.5rem;align-items:start;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,25.75rem),1fr))}
+.pp-row .pp-mobile{inline-size:100%;max-inline-size:30rem}
 .pp-trio .pp-shot:nth-child(2){margin-block-start:4rem}
-.pp-trio .pp-demo{grid-column:1/-1}
+}
+/* a phone screen stands at a phone's size, beside its words */
+.pp-mobile{max-inline-size:28rem;inline-size:100%;justify-self:center}
+.pp-square{max-inline-size:46rem;inline-size:100%;justify-self:center}
+@media(min-width:48rem){
+.pp-scene.pp-phones{grid-template-columns:minmax(0,1fr) minmax(0,27rem);
+column-gap:2rem;align-items:center}
+.pp-phones>.pp-say{display:block;grid-column:1;grid-row:1}
+.pp-phones>.pp-stand{grid-column:2;grid-row:1;justify-items:center}
+.pp-scene.pp-phones.pp-flip{grid-template-columns:minmax(0,27rem)
+minmax(0,1fr)}
+.pp-flip>.pp-say{grid-column:2}
+.pp-flip>.pp-stand{grid-column:1}
+}
+@media(min-width:64rem){
+.pp-scene.pp-phones{column-gap:6rem}
+.pp-phones>.pp-say{justify-self:center;max-inline-size:34rem}
+}
+/* a tablet swipes the three, so they do not stack down the page */
+@media(min-width:40.0625rem) and (max-width:63.99rem){
+.pp-row{display:flex;gap:1rem;overflow-x:auto;align-items:flex-start;
+scroll-snap-type:x mandatory}
+.pp-row>*{flex:0 0 26rem;scroll-snap-align:start}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){

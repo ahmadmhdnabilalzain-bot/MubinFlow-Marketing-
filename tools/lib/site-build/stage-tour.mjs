@@ -26,7 +26,9 @@ export function shot(s, alt, media) {
   }" alt="${esc(alt)}" loading="lazy">`;
   const wide = row.webp ? source('', row.webp, '(max-width: 63.99rem) '
     + '100vw, 60vw') : '';
-  return `<div class="tr-shot"><div class="tr-face"><picture>${
+  // a screen near square is held narrower than a desktop
+  const square = row.h > row.w * 0.8 ? ' tr-square' : '';
+  return `<div class="tr-shot${square}"><div class="tr-face"><picture>${
     at(media, s.phone ?? s.detail)}${wide}${img}</picture></div></div>`;
 }
 

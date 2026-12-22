@@ -3,9 +3,12 @@
 // budget (LEDGER 4tc) on a phone width. Free: no model.
 import { launchQa } from '../site-qa.mjs';
 import { serve } from '../site-qa-serve.mjs';
+import { smallType, TYPE_FLOOR } from './pages/type-size.mjs';
 
 export const WIDTHS = [320, 390, 768, 1024, 1440];
 export const BUDGET = { lcp: 2500, cls: 0.1 };
+// where product text in a picture is measured
+export const TYPE_WIDTHS = [768, 1440];
 
 const WATCH = `window.__lcp=0;window.__cls=0;try{new PerformanceObserver(
 (l)=>{for(const e of l.getEntries())window.__lcp=e.startTime}).observe(
@@ -54,6 +57,10 @@ async function readPage(browser, url) {
       const { over, by } = await overflowOf(page, w);
       if (over > 1) faults.push(`${w} px: scrolls sideways by ${over} px${
         by.length ? ` (${by.join(', ')})` : ''}`);
+      if (TYPE_WIDTHS.includes(w)) {
+        const small = await page.evaluate(smallType, TYPE_FLOOR);
+        faults.push(...small.map((s) => `${w} px: ${s}`));
+      }
     }
     return { lab, faults };
   } finally { await ctx.close(); }

@@ -113,13 +113,48 @@ function twinBox([from, last, [over, under]]) {
   return vat ? null : { x: 0, y, width: innerWidth, height: end - y };
 }
 
+/** The smallest type a reader is meant to read between `y0` and `y1`,
+ * in the product's own px, and the elements that hold it. */
+function smallest([y0, y1]) {
+  let min = { px: Infinity, say: '' };
+  for (const e of document.querySelectorAll('body *')) {
+    const own = [...e.childNodes].find((n) => n.nodeType === 3
+      && n.textContent.trim());
+    const b = e.getBoundingClientRect();
+    if (!own || b.width < 2 || b.height < 2) continue;
+    if (b.bottom + scrollY <= y0 || b.top + scrollY >= y1) continue;
+    const s = getComputedStyle(e);
+    if (s.visibility !== 'visible' || !+s.opacity) continue;
+    const px = parseFloat(s.fontSize);
+    if (px < min.px) min = { px, say: own.textContent.trim() };
+  }
+  return min;
+}
+
+/** Files what the build needs to measure a drawn screen. */
+async function note(page, key, [y0, y1], scale) {
+  const { px, say } = await page.evaluate(smallest, [y0, y1]);
+  const file = path.join(SITE, 'text.json');
+  const all = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  all[key] = { text: px, scale };
+  fs.writeFileSync(file, `${JSON.stringify(all, null, 1)}\n`);
+  console.log(`${key}: smallest ${px}px "${say}"`);
+}
+
 const webp = (png, file) => sharp(png).webp({ quality: 92 })
   .toFile(path.join(SITE, file));
 
 async function shootSite(page, id, phone) {
-  if (!phone) return webp(await page.screenshot(), `${id}.webp`);
+  if (!phone) {
+    await note(page, id, [0, DESKTOP.viewport.height],
+      DESKTOP.deviceScaleFactor);
+    return webp(await page.screenshot(), `${id}.webp`);
+  }
   const clip = await page.evaluate(twinBox, [...TWINS[id], AIR]);
   if (!clip) throw new Error(`${id}: no clean phone crop`);
+  await note(page, `${id}-phone`, [clip.y, clip.y + clip.height],
+    PHONE.deviceScaleFactor);
   return webp(await page.screenshot({ clip, fullPage: true }),
     `${id}-phone.webp`);
 }
