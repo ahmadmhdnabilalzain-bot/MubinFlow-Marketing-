@@ -1,0 +1,72 @@
+[
+  {
+    "id": "broker-home",
+    "file": "broker-home.png",
+    "title": "Broker home",
+    "shows": "Policies in force, renewals due and what needs attention.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-insurance",
+    "file": "broker-insurance.png",
+    "title": "Premiums",
+    "shows": "Premium invoices with client, policy, amount and status.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-quotes",
+    "file": "broker-quotes.png",
+    "title": "Quotation comparison",
+    "shows": "A motor quotation: three insurers' options side by side.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "broker-renewals",
+    "file": "broker-renewals.png",
+    "title": "Renewals desk",
+    "shows": "Policies grouped by the days left to their renewal.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "client-home",
+    "file": "client-home.png",
+    "title": "Client home",
+    "shows": "A client's cover, payments and claims, with quick actions.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "client-claims",
+    "file": "client-claims.png",
+    "title": "Client claims",
+    "shows": "Where a client starts a claim and follows its status.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "company-fleet",
+    "file": "company-fleet.png",
+    "title": "Company fleet",
+    "shows": "A company's vehicles, with certificates and change requests.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "company-medical",
+    "file": "company-medical.png",
+    "title": "Company group medical",
+    "shows": "A company's medical members, with joiner and leaver requests.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "client-home-phone",
+    "file": "client-home-phone.png",
+    "title": "Client home (phone)",
+    "shows": "The client's home page on a phone, with quick actions.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "client-claims-phone",
+    "file": "client-claims-phone.png",
+    "title": "Client claims (phone)",
+    "shows": "The claims page on a phone, with one claim being reviewed.",
+    "label": "Example: demo with fictional data"
+  }
+]
