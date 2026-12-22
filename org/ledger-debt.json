@@ -95,35 +95,6 @@
   "due": "2026-12-23"
  },
  {
-  "id": "4ga",
-  "grade": "missing",
-  "unit": "U08",
-  "plan": [
-   "Price part enforced (flat 20%, rules-u08). Left: the creator",
-   "sign-up app, after the gate (4fv); the app sign-up page holds only",
-   "the client sign-up.",
-   "Next: W-TALENT-SIGNUP (running)"
-  ],
-  "files": [
-   "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
-  "id": "4gc",
-  "grade": "missing",
-  "unit": "U08",
-  "plan": [
-   "Price part enforced (20% of the shoot lines, rules-u08). Left:",
-   "the shooter sign-up app, after the gate (4fv).",
-   "Next: W-TALENT-SIGNUP (running)"
-  ],
-  "files": [
-   "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4gt",
   "grade": "partial",
   "unit": "U03",
@@ -801,53 +772,6 @@
   "redatedBy": "4we"
  },
  {
-  "id": "4wb",
-  "grade": "partial",
-  "unit": "fix-self-serve",
-  "plan": "a 4wb self-serve exception kind in rival-gaps, logo rows moved",
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wc",
-  "grade": "partial",
-  "unit": "w-talent-signup",
-  "plan": "talent sign-up pages; client ordering of UGC and shoots off",
-  "files": [
-   "apps/web/src/app/join"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wd",
-  "grade": "partial",
-  "unit": "fix-self-serve",
-  "plan": "4wd exception kinds app-edits and studio-meetings; logo rows",
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wf",
-  "grade": "partial",
-  "unit": "fix-no-4k",
-  "plan": "no 4K in the export question; a 4K ask is made at 1920",
-  "files": [
-   "tools/lib/web-exports.mjs",
-   "org/intake/website.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4wh",
   "grade": "partial",
   "unit": "after-launch",
@@ -863,63 +787,7 @@
   "redatedBy": "4wh"
  },
  {
-  "id": "4wi",
-  "grade": "partial",
-  "unit": "parity-film-long",
-  "plan": [
-   "Reel films up to 60 s (standard 30-45 s) through the",
-   "film ask, spend capped and shown before making."
-  ],
-  "files": [
-   "tools/lib/social-genfilm-plan.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wk",
-  "grade": "partial",
-  "unit": "w-client-memory",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wl",
-  "grade": "partial",
-  "unit": "w-result-lessons",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4wm",
-  "grade": "partial",
-  "unit": "w-social-calendar",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wn",
   "grade": "partial",
   "unit": "w-social-calendar",
   "plan": [
@@ -1071,20 +939,6 @@
    "org/rival-gaps/logo.json"
   ],
   "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wz",
-  "grade": "partial",
-  "unit": "w-ads-roi",
-  "plan": [
-   "Report shows cost per result, return and platform share;",
-   "14 after-sale rows to exception human-calls."
-  ],
-  "files": [
-   "packages/worker-service/src/ads-report.ts"
-  ],
-  "due": "2026-12-22",
   "added": "2026-12-21"
  },
  {

@@ -916,11 +916,12 @@
  {
   "id": "4ga",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-u08b.test.mjs"
-  ],
-  "fix": "build creator sign-up"
+   "apps/web/tests/talent-join-page.test.ts: serves /join/creator",
+   "apps/web/tests/talent-rules.test.ts: accounts and prices required",
+   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
+  ]
  },
  {
   "id": "4gb",
@@ -935,11 +936,12 @@
  {
   "id": "4gc",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-u08b.test.mjs"
-  ],
-  "fix": "build shooter sign-up"
+   "apps/web/tests/talent-join-page.test.ts: serves /join/shooter",
+   "apps/web/tests/talent-rules.test.ts: shooter needs price and sample",
+   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
+  ]
  },
  {
   "id": "4gd",
