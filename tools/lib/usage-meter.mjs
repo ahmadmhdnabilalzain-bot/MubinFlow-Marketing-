@@ -285,7 +285,7 @@ function falEstimate(r, model) {
     return perUnitEstimate(r, `fal/alibaba/happy-wan:${
       j.resolution ?? "1080p"}`, 5);
   }
-  if (/^blackforestlabs\/flux-3\.1\//.test(model)) {
+  if (/^blackforestlabs\/flux-3[.]1\//.test(model)) {
     const row = `fal/blackforestlabs/flux-3.1:${j.resolution ?? "1k"}`;
     return { micros: priceRow(row).micros, units: { images: 1 },
       rows: [row], basis: "estimate" };

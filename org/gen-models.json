@@ -187,6 +187,10 @@
  ],
  "exemptions": [
   {
+   "path": "org/craft-handover.json",
+   "why": "names the maker pages that are kept unread, and why"
+  },
+  {
    "path": "org/rules-register.json",
    "reason": "quotes the owner's ledger words, which name models"
   },

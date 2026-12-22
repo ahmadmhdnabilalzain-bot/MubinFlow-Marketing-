@@ -4,7 +4,7 @@ Verified: 2026-12-22
 
 For any picture or shot with a person in it. The owner's bar: someone
 scrolling takes it for something a person shot. Sources, read on
-2026-12-22: Google Cloud, "The ultimate Nano Banana prompting guide"
+2026-12-22: Google Cloud, its guide to prompting Nano Banana
 (cloud.google.com/blog/products/ai-machine-learning/
 ultimate-prompting-guide-for-nano-banana); fal's pages for
 meta/muse-image-2/edit and meta/muse-video-2/reference-to-video
