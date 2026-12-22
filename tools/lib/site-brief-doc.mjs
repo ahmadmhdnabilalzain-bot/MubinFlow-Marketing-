@@ -4,6 +4,8 @@
 // "not given" with its reason: none is filled in.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { pageRows } from './site-rows.mjs';
+import { GIVEN } from './host-settings.mjs';
+import { captureFolders } from './site-proof.mjs';
 import { sized } from './site-sentences.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -12,6 +14,18 @@ const notGiven = (what) => ({ notGiven:
 /** A revenue event the contact-request goal already counts. */
 export const BY_FORM = /request|enquir|inquir|contact|form|demo|lead/i;
 const unknown = { notKnown: 'Not known: no earlier figure is held.' };
+
+/** What a second goal counts: an app start is a click the site can
+ * see; a finished start only the app could report. */
+function measureOf(goal, f) {
+  const app = list(f.products).find((p) => p.kind === 'app');
+  if (!app || !/client app/i.test(goal)) {
+    return 'Counted on its own; never counted as a contact request';
+  }
+  return `Clicks on ${app.label} ${app.name} that open the client app, `
+    + 'counted from the site; completed starts only if the app reports them. '
+    + 'Never counted as a contact request';
+}
 
 async function goalsOf(f, ctx) {
   const lead = { goal: await sized(ctx, f, { field: 'goal', max: 300,
@@ -22,8 +36,7 @@ async function goalsOf(f, ctx) {
     ? { value: f.targetValue, unit: 'count' } : notGiven('a target'),
   baseline: unknown, primary: true };
   const others = list(f.drivers).filter((d) => !BY_FORM.test(d))
-    .slice(0, 2).map((d) => ({ goal: `${d}.`, measure: 'Counted on its '
-      + 'own; never counted as a contact request',
+    .slice(0, 2).map((d) => ({ goal: `${d}.`, measure: measureOf(d, f),
     target: notGiven('a target'), baseline: unknown, primary: false }));
   return [lead, ...others];
 }
@@ -43,16 +56,21 @@ function launchOf(f) {
 
 async function audiencesOf(f, ctx) {
   const device = 'Phone and desktop';
-  const [first, ...rest] = String(f.offerWords || f.sector)
-    .split(/(?<=\.)\s+/);
+  const what = list(f.products).length
+    ? 'a complete system for their sector' : 'what is offered';
   const main = { who: await sized(ctx, f, { field: 'who', max: 200,
     must: [f.audience || 'Not stated in the signed brief.'] }),
-  need: await sized(ctx, f, { field: 'need', max: 300, must: [first],
-    may: rest }), device };
+  need: `See in seconds ${what} and reach it in one step.`, device };
   return f.second ? [main, { who: await sized(ctx, f, { field: 'who-2',
     max: 200, must: [f.second] }),
-  need: 'See what the screens show, with demo data.', device }] : [main];
+  need: 'Judge how it serves their staff and clients, on the screens with '
+    + 'demo data.', device }] : [main];
 }
+
+/** The settings given on the host, as the client reads them. */
+const hostLines = (f) => [['inbox', 'Contact requests inbox'],
+  ['app', 'Client app address']].filter(([k]) => f.host?.[k])
+  .map(([, what]) => `\n${what}: ${GIVEN}.`).join('');
 
 const limitsOf = async (f, ctx) => {
   // each footer line stands alone: only so is the maker line exempt
@@ -67,7 +85,7 @@ const limitsOf = async (f, ctx) => {
   return { budget: notGiven('a website budget'),
     deliveryWeeks: notGiven('a delivery time'),
     tech: await sized(ctx, f, { field: 'tech', max: 600,
-      must: [`Forms: ${f.tools}${footer}`.trim()] }),
+      must: [`Forms: ${f.tools}${hostLines(f)}${footer}`.trim()] }),
     outOfScope: out.filter((x) => !/headline|verbatim|as written/i
       .test(x)) };
 };
@@ -78,19 +96,28 @@ const due = (item, owner = 'client') => ({ ...openItem(item, owner),
 /** What still waits for the client, when a signed brief was read. */
 const openOf = (f) => (!f.versions?.['client-brief'] ? [] : [
   due('Default language English is our assumption: please confirm.'),
-  ...(list(f.products).some((p) => p.kind === 'app')
+  ...(list(f.products).some((p) => p.kind === 'app') && !f.host?.app
     ? [due('The client app address is not yet given.')] : []),
-  due('The inbox address for contact requests is not yet given.'),
+  ...(f.host?.inbox ? []
+    : [due('The inbox address for contact requests is not yet given.')]),
   ...(f.approver ? [due('Who approves the final preview, and in how '
     + 'many working days?')] : []),
   due('No marketing strategy is signed: this brief is built without one.',
     'account-manager')]);
 
-const handOff = () => [
+/** What the builder needs that the client does not read. */
+const builderNotes = (order, f) => [
+  ...[f.host?.inbox, f.host?.app].filter(Boolean)
+    .map((s) => `Read ${s.setting} on the host.`),
+  ...captureFolders(order.screenAssets)
+    .map((dir) => `Screens: ${dir}.`)].join(' ');
+
+const handOff = (order, f) => [
   { to: 'creative-director', next: 'Design from these pages, actions and '
     + 'screens.' },
-  { to: 'web-developer', next: 'Build the pages, the form and the footer '
-    + 'as listed.' }].map((row) => ({ ...row, by: today() }));
+  { to: 'web-developer', next: ('Build the pages, the form and the footer as '
+    + `listed. ${builderNotes(order, f)}`).trim() }]
+  .map((row) => ({ ...row, by: today() }));
 
 const personOf = (f) => (f.approver
   ? { name: 'Not known', role: f.approver.slice(0, 120) }
@@ -111,6 +138,6 @@ export async function websiteBrief(order, f, ctx) {
       delegate: person } };
   const envelope = envelopeOf('website-brief', order, openOf(f),
     f.versions);
-  return { document: { envelope: { ...envelope, handOff: handOff() },
+  return { document: { envelope: { ...envelope, handOff: handOff(order, f) },
     body } };
 }

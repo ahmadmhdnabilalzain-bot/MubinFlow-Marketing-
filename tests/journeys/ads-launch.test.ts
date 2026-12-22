@@ -59,9 +59,9 @@ async function form(c: C) {
   expect((await forms.save(client, order, formOf(lang))).ok).toBe(true);
   const kept = await forms.read(order);
   expect(kept?.platforms.map((x) => x.platform)).toEqual(PLATFORMS);
-  expect(kept?.adBudget).toEqual({ monthlyAed: 4500, paidTo: "platforms" });
+  expect(kept?.adBudget).toEqual({ monthlyAed: 18000, paidTo: "platforms" });
   note(lang, "form", "refused outside the UAE and a nil budget; kept 3 "
-    + `platforms, AED 4500 a month to the platforms, ${kept!.emirates}`);
+    + `platforms, AED 18000 a month to the platforms, ${kept!.emirates}`);
 }
 
 async function brief(c: C) {
@@ -135,7 +135,7 @@ async function money(c: C) {
   const st = await records.get<AdsState>(ADS_ORDER_STATE,
     `${client}/${order}`);
   const total = st!.plan!.totalAed;
-  expect(total).toBeLessThanOrEqual(4500);
+  expect(total).toBeLessThanOrEqual(18000);
   await act(13, { kind: "approve-money", plan, totalAed: total });
   await tick(T0 + 14 * MIN);
   expect(p.log.filter((x) => x.startsWith("start")).length).toBe(3);

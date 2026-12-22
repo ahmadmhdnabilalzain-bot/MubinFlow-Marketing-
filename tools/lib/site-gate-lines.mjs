@@ -7,31 +7,133 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
+import { engineFaults } from './site-engine-check.mjs';
 
 const ARABIC = /[\u0600-\u06FF]/;
 const MARK = /^\s*(?:(?:#{1,3}|[-*])\s+)?/;
 
-/** The gate's lines for `lines`, kept once they pass `check`. */
-export async function gateOnce(ctx, step, lines, check = () => []) {
+const recordFile = (ctx, step, lines) => {
   const file = path.join(ctx.cacheDir,
     `gate-${step}-${keyOf(JSON.stringify(lines))}.json`);
   ctx.gateRecords?.add(path.basename(file, '.json'));
-  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
-  const r = await ctx.pageGate(lines, step);
+  return file;
+};
+const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const keep = (ctx, file, lines) => {
+  fs.mkdirSync(ctx.cacheDir, { recursive: true });
+  writeAtomic(file, `${JSON.stringify(lines, null, 2)}\n`);
+};
+
+const QUOTED = 'Quoted in our style sheet as a term never to be used. '
+  + 'Not copy: keep it exactly, correct only a misspelling. Meaning: ';
+/** Alef, ya and ta marbuta variants and vowel marks are spelling. */
+const skeleton = (t) => String(t).trim().replace(/[\u064B-\u0652]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+
+/** An abbreviation in brackets stays out of the meaning: the gate asks
+ * for every English code to stand in the Arabic too. */
+const meaning = (en) => String(en ?? '').replace(/\s*\([A-Z]{2,}\)/g, '');
+
+const asSent = ({ quoted, ...l }) => (quoted
+  ? { ...l, en: `${QUOTED}${meaning(l.en)}` } : l);
+
+/** One gate call for `lines`; a quoted term replaced is left out. */
+async function ask(ctx, lines, step) {
+  const known = lines.filter((l) => l.quoted).map((l) => l.ar);
+  const sent = lines.map(asSent);
+  const bad = engineFaults(sent);
+  if (bad.length > 0) throw new Error(`${step}: a line cannot pass the `
+    + `free check, so no gate is paid: ${bad.join('; ')}`);
+  const r = await ctx.pageGate(sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
     r.heldBecause ?? 'not approved'}`);
-  const out = r.lines ?? lines;
-  const bad = check(out);
-  if (bad.length > 0) throw new Error(`${step}: the Arabic gate's `
-    + `rewrite broke the page: ${bad.join('; ')}`);
-  fs.mkdirSync(ctx.cacheDir, { recursive: true });
-  writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);
+  const back = new Map((r.lines ?? lines).map((l) => [l.id, l.ar]));
+  // a line the gate dropped stays dropped: the check must see it
+  return lines.filter((l) => back.has(l.id)).map((l) => ({ ...l,
+    ar: back.get(l.id),
+    replaced: l.quoted && skeleton(back.get(l.id)) !== skeleton(l.ar) }));
+}
+
+/** The ids a fault names: "id: ..." or "line id ...". */
+const named = (faults, lines) => lines.filter((l) => faults.some((f) =>
+  f.startsWith(`${l.id}:`) || f.startsWith(`line ${l.id} `)));
+
+/** A broken line falls back to its own text and is asked again alone;
+ * the other lines keep their pass. */
+async function held(ctx, step, lines, check) {
+  const first = await ask(ctx, lines, step);
+  const clean = (rows) => rows.map(({ quoted, replaced, ...l }) => l);
+  const faults = check(clean(first));
+  const broken = lines.filter((l) => first.some((x) => x.id === l.id
+    && x.replaced) || !first.some((x) => x.id === l.id)
+    || named(faults, lines).includes(l));
+  if (broken.length === 0) return { out: clean(first), faults };
+  const again = new Map((await ask(ctx, broken, step))
+    .map((l) => [l.id, l]));
+  const had = new Map(first.map((l) => [l.id, l]));
+  const out = clean(lines.map((l) => again.get(l.id) ?? had.get(l.id))
+    .filter(Boolean));
+  const lost = [...again.values()].filter((l) => l.replaced)
+    .map((l) => `line ${l.id} was replaced`);
+  return { out, faults: [...lost, ...check(out)] };
+}
+
+/** The gate's lines once they pass `check`; throws when they do not. */
+async function asked(ctx, step, lines, check) {
+  const { out, faults } = await held(ctx, step, lines, check);
+  if (faults.length > 0) throw new Error(`${step}: the Arabic gate's `
+    + `rewrite broke the page: ${faults.join('; ')}`);
   return out;
+}
+
+/** The gate's lines for `lines`, kept once they pass `check`. A line
+ * marked `quoted` is a term, not copy. */
+export async function gateOnce(ctx, step, lines, check = () => []) {
+  const file = recordFile(ctx, step, lines);
+  if (fs.existsSync(file)) return read(file);
+  const out = await asked(ctx, step, lines, check);
+  keep(ctx, file, out);
+  return out;
+}
+
+const own = (all, { key }) => all.filter((l) => l.id.startsWith(`${key}.`))
+  .map((l) => ({ ...l, id: l.id.slice(key.length + 1) }));
+
+/** A group's fault under the ids of the shared call, so the line it
+ * names is the one asked again. */
+const faultOf = (g, fault) => {
+  const l = g.lines.find((x) => named([fault], [x]).length > 0);
+  return l ? fault.replace(l.id, `${g.key}.${l.id}`) : `${g.key}: ${fault}`;
+};
+
+/** Several texts in one gate call: a gate call costs far more than a
+ * line, so pages share one. `groups`: [{ key, step, lines, check }],
+ * each kept by its own text, so only what changed is sent again. The
+ * answer is a Map of each key to its lines. */
+export async function gateGroups(ctx, step, groups) {
+  const filed = groups.map((g) => ({ ...g,
+    file: recordFile(ctx, g.step, g.lines) }));
+  const due = filed.filter((g) => !fs.existsSync(g.file));
+  if (due.length > 0) {
+    const sent = due.flatMap((g) => g.lines
+      .map((l) => ({ ...l, id: `${g.key}.${l.id}` })));
+    const out = await asked(ctx, step, sent, (back) => due.flatMap((g) =>
+      g.check(own(back, g)).map((fault) => faultOf(g, fault))));
+    for (const g of due) keep(ctx, g.file, own(out, g));
+  }
+  return new Map(filed.map((g) => [g.key, read(g.file)]));
 }
 
 const textLines = (text) => String(text).split('\n')
   .map((raw, at) => ({ at, mark: MARK.exec(raw)[0],
     text: raw.replace(MARK, '').trim() }));
+
+/** A page's lines as the gate is sent them: its text, then `ids`. */
+export function pageLines(en, ar, ids) {
+  const page = splitPage(ar.arabic ?? '', en.english);
+  return { page, lines: [...page.lines, ...ids.filter((id) => ar[id])
+    .map((id) => ({ id, ar: ar[id] }))] };
+}
 
 /** A page's Arabic as gate lines, and how to put the answer back. */
 export function splitPage(arabic, english) {

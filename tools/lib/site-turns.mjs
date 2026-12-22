@@ -7,6 +7,7 @@ import path from 'node:path';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
 import { seatRepaired } from './site-seat.mjs';
+import { pairedFaults } from './site-engine-check.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const MAX = 140;
@@ -90,18 +91,28 @@ async function arabicOf(ctx, f, english) {
   const faults = faultsOf(f, sent.map((l) => l.id), 'id', 'ar');
   const said = await seatRepaired(ctx, { role: 'arabic-editor',
     step: 'turns-ar', system: AR, facts: f, task: JSON.stringify(sent) },
-  (a) => asField(faults(a.lines)));
-  const gated = await gateOnce(ctx, 'turns', sent.map((l) =>
-    ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })), faults);
-  return sent.map((l) => gated.find((g) => g.id === l.id).ar.trim());
+  (a) => asField([...faults(a.lines),
+    ...pairedFaults(sent, a.lines, f.client)]));
+  return { key: 'turns', step: 'turns', check: faults, lines: sent.map((l) =>
+    ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
 }
 
-/** The `turns` field, or undefined for a concept with no scroll turn. */
-export async function turnLines(ctx, f, concept) {
+/** The lines written but not yet gated, and how to build the field from
+ * the gate's answer; undefined for a concept with no scroll turn. */
+export async function turnsDraft(ctx, f, concept) {
   const screens = turnScreens(concept, f.products);
   if (screens.length === 0) return undefined;
   const en = await englishOf(ctx, f, screens);
-  const ar = await arabicOf(ctx, f, en);
-  return screens.map((s, i) => ({ product: s.product, screen: s.screen,
-    line: { en: en[i], ar: ar[i] } }));
+  return { group: await arabicOf(ctx, f, en), build: (gated) =>
+    screens.map((s, i) => ({ product: s.product, screen: s.screen,
+      line: { en: en[i], ar: gated.find((g) => g.id === `turn-${i + 1}`)
+        .ar.trim() } })) };
+}
+
+/** The `turns` field, gated on its own. */
+export async function turnLines(ctx, f, concept) {
+  const draft = await turnsDraft(ctx, f, concept);
+  if (!draft) return undefined;
+  const { key, lines, check } = draft.group;
+  return draft.build(await gateOnce(ctx, key, lines, check));
 }
