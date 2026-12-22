@@ -934,7 +934,7 @@ export const MARKETING_LIFECYCLE = {
   },
   "card-preview": {
     stage: "production",
-    needs: [{ artifact: "concept-cards", status: "signed-off" }],
+    needs: [{ artifact: "concept-cards", status: "draft" }],
     needsPaid: true,
     cadence: "once",
     clientApproval: "none",
