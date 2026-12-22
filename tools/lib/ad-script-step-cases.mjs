@@ -61,7 +61,8 @@ const out = {};
 { // 2. a planted bad script goes back to the writer with the reasons
   out.planted = [];
   for (const [rule, bad] of [...BAD, ...BAD_SHAPES]) {
-    const r = rig(`bad-${rule}`, [reel('2026-12-23', bad)],
+    const r = rig(`bad-${rule}-${out.planted.length}`,
+      [reel('2026-12-23', bad)],
       (p) => ({ ...p, adScript: GOOD[bad.shape?.toUpperCase()] ?? GOOD.CAFE }));
     const set = await r.seams.makeSet('c', `o-${rule}-${out.planted.length}`,
       1, AT);

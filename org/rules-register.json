@@ -28511,6 +28511,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yx",
+   "source": {
+    "ledger": "4yx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"No, you shouldn't be sending me the website text only. ",
+    "You should tell me the website is done, and we will just ",
+    "just check if everything is fine.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-approval.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

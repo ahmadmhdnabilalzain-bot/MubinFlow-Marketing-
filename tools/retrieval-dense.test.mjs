@@ -127,7 +127,7 @@ test('the image builds the store and the host checks it at start', () => {
   assert.match(cli,
     /cmd !== "migrate"[\s\S]*denseStartupCheck\(\{ root \}\)/);
   assert.match(fs.readFileSync('packages/host-prod/deploy/start.sh', 'utf8'),
-    /marketing-host-prod app/);
+    /^exec node --import tsx src\/cli\.ts app$/m);
   const w = console.warn;
   console.warn = () => {};
   try {
