@@ -3,7 +3,8 @@
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findScreens, pinScreens } from './lib/social-pin-screen.mjs';
+import { findScreens, pinMonitors, pinScreens }
+  from './lib/social-pin-screen.mjs';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
   import.meta.url))('sharp');
@@ -69,3 +70,16 @@ test('a covered corner is not guessed: it has to be marked', async () => {
     fill="#3a2a22"/></svg>`);
   assert.deepEqual(await findScreens(covered), []);
 });
+
+test('monitors take our screens and invented systems, left to right',
+  async () => {
+    const base = await photo();
+    const out = await pinMonitors(base, [{ form: { title: 'CRM',
+      fields: [['Client', 'Example Trading']] } }]);
+    assert.notDeepEqual(await at(out, 200, 140), await at(base, 200, 140));
+    await assert.rejects(pinMonitors(base, [{ screen: await screen() },
+      { screen: await screen() }]), /2 monitors[\s\S]*1[\s\S]*corners/);
+    const marked = await pinMonitors(base, [{ screen: await screen(),
+      corners: QUAD }]);
+    assert.ok((await at(marked, 170, 200))[1] < 60);
+  });

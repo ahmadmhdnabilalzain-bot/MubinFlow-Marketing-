@@ -88,6 +88,13 @@ export function refusedOf(campaigns) {
   }
   return [...seen.values()];
 }
+// the kept piece with only the named slides (1 is the cover) taken anew
+export function mended(old, made, only) {
+  const [copy, ...slides] = [old.design.copy, ...old.design.slides].map(
+    (f, i) => (only.includes(i + 1)
+      ? [made.design?.copy, ...made.design?.slides ?? []][i] ?? f : f));
+  return { ...old, design: { ...old.design, copy, slides } };
+}
 // a draft nobody was shown is passed over, never called the client's refusal
 export function passOver(w, old, request, shown = true) {
   const idea = old.campaign?.idea;
@@ -451,7 +458,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       !again && old.answers !== roundOf({ ...p, request }));
     return { old, w, resumed };
   };
-  const reviewed = async (c, o, p, review, cover) => {
+  const reviewed = async (c, o, p, review, cover, only = []) => {
     const old = written(c, o, p.id);
     const b = await briefOf(c, o);
     // the line is accepted; what is seen follows the review, not the old
@@ -469,7 +476,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // the accepted cover line stands word for word
     const line = cover || old.design?.copy?.en?.headline;
     if (line && w.design?.copy?.en) w.design.copy.en.headline = line;
-    return { w };
+    return { w: only.length ? mended(old, w, only) : w };
   };
   // every seam runs as this order's job: a paid call anywhere inside
   // names the job's folder, service and order without being told
@@ -595,10 +602,12 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     async read(c, o, p) {
       return buyerLook(c, o, written(c, o, p.id), await briefOf(c, o));
     },
-    async draft(c, o, p, review = '', fresh = false, cover = '') {
+    async draft(c, o, p, review = '', fresh = false, cover = '',
+      only = []) {
       // asked again, the words are written anew; a review mends the kept
       // ones, its idea and cover line accepted (4zd)
-      const { w } = review && !fresh ? await reviewed(c, o, p, review, cover)
+      const { w } = review && !fresh ? await reviewed(c, o, p,
+        review, cover, only)
         : await rewritten(c, o, p, review
           ? `${p.request}\nThe lead's review: ${review}` : p.request, true);
       if (DESIGNED.has(w.kind)) w.answers = roundOf(p);

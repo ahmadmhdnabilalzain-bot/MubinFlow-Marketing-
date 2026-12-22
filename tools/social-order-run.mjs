@@ -7,7 +7,7 @@
 //   node ... approve p1 | comment p1 "words" | script-approve p3
 //   node ... words p1 --spend   (the change in words only, no picture)
 //   node ... words p1 --review <file> --spend   (a review;
-//     with --new-ideas too)
+//     with --new-ideas too; --only 2,3 mends those slides)
 //   node ... read p1 --spend    (the buyer's reading of the kept words)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
@@ -71,7 +71,9 @@ if (verb === 'words') {
   const w = await run.draft(piece,
     at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : '',
     process.argv.includes('--new-ideas'),
-    process.argv[process.argv.indexOf('--cover') + 1 || argc] ?? '');
+    process.argv[process.argv.indexOf('--cover') + 1 || argc] ?? '',
+    (process.argv[process.argv.indexOf('--only') + 1 || argc] ?? '')
+      .split(',').filter(Boolean).map(Number));
   console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
     design: w.design, caption: w.caption, left: w.left }, null, 1));
 }

@@ -120,3 +120,33 @@ test('shared words are no repeated list', () => {
     + 'a premium'), slides: [f('Your client keeps the policy and pays the '
     + 'premium')] } }), []);
 });
+
+test('a mend of named slides leaves every other word as it was',
+  async () => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-'));
+    const s = (h) => ({ en: { headline: h } });
+    const design = (a, b, c) => ({ copy: s(a), slides: [s(b), s(c)] });
+    const post = { kind: 'post', platform: 'instagram', day: '2027-01-04',
+      picture: 'A counter', caption: { en: 'Old caption.' },
+      campaign: { idea: 'x' } };
+    const seams = socialSeams({ base, platform: 'instagram',
+      jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
+      briefOf: async () => ({ business: 'K', sector: 'florist',
+        goals: 'orders', tone: 'warm' }),
+      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+        repair: async (_b, p) => p,
+        revise: async () => ({ ...post, caption: { en: 'New caption.' },
+          design: design('New 1', 'New 2', 'New 3') }) },
+      stranger: async () => null,
+      pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
+      standIns: true });
+    const made = await seams.makeSet('c', 'o-9', 1, '2026-12-28T08:00:00Z');
+    const at = path.join(base, 'pieces', 'c', 'o-9', 'p1.json');
+    fs.writeFileSync(at, JSON.stringify({ ...JSON.parse(fs.readFileSync(at,
+      'utf8')), design: design('One', 'Two', 'Three') }));
+    const w = await seams.draft('c', 'o-9', made.pieces[0], 'Mend it',
+      false, '', [3]);
+    assert.deepEqual([w.design.copy, ...w.design.slides].map(
+      (f) => f.en.headline), ['One', 'Two', 'New 3']);
+    assert.equal(w.caption.en, 'Old caption.');
+  });

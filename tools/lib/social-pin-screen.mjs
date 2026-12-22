@@ -197,3 +197,33 @@ export async function pinScreens(photo, pins) {
   return sharp(out, { raw: { width: img.w, height: img.h, channels: 3 } })
     .png().toBuffer();
 }
+
+const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/** An older system as a plain invented form, no brand of anyone's. */
+export function inventedForm({ title, fields }) {
+  const rows = fields.map(([k, v], i) => `<text x="28" y="${130 + i * 96}"
+    font-size="24" fill="#4b5563">${xml(k)}</text><rect x="240"
+    y="${98 + i * 96}" width="560" height="50" fill="#fff"
+    stroke="#9ca3af"/><text x="256" y="${132 + i * 96}" font-size="26"
+    fill="#111827">${xml(v)}</text>`).join('');
+  return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"
+    width="860" height="540" font-family="sans-serif"><rect width="860"
+    height="540" fill="#eef0f3"/><rect width="860" height="64"
+    fill="#4b5563"/><text x="28" y="42" font-size="30"
+    fill="#fff">${xml(title)}</text>${rows}</svg>`)).png().toBuffer();
+}
+
+/** `monitors`, left to right, each `{ screen }` or `{ form }`, with its
+ * marked `corners` where they cannot be found. */
+export async function pinMonitors(photo, monitors) {
+  const need = monitors.filter((m) => !m.corners).length;
+  const found = need ? await findScreens(photo) : [];
+  if (need && (need !== monitors.length || found.length !== need)) {
+    throw new Error(`${monitors.length} monitors and ${found.length} blank `
+      + 'screens found: mark the corners of every one');
+  }
+  return pinScreens(photo, await Promise.all(monitors.map(
+    async (m, i) => ({ corners: m.corners ?? found[i],
+      screen: m.screen ?? await inventedForm(m.form) }))));
+}
