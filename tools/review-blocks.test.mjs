@@ -155,3 +155,14 @@ test('the writers are told the block shapes', () => {
   const f = { concept: { headline: {} }, pages: [] };
   assert.match(englishTask('Services', f), /- Name: what happens/);
 });
+
+test('no block mirrors a picture: words and screens stay readable', () => {
+  const root = new URL('./lib/site-build/blocks/', import.meta.url);
+  const sheets = fs.readdirSync(root, { recursive: true })
+    .filter((f) => f.endsWith('.css'));
+  assert.ok(sheets.length > 10);
+  for (const f of sheets) {
+    assert.doesNotMatch(fs.readFileSync(new URL(f, root), 'utf8'),
+      /scale[X3]?\(\s*-|scale:\s*-|rotateY\(\s*-?180/, f);
+  }
+});

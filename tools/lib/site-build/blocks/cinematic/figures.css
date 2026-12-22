@@ -24,7 +24,11 @@ html[dir=rtl] .blk-figures .bk-pic{
 mask-image:linear-gradient(-90deg,transparent,#000 45%)}
 .blk-figures li:nth-child(even){justify-items:end;text-align:end}
 .blk-figures li:nth-child(even) .bk-pic{inset-inline:0 38%;
-transform:scaleX(-1)}
+-webkit-mask-image:linear-gradient(-90deg,transparent,#000 45%);
+mask-image:linear-gradient(-90deg,transparent,#000 45%)}
+html[dir=rtl] .blk-figures li:nth-child(even) .bk-pic{
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);
+mask-image:linear-gradient(90deg,transparent,#000 45%)}
 .blk-figures .bk-label{background:none}
 html[dir=rtl] .blk-figures .bk-label{background:none}
 .blk-figures .bk-track{position:absolute;inset-inline:0;
