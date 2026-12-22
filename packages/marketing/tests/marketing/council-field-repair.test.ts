@@ -8,9 +8,10 @@ import { input, member, resetJudge, three } from "./council-kit";
 
 const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
 type M = ReturnType<typeof member>;
-const LONG = "x".repeat(120);
+/** Past the runaway guard: the only length still refused (4za). */
+const LONG = "x".repeat(100_001);
 
-/** The seat's first draft answer has a layout line over 80 characters;
+/** The seat's first draft answer has a runaway layout line;
  * its field answers come from `fix` (a path to a new value, by try). */
 function sloppy(m: M, fix: (n: number) => string, seen: string[]): M {
   let drafts = 0; let fields = 0;
@@ -42,8 +43,8 @@ describe("field-level repair", () => {
       expect(r.status).toBe("accepted");
       expect(seen).toHaveLength(1);
       expect(seen[0]).toContain("concepts.0.layout.1");
-      expect(seen[0]).toContain("80");
-      expect(seen[0]).toContain("56");
+      expect(seen[0]).toContain("limit 100000");
+      expect(seen[0]).toContain("at most 70000");
       expect(seen[0]).not.toContain("Strategy statement number 1");
       expect(r.repairs?.[0]).toMatchObject({ phase: "draft", fixed: true });
       expect(r.seats.every((s) => s.failures.length === 0)).toBe(true);
