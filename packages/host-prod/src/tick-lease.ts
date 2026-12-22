@@ -11,6 +11,8 @@ import type { RunnerStep } from "./runner-steps";
 export const PERIOD_MS = 5 * 60_000;
 /** A holder that stops renewing loses the lease after this long. */
 export const LEASE_MS = 2 * 60_000;
+/** A tick still holding the lease after this long is taken as hung. */
+export const HUNG_MS = 60 * 60_000;
 
 const put = (db: SqlRunner, key: string, value: string, at: string) =>
   db.query("insert into host_kv values ('lease', $1, $2, $3) on conflict "
@@ -40,6 +42,13 @@ async function take(db: SqlRunner, owner: string, now: number) {
   return next.rows.length > 0;
 }
 
+/** Lapses the lease, only while it is still this holder's: a holder
+ * that stalled and lost it leaves the next one's alone. */
+const release = (db: SqlRunner, owner: string, at: string) => db.query(
+  "update host_kv set value = $1, updated_at = $2 where area = 'lease' "
+  + "and key = 'tick-until' and value like $3",
+  [`${new Date(0).toISOString()} ${owner}`, at, `% ${owner}`]);
+
 /** Runs `run` only while this host holds the lease; null when another
  * does. A finished run is noted for the watch. */
 export function oneAtATime(h: ProdHost, name: string) {
@@ -47,8 +56,9 @@ export function oneAtATime(h: ProdHost, name: string) {
   const owner = `${name}-${randomUUID().slice(0, 8)}`;
   return async <T>(run: () => Promise<T>): Promise<T | null> => {
     if (!await take(h.db, owner, h.time.ms())) return null;
+    let renewing: Promise<unknown> = Promise.resolve();
     const renew = setInterval(() => {
-      take(h.db, owner, h.time.ms()).catch(() => undefined);
+      renewing = take(h.db, owner, h.time.ms()).catch(() => undefined);
     }, LEASE_MS / 3);
     try {
       const out = await run();
@@ -56,8 +66,9 @@ export function oneAtATime(h: ProdHost, name: string) {
       return out;
     } finally {
       clearInterval(renew);
-      await put(h.db, "tick-until", `${new Date(0).toISOString()} ${owner}`,
-        h.time.iso());
+      // a renewal on its way must not take the lease back after this
+      await renewing;
+      await release(h.db, owner, h.time.iso());
     }
   };
 }
@@ -81,16 +92,17 @@ export function tickWatchStep(h: ProdHost,
   env: Record<string, string | undefined> = process.env): RunnerStep {
   return { id: "tick-watch", everyMs: PERIOD_MS, run: async () => {
     const now = h.time.ms();
-    // a long tick still renewing its lease is alive
     const held = await row(h.db, "tick-until");
-    if (held && Date.parse(held.split(" ")[0]!) > now) return "running";
+    const running = !!held && Date.parse(held.split(" ")[0]!) > now;
     let since = await row(h.db, "tick-done")
       ?? await row(h.db, "watch-since");
     if (!since) {
       since = h.time.iso();
       await put(h.db, "watch-since", since, since);
     }
-    return now - Date.parse(since) <= 2 * PERIOD_MS ? "ticking"
+    // a long tick still renewing its lease is alive, up to a point
+    if (running && now - Date.parse(since) <= HUNG_MS) return "running";
+    return !running && now - Date.parse(since) <= 2 * PERIOD_MS ? "ticking"
       : tell(h, since, env["MARKETING_OPERATIONS_EMAIL"]);
   } };
 }
