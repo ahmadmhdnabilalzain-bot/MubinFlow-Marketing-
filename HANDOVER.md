@@ -59,6 +59,13 @@ LEDGER 4xy to 4yx.
 - The Arabic checkers must run on the machine that makes Arabic:
   `bash tools/arabic-tools-setup.sh`, then export ARABIC_TOOLS_PYTHON
   and CAMELTOOLS_DATA as it prints.
+- The owner's 12 repositories (22 December) were read: none is installed
+  or copied. Ideas to build ourselves after the site and the four pieces:
+  the phone check must also read a page's own `telephone` and `tel:`
+  links (tools/lib/seo-geo-g-schema2.mjs `nap`, a real hole); demo films
+  that zoom on clicks (site_film.py); ad fatigue against each ad's own
+  best week; a moving first frame for reels; a caption check that the
+  first spoken words are not lost.
 - To ask the owner before 23 December: new due dates for the older
   owner rules, else the ledger-map test goes red.
 - For the owner at launch: the judging hold (4oj) stops every CLIENT
