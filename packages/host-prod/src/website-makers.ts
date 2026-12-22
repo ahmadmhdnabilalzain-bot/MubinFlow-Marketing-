@@ -23,6 +23,7 @@ Promise<{ makers: Makers; motion: boolean } | null> {
   if (!env.MF_JOBS_ROOT || !fs.existsSync(file)) return null;
   const m = await import(pathToFileURL(file).href) as Mod;
   const makers = m.makersFor({ live: true, arabicLive: true,
+    judgeLive: true,
     jobsRoot: env.MF_JOBS_ROOT,
     ...(env.MARKETING_BRAND_DIR ? { brandDir: env.MARKETING_BRAND_DIR }
       : {}), ...extra });

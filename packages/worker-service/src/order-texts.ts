@@ -27,6 +27,10 @@ export function needsYou(step: string, time: string): Words {
   return { en: l(a.en).en, ar: l(a.en).ar };
 }
 
+/** The website documents wait for the client's one approval. */
+export const documentsWait: Words =
+  marketingClientLine("order.documents-wait");
+
 export const finished = (): Words => marketingClientLine("order.finished");
 
 
