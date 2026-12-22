@@ -1,8 +1,13 @@
 // A frame that shows somebody who is not the order's own person (LEDGER
 // 4zi): a customer at home, say. They are cast, seen and accepted by the
 // same procedure as anyone, then put in their scene.
+import { createRequire } from 'node:module';
 import { characterOf } from './social-people.mjs';
 import { agesIn } from './people-age.mjs';
+import { findScreens } from './social-pin-screen.mjs';
+
+const sharp = createRequire(new URL(
+  '../../packages/asset-pipe/package.json', import.meta.url))('sharp');
 
 /** The invented person of one such frame: their own, never the order's. */
 export function ownCharacter(s, { business, order }, frame) {
@@ -23,7 +28,7 @@ export async function ownScenes({ w, who, doorFor, keep, pin }) {
     if (!s.own) continue;
     const character = ownCharacter(s, who, i + 2);
     const door = doorFor(character);
-    const take = (words = '', n = 0) => keep(`scene-${i + 2}`,
+    const shot = (words = '', n = 0) => keep(`scene-${i + 2}`,
       `own ${character.id} ${s.own}${words}${n ? ` take ${n}` : ''}`,
       async () => {
         await door.person(character, s.own);
@@ -31,7 +36,35 @@ export async function ownScenes({ w, who, doorFor, keep, pin }) {
           ratio: '4:5', refs: [] });
         return { bytes: r.bytes, standIn: false };
       });
+    // the take as paid for is kept; the closing in is redone from it
+    const take = async (words, n) => {
+      const r = await shot(words, n);
+      return s.monitors ? { ...r, bytes: await closeIn(r.bytes) } : r;
+    };
     out[i] = s.monitors ? await pin(s.monitors, take) : await take();
   }
   return out;
+}
+
+const PHONE_SHARE = 0.31, AT = 0.62, LIFT = 1.12;
+
+/** Closes in on the phone of a take until its screen can be read, and
+ * lifts the shade a little so the frame is not black at a thumbnail. */
+export async function closeIn(bytes) {
+  const { width, height } = await sharp(bytes).metadata();
+  const tall = (q) => q[3][1] - q[0][1] > 1.4 * (q[1][0] - q[0][0]);
+  const [q] = (await findScreens(bytes, { least: 0.008, faceOn: true }))
+    .filter(tall);
+  const lifted = (s) => s.linear(1, 6).modulate({ brightness: LIFT }).png()
+    .toBuffer();
+  if (!q) return lifted(sharp(bytes));
+  const part = Math.min(1, Math.max(0.4,
+    (q[1][0] - q[0][0]) / width / PHONE_SHARE));
+  const [w, h] = [Math.floor(part * width), Math.floor(part * height)];
+  const at = (mid, size, max, where) => Math.max(0,
+    Math.min(max - size, Math.round(mid - size * where)));
+  return lifted(sharp(bytes).extract({
+    left: at((q[0][0] + q[2][0]) / 2, w, width, 0.6),
+    top: at((q[0][1] + q[2][1]) / 2, h, height, AT), width: w, height: h })
+    .resize(width, height));
 }

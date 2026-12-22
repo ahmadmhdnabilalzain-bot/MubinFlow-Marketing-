@@ -430,3 +430,13 @@ test('a client in a frame is cast and seen as their own person', async () => {
   assert.match(said[0], /^cast char-/);
   assert.equal(out[1].standIn, false);
 });
+
+const { closeIn } = await import('./lib/social-own-scene.mjs');
+
+test('a small phone is closed in on until it can be read', async () => {
+  const far = await room('<rect x="450" y="380" width="100" height="200" '
+    + 'fill="#eeeeee"/>');
+  const [q] = await findMonitors(await closeIn(far), 1);
+  assert.ok(q[1][0] - q[0][0] > 240, `${q}`);
+  assert.ok(q[0][1] > 220, 'room for the headline above it');
+});
