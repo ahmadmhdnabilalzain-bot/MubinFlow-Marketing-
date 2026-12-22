@@ -16,7 +16,8 @@ import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
 import { openGate } from './lib/pre-make.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
-import { personOnFile } from './lib/people-cast.mjs';
+import { acceptView, bibleOf, bibleText, personOnFile } from
+  './lib/people-cast.mjs';
 
 const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
   .character;
@@ -124,6 +125,13 @@ test('a scene of a person with nobody accepted on file is refused',
     assert.equal(personOnFile(dir), null);
     fs.rmSync(dir, { recursive: true });
   });
+
+test('the age asked for is cast and judged on the reference views', () => {
+  const bible = bibleOf(who, 'a woman in her early forties');
+  assert.equal(bible.age, 41);
+  assert.match(bibleText(bible), /aged 41, who reads as that age/);
+  assert.match(acceptView(bible), /meant to be 41/);
+});
 
 test('cast, views, file, scene: drafts small, finals 2K, kept',
   async () => {

@@ -23,13 +23,18 @@ export function bibleOf(character, scene = '') {
     .test(scene);
   const man = character.dress === 'kandura' || /\b(man|he|his)\b/i
     .test(scene);
-  return { who: woman ? 'woman' : man ? 'man' : pick(['woman', 'man'], h[0]),
+  const age = /early forties/i.test(scene) ? 41
+    : Number(/\b(?:of|aged|man of|woman of) (\d{2})\b/i.exec(
+      `${scene} ${character.sheet}`)?.[1]) || pick([29, 34, 38], h[4]);
+  const who = woman ? 'woman' : man ? 'man' : pick(['woman', 'man'], h[0]);
+  return { age, who,
     face: pick(FACE, h[1]), skin: pick(SKIN, h[2]),
     signature: pick(SIGNATURE, h[3]), sheet: character.sheet };
 }
 
-export const bibleText = (b) => `An adult ${b.who}. face: ${b.face}; skin: `
-  + `${b.skin}; signature: ${b.signature}. ${b.sheet}`;
+export const bibleText = (b) => `An adult ${b.who} aged ${b.age}, who `
+  + `reads as that age and no older. face: ${b.face}; skin: ${b.skin}; `
+  + ` signature: ${b.signature}. ${b.sheet}`;
 
 // The master is shot in the location's own light, mid-action, never on
 // a grey sheet: a reference lit unlike the scene looks pasted on.
@@ -63,6 +68,11 @@ export const ACCEPT_VIEW = 'This is a casting picture of one person, to be '
   + 'edge, ears and hands. List every fine tell, but answer no only for one '
   + 'that viewer would notice. Answer one JSON object: '
   + '{"believed":true|false,"tells":[{"where","tell"}],"change":""}.';
+
+/** The casting question, with the age the views must read as. */
+export const acceptView = (bible) => `${ACCEPT_VIEW} The person is meant `
+  + `to be ${bible.age}: if they read more than about five years older or `
+  + 'younger, answer no and say so in "change".';
 
 const castDir = (dir, id) => path.join(dir, 'cast', id);
 

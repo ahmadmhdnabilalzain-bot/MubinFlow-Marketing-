@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { changeTask, FACELESS, momentTask, unbanned, writeTask } from
   './people-brief.mjs';
-import { ACCEPT_VIEW, bibleOf, bibleText, filePerson, personOnFile,
+import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
 import { judgePeople } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
@@ -148,7 +148,7 @@ async function viewOf(o, bible, view, before, scene) {
   for (let n = 0; n < 3; n += 1) {
     const t = await takeOf({ ...o, ratio: view.ratio }, { task,
       uploads: before, role: 'The same person as image 1, unchanged: ' });
-    const verdict = await judgeOf(o, t.bytes, { question: ACCEPT_VIEW });
+    const verdict = await judgeOf(o, t.bytes, { question: acceptView(bible) });
     if (o.dir) keepTake(o.dir, t, verdict, `cast-${view.id}-${n}`);
     if (verdict.believed) return { ...t, id: view.id, verdict };
     task = changeTask(task, t.prompt, verdict.change);
