@@ -2,12 +2,11 @@
 // text is the client's: a cut is built only once the client has approved
 // the document that shows it to them, and until then the filed words
 // stand. A cut whose sentence has gone from the filed text is refused.
-import { siteApproval } from '../site-approval.mjs';
+import { clientApproved } from '../site-approval.mjs';
 import { keyOf } from './inputs.mjs';
 
 /** True when the client has approved the copy as it now stands. */
-export const approvedCopy = (order) =>
-  siteApproval(order).approved.includes('website-copy');
+export const approvedCopy = (order) => clientApproved(order, 'website-copy');
 
 const gone = (c) => `website-copy legalChanges: ${c.page} (${c.language}): `
   + `the filed text no longer holds "${c.from}"`;

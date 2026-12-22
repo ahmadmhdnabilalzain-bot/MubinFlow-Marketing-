@@ -174,7 +174,7 @@ export function launchQa() {
 /** The faults of one page file; [] when the page works. */
 export async function siteQaFaults(file, d = {}) {
   const site = await serve(d.root
-    ?? path.dirname(path.resolve(file)));
+    ?? path.dirname(path.resolve(file)), { posts: d.posts });
   const browser = await launchQa();
   const faults = [];
   const hrefs = new Map();

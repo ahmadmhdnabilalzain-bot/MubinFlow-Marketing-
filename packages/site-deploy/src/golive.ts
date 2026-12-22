@@ -9,6 +9,7 @@ import { type BackupRecord, isFresh } from "./backup";
 import { type DeployOptions, type HostRef, withHost } from "./credential";
 import { type Http, text } from "./http";
 import { type BuildFolder, writeBuild } from "./build-folder";
+import { formActions, formServerFaults } from "./form-server";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
 
 // "seo-geo" is the owner's SEO and GEO blacklist as gates (4tc): the
@@ -60,6 +61,9 @@ export type GoLiveInput = {
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
   now: number;
+  /** Where the site's server part answers before the switch; needed
+   * when the build has a form. */
+  formServer?: string;
   /** Where the live check finds the built files (LEDGER 4lo). */
   build?: BuildFolder;
   watch?: { minutes: number; everyMinutes: number;
@@ -127,14 +131,30 @@ async function putBack(
   throw new HostError("rolled-back", `${bad.join("; ")}${tail}`);
 }
 
+/** A site with a form is not switched until its own handler answers. */
+async function formCheck(http: Http, i: GoLiveInput, forms: string[]):
+  Promise<Answer> {
+  if (!forms.length) return ok({});
+  if (!i.formServer) return refuse("not-connected", "the site has a form "
+    + "and no address of its server part was given", "client");
+  const bad = await formServerFaults(http, i.formServer, forms);
+  return bad.length ? refuse("not-connected", bad.join("; "), "retry")
+    : ok({});
+}
+
 export async function goLive(
   o: DeployOptions, i: GoLiveInput,
 ): Promise<Answer<Live>> {
   const free = freeChecks(i);
   if (!free.ok) return free;
+  const forms = formActions(i.files);
+  const served = await formCheck(o.http, i, forms);
+  if (!served.ok) return served;
   return withHost(o, i.host, async (a) => {
     const d = await a.deploy(i.files, "live");
     const bad = [...await smokeTest(o.http, i.smoke),
+      // the live address must reach the same handler
+      ...await formServerFaults(o.http, i.smoke.base, forms),
       ...await watchLive(i, o.http)];
     if (bad.length) return putBack(a, i, d, bad);
     if (i.build) writeBuild(i.build, i.files);

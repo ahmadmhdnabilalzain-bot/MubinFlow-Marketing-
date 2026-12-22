@@ -9,6 +9,7 @@
     {
       "why": "the website documents' writer seats (W-SITE-DOCS)",
       "files": [
+        "tools/lib/site-build/step.mjs",
         "tools/lib/site-seat.mjs"
       ]
     },

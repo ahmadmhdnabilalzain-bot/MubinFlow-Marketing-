@@ -259,8 +259,9 @@ test('fix-site-qa: the QA gate is called and its fault blocks the build',
     assert.equal(r.ok, false);
     assert.match(r.message, /control covered/);
     assert.deepEqual(asks, [false, true]);
-    assert.deepEqual(seen, [['index.html', { handlers: ['lead'] }],
-      ['index.html', { handlers: ['lead'] }]]);
+    // the visit counter's own address is known to the gate
+    const given = { handlers: ['lead'], posts: ['/api/count'] };
+    assert.deepEqual(seen, [['index.html', given], ['index.html', given]]);
     assert.ok(!fs.existsSync(path.join(path.dirname(f), 'build',
       'index.html')));
   });

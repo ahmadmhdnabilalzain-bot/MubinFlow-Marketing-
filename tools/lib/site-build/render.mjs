@@ -9,9 +9,9 @@ import { stageHero } from './stage.mjs';
 import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
-import { clickEvent } from './pages/clicks.mjs';
+import { homeCount } from './pages/clicks.mjs';
 import { socialRow } from './social.mjs';
-import { APP_PENDING } from './pages/needs.mjs';
+import { APP_PENDING, withPendingMark } from './pages/needs.mjs';
 import { CLIENT_APP } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
@@ -134,10 +134,10 @@ function body(page, lang, plan, ctx) {
     // each product's own page, where the brief has one
     p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en
       .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
-    p.count = (dest) => clickEvent(page, ctx, dest);
+    p.count = (group) => homeCount(group, ctx);
     // the opening runs straight into its scenes; the answer follows them
     return [stageHero(doc.lead, p), stageScenes(doc.sections, p),
-      stageWhat(doc.sections, p), stageClose(p)].join('\n');
+      stageWhat(doc.sections, p, doc.lead), stageClose(p)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
     screen: screen(plan.heroScreen) })];
@@ -186,5 +186,6 @@ export function renderPage(page, lang, plan, ctx) {
       esc(ctx.words[lang].skip)}</a>\n${header(page, lang, ctx)}\n`
     + `<main id="main">\n${body(page, lang, plan, ctx)}\n</main>\n`
     + `${footer(page, lang, ctx)}\n</body>\n</html>\n`;
-  return lang === 'ar' ? isolateLatin(doc) : doc;
+  const out = withPendingMark(doc);
+  return lang === 'ar' ? isolateLatin(out) : out;
 }

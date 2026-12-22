@@ -35,9 +35,25 @@ test('a sentence no longer in the filed text is refused by name', () => {
   }
 });
 
-test('the client approved the copy: signed and not waiting again', () => {
-  assert.equal(approvedCopy({ signed: ['website-copy'] }), true);
-  assert.equal(approvedCopy({ signed: [] }), false);
-  assert.equal(approvedCopy({ signed: ['website-copy'],
-    awaiting: [{ artifact: 'website-copy', version: 2 }] }), false);
+const make = { artifact: 'website-copy', kind: 'make' };
+const client = { artifact: 'website-copy', kind: 'sign-off', typed: 'yes',
+  role: 'client' };
+const seat = { artifact: 'website-copy', kind: 'sign-off' };
+const signed = (records, more) =>
+  ({ signed: ['website-copy'], records, ...more });
+
+test('the client approved the copy: typed, signed, not waiting', () => {
+  assert.equal(approvedCopy(signed([make, client])), true);
+  assert.equal(approvedCopy({ signed: [], records: [make, client] }), false);
+  assert.equal(approvedCopy(signed([make, client],
+    { awaiting: [{ artifact: 'website-copy', version: 2 }] })), false);
+});
+
+test('a seat\'s sign-off is not the client\'s approval', () => {
+  assert.equal(approvedCopy(signed([make, seat])), false);
+  assert.equal(approvedCopy(signed([])), false);
+});
+
+test('a copy remade since the client approved it is not approved', () => {
+  assert.equal(approvedCopy(signed([make, client, make, seat])), false);
 });

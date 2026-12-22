@@ -27,6 +27,12 @@ export function siteForm(host: HTMLElement): { dispose: () => void } {
   for (const f of forms) {
     hidden(f, "submissionId").value = newId();
     hidden(f, "openedAt").value = String(Date.now());
+    const opened = performance.now();
+    const filled = hidden(f, "filledMs");
+    const took = () => { filled.value = String(Math.round(
+      performance.now() - opened)); };
+    f.addEventListener("submit", took);
+    offs.push(() => f.removeEventListener("submit", took));
     const consent = f.elements.namedItem("consent") as
       HTMLInputElement | null;
     if (!consent) continue;

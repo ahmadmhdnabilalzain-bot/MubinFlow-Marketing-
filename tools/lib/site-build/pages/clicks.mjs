@@ -12,3 +12,7 @@ export function clickEvent(page, ctx, destination) {
   return (ctx.events ?? []).map((e) => e.event)
     .find((e) => e.startsWith(want) && e.endsWith('_clicked')) ?? null;
 }
+
+/** A home button's event: its group's product, not the home page's. */
+export const homeCount = (group, ctx) =>
+  clickEvent({ name: group.product.en }, ctx, group.to);

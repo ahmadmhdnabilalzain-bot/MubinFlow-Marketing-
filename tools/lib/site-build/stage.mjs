@@ -58,7 +58,7 @@ const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
  * counted one names its event, as on the product's own page. */
 export function actionLink(g, p, i, cls) {
   if (!g.action?.[p.lang]) return '';
-  const event = p.count?.(g.to);
+  const event = p.count?.(g);
   const count = event ? ` data-mf-block="count" data-count="${esc(event)
   }" data-lang="${p.lang}"` : '';
   return `<a class="${cls}" href="${esc(p.links[i])}"${count}>${

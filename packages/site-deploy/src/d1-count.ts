@@ -13,6 +13,8 @@ export const SCHEMA = [
     + "n INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS seen (day TEXT NOT NULL, id TEXT NOT "
     + "NULL, PRIMARY KEY (day, id))",
+  "CREATE TABLE IF NOT EXISTS beat (job TEXT PRIMARY KEY, "
+    + "at INTEGER NOT NULL)",
 ];
 
 export function d1Store(db: D1) {

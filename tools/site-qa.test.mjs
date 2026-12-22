@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { siteQaFaults, controlFaults, formFaults }
   from './lib/site-qa.mjs';
+import { QA_STANDINS } from './lib/site-build/pages/needs.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-qa-'));
 const BODY = '<header><a class="b" href="/other.html">Other page</a>'
@@ -127,4 +128,13 @@ test('the page\'s own touch icon on its live address is not a fault, '
   assert.equal(isOwnIconBlock(csp('https://evil.example/x.png'), icons),
     false);
   assert.equal(isOwnIconBlock('Uncaught TypeError', icons), false);
+});
+
+test('a counted press passes the preview check', async () => {
+  const f = page(`${BODY}<button class="b" id="start">Start</button>`
+    + "<script>document.getElementById('start').addEventListener('click',"
+    + "()=>navigator.sendBeacon('/api/count','x'))</script>");
+  assert.deepEqual(await siteQaFaults(f, { ...QA_STANDINS }), []);
+  const bare = await siteQaFaults(f);
+  assert.ok(bare.some((x) => /api\/count/.test(x)), bare);
 });

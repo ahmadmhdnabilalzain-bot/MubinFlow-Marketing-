@@ -5,14 +5,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cspOf } from '../../web-assemble.mjs';
-import { clickEvent } from './clicks.mjs';
+import { clickEvent, homeCount } from './clicks.mjs';
 import { kindOf } from './kind.mjs';
 
 const read = (name) => fs.readFileSync(new URL(`client/${name}`,
   import.meta.url), 'utf8');
-
-const counts = (product, to, ctx) => Boolean(clickEvent({ name: product },
-  ctx, to));
 
 /** The script a page carries, or null. */
 export function scriptOf(page, ctx) {
@@ -20,7 +17,7 @@ export function scriptOf(page, ctx) {
   if (kind === 'contact') return read('contact.js');
   // the staged home's product buttons are counted as their pages' are
   if (page.key === 'home' && ctx.first) {
-    return ctx.first.groups.some((g) => counts(g.product.en, g.to, ctx))
+    return ctx.first.groups.some((g) => homeCount(g, ctx))
       ? read('count.js') : null;
   }
   const counted = kind === 'product' && (page.copy.callsToAction ?? [])
