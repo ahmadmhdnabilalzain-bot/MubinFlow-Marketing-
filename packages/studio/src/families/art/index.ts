@@ -5,4 +5,5 @@ import { storyArt } from './component';
 import { storyRoom } from './room';
 
 export const family: Family = { id: 'art', title: 'Motion art',
-  components: [storyArt, storyRoom], cases: [], joins: [], moves: [], finishes: [] };
+  components: [storyArt, storyRoom],
+  cases: [], joins: [], moves: [], finishes: [] };

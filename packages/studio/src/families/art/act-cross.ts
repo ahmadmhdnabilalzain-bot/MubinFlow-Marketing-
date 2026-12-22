@@ -13,7 +13,7 @@ import type { Key } from './camera';
 
 /** Where the app stands: one room further along. */
 export const APP_X = 1900;
-export const APP_Y = 1330;
+export const APP_Y = 1250;
 /** The question enters, reaches the form and leaves it, on beats. */
 export const IN_AT = 8;
 export const OUT_AT = 30;

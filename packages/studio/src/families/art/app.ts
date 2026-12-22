@@ -34,19 +34,19 @@ function track(k: AppLook, steps: string[], x: number, y: number,
   });
 }
 
-/** The phone, standing at (cx, cy): 860 by 1150, its top at cy - 575. */
+/** The phone, standing at (cx, cy): 860 by 1000, its top at cy - 500. */
 export function app(k: AppLook, title: string, steps: string[], cx: number,
   cy: number, g: number, at: number): Item[] {
-  const body = shape('phone', 'app', roundRect(860, 1150, 120),
+  const body = shape('phone', 'app', roundRect(860, 1000, 120),
     { fill: k.ink, stroke: k.paper, sw: 20 }, pose(cx, cy));
   const t = ramp(g, at - 8, 12);
   const size = fit(title, k.face, 150, 720);
   const head = shape('band', 'app', roundRect(780, 300, 60), { fill: k.paper,
-    opacity: t }, pose(cx, cy - 340));
+    opacity: t }, pose(cx, cy - 290));
   const scan = shape('scan', 'app', roundRect(190, 18, 9), { fill: k.accent,
-    opacity: 0.8 }, pose(cx - 250 + ((g * 14) % 500), cy + 480));
+    opacity: 0.8 }, pose(cx - 250 + ((g * 14) % 500), cy + 420));
   return [body, head, words('app-title', 'app', title,
     { face: k.face, size, fill: k.ink, opacity: t },
-    pose(cx, cy - 290 + (1 - t) * 60)),
-  ...track(k, steps, cx - 270, cy - 30, g, at), scan];
+    pose(cx, cy - 240 + (1 - t) * 60)),
+  ...track(k, steps, cx - 270, cy + 10, g, at), scan];
 }

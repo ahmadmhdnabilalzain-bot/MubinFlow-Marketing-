@@ -29,8 +29,9 @@ export function hopsOf(c: Ctx): Hop[] {
 
 export const carryKeys = (c: Ctx, from: number): Key[] => [
   ...hopsOf(c).map((h, i): Key => ({ f: from + h.at, d: Math.min(12, h.dur),
-    x: lerp(540, h.to[0], 0.2), y: lerp(960, h.to[1], 0.14), z: 1.07 + i
-      * 0.008, rot: (i % 2 ? 1 : -1) * (0.6 + i * 0.2) })),
+    x: lerp(540, h.to[0], 0.32), y: lerp(960, h.to[1], 0.2),
+    // closer and more tilted with every trip: it is getting to you
+    z: 1.03 + i * 0.033, rot: (i % 2 ? 1 : -1) * (0.6 + i * 0.45) })),
   { f: from + c.len, d: 12, x: 540, y: 960, z: 1 }];
 
 function room(c: Ctx, hops: Hop[]) {

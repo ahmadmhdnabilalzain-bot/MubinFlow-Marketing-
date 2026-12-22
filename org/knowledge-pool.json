@@ -656,16 +656,16 @@
    "bytes": 243273
   },
   "social-content/craft": {
-   "files": 1606,
-   "bytes": 10559225
+   "files": 1607,
+   "bytes": 10560484
   },
   "social-campaigns/craft": {
-   "files": 1690,
-   "bytes": 11144609
+   "files": 1691,
+   "bytes": 11145868
   },
   "website/craft": {
-   "files": 1732,
-   "bytes": 11290227
+   "files": 1733,
+   "bytes": 11291486
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -40898,9 +40898,16 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "e48adade8c971642",
+     "0c9c4b559c1547ca",
      "craft",
-     29231
+     29493
+    ],
+    "art.md": [
+     "Studio catalogue: Motion art",
+     "Generated from the families of packages/studio...",
+     "31bc3dbc868d795a",
+     "craft",
+     997
     ],
     "brand.md": [
      "Studio catalogue: Brand",

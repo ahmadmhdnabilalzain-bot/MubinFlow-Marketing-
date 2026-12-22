@@ -183,12 +183,6 @@ component takes are refused.
   head, arm, forearm and a cloth tail) painted in colours you choose: it
   waves, nods, and the tail swings and settles.
 
-### art
-- story-art: A whole story drawn as one motion piece from a direction: a
-  cast, a carrier, a lock, type that acts and one camera. Needs: plan.
-- story-room: Large dim shapes of the cast’s colours, far behind it. Needs:
-  colours.
-
 ### Steps of a motion (optional keys of `motion`, beside the one component)
 - finish: { kind, props }: a stylised look over the whole film: halftone,
   dither, posterise or ink-edge (props: strength 0 to 1, and the look's own).

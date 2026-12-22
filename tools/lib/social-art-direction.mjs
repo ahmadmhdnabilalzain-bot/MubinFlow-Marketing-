@@ -31,6 +31,8 @@ export async function directionTask(script, brand, faults = []) {
     + '"eyes": true|false, "carrier", "lock", "cast": [{"shape", "face", '
     + '"colour", "manner"}] one per system in order, "rhythm": {"meet", '
     + '"carry", "join", "cross", "close"} in beats of half a second}.',
+  `Fewest beats: meet ${script.meet.systems.length + 5}, carry 10, join 6, `
+    + 'cross 7, close 6; 30 seconds at most in all.',
   `shape: ${t.SHAPES.join('|')}; face and display: ${t.FACES.join('|')}; `
     + `manner: ${t.MANNERS.join('|')}; carrier: ${t.CARRIERS.join('|')}; `
     + `lock: ${t.LOCKS.join('|')}.`,

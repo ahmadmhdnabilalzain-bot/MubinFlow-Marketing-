@@ -49,7 +49,8 @@ function label(id: string, m: Member, name: string, s: State, base: Mat,
   ink: string): Item[] {
   const rows = nameLines(name);
   const most = s.r * (m.shape === 'disc' || m.shape === 'hex' ? 1.62 : 1.76);
-  const size = Math.min(s.r * (m.face === 'condensed' ? 0.95 : 0.6), ...rows.map((t) =>
+  const tall = s.r * (m.face === 'condensed' ? 0.95 : 0.6);
+  const size = Math.min(tall, ...rows.map((t) =>
     (most * 100) / textWidth(t, m.face, 100)));
   const drop = s.eyes ? s.r * 0.3 : 0;
   return rows.map((t, i) => words(`${id}-n${i}`, 'character', t,
@@ -89,14 +90,16 @@ export function character(id: string, m: Member, name: string, s: State,
     (p.rot + (s.rot ?? 0)) * still + s.turned * s.away * 7 * still,
     (1 + (p.sx - 1) * still) * turn,
     (1 + (p.sy - 1) * still) * (s.squash ?? 1));
+  // a ring is hollow while it stands alone; joined, it is solid
+  const hollow = m.shape === 'ring' && !outline;
   const body = shape(`${id}-body`, 'character', outline ?? ring(m.shape,
     s.r), { fill: m.colour, opacity: s.opacity ?? 1,
-    ...(m.shape === 'ring' ? { fill: 'none', stroke: m.colour,
+    ...(hollow ? { fill: 'none', stroke: m.colour,
       sw: s.r * 0.34 } : {}) }, base);
   return [body,
     ...(s.eyes ? eyes(id, base, s.r, { ...s, opacity: (s.opacity ?? 1)
       * clamp01(1 - bare * 2) }, ink, f, i + 1) : []),
-    ...label(id, m, name, s, base, m.shape === 'ring' ? m.colour : ink)];
+    ...label(id, m, name, s, base, hollow ? m.colour : ink)];
 }
 
 /** The rest of the crowd: small ones peeking in from the edges. */

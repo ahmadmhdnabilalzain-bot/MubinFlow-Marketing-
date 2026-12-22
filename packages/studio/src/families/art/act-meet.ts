@@ -25,7 +25,8 @@ export function meet(c: Ctx): Out {
     const pulse = c.g >= nameAt(i) ? 1 - clamp01((c.g - nameAt(i)) / 14) : 0;
     const turned = i === 1 ? 0.75 + 0.25 * ramp(c.g, 16, 14)
       : ramp(c.g, 20 + i * 6, 14);
-    const st = stateAt(h, { turned, gaze: [h.away, 0], squash: 1 + 0.14 * pulse * Math.sin(c.g - nameAt(i)) });
+    const squash = 1 + 0.14 * pulse * Math.sin(c.g - nameAt(i));
+    const st = stateAt(h, { turned, gaze: [h.away, 0], squash });
     const burst = pulse > 0 && pulse < 1 ? [shape(`burst${i}`, 'fx',
       circle(h.r * (1.05 + 0.5 * (1 - pulse)), 48), { stroke: m.colour,
         sw: 16 * pulse, opacity: pulse }, pose(h.x, h.y))] : [];

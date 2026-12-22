@@ -1,7 +1,8 @@
 // The direction code falls back to when the seat's cannot be used, so a
 // film is still made with nobody stepping in.
 import type { Direction, Member, Script, ActName } from './types';
-import { ACTS, BEAT } from './types';
+import { ACTS } from './types';
+import { floorsOf } from './direction';
 
 const CAST: Member[] = [
   { shape: 'sheet', face: 'serif', colour: '#ff6f4d', manner: 'formal' },
@@ -19,8 +20,7 @@ const RHYTHM: Record<ActName, number> = { meet: 10, carry: 10, join: 7,
 export function fallbackDirection(s: Script): Direction {
   const words = s.meet.systems.length;
   const rhythm = { ...RHYTHM };
-  for (const a of ACTS) rhythm[a] = Math.max(RHYTHM[a], Math.ceil(
-    (a === 'meet' ? (words * 2 + 6) / 3.5 + 1 : 0) * 30 / BEAT));
+  for (const a of ACTS) rhythm[a] = Math.max(RHYTHM[a], floorsOf(words)[a]);
   return { metaphor: 'Strangers in one room, backs turned; one question '
     + 'carried by hand; an introduction locks them into one form.',
   ground: '#10151c', paper: '#f4f6f8', accent: '#f7c948',

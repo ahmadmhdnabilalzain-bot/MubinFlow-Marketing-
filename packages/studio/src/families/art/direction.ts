@@ -35,13 +35,19 @@ function actWords(s: Script): Record<ActName, string> {
 const READING = 3.5;
 const MAX_FRAMES = 30 * 30;
 
+/** The beats each act's own choreography needs, for a cast of `n`. */
+export const floorsOf = (n: number): Record<ActName, number> =>
+  ({ meet: n + 5, carry: 10, join: 6, cross: 7, close: 6 });
+
 function rhythmFaults(d: Direction, s: Script): string[] {
   const said = actWords(s);
+  const floors = floorsOf(s.meet.systems.length);
   const short = ACTS.flatMap((act) => {
-    const need = said[act].split(/\s+/).filter(Boolean).length / READING + 1;
-    const have = d.rhythm[act] * BEAT / 30;
-    return have >= need ? [] : [`rhythm.${act}: ${have} s is too short to `
-      + `read its words; give it ${Math.ceil(need * 2)} beats or more`];
+    const words = said[act].split(/\s+/).filter(Boolean).length;
+    const need = Math.max(floors[act],
+      Math.ceil((words / READING + 1) * 30 / BEAT));
+    return d.rhythm[act] >= need ? [] : [`rhythm.${act}: ${d.rhythm[act]} `
+      + `beats is too short to read and play it; give it ${need} or more`];
   });
   const total = ACTS.reduce((n, a) => n + d.rhythm[a] * BEAT, 0);
   return total <= MAX_FRAMES ? short
