@@ -1,0 +1,94 @@
+// The first screen: refused while any signed word is missing, and each
+// screen cut to its content so it can be read.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { actionLink, stageFaults } from './lib/site-build/stage.mjs';
+import { homeCount } from './lib/site-build/pages/clicks.mjs';
+import { scriptOf } from './lib/site-build/pages/script.mjs';
+import { CLIENT_APP } from './lib/site-cta.mjs';
+import { contentBox } from './lib/site-build/crop.mjs';
+import { stageOf } from './lib/site-build/stage-words.mjs';
+import { stageClose, stageWhat } from './lib/site-build/stage-scenes.mjs';
+
+const both = (t) => ({ en: t, ar: t });
+const group = { product: both('A'), live: both('Live'), note: both('Demo'),
+  line: both('Line'), action: both('Go'), screens: ['a'], to: '/a' };
+
+test('a first screen with every word in both languages passes', () => {
+  assert.deepEqual(stageFaults({ groups: [group] }, ['en', 'ar']), []);
+});
+
+test('a missing Arabic word is refused by name, never filled in', () => {
+  const faults = stageFaults({ groups: [{ ...group,
+    note: { en: 'Demo' } }] }, ['en', 'ar']);
+  assert.deepEqual(faults,
+    ['website-copy home: firstScreen group 1 has no ar "note"']);
+});
+
+test('a screen with side margins is cut; a full one is kept', async () => {
+  const at = 'docs/briefs/site-v3-client/screens/insurance-brokers';
+  const cut = await contentBox(`${at}/company-fleet.webp`);
+  assert.ok(cut.width < 2880 * 0.7 && cut.left > 2880 * 0.15);
+  assert.ok(cut.top > 0, 'the header bar goes with the margins');
+  assert.equal(await contentBox(`${at}/broker-home.webp`), null);
+});
+
+const concept = { screenIds: ['home', 'claims', 'fleet', 'calendar'],
+  motion: 'Two turns: home, fleet, claims in turn; then calendar.' };
+const copy = { firstScreen: { headline: both('H'), lead: both('L'),
+  products: ['Brokers', 'Marketing'], liveMark: both('Live'),
+  demoLabel: both('Demo'), menu: [{ en: 'Home' }, { en: 'Products' },
+    { en: 'About' }],
+  actions: [{ product: 'Marketing', label: both('Start') },
+    { product: 'Brokers', label: both('Book') }] } };
+const pages = [{ key: 'home', copy: { callsToAction: [
+  { destination: '/contact' }, { destination: '/marketing' }] } },
+{ key: 'about' }];
+
+test('the copy, concept and order make each product’s group', () => {
+  const first = stageOf(copy, { pages, concept,
+    assets: [{ id: 'calendar', product: 'Marketing' }] });
+  const [brokers, marketing] = first.groups;
+  assert.deepEqual(brokers.screens, ['home', 'fleet', 'claims']);
+  assert.deepEqual(marketing.screens, ['calendar']);
+  assert.equal(brokers.action.en, 'Book');
+  assert.equal(marketing.to, '/marketing');
+  assert.deepEqual(first.menu.map((m) => m.to),
+    ['/', '/#products', '/about']);
+});
+
+test('no firstScreen in the copy gives no staged screen', () => {
+  assert.equal(stageOf({}, { pages, concept }), null);
+});
+
+test('the closing repeats no picture and leads with a copy line', () => {
+  const first = { headline: both('The line'), groups: [group, group] };
+  const html = stageClose({ lang: 'en', first, links: ['/a', '/b'] });
+  assert.ok(!html.includes('<img'));
+  assert.match(html, /class="st-big">The line</);
+  assert.equal(html.match(/class="btn/g).length, 2);
+});
+
+test('a home button counts under its product, and the script agrees', () => {
+  const ctx = { events: [{ event: 'marketing_start_clicked' }],
+    first: { groups: [{ ...group, product: both('Marketing'),
+      to: CLIENT_APP }] } };
+  const home = { key: 'home', name: 'Home' };
+  const [g] = ctx.first.groups;
+  const html = actionLink(g, { lang: 'en', links: ['#a'],
+    count: (grp) => homeCount(grp, ctx) }, 0, 'btn');
+  assert.match(html, /data-mf-block="count"/);
+  assert.match(html, /data-count="marketing_start_clicked"/);
+  assert.match(scriptOf(home, ctx), /sendBeacon/);
+});
+
+test('the answer paragraph stays on the page when the first screen has '
+  + 'its own line', () => {
+  const lead = [{ k: 'h1', t: 'H' }, { k: 'p', t: 'The answer.' }];
+  const p = { lang: 'en', about: ['#a'],
+    first: { lead: both('Short line.'), groups: [group] } };
+  const sections = [[{ k: 'h2', t: 'What' }, { k: 'p', t: 'Text.' }]];
+  assert.match(stageWhat(sections, p, lead), /The answer\./);
+  const same = { ...p, first: { groups: [group] } };
+  assert.doesNotMatch(stageWhat(sections, same, lead), /The answer\./);
+});

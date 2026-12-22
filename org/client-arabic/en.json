@@ -1037,7 +1037,7 @@
       "number to reply to this enquiry and follow it up. I can ask them ",
       "to stop at any time."
     ],
-    "received": "Thank you. We have your message and will reply soon.",
+    "received": "Thank you. We have your message.",
     "noConsent": "Please tick the box to agree before sending.",
     "invalid": [
       "Some details are missing or not valid. Please check them and ",

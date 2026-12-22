@@ -9,6 +9,7 @@ import { type BackupRecord, isFresh } from "./backup";
 import { type DeployOptions, type HostRef, withHost } from "./credential";
 import { type Http, text } from "./http";
 import { type BuildFolder, writeBuild } from "./build-folder";
+import { formActions, formServerFaults } from "./form-server";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
 
 // "seo-geo" is the owner's SEO and GEO blacklist as gates (4tc): the
@@ -60,6 +61,9 @@ export type GoLiveInput = {
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
   now: number;
+  /** Where the site's server part answers before the switch; needed
+   * when the build has a form. */
+  formServer?: string;
   /** Where the live check finds the built files (LEDGER 4lo). */
   build?: BuildFolder;
   watch?: { minutes: number; everyMinutes: number;
@@ -69,10 +73,26 @@ export type Live = {
   url: string; deployId: string; notify: string[];
 };
 
+/** The build says what it still lacks (an app address, a form inbox):
+ * a site with anything on that list never goes live. */
+function missingFrom(files: SiteFile[]): string[] {
+  const f = files.find((x) => x.path === "golive-needs.json");
+  if (!f) return [];
+  try {
+    const list: unknown = JSON.parse(new TextDecoder().decode(f.bytes))
+      .missing;
+    return Array.isArray(list) ? list.map(String)
+      : ["golive-needs.json holds no list"];
+  } catch { return ["golive-needs.json cannot be read"]; }
+}
+
 /** Free checks only; no write. */
 export function freeChecks(i: GoLiveInput): Answer {
   const g = preLaunchGate(i.preLaunch);
   if (!g.ok) return g;
+  const needs = missingFrom(i.files);
+  if (needs.length) return refuse("not-connected",
+    `the site still lacks: ${needs.join("; ")}`, "client");
   if (!i.stagingProved) return refuse("staging-not-proved", "staging was "
     + "not read as a visitor and a crawler would", "retry");
   const r = checkRelease(i.release, "publish-page-or-site-change",
@@ -111,14 +131,30 @@ async function putBack(
   throw new HostError("rolled-back", `${bad.join("; ")}${tail}`);
 }
 
+/** A site with a form is not switched until its own handler answers. */
+async function formCheck(http: Http, i: GoLiveInput, forms: string[]):
+  Promise<Answer> {
+  if (!forms.length) return ok({});
+  if (!i.formServer) return refuse("not-connected", "the site has a form "
+    + "and no address of its server part was given", "client");
+  const bad = await formServerFaults(http, i.formServer, forms);
+  return bad.length ? refuse("not-connected", bad.join("; "), "retry")
+    : ok({});
+}
+
 export async function goLive(
   o: DeployOptions, i: GoLiveInput,
 ): Promise<Answer<Live>> {
   const free = freeChecks(i);
   if (!free.ok) return free;
+  const forms = formActions(i.files);
+  const served = await formCheck(o.http, i, forms);
+  if (!served.ok) return served;
   return withHost(o, i.host, async (a) => {
     const d = await a.deploy(i.files, "live");
     const bad = [...await smokeTest(o.http, i.smoke),
+      // the live address must reach the same handler
+      ...await formServerFaults(o.http, i.smoke.base, forms),
       ...await watchLive(i, o.http)];
     if (bad.length) return putBack(a, i, d, bad);
     if (i.build) writeBuild(i.build, i.files);

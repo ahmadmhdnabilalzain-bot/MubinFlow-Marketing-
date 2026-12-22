@@ -4,7 +4,7 @@
 // `address` and a `created_at`; the next page is a whole address).
 // A withdrawal read back is returned as a record for the caller to
 // store; this connector keeps none of its own.
-import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import { marketingOk, marketingRefuse } from "@payroll/marketing/common";
 import type { EmailCtx } from "./ctx";
 import {
   call, isDomain, openKey, sameHost, tidy, type Ans, type Json,

@@ -12,4 +12,4 @@ export const CONSENT_LINES: Record<Lang, (business: string) => string> = {
 };
 
 export const consentLine = (spec: FormSpec, lang: Lang): string =>
-  CONSENT_LINES[lang](spec.business[lang]);
+  spec.consentText?.[lang] ?? CONSENT_LINES[lang](spec.business[lang]);

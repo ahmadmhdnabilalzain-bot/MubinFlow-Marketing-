@@ -17,5 +17,11 @@
   },
   "devDependencies": {
     "@types/node": "22.20.7"
+  },
+  "imports": {
+    "#live-fetch": {
+      "workerd": "./src/fetch-worker.ts",
+      "default": "./src/fetch-gated.ts"
+    }
   }
 }

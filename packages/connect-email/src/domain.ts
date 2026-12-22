@@ -4,7 +4,7 @@
 // each; SPF and DKIM are judged from those. DMARC is not among
 // Mailgun's records, so it is read from DNS through the host's
 // resolver. Nothing counts as ready unless it is shown to be.
-import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import { marketingOk, marketingRefuse } from "@payroll/marketing/common";
 import type { EmailCtx } from "./ctx";
 import { call, isDomain, openKey, type Ans, type Json } from "./mailgun";
 

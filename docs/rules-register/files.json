@@ -35435,6 +35435,50 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/adapters/cloudflare-form.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "* was left unset refuses them instead of losing them. */ ⏎ ",
+    "/** The visitor's clock never counts: the page says only ",
+    "how long the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/cloudflare-mail.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the form then refuses rather than take what it cannot ",
+    "deliver."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/cloudflare-site.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A counting fault never undoes a delivered enquiry. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/cloudflare-site.test.ts",
+    "packages/site-deploy/tests/form-server.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/adapters/sftp.ts",
    "rules": 1,
    "kinds": "website",
@@ -35523,6 +35567,21 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/d1-count.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// at once are two, never one. Ids of counted sends go ",
+    "after their day."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/dns-access.ts",
    "rules": 1,
    "kinds": "website",
@@ -35569,12 +35628,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ * triage seat with both reasons (4ea: never a ",
-    "dead end). */"
+    "ten checks ⏎ * a site with anything on that list never ",
+    "goes live. */"
    ],
    "check": "code",
    "evidence": [
