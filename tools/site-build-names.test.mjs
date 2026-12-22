@@ -40,7 +40,7 @@ test('a window opens on a capture even when the sections take all', () => {
 
 // the title on two lines is still one name to the brand rule (4sv)
 test('the brand rule reads a two-line title as one name', () => {
-  for (const name of ['MubinFlow - Insurance Brokers', 'MubinFlow - Marketing']) {
+  for (const name of [NAME, 'MubinFlow - Marketing']) {
     const page = `<p class="st-name">${nameLines(name)}</p>`;
     assert.deepEqual(termFaults(page, []), [], name);
     assert.deepEqual(clientTextFaults(page, 'page-text'), [], name);
