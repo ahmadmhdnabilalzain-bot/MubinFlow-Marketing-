@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
  "envelope": {
   "artifact": "arabic-brand-sheet",
   "client": "mubinflow-ae-site",
@@ -16,6 +17,39 @@
   "signOff": {
    "by": "creative-director",
    "date": "2026-12-22"
+=======
+  "envelope": {
+    "artifact": "arabic-brand-sheet",
+    "client": "mubinflow-ae-site",
+    "version": 1,
+    "date": "2026-12-22",
+    "author": "arabic-editor",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 9
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-22"
+    },
+    "clientApproval": {
+      "name": "mubinflow-ae-site",
+      "role": "owner",
+      "date": "2026-12-22",
+      "proof": "typed \"yes\" at 2026-12-22T04:28:16.339+04:00 through the signoff command"
+    },
+    "openItems": [
+      {
+        "item": "Confirm that the names stay in Latin letters.",
+        "owner": "client"
+      }
+    ],
+    "handOff": []
+>>>>>>> db6d4fbe3
   },
   "clientApproval": {
    "name": "mubinflow-ae-site",
