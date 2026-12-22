@@ -3,6 +3,8 @@
 // the place of Java here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import { javaArgs, superviseLanguageTool }
   from './lib/languagetool-server.mjs';
 
@@ -38,4 +40,18 @@ test('a server that never answers is not ready', async () => {
     command: ['/no/such/java', []], log: () => {} });
   try { assert.equal(await lt.ready(600), false); }
   finally { await lt.stop(); }
+});
+
+test('one setting moves the server, the probe and the gate', () => {
+  const seen = execFileSync(process.execPath, ['--import', 'tsx', '-e', `
+    const s = await import('./tools/lib/languagetool-server.mjs');
+    const g = await import(
+      './packages/arabic-gate/src/tool-languagetool.ts');
+    console.log(s.LT_PORT, g.LANGUAGETOOL_URL);`],
+  { encoding: 'utf8', env: { ...process.env, LANGUAGETOOL_PORT: '8099' },
+    cwd: new URL('..', import.meta.url) });
+  assert.match(seen, /^8099 http:\/\/127\.0\.0\.1:8099\/v2\/check/);
+  const tier = fs.readFileSync(
+    new URL('./lib/arabic-tools-tier.mjs', import.meta.url), 'utf8');
+  assert.ok(!tier.includes('127.0.0.1:8081'), 'the tier asks one port');
 });

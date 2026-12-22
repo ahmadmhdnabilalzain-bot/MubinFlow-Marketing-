@@ -5,7 +5,8 @@
 import { spawn } from 'node:child_process';
 import { gatedFetch } from './usage.mjs';
 
-export const LT_PORT = 8081;
+/** `LANGUAGETOOL_PORT` moves the server and every caller of it. */
+export const LT_PORT = Number(process.env.LANGUAGETOOL_PORT) || 8081;
 export const LT_VERSION = '6.6'; // as tools/arabic-tools-setup.sh pins it
 
 export const javaArgs = ({ dir, port = LT_PORT, heapMb = 768 }) => [
