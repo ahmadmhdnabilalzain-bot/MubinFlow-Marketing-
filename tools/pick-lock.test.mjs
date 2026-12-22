@@ -93,6 +93,7 @@ test('the job ticks: the pick builds on at once, no wait, no lock '
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
+        renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };
   const row = { id: 'website-order', every: 'order', hour: 0, what: '' };
   const a = await orderJobs(e, row, 'c', '2026-12-20T08:01:00Z',

@@ -46,6 +46,7 @@ function rig(order: ReturnType<typeof stubOrder>,
         notified.push(n); return { ok: true }; } },
       store: { get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
+        renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;
   const row = JOBS.find((j) => j.id === "website-order")!;
   const s = { tick: () => orderJobs(e, row, "demo-bakery",

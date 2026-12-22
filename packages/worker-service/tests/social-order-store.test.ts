@@ -36,6 +36,7 @@ function host(dir: string, owner = "job") {
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
+        renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
   return { rec, tick: (at = AT) => socialOrderJobs(e, row, "dune", at,
