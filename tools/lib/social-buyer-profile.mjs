@@ -110,7 +110,8 @@ export async function positionedBrief({ records, profile = records, client,
     draft: draft && (async (ask) => {
       const lacks = ask.missing.filter((k) => !held?.made?.[k]);
       if (held && !lacks.length) return held.made;
-      const made = await draft(ask);
+      // a part the draft left out is still filled: nothing waits
+      const made = { ...bare(brief), ...await draft(ask) };
       held = { made: { ...made, ...held?.made }, drafted: ask.missing,
         at: new Date().toISOString() };
       await records.put(DRAFTS, key, held);

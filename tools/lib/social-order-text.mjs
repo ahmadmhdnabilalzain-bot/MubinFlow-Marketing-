@@ -30,6 +30,14 @@ const readJson = (file) => {
   }
 };
 
+function setAside(file) {
+  let n = 1;
+  const at = () => file.replace(/\.json$/, `.corrupt-${n}.json`);
+  while (fs.existsSync(at())) n++;
+  fs.renameSync(file, at());
+  console.error(`client brief unreadable, set aside: ${at()}`);
+}
+
 /** The signed brief the knowledge door reads for an order (LEDGER 4sk,
  * 4su): the brief the client confirmed after the read-back, as the
  * signed-off document the door's briefOf accepts. A brief that changed
@@ -37,6 +45,8 @@ const readJson = (file) => {
 export function writeBrief(jobsRoot, order, brief, date) {
   const file = path.join(jobsRoot, order, 'docs', 'client-brief.json');
   const was = readJson(file);
+  // a file that cannot be read is kept aside and said so, never written over
+  if (!was && fs.existsSync(file)) setAside(file);
   if (was && JSON.stringify(was.body) === JSON.stringify(brief)) return;
   const version = (was?.envelope?.version ?? 0) + 1;
   fs.mkdirSync(path.dirname(file), { recursive: true });
