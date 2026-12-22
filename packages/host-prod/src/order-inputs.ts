@@ -50,18 +50,14 @@ export async function keepUploads(h: ProdHost, client: string,
   }
 }
 
-const holdsFiles = (dir: string) =>
-  fs.existsSync(dir) && fs.readdirSync(dir).length > 0;
-
 /** A client's uploads folder is their order's brand folder, empty or
- * not as the order opens, so the host's shared folder is never searched
- * for their mark. Later it is named only once it holds files. A folder
- * already named stays. */
-export function brandOnOrder(orderFile: string, opening: boolean): void {
+ * not, so the host's shared folder is never searched for their mark. A
+ * folder already named stays. */
+export function brandOnOrder(orderFile: string): void {
   const dir = path.join(path.dirname(orderFile), "uploads");
   const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
     { brandDir?: string };
-  if (order.brandDir || !opening && !holdsFiles(dir)) return;
+  if (order.brandDir) return;
   writeAtomic(orderFile, `${JSON.stringify({ ...order,
     brandDir: dir }, null, 2)}\n`);
 }
