@@ -4,7 +4,7 @@
 // and no baseline is invented.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { sized } from './site-sentences.mjs';
-import { consentOf, privacyOf } from './site-privacy.mjs';
+import { consentOf, dataRule, privacyOf } from './site-privacy.mjs';
 import {
   DECISIONS, HAND_OFF, NOT_MEASURED, NOT_TAGGED, RECONCILE, SUBMIT_EVENT,
   appProducts, buildList, dataSources, formProducts, startEvent, utmRules,
@@ -47,15 +47,13 @@ function baselineAudit(f) {
 
 const owned = (where) => `${where} Owner: marketing-analyst; read weekly.`;
 
-async function kpiMap(f, ctx) {
-  const at = (field, text, max) => sized(ctx, f, { field, max,
-    must: [text] });
+function kpiRows(f) {
   const goal = (note) => ({ kind: 'client-goal', note });
   const target = unknown('no target given; none is promised.');
-  return [{ kpi: await at('kpi', f.metric || 'Contact requests sent', 160),
+  return [{ kpi: f.metric || 'Contact requests sent',
     kind: 'outcome', eventsOrSource: [SUBMIT_EVENT], target,
     dataSource: owned('Request emails in the team inbox.'),
-    basis: goal(await at('kpi-note', f.lead || f.action, 200)) },
+    basis: goal(f.lead || f.action) },
   ...appProducts(f).map((p) => ({ kpi:
     `${p.label} clicks into the client app (${p.name})`.slice(0, 160),
   kind: 'outcome', eventsOrSource: [startEvent(p)], target,
@@ -75,23 +73,24 @@ function covered(f) {
     + (app.length ? ` Clicks that open the client app: ${names(app)}.` : '');
 }
 
-function consentPrivacy(f) {
-  const months = consentOf(f.legal).retentionMonths;
-  const basis = privacyOf(f.legal).months
-    ? `As the filed Privacy text states, request emails stay ${months} months`
-      + ' in the company mailbox, by consent, and the company deletes them.'
-    : `Proposed: request emails stay ${months} months in the company mailbox,`
-      + ' until your Privacy text states it.';
-  return { ...consentOf(f.legal), modellingExpected: false,
-    personalDataRule: `No personal data in events or links. ${basis}`,
-    contentReview: { notApplicable: 'No regulated content in this order.' } };
-}
+const consentPrivacy = (f) => ({ ...consentOf(f.legal),
+  modellingExpected: false, personalDataRule: dataRule(f.legal),
+  contentReview: { notApplicable: 'No regulated content in this order.' } });
 
-const events = async (f, ctx) => ({ expected: await sized(ctx, f, {
-  field: 'expected', max: 800, must: [covered(f)] }),
+const events = (f) => ({ expected: covered(f),
 list: [{ ...SUBMIT }, ...appProducts(f).map(startRow)],
 offline: { captureRoute:
   'None: the order holds no offline enquiry capture.', undercount: 0 } });
+
+function launchItem(launch) {
+  const said = String(launch ?? '').trim();
+  if (!said || /no fixed|not (?:fixed|set|known|decided)/i.test(said)) {
+    return 'No launch date is fixed: build dates are working dates and move '
+      + 'with staging.';
+  }
+  return `Launch as the client stated it: "${said.slice(0, 120)}". The `
+    + 'build list is worked back from it.';
+}
 
 function openOf(f) {
   return [['This plan rests on the signed client brief only; it is revised '
@@ -103,18 +102,20 @@ function openOf(f) {
     + 'it.']]),
   ...(appProducts(f).length ? [['The client app address is not known: the '
     + 'client confirms it before the start buttons can open it.']] : []),
-  ['No launch date is fixed: build dates are working dates and move with '
-    + 'staging.', 'web-developer'],
+  ...(f.legal?.privacy?.en ? [] : [['No Privacy text is filed: the data '
+    + 'rule in this plan is a proposal.']]),
+  [launchItem(f.launch), 'web-developer'],
   ['The inbox address for requests is set in the order account.']]
     .map(([item, owner]) => openItem(item, owner));
 }
 
-export async function measurementPlan(order, f, ctx) {
-  const body = { baselineAudit: baselineAudit(f),
+/** The part of the plan that needs no writer; its two sized lines are
+ * added by `measurementPlan`. */
+export const planBody = (f) => ({ baselineAudit: baselineAudit(f),
     decisions: DECISIONS.map((d) => ({ ...d })),
-    kpiMap: await kpiMap(f, ctx),
+    kpiMap: kpiRows(f),
     growthTargets: { tier: 'standard', rows: [], noBasisYet: [] },
-    events: await events(f, ctx), utmRules: utmRules(f),
+    events: events(f), utmRules: utmRules(f),
     dataSources: dataSources(),
     attributionStance: { outcomeQuestion: 'How many contact requests?',
       channelQuestion: NOT_TAGGED('source'),
@@ -123,7 +124,16 @@ export async function measurementPlan(order, f, ctx) {
     reportingRhythm: { weeklyReportDay: 'monday', monthlyReportDay: 3,
       alerts: ['No contact request has arrived in the reporting week'],
       recipients: ['marketing-analyst', 'account-manager'] },
-    buildList: buildList(f) };
+    buildList: buildList(f) });
+
+export async function measurementPlan(order, f, ctx) {
+  const body = planBody(f);
+  const at = (field, text, max) => sized(ctx, f, { field, max,
+    must: [text] });
+  body.kpiMap[0].kpi = await at('kpi', body.kpiMap[0].kpi, 160);
+  body.kpiMap[0].basis.note = await at('kpi-note',
+    body.kpiMap[0].basis.note, 200);
+  body.events.expected = await at('expected', body.events.expected, 800);
   const envelope = envelopeOf('measurement-plan', order, openOf(f),
     f.versions);
   const handOff = HAND_OFF.map((h) => ({ ...h }));

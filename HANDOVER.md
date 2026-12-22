@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 00:27Z)
+## Current state (22 December, 01:13Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -71,6 +71,18 @@ docs/history/handover-archive.md (top).
   (session_01VEtrwmk9pr1C9zyuEixfXp) has the other open rules.
 - W-CARDS-APP proves a client order can walk from the concept to the
   build with nobody present (stand-ins, PostgreSQL).
+- Real documents signed today: measurement-plan 2 (00:36Z) and
+  website-brief 3 (01:06Z, waits for the owner's one approval of all
+  four). Next: arabic-brand-sheet, then website-copy (both lifts filed).
+- The Arabic checkers must run on the machine that makes Arabic:
+  `bash tools/arabic-tools-setup.sh` (10 to 20 minutes), then export
+  ARABIC_TOOLS_PYTHON and CAMELTOOLS_DATA as it prints. The production
+  image lacks them: W-DEBT-B is adding them (would have stopped every
+  live Arabic order).
+- Accepted looks: home first screen, Insurance Brokers page, Marketing
+  page opening. Site words in all shots are stand-ins.
+- For the owner at launch: the judging hold (4oj) stops every CLIENT
+  order at the concept sign-off and again at visuals, design, motion.
 - NEXT: the documents above (each `make`), the client's approval,
   the Arabic headline gate (it runs inside website-visuals), design and
   build. The client-app address for Marketing's Start is still open.

@@ -13,6 +13,7 @@ import { clientWords } from './lib/site-client-words.mjs';
 import { conceptOf } from './lib/website-makers.mjs';
 import { asksOf, staleFile } from './lib/site-remake.mjs';
 import { revised } from './lib/site-revise.mjs';
+import { measurementPlan } from './lib/site-plan-doc.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const order = () => read('jobs/mubinflow-ae-site/order.json');
@@ -63,4 +64,15 @@ test('the client\'s words are answered on the new version', async () => {
   assert.deepEqual(document.envelope.answers, []);
   assert.match(document.envelope.openItems[0].item,
     /^Our answer to "The client asks: Say Dubai first": Not changed/);
+});
+
+test('a plan built now matches; a changed choice does not', async () => {
+  const f = factsOf(order());
+  const seat = async () => { throw new Error('no seat is needed'); };
+  const { body } = (await measurementPlan(order(), f,
+    { seat, cacheDir: tmp() })).document;
+  const stale = (b) => codeChanged('measurement-plan', f, null, b);
+  assert.equal(stale(body), false);
+  body.buildList.pop();
+  assert.equal(stale(body), true);
 });

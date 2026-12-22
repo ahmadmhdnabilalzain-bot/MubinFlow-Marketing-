@@ -20,6 +20,7 @@ import {
   judgeCd, pieceFromCapture, readBrief, readPiece,
 } from './lib/cd-judge.mjs';
 import { orderAsk } from './lib/order-context.mjs';
+import { signedHeadlines } from './lib/signed-headlines.mjs';
 import {
   captureFiles, checkedSeat, seatModel, stillFiles,
 } from './lib/floor-run.mjs';
@@ -65,8 +66,9 @@ export async function main(argv) {
   const seat = seatModel();
   const { text: system } = buildSystem('creative-director');
   const cap = a.capture ? captureFiles(a.capture) : null;
-  const piece = a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
-    path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece);
+  const piece = { ...(a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
+    path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece)),
+  signed: signedHeadlines(a.order) };
   const files = cap ? cap.files : stillFiles(a.ours).files;
   const ask = checkedSeat(async ({ task, files: f }) => {
     const r = await withUsage({ job: a.job, step: 'cd-judge',

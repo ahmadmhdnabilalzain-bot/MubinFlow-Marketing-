@@ -50,21 +50,41 @@ export function utmRules(f) {
   registerLocation: 'The order record' };
 }
 
-const due = () => new Date(Date.now() + 14 * DAY).toISOString().slice(0, 10);
-const task = (what, howVerified, owner = 'web-developer',
-  verifiedBy = 'marketing-analyst') => ({ task: what, owner, due: due(),
+const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
+/** Two weeks from now, or the day before a launch date that is sooner. */
+function due(launch) {
+  const usual = dayOf(Date.now() + 14 * DAY);
+  const said = /^\d{4}-\d{2}-\d{2}$/.test(launch ?? '')
+    ? dayOf(Date.parse(launch) - DAY) : null;
+  if (!said || said >= usual) return usual;
+  return said > dayOf(Date.now()) ? said : dayOf(Date.now());
+}
+
+/** The site's languages, the client's first one first. */
+export function languagesOf(said) {
+  const l = String(said ?? '');
+  if (/arabic only/i.test(l)) return 'Arabic';
+  if (/english only/i.test(l)) return 'English';
+  return /^\s*arabic/i.test(l) ? 'Arabic and English' : 'English and Arabic';
+}
+const taskFor = (day) => (what, howVerified, owner = 'web-developer',
+  verifiedBy = 'marketing-analyst') => ({ task: what, owner, due: day,
   verifiedBy, howVerified });
 
-export const buildList = (f) => [
+export function buildList(f) {
+  const task = taskFor(due(f.launch));
+  return [
   task('Build the count on the site\'s own server: no cookie, nothing '
     + 'stored in the browser, no identifier',
   'The browser shows no cookie and no stored item'),
-  ...eventNames(f).map((event) => task(`Set ${event} in English and Arabic `
+  ...eventNames(f).map((event) => task(`Set ${event} in `
+    + `${languagesOf(f.language)} `
     + 'on staging; it passes before launch',
   'One test in each language is counted once')),
   task('Match the count with the inbox each week',
     'The two numbers and any difference are noted', 'marketing-analyst',
     'account-manager')];
+}
 
 const source = (name, method, refresh, lag, owner, accountId) => ({
   source: name, accountId: { notKnown: accountId }, route: 'export', method,

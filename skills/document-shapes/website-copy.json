@@ -6,7 +6,7 @@
     {"heading": "Claims list", "key": "claimsList"},
     {"heading": "Self-check", "key": "selfCheck"}
   ],
-  "headerKeys": ["firstScreen"],
+  "headerKeys": ["firstScreen", "turns"],
   "body": {
     "type": "object",
     "properties": {
@@ -14,7 +14,8 @@
       "pages": {"$ref": "#/$defs/__schema22"},
       "claimsList": {"$ref": "#/$defs/__schema26"},
       "firstScreen": {"$ref": "#/$defs/__schema27"},
-      "selfCheck": {"$ref": "#/$defs/__schema31"}
+      "turns": {"$ref": "#/$defs/__schema31"},
+      "selfCheck": {"$ref": "#/$defs/__schema32"}
     },
     "required": ["brief", "pages", "claimsList", "selfCheck"],
     "additionalProperties": false,
@@ -495,7 +496,14 @@
             },
             "required": ["register", "digits", "address"],
             "additionalProperties": false
-          }
+          },
+          "outlook": {"type": "string", "minLength": 1, "maxLength": 800},
+          "attentionCase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "records": {"type": "string", "minLength": 1, "maxLength": 2000}
         },
         "required": ["concept", "reader", "singleAction", "arabic"],
         "additionalProperties": false
@@ -698,6 +706,19 @@
       },
       "__schema30": {"type": "string", "minLength": 1, "maxLength": 120},
       "__schema31": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product": {"type": "string", "minLength": 1, "maxLength": 120},
+            "screen": {"type": "string", "minLength": 1, "maxLength": 80},
+            "line": {"$ref": "#/$defs/__schema28"}
+          },
+          "required": ["product", "screen", "line"],
+          "additionalProperties": false
+        }
+      },
+      "__schema32": {
         "type": "object",
         "properties": {
           "preHandoffChecklistResult": {
