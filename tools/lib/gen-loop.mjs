@@ -48,7 +48,8 @@ async function ask(ctx, step, model, task, files = []) {
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
   // a render made from this text names this call as its plan (4tz)
-  ctx.planId = a.callId;
+  // (a review writes no prompt: the draft's call stays the plan)
+  if (step !== "review") ctx.planId = a.callId;
   ctx.record.calls.push({ step, model: a.model ?? model,
     segments: ctx.pool.segments.map((s) => s.sha) });
   return a.text;

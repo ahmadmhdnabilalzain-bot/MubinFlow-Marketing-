@@ -1589,5 +1589,15 @@
   ],
   "origin": "https://mubinflow.ae",
   "screensDir": "docs/briefs/site-v3-client/screens/insurance-brokers",
-  "brandDir": "docs/briefs/site-v3-client/brand"
+  "brandDir": "docs/briefs/site-v3-client/brand",
+  "arabicHeadlines": {
+    "concept": "card-s-3",
+    "hash": "e8eaa59495a824e3e9787a2b7b4d7b22245b9151593946c5f40a24f34df56c0b",
+    "approved": true,
+    "models": [
+      "claude-sonnet-5-6",
+      "claude-opus-5-6"
+    ],
+    "at": "2026-12-22T09:04:50.705Z"
+  }
 }
