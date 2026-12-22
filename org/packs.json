@@ -93,6 +93,7 @@
       "minExamples": 3,
       "minSources": 22,
       "templates": [
+        "concept-cards",
         "brand-guidelines",
         "creative-direction",
         "creative-brief",
@@ -268,6 +269,7 @@
       "minExamples": 2,
       "minSources": 15,
       "templates": [
+        "card-preview",
         "generation-plan",
         "website-concept-pictures",
         "website-visuals",

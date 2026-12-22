@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 00:08Z)
+## Current state (22 December, 00:27Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -53,17 +53,24 @@ docs/history/handover-archive.md (top).
   reviewers' checklists before any paid run. A second review needs a
   lift entry for measurement-plan version 2. The page guard is joined up
   to 1c1ad1c51; join 7666a6b8a (claude/w-review-site-docs) next.
-- Home page: the builder (de563195e) has the picked picture's layout and
-  v33's words; sent back at 00:06Z for the open centre, the diagonal
-  steps, the floor reflection and thin lit edges.
-- w-accept-reopen 596c3a7c1: the helper reading of the WebGL check was
-  dropped (the old strict check stays); ready to join by merge.
-- ledger-map test is RED for 4qh (due 21 December, the two-day cap is
-  the rule, so no new date). 97 more rows are due by the 23rd: W-DEBT-A
-  (session_01VEtrwje1S3WWQecWDzH2vf, claude/w-debt-a) and W-DEBT-B
-  (session_01VEtrwmk9pr1C9zyuEixfXp, claude/w-debt-b) close them.
-- Tests filled the disk with order copies in /tmp; the clean-up is in
-  lead/fix-review-1 (local, /home/user/fix-review), not joined yet.
+- Home page first screen ACCEPTED by the lead at 77161e7f3 (it matches
+  the picked picture; shown to the owner). The sections below it were
+  sent back (flat stacks). W-SITE-BUILD keeps the home page; the other
+  six pages are W-SITE-PAGES (session_01VEtrwk7DZEPeKM8K2biM49,
+  claude/w-site-pages).
+- Joined at 4b5da48ca: page guard and firstScreen, card path 1 to 4 with
+  its review, the app's card path and director sign-off (review of the
+  sign-off still running), lead/fix-review-1, w-accept-reopen.
+- Full tools suite on f42d8b0f5: 45 red. The card path ones are green
+  since; video and caption files fail on tools this machine lacks (to be
+  proven in CI); six real ones are W-CARDS-4's (claude/w-suite-6).
+  Type check: 143 of 143 packages after a test fix.
+- ledger-map stays RED for 4qh (two-day cap): W-DEBT-A
+  (session_01VEtrwje1S3WWQecWDzH2vf) has it built, 6452fb2ac, and closes
+  three holes the lead found. W-DEBT-B
+  (session_01VEtrwmk9pr1C9zyuEixfXp) has the other open rules.
+- W-CARDS-APP proves a client order can walk from the concept to the
+  build with nobody present (stand-ins, PostgreSQL).
 - NEXT: the documents above (each `make`), the client's approval,
   the Arabic headline gate (it runs inside website-visuals), design and
   build. The client-app address for Marketing's Start is still open.

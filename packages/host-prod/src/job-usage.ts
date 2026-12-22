@@ -6,9 +6,38 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import {
-  marketingJobFolder, marketingRefuse, type MarketingRunner,
+  marketingJobFolder, marketingOk, marketingRefuse,
+  type MarketingFolderFile, type MarketingRunner,
   type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
+
+/** The job's folder on disk, from the store's tree: the folders the
+ * usage gateway and the flow's `make` look for, and the cap of the
+ * order record where it holds one. */
+export async function ensureJobFolder(store: MarketingStoreOps,
+  jobsRoot: string, client: string, job: string) {
+  const tree = await marketingJobFolder(store, client, job);
+  if (!tree.ok) {
+    return marketingRefuse("unavailable", `job folder: ${tree.message}`);
+  }
+  for (const f of tree.files) {
+    if (f.path.endsWith("/")) {
+      await mkdir(join(jobsRoot, f.path), { recursive: true });
+    }
+  }
+  await writeCap(tree.files, jobsRoot);
+  return marketingOk({});
+}
+
+async function writeCap(files: MarketingFolderFile[], jobsRoot: string) {
+  for (const f of files) {
+    if (!f.path.endsWith("/order-file/cap.json")
+      || f.content === undefined) continue;
+    const at = join(jobsRoot, f.path);
+    await mkdir(dirname(at), { recursive: true });
+    await writeFile(at, f.content);
+  }
+}
 
 /** The runner, after the cap of the task's job is in its folder. */
 export function withJobCap(runner: MarketingRunner,
@@ -23,13 +52,7 @@ export function withJobCap(runner: MarketingRunner,
     if (!tree.ok) {
       return marketingRefuse("unavailable", `job folder: ${tree.message}`);
     }
-    for (const f of tree.files) {
-      if (!f.path.endsWith("/order-file/cap.json")
-        || f.content === undefined) continue;
-      const at = join(jobsRoot, f.path);
-      await mkdir(dirname(at), { recursive: true });
-      await writeFile(at, f.content);
-    }
+    await writeCap(tree.files, jobsRoot);
     return runner.run(client, ask);
   } };
 }

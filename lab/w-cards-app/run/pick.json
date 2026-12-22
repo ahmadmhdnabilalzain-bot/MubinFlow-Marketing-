@@ -1,0 +1,21 @@
+{
+    "client": "demo-software-10b90d",
+    "jobNumber": "C-0001-J001",
+    "pick": "card-s-1",
+    "order": [
+        "card-s-1",
+        "card-s-3",
+        "card-b-2",
+        "card-p-2",
+        "card-p-1"
+    ],
+    "comments": "The second one, please.",
+    "by": {
+        "name": "Demo Software",
+        "role": "client"
+    },
+    "firstAt": "2026-12-21T22:22:47.497Z",
+    "lockedAt": "2026-12-21T22:27:47.497Z",
+    "changes": 0,
+    "at": "2026-12-21T22:22:47.497Z"
+}

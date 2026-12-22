@@ -5,6 +5,7 @@
 // loses nothing and files nothing twice.
 import fs from "node:fs";
 import path from "node:path";
+import { MarketingStoredDocument } from "@payroll/contract";
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 
@@ -58,17 +59,27 @@ function envelope(name: Name, client: string, date: string) {
     handOff: d.to.map((to) => ({ to, next: "takes the record on" })) };
 }
 
+/** The first faults of a refused record, by field. */
+function why(doc: object): string {
+  const p = MarketingStoredDocument.safeParse(doc);
+  return p.success ? "refused by the store" : p.error.issues.slice(0, 3)
+    .map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
+}
+
 async function fileOne(h: ProdHost, client: string, job: string,
   docs: string, name: Name): Promise<void> {
   let body = readJson(path.join(docs, `${name}.json`));
   if (name === "card-preview") {
     body = await withPictures(h, client, docs, body);
   }
+  const doc = { client, jobNumber: job,
+    envelope: envelope(name, client, h.time.iso().slice(0, 10)), body };
   const env = { store: h.ports.store, now: h.time.iso } as never;
   const r = await marketingSaveVersion(env,
-    { kind: "agent", id: DOCS[name].author }, { client, jobNumber: job,
-      envelope: envelope(name, client, h.time.iso().slice(0, 10)), body });
-  if (!r.ok) throw new Error(`card records: ${name}: ${r.message}`);
+    { kind: "agent", id: DOCS[name].author }, doc);
+  if (!r.ok) {
+    throw new Error(`card records: ${name}: ${r.message}: ${why(doc)}`);
+  }
 }
 
 /** Files what the order has finished and the store lacks. */

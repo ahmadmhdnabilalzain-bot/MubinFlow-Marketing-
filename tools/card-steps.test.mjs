@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { runCardStep } from './lib/card-steps.mjs';
+import { cardPicturesStep } from './lib/card-pictures.mjs';
 import { journaled } from './lib/call-journal.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 
@@ -54,6 +55,19 @@ test('five pictures pass, and the order is ready to be picked from',
     assert.equal(o.pictures, 5);
     assert.equal(o.shortlist.length, 5);
     assert.ok(o.signed.includes('card-preview'));
+  });
+
+test('a resumed run files the same fields for a passed picture',
+  async () => {
+    const file = cardOrder();
+    const { deps } = standInDeps(file);
+    await step(file, 'concept-cards', deps);
+    await step(file, 'card-preview', deps);
+    const doc = () => read(path.join(path.dirname(file), 'docs',
+      'card-preview.json'));
+    const first = doc().cards.map((c) => Object.keys(c).sort());
+    await cardPicturesStep({ file, deps, jobNumber: 'C-0001-J001' });
+    assert.deepEqual(doc().cards.map((c) => Object.keys(c).sort()), first);
   });
 
 test('a failed picture is retried alone, then held', async () => {

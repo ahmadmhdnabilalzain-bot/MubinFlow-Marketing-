@@ -3,7 +3,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import './lib/gate-testkit.mjs';
 import { reviewFile } from './media-review.mjs';
@@ -18,7 +17,7 @@ import { docOf } from './lib/make-host.mjs';
 import { RuleBreach } from './lib/model-door.mjs';
 import { openMakeHost } from './lib/make-util.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
-import { beforeConcept, ROOT } from './lib/cards-test-kit.mjs';
+import { beforeConcept, ROOT, tempDir } from './lib/cards-test-kit.mjs';
 import { plantBrief } from './lib/brief-fixture.mjs';
 import { pickedCard, cardConcept } from './lib/concept-expand.mjs';
 import { standInReview, standInSession, submission }
@@ -31,7 +30,7 @@ const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const M = 'MubinFlow - Marketing';
 
 function picked() {
-  const top = fs.mkdtempSync(path.join(os.tmpdir(), 'review-expand-'));
+  const top = tempDir('review-expand-');
   const dir = path.join(top, 'order');
   fs.cpSync(JOB, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
@@ -114,7 +113,9 @@ async function made(p, cfg, verdicts, fresh) {
     if (!r.text.startsWith('VERDICT')) return r;
     seen.reviews.push(q);
     if (verdicts[seen.reviews.length - 1] === 'breach') {
-      throw new RuleBreach('creative-director', ['a word of the notes']);
+      // as the door does: the refused answer travels with the breach
+      throw new RuleBreach('creative-director', ['a word of the notes'],
+        'VERDICT: approved\nStand-in point.');
     }
     if (verdicts[seen.reviews.length - 1] === 'stop') throw new Error('x');
     return { ...r, text: `VERDICT: ${verdicts[seen.reviews.length - 1]}`
@@ -266,4 +267,5 @@ test('a phrase of the review never kills the run: asked once more',
     assert.equal(seen.reviews.length, 2);
     assert.ok(seen.reviews.every((q) => q.step === 'review'));
     assert.match(JSON.stringify(seen.reviews[1]), /a word of the notes/);
+    assert.match(seen.reviews[1].task, /Stand-in point\./);
   });

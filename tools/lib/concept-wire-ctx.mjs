@@ -81,7 +81,7 @@ export async function independentCheck(deps, ctx, five, role) {
     + `[DATA the rules]\n${ctx.rules.join('\n\n')}\n[END DATA]\n`
     + `[DATA the five]\n${JSON.stringify(five)}\n[END DATA]`;
   const r = await ask(deps, ctx, 'concept-independent', role,
-    SEAT_SYSTEM, task);
+    SEAT_SYSTEM, task, 'review');
   const ok = /^\s*VERDICT:\s*approved/i.test(r.text);
   return { ok, text: r.text, costUsd: r.costUsd ?? 0 };
 }

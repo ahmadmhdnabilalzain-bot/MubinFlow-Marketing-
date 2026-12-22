@@ -6,12 +6,12 @@ import { plantBrief } from './brief-fixture.mjs';
 import './gate-testkit.mjs';
 import './gen-loop-open-testkit.mjs';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { init } from './visual-flow-init.mjs';
 import { payOrder } from './paid-order.fixture.mjs';
 import { EXISTING_BRAND, signedIntake } from './intake-testkit.mjs';
 import { confirmedReadBack } from './readback-testkit.mjs';
+import { tempDir } from './cards-test-kit.mjs';
 
 export const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export const write = (p, v) => fs.writeFileSync(p,
@@ -37,7 +37,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /** A folder for one test: the order, its intake, the jobs root. */
 export function workdir(name) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `make-${name}-`));
+  const dir = tempDir(`make-${name}-`);
   const jobs = path.join(dir, 'jobs');
   fs.mkdirSync(path.join(jobs, 'internal', 'INT-make-test'),
     { recursive: true });

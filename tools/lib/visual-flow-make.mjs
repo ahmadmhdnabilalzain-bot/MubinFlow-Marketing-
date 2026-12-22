@@ -170,6 +170,9 @@ export async function makeDoc(w, artifact, first, base, deps) {
 
 /** The step records of a made document: one for each run, a signer's
  * return as `changes-asked` and the last as `approved`. */
+/** A run's time; now, when it names none. */
+const timeOf = (at) => uae(at ? Date.parse(at) : Date.now());
+
 function recordsOf(order, artifact, runs, files) {
   let round = 0;
   let returns = 0;
@@ -180,14 +183,23 @@ function recordsOf(order, artifact, runs, files) {
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
       points: [], returns, decidedBy: sign ? r.role : null, done: true,
-      started: uae(Date.parse(r.run?.startedAt ?? Date.now())),
-      finished: uae(Date.parse(r.run?.endedAt ?? Date.now())),
+      started: timeOf(r.run?.startedAt),
+      finished: timeOf(r.run?.endedAt),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,
       ...(sign ? { verdict: back ? 'changes-asked' : 'approved' } : {}),
       ...(r.loop?.ownerLift ? { ownerLift: r.loop.ownerLift } : {}) };
     if (back) returns += 1;
     return rec;
   });
+}
+
+/** The director's sign-off of a made document its review approved: the
+ * make loop's own sign-off record (LEDGER 4ld). */
+export function directorSignOff(order, made, { version, model }) {
+  const [rec] = recordsOf(order, made.artifact, [{ role: made.role,
+    kind: 'sign-off', status: 'signed-off', model }], made.files);
+  return { ...rec, round: made.round, version,
+    reviewFile: made.reviewFile, reviewFiles: made.reviewFiles };
 }
 
 /** Why the records are refused as `step` would refuse them. */
@@ -216,10 +228,13 @@ function filed(order, artifact, made, life, recs, docFile) {
   return 'awaiting';
 }
 
+/** The version a run saved; the first, when a resumed make had none. */
+export const refOf = (artifact, run) => `${artifact}-v${run?.version ?? 1}`;
+
 /** Writes the history of the runs in the store's job log. */
 export async function logRuns(w, artifact, recs, runs) {
   for (const [i, r] of recs.entries()) {
-    const ref = `${artifact}-v${runs[i].version ?? 1}`;
+    const ref = refOf(artifact, runs[i]);
     await logEvent(w, { kind: 'agent', id: r.role },
       r.kind === 'make' ? 'version-saved' : 'sign-off', artifact, ref,
       `${r.role} ${r.kind === 'make' ? 'made' : r.verdict === 'approved'
@@ -345,7 +360,7 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     }
     if (SITE_DOCS.includes(artifact)) {
       return await makeSiteDoc(w, fileName, order, { ...life, artifact },
-        base, d, { makeDoc, file });
+        base, d, { makeDoc, file, supersede });
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);

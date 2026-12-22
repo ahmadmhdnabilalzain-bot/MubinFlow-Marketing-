@@ -13,5 +13,6 @@ export const PAST_SEATS = Object.freeze({
  * model, one it had before, or a newer release the provider served for
  * it (claude-ask servedAs accepts that answer, so its record holds). */
 export const seatRecordHolds = (model, seat, current) =>
-  model === current || (PAST_SEATS[seat] ?? []).includes(model)
-  || servedAs(current, [model]) === model;
+  typeof model === 'string' && model !== ''
+  && (model === current || (PAST_SEATS[seat] ?? []).includes(model)
+    || servedAs(current, [model]) === model);

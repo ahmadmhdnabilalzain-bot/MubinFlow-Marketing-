@@ -31,9 +31,10 @@ export class DoorRefusal extends Error {
 }
 /** An output that broke a rule it carried: send it back. */
 export class RuleBreach extends Error {
-  constructor(agent, faults) {
+  constructor(agent, faults, text) {
     super(`rule breach by ${agent}: ${faults.join("; ")}`);
     this.faults = faults;
+    this.text = text; // the refused answer, for a retry of the same one
   }
 }
 
