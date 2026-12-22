@@ -39,7 +39,7 @@ async function writeOne(t, ctx, check) {
 
 /** A page sits in /en/ or /ar/: the shared files are named from the root. */
 const rootUrls = (html) => html.replace(
-  /((?:src|href)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
+  /((?:src|href|srcset)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
 
 /** The root address sends a visitor to the English home. */
 function frontDoor(ctx) {

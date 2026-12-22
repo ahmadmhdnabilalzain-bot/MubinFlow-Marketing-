@@ -9,9 +9,20 @@ import { productOf } from './product-facts.mjs';
 /** The scene compositions, taken in turn. */
 export const SCENES = ['close', 'floor', 'rise'];
 
-const panel = (s, cls, alt, eager) => `<figure class="pp-panel ${cls}">`
-  + `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${
-    eager ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
+/** The places of the opening's panels, by their order. */
+const DESK = ['wall', 'a', 'b'];
+
+/** A phone's own, readable crop of a screen. */
+const small = (f) => `<source media="(max-width:40rem)" srcset="${f.src}" `
+  + `width="${f.w}" height="${f.h}">`;
+
+function panel(s, cls, alt, { eager, crop } = {}) {
+  const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
+    esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  const inner = crop && s.focus
+    ? `<picture>${small(s.focus)}${img}</picture>` : img;
+  return `<figure class="pp-panel ${cls}">${inner}</figure>`;
+}
 
 const name = (p, lang) => `<p class="pp-name">${esc(p.name)} <span `
   + `class="pp-live"><i></i>${esc(p.live[lang])}</span></p>`;
@@ -22,9 +33,9 @@ const action = (call, lang, href) => `<a class="btn" href="${
 function hero(p, lead, lang, ctx, acts) {
   const [h1, ...rest] = lead;
   const lede = rest.find((n) => n.k === 'p');
-  const cls = ['pp-wall', 'pp-front pp-a', 'pp-front pp-b'];
-  const desk = p.screens.slice(0, cls.length).map((id, i) => panel(
-    ctx.screens[id], cls[i], p.name, i === 0)).join('\n');
+  const desk = p.screens.slice(0, DESK.length).map((id, i) => panel(
+    ctx.screens[id], i ? `pp-front pp-${DESK[i]}` : 'pp-wall', p.name,
+    { eager: i === 0 })).join('\n');
   return `<section class="pp-hero">\n<div class="pp-say">\n${
     name(p, lang)}\n${tagOf(h1)}\n${lede ? tagOf(lede, 'lede') : ''}\n`
     + `<div class="acts">${acts}</div>\n<p class="pp-demo">${
@@ -48,8 +59,12 @@ function words(nodes) {
 }
 
 function scene(nodes, ids, i, p, ctx) {
-  const shots = ids.map((id, n) => panel(ctx.screens[id],
-    n ? 'pp-shot pp-extra' : 'pp-shot', nodes[0].t)).join('\n');
+  // st-card: the home page's turn motion, from the opening's own angle
+  const shots = ids.map((id, n) => {
+    const from = DESK[p.screens.indexOf(id)];
+    return panel(ctx.screens[id], `pp-shot${n ? ' pp-extra' : ''} st-card${
+      from ? ` pp-from-${from}` : ''}`, nodes[0].t, { crop: true });
+  }).join('\n');
   return `<section class="pp-scene pp-${SCENES[i % SCENES.length]}" `
     + `id="s${i + 1}">\n<div class="pp-say">\n${words(nodes)}\n</div>\n`
     + `<div class="pp-stand">\n${shots}\n</div>\n</section>`;

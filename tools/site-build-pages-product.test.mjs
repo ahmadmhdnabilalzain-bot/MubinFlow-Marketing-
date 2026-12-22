@@ -2,12 +2,14 @@
 // missing word is refused by name, never invented.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { sitePlanOf } from './lib/site-build/inputs.mjs';
 import { stageOf } from './lib/site-build/stage-words.mjs';
 import { productFaults, productOf } from
   './lib/site-build/pages/product-facts.mjs';
 import { productBody } from './lib/site-build/pages/product.mjs';
 import { pairScreens } from './lib/site-build/pages/pair.mjs';
+import { homeMotion } from './lib/site-build/pages/index.mjs';
 import { briefFixture, pagesCopyFixture } from
   './fixtures/site-pages-copy.mjs';
 
@@ -138,4 +140,36 @@ test('the stand-in copy refuses no product page', () => {
       screens: { ...ctx.screens, 'marketing-concepts': {} } },
     ['en', 'ar']), [], key);
   }
+});
+
+test('a phone gets the readable crop of the screen a scene speaks of', () => {
+  const { page, ctx } = setup();
+  ctx.screens['client-claims'].focus = { src: 'assets/c-focus.png', w: 9,
+    h: 7 };
+  const html = productBody(page, 'en', ctx, linkOf);
+  assert.match(html, /<source media="\(max-width:40rem\)" srcset="assets\/c-/);
+  assert.equal(count(html, '<source '), 1, 'the scene only');
+});
+
+test('a scene screen comes from its place in the opening', () => {
+  const html = bodyOf();
+  assert.match(html, /class="pp-panel pp-shot st-card pp-from-wall"/);
+  assert.match(html, /class="pp-panel pp-shot st-card pp-from-a"/);
+});
+
+test('scenes use the home page motion, with no second one', () => {
+  const css = fs.readFileSync(new URL(
+    './lib/site-build/pages/product.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /@keyframes/);
+  assert.match(css, /animation:forward /);
+});
+
+test('the home motion is read from the home stylesheet', () => {
+  assert.match(homeMotion(), /^@keyframes forward \{[\s\S]*transform: none/);
+});
+
+test('a scene is not a scroll box, or its motion never runs', () => {
+  const css = fs.readFileSync(new URL(
+    './lib/site-build/pages/product.css', import.meta.url), 'utf8');
+  assert.match(css, /\.pp-scene\{[^}]*overflow:clip/);
 });

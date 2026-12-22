@@ -18,6 +18,7 @@ import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
 import { composedFaults, isComposed } from './pages/index.mjs';
+import { focusScreens } from './pages/focus.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -95,6 +96,10 @@ const sceneOf = (json, theme) => {
   return null;
 };
 
+/** The staged screens trimmed to content, each with its phone crop. */
+const preparedScreens = async (out, whole, ids) => focusScreens(out,
+  await cropScreens(out, whole, ids), ids, whole);
+
 /** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
  * origin, brand, hero, board, qa, layout, harden }. */
@@ -117,7 +122,7 @@ export async function buildSite(d) {
     words: await uiWords(d.order.legalName ?? brand),
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }) };
-  if (base.first) base.screens = await cropScreens(d.out, base.screens,
+  if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     base.first.groups.flatMap((g) => g.screens));
   const bad = [...linkFaults(base),
     ...(base.first ? stageFaults(base.first, plan.languages) : []),

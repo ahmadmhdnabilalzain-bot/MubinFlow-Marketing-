@@ -38,15 +38,29 @@ transform:perspective(1600px) rotateY(calc(var(--s)*9deg));
 -webkit-box-reflect:below 4px linear-gradient(transparent 60%,
 rgb(0 0 0/.1) 78%,rgb(0 0 0/.34))}
 .pp-b{display:none}
-.pp-scene{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;
-padding:5rem 1.25rem;overflow:hidden;
-border-block-start:1px solid var(--line)}
+.pp-scene{--x:50%;display:grid;grid-template-columns:minmax(0,1fr);
+gap:2rem;padding:5rem 1.25rem;overflow:clip;
+border-block-start:1px solid var(--line);
+background:radial-gradient(48% 52% at var(--x) 66%,rgb(36 110 136/.5),
+rgb(36 110 136/.14) 55%,transparent 80%)}
+/* the same floor the opening's panels stand on */
+.pp-scene::after{content:"";position:absolute;inset-inline:0;
+inset-block-end:0;block-size:12rem;pointer-events:none;
+background:linear-gradient(transparent,rgb(174 183 196/.11) 40%,
+rgb(91 100 113/.05) 70%,transparent)}
 .pp-scene h2{font-size:clamp(1.75rem,3.2vw,2.9rem)}
 .pp-scene .pp-say p{color:var(--muted);font-size:1.1rem}
-.pp-stand{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
-.pp-shot{inline-size:118%;
-transform:perspective(1600px) rotateY(calc(var(--s)*8deg))}
-.pp-shot.pp-extra{inline-size:80%;justify-self:end}
+.pp-stand{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;
+position:relative;z-index:1;perspective:1600px}
+.pp-shot.pp-extra{inline-size:72%;justify-self:end}
+.pp-stand>:last-child{-webkit-box-reflect:below 6px linear-gradient(
+transparent 62%,rgb(0 0 0/.1) 80%,rgb(0 0 0/.32))}
+.pp-from-wall{--turn:calc(var(--s,1)*-13deg);--lift:-64px}
+.pp-from-a{--turn:calc(var(--s,1)*9deg);--lift:-48px}
+.pp-from-b{--turn:calc(var(--s,1)*-10deg);--lift:-48px}
+.pp-shot picture{display:contents}
+@media(max-width:40rem){.pp-shot{aspect-ratio:4/3}
+.pp-shot.pp-extra{inline-size:100%}}
 .pp-end{display:grid;justify-items:center;text-align:center;
 padding:5rem 1.25rem;border-block-start:1px solid var(--line)}
 .pp-end .acts{margin:0;justify-content:center}
@@ -83,30 +97,25 @@ inline-size:23vw;
 transform:perspective(1600px) rotateY(calc(var(--s)*-10deg));
 -webkit-box-reflect:below 4px linear-gradient(transparent 60%,
 rgb(0 0 0/.1) 78%,rgb(0 0 0/.34))}
-.pp-scene{min-block-size:min(52rem,88dvh);align-items:center;column-gap:5vw;
-padding:4rem 0}
-.pp-shot{inline-size:100%}
-.pp-close{grid-template-columns:62vw minmax(0,1fr)}
-.pp-close .pp-stand{order:-1;margin-inline-start:-6vw}
-.pp-close .pp-say{padding-inline-end:5vw}
-.pp-close .pp-shot{transform:perspective(1800px)
-rotateY(calc(var(--s)*11deg))}
-.pp-floor{grid-template-columns:minmax(0,1fr) 56vw}
-.pp-floor .pp-say{align-self:start;padding-inline-start:5vw}
-.pp-floor .pp-stand{align-self:end;padding-inline-end:3vw}
-.pp-floor .pp-shot{-webkit-box-reflect:below 6px linear-gradient(
-transparent 62%,rgb(0 0 0/.1) 80%,rgb(0 0 0/.32));
-transform:perspective(1800px) rotateY(calc(var(--s)*-7deg))}
-.pp-rise{grid-template-columns:52vw minmax(0,1fr)}
-.pp-rise .pp-stand{order:-1;padding-inline-start:5vw}
-.pp-rise .pp-say{align-self:end;padding-inline-end:5vw}
-.pp-rise .pp-shot{transform:perspective(1400px) rotateX(12deg)
-rotateY(calc(var(--s)*6deg))}
+.pp-scene{min-block-size:min(52rem,78dvh);align-items:center;
+column-gap:5vw;padding:4rem 5vw 6rem}
+/* whole screens, never cut: the words change sides and height */
+.pp-close{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.pp-close .pp-stand{order:-1}
+.pp-floor{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.pp-floor .pp-say{align-self:start}
+.pp-floor .pp-stand{align-self:end}
+.pp-rise{grid-template-columns:minmax(0,5fr) minmax(0,5fr)}
+.pp-rise .pp-stand{order:-1}
+.pp-rise .pp-say{align-self:end}
+.pp-close,.pp-rise{--x:30%}
+.pp-floor{--x:68%}
+html[dir=rtl] :is(.pp-close,.pp-rise){--x:70%}
+html[dir=rtl] .pp-floor{--x:32%}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
-.pp-shot{animation:pp-turn linear both;animation-timeline:view();
-animation-range:entry 0% cover 45%}
+/* the home page's turn (stage.css), started from the opening */
+.pp-shot{animation:forward linear both;animation-timeline:view();
+animation-range:entry 0% cover 40%}
 }}
-@keyframes pp-turn{from{opacity:.35;translate:0 48px}to{opacity:1;
-translate:0 0}}

@@ -1,5 +1,5 @@
-// What the eye misses: sideways scroll, a screen over words, and an
-// empty band taller than 40% of the screen.
+// What the eye misses: sideways scroll, a screen over words, a broken
+// image, and an empty band taller than 40% of the screen.
 function inPage() {
   const out = [];
   const wide = document.documentElement.scrollWidth - innerWidth;
@@ -21,6 +21,10 @@ function inPage() {
     if (drawn(w).some((l) => art.some((a) => over(l, a)))) {
       out.push(`screen over "${w.textContent.trim().slice(0, 30)}"`);
     }
+  }
+  for (const i of document.images) {
+    if (i.complete && !i.naturalWidth) out.push(`broken image ${
+      (i.currentSrc || i.src).split('/').pop()}`);
   }
   const boxes = [...document.querySelectorAll('h1,h2,h3,p,li,img,a,button')]
     .map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0)

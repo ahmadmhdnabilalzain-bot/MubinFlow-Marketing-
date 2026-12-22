@@ -7,11 +7,19 @@ import { productBody } from './product.mjs';
 const css = (name) => fs.readFileSync(new URL(name, import.meta.url),
   'utf8');
 
+/** The home page's scroll motion, taken from its own stylesheet so there
+ * is one motion and no copy of it. */
+export function homeMotion() {
+  const found = /@keyframes forward \{[\s\S]*?\n\}/.exec(css('../stage.css'));
+  if (!found) throw new Error('stage.css holds no "forward" motion');
+  return found[0];
+}
+
 /** { body, css } of a composed page, or null. `linkOf(destination)`. */
 export function composed(page, lang, ctx, linkOf) {
   if (!productOf(page, ctx)) return null;
   return { body: productBody(page, lang, ctx, linkOf),
-    css: css('product.css') };
+    css: `${css('product.css')}\n${homeMotion()}` };
 }
 
 export const isComposed = (page, ctx) => Boolean(productOf(page, ctx));
