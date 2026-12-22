@@ -1,0 +1,4 @@
+VERDICT: pass
+CLEAR F1: «تواصل معنا» is the settled Arabic menu label for "Contact". «تواصل» reads as an imperative verb (or as a verbal noun in a heading), so the rule about opening with an indefinite noun does not apply. The suggested «معنا تواصل» is wrong.
+CLEAR F2: «احجزوا» is the correct plural imperative of «حجز», with hamzat wasl and the final alif after the plural waw. It matches the plural address used in the rest of the text. The word is only missing from the tool's lexicon.
+CLEAR F3: «والمغادرين» is «و» + «المغادرين», the sound masculine plural active participle of «غادر». It is correctly genitive, as it is joined to «المنضمين» after «طلبات», and it matches "leaver" in the English. The word is only missing from the tool's lexicon.

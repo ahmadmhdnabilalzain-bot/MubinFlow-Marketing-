@@ -1,0 +1,3 @@
+LINE home.descriptionAr: ‏MubinFlow - Insurance Brokers و MubinFlow - Marketing: أنظمة متكاملة لشركات الإمارات بالعربية والإنجليزية. احجزوا عرضًا توضيحيًا أو اضغطوا «ابدؤوا».
+LINE contact.titleAr: ‏احجزوا عرضًا توضيحيًا: MubinFlow - Insurance Brokers | دبي
+LINE contact.arabic-10: تبدؤون استخدام MubinFlow - Marketing بالضغط على زر «ابدؤوا» الذي يفتح تطبيق العملاء، ولا حاجة إلى طلب عرض توضيحي قبل ذلك. يغطي MubinFlow - Marketing احتياجات شركتكم التسويقية من مكان واحد. وأنتم تعتمدون بأنفسكم كل عمل، وتطّلعون على ما أُنجز وعلى تكلفته.
