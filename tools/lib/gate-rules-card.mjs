@@ -18,6 +18,7 @@ import { patternFaults } from './fresh-eyes.mjs';
 import { liveOnly, liveOnlyFaults } from './live-only.mjs';
 import { AA, contrastProblems } from './make-concept-design.mjs';
 import { rivalNames } from './concept-rivals.mjs';
+import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import fs from 'node:fs';
@@ -60,8 +61,9 @@ const textOf = (card) => FIELDS.map((f) => card[f]).join('\n');
 
 /** Palette: every colour a card names is one the client kept. */
 export function keptColourFaults(card, id, order) {
-  const kept = brandKept(order)?.colours;
-  if (!kept) return [];
+  const own = brandKept(order)?.colours;
+  if (!own) return [];
+  const kept = withInkAndGround(own);
   const full = (h) => (h.length === 3 ? [...h].map((c) => c + c).join('')
     : h).toUpperCase();
   return [...new Set([...String(card.look ?? '')
