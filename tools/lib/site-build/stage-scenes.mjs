@@ -49,6 +49,23 @@ export function stageScenes(sections, p) {
 const texts = (nodes, cls) => nodes.map((n) => tagOf(n,
   n.k === 'p' ? cls : '')).join('\n');
 
+/** The company: the concept's own heading and text, with the page's
+ * answer paragraph first, and one line under each product's name. */
+export function stageAbout(p, lead, home) {
+  if (!home) return '';
+  const said = p.first.lead?.[p.lang];
+  const own = lead?.find((n) => n.k === 'p' && n.t !== said);
+  const text = [own?.t, home.about.text[p.lang]].filter(Boolean);
+  const lines = p.first.groups.map((g, i) => `<li><a href="${
+    esc(p.about[i])}">${esc(g.product[p.lang])}</a>\n<p>${
+    esc(home.products.find((x) => x.product === g.product.en).line[p.lang])
+  }</p></li>`).join('\n');
+  return `<section class="st-what st-company">\n<h2>${
+    esc(home.about.heading[p.lang])}</h2>\n<div class="st-story">\n${
+    text.map((t, i) => `<p${i ? '' : ' class="st-big"'}>${esc(t)}</p>`)
+      .join('\n')}\n</div>\n<ul>\n${lines}\n</ul>\n</section>\n`;
+}
+
 /** The page's answer paragraph, when the first screen speaks its own
  * line instead: the search markup quotes it, so the page must show it. */
 function answerOf(p, lead) {
@@ -58,18 +75,20 @@ function answerOf(p, lead) {
   }\n</section>\n` : '';
 }
 
-/** The copy's sections that are not a product's own: the first is the
- * answer, set large once; the rest sit smaller in two columns. The
- * product names follow as their anchors ("Products" leads here). */
-export function stageWhat(sections, p, lead) {
+/** The copy's sections that are not a product's own, under the company
+ * block. Without it the first is the answer, set large once, and the
+ * product names follow as anchors. */
+export function stageWhat(sections, p, lead, home) {
   const own = p.first.groups.map((g) => sectionOf(sections, g, p.lang));
-  const names = `<ul>${p.first.groups.map((g, i) => `<li><a href="${
-    esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`).join('')}</ul>`;
+  const names = home ? '' : `\n<ul>${p.first.groups.map((g, i) => `<li><a `
+    + `href="${esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`)
+    .join('')}</ul>`;
   const rest = sections.filter((s) => !own.includes(s));
-  return answerOf(p, lead) + rest.map((nodes, i) => {
+  const first = home ? stageAbout(p, lead, home) : answerOf(p, lead);
+  return first + rest.map((nodes, i) => {
     const [head, ...body] = nodes;
-    const last = i === rest.length - 1 ? `\n${names}` : '';
-    return i === 0
+    const last = i === rest.length - 1 ? names : '';
+    return i === 0 && !home
       ? `<section class="st-what">\n${texts(nodes, 'st-big')}${
         last}\n</section>`
       : `<section class="st-what st-more">\n${tagOf(head)}\n`
@@ -78,9 +97,10 @@ export function stageWhat(sections, p, lead) {
   }).join('\n');
 }
 
-/** The closing: the signed line once more, both actions, the light. */
-export function stageClose(p) {
-  const line = p.first.headline?.[p.lang];
+/** The closing: its own heading (else the signed line once more), both
+ * actions, the light. */
+export function stageClose(p, home) {
+  const line = home?.closing.heading[p.lang] ?? p.first.headline?.[p.lang];
   const both = p.first.groups.map((g, i) => actionLink(g, p, i,
     i ? 'btn alt' : 'btn')).join('');
   return `<section class="st-end">\n${line

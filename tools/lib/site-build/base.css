@@ -179,6 +179,7 @@ font-size:1.125rem}
 .top .wrap,.foot .wrap{width:auto;margin-inline:var(--edge)}
 .social{display:flex;flex-wrap:wrap;gap:0 1.5rem;list-style:none;margin:0;
 padding:0}
-.social a{display:inline-flex;align-items:center;min-height:44px;
-min-width:44px;text-decoration:none;color:var(--muted)}
-.social a:hover{color:var(--ink);text-decoration:underline}
+.social a{display:inline-flex;align-items:center;justify-content:center;
+min-height:44px;min-width:44px;color:var(--muted)}
+.social a:hover{color:var(--ink)}
+.btn{column-gap:.28em}

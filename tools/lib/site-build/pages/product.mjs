@@ -34,6 +34,15 @@ function scene({ nodes, ids, i, p, lang, ctx }) {
     + `<div class="pp-stand">\n${shots}\n</div>\n</section>`;
 }
 
+/** The copy's questions, each opening on its answer. The site layer
+ * reads them from here into the FAQ markup. */
+export function questions(faq, lang) {
+  if (!faq?.length) return '';
+  return `<section class="pp-faq">\n${faq.map((f) => `<details><summary>${
+    esc(f.question[lang])}</summary>\n<p>${esc(f.answer[lang])
+  }</p></details>`).join('\n')}\n</section>`;
+}
+
 /** Which screens stand where. A desk shows the signed ones and its
  * scenes come back to them; a window keeps each capture to one place. */
 function placed(p, sections) {
@@ -65,5 +74,6 @@ export function productBody(page, lang, ctx, linkOf) {
   return [opening({ p, lead: doc.lead, lang, ctx, acts, ids: at.opening }),
     ...doc.sections.map((nodes, i) => scene({ nodes, ids: at.scenes[i], i,
       p, lang, ctx })),
-    closing(p, lang, acts)].join('\n');
+    questions(page.copy.faq, lang), closing(p, lang, acts)]
+    .filter(Boolean).join('\n');
 }

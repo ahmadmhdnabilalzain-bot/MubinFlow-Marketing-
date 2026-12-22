@@ -25,7 +25,7 @@ const list = (id, label, options) => `<label for="f-${id}">${
  * product, a demo or an enquiry. */
 function subject(w, lang, groups) {
   const products = groups.map((g) => [slug(g.product.en), g.product[lang]]);
-  return `${list('product', w.subject[lang], [...products,
+  return `${list('product', w.product[lang], [...products,
     ['privacy-request', w.privacy[lang]]])}\n<div class="ct-kind">\n${
     list('kind', w.question[lang],
       ['demo', 'enquiry'].map((k) => [k, w[k][lang]]))}\n</div>`;

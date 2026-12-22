@@ -47,6 +47,7 @@ const SOCIAL = [
   ['instagram', 'https://www.instagram.com/quotesdone.technologies'],
   ['tiktok', 'https://www.tiktok.com/@quotesdone.technologies'],
   ['youtube', 'https://youtube.com/@quotesdone.technologies'],
+  ['facebook', 'https://www.facebook.com/share/1Bm84ttJGy/'],
 ].map(([platform, url]) => ({ platform, url }));
 
 /** { file, order, deps } for the build maker. */
