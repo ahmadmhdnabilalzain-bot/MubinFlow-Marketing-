@@ -33,15 +33,17 @@ export async function layoutReasons(w, languages = languagesOf(),
   out.push(...await designFaults(d, { languages }));
   out.push(...d.people ? sceneProblems(w.picture)
     : coverFaults(w.picture, screens));
+  for (const s of d.slides ?? []) if (d.people && s.picture) out.push(
+    ...sceneProblems(s.picture));
   return out;
 }
 
 /** `lay({ c, o, id, w, art, dir })`: designs the piece or throws with
  * the reasons; a piece with no design is never passed as a photo. */
 export const layoutStep = ({ designer, door, briefOf, brandFor }) =>
-  async ({ c, o, id, w, art, dir }) => {
+  async ({ c, o, id, w, art, scenes, dir }) => {
     const brief = await briefOf(c, o);
-    const r = await makeLayout({ id, w, art, dir, brief,
+    const r = await makeLayout({ id, w, art, scenes, dir, brief,
       brand: await brandFor(c, o), business: brief.business,
       designer: (a) => door('social-design', 'graphic-designer', c, o,
         () => designer(a)) });

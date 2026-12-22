@@ -226,7 +226,8 @@ const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
     allowNames: z.array(z.string()).optional() }).optional(),
   sizes: z.array(z.string()).optional(),
   // with its cover, a carousel holds what the platforms take
-  slides: z.array(inEach(langs, DCopy)).min(1).max(MOST_SLIDES - 1)
+  slides: z.array(inEach(langs, DCopy).extend({
+    picture: z.string().min(5).optional() })).min(1).max(MOST_SLIDES - 1)
     .optional(),
   variants: z.object({ hooks: z.array(lineOf(langs)),
     ctas: z.array(lineOf(langs)),
@@ -244,6 +245,7 @@ hashtags: z.array(z.string().min(2)).max(MOST_HASHTAGS).optional(),
 motion: Motion.optional(), film: Film.optional(),
 shape: z.string().min(1).optional(),
 adScript: z.record(z.string(), z.unknown()).optional(),
+campaign: z.record(z.string(), z.unknown()).optional(),
 applied: Applied.optional(), design: designOf(langs).optional() })
   .superRefine((p, ctx) => {
     if (p.design && p.kind !== "post" && p.kind !== "carousel") {
@@ -295,13 +297,10 @@ const writerFor = (langs: Lang[]) => [
   + "the voice is the client's own, warm and local, with "
   + "something only this business could say. The picture is a scene in English "
   + "words for a photographer: a place, a subject, the light; no text, "
-  + "no logo, no face, nothing generic or stock-looking. A stranger who "
-  + "sees it for one second must know what is offered: show the thing "
-  + "itself, never a symbol that has to be explained. When the brief "
-  + "lists `productScreens`, the product lives on a screen, and the "
-  + "picture of a post or a carousel is `product: ` and three or four of "
-  + "those ids in the order of the story, for example \"product: orders, "
-  + "stock, invoices\"; the code draws them. "
+  + "no logo, no face, nothing generic or stock-looking. Its people, "
+  + "place and things belong to one real moment of the audience's day; "
+  + "nothing in it stands for something else. Keep `campaign` and every "
+  + "slide's own `picture` unless the reasons ask for a change. "
   + "Each post "
   + "carries `hashtags` from the hashtag method in your pack: one for "
   + "the UAE, one or two for the sector, one for the brand, within the "
@@ -342,11 +341,14 @@ const seatFor = (langs: Lang[]) => [
   + "price, offer or date the brief does not hold; it would not read as "
   + "made by a machine in two minutes (no filler, no hollow superlatives, "
   + "no 'unlock', 'elevate', 'game-changer'); and it fits the business "
-  + "and the day. Look at the first picture as a stranger would, for one "
-  + "second and without the caption: when it does not show what is "
-  + "offered, or shows objects whose link has to be explained, return it "
-  + "and ask for the thing itself (for software, `product: ` and the ids "
-  + "of its screens). "
+  + "and the day. Judge it as marketing, not as information: the "
+  + "first picture and its words stop a busy reader with a moment they "
+  + "know, the frames tell one story, the product enters as its turn, "
+  + "and the reader is left wanting to ask for more. Return a piece that "
+  + "is a tour of screens or features, one that shows an object whose "
+  + "presence has to be explained, and one any other company could post. "
+  + "`stranger`, when given, is what someone who saw only the cover said: "
+  + "weigh it against the idea. "
   + "A reel or a story is read with its rendered film as "
   + "words: the figures code measured (length, frame rate, dropped "
   + "frames) and a written description of what happens in it, made by "
@@ -363,7 +365,9 @@ const seatFor = (langs: Lang[]) => [
  * story. The pool carries the list in the system text (R4, 4vc), so a
  * task names it and never repeats it: a given summary only says so. */
 export function runnerSocialAgents(cfg: IntakeAgentsConfig,
-  stats: IntakeAgentStats = newStats()) {
+  stats: IntakeAgentStats = newStats(),
+  // what the writer is told for this form of piece, as at first writing
+  guides?: (p: WrittenPiece, b: SocialBrief) => string) {
   const brief = (b: SocialBrief) => asData("brief", JSON.stringify(b,
     null, 1));
   const studio = (note?: string) => note
@@ -391,6 +395,7 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
     const langs = languagesOf(b);
     const r = await marketingRunnerOne(cfg, stats, "copywriter",
       writerFor(langs), oneTool(langs), pieceOf(langs), [why,
+        ...(guides ? [guides(p, b)] : []),
         "The post as it stands:", asData("post",
         JSON.stringify(p, null, 1)), brief(b), ...studio(catalogue)]
         .join("\n\n"));
@@ -404,8 +409,10 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
         + `fixing exactly this: ${reasons.join("; ")}`, catalogue),
     revise: (b: SocialBrief, p: WrittenPiece, request: string,
       catalogue?: string) =>
-      again(b, p, "The client asked for one change to this post. Make "
-        + "that change and keep everything else: "
+      again(b, p, "The client answered this post. When they refuse or "
+        + "question its idea or its picture, that idea is over: write "
+        + "the post again from a new one, words and pictures. Otherwise "
+        + "make the change they ask for and keep everything else: "
         + asData("client-request", request), catalogue),
     seat: async (b: SocialBrief, p: WrittenPiece,
       agent = "creative-director", film?: FilmFacts,

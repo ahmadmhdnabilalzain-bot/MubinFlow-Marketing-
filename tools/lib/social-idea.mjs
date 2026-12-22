@@ -1,0 +1,66 @@
+// The idea of a social piece (LEDGER 4zb): it starts from a person the
+// client wants to reach, in one moment of their day, with something at
+// stake; everything in the picture belongs to that moment; and it leaves
+// the reader with a question they want answered. The writer is told so,
+// and what it answers is checked before any picture is paid for.
+
+export const IDEA = 'Before you write, think of at least three ideas and '
+  + 'keep the one a busy person would stop for. Every piece carries '
+  + '`campaign`: {"idea", "because", "from", "scene": {"who", "moment", '
+  + '"trouble"}, "things": [{"thing", "why"}], "question", "passedOver": '
+  + '["the ideas you dropped, and why"]}. `idea` is one sentence; '
+  + '`because` why this audience remembers it; `from` the brief field it '
+  + 'grows from. `scene` is a real situation this audience knows from '
+  + 'their own day: who it is, the exact moment, and what is at stake or '
+  + 'going wrong. `things` lists every object the pictures show and why '
+  + 'it is naturally there in that moment: an object that only stands for '
+  + 'something else is left out. `question` is what the reader is left '
+  + 'wanting to ask, in their own words. This is marketing, not a tour '
+  + 'of the product: the reader sees themselves first, and the product '
+  + 'enters as the turn of the story. Humour, tension, a surprise or a '
+  + 'plain human truth may carry it; showing features does not. Say as '
+  + 'proof only what `facts.proof` holds, and when it holds none, claim '
+  + 'none; a scene is a scene, never a claim about a real client.';
+
+export const HOOK = 'The first words and the first picture are one hook. '
+  + 'They stop the thumb by naming a moment this reader has lived, '
+  + 'opening a question, or showing something that does not sit right; '
+  + 'the picture says what the words do not, and the words never '
+  + 'describe the picture. A line that could stand on another company\'s '
+  + 'page is not a hook. The piece pays the hook off honestly.';
+
+const PARTS = { who: 'the person', moment: 'the moment',
+  trouble: 'what is at stake for them' };
+const empty = (x) => typeof x !== 'string' || !x.trim();
+
+/** Why this campaign is not an idea yet, in words the writer can use. */
+export function ideaFaults(campaign) {
+  if (!campaign) return ['the piece names no `campaign`: give the idea, '
+    + 'its scene, its things and the question it leaves'];
+  const out = [];
+  for (const [k, say] of Object.entries(PARTS)) {
+    if (empty(campaign.scene?.[k])) out.push(`campaign.scene.${k} is `
+      + `empty: name ${say}, from this audience's own day`);
+  }
+  if (empty(campaign.question)) out.push('campaign.question is empty: '
+    + 'say what the reader is left wanting to ask');
+  if (!campaign.things?.length) out.push('campaign.things is empty: list '
+    + 'what the pictures show and why each is naturally there');
+  for (const x of campaign.things ?? []) if (empty(x?.why)) out.push(
+    `"${x?.thing}" has no reason to be in the picture: give it one from `
+    + 'the scene, or leave it out');
+  return out;
+}
+
+/** A carousel that is a tour of screens: no slide after the cover is a
+ * scene, or the screens outnumber the scenes. */
+export function tourFaults(w) {
+  if (w.kind !== 'carousel' || !w.design?.slides) return [];
+  const later = w.design.slides;
+  const scenes = later.filter((s) => !empty(s.picture)).length;
+  return scenes * 2 >= later.length ? [] : [`only ${scenes} of the ${
+    later.length} slides after the cover carry a scene: a carousel tells `
+    + 'the story in pictures. Give at least half of them their own '
+    + '`picture`, the next moment of the same scene; a product screen is '
+    + 'for the slide where it is the proof'];
+}

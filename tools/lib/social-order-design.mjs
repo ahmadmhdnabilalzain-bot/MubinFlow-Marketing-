@@ -93,7 +93,8 @@ export async function finishPost({ id, w, r, dir, draw, layout,
     r.bytes); return [`${id}.png`]; };
   if (!w.design) return { files: plain(), standIn: r.standIn };
   if (layout && usesLayout(w)) {
-    const l = await layout({ id, w, art: r.bytes, dir });
+    const l = await layout({ id, w, art: r.bytes,
+      scenes: r.scenes, dir });
     return { files: l.files, standIn: r.standIn, design: l.design };
   }
   const d = await draw({ id, d: w.design, art: r.bytes, standIn:

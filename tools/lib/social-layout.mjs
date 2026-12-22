@@ -8,6 +8,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { layoutTask } from './social-layout-brief.mjs';
 import { coverTold, wholeCover } from './social-cover.mjs';
+import { sceneFile } from './social-scenes.mjs';
 import { sizeOf } from './whole-crop.mjs';
 import { wholeScreens } from './social-layout-screens.mjs';
 import { fileTag, languagesOf } from './social-languages.mjs';
@@ -36,8 +37,12 @@ export const screensOf = (brand) => (brand.screens ?? []).map((s) => ({
 
 const picture = (name, bytes) => ({ name, bytes, type: 'image/png' });
 
-function filesFor(art, screens, [main]) {
-  return [picture('photograph.png', art), ...screens.map((s) =>
+function filesFor(k) {
+  const { screens, languages: [main] } = k;
+  return [picture('photograph.png', fs.readFileSync(k.art)),
+    ...Object.entries(k.scenes).map(([i, f]) => picture(
+      `photograph-of-frame-${+i + 2}.png`, fs.readFileSync(f))),
+    ...screens.map((s) =>
     picture(`${s.id}.png`, fs.readFileSync(main === 'ar' && s.fileAr
       ? s.fileAr : s.file)))];
 }
@@ -57,6 +62,18 @@ export function unplaced(doc, frames, languages = languagesOf()) {
     `frames[${i}] leaves out the ${key}: add a ${slot} line to its stack`));
 }
 
+// frame 1 stands on the cover's picture, a later frame on its own scene
+const photoOf = (k, i) => (i ? k.scenes[i - 1] : k.art);
+
+/** A later frame shows its own scene, and only one that was made. */
+export const sceneFaults = (doc, scenes) => doc.frames.flatMap((f, i) => {
+  const uses = f.picture?.source === 'photo';
+  if (!i || uses === !!scenes[i - 1]) return [];
+  return [uses ? `frames[${i}] has no photograph of its own: use a screen `
+    + 'or type alone' : `frames[${i}] has its own photograph: show it `
+    + '(source "photo")'];
+});
+
 /** Draws `doc` in each language into `tmp`; the faults, in words. */
 async function drawAll(t, doc, k, tmp) {
   const faults = [], files = [];
@@ -65,7 +82,7 @@ async function drawAll(t, doc, k, tmp) {
       const file = nameOf(k.id, i, lang, k.languages);
       const r = await t.marketingRenderFrame({ frame, lang, index: i + 1,
         brand: k.brand, copy: framesOf(k.w.design)[i][lang], face: doc.face,
-        height: k.height, photo: k.art, business: k.business,
+        height: k.height, photo: photoOf(k, i), business: k.business,
         screens: k.screens }, path.join(tmp, file), k.browser);
       faults.push(...r.faults.map((x) => `${lang} frame ${i + 1}: ${x}`));
       files.push(file);
@@ -80,6 +97,7 @@ async function tryDoc(t, asked, k) {
     .catch(() => ({ doc: asked, faults: [] }));
   const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
     .length, height: k.height, screens: k.screens, photo: true });
+  if (!why.length) why.push(...sceneFaults(doc, k.scenes));
   if (why.length || cut.length) return { faults: [...why, ...cut] };
   const lost = unplaced(doc, framesOf(k.w.design), k.languages);
   if (lost.length) return { faults: lost };
@@ -114,7 +132,7 @@ async function ask(t, k, designer) {
       standing: k.standing, faults, previous,
       idea: k.w.campaign?.idea, languages: k.languages });
     previous = await designer({ task, first: n === 0,
-      files: filesFor(fs.readFileSync(k.art), k.screens, k.languages) });
+      files: filesFor(k) });
     const doc = parseDoc(previous);
     const r = doc ? await tryDoc(t, doc, k)
       : { faults: ['answer one JSON object, a design document'] };
@@ -127,21 +145,27 @@ async function ask(t, k, designer) {
 
 /** Designs one piece over its picture (`art` bytes). Returns
  * { ok, files, design } or { ok: false, reasons }. */
-export async function makeLayout({ id, w, art, dir, brand, business,
+export async function makeLayout({ id, w, art, scenes = {}, dir, brand, business,
   brief, designer }) {
   const t = await import(T);
   const artFile = path.join(dir, `${id}-art.png`);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(artFile, art);
   t.marketingTagPicture(artFile, business);
+  const own = Object.fromEntries(Object.entries(scenes).map(([i, s]) => {
+    fs.writeFileSync(sceneFile(dir, id, +i), s.bytes);
+    t.marketingTagPicture(sceneFile(dir, id, +i), business);
+    return [i, sceneFile(dir, id, +i)];
+  }));
   const shape = w.design.shape ?? '4:5';
-  const k = { id, w, dir, brand, business, brief, shape, art: artFile,
+  const k = { id, w, dir, brand, business, brief, shape, art: artFile, scenes: own,
     languages: languagesOf(brief),
     height: HEIGHTS[shape], screens: await Promise.all(
       screensOf(brand).map(async (s) => ({ ...s,
         ...await sizeOf(s.file) }))) };
   const key = sha(JSON.stringify([framesOf(w.design), w.picture, shape,
     w.design.notes, brand.colours, sha(art),
+    Object.values(scenes).map((s) => sha(s.bytes)),
     k.screens.map((s) => sha(fs.readFileSync(s.file)))]));
   const file = path.join(dir, `${id}-layout.json`);
   const last = kept(file);

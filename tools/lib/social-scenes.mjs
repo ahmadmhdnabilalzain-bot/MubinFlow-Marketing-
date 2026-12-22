@@ -1,0 +1,52 @@
+// The scenes of a carousel (LEDGER 4zb): the slides that carry their own
+// `picture` are made from the cover's picture through the `/edit`
+// function of Nano Banana 3, so the same person, place and light hold
+// from slide to slide. A made scene is kept, so a retry never pays twice.
+import path from 'node:path';
+import { TAIL } from './social-pictures.mjs';
+import { characterOf, peoplePrompt } from './social-people.mjs';
+
+const KEEP = 'Keep the world of the reference picture: the same place, '
+  + 'materials, colours, light and lens, and every object that appears '
+  + 'in both looks the same. This is the next moment of the same story, '
+  + 'seen from a new angle or distance, never the same frame again: ';
+
+/** The invented person of this order, or null when none is shown. */
+export function personOf(w, { business, order }) {
+  if (!w.design?.people) return null;
+  const c = characterOf({ business, order, dress: w.design.people.dress });
+  if (!c.ok) throw new Error(c.why);
+  return c.character;
+}
+
+/** The prompt of the cover (`frame` 0) or of a later scene. */
+export function scenePrompt(scene, frame, character) {
+  if (!character) return `${frame ? KEEP : ''}${scene.trim()}${
+    frame ? TAIL : ''}`;
+  const p = peoplePrompt({ character, frame, scene:
+    `${frame ? KEEP : ''}${scene}` });
+  if (!p.ok) throw new Error(p.why);
+  return p.prompt;
+}
+
+/** The slides' own pictures: { slide index: { bytes } }, made side by
+ * side. `edit({ prompt, ratio, refs })` is the picture maker's door;
+ * `keep(name, key, make)` returns a picture already paid for. */
+export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5' }) {
+  const asked = (w.design?.slides ?? []).map((s, i) => [i, s.picture])
+    .filter(([, scene]) => scene?.trim());
+  if (!asked.length) return {};
+  const character = personOf(w, who);
+  const made = await Promise.all(asked.map(async ([i, scene]) => {
+    const prompt = scenePrompt(scene, i + 1, character);
+    const r = await keep(`scene-${i + 2}`, `${w.picture} ${prompt}`,
+      () => edit({ prompt, ratio, refs: [{ label: 'cover',
+        bytes: cover }] }));
+    return [i, r];
+  }));
+  return Object.fromEntries(made);
+}
+
+/** Where a piece's scene is written for the renderer. */
+export const sceneFile = (dir, id, i) => path.join(dir,
+  `${id}-scene-${i + 2}.png`);

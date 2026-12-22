@@ -1,5 +1,6 @@
-// 4zb: the first picture shows the thing that is offered. A product that
-// lives on a screen is shown by its own screens, drawn by code.
+// A cover drawn by code of the client's own screens, for a piece whose
+// brief asks to show the product itself (4zb: never the usual first
+// picture; most covers are a scene).
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,13 +26,6 @@ test('a scene stays a scene; a product cover names its screens', () => {
   assert.equal(coverIds(ASK).length, 4);
   assert.deepEqual(coverFaults(ASK, brand.screens), []);
   assert.match(coverTold(ASK), /whole, edge to edge/);
-});
-
-test('planted: a symbol on a software cover goes back', () => {
-  const keys = 'A car key and a house key inside a gold loop on stone.';
-  assert.match(coverFaults(keys, brand.screens).join(),
-    /the product itself, not a scene/);
-  assert.deepEqual(coverFaults(keys, []), []);
 });
 
 test('planted: a screen nobody filed goes back to the writer', async () => {

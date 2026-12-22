@@ -33,14 +33,10 @@ const PLACES = {
 export const coverIds = (picture) => ASKED.exec(picture?.trim() ?? '')?.[1]
   .split(',').map((s) => s.trim()).filter(Boolean) ?? null;
 
-/** Why this cover cannot stand: a scene where the product itself could
- * be shown, or screens nobody filed. */
+/** Why this cover cannot be made of the client's screens. */
 export function coverFaults(picture, screens) {
   const ids = coverIds(picture);
-  if (!ids) return screens.length < 3 ? [] : ['this product lives on a '
-    + 'screen, so the picture is the product itself, not a scene: write '
-    + 'picture as "product: " and three or four of these ids, in the '
-    + `order of the story: ${screens.map((s) => s.id).join(', ')}`];
+  if (!ids) return []; // a scene, as most first pictures are
   const known = screens.map((s) => s.id);
   const strange = ids.filter((id) => !known.includes(id));
   return [...(strange.length ? [`picture names no filed screen: ${

@@ -129,7 +129,7 @@ test('planted: words alone in a set of screens go back; the writer is '
     h: 400 }).frames[0];
   const r = await wholeScreens({ v: 1, frames: [f, f, { text: f.text }] },
     screens, 'en');
-  assert.match(r.faults.join(), /frames\[2\] is without a screen/);
+  assert.match(r.faults.join(), /frames\[2\] is without a picture/);
   assert.deepEqual(withScreens({ a: 1 }, { screens: [{ id: 's',
     shows: 'x' }] }),
     { a: 1, productScreens: ['s: x'] });

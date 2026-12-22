@@ -935,8 +935,8 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/social-cover.test.mjs"
+   "tools/social-idea.test.mjs"
   ],
-  "why": "a software client's cover is its own screens, never a symbol"
+  "why": "a piece is a real moment, never a symbol or a screen tour"
  }
 ]

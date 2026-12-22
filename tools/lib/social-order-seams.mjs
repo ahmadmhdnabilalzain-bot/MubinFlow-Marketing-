@@ -5,6 +5,10 @@
 // zip folder. The pieces and their pictures are kept under `base`
 // (pieces/<client>/<order>/), so the client's screen can show them.
 import { coverIds, drawCover } from './social-cover.mjs';
+import { falDoor } from './social-people.mjs';
+import { personOf, scenePrompt, sceneSet } from './social-scenes.mjs';
+import { ideaFaults, tourFaults } from './social-idea.mjs';
+import { strangerFaults } from './social-stranger.mjs';
 import { screensOf } from './social-layout.mjs';
 import { withScreens } from './social-layout-screens.mjs';
 import fs from 'node:fs';
@@ -77,6 +81,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // the design agent: with one, every post and carousel is laid out for
   // its order (a test's own writer keeps the old family path)
   designer,
+  // the stranger who sees only the cover (4zb); none in a test's order
+  stranger,
   // may the maker's labelled stand-in pass as a piece? Only a test's
   standIns = pictures !== pictureOrStandIn }) {
   const agents = inTerms(carryRetrieved(given));
@@ -121,11 +127,19 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const lay = designer && layoutStep({ designer, door, briefOf, brandFor });
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
+  // the slides' own scenes, made from the cover's picture (4zb)
+  const whoOf = async (c, o) => ({ order: o,
+    business: (await briefOf(c, o)).business });
+  const sceneDoor = async (c, o, w, cover, keepIt) => sceneSet({ w, cover,
+    who: await whoOf(c, o), keep: keepIt, edit: (peopleDoor ?? falDoor({
+      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)), capUsd })).edit });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
       ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined)),
-    make: (o, w) => pictures({ prompt: w.picture,
+    scenes: sceneDoor,
+    make: async (c, o, w) => pictures({ prompt: scenePrompt(w.picture, 0,
+      personOf(w, await whoOf(c, o))), people: !!w.design?.people,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
       dir: jobDir(jobsRoot, jobOf(o)) }),
@@ -181,6 +195,14 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     ...(film ? { film } : {}) });
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
+  const look = (c, o, w, files) => door('social-stranger',
+    'creative-director', c, o, () => stranger({ w, files }));
+  const coldLook = async (c, o, w) => (stranger && lay
+    && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
+  // what a stranger said of the made cover, for the seat to weigh
+  const seenBy = async (c, o, w, pics) => (stranger && lay
+    && DESIGNED.has(w.kind) && pics[0]
+    ? { ...w, stranger: await look(c, o, w, pics.slice(0, 1)) } : w);
   const designed = async (c, o, w0) => {
     const own = (x) => lay ? leftToDesigner(x) : x;
     const b = await briefOf(c, o);
@@ -194,7 +216,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           (await brandFor(c, o)).screens)
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
-      if (!why.length) return cur;
+      if (stranger) why.push(...ideaFaults(cur.campaign), ...tourFaults(cur));
+      if (!why.length) {
+        // the words are sound: would a stranger understand and stop?
+        const cold = tries < 2 && await coldLook(c, o, cur);
+        if (!cold?.length) return cur;
+        why.push(...cold);
+      }
       // a designed order never falls back to a plain picture
       if (tries === 2 && lay) throw new Error(`the ${cur.kind} for ${
         cur.day} cannot be designed: ${why.join('; ')}`);
@@ -332,8 +360,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         if (bad.length) return { verdict: 'return', reasons: (reasons = bad) };
         const pics = piecePictures(dir(c, o), now).flatMap((picture) =>
           asImages(socialLook({ picture })));
+        const read = await seenBy(c, o, cur, pics);
         const a = await door('social-seat', i.seat, c, o,
-          () => agents.seat(b, cur, i.seat, facts, pics));
+          () => agents.seat(b, read, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
         return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
           : { verdict: 'return', reasons: a.reasons };

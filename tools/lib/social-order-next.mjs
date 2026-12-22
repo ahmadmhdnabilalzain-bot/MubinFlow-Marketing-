@@ -75,7 +75,8 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
         `p${(one?.n ?? i) + 1}`)))));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
-  const people = await peopleFrames({ ws: made, business: b.business,
+  // (one piece alone makes its own, from the same invented person)
+  const people = one ? {} : await peopleFrames({ ws: made, business: b.business,
     order: o, job: k.jobOf(o), dir: jobDir(k.jobsRoot, k.jobOf(o)),
     door: k.peopleDoor });
   return { made, people, win };

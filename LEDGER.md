@@ -4540,8 +4540,17 @@ The owner's words are in
 - **4zb** (2026-12-22) Owner, on the carousel's cover (a car key, a house
   key and a folder inside a gold loop): "Whats the point of the keys
   here? Are they relevant?" and "Why did the agent come up with this
-  idea?". Cause: the writer was told to describe a scene for a
-  photographer, which suits a shop and not software. Rule: a first
-  picture shows the thing that is offered, clear in one second without
-  the caption, never a symbol that has to be explained. A product that
-  lives on a screen is shown by its own real screens, drawn by code.
+  idea?". The lead then made the cover of product screens; the owner:
+  "it's totally fine to have a photograph of a scene, but the thing is,
+  why the keys? ... I encourage generating images with Nano Banana ...
+  we're not gonna be just always taking screenshots from the app itself
+  ... they always create a scenario ... brand awareness need to be
+  delivered into a way that the audience would be interested in reading
+  ... Marketing is about how to connect the customers to you so that they
+  feel like they want to ask something ... you're gonna end up with
+  repetition 100%. That's why creativity is very important." Rule: a
+  piece starts from a real moment of the audience's day with something
+  at stake; every object in the picture belongs to that moment, none
+  stands for something else; it opens with a hook and leaves a question;
+  a carousel tells its story in scenes, a product screen only where it
+  is the proof; a stranger who sees only the cover must understand it.

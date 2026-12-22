@@ -1,0 +1,61 @@
+{
+ "key": "43f8cf5ebbd22581",
+ "uses": 0,
+ "answer": [
+  {
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2027-01-12",
+   "picture": "A large desk diary with blank pages, open at its first page on a matt near-black desk with a blue tint, the rest of the year thick beneath the right-hand side, one slim warm yellow ribbon marking the place, and a closed, plain blue-black policy folder beside it. Soft window light from the left, cool off-white paper edges, real paper grain, the upper two thirds calm and empty for the words. No people and no writing on any surface.",
+   "hashtags": [
+    "#UAEBusiness",
+    "#InsuranceBrokers",
+    "#InsuranceUAE",
+    "#MubinFlow"
+   ],
+   "caption": {
+    "en": "For a brokerage, the day a policy is sold is day one. After it come the client's messages, the claim, the commission and the renewal.\n\nMubinFlow - Insurance Brokers holds all of that work in one complete system, built for UAE brokerages in Arabic and English.\n\nWhat reaches your desk first once a policy is sold? Tell us in the comments."
+   },
+   "motion": {
+    "family": "recipes",
+    "component": "recipe-hook-rise",
+    "props": {
+     "text": {
+      "text": "Policy sold.\nDay one.",
+      "lang": "en"
+     }
+    },
+    "then": {
+     "family": "type-in-motion",
+     "component": "phrase-stack",
+     "props": {
+      "text": {
+       "text": "Every day after,\nin one system.\nMubinFlow -\nInsurance Brokers",
+       "lang": "en"
+      }
+     },
+     "join": {
+      "kind": "ripple",
+      "props": {},
+      "frames": 18
+     }
+    }
+   },
+   "campaign": {
+    "idea": "A brokerage's work carries on after the sale, and one complete system holds all of it: the day a policy is sold is day one.",
+    "because": "Claims, commission and renewals all follow a sale, so calling the sale day one turns a familiar moment around in a few words and ties it to a complete system rather than separate modules.",
+    "from": "offer"
+   },
+   "retrieved": [
+    {
+     "id": "social-content/rules",
+     "sha": "5f88fd23e4fd12e1"
+    },
+    {
+     "id": "social-content/order-steps",
+     "sha": "d5729375a4a7e044"
+    }
+   ]
+  }
+ ]
+}

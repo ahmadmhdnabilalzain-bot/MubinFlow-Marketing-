@@ -73,9 +73,9 @@ function bare(frames) {
   const shown = frames.filter(shows);
   if (shown.length < 2) return [];
   return frames.flatMap((f, i) => (!i || shows(f)
-    || (f.picture && i === frames.length - 1) ? [] : [`frames[${i}] is `
-    + 'without a screen beside frames that show the product: give it the '
-    + 'screen nearest to its words']));
+    || f.picture ? [] : [`frames[${i}] is without a picture beside frames `
+    + 'that show the product: give it its own photograph, or the screen '
+    + 'nearest to its words']));
 }
 
 /** `doc` with its screens whole, and what could not be: a fault says
