@@ -28,7 +28,7 @@ export const formPageKey = (pages) => (pages.find((p) => /contact/i
  * nowhere. */
 export function linkOf(dest, lang, ctx) {
   const d = String(dest).trim();
-  if (d === CLIENT_APP) return ctx.clientApp ?? APP_PENDING;
+  if (d === CLIENT_APP) return ctx.clientApp || APP_PENDING;
   if (/^(https?:|mailto:|tel:)/i.test(d)) return d;
   const form = ctx.pages.find((p) => p.key === ctx.formKey);
   if (/^#(form|contact)$/i.test(d)) return form

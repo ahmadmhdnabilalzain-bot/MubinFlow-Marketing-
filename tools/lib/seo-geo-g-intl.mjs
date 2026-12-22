@@ -70,9 +70,13 @@ export const langDir = (site) => indexable(site)
 
 const OK_LATIN = new Set(['aed', 'seo', 'geo', 'aeo', 'aio', 'sxo', 'ai',
   'uae', 'faq', 'kpi', 'roi', 'api', 'pdf', 'qr', 'vat', 'sms', 'crm']);
+/** The maker the signed footer credits: its name is a name too. */
+const MAKER = /MubinFlow is made by ([^.!?"]+?), Dubai,/;
 function brandTokens(site) {
   const t = new Set(OK_LATIN);
-  for (const b of site.config.brand ?? []) {
+  const made = indexable(site).map((pg) => MAKER.exec(pg.p.text)?.[1])
+    .filter(Boolean);
+  for (const b of [...site.config.brand ?? [], ...made]) {
     b.toLowerCase().split(/\W+/).forEach((w) => w && t.add(w));
   }
   for (const { n } of allNodes(site)) {

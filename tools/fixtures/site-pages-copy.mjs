@@ -18,11 +18,6 @@ const both = (en, ar) => ({ en, ar });
 /** Sentences joined by one full stop each. */
 const joined = (list) => list.map((t) => t.replace(/\.$/, '')).join('. ');
 
-/** A paragraph of 40 to 60 words made of the repository's own Arabic. */
-const arBlock = (i) => joined([LINE, AR.footer.tagline,
-  ...(i ? [PARTS[i % PARTS.length]] : []), LINE, AR.footer.tagline])
-  .split(/\s+/).slice(0, 56).join(' ');
-
 export const firstScreenFixture = () => ({
   headline: both('See complete business systems built for the work you do.',
     AR.footer.tagline),
@@ -77,8 +72,8 @@ const md = (h1, lead, sections) => [`# ${h1}`, lead,
 
 const brokersPage = (base) => ({ ...base,
   english: md('One system for UAE insurance brokers', EN.lead, EN.sections),
-  arabic: md(AR.sectors.insurance.name, arBlock(0),
-    PARTS.slice(0, 4).map((h, i) => [h, arBlock(i + 1)])),
+  arabic: md(AR.sectors.insurance.name, arOwn(6),
+    PARTS.slice(0, 4).map((h, i) => [h, arOwn(7 + i)])),
   callsToAction: [{ label: both('Book a demo', 'طلب عرض توضيحي'),
     destination: '/contact?product=insurance-brokers#form' }],
 });
@@ -104,28 +99,30 @@ const MK = {
 };
 
 // Arabic: the repository's own sentences, in an order no other page uses
-const MK_AR = ['وأنت تعتمد كل عمل قبل استخدامه', AR.footer.tagline, LINE];
-const mkBlock = (i) => joined([0, 1, 2, 3, 4, 5].map((n) =>
-  MK_AR[(n + i) % MK_AR.length])).split(/\s+/).slice(0, 52).join(' ');
-
 const marketingPage = (base) => ({ ...base,
   callsToAction: [{ label: both(`Start ${MARKETING}`, `ابدأ ${MARKETING}`),
     destination: CLIENT_APP }],
   english: md('Marketing you approve before it is used', MK.lead,
     MK.sections),
-  arabic: md(AR.sectors.marketing.name, mkBlock(0),
-    [[AR.footer.product, mkBlock(1)], [AR.footer.about, mkBlock(2)]]),
+  arabic: md(AR.sectors.marketing.name, arOwn(11),
+    [[AR.footer.product, arOwn(12)], [AR.footer.about, arOwn(13)]]),
 });
 
 const AIM = 'We aim to be the strongest and most advanced software solution '
   + 'provider in the region.';
 
-// each block its own order of the pool, so no page repeats another
-const POOL = [...MK_AR, AR.footer.about, AR.footer.contact,
-  AR.sectors.marketing.name, AR.footer.product];
-const arOwn = (seed) => joined(Array.from({ length: 24 }, (_, i) =>
-  POOL[(seed + i * (seed % 2 ? 2 : 3) + Math.floor(i / POOL.length))
-    % POOL.length])).split(/\s+/).slice(0, 50).join(' ');
+// each block its own run of the gated store's sentences, so no page
+// repeats another and no phrase is stuffed
+const STORE = JSON.parse(fs.readFileSync(new URL(
+  '../../org/client-arabic/ar.json', import.meta.url), 'utf8'));
+const PLAIN = /^[\u0600-\u06FF\s\u060C.]{25,120}$/;
+// a word ending in a kaf addresses one person: the copy gate refuses it
+const SINGULAR = /ك(?![\u0621-\u064A])/;
+const POOL = Object.values(STORE).flatMap((g) => Object.values(g))
+  .map((v) => [v].flat().join('')).filter((v) => PLAIN.test(v)
+    && !SINGULAR.test(v) && !/الإمارات|سعر|شهادة|قريب/.test(v));
+const arOwn = (seed) => joined(Array.from({ length: 14 }, (_, i) =>
+  POOL[(seed * 17 + i) % POOL.length])).split(/\s+/).slice(0, 59).join(' ');
 
 const aboutPage = (base) => ({ ...base,
   english: md('One business solution, built sector by sector',

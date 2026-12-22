@@ -46,6 +46,7 @@ concept.body.landingConcepts[0].screenIds = SCREENS;
 concept.body.landingConcepts[0].logo = 'mubinflow-wordmark-paper.svg';
 fs.writeFileSync(filed('website-concept'), JSON.stringify(concept));
 const make = buildMaker({ ...deps, live: true, keep: true, look: null,
+  origin: order.origin,
   ask: stepAsk(standInAsk([])), loop: loopOf(false) });
 const r = await make({ step: 'website-build', order, file,
   jobNumber: 'INT-pages', guidelines: guidelinesOf(config()) });

@@ -7,7 +7,8 @@ const small = (f) => `<source media="(max-width:40rem)" srcset="${f.src}" `
 
 export function panel(s, cls, alt, { eager, crop } = {}) {
   const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
-    esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+    esc(alt)}"${alt ? '' : ' role="presentation"'}${
+    eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
   const inner = crop && s.focus
     ? `<picture>${small(s.focus)}${img}</picture>` : img;
   return `<figure class="pp-panel ${cls}">${inner}</figure>`;

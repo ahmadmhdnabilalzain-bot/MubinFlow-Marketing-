@@ -35,7 +35,9 @@ export const footprint = (site) => indexable(site)
 
 export const CLAIM = rx(['\\bISO ?\\d{4,5}\\b', '\\bSOC ?2\\b',
   '\\bPCI[- ]?DSS\\b', '\\bHIPAA\\b', 'GDPR[- ]compliant', '\\bcertified\\b',
-  '\\bcertification\\b', '\\baccredited\\b', 'regulator[- ]approved',
+  // "not a certification" denies the claim (a filed disclaimer)
+  '(?<!\\bnot (?:a |an )?)\\bcertification\\b', '\\baccredited\\b',
+  'regulator[- ]approved',
   '\\bfully compliant\\b', 'guaranteed (top )?(rank|result)']);
 export const noClaims = (site) => indexable(site)
   .filter((pg) => CLAIM.test(pg.p.text)).map((pg) => msg(pg.url,
