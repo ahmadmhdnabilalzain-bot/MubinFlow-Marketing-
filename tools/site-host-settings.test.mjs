@@ -79,7 +79,12 @@ test('the client reads no folder path; the builder does', async () => {
   const brief = await made(order(ROWS), websiteBrief);
   const proof = JSON.stringify(brief.body.audienceAndProof.proof);
   assert.doesNotMatch(proof, /docs\/|web-developer captures/);
-  assert.match(proof, /8 screen captures made by the agency on 2026-12-21/);
+  // the count is that of the order's own files, which grow as screens
+  // are retaken: never a number written here
+  const taken = JSON.stringify(order(ROWS))
+    .match(/screens\/marketing\/[^"]+\.png/g);
+  assert.match(proof, new RegExp(`${new Set(taken).size} screen captures `
+    + 'made by the agency on 2026-12-21'));
   assert.match(JSON.stringify(brief.envelope.handOff), /screens\/marketing/);
 });
 
