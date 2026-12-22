@@ -107,8 +107,9 @@ docs/history/handover-archive.md (top).
   two host settings were already on the order; asked whether they stay
   and whether the social links go on. No hand edit until answered.
 - Joined branches wait: claude/w-review-debt (merges the hand-edit stamp
-  first), claude/w-review-cards-4 11d0e9b78 (seven pages, accepted; design
-  fixes and the client-only approval rule to follow), claude/w-suite-6 c4f195338 and claude/w-social-test.
+  first), claude/w-review-cards-4 11d0e9b78 (seven pages, accepted;
+  design fixes and the client-only approval rule to follow),
+  claude/w-suite-6 c4f195338 and claude/w-social-test.
 - Rulings: form mail by Cloudflare, not Mailgun; no visitor address on
   a click; a deleted request must be gone (D1 Time Travel).
 - Rehearsal of all four documents on a copy of the real order signs end
