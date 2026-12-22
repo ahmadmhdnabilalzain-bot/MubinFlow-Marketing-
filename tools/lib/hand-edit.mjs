@@ -1,9 +1,9 @@
 // The hand-edit stamp (LEDGER 4aj). The visual flow reads and writes its
 // order file here, the one place it files outputs: each new maker's
-// record gets the fingerprint of its files; a file that differs when next read is
-// recorded on the record as a hand edit, and such an output is not
-// signed off. A document is fingerprinted by its body, so the status
-// changes code makes to its envelope do not count.
+// record gets the fingerprint of its files. A file that differs when
+// next read is recorded on that record as a hand edit, and such an
+// output is not signed off. A document is fingerprinted by its body, so
+// the status changes code makes to its envelope do not count.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
