@@ -292,6 +292,10 @@
     "We have your note. Your post is unchanged: approve it, or tell us ",
     "what to change."
    ],
+   "lines.buyer-ask": [
+    "Before we write: tell us {list}. With no answer in a day we will ",
+    "draft it ourselves, for you to confirm, and carry on."
+   ],
    "lines.wish-noted": [
     "Noted for all your work from now on: {wish}"
    ],

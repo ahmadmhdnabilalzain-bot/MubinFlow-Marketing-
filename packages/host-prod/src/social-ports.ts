@@ -157,6 +157,7 @@ SocialOrderPorts {
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
     ...(seams.directions ? { directions: seams.directions } : {}),
+    ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,
@@ -197,6 +198,7 @@ SocialOrderPorts {
         paid: hand?.paid === true || (pays.ok && pays.records.length > 0
           && order.state === "paid"),
         ...(hand?.oneByOne ? { oneByOne: true } : {}),
+        ...(await ar.get("client-away", c) ? { away: true } : {}),
         regulated: hand?.regulated ?? regulatedIn(prof.ok
           ? prof.record as never : undefined),
         count: hand?.count ?? (form ? piecesForPackage(form.package)

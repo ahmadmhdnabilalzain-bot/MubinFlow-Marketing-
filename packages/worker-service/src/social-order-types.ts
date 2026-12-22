@@ -46,6 +46,9 @@ export type SocialPiece = {
   hashtags?: string[];
   /** The hook of the piece (4xa, month plan). */
   hook?: Caption;
+  /** Why it went on although a check or a buyer still said no; the
+   * lead's report carries it (4zd). */
+  left?: string[];
   /** A video only: the writer's script, shown to the client before
    * the video is made (4xa). A static or a carousel has none. */
   script?: Words;
@@ -125,6 +128,8 @@ export type SocialRecord = { step: string; since: string;
   scripts?: { openedAt: string; deadline: string; closedTold?: string;
     /** The earliest day a video may be placed (4xa). */
     videoFrom: string };
+  /** When the client was asked who buys (4zd). */
+  buyerAsked?: string;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
   /** When the last post was approved, by the client or by silence. */
   allApprovedAt?: string;
@@ -147,6 +152,8 @@ export type SocialFacts = {
   firstDay?: string;
   /** The owner's test order (4wr): one piece at a time. */
   oneByOne?: boolean;
+  /** The client is known to be away: nothing waits on an answer. */
+  away?: boolean;
   /** When the verified payment arrived. */
   paidAt?: string;
   /** The package's per-month mix; an even share when not given. */
@@ -180,6 +187,8 @@ export interface SocialOrderPorts {
     bytes: Uint8Array }): Promise<{ ok: true; file: SocialAttached }
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
+  /** The parts of who buys that nobody has said yet. */
+  buyerGaps?(client: string, order: string): Promise<string[]>;
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):

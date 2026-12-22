@@ -9,6 +9,7 @@ import {
 } from "./social-order-ctx";
 import { carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
+import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
 import { checkMade, makeNextPiece, makeScripted } from "./social-one-by-one";
@@ -92,6 +93,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
     revised: roundsOf(p.revised) });
   if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
     + `pass our own review: ${v.reasons.join("; ")}`);
+  delete p.left;
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
     revised: roundsOf(p.revised) + 1 });
   keepStory(c.rec, p);
@@ -190,6 +192,7 @@ async function one(c: Ctx) {
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
+  if (!await buyerSettled(c, f.away === true)) return save(c);
   if (!await directionSettled(c)) return save(c);
   if (f.oneByOne) return oneByOne(c, f, was);
   await startMaking(c, f);
