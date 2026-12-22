@@ -140,6 +140,15 @@ Pick<JobPorts, "tellOperations"> {
   } };
 }
 
+/** How much the client has said and done on their jobs: a stopped paid
+ * step is tried again when this has moved. */
+const clientAnswers = (h: ProdHost): Pick<JobPorts, "clientAnswered"> => ({
+  clientAnswered: async (client) => {
+    const r = await h.ports.store.list(client, "job-history",
+      (e) => e.by.kind === "client");
+    return r.ok ? String(r.records.length) : "";
+  } });
+
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
     w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
@@ -148,6 +157,7 @@ export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
     insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
     ports: { ...serviceJobs(h, w.social), ...orders, ...operationsMail(h),
+      ...clientAnswers(h),
       ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
 }

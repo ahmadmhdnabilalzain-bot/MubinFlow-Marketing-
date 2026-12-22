@@ -3,7 +3,9 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
-import { restMinutes, tellDelay, tellStillTrying } from "./stops";
+import {
+  changeMark, restMinutes, tellDelay, tellStillTrying, unchanged,
+} from "./stops";
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -135,7 +137,10 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   }
   if (!nextStep(o)) await say(e, o, "msg.done", at);
   if (o.done.length > was) delete o.stops;
-  if (o.stuck) o.stuckAt = at;
+  if (o.stuck) {
+    o.stuckAt = at;
+    o.mark = await changeMark(e, o.client);
+  }
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   if (o.stuck) {
     // the step alone names the slot; the whole reason is the why
@@ -178,7 +183,13 @@ async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   // an order stuck before this rule starts its rest now
   const since = o.stuckAt ?? (o.stuckAt = at);
   const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
-  const go = Date.parse(at) >= due;
+  let go = Date.parse(at) >= due;
+  // after a week of rest, only a change is worth paying for again
+  if (go && await unchanged(e, o.client,
+    { failures: (o.stops ?? 0) + 3, mark: o.mark ?? "" })) {
+    go = false;
+    o.stuckAt = at;
+  }
   if (go) release(o, p.rules);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   return go;

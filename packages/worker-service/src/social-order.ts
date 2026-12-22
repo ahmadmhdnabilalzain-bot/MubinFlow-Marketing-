@@ -227,7 +227,7 @@ async function finish(c: Ctx, was: boolean, complete: boolean) {
   await save(c);
   if (complete && !c.rec.delivered) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:deliver`,
-      `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c));
+      `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c), true);
     if (ran) c.out.push(ran);
   }
 }

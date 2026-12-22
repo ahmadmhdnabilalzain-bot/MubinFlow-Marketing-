@@ -145,6 +145,9 @@ const WEB = rows("optional", [
     "a default"],
   ["MARKETING_OPERATIONS_EMAIL", "invited to a client's host accounts",
     "no address is named to the client"],
+  ["MARKETING_VERSION", "the code version that runs",
+    "the host's commit is read; with none, only a client's answer lets a "
+    + "stopped paid step try again"],
   ["MARKETING_OWNER_JOBS", "the owner's job list file", "the run folder"],
   ["MARKETING_PAYMENTS", "switches payments on", "no payment is taken"],
   ["MARKETING_PAY_HOLDER", "name the payments are taken in",

@@ -16,6 +16,22 @@ export const REST_MINUTES = [60, 240, 1440, 10_080] as const;
 export const restMinutes = (n: number): number =>
   REST_MINUTES[Math.max(0, Math.min(n, REST_MINUTES.length - 1))]!;
 
+/** The failures from which the rest is a week: from here a paid step is
+ * tried again only when something changed. */
+const WEEK_AT = REST_MINUTES.length + 2;
+
+/** What can change under a stopped step: the code that runs it, and what
+ * the client has said. Reading it costs nothing. */
+export const changeMark = async (e: JobEnv, client: string) =>
+  `${process.env["MARKETING_VERSION"] ?? process.env["RENDER_GIT_COMMIT"]
+    ?? ""}|${await e.ports.clientAnswered?.(client) ?? ""}`;
+
+/** A paid step that has already rested a week and failed again, with
+ * nothing changed since: another try would only cost. */
+export const unchanged = async (e: JobEnv, client: string,
+  was: { failures: number; mark?: string }) => was.failures >= WEEK_AT
+  && await changeMark(e, client) === was.mark;
+
 export type Stop = { order: string; step: string; why: string; at: string };
 
 /** Keeps the stop once for `key` and queues the operations mail. */

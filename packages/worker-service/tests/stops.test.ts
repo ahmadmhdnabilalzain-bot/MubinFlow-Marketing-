@@ -1,7 +1,7 @@
 // Whatever step of whatever order gives up, nobody is asked (4qp): the
 // stop is recorded and mailed to operations once, the step rests and is
 // tried again by itself, and the client is told the truth.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { JOBS } from "../src/jobs-table";
 import { AUTO_STEPS, HELD_STEPS } from "../src/order-steps";
 import { recordStops } from "../src/stops";
@@ -47,7 +47,11 @@ function rig(state: () => OrderState, run: () => boolean,
   };
   const said = async () => (await queuedMessages(records))
     .filter((m) => m.kind === "delay").map((m) => m.en);
-  return { ticks, notified, mailed, records, said };
+  const answers = (what: string) => {
+    (e as unknown as { ports: JobPorts }).ports.clientAnswered =
+      async () => what;
+  };
+  return { ticks, notified, mailed, records, said, answers };
 }
 
 describe("a step that gives up", () => {
@@ -130,4 +134,38 @@ describe("a step that gives up", () => {
       expect(mailed).toHaveLength(1);
       expect(mailed[0]).toMatch(/O-7, step Make: no.*nothing waits/);
     });
+});
+
+describe("a paid step still failing after a week", () => {
+  const counted = (step: string) => {
+    let ran = 0;
+    const r = rig(() => ({ step }), () => { ran += 1; return false; });
+    return { ...r, ran: () => ran };
+  };
+
+  it("waits, at no cost, until the client answers", async () => {
+    const r = counted("website-visuals");
+    await r.ticks(40);
+    expect(r.ran()).toBe(6);
+    r.answers("answer-1");
+    await r.ticks(8);
+    expect(r.ran()).toBe(7);
+    await r.ticks(30);
+    expect(r.ran()).toBe(7);
+  });
+
+  it("waits, at no cost, until new code runs", async () => {
+    const r = counted("website-visuals");
+    await r.ticks(40);
+    vi.stubEnv("MARKETING_VERSION", "v2");
+    await r.ticks(8);
+    vi.unstubAllEnvs();
+    expect(r.ran()).toBe(7);
+  });
+
+  it("is still tried weekly when it costs nothing", async () => {
+    const r = counted("floor-guidelines");
+    await r.ticks(40);
+    expect(r.ran()).toBeGreaterThan(8);
+  });
 });

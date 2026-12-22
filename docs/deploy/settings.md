@@ -141,6 +141,9 @@ own (its value); the part that uses it is "not connected" without it.
   default.
 - `MARKETING_OPERATIONS_EMAIL`: invited to a client's host accounts. Without
   it: no address is named to the client.
+- `MARKETING_VERSION`: the code version that runs. Without it: the host's
+  commit is read; with none, only a client's answer lets a stopped paid step
+  try again.
 - `MARKETING_OWNER_JOBS`: the owner's job list file. Without it: the run
   folder.
 - `MARKETING_PAYMENTS`: switches payments on. Without it: no payment is taken.

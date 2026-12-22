@@ -2,7 +2,9 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
-import { recordStops, restMinutes, tellStillTrying } from "./stops";
+import {
+  changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
+} from "./stops";
 import { triage, wordsOf } from "./triage";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
 import { localOf } from "./clock-time";
@@ -27,6 +29,8 @@ export type JobState = {
   job: string; client: string; slot: string; failures: number;
   doneSlot?: string; nextTryAt?: string; lastRunAt?: string;
   lastError?: string; lastOk?: string; reported?: boolean;
+  /** What stood when a stopped job last failed (stops.ts). */
+  mark?: string;
   state: "done" | "retrying" | "not-connected" | "gave-up";
 };
 
@@ -158,15 +162,22 @@ function renewing(e: JobEnv, client: string, purpose: string) {
 }
 
 /** Runs one job's slot under its lease; null when it is not due, or
- * another process holds it. */
+ * another process holds it. `free`: the slot spends nothing. */
 export async function runSlot(e: JobEnv, row: JobRow, client: string,
   slot: string, name: string, at: string, zone: string, work?: () =>
-  Promise<JobResult>): Promise<JobRan | null> {
+  Promise<JobResult>, free?: boolean): Promise<JobRan | null> {
   const was = await e.records.get<JobState>("job-state", key(client, name));
   if (was?.doneSlot === slot) return null;
   // a new slot (a newer build) does not sit out the old one's rest
   const rests = was?.state !== "gave-up" || was.slot === slot;
   if (rests && was?.nextTryAt !== undefined && was.nextTryAt > at) {
+    return null;
+  }
+  if (!free && was?.state === "gave-up" && was.slot === slot
+    && await unchanged(e, client, was)) {
+    // asked again in a week, at no cost
+    await e.records.put("job-state", key(client, name),
+      { ...was, nextTryAt: after(at, restMinutes(Infinity)) });
     return null;
   }
   const lease = await e.host.ports.store.acquireRunLease(e.host.run,
@@ -184,6 +195,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");
+    if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     if (next.state === "gave-up") await report(e, client, next, at);
     return { job: name, slot, state: next.state,

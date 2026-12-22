@@ -76,6 +76,8 @@ export type SearchOrder = {
    * got further. */
   stuckAt?: string;
   stops?: number;
+  /** What stood when it stopped (stops.ts). */
+  mark?: string;
   /** What one month of this order includes (the AI-answer checks). */
   plan?: SearchPlan;
   /** What the month report was made from: read, never made up. */

@@ -11,7 +11,7 @@ const at = (f) => import(pathToFileURL(path.resolve(f)).href);
 const flow = await at('tools/visual-flow.mjs');
 const { afterChanges, roundOf } = await at('tools/lib/picture-remake.mjs');
 const { stateOf } = await at('tools/lib/website-state.mjs');
-const { heldWhy } = await at('tools/lib/picture-judge.mjs');
+const { heldWhy, signStep } = await at('tools/lib/picture-judge.mjs');
 const { approveHeadlines, standInGate } = await at(
   'tools/lib/arabic-headlines.mjs');
 const { conceptOf } = await at('tools/lib/website-makers.mjs');
@@ -47,15 +47,18 @@ const make = async () => ({ records: [record('p2.png')] });
 const judge = async () => {
   const order = read();
   const made = order.records.findLast((r) => r.artifact === STEP);
+  const sign = (m) => signStep({ file, step: STEP, flow }, m,
+    { model: m.model, reviewFile: m.files[0] });
   const r = await afterChanges({ file, step: STEP, order, made, review,
-    flow, deps: { make } });
+    flow, deps: { make }, sign });
   const st = stateOf(read());
   console.log(`round ${roundOf(read(), STEP)} state ${st.step} `
     + `signed=${read().signed.includes(STEP)}\n  ${r.message}`);
-  if (r.team) console.log(`  team ${JSON.stringify(r.team)}`);
+  if (r.composed) console.log('  made without the picture');
 };
 console.log(`holds in force: ${heldWhy()}`);
 await judge();
 await judge();
-console.log(fs.readFileSync(path.join(S, 'docs', `${STEP}-team.md`), 'utf8'));
+console.log(fs.readFileSync(path.join(S, 'docs', `${STEP}-composed.md`),
+  'utf8'));
 process.exitCode = 0;

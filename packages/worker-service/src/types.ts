@@ -47,12 +47,11 @@ export interface ServiceHost {
 
 /** The result of a job that came by the clock. */
 export type JobResult =
-  | { ok: true; note?: string }
-  | { ok: false; code: "not-connected" | "failed"; message: string;
-    /** Refused twice: the pictures and what is still asked. */
-    team?: { pictures: string[]; points: string[];
-      /** No further picture will be made. */
-      final?: boolean } };
+  | { ok: true; note?: string;
+    /** The step was made without a picture, every one being refused:
+     * the client is told once. */
+    composed?: true }
+  | { ok: false; code: "not-connected" | "failed"; message: string };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform
@@ -90,6 +89,9 @@ export interface JobPorts {
   Promise<JobResult | null>;
   /** The operations mail: a record of a stop, never a question that
    * holds an order; absent: the stop is only recorded. */
+  /** What the client has said so far, as one short mark: it changes
+   * when they answer. Absent: only new code counts as a change. */
+  clientAnswered?(client: string): Promise<string>;
   tellOperations?(a: { id: string; subject: string; text: string }):
   Promise<void>;
   /** The website orders of a client; absent: none are run. */

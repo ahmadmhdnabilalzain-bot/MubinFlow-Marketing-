@@ -129,7 +129,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
             "stage", say.waitingOnUs);
         }
         return r;
-      });
+      }, !k.paid.includes(st.step));
     if (ran) out.push(ran);
     if (ran?.state !== "done") {
       const now = await p.state(client, order);

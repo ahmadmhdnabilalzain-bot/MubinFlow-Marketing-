@@ -144,22 +144,22 @@ describe("a judge that asks for changes", () => {
     expect((await r.record())?.step).toBe("approve");
   });
 
-  it("asks nobody: keeps both pictures and tells the client once",
+  it("goes on without a refused picture and tells the client once",
     async () => {
     const told: unknown[] = [];
-    const r = rig(at(2), { judge: async () => ({ ok: false,
-      code: "not-connected", message: "still asks for changes",
-      team: { pictures: ["a.png", "b.png"],
-        points: ["show the client approval mark"] } }) }, told);
-    await r.tick();
+    let signed = false;
+    const r = rig(() => signed ? { step: "website-build" } : at(2)(), {
+      judge: async () => {
+        signed = true;
+        return { ok: true, composed: true };
+      } }, told);
     await r.tick();
     await r.tick();
     expect(told).not.toContainEqual(expect.objectContaining({
       to: { kind: "operator" } }));
-    expect((await queuedMessages(r.rec)).map((m) => m.en)).toEqual([
-      expect.stringMatching(/make a fresh one on our own/)]);
-    const w = (await r.record())?.waiting;
-    expect(w?.who).toBe("team");
-    expect(w?.why).toMatch(/a\.png, b\.png.*client approval mark/);
+    const said = (await queuedMessages(r.rec)).map((m) => m.en)
+      .filter((x) => /without a picture/.test(x));
+    expect(said).toHaveLength(1);
+    expect((await r.record())?.step).toBe("website-build");
   });
 });
