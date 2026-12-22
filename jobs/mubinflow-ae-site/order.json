@@ -388,6 +388,49 @@
         "ledger": "4yq",
         "words": "allow all"
       }
+    },
+    {
+      "artifact": "arabic-brand-sheet",
+      "role": "arabic-editor",
+      "kind": "make",
+      "model": "code",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T05:36:09.619+04:00",
+      "finished": "2026-12-22T05:36:09.619+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "arabic-brand-sheet",
+      "role": "creative-director",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "creative-director",
+      "done": true,
+      "started": "2026-12-22T05:35:34.770+04:00",
+      "finished": "2026-12-22T05:36:09.583+04:00",
+      "costUsd": 0.447503,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "4yq",
+        "words": "allow all"
+      }
     }
   ],
   "sent": [],
@@ -419,6 +462,12 @@
       "version": 3,
       "since": "2026-12-22T05:06:36.156+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/website-brief.json"
+    },
+    {
+      "artifact": "arabic-brand-sheet",
+      "version": 2,
+      "since": "2026-12-22T05:36:09.620+04:00",
+      "doc": "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
     }
   ],
   "remakes": [
@@ -1104,6 +1153,14 @@
       "decidedBy": "operations-manager",
       "via": "make",
       "at": "2026-12-22T05:06:36.156+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "arabic-brand-sheet",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-22T05:36:09.620+04:00"
     }
   ],
   "standIn": {
