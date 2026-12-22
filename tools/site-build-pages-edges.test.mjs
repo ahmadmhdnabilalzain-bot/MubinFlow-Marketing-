@@ -15,3 +15,10 @@ test('no inner page pads or indents its sides by a share of the window',
       assert.match(css(f), /var\(--edge\)/, f);
     }
   });
+
+test('below the wide layout the sides take the same edge', () => {
+  for (const f of ['about', 'contact', 'window', 'product', 'plain']) {
+    assert.doesNotMatch(css(f),
+      /padding:[0-9.a-z]+ 1\.25rem[ ;}]|padding-inline:1\.25rem/, f);
+  }
+});

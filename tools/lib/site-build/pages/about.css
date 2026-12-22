@@ -1,5 +1,5 @@
 .ab-open{--s:1;--lit:rgb(174 183 196/.6);display:grid;gap:2.5rem;
-grid-template-columns:minmax(0,1fr);padding:3rem 1.25rem 5rem;
+grid-template-columns:minmax(0,1fr);padding:3rem var(--edge) 5rem;
 background:radial-gradient(70% 38% at 50% 82%,rgb(36 110 136/.5),
 rgb(36 110 136/.14) 55%,transparent 80%)}
 html[dir=rtl] .ab-open{--s:-1}
@@ -14,7 +14,7 @@ rgb(0 0 0/.1) 84%,rgb(0 0 0/.3))}
 .ab-shot-1{transform:rotateY(calc(var(--s)*12deg))}
 .ab-shot-2{margin-inline-start:-16%;z-index:1;
 transform:translateY(1.5rem) rotateY(calc(var(--s)*-12deg))}
-.ab-is{padding:3rem 1.25rem 5rem;border-block-start:1px solid var(--line)}
+.ab-is{padding:3rem var(--edge) 5rem;border-block-start:1px solid var(--line)}
 .ab-is p{color:var(--muted);font-size:1.15rem}
 .ab-aim{padding:5rem var(--edge) 8rem;text-align:center;
 background:radial-gradient(60% 50% at 50% 100%,rgb(36 110 136/.55),
