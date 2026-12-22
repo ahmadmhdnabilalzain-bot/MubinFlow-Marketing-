@@ -1,0 +1,74 @@
+// A crop never slices a card (22 December): each edge moves to the
+// nearest empty place of the real picture, or the crop is refused.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { wholeCrop } from './lib/whole-crop.mjs';
+import { wholeScreens } from './lib/social-layout-screens.mjs';
+
+const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
+  import.meta.url))('sharp');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crop-'));
+const card = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" `
+  + `height="${h}" rx="16" fill="#fff" stroke="#e4e7ec" stroke-width="2"/>`
+  + [0, 1, 2].map((i) => `<rect x="${x + 40}" y="${y + 50 + i * 70}" `
+    + `width="${w * 0.5}" height="22" fill="#222"/>`).join('');
+const draw = async (name, inner) => {
+  const file = path.join(dir, `${name}.png`);
+  await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" '
+    + 'width="1200" height="900"><rect width="1200" height="900" '
+    + `fill="#f4f5f7"/>${inner}</svg>`)).png().toFile(file);
+  return file;
+};
+const two = await draw('two', card(80, 100, 480, 300)
+  + card(640, 100, 480, 300));
+
+test('a crop that slices the foot of two cards shows them whole',
+  async () => {
+    const b = await wholeCrop(two, { left: 60, top: 80, width: 1080,
+      height: 180 });
+    assert.ok(b.top < 100 && b.top + b.height > 400, JSON.stringify(b));
+    assert.ok(b.left < 80 && b.left + b.width > 1120, JSON.stringify(b));
+  });
+
+test('a crop inside one card takes that card and not its neighbour',
+  async () => {
+    const b = await wholeCrop(two, { left: 100, top: 120, width: 420,
+      height: 240 });
+    assert.ok(b.left < 80 && b.left + b.width > 560
+      && b.left + b.width < 640, JSON.stringify(b));
+  });
+
+test('planted: a picture with no empty place gives no crop', async () => {
+  const lines = Array.from({ length: 90 }, (_x, i) =>
+    `<rect x="${i * 13}" width="6" height="900" fill="#333"/>`
+    + `<rect y="${i * 10}" width="1200" height="4" fill="#777"/>`).join('');
+  assert.equal(await wholeCrop(await draw('full', lines), { left: 300,
+    top: 300, width: 120, height: 90 }), null);
+});
+
+const frame = (crop, box) => ({ v: 1, frames: [{ text: { box: { x: 72,
+  y: 100, w: 936, h: 300 } }, picture: { source: 'screen:s', crop,
+  box } }] });
+const screens = [{ id: 's', file: two }];
+
+test('the box takes the shape of the whole cards and keeps its top',
+  async () => {
+    const r = await wholeScreens(frame([0.05, 0.09, 0.9, 0.2], { x: 72,
+      y: 600, w: 936, h: 330 }), screens, 'en');
+    const { box, crop } = r.doc.frames[0].picture;
+    assert.deepEqual(r.faults, []);
+    assert.equal(box.y, 600);
+    const shape = (crop[2] * 1200) / (crop[3] * 900);
+    assert.ok(Math.abs(box.w / box.h - shape) < 0.02);
+  });
+
+test('a box too shallow for the whole cards goes back with the shape',
+  async () => {
+    const r = await wholeScreens(frame([0.05, 0.09, 0.9, 0.2], { x: 72,
+      y: 600, w: 936, h: 120 }), screens, 'en');
+    assert.match(r.faults.join(), /give a box of that shape, about 936 x/);
+  });

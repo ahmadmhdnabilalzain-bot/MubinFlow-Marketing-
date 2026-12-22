@@ -1,5 +1,5 @@
 {
- "key": "fa72b748690bc932134d837ea43cf7fd10de1497dc966292c46a2eb4731b492f",
+ "key": "8f03cedba0261b1973b9cfdfc6bf78ea96dd8999ffdea556921de424e4c0e893",
  "doc": {
   "v": 1,
   "face": "sans",
@@ -15,10 +15,10 @@
       "h": 1350
      },
      "crop": [
-      0.265,
-      0.12,
-      0.735,
-      0.734
+      0.04,
+      0,
+      0.92,
+      0.92
      ],
      "radius": 0,
      "scrim": "top"
@@ -26,7 +26,7 @@
     "text": {
      "box": {
       "x": 72,
-      "y": 72,
+      "y": 144,
       "w": 936,
       "h": 440
      },
@@ -44,16 +44,16 @@
       {
        "slot": "headline",
        "size": 92,
-       "weight": 700,
+       "weight": 600,
        "tone": "light",
-       "gap": 44
+       "gap": 12
       },
       {
        "slot": "support",
        "size": 32,
        "weight": 400,
        "tone": "muted",
-       "gap": 24
+       "gap": 16
       }
      ]
     },
@@ -68,15 +68,117 @@
      "source": "screen:broker-quotes",
      "box": {
       "x": 72,
-      "y": 760,
+      "y": 895,
       "w": 936,
-      "h": 466
+      "h": 331
      },
      "crop": [
-      0.1909,
-      0.6614,
-      0.3835,
-      0.3056
+      0.581,
+      0.7123,
+      0.178,
+      0.1005
+     ],
+     "radius": 24,
+     "shadow": true
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 176,
+      "w": 880,
+      "h": 671
+     },
+     "valign": "bottom",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 128,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 40,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 32
+      }
+     ]
+    },
+    "mark": {
+     "corner": "top-end",
+     "size": 32
+    }
+   },
+   {
+    "ground": "panel",
+    "picture": {
+     "source": "screen:client-home-phone",
+     "box": {
+      "x": 72,
+      "y": 659,
+      "w": 840,
+      "h": 567
+     },
+     "crop": [
+      0.0205,
+      0.2638,
+      0.959,
+      0.299
+     ],
+     "radius": 24,
+     "shadow": true
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 160,
+      "w": 880,
+      "h": 460
+     },
+     "valign": "top",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 104,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 32
+      }
+     ]
+    },
+    "mark": {
+     "corner": "top-end",
+     "size": 32
+    }
+   },
+   {
+    "ground": "dark",
+    "picture": {
+     "source": "screen:client-claims-phone",
+     "box": {
+      "x": 72,
+      "y": 697,
+      "w": 936,
+      "h": 529
+     },
+     "crop": [
+      0.0205,
+      0.6939,
+      0.959,
+      0.2504
      ],
      "radius": 24,
      "shadow": true
@@ -114,71 +216,20 @@
     }
    },
    {
-    "ground": "panel",
+    "ground": "light",
     "picture": {
-     "source": "screen:client-home-phone",
+     "source": "screen:broker-home",
      "box": {
       "x": 72,
-      "y": 176,
-      "w": 936,
-      "h": 632
+      "y": 826,
+      "w": 660,
+      "h": 400
      },
      "crop": [
-      0.0205,
-      0.2638,
-      0.959,
-      0.299
-     ],
-     "radius": 24,
-     "shadow": true
-    },
-    "text": {
-     "box": {
-      "x": 72,
-      "y": 868,
-      "w": 880,
-      "h": 410
-     },
-     "valign": "bottom",
-     "align": "start",
-     "accentWords": 0,
-     "stack": [
-      {
-       "slot": "headline",
-       "size": 104,
-       "weight": 700,
-       "tone": "auto",
-       "gap": 0
-      },
-      {
-       "slot": "support",
-       "size": 36,
-       "weight": 400,
-       "tone": "muted",
-       "gap": 32
-      }
-     ]
-    },
-    "mark": {
-     "corner": "top-end",
-     "size": 32
-    }
-   },
-   {
-    "ground": "dark",
-    "picture": {
-     "source": "screen:client-claims-phone",
-     "box": {
-      "x": 72,
-      "y": 604,
-      "w": 936,
-      "h": 634
-     },
-     "crop": [
-      0.0205,
-      0.6477,
-      0.959,
-      0.3002
+      0.5752,
+      0.7923,
+      0.2033,
+      0.1971
      ],
      "radius": 24,
      "shadow": true
@@ -188,7 +239,7 @@
       "x": 72,
       "y": 176,
       "w": 880,
-      "h": 380
+      "h": 600
      },
      "valign": "top",
      "align": "start",
@@ -216,71 +267,20 @@
     }
    },
    {
-    "ground": "light",
+    "ground": "dark",
     "picture": {
      "source": "screen:broker-home",
      "box": {
       "x": 72,
-      "y": 300,
-      "w": 660,
-      "h": 400
-     },
-     "crop": [
-      0.5752,
-      0.7923,
-      0.2033,
-      0.1971
-     ],
-     "radius": 24,
-     "shadow": true
-    },
-    "text": {
-     "box": {
-      "x": 72,
-      "y": 808,
-      "w": 880,
-      "h": 470
-     },
-     "valign": "bottom",
-     "align": "start",
-     "accentWords": 0,
-     "stack": [
-      {
-       "slot": "headline",
-       "size": 104,
-       "weight": 700,
-       "tone": "auto",
-       "gap": 0
-      },
-      {
-       "slot": "support",
-       "size": 36,
-       "weight": 400,
-       "tone": "muted",
-       "gap": 32
-      }
-     ]
-    },
-    "mark": {
-     "corner": "top-end",
-     "size": 32
-    }
-   },
-   {
-    "ground": "dark",
-    "picture": {
-     "source": "screen:broker-renewals",
-     "box": {
-      "x": 72,
-      "y": 890,
+      "y": 891,
       "w": 936,
-      "h": 341
+      "h": 335
      },
      "crop": [
-      0.1773,
-      0.3704,
-      0.3178,
-      0.1852
+      0.7091,
+      0.5813,
+      0.2645,
+      0.1515
      ],
      "radius": 20,
      "shadow": true
@@ -317,7 +317,6 @@
      "size": 32
     }
    }
-  ],
-  "note": "The supplied photograph does not show a closed loop: the thread has two loose ends at lower left. Frame 1 is cropped so both strands run off the reading-start edge, which leaves the car key out. If the full loop and car key are wanted, the photograph must be remade."
+  ]
  }
 }

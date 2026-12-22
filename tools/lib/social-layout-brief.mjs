@@ -31,9 +31,10 @@ the accent colour used once. The product is shown as the real screen,
 cropped to the part that proves the headline, large enough to read, never
 in a fake device. A screen starts at the crop's top and reading-start
 corner and fills its box, so give a box no wider in shape than the crop
-if a sentence must not be cut. A crop takes whole cards: its edges fall in
-empty space, never through a card or a line of text. A screen's example
-label is drawn for you. Words never lie over a screen. Over a
+if a sentence must not be cut. Crop round whole cards: the exact
+edges are then set for you in the nearest empty space, and the box takes
+the crop's shape. A screen's example label is drawn for you directly
+under it: leave 100 px free there. Words never lie over a screen. Over a
 photograph, set words on its calm part or behind a scrim, and choose a
 ground that matches the photograph's tone. Never a template look: no
 centred-title-over-gradient, no badge, no icon row, no decoration without

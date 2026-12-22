@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { layoutTask } from './social-layout-brief.mjs';
+import { wholeScreens } from './social-layout-screens.mjs';
 import { fileTag, languagesOf } from './social-languages.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -71,10 +72,12 @@ async function drawAll(t, doc, k, tmp) {
   return { faults, files };
 }
 
-async function tryDoc(t, doc, k) {
+async function tryDoc(t, asked, k) {
+  const { doc, faults: cut } = await wholeScreens(asked, k.screens,
+    k.languages[0]).catch(() => ({ doc: asked, faults: [] }));
   const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
     .length, height: k.height, screens: k.screens, photo: true });
-  if (why.length) return { faults: why };
+  if (why.length || cut.length) return { faults: [...why, ...cut] };
   const lost = unplaced(doc, framesOf(k.w.design), k.languages);
   if (lost.length) return { faults: lost };
   const tmp = fs.mkdtempSync(path.join(k.dir, `${k.id}-draw-`));

@@ -93,7 +93,10 @@ export function oneProduct(read, name = OWN.business) {
   return { ...read, sector: String(read.sector ?? '').split(':')[0],
     claimRules: [...(read.claimRules ?? []).filter((r) => ours(r, name)),
       `Every piece of this set is about ${name} alone: no other product of `
-      + 'ours is named, shown or hinted at'] };
+      + 'ours is named, shown or hinted at',
+      'An amount inside a labelled example screen is made-up demo data '
+      + 'that shows the product at work, not a price of ours: such a '
+      + 'screen may show it'] };
 }
 
 /** Opens the order in `records` through the flow's own doors. */

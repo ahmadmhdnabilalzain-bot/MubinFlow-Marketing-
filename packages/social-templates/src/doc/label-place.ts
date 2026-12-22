@@ -1,7 +1,8 @@
 // Where a screen's example label stands. It is drawn by us, so the
-// designer cannot move it: across from the wordmark when the two fit on
-// one line, else in the first free corner, else on its own line beside
-// the wordmark (a long product name left no room, 22 December).
+// designer cannot move it: directly under its screen, the same on every
+// frame; with no room there, across from the wordmark, in a free corner
+// or on its own line beside the wordmark (a long product name left no
+// room, 22 December).
 import { MARGIN } from "./types";
 
 /** Runs in the page once the words are fitted, before it is measured. */
@@ -44,6 +45,13 @@ export const PLACE_LABEL = `(() => {
   const beside = px(M + at.b - at.t + 16);
   const spots = [[near, px(M), 0], [far, px(M), 0], [far, px(M), 1],
     [near, beside, 1]];
+  const s = screens[0];
+  if (s) {
+    const rtl = document.documentElement.dir === "rtl";
+    const from = Math.max(M, rtl ? document.body.clientWidth - s.r : s.l);
+    set({ top: px(s.b + 18), insetInlineStart: px(from) });
+    if (free(4)) return;
+  }
   // room to breathe under a screen first; a tight place only after that
   for (const air of [18, 4]) for (const [edge, gap, s] of spots) {
     set({ [edge]: gap, [side[s]]: px(M) });
