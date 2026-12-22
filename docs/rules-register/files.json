@@ -29311,11 +29311,9 @@
     "refused turn ⏎ * a longer one is sent back to the agent, ",
     "never cut. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/limits/allowed-cuts.json"
    ]
   },
   {
@@ -29373,11 +29371,9 @@
     "/** Runs the research; a failure is kept as such, never ",
     "retried and ⏎ * never filled with anything made up. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/limits/allowed-cuts.json"
    ]
   },
   {
