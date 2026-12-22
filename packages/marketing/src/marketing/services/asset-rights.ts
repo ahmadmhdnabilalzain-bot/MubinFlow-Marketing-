@@ -109,6 +109,11 @@ function lineOf(r: MarketingAssetRecord, ctx: AssetRightsContext):
     return { path: r.path, licence: `Drawn by our code (${r.step}); no `
       + "outside picture or model", holder: "made for this job" };
   }
+  if (r.origin === "agency-capture") {
+    return { path: r.path, licence: `Screen capture by the agency from ${
+      r.source} on ${r.capturedOn}; allowed by ${r.allowedBy}`,
+    holder: "the client, whose product it shows" };
+  }
   if (r.origin === "our-font") {
     return fontLine(r.font ?? "", r.path, ctx.fontText(r.font ?? ""));
   }

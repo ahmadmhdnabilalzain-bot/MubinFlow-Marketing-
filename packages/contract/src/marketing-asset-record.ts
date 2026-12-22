@@ -9,7 +9,8 @@ import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 
 export const MarketingAssetOrigin = z.enum(["made", "client-supplied",
-  "our-font", "derived", "code-made"]);
+  "our-font", "derived", "code-made",
+  "agency-capture"]);
 export type MarketingAssetOrigin = z.infer<typeof MarketingAssetOrigin>;
 
 export const MarketingAssetRecord = z.strictObject({
@@ -35,6 +36,11 @@ export const MarketingAssetRecord = z.strictObject({
   parent: text(1, 300).optional(),
   parentSha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   step: text(1, 60).optional(),
+  /** agency-capture: what was captured, when, and the ledger or client
+   * line that allowed it. */
+  source: text(1, 200).optional(),
+  capturedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  allowedBy: text(1, 200).optional(),
   /** our-font: the font's id, the stem of its licence file. */
   font: text(1, 120).optional(),
   at: Timestamp,
@@ -53,6 +59,12 @@ export const MarketingAssetRecord = z.strictObject({
     need("by", "a client's file says who placed it");
   }
   if (r.origin === "our-font") need("font", "a font names its id");
+  if (r.origin === "agency-capture") {
+    need("sha256", "a capture names its own hash");
+    need("source", "a capture names what was captured");
+    need("capturedOn", "a capture names its date");
+    need("allowedBy", "a capture names who allowed it");
+  }
   if (r.origin === "code-made") {
     need("sha256", "a drawn file names its own hash");
     need("step", "a drawn file names the step that drew it");

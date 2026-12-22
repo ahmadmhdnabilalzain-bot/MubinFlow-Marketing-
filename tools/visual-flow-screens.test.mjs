@@ -61,3 +61,24 @@ test('the command records on the order, once, and spares the intake', () => {
   assert.match(run(LIST), /unchanged/);
   assert.equal(fs.readFileSync(read(file).intake.file, 'utf8'), intake);
 });
+
+test('agency captures are recorded with source, date and permission', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'captures-'));
+  fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
+  const file = path.join(dir, 'order.json');
+  const run = (...more) => { try {
+    return execFileSync('node', ['--import', 'tsx', 'tools/visual-flow.mjs',
+      'screens', file, '--assets', LIST, ...more], { encoding: 'utf8' });
+  } catch (e) { return String(e.stdout); } };
+  const flags = ['--captured', '2026-12-21', '--source',
+    'a local run of the app, fictional data'];
+  assert.match(run(...flags), /REFUSED screens: captures need/);
+  assert.match(run(...flags, '--allowed-by', 'someone'), /LEDGER|client:/);
+  assert.equal(read(file).agencyCaptures, undefined);
+  assert.match(run(...flags, '--allowed-by', 'LEDGER 4pm'), /SCREENS 8/);
+  const kept = read(file).agencyCaptures;
+  assert.equal(kept.length, 8);
+  assert.match(kept[0].sha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual([kept[0].date, kept[0].allowedBy], ['2026-12-21',
+    'LEDGER 4pm']);
+});

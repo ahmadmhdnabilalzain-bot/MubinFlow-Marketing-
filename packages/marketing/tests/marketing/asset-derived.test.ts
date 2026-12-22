@@ -31,6 +31,22 @@ async function filed() {
 }
 
 describe("uploads and derived files", () => {
+  it("an agency capture says from where, when and who allowed it",
+    async () => {
+      const k = await filed();
+      const shot = { path: "icon-192.png", origin: "agency-capture",
+        sha256: sha256Of(ICON), source: "a local run of the app",
+        capturedOn: "2026-12-21" };
+      expect(JSON.stringify(await k.rec(shot)))
+        .toContain("who allowed it");
+      expect((await k.rec({ ...shot, allowedBy: "LEDGER 4pm" })).ok)
+        .toBe(true);
+      const got = await k.lines([SITE[1]!]);
+      expect(got.lines[0]!.licence).toBe("Screen capture by the agency "
+        + "from a local run of the app on 2026-12-21; allowed by "
+        + "LEDGER 4pm");
+    });
+
   it("a monogram our code drew needs no parent", async () => {
     const k = await filed();
     expect((await k.rec({ path: "icon-192.png", origin: "code-made",

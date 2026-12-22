@@ -37,6 +37,17 @@ function notesOf(orderDir: string): Note[] {
   } catch { return []; }
 }
 
+type Capture = { sha256: string; source: string; date: string;
+  allowedBy: string };
+
+/** The screens the agency captured, as the order records them. */
+function capturesOf(orderDir: string): Capture[] {
+  try {
+    return (JSON.parse(fs.readFileSync(path.join(orderDir, "order.json"),
+      "utf8")) as { agencyCaptures?: Capture[] }).agencyCaptures ?? [];
+  } catch { return []; }
+}
+
 /** Files the records of a built site before it is delivered. A refused
  * or standing record is left to the delivery's own check. */
 export async function fileSiteAssets(h: ProdHost, client: string,
@@ -45,12 +56,20 @@ export async function fileSiteAssets(h: ProdHost, client: string,
   const file = (rec: object) => marketingRecordAsset(h.ports.store,
     { client, jobNumber: job, at: h.time.iso(), ...rec } as never);
   const uploads = uploadsOf(orderDir);
+  const captures = capturesOf(orderDir);
   for (const f of built) {
     const sha256 = shaOf(f.bytes);
     const up = uploads.find((u) => shaOf(u.bytes) === sha256);
     if (up) {
       await file({ path: f.path, origin: "client-supplied", sha256,
         upload: `uploads/${up.name}`, by: client });
+      continue;
+    }
+    const shot = captures.find((c) => c.sha256 === sha256);
+    if (shot) {
+      await file({ path: f.path, origin: "agency-capture", sha256,
+        source: shot.source, capturedOn: shot.date,
+        allowedBy: shot.allowedBy });
     }
   }
   // parents (fonts have none) are filed before what was made from them
