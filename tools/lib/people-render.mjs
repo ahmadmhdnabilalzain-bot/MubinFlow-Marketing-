@@ -1,21 +1,12 @@
 // The render of a people or place picture on fal: the model from the one
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
-import { craftMap } from './craft-handover.mjs';
+import { pictureFor } from './people-size.mjs';
 import { admit, makeReader } from './people-read.mjs';
 
 const here = new URL('../../', import.meta.url);
 
-/** `need` is the final's largest use, { width, height } in pixels: a
- * picture is never enlarged to fill it. */
-export function pictureModel(kind, need) {
-  const row = craftMap().pictureModels[kind];
-  const pixels = need ? need.width * need.height : 0;
-  if (!row.coversPixels || pixels <= row.coversPixels) return row.model;
-  if (pixels > row.largerUpToPixels) throw new Error(
-    `no picture model makes ${need.width}x${need.height} without enlarging`);
-  return row.larger;
-}
+export const pictureModel = (kind, need) => pictureFor(kind, need).model;
 
 /** The largest use of a final of this shape, as our layouts draw it. */
 const USES = { '4:5': [1080, 1350], '9:16': [1080, 1920],

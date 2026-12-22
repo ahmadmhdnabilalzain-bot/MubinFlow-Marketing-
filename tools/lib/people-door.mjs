@@ -11,7 +11,8 @@ import { DRESS } from './social-people.mjs';
 import { personOf } from './people-casting.mjs';
 import { QUESTION } from './people-judge.mjs';
 import { ageOf, judgeOf } from './people-verdict.mjs';
-import { needOf, pictureModel } from './people-render.mjs';
+import { needOf } from './people-render.mjs';
+import { pictureFor } from './people-size.mjs';
 import { makeReader, makeRewriter } from './people-read.mjs';
 import { keepTake, shootJudged, takeFiles, turnTake } from
   './people-shoot.mjs';
@@ -75,7 +76,9 @@ const EMPTY_WORDS = ' No person and no part of a person is in the picture.';
 /** A scene with nobody: the place or product way, looked at for age. */
 export async function placeShot(o, { prompt, uploads = [] }) {
   adultsOnly(prompt);
-  const own = { ...o, model: pictureModel('place', o.need) };
+  const at = pictureFor('place', o.need);
+  const own = { ...o, model: at.model, finalSize: at.size,
+    enlarge: at.enlarge };
   const task = 'Write the full prompt of one picture for this art '
     + `direction. Answer with the prompt only.\n\n${prompt}`;
   const files = takeFiles(o.dir, keyOf(own, task, uploads));
@@ -124,11 +127,12 @@ async function idFor(o, cast, { character, scene, prompt }) {
 /** `{ make, edit, person, cast, read, rewrite }`. `d` replaces the
  * network (`media`, `run`, `http`), the seats (`ask`, `small` for the
  * age, cast and rewrite seat) and the judge. */
-export function falDoor({ job, dir, planId, need = needOf('4:5'),
-  model = pictureModel('people', need), character, ...d }) {
+export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
+  character, ...d }) {
   const read = d.read ?? makeReader({ job, dir, ask: d.small });
-  const o = { job, dir, planId, model, character, need,
-    d: { ...d, read } };
+  const p = pictureFor('people', need);
+  const o = { job, dir, planId, character, need, model: model ?? p.model,
+    finalSize: p.size, enlarge: p.enlarge, d: { ...d, read } };
   const cast = (who, more) => castFor({ character: who, job, dir,
     ask: d.small, ...more });
   const shot = async (a) => {

@@ -13,7 +13,8 @@ import zlib from 'node:zlib';
 import { config, premake } from './pre-make.mjs';
 import { AgeRefused } from './people-age.mjs';
 import { admit, makeReader } from './people-read.mjs';
-import { MODELS, needOf, pictureModel, SIZES } from './people-render.mjs';
+import { MODELS, needOf, SIZES } from './people-render.mjs';
+import { enlarge, pictureFor } from './people-size.mjs';
 
 // A prompt is English and a picture holds no text of any language.
 export const TAIL = ' Editorial photograph, natural light, no text, no letters,'
@@ -70,11 +71,12 @@ async function render({ prompt, ratio, job, dir, planId, people,
   const check = await motionNoteCheck()('agency');
   if (!check) throw new Error('the reference notes are not on disk');
   // the model and its size from the one table, by the final's use
-  const model = pictureModel('place', needOf(ratio));
+  const at = pictureFor('place', needOf(ratio));
+  const { model } = at;
   const maker = MODELS[model];
   const op = m.planFalEndpoint(maker.make, { prompt: full,
-    aspect_ratio: ratio, ...maker.body(SIZES[stage === 'draft' ? 'draft'
-      : 'final']), output_format: 'png' }, { check, uploads: [] });
+    aspect_ratio: ratio, ...maker.body(stage === 'draft' ? SIZES.draft
+      : at.size), output_format: 'png' }, { check, uploads: [] });
   if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
   const { guidelinesOf } = await import('./plan-guidelines.mjs');
   const files = guidelinesOf().files;
@@ -87,7 +89,9 @@ async function render({ prompt, ratio, job, dir, planId, people,
     () => m.runFalOp({ ...c, planId }, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
-  const bytes = Buffer.from(got.files[0]);
+  const made = Buffer.from(got.files[0]);
+  const bytes = stage !== 'draft' && at.enlarge
+    ? enlarge(made, at.enlarge) : made;
   return { content: bytes, files: [{ name: 'picture.png', bytes }],
     note: 'the picture', costUsd: got.cost / 1e6,
     model, route: 'fal' };

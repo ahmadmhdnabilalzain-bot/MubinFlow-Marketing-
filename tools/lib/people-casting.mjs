@@ -7,6 +7,7 @@ import { changeTask } from './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile, VIEWS,
   viewPrompt } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
+import { castFor } from './cast-of.mjs';
 import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
 import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
@@ -18,7 +19,8 @@ async function viewOf(o, { bible, id, view, before, scene }) {
   let task = `Write the full prompt of one casting picture. Answer with the `
     + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
   const files = takeFiles(o.dir, `view ${id} ${view.id} ${bibleText(bible)}`);
-  const own = { ...o, ratio: view.ratio, model: pictureModel('cast') };
+  const own = { ...o, ratio: view.ratio, model: pictureModel('cast'),
+    finalSize: undefined, enlarge: null };
   let last;
   for (let n = 0; n < 3; n += 1) {
     last = await turnTake({ turn: `cast-${view.id}-${n}`, files,
@@ -77,12 +79,22 @@ async function claimed(dir, id, make, wait = 2000) {
 
 const running = new Map();
 
+/** A caller that names only a character (a film's speaker) has its
+ * missing fields asked of the seat, under its own id. */
+async function written(o, character, scene) {
+  if (character.sex && character.age !== undefined) return character;
+  const full = await castFor({ character, scene, job: o.job, dir: null,
+    ask: o.d?.small });
+  return { ...full, id: character.id };
+}
+
 /** The accepted person for this cast id, made once. A person already on
  * file is reused as they are. */
-export function personOf(o, character, scene = '') {
+export async function personOf(o, given, scene = '') {
   adultsOnly(scene);
-  if (!character?.id) throw new Error('no cast id was given: name the '
+  if (!given?.id) throw new Error('no cast id was given: name the '
     + 'character to cast');
+  const character = await written(o, given, scene);
   const key = `${o.dir} ${character.id}`;
   if (!running.has(key)) {
     running.set(key, claimed(o.dir, character.id,

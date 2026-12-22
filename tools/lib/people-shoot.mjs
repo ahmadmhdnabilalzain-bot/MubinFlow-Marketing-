@@ -22,7 +22,8 @@ export function keepTake(dir, take, verdict, turn) {
   if (!verdict.underage) fs.writeFileSync(path.join(to, `${id}.png`),
     take.bytes);
   const record = { id, turn, prompt: take.prompt, model: take.model,
-    size: take.size, verdict };
+    size: take.size, verdict,
+    ...(take.enlarged ? { enlarged: take.enlarged } : {}) };
   fs.writeFileSync(path.join(to, `${id}.json`),
     `${JSON.stringify(record, null, 1)}\n`);
   return record;

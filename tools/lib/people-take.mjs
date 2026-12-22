@@ -3,6 +3,7 @@
 import { unbanned } from './people-brief.mjs';
 import { ROLES } from './people-cast.mjs';
 import { meteredAsk } from './people-read.mjs';
+import { enlarge } from './people-size.mjs';
 import { renderPeople, SIZES } from './people-render.mjs';
 
 /** The seat's call, metered under the job. */
@@ -23,8 +24,11 @@ export async function takeOf(o, { task, uploads, people = true,
     const words = unbanned(plan);
     const head = tagged(role, model);
     const prompt = head && uploads.length ? `${head}${words}` : words;
-    sent = { prompt, size: sizes[stage], model, planId };
-    const got = await renderPeople({ model, size: sizes[stage], prompt,
+    // a final takes the size its largest use asks (people-size.mjs)
+    const size = stage === 'final' ? o.finalSize ?? sizes.final
+      : sizes[stage];
+    sent = { prompt, size, model, planId };
+    const got = await renderPeople({ model, size, prompt,
       ratio, uploads, step: `social-people-${stage}`,
       planId: planId ?? o.planId, job, dir, d })
       .catch((e) => { if (e.underAge) refused = e; throw e; });
@@ -39,6 +43,8 @@ export async function takeOf(o, { task, uploads, people = true,
     .catch((e) => { throw refused ?? e; });
   if (refused) throw refused;
   if (r.held) throw new Error('review held (4ts): the frame is a stand-in');
+  const big = o.enlarge && { bytes: enlarge(r.content, o.enlarge),
+    enlarged: { ...o.enlarge, from: sent.size, by: 'lanczos' } };
   return { ...sent, bytes: r.content, costUsd: r.costUsd,
-    loop: r.record };
+    loop: r.record, ...big };
 }

@@ -10,13 +10,14 @@ import assert from 'node:assert/strict';
 import { BRIEF, kindOfPicture, unbanned, writeTask } from
   './lib/people-brief.mjs';
 import { cropsOf, judgePeople } from './lib/people-judge.mjs';
-import { shootJudged } from './lib/people-shoot.mjs';
+import { keepTake, shootJudged } from './lib/people-shoot.mjs';
 import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
   './lib/social-people.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { CAP_FILE } from './lib/usage.mjs';
+import { enlarge, pictureFor } from './lib/people-size.mjs';
 import { adultsOnly, agesIn, castAge } from './lib/people-age.mjs';
 import { craftMap } from './lib/craft-handover.mjs';
 import { MODELS, pictureModel } from './lib/people-door.mjs';
@@ -222,8 +223,28 @@ test('the final\'s size picks the model, at both sides of the line', () => {
   assert.equal(at(2000, 1200), 'muse_image_2');
   assert.equal(at(2001, 1200), 'nano_banana_3');
   assert.equal(at(2560, 1440), 'nano_banana_3');
-  assert.throws(() => at(4961, 3508), /without enlarging/);
+  const size = (width, height) => pictureFor('people', { width, height });
+  assert.equal(size(2560, 1440).size, '2K');
+  assert.equal(size(3840, 2160).size, '4K');
+  assert.equal(size(3840, 2160).enlarge, null);
+  assert.deepEqual(size(7016, 4961).enlarge,
+    { width: 7016, height: 4961 });
 });
+
+test('past the largest native size nothing is refused: enlarged, on record',
+  () => {
+    const big = enlarge(spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi',
+      '-i', 'color=s=40x20', '-frames:v', '1', '-c:v', 'png', '-f',
+      'image2pipe', '-']).stdout, { width: 100, height: 50 });
+    assert.deepEqual([big.readUInt32BE(16), big.readUInt32BE(20)],
+      [100, 50]);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+    const kept = keepTake(dir, { bytes: big, prompt: 'p', model: 'm',
+      size: '4K', enlarged: { width: 100, height: 50, from: '4K' } }, {},
+    'one');
+    assert.equal(kept.enlarged.from, '4K');
+    fs.rmSync(dir, { recursive: true });
+  });
 
 test('an order without a cap gets none from the people door', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
