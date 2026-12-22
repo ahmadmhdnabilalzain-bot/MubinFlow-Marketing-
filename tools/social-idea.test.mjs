@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ideaFaults, tourFaults } from './lib/social-idea.mjs';
+import { questionedFaults, ideaFaults, tourFaults } from './lib/social-idea.mjs';
 import { strangerFaults, strangerReader }
   from './lib/social-stranger.mjs';
 import { layoutReasons, leftToDesigner }
@@ -134,4 +134,17 @@ test('the stranger is sent the made cover itself', async () => {
     mediaType: 'image/png' }] });
   assert.equal(sent[0].name, 'p1.png');
   assert.equal(String(sent[0].bytes), 'PNG');
+});
+
+test('a thing the client questioned does not come back', () => {
+  const asked = 'Whats the point of the keys here? Are they relevant?';
+  const w = { campaign: { things: [
+    { thing: 'Phone at her ear', why: 'he is calling' },
+    { thing: 'Shoulder bag and car keys', why: 'she just arrived' }] } };
+  const why = questionedFaults(asked, w);
+  assert.equal(why.length, 1);
+  assert.match(why[0], /questioned the key /);
+  // asking for a thing to change is not doubting it
+  assert.deepEqual(questionedFaults('make the phone bigger', w), []);
+  assert.deepEqual(questionedFaults(undefined, w), []);
 });

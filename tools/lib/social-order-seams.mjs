@@ -7,7 +7,7 @@
 import { coverIds, drawCover } from './social-cover.mjs';
 import { falDoor } from './social-people.mjs';
 import { personOf, scenePrompt, sceneSet } from './social-scenes.mjs';
-import { ideaFaults, tourFaults } from './social-idea.mjs';
+import { ideaFaults, questionedFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { screensOf } from './social-layout.mjs';
 import { withScreens } from './social-layout-screens.mjs';
@@ -68,6 +68,9 @@ const root = new URL('../../', import.meta.url).pathname;
 const SCRIPT_KEPT = 'the fix would change the approved script: our '
   + 'team decides';
 const DESIGNED = new Set(['post', 'carousel']);
+// the change round a text answers: kept with it, so a stop in the middle
+// takes the text up again instead of asking for another
+const roundOf = (p) => `${p.revised ?? 0} ${p.request}`;
 const screened = (brand) => ({ ...brand, screens: screensOf(brand) });
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
@@ -203,7 +206,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const seenBy = async (c, o, w, pics) => (stranger && lay
     && DESIGNED.has(w.kind) && pics[0]
     ? { ...w, stranger: await look(c, o, w, pics.slice(0, 1)) } : w);
-  const designed = async (c, o, w0) => {
+  const designed = async (c, o, w0, asked) => {
     const own = (x) => lay ? leftToDesigner(x) : x;
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
@@ -216,7 +219,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           (await brandFor(c, o)).screens)
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
-      if (stranger) why.push(...ideaFaults(cur.campaign), ...tourFaults(cur));
+      if (stranger) why.push(...ideaFaults(cur.campaign),
+        ...tourFaults(cur), ...questionedFaults(asked, cur));
       if (!why.length) {
         // the words are sound: would a stranger understand and stop?
         const cold = tries < 2 && await coldLook(c, o, cur);
@@ -382,7 +386,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           ...strayArabic(cur, await langsOf(c, o)),
           ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
-        cur = await designed(c, o, cur);
+        cur = await designed(c, o, cur, p.request);
+        // a stop from here on is taken up with this text (see `revise`)
+        if (p.request && DESIGNED.has(cur.kind)) cur.answers = roundOf(p);
         // what the judge said reaches the designer, not only the writer
         if (lay && usesLayout(cur)) cur.design = { ...cur.design,
           notes: `our creative director returned it: ${why.join('; ')}` };
@@ -431,15 +437,16 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       // an answer already written for this request, by a run that stopped
       // before it was drawn, is taken up where it stood (never a film:
       // its new script is the client's to approve first)
-      const round = `${p.revised ?? 0} ${request}`;
+      const round = roundOf({ ...p, request });
       const resumed = DESIGNED.has(old.kind) && old.answers === round;
-      const w = resumed ? leftToDesigner(old) : await tagged(c, o,
-        await designed(c, o, await vetted(c, o,
-        await gated(c, o, await door('social-revise', 'copywriter', c, o,
-          async () => agents.revise(await briefOf(c, o),
-            { ...old, caption: p.caption }, request, catalogue))))));
+      const w = resumed ? await designed(c, o, old, request)
+        : await tagged(c, o, await designed(c, o, await vetted(c, o,
+          await gated(c, o, await door('social-revise', 'copywriter', c, o,
+            async () => agents.revise(await briefOf(c, o),
+              { ...old, caption: p.caption }, request, catalogue)))),
+        request));
       // what was asked reaches the designer, not only the writer
-      if (lay && DESIGNED.has(w.kind) && w.design) w.design = {
+      if (lay && !resumed && DESIGNED.has(w.kind) && w.design) w.design = {
         ...w.design, notes: `the client asked: ${request}` };
       if (DESIGNED.has(w.kind)) w.answers = round;
       await keep(c, o, p.id, w);

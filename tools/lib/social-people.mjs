@@ -131,7 +131,9 @@ const here = new URL('../../', import.meta.url);
 export function falDoor({ job, dir, planId, ...d }) {
   const render = async (endpoint, ratio, uploads, plan, stage, pid) => {
     const u = await import('./usage.mjs');
-    u.writeCap(dir, d.capUsd ?? 1);
+    // the order's own cap, or none where the owner's rule says none; a
+    // door that is told nothing leaves what the order has set
+    if (d.capUsd !== undefined) u.setCap(dir, d.capUsd);
     const m = d.media ?? await import(new URL(
       'packages/media-gen/src/index.ts', here).href);
     const check = d.check ?? await (await import(new URL(

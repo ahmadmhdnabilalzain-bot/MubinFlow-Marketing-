@@ -9,7 +9,10 @@ import { characterOf, peoplePrompt } from './social-people.mjs';
 const KEEP = 'Keep the world of the reference picture: the same place, '
   + 'materials, colours, light and lens, and every object that appears '
   + 'in both looks the same. This is the next moment of the same story, '
-  + 'seen from a new angle or distance, never the same frame again: ';
+  + 'seen from a new angle or distance, never the same frame again. Each '
+  + 'person and each object is there once, never twice, in the same '
+  + 'place against its surroundings, with the same marks, damage and '
+  + 'wear; nothing new appears that the scene does not name: ';
 
 // where the words and the wordmark will stand: a head under a headline
 // is lost, and no crop can bring it back

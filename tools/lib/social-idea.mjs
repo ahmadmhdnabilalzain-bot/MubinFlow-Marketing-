@@ -52,6 +52,31 @@ export function ideaFaults(campaign) {
   return out;
 }
 
+// a client who doubts a thing: "what's the point of the keys?", "why the
+// lamp?", "remove the cup". Asking for a thing to be bigger is no doubt.
+const DOUBT = new RegExp(`\\b(${['why', 'point of', 'relevant', 'relevance',
+  'remove', 'take out', 'get rid', 'without', "don'?t (like|want|need)",
+  'do not (like|want|need)', 'no more', 'unrelated', 'not relate',
+  "(doesn'?t|don'?t|make no) (make )?sense"].join('|')})\\b`, 'i');
+const wordsOf = (t) => new Set((t.toLowerCase().match(/[a-z]{3,}/g) ?? [])
+  .map((x) => x.replace(/s$/, '')));
+
+// "Shoulder bag and car keys on the desk" is about a bag and keys
+const headsOf = ({ thing }) => String(thing).split(/,|\band\b|\//)
+  .map((x) => x.replace(/\b(on|at|in|with|from|of)\b.*/i, '').trim()
+    .split(/\s+/).at(-1).toLowerCase().replace(/s$/, ''));
+
+/** Things the client questioned that stand in the piece again: whatever
+ * reason the writer now gives, the client has already asked about it. */
+export function questionedFaults(asked, w) {
+  if (!asked || !DOUBT.test(asked)) return [];
+  const said = wordsOf(asked);
+  const heads = (w.campaign?.things ?? []).flatMap(headsOf);
+  return [...new Set(heads)].filter((h) => h.length > 2 && said.has(h))
+    .map((h) => `the client already questioned the ${h} ("${asked}"): `
+      + 'take it out of `things`, of every `picture` and of the words');
+}
+
 /** A carousel that is a tour of screens: no slide after the cover is a
  * scene, or the screens outnumber the scenes. */
 export function tourFaults(w) {

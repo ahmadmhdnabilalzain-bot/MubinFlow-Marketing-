@@ -1,9 +1,9 @@
 {
- "key": "50bd5ce8447d044d68deb98151478a6a692506b24e322f9760667688267c6163",
+ "key": "5ae21f748cd9760f2c1f5d24c1c5d79c84e78109b017d3a41e3d142e57916dad",
  "doc": {
   "v": 1,
   "face": "sans",
-  "note": "Keys: they played no part in the story, and none of the four new photographs has them. Each object shown now has a job: the damaged car, the phone awaiting an answer and the warning triangle. The wordmark is at bottom-end on all frames, clear of the man's hand. Open points: (1) Frame 5's photograph is missing the man's head, which looks like a generation fault. The crop hides it, but the picture should be remade. (2) Frame 6's phone can read as two stacked handsets; check it at full size. (3) Frame 2's screen opens on the quote card naming motor, health and home cover, but no supplied screen shows cover explained in plain words. (4) Frame 4 shows where a claim is started, but not the live status named in the words. (5) The cover headline has nine words, over the review bar's limit unless it is the signed concept line. (6) The red fragments on the cover are cut off. Showing them needs a photograph with more sky above his head, or a two-line headline from the copywriter. (7) Not yet checked in a render: the top scrim hiding the picture's top edge on frame 1, the man's head clearing the words on frames 1 and 3, and the wordmark against the bumper, triangle and tyre on frames 1, 3 and 6.",
+  "note": "On the keys: they are not relevant and have no role in this story. No layout here relies on them. Each object shown should have a job: the damaged car, the phone awaiting an answer and the warning triangle. In frame 3, the small dark object in his right hand is meant to be his phone but still reads as a key fob, and no crop can remove it without losing him or the car. That photograph must be remade with a clearly visible phone before release. Changes this round: frame 1 fills the canvas, so the red fragments show. Frame 5 fills the canvas, with dark words on the pale sky. Frame 6 now fills the canvas behind a full scrim, with light words at the top. Open before release: (1) Frame 3's photograph must be remade, as above. (2) Frame 6's photograph must be remade. The full picture shows his face and two near-identical dark saloons, which departs from its brief: close on the hand lowering the phone, shoulders out of focus, soft amber light behind. (3) The car differs between photographs: frame 3 has no number plate, and the damage in frame 5 looks different. (4) Frame 2's screen names motor, health and home cover but does not show cover explained. (5) Frame 4 shows where a claim starts, not its live status. (6) The cover headline has nine words, over the review limit unless it is the signed concept line. (7) Not yet checked in a render: head clearance, the wordmark on each photograph, including against the yellow road line on frame 6, and the line breaks on frame 1.",
   "frames": [
    {
     "ground": "dark",
@@ -11,7 +11,7 @@
      "source": "photo",
      "box": {
       "x": 0,
-      "y": 220,
+      "y": 0,
       "w": 1080,
       "h": 1350
      },
@@ -29,7 +29,7 @@
       "x": 72,
       "y": 72,
       "w": 936,
-      "h": 434
+      "h": 440
      },
      "valign": "top",
      "align": "start",
@@ -37,17 +37,17 @@
      "stack": [
       {
        "slot": "headline",
-       "size": 92,
+       "size": 96,
        "weight": 600,
        "tone": "light",
        "gap": 0
       },
       {
        "slot": "support",
-       "size": 32,
+       "size": 36,
        "weight": 400,
-       "tone": "muted",
-       "gap": 12
+       "tone": "light",
+       "gap": 16
       }
      ]
     },
@@ -130,7 +130,7 @@
       "x": 72,
       "y": 72,
       "w": 936,
-      "h": 320
+      "h": 336
      },
      "valign": "top",
      "align": "start",
@@ -145,9 +145,9 @@
       },
       {
        "slot": "support",
-       "size": 32,
+       "size": 36,
        "weight": 400,
-       "tone": "muted",
+       "tone": "light",
        "gap": 16
       }
      ]
@@ -208,20 +208,20 @@
     }
    },
    {
-    "ground": "light",
+    "ground": "dark",
     "picture": {
      "source": "photo",
      "box": {
       "x": 0,
-      "y": 408,
+      "y": 0,
       "w": 1080,
-      "h": 802
+      "h": 1350
      },
      "crop": [
-      0.065,
-      0.37,
-      0.886,
-      0.526
+      0.04,
+      0.08,
+      0.92,
+      0.92
      ],
      "radius": 0
     },
@@ -232,7 +232,7 @@
       "w": 936,
       "h": 312
      },
-     "valign": "bottom",
+     "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
@@ -240,14 +240,14 @@
        "slot": "headline",
        "size": 88,
        "weight": 600,
-       "tone": "auto",
+       "tone": "dark",
        "gap": 0
       },
       {
        "slot": "support",
        "size": 36,
        "weight": 400,
-       "tone": "muted",
+       "tone": "dark",
        "gap": 20
       }
      ]
@@ -263,17 +263,18 @@
      "source": "photo",
      "box": {
       "x": 0,
-      "y": 408,
+      "y": 0,
       "w": 1080,
-      "h": 942
+      "h": 1350
      },
      "crop": [
       0,
-      0.23,
+      0,
       1,
-      0.697
+      1
      ],
-     "radius": 0
+     "radius": 0,
+     "scrim": "full"
     },
     "text": {
      "box": {
@@ -282,7 +283,7 @@
       "w": 936,
       "h": 312
      },
-     "valign": "bottom",
+     "valign": "top",
      "align": "start",
      "accentWords": 2,
      "stack": [
@@ -297,7 +298,7 @@
        "slot": "support",
        "size": 36,
        "weight": 400,
-       "tone": "muted",
+       "tone": "light",
        "gap": 20
       }
      ]
