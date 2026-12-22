@@ -8,6 +8,7 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { cardOrder } from './card-steps-testkit.mjs';
+import { gatedFetch } from './usage.mjs';
 
 export const REPO = path.resolve(import.meta.dirname, '../..');
 const PG = process.env.PG_BIN ?? '/usr/lib/postgresql/16/bin';
@@ -109,7 +110,7 @@ export async function startHost(base, env, name, extra = {}) {
     { cwd: REPO, env: all, detached: true, stdio: ['ignore', out, out] });
   const exit = new Promise((done) => child.once('exit',
     (code, signal) => done({ code, signal })));
-  const health = () => fetch(`http://127.0.0.1:${appPort}/health`)
+  const health = () => gatedFetch(`http://127.0.0.1:${appPort}/health`)
     .then((r) => r.json()).catch(() => null);
   return { name, child, exit, log, health,
     text: () => fs.readFileSync(log, 'utf8') };

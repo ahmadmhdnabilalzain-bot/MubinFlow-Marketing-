@@ -102,3 +102,14 @@ describe("production Dockerfile, what goes into the build", () => {
     expect(setup).toMatch(/pip install .*\btorch==\d+\.\d+\.\d+/);
   });
 });
+
+describe("production start", () => {
+  it("leaves no package manager between the stop signal and the host", () => {
+    const start = readFileSync(
+      new URL("../deploy/start.sh", import.meta.url), "utf8");
+    // pnpm ends on SIGTERM without waiting: the container went with it,
+    // and a running step with the container
+    expect(start).toMatch(/^exec node --import tsx src\/cli\.ts app$/m);
+    expect(start).not.toMatch(/^[^#\n]*\bpnpm\b/m);
+  });
+});
