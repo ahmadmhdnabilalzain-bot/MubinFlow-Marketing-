@@ -90,9 +90,9 @@ margin:0;margin-inline-start:-3.16%}
 /* the calendar is filed already cut to its posts: shown from its corner */
 .st-stack [data-screen=marketing-content-calendar] img{inline-size:100%;
 margin:0}
-/* concepts is cut from the screen as filed: the heading and all five ideas */
-.st-stack [data-screen=marketing-concepts] img{inline-size:181.13%;
-margin:-11.26% 0 0;margin-inline-start:-40.57%}
+/* concepts is filed already cut to its heading and first ideas */
+.st-stack [data-screen=marketing-concepts] img{inline-size:100%;
+margin:0}
 /* a front screen with a phone twin is that twin, whole inside its margin,
 and takes its shape */
 .st-stack .st-card.st-framed img{inline-size:100%;margin:0}

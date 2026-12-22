@@ -17,7 +17,7 @@ const LOOKED_AT = {
   'company-medical': 'f756126c124d',
   'client-claims': '7f36799c6903',
   'marketing-content-calendar': 'a2769ff5591f',
-  'marketing-concepts': '032c0482c01c',
+  'marketing-concepts': 'ccb262ba5f84',
 };
 
 test('every hand-set part was looked at with the filed picture', () => {

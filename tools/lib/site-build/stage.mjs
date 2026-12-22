@@ -5,7 +5,7 @@
 // missing field stops the build.
 import fs from 'node:fs';
 import { nameLines } from './names.mjs';
-import { source } from './pages/panel.mjs';
+import { screenIn, source } from './pages/panel.mjs';
 import { esc, tagOf } from './html.mjs';
 
 /** The first screen's one script: a mouse moves the stacks' depth. */
@@ -43,11 +43,6 @@ export function stageFaults(first, languages) {
 const WIDE = '(min-width: 64rem) 40vw, ';
 const sizesOf = (id) => WIDE + (id === 'broker-home' ? '230vw' : '100vw');
 
-// a screen shown past its trimmed copy's foot is taken as filed (16:10)
-const WHOLE = new Set(['marketing-concepts']);
-const taken = (id, s) => (WHOLE.has(id) && /-cut\./.test(s.src)
-  ? { src: s.src.replace('-cut.', '.'), w: 2000, h: 1250 } : s);
-
 // the first screen is above the fold: nothing in it waits to load. A phone
 // is handed the front screen's own phone twin.
 const shot = (id, s, alt, front) => {
@@ -79,7 +74,8 @@ export const altOf = (g, lang) => [g.product[lang], g.note?.[lang]]
   .filter(Boolean).join(', ');
 
 const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
-  .map((id, i) => shot(id, taken(id, screens[id]), altOf(g, lang), i === 0))
+  .map((id, i) => shot(id, screenIn({ screens }, id, lang),
+    altOf(g, lang), i === 0))
   .join('\n');
 
 /** A product's action as a button, when the copy gives its label. A

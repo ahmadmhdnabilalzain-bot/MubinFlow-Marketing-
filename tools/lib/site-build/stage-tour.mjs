@@ -4,7 +4,7 @@
 // A crop ends on whole cards and rows (rows.mjs); a phone is handed the
 // screen's own phone twin where one is filed.
 import { esc } from './html.mjs';
-import { shape, source } from './pages/panel.mjs';
+import { screenIn, shape, source } from './pages/panel.mjs';
 import { actionLink, altOf, productName } from './stage.mjs';
 
 const PHONE = '(max-width:40rem)';
@@ -37,8 +37,8 @@ function item(g, p, id, { media, note }) {
   const said = [line ? `<span class="tr-line">${esc(line)}</span>` : '',
     note && g.note?.[p.lang]
       ? `<span class="tr-demo">${esc(g.note[p.lang])}</span>` : ''].join('');
-  return `<figure class="tr-item">${shot(p.screens[id], altOf(g, p.lang),
-    media)}${said ? `<figcaption>${said}</figcaption>` : ''}</figure>`;
+  const seen = shot(screenIn(p, id, p.lang), altOf(g, p.lang), media);
+  return `<figure class="tr-item">${seen}${said ? `<figcaption>${said}</figcaption>` : ''}</figure>`;
 }
 
 /** The product's name ending in a hairline, its demo label and action. */
