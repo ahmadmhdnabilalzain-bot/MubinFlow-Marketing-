@@ -98,6 +98,15 @@ export const arabicEnough = (s, ok) => {
   return count(r, LATIN) <= count(r, AR);
 };
 
+// "MubinFlow - <Product>" stays in Latin (4sv): beside Arabic words it is
+// a name, on its own it is not Arabic text
+const PRODUCT = /MubinFlow - [A-Z][a-z]+(?: [A-Z][a-z]+){0,2}/g;
+const arabicField = (v, ok) => {
+  if (arabicEnough(v, ok)) return true;
+  const rest = v.replace(PRODUCT, ' ');
+  return count(rest, AR) > 0 && arabicEnough(rest, ok);
+};
+
 export const arabicMetadata = (site) => {
   const ok = brandTokens(site);
   return indexable(site).filter((pg) => localeOf(pg) === 'ar')
@@ -109,7 +118,7 @@ export const arabicMetadata = (site) => {
         ...pg.p.imgs.filter((i) => i.alt).map((i) => ['alt', i.alt]),
         ...pg.p.ldAll.filter((n) => typeof n.description === 'string')
           .map((n) => ['JSON-LD description', n.description])];
-      return fields.filter(([, v]) => v && !arabicEnough(v, ok)).map(
+      return fields.filter(([, v]) => v && !arabicField(v, ok)).map(
         ([k, v]) => msg(pg.url, `${k} is not Arabic: "${v.slice(0, 40)}"`));
     });
 };
@@ -121,7 +130,10 @@ export const mixedCopy = (site) => {
     const loc = localeOf(pg);
     return pg.p.flow.filter((f) => f.tag === 'p').flatMap((f) => {
       const ar = count(f.text, AR);
-      const lat = count(strip(without(f.text, makers), ok), LATIN);
+      const own = without(f.text, makers);
+      // a product name is not a language mixed into an Arabic line
+      const said = loc === 'ar' && ar > 0 ? own.replace(PRODUCT, ' ') : own;
+      const lat = count(strip(said, ok), LATIN);
       const mixed = loc === 'ar' ? lat > 0.2 * (ar + lat)
         : loc === 'en' && ar > 0;
       return mixed ? [msg(pg.url, `a ${loc} paragraph mixes both scripts: `

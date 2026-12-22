@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CLAIM } from './lib/seo-geo-g-extra.mjs';
-import { mixedCopy } from './lib/seo-geo-g-intl.mjs';
+import { arabicMetadata, mixedCopy } from './lib/seo-geo-g-intl.mjs';
 
 test('a denial passes only where the negation governs the word', () => {
   for (const ok of ['not a certification by any authority',
@@ -42,4 +42,25 @@ test('only the signed name, letter for letter', () => {
     + 'Technologies, Dubai, United Arab Emirates.');
   const other = 'وهو منتج من Technologies QuotesDone Cloud Suite في دبي';
   assert.equal(mixedCopy(site(credit, page('/ar/a', other))).length, 1);
+});
+
+const withAlt = (alt) => site({ path: '/ar/', url: '/ar/', p: { lang: 'ar',
+  title: '', description: '', meta: {}, imgs: [{ alt }], ldAll: [], flow: [],
+  alternates: [], robots: [], canonicals: [] } });
+
+test('a product name in Latin beside Arabic words is Arabic text', () => {
+  assert.deepEqual(arabicMetadata(withAlt(
+    'MubinFlow - Insurance Brokers, عرض توضيحي')), []);
+  for (const bad of ['MubinFlow - Insurance Brokers',
+    'Insurance Brokers dashboard, عرض',
+    'MubinFlow - Insurance Brokers shows every policy, عرض']) {
+    assert.equal(arabicMetadata(withAlt(bad)).length, 1, bad);
+  }
+});
+
+test('the same holds for a paragraph on an Arabic page', () => {
+  const said = (t) => mixedCopy(site(page('/ar/', t))).length;
+  assert.equal(said('MubinFlow - Insurance Brokers متاح'), 0);
+  assert.equal(said('MubinFlow - Insurance Brokers Live'), 1);
+  assert.equal(said('MubinFlow - Marketing covers everything متاح'), 1);
 });
