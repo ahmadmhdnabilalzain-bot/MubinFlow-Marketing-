@@ -58,6 +58,7 @@ import {
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
+  MarketingHostAccess, MarketingLaunchDomain,
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
@@ -266,6 +267,10 @@ export const MARKETING_COLLECTIONS = {
   // The client's grant over their DNS and every change made under it
   // (LEDGER 4mb); the change log is only ever added to.
   "job-grant": def(MarketingHostGrant, (r) => r.id),
+  // The client's host access for the launch (a pointer, never the
+  // token) and where their domain stands: one of each for a job.
+  "job-host-access": def(MarketingHostAccess, (r) => r.jobNumber),
+  "job-launch-domain": def(MarketingLaunchDomain, (r) => r.jobNumber),
   "job-dns-change": def(MarketingDnsChange,
     (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
   // The floor gate's verdicts, round by round (LEDGER 4mg).

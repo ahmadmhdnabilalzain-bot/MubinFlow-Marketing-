@@ -154,6 +154,7 @@ export * from "./marketing-floor-guidelines";
 export * from "./marketing-floor-verdict";
 export * from "./marketing-help-ticket";
 export * from "./marketing-hidden-names";
+export * from "./marketing-host-access";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";
 export * from "./marketing-intake-chat";
