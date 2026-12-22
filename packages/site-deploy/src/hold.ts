@@ -13,6 +13,8 @@ const DAY_MS = 24 * RETRY_EVERY_MS;
 /** A run deletes what would pass 7 days before the next run. */
 export const KEEP_MS = 7 * DAY_MS - RETRY_EVERY_MS;
 export const WARN_MS = 5 * DAY_MS;
+/** Per run: each costs four calls, and the free plan allows 50. */
+const BATCH = 8;
 
 export type Held = { id: string; tries: number; note: InboxNote };
 export type HeldStore = {
@@ -61,13 +63,14 @@ export function d1Held(db: D1, keys: Keys): HeldStore {
       await run("DELETE FROM held WHERE at < ?", before);
     },
     list: async () => (await Promise.all((await all("SELECT id, tries, "
-      + "note FROM held ORDER BY at LIMIT ?", 50)).map(open))).flat(),
+      + "note FROM held ORDER BY tries, at LIMIT ?", BATCH)).map(open))).flat(),
     overdue: async (before) => (await all("SELECT id FROM held WHERE "
       + "at < ? AND warned = 0", before)).map((x) => x.id),
     async warned(ids) {
-      for (const id of ids) {
-        await run("UPDATE held SET warned = 1 WHERE id = ?", id);
-      }
+      // D1 takes at most 100 values; the rest are told of next run
+      const some = ids.slice(0, 100);
+      await run("UPDATE held SET warned = 1 WHERE id IN ("
+        + `${some.map(() => "?").join(", ")})`, ...some);
     },
   };
 }

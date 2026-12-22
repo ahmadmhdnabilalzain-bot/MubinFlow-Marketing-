@@ -73,6 +73,8 @@ export async function deployForm(http: Http, secret: string,
   const body = new FormData();
   body.set("metadata", new Blob([JSON.stringify({ main_module: "worker.js",
     compatibility_date: "2026-07-01", bindings: bindings(f),
+    // MAIL_SENDING is switched on by hand: an upload must not drop it
+    keep_bindings: ["plain_text", "secret_text"],
     compatibility_flags: ["nodejs_compat"] })],
   { type: "application/json" }));
   body.set("worker.js", new Blob([i.code],
