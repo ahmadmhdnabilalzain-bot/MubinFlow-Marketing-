@@ -11,21 +11,60 @@ import { keyOf } from './site-seat.mjs';
 const ARABIC = /[\u0600-\u06FF]/;
 const MARK = /^\s*(?:(?:#{1,3}|[-*])\s+)?/;
 
-/** The gate's lines for `lines`, kept once they pass `check`. */
+const QUOTED = 'Quoted in our style sheet as a term never to be used. '
+  + 'Not copy: keep it exactly, correct only a misspelling. Meaning: ';
+/** Alef, ya and ta marbuta variants and vowel marks are spelling. */
+const skeleton = (t) => String(t).trim().replace(/[\u064B-\u0652]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+
+const asSent = ({ quoted, ...l }) => (quoted
+  ? { ...l, en: `${QUOTED}${l.en ?? ''}` } : l);
+
+/** One gate call for `lines`; a quoted term replaced is left out. */
+async function ask(ctx, lines, step) {
+  const known = lines.filter((l) => l.quoted).map((l) => l.ar);
+  const r = await ctx.pageGate(lines.map(asSent), step, { known });
+  if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
+    r.heldBecause ?? 'not approved'}`);
+  const back = new Map((r.lines ?? lines).map((l) => [l.id, l.ar]));
+  return lines.map((l) => ({ ...l, ar: back.get(l.id) ?? l.ar,
+    replaced: l.quoted && skeleton(back.get(l.id)) !== skeleton(l.ar) }));
+}
+
+/** The ids a fault names: "id: ..." or "line id ...". */
+const named = (faults, lines) => lines.filter((l) => faults.some((f) =>
+  f.startsWith(`${l.id}:`) || f.startsWith(`line ${l.id} `)));
+
+/** A broken line falls back to its own text and is asked again alone;
+ * the other lines keep their pass. */
+async function held(ctx, step, lines, check) {
+  const first = await ask(ctx, lines, step);
+  const clean = (rows) => rows.map(({ quoted, replaced, ...l }) => l);
+  const faults = check(clean(first));
+  const broken = lines.filter((l) => first.some((x) => x.id === l.id
+    && x.replaced) || named(faults, lines).includes(l));
+  if (broken.length === 0) return { out: clean(first), faults };
+  const again = new Map((await ask(ctx, broken, step))
+    .map((l) => [l.id, l]));
+  const out = clean(first.map((l) => again.get(l.id) ?? l));
+  const lost = [...again.values()].filter((l) => l.replaced)
+    .map((l) => `line ${l.id} was replaced`);
+  return { out, faults: [...lost, ...check(out)] };
+}
+
+/** The gate's lines for `lines`, kept once they pass `check`. A line
+ * marked `quoted` is a term, not copy. */
 export async function gateOnce(ctx, step, lines, check = () => []) {
   const file = path.join(ctx.cacheDir,
     `gate-${step}-${keyOf(JSON.stringify(lines))}.json`);
   ctx.gateRecords?.add(path.basename(file, '.json'));
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
-  const r = await ctx.pageGate(lines, step);
-  if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
-    r.heldBecause ?? 'not approved'}`);
-  const out = r.lines ?? lines;
-  const bad = check(out);
-  if (bad.length > 0) throw new Error(`${step}: the Arabic gate's `
-    + `rewrite broke the page: ${bad.join('; ')}`);
+  const { out, faults } = await held(ctx, step, lines, check);
+  if (faults.length > 0) throw new Error(`${step}: the Arabic gate's `
+    + `rewrite broke the page: ${faults.join('; ')}`);
   fs.mkdirSync(ctx.cacheDir, { recursive: true });
-  writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);
+  writeAtomic(file, `${JSON.stringify(out, null, 2)}
+`);
   return out;
 }
 
