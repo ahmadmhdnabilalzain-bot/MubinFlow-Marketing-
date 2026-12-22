@@ -4,7 +4,8 @@
 // already answered, and the rules of the stages and their guardrails.
 // The set itself is org/intake/<service>.json; nothing is asked here.
 import {
-  MARKETING_HANDLE_PLATFORMS, MARKETING_INTAKE_FIELDS,
+  MARKETING_CHAT_ASKED, MARKETING_HANDLE_PLATFORMS,
+  MARKETING_INTAKE_FIELDS,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -65,7 +66,8 @@ export function stagedSetData(st: MarketingIntakeChatState) {
   return { service: set.name.en, stages: set.stages.map((s) => ({
     stage: s.id, title: s.title.en, questions: s.questions.map((q) => ({
       id: q.id, ...(q.field ? { field: q.field } : { records: q.records }),
-      required: q.required,
+      required: q.required
+        || (MARKETING_CHAT_ASKED as readonly string[]).includes(q.field ?? ""),
       ...(q.requiredFor ? { requiredFor: q.requiredFor } : {}),
       ...(q.askLast ? { askLast: true } : {}),
       ...(q.alsoFills ? { alsoFills: q.alsoFills } : {}),

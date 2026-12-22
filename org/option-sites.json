@@ -607,6 +607,18 @@
    "file": "social-motion-files.mjs",
    "export": "pickFile",
    "why": "finds an order file by its id; no set of options is shown"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-positioning.ts",
+   "export": "marketingResearchShown",
+   "why": "hands the findings to the chat agent; no pick is taken"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-positioning.ts",
+   "export": "marketingPositioningUnshown",
+   "why": "checks the reply holds the difference; no set is shown"
   }
  ]
 }

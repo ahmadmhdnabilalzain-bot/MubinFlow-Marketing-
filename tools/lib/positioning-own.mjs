@@ -31,12 +31,14 @@ const BROKERS = {
   'Their clients usually have no app: only the company has a system'),
   cost: own('Paperwork and manual work to carry the same work between '
     + 'systems that are not linked'),
-  difference: own('Quotations, CRM, finance and HR in one system with '
-    + 'different access, instead of separate systems to join up',
-  'Less paperwork and less manual work, because more of it is automated',
+  difference: own('One complete system built for insurance brokers, '
+    + 'instead of a separate quotation system, CRM and ERP that are not '
+    + 'linked',
   'The brokerage\'s customers get their own separate app, unlike today '
     + 'when only the company has a system: individuals with their family, '
-    + 'companies with their fleet'),
+    + 'companies with their fleet',
+  'Quotations, CRM, finance and HR in one system with different access',
+  'Less paperwork and less manual work, because more of it is automated'),
   access: own('One system with different access for the brokerage\'s own '
     + 'people'),
   proof: [],

@@ -4,7 +4,12 @@
 // shown to the client before the reviewer and Approve.
 import { describe, expect, it } from "vitest";
 import {
-  marketingChatApply, marketingIntakeChat, marketingPositioningProblems,
+  MARKETING_CHAT_ASKED, MARKETING_INTAKE_FIELDS,
+  marketingPositioningFaults,
+} from "@payroll/contract";
+import {
+  marketingChatApply, marketingChatMissing, marketingIntakeChat,
+  marketingPositioningProblems,
   marketingPositioningTaken, marketingPositioningUnshown,
   type MarketingResearchInput,
 } from "../../../src/marketing";
@@ -117,4 +122,30 @@ describe("the positioning", () => {
         ready: true }, "2026-12-22T10:00:00.000Z");
       expect(!got.ok && got.problems.join()).toContain("stronger choice");
     });
+});
+
+describe("a signed intake from before the questions", () => {
+  it("is not missing them, while a new chat is", () => {
+    const need = MARKETING_INTAKE_FIELDS["organic-social"].required;
+    const state = { service: "organic-social", floor: {} } as never;
+    for (const f of MARKETING_CHAT_ASKED) {
+      expect(need).not.toContain(f);
+      expect(marketingChatMissing(state)).toContain(f);
+    }
+  });
+});
+
+describe("the first difference", () => {
+  const line = (say: string) => ({ say, source: "client: we said so" });
+  const faults = (first: string) => marketingPositioningFaults({
+    buyer: { who: "Owners of small fleets", decides: "The owner",
+      wants: "Less downtime", source: "client: fleet owners" },
+    today: [line("They ring three garages")], cost: [line("Lost days")],
+    difference: [line(first)], proof: [], notYet: [] });
+  it("is never one feature of the product", () => {
+    expect(faults("Your customers get their own app, unlike today"))
+      .toEqual([expect.stringContaining("cannot lead")]);
+    expect(faults("One complete system instead of three that do not talk"))
+      .toEqual([]);
+  });
 });

@@ -66,7 +66,7 @@
     {
      "id": "buyer",
      "field": "buyer",
-     "required": true,
+     "required": false,
      "source": "logo-designer/playbooks/read-the-field.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
@@ -76,7 +76,7 @@
     {
      "id": "today",
      "field": "today",
-     "required": true,
+     "required": false,
      "source": "logo-designer/playbooks/read-the-field.md",
      "en": [
       "Before they come to you, what do those buyers use or do",
@@ -86,7 +86,7 @@
     {
      "id": "annoys",
      "field": "annoys",
-     "required": true,
+     "required": false,
      "source": "logo-designer/playbooks/read-the-field.md",
      "en": [
       "What annoys them about doing it that way?"
@@ -95,7 +95,7 @@
     {
      "id": "proof",
      "field": "proof",
-     "required": true,
+     "required": false,
      "source": "logo-designer/playbooks/read-the-field.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
@@ -105,7 +105,7 @@
     {
      "id": "notReady",
      "field": "notReady",
-     "required": true,
+     "required": false,
      "source": "logo-designer/playbooks/read-the-field.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",

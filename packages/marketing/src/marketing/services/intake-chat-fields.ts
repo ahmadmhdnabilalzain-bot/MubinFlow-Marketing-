@@ -5,7 +5,8 @@
 // sites or a style direction, the assets flag, the confirmed
 // deliverable list), and the problems that stop a hand-over.
 import {
-  MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
+  MARKETING_CHAT_ASKED, MARKETING_INTAKE_FIELDS,
+  type MarketingIntakeChatState,
   type MarketingIntakeScenario,
 } from "@payroll/contract";
 import { marketingPositioningProblems } from "./intake-chat-positioning";
@@ -55,6 +56,7 @@ export function marketingChatScenario(
 export function marketingChatMissing(st: MarketingIntakeChatState):
 string[] {
   const need = [...MARKETING_INTAKE_FIELDS[st.service].required,
+    ...MARKETING_CHAT_ASKED,
     ...marketingIntakeFieldsFor(marketingIntakeSet(st.service),
       st.sector)];
   return need.filter((f) => st.floor[f] === undefined);

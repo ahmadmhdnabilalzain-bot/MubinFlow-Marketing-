@@ -130,6 +130,23 @@ function lineFaults(l: MarketingPositioningLine,
   return out;
 }
 
+// one part of a product: matches "a customer app", rejects "apply"
+const ONE_FEATURE =
+  /\b(app|portal|dashboard|feature|module|reminder|report)s?\b/i;
+// the whole answer: matches "one complete system", rejects "a system"
+const WHOLE =
+  /\b(complete|everything|all.in.one|one (system|place|solution))\b/i;
+
+/** The first difference is the main contrast every opening piece stands
+ * on: against today, and never one part of the product. */
+function mainFaults(first?: MarketingPositioningLine): string[] {
+  if (!first) return [];
+  const { say } = first;
+  const part = ONE_FEATURE.test(say) && !WHOLE.test(say);
+  return CONTRAST.test(say) && !part ? [] : [`"${say}" cannot lead: the `
+    + "first difference is the main contrast with today, not one feature"];
+}
+
 /** Why this positioning cannot be written from yet; [] when it can. */
 export function marketingPositioningFaults(p: MarketingPositioning,
   held: MarketingPositioningHeld = {}): string[] {
@@ -141,6 +158,7 @@ export function marketingPositioningFaults(p: MarketingPositioning,
   }
   const proof = p.proof.map((l) => l.say).join(" ");
   for (const l of p.difference) out.push(...lineFaults(l, proof));
+  out.push(...mainFaults(p.difference[0]));
   if (p.difference.length && !p.difference.some((l) =>
     CONTRAST.test(l.say))) {
     out.push("difference shows no contrast: set it against what the "
