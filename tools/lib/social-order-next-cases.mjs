@@ -29,8 +29,9 @@ const month = { count: 16, firstDay: '2026-12-28' };
 const at = '2026-12-22T08:00:00Z';
 const a = await ports.makeNext('c', 'o', 0, at, [], month);
 const b = await ports.makeNext('c', 'o', 1, at, ['warmer light'], month);
+const past = await ports.makeNext('c', 'o', 16, at, [], month);
 const kept = (id) => fs.existsSync(path.join(base, 'pieces', 'c', 'o',
   `${id}.json`));
 const seen = await ports.senior('c', 'o', b.piece);
-console.log(JSON.stringify({ a, b, asked, kept: [kept('p1'), kept('p2')],
+console.log(JSON.stringify({ a, b, past, asked, kept: [kept('p1'), kept('p2')],
   files: b.piece?.files.length, senior: seen.ok }));

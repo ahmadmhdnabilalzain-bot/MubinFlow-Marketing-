@@ -30,12 +30,18 @@ const recordsIn = (order) => (Array.isArray(order?.records)
 /** A record's file as kept: relative to the order file's folder. */
 const keyOf = (dir, f) => path.relative(dir, path.resolve(f));
 
-/** Marks the latest record of each file that no longer matches it;
+/** A sign-off or a review reads a file; it did not make it. */
+const reads = (rec) => rec.kind === 'sign-off' || rec.kind === 'review';
+
+/** Marks the latest maker of each file that no longer matches it;
  * `remade` holds the files a record not yet filed is about to claim. */
 function markHandEdits(dir, order, remade = new Set()) {
   const latest = new Map();
   for (const rec of recordsIn(order)) {
-    for (const k of Object.keys(rec.fingerprints ?? {})) latest.set(k, rec);
+    for (const k of Object.keys(rec.fingerprints ?? {})) {
+      // a reader takes a file over only when nothing made it
+      if (!reads(rec) || !latest.has(k)) latest.set(k, rec);
+    }
   }
   for (const [k, rec] of latest) {
     if (remade.has(k) || rec.handEdited?.includes(k)
@@ -60,7 +66,8 @@ function stampNew(file, order) {
   const fresh = recordsIn(order).filter((r) => !r.fingerprints
     && Array.isArray(r.files));
   markHandEdits(dir, order,
-    new Set(fresh.flatMap((r) => r.files.map((f) => keyOf(dir, f)))));
+    new Set(fresh.filter((r) => !reads(r))
+      .flatMap((r) => r.files.map((f) => keyOf(dir, f)))));
   for (const r of fresh) {
     refuseSignOff(order, r);
     r.fingerprints = Object.fromEntries(r.files.map((f) =>
