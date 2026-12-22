@@ -12924,6 +12924,20 @@
      "segment": "rules"
     }
    }
+  },
+  {
+   "match": "skills/studio-catalogue/story-2.md",
+   "services": [
+    "social-content"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/studio-catalogue/story.md",
+   "services": [
+    "social-content"
+   ],
+   "byName": true
   }
  ]
 }
