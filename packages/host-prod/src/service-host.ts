@@ -36,12 +36,14 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       if (!first.ok) return first;
       const open = await opened(h, r.client);
       if (!open.ok) return open;
-      const wait = await budgetWait(h, r.client, h.time.ms())
-        ?? await walkBlocked(h, r.client, r.period);
+      const wait = await budgetWait(h, r.client, h.time.ms());
       if (wait) return { ok: false, message: wait };
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
+      // no scope stored: a run placed now could only fail
+      const stuck = await walkBlocked(h, r.client, r.period);
+      if (stuck) return { ok: false, message: stuck };
       const w = await o.runClient({ client: r.client, period: r.period });
       return w.ok ? { ok: true, walk: w.walk }
         : { ok: false, message: w.message };
