@@ -7,6 +7,8 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { pictureFaults } from './lib/site-qa-more.mjs';
+import { readPictures } from './lib/site-qa-read.mjs';
 import { optimisePictures } from './lib/site-images.mjs';
 import { focusScreens } from './lib/site-build/pages/focus.mjs';
 import { panel } from './lib/site-build/pages/panel.mjs';
@@ -19,11 +21,11 @@ const SHOT = 'docs/briefs/site-v3-client/screens/insurance-brokers/'
 const css = fs.readFileSync(new URL('./lib/site-build/pages/product.css',
   import.meta.url), 'utf8');
 
-/** The first column of the heading's ink, in the source's own pixels. */
-async function firstInk(file, box) {
-  const { data, info } = await sharp(file).extract({ left: 0,
-    top: box.top, width: box.left + box.width, height: 90 }).grayscale()
-    .raw().toBuffer({ resolveWithObject: true });
+/** The first column with ink in the crop's heading, in its pixels. */
+async function firstInk(file, width) {
+  const { data, info } = await sharp(file).extract({ left: 0, top: 0,
+    width, height: 90 }).grayscale().raw()
+    .toBuffer({ resolveWithObject: true });
   for (let x = 1; x < info.width; x++) {
     for (let y = 0; y < info.height; y++) {
       const at = y * info.width + x;
@@ -39,7 +41,8 @@ async function built() {
     .toFile(path.join(out, 'fleet.png'));
   const screens = await focusScreens(out,
     { fleet: { src: 'fleet.png', w: 2000, h: 1250 } }, ['fleet']);
-  const body = panel(screens.fleet, 'pp-shot', 'Fleet', { crop: true });
+  const body = panel(screens.fleet, 'pp-shot', 'Fleet', { crop: true,
+    eager: true });
   for (const dir of ['ltr', 'rtl']) {
     fs.writeFileSync(path.join(out, `${dir}.html`), await optimisePictures(
       out, `<!doctype html><html dir="${dir}"><meta name="viewport" `
@@ -77,16 +80,20 @@ test('a phone shows the crop from before its first letter', async () => {
         const x = parseFloat(getComputedStyle(img).objectPosition) / 100;
         return { src: img.currentSrc, cut: (img.naturalWidth * k - w) * x };
       });
-      assert.ok(seen.src.endsWith(focus.src), `${dir}: ${seen.src}`);
+      assert.match(seen.src, /fleet-focus\.webp$/, dir);
       assert.ok(Math.abs(seen.cut) < 1, `${dir}: ${seen.cut} px cut`);
     }
-    const source = path.join(out, 'fleet.png');
+    // the site's own picture gate, at its two widths
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`http://127.0.0.1:${server.address().port}/ltr.html`,
+        { waitUntil: 'load' });
+      assert.deepEqual(pictureFaults(await page.evaluate(readPictures)), [],
+        `${width} px`);
+    }
     const found = await sharp(path.join(out, focus.src)).metadata();
-    const box = { left: 0, top: 0, width: found.width };
-    const ink = await firstInk(path.join(out, focus.src),
-      { ...box, top: 0 });
-    assert.ok(ink >= 8 && ink < found.width / 4, `margin ${ink} of ${
-      source}`);
+    const ink = await firstInk(path.join(out, focus.src), found.width);
+    assert.ok(ink >= 8 && ink < found.width / 4, `margin ${ink}`);
   } finally {
     await browser.close();
     server.close();

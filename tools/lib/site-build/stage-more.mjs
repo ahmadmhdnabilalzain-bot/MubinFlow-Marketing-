@@ -9,16 +9,13 @@ import { joining } from './stage-draw.mjs';
 import { runsOf, shapeOf, spoken } from './stage-shape.mjs';
 import { actionLink, altOf } from './stage.mjs';
 
-/** A screen shown as a near detail: its top start, larger than its
- * frame; a phone gets the screen's own readable crop. The end tag keeps
- * the picture step from wrapping the picture a second time. */
+/** A screen shown large in the stage's frame, whole: no card or column
+ * of it is ever cut. */
 export function detail(s, alt) {
   if (!s) return '';
-  const small = s.focus ? `<source media="(max-width:40rem)" srcset="${
-    s.focus.src}" width="${s.focus.w}" height="${s.focus.h}"></source>` : '';
-  return `<figure class="st-detail"><picture>${small}<img src="${s.src}" `
-    + `width="${s.w}" height="${s.h}" alt="${esc(alt)}" loading="lazy">`
-    + '</picture></figure>';
+  return `<figure class="st-detail"><div class="st-lens"><img src="${s.src
+  }" width="${s.w}" height="${s.h}" alt="${esc(alt)}" loading="lazy">`
+    + '</div></figure>';
 }
 
 const button = (p, i) => actionLink(p.first.groups[i], p, i,

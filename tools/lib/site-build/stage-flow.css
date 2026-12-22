@@ -43,12 +43,9 @@ border:1px solid rgb(174 183 196/.6);
 background:linear-gradient(160deg,#3a4452,#232b36 45%,#10151c);
 box-shadow:0 12px 18px rgb(0 0 0/.34),
 0 50px 90px -24px rgb(0 0 0/.8)}
-.st-detail picture{display:block;aspect-ratio:16/9;overflow:hidden;
-border-radius:8px}
-.st-detail img{display:block;inline-size:132%;max-inline-size:none;
-block-size:auto}
-/* screens read left to right in either direction of the page */
-.st-detail picture{direction:ltr}
+.st-lens{overflow:hidden;border-radius:8px}
+.st-lens picture{display:contents}
+.st-detail img{display:block;inline-size:100%;block-size:auto}
 .st-draw{display:block;inline-size:min(100%,36rem);justify-self:center;
 overflow:visible}
 .st-part path{stroke:rgb(174 183 196/.55);stroke-width:1}
@@ -68,8 +65,6 @@ color:var(--ink)}
 margin-block-start:1.5rem}
 .st-flow .st-stage .acts{margin:1.5rem 0 0}
 .st-flow .st-stage .btn{min-height:56px}
-.st-flow .st-stage .st-detail picture{aspect-ratio:2/1}
-.st-flow .st-stage .st-detail img{inline-size:112%}
 @media(min-width:64rem){
 .st-joined{grid-template-columns:7fr 5fr;column-gap:5vw}
 .st-two{grid-template-columns:1fr 1fr;column-gap:5vw}
@@ -80,8 +75,7 @@ margin-block-start:1.5rem}
 .st-flow>.st-what{padding-block:9rem}
 }
 @media(max-width:40rem){
-.st-detail picture,.st-flow .st-stage .st-detail picture{aspect-ratio:4/3}
-.st-detail img,.st-flow .st-stage .st-detail img{inline-size:100%}
+
 .st-flow>.st-what{padding-block:4.5rem}
 }
 @media(prefers-reduced-motion:no-preference){

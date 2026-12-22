@@ -144,11 +144,14 @@ test('the stand-in copy refuses no product page', () => {
 
 test('a phone gets the readable crop of the screen a scene speaks of', () => {
   const { page, ctx } = setup();
-  ctx.screens['client-claims'].focus = { src: 'assets/c-focus.png', w: 9,
-    h: 7 };
+  // as focusScreens returns a screen: both pictures in WebP too
+  Object.assign(ctx.screens['client-claims'], {
+    webp: [{ src: 'assets/c-full.webp', w: 1600 }],
+    focus: { src: 'assets/c-focus.png', w: 9, h: 7,
+      webp: { src: 'assets/c-focus.webp', w: 9 } } });
   const html = productBody(page, 'en', ctx, linkOf);
-  assert.match(html, /<source media="\(max-width:40rem\)" srcset="assets\/c-/);
-  assert.equal(count(html, '<source '), 1, 'the scene only');
+  assert.match(html, /<source media="\(max-width:40rem\)" [^>]*c-focus\.webp/);
+  assert.equal(count(html, '<source '), 2, 'the scene only');
 });
 
 test('a scene screen comes from its place in the opening', () => {

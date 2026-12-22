@@ -99,8 +99,20 @@ export async function focusBox(file, rtl = false) {
     height };
 }
 
+const HALF = 960;
+
+/** `out/from` as WebP beside itself, `width` wide at most. */
+async function webp(out, from, width, tag) {
+  const src = from.replace(/\.\w+$/, `${tag}.webp`);
+  const info = await sharp(path.join(out, from))
+    .resize({ width, withoutEnlargement: true }).webp()
+    .toFile(path.join(out, src));
+  return { src, w: info.width };
+}
+
 /** `screens` with a `focus` crop on each of `ids`, cut from the screen
- * as filed (`whole`): a trimmed copy reads at another scale. */
+ * as filed (`whole`): a trimmed copy reads at another scale. Both come in
+ * WebP too, as the page writes this picture's sources itself. */
 export async function focusScreens(out, screens, ids, whole = screens) {
   const all = { ...screens };
   for (const id of ids) {
@@ -110,7 +122,10 @@ export async function focusScreens(out, screens, ids, whole = screens) {
     const box = await focusBox(file, /-ar$/.test(id));
     const src = from.replace(/(\.\w+)$/, '-focus.png');
     await sharp(file).extract(box).png().toFile(path.join(out, src));
-    all[id] = { ...all[id], focus: { src, w: box.width, h: box.height } };
+    const full = await webp(out, all[id].src, undefined, '-full');
+    const half = await webp(out, all[id].src, HALF, '-half');
+    all[id] = { ...all[id], webp: [half, full], focus: { src, w: box.width,
+      h: box.height, webp: await webp(out, src, undefined, '') } };
   }
   return all;
 }
