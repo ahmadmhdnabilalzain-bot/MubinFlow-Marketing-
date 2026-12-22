@@ -35,7 +35,8 @@ const DRAW = {
   // apart they stand; with `one` they fly into it, row by row
   systems: (s, p) => ({ component: 'story-systems', props: {
     names: s.systems.map((x) => tv(x.name)),
-    notes: s.systems.map((x) => tv(x.note)),
+    ...(s.systems[0]?.note ? { notes: s.systems.map((x) => tv(x.note)) }
+      : {}),
     ...(s.one ? { one: tv(s.one.name), joinAt: 22 + p.early,
       labels: s.one.rows.map((r) => tv(r.label)),
       values: s.one.rows.map((r) => tv(r.value)) } : {}) } }),

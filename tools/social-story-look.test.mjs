@@ -102,3 +102,28 @@ test('a screen that stands still is refused', () => {
   const moving = Array.from({ length: 20 }, (_v, i) => frame(i * 12));
   assert.equal(longestStill(moving), 0);
 });
+
+const { apart } = await import(
+  '../packages/studio/src/families/story/systems.ts');
+const NAMES = ['Quotation system', 'CRM', 'ERP', 'Payroll', 'Spreadsheets',
+  'Email', 'WhatsApp'];
+
+for (const n of [3, 5, 7]) {
+  test(`${n} separate systems are all shown, none over another`, () => {
+    const systems = NAMES.slice(0, n).map((name) => ({ name }));
+    const beats = merged();
+    beats[0].show = { kind: 'systems', systems };
+    beats[2].show = { ...JOINED, systems };
+    assert.deepEqual(storyFaults({ story: { beats } }), []);
+    assert.ok(systems.every((x) => shownLines(beats[0]).includes(x.name)));
+    const rects = apart(n);
+    assert.equal(rects.length, n);
+    for (const [i, a] of rects.entries()) {
+      assert.ok(a.x >= 65 && a.x + a.w <= 1015 && a.y + a.h <= 1248);
+      for (const b of rects.slice(i + 1)) {
+        assert.ok(a.y + a.h <= b.y || b.y + b.h <= a.y
+          || a.x + a.w <= b.x || b.x + b.w <= a.x);
+      }
+    }
+  });
+}

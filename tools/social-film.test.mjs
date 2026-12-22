@@ -23,7 +23,8 @@ test('a reel and a story go to the render, a post to the picture', () => {
   const x = got.routes;
   assert.equal(x.ok, true);
   assert.deepEqual(x.rendered, ['p2', 'p3']);
-  assert.deepEqual(x.ratios, ['4:5', '9:16', '9:16']);
+  // pieces are made side by side: which asks first is no promise
+  assert.deepEqual([...x.ratios].sort(), ['4:5', '9:16', '9:16']);
   assert.deepEqual(x.films, [null, 'p2.mp4', 'p3.mp4']);
   assert.deepEqual(x.files, [['p1.png'], ['p2.mp4', 'p2.png'],
     ['p3.mp4', 'p3.png']]);

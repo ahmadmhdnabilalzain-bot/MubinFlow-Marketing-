@@ -16,15 +16,20 @@ const short = (x, n) => words(x) > 0 && words(x) <= n;
 
 const KINDS = {
   words: () => [],
-  systems: (s) => [...items(list(s.systems), 3, 6, 'systems', (x) => x?.note),
-    ...bad(list(s.systems).length < 2
-      || list(s.systems).some((x) => !short(x?.name, 3)),
-    'systems: 2 or 3, each with a `name` of 1 to 3 words and a `note`'),
+  // as many as the client has, as far as a phone screen holds them
+  systems: (s) => [...bad(list(s.systems).length < 2
+      || list(s.systems).length > 9
+      || list(s.systems).some((x) => !short(x?.name, 3)
+        || words(x?.note) > 4),
+    'systems: 2 to 9, each with a `name` of 1 to 3 words and, if any, a '
+      + '`note` of 4 at most'),
+    ...bad(list(s.systems).some((x) => x?.note)
+      && list(s.systems).some((x) => !x?.note),
+    'systems: a `note` on every one or on none'),
     ...(s.one ? [...bad(!short(s.one.name, 5), 'one: a `name`'),
-      ...items(list(s.one.rows), 4, 6, 'rows', (r) => r?.value),
-      ...bad(list(s.one.rows).length < list(s.systems).length
-        || list(s.one.rows).some((r) => !short(r?.label, 2)),
-      'one.rows: a row for each system at least, each with a `label`')]
+      ...items(list(s.one.rows), 5, 6, 'rows', (r) => r?.value),
+      ...bad(list(s.one.rows).some((r) => !short(r?.label, 2)),
+      'one.rows: each with a `label` of 1 or 2 words')]
       : [])],
   app: (s) => [...bad(!short(s.title, 3), 'app: a `title` of 1 to 3 words'),
     ...items(list(s.items), 4, 6, 'items', (x) => x),

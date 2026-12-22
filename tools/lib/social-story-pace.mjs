@@ -30,7 +30,7 @@ export function landing(show) {
   return rows[s.kind]?.() ?? [];
 }
 
-const gapOf = (kind, n) => (kind === 'pile' ? 7
+const gapOf = (kind, n) => (['pile', 'systems'].includes(kind) ? 7
   : Math.max(16, Math.ceil(n * 7.5)));
 
 /** One beat: { frames, at (each item's frame), reads } where a read is

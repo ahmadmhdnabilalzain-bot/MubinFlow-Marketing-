@@ -93,7 +93,8 @@ export function shownLines(b) {
       `${r.label}: ${r.value}`), isArabic(s.title) ? '' : 'Example'],
     pile: () => [s.query, ...(s.items ?? [])],
     // the separate ones are seen before they fly together: both are read
-    systems: () => [...(s.systems ?? []).map((x) => `${x.name}: ${x.note}`),
+    systems: () => [...(s.systems ?? []).map((x) =>
+      [x.name, x.note].filter(Boolean).join(': ')),
       ...(s.one ? [s.one.name, ...(s.one.rows ?? []).map((r) =>
         `${r.label}: ${r.value}`)] : [])],
     app: () => [s.title, ...(s.items ?? [])],
