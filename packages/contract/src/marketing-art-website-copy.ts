@@ -31,11 +31,14 @@ const Both = z.strictObject({ en: text(1, 160), ar: text(1, 160) });
 const Line = z.strictObject({ en: text(1, 300), ar: text(1, 300) });
 const Passage = z.strictObject({ en: text(1, 600), ar: text(1, 600) });
 
+/** A length is the writer's aim, never a refusal (4za): the size here
+ * only keeps a whole page out of the field. */
+const Meta = marketingProse(2000);
 const Seo = z.strictObject({
-  titleEn: text(1, 60),
-  descriptionEn: text(1, 160),
-  titleAr: text(1, 60),
-  descriptionAr: text(1, 160),
+  titleEn: Meta,
+  descriptionEn: Meta,
+  titleAr: Meta,
+  descriptionAr: Meta,
 });
 
 /** The client's own legal text is carried whole; a written page is

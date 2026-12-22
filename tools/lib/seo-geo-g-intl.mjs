@@ -109,6 +109,7 @@ const arabicField = (v, ok) => {
 
 export const arabicMetadata = (site) => {
   const ok = brandTokens(site);
+  const makers = makersOf(site);
   return indexable(site).filter((pg) => localeOf(pg) === 'ar')
     .flatMap((pg) => {
       const fields = [['title', pg.p.title],
@@ -118,7 +119,8 @@ export const arabicMetadata = (site) => {
         ...pg.p.imgs.filter((i) => i.alt).map((i) => ['alt', i.alt]),
         ...pg.p.ldAll.filter((n) => typeof n.description === 'string')
           .map((n) => ['JSON-LD description', n.description])];
-      return fields.filter(([, v]) => v && !arabicField(v, ok)).map(
+      return fields.filter(([, v]) => v
+        && !arabicField(without(v, makers), ok)).map(
         ([k, v]) => msg(pg.url, `${k} is not Arabic: "${v.slice(0, 40)}"`));
     });
 };

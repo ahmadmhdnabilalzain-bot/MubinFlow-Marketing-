@@ -902,5 +902,14 @@
    "tools/site-approval.test.mjs"
   ],
   "why": "our site builds on signed documents; live only on his approval"
+ },
+ {
+  "id": "4za",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-build-pages-gates.test.mjs"
+  ],
+  "why": "no length of a title or description refuses a finished site"
  }
 ]

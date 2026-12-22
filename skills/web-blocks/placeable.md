@@ -89,8 +89,8 @@ address.
 - anchors (item 83): descriptive link text
 - orphans (item 84): no orphan pages
 - unique-meta (item 86): unique titles and descriptions
-- meta-lengths (item 87): the title is at most 60 characters, the meta
-  description at most 155; both are present
+- meta-lengths (item 87): the page has a title and a meta description; aim
+  for about 60 and 155 characters
 - broken-links (item 98): no broken links
 - snippets-open (item 15): no opt-out of snippets or AI features
 - stale-stats (item 40): no 2022 or 2023 statistics left standing
