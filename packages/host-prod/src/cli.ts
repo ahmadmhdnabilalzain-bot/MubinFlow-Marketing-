@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseConfig } from "./config";
+import { checkSettings } from "./settings-check";
 // The rest of the host is loaded only by the commands that run it, so
 // `migrate` stays small enough for a 512 MB machine (W-STAGING).
 
@@ -19,6 +20,10 @@ const parsed = parseConfig(JSON.parse(readFileSync(path, "utf8")));
 if (!parsed.ok) { console.error(`configuration: ${parsed.message}`);
   process.exit(2); }
 const config = parsed.config;
+// every setting that is missing, in one message, before anything is taken
+const settings = checkSettings(config, process.env);
+if (!settings.ok) { console.error(settings.message); process.exit(2); }
+if (cmd !== "migrate") console.warn(settings.message);
 // say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
 if (cmd !== "migrate") {
   const { startupCheck } = await import(
@@ -37,9 +42,7 @@ for (const sig of ["SIGINT", "SIGTERM"] as const) {
 if (cmd === "migrate") {
   const { migrateAll } = await import("./migrate");
   const { connectPg } = await import("@payroll/marketing-host-pg");
-  const url = process.env[config.database.urlEnv];
-  if (!url) { console.error(`${config.database.urlEnv} is not set`);
-    process.exit(2); }
+  const url = process.env[config.database.urlEnv]!;
   const db = await connectPg(url, { max: 2 });
   console.log(JSON.stringify(await migrateAll(db,
     { isolation: config.database.isolation })));

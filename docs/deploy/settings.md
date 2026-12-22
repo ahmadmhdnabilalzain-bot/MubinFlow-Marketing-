@@ -1,0 +1,181 @@
+# Settings of the production host
+
+Written from `packages/host-prod/src/settings-list.ts`; change that list,
+not this file. The host prints one message at start naming every setting
+that is not there. Values are never written in the repository, a log or
+a message. Paths are absolute: the commands run in the package's folder.
+Each secret the configuration names adds one optional variable of its
+own (its value); the part that uses it is "not connected" without it.
+
+## Required
+
+- `DATABASE_URL`: address of the PostgreSQL database (or the variable the
+  configuration's database.urlEnv names). Without it: nothing runs.
+
+## Required in production
+
+- `MARKETING_SECRETS_KEY`: master key that seals clients' tokens. Without it:
+  tokens stay in one process and are lost at a restart.
+- `MARKETING_ORDERS_DIR`: folder of the order files (absolute path). Without
+  it: no website order moves; no reminder or close runs.
+- `MF_JOBS_ROOT`: folder of the jobs, where model calls are metered. Without
+  it: no website maker or model door is connected.
+
+## Optional
+
+- `MARKETING_HOST_CONFIG`: the host's configuration file (absolute). Without
+  it: give the file as the command's argument instead.
+- `MARKETING_APP_COMMAND`: command that runs the web app as a child. Without
+  it: no web pages are served, only /health and the clock.
+- `MARKETING_RUNNER`: `off` keeps the runner out of `app`. Without it: the
+  runner runs.
+- `MARKETING_WORKER`: `off` keeps the worker out of `app`. Without it: the
+  worker runs.
+- `CLAUDE_CODE_OAUTH_TOKEN`: sign-in of the claude command every model step
+  spawns (or a sign-in kept in HOME). Without it: every model step fails
+  unless HOME holds a sign-in.
+- `MARKETING_OUTSIDE_TOOLS`: `required`: orders wait for missing tools.
+  Without it: a missing tool fails the step that needs it.
+- `ARABIC_TOOLS_DIR`: folder of LanguageTool; the host starts it. Without it:
+  the host starts no LanguageTool.
+- `ARABIC_TOOLS_PYTHON`: Python of the CAMeL tools. Without it: the Arabic
+  check uses python3, and fails without CAMeL.
+- `CAMELTOOLS_DATA`: CAMeL's data folder. Without it: CAMeL has no data.
+- `LANGUAGETOOL_PORT`: port of LanguageTool on this machine. Without it: 8081.
+- `LANGUAGETOOL_HEAP_MB`: memory limit of LanguageTool. Without it: 768 MB.
+- `MARKETING_BUILDS_DIR`: folder of the built sites. Without it: no live check
+  and no zip delivery.
+- `MARKETING_HOST_IP`: address a live site must point at. Without it: no live
+  check.
+- `MARKETING_BRAND_DIR`: folder of the brand files for the makers. Without it:
+  the makers use each order's own.
+- `MARKETING_MOTION_MAKER`: the motion maker to join. Without it: motion is
+  not offered.
+- `MARKETING_SOCIAL_MODEL`: model of the social content order. Without it:
+  social orders are not made.
+- `MARKETING_SOCIAL_DIR`: folder of the social pictures. Without it: social
+  orders are not made.
+- `MARKETING_SEARCH_OUT`: folder of the search order's reports. Without it:
+  search orders are not made.
+- `MARKETING_SEARCH_CAP_USD`: cap of the search job's model calls. Without it:
+  1.
+- `MARKETING_SEARCH_JOB`: job the search calls are metered under. Without it:
+  INT-search-orders.
+- `MARKETING_ADS_CAP_USD`: cap of the ads maker's calls. Without it: a
+  default.
+- `MARKETING_ADS_READ_CAP_USD`: cap of the ads reader's calls. Without it: a
+  default.
+- `MARKETING_PRICES_FILE`: the price table. Without it: the repository's own
+  table is used.
+- `MARKETING_WORKSPACE_LIMITS`: limits of the site workspace. Without it: the
+  defaults.
+- `MARKETING_WRITING_METHODS`: writing methods switched on. Without it: the
+  defaults.
+- `MARKETING_VIDEO_INFLIGHT`: video renders at once. Without it: the default.
+- `MARKETING_ZIPS_DIR`: folder of the delivery zips. Without it: under the run
+  folder.
+- `MARKETING_OWNER_REPLY_DAYS`: days the owner has to reply to support.
+  Without it: the default.
+- `SUPPORT_FORWARD_TO`: where support entries are forwarded. Without it:
+  nothing is forwarded.
+- `VAPID_PUBLIC_KEY`: web push key. Without it: push is off.
+- `VAPID_PRIVATE_KEY`: web push key. Without it: push is off.
+- `VAPID_SUBJECT`: web push contact (https or mailto). Without it: push is
+  off.
+- `MAIL_PROVIDER`: `microsoft` sends by Microsoft Graph. Without it: the
+  provider of MAIL_PROVIDER_URL is used.
+- `MAIL_PROVIDER_URL`: https address mail is posted to. Without it: mail stays
+  queued.
+- `MAIL_FROM`: who the client's mail is from. Without it: mail stays queued.
+- `MICROSOFT_MAIL_LINKED`: `yes` once the mailbox is linked. Without it:
+  Microsoft mail stays queued.
+- `REFRAME_PYTHON`: Python with OpenCV. Without it: no video reframe.
+- `CAPTIONS_PYTHON`: Python with the captions packages. Without it: no
+  captions.
+- `MARKETING_BPY_PYTHON`: Python with Blender's bpy. Without it: no video
+  final.
+- `MUBINFLOW_BPY_PYTHON`: older name of MARKETING_BPY_PYTHON. Without it: the
+  newer name is read.
+- `MARKETING_SITE_CHROMIUM`: Chromium of the site checks. Without it:
+  Playwright's own.
+- `MARKETING_STUDIO_CHROMIUM`: Chromium of the studio. Without it:
+  Playwright's own.
+- `CHROME_PATH`: Chromium that Lighthouse drives. Without it: no vitals gate.
+- `LIGHTHOUSE_BIN`: the Lighthouse command. Without it: no vitals gate.
+- `RERANK_PYTHON`: Python of the knowledge reranker. Without it: searches keep
+  word order only.
+- `MARKETING_HOST`: `prod` makes the web app use this host (set for the child
+  by `app`). Without it: the file host.
+- `MARKETING_RUN_FOLDER`: run folder of the web app's file host. Without it:
+  not used on the production host.
+- `MARKETING_SERVICE_FOLDER`: folder of the service's files. Without it: the
+  run folder.
+- `MARKETING_REPO_ROOT`: where the repository is. Without it: found from the
+  app.
+- `MF_REPO_ROOT`: the same, for asset rights. Without it: found from the app.
+- `APP_ORIGIN`: public address of the app, for links. Without it: links point
+  at localhost; no support link.
+- `MARKETING_BASE_PATH`: path the app is served under. Without it: /marketing.
+- `NEXT_PUBLIC_BASE_PATH`: the same, fixed when the app is built. Without it:
+  /marketing.
+- `SUPABASE_URL`: sign-in provider's address. Without it: nobody can sign in.
+- `SUPABASE_ANON_KEY`: sign-in provider's publishable key. Without it: nobody
+  can sign in.
+- `MARKETING_OWNER_EMAILS`: who sees the owner pages. Without it: nobody.
+- `MARKETING_OPERATOR_EMAILS`: who sees the operator pages. Without it:
+  nobody.
+- `MARKETING_OPERATOR_CLIENT`: the operator's own client id. Without it: a
+  default.
+- `MARKETING_OPERATIONS_EMAIL`: invited to a client's host accounts. Without
+  it: no address is named to the client.
+- `MARKETING_OWNER_JOBS`: the owner's job list file. Without it: the run
+  folder.
+- `MARKETING_PAYMENTS`: switches payments on. Without it: no payment is taken.
+- `MARKETING_PAY_HOLDER`: name the payments are taken in. Without it: no
+  checkout.
+- `MARKETING_STRIPE_KEY_REF`: name of the Stripe key's secret. Without it: no
+  checkout.
+- `MARKETING_STRIPE_WEBHOOK_REF`: name of the webhook's secret. Without it: no
+  payment is verified.
+- `MARKETING_PAY_SECRET`: secret of the scripted payment (test). Without it: a
+  test value.
+- `MARKETING_SIGNUP`: `scripted` sign-up (test). Without it: the real one.
+- `MARKETING_SIGNUP_DEMO_TIERS`: demo tiers (test). Without it: real tiers.
+- `MARKETING_AUTH`: `scripted` sign-in, refused in production. Without it: the
+  real sign-in.
+- `MARKETING_DEV_SIGNIN`: development sign-in, refused in production. Without
+  it: off.
+- `MARKETING_CHAT_MODEL`: model of the intake chat. Without it: the default.
+- `MARKETING_CHAT_STANDIN`: stand-in chat (development). Without it: off.
+- `MARKETING_SCENE_STANDIN`: stand-in scene (development). Without it: off.
+- `MARKETING_ADS_FIXTURE`: recorded ads door, refused in production. Without
+  it: off.
+- `MARKETING_OWNER_FIXTURE`: owner page fixture (development). Without it:
+  off.
+- `MARKETING_CONNECT`: `scripted` connections (test). Without it: the real
+  ones.
+- `MARKETING_LIMITS`: `memory` rate limits for one process. Without it: limits
+  are kept in the database.
+- `MARKETING_TRUSTED_HOPS`: proxies in front of the app. Without it: none
+  trusted.
+- `MARKETING_STAGING_HOSTS`: hosts a private preview may live on. Without it:
+  no preview link is accepted.
+- `MARKETING_PREVIEW_FOLDER`: folder of preview files. Without it: no
+  previews.
+- `MARKETING_PREVIEW_KEY`: key that signs preview links. Without it: no
+  previews.
+- `MARKETING_MODEL_FOLDER`: folder of 3D models shown. Without it: none shown.
+- `MARKETING_TUNE_FOLDER`: folder of tuning pages. Without it: none shown.
+- `MARKETING_ASSISTED_SHOTS`: folder of assisted set-up shots. Without it: a
+  default.
+- `MARKETING_CHROMIUM`: Chromium of the assisted set-up. Without it:
+  Playwright's own.
+- `MARKETING_SITE_HOST_IP`: address of the site host. Without it: not named.
+- `MARKETING_SITE_HOST_CNAME`: name of the site host. Without it: not named.
+- `MARKETING_INVOICE_CONTACT`: contact printed on invoices. Without it: no
+  contact line.
+- `MARKETING_PUSH_FILE`: push devices file (file host). Without it: in memory.
+- `MARKETING_HEALTH`: what the health page shows. Without it: quiet.
+- `MARKETING_MAINTENANCE_RETRY_SECONDS`: retry hint in maintenance. Without
+  it: a default.
+- `MF_VISUAL_EVIDENCE`: where visual evidence is read. Without it: a default.
