@@ -20,6 +20,10 @@ import type { SessionEvent, SessionTool } from "./types";
 const AGENT = "marketing-strategist";
 const DAY_CHARS = 10;
 const FINDINGS_ASKED = 20;
+// more than asked is cut, never a reason to lose the whole research
+const FINDINGS_KEPT = 40;
+const NAMES_KEPT = 20;
+const NAME_CHARS = 120;
 const str = { type: "string" };
 const obj = (properties: object, required: string[]) =>
   ({ type: "object", required, properties });
@@ -67,12 +71,17 @@ const bare = (url: string) => url.endsWith("/") ? url.slice(0, -1) : url;
 /** The submitted findings that hold: shaped, and on a page really seen. */
 function kept(raw: z.infer<typeof Submitted>["findings"], seen: string,
   readAt: string) {
-  return raw.flatMap((f) => {
+  return raw.slice(0, FINDINGS_KEPT).flatMap((f) => {
     const p = MarketingPositioningFinding.safeParse({ ...f, readAt });
     return p.success && seen.includes(bare(p.data.url))
       ? [p.data] : [];
   });
 }
+
+/** The private names, cut to what the record holds. */
+const namesKept = (names: string[]) => names
+  .map((n) => n.trim().slice(0, NAME_CHARS)).filter(Boolean)
+  .slice(0, NAMES_KEPT);
 
 /** The research step of the intake chat over a model session. */
 export function runnerPositioningResearch(cfg: IntakeAgentsConfig,
@@ -91,7 +100,7 @@ export function runnerPositioningResearch(cfg: IntakeAgentsConfig,
         emit: (e) => { events.push(e); }, call: async () => undefined });
     if (!r.value) throw new Error(r.error ?? "no research");
     return { at, findings: kept(r.value.findings, seenBy(events), at),
-      names: r.value.names ?? [] };
+      names: namesKept(r.value.names ?? []) };
   };
 }
 

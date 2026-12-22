@@ -51,7 +51,8 @@ function ownWords(s: string): string[] {
 /** What shows that a line sets the client against today: matches
  * "one system instead of three", rejects "quotes, CRM and HR". */
 const CONTRAST = new RegExp("\\b(instead|without|no longer|rather than|"
-  + "than|no more|no need|not \\w+ separate|in one|one (system|place|"
+  + "than|no more|no need|(have|has) no|today|not \\w+ separate|"
+  + "in one|one (system|place|"
   + "screen|team|visit|call|number|invoice|message|record)|same (day|"
   + "system|record|place)|before|unlike|saves?|less|fewer|never|once|"
   + "so (that )?(you|they|the)|because|only when)\\b", "i");

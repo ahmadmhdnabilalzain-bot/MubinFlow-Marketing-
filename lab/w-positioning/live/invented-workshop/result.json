@@ -1,0 +1,64 @@
+{
+ "stopped": "positioning stands and is read back",
+ "ready": true,
+ "problems": [],
+ "followedUp": [
+  "buyer"
+ ],
+ "notices": [
+  "the answer to buyer is too general to write from. Ask ONE friendly follow-up in `say`, with two or three suggested answers for this trade taken from `research`, and say the client may simply pick one or say it in their own words. Never refuse, never insist. If they cannot say, you propose it from the research and they confirm it with the brief."
+ ],
+ "answers": {
+  "offer": "Car repair workshop in Sharjah: servicing, brakes and air conditioning.",
+  "contact": "Abu Sami, the owner. Contact on WhatsApp, on the number he is messaging from.",
+  "goal": "Enquiries: more people calling.",
+  "buyer": "Mostly anyone with a car; they decide themselves.",
+  "audience": "Drivers who want a clear price before work starts; mostly in Sharjah; the client thinks they use Instagram.",
+  "whyUs": "We send a WhatsApp photo of the broken part with the price before we change it, and wait for the customer's OK.",
+  "today": "Before coming to us they go to other garages (the client thinks).",
+  "annoys": "They don't like surprise bills.",
+  "proof": "We can show part photos.",
+  "notReady": "Nothing: all is ready.",
+  "feel": "Warm, helpful and community-minded: people in the workshop.",
+  "channels": "Instagram. No page yet, so no handle.",
+  "cadence": "Three posts a month; photos from the workshop; the client asks us to suggest the rest.",
+  "language": "English and Arabic.",
+  "community": "Abu Sami, the owner, answers the messages himself, in the daytime while the workshop is open.",
+  "approvals": "Abu Sami approves the posts, usually the same day.",
+  "launch": "First post in January 2027.",
+  "access": "Abu Sami will create the Instagram page with his own number and add us as a partner. Nobody else looks after it, only him."
+ },
+ "positioning": {
+  "buyer": {
+   "who": "Car owners, mostly in Sharjah; the most wanted are drivers who want a clear price before work starts",
+   "decides": "The driver decides on the repair",
+   "wants": "A clear price before any work starts",
+   "source": "client: Drivers who want a clear price before work starts; mostly in Sharjah; the client thinks they use Instagram."
+  },
+  "today": [
+   {
+    "say": "They go to other garages (the owner's belief).",
+    "source": "client: Before coming to us they go to other garages (the client thinks)."
+   }
+  ],
+  "cost": [
+   {
+    "say": "They get surprise bills, which they don't like.",
+    "source": "client: They don't like surprise bills."
+   }
+  ],
+  "difference": [
+   {
+    "say": "You see a photo of the broken part and its price on WhatsApp, and we change it only after your OK, so you know the cost before the work is done.",
+    "source": "client: We send a WhatsApp photo of the broken part with the price before we change it, and wait for the customer's OK."
+   }
+  ],
+  "proof": [
+   {
+    "say": "Photos of broken parts from the workshop's jobs.",
+    "source": "client: We can show part photos."
+   }
+  ],
+  "notYet": []
+ }
+}

@@ -48,6 +48,15 @@ describe("the positioning research", () => {
       expect(seen[0]!.system).toMatch(/United Arab Emirates only/);
     });
 
+  it("cuts too many names, never losing the research", async () => {
+    const names = Array.from({ length: 30 }, (_, n) => `Rival ${n}`);
+    const research = runnerPositioningResearch(cfg({ run: async (r) => {
+      await r.dispatch("findings", { findings: [], names });
+      return END;
+    } }));
+    expect((await research(ASKED)).names).toHaveLength(20);
+  });
+
   it("fails loudly when the seat hands nothing back", async () => {
     const research = runnerPositioningResearch(cfg({ run: async () => END }));
     await expect(research(ASKED)).rejects.toThrow(/no answer/);

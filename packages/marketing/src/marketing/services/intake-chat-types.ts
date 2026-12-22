@@ -58,7 +58,7 @@ export type MarketingIntakeReviewerInput = {
   directionPicked: string | undefined;
   assetsMissing: MarketingIntakeChatState["assetsMissing"];
   deliverables: string[];
-  positioning: MarketingIntakeChatState["positioning"];
+  positioning?: MarketingIntakeChatState["positioning"];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
