@@ -185,8 +185,8 @@ const Take = Beat.extend({
   with: z.array(z.enum(["speaker", "place", "guest"])).optional(),
   endsOn: z.enum(["plate", "speaker"]).optional(),
   extends: z.boolean().optional() });
-const Film = z.object({ shots: z.array(Take).min(1).max(12).optional(),
-  script: z.array(z.union([z.string().min(1), Beat])).min(1).max(12)
+const Film = z.object({ shots: z.array(Take).min(1).optional(),
+  script: z.array(z.union([z.string().min(1), Beat])).min(1)
     .optional(), seconds: z.number().optional(),
 shape: z.string().optional(), length: z.number().optional(),
 beats: z.array(z.object({ beat: z.string(), shots: z.array(z.string()),
@@ -212,21 +212,25 @@ const DCopy = z.object({ headline: z.string().min(1),
 // keys of a language not asked for are dropped by the object itself
 const inEach = <T extends z.ZodType>(langs: Lang[], t: T) => z.object(
   Object.fromEntries(langs.map((l) => [l, t])) as Record<Lang, T>);
+// the platform's own maxima (Instagram: 20 pictures, 30 hashtags)
+const MOST_SLIDES = 20;
+const MOST_HASHTAGS = 30;
 const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   shape: z.enum(["4:5", "1:1"]).optional(),
   copy: inEach(langs, DCopy), look: z.string().optional(),
   overlay: z.array(z.object({ layer: z.string(), anchor: z.string(),
-    size: z.number().optional() })).max(4).optional(),
+    size: z.number().optional() })).optional(),
   trend: z.object({ format: z.enum(["caption", "grid"]),
     reply: inEach(langs, z.string()).optional(),
     labels: inEach(langs, z.array(z.string())).optional(),
     allowNames: z.array(z.string()).optional() }).optional(),
-  sizes: z.array(z.string()).max(6).optional(),
-  slides: z.array(inEach(langs, DCopy)).min(1).max(9)
+  sizes: z.array(z.string()).optional(),
+  // with its cover, a carousel holds what the platforms take
+  slides: z.array(inEach(langs, DCopy)).min(1).max(MOST_SLIDES - 1)
     .optional(),
-  variants: z.object({ hooks: z.array(lineOf(langs)).max(6),
-    ctas: z.array(lineOf(langs)).max(4),
-    families: z.array(z.string()).max(3).optional() }).optional(),
+  variants: z.object({ hooks: z.array(lineOf(langs)),
+    ctas: z.array(lineOf(langs)),
+    families: z.array(z.string()).optional() }).optional(),
   loop: z.object({ line: lineOf(langs), accentWords: z.unknown().optional() })
     .optional(),
   people: z.object({ dress: z.string().optional() }).optional(),
@@ -236,7 +240,7 @@ const pieceOf = (langs: Lang[]) => z.object({
   platform: z.string().min(1), day: z.string().regex(
   /^\d{4}-\d{2}-\d{2}$/), picture: z.string().min(5),
 caption: inEach(langs, z.string().min(1)),
-hashtags: z.array(z.string().min(2)).max(10).optional(),
+hashtags: z.array(z.string().min(2)).max(MOST_HASHTAGS).optional(),
 motion: Motion.optional(), film: Film.optional(),
 shape: z.string().min(1).optional(),
 adScript: z.record(z.string(), z.unknown()).optional(),
@@ -257,9 +261,9 @@ applied: Applied.optional(), design: designOf(langs).optional() })
         + "`motion` or `film`" });
   });
 const piecesOf = (langs: Lang[]) => z.object({
-  pieces: z.array(pieceOf(langs)).min(1).max(30) });
+  pieces: z.array(pieceOf(langs)).min(1) });
 const Verdict = z.object({ verdict: z.enum(["approve", "return"]),
-  reasons: z.array(z.string()).max(6) });
+  reasons: z.array(z.string()) });
 
 const FORMAL = { en: "English",
   ar: "formal Modern Standard Arabic" };
