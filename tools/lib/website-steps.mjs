@@ -26,7 +26,7 @@ export const judgeStep = async (ctx) => (await import(
 import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
   from './arabic-headlines.mjs';
 import { conceptOf } from './website-makers.mjs';
-import { inStep } from './generation-lift.mjs';
+import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 
@@ -125,7 +125,7 @@ export async function runBound(step, ctx) {
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);
   // the owner's lift of the review hold reaches this step's generations
-  const made = await inStep({ order: String(order.orderId ?? ''),
+  const made = await inStep({ order: orderIdOf(order, file),
     artifact: step, runsDir: path.join(path.dirname(file), 'lifts') },
   () => make({ step, order, file, jobNumber, limits: limitsOf(order),
     guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) }));

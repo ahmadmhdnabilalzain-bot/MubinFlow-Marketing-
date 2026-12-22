@@ -45,9 +45,8 @@ test('a run that stopped later uses its paid words again', async () => {
   const make = async () => { paid += 1; return [paid]; };
   assert.deepEqual(await keptAnswer(file, { a: 1 }, make), [1]);
   assert.deepEqual(await keptAnswer(file, { a: 1 }, make), [1]);
-  assert.deepEqual(await keptAnswer(file, { a: 1 }, make), [1]);
   assert.deepEqual(await keptAnswer(file, { a: 1 }, make), [2],
-    'an answer that never passes is not kept for ever');
+    'the third and last try of a job asks for new words');
   assert.deepEqual(await keptAnswer(file, { a: 2 }, make), [3],
     'a new question is asked');
 });

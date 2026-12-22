@@ -43,15 +43,22 @@ export async function openRun({ records, folder, say, wiring = {},
     state: () => records.get('social-order', `${C}/${O}`) };
 }
 
-/** A run a person starts now does not sit out the job's own retry wait. */
+/** A run a person starts now does not sit out a retry wait: the order's
+ * own, and those of its videos and changes. True when one was cleared. */
 export async function clearWait(records, name = `social-order:${O}`) {
   const key = `${C}/${name}`;
-  const was = await records.get('job-state', key);
-  if (!was?.nextTryAt && was?.state !== 'gave-up') return false;
-  const { nextTryAt: _wait, doneSlot: _done, ...rest } = was;
-  await records.put('job-state', key, { ...rest, failures: 0,
-    state: 'retrying' });
-  return true;
+  const rows = await records.list('job-state', key);
+  let cleared = false;
+  for (const { key: at, value: was } of rows) {
+    // "order-1" is not "order-10": the name ends, or a part follows
+    if (at !== key && !at.startsWith(`${key}:`)) continue;
+    if (!was?.nextTryAt && was?.state !== 'gave-up') continue;
+    const { nextTryAt: _wait, doneSlot: _done, ...rest } = was;
+    await records.put('job-state', at, { ...rest, failures: 0,
+      state: 'retrying' });
+    cleared = true;
+  }
+  return cleared;
 }
 
 export const shape = (p) => `${p.id} ${p.form} ${p.status}`

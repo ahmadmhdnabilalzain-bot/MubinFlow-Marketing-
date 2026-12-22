@@ -42,6 +42,16 @@ export function parseDoc(text) {
   try { return m ? JSON.parse(m[0]) : null; } catch { return null; }
 }
 
+/** Every line of copy has a place: one left out of a frame's stack
+ * would be lost without a word, in English and in Arabic. */
+export function unplaced(doc, frames) {
+  return doc.frames.flatMap((f, i) => [['body', 'support'],
+    ['kicker', 'kicker']].filter(([key, slot]) =>
+    ['en', 'ar'].some((l) => frames[i][l]?.[key]?.trim())
+      && !f.text.stack.some((x) => x.slot === slot)).map(([key, slot]) =>
+    `frames[${i}] leaves out the ${key}: add a ${slot} line to its stack`));
+}
+
 /** Draws `doc` in both languages into `tmp`; the faults, in words. */
 async function drawAll(t, doc, k, tmp) {
   const faults = [], files = [];
@@ -63,6 +73,8 @@ async function tryDoc(t, doc, k) {
   const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
     .length, height: k.height, screens: k.screens, photo: true });
   if (why.length) return { faults: why };
+  const lost = unplaced(doc, framesOf(k.w.design));
+  if (lost.length) return { faults: lost };
   const tmp = fs.mkdtempSync(path.join(k.dir, `${k.id}-draw-`));
   try {
     const r = await drawAll(t, doc, k, tmp);

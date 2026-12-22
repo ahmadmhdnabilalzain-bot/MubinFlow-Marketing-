@@ -25,7 +25,7 @@ import { designReasons, finishPost }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
-import { monthWriter, nextSeam } from './social-order-next.mjs';
+import { monthWriter, nextSeam, ofItsPiece } from './social-order-next.mjs';
 import { socialMemory } from './social-order-memory.mjs';
 import { inTerms } from './social-order-terms.mjs';
 import { gateCopy, postingDays, writeBrief }
@@ -255,7 +255,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     .map(([k, f]) => [k, (c, o, ...a) => withUsage({ job: jobOf(o),
       order: o, service: 'social-content', root: jobsRoot, spend },
     () => f(c, o, ...a))]));
-  return asJob({
+  return asJob(ofItsPiece({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
     // the order form's door for a client's own file (pu-file-door)
@@ -393,5 +393,5 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(
         'sha256').update(z.zip).digest('hex'), bytes: z.zip.length };
     },
-  });
+  }, forPiece));
 }

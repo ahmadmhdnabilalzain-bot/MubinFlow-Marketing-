@@ -11,8 +11,11 @@ const DESIGNED = new Set(['post', 'carousel']);
 /** With a designer at work, the writer names no family: it gives the
  * words, and the piece is laid out for this order. */
 export function leftToDesigner(w) {
-  if (!DESIGNED.has(w.kind) || !w.design?.family) return w;
-  const { family: _held, ...design } = w.design;
+  if (!w.design) return w;
+  // only a post or a carousel is laid out: stray design is dropped
+  if (!DESIGNED.has(w.kind)) return { ...w, design: undefined };
+  // any old layout option would send the piece past the designer
+  const { family: _f, trend: _t, variants: _v, ...design } = w.design;
   return { ...w, design };
 }
 

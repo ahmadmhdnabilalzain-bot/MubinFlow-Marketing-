@@ -58,12 +58,13 @@ export function inTerms(agents) {
       passed(b, await agents.revise(b, w, ...rest)) } : {}) };
 }
 
-const USES = 2;
+// once: the job stops after three tries, and one must ask for new words
+const USES = 1;
 const keyOf = (asked) => createHash('sha256')
   .update(JSON.stringify(asked)).digest('hex').slice(0, 16);
 
 /** `make()`, or its answer kept from a run that stopped later on: words
- * already paid for are used again, twice at most, so an answer that can
+ * already paid for are used again, once, so an answer that can
  * never pass is not kept for ever. `asked` is all it depends on. */
 export async function keptAnswer(file, asked, make) {
   const key = keyOf(asked);
