@@ -1,7 +1,7 @@
 // The answer block under every H1 and H2 (LEDGER 4tc, item 21), as a
 // check on a writer's output: Markdown (# and ##) or HTML (h1, h2). The
 // same 40 to 60 words the site gate `bluf` enforces on a built page.
-import { readSeoPage, words } from './seo-geo-page.mjs';
+import { opensQuestions, readSeoPage, words } from './seo-geo-page.mjs';
 import { isSignedScreen } from './signed-screen.mjs';
 
 export const BLOCK = [40, 60];
@@ -53,6 +53,7 @@ function htmlFaults(html, exempt, signed) {
     if (i === 0 && home && isSignedScreen(all, signed)) return [];
     if (exempt && i === 0 && h.level === 1 && h.answer !== null
       && isFirstScreen(h.text, h.answer)) return [];
+    if (opensQuestions(h)) return [];
     const label = `h${h.level} "${h.text.slice(0, 40)}"`;
     if (h.answer === null) return [fault(label, null)];
     const n = words(h.answer);

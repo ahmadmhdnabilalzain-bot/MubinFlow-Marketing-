@@ -4,10 +4,15 @@
 import { slug } from './slug.mjs';
 import { esc } from '../html.mjs';
 import { wordsOf } from './words-of.mjs';
+import { said } from '../ui-words.mjs';
+import { urlOf } from '../inputs.mjs';
 
 /** The server writes the subject above the message, so the box takes
  * that much less than the form handler's 2000. */
 export const MESSAGE_MAX = 1900;
+
+const navLabel = (page, lang) => (lang === 'en' ? page.name
+  : page.copy.seo.titleAr.split(/\s+[|–—-]\s+|[:،]\s/)[0].trim());
 
 export const contactFaults = (page, ctx) => (ctx.contactForm ? [] : [
   `website-copy holds no contactForm: page "${page.name}" cannot be built`]);
@@ -31,23 +36,57 @@ function subject(w, lang, groups) {
       ['demo', 'enquiry'].map((k) => [k, w[k][lang]]))}\n</div>`;
 }
 
+/** What is said beside each field that is wrong. Where a line has no
+ * approved Arabic yet, the field's own approved words stand in. */
+export function fieldErrors(w, lang, words) {
+  const need = words[lang].required;
+  return { name: said(words, lang, 'wrongName') ?? need,
+    email: said(words, lang, 'wrongEmail')
+      ?? `${need}: ${w.email[lang]}`,
+    message: said(words, lang, 'wrongMessage') ?? need,
+    consent: said(words, lang, 'wrongConsent') ?? need };
+}
+
+const PHRASE = (name) => new RegExp(`(?:the )?${name.replace(
+  /[.*+?^${}()|[\]\\]/g, '\\$&')}(?: (?:page|notice|policy))?`, 'i');
+
+/** The consent words with the Privacy page's own name in them a link to
+ * it; where they do not name it, the link follows them. */
+export function consentWords(w, lang, ctx) {
+  const words = esc(w.consent[lang]);
+  const page = ctx.pages.find((p) => p.legal
+    && /privacy/i.test(`${p.key} ${p.name}`));
+  if (!page) return words;
+  const name = lang === 'en' ? page.name : navLabel(page, lang);
+  const link = (text) => `<a href="${urlOf(page.files[lang]
+    ?? page.files.en)}">${text}</a>`;
+  return PHRASE(esc(name)).test(words)
+    ? words.replace(PHRASE(esc(name)), link)
+    : `${words} ${link(esc(name))}`;
+}
+
 function form(w, lang, ctx) {
   const id = ctx.formKey;
   const state = (k) => `<p class="ct-state" data-state="${k}" hidden>${
     esc(w[k][lang])}</p>`;
+  const wrong = fieldErrors(w, lang, ctx.words);
+  const error = (k) => `<p class="ct-err" id="e-${k}" hidden>${
+    esc(wrong[k])}</p>\n`;
   return `<form id="contact" class="ct-form" action="/api/forms/${id}" `
     + `method="post" data-handler="site-forms" data-mf-block="contact-form" `
     + `data-form="${id}" data-lang="${lang}">\n${
-      input('name', w.name[lang], 'text', 'name')}\n${
-      input('email', w.email[lang], 'email', 'email')}\n${
+      input('name', w.name[lang], 'text', 'name')}\n${error('name')}${
+      input('email', w.email[lang], 'email', 'email')}\n${error('email')}${
       subject(w, lang, ctx.first.groups)}\n`
     + `<label for="f-message">${esc(w.message[lang])}</label>\n<textarea `
     + `id="f-message" name="message" rows="5" required maxlength="${
       MESSAGE_MAX}">`
     // the box is drawn beside its input, which fills the whole target
-    + '</textarea>\n<label class="ct-consent"><span class="ct-box">'
+    + `</textarea>\n${error('message')}<label class="ct-consent">`
+    + '<span class="ct-box">'
     + '<input type="checkbox" name="consent" value="yes" required><i></i>'
-    + `</span> <span>${esc(w.consent[lang])}</span></label>\n`
+    + `</span> <span>${consentWords(w, lang, ctx)}</span></label>\n${
+      error('consent')}`
     // a field no person sees; a filled one is a machine
     + '<input class="ct-trap" name="website" tabindex="-1" '
     + 'autocomplete="off" aria-hidden="true">\n'

@@ -16,14 +16,32 @@
   }
   const show = (state) => form.querySelectorAll('[data-state]')
     .forEach((p) => { p.hidden = p.dataset.state !== state; });
-  const mark = () => {
-    const bad = [...form.querySelectorAll('[required]')]
-      .filter((f) => !f.validity.valid);
-    form.querySelectorAll('[required]').forEach((f) => f
-      .setAttribute('aria-invalid', String(bad.includes(f))));
-    if (bad.length) bad[0].focus();
-    return bad.length === 0;
+  const needed = [...form.querySelectorAll('[required]')];
+  // spaces alone are no name and no message
+  const wrong = (f) => !f.validity.valid
+    || (f.type !== 'checkbox' && !f.value.trim());
+  // each field's own words stand beside it and are read with it
+  const say = (f, bad) => {
+    const note = form.querySelector(`#e-${f.name}`);
+    f.setAttribute('aria-invalid', String(bad));
+    if (bad) f.setAttribute('aria-describedby', note.id);
+    else f.removeAttribute('aria-describedby');
+    note.hidden = !bad;
   };
+  const mark = () => {
+    needed.forEach((f) => say(f, wrong(f)));
+    const first = needed.find(wrong);
+    first?.focus();
+    return !first;
+  };
+  // a mended field loses its words at once
+  const mended = (e) => {
+    const f = e.target;
+    if (needed.includes(f) && f.getAttribute('aria-invalid') === 'true'
+      && !wrong(f)) say(f, false);
+  };
+  form.addEventListener('input', mended);
+  form.addEventListener('change', mended);
   form.noValidate = true;
   const post = () => fetch(form.action, { method: 'POST',
     body: new URLSearchParams({ ...Object.fromEntries(new FormData(form)),
@@ -40,11 +58,12 @@
   }, () => false);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!mark()) return show('invalid');
+    show(null);
+    if (!mark()) return;
     const button = form.querySelector('button');
     button.disabled = true;
     const ok = await deliver();
     button.disabled = ok;
-    return show(ok ? 'success' : 'failed');
+    show(ok ? 'success' : 'failed');
   });
 })();

@@ -120,7 +120,9 @@ export function headTags(spec, pg) {
     spec.brand ?? spec.org.name], ['og:locale', loc],
   ['og:url', abs(spec, pg.path)], ['og:title', pg.title],
   ['og:description', pg.description], ...(img ? [['og:image', img]] : []),
-  ...(img && pg.imageAlt ? [['og:image:alt', pg.imageAlt]] : [])]
+  ...(img && pg.imageAlt ? [['og:image:alt', pg.imageAlt]] : []),
+  ...(img && pg.imageSize ? [['og:image:width', pg.imageSize[0]],
+    ['og:image:height', pg.imageSize[1]]] : [])]
     .map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`);
   const tw = [['twitter:card', 'summary_large_image'],
     ['twitter:title', pg.title], ['twitter:description', pg.description],
