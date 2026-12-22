@@ -73,9 +73,13 @@ test('composed sections keep every word, one paragraph each', () => {
   assert.doesNotMatch(/<svg[\s\S]*<\/svg>/.exec(html)[0], /<text/);
 });
 
-test('a detail carries a phone crop the picture step leaves alone', () => {
+test('a section’s screen is shown whole, never cropped', () => {
   const html = detail({ ...screens.desk, focus: screens.shop }, 'A');
-  assert.match(html, /<source[^>]*><\/source><img/);
+  assert.match(html, /<img src="d\.png"/);
+  const css = fs.readFileSync(new URL('./lib/site-build/stage-flow.css',
+    import.meta.url), 'utf8');
+  assert.match(css, /\.st-detail img\{[^}]*inline-size:100%/);
+  assert.doesNotMatch(css, /st-lens[^{]*\{[^}]*aspect-ratio/);
 });
 
 test('motion sits behind the reader’s choice; no columns', () => {
