@@ -1,7 +1,6 @@
 // The floor-guidelines step as a maker (LEDGER 4mj, 4kg): its preflight
-// is free and prints the worst case of the live run; the maker refuses
-// when that is above the cap it was given, and only a live maker whose
-// worst case fits the cap runs the paid step. Nothing here is a model
+// is free and prints the worst case of the live run, which stops nothing
+// (4ys); only a live maker runs the paid step. Nothing here is a model
 // call: the CLI's own gate does its calls through the metered door.
 import { spawn } from 'node:child_process';
 import path from 'node:path';

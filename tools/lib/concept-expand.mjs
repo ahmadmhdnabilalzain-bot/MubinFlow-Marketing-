@@ -18,7 +18,6 @@ import { groundFacts } from './concept-facts-ground.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const cut = (s, n) => (s.length > n ? s.slice(0, n).trim() : s);
 
 /** How many concepts the order's document holds: one on the card path,
  * else the loop's eight written and five approved. */
@@ -38,9 +37,6 @@ export function pickedCard(order) {
   return found.filled;
 }
 
-/** A concept names at most this many screens (the contract). */
-const SCREENS_MAX = 6;
-
 /** The registered screens of the products the pick allows no invented
  * figures for: [] when the order holds none. */
 export function figureScreens(order) {
@@ -54,9 +50,8 @@ function screensFor(order, card) {
   const extra = figureScreens(order);
   const first = extra.filter((a, i) => extra.findIndex((b) => b.product
     === a.product) === i);
-  const own = screenIdsOf(card).slice(0, SCREENS_MAX - first.length);
-  return [...new Set([...own, ...first.map((a) => a.id),
-    ...extra.map((a) => a.id)])].slice(0, SCREENS_MAX);
+  return [...new Set([...screenIdsOf(card), ...first.map((a) => a.id),
+    ...extra.map((a) => a.id)])];
 }
 
 /** The whole page as sections, from the live products: the maker fills
@@ -77,15 +72,15 @@ export function cardConcept(order, card, brand, rule) {
   const menu = list(cardPickOf(order)?.fixes?.menu);
   const [, belief = card.idea] = card.idea.split(/:\s*/, 2);
   const draft = { id: card.id, statement: 'S1', status: 'approved',
-    headline: cut(card.headline, 200), message: cut(card.lead, 200),
-    leadBelief: cut(belief, 200), centralIdea: cut(card.idea, 300),
-    heroTreatment: withCardWords(cut(card.firstScreen, 400),
+    headline: card.headline, message: card.lead,
+    leadBelief: belief, centralIdea: card.idea,
+    heroTreatment: withCardWords(card.firstScreen,
       orderWords(order)),
-    lookAndFeel: cut(card.look, 400), motion: cut(card.motion, 400),
+    lookAndFeel: card.look, motion: card.motion,
     sectorPattern: card.sectorPattern.split(':')[0].trim(),
     screenIds: screensFor(order, card),
     layout: withCardLines(PAGE_LAYOUT(menu.length ? menu : ['Home'],
-      list(suiteRecordOf(order)?.live)).map((x) => cut(x, 80)),
+      list(suiteRecordOf(order)?.live)),
     orderCardLines(order)),
     palette: [], fit: 'fit', fitBy: 'creative-director' };
   if (!orderWords(order).demo) noDemoLabel(draft);
@@ -152,7 +147,7 @@ export function cardExpandFaults(order, body) {
   for (const s of figureFaults(textOf(SHOWN.map((k) => c[k])),
     list(pick.fixes.noFigures), list(c.screenIds))) {
     out.push(`concept ${c.id}: no invented figures beside ${pick.fixes
-      .noFigures.join(', ')} (4yo): "${cut(s, 120)}"`);
+      .noFigures.join(', ')} (4yo): "${s}"`);
   }
   return out;
 }

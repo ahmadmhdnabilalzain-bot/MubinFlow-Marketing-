@@ -260,20 +260,14 @@ test('4qf: --preflight checks the screens, the wordmark and the seats, '
   assert.match(bare.out, /the logo file logo\.svg the concept names/);
 });
 
-test('am-32: preflight holds every concept when the gateway would '
-  + 'refuse, and passes with the no-cap rule', async () => {
+test('am-32, 4ys: preflight holds no concept of an order for a missing '
+  + 'cap', async () => {
   const f = await filed('previews-gateway');
-  const pre = () => run('make', f.w.file, 'concept-preview', { ...f.w.o,
+  const out = await run('make', f.w.file, 'concept-preview', { ...f.w.o,
     model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
   { wordmark: f.wordmark });
-  const held = await pre();
-  assert.match(held.out, /the gateway would refuse the image call: .*no cap/);
-  assert.match(held.out, /PREFLIGHT concept-preview: 0 of 5 ready/);
-  const order = read(f.w.file);
-  order.spend = RULE;
-  write(f.w.file, order);
-  const ok = await pre();
-  assert.match(ok.out, /PREFLIGHT concept-preview: 5 of 5 ready/);
+  assert.doesNotMatch(out.out, /gateway would refuse/);
+  assert.match(out.out, /PREFLIGHT concept-preview: 5 of 5 ready/);
 });
 
 test('am-34: RECORDED and the record count every usage line of the '

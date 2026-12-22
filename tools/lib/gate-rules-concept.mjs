@@ -18,7 +18,7 @@ import { cardPickOf } from './card-pick.mjs';
 import { benchOfFive } from './concept-set.mjs';
 import { judgeProblems } from './concept-distinct-judge.mjs';
 import {
-  DIFFERS_MIN_WORDS, DISTINCT_NOTE, distinctProblems, HERO_DEVICES,
+  DISTINCT_NOTE, distinctProblems, HERO_DEVICES,
   IDEA_SAME, STRUCTURES, VISUAL_WORLDS,
 } from './concept-distinct.mjs';
 import { elementAskFaults, neededFields } from './concept-elements.mjs';
@@ -218,8 +218,7 @@ export const CONCEPT_GATES = [
     checks: DISTINCT_NOTE,
     limits: { 'visual worlds': VISUAL_WORLDS, structures: STRUCTURES,
       'hero devices': HERO_DEVICES,
-      'two ideas are the same at word overlap': pct(IDEA_SAME),
-      '`differsFrom` words, at least': DIFFERS_MIN_WORDS },
+      'two ideas are the same at word overlap': pct(IDEA_SAME) },
     run: (c) => conceptDistinctFaults(c.order, c.body) },
   { id: 'whole-offer', ledger: '4xr', by: 'code',
     checks: 'Each concept presents every product of the brief: the '
