@@ -79,3 +79,16 @@ test('the lab reads the home page a whole site sends to', async () => {
   fs.writeFileSync(path.join(dir, 'en', 'index.html'), SITE[1][1]);
   assert.ok((await labOf(dir, '/en/')).lcpMs > 0);
 });
+
+test('the lab weighs the page as opened, with its own files', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-'));
+  fs.mkdirSync(path.join(dir, 'assets'));
+  fs.writeFileSync(path.join(dir, 'index.html'), '<!doctype html><title>t'
+    + '</title><link rel="stylesheet" href="/assets/a.css"><h1>Demo</h1>');
+  const css = `/*${'a'.repeat(50 * 1024)}*/`;
+  fs.writeFileSync(path.join(dir, 'assets', 'a.css'), css);
+  fs.writeFileSync(path.join(dir, 'assets', 'never-asked.png'),
+    Buffer.alloc(900 * 1024));
+  const { weightKb } = await labOf(dir, '/');
+  assert.ok(weightKb >= 50 && weightKb < 60, `${weightKb} KB`);
+});
