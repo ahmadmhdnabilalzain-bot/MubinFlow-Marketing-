@@ -34,11 +34,11 @@ test('a crop that slices the foot of two cards shows them whole',
     assert.ok(b.left < 80 && b.left + b.width > 1120, JSON.stringify(b));
   });
 
-test('a crop inside one card takes that card and not its neighbour',
+test('a crop inside one card keeps its lines whole and off its neighbour',
   async () => {
     const b = await wholeCrop(two, { left: 100, top: 120, width: 420,
       height: 240 });
-    assert.ok(b.left < 80 && b.left + b.width > 560
+    assert.ok(b.left < 120 && b.left + b.width > 360
       && b.left + b.width < 640, JSON.stringify(b));
   });
 

@@ -7,7 +7,8 @@ import { OwnerTermsRefusal } from './owner-terms-gate.mjs';
 const LIST = JSON.parse(fs.readFileSync(
   new URL('../../org/product-names.json', import.meta.url), 'utf8'));
 const FULL = LIST.products.map((p) => `${LIST.brand}${LIST.separator}${p}`);
-export const TERM = 'each product has its own set: say nothing of the other one';
+export const TERM =
+  'each product has its own set: say nothing of the other one';
 
 /** Every product of ours that `value` names, in any of its texts. */
 export function productsIn(value) {
