@@ -7,7 +7,7 @@ import { copyRecord } from './site-copy-record.mjs';
 import { englishOfScreen } from './site-first-screen.mjs';
 import { legalChanges, legalOpenItems } from './site-legal-offer.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
-import { LEGAL } from './site-facts.mjs';
+import { LEGAL, slugOf } from './site-facts.mjs';
 import {
   arabicItem, englishOnly, legalItem, legalLines, legalRow, missingLegal,
 } from './site-legal.mjs';
@@ -56,6 +56,14 @@ function legalGroup(ctx, f, name) {
   return { name, group: { key: keyFor(name), step: stepOf(name),
     lines: sent, check: labelFaults(f, sent) } };
 }
+
+/** The legal rows `body` holds, to be made again: the client's text as
+ * filed, with our labels and search text through the gate. */
+export const legalRows = (ctx, f, body) => f.pages
+  .filter((p) => LEGAL.test(p) && !missingLegal(f, p)
+    && body.pages.some((r) => r.path === slugOf(p)))
+  .map((name) => ({ group: legalGroup(ctx, f, name).group,
+    build: (lines) => legalRow(f, name, lines) }));
 
 /** A legal page alone through the gate. */
 export async function legalPage(ctx, f, name) {

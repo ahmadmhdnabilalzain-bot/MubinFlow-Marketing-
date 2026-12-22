@@ -32,11 +32,18 @@ const faultsOf = (f, sent, size) => (lines) => sent.flatMap((l) => {
     ...pairedFaults([l], [{ id: l.id, ar }], f.client)];
 });
 
+/** The sizes the Arabic is held to, told before it is written. */
+const sizesOf = (sent, size) => sent.flatMap(({ id }) => {
+  const [min, max] = size?.(id) ?? [];
+  return min ? [` Line ${id} has ${min} to ${max} Arabic words.`] : [];
+}).join('');
+
 /** A gate group of `sent` ([{id, en}]) with their Arabic. */
 export async function arabicGroup(ctx, f, { key, step, sent, size }) {
   const faults = faultsOf(f, sent, size);
   const said = await seatRepaired(ctx, { role: 'arabic-editor',
-    step, system: SYSTEM, facts: f, task: JSON.stringify(sent) },
+    step, system: `${SYSTEM}${sizesOf(sent, size)}`, facts: f,
+    task: JSON.stringify(sent) },
   (a) => faults(a.lines).map((fault) => ({ field: 'lines', fault })));
   return { key, step: key, check: faults, lines: sent.map((l) =>
     ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar.trim() })) };

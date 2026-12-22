@@ -9,10 +9,10 @@ import { LEGAL, slugOf } from './site-facts.mjs';
 import { legalChanges } from './site-legal-offer.mjs';
 import { formFaults } from './site-contact-form.mjs';
 import { arabicLinesOf, gateGroups } from './site-gate-lines.mjs';
-import { framed } from './site-copy-doc.mjs';
+import { framed, legalRows } from './site-copy-doc.mjs';
 import { completed } from './site-copy-parts.mjs';
 import { withFixed } from './site-copy-fixed.mjs';
-import { glossesOf } from './site-copy-gloss.mjs';
+import { reglossedBody } from './site-copy-gloss.mjs';
 import { pointsOf, routed } from './site-copy-points.mjs';
 import { revisedPage, revisedRow } from './site-return-page.mjs';
 import { LINES_OF, revisedLines } from './site-return-lines.mjs';
@@ -55,14 +55,8 @@ async function revisions(ctx, f, body, of, version) {
 async function applied(ctx, f, body, done, version) {
   const said = await gateGroups(ctx, `website-copy-v${version}`,
     done.map((d) => d.group));
-  const pages = done.filter((d) => d.name);
-  const stale = pages.map((p) => ({ key: p.group.key,
-    arabic: p.group.rebuilt(said.get(p.group.key)).arabic, was: p.row.arabic }))
-    .filter((p) => p.arabic !== p.was).map(({ key, arabic }) =>
-      ({ key, arabic }));
-  const gloss = await glossesOf(ctx, f, stale, `gloss-v${version}`);
-  const rows = new Map(pages.map((p) => [p.row.path, revisedRow(f, p,
-    said.get(p.group.key), gloss.get(p.group.key))]));
+  const rows = new Map(done.filter((d) => d.name).map((p) =>
+    [p.row.path, revisedRow(f, p, said.get(p.group.key))]));
   const built = (d) => d.build(said.get(d.group.key));
   const faq = new Map(done.filter((d) => d.path).map((d) =>
     [d.path, built(d)]));
@@ -107,13 +101,15 @@ export async function returnedCopy(order, given, before, seats) {
   const done = await revisions(ctx, f, body,
     withRulePoints(f, body, of), version);
   const revised = withHeadline(await applied(ctx, f, body, done, version));
+  // the legal rows' labels and search text are ours, made as they are now
   const next = await completed(ctx, f, revised,
-    formFaults(f, revised).length > 0);
+    formFaults(f, revised).length > 0, legalRows(ctx, f, revised));
   const changes = await legalChanges(ctx, f);
   const { legalChanges: _old, ...rest } = next;
-  const document = framed(order, f, withFixed(f, { ...rest,
-    brief: briefOf(order, f, body, ctx),
-    ...(changes.length ? { legalChanges: changes } : {}) }), changes,
-  unplaced.map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
+  const fixed = withFixed(f, { ...rest, brief: briefOf(order, f, body, ctx),
+    ...(changes.length ? { legalChanges: changes } : {}) });
+  const document = framed(order, f,
+    await reglossedBody(ctx, f, body, fixed, version), changes,
+    unplaced.map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
   return { document };
 }

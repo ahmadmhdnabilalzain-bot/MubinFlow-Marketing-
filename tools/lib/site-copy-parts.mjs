@@ -34,7 +34,7 @@ export async function lineParts(ctx, f, concept, h1) {
 
 /** What a returned copy lacks that it must now hold, written and gated:
  * a form without a word, the home sections, a product's questions. */
-export async function completed(ctx, f, body, formLacks) {
+export async function completed(ctx, f, body, formLacks, legal = []) {
   const lacking = f.pages.filter((name) => body.pages
     .some((p) => p.path === slugOf(name) && !p.faq));
   const [form, home, ...faqs] = await all([
@@ -42,15 +42,16 @@ export async function completed(ctx, f, body, formLacks) {
     body.home ? undefined : homeDraft(ctx, f),
     ...lacking.map((name) => faqDraft(ctx, f, name))]);
   const parts = [form, home, ...faqs].filter(Boolean);
-  if (parts.length === 0) return body;
-  const said = await gateGroups(ctx, 'website-copy-new', parts.map((p) =>
-    p.group));
+  if (parts.length + legal.length === 0) return body;
+  const said = await gateGroups(ctx, 'website-copy-new',
+    [...parts, ...legal].map((p) => p.group));
   const made = (p) => p.build(said.get(p.group.key));
   const faq = new Map(faqs.filter(Boolean).map((q) => [q.path, made(q)]));
+  const rows = new Map(legal.map(made).map((row) => [row.path, row]));
   // only the missing words are new: the returned form's own stay
   return { ...body, ...(form ? { contactForm:
     { ...made(form), ...body.contactForm } } : {}),
     ...(home ? { home: made(home) } : {}),
-    pages: body.pages.map((p) => (faq.has(p.path)
+    pages: body.pages.map((p) => rows.get(p.path) ?? (faq.has(p.path)
       ? { ...p, faq: faq.get(p.path) } : p)) };
 }

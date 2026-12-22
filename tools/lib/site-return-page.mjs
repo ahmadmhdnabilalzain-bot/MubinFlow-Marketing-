@@ -22,7 +22,10 @@ const AGAIN = 'This page was returned by its reviewers. Change only what '
   + 'the points name, and what breaks a rule above, and keep every other '
   + 'word as it is, in both '
   + 'languages. `arabic` keeps the English shape and addresses the reader '
-  + 'in the plural. Answer one JSON object with the same keys as PREVIOUS.';
+  + 'in the plural, each paragraph under a heading in 40 to 60 words. '
+  + 'Code adds the questions and answers, the home sections, the footer '
+  + 'and the form: write none of them into the page. '
+  + 'Answer one JSON object with the same keys as PREVIOUS.';
 
 const faultsOf = (f, name) => (a) => [...englishFaults(name, f)(a),
   ...arabicFaults(f, name, { ...a,
@@ -39,11 +42,11 @@ export async function revisedPage(ctx, f, row, name, points, version) {
     step: stepOf(name), ...pageGroup(f, stepOf(name), a, a) } };
 }
 
-/** The page's new row from the gate's lines; the gloss is kept only
- * where the Arabic is the same, else `gloss` says it again. */
-export function revisedRow(f, page, gated, gloss) {
+/** The page's new row from the gate's lines; its gloss is the old one
+ * until the final Arabic is known. */
+export function revisedRow(f, page, gated) {
   const ar = page.group.rebuilt(gated);
   const row = pageRow({ name: page.name, en: page.answer,
-    ar: { ...ar, gloss: gloss ?? page.row.gloss } }, f);
+    ar: { ...ar, gloss: page.row.gloss } }, f);
   return { ...row, evidence: page.row.evidence };
 }

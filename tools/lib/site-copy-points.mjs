@@ -17,7 +17,13 @@ export const pointsOf = (envelope) => [
 const RULES = 'A reviewer returned website copy. For each point, name every '
   + 'part whose words must change to answer it: a point about several pages '
   + 'names each of them. Where no listed part can answer it, name only '
-  + '"none" and say why in one sentence. Answer one JSON object '
+  + '"none" and say why in one sentence. Code itself makes or adds: a '
+  + 'product page\'s questions and answers, the home page\'s company, '
+  + 'product and closing sections, the footer lines, the contact form\'s '
+  + 'words, the legal pages\' names and search text, the claims list and '
+  + 'the language switch. A point about one of these is answered: name its '
+  + 'page or listed part, never "none"; for a legal page name '
+  + '"legalChanges". Answer one JSON object '
   + '{"routes":[{"point","parts":[],"why"}]}, one for each point.';
 
 const routeOf = (a, id) => list(a.routes).find((r) => r.point === id);

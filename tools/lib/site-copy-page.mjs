@@ -17,6 +17,8 @@ import { productOf } from './site-rows.mjs';
 import { headlineFaults } from './site-headline.mjs';
 import { productFaults, productTask } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
+import { BLOCK } from './answer-block-gate.mjs';
+import { words } from './seo-geo-page.mjs';
 
 export const ROLE = 'copywriter';
 export const RULES = 'Write website copy for a UAE business. Use only '
@@ -50,9 +52,12 @@ const footerFaults = (page, f, text) => (isHome(page)
   ? (f.footer?.lines ?? []).filter((l) => !String(text).includes(l))
     .map((l) => ({ field: 'english', fault: `omits "${l}"` })) : []);
 
+const headingRule = (page) => (isHome(page) ? ''
+  : `\nThe heading is at most ${H1_WORDS} words.`);
+
 export const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
-  aboutRule(page, f)}${productTask(f, page)}${ctaRule(page, f)}\n${
-  SHAPE}\n\`english\` holds that whole text.`
+  headingRule(page)}${aboutRule(page, f)}${productTask(f, page)}${
+  ctaRule(page, f)}\n${SHAPE}\n\`english\` holds that whole text.`
   + `\nAnswer {"heading","english","ctaLabel",`
   + `"titleEn" (60),"descriptionEn" (160)}.`;
 
@@ -153,6 +158,16 @@ export const stepOf = (name) =>
   `website-copy${slugOf(name).replaceAll('/', '-')}`;
 export const HOME_STEP = stepOf('home');
 
+const inBlock = (n) => n >= BLOCK[0] && n <= BLOCK[1];
+/** A paragraph the gate took out of 40 to 60 words is named, so that
+ * line alone is asked again. */
+const blockFaults = (sent, back) => sent.filter((l) => inBlock(words(l.ar)))
+  .flatMap((l) => {
+    const n = words(back.find((x) => x.id === l.id)?.ar ?? l.ar);
+    return inBlock(n) ? [] : [`${l.id}: has ${n} words, needs ${BLOCK[0]} `
+      + `to ${BLOCK[1]}`];
+  });
+
 /** The page's Arabic as one group of the gate's batch: its corrected
  * lines are kept, and they meet the same rules as the writer's own. */
 export function pageGroup(f, step, en, ar) {
@@ -163,7 +178,8 @@ export function pageGroup(f, step, en, ar) {
       .map((l) => [l.id, l.ar])) });
   const check = (back) => {
     const { gloss, ...shown } = rebuilt(back);
-    return [...faultLines(copyFaults(shown, f)),
+    return [...blockFaults(lines, back),
+      ...faultLines(copyFaults(shown, f)),
       ...faultLines(sizeFaults(shown)),
       ...faultLines(signed === null ? []
         : headlineFaults(signed, shown.arabic)),

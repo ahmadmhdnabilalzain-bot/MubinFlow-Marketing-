@@ -42,14 +42,16 @@ const western = (t) => String(t).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,
 const numbers = (t) => western(t).match(/\d+(?:[.,]\d+)*/g) ?? [];
 
 /** Insurers' price quotes, a listed feature of a product: not a price of
- * ours ("our quotes" keeps its suffix and stays refused). */
-const QUOTES = /عروض (ال)?أسعار(?![\u0621-\u064A])/g;
+ * ours ("our quotes" keeps its suffix and stays refused). One quote is
+ * the term the Arabic seats are told to use. */
+const QUOTES = /عرو?ض (ال)?(أسعار|سعر)(?![\u0621-\u064A])/g;
 
 /** `parts`: { field: text }. `facts`: the fact sheet. */
 export function copyFaults(parts, facts) {
   const known = new Set(numbers(JSON.stringify(facts)));
   const out = [];
   let ai = 0;
+  let aiIn = null;
   for (const [field, raw] of Object.entries(parts)) {
     // the licence and the client's filed lines are not ours to judge
     const text = [facts.licence, ...filedTexts(facts)].filter(Boolean)
@@ -72,15 +74,18 @@ export function copyFaults(parts, facts) {
     }
     const hits = text.match(AI)?.length ?? 0;
     ai += hits;
+    // the repair names the field to answer: English, else where it is
+    if (hits && aiIn !== 'english') aiIn = field;
     if (hits && /heading|title|cta/i.test(field)) out.push({ field,
       fault: 'AI leads here; "smart" leads, AI is mentioned in place' });
     // 4kl (never "AI") is held by the AI rule below instead (4to)
     const credits = makerCredits(facts.footer?.lines);
     out.push(...ownerTermsFaults(withoutCredits(text, credits))
-      .filter((f) => f.id !== '4kl')
+      .filter((f) => f.id !== '4kl' && !(f.id === '4rq' && facts.quotes
+        && ownerTermsFaults(priced, ['4rq']).length === 0))
       .map((f) => ({ field, fault: f.term })));
   }
-  if (ai > 1) out.push({ field: 'english',
+  if (ai > 1) out.push({ field: aiIn,
     fault: `AI is named ${ai} times; once at most on a page` });
   return out;
 }
