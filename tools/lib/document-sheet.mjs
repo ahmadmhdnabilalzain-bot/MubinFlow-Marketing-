@@ -136,8 +136,9 @@ async function oneChunk(ask, name, chunk, doc, kind, about) {
 
 /** The sheet of a read document: the writer's facts and what the check
  * found lost. `ask({role, system, task})` is the metered seat call. */
-export async function sheetOf({ ask, name, text, doc, kind, who,
-  words }) {
+export async function sheetOf({ ask: seat, name, text, doc, kind, who,
+  words, service }) {
+  const ask = (q) => seat({ ...q, ...(service ? { service } : {}) });
   const about = kind === 'link' ? PAGE(who, words) : '';
   const out = { facts: [], lost: [], leftOut: [] };
   for (const chunk of chunksOf(text)) {
@@ -181,7 +182,8 @@ export async function fileDocument(records, client, d, { ask, now } = {}) {
   if (!why) {
     try {
       made = await sheetOf({ ask, name: d.name, text: d.text, doc: id,
-        kind: d.kind, words: d.words, who: held.facts.find((f) =>
+        kind: d.kind, words: d.words, service: d.service,
+        who: held.facts.find((f) =>
           f.area === 'business' && !f.removedAt && !f.replacedBy)?.say });
     } catch (e) { why = `the sheet was not made: ${e.message}`; }
   }

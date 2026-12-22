@@ -41,10 +41,19 @@ export function runnerChatPeople(model: string,
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
 }
 
+// the knowledge pool of the service the document came in through
+const POOLS: [RegExp, string][] = [[/^logo/, "logo-and-identity"],
+  [/social/, "social-content"], [/^search/, "seo-geo"],
+  [/^paid/, "social-campaigns"]];
+
 /** The two seats of a document's fact sheet (4zq). */
-export const runnerSheetAsk: SheetAsk = async ({ role, system, task }) =>
-  withUsage({ role, step: "fact-sheet" }, () => claudeAsk({
+export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
+  service: from }) => {
+  const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
+    ?? "website";
+  return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
     model: SHEET_MODEL, system, task }));
+};
 
 /** The account manager as the adjustment chat's agent. */
 export function runnerAdjustAgentOf(model: string,
