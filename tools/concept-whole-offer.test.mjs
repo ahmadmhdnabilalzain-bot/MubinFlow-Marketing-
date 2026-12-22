@@ -72,13 +72,17 @@ async () => {
   const { default: fs } = await import('node:fs');
   const order = JSON.parse(fs.readFileSync(new URL(
     '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
-  const d = JSON.parse(fs.readFileSync(new URL(
-    '../jobs/mubinflow-ae-site/docs/website-concept.json',
-    import.meta.url), 'utf8')).body;
+  // made concepts, not the order's filed one: that changes as it is signed
+  const made = (id) => ({ id, status: 'approved',
+    headline: 'Marketing you approve.', centralIdea: 'The work waits.',
+    heroTreatment: 'Quotations from several insurers; renewals flagged; '
+      + 'insurer statements; policies.' });
+  const d = { landingConcepts: [2, 3, 4, 5].map((n) => made(`council-${n}`)) };
   const faults = wholeOfferGate({ ...order, wholeOffer: { ids: [
     'council-3', 'council-4', 'council-5'] } }, d).join(' ');
   assert.match(faults, /council-5/);
   assert.match(faults, /council-4/);
+  assert.match(faults, /rests on one product/, 'the features were read');
   assert.doesNotMatch(faults, /council-2/, 'kept concepts stay as they are');
   const all = wholeOfferGate({ ...order, wholeOffer: undefined }, d);
   assert.match(all.join(' '), /council-2/);

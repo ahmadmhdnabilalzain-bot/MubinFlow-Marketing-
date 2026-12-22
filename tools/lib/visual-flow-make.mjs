@@ -360,7 +360,7 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     }
     if (SITE_DOCS.includes(artifact)) {
       return await makeSiteDoc(w, fileName, order, { ...life, artifact },
-        base, d, { makeDoc, file });
+        base, d, { makeDoc, file, supersede });
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
