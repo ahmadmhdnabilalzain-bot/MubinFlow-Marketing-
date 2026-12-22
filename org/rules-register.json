@@ -24214,7 +24214,8 @@
    ],
    "also": [
     "tools/no-person-waits.test.mjs",
-    "tools/released-by.test.mjs"
+    "tools/released-by.test.mjs",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -24311,7 +24312,8 @@
    ],
    "also": [
     "packages/marketing/tests/marketing/zip-delivery.test.ts",
-    "tools/no-hosting.test.mjs"
+    "tools/no-hosting.test.mjs",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -24449,7 +24451,8 @@
     "timed runner and some operator notices still open"
    ],
    "also": [
-    "packages/site-deploy/tests/live-auto.test.ts"
+    "packages/site-deploy/tests/live-auto.test.ts",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -27440,15 +27443,10 @@
     "logo",
     "card"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Add exception kind logo-scope for 4wy, a planted test, and ",
-    "mark the card, naming, strategy, packaging rows."
-   ],
-   "also": [
-    "tools/rival-gaps.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/logo-scope.test.mjs",
+    "packages/worker-service/tests/logo-scope.test.ts"
    ],
    "kinds": "logo-and-identity"
   },
@@ -27686,15 +27684,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
-    "test in its run."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28289,6 +28281,9 @@
     "sheet rivals read from order data; global leaders; weak ",
     "sites dropped intake rival scan follows the same rule for ",
     "every client"
+   ],
+   "also": [
+    "tools/intake-rival-scan.test.mjs"
    ],
    "kinds": "all"
   },
