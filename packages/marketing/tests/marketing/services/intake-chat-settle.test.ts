@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, BRAND_NONE, chatRig,
 } from "./intake-chat-kit";
+import { POSITION_ANSWERS } from "./intake-positioning-fixture";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
 const SITE_NONE = { field: "site", value: "none" };
@@ -47,7 +48,9 @@ describe("the brief's still-to-settle section", () => {
     });
   it("is absent once every answer is given", async () => {
     const rig = await chatRig([() => ({ say: "Hello." }),
-      () => ({ say: `Done? ${READBACK}`, floor: NEW_FLOOR, brief: [
+      () => ({ say: `Done? ${READBACK}`, floor: [...NEW_FLOOR,
+        ...Object.entries(POSITION_ANSWERS).map(([field, value]) =>
+          ({ field, value }))], brief: [
         ...BRIEF, { heading: "Still to settle", text: "Everything." }],
       brandSource: BRAND_NONE, ...GUARD })]);
     await rig.chat.start(OPEN);

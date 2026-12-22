@@ -9,6 +9,7 @@ import {
   marketingChatMissing, marketingChatProblems, marketingChatScenario,
 } from "./intake-chat-fields";
 import { marketingTurnFiles } from "./intake-chat-facts";
+import { marketingResearchShown } from "./intake-chat-positioning";
 import { marketingSocialGuide, type MarketingSocialAnswers }
   from "./intake-chat-social";
 import type {
@@ -38,7 +39,10 @@ export const inputOf = (st: MarketingIntakeChatState, notice?: string,
   prefilled: Object.entries(st.prefilled ?? {}).map(([field, source]) =>
     ({ field, value: st.floor[field]?.value ?? "", source })),
   open: marketingChatProblems(st, true), sectors: MARKETING_SECTORS,
-  siteFacts: st.study?.findings ?? [], turnFiles: marketingTurnFiles(st),
+  siteFacts: st.study?.findings ?? [],
+  ...(st.research ? { research: marketingResearchShown(st) } : {}),
+  ...(st.positioning ? { positioning: st.positioning } : {}),
+  turnFiles: marketingTurnFiles(st),
   ...(notice ? { notice } : {}) });
 
 export function reviewInput(st: MarketingIntakeChatState):
@@ -48,6 +52,7 @@ MarketingIntakeReviewerInput {
     benchmarks: st.benchmarks, directionPicked: st.directionPicked,
     assetsMissing: st.assetsMissing,
     deliverables: st.deliverables?.list ?? [],
+    positioning: st.positioning,
     floor: Object.fromEntries(Object.entries(st.floor).map(([k, v]) =>
       [k, v.value])), brief: st.brief, study: st.study,
     uploads: st.uploads.map((u) => ({ name: u.name,

@@ -158,6 +158,8 @@ export * from "./marketing-host-grant";
 export * from "./marketing-id";
 export * from "./marketing-intake-chat";
 export * from "./marketing-intake-stages";
+export * from "./marketing-positioning";
+export * from "./marketing-positioning-check";
 export * from "./marketing-knowledge";
 export * from "./marketing-landing-concepts";
 export * from "./marketing-lesson";

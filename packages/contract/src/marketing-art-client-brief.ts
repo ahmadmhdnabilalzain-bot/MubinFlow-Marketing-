@@ -14,6 +14,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingPositioning } from "./marketing-positioning";
 
 const Who = z.strictObject({ name: text(1, 80), role: text(1, 120) });
 // What only the client knows may be "not known", with who is asked.
@@ -244,6 +245,9 @@ export const MarketingClientBriefBody = z.strictObject({
   goalTargetCeilingLeadDefinition: GoalTargetCeilingLeadDefinition,
   budget: Budget,
   customers: Customers,
+  /** Who buys and why the client is stronger (LEDGER 4zd, 4ze); the
+   * brief is refused at submit while it has a fault. */
+  positioning: MarketingPositioning.optional(),
   competitors: marketingTable(Competitor),
   offerAndSalesProcess: OfferAndSalesProcess,
   brandAndAssets: BrandAndAssets,

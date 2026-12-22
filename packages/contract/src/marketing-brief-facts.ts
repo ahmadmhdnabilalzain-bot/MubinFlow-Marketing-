@@ -7,6 +7,7 @@ import type { MarketingClientBriefBody } from "./marketing-art-client-brief";
 import {
   marketingFloorSectorOf, type MarketingFloorSector,
 } from "./marketing-floor";
+import { marketingPositioningLines } from "./marketing-positioning";
 
 /** What the judge's brief file holds. */
 export type MarketingBriefFacts = { business: string; facts: string[];
@@ -30,7 +31,9 @@ export function marketingBriefFacts(body: Partial<
       ...lines("Services", s["serviceLines"]),
       ...lines("Markets", s["markets"]),
       ...lines("Business model", s["businessModel"]),
-      ...lines("Revenue drivers", s["revenueDrivers"])],
+      ...lines("Revenue drivers", s["revenueDrivers"]),
+      ...(body.positioning
+        ? marketingPositioningLines(body.positioning) : [])],
     results: lines("Claimed result", h["claimedResults"]) };
 }
 

@@ -27,6 +27,7 @@ export * from "./intake-chat";
 export * from "./intake-chat-apply";
 export * from "./intake-chat-facts";
 export * from "./intake-chat-fields";
+export * from "./intake-chat-positioning";
 export * from "./intake-chat-sign";
 export * from "./intake-chat-sets";
 export * from "./intake-chat-scope";

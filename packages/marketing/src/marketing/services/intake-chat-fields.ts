@@ -8,6 +8,7 @@ import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
   type MarketingIntakeScenario,
 } from "@payroll/contract";
+import { marketingPositioningProblems } from "./intake-chat-positioning";
 import {
   marketingDeliverablesHash, marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
@@ -105,6 +106,9 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   if (st.sector === undefined || st.sectorWords === undefined) {
     out.push("the client's business sector is not recorded (asked "
       + "first, in the client's own words)");
+  }
+  if (missing.length === 0) {
+    out.push(...marketingPositioningProblems(st));
   }
   const g = guardrailProblems(st);
   out.push(...(beforeConfirm && st.deliverables !== undefined

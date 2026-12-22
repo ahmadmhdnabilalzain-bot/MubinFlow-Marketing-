@@ -14,6 +14,9 @@ import {
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
+import {
+  MarketingPositioning, MarketingPositioningResearch,
+} from "./marketing-positioning";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
@@ -141,6 +144,13 @@ export const MarketingIntakeChatState = z.strictObject({
    * for brand `none`, beside the survey finding none (LEDGER 4lx). */
   noLogoConfirmedAt: Timestamp.optional(),
   study: MarketingWebsiteStudy.nullable(),
+  /** What the research read of the buyer and the market (4ze). */
+  research: MarketingPositioningResearch.optional(),
+  /** Who buys and why the client is stronger, as it will be written
+   * from; each line with its client answer or source. */
+  positioning: MarketingPositioning.optional(),
+  /** Questions already followed up once after a vague answer. */
+  followedUp: z.array(marketingData(40)).max(10).optional(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
   /** The current brief has the reviewer's yes: the client may confirm. */
@@ -193,6 +203,7 @@ export const MarketingSignedIntake = z.strictObject({
     confirmedAt: Timestamp }),
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
+  positioning: MarketingPositioning.optional(),
   brandSource: MarketingBrandSource.optional(),
   /** The client's business sector, asked first (LEDGER 4ph, 4pi): the
    * client's words, the sector id they resolve to, and whether the flow

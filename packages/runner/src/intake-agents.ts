@@ -17,9 +17,12 @@ import { PackAccess } from "./packs";
 import {
   stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
 } from "./intake-stages";
+import {
+  POSITIONING_CHAT_RULES, positioningProp,
+} from "./positioning-seat";
 import { asData, buildSystemPrompt } from "./prompt";
 import type {
-  ModelSession, RunLimits, SessionTool, ToolReply,
+  ModelSession, RunLimits, SessionRequest, SessionTool, ToolReply,
 } from "./types";
 
 /** What a pair of agents is given. */
@@ -72,6 +75,7 @@ const Turn = z.object({
     logo: z.boolean() }).optional(),
   deliverables: z.array(z.string()).optional(),
   ready: z.boolean().optional(),
+  positioning: z.unknown().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
   gaps: z.array(z.string()), later: z.array(z.string()).optional() });
@@ -98,7 +102,7 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "{kind:\"none\"}." },
     noLogo: { type: "boolean", description: "True when the client has "
       + "said, in the chat, that it has no logo." },
-    ready: { type: "boolean" } } } });
+    ready: { type: "boolean" }, positioning: positioningProp } } });
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
@@ -116,6 +120,8 @@ export type RunnerExtra = { tools: SessionTool[];
   /** Pictures the first message carries (a seat that judges a visual). */
   firstImages?: ToolReply["images"];
   native?: ("web_search" | "web_fetch")[];
+  /** Hears the run's events (a research seat reads what was seen). */
+  emit?: SessionRequest["emit"];
   call: (name: string, input: unknown) => Promise<string | undefined> };
 
 async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
@@ -135,7 +141,8 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
       native: extra?.native ?? [],
-      limits: cfg.limits, signal: ctl.signal, emit: () => {},
+      limits: cfg.limits, signal: ctl.signal,
+      emit: extra?.emit ?? (() => {}),
       dispatch: async (name, input): Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
         if (name === tool.name) {
@@ -211,6 +218,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       requiredStillMissing: i.floorMissing, open: i.open,
       toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,
+      research: i.research, positioning: i.positioning,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
         name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
@@ -220,7 +228,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     s.turns.length === 0 ? "The chat is just opening: greet the client "
       + "and begin." : "Take your next turn."].join("\n\n");
     const r = await one(cfg, stats, "client-onboarding",
-      stagedChatRules(s.service), replyTool(s), Turn, first);
+      `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}`,
+      replyTool(s), Turn, first);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };
