@@ -9,6 +9,7 @@ test('each filed account is its platform mark, read out by name', () => {
     { platform: 'youtube', url: 'https://example.com/b' }]);
   assert.equal(html.match(/<a /g).length, 2);
   assert.match(html, /aria-label="LinkedIn"/);
+  assert.match(html, /<!-- Icons: Font Awesome Free .*CC BY 4\.0 -->/);
   assert.equal(html.match(/<svg [^>]*aria-hidden="true"/g).length, 2);
 });
 
