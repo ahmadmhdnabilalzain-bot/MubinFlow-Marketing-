@@ -53,6 +53,7 @@ function documentRows(root) {
 
 /** A step that judges: it is never a maker, whatever it declares. */
 export const judging = ({ stepKind, step } = {}) => stepKind === "review"
+  || stepKind === "sign-off"
   || /(^|[-_ :])(judge|review|reviewer|sign-off)([-_ :]|$)/i.test(step ?? "");
 
 /** The actions of a document step (an artifact, or a named step). */
@@ -199,6 +200,23 @@ export function takeFollowed(text) {
   const said = [...String(text).matchAll(TAG)].map((m) => m[1].trim());
   return { text: said.length ? String(text).replace(TAG, "\n").trim()
     : text, followed: said.join("; ") || null };
+}
+
+/** What the record keeps of the line: guide numbers, followed or broke.
+ * Its words are dropped, so no client's words land in a log. */
+export function shaped(line) {
+  if (!line) return null;
+  const out = new Set();
+  for (const part of String(line).split(/[;\n]/)) {
+    if (/\bnone broken\b/i.test(part)) out.add("none broken");
+    const head = /^\W*(broke\s+)?G\d{1,2}\b/i.exec(part)
+      ?? /\bbroke\s+G\d{1,2}\b/i.exec(part);
+    if (head) {
+      out.add(`${/broke/i.test(head[0]) ? "broke" : "followed"} `
+        + head[0].match(/G\d{1,2}/i)[0].toUpperCase());
+    }
+  }
+  return [...out].join("; ") || null;
 }
 
 /** Takes the line off `a.text` or `a.answer.text`, in place. */

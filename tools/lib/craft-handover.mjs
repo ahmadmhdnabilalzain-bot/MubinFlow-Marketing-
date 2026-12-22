@@ -69,10 +69,10 @@ function partOf(root, [file, ...heads], missing) {
   }
 }
 
-// a part that is not there is said, so nobody works as if it were
-const short = (missing) => missing.length ? `MISSING: ${missing.join('; ')}`
-  + '. Say in your answer that you lack these pages and ask for them.\n'
-  : '';
+// a judge is told a part is not there; no request goes into a prompt,
+// and a maker is told nothing: the door fills the gap (4zo)
+const short = (work, missing) => work.endsWith('judge') && missing.length
+  ? `MISSING: ${missing.join('; ')}.\n` : '';
 
 /** { files, text, missing } for one piece of work. A page that is not
  * there never stops an order (4zo): it is named in `missing`, which the
@@ -84,7 +84,7 @@ export function craftFor({ work, model, people = false, root = ROOT }) {
   const got = rowsOf(work, made, people, map, missing)
     .map((r) => partOf(root, r, missing)).filter(Boolean);
   return { files: [...new Set(got.map((x) => x.file))], missing,
-    text: `${markOf(work, made)}\n` + short(missing)
+    text: `${markOf(work, made)}\n` + short(work, missing)
     + 'How this work is done here. Obey it.\n\n' + got.map((x) =>
       `### from ${x.file}\n${x.body}`).join('\n\n') + '\n[END CRAFT]' };
 }

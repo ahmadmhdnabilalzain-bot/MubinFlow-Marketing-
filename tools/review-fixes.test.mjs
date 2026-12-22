@@ -11,7 +11,8 @@ import { craftFor } from "./lib/craft-handover.mjs";
 import { guideless } from "./lib/guideless.mjs";
 import { inject } from "./lib/model-door.mjs";
 import { isLean } from "./lib/rule-binding.mjs";
-import { gatedCommand, withoutGuides, withUsage } from "./lib/usage.mjs";
+import { gatedCommand, gatedFetch, readUsage, withoutGuides, withUsage }
+  from "./lib/usage.mjs";
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const tmp = (t) => {
@@ -107,7 +108,7 @@ test("9, 10: verdicts have a shape and bookkeeping never throws",
     assert.doesNotMatch(JSON.stringify(readGaps(kept)), /Client Name/);
   });
 
-test("12: a hand-over with a page missing says so and asks for it", (t) => {
+test("12: a judge is told a page of its hand-over is missing", (t) => {
   const root = tmp(t);
   fs.mkdirSync(path.join(root, "org"));
   fs.writeFileSync(path.join(root, "org", "craft-handover.json"),
@@ -115,7 +116,6 @@ test("12: a hand-over with a page missing says so and asks for it", (t) => {
       makers: {}, works: { "picture-judge": [["skills/none.md"]] } }));
   const got = craftFor({ work: "picture-judge", model: "m", root });
   assert.match(got.text, /MISSING: skills\/none\.md is missing/);
-  assert.match(got.text, /ask for/);
 });
 
 test("3, 6: each seat declares only its own, chats what they do", () => {
@@ -171,4 +171,97 @@ test("11: an answer that is only the line is asked once more", async (t) => {
     { type: "text", text: line }, { type: "tool_use", id: "a" }] })));
   assert.deepEqual(JSON.parse(blocks.buf).content.map((x) => x.type),
     ["tool_use"]);
+});
+
+test("A, B: a document review and a council review judge", () => {
+  for (const name of ["website-copy", "video-brief"]) {
+    assert.equal(judging({ stepKind: "review" }), true);
+    assert.ok(documentActions(name, { judge: judging({ stepKind:
+      "review" }) }).every((x) => x.startsWith("judge:")), name);
+  }
+  assert.equal(judging({ stepKind: "sign-off" }), true);
+  for (const f of ["tools/lib/make-host.mjs",
+    "packages/runner/src/runner.ts"]) {
+    assert.doesNotMatch(read(f), /kind === .sign-off./, f);
+  }
+  const seats = read("packages/runner/src/floor-seats.ts");
+  assert.match(seats, /actionsOf\(a\.phase\)/);
+  assert.doesNotMatch(seats, /role === "web-developer"/);
+});
+
+test("C: the second answer's status is the call's status", async (t) => {
+  const root = tmp(t);
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  let sent = 0;
+  globalThis.fetch = async () => {
+    sent += 1;
+    return new Response(JSON.stringify(sent === 1 ? { content: [{ type:
+      "text", text: line }], usage: { input_tokens: 1, output_tokens: 1 },
+      model: "claude-sonnet-5-6" } : { error: { type: "overloaded" } }),
+    { status: sent === 1 ? 200 : 529 });
+  };
+  const res = await withUsage({ job: "INT-second", step: "s", root,
+    role: "copywriter", service: "social-content" }, () => gatedFetch(
+    "https://api.anthropic.com/v1/messages", { method: "POST",
+      body: JSON.stringify({ model: "claude-sonnet-5-6", max_tokens: 50,
+        messages: [{ role: "user", content: "A caption." }] }) }));
+  assert.equal(res.status, 529);
+  const lines = readUsage(path.join(root, "internal", "INT-second"));
+  assert.deepEqual(lines.map((l) => l.outcome), ["ok", "error"]);
+});
+
+test("D: a missing page adds no request; only a judge is told", (t) => {
+  const root = tmp(t);
+  fs.mkdirSync(path.join(root, "org"));
+  fs.writeFileSync(path.join(root, "org", "craft-handover.json"),
+    JSON.stringify({ defaultModel: { picture: "m" }, people: {}, makers: {},
+      works: { "picture-judge": [["skills/none.md"]],
+        "picture-write": [["skills/none.md"]] } }));
+  const text = (work) => craftFor({ work, model: "m", root }).text;
+  assert.doesNotMatch(text("picture-write"), /MISSING/);
+  assert.doesNotMatch(text("picture-judge"), /ask for|in your answer/);
+});
+
+test("a second call waits for the research already running", async (t) => {
+  const dir = tmp(t);
+  let reads = 0;
+  const read2 = () => new Promise((r) => {
+    reads += 1;
+    setTimeout(r, 100, null);
+  });
+  await Promise.all([1, 2].map(() => fillGaps([gap], { task: "x", dir,
+    ask: no, read: read2 })));
+  const one = reads;
+  await fillGaps([gap], { task: "x", dir: tmp(t), ask: no, read: read2 });
+  assert.equal(one, reads - one);
+  for (const said of ["G1: ok\nbroke G2: b", "G1 - broke G2: b"]) {
+    const d = tmp(t);
+    keepResults(d, [gap], said);
+    assert.equal(readGaps(d)[0].result, "judge found a breach", said);
+  }
+});
+
+test("E: only guide numbers reach the usage record, never words",
+  async (t) => {
+    const root = tmp(t);
+    const said = "<guides>G1: Sara wants it softer, ring +971 50 123 4567; "
+      + "broke G2: her name is on line 2</guides>";
+    await withUsage({ job: "INT-shape", step: "s", root,
+      role: "copywriter", service: "social-content" }, () => gatedCommand({
+      provider: "anthropic", model: "claude-sonnet-5-6", query: "A caption.",
+      actions: ["caption"], estimateUsd: 1 }, async () => ({ costUsd: 0,
+      text: `A caption.\n${said}`, requestId: "r",
+      units: { tokensIn: 1, tokensOut: 1 } })));
+    const log = JSON.stringify(readUsage(path.join(root, "internal",
+      "INT-shape")));
+    assert.match(log, /"followed":"followed G1; broke G2"/);
+    assert.doesNotMatch(log, /Sara|971|softer/);
+  });
+
+test("C: the second ask passes the cap the client set", () => {
+  const src = read("tools/lib/usage.mjs");
+  const loop = src.slice(src.indexOf("for (let asks = 0"),
+    src.indexOf("if (k && good)", src.indexOf("for (let asks = 0")));
+  assert.match(loop, /checkCap\(c, dir, e, r\.provider\)/);
 });

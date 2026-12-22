@@ -21,7 +21,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
-import { actionContext, stripAnswer, takeFollowed } from "./actions.mjs";
+import { actionContext, shaped, stripAnswer, takeFollowed }
+  from "./actions.mjs";
 import { fillGaps, gapDir, isFilling, keepResults } from "./action-gaps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
@@ -570,35 +571,35 @@ export async function gatedFetch(url, init = {}) {
   let callId = crypto.randomUUID();
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
-  let res;
-  const send = () => fetch(url, init);
-  try { res = await send(); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
-      door }));
-    throw err;
+  let res, buf, a, good, cut;
+  // the guides line alone is no answer: asked once more, both counted,
+  // and the second answer is treated as the first
+  for (let asks = 0; ; asks += 1) {
+    try { res = await fetch(url, init); } catch (err) {
+      append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+        door }));
+      throw err;
+    }
+    buf = Buffer.from(await res.arrayBuffer());
+    const headers = Object.fromEntries([...res.headers]
+      .map(([k, v]) => [k.toLowerCase(), v]));
+    a = readAnswer(r, e, res.status, headers, buf);
+    good = res.status >= 200 && res.status < 300;
+    cut = k && good ? withoutGuides(buf) : { buf };
+    if (!cut.empty || asks > 0) break;
+    append(dir, toLine(c, r, e, { ...a, status: res.status, order,
+      callId, door, outcome: "ok" }));
+    checkCap(c, dir, e, r.provider);
+    callId = crypto.randomUUID();
+    append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
+      order, callId, basis: "pending", door }));
   }
-  let buf = Buffer.from(await res.arrayBuffer());
   const headers = Object.fromEntries([...res.headers]
     .map(([k, v]) => [k.toLowerCase(), v]));
-  let a = readAnswer(r, e, res.status, headers, buf);
-  const good = res.status >= 200 && res.status < 300;
   if (k && good) {
-    let cut = withoutGuides(buf);
-    // the line alone is no answer: asked once more, both calls counted
-    if (cut.empty) {
-      append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-        callId, door, outcome: "ok" }));
-      callId = crypto.randomUUID();
-      append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
-        order, callId, basis: "pending", door }));
-      res = await send();
-      buf = Buffer.from(await res.arrayBuffer());
-      a = readAnswer(r, e, res.status, Object.fromEntries(res.headers), buf);
-      cut = withoutGuides(buf);
-    }
     buf = cut.buf;
     if (cut.followed && door?.pool) door.pool = { ...door.pool,
-      guides: { ...door.pool.guides, followed: cut.followed } };
+      guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
     await judged(dir, c, r, e, k, { ...a, costUsd: (a.micros ?? 0) / 1e6,
       text: textOfAnswer(r.provider, buf) }, callId, order);
   }
@@ -672,7 +673,7 @@ export async function gatedCommand(spec, run) {
   }
   // the guides the seat says it followed, off the answer and onto the
   // call's record (4zn)
-  const followed = stripAnswer(a) ?? a?.followed ?? null;
+  const followed = shaped(stripAnswer(a) ?? a?.followed);
   if (followed) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
   if (followed && k.gaps?.length && !isFilling()) {

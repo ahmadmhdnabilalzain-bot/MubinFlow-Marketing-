@@ -175,5 +175,5 @@ test("the gateway hands the guides over and records which were followed",
     assert.equal(got.text, "A caption.");
     const lines = readUsage(path.join(root, "internal", "INT-guides"));
     assert.match(JSON.stringify(lines),
-      /"followed":"G1: short"/);
+      /"followed":"followed G1"/);
   });

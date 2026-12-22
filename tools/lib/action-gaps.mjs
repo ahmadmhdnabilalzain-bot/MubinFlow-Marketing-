@@ -168,8 +168,19 @@ const save = (file, value) => quietly(path.basename(file), () => {
   fs.writeFileSync(file, `${JSON.stringify(value, null, 1)}\n`);
 });
 
+const running = new Map();
+
+/** One research an action at a time: a second caller waits for it. */
+function researched(gap, o) {
+  const key = fileOf(o.dir, "provisional", gap.action);
+  if (!running.has(key)) {
+    running.set(key, fresh(gap, o).finally(() => running.delete(key)));
+  }
+  return running.get(key);
+}
+
 /** The research, saved whether or not the order is still waiting. */
-async function researched(gap, o) {
+async function fresh(gap, o) {
   let got;
   try { got = await research(gap, o); } catch (e) {
     got = { note: `research error: ${e.code ?? e.name}` };
@@ -255,7 +266,7 @@ export async function fillGaps(gaps, { task = "", dir = gapDir(), ask,
  * the guide numbers only, none of the answer's words. */
 export function keepResults(dir, gaps, followed) {
   // the judge's line has a shape: "broke G2: ..." or "none broken"
-  const broke = /(^|;)\s*broke\s+G\d+/i.test(followed);
+  const broke = /\bbroke\s+G\d+/i.test(followed);
   for (const id of new Set(gaps.map((g) => bare(g.action)))) {
     quietly("result", () => keep(dir, { action: id,
       result: broke ? "judge found a breach" : "followed" }));

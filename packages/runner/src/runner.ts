@@ -6,7 +6,7 @@ import {
   MARKETING_LIFECYCLE, MarketingAgentRun, MarketingTask,
 } from "@payroll/contract";
 import { withUsage } from "../../../tools/lib/usage.mjs";
-import { documentActions } from "../../../tools/lib/actions.mjs";
+import { documentActions, judging } from "../../../tools/lib/actions.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
   type MarketingClock, type MarketingRunner,
@@ -257,7 +257,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       services: [...(cfg.doorServices ?? services)],
       kind: t.step,
       // a document step opens what its artifact opens (4zn)
-      actions: documentActions(t.artifact, { judge: t.step === "sign-off" }),
+      actions: documentActions(t.artifact, {
+        judge: judging({ stepKind: t.step, step: t.step }) }),
     }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,

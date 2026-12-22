@@ -4,7 +4,7 @@
 // package runner that runs one agent step against both. Nothing here
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
-import { documentActions } from './actions.mjs';
+import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
@@ -169,7 +169,7 @@ function metered(inner, spec, deps, lc) {
     step: spec.name ?? spec.artifact, role: spec.agent,
     root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief',
     actions: documentActions(spec.artifact,
-      { judge: spec.kind === 'sign-off' }) },
+      { judge: judging({ stepKind: spec.kind, step: spec.name }) }) },
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
