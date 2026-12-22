@@ -7,6 +7,11 @@ import { kindOf } from './kind.mjs';
 export const NEEDS_FILE = 'golive-needs.json';
 /** Where an app's button points until its address is given. */
 export const APP_PENDING = '#client-app-pending';
+/** What the local quality check stands in for on a preview build: the
+ * server's click count and the button still waiting for its address.
+ * Going live refuses while anything is missing. */
+export const QA_STANDINS = { posts: ['/api/count'],
+  pending: [APP_PENDING] };
 
 export function needsOf(order, ctx) {
   const calls = ctx.pages.flatMap((p) => p.copy.callsToAction ?? []);

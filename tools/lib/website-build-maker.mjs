@@ -19,6 +19,7 @@ import { orderContext } from './order-context.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
 import { siteQaFaults } from './site-qa.mjs';
+import { QA_STANDINS } from './site-build/pages/needs.mjs';
 import { bindForms, FORM_HANDLER } from './site-form-bind.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
@@ -252,7 +253,7 @@ export function buildMaker(deps = {}) {
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
     const qa = (f) => (deps.qa ?? siteQaFaults)(f,
-      { handlers: deps.handlers ?? [FORM_HANDLER] });
+      { handlers: deps.handlers ?? [FORM_HANDLER], ...QA_STANDINS });
     const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });

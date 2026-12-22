@@ -27,7 +27,7 @@ export const MIN_TARGET = 44;
 const CHROMIUM = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
 /** Faults of the controls read: size, covering and dead links. */
-export function controlFaults(controls) {
+export function controlFaults(controls, pending = []) {
   const out = [];
   for (const c of controls) {
     if (c.w < MIN_TARGET || c.h < MIN_TARGET) {
@@ -38,7 +38,8 @@ export function controlFaults(controls) {
       + `${c.coveredBy}`);
     if (c.href !== null && /^(#?|javascript:.*)$/i.test(c.href.trim()))
       out.push(`dead link: ${c.what} has href="${c.href}"`);
-    if (!c.frag) out.push(`dead link: ${c.what} points at ${c.href}, `
+    if (!c.frag && !pending.includes(c.href))
+      out.push(`dead link: ${c.what} points at ${c.href}, `
       + 'which is not on the page');
   }
   return [...out, ...gapFaults(controls)];
@@ -144,7 +145,7 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     const read = await page.evaluate(readControls, CONTROLS);
     const traits = await page.evaluate(readTraits);
     const controls = read.map((c) => ({ ...c, ...traits[c.i] }));
-    const rest = [...controlFaults(controls),
+    const rest = [...controlFaults(controls, d.pending),
       ...formFaults(await page.evaluate(readForms), d.handlers),
       ...await linkFaults(ctx, base, controls, hrefs),
       ...await tabFaults(page, controls),
@@ -174,7 +175,7 @@ export function launchQa() {
 /** The faults of one page file; [] when the page works. */
 export async function siteQaFaults(file, d = {}) {
   const site = await serve(d.root
-    ?? path.dirname(path.resolve(file)));
+    ?? path.dirname(path.resolve(file)), { posts: d.posts });
   const browser = await launchQa();
   const faults = [];
   const hrefs = new Map();
