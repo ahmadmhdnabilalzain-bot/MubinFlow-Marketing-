@@ -174,6 +174,8 @@ export * from "./marketing-period";
 export * from "./marketing-picture-words";
 export * from "./marketing-points";
 export * from "./marketing-policy";
+export * from "./marketing-positioning";
+export * from "./marketing-positioning-check";
 export * from "./marketing-prepublish";
 export * from "./marketing-product";
 export * from "./marketing-product-action";

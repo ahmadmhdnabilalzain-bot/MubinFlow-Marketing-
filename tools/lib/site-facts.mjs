@@ -5,6 +5,7 @@
 import { overLong } from './client-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { OWN_POSITIONING } from './positioning-own.mjs';
 import { withWording } from './client-wording.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -105,6 +106,11 @@ function featuresOf(order) {
 const quotesListed = (features, live) => live.some((p) =>
   list(features[p]).some((x) => /quot/i.test(x)));
 
+// who the site is written for (4zd): the signed brief's, else, for our
+// own site, the lines filed from the owner's rules
+const positioningOf = (order, brief) => brief?.positioning
+  ?? (order.ownSite ? OWN_POSITIONING.brand : undefined);
+
 export function factsOf(order) {
   const intake = intakeFile(order);
   const brief = docFrom(order, 'client-brief')?.body ?? null;
@@ -113,6 +119,7 @@ export function factsOf(order) {
   const goal = brief?.goalTargetCeilingLeadDefinition ?? {};
   const notLive = [...list(suite?.next), ...list(suite?.coming)];
   const now = currentWords(brief, val(intake, 'offer'), { notLive });
+  const positioning = positioningOf(order, brief);
   const src = sourced(order, intake, brief, list(suite?.live), concept);
   return { ...src, client: brandName(order, list(suite?.live)),
     legal: legalOf(order), versions: versionsOf(order),
@@ -125,6 +132,7 @@ export function factsOf(order) {
     approvalPromise: needSentences(now.need).approval, action: val(intake,
     'action'),
     whyUs: val(intake, 'whyUs'), feel: val(intake, 'feel'),
+    ...(positioning ? { positioning } : {}),
     tools: val(intake, 'tools'), language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),
     enquiries: val(intake, 'enquiries'),

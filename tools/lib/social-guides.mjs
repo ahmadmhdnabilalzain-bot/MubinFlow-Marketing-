@@ -101,6 +101,12 @@ const AWARENESS = 'The goal is brand awareness: find one idea people will '
   + 'carry, and the later ones keep it; a rule against repeating an '
   + 'idea is about earlier orders.';
 
+const POSITIONED = 'The brief field `positioning` says who buys, what '
+  + 'they use today, what that costs them and why this client is stronger: '
+  + 'write for that buyer and show the contrast. A line that only lists '
+  + 'features is weak. Name no rival, use no superlative its `proof` does '
+  + 'not hold, and say nothing its `notYet` lists.';
+
 const MUST_NOT = 'The brief field `mustNotSay` is what the client has '
   + 'forbidden: none of it in any caption, picture, script or design.';
 
@@ -131,6 +137,7 @@ export function guidesFor(forms, brief) {
   if (brief?.mustNotSay?.length) out.push(MUST_NOT);
   if (brief?.claimRules?.length) out.push(RULES);
   if (brief?.offer) out.push(OFFER);
+  if (brief?.positioning) out.push(POSITIONED);
   if (brief?.brandColours) out.push(COLOURS);
   if (/kind post/i.test(all)) out.push(STATIC, examples('still'));
   if (/`motion`/i.test(all)) out.push(motion(langs), examples('moving'));

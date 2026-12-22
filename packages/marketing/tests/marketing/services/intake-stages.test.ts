@@ -25,7 +25,8 @@ const ask = (say: string) => () => ({ say });
 function answers(service: MarketingIntakeService) {
   const c = MARKETING_INTAKE_FIELDS[service];
   return [...c.required, ...c.optional].map((field) => ({ field,
-    value: field === "site" && c.site ? "none" : `answer for ${field}` }));
+    value: field === "site" && c.site ? "none"
+      : field === "notReady" ? "nothing" : `answer for ${field}` }));
 }
 const turn = (s: MarketingIntakeService, over: object = {}) => () => ({
   say: `Shall I send this? ${READBACK}`, floor: answers(s), brief: BRIEF,

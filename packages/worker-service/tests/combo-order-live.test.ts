@@ -6,6 +6,9 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingIntakeChat } from "../../marketing/src/marketing";
+import {
+  DIFFERENCE, POSITION_ANSWERS, POSITIONING,
+} from "../../marketing/tests/marketing/services/intake-positioning-fixture";
 import { pgRecords } from "../../host-prod/src/kv";
 import { jobsEnv } from "../../host-prod/src/runner-steps";
 import {
@@ -52,14 +55,17 @@ const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "approver", value: "Noor approves within a day" },
   { field: "files", value: "SVG and PNG" },
   { field: "launch", value: "Sunday 3 January" },
-  { field: "licence", value: "Trade licence 1234567, Dubai" }];
+  { field: "licence", value: "Trade licence 1234567, Dubai" },
+  ...Object.entries(POSITION_ANSWERS)
+    .map(([field, value]) => ({ field, value }))];
 const FOOD = { id: "food-drink", words: "A home bakery with custom cakes" };
 
 /** The logo form, to the signed intake (the agent's turns scripted). */
 async function logoForm(w: World, client: string, order: string) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: FOOD }, { say: "Where will the logo be used?" },
-  { say: `We deliver: ${LIST.join(", ")}. Shall I send?`, floor: FLOOR,
+  { say: `We deliver: ${LIST.join(", ")}. ${DIFFERENCE}. Shall I send?`,
+    floor: FLOOR, positioning: POSITIONING,
     brief: [{ heading: "The business", text: "A home bakery in Dubai." }],
     deliverables: LIST, benchmarks: [], sector: FOOD,
     assets: { copy: false, photos: false, logo: false },

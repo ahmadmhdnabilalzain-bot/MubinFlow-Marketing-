@@ -1,0 +1,69 @@
+{
+ "stopped": "positioning stands and is read back",
+ "ready": true,
+ "problems": [],
+ "followedUp": [],
+ "notices": [
+  "owner terms refused this reply; say it again without what they refuse: 4sv (the brand is written \"MubinFlow - <Product>\" in Latin): \"Thank you: MubinFlow, one system for UAE insurance brokerages covering quotations, CRM, finance and HR, is a clear starting point.\"",
+  "owner terms refused this reply; say it again without what they refuse: 4sv (the brand is written \"MubinFlow - <Product>\" in Latin): \"Before MubinFlow, what do those brokerages use to handle quotations, clients, finance and HR?\"; 4sv (the brand is written \"MubinFlow - <Product>\" in Latin): \"And why would they choose MubinFlow over the other options (name one or two rivals if you can)?\"",
+  "owner terms refused this reply; say it again without what they refuse: 4sv (the brand is written \"MubinFlow - <Product>\" in Latin): \"Why MubinFlow\""
+ ],
+ "answers": {
+  "offer": "MubinFlow - Insurance Brokers, one system for UAE insurance brokerages covering quotations, CRM, finance and HR.",
+  "contact": "Client prefers not to give a name or contact details in the chat.",
+  "goal": "Brand awareness first.",
+  "buyer": "The brokerage owner or manager.",
+  "today": "Usually a separate quotation system, a CRM and an ERP that aren't linked.",
+  "annoys": "A lot of paperwork and manual work.",
+  "whyUs": "We put it all in one system with different access levels, so there's less paperwork and manual work. The client would rather not name rivals.",
+  "audience": "Insurance brokerage owners and managers across all of the UAE; the client's guess is that they spend time on LinkedIn and Instagram.",
+  "proof": "Real screens of the product with made-up demo data.",
+  "notReady": "Do not mention the customer app being on an app store; it is not there yet.",
+  "feel": "Polished and premium.",
+  "cadence": "Three posts a month.",
+  "channels": "LinkedIn and Instagram. Handles not given yet.",
+  "language": "English.",
+  "community": "Not decided in this chat: the client would rather not say yet who answers comments and direct messages, or during which hours.",
+  "access": "Not given: the client would rather not go into page names or logins in this chat yet.",
+  "approvals": "The owner or manager approves posts, usually within a couple of days.",
+  "launch": "First posts live by mid-January 2027."
+ },
+ "positioning": {
+  "buyer": {
+   "who": "UAE insurance brokerages",
+   "decides": "The brokerage owner or manager",
+   "wants": "Less paperwork and manual work",
+   "source": "client: The brokerage owner or manager."
+  },
+  "today": [
+   {
+    "say": "Usually a separate quotation system, a CRM and an ERP that aren't linked.",
+    "source": "client: Usually a separate quotation system, a CRM and an ERP that aren't linked."
+   }
+  ],
+  "cost": [
+   {
+    "say": "A lot of paperwork and manual work.",
+    "source": "client: A lot of paperwork and manual work."
+   }
+  ],
+  "difference": [
+   {
+    "say": "Instead of a separate quotation system, CRM and ERP that aren't linked, your brokerage gets quotations, CRM, finance and HR in one system with different access levels, so there is less paperwork and manual work.",
+    "source": "client: We put it all in one system with different access levels, so there's less paperwork and manual work. The client would rather not name rivals."
+   }
+  ],
+  "proof": [
+   {
+    "say": "Real screens of the product, shown with made-up demo data.",
+    "source": "client: Real screens of the product with made-up demo data."
+   }
+  ],
+  "notYet": [
+   {
+    "say": "The customer app is not on an app store yet; do not say it is.",
+    "source": "client: Do not mention the customer app being on an app store; it is not there yet."
+   }
+  ]
+ }
+}

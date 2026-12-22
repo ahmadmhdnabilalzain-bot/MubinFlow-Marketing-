@@ -1,0 +1,78 @@
+{
+ "at": "2026-12-22",
+ "findings": [
+  {
+   "kind": "today",
+   "say": "UAE brokerages are described as working from Excel registers, legacy policy admin systems, scattered insurer portals, shared claims inboxes, WhatsApp groups with clients, and manual compliance files. This is a software seller's account, not a survey.",
+   "url": "https://bybanks.me/insurance-software-dubai/",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "today",
+   "say": "Policy data, accounting and invoicing often sit in separate systems with semi-manual steps, including Excel reconciliation and manual VAT checks (a vendor's account).",
+   "url": "https://www.penieltech.com/blog/erp-software-for-insurance-brokerage-firms",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "complaint",
+   "say": "Pains named for brokerages: delayed or wrong invoices, VAT mismatches, commission mismatches that lose revenue, missed renewals, managers chasing updates, and unclear cash flow and outstanding premiums (vendor's account, not broker quotes).",
+   "url": "https://www.penieltech.com/blog/erp-software-for-insurance-brokerage-firms",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "complaint",
+   "say": "Tracking commissions in spreadsheets makes earned and unearned revenue easy to misclassify, manual entry causes later reconciliation trouble, and regulator statements take too long (vendor's account).",
+   "url": "https://www.penieltech.com/blog/accounting-software-for-insurance-brokers-uae",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "complaint",
+   "say": "Named pains include lost renewals, claims followed by email with no single status view, slow month-end commission reconciliation across differing statement formats, and headcount growing with the book (vendor's account).",
+   "url": "https://bybanks.me/insurance-software-dubai/",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "words",
+   "say": "Terms in use: insurance brokerage management software, policy management system, ERP, endorsements, renewals, commission accruals, insurer settlements, audit logs, role-based access, e-invoicing.",
+   "url": "https://www.penieltech.com/blog/erp-software-for-insurance-brokerage-firms",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "promise",
+   "say": "Sellers promise invoices raised straight from policy transactions, automated renewal billing and payment follow-ups, live finance dashboards, VAT reports and audit trails.",
+   "url": "https://www.penieltech.com/blog/erp-software-for-insurance-brokerage-firms",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "promise",
+   "say": "Sellers promise automated reconciliation, faster month-end close, real-time view of cash flow and receivables, fewer errors without adding staff, and audit-ready reports.",
+   "url": "https://www.penieltech.com/blog/accounting-software-for-insurance-brokers-uae",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "promise",
+   "say": "A custom-build seller promises faster commission reconciliation and claim settlement, renewal prompts ahead of expiry, client self-service portals, flat licensing and client ownership of data.",
+   "url": "https://bybanks.me/insurance-software-dubai/",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "today",
+   "say": "Under the Central Bank's Insurance Brokers' Regulation, in force since 15 February 2025, brokers may not discount by cutting commission, insurers pay commission within ten business days, personal data stays in the UAE with backups kept at least ten years, and documented governance is required.",
+   "url": "https://www.nortonrosefulbright.com/en/insights/publications/2025/03/nrf-insight-the-insurance-brokers-regulation-2024",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "today",
+   "say": "Brokers no longer collect general insurance premiums; they must tell clients in writing before the policy starts and keep the client's acknowledgement.",
+   "url": "https://compliance.waystone.com/navigating-the-new-uae-insurance-brokers-regulation-payments-direct-to-insurance-companies/",
+   "readAt": "2026-12-22"
+  },
+  {
+   "kind": "today",
+   "say": "UAE e-invoicing: businesses with revenue of AED 50 million or more go live 1 January 2027; those below must appoint an accredited service provider by 31 March 2027 and go live 1 July 2027.",
+   "url": "https://kpmg.com/us/en/taxnewsflash/news/2026/07/tnf-uae-phased-implementation-of-e-invoicing-beginning-january-1-2027.html",
+   "readAt": "2026-12-22"
+  }
+ ],
+ "namesMet": 20
+}

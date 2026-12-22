@@ -36,6 +36,9 @@ function sheet(s: ThemeSet, l: "en" | "ar"): string {
     `${s.site} · ${s.at}`, "", NO_VOLUME, ""];
   if (s.themes.length === 0) return [...head, `No themes: ${s.note}`, ""]
     .join("\n");
+  // said in the client's own words, so it is not translated here
+  if (s.writeFor) head.push("## Write for", "", ...s.writeFor
+    .map((x) => `- ${x}`), "");
   const body = s.themes.flatMap((t) => [`## ${t.title[l]}`, "",
     `Basis: ${t.basis}`, "", ...table(t.terms), "### Brief", "",
     ...briefLines(t, l)]);

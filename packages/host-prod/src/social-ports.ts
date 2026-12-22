@@ -8,7 +8,10 @@
 // the senior seat, the repair, the revision and the zip are the seams
 // the runner's wiring brings; with none, they say "not connected" and
 // the order waits. Nothing here posts: the content package never posts.
-import { marketingChatKey } from "@payroll/contract";
+import {
+  marketingChatKey, marketingPositioningForSeats,
+  type MarketingPositioning,
+} from "@payroll/contract";
 import { storeBriefConfirmed } from "@payroll/marketing-signup";
 import {
   fileRecords, FIRST_DAY, recordsPorts, SPLIT, type ServiceRecords,
@@ -67,7 +70,8 @@ export function piecesOf(o: { lines: { kind: string; quantity: number }[];
 const regulatedIn = (p: { regulated?: { verdict?: string } } | undefined) =>
   p?.regulated?.verdict !== "not-regulated";
 
-type BriefBody = FactsBody & { sectorWords?: string; snapshot?: {
+type BriefBody = FactsBody & { positioning?: MarketingPositioning;
+  sectorWords?: string; snapshot?: {
   tradeName?: string;
   serviceLines?: string[] }; businessGoal?: { quote?: string };
   brandAndAssets?: { toneOfVoiceObserved?: string;
@@ -88,7 +92,9 @@ export function briefOfBody(b: BriefBody, client: string) {
     tone: plain(b.brandAndAssets?.toneOfVoiceObserved ?? ""),
     ...(mustNotSay.length ? { mustNotSay } : {}),
     ...(claimRules.length ? { claimRules } : {}),
-    ...(Object.keys(facts).length ? { facts } : {}) };
+    ...(Object.keys(facts).length ? { facts } : {}),
+    ...(b.positioning
+      ? { positioning: marketingPositioningForSeats(b.positioning) } : {}) };
 }
 
 /** The brief the writer and the seats are given, read from the order's

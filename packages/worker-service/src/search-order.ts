@@ -60,7 +60,7 @@ const AFTER_PAYMENT = SEARCH_STEPS.filter((s) => s.who === "agent")
 
 /** What the client's search form said: sector, UAE areas, goals. */
 export type SearchBrief = { sector: string; areas: string[];
-  goals: string[] };
+  goals: string[]; positioning?: string[] };
 
 export type SearchOrder = {
   id: string; client: string; site: string; monthly: boolean;

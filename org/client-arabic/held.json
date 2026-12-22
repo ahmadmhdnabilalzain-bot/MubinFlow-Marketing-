@@ -38,6 +38,25 @@
    "q.oldmark": [
     "Are you changing from an old name or mark? If so, tell ",
     "me what it is and what you want to keep."
+   ],
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
    ]
   },
   "logo": {
@@ -300,6 +319,25 @@
     "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast ",
     "files make the build much longer and heavier (1920 at 120 is the ",
     "most we make). Say none if you do not need one."
+   ],
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
    ]
   },
   "fx-marquee": {
@@ -765,6 +803,174 @@
    ],
    "wrongMessage": [
     "Please write your message."
+   ]
+  },
+  "intake-organic-social": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-paid": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-paid-social": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-paid-search": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-search-keywords": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-search-optimisation": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-email-and-messaging": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ]
+  },
+  "intake-conversion": {
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? A few words or a voice note is enough."
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": [
+    "What annoys them about doing it that way?"
+   ],
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
    ]
   }
  }

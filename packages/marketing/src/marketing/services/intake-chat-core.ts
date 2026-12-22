@@ -16,6 +16,10 @@ import {
 import {
   marketingChatClean, marketingChatProblems, marketingChatScenario,
 } from "./intake-chat-fields";
+import {
+  marketingNeedsResearch, marketingResearched, marketingVagueNew,
+  marketingVagueNotice,
+} from "./intake-chat-positioning";
 import { marketingPrefillFromStudy } from "./intake-chat-prefill";
 import {
   marketingSocialCheck, type MarketingSocialAnswers,
@@ -128,11 +132,24 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
+    const vague = marketingVagueNew(r.cur, t.floor);
     r.cur = a.state; r.notice = undefined;
     if (so?.ok) r.sa = so.answers;
-    if (a.site) { r.cur = await surveyed(r.cur, a.site, at);
-      return "again"; }
+    if (a.site) r.cur = await surveyed(r.cur, a.site, at);
+    if (d.research && marketingNeedsResearch(r.cur)) {
+      r.cur = await marketingResearched(d.research, r.cur, at);
+    }
+    if (vague.length > 0) return followUp(r, vague);
+    if (a.site) return "again";
     return a.wantsReview ? "review" : "on";
+  }
+
+  /** A vague answer is followed up once, never a second time. */
+  function followUp(r: Run, fields: string[]): Go {
+    r.cur = { ...r.cur, followedUp:
+      [...(r.cur.followedUp ?? []), ...fields] };
+    r.notice = marketingVagueNotice(fields);
+    return "again";
   }
 
   /** The brief's own checks, then the reviewer's yes. */

@@ -176,3 +176,18 @@ describe("the order reaches the themes", () => {
       .toBe(false);
   });
 });
+
+describe("who the pages are written for (4zd)", () => {
+  it("heads both theme files with the client's positioning", () => {
+    const s = make(findings, { ...BRIEF,
+      positioning: ["Buyer: owners of small cafes"] } as typeof BRIEF);
+    const files = themeFiles(s);
+    for (const l of ["en", "ar"]) {
+      const sheet = files[`themes/themes.${l}.md`]!;
+      expect(sheet).toContain("## Write for");
+      expect(sheet).toContain("Buyer: owners of small cafes");
+    }
+    expect(themeFiles(make())["themes/themes.en.md"])
+      .not.toContain("Write for");
+  });
+});

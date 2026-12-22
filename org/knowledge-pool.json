@@ -625,7 +625,7 @@
   },
   "social-content/studies": {
    "files": 2526,
-   "bytes": 12932422
+   "bytes": 12932400
   },
   "social-campaigns/studies": {
    "files": 2694,
@@ -633,55 +633,55 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 409860
+   "bytes": 409862
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 222592
+   "bytes": 222594
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 357757
+   "bytes": 357759
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 139479
+   "bytes": 139481
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 290521
+   "bytes": 290523
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 243271
+   "bytes": 243273
   },
   "social-content/craft": {
    "files": 1604,
-   "bytes": 10544296
+   "bytes": 10544328
   },
   "social-campaigns/craft": {
    "files": 1690,
-   "bytes": 11143181
+   "bytes": 11143191
   },
   "website/craft": {
    "files": 1732,
-   "bytes": 11288777
+   "bytes": 11288809
   },
   "logo-and-identity/craft": {
    "files": 905,
-   "bytes": 6167002
+   "bytes": 6167131
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6606109
+   "bytes": 6606238
   },
   "ugc-photo-video/craft": {
    "files": 1500,
-   "bytes": 10179529
+   "bytes": 10179658
   },
   "website/rules": {
    "files": 32,
-   "bytes": 283170
+   "bytes": 283140
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -693,7 +693,7 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 260877
+   "bytes": 260868
   },
   "seo-geo/rules": {
    "files": 26,
@@ -701,31 +701,31 @@
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 226053
+   "bytes": 226044
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1319950
+   "bytes": 1319953
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1205571
+   "bytes": 1205574
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1307494
+   "bytes": 1307497
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1251719
+   "bytes": 1251722
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1354168
+   "bytes": 1354171
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1280834
+   "bytes": 1280837
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "401f43110e27394c",
+   "8eff867b16f81a2b",
    "rules",
-   251129
+   258367
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "3c048d6160d6ff21",
+     "647eb88540ca8bf0",
      "order-steps",
      13679
     ]
@@ -11504,9 +11504,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "703083d9ec68cf4e",
+     "be5fd2304160a224",
      "order-steps",
-     19955
+     19957
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -18675,16 +18675,16 @@
      "ad-script-craft.md": [
       "Ad and video script craft",
       "Use when a reel, ad, UGC video or film needs a...",
-      "c258ab0454138725",
+      "ef97c86c5cc713c3",
       "craft",
-      11742
+      11717
      ],
      "ad-script-fields.md": [
       "Ad and video script fields",
       "The script step returns this, as one JSON objec...",
-      "7f73bd07fca77e51",
+      "b6ae55379c8fa5da",
       "craft",
-      5220
+      5223
      ],
      "arabic-address-gender.md": [
       "Arabic address and gender",
@@ -20321,9 +20321,9 @@
      "script-review.md": [
       "Checklist: script review",
       "For the creative director (and any reviewer) re...",
-      "218e2b55e3cff51b",
+      "91e26a39fe450396",
       "review-bar",
-      2896
+      2899
      ],
      "sign-assessments.md": [
       "Checklist: sign an assessment of a new client",
@@ -23287,9 +23287,9 @@
     "SKILL.md": [
      "Document shapes",
      "Generated from the contract by `tools/build-age...",
-     "b17b860cb23209ec",
+     "74097e0a528b6512",
      "craft",
-     1793
+     1922
     ]
    },
    "ecommerce": {
@@ -40898,9 +40898,9 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "6e429eddcfb309dd",
+     "9e5d32ad41d46e62",
      "craft",
-     27822
+     27813
     ],
     "brand.md": [
      "Studio catalogue: Brand",
@@ -40919,16 +40919,16 @@
     "data-race.md": [
      "Studio catalogue: Data race",
      "Generated from the families of packages/studio...",
-     "32af43c13b7f3499",
+     "3cebda0693acc851",
      "craft",
-     2790
+     2789
     ],
     "diagram.md": [
      "Studio catalogue: Flow diagram",
      "Generated from the families of packages/studio...",
-     "8c2e4987961685e5",
+     "8775f4cd993de648",
      "craft",
-     2340
+     2336
     ],
     "finish-2.md": [
      "Studio catalogue: Finish (part 2)",
@@ -41052,9 +41052,9 @@
     "reel-summary.md": [
      "Studio catalogue for reels and stories",
      "Generated by `npm run gen` from the studio cata...",
-     "b479e888aa4bf56c",
+     "3e250f1ec0e329dc",
      "rules",
-     13170
+     13161
     ],
     "stylise.md": [
      "Studio catalogue: Stylise",
@@ -41080,9 +41080,9 @@
     "type-in-motion-2.md": [
      "Studio catalogue: Type in motion (part 2)",
      "Generated from the families of packages/studio...",
-     "816f626322c15caf",
+     "d3de2e07557c4b9e",
      "craft",
-     7158
+     7075
     ],
     "type-in-motion-3.md": [
      "Studio catalogue: Type in motion (part 3)",
@@ -44388,9 +44388,9 @@
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "babd8a1e0a153d27",
+     "7c792929a9146dcd",
      "rules",
-     29482
+     29452
     ],
     "scene.md": [
      "Web blocks: scene",
