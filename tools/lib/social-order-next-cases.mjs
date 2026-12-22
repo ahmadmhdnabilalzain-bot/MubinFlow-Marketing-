@@ -19,9 +19,9 @@ const agents = {
     const n = asked.length;
     return [{ kind: 'post', platform: 'instagram', day: days[0],
       hashtags: ['#bakery', '#UAE', '#KestrelBakery'],
-      picture: `Loaf number ${n} on marble, morning light`,
-      caption: { en: `Loaf ${n}, ready by 3 pm.`,
-        ar: `رغيف ${n} جاهز.` } }]; },
+      picture: `Loaf ${'ABCDEFGHIJKLMNOP'[n]} on marble, morning light`,
+      caption: { en: `Loaf ${'ABCDEFGHIJKLMNOP'[n]}, ready by 3 pm.`,
+        ar: `رغيف ${'أبتثجحخدذرزسشصضط'[n]} جاهز.` } }]; },
   seat: async () => ({ ok: true }), repair: async (_b, p) => p,
   revise: async (_b, p) => p };
 const { ports } = await socialOrderWiring({ arabicGate: standInArabic,
@@ -30,7 +30,8 @@ const { ports } = await socialOrderWiring({ arabicGate: standInArabic,
   catalogue: '', memory: false, pictures: dryAgents().picture,
   briefOf: async () => ({ languages: ['en', 'ar'],
     business: 'K',
-    sector: 'bakery', goals: 'orders', tone: 'warm' }) });
+    sector: 'bakery', offer: 'bread ready by 3 pm', goals: 'orders',
+    tone: 'warm' }) });
 // planted: the picture maker could not make a real picture
 const grey = await socialOrderWiring({ arabicGate: standInArabic,
   records: memoryRecords(),
@@ -39,7 +40,7 @@ const grey = await socialOrderWiring({ arabicGate: standInArabic,
   memory: false, pictures: async () => ({ bytes: standInPng(64), standIn: true,
     why: 'review held (4ts)' }), standIns: false,
   briefOf: async () => ({ languages: ['en', 'ar'],
-    business: 'K', sector: 'bakery',
+    business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
     goals: 'orders', tone: 'warm' }) });
 
 const month = { count: 16, firstDay: '2026-12-28' };
@@ -60,7 +61,8 @@ const films = await socialOrderWiring({ arabicGate: standInArabic,
     render: async (x) => { rendered.push(x.id); return { ok: false }; } },
   catalogue: '', memory: false, briefOf: async () => ({ languages: ['en', 'ar'],
     business: 'K',
-    sector: 'bakery', goals: 'orders', tone: 'warm' }) });
+    sector: 'bakery', offer: 'bread ready by 3 pm', goals: 'orders',
+    tone: 'warm' }) });
 const four = { count: 4, firstDay: '2026-12-28',
   mix: { static: 1, carousel: 1, motion: 1, cinematic: 1 } };
 const videos = [];

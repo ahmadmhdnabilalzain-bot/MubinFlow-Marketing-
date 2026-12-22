@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 import { SPOKEN } from './genfilm-fakes.mjs';
 
 const run = promisify(execFile);
-const EN = ['Sourdough, out of the oven at 7 am.',
+const EN = ['Sourdough, out of the oven early.',
   'Butter croissants, fresh every morning.',
   'Warm bread and coffee on the corner.',
   'Date cookies the way home bakes them.',
@@ -30,7 +30,7 @@ const TAGS = [['#KestrelBakery', '#DubaiBakery', '#UAEbakery'],
   ['#KestrelBakery', '#sourdough', '#Dubai'],
   ['#bakery', '#UAE', '#KestrelBakery']];
 const MOTION = { family: 'type-in-motion', component: 'headline', props: {
-  text: { text: 'Bread by 3 pm.', lang: 'en' }, size: 150,
+  text: { text: 'Bread by noon.', lang: 'en' }, size: 150,
   build: 'word', y: 0.4 } };
 const HUES = [['#c8553d', '#f28f3b'], ['#2d5d7b', '#88c0d0'],
   ['#4f7942', '#c5d86d'], ['#7b3f61', '#e0a899'],

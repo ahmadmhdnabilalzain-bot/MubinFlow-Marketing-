@@ -16,6 +16,7 @@ import { claimFaults, positioningFaults } from './social-positioning.mjs';
 import { commentSorter, keepLine, keptIdea, resumer }
   from './social-order-sorted.mjs';
 import { bestLeft, buyerNo, VERSIONS } from './social-best.mjs';
+import { safe } from './social-safe.mjs';
 import { screensOf } from './social-layout.mjs';
 import { withScreens } from './social-layout-screens.mjs';
 import fs from 'node:fs';
@@ -231,7 +232,19 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     ?? (w.designSkipped ? { skipped: w.designSkipped } : undefined);
   const arabic = arabicPass(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf }));
+  // whatever rewrote it, no piece is kept with a claim nothing proves or a
+  // thing the client refused (4zd)
+  const held = async (c, o, id, w) => {
+    const got = safe(w, await briefOf(c, o), { things: things(c, o),
+      passed: refusedIdeas(c, o), langs: await langsOf(c, o) });
+    if (got.way === 'as written') return;
+    filed(c, o, { piece: id, way: got.way, faults: got.faults });
+    const left = [...w.left ?? [], ...got.faults, `gone on: ${got.way}`];
+    for (const k of Object.keys(w)) delete w[k];
+    Object.assign(w, got.w, { left });
+  };
   const keep = async (c, o, id, w) => {
+    if (id !== 'winners') await held(c, o, id, w);
     // nothing is kept, so nothing is drawn, with ungated Arabic (4me),
     // or with any Arabic in an order that asked for none (4yz)
     if (id !== 'winners') {
@@ -304,9 +317,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       why.push(...standInFaults(cur, b), ...listFaults(cur));
       if (b.positioning) why.push(...refusedFaults(set.things, cur,
         set.passed));
+      why.push(...claimFaults(cur, b.positioning, b));
       if (stranger || buyer) why.push(...ideaFaults(cur.campaign,
-        b.positioning, set), ...claimFaults(cur, b.positioning, b),
-      ...tourFaults(cur));
+        b.positioning, set), ...tourFaults(cur));
       let anew = '';
       let cold = [];
       let read = null;
@@ -324,7 +337,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       // an unreadable buyer is no reason to write again
       if (tries === VERSIONS - 1
         || (read?.unread !== undefined && cold.length === 1)) {
-        const best = bestLeft(tried, b, { laid: Boolean(lay) });
+        const best = bestLeft(tried, b, { laid: Boolean(lay), langs, locked,
+          things: set.things, passed: set.passed });
         filed(c, o, { piece: id, left: best.left });
         return best;
       }

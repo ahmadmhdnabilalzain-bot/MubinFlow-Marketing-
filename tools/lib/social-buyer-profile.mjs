@@ -34,13 +34,14 @@ const TASK = 'You are a marketing strategist in the United Arab Emirates. '
 const text = (x) => (typeof x === 'string' ? marketingDossierData(x)
   .slice(0, 280) : '');
 const lines = (x) => [x ?? []].flat().map(text).filter(Boolean)
-  .slice(0, 3).map((say) => ({ say, source: OURS }));
+  .slice(0, 3).map((say) => ({ say, source: OURS, drafted: true }));
 
 /** The seat's answer in its fixed shape, or null when a wanted part is
  * not there. */
 export function shaped(a, missing) {
   const out = Object.fromEntries(PARTS.map((k) => [k, lines(a?.[k])]));
-  if (text(a?.buyer)) out.buyer = { who: text(a.buyer), source: OURS };
+  if (text(a?.buyer)) out.buyer = { who: text(a.buyer), source: OURS,
+    drafted: true };
   if (text(a?.seen)) out.seen = text(a.seen);
   const lacks = missing.filter((k) => !(k === 'buyer' ? out.buyer
     : out[k]?.length));
@@ -50,9 +51,9 @@ export function shaped(a, missing) {
 // with no readable draft the order still goes on, on the trade alone
 const bare = (brief) => {
   const what = text(brief.offer || brief.sector) || 'what they offer';
-  const of = (say) => [{ say, source: OURS }];
+  const of = (say) => [{ say, source: OURS, drafted: true }];
   return { buyer: { who: `People in the UAE looking for ${what}`,
-    source: OURS }, today: of(`They look around for ${what}`),
+    source: OURS, drafted: true }, today: of(`They look around for ${what}`),
   cost: of('Time and doubt before they can choose'),
   difference: of(`One clear choice for ${what} instead of looking around`) };
 };

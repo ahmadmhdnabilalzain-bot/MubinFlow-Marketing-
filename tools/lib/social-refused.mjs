@@ -2,6 +2,7 @@
 // refused only when the client refuses that thing, as the reader of their
 // comment says in a fixed shape; never a word picked out of their
 // sentence, and never their own product, trade or offer.
+import { wordsOfPiece } from './social-positioning.mjs';
 
 const singular = (x) => x.replace(/(?<=.{3})s$/, '');
 const wordsOf = (t) => (String(t ?? '').toLowerCase()
@@ -46,7 +47,8 @@ function momentFaults(w, passed) {
 export function refusedFaults(things, w, passed = []) {
   const places = { things: (w.campaign?.things ?? []).map((x) => x?.thing)
     .join(' '), picture: [w.picture, ...(w.design?.slides ?? [])
-    .map((s) => s.picture)].join(' ') };
+    .map((s) => s.picture)].join(' '),
+  words: wordsOfPiece(w).join(' . ') };
   const found = [things ?? []].flat().filter(Boolean)
     .flatMap((thing) => Object.entries(places)
       .filter(([, t]) => ` ${wordsOf(t).join(' ')} `.includes(

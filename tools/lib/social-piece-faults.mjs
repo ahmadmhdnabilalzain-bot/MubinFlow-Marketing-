@@ -25,14 +25,30 @@ export function standInFaults(w, brief) {
     + 'happens, never an object that only stands for something');
 }
 
-// "orders, stock and drivers": three or more named one after another
-const LIST = /(?:[\w-]+(?: [\w-]+)?, )+[\w-]+(?: [\w-]+)? and [\w-]+/g;
-const ARABIC_LIST = /(?:[^،.!؟\n]+، ?)+[^،.!؟\n]+? و\p{L}+/gu;
-const itemsOf = (t) => [
-  ...(t.match(LIST) ?? []).flatMap((x) => x.toLowerCase()
-    .split(/, | and /).map((i) => i.split(' ').at(-1))),
-  ...(t.match(ARABIC_LIST) ?? []).flatMap((x) => x.split(/، ?| و/)
-    .map((i) => i.trim().split(' ').at(-1).replace(/^ال/, '')))];
+// "orders, stock and drivers": three or more named one after another,
+// found by splitting at the commas: no pattern that backtracks over text
+const short = (t) => t.split(' ').length <= 2;
+const lastWord = (t) => t.trim().split(' ').at(-1);
+
+// the list that ends where `parts[i]` holds the joining word
+function listAt(parts, i, join) {
+  const [last, after] = parts[i].split(join);
+  if (after === undefined || !short(last.trim())) return [];
+  let from = i - 1;
+  while (from > 0 && short(parts[from])) from--;
+  if (from < 0) return [];
+  return [...parts.slice(from, i), last, after.trim().split(' ')[0]]
+    .map(lastWord);
+}
+
+const itemsIn = (sentence, comma, join) => {
+  const parts = sentence.split(comma).map((x) => x.trim());
+  return parts.flatMap((_, i) => (i ? listAt(parts, i, join) : []));
+};
+
+const itemsOf = (t) => t.split(/[.!?؟;:\n]+/).flatMap((s) => [
+  ...itemsIn(s, ',', ' and '),
+  ...itemsIn(s, '،', ' و').map((x) => x.replace(/^ال/, ''))]);
 
 const placesOf = (w, lang) => [w.design?.copy,
   ...(w.design?.slides ?? [])]

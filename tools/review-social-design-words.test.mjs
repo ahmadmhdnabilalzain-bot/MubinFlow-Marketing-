@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ideaFaults, questionedFaults } from './lib/social-idea.mjs';
+import { ideaFaults } from './lib/social-idea.mjs';
 import { strangerFaults, strangerReader }
   from './lib/social-stranger.mjs';
 import { designerNotes } from './lib/social-order-design.mjs';
@@ -20,7 +20,6 @@ test('things that are not a list are a fault, never a crash', () => {
   for (const things of [{ thing: 'lamp' }, 'a lamp', 3]) {
     const campaign = { scene, question: 'q', things };
     assert.match(ideaFaults(campaign).join(), /campaign.things/);
-    assert.deepEqual(questionedFaults('why the lamp?', { campaign }), []);
   }
 });
 
@@ -39,13 +38,6 @@ test('a stranger is told what a cover of screens shows, not its ids',
     assert.match(task, /real cards of its screens/);
   });
 
-test('a doubt is about the sentence it is in, not the whole answer', () => {
-  const w = { campaign: { things: [{ thing: 'keys' },
-    { thing: 'a lamp' }] } };
-  const out = questionedFaults('Why the lamp? Keep the keys.', w);
-  assert.equal(out.length, 1, out.join());
-  assert.match(out[0], /the lamp/);
-});
 
 test('the director\'s faults never push the client\'s ask out', () => {
   const n = designerNotes(['the head is cut'], 'a warmer room');

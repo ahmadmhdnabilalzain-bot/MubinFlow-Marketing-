@@ -3,9 +3,11 @@
 // the best, the first or the only needs a filed proof. Our own drafted
 // lines are no fact and no proof.
 
-const DRAFT = /^our draft/i;
-const say = (x) => (typeof x === 'string' ? [x] : x?.say
-  && !DRAFT.test(x.source ?? '') ? [x.say] : []);
+/** A line we drafted ourselves: marked `drafted`, or by its source. */
+export const isDrafted = (x) => x?.drafted === true
+  || /^(our draft|drafted by us)/i.test(x?.source ?? '');
+const say = (x) => (typeof x === 'string' ? [x] : x?.say && !isDrafted(x)
+  ? [x.say] : []);
 const all = (v) => [v ?? []].flat().flatMap(say);
 
 /** Every line the client, the owner or a filed fact said. */
@@ -27,7 +29,7 @@ const western = (t) => String(t).replace(/[٠-٩]/g,
 const BIG = new RegExp('\\b(hundred|thousand|million|dozen)s?\\b|'
   + '(مئة|مائة|مئات|ألف|آلاف|مليون|ملايين)', 'giu');
 // a list number at the start of a line is no figure: matches "1. Call"
-const NUMBERING = /(^|\n)\s*\d[.)]\s/g;
+const NUMBERING = /(^|\n)[ \t]*\d[.)][ \t]/g;
 const figuresIn = (t) => {
   const s = western(t).replace(NUMBERING, '$1');
   return [...(s.match(/\d+(?:[.٫]\d+)?/g) ?? []),
@@ -62,7 +64,10 @@ export function textClaims(text, p, brief) {
   const figures = figuresIn(text).filter((x) => !filed.has(x)
     && !/^202[6-9]$/.test(x));
   const proof = squash(proofLines(p, brief).join(' . '));
-  const tops = SUPERLATIVES.map((re) => re.exec(text)?.[0])
+  // the client's own trade name is its name, not a claim
+  const bare = brief?.business
+    ? String(text).split(brief.business).join(' ') : String(text);
+  const tops = SUPERLATIVES.map((re) => re.exec(bare)?.[0])
     .filter((x) => x && !proof.includes(squash(x)));
   return [...[...new Set(figures)].map((x) => `the figure "${x}" is in no `
     + 'filed fact: write it without the figure'),
@@ -72,28 +77,34 @@ export function textClaims(text, p, brief) {
 
 // a colour, a file or an id is no word a reader meets
 const CODE = /^(#[0-9a-f]{3,8}|[a-z0-9]+([-_./][a-z0-9]+)+)$/i;
+// the briefs of pictures are not words; refused things are cut from them
+const SEEN = ['picture', 'screen'];
 
-/** The piece with every sentence that claims too much taken out, where
- * something is left to say; the rest stays and is marked by the caller. */
-export function withoutClaims(w, p, brief) {
-  const clean = (text) => {
-    if (CODE.test(text)) return text;
-    const kept = text.split(/(?<=[.!?؟\n])/)
-      .filter((s) => !textClaims(s, p, brief).length).join('').trim();
-    return kept || text;
-  };
+/** The piece with every sentence `bad(sentence)` names taken out; a text
+ * left with nothing is empty, never the offending words again. */
+export function withoutSentences(w, bad, { pictures = false } = {}) {
+  const clean = (text) => (CODE.test(text) ? text
+    : text.split(/(?<=[.!?؟\n])/).filter((s) => !bad(s)).join('').trim());
   const walk = (v, key) => {
-    if (typeof v === 'string') return key === 'picture' ? v : clean(v);
+    if (SEEN.includes(key) && !pictures) return v;
+    if (typeof v === 'string') return clean(v);
     if (Array.isArray(v)) return v.map((x) => walk(x, key));
     if (!v || typeof v !== 'object') return v;
-    return Object.fromEntries(Object.entries(v).map(([k, x]) =>
-      [k, ['picture', 'screen'].includes(k) ? x : walk(x, k)]));
+    return Object.fromEntries(Object.entries(v)
+      .map(([k, x]) => [k, walk(x, k)]));
   };
   const out = { ...w };
-  if (w.caption) out.caption = walk(w.caption);
+  for (const k of ['caption', 'adScript', ...pictures ? ['picture'] : []]) {
+    if (w[k]) out[k] = walk(w[k], k);
+  }
   if (w.design) out.design = { ...w.design,
     ...(w.design.copy ? { copy: walk(w.design.copy) } : {}),
     ...(w.design.slides ? { slides: walk(w.design.slides) } : {}) };
-  if (w.adScript) out.adScript = walk(w.adScript);
+  if (w.motion) out.motion = { ...w.motion, props: walk(w.motion.props) };
+  if (w.film) out.film = walk(w.film);
   return out;
 }
+
+/** The piece without the sentences that claim what nothing holds. */
+export const withoutClaims = (w, p, brief) => withoutSentences(w,
+  (s) => textClaims(s, p, brief).length > 0);

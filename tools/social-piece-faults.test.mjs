@@ -39,7 +39,10 @@ test('a list of the same features stands once in a piece', () => {
 test('the buyer is asked whether the cover shows its line', async () => {
   let task = '';
   const a = await buyerReader(async (c) => { task = c.task;
-    return { text: '{"coverShows":false,"standIns":["a folder"]}' }; })({
+    return { text: JSON.stringify({ myBusiness: true, clearInThree: true,
+      coverShows: false, offerClear: true, wantsMore: true, stronger: true,
+      memorable: true, drama: false, standIns: ['a folder'], repeats: [],
+      silly: [], offered: 'x', differs: 'y' }) }; })({
     positioning: { buyer: { say: 'A florist' }, today: [{ say: 't' }],
       cost: [{ say: 'c' }], difference: [{ say: 'd' }] },
     w: { picture: 'A counter' } });
@@ -136,7 +139,7 @@ test('a mend of named slides leaves every other word as it was',
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p) => p,
         revise: async () => ({ ...post, caption: { en: 'New caption.' },
-          design: design('New 1', 'New 2', 'New 3') }) },
+          design: design('New ay', 'New bee', 'New cee') }) },
       stranger: async () => null,
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
       standIns: true });
@@ -147,6 +150,6 @@ test('a mend of named slides leaves every other word as it was',
     const w = await seams.draft('c', 'o-9', made.pieces[0], 'Mend it',
       false, '', [3]);
     assert.deepEqual([w.design.copy, ...w.design.slides].map(
-      (f) => f.en.headline), ['One', 'Two', 'New 3']);
+      (f) => f.en.headline), ['One', 'Two', 'New cee']);
     assert.equal(w.caption.en, 'Old caption.');
   });

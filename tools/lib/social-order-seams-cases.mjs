@@ -30,7 +30,7 @@ function run({ failFirst }) {
   agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ languages: ['en', 'ar'],
-    business: 'K', sector: 'bakery',
+    business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
       goals: 'orders', tone: 'warm' }) });
   return { seams, calls };
 }
@@ -57,7 +57,7 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
     ...agents }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ languages: ['en', 'ar'],
-    business: 'K', sector: 'bakery',
+    business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
     goals: 'orders', tone: 'warm' }) });
   const id = `o-g-${name}`;
   const ok = await seams.makeSet('c', id, 1, '2026-12-21T08:00:00Z')
@@ -69,7 +69,8 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
     seat: async () => ({ ok: true }) }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ languages: ['en', 'ar'],
-    business: 'K', sector: 'bakery', goals: 'o',
+    business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
+    goals: 'o',
     tone: 'w' }) })).makeSet('c', id, 1, '2026-12-21T08:00:00Z')).pieces[0];
   gated[name] = await seams[name]('c', id, base1, 'x').then(() => false,
     (e) => /4sv/.test(e.message));
@@ -86,7 +87,8 @@ out.gated = gated;
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
   job: (o) => `INT-social-${o}`, briefOf: async () => ({
     languages: ['en', 'ar'], business: 'K',
-    sector: 'bakery', goals: 'orders', tone: 'warm' }) });
+    sector: 'bakery', offer: 'bread ready by 3 pm', goals: 'orders',
+    tone: 'warm' }) });
   const good = await mk(async (_b, p, why) => { fixed++;
     return { ...p, hashtags: ['#bakery', '#UAE'] }; })
     .makeSet('c', 'o-h1', 1, '2026-12-21T08:00:00Z');

@@ -8,7 +8,7 @@ import { memoryRecords }
 import { remember } from './lib/client-dossier.mjs';
 import { OURS, positioningForOrder }
   from './lib/client-dossier-positioning.mjs';
-import { requirePositioned } from './lib/social-positioning.mjs';
+import { missingPositioning } from './lib/social-positioning.mjs';
 
 const said = (area, say) => ({ area, say,
   source: { kind: 'chat', ref: 'chat' } });
@@ -25,7 +25,7 @@ test('what the client said is a positioning a writer may start from',
   async () => {
     const got = await positioningForOrder(await held(...ALL), 'a', {
       draft: () => assert.fail('nothing was missing') });
-    requirePositioned(got.positioning);
+    assert.deepEqual(missingPositioning(got.positioning), []);
     assert.equal(got.from.buyer, 'asked');
   });
 
@@ -42,7 +42,7 @@ test('a filed one leads; the draft fills only what nobody gave, and is '
   assert.deepEqual(got.from, { buyer: 'asked', today: 'filed',
     cost: 'ours', difference: 'ours' });
   assert.equal(got.positioning.cost[0].source, OURS);
-  requirePositioned(got.positioning);
+  assert.deepEqual(missingPositioning(got.positioning), []);
 });
 
 test('a part nobody holds is named, never made up', async () => {
