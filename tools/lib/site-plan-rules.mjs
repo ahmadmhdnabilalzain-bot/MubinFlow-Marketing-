@@ -1,6 +1,8 @@
 // The fixed measuring choices of a website with one contact form
 // (W-SITE-DOCS), from the measurement pack's rules. Nothing is collected
 // beyond what the form sends and an unnamed count on the site's server.
+import { GIVEN } from './host-settings.mjs';
+
 const DAY = 86_400_000;
 
 export const SUBMIT_EVENT = 'contact_request_sent';
@@ -90,17 +92,23 @@ const source = (name, method, refresh, lag, owner, accountId) => ({
   source: name, accountId: { notKnown: accountId }, route: 'export', method,
   refresh, lag: { value: lag, unit: 'days' }, owner });
 
-export const dataSources = () => ({ sources: [
+const inboxAt = (host) => (host?.inbox
+  ? `Not listed here: the address is ${GIVEN} (${host.inbox.setting}).`
+  : 'Not known: the address is set in the order account.');
+
+export const dataSources = (host) => ({ sources: [
   source('Contact requests inbox', 'Email of each request', 'On arrival', 0,
-    'client', 'Not known: the address is set in the order account.'),
+    'client', inboxAt(host)),
   source('Count on the site\'s own server', 'A number per event per day',
     'Daily', 1, 'web-developer',
     'Not known: the web developer names the counting setting at build.')],
 joinKeys: ['product', 'language'], currency: 'AED',
 timeZone: 'Gulf Standard Time' });
 
-export const HAND_OFF = [
+export const handOffOf = (host) => [
   { to: 'web-developer', next: 'Build the count and the events of the build '
     + 'list on staging, in English and Arabic.' },
-  { to: 'account-manager', next: 'Ask the client for the inbox address and '
-    + 'the weekly check of requests.' }];
+  { to: 'account-manager', next: host?.inbox
+    ? 'Agree the weekly check of requests with the client.'
+    : 'Ask the client for the inbox address and the weekly check of '
+      + 'requests.' }];

@@ -39,7 +39,11 @@ test('a brief just built matches, whatever the writer wrote', async () => {
   assert.equal(changed(body), true);
 });
 
-test('the waiting file is named only when it is stale', () => {
+test('the waiting file is named only when it is stale', async () => {
+  const seat = async ({ task }) => JSON.stringify({
+    text: `${task.split('\n').at(-1).slice(0, 120)}.` });
+  const fresh = await websiteBrief(order(), factsOf(order()),
+    { seat, cacheDir: tmp() });
   const dir = tmp();
   const o = { ...order(), awaiting: [] };
   const file = path.join(dir, 'order.json');
@@ -47,7 +51,7 @@ test('the waiting file is named only when it is stale', () => {
   fs.writeFileSync(doc, JSON.stringify(V2));
   const wait = { artifact: 'website-brief', version: 2, doc };
   assert.equal(staleFile(file, o, wait), doc);
-  fs.copyFileSync('lab/w-site-docs/samples/website-brief.json', doc);
+  fs.writeFileSync(doc, JSON.stringify(fresh.document));
   assert.equal(staleFile(file, o, wait), null);
 });
 
