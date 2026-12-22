@@ -76,3 +76,17 @@ test('no cast id is an error, never the first folder', async () => {
   await assert.rejects(personOf({ dir }, {}), /no cast id was given/);
   fs.rmSync(dir, { recursive: true });
 });
+
+test('two people of one job never share their looks', async () => {
+  const { castFor } = await import('./lib/cast-of.mjs');
+  const { characterOf } = await import('./lib/social-people.mjs');
+  const base = characterOf({ business: 'Kestrel', order: 'o' }).character;
+  const looks = [];
+  for (let age = 25; age < 40; age++) {
+    const p = await castFor({ character: base, fields: { who: 'owner',
+      sex: 'woman', age, dress: 'abaya' } });
+    assert.doesNotMatch(p.sheet, /grey/);
+    looks.push(p.sheet.replace(/^.*?aged \d+, /, ''));
+  }
+  assert.ok(new Set(looks).size > 3, 'looks come from the person');
+});

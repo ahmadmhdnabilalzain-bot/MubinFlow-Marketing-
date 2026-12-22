@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AgeRefused, MIN_AGE } from './people-age.mjs';
 import { meteredAsk, READER } from './people-read.mjs';
-import { DRESS } from './social-people.mjs';
+import { DRESS, characterOf } from './social-people.mjs';
 
 export const SEXES = ['man', 'woman'];
 const VALID = {
@@ -79,8 +79,13 @@ async function fieldsOf(a) {
 /** The sheet in the words of these fields. */
 function sheetOf(sheet, f) {
   const head = `The main person is one adult ${f.sex} aged ${f.age}`;
-  const looks = /^One adult, in their [^,]+, (.*?)wearing [^.]*\.$/
-    .exec(sheet ?? '')?.[1];
+  const invented = /^One adult, in their [^,]+, .*?wearing [^.]*\.$/;
+  // the looks are this person's own: two people of one job never share them
+  const own = invented.test(sheet ?? '') && characterOf({ business: f.id,
+    dress: f.dress }).character.sheet;
+  let looks = /^One adult, in their [^,]+, (.*?)wearing [^.]*\.$/
+    .exec(own || '')?.[1];
+  if (f.age < 40) looks = looks?.replace('grey-flecked', 'dark');
   return `${head}, ${looks ?? ''}wearing ${DRESS[f.dress]}.`;
 }
 
