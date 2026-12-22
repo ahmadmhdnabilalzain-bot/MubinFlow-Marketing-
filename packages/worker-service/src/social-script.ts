@@ -199,6 +199,17 @@ export async function watchVideos(c: Ctx) {
   }
 }
 
+/** A change of a made video's words or scenes: nothing is rendered; the
+ * new script waits for the client, and the video is made from it. */
+export async function reopenScript(c: Ctx, p: PieceState,
+  text: { en: string; ar: string }) {
+  p.scripting = { text, status: "open", openedAt: c.at, deadline: c.at,
+    edits: (p.scripting?.edits ?? 0) + 1 };
+  Object.assign(p, { status: "held", check: "script", script: text,
+    revised: p.revised + 1 });
+  await tellScript(c, p);
+}
+
 type Made = (c: Ctx, p: PieceState) => Promise<void>;
 
 /** Makes each video whose script is approved, once, in groups of four;
@@ -211,7 +222,8 @@ export async function makeApproved(c: Ctx, after: Made) {
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (p) => {
       const ran = await runSlot(c.e, c.row, c.client, `${c.order}:video`,
-        `social-order:${c.order}:video:${p.id}`, c.at, c.zone, async () => {
+        `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`, c.at,
+        c.zone, async () => {
           const s = p.scripting!;
           const m = await c.p.makeVideo!(c.client, c.order,
             { ...p, script: s.text }, s.text);

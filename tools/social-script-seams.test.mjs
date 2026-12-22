@@ -53,3 +53,16 @@ test('a comment on a script is not held as an edited script', () => {
   assert.deepEqual(scriptFaults('calmer, and name us', w), []);
   assert.equal(scriptFaults('Voice: Another line.', w).length, 1);
 });
+test('new words on a made video wait for a new approval', () => {
+  assert.equal(got.changed.words, 'open');
+  assert.equal(got.changed.wordsHeld, 'held');
+  assert.match(got.changed.wordsScript, /Open from seven/);
+});
+test('a music change is rendered and shown with no new approval', () => {
+  assert.equal(got.changed.music, 'approved');
+  assert.equal(got.changed.musicShown, 'waiting');
+});
+test('planted: a fix may not change an approved script', () => {
+  assert.match(got.fix.refused, /change the approved script/);
+  assert.equal(got.fix.rendered, 0);
+});

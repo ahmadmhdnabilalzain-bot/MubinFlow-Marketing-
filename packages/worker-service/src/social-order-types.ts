@@ -187,7 +187,11 @@ export interface SocialOrderPorts {
     reasons: string[]): Promise<SocialPiece>;
   /** The revision the client asked for (two rounds, 4qr). */
   revise(client: string, order: string, p: SocialPiece, request: string):
-  Promise<SocialPiece>;
+  Promise<SocialPiece & {
+    /** A video whose words or scenes changed: not rendered; the client
+     * approves this script first. */
+    rescript?: { en: string; ar: string };
+  }>;
   /** The account's best hours per platform from its own insights, or
    * none (the starting hours stay, labelled as such). */
   bestHours?(client: string, order: string): Promise<Best | undefined>;

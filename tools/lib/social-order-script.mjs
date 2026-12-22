@@ -39,6 +39,11 @@ export function scriptOf(w) {
   return { en: text, ar: text };
 }
 
+/** Whether a film's words and scenes stayed as they were; a piece that
+ * is no film has no script to keep. */
+export const sameScript = (old, w) => !isFilm(old)
+  || scriptOf(old).en === scriptOf(w).en;
+
 /** The first sentence of the caption: the hook the plan shows. */
 const hookOf = (w) => ({ en: w.caption.en.split(/(?<=[.!?])\s/)[0],
   ar: w.caption.ar.split(/(?<=[.!?؟])\s/)[0] });

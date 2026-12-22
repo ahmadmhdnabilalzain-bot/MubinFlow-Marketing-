@@ -43,13 +43,15 @@ import { arabicPass } from './social-arabic.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
-import { scriptPiece, scriptSeams }
+import { sameScript, scriptOf, scriptPiece, scriptSeams }
   from './social-order-script.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 /** The social order's seams. Every model call goes through the door:
  * it is made under the order's job, step, role and order id, so the
  * usage line records the rules and the brief it carried. */
+const SCRIPT_KEPT = 'the fix would change the approved script: our '
+  + 'team decides';
 const DESIGNED = new Set(['post', 'carousel']);
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
@@ -295,7 +297,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           reasons = [String(e.message)];
           return;
         }
-        const bad = await motionReasons(cur, motion);
+        const bad = [...await motionReasons(cur, motion),
+          ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur);
         await keep(c, o, p.id, cur);
@@ -322,6 +325,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         gateCopy(await door('social-repair', 'copywriter', c, o, async () =>
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
             reasons, catalogue))))));
+      if (!sameScript(old, w)) throw new Error(`${p.id}: ${SCRIPT_KEPT}`);
       await keep(c, o, p.id, w);
       // a render the studio refuses goes back to the writer (madeFilm)
       const made = isFilm(w) && !sameMotion(w, old)
@@ -338,6 +342,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
             request, catalogue))))));
       await keep(c, o, p.id, w);
+      // new words or scenes: the client approves them before any render
+      if (isFilm(w) && scriptOf(w).en !== scriptOf(old).en) {
+        return { ...p, caption: w.caption, rescript: scriptOf(w) };
+      }
       const fresh = w.picture !== old.picture;
       const again = fresh ? await picture(c, o, p.id, w)
         : { standIn: p.standIn, ...(sameDesign(w, old) ? { files:

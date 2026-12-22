@@ -10,7 +10,7 @@ import {
 import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
 import { makeNextPiece, makeScripted } from "./social-one-by-one";
 import {
-  makeApproved, takeScriptAct, takeScriptComment, watchScripts,
+  makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
   watchVideos,
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
@@ -72,7 +72,12 @@ async function takeAct(c: Ctx, a: ClientAct) {
 
 async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
-    const next = await c.p.revise(c.client, c.order, p, p.request ?? "");
+    const { rescript, ...next } = await c.p.revise(c.client, c.order, p,
+      p.request ?? "");
+    if (rescript) {
+      await reopenScript(c, Object.assign(p, next), rescript);
+      continue;
+    }
     Object.assign(p, next, { status: "waiting", stage: "final",
       revised: roundsOf(p.revised) + 1 });
     keepStory(c.rec, p);

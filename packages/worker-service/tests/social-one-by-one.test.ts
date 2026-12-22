@@ -140,3 +140,40 @@ describe("one piece at a time, a video", () => {
     expect(r.calls.video).toEqual(["p1"]);
   });
 });
+
+describe("a comment on a made video (4xa)", () => {
+  const made = async (changes: boolean) => {
+    const r = videoRig();
+    r.ports.revise = async (_c, _o, p) => changes
+      ? { ...p, rescript: { en: "new words", ar: "new words" } }
+      : { ...p, files: ["p1-warmer.mp4"] };
+    await r.tick();
+    r.act("script-approve");
+    await r.tick();
+    r.act("comment", "change it");
+    await r.tick();
+    return r;
+  };
+  it("asks for the script again when the words change", async () => {
+    const r = await made(true);
+    const p = await r.piece();
+    expect(p.scripting).toMatchObject({ status: "open",
+      text: { en: "new words" } });
+    expect(r.calls.video).toEqual(["p1"]);
+    await r.tick();
+    expect(r.calls.video).toEqual(["p1"]);
+    r.act("script-approve");
+    await r.tick();
+    expect(r.calls.video).toEqual(["p1", "p1"]);
+    expect(r.calls.videoScripts["p1"]).toBe("new words");
+    expect((await r.piece()).status).toBe("waiting");
+    const keys = (await r.msgs()).map((m) => m.key);
+    expect(keys.some((k) => k.endsWith("p1/revised/first"))).toBe(true);
+  });
+  it("shows the new render at once for a colour change", async () => {
+    const p = await (await made(false)).piece();
+    expect(p.files).toEqual(["p1-warmer.mp4"]);
+    expect(p.status).toBe("waiting");
+    expect(p.scripting?.status).toBe("approved");
+  });
+});

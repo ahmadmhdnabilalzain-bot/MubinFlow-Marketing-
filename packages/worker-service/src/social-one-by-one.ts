@@ -36,7 +36,8 @@ async function makeOne(c: Ctx, n: number, f: SocialFacts) {
 async function carryAndShow(c: Ctx, p: PieceState) {
   await carry(c, p);
   if (p.check === "passed" && p.status === "held") {
-    await show(c, p, "preview");
+    // a video made again is a new message, not the first one repeated
+    await show(c, p, p.revised > 0 ? "revised" : "preview");
     await save(c);
   }
 }
