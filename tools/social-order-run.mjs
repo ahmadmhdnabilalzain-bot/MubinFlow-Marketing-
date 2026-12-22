@@ -2,7 +2,8 @@
 // Our own social order for real, one command at a time. Every word is
 // the owner's, recorded through the app's own door. `next` moves the
 // job on and SPENDS (model, picture and video calls): it needs --spend.
-//   node --import tsx tools/social-order-run.mjs status
+//   node --import { lockRun } from './lib/run-lock.mjs';
+import tsx tools/social-order-run.mjs status
 //   node --import tsx tools/social-order-run.mjs next --spend
 //   node ... approve p1 | comment p1 "words" | script-approve p3
 //   node ... script-edit p3 <file with the edited script>
@@ -38,14 +39,9 @@ if (['comment', 'script-edit'].includes(verb) && !text) {
   usage(`${verb} needs ${verb === 'comment' ? 'words' : 'a file'}`);
 }
 
-// two runs at once would each pay for the same piece
 if (verb === 'next') {
   const lock = path.join(home, 'work', 'next.lock');
-  fs.mkdirSync(path.dirname(lock), { recursive: true });
-  try { fs.writeFileSync(lock, `${process.pid}`, { flag: 'wx' }); } catch {
-    usage(`another run is already running (delete ${lock} if it died)`);
-  }
-  process.on('exit', () => fs.rmSync(lock, { force: true }));
+  if (!lockRun(lock)) usage(`another run is already running (${lock})`);
 }
 
 const records = fileRecords(path.join(home, 'records'));
