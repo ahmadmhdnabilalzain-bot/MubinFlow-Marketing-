@@ -77,7 +77,7 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
   comment: (f: FormData) => Promise<void> }) {
   const hidden = <><input type="hidden" name="order" value={order} />
     <input type="hidden" name="piece" value={p.id} /></>;
-  return <Card id={`piece-${p.id}`} className="grid gap-3"
+  return <Card id={`piece-${p.id}`} className="grid content-start gap-3"
     data-testid="month-piece">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="app-t-h3">{NAMES[p.platform] ?? p.platform}</h3>
@@ -137,7 +137,8 @@ export function MonthView({ order, month, lang, at, approve, comment,
   return <main data-testid="month" data-now={at} className={"app-scope "
     + "mx-auto grid max-w-3xl gap-4 px-4 pb-24 pt-6 md:px-8"}>
     <h1 className="app-t-h1">{w(lang, "title")}</h1>
-    <p className="app-t-lead">{w(lang, "lead")}</p>
+    {month.direction && !month.direction.chosen ? null
+      : <p className="app-t-lead">{w(lang, "lead")}</p>}
     {month.direction ? <DirectionPick d={month.direction} order={order}
       l={lang} pick={pick} /> : null}
     <p><a className="app-focus app-t-small underline"
