@@ -18,6 +18,23 @@ export const unsigned = (order) => ((order.signed ?? []).includes(ART)
   ? null : (order.records ?? []).find((r) => r.artifact === ART
     && r.kind === 'make') ?? null);
 
+/** Runs the flow and keeps what it refused, still printed. */
+async function refusedBy(flow, argv) {
+  const refused = [];
+  const log = console.log;
+  console.log = (...a) => {
+    const line = a.join(' ');
+    if (line.startsWith('REFUSED ')) refused.push(line.slice(8));
+    log(...a);
+  };
+  process.exitCode = 0;
+  try { await flow.main(argv); } finally {
+    console.log = log;
+    process.exitCode = 0;
+  }
+  return refused;
+}
+
 export async function signConcept({ file, flow }) {
   const order = readOrder(file);
   if ((order.signed ?? []).includes(ART)) return { ok: true };
@@ -33,9 +50,11 @@ export async function signConcept({ file, flow }) {
   const recFile = path.join(docsDir(file), `${ART}-sign-off.json`);
   fs.writeFileSync(recFile, JSON.stringify(directorSignOff(order, made, {
     version, model: /^Model: (\S+)\s*$/m.exec(review)?.[1] }), null, 2));
-  process.exitCode = 0;
-  await flow.main(['step', file, recFile, '--doc', doc]);
-  process.exitCode = 0;
-  return (readOrder(file).signed ?? []).includes(ART) ? { ok: true }
-    : fail('failed', `${ART}: the flow refused the director's sign-off`);
+  const why = await refusedBy(flow, ['step', file, recFile, '--doc', doc]);
+  if ((readOrder(file).signed ?? []).includes(ART)) return { ok: true };
+  // an owner hold is a wait: it is never lifted or routed around here
+  const held = why.find((w) => w.startsWith('held'));
+  return held ? fail('not-connected', `${ART}: ${held}`)
+    : fail('failed', `${ART}: the flow refused the director's sign-off: `
+      + (why.join(' | ') || 'no reason given'));
 }

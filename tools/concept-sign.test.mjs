@@ -77,3 +77,11 @@ test('a made, unsigned concept is signed, never made again', async () => {
     deps: { expand: () => assert.fail('made again') } });
   assert.deepEqual(got, { ok: true });
 });
+
+test('an owner hold on judging is a wait with its reason', async () => {
+  const got = await signConcept({ file: order('approved'), flow: {
+    main: async () => console.log('REFUSED held: step: judging is held '
+      + 'by the owner (4oj)') } });
+  assert.equal(got.code, 'not-connected');
+  assert.match(got.message, /held by the owner \(4oj\)/);
+});
