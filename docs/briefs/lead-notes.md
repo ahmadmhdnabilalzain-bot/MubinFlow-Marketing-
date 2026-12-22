@@ -147,3 +147,20 @@ two approval lines, lines listed by w-comments and w-positioning.
   pictures priced as small): corrected by a dated row. All figures are
   estimates from price pages; the provider's bill is the exact one.
 - Independent reviews started for w-pool-use and w-real-people.
+
+## 22 December, 22:15Z
+
+- p3 script "Some Alarms Should Stay Hers": 30 s, 8 shots, one woman, an
+  office in Business Bay, a flat in Sharjah, the abra on the Creek; no
+  music, the alarm is the motif and its absence the ending. Frames are at
+  film level. Changes asked: a true reason for the Saturday alarm (cover
+  ends tomorrow), one thought a shot, the real screen on an office
+  monitor, no drink that looks like alcohol, no stray man in the end.
+- Accepted pictures must be pushed (JPEG), never left on disk only.
+- Two reviews found faults that tests had not: each code unit keeps
+  getting an independent review before or right after joining.
+- Spending: a second correction row of USD 3.23 (text and input pictures
+  were not counted); USD 73.90 recorded under the people and film
+  branches, about USD 15.69 of it for the p3 script and frames.
+- The cloud review of the buyer work never got a place: closed, and run
+  in session.
