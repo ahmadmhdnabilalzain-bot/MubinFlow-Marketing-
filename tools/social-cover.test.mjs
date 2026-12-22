@@ -48,11 +48,12 @@ test('the cover is drawn, never bought, and shown whole', async () => {
   const { width, height } = await sharp(r.bytes).metadata();
   assert.deepEqual([width, height], [2160, 2700]);
   // calm above for the words, the product below
-  const calm = await sharp(r.bytes).extract({ left: 0, top: 0,
-    width: 2160, height: 1000 }).stats();
+  const part = async (top, height) => sharp(await sharp(r.bytes)
+    .extract({ left: 0, top, width: 2160, height }).png().toBuffer())
+    .stats(); // stats() alone reads the whole picture
+  const calm = await part(0, 1000);
   assert.ok(calm.channels.slice(0, 3).every((x) => x.max < 90));
-  const shown = await sharp(r.bytes).extract({ left: 0, top: 1200,
-    width: 2160, height: 1300 }).stats();
+  const shown = await part(1200, 1300);
   assert.ok(shown.channels.every((x) => x.max > 240));
   const doc = wholeCover({ frames: [{ picture: { source: 'photo',
     crop: [0.1, 0, 0.9, 0.9], scrim: 'top' } }] }, ASK);
