@@ -8,7 +8,7 @@
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T20:25Z (lead)
+Updated: 2026-12-22T20:58Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -53,36 +53,44 @@ their family, companies with their fleet). Never say it is on an app
 store until he says so. Marketing is not sold that way: one marketing
 manager with our app in place of a full team.
 
-## Current state (22 December, 20:25Z)
+## Current state (22 December, 20:58Z)
 
 The owner went to sleep at about 20:00Z: "keep going".
 
 People in pictures (his hottest topic, 4zi to 4zm): they must look real,
-skin and face above all; cinematic is fine. First proof at 20:00Z: the
-new written steps on Nano Banana 3 and Flux 3.1 read as a film still at
-full size; the old way and a plain request do not. Skin came out too old
-for the age asked: being mended. Next: groups, smiles, Emirati dress,
-the same person twice, hands; then one Muse Video 2 film.
+skin and face above all; cinematic is fine. The written steps are proved
+on six scenes (alone, a group, laughter, Emirati dress, the same woman
+in other light, a craftsman's hands) on Nano Banana 3, Flux 3.1 and Muse
+Image 2: the lead accepted them at full size. Sheets:
+lab/w-real-people/ on that branch. The owner has not seen them. Next:
+one film shot each on Muse Video 2 and Happy Wan.
 
 Running now, worktree under /home/user on this session's machine; all
 work is on the branch of that name:
-| Branch claude/ | Does | Next step for the lead |
+| Branch claude/ | State at 20:58Z | Next step for the lead |
 |---|---|---|
-| w-real-people (wt-real) | cast, reference views, scene, film | look |
-| w-pool-use (wt-pool) | every action opens its guides (4zn); a gap is | |
-| | researched, used, filed, never a stop (4zo) | decide on rules |
-| w-client-profile (wt-lang) | one profile a client, read by every | |
-| | service (4zp, 4zq) | review, join |
-| w-social-buyer (wt-social) | writer for the buyer; carousel p1 words | |
-| | from the full product facts | judge words first |
-| w-motion-story (wt-review-social) | film p2, "Your systems have | |
-| | never been introduced." | watch and listen |
-| w-site-lift (wt-site3) | lifts the site to his bar: no repeats, one | |
-| | strong first view, three views of one record | choose, look |
+| w-real-people (wt-real) | five hard scenes accepted on all three | |
+| | picture models; film shot for p3 next | join first |
+| w-pool-use (wt-pool) | 4zo built, live run to come; film and picture | |
+| | makers get only the rules that bind them, words | |
+| | keep all; reviewers and checks keep all | review, join |
+| w-client-profile (wt-lang) | built; mending three review faults (a | |
+| | removed fact coming back, a lost removal, two stores) | review |
+| w-social-buyer (wt-social) | p1 words accepted; two lines reworded; | |
+| | real screens pinned on monitors | judge pictures |
+| w-motion-art (cloud) | film p2 drawn anew, direction A: systems as | |
+| | strangers whose shapes fit | key frames, animatic |
+| w-site-lift (wt-site3) | first screen "the desk" and "one record, | |
+| | both sides" agreed, faults sent | look at every page |
 | w-join-6 (wt-debt) | reviews and joins approve-form, no-operator, | |
 | | host-2, comments | re-run checks |
 | w-positioning (cloud) | asks who buys, today, why different | join |
 | w-comments (cloud) | a comment mends, is kept, teaches (4zh) | join |
+| w-chat-record (wt-chat) | a word made private later leaves old text | join |
+
+w-motion-story is finished and joined into w-motion-art: its engine and
+script stand, its look was refused (grey boxes, half the frame empty).
+The senior review lift for the social order (4yv) covers its two films.
 
 Joined: site-inner, chat-record (and tools/lead/, the lead's helpers).
 Order of joining: join-6, positioning, then real-people with
@@ -100,7 +108,7 @@ the buyer). The chosen idea now: "Your dashboard is a walk around the
 office." (the owner walks from the quotation screen to the CRM, the ERP,
 payroll and more; then he sits down: one screen). Words are judged
 first, then pictures, then he sees it. p2 script goes to him before the
-film is final (4xa). p3 film needs the real people.
+film is final (4xa). p3 film: its first shot is being made.
 
 To ask the owner once: before 23 December, new due dates for 26 older
 rules (recommended yes), else the ledger-map test goes red; and whether

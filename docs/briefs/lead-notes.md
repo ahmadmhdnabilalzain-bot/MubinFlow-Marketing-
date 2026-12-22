@@ -104,3 +104,18 @@ two approval lines, lines listed by w-comments and w-positioning.
   (4wx).
 - Later questions: English as the site's default language (recommended);
   phone, address and hours on Contact; which HR services he offers.
+
+## 22 December, 20:58Z
+
+- Three forms were compared blind on a film script, a web text and a
+  picture request: today's, guides beside the task, and guides with only
+  the binding rules. The last won on film and picture (8.0 against 6.4,
+  7.4 against 6.6; four samples each, so a direction, not a proof) and
+  not on web text. Decided: film and picture makers take it, words keep
+  all rules until six samples each say otherwise. No rule is deleted.
+  Records: lab/w-pool-use/.
+- Pictures of people: judge at full size, with the age against the cast
+  sheet. Side light and glasses add ten years. Colleagues stand like a
+  couple unless the brief says the distance.
+- Disk: /tmp/gaps-*, /tmp/mf-size-*, /tmp/mf-rm-* are test leftovers and
+  may go when older than half an hour; the npm cache may go too.
