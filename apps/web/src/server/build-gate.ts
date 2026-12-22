@@ -11,6 +11,8 @@ import type { HostKit } from "./kit";
 type Gate = {
   buildMatchProblems(order: object, version: number, file: string,
     o: { pictured: boolean; copy: string | null }): string[];
+  releaseProblems(order: object, file: string,
+    o: { pictured: boolean; copy: string | null }): string[];
   deliveredCopy(job: string, root: string): string | null;
   PICTURE_DOCS: string[];
 };
@@ -34,24 +36,60 @@ function orderOf(client: string) {
 export const HELD = { ok: false as const, code: "final-check",
   message: "our final checks are not finished" };
 
-/** The refusal for this version of the client's job, or null. */
-export async function buildGate(k: HostKit, client: string, job: string,
-  version: number) {
+type Read = { file: string; order: object; pictured: boolean;
+  copy: string | null };
+
+/** What the gate reads for a job. With no order file and no concept
+ * document nothing can be compared: only a job of a kind without
+ * pictures passes such a gate. */
+async function readFor(g: Gate, k: HostKit, client: string,
+  job: string): Promise<Read | "none"> {
+  const docs = await k.ports.store.list(client, "document", (x) =>
+    x.jobNumber === job && g.PICTURE_DOCS.includes(x.envelope.artifact));
+  if (!docs.ok) throw new Error("the job's documents are unreadable");
+  const { file, order } = orderOf(client);
+  const pictured = docs.records.length > 0;
+  if (!file && !pictured) {
+    const j = await k.ports.store.get(client, "job", job);
+    if (j.ok && j.record.kind !== "website") return "none";
+    throw new Error("no order file and no concept document: nothing to "
+      + "compare the build with");
+  }
+  // the same folder the job page deploys from (job-delivery.ts)
+  const copy = g.deliveredCopy(job, process.env["MARKETING_BUILDS_DIR"]
+    ?? path.join(process.cwd(), "builds"));
+  return { file, order, pictured, copy };
+}
+
+/** `check`'s faults over what the gate reads: the refusal, or null. */
+async function held(k: HostKit, client: string, job: string,
+  what: string, check: (g: Gate, r: Read) => string[]) {
   try {
     const g = await load();
-    const docs = await k.ports.store.list(client, "document", (x) =>
-      x.jobNumber === job && g.PICTURE_DOCS.includes(x.envelope.artifact));
-    if (!docs.ok) throw new Error("the job's documents are unreadable");
-    const { file, order } = orderOf(client);
-    // the same folder the job page deploys from (job-delivery.ts)
-    const copy = g.deliveredCopy(job, process.env["MARKETING_BUILDS_DIR"]
-      ?? path.join(process.cwd(), "builds"));
-    const bad = g.buildMatchProblems(order, version, file,
-      { pictured: docs.records.length > 0, copy });
+    const r = await readFor(g, k, client, job);
+    const bad = r === "none" ? [] : check(g, r);
     if (bad.length === 0) return null;
-    console.error(`approval held for ${client} ${job}: ${bad.join("; ")}`);
+    console.error(`${what} held for ${client} ${job}: ${bad.join("; ")}`);
   } catch (e) {
-    console.error(`approval held for ${client} ${job}`, e);
+    console.error(`${what} held for ${client} ${job}`, e);
   }
   return HELD;
+}
+
+/** The refusal for this version of the client's job, or null. */
+export const buildGate = (k: HostKit, client: string, job: string,
+  version: number) => held(k, client, job, "approval", (g, r) =>
+  g.buildMatchProblems(r.order, version, r.file, r));
+
+/** The refusal of the zip (made or downloaded), or null: the folder must
+ * still be the approved one. A refusal is told to our team. */
+export async function releaseGate(k: HostKit, client: string,
+  job: string) {
+  const no = await held(k, client, job, "release", (g, r) =>
+    g.releaseProblems(r.order, r.file, r));
+  if (no) {
+    await k.ports.notify.put(client, { to: { kind: "operator" },
+      kind: "to-read", refersTo: ["release-held", job.toLowerCase()] });
+  }
+  return no;
 }

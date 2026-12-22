@@ -17,6 +17,7 @@ import {
 import type { ProdHost } from "./build";
 import { fileCardDocs } from "./card-filing";
 import { ensureJobFolder } from "./job-usage";
+import { releaseHeld } from "./release-hold";
 
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
@@ -251,6 +252,10 @@ export async function deliverDue(h: ProdHost, d: OrderDeps & {
       const seen = await h.db.query("select 1 from host_kv where area = "
         + "'runner-done' and key = $1", [key]);
       if (seen.rows.length > 0) continue;
+      // the folder must still be the one approved (4qh)
+      const no = await releaseHeld(h, { client: c, job,
+        file: d.files(c)[id]!, builds: d.builds });
+      if (no) continue;
       await fileHeroAsset(h, c, job, d.files(c)[id]!, built);
       const r = await d.deliver({ client: c, job, version: 1,
         name: `${c}-site`, files: built });

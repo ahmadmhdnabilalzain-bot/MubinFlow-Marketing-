@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  approvedPictures, buildMatchProblems, fileSha, keptFrom,
+  approvedPictures, buildMatchProblems, fileSha, keptFrom, releaseProblems,
 } from './lib/build-match.mjs';
 import { compareBuild } from './lib/build-match-compare.mjs';
 import { pictureFingerprint } from './lib/card-pick.mjs';
@@ -199,4 +199,58 @@ test('4qh: once a concept is picked, no other preview can stand in',
       ['c-1', 'c-2']) };
     const entry = await compare(order, { ...ok, concept: 'c-2' });
     assert.equal(entry.concept, 'c-1');
+  });
+
+// Review follow-on: the version names a build record, a release is
+// re-checked against the approved fingerprint, and the judge is also
+// shown the phone and the Arabic first screen.
+const recorded = (over = {}) => ({ judgeBy: 'owner',
+  keptPreviews: keptFrom(doc, ['c-1']),
+  records: [{ ...built, finished: 't1', ...over }] });
+
+test('4qh: --version is tied to the build record', async () => {
+  await assert.rejects(compare(recorded({ version: 3 }), ok),
+    /version 2 is not the build record's version 3/);
+  const two = recorded();
+  two.records.push({ ...built, finished: 't2' });
+  await assert.rejects(compare(two, { ...ok, version: '1' }),
+    /version 1 is older than the build record/);
+  const m = await compare(recorded(), ok);
+  const rebuilt = { ...recorded({ finished: 't9' }), buildMatch: [m] };
+  assert.match(problems(rebuilt), /another build record/);
+  assert.equal(problems({ ...recorded(), buildMatch: [m] }), '');
+});
+
+test('4qh: a release is refused once the folder is not the approved one',
+  async () => {
+    const order = recorded();
+    order.buildMatch = [await compare(order, ok)];
+    order.approved = { version: 2 };
+    assert.deepEqual(releaseProblems(order, orderFile), []);
+    put('build/extra.css', 'x');
+    assert.match(releaseProblems(order, orderFile).join(), /changed/);
+    fs.rmSync(path.join(tmp, 'build', 'extra.css'));
+    assert.match(releaseProblems({ ...order, approved: undefined },
+      orderFile).join(), /no approved version/);
+    assert.deepEqual(releaseProblems({}, orderFile), []);
+  });
+
+test('4qh: the judge sees phone and Arabic beside the approved picture',
+  async () => {
+    const order = { ...recorded(), judgeBy: undefined };
+    let sent;
+    const capture = (_d, to) => {
+      shot(_d, to);
+      const phone = to.replace('.png', '-phone.png');
+      fs.writeFileSync(phone, 'phone');
+      return { phone, arabic: null };
+    };
+    const ask = async (a) => { sent = a; return { model: 'm',
+      text: '{"verdict":"match","note":"ok"}' }; };
+    const m = await compare(order, ok, { capture, ask, model: 'm' });
+    assert.deepEqual(sent.files.map((f) => f.name),
+      ['approved.png', 'page.png', 'page-phone.png']);
+    assert.match(sent.task, /desktop English only/);
+    assert.match(m.seen.phone, /^sha256:/);
+    assert.equal(m.seen.arabic, null);
   });

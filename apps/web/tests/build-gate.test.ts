@@ -20,7 +20,8 @@ const put = (order: object) => {
     JSON.stringify(order));
 };
 type K = Parameters<typeof buildGate>[0];
-const kit = (artifacts: string[]) => ({ ports: { store: {
+const kit = (artifacts: string[], jobKind = "website") => ({ ports: {
+  store: { get: async () => ({ ok: true, record: { kind: jobKind } }),
   list: async (_c: string, _t: string, keep: (x: object) => boolean) => ({
     ok: true, records: artifacts.map((artifact) => ({ jobNumber: "J-1",
       envelope: { artifact, version: 1 } })).filter(keep)
@@ -40,9 +41,16 @@ describe("the approve button holds an unmatched build (4qh)", () => {
         .toBe(HELD);
     });
   it("lets an order type without pictures through", async () => {
-    expect(await buildGate(kit(["website-build"]), "c-1", "J-1", 1))
-      .toBeNull();
+    expect(await buildGate(kit(["website-build"], "social"), "c-1",
+      "J-1", 1)).toBeNull();
   });
+  it("holds a website with no order file and no concept document",
+    async () => {
+      expect(await buildGate(kit(["website-build"]), "c-1", "J-1", 1))
+        .toBe(HELD);
+      delete process.env["MARKETING_ORDERS_DIR"];
+      expect(await buildGate(kit([]), "c-1", "J-1", 1)).toBe(HELD);
+    });
   it("is called by approveFinal before any approval", async () => {
     put({ conceptPath: "cards" });
     const k = kit(["website-build"]);

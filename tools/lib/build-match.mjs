@@ -6,7 +6,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildOf, fileSha, folderSha } from './build-folder.mjs';
+import {
+  buildOf, buildRecordOf, fileSha, folderSha, versionFaults,
+} from './build-folder.mjs';
 import { cardPickOf } from './concept-set.mjs';
 import { previewOf } from './preview-flow.mjs';
 
@@ -71,6 +73,11 @@ function entryFaults(order, m, approved, orderFile) {
     out.push(`build match: version ${m.version} differs from the `
       + `approved picture: ${m.note}`);
   }
+  if (m.record !== undefined && m.record !== buildRecordOf(order)?.stamp) {
+    out.push(`build match: version ${m.version} was compared with another `
+      + 'build record; run build-match again (4qh)');
+  }
+  out.push(...versionFaults(order, m.version));
   const now = buildOf(order, orderFile);
   if (!now || now.sha256 !== m.build?.sha256) {
     out.push(`build match: the build of version ${m.version} changed or `
@@ -113,4 +120,18 @@ export function buildMatchProblems(order, version, orderFile,
   }
   return [...bad, ...entryFaults(order, last, approved, orderFile),
     ...copyFaults(last, version, copy)];
+}
+
+/** Why the build may not leave us (zip, download, go-live): the folder
+ * must still be the one the approval was given for; [] when it is, and
+ * for an order that had no pictures to match. */
+export function releaseProblems(order, orderFile,
+  { pictured = false, copy = null, version } = {}) {
+  if (!pictured && !wentThroughPictures(order)
+    && approvedPictures(order).length === 0) return [];
+  const v = version ?? order.approved?.version;
+  if (!Number.isInteger(v)) {
+    return ['build match: there is no approved version to release (4qh)'];
+  }
+  return buildMatchProblems(order, v, orderFile, { pictured, copy });
 }
