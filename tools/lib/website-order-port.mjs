@@ -14,6 +14,8 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
+import { MATCH } from './build-match-key.mjs';
+import { buildMatchStep } from './build-match-step.mjs';
 import { CARDS } from './card-deps.mjs';
 
 export { stateOf };
@@ -153,7 +155,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
-      : judgeStep({ file: files[id], step, flow, deps: makers[JUDGE],
+      : judgeStep({ file: files[id], step, flow,
+        deps: makers[JUDGE] && { ...makers[JUDGE], make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
@@ -161,6 +164,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (isCardStep(readJson(files[id]), step)) {
         return runCardStep(step, { file: files[id], deps: makers[CARDS],
           jobNumber, flow });
+      }
+      // the built pages against the approved picture (4qh)
+      if (step === 'build-match') {
+        return buildMatchStep({ file: files[id], flow, jobNumber,
+          deps: makers[MATCH], maker: makers['website-build'] });
       }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council

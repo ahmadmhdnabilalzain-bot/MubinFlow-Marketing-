@@ -23,16 +23,18 @@ export function homeMotion() {
 
 const KINDS = {
   product: { body: productBody, faults: productFaults,
-    css: () => [css('product.css'), css('window.css'), homeMotion()] },
+    css: () => [css('frame.css'), css('product.css'), css('window.css'),
+      homeMotion()] },
   contact: { body: contactBody,
     faults: (p, ctx) => [...wordFaults(p, ctx.facts),
       ...contactFaults(p, ctx)],
-    css: () => [css('plain.css'), css('contact.css')] },
+    css: () => [css('frame.css'), css('plain.css'), css('contact.css')] },
   about: { body: aboutBody,
     faults: (p, ctx) => [...wordFaults(p, ctx.facts), ...aboutFaults(p)],
-    css: () => [css('plain.css'), css('product.css'), css('about.css')] },
+    css: () => [css('frame.css'), css('plain.css'), css('product.css'),
+      css('about.css')] },
   legal: { body: legalPageBody, faults: () => [],
-    css: () => [css('legal-page.css')] },
+    css: () => [css('frame.css'), css('legal-page.css')] },
 };
 
 /** { body, css } of a composed page, or null. `linkOf(destination)`. */

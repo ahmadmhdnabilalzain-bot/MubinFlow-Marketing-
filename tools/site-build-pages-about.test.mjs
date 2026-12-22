@@ -24,11 +24,12 @@ test('one screen of each product opens About', () => {
   assert.match(open, /broker-home[\s\S]*mk-home/);
 });
 
-test('the app window shows one screen, large', () => {
+test('the app window shows its screen in front of the next one', () => {
   const html = appWindow({ p: { name: 'MubinFlow - Marketing',
     live: { en: 'Live' }, note: { en: 'Demo' } }, lead: nodes('M'),
   lang: 'en', ctx, acts: '', ids: ['mk-home', 'broker-home'] });
-  assert.equal(html.match(/<figure/g)?.length, 1);
+  assert.equal(html.match(/<figure/g)?.length, 2);
+  assert.match(html, /pp-back[\s\S]*broker-home[\s\S]*pp-main[\s\S]*mk-home/);
 });
 
 test('a button label is one run of text around a Latin name', () => {

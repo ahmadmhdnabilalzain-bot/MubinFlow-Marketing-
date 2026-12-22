@@ -38,14 +38,17 @@ export const keptLogos = (order) => logoFiles(order?.brand?.kind
  * `logo` names come first; only a concept that names none falls back to
  * the order's kept logo files, and only an order that names none (never
  * a client job) to the supplied wordmark. A named file that is not
- * found is never swapped for another. The folders: `--brand-dir`, the
- * order's `brandDir`, then the screen folders. A name is data: only a
- * picture inside those folders is taken, plus the file the order's
- * logo job recorded. */
+ * found is never swapped for another. The folders: the order's
+ * `brandDir`, else (never a client job) `--brand-dir`, then the screen
+ * folders: a client's order never reads the shared folder. A name is
+ * data: only a picture inside those folders is taken, plus the file the
+ * order's logo job recorded. */
 export function wordmarkFile(order, opts = {}, concept) {
   const kept = keptLogos(order);
   const own = order?.job === 'client' ? [] : [WORDMARK];
-  const folders = [opts['brand-dir'], order?.brandDir,
+  // an order's own brand folder stands alone: never another's mark
+  const shared = order?.job === 'client' ? null : opts['brand-dir'];
+  const folders = [order?.brandDir || shared,
     ...screenFolders(order, opts)].filter(Boolean).map((d) => path.resolve(d));
   const recorded = order?.logoJob?.file && path.resolve(order.logoJob.file);
   const names = concept?.logo ? logoFiles(concept.logo)

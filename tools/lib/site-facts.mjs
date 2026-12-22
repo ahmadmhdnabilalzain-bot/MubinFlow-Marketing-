@@ -4,7 +4,7 @@
 // the picked concept. Nothing here is guessed; what is absent stays so.
 import fs from 'node:fs';
 import path from 'node:path';
-import { conceptOf } from './website-makers.mjs';
+import { conceptOf } from './concept-of.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { currentWords } from './site-current.mjs';
 import { needSentences, shortOf, sourceOf } from './site-source.mjs';

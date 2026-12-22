@@ -13,10 +13,14 @@ const AR_BLOCK = Array(12).fill('نرحب بكم في صفحتنا.').join(' ');
 /** A page text in the shape the writer is told to keep. */
 import { partSaid } from './site-standins-parts.mjs';
 import { repaired, shortened } from './site-standins-repair.mjs';
+import { richBlocks, richCopy } from './site-standins-rich.mjs';
 
-export const pageText = (h1, first, block, part) =>
-  `# ${h1}\n\n${first ? `${first} ` : ''}${block}\n\n## ${part} one`
-  + `\n\n${block}\n\n## ${part} two\n\n${block}`;
+export const pageText = (h1, first, block, part) => {
+  const [lead, one, two] = Array.isArray(block) ? block
+    : [block, block, block];
+  return `# ${h1}\n\n${first ? `${first} ` : ''}${lead}\n\n## ${part} one`
+    + `\n\n${one}\n\n## ${part} two\n\n${two}`;
+};
 
 export function standInSeat(log, dieAt = null) {
   return async ({ step, task, facts: sheet }) => {
@@ -42,7 +46,8 @@ export function standInSeat(log, dieAt = null) {
       const heading = home ? facts.concept.headline.en : page;
       const foot = home ? facts.footer?.lines ?? [] : [];
       const [one, two] = buttonsOf(task);
-      return json({ heading, english: pageText(heading, '', SAMPLE,
+      const said = richCopy() ? richBlocks(page, 'en') : SAMPLE;
+      return json({ heading, english: pageText(heading, '', said,
         'Section').replace('## Section one', `## ${task.match(
         /Hold a "## ([^"]+)"/)?.[1] ?? 'Section one'}`).replace(
         /(## Vision\n\n)/, '$1We aim higher. ')
@@ -58,13 +63,15 @@ export function standInSeat(log, dieAt = null) {
     const [, under] = JSON.parse(task.split('[ENGLISH]\n')[1]
       .split('\n[END ENGLISH]')[0]).english.split('\n---\n');
     const foot = under ? `\n\n---\n${under}` : '';
-    let arabic = pageText(h1, '', AR_BLOCK, 'القسم') + foot;
+    const rich = richCopy() ? richBlocks(page, 'ar') : null;
+    let arabic = pageText(h1, '', rich ?? AR_BLOCK, 'القسم') + foot;
     if (task.includes('## الرؤية')) arabic = arabic.replace('## القسم one',
       '## الرؤية');
     return json({ arabic,
       gloss: 'A fixture line standing in.',
-      ctaLabelAr: ar, ctaLabel2Ar: ar, titleAr: ar.slice(0, 60),
-      descriptionAr: ar });
+      ctaLabelAr: ar, ctaLabel2Ar: ar,
+      titleAr: (rich?.[1] ?? ar).slice(0, 60),
+      descriptionAr: (rich?.[2] ?? ar).slice(0, 150) });
   };
 }
 
@@ -96,7 +103,7 @@ function restated(task) {
 const screenAr = (task) => ({ lines: JSON.parse(task.slice(
   task.lastIndexOf('[{'))).map(({ id, en }) => ({ id, ar: [AR.split('،')[0],
   ...(/UAE/.test(en) ? ['الإمارات'] : []),
-  ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
+  ...(en.match(/\b[A-Z]\w+ - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
   .join(' ') })) });
 
 /** Filler lines for each screen of the tour. */

@@ -69,7 +69,7 @@ address.
 - article-type (item 53): Article type on articles
 - person-schema (item 54): Person with sameAs
 - nap (item 55): one phone, shown on the page
-- breadcrumbs (item 56): BreadcrumbList on nested pages
+- breadcrumbs (item 56): BreadcrumbList on nested pages [needs address]
 - in-language (item 57): inLanguage on page markup [needs address]
 - ratings-visible (item 58): no invented ratings
 - social-tags (item 60): the head holds meta og:title, og:description,

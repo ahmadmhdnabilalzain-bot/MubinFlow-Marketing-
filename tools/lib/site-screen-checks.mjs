@@ -10,7 +10,8 @@ const list = (v) => (Array.isArray(v) ? v : []);
 /** [name, the line's {en,ar}, the signed English] of every line. */
 const linesOf = (s, en) => [['headline', s.headline, en.headline],
   ['lead', s.lead, en.lead], ['liveMark', s.liveMark, en.liveMark],
-  ['demoLabel', s.demoLabel, en.demoLabel],
+  ...(en.demoLabel || s.demoLabel
+    ? [['demoLabel', s.demoLabel, en.demoLabel]] : []),
   ...en.actions.map((a, i) => [`action-${i + 1}`,
     list(s.actions)[i]?.label, a]),
   ...en.menu.map((m, i) => [`menu-${i + 1}`, list(s.menu)[i], m])];

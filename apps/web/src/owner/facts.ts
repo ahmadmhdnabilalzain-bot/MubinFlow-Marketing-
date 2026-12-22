@@ -48,6 +48,10 @@ export type HealthFact = { snapshot: HealthSnapshot; alerts: Alert[];
   parts?: { at: string; parts: { id: string; state: string;
     note: string }[] } };
 
+/** A website order that is not working: who it waits for, and why. */
+export type WaitFact = { client: string; order: string; step: string;
+  who: "client" | "owner" | "team" | "time"; why: string; since: string };
+
 export type Facts = {
   /** The instant the facts were read, ISO. */
   asOf: string;
@@ -55,6 +59,7 @@ export type Facts = {
   views: Record<string, ClientView>;
   tasks: TaskFact[];
   orders: OrderFact[];
+  waits?: WaitFact[];
   runs: RunFact[];
   costs: CostFact[];
   /** Support-form entries and complaints (LEDGER 4rt). */
@@ -76,7 +81,7 @@ export const STAGES = ["onboarding", "strategy", "planning",
   "operations"] as const;
 
 export const emptyFacts = (asOf: string): Facts => ({ asOf, clients: [],
-  views: {}, tasks: [], orders: [], runs: [], costs: [], support: [],
+  views: {}, tasks: [], orders: [], waits: [], runs: [], costs: [], support: [],
   entries: [], decisions: [], inbox: [], standing: [], firstShot: null,
   costTable: null, health: null, agents: [],
   rules: [] });

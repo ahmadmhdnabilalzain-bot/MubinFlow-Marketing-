@@ -17,6 +17,7 @@ import {
 }
   from "../social-view";
 import { readZip } from "../zip-store";
+import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
 import { jobAct } from "./mine-job";
 
@@ -205,6 +206,15 @@ export async function zipOf(seat: Seat, client: string, job: string,
     sha: d.record.sha256 } : version === 1 ? await socialRow(client, job)
     : undefined;
   if (!mine) return no("not-found", "there is no such download");
+  if (d.ok) {
+    // a site's zip leaves only while its build is the approved one (4qh)
+    const j = await s.value.ports.store.get(client, "job", job);
+    // a job we cannot read may be a site: its zip does not leave
+    if (!j.ok || j.record.kind === "website"
+      && await releaseGate(s.value, client, job)) {
+      return no("final-check", "our final checks are not finished");
+    }
+  }
   const bytes = readZip(client, mine.ref);
   if (!bytes) return no("not-found", "the file is not kept any more");
   const sha = createHash("sha256").update(bytes).digest("hex");

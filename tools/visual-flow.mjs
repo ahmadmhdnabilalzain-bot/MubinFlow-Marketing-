@@ -211,7 +211,9 @@ async function build(file, recFile) {
     return;
   }
   order.records.push({ ...rec, artifact: 'website-build' });
-  order.signed.push('website-build');
+  if (!order.signed.includes('website-build')) {
+    order.signed.push('website-build');
+  }
   write(file, order);
   console.log(`RECORDED website-build ${rec.kind} by ${rec.role}`);
 }

@@ -15,6 +15,7 @@ import { slotLines, slotTable } from './concept-slots.mjs';
 import { intakeOf } from './order-context.mjs';
 import { liveOnlyFaults } from './live-only.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
+import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
@@ -171,8 +172,8 @@ export function conceptSheet(order) {
     + 'and the whole offer at once, and lead to the actions above.',
   w.actions ? cut(clean(w.actions, order, t), 300) : cut(clean(w.why,
     order, t), 240)),
-  ...sec('Kept brand', kept ? `Colours: ${kept.colours.map((c) =>
-    `#${c}`).join(', ')}. Use only these.` : 'No kept colours.',
+  ...sec('Kept brand', kept ? `Colours: ${withInkAndGround(kept.colours)
+    .map((c) => `#${c}`).join(', ')}. Use only these.` : 'No kept colours.',
   'Fonts are chosen by us.'),
   ...sec('Real assets on file', ...assetLines(order)),
   ...sec('Sector patterns (a visitor expects to see first)',

@@ -1,0 +1,18 @@
+state "ready-to-judge"
+holds in force: judging is held by the owner (4oj); the review step is held by the owner (4ua)
+RECORDED website-visuals make by generation-specialist
+round 2 state ready-to-judge signed=false
+  website-visuals: remade once, waits for the creative director's second review
+round 2 state ready-to-judge signed=false
+  website-visuals: the creative director still asks for changes after the remake
+  team {"pictures":["p1.png","p2.png"],"points":["the sky is flat"]}
+# website-visuals: for our team
+
+Pictures, first then remade:
+- <scratch>/p1.png
+- <scratch>/p2.png
+
+What the creative director still asks:
+- the sky is flat
+
+exit 0

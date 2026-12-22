@@ -43,7 +43,9 @@ test('the QA gate reads every page but the 404, and names the page',
     const out = await bundleQaFaults(files, { qa });
     assert.deepEqual(seen.map((x) => x[0]).sort(),
       ['about.html', 'index.html']);
-    assert.deepEqual(seen[0][1], { handlers: ['site-forms'] });
+    assert.deepEqual(seen[0][1].handlers, ['site-forms']);
+    // served from the site's root, as a visitor's browser reads it
+    assert.ok(seen[0][1].root);
     assert.deepEqual(out, ['about.html: 390 px: dead link']);
   });
 

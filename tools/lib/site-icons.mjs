@@ -1,7 +1,7 @@
 // The favicon set and web manifest of a built site (W-WEB-FIX-SITE,
 // item 3): favicon.ico (16, 32 and 48 px), icon-192, icon-512, a
 // maskable icon, the apple-touch-icon and site.webmanifest, all cut from
-// the client's own picture. With no picture of the client's, a plain
+// the client's logo, never a page picture. With no logo, a plain
 // monogram of the brand's first letter is drawn in the page's colours.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 const sharp = createRequire(new URL('../../packages/asset-pipe/package.json',
   import.meta.url))('sharp');
 export const MANIFEST = 'site.webmanifest';
+export const TOUCH_ICON = 'apple-touch-icon.png';
 export const ICON_FILES = ['favicon.ico', 'icon-192.png', 'icon-512.png',
   'icon-maskable.png', 'apple-touch-icon.png', MANIFEST];
 
@@ -44,24 +45,29 @@ async function monogram(name, bg, fg) {
   return sharp(Buffer.from(svg)).png().toBuffer();
 }
 
-/** Writes the set into dir; `from`: path of the client's picture or
- * null; `look`: { bg, fg } colours of the page as [r,g,b]. Returns the
- * manifest's text. */
+/** The logo, whole, on the page's colour; null when there is none or it
+ * cannot be read. */
+async function fromLogo(from, bg) {
+  if (!from || !fs.existsSync(from) || fs.statSync(from).isDirectory()) {
+    return null;
+  }
+  return sharp(from, { density: 300 }).resize(512, 512,
+    { fit: 'contain', background: bg }).flatten({ background: bg })
+    .png().toBuffer().catch(() => null);
+}
+
+/** Writes the set into dir; `from`: the client's logo file or null;
+ * `look`: { bg, fg } colours of the page as [r,g,b]. Returns the logo
+ * the icons were cut from, or null for a drawn monogram. */
 export async function makeIcons(dir, { name, from, look, lang = 'en' }) {
   const bg = hex(look.bg), fg = hex(look.fg);
-  const src = from && fs.existsSync(from) && !fs.statSync(from)
-    .isDirectory() ? from : null;
-  // a picture that cannot be read gives the monogram, not a failed build
-  const base = await (src ? sharp(src).resize(512, 512, { fit: 'cover' })
-    .png().toBuffer() : Promise.reject(new Error('no picture')))
-    .catch(() => monogram(name, bg, fg));
+  const cut = await fromLogo(from, bg);
+  const base = cut ?? await monogram(name, bg, fg);
   const at = (n, b) => fs.writeFileSync(path.join(dir, n), b);
   const px = (n) => sharp(base).resize(n, n).png().toBuffer();
   at('icon-512.png', base);
   at('icon-192.png', await px(192));
-  if (!fs.existsSync(path.join(dir, 'apple-touch-icon.png'))) {
-    at('apple-touch-icon.png', await px(180));
-  }
+  at('apple-touch-icon.png', await px(180));
   // maskable: the picture on the page's colour, inside the safe zone
   at('icon-maskable.png', await sharp({ create: { width: 512, height: 512,
     channels: 4, background: bg } }).composite([{ input: await px(360),
@@ -77,7 +83,7 @@ export async function makeIcons(dir, { name, from, look, lang = 'en' }) {
       { src: '/icon-maskable.png', sizes: '512x512', type: 'image/png',
         purpose: 'maskable' }] };
   at(MANIFEST, `${JSON.stringify(man, null, 2)}\n`);
-  return man;
+  return cut ? from : null;
 }
 
 /** The head tags of the set (root paths, so they hold on any host). */

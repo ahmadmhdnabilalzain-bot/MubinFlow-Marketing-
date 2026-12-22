@@ -20,6 +20,7 @@ import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
 import { composedFaults, isComposed } from './pages/index.mjs';
 import { focusScreens } from './pages/focus.mjs';
+import { rowScreens } from './rows.mjs';
 import { needsOf } from './pages/needs.mjs';
 import { serverConfig } from './pages/server.mjs';
 import { approvedCopy, withLegalChanges } from './legal-changes.mjs';
@@ -103,9 +104,11 @@ const sceneOf = (json, theme) => {
   return null;
 };
 
-/** The staged screens trimmed to content, each with its phone crop. */
-const preparedScreens = async (out, whole, ids) => focusScreens(out,
-  await cropScreens(out, whole, ids), ids, whole);
+/** The staged screens trimmed to content, each with its phone crop;
+ * the home tours' own crops end on whole rows. */
+const preparedScreens = async (out, whole, ids, toured) => rowScreens(out,
+  await focusScreens(out, await cropScreens(out, whole, ids), ids, whole),
+  toured);
 
 /** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
@@ -140,7 +143,8 @@ export async function buildSite(d) {
     signedScreen: signedScreenOf(d.concept, copy.firstScreen) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
-      ...base.captures.map((a) => a.id)])]);
+      ...base.captures.map((a) => a.id)])],
+    base.first.groups.flatMap((g) => g.screens));
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;
   base.switchWords = (copy.body ?? copy).languageSwitch;
@@ -153,11 +157,13 @@ export async function buildSite(d) {
     ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
-    staged: Boolean(base.first),
+    differences: d.differences,
     conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };
   const deps = { ask: d.ask, cache: d.cache };
-  // a page composed in code needs no page plan from a seat
-  c.composed = (page) => isComposed(page, base);
+  // a page composed in code needs no page plan from a seat: the staged
+  // home page is one
+  c.composed = (page) => (page.key === 'home' && Boolean(base.first))
+    || isComposed(page, base);
   const design = await designOf(c, plan, deps);
   const units = [design.system, ...design.pages];
   const cost = units.reduce((n, u) => n + u.cost, 0);

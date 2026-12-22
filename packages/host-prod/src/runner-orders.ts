@@ -7,14 +7,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { readBuildFilesOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
-import {
-  marketingRecordAsset, marketingSaveVersion,
-} from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import {
+  syncBuild, tellDiffers, tellWaits, type Doc,
+} from "./build-record";
 import { fileCardDocs } from "./card-filing";
 import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
@@ -62,7 +61,14 @@ export type OrderDeps = { files: Files; tools: Tools; makers?: object;
   flow?: unknown; dry?: boolean;
   /** The concept path new orders open on: the five cards (LEDGER 4yg)
    * unless a walk of the older council path names it. */
-  conceptPath?: "cards" | "council" };
+  conceptPath?: "cards" | "council";
+  /** Where the jobs' folders are (`MF_JOBS_ROOT`). */
+  jobsRoot?: string;
+  /** Where finished sites are served from (`MARKETING_BUILDS_DIR`). */
+  builds?: string | undefined };
+
+type Ran = { ok: boolean; message?: string; told?: boolean;
+  waits?: string; doc?: Doc };
 
 /** The jobs table's website-order port, over every client's order file,
  * with the client's own pick joined at its lock. */
@@ -79,20 +85,31 @@ WebsiteOrderPorts {
       await fileCardDocs(h, c, d.tools.jobNumberOf(file, id), file);
     }
   };
-  /** A card step meters its calls and writes the picked concept under
-   * the job's folder, so it stands before the step runs. */
+  /** A step meters its calls under the job's folder, on either concept
+   * path, so it stands before the step runs. */
   const jobFolder = async (c: string, id: string) => {
     const file = d.files(c)[id];
-    const root = process.env["MF_JOBS_ROOT"];
-    if (!file || !root || d.conceptPath === "council") return;
+    const root = d.jobsRoot ?? process.env["MF_JOBS_ROOT"];
+    if (!file || !root) return;
     const made = await ensureJobFolder(h.ports.store, root, c,
       d.tools.jobNumberOf(file, id));
     if (!made.ok) console.warn(made.message);
+  };
+  /** The newest build is the job's website-build document, so the
+   * change chat and the client's review find it (WL-11), and it is the
+   * one published. */
+  const built = async (c: string, id: string, doc?: Doc) => {
+    const file = d.files(c)[id];
+    if (file) {
+      await syncBuild(h, { builds: d.builds, client: c, file, doc,
+        job: d.tools.jobNumberOf(file, id) });
+    }
   };
   return { orders: (c) => of(c).orders(c),
     state: async (c, id) => {
       const s = await of(c).state(c, id);
       await fileCards(c, id);
+      await built(c, id);
       return s;
     },
     maySpend: async (c, id, step) => {
@@ -107,16 +124,13 @@ WebsiteOrderPorts {
     },
     run: async (c, id, step, at) => {
       await jobFolder(c, id);
-      const r = await of(c).run(c, id, step, at) as { ok: boolean;
-        doc?: { envelope: object; body: object } };
-      // the built site is the job's website-build document, so the
-      // change chat and the client's review find it (WL-11)
-      if (step === "website-build" && r.ok && r.doc) {
-        await marketingSaveVersion({ store: h.ports.store,
-          now: h.time.iso } as never, { kind: "agent",
-          id: "web-developer" }, { client: c, jobNumber: d.tools
-          .jobNumberOf(d.files(c)[id]!, id), envelope: { ...r.doc
-          .envelope, client: c }, body: r.doc.body });
+      const r = await of(c).run(c, id, step, at) as Ran;
+      await built(c, id, r.doc);
+      const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
+      // what still differs after the repairs, or waits, is told once
+      if (r.told) await tellDiffers(h, c, job, r.message ?? "");
+      if (r.waits) {
+        await tellWaits(h, c, job, r.waits, r.message ?? "");
       }
       return r as never;
     } };
@@ -211,62 +225,4 @@ export const zipPath = (address: string) => {
   return p === "" || p.endsWith("/") ? `${p}index.html` : p;
 };
 
-export type Deliver = (i: { client: string; job: string; version: number;
-  name: string; files: { path: string; bytes: Uint8Array }[] }) =>
-  Promise<{ ok: boolean }>;
-
-type Made = { artifact?: string; loop?: { job?: string;
-  render?: { model?: string; route?: string } } };
-
-/** The hero picture the build copied beside index.html is a picture we
- * made: its asset record (model, route, the loop record's id) is read
- * from the order's picture step and filed once, so the zip's licence
- * lines can name it. A record already filed is not filed again. */
-async function fileHeroAsset(h: ProdHost, client: string, job: string,
-  orderFile: string, built: { path: string }[]): Promise<void> {
-  const hero = built.find((f) => /-hero-picture\.[a-z]+$/.test(f.path));
-  if (!hero) return;
-  let records: Made[] = [];
-  try { records = JSON.parse(fs.readFileSync(orderFile, "utf8")).records
-    ?? []; } catch { return; }
-  const made = [...records].reverse().find((r) => r.artifact
-    === "website-concept-pictures" && r.loop?.render?.model);
-  const r = made?.loop?.render;
-  if (!made?.loop?.job || !r?.model || !r.route) return;
-  await marketingRecordAsset(h.ports.store, { client, jobNumber: job,
-    path: hero.path, origin: "made", model: r.model, route: r.route,
-    loop: made.loop.job, at: h.time.iso() } as never);
-}
-
-/** A built site of an approved order with no host yet is delivered as a
- * zip (once for the job): the client gets it with the set-up guides. */
-export async function deliverDue(h: ProdHost, d: OrderDeps & {
-  deliver: Deliver; builds: string }): Promise<string[]> {
-  const out: string[] = [];
-  const all = await h.ports.store.operatorViewClientIds();
-  await eachClient(all.ok ? all.clients : [], async (c) => {
-    const port = websiteOrders(h, d);
-    for (const id of await port.orders(c)) {
-      if ((await port.state(c, id)).step !== "hosting") continue;
-      const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
-      let built: ReturnType<typeof readBuildFilesOf> = [];
-      try { built = readBuildFilesOf({ root: d.builds,
-        name: job.toLowerCase() }); } catch { /* no build yet */ }
-      // the whole folder goes in the zip: pictures and styles too
-      if (!built.some((f) => /\.html?$/i.test(f.path))) continue;
-      const key = `deliver:${c}:${job}`;
-      const seen = await h.db.query("select 1 from host_kv where area = "
-        + "'runner-done' and key = $1", [key]);
-      if (seen.rows.length > 0) continue;
-      await fileHeroAsset(h, c, job, d.files(c)[id]!, built);
-      const r = await d.deliver({ client: c, job, version: 1,
-        name: `${c}-site`, files: built });
-      if (!r.ok) continue;
-      await h.db.query("insert into host_kv values ('runner-done', $1, "
-        + "'1', $2) on conflict (area, key) do nothing",
-      [key, h.time.iso()]);
-      out.push(job);
-    }
-  });
-  return out;
-}
+export { deliverDue, type Deliver } from "./deliver-due";

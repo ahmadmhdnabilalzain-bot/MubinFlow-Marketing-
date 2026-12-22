@@ -1,0 +1,16 @@
+/* What every inner page shares: one hairline, one reading colour (a plain
+   value, so the contrast check reads it), and a footer on the same twelve
+   columns as the closing action above it. */
+:root{--line:#5b6471;--body:#c9ced6}
+@media(min-width:64rem){
+.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
+gap:.5rem 2rem;align-items:center}
+.foot p{grid-column:1/7}
+.foot p:first-of-type{grid-row:1}
+.foot p:last-of-type{grid-row:2}
+.foot p:only-of-type{grid-row:1/span 2}
+.foot :is(.nav,.social){grid-column:7/-1;justify-self:end}
+.foot .nav{grid-row:1}
+.foot .social{grid-row:2}
+}
+.sec::after{display:none}

@@ -24,7 +24,7 @@ export function productOf(page, ctx) {
   const screens = filed.length ? filed
     : group.screens.filter((id) => ctx.screens[id]);
   return { name: group.product.en, live: group.live, note: group.note,
-    window: filed.length > 0, screens };
+    window: filed.length > 0, screens, signed: group.screens };
 }
 
 /** Each product's first screen, in the first screen's order. */

@@ -1,8 +1,9 @@
-// The stand-in order's brief, assessment and four site documents, made
-// by the flow's own `make` and its one client approval, with free
-// stand-ins (USD 0). It opens the review loop in code, so it runs only
-// as its own process (4tr, 4ua):
+// A stand-in order's brief, assessment and site documents (those it has
+// not signed), made by the flow's own `make` and the client's approval,
+// with free stand-ins (USD 0). It opens the review loop in code, so it
+// runs only as its own process (4tr, 4ua):
 //   node --import tsx <this file> <order.json> <jobs root>
+//     [job number] [documents, comma-separated]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,14 +47,22 @@ async function makeBriefs(flow, make, file, order) {
   const kit = await import('../../lib/make-testkit.mjs');
   const scripted = (input, artifact) => ({ session: kit.inOrder(
     kit.submits(input(order)), kit.signs(order.client, artifact)) });
-  await make('client-brief', scripted(unsaid(kit.briefInput),
-    'client-brief'));
-  await flow.main(['signoff', file, 'client-brief', '--typed', 'Confirmed']);
-  await make('assessment-website',
-    scripted(kit.assessInput, 'assessment-website'));
+  if (!signedOn(file).includes('client-brief')) {
+    await make('client-brief', scripted(unsaid(kit.briefInput),
+      'client-brief'));
+    await flow.main(['signoff', file, 'client-brief', '--typed',
+      'Confirmed']);
+  }
+  if (!signedOn(file).includes('assessment-website')) {
+    await make('assessment-website',
+      scripted(kit.assessInput, 'assessment-website'));
+  }
 }
 
-async function makeSiteDocs(file, jobsRoot) {
+const signedOn = (file) =>
+  JSON.parse(fs.readFileSync(file, 'utf8')).signed;
+
+async function makeSiteDocs(file, jobsRoot, jobNumber, wanted) {
   process.env.MF_JOBS_ROOT = jobsRoot;
   process.env.MF_SPEND_ROOT = path.join(jobsRoot, 'spend');
   await import('../../lib/gen-loop-open-testkit.mjs');
@@ -63,20 +72,27 @@ async function makeSiteDocs(file, jobsRoot) {
   const stand = await import('../../lib/site-standins-testkit.mjs');
   const { standInPageGate } = await import('../../lib/site-arabic-gate.mjs');
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const make = maker(flow, makeDispatch, file, order.jobNumber);
+  const make = maker(flow, makeDispatch, file,
+    jobNumber ?? order.jobNumber);
   await makeBriefs(flow, make, file, order);
   const site = (artifact) => make(artifact, { seat: stand.standInSeat([]),
     pageGate: standInPageGate, loop: config(false),
     session: stand.reviewingSession(order.client,
       { artifact, version: 1, open: () => [] }, []) });
-  for (const a of DOCS) await site(a);
-  // one client approval covers the documents that wait for it
-  await flow.main(['signoff', file, 'website-documents', '--typed', 'yes']);
-  const signed = JSON.parse(fs.readFileSync(file, 'utf8')).signed;
-  const missed = DOCS.filter((a) => !signed.includes(a));
+  const asked = wanted?.split(',') ?? DOCS;
+  const due = asked.filter((a) => !signedOn(file).includes(a));
+  for (const a of due) await site(a);
+  // one client approval covers the four; fewer are approved each alone,
+  // for those that wait for the client
+  const alone = asked.length < DOCS.length;
+  for (const a of alone ? asked : ['website-documents']) {
+    if (signedOn(file).includes(a)) continue;
+    await flow.main(['signoff', file, a, '--typed', 'yes']);
+  }
+  const missed = asked.filter((a) => !signedOn(file).includes(a));
   if (missed.length > 0) throw new Error(`not signed: ${missed.join()}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await makeSiteDocs(process.argv[2], process.argv[3]);
+  await makeSiteDocs(...process.argv.slice(2));
 }

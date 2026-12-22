@@ -50,7 +50,7 @@ export { recordProblems, systemResolver } from "./resolve-check";
 export type { Expected, Resolver } from "./resolve-check";
 export { liveCheck } from "./live-check";
 export {
-  readBuild, readBuildFiles, readBuildFilesOf, readBuildOf,
+  publishBuild, readBuild, readBuildFiles, readBuildFilesOf, readBuildOf,
   writeBuild, type BuildFolder,
 } from "./build-folder";
 export { marketingCheckLiveAndFile, type FileLiveInput } from "./live-file";

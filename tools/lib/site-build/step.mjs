@@ -48,12 +48,21 @@ const PICTURE_WIDTH = 2000;
 /** Copies the files into out/assets; [{ file, to }]. A WebP screen is
  * written as PNG: the hardening step makes the phone-sized AVIF and WebP
  * variants from PNG and JPEG only (site-images.mjs). */
-export async function copyAssets(out, files) {
+/** A client's "logo.svg" says nothing: the business's name goes before a
+ * one-word mark (SEO gate 76). Screens keep their ids. */
+export function named(name, brand) {
+  if (!brand || !/^(logo|wordmark|mark)\.[a-z]+$/i.test(name)) return name;
+  const who = String(brand).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `${who || 'business'}-${name}`;
+}
+
+export async function copyAssets(out, files, brand) {
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
   const real = files.filter((f) => fs.statSync(f).isFile());
   return Promise.all(real.map(async (f) => {
     const webp = /\.webp$/i.test(f);
-    const name = path.basename(f).replace(/\.webp$/i, '.png');
+    const name = named(path.basename(f).replace(/\.webp$/i, '.png'), brand);
     const to = `assets/${name}`;
     if (webp) await sharp(f).resize({ width: PICTURE_WIDTH,
       withoutEnlargement: true }).png().toFile(path.join(out, to));
@@ -99,7 +108,9 @@ export async function siteStep(ctx, concept, deps, gates) {
     ?? ctx.order.client ?? 'site';
   const started = Date.now();
   const r = await buildSite({ order: ctx.order, concept, read: deps.read,
-    out, files: await copyAssets(out, siteFiles(ctx.order, concept, deps)),
+    differences: gates.differences,
+    out, files: await copyAssets(out, siteFiles(ctx.order, concept, deps),
+      brand),
     cache: workCache(path.join(dirOf(ctx.file), 'site-work')),
     ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
     origin: deps.origin, brand, hero: gates.hero(out, brand),
@@ -112,10 +123,17 @@ export async function siteStep(ctx, concept, deps, gates) {
       + `is not kept: ${r.faults.slice(0, 8).join('; ')}`,
     faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
   }
-  return filed(ctx, deps, gates, { r, out, concept, started });
+  return filed(ctx, deps, gates, { r, out, concept, started, brand });
 }
 
-async function filed(ctx, deps, gates, { r, out, concept, started }) {
+/** What every later run of the SEO gates reads from the record: the
+ * signed first screen, and the business's own name, which is a name on an
+ * Arabic page with or without a site address. */
+const seoOf = (ctx, brand) => ({ brand: [brand],
+  ...(ctx.signedScreen?.length
+    ? { signedScreen: ctx.signedScreen } : {}) });
+
+async function filed(ctx, deps, gates, { r, out, concept, started, brand }) {
   const files = targets(r.plan).map((t) => t.file);
   const doc = await gates.doc(ctx, out, { ...deps, pages: targets(r.plan)
     .map((t) => ({ path: urlOf(t.file),
@@ -125,9 +143,7 @@ async function filed(ctx, deps, gates, { r, out, concept, started }) {
     model: r.record?.draftModel, round: 1, loop: r.record,
     buildDir: path.relative(path.dirname(ctx.file), out),
     ...(r.ctx.origin ? { origin: r.ctx.origin } : {}),
-    // every later gate run reads the signed first screen from here
-    ...(r.ctx.signedScreen?.length ? { seoGeo: { signedScreen:
-      r.ctx.signedScreen } } : {}),
+    seoGeo: seoOf(r.ctx, brand),
     pages: files, fallbacks: r.fallbacks,
     ...(r.look ? { designPass: r.look } : {}),
     ...(r.englishOnArabic?.length ? { englishOnArabic:

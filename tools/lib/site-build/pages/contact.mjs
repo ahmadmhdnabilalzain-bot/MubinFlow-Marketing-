@@ -44,9 +44,10 @@ function form(w, lang, ctx) {
     + `<label for="f-message">${esc(w.message[lang])}</label>\n<textarea `
     + `id="f-message" name="message" rows="5" required maxlength="${
       MESSAGE_MAX}">`
-    + '</textarea>\n<label class="ct-consent"><input type="checkbox" '
-    + `name="consent" value="yes" required> <span>${
-      esc(w.consent[lang])}</span></label>\n`
+    // the box is drawn beside its input, which fills the whole target
+    + '</textarea>\n<label class="ct-consent"><span class="ct-box">'
+    + '<input type="checkbox" name="consent" value="yes" required><i></i>'
+    + `</span> <span>${esc(w.consent[lang])}</span></label>\n`
     // a field no person sees; a filled one is a machine
     + '<input class="ct-trap" name="website" tabindex="-1" '
     + 'autocomplete="off" aria-hidden="true">\n'
@@ -55,10 +56,13 @@ function form(w, lang, ctx) {
     + `${state('success')}</div>\n</form>`;
 }
 
+/** The headline and intro, the form, then each question ruled off; on a
+ * phone in that order, so the form is at hand. */
 export function contactBody(page, lang, ctx) {
   const doc = page.doc[lang];
-  const more = doc.sections.map(wordsOf).join('\n');
+  const more = doc.sections.map((s) => `<div class="ct-q">\n${wordsOf(s)}\n`
+    + '</div>').join('\n');
   return `<section class="pl ct">\n<div class="ct-say">\n${
-    wordsOf(doc.lead)}\n${more}\n</div>\n${
-    form(ctx.contactForm, lang, ctx)}\n</section>`;
+    wordsOf(doc.lead)}\n</div>\n${form(ctx.contactForm, lang, ctx)}\n`
+    + `<div class="ct-more">\n${more}\n</div>\n</section>`;
 }

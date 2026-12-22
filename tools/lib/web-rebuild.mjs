@@ -9,7 +9,6 @@ import { assemble } from './web-assemble.mjs';
 import { bindForms } from './site-form-bind.mjs';
 import { applyTechnicalLayer, applyPageBasics } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
-import { makeTouchIcon } from './touch-icon.mjs';
 import { hardenSite } from './site-harden.mjs';
 
 const ADDED = [
@@ -58,9 +57,8 @@ export async function rebuild(dir, { origin, name, now }) {
   const out = bindForms(built.html).html;
   fs.writeFileSync(page, `${out}\n`);
   const hero = fs.readdirSync(dir).find((f) => /-hero-picture\./.test(f));
-  const icon = await makeTouchIcon(dir, out, hero && `/${hero}`);
   const made = specFromPage({ client: name, brand: { name } }, out,
-    { origin, now, name, ...(icon ? { icon } : {}),
+    { origin, now, name,
       ...(hero ? { hero: `/${hero}`, heroAlt: `${name} hero picture` }
         : {}) });
   if (made.spec) applyTechnicalLayer(dir, made.spec);

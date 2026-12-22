@@ -2,6 +2,7 @@
 // heading, a little over a third of the width.
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { detailBox, rowsBox } from './rows.mjs';
 
 const sharp = createRequire(new URL('../../../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
@@ -100,6 +101,8 @@ export async function focusBox(file, rtl = false) {
 }
 
 const HALF = 960;
+// heights to widths: a screen beside words, and one shown for all it holds
+const SHAPES = { rows: 0.625, tall: 0.9 };
 
 /** `out/from` as WebP beside itself, `width` wide at most. */
 async function webp(out, from, width, tag) {
@@ -110,6 +113,33 @@ async function webp(out, from, width, tag) {
   return { src, w: info.width };
 }
 
+/** `box` of the screen `from`, saved beside it in both forms. */
+async function cut(out, from, box, tag) {
+  if (!box) return null;
+  const src = from.replace(/(\.\w+)$/, `-${tag}.png`);
+  await sharp(path.join(out, from)).extract(box).png()
+    .toFile(path.join(out, src));
+  return { src, w: box.width, h: box.height,
+    webp: await webp(out, src, undefined, '') };
+}
+
+/** The crops the composed pages take, which end between things: `rows`
+ * and `tall` for the screen, `detail` for a phone. */
+async function cleanCrops(out, from, heading) {
+  const file = path.join(out, from);
+  const made = {};
+  for (const [key, shape] of Object.entries(SHAPES)) {
+    const c = await cut(out, from, await rowsBox(file, shape), key);
+    if (c) {
+      made[key] = { src: c.src, w: c.w, h: c.h, webp: [await webp(out,
+        c.src, HALF, '-half'), c.webp] };
+    }
+  }
+  const detail = await cut(out, from, await detailBox(file, heading),
+    'detail');
+  return detail ? { ...made, detail } : made;
+}
+
 /** `screens` with a `focus` crop on each of `ids`, cut from the screen
  * as filed (`whole`): a trimmed copy reads at another scale. Both come in
  * WebP too, as the page writes this picture's sources itself. */
@@ -118,14 +148,12 @@ export async function focusScreens(out, screens, ids, whole = screens) {
   for (const id of ids) {
     if (!all[id]) continue;
     const from = whole[id].src;
-    const file = path.join(out, from);
-    const box = await focusBox(file, /-ar$/.test(id));
-    const src = from.replace(/(\.\w+)$/, '-focus.png');
-    await sharp(file).extract(box).png().toFile(path.join(out, src));
+    const box = await focusBox(path.join(out, from), /-ar$/.test(id));
+    const focus = await cut(out, from, box, 'focus');
     const full = await webp(out, all[id].src, undefined, '-full');
     const half = await webp(out, all[id].src, HALF, '-half');
-    all[id] = { ...all[id], webp: [half, full], focus: { src, w: box.width,
-      h: box.height, webp: await webp(out, src, undefined, '') } };
+    all[id] = { ...all[id], webp: [half, full], focus,
+      ...await cleanCrops(out, from, box.top) };
   }
   return all;
 }

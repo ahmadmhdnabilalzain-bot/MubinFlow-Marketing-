@@ -3,8 +3,11 @@
 // replies a chat allows or refuses, the API over the same data, and
 // the delivered zip: only the client it was delivered to can fetch it.
 import { expectServedArabic } from "./ar-served";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { vi, afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import nodePath from "node:path";
 import { ROUTES } from "@payroll/marketing-client-api";
 import { seatOfAccess } from "../src/server/api-tokens";
 import { handleApi } from "../src/server/api-v1";
@@ -52,6 +55,11 @@ async function tokenFor(email: string) {
 
 beforeAll(async () => {
   w = await jobWorld();
+  // the zip leaves only for an order on file (4qh): one with no pictures
+  const orders = fs.mkdtempSync(nodePath.join(os.tmpdir(), "zip-orders-"));
+  fs.mkdirSync(nodePath.join(orders, CLIENT));
+  fs.writeFileSync(nodePath.join(orders, CLIENT, "order.json"), "{}");
+  process.env["MARKETING_ORDERS_DIR"] = orders;
   setChatPeople({ agent: async () => ({ say: "Thank you, tell me more." }),
     reviewer: noChatReviewer });
   setAdjustAgent(async () => ({ say: "I will make it larger. Shall I?" }));
@@ -67,7 +75,10 @@ beforeAll(async () => {
     createdAt: at });
   olive = (await seatOfAccess(await tokenFor(OLIVE_MAIL)))!.seat;
 }, 120_000);
-afterAll(async () => { await w?.kit.close(); });
+afterAll(async () => {
+  delete process.env["MARKETING_ORDERS_DIR"];
+  await w?.kit.close();
+});
 
 describe("the thread over the flow's records", () => {
   it("holds the chat, delivery, reminder, notice and adjust turns",
@@ -225,6 +236,17 @@ describe("the delivered zip", () => {
       expect((await zipOf(w.owner, CLIENT, w.job, 2)).ok).toBe(false);
       expect((await zipOf(w.owner, CLIENT, "C-9999-J001", 1)).ok)
         .toBe(false);
+    });
+  it("is refused when the job cannot be read to hold the release",
+    async () => {
+      const store = w.kit.ports.store;
+      const real = store.get.bind(store) as (...a: unknown[]) => unknown;
+      const spy = vi.spyOn(store, "get").mockImplementation((async (
+        ...a: unknown[]) => (a[1] === "job" ? { ok: false,
+        code: "unavailable", message: "down" } : real(...a))) as never);
+      const r = await zipOf(w.owner, CLIENT, w.job, 1);
+      spy.mockRestore();
+      expect(r).toMatchObject({ ok: false, code: "final-check" });
     });
   it("is refused when the kept bytes no longer match the record",
     async () => {

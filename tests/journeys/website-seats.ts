@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -24,7 +25,7 @@ import {
 // @ts-expect-error plain module of the flow's tools
 import { stateOf } from "../../tools/lib/website-state.mjs";
 import type { Trail, Lang } from "./kit";
-import { chooseMotion } from "./website-motion";
+import { cardSeams, designSaid, matchSeat } from "./website-cards";
 import { after } from "./website-after";
 import { payAndStart, type World } from "./world";
 
@@ -86,10 +87,6 @@ function filed(f: string, cmd: string, step?: string) {
     o.signed = [...new Set([...(o.signed ?? []), step])];
     o.judgedBy = [...(o.judgedBy ?? []), { step, by: "creative-director",
       verdict: "approved", how: "recorded stand-in (4sm)" }];
-  } else if (step === "website-copy") {
-    // the copywriter's text and its signer: seats, recorded (4sm)
-    add(stamp({ artifact: step, role: "copywriter" }));
-    o.signed = [...new Set([...(o.signed ?? []), step])];
   } else if (step === "business-read") {
     // the strategist writes the read and the account manager signs it:
     // seats, recorded (4sm); the flow's own `make` is the real door
@@ -149,7 +146,8 @@ export const refusals: string[] = [];
 /** The seats of the makers at their edge (4sm): the model's and the
  * picture model's answers are recorded; the makers, their gates and
  * their filing are the production ones, wired by `wiringOf`. */
-export function websiteSeams() {
+export function websiteSeams(card?: { order(): string;
+  seen: string[][] }) {
   // the lab vitals run (item 9) needs Lighthouse and Chromium on the
   // machine; the walk says it did not run it (a dry machine, 4tc)
   process.env["SEO_GEO_VITALS"] = "off";
@@ -162,11 +160,17 @@ export function websiteSeams() {
   // written at handover, when the client names the domain (item 4)
   // the Arabic editor's gate is a recorded stand-in here (4sm, 4mn):
   // the host wires the real seats, which a test must never reach
-  return { wordmark: wm, loop: loopOf(false), name: "Demo Bakery",
+  return { ...(card ? { cards: cardSeams(card.order),
+    matchAsk: matchSeat(card.seen) } : {}),
+    wordmark: wm, loop: loopOf(false), name: "Demo Bakery",
     arabicGate: standInGate,
-    ask: stepAsk(async (r: { system: string }) => ({
-      text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
-      costUsd: 0, model: "claude-sonnet-5-6" })),
+    // a whole site's design units are answered by the build's own
+    // recorded stand-in; other calls by the recorded page or prompt
+    ask: stepAsk(async (r: { system: string; unit?: string;
+      task: string }) => (r.unit ? designSaid({ unit: r.unit, task: r.task,
+      model: "claude-sonnet-5-6" }) : {
+        text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
+        costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
     image: async () => ({ png, costUsd: 0 }) };
 }
@@ -210,6 +214,20 @@ export function redate(env: Record<string, any>, date: string) {
   return out;
 }
 
+const SITE_DOCS = ["website-brief", "measurement-plan",
+  "arabic-brand-sheet", "website-copy"];
+
+/** A site document's seats, stood in: the flow's own `make` and the
+ * client's approval, in the stand-in kit's own process (4tr). */
+function siteDoc(jobsRoot: string, file: string, doc: string,
+  argv: string[]) {
+  const job = argv[argv.indexOf("--job-number") + 1]!;
+  execFileSync("node", ["--import", "tsx",
+    "tools/live/web-assemble/site-docs-make-testkit.mjs", file, jobsRoot,
+    job, doc], { encoding: "utf8", stdio: "pipe",
+    env: { ...process.env, MF_STANDIN_COPY: "rich" } });
+}
+
 export function seats(w: World, c: Ctx) {
   let file = "";
   return {
@@ -234,6 +252,9 @@ export function seats(w: World, c: Ctx) {
       (w.wiring.order as { flow?: unknown }).flow = { main: async (
         a: string[]) => {
         if (filed(a[1]!, a[0]!, a[2])) return;
+        if (a[0] === "make" && SITE_DOCS.includes(a[2]!)) {
+          return siteDoc(w.jobsRoot, a[1]!, a[2]!, a);
+        }
         const lines: string[] = [];
         const log = console.log;
         console.log = (...x: unknown[]) => { lines.push(x.join(" ")); };
@@ -271,11 +292,11 @@ export function seats(w: World, c: Ctx) {
     },
     /** The client's pick, as the app's page files it (4rn): changes
      * within five minutes, then locked. */
-    async pick(id: string, comments = "") {
+    async pick(id: string, comments = "", all: string[] = IDS) {
       const at = w.h.time.iso();
       const r = await w.h.ports.store.create(c.client, "concept-pick", {
         client: c.client, jobNumber: c.job, pick: id,
-        order: [id, ...IDS.filter((x) => x !== id)], comments,
+        order: [id, ...all.filter((x) => x !== id)].slice(0, 5), comments,
         by: { name: "Noor", role: "client" }, firstAt: at,
         lockedAt: new Date(Date.parse(at) + 5 * 60_000).toISOString(),
         changes: 0, at } as never);
@@ -318,14 +339,7 @@ export function seats(w: World, c: Ctx) {
       }
       return { steps, st: stateOf(readOrder(file)) };
     },
-    /** The client's motion choice, written to the order file by the
-     * app's own server function (WL-6). */
-    async chooseMotion(motion: string) {
-      const r = await chooseMotion(c.client, c.job, motion, {
-        MARKETING_ORDERS_DIR: w.ordersDir });
-      return { refused: !r.ok, lines: r.ok ? [] : [r.message] };
-    },
-    ...after(w, c, () => file),
+    ...after(w, c),
     /** The clock moves on, then the jobs run once. */
     async tick(hours = 0) {
       w.clock.add(hours * HOUR);

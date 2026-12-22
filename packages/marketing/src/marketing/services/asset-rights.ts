@@ -5,11 +5,12 @@
 // and copyright line from the licence file kept beside it. An asset
 // with no record, or a record that gives no line, is named, and the
 // delivery is refused. Nothing here claims what a licence allows.
-import {
-  MarketingAssetRecord, marketingAssetKey,
-} from "@payroll/contract";
+import { MarketingAssetRecord } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStoreOps }
   from "../ports";
+import {
+  changedProblem, derivedLine, parentProblem, recordOf, sha256Of,
+} from "./asset-derived";
 import { marketingAssetPaths, type ZipLicenceLine } from "./zip-reports";
 import type { ZipEntry } from "./zip-write";
 
@@ -27,9 +28,44 @@ export type AssetRightsContext = { config: AssetRightsConfig;
 
 type Ops = Pick<MarketingStoreOps, "get" | "list" | "create">;
 
+/** Records an upload of the client as its bytes are written to the
+ * order's folder: client-supplied, under `uploads/<name>`, with its
+ * hash. Once: a standing record is kept. */
+export async function marketingRecordUpload(s: Ops, i: { client: string;
+  jobNumber: string; name: string; bytes: Uint8Array; at: string }) {
+  const path = `uploads/${i.name}`;
+  const had = await s.list(i.client, "asset-record", (x) =>
+    x.jobNumber === i.jobNumber && x.path === path);
+  if (had.ok && had.records.length) return marketingOk();
+  const r = MarketingAssetRecord.safeParse({ client: i.client,
+    jobNumber: i.jobNumber, path, origin: "client-supplied",
+    upload: path, by: i.client, sha256: sha256Of(i.bytes), at: i.at });
+  if (!r.success) {
+    return marketingRefuse("bad-asset-record",
+      r.error.issues.map((x) => x.message).join("; "));
+  }
+  const made = await s.create(i.client, "asset-record", r.data);
+  return made.ok ? marketingOk() : made;
+}
+
+/** A client's file is one the signed intake lists, or one recorded at
+ * upload with the very same bytes. */
+async function isUpload(s: Ops, rec: MarketingAssetRecord) {
+  const kept = await s.get(rec.client, "intake", rec.client);
+  if (kept.ok && kept.record.files.some((f) => f.ref === rec.upload)) {
+    return true;
+  }
+  const up = await s.list(rec.client, "asset-record", (x) =>
+    x.jobNumber === rec.jobNumber && x.path === rec.upload
+    && x.origin === "client-supplied");
+  return up.ok && rec.sha256 !== undefined
+    && up.records.some((x) => x.record.sha256 === rec.sha256);
+}
+
 /** Records one asset of a site. Written once; a record that does not
  * say what its origin needs is refused. A client's file must be one of
- * the client's own kept uploads. */
+ * the client's own uploads; a derived file needs its recorded,
+ * unchanged parent. */
 export async function marketingRecordAsset(s: Ops,
   rec: MarketingAssetRecord) {
   const r = MarketingAssetRecord.safeParse(rec);
@@ -37,13 +73,13 @@ export async function marketingRecordAsset(s: Ops,
     return marketingRefuse("bad-asset-record",
       r.error.issues.map((i) => i.message).join("; "));
   }
-  if (rec.origin === "client-supplied") {
-    const kept = await s.get(rec.client, "intake", rec.client);
-    const files = kept.ok ? kept.record.files : [];
-    if (!files.some((f) => f.ref === rec.upload)) {
-      return marketingRefuse("no-upload", `${rec.upload} is not a file `
-        + "this client gave us");
-    }
+  if (rec.origin === "client-supplied" && !await isUpload(s, rec)) {
+    return marketingRefuse("no-upload", `${rec.upload} is not a file `
+      + "this client gave us");
+  }
+  if (rec.origin === "derived") {
+    const why = await parentProblem(s, rec);
+    if (why) return marketingRefuse("bad-parent", why);
   }
   const made = await s.create(rec.client, "asset-record", r.data);
   return made.ok ? marketingOk() : made;
@@ -66,6 +102,16 @@ function fontLine(font: string, path: string, text: string | null):
 
 function lineOf(r: MarketingAssetRecord, ctx: AssetRightsContext):
   ZipLicenceLine | string {
+  if (r.origin === "derived") return "derived without its parent";
+  if (r.origin === "code-made") {
+    return { path: r.path, licence: `Drawn by our code (${r.step}); no `
+      + "outside picture or model", holder: "made for this job" };
+  }
+  if (r.origin === "agency-capture") {
+    return { path: r.path, licence: `Screen capture by the agency from ${
+      r.source} on ${r.capturedOn}; allowed by ${r.allowedBy}`,
+    holder: "the client, whose product it shows" };
+  }
   if (r.origin === "our-font") {
     return fontLine(r.font ?? "", r.path, ctx.fontText(r.font ?? ""));
   }
@@ -105,16 +151,18 @@ export async function marketingAssetLines(s: Ops, client: string,
     (x) => x.jobNumber === job);
   if (!got.ok) return { lines: [], problems: [got.message], texts: [],
     fonts: [] };
-  const by = new Map(got.records.map((x) => [marketingAssetKey(x.record),
-    x.record]));
+  const all = got.records.map((x) => x.record);
   const lines: ZipLicenceLine[] = [];
   const problems: string[] = [];
   const texts = new Map<string, ZipEntry>();
   const fonts: string[] = [];
   for (const p of marketingAssetPaths(files)) {
-    const rec = by.get(marketingAssetKey({ jobNumber: job, path: p }));
+    const f = files.find((x) => x.path === p);
+    const rec = recordOf(all, p, f && sha256Of(f.bytes));
     if (!rec) { problems.push(`${p}: no asset record`); continue; }
-    const l = lineOf(rec, ctx);
+    const changed = changedProblem(rec, files);
+    if (changed) { problems.push(`${p}: ${changed}`); continue; }
+    const l = derivedLine(rec, all, (r) => lineOf(r, ctx));
     if (typeof l === "string") problems.push(`${p}: ${l}`);
     else lines.push(l);
     if (rec.origin === "our-font") {
