@@ -164,3 +164,24 @@ two approval lines, lines listed by w-comments and w-positioning.
   branches, about USD 15.69 of it for the p3 script and frames.
 - The cloud review of the buyer work never got a place: closed, and run
   in session.
+
+## 22 December, 22:40Z
+
+- Joined: w-join-6 (88 of 88 touched tool tests, 36 of 36 service tests)
+  and w-pool-use (reviewed twice; its tests on the merged tree were
+  still running when this was written: see the next note).
+- Not proven live: the two-turn tool loop with guides (the machine has no
+  API key of that kind): lab/w-pool-use/tool-loop.mjs, to run once the
+  host has its key.
+- Rule for hard and soft faults (w-buyer-fix): matters of taste may go
+  through with their reasons recorded; an unproven claim or a refused
+  thing never does. The sentence is cut, else a plain version is written
+  from filed facts only. Nothing waits for a person.
+- Lines saying "Our team is on it" become "We are working on it".
+- The campaign direction the client chose binds the app's own ideas.
+- Carousel: the drawn chair on slide 5 is out; slides 2 and 3 become
+  scenes (the owner at one monitor; a client with the app on a phone).
+- Each new artifact needs a row in org/artifact-actions.json and each new
+  org file an entry in org/knowledge-map.json.
+- Disk: old test folders door-, captures-, screens- in /tmp are cleared
+  when older than 90 minutes.
