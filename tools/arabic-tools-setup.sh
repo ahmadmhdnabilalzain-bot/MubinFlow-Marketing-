@@ -16,6 +16,7 @@ LT_VERSION="6.6"
 LT_SHA256="53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631"
 mkdir -p "$DIR"
 cd "$DIR"
+apt-get update -qq
 apt-get install -y hunspell g++ python3-dev python3-venv unzip default-jre
 python3 -m venv venv
 ./venv/bin/pip install -q setuptools==84.2.1 wheel==0.48.0 \

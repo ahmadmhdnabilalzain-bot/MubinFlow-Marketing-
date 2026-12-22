@@ -16,6 +16,8 @@ test('the vendored dictionary and its licence are present', () => {
 
 test('the check runs on the vendored dictionary', () => {
   const r = spell([{ id: 'x', ar: 'ذهب الولد الى المدرسة' }]);
-  assert.equal(r.ran, true);
+  // the dictionary is in the repo; only the program comes from the machine
+  assert.equal(r.ran, true, `${r.why}: the hunspell program is needed `
+    + '(apt-get install -y hunspell; tools/arabic-tools-setup.sh)');
   assert.equal(r.dictionary, DICT_PATH);
 });

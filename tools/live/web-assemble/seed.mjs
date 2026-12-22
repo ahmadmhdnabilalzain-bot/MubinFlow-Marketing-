@@ -1,7 +1,10 @@
 // The stand-in order of the R2 live proof: a fictional UAE business,
-// its order file at the build step. Earlier steps are filed records,
-// not remade (each is its own unit with its own proof); the build step
-// then runs through the flow's own port. Nothing here is a client's.
+// its order file at the build step. The picture and design steps are
+// filed records (each is its own unit with its own proof); the four
+// site documents are made by the flow's own `make` with stand-ins, and
+// the build step runs through the flow's own port. Nothing is a
+// client's.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -22,6 +25,13 @@ deliverables: { list: ['One English landing page that shows the name '
 transcript: 'Owner: we roast every Thursday and ship fresh. We want people '
   + 'to take the monthly bag and to book a Saturday cupping seat. The '
   + 'name on the page is Marsa Roasters.' };
+
+/** What a confirmed intake states and the documents are written from. */
+const FLOOR = { pages: { value: 'Home.' },
+  action: { value: 'Send the order form' },
+  contact: { value: 'The owner, on +971 4 000 0000' },
+  domain: { value: 'marsa-roasters.example, to be connected' },
+  enquiries: { value: 'The order form, to the owner\'s email' } };
 
 export const CONCEPT = { id: 'c1', name: 'Thursday roast',
   headline: 'Roasted on Thursday / محمّصة يوم الخميس',
@@ -50,7 +60,11 @@ export function seedOrder(out, given = {}) {
     fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v));
     return f;
   };
-  const intake = w('intake.json', INTAKE_);
+  // a signed, confirmed intake: what the documents are written from
+  const intake = w('intake.json', { floor: FLOOR, order: 'o-stand-in',
+    signedBy: 'account-manager', clientConfirmedAt: '2026-12-20',
+    ...INTAKE_, deliverables: { confirmedAt: '2026-12-20',
+      ...INTAKE_.deliverables } });
   const b = INTAKE_.brief;
   const read = w('business-read.md', `# Business read\n\n${b.summary}\n`
     + `\nName: ${b.businessName}\nGoal: ${b.goal}\n`
@@ -58,11 +72,13 @@ export function seedOrder(out, given = {}) {
   const doc = w('concept.json', { body: { landingConcepts: [CONCEPT_] } });
   const rec = (artifact, kind = 'make') => ({ artifact, kind, done: true,
     role: 'stand-in', orderFileVersion: 1 });
-  const signed = ['website-concept', 'website-concept-pictures',
-    'website-visuals', 'website-design', 'website-copy', 'website-brief',
-    'measurement-plan', 'website-motion-choice', 'brand-guidelines'];
+  const signed = ['website-concept',
+    'website-concept-pictures', 'website-visuals', 'website-design',
+    'website-motion-choice', 'brand-guidelines'];
   const order = { client: ME.client, sector: 'food-drink',
     brand: { kind: 'existing', name: ME.name }, orderVersion: 1,
+    // no Arabic is written here: the trade name stays in Latin letters
+    names: { en: ME.name, ar: ME.name, arKept: true },
     orderId: 'o-stand-in',
     job: 'C-0001-J001', jobNumber: 'INT-w-reach-web-assemble',
     payments: [{ order: 'o-stand-in', paid: true }],
@@ -74,7 +90,24 @@ export function seedOrder(out, given = {}) {
       { ...rec('website-concept'), files: [doc] }, rec('concept-preview'),
       ...signed.filter((s) => s !== 'website-concept').map((s) =>
         rec(s))] };
-  return w('order.json', order);
+  const file = w('order.json', order);
+  makeSiteDocs(file, path.join(out, 'jobs'), order.jobNumber);
+  return file;
+}
+
+function makeSiteDocs(file, jobsRoot, jobNumber) {
+  fs.mkdirSync(path.join(jobsRoot, 'internal', jobNumber),
+    { recursive: true });
+  // the order folder is the job folder, as a real order's is: the door
+  // reads the brief the flow filed there
+  const { orderId } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  fs.symlinkSync(path.dirname(file), path.join(jobsRoot, orderId));
+  const kit = path.join(import.meta.dirname, 'site-docs-make-testkit.mjs');
+  const run = spawnSync(process.execPath,
+    ['--import', 'tsx', kit, file, jobsRoot], { encoding: 'utf8' });
+  if (run.status !== 0) {
+    throw new Error(`site documents: ${run.stdout}${run.stderr.slice(-900)}`);
+  }
 }
 
 /** The one stand-in picture of the order (the picture steps are not

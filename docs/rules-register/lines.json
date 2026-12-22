@@ -38411,9 +38411,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:236",
+   "id": "org/gen-loop-skip.json:248",
    "file": "org/gen-loop-skip.json",
-   "line": 236,
+   "line": 248,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -43598,12 +43598,11 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:10",
+   "id": "skills/creative-director/checklists/review-bar.md:12",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 10,
+   "line": 12,
    "words": [
-    "Pass mark 90 of 100. A headline of 8 words or more fails. ",
-    "At most 3 focal"
+    "gate passed). At most 3 focal points above the fold."
    ],
    "kinds": "all",
    "check": "review",
@@ -43614,9 +43613,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:50",
+   "id": "skills/creative-director/checklists/review-bar.md:51",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 50,
+   "line": 51,
    "words": [
     "## Sign-off: must pass (a single failure is a decline)"
    ],
@@ -43629,9 +43628,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:96",
+   "id": "skills/creative-director/checklists/review-bar.md:100",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 96,
+   "line": 100,
    "words": [
     "- [ ] Where maker and signer must differ and no second ",
     "person exists,"
@@ -43645,9 +43644,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:139",
+   "id": "skills/creative-director/checklists/review-bar.md:143",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 139,
+   "line": 143,
    "words": [
     "([WCAG-EM](../frameworks/accessibility-evaluation.md)), ",
     "never a"
@@ -43865,9 +43864,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/signoff-review.md:53",
+   "id": "skills/creative-director/checklists/signoff-review.md:56",
    "file": "skills/creative-director/checklists/signoff-review.md",
-   "line": 53,
+   "line": 56,
    "words": [
     "- [ ] Where maker and signer must differ and no second ",
     "person exists,"
