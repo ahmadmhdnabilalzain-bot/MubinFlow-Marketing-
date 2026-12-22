@@ -52,6 +52,9 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   seeScreens = given ? undefined
     : screenSeer(claudeAsk, loopModels(loopConfig()).draft),
   directAsk,
+  // who looks at a chosen take to lock it, and its person, on the piece
+  lockSeat = given ? undefined
+    : { ask: claudeAsk, model: loopModels(loopConfig()).review },
   // nothing is written before the buyer is known (4zd)
   requirePositioning = !given }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
@@ -102,6 +105,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     requirePositioning,
     ...(seeScreens ? { seeScreens } : {}),
     ...(directAsk ? { directAsk } : {}),
+    ...(lockSeat ? { lockSeat } : {}),
     saidOf: async (c, o) => (await records.list('social-acts',
       `${c}/${o}/`)).map((x) => x.value.text).filter(Boolean),
     proof: proof === true, ...(draw ? { draw } : {}),

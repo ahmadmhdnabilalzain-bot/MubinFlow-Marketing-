@@ -62,6 +62,7 @@ import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
 import { directStep, mendOf, monitorsOf } from './social-direct.mjs';
+import { lockStep, lockedShot } from './social-lock.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
@@ -123,6 +124,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   directAsk,
   // the seat that finds the blank screens of a photographed monitor
   seeScreens,
+  // who looks at a take to be locked: { ask, model }
+  lockSeat,
   // the design agent: with one, every post and carousel is laid out for
   // its order (a test's own writer keeps the old family path)
   designer,
@@ -198,6 +201,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
     monitors: monitorsOf({ brandFor, seeScreens, door }),
+    chosen: (c, o, w) => lockedShot(w, jobDir(jobsRoot, jobOf(o))),
     make: async (c, o, w, words = '') => {
       const who = isFilm(w) ? null : personOf(w, await whoOf(c, o));
       const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
@@ -284,9 +288,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const designed = async (c, o, w0, asked, id = 'p1', idea = '',
     locked = false, words = false) => {
-    const base = fs.existsSync(sidecar(c, o, id))
-      ? written(c, o, id).design?.base : undefined;
-    const own = (x) => lay ? leftToDesigner(x, base) : x;
+    const had = fs.existsSync(sidecar(c, o, id))
+      ? written(c, o, id).design : undefined;
+    const own = (x) => lay ? leftToDesigner(x, had) : x;
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
     let cur = own(w0.design ? { ...w0,
@@ -457,7 +461,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     if (resumed) {
       const w = questionedFaults(request, old).length
         ? await designed(c, o, old, request, p.id)
-        : leftToDesigner(old, old.design?.base);
+        : leftToDesigner(old, old.design);
       return { old, w, resumed };
     }
     // the client's words first; then, for a piece written again, the idea
@@ -615,6 +619,14 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // the words of a change and nothing else: no picture is paid for, and
     // the change takes them up as they stand (4zd)
     // the pictures are directed anew and every word stays (4zd)
+    async lock(c, o, p, take) {
+      const w = written(c, o, p.id);
+      const who = personOf(w, await whoOf(c, o));
+      const next = await lockStep({ w, take, character: who,
+        dir: jobDir(jobsRoot, jobOf(o)), ...lockSeat });
+      await keep(c, o, p.id, { ...next, answers: roundOf(p) });
+      return next;
+    },
     async direct(c, o, p, review, base) {
       const w = await directStep({ w: written(c, o, p.id), review, door,
         brief: await briefOf(c, o), brand: await brandFor(c, o), base,

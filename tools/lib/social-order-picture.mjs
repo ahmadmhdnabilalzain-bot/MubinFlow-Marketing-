@@ -52,10 +52,11 @@ function keptSeer(see, fileOf) {
  * lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
  * own screens, or nothing. `scenes(c, o, w, cover, keep, pin)`: the
  * pictures of the slides that carry their own. `monitors(c, o)`: { desktop,
- * see } of the screens laid on photographed monitors. `standIns`: may a
+ * see } of the screens laid on photographed monitors. `chosen(c, o, w)`:
+ * the take locked as the cover, or null. `standIns`: may a
  * labelled stand-in pass as a piece? */
 export function pictureSteps({ make, finish, dir, standIns, cover,
-  scenes, monitors }) {
+  scenes, monitors, chosen }) {
   const picture = async (c, o, id, w, pre) => {
     const fileOf = (name, what) => path.join(dir(c, o),
       `${id}-${name}-${sha(what)}.png`);
@@ -63,7 +64,10 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     const pin = (list, take) => monitored({ monitors: list, make: take,
       desktop: m?.desktop, see: keptSeer(m?.see, fileOf) });
     // the cover's take; a retake for its monitors is kept beside it
+    const locked = await chosen?.(c, o, w);
     const shot = () => pin(w.design?.monitors, async (words, n) => {
+      // a take chosen by eye is the cover as it is, never bought again
+      if (locked) return locked;
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
         w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),

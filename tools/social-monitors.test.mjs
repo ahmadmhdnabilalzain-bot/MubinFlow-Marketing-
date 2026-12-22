@@ -245,7 +245,7 @@ test('a writer\'s base is dropped; only the kept piece\'s is carried', () => {
   const w = { kind: 'post', design: { copy: { en: { headline: 'A' } },
     base: '../../x' } };
   assert.equal('base' in leftToDesigner(w).design, false);
-  assert.equal(leftToDesigner(w, '0123456789ab').design.base,
+  assert.equal(leftToDesigner(w, { base: '0123456789ab' }).design.base,
     '0123456789ab');
 });
 
@@ -256,4 +256,66 @@ test('a cover scene never names both sexes: the cast is read from it', () => {
     + 'colleague looks up from her chair.'), /name only the main person/);
   assert.doesNotMatch(faults('The owner, a man aged 50, walks the aisle '
     + 'while a colleague looks up from their chair.'), /name only/);
+});
+
+const { lockStep, lockedShot, cropAround, CROP } = await import(
+  './lib/social-lock.mjs');
+
+const takeOn = async (dir, believed = true) => {
+  fs.mkdirSync(path.join(dir, 'people'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'people', '0123456789ab.png'),
+    await room(''));
+  fs.writeFileSync(path.join(dir, 'people', '0123456789ab.json'),
+    JSON.stringify({ verdict: { believed, tells: [] } }));
+};
+
+test('a locked take is the cover itself and its man the cast', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  await takeOn(tmp);
+  const who = { id: 'char-1', dress: 'smart-modest', sheet: SHEET, age: 50 };
+  const ask = async () => ({ text: JSON.stringify({
+    head: { x: 0.4, y: 0.3, w: 0.2, h: 0.2 },
+    person: { x: 0.35, y: 0.3, w: 0.3, h: 0.6 }, face: 'long face',
+    skin: 'olive', signature: 'a mole' }) });
+  const w = await lockStep({ w: { picture: 'A man aged 50 walks.',
+    design: {} }, dir: tmp, take: '0123456789ab', character: who, ask });
+  assert.deepEqual(w.design.lock, { take: '0123456789ab' });
+  const filed = JSON.parse(fs.readFileSync(path.join(tmp, 'cast', 'char-1',
+    'person.json')));
+  assert.equal(filed.bible.signature, 'a mole');
+  assert.equal(filed.bible.age, 50);
+  const shot = await lockedShot(w, tmp);
+  const size = await sharp(shot.bytes).metadata();
+  assert.equal(size.width, Math.round(CROP.w * 1000));
+  assert.equal(await lockedShot({ design: {} }, tmp), null);
+  assert.equal(await lockedShot({ design: { lock: { take: '../x' } } }, tmp,
+    () => {}), null);
+});
+
+test('only a believed take is locked, its crop inside', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  await takeOn(tmp, false);
+  await assert.rejects(lockStep({ w: {}, dir: tmp, take: '0123456789ab' }),
+    /believed/);
+  await assert.rejects(lockStep({ w: {}, dir: tmp, take: '/etc/x' }),
+    /no such take/);
+  const c = cropAround({ x: 0.9, y: 0, w: 0.1, h: 0.2 }, 4 / 5, 3,
+    { width: 1000, height: 800 });
+  assert.ok(c.left + c.width <= 1000 && c.top >= 0);
+  assert.ok(Math.abs(c.width / c.height - 0.8) < 0.01);
+});
+
+test('a locked cover is never bought again', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const kept = await room('');
+  const steps = pictureSteps({ dir: () => tmp, standIns: false,
+    make: async () => { throw new Error('bought'); },
+    chosen: async () => ({ bytes: kept, blank: kept, standIn: false }),
+    finish: async (c, o, id, w, r) => ({ art: r.bytes }) });
+  const r = await steps.pictured('c', 'o', 'p1', { kind: 'post',
+    picture: 'x', design: {} });
+  assert.ok(r.art.equals(kept));
 });
