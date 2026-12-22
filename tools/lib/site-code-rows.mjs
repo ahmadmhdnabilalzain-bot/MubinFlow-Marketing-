@@ -19,7 +19,7 @@ const pick = (row) => Object.fromEntries(PAGE
 
 const english = (s) => (s ? { headline: s.headline.en, lead: s.lead.en,
   actions: s.actions.map((a) => a.label.en), live: s.liveMark.en,
-  demo: s.demoLabel.en, menu: s.menu.map((m) => m.en) } : null);
+  demo: s.demoLabel?.en, menu: s.menu.map((m) => m.en) } : null);
 
 const expectedScreen = (concept) => {
   const en = englishOfScreen(concept);
@@ -49,7 +49,8 @@ const copyRows = {
       footer: list(f.footer?.lines).map((line) => home.includes(line)),
       form: body.contactForm ? Object.fromEntries(Object.entries(
         body.contactForm).map(([k, v]) => [k, v.en])) : null,
-      legal: list(body.legalChanges).map((c) => c.from) };
+      legal: list(body.legalChanges).filter((c) => c.why !== 'language')
+        .map((c) => c.from) };
   },
 };
 

@@ -38,6 +38,7 @@ export function ctxOf(cacheDir, die = null) {
     calls.push(step);
     if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
     if (step === 'contact-form-ar') return formSaid(task);
+    if (step.startsWith('legal-language-')) return '{"changes":[]}';
     if (/^(faq|home)-/.test(step)) {
       return JSON.stringify(partSaid(step, task));
     }

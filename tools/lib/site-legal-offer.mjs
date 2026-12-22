@@ -5,6 +5,7 @@
 // without the client's approval.
 import { seatRepaired } from './site-seat.mjs';
 import { codeChanges } from './site-legal-subjects.mjs';
+import { joined, languageChanges, pluralOnly } from './site-legal-language.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -97,11 +98,12 @@ async function proposal(ctx, f, q, n) {
   return { ...q, to: String(said.to).trim(), why: 'not-live' };
 }
 
-/** The proposed changes: the cuts, then code's own. */
-export const legalChanges = async (ctx, f) => [
+/** The proposed changes: the cuts and code's own, each sentence's
+ * plural address inside them. */
+export const legalChanges = async (ctx, f) => joined([
   ...await Promise.all(legalQuestions(f)
     .map((q, n) => proposal(ctx, f, q, n))),
-  ...codeChanges(f)];
+  ...codeChanges(f)], await languageChanges(ctx, f));
 
 const named = (page) => page.replace(/^./, (c) => c.toUpperCase());
 
@@ -110,6 +112,8 @@ const SAID = {
     + 'not live.',
   subject: (page, names) => `Your ${page} text names the form subject `
     + `${names}, which the form calls Enquiry.`,
+  language: (page) => `Your Arabic ${page} text addresses one person; the `
+    + 'proposed edit addresses the reader in the plural, meaning unchanged.',
   product: (page) => `The form now sends the product you pick, which your `
     + `${page} text does not name.`,
 };
@@ -139,6 +143,11 @@ export function changesPage(changes) {
   arabic: text('arabic') };
 }
 
+/** A cut, code's own words, or a plural address of either. */
+const allowed = (c, ours) => onlyCuts(c.from, c.to)
+  || pluralOnly(c.from, c.to) || (ours && (ours.to === c.to
+  || pluralOnly(ours.to, c.to)));
+
 /** Why a copy leaves a change out, or adds words of its own. */
 export function legalChangeFaults(f, body) {
   const said = list(body.legalChanges);
@@ -149,8 +158,7 @@ export function legalChangeFaults(f, body) {
     .filter((q) => !said.some((c) => same(c, q)))
     .map((q) => `site-guard: the ${q.page} text names ${q.names.join(', ')}, `
       + 'with no proposed change');
-  const added = said.filter((c) => !onlyCuts(c.from, c.to)
-    && !ours.some((q) => same(c, q) && q.to === c.to))
+  const added = said.filter((c) => !allowed(c, ours.find((q) => same(c, q))))
     .map((c) => `site-guard: the ${c.page} proposal adds words of its own`);
   return [...lacks, ...added];
 }

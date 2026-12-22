@@ -68,6 +68,8 @@ export const RULES = [
   M('tools/lib/site-legal-subjects.mjs', 'fixed words matched in the filed '
     + 'legal texts and proposed back to the client for approval'),
   S('tools/lib/site-standins-parts.mjs', 'stand-in writer of the tests'),
+  M('tools/lib/site-legal-language.mjs', 'the plural letters an edit of '
+    + 'a filed legal text may add; no line of its own'),
   G('tools/lib/site-copy-page.mjs', 'the Vision heading the writer is told '
     + 'to use: it goes through the page gate with its page on every order'),
   S('tools/lib/site-standins-testkit.mjs', 'stand-in writer of the tests'),

@@ -27,6 +27,7 @@ export function standInSeat(log, dieAt = null) {
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
     if (step.startsWith('legal-fix-')) return json(cutSaid(task));
+    if (step.startsWith('legal-language-')) return json({ changes: [] });
     if (/^(first-screen|contact-form)-ar$/.test(step)) {
       return json(screenAr(task));
     }

@@ -18,11 +18,10 @@ words; the real answers are read after the paid run.
 | legal SEO and names, switcher | code |
 | quote term, tanwin | code |
 | menu, two leads, other wording notes | writer revises that part |
+| Arabic singular in filed legal texts | language edit proposed |
 | glosses | redone from the final Arabic |
 
 Not answerable by us:
 
-- ar-legal-singular: the Arabic legal text is the client's own filed
-  text.
 - gr-contact-cues: a phone, address or hours must come from the client.
 - gr-legal-not-cleared: a remark, nothing to write.

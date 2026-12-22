@@ -107,7 +107,8 @@ const LegalChange = z.strictObject({
   to: text(1, 2000),
   names: z.array(text(1, 60)).min(1),
   /** Why it is proposed; only code's own may add words. */
-  why: z.enum(["not-live", "subject", "product"]).optional(),
+  why: z.enum(["not-live", "subject", "product", "language"])
+    .optional(),
 });
 
 const Claim = z.strictObject({

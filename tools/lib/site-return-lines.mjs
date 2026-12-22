@@ -13,7 +13,7 @@ const MAX = 600;
 /** Each part as [id, { en, ar }], in the field's own objects. */
 export const LINES_OF = {
   firstScreen: (s) => [['lead', s.lead], ['live', s.liveMark],
-    ['demo', s.demoLabel], ...s.actions.map((a, i) =>
+    ...(s.demoLabel ? [['demo', s.demoLabel]] : []), ...s.actions.map((a, i) =>
       [`action-${i + 1}`, a.label]),
     ...s.menu.map((m, i) => [`menu-${i + 1}`, m])],
   turns: (turns) => turns.map((t, i) => [`turn-${i + 1}`, t.line]),
