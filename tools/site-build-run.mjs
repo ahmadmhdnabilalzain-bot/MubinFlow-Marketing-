@@ -8,7 +8,7 @@ import path from 'node:path';
 import * as flow from './visual-flow.mjs';
 import { activeConfig } from './lib/gen-loop-session.mjs';
 import { reviewHeld } from './lib/gen-loop-config.mjs';
-import { stepLifted } from './lib/generation-lift.mjs';
+import { orderIdOf, stepLifted } from './lib/generation-lift.mjs';
 import { originOf } from './lib/site-layer-spec.mjs';
 import { conceptOf, makersFor } from './lib/website-makers.mjs';
 import { allowance } from './lib/website-steps.mjs';
@@ -27,7 +27,7 @@ const order = JSON.parse(fs.readFileSync(file, 'utf8'));
 const id = path.basename(path.dirname(file));
 const found = preflight({ order, step: stateOf(order).step,
   allowed: allowance(order, STEP), held: reviewHeld(activeConfig())
-    && !stepLifted(activeConfig(), order.orderId, STEP),
+    && !stepLifted(activeConfig(), orderIdOf(order, file), STEP),
   concept: conceptOf(order), origin: originOf(order), env: process.env });
 for (const h of found.holds) say(`HOLD ${h}`);
 for (const n of found.notes) say(`note ${n}`);

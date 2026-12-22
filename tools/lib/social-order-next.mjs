@@ -84,6 +84,13 @@ export function kindFault(p) {
   return `the carousel was not made as slides: ${why}`;
 }
 
+/** The senior review, a repair and a change of a piece are its making
+ * too: the owner's lift for that piece reaches what they make anew. */
+export const ofItsPiece = (seams, forPiece) => ({ ...seams,
+  ...Object.fromEntries(['senior', 'repair', 'revise'].map((k) => [k,
+    (c, o, p, ...rest) => forPiece(o, p.id,
+      () => seams[k](c, o, p, ...rest))])) });
+
 /** Piece `n` (from 0) of the month, alone, fed by the comments. */
 export const nextSeam = (writeMonth, whole, forPiece) => ({
   async makeNext(c, o, n, at, comments, month) {

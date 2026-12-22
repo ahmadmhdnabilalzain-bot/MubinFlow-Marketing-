@@ -8,7 +8,7 @@ import {
   type Ctx, type Kept,
 } from "./social-order-ctx";
 import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
-import { makeNextPiece, makeScripted } from "./social-one-by-one";
+import { checkMade, makeNextPiece, makeScripted } from "./social-one-by-one";
 import {
   makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
   watchVideos,
@@ -204,6 +204,7 @@ async function one(c: Ctx) {
  * No month window, no silence, no slot moves. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c);
+  await checkMade(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);
   await reviseDue(c);
