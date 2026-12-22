@@ -5,7 +5,7 @@ import '../../../tools/lib/gate-testkit.mjs';
 import '../../../tools/lib/gen-loop-open-testkit.mjs';
 import { plantBrief } from '../../../tools/lib/brief-fixture.mjs';
 import { read, write } from '../../../tools/lib/make-testkit.mjs';
-import { standInSeat, reviewingSession } from './standins.mjs';
+import { standInSeat, reviewingSession } from '../../../tools/lib/site-standins-testkit.mjs';
 import { conceptStandIn } from './concept-standin.mjs';
 import { makeDispatch } from '../../../tools/lib/visual-flow-make.mjs';
 import { loopConfig } from '../../../tools/lib/gen-loop-config.mjs';
