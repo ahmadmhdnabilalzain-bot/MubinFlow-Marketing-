@@ -116,7 +116,7 @@ export async function marketingEnsureTask(store: MarketingStore,
       ...(s.key === undefined ? {} : { key: s.key }),
       ...(sector === null ? {} : { sector }),
       todo: figures ?? marketingTodoOf(s, openItems(s, v),
-        returned(s, v), (lessons?.() ?? "") + marketingBriefLine(s, v)),
+        returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? "")),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const w = await tx.create(client, "task", task);

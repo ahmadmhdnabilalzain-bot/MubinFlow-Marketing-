@@ -58,7 +58,10 @@ export function marketingOwnerDrop(
     throw new Error(`not concepts of this job: ${missing.join(", ")}`);
   }
   if (reason.trim() === "") throw new Error("the owner's reason is needed");
-  const why = reason.slice(0, 300);
+  if (reason.length > 300) {
+    throw new Error("the reason is 300 characters or less: shorten it");
+  }
+  const why = reason;
   const before = marketingShownByDocument("website-concept",
     { landingConcepts: list }, order);
   return {

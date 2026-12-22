@@ -181,10 +181,12 @@ describe("consult: the round trip", () => {
 describe("consult: the 2000 characters", () => {
   const own = "Take the start step on copy-deliverable version 1. "
     + "Do this well. ".repeat(200);
-  it("cuts the tail of the task's words, never the question", () => {
+  it("keeps the question whole and marks a tail that did not fit", () => {
     const todo = marketingResumedTodo(own, "marketing-strategist", Q,
       "x".repeat(600), "Warm");
-    expect(todo.length).toBe(2000);
+    expect(todo.length).toBeLessThanOrEqual(2000);
+    expect(todo).toContain("does not fit a task");
+    expect(todo).toContain("`artifact_read`");
     expect(todo.startsWith("You asked a colleague one question")).toBe(true);
     expect(todo).toContain(`"${Q}"`);
     expect(todo).toContain("x".repeat(600));
