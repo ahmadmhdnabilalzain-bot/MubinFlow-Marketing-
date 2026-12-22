@@ -877,5 +877,19 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zp",
+  "grade": "partial",
+  "unit": "w-social-buyer",
+  "plan": [
+   "One shared function hands a client's filed documents to the seats of",
+   "every service; a service without them turns the check red."
+  ],
+  "files": [
+   "tools/lib/social-own-products.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]

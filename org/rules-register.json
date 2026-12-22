@@ -28954,6 +28954,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zp",
+   "source": {
+    "ledger": "4zp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Quote, crm, erp, payroll and many more. Seems like the ",
+    "agent skipped the brief pdf i shared for the insurance ",
+    "brokers app\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One shared function hands a client's filed documents to ",
+    "the seats of every service; a service without them turns ",
+    "the check red."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

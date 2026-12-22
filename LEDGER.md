@@ -4688,3 +4688,10 @@ The owner's words are in
   takes the nearest guides, researches what they lack, and works from
   that; the gap is recorded, checked and put into the pool, so the next
   order finds it. Only our own tests are strict before a release.
+- **4zp** (2026-12-22) Owner, on the carousel's words: "Quote, crm, erp,
+  payroll and many more. Seems like the agent skipped the brief pdf i
+  shared for the insurance brokers app". Found true: the website read
+  the summary of that document (4xk), the social seats did not. Rule:
+  what a client gives us, for any service, is read and handed to every
+  service's agents for that client; a service that was not given it
+  turns the check red.

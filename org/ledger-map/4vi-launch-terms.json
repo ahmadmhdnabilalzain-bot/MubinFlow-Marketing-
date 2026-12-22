@@ -1031,5 +1031,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "a missing guide is researched, used, recorded and filed"
+ },
+ {
+  "id": "4zp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a client's documents reach every service's agents"
  }
 ]
