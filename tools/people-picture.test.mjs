@@ -196,3 +196,15 @@ test('the model follows the kind of picture, from one table', () => {
   assert.equal(pictureModel('people'), 'muse_image_2');
   assert.equal(pictureModel('layers'), 'nano_banana_3');
 });
+
+test('the scene judge is told the cast age and the relation asked',
+  async () => {
+    let task = '';
+    const ask = async (c) => (c.step === 'locate' ? { text: '{"boxes":[]}' }
+      : (task = c.task, { text: '{"believed":true}' }));
+    await judgePeople({ bytes: PNG, ask, models: { find: 'a', judge: 'b' },
+      cut: () => [], age: 42, scene: 'two colleagues at a counter' });
+    assert.match(task, /cast as 42 \(the cast sheet\)/);
+    assert.match(task, /colleagues at a counter.*relation between the people/s);
+    assert.match(BRIEF, /how far apart[\s\S]*never loose blank paper/);
+  });

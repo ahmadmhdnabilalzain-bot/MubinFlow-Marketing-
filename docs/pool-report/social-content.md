@@ -23,18 +23,18 @@ measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 193 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 198 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
-4527 sources, 25036 KB.
+4533 sources, 25060 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 33 | 255 KB |
-| craft | 1604 | 10297 KB |
+| rules | 33 | 256 KB |
+| craft | 1605 | 10302 KB |
 | taste | 77 | 229 KB |
-| studies | 2526 | 12629 KB |
+| studies | 2531 | 12647 KB |
 | review-bar | 237 | 1277 KB |
 | order-steps | 50 | 349 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 193 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## Common knowledge copied into it
 
-1781 sources (10601 KB) are common to every service and copied into this one;
-2428 (12782 KB) are shared with some services; 318 (1665 KB) are this
+1783 sources (10613 KB) are common to every service and copied into this one;
+2432 (12792 KB) are shared with some services; 318 (1665 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 426 KB | 109018 |
-| review | 264 KB | 67548 |
-| plan | 229 KB | 58509 |
-| study | 551 KB | 140992 |
-| all | 222 KB | 56895 |
+| make | 426 KB | 109041 |
+| review | 264 KB | 67545 |
+| plan | 229 KB | 58507 |
+| study | 551 KB | 141144 |
+| all | 222 KB | 56893 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 422283 | 105571 |
+| stable door prefix (cached) | 422276 | 105569 |
 | pack list after it | 462 | 116 |
 
 By size, 93.9 per cent of a call is the stable prefix, which a warm call reads

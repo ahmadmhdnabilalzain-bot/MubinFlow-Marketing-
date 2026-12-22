@@ -66,7 +66,7 @@ export function cropsOf(bytes, boxes) {
  * { find, judge }. Throws when no verdict can be read: a picture that
  * was not judged is never shown. */
 export async function judgePeople({ bytes, ask, models, cut = cropsOf,
-  question = QUESTION, reference }) {
+  question = QUESTION, reference, age, scene }) {
   const frame = { name: 'frame.png', bytes };
   const found = json((await ask({ step: 'locate', model: models.find,
     task: LOCATE, files: [frame] })).text);
@@ -74,10 +74,16 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   const craft = craftFor({ work: 'picture-judge', people: true });
   const same = reference ? ' The last picture is the accepted person: the '
     + 'main person must be them (accept row); another face is a no.' : '';
+  const cast = age ? ` The main person is cast as ${age} (the cast sheet):`
+    + ' compare; reading more than about five years older or younger is a '
+    + 'no, and name what adds the years (side light, glasses).' : '';
+  const asked = scene ? ` The picture asked for: "${scene}". The distance `
+    + 'and the relation between the people must read as asked (colleagues '
+    + 'must not stand like a couple): else a no.' : '';
   const ref = reference ? [{ name: 'accepted-person.png',
     bytes: reference.bytes }] : [];
   const a = json((await ask({ step: 'judge', model: models.judge,
-    task: `${craft.text}\n\n${question}${same}`,
+    task: `${craft.text}\n\n${question}${same}${cast}${asked}`,
     files: [frame, ...crops, ...ref] })).text);
   if (typeof a.believed !== 'boolean') throw new Error('the judge gave '
     + 'no verdict');

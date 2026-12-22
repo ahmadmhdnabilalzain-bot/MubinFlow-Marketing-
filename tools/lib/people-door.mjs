@@ -128,7 +128,8 @@ export function peopleShot(o, { prompt, uploads = [], character }) {
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
     faceless: () => take({ task: `${task}\n\n${FACELESS}`, uploads: [],
       people: false }),
-    judge: (bytes) => judgeOf(o, bytes, { reference: person.refs[0] }),
+    judge: (bytes) => judgeOf(o, bytes, { reference: person.refs[0],
+      age: person.bible.age, scene: prompt }),
     keep: (t, verdict, turn) => o.dir
       && keepTake(o.dir, t, verdict, turn) });
 }
@@ -141,7 +142,8 @@ export async function oneTake(o, { prompt, character, label = 'one' }) {
   const task = writeTask(`${prompt}\n\nThe main person, unchanged: ${
     bibleText(person.bible)}`, prompt, o.model);
   const t = await takeOf(o, { task, uploads: person.refs });
-  const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0] });
+  const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0],
+    age: person.bible.age, scene: prompt });
   return { ...t, verdict, record: o.dir
     && keepTake(o.dir, t, verdict, label) };
 }
