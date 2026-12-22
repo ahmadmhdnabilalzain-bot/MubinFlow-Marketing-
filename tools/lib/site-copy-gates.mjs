@@ -5,6 +5,7 @@
 import { makerCredits, withoutCredits } from './maker-credit.mjs';
 import { ownerTermsFaults } from './owner-terms-gate.mjs';
 import { promiseFaults } from './site-promises.mjs';
+import { filedTexts } from './site-filed.mjs';
 
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
@@ -50,7 +51,9 @@ export function copyFaults(parts, facts) {
   const out = [];
   let ai = 0;
   for (const [field, raw] of Object.entries(parts)) {
-    const text = western(raw ?? '').replace(facts.licence || '\u0000', '');
+    // the licence and the client's filed lines are not ours to judge
+    const text = [facts.licence, ...filedTexts(facts)].filter(Boolean)
+      .reduce((t, own) => t.replaceAll(western(own), ''), western(raw ?? ''));
     const priced = facts.quotes ? text.replace(QUOTES, 'العروض') : text;
     for (const [what, re] of [...RULES, ...ORDER_RULES]) {
       const m = re.exec(what === 'a price' ? priced : text);

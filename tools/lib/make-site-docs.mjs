@@ -14,6 +14,7 @@ import { websiteBrief } from './site-brief-doc.mjs';
 import { measurementPlan } from './site-plan-doc.mjs';
 import { arabicSheet } from './site-sheet-doc.mjs';
 import { websiteCopy } from './site-copy-doc.mjs';
+import { returnedCopy } from './site-copy-return.mjs';
 import { guardFaults } from './site-guard.mjs';
 import { clientWords } from './site-client-words.mjs';
 import { revised } from './site-revise.mjs';
@@ -60,7 +61,10 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   const asks = back ? asksOf(back) : [];
   if (asks.length) facts = { ...facts, clientAsks: asks };
   const ctx = seatContext(order, base, deps);
-  let built = await BUILDERS[artifact](order, facts, ctx);
+  // a returned copy is revised point by point, never written afresh
+  let built = back && artifact === 'website-copy'
+    ? await returnedCopy(order, facts, had.record, ctx)
+    : await BUILDERS[artifact](order, facts, ctx);
   if (back) built = await revised(ctx, facts, back, built);
   built = { ...built, document: clientWords(built.document) };
   const left = guardFaults(order, artifact, built.document,

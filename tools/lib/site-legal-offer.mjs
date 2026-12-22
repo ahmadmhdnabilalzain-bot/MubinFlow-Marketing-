@@ -1,9 +1,11 @@
-// Legal texts against what the signed brief offers. A filed sentence that
-// names a product or data the client does not offer is put to the client
-// with the smallest proposed change. The filed page stays word for word:
-// nothing is rewritten without the client's approval, and a proposal may
-// only take words out.
+// Legal texts against what the client offers. A filed sentence that
+// names a product not live is put to the client with the smallest cut.
+// Data a text names that no filed source mentions is ASKED, never called
+// "not offered". The filed page stays word for word: nothing changes
+// without the client's approval.
 import { seatRepaired } from './site-seat.mjs';
+import { codeChanges } from './site-legal-subjects.mjs';
+import { joined, languageChanges, pluralOnly } from './site-legal-language.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -23,31 +25,37 @@ const DATA = [
 const PRODUCT = /\b[A-Z][\w]+ - [A-Z][a-z]+(?: [A-Z][a-z]+)*/g;
 const LANGS = [['english', 'en'], ['arabic', 'ar']];
 
-/** What the signed documents say the client offers. */
-const offered = (f) => JSON.stringify([f.offerWords, f.sector, f.offer,
-  list(f.live), list(f.products).map((p) => [p.name, p.about])]);
+/** The names of DATA the filed sources mention. */
+export const mentionedIn = (text) => DATA.filter(([, en]) => en.test(text))
+  .map(([name]) => name);
 
 const sentences = (text) => String(text ?? '').split('\n')
   .flatMap((l) => l.split(/(?<=[.!?؟])\s+/)).map((s) => s.trim())
   .filter(Boolean);
 
-/** The names in `sentence` that the client does not offer. */
-function notOffered(f, sentence, lang, held) {
-  const data = DATA.filter(([, en, ar]) => (lang === 'en' ? en : ar)
-    .test(sentence) && !en.test(held)).map(([name]) => name);
-  const gone = (sentence.match(PRODUCT) ?? [])
-    .filter((p) => list(f.live).length && !list(f.live)
-      .some((n) => p.startsWith(n) || n.startsWith(p)));
-  return [...data, ...gone];
-}
+/** The products in `sentence` that are not live. */
+const notOffered = (f, sentence) => (sentence.match(PRODUCT) ?? [])
+  .filter((p) => list(f.live).length && !list(f.live)
+    .some((n) => p.startsWith(n) || n.startsWith(p)));
 
-/** Every filed sentence that names something not offered. */
+/** Every filed sentence that names a product not live. */
 export function legalQuestions(f) {
-  const held = offered(f);
   return Object.entries(f.legal ?? {}).flatMap(([page, text]) => LANGS
     .flatMap(([language, key]) => sentences(text[key]).map((from) => ({
-      page, language, from, names: notOffered(f, from, key, held) }))
+      page, language, from, names: notOffered(f, from) }))
       .filter((q) => q.names.length > 0)));
+}
+
+/** The data a page names, in either language, that no filed source and
+ * no signed fact mentions: one list for each page. */
+export function dataAsks(f) {
+  const held = mentionedIn(JSON.stringify([f.offerWords, f.sector, f.offer,
+    list(f.products).map((p) => p.about)]));
+  const known = new Set([...held, ...list(f.sourced)]);
+  return Object.entries(f.legal ?? {}).map(([page, text]) => ({ page,
+    names: DATA.filter(([name, en, ar]) => !known.has(name)
+      && (en.test(text.en ?? '') || ar.test(text.ar ?? '')))
+      .map(([name]) => name) })).filter((a) => a.names.length > 0);
 }
 
 const bare = (w) => w.replace(/^[\s.,;:،؛()]+|[\s.,;:،؛()]+$/g, '');
@@ -73,13 +81,11 @@ const RULES = 'A sentence of a client\'s legal text names things the '
   + 'taken out, so it still reads as one sentence. Add no word except '
   + '"and" or "or", change no other word. Answer one JSON object {"to"}.';
 
-const faultsOf = (f, q, held) => (a) => {
+const faultsOf = (f, q) => (a) => {
   const to = String(a.to ?? '').trim();
-  const lang = q.language === 'english' ? 'en' : 'ar';
   const fault = (!to && 'is empty')
     || (!onlyCuts(q.from, to) && 'changes words; only take words out')
-    || (notOffered(f, to, lang, held).length
-      && `still names ${q.names.join(', ')}`);
+    || (notOffered(f, to).length && `still names ${q.names.join(', ')}`);
   return fault ? [{ field: 'to', fault }] : [];
 };
 
@@ -88,24 +94,44 @@ async function proposal(ctx, f, q, n) {
     role: q.language === 'arabic' ? 'arabic-editor' : 'copywriter',
     step: `legal-fix-${q.page}-${q.language}-${n}`, system: RULES, facts: f,
     task: JSON.stringify({ sentence: q.from, takeOut: q.names }) },
-  faultsOf(f, q, offered(f)));
-  return { ...q, to: String(said.to).trim() };
+  faultsOf(f, q));
+  return { ...q, to: String(said.to).trim(), why: 'not-live' };
 }
 
-/** The questions with their proposed changes. */
-export const legalChanges = (ctx, f) => Promise.all(legalQuestions(f)
-  .map((q, n) => proposal(ctx, f, q, n)));
+/** The proposed changes: the cuts and code's own, each sentence's
+ * plural address inside them. */
+export const legalChanges = async (ctx, f) => joined([
+  ...await Promise.all(legalQuestions(f)
+    .map((q, n) => proposal(ctx, f, q, n))),
+  ...codeChanges(f)], await languageChanges(ctx, f));
 
 const named = (page) => page.replace(/^./, (c) => c.toUpperCase());
 
-/** One open item for each page that has proposals. */
-export const legalOpenItems = (changes) => [...new Set(changes
-  .map((c) => c.page))].map((page) => {
-  const names = [...new Set(changes.filter((c) => c.page === page)
-    .flatMap((c) => c.names))].join(', ');
-  return `Your ${named(page)} text names ${names}, which you do not offer. `
-    + 'A proposed change is shown with the documents: approving accepts it.';
+const SAID = {
+  'not-live': (page, names) => `Your ${page} text names ${names}, which is `
+    + 'not live.',
+  subject: (page, names) => `Your ${page} text names the form subject `
+    + `${names}, which the form calls Enquiry.`,
+  language: (page) => `Your Arabic ${page} text addresses one person; the `
+    + 'proposed edit addresses the reader in the plural, meaning unchanged.',
+  product: (page) => `The form now sends the product you pick, which your `
+    + `${page} text does not name.`,
+};
+
+const proposals = (changes) => [...new Set(changes.map((c) =>
+  `${c.page}|${c.why}`))].map((key) => {
+  const [page, why] = key.split('|');
+  const names = [...new Set(changes.filter((c) => `${c.page}|${c.why}`
+    === key).flatMap((c) => c.names))].join(', ');
+  return `${SAID[why](named(page), names)} A proposed change is shown with `
+    + 'the documents: approving accepts it.';
 });
+
+/** The open items the legal texts raise. */
+export const legalOpenItems = (f, changes) => [...proposals(changes),
+  ...dataAsks(f).map((a) => `Your ${named(a.page)} text names `
+    + `${a.names.join(', ')}. Our filed sources do not mention this: do you `
+    + 'offer it?')];
 
 /** The proposals as the client's page shows them, both languages. */
 export function changesPage(changes) {
@@ -117,11 +143,22 @@ export function changesPage(changes) {
   arabic: text('arabic') };
 }
 
-/** Why a copy leaves a question out; [] when it does not. */
+/** A cut, code's own words, or a plural address of either. */
+const allowed = (c, ours) => onlyCuts(c.from, c.to)
+  || pluralOnly(c.from, c.to) || (ours && (ours.to === c.to
+  || pluralOnly(ours.to, c.to)));
+
+/** Why a copy leaves a change out, or adds words of its own. */
 export function legalChangeFaults(f, body) {
   const said = list(body.legalChanges);
-  return legalQuestions(f).filter((q) => !said.some((c) => c.page === q.page
-    && c.language === q.language && c.from === q.from))
+  const same = (a, b) => a.page === b.page && a.language === b.language
+    && a.from === b.from;
+  const ours = codeChanges(f);
+  const lacks = [...legalQuestions(f), ...ours]
+    .filter((q) => !said.some((c) => same(c, q)))
     .map((q) => `site-guard: the ${q.page} text names ${q.names.join(', ')}, `
-      + 'not offered, with no proposed change');
+      + 'with no proposed change');
+  const added = said.filter((c) => !allowed(c, ours.find((q) => same(c, q))))
+    .map((c) => `site-guard: the ${c.page} proposal adds words of its own`);
+  return [...lacks, ...added];
 }
