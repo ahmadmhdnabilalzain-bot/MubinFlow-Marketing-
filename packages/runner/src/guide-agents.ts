@@ -21,6 +21,11 @@ type Checker = (i: { guide: { steps: { id: string }[] };
   Promise<{ steps: { id: string; ok: boolean; note: string }[] }>;
 
 const PAGE_CUT = 30_000;
+
+/** A fetched page fits the prompt; a longer one says it was cut. */
+const pageText = (text: string) => text.length <= PAGE_CUT ? text
+  : `${text.slice(0, PAGE_CUT)}\n[cut: ${text.length - PAGE_CUT} more `
+    + "characters of this page are not shown]";
 const str = { type: "string" };
 
 const READ_PAGE: SessionTool = { name: "read_page", description: "Read "
@@ -103,7 +108,7 @@ export function runnerGuideDrafter(cfg: IntakeAgentsConfig,
         try {
           const p = await readPage(url);
           read.set(url, p);
-          return p.text.slice(0, PAGE_CUT);
+          return pageText(p.text);
         } catch (e) {
           return `could not read ${url}: ${e instanceof Error
             ? e.message : "refused"}`;
@@ -128,7 +133,7 @@ export function runnerGuideChecker(cfg: IntakeAgentsConfig,
   return async (i) => {
     const first = ["The guide and the pages it cites:", asData("guide",
       JSON.stringify(i.guide, null, 1)), ...i.pages.map((p) => asData(
-      p.url, p.text.slice(0, PAGE_CUT))), "Check every step."]
+      p.url, pageText(p.text))), "Check every step."]
       .join("\n\n");
     const r = await marketingRunnerOne(cfg, stats, "quality-reviewer",
       CHECK_RULES, VERDICT, Verdict, first);

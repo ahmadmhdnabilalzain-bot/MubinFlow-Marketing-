@@ -17,6 +17,7 @@ import type { MarketingView } from "./orchestrator-facts";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
+import { marketingToldCut } from "./told-cut";
 
 /** What became of a step's task. */
 export type MarketingTaskOutcome =
@@ -46,8 +47,7 @@ function docOf(s: MarketingStep, v: MarketingView) {
 
 function openItems(s: MarketingStep, v: MarketingView): string[] {
   if (s.kind !== "submit") return [];
-  return (docOf(s, v)?.envelope.openItems ?? []).slice(0, 8)
-    .map((o) => o.item.slice(0, 200));
+  return (docOf(s, v)?.envelope.openItems ?? []).map((o) => o.item);
 }
 
 /** What a submit step revises: whether it was returned, by whom it may
@@ -60,7 +60,7 @@ function returned(s: MarketingStep, v: MarketingView):
   if (s.kind === "review") {
     const own = (d.envelope.ledger ?? []).filter((p) => p.by === s.by
       && p.state === "open" && p.kind === "blocking")
-      .map((p) => `${p.id}: ${p.text.slice(0, 160)}`);
+      .map((p) => `${p.id}: ${p.text}`);
     return own.length === 0 ? undefined : { status: d.envelope.status,
       by: [], notes: [], own };
   }
@@ -69,11 +69,11 @@ function returned(s: MarketingStep, v: MarketingView):
   if (row?.signOff) by.push(row.signOff);
   if (row?.approval) by.push(row.approval.by);
   const notes = d.envelope.reviews.filter((r) => r.verdict !== "agree")
-    .slice(0, 6).map((r) => `${r.by} said ${r.verdict}`
-      + (r.note === undefined ? "" : `: ${r.note.slice(0, 200)}`));
+    .map((r) => `${r.by} said ${r.verdict}`
+      + (r.note === undefined ? "" : `: ${r.note}`));
   const blocking = (d.envelope.ledger ?? []).filter((p) =>
-    p.state === "open" && p.kind === "blocking").slice(0, 12)
-    .map((p) => `${p.id} (${p.by}): ${p.text.slice(0, 160)}`);
+    p.state === "open" && p.kind === "blocking")
+    .map((p) => `${p.id} (${p.by}): ${p.text}`);
   return { status: d.envelope.status, by, notes, blocking };
 }
 
@@ -162,7 +162,7 @@ export async function marketingSetTask(store: MarketingStore,
       : { ...rest, state, blockedReason: blocked.reason,
         blockedAt: blocked.at,
         ...(blocked.note === undefined ? {}
-          : { blockedNote: blocked.note.slice(0, 200) }) };
+          : { blockedNote: marketingToldCut(blocked.note, 200) }) };
     const w = await tx.replace(client, "task", next, t.version);
     return w.ok ? marketingOk() : marketingRefuse("store-failed", w.message);
   });

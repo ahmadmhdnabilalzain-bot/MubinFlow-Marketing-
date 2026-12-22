@@ -16,8 +16,6 @@ export const ShotNeed = z.object({
   planned: z.string().optional(),
   /** Models refused or paused for this shot. */
   unavailable: z.array(z.string()).default([]),
-  /** Most the plan allows this shot to cost, in whole minor units. */
-  ceiling: z.number().nonnegative().optional(),
 });
 export type ShotNeedIn = z.input<typeof ShotNeed>;
 
@@ -43,8 +41,8 @@ export function whyRowCannot(r: CatalogueRow, n: ShotNeedIn): string | null {
 type Estimate = (model: string) => number | null;
 
 /** The best model for one shot, with the reason recorded. `estimate`
- * prices a model for this shot (null: no rate); a model over the
- * ceiling or without a rate is skipped, never taken on a guess. */
+ * prices a model for this shot (null: no rate); a model without a rate
+ * is skipped, never taken on a guess. A cost never stops a shot (4ys). */
 export function chooseForShot(input: ShotNeedIn,
   estimate: Estimate): ShotChoice {
   const n = ShotNeed.parse(input);
@@ -58,10 +56,6 @@ export function chooseForShot(input: ShotNeedIn,
     if (why) { skipped.push(why); continue; }
     const cost = estimate(r.id);
     if (cost === null) { skipped.push(`${r.id} has no rate`); continue; }
-    if (n.ceiling !== undefined && cost > n.ceiling) {
-      skipped.push(`${r.id} costs ${cost}, over the ${n.ceiling} ceiling`);
-      continue;
-    }
     return pick(n, r);
   }
   return { ok: false, shot: n.shot, message: `no model fits shot ${

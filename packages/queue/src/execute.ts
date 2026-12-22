@@ -94,11 +94,8 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
     }
   }
   const fb = d.budgetFallback ?? DEFAULT_DAILY_MICROS;
-  if (plan.costCeilingMicros > 0 && !await reserveBudget(d.db, u.client,
-    day, plan.costCeilingMicros, fb)) {
-    await hold(d.db, u, "budget: the client's day is spent; waits for "
-      + "the operator");
-    return "held";
+  if (plan.costCeilingMicros > 0) {
+    await reserveBudget(d.db, u.client, day, plan.costCeilingMicros, fb);
   }
   const free = () => plan.costCeilingMicros > 0 ? settleBudget(d.db,
     u.client, day, plan.costCeilingMicros, 0) : Promise.resolve();

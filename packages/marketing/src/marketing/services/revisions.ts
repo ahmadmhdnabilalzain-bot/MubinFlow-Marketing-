@@ -13,6 +13,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import type { MarketingChanges } from "./changes";
+import { marketingToldCut } from "./told-cut";
 
 /** The period's revisions as kept: pieces in the package (the size on
  * the approved plan; the posts of the period when the plan has none),
@@ -100,7 +101,7 @@ async function orderFor(d: Deps, a: RevisionAsk,
   Promise<RevisionAnswer> {
   const w = await d.store.create(a.client, "revision-order", { id: a.id,
     client: a.client, period: a.period, piece: a.piece, kind,
-    reason: v.reason, reasonData: v.message.slice(0, 300),
+    reason: v.reason, reasonData: marketingToldCut(v.message, 300),
     wordsData: a.words, state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
   return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",

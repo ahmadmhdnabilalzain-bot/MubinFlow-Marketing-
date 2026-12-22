@@ -16,6 +16,7 @@ import { marketingTemplateRule } from "./lesson-match";
 import { marketingLessonKey, type MarketingLessonStore }
   from "./lesson-store";
 import { marketingShownByDocument } from "./shown-options";
+import { marketingToldCut } from "./told-cut";
 
 const ART = "website-concept";
 const WRITER = "creative-director";
@@ -136,7 +137,7 @@ export function marketingPictureLessons(store: MarketingLessonStore,
   for (const t of turnedDown) {
     const key = marketingLessonKey({ roles: ["generation-specialist"],
       artifacts: [art], ground: "taste" });
-    const quote = `${t.concept}: ${t.why}`.slice(0, 300);
+    const quote = marketingToldCut(`${t.concept}: ${t.why}`, 300);
     const open = store.open(client, key);
     if (open) {
       const r = store.replace({ ...open, quotes: [...(open.quotes ?? []),
