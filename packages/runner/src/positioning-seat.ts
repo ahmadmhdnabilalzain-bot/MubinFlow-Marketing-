@@ -124,7 +124,9 @@ export const POSITIONING_CHAT_RULES = [
   + "choice. Ask those questions once, in plain friendly words a small "
   + "business owner answers in a minute; a few words or a voice note is "
   + "enough. Never ask for marketing language.",
-  "Once `research` and the answers are in, write `positioning`. A "
+  "Once `research` and the answers are in, write `positioning`. It is "
+  + "ordered: the first `today` and the first `difference` are the main "
+  + "contrast, the whole of what changes and never one feature. A "
   + "`difference` line says what the buyer gets back compared with today; "
   + "a list of features, a line any rival could say word for word, or "
   + "\"best\" with no proof is refused. Before `ready`, show every "

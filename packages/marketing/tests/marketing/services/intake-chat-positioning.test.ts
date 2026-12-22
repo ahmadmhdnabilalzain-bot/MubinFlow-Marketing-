@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_CHAT_ASKED, MARKETING_INTAKE_FIELDS,
+  marketingPositioningFaults,
 } from "@payroll/contract";
 import {
   marketingChatApply, marketingChatMissing, marketingIntakeChat,
@@ -131,5 +132,20 @@ describe("a signed intake from before the questions", () => {
       expect(need).not.toContain(f);
       expect(marketingChatMissing(state)).toContain(f);
     }
+  });
+});
+
+describe("the first difference", () => {
+  const line = (say: string) => ({ say, source: "client: we said so" });
+  const faults = (first: string) => marketingPositioningFaults({
+    buyer: { who: "Owners of small fleets", decides: "The owner",
+      wants: "Less downtime", source: "client: fleet owners" },
+    today: [line("They ring three garages")], cost: [line("Lost days")],
+    difference: [line(first)], proof: [], notYet: [] });
+  it("is never one feature of the product", () => {
+    expect(faults("Your customers get their own app, unlike today"))
+      .toEqual([expect.stringContaining("cannot lead")]);
+    expect(faults("One complete system instead of three that do not talk"))
+      .toEqual([]);
   });
 });

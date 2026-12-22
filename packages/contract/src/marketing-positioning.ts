@@ -77,7 +77,9 @@ export const marketingWebSource = (f: { url: string; readAt: string }) =>
 
 /** What every writer of this client is told beside the positioning. */
 export const MARKETING_POSITIONING_RULE = "Write for the buyer named in "
-  + "`positioning`, before the first word. Show the contrast between what "
+  + "`positioning`, before the first word. The first `today` and the "
+  + "first `difference` are the main contrast: an opening piece stands on "
+  + "them, later pieces take narrower ones. Show the contrast between what "
   + "they use or do today (and what it costs them) and what changes with "
   + "this client. A line that only lists features is weak: say what the "
   + "buyer gets back. Use no superlative that `proof` does not hold, name "
