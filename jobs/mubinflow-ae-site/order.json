@@ -1586,5 +1586,8 @@
       "platform": "facebook",
       "url": "https://www.facebook.com/share/1Bm84ttJGy/"
     }
-  ]
+  ],
+  "origin": "https://mubinflow.ae",
+  "screensDir": "docs/briefs/site-v3-client/screens/insurance-brokers",
+  "brandDir": "docs/briefs/site-v3-client/brand"
 }
