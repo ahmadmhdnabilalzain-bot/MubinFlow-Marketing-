@@ -89,7 +89,10 @@ export const ideaChooser = (ask, { config } = {}) => async (
   const call = async (task) => parseDoc((await ask({ task, system: '',
     model: loopModels(config ?? loopConfig()).draft, files: [],
     step: 'review' })).text);
-  const told = [request && `The client said of the last one: ${
+  const told = [brief.campaignDirection && 'The campaign the client '
+    + `chose is binding: "${brief.campaignDirection}". Every idea is made `
+    + 'inside it, never another campaign.',
+  request && `The client said of the last one: ${
     JSON.stringify(request)}. Obey it.`,
   passed && `Passed over, never come back to it: ${passed}`,
   opening && `This opens the campaign: every idea stands on the main `
