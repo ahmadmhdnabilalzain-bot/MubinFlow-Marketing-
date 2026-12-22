@@ -33,11 +33,14 @@ test('a website order waits for the Arabic checkers', async () => {
 // The programs spawned by name from the code a host runs, read from the
 // source: a new one must be listed here or among the not-on-a-live-order.
 const NOT_LIVE = new Set(['nvidia-smi', 'espeak-ng', 'convert']);
+// rehearsals of the host and of the social order, no order's step
+const REHEARSALS = [':!*smoke*', ':!*rehearsal*'];
 
 test('no spawned program is left off the list', () => {
   const out = execFileSync('git', ['grep', '-hoE',
     "(spawn|spawnSync|execFile|execFileSync)\\([\"'][a-z0-9-]+[\"']",
-    '--', 'packages/*/src', 'tools/lib', ':!*cases*', ':!*.test.*'],
+    '--', 'packages/*/src', 'tools/lib', ':!*cases*', ':!*.test.*',
+    ...REHEARSALS],
   { encoding: 'utf8' });
   const spawned = [...new Set(out.trim().split('\n')
     .map((l) => /\(["']([a-z0-9-]+)/.exec(l)[1]))];

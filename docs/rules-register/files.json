@@ -15614,11 +15614,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"who the name is for and what it must say.\""
+    "letters.\" ⏎ \"pay (weekends and UAE public holidays do not ",
+    "count).\""
    ],
    "check": "code",
    "evidence": [
@@ -26552,11 +26553,9 @@
     "checks it; ⏎ * is \"not connected\": both answer by name, ",
     "never by silence. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/settings.test.ts"
    ]
   },
   {
@@ -26703,6 +26702,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/outside-tools.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* alert a day. Only a host that says it must have them is ",
+    "asked. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/outside-tools.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/owner-site.ts",
    "rules": 1,
    "kinds": "website",
@@ -26766,29 +26778,42 @@
    "kinds": "all",
    "words": [
     "// id). Each id is sent at most once: an attempt is ",
-    "claimed by one ⏎ // site going live. The address is never ",
-    "written to a log, only its hash."
+    "claimed by one ⏎ // site going live and an alert to our ",
+    "own team. The address is never written"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/tick-lease.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/runner-orders.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// an order waits for a tool this host lacks, never fails ",
+    "on it ⏎ * the file carries (a real order id is never the ",
+    "client's id), else the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-wire-green.test.ts",
+    "packages/host-prod/tests/website-wire.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/runner-outbox.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A mail to our own team, never to a client: it does not ",
+    "wait for the"
    ],
    "check": "review",
    "reasonKey": "guidance",
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/runner-orders.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "* the file carries (a real order id is never the client's ",
-    "id), else the ⏎ * client's one file that names no order ",
-    "yet. Never another's. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/review-wire-green.test.ts",
-    "packages/host-prod/tests/website-wire.test.ts"
    ]
   },
   {
@@ -26876,6 +26901,47 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/vendor-gate.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/settings-check.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// that is not there, before the host takes work. Never a ",
+    "value. ⏎ /** What is missing; `ok` is false when the host ",
+    "must not take work. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/settings.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/settings-doc.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Text folded to lines of at most `width`, later ones ",
+    "indented. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/settings.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/settings-list.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// whether it must be there, and what is off without it. ",
+    "Never a value. ⏎ /** `always`: nothing starts without it. ",
+    "`production`: a host that must"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/settings.test.ts"
    ]
   },
   {
@@ -26978,6 +27044,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/tick-lease.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a renewal on its way must not take the lease back after ",
+    "this"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-tick-lease.test.ts",
+    "packages/host-prod/tests/tick-lease.test.ts"
    ]
   },
   {
@@ -40949,11 +41029,12 @@
   },
   {
    "id": "packages/worker-service/src/social-script.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// script, never before. Statics and carousels have no ",
-    "script step."
+    "script step. ⏎ /** The writer's checks on the client's ",
+    "words; never throws. */"
    ],
    "check": "code",
    "evidence": [
