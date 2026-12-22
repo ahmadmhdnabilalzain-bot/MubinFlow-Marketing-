@@ -8,6 +8,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Kind = z.enum(["picture", "film", "voice", "mixed"]);
 const Class = z.enum(["generated", "edited", "minor", "none"]);
@@ -43,7 +44,8 @@ const StopCases = marketingSection({
     case: StopCase,
     answer: z.enum(["yes", "no"]),
     record: text(1, 300),
-  }), { min: 5, max: 5 }),
+    // one answer for each of the five stop cases
+  }), { min: 5 }),
 });
 
 const PlatformRows = marketingSection({
@@ -90,7 +92,8 @@ const Watch = marketingSection({
 
 /** The body of a disclosure record, one key per template section. */
 export const MarketingDisclosureRecordBody = z.strictObject({
-  piece: z.strictObject({ id: text(1, 40), title: text(1, 120), kind: Kind }),
+  piece: z.strictObject({ id: boundedText(1, 40, "id"), title: text(1, 120),
+    kind: Kind }),
   coversFile: text(1, 200),
   placements: marketingTable(z.strictObject({
     platformAndPlacement: text(1, 200),

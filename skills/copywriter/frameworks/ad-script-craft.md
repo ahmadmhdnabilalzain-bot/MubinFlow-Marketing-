@@ -135,7 +135,7 @@ Length rule [G]:
 
 - a short reel runs **one loop in 15 seconds**;
 - past 45 seconds, **at least two loops**;
-- never **20 seconds** without an open question. The checker counts
+- aim never to pass **20 seconds** without an open question, counted
   from the first frame to the last line.
 
 Order the points: **second best first, best next, then the rest** [G].
@@ -178,8 +178,7 @@ exact wording to the creator [R] (see
 
 ## 9. Words for the ear
 
-- Simple words. **Sentences under 18 words**; the checker flags a longer
-  one [G].
+- Simple words. Aim for **sentences under 18 words** [G].
 - Rhythm **short, short, long**; use contrast; address **one person** [G].
 - Mark **tone** and the **stressed word** in the script. Read it aloud
   once, with a timer, before it goes anywhere [G][B][K][X].

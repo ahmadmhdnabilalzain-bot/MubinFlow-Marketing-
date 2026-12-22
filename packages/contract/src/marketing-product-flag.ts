@@ -40,7 +40,7 @@ export const MarketingFlag = z.strictObject({
   never: MarketingNeverId,
   raisedAt: Timestamp,
   route: z.enum(["rule", "classification", "host"]),
-  evidence: z.array(MarketingEvidenceSlug).min(1).max(10),
+  evidence: z.array(MarketingEvidenceSlug).min(1),
 }).superRefine((f, ctx) => {
   if (!marketingIsId(f.subject.id)) return;
   if (f.id !== marketingFlagId(f.client, f.subject, f.never)) {

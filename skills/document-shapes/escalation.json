@@ -13,13 +13,13 @@
   "body": {
     "type": "object",
     "properties": {
-      "issue": {"$ref": "#/$defs/__schema22"},
-      "impact": {"$ref": "#/$defs/__schema23"},
-      "knownAndUnknown": {"$ref": "#/$defs/__schema25"},
-      "toldToTheClient": {"$ref": "#/$defs/__schema27"},
-      "options": {"$ref": "#/$defs/__schema29"},
-      "recommendation": {"$ref": "#/$defs/__schema31"},
-      "timeline": {"$ref": "#/$defs/__schema32"}
+      "issue": {"$ref": "#/$defs/__schema18"},
+      "impact": {"$ref": "#/$defs/__schema19"},
+      "knownAndUnknown": {"$ref": "#/$defs/__schema21"},
+      "toldToTheClient": {"$ref": "#/$defs/__schema23"},
+      "options": {"$ref": "#/$defs/__schema25"},
+      "recommendation": {"$ref": "#/$defs/__schema27"},
+      "timeline": {"$ref": "#/$defs/__schema28"}
     },
     "required": [
       "issue",
@@ -36,7 +36,12 @@
         "type": "object",
         "properties": {
           "artifact": {"$ref": "#/$defs/__schema1"},
-          "client": {"type": "string", "minLength": 1, "maxLength": 120},
+          "client": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 120
+          },
           "version": {
             "type": "integer",
             "minimum": 1,
@@ -82,21 +87,46 @@
                   "enum": ["agree", "change", "object"]
                 },
                 "date": {"$ref": "#/$defs/__schema2"},
-                "note": {"type": "string", "minLength": 1, "maxLength": 500},
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 500
+                },
                 "points": {
-                  "maxItems": 30,
                   "type": "array",
-                  "items": {"$ref": "#/$defs/__schema4"}
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {"$ref": "#/$defs/__schema4"},
+                      "text": {"$ref": "#/$defs/__schema5"},
+                      "rule": {"$ref": "#/$defs/__schema6"},
+                      "kind": {"$ref": "#/$defs/__schema7"},
+                      "ground": {"$ref": "#/$defs/__schema8"},
+                      "section": {"$ref": "#/$defs/__schema10"}
+                    },
+                    "required": ["id", "text", "rule", "kind"],
+                    "additionalProperties": false
+                  }
                 },
                 "closes": {
-                  "maxItems": 30,
                   "type": "array",
-                  "items": {"$ref": "#/$defs/__schema13"}
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "point": {"$ref": "#/$defs/__schema4"},
+                      "how": {
+                        "type": "string",
+                        "enum": ["fixed", "not-fixed", "withdrawn"]
+                      }
+                    },
+                    "required": ["point", "how"],
+                    "additionalProperties": false
+                  }
                 },
                 "touches": {
-                  "maxItems": 30,
                   "type": "array",
-                  "items": {"$ref": "#/$defs/__schema12"}
+                  "items": {"$ref": "#/$defs/__schema11"}
                 },
                 "carried": {
                   "type": "integer",
@@ -108,15 +138,30 @@
               "additionalProperties": false
             }
           },
-          "signOff": {"$ref": "#/$defs/__schema14"},
-          "approval": {"$ref": "#/$defs/__schema14"},
+          "signOff": {"$ref": "#/$defs/__schema12"},
+          "approval": {"$ref": "#/$defs/__schema12"},
           "clientApproval": {
             "type": "object",
             "properties": {
-              "name": {"type": "string", "minLength": 1, "maxLength": 80},
-              "role": {"type": "string", "minLength": 1, "maxLength": 120},
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 80
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 120
+              },
               "date": {"$ref": "#/$defs/__schema2"},
-              "proof": {"type": "string", "minLength": 1, "maxLength": 300}
+              "proof": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 300
+              }
             },
             "required": ["name", "role", "date", "proof"],
             "additionalProperties": false
@@ -124,7 +169,12 @@
           "release": {
             "type": "object",
             "properties": {
-              "by": {"type": "string", "minLength": 1, "maxLength": 80},
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 80
+              },
               "date": {"$ref": "#/$defs/__schema2"},
               "level": {
                 "anyOf": [
@@ -136,7 +186,8 @@
               "standingRelease": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 120
+                "maxLength": 100000,
+                "aim": 120
               }
             },
             "required": ["by", "date", "level"],
@@ -147,10 +198,15 @@
             "items": {
               "type": "object",
               "properties": {
-                "item": {"type": "string", "minLength": 1, "maxLength": 300},
-                "owner": {"$ref": "#/$defs/__schema15"},
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "owner": {"$ref": "#/$defs/__schema13"},
                 "due": {"$ref": "#/$defs/__schema2"},
-                "point": {"$ref": "#/$defs/__schema5"}
+                "point": {"$ref": "#/$defs/__schema4"}
               },
               "required": ["item", "owner"],
               "additionalProperties": false
@@ -167,7 +223,12 @@
                     {"type": "string", "const": "all"}
                   ]
                 },
-                "next": {"type": "string", "minLength": 1, "maxLength": 300},
+                "next": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
                 "by": {"$ref": "#/$defs/__schema2"}
               },
               "required": ["to", "next"],
@@ -175,39 +236,98 @@
             }
           },
           "answers": {
-            "maxItems": 60,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema16"}
+            "items": {
+              "type": "object",
+              "properties": {
+                "point": {"$ref": "#/$defs/__schema4"},
+                "done": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                }
+              },
+              "required": ["point", "done"],
+              "additionalProperties": false
+            }
           },
           "ledger": {
-            "maxItems": 300,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema17"}
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"$ref": "#/$defs/__schema4"},
+                "by": {"$ref": "#/$defs/__schema3"},
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "rule": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 160
+                },
+                "kind": {"$ref": "#/$defs/__schema7"},
+                "ground": {"$ref": "#/$defs/__schema9"},
+                "section": {"$ref": "#/$defs/__schema11"},
+                "state": {
+                  "type": "string",
+                  "enum": ["open", "fixed", "withdrawn", "recorded"]
+                },
+                "closedBy": {"$ref": "#/$defs/__schema3"},
+                "closedIn": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "notFixed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "by",
+                "version",
+                "text",
+                "rule",
+                "kind",
+                "state"
+              ],
+              "additionalProperties": false
+            }
           },
-          "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "returns": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
           "fixes": {
             "minItems": 1,
-            "maxItems": 30,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema18"}
+            "items": {"$ref": "#/$defs/__schema14"}
           },
           "provisional": {
             "minItems": 1,
-            "maxItems": 40,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema19"}
+            "items": {"$ref": "#/$defs/__schema15"}
           },
           "conditions": {
             "minItems": 1,
-            "maxItems": 20,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema20"}
+            "items": {"$ref": "#/$defs/__schema16"}
           },
-          "changed": {
-            "maxItems": 100,
-            "type": "array",
-            "items": {"$ref": "#/$defs/__schema12"}
-          }
+          "changed": {"type": "array", "items": {"$ref": "#/$defs/__schema11"}}
         },
         "required": [
           "artifact",
@@ -366,46 +486,31 @@
           "community-manager"
         ]
       },
-      "__schema4": {
-        "type": "object",
-        "properties": {
-          "id": {"$ref": "#/$defs/__schema5"},
-          "text": {"$ref": "#/$defs/__schema6"},
-          "rule": {"$ref": "#/$defs/__schema7"},
-          "kind": {"$ref": "#/$defs/__schema8"},
-          "ground": {"$ref": "#/$defs/__schema9"},
-          "section": {"$ref": "#/$defs/__schema11"}
-        },
-        "required": ["id", "text", "rule", "kind"],
-        "additionalProperties": false
+      "__schema4": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema5": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000,
+        "aim": 300
       },
-      "__schema5": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema6": {"type": "string", "minLength": 1, "maxLength": 300},
-      "__schema7": {"type": "string", "minLength": 1, "maxLength": 160},
-      "__schema8": {"type": "string", "enum": ["blocking", "note"]},
-      "__schema9": {"$ref": "#/$defs/__schema10"},
-      "__schema10": {
+      "__schema6": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000,
+        "aim": 160
+      },
+      "__schema7": {"type": "string", "enum": ["blocking", "note"]},
+      "__schema8": {"$ref": "#/$defs/__schema9"},
+      "__schema9": {
         "type": "string",
         "enum": ["fact", "rule", "figure", "harm", "delivery", "revision"]
       },
-      "__schema11": {"$ref": "#/$defs/__schema12"},
-      "__schema12": {
+      "__schema10": {"$ref": "#/$defs/__schema11"},
+      "__schema11": {
         "type": "string",
         "pattern": "^[A-Za-z][A-Za-z0-9_]{0,59}$"
       },
-      "__schema13": {
-        "type": "object",
-        "properties": {
-          "point": {"$ref": "#/$defs/__schema5"},
-          "how": {
-            "type": "string",
-            "enum": ["fixed", "not-fixed", "withdrawn"]
-          }
-        },
-        "required": ["point", "how"],
-        "additionalProperties": false
-      },
-      "__schema14": {
+      "__schema12": {
         "type": "object",
         "properties": {
           "by": {"$ref": "#/$defs/__schema3"},
@@ -414,13 +519,18 @@
         "required": ["by", "date"],
         "additionalProperties": false
       },
-      "__schema15": {
+      "__schema13": {
         "anyOf": [
           {"$ref": "#/$defs/__schema3"},
           {
             "type": "object",
             "properties": {
-              "person": {"type": "string", "minLength": 1, "maxLength": 120}
+              "person": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 120
+              }
             },
             "required": ["person"],
             "additionalProperties": false
@@ -428,85 +538,67 @@
           {"type": "string", "const": "client"}
         ]
       },
-      "__schema16": {
-        "type": "object",
-        "properties": {
-          "point": {"$ref": "#/$defs/__schema5"},
-          "done": {"type": "string", "minLength": 1, "maxLength": 300}
-        },
-        "required": ["point", "done"],
-        "additionalProperties": false
-      },
-      "__schema17": {
-        "type": "object",
-        "properties": {
-          "id": {"$ref": "#/$defs/__schema5"},
-          "by": {"$ref": "#/$defs/__schema3"},
-          "version": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 9007199254740991
-          },
-          "text": {"type": "string", "minLength": 1, "maxLength": 300},
-          "rule": {"type": "string", "minLength": 1, "maxLength": 160},
-          "kind": {"$ref": "#/$defs/__schema8"},
-          "ground": {"$ref": "#/$defs/__schema10"},
-          "section": {"$ref": "#/$defs/__schema12"},
-          "state": {
-            "type": "string",
-            "enum": ["open", "fixed", "withdrawn", "recorded"]
-          },
-          "closedBy": {"$ref": "#/$defs/__schema3"},
-          "closedIn": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 9007199254740991
-          },
-          "notFixed": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 9007199254740991
-          }
-        },
-        "required": ["id", "by", "version", "text", "rule", "kind", "state"],
-        "additionalProperties": false
-      },
-      "__schema18": {
+      "__schema14": {
         "type": "object",
         "properties": {
           "artifact": {"$ref": "#/$defs/__schema1"},
-          "point": {"$ref": "#/$defs/__schema5"}
+          "point": {"$ref": "#/$defs/__schema4"}
         },
         "required": ["artifact", "point"],
         "additionalProperties": false
       },
-      "__schema19": {
+      "__schema15": {
         "type": "object",
         "properties": {
-          "field": {"type": "string", "minLength": 1, "maxLength": 120},
-          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 120
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 300
+          }
         },
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema20": {"type": "string", "minLength": 1, "maxLength": 300},
-      "__schema22": {
+      "__schema16": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000,
+        "aim": 300
+      },
+      "__schema18": {
         "type": "object",
         "properties": {
-          "what": {"type": "string", "minLength": 1, "maxLength": 1200},
+          "what": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 1200
+          },
           "severity": {"type": "string", "enum": ["red", "amber"]}
         },
         "required": ["what", "severity"],
         "additionalProperties": false
       },
-      "__schema23": {
+      "__schema19": {
         "type": "object",
         "properties": {
           "money": {
             "type": "object",
             "properties": {
-              "amount": {"$ref": "#/$defs/__schema24"},
-              "basis": {"type": "string", "minLength": 1, "maxLength": 700}
+              "amount": {"$ref": "#/$defs/__schema20"},
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 700
+              }
             },
             "required": ["amount", "basis"],
             "additionalProperties": false
@@ -515,7 +607,12 @@
             "type": "object",
             "properties": {
               "days": {"type": "number", "minimum": 0},
-              "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 300
+              }
             },
             "required": ["days", "basis"],
             "additionalProperties": false
@@ -528,7 +625,12 @@
                 "minimum": 0,
                 "maximum": 9007199254740991
               },
-              "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 300
+              }
             },
             "required": ["customers", "basis"],
             "additionalProperties": false
@@ -538,7 +640,12 @@
             "properties": {
               "before": {"type": "integer", "minimum": 0, "maximum": 100},
               "after": {"type": "integer", "minimum": 0, "maximum": 100},
-              "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 300
+              }
             },
             "required": ["before", "after", "basis"],
             "additionalProperties": false
@@ -547,7 +654,12 @@
             "type": "object",
             "properties": {
               "level": {"type": "string", "enum": ["low", "medium", "high"]},
-              "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 300
+              }
             },
             "required": ["level", "basis"],
             "additionalProperties": false
@@ -562,22 +674,27 @@
         ],
         "additionalProperties": false
       },
-      "__schema24": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
-      "__schema25": {
+      "__schema20": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
+      "__schema21": {
         "type": "object",
         "properties": {
           "known": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema26"}
+            "items": {"$ref": "#/$defs/__schema22"}
           },
           "unknown": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "what": {"type": "string", "minLength": 1, "maxLength": 300},
-                "owner": {"$ref": "#/$defs/__schema15"},
+                "what": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "owner": {"$ref": "#/$defs/__schema13"},
                 "by": {"$ref": "#/$defs/__schema2"}
               },
               "required": ["what", "owner", "by"],
@@ -588,19 +705,39 @@
         "required": ["known", "unknown"],
         "additionalProperties": false
       },
-      "__schema26": {"type": "string", "minLength": 1, "maxLength": 600},
-      "__schema27": {
+      "__schema22": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000,
+        "aim": 600
+      },
+      "__schema23": {
         "type": "object",
         "properties": {
-          "words": {"type": "string", "minLength": 1, "maxLength": 800},
-          "speaker": {"$ref": "#/$defs/__schema15"},
-          "when": {"$ref": "#/$defs/__schema28"},
-          "channel": {"type": "string", "minLength": 1, "maxLength": 80},
+          "words": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 800
+          },
+          "speaker": {"$ref": "#/$defs/__schema13"},
+          "when": {"$ref": "#/$defs/__schema24"},
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 80
+          },
           "writtenRecap": {
             "type": "object",
             "properties": {
-              "sent": {"$ref": "#/$defs/__schema28"},
-              "channel": {"type": "string", "minLength": 1, "maxLength": 80}
+              "sent": {"$ref": "#/$defs/__schema24"},
+              "channel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 80
+              }
             },
             "required": ["sent", "channel"],
             "additionalProperties": false
@@ -609,22 +746,46 @@
         "required": ["words", "speaker", "when", "channel", "writtenRecap"],
         "additionalProperties": false
       },
-      "__schema28": {"type": "string", "description": "YYYY-MM-DD HH:MM"},
-      "__schema29": {
-        "minItems": 2,
-        "maxItems": 4,
+      "__schema24": {"type": "string", "description": "YYYY-MM-DD HH:MM"},
+      "__schema25": {
+        "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema30"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
-      "__schema30": {
+      "__schema26": {
         "type": "object",
         "properties": {
-          "label": {"type": "string", "minLength": 1, "maxLength": 20},
-          "description": {"type": "string", "minLength": 1, "maxLength": 600},
-          "cost": {"$ref": "#/$defs/__schema24"},
-          "risk": {"type": "string", "minLength": 1, "maxLength": 300},
-          "clientEffect": {"type": "string", "minLength": 1, "maxLength": 300},
-          "teamEffect": {"type": "string", "minLength": 1, "maxLength": 300}
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 20
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 600
+          },
+          "cost": {"$ref": "#/$defs/__schema20"},
+          "risk": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 300
+          },
+          "clientEffect": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 300
+          },
+          "teamEffect": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 300
+          }
         },
         "required": [
           "label",
@@ -636,32 +797,58 @@
         ],
         "additionalProperties": false
       },
-      "__schema31": {
+      "__schema27": {
         "type": "object",
         "properties": {
-          "option": {"type": "string", "minLength": 1, "maxLength": 20},
-          "why": {"type": "string", "minLength": 1, "maxLength": 800},
-          "sayToClient": {"type": "string", "minLength": 1, "maxLength": 600},
+          "option": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 20
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 800
+          },
+          "sayToClient": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 600
+          },
           "preventionStarted": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 800
+            "maxLength": 100000,
+            "aim": 800
           }
         },
         "required": ["option", "why", "sayToClient", "preventionStarted"],
         "additionalProperties": false
       },
-      "__schema32": {
+      "__schema28": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema33"}
+        "items": {"$ref": "#/$defs/__schema29"}
       },
-      "__schema33": {
+      "__schema29": {
         "type": "object",
         "properties": {
-          "when": {"$ref": "#/$defs/__schema28"},
-          "whatHappened": {"type": "string", "minLength": 1, "maxLength": 300},
-          "evidence": {"type": "string", "minLength": 1, "maxLength": 300}
+          "when": {"$ref": "#/$defs/__schema24"},
+          "whatHappened": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 300
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 300
+          }
         },
         "required": ["when", "whatHappened", "evidence"],
         "additionalProperties": false

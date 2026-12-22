@@ -31,10 +31,10 @@ describe("review-decision", () => {
   it("rejects a criterion not listed, at the issues", () => {
     expect(path("body.issues.0.criterion", "taste")).toBe("body.issues");
   });
-  it("rejects six issues", () => {
+  it("takes six issues in rank order (rule 4za)", () => {
     const six = Array.from({ length: 6 }, (_v, i) =>
       ({ ...(good.body as any).issues[0], rank: i + 1 }));
-    expect(path("body.issues", six)).toBe("body.issues");
+    expect(path("body.issues", six)).toBe("");
   });
   it("accepts the decision with and without the release record", () => {
     const keys = ["releaseScorecard", "criticalFailuresChecked", "finalWatch"];

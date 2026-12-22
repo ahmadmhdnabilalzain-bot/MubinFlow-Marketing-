@@ -43,15 +43,20 @@ describe("meeting_call refuses", () => {
   });
   it.each([
     ["one attendee", ["copywriter"]],
-    ["seven attendees", ["copywriter", "graphic-designer",
-      "social-media-manager", "seo-specialist", "ppc-specialist",
-      "cro-specialist", "web-developer"]],
     ["an attendee twice", ["copywriter", "copywriter"]],
   ])("%s", async (_n, attendees) => {
     const r = await meetingRig();
     const a = await call(r, "creative-director", { attendees });
     expect(a.ok).toBe(false);
     expect(a.message).toMatch(/^bad-input/);
+  });
+  it("takes seven attendees (rule 4za)", async () => {
+    const r = await meetingRig();
+    const a = await call(r, "creative-director", { attendees: [
+      "copywriter", "graphic-designer", "social-media-manager",
+      "seo-specialist", "ppc-specialist", "cro-specialist",
+      "web-developer"] });
+    expect(a.ok, a.message).toBe(true);
   });
   it("the chair as an attendee", async () => {
     const r = await meetingRig();
@@ -60,12 +65,13 @@ describe("meeting_call refuses", () => {
     expect(a.ok).toBe(false);
     expect(a.message).toMatch(/chair is not an attendee/);
   });
-  it("an agenda over 600 characters, and a third round", async () => {
+  it("a third round; a long agenda is taken (rule 4za)", async () => {
     const r = await meetingRig();
-    expect((await call(r, "creative-director", { agenda: "x".repeat(601) }))
-      .ok).toBe(false);
     expect((await call(r, "creative-director", { rounds: 3 })).ok)
       .toBe(false);
+    const long = await call(r, "creative-director",
+      { agenda: "x".repeat(900) });
+    expect(long.ok, long.message).toBe(true);
   });
 });
 
@@ -87,7 +93,7 @@ describe("meeting_contribute refuses", () => {
     const late = ask(await cw.call("meeting_contribute", body));
     expect(late.message).toMatch(/^already-decided/);
   });
-  it("another client, and words of 801 characters", async () => {
+  it("another client; long words and six ideas pass (4za)", async () => {
     const r = await meetingRig();
     const { id } = await callIdeas(r);
     const cw = await actAs(r, "copywriter", "meeting-r1");
@@ -95,12 +101,9 @@ describe("meeting_contribute refuses", () => {
       "other-co", meeting: id, text: "x" }));
     expect(other.message).toMatch(/^other-client/);
     const long = ask(await cw.call("meeting_contribute", { client: CLIENT,
-      meeting: id, text: "x".repeat(801) }));
-    expect(long.ok).toBe(false);
-    const ideas = ask(await cw.call("meeting_contribute", { client:
-      CLIENT, meeting: id, text: "x", ideas: ["a", "b", "c", "d", "e",
-        "f"] }));
-    expect(ideas.ok).toBe(false);
+      meeting: id, text: "x".repeat(900),
+      ideas: ["a", "b", "c", "d", "e", "f"] }));
+    expect(long.ok, long.message).toBe(true);
   });
   it("an attendee outside their own task for the meeting", async () => {
     const r = await meetingRig();
@@ -154,11 +157,11 @@ describe("meeting_close refuses", () => {
       const away = ask(await w({ dissent: [{ attendee: "seo-specialist",
         why: "No" }] }));
       expect(away.message).toMatch(/did not attend/);
-      const many = ask(await w({ decisions: Array(11).fill("d") }));
-      expect(many.ok).toBe(false);
       expect((await meetingOf(r, id)).state).toBe("open");
       expect(await tasksOf(r, "meeting-action")).toHaveLength(0);
-      const ok = ask(await w({ actions: ACTIONS }));
+      // eleven decisions: the old ceiling of ten is gone (rule 4za)
+      const ok = ask(await w({ actions: ACTIONS,
+        decisions: Array(11).fill("d") }));
       expect(ok.ok, ok.message).toBe(true);
       expect((await meetingOf(r, id)).state).toBe("closed");
       const acts = await tasksOf(r, "meeting-action");

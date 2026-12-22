@@ -268,8 +268,8 @@ records each open point as an open item with its `point`, an owner and
 a date.
 
 **Conditions found true (the stored envelope).** The optional
-envelope field `conditions` lists, in 1 to 20 strings of 1 to 300
-characters, each condition of the route or the brief that the maker
+envelope field `conditions` lists, in one or more strings (aim 300
+characters), each condition of the route or the brief that the maker
 found true and acted on. It is stated once, by the maker, in the
 envelope. It never goes in `openItems` (a matter still to be settled)
 or in `handOff.next` (what the next role does).

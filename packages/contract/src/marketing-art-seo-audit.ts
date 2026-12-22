@@ -10,6 +10,7 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingStrand, marketingHasEveryStrand } from "./marketing-strands";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const Rating = z.enum(["red", "amber", "green"]);
 const Line = z.strictObject({ rating: Rating, reason: text(1, 400) });
@@ -83,7 +84,7 @@ const EffectRow = z.strictObject({
 
 const Evidence = z.strictObject({
   id: FindingId,
-  sampleUrls: z.array(text(1, 200)).min(1).max(3),
+  sampleUrls: z.array(text(1, 200)).min(1),
   shownBy: text(1, 300),
 });
 
@@ -111,7 +112,7 @@ const Appendix = marketingSection({
     maxUrls: z.number().int().min(1),
   }),
   exportsSaved: marketingTable(z.strictObject({
-    file: text(1, 120),
+    file: boundedText(1, MARKETING_PATH_CHARS, "path"),
     date: IsoDate,
   }), { min: 1 }),
   sourcesCited: z.array(z.string().regex(/^S\d+$/)),
@@ -123,12 +124,12 @@ export const MarketingSeoAuditBody = z.strictObject({
   verdict: Verdict,
   baseline: marketingTable(BaselineRow),
   findings: Findings,
-  strands: marketingTable(StrandRow, { min: 5, max: 5 }),
+  strands: marketingTable(StrandRow, { min: 5 }),
   quickWins: marketingTable(z.strictObject({
     page: text(1, 120),
     exactEdit: text(1, 300),
     effort: MarketingMeasure,
-  }), { max: 10 }),
+  })),
   notAnIssue: marketingTable(z.strictObject({
     itemFlagged: text(1, 200),
     checkedHow: text(1, 200),

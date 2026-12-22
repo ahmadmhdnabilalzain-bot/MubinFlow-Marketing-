@@ -39,11 +39,13 @@ describe("marketing concept card", () => {
     expect(bad({ extra: "x" }).success).toBe(false);
     expect(bad({ id: "card-9" }).success).toBe(false);
   });
-  it("wants exactly four cards from a writer", () => {
+  it("takes one to nine cards from a writer (rule 4za)", () => {
     const { id, lens, ...card } = good;
     void id; void lens;
-    expect(MarketingConceptCards.safeParse({ cards: [card] }).success)
+    expect(MarketingConceptCards.safeParse({ cards: [] }).success)
       .toBe(false);
+    expect(MarketingConceptCards.safeParse({ cards: [card] }).success)
+      .toBe(true);
     expect(MarketingConceptCards.safeParse({ cards: [card, card, card,
       card] }).success).toBe(true);
   });

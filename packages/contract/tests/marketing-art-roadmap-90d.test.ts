@@ -22,10 +22,10 @@ describe("roadmap-90d", () => {
     expect(path(p, value)).toBe(p);
   });
 
-  it("rejects two outcomes, at the list", () => {
+  it("takes two outcomes, at the list (rule 4za)", () => {
     const two = good.body.quarter.outcomes.slice(0, 2);
     expect(path("body.quarter.outcomes", two))
-      .toBe("body.quarter.outcomes");
+      .toBe("");
   });
   it("rejects a quarter that ends before it starts", () => {
     expect(path("body.quarter.endDate", "2027-03-01"))

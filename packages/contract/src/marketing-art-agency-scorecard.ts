@@ -31,7 +31,7 @@ const Headline = marketingTable(z.strictObject({
   limit: Cell,
   status: MarketingScorecardStatus,
   owner: MarketingAgentId,
-}), { min: 8, max: 8 }).superRefine((rows, ctx) => {
+}), { min: 1 }).superRefine((rows, ctx) => {
   const seen = new Set<string>();
   rows.forEach((r, i) => {
     if (seen.has(r.metric)) {
@@ -66,8 +66,7 @@ const MoneySection = marketingSection({
     amount: Money,
     daysOverdue: z.number().int().min(0),
   }),
-  forecast: marketingTable(MarketingScorecardForecastRow,
-    { min: 3, max: 3 }),
+  forecast: marketingTable(MarketingScorecardForecastRow, { min: 1 }),
 });
 
 const Delivery = marketingSection({

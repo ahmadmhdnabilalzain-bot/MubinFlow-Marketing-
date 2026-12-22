@@ -908,8 +908,10 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/site-build-pages-gates.test.mjs"
+   "tools/site-build-pages-gates.test.mjs",
+   "packages/contract/tests/marketing-limits.test.ts",
+   "tools/ad-script.test.mjs"
   ],
-  "why": "no length of a title or description refuses a finished site"
+  "why": "no unreasoned length or count ceiling; text sizes are aims"
  }
 ]

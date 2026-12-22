@@ -68,6 +68,7 @@ export const MarketingMessageSendInput = z.strictObject({
   channel: z.enum(["email", "whatsapp"]),
   flow: z.boolean().optional(),
   audience: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]{1,62}$/))
+    // bound: security: how many people one send may reach
     .min(1).max(MARKETING_SEND_MAX),
   subject: text(1, 200).optional(),
   template: z.string().regex(/^[a-z0-9_]{1,80}$/).optional(),

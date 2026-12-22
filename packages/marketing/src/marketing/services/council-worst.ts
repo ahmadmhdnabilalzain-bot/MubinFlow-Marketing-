@@ -1,11 +1,10 @@
 // The most a council run can cost (LEDGER 4mq), so the job's cap can be
 // shown to cover it before a paid run starts. Every planned ask is held
-// at its seat's measured ceiling for its phase; on top of that the run
-// can absorb at most two slips (a 5xx retry, a second repair turn or a
-// failed ask counts one, shared by all seats; the third holds the run),
-// so at most two extra asks at the largest ceiling. A seat's first
-// repair turn in a phase is free of the budget, so each seat's each phase
-// is also held at one more ask (its repair).
+// at its seat's measured ceiling for its phase. On top of that each seat
+// can absorb two slips of its own (a 5xx retry, a second repair turn or a
+// failed ask counts one; its third holds the run), so two extra asks a
+// seat at its largest ceiling. A seat's first repair turn in a phase is
+// free of the budget, so each phase of a seat is also held at one more.
 import {
   MARKETING_COUNCIL_FAILURES_MAX, MARKETING_COUNCIL_REFILLS_MAX,
   type MarketingCouncilInput, type MarketingCouncilPhase,
@@ -73,11 +72,12 @@ export function councilWorstCase(input: MarketingCouncilInput,
   const base = packetChars(input);
   const who = judgeOf([...members], judge)?.id;
   const unknown: string[] = [];
-  let largest = 0;
+  let slipUsd = 0;
   let refills = 0;
   const seats = members.map((m) => {
     const asks = plannedAsks(m.id === who);
     let usd = 0;
+    let largest = 0;
     for (const [phase, n] of Object.entries(asks)) {
       const one = m.worstAskUsd?.(phase as MarketingCouncilPhase,
         promptChars(input, base, phase));
@@ -88,10 +88,11 @@ export function councilWorstCase(input: MarketingCouncilInput,
       }
       largest = Math.max(largest, one ?? 0);
     }
+    slipUsd += MARKETING_COUNCIL_FAILURES_MAX * largest;
     return { id: m.id, asks, usd };
   });
-  const slips = { asks: MARKETING_COUNCIL_FAILURES_MAX,
-    usd: MARKETING_COUNCIL_FAILURES_MAX * largest };
+  const slips = { asks: MARKETING_COUNCIL_FAILURES_MAX * members.length,
+    usd: slipUsd };
   return { usd: seats.reduce((a, s) => a + s.usd, 0) + slips.usd, seats,
     slips, refills, unknown };
 }

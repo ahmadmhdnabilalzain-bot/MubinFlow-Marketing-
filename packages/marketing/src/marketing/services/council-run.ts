@@ -40,7 +40,7 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  each, elapsed, Hold, overLimit, startRun, type CouncilRun,
+  budgetSpent, each, elapsed, Hold, overLimit, startRun, type CouncilRun,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -273,7 +273,7 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
     ...(r.slips === 0 ? {} : { failureBudget: { limit:
       MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
-      held: r.slips > MARKETING_COUNCIL_FAILURES_MAX } }),
+      held: budgetSpent(r) } }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
     limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(

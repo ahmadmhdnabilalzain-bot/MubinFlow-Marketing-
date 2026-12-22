@@ -47,7 +47,7 @@ const LogAndMethod = marketingSection({
     metricLines: marketingTable(z.strictObject({
       metric: MarketingOpsMetricName,
       arithmetic: marketingKnown(marketingProse(500)),
-    }), { min: 9, max: 9 }),
+    }), { min: 9 }),
     littlesLaw: marketingSection({
       itemsInSystem: z.number(),
       throughputTimesLeadTime: z.number(),
@@ -134,7 +134,7 @@ export const MarketingOpsReviewBody = z.strictObject({
   logAndMethod: LogAndMethod,
   metrics: Metrics,
   whereWorkWaits: marketingSection({
-    spans: marketingTable(MarketingOpsSpanRow, { min: 3, max: 3 }),
+    spans: marketingTable(MarketingOpsSpanRow, { min: 1 }),
     constraint: marketingProse(1500),
   }),
   workloadAndCapacity: Workload,
@@ -143,7 +143,7 @@ export const MarketingOpsReviewBody = z.strictObject({
   changesReviewed: marketingOptionalSection({
     changes: marketingTable(MarketingOpsChangeRow, { min: 1 }),
   }),
-  actions: marketingTable(Action, { min: 1, max: 3 }),
+  actions: marketingTable(Action, { min: 1 }),
 });
 export type MarketingOpsReviewBody = z.infer<typeof MarketingOpsReviewBody>;
 

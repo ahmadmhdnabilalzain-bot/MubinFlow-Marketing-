@@ -15,7 +15,6 @@ export const BEATS = ["problem", "solution", "step", "step", "step",
   "proof", "cta"];
 export const MAX_WORDS_PER_SECOND = 2.5;
 export const MAX_LINE_WORDS_PER_SECOND = 3;
-export const MAX_SCENE_SECONDS = 15;
 export const CUTDOWNS = [6, 15, 30];
 export const BEAT_TOLERANCE = 0.2;
 export const REVEAL_BY = 8;
@@ -32,11 +31,14 @@ export const SHAPE_BEATS: Record<string, PlanBeat[]> = {
     { id: "step-2", start: [0.4, 0.5] },
     { id: "step-3", start: [0.55, 0.65] },
     { id: "proof", start: [0.65, 0.8] },
+    // bound: rule: the call to action is the last 8 seconds of the plan
     { id: "cta", start: [0.7, 1], max: 8 }],
+  // bound: rule: the hook is the first 4 seconds of a launch plan
   launch: [{ id: "hook", start: [0, 0], max: 4 },
     { id: "reveal", start: [0, 0.27] },
     { id: "product", start: [0.2, 0.7] },
     { id: "proof", start: [0.4, 0.9] },
+    // bound: rule: the call to action is the last 8 seconds of the plan
     { id: "cta", start: [0.7, 1], max: 8 }],
 };
 
@@ -111,18 +113,10 @@ function explainerScenes(s: AdScript): ScriptFault[] {
   for (const x of sc.values()) if (!x.idea || /;| and also /.test(x.idea)) {
     out.push(F("scene-idea", x.id, "one idea a scene, in one phrase"));
   }
-  const span = new Map<string, [number, number]>();
   for (const [i, l] of lines(s).entries()) {
     if (!l.scene || !sc.has(l.scene)) out.push(F("scene-idea",
       `line ${i}`, "every line sits in a named scene"));
-    else {
-      const [a, b] = span.get(l.scene) ?? [l.t0, l.t1];
-      span.set(l.scene, [Math.min(a, l.t0), Math.max(b, l.t1)]);
-    }
   }
-  for (const [id, [a, b]] of span) if (b - a > MAX_SCENE_SECONDS) out.push(
-    F("scene-idea", id, `a scene runs ${b - a} s (at most `
-      + `${MAX_SCENE_SECONDS})`));
   return out;
 }
 

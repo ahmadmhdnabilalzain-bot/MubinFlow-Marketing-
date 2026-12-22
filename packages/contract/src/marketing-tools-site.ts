@@ -10,6 +10,7 @@ import {
   MARKETING_SITE_WIDTHS, MarketingSiteWidthSchema,
 } from "./marketing-tools-check";
 import { Timestamp } from "./primitives";
+import { MARKETING_URL_CHARS } from "./marketing-bounds";
 
 /** What one look may do, and how many one task may make. */
 export const MARKETING_SITE_LIMITS = {
@@ -25,7 +26,7 @@ export const MARKETING_SITE_LIMITS = {
   /** The top of the page, and up to three screens further down. */
   maxPictures: 4,
   maxPictureBytes: 1_500_000,
-  maxAddressChars: 2000,
+  maxAddressChars: MARKETING_URL_CHARS,
   /** The agent name the site sees: plain, and no one's. */
   agent: "MubinFlow-SiteLook/1.0",
 } as const;
@@ -37,9 +38,11 @@ export type MarketingSiteView = z.infer<typeof MarketingSiteView>;
 /** `site_look`: an address and a view, and, if asked, the widths of
  * the eight (never-list item L8) to see the top of the page at. */
 export const MarketingSiteLookInput = z.strictObject({
+  // bound: url: the longest address the tool opens
   address: z.string().min(8).max(MARKETING_SITE_LIMITS.maxAddressChars),
   view: MarketingSiteView,
   widths: z.array(MarketingSiteWidthSchema).min(1)
+    // bound: id: one entry for each width there is
     .max(MARKETING_SITE_WIDTHS.length).optional(),
 });
 export type MarketingSiteLookInput = z.infer<typeof MarketingSiteLookInput>;
@@ -65,6 +68,7 @@ const Pic = z.strictObject({ address: word(300), alt: z.boolean(),
 const Field = z.strictObject({ type: word(30), name: word(60),
   label: word(80), required: z.boolean() });
 const Form = z.strictObject({ method: word(10), fields: z.array(Field)
+  // bound: security: a list measured on a page from outside
   .max(40) });
 const Colour = z.strictObject({ hex: z.string().regex(/^#[0-9a-f]{6}$/),
   share: z.number().min(0).max(1) });
@@ -77,17 +81,23 @@ export const MarketingSiteFacts = z.strictObject({
     status: z.number().int().min(0).max(999), title: word(300),
     description: word(500), language: word(40),
     direction: z.enum(["ltr", "rtl"]) })),
+  // bound: security: a list measured on a page from outside
   headings: measured(z.array(Heading).max(60)),
   words: measured(count),
   links: measured(z.strictObject({ total: count, own: count,
+    // bound: security: a list measured on a page from outside
     listed: z.array(Link).max(40) })),
   pictures: measured(z.strictObject({ total: count, withoutAlt: count,
+    // bound: security: a list measured on a page from outside
     listed: z.array(Pic).max(30) })),
   forms: measured(z.array(Form).max(10)),
+  // bound: security: a list measured on a page from outside
   buttons: measured(z.array(word(80)).max(40)),
   structuredData: measured(z.strictObject({ blocks: count,
+    // bound: security: a list measured on a page from outside
     types: z.array(word(60)).max(20) })),
   marks: measured(z.strictObject({ canonical: word(400).nullable(),
+    // bound: security: a list measured on a page from outside
     robots: word(120).nullable(), hreflang: z.array(word(40)).max(20) })),
   sitemap: measured(Exists),
   robotsFile: measured(Exists),
@@ -95,8 +105,10 @@ export const MarketingSiteFacts = z.strictObject({
     requests: count })),
   timing: measured(z.strictObject({ domContentLoadedMs: count,
     loadMs: count, firstPaintMs: count.nullable() })),
+  // bound: security: a list measured on a page from outside
   consoleErrors: measured(z.array(word(200)).max(20)),
   fonts: measured(z.array(word(60)).max(12)),
+  // bound: security: a list measured on a page from outside
   colours: measured(z.array(Colour).max(8)),
 });
 export type MarketingSiteFacts = z.infer<typeof MarketingSiteFacts>;
@@ -111,11 +123,13 @@ export const MarketingSitePicture = z.strictObject({
 export const MarketingSiteOutput = z.strictObject({
   view: MarketingSiteView,
   pictures: z.array(MarketingSitePicture).min(1)
+    // bound: guard: pictures one look takes
     .max(MARKETING_SITE_LIMITS.maxPictures),
   pageHeightPx: count,
   /** Only when `widths` was asked: the top of the page at each. */
   widthPictures: z.array(z.strictObject({
     width: MarketingSiteWidthSchema, ref: MarketingFileRef,
+    // bound: id: one entry for each width there is
     overflowX: z.boolean() })).max(MARKETING_SITE_WIDTHS.length)
     .optional(),
   facts: MarketingSiteFacts,
@@ -129,12 +143,15 @@ export type MarketingSiteOutput = z.infer<typeof MarketingSiteOutput>;
  * against the task's limit whatever comes of it. Key: task and number. */
 export const MarketingSiteLook = z.strictObject({
   client: MarketingClientId,
+  // bound: id
   task: z.string().min(1).max(120),
   n: z.number().int().min(1),
+  // bound: url: the longest address the tool opens
   address: z.string().min(1).max(MARKETING_SITE_LIMITS.maxAddressChars),
   view: MarketingSiteView,
   /** Whose page: `client` (the own site or a link given at intake), or
    * the name of the rival, as the signed document gives it. */
+  // bound: id
   whose: z.string().min(1).max(120),
   at: Timestamp,
 });

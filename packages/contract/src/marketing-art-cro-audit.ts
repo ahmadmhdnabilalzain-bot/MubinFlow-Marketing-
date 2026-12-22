@@ -10,6 +10,7 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
+import { boundedText } from "./marketing-bounds";
 
 const Scope = marketingSection({
   business: text(1, 300),
@@ -29,7 +30,7 @@ const Verdict = marketingSection({
   topThreeChanges: marketingTable(z.strictObject({
     change: text(1, 300),
     owners: z.array(MarketingAgentId).min(1),
-  }), { min: 3, max: 3 }),
+  }), { min: 1 }),
   cannotJudgeYet: marketingProse(800),
   testFeasible: z.strictObject({
     feasible: z.boolean(),
@@ -70,7 +71,7 @@ const Scored = z.strictObject({
 });
 
 const Finding = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   problem: text(1, 300),
   evidence: marketingTable(z.strictObject({
     grade: z.enum(["A", "B", "C"]),

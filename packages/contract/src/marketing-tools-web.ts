@@ -7,7 +7,9 @@ import {
   MARKETING_SITE_WIDTHS, MarketingSiteWidthSchema,
 } from "./marketing-tools-check";
 import { MarketingClientId } from "./marketing-product-ids";
-import { Timestamp } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Timestamp }
+  from "./primitives";
+import { MARKETING_URL_CHARS } from "./marketing-bounds";
 
 /** The roles that may call `web_capture`. `web_read` is open to all. */
 export const MARKETING_WEB_CAPTURE_CALLERS = ["web-developer",
@@ -30,17 +32,18 @@ export const MARKETING_WEB_LIMITS = {
   seenLinks: 60,
   /** Seconds one capture may take. */
   captureSeconds: 90,
-  maxAddressChars: 2000,
+  maxAddressChars: MARKETING_URL_CHARS,
 } as const;
 
 /** `web_read`: read one page, map a site, or crawl a few pages. */
 export const MarketingWebReadInput = z.strictObject({
   mode: z.enum(["read", "map", "crawl"]),
+  // bound: url: the longest address the tool opens
   address: z.string().min(8).max(MARKETING_WEB_LIMITS.maxAddressChars),
   /** Read the page in a browser, for a page that needs one. */
   render: z.boolean().optional(),
   /** Map only: keep the addresses that hold this word. */
-  search: z.string().min(1).max(80).optional(),
+  search: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
   /** The most addresses (map) or pages (crawl, never above ten). */
   limit: z.number().int().min(1).max(50).optional(),
 });
@@ -48,12 +51,14 @@ export type MarketingWebReadInput = z.infer<typeof MarketingWebReadInput>;
 
 /** `web_capture`: how a page looks, at desktop and phone size. */
 export const MarketingWebCaptureInput = z.strictObject({
+  // bound: url: the longest address the tool opens
   address: z.string().min(8).max(MARKETING_WEB_LIMITS.maxAddressChars),
   /** Only the phone size. */
   phoneOnly: z.boolean().optional(),
   /** Pictures at these widths (of the eight of never-list item L8)
    * in place of the two sizes; with no `phoneOnly`. */
   widths: z.array(MarketingSiteWidthSchema).min(1)
+    // bound: id: one entry for each width there is
     .max(MARKETING_SITE_WIDTHS.length).optional(),
   /** A scroll recording; off unless asked for. */
   video: z.boolean().optional(),
@@ -76,9 +81,11 @@ export type MarketingWebCaptureInput =
  * number. `ms` is the machine time it took, set when it ended. */
 export const MarketingWebUse = z.strictObject({
   client: MarketingClientId,
+  // bound: id
   task: z.string().min(1).max(120),
   n: z.number().int().min(1),
   tool: z.enum(["web_read", "web_capture"]),
+  // bound: url: the longest address the tool opens
   address: z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars),
   at: Timestamp,
   ms: z.number().int().min(0).optional(),
@@ -86,6 +93,7 @@ export const MarketingWebUse = z.strictObject({
   glance: z.literal(true).optional(),
   /** `web_read` only: the social profile addresses the page linked.
    * A glance is allowed for these and no others (LEDGER 4ec). */
+  // bound: guard: the addresses one task remembers
   seen: z.array(z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars))
     .max(MARKETING_WEB_LIMITS.seenLinks).optional(),
 });

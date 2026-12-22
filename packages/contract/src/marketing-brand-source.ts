@@ -5,6 +5,7 @@
 // The signed intake carries one field, `brandSource`.
 import { z } from "zod";
 import { text } from "./primitives";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 /** Where a piece of the brand was taken from. */
 export const MARKETING_BRAND_FROM = ["client-upload", "current-site"] as
@@ -16,7 +17,7 @@ const Hex = z.string().regex(/^[0-9A-F]{6}$/);
  * that joins files with a comma or semicolon is the legacy form: it is
  * still read (see `marketingLogoFiles`) but refused at signing. */
 const LogoFile = z.union([text(1, 200), z.array(text(1, 200)).min(1)
-  .max(8)]);
+  ]);
 
 /** The files of a kept logo, primary first: one file, a list, or a
  * legacy string joined by commas or semicolons. */
@@ -44,11 +45,11 @@ export function marketingLogoSignProblems(source: unknown): string[] {
 export const MarketingBrandExisting = z.strictObject({
   kind: z.literal("existing"),
   logo: z.strictObject({ file: LogoFile, from: From }),
-  colours: z.array(z.strictObject({ hex: Hex, from: From })).min(1).max(8),
+  colours: z.array(z.strictObject({ hex: Hex, from: From })).min(1),
   fonts: z.array(z.strictObject({ name: text(1, 80), from: From }))
-    .max(6),
+    ,
   tone: z.array(z.strictObject({ note: text(1, 300), from: From }))
-    .max(6),
+    ,
   confirmedByClient: z.boolean(),
 });
 export type MarketingBrandExisting = z.infer<typeof MarketingBrandExisting>;
@@ -93,8 +94,9 @@ export function marketingBrandSourceProblems(source: unknown,
 export const MarketingBrandKept = z.strictObject({
   logo: text(1, 200),
   /** Every kept logo file, `logo` (the primary) first. */
-  files: z.array(text(1, 200)).min(1).max(8).optional(),
-  colours: z.array(Hex).min(1).max(8),
+  files: z.array(boundedText(1, MARKETING_PATH_CHARS, "path"))
+    .min(1).optional(),
+  colours: z.array(Hex).min(1),
 });
 export type MarketingBrandKept = z.infer<typeof MarketingBrandKept>;
 

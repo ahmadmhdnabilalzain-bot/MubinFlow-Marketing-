@@ -25,7 +25,7 @@ test('the list names every rule the checker flags', () => {
 });
 
 test('the checker rules and the planted scripts agree', () => {
-  assert.equal(new Set(BAD.map(([r]) => r)).size, 8);
+  assert.equal(new Set(BAD.map(([r]) => r)).size, 6);
   assert.equal(new Set(BAD_SHAPES.map(([r]) => r)).size, 11);
 });
 

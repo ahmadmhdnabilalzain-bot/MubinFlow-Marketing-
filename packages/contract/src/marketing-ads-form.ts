@@ -4,6 +4,8 @@
 // the platforms on their own ad account; our fee is a different amount
 // and is not held here (prices are held, so its slot is unpriced).
 import { z } from "zod";
+import { MARKETING_RUNAWAY_CHARS } from "./primitives";
+import { MARKETING_URL_CHARS } from "./marketing-bounds";
 
 /** The platforms a client may tick (Google includes YouTube). */
 export const ADS_PLATFORMS = ["meta", "tiktok", "google", "snapchat",
@@ -23,7 +25,9 @@ export const ADS_SALES_EVENTS = ["PURCHASE", "ADD_TO_CART",
   "INITIATED_CHECKOUT", "ADD_PAYMENT_INFO", "ADD_TO_WISHLIST"] as const;
 const MetaId = z.string().trim().regex(/^\d{5,30}$/,
   "a number of 5 to 30 digits, as Meta shows it");
-const Https = z.string().trim().max(2000).regex(/^https:\/\/[^\s"'<>]+$/,
+const Https = z.string().trim()
+  // bound: url: the longest address browsers carry
+  .max(MARKETING_URL_CHARS).regex(/^https:\/\/[^\s"'<>]+$/,
   "an address that begins https://");
 
 /** Where Meta sends the people who act, for the goals that need one:
@@ -47,7 +51,9 @@ export type MarketingAdsDestination =
 export const ADS_GOAL_DESTINATION = { enquiries: "instant-form",
   bookings: "instant-form", sales: "pixel", installs: "app" } as const;
 
-const Text = (max: number) => z.string().trim().min(1).max(max);
+const Text = (max: number) => z.string().trim()
+  .min(1).max(MARKETING_RUNAWAY_CHARS)
+  .meta({ aim: max });
 
 const Ticked = z.strictObject({
   platform: z.enum(ADS_PLATFORMS),
@@ -58,6 +64,7 @@ const Ticked = z.strictObject({
 
 /** What the client sends from the form. */
 export const MarketingAdsFormInput = z.strictObject({
+  // bound: platform: one entry for each ad platform there is
   platforms: z.array(Ticked).min(1).max(ADS_PLATFORMS.length),
   goal: z.enum(ADS_GOALS),
   emirates: z.array(z.enum(ADS_EMIRATES)).min(1),

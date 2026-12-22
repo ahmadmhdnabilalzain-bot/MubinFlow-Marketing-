@@ -2,6 +2,7 @@
 // spreads the budget evenly over the whole days of the flight (first
 // and last day both count); `asOf` is the last day whose spend is in
 // `spent`. Dates are calendar dates, never a clock.
+import { MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { z } from "zod";
 import { marketingReadableDate } from "./common";
 import {
@@ -80,7 +81,7 @@ export function marketingPacing(input: unknown):
 
 const Daily = Flight.extend({
   daily: z.array(z.strictObject({ date: Day, spend: amNonNegative }))
-    .min(1).max(400),
+    .min(1).max(MARKETING_RUNAWAY_ITEMS),
 });
 
 /** One day of the table. */

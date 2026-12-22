@@ -11,6 +11,7 @@ import {
   MarketingClientId, MarketingPositiveMoney,
 } from "./marketing-product-ids";
 import { Timestamp, text } from "./primitives";
+import { boundedText } from "./marketing-bounds";
 
 export const MarketingTalentKind = z.enum(["creator", "shooter"]);
 export type MarketingTalentKind = z.infer<typeof MarketingTalentKind>;
@@ -22,14 +23,14 @@ const Price = z.strictObject({
 
 const Account = z.strictObject({
   platform: text(2, 30),
-  handle: text(1, 60),
+  handle: boundedText(1, 60, "id"),
   followers: z.number().int().min(0).max(1_000_000_000),
   /** Percent, as stated. */
   engagement: z.number().min(0).max(100),
 });
 
 const Sample = z.strictObject({
-  ref: text(1, 200),
+  ref: boundedText(1, 200, "id"),
   category: text(2, 40),
   media: z.enum(["photo", "video"]),
 });
@@ -38,7 +39,7 @@ const Address = z.strictObject({
   line: text(3, 120),
   city: text(2, 60),
   emirate: text(2, 40),
-  postcode: text(1, 20).optional(),
+  postcode: boundedText(1, 20, "id").optional(),
 });
 
 /** One talent sign-up. Key: its id. */
@@ -48,23 +49,23 @@ export const MarketingTalent = z.strictObject({
   client: MarketingClientId,
   role: z.literal("talent"),
   kind: MarketingTalentKind,
-  email: text(3, 254),
+  email: boundedText(3, 254, "standard"),
   name: text(2, 80),
   age: z.number().int().min(18).max(99),
   nationality: text(2, 60),
-  languages: z.array(text(2, 30)).min(1).max(10),
+  languages: z.array(text(2, 30)).min(1),
   availability: text(2, 300),
   address: Address,
-  accounts: z.array(Account).max(10),
+  accounts: z.array(Account),
   /** Followers and engagement come from the person, not the profile. */
   statedNotChecked: z.literal(true),
-  prices: z.array(Price).min(1).max(20),
+  prices: z.array(Price).min(1),
   /** The sealed IBAN's reference, and the only part ever shown. */
-  ibanRef: text(1, 200),
+  ibanRef: boundedText(1, 200, "id"),
   ibanLast4: z.string().regex(/^[A-Z0-9]{4}$/),
   /** The UAE advertiser permit, kept private to the agency. */
   permit: text(1, 200).optional(),
-  samples: z.array(Sample).max(24),
+  samples: z.array(Sample),
   consentAt: Timestamp,
   createdAt: Timestamp,
 }).superRefine((r, ctx) => {

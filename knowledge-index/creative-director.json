@@ -316,9 +316,9 @@
   ]},
   {"file":
    "script-review.md",
-   "hash":"c26195d545",
+   "hash":"7d8400e591",
    "tags":[
-   "lines","script","seconds","every","words","lead","shape","body"
+   "lines","every","script","seconds","words","lead","shape","body"
   ],"sections":[
    [1,1,"Checklist: script review"],
    [11,2,"The check list"],

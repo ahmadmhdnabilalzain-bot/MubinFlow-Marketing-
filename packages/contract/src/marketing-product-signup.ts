@@ -7,6 +7,7 @@ import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingPlanPeriod } from "./marketing-period";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingSignupService } from "./marketing-intake-chat";
+import { MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
 
 const Fils = z.number().int().min(0).max(99_999_999_999);
 
@@ -64,7 +65,8 @@ const SignupOrderBase = z.strictObject({
   /** The payment provider's invoice, kept after a paid event so the
    * client page and the operator can open it. */
   providerInvoice: z.strictObject({
-    id: text(1, 100), url: text(1, 500).optional() }).optional(),
+    id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS,
+      "url").optional() }).optional(),
   notices: z.array(z.strictObject({
     kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
     at: Timestamp })),
@@ -91,7 +93,7 @@ export type MarketingSignupOrder = z.infer<typeof MarketingSignupOrder>;
 /** What the provider reported once; written once, so the same event
  * id acts once. Key: the provider's event id. */
 export const MarketingSignupPayment = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   order: MarketingOrderId,
   kind: z.enum(["paid", "failed", "expired"]),
@@ -117,7 +119,7 @@ const SignupInvoiceBase = z.strictObject({
   client: MarketingClientId,
   order: MarketingOrderId,
   issuedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  supplier: Party.extend({ issuer: text(1, 63),
+  supplier: Party.extend({ issuer: boundedText(1, 63, "standard"),
     placeholder: z.boolean() }),
   customer: Party,
   lines: z.array(MarketingSignupLine).min(1),
@@ -138,7 +140,7 @@ export type MarketingSignupInvoice =
 export const MarketingSignupAccount = z.strictObject({
   client: MarketingClientId,
   business: text(2, 120),
-  email: text(3, 254),
+  email: boundedText(3, 254, "standard"),
   /** The owner's mobile number, +971 5xxxxxxxx: sign-up requires it
    * (LEDGER 4bs). Optional only so an older record still reads. */
   mobile: z.string().regex(/^\+9715\d{8}$/).optional(),

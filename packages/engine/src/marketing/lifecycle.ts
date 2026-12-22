@@ -12,6 +12,7 @@ import {
   marketingPeriodsApart,
   MarketingServiceId,
   MarketingStatus,
+  MARKETING_RUNAWAY_ITEMS,
 } from "@payroll/contract";
 import {
   marketingCatalogueEntry,
@@ -83,7 +84,7 @@ const Doc = z.object({
   status: MarketingStatus,
   clientApproved: z.boolean(),
   period: MarketingPeriod.optional(),
-  key: z.string().min(1).max(80).optional(),
+  key: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   reviewedBy: z.array(MarketingAgentId).optional(),
   approved: z.boolean().optional(),
   requiredReviewers: z.array(MarketingAgentId).optional(),

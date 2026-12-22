@@ -39,7 +39,7 @@ export const MarketingServiceUpdateBody = z.strictObject({
     used: z.number().int().min(0).max(1),
     left: z.number().int().min(0).max(1),
   }),
-  requestRoutingOpen: z.number().int().min(0).max(20),
+  requestRoutingOpen: z.number().int().min(0),
 }).superRefine((b, ctx) => {
   if (b.rounds.used + b.rounds.left !== 1) {
     ctx.addIssue({ code: "custom", path: ["rounds", "left"],

@@ -21,10 +21,13 @@ describe("cro-audit", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
-  it.each([[2], [4]])("rejects %i top changes, at the list", (n) => {
+  it.each([[2], [4]])("takes %i top changes (rule 4za)", (n) => {
     const list = Array.from({ length: n },
       () => good.body.verdict.topThreeChanges[0]);
-    expect(path("body.verdict.topThreeChanges", list))
+    expect(path("body.verdict.topThreeChanges", list)).toBe("");
+  });
+  it("rejects no top changes, at the list", () => {
+    expect(path("body.verdict.topThreeChanges", []))
       .toBe("body.verdict.topThreeChanges");
   });
   it("rejects a missing check row, at the list", () => {

@@ -13,7 +13,8 @@ export const MarketingExpertId = MarketingId;
 /** What the choice stands in for: the plan and each piece. */
 export const MARKETING_EXPERT_COVERS = ["plan", "piece"] as const;
 
-/** The longest period one choice runs, in days. */
+/** The longest period one choice runs, in days.
+ * bound: security: a standing approval must lapse and be given again. */
 export const MARKETING_EXPERT_MAX_DAYS = 92;
 
 const DAY = 86_400_000;
@@ -67,8 +68,8 @@ export const MarketingExpertUse = z.strictObject({
   covers: z.enum(MARKETING_EXPERT_COVERS),
   ref: MarketingRef,
   on: IsoDate,
-  chain: z.array(Step).min(2).max(20),
-  why: z.array(marketingProse(300)).min(1).max(20),
+  chain: z.array(Step).min(2),
+  why: z.array(marketingProse(300)).min(1),
   givenAs: z.strictObject({
     name: marketingProse(80), role: marketingProse(120), date: IsoDate,
     proof: marketingProse(300) }),

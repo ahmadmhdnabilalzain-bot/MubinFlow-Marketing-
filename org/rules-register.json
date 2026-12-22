@@ -28545,7 +28545,9 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/site-build-pages-gates.test.mjs"
+    "tools/site-build-pages-gates.test.mjs",
+    "packages/contract/tests/marketing-limits.test.ts",
+    "tools/ad-script.test.mjs"
    ],
    "kinds": "all"
   },

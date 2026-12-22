@@ -57,6 +57,7 @@ import {
   MarketingCommentModerateInput, MarketingHourToPostInput,
   MarketingMessageSendInput, MarketingReplySendInput,
 } from "./marketing-tools-parts";
+import { MARKETING_PATH_CHARS } from "./marketing-bounds";
 
 type Ctx = z.RefinementCtx;
 type Path = (string | number)[];
@@ -79,7 +80,7 @@ export const MARKETING_READ_PARTS =
 const ReadPart = z.strictObject({
   kind: z.enum(MARKETING_READ_PARTS),
   /** With `sections`: the body keys wanted. */
-  names: z.array(MarketingSection).min(1).max(20).optional(),
+  names: z.array(MarketingSection).min(1).optional(),
   /** With `reviews`: one reviewer's review; all if absent. */
   by: MarketingAgentId.optional(),
   /** With `effort`: the period summed, its key; all if absent. With
@@ -173,11 +174,13 @@ export type MarketingArtifactCheckInput =
  * paths travel, and the host checks or submits the patched document. */
 export const MarketingArtifactPatchInput = z.strictObject({
   client,
+  // bound: id
   artifact: z.string().min(1).max(80),
   patches: z.array(z.strictObject({
-    path: z.string().min(1).max(200),
+    // bound: path
+    path: z.string().min(1).max(MARKETING_PATH_CHARS),
     value: z.unknown(),
-  })).min(1).max(60),
+  })).min(1),
   then: z.enum(["check", "submit"]),
   as: SubmitAs,
 });
@@ -192,9 +195,9 @@ export const MarketingReviewRecordInput = z.strictObject({
   ref: MarketingRef,
   verdict: z.enum(["agree", "change", "object"]).optional(),
   note: note.optional(),
-  points: z.array(MarketingPoint).max(30).optional(),
-  closes: z.array(MarketingPointClose).max(30).optional(),
-  touches: z.array(MarketingSection).max(30).optional(),
+  points: z.array(MarketingPoint).optional(),
+  closes: z.array(MarketingPointClose).optional(),
+  touches: z.array(MarketingSection).optional(),
   /** A lesson shown in the maker's task that this return names. */
   lesson: MarketingId.optional(),
 }).superRefine((v, ctx) => {
@@ -328,11 +331,13 @@ const MAX_READ_METRICS = 20;
 /** The host asks one linked platform a read-only question; no release. */
 export const MarketingPlatformReadInput = z.strictObject({
   client,
+  // bound: id
   platform: z.string().min(1).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   question: MarketingPlatformQuestion,
   about: text(1, 200).optional(),
   from: IsoDate.optional(),
   to: IsoDate.optional(),
+  // bound: platform: metrics one platform read may ask for
   metrics: z.array(text(1, 60)).max(MAX_READ_METRICS).optional(),
   spec: MarketingRef.optional(),
   params: z.record(z.string(), text(1, 300))
