@@ -1,0 +1,48 @@
+{
+ "of": "c4449fb998fe",
+ "direction": {
+  "metaphor": "Four strangers in a broker's back room each hold one quarter of the same client's cover, until a claim question is walked between them by hand and they turn, meet and close into one whole that answers it.",
+  "ground": "#10151C",
+  "paper": "#F4F6F8",
+  "accent": "#F7C948",
+  "display": "grotesk",
+  "eyes": true,
+  "carrier": "cursor",
+  "lock": "quadrants",
+  "cast": [
+   {
+    "shape": "sheet",
+    "face": "serif",
+    "colour": "#C3A0FF",
+    "manner": "formal"
+   },
+   {
+    "shape": "disc",
+    "face": "round",
+    "colour": "#FF8A75",
+    "manner": "floaty"
+   },
+   {
+    "shape": "block",
+    "face": "heavy",
+    "colour": "#5FB0FF",
+    "manner": "heavy"
+   },
+   {
+    "shape": "pill",
+    "face": "condensed",
+    "colour": "#7ED98B",
+    "manner": "ticking"
+   }
+  ],
+  "rhythm": {
+   "meet": 10,
+   "carry": 10,
+   "join": 6,
+   "cross": 8,
+   "close": 6
+  }
+ },
+ "by": "seat",
+ "tries": []
+}

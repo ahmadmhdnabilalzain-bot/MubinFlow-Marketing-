@@ -1,0 +1,57 @@
+{
+ "direction": {
+  "metaphor": "Five parts of one Sharjah cooling job sit in the same room with their backs turned until the client's question, carried by hand, turns them face to face and they lock into rings like a fan starting up, sending the answer straight out.",
+  "ground": "#eef6f7",
+  "paper": "#0d2b33",
+  "accent": "#b4470f",
+  "display": "round",
+  "eyes": true,
+  "carrier": "cursor",
+  "lock": "rings",
+  "cast": [
+   {
+    "shape": "ring",
+    "face": "soft",
+    "colour": "#00707a",
+    "manner": "bouncy"
+   },
+   {
+    "shape": "sheet",
+    "face": "serif",
+    "colour": "#5b3fa0",
+    "manner": "formal"
+   },
+   {
+    "shape": "block",
+    "face": "condensed",
+    "colour": "#2f6b2a",
+    "manner": "heavy"
+   },
+   {
+    "shape": "hex",
+    "face": "grotesk",
+    "colour": "#a3245f",
+    "manner": "ticking"
+   },
+   {
+    "shape": "pill",
+    "face": "heavy",
+    "colour": "#2347b5",
+    "manner": "floaty"
+   }
+  ],
+  "rhythm": {
+   "meet": 10,
+   "carry": 10,
+   "join": 6,
+   "cross": 8,
+   "close": 6
+  }
+ },
+ "by": "seat",
+ "tries": [
+  [
+   "rhythm.cross: 7 beats is too short to read and play it; give it 8 or more"
+  ]
+ ]
+}

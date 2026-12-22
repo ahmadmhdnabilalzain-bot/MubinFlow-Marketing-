@@ -1,0 +1,105 @@
+{
+ "loudnessLufs": -14.2,
+ "rangeLu": 5.1,
+ "truePeakDbfs": -2,
+ "silencesAt": [],
+ "clicks": 0,
+ "clickAt": [],
+ "hits": [
+  {
+   "frame": 0,
+   "sfx": "slam",
+   "rise": 109
+  },
+  {
+   "frame": 12,
+   "sfx": "slam",
+   "rise": 20.8
+  },
+  {
+   "frame": 24,
+   "sfx": "slam",
+   "rise": 10
+  },
+  {
+   "frame": 45,
+   "sfx": "name",
+   "rise": 43.2
+  },
+  {
+   "frame": 60,
+   "sfx": "name",
+   "rise": 36.5
+  },
+  {
+   "frame": 75,
+   "sfx": "name",
+   "rise": 25.6
+  },
+  {
+   "frame": 90,
+   "sfx": "name",
+   "rise": 36.1
+  },
+  {
+   "frame": 150,
+   "sfx": "message",
+   "rise": 38.5
+  },
+  {
+   "frame": 162,
+   "sfx": "slam",
+   "rise": 8.9
+  },
+  {
+   "frame": 170,
+   "sfx": "slam",
+   "rise": 2.8
+  },
+  {
+   "frame": 318,
+   "sfx": "slam",
+   "rise": 11
+  },
+  {
+   "frame": 326,
+   "sfx": "slam",
+   "rise": 15.5
+  },
+  {
+   "frame": 360,
+   "sfx": "hit",
+   "rise": 27.6
+  },
+  {
+   "frame": 375,
+   "sfx": "name",
+   "rise": 6.6
+  },
+  {
+   "frame": 400,
+   "sfx": "slam",
+   "rise": 5
+  },
+  {
+   "frame": 408,
+   "sfx": "slam",
+   "rise": -3.6
+  },
+  {
+   "frame": 514,
+   "sfx": "slam",
+   "rise": -1.5
+  },
+  {
+   "frame": 522,
+   "sfx": "slam",
+   "rise": 10.2
+  },
+  {
+   "frame": 550,
+   "sfx": "button",
+   "rise": 3.5
+  }
+ ]
+}
