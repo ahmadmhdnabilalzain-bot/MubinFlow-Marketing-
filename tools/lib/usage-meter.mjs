@@ -18,6 +18,8 @@ import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
 } from "./usage-interactions.mjs";
+import { nb3Tokens }
+  from "../../packages/media-gen/src/nb3-rule.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const PRICE_FILE = "tools/lib/usage-prices.json";
@@ -267,9 +269,19 @@ function falVoiceEstimate(r, model) {
     rows: [row], basis: "estimate" };
 }
 
-// image tokens of one Nano Banana 3 picture by size, read 2026-12-22 at
-// https://fal.ai/models/google/nano-banana-3 (the price row's note)
-const NB3_TOKENS = { "1K": 1120, "2K": 1680, "4K": 3780, "8K": 11340 };
+/** Nano Banana 3 by the planner's own rule (media-gen nb3-rule): image
+ * tokens by size, the text allowance, the prompt and pictures sent in. */
+function nb3Estimate(j, model) {
+  const t = nb3Tokens(model, j);
+  const rows = ["out-image", "out-text", "in"].map((k) =>
+    `fal/google/nano-banana-3:${k}`);
+  if (!t || rows.some((r) => !priceRow(r))) return { micros: null,
+    units: {}, rows: [], basis: "no-row" };
+  const micros = [t.out, t.text, t.input].reduce((sum, n, i) =>
+    sum + n * priceRow(rows[i]).micros, 0);
+  return { micros, units: { images: t.out, tokensIn: t.input,
+    tokensOut: t.text }, rows, basis: "estimate" };
+}
 
 /** A fal call: the endpoint names the model; film is by the second
  * (Happy Wan at the body's tier, 1080p if none), a picture by the
@@ -301,15 +313,7 @@ function falEstimate(r, model) {
     return { micros: priceRow(row).micros * n, units: { images: n },
       rows: [row], basis: "estimate" };
   }
-  if (/^google\/nano-banana-3/.test(model)) {
-    const row = "fal/google/nano-banana-3:out-image";
-    const each = NB3_TOKENS[j.resolution ?? "1K"];
-    if (!each || !priceRow(row)) return { micros: null, units: {},
-      rows: [], basis: "no-row" };
-    const n = (Number(j.num_images) || 1) * each;
-    return { micros: priceRow(row).micros * n, units: { images: n },
-      rows: [row], basis: "estimate" };
-  }
+  if (/^google\/nano-banana-3/.test(model)) return nb3Estimate(j, model);
   return perUnitEstimate(r, `fal/${model}`, 5);
 }
 
