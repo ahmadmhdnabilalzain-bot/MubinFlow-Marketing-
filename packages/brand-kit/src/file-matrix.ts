@@ -80,11 +80,6 @@ export const MATRIX: Row[] = [
     spec: "scaled vector flats (SVG and CMYK PDF), real size in the " +
       "file and the note, clear space kept; NOT PDF/X", status: "made",
     paths: (slug) => signagePaths(slug) },
-  { id: "packaging", use: "label and carton sleeve, print",
-    spec: "vector SVG and PDF flats, 3 mm bleed, cut and fold lines in " +
-      "a Dieline spot; NOT PDF/X", status: "made",
-    paths: (slug) => ["label", "carton-sleeve"].flatMap((k) =>
-      ["svg", "pdf"].map((e) => `packaging/${slug}-${k}.${e}`)) },
   { id: "ai-native", use: "editing in Illustrator",
     spec: "not written: SVG and PDF masters open in Illustrator",
     status: "none", paths: fixed() },

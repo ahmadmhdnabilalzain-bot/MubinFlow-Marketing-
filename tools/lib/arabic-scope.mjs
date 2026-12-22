@@ -113,6 +113,8 @@ export const RULES = [
     'tools/live/web-gs-enums/prove.mjs'], 'made-up clients in live runs'),
   M('tools/lib/social-order-script.mjs',
     'the Arabic question mark a caption is split on; no words'),
+  M('tools/lib/site-owner-facts.mjs',
+    'compliance-claim words looked for on a built page; never shown'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
   F('packages/signup/src/issuer.ts',

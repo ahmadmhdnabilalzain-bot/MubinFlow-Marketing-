@@ -1,0 +1,34 @@
+// What a host runs with nobody there (LEDGER 4qp, 4qt, 4qz): the clock's
+// runner, and the worker with its queue, its passes and the service tick.
+// Both are safe beside another host on the same database (slot claims and
+// leases) and keep nothing in memory, so a restart takes the work up.
+import type { ProdHost } from "./build";
+import { serveRunner } from "./runner";
+import type { RunnerWiring } from "./runner-steps";
+import { tickWatchStep } from "./tick-lease";
+import { serveWorker } from "./worker";
+
+export type BackgroundOptions = { wiring: RunnerWiring; id: string;
+  env?: Record<string, string | undefined>; tickMs?: number;
+  log?: (l: string) => void };
+
+/** Runs until the signal aborts. `MARKETING_RUNNER=off` or
+ * `MARKETING_WORKER=off` leaves that half to a process of its own. A half
+ * that fails is logged and never stops the other. */
+export async function serveBackground(h: ProdHost, signal: AbortSignal,
+  o: BackgroundOptions): Promise<void> {
+  const env = o.env ?? process.env;
+  const log = o.log ?? (() => undefined);
+  const guard = (name: string, run: Promise<void>) => run.catch((x) => {
+    log(`${name} stopped: ${String((x as Error)?.message ?? x)}`);
+  });
+  const tickMs = o.tickMs ? { tickMs: o.tickMs } : {};
+  await Promise.all([
+    env["MARKETING_RUNNER"] === "off" ? undefined : guard("runner",
+      serveRunner(h, signal, { id: o.id, log, ...tickMs, wiring: {
+        ...o.wiring, steps: [...(o.wiring.steps ?? []),
+          tickWatchStep(h, env)] } })),
+    env["MARKETING_WORKER"] === "off" ? undefined : guard("worker",
+      serveWorker(h, signal, { id: o.id, log })),
+  ]);
+}

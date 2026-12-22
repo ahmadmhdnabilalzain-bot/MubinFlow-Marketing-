@@ -66,6 +66,27 @@ describe("card records in the store", () => {
     expect(read.ok && read.bytes[0]).toBe(0x89);
   });
 
+  it("stays open until the client's pick closes each", async () => {
+    const h = await held();
+    const file = orderDir(["concept-cards", "card-preview"]);
+    const state = async () => (await documents(h)).map((d) =>
+      `${d.envelope.artifact} ${d.envelope.status} ${d.envelope.signOff?.by
+        ?? d.envelope.clientApproval?.name ?? "-"}`).sort();
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    expect(await state()).toEqual(["card-preview in-review -",
+      "concept-cards in-review -"]);
+    fs.writeFileSync(file, JSON.stringify({ job: "client",
+      signed: ["concept-cards", "card-preview"], ownerPick: {
+        card: "card-s-1", by: "Noor", words: "this one",
+        at: "2026-12-21T20:45:25.032Z" } }));
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    expect(await state()).toEqual(["card-preview signed-off Noor",
+      "concept-cards signed-off Noor"]);
+    expect((await documents(h))[0]!.envelope.clientApproval!.proof)
+      .toMatch(/^picked card-s-1 at .*"this one"$/);
+  });
+
   it("says which field of a record the store refuses", async () => {
     const h = await held();
     const file = orderDir(["concept-cards"]);

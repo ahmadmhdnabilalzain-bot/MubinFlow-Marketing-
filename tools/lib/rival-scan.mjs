@@ -1,0 +1,120 @@
+// The rival scan of the intake step (LEDGER 4yj): the biggest companies
+// worldwide doing the client's kind of service, whatever the client's
+// size; a weak or basic site is dropped. It looks through the research
+// port (`search`, `read`: the shapes of packages/rival-find) and files
+// rivals.json beside the signed intake, where the card sheet reads it.
+import fs from 'node:fs';
+import path from 'node:path';
+import { RIVALS_MAX } from './concept-rivals.mjs';
+
+export const SCAN_RULE = '4yj: the biggest companies worldwide doing the '
+  + 'same kind of service; weak or basic sites dropped; at most six kept';
+/** A home page with less than this is weak or basic. */
+export const WEAK = { textChars: 1500, links: 15 };
+
+// pages about companies, not a company's own site
+const NOT_A_SITE = new RegExp('(^|\\.)(wikipedia|youtube|linkedin|instagram|'
+  + 'facebook|reddit|medium|forbes|clutch|g2|capterra|quora)\\.');
+const RANK = '(top|best|biggest|largest)';
+const A_LIST = new RegExp(`\\b${RANK}\\s+\\d+\\b|\\b\\d+\\s+${RANK}\\b|`
+  + '\\blist of\\b', 'i');
+
+const hostOf = (url) => {
+  try { return new URL(url).host.replace(/^www\./, ''); } catch { return ''; }
+};
+
+/** The words of the client's kind of service. */
+function serviceWords(order) {
+  const long = String(order.sectorWords ?? '');
+  return long && long.split(/\s+/).length <= 12 ? long
+    : String(order.sector ?? '').replaceAll('-', ' ');
+}
+
+export const scanQueries = (words) => [
+  `the world's largest ${words} companies, official website`,
+  `biggest international ${words} brands, official website`];
+
+async function candidates(words, search) {
+  const seen = new Map();
+  for (const q of scanQueries(words)) {
+    for (const hit of await search.search(q)) {
+      const host = hostOf(hit.url);
+      if (!host || NOT_A_SITE.test(host) || A_LIST.test(hit.title ?? '')) {
+        continue;
+      }
+      if (!seen.has(host)) seen.set(host, `https://${host}`);
+    }
+  }
+  return seen;
+}
+
+function weakness(site) {
+  if (!site) return 'not seen: the home page could not be read';
+  if (site.text.length < WEAK.textChars) return 'a basic site: little on it';
+  return site.links.length < WEAK.links
+    ? 'a basic site: hardly any menus or pages' : '';
+}
+
+const firstLine = (text) => (text.split('\n')
+  .map((l) => l.replace(/[#*_>[\]]|\(http[^)]*\)/g, '').trim())
+  .find((l) => l.length > 15) ?? '').slice(0, 160);
+
+/** Reads each candidate's home page once. The name is the site's own
+ * address label, so the never-name-a-rival gate has no generic word. */
+export async function scanRivals(order, { search, sites }, now) {
+  const rivals = [];
+  const dropped = [];
+  for (const [host, url] of await candidates(serviceWords(order), search)) {
+    if (rivals.length >= RIVALS_MAX) break;
+    const name = host.split('.')[0];
+    const site = await sites.read(url);
+    const why = weakness(site);
+    if (why) dropped.push({ name, url, why });
+    else rivals.push({ name, url, line: firstLine(site.text) });
+  }
+  return { readOn: now.toISOString().slice(0, 10), rule: SCAN_RULE, rivals,
+    dropped };
+}
+
+/** Where the scan of an order is filed; '' without a signed intake. */
+export const rivalsFile = (order) => order?.rivals?.file ?? (order?.intake
+  ?.file ? path.join(path.dirname(path.resolve(order.intake.file)),
+    'rivals.json') : '');
+
+/** The intake step's scan: once per intake, never a reason to refuse the
+ * order. Returns a line saying what happened. */
+export async function scanAtIntake(order, ports, now = new Date()) {
+  const file = rivalsFile(order);
+  if (!file) return 'rival scan skipped: no signed intake';
+  if (fs.existsSync(file)) return `rival scan already filed: ${file}`;
+  if (!ports) return 'rival scan NOT RUN: no research key is stored (4yj)';
+  try {
+    const found = await scanRivals(order, ports, now);
+    if (found.rivals.length === 0) {
+      return 'rival scan found no strong site; nothing filed (4yj)';
+    }
+    fs.writeFileSync(file, `${JSON.stringify(found, null, 2)}\n`);
+    return `rival scan filed: ${found.rivals.length} kept, `
+      + `${found.dropped.length} dropped, ${file}`;
+  } catch (x) {
+    return `rival scan failed, run init or reintake again: ${x.message}`;
+  }
+}
+
+/** The live research port, or null while no key is stored. */
+export async function livePorts(env = process.env) {
+  const key = env.MARKETING_CLAUDE_API_KEY;
+  if (!key) return null;
+  const { register } = await import('tsx/esm/api');
+  register();
+  const m = await import('../../packages/rival-find/src/live.ts');
+  return { search: m.liveSearch(key), sites: m.liveSites(key) };
+}
+
+/** After `init` or `reintake`: the scan on the order just written. */
+export async function intakeRivalStep(file, ports) {
+  if (process.exitCode || !fs.existsSync(file)) return;
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  console.log(await scanAtIntake(order, ports === undefined
+    ? await livePorts() : ports));
+}

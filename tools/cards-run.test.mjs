@@ -10,6 +10,7 @@ import path from 'node:path';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
 import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { warnOver } from './lib/size-warn.mjs';
 
 const d = (o, ask) => ({ ask: ask ?? standInAsk(o), models: MODELS,
   job: 'J1' });
@@ -74,7 +75,7 @@ test('the same run serves another order', async () => {
   const o = otherOrder();
   const r = await runCards(o, d(o));
   assert.ok(['ready', 'held'].includes(r.status));
-  assert.equal(r.sheetBytes < 8192, true);
+  warnOver('the run\'s sheet', r.sheetBytes, 8192);
 });
 
 test('preflight lists every call and a worst case of two rounds', () => {

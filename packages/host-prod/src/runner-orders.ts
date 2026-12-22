@@ -100,6 +100,10 @@ WebsiteOrderPorts {
       return why ? { ok: false, reason: why }
         : of(c).maySpend(c, id, step);
     },
+    judge: async (c, id, step) => {
+      await jobFolder(c, id);
+      return of(c).judge!(c, id, step);
+    },
     run: async (c, id, step, at) => {
       await jobFolder(c, id);
       const r = await of(c).run(c, id, step, at) as { ok: boolean;

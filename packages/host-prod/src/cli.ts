@@ -51,6 +51,7 @@ const { buildHost } = await import("./build");
 const { startHealth } = await import("./serve");
 const { serveWorker } = await import("./worker");
 const { serveRunner } = await import("./runner");
+const { serveBackground } = await import("./background");
 const { wiringOf } = await import("./runner-wiring");
 const { machinesOf, orderStarter } = await import("./order-machines");
 const { startArabicTools, toolsHold } = await import("./outside-tools");
@@ -80,9 +81,10 @@ if (cmd === "app") {
         MARKETING_HOST_CONFIG: path } });
     child.on("exit", () => stop.abort());
   }
-  // the runner starts with the app's host: the clock's work needs no one
-  const tick = process.env.MARKETING_RUNNER === "off" ? undefined
-    : ticker(`app-${process.pid}`);
+  // the runner and the worker start with the app's host: nothing that is
+  // timed may wait for a person, or for a second process to be set up
+  const tick = serveBackground(host, stop.signal, { wiring,
+    id: `app-${process.pid}`, log: (l) => console.log(l) });
   await new Promise<void>((done) => stop.signal.addEventListener("abort",
     () => done(), { once: true }));
   child?.kill("SIGTERM");

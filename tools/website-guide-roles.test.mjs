@@ -49,7 +49,9 @@ test('every role named on a website step is a website role', () => {
     .services.find((s) => s.id === 'website');
   const arts = JSON.parse(fs.readFileSync('org/artifacts.json', 'utf8'))
     .artifacts.filter((a) => svc.artifacts.includes(a.id));
-  const named = new Set(arts.flatMap((a) => [a.producer, a.signOff,
+  // a sign-off seat, or a named client act; with neither, null is named
+  const named = new Set(arts.flatMap((a) => [a.producer,
+    ...(a.settledBy === 'client-pick' ? [] : [a.signOff]),
     ...(a.reviewers ?? [])]));
   assert.ok(named.size >= 10);
   assert.deepEqual([...named].filter((r) => !WEBSITE_ROLES.includes(r)),

@@ -69,8 +69,8 @@ describe("4qz: the live check runs without a person and no screen "
     expect(next).toMatchObject({ passed: true, retryInMs: null });
     expect(told).toHaveLength(1);
     expect(told[0]?.en).toContain(D);
-    // 4me: no Arabic is served until its group has a passing record.
-    expect(told[0]?.ar).not.toMatch(/[\u0600-\u06FF]/);
+    // 4me: the group's gate record passed, so its Arabic is served.
+    expect(told[0]?.ar).toMatch(/[\u0600-\u06FF]/);
     const all = await w.store.list(C, "job-live-check");
     expect(all.ok && all.records.map((x) => x.record.passed))
       .toEqual([false, true]);
@@ -86,7 +86,7 @@ describe("4qz: the live check runs without a person and no screen "
       expect(last).toMatchObject({ passed: false, retryInMs: null });
       expect(told.map((n) => n.kind)).toEqual(["waiting"]);
       expect(liveNotice("waiting", D).ar)
-        .not.toMatch(/[\u0600-\u06FF]/);
+        .toMatch(/[\u0600-\u06FF]/);
     });
   it("no screen confirms it: no operator page or action runs a live "
     + "check", () => {
