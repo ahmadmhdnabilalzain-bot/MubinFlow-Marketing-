@@ -11,6 +11,7 @@ import { changeListText } from './change-list.mjs';
 import { ambitionOf } from './ambition-gate.mjs';
 import { orderHistory } from './client-history.mjs';
 import { bookFromFolder, wishContext } from './client-wishes.mjs';
+import { lessonContext } from './lesson-context.mjs';
 
 const BRIEF_CAP = 12_000;
 const STUDY_CAP = 30_000;
@@ -114,7 +115,8 @@ export function orderContext(order, opts = {}) {
       p.amendments}\nClient history (what this client already `
     + 'received, its results and the bar to beat; never repeat it): '
     + `${p.history}\nSector patterns (the only values of a concept's `
-    + `\`sectorPattern\`): ${p.patterns}\n${wishesOf(order)}[END DATA]`;
+    + `\`sectorPattern\`): ${p.patterns}\n${wishesOf(order)}`
+    + `${lessonContext(serviceFolder(), 'website')}[END DATA]`;
 }
 
 /** What a chat order's context lacks that it should hold (4py c): the

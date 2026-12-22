@@ -40,6 +40,7 @@ the app may do are dropped and recorded as refused
 
 - `judgeNotes(records, service)`: the senior seat's brief as `watchFor`,
   most repeated first, five at most.
+- Website makers and judges: `lesson-context.mjs` in the order context.
 - Operations: the quality page lists what still needs code.
 - A lesson changes no rule, price, limit or check.
 

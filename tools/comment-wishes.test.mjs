@@ -6,6 +6,7 @@ import test from 'node:test';
 import { bookFromFolder, briefWith, confirmFact, keepReading, liveFacts,
   liveWishes, readBook, removeLine, wishContext }
   from './lib/client-wishes.mjs';
+import { lessonContext } from './lib/lesson-context.mjs';
 import { judgeWishes, refuseByWishes, wishFaults }
   from './lib/wish-checks.mjs';
 import { memory } from './lib/comment-kit.mjs';
@@ -114,4 +115,20 @@ test('the judge is not paid for a piece code refuses', async () => {
   await refuseByWishes({ ask: async () => { asked++; return {}; },
     wishes: [SEE], piece: piece('see') });
   assert.equal(asked, 0);
+});
+
+test('a website order reads the open lessons of its service', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lesson-'));
+  const dir = path.join(root, 'service', 'marketing-lesson');
+  fs.mkdirSync(dir, { recursive: true });
+  const row = (id, service, repeats, status = 'proposed') => fs
+    .writeFileSync(path.join(dir, `${id}.json`), JSON.stringify({ value: {
+      service, lesson: { rule: `Do ${id}.`, repeats, status } } }));
+  row('once', 'website', 0);
+  row('often', 'website', 3);
+  row('social', 'social', 9);
+  row('mended', 'website', 9, 'approved');
+  const line = lessonContext(root, 'website');
+  assert.match(line, /\["Do often\.","Do once\."\]/);
+  assert.equal(lessonContext(root, 'logo'), '');
 });
