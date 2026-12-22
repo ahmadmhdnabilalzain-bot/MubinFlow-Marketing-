@@ -8,7 +8,7 @@ const norm = (s) => String(s ?? '').trim().toLowerCase();
 /** The product's filed captures on the order, Arabic variants apart. */
 const capturesOf = (name, ctx) => (ctx.captures ?? [])
   .filter((a) => a.product === name && ctx.screens[a.id]
-    && !a.id.endsWith('-ar'))
+    && !/-(ar|phone)$/.test(a.id))
   .map((a) => a.id);
 
 /** The product group a page is about, or null. The first product opens
@@ -20,11 +20,14 @@ export function productOf(page, ctx) {
     .endsWith(` - ${want}`)) ?? -1;
   if (at < 0) return null;
   const group = ctx.first.groups[at];
-  const filed = at ? capturesOf(group.product.en, ctx) : [];
-  const screens = filed.length ? filed
-    : group.screens.filter((id) => ctx.screens[id]);
+  const all = capturesOf(group.product.en, ctx);
+  const filed = at ? all : [];
+  const signed = group.screens.filter((id) => ctx.screens[id]);
+  // the first product's own further captures stand beside its sections
+  const extra = at ? [] : all.filter((id) => !signed.includes(id));
+  const screens = filed.length ? filed : [...signed, ...extra];
   return { name: group.product.en, live: group.live, note: group.note,
-    window: filed.length > 0, screens, signed: group.screens };
+    window: filed.length > 0, screens, signed: group.screens, extra };
 }
 
 /** Each product's first screen, in the first screen's order. */

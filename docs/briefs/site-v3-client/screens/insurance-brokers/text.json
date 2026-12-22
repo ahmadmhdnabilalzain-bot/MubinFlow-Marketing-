@@ -1,0 +1,14 @@
+{
+ "broker-home-phone": {"text": 13, "scale": 3},
+ "broker-quotes-phone": {"text": 12, "scale": 3},
+ "broker-renewals-phone": {"text": 12, "scale": 3},
+ "broker-home": {"text": 12, "scale": 2},
+ "broker-quotes": {"text": 12, "scale": 2},
+ "broker-renewals": {"text": 12, "scale": 2},
+ "client-claims-phone": {"text": 12, "scale": 3},
+ "client-claims": {"text": 12, "scale": 2},
+ "company-fleet-phone": {"text": 12, "scale": 3},
+ "company-medical-phone": {"text": 13, "scale": 3},
+ "company-fleet": {"text": 12, "scale": 2},
+ "company-medical": {"text": 12, "scale": 2}
+}

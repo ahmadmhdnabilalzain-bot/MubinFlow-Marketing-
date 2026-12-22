@@ -192,3 +192,11 @@ picture:has(>source[media]) img{mask-image:linear-gradient(to right,
 #000 76%,rgb(0 0 0/.55) 90%,transparent)}
 picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
 #000 76%,rgb(0 0 0/.55) 90%,transparent)}}
+
+/* a tablet keeps the header on one line: a smaller mark, closer links */
+@media(min-width:40.0625rem) and (max-width:56rem){
+.top .wrap{column-gap:.75rem}
+.top .nav{gap:.25rem}
+.top .mark img{inline-size:8.5rem;block-size:auto}
+.top .nav a{padding-inline:.25rem;font-size:.95rem;white-space:nowrap}
+}
