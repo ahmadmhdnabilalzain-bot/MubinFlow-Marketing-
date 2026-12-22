@@ -8,6 +8,7 @@ import {
   marketingShownOptions, marketingShownOptionsKey,
 } from "@payroll/marketing/marketing";
 import { save, tell, WINDOW, type Ctx } from "./social-order-ctx";
+import { runSlot } from "./jobs";
 import { noted } from "./social-order-comments";
 import { socialLine } from "./social-order-lines";
 import { hoursSince } from "./social-order-rules";
@@ -19,13 +20,28 @@ const link = (c: Ctx) => `/client/month/${c.order}#direction`;
 const numbered = (d: Direction) => d.options.map((o, i) =>
   `${i + 1}. ${o.say}`).join(" ");
 
-async function propose(c: Ctx) {
+async function show(c: Ctx) {
   const made = await c.p.directions!(c.client, c.order);
   c.rec.direction = { ...made, shownAt: c.at, reminded: false };
   await save(c);
   await tell(c, "direction/choose", "preview", socialLine("direction-choose",
     { list: numbered(c.rec.direction), pick: made.pick + 1,
       hours: WINDOW }), link(c));
+}
+
+/** Makes the ideas, a paid call, under the job's rests and stops. */
+async function propose(c: Ctx) {
+  const ran = await runSlot(c.e, c.row, c.client, `${c.order}:direction`,
+    `social-order:${c.order}`, c.at, c.zone, async () => {
+      await show(c);
+      return { ok: true };
+    });
+  if (ran) c.out.push(ran);
+  // the ideas only help: without them the pieces are made straight away
+  if (ran?.state === "gave-up") {
+    c.rec.noDirection = true;
+    await save(c);
+  }
 }
 
 /** The three ideas shown and the one taken, added to and never changed
@@ -75,13 +91,14 @@ async function watch(c: Ctx, d: Direction) {
 }
 
 const needed = (c: Ctx) => !!c.p.directions && !c.rec.direction?.chosen
-  && c.rec.pieces.length === 0 && !c.rec.made;
+  && !c.rec.noDirection && c.rec.pieces.length === 0 && !c.rec.made;
 
 /** True once the order may make its pieces. */
 export async function directionSettled(c: Ctx): Promise<boolean> {
   if (!needed(c)) return true;
   if (!c.rec.direction) await propose(c);
-  const d = c.rec.direction!;
+  const d = c.rec.direction;
+  if (!d) return c.rec.noDirection === true;
   for (const a of await c.p.acts(c.client, c.order)) {
     if (a.piece !== DIRECTION) continue;
     if (!d.chosen) await answer(c, d, a);

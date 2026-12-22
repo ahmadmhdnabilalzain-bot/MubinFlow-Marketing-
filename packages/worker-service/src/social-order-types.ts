@@ -119,6 +119,8 @@ export type SocialRecord = { step: string; since: string;
   /** The account's best hours per platform, when it has insights. */
   best?: Best;
   direction?: Direction;
+  /** The campaign ideas could not be made: the order goes on. */
+  noDirection?: true;
   /** The script window (4xa): opened once, with the plan. */
   scripts?: { openedAt: string; deadline: string; closedTold?: string;
     /** The earliest day a video may be placed (4xa). */

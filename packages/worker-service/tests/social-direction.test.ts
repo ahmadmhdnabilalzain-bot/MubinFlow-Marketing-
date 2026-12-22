@@ -102,3 +102,17 @@ describe("a comment on a piece", () => {
     expect((await r.keys()).join()).toContain("comment/");
   });
 });
+
+describe("campaign ideas that cannot be made", () => {
+  it("are tried a few times, then the order goes on without them",
+    async () => {
+      const s = stub();
+      let asked = 0;
+      (s.ports as SocialOrderPorts).directions = async () => {
+        asked++; throw new Error("not three directions"); };
+      const r = rig(s);
+      for (let i = 0; i < 6; i++) { await r.tick(); r.hours(24 * 8); }
+      expect(asked).toBeLessThanOrEqual(3);
+      expect(s.calls.make).toBe(1);
+    });
+});
