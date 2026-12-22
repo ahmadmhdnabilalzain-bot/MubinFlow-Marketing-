@@ -6,7 +6,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { bundleForm } from '../../packages/site-deploy/scripts/bundle.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { buildRecordOf, folderSha } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
@@ -36,8 +35,11 @@ async function siteOf(order, file, jobNumber) {
       fs.existsSync(server) ? fs.readFileSync(server, 'utf8') : null } };
 }
 
+// loaded when a form is bundled: the order port needs no bundler to tick
+const bundled = async (config) => (await import(
+  '../../packages/site-deploy/scripts/bundle.mjs')).bundleForm(config);
 const toolsOf = (deps) => deps.tools ?? { bundle: deps.bundle
-  ?? bundleForm, random: () => crypto.randomUUID(), now: Date.now };
+  ?? bundled, random: () => crypto.randomUUID(), now: Date.now };
 const httpOf = async (deps) => {
   const { fetchHttp, withTimeout } = await pkg('http.ts');
   return deps.options?.http ?? deps.http ?? withTimeout(fetchHttp, 30_000);
@@ -126,7 +128,8 @@ export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
 
 /** Asked by one command; the runner, which holds the sealed access, takes
  * the site back at its next tick. */
-export const askRollback = (file) => keep(file, { rollbackAsked: true });
+export const askRollback = (file) => keep(file,
+  { rollbackAsked: Date.now() });
 
 export async function rollbackStep({ file, jobNumber, deps }) {
   const order = readJson(file);

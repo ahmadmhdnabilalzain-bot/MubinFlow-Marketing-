@@ -118,12 +118,22 @@ stand in for it.
     LIGHTHOUSE_DIR=<dir> node lab/w-site-build/pages-lighthouse.mjs \
       <work>/build
 
+### The launch (coded, `packages/site-deploy/src/launch/`)
+- Order steps: `site-staging` (before approval), `site-live` (the build
+  approved, the host Cloudflare), `site-rollback`. On only where
+  `MARKETING_SITE_STAGING_ACCOUNT_ID` is set.
+- Staging: our account, a Pages project of the job, review login, noindex.
+- Live: the client's account; `/api/*` reaches the form Worker by a
+  service binding, so no zone route is needed.
+- By hand: `node --import tsx tools/site-launch.mjs plan|rollback
+  <order.json>`. Run record: `docs/verification/site-launch.txt`.
+- The alert at day 5 goes by mail, and our host also reads each live
+  form hourly and tells the team.
+
 ### Still open
-- `packages/site-deploy/scripts/deploy-form.mjs <out>.server.json` is the
-  deploy step: a dry run unless `--apply`. It uploads the Worker with its
-  bindings, creates the tables and sets the hourly job; sending stays off.
-  Not done: the database and key store are created by hand, no route puts
-  `/api/*` on the site's address, and no launch passes `formServer`.
+- No call was made against a real account.
+- No app screen takes the client's Cloudflare access (`hostAccess` on
+  the order) or shows the launch's domain steps.
 - Arabic Brokers page: largest paint 2.48 s, little margin (six fonts).
 - The Start button on the home page is not counted.
 

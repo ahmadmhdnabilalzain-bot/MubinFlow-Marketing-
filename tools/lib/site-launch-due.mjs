@@ -26,3 +26,8 @@ export function launchDue(order, env = process.env) {
     && at.live?.stamp !== build.stamp && at.rolledBack !== build.stamp;
   return due ? LIVE : null;
 }
+
+/** The run's number: the clock keeps a done step done, so each build,
+ * and each request to go back, is a step of its own. */
+export const launchRound = (order) => order.siteLaunch?.rollbackAsked
+  ?? buildRecordOf(order)?.n;
