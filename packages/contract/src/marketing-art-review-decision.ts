@@ -21,7 +21,7 @@ import {
 } from "./marketing-art-review-decision-viewer";
 
 const Issue = z.strictObject({
-  rank: z.number().int().min(1).max(5),
+  rank: z.number().int().min(1),
   criterion: MarketingCriterion,
   reason: marketingProse(800),
   evidence: marketingProse(1200),

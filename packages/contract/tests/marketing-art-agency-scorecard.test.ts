@@ -23,16 +23,20 @@ describe("agency-scorecard", () => {
     ["an incident table with no rows", "body.incidents", []],
     ["a coverage that is words", "body.pipeline.coverage.value", "high"],
     ["a health outside g, a, r", "body.accounts.health.0.health", "blue"],
-    ["four top clients", "body.accounts.topFive",
-      good.body.accounts.topFive.slice(0, 4)],
-    ["two forecast months", "body.money.forecast",
-      good.body.money.forecast.slice(0, 2)],
     ["an owner that is a role", "body.headline.0.owner", "MD"],
-    ["seven headline rows", "body.headline", good.body.headline.slice(0, 7)],
     ["a repeated metric", "body.headline.1.metric", "revenue"],
     ["a sign-off on a document without one", "envelope.signOff",
       { by: "managing-director", date: "2026-11-07" }],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+  it.each([
+    ["four top clients", "body.accounts.topFive",
+      good.body.accounts.topFive.slice(0, 4)],
+    ["two forecast months", "body.money.forecast",
+      good.body.money.forecast.slice(0, 2)],
+    ["seven headline rows", "body.headline", good.body.headline.slice(0, 7)],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });

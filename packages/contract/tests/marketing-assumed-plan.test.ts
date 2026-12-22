@@ -152,11 +152,11 @@ describe("a content calendar may span two months, up to six weeks", () => {
     expect(at).not.toContain("body.postSlots.1.slot");
     expect(at).not.toContain("body.calendarHeader.span");
   });
-  it("refuses a span longer than six weeks", () => {
+  it("takes a span longer than six weeks (rule 4za)", () => {
     const d = withPath(calendar, "body.calendarHeader.span",
       { from: "2027-02-01", to: "2027-03-20" });
     expect(firstIssuePath(MarketingContentCalendar, d))
-      .toBe("body.calendarHeader.span");
+      .toBe("");
   });
   it("refuses a span that runs past the second month", () => {
     const d = withPath(calendar, "body.calendarHeader.span",

@@ -27,9 +27,9 @@ describe("proposal", () => {
     const want = p === "envelope.reviews" ? "envelope.reviews.0.by" : p;
     expect(path(p, value)).toBe(want);
   });
-  it("rejects two moves where three to five are asked", () => {
+  it("takes two moves where three to five are asked (rule 4za)", () => {
     const moves = (good.body.approach.moves as unknown[]).slice(0, 2);
-    expect(path("body.approach.moves", moves)).toContain("body.approach");
+    expect(path("body.approach.moves", moves)).toBe("");
   });
 });
 

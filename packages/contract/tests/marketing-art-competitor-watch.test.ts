@@ -29,15 +29,15 @@ describe("competitor-watch", () => {
     expect(path(p, value)).toBe(p);
   });
 
-  it("rejects two decisions, at the list", () => {
+  it("takes two decisions, at the list (rule 4za)", () => {
     const two = good.body.implications.decisions.slice(0, 2);
     expect(path("body.implications.decisions", two))
-      .toBe("body.implications.decisions");
+      .toBe("");
   });
-  it("rejects six decisions, at the list", () => {
+  it("takes six decisions, at the list (rule 4za)", () => {
     const d = good.body.implications.decisions;
     expect(path("body.implications.decisions", [...d, d[0], d[1]]))
-      .toBe("body.implications.decisions");
+      .toBe("");
   });
   it("rejects a decision for an agent that does not exist", () => {
     expect(path("body.implications.decisions.0.for", "the-intern"))

@@ -64,10 +64,14 @@ describe("arabic-brand-sheet", () => {
       "body.numbersAndFormats.formats.3.machineForm", ""],
     ["a machine form that is a number",
       "body.numbersAndFormats.formats.3.machineForm", 97140000000],
+    ])("rejects %s", (_n, p, v) => {
+    expect(path(p, v)).toBe(p);
+  });
+  it.each([
     ["a machine form that is too long",
       "body.numbersAndFormats.formats.3.machineForm", "1".repeat(121)],
-  ])("rejects %s", (_n, p, v) => {
-    expect(path(p, v)).toBe(p);
+  ])("takes %s: no limit (4za)", (_n, p, v) => {
+    expect(path(p, v)).toBe("");
   });
   it.each([
     ["a register outside the list", "body.register.channels.0.register",
@@ -76,8 +80,6 @@ describe("arabic-brand-sheet", () => {
       "product"],
     ["a confirmation with no date", "body.namesAndTerms.0.confirmation",
       { by: "Layla, founder" }],
-    ["only five kinds of format", "body.numbersAndFormats.formats",
-      formats.slice(0, 5)],
     ["a kind of format written twice",
       "body.numbersAndFormats.formats.1.kind", "date"],
     ["a date in the other digit family",
@@ -87,5 +89,11 @@ describe("arabic-brand-sheet", () => {
     ["a sign-off by the wrong agent", "envelope.signOff.by", "copywriter"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+  it.each([
+    ["only five kinds of format", "body.numbersAndFormats.formats",
+      formats.slice(0, 5)],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });
