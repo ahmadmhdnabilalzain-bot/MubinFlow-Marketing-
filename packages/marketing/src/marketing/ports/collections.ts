@@ -258,8 +258,10 @@ export const MARKETING_COLLECTIONS = {
   // of a website job (LEDGER 4lo).
   "job-hosting": def(MarketingJobHosting, (r) => r.jobNumber),
   "job-adjustment": def(MarketingAdjustmentRound, marketingRoundKey),
-  "job-approval": def(MarketingFinalApproval,
-    (r) => `${r.jobNumber}/v${r.version}`, true),
+  // one per version; again only for what changed since, told by time
+  "job-approval": def(MarketingFinalApproval, (r) => r.fingerprint
+    ? `${r.jobNumber}/v${r.version}/${r.at}`
+    : `${r.jobNumber}/v${r.version}`, true),
   "job-live-check": def(MarketingLiveCheck,
     (r) => `${r.jobNumber}/${r.at}`, true),
   "job-site-bar": def(MarketingSiteBar,

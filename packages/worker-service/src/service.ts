@@ -162,6 +162,9 @@ export function createService(o: ServiceOptions) {
     }
     await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
+    // an alert that cannot be filed never stops the client's turn
+    await host.unreadable?.(client, r.ok ? null : r.message)
+      .catch((x) => log(`${client}: ${String(x)}`));
     if (!r.ok) {
       await keep.client(client, now.at, { state: "unreadable",
         why: r.message });

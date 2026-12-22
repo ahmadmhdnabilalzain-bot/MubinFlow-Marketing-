@@ -15,6 +15,8 @@ import { loopWriter } from './social-loop.mjs';
 import { designerAgent } from './social-layout-agent.mjs';
 import { catalogueSummary } from './social-motion.mjs';
 import { filesOfOrder } from './social-motion-files.mjs';
+import { briefForAll, commentPorts }
+  from './social-comment-ports.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
@@ -74,8 +76,12 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
         'languages', 'positioning']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
-  const briefOf = async (c, o) => briefWithBrand(records, c, o,
-    await signed(c, o));
+  const briefOf = briefForAll(records, async (c, o) => briefWithBrand(
+    records, c, o, await signed(c, o)));
+  const jobName = (o) => `INT-social-${String(o).toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')}`;
+  const said = commentPorts({ records, ask: claudeAsk, briefOf, base,
+    jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
     // client memory is on for every real order (rule 4vy)
@@ -105,7 +111,10 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
       'social-brand', `${c}/${o}`) ?? undefined),
     performanceOf: performanceOf ?? (async (c, o) => (await records.get(
       'social-performance', `${c}/${o}`))?.rows),
-    job: (o) => `INT-social-${String(o).toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')}` });
-  return { ports: recordsPorts(records, seams), agents };
+    ...(given ? {} : { wishFaults: said.wishFaults }),
+    watchFor: said.watchFor,
+    job: jobName });
+  return { ports: { ...recordsPorts(records, seams),
+    ...(given ? {} : { comments: said.comments,
+      directions: said.directions }) }, agents };
 }

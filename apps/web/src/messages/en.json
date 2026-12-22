@@ -80,6 +80,7 @@
     "closed": "This is closed.",
     "exists": "This is already there.",
     "revision-used": "Your two revision rounds are used. Ask us for a new set.",
+    "approve-again": "This page was old. Check your site, then approve.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
@@ -1780,7 +1781,8 @@
       "guideInZip": "Your step-by-step guide is in your site's zip: {name}.",
       "previewTrouble": "Preview blank? Open it in a new tab.",
       "heroKicker": "Your site now",
-      "previewTitle": "Your site, as visitors will see it"
+      "previewTitle": "Your site, as visitors will see it",
+      "approveAgain": "Your site changed. Please check and approve again."
     },
     "auth": {
       "step": "Step {n} of {total}",

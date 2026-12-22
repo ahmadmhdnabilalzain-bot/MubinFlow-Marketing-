@@ -10,8 +10,8 @@ const box = "min-h-11 w-full rounded-xl border border-line bg-card px-3 "
   + "file:px-3 file:py-1.5 file:text-sm file:font-medium "
   + "file:text-accent";
 
-export function Field({ label, hint, children }: { label: string;
-  hint?: string; children: React.ReactNode }) {
+export function Field({ label, hint, children }: { label: React.ReactNode;
+  hint?: React.ReactNode; children: React.ReactNode }) {
   return <label className="block">
     <span className="mb-1 block text-sm font-medium">{label}</span>
     {children}

@@ -1,5 +1,8 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { marketingRunCamel } from "../src/tool-camel";
 import {
@@ -55,15 +58,55 @@ describe("the LanguageTool reader", () => {
 });
 
 describe("the CAMeL runner", () => {
-  it("is not clean when its Python cannot run the job", () => {
+  it("is not clean when its Python cannot run the job", async () => {
     const keep = process.env["ARABIC_TOOLS_PYTHON"];
     process.env["ARABIC_TOOLS_PYTHON"] = "/nonexistent/python";
     try {
-      expect(marketingRunCamel(LINES)).toMatchObject({ ran: false });
+      expect(await marketingRunCamel(LINES)).toMatchObject({ ran: false });
     } finally {
       if (keep === undefined) delete process.env["ARABIC_TOOLS_PYTHON"];
       else process.env["ARABIC_TOOLS_PYTHON"] = keep;
     }
+  });
+});
+
+/** A stand-in Python that takes a while and logs when it ran. */
+async function slowPython(seconds: number, work: (log: () => string[]) =>
+  Promise<void>) {
+  const dir = mkdtempSync(path.join(tmpdir(), "slow-py-"));
+  const log = path.join(dir, "log");
+  writeFileSync(path.join(dir, "py"), `#!/bin/sh\ncat >/dev/null\n`
+    + `echo in >> ${log}\nsleep ${seconds}\necho out >> ${log}\n`
+    + "echo '[]'\n", { mode: 0o755 });
+  const keep = process.env["ARABIC_TOOLS_PYTHON"];
+  process.env["ARABIC_TOOLS_PYTHON"] = path.join(dir, "py");
+  try {
+    await work(() => readFileSync(log, "utf8").trim().split("\n"));
+  } finally {
+    if (keep === undefined) delete process.env["ARABIC_TOOLS_PYTHON"];
+    else process.env["ARABIC_TOOLS_PYTHON"] = keep;
+    rmSync(dir, { recursive: true });
+  }
+}
+
+describe("the CAMeL runner beside a host's other work", () => {
+  it("lets the process answer while it runs", async () => {
+    const s = await server(() => ({}));
+    await slowPython(2, async () => {
+      const t0 = Date.now();
+      const check = marketingRunCamel(LINES);
+      await fetch(s.url);
+      expect(Date.now() - t0).toBeLessThan(1000);
+      expect(await check).toMatchObject({ ran: true, findings: [] });
+    });
+  });
+  it("runs no more checks at once than the limit", async () => {
+    await slowPython(0.3, async (log) => {
+      const all = await Promise.all([1, 2, 3].map(() =>
+        marketingRunCamel(LINES)));
+      expect(all.every((r) => r.ran)).toBe(true);
+      expect(log()).toEqual(["in", "out", "in", "out", "in", "out"]);
+    });
   });
 });
 

@@ -47,7 +47,7 @@ test('an approval never binds a build finished after it', () => {
     at: '2030-01-01T10:00:00+04:00', version: 1 } });
   const { approved } = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert.strictEqual(approved.stamp, undefined);
-  assert.strictEqual(approved.sha256, undefined);
+  assert.strictEqual(approved.fingerprint, undefined);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

@@ -12,6 +12,7 @@ import { MATCH } from './build-match-key.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';
 import { wantedTiles } from './tile-pictures.mjs';
 import { conceptOf } from './concept-of.mjs';
+import { FIRST_MODEL } from './picture-models.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -67,6 +68,12 @@ const SYSTEM = 'You write one image prompt for a picture model. Answer '
  * stand-ins replace the real seams). */
 function pictureMaker(step, deps) {
   return async (ctx) => {
+    // another model is used only where one is joined: nothing is paid
+    if (ctx.model && ctx.model !== FIRST_MODEL
+      && !deps.pictureModels?.includes(ctx.model)) {
+      return { ok: false, code: 'not-connected',
+        message: `${step}: no picture seam for ${ctx.model}` };
+    }
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: `${step}: the order holds no filed concept` };
@@ -109,11 +116,11 @@ function pictureMaker(step, deps) {
     { config: deps.loop, render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
       const pic = await meter(() => image({ prompt: promptOf(plan), refs,
-        planId }), `${id}-render-${stage}`);
+        planId, model: ctx.model }), `${id}-render-${stage}`);
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,
-        model: 'nano_banana_3', route: 'fal' };
+        model: ctx.model ?? FIRST_MODEL, route: 'fal' };
     } });
     const r = await made(task, step);
     if (r.held) return { ok: false, code: 'not-connected', message:
@@ -121,7 +128,8 @@ function pictureMaker(step, deps) {
     plan: { draft: r.draft } };
     // the first picture stays on disk beside the remade one
     const png = path.join(out,
-      `${step}-${c.id}${ctx.remake ? '-2' : ''}.png`);
+      `${step}-${c.id}${ctx.model ? `-${ctx.model}`
+        : ctx.remake ? '-2' : ''}.png`);
     fs.writeFileSync(png, r.content);
     // then one picture for each tile the pages ask for (4zb)
     const tiles = [];

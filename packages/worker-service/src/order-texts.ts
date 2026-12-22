@@ -27,6 +27,9 @@ export function needsYou(step: string, time: string): Words {
   return { en: l(a.en).en, ar: l(a.en).ar };
 }
 
+/** The order is paid and a step of ours cannot start yet. */
+export const waitingOnUs: Words = marketingClientLine("order.waiting-us");
+
 /** The website documents wait for the client's one approval. */
 export const documentsWait: Words =
   marketingClientLine("order.documents-wait");

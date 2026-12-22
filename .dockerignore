@@ -1,6 +1,11 @@
 # What stays out of the image's build context: installed packages (the
 # image installs its own), secrets, and files that are never committed.
 **/node_modules
+**/.git/config
+**/.git/logs
+**/.npmrc
+**/*.key
+**/.claude/settings.local.json
 **/.env
 **/.env.*
 !**/.env.example

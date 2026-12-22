@@ -4,6 +4,7 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import { socialActRecords } from "./social-ports";
 import {
   readBuildOf, runScheduler, systemResolver, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
@@ -25,7 +26,7 @@ import {
 } from "./runner-orders";
 import { pgRecords } from "./kv";
 import { allOrderWatch } from "./order-watch";
-import { outboxChannel } from "./runner-outbox";
+import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
@@ -129,6 +130,28 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
   }) };
 }
 
+/** A stopped step's record by mail to the operations address; with no
+ * address set it stays in the records and the log alone. */
+export function operationsMail(h: ProdHost,
+  env: Record<string, string | undefined> = process.env):
+Pick<JobPorts, "tellOperations"> {
+  return { tellOperations: async (a) => {
+    const to = env["MARKETING_OPERATIONS_EMAIL"];
+    if (to) await queueTeamAlert(h.db, { ...a, to }, h.time.iso());
+  } };
+}
+
+/** How much the client has said and done on their jobs: a stopped paid
+ * step is tried again when this has moved. */
+const clientAnswers = (h: ProdHost): Pick<JobPorts, "clientAnswered"> => ({
+  clientAnswered: async (client) => {
+    const r = await h.ports.store.list(client, "job-history",
+      (e) => e.by.kind === "client");
+    const acts = await socialActRecords(h).list("social-acts",
+      `${client}/`);
+    return `${r.ok ? r.records.length : ""}+${acts.length}`;
+  } });
+
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
     w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
@@ -136,7 +159,9 @@ export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   ...(w.schedule ? { scheduleOrders: w.schedule,
     insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
-    ports: { ...serviceJobs(h, w.social), ...orders, ...w.jobs } as JobPorts,
+    ports: { ...serviceJobs(h, w.social), ...orders, ...operationsMail(h),
+      ...clientAnswers(h),
+      ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
 }
 
@@ -177,6 +202,26 @@ RunnerStep {
   } };
 }
 
+/** Work held for a missing tool is asked for every minute, so it is
+ * taken up within a minute of the tool's return. */
+function toolWaitStep(h: ProdHost, w: RunnerWiring, owner: string):
+RunnerStep {
+  return { id: "tool-wait", everyMs: MIN, run: async () => {
+    const env = jobsEnv(h, w, owner), out: unknown[] = [];
+    await eachClient(await clientsOf(h)(), async (c) => {
+      const held = await env.records.list<{ waits: boolean }>("tool-wait",
+        `${c}/`);
+      const jobs = await env.records.list<{ lastError?: string }>(
+        "job-state", `${c}/`);
+      if (!held.some((x) => x.value.waits) && !jobs.some((j) => j.value
+        .lastError
+        ?.startsWith("not connected: missing-tool"))) return;
+      out.push(...await runJobs(env, c, h.time.iso()));
+    });
+    return out;
+  } };
+}
+
 function deliveryStep(h: ProdHost, w: RunnerWiring): RunnerStep {
   return { id: "delivery", everyMs: 5 * MIN, run: async () => {
     if (!w.order || !w.deliver) return [];
@@ -204,7 +249,8 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), lessonsExportStep(h), siteBarStep(h, w),
+    jobsStep(h, w, owner), toolWaitStep(h, w, owner),
+    lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),
     renewalStep(h),

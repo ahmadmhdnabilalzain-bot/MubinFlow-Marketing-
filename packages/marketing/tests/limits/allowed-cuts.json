@@ -40,6 +40,7 @@
   "packages/host-prod/src/runner.ts": [1, "d"],
   "packages/host-prod/src/schedule-posts.ts": [2, "m"],
   "packages/host-prod/src/search-facts.ts": [5, "d"],
+  "packages/host-prod/src/stopped.ts": [3, "d"],
   "packages/marketing/src/marketing/services/adjust-chat.ts": [2, "d"],
   "packages/marketing/src/marketing/services/asset-rights.ts": [1, "s"],
   "packages/marketing/src/marketing/services/combo-chat.ts": [2, "d"],

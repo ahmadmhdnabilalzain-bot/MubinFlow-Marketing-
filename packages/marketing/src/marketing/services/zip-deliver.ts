@@ -86,7 +86,7 @@ async function mayDeliver(env: MarketingJobEnv, i: MarketingZipInput):
       + "site is connected there, not sent as a zip");
   }
   const p = await marketingLaunchProblems(env.store, i.client, i.job,
-    { zip: true });
+    { zip: true, stands: await env.stands?.(i.client, i.job) });
   if (p.length) return marketingRefuse("not-ready", p.join("; "));
   // the files that need the address are written at handover: no
   // domain named, no handover (the client is told, once)

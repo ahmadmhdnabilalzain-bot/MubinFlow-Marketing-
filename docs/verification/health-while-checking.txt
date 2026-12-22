@@ -1,0 +1,4 @@
+HEALTH WHILE CHECKING, 2026-12-22: real CAMeL, 27 lines, two checks at once
+checks ran: true; both ended after 20.9 s
+health asked 102 times meanwhile; slowest answer 126 ms
+RESULT: PASS (under 1000 ms)

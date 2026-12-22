@@ -264,6 +264,91 @@
    ],
    "month.script.returned": [
     "Your last edit did not pass our checks and was not used: {why}."
+   ],
+   "month.learnt": [
+    "What we have learnt about how you like things"
+   ],
+   "direction.title": [
+    "Pick the idea for this campaign"
+   ],
+   "direction.lead": [
+    "Choose one before we design anything. ",
+    "Every post will follow it."
+   ],
+   "direction.pick": [
+    "Our pick"
+   ],
+   "direction.choose": [
+    "Use this one"
+   ],
+   "direction.other": [
+    "Or tell us what you would rather"
+   ],
+   "direction.send": [
+    "Send"
+   ],
+   "direction.chosen": [
+    "The idea of this campaign"
+   ],
+   "learnt.title": [
+    "What we have learnt about how you like things"
+   ],
+   "learnt.lead": [
+    "We keep these for all your work. ",
+    "Remove any line that is not right."
+   ],
+   "learnt.empty": [
+    "Nothing yet. ",
+    "When you tell us what you like, it appears here."
+   ],
+   "learnt.said": [
+    "You said on {day}: ",
+    "{words}"
+   ],
+   "learnt.remove": [
+    "Remove"
+   ],
+   "learnt.facts": [
+    "About your business"
+   ],
+   "learnt.right": [
+    "That is right"
+   ],
+   "learnt.confirmed": [
+    "Confirmed"
+   ],
+   "lines.direction-choose": [
+    "Before we design anything, pick the idea for this campaign. {list} ",
+    "We would pick number {pick}. Tap one, or tell us what you would ",
+    "rather. With no answer in {hours} hours we use number {pick}."
+   ],
+   "lines.direction-reminder": [
+    "Your campaign idea is waiting for you. With no answer in {left} ",
+    "hours we use the one we recommended."
+   ],
+   "lines.direction-chosen": [
+    "Thank you. We are building your posts on this idea: {idea}"
+   ],
+   "lines.direction-silence": [
+    "We did not hear from you, so we are using the idea we recommended: ",
+    "{idea}"
+   ],
+   "lines.answer": [
+    "{answer}"
+   ],
+   "lines.comment-noted": [
+    "We have your note. Your post is unchanged: approve it, or tell us ",
+    "what to change."
+   ],
+   "lines.wish-noted": [
+    "Noted for all your work from now on: {wish}"
+   ],
+   "lines.wish-replaced": [
+    "Noted: {wish} This replaces what you told us before: {old}"
+   ],
+   "lines.fact-check": [
+    "We want to have this right about you: {fact} Please confirm it or ",
+    "remove it on your list."
    ]
   },
   "ads-order": {
@@ -339,12 +424,31 @@
    "needs-you-time": [
     "Your turn: please {step}. We carry on at once when you ",
     "reply, and expect to finish in {time}."
+   ],
+   "waiting-us": [
+    "Your order is waiting on our side, so work on this step is ",
+    "not under way yet. Our team is on it and you do not need to ",
+    "do anything. We will tell you when work starts."
+   ],
+   "looking-into-it": [
+    "Something on our side is holding your work. Our team is on it ",
+    "and you do not need to do anything. We will tell you when it ",
+    "carries on."
    ]
   },
   "delay": {
+   "still-trying": [
+    "We have not been able to finish {what} yet. We try again on our ",
+    "own, next in {time}. You do not need to do anything."
+   ],
    "message-time": [
     "There is a short delay with {what}. We are on it and ",
     "expect to be back on track in {time}."
+   ],
+   "picture-composed": [
+    "We made one part of your site from your brand, type and ",
+    "screens, without a picture. You can ask for another picture ",
+    "when you check your site."
    ]
   },
   "documents": {
@@ -765,6 +869,36 @@
    ],
    "wrongMessage": [
     "Please write your message."
+   ]
+  },
+  "app-client-job": {
+   "held-step": [
+    "We are on it: this step is waiting on our side"
+   ],
+   "held-note": [
+    "Work on this step is not under way yet. Our team is on it, ",
+    "and you do not need to do anything."
+   ]
+  },
+  "app-client-chat": {
+   "answers-in": [
+    "Thank you. Your answers are in. We will tell you when work ",
+    "on your order starts."
+   ]
+  },
+  "app-setup": {
+   "start-label": [
+    "Start of the period"
+   ],
+   "days-label": [
+    "Number of days"
+   ],
+   "days-hint": [
+    "The two sums below are for these days. Leave 30 if you are not ",
+    "sure."
+   ],
+   "period-fixed": [
+    "Your current period starts on {start} and runs for {days} days."
    ]
   }
  }

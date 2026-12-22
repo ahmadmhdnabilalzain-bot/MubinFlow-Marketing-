@@ -85,14 +85,20 @@ export async function JobChanges({ v, job }: P) {
 export async function JobApproval({ v, job }: P) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
+  // what was approved is no longer what stands: the button comes back
+  const stale = Boolean(v.approval && v.shown
+    && v.approval.fingerprint !== v.shown);
+  const done = v.approval && !stale;
   return <Card data-testid="approval">
     <CardHeader level={2} title={t("approve.title")}
-      {...(v.approval ? {} : { hint: a("approveLead") })} />
-    {v.approval ? <p data-testid="approved" className={
+      {...(done ? {} : { hint: a(stale ? "approveAgain"
+        : "approveLead") })} />
+    {done && v.approval ? <p data-testid="approved" className={
       "app-t-body flex items-center gap-2 font-medium"}>
       <CheckCircle2 size={18} aria-hidden className="text-app-ok" />
       {t("approve.done", { v: v.approval.version })}</p>
       : <form action={approveFinal}><Hidden job={job} />
+        <input type="hidden" name="shown" value={v.shown ?? ""} />
         <Submit className="w-full sm:w-auto">{t("approve.button")}</Submit>
       </form>}
     <p className="app-t-small mt-3" data-testid="live">

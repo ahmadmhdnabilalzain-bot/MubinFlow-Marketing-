@@ -111,3 +111,18 @@ describe("the set-up budget step has no month to fall back on", () => {
     expect(l.records).toHaveLength(0);
   });
 });
+
+describe("a budget from before the period was asked", () => {
+  it("reads a budget row saved with no period as 30 days from its date",
+    async () => {
+      const r = await bare();
+      const made = await r.store.create(r.client, "period-budget", {
+        client: r.client, period: "2026-12-01-1d",
+        enteredAt: "2026-12-01T09:00:00.000Z", budgets: {
+          contentCreating: "900.00", boostingAndOthers: "0.00" } });
+      expect(made.ok).toBe(true);
+      const at = (d: string) => marketingPeriodAt(r.store, r.client, d);
+      expect(await at("2026-12-30")).toBe("2026-12-01-1d");
+      expect(await at("2026-12-31")).toBeNull();
+    });
+});

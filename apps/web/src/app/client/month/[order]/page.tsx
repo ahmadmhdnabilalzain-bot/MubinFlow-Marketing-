@@ -10,6 +10,7 @@ import { monthOf } from "../../../../server/social-view";
 import { requireClientPerson } from "../../../../server/seat";
 import {
   approveMonthPiece, approveScript, commentMonthPiece, editScript,
+  pickDirection,
 } from "./actions";
 
 export default async function Month({ params, searchParams }: {
@@ -24,5 +25,6 @@ export default async function Month({ params, searchParams }: {
   return <MonthView order={order} month={m.value} lang={lang}
     note={q["e"] ? "e" : q["r"] ? "r" : ""} at={new Date().toISOString()}
     approve={approveMonthPiece} comment={commentMonthPiece}
-    approveScript={approveScript} editScript={editScript} />;
+    approveScript={approveScript} editScript={editScript}
+    pick={pickDirection} />;
 }

@@ -13,7 +13,7 @@ const HELD = "website-visuals: waits for the creative director's review: "
   + "judging is held by the owner (4oj)";
 
 function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>,
-  told: unknown[] = []) {
+  told: unknown[] = [], joined: object = {}) {
   const ports: WebsiteOrderPorts = { orders: async () => ["o1"],
     state: async () => state(), maySpend: async () => ({ ok: true }),
     run: async () => ({ ok: false, code: "not-connected",
@@ -21,7 +21,7 @@ function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>,
   const rec = memoryRecords();
   let t = Date.parse("2026-12-07T04:00:00Z");
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
-    ports: { websiteOrders: ports }, host: { run: {}, ports: {
+    ports: { websiteOrders: ports, ...joined }, host: { run: {}, ports: {
       notify: { put: async (_c: string, n: unknown) => {
         told.push(n); return { ok: true }; } },
       store: { get: async () => ({ ok: false }),
@@ -144,20 +144,35 @@ describe("a judge that asks for changes", () => {
     expect((await r.record())?.step).toBe("approve");
   });
 
-  it("tells our team once, with both pictures and the points", async () => {
+  it("goes on without a refused picture and tells the client once",
+    async () => {
     const told: unknown[] = [];
-    const r = rig(at(2), { judge: async () => ({ ok: false,
-      code: "not-connected", message: "still asks for changes",
-      team: { pictures: ["a.png", "b.png"],
-        points: ["show the client approval mark"] } }) }, told);
+    let signed = false;
+    const r = rig(() => signed ? { step: "website-build" } : at(2)(), {
+      judge: async () => {
+        signed = true;
+        return { ok: true, composed: true };
+      } }, told);
     await r.tick();
     await r.tick();
+    expect(told).not.toContainEqual(expect.objectContaining({
+      to: { kind: "operator" } }));
+    const said = (await queuedMessages(r.rec)).map((m) => m.en)
+      .filter((x) => /without a picture/.test(x));
+    expect(said).toHaveLength(1);
+    expect((await r.record())?.step).toBe("website-build");
+  });
+});
+
+describe("a website order's comments", () => {
+  it("are read by its own job, with no social order joined", async () => {
+    const asked: string[] = [];
+    const r = rig(() => ({ step: "website-build" }), {}, [], {
+      comments: { file: async () => "", readAll: async (c: string) => {
+        asked.push(c);
+        return [];
+      } } });
     await r.tick();
-    expect(told).toEqual([expect.objectContaining({
-      to: { kind: "operator" } })]);
-    const w = (await r.record())?.waiting;
-    expect(w?.who).toBe("team");
-    expect(w?.why).toMatch(/a\.png, b\.png.*client approval mark/);
-    expect(await queuedMessages(r.rec)).toEqual([]);
+    expect(asked).toHaveLength(1);
   });
 });

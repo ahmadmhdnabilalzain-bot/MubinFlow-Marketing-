@@ -7,7 +7,8 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
-import { tellGaveUps } from "./gave-up";
+import { readLeftOver } from "./social-order-comments";
+import { recordStops } from "./stops";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { waitedFor } from "./order-waiting";
@@ -41,7 +42,8 @@ Promise<string | undefined> {
   } catch { return undefined; }
 }
 
-/** The message for the order arriving at a step. */
+/** The message for the order arriving at a step that is the client's.
+ * A step of ours is told as started only when it really starts. */
 async function announce(e: JobEnv, k: OrderKind, client: string,
   order: string, st: OrderState, at: string) {
   const key = `order/${order}/${st.step}`;
@@ -56,10 +58,18 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
       await linkOf(e, client, st.step));
     return;
   }
-  const time = await timeLeft(e, stretch([st.step, ...(st.ahead ?? [])]));
-  await tell(e, client, key, at, "stage",
-    (k.words ?? say).working(st.step, time));
 }
+
+/** Said as the step's run begins, once: never while it only waits. */
+const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
+  st: OrderState, at: string) => async () => {
+  const time = await timeLeft(e, stretch([st.step, ...(st.ahead ?? [])]));
+  await tell(e, client, `order/${order}/${st.step}`, at, "stage",
+    (k.words ?? say).working(st.step, time));
+};
+
+/** Why a step did not start for a reason on our side. */
+const OUR_SIDE = /^(missing-tool|premake)/;
 
 async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
   order: string, at: string, zone: string, out: JobRan[]) {
@@ -112,10 +122,15 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         // it works only now: between two tries it still waits (4ua, 4oj)
         delete rec.waiting;
         await e.records.put(k.record, rk, rec);
-        const r = await guarded(e, k, client, order, st.step, at);
+        const r = await guarded(e, k, client, order, st.step, at,
+          begin(e, k, client, order, st, at));
         if (!r.ok) why = r.message;
+        if (!r.ok && OUR_SIDE.test(r.message)) {
+          await tell(e, client, `order/${order}/waiting/${st.step}`, at,
+            "stage", say.waitingOnUs);
+        }
         return r;
-      });
+      }, !k.paid.includes(st.step));
     if (ran) out.push(ran);
     if (ran?.state !== "done") {
       const now = await p.state(client, order);
@@ -148,9 +163,19 @@ export async function ordersOf(e: JobEnv, row: JobRow, k: OrderKind | null,
 }
 
 /** Takes each website order of a client forward as far as it goes. */
-export const orderJobs = (e: JobEnv, row: JobRow, client: string,
-  at: string, zone: string): Promise<JobRan[]> =>
-  ordersOf(e, row, websiteKind(e), client, at, zone);
+export async function orderJobs(e: JobEnv, row: JobRow, client: string,
+  at: string, zone: string): Promise<JobRan[]> {
+  if (e.ports.websiteOrders) await readComments(e, client, at);
+  return ordersOf(e, row, websiteKind(e), client, at, zone);
+}
+
+/** The client's unread comments, a change to their website among them
+ * (4zh). A reading that cannot run never holds up the order. */
+async function readComments(e: JobEnv, client: string, at: string) {
+  const comments = e.ports.socialOrders?.comments ?? e.ports.comments;
+  await readLeftOver(e, { ...(comments ? { comments } : {}) }, client, at)
+    .catch((x: unknown) => console.error(`comments of ${client}: ${x}`));
+}
 
 /** LEDGER 4rp: one order, taken forward as far as it goes right now.
  * A verified payment calls this at once, so the concept run does not
@@ -160,6 +185,6 @@ export async function orderNow(e: JobEnv, row: JobRow, client: string,
   const out: JobRan[] = [];
   const k = websiteKind(e);
   if (k) await one(e, row, k, client, order, at, zone, out);
-  await tellGaveUps(e, client, out, at);
+  await recordStops(e, client, out, at);
   return out;
 }
