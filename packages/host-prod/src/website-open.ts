@@ -13,7 +13,7 @@ import {
   applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
 } from "./runner-orders";
 import {
-  briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
+  brandOnOrder, briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
 } from "./order-inputs";
 import { ensureJobFolder } from "./job-usage";
 import { recordUploads } from "./site-assets";
@@ -88,6 +88,7 @@ function linkOrder(root: string, order: string, dir: string) {
 async function readyForDocs(h: ProdHost, d: OrderDeps, client: string,
   file: string) {
   await namesOnOrder(h, client, file);
+  brandOnOrder(file);
   const on = JSON.parse(fs.readFileSync(file, "utf8")) as
     { jobNumber?: string; orderId?: string };
   const job = on.jobNumber;

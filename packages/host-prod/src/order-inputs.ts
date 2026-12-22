@@ -37,6 +37,17 @@ export async function keepUploads(h: ProdHost, client: string,
   }
 }
 
+/** A client's uploads are their order's brand folder, so no other
+ * brand's file is ever taken for it. A folder already named stays. */
+export function brandOnOrder(orderFile: string): void {
+  const dir = path.join(path.dirname(orderFile), "uploads");
+  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
+    { brandDir?: string };
+  if (order.brandDir || !fs.existsSync(dir)) return;
+  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order,
+    brandDir: dir }, null, 2)}\n`);
+}
+
 /** The newest version of the job's brief the client approved. */
 async function approvedBrief(h: ProdHost, client: string, job: string) {
   const l = await h.ports.store.list(client, "document", (d) =>

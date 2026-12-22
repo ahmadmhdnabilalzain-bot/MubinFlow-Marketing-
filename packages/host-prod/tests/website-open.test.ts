@@ -106,6 +106,8 @@ describe("opening a website order's file", () => {
       // their own name only
       expect(fs.readFileSync(path.join(dir, CLIENT, "uploads",
         "logo.svg"), "utf8")).toBe("<svg/>");
+      // and they are this order's brand folder (never the agency's)
+      expect(on.brandDir).toBe(path.join(dir, CLIENT, "uploads"));
       // where the model door looks for the order's brief
       expect(fs.realpathSync(path.join(jobsRoot, "o-1"))).toBe(
         fs.realpathSync(path.join(dir, CLIENT)));
