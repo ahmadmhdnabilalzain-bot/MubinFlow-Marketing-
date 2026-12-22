@@ -42,7 +42,9 @@ import {
   currentOf, logRuns, recordProblems, runOne, supersede,
 } from './visual-flow-make.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import { dirOf, docOf, json, refuse, rel, uae } from './make-util.mjs';
+import {
+  dirOf, docOf, json, markOf, refuse, rel, uae,
+} from './make-util.mjs';
 import {
   changedPaths, pointerOf, reviewPath, reviewShared,
 } from './make-concept-reviews.mjs';
@@ -410,7 +412,10 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
     ...(await refusalsOf(deps, kept, rec, { body }, life))];
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
   await supersede(w, fileName, order, ART, c.docFile);
-  fs.writeFileSync(c.docFile, json({ envelope, body }));
+  const text = json({ envelope, body });
+  fs.writeFileSync(c.docFile, text);
+  // the sign-off is for this text alone, the one the review approved
+  rec.docMark = markOf(text);
   order.signed = council.signed;
   order.records.push(rec);
   order.approvals = [...(order.approvals ?? []), trailOf(ART,
