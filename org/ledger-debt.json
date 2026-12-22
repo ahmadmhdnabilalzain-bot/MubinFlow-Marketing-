@@ -821,5 +821,19 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zl",
+  "grade": "partial",
+  "unit": "w-pool-use",
+  "plan": [
+   "Every call site names its guides; a call without them is refused;",
+   "a guide no site reads turns the check red."
+  ],
+  "files": [
+   "org/gen-loop-sites.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]

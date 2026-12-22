@@ -28843,6 +28843,34 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4zl",
+   "source": {
+    "ledger": "4zl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's about the skin, the look in general. It's not about ",
+    "the camera. It can be a cinematic camera ... This is how ",
+    "all our videos or images will come out. It's not accepted ",
+    "that our people ... They're looking fake. So do your ",
+    "research. You have to solve this and make sure that the ",
+    "agents are using always the pool whenever it's needed. ",
+    "They don't improvise on such things.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every call site names its guides; a call without them is ",
+    "refused; a guide no site reads turns the check red."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

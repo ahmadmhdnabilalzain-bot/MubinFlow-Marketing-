@@ -4654,3 +4654,12 @@ The owner's words are in
   reference views accepted, kept on file, then scenes and films made from
   them by the written guides. A scene of a person with no accepted person
   on file is refused.
+- **4zl** (2026-12-22) Owner: "It's about the skin, the look in general.
+  It's not about the camera. It can be a cinematic camera ... This is how
+  all our videos or images will come out. It's not accepted that our
+  people ... They're looking fake. So do your research. You have to solve
+  this and make sure that the agents are using always the pool whenever
+  it's needed. They don't improvise on such things." Rule: no agent of
+  the app makes or judges work on its own guess where the pool holds a
+  guide: the guide for that work is handed over by code, the call is
+  refused without it, and the work says which guide it followed.
