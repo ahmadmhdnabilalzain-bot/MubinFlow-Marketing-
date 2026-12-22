@@ -5,7 +5,15 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-162 commits touched the pool's map, scope, cards or door in the last day:
+59 commits touched the pool's map, scope, cards or door in the last day:
+- Pool and generated files brought up to the merged tree; two long lines
+- No length of a title or description stops a site (4za); a legal page's
+  Arabic title and the maker's name are read right
+- Pool: record the change to the product names
+- Regenerate after the join
+- Our own site no longer waits for the owner; wording is checked as it is
+  written (4yx)
+- Full suite: pin the sample headline, faster pool rule lookup
 - Reds of the package suites: KTX2 note, Resolve replay, screenshots
 - Regenerate and ingest what the joined branches left behind
 - All five social links on the owner's site order (4yw)
@@ -13,14 +21,8 @@ token is counted as four characters unless a line says it was measured.
   lifted
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
-- Regenerate after the joins
-- Fix review faults in seat records, ambition gate and judge retries
-- LEDGER 4yt: the model-call trace check stays
-- Order mubinflow-ae-site: the approved concept is filed
-- ar-viewer: the build unpacks Draco and meshopt models
-- Move Sonnet and Opus seats to 5.6 (4yr)
 
-Ingest journal: 458 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 459 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -65,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 459 KB | 117459 |
-| review | 279 KB | 71447 |
-| plan | 244 KB | 62397 |
-| study | 597 KB | 152816 |
-| all | 236 KB | 60480 |
+| make | 459 KB | 117465 |
+| review | 279 KB | 71453 |
+| plan | 244 KB | 62403 |
+| study | 597 KB | 152822 |
+| all | 236 KB | 60486 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 378361 | 94590 |
+| stable door prefix (cached) | 378386 | 94597 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
