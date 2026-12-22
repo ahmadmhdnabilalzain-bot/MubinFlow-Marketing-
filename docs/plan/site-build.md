@@ -96,24 +96,33 @@ first screen, the contact page, `/about`, Privacy and Terms.
   the build refuses. Fields: name, e-mail, subject, message, consent.
 - About: the Vision must be worded as an aim.
 - Privacy, Terms: the filed text unchanged, with a contents list.
+- One left and right edge: sections pad `max(1.25rem, 50% - 38rem)`,
+  the header's 76rem column.
 - Server part (Cloudflare): `packages/site-deploy/src/adapters/
-  cloudflare-site.ts`, counts in D1, events from measurement-plan.
-- Going live: the build lists what is missing (`order.clientAppUrl`,
-  `order.formInbox`) in `golive-needs.json`; `golive.ts` refuses.
+  cloudflare-site.ts`, counts in D1, events from measurement-plan. The
+  build writes its configuration to `<out>.server.json`.
+- Form: a limit per connection (the `LIMIT` binding), delivery through
+  `packages/connect-email` to `SITE_FORM_INBOX`; a failed send is held
+  and retried (`hold.ts`), deleted within 7 days. Sending is off until
+  `MAIL_SENDING=on`. The retry needs an hourly cron trigger.
+- Going live: the build lists what is missing (`SITE_APP_URL`,
+  `SITE_FORM_INBOX`) in `golive-needs.json`; `golive.ts` refuses.
 
 ### Prove it
     node --import tsx lab/w-site-build/pages-shots.mjs <work> <shots> \
       insurance-brokers,marketing,about,contact,privacy,terms
     node lab/w-site-build/pages-form.mjs <work>/build
     node packages/site-deploy/proof/site-worker.mjs
+    node packages/site-deploy/proof/site-inbox.mjs
     LIGHTHOUSE_DIR=<dir> node lab/w-site-build/pages-lighthouse.mjs \
       <work>/build
 
 ### Still open
-- No real inbox door; the Worker's config is not emitted by the build.
-- No IP rate limit, which the filed Privacy text describes.
-- Arabic Brokers page: largest paint 2.56 s against 2.5 s (Arabic
-  fonts).
+- No deploy step yet reads `<out>.server.json`, binds `LIMIT` and D1 or
+  sets the cron trigger; nothing is created in any account.
+- The form mail goes through the marketing sender, which needs a
+  verified domain, an unsubscribe address and has a weekly cap.
+- Arabic Brokers page: largest paint just over 2.5 s (Arabic fonts).
 - The Start button on the home page is not counted.
 
 ## Open
