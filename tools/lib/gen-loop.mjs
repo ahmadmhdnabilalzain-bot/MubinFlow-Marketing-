@@ -9,6 +9,7 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
+import { readAnswer } from "./gen-loop-answer.mjs";
 import { fitPlan } from "./gen-loop-plan.mjs";
 import { current } from "./pre-make.mjs";
 import { guidelinesOf } from "./plan-guidelines.mjs";
@@ -48,7 +49,8 @@ async function ask(ctx, step, model, task, files = []) {
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
   // a render made from this text names this call as its plan (4tz)
-  ctx.planId = a.callId;
+  // (a review writes no prompt: the draft's call stays the plan)
+  if (step !== "review") ctx.planId = a.callId;
   ctx.record.calls.push({ step, model: a.model ?? model,
     segments: ctx.pool.segments.map((s) => s.sha) });
   return a.text;
@@ -89,9 +91,11 @@ async function reviewStep(ctx, draft) {
   if (ctx.job.visual && files.length === 0) {
     throw new LoopRefusal("the review of a visual job carries no picture");
   }
-  const text = await ask(ctx, "review", ctx.models.review, task, files);
+  const review = await readAnswer((t) => ask(ctx, "review",
+    ctx.models.review, t, files), task, (text) =>
+    parseReview(text, ctx.pool.segments));
   mark(ctx.record, "review", "done");
-  return parseReview(text, ctx.pool.segments);
+  return review;
 }
 
 async function adjustStep(ctx, draft, review) {
@@ -100,10 +104,10 @@ async function adjustStep(ctx, draft, review) {
     return draft.text;
   }
   const list = JSON.stringify(review.adjustments);
-  const text = await ask(ctx, "adjust", ctx.models.draft,
-    `${ctx.job.task}\n\n--- draft ---\n${draft.text}\n\n--- adjustments `
-    + `---\n${list}`);
-  const a = parseAdjust(text, review.adjustments.length);
+  const a = await readAnswer((t) => ask(ctx, "adjust", ctx.models.draft,
+    t), `${ctx.job.task}\n\n--- draft ---\n${draft.text}\n\n`
+    + `--- adjustments ---\n${list}`, (text) =>
+    parseAdjust(text, review.adjustments.length));
   ctx.record.adjustments = review.adjustments.map((x, i) => ({ ...x,
     ...a.rows[i] }));
   mark(ctx.record, "adjust", "done");

@@ -308,8 +308,8 @@ instruction.
   6); content is chunked into self-contained passages (item 23); every FAQ
   carries FAQPage JSON-LD (items 33, 48). Where a pack says otherwise,
   this list wins.
-- Titles are 55 to 60 characters and meta descriptions 150 to 155
-  (item 87); pixel width is a second check only.
+- Writers aim for titles of 55 to 60 characters and meta descriptions of
+  150 to 155 (item 87), the subject first. No length stops a page (4za).
 - A real team photo (item 96) is a photo the client supplied; we make no
   portrait of a real person (4sg).
 - Hosting: we give guidance and a zip only (4qt, 4rz, 4rx); we never take,

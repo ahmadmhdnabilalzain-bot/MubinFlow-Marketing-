@@ -34,8 +34,6 @@ line-height:1.7}
 color:var(--ink);max-inline-size:30ch;margin:0;text-wrap:balance;
 font-variant-numeric:normal}
 :where(:root:not(:lang(ar))) .st-big{line-height:1.25}
-.st-more .cols{columns:22rem 2;column-gap:4rem;font-size:1.125rem}
-.st-more .cols p{margin:0 0 1rem}
 .st-what ul{list-style:none;padding:0;margin:3rem 0 0;display:flex;
 flex-wrap:wrap;gap:1rem 3rem}
 .st-what li a{display:block;padding-block-start:1rem;min-height:44px;
@@ -89,21 +87,25 @@ html[dir=rtl] .sc-b .sc-hold::before{translate:32% 0}
 --big:min(115.2dvh,100cqw - 2*var(--edge));grid-template-columns:100%;
 grid-template-rows:minmax(0,1fr) auto;min-block-size:0;box-sizing:border-box;
 padding:3dvh var(--edge) 6dvh;row-gap:24px}
-.sc .sc-say{order:0;flex-direction:row;flex-wrap:nowrap;align-items:center;
-gap:.5rem 1rem;inline-size:var(--big);justify-self:center;align-self:center}
-:where(:lang(ar)) .sc .sc-say .st-name{font-size:clamp(1.1rem,2.6dvh,2rem)}
-.sc .sc-say .st-name{margin-inline-end:auto;font-size:clamp(1.3rem,3.4dvh,
-2.4rem)}
+/* the name over its label, the button beside them: each on one line */
+.sc .sc-say{order:0;display:grid;grid-template-columns:auto auto;
+justify-content:space-between;align-items:center;column-gap:1rem;
+row-gap:.25rem;inline-size:var(--big);justify-self:center;align-self:center}
+.sc .sc-say>*{grid-column:1;justify-self:start;white-space:nowrap}
+.sc .sc-say .st-name{grid-row:1}
+.sc .sc-say .st-note{grid-row:2}
+.sc .sc-say .btn{grid-column:2;grid-row:1/span 2;justify-self:end}
+.sc .sc-say .st-name{font-size:clamp(1.3rem,3.4dvh,2.4rem)}
 .sc-run{grid-template-columns:var(--big);grid-template-areas:"one";
 justify-content:center;align-self:end}
 .sc .st-card{grid-area:one;inline-size:100%;
 box-shadow:0 12px 18px rgb(0 0 0/.34);
 -webkit-box-reflect:below 4px linear-gradient(transparent 62%,
 rgb(0 0 0/.12) 78%,rgb(0 0 0/.36))}
-.sc .sc-say .st-name{white-space:nowrap;flex:none}
-.sc .sc-say .st-note{flex:0 1 auto;min-inline-size:0}
-.sc .btn{padding-inline:.9rem;text-align:center;flex:0 1 22rem;
-min-inline-size:0;max-inline-size:22rem}
+.sc .btn{padding-inline:.9rem}
+/* Arabic names and buttons run longer: smaller, so the row holds them */
+html[lang=ar] .sc .sc-say .st-name{font-size:clamp(1.1rem,2.6dvh,2rem)}
+html[lang=ar] .sc .sc-say .btn{font-size:1rem}
 :where(:root:not(:lang(ar))) .sc .btn{font-size:clamp(.8rem,1vw,.95rem)}
 /* a screen comes in front, opaque, from beyond the edge; the one behind
    steps back, darkens and takes its reflection with it */
@@ -154,7 +156,10 @@ animation-timeline:--scene;animation-range:entry 10% entry 80%}
 animation-range:entry 0% entry 100%}
 /* the screen flies over the opening: its scene must not cut it off */
 .sc{overflow-x:clip}
-.sc-a .sc-hold{overflow:visible;z-index:7}
+/* open above for that flight, shut below: no reflection of this scene
+   reaches the next one's heading */
+.sc-a .sc-hold{overflow:visible;z-index:7;
+clip-path:inset(-200% -100% 0 -100%)}
 /* the light goes from one product to the other */
 .sc-a .sc-hold::before{animation:light-out linear both;
 animation-timeline:--scene;animation-range:contain 80% exit 60%}

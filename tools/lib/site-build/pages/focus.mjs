@@ -79,9 +79,14 @@ function heading(img) {
   return best ?? { x0: 0, y0: 0 };
 }
 
-/** The crop of `file`, in its own pixels. */
-export async function focusBox(file) {
-  const img = await grey(file);
+const mirrored = ({ W, H, at }) => ({ W, H,
+  at: (x, y) => at(W - 1 - x, y) });
+
+/** The crop of `file`, in its own pixels. A screen read right to left
+ * (`rtl`) is cut from its right side. */
+export async function focusBox(file, rtl = false) {
+  const seen = await grey(file);
+  const img = rtl ? mirrored(seen) : seen;
   const { x0, y0 } = heading(img);
   const { width: W, height: H } = await sharp(file).metadata();
   const k = W / img.W;
@@ -89,22 +94,38 @@ export async function focusBox(file) {
   const height = Math.round(width * SHAPE);
   const at = (v, most) => Math.min(Math.round(Math.max(0, v - PAD) * k),
     most);
-  return { left: at(x0, W - width), top: at(y0, H - height), width,
+  const near = at(x0, W - width);
+  return { left: rtl ? W - width - near : near, top: at(y0, H - height), width,
     height };
 }
 
+const HALF = 960;
+
+/** `out/from` as WebP beside itself, `width` wide at most. */
+async function webp(out, from, width, tag) {
+  const src = from.replace(/\.\w+$/, `${tag}.webp`);
+  const info = await sharp(path.join(out, from))
+    .resize({ width, withoutEnlargement: true }).webp()
+    .toFile(path.join(out, src));
+  return { src, w: info.width };
+}
+
 /** `screens` with a `focus` crop on each of `ids`, cut from the screen
- * as filed (`whole`): a trimmed copy reads at another scale. */
+ * as filed (`whole`): a trimmed copy reads at another scale. Both come in
+ * WebP too, as the page writes this picture's sources itself. */
 export async function focusScreens(out, screens, ids, whole = screens) {
   const all = { ...screens };
   for (const id of ids) {
     if (!all[id]) continue;
     const from = whole[id].src;
     const file = path.join(out, from);
-    const box = await focusBox(file);
+    const box = await focusBox(file, /-ar$/.test(id));
     const src = from.replace(/(\.\w+)$/, '-focus.png');
     await sharp(file).extract(box).png().toFile(path.join(out, src));
-    all[id] = { ...all[id], focus: { src, w: box.width, h: box.height } };
+    const full = await webp(out, all[id].src, undefined, '-full');
+    const half = await webp(out, all[id].src, HALF, '-half');
+    all[id] = { ...all[id], webp: [half, full], focus: { src, w: box.width,
+      h: box.height, webp: await webp(out, src, undefined, '') } };
   }
   return all;
 }

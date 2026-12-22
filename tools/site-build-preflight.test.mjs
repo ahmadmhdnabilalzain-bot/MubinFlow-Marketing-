@@ -32,3 +32,16 @@ test('each missing input is named, and settings never by value', () => {
   }
   assert.equal(found.notes.length, 2);
 });
+
+test('an inbox the owner has given does not hold the build', () => {
+  const r = ready();
+  r.order.hostSettings = [{ setting: 'SITE_FORM_INBOX',
+    for: 'contact-inbox', given: true, on: '2026-12-21' }];
+  assert.deepEqual(preflight({ ...r, env: { SITE_APP_URL: 'a' } }).holds,
+    []);
+  // the app's address goes into the pages: its row alone is not enough
+  r.order.hostSettings.push({ setting: 'SITE_APP_URL', for: 'client-app',
+    given: true, on: '2026-12-21' });
+  assert.deepEqual(preflight({ ...r, env: {} }).holds,
+    ['SITE_APP_URL is not set']);
+});

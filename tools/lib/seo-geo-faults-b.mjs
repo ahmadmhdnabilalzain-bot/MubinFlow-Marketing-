@@ -69,7 +69,7 @@ export const FAULTS_B = {
   'unique-meta': (f) => edit(f, 'en/services/index.html',
     /<title>[^<]+<\/title>/, '<title>About Example Studio in Dubai</title>'),
   'meta-lengths': (f) => edit(f, A, /name="description" content="[^"]+"/,
-    `name="description" content="${'long description '.repeat(12)}"`),
+    'name="description" content=""'),
   'broken-links': (f) => inMain(f, A, '<a href="/en/gone/">Gone page</a>'),
   'public-content': (f) => {
     for (const k of ['ar/about/', 'ar/services/', 'ar/guides/uae-seo-guide/']) {

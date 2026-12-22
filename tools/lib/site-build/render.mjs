@@ -2,6 +2,7 @@
 // same design with the Arabic words is the Arabic page.
 import fs from 'node:fs';
 import path from 'node:path';
+import { arabicCss } from './arabic-css.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
@@ -12,12 +13,12 @@ import { composed } from './pages/index.mjs';
 import { homeCount } from './pages/clicks.mjs';
 import { socialRow } from './social.mjs';
 import { APP_PENDING, withPendingMark } from './pages/needs.mjs';
-import { CLIENT_APP } from '../site-cta.mjs';
+import { isClientApp } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
   'base.css');
-const STAGE = ['stage.css', 'scenes.css'].map((f) =>
+const STAGE = ['stage.css', 'scenes.css', 'stage-flow.css'].map((f) =>
   path.join(path.dirname(BASE), f));
 const other = (lang) => (lang === 'en' ? 'ar' : 'en');
 
@@ -30,7 +31,7 @@ export const formPageKey = (pages) => (pages.find((p) => /contact/i
  * nowhere. */
 export function linkOf(dest, lang, ctx) {
   const d = String(dest).trim();
-  if (d === CLIENT_APP) return ctx.clientApp || APP_PENDING;
+  if (isClientApp(d)) return ctx.clientApp || APP_PENDING;
   if (/^(https?:|mailto:|tel:)/i.test(d)) return d;
   const form = ctx.pages.find((p) => p.key === ctx.formKey);
   if (/^#(form|contact)$/i.test(d)) return form
@@ -138,7 +139,9 @@ function body(page, lang, plan, ctx) {
     p.count = (group) => homeCount(group, ctx);
     // the opening runs straight into its scenes; the answer follows them
     return [stageHero(doc.lead, p), stageScenes(p),
-      stageWhat(doc.sections, p, doc.lead, ctx.home),
+      // the English copy decides each section's shape for both languages
+      stageWhat(doc.sections, { ...p, english: page.doc.en.sections },
+        doc.lead, ctx.home, plan),
       stageClose(p, ctx.home)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
@@ -173,11 +176,12 @@ export function renderPage(page, lang, plan, ctx) {
   const seo = page.copy.seo;
   const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
   const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
+  const fit = lang === 'ar' ? arabicCss : (c) => c;
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
-    ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
+    fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'
     ? 'rtl' : 'ltr'}">\n<head>\n<meta charset="utf-8">\n<meta name=`

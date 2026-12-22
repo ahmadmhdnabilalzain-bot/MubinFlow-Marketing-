@@ -1,7 +1,7 @@
 // What a built site still lacks before it may go live. Preview works
 // without it; the list travels with the build and going live refuses
 // (packages/site-deploy, golive.ts). Nothing is made up to fill a gap.
-import { CLIENT_APP } from '../../site-cta.mjs';
+import { isClientApp } from '../../site-cta.mjs';
 import { kindOf } from './kind.mjs';
 
 export const NEEDS_FILE = 'golive-needs.json';
@@ -28,7 +28,7 @@ const NEEDS = {
 /** Settings are read by name; their values never enter the build. */
 export function needsOf(ctx) {
   const calls = ctx.pages.flatMap((p) => p.copy.callsToAction ?? []);
-  const app = calls.some((c) => c.destination === CLIENT_APP)
+  const app = calls.some((c) => isClientApp(c.destination))
     && !process.env.SITE_APP_URL;
   const inbox = ctx.pages.some((p) => kindOf(p, ctx) === 'contact')
     && !process.env.SITE_FORM_INBOX;

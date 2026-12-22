@@ -20,6 +20,22 @@ const ctx = { order, jobNumber: "J", file: path.join(dir, "order.json") };
 const premake = openGate();
 const BAD = "<html><h1>a</h1><h1>b</h1>";
 
+test("every render names the plan call its prompt came from (4tz)",
+  async () => {
+    // the stand-in image took any call; the real gateway refused it
+    const plans = [];
+    const ask = stepAsk(async () => ({ text: "a prompt", costUsd: 0,
+      callId: `call-${plans.length}` }));
+    await makersFor({ live: true, ask, read, premake, jobsRoot: dir,
+      loop: config(false), wordmark: "docs/briefs/site-v3-client/brand/"
+        + "mubinflow-wordmark-ink.svg",
+      image: async (r) => { plans.push(r.planId);
+        return { png: Buffer.from("x"), costUsd: 0 }; } })[
+      "website-visuals"](ctx);
+    assert.equal(plans.length, 2);
+    assert.ok(plans.every(Boolean), JSON.stringify(plans));
+  });
+
 test("held (4ts): only the Sonnet draft is made, no page is kept",
   async () => {
     const log = [];

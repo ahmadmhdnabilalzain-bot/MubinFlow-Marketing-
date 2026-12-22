@@ -9,7 +9,8 @@ const AR_SEL = new RegExp([':lang\\(ar\\)', '\\[lang\\^?=["\']?ar',
   '\\[dir=["\']?rtl', '\\.ar\\b', '\\.rtl\\b', 'arabic'].join('|'), 'i');
 const AR_DOC = /<html[^>]*(?:lang=["']ar|dir=["']rtl)/i;
 const EN_SEL = /lang\(en\)|lang=["']?en|\.en\b|latin|not\(:lang\(ar\)\)/i;
-const HEADISH = new RegExp(['\\bh[1-6]\\b', 'title', 'heading', 'display',
+export const HEADISH = new RegExp(['\\bh[1-6]\\b', 'title',
+  'heading', 'display',
   'hero', 'eyebrow', 'label', 'badge', 'caption', 'btn', 'button', 'nav',
   'tab', 'pill', 'tag', 'chip'].join('|'), 'i');
 const allow = (text, id) => new RegExp(`ui-bans-allow:\\s*${id}`).test(text);

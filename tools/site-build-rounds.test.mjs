@@ -92,10 +92,23 @@ test('a design refused twice fails the step and is asked afresh', async () => {
     ? { content: '{}', costUsd: 1 } : d.ask(call));
   const r = await buildSite({ ...d, ask: bad });
   assert.equal(r.ok, false);
-  assert.match(r.faults.join(' '), /design: plain design used for about: /);
+  assert.match(r.faults.join(' '), /design refused: about: /);
   const again = await buildSite(setup(dir, { log }));
   assert.equal(again.ok, true, again.faults?.join(' '));
 });
+
+test('a site system refused twice ends the build before any page',
+  async () => {
+    const log = [];
+    const d = setup(tmp(), { log });
+    const ask = async (call) => (call.unit === 'system'
+      ? { content: '{"css":"a{position:fixed}"}', costUsd: 1 } : d.ask(call));
+    const r = await buildSite({ ...d, ask });
+    assert.equal(r.ok, false);
+    assert.equal(r.cost, 2);
+    assert.equal(log.length, 0);
+    assert.match(r.faults.join(' '), /design refused: system: css/);
+  });
 
 test('a held review keeps the drafts and never pays twice', async () => {
   const dir = tmp();
@@ -115,3 +128,22 @@ test('a copy fault stops the build before any seat is paid', async () => {
   assert.equal(r.ok, false);
   assert.equal(log.length, 0);
 });
+
+/** Every page but the legal ones is laid out in code in this copy. */
+test('a coded page that fails by our own code is never paid for',
+  async () => {
+    const log = [];
+    const qa = (f) => (f === 'insurance-brokers.html' ? ['wide: w'] : []);
+    const d = setup(tmp(), { log, qa });
+    const plan = { pages: [{ key: 'x', files: { en:
+      'insurance-brokers.html' } }], languages: ['en'] };
+    const state = { cost: 0, design: {}, fallbacks: [], ctx: { out: d.out,
+      systemCss: '', plans: {}, pages: plan.pages } };
+    const { gateRounds } = await import('./lib/site-build/gate-rounds.mjs');
+    const r = await gateRounds(state, plan, { composed: () => true,
+      screenIds: [] }, { ...d, compose: async () => new Map() },
+    { ask: d.ask, cache: d.cache });
+    assert.equal(r.ok, false);
+    assert.equal(log.length, 0);
+    assert.match(r.faults.join(' '), /wide: w.*no seat was asked/);
+  });

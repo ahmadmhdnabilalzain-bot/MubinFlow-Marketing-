@@ -42,3 +42,18 @@ test('no answer block is asked of a legal page', () => {
   assert.doesNotMatch(out, /privacy/);
   assert.match(out, /about/);
 });
+
+test('the maker\'s name in a legal title is no part of the heading', () => {
+  const page = (path, titleAr, english, arabic) => ({ path, heading: 'Terms',
+    seo: { titleEn: 'Terms | Quill Works', titleAr }, english, arabic });
+  const plan = sitePlanOf({ pages: [{ name: 'Home' }, { name: 'Terms' }],
+    languages: { languages: ['English', 'Arabic'] } }, { pages: [
+    { ...page('/', 'ب', '# Home\n\nx', '# ب\n\nx'), heading: 'Home' },
+    page('/terms', 'شروط الاستخدام | Quill Works',
+      'Last updated today\n\n## Law\n\nx',
+      '## شروط الاستخدام\n\nآخر تحديث اليوم\n\n## القانون\n\nx')] });
+  const { ar } = plan.pages[1].doc;
+  assert.deepEqual(ar.lead, [{ k: 'h1', t: 'شروط الاستخدام' },
+    { k: 'p', t: 'آخر تحديث اليوم' }]);
+  assert.equal(ar.sections.length, 1);
+});

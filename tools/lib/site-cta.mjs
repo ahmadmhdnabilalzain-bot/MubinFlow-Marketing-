@@ -6,6 +6,9 @@ import { GIVEN } from './host-settings.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CLIENT_APP = 'client-app: address not yet given';
+/** The client's app as a destination, its address given or not: the
+ * address itself lives on the host, never in a document. */
+export const isClientApp = (d) => /^client-app\b/.test(String(d).trim());
 const isHome = (p) => p.toLowerCase() === 'home';
 const starts = (label) => label.split(' ')[0].toLowerCase();
 

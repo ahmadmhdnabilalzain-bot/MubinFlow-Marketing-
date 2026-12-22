@@ -3,6 +3,7 @@
 // word, the home actions in the first screen's own words, the privacy
 // subject as the legal text quotes it, a claims row for each feature,
 // one tanwin form and the two language names on the switch.
+import { isClientApp } from './site-cta.mjs';
 import { footerOf, lineOf } from './site-filed.mjs';
 import { quotedPrivacy } from './site-legal-subjects.mjs';
 import { withClaims } from './site-claims.mjs';
@@ -18,7 +19,7 @@ function homeActions(pages, screen) {
       ? { ...c, label: screen.actions[i].label } : c)) }));
 }
 
-const isApp = (c) => /^client-app\b/.test(c.destination);
+const isApp = (c) => isClientApp(c.destination);
 /** A product's button reads the same on every page that has it, and the
  * contact page carries the app's button beside the form's. */
 function oneLabel(pages) {

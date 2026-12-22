@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T23:38Z (new lead)
+Updated: 2026-12-22T11:06Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4yw).
+2. LEDGER.md, newest entries first (latest: 4yx to 4za).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,40 +25,66 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 07:20Z)
+## Current state (22 December, 11:06Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4yw. The day's log: docs/history/handover-archive.md (top).
+LEDGER 4xy to 4za.
 
-- Own site (order mubinflow-ae-site): concept card-s-3 picked and signed
-  (4yo). Measurement plan signed; website brief 4 and Arabic sheet 2
-  signed by our agents, awaiting the owner. website-copy 1 was returned
-  by the creative director; the PAID run of version 2 started 07:15Z
-  (log copy2.log in the lead's scratchpad, records in the order's runs).
-  When signed: the owner approves the three texts once, then visuals,
-  design and build.
-- Built and reviewed, on this branch: all 14 pages (7 in English, 7 in
-  Arabic), five social links (4yw), contact form, deploy step for the
-  form (dry run only; nothing deployed).
-- Joined today after review: return path of documents, site build and
-  inner pages, social order path, host start-up and settings, owner-rule
-  checks, full-suite fixes. 850 site and rule tests pass at b8a92108c.
-- Open for a card order to finish alone: the built page is compared with
-  the approved picture only by hand (4qh): helper on
-  claude/w-card-finish.
-- Social test (4yu, 4yv): path reviewed (claude/w-review-social joined).
-  Real run waits for designed layouts (all template families are held):
-  claude/w-social-design. Then file the lifts of 4yv per step.
-- Sub-sessions made 07:05Z, not started yet (the account's limit on
-  running sessions; the owner's other projects hold the slots):
-  W-GO-LIVE session_01VEtrwo4XQbKbj5Ds7GDBsU, W-HOST-2
-  session_01VEtrwnQPUTvaZEywgJ4jKp, W-BLOCKS
-  session_01VEtrwjc2sQsY6fBJgUMKdY. Running: W-FULL-SUITE
-  session_01VEtrwkforyZXPnHkEopBwB. Workers report as text at the end of
-  a turn: a message can stop on a permission question.
+- Own site (order mubinflow-ae-site): concept card-s-3 picked (4yo).
+  Brief 4, Arabic sheet 2 and copy 4 are signed by our seats; nothing
+  waits for the owner before the finished site (4yx). Running: visuals,
+  design, build, in one command: `node --import tsx
+  tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
+  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
+  read the site in both languages, compare with the picked card, and
+  tell the owner it is ready.
+- Social test (LEDGER 4yy, worktree /home/user/wt-social, branch
+  claude/w-social-design): each product has its own set. Order
+  mubinflow-social-1 is three pieces of Insurance Brokers: carousel,
+  motion graphics, cinematic; no static post; English only (4yz). The
+  carousel is designed and being checked by the creative director
+  (`node --import tsx tools/social-order-run.mjs next --spend`). A
+  video's script goes to the owner before it is made (4xa). The
+  Marketing set waits for its app; its finished post is parked in
+  jobs/mubinflow-social-1-marketing-parked.
+- Website: text, pictures and design are filed. Build 6 was refused by
+  small limits and faults in our own page code; all are mended with
+  tests, and a free rebuild of all 14 pages passed every check. The home
+  page's lower sections were then redrawn with real screens
+  (claude/w-site-polish, joined at fa28a271c; its last fixes are still
+  to join). Then: free rebuild, the paid build (build 7), look at every
+  page, and only then tell the owner (4yx).
+- Limits that make no sense are removed from the code, not raised
+  (4za). W-LIMITS-1 (contract, engine)
+  session_01VEtrwmj4MNWBsKXFNmmHme and W-LIMITS-4 (app, services,
+  intake) session_01VEtrwnhSPeeJTU4i6n1b2P; the website tools and the
+  card, social, film and money tools follow once their branches are in.
+- Mended today, each with a test: a reviewer's exact words go straight
+  into a returned copy; the Arabic check takes a reader's correction; a
+  refused picture prompt goes back to its writer; every render names its
+  prompt; no money limit on our own order (4ys); a card order skips the
+  motion steps; the review lifts reach each step's own generations.
+- Running helpers: "Make the card order finish by itself"
+  (claude/w-card-finish: the built page against the approved picture,
+  4qh; reviewed, its findings are being fixed: do not join before) and
+  "Make social pieces English by default" (claude/w-social-lang, to join
+  into claude/w-social-design).
+- Sub-sessions: W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB. Waiting
+  for the account's limit: W-GO-LIVE session_01VEtrwo4XQbKbj5Ds7GDBsU,
+  W-HOST-2 session_01VEtrwnQPUTvaZEywgJ4jKp, W-BLOCKS
+  session_01VEtrwjc2sQsY6fBJgUMKdY.
 - The Arabic checkers must run on the machine that makes Arabic:
   `bash tools/arabic-tools-setup.sh`, then export ARABIC_TOOLS_PYTHON
   and CAMELTOOLS_DATA as it prints.
+- The owner's 12 repositories (22 December) were read: none is installed
+  or copied. Ideas to build ourselves after the site and the four pieces:
+  the phone check must also read a page's own `telephone` and `tel:`
+  links (tools/lib/seo-geo-g-schema2.mjs `nap`, a real hole); demo films
+  that zoom on clicks (site_film.py); ad fatigue against each ad's own
+  best week; a moving first frame for reels; a caption check that the
+  first spoken words are not lost.
+- To ask the owner before 23 December: new due dates for the older
+  owner rules, else the ledger-map test goes red.
 - For the owner at launch: the judging hold (4oj) stops every CLIENT
   order at the concept sign-off and at visuals, design, motion.
 

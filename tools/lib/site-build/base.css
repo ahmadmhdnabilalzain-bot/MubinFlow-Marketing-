@@ -34,6 +34,7 @@ color:var(--muted)}
 .nav a[aria-current=page]{color:var(--ink);
 border-block-end:2px solid var(--accent)}
 .lang{border:1px solid var(--line);border-radius:99px;padding-inline:1rem}
+.nm{white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.75rem}
 .btn{display:inline-flex;align-items:center;min-height:52px;
 padding:.5rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;
@@ -184,3 +185,10 @@ min-height:44px;min-width:44px;color:var(--muted)}
 .social a:hover{color:var(--ink)}
 /* one run of text: a flex button sets a product name as its own column */
 .btn{display:inline-block;align-content:center;text-align:center}
+/* a phone reads the near part of a wide screen: its far side fades, so
+no word ends in a cut */
+@media(max-width:40rem){
+picture:has(>source[media]) img{mask-image:linear-gradient(to right,
+#000 76%,rgb(0 0 0/.55) 90%,transparent)}
+picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
+#000 76%,rgb(0 0 0/.55) 90%,transparent)}}

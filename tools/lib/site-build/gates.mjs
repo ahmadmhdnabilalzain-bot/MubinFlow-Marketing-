@@ -13,11 +13,26 @@ const WATCH = `window.__lcp=0;window.__cls=0;try{new PerformanceObserver(
 (l)=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=
 e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}`;
 
+/** How far the page scrolls sideways, and the innermost elements that
+ * reach past its edge: a fault that names its cause can be mended. */
 async function overflowOf(page, width) {
   await page.setViewportSize({ width, height: 900 });
   await page.waitForTimeout(80);
-  return page.evaluate(() => document.documentElement.scrollWidth
-    - document.documentElement.clientWidth);
+  return page.evaluate(() => {
+    const root = document.documentElement;
+    const over = root.scrollWidth - root.clientWidth;
+    if (over <= 1) return { over, by: [] };
+    const rtl = getComputedStyle(root).direction === 'rtl';
+    const past = [...document.querySelectorAll('body *')].filter((e) => {
+      const b = e.getBoundingClientRect();
+      return b.width && (rtl ? b.left < -1 - scrollX
+        : b.right > root.clientWidth + 1 - scrollX);
+    });
+    const inner = past.filter((e) => !past.some((x) => x !== e
+      && e.contains(x)));
+    return { over, by: inner.slice(0, 3).map((e) =>
+      `${e.localName}.${e.getAttribute('class') ?? ''}`) };
+  });
 }
 
 async function readPage(browser, url) {
@@ -36,8 +51,9 @@ async function readPage(browser, url) {
     if (lab.cls > BUDGET.cls) faults.push(`layout shift ${lab.cls} is over `
       + BUDGET.cls);
     for (const w of WIDTHS) {
-      const over = await overflowOf(page, w);
-      if (over > 1) faults.push(`${w} px: scrolls sideways by ${over} px`);
+      const { over, by } = await overflowOf(page, w);
+      if (over > 1) faults.push(`${w} px: scrolls sideways by ${over} px${
+        by.length ? ` (${by.join(', ')})` : ''}`);
     }
     return { lab, faults };
   } finally { await ctx.close(); }

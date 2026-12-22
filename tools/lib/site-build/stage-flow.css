@@ -1,0 +1,96 @@
+/* After the scenes: one sequence on the same stage. Each section has its
+own side of the light, the floor under it and one gold line. */
+.st-flow>*{position:relative;isolation:isolate;overflow:clip;--x:28%;
+border-block-start:1px solid var(--line);
+background:radial-gradient(46% 55% at var(--x) 72%,rgb(36 110 136/.42),
+rgb(36 110 136/.12) 55%,transparent 80%)}
+.st-flow>:nth-child(even){--x:72%}
+html[dir=rtl] .st-flow>*{--x:72%}
+html[dir=rtl] .st-flow>:nth-child(even){--x:28%}
+.st-flow>*::before{content:"";position:absolute;inset-block-start:-1px;
+inset-inline-start:var(--edge);inline-size:7rem;block-size:2px;
+background:var(--accent)}
+.st-flow>*::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;
+block-size:12rem;pointer-events:none;
+background:linear-gradient(transparent,rgb(174 183 196/.1) 45%,
+rgb(91 100 113/.04) 75%,transparent);animation:none;transform:none}
+.st-flow h2{font-size:clamp(2rem,4.6vw,4.25rem);margin:0;max-inline-size:18em}
+html[lang=ar] .st-flow h2{line-height:1.35}
+.st-flow>.st-what{padding-block:7rem}
+.st-words-only{display:grid;gap:3rem;align-items:center}
+.st-words-only p{font-size:clamp(1.2rem,1.9vw,1.7rem);line-height:1.6;
+color:var(--ink);max-inline-size:30em;margin:2rem 0 0}
+:where(:lang(ar)) .st-words-only p{line-height:1.9}
+/* the paragraph's runs stand as items of the grid, each above what it
+   speaks of */
+.st-two{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;
+margin-block-start:3.5rem}
+.st-two>p{display:contents}
+.st-two .st-intro{font-size:clamp(1.25rem,2vw,1.8rem);color:var(--ink);
+max-inline-size:34em;order:1}
+.st-say{font-size:clamp(1.15rem,1.6vw,1.45rem);color:var(--ink);
+max-inline-size:30em;border-block-start:1px solid var(--line);
+padding-block-start:1.5rem}
+.st-say-1{order:2}
+.st-under-1{order:3}
+.st-say-2{order:4}
+.st-under-2{order:5}
+.st-under{min-inline-size:0}
+.st-paths .btn{min-height:56px}
+/* a near detail of a real screen, in the stage's dark glass */
+.st-detail{margin:0;padding:8px;border-radius:16px;
+border:1px solid rgb(174 183 196/.6);
+background:linear-gradient(160deg,#3a4452,#232b36 45%,#10151c);
+box-shadow:0 12px 18px rgb(0 0 0/.34),
+0 50px 90px -24px rgb(0 0 0/.8)}
+.st-lens{overflow:hidden;border-radius:8px}
+.st-lens picture{display:contents}
+.st-detail img{display:block;inline-size:100%;block-size:auto}
+.st-draw{display:block;inline-size:min(100%,36rem);justify-self:center;
+overflow:visible}
+.st-part path{stroke:rgb(174 183 196/.55);stroke-width:1}
+.st-top{fill:#232b36}
+.st-side{fill:#3a4452}
+.st-face{fill:#10151c}
+.st-part-1 .st-side,.st-part-1 .st-face{fill:var(--accent)}
+.st-thread{fill:none;stroke:var(--accent);stroke-width:1.25}
+/* the seat's own sections, standing in the same light: one rule between
+sections (the stage's), large reading type, its screens as near details */
+.st-flow>.st-stage{padding-block:2rem}
+.st-flow .st-stage>.wrap{width:auto;margin-inline:var(--edge)}
+.st-flow .st-stage>.wrap>*{border-block-start:0}
+.st-flow .st-stage p{font-size:clamp(1.15rem,1.45vw,1.35rem);
+color:var(--ink)}
+.st-flow .st-stage h2+p,.st-flow .st-stage h2+*>p:first-child{
+margin-block-start:1.5rem}
+.st-flow .st-stage .acts{margin:1.5rem 0 0}
+.st-flow .st-stage .btn{min-height:56px}
+@media(min-width:64rem){
+.st-joined{grid-template-columns:7fr 5fr;column-gap:5vw}
+.st-two{grid-template-columns:1fr 1fr;column-gap:5vw}
+.st-two .st-intro{grid-column:1/-1}
+.st-two .st-say-2{order:3}
+.st-two .st-under-1{order:4;align-self:end}
+.st-two .st-under-2{align-self:end}
+.st-flow>.st-what{padding-block:9rem}
+}
+@media(max-width:40rem){
+
+.st-flow>.st-what{padding-block:4.5rem}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+/* the parts come together as the drawing is scrolled to */
+.st-part{animation:join linear both;animation-timeline:view();
+animation-range:entry 10% cover 50%}
+.st-part-1{--to:4rem}
+.st-part-2{--to:1.5rem}
+.st-part-3{--to:-2rem}
+.st-part-4{--to:-5rem}
+.st-under .st-detail,.st-stage .st-detail{animation:stand linear both;
+animation-timeline:view();animation-range:entry 0% cover 40%}
+}}
+@keyframes join{from{transform:translate(var(--to),var(--to))}
+to{transform:none}}
+@keyframes stand{from{transform:perspective(1600px) rotateX(14deg) scale(.94)}
+to{transform:none}}

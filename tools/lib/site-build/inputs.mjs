@@ -57,7 +57,11 @@ function pageOf(b, c) {
   const englishOnly = legal && c.englishOnly === true;
   const parse = legal ? parseLegal : parseCopy;
   const en = parse(c.english, c.heading);
-  const ar = englishOnly ? en : parse(c.arabic, c.seo?.titleAr);
+  // a legal page's browser title ends in the maker's name, its heading
+  // does not: "شروط الاستخدام | Company"
+  const said = legal ? c.seo?.titleAr?.split(/\s+\|\s+/)[0]
+    : c.seo?.titleAr;
+  const ar = englishOnly ? en : parse(c.arabic, said);
   const files = { en: fileOf(key, 'en'),
     ar: fileOf(key, englishOnly ? 'en' : 'ar') };
   return { key, name: b.name, purpose: b.purpose, action: b.action,

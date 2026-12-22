@@ -64,3 +64,24 @@ test('the same holds for a paragraph on an Arabic page', () => {
   assert.equal(said('MubinFlow - Insurance Brokers Live'), 1);
   assert.equal(said('MubinFlow - Marketing covers everything متاح'), 1);
 });
+
+test('the credited maker may stand in an Arabic title', () => {
+  const credit = page('/en/', 'MubinFlow is made by QuotesDone '
+    + 'Technologies, Dubai, United Arab Emirates.');
+  const alt = (words) => withAlt(words).pages[0];
+  assert.deepEqual(arabicMetadata(site(credit,
+    alt('إشعار الخصوصية | QuotesDone Technologies'))), []);
+  assert.equal(arabicMetadata(site(credit,
+    alt('إشعار | Privacy of QuotesDone Technologies'))).length, 1);
+});
+
+test('no length of a title or description stops a site (4za)', async () => {
+  const { metaLengths } = await import('./lib/seo-geo-g-links.mjs');
+  const { sizeFaults } = await import('./lib/site-copy-page.mjs');
+  const one = (title, description) => ({ config: {}, pages: [{ url: '/en/',
+    path: '/en/', p: { title, description, meta: {}, robots: [] } }] });
+  const long = 'word '.repeat(60);
+  assert.deepEqual(metaLengths(one(long, long)), []);
+  assert.equal(metaLengths(one('', '')).length, 2);
+  assert.deepEqual(sizeFaults({ titleEn: long, descriptionAr: long }), []);
+});

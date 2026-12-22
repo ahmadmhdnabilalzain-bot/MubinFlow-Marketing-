@@ -30,8 +30,8 @@ const faqPairs = (nodes) => {
       if (m.k !== 'p') break;
       rest.push(tagOf(m));
     }
-    out.push(`<details><summary>${esc(n.t)}</summary>${rest.join('')}`
-      + '</details>');
+    out.push(`<details><summary><span class="q">${esc(n.t)}</span>`
+      + `</summary>${rest.join('')}</details>`);
   });
   return out.join('\n');
 };

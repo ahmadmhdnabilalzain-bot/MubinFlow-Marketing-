@@ -7,15 +7,20 @@ background:linear-gradient(160deg,#3a4452,#232b36 45%,#10151c);
 box-shadow:0 32px 64px -12px rgb(10 14 20/.72),
 0 64px 120px -40px rgb(10 14 20/.9)}
 .pp-panel img{display:block;inline-size:100%;block-size:100%;
-object-fit:cover;object-position:top;border-radius:8px}
+object-fit:cover;object-position:0 0;border-radius:8px}
+/* a screen captured in Arabic starts at the other side */
+.pp-panel img.pp-rtl{object-position:100% 0}
 .pp-name{font-size:1rem;font-weight:600;margin:0 0 1.25rem}
 .sec .pp-name,.pp-name{color:var(--ink)}
 .pp-live{display:inline-flex;align-items:center;gap:.4rem;font-weight:500;
 margin-inline-start:.75rem}
 .pp-live i{inline-size:8px;block-size:8px;border-radius:99px;
 background:var(--accent)}
-p.pp-demo{display:inline-block;background:var(--ink);color:var(--bg);
-font-size:1rem;padding:.1rem .6rem;border-radius:8px;margin:1.25rem 0 0}
+p.pp-demo{display:inline-block;color:var(--muted);
+border:1px solid var(--line);padding:.05rem .55rem;border-radius:8px;
+margin:1.25rem 0 0}
+:where(:root:not(:lang(ar))) p.pp-demo{font-size:.8rem}
+:where(:lang(ar)) p.pp-demo{font-size:1rem}
 .pp-hero{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);
 gap:2rem;padding:2rem var(--edge) 4rem;
 background:radial-gradient(55% 45% at 62% 68%,rgb(36 110 136/.5),
@@ -64,16 +69,16 @@ transparent 62%,rgb(0 0 0/.1) 80%,rgb(0 0 0/.32))}
 .pp-end{display:grid;justify-items:center;text-align:center;
 padding:5rem var(--edge);border-block-start:1px solid var(--line)}
 .pp-end .acts{margin:0;justify-content:center}
-/* phone: a screen is in view before the long paragraph */
+/* phone: heading, short text, button, picture */
 @media(max-width:63.99rem){
 .pp-hero{display:flex;flex-direction:column;gap:0}
 .pp-say{display:contents}
 .pp-hero .pp-name{order:1}
 .pp-hero h1{order:2}
-.pp-hero .acts{order:3;margin:0 0 2rem}
-.pp-hero :is(.pp-desk,.pp-app){order:4}
-.pp-hero .pp-demo{order:5;align-self:start;margin:2.5rem 0 1rem}
-.pp-hero .lede{order:6}
+.pp-hero .lede{order:3}
+.pp-hero .acts{order:4;margin:1.25rem 0 2rem}
+.pp-hero :is(.pp-desk,.pp-app){order:5}
+.pp-hero .pp-demo{order:6;align-self:start;margin:2.5rem 0 0}
 }
 @media(min-width:64rem){
 .pp-hero{display:block;padding:0;min-block-size:max(40rem,
@@ -141,6 +146,7 @@ display:grid;gap:0 3rem;align-items:start}
 .pp-faq summary{cursor:pointer;display:flex;align-items:center;
 justify-content:space-between;gap:1rem;min-height:64px;font-size:1.25rem;
 font-weight:600;line-height:1.6;list-style:none}
+.pp-faq .q{min-inline-size:0;overflow-wrap:anywhere}
 .pp-faq summary::-webkit-details-marker{display:none}
 .pp-faq summary::after{content:'+';color:var(--muted);font-weight:400}
 .pp-faq details[open] summary::after{content:'−'}
