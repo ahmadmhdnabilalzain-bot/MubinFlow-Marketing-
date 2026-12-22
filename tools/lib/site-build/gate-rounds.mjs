@@ -48,8 +48,9 @@ async function repair(state, plan, faults, round, c, deps) {
   const shared = [...sharedFaults(faults), ...own.flatMap((p) => plan
     .languages.flatMap((l) => faults.get(p.files[l]) ?? []))].slice(0, 12);
   // a fault every page has, or a coded page has with the system's CSS
-  // alone, is the site system's: ask the system once
-  if (round === 0 && shared.length) {
+  // alone, is the site system's: ask the system, and ask it again while
+  // no page of a seat's own is left to mend
+  if (shared.length && (round === 0 || !bad.length)) {
     const task = `${systemTask(c)}\n\nThe built site was refused: ${
       shared.join('; ')}. Answer with the whole corrected JSON.`;
     const r = await seatDesign({ unit: 'system', task, files: c.board,

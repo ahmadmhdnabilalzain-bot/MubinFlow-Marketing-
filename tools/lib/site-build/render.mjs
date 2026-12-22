@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { arabicCss } from './arabic-css.mjs';
+import { oneScale } from './corners.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
@@ -175,7 +176,8 @@ export function renderPage(page, lang, plan, ctx) {
   const seo = page.copy.seo;
   const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
   const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
-  const fit = lang === 'ar' ? arabicCss : (c) => c;
+  const fit = (c) => (lang === 'ar' ? arabicCss(oneScale(c))
+    : oneScale(c));
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
