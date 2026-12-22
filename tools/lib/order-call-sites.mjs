@@ -50,6 +50,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/document-read.mjs',
+    why: 'it reads a client\'s document into their profile, which the '
+      + 'order context then carries; it makes nothing for an order' },
   { file: 'tools/lib/build-match-command.mjs',
     why: 'the judge sees the built page beside the approved picture and '
       + 'reports differences; it writes nothing for the order' },
