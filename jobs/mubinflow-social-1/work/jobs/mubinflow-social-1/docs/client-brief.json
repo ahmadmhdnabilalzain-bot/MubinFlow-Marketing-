@@ -1,7 +1,7 @@
 {
  "envelope": {
   "status": "signed-off",
-  "version": 4,
+  "version": 5,
   "date": "2026-12-22",
   "signOff": {
    "by": "account-manager",
@@ -38,7 +38,8 @@
    "Every piece of this set is about MubinFlow - Insurance Brokers alone: no other product of ours is named, shown or hinted at",
    "An amount inside a labelled example screen is made-up demo data that shows the product at work, not a price of ours: such a screen may show it",
    "Never say the customer app is on an app store today",
-   "Say \"many brokerages\": never a number, never a named rival, never \"the only\" or \"the first\""
+   "Say \"many brokerages\": never a number, never a named rival, never \"the only\" or \"the first\"",
+   "The brokerage's clients get \"their own app\": never say portal"
   ],
   "offer": "MubinFlow - Insurance Brokers covers everything an insurance brokerage needs",
   "facts": {
@@ -239,6 +240,10 @@
     },
     {
      "say": "Say \"many brokerages\": never a number, never a named rival, never \"the only\" or \"the first\"",
+     "source": "owner, LEDGER 4zd"
+    },
+    {
+     "say": "The brokerage's clients get \"their own app\": never say portal",
      "source": "owner, LEDGER 4zd"
     }
    ]
