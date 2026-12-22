@@ -39,7 +39,8 @@ import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 import { inParallel } from './parallel.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
-import { scriptSeams } from './social-order-script.mjs';
+import { scriptPiece, scriptSeams }
+  from './social-order-script.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 /** The social order's seams. Every model call goes through the door:
@@ -206,9 +207,12 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const script = scriptSeams({ writeMonth, picture, madeFilm, keep,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture });
+  // one at a time, a video is its script until that is approved (4xa)
+  const next = (c, o, w, id, person) => isFilm(w)
+    ? scriptPiece(c, o, id, w, keep) : whole(c, o, w, id, person);
   return {
     ...script,
-    ...nextSeam(writeMonth, whole),
+    ...nextSeam(writeMonth, next),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     async makeSet(c, o, n, at, firstDay, mix) {

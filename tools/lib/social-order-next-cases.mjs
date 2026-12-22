@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { socialOrderWiring } from './social-order-wiring.mjs';
+import { REAL } from './social-film.mjs';
+import { dryAgents } from './social-calendar-dry-agents.mjs';
 import { memoryRecords }
   from '../../packages/worker-service/src/records.ts';
 
@@ -32,5 +34,21 @@ const b = await ports.makeNext('c', 'o', 1, at, ['warmer light'], month);
 const kept = (id) => fs.existsSync(path.join(base, 'pieces', 'c', 'o',
   `${id}.json`));
 const seen = await ports.senior('c', 'o', b.piece);
-console.log(JSON.stringify({ a, b, asked, kept: [kept('p1'), kept('p2')],
+// the four-piece order: a video comes as its script, nothing is made
+const dry = dryAgents(), rendered = [];
+const films = await socialOrderWiring({ records: memoryRecords(),
+  model: 'stand-in', base: path.join(base, 'films'),
+  jobsRoot: path.join(base, 'jobs'), agents: dry.agents,
+  pictures: dry.picture, motion: { refusal: REAL.refusal,
+    render: async (x) => { rendered.push(x.id); return { ok: false }; } },
+  catalogue: '', memory: false, briefOf: async () => ({ business: 'K',
+    sector: 'bakery', goals: 'orders', tone: 'warm' }) });
+const four = { count: 4, firstDay: '2026-12-28',
+  mix: { static: 1, carousel: 1, motion: 1, cinematic: 1 } };
+const videos = [];
+for (const n of [2, 3]) {
+  videos.push(await films.ports.makeNext('c', 'o', n, at, [], four));
+}
+console.log(JSON.stringify({ videos, rendered, a, b, asked,
+  kept: [kept('p1'), kept('p2')],
   files: b.piece?.files.length, senior: seen.ok }));

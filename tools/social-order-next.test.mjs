@@ -27,3 +27,12 @@ test('the piece is kept and the senior seat can read it', () => {
   assert.ok(got.files > 0);
   assert.equal(got.senior, true);
 });
+test('a video is its script: nothing is made before approval', () => {
+  assert.deepEqual(got.rendered, []);
+  for (const v of got.videos) {
+    assert.equal(v.ok, true, v.message);
+    assert.equal(v.piece.kind, 'reel');
+    assert.deepEqual(v.piece.files, []);
+    assert.match(v.piece.script.en, /^Length: /);
+  }
+});

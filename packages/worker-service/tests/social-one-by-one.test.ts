@@ -4,7 +4,9 @@
 import { describe, expect, it } from "vitest";
 import { openSocialOrder } from "../src/social-order-store";
 import { memoryRecords } from "../src/records";
-import { MIX1, monthPieces, monthRig } from "./social-month-kit";
+import {
+  MIX1, monthPieces, monthRig, planPieces,
+} from "./social-month-kit";
 
 function rig() {
   const r = monthRig({ mix: MIX1 });
@@ -66,5 +68,57 @@ describe("one piece at a time", () => {
     const f = await openSocialOrder(records, { client: "c", order: "o",
       business: "b", count: 16, regulated: false, oneByOne: true });
     expect(f.oneByOne).toBe(true);
+  });
+});
+
+/** A one-at-a-time order whose first piece is a video (planPieces of
+ * MIX1: index 8 is the first video). */
+function videoRig() {
+  const r = monthRig({ mix: MIX1, plan: true });
+  r.facts.oneByOne = true;
+  r.facts.count = 1;
+  r.ports.makeNext = async () => ({ ok: true,
+    piece: { ...planPieces(MIX1)[8]!, id: "p1" } });
+  const piece = async () => (await r.state())!.pieces[0]!;
+  const act = (kind: "script-approve" | "script-edit" | "comment"
+    | "approve", text?: string) => r.acts.push({ piece: "p1", kind,
+    id: `v${r.acts.length}`, at: r.now(),
+    ...(text ? { text } : {}) } as never);
+  return { ...r, piece, act };
+}
+
+describe("one piece at a time, a video", () => {
+  it("shows the script and makes no video, however long", async () => {
+    const r = videoRig();
+    await r.tick();
+    r.hours(500);
+    await r.tick();
+    expect(r.calls.video).toEqual([]);
+    expect((await r.piece()).scripting?.status).toBe("open");
+    const told = await r.msgs();
+    expect(told.some((m) => m.key.endsWith("p1/script-ready"))).toBe(true);
+  });
+  it("makes the video once the owner approves the script", async () => {
+    const r = videoRig();
+    await r.tick();
+    r.act("script-approve");
+    await r.tick();
+    expect(r.calls.video).toEqual(["p1"]);
+    expect((await r.piece()).status).toBe("waiting");
+    r.act("approve");
+    await r.tick();
+    expect((await r.state())!.delivered).toBe(true);
+  });
+  it("keeps a commented script open with the new words", async () => {
+    const r = videoRig();
+    await r.tick();
+    r.act("comment", "calmer, and name us");
+    await r.tick();
+    expect(r.calls.video).toEqual([]);
+    expect(r.calls.checked).toEqual(["p1:calmer, and name us"]);
+    expect((await r.piece()).scripting?.status).toBe("open");
+    r.act("script-approve");
+    await r.tick();
+    expect(r.calls.video).toEqual(["p1"]);
   });
 });

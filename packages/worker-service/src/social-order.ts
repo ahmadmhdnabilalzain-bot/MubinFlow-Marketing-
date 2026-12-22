@@ -7,9 +7,10 @@ import {
   type Ctx, type Kept,
 } from "./social-order-ctx";
 import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
-import { makeNextPiece } from "./social-one-by-one";
+import { makeNextPiece, makeScripted } from "./social-one-by-one";
 import {
-  makeApproved, takeScriptAct, watchScripts, watchVideos,
+  makeApproved, takeScriptAct, takeScriptComment, watchScripts,
+  watchVideos,
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
@@ -41,6 +42,10 @@ async function busy(c: Ctx, a: ClientAct) {
 async function takeAct(c: Ctx, a: ClientAct) {
   if (a.kind === "script-approve" || a.kind === "script-edit") {
     await takeScriptAct(c, a);
+    return c.p.settle(c.client, c.order, a.id);
+  }
+  // a comment on a script still open revises it; it stays open
+  if (a.kind === "comment" && await takeScriptComment(c, a)) {
     return c.p.settle(c.client, c.order, a.id);
   }
   const p = c.rec.pieces.find((x) => x.id === a.piece
@@ -178,6 +183,7 @@ async function one(c: Ctx) {
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await makeScripted(c);
   await reviseDue(c);
   await makeNextPiece(c, f);
   await finish(c, was,

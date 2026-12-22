@@ -49,6 +49,8 @@ const take = (text, label) => [...String(text).matchAll(new RegExp(
 /** Where the revised plan does not say what the client's script says:
  * its voice lines, its on-screen text and its length. [] when it does. */
 export function scriptFaults(text, w) {
+  // a comment is not an edited script: nothing to hold word for word
+  if (!/^(Voice|On-screen text|Length):/m.test(text)) return [];
   const want = take(text, 'Voice').filter((x) => x !== 'none');
   const got = take(scriptOf(w).en, 'Voice').filter((x) => x !== 'none');
   const why = [];
@@ -66,6 +68,16 @@ export function scriptFaults(text, w) {
   return why;
 }
 
+/** A video as its plan only: the script the client approves; nothing
+ * is rendered and no picture is paid for. */
+export function scriptPiece(c, o, id, w, keep) {
+  keep(c, o, id, gateCopy(w));
+  return { id, kind: w.kind, platform: w.platform, day: w.day,
+    caption: w.caption, form: formOfWritten(w),
+    ...(w.hashtags ? { hashtags: w.hashtags } : {}),
+    hook: hookOf(w), files: [], standIn: false, script: scriptOf(w) };
+}
+
 export function scriptSeams(k) {
   return {
     /** The month plan: statics and carousels made whole; a video as its
@@ -76,12 +88,8 @@ export function scriptSeams(k) {
           firstDay, mix);
         const pieces = await inParallel(made, PARALLEL, async (w, i) => {
           const id = `p${i + 1}`;
+          if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
           k.keep(c, o, id, gateCopy(w));
-          if (isFilm(w)) return { id, kind: w.kind, platform: w.platform,
-            day: w.day, caption: w.caption, form: formOfWritten(w),
-            ...(w.hashtags ? { hashtags: w.hashtags } : {}),
-            hook: hookOf(w), files: [], standIn: false,
-            script: scriptOf(w) };
           const r = await k.picture(c, o, id, w, people[i]);
           await k.samePicture(c, o, id);
           return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };

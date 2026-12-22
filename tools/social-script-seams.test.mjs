@@ -6,6 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { scriptFaults } from './lib/social-order-script.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const r = spawnSync(process.execPath, ['--import', 'tsx',
@@ -45,4 +46,10 @@ test('after the window every video is made and the month is shown', () => {
   assert.equal(got.review.videosMade, 8);
   assert.equal(got.review.allWaiting, true);
   assert.equal(got.review.shownTogether, true);
+});
+test('a comment on a script is not held as an edited script', () => {
+  const w = { film: { shots: [{ seconds: 5, scene: 'desk',
+    line: 'One door.' }] } };
+  assert.deepEqual(scriptFaults('calmer, and name us', w), []);
+  assert.equal(scriptFaults('Voice: Another line.', w).length, 1);
 });

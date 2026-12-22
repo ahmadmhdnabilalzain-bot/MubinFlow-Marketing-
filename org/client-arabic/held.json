@@ -217,6 +217,11 @@
     "Your script for {day} on {platform} is approved. The ",
     "video is being made now."
    ],
+   "lines.script-ready": [
+    "The script of your video for {day} on {platform} is ready. ",
+    "Approve it or tell us what to change. Nothing is made until ",
+    "you approve it."
+   ],
    "lines.script-settled": [
     "The script for {day} on {platform} is already ",
     "approved, so this change was not used."
