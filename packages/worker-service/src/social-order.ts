@@ -70,18 +70,32 @@ async function takeAct(c: Ctx, a: ClientAct) {
   await c.p.settle(c.client, c.order, a.id);
 }
 
+async function reviseOne(c: Ctx, p: PieceState) {
+  const { rescript, ...next } = await c.p.revise(c.client, c.order, p,
+    p.request ?? "");
+  if (rescript) {
+    await reopenScript(c, Object.assign(p, next), rescript);
+    return;
+  }
+  Object.assign(p, next, { status: "waiting", stage: "final",
+    revised: roundsOf(p.revised) + 1 });
+  keepStory(c.rec, p);
+  await show(c, p, "revised");
+}
+
+/** A change is a paid job of its own: the comment is kept first, a
+ * failure is tried again after a wait, and the third tells the client. */
 async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
-    const { rescript, ...next } = await c.p.revise(c.client, c.order, p,
-      p.request ?? "");
-    if (rescript) {
-      await reopenScript(c, Object.assign(p, next), rescript);
-      continue;
-    }
-    Object.assign(p, next, { status: "waiting", stage: "final",
-      revised: roundsOf(p.revised) + 1 });
-    keepStory(c.rec, p);
-    await show(c, p, "revised");
+    await save(c);
+    const ran = await runSlot(c.e, c.row, c.client, `${c.order}:revise`,
+      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
+      c.zone, async () => {
+        await reviseOne(c, p);
+        await save(c);
+        return { ok: true };
+      });
+    if (ran) c.out.push(ran);
   }
 }
 

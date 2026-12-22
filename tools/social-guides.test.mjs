@@ -24,6 +24,7 @@ test('awareness: one idea with the name, no hard sell or demo', () => {
   const g = forms('a post (kind post)');
   assert.match(g, /one idea/);
   assert.match(g, /no demo booking/);
+  assert.match(g, /one campaign/);
   assert.doesNotMatch(guidesFor([], { goals: 'weekday visits' }),
     /one idea/);
 });
@@ -39,4 +40,18 @@ test('planted: the loop writer sends the guides in its task', async () => {
     'instagram', '', [], ['a reel with a generated `film` (kind reel)'])
     .catch(() => {});
   assert.match(task, /Generated film for reels/);
+});
+
+test('a static and a motion reel each carry their own guide', () => {
+  assert.match(forms('a post (kind post)'), /For the static post/);
+  assert.match(forms('a reel with `motion` (kind reel)'),
+    /For the motion piece/);
+  assert.doesNotMatch(forms('a post (kind post)'), /For the motion piece/);
+});
+test('claim rules, the offer and the brand colours are pointed at', () => {
+  const g = guidesFor([], { claimRules: ['No prices'], offer: 'x',
+    brandColours: { ground: '#10151C' } });
+  for (const k of ['claimRules', 'offer', 'brandColours']) {
+    assert.match(g, new RegExp('`' + k + '`'));
+  }
 });

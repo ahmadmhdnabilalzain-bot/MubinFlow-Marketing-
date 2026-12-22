@@ -41,6 +41,8 @@ import { inParallel } from './parallel.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { arabicPass } from './social-arabic.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
+import { bareCarousel, dropsSlides, pictureSteps }
+  from './social-order-picture.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
@@ -99,23 +101,15 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
   // the picture, then its layout: `pre` is a picture already in hand
-  const picture = async (c, o, id, w, pre) => {
-    const r = pre ?? await pictures({ prompt: w.picture,
+  const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
+    standIns,
+    make: (o, w) => pictures({ prompt: w.picture,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
-      dir: jobDir(jobsRoot, jobOf(o)) });
-    const f = await finishPost({ id, w, r, dir: dir(c, o), draw,
-      brand: await brandFor(c, o), proof,
-      business: (await briefOf(c, o)).business });
-    return { ...r, ...f, bytes: r.bytes };
-  };
-  // a grey stand-in is not a piece: the piece waits and says why
-  const pictured = async (...a) => {
-    const r = await picture(...a);
-    if (r.standIn && !standIns) throw new Error(
-      `no real picture was made: ${r.why ?? 'no reason given'}`);
-    return r;
-  };
+      dir: jobDir(jobsRoot, jobOf(o)) }),
+    finish: async (c, o, id, w, r) => finishPost({ id, w, r,
+      dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
+      business: (await briefOf(c, o)).business }) });
   const artOf = (c, o, id, p) => {
     const art = path.join(dir(c, o), `${id}-art.png`);
     return { bytes: fs.readFileSync(fs.existsSync(art) ? art
@@ -301,6 +295,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur);
+        if (dropsSlides(was, cur)) {
+          reasons = [bareCarousel(cur)];
+          cur = was;
+          return;
+        }
         await keep(c, o, p.id, cur);
         now = await redesign(c, o, p.id, cur, was, now);
         if (isFilm(cur) && !sameMotion(cur, was)) {
@@ -326,6 +325,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
             reasons, catalogue))))));
       if (!sameScript(old, w)) throw new Error(`${p.id}: ${SCRIPT_KEPT}`);
+      if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
       await keep(c, o, p.id, w);
       // a render the studio refuses goes back to the writer (madeFilm)
       const made = isFilm(w) && !sameMotion(w, old)
@@ -347,7 +347,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         return { ...p, caption: w.caption, rescript: scriptOf(w) };
       }
       const fresh = w.picture !== old.picture;
-      const again = fresh ? await picture(c, o, p.id, w)
+      if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
+      const again = fresh ? await pictured(c, o, p.id, w)
         : { standIn: p.standIn, ...(sameDesign(w, old) ? { files:
           p.files, design: p.design } : await (async () => {
           const q = await redesign(c, o, p.id, w, old, p);

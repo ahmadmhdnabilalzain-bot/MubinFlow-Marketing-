@@ -15,7 +15,9 @@ import { asData } from "./prompt";
 import type { SessionTool } from "./types";
 
 export type SocialBrief = { business: string; sector: string;
-  goals: string; tone: string; mustNotSay?: string[] };
+  goals: string; tone: string; mustNotSay?: string[];
+  claimRules?: string[]; offer?: string;
+  brandColours?: Record<string, string> };
 /** The motion of a reel or a story: one component of the generated
  * studio catalogue (skills/studio-catalogue), named with its family and
  * its props. The picture of the piece is the plate it may use. */

@@ -7,7 +7,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { brandFrom } from './lib/social-own-order.mjs';
+import './lib/ts-load.mjs';
+const { brandFrom, openOwnOrder } = await import(
+  './lib/social-own-order.mjs');
+const { briefWithBrand } = await import('./lib/social-order-wiring.mjs');
 
 const root = new URL('..', import.meta.url).pathname;
 
@@ -18,6 +21,21 @@ test('the brand comes from the signed colours', () => {
     accent: '#F7C948' });
 });
 
+test('the writer is told the colours, the offer and the rules', async () => {
+  const { fileRecords } = await import(
+    '../packages/worker-service/src/records.ts');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-'));
+  const records = fileRecords(dir);
+  await openOwnOrder(records);
+  const { brief } = await records.get('social-facts',
+    'mubinflow-social-1/mubinflow-social-1');
+  assert.match(brief.offer, /MubinFlow - Marketing covers everything/);
+  assert.ok(brief.claimRules.length > 0);
+  assert.ok(!brief.mustNotSay.some((x) => /^Footer lines/.test(x)));
+  assert.equal((await briefWithBrand(records, 'mubinflow-social-1',
+    'mubinflow-social-1', brief)).brandColours.accent, '#F7C948');
+});
+
 test('the order runs from intake to delivery on stand-ins', () => {
   const r = spawnSync(process.execPath, ['--import', 'tsx',
     'tools/social-order-rehearsal.mjs'], { cwd: root, encoding: 'utf8',
@@ -26,6 +44,18 @@ test('the order runs from intake to delivery on stand-ins', () => {
   assert.match(r.stdout, /p2 carousel approved, 8 file/);
   assert.match(r.stdout, /voice line now: One team, and you approve it/);
   assert.match(r.stdout, /stops with "review held \(4ts\)"/);
+});
+
+test('planted: a second real run at the same time spends nothing', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'run-'));
+  fs.mkdirSync(path.join(home, 'work'));
+  fs.writeFileSync(path.join(home, 'work', 'next.lock'), 'held');
+  const r = spawnSync(process.execPath, ['--import', 'tsx',
+    'tools/social-order-run.mjs', 'next', '--spend'], { cwd: root,
+    encoding: 'utf8', env: { ...process.env, MARKETING_SOCIAL_DIR: home,
+      MARKETING_SOCIAL_MODEL: 'stand-in' }, timeout: 200_000 });
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.match(r.stderr, /already running/);
 });
 
 test('planted: the real run spends nothing unless told to', () => {

@@ -6,7 +6,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { scriptFaults } from './lib/social-order-script.mjs';
+import './lib/ts-load.mjs';
+const { scriptFaults } = await import('./lib/social-order-script.mjs');
 
 const root = new URL('..', import.meta.url).pathname;
 const r = spawnSync(process.execPath, ['--import', 'tsx',

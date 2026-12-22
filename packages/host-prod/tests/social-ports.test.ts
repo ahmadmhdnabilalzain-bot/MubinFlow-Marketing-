@@ -191,6 +191,8 @@ describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {
 it("what the signed brief forbids travels with the writer's brief", () => {
   const got = briefOfBody({ brandAndAssets: { forbiddenClaims: ["Any price"] },
     constraintsAndPermits: { claimsRestrictions: ["No results"] } }, "c");
-  expect(got.mustNotSay).toEqual(["Any price", "No results"]);
+  expect(got.mustNotSay).toEqual(["Any price"]);
+  // a rule on claims is obeyed, not a phrase to avoid
+  expect(got.claimRules).toEqual(["No results"]);
   expect(briefOfBody({}, "c")).not.toHaveProperty("mustNotSay");
 });

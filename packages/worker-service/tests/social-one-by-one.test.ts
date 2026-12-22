@@ -177,3 +177,25 @@ describe("a comment on a made video (4xa)", () => {
     expect(p.scripting?.status).toBe("approved");
   });
 });
+
+describe("a change that cannot be made", () => {
+  it("keeps the comment, tries three times, then says so", async () => {
+    const r = rig();
+    let tries = 0;
+    r.ports.revise = async () => {
+      tries += 1;
+      throw new Error("no real picture was made");
+    };
+    await r.tick();
+    r.say("p1", "another view");
+    for (let i = 0; i < 8; i++) {
+      await r.tick();
+      r.hours(24);
+    }
+    expect((await r.pieces())[0]).toMatchObject({ status: "revising",
+      request: "another view" });
+    expect(tries).toBe(3);
+    expect((await r.msgs()).some((m) => m.key.includes("delay/"))).toBe(
+      true);
+  });
+});

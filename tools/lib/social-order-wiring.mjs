@@ -13,6 +13,13 @@ import { filesOfOrder } from './social-motion-files.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
+/** The brief with the client's brand colours, when they are on file. */
+export async function briefWithBrand(records, c, o, brief) {
+  const brand = await records.get('social-brand', `${c}/${o}`);
+  return brand?.colours ? { ...brief, brandColours: brand.colours }
+    : brief;
+}
+
 /** The job's ports. `briefOf` (the host's reader of the signed
  * client-brief document) replaces the order record's brief. `agents`
  * (a test's own writer and seats, at the seat boundary) replaces the
@@ -47,13 +54,16 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   // seat's return). A test's own agents replace all of them.
   const agents = given ? runnerAgents : { ...runnerAgents,
     write: loopWriter(claudeAsk) };
-  const briefOf = bookBrief ?? (async (c, o) => {
+  const signed = bookBrief ?? (async (c, o) => {
     const f = await records.get('social-facts', `${c}/${o}`);
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);
     return { business: f.brief.business, sector: f.brief.sector,
       goals: f.brief.goals, tone: f.brief.tone,
-      ...(f.brief.mustNotSay ? { mustNotSay: f.brief.mustNotSay } : {}) };
+      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer']
+        .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
+  const briefOf = async (c, o) => briefWithBrand(records, c, o,
+    await signed(c, o));
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
     // client memory is on for every real order (rule 4vy)

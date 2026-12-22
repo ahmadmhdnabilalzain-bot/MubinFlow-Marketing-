@@ -74,3 +74,9 @@ test('outside a piece of an order nothing is lifted', () => {
   const r = rig();
   assert.equal(claimGeneration(r.cfg, { kind: 'social' }, r.dir), null);
 });
+
+test('planted: another working folder does not spend the lift again', () => {
+  const r = rig();
+  assert.ok(r.ask());
+  assert.equal(r.ask({ runsDir: path.join(r.dir, 'elsewhere') }), null);
+});

@@ -35,6 +35,16 @@ if (['comment', 'script-edit'].includes(verb) && !text) {
   usage(`${verb} needs ${verb === 'comment' ? 'words' : 'a file'}`);
 }
 
+// two runs at once would each pay for the same piece
+if (verb === 'next') {
+  const lock = path.join(home, 'work', 'next.lock');
+  fs.mkdirSync(path.dirname(lock), { recursive: true });
+  try { fs.writeFileSync(lock, `${process.pid}`, { flag: 'wx' }); } catch {
+    usage(`another run is already running (delete ${lock} if it died)`);
+  }
+  process.on('exit', () => fs.rmSync(lock, { force: true }));
+}
+
 const records = fileRecords(path.join(home, 'records'));
 await openOwnOrder(records);
 const run = await openRun({ records, folder: path.join(home, 'work'),

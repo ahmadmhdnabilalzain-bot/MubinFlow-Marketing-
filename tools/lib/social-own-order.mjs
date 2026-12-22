@@ -43,6 +43,14 @@ function signedSource() {
   return { order, body: doc.body };
 }
 
+/** What our product does, in the signed brief's own words. */
+function offerOf(body) {
+  const said = new RegExp(`${OWN.business} \\(live; ([^;)]+)`)
+    .exec(body.snapshot?.business ?? '')?.[1];
+  if (!said) throw new Error('the signed brief does not say our offer');
+  return { offer: `${OWN.business} ${said}` };
+}
+
 /** Opens the order in `records` through the flow's own doors. */
 export async function openOwnOrder(records) {
   const ws = await import(
@@ -53,7 +61,7 @@ export async function openOwnOrder(records) {
   const { client, order: id, business, goals, count, perPeriod } = OWN;
   await ws.openSocialOrder(records, { client, order: id, business, count,
     perPeriod, oneByOne: true, ownOrder: true, regulated: false });
-  const from = briefOfBody(body, client);
+  const from = { ...briefOfBody(body, client), ...offerOf(body) };
   await ws.confirmSocialBrief(records, client, id, { ...from, business,
     goals, days: [] });
   await records.put('social-brand', `${client}/${id}`,

@@ -27,9 +27,12 @@ function asked(n, at, firstDay, mix, one) {
 function earlierLines(k, c, o, n) {
   const said = [];
   for (let i = 1; i <= n; i++) {
-    const caption = k.saidBefore(c, o, `p${i}`)?.caption?.en;
+    const was = k.saidBefore(c, o, `p${i}`);
+    const caption = was?.caption?.en;
+    const head = was?.design?.copy?.en?.headline;
     if (caption) said.push(`Piece ${i} of this set said: ${
-      JSON.stringify(caption)}. Keep its one idea, from a new angle.`);
+      JSON.stringify(caption)}${head ? `, under the headline ${
+      JSON.stringify(head)}` : ''}. Keep its one idea, from a new angle.`);
   }
   return said;
 }

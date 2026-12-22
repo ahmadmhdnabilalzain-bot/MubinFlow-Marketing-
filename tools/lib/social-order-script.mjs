@@ -16,24 +16,51 @@ import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
 
+// the keys of a motion ask whose value is a way of drawing, not a word
+const LOOK = new Set(['lang', 'build', 'family', 'component', 'source',
+  'sources', 'plate', 'style', 'colour', 'color', 'align', 'ease', 'mode',
+  'anchor', 'position', 'direction', 'shape', 'fit', 'grade', 'side']);
+// the keys whose figure is drawn, and so is a word of the script
+const FIGURE = new Set(['to', 'from', 'values', 'figure', 'value']);
+
+/** Every word a motion ask draws or speaks, in order. A key not known
+ * to be a look is shown: an extra line costs less than a hidden one. */
+function wordsOf(v, key = '') {
+  if (typeof v === 'string') return LOOK.has(key) || !v.trim()
+    ? [] : [v.replace(/\s+/g, ' ').trim()];
+  if (typeof v === 'number') return FIGURE.has(key) ? [String(v)] : [];
+  if (!v || typeof v !== 'object') return [];
+  if (Array.isArray(v)) return v.flatMap((x) => wordsOf(x, key));
+  return Object.entries(v).flatMap(([k, x]) => wordsOf(x, k));
+}
+
+/** A film's shots, or the beats of one written as a `script`. */
+const takes = (film) => film.shots ?? (film.script ?? []).map((b) =>
+  typeof b === 'string' ? { scene: b } : b);
+
+function filmLines(film) {
+  const shots = takes(film);
+  const long = film.seconds ?? shots.reduce((n, s) =>
+    n + (s.seconds ?? 0), 0);
+  return [`Length: ${long} seconds`, ...shots.flatMap((s, i) => [
+    `Shot ${i + 1}${s.seconds ? ` (${s.seconds} seconds)` : ''}: ${s.scene}`,
+    `Voice: ${none(s.line)}`, `On-screen text: ${none(s.text)}`]),
+  ...(film.dub ? [`Dubbed into: ${film.dub}`] : [])];
+}
+
+function motionLines(m) {
+  const { family, component, ...rest } = m;
+  const words = wordsOf(rest);
+  return ['Length: set by the motion template',
+    `Scene: ${component ?? 'motion'} (${family ?? 'motion'})`,
+    'Voice: none', ...(words.length ? words : ['none']).map(
+      (w) => `On-screen text: ${w}`)];
+}
+
 /** The script a client reads and may edit, from a written video: the
- * length, then each shot's scene, voice line and on-screen text. */
+ * length, then each scene, voice line and on-screen text. */
 export function scriptOf(w) {
-  const lines = [];
-  if (w.film) {
-    const shots = w.film.shots ?? [];
-    lines.push(`Length: ${shots.reduce((n, s) => n + (s.seconds ?? 0),
-      0)} seconds`);
-    shots.forEach((s, i) => lines.push(
-      `Shot ${i + 1} (${s.seconds} seconds): ${s.scene}`,
-      `Voice: ${none(s.line)}`, `On-screen text: ${none(s.text)}`));
-  } else {
-    const m = w.motion ?? {};
-    lines.push('Length: set by the motion template',
-      `Scene: ${m.component ?? 'motion'} (${m.family ?? 'motion'})`,
-      'Voice: none',
-      `On-screen text: ${none(m.props?.text?.text)}`);
-  }
+  const lines = w.film ? filmLines(w.film) : motionLines(w.motion ?? {});
   if (w.shape) lines.push(`Shape: ${w.shape}`);
   const text = lines.join('\n');
   return { en: text, ar: text };
