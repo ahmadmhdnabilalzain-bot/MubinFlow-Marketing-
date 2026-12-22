@@ -5,7 +5,8 @@ import test from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { designPass, lookedAt, lookFaults, shoot } from './lib/site-build/look.mjs';
+import { designPass, lookedAt, lookFaults, shoot }
+  from './lib/site-build/look.mjs';
 
 const page = (key) => ({ key, name: key, purpose: 'p', action: 'a',
   files: { en: `en/${key}.html`, ar: `ar/${key}.html` },
