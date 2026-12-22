@@ -16,8 +16,9 @@ own (its value); the part that uses it is "not connected" without it.
 
 - `MARKETING_SECRETS_KEY`: master key that seals clients' tokens. Without it:
   tokens stay in one process and are lost at a restart.
-- `MARKETING_ORDERS_DIR`: folder of the order files (absolute path). Without
-  it: no website order moves; no reminder or close runs.
+- `MARKETING_ORDERS_DIR`: folder of the order files (absolute path); with
+  staging on, the web app needs it too. Without it: no website order moves; no
+  reminder or close runs.
 - `MF_JOBS_ROOT`: folder of the jobs, where model calls are metered. Without
   it: no website maker or model door is connected.
 
@@ -107,8 +108,9 @@ own (its value); the part that uses it is "not connected" without it.
   it: staging waits.
 - `MARKETING_SITE_MAIL_SENDING`: `on`: the owner lets live contact forms send.
   Without it: a site with a form does not go live.
-- `SITE_FORM_INBOX`: mailbox of a built site's contact form. Without it: a
-  site with a form does not go live.
+- `SITE_FORM_INBOX`: mailbox of a built site's contact form; with staging on,
+  the web app needs it as the runner has it. Without it: a site with a form
+  does not go live.
 - `MARKETING_SITE_CHROMIUM`: Chromium of the site checks. Without it:
   Playwright's own.
 - `MARKETING_STUDIO_CHROMIUM`: Chromium of the studio. Without it:
