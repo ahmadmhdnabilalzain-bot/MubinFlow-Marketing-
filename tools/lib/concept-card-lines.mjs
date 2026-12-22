@@ -49,12 +49,16 @@ const readJson = (f) => {
   }
 };
 
-/** The lines of an order's card concept, from what it holds on file. */
-export function orderCardLines(order) {
+const briefOf = (order) => {
   const record = list(order.records).findLast((r) => r.artifact
     === 'client-brief' && r.files?.[0]);
+  return (record ? readJson(record.files[0]).body : null) ?? {};
+};
+
+/** The lines of an order's card concept, from what it holds on file. */
+export function orderCardLines(order) {
   const intake = order.intake?.file ? readJson(order.intake.file) : {};
-  return cardLines({ brief: record ? readJson(record.files[0]).body : {},
+  return cardLines({ brief: briefOf(order),
     deliverables: list(intake.deliverables?.list),
     products: list(suiteRecordOf(order)?.live),
     menu: list(cardPickOf(order)?.fixes?.menu),
@@ -71,17 +75,33 @@ export function withCardLines(layout, lines) {
   return [...kept.slice(0, cut), ...lines, ...kept.slice(cut)];
 }
 
+/** Whether a screen of this order holds demo data: a registered screen
+ * says so, or the signed brief's inventory says it of the screenshots. */
+export function demoScreens(order, brief) {
+  if (list(order.screenAssets).some((a) => a.demo === true)) return true;
+  return list(brief?.brandAndAssets?.inventoryResultPerAsset).some((a) =>
+    /screenshot|screen/i.test(a.asset) && /demo data/i.test(a.finding));
+}
+
 /** The two words of the first screen, as every whole page states them
- * (concept-expand's rules), added only when the card says nothing. */
-const WORDS = [[/\w+ mark\b/, 'A Live mark on each live product.'],
-  [/label .+? beside/, 'The label Example: demo with fictional data '
-    + 'beside demo screens.']];
+ * (concept-expand's rules): the Live mark only when the signed record
+ * has a live product (4qa), the label only for screens with demo data;
+ * each added only when the card says nothing. */
+const WORDS = [['live', /\w+ mark\b/, 'A Live mark on each live product.'],
+  ['demo', /label .+? beside/, 'The label Example: demo with fictional '
+    + 'data beside demo screens.']];
 const HERO_MAX = 400;
 
-export function withCardWords(hero) {
+export function withCardWords(hero, has) {
   const text = String(hero ?? '');
-  const add = WORDS.filter(([re]) => !re.test(text)).map(([, w]) => w);
+  const add = WORDS.filter(([k, re]) => has[k] && !re.test(text))
+    .map(([, , w]) => w);
   if (!add.length) return text;
   const tail = ` ${add.join(' ')}`;
   return `${text.slice(0, HERO_MAX - tail.length).trim()}${tail}`;
 }
+
+/** What an order holds that the two words speak of. */
+export const orderWords = (order) => ({
+  live: list(suiteRecordOf(order)?.live).length > 0,
+  demo: demoScreens(order, briefOf(order)) });

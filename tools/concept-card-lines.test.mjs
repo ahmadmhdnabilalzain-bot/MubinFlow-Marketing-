@@ -3,7 +3,7 @@
 // them, never a model.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cardLines, withCardLines, withCardWords }
+import { cardLines, demoScreens, withCardLines, withCardWords }
   from './lib/concept-card-lines.mjs';
 import { englishOfScreen } from './lib/site-first-screen.mjs';
 
@@ -50,15 +50,36 @@ test('the maker\'s own versions of the lines are replaced', () => {
   assert.deepEqual(got, ['Header', ...lines, 'Footer: x']);
 });
 
-test('the Live mark and demo label are stated when the card is silent',
-  () => {
-    const bare = 'x'.repeat(400);
-    const hero = withCardWords(bare);
-    assert.ok(hero.length <= 400);
-    const got = englishOfScreen({ ...concept(of(['Home'])),
-      heroTreatment: hero });
-    assert.equal(got.liveMark, 'Live');
-    assert.equal(got.demoLabel, 'Example: demo with fictional data');
-    const own = 'A blue Open mark; label Sample beside it.';
-    assert.equal(withCardWords(own), own);
-  });
+test('the words are stated only for what the order holds', () => {
+  const bare = 'x'.repeat(400);
+  const both = withCardWords(bare, { live: true, demo: true });
+  assert.ok(both.length <= 400);
+  assert.match(both, /Live mark/);
+  assert.match(both, /label Example: demo with fictional data beside/);
+  const noDemo = withCardWords('Plates.', { live: true, demo: false });
+  assert.doesNotMatch(noDemo, /demo/);
+  const got = englishOfScreen({ ...concept(of(['Home'])),
+    heroTreatment: noDemo });
+  assert.equal(got.liveMark, 'Live');
+  assert.equal(got.demoLabel, null);
+  assert.equal(withCardWords('Plates.', { live: false, demo: false }),
+    'Plates.');
+});
+
+test('demo data is what the brief or a registered screen says', () => {
+  const inventory = (finding) => ({ brandAndAssets: {
+    inventoryResultPerAsset: [{ asset: 'App screenshots', finding }] } });
+  assert.ok(demoScreens({}, inventory('Eight files; fictional demo data.')));
+  assert.ok(demoScreens({ screenAssets: [{ demo: true }] }, {}));
+  assert.ok(!demoScreens({}, inventory('Photos of the dining room.')));
+  assert.ok(!demoScreens({}, {}));
+});
+
+test('a menu item keeps its whole words', () => {
+  const read = (items) => englishOfScreen({ ...concept([
+    `Menu leads: ${items}`, ...of([]).filter((l) =>
+      l.startsWith('Closing'))]) }).menu;
+  assert.deepEqual(read('About us; Our work'), ['About us', 'Our work']);
+  assert.deepEqual(read('Home; Products to the Home row; Marketing page'),
+    ['Home', 'Products', 'Marketing']);
+});

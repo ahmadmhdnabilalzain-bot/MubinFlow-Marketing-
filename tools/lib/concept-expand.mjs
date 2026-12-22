@@ -7,8 +7,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { cardPickOf, cardPictureProblems } from './card-pick.mjs';
-import { orderCardLines, withCardLines, withCardWords }
-  from './concept-card-lines.mjs';
+import {
+  orderCardLines, orderWords, withCardLines, withCardWords,
+} from './concept-card-lines.mjs';
 import { screenIdsOf } from './card-preview.mjs';
 import { screenAssetsOf } from './preview-screens.mjs';
 import { WRITTEN_MIN } from './step-loop.mjs';
@@ -78,7 +79,8 @@ export function cardConcept(order, card, brand, rule) {
   const draft = { id: card.id, statement: 'S1', status: 'approved',
     headline: cut(card.headline, 200), message: cut(card.lead, 200),
     leadBelief: cut(belief, 200), centralIdea: cut(card.idea, 300),
-    heroTreatment: withCardWords(cut(card.firstScreen, 400)),
+    heroTreatment: withCardWords(cut(card.firstScreen, 400),
+      orderWords(order)),
     lookAndFeel: cut(card.look, 400), motion: cut(card.motion, 400),
     sectorPattern: card.sectorPattern.split(':')[0].trim(),
     screenIds: screensFor(order, card),
@@ -94,7 +96,7 @@ export function sealCardLines(order, body) {
   const lines = orderCardLines(order);
   for (const c of list(body?.landingConcepts)) {
     c.layout = withCardLines(c.layout, lines);
-    c.heroTreatment = withCardWords(c.heroTreatment);
+    c.heroTreatment = withCardWords(c.heroTreatment, orderWords(order));
   }
 }
 
