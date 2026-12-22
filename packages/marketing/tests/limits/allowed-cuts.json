@@ -1,13 +1,13 @@
 {
  "reasons": {
-  "d": "error or log text from a system or provider, not the words of a client or agent",
-  "s": "picks a fixed number of items or a short quote naming one; nothing is lost",
+  "d": "system or provider error text, not client or agent words",
+  "s": "picks a set number of items or a short naming quote",
   "i": "an identifier, slug or code",
-  "m": "above the maximum of the platform, provider or record that receives it",
-  "p": "what an agent is shown of a source it can read whole with its own tools",
-  "t": "told: the text says it was shortened, or the whole is kept beside it",
-  "v": "a short title or preview on screen; the whole is one step away",
-  "x": "a model answer quoted back in a repair ask; the whole is on the run"
+  "m": "above the maximum of what receives it",
+  "p": "part of a source the agent can read whole with a tool",
+  "t": "told: says it was shortened, or the whole is kept",
+  "v": "a title or preview; the whole is one step away",
+  "x": "a model answer quoted back for repair; whole on the run"
  },
  "files": {
   "apps/web/src/app/client/job/[job]/actions.ts": [2, "d"],
@@ -88,7 +88,8 @@
   "packages/marketing/src/marketing/services/toolhost-reading.ts": [1, "p"],
   "packages/marketing/src/marketing/services/toolhost-recommend.ts": [1, "d"],
   "packages/marketing/src/marketing/services/toolhost-render.ts": [1, "d"],
-  "packages/marketing/src/marketing/services/toolhost-report-social.ts": [1, "d"],
+  "packages/marketing/src/marketing/services/toolhost-report-social.ts":
+    [1, "d"],
   "packages/marketing/src/marketing/services/toolhost-shape.ts": [1, "d"],
   "packages/marketing/src/marketing/services/toolhost-site.ts": [1, "d"],
   "packages/marketing/src/marketing/services/toolhost-speed.ts": [1, "d"],
