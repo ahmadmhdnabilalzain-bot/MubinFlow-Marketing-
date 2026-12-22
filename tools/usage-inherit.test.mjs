@@ -2,7 +2,11 @@
 // order id; a call for another job keeps none of them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { usageContext, withUsage } from './lib/usage.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { capRefusal, setCap, usageContext, withUsage } from
+  './lib/usage.mjs';
 
 const outer = { job: 'INT-a', root: '/jobs', service: 'social-content',
   order: 'order-a', step: 'outer', role: 'copywriter' };
@@ -30,3 +34,17 @@ test('another job inherits nothing', () => {
   assert.equal(got.root, process.env.MF_JOBS_ROOT);
   assert.notEqual(got.order, 'order-a');
 });
+
+test('no money limit: the leftover cap goes, the film is not refused',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cap-'));
+    const spend = { cap: 'none', until: 'order-finished', by: 'owner',
+      said: 'dont put limits on cost' };
+    const ctx = { job: 'INT-a', step: 's', role: 'r', dir };
+    setCap(dir, 0.01);
+    assert.match(capRefusal({ ...ctx, spend }, 'fal', 5), /cap is USD/);
+    setCap(dir, null);
+    assert.equal(capRefusal({ ...ctx, spend }, 'fal', 5), null);
+    // with no rule of the owner's a missing cap still refuses
+    assert.match(capRefusal(ctx, 'fal', 5), /holds no cap/);
+  });

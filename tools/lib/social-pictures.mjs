@@ -122,6 +122,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     };
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
+      planCheck: d.planCheck,
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
     { config: d.config,

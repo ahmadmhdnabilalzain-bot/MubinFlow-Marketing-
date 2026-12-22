@@ -57,7 +57,7 @@ export class UsageRefusal extends Error {
 export const lastRefusal = () => refusal;
 
 /** What a call inside a job keeps from the call around it. */
-const JOB_KEYS = ["root", "dir", "service", "order"];
+const JOB_KEYS = ["root", "dir", "service", "order", "spend"];
 
 /** Runs `fn` with a caller: { job, step, role, root?, dir? }. A call made
  * inside the same job inherits where its records are, its service and
@@ -233,6 +233,13 @@ export const noCapRule = (sp) => sp?.cap === "none"
   && sp.until === "order-finished"
   && [sp.by, sp.said].every((v) => typeof v === "string"
     && v.trim().length > 0);
+
+/** Sets a job's cap, or takes it away where the owner's no-cap rule
+ * stands (`capUsd` null): a cap left behind would still refuse. */
+export function setCap(dir, capUsd) {
+  if (capUsd === null) fs.rmSync(path.join(dir, CAP_FILE), { force: true });
+  else writeCap(dir, capUsd);
+}
 
 /** The cap a job is held to: cap.json, else a number the order's spend
  * rule gives; null when none (a no-cap rule is not a cap). */

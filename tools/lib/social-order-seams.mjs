@@ -12,7 +12,7 @@ import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
-import { withUsage, writeCap, ORDER_ID, writeOrderId }
+import { withUsage, setCap, ORDER_ID, writeOrderId }
   from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { attachFile, filesText } from './social-motion-files.mjs';
@@ -62,7 +62,7 @@ const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
 export function socialSeams({ agents: given, briefOf: plainBrief, base,
-  platform, job, jobsRoot, capUsd = 3, catalogue, motion = REAL,
+  platform, job, jobsRoot, capUsd = 3, spend, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
@@ -83,7 +83,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     return more ? `${catalogue ?? ''}${more}` : catalogue;
   };
   const door = async (step, role, c, o, fn) => {
-    writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
+    setCap(jobDir(jobsRoot, jobOf(o)), capUsd);
     if (ORDER_ID.test(o)) {
       writeOrderId(jobDir(jobsRoot, jobOf(o)), o, 'social-content');
     }
@@ -253,7 +253,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // names the job's folder, service and order without being told
   const asJob = (seams) => Object.fromEntries(Object.entries(seams)
     .map(([k, f]) => [k, (c, o, ...a) => withUsage({ job: jobOf(o),
-      order: o, service: 'social-content', root: jobsRoot },
+      order: o, service: 'social-content', root: jobsRoot, spend },
     () => f(c, o, ...a))]));
   return asJob({
     ...script,

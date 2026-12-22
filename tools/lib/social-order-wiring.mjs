@@ -37,7 +37,7 @@ export async function briefWithBrand(records, c, o, brief) {
  * a studio proof reach a held family. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
-  motion, pictures, describe, genPorts, capUsd, proof, draw, trial,
+  motion, pictures, describe, genPorts, capUsd, spend, proof, draw, trial,
   peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
   designer = given ? undefined : designerAgent(claudeAsk) }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
@@ -77,7 +77,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     ...(standIns === undefined ? {} : { standIns }),
     ...(arabicGate ? { arabicGate } : {}),
     ...(genPorts ? { genPorts } : {}),
-    ...(capUsd ? { capUsd } : {}),
+    ...(capUsd === undefined ? {} : { capUsd, spend }),
     // the design step (cap map group social-static): the client's brand
     // and earlier per-ad results come from the host's records; `proof`
     // is the studio's flag for held families, set by code, never by a

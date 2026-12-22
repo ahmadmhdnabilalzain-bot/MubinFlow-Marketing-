@@ -150,6 +150,8 @@ export function spendRefusal(film, budget, voiceSeconds) {
   if (e.seconds > LIMITS.totalSeconds) return [`the film is ${e.seconds} s`
     + ` once the spoken shot is fitted to its voice; ${LIMITS.totalSeconds}`
     + ' s is the limit'];
+  // the owner's no-cap rule (4ys): the spend is recorded, never held
+  if (budget?.noLimit === true) return [];
   const cap = budget?.capUsd;
   if (typeof cap !== 'number') return ['the order holds no spend cap, so '
     + 'the film\'s spend cannot be checked and nothing is made'];
