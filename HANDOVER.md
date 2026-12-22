@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T16:56Z (lead)
+Updated: 2026-12-22T18:25Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zc).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zh).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,10 +25,19 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 16:56Z)
+## Current state (22 December, 18:25Z)
+
+- The owner refused the first carousel: it was not written for the buyer.
+  4zd to 4zh hold his positioning (sell complete systems per sector,
+  never modules; Marketing is one manager with our app in place of a
+  team). Built by: claude/w-social-buyer (writer, buyer's check, new
+  carousel), claude/w-positioning (questions, research, every service),
+  claude/w-comments (a comment mends, is remembered, teaches; a campaign
+  direction is picked first), claude/w-motion-story (film form). Two more
+  lines are filed for the site: less paperwork, and one manager.
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4zc.
+LEDGER 4xy to 4zh.
 
 - Own site (order mubinflow-ae-site): the whole-site build passed every
   gate of the flow at 16:50Z (jobs/mubinflow-ae-site/build). Nothing
@@ -38,7 +47,8 @@ LEDGER 4xy to 4zc.
   paragraph said twice on the home page, one picture twice on Marketing,
   About's two screens) with the reviewer's findings on those pages;
   claude/w-site-frame mends the legal pages, 404, form, menu, product
-  names, footer and share pictures. Then join both, build again (seat answers are cached,
+  names, footer and share pictures. Then join both, build again (seat
+  answers are cached,
   so it is free), look, and tell the owner. The command: `node --import
   tsx tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
   (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below).
@@ -54,7 +64,8 @@ LEDGER 4xy to 4zc.
   shown to the owner at 15:20Z and waits for approve or comment:
   `node --import tsx tools/social-order-run.mjs approve p1`. `redraw p1`
   draws it again free. p2 (motion) was one line on one template:
-  claude/w-motion-story makes it a story of several beats; its script is then written again
+  claude/w-motion-story makes it a story of several beats; its script
+  is then written again
   before the owner sees it (4xa). The Marketing set
   waits for its app.
 - Limits that make no sense are removed (4za): claude/w-limits-1 and

@@ -25,11 +25,21 @@ export const nameLines = (name) => {
   return parts ? `<span dir="ltr">${parts}</span>` : esc(name);
 };
 
-// whole elements whose text takes no markup of ours. A question's summary
-// is a flex row, where a span would become a column of its own.
-const KEEP = '<(script|style|title|option|textarea|summary)\\b'
-  + '[\\s\\S]*?</\\2>';
+// whole elements whose text takes no markup of ours. A summary is a flex
+// row, where a span would become a column of its own, unless its words
+// already stand in one box (".q").
+const KEEP = '<(script|style|title|option|textarea|summary(?!><span '
+  + 'class="q">))\\b[\\s\\S]*?</\\2>';
 const TOKEN = new RegExp(`(${KEEP})|(<[^>]*>)|([^<]+)`, 'g');
+
+const HELD = new RegExp('<span class="nm"(?: dir="ltr")?><span>'
+  + '((?:[^<]|</?bdi>)*)</span> <span>((?:[^<]|</?bdi>)*)</span></span>',
+'g');
+
+/** A page with its held names as plain words again, so whatever reads a
+ * page's text reads one name, with no space put before what follows. */
+export const unheld = (html) => String(html).replace(HELD,
+  (all, a, b) => `${a} ${b}`.replace(/<\/?bdi>/g, ''));
 
 /** The same rule in running text and button labels; tags untouched. */
 export function keepNames(html, names) {

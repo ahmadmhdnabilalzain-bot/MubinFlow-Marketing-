@@ -1,10 +1,12 @@
 // Writing the month and making one piece of it (LEDGER 4wm, 4wr). The
 // month writer serves the whole set, the script-first plan and the
 // one-at-a-time order; `k` holds the doors of social-order-seams.mjs.
+import { withoutScreens } from './social-layout-screens.mjs';
 import path from 'node:path';
 import { inParallel } from './parallel.mjs';
 import { PARALLEL } from './social-order-form.mjs';
 import { gateCopy, postingDays } from './social-order-text.mjs';
+import { languagesOf } from './social-languages.mjs';
 import { seedLines, winnersOf } from './social-winners.mjs';
 import { peopleFrames } from './social-order-design.mjs';
 import { jobDir } from './social-pictures.mjs';
@@ -30,8 +32,9 @@ function earlierLines(k, c, o, n) {
   const said = [];
   for (let i = 1; i <= n; i++) {
     const was = k.saidBefore(c, o, `p${i}`);
-    const caption = was?.caption?.en;
-    const head = was?.design?.copy?.en?.headline;
+    const caption = was?.caption?.en ?? was?.caption?.ar;
+    const head = (was?.design?.copy?.en
+      ?? was?.design?.copy?.ar)?.headline;
     const idea = was?.campaign?.idea;
     if (idea) said.push(`The campaign idea, already chosen: ${
       JSON.stringify(idea)}. Every piece carries it.`);
@@ -64,14 +67,16 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   // one piece at a time, a run that stopped later keeps its words
   const ws = one ? await keptAnswer(path.join(jobDir(k.jobsRoot,
     k.jobOf(o)), 'words', `${c}-${o}-p${one.n + 1}.json`),
-  { brief, days, forms, seeds, platform: k.platform }, ask) : await ask();
+  { brief: withoutScreens(brief), days, forms, seeds,
+    platform: k.platform }, ask) : await ask();
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => k.tagged(c, o, await k.designed(c, o,
-      await k.vetted(c, o, await k.fresh(c, o, gateCopy(w0),
+      await k.vetted(c, o, await k.fresh(c, o, gateCopy(w0, languagesOf(brief)),
         `p${(one?.n ?? i) + 1}`)))));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
-  const people = await peopleFrames({ ws: made, business: b.business,
+  // (one piece alone makes its own, from the same invented person)
+  const people = one ? {} : await peopleFrames({ ws: made, business: b.business,
     order: o, job: k.jobOf(o), dir: jobDir(k.jobsRoot, k.jobOf(o)),
     door: k.peopleDoor });
   return { made, people, win };
@@ -83,6 +88,13 @@ export function kindFault(p) {
   const why = p.design?.skipped?.join('; ') ?? 'no design.slides';
   return `the carousel was not made as slides: ${why}`;
 }
+
+/** The senior review, a repair and a change of a piece are its making
+ * too: the owner's lift for that piece reaches what they make anew. */
+export const ofItsPiece = (seams, forPiece) => ({ ...seams,
+  ...Object.fromEntries(['senior', 'repair', 'revise'].map((k) => [k,
+    (c, o, p, ...rest) => forPiece(o, p.id,
+      () => seams[k](c, o, p, ...rest))])) });
 
 /** Piece `n` (from 0) of the month, alone, fed by the comments. */
 export const nextSeam = (writeMonth, whole, forPiece) => ({

@@ -19,6 +19,8 @@ export type FactsRecord = SocialFacts & { client: string; order: string;
     at: string };
   /** The brief the client confirmed (read back to them first). */
   brief?: { business: string; sector: string; goals: string;
+    /** Asked by the brief; none means English alone (4yz). */
+    languages?: ("en" | "ar")[];
     tone: string; days: string[]; mustNotSay?: string[];
     claimRules?: string[]; offer?: string;
     /** Audience, pain, offers and filed proof, each with its source. */

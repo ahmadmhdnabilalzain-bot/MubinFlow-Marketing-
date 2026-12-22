@@ -23,9 +23,12 @@ export async function fileWording(file, change, gate) {
   if (faults.length) return { ok: false, faults };
   const next = withWording(copy, { wording: [change] });
   // Arabic that stays as it was has been approved already
-  const said = change.from.ar === change.to.ar ? { approved: true, models: [] }
-    : await gate(sentencesWith(next, change.to.ar).map((ar, i) => ({
-      id: `client-wording-${i + 1}`, ar, en: change.to.en })));
+  const kept = change.from.ar === change.to.ar;
+  const lines = sentencesWith(next, change.to.ar).map((ar, i) => ({
+    id: `client-wording-${i + 1}`, ar, en: change.to.en }));
+  if (!kept && !lines.length) return { ok: false, faults: ['ar: the new '
+    + 'line is nowhere to be read, so nobody can approve it'] };
+  const said = kept ? { approved: true, models: [] } : await gate(lines);
   if (!said.approved) return { ok: false, faults: ['the Arabic editor did '
     + `not approve the new line: ${said.heldBecause ?? 'no reason given'}`] };
   const { from, to, by, said: words } = change;

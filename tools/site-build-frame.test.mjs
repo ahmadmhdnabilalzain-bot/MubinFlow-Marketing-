@@ -10,9 +10,9 @@ import { launchQa } from './lib/site-qa.mjs';
 import { legalPageBody } from './lib/site-build/pages/legal-page.mjs';
 import { headedFaq } from './lib/site-build/pages/index.mjs';
 import { withMenu } from './lib/site-build/menu.mjs';
-import { nameLines } from './lib/site-build/names.mjs';
+import { keepNames, nameLines, unheld } from './lib/site-build/names.mjs';
 import { notFoundPage } from './lib/site-build/not-found.mjs';
-import { CARD, cardFile, drawCards, shareOf }
+import { CARD, cardFile, cardHtml, drawCards, screenOf, shareOf }
   from './lib/site-build/share.mjs';
 import { headTags } from './lib/site-layer.mjs';
 import { answerBlockFaults } from './lib/answer-block-gate.mjs';
@@ -104,6 +104,15 @@ test('a product name moves whole, else breaks after its dash', async () => {
   }
 });
 
+test('a name in a question is held, and reads back as written', () => {
+  const html = `<summary><span class="q">About ${NAME}?</span></summary>`;
+  const held = keepNames(html, [NAME]);
+  assert.match(held, /class="nm"/);
+  assert.equal(unheld(held), html);
+  assert.equal(keepNames(`<summary>${NAME}</summary>`, [NAME]),
+    `<summary>${NAME}</summary>`);
+});
+
 const MENU = '<header class="top"><div class="wrap"><button type="button" '
   + 'class="menu" popovertarget="site-menu">Menu</button>\n<nav class="nav" '
   + 'id="site-menu" popover aria-label="Pages">\n<a href="/p.html#far">'
@@ -164,15 +173,46 @@ test('the 404 page is the site\'s own, naming both ways home', () => {
   const html = notFoundPage(ctx404());
   assert.match(html, /<header class="top">[\s\S]*<footer class="foot">/);
   assert.match(html, /<h1>This page is not here<\/h1>/);
-  const ar = /<div class="nf-say" lang="ar" dir="rtl">[\s\S]*?<\/div>\n<\/div>/
+  const ar = /<div class="nf-say[^"]*" lang="ar"[\s\S]*?<\/div>\n<\/div>/
     .exec(html)[0];
   for (const [href, name] of [['/ar/home.html', 'الرئيسية'],
     ['/ar/contact.html', 'تواصلوا معنا']]) {
     assert.ok(ar.includes(`href="${href}">${name}</a>`), name);
   }
-  // no approved Arabic sentence: none shown, and no English in its place
-  assert.doesNotMatch(ar, /<h2>|<p>/);
+  // no approved Arabic sentence: none shown, and no English in its place,
+  // and the two links stand as a quiet row, not an empty column
+  assert.doesNotMatch(ar, /<h2>|<p>|class="btn/);
+  assert.match(html, /<div class="nf-say nf-quiet" lang="ar"/);
   assert.match(html, />Contact us<\/a>/);
+  const approved = ctx404();
+  approved.words.ar.notFoundTitle = 'هذه الصفحة غير موجودة';
+  const two = notFoundPage(approved);
+  assert.match(two, /<h2>هذه الصفحة/);
+  assert.doesNotMatch(two, /class="nf-say nf-quiet"/);
+});
+
+test('a phone button never takes three lines', async () => {
+  const labels = { en: `Book a ${NAME} demo`,
+    ar: `احجزوا عرضًا توضيحيًا لنظام ${NAME}` };
+  const system = '.btn{padding-inline:24px;font-size:1.125rem}';
+  for (const [lang, label] of Object.entries(labels)) {
+    const link = keepNames(`<a class="btn" href="#">${label}</a>`, [NAME]);
+    const html = doc(`<div style="margin:0 20px;display:grid">${link}</div>`,
+      read('base.css') + system, lang);
+    for (const width of [360, 390]) {
+      const tab = await open(html, width);
+      const lines = await tab.evaluate(() => {
+        const a = document.querySelector('a');
+        const r = document.createRange();
+        r.selectNodeContents(a);
+        return new Set([...r.getClientRects()].filter((x) => x.width > 1)
+          .map((x) => Math.round((x.top + x.height / 2) / 10))).size;
+      });
+      const most = lang === 'en' && width === 390 ? 1 : 2;
+      assert.ok(lines <= most, `${lang} ${width}: ${lines} lines`);
+      await tab.context().close();
+    }
+  }
 });
 
 test('a product\'s questions stand under a heading where approved', () => {
@@ -211,4 +251,19 @@ test('each page and language gets its own designed card', async () => {
     assert.match(tags, /og:image:width" content="1200"/);
     assert.match(tags, /og:image:alt" content="Brand: /);
   }
+});
+
+test('a page that shows no screen of its own borrows none', () => {
+  const ctx = { ...ctx404(), screens: { one: { src: 'assets/one.png' } } };
+  ctx.first.groups = [{ product: { en: 'B - Thing' }, screens: ['one'] }];
+  const [home, contact] = ctx.pages;
+  const legal = { ...contact, key: 'privacy', legal: true };
+  assert.equal(screenOf(home, 'en', ctx).src, 'assets/one.png');
+  for (const page of [legal, contact]) {
+    assert.equal(screenOf(page, 'en', ctx), null, page.key);
+  }
+  const card = cardHtml({ ...legal, doc: { en: { lead: [
+    { k: 'h1', t: 'Privacy policy' }] } } }, 'en', ctx, []);
+  assert.match(card, /<body class="type">/);
+  assert.doesNotMatch(card, /class="shot"/);
 });

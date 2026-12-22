@@ -171,7 +171,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     const { media, fault } = await mediaOf(d, client, rec.contentOrder,
       p.platform, p.files);
     const tags = p.hashtags?.length ? `\n\n${p.hashtags.join(" ")}` : "";
-    const caption = `${p.caption.en}\n\n${p.caption.ar}${tags}`;
+    const words = [p.caption.en, p.caption.ar].filter(Boolean);
+    const caption = `${words.join("\n\n")}${tags}`;
     const fingerprint = fault && media.length < p.files.length
       ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
     out.push({ id: p.id, platform: p.platform as ContentPiece["platform"],

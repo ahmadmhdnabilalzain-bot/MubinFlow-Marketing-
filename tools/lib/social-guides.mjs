@@ -2,6 +2,8 @@
 // only the guides the asked forms and the order's goal need. Plain text
 // appended to the writer's task.
 import fs from 'node:fs';
+import { HOOK, IDEA } from './social-idea.mjs';
+import { languagesOf, namesOf } from './social-languages.mjs';
 
 const FILM_GUIDE = new URL('../../skills/social-media-manager/playbooks/'
   + 'generated-film-for-reels.md', import.meta.url);
@@ -18,12 +20,25 @@ const LAID = 'Our own designer lays the piece out from your words, '
   + 'wordmark is added to every frame, so a headline does not repeat the '
   + 'brand name unless the idea needs it there.';
 
-const CAROUSEL = 'For the carousel: kind "carousel" with `design` as '
+const PEOPLE = 'A scene may show a person: then set `design.people` to '
+  + '{"dress"}, one of smart-modest, casual-modest, abaya, kandura, '
+  + 'apron. They are invented, adult, never named or like anyone real; '
+  + 'their face may be seen, and a feeling on it carries the moment. ';
+
+const carousel = (langs) => 'For the carousel: kind "carousel" with '
+  + '`design` as '
   + '{"copy","slides"}. `copy` is the cover: a headline that makes the '
   + 'reader swipe. `slides` are the later frames, three to six, each '
-  + '{"en":{"headline","body"},"ar":{...}}: one point a frame, each '
-  + 'following from the one before, the last one closing the idea. Never '
-  + 'a list of features, never the same frame twice. ' + LAID;
+  + (langs.length > 1 ? '{"en":{"headline","body"},"ar":{...}}'
+    : `{"${langs[0]}":{"headline","body"}}`) + ': the next beat of the '
+  + 'same story, and the last one closes the idea. A slide may carry its '
+  + 'own `picture` beside its words, one more moment of the same scene '
+  + 'with the same people, place and light (it is made from the cover\'s '
+  + 'picture, so say only what changed): at least half of them do. The '
+  + 'rest show a product screen, only where it is the proof (its id '
+  + 'from `productScreens` in the slide\'s `screen`), or words alone. '
+  + 'Never a list of features, never the same frame twice. '
+  + PEOPLE + LAID;
 
 const STATIC = 'For the static post: kind "post" with `design` as '
   + '{"copy"}. One headline of a few words that carries the idea and '
@@ -31,12 +46,13 @@ const STATIC = 'For the static post: kind "post" with `design` as '
   + 'something the headline does not. The picture is one specific, '
   + 'art-directed moment (name the subject, the light, the lens and the '
   + 'calm space left for the words), never a laptop on a desk or a '
-  + 'skyline by habit. ' + LAID;
+  + 'skyline by habit. ' + PEOPLE + LAID;
 
-const MOTION = 'For the motion piece: kind "reel" with `motion`, no '
+const motion = (langs) => 'For the motion piece: kind "reel" with `motion`, no '
   + '`film`. Words in motion carry the idea: a hook readable in the '
   + 'first second, one turn, then the brand name. Use few words, large, '
-  + 'each held long enough to read in English and in Arabic. It takes the '
+  + `each held long enough to read in ${namesOf(langs, ' and in ')}. `
+  + 'It takes the '
   + 'same look as the still pieces: the client\'s ground, ink and one '
   + 'accent, large type, much empty space.';
 
@@ -66,12 +82,6 @@ const examples = (k) => 'How the craft looks in other trades (none is '
   + 'for this client; copy no line, subject or picture from them):\n- '
   + EXAMPLES[k].join('\n- ');
 
-const IDEA = 'Every piece carries `campaign`: {"idea", "because", '
-  + '"from"}: the one idea in a sentence, why it will be remembered by '
-  + 'this audience, and the brief field it grows from. Build it on the '
-  + 'audience, their pain and the offer in `facts`; say as proof only '
-  + 'what `facts.proof` holds, and when it holds none, claim none.';
-
 const COLOURS = 'The brief field `brandColours` holds the client\'s '
   + 'ground, ink and accent: the picture, the scenes and the design sit '
   + 'in that palette and light (name colours in words in a scene).';
@@ -94,21 +104,38 @@ const AWARENESS = 'The goal is brand awareness: find one idea people will '
 const MUST_NOT = 'The brief field `mustNotSay` is what the client has '
   + 'forbidden: none of it in any caption, picture, script or design.';
 
+// the film guide as an English order reads it: one language, no dub
+const englishOnly = (text) => text
+  .replace('"en" or "ar": the line is written in that language.',
+    '"en": the line is written in English.')
+  .replace('; each speaks English or Arabic.', '.')
+  .replace(/^- `dub`:.*\n(?: {2}.*\n)*/m, '');
+
+const filmGuide = (langs) => {
+  const text = fs.readFileSync(FILM_GUIDE, 'utf8');
+  return langs.includes('ar') ? text : englishOnly(text);
+};
+
+/** The guides of a piece already written, for its repair or change. */
+export const guidesOfPiece = (p, brief) => guidesFor([p.film ? 'film'
+  : p.motion ? '`motion`' : `kind ${p.kind}`], brief);
+
 /** The text to append for `forms` (the asked forms, in words) and the
  * brief; '' when nothing applies. */
 export function guidesFor(forms, brief) {
   const all = (forms ?? []).join(' ');
   const out = [];
+  const langs = languagesOf(brief);
+  if (forms?.length || brief?.facts) out.push(IDEA, HOOK);
   if (/aware/i.test(brief?.goals ?? '')) out.push(AWARENESS);
   if (brief?.mustNotSay?.length) out.push(MUST_NOT);
   if (brief?.claimRules?.length) out.push(RULES);
   if (brief?.offer) out.push(OFFER);
-  if (brief?.facts) out.push(IDEA);
   if (brief?.brandColours) out.push(COLOURS);
   if (/kind post/i.test(all)) out.push(STATIC, examples('still'));
-  if (/`motion`/i.test(all)) out.push(MOTION, examples('moving'));
-  if (/carousel/i.test(all)) out.push(CAROUSEL, examples('set'));
+  if (/`motion`/i.test(all)) out.push(motion(langs), examples('moving'));
+  if (/carousel/i.test(all)) out.push(carousel(langs), examples('set'));
   if (/film/i.test(all)) out.push(FILM, examples('filmed'),
-    fs.readFileSync(FILM_GUIDE, 'utf8'));
+    filmGuide(langs));
   return out.length ? `\n\n${out.join('\n\n')}` : '';
 }

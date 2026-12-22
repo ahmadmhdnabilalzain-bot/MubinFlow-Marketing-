@@ -904,6 +904,24 @@
   "why": "our site builds on signed documents; live only on his approval"
  },
  {
+  "id": "4yy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-one-product.test.mjs"
+  ],
+  "why": "each product has its own set; a piece that mixes two is refused"
+ },
+ {
+  "id": "4yz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-languages.test.mjs"
+  ],
+  "why": "social pieces are English unless the brief asks for Arabic"
+ },
+ {
   "id": "4za",
   "class": "rule",
   "grade": "enforced",
@@ -913,6 +931,15 @@
   "why": "no length of a title or description refuses a finished site"
  },
  {
+  "id": "4zb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-idea.test.mjs"
+  ],
+  "why": "a piece is a real moment, never a symbol or a screen tour"
+ },
+ {
   "id": "4zc",
   "class": "rule",
   "grade": "enforced",
@@ -920,5 +947,40 @@
    "tools/client-wording.test.mjs"
   ],
   "why": "a client's later wording is read into every page of the build"
+ },
+ {
+  "id": "4zd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a social piece speaks to the buyer and lands one difference"
+ },
+ {
+  "id": "4ze",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "every client is asked who buys and why them; the writer researches"
+ },
+ {
+  "id": "4zf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "MubinFlow is a complete system per sector, never modules"
+ },
+ {
+  "id": "4zg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "Marketing: one manager with our app in place of a full team"
+ },
+ {
+  "id": "4zh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a comment mends, is remembered, and teaches the app"
  }
 ]

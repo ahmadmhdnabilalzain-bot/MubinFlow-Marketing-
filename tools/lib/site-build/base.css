@@ -202,6 +202,13 @@ min-height:44px;min-width:44px;color:var(--muted)}
 .social a:hover{color:var(--ink)}
 /* one run of text: a flex button sets a product name as its own column */
 .btn{display:inline-block;align-content:center;text-align:center}
+/* a phone's button holds one line where it can, else two even ones: its
+   type and sides give way first. Weighted to stand over a design
+   system's own button rules, which follow this sheet. */
+@media(max-width:40rem){
+:root body .btn{font-size:clamp(.875rem,3.6vw,1rem);padding-inline:.5rem;
+text-wrap:balance}
+}
 /* a phone reads the near part of a wide screen: its far side fades, so
 no word ends in a cut */
 @media(max-width:40rem){

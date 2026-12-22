@@ -27016,7 +27016,7 @@
   },
   {
    "id": "packages/host-prod/src/social-form.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "/** The first publishing day, a Gulf date, at least 5 UAE ",
@@ -27040,8 +27040,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/social-first-day-split.test.ts",
-    "packages/host-prod/tests/social-live.test.ts"
+    "packages/host-prod/tests/social-asked.test.ts",
+    "packages/host-prod/tests/social-first-day-split.test.ts"
    ]
   },
   {
@@ -34601,18 +34601,29 @@
   },
   {
    "id": "packages/runner/src/social-agents.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* plan.mjs refuses what it cannot make, in words, before ",
     "any call). */ ⏎ * checked by the order (ad-script.ts), so ",
     "the schema must keep them. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/social-no-limits.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/social-campaign.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// checked in words by tools/lib/social-idea.mjs, never by ",
+    "the shape."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/social-campaign.test.ts"
    ]
   },
   {
@@ -38044,8 +38055,22 @@
    ]
   },
   {
+   "id": "packages/social-templates/src/doc/render.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Shades the photograph under words that do not read, a ",
+    "step at a time,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/keepsake-listing.test.ts",
+    "packages/social-templates/tests/overlay.test.ts"
+   ]
+  },
+  {
    "id": "packages/social-templates/src/doc/types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// places words and pictures; it never holds a word of its ",
@@ -41119,11 +41144,12 @@
   },
   {
    "id": "packages/worker-service/src/social-one-by-one.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* no one-piece maker the order waits: it is never made in ",
-    "bulk. */"
+    "/** A piece made and kept whose check never ended (the ",
+    "seat failed) ⏎ * no one-piece maker the order waits: it is ",
+    "never made in bulk. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41218,12 +41244,11 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "* so to the client, never dropped without a word. */ ⏎ * ",
-    "the payment's, so a wait date from before it can never ",
-    "close a paid"
+    "* so to the client, never dropped without a word. */ ⏎ // ",
+    "does not pass is made again by the slot, and never shown"
    ],
    "check": "code",
    "evidence": [

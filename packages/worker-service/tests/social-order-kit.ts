@@ -47,7 +47,7 @@ export function stub(h: Hooks = {}, facts0: Partial<SocialFacts> = {}) {
     repair: async (_c, _o, p) => { calls.repair++; return p; },
     revise: async (_c, _o, p, req) => { calls.revise++;
       return { ...p, caption: { en: `${p.caption.en} (${req})`,
-        ar: p.caption.ar } }; },
+        ar: p.caption.ar! } }; },
     acts: async () => acts.splice(0),
     settle: async (_c, _o, id) => { settled.push(id); },
     deliver: async () => { calls.deliver++;

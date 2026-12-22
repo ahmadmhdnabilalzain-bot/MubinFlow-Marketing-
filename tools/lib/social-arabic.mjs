@@ -36,7 +36,10 @@ export function arabicLines(w) {
         ...(es.length === ar.length ? { en: es[i] } : {}) }));
     } else if (v && typeof v === 'object') {
       for (const [k, x] of Object.entries(v)) {
-        if (!SKIP.has(k)) walk(x, [...keys, k]);
+        // `design.notes` is what the client asked of the designer,
+        // in their own words: never shown, never gated or rewritten
+        const asked = k === 'notes' && keys.at(-1) === 'design';
+        if (!SKIP.has(k) && !asked) walk(x, [...keys, k]);
       }
     }
   };

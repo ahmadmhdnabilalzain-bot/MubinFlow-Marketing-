@@ -10,6 +10,7 @@ import { installFonts } from '../site-fonts.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { leadScreens, productOf } from './pages/product-facts.mjs';
 import { screenIn } from './pages/panel.mjs';
+import { kindOf } from './pages/kind.mjs';
 import { vars } from './theme.mjs';
 
 export const CARD = [1200, 630];
@@ -23,15 +24,20 @@ export const titleLine = (page, lang) => page.doc[lang].lead
   .find((n) => n.k === 'h1')?.t
   ?? page.copy.seo[lang === 'ar' ? 'titleAr' : 'titleEn'];
 
-/** The product screen of a page: its own product's, else each product's
- * first in turn so neighbouring pages do not share one. */
+/** The product screen a page itself shows: its own product's; on the
+ * home page and About, a product's first. Any other page (a legal text,
+ * the form) shows none, so its card borrows none. */
 export function screenOf(page, lang, ctx) {
-  const own = ctx.first ? productOf(page, ctx)?.screens[0] : null;
-  const leads = ctx.first ? leadScreens(ctx).map((x) => x.id) : [];
-  const turn = Math.max(0, ctx.pages.indexOf(page));
-  const id = own ?? leads[page.key === 'home' ? 0 : turn % leads.length]
+  const kind = ctx.first ? kindOf(page, ctx) : null;
+  const shows = page.key === 'home' || kind === 'about'
+    || kind === 'product';
+  if (!shows) return null;
+  const id = (kind === 'product' ? productOf(page, ctx).screens[0]
+    : ctx.first && leadScreens(ctx)[0]?.id)
     ?? Object.keys(ctx.screens)[0];
-  return id ? screenIn(ctx, id, lang) : null;
+  // only a capture made in Arabic is read from its right-hand side
+  return id ? { ...screenIn(ctx, id, lang),
+    rtl: lang === 'ar' && Boolean(ctx.screens[`${id}-ar`]) } : null;
 }
 
 /** The head fields of a page's card, for the technical layer. */
@@ -62,11 +68,19 @@ html[lang=ar] h1{line-height:1.45;letter-spacing:0}
 inline-size:720px;border:1px solid var(--line);border-radius:18px;
 background:var(--raised);padding:9px;overflow:hidden;
 box-shadow:0 40px 100px -30px rgb(0 0 0/.7)}
-.view{inline-size:100%;block-size:100%;overflow:hidden;border-radius:10px;
+html[dir=rtl] .shot:not(:has(.rtl)){left:48px;right:auto;
+inline-size:562px}
+.view{direction:ltr;inline-size:100%;block-size:100%;overflow:hidden;
+border-radius:10px;
 position:relative}
 .view img{position:absolute;inset-block-start:0;inline-size:1080px;
 left:0}
-.view img.rtl{left:auto;right:0}`;
+.view img.rtl{left:auto;right:0}
+/* no screen of its own: the title is the picture */
+.type .say{inline-size:1072px}
+.type h1{font-size:112px;max-inline-size:9.5em;line-height:1.02}
+html[lang=ar] .type h1{line-height:1.4}
+.type .rule{inline-size:160px}`;
 
 /** The card as one document, its files named beside it in `out`. */
 export function cardHtml(page, lang, ctx, fonts) {
@@ -75,10 +89,11 @@ export function cardHtml(page, lang, ctx, fonts) {
   const mark = ctx.mark ? `<img class="mark" src="${ctx.mark.src}" alt="">`
     : `<p class="name">${esc(ctx.brand)}</p>`;
   const view = shot ? `<div class="shot"><div class="view"><img class="${
-    lang === 'ar' ? 'rtl' : ''}" src="${shot.src}" alt=""></div></div>` : '';
+    shot.rtl ? 'rtl' : ''}" src="${shot.src}" alt=""></div></div>` : '';
   const html = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'
     ? 'rtl' : 'ltr'}">\n<head><meta charset="utf-8">\n<style>\n${
-    style(ctx, fonts)}\n</style></head>\n<body>\n<div class="say">${mark}`
+    style(ctx, fonts)}\n</style></head>\n<body${shot ? '' : ' class="type"'
+    }>\n<div class="say">${mark}`
     + `\n<h1>${esc(title)}</h1>\n<div class="rule"></div></div>\n${view}\n`
     + '</body></html>\n';
   return lang === 'ar' ? isolateLatin(html) : html;
@@ -88,7 +103,7 @@ export function cardHtml(page, lang, ctx, fonts) {
 const fit = () => {
   const h = document.querySelector('h1');
   const say = document.querySelector('.say');
-  let size = 60;
+  let size = parseFloat(getComputedStyle(h).fontSize);
   while (size > 30 && (say.scrollHeight > say.clientHeight
     || h.scrollWidth > h.clientWidth
     || h.offsetHeight > 330)) h.style.fontSize = `${size -= 2}px`;

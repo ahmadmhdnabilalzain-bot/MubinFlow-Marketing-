@@ -1,13 +1,13 @@
 // A carousel as slides (the order names it): the cover carries the
 // design's copy and the picture, each entry of `design.slides` is the
 // next frame on the brand's own ground, the last one closes. Drawn by
-// the social-templates set renderer in English and in Arabic.
+// the social-templates set renderer in each of the order's languages.
 import fs from 'node:fs';
 import path from 'node:path';
-import { LANGS } from './social-design-spec.mjs';
+import { fileTag } from './social-languages.mjs';
 
-const nameOf = (id, i, lang) => `${id}${i ? `-${i + 1}` : ''}${
-  lang === 'ar' ? '-ar' : ''}.png`;
+const nameOf = (id, i, lang, langs) => `${id}${i ? `-${i + 1}` : ''}${
+  fileTag(lang, langs)}.png`;
 
 const framesOf = (d, lang, art) => [{ copy: d.copy[lang], photo: art },
   ...d.slides.map((s) => ({ copy: s[lang] }))];
@@ -25,18 +25,18 @@ async function drawLang(t, b, d, lang, ctx, dir, id) {
       ? [`${lang} slide ${i + 1}: ${r.overflow.join('; ')}`] : []);
     if (reasons.length) return { reasons };
     return { files: out.map((r, i) => {
-      const name = nameOf(id, i, lang);
+      const name = nameOf(id, i, lang, ctx.languages);
       fs.copyFileSync(r.file, path.join(dir, name));
       return name;
     }) };
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
-/** Every slide in both languages: { ok, files, design } or
+/** Every slide in each language: { ok, files, design } or
  * { ok: false, reasons }. */
 export async function drawCarousel(t, b, d, ctx, dir, id) {
   const files = [];
-  for (const lang of LANGS) {
+  for (const lang of ctx.languages) {
     const x = await drawLang(t, b, d, lang, ctx, dir, id);
     if (x.reasons) return { ok: false, reasons: x.reasons };
     files.push(...x.files);

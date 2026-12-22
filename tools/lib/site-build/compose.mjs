@@ -18,7 +18,7 @@ import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
 import { decode, faqOf } from '../seo-geo-page.mjs';
 import { esc } from './html.mjs';
-import { keepNames } from './names.mjs';
+import { keepNames, unheld } from './names.mjs';
 import { withMenu } from './menu.mjs';
 import { notFoundPage } from './not-found.mjs';
 import { drawCards, shareOf } from './share.mjs';
@@ -74,7 +74,7 @@ export function frontDoor(ctx) {
 function faqIn(ctx, file) {
   const at = path.join(ctx.out, file);
   if (!fs.existsSync(at)) return {};
-  const faq = faqOf(fs.readFileSync(at, 'utf8'))
+  const faq = faqOf(unheld(fs.readFileSync(at, 'utf8')))
     .map((f) => [decode(f.q), decode(f.a)]).filter(([q, a]) => q && a);
   return faq.length ? { faq } : {};
 }

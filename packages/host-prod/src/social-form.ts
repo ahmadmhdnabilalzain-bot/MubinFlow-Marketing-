@@ -13,6 +13,8 @@ import {
   type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import packages from "../../../org/packages.json";
+import { languagesOf, type Lang }
+  from "../../../tools/lib/social-languages.mjs";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 
@@ -32,6 +34,8 @@ export type SocialForm = {
   videoSplit?: { motion: number; cinematic: number };
   /** What the open briefing conversation collected. */
   answers: {
+    /** Asked by the client; none means English alone (4yz). */
+    languages?: Lang[];
     /** The client's own photos and material, by name. */
     material?: string[];
     music?: "none" | "no-lyrics" | "calm" | { other: string };
@@ -84,13 +88,15 @@ export type SocialFormInput = {
   /** The first publishing day the client chose (4wm). */
   firstDay?: string;
   /** Package 2: motion and cinematic reels of the 16 videos (4wn). */
-  videoSplit?: { motion: number; cinematic: number } };
+  videoSplit?: { motion: number; cinematic: number };
+  /** `["en"]` when left out; `["ar"]` or `["en", "ar"]` if asked. */
+  languages?: string[] };
 
 export type FormCheck =
   | { ok: true; form: SocialForm }
   | { ok: false; code: "no-platform" | "bad-platform" | "missing-handle"
     | "bad-handle" | "bad-goal" | "bad-package" | "bad-first-day"
-    | "bad-split" | "already-filed"
+    | "bad-split" | "bad-language" | "already-filed"
     | "not-connected"; field?: string; message: string };
 
 const HANDLE = /^[\p{L}\p{N}._ -]{2,60}$/u;
@@ -154,10 +160,17 @@ export function checkSocialForm(i: SocialFormInput,
       VIDEOS);
     if (why) return bad("bad-split", why, "videoSplit");
   }
+  let languages: Lang[] | undefined;
+  if (i.languages !== undefined) {
+    try { languages = languagesOf(i); } catch {
+      return bad("bad-language", "choose English, Arabic or both",
+        "languages");
+    }
+  }
   return { ok: true, form: { platforms, goal: i.goal,
     package: i.package, ...(i.firstDay ? { firstDay: i.firstDay } : {}),
     ...(i.videoSplit ? { videoSplit: { ...i.videoSplit } } : {}),
-    answers: {} } };
+    answers: languages ? { languages } : {} } };
 }
 
 /** Records that can file a key only when it is absent, in one step
@@ -215,7 +228,10 @@ export function socialChatPort(r: ServiceRecords): SocialChatPort {
       const f = await readSocialForm(r, c, o);
       if (!f) return { ok: false, message: "the order's form is not "
         + "filed yet" };
-      await r.put(FORM_COLLECTION, `${c}/${o}`, { ...f, answers });
+      // the chat does not ask for them, so it never drops them
+      const { languages } = f.answers;
+      await r.put(FORM_COLLECTION, `${c}/${o}`, { ...f, answers: {
+        ...(languages ? { languages } : {}), ...answers } });
       return { ok: true };
     },
   };

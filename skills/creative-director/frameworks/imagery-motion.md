@@ -76,7 +76,7 @@ Imagery: natural window light, 3200 K to 4500 K, real doctors in
 clinic uniform, no before-and-after frames, hands and skin close-ups
 only with signed consent and captions the doctor has approved. Motion: slow
 push-ins of 3 seconds, soft ease-out, no fast cuts; logo reveal 1.2
-seconds; subtitles in Arabic and English on every video.
+seconds; subtitles on every video in the order's languages.
 
 ## Failure modes
 

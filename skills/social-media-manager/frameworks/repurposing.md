@@ -78,7 +78,7 @@ platform.
 ## Advanced method: the master pack
 
 Keep per post one folder: the 9:16 master without text, the textless
-plate, the subtitle file (SRT, both languages), the cover frame, the
+plate, the subtitle file (SRT, the order's languages), the cover frame, the
 audio stems. Burn text last, per platform, from the plate. A textless
 plate lets Arabic and English variants and every ratio come from one
 source without re-editing. Without it, any later change means a

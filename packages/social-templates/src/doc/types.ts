@@ -36,6 +36,10 @@ export interface PictureDoc {
   /** The part of the source shown, as fractions [x, y, w, h]. */
   crop?: [number, number, number, number];
   radius?: number;
+  /** Set by code on a picture that holds words: never turned over. */
+  asIs?: boolean;
+  /** Set by code for the Arabic frame of a two language set. */
+  ar?: Pick<PictureDoc, "crop" | "box" | "radius">;
   scrim?: (typeof SCRIMS)[number];
   shadow?: boolean;
 }

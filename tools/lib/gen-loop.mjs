@@ -67,9 +67,10 @@ async function draftStep(ctx, media) {
   // files in front of it, and lists them (4tn); else the gate refuses
   const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
     : { files: [], text: "" };
-  const first = await ask(ctx, "draft", ctx.models.draft, g.text
+  const first = await readAnswer((t) => ask(ctx, "draft",
+    ctx.models.draft, t, ctx.job.files ?? []), g.text
     ? `${g.text}\n\n--- job ---\n${ctx.job.task}` : ctx.job.task,
-  ctx.job.files ?? []);
+  (text) => text);
   mark(ctx.record, "pool", "done");
   mark(ctx.record, "draft", "done");
   if (!media) return { text: first };

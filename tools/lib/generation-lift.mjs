@@ -22,6 +22,14 @@ export const inPiece = (ctx, fn) => store.run({ ...ctx, seen: {} }, fn);
  * artifact, runsDir }. */
 export const inStep = (ctx, fn) => store.run({ ...ctx, seen: {} }, fn);
 
+/** The order a site's step is made for: its own id, else the name of
+ * the job folder that holds its order.json. */
+export const orderIdOf = (order, file) => String(order.orderId
+  ?? path.basename(path.dirname(path.resolve(file))));
+
+/** The piece or step being made now, or undefined. */
+export const makingNow = () => store.getStore();
+
 /** The seat whose work a generation of this kind is. */
 const seatOf = (kind) => (kind === 'social' ? 'copywriter'
   : 'media-generation');
@@ -43,7 +51,8 @@ function versionOf(dirs, stem) {
 /** Spends the entry: false when the claim cannot be made as new. */
 function claim(dirs, name, body) {
   try {
-    for (const d of dirs) {
+    // an order's own job folder is one folder, claimed once
+    for (const d of new Set(dirs.map((x) => path.resolve(x)))) {
       fs.mkdirSync(d, { recursive: true });
       fs.writeFileSync(path.join(d, name), body, { flag: 'wx' });
     }
@@ -66,7 +75,7 @@ const itsStep = (e, step) => Array.isArray(e.artifacts)
   && e.artifacts.includes(step.artifact);
 
 const names = (e, step) => e?.lifted_by === 'owner' && said(e.date)
-  && said(e.words) && e.order === step.order
+  && said(e.words) && said(e.order) && e.order === step.order
   && (oneStep(e, step) || itsPiece(e, step) || itsStep(e, step));
 
 /** True when the owner's lift opens the generations of this step. */

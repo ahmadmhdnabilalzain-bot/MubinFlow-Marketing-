@@ -15,7 +15,7 @@ const POST = { copy: COVER };
 const CAROUSEL = { copy: COVER, slides: [
   copy('You say what you do', 'تقول ماذا تعمل'),
   copy('You see each piece first', 'ترى كل قطعة أولاً'),
-  copy('MubinFlow - Marketing', 'مع MubinFlow - Marketing')] };
+  copy('MubinFlow - Insurance Brokers', 'مع MubinFlow - Insurance Brokers')] };
 const MOTION = { family: 'type-in-motion', component: 'headline', props: {
   text: { text: 'One team.', lang: 'en' }, size: 150, build: 'word',
   y: 0.4 } };

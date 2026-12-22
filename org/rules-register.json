@@ -28531,6 +28531,48 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yy",
+   "source": {
+    "ledger": "4yy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for social media content i need. Dont mix the 2 products\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-one-product.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yz",
+   "source": {
+    "ledger": "4yz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"don't focus on Arabic. If there's one screen in Arabic, ",
+    "fine, but always 90% of the client in UAE will prefer ",
+    "English. So unless someone mentions that in the brief, ",
+    "that he strictly wants Arabic only, then that's how you do ",
+    "it. But in regular case scenarios, 90% of requested ",
+    "content on media is English.\""
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-languages.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "L-4za",
    "source": {
     "ledger": "4za",
@@ -28550,6 +28592,25 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zb",
+   "source": {
+    "ledger": "4zb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Whats the point of the keys here? Are they relevant?\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-idea.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "L-4zc",
    "source": {
     "ledger": "4zc",
@@ -28566,6 +28627,61 @@
    "check": "code",
    "evidence": [
     "tools/client-wording.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zd",
+   "source": {
+    "ledger": "4zd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I feel it's a bit silly and it's exaggerating a bit ... ",
+    "they will not be like amazed, because who are the targets ",
+    "for this actually? It's insurance brokers ... I want them ",
+    "to buy the system from me. So think of me like Zoho or ",
+    "Odoo\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "a social piece speaks to the buyer and lands one ",
+    "difference"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4ze",
+   "source": {
+    "ledger": "4ze",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"now the writer should ask ... with other clients, not me ",
+    "only ... like the target precisely. So who is your ",
+    "customer? And why you are different. So apart from what ",
+    "the client answers, the writer need to do his own research ",
+    "as well ... If you just list the features of it, then ",
+    "you're not doing a great job as a marketing guy. You need ",
+    "to also show somehow that you're stronger than the rest, ",
+    "better than the rest, but in a catchy way that will get in ",
+    "the ... targeted people ... there should be some"
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "every client is asked who buys and why them; the writer ",
+    "researches"
    ],
    "kinds": "all"
   },

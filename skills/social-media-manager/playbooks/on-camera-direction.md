@@ -32,7 +32,7 @@ client's own lead or the creator).
 - Capture first: a voice note answering the point in their own words,
   then edit it into three beats; do not hand over a written script
   [judgment]. Gulf founders often speak a Khaleeji mix with English
-  business words: keep it, caption in both languages, and have the
+  business words: keep it, caption in the order's languages, and have the
   Arabic checked for attested usage; never write formal Arabic for a
   founder to read [judgment]. Mixed-language lines are fine if that is
   how the audience talks.
