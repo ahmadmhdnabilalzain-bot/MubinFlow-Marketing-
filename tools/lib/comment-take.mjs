@@ -1,0 +1,83 @@
+// The one path of a client's comment in every service (LEDGER 4zh). The
+// comment is filed first, free and never lost; the reading (a paid call)
+// follows, and is tried again when it fails. Its results go to the
+// client's standing wishes and facts, and to the app's lessons; what is
+// returned is what the client is to be told and whether the piece itself
+// is to be changed.
+import { fileLessons, openLessons } from './app-lessons.mjs';
+import { keepReading, liveWishes, readBook } from './client-wishes.mjs';
+import { readComment } from './comment-reading.mjs';
+
+export const COMMENTS = 'client-comments';
+export const MOST_TRIES = 3;
+
+const keyOf = (c, id) => `${c}/${id}`;
+
+/** Files the comment as it was written. `id` names the act it came as,
+ * so filing it twice keeps one. */
+export async function fileComment(records, { client, id, ...c }) {
+  const key = keyOf(client, id);
+  if (await records.get(COMMENTS, key)) return key;
+  await records.put(COMMENTS, key, { client, id, ...c, status: 'unread',
+    tries: 0 });
+  return key;
+}
+
+export const unreadComments = async (records, client) =>
+  (await records.list(COMMENTS, `${client}/`)).map((x) => x.value)
+    .filter((c) => c.status === 'unread' && c.tries < MOST_TRIES);
+
+async function failed(records, row, e) {
+  const tries = row.tries + 1;
+  await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
+    error: String(e.message ?? e).slice(0, 300) });
+  if (tries >= MOST_TRIES) {
+    await records.put('senior-queue', `${row.client}/${row.id}/unread`, {
+      client: row.client, kind: 'comment-unread', seat: 'account-manager',
+      status: 'open', reasons: ['a client comment could not be read'],
+      at: row.at });
+  }
+}
+
+/** Reads one filed comment and keeps what it holds. `ask` is the metered
+ * seat call, `told` the brief the seats read, `terms` the names that
+ * may never reach a lesson. null when the reading failed. */
+export async function takeComment({ records, ask, model, row, told,
+  piece, terms = [] }) {
+  const book = await readBook(records, row.client);
+  const lessons = (await openLessons(records, row.service))
+    .map((r) => r.lesson);
+  let reading;
+  try {
+    reading = await readComment({ ask, model, comment: row.words, piece,
+      told, wishes: liveWishes(book), lessons, service: row.service });
+  } catch (e) { await failed(records, row, e); return null; }
+  const meta = { words: row.words, at: row.at, piece: row.piece,
+    order: row.order, service: row.service };
+  const kept = await keepReading(records, row.client, reading, meta);
+  const filed = await fileLessons(records, reading.lessons, {
+    client: row.client, comment: row.words, at: row.at,
+    service: row.service, terms: [...terms, row.client] });
+  await records.put(COMMENTS, keyOf(row.client, row.id), { ...row,
+    status: 'read', reading, lessons: filed });
+  return { reading, kept, lessons: filed };
+}
+
+/** What the client is told of one reading: the answers to what they
+ * asked, what we noted, what we replaced, and each fact played back. */
+export function repliesOf({ reading, kept }) {
+  const lines = [
+    ...reading.questions.filter((q) => q.answer).map((q) => ({
+      id: 'answer', vars: { answer: q.answer } })),
+    ...kept.wishes.filter((w) => !w.older.length).map((w) => ({
+      id: 'wish-noted', vars: { wish: w.wish.say } })),
+    ...kept.wishes.filter((w) => w.older.length).map((w) => ({
+      id: 'wish-replaced', vars: { wish: w.wish.say,
+        old: w.older.map((o) => o.say).join('; ') } })),
+    ...kept.facts.map((f) => ({ id: 'fact-check',
+      vars: { fact: f.say } })),
+  ];
+  // nothing to change and nothing to say still gets an answer
+  return lines.length || reading.changesPiece ? lines
+    : [{ id: 'comment-noted', vars: {} }];
+}

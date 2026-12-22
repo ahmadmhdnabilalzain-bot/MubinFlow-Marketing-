@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { seatFor } from "./data/common";
+import { noteComment } from "./social-view";
 import type { Seat } from "./seat";
 
 export type DocState = "waiting" | "approved" | "change-asked"
@@ -88,6 +89,9 @@ Promise<Out> {
   const file = await owned(seat, client);
   if (!file) return { ok: false, code: "not-ready" };
   if (tooLong(note, "docNote")) return { ok: false, code: "too-long" };
+  if (note.trim()) await noteComment(client, { words: note.trim(),
+    id: `doc-${artifact}-${Date.now()}`, at: new Date().toISOString(),
+    piece: artifact, order: "", service: "website" });
   return (await load()).askDocChange(file, artifact,
     { note, by: seat.signer.name, shown });
 }
