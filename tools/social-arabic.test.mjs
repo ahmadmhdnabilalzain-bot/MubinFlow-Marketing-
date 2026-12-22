@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { arabicLines, arabicPass } from './lib/social-arabic.mjs';
+import { withSheet } from './lib/social-arabic-live.mjs';
 
 const A = '\u0646\u0635';
 const B = '\u0639\u0646\u0648\u0627\u0646';
@@ -49,4 +50,13 @@ test('planted: a held text is not passed, and says why', async () => {
 test('a piece with no Arabic calls nothing', async () => {
   const pass = arabicPass(async () => assert.fail('called'));
   await pass({ caption: { en: 'x', ar: '' } }, { dir: fresh(), id: 'p1' });
+});
+
+test('our own seats are told the signed brand sheet first', async () => {
+  const seen = [];
+  const seat = { seat: 'e', model: 'm',
+    ask: async (t) => { seen.push(t); return 'ok'; } };
+  await withSheet(seat, '{"register":"formal"}').ask('TASK');
+  assert.match(seen[0], /brand sheet.*formal.*TASK$/s);
+  assert.equal(withSheet(seat, ''), seat);
 });
