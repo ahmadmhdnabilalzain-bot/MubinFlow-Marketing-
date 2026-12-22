@@ -4,6 +4,7 @@
 import {
   FRAGMENT, VERTEX, packLights, settingsUniforms,
 } from "./shader";
+import { backingSize, watchSeen } from "./budget";
 import { clamp, toRgba8 } from "./field";
 import type {
   DepthMap, Light, MarketingRaster, Pointer, Settings,
@@ -64,9 +65,13 @@ Relight {
   const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true,
     premultipliedAlpha: false });
   if (!gl) return still(canvas, image);
+  // Sized to the picture first, so an unstyled canvas measures as it.
   canvas.width = image.width; canvas.height = image.height;
+  const size = backingSize(image,
+    { width: canvas.clientWidth, height: canvas.clientHeight });
+  canvas.width = size.width; canvas.height = size.height;
   const prog = compile(gl);
-  gl.useProgram(prog); gl.viewport(0, 0, image.width, image.height);
+  gl.useProgram(prog); gl.viewport(0, 0, size.width, size.height);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]),
@@ -80,7 +85,7 @@ Relight {
     depth.data);
   const u = (n: string) => gl.getUniformLocation(prog, n);
   gl.uniform1i(u("uImage"), 0); gl.uniform1i(u("uDepth"), 1);
-  gl.uniform2f(u("uSize"), image.width, image.height);
+  gl.uniform2f(u("uSize"), size.width, size.height);
   gl.uniform2f(u("uDepthSize"), depth.width, depth.height);
   gl.uniform1f(u("uAspect"), image.height / image.width);
   let st: { lights: readonly Light[]; pointer: Pointer } & Settings =
@@ -107,27 +112,36 @@ Relight {
 }
 
 /** Follows the pointer over `target`: -1..1 from its centre, eased,
- * and still under reduced motion. Returns a function that stops it. */
+ * still under reduced motion, and paused while unseen. Returns a
+ * function that stops it. */
 export function trackPointer(target: HTMLElement, r: Relight,
   o: { ease?: number } = {}): () => void {
   if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
     return () => undefined;
   const ease = o.ease ?? 0.18;
   let goal = { x: 0, y: 0 }, now = { x: 0, y: 0 }, raf = 0;
+  let seen = true;
+  const away = () =>
+    Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) > 0.002;
   const step = () => {
     now = { x: now.x + (goal.x - now.x) * ease,
       y: now.y + (goal.y - now.y) * ease };
     r.setPointer(now);
-    const left = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y);
-    raf = left > 0.002 ? requestAnimationFrame(step) : 0;
+    raf = away() ? requestAnimationFrame(step) : 0;
   };
   const move = (e: PointerEvent) => {
     const b = target.getBoundingClientRect();
     goal = { x: ((e.clientX - b.left) / b.width) * 2 - 1,
       y: ((e.clientY - b.top) / b.height) * 2 - 1 };
-    if (!raf) raf = requestAnimationFrame(step);
+    if (!raf && seen) raf = requestAnimationFrame(step);
   };
+  const unwatch = watchSeen(target, (s) => {
+    seen = s;
+    if (!seen) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!raf && away()) raf = requestAnimationFrame(step);
+  });
   target.addEventListener("pointermove", move);
   return () => { target.removeEventListener("pointermove", move);
+    unwatch();
     if (raf) cancelAnimationFrame(raf); };
 }

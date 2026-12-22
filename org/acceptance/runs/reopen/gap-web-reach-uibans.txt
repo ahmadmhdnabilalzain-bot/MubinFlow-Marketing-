@@ -1,11 +1,11 @@
 filed: 2026-12-21
-ui-bans over the repo's lab/ and apps/ and this unit's built output
-$ node tools/check-ui-bans.mjs <live output of gap-web-reach>
-exit 1
+ui-bans over the built order page of gap-web-reach
+$ node tools/check-ui-bans.mjs <out>
 ui-bans: scanning 2 files
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/r3/index.html [img-dim
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/r3/index.html [img-siz
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/r3/mf-runtime.js [svg-
-NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/r3/mf-runtime.js [deco
-ui-bans: 2 files, 4 breaches, 4 new, 0 stale
-files under the unit's output: 12, of which pages/code: 2
+ui-bans: scanned 2 of 2 files
+NEW <out>/mf-runtime.js [svg-art] 0 -> 1  16636: <svg> of 36 px (4sf)
+NEW <out>/mf-runtime.js [decorative-3d] 0 -> 1  5598: code-drawn decorative 3D object (SphereGeometry) (4sz)
+ui-bans: 2 files, 2 breaches, 2 new, 0 stale
+exit 1
+The two left are inside @google/model-viewer (its own icon and
+the three.js SphereGeometry class), not in code of ours.

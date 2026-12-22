@@ -19,6 +19,6 @@
     "no door trace (only a model run through the door files one)"
   ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: see gaps",
+  "reason": "no model-call trace; owner kept the check",
   "uiBans": "org/acceptance/runs/reopen/gap-cursors-uibans.txt"
 }

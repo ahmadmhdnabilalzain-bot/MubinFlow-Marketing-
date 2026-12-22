@@ -17,7 +17,7 @@
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
   "gaps": [
     "no door trace (only a model run through the door files one)",
-    "ui-bans: 36 unjudged finding(s) on proof sheet pages"
+    "ui-bans: 32 unjudged finding(s) on proof sheet pages"
   ],
   "status": "reopened",
   "reason": "reopened 2026-12-21: see gaps",

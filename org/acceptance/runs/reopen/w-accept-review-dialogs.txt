@@ -1,0 +1,14 @@
+filed: 2026-12-21
+two stacked MarketingDialogs, the real component in Chromium;
+each line is the page's overflow value after the step
+open a, open b, close a, close b
+ open a "hidden"
+ open b "hidden"
+ close a "hidden"
+ close b ""
+open a, open b, close b, close a
+ open a "hidden"
+ open b "hidden"
+ close b "hidden"
+ close a ""
+exit 0
