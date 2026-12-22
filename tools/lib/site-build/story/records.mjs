@@ -4,7 +4,7 @@
 // and by touch with no script.
 import { esc, tagOf } from '../html.mjs';
 import { said } from '../ui-words.mjs';
-import { rings, shot, shown } from './shot.mjs';
+import { rings, shot, shown, within } from './shot.mjs';
 
 const KEY = { claim: 'recordClaim', person: 'recordClient',
   company: 'recordCompany' };
@@ -31,7 +31,7 @@ function zoom(box = [0.4, 0.2, 0, 0], pic) {
 
 function view(v, story, p, i) {
   const pic = shown(story, v.screen, p.lang);
-  const marks = v.marks?.[p.lang] ?? [];
+  const marks = (v.marks?.[p.lang] ?? []).map((b) => within(b, pic.box));
   const line = story.lines?.[v.line]?.[p.lang] ?? '';
   const desk = v.device === 'desk';
   const picture = shot(pic, { alt: line, over: rings(marks),

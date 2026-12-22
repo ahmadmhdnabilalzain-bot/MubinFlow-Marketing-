@@ -155,7 +155,11 @@ export async function buildSite(d) {
   const stories = filedStories(base.captures);
   const unfiled = storyFaults(stories);
   if (unfiled.length) return { ok: false, code: 'failed', faults: unfiled };
-  base.stories = await prepareStories(d.out, stories);
+  const told = await prepareStories(d.out, stories);
+  if (told.faults.length) {
+    return { ok: false, code: 'failed', faults: told.faults };
+  }
+  base.stories = told.stories;
   base.filed = filedOf(d.order, d.read);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;

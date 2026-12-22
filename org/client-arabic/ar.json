@@ -1250,6 +1250,11 @@
  "site-story": {
   "claim": "مطالبة",
   "client": "عميل",
-  "company": "شركة"
+  "company": "شركة",
+  "about": "بياناتك",
+  "papers": "المستندات",
+  "quotes": "العروض",
+  "pay": "الدفع",
+  "policy": "الوثيقة"
  }
 }

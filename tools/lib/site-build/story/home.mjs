@@ -16,13 +16,14 @@ function moment(g, i, p, home) {
   const line = home.products.find((x) => x.product === g.product.en)?.line;
   const ids = story?.cover.more ?? [];
   if (!ids.length) return '';
-  const shots = ids.map((id) => `<li>${shot(shown(story, id, p.lang), {
-    alt: altOf(g, p.lang), cls: 'sty-hand',
-    sizes: '(min-width: 64rem) 24vw, 70vw' })}</li>`).join('\n');
+  const shots = ids.map((id) => shot(shown(story, id, p.lang), {
+    alt: altOf(g, p.lang), cls: 'sty-desk',
+    sizes: '(min-width: 64rem) 72vw, 100vw' })).join('\n');
   return `<section class="sty-sec sty-warm sty-moment">\n<div class=`
     + `"sty-words">\n<a href="${esc(p.about[i])}">${productName(g, p.lang,
       'h2')}</a>\n<div><p>${esc(line?.[p.lang] ?? '')}</p>${
-      actionLink(g, p, i, 'btn alt')}</div>\n</div>\n<ul>\n${shots}\n</ul>\n`
+      actionLink(g, p, i, 'btn alt')}</div>\n</div>\n<div class="sty-wall">\n`
+    + `${shots}\n</div>\n`
     + `<p class="sty-note">${esc(g.note?.[p.lang] ?? '')}</p>\n</section>`;
 }
 

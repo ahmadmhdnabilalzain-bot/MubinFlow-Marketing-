@@ -9,8 +9,9 @@ export function storyOpening(o) {
   const [h1, ...rest] = o.lead;
   const lede = rest.find((n) => n.k === 'p');
   const own = o.story.cover.own;
-  const desk = shot(shown(o.story, own.desk, o.lang), { alt: h1.t,
-    eager: true, cls: 'sty-desk',
+  const pic = shown(o.story, own.desk, o.lang);
+  const desk = shot(pic, { alt: h1.t, eager: true,
+    cls: pic.h > pic.w * 0.8 ? 'sty-desk sty-square' : 'sty-desk',
     sizes: '(min-width: 64rem) 55vw, 100vw' });
   const phone = own.phone ? `<div class="sty-phone">${shot(shown(o.story,
     own.phone, o.lang), { alt: h1.t, eager: true,

@@ -6,30 +6,45 @@
    "marketing-approvals-phone"
   ],
   "more": [
-   "marketing-dashboard-phone",
-   "marketing-results-phone",
-   "marketing-order-timeline-phone"
+   "marketing-results"
   ],
   "own": {
-   "desk": "marketing-content-calendar",
-   "phone": "marketing-approvals-phone"
+   "desk": "marketing-content-calendar"
   }
  },
- "flow": {
-  "answers": "Content calendar and creative concepts",
-  "steps": [
-   "marketing-concepts-phone",
-   "marketing-approvals-phone",
-   "marketing-content-calendar-phone",
-   "marketing-results-phone"
+ "crops": {
+  "marketing-approvals": [
+   0.5,
+   0,
+   0.5,
+   1
+  ],
+  "marketing-order-timeline": [
+   0.2,
+   0.05,
+   0.6,
+   0.95
+  ],
+  "marketing-dashboard": [
+   0.2,
+   0.05,
+   0.6,
+   0.9
   ]
+ },
+ "sheet": {
+  "answers": "Content calendar and creative concepts",
+  "screen": "marketing-approvals"
  },
  "shelf": {
   "answers": "What does the marketing system cover?",
+  "wide": true,
   "screens": [
-   "marketing-dashboard-phone",
-   "marketing-order-timeline-phone",
-   "marketing-content-calendar-phone"
+   "marketing-order-timeline",
+   "marketing-dashboard"
   ]
+ },
+ "small": {
+  "marketing-results": "marketing-results-phone"
  }
 }

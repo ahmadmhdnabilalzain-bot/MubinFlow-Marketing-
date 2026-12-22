@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { emptiness, MOST_EMPTY } from './blank.mjs';
 
 const sharp = createRequire(new URL(
   '../../../../packages/asset-pipe/package.json', import.meta.url))('sharp');
@@ -18,6 +19,7 @@ export const idsOf = (s) => [...new Set([
   s.cover?.desk, ...s.cover?.phones ?? [], ...s.cover?.more ?? [],
   s.cover?.own?.desk, s.cover?.own?.phone,
   ...s.flow?.steps ?? [], s.thread?.screen, s.thread?.phone,
+  s.sheet?.screen, ...Object.values(s.small ?? {}),
   ...s.shelf?.screens ?? [],
   ...(s.records ?? []).flatMap((r) => r.views.map((v) => v.screen)),
 ].filter(Boolean))];
@@ -41,38 +43,77 @@ export function storyFaults(stories) {
     .map((id) => `${STORY_FILE} of ${s.product}: no screen file "${id}"`));
 }
 
-/** One picture in two widths under `out`/assets. */
-async function sizes(out, from, name) {
-  fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+/** `rect` as whole pixels of a picture `meta` wide and tall. */
+const pixels = ([x, y, w, h], meta) => ({
+  left: Math.round(x * meta.width), top: Math.round(y * meta.height),
+  width: Math.round(w * meta.width), height: Math.round(h * meta.height) });
+
+/** The part of a capture that is shown: the story's crop, then its empty
+ * foot cut away. `box` is that part, as shares of the capture. */
+async function cut(from, crop = [0, 0, 1, 1]) {
   const meta = await sharp(from).metadata();
-  const half = Math.round(meta.width / 2);
-  const save = async (file, width) => sharp(from)
+  const part = await sharp(from).extract(pixels(crop, meta)).png()
+    .toBuffer();
+  const { keep, empty } = await emptiness(part);
+  const size = pixels(crop, meta);
+  const height = Math.round(size.height * keep);
+  const buffer = keep < 1 ? await sharp(part).extract({ left: 0, top: 0,
+    width: size.width, height }).png().toBuffer() : part;
+  const [x, y, w, h] = crop;
+  return { buffer, width: size.width, height, empty,
+    box: [x, y, w, h * keep] };
+}
+
+/** One picture in two widths under `out`/assets. */
+async function sizes(out, from, name, crop) {
+  fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+  const part = await cut(from, crop);
+  const half = Math.round(part.width / 2);
+  const save = async (file, width) => sharp(part.buffer)
     .resize({ width, withoutEnlargement: true }).webp({ quality: 82 })
     .toFile(path.join(out, file));
   const src = `assets/sty-${name}.webp`;
   const small = `assets/sty-${name}-half.webp`;
-  await save(src, meta.width);
+  await save(src, part.width);
   await save(small, half);
-  return { src, small, w: meta.width, h: meta.height, half };
+  return { src, small, half, w: part.width, h: part.height,
+    box: part.box, empty: part.empty };
 }
+
+/** A phone capture's Arabic twin is named "<screen>-ar-phone". */
+const arabic = (dir, id) => found(dir, `${id}-ar`)
+  ?? found(dir, `${id.replace(/-phone$/, '')}-ar-phone`);
 
 async function screens(out, s) {
   const all = {};
   for (const id of idsOf(s)) {
-    const en = await sizes(out, found(s.dir, id), id);
-    // a phone capture's Arabic twin is named "<screen>-ar-phone"
-    const local = found(s.dir, `${id}-ar`)
-      ?? found(s.dir, `${id.replace(/-phone$/, '')}-ar-phone`);
-    all[id] = { en, ar: local ? await sizes(out, local, `${id}-ar`) : en };
+    const crop = s.crops?.[id];
+    const en = await sizes(out, found(s.dir, id), id, crop);
+    const local = arabic(s.dir, id);
+    all[id] = { en, ar: local
+      ? await sizes(out, local, `${id}-ar`, crop) : en };
+  }
+  // a wide screen may name the capture a phone is shown instead
+  for (const [id, small] of Object.entries(s.small ?? {})) {
+    for (const lang of ['en', 'ar']) all[id][lang].onPhone = all[small][lang];
   }
   return all;
 }
 
-/** { product name: story with its pictures under `out` }. */
+const hollow = (s, pictures) => Object.entries(pictures).flatMap(([id, p]) =>
+  Object.entries(p).filter(([, pic]) => pic.empty > MOST_EMPTY)
+    .map(([lang, pic]) => `${STORY_FILE} of ${s.product}: screen "${id}" (${
+      lang}) is ${Math.round(pic.empty * 100)}% empty; show a fuller state`));
+
+/** { stories: { product name: story with its pictures under `out` },
+ * faults: the screens too empty to show }. */
 export async function prepareStories(out, stories) {
   const all = {};
+  const faults = [];
   for (const s of stories) {
-    all[s.product] = { ...s, pictures: await screens(out, s) };
+    const pictures = await screens(out, s);
+    faults.push(...hollow(s, pictures));
+    all[s.product] = { ...s, pictures };
   }
-  return all;
+  return { stories: all, faults };
 }

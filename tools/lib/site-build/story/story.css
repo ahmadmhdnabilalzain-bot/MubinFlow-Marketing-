@@ -7,6 +7,10 @@ mirrored; with reduced motion every picture stands in its last state. */
 .sty-shot{position:relative;margin:0}
 .sty-shot picture{display:block}
 .sty-shot img{display:block;inline-size:100%;block-size:auto}
+@media(max-width:39.99rem){
+.sty-moment .sty-desk,.sty-sheet .sty-desk{max-inline-size:22rem;
+margin-inline:auto}
+}
 .sty-hand{border:9px solid #05070a;border-radius:32px;overflow:hidden;
 background:#f4f6f8;box-shadow:var(--lift)}
 .sty-desk{border-radius:16px;overflow:hidden;background:#f4f6f8;
@@ -49,6 +53,7 @@ object-position:50% 0}
 max-inline-size:17rem;inset-inline-start:-.25rem}
 .sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
 .sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
+.sty-phone .sty-card{aspect-ratio:auto}
 .sty-phone .sty-shot{border:7px solid #05070a;border-radius:32px;
 overflow:hidden;background:#f4f6f8;aspect-ratio:390/780;
 box-shadow:var(--lift)}

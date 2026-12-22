@@ -24,11 +24,11 @@ margin:0 0 1rem;max-inline-size:40em}
 .sty-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
 margin-block-end:2.5rem}
 .sty-switch label{position:relative;display:inline-flex;cursor:pointer;
-min-block-size:48px;min-inline-size:6rem}
+min-block-size:48px}
 .sty-switch input{position:absolute;inset:0;inline-size:100%;
 block-size:100%;margin:0;opacity:0;cursor:pointer}
-.sty-switch span{display:inline-flex;align-items:center;flex:1;
-justify-content:center;padding:4px 24px;border-radius:99px;
+.sty-switch label>span{display:inline-flex;align-items:center;flex:1;
+justify-content:center;padding:4px clamp(12px,3vw,24px);border-radius:99px;
 border:1px solid var(--line);font-weight:600}
 .sty-switch input:checked+span{background:var(--deep);color:var(--paper);
 border-color:var(--deep)}
@@ -54,9 +54,11 @@ background:#f4f6f8;box-shadow:var(--lift-high)}
 inline-size:100%}
 .sty-mine .sty-glass>.sty-shot{border:9px solid #05070a;border-radius:32px;
 overflow:hidden;box-shadow:var(--lift)}
-.sty-ring{position:absolute;border:3px solid #10151c;border-radius:8px;
-box-shadow:0 0 0 5px var(--accent);margin-block-start:-8px;
-margin-inline-start:-8px;padding:4px 8px;box-sizing:content-box}
+/* a quiet marker under the shared value, never a box round it */
+.sty-ring{position:absolute;box-sizing:content-box;padding-inline:4px;
+margin-inline-start:-4px;border-block-end:3px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 24%,transparent);
+mix-blend-mode:multiply;border-radius:8px}
 @media(max-width:39.99rem){
 .sty-wide .sty-glass{aspect-ratio:1}
 .sty-wide .sty-shot{inline-size:240%;max-inline-size:none;
@@ -71,11 +73,10 @@ align-items:center}
 .sty-rec:has(#rec-claim:checked) .p-claim .sty-ring,
 .sty-rec:has(#rec-person:checked) .p-person .sty-ring,
 .sty-rec:has(#rec-company:checked) .p-company .sty-ring{
-animation:sty-ping 1.4s .3s ease-out 3}
+transform-origin:left;
+animation:sty-ping .9s .5s cubic-bezier(.16,.8,.14,1) both}
 }
-@keyframes sty-ping{0%{box-shadow:0 0 0 4px var(--accent),
-0 0 0 4px var(--accent)}70%,100%{box-shadow:0 0 0 5px var(--accent),
-0 0 0 26px transparent}}
+@keyframes sty-ping{from{opacity:0;scale:0 1}}
 /* a flow: its steps in a row the reader swipes, or walks by scrolling */
 .sty-flow .sty-words{margin-block-end:2.5rem}
 .sty-run{overflow-x:auto;scroll-snap-type:x mandatory;container-type:
@@ -84,8 +85,10 @@ inline-size;min-inline-size:0;padding-block:.5rem 1.5rem}
 list-style:none;inline-size:max-content}
 .sty-run li{scroll-snap-align:start;inline-size:min(72vw,19rem);
 display:flex;flex-direction:column;gap:1rem}
-.sty-run .sty-hand,.sty-shelf .sty-hand,.sty-moment .sty-hand{
-aspect-ratio:390/780}
+.sty-card{border-radius:16px;overflow:hidden;box-shadow:var(--lift);
+background:#f4f6f8;align-self:start;inline-size:100%}
+.sty-step{font-weight:700;font-size:1.15rem;padding-block-end:8px;
+border-block-end:3px solid var(--accent)}
 .sty-num{display:inline-grid;place-items:center;inline-size:2.5rem;
 block-size:2.5rem;border-radius:99px;background:var(--accent);
 color:var(--accent-ink);font-weight:700}
@@ -120,9 +123,10 @@ calc(100% - 100cqi)))}}
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
 .sty-thread .sty-note,.sty-rec .sty-note{text-align:center}
-.sty-lit .sty-ring{border-color:var(--accent);box-shadow:0 0 0 4px
-color-mix(in srgb,var(--accent) 45%,transparent);margin-block-start:-4px;
-margin-inline-start:-4px;padding:0}
+/* the followed steps: a bar beside each, nothing that reads as a fault */
+.sty-lit .sty-ring{background:none;mix-blend-mode:normal;border:0;
+border-inline-start:4px solid var(--accent);padding:0;
+margin-inline-start:-12px;border-radius:0}
 @media(max-width:39.99rem){
 .sty-twin .sty-on-desk{display:none}
 .sty-twin .sty-on-phone{display:inline}
@@ -138,27 +142,31 @@ cover calc(18% + var(--n)*9%) cover calc(27% + var(--n)*9%)}
 animation-range:entry 0% cover 40%}
 }
 }
-@keyframes sty-light{from{opacity:0;scale:1.08}}
+@keyframes sty-light{from{opacity:0}}
 @keyframes sty-flat{from{transform:perspective(1600px) rotateX(14deg)
 scale(.94)}to{transform:perspective(1600px) rotateX(0)}}
-/* further screens, and a product's moment on the home page */
-.sty-shelf ul,.sty-moment ul{display:flex;gap:2rem;overflow-x:auto;
+/* further screens, side by side and staggered */
+.sty-shelf ul{display:flex;gap:2rem;overflow-x:auto;
 scroll-snap-type:x mandatory;list-style:none;margin:0 auto 1.5rem;
 padding:0 .5rem 2rem;max-inline-size:72rem}
-.sty-shelf li,.sty-moment li{flex:0 0 min(70vw,19rem);
-scroll-snap-align:center}
-.sty-shelf .sty-note,.sty-moment .sty-note{text-align:center}
+.sty-shelf li{flex:0 0 min(70vw,19rem);scroll-snap-align:center}
+.sty-shelf .sty-note,.sty-moment .sty-note,.sty-sheet .sty-note{
+text-align:center}
+.sty-sheet>.sty-shot,.sty-wall{max-inline-size:72rem;
+margin:0 auto 1.5rem}
 @media(min-width:64rem){
-.sty-shelf ul,.sty-moment ul{display:grid;overflow:visible;
+.sty-shelf ul{display:grid;overflow:visible;
 grid-template-columns:repeat(3,minmax(0,19rem));
 justify-content:center;column-gap:4rem;align-items:start}
-.sty-shelf li:nth-child(2),.sty-moment li:nth-child(2){
-margin-block-start:4rem}
+.sty-pair ul{grid-template-columns:repeat(2,minmax(0,32rem))}
+.sty-shelf li:nth-child(2){margin-block-start:4rem}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
-.sty-shelf li,.sty-moment li{animation:sty-up linear both;
-animation-timeline:view();animation-range:entry 0% entry 60%}
+.sty-shelf li{animation:sty-up linear both;animation-timeline:view();
+animation-range:entry 0% entry 60%}
+.sty-sheet>.sty-shot,.sty-wall{animation:sty-flat linear both;
+animation-timeline:view();animation-range:entry 0% cover 40%}
 }
 }
 .sty-moment h2{font-size:clamp(1.9rem,3.2vw,3rem)}

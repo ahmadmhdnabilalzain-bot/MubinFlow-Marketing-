@@ -149,7 +149,8 @@ export function productBody(page, lang, ctx, linkOf) {
   const at = placed(p, page.doc.en.sections);
   const opening = p.window ? appWindow : desk;
   const story = ctx.stories?.[p.name];
-  const told = { lang, name: p.name, note: p.note[lang] };
+  const told = { lang, name: p.name, note: p.note[lang],
+    words: ctx.words };
   const said = { p, lead: doc.lead, lang, ctx, acts, story };
   return [story?.cover?.own ? storyOpening(said)
     : opening({ ...said, ids: at.opening }),

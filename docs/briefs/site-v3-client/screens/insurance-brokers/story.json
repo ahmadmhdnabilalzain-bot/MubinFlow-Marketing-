@@ -19,6 +19,13 @@
    "flow-3",
    "flow-4",
    "flow-5"
+  ],
+  "names": [
+   "stepAbout",
+   "stepPapers",
+   "stepQuotes",
+   "stepPay",
+   "stepPolicy"
   ]
  },
  "thread": {
@@ -344,5 +351,6 @@
     }
    ]
   }
- ]
+ ],
+ "crops": {}
 }

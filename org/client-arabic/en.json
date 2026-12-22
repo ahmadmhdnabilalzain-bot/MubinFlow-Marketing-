@@ -1372,6 +1372,11 @@
  "site-story": {
   "claim": "A claim",
   "client": "A client",
-  "company": "A company"
+  "company": "A company",
+  "about": "About you",
+  "papers": "Documents",
+  "quotes": "Quotes",
+  "pay": "Payment",
+  "policy": "Policy"
  }
 }
