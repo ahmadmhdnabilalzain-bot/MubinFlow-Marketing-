@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zk).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zn).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -31,8 +31,10 @@ Rule 4uw: push this file at least every 30 minutes while work runs.
   short video he sent. Cause: no code read the pool's picture guides, and
   our fixed words asked for "clean" pictures of an "AI character".
   claude/w-real-people (worktree wt-real) mends it by the written steps (4zk):
-  cast, reference views, person on file, scenes on Nano Banana 3 only
-  (4pc), films on Muse Video 2 (4pa); one film test. No
+  cast, reference views, person on file, scenes on the best of Nano Banana 3,
+  Flux 3.1 and Muse Image 2 (4zm), films on Muse Video 2; one film test.
+- claude/w-pool-use (worktree wt-pool): knowledge is opened by the
+  action in hand, not by the service ordered (4zl, 4zn). No
   picture of a person is paid for elsewhere until it is joined.
 - w-blocks is joined (df525b674).
 - Joined since: w-site-frame, w-join-5, w-limits-3. A join left a name

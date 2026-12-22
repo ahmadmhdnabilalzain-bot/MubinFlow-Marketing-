@@ -28871,6 +28871,64 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4zm",
+   "source": {
+    "ledger": "4zm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I don't mind if you use Muse 2 as well, and even Flux 3.1 ",
+    "for images ... why I said Nano Banana first, because ",
+    "especially with images related to websites, Nano Banana 3 ",
+    "generates the images in layers where you can isolate stuff ",
+    "... That was the only reason. But ... other models are ",
+    "really good, especially Flux 3.1 for realism with people. ",
+    "Even Muse 2 ... For videos, we have Muse 2 and Happy 1. ",
+    "Those are the only two we're gonna use.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Flux 3.1 and Muse Image 2 join the allow-list; the kind of ",
+    "picture chooses the model by a judged test."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zn",
+   "source": {
+    "ledger": "4zn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"agents knowing what is there in the pool, and they get ",
+    "triggered when such thing is happening ... it's a website ",
+    "order, but if in the website there is a picture of humans ",
+    "... then automatically the skills of image generation ",
+    "should be triggered ... If they are writing a scenario, ",
+    "automatically the knowledge related to the storyline, ",
+    "hooks and stuff like that should be triggered. Every ",
+    "action should trigger something.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A map from action to guides; each call names its actions ",
+    "and is handed their guides; a call without them is ",
+    "refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

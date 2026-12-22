@@ -4663,3 +4663,21 @@ The owner's words are in
   the app makes or judges work on its own guess where the pool holds a
   guide: the guide for that work is handed over by code, the call is
   refused without it, and the work says which guide it followed.
+- **4zm** (2026-12-22) Owner: "I don't mind if you use Muse 2 as well,
+  and even Flux 3.1 for images ... why I said Nano Banana first, because
+  especially with images related to websites, Nano Banana 3 generates the
+  images in layers where you can isolate stuff ... That was the only
+  reason. But ... other models are really good, especially Flux 3.1 for
+  realism with people. Even Muse 2 ... For videos, we have Muse 2 and
+  Happy 1. Those are the only two we're gonna use." Rule, in place of
+  4pc: pictures may be made by Nano Banana 3, Flux 3.1 and Muse Image 2,
+  chosen by the kind of picture; Nano Banana 3 where parts are lifted
+  out (websites). Films stay on Muse Video 2 and Happy Wan (4pa).
+- **4zn** (2026-12-22) Owner: "agents knowing what is there in the pool,
+  and they get triggered when such thing is happening ... it's a website
+  order, but if in the website there is a picture of humans ... then
+  automatically the skills of image generation should be triggered ...
+  If they are writing a scenario, automatically the knowledge related to
+  the storyline, hooks and stuff like that should be triggered. Every
+  action should trigger something." Rule: knowledge is handed over by
+  the action in hand, whatever the service ordered.

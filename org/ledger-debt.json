@@ -835,5 +835,33 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zm",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "Flux 3.1 and Muse Image 2 join the allow-list; the kind of picture",
+   "chooses the model by a judged test."
+  ],
+  "files": [
+   "packages/media-gen/src/gen-models.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zn",
+  "grade": "partial",
+  "unit": "w-pool-use",
+  "plan": [
+   "A map from action to guides; each call names its actions and is",
+   "handed their guides; a call without them is refused."
+  ],
+  "files": [
+   "tools/lib/gen-loop-pool.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]
