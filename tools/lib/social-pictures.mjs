@@ -135,7 +135,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       record: r.record, asset: (where) => assetRecordOf({
         content: r.content, record: r.record }, where) };
   } catch (e) {
-    return { ok: false, why: String(e?.message ?? e).slice(0, 200) };
+    return { ok: false, why: String(e?.message ?? e) };
   }
 }
 

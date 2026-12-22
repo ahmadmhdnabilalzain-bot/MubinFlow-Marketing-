@@ -38,7 +38,7 @@ test('good files pass and over-limit files are refused in words', () => {
   for (const k of ['glb', 'lottie', 'rive', 'clip']) {
     assert.equal(g.checks[k].ok, true, k);
   }
-  assert.match(g.checks.heavy.reasons[0], /triangles; a reel takes at most/);
+  assert.match(g.checks.heavy.reasons[0], /600000 triangles; .*500000/);
   assert.match(g.checks.short.reasons[0], /4 to 30 s/);
   assert.match(g.checks.bigLottie.reasons[0], /limit is 500000/);
   assert.match(g.checks.badLottie.reasons[0], /cannot be read/);

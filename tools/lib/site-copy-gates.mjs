@@ -55,7 +55,7 @@ const QUOTES = /عرو?ض (ال)?(أسعار|سعر)(?![\u0621-\u064A])/g;
 
 /** An owner term with the sentence that broke it: a writer told only the
  * rule cannot find the place, and repairs blind. */
-const toldTerm = (f) => `${f.term}: "${f.line.slice(0, 160)}"${
+const toldTerm = (f) => `${f.term}: "${f.line}"${
   f.term === BRAND_TERM
     ? '; name the full product there, or say "we" or "our products"' : ''}`;
 

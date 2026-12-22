@@ -78,7 +78,7 @@ export async function bakeDepth(html, ctx) {
       } catch (e) {
         // a picture ffmpeg cannot read is the client's file to fix
         faults.push(`${DEPTH_ID}: the picture "${rel}" cannot be read: `
-          + String(e.message).slice(0, 80));
+          + String(e.message));
         continue;
       }
       if (got.ok) {

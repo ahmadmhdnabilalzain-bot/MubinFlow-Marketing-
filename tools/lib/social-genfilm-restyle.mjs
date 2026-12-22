@@ -84,7 +84,7 @@ export async function restyleFilm({ film, files, plate, id, dir, d }) {
     const probe = await d.probe(out);
     return recordOf({ film, clip, got, probe, seconds, out, d });
   } catch (e) {
-    return { error: String(e?.message ?? e).slice(0, 500) };
+    return { error: String(e?.message ?? e) };
   }
 }
 

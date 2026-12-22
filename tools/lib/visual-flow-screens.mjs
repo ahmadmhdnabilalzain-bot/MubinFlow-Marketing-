@@ -52,7 +52,7 @@ export function assetFaults(rows, live, root = process.cwd()) {
 
 function readList(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
-    return { why: `screens: no readable list: ${e.message.slice(0, 100)}` };
+    return { why: `screens: no readable list: ${e.message}` };
   }
 }
 

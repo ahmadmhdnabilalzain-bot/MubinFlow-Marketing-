@@ -76,7 +76,7 @@ export function cardPickRecord(orderFile, pick, by, at) {
   const files = cardFiles(orderFile, id);
   const check = readJson(path.join(path.dirname(files.picture),
     'check.json'));
-  return { ids: [id], by: String(by).trim().slice(0, 80),
+  return { ids: [id], by: String(by).trim(),
     words: pick.words, at,
     card: { id, picture: pictureFingerprint(files.picture),
       pictureFile: rel(files.picture), cards: rel(files.cards),

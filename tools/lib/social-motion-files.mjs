@@ -19,7 +19,7 @@ const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 
 /** What each kind may weigh, and what a GLB or a clip may hold. */
 export const FILE_LIMITS = { glbBytes: 20 * 1024 * 1024,
-  glbTriangles: 200_000, lottieBytes: 500_000, lottieFrames: 450,
+  glbTriangles: 500_000, lottieBytes: 500_000, lottieFrames: 450,
   riveBytes: 5 * 1024 * 1024, clipBytes: 100e6, clipMin: 4, clipMax: 30 };
 export const FILE_KINDS = ['glb', 'lottie', 'rive', 'clip'];
 const at = (b, i, s) => [...s].every((c, k) => b[i + k] === c.charCodeAt(0));

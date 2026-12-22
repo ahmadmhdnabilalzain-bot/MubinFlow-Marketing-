@@ -168,7 +168,7 @@ export async function checkSeoGeo(source, opts = {}) {
  * no gate fails; the evidence names the count and the first faults. */
 export function seoGeoPreLaunch(dir, opts = {}) {
   const r = checkSeoGeoDir(dir, opts);
-  const first = r.problems.slice(0, 3).map((p) => `${p.gate}: ${p.message}`);
+  const first = r.problems.map((p) => `${p.gate}: ${p.message}`);
   return { pass: r.ok, evidence: r.ok
     ? `${r.gates} SEO and GEO gates passed, ${r.gaps.length} named gaps`
     : `${r.problems.length} SEO and GEO problems; ${first.join('; ')}`,

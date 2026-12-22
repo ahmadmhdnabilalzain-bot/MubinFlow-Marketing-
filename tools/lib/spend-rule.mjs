@@ -49,7 +49,7 @@ export async function spendCommand(file, opts, deps) {
   if (bad.length > 0) return refuse(bad);
   const order = deps.read(file);
   const cap = opts['no-cap'] === true ? 'none' : Number(opts.cap);
-  const entry = { cap, until: UNTIL, by: opts.by.trim().slice(0, 80),
+  const entry = { cap, until: UNTIL, by: opts.by.trim(),
     said: opts.said, date: uae(Date.now()).slice(0, 10) };
   const w = await openMakeHost(file, order);
   try {

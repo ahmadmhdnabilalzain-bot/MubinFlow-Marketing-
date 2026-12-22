@@ -38,8 +38,8 @@ const uae = (ms) => new Date(ms + 4 * 3600_000).toISOString()
  * else each section of the brief is one the concepts may carry. */
 export function statementsOf(brief) {
   const rows = Object.entries(brief ?? {});
-  return rows.slice(0, 12).map(([k, v], i) => ({ id: `S${i + 1}`,
-    text: `${k}: ${text(v)}`.slice(0, 590) }));
+  return rows.map(([k, v], i) => ({ id: `S${i + 1}`,
+    text: `${k}: ${text(v)}` }));
 }
 
 /** The brief's sections that record the current site (a rework reads
@@ -66,7 +66,7 @@ export async function scopeOf(order, opts, signed, brief, screens) {
     ...(products.length > 1 ? { family: { products,
       screenOf: Array.isArray(screens) ? {} : screens.screenOf ?? {} } }
       : {}),
-    ...(rework ? { rework: { oldCopy: old.slice(0, 800) } } : {}) };
+    ...(rework ? { rework: { oldCopy: old } } : {}) };
 }
 
 /** The lines of a current site's copy from a file: the string
@@ -76,8 +76,7 @@ export function oldCopyLines(src) {
   const lit = [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'/g)]
     .map((m) => m[1] ?? m[2]);
   const flat = (lit.length > 20 ? lit.join(' ') : src).replace(/\s+/g, ' ');
-  return flat.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length >= 4)
-    .map((x) => x.slice(0, 390));
+  return flat.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length >= 4);
 }
 
 /** Where the floor guidelines are read from: the repository, or
@@ -162,7 +161,7 @@ export async function councilInput(order, opts) {
   const own5 = said.length >= 5 ? said : own ? statementsFromText(brief)
     : statementsOf(signed.brief);
   return { job: opts['job-number'] ?? (own ? 'INT-council' : ''),
-    brief: brief.slice(0, 60_000),
+    brief,
     orderContext: `${leadersContext()}${orderContext(order,
       { rework: Boolean(scope.rework) })}`,
     ...(signed?.websiteStudy && !scope.rework ? { websiteStudy: text(
@@ -194,8 +193,8 @@ export async function floorReady(order, rootDir = floorRootOf()) {
 /** For a stand-in brief (a text file): its paragraphs are statements. */
 function statementsFromText(t) {
   const ps = t.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim())
-    .filter((p) => p.length > 20).slice(0, 12);
-  return ps.map((p, i) => ({ id: `S${i + 1}`, text: p.slice(0, 590) }));
+    .filter((p) => p.length > 20);
+  return ps.map((p, i) => ({ id: `S${i + 1}`, text: p }));
 }
 
 /** The step record of a run (the document comes after, from the

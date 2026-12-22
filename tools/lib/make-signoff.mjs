@@ -85,7 +85,7 @@ async function signOne(fileName, artifact, opts, deps) {
   const order = deps.read(fileName);
   const w = await openMakeHost(fileName, order);
   try {
-    const who = { name: String(opts.by ?? order.client).slice(0, 80),
+    const who = { name: String(opts.by ?? order.client),
       role: order.ownSite ? 'owner' : 'client',
       proof: `typed "${String(opts.typed).trim().slice(0, 40)}" at `
         + `${uae(Date.now())} through the signoff command` };

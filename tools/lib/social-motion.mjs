@@ -232,7 +232,7 @@ export async function renderMotion({ motion, plate, id, dir, doors,
     return { ...r, more, ...(made ? { made: { frames: made.frames,
       tracked: made.tracked } } : {}) };
   } catch (e) {
-    return { ok: false, message: String(e?.message ?? e).slice(0, 500) };
+    return { ok: false, message: String(e?.message ?? e) };
   } finally {
     ov.cleanup();
     fs.rmSync(plateFile, { force: true });

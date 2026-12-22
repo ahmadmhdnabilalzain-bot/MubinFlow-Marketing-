@@ -9,8 +9,6 @@ import path from 'node:path';
 import { checkSeoGeoDir } from './seo-geo-gates.mjs';
 import { CHROMES, missingTools } from './build-machine.mjs';
 
-const SHOWN = 25;
-
 /** Refusal lines for a build record; [] when the gates pass. */
 export function seoGeoRefusals(rec, orderFile, opts = {}) {
   if (!rec.buildDir) return ['website-build: the record names no buildDir, '
@@ -23,11 +21,9 @@ export function seoGeoRefusals(rec, orderFile, opts = {}) {
     config: { ...(rec.seoGeo ?? {}), ...(opts.config ?? {}) },
     lighthouse: rec.lighthouse && path.resolve(path.dirname(orderFile),
       rec.lighthouse) });
-  const lines = r.problems.slice(0, SHOWN).map((p) => `website-build: SEO `
+  const lines = r.problems.map((p) => `website-build: SEO `
     + `and GEO gate ${p.gate} (items ${p.items.join(', ')}) ${p.where}: `
     + p.message);
-  if (r.problems.length > SHOWN) lines.push(`website-build: and `
-    + `${r.problems.length - SHOWN} more SEO and GEO problems`);
   return lines;
 }
 

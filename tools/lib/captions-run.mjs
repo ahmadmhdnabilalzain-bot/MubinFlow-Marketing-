@@ -122,7 +122,7 @@ export async function makeCaptions({ captions, dir, id, film, recorded,
       readingFaults: readingFaults(cues), subtitleWriter:
       `pysubs2 ${sub.pysubs2}`, loudness: loud, files } };
   } catch (e) {
-    return { error: String(e?.message ?? e).slice(0, 500) };
+    return { error: String(e?.message ?? e) };
   } finally {
     if (!tmp) fs.rmSync(work, { recursive: true, force: true });
   }
