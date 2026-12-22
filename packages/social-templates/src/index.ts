@@ -39,3 +39,10 @@ export { renderTrend as marketingRenderTrend,
 export type { TrendInput as MarketingTrendInput } from "./trend";
 export { runsOf as marketingRunsOf, runsHtml as marketingRunsHtml,
   visibleOf as marketingVisibleOf } from "./runs";
+export { checkDoc as marketingCheckDoc } from "./doc/check";
+export { renderFrame as marketingRenderFrame } from "./doc/render";
+export { paletteOf as marketingPaletteOf } from "./doc/palette";
+export { SIZES as MARKETING_DOC_SIZES } from "./doc/types";
+export type { DesignDoc as MarketingDesignDoc, DocBrand as
+  MarketingDocBrand, FrameDoc as MarketingFrameDoc, Screen as
+  MarketingScreen } from "./doc/types";
