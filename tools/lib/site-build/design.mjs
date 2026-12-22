@@ -56,13 +56,8 @@ export const fits = (nodes, screens) => (nodes[0]?.k !== 'h2' ? ['prose']
 export function pageTask(c, page) {
   return [`Plan the page "${page.key}" so it differs in rhythm from the `
     + 'other pages and follows the concept.',
-<<<<<<< HEAD
-  ...(page.key === 'home' && c.staged ? [STAGED] : []),
   data('the concept', c.conceptText), ...toMend(c),
   data('the site system', c.system),
-=======
-  data('the concept', c.conceptText), data('the site system', c.system),
->>>>>>> origin/claude/w-site-lower
   data('the page', outline(page)),
   `Product screens (real, shown unaltered): ${c.screenIds.join(', ')
     || 'none'}.`,
