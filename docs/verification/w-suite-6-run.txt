@@ -1,0 +1,5 @@
+website-launch walk, en and ar, after the asset records.
+npx vitest run -c vitest.journeys.config.ts website-launch
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Duration  81.62s (tests 91%, import 5%, transform 5%)

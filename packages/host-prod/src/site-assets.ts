@@ -1,0 +1,64 @@
+// The asset records of a website's files, filed by the host: the
+// client's uploads as they reach the order's folder, and at delivery
+// what the build made (its notes) and every copy of an upload. A file
+// nothing here accounts for stays unrecorded, and delivery refuses it.
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { marketingRecordAsset, marketingRecordUpload }
+  from "@payroll/marketing/marketing";
+import type { ProdHost } from "./build";
+
+const shaOf = (b: Uint8Array) =>
+  createHash("sha256").update(b).digest("hex");
+
+const uploadsOf = (orderDir: string) => {
+  const dir = path.join(orderDir, "uploads");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).map((name) => ({ name,
+    bytes: fs.readFileSync(path.join(dir, name)) }));
+};
+
+export async function recordUploads(h: ProdHost, client: string,
+  job: string, orderDir: string): Promise<void> {
+  for (const u of uploadsOf(orderDir)) {
+    const r = await marketingRecordUpload(h.ports.store, { client,
+      jobNumber: job, ...u, at: h.time.iso() });
+    if (!r.ok) console.warn(`upload record ${u.name}: ${r.message}`);
+  }
+}
+
+type Note = { path: string; origin: string };
+
+function notesOf(orderDir: string): Note[] {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(orderDir,
+      "build-provenance.json"), "utf8")) as Note[];
+  } catch { return []; }
+}
+
+/** Files the records of a built site before it is delivered. A refused
+ * or standing record is left to the delivery's own check. */
+export async function fileSiteAssets(h: ProdHost, client: string,
+  job: string, orderDir: string,
+  built: readonly { path: string; bytes: Uint8Array }[]) {
+  const file = (rec: object) => marketingRecordAsset(h.ports.store,
+    { client, jobNumber: job, at: h.time.iso(), ...rec } as never);
+  const uploads = uploadsOf(orderDir);
+  for (const f of built) {
+    const sha256 = shaOf(f.bytes);
+    const up = uploads.find((u) => shaOf(u.bytes) === sha256);
+    if (up) {
+      await file({ path: f.path, origin: "client-supplied", sha256,
+        upload: `uploads/${up.name}`, by: client });
+    }
+  }
+  // parents (fonts have none) are filed before what was made from them
+  const notes = notesOf(orderDir);
+  for (const n of notes.filter((x) => x.origin !== "derived")) {
+    await file(n);
+  }
+  for (const n of notes.filter((x) => x.origin === "derived")) {
+    await file(n);
+  }
+}

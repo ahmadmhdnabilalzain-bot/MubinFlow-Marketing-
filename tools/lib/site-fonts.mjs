@@ -54,7 +54,7 @@ export function installFonts(dir, arabic = false) {
   }
   for (const l of arabic ? ['Inter', 'IBM-Plex-Sans-Arabic']
     : ['Inter']) {
-    fs.copyFileSync(path.join(SRC, `OFL-${l}.txt`),
+    fs.copyFileSync(path.join(SRC, `${l}-OFL.txt`),
       path.join(to, `OFL-${l}.txt`));
   }
   return { css, preload };

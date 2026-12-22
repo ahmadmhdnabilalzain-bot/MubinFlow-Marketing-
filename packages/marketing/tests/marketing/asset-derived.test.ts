@@ -1,0 +1,77 @@
+// The client's logo recorded as it is uploaded, and icons recorded as
+// derived from their parent: each planted fault refuses by name.
+import { describe, expect, it } from "vitest";
+import {
+  marketingAssetLines, marketingRecordAsset, marketingRecordUpload,
+} from "../../src/marketing";
+import { sha256Of } from "../../src/marketing/services/asset-derived";
+import { C, RIGHTS, world } from "./zip-kit";
+
+const LOGO = Buffer.from("<svg/>");
+const ICON = Buffer.from("icon-bytes");
+const at = "2026-12-16T09:00:00.000Z";
+const SITE = [{ path: "assets/logo.svg", bytes: LOGO },
+  { path: "icon-192.png", bytes: ICON }];
+
+async function filed() {
+  const w = await world();
+  const rec = (r: object) => marketingRecordAsset(w.store,
+    { client: C, jobNumber: w.job, at, ...r } as never);
+  await marketingRecordUpload(w.store, { client: C, jobNumber: w.job,
+    name: "logo.svg", bytes: LOGO, at });
+  const logo = () => rec({ path: "assets/logo.svg",
+    origin: "client-supplied", upload: "uploads/logo.svg", by: C,
+    sha256: sha256Of(LOGO) });
+  const icon = (over: object = {}) => rec({ path: "icon-192.png",
+    origin: "derived", parent: "assets/logo.svg", step: "site-icons",
+    parentSha256: sha256Of(LOGO), sha256: sha256Of(ICON), ...over });
+  const lines = (files = SITE) => marketingAssetLines(w.store, C, w.job,
+    files, RIGHTS);
+  return { w, rec, logo, icon, lines };
+}
+
+describe("uploads and derived files", () => {
+  it("an icon takes the rights of the client's logo", async () => {
+    const k = await filed();
+    expect((await k.logo()).ok).toBe(true);
+    expect((await k.icon()).ok).toBe(true);
+    const got = await k.lines();
+    expect(got.problems).toEqual([]);
+    expect(got.lines[1]).toMatchObject({ path: "icon-192.png",
+      licence: expect.stringContaining(
+        "Made by us from assets/logo.svg (site-icons)") });
+  });
+
+  it("planted: a copy that is not the uploaded bytes", async () => {
+    const k = await filed();
+    const r = await k.rec({ path: "assets/logo.svg",
+      origin: "client-supplied", upload: "uploads/logo.svg", by: C,
+      sha256: sha256Of(ICON) });
+    expect(JSON.stringify(r)).toContain("no-upload");
+  });
+
+  it("planted: a parent with no record", async () => {
+    const k = await filed();
+    expect(JSON.stringify(await k.icon()))
+      .toContain("assets/logo.svg has no asset record");
+  });
+
+  it("planted: a parent other than the one recorded", async () => {
+    const k = await filed();
+    await k.logo();
+    expect(JSON.stringify(await k.icon({ parentSha256: sha256Of(ICON) })))
+      .toContain("changed since it was made from it");
+  });
+
+  it("planted: the file or its parent changed before shipping",
+    async () => {
+      const k = await filed();
+      await k.logo();
+      await k.icon();
+      const got = await k.lines(SITE.map((f) => ({ path: f.path,
+        bytes: Buffer.from("other") })));
+      expect(got.problems).toEqual([
+        "assets/logo.svg: changed since its asset record was made",
+        "icon-192.png: changed since its asset record was made"]);
+    });
+});

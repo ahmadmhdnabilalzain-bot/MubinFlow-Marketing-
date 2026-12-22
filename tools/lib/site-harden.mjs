@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { installFonts, rewriteFamilies } from './site-fonts.mjs';
 import { hexOf, iconTags, makeIcons } from './site-icons.mjs';
+import { noteProvenance } from './site-provenance.mjs';
 import { optimisePictures } from './site-images.mjs';
 import { headersFile, htaccessFile, metaCsp } from './site-headers.mjs';
 import { measurePage, repairRules } from './site-repair.mjs';
@@ -104,6 +105,7 @@ export async function hardenSite(dir, { name, origin }) {
   const look = state.look ?? { bg: [0, 0, 0], fg: [255, 255, 255] };
   await makeIcons(dir, { name, look, from: hero ? path.join(dir, hero)
     : null });
+  noteProvenance(dir, hero ?? null);
   const blocks = [...new Set(files.flatMap((f) => [...fs.readFileSync(
     path.join(dir, f), 'utf8').matchAll(/data-mf-block="([^"]+)"/g)]
     .map((x) => x[1])))];

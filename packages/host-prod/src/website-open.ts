@@ -16,6 +16,7 @@ import {
   briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
 } from "./order-inputs";
 import { ensureJobFolder } from "./job-usage";
+import { recordUploads } from "./site-assets";
 
 export type Opened = { ok: true; file: string; opened: boolean }
   | { ok: false; code: "no-intake" | "refused" | "no-tools";
@@ -96,6 +97,7 @@ async function readyForDocs(h: ProdHost, d: OrderDeps, client: string,
   if (!job) return;
   const made = await ensureJobFolder(h.ports.store, root, client, job);
   if (!made.ok) console.warn(made.message);
+  await recordUploads(h, client, job, path.dirname(file));
 }
 
 /** Opens the order file of a paid website order, once; a file that

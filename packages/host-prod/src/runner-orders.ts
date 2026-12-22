@@ -6,6 +6,7 @@
 // own (tools/lib), loaded when the runner starts.
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { readBuildFilesOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
@@ -16,6 +17,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { fileCardDocs } from "./card-filing";
+import { fileSiteAssets } from "./site-assets";
 import { ensureJobFolder } from "./job-usage";
 
 type Files = (client: string) => Record<string, string>;
@@ -214,7 +216,8 @@ type Made = { artifact?: string; loop?: { job?: string;
  * from the order's picture step and filed once, so the zip's licence
  * lines can name it. A record already filed is not filed again. */
 async function fileHeroAsset(h: ProdHost, client: string, job: string,
-  orderFile: string, built: { path: string }[]): Promise<void> {
+  orderFile: string, built: { path: string; bytes: Uint8Array }[]):
+  Promise<void> {
   const hero = built.find((f) => /-hero-picture\.[a-z]+$/.test(f.path));
   if (!hero) return;
   let records: Made[] = [];
@@ -226,7 +229,8 @@ async function fileHeroAsset(h: ProdHost, client: string, job: string,
   if (!made?.loop?.job || !r?.model || !r.route) return;
   await marketingRecordAsset(h.ports.store, { client, jobNumber: job,
     path: hero.path, origin: "made", model: r.model, route: r.route,
-    loop: made.loop.job, at: h.time.iso() } as never);
+    loop: made.loop.job, sha256: createHash("sha256")
+      .update(hero.bytes).digest("hex"), at: h.time.iso() } as never);
 }
 
 /** A built site of an approved order with no host yet is delivered as a
@@ -250,6 +254,8 @@ export async function deliverDue(h: ProdHost, d: OrderDeps & {
         + "'runner-done' and key = $1", [key]);
       if (seen.rows.length > 0) continue;
       await fileHeroAsset(h, c, job, d.files(c)[id]!, built);
+      await fileSiteAssets(h, c, job, path.dirname(d.files(c)[id]!),
+        built);
       const r = await d.deliver({ client: c, job, version: 1,
         name: `${c}-site`, files: built });
       if (!r.ok) continue;

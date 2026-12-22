@@ -9,7 +9,7 @@ import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 
 export const MarketingAssetOrigin = z.enum(["made", "client-supplied",
-  "our-font"]);
+  "our-font", "derived"]);
 export type MarketingAssetOrigin = z.infer<typeof MarketingAssetOrigin>;
 
 export const MarketingAssetRecord = z.strictObject({
@@ -28,6 +28,13 @@ export const MarketingAssetRecord = z.strictObject({
    * placed it. */
   upload: text(1, 300).optional(),
   by: text(1, 120).optional(),
+  /** The hash of the asset's bytes; a changed asset is refused. */
+  sha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  /** derived: the asset it was made from (its path in this job), that
+   * asset's hash, and the step of ours that made it. */
+  parent: text(1, 300).optional(),
+  parentSha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  step: text(1, 60).optional(),
   /** our-font: the font's id, the stem of its licence file. */
   font: text(1, 120).optional(),
   at: Timestamp,
@@ -46,6 +53,12 @@ export const MarketingAssetRecord = z.strictObject({
     need("by", "a client's file says who placed it");
   }
   if (r.origin === "our-font") need("font", "a font names its id");
+  if (r.origin === "derived") {
+    need("sha256", "a derived file names its own hash");
+    need("parent", "a derived file names its parent");
+    need("parentSha256", "a derived file names its parent's hash");
+    need("step", "a derived file names the step that made it");
+  }
 });
 export type MarketingAssetRecord = z.infer<typeof MarketingAssetRecord>;
 export const marketingAssetKey = (r: { jobNumber: string; path: string }) =>
