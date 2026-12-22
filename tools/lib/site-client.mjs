@@ -3,6 +3,7 @@
 // run the flow's own `signoff`, so the word, the checks and the job's
 // history are the command line's. Each write names the version the
 // client was shown; a changed document is refused, not signed.
+import { waitFile } from './wait-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,18 +41,18 @@ function screenPage(s) {
     arabic: text('ar') };
 }
 
-function waitingDoc(artifact, mark) {
-  const raw = fs.readFileSync(path.resolve(root, mark.doc), 'utf8');
+function waitingDoc(file, order, artifact, mark) {
+  const raw = fs.readFileSync(waitFile(file, order, mark.doc), 'utf8');
   const token = createHash('sha256').update(`${mark.version ?? 1}|${
     mark.since}|${raw}`).digest('hex').slice(0, 24);
   return { artifact, state: 'waiting', version: mark.version ?? 1, token,
     ...contentOf(artifact, JSON.parse(raw).body) };
 }
 
-function docState(order, step, artifact) {
+function docState(file, order, step, artifact) {
   const due = step.due.find((d) => d.artifact === artifact);
   if (due) {
-    return waitingDoc(artifact,
+    return waitingDoc(file, order, artifact,
       order.awaiting.find((a) => a.artifact === artifact));
   }
   if (step.approved.includes(artifact)) {
@@ -83,7 +84,7 @@ export function siteDocsView(file) {
   const step = siteApproval(order);
   const canApprove = step.due.length > 0 && step.blocked.length === 0;
   return { client: order.client, canApprove,
-    docs: SITE_APPROVED.map((a) => docState(order, step, a)),
+    docs: SITE_APPROVED.map((a) => docState(file, order, step, a)),
     facts: factsOf(order, step, canApprove) };
 }
 

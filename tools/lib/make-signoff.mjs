@@ -1,5 +1,6 @@
 // The client's sign-off of a made document (LEDGER 4lm): the typed
 // confirming word alone.
+import { waitFile } from './wait-file.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { conceptDocFaults } from './concept-set.mjs';
@@ -15,9 +16,9 @@ import {
 
 /** What the client's approval puts on the order: the record, the
  * document file with its approval, the order's lists. */
-function signOrder(order, artifact, who, typed, doc) {
+function signOrder(fileName, order, artifact, who, typed, doc) {
   const mark = order.awaiting.find((a) => a.artifact === artifact);
-  fs.writeFileSync(path.resolve(mark.doc), json({
+  fs.writeFileSync(waitFile(fileName, order, mark.doc), json({
     envelope: doc.envelope, body: doc.body }));
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
@@ -51,10 +52,10 @@ async function signSiteDocuments(fileName, opts, deps) {
 }
 
 /** A waiting concept that is not the picked card's is never signed. */
-function cardFaults(order, artifact) {
+function cardFaults(fileName, order, artifact) {
   const mark = (order.awaiting ?? []).find((a) => a.artifact === artifact);
   if (artifact !== 'website-concept' || !mark) return [];
-  const text = readText(path.resolve(mark.doc));
+  const text = readText(waitFile(fileName, order, mark.doc));
   return conceptDocFaults(order, text ? JSON.parse(text).body : undefined);
 }
 
@@ -72,7 +73,7 @@ export async function signoffCommand(fileName, artifact, opts, deps) {
   const isWord = await confirmWordOf(order);
   const bad = [...signoffProblems(order, artifact, opts.typed, opts.by,
     { isWord, agents: deps.agents, ownSite: order.ownSite === true }),
-  ...cardFaults(order, artifact)];
+  ...cardFaults(fileName, order, artifact)];
   if (bad.length > 0) return refuse(bad);
   await signOne(fileName, artifact, opts, deps);
 }
@@ -89,7 +90,7 @@ async function signOne(fileName, artifact, opts, deps) {
     const done = await approveDoc(w, artifact, at.version ?? 1, who);
     if (!done.ok) return refuse([`signoff-store: ${done.message}`]);
     const doc = (await docOf(w, artifact, at.version ?? 1)).record;
-    signOrder(order, artifact, who, String(opts.typed), doc);
+    signOrder(fileName, order, artifact, who, String(opts.typed), doc);
     await logEvent(w, { kind: 'client', id: who.name }, 'client-approval',
       artifact, `${artifact}-v${at.version ?? 1}`, `${who.name} typed `
       + `the confirming word and approved ${artifact}`);

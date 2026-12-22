@@ -1,0 +1,23 @@
+waiting: ["website-brief v2"]
+doc: v2 signed-off
+remade: null
+
+$ make website-brief held
+REMAKE website-brief: source corrected before the client's approval
+WAITING website-brief: held (4ua): the review and sign-off of website-brief v3 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"website-brief","version":3,"agent":"operations-manager"} with `ledger`, `words` and `date` quoting the owner
+seat calls: 0; agent runs: none
+
+$ make website-brief lifted
+RECORDED website-brief make by account-manager (USD 0.0000)
+RECORDED website-brief sign-off by operations-manager (approved) (USD 0.0042)
+AWAITING website-brief: the client's typed confirming word signs it (signoff <order> website-brief --typed <word>)
+seat calls: 0; agent runs: review website-brief, sign website-brief
+waiting: ["website-brief v3"]
+doc: v3 signed-off
+remade: "source corrected before the client's approval"
+
+$ make website-brief lifted
+WAITING website-brief: the client has not yet approved it on their page
+seat calls: 0; agent runs: none
+
+Copy of the order: COPY/order
