@@ -13,18 +13,17 @@ import { framed, legalRows } from './site-copy-doc.mjs';
 import { completed } from './site-copy-parts.mjs';
 import { withFixed } from './site-copy-fixed.mjs';
 import { reglossedBody } from './site-copy-gloss.mjs';
-import { pointsOf, routed } from './site-copy-points.mjs';
+import { ignored, pointsOf, routed } from './site-copy-points.mjs';
 import { revisedPage, revisedRow } from './site-return-page.mjs';
 import { LINES_OF, revisedLines } from './site-return-lines.mjs';
 import { withRulePoints } from './site-return-faults.mjs';
 
-const KEPT = ['legalChanges', 'claimsList'];
-
-/** The parts a point may be routed to. A legal page's text is the
- * client's own and is changed only by a proposal, so it is no part. */
+/** The parts a point may be routed to: only what is rewritten here. A
+ * legal page's text is the client's own, changed only by a proposal, and
+ * the claims list is made by code, so neither is a part. */
 const partsOf = (body) => [
   ...body.pages.filter((p) => !LEGAL.test(p.heading)).map((p) => p.path),
-  ...Object.keys(LINES_OF).filter((k) => body[k]), ...KEPT];
+  ...Object.keys(LINES_OF).filter((k) => body[k])];
 
 /** The pages and line parts with a point, revised, not yet gated. */
 async function revisions(ctx, f, body, of, version) {
@@ -96,8 +95,9 @@ export async function returnedCopy(order, given, before, seats) {
   const ar = given.concept.headline.ar || homeH1(body);
   const f = { ...given, concept: { ...given.concept,
     headline: { ...given.concept.headline, ar } } };
-  const { of, unplaced } = await routed(ctx, f, pointsOf(envelope),
-    partsOf(body), version);
+  const points = pointsOf(envelope);
+  const { of, unplaced } = await routed(ctx, f, points, partsOf(body),
+    version);
   const done = await revisions(ctx, f, body,
     withRulePoints(f, body, of), version);
   const revised = withHeadline(await applied(ctx, f, body, done, version));
@@ -110,6 +110,7 @@ export async function returnedCopy(order, given, before, seats) {
     ...(changes.length ? { legalChanges: changes } : {}) });
   const document = framed(order, f,
     await reglossedBody(ctx, f, body, fixed, version), changes,
-    unplaced.map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
+    [...unplaced, ...ignored(points, of, body, revised)]
+      .map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
   return { document };
 }

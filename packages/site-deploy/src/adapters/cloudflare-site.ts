@@ -5,7 +5,7 @@
 import { d1Store } from "../d1-count";
 import { createCounter, type Events, type Values } from "../site-count";
 import { plain, readPost, split } from "../site-post";
-import { formReady, limited, runHeld, takeForm, type Env,
+import { busy, formReady, limited, runHeld, takeForm, type Env,
   type FormConfig, type MailOf } from "./cloudflare-form";
 
 export type { Env } from "./cloudflare-form";
@@ -49,6 +49,10 @@ export function createSiteWorker(config: SiteWorkerConfig,
     const sent = split(await readPost(req));
     if (!sent) return json({ ok: false, code: "invalid-input" }, 422);
     const { product, rest } = sent;
+    // a product the site does not sell is not passed on in the mail
+    if (product && !config.values["product"]?.includes(product)) {
+      return json({ ok: false, code: "invalid-input" }, 422);
+    }
     const answer = await submit(rest);
     if (!answer.ok) return json(answer, 422);
     await countSent(env, product, rest["lang"] ?? "",
@@ -56,10 +60,10 @@ export function createSiteWorker(config: SiteWorkerConfig,
     return json(answer);
   }
   async function click(req: Request, env: Env): Promise<Response> {
-    if (env.STAGE !== "preview" && !env.LIMIT) {
+    if (env.STAGE !== "preview" && !env.CLICKS) {
       return json({ ok: false, code: "not-connected" }, 503);
     }
-    if (await limited(req, env, "click:")) {
+    if (await busy(env)) {
       return json({ ok: false, code: "rate-limited" }, 429);
     }
     const { event = "", language = "", sendId } = await readPost(req);

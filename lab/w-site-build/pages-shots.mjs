@@ -26,7 +26,7 @@ fs.rmSync(work, { recursive: true, force: true });
 fs.mkdirSync(work, { recursive: true });
 fs.mkdirSync(shots, { recursive: true });
 const { file, order, deps } = standInOrder(work);
-const filed = (a) => order.records.findLast((r) => r.artifact === a)
+const filed = (a) => order.records.findLast((r) => r.artifact === a && r.files)
   .files[0];
 // the filed captures of both products, as the order registers them
 order.screenAssets = JSON.parse(fs.readFileSync(
@@ -46,6 +46,7 @@ concept.body.landingConcepts[0].screenIds = SCREENS;
 concept.body.landingConcepts[0].logo = 'mubinflow-wordmark-paper.svg';
 fs.writeFileSync(filed('website-concept'), JSON.stringify(concept));
 const make = buildMaker({ ...deps, live: true, keep: true, look: null,
+  origin: order.origin,
   ask: stepAsk(standInAsk([])), loop: loopOf(false) });
 const r = await make({ step: 'website-build', order, file,
   jobNumber: 'INT-pages', guidelines: guidelinesOf(config()) });

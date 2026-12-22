@@ -174,3 +174,19 @@ test('a scene is not a scroll box, or its motion never runs', () => {
     './lib/site-build/pages/product.css', import.meta.url), 'utf8');
   assert.match(css, /\.pp-scene\{[^}]*overflow:clip/);
 });
+
+test('a window whose scenes use every capture still opens on one', () => {
+  const { page, ctx } = setup();
+  const marketing = sitePlanOf(briefFixture(), pagesCopyFixture()).pages
+    .find((p) => p.key === 'marketing');
+  const id = MARKET[0];
+  const full = { ...ctx, captures: [{ id,
+    product: 'MubinFlow - Marketing' }], first: stageOf(pagesCopyFixture(), {
+    pages: ctx.pages, concept: { ...concept, screenIds: [...SCREENS, id] },
+    assets: [{ id, product: 'MubinFlow - Marketing' }] }),
+  screens: { ...ctx.screens, [id]: { src: 'assets/m.png', w: 1600,
+    h: 1000 } } };
+  assert.ok(page && marketing.doc.en.sections.length >= 1);
+  const body = productBody(marketing, 'en', full, linkOf);
+  assert.match(body.slice(0, body.indexOf('pp-scene')), /assets\/m\.png/);
+});

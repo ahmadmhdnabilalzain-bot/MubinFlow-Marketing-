@@ -33,9 +33,16 @@ export const footprint = (site) => indexable(site)
     !UAE_WORDS[localeOf(pg)].test(pg.p.text)).map((pg) => msg(pg.url,
     'the home page does not name the UAE as the service footprint'));
 
+// a denial governs the very word it precedes; "why not" denies nothing
+const DENIED = '(?<!(?<!\\bwhy )\\bnot (?:a |an )?)';
+// the denial is a whole word: "فعلا" ends like one and denies nothing
+const DENIED_AR = '(?<!(?<![\\u0621-\\u065F])[وف]?(?:لا|ليس|ليست|غير) )';
 export const CLAIM = rx(['\\bISO ?\\d{4,5}\\b', '\\bSOC ?2\\b',
-  '\\bPCI[- ]?DSS\\b', '\\bHIPAA\\b', 'GDPR[- ]compliant', '\\bcertified\\b',
-  '\\bcertification\\b', '\\baccredited\\b', 'regulator[- ]approved',
+  '\\bPCI[- ]?DSS\\b', '\\bHIPAA\\b', 'GDPR[- ]compliant',
+  `${DENIED}\\bcertified\\b`, `${DENIED}\\bcertification\\b`,
+  '\\baccredited\\b', 'regulator[- ]approved',
+  `${DENIED_AR}(?:شهادة (?:اعتماد|من)|على شهادة)`,
+  `${DENIED_AR}معتمد(?:ون|ين|ة)? (?:من|لدى)`,
   '\\bfully compliant\\b', 'guaranteed (top )?(rank|result)']);
 export const noClaims = (site) => indexable(site)
   .filter((pg) => CLAIM.test(pg.p.text)).map((pg) => msg(pg.url,

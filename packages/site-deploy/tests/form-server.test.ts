@@ -21,6 +21,7 @@ const worker = createSiteWorker({ events: {}, values: {},
   form: { id: "contact" } }, () => mail);
 const env = (over: Partial<Env> = {}): Env => ({ COUNTS: COUNTS(NOW),
   STAGE: "live", LIMIT: { limit: async () => ({ success: true }) },
+  HOLD_KEYS: {} as never,
   SITE_FORM_INBOX: "inbox@demo.example", ...over });
 const through = (e: Env): Http => async (r) => {
   const res = await worker.fetch(new Request(r.url, { method: r.method,
@@ -46,6 +47,7 @@ describe("the form server answers before a site goes live", () => {
   it.each([
     ["not live", { STAGE: "preview" as const }, "settings"],
     ["no limiter", { LIMIT: undefined }, "settings"],
+    ["no key store", { HOLD_KEYS: undefined }, "settings"],
     ["no inbox", { SITE_FORM_INBOX: undefined }, "settings"],
     ["no schedule run", { COUNTS: COUNTS(undefined) }, "schedule"],
     ["a stale schedule", { COUNTS: COUNTS(NOW - 3 * 3_600_000) },

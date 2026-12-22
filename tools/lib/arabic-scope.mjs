@@ -85,6 +85,8 @@ export const RULES = [
   I('org/visual-evidence.json',
     'rival page titles quoted as evidence; no client sees it'),
   S('tools/live/web-b-reach/order.mjs', 'a made-up client in a live run'),
+  M('packages/site-deploy/proof/site-worker.mjs',
+    'one Arabic letter repeated to fill a long message; never shown'),
   M('tools/live/web-b-reach/prove.mjs',
     'an Arabic phrase the proof reads on a page; never shown'),
   I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),

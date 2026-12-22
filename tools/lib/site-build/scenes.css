@@ -41,6 +41,22 @@ flex-wrap:wrap;gap:1rem 3rem}
 .st-what li a{display:block;padding-block-start:1rem;min-height:44px;
 font-size:clamp(1.25rem,2vw,1.8rem);font-weight:600;color:var(--ink);
 border-block-start:2px solid var(--accent);text-decoration:none}
+.st-company{display:grid;gap:2.5rem}
+.st-company h2{margin:0}
+.st-story p{margin:0 0 1.5rem;max-inline-size:60ch;font-size:1.125rem}
+.st-story .st-big{max-inline-size:46ch;font-size:clamp(1.25rem,1.9vw,1.75rem)}
+.st-company ul{margin:0;display:grid;gap:2rem}
+.st-company li h3{margin:0;font-size:clamp(1.25rem,2vw,1.8rem)}
+.st-company li a{display:block;min-height:44px;padding-block-start:1rem;
+color:var(--ink);text-decoration:none;
+border-block-start:2px solid var(--accent)}
+.st-company li p{margin:.75rem 0 0;max-inline-size:48ch;color:var(--muted)}
+@media(min-width:64rem){
+.st-company{grid-template-columns:4fr 6fr;column-gap:5vw}
+.st-company h2{font-size:clamp(2rem,3.4vw,3.2rem)}
+.st-company ul{grid-column:1/-1;grid-template-columns:1fr 1fr;
+column-gap:5vw;margin-block-start:2rem}
+}
 .st-end{padding:8rem 1.25rem;display:flex;flex-direction:column;
 align-items:center;gap:3rem;text-align:center;
 border-block-start:1px solid var(--line);
@@ -57,7 +73,7 @@ padding-inline:var(--edge);align-items:center}
 .sc-b .sc-say{order:2}
 .sc-b .sc-hold::before{translate:-32% 0}
 html[dir=rtl] .sc-b .sc-hold::before{translate:32% 0}
-.sc .btn,.st-end .btn{white-space:nowrap}
+.st-end .btn{white-space:nowrap}
 }
 @media(min-width:64rem) and (min-height:36rem) and
 (prefers-reduced-motion:no-preference){
@@ -67,28 +83,38 @@ html[dir=rtl] .sc-b .sc-hold::before{translate:32% 0}
 .sc.n2{block-size:200dvh}
 .sc.n3{block-size:250dvh}
 .sc.n4{block-size:300dvh}
-.sc-hold{position:sticky;inset-block-start:0;block-size:100dvh;
---big:min(66cqw,112dvh);grid-template-columns:minmax(0,1fr) var(--big);
-min-block-size:0;padding:0 var(--edge);column-gap:2cqw;box-sizing:border-box}
-.sc-b .sc-hold{grid-template-columns:var(--big) minmax(0,1fr)}
-.sc-run{grid-template-columns:100%;grid-template-areas:"one";
-align-self:end;margin-block-end:10dvh}
+/* stacked: the words keep a band at the top, the screen stands under it at
+   72% of the stage, so no screen can cross a word */
+.sc .sc-hold{position:sticky;inset-block-start:0;block-size:100dvh;
+--big:min(115.2dvh,100cqw - 2*var(--edge));grid-template-columns:100%;
+grid-template-rows:minmax(0,1fr) auto;min-block-size:0;box-sizing:border-box;
+padding:3dvh var(--edge) 6dvh;row-gap:24px}
+.sc .sc-say{order:0;flex-direction:row;flex-wrap:nowrap;align-items:center;
+gap:.5rem 1rem;inline-size:var(--big);justify-self:center;align-self:center}
+:where(:lang(ar)) .sc .sc-say .st-name{font-size:clamp(1.1rem,2.6dvh,2rem)}
+.sc .sc-say .st-name{margin-inline-end:auto;font-size:clamp(1.3rem,3.4dvh,
+2.4rem)}
+.sc-run{grid-template-columns:var(--big);grid-template-areas:"one";
+justify-content:center;align-self:end}
 .sc .st-card{grid-area:one;inline-size:100%;
 box-shadow:0 12px 18px rgb(0 0 0/.34);
 -webkit-box-reflect:below 4px linear-gradient(transparent 62%,
 rgb(0 0 0/.12) 78%,rgb(0 0 0/.36))}
-.sc .btn{padding-inline:.9rem}
-:where(:root:not(:lang(ar))) .sc .btn{font-size:clamp(.75rem,1vw,.95rem)}
+.sc .sc-say .st-name{white-space:nowrap;flex:none}
+.sc .sc-say .st-note{flex:0 1 auto;min-inline-size:0}
+.sc .btn{padding-inline:.9rem;text-align:center;flex:0 1 22rem;
+min-inline-size:0;max-inline-size:22rem}
+:where(:root:not(:lang(ar))) .sc .btn{font-size:clamp(.8rem,1vw,.95rem)}
 /* a screen comes in front, opaque, from beyond the edge; the one behind
    steps back, darkens and takes its reflection with it */
 .sc.n2{--r2:contain 40% contain 60%}
 .sc.n3{--r2:contain 34% contain 46%;--r3:contain 66% contain 78%}
 .sc.n4{--r2:contain 30% contain 40%;--r3:contain 54% contain 64%;
 --r4:contain 78% contain 88%}
-.sc .st-card{--away:115%}
-.sc-b .st-card{--away:-115%}
-html[dir=rtl] .sc .st-card{--away:-115%}
-html[dir=rtl] .sc-b .st-card{--away:115%}
+.sc .st-card{--away:calc(50cqw + 60%)}
+.sc-b .st-card{--away:calc(-50cqw - 60%)}
+html[dir=rtl] .sc .st-card{--away:calc(-50cqw - 60%)}
+html[dir=rtl] .sc-b .st-card{--away:calc(50cqw + 60%)}
 .sc .st-card:nth-child(1){animation:recede linear forwards;
 animation-timeline:--scene;animation-range:var(--r2,contain 100% exit 0%)}
 .sc .st-card:nth-child(2){animation:forward linear both,recede linear
@@ -110,23 +136,22 @@ animation-timeline:--scene;animation-range:var(--r3)}
 .sc-a.n3{--k:1}
 .sc-a.n2{--k:2}
 .sc-a.n1{--k:3}
+.sc-a .sc-hold{--from-y:calc(var(--big)*.3125 - 6dvh - 4px
+- var(--dy)*var(--k) - var(--w)*.3125 - 100dvh)}
 .sc-a .st-card:first-child{--turn:11deg;--s:tan(atan2(var(--w),var(--big)));
---from-x:calc(9vw + var(--dx)*(3 - var(--k)) + var(--w)/2 - 100cqw
-+ var(--big)/2);
---from-y:calc(var(--big)*.3125 - 2dvh - 4px - var(--dy)*var(--k)
-- var(--w)*.3125 - 100dvh);
+--from-x:calc(var(--edge) + var(--dx)*(3 - var(--k)) + var(--w)/2 - 50cqw);
 animation:handover linear both,shown linear both,recede linear forwards;
 animation-timeline:--scene,scroll(root),--scene;
 animation-range:entry 0% entry 100%,0px 2px,
 var(--r2,contain 100% exit 0%)}
 html[dir=rtl] .sc-a .st-card:first-child{--turn:-11deg;
---from-x:calc(100cqw - var(--big)/2 - 9vw - var(--dx)*(3 - var(--k))
-- var(--w)/2)}
+--from-x:calc(50cqw - var(--edge) - var(--dx)*(3 - var(--k)) - var(--w)/2)}
 .st-a .st-card:last-child{animation:taken linear both;
 animation-timeline:scroll(root);animation-range:0px 2px}
-.sc-a figcaption,.sc-a .sc-say{animation:arrive linear both;
+.sc-a figcaption{animation:arrive linear both;
 animation-timeline:--scene;animation-range:entry 10% entry 80%}
-.sc-a .sc-say{animation-name:climb}
+.sc-a .sc-say{animation:climb linear both;animation-timeline:--scene;
+animation-range:entry 0% entry 100%}
 /* the screen flies over the opening: its scene must not cut it off */
 .sc{overflow-x:clip}
 .sc-a .sc-hold{overflow:visible;z-index:7}
@@ -142,13 +167,14 @@ from{transform:translate(var(--from-x),var(--from-y)) scale(var(--s))
 perspective(calc(1400px/var(--s))) rotateY(var(--turn))}
 to{transform:none}}
 @keyframes arrive{from{opacity:0}to{opacity:1}}
-@keyframes climb{from{opacity:0;transform:translateY(-60dvh)}
-40%{opacity:1}to{opacity:1;transform:none}}
+/* the same travel as the screen, so the gap between them holds */
+@keyframes climb{from{opacity:0;transform:translateY(var(--from-y))}
+55%{opacity:0}85%{opacity:1}to{opacity:1;transform:none}}
 @keyframes shown{from{visibility:hidden}to{visibility:visible}}
 @keyframes taken{from{visibility:visible}to{visibility:hidden}}
 @keyframes forward{
-from{transform:translateX(var(--away,115%)) scale(1.08)
-perspective(1600px) rotateY(var(--turn,-16deg)) translateY(var(--lift,0))}
+from{transform:translateX(var(--away,115%)) scale(.94)
+perspective(1600px) rotateY(var(--turn,-12deg)) translateY(var(--lift,0))}
 to{transform:none}}
 /* the reflection is clipped away as the next screen takes the floor */
 @keyframes recede{

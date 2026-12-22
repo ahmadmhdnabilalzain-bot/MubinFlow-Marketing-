@@ -1,6 +1,7 @@
 // Which parts of a returned website copy each open point is about
 // (W-SITE-DOCS). One routing call; every point is placed or says why it
 // cannot be. A part with no point is kept as it was, at no cost.
+import { isDeepStrictEqual } from 'node:util';
 import { asksOf } from './site-remake.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
@@ -55,3 +56,17 @@ export async function routed(ctx, facts, points, parts, version) {
 /** The points as a seat reads them. */
 export const listed = (points) => points
   .map((p) => `- ${p.id}: ${p.text}`).join('\n');
+
+const partOf = (body, key) => (key.startsWith('/')
+  ? body.pages.find((p) => p.path === key) : body[key]);
+
+/** The points whose every part came back as it was: told as such, never
+ * passed off as answered. */
+export function ignored(points, of, was, now) {
+  return points.filter(({ id }) => {
+    const parts = [...of].filter(([, its]) => its.some((p) => p.id === id))
+      .map(([key]) => key);
+    return parts.length > 0 && parts.every((key) =>
+      isDeepStrictEqual(partOf(was, key), partOf(now, key)));
+  }).map(({ id }) => ({ id, why: 'the writer left its parts as they were.' }));
+}

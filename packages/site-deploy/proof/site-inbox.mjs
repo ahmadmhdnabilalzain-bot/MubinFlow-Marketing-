@@ -14,10 +14,7 @@ const check = (name, ok, seen = '') => {
   out.push(`${ok ? 'ok  ' : 'FAIL'} ${name} ${seen}`.trim());
 };
 const bindings = { SITE_FORM_INBOX: 'inbox@demo.example',
-  MAIL_SENDING: 'on', MAILGUN_API_KEY: 'test-only',
-  MAIL_DOMAIN: 'mail.demo.example', MAIL_FROM: 'form@mail.demo.example',
-  MAIL_AUTHORISED_AT: '2026-01-10T08:00:00.000Z',
-  MAIL_STOP_URL: 'https://demo.example/stop/{id}' };
+  MAIL_SENDING: 'on', MAIL_FROM: 'form@demo.example', MAIL_STANDIN: 'yes' };
 
 let n = 0;
 const send = (mf, ip = '203.0.113.7') => mf.dispatchFetch(
@@ -75,6 +72,12 @@ const down = await world({ limit: 9, bindings });
 down.mail.up = false;
 r = await send(down.mf);
 const kept = await held(down.mf);
+check('the held copy is encrypted',
+  !JSON.stringify(kept).includes('TEST') && !JSON.stringify(kept)
+    .includes('test@demo.example'));
+const keys = await down.mf.getKVNamespace('HOLD_KEYS');
+check('its key is outside the database',
+  (await keys.list()).keys.length === 1);
 check('provider down: taken and held', r.status === 200
   && kept.length === 1 && kept[0].tries === 1, JSON.stringify(kept));
 down.mail.up = true;
@@ -83,6 +86,9 @@ await worker.scheduled({ cron: '0 * * * *' });
 check('the scheduled run delivers it and deletes the copy',
   down.mail.sent.length === 1 && (await held(down.mf)).length === 0,
   `${down.mail.sent.length} ${JSON.stringify(await held(down.mf))}`);
+check('the key is gone with it', (await keys.list()).keys.length === 0);
+check('the mail carries the message', down.mail.mails[0]?.text
+  .includes('TEST enquiry'), down.mail.mails[0]?.subject);
 await down.mf.dispose();
 
 out.push(failed ? `${failed} FAILED` : 'all passed');
