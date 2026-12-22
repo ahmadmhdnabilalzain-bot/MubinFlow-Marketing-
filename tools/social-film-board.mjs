@@ -6,7 +6,7 @@
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { mendScript, reviseScript, writeFilmScript } from
+import { citeFigures, mendScript, reviseScript, writeFilmScript } from
   './lib/social-film-script.mjs';
 import { filmPage } from './lib/film-board-page.mjs';
 import { fileAccepted, orderPictures, restoreAccepted } from
@@ -118,9 +118,14 @@ async function rewrite(still, why) {
 async function page() {
   const kept = await orderPictures(home);
   await fileAccepted(kept);
-  const { script } = json(path.join(dir, 'script.json'));
+  const file = path.join(dir, 'script.json');
+  const all = json(file);
+  const script = citeFigures(all.script, facts());
+  fs.writeFileSync(file, `${JSON.stringify(all, null, 1)}\n`);
+  const brands = path.join(home, 'records', 'social-brand');
+  const brand = json(path.join(brands, fs.readdirSync(brands)[0])).value;
   const out = path.join(root, 'lab/w-social-film', `${piece}-script.png`);
-  await filmPage({ script, piece, kept, root, out,
+  await filmPage({ script, piece, kept, root, out, brand,
     pins: path.join(home, 'pictures', `pins-${piece}.json`) });
   console.log(out);
 }

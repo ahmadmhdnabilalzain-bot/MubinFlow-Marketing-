@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filmOrder, rulesOf, scriptChecks } from
+import { citeFigures, filmOrder, rulesOf, scriptChecks } from
   './lib/social-film-script.mjs';
 import { drinkFault } from './lib/scene-drink.mjs';
 import { sceneFaults } from './lib/social-people.mjs';
@@ -81,3 +81,10 @@ test('a drink that reads as alcohol is refused unless the order allows it',
     assert.equal(drinkFault('karak in a small clear glass, amber light'), null);
     assert.equal(drinkFault('a quiet table, no wine'), null);
   });
+
+test('a printed figure names its filed fact, or there is no page', () => {
+  const s = { shots: [{ text: 'At 6, every day.' }, { text: 'Hello' }] };
+  assert.equal(citeFigures(s, bakery).shots[0].fact, 'offers[0] (their site)');
+  assert.throws(() => citeFigures({ shots: [{ text: '45 and 30' }] },
+    bakery), /no filed fact says 45, 30/);
+});

@@ -1230,44 +1230,40 @@
   }
  },
  "p3/shot-8.png": {
-  "id": "c45a67c34fa4",
-  "ref": "agency/media/33fc674d17b8f76b38ce0bee.jpg",
+  "id": "cdbdec53b011",
+  "ref": "agency/media/34e96176188c4c0371355ac5.jpg",
   "record": {
-   "id": "c45a67c34fa4",
+   "id": "cdbdec53b011",
    "turn": "first",
-   "prompt": "@Image1 is the main person's face and @Image2 the same person full length: take only their face, hair, skin, marks and build from them. The light, pose, expression, the clothes' creases and the place come from this description, never from the references: Vertical 9:16 photorealistic photograph, a still from a live-action film, medium wide from slightly above eye level, a 35 mm lens at T2.8 about two metres away, on the wooden deck of an open abra crossing Dubai Creek at 17:15 in December. One invented adult woman, nobody known, is the only person in the frame.\n\nShe is 34 and reads as exactly that, with deep brown skin, an oval face, heavy eyebrows that do not quite match, and a small mole on her right cheek. She is a brokerage's renewals handler on her way across the water. She wears a sage-green headscarf that covers her throat, a few strands of dark hair escaping unevenly at the temple, and a loose navy long dress with a high closed neckline, creased from the working day at the elbow and lap. She has a thin plain gold ring on the ring finger only.\n\nShe sits on the wooden bench in relaxed three-quarter profile, turned toward the right of the frame so her right cheek faces us. She has just put her phone down and is turning to follow a passing boat out of frame, mid-breath, the start of a real smile creasing the near eye, her shoulders twisting a little after her head. She is calm and at ease, her eyes focused on the boat with one small catchlight from the sun. Her weight settles into one hip against the sway of the abra. One hand, wearing the ring, rests on the edge of the bench, fingers slightly apart and curled over the wood to steady herself, with knuckles, fine veins and short natural nails following the grip. Her other hand lies loosely in her lap.\n\nIn the near foreground on the same bench, close to her plane of focus, is a plain canvas shoulder bag, its mouth open towards us with the hem visible, one wide strap sewn at both sides and looped on the bench. A phone lies face up on the very top of it, wholly inside the frame, sharp and plainly a phone, its screen completely dark. The bag is sharp too. The bench and deck are used, with rubbed edges and scuffed paint; the wood is dry and sun-worn, with one small damp patch near the outer edge.\n\nThe one light source is the sun, low over the far bank at frame right. It is warm and hard, and clips softly on the crest of her right cheek, the bridge of her nose, the top of her resting hand and the sharpest glints on the water. The side of the bag, the bench and her sleeve that face the camera are in clear shade, about two stops down, with only a thin warm edge on the bag's right fold and the phone's rim. The far side of her face and the folds of the dress fall into deep, broad shadow that still holds shape. Colour stays neutral in the shade, warm only where the sun lands.\n\nBroad open water fills much of the picture, broken into moving gold glitter. Far off, a low, unbroken line of old sand-coloured waterfront buildings, no towers and no minarets, sits well out of focus in haze, under a wide clear sky in the upper third. The frame is a touch off level, with her placed off centre, looking into the open space, and the near end of the bench cut by the bottom edge.\n\nRestrained film-print colour and natural depth. Every surface is unbranded and free of lettering, signs, logos and watermarks.",
+   "prompt": "@Image1 is the main person's face and @Image2 the same person full length: take only their face, hair, skin, marks and build from them. The light, pose, expression, the clothes' creases and the place come from this description, never from the references: A photorealistic vertical 9:16 photograph, a still from a live-action film. The upper 45 percent of the frame is empty, cloudless sky with nothing in it; the top of her headscarf is just below the middle of the frame; she occupies only the lower half. The camera is about three metres from her, slightly above her eye level and tilted up, so she is small enough to leave that space, with her bag still reading clearly in front of her. It is a wide-to-medium shot on the wooden deck of an open abra crossing Dubai Creek, with no canopy overhead, at 17:15 on a December afternoon.\n\nA brokerage's renewals handler is riding across, calm and at ease, caught as she turns her face further toward the open water and steadies herself against the gentle roll of the boat, the start of a smile at her mouth. She is an invented woman of 34 who looks exactly that age, with an oval face, deep brown skin, heavy eyebrows that do not quite match and a small mole on her right cheek. She wears a sage-green headscarf, with a few strands of dark hair escaping unevenly at its edge, and a loose navy long dress with sleeves reaching the wrists and a closed round neckline covered by the scarf. The dress folds at the elbow and gathers where she sits, and the scarf stirs slightly in the breeze. She sits relaxed on the bench in three-quarter profile, facing toward the right of the frame so that her right cheek is seen. Her eyes are focused far across the creek, with one small warm catchlight. One hand, with a thin plain gold ring, rests on the edge of the wooden bench, taking a little of her weight, its knuckles and short nails clear. She is the only person in the frame.\n\nIn the near foreground on the bench is her cream canvas shoulder bag, its wide mouth open towards the camera, the strap falling over the bench. A dark phone rests flat across the top of the bag, the whole phone visible, sharp and clearly recognisable, its screen completely black. The deck and bench are weathered and scuffed.\n\nThe one light source is the low golden sun, just outside the right edge of the frame and a little beyond her. It rakes across her brow, nose, the front of her right cheek, the edge of the headscarf and the top of her hand, clipping slightly to warm white at the highest points of cheek and knuckles. Her face has one clear shadow side: the back of the cheek toward the scarf falls into soft, deep shade, and so does the side of her dress turned from the sun. These shadows keep broad, readable shapes, lifted only a little by warm bounce from the deck. The bag and phone catch the same raking light and throw long soft shadows.\n\nShot on a 35mm lens at f/4, holding the phone and her face clear while the far shore goes soft. Below the empty sky, broad open water fills much of the picture behind her, glittering in the sun, with old sand-coloured waterfront buildings small, low and soft on the far bank.\n\nThe sky is pale and slightly hazy, as a December evening gives it. Colour is restrained and natural, with a gentle warmth where the sun falls and quiet, neutral shade. Her clothes are modest. Every surface is plain and unbranded, with no lettering, signs, logos or watermarks.",
    "model": "muse_image_2",
    "size": "2K",
    "verdict": {
     "believed": true,
     "tells": [
      {
-      "where": "far hand in her lap (hands-2 crop)",
-      "tell": "The wrist runs into the dress folds and the hand ends with no readable fingers or knuckles. It passes as a hand tucked in cloth, but it looks soft and unfinished at full size."
+      "where": "loose hair at the cheek and over the scarf, left of the face",
+      "tell": "a few long strands cross the outside of the scarf as thin, even curved lines with no clear root; visible only at full size"
      },
      {
-      "where": "near cheek and jaw (face-1 crop)",
-      "tell": "Pores and moles are there, but the lower cheek and jaw are smoother and more evenly toned than in the accepted portrait."
+      "where": "cheek and jaw, face crop",
+      "tell": "skin is slightly smoother than in the accepted portrait: moles and uneven tone are there, but pores and fine lines under the eye are faint; not waxy at viewing size"
      },
      {
-      "where": "face, compared with the accepted person",
-      "tell": "The brow, eyes, lips, cheek moles, hairline and sage scarf agree. In this angle the nose reads slightly narrower and the face slightly leaner. She still reads as the same woman, in her mid to late thirties, within range of 34."
+      "where": "dress neckline, just below the scarf",
+      "tell": "small unclear marks where the placket starts, neither a button nor a stitch"
      },
      {
-      "where": "loose hair at the temple and in front of the face",
-      "tell": "A few long strands hang as thin, separate, wiry lines in front of the profile, slightly drawn at full size."
+      "where": "phone on the bag",
+      "tell": "the phone lies very flat across the bag's opening and the canvas barely sags under its weight; plausible, but a little placed"
      },
      {
-      "where": "face against the low sun",
-      "tell": "The shaded side of the face is lifted a little more evenly than the backlight alone would give. It reads as a film fill light."
-     },
-     {
-      "where": "navy dress, chest and sleeve",
-      "tell": "The folds are believable, but the weave is smoother than the weave of the scarf and the canvas bag."
+      "where": "framing, top of the head",
+      "tell": "her head starts about 35 percent down the frame, not just below the middle, so the clear sky is shorter than the 45 percent asked; a layout miss, not a realism fault"
      }
     ],
-    "crops": 3,
-    "change": "Her far hand lies open on her knee, fully outside the cloth, with the thumb and four relaxed fingers, knuckles and nails clearly visible. Fine pores, faint smile lines, small moles and slightly uneven tone show on the near cheek and jaw, with a soft natural shine on the cheekbone. Her face has the same full cheeks and rounded, broad nose as the reference portrait, and she looks 34. A few short, soft, curly flyaway hairs sit close to the hairline at the temple. The low sun from the right brightens the front of her face and falls off gently into shadow towards the scarf. The navy dress is matte linen with a visible weave and small creases at the elbow and lap."
+    "crops": 2,
+    "change": "Her head begins just below the middle of the frame, with the whole upper 45 percent clear open sky. Visible pores and fine lines under the eyes and on the cheek, with the same small moles as the reference portrait. A few short flyaway hairs rooted at the hairline by the temple, and the outside of the scarf clean woven cotton. A plain stitched neckline on the navy dress. The phone's weight presses a soft dip into the canvas of the bag, with a small contact shadow under its edge."
    }
   }
  },
@@ -1470,6 +1466,44 @@
     ],
     "crops": 3,
     "change": "She works in silence with her lips closed and relaxed. One hand rests on the keys of the open laptop, and the index finger of her other hand rests on a line of the open paper file, her eyes moving from the file to the laptop. The phone lies face down on the desk at the edge of the file. Both hands are in focus, with visible knuckle creases, faint veins, natural nails and five clear fingers each. The pages carry only faint, plain ruled lines and empty boxes. She is 34, with the same face as the reference: slim cheeks, soft light smile folds, visible pores and the same small moles. A tall window behind her shows hazy pale towers far out of focus in clear morning sunlight."
+   }
+  }
+ },
+ "p3/people/cdbdec53b011.png": {
+  "id": "cdbdec53b011",
+  "ref": "agency/media/34e96176188c4c0371355ac5.jpg",
+  "record": {
+   "id": "cdbdec53b011",
+   "turn": "first",
+   "prompt": "@Image1 is the main person's face and @Image2 the same person full length: take only their face, hair, skin, marks and build from them. The light, pose, expression, the clothes' creases and the place come from this description, never from the references: A photorealistic vertical 9:16 photograph, a still from a live-action film. The upper 45 percent of the frame is empty, cloudless sky with nothing in it; the top of her headscarf is just below the middle of the frame; she occupies only the lower half. The camera is about three metres from her, slightly above her eye level and tilted up, so she is small enough to leave that space, with her bag still reading clearly in front of her. It is a wide-to-medium shot on the wooden deck of an open abra crossing Dubai Creek, with no canopy overhead, at 17:15 on a December afternoon.\n\nA brokerage's renewals handler is riding across, calm and at ease, caught as she turns her face further toward the open water and steadies herself against the gentle roll of the boat, the start of a smile at her mouth. She is an invented woman of 34 who looks exactly that age, with an oval face, deep brown skin, heavy eyebrows that do not quite match and a small mole on her right cheek. She wears a sage-green headscarf, with a few strands of dark hair escaping unevenly at its edge, and a loose navy long dress with sleeves reaching the wrists and a closed round neckline covered by the scarf. The dress folds at the elbow and gathers where she sits, and the scarf stirs slightly in the breeze. She sits relaxed on the bench in three-quarter profile, facing toward the right of the frame so that her right cheek is seen. Her eyes are focused far across the creek, with one small warm catchlight. One hand, with a thin plain gold ring, rests on the edge of the wooden bench, taking a little of her weight, its knuckles and short nails clear. She is the only person in the frame.\n\nIn the near foreground on the bench is her cream canvas shoulder bag, its wide mouth open towards the camera, the strap falling over the bench. A dark phone rests flat across the top of the bag, the whole phone visible, sharp and clearly recognisable, its screen completely black. The deck and bench are weathered and scuffed.\n\nThe one light source is the low golden sun, just outside the right edge of the frame and a little beyond her. It rakes across her brow, nose, the front of her right cheek, the edge of the headscarf and the top of her hand, clipping slightly to warm white at the highest points of cheek and knuckles. Her face has one clear shadow side: the back of the cheek toward the scarf falls into soft, deep shade, and so does the side of her dress turned from the sun. These shadows keep broad, readable shapes, lifted only a little by warm bounce from the deck. The bag and phone catch the same raking light and throw long soft shadows.\n\nShot on a 35mm lens at f/4, holding the phone and her face clear while the far shore goes soft. Below the empty sky, broad open water fills much of the picture behind her, glittering in the sun, with old sand-coloured waterfront buildings small, low and soft on the far bank.\n\nThe sky is pale and slightly hazy, as a December evening gives it. Colour is restrained and natural, with a gentle warmth where the sun falls and quiet, neutral shade. Her clothes are modest. Every surface is plain and unbranded, with no lettering, signs, logos or watermarks.",
+   "model": "muse_image_2",
+   "size": "2K",
+   "verdict": {
+    "believed": true,
+    "tells": [
+     {
+      "where": "loose hair at the cheek and over the scarf, left of the face",
+      "tell": "a few long strands cross the outside of the scarf as thin, even curved lines with no clear root; visible only at full size"
+     },
+     {
+      "where": "cheek and jaw, face crop",
+      "tell": "skin is slightly smoother than in the accepted portrait: moles and uneven tone are there, but pores and fine lines under the eye are faint; not waxy at viewing size"
+     },
+     {
+      "where": "dress neckline, just below the scarf",
+      "tell": "small unclear marks where the placket starts, neither a button nor a stitch"
+     },
+     {
+      "where": "phone on the bag",
+      "tell": "the phone lies very flat across the bag's opening and the canvas barely sags under its weight; plausible, but a little placed"
+     },
+     {
+      "where": "framing, top of the head",
+      "tell": "her head starts about 35 percent down the frame, not just below the middle, so the clear sky is shorter than the 45 percent asked; a layout miss, not a realism fault"
+     }
+    ],
+    "crops": 2,
+    "change": "Her head begins just below the middle of the frame, with the whole upper 45 percent clear open sky. Visible pores and fine lines under the eyes and on the cheek, with the same small moles as the reference portrait. A few short flyaway hairs rooted at the hairline by the temple, and the outside of the scarf clean woven cotton. A plain stitched neckline on the navy dress. The phone's weight presses a soft dip into the canvas of the bag, with a small contact shadow under its edge."
    }
   }
  }

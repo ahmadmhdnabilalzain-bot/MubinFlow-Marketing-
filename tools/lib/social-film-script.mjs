@@ -38,7 +38,9 @@ const SCREENS = 'One thought a shot. "text" is what is printed over the '
   + 'screen is read the "still" shows it plain, pale, blank, facing the '
   + 'camera, large and uncovered, with the finger that acts on it. A work '
   + 'message outside work hours has a true, dated reason. "happens" and '
-  + '"heard" say the shot to the client in at most ten words each. ';
+  + '"heard" say the shot to the client in at most ten words each, and '
+  + '"camera" how it moves; "audience" and "feeling" say in plain words who '
+  + 'it is for and what it should make them feel. ';
 
 const productShot = (f) => (f.screens.length ? 'One product shot of 3 to 4 '
   + 'seconds: the real screen on a monitor in the room, the camera pushing '
@@ -66,9 +68,10 @@ export const rulesOf = (f) => 'Write the shooting script of one vertical '
   + `figure that is not in the facts. Never say: ${f.never.join('; ')}. `
   + `${f.rules.join(' ')} Answer one JSON object only: {"title":"","motif":"",`
   + '"person":{"who":"a short description","sex":"woman or man","age":0},'
-  + '"cta":"","shots":[{"seconds":3,"hour":"","place":"","size":"",'
+  + '"audience":"","feeling":"","cta":"",'
+  + '"shots":[{"seconds":3,"hour":"","place":"","size":"",'
   + '"angle":"","action":"","sound":"","motif":true,"words":"","text":"",'
-  + '"phone":"","label":"","happens":"","heard":"","screen":"",'
+  + '"phone":"","label":"","happens":"","heard":"","camera":"","screen":"",'
   + '"still":"one full photographic '
   + 'prompt of the first frame"}],"caption":""}.';
 
@@ -196,4 +199,21 @@ export async function reviseScript({ ask, write, brief, got, notes }) {
   for (const x of script.shots) adultsOnly(x.still ?? '');
   const reading = await readScript({ ask, brief, script });
   return { ...got, script, reading, before: got.script };
+}
+
+/** Each printed figure names the filed fact it comes from, as its group
+ * and place in the client's brief, with the source; none, no figure. */
+export function citeFigures(script, brief) {
+  const filed = Object.entries(brief.facts ?? {}).flatMap(([g, list]) =>
+    [list].flat().map((x, i) => ({ id: `${g}[${i}]`, ...x })));
+  for (const shot of script.shots) {
+    const nums = digits(String(shot.text ?? '')
+      .replace(/\b\d\d:\d\d\b/g, ''));
+    if (!nums.length) continue;
+    const row = new RegExp(nums.join('\\D{1,6}'));
+    const hit = filed.find((x) => row.test(x.say ?? ''));
+    if (!hit) throw new Error(`no filed fact says ${nums.join(', ')}`);
+    shot.fact = `${hit.id} (${hit.source})`;
+  }
+  return script;
 }

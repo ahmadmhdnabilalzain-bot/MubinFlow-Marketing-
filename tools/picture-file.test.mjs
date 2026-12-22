@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import './lib/ts-load.mjs';
+import { pdfOf } from './lib/film-board-page.mjs';
 import { fileAccepted, filed, jpegUnder, orderPictures, restoreAccepted } from
   './lib/picture-file.mjs';
 
@@ -54,4 +55,12 @@ test('a filed picture is a JPEG under the limit', async () => {
   const out = await jpegUnder(await png(40), 2_000_000);
   assert.equal(out[0], 0xff);
   assert.ok(out.length < 2_000_000);
+});
+
+test('the page as PDF is one whole page holding the picture', async () => {
+  const jpg = await jpegUnder(await png(50), 2_000_000);
+  const pdf = pdfOf(jpg, 64, 64).toString('latin1');
+  assert.match(pdf, /^%PDF-1\.4[^]*\/Count 1[^]*%%EOF\n$/);
+  const at = Number(/startxref\n(\d+)/.exec(pdf)[1]);
+  assert.equal(pdf.slice(at, at + 4), 'xref');
 });
