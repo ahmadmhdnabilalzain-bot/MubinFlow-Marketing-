@@ -12,8 +12,7 @@
   "own": {
    "wall": [
     "post-approve",
-    "idea-1",
-    "idea-2"
+    "idea-1"
    ]
   },
   "about": "marketing-dashboard"
@@ -40,46 +39,64 @@
   "post-approve": {
    "from": "marketing-approvals",
    "crop": [
-    0.508,
-    0.016,
-    0.475,
-    0.732
-   ]
-  },
-  "idea-1": {
-   "from": "marketing-concepts",
-   "crop": [
-    0.02,
-    0.268,
-    0.308,
-    0.448
-   ]
-  },
-  "idea-2": {
-   "from": "marketing-concepts",
-   "crop": [
-    0.346,
-    0.268,
-    0.308,
-    0.448
-   ]
-  },
-  "idea-3": {
-   "from": "marketing-concepts",
-   "crop": [
-    0.672,
-    0.268,
-    0.308,
-    0.448
-   ]
-  },
-  "post-18": {
-   "from": "marketing-approvals",
-   "crop": [
     0.017,
     0.016,
     0.475,
     0.732
+   ]
+  },
+  "month-days": {
+   "from": "marketing-month",
+   "crop": [
+    0.019,
+    0.0041,
+    0.962,
+    0.1959
+   ]
+  },
+  "month-1": {
+   "from": "marketing-month",
+   "crop": [
+    0.019,
+    0.2336,
+    0.471,
+    0.3907
+   ]
+  },
+  "month-2": {
+   "from": "marketing-month",
+   "crop": [
+    0.51,
+    0.2336,
+    0.471,
+    0.3907
+   ]
+  },
+  "month-3": {
+   "from": "marketing-month",
+   "crop": [
+    0.019,
+    0.6325,
+    0.471,
+    0.3629
+   ]
+  },
+  "month-4": {
+   "from": "marketing-month",
+   "crop": [
+    0.51,
+    0.6325,
+    0.471,
+    0.3629
+   ]
+  },
+  "idea-1": {
+   "from": "marketing-ideas",
+   "crop": [
+    0.019,
+    0.154,
+    0.309,
+    0.373
    ]
   }
  },
@@ -101,11 +118,11 @@
   "answers": "Content calendar and creative concepts",
   "month": true,
   "pieces": [
-   "post-14",
-   "post-16",
-   "post-18",
-   "post-approve",
-   "idea-3"
+   "month-days",
+   "month-1",
+   "month-2",
+   "month-3",
+   "month-4"
   ]
  },
  "shelf": {

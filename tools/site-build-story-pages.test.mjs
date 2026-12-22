@@ -1,6 +1,7 @@
 // The story pages' markup: frames, marks, labels and sections.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { framed, rings, shot } from './lib/site-build/story/shot.mjs';
 import { partFor } from './lib/site-build/story/parts.mjs';
 import { records } from './lib/site-build/story/records.mjs';
@@ -59,4 +60,18 @@ test('the home page is told only when a product filed a cover', () => {
   assert.equal(toldHome({ first, stories: { P: { cover: {} } } }), true);
   assert.equal(toldHome({ first, stories: {} }), false);
   assert.equal(toldHome({ first }), false);
+});
+
+// one lost brace once nested every phone rule inside the desktop block
+test('every story stylesheet closes each block it opens', () => {
+  const dir = new URL('./lib/site-build/story/', import.meta.url);
+  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.css'))) {
+    const css = fs.readFileSync(new URL(name, dir), 'utf8');
+    let depth = 0;
+    for (const c of css.replace(/\/\*[\s\S]*?\*\//g, '')) {
+      depth += Number(c === '{') - Number(c === '}');
+      assert.ok(depth >= 0 && depth <= 3, `${name}: braces do not balance`);
+    }
+    assert.equal(depth, 0, `${name}: a block is left open`);
+  }
 });
