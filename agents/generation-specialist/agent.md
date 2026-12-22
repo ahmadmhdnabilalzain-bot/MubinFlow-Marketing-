@@ -876,7 +876,7 @@ For every task:
   - reviewed by: none
   - signed off by: none
   - client approval: none
-  - needs first: `concept-cards` (signed-off)
+  - needs first: `concept-cards` (draft)
   - hands off to: `creative-director`, `account-manager` (one Hand-off row for
     each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)

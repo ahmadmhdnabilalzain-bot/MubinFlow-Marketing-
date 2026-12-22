@@ -668,12 +668,12 @@
    "bytes": 11301844
   },
   "logo-and-identity/craft": {
-   "files": 906,
-   "bytes": 6166452
+   "files": 907,
+   "bytes": 6180017
   },
   "seo-geo/craft": {
-   "files": 951,
-   "bytes": 6605559
+   "files": 952,
+   "bytes": 6619124
   },
   "ugc-photo-video/craft": {
    "files": 1502,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "0a835e4d3c8ba157",
+   "578de6c887c777b4",
    "rules",
-   243385
+   243930
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "081970e4feed78fb",
+     "31298914f23c6c90",
      "order-steps",
      13679
     ]

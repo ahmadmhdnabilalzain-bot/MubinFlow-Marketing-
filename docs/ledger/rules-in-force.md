@@ -1935,3 +1935,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   is MubinFlow - Marketing with the owner as the client (4wr), and the order is
   four pieces in place of package 1's sixteen: one static post, one cinematic
   reel, one motion graphics video, one carousel.
+- 4yv: the order mubinflow-ae-site carries both settings as given (4xg, 4xh), by
+  name, never the value; and the judging hold (4oj) and the review hold (4ts)
+  are lifted for the order mubinflow-social-1 (4yu) only. Every other order
+  stays held.
