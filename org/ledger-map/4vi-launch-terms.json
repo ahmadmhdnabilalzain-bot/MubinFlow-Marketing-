@@ -640,20 +640,20 @@
  {
   "id": "4ya",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "why": "brief amendment and concept remake pending (W-OWN-SITE-4)"
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/concept-gate-wiring.test.mjs"
+  ]
  },
  {
   "id": "4yb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "why": "brief v9 wording pending (W-OWN-SITE-4)"
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/review-own-site-4.test.mjs"
+  ]
  },
  {
   "id": "4yc",
@@ -703,11 +703,11 @@
  {
   "id": "4yh",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/preview-run.mjs"
-  ],
-  "why": "card-path pictures by Nano Banana with a fact check: stage 2"
+   "tools/card-preview.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4yi",
@@ -757,11 +757,11 @@
  {
   "id": "4yn",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "apps/web"
-  ],
-  "why": "client order timeline from records: to build"
+   "apps/web/tests/timeline-records.test.ts",
+   "apps/web/tests/order-timeline.test.tsx"
+  ]
  },
  {
   "id": "4yo",

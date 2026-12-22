@@ -1174,34 +1174,6 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4ya",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-4",
-  "plan": [
-   "amend client brief v8 to v9 through the flow: live products only",
-   "remake council and concepts from v9; gates and tests follow"
-  ],
-  "files": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yb",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-4",
-  "plan": [
-   "brief v9: brand definition, Vision section, actions, AI wording, rival set",
-   "creative director studies the rival set before concepts"
-  ],
-  "files": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4yg",
   "grade": "partial",
   "unit": "W-CARDS-1",
@@ -1212,20 +1184,6 @@
   "files": [
    "tools/lib/concept-sheet.mjs",
    "tools/lib/concept-cards.mjs"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yh",
-  "grade": "partial",
-  "unit": "W-CARDS-2",
-  "plan": [
-   "Nano Banana preview per card with logo and screens as references",
-   "reader checks facts; one remake; else held"
-  ],
-  "files": [
-   "tools/lib/preview-run.mjs"
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
@@ -1268,20 +1226,6 @@
   ],
   "files": [
    "skills/web-blocks"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yn",
-  "grade": "partial",
-  "unit": "W-CLIENT-TIMELINE",
-  "plan": [
-   "client dashboard timeline of every recorded order step",
-   "from the order's records; client language; internals hidden"
-  ],
-  "files": [
-   "apps/web"
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
