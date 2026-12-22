@@ -91,6 +91,8 @@ export const copyFixture = () => {
   const en = () => block(EN, e++);
   const ar = () => block(AR, a++);
   return { brief: {}, claimsList: [], selfCheck: {},
+  languageSwitch: { ar: 'العربية', en: 'English' },
+  contactForm: { product: { en: 'Product', ar: F.product } },
   pages: [
     page({ heading: 'Home', path: '/', purpose: 'say what MubinFlow is',
       callsToAction: [DEMO, START],

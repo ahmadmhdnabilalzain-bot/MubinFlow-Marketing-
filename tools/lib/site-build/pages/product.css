@@ -109,6 +109,20 @@ column-gap:5vw;padding:4rem var(--edge) 6rem}
 .pp-rise .pp-stand{order:-1}
 .pp-rise .pp-say{align-self:end}
 .pp-close,.pp-rise{--x:30%}
+/* more than one screen: the words take the width, the screens share it,
+   so no half of the scene stands empty */
+.pp-scene:has(.pp-extra){grid-template-columns:minmax(0,1fr);gap:3rem}
+.pp-scene:has(.pp-extra) .pp-say{display:grid;
+grid-template-columns:4fr 6fr;column-gap:5vw;align-self:start}
+.pp-scene:has(.pp-extra) .pp-say h2{grid-column:1;grid-row:1/span 4}
+.pp-scene:has(.pp-extra) .pp-say>:not(h2){grid-column:2}
+.pp-scene .pp-stand:has(.pp-extra){order:0;
+grid-template-columns:1fr 1fr;align-items:end}
+.pp-stand .pp-shot.pp-extra{inline-size:100%}
+.pp-stand:has(.pp-extra)>.pp-shot:first-child:nth-last-child(odd){
+grid-column:1/-1}
+/* an opening with no screen is as tall as its words */
+.pp-hero:not(:has(img)){min-block-size:0;padding-block-end:6rem}
 .pp-floor{--x:68%}
 html[dir=rtl] :is(.pp-close,.pp-rise){--x:70%}
 html[dir=rtl] .pp-floor{--x:32%}
@@ -121,4 +135,18 @@ html[dir=rtl] .pp-floor{--x:32%}
 animation-range:entry 0% cover 40%}
 }}
 /* a flex button drops the space around an isolated Latin name */
-.btn{column-gap:.28em}
+.pp-faq{padding:5rem var(--edge);border-block-start:1px solid var(--line);
+display:grid;gap:0 3rem;align-items:start}
+.pp-faq details{border-block-end:1px solid var(--line)}
+.pp-faq summary{cursor:pointer;display:flex;align-items:center;
+justify-content:space-between;gap:1rem;min-height:64px;font-size:1.25rem;
+font-weight:600;line-height:1.6;list-style:none}
+.pp-faq summary::-webkit-details-marker{display:none}
+.pp-faq summary::after{content:'+';color:var(--muted);font-weight:400}
+.pp-faq details[open] summary::after{content:'−'}
+.pp-faq p{margin:0 0 1.5rem;max-inline-size:70ch;color:var(--muted)}
+:where(:lang(ar)) .pp-faq p{line-height:1.8}
+@media(min-width:64rem){
+.pp-faq{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp-faq:has(details:nth-of-type(4)){grid-template-columns:1fr 1fr}
+}

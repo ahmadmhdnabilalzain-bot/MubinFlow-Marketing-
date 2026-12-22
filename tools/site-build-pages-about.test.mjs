@@ -31,9 +31,10 @@ test('the app window shows one screen, large', () => {
   assert.equal(html.match(/<figure/g)?.length, 1);
 });
 
-test('a button keeps the space before an isolated Latin name', () => {
-  // .btn is a flex box: without a gap the <bdi> name touches the verb
-  const css = fs.readFileSync(new URL('./lib/site-build/pages/product.css',
+test('a button label is one run of text around a Latin name', () => {
+  // as a flex box the <bdi> name became a column of its own, and without
+  // a gap it touched the verb
+  const css = fs.readFileSync(new URL('./lib/site-build/base.css',
     import.meta.url), 'utf8');
-  assert.match(css, /\.btn\{column-gap:\.28em\}/);
+  assert.match(css, /\.btn\{display:inline-block;align-content:center;/);
 });

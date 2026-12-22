@@ -70,7 +70,8 @@ function langLink(page, lang, ctx) {
   const o = other(lang);
   return ctx.languages.includes(o) && !page.englishOnly
     ? `<a class="lang" lang="${o}" hreflang="${o}" href="${
-      urlOf(page.files[o])}">${esc(ctx.words[lang].other)}</a>` : '';
+      urlOf(page.files[o])}">${esc(ctx.switchWords?.[o]
+      ?? ctx.words[lang].other)}</a>` : '';
 }
 
 /** The wordmark is above the fold at every width (a hero screen is not,
@@ -136,8 +137,9 @@ function body(page, lang, plan, ctx) {
       .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
     p.count = (group) => homeCount(group, ctx);
     // the opening runs straight into its scenes; the answer follows them
-    return [stageHero(doc.lead, p), stageScenes(doc.sections, p),
-      stageWhat(doc.sections, p, doc.lead), stageClose(p)].join('\n');
+    return [stageHero(doc.lead, p), stageScenes(p),
+      stageWhat(doc.sections, p, doc.lead, ctx.home),
+      stageClose(p, ctx.home)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
     screen: screen(plan.heroScreen) })];

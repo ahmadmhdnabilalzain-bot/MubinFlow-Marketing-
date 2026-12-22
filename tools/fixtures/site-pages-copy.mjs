@@ -185,6 +185,7 @@ const contactFixture = () => ({
   invalid: both('Please fill in the marked fields.', AR.footer.tagline),
   failed: both('Your message was not sent. Please try again.',
     AR.footer.tagline),
+  product: both('Product', AR.footer.product),
 });
 
 const filed = (doc, lang) => fs.readFileSync(new URL(
@@ -213,12 +214,51 @@ export const pagesBriefFixture = () => {
   return brief;
 };
 
+// three questions on each product page, no sentence on two pages
+const ASK = ['Who uses it?', 'What does a day start with?',
+  'What can a client see?'];
+const answer = (name, i) => `${name}, answer ${i + 1}: the team opens the `
+  + 'work of the day on one screen, each person sees only what belongs to '
+  + 'them, every step keeps its date and status, and anything that waits '
+  + 'for a decision is shown first so nothing is left behind by mistake '
+  + 'on a busy morning.';
+// Arabic answers: runs of the store's words in reverse sentence order, so
+// none matches a page's own block
+const BACK = joined([...POOL].reverse()).split(/\s+/);
+const arAnswer = (n) => BACK.slice(n * 50, n * 50 + 50).join(' ');
+const FAQ_AT = { [BROKERS]: 0, [MARKETING]: 3 };
+
+function withFaq(pages) {
+  for (const [path, name] of [['/insurance-brokers', BROKERS],
+    ['/marketing', MARKETING]]) {
+    const page = pages.find((p) => p.path === path);
+    page.faq = ASK.map((q, i) => ({
+      question: both(`${q} (${name})`, AR.footer.product),
+      answer: both(answer(name, i), arAnswer(FAQ_AT[name] + i)) }));
+  }
+}
+
+/** The concept's own home sections, the switch and the product choice. */
+function homeKeys(products) {
+  return {
+    home: { about: { heading: both('Who makes it', AR.footer.about),
+      text: both('QuotesDone Technologies, in Dubai, makes each system '
+        + 'around the work of one sector.', AR.footer.tagline) },
+    products: products.map((product) => ({ product,
+      line: both(`${product}, in one place.`, AR.footer.tagline) })),
+    closing: { heading: both('Talk to the team', AR.footer.contact) } },
+    languageSwitch: { ar: 'العربية', en: 'English' },
+  };
+}
+
 /** The five-page fixture with the first screen and clean product pages. */
 export function pagesCopyFixture() {
   const copy = copyFixture();
   copy.firstScreen = firstScreenFixture();
   copy.contactForm = contactFixture();
+  Object.assign(copy, homeKeys([BROKERS, MARKETING]));
   copy.pages = copy.pages.map((p) => signed(CLEAN[p.path]?.(p) ?? p));
+  withFaq(copy.pages);
   copy.pages.push(...LEGAL());
   return copy;
 }

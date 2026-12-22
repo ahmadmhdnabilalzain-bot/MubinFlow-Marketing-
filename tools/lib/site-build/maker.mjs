@@ -22,6 +22,8 @@ import { focusScreens } from './pages/focus.mjs';
 import { needsOf } from './pages/needs.mjs';
 import { serverConfig } from './pages/server.mjs';
 import { approvedCopy, withLegalChanges } from './legal-changes.mjs';
+import { keyFaults } from './text-keys.mjs';
+import { namesOf } from './names.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
 
 export { SYSTEM };
@@ -138,9 +140,12 @@ export async function buildSite(d) {
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])]);
+  base.names = namesOf(copy, base.first);
+  base.home = (copy.body ?? copy).home;
+  base.switchWords = (copy.body ?? copy).languageSwitch;
   base.needs = needsOf(base);
   base.server = serverConfig(d.order, base);
-  const bad = [...linkFaults(base),
+  const bad = [...linkFaults(base), ...keyFaults(copy, plan, base),
     ...(base.first ? stageFaults(base.first, plan.languages) : []),
     ...composedFaults(plan.pages, base, plan.languages),
     ...copyFaults(plan.pages, d.textCheck),
