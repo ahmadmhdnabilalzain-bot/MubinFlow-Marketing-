@@ -694,11 +694,11 @@
  {
   "id": "4yg",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-cards-1.md"
-  ],
-  "why": "card path stage 1 in build (W-CARDS-1)"
+   "tools/gate-rules-card.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4yh",
