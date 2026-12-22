@@ -20,6 +20,7 @@ export default async function Concepts({ params, searchParams }: {
   const { job } = await params;
   const q = await searchParams;
   const t = await getTranslations("appConcepts");
+  const refusal = await getTranslations("refusal");
   const ar = (await getLocale()) === "ar";
   const order = await orderOfJob(seat, seat.client, job);
   const r = order ? await conceptsOf(seat, seat.client, order) : null;
@@ -33,7 +34,8 @@ export default async function Concepts({ params, searchParams }: {
     <h1 className="app-t-h1">{t("title")}</h1>
     <p className="app-t-lead mt-1 max-w-[60ch]">{t("lead")}</p>
     {q["e"] ? <p role="alert" className="app-t-small mt-3 text-app-bad"
-      data-testid="concepts-error">{t(q["e"] === "already-picked"
+      data-testid="concepts-error">{q["e"] === "too-long"
+        ? refusal("too-long") : t(q["e"] === "already-picked"
         ? "errAlready" : q["e"] === "unpaid" ? "errUnpaid"
           : q["e"] === "already-asked" ? "errAsked"
             : ["unavailable", "agent-refused"].includes(q["e"])

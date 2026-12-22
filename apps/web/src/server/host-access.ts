@@ -5,6 +5,8 @@
 // and nothing here returns it. Loaded by file address (load.ts).
 import { MARKETING_ACCOUNT_ID, type MarketingHostAccess }
   from "@payroll/contract";
+import { CLIENT_WORDS_MAX }
+  from "@payroll/marketing-client-api/limits";
 import {
   checkLaunchAccess, fetchHttp, HOST_PURPOSE, withTimeout, type Http,
 } from "@payroll/marketing-site-deploy";
@@ -52,7 +54,10 @@ export async function giveAccess(k: HostKit, seat: Seat, client: string,
   const token = i.token.trim();
   if (!await isJob(k, client, job)) return no("no-job");
   if (!MARKETING_ACCOUNT_ID.test(accountId)) return no("account-id");
-  if (!token || /\s/.test(token)) return no("token-missing");
+  // a token is tens of characters: the guard stops abuse only
+  if (!token || token.length > CLIENT_WORDS_MAX || /\s/.test(token)) {
+    return no("token-missing");
+  }
   const sealed = await k.ports.secrets.seal(client,
     { purpose: HOST_PURPOSE, value: token });
   if (!sealed.ok) return no("other");
