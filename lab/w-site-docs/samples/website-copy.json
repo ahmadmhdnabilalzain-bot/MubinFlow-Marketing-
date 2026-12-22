@@ -32,7 +32,12 @@
       "by": "creative-director",
       "date": "2026-12-22"
     },
-    "openItems": [],
+    "openItems": [
+      {
+        "item": "Your Terms text names payslip, salary file, wage protection, end-of-service pay, e-invoicing, payroll, which you do not offer. A proposed change is shown with the documents: approving accepts it.",
+        "owner": "client"
+      }
+    ],
     "handOff": [
       {
         "to": "web-developer",
@@ -395,6 +400,59 @@
         "ar": "نرحب بكم في موقعنا."
       }
     },
+    "legalChanges": [
+      {
+        "page": "terms",
+        "language": "english",
+        "from": "The screens, payslip, salary file and other figures shown use fictional demo data: the company, the people and the amounts are not real.",
+        "names": [
+          "payslip",
+          "salary file"
+        ],
+        "to": "The screens and other figures shown use fictional demo data: the company, the people and the amounts are not real."
+      },
+      {
+        "page": "terms",
+        "language": "english",
+        "from": "Where the site describes UAE rules, such as the Wage Protection System, end-of-service pay or e-invoicing, it describes what the software is built to do.",
+        "names": [
+          "wage protection",
+          "end-of-service pay",
+          "e-invoicing"
+        ],
+        "to": "Where the site describes UAE rules, it describes what the software is built to do."
+      },
+      {
+        "page": "terms",
+        "language": "english",
+        "from": "It is not legal, tax or payroll advice and not a certification by any authority.",
+        "names": [
+          "payroll"
+        ],
+        "to": "It is not legal or tax advice and not a certification by any authority."
+      },
+      {
+        "page": "terms",
+        "language": "arabic",
+        "from": "الشاشات وقسيمة الراتب وملف الرواتب والأرقام الأخرى المعروضة تستخدم بيانات تجريبية خيالية: الشركة والأشخاص والمبالغ غير حقيقية.",
+        "names": [
+          "payslip",
+          "salary file"
+        ],
+        "to": "الشاشات والأرقام الأخرى المعروضة تستخدم بيانات تجريبية خيالية: الشركة والأشخاص والمبالغ غير حقيقية."
+      },
+      {
+        "page": "terms",
+        "language": "arabic",
+        "from": "حين يصف الموقع قواعد الإمارات، مثل نظام حماية الأجور أو مكافأة نهاية الخدمة أو الفوترة الإلكترونية، فهو يصف ما بُني البرنامج ليفعله.",
+        "names": [
+          "wage protection",
+          "end-of-service pay",
+          "e-invoicing"
+        ],
+        "to": "حين يصف الموقع قواعد الإمارات، فهو يصف ما بُني البرنامج ليفعله."
+      }
+    ],
     "claimsList": [
       {
         "id": "c1",

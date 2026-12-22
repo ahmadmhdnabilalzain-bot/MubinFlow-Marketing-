@@ -12,6 +12,7 @@ import { SITE_APPROVAL, SITE_APPROVED, siteApproval }
   from './site-approval.mjs';
 import { flatten, serial, viaFlow } from './owner-sign.mjs';
 import { noteOf } from './site-return.mjs';
+import { changesPage } from './site-legal-offer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -28,7 +29,8 @@ export function contentOf(artifact, body) {
   }
   const screen = [
     ...(body.firstScreen ? [screenPage(body.firstScreen)] : []),
-    ...(body.turns ? [turnsPage(body.turns)] : [])];
+    ...(body.turns ? [turnsPage(body.turns)] : []),
+    ...(body.legalChanges ? [changesPage(body.legalChanges)] : [])];
   return { pages: [...screen, ...(body.pages ?? []).map((p) => ({
     path: p.path, heading: p.heading, english: p.english,
     arabic: p.arabic }))] };
