@@ -20,7 +20,8 @@ test('4pa, 4pc: the allow-list is exactly the five models', () => {
   assert.match(listProblems(bad).join(), /must be exactly happy_wan/);
   const pic = list();
   pic.picture[0].id = 'gpt_image';
-  assert.match(listProblems(pic).join(), /exactly flux_3_1,muse_image_2,nano_banana_3/);
+  assert.match(listProblems(pic).join(),
+    /exactly flux_3_1,muse_image_2,nano_banana_3/);
 });
 
 test('4pa, 4pc: each model has its provider and an endpoint per function',

@@ -188,7 +188,7 @@
  "exemptions": [
   {
    "path": "org/craft-handover.json",
-   "why": "names the maker pages that are kept unread, and why"
+   "reason": "names the maker pages that are kept unread, and why"
   },
   {
    "path": "org/rules-register.json",
