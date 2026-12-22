@@ -49,10 +49,18 @@ function claim(dirs, name, body) {
 
 const said = (v) => typeof v === 'string' && v.trim() !== '';
 
+const oneStep = (e, step) => e.artifact === step.artifact
+  && e.version === step.version && e.step === step.step
+  && e.agent === step.agent;
+/** The owner lifted the hold for named pieces of an order, not for one
+ * review (4yv): a retry or a crash does not need their word again. Each
+ * use is still filed. */
+const itsPiece = (e, step) => Array.isArray(e.pieces)
+  && e.pieces.some((p) => step.artifact === `social-piece-${p}`);
+
 const names = (e, step) => e?.lifted_by === 'owner' && said(e.date)
   && said(e.words) && e.order === step.order
-  && e.artifact === step.artifact && e.version === step.version
-  && e.step === step.step && e.agent === step.agent;
+  && (oneStep(e, step) || itsPiece(e, step));
 
 /** Claims the lift for the running generation, as { ledger, words }, or
  * null when it stays held. */

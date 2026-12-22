@@ -80,3 +80,23 @@ test('planted: another working folder does not spend the lift again', () => {
   assert.ok(r.ask());
   assert.equal(r.ask({ runsDir: path.join(r.dir, 'elsewhere') }), null);
 });
+
+test('a lift for named pieces covers their retries, nothing else', () => {
+  const r = rig({ pieces: ['p1', 'p2'], artifact: undefined,
+    version: undefined, step: undefined, agent: undefined });
+  assert.ok(r.ask());
+  assert.ok(r.ask(), 'a retry after a crash');
+  assert.ok(r.ask({ piece: 'p2', kind: 'picture' }));
+  assert.equal(fs.readdirSync(path.join(r.dir, 'lifts')).length, 3);
+  assert.equal(r.ask({ piece: 'p3' }), null);
+  assert.equal(r.ask({ piece: 'p10' }), null);
+  assert.equal(r.ask({ order: 'demo-social-2' }), null);
+});
+
+test('the only lift by piece is the four pieces of 4yv', () => {
+  const real = JSON.parse(fs.readFileSync(new URL('../org/gen-loop.json',
+    import.meta.url), 'utf8'));
+  assert.deepEqual(real.reviewHold.lifts.filter((e) => e.pieces)
+    .map((e) => [e.order, e.ledger, e.pieces.join()]),
+  [['mubinflow-social-1', '4yv', 'p1,p2,p3,p4']]);
+});
