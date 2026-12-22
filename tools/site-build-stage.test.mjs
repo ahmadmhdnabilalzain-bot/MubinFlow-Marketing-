@@ -3,7 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { actionLink, stageFaults, stageHero } from './lib/site-build/stage.mjs';
+import { actionLink, stageFaults, stageHero, stageScript }
+  from './lib/site-build/stage.mjs';
 import { homeCount } from './lib/site-build/pages/clicks.mjs';
 import { scriptOf } from './lib/site-build/pages/script.mjs';
 import { CLIENT_APP } from './lib/site-cta.mjs';
@@ -120,10 +121,40 @@ test('each of the six picked screens has its own readable cut', () => {
 test('the stacks rest still: motion by choice, no mirror images', () => {
   const [still, moving] = css()
     .split('@media(prefers-reduced-motion:no-preference)');
-  assert.doesNotMatch(still, /animation|transition/);
+  assert.doesNotMatch(still, /animation|transition|translate/);
   assert.doesNotMatch(css(), /box-reflect/);
   for (const [, frames] of moving.matchAll(/@keyframes [\w-]+\{(.*?\})\}/gs)) {
-    assert.doesNotMatch(frames.replace(/transform:[^;}]+|from|to/g, ''),
+    assert.doesNotMatch(frames.replace(
+      /(transform|rotate|scale):[^;}]+|from|to/g, ''),
       /[a-z-]+:/);
   }
+});
+
+test('the concepts picture is taken as filed, so no idea is cut', () => {
+  const screen = { src: 'assets/marketing-concepts-cut.png', w: 16, h: 10 };
+  const html = stageHero([{ k: 'h1', t: 'H' }], { lang: 'en', links: ['#a'],
+    screens: { 'marketing-concepts': screen },
+    first: { groups: [{ ...group, screens: ['marketing-concepts'] }] } });
+  assert.match(html, /src="assets\/marketing-concepts\.png"/);
+});
+
+test('the depth follows a mouse only, and rests when it leaves', () => {
+  const set = {};
+  const on = {};
+  const hero = { addEventListener: (k, f) => { on[k] = f; },
+    style: { setProperty: (k, v) => { set[k] = v; } },
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 100,
+      height: 50 }) };
+  const media = { matches: false };
+  new Function('document', 'matchMedia', stageScript)(
+    { querySelector: () => hero }, () => media);
+  on.pointermove({ pointerType: 'touch', clientX: 100, clientY: 50 });
+  assert.deepEqual(set, {});
+  on.pointermove({ pointerType: 'mouse', clientX: 100, clientY: 0 });
+  assert.deepEqual(set, { '--px': '1.000', '--py': '-1.000' });
+  on.pointerleave();
+  assert.deepEqual(set, { '--px': 0, '--py': 0 });
+  media.matches = true;
+  on.pointermove({ pointerType: 'mouse', clientX: 100, clientY: 50 });
+  assert.deepEqual(set, { '--px': 0, '--py': 0 });
 });
