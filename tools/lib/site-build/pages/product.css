@@ -135,9 +135,8 @@ html[dir=rtl] .pp-floor{--x:32%}
 animation-range:entry 0% cover 40%}
 }}
 /* a flex button drops the space around an isolated Latin name */
-.btn{column-gap:.28em}
 .pp-faq{padding:5rem var(--edge);border-block-start:1px solid var(--line);
-display:grid;gap:0 4rem;align-items:start}
+display:grid;gap:0 3rem;align-items:start}
 .pp-faq details{border-block-end:1px solid var(--line)}
 .pp-faq summary{cursor:pointer;display:flex;align-items:center;
 justify-content:space-between;gap:1rem;min-height:64px;font-size:1.25rem;
@@ -147,4 +146,7 @@ font-weight:600;line-height:1.6;list-style:none}
 .pp-faq details[open] summary::after{content:'−'}
 .pp-faq p{margin:0 0 1.5rem;max-inline-size:70ch;color:var(--muted)}
 :where(:lang(ar)) .pp-faq p{line-height:1.8}
-@media(min-width:64rem){.pp-faq{grid-template-columns:1fr 1fr}}
+@media(min-width:64rem){
+.pp-faq{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp-faq:has(details:nth-of-type(4)){grid-template-columns:1fr 1fr}
+}

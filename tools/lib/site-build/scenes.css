@@ -44,8 +44,12 @@ border-block-start:2px solid var(--accent);text-decoration:none}
 .st-company{display:grid;gap:2.5rem}
 .st-company h2{margin:0}
 .st-story p{margin:0 0 1.5rem;max-inline-size:60ch;font-size:1.125rem}
-.st-story .st-big{max-inline-size:30ch;font-size:clamp(1.5rem,2.6vw,2.4rem)}
+.st-story .st-big{max-inline-size:46ch;font-size:clamp(1.25rem,1.9vw,1.75rem)}
 .st-company ul{margin:0;display:grid;gap:2rem}
+.st-company li h3{margin:0;font-size:clamp(1.25rem,2vw,1.8rem)}
+.st-company li a{display:block;min-height:44px;padding-block-start:1rem;
+color:var(--ink);text-decoration:none;
+border-block-start:2px solid var(--accent)}
 .st-company li p{margin:.75rem 0 0;max-inline-size:48ch;color:var(--muted)}
 @media(min-width:64rem){
 .st-company{grid-template-columns:4fr 6fr;column-gap:5vw}

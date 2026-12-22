@@ -137,7 +137,7 @@ function body(page, lang, plan, ctx) {
       .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
     p.count = (group) => homeCount(group, ctx);
     // the opening runs straight into its scenes; the answer follows them
-    return [stageHero(doc.lead, p), stageScenes(doc.sections, p),
+    return [stageHero(doc.lead, p), stageScenes(p),
       stageWhat(doc.sections, p, doc.lead, ctx.home),
       stageClose(p, ctx.home)].join('\n');
   }
