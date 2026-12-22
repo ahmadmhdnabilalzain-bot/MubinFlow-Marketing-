@@ -86,8 +86,10 @@ function header(page, lang, ctx) {
     : esc(ctx.brand);
   const to = langLink(page, lang, ctx);
   return `<header class="top"><div class="wrap">\n<a class="mark" `
-    + `href="${urlOf(home)}">${brand}</a>\n<nav class="nav" aria-label="${
-      esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
+    + `href="${urlOf(home)}">${brand}</a>\n<button type="button" class="menu" `
+    + `popovertarget="site-menu">${esc(u.menu)}</button>\n<nav class="nav" `
+    + `id="site-menu" popover `
+    + `aria-label="${esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
 }
 
 function footer(page, lang, ctx) {

@@ -119,6 +119,9 @@ async function filed(ctx, deps, gates, { r, out, concept, started }) {
     model: r.record?.draftModel, round: 1, loop: r.record,
     buildDir: path.relative(path.dirname(ctx.file), out),
     ...(r.ctx.origin ? { origin: r.ctx.origin } : {}),
+    // every later gate run reads the signed first screen from here
+    ...(r.ctx.signedScreen?.length ? { seoGeo: { signedScreen:
+      r.ctx.signedScreen } } : {}),
     pages: files, fallbacks: r.fallbacks,
     ...(r.look ? { designPass: r.look } : {}),
     ...(r.englishOnArabic?.length ? { englishOnArabic:
