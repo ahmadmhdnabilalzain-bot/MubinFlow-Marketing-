@@ -1,0 +1,93 @@
+// The first screen's words of website-copy (W-SITE-DOCS). The English is
+// taken by code, word for word, from the signed concept: no model writes
+// it. The Arabic is the Arabic seat's, through the Arabic gate; the
+// headline's is the concept's own signed line. A missing line is refused.
+import { copyFaults, faultLines } from './site-copy-gates.mjs';
+import { gateOnce } from './site-gate-lines.mjs';
+import { seatRepaired } from './site-seat.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const ARABIC = /[\u0600-\u06FF]/;
+
+const found = (value, what) => {
+  const ok = Array.isArray(value) ? value.length && value.every(Boolean)
+    : value;
+  if (!ok) throw new Error(`site-first-screen: the signed concept gives `
+    + `no ${what}`);
+  return value;
+};
+
+const lineOf = (concept, start) => list(concept.layout)
+  .find((l) => l.startsWith(start))?.slice(start.length).trim() ?? '';
+
+/** The signed English of the first screen; null for a concept that
+ * places no live products (no card). Throws on a line it lacks. */
+export function englishOfScreen(concept) {
+  const products = list(concept?.suite?.live);
+  if (products.length === 0) return null;
+  const hero = String(concept.heroTreatment ?? '');
+  const [headline, headlineAr = ''] = String(concept.headline ?? '')
+    .split(' / ').map((s) => s.trim());
+  const closing = lineOf(concept, 'Closing:').split(/;\s*/);
+  const actions = products.map((p) => closing.find((a) => a.includes(p)));
+  return { products, headlineAr,
+    headline: found(headline, 'headline'),
+    lead: found(concept.message, 'lead'),
+    actions: found(actions, 'action for each product'),
+    liveMark: found(/(\w+) mark\b/.exec(hero)?.[1], 'Live mark'),
+    demoLabel: found(/label (.+?) beside/.exec(hero)?.[1], 'demo label'),
+    menu: found(lineOf(concept, 'Menu leads:').split(/;\s*/)
+      .map((m) => m.split(' ')[0]).filter(Boolean), 'menu words') };
+}
+
+const linesOf = (en) => [
+  ...(ARABIC.test(en.headlineAr) ? [] : [{ id: 'headline',
+    en: en.headline }]),
+  { id: 'lead', en: en.lead },
+  ...en.actions.map((a, i) => ({ id: `action-${i + 1}`, en: a })),
+  { id: 'live', en: en.liveMark }, { id: 'demo', en: en.demoLabel },
+  ...en.menu.map((m, i) => ({ id: `menu-${i + 1}`, en: m }))];
+
+/** Why the Arabic lines are refused: each sent one must come back. */
+const faultsOf = (f, en, sent) => (back) => sent.flatMap(({ id, en: said }) => {
+  const ar = String(list(back).find((l) => l.id === id)?.ar ?? '').trim();
+  if (!ARABIC.test(ar)) return [`${id}: has no Arabic line`];
+  const max = id === 'headline' || id === 'lead' ? 300 : 160;
+  if (ar.length > max) return [`${id}: is over ${max} characters`];
+  return [...en.products.filter((p) => said.includes(p) && !ar.includes(p))
+    .map((p) => `${id}: lost the name ${p}`),
+  ...faultLines(copyFaults({ [id]: ar }, f))];
+});
+
+const RULES = 'You write Modern Standard Arabic for the first screen of a '
+  + 'UAE business website, meaning for meaning, product names kept in '
+  + 'Latin letters exactly. No claim the English does not make. Answer '
+  + 'one JSON object {"lines":[{"id","ar"}]}, one for each id given.';
+
+async function arabicOf(ctx, f, en) {
+  const sent = linesOf(en);
+  const faults = faultsOf(f, en, sent);
+  const said = await seatRepaired(ctx, { role: 'arabic-editor',
+    step: 'first-screen-ar', system: RULES, facts: f,
+    task: JSON.stringify(sent) }, (a) => faults(a.lines)
+    .map((fault) => ({ field: 'lines', fault })));
+  const gated = await gateOnce(ctx, 'first-screen', sent.map((l) =>
+    ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })), faults);
+  return Object.fromEntries(gated.map((l) => [l.id, l.ar.trim()]));
+}
+
+/** The `firstScreen` field, or undefined for a concept with none. */
+export async function firstScreen(ctx, f, concept) {
+  const en = englishOfScreen(concept);
+  if (!en) return undefined;
+  const ar = await arabicOf(ctx, f, en);
+  const both = (text, id) => ({ en: text, ar: ar[id] });
+  return { headline: { en: en.headline,
+    ar: ar.headline ?? en.headlineAr },
+  lead: both(en.lead, 'lead'),
+  actions: en.actions.map((a, i) => ({ product: en.products[i],
+    label: both(a, `action-${i + 1}`) })),
+  products: en.products, liveMark: both(en.liveMark, 'live'),
+  demoLabel: both(en.demoLabel, 'demo'),
+  menu: en.menu.map((m, i) => both(m, `menu-${i + 1}`)) };
+}

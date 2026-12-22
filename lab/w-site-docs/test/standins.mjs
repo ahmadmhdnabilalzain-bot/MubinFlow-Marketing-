@@ -28,6 +28,7 @@ export function standInSeat(log, dieAt = null) {
     if (step === 'headline-ar') return json({ arabic: AR });
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
+    if (step === 'first-screen-ar') return json(screenAr(task));
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
       const home = page === 'Home';
@@ -65,6 +66,12 @@ function restated(task) {
   }
   return out.replace(/[.;,:]?$/, '.');
 }
+
+/** Filler Arabic for each first-screen line, product names kept. */
+const screenAr = (task) => ({ lines: JSON.parse(task.slice(
+  task.lastIndexOf('[{'))).map(({ id, en }) => ({ id, ar: [AR.split('،')[0],
+  ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
+  .join(' ') })) });
 
 const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])
   .map((p) => p.id);

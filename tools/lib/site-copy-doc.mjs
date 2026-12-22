@@ -1,6 +1,8 @@
 // website-copy (W-SITE-DOCS): every confirmed page, English first, then
 // Arabic through the Arabic gate. Pages are written side by side from
 // one fact sheet, so they agree; each answer is checked and kept.
+import { conceptOf } from './website-makers.mjs';
+import { englishOfScreen, firstScreen } from './site-first-screen.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import {
@@ -203,6 +205,9 @@ async function briefOf(ctx, f) {
 }
 
 export async function websiteCopy(order, given, ctx) {
+  // a line the concept lacks is refused before any seat is paid
+  const concept = conceptOf(order);
+  englishOfScreen(concept);
   const f = { ...given, concept: { ...given.concept, headline:
     { ...given.concept.headline, ar: await headlineAr(ctx, given) } } };
   // every page at once; a failure waits for the others, so none is paid
@@ -219,7 +224,9 @@ export async function websiteCopy(order, given, ctx) {
   const byName = new Map(done.map((d) => [d.value.name, d.value]));
   const pages = wanted.map((p) => (LEGAL.test(p)
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
+  const screen = await firstScreen(ctx, f, concept);
   const body = { brief: await briefOf(ctx, f), pages,
+    ...(screen ? { firstScreen: screen } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
