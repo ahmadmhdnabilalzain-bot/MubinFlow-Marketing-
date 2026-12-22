@@ -124,21 +124,28 @@ first screen, the contact page, `/about`, Privacy and Terms.
 
 ## Home page (staged sites)
 
-One world, pure CSS in `tools/lib/site-build/` (no seat script):
+One world, pure CSS in `tools/lib/site-build/` (no seat script but the
+Start count):
 
-- First screen (`stage.css`): the headline, both actions, one stack of
-  real product screens per product on a lit floor.
-- Held scenes (`scenes.css`): one per product. The screen takes about
-  two thirds of the width and stands on the floor; the others come
-  forward as the page scrolls. The first one starts from its exact place,
-  size and angle in the opening (shared `--w`, `--dx`, `--dy`); check it
-  with `node lab/w-site-build/handover.mjs <build> <folder>`.
-- Then the copy's own sections, and a closing with the signed headline
-  and both actions, no pictures.
+- First screen (`stage.css`): headline, both actions, one stack of real
+  product screens per product on a lit floor.
+- Held scenes (`scenes.css`), straight after it, one per product. The
+  first screen is the opening's front screen: on the first scroll it
+  leaves its exact place, size and angle and grows into the scene while
+  the words arrive. Each next screen comes in front, opaque, from beyond
+  the edge; the one behind darkens and its reflection is clipped away.
+- Then the copy's own sections (the answer large, the rest smaller) and a
+  closing with the signed headline and both actions.
 - Reduced motion, older browsers and narrow windows: a plain sequence.
 - Below 480 px the menu is a `popover` button; no script.
+- `--edge` (base.css) is the one left and right edge of every page.
+- The footer links only `order.socialLinks` (platform, url).
 - The signed first screen is filed on the build record
   (`seoGeo.signedScreen`), so later gate runs read the same words.
+
+Checks by eye (`lab/w-site-build/`): `handover.mjs` (continuity),
+`windows.mjs` (a frame every tenth of a window; touch on a phone width),
+`edges.mjs` (the shared edges).
 
 ## Files
 `tools/lib/site-build/`: inputs, copy-parse, ui-words, theme, design,

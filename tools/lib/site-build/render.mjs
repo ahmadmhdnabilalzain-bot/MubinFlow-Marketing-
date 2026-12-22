@@ -9,6 +9,8 @@ import { stageHero } from './stage.mjs';
 import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
+import { clickEvent } from './pages/clicks.mjs';
+import { socialRow } from './social.mjs';
 import { APP_PENDING } from './pages/needs.mjs';
 import { CLIENT_APP } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
@@ -108,7 +110,8 @@ function footer(page, lang, ctx) {
   });
   const change = ctx.first ? langLink(page, lang, ctx) : '';
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
-    links.join('\n')}${change}</nav>\n${lines.join('\n')}\n</div></footer>`;
+    links.join('\n')}${change}</nav>\n${
+    socialRow(ctx.social)}\n${lines.join('\n')}\n</div></footer>`;
 }
 
 function body(page, lang, plan, ctx) {
@@ -131,8 +134,10 @@ function body(page, lang, plan, ctx) {
     // each product's own page, where the brief has one
     p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en
       .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
-    return [stageHero(doc.lead, p), stageWhat(doc.sections, p),
-      stageScenes(doc.sections, p), stageClose(p)].join('\n');
+    p.count = (dest) => clickEvent(page, ctx, dest);
+    // the opening runs straight into its scenes; the answer follows them
+    return [stageHero(doc.lead, p), stageScenes(doc.sections, p),
+      stageWhat(doc.sections, p), stageClose(p)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
     screen: screen(plan.heroScreen) })];

@@ -35,8 +35,11 @@ function say(g, i, p, sections) {
 /** One held scene per product. `p`: { lang, first, screens, links }. */
 export function stageScenes(sections, p) {
   return p.first.groups.map((g, i) => {
-    const ids = g.screens.filter((id) => p.screens[id]);
-    return `<section class="sc sc-${i ? 'b' : 'a'} n${ids.length}">\n`
+    const held = g.screens.filter((id) => p.screens[id]);
+    // the first scene takes the opening's front screen, then peels back
+    const ids = i ? held : held.reverse();
+    return `<section class="sc sc-${i ? 'b' : 'a'} n${ids.length}"${
+      i ? '' : ' id="products"'}>\n`
       + `<div class="sc-hold">\n${say(g, i, p, sections)}\n`
       + `<div class="sc-run">\n${ids.map((id) => panel(g, p, id))
         .join('\n')}\n</div>\n</div>\n</section>`;
@@ -57,9 +60,8 @@ export function stageWhat(sections, p) {
   return rest.map((nodes, i) => {
     const [head, ...body] = nodes;
     const last = i === rest.length - 1 ? `\n${names}` : '';
-    const at = i === 0 ? ' id="products"' : '';
     return i === 0
-      ? `<section class="st-what"${at}>\n${texts(nodes, 'st-big')}${
+      ? `<section class="st-what">\n${texts(nodes, 'st-big')}${
         last}\n</section>`
       : `<section class="st-what st-more">\n${tagOf(head)}\n`
         + `<div class="cols">\n${texts(body, '')}\n</div>${

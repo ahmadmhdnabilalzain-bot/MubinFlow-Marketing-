@@ -11,10 +11,18 @@ import { kindOf } from './kind.mjs';
 const read = (name) => fs.readFileSync(new URL(`client/${name}`,
   import.meta.url), 'utf8');
 
+const counts = (product, to, ctx) => Boolean(clickEvent({ name: product },
+  ctx, to));
+
 /** The script a page carries, or null. */
 export function scriptOf(page, ctx) {
   const kind = kindOf(page, ctx);
   if (kind === 'contact') return read('contact.js');
+  // the staged home's product buttons are counted as their pages' are
+  if (page.key === 'home' && ctx.first) {
+    return ctx.first.groups.some((g) => counts(g.product.en, g.to, ctx))
+      ? read('count.js') : null;
+  }
   const counted = kind === 'product' && (page.copy.callsToAction ?? [])
     .some((c) => clickEvent(page, ctx, c.destination));
   return counted ? read('count.js') : null;
