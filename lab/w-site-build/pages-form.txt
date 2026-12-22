@@ -1,0 +1,29 @@
+ok   en 1440: product preselected from the address marketing
+ok   en 1440: keyboard order name,email,product,kind,message,consent,BUTTON
+ok   en 1440: contrast
+ok   en 1440: empty send says what is missing
+ok   en 1440: sent, success shown success
+ok   en 1440: nothing stored /0/0
+ok   en 1440: no script error
+ok   en 390: product preselected from the address marketing
+ok   en 390: keyboard order name,email,product,kind,message,consent,BUTTON
+ok   en 390: contrast
+ok   en 390: empty send says what is missing
+ok   en 390: sent, success shown success
+ok   en 390: nothing stored /0/0
+ok   en 390: no script error
+ok   ar 1440: product preselected from the address marketing
+ok   ar 1440: keyboard order name,email,product,kind,message,consent,BUTTON
+ok   ar 1440: contrast
+ok   ar 1440: empty send says what is missing
+ok   ar 1440: sent, success shown success
+ok   ar 1440: nothing stored /0/0
+ok   ar 1440: no script error
+ok   ar 390: product preselected from the address marketing
+ok   ar 390: keyboard order name,email,product,kind,message,consent,BUTTON
+ok   ar 390: contrast
+ok   ar 390: empty send says what is missing
+ok   ar 390: sent, success shown success
+ok   ar 390: nothing stored /0/0
+ok   ar 390: no script error
+all passed
