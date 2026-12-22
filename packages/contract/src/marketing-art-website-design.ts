@@ -44,7 +44,7 @@ export const MarketingWebsiteDesignBody = z.strictObject({
   /** The recorded logo and the brand colours the design carries, with
    * the brand it must keep from the signed intake (LEDGER 4lu). */
   brand: z.strictObject({ logo: text(1, 200),
-    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(1).max(12),
+    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(1),
     kept: MarketingBrandKept.optional() }).optional(),
   pages: marketingTable(Page, { min: 1 }),
   checks: marketingTable(Check, { min: 2 }),

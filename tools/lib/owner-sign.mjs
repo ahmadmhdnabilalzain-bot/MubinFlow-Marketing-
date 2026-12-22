@@ -35,7 +35,7 @@ export function readBackCurrent(order) {
 function briefOpenItems(at) {
   try {
     return (read(at()).envelope?.openItems ?? [])
-      .map((o) => String(o.item).slice(0, 200));
+      .map((o) => String(o.item));
   } catch { return []; }
 }
 
@@ -66,7 +66,7 @@ export function flatten(v, name = '', depth = 0, out = []) {
 function briefText(at) {
   try {
     const d = read(at());
-    return flatten(d.body).join('\n').slice(0, 60_000);
+    return flatten(d.body).join('\n');
   } catch { return ''; }
 }
 
@@ -98,7 +98,7 @@ export function ownerView(file) {
   return { order: order.orderId ?? order.client, client: order.client,
     next, brief: wait ? { version: wait.version ?? 1, since: wait.since,
       changes: (order.amendments ?? []).map((a, i) => ({ n: i + 1,
-        said: String(a.said ?? '').slice(0, 700) })),
+        said: String(a.said ?? '') })),
       open: briefOpenItems(at), text: briefText(at),
       ar: arabicOf(order, at) } : null,
     readBack: rb ? { status: rb.status, lang: clientLangOf(order),
@@ -120,8 +120,8 @@ export function viaFlow(args) {
       const ok = !err && lines.some((l) =>
         /^(SIGNED|CONFIRMED|RETURNED)/.test(l));
       resolve({ ok, lines: ok || lines.length > 0 ? lines
-        : [`REFUSED the step did not run: ${String(errOut || err?.message)
-          .slice(0, 120)}`] });
+        : ['REFUSED the step did not run: '
+          + String(errOut || err?.message)] });
     });
   });
 }

@@ -1,4 +1,4 @@
-// Fictional demo data for the marketing screens: a made-up bakery with
+// Fictional demo data for the marketing screens: a made-up tea house with
 // a website job (concept previews, a build) and a month of social
 // posts. No model, payment or network call. Test helpers of apps/web.
 import { copyFileSync, mkdirSync } from "node:fs";
@@ -13,21 +13,22 @@ import { loadFixture } from
 import { CLIENT, jobWorld } from "../../apps/web/tests/job-world";
 import { payByEvent } from "../../apps/web/tests/pay-by-event";
 import { seedBuild } from "../../apps/web/tests/job-stage-view";
+import { figures } from "./figures-data";
 import { MONTH } from "./month-data";
+import { picture } from "./pictures";
 
 export const ORDER = "january";
-const ART = path.resolve(import.meta.dirname, "../w-app-visual-2/art");
 type World = Awaited<ReturnType<typeof jobWorld>>;
 
 async function previews(w: World, shots: Buffer[]) {
   const f = loadFixture("concept-preview");
   const rows = [];
   const heads = [
-    "Out of the oven at seven | من الفرن في السابعة",
-    "Order today, collect warm | اطلب اليوم واستلمه دافئًا",
-    "Slow dough, proper crust | عجين على مهل وقشرة أصيلة",
-    "Cakes made for your table | كعك يليق بمائدتكم",
-    "Your morning table | مائدة صباحكم"];
+    "Tea, without the hurry | شاي على مهل",
+    "One cup, poured slowly | فنجان يُسكب بهدوء",
+    "Sit down to a full pot | اجلسوا إلى إبريق كامل",
+    "This season's leaves | أوراق هذا الموسم",
+    "An evening at the table | مساء حول الطاولة"];
   for (const [i, bytes] of shots.entries()) {
     const put = await w.kit.ports.files.put(CLIENT,
       { purpose: "preview", bytes, extension: "png" });
@@ -48,9 +49,9 @@ async function previews(w: World, shots: Buffer[]) {
 async function month(folder: string) {
   const rec = fileRecords(path.join(folder, "service"));
   await openSocialOrder(rec, { client: CLIENT, order: ORDER,
-    business: "Kestrel Bakery", count: MONTH.length, regulated: false });
+    business: "Majlis Tea House", count: MONTH.length, regulated: false });
   await confirmSocialBrief(rec, CLIENT, ORDER, { business:
-    "Kestrel Bakery", sector: "bakery", goals: "orders", tone: "warm",
+    "Majlis Tea House", sector: "tea house", goals: "visits", tone: "calm",
   days: [] });
   const at = new Date().toISOString();
   await markSocialPaid(rec, CLIENT, ORDER, paymentRecord(ORDER,
@@ -59,12 +60,12 @@ async function month(folder: string) {
   mkdirSync(dir, { recursive: true });
   const pieces = MONTH.map((m, i) => {
     const file = `p${i + 1}.jpg`;
-    copyFileSync(path.join(ART, `0${m.art}.jpg`), path.join(dir, file));
+    copyFileSync(picture(m.art), path.join(dir, file));
     return { id: `p${i + 1}`, kind: "post", platform: m.platform,
       day: m.day, time: m.time, publishAt: `${m.day}T${m.time}:00+04:00`,
       caption: { en: m.en, ar: m.ar }, hashtags: m.tags, files: [file],
-      standIn: false, status: i < 3 ? "approved" : "waiting",
-      ...(i < 3 ? { approvedBy: "client" } : {}), shownAt: at,
+      standIn: false, status: i < 10 ? "approved" : "waiting",
+      ...(i < 10 ? { approvedBy: "client" } : {}), shownAt: at,
       stage: "first", reminded: false, revised: 0, check: "passed" };
   });
   const old = await rec.get<object>("social-order", `${CLIENT}/${ORDER}`);
@@ -82,8 +83,9 @@ export async function seed(shots: Buffer[]) {
   await payByEvent(w.w, CLIENT, w.orderId);
   await previews(w, shots);
   await month(folder);
+  await figures(w.kit);
   await seedBuild(w.kit, w.job,
-    { url: "https://preview.kestrel.example/" });
+    { url: "https://preview.majlis.example/" });
   // the server locks the folder: let it go before the app starts
   await w.kit.close();
   return { folder, job: w.job };

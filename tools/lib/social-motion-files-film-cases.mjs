@@ -63,9 +63,11 @@ out.made = Object.fromEntries(Object.entries(made).map(([k, v]) => [k, {
   rights: v.clip?.rights.holder, spend: v.spendUsd, ms: v.lengthMs,
   within: v.checks?.length.within, file: v.file }]));
 out.sent = sent.map((s) => ({ ...s, prompt: s.prompt.slice(0, 40) }));
-out.over = (await restyleFilm({ film: ask(), files, plate: standInPng(64),
+// a figure left on the order stops nothing (4ys): the clip is sent
+const low = await restyleFilm({ film: ask(), files, plate: standInPng(64),
   id: 'o', dir, d: ports({ budget: async () => ({ capUsd: 0.3,
-    spentUsd: 0.1 }) }) })).error;
+    spentUsd: 0.1 }) }) });
+out.over = { error: low.error, spend: low.spendUsd };
 out.viaGen = (await makeGenFilm({ w: { film: ask() }, files,
   plate: standInPng(64), id: 'g', dir, d: ports() })).route;
 out.noFile = (await makeGenFilm({ w: { film: ask() }, files: {},

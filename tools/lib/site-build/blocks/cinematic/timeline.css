@@ -1,0 +1,21 @@
+/* cinematic: full-width frames that stack as the reader moves on */
+.blk-timeline .bk-line{grid-template-columns:1fr;gap:1rem}
+.blk-timeline li,.blk-timeline li:nth-child(even){padding:0;
+background:var(--raised);border-radius:var(--bk-r);overflow:hidden}
+.blk-timeline li i{inset-block:0 auto;height:4px;z-index:2}
+.blk-timeline .bk-pic{aspect-ratio:16/10;border-radius:0}
+.blk-timeline .bk-say{padding:var(--pad);align-self:center}
+.blk-timeline .bk-say::before{margin:0 0 .5rem;
+font-size:clamp(4rem,10vw,9rem)}
+.blk-timeline h3{font-size:clamp(2.2rem,4.6vw,4.25rem)}
+.blk-timeline li p{font-size:1.3rem}
+@media(min-width:60rem){
+.blk-timeline li,.blk-timeline li:nth-child(even){display:grid;
+grid-template-columns:5fr 7fr;min-height:28rem}
+.blk-timeline li .bk-pic{order:2;aspect-ratio:auto;height:100%}}
+/* each frame swings up into place as it is reached */
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-timeline li{animation:bk-frame both ease-out;animation-timeline:view();
+animation-range:entry 0% entry 70%}}}
+@keyframes bk-frame{from{transform:translateY(5rem) scale(.94)}}

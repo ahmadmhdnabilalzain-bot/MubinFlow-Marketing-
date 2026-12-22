@@ -58,6 +58,7 @@ test('the cover is drawn, never bought, and shown whole', async () => {
   assert.ok(shown.channels.every((x) => x.max > 240));
   const doc = wholeCover({ frames: [{ picture: { source: 'photo',
     crop: [0.1, 0, 0.9, 0.9], scrim: 'top' } }] }, ASK);
-  assert.deepEqual(doc.frames[0].picture, { source: 'photo', radius: 0,
+  assert.deepEqual(doc.frames[0].picture, { source: 'photo', asIs: true,
+    radius: 0,
     box: { x: 0, y: 0, w: 1080, h: 1350 } });
 });

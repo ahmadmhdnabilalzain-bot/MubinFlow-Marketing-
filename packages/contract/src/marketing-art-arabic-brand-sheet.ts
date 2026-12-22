@@ -59,7 +59,7 @@ const WESTERN = /[0-9]/;
 const Numbers = marketingSection({
   digits: z.enum(["western", "arabic-indic"]),
   digitsRule: marketingProse(600),
-  formats: marketingTable(Format, { min: 6, max: 6 }),
+  formats: marketingTable(Format, { min: 1 }),
   calendars: marketingProse(600),
 }).superRefine((n, ctx) => {
   const seen = new Set<string>();

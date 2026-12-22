@@ -26,15 +26,53 @@ const FACES = [
     + 'U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,'
     + 'U+FE70-FE74,U+FE76-FEFC' }];
 
+/** The display pair of each design direction (blocks/direction.mjs): the
+ * Latin and the Arabic face its headings are set in. Precision sets them
+ * in the text faces. Each file has its licence beside it. */
+export const DISPLAY = {
+  editorial: [['MfDisplay', 'fraunces-latin-600', 600, 'Fraunces'],
+    ['MfDisplayAr', 'amiri-arabic-700', 700, 'Amiri']],
+  cinematic: [['MfDisplay', 'bricolage-latin-700', 700,
+    'Bricolage-Grotesque'], ['MfDisplayAr', 'kufi-arabic-700', 700,
+    'Noto-Kufi-Arabic']],
+};
+
 const hashOf = (b) => crypto.createHash('sha256').update(b).digest('hex')
   .slice(0, 8);
+const rangeOf = (family) => FACES[family === 'MfDisplay' ? 0 : 1].range;
+const filedName = (file) => `${file}.${hashOf(fs.readFileSync(path.join(SRC,
+  `${file}.woff2`)))}.woff2`;
+
+/** The display families a page may name. */
+export const DISPLAY_NAMES = ['mfdisplay', 'mfdisplayar'];
+
+/** Why a page's display faces are not one direction's filed pair; [] when
+ * they are. `faces`: [{ family, weight, src, range }] of the display
+ * families a page declares; `dir`: the site's folder. A face must be the
+ * filed file byte for byte (so its subset and size are the filed ones),
+ * at the filed weight and range. */
+export function displayFaults(faces, dir) {
+  const fits = (pair) => faces.every((f) => {
+    const row = pair.find(([name]) => name.toLowerCase() === f.family);
+    if (!row) return false;
+    const [name, file, weight] = row;
+    const at = path.join(dir, f.src ?? '');
+    return f.src === `/${FONT_DIR}/${filedName(file)}`
+      && f.weight === String(weight) && f.range === rangeOf(name)
+      && fs.existsSync(at) && `${file}.${hashOf(fs.readFileSync(at))
+      }.woff2` === filedName(file);
+  });
+  const once = new Set(faces.map((f) => f.family)).size === faces.length;
+  return !faces.length || (once && Object.values(DISPLAY).some(fits)) ? []
+    : ['fonts: the heading faces are not one filed pair of a direction'];
+}
 
 /** Copies the fonts into dir/fonts under hashed names; returns the
  * @font-face CSS (one rule a line) and the files to preload. Latin
  * only, unless `arabic` (a page of the site is Arabic). Only the 400
  * weight of the face the first paint uses is preloaded; the others
  * load when the text needs them, with font-display swap. */
-export function installFonts(dir, arabic = false) {
+export function installFonts(dir, arabic = false, direction = null) {
   const to = path.join(dir, FONT_DIR);
   fs.mkdirSync(to, { recursive: true });
   const css = [];
@@ -52,9 +90,24 @@ export function installFonts(dir, arabic = false) {
       if (first && w === 400) preload.push(`/${FONT_DIR}/${name}`);
     }
   }
-  for (const l of arabic ? ['Inter', 'IBM-Plex-Sans-Arabic']
-    : ['Inter']) {
-    fs.copyFileSync(path.join(SRC, `OFL-${l}.txt`),
+  const shown = (DISPLAY[direction] ?? [])
+    .filter((f) => arabic || f[0] === 'MfDisplay');
+  for (const [family, file, weight] of shown) {
+    const buf = fs.readFileSync(path.join(SRC, `${file}.woff2`));
+    const name = `${file}.${hashOf(buf)}.woff2`;
+    fs.writeFileSync(path.join(to, name), buf);
+    const range = rangeOf(family);
+    css.push(`@font-face{font-family:${family};font-weight:${weight};`
+      + `font-display:swap;src:url(/${FONT_DIR}/${name}) format("woff2");`
+      + `unicode-range:${range}}`);
+    // headings paint first: a late face would move the page
+    if (arabic || family === 'MfDisplay') {
+      preload.push(`/${FONT_DIR}/${name}`);
+    }
+  }
+  const text = arabic ? ['Inter', 'IBM-Plex-Sans-Arabic'] : ['Inter'];
+  for (const l of [...text, ...shown.map((f) => f[3])]) {
+    fs.copyFileSync(path.join(SRC, `${l}-OFL.txt`),
       path.join(to, `OFL-${l}.txt`));
   }
   return { css, preload };

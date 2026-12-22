@@ -19,6 +19,8 @@ export type FormDeploy = {
   facts: { accountId: string; script: string; databaseId: string;
     keysId: string; inbox: string; mailFrom: string;
     stage: "live" | "preview" };
+  /** Bindings a launch adds (its test mark, sending once switched). */
+  extra?: { type: string; name: string; text: string }[];
 };
 const BASE = "https://api.cloudflare.com/client/v4/accounts";
 /** Per minute: one connection's sends; counted clicks, the whole site. */
@@ -31,7 +33,9 @@ function bindings(f: FormDeploy["facts"]) {
     { type: "kv_namespace", name: "HOLD_KEYS", namespace_id: f.keysId },
     ...Object.entries(LIMITS).map(([name, l]) => ({ type: "ratelimit", name,
       namespace_id: l.id, simple: { limit: l.limit, period: 60 } })),
-    { type: "send_email", name: "EMAIL", destination_address: f.inbox },
+    // a preview mails nothing, and its stand-in inbox is not verified
+    ...(f.stage === "live" ? [{ type: "send_email", name: "EMAIL",
+      destination_address: f.inbox }] : []),
     ...Object.entries({ STAGE: f.stage, SITE_FORM_INBOX: f.inbox,
       MAIL_FROM: f.mailFrom })
       .map(([name, text]) => ({ type: "plain_text", name, text })),
@@ -72,7 +76,8 @@ export async function deployForm(http: Http, secret: string,
   const f = i.facts;
   const body = new FormData();
   body.set("metadata", new Blob([JSON.stringify({ main_module: "worker.js",
-    compatibility_date: "2026-07-01", bindings: bindings(f),
+    compatibility_date: "2026-07-01",
+    bindings: [...bindings(f), ...(i.extra ?? [])],
     // MAIL_SENDING is switched on by hand: an upload must not drop it
     keep_bindings: ["plain_text", "secret_text"],
     compatibility_flags: ["nodejs_compat"] })],

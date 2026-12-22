@@ -1,0 +1,20 @@
+website-launch walk, en and ar, after the asset records.
+npx vitest run -c vitest.journeys.config.ts website-launch
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Duration  81.62s (tests 91%, import 5%, transform 5%)
+
+== W-CARDS-4, 2026-12-22: stand-ins only, USD 0 ==
+rehearsal (client card orders) built pages; website copy made by
+the flow; real order unchanged
+review: the order waits at "approve"
+built page: build/index.html
+made and approved by the flow: assessment-website, measurement-plan, website-b
+review: the order waits at "approve"
+built page: build/index.html
+review: the order waits at "approve"
+built page: build/index.html
+website-launch walk, en and ar: 2 passed; the walk copies no build
+
+full tool tests 2026-12-22: 6876 pass, 36 fail, 9 skipped of 6922;
+own causes fixed (shape file, two rule rows, stand-in Arabic rule).

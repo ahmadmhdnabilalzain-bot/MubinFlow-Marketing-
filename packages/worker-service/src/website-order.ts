@@ -7,6 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
+import { tellGaveUps } from "./gave-up";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { waitedFor } from "./order-waiting";
@@ -22,7 +23,8 @@ import {
 } from "./order-kind";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
-const MAX_STEPS = 12;
+/** An endless-loop guard, well above the real count of steps. */
+const MAX_STEPS = 100;
 
 /** Where the client does what a step asks (the app's own pages): the
  * concepts page for the pick, the job's page for the rest. None when
@@ -102,7 +104,10 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     await e.records.put(k.record, rk, rec);
     const t0 = (k.now ?? Date.now)();
     let why: string | undefined;
-    const ran = await runSlot(e, row, client, `${order}:${st.step}`,
+    // a newer build record is a new slot, as a picture's round is
+    const slot = st.round ? `${order}:${st.step}:${st.round}`
+      : `${order}:${st.step}`;
+    const ran = await runSlot(e, row, client, slot,
       `${k.record}:${order}`, at, zone, async () => {
         // it works only now: between two tries it still waits (4ua, 4oj)
         delete rec.waiting;
@@ -155,5 +160,6 @@ export async function orderNow(e: JobEnv, row: JobRow, client: string,
   const out: JobRan[] = [];
   const k = websiteKind(e);
   if (k) await one(e, row, k, client, order, at, zone, out);
+  await tellGaveUps(e, client, out, at);
   return out;
 }

@@ -92,7 +92,7 @@ test('a design refused twice fails the step and is asked afresh', async () => {
     ? { content: '{}', costUsd: 1 } : d.ask(call));
   const r = await buildSite({ ...d, ask: bad });
   assert.equal(r.ok, false);
-  assert.match(r.faults.join(' '), /design refused twice: about: /);
+  assert.match(r.faults.join(' '), /design refused: about: /);
   const again = await buildSite(setup(dir, { log }));
   assert.equal(again.ok, true, again.faults?.join(' '));
 });
@@ -107,7 +107,7 @@ test('a site system refused twice ends the build before any page',
     assert.equal(r.ok, false);
     assert.equal(r.cost, 2);
     assert.equal(log.length, 0);
-    assert.match(r.faults.join(' '), /design refused twice: system: css/);
+    assert.match(r.faults.join(' '), /design refused: system: css/);
   });
 
 test('a held review keeps the drafts and never pays twice', async () => {

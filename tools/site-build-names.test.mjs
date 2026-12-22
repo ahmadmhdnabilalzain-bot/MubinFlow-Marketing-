@@ -9,15 +9,25 @@ import { APP_PENDING, withPendingMark }
   from './lib/site-build/pages/needs.mjs';
 
 const NAME = 'MubinFlow - Insurance Brokers';
-const KEPT = 'MubinFlow&nbsp;- Insurance&nbsp;Brokers';
+const held = (words) => '<span class="nm" dir="ltr"><span>MubinFlow -'
+  + `</span> <span>${words}</span></span>`;
+const KEPT = held('Insurance Brokers');
 
-test('a title sets the name on two lines, the dash on the first', () => {
-  assert.equal(nameLines(NAME),
-    '<span dir="ltr">MubinFlow&nbsp;-<br>Insurance&nbsp;Brokers</span>');
+// one box that moves whole; its two parts break only at the dash
+test('a name is held as the brand with its dash, then its words', () => {
+  assert.equal(nameLines(NAME), `<span dir="ltr">${KEPT}</span>`);
+  assert.equal(nameLines('MubinFlow - Marketing'),
+    `<span dir="ltr">${held('Marketing')}</span>`);
   assert.equal(nameLines('MubinFlow'), 'MubinFlow');
+  assert.match(keepNames('<p>أ - ب</p>', ['أ - ب']), /class="nm"><span>/);
 });
 
-test('running text keeps the dash with the brand; tags stay', () => {
+test('a question is left whole: its summary is a flex row', () => {
+  const html = `<summary>${NAME}?</summary>`;
+  assert.equal(keepNames(html, [NAME]), html);
+});
+
+test('running text holds the whole name; tags stay', () => {
   const html = `<title>${NAME}</title><img alt="${NAME}">`
     + `<a>Book a ${NAME} demo</a><select><option>${NAME}</option></select>`;
   const out = keepNames(html, [NAME]);
@@ -38,8 +48,8 @@ test('a window opens on a capture even when the sections take all', () => {
   assert.deepEqual(at.opening, ['calendar']);
 });
 
-// the title on two lines is still one name to the brand rule (4sv)
-test('the brand rule reads a two-line title as one name', () => {
+// the held title is still one name to the brand rule (4sv)
+test('the brand rule reads a held title as one name', () => {
   for (const name of [NAME, 'MubinFlow - Marketing']) {
     const page = `<p class="st-name">${nameLines(name)}</p>`;
     assert.deepEqual(termFaults(page, []), [], name);

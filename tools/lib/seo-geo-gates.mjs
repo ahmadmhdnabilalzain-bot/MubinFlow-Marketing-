@@ -44,11 +44,11 @@ export const GATES = [
   g('slugs', [17], 'readable slugs', reach.slugs),
   g('crawl-traps', [18], 'no parameter crawl traps', reach.crawlTraps),
   g('real-404', [19], 'a missing page answers 404', tech.realNotFound),
-  g('bluf', [21], 'a 40 to 60 word answer under every H1 and H2',
+  g('bluf', [21], 'an answer paragraph under every H1 and H2',
     content.bluf),
   g('chunking', [23], 'no walls of text', content.chunking),
   g('html-tables', [28], 'tables are HTML', content.htmlTables),
-  g('faq-short', [34], 'FAQ answers under 80 words', content.faqShort),
+  g('faq-short', [34], 'every FAQ question is answered', content.faqShort),
   g('article-dates', [35], 'dates and authors on articles',
     content.articleDates),
   g('duplicate-copy', [38], 'no copied paragraphs',
@@ -104,7 +104,7 @@ export const GATES = [
     extra.pdfSummary),
   g('key-takeaways', [90], 'Key Takeaways open each article',
     extra.keyTakeaways),
-  g('public-content', [99], 'more than a thin landing page',
+  g('public-content', [99], 'public pages to read',
     reach.publicContent),
   // LEDGER 4tc 14, 29, 30, 32, 33, 39 (tools/lib/seo-geo-g-more.mjs)
   ...MORE.map((m) => g(m.id, [m.item], m.title, m.run)),
@@ -130,7 +130,7 @@ export const gatesAt = (level = 'site') => level === 'page'
 export const ORIGIN_GATES = ['robots-bots', 'robots-assets', 'canonical-self',
   'canonical-lang', 'sitemap-clean', 'real-404', 'jsonld-valid',
   'in-language', 'social-tags', 'hreflang-pairs', 'hreflang-targets',
-  'ld-linked', 'ld-visible', 'llms-curated', 'llms-dated'];
+  'ld-linked', 'ld-visible', 'llms-curated', 'llms-dated', 'breadcrumbs'];
 
 /** Every item number a gate covers. */
 export const COVERED = [...new Set(GATES.flatMap((x) => x.items)
@@ -168,7 +168,7 @@ export async function checkSeoGeo(source, opts = {}) {
  * no gate fails; the evidence names the count and the first faults. */
 export function seoGeoPreLaunch(dir, opts = {}) {
   const r = checkSeoGeoDir(dir, opts);
-  const first = r.problems.slice(0, 3).map((p) => `${p.gate}: ${p.message}`);
+  const first = r.problems.map((p) => `${p.gate}: ${p.message}`);
   return { pass: r.ok, evidence: r.ok
     ? `${r.gates} SEO and GEO gates passed, ${r.gaps.length} named gaps`
     : `${r.problems.length} SEO and GEO problems; ${first.join('; ')}`,

@@ -97,8 +97,8 @@ async function ask(d, task, files, kind) {
   const r = await d.judge({ task, files });
   try { return { a: logoPairParse(r.text, kind), r }; } catch (e) {
     const again = await d.judge({ files, task: `${task}\n\nYour last `
-      + `answer broke the shape asked for: ${String(e.message)
-        .slice(0, 400)}\nAnswer again with the whole corrected JSON.` });
+      + `answer broke the shape asked for: ${String(e.message)}\nAnswer `
+      + 'again with the whole corrected JSON.' });
     return { a: logoPairParse(again.text, kind),
       r: { ...again, costUsd: r.costUsd + again.costUsd } };
   }

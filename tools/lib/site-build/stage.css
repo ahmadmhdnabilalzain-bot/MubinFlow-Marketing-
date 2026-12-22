@@ -1,143 +1,177 @@
-/* The first screen, as the picked picture composes it: a staircase of
-screens and one dominant screen standing on a dark floor, the words in
-the open middle. The accent stays on the main button and the live dot. */
+/* The first screen, as the picked picture composes it: three equal columns,
+a stack of real screens each side and the words between them. Each screen
+behind shows its heading strip only; at rest nothing moves. The accent stays
+on the main button and the live dot. */
 .hero.st::before{display:none}
-:root{--w:min(21vw,34dvh);--dx:calc(var(--w)/3);
---dy:min(8.5dvh,var(--w)*.253)}
-.st-grid{--lit:rgb(174 183 196/.6);display:grid;gap:1rem;
-padding:1.25rem 1.25rem 4rem;
-background:radial-gradient(32% 44% at 19% 70%,rgb(36 110 136/.55),
-rgb(36 110 136/.16) 55%,transparent 80%),radial-gradient(32% 44% at 80% 68%,
-rgb(36 110 136/.55),rgb(36 110 136/.16) 55%,transparent 80%)}
-.st-words{text-align:center}
-.st-words h1{font-size:clamp(2rem,min(4vw,6.6dvh),3.6rem);
-margin:0 auto .75rem;max-inline-size:none}
-html[lang=ar] .st-words h1{font-size:clamp(2rem,min(3.6vw,5.8dvh),3.3rem);
-line-height:1.3}
+/* the grid keeps its own air: a seat's hero padding would push the
+buttons off the first screen */
+.hero.st{padding-block:0}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+padding:1.75rem 1.25rem 3.5rem}
+.st-words{text-align:center;container-type:inline-size;display:flex;
+flex-direction:column;gap:1.25rem}
+.st-words h1{font-size:clamp(1.9rem,10.6cqi,3.75rem);line-height:1.08;
+margin:0;max-inline-size:none}
+html[lang=ar] .st-words h1{font-size:clamp(1.8rem,9.6cqi,3.35rem);
+line-height:1.35}
 .st-words .lede,.sc .lede{font-variant-numeric:normal}
-.st-words .lede{margin:0 auto;text-wrap:balance}
-:where(:root:not(:lang(ar))) .st-words .lede{font-size:.95rem;line-height:1.5}
-:where(:lang(ar)) .st-words .lede{font-size:1rem;line-height:1.7}
-.st-words .acts{justify-content:center;gap:.75rem;margin-block-start:1rem}
-.st-words .btn{min-height:48px;font-size:.95rem}
+.st-words .lede{margin:0 auto;max-inline-size:34rem;text-wrap:balance}
+:where(:root:not(:lang(ar))) .st-words .lede{line-height:1.55;
+font-size:clamp(1rem,4.4cqi,1.125rem)}
+:where(:lang(ar)) .st-words .lede{line-height:1.8;
+font-size:clamp(1rem,4.4cqi,1.15rem)}
+.st-words .acts{flex-direction:column;align-items:stretch;gap:.75rem;
+margin:0;inline-size:100%;max-inline-size:28rem;margin-inline:auto}
+.st-words .btn{justify-content:center;text-align:center;min-height:52px;
+border-radius:8px;font-size:clamp(.8rem,3.5cqi,1rem);
+padding-inline:.5rem;line-height:1.35;text-wrap:balance}
 .st-name{font-size:1.05rem;font-weight:600;color:var(--ink);margin:0 0 .3rem}
 .sec p.st-name,.st p.st-name{color:var(--ink)}
-/* a panel is positioned, so its shadow must not paint over a label */
-.st-group>p{position:relative;z-index:5}
 .st-name .st-live{display:inline-flex;align-items:baseline;gap:.4rem;
 font-weight:500;margin-inline-start:.5rem}
 :where(:root:not(:lang(ar))) .st-name .st-live{font-size:.875rem;
 line-height:1.5}
 :where(:lang(ar)) .st-name .st-live{font-size:1rem;line-height:1.7}
-.st-live i{align-self:center}
-.st-live i{inline-size:8px;block-size:8px;border-radius:99px;
+.st-live i{align-self:center;inline-size:8px;block-size:8px;border-radius:99px;
 background:var(--accent)}
-.st p.st-note,.sc p.st-note{display:inline-block;background:var(--ink);
-color:var(--bg);padding:.1rem .6rem;border-radius:8px;margin:0 0 .6rem}
+/* the demo label: quiet, still 4.5:1 (muted is stepped to it) */
+.st p.st-note,.sc p.st-note{color:var(--muted);margin:0}
 :where(:root:not(:lang(ar))) .st p.st-note,
-:where(:root:not(:lang(ar))) .sc p.st-note{font-size:.75rem}
+:where(:root:not(:lang(ar))) .sc p.st-note{font-size:.875rem}
 :where(:lang(ar)) .st p.st-note,
 :where(:lang(ar)) .sc p.st-note{font-size:1rem}
 .st-card{position:relative;margin:0;border-radius:8px;overflow:hidden;
 background:var(--raised);box-shadow:0 12px 18px rgb(0 0 0/.34),
 0 50px 90px -24px rgb(0 0 0/.8)}
-/* the lit near edge of a standing panel */
-.st-stack .st-card::before{content:"";position:absolute;z-index:1;
-inset-block:0;inset-inline-start:0;inline-size:4px;
-background:linear-gradient(rgb(244 246 248),rgb(174 183 196) 45%,
-rgb(91 100 113))}
 .st-card img{display:block;inline-size:100%;block-size:100%;
-object-fit:cover;object-position:top}
-/* phone and tablet: one cut screen from each product */
-@media(max-width:63.99rem){
-.st-grid{gap:.6rem;padding-block-start:.75rem}
-.st-words h1{font-size:1.75rem;margin-block-end:.5rem}
-html[lang=ar] .st-words h1{font-size:1.65rem}
-:where(:root:not(:lang(ar))) .st-words .lede{font-size:.82rem;line-height:1.4}
-:where(:lang(ar)) .st-words .lede{font-size:1rem;line-height:1.7}
-.st-words .acts{gap:.4rem;margin-block-start:.6rem}
-.st-words .btn{min-height:44px;font-size:.82rem;padding:.3rem .9rem}
-.st p.st-name{margin-block-end:.15rem}
-:where(:root:not(:lang(ar))) .st p.st-name{font-size:.9rem}
-:where(:lang(ar)) .st p.st-name{font-size:1rem}
-.st p.st-note{margin-block-end:.4rem}
-:where(:root:not(:lang(ar))) .st p.st-note{font-size:.68rem}
-:where(:lang(ar)) .st p.st-note{font-size:1rem}
-.st-stack .st-card{aspect-ratio:16/9}
-.st-a .st-card:not(:last-child),.st-b .st-card:not(:first-child){
-display:none}
-.st-b .st-card:first-child{-webkit-box-reflect:below 3px linear-gradient(
-transparent 60%,rgb(0 0 0/.08) 75%,rgb(0 0 0/.3))}
+object-fit:cover;object-position:0 0}
+/* a column: the name ruled to its end, Live, the label, then the stack */
+.st-group{display:flex;flex-direction:column;min-inline-size:0;
+inline-size:100%;max-inline-size:34rem;margin-inline:auto}
+.st p.st-name{display:flex;flex-wrap:wrap;align-items:center;
+column-gap:1rem;row-gap:.5rem;margin:0 0 .35rem;max-inline-size:none;
+font-size:clamp(1rem,1.3vw,1.3rem)}
+.st p.st-name::after{content:"";flex:1 1 1.5rem;block-size:1px;
+background:#5b6471}
+.st .st-group .st-name .st-live{order:1;flex-basis:100%;margin:0;
+gap:.6rem;font-size:1rem;color:var(--ink)}
+.st p.st-note{margin-block-end:1.25rem}
+/* the stack: --s is one heading strip, in the stack's own width */
+.st-stack{position:relative;container-type:inline-size;margin-block-start:auto;
+aspect-ratio:1/var(--tall,1.316)}
+.st-stack .st-card{--s:23cqi;position:absolute;direction:ltr;
+inset-inline:0;border:1px solid #434c59;background:#f4f5f7}
+.st-stack picture{display:block}
+.st-stack .st-card img{block-size:auto;max-inline-size:none}
+.st-a .st-card:nth-child(1){z-index:4;inset-block:calc(var(--s)*3) 0}
+.st-a .st-card:nth-child(n+2){block-size:calc(var(--s)*2)}
+.st-a .st-card:nth-child(2){z-index:3;inset-block-start:calc(var(--s)*2);
+inset-inline:2%}
+.st-a .st-card:nth-child(3){z-index:2;inset-block-start:var(--s);
+inset-inline:2.75%}
+.st-a .st-card:nth-child(4){z-index:1;inset-block-start:0;
+inset-inline:3.5%}
+.st-b .st-card:nth-child(1){z-index:2;inset-block:auto 0;
+block-size:calc(var(--front-b,.458)*100cqi)}
+.st-b .st-card:nth-child(2){z-index:1;inset-block-start:0;inset-inline:3%;
+block-size:calc((var(--tall,1.316) - var(--front-b,.458))*100cqi + 2cqi)}
+.st-stack .st-card:nth-child(2){filter:brightness(.96)}
+.st-stack .st-card:nth-child(3){filter:brightness(.92)}
+.st-stack .st-card:nth-child(4){filter:brightness(.88)}
+/* each screen's readable part: whole cards and rows, never through text */
+.st-stack [data-screen=broker-home] img{inline-size:119.84%;
+margin:-12.25% 0 0;margin-inline-start:-18.91%}
+.st-stack [data-screen=company-fleet] img{inline-size:105.26%;
+margin:-1.87% 0 0;margin-inline-start:-3.16%}
+.st-stack [data-screen=company-medical] img{inline-size:105.26%;
+margin:-1.17% 0 0;margin-inline-start:-3.16%}
+.st-stack [data-screen=client-claims] img{inline-size:105.26%;
+margin:0;margin-inline-start:-3.16%}
+/* the calendar is filed already cut to its posts: shown from its corner */
+.st-stack [data-screen=marketing-content-calendar] img{inline-size:100%;
+margin:0}
+/* concepts is filed already cut to its heading and first ideas */
+.st-stack [data-screen=marketing-concepts] img{inline-size:100%;
+margin:0}
+/* a front screen with a phone twin is that twin, whole inside its margin,
+and takes its shape */
+.st-stack .st-card.st-framed img{inline-size:100%;margin:0}
+@media(min-width:40rem) and (max-width:63.99rem){
+.st-grid{grid-template-columns:1fr 1fr;column-gap:2rem}
+.st-words{grid-column:1/-1;inline-size:100%;max-inline-size:36rem;
+margin-inline:auto}
 }
+/* wide: brokers, words, marketing; Arabic mirrors by itself. The stacks
+take their width from the screen's height too, so the three columns fill
+the first screen with the same air above and below */
 @media(min-width:64rem){
-.st-grid{position:relative;display:block;padding:0;overflow:hidden;
-min-block-size:calc(100dvh - 4.5rem)}
-.st-words{position:relative;z-index:6;inline-size:fit-content;
-margin-inline:auto;padding-block-start:calc(16dvh - 4.5rem)}
-.st-words h1{max-inline-size:15.5em}
-.st-words .lede{max-inline-size:44rem}
-.st-words .btn{white-space:nowrap}
-@media(max-width:89.9rem){
-:root{--w:min(19vw,29dvh)}
-.st-words .btn{font-size:.8rem;padding-inline:.8rem;min-height:44px}
-:where(:root:not(:lang(ar))) .st-words .lede{font-size:.85rem}
-:where(:lang(ar)) .st-words .lede{font-size:1rem}
-:where(:root:not(:lang(ar))) .st-group .st-name{font-size:.8rem}
-:where(:lang(ar)) .st-group .st-name{font-size:1rem}
-:where(:root:not(:lang(ar))) .st p.st-note{font-size:.68rem}
-:where(:lang(ar)) .st p.st-note{font-size:1rem}
+.st-grid{--pad:clamp(3.5rem,7dvh,4.5rem);--side:var(--edge);
+--w:max(14rem,min((min(100vw,128rem) - var(--side)*2 - 3rem)*.29,
+(100dvh - 4.5rem - var(--pad)*2 - 8rem)/var(--tall,1.316)));
+grid-template-columns:var(--w) minmax(0,1fr) var(--w);
+grid-template-areas:"a words b";column-gap:1.5rem;align-content:center;
+max-inline-size:128rem;margin-inline:auto;box-sizing:border-box;
+min-block-size:calc(100dvh - 4.5rem);padding:var(--pad) var(--side)}
+.st-words{grid-area:words;justify-content:center;gap:2.5rem}
+:where(:root:not(:lang(ar))) .st-words .lede{
+font-size:clamp(1rem,min(4.8cqi,2.5dvh),1.45rem)}
+:where(:lang(ar)) .st-words .lede{
+font-size:clamp(1rem,min(4.8cqi,2.5dvh),1.45rem)}
+.st-words .btn{min-height:clamp(3rem,6.6dvh,4rem)}
+.st-group{max-inline-size:none}
+.st .st-group p.st-name{row-gap:.75rem;
+font-size:clamp(1rem,calc(var(--w)*.052),1.45rem)}
+.st .st-group p.st-note{margin-block-end:2rem}
+.st-a{grid-area:a}
+.st-b{grid-area:b}
 }
-@media(max-width:72rem){:root{--w:min(16.5vw,27dvh)}
-.st-group .st-live{display:flex;margin:0}
-.st-b .st-stack .st-card:nth-child(2){inline-size:19vw}}
-/* the floor the panels stand on */
-.st-grid::after{content:"";position:absolute;inset-inline:0;
-inset-block-end:0;block-size:13dvh;pointer-events:none;
-background:linear-gradient(transparent,rgb(174 183 196/.11) 30%,
-rgb(91 100 113/.05) 60%,transparent)}
-.st-group{position:absolute;z-index:2;inset-block-end:12dvh;
-display:flex;flex-direction:column;align-items:flex-start;
-pointer-events:none}
-:where(:root:not(:lang(ar))) .st-group .st-name{font-size:.95rem}
-:where(:lang(ar)) .st-group .st-name{font-size:1rem}
-.st-group .st-live{margin-inline-start:.5rem}
-.st-stack{position:relative;margin-block-start:.9rem}
-.st-stack .st-card{position:absolute;aspect-ratio:16/10}
-.st-a{inset-inline-start:var(--edge)}
-.st-a .st-stack{inline-size:calc(var(--w) + var(--dx)*3);
-block-size:calc(var(--w)*.625 + var(--dy)*3)}
-/* a staircase: a step right and down each, so every heading shows */
-.st-a .st-card{inline-size:var(--w)}
-.st-a .st-card:nth-child(1){inset-inline-start:0;inset-block-start:0;
-z-index:1}
-.st-a .st-card:nth-child(2){inset-inline-start:var(--dx);
-inset-block-start:var(--dy);z-index:2}
-.st-a .st-card:nth-child(3){inset-inline-start:calc(var(--dx)*2);
-inset-block-start:calc(var(--dy)*2);z-index:3}
-.st-a .st-card:nth-child(4){inset-inline-start:calc(var(--dx)*3);
-inset-block-start:calc(var(--dy)*3);z-index:4}
-.st-a .st-card{transform:perspective(1400px) rotateY(11deg)}
-html[dir=rtl] .st-a .st-card{transform:perspective(1400px) rotateY(-11deg)}
-/* one dominant screen in a dark glass frame, the second behind it */
-.st-b{inset-inline-end:var(--edge);align-items:flex-end}
-.st-b .st-stack{inline-size:36vw;block-size:53dvh}
-.st-b .st-card{padding:8px;border-radius:16px;
-border:1px solid var(--lit);
-background:linear-gradient(160deg,#3a4452,#232b36 45%,#10151c)}
-.st-b .st-card img{border-radius:8px}
-.st-b .st-card:nth-child(1){inset-inline-start:0;inset-block-end:4dvh;
-z-index:2;inline-size:33vw;
-transform:perspective(1600px) rotateY(-12deg)}
-.st-b .st-card:nth-child(2){inset-inline-end:0;inset-block-start:0;
-z-index:1;inline-size:22vw;
-transform:perspective(1600px) rotateY(-16deg)}
-.st-b .st-stack .st-card::before{inset-inline:auto 0}
-html[dir=rtl] .st-b .st-card:nth-child(1){
-transform:perspective(1600px) rotateY(12deg)}
-html[dir=rtl] .st-b .st-card:nth-child(2){
-transform:perspective(1600px) rotateY(16deg)}
-/* a soft reflection of real screens only, fading into the floor */
-.st-a .st-card:nth-child(4),.st-b .st-card:nth-child(1){
--webkit-box-reflect:below 4px linear-gradient(transparent 55%,
-rgb(0 0 0/.12) 75%,rgb(0 0 0/.38))}
+/* three or four even lines for a headline of any length: --per is the
+letters a line holds; a seat's own measure and size give way */
+.hero.st .st-words h1{--per:max(var(--word,8) + 2,var(--chars,48)/3 + 2);
+max-inline-size:none;margin:0;text-wrap:balance}
+@media(min-width:64rem){
+.hero.st .st-words h1{font-size:clamp(1.5rem,
+min(100cqi/(var(--per)*.475),9.4dvh),6rem)}
+html[lang=ar] .hero.st .st-words h1{font-size:clamp(1.5rem,
+min(100cqi/(var(--per)*.49),8.6dvh),5.4rem)}
 }
+/* the opening plays once: the front screen settles, then each screen
+behind rises out of it in turn */
+@media(prefers-reduced-motion:no-preference){
+.hero.st .st-stack .st-card{animation:st-rise 1.1s var(--wait,.3s)
+cubic-bezier(.16,.8,.14,1) backwards}
+.hero.st .st-stack .st-card:nth-child(1){animation:st-land 1s
+cubic-bezier(.16,.8,.14,1) backwards}
+.st-a .st-card{--from:var(--s)}
+.st-a .st-card:nth-child(3){--from:calc(var(--s)*2);--wait:.45s}
+.st-a .st-card:nth-child(4){--from:calc(var(--s)*3);--wait:.6s}
+.st-b .st-card{--from:34cqi;--wait:.45s}
+@supports (animation-timeline:scroll()){
+/* leaving, the stacks lean back into the page */
+@media(min-width:64rem){
+.st-stack{transform-origin:50% 100%;animation:st-lean linear both;
+animation-timeline:scroll(root);animation-range:0px 90vh}
+}
+}
+}
+/* a mouse looks round the stacks: each screen at its own depth */
+@media(min-width:64rem) and (hover:hover) and (pointer:fine) and
+(prefers-reduced-motion:no-preference){
+.st-stack{transform:perspective(1400px)
+rotateX(calc(var(--py,0)*-3deg)) rotateY(calc(var(--px,0)*4deg));
+transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.st-stack .st-card{translate:calc(var(--px,0)*var(--z,0px))
+calc(var(--py,0)*var(--z,0px)*.4);
+transition:translate .5s cubic-bezier(.2,.7,.1,1)}
+.st-stack .st-card:nth-child(1){--z:14px}
+.st-a .st-card:nth-child(2){--z:8px}
+.st-a .st-card:nth-child(3){--z:3px}
+.st-a .st-card:nth-child(4){--z:-3px}
+.st-b .st-card:nth-child(2){--z:-6px}
+}
+@keyframes st-rise{from{transform:translateY(var(--from)) scale(.95)}
+to{transform:none}}
+@keyframes st-land{from{transform:translateY(28px) scale(.965)}
+to{transform:none}}
+@keyframes st-lean{from{rotate:x 0deg;scale:1}
+to{rotate:x 9deg;scale:.95}}

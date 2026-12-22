@@ -1957,3 +1957,66 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   layout that no longer fits (measured, not counted), reading and access needs,
   safety, security and privacy, a law, or an owner rule. What a writer should
   aim for is told as an aim and never refused.
+- 4zb: a piece starts from a real moment of the audience's day with something at
+  stake; every object in the picture belongs to that moment, none stands for
+  something else; it opens with a hook and leaves a question; a carousel tells
+  its story in scenes, a product screen only where it is the proof; a stranger
+  who sees only the cover must understand it.
+- 4zc: the headline of mubinflow.ae reads "Complete business systems built for
+  the work you do.", the Arabic changed the same way. A client's change to words
+  already approved is filed on the order and read everywhere those words stand;
+  the approved design is kept.
+- 4zd: a piece speaks to the person who buys. Every order files who buys, what
+  they use today, what that costs them and what is different here; no writer
+  starts without it; the piece must make that buyer see the difference, and a
+  reader in the buyer's place checks it before a picture is paid for. Nothing
+  says the customer app is on an app store until he says it is.
+- 4ze: every client is asked in plain words who buys from them, what those
+  buyers use today and why they are different; the writer also does its own
+  research of the buyer and the market before writing; the work shows the client
+  is stronger, in a way that catches that buyer, and is never a list of
+  features.
+- 4zf: this is the positioning of MubinFlow for every service we do for it: a
+  complete system built for one sector from its real needs, never modules; one
+  system in place of several; less paperwork, less manual work, more done by
+  itself. "As much as possible" stands: no work is said to vanish. The other
+  brands are never named in public work.
+- 4zg: a sector product is sold to a company as its system, by a demo; MubinFlow
+  - Marketing is not sold that way: a company of any sector uses it directly.
+  Its buyer is the company that would otherwise need a full marketing team; its
+  difference is one marketing manager with our app in place of that team.
+- 4zh: a client's comment does three jobs, by code: it mends the piece, it is
+  kept as that client's standing wish for all later work, and where the app
+  itself was at fault it is filed as a lesson that ends in a check for every
+  client. The client picks the direction of a campaign from a few ideas in plain
+  words before anything is designed, once an order.
+- 4zi: the seat that writes a picture or film prompt is handed the photography
+  and realism knowledge of the packs, by code; a picture whose people look
+  generated is refused before the client sees it.
+- 4zj: that is the bar for people in pictures and films. The judge compares a
+  picture of a person with that bar, and one that looks made does not reach the
+  client.
+- 4zk: a person is made by steps in code: cast, plain reference views accepted,
+  kept on file, then scenes and films made from them by the written guides. A
+  scene of a person with no accepted person on file is refused.
+- 4zl: no agent of the app makes or judges work on its own guess where the pool
+  holds a guide: the guide for that work is handed over by code, the work says
+  which guide it followed (a missing guide: see 4zo).
+- 4zm: "I don't mind if you use Muse 2 as well, and even Flux 3.1 for images ...
+  why I said Nano Banana first, because especially with images related to
+  websites, Nano Banana 3 generates the images in...
+- 4zn: knowledge is handed over by the action in hand, whatever the service
+  ordered.
+- 4zo: "We cant stop the work if the agent didnt find a referral in the pool,
+  thats why he need find a solution or you know audit whatever is missing and
+  make sure it never happens".
+- 4zp: what a client gives us, for any service, is read and handed to every
+  service's agents for that client; a service that was not given it turns the
+  check red.
+- 4zq: a client has one profile. What they give or say, in any order or chat
+  (documents, links, products, buyers, brand, answers, comments), is kept there
+  once with its source, and every service reads it from there; it is never held
+  by one order only.
+- 4zr: every 30 minutes while work runs, the lead refreshes the chat record
+  (tools/chat-record.mjs), brings HANDOVER.md and docs/briefs/lead-notes.md up
+  to date, and pushes.

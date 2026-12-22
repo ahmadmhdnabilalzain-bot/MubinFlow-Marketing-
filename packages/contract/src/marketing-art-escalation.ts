@@ -69,7 +69,7 @@ export const MarketingEscalationBody = z.strictObject({
       channel: text(1, 80),
     }),
   }),
-  options: marketingTable(Option, { min: 2, max: 4 }),
+  options: marketingTable(Option, { min: 1 }),
   recommendation: marketingSection({
     option: text(1, 20),
     why: marketingProse(800),

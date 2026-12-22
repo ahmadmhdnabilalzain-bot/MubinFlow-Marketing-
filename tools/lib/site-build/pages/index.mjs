@@ -7,6 +7,8 @@ import { kindOf } from './kind.mjs';
 import { legalPageBody } from './legal-page.mjs';
 import { productFaults } from './product-facts.mjs';
 import { productBody } from './product.mjs';
+import { esc } from '../html.mjs';
+import { said } from '../ui-words.mjs';
 import { wordFaults } from './words.mjs';
 
 const css = (name) => fs.readFileSync(new URL(name, import.meta.url),
@@ -23,23 +25,34 @@ export function homeMotion() {
 
 const KINDS = {
   product: { body: productBody, faults: productFaults,
-    css: () => [css('product.css'), css('window.css'), homeMotion()] },
+    css: () => [css('frame.css'), css('product.css'), css('window.css'),
+      homeMotion()] },
   contact: { body: contactBody,
     faults: (p, ctx) => [...wordFaults(p, ctx.facts),
       ...contactFaults(p, ctx)],
-    css: () => [css('plain.css'), css('contact.css')] },
+    css: () => [css('frame.css'), css('plain.css'), css('contact.css')] },
   about: { body: aboutBody,
     faults: (p, ctx) => [...wordFaults(p, ctx.facts), ...aboutFaults(p)],
-    css: () => [css('plain.css'), css('product.css'), css('about.css')] },
+    css: () => [css('frame.css'), css('plain.css'), css('product.css'),
+      css('about.css')] },
   legal: { body: legalPageBody, faults: () => [],
-    css: () => [css('legal-page.css')] },
+    css: () => [css('frame.css'), css('legal-page.css')] },
 };
+
+/** The questions of a product page under a heading of their own, where
+ * the interface words have one in the page's language. */
+export function headedFaq(body, words, lang) {
+  const title = said(words, lang, 'faq');
+  return title ? body.replace('<section class="pp-faq">\n',
+    (open) => `${open}<h2>${esc(title)}</h2>\n`) : body;
+}
 
 /** { body, css } of a composed page, or null. `linkOf(destination)`. */
 export function composed(page, lang, ctx, linkOf) {
   const kind = KINDS[kindOf(page, ctx)];
   if (!kind) return null;
-  return { body: kind.body(page, lang, ctx, linkOf),
+  const body = kind.body(page, lang, ctx, linkOf);
+  return { body: headedFaq(body, ctx.words, lang),
     css: kind.css().join('\n') };
 }
 

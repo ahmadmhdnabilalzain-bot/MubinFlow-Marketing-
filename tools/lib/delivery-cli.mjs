@@ -5,7 +5,9 @@
 // store folder beside the order file. Run with `node --import tsx`.
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildMatchProblems, deliveredCopy } from './build-match.mjs';
+import {
+  buildMatchProblems, deliveredCopy, releaseProblems,
+} from './build-match.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 
@@ -113,7 +115,10 @@ export async function deliveryCommand(cmd, file, arg, opts) {
     } else if (cmd === 'live-check') {
       await liveCheck(w, opts);
     } else if (cmd === 'launch') {
-      const p = await w.m.marketingLaunchProblems(w.store, w.client, w.job);
+      // go-live: the folder is still the approved one (4qh)
+      const p = [...releaseProblems(order, path.resolve(file),
+        { copy: deliveredCopy(w.job) }),
+      ...await w.m.marketingLaunchProblems(w.store, w.client, w.job)];
       console.log(p.length ? p.map((x) => `OPEN ${x}`).join('\n')
         : 'LAUNCH may close');
       if (p.length) process.exitCode = 1;

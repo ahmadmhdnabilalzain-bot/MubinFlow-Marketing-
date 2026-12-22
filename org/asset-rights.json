@@ -38,6 +38,7 @@
   }
  },
  "fontDirs": [
+  "tools/lib/site-fonts",
   "packages/logo-library/fonts",
   "packages/brand-kit/fonts",
   "packages/brand-kit/fonts/web"

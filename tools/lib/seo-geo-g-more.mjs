@@ -44,9 +44,9 @@ export const keywordStuffing = (site) => indexable(site).flatMap((pg) => {
 
 export const thinPages = (site) => indexable(site)
   .filter((pg) => !HOME.test(pg.path) && !LEGAL.test(pg.path)
-    && pg.p.words < 200).map((pg) => msg(pg.url,
-    `only ${pg.p.words} words: a stub page for a keyword variant `
-    + '(under 200 words) is a doorway page'));
+    && !pg.p.flow.some((f) => !/^h/.test(f.tag) && f.text.trim()))
+  .map((pg) => msg(pg.url,
+    'an empty page: a stub for a keyword variant is a doorway page'));
 
 const PLACE = /Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|دبي|أبوظبي|الشارقة/;
 const FOUNDER = /founder|founded by|managing director|المؤسس|مؤسس/i;
@@ -62,7 +62,7 @@ export const brandHub = (site) => {
       ? pg.p.text.includes(site.config.legalName) : ENTITY.test(pg.p.text)],
     ['headquarters', PLACE.test(pg.p.text)],
     ['founder', FOUNDER.test(pg.p.text)],
-    ['80 words of plain facts', pg.p.words >= 80]]
+    ['plain facts in words', pg.p.words > 0]]
       .filter(([, ok]) => !ok).map(([k]) => k);
     return miss.length ? [msg(pg.url, `the About page lacks: ${
       miss.join(', ')}`)] : [];

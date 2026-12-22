@@ -9,6 +9,7 @@ import type {
 import { z } from "zod";
 import { jsonOf } from "./council-prompts";
 import type { MarketingCouncilMember } from "./council-types";
+import { marketingToldCut } from "./told-cut";
 
 export const DISTINCT_SYSTEM = [
   "You judge whether landing-page concepts are totally different.",
@@ -69,7 +70,7 @@ export function readPairs(text: string, n: number, scoped = false):
       + "is not two of the five");
     return [Math.min(a, b) - 1, Math.max(a, b) - 1] as [number, number];
   });
-  return { pairs, why: said.why.slice(0, 600),
+  return { pairs, why: marketingToldCut(said.why, 600),
     ...(scoped ? { scope: said.scope } : {}) };
 }
 

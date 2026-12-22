@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { budgetProblems, serve, BUDGET, checkSiteVitals, medianOf }
+import { budgetProblems, serve, BUDGET, checkSiteVitals, fairReader,
+  fairReading, medianOf, PHONE, settledProblems, slowdownFor }
   from './lib/site-vitals.mjs';
 import { CHROME } from './site-vitals.mjs';
 import { makeSite } from './lib/site-fixture.mjs';
@@ -38,6 +39,42 @@ test('the median of three runs ignores one noisy visit', () => {
     lhr({ 'total-blocking-time': 90 }), lhr({ 'total-blocking-time': 120 })]);
   assert.equal(m.audits['total-blocking-time'].numericValue, 120);
   assert.deepEqual(budgetProblems(m), []);
+});
+
+const at = (benchmarkIndex) => ({ environment: { benchmarkIndex } });
+
+test('the slowdown follows the speed of the machine', () => {
+  assert.equal(slowdownFor(PHONE * 4), 4);
+  assert.equal(slowdownFor(PHONE / 3), 1);
+  assert.ok(fairReading(at(PHONE * 4), 4));
+  assert.ok(!fairReading(at(PHONE), 4), 'a busy machine at 4 is no phone');
+  assert.ok(!fairReading(at(PHONE * 8), 4), 'nor is a very fast one');
+});
+
+test('a busy machine is waited for, then read at its speed', async () => {
+  const speeds = [PHONE / 4, PHONE * 2, PHONE * 2], used = [];
+  let waits = 0;
+  const read = fairReader(async (cpu) => {
+    used.push(cpu);
+    return at(speeds.shift());
+  }, { wait: async () => { waits += 1; } });
+  assert.equal((await read()).environment.benchmarkIndex, PHONE * 2);
+  assert.deepEqual([used, waits], [[4, 1, 2], 1]);
+  const never = fairReader(async () => at(1), { tries: 2,
+    wait: async () => {} });
+  await assert.rejects(never(), /too busy/);
+});
+
+test('a slow page is refused, a disturbed visit is not', async () => {
+  const over = async (times) => {
+    let seen = 0;
+    const bad = await settledProblems(async (n) => { seen += 1;
+      return lhr({ 'total-blocking-time': times[n] }); }, times.length,
+    (r) => budgetProblems(r));
+    return [bad.length, seen];
+  };
+  assert.deepEqual(await over([900, 1300, 90, 800]), [0, 3]);
+  assert.deepEqual(await over([900, 700, 800]), [1, 3]);
 });
 
 test('an ignored audit is left out, others still count', () => {

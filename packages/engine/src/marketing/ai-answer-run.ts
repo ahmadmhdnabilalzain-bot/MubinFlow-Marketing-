@@ -3,6 +3,7 @@
 // or returns no text is recorded as failed, never as "not named": a
 // failed run is not evidence the brand is absent. Prompts run one
 // after another, so a host rate limit is easy to keep.
+import { MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { z } from "zod";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -53,7 +54,8 @@ export async function marketingAiAnswerRun(input: MarketingAiRunInput):
   if (!validDate(input.date)) {
     return marketingRefuse("bad-date", "The run date is not yyyy-mm-dd.");
   }
-  const products = z.array(z.string().trim().min(1)).min(1).max(8)
+  const products = z.array(z.string().trim().min(1))
+    .min(1).max(MARKETING_RUNAWAY_ITEMS)
     .safeParse(input.products);
   if (!products.success) {
     return marketingRefuse("no-products", "Name one to eight products.");

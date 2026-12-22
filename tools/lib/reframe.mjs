@@ -111,5 +111,5 @@ export async function reframeFilm({ film, spec, id, dir }) {
       record: { tracker: 'OpenCV TrackerMIL (Apache-2.0)',
         master: { width: t.width, height: t.height, fps: t.fps,
           frames: t.boxes.length }, crops: made, refused: plan.refused } };
-  } catch (e) { return { error: String(e.message).slice(0, 400) }; }
+  } catch (e) { return { error: String(e.message) }; }
 }

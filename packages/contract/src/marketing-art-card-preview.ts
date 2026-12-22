@@ -12,7 +12,7 @@ const Money = z.number().min(0);
 const Picture = z.strictObject({
   card: MarketingStepId, headline: text(1, 200),
   outcome: z.enum(["passed", "held"]),
-  reasons: z.array(text(1, 2000)).max(40),
+  reasons: z.array(text(1, 2000)),
   rounds: z.number().int().min(0),
   costUsd: Money, seconds: z.number().int().min(0),
   /** The picture's reference in the client's file store. */

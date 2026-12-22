@@ -1,6 +1,7 @@
 // The facts of the owner's dashboard, read from the product's own
 // records through the same data functions the operator's screens use.
 // Read only: nothing here writes, raises or sends.
+import path from "node:path";
 import { kit } from "../host";
 import type { Seat } from "../seat";
 import { catalogue, no, yes, type Result } from "../data/common";
@@ -9,7 +10,8 @@ import { listClients } from "../data/clients";
 import { firstShotOf } from "../data/first-shot";
 import { standingBoard } from "../data/standing";
 import { healthSource } from "../health-source";
-import { emptyFacts, type Facts, type HealthFact }
+import { loadServer } from "../load";
+import { emptyFacts, type Facts, type HealthFact, type WaitFact }
   from "../../owner/facts";
 import {
   costFact, decisionFact, entryFact, KINDS, orderFact, runFact, supportFact,
@@ -46,6 +48,15 @@ async function healthOf(): Promise<HealthFact | null> {
     return { snapshot: h.snapshot, alerts: await src.book.list(),
       ...(src.parts ? { parts: src.parts() } : {}) };
   } catch { return null; }
+}
+
+/** The website orders that wait (none without the production host). */
+async function waitsOf(k: Awaited<ReturnType<typeof kit>>,
+  clients: string[]): Promise<WaitFact[]> {
+  if (!k.prod) return [];
+  const node = await loadServer<typeof import("./waits-node")>(
+    path.join("owner", "waits-node.ts"));
+  return node.websiteWaits(k.prod.db, clients);
 }
 
 /** What the operator has been told about one client (the operations
@@ -107,7 +118,9 @@ export async function loadFacts(seat: Seat): Promise<Result<Facts>> {
     clientView(seat, c.client)));
   got.forEach((v, i) => { if (v.ok) views[list.value[i]!.client] = v.value; });
   const shot = await firstShotOf(k);
-  return yes(await assemble({ clients: list.value, views,
+  const facts = await assemble({ clients: list.value, views,
     standing: board.value, firstShot: shot.ok ? shot.value : null,
-    health: await healthOf() }, await liveReader()));
+    health: await healthOf() }, await liveReader());
+  facts.waits = await waitsOf(k, list.value.map((c) => c.client));
+  return yes(facts);
 }

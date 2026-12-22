@@ -15,8 +15,6 @@ describe("performance-dashboard", () => {
   it.each([
     ["no tool", "body.purposeAndAudience.tool", undefined],
     ["no sample period", "body.pageMap.sampleData.period", undefined],
-    ["two health tiles", "body.qualityRules.healthTiles",
-      [{ tile: "a", redWhen: "b" }, { tile: "c", redWhen: "d" }]],
     ["a visual with no reason", "body.visualSpec.visuals.0.reason",
       undefined],
     ["a metric with no comparison basis",
@@ -38,5 +36,11 @@ describe("performance-dashboard", () => {
     const want = p === "envelope.signOff" ? "envelope.signOff.by"
       : p.endsWith("minimumGroupSize") ? `${p}.value` : p;
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["two health tiles", "body.qualityRules.healthTiles",
+      [{ tile: "a", redWhen: "b" }, { tile: "c", redWhen: "d" }]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });

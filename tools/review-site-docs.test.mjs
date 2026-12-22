@@ -116,15 +116,17 @@ test('invented claims and figures in Arabic are refused', async () => {
     + 'ويعتمد الأهل على فريقنا' }, FACTS), []);
 });
 
-test('a page over the field size is refused, never cut', async () => {
+test('a page past the old field size is written whole, never cut', async () => {
   const long = EN('Contact').replace(many('word'), many('wordier', 45))
-    + `\n\n## More\n\n${many('averyveryverylongword'.repeat(2), 45)}`;
+    + `\n\n${many('averyveryverylongword'.repeat(2), 45)}`;
   const ctx = { ...ctxOf(tmp(), async (lines) => ({ approved: true,
     lines })), seat: async (s) => (s.task.startsWith('Page "Contact"')
     && s.step.includes('-en') ? JSON.stringify({ heading: 'Contact',
       english: long, ctaLabel: 'Ask', titleEn: 'D', descriptionEn: 'D' })
     : seat(s)) };
-  await assert.rejects(websiteCopy(ORDER, FACTS, ctx), /2000 characters/);
+  const { body } = (await websiteCopy(ORDER, FACTS, ctx)).document;
+  assert.ok(long.length > 2000);
+  assert.equal(body.pages[1].english, long);
 });
 
 test('an order with no stocked products can still be written', async () => {

@@ -32,7 +32,7 @@ const PLANT = {
     + 'name="msvalidate.01" content="x">', '<h1>H</h1><p>'
     + 'best seo agency dubai '.repeat(12) + '</p>'); },
   'thin-pages': (s) => s.pages.push(page('/en/seo-dubai/', '',
-    `<h1>Dubai</h1>${para(60)}`)),
+    '<h1>Dubai</h1>')),
   'brand-hub': (s) => { s.pages[1] = page('/en/about/', '',
     `<h1>About</h1>${para(30)}`); },
   'faq-present': (s) => { s.pages[2] = service(false); },

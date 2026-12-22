@@ -2,11 +2,17 @@
 // same design with the Arabic words is the Arabic page.
 import fs from 'node:fs';
 import path from 'node:path';
+import { arabicCss } from './arabic-css.mjs';
+import { oneScale } from './corners.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
+import { autoBlock, BLOCKS, blockCss } from './blocks/index.mjs';
+import { picturesOf } from './blocks/shots.mjs';
+import { kindOf } from './pages/kind.mjs';
+import { indexFooter } from './blocks/footer.mjs';
 import { formSection } from './form.mjs';
 import { stageHero } from './stage.mjs';
-import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
+import { stageBelow, stageClose } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
 import { homeCount } from './pages/clicks.mjs';
@@ -17,7 +23,7 @@ import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
   'base.css');
-const STAGE = ['stage.css', 'scenes.css'].map((f) =>
+const STAGE = ['stage.css', 'scenes.css', 'stage-flow.css'].map((f) =>
   path.join(path.dirname(BASE), f));
 const other = (lang) => (lang === 'en' ? 'ar' : 'en');
 
@@ -76,7 +82,7 @@ function langLink(page, lang, ctx) {
 
 /** The wordmark is above the fold at every width (a hero screen is not,
  * once a phone stacks it under the words), so it is fetched first. */
-function header(page, lang, ctx) {
+export function header(page, lang, ctx) {
   const u = ctx.words[lang];
   const own = ctx.first?.menu?.map((m) => `<a href="${
     esc(linkOf(m.to.split('#')[0] || '/', lang, ctx) ?? '')}${
@@ -98,18 +104,23 @@ function header(page, lang, ctx) {
     + `aria-label="${esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
 }
 
-function footer(page, lang, ctx) {
+export function footer(page, lang, ctx) {
   const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
   // the wordmark is the way home; the menu names the other pages
   // an English-only page is named as such (its Arabic title says so)
   // a staged site's footer carries the legal pages; the menu the rest
-  const links = ctx.pages.filter((p) => (ctx.first ? p.legal
-    : p.key !== 'home')).map((p) => {
-    const en = lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '';
-    return `<a href="${urlOf(p.files[lang])}"${en}>${
-      esc(navLabel(p, lang))}</a>`;
-  });
+  const listed = ctx.pages.filter((p) => (ctx.first ? p.legal
+    : p.key !== 'home')).map((p) => ({ href: urlOf(p.files[lang]),
+    attrs: lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '',
+    label: navLabel(p, lang) }));
   const change = ctx.first ? langLink(page, lang, ctx) : '';
+  if (ctx.footer === 'index') {
+    return indexFooter({ links: listed, brand: ctx.brand,
+      direction: ctx.direction,
+      extra: `${change}\n${socialRow(ctx.social)}\n${lines.join('\n')}` });
+  }
+  const links = listed.map((l) => `<a href="${l.href}"${l.attrs}>${
+    esc(l.label)}</a>`);
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
     links.join('\n')}${change}</nav>\n${
     socialRow(ctx.social)}\n${lines.join('\n')}\n</div></footer>`;
@@ -136,9 +147,10 @@ function body(page, lang, plan, ctx) {
     p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en
       .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
     p.count = (group) => homeCount(group, ctx);
-    // the opening runs straight into its scenes; the answer follows them
-    return [stageHero(doc.lead, p), stageScenes(p),
-      stageWhat(doc.sections, p, doc.lead, ctx.home),
+    return [stageHero(doc.lead, p),
+      // the English copy decides each section's shape for both languages
+      stageBelow(doc.sections, { ...p, english: page.doc.en.sections },
+        doc.lead, ctx.home),
       stageClose(p, ctx.home)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
@@ -149,10 +161,16 @@ function body(page, lang, plan, ctx) {
     const own = s.layout === 'band' || s.html?.includes('{{actions}}')
       ? actionsOf(page, lang, ctx) : '';
     const shot = screen(s.screen);
-    const layout = s.layout === 'showcase' && !shot ? 'prose' : s.layout;
+    const needs = s.layout === 'showcase'
+      || BLOCKS[s.layout]?.screen === 'required';
+    const layout = needs && !shot ? 'prose' : s.layout;
     // a screen already shown leaves its slot empty
     parts.push(section(nodes, { layout, html: s.html, screen: shot,
-      acts: own, accent: ctx.theme.accent, n: i + 1, flip }));
+      acts: own, accent: ctx.theme.accent, n: i + 1, flip, lang,
+      filed: ctx.filed, direction: ctx.direction,
+      pics: picturesOf(layout, page.doc.en.sections[i], { screen: shot,
+        filed: ctx.filed }, ctx.screens),
+      model: ctx.model }));
     if (layout === 'showcase') flip = !flip;
   });
   if (page.key === ctx.formKey) parts.push(formSection(lang, ctx.words[lang],
@@ -168,16 +186,25 @@ const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
       urlOf(file)}">`;
   }).join('\n') : '');
 
+/** The blocks a page places: the plan's, or a product page's lists. */
+export const placedOn = (page, plan, ctx) => (kindOf(page, ctx)
+  === 'product' ? page.doc.en.sections.map(autoBlock).filter(Boolean)
+  : (plan?.sections ?? []).map((s) => s.layout));
+
 /** One page as a whole document. */
 export function renderPage(page, lang, plan, ctx) {
   const seo = page.copy.seo;
   const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
   const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
+  const fit = (c) => (lang === 'ar' ? arabicCss(oneScale(c))
+    : oneScale(c));
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
-    ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
+    blockCss(placedOn(page, plan, ctx), ctx.theme, ctx.footer,
+      ctx.direction),
+    fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'
     ? 'rtl' : 'ltr'}">\n<head>\n<meta charset="utf-8">\n<meta name=`

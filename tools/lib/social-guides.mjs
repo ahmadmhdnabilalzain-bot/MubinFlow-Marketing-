@@ -37,7 +37,8 @@ const carousel = (langs) => 'For the carousel: kind "carousel" with '
   + 'with the same people, place and light (it is made from the cover\'s '
   + 'picture, so say only what changed): at least half of them do. The '
   + 'rest show a product screen, only where it is the proof (its id '
-  + 'from `productScreens` in the slide\'s `screen`), or words alone. Never a list of features, never the same frame twice. '
+  + 'from `productScreens` in the slide\'s `screen`), or words alone. '
+  + 'Never a list of features, never the same frame twice. '
   + PEOPLE + LAID;
 
 const STATIC = 'For the static post: kind "post" with `design` as '

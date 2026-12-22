@@ -13,19 +13,24 @@ import { uiWords } from './ui-words.mjs';
 import { themeOf } from './theme.mjs';
 import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
-import { formPageKey, linkFaults } from './render.mjs';
+import { formPageKey, linkFaults, placedOn } from './render.mjs';
 import { gateRounds } from './gate-rounds.mjs';
 import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
 import { composedFaults, isComposed } from './pages/index.mjs';
 import { focusScreens } from './pages/focus.mjs';
+import { typed } from './pages/type-size.mjs';
 import { needsOf } from './pages/needs.mjs';
 import { serverConfig } from './pages/server.mjs';
 import { approvedCopy, withLegalChanges } from './legal-changes.mjs';
 import { keyFaults } from './text-keys.mjs';
 import { namesOf } from './names.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
+import { withWording } from '../client-wording.mjs';
+import { filedOf } from './blocks/filed.mjs';
+import { directionOf } from './blocks/direction.mjs';
+import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -88,7 +93,7 @@ export function copyFaults(pages, checks) {
   return pages.filter((p) => !p.legal).flatMap((p) => ['english',
     'arabic'].flatMap((k) => {
     const text = p.copy[k].split(/\n\s*-{3,}/)[0];
-    return [...answerBlockFaults(text, false), ...checks(text)]
+    return [...answerBlockFaults(text), ...checks(text)]
       .map((f) => `website-copy page "${p.name}" ${k}: ${f}`);
   }));
 }
@@ -103,16 +108,19 @@ const sceneOf = (json, theme) => {
   return null;
 };
 
-/** The staged screens trimmed to content, each with its phone crop. */
-const preparedScreens = async (out, whole, ids) => focusScreens(out,
-  await cropScreens(out, whole, ids), ids, whole);
+/** The staged screens trimmed to content, each with its crops and,
+ * where one is filed, its phone twin. */
+const preparedScreens = async (out, whole, ids, captures) => typed(
+  await focusScreens(out, await cropScreens(out, whole, ids), ids, whole),
+  captures);
 
 /** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
  * origin, brand, hero, board, qa, layout, harden }. */
 export async function buildSite(d) {
   const brief = docOf(d.order, 'website-brief', d.read);
-  const filed = docOf(d.order, 'website-copy', d.read);
+  const filed = withWording(docOf(d.order, 'website-copy', d.read),
+    d.order);
   if (!brief || !filed) return { ok: false, code: 'not-connected',
     faults: ['the order holds no filed website-brief and website-copy'] };
   const legal = withLegalChanges(filed, approvedCopy(d.order));
@@ -137,10 +145,12 @@ export async function buildSite(d) {
     events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }),
-    signedScreen: signedScreenOf(d.concept, copy.firstScreen) };
+    signedScreen: signedScreenOf(withWording(d.concept, d.order),
+      copy.firstScreen) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
-      ...base.captures.map((a) => a.id)])]);
+      ...base.captures.map((a) => a.id)])], base.captures);
+  base.filed = filedOf(d.order, d.read);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;
   base.switchWords = (copy.body ?? copy).languageSwitch;
@@ -153,10 +163,13 @@ export async function buildSite(d) {
     ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
+    differences: d.differences, filed: base.filed,
     conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };
   const deps = { ask: d.ask, cache: d.cache };
-  // a page composed in code needs no page plan from a seat
-  c.composed = (page) => isComposed(page, base);
+  // a page composed in code needs no page plan from a seat: the staged
+  // home page is one
+  c.composed = (page) => (page.key === 'home' && Boolean(base.first))
+    || isComposed(page, base);
   const design = await designOf(c, plan, deps);
   const units = [design.system, ...design.pages];
   const cost = units.reduce((n, u) => n + u.cost, 0);
@@ -169,13 +182,18 @@ export async function buildSite(d) {
   // a refused design never reaches the client, so nothing is composed or
   // gated on a plain one; what passed is kept and not paid for again
   if (fallbacks.length) return { ok: false, code: 'failed', cost,
-    faults: fallbacks.map((f) => `design refused twice: ${f}`) };
+    faults: fallbacks.map((f) => `design refused: ${f}`) };
+  const direction = directionOf(d.concept, design.systemJson);
+  const shots = shotList(placedSections(plan.pages, plans, base),
+    base.screens, audienceOf(brief));
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
+    direction, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
     // one signature scene per page: the staged first screen, when the
     // signed copy gives one, replaces the WebGL scene
     scene: base.first ? null : sceneOf(design.systemJson, theme),
-    systemCss: design.systemJson.css ?? '', plans } };
+    systemCss: design.systemJson.css ?? '',
+    footer: design.systemJson.footer, plans } };
   const result = await gateRounds(state, plan, c, d, deps);
-  return { ...result, englishOnArabic: plan.languages.includes('ar')
+  return { ...result, shots, englishOnArabic: plan.languages.includes('ar')
     ? base.words.ar.english : [] };
 }

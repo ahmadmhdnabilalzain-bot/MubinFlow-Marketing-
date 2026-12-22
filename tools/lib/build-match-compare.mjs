@@ -5,7 +5,9 @@
 // director's seat.
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildOf, captureBuild, fileSha } from './build-folder.mjs';
+import {
+  buildOf, buildRecordOf, captureBuild, fileSha, versionFaults,
+} from './build-folder.mjs';
 import { approvedPictures, pictureFaults } from './build-match.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { seatModel } from './floor-run.mjs';
@@ -16,13 +18,17 @@ const SEAT_TASK = 'The first picture is the landing page first screen '
   + 'the owner approved. The second is the finished page. Answer JSON '
   + 'only: {"verdict":"match"|"differs","note":"what differs or holds"}. '
   + 'It matches only when the layout, hero, headline, colours and type '
-  + 'of the approved picture are on the page.';
+  + 'of the approved picture are on the page. The approved picture is '
+  + 'the yardstick for desktop English only: any phone or Arabic screen '
+  + 'sent after it is for you to see; say in the note what you see there '
+  + 'and do not let it change the verdict.';
+const SENT = ['approved', 'page', 'page-phone', 'page-arabic'];
 
 /** The creative director's seat compares the two pictures. */
 export async function seatVerdict(files, ask, model) {
   const r = await ask({ model, task: SEAT_TASK, step: 'review',
-    files: files.map((f, i) => ({ name: `${i === 0 ? 'approved'
-      : 'page'}${path.extname(f)}`, bytes: fs.readFileSync(f) })) });
+    files: files.flatMap((f, i) => (f ? [{ name: `${SENT[i]}${
+      path.extname(f)}`, bytes: fs.readFileSync(f) }] : [])) });
   const found = /\{[\s\S]*\}/.exec(String(r.text ?? ''));
   const v = found ? JSON.parse(found[0]) : {};
   if (!VERDICTS.includes(v.verdict)) {
@@ -70,8 +76,10 @@ async function captured(order, orderFile, version, deps) {
   if (!build) throw new Error('build match: the order has no built page');
   const dir = path.dirname(path.resolve(orderFile));
   const to = path.join(dir, 'docs', 'build-match', `v${version}.png`);
-  await (deps.capture ?? captureBuild)(path.resolve(dir, build.dir), to);
-  return { build, to };
+  const beside = await (deps.capture ?? captureBuild)(
+    path.resolve(dir, build.dir), to);
+  return { build, to, phone: beside?.phone ?? null,
+    arabic: beside?.arabic ?? null };
 }
 
 /** The entry of one comparison. `deps.ask` is the model call and
@@ -79,7 +87,10 @@ async function captured(order, orderFile, version, deps) {
 export async function compareBuild(order, orderFile, opts, deps = {}) {
   const { all, picked } = pickedOf(order, opts.concept);
   const version = versionOf(opts);
-  const { build, to } = await captured(order, orderFile, version, deps);
+  const faults = versionFaults(order, version);
+  if (faults.length > 0) throw new Error(faults.join('; '));
+  const { build, to, phone, arabic } = await captured(order, orderFile,
+    version, deps);
   const shot = fileSha(to);
   if (all.some((p) => p.sha256 === shot)) {
     throw new Error('build match: the capture is the approved picture '
@@ -89,10 +100,14 @@ export async function compareBuild(order, orderFile, opts, deps = {}) {
   let said;
   try {
     said = ownerJudges(order) ? ownerVerdict(opts) : await seatVerdict(
-      [approved, to], deps.ask, deps.model ?? seatModel());
+      [approved, to, phone, arabic], deps.ask, deps.model ?? seatModel());
   } catch (e) {
-    throw new Error(`${e.message}. Compare ${approved} with ${to}`);
+    throw new Error(`${e.message}. Compare ${approved} with ${[to, phone,
+      arabic].filter(Boolean).join(', ')}`);
   }
   return { version, concept: picked.concept, picture: picked.sha256,
-    capture: shot, build, ...said, at: new Date().toISOString() };
+    capture: shot, build, record: buildRecordOf(order).stamp,
+    seen: { phone: phone && fileSha(phone),
+      arabic: arabic && fileSha(arabic) },
+    ...said, at: new Date().toISOString() };
 }

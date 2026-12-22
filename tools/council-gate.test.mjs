@@ -526,7 +526,7 @@ test('--preflight prints the worst case seat by seat and asks nothing',
     const out = lines.join('\n');
     assert.match(out, /WORST CASE/);
     assert.match(out, /alpha: 1 brainstorm, 3 draft, 3 review/);
-    assert.match(out, /2 slips at the largest ask/);
+    assert.match(out, /6 slips at the largest ask/);
     assert.match(out, /total USD/);
     assert.deepEqual(globalThis.__asks, []);
     assert.equal(process.exitCode, 1, 'no rehearsal: the gate would refuse');

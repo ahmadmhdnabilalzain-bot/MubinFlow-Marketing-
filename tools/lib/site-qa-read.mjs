@@ -107,7 +107,8 @@ export function readPictures() {
       sizes: !!(i.getAttribute('sizes') || i.parentElement
         ?.querySelector('source[sizes]')),
       fold: H, area: r.width * r.height,
-      mount: !!i.closest('[data-mf-block]') };
+      mount: !!i.closest('[data-mf-block]'),
+      opening: !!i.closest('.hero.st, .ab-open') };
   });
 }
 

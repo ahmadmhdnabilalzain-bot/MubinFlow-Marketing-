@@ -48,8 +48,8 @@ export const marketingManagementLine = (days: number) => {
     { days: d.en }).en, ar: marketingClientLine("support-answer.management",
     { days: d.ar }).ar };
 };
-const line = (s: string, n = 1200) =>
-  s.replace(/\s+/g, " ").trim().slice(0, n);
+/** A reply on one line, every word kept (4za). */
+const line = (s: string) => s.replace(/\s+/g, " ").trim();
 const MAX_PER_PASS = 20;
 const HOUR = 3_600_000;
 /** A reply over its cap is tried again after 1, 2, 4 and 8 hours; after
@@ -146,8 +146,8 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
   out: MarketingSupportPass) {
   const days = env.ownerDays ?? MARKETING_OWNER_REPLY_DAYS;
   const ml = marketingManagementLine(days);
-  const text = { en: line(`${d ? `${line(d.en, 900)} ` : ""}${ml.en}`),
-    ar: line(`${d ? `${line(d.ar, 900)} ` : ""}${ml.ar}`) };
+  const text = { en: line(`${d ? `${line(d.en)} ` : ""}${ml.en}`),
+    ar: line(`${d ? `${line(d.ar)} ` : ""}${ml.ar}`) };
   const id = `reply-${e.id}-r${round}`;
   if (!await queue(env, e, id, text)) { out.failed += 1; return; }
   const od = await env.store.create(e.client, "owner-decision", {

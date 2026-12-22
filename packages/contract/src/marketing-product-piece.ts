@@ -15,6 +15,7 @@ import {
   MarketingStepId,
   MarketingUsdMicros,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 type Ctx = z.RefinementCtx;
 const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
@@ -24,7 +25,7 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
 const Step = z.strictObject({
   id: MarketingStepId,
   kind: MarketingMediaStep,
-  provider: text(1, 60),
+  provider: boundedText(1, 60, "id"),
   estimate: MarketingUsdMicros,
 });
 

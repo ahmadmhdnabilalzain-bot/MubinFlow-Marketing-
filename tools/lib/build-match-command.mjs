@@ -3,6 +3,7 @@
 // captures the built page and files one comparison with the picture the
 // owner approved. A `differs` entry is filed too, and keeps the final
 // approval shut until a later one matches.
+import { fileMatch } from './build-match.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
@@ -27,8 +28,7 @@ export async function buildMatchCommand(file, opts, deps) {
     await logEvent(w, { kind: 'client', id: entry.by }, 'order-file',
       undefined, 'build-match', `version ${entry.version} ${entry.verdict
       } the approved picture of ${entry.concept}`);
-    deps.write(file, { ...order,
-      buildMatch: [...(order.buildMatch ?? []), entry] });
+    deps.write(file, fileMatch(order, entry));
   } finally { await w.close(); }
   console.log(`BUILD-MATCH ${file}: version ${entry.version} `
     + `${entry.verdict}${entry.note ? ` (${entry.note})` : ''}`);

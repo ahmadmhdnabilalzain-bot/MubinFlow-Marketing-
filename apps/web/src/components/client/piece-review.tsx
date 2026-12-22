@@ -4,6 +4,8 @@
 // reader's language (the `social` group of org/client-arabic/).
 import { Badge, Button, Card, Textarea } from "../app";
 import type { PieceState } from "@payroll/marketing-worker-service";
+import { WordGuard }
+  from "./word-guard";
 
 export type ReviewWords = Record<"title" | "captionEn" | "captionAr"
   | "approve" | "change" | "hint" | "send" | "standIn" | "waiting"
@@ -45,8 +47,10 @@ export function PieceReview({ piece, order, words, picture, approve,
       <form action={comment} className="grid gap-2">{hidden}
         <label htmlFor="change" className="app-t-label">{words.change}
         </label>
-        <Textarea id="change" name="text" dir="auto" maxLength={600}
-          required placeholder={words.hint} />
+        <WordGuard kind="other">
+          <Textarea id="change" name="text" dir="auto"
+            required placeholder={words.hint} />
+        </WordGuard>
         <Button type="submit" variant="secondary" block
           data-testid="change-piece">{words.send}</Button></form>
     </div> : null}

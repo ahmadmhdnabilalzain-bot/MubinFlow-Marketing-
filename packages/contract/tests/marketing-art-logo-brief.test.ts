@@ -12,8 +12,6 @@ describe("logo-brief", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["five reference marks", "body.references",
-      Array.from({ length: 5 }, () => good.body.references[0])],
     ["a use that is not listed", "body.uses.0.use", "billboard"],
     ["one dated source, not two", "body.arabic.attested.0.sources",
       [good.body.arabic.attested[0].sources[0]]],
@@ -28,6 +26,12 @@ describe("logo-brief", () => {
       "agency"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+  it.each([
+    ["five reference marks", "body.references",
+      Array.from({ length: 5 }, () => good.body.references[0])],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
   it("an Arabic name needs its attested usage", () => {
     const broken = withPath(good, "body.arabic",

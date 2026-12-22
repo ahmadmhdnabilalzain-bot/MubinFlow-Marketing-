@@ -6,22 +6,24 @@ measured.
 
 ## What was upgraded (from git)
 
-38 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after the joins
-- Fix review faults in seat records, ambition gate and judge retries
-- LEDGER 4yt: the model-call trace check stays
-- Order mubinflow-ae-site: the approved concept is filed
-- ar-viewer: the build unpacks Draco and meshopt models
-- Move Sonnet and Opus seats to 5.6 (4yr)
-- Merge the expansion review; record 4ys; list the new card files
-- LEDGER 4yr: the app's agents move to 5.6; regenerate after the merges
-- LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
-- LEDGER 4yp: new sub-sessions on Sonnet 5.6 (owner), held by a test
-- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
-- HANDOVER to current state (archive the day's log); close survey gap via
-  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
+59 commits touched the pool's map, scope, cards or door in the last day:
+- Pool and generated files brought up to the merged tree; two long lines
+- No length of a title or description stops a site (4za); a legal page's
+  Arabic title and the maker's name are read right
+- Pool: record the change to the product names
+- Regenerate after the join
+- Our own site no longer waits for the owner; wording is checked as it is
+  written (4yx)
+- Full suite: pin the sample headline, faster pool rule lookup
+- Reds of the package suites: KTX2 note, Resolve replay, screenshots
+- Regenerate and ingest what the joined branches left behind
+- All five social links on the owner's site order (4yw)
+- LEDGER 4yv: the owner's yes; host settings on the order, one social order
+  lifted
+- LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
+- 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 117 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 118 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -29,9 +31,9 @@ Ingest journal: 117 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 26 | 190 KB |
-| craft | 1502 | 9954 KB |
-| taste | 40 | 125 KB |
+| rules | 27 | 198 KB |
+| craft | 1500 | 9941 KB |
+| taste | 41 | 130 KB |
 | studies | 988 | 5408 KB |
 | review-bar | 226 | 1251 KB |
 | order-steps | 36 | 238 KB |
@@ -56,7 +58,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 39 rule and order-step files
+The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 141 cards of 95 owner rules (13310 characters) bind this service;
@@ -66,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 343 KB | 87827 |
-| review | 193 KB | 49404 |
-| plan | 162 KB | 41397 |
-| study | 287 KB | 73421 |
-| all | 157 KB | 40273 |
+| make | 351 KB | 89784 |
+| review | 201 KB | 51415 |
+| plan | 169 KB | 43375 |
+| study | 295 KB | 75399 |
+| all | 165 KB | 42251 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 323543 | 80886 |
+| stable door prefix (cached) | 331429 | 82857 |
 | pack list after it | 462 | 116 |
 
-By size, 92.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.3 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

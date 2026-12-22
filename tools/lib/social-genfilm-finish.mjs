@@ -19,12 +19,10 @@ export const MATCH_WITHIN = { mean: 6, spread: 10 };
 /** The loudness of a reel (the delivery-profiles figure: -14 LUFS,
  * true peak -1 dBTP, 2 LU either side). */
 export const LOUD = { targetLufs: -14, maxTruePeakDb: -1, toleranceLu: 2 };
-export const SCORE_MAX = 200;
 const round = (n, k = 10) => Math.round(n * k) / k;
 const tried = async (fn) => {
   try { return await fn(); } catch (e) {
-    return { verdict: 'not run', reason: String(e?.message ?? e)
-      .slice(0, 200) };
+    return { verdict: 'not run', reason: String(e?.message ?? e) };
   }
 };
 
@@ -33,9 +31,9 @@ export function scoreFaults(film) {
   const s = film?.score;
   if (s === undefined) return [];
   if (!s || typeof s !== 'object' || typeof s.prompt !== 'string'
-    || !s.prompt.trim() || s.prompt.length > SCORE_MAX) {
-    return [`score is { prompt }: 1 to ${SCORE_MAX} characters, the `
-      + 'mood of an instrumental bed in English words'];
+    || !s.prompt.trim()) {
+    return ['score is { prompt }: the mood of an instrumental bed in '
+      + 'English words'];
   }
   return sceneFaults(s.prompt).map((x) => `score: ${x}`);
 }

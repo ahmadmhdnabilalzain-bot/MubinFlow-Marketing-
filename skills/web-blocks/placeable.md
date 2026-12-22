@@ -54,10 +54,10 @@ address.
 - slugs (item 17): readable slugs
 - crawl-traps (item 18): no parameter crawl traps
 - real-404 (item 19): a missing page answers 404 [needs address]
-- bluf (item 21): a 40 to 60 word answer under every H1 and H2
+- bluf (item 21): an answer paragraph under every H1 and H2
 - chunking (item 23): no walls of text
 - html-tables (item 28): tables are HTML
-- faq-short (item 34): FAQ answers under 80 words
+- faq-short (item 34): every FAQ question is answered
 - article-dates (item 35): dates and authors on articles
 - duplicate-copy (item 38): no copied paragraphs
 - pagination (item 44): no guide split over pages
@@ -69,7 +69,7 @@ address.
 - article-type (item 53): Article type on articles
 - person-schema (item 54): Person with sameAs
 - nap (item 55): one phone, shown on the page
-- breadcrumbs (item 56): BreadcrumbList on nested pages
+- breadcrumbs (item 56): BreadcrumbList on nested pages [needs address]
 - in-language (item 57): inLanguage on page markup [needs address]
 - ratings-visible (item 58): no invented ratings
 - social-tags (item 60): the head holds meta og:title, og:description,
@@ -100,7 +100,7 @@ address.
 - redirects-301 (item 88): moved addresses use 301
 - pdf-summary (item 89): a PDF comes with an HTML page
 - key-takeaways (item 90): Key Takeaways open each article
-- public-content (item 99): more than a thin landing page
+- public-content (item 99): public pages to read
 - keyword-stuffing (item 29): no phrase repeated to game a ranking
 - thin-pages (item 30): no 200-word stub pages
 - faq-present (item 33): an FAQ on every service page
@@ -274,9 +274,8 @@ PNG of the mockup. Budget: 1.0 KB gzip. RTL: yes.
 - msdf-text: Sharp text and numbers drawn inside a 3D scene from a
 signed-distance atlas. props: <7 props in skills/web-blocks/enums.md#msdf-text>
 the mount's words as real HTML are drawn from a font atlas made from the brand
-font; props.text must equal them (at most 120 letters); props.font is an
-optional .ttf or .otf of the order; give the mount a height. Budget: 5.0 KB
-gzip. RTL: yes.
+font; props.text must equal them; props.font is an optional .ttf or .otf of the
+order; give the mount a height. Budget: 5.0 KB gzip. RTL: yes.
 - nav-fx: A menu effect on the mount's own <nav>: a dock that swells under the
 pointer, rows that flow, or a gooey pill. props: mode:dock|flowing|gooey="dock",
 max:number=1.7, radius:number=140, repeat:integer=4, blur:number=9 the mount is

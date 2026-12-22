@@ -4,6 +4,8 @@
 import { Button, Card, CardHeader, Field, Textarea } from "../app";
 import type { SiteDoc } from "../../server/client-docs";
 import { docLine, DocWords } from "./doc-words";
+import { WordGuard }
+  from "./word-guard";
 
 const NAME = { "website-brief": "brief", "arabic-brand-sheet": "sheet",
   "website-copy": "copy" } as const;
@@ -41,8 +43,10 @@ function Change({ doc, locale, action }: { doc: SiteDoc; locale: Locale;
     <form action={action} className="mt-2 grid gap-3">
       <input type="hidden" name={`token:${doc.artifact}`}
         value={doc.token} />
-      <Field id={`note-${doc.artifact}`} label={note.text}>
-        <Textarea name="note" required maxLength={280} dir="auto" /></Field>
+      <WordGuard kind="docNote">
+        <Field id={`note-${doc.artifact}`} label={note.text}>
+          <Textarea name="note" required dir="auto" /></Field>
+      </WordGuard>
       <Button type="submit" variant="secondary"
         data-testid={`send-${doc.artifact}`}>
         <DocWords id="send" locale={locale} /></Button>

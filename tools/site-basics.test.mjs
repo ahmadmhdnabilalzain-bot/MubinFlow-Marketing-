@@ -34,11 +34,11 @@ test('a page with no title, description or canonical fails', () => {
   has(p, 'no title'); has(p, 'no meta description'); has(p, 'no canonical');
 });
 
-test('a title or description outside its length fails', () => {
+test('a title or description of any length passes: aims (4za)', () => {
   const p = broken((r, ed) => ed('index.html', (h) => h
     .replace(/<title>.*<\/title>/, '<title>Hi</title>')
     .replace(/(name="description" content=")[^"]*/, '$1short')));
-  has(p, 'title is 2 characters'); has(p, 'description is 5 characters');
+  assert.deepEqual(p.filter((x) => /title|description/.test(x)), []);
 });
 
 test('a relative or off-site canonical fails', () => {

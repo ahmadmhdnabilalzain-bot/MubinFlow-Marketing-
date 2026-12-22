@@ -27,22 +27,8 @@ const HOUR = 3_600_000;
 /** The version of the build the production door files (WL-11). */
 const BUILT = 1;
 
-/** The built folder as the runner's builds folder holds it: one folder
- * for each job, named by its number. */
-function builds(w: World, orderFile: string) {
-  const w2 = w.wiring as { builds?: string };
-  if (w2.builds) return;
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-"));
-  const job = readJson(orderFile).jobNumber as string;
-  fs.cpSync(path.join(path.dirname(orderFile), "build"), path.join(base,
-    job.toLowerCase()), { recursive: true });
-  w2.builds = base;
-}
-const readJson = (f: string) => JSON.parse(fs.readFileSync(f, "utf8"));
-
-/** The client's acts and the door's answers after the build. `file`
- * names the order file of the walk. */
-export function after(w: World, c: Ctx, file: () => string) {
+/** The client's acts and the door's answers after the build. */
+export function after(w: World, c: Ctx) {
   return {
     /** One revision round in the change chat (4lo, 4qr). */
     async revision(job: string) {
@@ -95,7 +81,6 @@ export function after(w: World, c: Ctx, file: () => string) {
      * site_check runs on it and the cold review (a judging seat, held
      * and recorded) judges it; what it filed is what delivery reads. */
     async siteBar(job: string) {
-      builds(w, file());
       const step = runnerSteps(w.h, w.wiring).find((x) =>
         x.id === "site-bar")!;
       const said = await step.run() as string[];
@@ -125,7 +110,6 @@ export function after(w: World, c: Ctx, file: () => string) {
     /** The delivery step of the runner: the built site as a zip with
      * its set-up guides, kept as a file (nothing is published). */
     async handOver() {
-      builds(w, file());
       process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
         os.tmpdir(), "wl-zips-"));
       const was = w.wiring.deliver!;

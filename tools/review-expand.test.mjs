@@ -202,7 +202,7 @@ test('the maker starts from a whole page, the review knows the limits',
     assert.ok(c.layout.every((x) => x.length <= 80));
     assert.match(expandShared(order, c, {}, {}), /whole page in order/);
     const task = reviewTask({ cardPick: { id: 'card-s-3' } }, null, null);
-    assert.match(task, /hold 400 characters/);
+    assert.match(task, /a longer field is never a fault/);
     assert.match(reviewContext(order, ''), /marketing-concepts: MubinFlow/);
   });
 

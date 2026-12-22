@@ -27,9 +27,11 @@ export const MarketingTextBrandSheet = z.strictObject({
     percent: Digits.optional(),
   }),
   /** Brand and product terms as the sheet spells them. */
+  // bound: guard: compared word by word
   terms: z.array(z.string().min(1).max(300)).max(500).default([]),
   /** Words that must not differ between approved text and final
    * copy, added to the pack's held list. */
+  // bound: guard: compared word by word
   neverDiffer: z.array(z.string().min(1).max(100)).max(200).default([]),
 });
 export type MarketingTextBrand = z.infer<typeof MarketingTextBrandSheet>;

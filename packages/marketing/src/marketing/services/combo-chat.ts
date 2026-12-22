@@ -10,6 +10,9 @@
 // Either half can stand alone: a change for a service the order does
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
+import {
+  marketingSaidFor, marketingWords, marketingWordTurns,
+} from "./chat-words";
 import { marketingChatClean } from "./intake-chat-fields";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
@@ -88,7 +91,7 @@ export function comboRoundsLeft(c: ComboRecord,
 
 /** Why the code refuses a turn; null when it stands. */
 function judge(t: ComboAgentTurn, i: ComboAgentInput): string | null {
-  const say = marketingChatClean(t.say, 4000);
+  const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (PRICE.test(say)) return "no money is said here: what we charge is "
     + "not the chat's to name";
@@ -177,15 +180,17 @@ export function marketingComboChat(d: ComboChatDeps) {
     by: ComboBy, ctx: { concepts: readonly ComboShown[];
       limits: Record<ComboHalf, number> }): Promise<Answer> {
     const at = await stamp();
-    const said = marketingChatClean(words, 4000);
+    const said = marketingWords(words);
     if (!at || said === "") return marketingRefuse("empty", "say something");
     const combo = await d.records.get<ComboRecord>("combo-order",
       `${client}/${id}`);
     if (!combo) return marketingRefuse("no-order", "no such order");
     const st = (await d.records.get<ComboChatState>("combo-chat",
       `${client}/${id}`)) ?? { turns: [] };
-    const turns = [...st.turns, { from: "client" as const, text: said, at }];
-    return turn({ combo, st: { ...st, turns }, by, at, said, ctx });
+    const turns = [...st.turns,
+      ...marketingWordTurns("client" as const, said, at)];
+    return turn({ combo, st: { ...st, turns }, by, at,
+      said: marketingSaidFor(said), ctx });
   }
 
   async function turn(x: { combo: ComboRecord; st: ComboChatState;
@@ -215,9 +220,9 @@ export function marketingComboChat(d: ComboChatDeps) {
     t: ComboAgentTurn; by: ComboBy; at: string; said: string;
     ctx: { concepts: readonly ComboShown[] } }): Promise<Answer> {
     const { combo, st, t, by, at, said } = x;
-    const say = marketingChatClean(t.say, 4000);
+    const say = marketingWords(t.say);
     const next: ComboChatState = { turns: [...st.turns,
-      { from: "agent", text: say, at }] };
+      ...marketingWordTurns("agent", say, at)] };
     const p = st.pending;
     let filed: "concept" | "change" | undefined;
     if (t.confirmed === true && p) {

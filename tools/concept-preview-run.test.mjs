@@ -16,6 +16,7 @@ import {
 } from './lib/preview-prompt.mjs';
 import { trimPrompt } from './lib/preview-trim.mjs';
 import { fixOf, previewOne, REVISIONS } from './lib/preview-run.mjs';
+import { leftOut } from './lib/preview-trim.mjs';
 import { previewFactsOf } from './lib/preview-facts.mjs';
 import { summaryLines, summaryOf, writeSummary } from
   './lib/preview-summary.mjs';
@@ -82,11 +83,11 @@ test('4qh: a fail has three rounds, and the writer is told the two '
   assert.equal(s.calls.image, 3);
   const back = s.calls.tasks[1].split('went back. Fix every')[1];
   const items = back.split('\n').filter((l) => /^\d+\. /.test(l));
-  assert.equal(items.length, 2);
+  assert.equal(items.length, 3, 'every fall is told (4za)');
   assert.match(items[0], /on depth/, 'the biggest fall first');
   assert.match(items[1], /on type/);
   assert.doesNotMatch(back, /[{}]|"criterion"/);
-  assert.equal(fixOf(bad(1)).length, 2);
+  assert.equal(fixOf(bad(1)).length, 3);
 });
 
 const base = { maxCostMicros: 1e15 };
@@ -268,3 +269,11 @@ test('4ty: a held preview files its record as held, nothing final',
     assert.equal(rec.status, 'held');
     assert.equal(rec.finalHash, undefined);
   });
+
+test('4za: a prompt cut for the provider says what was left out', () => {
+  const long = `Palette #112233 ink. ${filler(30)}`;
+  const cut = trimPrompt(long, concept(), 200);
+  const out = leftOut(long, cut);
+  assert.ok(out.length > 0 && out.every((s) => !cut.includes(s)));
+  assert.ok(cut.length <= 200);
+});

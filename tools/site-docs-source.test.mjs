@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { briefPages, needSentences, sourceOf } from './lib/site-source.mjs';
-import { sized, whole } from './lib/site-sentences.mjs';
+import { whole } from './lib/site-sentences.mjs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { ctxOf } from './lib/site-testkit.mjs';
 
@@ -49,13 +49,10 @@ test('the approval promise is kept apart from the need', () => {
     approval: 'The client approves every piece.' });
 });
 
-test('nothing is cut: whole sentences, else the writer restates', async () => {
-  assert.equal(whole(['One.'], ['Two.', 'Three.'], 9), 'One. Two.');
-  assert.equal(whole(['A sentence too long.'], [], 5), null);
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sized-'));
-  const ctx = { ...ctxOf(dir), seat: async () => '{"text":"Short."}' };
-  assert.equal(await sized(ctx, { products: [] }, { field: 'x', max: 10,
-    must: ['A sentence that is far too long.'] }), 'Short.');
+test('nothing is cut: every sentence is kept, however long (4za)', () => {
+  const long = `${'A sentence that goes on. '.repeat(80)}`.trim();
+  assert.equal(whole(['One.'], ['Two.', 'Three.']), 'One. Two. Three.');
+  assert.equal(whole([long]), long);
 });
 
 const ORDER = 'jobs/mubinflow-ae-site';

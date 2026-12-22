@@ -63,7 +63,7 @@ export async function ownerPickCommand(file, pickFile, opts, deps) {
       'order-file', undefined, 'owner-pick', `${opts.by} named the `
       + `concepts to make: ${pick.ids.join(', ')}`);
     const ownerPick = { ids: pick.ids,
-      by: String(opts.by).trim().slice(0, 80) };
+      by: String(opts.by).trim() };
     // 4nz: several may be named; the record's one pick is then null
     deps.write(file, keepShown({ ...order, ownerPick }, 'owner-pick',
       concepts.map((c) => c.id), pick.ids.length === 1 ? pick.ids[0] : null,

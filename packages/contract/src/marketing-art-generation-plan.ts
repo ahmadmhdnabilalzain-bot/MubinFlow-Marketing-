@@ -13,6 +13,7 @@ import {
   MarketingUsdMicros,
   marketingData,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The kinds of asset a generation plan makes. */
 export const MARKETING_ASSET_KINDS = ["picture", "film-from-still",
@@ -39,7 +40,8 @@ const WORDS_ON_SCREEN = [
 export const marketingAsksForWords = (prompt: string): boolean =>
   WORDS_ON_SCREEN.some((r) => r.test(prompt));
 
-const Setting = z.strictObject({ key: text(1, 40), value: text(1, 80) });
+const Setting = z.strictObject({ key: boundedText(1, 40, "id"), value: text(1,
+  80) });
 
 /** One asset of a generation plan: what it is for, the model and the
  * checks the reviewer will make, the most attempts, the estimate. The
@@ -55,7 +57,7 @@ export const MarketingGenerationAsset = z.strictObject({
   settings: z.array(Setting).min(1),
   after: z.array(MarketingStepId),
   estimate: MarketingUsdMicros,
-  accept: z.array(text(1, 200)).min(3),
+  accept: z.array(text(1, 200)).min(1),
   attempts: z.union([z.literal(1), z.literal(2)]),
 });
 export type MarketingGenerationAsset =

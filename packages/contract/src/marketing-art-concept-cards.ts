@@ -8,38 +8,39 @@ import { text } from "./primitives";
 import { marketingTable } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingStepId } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 const Money = z.number().min(0);
 const Words = text(1, 2000);
 
 /** One kept card: its gate score and its slots filled. */
 const Kept = z.strictObject({
-  id: MarketingStepId, lens: text(1, 40), total: z.number().int(),
+  id: MarketingStepId, lens: boundedText(1, 40, "id"), total: z.number().int(),
   scores: z.record(z.string(), z.unknown()),
   /** The writer call that drafted it (LEDGER 4tz); internal. */
-  planCallId: text(1, 80).optional(),
+  planCallId: boundedText(1, 80, "id").optional(),
   filled: z.strictObject({
-    id: MarketingStepId, lens: text(1, 40), idea: Words,
+    id: MarketingStepId, lens: boundedText(1, 40, "id"), idea: Words,
     firstScreen: Words, headline: text(1, 200), lead: Words, look: Words,
     motion: Words, sectorPattern: Words,
   }),
 });
 
-const Dropped = z.array(z.looseObject({ id: text(1, 40) })).max(60);
+const Dropped = z.array(z.looseObject({ id: boundedText(1, 40, "id") }));
 
 export const MarketingConceptCardsBody = z.strictObject({
   mode: z.enum(["paid", "rehearsal"]),
   rounds: z.number().int().min(1),
-  seats: z.array(z.looseObject({ lens: text(1, 40) })).max(20),
+  seats: z.array(z.looseObject({ lens: boundedText(1, 40, "id") })),
   drafted: z.number().int().min(0),
   gateDropped: Dropped,
   readerDropped: Dropped,
   costUsd: Money,
   sheetBytes: z.number().int().min(0),
   status: z.enum(["ready", "held"]),
-  reasons: z.array(text(1, 2000)).max(80),
+  reasons: z.array(text(1, 2000)),
   kept: marketingTable(Kept, { min: 0 }),
-  shown: z.array(MarketingStepId).max(5),
+  shown: z.array(MarketingStepId),
   spare: MarketingStepId.nullish(),
   at: z.iso.datetime(),
 });

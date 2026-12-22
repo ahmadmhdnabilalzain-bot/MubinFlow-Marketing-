@@ -1,0 +1,25 @@
+.blk-pricing .bk-plans{display:grid;gap:0;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.blk-pricing .bk-plan{padding:var(--pad);
+border-block-start:2px solid var(--ink);
+display:flex;flex-direction:column}
+.blk-pricing h3{font-size:1.25rem;margin:0 0 2rem}
+.blk-pricing .bk-price{margin:0;color:var(--ink);font-weight:600;
+font-size:clamp(3rem,5vw,4.5rem);font-variant-numeric:tabular-nums}
+html[lang=en] .blk-pricing .bk-price{line-height:1;letter-spacing:-.04em}
+.blk-pricing small{font-size:1.125rem;font-weight:500;letter-spacing:0}
+.blk-pricing .bk-per{margin:.5rem 0 0}
+.blk-pricing .bk-plan ul{margin-block-start:2rem}
+.blk-pricing .bk-plan li{padding-block:.85rem;
+border-block-start:1px solid var(--line)}
+.blk-pricing .bk-on{background:var(--ink);color:var(--bg);
+border-radius:var(--bk-r)}
+.blk-pricing .bk-on :is(.bk-price,.bk-per,li){color:var(--bg)}
+.blk-pricing .bk-on li{border-color:currentColor}
+.blk-pricing .bk-plans{row-gap:1rem}
+.blk-pricing .bk-note{margin:1.5rem 0 0;font-size:1rem}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.blk-pricing .bk-plan{animation:bk-step both ease-out;
+animation-timeline:view();animation-range:entry 0% entry 60%}}}
+@keyframes bk-step{from{transform:translateY(2rem)}}

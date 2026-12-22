@@ -17,7 +17,7 @@ import {
 import { marketingAdjustmentRefusal, marketingRoundsLeft,
   MARKETING_ADJUSTMENT_ROUNDS } from "./job-adjust";
 import { marketingAdjustmentAsked } from "./job-delivery";
-import { marketingChatClean } from "./intake-chat-fields";
+import { marketingWords, marketingWordTurns } from "./chat-words";
 
 export type SceneValue = string | number | boolean;
 export type SceneSettings = Record<string, SceneValue>;
@@ -177,11 +177,13 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
   async function reply(client: string, job: string, words: string,
     by: { kind: "client"; id: string }): Promise<SceneAnswer> {
     const n = await d.ports.clock.now();
-    const said = marketingChatClean(words, 4000);
-    if (!n.ok || said === "") return marketingRefuse("empty", "say something");
+    if (!n.ok) return marketingRefuse("empty", "say something");
+    // every word is kept (4za): a long message is several turns
+    const turns = marketingWordTurns("client" as const, words, n.instant);
+    if (turns.length === 0) return marketingRefuse("empty", "say something");
     const had = (await d.state.get(client, job)) ?? { turns: [] };
-    const st: SceneChatRecord = { ...had, turns: [...had.turns,
-      { from: "client", text: said, at: n.instant }] };
+    const st: SceneChatRecord = { ...had,
+      turns: [...had.turns, ...turns] };
     let notice: string | undefined;
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);
@@ -214,7 +216,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
   async function conclude(client: string, job: string, st: SceneChatRecord,
     t: SceneAgentTurn, by: { kind: "client"; id: string },
     at: string): Promise<SceneAnswer | string> {
-    const say = marketingChatClean(t.say, 4000);
+    const say = marketingWords(t.say);
     if (say === "") return "say is empty";
     if (t.confirmed === true && st.pending) {
       if (t.changes && Object.keys(t.changes).length > 0) return "one "
@@ -225,7 +227,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     if (t.withdrawn === true) return finish(client, job,
       withoutPending(st), say, at);
     if (t.kind === "fact") return finish(client, job, st, say, at,
-      { fact: marketingChatClean(t.fact ?? "", 600) });
+      { fact: marketingWords(t.fact ?? "") });
     if (t.kind === "outside") return finish(client, job, st,
       both(OUTSIDE), at, { outside: true as const });
     return proposed(client, job, st, t, say, at);

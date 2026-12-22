@@ -15,6 +15,7 @@ import { slotLines, slotTable } from './concept-slots.mjs';
 import { intakeOf } from './order-context.mjs';
 import { liveOnlyFaults } from './live-only.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
+import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
@@ -44,8 +45,6 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => (typeof v === 'string' ? v : '');
 const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); }
   catch { return {}; } };
-const head = (s, n = 2) => s.split(/(?<=[.!?])\s+/).slice(0, n).join(' ');
-const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 3).trim()}...` : s);
 
 /** The signed brief's words the sheet uses, from the filed client brief
  * when the order has one, else the signed intake: { business,
@@ -122,10 +121,10 @@ export function assetLines(order) {
       + 'photographs.'];
 }
 
-/** The hard limits: the card gates' own lines, at most ten. */
+/** The hard limits: the card gates' own lines, every one. */
 export function limitLines(order, t) {
   const ctx = { order, artifact: CARD_ART, table: t };
-  return CARD_GATES.filter((g) => SHEET_GATES.includes(g.id)).slice(0, 10)
+  return CARD_GATES.filter((g) => SHEET_GATES.includes(g.id))
     .map((g) => gateLines(g, ctx));
 }
 
@@ -160,25 +159,23 @@ export function conceptSheet(order) {
   const lines = [`# Concept sheet: ${t.brand || order?.client || 'client'}`,
     '', 'You write short concept cards for the first screen of a '
     + 'website. Nothing else is asked of you.', '',
-  ...sec('The business', cut(head(clean(w.business, order, t),
-    w.defined ? 4 : 2), w.defined ? 600 : 360),
+  ...sec('The business', clean(w.business, order, t),
     order?.sector ? `Sector: ${order.sector}.` : ''),
   ...sec('The offer: every card carries every product, by slot',
     ...slotLines(t), `${briefItemsOf(order, suiteRecordOf(order)).length}`
     + ' products in all. Write the slot, never the name.'),
-  ...sec('The audience', cut(clean(w.audience, order, t), 280)),
+  ...sec('The audience', clean(w.audience, order, t)),
   ...sec('The first screen must', 'Show the product itself as the hero '
     + 'and the whole offer at once, and lead to the actions above.',
-  w.actions ? cut(clean(w.actions, order, t), 300) : cut(clean(w.why,
-    order, t), 240)),
-  ...sec('Kept brand', kept ? `Colours: ${kept.colours.map((c) =>
-    `#${c}`).join(', ')}. Use only these.` : 'No kept colours.',
+  clean(w.actions || w.why, order, t)),
+  ...sec('Kept brand', kept ? `Colours: ${withInkAndGround(kept.colours)
+    .map((c) => `#${c}`).join(', ')}. Use only these.` : 'No kept colours.',
   'Fonts are chosen by us.'),
   ...sec('Real assets on file', ...assetLines(order)),
   ...sec('Sector patterns (a visitor expects to see first)',
     ...names.map((n) => `- ${n}: ${PATTERN_EXPECT[n] ?? 'as named'}`)),
   ...rivalSection(rv),
-  ...sec('The client\'s taste', cut(clean(w.taste, order, t), 300),
+  ...sec('The client\'s taste', clean(w.taste, order, t),
     ...rv.craft.map((c) => `Craft benchmark: ${c.name}. ${c.note}`)),
   ...sec('Limits (checked by code on every card)', ...limitLines(order, t)),
   ...sec('Card format', ...FORMAT)];

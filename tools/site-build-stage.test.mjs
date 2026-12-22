@@ -2,13 +2,15 @@
 // screen cut to its content so it can be read.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actionLink, stageFaults } from './lib/site-build/stage.mjs';
+import fs from 'node:fs';
+import { actionLink, stageFaults, stageHero, stageScript }
+  from './lib/site-build/stage.mjs';
 import { homeCount } from './lib/site-build/pages/clicks.mjs';
 import { scriptOf } from './lib/site-build/pages/script.mjs';
 import { CLIENT_APP } from './lib/site-cta.mjs';
 import { contentBox } from './lib/site-build/crop.mjs';
 import { stageOf } from './lib/site-build/stage-words.mjs';
-import { stageClose, stageWhat } from './lib/site-build/stage-scenes.mjs';
+import { stageBelow, stageClose } from './lib/site-build/stage-scenes.mjs';
 
 const both = (t) => ({ en: t, ar: t });
 const group = { product: both('A'), live: both('Live'), note: both('Demo'),
@@ -85,10 +87,66 @@ test('a home button counts under its product, and the script agrees', () => {
 test('the answer paragraph stays on the page when the first screen has '
   + 'its own line', () => {
   const lead = [{ k: 'h1', t: 'H' }, { k: 'p', t: 'The answer.' }];
-  const p = { lang: 'en', about: ['#a'],
+  const p = { lang: 'en', about: ['#a'], screens: {}, links: ['#a'],
     first: { lead: both('Short line.'), groups: [group] } };
   const sections = [[{ k: 'h2', t: 'What' }, { k: 'p', t: 'Text.' }]];
-  assert.match(stageWhat(sections, p, lead), /The answer\./);
+  assert.match(stageBelow(sections, p, lead), /The answer\./);
   const same = { ...p, first: { groups: [group] } };
-  assert.doesNotMatch(stageWhat(sections, same, lead), /The answer\./);
+  assert.doesNotMatch(stageBelow(sections, same, lead), /The answer\./);
+});
+
+const css = () => fs.readFileSync(new URL('./lib/site-build/stage.css',
+  import.meta.url), 'utf8');
+
+test('each stack leads with its first screen, and none waits to load',
+  () => {
+    const screen = { src: 's.png', w: 20, h: 10 };
+    const html = stageHero([{ k: 'h1', t: 'H' }], { lang: 'en',
+      links: ['#a'], screens: { a: screen, b: screen },
+      first: { groups: [{ ...group, screens: ['a', 'b'] }] } });
+    assert.deepEqual(html.match(/data-screen="\w+"/g),
+      ['data-screen="a"', 'data-screen="b"']);
+    assert.doesNotMatch(html, /loading="lazy"/);
+    assert.equal(html.match(/fetchpriority="high"/g).length, 1);
+    assert.match(html, /data-screen="a">[^>]*fetchpriority/);
+  });
+
+test('each of the six picked screens has its own readable cut', () => {
+  for (const id of ['broker-home', 'company-fleet', 'company-medical',
+    'client-claims', 'marketing-content-calendar', 'marketing-concepts']) {
+    assert.ok(css().includes(`[data-screen=${id}] img{`), id);
+  }
+});
+
+test('the stacks rest still: motion by choice, no mirror images', () => {
+  const [still, moving] = css()
+    .split('@media(prefers-reduced-motion:no-preference)');
+  assert.doesNotMatch(still, /animation|transition|translate/);
+  assert.doesNotMatch(css(), /box-reflect/);
+  for (const [, frames] of moving.matchAll(/@keyframes [\w-]+\{(.*?\})\}/gs)) {
+    assert.doesNotMatch(frames.replace(
+      /(transform|rotate|scale):[^;}]+|from|to/g, ''),
+      /[a-z-]+:/);
+  }
+});
+
+test('the depth follows a mouse only, and rests when it leaves', () => {
+  const set = {};
+  const on = {};
+  const hero = { addEventListener: (k, f) => { on[k] = f; },
+    style: { setProperty: (k, v) => { set[k] = v; } },
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 100,
+      height: 50 }) };
+  const media = { matches: false };
+  new Function('document', 'matchMedia', stageScript)(
+    { querySelector: () => hero }, () => media);
+  on.pointermove({ pointerType: 'touch', clientX: 100, clientY: 50 });
+  assert.deepEqual(set, {});
+  on.pointermove({ pointerType: 'mouse', clientX: 100, clientY: 0 });
+  assert.deepEqual(set, { '--px': '1.000', '--py': '-1.000' });
+  on.pointerleave();
+  assert.deepEqual(set, { '--px': 0, '--py': 0 });
+  media.matches = true;
+  on.pointermove({ pointerType: 'mouse', clientX: 100, clientY: 50 });
+  assert.deepEqual(set, { '--px': 0, '--py': 0 });
 });

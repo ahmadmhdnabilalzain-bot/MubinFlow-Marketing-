@@ -14,7 +14,8 @@ import {
 } from "@payroll/marketing/marketing";
 import { canon } from "./canon";
 import { writeWhole } from "./disk";
-import { openJournal, readLines, type Journal } from "./journal";
+import { EMPTY, openJournal, type Journal } from "./journal";
+import { PART_BYTES, journalFiles, loadJournal, partPath } from "./parts";
 
 /** An open file Audit. */
 export type FileAudit = {
@@ -43,25 +44,23 @@ function brokenAt(path: string, entries: MarketingAuditEntry[],
 }
 
 /** Opens (or makes) the Audit in a folder and checks every chain. */
-export async function openFileAudit(dir: string): Promise<
-MarketingAnswer<{ audit: FileAudit }, "damaged">> {
+export async function openFileAudit(dir: string, limit = PART_BYTES):
+Promise<MarketingAnswer<{ audit: FileAudit }, "damaged">> {
   await mkdir(dir, { recursive: true });
   const mem = marketingMemoryAudit();
   const journals = new Map<string, Journal>(), torn: string[] = [];
   const names = await readdir(dir);
   const heads = names.filter((f) => f.endsWith(".head"))
     .map((f) => f.slice(0, -5));
-  const owned = names.filter((f) => f.endsWith(".jsonl"))
-    .map((f) => f.slice(0, -6));
-  const missing = heads.find((c) => !owned.includes(c));
+  const owned = journalFiles(names);
+  const missing = heads.find((c) => !owned.has(c));
   if (missing) return marketingRefuse("damaged",
     `${join(dir, `${missing}.jsonl`)}: the trail is gone`);
-  for (const client of owned.sort()) {
+  for (const [client, parts] of owned) {
     const path = join(dir, `${client}.jsonl`);
-    const r = await readLines(path);
-    if (!r.ok) return marketingRefuse("damaged", `${path} line `
-      + `${r.problem.line}: ${r.problem.reason}`);
-    const lines = r.bodies as unknown as Line[];
+    const r = await loadJournal(dir, client, parts, limit);
+    if (!r.ok) return marketingRefuse("damaged", r.message);
+    const lines = r.lines.map((l) => l.body) as unknown as Line[];
     const entries = lines.map((l) => l.entry);
     const bad = brokenAt(path, entries, await headOf(
       join(dir, `${client}.head`)));
@@ -75,14 +74,15 @@ MarketingAnswer<{ audit: FileAudit }, "damaged">> {
           + `${l.entry.seq} does not make the same entry again`);
       }
     }
-    if (r.torn) torn.push(path);
-    journals.set(client, await openJournal(path, r));
+    if (r.torn) torn.push(r.torn);
+    journals.set(client, await openJournal(partPath(dir, client), r.end,
+      limit));
   }
-  return marketingOk({ audit: wrap(dir, mem, journals, torn) });
+  return marketingOk({ audit: wrap(dir, mem, journals, torn, limit) });
 }
 
 function wrap(dir: string, mem: ReturnType<typeof marketingMemoryAudit>,
-  journals: Map<string, Journal>, torn: string[]): FileAudit {
+  journals: Map<string, Journal>, torn: string[], limit: number): FileAudit {
   const tails = new Map<string, Promise<unknown>>();
   let dead: string | null = null;
   const serial = <T>(key: unknown, fn: () => Promise<T>): Promise<T> => {
@@ -94,8 +94,7 @@ function wrap(dir: string, mem: ReturnType<typeof marketingMemoryAudit>,
   const keep = async (client: string, line: Line) => {
     let j = journals.get(client);
     if (!j) {
-      j = await openJournal(join(dir, `${client}.jsonl`),
-        { ok: true, bodies: [], whole: 0, torn: false });
+      j = await openJournal(partPath(dir, client), EMPTY, limit);
       journals.set(client, j);
     }
     await j.append(line as never);

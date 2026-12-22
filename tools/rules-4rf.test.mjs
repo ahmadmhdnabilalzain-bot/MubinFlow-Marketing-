@@ -82,7 +82,8 @@ test('4rf: planted violations are each caught', () => {
   assert.match(at('heroDevice', d0.heroDevice), /share the hero device/);
   assert.match(at('name', d0.name), /share the name/);
   assert.match(at('visualWorld', 'watercolour'), /not one of photography/);
-  assert.match(at('differsFrom', 'Different'), /how it differs/);
+  assert.equal(at('differsFrom', 'Different'), '');
+  assert.match(at('differsFrom', ''), /differsFrom is empty/);
   assert.match(at('idea', ''), /distinct\.idea is empty/);
   const s = five();
   delete s[2].distinct;

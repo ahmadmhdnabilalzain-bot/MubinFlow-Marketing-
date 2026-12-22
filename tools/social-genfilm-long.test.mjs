@@ -1,9 +1,9 @@
 // LEDGER 4wi (owner: reels up to 1 minute, 30 to 45 s standard): a long
 // generated film is planned as a script cut into shots and job waves,
-// its length and spend are checked before anything is made, and a real
+// its length is checked before anything is made, and a real
 // order reaches it. A 60 s ask plans and passes, a 61 s ask is refused,
-// a 45 s ask is the default suggestion, and the spend check refuses an
-// over-cap film. Fake doors; nothing is sent. The cases run under tsx.
+// a 45 s ask is the default suggestion, and no spend figure stops a
+// film. Fake doors; nothing is sent. The cases run under tsx.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -19,7 +19,7 @@ const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
 test('the cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 test('the limits are the owner\'s: 60 s total, shots of 2 to 8 s', () => {
   assert.equal(LIMITS.totalSeconds, 60);
-  assert.equal(LIMITS.shots, 12);
+  assert.equal(LIMITS.shots, undefined); // the seconds bound the shots
   assert.deepEqual([LIMITS.minShot, LIMITS.maxShot], [2, 8]);
 });
 test('a 60 s ask plans and passes: the script is cut into shots within '
@@ -54,16 +54,12 @@ test('a 45 s ask is the default suggestion and the standard', () => {
   assert.deepEqual(got.dflt.classes, ['short', 'standard', 'standard',
     'long', 'long']);
 });
-test('the spend check refuses an over-cap film before any call', () => {
-  assert.match(got.over.error, /estimated at \$3\.00/);
-  assert.match(got.over.error, /passes the order's cap of \$2\.50/);
-  assert.match(got.over.error, /nothing was made/);
-  assert.equal(got.over.calls, 0);
-  // what the order has already spent counts against the same cap
-  assert.match(got.spentOver.error, /\$1\.00 already spent/);
-  assert.equal(got.spentOver.calls, 0);
-  // no cap on the order, no check, nothing made
-  assert.match(got.noBudget.error, /holds no spend cap/);
+test('no spend figure stops a film: its estimate is recorded (4ys)', () => {
+  for (const x of [got.over, got.spentOver]) {
+    assert.equal(x.error, undefined);
+    assert.ok(x.calls > 0 && x.spend > 0);
+  }
+  assert.equal(got.noBudget.error, undefined);
 });
 test('a film inside the cap is made, its estimate on the record', () => {
   assert.equal(got.fits.error, undefined);

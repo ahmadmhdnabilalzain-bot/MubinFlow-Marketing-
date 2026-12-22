@@ -1,0 +1,19 @@
+/* between a phone and a desk: two across, so no picture fills a screen */
+@media(min-width:40rem) and (max-width:55.99rem){
+.blk-bento .bk-bento{grid-template-columns:1fr 1fr;gap:1rem}
+.blk-bento .bk-lead{grid-column:1/-1}
+.blk-bento .bk-t:only-child,
+.blk-bento .bk-t:last-child:nth-child(even){grid-column:1/-1}
+.blk-bento.bk-type.bk-c-editorial .bk-bento{gap:0}
+.blk-bento.bk-type.bk-c-editorial .bk-bare-t{grid-column:1/-1}
+.blk-figures.bk-c-editorial .bk-rows,.blk-figures.bk-c-cinematic .bk-rows{
+grid-template-columns:1fr 1fr;column-gap:1.5rem}
+.blk-figures.bk-c-editorial li{align-content:start}
+.blk-timeline.bk-c-editorial .bk-line,.blk-timeline.bk-c-cinematic .bk-line{
+grid-template-columns:1fr 1fr;gap:2rem 1rem}
+.blk-pricing .bk-plans{grid-template-columns:repeat(3,minmax(0,1fr));
+gap:.5rem}
+.blk-pricing.bk-c-editorial .bk-plans{grid-template-columns:1fr}
+.blk-pricing:not(.bk-c-editorial) .bk-plan{padding:1rem}
+.blk-pricing:not(.bk-c-editorial) .bk-price{font-size:2.75rem}
+.blk-pricing:not(.bk-c-editorial) h3{font-size:1.2rem}}

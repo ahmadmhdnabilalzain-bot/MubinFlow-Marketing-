@@ -37,7 +37,7 @@ export async function standInCommand(file, opts, deps) {
   const order = deps.read(file);
   const bad = standInProblems(order, opts);
   if (bad.length > 0) return refuse(bad);
-  const standIn = { file: opts.brief, by: opts.by.trim().slice(0, 80) };
+  const standIn = { file: opts.brief, by: opts.by.trim() };
   const w = await openMakeHost(file, order);
   try {
     await logEvent(w, { kind: 'client', id: standIn.by }, 'order-file',

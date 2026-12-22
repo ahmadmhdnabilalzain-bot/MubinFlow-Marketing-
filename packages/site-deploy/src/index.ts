@@ -27,7 +27,7 @@ export {
 export type { Change, DnsProvider, DnsRecord, Plan, Snapshot } from "./dns";
 export { cloudflareDns } from "./cloudflare-dns";
 export { NEVER_TOUCHED, registrarSteps } from "./registrar";
-export { checkRelease, hashOf } from "./release";
+export { checkRelease, fingerprintOf, hashOf } from "./release";
 export type { ReleaseRecord } from "./release";
 export {
   freeChecks, goLive, PRE_LAUNCH, preLaunchGate, smokeTest,
@@ -50,7 +50,7 @@ export { recordProblems, systemResolver } from "./resolve-check";
 export type { Expected, Resolver } from "./resolve-check";
 export { liveCheck } from "./live-check";
 export {
-  readBuild, readBuildFiles, readBuildFilesOf, readBuildOf,
+  publishBuild, readBuild, readBuildFiles, readBuildFilesOf, readBuildOf,
   writeBuild, type BuildFolder,
 } from "./build-folder";
 export { marketingCheckLiveAndFile, type FileLiveInput } from "./live-file";
@@ -59,6 +59,8 @@ export {
 } from "./live-auto";
 export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
+export { checkLaunchAccess, LAUNCH_RIGHTS } from "./launch/access";
+export type { AccessCheck, LaunchRight } from "./launch/access";
 export { runScheduler } from "./scheduler";
 export { provisionForm, type FormFacts } from "./form-provision";
 export { deployForm, planForm, type FormDeploy } from "./form-deploy";

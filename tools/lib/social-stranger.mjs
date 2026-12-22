@@ -5,6 +5,7 @@
 // and of the made cover, before the senior seat reads the piece.
 import fs from 'node:fs';
 import path from 'node:path';
+import { coverShows } from './social-cover.mjs';
 import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { isStory, shownLines } from './social-story.mjs';
@@ -49,7 +50,8 @@ export const strangerReader = (ask, { config } = {}) => async ({ w,
   const film = isStory(w);
   const seen = files.length ? 'The picture is attached.' : film
     ? filmText(w)
-    : `The picture shows: ${w.picture}\nThe words on it: ${coverText(w)}`;
+    : `The picture shows: ${coverShows(w.picture)}\n`
+      + `The words on it: ${coverText(w)}`;
   const r = await ask({ model: loopModels(config ?? loopConfig()).draft,
     system: '', task: `${film ? FILM_TASK : TASK}\n\n<post>${seen}</post>`,
     files: files.map(asFile),
@@ -62,7 +64,8 @@ export const strangerReader = (ask, { config } = {}) => async ({ w,
 export function strangerFaults(a) {
   if (!a) return [];
   const saw = `A stranger who saw only the cover took it for: ${a.about}.`;
-  const out = (a.puzzling ?? []).map((x) => `${saw} They could not explain: `
+  const puzzles = [a.puzzling ?? []].flat().filter(Boolean);
+  const out = puzzles.map((x) => `${saw} They could not explain: `
     + `${x}. Take it out, or show the moment it belongs to`);
   if (a.stops === false) out.push(`${saw} They would scroll past. Open on `
     + 'a moment this reader knows, with something at stake in it');

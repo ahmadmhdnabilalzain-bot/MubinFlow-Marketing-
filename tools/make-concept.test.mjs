@@ -205,10 +205,9 @@ test('am-15: maker start and review carry the brief, deliverables '
   }
   assert.match(task, /against the signed client brief/);
   for (const t of [task, start]) {
-    assert.match(t, /LATEST: Start goes to Contact/, 'the talk, tail kept');
-    assert.ok(t.length < 120_000);
+    assert.match(t, /LATEST: Start goes to Contact/);
+    assert.ok(t.includes('old '.repeat(6000)), 'the talk goes whole');
   }
-  assert.doesNotMatch(task, /(old ){5000}/, 'the old part is cut');
   const none = mk(null);
   assert.doesNotMatch(makerShared('S', none, [], 0, 'b', 'n'),
     /blue banner/);

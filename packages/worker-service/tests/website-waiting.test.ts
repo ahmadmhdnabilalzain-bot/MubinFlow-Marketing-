@@ -12,7 +12,8 @@ import { waitedFor } from "../src/order-waiting";
 const HELD = "website-visuals: waits for the creative director's review: "
   + "judging is held by the owner (4oj)";
 
-function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>) {
+function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>,
+  told: unknown[] = []) {
   const ports: WebsiteOrderPorts = { orders: async () => ["o1"],
     state: async () => state(), maySpend: async () => ({ ok: true }),
     run: async () => ({ ok: false, code: "not-connected",
@@ -21,7 +22,8 @@ function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>) {
   let t = Date.parse("2026-12-07T04:00:00Z");
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { websiteOrders: ports }, host: { run: {}, ports: {
-      notify: { put: async () => ({ ok: true }) },
+      notify: { put: async (_c: string, n: unknown) => {
+        told.push(n); return { ok: true }; } },
       store: { get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
@@ -116,5 +118,46 @@ describe("who an order waits for", () => {
     [{ step: "website-build" }, "no maker is connected", "team"],
   ] as const)("%j %s -> %s", (st, why, who) => {
     expect(waitedFor(st, why).who).toBe(who);
+  });
+});
+
+describe("a judge that asks for changes", () => {
+  const step = "website-visuals";
+  const at = (round: number) => () =>
+    ({ step: "ready-to-judge", of: step, round });
+
+  it("judges the remade picture again in the same run", async () => {
+    let round = 1, signed = false;
+    const seen: number[] = [];
+    const r = rig(() => signed ? { step: "approve" } : at(round)(), {
+      judge: async (): Promise<JobResult> => {
+        seen.push(round);
+        if (round === 1) {
+          round = 2;
+          return { ok: false, code: "not-connected", message: "remade" };
+        }
+        signed = true;
+        return { ok: true };
+      } });
+    await r.tick();
+    expect(seen).toEqual([1, 2]);
+    expect((await r.record())?.step).toBe("approve");
+  });
+
+  it("tells our team once, with both pictures and the points", async () => {
+    const told: unknown[] = [];
+    const r = rig(at(2), { judge: async () => ({ ok: false,
+      code: "not-connected", message: "still asks for changes",
+      team: { pictures: ["a.png", "b.png"],
+        points: ["show the client approval mark"] } }) }, told);
+    await r.tick();
+    await r.tick();
+    await r.tick();
+    expect(told).toEqual([expect.objectContaining({
+      to: { kind: "operator" } })]);
+    const w = (await r.record())?.waiting;
+    expect(w?.who).toBe("team");
+    expect(w?.why).toMatch(/a\.png, b\.png.*client approval mark/);
+    expect(await queuedMessages(r.rec)).toEqual([]);
   });
 });

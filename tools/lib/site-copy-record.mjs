@@ -53,6 +53,6 @@ function recordsOf(f, gates) {
 
 /** `rv`: rivalsOf(order); `gates`: this version's gate record names. */
 export const copyRecord = (order, f, rv, gates) => ({
-  outlook: outlookOf(rv).slice(0, 800),
-  attentionCase: caseOf(f).slice(0, 1200),
-  records: recordsOf(f, [...gates].sort()).slice(0, 2000) });
+  outlook: outlookOf(rv),
+  attentionCase: caseOf(f),
+  records: recordsOf(f, [...gates].sort()) });

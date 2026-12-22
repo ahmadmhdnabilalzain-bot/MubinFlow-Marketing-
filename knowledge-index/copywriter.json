@@ -800,7 +800,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ad-script-craft.md",
-   "hash":"fb7b2e75e3",
+   "hash":"0455fe1c99",
    "tags":[
    "hook","script","words","line","never","every","first","person"
   ],"sections":[
@@ -814,18 +814,18 @@
    [153,2,"7. The call to action"],
    [165,2,"8. A picture for every line"],
    [179,2,"9. Words for the ear"],
-   [196,2,"10. Delivery and length"],
-   [210,2,"11. Versions, not edits"],
-   [220,2,"12. After the tap: the booking call"],
-   [228,2,"13. UAE notes"],
-   [241,2,"Failure modes"],
-   [250,2,"Sources"]
+   [195,2,"10. Delivery and length"],
+   [209,2,"11. Versions, not edits"],
+   [219,2,"12. After the tap: the booking call"],
+   [227,2,"13. UAE notes"],
+   [240,2,"Failure modes"],
+   [249,2,"Sources"]
   ]},
   {"file":
    "ad-script-fields.md",
-   "hash":"e3ed40e57c",
+   "hash":"e1b10447b2",
    "tags":[
-   "lines","seconds","proof","place","shape","launch","lead","onscreen"
+   "lines","seconds","proof","place","shape","every","launch","lead"
   ],"sections":[
    [1,1,"Ad and video script fields"],
    [10,2,"Fields"],

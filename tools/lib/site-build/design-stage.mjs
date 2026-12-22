@@ -25,7 +25,7 @@ export async function designOf(c, plan, deps) {
   // a legal page has one plain design: no seat is paid for it
   const planOf = (page) => seatDesign({ unit: `page-${page.key}`,
     task: pageTask({ ...c, system: brief }, page),
-    check: (j) => planFaults(j, page, c.screenIds) }, deps);
+    check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
   const pages = await pool(plan.pages, 4, (page) => (page.legal
     || c.composed?.(page)
     ? { json: { hero: 'type', sections: [] }, faults: [], cost: 0 }

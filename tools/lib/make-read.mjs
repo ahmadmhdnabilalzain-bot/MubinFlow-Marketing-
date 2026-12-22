@@ -50,7 +50,7 @@ async function writeRead(w, fileName, base, deps, back) {
   if (bad.content.length + bad.shape.length > 0) {
     const first = r;
     r = await readRun(w, base, deps, [...bad.content, ...bad.shape],
-      r.text.trim().slice(0, 6000), back?.words);
+      r.text.trim(), back?.words);
     if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
     r.costUsd = (r.costUsd ?? 0) + (first.costUsd ?? 0);
     bad = readFaults(w, base, r.text);
@@ -92,7 +92,7 @@ async function reviewRead(w, order, got, base, deps) {
     extra: makeTodo('read-review') }), deps);
   if (!r.ok) return refuse([`make-run-failed: ${READ_SIGNER}: ${r.why}`]);
   if (verdictOf(r.text) === 'approved') return { signed: r };
-  return { words: r.text.trim().slice(0, 600), run: r };
+  return { words: r.text.trim(), run: r };
 }
 
 /** Writer and reviewer in turn: a read the account manager returns is
@@ -110,7 +110,7 @@ async function readSigned(w, fileName, order, base, deps) {
     spent.push(got.run, review.signed ?? review.run);
     if (review.signed) return { got, review: review.signed,
       costUsd: sum(spent) };
-    back = { words: review.words, last: got.text.slice(0, 6000) };
+    back = { words: review.words, last: got.text };
   }
   return refuse([`make-read-returned: ${READ_SIGNER} did not sign the `
     + `read after ${MAX_RUNS / 2} versions: ${back.words}`]);
@@ -153,7 +153,7 @@ async function askOpenFields(fileName, base, deps) {
       + 'of the read queued for the client');
   } catch (e) {
     console.log(`NOTE client questions not queued: ${
-      String(e.message).slice(0, 160)}`);
+      String(e.message)}`);
   }
 }
 

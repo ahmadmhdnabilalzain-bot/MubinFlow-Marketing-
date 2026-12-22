@@ -113,10 +113,15 @@ export async function wholeBand(file, box, shape = Infinity) {
   const s = await scan(file);
   const breaks = breaksOf(s);
   if (breaks.length < 2) return null;
-  const top = nearest(breaks.map((b) => b.down), box.top);
+  const feet = (top) => breaks.filter((b, i) => b.up > top + PAD
+    && !alone(breaks[i - 1], b)).map((b) => b.up);
+  // only a top with something whole under it, or a crop asked for near
+  // the foot of a screen would have none
+  const tops = breaks.map((b) => b.down).filter((t) => feet(t).length);
+  if (!tops.length) return null;
+  const top = nearest(tops, box.top);
   const want = box.top + box.height;
-  const under = breaks.filter((b, i) => b.up > top + PAD
-    && !alone(breaks[i - 1], b)).map((b) => b.up)
+  const under = feet(top)
     .sort((a, b) => Math.abs(a - want) - Math.abs(b - want));
   const cut = (foot) => {
     const [left, right] = sides(s, top, foot);

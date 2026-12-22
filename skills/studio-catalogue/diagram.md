@@ -9,14 +9,14 @@ Use for: The steps of a process as boxes shown one after another, each joined
 to the next by a line that draws and then carries moving dots. Boxes sit on a
 snake grid so a line is always one short run through a gap and never crosses a
 label. Arabic mirrors the grid and reads right to left.
-Never for: Branches, loops or merging paths (one chain of 2 to 8 steps); long
+Never for: Branches, loops or merging paths (one chain of steps); long
 sentences in a box; a map or a chart of data.
 Languages: en and ar.
 
 Properties:
 
 - `steps` (list of text {text, lang}, 1 or 2, required): One label for each
-  step, 2 to 8, same language; \n for a second line.
+  step, 2 or more, same language; \n for a second line.
 - `cols` (whole number, 1 to 4, default 2): Boxes in a row (1 for a column, 2
   for a snake).
 - `y` (number, 0 to 1, default 0.5): Vertical centre of the diagram in the

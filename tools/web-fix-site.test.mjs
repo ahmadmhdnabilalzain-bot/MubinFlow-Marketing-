@@ -185,6 +185,10 @@ test('pictures: the rules', () => {
     /lazy but sits above the fold/);
   assert.match(pictureFaults([{ ...p, top: 3000 }]).join(),
     /below the fold and loads at once/);
+  // the opening's pictures share the first screen on a desk and stand in
+  // a column on a phone: they load at once on both
+  assert.doesNotMatch(pictureFaults([{ ...p, top: 3000, opening: true }])
+    .join(), /loads at once/);
   // a picture inside a block is the block's: no source set is asked of it
   assert.deepEqual(pictureFaults([{ ...p, mount: true }]), []);
   assert.match(pictureFaults([{ ...p, mount: true, lazy: true }]).join(),

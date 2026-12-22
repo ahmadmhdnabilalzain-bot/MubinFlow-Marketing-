@@ -12,12 +12,12 @@ const Identity = z.strictObject({
 });
 
 const Id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,40}$/);
-const Pictures = z.array(MarketingFileRef).max(8);
+const Pictures = z.array(MarketingFileRef);
 
 /** A character, product or place: pictures, and an identity if trained.
  * A product's pictures are the client's own (its pixels are real). */
 const Subject = z.strictObject({
-  id: Id, name: z.string().min(1).max(120),
+  id: Id, name: z.string().min(1),
   references: Pictures, identity: Identity.optional(),
 });
 
@@ -27,7 +27,7 @@ const Subject = z.strictObject({
 const CharacterVoice = z.strictObject({
   id: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
   language: z.enum(["en", "ar"]),
-  note: z.string().min(1).max(300).optional(),
+  note: z.string().min(1).optional(),
 });
 
 /** A character: a subject that may also hold one voice. */
@@ -35,19 +35,19 @@ const Character = Subject.extend({ voice: CharacterVoice.optional() });
 
 /** Wardrobe, light, lens or grade: a fixed note and optional pictures. */
 const Look = z.strictObject({
-  id: Id, note: z.string().min(1).max(600), references: Pictures.optional(),
+  id: Id, note: z.string().min(1), references: Pictures.optional(),
 });
 
 /** The continuity sheet, version 1. */
 export const ContinuitySheet = z.strictObject({
   continuity: z.literal(1),
-  characters: z.array(Character).max(12),
-  products: z.array(Subject).max(12),
-  places: z.array(Subject).max(12),
-  wardrobe: z.array(Look).max(24),
-  light: z.array(Look).max(12),
-  lens: z.array(Look).max(12),
-  grade: z.array(Look).max(12),
+  characters: z.array(Character),
+  products: z.array(Subject),
+  places: z.array(Subject),
+  wardrobe: z.array(Look),
+  light: z.array(Look),
+  lens: z.array(Look),
+  grade: z.array(Look),
 });
 export type ContinuitySheet = z.infer<typeof ContinuitySheet>;
 export type Subject = z.infer<typeof Subject>;

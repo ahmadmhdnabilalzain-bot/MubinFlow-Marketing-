@@ -11,6 +11,7 @@ import {
 } from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const Step = z.strictObject({
   action: marketingProse(800),
@@ -26,7 +27,7 @@ const Change = z.strictObject({
 });
 
 const Identity = marketingSection({
-  sopId: text(1, 40),
+  sopId: boundedText(1, 40, "id"),
   title: text(1, 200),
   owner: MarketingAgentId,
   backup: MarketingAgentId,
@@ -51,7 +52,7 @@ export const MarketingSopBody = z.strictObject({
     told: marketingProse(400),
   }),
   toolsAndAccess: marketingProse(800),
-  steps: marketingTable(Step, { min: 7, max: 15 }),
+  steps: marketingTable(Step, { min: 1 }),
   decisionPoints: z.array(marketingProse(500)).min(1),
   qualityGate: marketingSection({
     checked: marketingProse(500),
@@ -63,7 +64,7 @@ export const MarketingSopBody = z.strictObject({
   failureModes: z.array(marketingProse(400)).min(1),
   outputsAndRecords: marketingSection({
     produced: text(1, 200),
-    storedAt: text(1, 200),
+    storedAt: boundedText(1, MARKETING_PATH_CHARS, "path"),
     logged: marketingProse(500),
     retentionMonths: z.number().int().min(1),
   }),

@@ -1,0 +1,20 @@
+/* editorial: ruled lines, one object small beside each number, the first
+   figure given the whole spread */
+.blk-figures .bk-rows{grid-template-columns:1fr;gap:0}
+.blk-figures li{background:none;border-radius:0;display:grid;gap:0 3rem;
+border-block-start:1px solid var(--ink);padding-block:2rem;
+align-items:center}
+.blk-figures .bk-pic{aspect-ratio:4/3;border-radius:var(--bk-r)}
+.blk-figures .bk-num{margin:1rem 0 0;padding:0}
+.blk-figures .bk-label{padding:.5rem 0 0}
+.blk-figures .bk-track{margin-block-start:1.25rem;grid-column:1/-1}
+.blk-figures li:first-child .bk-num{font-size:clamp(7rem,22vw,19rem)}
+@media(min-width:56rem){
+.blk-figures li{grid-template-columns:3fr 5fr 4fr}
+.blk-figures .bk-num{margin:0}
+.blk-figures li:first-child{grid-template-columns:6fr 6fr;
+grid-template-rows:auto auto}
+.blk-figures li:first-child .bk-pic{grid-row:1/3;aspect-ratio:1}
+.blk-figures li:first-child .bk-num{align-self:end}
+.blk-figures li:first-child .bk-label{align-self:start;
+font-size:clamp(1.8rem,3vw,2.75rem)}}

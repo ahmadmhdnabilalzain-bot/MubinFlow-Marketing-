@@ -4,21 +4,31 @@
 // three writers, of which one breaks a fact gate, one a stock-look gate
 // and one repeats another card; a reader that misreads one card; and a
 // ranker that scores by letter. Facts are slots, so they fit any order.
+import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
+import { contrastRatio } from './make-concept-design.mjs';
 
 const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
   idea, firstScreen, headline, lead, look, motion, sectorPattern: pattern });
 const INK = (k) => `Ink ground #${k.ink}; headline #${k.paper} on #${k.ink}`
-  + `; lead #${k.mist} on #${k.ink}; action #${k.ink} on #${k.gold}`;
+  + `; lead #${k.mist} on #${k.ink}; action #${onGold(k)} on #${k.gold}`;
+
+/** The action's words: the ink or the paper, whichever reads better. */
+const onGold = (k) => (contrastRatio(k.ink, k.gold)
+  >= contrastRatio(k.paper, k.gold) ? k.ink : k.paper);
 
 /** The colour roles of the kept palette: darkest, lightest, a mid
  * grey and the last (accent), whatever the order's colours are. */
 export function rolesOf(order) {
-  const cs = brandKept(order)?.colours ?? ['10151C', 'F4F6F8', 'AEB7C4',
+  // as a writer does from the sheet: one colour brings its ink and ground
+  const own = brandKept(order)?.colours;
+  const cs = own ? withInkAndGround(own) : ['10151C', 'F4F6F8', 'AEB7C4',
     'F7C948'];
   const by = [...cs].sort((a, b) => parseInt(a, 16) - parseInt(b, 16));
-  return { ink: by[0], paper: by.at(-1), mist: by[Math.floor(by.length
-    * 0.6)], gold: cs.at(-1) };
+  const [ink, paper] = [by[0], by.at(-1)];
+  const grey = by[Math.floor(by.length * 0.6)];
+  return { ink, paper, mist: contrastRatio(grey, ink) < 4.5 ? paper : grey,
+    gold: (own ?? cs).at(-1) };
 }
 
 const wordsOf = (o, n) => (o.sectorPatterns?.names ?? [])[n]

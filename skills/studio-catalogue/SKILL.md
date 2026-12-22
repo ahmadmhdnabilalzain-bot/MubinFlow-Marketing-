@@ -402,9 +402,9 @@ steps, by family. Open the file of the family you need.
 ### Data race
 
 - [data-bar-race](data-race.md#data-bar-race): A ranking that changes over
-  steps: up to 12 rows grow and overtake one another on a single fixed scale,
-  each row in its own slot (no two bars overlap), the step title above. Arabic
-  reads right to left, bars growing from the right.
+  steps: rows grow and overtake one another on a single fixed scale, each row
+  in its own slot (no two bars overlap), the step title above. Arabic reads
+  right to left, bars growing from the right.
 
 ### Warped type
 

@@ -69,7 +69,7 @@ const HoursSection = marketingSection({
   overrunRatio: MarketingMeasure.refine((m) => m.unit === "ratio",
     { message: "the overrun is a ratio" }),
   overrunSource: text(1, 200),
-  costToServe: marketingTable(CostRow, { min: 2, max: 2 }),
+  costToServe: marketingTable(CostRow, { min: 1 }),
   retainerMonthly: Money,
 });
 

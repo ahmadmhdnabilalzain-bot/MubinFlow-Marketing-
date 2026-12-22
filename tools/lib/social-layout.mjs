@@ -92,11 +92,17 @@ async function drawAll(t, doc, k, tmp) {
 }
 
 async function tryDoc(t, asked, k) {
+  const want = { frames: framesOf(k.w.design).length, height: k.height,
+    screens: k.screens, photo: true };
   const { doc, faults: cut } = await wholeScreens(
-    wholeCover(inStory(asked), k.w.picture), k.screens, k.languages[0])
-    .catch(() => ({ doc: asked, faults: [] }));
-  const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
-    .length, height: k.height, screens: k.screens, photo: true });
+    wholeCover(inStory(asked), k.w.picture), k.screens, k.languages[0],
+    k.height, k.languages).catch((e) => {
+    // a malformed document is told to the designer below; anything else
+    // is our fault, and never passes as a screen left uncut
+    if (!t.marketingCheckDoc(asked, want).length) throw e;
+    return { doc: asked, faults: [] };
+  });
+  const why = t.marketingCheckDoc(doc, want);
   if (!why.length) why.push(...sceneFaults(doc, k.scenes));
   if (why.length || cut.length) return { faults: [...why, ...cut] };
   const lost = unplaced(doc, framesOf(k.w.design), k.languages);
@@ -145,7 +151,8 @@ async function ask(t, k, designer) {
 
 /** Designs one piece over its picture (`art` bytes). Returns
  * { ok, files, design } or { ok: false, reasons }. */
-export async function makeLayout({ id, w, art, scenes = {}, dir, brand, business,
+export async function makeLayout({ id, w, art, scenes = {}, dir, brand,
+  business,
   brief, designer }) {
   const t = await import(T);
   const artFile = path.join(dir, `${id}-art.png`);
@@ -158,7 +165,8 @@ export async function makeLayout({ id, w, art, scenes = {}, dir, brand, business
     return [i, sceneFile(dir, id, +i)];
   }));
   const shape = w.design.shape ?? '4:5';
-  const k = { id, w, dir, brand, business, brief, shape, art: artFile, scenes: own,
+  const k = { id, w, dir, brand, business, brief, shape, art: artFile,
+    scenes: own,
     languages: languagesOf(brief),
     height: HEIGHTS[shape], screens: await Promise.all(
       screensOf(brand).map(async (s) => ({ ...s,

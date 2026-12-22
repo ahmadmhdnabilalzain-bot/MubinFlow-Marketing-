@@ -61,7 +61,7 @@ const Limits = marketingSection({
 
 /** The body of a website brief, one key per template section. */
 export const MarketingWebsiteBriefBody = z.strictObject({
-  goals: marketingTable(Goal, { min: 1, max: 3 }),
+  goals: marketingTable(Goal, { min: 1 }),
   pages: marketingTable(Page, { min: 1 }),
   audienceAndProof: marketingSection({
     audiences: marketingTable(Audience, { min: 1 }),

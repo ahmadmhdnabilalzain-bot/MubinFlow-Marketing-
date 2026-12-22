@@ -2,6 +2,7 @@
 // text pair checked for contrast in code, and one type and space scale
 // for both scripts. The seat chooses within these; it cannot make a
 // pair that fails.
+import { withInkAndGround } from '../brand-pair.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 const hex = (c) => `#${String(c).replace('#', '')}`;
 const rgb = (c) => [0, 2, 4].map((i) => parseInt(c.slice(1 + i, 3 + i),
@@ -32,10 +33,23 @@ function readable(colour, grounds, ink) {
   return ink;
 }
 
+/** An accent the words on it can be read on: the client's colour, else
+ * stepped away from those words only as far as it needs. */
+function fill(colour, words, away) {
+  for (let t = 0; t <= 0.5; t += 0.05) {
+    const c = mix(colour, away, t);
+    if (contrast(c, words) >= 4.6) return c;
+  }
+  return colour;
+}
+
 /** { bg, raised, ink, muted, line, accent, accentInk, glow, ground }. */
 export function themeOf(palette, choice = {}) {
   const all = list(palette).map(hex).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
-  const pool = all.length >= 2 ? all : ['#10151c', '#f4f6f8', '#f7c948'];
+  // one colour: its own ink and ground, never a stranger's palette
+  const own = all.length === 1
+    ? withInkAndGround([all[0].slice(1)]).map((c) => `#${c}`) : all;
+  const pool = own.length >= 2 ? own : ['#10151c', '#f4f6f8', '#f7c948'];
   const byLum = [...pool].sort((a, b) => luminance(a) - luminance(b));
   const dark = choice.ground !== 'light';
   const bg = dark ? byLum[0] : byLum.at(-1);
@@ -43,9 +57,12 @@ export function themeOf(palette, choice = {}) {
   const raised = mix(bg, ink, 0.07);
   const asked = choice.accent && all.map((c) => c.toLowerCase())
     .includes(hex(choice.accent).toLowerCase()) ? hex(choice.accent) : null;
-  const accent = asked ?? [...pool].sort((a, b) => chroma(b) - chroma(a))[0];
-  const accentInk = contrast(bg, accent) >= contrast(ink, accent) ? bg : ink;
+  const picked = asked ?? (all.length === 1 ? all[0] : null)
+    ?? [...pool].sort((a, b) => chroma(b) - chroma(a))[0];
+  const accentInk = contrast(bg, picked) >= contrast(ink, picked) ? bg : ink;
+  const accent = fill(picked, accentInk, accentInk === bg ? ink : bg);
   return { bg, raised, ink, accent, accentInk,
+    accentText: readable(accent, [bg, raised], ink),
     muted: readable(mix(ink, bg, 0.35), [bg, raised], ink),
     line: mix(bg, ink, 0.18), glow: mix(bg, accent, 0.35),
     ground: dark ? 'dark' : 'light' };

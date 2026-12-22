@@ -4,6 +4,7 @@ import { expect } from "vitest";
 import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { decide } from "./decide";
+import { standInFloor } from "./floor-stand";
 import type { Road } from "./road";
 
 /** The orchestrator again and again until a walk runs nothing. */
@@ -64,7 +65,13 @@ export async function answerOwner(r: Road) {
           artifact: st.artifact, version: st.version,
           ...(st.key ? { key: st.key } : {}) } : null;
     if (!x) { out.push(`not for the owner: ${name(st)}`); continue; }
-    const a: any = await decide(r.w, d, r.session, r.waiting, x);
+    let a: any = await decide(r.w, d, r.session, r.waiting, x);
+    // refused until the floor has passed it; then judged and asked again
+    if (!a.ok && /floor of the whole list/.test(a.message ?? "")
+      && await standInFloor(r.w, r.client, st)) {
+      r.floored.push(name(st));
+      a = await decide(r.w, d, r.session, r.waiting, x);
+    }
     expect(a, `${x.kind} ${name(st)}: ${a.message}`).toMatchObject({
       ok: true });
     out.push(`${x.kind} ${st.artifact} v${st.version}`);

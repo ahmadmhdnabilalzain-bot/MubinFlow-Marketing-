@@ -1,7 +1,10 @@
-// `screens <order.json> --assets <assets.json>`: records the product
-// screens in a list on the order as `screenAssets`, so the card sheet,
+// `screens <order.json> --assets <assets.json> [--captured <date>
+// --source <text> --allowed-by <line>]`: records the product screens in a
+// list on the order as `screenAssets` (with the flags, also as captures the
+// agency made, `agencyCaptures`), so the card sheet,
 // the expansion and the build find them. The signed intake is never
 // written. No model call. Logged in the job's history like `material`.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
@@ -49,9 +52,30 @@ export function assetFaults(rows, live, root = process.cwd()) {
 
 function readList(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
-    return { why: `screens: no readable list: ${e.message.slice(0, 100)}` };
+    return { why: `screens: no readable list: ${e.message}` };
   }
 }
+
+const PERMISSION = /^(LEDGER \d[a-z]+\b|client: \S)/;
+
+/** The capture facts of the flags, {} when none is given, or why they
+ * cannot stand: all three, or none. */
+function captureFacts(opts) {
+  const facts = { source: opts.source, date: opts.captured,
+    allowedBy: opts['allowed-by'] };
+  if (Object.values(facts).every((v) => v === undefined)) return {};
+  const whole = /^\d{4}-\d{2}-\d{2}$/.test(String(facts.date))
+    && typeof facts.source === 'string'
+    && PERMISSION.test(String(facts.allowedBy));
+  return whole ? { facts } : { why: 'screens: captures need --captured '
+    + '<YYYY-MM-DD>, --source <text> and --allowed-by "LEDGER <id>" or '
+    + '"client: <line>"' };
+}
+
+/** What the order keeps of screens the agency captured. */
+const capturesOf = (rows, facts) => rows.map(({ file }) => ({ file,
+  sha256: crypto.createHash('sha256').update(fs.readFileSync(file))
+    .digest('hex'), ...facts }));
 
 export async function screensCommand(file, opts, deps) {
   if (typeof opts.assets !== 'string') {
@@ -61,10 +85,16 @@ export async function screensCommand(file, opts, deps) {
   if (rows?.why) return refuse([rows.why]);
   const order = deps.read(file);
   const why = assetFaults(rows, suiteRecordOf(order)?.live ?? []);
+  const captured = captureFacts(opts);
+  if (captured.why) why.push(captured.why);
   if (why.length > 0) return refuse(why);
-  const next = rows.map(({ id, product, file: f }) => ({ id, product,
-    file: path.relative(process.cwd(), path.resolve(f)) }));
-  if (JSON.stringify(order.screenAssets) === JSON.stringify(next)) {
+  const next = rows.map(({ id, product, file: f, demo }) => ({ id, product,
+    file: path.relative(process.cwd(), path.resolve(f)),
+    ...(demo === true ? { demo } : {}) }));
+  const kept = captured.facts && { agencyCaptures:
+    capturesOf(next, captured.facts) };
+  const after = { ...order, screenAssets: next, ...kept };
+  if (JSON.stringify(order) === JSON.stringify(after)) {
     console.log('SCREENS unchanged: the order already records them');
     return undefined;
   }
@@ -73,7 +103,7 @@ export async function screensCommand(file, opts, deps) {
     await logEvent(w, { kind: 'agent', id: 'lead' }, 'order-file',
       undefined, 'screens-assets', `${next.length} product screens `
       + 'recorded on the order');
-    deps.write(file, { ...order, screenAssets: next });
+    deps.write(file, after);
   } finally { await w.close(); }
   console.log(`SCREENS ${next.length}: ${next.map((a) => a.id).join(', ')}`);
   return undefined;

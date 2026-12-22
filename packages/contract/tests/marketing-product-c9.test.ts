@@ -157,7 +157,7 @@ describe("client request", () => {
   checkRecord("client-request", MarketingClientRequest, [
     ["the operator as author", "by.role", "operator", "by"],
     ["no words", "wordsData", undefined],
-    ["more than 2,000 characters", "wordsData", "x".repeat(2001)],
+    ["a runaway text", "wordsData", "x".repeat(100_001)],
     ["words with a control character", "wordsData", "a\u0007b"],
     ["an id in capitals", "id", "0A0B0C0D-0000-4000-8000-00000000000A"],
     ["no time", "at", undefined],

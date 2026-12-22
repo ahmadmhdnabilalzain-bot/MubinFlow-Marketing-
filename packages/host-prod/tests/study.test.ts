@@ -1,19 +1,37 @@
 import { describe, expect, it } from "vitest";
+import { marketingFixture } from "@payroll/marketing/marketing";
 import { serviceJobs } from "../src";
 import { CLIENT, freshDb, host } from "./kit";
 
 describe("the trend watch and the rivals' study", () => {
+  const runs = async (db: Awaited<ReturnType<typeof freshDb>>) =>
+    (await db.query("select payload from queue_units where "
+      + "kind = 'agent-run'")).rows;
+
+  it("queues nothing for a client with no services stored", async () => {
+    const db = await freshDb();
+    const h = await host(db);
+    const a: any = await serviceJobs(h).startTrendWatch(CLIENT,
+      "2026-12-07");
+    expect(a).toMatchObject({ ok: true,
+      note: "gap: no order for 2026-12-07-1d yet" });
+    expect(await runs(db)).toHaveLength(0);
+    await h.close();
+  });
   it("queues the week's trend watch once, as an agent run", async () => {
     const db = await freshDb();
     const h = await host(db);
+    const scope = { ...marketingFixture("scope") as object,
+      client: CLIENT, period: "2026-12-07-1d" };
+    const made = await h.ports.store.create(CLIENT, "scope", scope as never);
+    expect(made, JSON.stringify(made)).toMatchObject({ ok: true });
     const j = serviceJobs(h);
     const a: any = await j.startTrendWatch(CLIENT, "2026-12-07");
     const b: any = await j.startTrendWatch(CLIENT, "2026-12-07");
     expect(a.ok && b.ok).toBe(true);
-    const r = await db.query("select payload from queue_units where "
-      + "kind = 'agent-run'");
-    expect(r.rows).toHaveLength(1);
-    const task = (r.rows[0]!.payload as any).task;
+    const rows = await runs(db);
+    expect(rows).toHaveLength(1);
+    const task = (rows[0]!.payload as any).task;
     expect(task).toMatchObject({ agent: "trend-analyst",
       artifact: "trend-watch", period: "2026-12-07-1d" });
     await h.close();

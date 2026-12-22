@@ -249,7 +249,7 @@ export function confirmReadBack(order, typed, by, isWord, now = new Date()) {
       + 'made again first'] };
   }
   return { order: { ...order, readBack: { ...r, status: 'confirmed',
-    confirmedBy: String(by ?? order.client).slice(0, 80), confirmedAt:
+    confirmedBy: String(by ?? order.client), confirmedAt:
     now.toISOString(), confirmedIn: r.lang, typed: String(typed).trim()
       .slice(0, 40) } } };
 }

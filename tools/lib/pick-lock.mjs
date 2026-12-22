@@ -7,6 +7,7 @@
 // same checks and the same keep as the owner's pick (visual-flow-moves
 // `pick`), by the client; never before.
 import { signedWithSite } from './site-approval.mjs';
+import { buildOf, buildRecordOf, versionFaults } from './build-folder.mjs';
 import fs from 'node:fs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
@@ -66,28 +67,65 @@ export function takeLockedPick(file, rec, now) {
   return { status: 'taken' };
 }
 
+/** The exact build the client approved: the launch puts up no other. */
+function approvedBuild(order, file, { version, at }) {
+  const build = buildOf(order, file);
+  if (!build || versionFaults(order, version).length > 0) return {};
+  // a build finished after the approval was never seen by the client
+  const finished = buildRecordOf(order).rec.finished;
+  if (Date.parse(finished) > Date.parse(at)) return {};
+  return { stamp: buildRecordOf(order).stamp, sha256: build.sha256 };
+}
+
 /** The client's final approval and hand-over choice reach the order
  * file (WL-10): `approved` from the job's approval record, `hosting`
  * from its hosting record unless it says "no host yet" (that order
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
+/** The client's host access, as a pointer and an account: given,
+ * replaced or removed on their page. No record leaves the order. */
+function joinAccess(next, access) {
+  if (!access) return;
+  if (access.secretRef) {
+    next.hostAccess = { ref: access.secretRef,
+      accountId: access.accountId };
+  } else delete next.hostAccess;
+}
+
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const next = acts.approval && !order.approved
-    ? { ...signedWithSite(order, acts.approval) } : { ...order };
-  if (acts.approval && !order.approved) {
-    next.approved = { by: acts.approval.approvedBy?.name,
-      at: acts.approval.at, version: acts.approval.version };
-  }
+  // a later version's approval replaces the earlier one
+  const fresh = acts.approval && (!order.approved
+    || acts.approval.version > order.approved.version);
+  const next = fresh ? { ...signedWithSite(order, acts.approval) }
+    : { ...order };
+  if (fresh) next.approved = { by: acts.approval.approvedBy?.name,
+    at: acts.approval.at, version: acts.approval.version,
+    ...approvedBuild(order, file, acts.approval) };
   const h = acts.hosting;
   if (h && h.host !== 'none-yet' && !order.hosting) {
     next.hosting = { host: h.host, registrar: h.registrar,
-      dnsHolder: h.dnsHolder };
+      dnsHolder: h.dnsHolder,
+      ...(h.domain ? { domain: h.domain } : {}) };
   }
-  if (next.approved === order.approved
-    && next.hosting === order.hosting) return false;
+  joinAccess(next, acts.access);
+  if (next.approved === order.approved && next.hosting === order.hosting
+    && JSON.stringify(next.hostAccess)
+      === JSON.stringify(order.hostAccess)) return false;
   writeAtomic(file, JSON.stringify(next, null, 2) + '\n');
   return true;
+}
+
+/** Where the client's domain stands, filed for their page; a reading
+ * that changed nothing writes nothing. */
+async function keepDomain(store, client, record) {
+  const had = await store.get(client, 'job-launch-domain',
+    record.jobNumber);
+  if (!had.ok) return store.create(client, 'job-launch-domain', record);
+  if (Object.keys(record).every((k) => had.record[k] === record[k])) {
+    return had;
+  }
+  return store.replace(client, 'job-launch-domain', record, had.version);
 }
 
 /** The pick and adjustment records of a store, for the order port:
@@ -105,9 +143,12 @@ export const storePicks = (store, now) => ({
     const h = await store.get(client, 'job-hosting', jobNumber);
     const top = a.ok ? a.records.map((x) => x.record)
       .sort((x, y) => y.version - x.version)[0] : undefined;
+    const x = await store.get(client, 'job-host-access', jobNumber);
     return { approval: top ?? null,
-      hosting: h.ok ? h.record : null };
+      hosting: h.ok ? h.record : null, access: x.ok ? x.record : null };
   },
+  report: (client, jobNumber, view) => keepDomain(store, client,
+    { client, jobNumber, ...view }),
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',
       (r) => r.jobNumber === jobNumber);

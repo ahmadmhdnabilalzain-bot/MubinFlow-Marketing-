@@ -72,7 +72,9 @@ export function seedOrder(out, given = {}) {
   const doc = w('concept.json', { body: { landingConcepts: [CONCEPT_] } });
   const rec = (artifact, kind = 'make') => ({ artifact, kind, done: true,
     role: 'stand-in', orderFileVersion: 1 });
-  const signed = ['website-concept',
+  // the council's record the concept stands on, then the steps already
+  // signed (the brief is made and signed by the flow, with the site docs)
+  const signed = ['council-record', 'website-concept',
     'website-concept-pictures', 'website-visuals', 'website-design',
     'website-motion-choice', 'brand-guidelines'];
   const order = { client: ME.client, sector: 'food-drink',
@@ -88,8 +90,7 @@ export function seedOrder(out, given = {}) {
     motion: { motion: 'static' }, picks: [{ pick: 'c1' }], signed,
     records: [rec('council-record'),
       { ...rec('website-concept'), files: [doc] }, rec('concept-preview'),
-      ...signed.filter((s) => s !== 'website-concept').map((s) =>
-        rec(s))] };
+      ...signed.slice(2).map((s) => rec(s))] };
   const file = w('order.json', order);
   makeSiteDocs(file, path.join(out, 'jobs'), order.jobNumber);
   return file;

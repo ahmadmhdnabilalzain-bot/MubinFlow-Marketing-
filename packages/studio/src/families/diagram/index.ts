@@ -33,9 +33,6 @@ interface Props {
 }
 
 const MIN_STEPS = 2;
-const MAX_STEPS = 8;
-const MAX_LABEL = 30;
-const MAX_LINES = 3;
 const PAD = 22;
 /** A box is solid from its first frames, so a label is never read
  * over a half-faded box: the pop is mostly the scale. */
@@ -132,17 +129,14 @@ export function problems(
 ): string[] {
   const out: string[] = [];
   const n = pr.steps.length;
-  if (n < MIN_STEPS || n > MAX_STEPS) {
-    out.push(`property "steps": a flow takes ${MIN_STEPS} to `
-      + `${MAX_STEPS} steps, not ${n}`);
+  // How many steps and letters fit is judged on the drawn frame by the
+  // measuring pass, not guessed here (4za).
+  if (n < MIN_STEPS) {
+    out.push(`property "steps": a flow takes ${MIN_STEPS} steps or more, `
+      + `not ${n}`);
   }
   if (new Set(pr.steps.map((s) => s.lang)).size > 1) {
     out.push('property "steps": mix no languages in one diagram');
-  }
-  if (pr.steps.some((s) => s.text.length > MAX_LABEL
-    || linesOf(s.text).length > MAX_LINES)) {
-    out.push(`property "steps": a step is at most ${MAX_LABEL} letters `
-      + `and ${MAX_LINES} lines so it fits its box`);
   }
   if (n >= MIN_STEPS) out.push(...crowded(placeOf(pr, env)));
   if (endOf(timing(pr), n) >= env.clipFrames) {
@@ -162,7 +156,7 @@ export const flowDiagram = defineComponent<Props>({
       + 'moving dots. Boxes sit on a snake grid so a line is always one '
       + 'short run through a gap and never crosses a label. Arabic '
       + 'mirrors the grid and reads right to left.',
-    notFor: 'Branches, loops or merging paths (one chain of 2 to 8 '
+    notFor: 'Branches, loops or merging paths (one chain of '
       + 'steps); long sentences in a box; a map or a chart of data.',
     languages: ['en', 'ar'],
     example: {
@@ -174,8 +168,8 @@ export const flowDiagram = defineComponent<Props>({
     },
   },
   props: [
-    p.texts('steps', `One label for each step, ${MIN_STEPS} to `
-      + `${MAX_STEPS}, same language; \\n for a second line.`),
+    p.texts('steps', `One label for each step, ${MIN_STEPS} or `
+      + `more, same language; \\n for a second line.`),
     p.int('cols', 'Boxes in a row (1 for a column, 2 for a snake).',
       { def: 2, min: 1, max: 4 }),
     p.num('y', 'Vertical centre of the diagram in the safe zone, 0 to 1.',

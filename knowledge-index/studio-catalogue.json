@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"aa57e95ab1",
+   "hash":"1d5438a0a0",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -35,8 +35,7 @@
    [480,3,"Flow diagram"],
    [488,3,"Track pin"],
    [495,3,"Layers made for the order"],
-   [516,3,"Story films"],
-   [536,3,"Reel summary"]
+   [516,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -64,7 +63,7 @@
   ]},
   {"file":
    "data-race.md",
-   "hash":"ad73c38922",
+   "hash":"dc20f25d6c",
    "tags":[
    "text","default","colour","numbers","lang","steps","whole","frames"
   ],"sections":[
@@ -73,7 +72,7 @@
   ]},
   {"file":
    "diagram.md",
-   "hash":"c2b5e7ae2f",
+   "hash":"f5031f064b",
    "tags":[
    "default","colour","number","line","text","lang","whole","frames"
   ],"sections":[
@@ -276,7 +275,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"556a2c1a7f",
+   "hash":"9ac98a127b",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
@@ -299,31 +298,6 @@
    [171,3,"made"],
    [186,3,"Steps of a motion (optional keys of motion, beside the …"],
    [229,3,"The script of a spoken reel or story (optional key adSc…"]
-  ]},
-  {"file":
-   "story-2.md",
-   "hash":"1c20f41c74",
-   "tags":[
-   "text","colour","default","rrggbb","accent","brand","lang","time"
-  ],"sections":[
-   [1,1,"Studio catalogue: Story films (part 2)"],
-   [6,2,"story-clock"],
-   [42,2,"story-end"]
-  ]},
-  {"file":
-   "story.md",
-   "hash":"f59bd9c2ff",
-   "tags":[
-   "text","colour","default","lang","rrggbb","accent","required",
-   "example"
-  ],"sections":[
-   [1,1,"Studio catalogue: Story films"],
-   [6,2,"story-backdrop"],
-   [36,2,"story-words"],
-   [76,2,"story-chat"],
-   [126,2,"story-alerts"],
-   [175,2,"story-record"],
-   [230,2,"story-pile"]
   ]},
   {"file":
    "stylise.md",
@@ -357,15 +331,15 @@
   ]},
   {"file":
    "type-in-motion-2.md",
-   "hash":"8d0fae2463",
+   "hash":"e17ff228cc",
    "tags":[
    "default","text","number","words","colour","frames","lang","none"
   ],"sections":[
    [1,1,"Studio catalogue: Type in motion (part 2)"],
    [6,2,"bilingual-pair"],
-   [56,2,"caption"],
-   [125,2,"fact-list"],
-   [194,2,"text-mask"]
+   [55,2,"caption"],
+   [124,2,"fact-list"],
+   [193,2,"text-mask"]
   ]},
   {"file":
    "type-in-motion-3.md",

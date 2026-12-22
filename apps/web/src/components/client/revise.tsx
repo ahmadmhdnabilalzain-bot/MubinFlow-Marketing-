@@ -7,6 +7,8 @@ import { askRevision } from "../../app/client/actions";
 import type { RevisionView } from "../../server/data/revisions";
 import { Button } from "../ui/button";
 import { Area } from "./form";
+import { WordGuard }
+  from "./word-guard";
 
 const QUICK = ["femaleVoice", "maleVoice", "music", "colour", "words",
   "cut"] as const;
@@ -48,8 +50,10 @@ export async function Revise({ view, post, action, to }: {
             <input type="radio" name="quick" value={q} />{t(`q.${q}`)}
           </label>)}
         </fieldset>
-        <Area name="comment" maxLength={1500} aria-label={t("box")}
-          placeholder={t("boxHint")} />
+        <WordGuard kind="change">
+          <Area name="comment" aria-label={t("box")}
+            placeholder={t("boxHint")} />
+        </WordGuard>
         <Button type="submit" variant="outline">{t("sendMinor")}</Button>
       </form> : <p className="px-3 text-sm text-ink-2">{t("minorUsed")}
       </p>}
@@ -63,8 +67,10 @@ export async function Revise({ view, post, action, to }: {
             of: left.pieces })}</span></summary>
       {left.full > 0 ? <form action={askRevision} className="grid gap-2">
         {hidden}<input type="hidden" name="kind" value="full" />
-        <Area name="comment" required maxLength={1500}
-          aria-label={t("fullBox")} placeholder={t("fullHint")} />
+        <WordGuard kind="change">
+          <Area name="comment" required
+            aria-label={t("fullBox")} placeholder={t("fullHint")} />
+        </WordGuard>
         <Button type="submit" variant="outline">{t("sendFull")}</Button>
       </form> : <p className="px-3 text-sm text-ink-2">{t("fullUsed")}</p>}
     </details>

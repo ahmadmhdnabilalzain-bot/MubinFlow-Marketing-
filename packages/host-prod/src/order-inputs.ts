@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ProdHost } from "./build";
+import { writeAtomic } from "./runner-orders";
 
 const BRIEF = "client-brief";
 
@@ -13,6 +14,52 @@ export function keepSignedIntake(dir: string, bytes: Uint8Array): string {
   const file = path.join(dir, "signed-intake.json");
   fs.writeFileSync(file, bytes);
   return file;
+}
+
+/** The file these bytes are kept in: the upload's name, or the name
+ * with a number where another upload already holds it. */
+function placeFor(dir: string, name: string, bytes: Uint8Array): string {
+  const ext = path.extname(name);
+  const stem = name.slice(0, name.length - ext.length);
+  for (let n = 1; ; n += 1) {
+    const at = path.join(dir, n === 1 ? name : `${stem}-${n}${ext}`);
+    if (!fs.existsSync(at) || fs.readFileSync(at).equals(bytes)) return at;
+  }
+}
+
+/** The client's own files (the logo above all) written where the flow
+ * looks for them, `uploads/` beside the signed intake, each under its
+ * own name only (two of one name are both kept). A file the store cannot
+ * give is named, not skipped silently: the build refuses an order whose
+ * named logo is missing. */
+export async function keepUploads(h: ProdHost, client: string,
+  signed: string): Promise<void> {
+  const { uploads = [] } = JSON.parse(fs.readFileSync(signed, "utf8")) as
+    { uploads?: { name: string; ref: string }[] };
+  const dir = path.join(path.dirname(signed), "uploads");
+  for (const u of uploads) {
+    const name = path.basename(u.name);
+    if (name.startsWith(".")) continue;
+    const got = await h.ports.files.read(client, u.ref);
+    if (!got.ok) {
+      console.warn(`upload ${name}: ${got.message}`);
+      continue;
+    }
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(placeFor(dir, name, got.bytes), got.bytes);
+  }
+}
+
+/** A client's uploads folder is their order's brand folder, empty or
+ * not, so the host's shared folder is never searched for their mark. A
+ * folder already named stays. */
+export function brandOnOrder(orderFile: string): void {
+  const dir = path.join(path.dirname(orderFile), "uploads");
+  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
+    { brandDir?: string };
+  if (order.brandDir) return;
+  writeAtomic(orderFile, `${JSON.stringify({ ...order,
+    brandDir: dir }, null, 2)}\n`);
 }
 
 /** The newest version of the job's brief the client approved. */
@@ -37,7 +84,7 @@ export async function briefOnOrder(h: ProdHost, client: string,
   const file = path.join(path.dirname(orderFile), "docs", `${BRIEF}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order, records:
+  writeAtomic(orderFile, `${JSON.stringify({ ...order, records:
     [...records, { artifact: BRIEF, files: [file] }] }, null, 2)}\n`);
 }
 
@@ -51,6 +98,6 @@ export async function namesOnOrder(h: ProdHost, client: string,
   const a = await h.ports.store.get(client, "signup-account", client);
   if (order.names || !a.ok) return;
   const business = a.record.business;
-  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order,
+  writeAtomic(orderFile, `${JSON.stringify({ ...order,
     names: { en: business, ar: business } }, null, 2)}\n`);
 }

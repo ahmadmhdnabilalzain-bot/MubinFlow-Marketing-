@@ -39,7 +39,7 @@ export const MarketingVisualAsset = z.strictObject({
   size: text(1, 80),
   format: text(1, 40),
   alt: text(1, 200),
-  checks: z.array(text(1, 200)).min(2),
+  checks: z.array(text(1, 200)).min(1),
   licence: text(1, 200),
   ...marketingPictureWords,
 });
@@ -56,7 +56,7 @@ const Placement = z.strictObject({
   page: MarketingStepId,
   slot: text(1, 120),
   assets: z.array(MarketingStepId).min(1),
-  movingElements: z.number().int().min(0).max(20),
+  movingElements: z.number().int().min(0),
 });
 
 const PromptReview = z.strictObject({

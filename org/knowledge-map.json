@@ -2878,6 +2878,14 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4zr:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -6054,22 +6062,6 @@
     "website"
    ],
    "byName": true
-  },
-  {
-   "match": [
-    "skills/business-kit-designer/playbooks/make-social",
-    "-and-whatsapp-kit.md"
-   ],
-   "services": [
-    "logo-and-identity"
-   ],
-   "byName": true,
-   "in": {
-    "logo-and-identity": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
   },
   {
    "match": [
@@ -12871,6 +12863,67 @@
    "match": "skills/generation-specialist/SKILL.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/business-kit-designer/playbooks/make-social",
+    "-and-whatsapp-kit.md"
+   ],
+   "services": [
+    "logo-and-identity",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "logo-and-identity": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/uae.md",
+   "services": "all",
+   "segment": "rules"
+  },
+  {
+   "match": [
+    "skills/creative-director/frameworks/imagery-motion",
+    ".md"
+   ],
+   "services": "all",
+   "segment": "taste"
+  },
+  {
+   "match": [
+    "skills/social-media-manager/frameworks/bilingual-p",
+    "osting.md"
+   ],
+   "services": [
+    "social-content"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "rules"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/social-media-manager/library/m6/sector-appr",
+    "ovals.md"
+   ],
+   "services": [
+    "social-content"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "rules"
+    }
+   }
   }
  ]
 }

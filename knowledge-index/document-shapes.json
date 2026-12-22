@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"16a7d4aa7f",
+   "hash":"84ee0ce6a0",
    "tags":[
-   "artifact","body","list","submits","document","headings","json",
-   "write"
+   "artifact","body","list","submits","write","document","headings",
+   "json"
   ],"sections":[
    [9,1,"Document shapes"],
    [22,2,"How to use one"]

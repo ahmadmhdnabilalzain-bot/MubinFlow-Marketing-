@@ -2,6 +2,7 @@
 // client (their own e-mail and orders) or for a visitor (an e-mail they
 // give), routed by its topic to the senior agent for the matter
 // (LEDGER 4rd). The page and the API call this one function.
+import { tooLong } from "@payroll/marketing-client-api/limits";
 import type { MarketingSupportTopic } from "@payroll/contract";
 import { marketingFileSupport } from "@payroll/marketing/marketing";
 import { kit } from "../host";
@@ -34,6 +35,9 @@ export async function fileSupport(seat: Seat | null, client: string | null,
   i: SupportIn): Promise<Result<{ ref: string }>> {
   const topic = SUPPORT_TOPICS.find((t) => t === i.topic);
   if (!topic) return no("bad-input", "choose what this is about");
+  if (tooLong(i.message, "support")) {
+    return no("too-long", "shorten the words and send them again");
+  }
   let email = (i.email ?? "").trim().toLowerCase();
   let order = i.order?.trim() || undefined;
   if (seat && client) {

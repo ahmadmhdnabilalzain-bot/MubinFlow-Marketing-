@@ -6,6 +6,8 @@
 import { z } from "zod";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { boundedData } from "./marketing-product-ids";
+import { MARKETING_URL_CHARS } from "./marketing-bounds";
 
 /** The bounds of a survey: data, so that they can change. */
 export const MARKETING_SURVEY_LIMITS = {
@@ -71,14 +73,17 @@ export const MarketingSiteReading = z.strictObject({
   headings: z.array(z.strictObject({ level: z.number().int().min(1)
     .max(6), text: marketingData(160) })).max(40),
   words: count,
+  // bound: security: the list comes from a page outside
   links: z.array(MarketingPageLink).max(120),
   forms: count,
   canonical: address.nullable(),
   /** Logo hints the cheap read found (LEDGER 4lz-a). Absent: the viewer
    * did not look; empty: it looked and found none. */
   logos: z.array(z.strictObject({ address, hint: z.enum(
+    // bound: security: the list comes from a page outside
     MARKETING_LOGO_HINTS) })).max(10).optional(),
   hreflang: z.array(z.strictObject({ language: marketingData(12),
+    // bound: security: the list comes from a page outside
     address })).max(20),
 });
 export type MarketingSiteReading = z.infer<typeof MarketingSiteReading>;
@@ -97,6 +102,7 @@ export const MarketingSiteSurvey = z.strictObject({
   total: count,
   read: count,
   bound: count,
+  // bound: security: the list comes from a page outside
   languages: z.array(marketingData(12)).max(12),
   byKind: z.array(MarketingCoverageRow).max(7),
 });
@@ -113,7 +119,7 @@ export const MarketingLinkedAccount = z.strictObject({
   client: MarketingClientId,
   kind: MarketingAccountKind,
   platform: marketingData(40),
-  handle: marketingData(120).nullable(),
+  handle: boundedData(120, "id").nullable(),
   address,
   foundOn: address,
   place: z.enum(["header", "footer"]),
@@ -153,8 +159,10 @@ export const MarketingProfileReading = z.strictObject({
   name: marketingData(160, 0),
   bio: marketingData(400, 0),
   counts: z.array(z.strictObject({ what: marketingData(40),
+    // bound: security: the list comes from a page outside
     value: count })).max(6),
   latest: z.array(z.strictObject({ kind: marketingData(30),
+    // bound: security: the list comes from a page outside
     date: marketingData(10, 0), address })).max(12),
   linkInBio: address.nullable(),
 });
@@ -168,7 +176,8 @@ export const MarketingSiteSurveyInput = z.strictObject({
     "plan"]),
   kind: MarketingPageKind.optional(),
   language: marketingData(12).optional(),
-  address: z.string().min(8).max(2000).optional(),
+  // bound: url
+  address: z.string().min(8).max(MARKETING_URL_CHARS).optional(),
 });
 export type MarketingSiteSurveyInput =
   z.infer<typeof MarketingSiteSurveyInput>;
@@ -179,8 +188,10 @@ export type MarketingSiteSurveyInput =
 export const MarketingPageRead = MarketingSiteReading
   .omit({ client: true, readAt: true }).extend({
     wall: z.boolean(),
+    // bound: security: the list comes from a page outside
     dates: z.array(marketingData(30)).max(30),
     posts: z.array(z.strictObject({ address, date: marketingData(30, 0) }))
+      // bound: security: the list comes from a page outside
       .max(30),
   });
 export type MarketingPageRead = z.infer<typeof MarketingPageRead>;

@@ -19,7 +19,7 @@ import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
-import { withUsage, setCap, ORDER_ID, writeOrderId }
+import { withUsage, ORDER_ID, writeOrderId }
   from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { attachFile, filesText } from './social-motion-files.mjs';
@@ -28,7 +28,7 @@ import { requiredScriptReasons }
 import { carryRetrieved, fileSheet, missingReasons, pictureReasons }
   from './plan-trace-seams.mjs';
 import { picturePromptFaults } from './plan-picture.mjs';
-import { designReasons, finishPost }
+import { designerNotes, designReasons, finishPost }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
@@ -77,7 +77,7 @@ const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
 export function socialSeams({ agents: given, briefOf: plainBrief, base,
-  platform, job, jobsRoot, capUsd = 3, spend, catalogue, motion = REAL,
+  platform, job, jobsRoot, spend, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
@@ -100,7 +100,6 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     return more ? `${catalogue ?? ''}${more}` : catalogue;
   };
   const door = async (step, role, c, o, fn) => {
-    setCap(jobDir(jobsRoot, jobOf(o)), capUsd);
     if (ORDER_ID.test(o)) {
       writeOrderId(jobDir(jobsRoot, jobOf(o)), o, 'social-content');
     }
@@ -136,7 +135,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     business: (await briefOf(c, o)).business });
   const sceneDoor = async (c, o, w, cover, keepIt) => sceneSet({ w, cover,
     who: await whoOf(c, o), keep: keepIt, edit: (peopleDoor ?? falDoor({
-      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)), capUsd })).edit });
+      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)) })).edit });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
@@ -144,7 +143,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
     make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
-      : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))), people: !!w.design?.people,
+      : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))),
+    people: !!w.design?.people,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
       dir: jobDir(jobsRoot, jobOf(o)) }),
@@ -283,7 +283,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
   const realPorts = async (c, o, d) => (await import(
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
-    dir: d, via: 'loop', capUsd,
+    dir: d, via: 'loop',
     brief: { ...await briefOf(c, o), order: o } });
   const filmOf = async (c, o, id, w, plate) => makeFilm({ w, id,
     mp: motion, plate: plate ?? platePng(c, o, id), dir: dir(c, o),
@@ -406,7 +406,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         if (p.request && DESIGNED.has(cur.kind)) cur.answers = roundOf(p);
         // what the judge said reaches the designer, not only the writer
         if (lay && usesLayout(cur)) cur.design = { ...cur.design,
-          notes: `our creative director returned it: ${why.join('; ')}` };
+          notes: designerNotes(why, p.request) };
         if (dropsSlides(was, cur)) {
           reasons = [bareCarousel(cur)];
           cur = was;
@@ -438,6 +438,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
             { ...old, caption: p.caption }, reasons, catalogue))))));
       if (!sameScript(old, w)) throw new Error(`${p.id}: ${SCRIPT_KEPT}`);
       if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
+      // why it came back reaches the designer too
+      if (lay && usesLayout(w)) w.design = { ...w.design,
+        notes: designerNotes(reasons, p.request) };
       await keep(c, o, p.id, w);
       // a render the studio refuses goes back to the writer (madeFilm)
       const made = isFilm(w) && !sameMotion(w, old)
@@ -463,7 +466,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         request));
       // what was asked reaches the designer, not only the writer
       if (lay && !resumed && DESIGNED.has(w.kind) && w.design) w.design = {
-        ...w.design, notes: `the client asked: ${request}` };
+        ...w.design, notes: designerNotes([], request) };
       if (DESIGNED.has(w.kind)) w.answers = round;
       await keep(c, o, p.id, w);
       // new words or scenes: the client approves them before any render

@@ -5,7 +5,15 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-162 commits touched the pool's map, scope, cards or door in the last day:
+59 commits touched the pool's map, scope, cards or door in the last day:
+- Pool and generated files brought up to the merged tree; two long lines
+- No length of a title or description stops a site (4za); a legal page's
+  Arabic title and the maker's name are read right
+- Pool: record the change to the product names
+- Regenerate after the join
+- Our own site no longer waits for the owner; wording is checked as it is
+  written (4yx)
+- Full suite: pin the sample headline, faster pool rule lookup
 - Reds of the package suites: KTX2 note, Resolve replay, screenshots
 - Regenerate and ingest what the joined branches left behind
 - All five social links on the owner's site order (4yw)
@@ -13,24 +21,18 @@ token is counted as four characters unless a line says it was measured.
   lifted
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
-- Regenerate after the joins
-- Fix review faults in seat records, ambition gate and judge retries
-- LEDGER 4yt: the model-call trace check stays
-- Order mubinflow-ae-site: the approved concept is filed
-- ar-viewer: the build unpacks Draco and meshopt models
-- Move Sonnet and Opus seats to 5.6 (4yr)
 
-Ingest journal: 461 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 466 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
-4924 sources, 27638 KB.
+4924 sources, 27639 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 31 | 269 KB |
-| craft | 1734 | 11037 KB |
-| taste | 93 | 292 KB |
+| rules | 32 | 277 KB |
+| craft | 1732 | 11026 KB |
+| taste | 94 | 297 KB |
 | studies | 2763 | 14351 KB |
 | review-bar | 242 | 1289 KB |
 | order-steps | 61 | 400 KB |
@@ -45,7 +47,7 @@ Ingest journal: 461 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 ## Common knowledge copied into it
 
 1781 sources (10601 KB) are common to every service and copied into this one;
-2385 (12458 KB) are shared with some services; 758 (4579 KB) are this
+2385 (12459 KB) are shared with some services; 758 (4579 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -55,7 +57,7 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 39 rule and order-step files
+The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 136 cards of 125 owner rules (12419 characters) bind this service;
@@ -65,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 459 KB | 117465 |
-| review | 279 KB | 71453 |
-| plan | 244 KB | 62403 |
-| study | 597 KB | 152822 |
-| all | 236 KB | 60486 |
+| make | 466 KB | 119418 |
+| review | 287 KB | 73461 |
+| plan | 251 KB | 64377 |
+| study | 605 KB | 154796 |
+| all | 244 KB | 62461 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,10 +102,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 378393 | 94598 |
+| stable door prefix (cached) | 386265 | 96566 |
 | pack list after it | 462 | 116 |
 
-By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.4 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

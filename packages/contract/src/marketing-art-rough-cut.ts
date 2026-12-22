@@ -9,9 +9,10 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Shot = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   asset: text(1, 120),
   in: z.number().min(0),
   out: z.number().positive(),
@@ -35,8 +36,8 @@ export const MarketingRoughCutBody = z.strictObject({
   structure: Structure,
   lengthSeconds: z.number().positive(),
   rhythm: marketingProse(500),
-  timelineRef: text(1, 160),
-  draftRef: text(1, 160),
+  timelineRef: boundedText(1, 160, "id"),
+  draftRef: boundedText(1, 160, "id"),
   openIssues: marketingOrNotApplicable(marketingTable(Issue, { min: 1 })),
 });
 export type MarketingRoughCutBody = z.infer<typeof MarketingRoughCutBody>;

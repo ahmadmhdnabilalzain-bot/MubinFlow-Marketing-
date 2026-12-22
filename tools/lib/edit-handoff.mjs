@@ -104,5 +104,5 @@ export async function handoffFiles({ film, id, dir, reframe, beats }) {
     return { files, record: { format: 'OpenTimelineIO (Apache-2.0)',
       files, cuts, markers: (beats?.beats?.length ?? 0)
         + (beats?.offered?.length ?? 0) } };
-  } catch (e) { return { error: String(e.message).slice(0, 400) }; }
+  } catch (e) { return { error: String(e.message) }; }
 }

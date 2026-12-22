@@ -2,6 +2,7 @@
 // when the source of its code-filled rows was corrected since. The
 // client's words on a returned one reach the writer with the facts.
 import fs from 'node:fs';
+import { withWording } from './client-wording.mjs';
 import { codeChanged } from './site-code-rows.mjs';
 import { factsOf, factsProblems } from './site-facts.mjs';
 import { docOf } from './make-host.mjs';
@@ -24,8 +25,9 @@ export function staleFile(fileName, order, wait) {
   if (factsProblems(facts).length > 0) return null;
   const file = waitFile(fileName, order, wait.doc);
   const { body } = JSON.parse(fs.readFileSync(file, 'utf8'));
-  return codeChanged(wait.artifact, facts, conceptOf(order), body)
-    ? file : null;
+  // the client's later wording is in the facts: read the document with it
+  return codeChanged(wait.artifact, facts, withWording(conceptOf(order),
+    order), withWording(body, order)) ? file : null;
 }
 
 /** Signed off, waiting, not approved: back to its maker in the store. A

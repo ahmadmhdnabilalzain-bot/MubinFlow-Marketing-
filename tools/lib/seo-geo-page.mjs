@@ -49,6 +49,10 @@ export function headingsOf(flow) {
   return out;
 }
 
+/** A section heading with a list of questions right under it: the answers
+ * are the list's own, so the heading has no answer block of its own. */
+export const opensQuestions = (h) => h.level === 2 && h.next === 'summary';
+
 const FAQ_H = /faq|frequently asked|questions|الأسئلة|أسئلة/i;
 export function faqOf(main) {
   const out = [];

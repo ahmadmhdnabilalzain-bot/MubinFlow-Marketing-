@@ -58,6 +58,9 @@ export const marketingMayAnswer = (agent: string,
   escalated: boolean) => agent === "operations-manager"
   ? escalated : agent === "account-manager" && !escalated;
 
+/** What an alarm's answer holds (the contract's ceiling). */
+const ANSWER_HELD = 600;
+
 /** Records an answer on an alarm, once. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
@@ -73,8 +76,11 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   if (got.record.answer !== undefined) {
     return { ok: false, why: "the alarm is already answered" };
   }
+  if (a.words.length > ANSWER_HELD) {
+    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
+      + "less; nothing was recorded" };
+  }
   const w = await store.replace(client, "alarm", { ...got.record,
-    answer: { by, at, kind: a.kind, words: a.words.slice(0, 600) } },
-  got.version);
+    answer: { by, at, kind: a.kind, words: a.words } }, got.version);
   return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
 }

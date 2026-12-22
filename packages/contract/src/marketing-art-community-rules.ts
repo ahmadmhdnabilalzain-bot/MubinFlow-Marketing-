@@ -53,8 +53,8 @@ const ScopeAndVoice = marketingSection({
   }),
   brandVoice: z.strictObject({
     tone: text(1, 120),
-    use: z.array(text(1, 80)).length(3),
-    avoid: z.array(text(1, 80)).length(3),
+    use: z.array(text(1, 80)).min(1),
+    avoid: z.array(text(1, 80)).min(1),
     arabicRegister: text(1, 200),
   }),
 });

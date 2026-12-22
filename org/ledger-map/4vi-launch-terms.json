@@ -938,5 +938,121 @@
    "tools/social-idea.test.mjs"
   ],
   "why": "a piece is a real moment, never a symbol or a screen tour"
+ },
+ {
+  "id": "4zc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/client-wording.test.mjs"
+  ],
+  "why": "a client's later wording is read into every page of the build"
+ },
+ {
+  "id": "4zd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a social piece speaks to the buyer and lands one difference"
+ },
+ {
+  "id": "4ze",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "every client is asked who buys and why them; the writer researches"
+ },
+ {
+  "id": "4zf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "MubinFlow is a complete system per sector, never modules"
+ },
+ {
+  "id": "4zg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "Marketing: one manager with our app in place of a full team"
+ },
+ {
+  "id": "4zh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a comment mends, is remembered, and teaches the app"
+ },
+ {
+  "id": "4zi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "realism knowledge reaches every picture prompt"
+ },
+ {
+  "id": "4zj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the owner's bar for people in pictures and films"
+ },
+ {
+  "id": "4zk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a person is made by steps, then used in scenes and films"
+ },
+ {
+  "id": "4zl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "every seat is handed the pool's guide for its work, by code"
+ },
+ {
+  "id": "4zm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "three picture models, chosen by the kind of picture"
+ },
+ {
+  "id": "4zn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "each action opens the guides written for it"
+ },
+ {
+  "id": "4zo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a missing guide is researched, used, recorded and filed"
+ },
+ {
+  "id": "4zp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a client's documents reach every service's agents"
+ },
+ {
+  "id": "4zq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "one profile a client, read by every service"
+ },
+ {
+  "id": "4zr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/chat-record.test.mjs"
+  ],
+  "why": "the chat record tool and its test"
  }
 ]

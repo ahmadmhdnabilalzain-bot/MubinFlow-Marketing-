@@ -18,6 +18,10 @@ const ORDER: Record<string, L> = {
   "payment-failed": l("Payment failed", "تعذّر الدفع"),
   paid: l("Paid", "مدفوع"),
 };
+const WAITED: Record<string, L> = {
+  client: l("Client", "العميل"), owner: l("With the owner", "عند المالك"),
+  team: l("Operations", "العمليات"), time: l("Waiting", "بالانتظار"),
+};
 const RUN: Record<string, L> = {
   running: l("Running", "قيد التنفيذ"), waiting: l("Waiting", "بالانتظار"),
   done: l("Done", "مكتمل"), failed: l("Failed", "متعثّر"),
@@ -71,6 +75,7 @@ const COST_KIND: Record<string, L> = {
 const pick = (m: Record<string, L>, k: string): L => m[k] ?? l(k, k);
 export const stageL = (s: string): L => s === "" ? l("None yet",
   "لم يبدأ بعد") : pick(STAGE, s);
+export const waitedL = (who: string): L => WAITED[who]!;
 export const orderStateL = (s: string) => pick(ORDER, s);
 export const runStateL = (s: string) => pick(RUN, s);
 export const severityL = (s: string) => pick(SEVERITY, s);

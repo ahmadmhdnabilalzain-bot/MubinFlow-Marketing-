@@ -6,6 +6,7 @@ import path from 'node:path';
 import { conceptDocFaults } from './concept-set.mjs';
 import { signoffProblems } from './make-rules.mjs';
 import { returnSiteDoc } from './site-return.mjs';
+import { overName } from './client-bounds.mjs';
 import { SITE_APPROVAL, siteApproval, staleShown }
   from './site-approval.mjs';
 import { readText } from './read-text.mjs';
@@ -62,6 +63,8 @@ function cardFaults(fileName, order, artifact) {
 /** `signoff <order> <artifact> --typed <word> [--by name]`: the
  * client's approval, by the typed confirming word alone. */
 export async function signoffCommand(fileName, artifact, opts, deps) {
+  const long = overName(opts.by);
+  if (long) return refuse([`signoff-long: ${long}`]);
   // `--change "<note>"`: the client asks for a change instead
   if (opts.change !== undefined) {
     return returnSiteDoc(fileName, artifact, opts, deps);
@@ -82,7 +85,7 @@ async function signOne(fileName, artifact, opts, deps) {
   const order = deps.read(fileName);
   const w = await openMakeHost(fileName, order);
   try {
-    const who = { name: String(opts.by ?? order.client).slice(0, 80),
+    const who = { name: String(opts.by ?? order.client),
       role: order.ownSite ? 'owner' : 'client',
       proof: `typed "${String(opts.typed).trim().slice(0, 40)}" at `
         + `${uae(Date.now())} through the signoff command` };

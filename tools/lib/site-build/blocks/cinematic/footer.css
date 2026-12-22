@@ -1,0 +1,6 @@
+/* cinematic: a dark close, the name drawn as an outline over a glow */
+.bk-foot{background:radial-gradient(70% 60% at 50% 100%,
+color-mix(in srgb,var(--accent) 30%,transparent),var(--bg))}
+.bk-foot .bk-index{border:0;gap:0}
+.bk-foot .bk-index a{font-size:clamp(2.2rem,8vw,6rem)}
+.bk-foot .bk-name{color:transparent;-webkit-text-stroke:2px var(--ink)}

@@ -6,32 +6,34 @@ measured.
 
 ## What was upgraded (from git)
 
-38 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after the joins
-- Fix review faults in seat records, ambition gate and judge retries
-- LEDGER 4yt: the model-call trace check stays
-- Order mubinflow-ae-site: the approved concept is filed
-- ar-viewer: the build unpacks Draco and meshopt models
-- Move Sonnet and Opus seats to 5.6 (4yr)
-- Merge the expansion review; record 4ys; list the new card files
-- LEDGER 4yr: the app's agents move to 5.6; regenerate after the merges
-- LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
-- LEDGER 4yp: new sub-sessions on Sonnet 5.6 (owner), held by a test
-- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
-- HANDOVER to current state (archive the day's log); close survey gap via
-  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
+59 commits touched the pool's map, scope, cards or door in the last day:
+- Pool and generated files brought up to the merged tree; two long lines
+- No length of a title or description stops a site (4za); a legal page's
+  Arabic title and the maker's name are read right
+- Pool: record the change to the product names
+- Regenerate after the join
+- Our own site no longer waits for the owner; wording is checked as it is
+  written (4yx)
+- Full suite: pin the sample headline, faster pool rule lookup
+- Reds of the package suites: KTX2 note, Resolve replay, screenshots
+- Regenerate and ingest what the joined branches left behind
+- All five social links on the owner's site order (4yw)
+- LEDGER 4yv: the owner's yes; host settings on the order, one social order
+  lifted
+- LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
+- 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 117 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 118 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
-4786 sources, 26475 KB.
+4786 sources, 26476 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 213 KB |
-| craft | 1692 | 10895 KB |
-| taste | 76 | 224 KB |
+| rules | 29 | 221 KB |
+| craft | 1690 | 10883 KB |
+| taste | 77 | 229 KB |
 | studies | 2694 | 13537 KB |
 | review-bar | 251 | 1322 KB |
 | order-steps | 45 | 284 KB |
@@ -46,7 +48,7 @@ Ingest journal: 117 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 ## Common knowledge copied into it
 
 1781 sources (10601 KB) are common to every service and copied into this one;
-2468 (12909 KB) are shared with some services; 537 (2969 KB) are this
+2468 (12911 KB) are shared with some services; 537 (2969 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -56,7 +58,7 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 30 rule and order-step files
+The door: every call of the service carries 31 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 141 cards of 94 owner rules (13404 characters) bind this service;
@@ -66,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 395 KB | 101045 |
-| review | 224 KB | 57316 |
-| plan | 186 KB | 47662 |
-| study | 534 KB | 136711 |
-| all | 181 KB | 46211 |
+| make | 402 KB | 102999 |
+| review | 232 KB | 59325 |
+| plan | 194 KB | 49637 |
+| study | 542 KB | 138686 |
+| all | 188 KB | 48187 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 269631 | 67408 |
+| stable door prefix (cached) | 277508 | 69377 |
 | pack list after it | 462 | 116 |
 
-By size, 90.8 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.0 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

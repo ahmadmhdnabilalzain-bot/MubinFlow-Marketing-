@@ -6,9 +6,9 @@
 // media-gen storyboard-batch (batchPlan): a frame for each shot that
 // starts on its own, a video for each shot, a chained shot waiting for
 // the shot before it. The spend of the film is estimated before anything
-// is made, counted with what the order has spent against its cap, and a
-// film that would pass the cap is refused in words. Nothing here calls
-// fal; the media-gen code is loaded on demand under tsx (as the ports).
+// is made and recorded on the piece; no spend stops it (4ys). Nothing
+// here calls fal; the media-gen code is loaded on demand under tsx (as
+// the ports).
 import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
 import { LIMITS, MUSIC_MICROS, RATE, filmRefusal, fitSeconds, planShots,
   priceOf }
@@ -36,10 +36,8 @@ function scriptFaults(film) {
   const { script, seconds } = film;
   if (film.shots !== undefined) return ['a film carries `script` or '
     + '`shots`, not both'];
-  if (!Array.isArray(script) || script.length < 1
-    || script.length > LIMITS.shots) return ['`script` is 1 to '
-    + `${LIMITS.shots} beats, each a scene in words or { scene, line?, `
-    + 'seconds? }'];
+  if (!Array.isArray(script) || script.length < 1) return ['`script` is '
+    + 'beats, each a scene in words or { scene, line?, seconds? }'];
   if (seconds !== undefined && !whole(seconds)) return ['`seconds` is a '
     + 'whole number of seconds for the whole film'];
   if ((seconds ?? LONG.suggested) > LIMITS.totalSeconds) return [`the film `
@@ -137,30 +135,18 @@ export function estimate(film, { dubMicros = () => 0,
   return { micros, seconds: total, class: lengthClass(total) };
 }
 
-const usd = (micros) => `$${(micros / 1e6).toFixed(2)}`;
-
 /** Words when the film's length (the spoken shot fitted to its voice)
- * passes the limit, or when its estimated spend with what the order has
- * spent passes the order's cap; [] when it may be made. Free. With
- * `voiceSeconds` (the voice as made) the spoken shot is fitted to it
- * and the film is checked again, before any shot is paid for. */
+ * passes the limit; [] when it may be made. Free. With `voiceSeconds`
+ * (the voice as made) the spoken shot is fitted to it and the film is
+ * checked again, before any shot is paid for. */
 export function spendRefusal(film, budget, voiceSeconds) {
   const e = estimate(film, { dubMicros: budget?.dubMicros,
     voiceSeconds });
   if (e.seconds > LIMITS.totalSeconds) return [`the film is ${e.seconds} s`
     + ` once the spoken shot is fitted to its voice; ${LIMITS.totalSeconds}`
     + ' s is the limit'];
-  // the owner's no-cap rule (4ys): the spend is recorded, never held
-  if (budget?.noLimit === true) return [];
-  const cap = budget?.capUsd;
-  if (typeof cap !== 'number') return ['the order holds no spend cap, so '
-    + 'the film\'s spend cannot be checked and nothing is made'];
-  const held = budget.spentUsd ?? 0;
-  if (held + e.micros / 1e6 <= cap + 1e-9) return [];
-  return [`the film (${e.seconds} s) is estimated at ${usd(e.micros)}; `
-    + `with ${usd(held * 1e6)} already spent it passes the order's cap of `
-    + `${usd(cap * 1e6)}, so nothing was made. Make it shorter (30 to 45 `
-    + 'seconds is the standard) or ask for a higher cap'];
+  // the price is recorded on the piece, never a stop (4ys)
+  return [];
 }
 
 /** The job waves of the planned film, by media-gen's batchPlan: a frame

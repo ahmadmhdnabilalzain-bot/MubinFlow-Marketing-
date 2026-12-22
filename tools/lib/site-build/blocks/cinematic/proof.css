@@ -1,0 +1,11 @@
+/* cinematic: quotes as lit cards that step down the stage */
+.blk-proof .bk-quotes{gap:1rem}
+.blk-proof figure{background:var(--raised);border:0;border-radius:var(--bk-r);
+padding:var(--pad)}
+.blk-proof .bk-first{border:0;background:var(--accent);
+color:var(--accent-ink);padding:clamp(2rem,6vw,5rem)}
+.blk-proof .bk-first blockquote p,.blk-proof .bk-first figcaption span{
+color:var(--accent-ink)}
+.blk-proof .bk-first figcaption{border-color:currentColor}
+@media(min-width:56rem){
+.blk-proof figure:nth-child(odd):not(.bk-first){margin-block-start:4rem}}

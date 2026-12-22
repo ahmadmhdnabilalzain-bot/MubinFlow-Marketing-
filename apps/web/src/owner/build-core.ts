@@ -5,7 +5,7 @@ import { col, l } from "./model";
 import type { Facts } from "./facts";
 import { STAGES } from "./facts";
 import { costKindL, orderStateL, runStateL, serviceL, severityL, stageL,
-  supportKindL, supportStateL, yesNo }
+  supportKindL, supportStateL, waitedL, yesNo }
   from "./words";
 
 export const table = (id: string, en: string, ar: string,
@@ -192,8 +192,17 @@ export function orders(x: Facts): Dataset {
         col("start", "From", "من"), col("end", "To", "إلى"),
         col("state", "Payment", "الدفع"),
         col("stage", "Work stage", "مرحلة العمل")], rows,
-      { links: x.orders.map((o) => `/owner/orders/${o.id}`) })] };
+      { links: x.orders.map((o) => `/owner/orders/${o.id}`) }),
+    waitsTable(x)] };
 }
+
+const waitsTable = (x: Facts) => table("waits", "Waiting", "بالانتظار",
+  [col("client", "Client", "العميل"), col("id", "Order", "الطلب"),
+    col("step", "Step", "الخطوة"), col("who", "Waiting", "بالانتظار"),
+    col("why", "Why held", "سبب التعليق"),
+    col("at", "Since", "منذ", "date")],
+  (x.waits ?? []).map((w): Cell[] => [w.client, w.order, w.step, waitedL(w.who),
+    w.why, w.since]));
 
 export function order(x: Facts, id: string): Dataset | null {
   const o = x.orders.find((r) => r.id === id);

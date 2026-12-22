@@ -5,7 +5,7 @@
 // null and the document is not made.
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { serve } from './site-qa-serve.mjs';
 
 const LCP = 'window.__lcp = null; try { new PerformanceObserver((l) => {'
   + ' const e = l.getEntries(); const x = e[e.length - 1]; if (x) '
@@ -16,34 +16,41 @@ const LCP = 'window.__lcp = null; try { new PerformanceObserver((l) => {'
   + 'e.value; } }).observe({ type: "layout-shift", buffered: true }); } '
   + 'catch (e) {}';
 
-/** The folder's weight in kilobytes (every file of the build). */
-export function weightKb(dir) {
-  let n = 0;
-  const walk = (d) => {
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      const p = path.join(d, e.name);
-      if (e.isDirectory()) walk(p); else n += fs.statSync(p).size;
-    }
+/** Counts what the page fetches: `kb()` is what a visitor downloads to
+ * open it, never the whole folder with every size of every picture. */
+function weigh(page) {
+  const sizes = [];
+  page.on('response', (r) => sizes.push(r.body().then((b) => b.length,
+    () => 0)));
+  return async () => {
+    const n = (await Promise.all(sizes)).reduce((a, b) => a + b, 0);
+    return Math.max(1, Math.round(n / 1024));
   };
-  walk(dir);
-  return Math.max(1, Math.round(n / 1024));
 }
 
-/** { lcpMs, cls, weightKb } of the build's index page, or null. */
-export async function labOf(dir) {
-  const page0 = path.join(dir, 'index.html');
+/** { lcpMs, cls, weightKb } of the build's home page, or null. `home` is
+ * its address: a whole site's root page only picks the language. The
+ * folder is served, as on a host, so its styles and pictures load. */
+export async function labOf(dir, home = '/') {
+  const at = home.replace(/\/$/, '/index.html');
+  const page0 = path.join(dir, at);
   if (!fs.existsSync(page0)) return null;
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
+  const host = await serve(dir);
   try {
     const page = await browser.newPage();
+    const kb = weigh(page);
     await page.addInitScript(LCP);
-    await page.goto(pathToFileURL(page0).href, { waitUntil: 'load' });
+    await page.goto(host.origin + at, { waitUntil: 'load' });
     await page.waitForTimeout(300);
     const m = await page.evaluate(() => ({ lcp: window.__lcp,
       cls: window.__cls }));
     if (!(m.lcp > 0)) return null;
     return { lcpMs: Math.round(m.lcp), cls: Math.round(m.cls * 1000) / 1000,
-      weightKb: weightKb(dir) };
-  } catch { return null; } finally { await browser.close(); }
+      weightKb: await kb() };
+  } catch { return null; } finally {
+    await browser.close();
+    await host.close();
+  }
 }

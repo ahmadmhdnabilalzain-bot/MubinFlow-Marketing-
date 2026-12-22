@@ -8,10 +8,10 @@ import {
 type NotSet = { notSet: typeof MARKETING_NOT_SET };
 const NOT_SET: NotSet = { notSet: MARKETING_NOT_SET };
 
-function joined(st: readonly MarketingSortedStatement[], max: number):
+function joined(st: readonly MarketingSortedStatement[]):
   string | NotSet {
   const text = st.map((s) => s.text).join(" ").trim();
-  return text === "" ? NOT_SET : text.slice(0, max).trim();
+  return text === "" ? NOT_SET : text;
 }
 
 /** What the strategist may write into the proposal for the client's
@@ -23,8 +23,8 @@ export function marketingProposalGiven(
   needsProof: string[] } {
   const usable = (sorted ?? []).filter((s) => !s.held);
   return {
-    goal: joined(usable.filter((s) => s.kind === "wish"), 500),
-    constraints: joined(usable.filter((s) => s.kind === "limit"), 400),
+    goal: joined(usable.filter((s) => s.kind === "wish")),
+    constraints: joined(usable.filter((s) => s.kind === "limit")),
     needsProof: (sorted ?? []).filter((s) => s.kind === "claim")
       .map((s) => s.text),
   };

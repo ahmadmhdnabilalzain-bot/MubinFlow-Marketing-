@@ -1,6 +1,8 @@
 // The first look at a client's request for a change (LEDGER 4rk, 4rl):
 // before it can cost a round. Returns the answer when the request is
 // not an ordinary change, or null to go on as one.
+import { tooLong } from "@payroll/marketing-client-api/limits";
+
 import { randomUUID } from "node:crypto";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
@@ -24,20 +26,27 @@ async function pickLeft(k: HostKit, client: string, job: string) {
 
 const says = (w: { en: string; ar: string }) => `${w.en} / ${w.ar}`;
 
+const TOO_LONG: Guarded = { ok: false, code: "too-long",
+  message: "shorten the words and send them again" };
+
 /** Files a fact correction as the client's request; it is free. */
 async function fact(k: HostKit, seat: Seat, client: string, job: string,
   words: string): Promise<Guarded> {
+  const wordsData = `[fact correction for ${job}, not a revision round] `
+    .concat(words);
+  if (tooLong(wordsData, "change")) return TOO_LONG;
   const at = await k.ports.clock.now();
   const r = at.ok ? await k.ports.store.create(client, "client-request", {
     id: randomUUID(), client, by: seat.signer, at: at.instant,
-    wordsData: `[fact correction for ${job}, not a revision round] `
-      .concat(words).slice(0, 2000) }) : null;
+    wordsData }) : null;
   return r?.ok ? { ok: true, free: true, message: says(FACT_DONE) }
     : { ok: false, code: "unavailable", message: "not kept just now" };
 }
 
 export async function guardChange(k: HostKit, seat: Seat, client: string,
   job: string, words: string): Promise<Guarded | null> {
+  // the one abuse guard on a client's words: told, never cut (4za)
+  if (tooLong(words, "chat")) return TOO_LONG;
   const c = classifyChange(words);
   if (c.kind === "concept") {
     const left = await pickLeft(k, client, job);

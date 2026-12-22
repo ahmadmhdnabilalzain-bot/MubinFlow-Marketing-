@@ -141,14 +141,27 @@ export async function runBound(step, ctx) {
   return r;
 }
 
+/** The build's document stays beside the order, under the number its
+ * build record will have, so a runner that stopped can still file it. */
+function keepBuildDoc(file, doc) {
+  const n = 1 + (JSON.parse(fs.readFileSync(file, 'utf8')).records ?? [])
+    .filter((r) => r.artifact === 'website-build' && r.buildDir).length;
+  const out = path.join(path.dirname(file), 'docs',
+    `website-build-${n}.json`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, JSON.stringify(doc));
+}
+
 /** Files what a maker returned, record by record, stopping at the
  * first one the flow refuses. */
-async function fileMade(step, made, ctx) {
+export async function fileMade(step, made, ctx) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-'));
   try {
     let n = 0;
     const docFile = made.doc ? path.join(dir, 'doc.json') : null;
     if (docFile) fs.writeFileSync(docFile, JSON.stringify(made.doc));
+    if (docFile && step === 'website-build') keepBuildDoc(ctx.file,
+      made.doc);
     for (const rec of made.records ?? []) {
       const recFile = path.join(dir, `rec-${n++}.json`);
       fs.writeFileSync(recFile, JSON.stringify(rec));

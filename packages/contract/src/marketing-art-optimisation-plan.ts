@@ -115,7 +115,7 @@ const Body = z.strictObject({
   }),
   channelStatus: marketingTable(Status, { min: 1 }),
   diagnoses: marketingTable(Diagnosis),
-  decisionsThisWeek: marketingTable(Decision, { max: 3 }),
+  decisionsThisWeek: marketingTable(Decision),
   notChanging: marketingTable(Held),
   boundariesThisWeek: marketingSection({
     didAlone: z.array(marketingProse(300)),

@@ -40,10 +40,10 @@ test('a result no source states is refused', () => {
   assert.match(resultFaults(F, 'Better results.')[0].fault, /results/);
 });
 
-test('a written H1 is at most seven words', () => {
+test('a long H1 is written whole: seven words is an aim (4za)', () => {
   const faults = englishFaults('About', { ...F, concept: {} })({
     heading: 'one two three four five six seven eight', english: '' });
-  assert.ok(faults.some((x) => /over 7 words/.test(x.fault)));
+  assert.equal(faults.some((x) => x.field === 'heading'), false);
 });
 
 test('footer, claims rows, tanwin and the switch are code\'s', () => {
@@ -62,5 +62,5 @@ test('footer, claims rows, tanwin and the switch are code\'s', () => {
 
 test('the client\'s filed line is not judged by our copy rules', () => {
   assert.deepEqual(copyFaults({ english: filed }, F), []);
-  assert.ok(copyFaults({ english: 'AI and AI.' }, F).length > 0);
+  assert.ok(copyFaults({ heading: 'AI first' }, F).length > 0);
 });

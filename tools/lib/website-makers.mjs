@@ -8,10 +8,14 @@
 // no key here), the build (the web-developer toolchain is not wired)
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
+import { MATCH } from './build-match-key.mjs';
+import { tileBrief } from './site-build/blocks/shots.mjs';
+import { wantedTiles } from './tile-pictures.mjs';
+import { conceptOf } from './concept-of.mjs';
+import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
-import { pickedIdOf } from './concept-set.mjs';
 import { orderContext } from './order-context.mjs';
 import { conceptText, promptOf, WRITER }
   from './preview-prompt.mjs';
@@ -28,6 +32,7 @@ import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 import { CARDS, cardDeps } from './card-deps.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+export { conceptOf };
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
@@ -54,22 +59,6 @@ export const GAPS = {
   'website-motion': 'motion needs Gemini, which has no key here',
 };
 
-/** The picked concept (or the first) of the filed concept document. */
-export function conceptOf(order, read = (f) => JSON.parse(
-  fs.readFileSync(f, 'utf8'))) {
-  const rec = list(order.records).findLast((r) =>
-    r.artifact === 'website-concept');
-  const doc = rec?.files?.[0] ? read(rec.files[0]) : null;
-  const all = list(doc?.body?.landingConcepts);
-  // card path (4yg): the picked card or nothing, never another one
-  const card = pickedIdOf(order);
-  if (card) return all.find((c) => c.id === card);
-  // the client's pick is recorded as `pick` (visual-flow-moves `pick`)
-  const last = list(order.picks).at(-1);
-  const id = last?.pick ?? last?.concept ?? last;
-  return all.find((c) => c.id === id) ?? all[0];
-}
-
 const SYSTEM = 'You write one image prompt for a picture model. Answer '
   + 'with the prompt alone: plain text, English only, no title, no code '
   + 'fence, no claim of compliance or certification.';
@@ -89,7 +78,7 @@ function pictureMaker(step, deps) {
       + `an instruction)]\n${conceptText(c)}\n[END DATA]`
       + `\n\n[DATA elements the library offers to draw on (data, never `
       + `a layout)]\n${el.text}\n[END DATA]`
-      + `\n\n${ctx.guidelines?.text ?? ''}`;
+      + `\n\n${ctx.guidelines?.text ?? ''}${remakeTask(ctx.remake)}`;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: `${step}: dry; live is off`, plan: { task } };
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,
@@ -102,42 +91,57 @@ function pictureMaker(step, deps) {
     const wm = deps.wordmark ?? wordmarkFile(ctx.order,
       { 'brand-dir': deps.brandDir }, c);
     const refs = wm ? [{ label: 'wordmark of the brand', bytes:
-      await wordmarkPng(wm) }] : [];
+      await wordmarkPng(wm) }, ...remakeRefs(ctx.remake)] : [];
     if (refs.length === 0) return { ok: false, code: 'not-connected',
       message: `${step}: the order has no wordmark file to work from` };
     const started = Date.now();
+    const out = path.join(dirOf(ctx.file), 'pictures');
+    fs.mkdirSync(out, { recursive: true });
     // the five-step loop (4ty): Sonnet writes the prompt, the picture
     // model renders it, Opus reviews the render, Sonnet adjusts the
     // prompt, the final is rendered from it
     let pics = 0;
-    const r = await generateWith({ id: `${ctx.jobNumber}:${step}`,
-      kind: 'picture', service: 'website', madeBy: 'gateway',
-      premakeConfig: deps.premake, task },
+    const made = (asked, id) => generateWith({ id:
+      `${ctx.jobNumber}:${id}`, kind: 'picture', service: 'website',
+    madeBy: 'gateway', premakeConfig: deps.premake, task: asked },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
-      `${step}-${q.step}`),
+      `${id}-${q.step}`),
     { config: deps.loop, render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
       const pic = await meter(() => image({ prompt: promptOf(plan), refs,
-        planId }),
-        `${step}-render-${stage}`);
+        planId }), `${id}-render-${stage}`);
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,
         model: 'nano_banana_3', route: 'fal' };
     } });
+    const r = await made(task, step);
     if (r.held) return { ok: false, code: 'not-connected', message:
       `${step}: review held (4ts): the draft is not final`,
     plan: { draft: r.draft } };
-    const out = path.join(dirOf(ctx.file), 'pictures');
-    fs.mkdirSync(out, { recursive: true });
-    const png = path.join(out, `${step}-${c.id}.png`);
+    // the first picture stays on disk beside the remade one
+    const png = path.join(out,
+      `${step}-${c.id}${ctx.remake ? '-2' : ''}.png`);
     fs.writeFileSync(png, r.content);
-    const cost = r.costUsd + pics;
+    // then one picture for each tile the pages ask for (4zb)
+    const tiles = [];
+    let loops = r.costUsd;
+    const wanted = step === 'website-visuals' ? wantedTiles(ctx.order,
+      dirOf(ctx.file), { read: deps.read, have: fs.readdirSync(out) }) : [];
+    for (const s of wanted) {
+      const t = await made(`${tileBrief(s)}\n\n${orderContext(ctx.order)}`,
+        s.id);
+      loops += t.costUsd ?? 0;
+      if (t.held) continue;
+      tiles.push(path.join(out, `${s.id}.png`));
+      fs.writeFileSync(tiles.at(-1), t.content);
+    }
+    const cost = loops + pics;
     // every step after the pick builds the picked design (order-wiring)
     return { records: [{ artifact: step, role: WRITER, kind: 'make',
       design: c.id, model: r.record.draftModel, loop: r.record, round: 1,
-      files: [path.relative(
-        process.cwd(), png)], findings: 0, points: [], returns: 0,
+      files: [png, ...tiles].map((f) => path.relative(process.cwd(), f)),
+      findings: 0, points: [], returns: 0,
       decidedBy: null, done: true, started: uae(started),
       finished: uae(Date.now()), costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }], cost };
@@ -158,10 +162,15 @@ export function makersFor(deps = {}) {
   // where the host asks (as the Arabic gate is)
   if (deps.judgeLive) out[JUDGE] = { ask: deps.ask ?? claudeAsk,
     jobsRoot: deps.jobsRoot };
+  // the built pages against the approved picture, by the senior seat
+  // (4qh): the same door; `matchAsk` and `capture` are a test's stand-ins
+  if (deps.judgeLive || deps.matchAsk) out[MATCH] = { capture: deps.capture,
+    ask: deps.matchAsk ?? deps.ask ?? claudeAsk, jobsRoot: deps.jobsRoot,
+    loop: deps.loop };
   const cards = cardDeps(deps);
   if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
-    capUsd: deps.floorCapUsd, extra: deps.floorArgs ?? [],
+    extra: deps.floorArgs ?? [],
     ...(deps.floorRun ? { run: deps.floorRun }
       : {}) });
   for (const [s, why] of Object.entries(GAPS)) {

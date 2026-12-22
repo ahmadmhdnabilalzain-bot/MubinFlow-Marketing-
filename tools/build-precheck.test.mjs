@@ -34,6 +34,20 @@ test('the wordmark is found in the order\'s own brand folder', () => {
     path.join(brand, 'mark-paper.svg'));
 });
 
+test('an order with its own brand folder takes no mark from the '
+  + 'agency\'s', () => {
+  const own = path.join(dir, 'own');
+  const agency = path.join(dir, 'agency');
+  for (const d of [own, agency]) fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(agency, 'logo.svg'), '<svg/>');
+  const order = { job: 'client', brandDir: own, brand: {
+    kind: 'existing', logo: { file: 'logo.svg' } } };
+  const opts = { 'brand-dir': agency };
+  assert.equal(wordmarkFile(order, opts), undefined);
+  fs.writeFileSync(path.join(own, 'logo.svg'), '<svg/>');
+  assert.equal(wordmarkFile(order, opts), path.join(own, 'logo.svg'));
+});
+
 test('pick and motion judge nothing: the judging hold does not stop '
   + 'them (4oj)', async () => {
   const five = ['c1', 'c2', 'c3', 'c4', 'c5'];

@@ -1,15 +1,14 @@
 // A post: what is to go public, where, when, and where it stands.
 import { z } from "zod";
-import { Timestamp } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Timestamp }
+  from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingRef, marketingProse } from "./marketing-fields";
 import {
-  MarketingClientId,
-  MarketingContentKind,
-  MarketingFileRef,
+  MarketingClientId, MarketingContentKind, MarketingFileRef,
   MarketingPlatformId,
-  marketingData,
 } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 /** Where a post stands. */
 export const MarketingPostState = z.enum([
@@ -19,7 +18,8 @@ export const MarketingPostState = z.enum([
 export type MarketingPostState = z.infer<typeof MarketingPostState>;
 
 const SECRETISH = /token|key|secret|password|authorization/i;
-const Scalar = z.union([z.string().max(500), z.number(), z.boolean()]);
+const Scalar = z.union([z.string().max(MARKETING_RUNAWAY_CHARS), z.number(),
+  z.boolean()]);
 const OtherKey = z.string().regex(/^[a-z][A-Za-z0-9_]{0,39}$/)
   .refine((k) => !SECRETISH.test(k),
     { message: "a field name that could hold a secret" });
@@ -44,7 +44,7 @@ export const MarketingPost = z.strictObject({
   words: marketingProse(5000).optional(),
   dueAt: Timestamp,
   state: MarketingPostState,
-  platformPostId: marketingData(200).optional(),
+  platformPostId: boundedData(200, "id").optional(),
   /** When it went public, set at publish: figures are read from it. */
   publishedAt: Timestamp.optional(),
   platformFields: PlatformFields,

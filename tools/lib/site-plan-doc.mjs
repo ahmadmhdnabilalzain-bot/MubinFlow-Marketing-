@@ -3,7 +3,6 @@
 // a website with one contact form, or an honest "not known". No target
 // and no baseline is invented.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
-import { sized } from './site-sentences.mjs';
 import { consentOf, dataRule, privacyOf } from './site-privacy.mjs';
 import {
   DECISIONS, handOffOf, NOT_MEASURED, NOT_TAGGED, RECONCILE, SUBMIT_EVENT,
@@ -26,7 +25,7 @@ function baselineRows(f) {
   const rows = f.baseline?.length ? f.baseline : [{ number:
     'Contact requests per month' }];
   const day = today();
-  return rows.map((r) => ({ figure: String(r.number).slice(0, 160),
+  return rows.map((r) => ({ figure: String(r.number),
     source: 'signed client brief', window: { from: day, to: day },
     value: typeof r.value?.value === 'number'
       ? { value: r.value.value, unit: r.value.unit }
@@ -36,8 +35,8 @@ function baselineRows(f) {
 function baselineAudit(f) {
   const baseline = baselineRows(f);
   return { baseline, measurableToday: baseline.map((r) => (r.value.notKnown
-    ? `Nothing yet: "${r.figure}" is not known before access.`.slice(0, 200)
-    : `${r.figure}, as the signed client brief states it.`.slice(0, 200))),
+    ? `Nothing yet: "${r.figure}" is not known before access.`
+    : `${r.figure}, as the signed client brief states it.`)),
   faults: [{ fault: 'No request count is held before this site.',
     severity: 'biases-decisions' },
   { fault: NOT_MEASURED, severity: 'biases-decisions' }],
@@ -55,7 +54,7 @@ function kpiRows(f) {
     dataSource: owned('Request emails in the team inbox.'),
     basis: goal(f.lead || f.action) },
   ...appProducts(f).map((p) => ({ kpi:
-    `${p.label} clicks into the client app (${p.name})`.slice(0, 160),
+    `${p.label} clicks into the client app (${p.name})`,
   kind: 'outcome', eventsOrSource: [startEvent(p)], target,
   dataSource: owned('Count on the site\'s own server.'),
   basis: goal('Clicks, not app sign-ins; never counted as a contact '
@@ -88,7 +87,7 @@ function launchItem(launch) {
     return 'No launch date is fixed: build dates are working dates and move '
       + 'with staging.';
   }
-  return `Launch as the client stated it: "${said.slice(0, 120)}". The `
+  return `Launch as the client stated it: "${said}". The `
     + 'build list is worked back from it.';
 }
 
@@ -111,8 +110,7 @@ function openOf(f) {
     .map(([item, owner]) => openItem(item, owner));
 }
 
-/** The part of the plan that needs no writer; its two sized lines are
- * added by `measurementPlan`. */
+/** The plan's body: no writer is needed. */
 export const planBody = (f) => ({ baselineAudit: baselineAudit(f),
     decisions: DECISIONS.map((d) => ({ ...d })),
     kpiMap: kpiRows(f),
@@ -128,14 +126,8 @@ export const planBody = (f) => ({ baselineAudit: baselineAudit(f),
       recipients: ['marketing-analyst', 'account-manager'] },
     buildList: buildList(f) });
 
-export async function measurementPlan(order, f, ctx) {
+export async function measurementPlan(order, f) {
   const body = planBody(f);
-  const at = (field, text, max) => sized(ctx, f, { field, max,
-    must: [text] });
-  body.kpiMap[0].kpi = await at('kpi', body.kpiMap[0].kpi, 160);
-  body.kpiMap[0].basis.note = await at('kpi-note',
-    body.kpiMap[0].basis.note, 200);
-  body.events.expected = await at('expected', body.events.expected, 800);
   const envelope = envelopeOf('measurement-plan', order, openOf(f),
     f.versions);
   const handOff = handOffOf(f.host);

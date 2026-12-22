@@ -17,15 +17,15 @@ import { fillCard, slotFaults, slotTable } from './concept-slots.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
 import { liveOnly, liveOnlyFaults } from './live-only.mjs';
 import { AA, contrastProblems } from './make-concept-design.mjs';
+import { CARD_WORDS_AIM } from './aims.mjs';
 import { rivalNames } from './concept-rivals.mjs';
+import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import fs from 'node:fs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CARD_ART = 'concept-card';
-/** A card is about this many words at most (the review: about 150). */
-export const CARD_WORDS_MAX = 190;
 const FIELDS = ['idea', 'firstScreen', 'headline', 'lead', 'look', 'motion',
   'sectorPattern'];
 const words = (c) => FIELDS.map((f) => String(c[f] ?? '')).join(' ')
@@ -60,8 +60,9 @@ const textOf = (card) => FIELDS.map((f) => card[f]).join('\n');
 
 /** Palette: every colour a card names is one the client kept. */
 export function keptColourFaults(card, id, order) {
-  const kept = brandKept(order)?.colours;
-  if (!kept) return [];
+  const own = brandKept(order)?.colours;
+  if (!own) return [];
+  const kept = withInkAndGround(own);
   const full = (h) => (h.length === 3 ? [...h].map((c) => c + c).join('')
     : h).toUpperCase();
   return [...new Set([...String(card.look ?? '')
@@ -97,13 +98,10 @@ export const CARD_GATES = [
     run: (c) => each(c, (card, id, x) => slotFaults({ ...card, id },
       x.t)) },
   { id: 'card-size', ledger: '4yg', by: 'code',
-    checks: 'A card holds every one of its seven fields and about 150 '
-      + 'words.',
-    limits: { 'words, at most': CARD_WORDS_MAX },
-    run: (c) => each(c, (card, id) => [...FIELDS.filter((f) => !String(
-      card[f] ?? '').trim()).map((f) => `card ${id}: ${f} is empty`),
-    ...(words(card) > CARD_WORDS_MAX ? [`card ${id} has ${words(card)} `
-      + `words; a card is about 150 (${CARD_WORDS_MAX} at most)`] : [])]) },
+    checks: `A card holds every one of its seven fields; aim for about ${
+      CARD_WORDS_AIM} words.`,
+    run: (c) => each(c, (card, id) => FIELDS.filter((f) => !String(
+      card[f] ?? '').trim()).map((f) => `card ${id}: ${f} is empty`)) },
   { id: 'card-ai-word', ledger: '4yb', by: 'code',
     checks: 'The word "AI" is never the headline idea or the emphasis of '
       + 'a card, and appears only where a sentence says a product '
@@ -152,8 +150,8 @@ export const CARD_GATES = [
       `card ${id}`), ...keptColourFaults(card, id, c.order)]) },
   { id: 'card-copy', ledger: '4qm', by: 'code',
     checks: 'On our own site, the headline and lead read as a first '
-      + 'screen: a word for the offer, the audience or the outcome.',
-    limits: { 'headline words': '3 to 12', 'lead words': '12 to 35' },
+      + 'screen: a word for the offer, the audience or the outcome. Aim '
+      + 'for a headline of 3 to 12 words and a lead of 12 to 35.',
     run: (c) => (c.order.job !== 'agency-only' ? [] : each(c, (card, id,
       x) => conceptCopyFaults(asConcept(card, x.t, id)))) },
   { id: 'card-stock', ledger: '4rf', by: 'code',

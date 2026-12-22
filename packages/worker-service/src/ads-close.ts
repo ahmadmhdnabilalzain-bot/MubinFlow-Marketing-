@@ -67,7 +67,8 @@ done: ClosedRecord, unread: AdsPlatform[]): Promise<JobRan> {
   if (gaveUp) done.read.push(...left);
   await e.records.put(CLOSED, w.key, done);
   return { job: w.job, slot: "closed", state: left.length === 0 ? "done"
-    : gaveUp ? "gave-up" : "retrying" };
+    : gaveUp ? "gave-up" : "retrying",
+    ...(gaveUp ? { why: `not read: ${left.join(", ")}` } : {}) };
 }
 
 /** Every closed ads order of a client, paused where it still runs. */

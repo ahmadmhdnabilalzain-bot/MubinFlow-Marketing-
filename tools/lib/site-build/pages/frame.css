@@ -1,0 +1,6 @@
+/* What every inner page shares: one hairline, one reading colour (a plain
+   value, so the contrast check reads it) and the heading over a product's
+   questions. */
+:root{--line:#5b6471;--body:#c9ced6}
+.pp-faq>h2{grid-column:1/-1;margin:0 0 2rem;
+font-size:clamp(1.75rem,3vw,2.5rem);color:var(--ink)}
