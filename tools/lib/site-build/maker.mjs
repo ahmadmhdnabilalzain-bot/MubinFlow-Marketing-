@@ -20,6 +20,7 @@ import { stageOf } from './stage-words.mjs';
 import { composedFaults, isComposed } from './pages/index.mjs';
 import { focusScreens } from './pages/focus.mjs';
 import { needsOf } from './pages/needs.mjs';
+import { serverConfig } from './pages/server.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
 
 export { SYSTEM };
@@ -124,7 +125,7 @@ export async function buildSite(d) {
     words: await uiWords(d.order.legalName ?? brand),
     captures: d.order.screenAssets ?? [],
     contactForm: (copy.body ?? copy).contactForm,
-    clientApp: d.order.clientAppUrl,
+    clientApp: process.env.SITE_APP_URL,
     events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }),
@@ -132,7 +133,8 @@ export async function buildSite(d) {
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])]);
-  base.needs = needsOf(d.order, base);
+  base.needs = needsOf(base);
+  base.server = serverConfig(d.order, base);
   const bad = [...linkFaults(base),
     ...(base.first ? stageFaults(base.first, plan.languages) : []),
     ...composedFaults(plan.pages, base, plan.languages),

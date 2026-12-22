@@ -10,15 +10,22 @@ const ctx = { first: { groups: [] }, formKey: 'contact', captures: [],
   screens: {}, pages: [{ key: 'contact', name: 'Contact', copy: {
     callsToAction: [{ destination: CLIENT_APP }] } }] };
 
+const settings = (app, inbox) => {
+  delete process.env.SITE_APP_URL;
+  delete process.env.SITE_FORM_INBOX;
+  if (app) process.env.SITE_APP_URL = app;
+  if (inbox) process.env.SITE_FORM_INBOX = inbox;
+  return needsOf(ctx);
+};
+
 test('a missing app address and inbox are named', () => {
-  const needs = needsOf({}, ctx);
+  const needs = settings();
   assert.equal(needs.length, 2);
-  assert.match(needs.join(), /clientAppUrl.*formInbox/);
+  assert.match(needs.join(), /SITE_APP_URL.*SITE_FORM_INBOX/);
 });
 
-test('nothing is missing once both are given', () => {
-  assert.deepEqual(needsOf({ clientAppUrl: 'https://app.example',
-    formInbox: 'team@demo.example' }, ctx), []);
+test('nothing is missing once both settings are there', () => {
+  assert.deepEqual(settings('https://app.example', 'team@demo.example'), []);
 });
 
 test('the app button builds for preview and takes the given address', () => {
