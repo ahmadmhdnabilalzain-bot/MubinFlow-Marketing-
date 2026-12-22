@@ -11,6 +11,7 @@ import { hardenSite } from '../site-harden.mjs';
 import { wrapLines } from '../site-layer.mjs';
 import { vars } from './theme.mjs';
 import { renderPage } from './render.mjs';
+import { scriptOf, withScript } from './pages/script.mjs';
 import { urlOf } from './inputs.mjs';
 import { esc } from './html.mjs';
 
@@ -26,9 +27,12 @@ async function writeOne(t, ctx, check) {
   const bad = t.page.legal ? [] : check(html);
   if (bad.length) return bad;
   const runtime = `mf-${t.file.replace('.html', '').replace('/', '-')}.js`;
-  const built = await assemble(html, { dir: ctx.out, files: ctx.files,
-    runtime,
-    ...(ctx.catalogueFile ? { catalogueFile: ctx.catalogueFile } : {}) });
+  // a composed page may carry one small script of its own
+  const own = scriptOf(t.page, ctx);
+  const built = own ? withScript(html, ctx.out, runtime, own)
+    : await assemble(html, { dir: ctx.out, files: ctx.files, runtime,
+      ...(ctx.catalogueFile
+        ? { catalogueFile: ctx.catalogueFile } : {}) });
   if (!built.ok) return built.faults;
   const bound = bindForms(built.html).html;
   const faults = assembledFaults(bound, ctx.out, undefined, runtime);

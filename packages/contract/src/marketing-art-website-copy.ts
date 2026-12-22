@@ -69,6 +69,14 @@ const FirstScreen = z.strictObject({
   menu: z.array(Both).min(1),
 });
 
+/** Every word of the contact form, so none is written by the build. The
+ * consent line says what the filed Privacy text says the tick agrees. */
+const ContactForm = z.strictObject({
+  name: Line, email: Line, subject: Line, demo: Line, inquiry: Line,
+  privacy: Line, message: Line, consent: Line, send: Line,
+  success: Line, invalid: Line, failed: Line,
+});
+
 const Claim = z.strictObject({
   id: text(1, 40),
   claim: text(1, 200),
@@ -139,6 +147,7 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   pages: marketingTable(Page, { min: 1 }),
   claimsList: marketingTable(Claim),
   firstScreen: FirstScreen.optional(),
+  contactForm: ContactForm.optional(),
   selfCheck: marketingSection({
     preHandoffChecklistResult: marketingProse(800),
   }),
@@ -167,4 +176,5 @@ export const MARKETING_WEBSITE_COPY_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen"] as const;
+export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen",
+  "contactForm"] as const;

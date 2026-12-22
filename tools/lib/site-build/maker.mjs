@@ -121,6 +121,7 @@ export async function buildSite(d) {
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
     captures: d.order.screenAssets ?? [],
+    contactForm: (copy.body ?? copy).contactForm,
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,

@@ -1,6 +1,7 @@
 // A stand-in website-copy for the inner pages, free to build and clean
 // under site-guard's word bans. Arabic strings are ones already in the
 // repository (source.js, client lines): none is written here.
+import fs from 'node:fs';
 import { SOURCE } from '../../docs/briefs/site-v3-client/source.js';
 import { briefFixture, copyFixture } from
   '../lib/site-build-fixture.mjs';
@@ -113,14 +114,110 @@ const marketingPage = (base) => ({ ...base,
     [[AR.footer.product, mkBlock(1)], [AR.footer.about, mkBlock(2)]]),
 });
 
+const AIM = 'We aim to be the strongest and most advanced software solution '
+  + 'provider in the region.';
+
+// each block its own order of the pool, so no page repeats another
+const POOL = [...MK_AR, AR.footer.about, AR.footer.contact,
+  AR.sectors.marketing.name, AR.footer.product];
+const arOwn = (seed) => joined(Array.from({ length: 24 }, (_, i) =>
+  POOL[(seed + i * (seed % 2 ? 2 : 3) + Math.floor(i / POOL.length))
+    % POOL.length])).split(/\s+/).slice(0, 50).join(' ');
+
+const aboutPage = (base) => ({ ...base,
+  english: md('One business solution, built sector by sector',
+    'QuotesDone Technologies, in Dubai, makes complete business systems, '
+    + 'each shaped for the work of one sector. MubinFlow - Insurance Brokers '
+    + 'serves the brokerage, its company clients and the people who hold '
+    + 'cover. MubinFlow - Marketing covers the marketing of a company from '
+    + 'one place, with its owner approving the work.', [
+    ['What the company is', 'An all-in-one business solution, built sector '
+      + 'by sector. Each system is shaped around the daily work of its '
+      + 'sector, so the people who do that work find their own screens and '
+      + 'their own words in it. The same company makes each system and '
+      + 'looks after it in Dubai.'],
+    ['Vision', `${AIM} The way there is one sector at a time: learn how the `
+      + 'work of a sector is really done, build the whole system that work '
+      + 'needs, and keep improving it with the people who use it each day.'],
+  ]),
+  arabic: md(AR.footer.about, arOwn(1),
+    [[AR.footer.product, arOwn(2)], [AR.footer.contact, arOwn(3)]]),
+  callsToAction: [{ label: both('Open the contact form', AR.footer.contact),
+    destination: '/contact#form' }],
+});
+
+const contactPage = (base) => ({ ...base,
+  english: md('Ask for a demo or send an inquiry', 'Choose the product, say '
+    + 'whether you want a demo or have an inquiry, and tell us what your '
+    + 'company does. The form asks for your name, your email address and '
+    + 'your message. For a request about your personal data, choose Privacy '
+    + 'request as the subject.', []),
+  arabic: md(AR.footer.contact, arOwn(5), []),
+});
+
 const CLEAN = { '/insurance-brokers': brokersPage,
-  '/marketing': marketingPage };
+  '/marketing': marketingPage, '/about': aboutPage,
+  '/contact': contactPage };
+
+/** The signed footer, exactly. */
+export const FOOTER = ['MubinFlow is made by QuotesDone Technologies, Dubai, '
+  + 'United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275',
+'\u00a9 2026 QuotesDone Technologies'];
+const signed = (page) => (page.path === '/' ? { ...page, english:
+  `${page.english.split('\n\n---\n\n')[0]}\n\n---\n\n${
+    FOOTER.join('\n\n')}` } : page);
+
+const contactFixture = () => ({
+  name: both('Full name', 'الاسم الكامل'),
+  email: both('Email address', 'البريد الإلكتروني'),
+  subject: both('Subject', AR.footer.product),
+  demo: both('A demo', 'طلب عرض توضيحي'),
+  inquiry: both('An inquiry', 'هذا الاستفسار'),
+  privacy: both('Privacy request', 'طلب متعلق بالخصوصية'),
+  message: both('Your message', 'رسالتك'),
+  consent: both('I agree that my name, email address and message are used '
+    + 'to answer this request, including processing outside the UAE by the '
+    + 'hosting provider.', AR.footer.tagline),
+  send: both('Send', 'إرسال'),
+  success: both('Thank you. We have your message.', 'وصلتنا رسالتك'),
+  invalid: both('Please fill in the marked fields.', AR.footer.tagline),
+  failed: both('Your message was not sent. Please try again.',
+    AR.footer.tagline),
+});
+
+const filed = (doc, lang) => fs.readFileSync(new URL(
+  `../../jobs/mubinflow-ae-site/docs/legal/${doc}.${lang}.txt`,
+  import.meta.url), 'utf8');
+
+/** A legal page carries the client's filed text, as it stands. */
+const legalPage = (heading, titleAr) => ({ heading, path:
+  `/${heading.toLowerCase()}`, purpose: 'read the text', gloss: 'filed',
+evidence: [], callsToAction: [],
+english: filed(heading.toLowerCase(), 'en'),
+arabic: filed(heading.toLowerCase(), 'ar'),
+seo: { titleEn: heading, titleAr, descriptionEn: `${heading} of use`,
+  descriptionAr: titleAr } });
+
+// each text opens with its own title
+const titled = (doc) => filed(doc, 'ar').split('\n')[0].replace(/^#+\s*/, '');
+
+const LEGAL = () => [legalPage('Privacy', titled('privacy')),
+  legalPage('Terms', titled('terms'))];
+
+export const pagesBriefFixture = () => {
+  const brief = briefFixture();
+  brief.pages.push(...LEGAL().map((p) => ({ name: p.heading,
+    purpose: p.purpose, action: 'read', priority: 'must' })));
+  return brief;
+};
 
 /** The five-page fixture with the first screen and clean product pages. */
 export function pagesCopyFixture() {
   const copy = copyFixture();
   copy.firstScreen = firstScreenFixture();
-  copy.pages = copy.pages.map((p) => CLEAN[p.path]?.(p) ?? p);
+  copy.contactForm = contactFixture();
+  copy.pages = copy.pages.map((p) => signed(CLEAN[p.path]?.(p) ?? p));
+  copy.pages.push(...LEGAL());
   return copy;
 }
 

@@ -31,7 +31,7 @@ function inPage() {
     if (i.complete && !i.naturalWidth) out.push(`broken image ${
       (i.currentSrc || i.src).split('/').pop()}`);
   }
-  const boxes = [...document.querySelectorAll('h1,h2,h3,p,li,img,a,button')]
+  const boxes = [...document.querySelectorAll('h1,h2,h3,p,li,img,a,button,label,input,select,textarea')]
     .map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0)
     .map((r) => [r.top + scrollY, r.bottom + scrollY])
     .sort((a, b) => a[0] - b[0]);

@@ -12,7 +12,7 @@ import { buildMaker } from '../../tools/lib/website-build-maker.mjs';
 import { guidelinesOf } from '../../tools/lib/plan-guidelines.mjs';
 import { config } from '../../tools/lib/pre-make.mjs';
 import { serve } from '../../tools/lib/site-qa-serve.mjs';
-import { pagesCopyFixture } from '../../tools/fixtures/site-pages-copy.mjs';
+import { pagesBriefFixture, pagesCopyFixture } from '../../tools/fixtures/site-pages-copy.mjs';
 import { measure } from './pages-measure.mjs';
 
 const SCREENS = ['broker-home', 'client-claims', 'company-fleet',
@@ -28,6 +28,8 @@ const filed = (a) => order.records.findLast((r) => r.artifact === a)
 // the filed captures of both products, as the order registers them
 order.screenAssets = JSON.parse(fs.readFileSync(
   'docs/briefs/site-v3-client/screens/marketing/assets.json', 'utf8'));
+fs.writeFileSync(filed('website-brief'), JSON.stringify(
+  { body: pagesBriefFixture() }));
 fs.writeFileSync(filed('website-copy'), JSON.stringify(
   { body: pagesCopyFixture() }));
 // the signed concept's own screens, not the stand-in list

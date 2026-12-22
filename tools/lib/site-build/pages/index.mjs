@@ -1,8 +1,13 @@
 // The pages this folder composes in code, so no seat designs them. The
 // renderer asks here first; a page no composer knows is left to it.
 import fs from 'node:fs';
-import { productFaults, productOf } from './product-facts.mjs';
+import { aboutBody, aboutFaults } from './about.mjs';
+import { contactBody, contactFaults } from './contact.mjs';
+import { kindOf } from './kind.mjs';
+import { legalPageBody } from './legal-page.mjs';
+import { productFaults } from './product-facts.mjs';
 import { productBody } from './product.mjs';
+import { wordFaults } from './words.mjs';
 
 const css = (name) => fs.readFileSync(new URL(name, import.meta.url),
   'utf8');
@@ -16,15 +21,29 @@ export function homeMotion() {
   return found[0];
 }
 
+const KINDS = {
+  product: { body: productBody, faults: productFaults,
+    css: () => [css('product.css'), css('window.css'), homeMotion()] },
+  contact: { body: contactBody,
+    faults: (p, ctx) => [...wordFaults(p), ...contactFaults(p, ctx)],
+    css: () => [css('plain.css'), css('contact.css')] },
+  about: { body: aboutBody,
+    faults: (p) => [...wordFaults(p), ...aboutFaults(p)],
+    css: () => [css('plain.css'), css('about.css')] },
+  legal: { body: legalPageBody, faults: () => [],
+    css: () => [css('legal-page.css')] },
+};
+
 /** { body, css } of a composed page, or null. `linkOf(destination)`. */
 export function composed(page, lang, ctx, linkOf) {
-  if (!productOf(page, ctx)) return null;
-  return { body: productBody(page, lang, ctx, linkOf),
-    css: [css('product.css'), css('window.css'), homeMotion()].join('\n') };
+  const kind = KINDS[kindOf(page, ctx)];
+  if (!kind) return null;
+  return { body: kind.body(page, lang, ctx, linkOf),
+    css: kind.css().join('\n') };
 }
 
-export const isComposed = (page, ctx) => Boolean(productOf(page, ctx));
+export const isComposed = (page, ctx) => Boolean(kindOf(page, ctx));
 
 /** Why a composed page cannot be built. */
 export const composedFaults = (pages, ctx, languages) => pages
-  .flatMap((p) => productFaults(p, ctx, languages));
+  .flatMap((p) => KINDS[kindOf(p, ctx)]?.faults(p, ctx, languages) ?? []);

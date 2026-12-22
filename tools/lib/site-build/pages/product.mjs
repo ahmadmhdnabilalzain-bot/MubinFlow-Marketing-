@@ -1,10 +1,11 @@
 // A product page: its opening (opening.mjs), then one held scene per
 // section of the copy, each with one screen. Code places; the words are
 // website-copy's own.
-import { esc, tagOf } from '../html.mjs';
+import { esc } from '../html.mjs';
 import { appWindow, desk, DESK, name } from './opening.mjs';
 import { pairScreens } from './pair.mjs';
 import { panel, screenIn } from './panel.mjs';
+import { wordsOf } from './words-of.mjs';
 import { productOf } from './product-facts.mjs';
 
 /** The scene compositions, taken in turn. */
@@ -12,21 +13,6 @@ export const SCENES = ['close', 'floor', 'rise'];
 
 const action = (call, lang, href) => `<a class="btn" href="${
   esc(href)}">${esc(call.label[lang])}</a>`;
-
-/** The words of one section, in their order. */
-function words(nodes) {
-  const out = [];
-  nodes.forEach((n, i) => {
-    if (n.k !== 'li') out.push(tagOf(n));
-    else if (nodes[i - 1]?.k !== 'li') {
-      const run = nodes.slice(i);
-      const end = run.findIndex((x) => x.k !== 'li');
-      out.push(`<ul>${run.slice(0, end < 0 ? run.length : end)
-        .map((x) => tagOf(x)).join('')}</ul>`);
-    }
-  });
-  return out.join('\n');
-}
 
 /** `s`: { nodes, ids, i, p, lang, ctx } */
 function scene({ nodes, ids, i, p, lang, ctx }) {
@@ -37,7 +23,7 @@ function scene({ nodes, ids, i, p, lang, ctx }) {
     } st-card${from ? ` pp-from-${from}` : ''}`, nodes[0].t, { crop: true });
   }).join('\n');
   return `<section class="pp-scene pp-${SCENES[i % SCENES.length]}" `
-    + `id="s${i + 1}">\n<div class="pp-say">\n${words(nodes)}\n</div>\n`
+    + `id="s${i + 1}">\n<div class="pp-say">\n${wordsOf(nodes)}\n</div>\n`
     + `<div class="pp-stand">\n${shots}\n</div>\n</section>`;
 }
 

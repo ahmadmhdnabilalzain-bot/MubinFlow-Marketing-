@@ -5,7 +5,6 @@ import path from 'node:path';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
-import { legalBody } from './legal.mjs';
 import { stageHero } from './stage.mjs';
 import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
@@ -109,7 +108,6 @@ function footer(page, lang, ctx) {
 
 function body(page, lang, plan, ctx) {
   const doc = page.doc[lang];
-  if (page.legal) return legalBody(doc);
   const made = composed(page, lang, ctx, (d) => linkOf(d, lang, ctx));
   if (made) return made.body;
   const acts = actionsOf(page, lang, ctx);
