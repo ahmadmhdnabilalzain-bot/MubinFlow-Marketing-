@@ -13,6 +13,7 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { fitPlan } from "./gen-loop-plan.mjs";
 import { current } from "./pre-make.mjs";
 import { guidelinesOf } from "./plan-guidelines.mjs";
+import { isWeb, jobCraft } from "./craft-handover.mjs";
 import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
@@ -56,6 +57,12 @@ async function ask(ctx, step, model, task, files = []) {
   return a.text;
 }
 
+/** The job with the craft pages of this work before it (4zi). */
+const handed = (ctx, verb, task) => {
+  const craft = jobCraft(ctx.job, verb);
+  return craft ? `${craft.text}\n\n${task}` : task;
+};
+
 const mark = (r, name, status) => r.steps.push({ name, status });
 
 /** A prompt held to the pre-make rules before it is rendered. */
@@ -63,13 +70,16 @@ const fitted = (ctx, text, files) => fitPlan(ctx.job, text, files,
   (task) => ask(ctx, "draft", ctx.models.draft, task));
 
 async function draftStep(ctx, media) {
-  // a plan that makes a picture is written with the gate's guideline
-  // files in front of it, and lists them (4tn); else the gate refuses
+  // every maker of media is handed the craft of that work (4zi); the
+  // web design bans go to web work only. The plan lists the gate's
+  // files either way (4tn)
   const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
     : { files: [], text: "" };
+  const bans = isWeb(ctx.job) ? g.text : "";
+  const task = bans ? `${bans}\n\n--- job ---\n${ctx.job.task}`
+    : ctx.job.task;
   const first = await readAnswer((t) => ask(ctx, "draft",
-    ctx.models.draft, t, ctx.job.files ?? []), g.text
-    ? `${g.text}\n\n--- job ---\n${ctx.job.task}` : ctx.job.task,
+    ctx.models.draft, t, ctx.job.files ?? []), handed(ctx, "write", task),
   (text) => text);
   mark(ctx.record, "pool", "done");
   mark(ctx.record, "draft", "done");
@@ -82,8 +92,9 @@ async function draftStep(ctx, media) {
 }
 
 async function reviewStep(ctx, draft) {
-  const task = `${ctx.job.task}\n\n--- draft ---\n${draft.text}`
-    + (draft.render ? `\n\n--- render ---\n${draft.render.note ?? ""}` : "");
+  const task = handed(ctx, "judge", `${ctx.job.task}\n\n--- draft ---\n${
+    draft.text}` + (draft.render
+    ? `\n\n--- render ---\n${draft.render.note ?? ""}` : ""));
   // the reviewer sees the draft's pixels: the render's pictures, or,
   // for text that is a page, the page shot by the port (fix-seat-sees)
   const files = draft.render?.files ?? ctx.job.files
@@ -106,8 +117,8 @@ async function adjustStep(ctx, draft, review) {
   }
   const list = JSON.stringify(review.adjustments);
   const a = await readAnswer((t) => ask(ctx, "adjust", ctx.models.draft,
-    t), `${ctx.job.task}\n\n--- draft ---\n${draft.text}\n\n`
-    + `--- adjustments ---\n${list}`, (text) =>
+    t), handed(ctx, "write", `${ctx.job.task}\n\n--- draft ---\n${
+    draft.text}\n\n--- adjustments ---\n${list}`), (text) =>
     parseAdjust(text, review.adjustments.length));
   ctx.record.adjustments = review.adjustments.map((x, i) => ({ ...x,
     ...a.rows[i] }));

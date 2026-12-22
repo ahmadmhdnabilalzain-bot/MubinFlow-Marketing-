@@ -713,20 +713,6 @@
   "added": "2026-12-22"
  },
  {
-  "id": "4zd",
-  "grade": "partial",
-  "unit": "w-social-buyer",
-  "plan": [
-   "The writer is told who buys, what they use and what differs, and a",
-   "buyer's check reads the piece before a picture is paid for."
-  ],
-  "files": [
-   "tools/lib/social-idea.mjs"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
   "id": "4ze",
   "grade": "partial",
   "unit": "w-positioning",
@@ -781,40 +767,12 @@
   "added": "2026-12-22"
  },
  {
-  "id": "4zi",
-  "grade": "partial",
-  "unit": "w-real-people",
-  "plan": [
-   "The packs' photography and realism pages reach each picture and film",
-   "prompt, and a realism check refuses people that look generated."
-  ],
-  "files": [
-   "tools/lib/social-people.mjs"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
   "id": "4zj",
   "grade": "partial",
   "unit": "w-real-people",
   "plan": [
    "The judge of a people picture reads face and hand crops against the",
    "bar, and a picture that looks made is refused."
-  ],
-  "files": [
-   "tools/lib/social-people.mjs"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zk",
-  "grade": "partial",
-  "unit": "w-real-people",
-  "plan": [
-   "Cast, reference views, person on file, scene, film: steps in code; a",
-   "scene without an accepted person is refused by a test."
   ],
   "files": [
    "tools/lib/social-people.mjs"

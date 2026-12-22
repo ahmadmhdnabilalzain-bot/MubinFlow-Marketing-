@@ -20,11 +20,14 @@ import { FAL_ENDPOINTS } from "./fal-ops";
 import type { FalMuseInputs } from "./fal-types-muse";
 import type { FalNb3Inputs } from "./fal-types-nb3";
 import type { FalWanInputs } from "./fal-types-wan";
+import type { FalFluxInputs } from "./fal-types-flux";
+import type { FalMuseimageInputs } from "./fal-types-museimage";
 import type { CallContext, Failure } from "./types";
 
 /** Every endpoint of the allowed models with its typed input: each
  * field of fal's schema (generated: fal-types-*.ts). */
-export type FalInputs = FalNb3Inputs & FalMuseInputs & FalWanInputs;
+export type FalInputs = FalNb3Inputs & FalMuseInputs
+  & FalWanInputs & FalFluxInputs & FalMuseimageInputs;
 
 export type FalOp = { endpoint: string; model: string; fn: string;
   body: Record<string, unknown>; cost: number;
@@ -43,7 +46,7 @@ export function planFalOp(model: string, fn: string,
   const { facts = {}, uploads = [] } = o;
   const id = genModelOf("picture", model) ?? genModelOf("video", model);
   if (!id) return refuse(`"${model}" is not an allowed model: only `
-    + "nano_banana_3, muse_video_2_0 and happy_wan (LEDGER 4pa, 4pc)");
+    + "a model of org/gen-models.json (LEDGER 4pa, 4zm)");
   const endpoint = falEndpoint(id, fn);
   if (!endpoint) return refuse(`${id} has no function "${fn}": it has ${
     falFunctions(id).join(", ")}`);
@@ -75,7 +78,7 @@ function premakeRefusals(plan: Plan, config: unknown): string | null {
   return r.length ? r.map((x) => x.why).join("; ") : null;
 }
 
-const noun = (model: string) => model === "nano_banana_3" ? "picture"
+const noun = (model: string) => genModelOf("picture", model) ? "picture"
   : "film";
 
 /** Sends a planned operation; returns every file, in fal's order. */

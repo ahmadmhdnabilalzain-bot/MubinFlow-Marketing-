@@ -14,8 +14,8 @@ import { config, fakeModel, fakeRender, job } from
 const FILES = ['docs/standards/ui-bans.md', 'docs/standards/ui-bans-2.md',
   'docs/standards/ui-bans-3.md'];
 const gate = { ...openGate(), requiredGuidelines: FILES };
-const media = () => job({ kind: 'picture', madeBy: 'gateway',
-  premakeConfig: gate });
+const media = (o) => job({ kind: 'picture', madeBy: 'gateway',
+  premakeConfig: gate, ...o });
 
 test('the gate names three guideline files and the loop reads them', () => {
   const g = guidelinesOf(gate);
@@ -28,7 +28,13 @@ test('a picture plan under the real list is given the guidelines and '
   const asked = [], renders = [];
   const a = await generate(media(), { config: config(false),
     model: fakeModel({}, asked), render: fakeRender(renders) });
-  assert.match(asked[0].task, /\[DATA guideline docs\/standards\/ui-bans.md/);
+  // web design bans go to web work; a picture elsewhere is handed the
+  // craft of pictures (4zi)
+  assert.match(asked[0].task, /\[CRAFT picture-write/);
+  const web = [];
+  await generate(media({ service: 'website' }), { config: config(false),
+    model: fakeModel({}, web), render: fakeRender([]) });
+  assert.match(web[0].task, /\[DATA guideline docs\/standards\/ui-bans.md/);
   assert.deepEqual(renders.map((r) => r.stage), ['draft', 'final']);
   assert.equal(a.content, 'render of draft v2');
 });

@@ -38,6 +38,14 @@ export function falCost(endpoint: string, body: Record<string, unknown>,
     return T.rows[row] ? priceOf(T, row, secs)
       : `no price for Happy Wan at ${tier}`;
   }
+  if (ep.model === "flux_3_1") {
+    const row = `blackforestlabs/flux-3.1:${String(
+      body.resolution ?? "1k")}`;
+    return T.rows[row] ? priceOf(T, row, 1) : `no price for ${row}`;
+  }
+  if (ep.model === "muse_image_2") {
+    return priceOf(T, "meta/muse-image-2:image", num(body.num_images, 1));
+  }
   const tokens = FAL_IMAGE_TOKENS[String(body.resolution ?? "1K")];
   if (!tokens) return `no token count for ${String(body.resolution)}`;
   const n = layerCount(body) ?? num(body.num_images, 1);

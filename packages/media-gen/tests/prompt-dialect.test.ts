@@ -35,8 +35,10 @@ describe("film dialects write sheet B", () => {
       const r = ok(buildPrompt(two("muse")));
       expect(r.prompt).toContain("Shot 1 [0-4 s] Medium shot.");
       expect(r.prompt).toContain("Shot 2 [4-10 s] Close-up shot.");
-      expect(r.prompt).toContain(REALISM);
-      expect(r.prompt).toContain(NO_WORDS);
+      // Meta's guide: say what is in the picture, never a ban list
+      expect(r.prompt).toContain("Skin looks as the age");
+      expect(r.prompt).not.toContain(REALISM);
+      expect(r.prompt).not.toContain(NO_WORDS);
       expect(r.fields).toMatchObject({ mode: "generate", duration: 10,
         aspect_ratio: "9:16" });
     });
@@ -76,10 +78,12 @@ describe("film dialects write sheet B", () => {
       action: "pours water over the stone" })] })));
     expect(codes(h, "warnings")).toContain("fault-particles");
   });
-  it("marks both as unverified: no maker guide was read", () => {
+  it("marks only the unread maker as unverified", () => {
     for (const f of ["happy-wan", "muse"] as FilmFamily[]) {
       const r = ok(buildPrompt(film({ family: f, seconds: 8 })));
-      expect(codes(r, "warnings")).toContain("family-unverified");
+      // Meta's guide was read on 2026-12-22 (video-muse.md)
+      expect(codes(r, "warnings").includes("family-unverified"))
+        .toBe(f === "happy-wan");
     }
   });
 });

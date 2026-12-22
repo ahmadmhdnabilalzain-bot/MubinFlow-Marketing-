@@ -11,7 +11,7 @@ export const OFF_LIST = [
   /seedance/i, /seedream/i, /\bkling/i, /\bveo[-_ .]?\d/i, /minimax/i,
   /hailuo/i, /happy[-_ ]?horse/i, /happy[-_ ]?wan[-_ ]?prime/i,
   /\bwan[-_ ]?([23][._-]|[23]\b)/i, /wan\/v?2/i, /gpt[-_ ]image/i,
-  /\brecraft/i, /\bsoul[-_ ]?(2|id)/i, /\bflux[-_ ]?\d/i, /z-image/i,
+  /\brecraft/i, /\bsoul[-_ ]?(2|id)/i, /\bflux[-_ ]?(?!3[._-]1)\d/i, /z-image/i,
   /grok[-_ ]?(video|image|imagine)/i, /gemini-omni|omni-1\./i,
   /nano[-_ ]banana[-_ ]2/i, /ideogram/i, /\bluma (ai|dream|labs)/i,
   /runway[-_ ]?(gen|ml)/i,
@@ -68,16 +68,17 @@ export function offListHits(root, exempt) {
 export function listProblems(list) {
   const out = [];
   const ids = (k) => (list[k] ?? []).map((e) => e.id);
-  if (ids('picture').join() !== 'nano_banana_3') out.push(
-    `pictures must be exactly nano_banana_3, not ${ids('picture')}`);
+  const pictures = 'flux_3_1,muse_image_2,nano_banana_3';
+  if (ids('picture').slice().sort().join() !== pictures) out.push(
+    `pictures must be exactly ${pictures}, not ${ids('picture')}`);
   if (ids('video').slice().sort().join() !== 'happy_wan,muse_video_2_0') {
     out.push(`video must be exactly happy_wan and muse_video_2_0, not ${
       ids('video')}`);
   }
   for (const k of ['picture', 'video']) {
     for (const e of list[k] ?? []) {
-      if (!/^4p[a-c]$/.test(e.ledger ?? '')) out.push(
-        `${e.id} has no ledger id 4pa to 4pc`);
+      if (!/^4(p[a-c]|zm)$/.test(e.ledger ?? '')) out.push(
+        `${e.id} has no ledger id 4pa to 4pc, 4zm`);
       if (!(e.names ?? []).includes(e.id)) out.push(
         `${e.id} does not list its own id among its names`);
     }

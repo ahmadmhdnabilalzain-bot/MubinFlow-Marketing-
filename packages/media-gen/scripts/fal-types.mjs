@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILES = { nano_banana_3: "nb3", muse_video_2_0: "muse",
-  happy_wan: "wan" };
+  happy_wan: "wan",
+  flux_3_1: "flux", muse_image_2: "museimage" };
 
 const pascal = (id) => id.split(/[^a-z0-9]+/i).filter(Boolean)
   .map((w) => w[0].toUpperCase() + w.slice(1)).join("");
@@ -92,5 +93,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [tag, t] of Object.entries(render(snap))) {
     fs.writeFileSync(`${dir}/fal-types-${tag}.ts`, t);
   }
-  console.log("wrote fal-types-nb3.ts, fal-types-muse.ts, fal-types-wan.ts");
+  console.log(`wrote fal-types for ${Object.values(FILES).join(", ")}`);
 }
