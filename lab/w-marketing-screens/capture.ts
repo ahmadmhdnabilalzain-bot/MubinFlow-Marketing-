@@ -34,7 +34,10 @@ const shots = (job: string, phone: boolean): Shot[] => PAGES(job)
   .flatMap(([name, url, wide, narrow, head, arabic]) => {
     const cards = phone ? narrow : wide;
     return cards ? (arabic ? [false, true] : [false]).map((ar) =>
-      ({ name, url, ar, phone, cards, head })) : [];
+      // a phone's results card stands alone, so it is near a broker
+      // screen's shape and can stand level with one
+      ({ name, url, ar, phone, cards,
+        head: head && !(phone && name === "results") })) : [];
   });
 
 async function run(browser: Browser, folder: string, port: number,

@@ -1,6 +1,7 @@
 // What a product page is built from. A brief page is a product page when
 // a product of website-copy's first screen carries its name; its words
 // and screens are that product's. Nothing here writes a word.
+import { screenIn } from './panel.mjs';
 import { wordFaults } from './words.mjs';
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
@@ -35,18 +36,18 @@ export function productOf(page, ctx) {
 const reads = (s) => s.phone ?? s.detail;
 const ratio = (s) => reads(s).h / reads(s).w;
 
-// shapes this close stand level as one scene
-const LEVEL = 0.15;
+// shapes this close end level, with no foot under the shorter one
+const LEVEL = 0.03;
 
-/** For two products: one screen each of one shape; among level pairs the
- * second's latest capture, then the nearer shape; null without. */
-export function scenePair(ctx) {
+/** For two products: one screen each of one shape in the page's language;
+ * among level pairs the second's latest capture, then the nearer shape;
+ * null without. */
+export function scenePair(ctx, lang = 'en') {
+  const seen = (id) => screenIn(ctx, id, lang);
   const [a, b] = (ctx.first?.groups ?? []).map((g) => capturesOf(
-    g.product.en, ctx).filter((id) => reads(ctx.screens[id])
-    && ctx.screens[id].type));
+    g.product.en, ctx).filter((id) => reads(seen(id)) && seen(id).type));
   const all = (a ?? []).flatMap((x) => (b ?? []).map((y) => [x, y]));
-  const apart = ([x, y]) => Math.abs(ratio(ctx.screens[x])
-    - ratio(ctx.screens[y]));
+  const apart = ([x, y]) => Math.abs(ratio(seen(x)) - ratio(seen(y)));
   const off = (m) => Number(apart(m) > LEVEL);
   const best = all.sort((m, n) => off(m) - off(n)
     || b.indexOf(n[1]) - b.indexOf(m[1]) || apart(m) - apart(n))[0];

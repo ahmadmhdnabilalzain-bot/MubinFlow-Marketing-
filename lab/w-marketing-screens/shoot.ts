@@ -69,9 +69,10 @@ function clipBox([first, last, head]: [number, number, boolean]): Box {
       .getBoundingClientRect().bottom <= boxes[0]!.top + 2).pop();
   if (h) boxes.unshift(h.getBoundingClientRect());
   const x = Math.min(...boxes.map((b) => b.left)) - 16;
-  const y = Math.min(...boxes.map((b) => b.top)) + scrollY - 16;
+  // with no heading the text above stands close: a thinner margin
+  const y = Math.min(...boxes.map((b) => b.top)) + scrollY - (h ? 16 : 8);
   return { x, y, width: Math.max(...boxes.map((b) => b.right)) + 16 - x,
-    height: Math.max(...boxes.map((b) => b.bottom)) + scrollY + 16 - y };
+    height: Math.max(...boxes.map((b) => b.bottom)) + scrollY + 8 - y };
 }
 
 /** The smallest type inside `box`, in the product's own px. */

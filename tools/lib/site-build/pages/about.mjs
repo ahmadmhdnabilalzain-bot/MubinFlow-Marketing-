@@ -21,7 +21,7 @@ export function aboutFaults(page) {
 
 /** What the company is, beside a screen of each product, each labelled. */
 function opening(lead, lang, ctx) {
-  const family = (scenePair(ctx) ?? leadScreens(ctx)).map((p, i) => {
+  const family = (scenePair(ctx, lang) ?? leadScreens(ctx)).map((p, i) => {
     const note = ctx.first.groups.find((g) => g.product.en === p.name)
       ?.note?.[lang];
     // two stand side by side, so a filed phone twin is what reads there
