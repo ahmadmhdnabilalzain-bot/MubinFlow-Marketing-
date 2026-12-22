@@ -9,6 +9,7 @@ import { forCall, guideBlock, resolve, ROOT, takeFollowed } from
   "./lib/actions.mjs";
 import { fillGaps, keep, readGaps, stored } from "./lib/action-gaps.mjs";
 import { auditDue } from "./lib/guide-audit.mjs";
+import { gatedCommand, readUsage, withUsage } from "./lib/usage.mjs";
 import { assemble, inject, withPassages } from "./lib/model-door.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { retrieve } from "./lib/pool-retrieve.mjs";
@@ -154,4 +155,25 @@ test("a page the index lists and the disk lacks does not stop the door",
     const got = retrieve({ services: ["social-content"], kind: "make",
       role: "sound-designer", query: "voice take narration speech", root });
     assert.ok(got.length > 0);
+  });
+
+test("the gateway hands the guides over and records which were followed",
+  async (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "used-"));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    let handed = "";
+    const got = await withUsage({ job: "INT-guides", step: "s",
+      role: "copywriter", service: "social-content", root },
+    () => gatedCommand({ provider: "anthropic", model: "claude-sonnet-5-6",
+      query: "Write a caption.", actions: ["caption"], estimateUsd: 1 },
+    async (k) => {
+      handed = k.guides;
+      return { text: "A caption.\n<guides>G1: short</guides>", costUsd: 0,
+        units: { tokensIn: 1, tokensOut: 1 }, requestId: "r" };
+    }));
+    assert.match(handed, /## The guides for this action: caption/);
+    assert.equal(got.text, "A caption.");
+    const lines = readUsage(path.join(root, "internal", "INT-guides"));
+    assert.match(JSON.stringify(lines),
+      /"followed":"G1: short"/);
   });

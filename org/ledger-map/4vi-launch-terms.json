@@ -1015,8 +1015,12 @@
  {
   "id": "4zl",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/actions-sites.test.mjs",
+   "tools/actions.test.mjs"
+  ],
+  "fix": "None needed",
   "why": "every seat is handed the pool's guide for its work, by code"
  },
  {
@@ -1029,15 +1033,24 @@
  {
   "id": "4zn",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/actions.test.mjs",
+   "tools/actions-sites.test.mjs",
+   "tools/rule-binding.test.mjs"
+  ],
+  "fix": "None needed",
   "why": "each action opens the guides written for it"
  },
  {
   "id": "4zo",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/actions.test.mjs",
+   "tools/web-guide.test.mjs"
+  ],
+  "fix": "None needed",
   "why": "a missing guide is researched, used, recorded and filed"
  },
  {
