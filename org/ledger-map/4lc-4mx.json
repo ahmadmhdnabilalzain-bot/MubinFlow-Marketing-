@@ -1793,12 +1793,12 @@
  {
   "id": "4sj",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/device-profiles.test.mjs: 4sj: the profiles are real",
-   "tools/device-profiles.test.mjs: planted 4sj: a report without the gap"
+   "tools/device-run.test.mjs",
+   "tools/device-profiles.test.mjs"
   ],
-  "why": "profiles and gap line coded; a WebKit run needs the browser installed"
+  "why": "CI runs both device profiles; a missing browser fails the job"
  },
  {
   "id": "4sk",
