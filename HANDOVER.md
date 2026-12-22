@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T13:36Z (lead)
+Updated: 2026-12-22T15:48Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -25,43 +25,39 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 13:36Z)
+## Current state (22 December, 15:48Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
 LEDGER 4xy to 4zb.
 
 - Own site (order mubinflow-ae-site): text, pictures and design are
   filed; concept card-s-3 (4yo). Nothing waits for the owner before the
-  finished site (4yx). The home page's opening and lower sections are
-  joined and follow the picked picture. Next: join claude/w-site-inner
-  (round 2: phone-width screens), free rebuild, look at every page in
-  both languages, then the paid build: `node --import tsx
+  finished site (4yx). All pages are joined and looked at in both
+  languages; the paid build started 15:43Z: `node --import tsx
   tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
-  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below), then
+  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
   an independent review, then tell the owner it is ready.
 - Social test (4yy, worktree /home/user/wt-social, branch
   claude/w-social-design, not yet joined): three pieces of Insurance
   Brokers: carousel, motion graphics, cinematic; English only (4yz).
-  Carousel: the owner refused the symbolic cover; a software client's
-  cover is now its own real screens, drawn by code (4zb,
-  tools/lib/social-cover.mjs), and screens are cut only between cards
-  and rows (tools/lib/screen-bands.mjs). It is with the creative
-  director: `node --import tsx tools/social-order-run.mjs next --spend`.
-  A video's script goes to the owner before it is made (4xa). The
-  Marketing set waits for its app.
-- Joined today: the full suite's fixes (the app's production build, now
-  a step of check.yml; job journals kept in parts) and the launch of a
-  client site by code, reviewed (claude/w-go-live). Nothing deployed.
-- Limits that make no sense are removed (4za): W-LIMITS-1
-  session_01VEtrwmj4MNWBsKXFNmmHme (contract, engine), W-LIMITS-4
-  session_01VEtrwnhSPeeJTU4i6n1b2P (app, services, intake), and a helper
-  on claude/w-limits-3 (website, card, social and film tools).
-- Other running work: W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB;
-  W-LAUNCH-SCREENS session_01VEtrwmxidDoeTf24tfQL35 (the client's
-  hosting access and domain steps in the app); helpers on
-  claude/w-host-2 and claude/w-blocks. Waiting for a free place in the
-  account's limit: W-REVIEW-SOCIAL-DESIGN
-  session_01VEtrwkGVQhoeT6HZRhx9je (send it one message to start).
+  4zb: a photographed scene is wanted; every piece carries a scenario
+  and a hook, never app screenshots alone, never an object that only
+  stands for something. Carousel p1 (a client's call after a crash) was
+  shown to the owner at 15:20Z and waits for approve or comment:
+  `node --import tsx tools/social-order-run.mjs approve p1`. `redraw p1`
+  draws it again free. p2's open script was written on the refused idea:
+  it is written again before the owner sees it (4xa). The Marketing set
+  waits for its app.
+- Limits that make no sense are removed (4za): claude/w-limits-1 and
+  claude/w-limits-4 are done, claude/w-limits-3 is finishing.
+- W-JOIN-5 session_01VEtrwk3xLW43hwfsJW1KW2 reviews and joins limits-1,
+  limits-4, launch-screens and full-suite into claude/w-join-5;
+  W-REVIEW-SOCIAL-DESIGN session_01VEtrwkGVQhoeT6HZRhx9je reviews the
+  social branch: both were waiting for a free place at 15:20Z (one
+  message starts them). W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
+- Helpers in this session: claude/w-host-2 (reviewed; live run left),
+  claude/w-blocks (block library), claude/w-approve-form (an approval
+  also covers the form's settings).
 - Before a merge to main: three files over 5 MB under
   jobs/mubinflow-ae-site, and `npm run seo` on that job's old build.
 - The Arabic checkers must run on the machine that makes Arabic:
