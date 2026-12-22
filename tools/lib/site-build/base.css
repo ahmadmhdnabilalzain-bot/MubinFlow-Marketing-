@@ -189,6 +189,6 @@ min-height:44px;min-width:44px;color:var(--muted)}
 no word ends in a cut */
 @media(max-width:40rem){
 picture:has(>source[media]) img{mask-image:linear-gradient(to right,
-#000 82%,transparent)}
+#000 76%,rgb(0 0 0/.55) 90%,transparent)}
 picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
-#000 82%,transparent)}}
+#000 76%,rgb(0 0 0/.55) 90%,transparent)}}
