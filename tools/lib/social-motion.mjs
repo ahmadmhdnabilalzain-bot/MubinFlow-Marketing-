@@ -115,6 +115,8 @@ export async function catalogueSummary() {
   const { isOptional } = await import(pkg('studio/src/props.ts'));
   const by = new Map();
   for (const c of reg.COMPONENT_LIST) {
+    // the story family is built by code from a storyboard
+    if (c.meta.family === 'story') continue;
     const given = SEAM_PROPS[c.meta.id] ?? [];
     const need = c.props.filter((s) => !isOptional(s)
       && !given.includes(s.name)).map((s) => s.name);
@@ -145,10 +147,8 @@ const read = async (files, ref) => {
   return Buffer.from(got.bytes);
 };
 
-/** Renders a composition through the studio's composition route into
- * `dir` as `<id>.mp4` and `<id>-sheet.png`; `{ ok: false, message }`
- * when the studio refuses or fails. */
-async function renderComp(comp, id, dir) {
+/** The composition route's doors over a file store of this render. */
+async function doorsOf(comp) {
   const mk = await import(pkg('marketing/src/marketing/index.ts'));
   const { createStudioMedia } = await import(pkg(
     'media-studio/src/index.ts'));
@@ -160,6 +160,14 @@ async function renderComp(comp, id, dir) {
     extension: 'json', bytes: new TextEncoder().encode(JSON.stringify({
       route: 'composition', source: JSON.stringify(comp),
       files: [] })) });
+  return { files, media, put };
+}
+
+/** Renders a composition through the studio's composition route into
+ * `dir` as `<id>.mp4` and `<id>-sheet.png`; `{ ok: false, message }`
+ * when the studio refuses or fails. */
+export async function renderComp(comp, id, dir) {
+  const { files, media, put } = await doorsOf(comp);
   if (!put.ok) return { ok: false, message: put.message };
   const r = await media.renderPiece(CLIENT, { piece: id,
     route: 'composition', source: put.ref, mode: 'final' });
@@ -172,6 +180,31 @@ async function renderComp(comp, id, dir) {
   fs.writeFileSync(sheet, await read(files, o.contactSheet));
   return { ok: true, film, sheet, measures: o.measures,
     frames: o.frames.map((f) => f.atMs) };
+}
+
+/** One frame of a composition as PNG bytes, at `seconds`. */
+export async function stillOf(comp, seconds) {
+  const { files, media, put } = await doorsOf(comp);
+  if (!put.ok) throw new Error(put.message);
+  const r = await media.renderPiece(CLIENT, { piece: 'poster',
+    route: 'composition', source: put.ref, mode: 'stills',
+    times: [seconds] });
+  if (!r.ok) throw new Error(r.message);
+  return read(files, r.rendered.frames[0].ref);
+}
+
+/** `use(path)` with the plate written where a composition may read it,
+ * under a name of this call's own, removed after; null for no plate. */
+export async function withPlate(plate, use) {
+  if (!plate) return use(undefined);
+  const own = `${createHash('sha256').update(plate).digest('hex')
+    .slice(0, 16)}-${process.pid}-${randomUUID().slice(0, 8)}`;
+  const file = path.join(studioDir, 'assets', 'plates', `${own}.png`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, plate);
+  try { return await use(`../assets/plates/${own}.png`); } finally {
+    fs.rmSync(file, { force: true });
+  }
 }
 
 /** A clip of a composition, kept in `dir` for the tracker to read. */

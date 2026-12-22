@@ -6,6 +6,7 @@ import path from 'node:path';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { oneProductOnly } from './one-product.mjs';
 import { gateDesign } from './social-order-design.mjs';
+import { beatsOf, shownLines } from './social-story.mjs';
 import { lostCaptions, namesOf, onlyAsked }
   from './social-languages.mjs';
 
@@ -48,5 +49,7 @@ export function gateCopy(w, langs) {
     + `${namesOf(lost)} caption`);
   for (const l of langs) gateClientText(w.caption[l], 'post-copy');
   gateDesign(w.design);
+  for (const t of (beatsOf(w.motion) ?? []).flatMap((x) => [...shownLines(x),
+    x.moves])) gateClientText(String(t ?? ''), 'post-copy');
   return oneProductOnly(w);
 }

@@ -40,3 +40,7 @@ export const makeTagged = ({ hashtags, agents, door, briefOf,
         (x) => `hashtags: ${x}`), catalogue)), languagesOf(b));
   }
 };
+
+/** Everything the order holds as fact: the only source of a figure. */
+export const factsText = (b) => JSON.stringify([b?.facts, b?.offer,
+  b?.business]);

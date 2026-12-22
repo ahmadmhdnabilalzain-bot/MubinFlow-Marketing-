@@ -1,0 +1,85 @@
+// The places an answer could be hiding: files and notes landing askew,
+// one after another, while a search field types what is being looked for.
+import { defineComponent } from '../../component';
+import type { Ctx, StudioNode } from '../../node';
+import { p, type TextValue } from '../../props';
+import {
+  EXIT_PROP, GRID, LOOK_PROPS, alpha, box, framesOf, hair, layer, leaving,
+  line, lines, muted, room, shadow, shown, spring, surface, type Look,
+} from './kit';
+
+interface Props extends Look {
+  items: TextValue[]; query?: TextValue; at: string; exitFrames: number;
+}
+
+const H = 152;
+const TILT = [-2.6, 2.2, 1.6, -2, -1.2, 2.8];
+const NUDGE = [0, 22, 26, -8, 6, 18];
+
+function field(ctx: Ctx, pr: Props, q: TextValue): StudioNode {
+  const x = ctx.safe.left;
+  const rtl = q.lang === 'ar';
+  const typed = q.text.slice(0, Math.max(0, Math.floor(ctx.frame / 1.6)));
+  return layer(ctx, 'field', [box('bg', x, GRID.stage, room(ctx), 96, {
+    borderRadius: 48, background: alpha(pr.ink, 0.07),
+    border: `2.5px solid ${alpha(pr.accent, 0.8)}` }),
+  box('lens', rtl ? x + room(ctx) - 80 : x + 36, GRID.stage + 30, 26, 26, {
+    borderRadius: 18, border: `5px solid ${muted(pr)}` }),
+  ...(typed ? [line(ctx, 'q', typed, x + 100, GRID.stage + 18,
+    room(ctx) - 200, { lang: q.lang, size: 46, color: pr.ink,
+      weight: 400 })] : [])],
+  { opacity: shown(ctx.frame, 0) });
+}
+
+function file(ctx: Ctx, pr: Props, i: number, at: number): StudioNode {
+  const m = pr.items[i] as TextValue;
+  const lang = m.lang;
+  const rtl = lang === 'ar';
+  // a few files stand in one column, so each is read large
+  const one = pr.items.length < 4;
+  const w = one ? room(ctx) - 90 : (room(ctx) - 34) / 2;
+  const x = one ? ctx.safe.left + 20 + (i % 2) * 50
+    : ctx.safe.left + (i % 2) * (w + 34);
+  const y = GRID.stage + (pr.query ? 134 : 20)
+    + (one ? i : Math.floor(i / 2)) * (H + 24)
+    + (one ? 0 : NUDGE[i] ?? 0);
+  const t = spring(ctx.frame, at, 14);
+  const rows = lines(ctx, m.text, w - 116, { lang, size: 36 }).slice(0, 2);
+  return layer(ctx, `f${i}`, [box('bg', x, y, w, H, { borderRadius: 28,
+    background: surface(pr), boxShadow: shadow, border: hair(pr) }),
+  box('doc', rtl ? x + w - 66 : x + 24, y + 38, 44, 58, {
+    borderRadius: '6px 16px 6px 6px', background: alpha(pr.ink, 0.16) }),
+  ...rows.map((r, n) => line(ctx, `n${n}`, r, rtl ? x + 20 : x + 88,
+    y + (rows.length > 1 ? 30 : 52) + n * 46, w - 108,
+    { lang, size: 36, color: pr.ink }))],
+  { opacity: shown(ctx.frame, at), transformOrigin: `${x + w / 2}px ${y}px`,
+    transform: `translate(0px, ${(1 - t) * 60}px) `
+      + `rotate(${(TILT[i] ?? 0) * t}deg) scale(${1.12 - 0.12 * t})` });
+}
+
+function render(pr: Props, ctx: Ctx): StudioNode[] {
+  const at = framesOf(pr.at);
+  const out = pr.items.flatMap((_m, i) => (ctx.frame >= (at[i] ?? 0)
+    ? [file(ctx, pr, i, at[i] ?? 0)] : []));
+  return [layer(ctx, 'pile', [...(pr.query ? [field(ctx, pr, pr.query)]
+    : []), ...out], leaving(ctx, pr.exitFrames))];
+}
+
+export const storyPile = defineComponent<Props>({
+  meta: {
+    id: 'story-pile', family: 'story',
+    purpose: 'Files, sheets and notes landing askew under a search, for '
+      + 'the moment an answer cannot be found.',
+    notFor: 'Real file names, or a person\'s name.',
+    languages: ['en', 'ar'],
+    example: { from: 0, to: 119, props: {
+      items: [{ text: 'quotes_final.xlsx', lang: 'en' }], at: '10' } },
+  },
+  props: [
+    p.texts('items', 'Up to six short file or note names.'),
+    p.text('query', 'What is being searched for.', { optional: true }),
+    p.str('at', 'The frame each lands, by commas.'),
+    EXIT_PROP, ...LOOK_PROPS,
+  ],
+  render,
+});

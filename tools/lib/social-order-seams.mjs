@@ -56,8 +56,9 @@ import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
   usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
-import { formOfWritten, makeTagged, PARALLEL }
+import { formOfWritten, makeTagged, PARALLEL, factsText }
   from './social-order-form.mjs';
+import { isStory, posterOf } from './social-story.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
   from './social-order-script.mjs';
 
@@ -138,8 +139,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)), capUsd })).edit });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
-    standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
-      ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined)),
+    standIns, cover: async (c, o, w) => await posterOf(motion, w,
+      await brandFor(c, o)) ?? (lay && coverIds(w.picture)
+      ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined),
     scenes: sceneDoor,
     make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
       : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))), people: !!w.design?.people,
@@ -200,8 +202,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // back to the writer twice, then the post stays a plain picture
   const look = (c, o, w, files) => door('social-stranger',
     'creative-director', c, o, () => stranger({ w, files }));
-  const coldLook = async (c, o, w) => (stranger && lay
-    && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
+  const coldLook = async (c, o, w) => (stranger && (isStory(w)
+    || lay && DESIGNED.has(w.kind))
+    ? strangerFaults(await look(c, o, w)) : []);
   // what a stranger said of the made cover, for the seat to weigh
   const seenBy = async (c, o, w, pics) => (stranger && lay
     && DESIGNED.has(w.kind) && pics[0]
@@ -239,6 +242,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         design: normaliseDesign(cur.design, langs) });
     }
   };
+  const storySeen = async (c, o, w) => {
+    if (!isStory(w) || !agents.storyboard) return [];
+    const b = await briefOf(c, o);
+    const a = await door('social-seat', 'creative-director', c, o,
+      () => agents.storyboard(b, w, scriptOf(w).en));
+    return a.ok ? [] : a.reasons.map((x) => `creative director: ${x}`);
+  };
   // a motion the studio would refuse goes back to the writer with the
   // reasons (twice at most), before any picture or render is made
   const vetted = async (c, o, w) => {
@@ -248,12 +258,15 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       // rules (W-AD-SCRIPTS) with the motion's; one that names a `shape`
       // MUST carry it; both go back together
       const why = [...(await motionReasons(cur, motion,
-        await clientFiles(c, o))).map((x) => `motion: ${x}`),
+        await clientFiles(c, o), factsText(await briefOf(c, o))))
+        .map((x) => `motion: ${x}`),
         ...filmLanguageFaults(cur, await langsOf(c, o))
           .map((x) => `motion: ${x}`),
         ...strayArabic(cur, await langsOf(c, o)),
         ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
           `script: ${x}`)];
+      // the creative director reads a storyboard before the client does
+      if (!why.length) why.push(...await storySeen(c, o, cur));
       if (!why.length) return cur;
       if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
         + `cannot be made as a video: ${why.join('; ')}`);
@@ -274,7 +287,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     brief: { ...await briefOf(c, o), order: o } });
   const filmOf = async (c, o, id, w, plate) => makeFilm({ w, id,
     mp: motion, plate: plate ?? platePng(c, o, id), dir: dir(c, o),
-    gen: gen(c, o), files: await clientFiles(c, o) });
+    gen: gen(c, o), files: await clientFiles(c, o),
+    brand: await brandFor(c, o) });
   // a render the studio refuses (a contrast the page cannot show) goes
   // back to the writer with the refusal in words, twice at most, like a
   // motion refused before the render: the writer changes the colours
@@ -381,7 +395,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           reasons = [String(e.message)];
           return;
         }
-        const bad = [...await motionReasons(cur, motion),
+        const bad = [...await motionReasons(cur, motion, undefined,
+          factsText(b)),
           ...filmLanguageFaults(cur, await langsOf(c, o)),
           ...strayArabic(cur, await langsOf(c, o)),
           ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];

@@ -6,6 +6,8 @@
 // The picture of a post is only described here; the picture itself is
 // made elsewhere (Nano Banana 3), so the description is English.
 import { CAMPAIGN, Campaign } from "./social-campaign";
+import { Story, STORY_SCHEMA, STORY_SEAT, type StoryAsk }
+  from "./social-story-agent";
 import { basename } from "node:path";
 import { z } from "zod";
 import {
@@ -23,11 +25,12 @@ export type SocialBrief = { business: string; sector: string;
   claimRules?: string[]; offer?: string;
   facts?: Record<string, { say: string; source: string }[]>;
   brandColours?: Record<string, string> };
-/** The motion of a reel or a story: one component of the generated
- * studio catalogue (skills/studio-catalogue), named with its family and
- * its props. The picture of the piece is the plate it may use. */
-export type Motion = { family: string; component: string;
-  props: Record<string, unknown> } & Partial<Record<"finish" | "then"
+/** The motion of a reel or a story: a storyboard (`story`), or one
+ * component of the studio catalogue with its family and props (the
+ * studio's own door; the order asks for a story). */
+export type Motion = { story?: StoryAsk | undefined;
+  family?: string | undefined; component?: string | undefined;
+  props?: Record<string, unknown> | undefined } & Partial<Record<"finish" | "then"
   | "lottie" | "rive" | "alpha" | "loop" | "batch" | "dialogue"
   | "reframe" | "beats" | "handoff" | "captions", unknown>>;
 /** The generated film of a reel or a story (tools/lib/social-genfilm-
@@ -91,10 +94,9 @@ export type SeatAnswer = { ok: true } | { ok: false; reasons: string[] };
 
 const FRAME = /(contact-?sheet|^[a-z]*\d+-sheet\.|(^|[-_.])frames?[-_.]?\d)/i;
 const str = { type: "string" };
-const MOTION = { type: "object", required: ["family", "component",
-  "props"], description: "A reel or a story only: one component of the "
-  + "studio catalogue you were given, with its props.",
-properties: { family: str, component: str, props: { type: "object" } } };
+const MOTION = { type: "object", required: ["story"], description:
+  "A reel or a story only: the storyboard of a short film.",
+properties: { story: STORY_SCHEMA } };
 const APPLIED = { type: "array", items: { type: "object", required: ["id",
   "how"], properties: { id: str, how: str } },
 description: "Ids of sections you were given and applied here, with one "
@@ -172,11 +174,13 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
     items: str } } } };
 
 const Step = z.unknown().optional();
-const Motion = z.object({ family: z.string().min(1),
-  component: z.string().min(1), props: z.record(z.string(), z.unknown()),
-  finish: Step, then: Step, lottie: Step, rive: Step, alpha: Step,
-  loop: Step, batch: Step, dialogue: Step, reframe: Step, beats: Step,
-  handoff: Step, captions: Step });
+const Motion = z.union([z.object({ story: Story }),
+  z.object({ family: z.string().min(1),
+    component: z.string().min(1),
+    props: z.record(z.string(), z.unknown()), finish: Step, then: Step,
+    lottie: Step, rive: Step, alpha: Step, loop: Step, batch: Step,
+    dialogue: Step, reframe: Step, beats: Step, handoff: Step,
+    captions: Step })]);
 const Bible = z.record(z.string(), z.string());
 const Applied = z.array(z.object({ id: z.string().min(1),
   how: z.string().min(1) }));
@@ -313,11 +317,9 @@ const writerFor = (langs: Lang[]) => [
   + "and X 3); never a banned, follow-for-follow or unrelated tag. Days run "
   + "Monday to Friday except Friday afternoons; the UAE weekend is "
   + "Saturday and Sunday. A reel or a story is a video: besides its "
-  + "captions and its picture (the plate the video may use) it carries "
-  + "`motion`, one component of the studio catalogue you are given, "
-  + "named with its family and its props; use only components and props "
-  + "the catalogue lists, and keep the words in the props the client's "
-  + "own. Or it carries `film` instead (never both): a generated film "
+  + "captions and its picture it carries `motion`: a `story` of 4 to 8 "
+  + "beats, as the instructions for the motion piece say, in the client's "
+  + "own words. Or it carries `film` instead (never both): a generated film "
   + "of one to twelve shots, or a `script` and its `seconds` for up to 60 "
   + "seconds, with one invented speaker for a spoken "
   + "line, as the system text \"Generated film for reels and stories\" "
@@ -419,6 +421,17 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
         + "the post again from a new one, words and pictures. Otherwise "
         + "make the change they ask for and keep everything else: "
         + asData("client-request", request), catalogue),
+    /** The creative director on a storyboard's script, no picture. */
+    storyboard: async (b: SocialBrief, p: WrittenPiece,
+      script: string): Promise<SeatAnswer> => {
+      const r = await marketingRunnerOne(cfg, stats, "creative-director",
+        STORY_SEAT, VERDICT, Verdict, ["Judge this film script.",
+          asData("script", script), asData("campaign",
+            JSON.stringify(p.campaign ?? {})), brief(b)].join("\n\n"));
+      if (!r.value) throw new Error(r.error ?? "the seat gave nothing");
+      return r.value.verdict === "approve" ? { ok: true }
+        : { ok: false, reasons: r.value.reasons };
+    },
     seat: async (b: SocialBrief, p: WrittenPiece,
       agent = "creative-director", film?: FilmFacts,
       pictures: SeatPicture[] = []): Promise<SeatAnswer> => {

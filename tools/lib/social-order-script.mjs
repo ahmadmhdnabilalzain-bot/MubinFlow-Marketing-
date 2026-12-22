@@ -7,6 +7,7 @@
 // plan trace of the made film is held against the same plan the client
 // approved. With these present the worker service never calls makeSet.
 import { isFilm, motionReasons } from './social-film.mjs';
+import { isStory, storyScript } from './social-story.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { filmLanguageFaults, languagesOf, strayArabic }
   from './social-languages.mjs';
@@ -14,7 +15,8 @@ import { gateClientText } from './owner-terms-gate.mjs';
 import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
 import { inParallel } from './parallel.mjs';
-import { formOfWritten, PARALLEL } from './social-order-form.mjs';
+import { factsText, formOfWritten, PARALLEL }
+  from './social-order-form.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
 
@@ -62,7 +64,8 @@ function motionLines(m) {
 /** The script a client reads and may edit, from a written video: the
  * length, then each scene, voice line and on-screen text. */
 export function scriptOf(w) {
-  const lines = w.film ? filmLines(w.film) : motionLines(w.motion ?? {});
+  const lines = w.film ? filmLines(w.film) : isStory(w)
+    ? storyScript(w.motion) : motionLines(w.motion ?? {});
   if (w.shape) lines.push(`Shape: ${w.shape}`);
   const text = lines.join('\n');
   return { en: text, ar: text };
@@ -159,7 +162,8 @@ export function scriptSeams(k) {
             { ...old, caption: p.caption }, 'The client edited the video '
             + `script. Make the plan say exactly this, and change nothing `
             + `else:\n${text}`, k.catalogue)), languagesOf(b));
-        const why = [...(await motionReasons(w, k.motion)).map((x) =>
+        const why = [...(await motionReasons(w, k.motion, undefined,
+          factsText(b))).map((x) =>
           `motion: ${x}`), ...filmLanguageFaults(w, languagesOf(b)),
         ...strayArabic(w, languagesOf(b)),
         ...requiredScriptReasons(w.shape, w.adScript)

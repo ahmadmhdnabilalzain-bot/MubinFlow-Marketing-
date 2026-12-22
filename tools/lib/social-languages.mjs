@@ -55,6 +55,10 @@ export function filmLanguageFaults(w, langs) {
     }
   };
   walk([w.motion, w.film]);
+  if (!langs.includes('en') && (w.motion?.story?.beats ?? [])
+    .some((b) => !/[\u0621-\u064A]/.test(b.words ?? ''))) {
+    out.push('the words of the story are written in Arabic');
+  }
   return out;
 }
 

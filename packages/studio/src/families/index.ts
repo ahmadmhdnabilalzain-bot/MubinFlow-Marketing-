@@ -22,10 +22,11 @@ import { family as physics2d } from './physics2d';
 import { family as diagram } from './diagram';
 import { family as trackPin } from './track-pin';
 import { family as made } from './made';
+import { family as story } from './story';
 
 export const FAMILIES: readonly Family[] = [
   typeInMotion, joins, camera, picture, finish, graphics, brand,
   recipes, writeOn, pathMorph, dataRace, textWarp,
   stylise, geo, particles, joinsFx, puppet, physics2d, diagram,
-  trackPin, made,
+  trackPin, made, story,
 ];

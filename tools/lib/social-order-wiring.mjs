@@ -12,6 +12,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
 import { designerAgent } from './social-layout-agent.mjs';
 import { catalogueSummary } from './social-motion.mjs';
+import { STORY } from './social-story-guide.mjs';
 import { filesOfOrder } from './social-motion-files.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -74,7 +75,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     hashtags: true,
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,
-    catalogue: catalogue ?? await catalogueSummary(),
+    catalogue: catalogue ?? `${STORY}\n\n${await catalogueSummary()}`,
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),
     ...(describe ? { describe } : {}),

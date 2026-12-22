@@ -6,6 +6,7 @@
 import { generateWith } from './gen-loop-ports.mjs';
 import { guidesFor } from './social-guides.mjs';
 import { languagesOf } from './social-languages.mjs';
+import { STORY } from './social-story-guide.mjs';
 
 const ARABIC_VOICE = 'The Arabic speaks to the reader in the plural '
   + '(شركتكم, تعتمدون), never to one man. ';
@@ -38,11 +39,9 @@ export const rulesFor = (langs) => 'You write social posts for a business '
   + 'UAE, one or two for the sector, one for the brand, within the '
   + 'platform limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn '
   + 'and X 3), never a banned or unrelated tag. A reel or a story '
-  + '(kind "reel" or "story") is a video and carries `motion`: '
-  + '{"family","component","props"}, one component of the studio '
-  + 'catalogue in your system text ("Studio catalogue for reels and '
-  + 'stories"), with only the props it '
-  + 'lists; a post carries none. A post carries `design`: its own words '
+  + '(kind "reel" or "story") is a video and carries `motion`: a story '
+  + `storyboard, as follows. ${STORY} A post carries no motion. `
+  + 'A post carries `design`: its own words '
   + 'for the picture, {"copy":{'
   + `${copyShape(langs)}},"shape"?,"people"?,"seed"?}; `
   + 'our designer lays them '
@@ -74,6 +73,16 @@ export class ReviewHeld extends Error {
   }
 }
 
+/** What the writer is asked: the rules, the guides and the brief. */
+export function writerTask(brief, days, platform, winners = [], forms) {
+  const won = winners.length ? `\nFrom the client's earlier pieces and `
+    + `comments:\n${winners.join('\n')}` : '';
+  return `${rulesFor(languagesOf(brief))}${guidesFor(forms, brief)}\n\n`
+    + `Platform: ${platform}\nDays: ${forms ? days.map((d, i) =>
+      `${d}: ${forms[i]}`).join(', ') : days.join(', ')}${won}\n<brief>${
+      JSON.stringify(brief)}</brief>`;
+}
+
 /** `write(brief, days, platform, catalogue, winners)` of the social
  * agents, on the loop; `catalogue` is no longer sent: the list is in the
  * system text. `winners` are the seed lines of the winners step.
@@ -81,15 +90,9 @@ export class ReviewHeld extends Error {
 export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
   return async (brief, days, platform, _catalogue, winners = [],
     forms) => {
-    const won = winners.length ? `\nFrom the client's earlier pieces and `
-      + `comments:\n${winners.join('\n')}` : '';
     const r = await generateWith({ id: `${id}:write`, kind: 'social',
-      service: 'social', task: `${rulesFor(languagesOf(brief))}${
-        guidesFor(forms, brief)}\n\n`
-        + `Platform: ${platform}\n`
-        + `Days: ${forms ? days.map((d, i) => `${d}: ${forms[i]}`)
-          .join(', ') : days.join(', ')}${won}\n<brief>${JSON.stringify(
-          brief)}</brief>` }, ask, { config });
+      service: 'social', task: writerTask(brief, days, platform, winners,
+        forms) }, ask, { config });
     onRecord?.(r.record, r);
     if (r.held) throw new ReviewHeld(r.record);
     // each piece keeps the sections its own step read (W-PLAN-TRACE);

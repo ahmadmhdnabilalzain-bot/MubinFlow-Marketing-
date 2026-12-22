@@ -3,6 +3,7 @@
 // appended to the writer's task.
 import fs from 'node:fs';
 import { HOOK, IDEA } from './social-idea.mjs';
+import { STORY } from './social-story-guide.mjs';
 import { languagesOf, namesOf } from './social-languages.mjs';
 
 const FILM_GUIDE = new URL('../../skills/social-media-manager/playbooks/'
@@ -47,13 +48,9 @@ const STATIC = 'For the static post: kind "post" with `design` as '
   + 'calm space left for the words), never a laptop on a desk or a '
   + 'skyline by habit. ' + PEOPLE + LAID;
 
-const motion = (langs) => 'For the motion piece: kind "reel" with `motion`, no '
-  + '`film`. Words in motion carry the idea: a hook readable in the '
-  + 'first second, one turn, then the brand name. Use few words, large, '
-  + `each held long enough to read in ${namesOf(langs, ' and in ')}. `
-  + 'It takes the '
-  + 'same look as the still pieces: the client\'s ground, ink and one '
-  + 'accent, large type, much empty space.';
+const motion = (langs) => `${STORY} Its words are written in ${
+  namesOf(langs.slice(0, 1))}. It takes the same look as the still pieces: `
+  + 'the client\'s ground, ink and one accent.';
 
 // examples show the craft in other trades: never a line or a picture to
 // reuse for this client
@@ -68,10 +65,10 @@ const EXAMPLES = {
     + 'fault, the fix, the quiet morning, then the name.',
   'A catering kitchen: the order at dawn, the pass, the lid closing, the '
     + 'table at noon; one line a frame.'],
-  moving: ['A car wash app: one sentence loses a word each beat until '
-    + 'only the promise the brief allows is left.',
-  'A law office: a thick stack thins to one signed page as the words '
-    + 'arrive.'],
+  moving: ['A dental clinic: the reminder that never got sent, the empty '
+    + 'chair, the one tap that fills it, the thank-you from the patient.',
+  'A moving company: "Where is the sofa?" at the door, the hunt through '
+    + 'photos and calls, the one list that answers, the lift closing.'],
   filmed: ['A florist: a hand hesitates over a phone, the door bell, the '
     + 'face we never see lowers into the flowers.',
   'A gym: one shoe lace tied in the dark; the lights come on as the '

@@ -16,9 +16,18 @@ const CAROUSEL = { copy: COVER, slides: [
   copy('You say what you do', 'تقول ماذا تعمل'),
   copy('You see each piece first', 'ترى كل قطعة أولاً'),
   copy('MubinFlow - Insurance Brokers', 'مع MubinFlow - Insurance Brokers')] };
-const MOTION = { family: 'type-in-motion', component: 'headline', props: {
-  text: { text: 'One team.', lang: 'en' }, size: 150, build: 'word',
-  y: 0.4 } };
+const say = (purpose, words, show) => ({ purpose, words, show,
+  moves: 'The next moment arrives on screen.' });
+const MOTION = { story: { beats: [
+  say('hook', 'The quote is due today.', { kind: 'clock', time: '16:40',
+    day: 'Thursday' }),
+  say('tension', 'Where is the last version?', { kind: 'pile', items: [
+    'draft two', 'old notes', 'inbox'] }),
+  say('turn', 'One place for it.', { kind: 'record', title: 'Request',
+    rows: [{ label: 'Status', value: 'Ready to send' }] }),
+  say('payoff', 'Sent before closing.', { kind: 'chat', who: 'Client',
+    messages: [{ side: 'them', text: 'Received, thank you.' }] }),
+  say('close', 'One team for it.', { kind: 'end' })] } };
 const FILM = { speaker: { look: 'A woman in her thirties in a plain abaya '
   + 'at an office desk', voice: { id: 'EXAVITQu4vr4xnSDxMaL',
   language: 'en' } }, shots: [

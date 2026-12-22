@@ -7,23 +7,29 @@
 import path from 'node:path';
 import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
+import { isStory, storyFaults } from './social-story.mjs';
+import { renderStory, storyPoster } from './social-story-render.mjs';
 import { dialogueFilm } from './social-genfilm-plan.mjs';
 import { filmFaults } from './social-genfilm-long.mjs';
 import { takesText } from './social-genfilm-takes.mjs';
 import { finishText } from './social-genfilm-finish.mjs';
 import { keepTrace, planFaults, traceOf } from './plan-trace.mjs';
 
-export const REAL = { refusal: motionRefusal, render: renderMotion };
+// a story film is drawn by its own composer; a single component by R3's
+const render = (a) => (a.motion?.story ? renderStory(a) : renderMotion(a));
+export const REAL = { refusal: motionRefusal, render,
+  poster: storyPoster };
 
 /** A reel or a story is a video; a post and a carousel are pictures. */
 export const isFilm = (w) => w.kind === 'reel' || w.kind === 'story';
 
 /** Why the piece's motion cannot be rendered, in words; [] if it can. */
-export async function motionReasons(w, mp = REAL, files) {
+export async function motionReasons(w, mp = REAL, files, facts = '') {
   if (isFilm(w) && w.film !== undefined) return w.motion !== undefined
     ? ['a reel or a story carries `motion` or `film`, not both']
     : [...await filmFaults(w.film, files), ...planFaults(w)];
-  if (isFilm(w)) return mp.refusal(w.motion, files);
+  // the order's motion piece is a story, never one template (4zb)
+  if (isFilm(w)) return storyFaults(w.motion, { facts });
   return w.motion || w.film ? [`a ${w.kind} is a picture and carries `
     + 'no motion or film; only a reel or a story does'] : [];
 }
@@ -31,6 +37,8 @@ export async function motionReasons(w, mp = REAL, files) {
 /** What the film is made of, for its record: the component and each
  * step the motion asked for (the output shows the technique). */
 export function usesOf(m) {
+  if (m.story) return { component: 'story', beats: m.story.beats.length,
+    drawn: m.story.beats.map((b) => b.show.kind) };
   return { component: m.component,
     ...(m.finish ? { finish: m.finish.kind } : {}),
     ...(m.then ? { then: m.then.component, join: m.then.join?.kind } : {}),
@@ -47,11 +55,12 @@ export function usesOf(m) {
  * `film` ask goes to `gen` (the generated film, social-genfilm.mjs);
  * a `motion` ask to the studio's composition route. */
 export async function makeFilm({ w, plate, id, dir, mp = REAL, gen,
-  files }) {
+  files, brand }) {
   if (!isFilm(w)) return undefined;
   if (w.film !== undefined) return gen ? gen({ w, plate, id, dir, files })
     : { error: 'the generated film has no door on this host' };
-  const r = await mp.render({ motion: w.motion, plate, id, dir, files });
+  const r = await mp.render({ motion: w.motion, plate, id, dir, files,
+    brand });
   if (!r.ok) return { error: r.message };
   const say = await spokenTake({ w, plate, id, dir, gen,
     record: r.more?.record?.dialogue });
