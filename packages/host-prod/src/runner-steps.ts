@@ -4,6 +4,7 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import { socialActRecords } from "./social-ports";
 import {
   readBuildOf, runScheduler, systemResolver, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
@@ -146,7 +147,9 @@ const clientAnswers = (h: ProdHost): Pick<JobPorts, "clientAnswered"> => ({
   clientAnswered: async (client) => {
     const r = await h.ports.store.list(client, "job-history",
       (e) => e.by.kind === "client");
-    return r.ok ? String(r.records.length) : "";
+    const acts = await socialActRecords(h).list("social-acts",
+      `${client}/`);
+    return `${r.ok ? r.records.length : ""}+${acts.length}`;
   } });
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {

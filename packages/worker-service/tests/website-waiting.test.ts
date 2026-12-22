@@ -167,7 +167,7 @@ describe("a judge that asks for changes", () => {
 describe("a website order's comments", () => {
   it("are read by its own job, with no social order joined", async () => {
     const asked: string[] = [];
-    const r = rig(at(2), { judge: async () => ({ ok: true }) }, [], {
+    const r = rig(() => ({ step: "website-build" }), {}, [], {
       comments: { file: async () => "", readAll: async (c: string) => {
         asked.push(c);
         return [];

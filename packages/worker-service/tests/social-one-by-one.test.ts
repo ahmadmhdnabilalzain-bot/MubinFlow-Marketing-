@@ -1,7 +1,7 @@
 // LEDGER 4wr: in the owner's social test order pieces are made one at a
 // time; the next is not made until the owner approves or comments, and
 // the comments feed it. Nothing is approved by silence.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { openSocialOrder } from "../src/social-order-store";
 import { memoryRecords } from "../src/records";
 import {
@@ -196,14 +196,22 @@ describe("a change that cannot be made", () => {
     expect((await r.pieces())[0]).toMatchObject({ status: "revising",
       request: "another view" });
     // three tries, then one each after 1 hour, 4 hours and a day; from
-    // there once a week (4qp: it waits for nobody, and spends little)
+    // there it spends nothing more until the code or the client's answer
+    // has changed (4qp: it waits for nobody)
     expect(tries).toBe(6);
     expect((await r.msgs()).some((m) => m.key.includes("delay/"))).toBe(
       true);
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 14; i++) {
       await r.tick();
       r.hours(24);
     }
+    expect(tries).toBe(6);
+    vi.stubEnv("MARKETING_VERSION", "v2");
+    for (let i = 0; i < 8; i++) {
+      await r.tick();
+      r.hours(24);
+    }
+    vi.unstubAllEnvs();
     expect(tries).toBe(7);
   });
 });
