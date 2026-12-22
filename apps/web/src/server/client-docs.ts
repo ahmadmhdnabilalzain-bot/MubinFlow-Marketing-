@@ -88,7 +88,7 @@ Promise<Out> {
   if (!file) return { ok: false, code: "not-ready" };
   if (note.trim()) await noteComment(client, { words: note.trim(),
     id: `doc-${artifact}-${Date.now()}`, at: new Date().toISOString(),
-    piece: artifact, order: "", service: "wording" });
+    piece: artifact, order: "", service: "website" });
   return (await load()).askDocChange(file, artifact,
     { note, by: seat.signer.name, shown });
 }

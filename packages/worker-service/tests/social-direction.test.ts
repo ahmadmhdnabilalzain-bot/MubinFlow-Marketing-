@@ -35,6 +35,9 @@ describe("campaign direction", () => {
     await r.tick();
     expect((await r.state()).direction.chosen).toBe("Ready for payday.");
     expect((await r.state()).direction.by).toBe("client");
+    const kept = await r.rec.list("shown-options");
+    expect(kept.map((x: any) => [x.value.shown.length, x.value.picked]))
+      .toEqual([[3, "idea-1"]]);
     expect(s.calls.make).toBe(1);
   });
 

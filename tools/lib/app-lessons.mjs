@@ -12,7 +12,7 @@ import { marketingRuleRefusal } from
   '../../packages/marketing/src/marketing/services/lesson-match.ts';
 
 export const LESSONS = 'marketing-lesson';
-export const SHOWN = 5;
+export const MOST_NOTES = 5;
 const SEAT = { 'senior-seat': 'creative-director', stranger:
   'creative-director', 'idea-check': 'creative-director',
 'writer-guide': 'copywriter', designer: 'graphic-designer',
@@ -46,7 +46,7 @@ export const openLessons = async (records, service) =>
 
 /** The lessons a judge of `service` reads: short, as data. */
 export async function judgeNotes(records, service) {
-  return (await openLessons(records, service)).slice(0, SHOWN)
+  return (await openLessons(records, service)).slice(0, MOST_NOTES)
     .map((r) => r.lesson.rule);
 }
 

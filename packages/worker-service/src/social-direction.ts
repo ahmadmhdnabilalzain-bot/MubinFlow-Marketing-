@@ -4,6 +4,9 @@
 // order's one reminder; unanswered for the window, the recommended one
 // is used and said plainly. A client who is silent is never blocked.
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
+import {
+  marketingShownOptions, marketingShownOptionsKey,
+} from "@payroll/marketing/marketing";
 import { save, tell, WINDOW, type Ctx } from "./social-order-ctx";
 import { noted } from "./social-order-comments";
 import { socialLine } from "./social-order-lines";
@@ -25,8 +28,22 @@ async function propose(c: Ctx) {
       hours: WINDOW }), link(c));
 }
 
+/** The three ideas shown and the one taken, added to and never changed
+ * (4nz); their words stay on the order's record. */
+async function keepShown(c: Ctx, d: Direction, text: string) {
+  const ids = d.options.map((_o, i) => `idea-${i + 1}`);
+  const n = d.options.findIndex((o) => o.say === text);
+  const shown = n < 0 ? [...ids, "own-words"] : ids;
+  const rec = marketingShownOptions(c.client, { order: c.order,
+    step: "campaign-direction", shown,
+    picked: n < 0 ? "own-words" : ids[n]! }, c.at);
+  await c.e.records.put("shown-options",
+    `${c.client}/${marketingShownOptionsKey(rec)}`, rec);
+}
+
 async function choose(c: Ctx, d: Direction, text: string,
   by: "client" | "own-words" | "silence") {
+  await keepShown(c, d, text);
   d.chosen = text; d.by = by; d.chosenAt = c.at;
   await save(c);
   await tell(c, "direction/chosen", "stage", socialLine(by === "silence"
