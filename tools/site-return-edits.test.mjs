@@ -89,8 +89,8 @@ test('a wrong address, lost words and a broken rule are faults',
       /no address/);
     assert.match(said({ at, from: 'Not there', to: 'b' }), /0 times/);
     assert.match(said({ at, from: 'Demo', to: 'Only AED 5' }), /price/);
-    assert.match(said({ at, from: 'Demo', to: 'x'.repeat(70) }),
-      /over 60 characters/);
+    // a length is an aim, not a fault (4za)
+    assert.equal(said({ at, from: 'Demo', to: 'x'.repeat(70) }), '');
     assert.match(check({})[0].fault, /s1: is in no list/);
   });
 
