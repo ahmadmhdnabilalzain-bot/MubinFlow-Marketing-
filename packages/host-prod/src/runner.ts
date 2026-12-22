@@ -51,10 +51,13 @@ export async function serveRunner(h: ProdHost, signal: AbortSignal,
   const owner = o.id ?? hostId("runner");
   const steps = runnerSteps(h, o.wiring, owner);
   while (!signal.aborted) {
+    const from = Date.now();
     const r = await runnerTick(h, steps, owner).catch((x) => {
       o.log?.(`runner: ${String(x)}`); return [];
     });
     for (const s of r) if (s.error) o.log?.(`runner ${s.step}: ${s.error}`);
-    await pause(o.tickMs ?? 60_000, signal);
+    // ticks keep their pace: a long one does not push the next one back
+    await pause(Math.max(0, (o.tickMs ?? 60_000) - (Date.now() - from)),
+      signal);
   }
 }

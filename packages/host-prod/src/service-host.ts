@@ -16,7 +16,7 @@ import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-import { walkBlocked } from "./stopped";
+import { readBlocked, walkBlocked } from "./stopped";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -48,6 +48,7 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       return w.ok ? { ok: true, walk: w.walk }
         : { ok: false, message: w.message };
     },
+    unreadable: (client, why) => readBlocked(h, client, why),
     collect: async (client, period) => {
       const open = await opened(h, client);
       if (!open.ok) return;

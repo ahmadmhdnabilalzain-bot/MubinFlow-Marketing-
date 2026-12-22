@@ -36,6 +36,9 @@ export interface ServiceHost {
   /** The clients whose agent runs are still in the queue, which a tick
    * leaves alone until they end; absent when the host cannot say. */
   busy?(): Promise<string[]>;
+  /** Told each turn whether a client's work could be read: why not,
+   * or null. A client never read is never walked, so it is alerted. */
+  unreadable?(client: string, why: string | null): Promise<void>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<

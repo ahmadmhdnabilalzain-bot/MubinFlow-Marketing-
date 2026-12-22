@@ -2,13 +2,14 @@
 // stops, never once for ever; a held service stays noted beside another.
 import { describe, expect, it } from "vitest";
 import { marketingFixture } from "@payroll/marketing/marketing";
-import { fileRecords, queuedMessages, SPLIT } from
+import { createService, fileRecords, queuedMessages, SPLIT } from
   "@payroll/marketing-worker-service";
 import { mkdtempSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pgRecords } from "../src/kv";
 import { holdOrders } from "../src/outside-tools";
+import { serviceHost, serviceJobs } from "../src/service-host";
 import { socialActRecords } from "../src/social-ports";
 import { unitStopped, walkBlocked } from "../src/stopped";
 import { freshDb, hand, host } from "./kit";
@@ -61,6 +62,49 @@ describe("a missing scope", () => {
     }
     expect(await alerts(h)).toEqual([]);
     expect(await told(h)).toBe(0);
+    await h.close();
+  });
+});
+
+describe("a client missing a record the walk needs", () => {
+  const add = async (h: H, col: string, name: string) => {
+    const w = await h.ports.store.create(C, col as never,
+      { ...marketingFixture(name), client: C } as never);
+    if (!w.ok) throw new Error(`${col}: ${w.message}`);
+  };
+  it("is alerted once by the service's own ticks, naming it", async () => {
+    const { h, now } = await clocked();
+    await budget(h, PERIOD);
+    await add(h, "profile", "client-profile");
+    await add(h, "switch", "switch");
+    await add(h, "settings", "client-settings");
+    const s = createService({ host: serviceHost(h), jobs: serviceJobs(h),
+      records: pgRecords(h.db, h.time.iso), owner: "t" });
+    await s.tick();
+    expect(await alerts(h)).toEqual([]);
+    for (let i = 0; i < 6; i++) { now.add(10 * 60_000); await s.tick(); }
+    const team = await alerts(h);
+    expect(team).toHaveLength(1);
+    expect(team[0]!.message).toContain("content-choice");
+    expect(await told(h)).toBe(1);
+    await h.close();
+  });
+  it("is alerted again each time it goes missing", async () => {
+    const { h, now } = await clocked();
+    await budget(h, PERIOD);
+    const host = serviceHost(h);
+    const missing = async (why: string | null) => {
+      for (let i = 0; i < 5; i++) {
+        await host.unreadable!(C, why);
+        now.add(10 * 60_000);
+      }
+    };
+    await missing("a record of the client cannot be read");
+    await missing(null);
+    expect(await alerts(h)).toHaveLength(1);
+    await missing("the level or scope cannot be read");
+    expect(await alerts(h)).toHaveLength(2);
+    expect(await told(h)).toBe(2);
     await h.close();
   });
 });

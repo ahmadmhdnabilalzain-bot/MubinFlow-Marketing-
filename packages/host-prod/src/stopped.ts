@@ -1,5 +1,6 @@
 // Nothing is tried for ever in silence. A walk with no scope stored
-// places no run; a unit out of tries and a clock step that keeps failing
+// places no run; a client whose records cannot be read, a unit out of
+// tries and a clock step that keeps failing
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
 import { marketingClientLine } from "@payroll/contract";
@@ -56,6 +57,11 @@ async function expectsWork(h: ProdHost, client: string) {
   return (b.ok && b.records.length > 0) || (o.ok && o.records.length > 0);
 }
 
+/** Tried and waited long enough, and someone waits for the work. */
+const overdue = async (h: ProdHost, client: string, t: Tries) =>
+  t.n >= STUCK_TRIES && h.time.ms() - t.since >= STUCK_AFTER_MS
+  && await expectsWork(h, client);
+
 /** Why a walk must not place a run: no scope is stored for the period,
  * so every run would fail. Null when it may walk. */
 export async function walkBlocked(h: ProdHost, client: string,
@@ -66,8 +72,7 @@ export async function walkBlocked(h: ProdHost, client: string,
   }
   const why = `no scope stored for ${client} ${period}: the walk waits`;
   const t = await count(h, "stuck-walk", client);
-  if (t.n >= STUCK_TRIES && h.time.ms() - t.since >= STUCK_AFTER_MS
-    && await expectsWork(h, client)) {
+  if (await overdue(h, client, t)) {
     // one for each time it goes missing, not one for ever
     await tellTeam(h, `work-stopped:no-scope:${client}:${t.since}`, client,
       "no scope",
@@ -80,6 +85,33 @@ export async function walkBlocked(h: ProdHost, client: string,
 
 /** The kinds of work a client sits waiting for. */
 const WAITED_FOR = ["profile-study", "website-order-start"];
+
+/** The records without which a client's work cannot be read. */
+const NEEDED = ["switch", "settings", "profile", "content-choice"] as const;
+
+/** The service could not read a client's work (`why`), so it is never
+ * walked: told once for each time it happens; null: it is read again. */
+export async function readBlocked(h: ProdHost, client: string,
+  why: string | null): Promise<void> {
+  const r = pgRecords(h.db, h.time.iso);
+  if (why === null) {
+    if ((await r.get<Tries>("stuck-read", client))?.n) {
+      await r.put("stuck-read", client, { n: 0 });
+    }
+    return;
+  }
+  const t = await count(h, "stuck-read", client);
+  if (!await overdue(h, client, t)) return;
+  const gone: string[] = [];
+  for (const c of NEEDED) {
+    if (!(await h.ports.store.get(client, c, client)).ok) gone.push(c);
+  }
+  await tellTeam(h, `work-stopped:unreadable:${client}:${t.since}`, client,
+    "unreadable", `No work runs for ${client}: its records cannot be read `
+    + `(${gone.length ? `missing: ${gone.join(", ")}` : why}) after ${t.n} `
+    + "tries. The set-up of this client needs a look.");
+  await tellClient(h, client, `stopped/unreadable/${t.since}`);
+}
 
 /** A unit that is out of tries: told once a day for each client, kind
  * and reason (ids and dates left out of the reason's name). */
