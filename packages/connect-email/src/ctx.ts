@@ -1,7 +1,7 @@
 // What the host gives the connector, and what it holds while it runs.
-import type {
-  MarketingAdapterCapability, MarketingClock, MarketingSecrets,
-} from "@payroll/marketing/marketing";
+import type { MarketingAdapterCapability } from "@payroll/marketing/capability";
+import type { MarketingClock } from "@payroll/marketing/clock";
+import type { MarketingSecrets } from "@payroll/marketing/secrets";
 import type { Http } from "./http";
 import type { EmailLedger } from "./ledger";
 

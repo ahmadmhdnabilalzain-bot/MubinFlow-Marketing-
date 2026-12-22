@@ -4,10 +4,11 @@
 // the weekly cap respected. Writes act once per key. An answer lost on
 // the way leaves the recipient `unknown`: never sent again silently.
 import { z } from "zod";
+import { marketingHolds } from "@payroll/marketing/capability";
+import { marketingIsKey } from "@payroll/marketing/card";
 import {
-  marketingHolds, marketingIsKey, marketingOk, marketingParse,
-  marketingRefuse,
-} from "@payroll/marketing/marketing";
+  marketingOk, marketingParse, marketingRefuse,
+} from "@payroll/marketing/common";
 import type { EmailCtx } from "./ctx";
 import { classify, Recipient, sourceOk, type Left } from "./consent";
 import { judgeDomain } from "./domain";

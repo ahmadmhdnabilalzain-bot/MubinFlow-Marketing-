@@ -4,6 +4,7 @@
 export type D1 = { prepare(sql: string): {
   bind(...v: unknown[]): {
     run(): Promise<{ meta: { changes?: number } }>;
+    all(): Promise<{ results: unknown[] }>;
   };
 } };
 
