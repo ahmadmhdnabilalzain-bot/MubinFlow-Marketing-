@@ -13,7 +13,7 @@ concept pictures -> visuals -> design -> motion -> build -> approve.
   other concept is written or built.
 - Both paths store it through one seam (`takeCardPick`), which keeps
   every card shown with the pick (4nz). The live order's pick predates
-  this: its five shown cards are not yet in `order.shown` (open).
+  this: its five shown cards were added by the same code.
 - The pictures step stays; code fills it at USD 0
   (`card-concept-pictures.mjs`): the card's concept, the preview picture
   the client saw (path and fingerprint) and the pick's fixes. No review,
