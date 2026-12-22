@@ -10,9 +10,9 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto(`${site.origin}/en/`, { waitUntil: 'networkidle' });
 const [from, to] = await page.evaluate(() => {
   const top = (s) => document.querySelector(s).getBoundingClientRect().top;
-  return [top('.sc') - innerHeight / 2, top('.st-row')];
+  return [top('.sc') - innerHeight / 2, top('.st-end')];
 });
-const COUNT = 12;
+const COUNT = 14;
 for (let i = 0; i < COUNT; i += 1) {
   await page.evaluate((y) => scrollTo(0, y),
     from + (to - from) * i / (COUNT - 1));
