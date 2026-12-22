@@ -39,7 +39,8 @@ function item(g, p, id, { media, note }) {
       ? `<span class="tr-demo">${esc(g.note[p.lang])}</span>` : ''].join('');
   const seen = shot(screenIn(p, id, p.lang), altOf(g, p.lang),
     media);
-  return `<figure class="tr-item">${seen}${said ? `<figcaption>${said}</figcaption>` : ''}</figure>`;
+  const under = said ? `<figcaption>${said}</figcaption>` : '';
+  return `<figure class="tr-item">${seen}${under}</figure>`;
 }
 
 /** The product's name ending in a hairline, its demo label and action. */
