@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { applyTechnicalLayer } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
-import { TOUCH_ICON } from './touch-icon.mjs';
+import { TOUCH_ICON } from './site-icons.mjs';
 import { checkSeoGeoDir, ORIGIN_GATES } from './seo-geo-gates.mjs';
 import { listFiles } from './seo-geo-site.mjs';
 

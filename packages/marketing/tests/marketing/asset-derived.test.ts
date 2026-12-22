@@ -31,6 +31,15 @@ async function filed() {
 }
 
 describe("uploads and derived files", () => {
+  it("a monogram our code drew needs no parent", async () => {
+    const k = await filed();
+    expect((await k.rec({ path: "icon-192.png", origin: "code-made",
+      step: "site-icons", sha256: sha256Of(ICON) })).ok).toBe(true);
+    const got = await k.lines([SITE[1]!]);
+    expect(got.problems).toEqual([]);
+    expect(got.lines[0]!.licence).toContain("Drawn by our code");
+  });
+
   it("an icon takes the rights of the client's logo", async () => {
     const k = await filed();
     expect((await k.logo()).ok).toBe(true);

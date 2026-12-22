@@ -9,7 +9,7 @@ import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 
 export const MarketingAssetOrigin = z.enum(["made", "client-supplied",
-  "our-font", "derived"]);
+  "our-font", "derived", "code-made"]);
 export type MarketingAssetOrigin = z.infer<typeof MarketingAssetOrigin>;
 
 export const MarketingAssetRecord = z.strictObject({
@@ -53,6 +53,10 @@ export const MarketingAssetRecord = z.strictObject({
     need("by", "a client's file says who placed it");
   }
   if (r.origin === "our-font") need("font", "a font names its id");
+  if (r.origin === "code-made") {
+    need("sha256", "a drawn file names its own hash");
+    need("step", "a drawn file names the step that drew it");
+  }
   if (r.origin === "derived") {
     need("sha256", "a derived file names its own hash");
     need("parent", "a derived file names its parent");

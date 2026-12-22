@@ -29,27 +29,30 @@ test('every shipped font has its licence file in a font folder', () => {
   for (const n of notes) assert.match(hostRightsFont(n.font), /SIL OPEN/i);
 });
 
-test('icons are noted with their picture, a monogram is not', () => {
-  const icons = { 'icon-192.png': 'i', 'favicon.ico': 'f' };
-  const { out } = built({ ...icons, 'x-hero-picture.png': 'h' });
-  const of = (p) => noteProvenance(out, p).filter((n) => n.parent);
-  assert.deepEqual(of('x-hero-picture.png').map((n) => n.path),
-    ['favicon.ico', 'icon-192.png']);
-  assert.deepEqual(of(null), []);
+const ICONS = { 'icon-192.png': 'i', 'favicon.ico': 'f' };
+const iconsOf = (out, logo) => noteProvenance(out, logo)
+  .filter((n) => n.step === 'site-icons');
+const put = (f, b) => {
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, b);
+  return f;
+};
+
+test('icons are noted with the logo they were cut from', () => {
+  const { root, out } = built(ICONS);
+  const uploaded = put(path.join(root, 'uploads/logo.svg'), '<svg/>');
+  assert.deepEqual(iconsOf(out, uploaded).map((n) => [n.path, n.origin,
+    n.parent]), [['favicon.ico', 'derived', 'uploads/logo.svg'],
+    ['icon-192.png', 'derived', 'uploads/logo.svg']]);
+  const kept = put(path.join(root, 'brand/mark.svg'), '<svg x="1"/>');
+  put(path.join(out, 'assets/mark.svg'), '<svg x="1"/>');
+  assert.equal(iconsOf(out, kept)[0].parent, 'assets/mark.svg');
 });
 
-test('resized picture copies are noted with the picture they came from',
-  () => {
-    const h8 = crypto.createHash('sha256').update('h').digest('hex')
-      .slice(0, 8);
-    const { out } = built({ 'x-hero-picture.png': 'h' });
-    fs.mkdirSync(path.join(out, 'img'));
-    for (const n of [`x-hero-picture.${h8}-480.avif`,
-      'x-hero-picture.00000000-480.webp']) {
-      fs.writeFileSync(path.join(out, 'img', n), 'v');
-    }
-    const got = noteProvenance(out, null).filter((n) => n.parent);
-    assert.deepEqual(got.map((n) => [n.path, n.parent, n.step]),
-      [[`img/x-hero-picture.${h8}-480.avif`, 'x-hero-picture.png',
-        'optimise-pictures']]);
-  });
+test('a logo recorded nowhere gives no note; no logo: made by code', () => {
+  const { root, out } = built(ICONS);
+  const elsewhere = put(path.join(root, 'brand/mark.svg'), '<svg/>');
+  assert.deepEqual(iconsOf(out, elsewhere), []);
+  assert.deepEqual(iconsOf(out, null).map((n) => [n.origin, n.parent]),
+    [['code-made', undefined], ['code-made', undefined]]);
+});

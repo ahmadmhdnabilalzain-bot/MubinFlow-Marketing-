@@ -31,7 +31,7 @@ import { dirOf, uae } from './make-util.mjs';
 import { applyPageBasics, applyTechnicalLayer }
   from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
-import { makeTouchIcon } from './touch-icon.mjs';
+import { iconSource } from './site-mark.mjs';
 import { hardenSite } from './site-harden.mjs';
 import { siteFileFaults } from './site-qa-files.mjs';
 import { labOf } from './build-lab.mjs';
@@ -286,11 +286,8 @@ export function buildMaker(deps = {}) {
       ?? 'site';
     const hero = copyHero(ctx.order, out, name);
     const page = fs.readFileSync(file, 'utf8');
-    // share-meta (4sh-93): the touch icon is cut from the client's own
-    // picture, so the head can name it
-    const icon = await makeTouchIcon(out, page, hero && `/${hero}`);
     const made = specFromPage(ctx.order, page,
-      { ...deps, ...(icon ? { icon } : {}), ...(hero ? { hero: `/${hero}`,
+      { ...deps, ...(hero ? { hero: `/${hero}`,
         heroAlt: `${name} hero picture` } : {}) });
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
     if (!made.spec) applyPageBasics(out);
@@ -298,7 +295,10 @@ export function buildMaker(deps = {}) {
     // (deps.harden: false or a stand-in, for a test that has no browser)
     const harden = deps.harden === false ? null : deps.harden
       ?? hardenSite;
-    if (harden) await harden(out, { name, origin: made.spec?.origin });
+    if (harden) {
+      await harden(out, { name, origin: made.spec?.origin,
+        logo: iconSource(ctx.order, deps.brandDir, c) });
+    }
     // the QA gate reads the final site: after the technical layer
     const last = [...await qa(file), ...(harden === hardenSite
       ? siteFileFaults(out) : [])];

@@ -1,6 +1,6 @@
-// What the build made, and from what (the zip's licence lines): our
-// own fonts, and the icons cut from a picture. Kept in the order's
-// folder, outside the site, for the host to file as asset records.
+// What the build made, and from what (the zip's licence lines): our own
+// fonts, the icons of the client's logo or our drawn monogram. Kept in the
+// order's folder, outside the site, for the host to file as asset records.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,15 +26,30 @@ function fontNotes(out) {
   });
 }
 
-/** The icons, only when cut from a picture: a drawn monogram has no
- * parent and gets no note, so its delivery is refused by name. */
-function iconNotes(out, parent) {
-  if (!parent || !fs.existsSync(path.join(out, parent))) return [];
-  const parentSha256 = hashOf(path.join(out, parent));
+/** Where the logo stands on record: the client's upload, else a copy
+ * of the very same bytes in the site. */
+function logoRecord(out, logo) {
+  const sha = hashOf(logo);
+  const uploads = path.join(path.dirname(out), 'uploads');
+  if (path.resolve(path.dirname(logo)) === path.resolve(uploads)) {
+    return { parent: `uploads/${path.basename(logo)}`, parentSha256: sha };
+  }
+  const copy = fs.readdirSync(out, { recursive: true }).map(String)
+    .find((n) => fs.statSync(path.join(out, n)).isFile()
+      && !ICON_FILES.includes(n) && hashOf(path.join(out, n)) === sha);
+  return copy ? { parent: copy.split(path.sep).join('/'),
+    parentSha256: sha } : null;
+}
+
+/** The icons: cut from the logo, or drawn by our code when there is
+ * none. A logo recorded nowhere gives no note: delivery names it. */
+function iconNotes(out, logo) {
+  const from = logo ? logoRecord(out, logo) : null;
+  if (logo && !from) return [];
+  const origin = logo ? 'derived' : 'code-made';
   return ICON_FILES.filter((n) => n !== MANIFEST
-    && fs.existsSync(path.join(out, n))).map((n) => ({ path: n,
-    origin: 'derived', parent, parentSha256, step: 'site-icons',
-    sha256: hashOf(path.join(out, n)) }));
+    && fs.existsSync(path.join(out, n))).map((n) => ({ path: n, origin,
+    ...from, step: 'site-icons', sha256: hashOf(path.join(out, n)) }));
 }
 
 /** The site's pictures, by name without its ending and hash. */
@@ -65,10 +80,10 @@ function variantNotes(out) {
   });
 }
 
-/** Writes the notes of a built folder `out` beside it; `picture`: the
- * file the icons were cut from, as its path in the site, or null. */
-export function noteProvenance(out, picture) {
-  const notes = [...fontNotes(out), ...iconNotes(out, picture),
+/** Writes the notes of a built folder `out` beside it; `logo`: the
+ * file the icons were cut from, or null for a drawn monogram. */
+export function noteProvenance(out, logo) {
+  const notes = [...fontNotes(out), ...iconNotes(out, logo),
     ...variantNotes(out)];
   fs.writeFileSync(path.join(path.dirname(out), PROVENANCE),
     `${JSON.stringify(notes, null, 1)}\n`);

@@ -105,6 +105,10 @@ function fontLine(font: string, path: string, text: string | null):
 function lineOf(r: MarketingAssetRecord, ctx: AssetRightsContext):
   ZipLicenceLine | string {
   if (r.origin === "derived") return "derived without its parent";
+  if (r.origin === "code-made") {
+    return { path: r.path, licence: `Drawn by our code (${r.step}); no `
+      + "outside picture or model", holder: "made for this job" };
+  }
   if (r.origin === "our-font") {
     return fontLine(r.font ?? "", r.path, ctx.fontText(r.font ?? ""));
   }
