@@ -15585,9 +15585,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Retention days and kept copies are tested. The library ",
-    "screen by month, platform and kind is absent: no 'library' ",
-    "in apps/web/src."
+    "Data side done: marketingLibrary lists by month, platform ",
+    "and kind (packages/marketing library.test). Still open: ",
+    "the screen, whose look comes from our own design agents."
    ],
    "also": [
     "packages/contract/tests/marketing-product-kept.test.ts",
@@ -19375,21 +19375,8 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Stored study is read, not searched (rivals.test). Still ",
-    "open: the proposal needs [] and sits before the costing in ",
-    "onboarding.json. Not closable by a worker: needing the ",
-    "costing makes a cycle for a client who came by a proposal ",
-    "(client-brief needsWhen proposal; cost-model needs ",
-    "generation-plan and production-plan, which need ",
-    "client-brief). The lead decides how that client is ",
-    "modelled. Next: FIX-PROPOSAL-COST: lead ruling in the ",
-    "brief"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "tools/rivals.test.mjs"
    ],
    "kinds": "all"
@@ -25099,12 +25086,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "owner-path acceptance run per rule; done gate in ",
-    "ledger-map"
+   "check": "code",
+   "evidence": [
+    "tools/owner-path.test.mjs",
+    "tools/done-gate.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25120,15 +25105,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "reports name the real-phone gap; WebKit and mobile ",
-    "Chromium runs"
-   ],
-   "also": [
-    "tools/device-profiles.test.mjs",
+   "check": "code",
+   "evidence": [
+    "tools/device-run.test.mjs",
     "tools/device-profiles.test.mjs"
    ],
    "kinds": "all"
@@ -25172,12 +25151,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "per-service rival gate in launch-readiness; blind ",
-    "side-by-side"
+   "check": "code",
+   "evidence": [
+    "packages/pay-stripe/tests/launch.test.ts",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26699,15 +26676,10 @@
    "applies": [
     "arabic"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "arabic-gate runs under withScope('arabic-gate'), capped ",
-    "USD 15"
-   ],
-   "also": [
-    "tools/judging-hold.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/arabic-gate-scope.test.mjs",
+    "tools/arabic-gate-uncapped.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27313,8 +27285,10 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "A one-at-a-time mode for the owner's test order: a piece ",
-    "waits for approval or comments before the next."
+    "The one-at-a-time mode is built (social-one-by-one.test). ",
+    "Still open: a one-piece maker (makeNext) in ",
+    "social-order-wiring.mjs, and the owner's order opened with ",
+    "oneByOne."
    ],
    "kinds": "all"
   },

@@ -7,6 +7,7 @@ import {
   type Ctx, type Kept,
 } from "./social-order-ctx";
 import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
+import { makeNextPiece } from "./social-one-by-one";
 import {
   makeApproved, takeScriptAct, watchScripts, watchVideos,
 } from "./social-script";
@@ -146,6 +147,7 @@ async function one(c: Ctx) {
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
+  if (f.oneByOne) return oneByOne(c, f.count, was);
   await startMaking(c, f);
   if (!c.rec.made) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
@@ -167,9 +169,25 @@ async function one(c: Ctx) {
   await reviseDue(c);
   await watchSilence(c);
   await moveLate(c);
-  if (!was && allApproved(c)) c.rec.allApprovedAt ??= c.at;
+  await finish(c, was, allApproved(c));
+}
+
+/** The owner's test order (4wr): one piece, then the owner's word.
+ * No month window, no silence, no slot moves. */
+async function oneByOne(c: Ctx, count: number, was: boolean) {
+  await releaseHeld(c);
+  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await reviseDue(c);
+  await makeNextPiece(c, count);
+  await finish(c, was,
+    c.rec.pieces.length >= count && allApproved(c));
+}
+
+/** Keeps the tick's work; delivers once every piece is approved. */
+async function finish(c: Ctx, was: boolean, complete: boolean) {
+  if (!was && complete) c.rec.allApprovedAt ??= c.at;
   await save(c);
-  if (allApproved(c) && !c.rec.delivered) {
+  if (complete && !c.rec.delivered) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:deliver`,
       `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c));
     if (ran) c.out.push(ran);
