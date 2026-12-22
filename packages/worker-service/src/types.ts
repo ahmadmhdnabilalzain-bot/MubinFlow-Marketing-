@@ -89,6 +89,8 @@ export interface JobPorts {
   Promise<JobResult | null>;
   /** The operations mail: a record of a stop, never a question that
    * holds an order; absent: the stop is only recorded. */
+  /** Reads the client's comments where no social order is joined. */
+  comments?: import("./social-order-types").SocialOrderPorts["comments"];
   /** What the client has said so far, as one short mark: it changes
    * when they answer. Absent: only new code counts as a change. */
   clientAnswered?(client: string): Promise<string>;

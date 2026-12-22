@@ -13,7 +13,7 @@ const HELD = "website-visuals: waits for the creative director's review: "
   + "judging is held by the owner (4oj)";
 
 function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>,
-  told: unknown[] = []) {
+  told: unknown[] = [], joined: object = {}) {
   const ports: WebsiteOrderPorts = { orders: async () => ["o1"],
     state: async () => state(), maySpend: async () => ({ ok: true }),
     run: async () => ({ ok: false, code: "not-connected",
@@ -21,7 +21,7 @@ function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>,
   const rec = memoryRecords();
   let t = Date.parse("2026-12-07T04:00:00Z");
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
-    ports: { websiteOrders: ports }, host: { run: {}, ports: {
+    ports: { websiteOrders: ports, ...joined }, host: { run: {}, ports: {
       notify: { put: async (_c: string, n: unknown) => {
         told.push(n); return { ok: true }; } },
       store: { get: async () => ({ ok: false }),
@@ -161,5 +161,18 @@ describe("a judge that asks for changes", () => {
       .filter((x) => /without a picture/.test(x));
     expect(said).toHaveLength(1);
     expect((await r.record())?.step).toBe("website-build");
+  });
+});
+
+describe("a website order's comments", () => {
+  it("are read by its own job, with no social order joined", async () => {
+    const asked: string[] = [];
+    const r = rig(at(2), { judge: async () => ({ ok: true }) }, [], {
+      comments: { file: async () => "", readAll: async (c: string) => {
+        asked.push(c);
+        return [];
+      } } });
+    await r.tick();
+    expect(asked).toHaveLength(1);
   });
 });

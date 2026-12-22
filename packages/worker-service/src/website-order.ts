@@ -7,6 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
+import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
@@ -162,9 +163,19 @@ export async function ordersOf(e: JobEnv, row: JobRow, k: OrderKind | null,
 }
 
 /** Takes each website order of a client forward as far as it goes. */
-export const orderJobs = (e: JobEnv, row: JobRow, client: string,
-  at: string, zone: string): Promise<JobRan[]> =>
-  ordersOf(e, row, websiteKind(e), client, at, zone);
+export async function orderJobs(e: JobEnv, row: JobRow, client: string,
+  at: string, zone: string): Promise<JobRan[]> {
+  if (e.ports.websiteOrders) await readComments(e, client, at);
+  return ordersOf(e, row, websiteKind(e), client, at, zone);
+}
+
+/** The client's unread comments, a change to their website among them
+ * (4zh). A reading that cannot run never holds up the order. */
+async function readComments(e: JobEnv, client: string, at: string) {
+  const comments = e.ports.socialOrders?.comments ?? e.ports.comments;
+  await readLeftOver(e, { ...(comments ? { comments } : {}) }, client, at)
+    .catch((x: unknown) => console.error(`comments of ${client}: ${x}`));
+}
 
 /** LEDGER 4rp: one order, taken forward as far as it goes right now.
  * A verified payment calls this at once, so the concept run does not
