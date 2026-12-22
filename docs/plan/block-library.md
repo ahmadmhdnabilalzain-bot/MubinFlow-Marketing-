@@ -45,9 +45,27 @@ Short names: HX = HorizonX (number = designs in their collection).
 | Dashboards | HX 68 | app platforms | not a block | |
 
 All of ours: English and Arabic mirrored from one layout, the client's
-own colours and a corner radius drawn from them, and CSS only for the
-blocks a page places. We do **not** beat them on number of designs, and
-the typefaces are still the same two for every client.
+own colours, and CSS only for the blocks a page places. We do **not**
+beat them on number of designs.
+
+## Design directions
+
+The design seat names one (`"direction"`), else it is read from the
+picked concept (`blocks/direction.mjs`), never at random. It picks each
+block's composition, the heading faces and the studio of the material
+pictures.
+
+| Direction | Headings, Latin / Arabic | Composition |
+| --- | --- | --- |
+| precision | Inter / IBM Plex Sans Arabic | product grid, boards |
+| editorial | Fraunces / Amiri | spreads, rules, large pictures |
+| cinematic | Bricolage / Noto Kufi Arabic | dark stage, full bleed |
+
+Material pictures are solids ray-marched in code (`material.mjs`,
+`solids.mjs`) in the theme's colours: no model, no download. They add
+some seconds to a build. `object` turns the order's `productModel.file`
+(.glb) with the existing `ar-viewer`, else shows the tilted screen.
+Product pages composed in code set a list section in its block.
 
 ## The blocks and how an order reaches them
 
@@ -85,18 +103,21 @@ Filed records named by the order:
   `lab/w-blocks/gates.txt`): the build's own browser gates on a page
   holding every block, two looks, both languages; keyboard switch;
   1920 px.
-- `lab/w-blocks/`: pictures, stand-in content marked as such.
-  `node tools/live/site-blocks-shoot.mjs` remakes them.
+- `lab/w-blocks/`: sheets, stand-in content marked as such (left to
+  right: precision, editorial, cinematic; Arabic sheets are one
+  direction each). `node tools/live/site-blocks-shoot.mjs --out DIR`
+  remakes the single pictures.
+- `tools/review-blocks.test.mjs`: the review's findings.
 
 The design seat was a stand-in: no model was called.
 
 ## Open
 
-- No intake step files `siteProof` or `priceList` yet.
-- The copy writers are not told the content shapes above, so a real
-  order's words may not fit a block until they are.
-- Composed pages (product, contact, about, legal, staged home) and the
-  single-page maker do not use these blocks.
+- No intake step files `siteProof`, `priceList` or `productModel` yet.
+- No real writer run has used the new shapes; `BLOCK_SHAPES` must fit
+  inside the 1800 characters the copy shape asks for.
+- Contact, about, legal, the staged home and the single-page maker do
+  not use these blocks.
 - Scroll motion depends on the browser; others get the still layout.
-- Next by gap: card rows, gallery, logo wall, team, forms, charts, a
-  second design for the most used kinds, type pairs per client.
+- The material is abstract solids, not the client's own photographs.
+- Next by gap: card rows, gallery, logo wall, team, forms, charts.
