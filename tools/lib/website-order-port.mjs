@@ -14,7 +14,8 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
-import { buildMatchStep, MATCH } from './build-match-step.mjs';
+import { MATCH } from './build-match-key.mjs';
+import { buildMatchStep } from './build-match-step.mjs';
 import { CARDS } from './card-deps.mjs';
 
 export { stateOf };

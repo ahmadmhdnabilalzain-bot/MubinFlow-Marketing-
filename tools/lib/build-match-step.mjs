@@ -23,7 +23,6 @@ import { limitsOf } from './spend-rule.mjs';
 import { withUsage } from './usage.mjs';
 import { fileMade, guidelinesOf } from './website-steps.mjs';
 
-export const MATCH = Symbol.for('mubinflow.build-match');
 export const REPAIRS = 2;
 const BUILD = 'website-build';
 const list = (v) => (Array.isArray(v) ? v : []);
