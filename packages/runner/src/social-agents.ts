@@ -5,6 +5,7 @@
 // instructions and the one tool each hands its answer back through.
 // The picture of a post is only described here; the picture itself is
 // made elsewhere (Nano Banana 3), so the description is English.
+import { CAMPAIGN, Campaign } from "./social-campaign";
 import { basename } from "node:path";
 import { z } from "zod";
 import {
@@ -62,6 +63,7 @@ export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   /** Hashtags from the pack: UAE, sector and brand (LEDGER 4wm). */
   hashtags?: string[] | undefined;
   motion?: Motion | undefined; film?: FilmAsk | undefined;
+  campaign?: Record<string, unknown> | undefined;
   design?: Design | undefined; applied?: Applied | undefined;
   /** A spoken reel's named script shape and its script (W-AD-SCRIPTS):
    * checked by the order (ad-script.ts), so the schema must keep them. */
@@ -136,7 +138,8 @@ const design = (langs: Lang[]) => ({ type: "object", required: ["copy"],
   + "social design options in your system text. A carousel puts its "
   + "cover in `copy` and every later frame in `slides`.",
 properties: { family: str, slides: { type: "array",
-  items: { type: "object", required: langs } },
+  items: { type: "object", required: langs, properties: {
+    ...per(langs, { type: "object" }).properties, picture: str } } },
   shape: { enum: ["4:5", "1:1"] }, look: str, sizes: { type: "array",
     items: str }, copy: per(langs, { type: "object" }),
   overlay: { type: "array", items: { type: "object" } },
@@ -145,7 +148,8 @@ properties: { family: str, slides: { type: "array",
   seed: { type: "number" } } });
 const piece = (langs: Lang[]) => ({ type: "object", required: ["kind",
   "platform", "day",
-  "picture", "caption"], properties: { motion: MOTION, film: FILM,
+  "picture", "caption", "campaign"], properties: { campaign: CAMPAIGN,
+  motion: MOTION, film: FILM,
   design: design(langs), applied: APPLIED, shape: str, adScript: ADSCRIPT,
   kind: { enum: ["post", "carousel", "story", "reel"] }, platform: str,
   day: str, picture: str,
@@ -245,7 +249,7 @@ hashtags: z.array(z.string().min(2)).max(MOST_HASHTAGS).optional(),
 motion: Motion.optional(), film: Film.optional(),
 shape: z.string().min(1).optional(),
 adScript: z.record(z.string(), z.unknown()).optional(),
-campaign: z.record(z.string(), z.unknown()).optional(),
+campaign: Campaign,
 applied: Applied.optional(), design: designOf(langs).optional() })
   .superRefine((p, ctx) => {
     if (p.design && p.kind !== "post" && p.kind !== "carousel") {
