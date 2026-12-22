@@ -1,6 +1,8 @@
 // The one place that decides the languages of a social piece (LEDGER
 // 4yz): English alone unless the order's brief asks otherwise. Every
 // other file asks here.
+import { arabicLines } from './social-arabic.mjs';
+
 const NAMES = { en: 'English', ar: 'Arabic' };
 const ALLOWED = ['en', 'ar', 'en,ar'];
 
@@ -55,6 +57,11 @@ export function filmLanguageFaults(w, langs) {
   walk([w.motion, w.film]);
   return out;
 }
+
+/** Arabic anywhere in a piece of an order that asked for none. */
+export const strayArabic = (w, langs) => langs.includes('ar') ? []
+  : arabicLines(w).map((l) => `${l.id.split('#')[0]} holds Arabic, which `
+    + 'this order did not ask for: write it in English');
 
 // Reading what a client asked for, only from the words of a field that
 // states the content language; a mention anywhere else is not a request.

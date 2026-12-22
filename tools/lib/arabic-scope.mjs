@@ -135,6 +135,7 @@ export const RULES = [
   M('tools/lib/site-owner-facts.mjs',
     'compliance-claim words looked for on a built page; never shown'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
+  S('tools/social-language-review.test.mjs', 'planted stray words'),
   M(['tools/lib/social-languages.mjs', 'tools/social-asked.test.mjs'],
     'words a client asks a language with; never shown'),
   S('tools/lib/social-order-next-cases.mjs', 'stand-in cases of a test'),
