@@ -3,10 +3,12 @@
 //   node lab/w-site-build/pages-form.mjs <build>
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { serve } from '../../packages/site-deploy/proof/local.mjs';
 import { serve as files } from '../../tools/lib/site-qa-serve.mjs';
 import { contrast, focusOrder } from './pages-a11y.mjs';
 
+// the server takes the configuration this very build wrote
+process.env.SERVER_CONFIG = `${process.argv[2]}.server.json`;
+const { serve } = await import('../../packages/site-deploy/proof/local.mjs');
 const mf = serve('preview');
 await mf.dispatchFetch('https://x.example/__schema');
 const site = await files(process.argv[2]);

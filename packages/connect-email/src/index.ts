@@ -3,7 +3,7 @@
 // record, from a domain read back as verified, and reads back what
 // happened. Mailgun sits behind this port; see README for why it was
 // chosen and what a second provider would need.
-import { marketingGuard } from "@payroll/marketing/marketing";
+import { marketingGuard } from "@payroll/marketing/common";
 import { DEFAULT_PURPOSE, type EmailCtx, type EmailOptions } from "./ctx";
 import { checkDomain } from "./domain";
 import { readEvents } from "./events";

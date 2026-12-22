@@ -13,6 +13,7 @@ import { vars } from './theme.mjs';
 import { renderPage } from './render.mjs';
 import { scriptOf, withScript } from './pages/script.mjs';
 import { NEEDS_FILE } from './pages/needs.mjs';
+import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
 import { esc } from './html.mjs';
 
@@ -107,6 +108,8 @@ export async function composeSite(ctx, plan, { check, harden }) {
   if (ctx.origin) applyTechnicalLayer(ctx.out, siteSpec(ctx, list));
   else applyPageBasics(ctx.out);
   dress404(ctx);
+  if (ctx.server) fs.writeFileSync(serverFile(ctx.out),
+    `${JSON.stringify(ctx.server, null, 1)}\n`);
   if (ctx.needs?.length) fs.writeFileSync(path.join(ctx.out, NEEDS_FILE),
     `${JSON.stringify({ missing: ctx.needs }, null, 1)}\n`);
   frontDoor(ctx);

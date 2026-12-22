@@ -68,10 +68,10 @@ describe("the free checks before any write", () => {
   });
   it("refuse a build that still lacks an address, naming it", () => {
     const needs = file("golive-needs.json", JSON.stringify({ missing:
-      ["the inbox of the contact form (order.formInbox)"] }));
+      ["the inbox of the contact form (the setting SITE_FORM_INBOX)"] }));
     expect(freeChecks(input({ files: [...files, needs] })))
       .toMatchObject({ ok: false, code: "not-connected",
-        message: expect.stringContaining("order.formInbox") });
+        message: expect.stringContaining("SITE_FORM_INBOX") });
   });
   it("write nothing when they fail", async () => {
     const { http, seen } = scripted();

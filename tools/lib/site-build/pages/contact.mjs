@@ -1,11 +1,9 @@
 // Contact: the form first. Its fields are the ones the filed Privacy text
 // names (name, e-mail, message, the subject chosen) and every word of it
 // is website-copy's.
+import { slug } from './slug.mjs';
 import { esc } from '../html.mjs';
 import { wordsOf } from './words-of.mjs';
-
-const slug = (name) => String(name).split(' - ').at(-1).toLowerCase()
-  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export const contactFaults = (page, ctx) => (ctx.contactForm ? [] : [
   `website-copy holds no contactForm: page "${page.name}" cannot be built`]);
@@ -20,13 +18,13 @@ const list = (id, label, options) => `<label for="f-${id}">${
     .join('')}</select></span>`;
 
 /** The subject chosen: a product (or a privacy request) and, for a
- * product, a demo or an inquiry. */
+ * product, a demo or an enquiry. */
 function subject(w, lang, groups) {
   const products = groups.map((g) => [slug(g.product.en), g.product[lang]]);
   return `${list('product', w.subject[lang], [...products,
     ['privacy-request', w.privacy[lang]]])}\n<div class="ct-kind">\n${
-    list('kind', `${w.demo[lang]} / ${w.inquiry[lang]}`,
-      ['demo', 'inquiry'].map((k) => [k, w[k][lang]]))}\n</div>`;
+    list('kind', w.question[lang],
+      ['demo', 'enquiry'].map((k) => [k, w[k][lang]]))}\n</div>`;
 }
 
 function form(w, lang, ctx) {

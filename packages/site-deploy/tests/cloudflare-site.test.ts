@@ -10,6 +10,7 @@ values: { language: ["en", "ar"] }, form: { id: "contact" } });
 
 const bumped: unknown[] = [];
 const COUNTS = { prepare: (sql: string) => ({ bind: (...v: unknown[]) => ({
+  all: async () => ({ results: [] }),
   run: async () => {
     if (sql.startsWith("INSERT INTO counts")) bumped.push(v[0]);
     return { meta: { changes: 1 } };

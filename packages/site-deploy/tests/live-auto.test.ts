@@ -12,6 +12,11 @@ import {
 import {
   liveNotice, liveRetryIn, runAutoLiveCheck, type Http, type LiveNotice,
 } from "../src";
+import { marketingClientArabicShown } from "@payroll/contract";
+
+// 4me: Arabic is served exactly when its group has a passing gate record.
+const arabic = (text: string | undefined) =>
+  /[\u0600-\u06FF]/.test(text ?? "");
 
 const D = "demobakery.example", C = "demo-bakery", OP = "operator-own";
 const enc = (s: string) => new TextEncoder().encode(s);
@@ -69,8 +74,7 @@ describe("4qz: the live check runs without a person and no screen "
     expect(next).toMatchObject({ passed: true, retryInMs: null });
     expect(told).toHaveLength(1);
     expect(told[0]?.en).toContain(D);
-    // 4me: no Arabic is served until its group has a passing record.
-    expect(told[0]?.ar).not.toMatch(/[\u0600-\u06FF]/);
+    expect(arabic(told[0]?.ar)).toBe(marketingClientArabicShown("live"));
     const all = await w.store.list(C, "job-live-check");
     expect(all.ok && all.records.map((x) => x.record.passed))
       .toEqual([false, true]);
@@ -85,8 +89,8 @@ describe("4qz: the live check runs without a person and no screen "
           tell: async (n) => { told.push(n); } }, 99);
       expect(last).toMatchObject({ passed: false, retryInMs: null });
       expect(told.map((n) => n.kind)).toEqual(["waiting"]);
-      expect(liveNotice("waiting", D).ar)
-        .not.toMatch(/[\u0600-\u06FF]/);
+      expect(arabic(liveNotice("waiting", D).ar))
+        .toBe(marketingClientArabicShown("live"));
     });
   it("no screen confirms it: no operator page or action runs a live "
     + "check", () => {

@@ -8,13 +8,17 @@ export const NEEDS_FILE = 'golive-needs.json';
 /** Where an app's button points until its address is given. */
 export const APP_PENDING = '#client-app-pending';
 
-export function needsOf(order, ctx) {
+const NEEDS = {
+  app: 'the address of the client app (the setting SITE_APP_URL)',
+  inbox: 'the inbox of the contact form (the setting SITE_FORM_INBOX)',
+};
+
+/** Settings are read by name; their values never enter the build. */
+export function needsOf(ctx) {
   const calls = ctx.pages.flatMap((p) => p.copy.callsToAction ?? []);
   const app = calls.some((c) => c.destination === CLIENT_APP)
-    && !order.clientAppUrl;
+    && !process.env.SITE_APP_URL;
   const inbox = ctx.pages.some((p) => kindOf(p, ctx) === 'contact')
-    && !order.formInbox;
-  return [...(app ? ['the address of the client app (order.clientAppUrl)']
-    : []), ...(inbox ? ['the inbox of the contact form (order.formInbox)']
-    : [])];
+    && !process.env.SITE_FORM_INBOX;
+  return [...(app ? [NEEDS.app] : []), ...(inbox ? [NEEDS.inbox] : [])];
 }

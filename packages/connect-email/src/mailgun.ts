@@ -8,7 +8,7 @@
 // our codes, and a 429 is remembered and respected.
 import {
   marketingOk, marketingRefuse, type MarketingAnswer,
-} from "@payroll/marketing/marketing";
+} from "@payroll/marketing/common";
 import { DEFAULT_MAX_BYTES, type HttpResponse } from "./http";
 import { HOSTS, DEFAULT_PURPOSE, type EmailCtx } from "./ctx";
 
