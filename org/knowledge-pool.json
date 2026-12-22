@@ -681,7 +681,7 @@
   },
   "website/rules": {
    "files": 31,
-   "bytes": 274879
+   "bytes": 275218
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -693,15 +693,15 @@
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 244793
+   "bytes": 245132
   },
   "seo-geo/rules": {
    "files": 25,
-   "bytes": 196019
+   "bytes": 196358
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 217803
+   "bytes": 218142
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 229842
+   "bytes": 230181
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 194050
+   "bytes": 194389
   },
   "website/taste": {
    "files": 93,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "7f43e556fe831625",
+   "5c21d998ea81e48b",
    "rules",
-   244327
+   245152
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "c1456e6294d81f90",
+     "a1f25ab40ddb4dbf",
      "order-steps",
      13679
     ]
@@ -11913,9 +11913,9 @@
    "product-names.json": [
     "product-names.json",
     "\"ledger\": [\"4sv\", \"4sw\"],",
-    "ac160b48924592e1",
+    "9c55ad27c9448b87",
     "rules",
-    1079
+    1418
    ],
    "service-scope.json": [
     "service-scope.json",

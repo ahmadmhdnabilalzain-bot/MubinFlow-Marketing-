@@ -2647,6 +2647,14 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vv:",
+   "services": [
+    "lead"
+   ],
+   "why": "a superseded entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4vw:",
    "services": [
     "lead"
