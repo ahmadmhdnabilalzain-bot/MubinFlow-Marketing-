@@ -61,37 +61,37 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T03:57:55.382+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T04:01:09.962+04:00 through the signoff command"
     },
     "openItems": [
       {
         "item": "Carry on after the sign-off",
         "owner": "client-onboarding",
-        "due": "2026-12-21",
+        "due": "2026-12-22",
         "point": "ib-action"
       },
       {
         "item": "Carry on after the sign-off",
         "owner": "client-onboarding",
-        "due": "2026-12-21",
+        "due": "2026-12-22",
         "point": "approval-claim"
       },
       {
         "item": "Carry on after the sign-off",
         "owner": "client-onboarding",
-        "due": "2026-12-21",
+        "due": "2026-12-22",
         "point": "proof-empty"
       },
       {
         "item": "Carry on after the sign-off",
         "owner": "client-onboarding",
-        "due": "2026-12-21",
+        "due": "2026-12-22",
         "point": "default-language"
       },
       {
         "item": "Carry on after the sign-off",
         "owner": "client-onboarding",
-        "due": "2026-12-21",
+        "due": "2026-12-22",
         "point": "built-from"
       },
       {

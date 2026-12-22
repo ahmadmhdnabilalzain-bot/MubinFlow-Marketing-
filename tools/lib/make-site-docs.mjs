@@ -16,7 +16,7 @@ import { clientWords } from './site-client-words.mjs';
 import { openBlocking, revised } from './site-revise.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
-import { PRODUCER, SIGNER } from './site-doc-frame.mjs';
+import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
 import { dirOf, docOf, refuse, uae } from './make-util.mjs';
 
@@ -118,6 +118,12 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
     signer: SIGNER[artifact] }, base, deps);
   if (!made.doc) return refuse([made.why]);
   const doc = await keepOpen(w, artifact, got.doc, made.doc);
+  const unread = (REVIEWERS[artifact] ?? []).filter((by) =>
+    !doc.record.envelope.reviews.some((r) => r.by === by));
+  if (unread.length) {
+    return refuse([`make-unreviewed: ${artifact}: ${unread.join(', ')} `
+      + 'recorded no review of this version; nothing is filed']);
+  }
   await loop.file(w, fileName, order, artifact, { ...made, doc,
     runs: [makerRun(artifact), ...made.runs] }, life, deps);
 }
