@@ -26594,6 +26594,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/deliver-due.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the folder must still be the one approved (4qh)"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/finishing.ts",
    "rules": 2,
    "kinds": "all",
@@ -26694,15 +26708,16 @@
   },
   {
    "id": "packages/host-prod/src/order-inputs.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* silently: the build refuses an order whose named logo is ",
-    "missing. */ ⏎ * name recorded the brand is kept as written ",
-    "(LEDGER 4pu): never"
+    "missing. */ ⏎ * not, so the host's shared folder is never ",
+    "searched for their mark. A"
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/brand-on-order.test.ts",
     "packages/host-prod/tests/order-inputs.test.ts"
    ]
   },
@@ -26821,8 +26836,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-wire-green.test.ts",
-    "packages/host-prod/tests/site-publish.test.ts"
+    "packages/host-prod/tests/delivery-refused.test.ts",
+    "packages/host-prod/tests/review-wire-green.test.ts"
    ]
   },
   {
@@ -40380,6 +40395,20 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/month-runs.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-holding.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* a remade one is judged and never skipped as done. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
