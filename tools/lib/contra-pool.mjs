@@ -74,11 +74,12 @@ export function silenceFaults(text) {
   return out;
 }
 
-// 4pc, 4ud, 4sg: pictures by Nano Banana 3 through fal only.
+// 4zm, 4ud, 4sg: pictures by Nano Banana 3, Flux 3.1 or Muse Image 2
+// through fal only.
 const PIC_RE = new RegExp('gpt[- ]?image|\\bimagen\\b|midjourney|ideogram'
   + '|seedream|firefly|recraft|dall[- ]?e|nano banana (?:2|pro)'
   + '|z-image|grok image|qwen[- ]image|soul (?:2|v2|cinema|cast|id|'
-  + 'location)|marketing studio image|flux\\.2|flux 3\\.1 image', 'i');
+  + 'location)|marketing studio image|flux\\.2', 'i');
 export const REF_BANNER = /Reference only\. Not a route/;
 // Not a route: a licence or label fact, not a picture to order.
 export const PIC_KEPT = {

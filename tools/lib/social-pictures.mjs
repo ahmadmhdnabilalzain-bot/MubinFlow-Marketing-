@@ -54,7 +54,8 @@ export function standInPng(size = 64) {
  * packages/media-gen (the plan is checked and priced first, the call
  * is metered and capped by the usage gateway): the loop's render port.
  * Returns { content, files, note, costUsd } or throws the reason. */
-async function render({ prompt, ratio, job, dir, planId, people }) {
+async function render({ prompt, ratio, job, dir, planId, people,
+  stage }) {
   const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
   writeCap(dir, 3);
   const m = await import(new URL('../../packages/media-gen/src/index.ts',
@@ -65,8 +66,8 @@ async function render({ prompt, ratio, job, dir, planId, people }) {
   if (!check) throw new Error('the reference notes are not on disk');
   const op = m.planFalEndpoint(ENDPOINT, {
     prompt: prompt + (people ? PEOPLE_TAIL : TAIL),
-    aspect_ratio: ratio, resolution: '1K', num_images: 1,
-    output_format: 'png' }, { check, uploads: [] });
+    aspect_ratio: ratio, resolution: stage === 'draft' ? '1K' : '2K',
+    num_images: 1, output_format: 'png' }, { check, uploads: [] });
   if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
   const { guidelinesOf } = await import('./plan-guidelines.mjs');
   const files = guidelinesOf().files;
@@ -106,6 +107,11 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   if (refused.length) return { ok: false, rule: refused[0].rule,
     why: `picture making is refused (${refused[0].rule}): `
       + `${refused[0].why}; a labelled stand-in is used` };
+  // a picture with people goes through the judged door (4zi); `render`
+  // is a test's stand-in for the whole network
+  if (d.people && !d.render) {
+    return peoplePicture({ prompt, ratio, job, dir, ...d });
+  }
   try {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
@@ -139,6 +145,39 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     return { ok: true, bytes: r.content, costUsd: r.costUsd,
       record: r.record, asset: (where) => assetRecordOf({
         content: r.content, record: r.record }, where) };
+  } catch (e) {
+    return { ok: false, why: String(e?.message ?? e) };
+  }
+}
+
+/** A people picture by the procedure (4zi): the person cast, made,
+ * accepted and kept, then the scene from their views; shown only when
+ * the judge believes it was shot, else without faces, else stand-in. */
+async function peoplePicture({ prompt, ratio, job, dir, model =
+  'nano_banana_3', character, order, ...d }) {
+  try {
+    const { peopleShot, personOf } = await import('./people-door.mjs');
+    const { assetRecordOf } = await import('./gen-loop.mjs');
+    let ask = d.ask;
+    if (!ask && order) {
+      const { claudeAsk } = await import('./claude-ask.mjs');
+      const { orderAsk } = await import('./order-context.mjs');
+      const { withUsage } = await import('./usage.mjs');
+      const seat = orderAsk(claudeAsk, order);
+      ask = (c) => withUsage({ job, step: `social-picture-${c.step}`,
+        role: 'media-generation', service: 'social-content' },
+      () => seat(c));
+    }
+    const o = { job, dir, ratio, model, d: { ...d, ask } };
+    // the order's person: the one named, else the job's own
+    const who = character ?? { id: `char-${job}`, dress: '',
+      sheet: 'Their own everyday clothes, modest cut.' };
+    const person = await personOf(o, who, prompt);
+    const t = await peopleShot(o, { prompt, character: person.id });
+    return { ok: true, bytes: t.bytes, costUsd: t.costUsd,
+      record: t.loop, faceless: t.faceless, kept: t.record,
+      asset: (where) => assetRecordOf({ content: t.bytes,
+        record: t.loop }, where) };
   } catch (e) {
     return { ok: false, why: String(e?.message ?? e) };
   }

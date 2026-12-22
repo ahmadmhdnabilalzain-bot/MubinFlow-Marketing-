@@ -616,20 +616,44 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2763,
-   "bytes": 14695430
+   "files": 2766,
+   "bytes": 14718782
   },
   "logo-and-identity/studies": {
-   "files": 2257,
-   "bytes": 11259078
+   "files": 2260,
+   "bytes": 11282430
   },
   "social-content/studies": {
-   "files": 2526,
-   "bytes": 12932400
+   "files": 2528,
+   "bytes": 12945767
   },
   "social-campaigns/studies": {
-   "files": 2694,
-   "bytes": 13861989
+   "files": 2697,
+   "bytes": 13885341
+  },
+  "website/craft": {
+   "files": 1736,
+   "bytes": 11298150
+  },
+  "logo-and-identity/craft": {
+   "files": 911,
+   "bytes": 6193707
+  },
+  "social-content/craft": {
+   "files": 1608,
+   "bytes": 10553669
+  },
+  "seo-geo/craft": {
+   "files": 956,
+   "bytes": 6632814
+  },
+  "social-campaigns/craft": {
+   "files": 1694,
+   "bytes": 11152532
+  },
+  "ugc-photo-video/craft": {
+   "files": 1504,
+   "bytes": 10189482
   },
   "website/order-steps": {
    "files": 61,
@@ -655,45 +679,21 @@
    "files": 36,
    "bytes": 243273
   },
-  "social-content/craft": {
-   "files": 1604,
-   "bytes": 10544328
-  },
-  "social-campaigns/craft": {
-   "files": 1690,
-   "bytes": 11143191
-  },
-  "website/craft": {
-   "files": 1732,
-   "bytes": 11288809
-  },
-  "logo-and-identity/craft": {
-   "files": 905,
-   "bytes": 6167131
-  },
-  "seo-geo/craft": {
-   "files": 950,
-   "bytes": 6606238
-  },
-  "ugc-photo-video/craft": {
-   "files": 1500,
-   "bytes": 10179658
-  },
   "website/rules": {
    "files": 32,
-   "bytes": 283140
+   "bytes": 284256
   },
   "ugc-photo-video/studies": {
    "files": 988,
    "bytes": 5538209
   },
   "seo-geo/studies": {
-   "files": 832,
-   "bytes": 4577799
+   "files": 835,
+   "bytes": 4601151
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 260868
+   "bytes": 261984
   },
   "seo-geo/rules": {
    "files": 26,
@@ -701,7 +701,7 @@
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 226044
+   "bytes": 227160
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 238092
+   "bytes": 239208
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 202300
+   "bytes": 203416
   },
   "website/taste": {
    "files": 94,
@@ -2293,6 +2293,13 @@
       "studies",
       3383
      ],
+     "picture-flux-3-1.md": [
+      "Flux 3.1 Image (Black Forest Labs): the maker's...",
+      "Read 2026-12-22 for people in pictures (4zi, 4z...",
+      "0577bd0684b74f42",
+      "craft",
+      1265
+     ],
      "picture-gpt-image-2-6.md": [
       "GPT Image 2.6 (OpenAI): the maker's own facts",
       "Read on 2026-12-11 from OpenAI's pages: the ima...",
@@ -2306,6 +2313,13 @@
       "2050368b872c8a7a",
       "studies",
       2327
+     ],
+     "picture-muse-image-2.md": [
+      "Muse Image 2 (Meta): the maker's guide and fal",
+      "Read 2026-12-22 for people in pictures (4zi, 4z...",
+      "6cb52f4433e4af2c",
+      "craft",
+      1260
      ],
      "picture-nano-banana-3.md": [
       "Nano Banana 3 (Google): the maker's own facts",
@@ -2432,6 +2446,13 @@
       "02d3456b2d186ec9",
       "studies",
       4352
+     ],
+     "video-muse.md": [
+      "Muse Video 2: the maker's guide and fal's pages",
+      "Read 2026-12-22 for people in film (4zi). Own w...",
+      "a2740ccd1ef4a7e0",
+      "craft",
+      2192
      ]
     },
     "melissaortarealtor-pieces-1.md": [
@@ -11892,9 +11913,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "1c6d469da39f4762",
+    "b5304dbbafca4349",
     "rules",
-    5510
+    6626
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -32554,9 +32575,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "86e310a682edea53",
+     "099e645d5a48a065",
      "craft",
-     8885
+     9054
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32649,6 +32670,13 @@
      "craft",
      4362
     ],
+    "photographed-people.md": [
+     "People who read as photographed",
+     "Verified: 2026-12-22",
+     "5d100c4c66e57433",
+     "craft",
+     3993
+    ],
     "preflight.md": [
      "Pre-flight checklist",
      "Verified: 2026-12-14",
@@ -32673,9 +32701,9 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "12c94e35237bbd66",
+     "b5af1ddb2bc7e503",
      "craft",
-     8350
+     8812
     ],
     "request-sheet.md": [
      "The request sheet",
@@ -32757,16 +32785,16 @@
     "video-from-image.md": [
      "Video from a still, or between frames",
      "Verified: 2026-12-20",
-     "4f24a6c983bc0182",
-     "craft",
-     7777
+     "0897692ebe92f62a",
+     "studies",
+     8032
     ],
     "video-from-text.md": [
      "Requests for video from text",
      "Verified: 2026-12-20",
-     "f5a4918ee5706c0c",
-     "craft",
-     5107
+     "576d9acbc67d3aae",
+     "studies",
+     5335
     ],
     "voice-arabic.md": [
      "Arabic and Gulf voice, names, numbers and dates",
@@ -44121,7 +44149,7 @@
      "Format methods: stories, people and events",
      "Read when the brief names a brand film, a found...",
      "3101fff24592db84",
-     "craft",
+     "studies",
      9985
     ],
     "formats-and-trends.md": [
