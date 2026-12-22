@@ -8,7 +8,7 @@
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T22:40Z (lead)
+Updated: 2026-12-22T22:55Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -53,7 +53,7 @@ their family, companies with their fleet). Never say it is on an app
 store until he says so. Marketing is not sold that way: one marketing
 manager with our app in place of a full team.
 
-## Current state (22 December, 22:40Z)
+## Current state (22 December, 22:55Z)
 
 The owner went to sleep at about 20:00Z: "keep going".
 
@@ -68,7 +68,7 @@ people (first in 6 of 6 unlabelled); Nano Banana 3 for larger finals.
 
 Running now, worktree under /home/user on this session's machine; all
 work is on the branch of that name:
-| Branch claude/ | State at 22:40Z | Next step for the lead |
+| Branch claude/ | State at 22:55Z | Next step for the lead |
 |---|---|---|
 | w-social-cover (wt-social) | carousel p1: five slides made, photographs | |
 | | accepted; seven mends asked (slides 2 and 3 need | |
@@ -87,11 +87,10 @@ work is on the branch of that name:
 | | (4zp, 4zq); last tests and live proof | join |
 | w-web-green (wt-debt) | why apps/web browser tests fail; leftovers of | |
 | | the last join | join |
-| w-chat-record (wt-chat) | a word made private later leaves old text | join |
 
 Joined: site-inner, chat-record (and tools/lead/, the lead's helpers),
 social-buyer, real-people, join-6
-(approve-form, no-operator, host-2, comments), pool-use.
+(approve-form, no-operator, host-2, comments), pool-use, chat-record.
 Order of joining: profile-2, people-fix, buyer-fix, then the pieces.
 The owner's product PDF is read in full into
 his own client profile (86 facts, on w-profile-2).

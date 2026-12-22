@@ -185,3 +185,22 @@ two approval lines, lines listed by w-comments and w-positioning.
   org file an entry in org/knowledge-map.json.
 - Disk: old test folders door-, captures-, screens- in /tmp are cleared
   when older than 90 minutes.
+
+## 22 December, 22:55Z
+
+- Pushed: pool-use (361 of 362 tests; the one failure was missing copies
+  of the picture and film model guides in four services; copied, and the
+  pool test then passed) and chat-record (18 of 18).
+- Chat record: run it as `node tools/chat-record.mjs <log>
+  docs/history/chat.md --private <words>`. The word list is kept outside
+  the repository, on this machine only; a new account must write its own
+  before running the tool: the owner's other projects and session titles,
+  and sentences on open security findings.
+- Workers must not delete folders: a deletion waits for a permission that
+  nobody gives at night (two workers stood still for it). Fresh folders.
+- Carousel: scenes 2 (owner at one screen) and 3 (client at home with the
+  app) accepted as photographs; words and screens come next.
+- Film p3: eight frames accepted for realism; same bag in shots 4 and 8, a
+  normal monitor in shot 6, then the script page for the owner.
+- Marketing page: a row of finished posts is in; the month calendar and a
+  stronger "what it covers" section are being made.
