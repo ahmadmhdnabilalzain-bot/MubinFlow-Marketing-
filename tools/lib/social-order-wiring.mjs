@@ -8,6 +8,7 @@ import path from 'node:path';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
+import { designerAgent } from './social-layout-agent.mjs';
 import { catalogueSummary } from './social-motion.mjs';
 import { filesOfOrder } from './social-motion-files.mjs';
 
@@ -37,7 +38,8 @@ export async function briefWithBrand(records, c, o, brief) {
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures, describe, genPorts, capUsd, proof, draw, trial,
-  peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate }) {
+  peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
+  designer = given ? undefined : designerAgent(claudeAsk) }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -59,7 +61,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);
     return { business: f.brief.business, sector: f.brief.sector,
       goals: f.brief.goals, tone: f.brief.tone,
-      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer']
+      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer', 'facts']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
   const briefOf = async (c, o) => briefWithBrand(records, c, o,
@@ -80,6 +82,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     // and earlier per-ad results come from the host's records; `proof`
     // is the studio's flag for held families, set by code, never by a
     // client or the maker
+    ...(designer ? { designer } : {}),
     proof: proof === true, ...(draw ? { draw } : {}),
     ...(trial ? { trial } : {}), ...(peopleDoor ? { peopleDoor } : {}),
     // the client's own files, kept on the order form (pu-file-door)

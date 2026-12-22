@@ -30,6 +30,9 @@ function earlierLines(k, c, o, n) {
     const was = k.saidBefore(c, o, `p${i}`);
     const caption = was?.caption?.en;
     const head = was?.design?.copy?.en?.headline;
+    const idea = was?.campaign?.idea;
+    if (idea) said.push(`The campaign idea, already chosen: ${
+      JSON.stringify(idea)}. Every piece carries it.`);
     if (caption) said.push(`Piece ${i} of this set said: ${
       JSON.stringify(caption)}${head ? `, under the headline ${
       JSON.stringify(head)}` : ''}. Keep its one idea, from a new angle.`);

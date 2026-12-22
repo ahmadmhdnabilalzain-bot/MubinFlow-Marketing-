@@ -7,11 +7,12 @@ import path from 'node:path';
 import { fakePorts } from './genfilm-fakes.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { REAL } from './social-film.mjs';
+import { standInDoc } from './social-layout-standin.mjs';
 
 const copy = (en, ar) => ({ en: { headline: en }, ar: { headline: ar } });
 const COVER = copy('One team, every piece', 'فريق واحد لكل قطعة');
-const POST = { family: 'monolith', copy: COVER };
-const CAROUSEL = { family: 'monolith', copy: COVER, slides: [
+const POST = { copy: COVER };
+const CAROUSEL = { copy: COVER, slides: [
   copy('You say what you do', 'تقول ماذا تعمل'),
   copy('You see each piece first', 'ترى كل قطعة أولاً'),
   copy('MubinFlow - Marketing', 'مع MubinFlow - Marketing')] };
@@ -76,7 +77,13 @@ export function standIns() {
   };
   const gen = fakePorts([]);
   gen.join = async (_files, out) => fs.writeFileSync(out, 'stand-in film');
-  return { log, agents, film: gen,
+  // the design agent: a sound stand-in document for the frames asked
+  const designer = async ({ task }) => {
+    log.push({ call: 'design' });
+    const frames = Number(/of (\d+) frame/.exec(task)?.[1] ?? 1);
+    return JSON.stringify(standInDoc(frames));
+  };
+  return { log, agents, film: gen, designer,
     motion: { refusal: REAL.refusal, render },
     pictures: async () => { log.push({ call: 'picture' });
       return { bytes: standInPng(1080), standIn: true }; },

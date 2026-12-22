@@ -59,8 +59,10 @@ const names = (e, step) => e?.lifted_by === 'owner' && said(e.date)
 export function claimGeneration(cfg, job, root) {
   const ctx = store.getStore();
   if (!ctx) return null;
+  // a job may name its own step and seat (the order's design agent)
+  const kind = job.liftStep ?? job.kind;
   const step = { order: ctx.order, artifact: `social-piece-${ctx.piece}`,
-    step: stepOf(ctx, job.kind), agent: seatOf(job.kind) };
+    step: stepOf(ctx, kind), agent: job.seat ?? seatOf(kind) };
   const stem = `${step.artifact}-${step.step}`;
   // one order id names one folder: no path of its own
   if (!/^[\w-]+$/.test(ctx.order)) return null;

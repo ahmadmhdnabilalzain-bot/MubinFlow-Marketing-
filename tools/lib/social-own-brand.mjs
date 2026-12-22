@@ -19,7 +19,8 @@ export const ownWordmark = () => ({
  * frame. */
 export function ownScreens() {
   const rows = JSON.parse(read(`${SHOTS}/screens.json`));
-  const file = (n) => path.join(root, SHOTS, n);
+  // paths from the repository's root: the record travels with the order
+  const file = (n) => `${SHOTS}/${n}`;
   return rows.flatMap((r) => {
     const ar = rows.find((x) => x.id === `${r.id}-ar`);
     return ar ? [{ id: r.id, file: file(r.file), fileAr: file(ar.file),
@@ -28,5 +29,5 @@ export function ownScreens() {
 }
 
 export const ownBrand = () => ({ name: 'MubinFlow - Marketing',
-  product: 'Marketing', wordmark: ownWordmark(),
+  product: 'Marketing', wordmark: ownWordmark(), screens: ownScreens(),
   colours: { ground: '#10151c', ink: '#f4f6f8', accent: '#f7c948' } });

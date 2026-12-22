@@ -6,6 +6,7 @@
 import './ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ownBrand, ownScreens } from './social-own-brand.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const SOURCE = 'jobs/mubinflow-ae-site';
@@ -51,6 +52,28 @@ function offerOf(body) {
   return { offer: `${OWN.business} ${said}` };
 }
 
+const BRIEF = 'signed client brief: jobs/mubinflow-ae-site';
+
+// what each product covers, in the signed brief's own words
+function covers(said) {
+  return [...said.matchAll(/(MubinFlow - [A-Z][A-Za-z ]+?) \(live; ([^;)]+)/g)]
+    .map(([, name, what]) => ({ say: `${name} ${what}`,
+      source: `${BRIEF}, snapshot.business` }));
+}
+
+/** The brief's facts with what is filed about our own products and the
+ * proof we can show: the real screens, each said as what it shows. */
+export function ownFacts(facts, body) {
+  return { ...facts,
+    offers: covers(body.snapshot?.business ?? ''),
+    proof: [{ say: 'The client approves every piece of work and sees what '
+      + 'was done and its cost.',
+    source: `${BRIEF}, customers.idealCustomerObjection` },
+    ...ownScreens().map((s) => ({ say: `A real screen of the product, with `
+      + `made-up demo data: ${s.shows}`,
+    source: 'docs/briefs/site-v3-client/screens/marketing/screens.json' }))] };
+}
+
 /** Opens the order in `records` through the flow's own doors. */
 export async function openOwnOrder(records) {
   const ws = await import(
@@ -61,9 +84,12 @@ export async function openOwnOrder(records) {
   const { client, order: id, business, goals, count, perPeriod } = OWN;
   await ws.openSocialOrder(records, { client, order: id, business, count,
     perPeriod, oneByOne: true, ownOrder: true, regulated: false });
-  const from = { ...briefOfBody(body, client), ...offerOf(body) };
+  const read = briefOfBody(body, client);
+  const from = { ...read, ...offerOf(body),
+    facts: ownFacts(read.facts, body) };
   await ws.confirmSocialBrief(records, client, id, { ...from, business,
     goals, days: [] });
   await records.put('social-brand', `${client}/${id}`,
-    brandFrom(business, order.brand.colours));
+    // our own wordmark and filed product screens, for the designed pieces
+    { ...ownBrand(), ...brandFrom(business, order.brand.colours) });
 }

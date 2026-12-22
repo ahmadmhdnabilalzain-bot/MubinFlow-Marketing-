@@ -17,6 +17,7 @@ import type { SessionTool } from "./types";
 export type SocialBrief = { business: string; sector: string;
   goals: string; tone: string; mustNotSay?: string[];
   claimRules?: string[]; offer?: string;
+  facts?: Record<string, { say: string; source: string }[]>;
   brandColours?: Record<string, string> };
 /** The motion of a reel or a story: one component of the generated
  * studio catalogue (skills/studio-catalogue), named with its family and

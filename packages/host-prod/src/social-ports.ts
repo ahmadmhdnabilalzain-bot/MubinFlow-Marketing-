@@ -20,6 +20,8 @@ import {
   mixForForm, piecesForPackage, readSocialForm,
 } from "./social-form";
 import path from "node:path";
+import { briefFacts, plain, socialRules, type FactsBody }
+  from "./social-brief-facts";
 
 /** The service id of the content package at sign-up. */
 export const SOCIAL_SERVICE = "organic-social";
@@ -61,7 +63,8 @@ export function piecesOf(o: { lines: { kind: string; quantity: number }[];
 const regulatedIn = (p: { regulated?: { verdict?: string } } | undefined) =>
   p?.regulated?.verdict !== "not-regulated";
 
-type BriefBody = { sectorWords?: string; snapshot?: { tradeName?: string;
+type BriefBody = FactsBody & { sectorWords?: string; snapshot?: {
+  tradeName?: string;
   serviceLines?: string[] }; businessGoal?: { quote?: string };
   brandAndAssets?: { toneOfVoiceObserved?: string;
     forbiddenClaims?: string[] };
@@ -70,15 +73,18 @@ type BriefBody = { sectorWords?: string; snapshot?: { tradeName?: string;
 /** The writer's brief from the body of a signed client brief: what the
  * client forbids travels with it. `client` names a brief with no name. */
 export function briefOfBody(b: BriefBody, client: string) {
-  const mustNotSay = b.brandAndAssets?.forbiddenClaims ?? [];
+  const mustNotSay = socialRules(b.brandAndAssets?.forbiddenClaims ?? []);
   // rules on claims say what may be said too: kept apart, obeyed
-  const claimRules = b.constraintsAndPermits?.claimsRestrictions ?? [];
+  const claimRules = socialRules(
+    b.constraintsAndPermits?.claimsRestrictions ?? []);
+  const facts = briefFacts(b);
   return { business: b.snapshot?.tradeName ?? client,
     sector: b.sectorWords ?? (b.snapshot?.serviceLines ?? []).join("; "),
     goals: b.businessGoal?.quote ?? "",
-    tone: b.brandAndAssets?.toneOfVoiceObserved ?? "",
+    tone: plain(b.brandAndAssets?.toneOfVoiceObserved ?? ""),
     ...(mustNotSay.length ? { mustNotSay } : {}),
-    ...(claimRules.length ? { claimRules } : {}) };
+    ...(claimRules.length ? { claimRules } : {}),
+    ...(Object.keys(facts).length ? { facts } : {}) };
 }
 
 /** The brief the writer and the seats are given, read from the order's

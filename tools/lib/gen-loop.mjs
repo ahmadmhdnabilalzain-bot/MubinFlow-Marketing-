@@ -61,7 +61,8 @@ async function draftStep(ctx, media) {
   const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
     : { files: [], text: "" };
   const text = await ask(ctx, "draft", ctx.models.draft, g.text
-    ? `${g.text}\n\n--- job ---\n${ctx.job.task}` : ctx.job.task);
+    ? `${g.text}\n\n--- job ---\n${ctx.job.task}` : ctx.job.task,
+  ctx.job.files ?? []);
   mark(ctx.record, "pool", "done");
   mark(ctx.record, "draft", "done");
   if (!media) return { text };
@@ -80,7 +81,7 @@ async function reviewStep(ctx, draft) {
     + (draft.render ? `\n\n--- render ---\n${draft.render.note ?? ""}` : "");
   // the reviewer sees the draft's pixels: the render's pictures, or,
   // for text that is a page, the page shot by the port (fix-seat-sees)
-  const files = draft.render?.files
+  const files = draft.render?.files ?? ctx.job.files
     ?? (ctx.ports.look ? await ctx.ports.look({ text: draft.text,
       job: ctx.job }) : []);
   if (ctx.job.visual && files.length === 0) {

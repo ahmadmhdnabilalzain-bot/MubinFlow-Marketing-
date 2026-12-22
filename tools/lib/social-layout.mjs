@@ -1,0 +1,130 @@
+// The layout step of a social order: the design agent writes a design
+// document for this one piece (data only), our own renderer draws it in
+// English and Arabic, and every fault it meets goes back in words, twice
+// at most. A piece that cannot be designed is refused, never passed as a
+// plain picture. The same words and picture are never designed twice.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { layoutTask } from './social-layout-brief.mjs';
+
+const root = path.resolve(import.meta.dirname, '../..');
+const T = new URL('../../packages/social-templates/src/index.ts',
+  import.meta.url).href;
+export const TRIES = 3;
+const HEIGHTS = { '4:5': 1350, '1:1': 1080 };
+const DESIGNED = new Set(['post', 'carousel']);
+
+/** A post or carousel the writer left to the designer: it names no
+ * family and no other old-style layout. */
+export const usesLayout = (w) => DESIGNED.has(w.kind) && !!w.design
+  && !w.design.family && !w.design.trend && !w.design.variants;
+
+const sha = (x) => createHash('sha256').update(x).digest('hex');
+const framesOf = (d) => [d.copy, ...(d.slides ?? [])];
+const nameOf = (id, i, lang) => `${id}${i ? `-${i + 1}` : ''}${
+  lang === 'ar' ? '-ar' : ''}.png`;
+
+const at = (f) => path.resolve(root, f);
+/** The brand's filed screens, with absolute paths. */
+export const screensOf = (brand) => (brand.screens ?? []).map((s) => ({
+  ...s, file: at(s.file), fileAr: s.fileAr ? at(s.fileAr) : undefined }));
+
+const picture = (name, bytes) => ({ name, bytes, type: 'image/png' });
+
+function filesFor(art, screens) {
+  return [picture('photograph.png', art), ...screens.map((s) =>
+    picture(`${s.id}.png`, fs.readFileSync(s.file)))];
+}
+
+export function parseDoc(text) {
+  const m = String(text).match(/\{[\s\S]*\}/);
+  try { return m ? JSON.parse(m[0]) : null; } catch { return null; }
+}
+
+/** Draws `doc` in both languages into `tmp`; the faults, in words. */
+async function drawAll(t, doc, k, tmp) {
+  const faults = [], files = [];
+  for (const lang of ['en', 'ar']) {
+    for (const [i, frame] of doc.frames.entries()) {
+      const file = nameOf(k.id, i, lang);
+      const r = await t.marketingRenderFrame({ frame, lang, index: i + 1,
+        brand: k.brand, copy: framesOf(k.w.design)[i][lang], face: doc.face,
+        height: k.height, photo: k.art, business: k.business,
+        screens: k.screens }, path.join(tmp, file), k.browser);
+      faults.push(...r.faults.map((x) => `${lang} frame ${i + 1}: ${x}`));
+      files.push(file);
+    }
+  }
+  return { faults, files };
+}
+
+async function tryDoc(t, doc, k) {
+  const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
+    .length, height: k.height, screens: k.screens, photo: true });
+  if (why.length) return { faults: why };
+  const tmp = fs.mkdtempSync(path.join(k.dir, `${k.id}-draw-`));
+  try {
+    const r = await drawAll(t, doc, k, tmp);
+    if (!r.faults.length) for (const f of r.files) {
+      fs.copyFileSync(path.join(tmp, f), path.join(k.dir, f));
+    }
+    return r;
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+const done = (k, doc, files) => ({ ok: true, files, design: {
+  layout: true, shape: k.shape, frames: doc.frames.length,
+  document: `${k.id}-layout.json` } });
+
+const cached = (file, key) => {
+  try {
+    const was = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return was.key === key ? was.doc : null;
+  } catch { return null; }
+};
+
+async function ask(t, k, designer) {
+  let faults, previous;
+  for (let n = 0; n < TRIES; n++) {
+    const task = layoutTask({ brief: k.brief, kind: k.w.kind,
+      picture: k.w.picture, frames: framesOf(k.w.design), height: k.height,
+      screens: k.screens, notes: k.w.design.notes, faults, previous,
+      idea: k.w.campaign?.idea });
+    previous = await designer({ task, first: n === 0,
+      files: filesFor(fs.readFileSync(k.art), k.screens) });
+    const doc = parseDoc(previous);
+    const r = doc ? await tryDoc(t, doc, k)
+      : { faults: ['answer one JSON object, a design document'] };
+    if (!r.faults.length) return { doc, files: r.files };
+    faults = r.faults.slice(0, 12);
+  }
+  return { faults };
+}
+
+/** Designs one piece over its picture (`art` bytes). Returns
+ * { ok, files, design } or { ok: false, reasons }. */
+export async function makeLayout({ id, w, art, dir, brand, business,
+  brief, designer }) {
+  const t = await import(T);
+  const artFile = path.join(dir, `${id}-art.png`);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(artFile, art);
+  t.marketingTagPicture(artFile, business);
+  const shape = w.design.shape ?? '4:5';
+  const k = { id, w, dir, brand, business, brief, shape, art: artFile,
+    height: HEIGHTS[shape], screens: screensOf(brand) };
+  const key = sha(JSON.stringify([framesOf(w.design), w.picture, shape,
+    w.design.notes, brand.colours, sha(art)]));
+  const kept = path.join(dir, `${id}-layout.json`);
+  k.browser = await t.marketingLaunch();
+  try {
+    const was = cached(kept, key);
+    const again = was && await tryDoc(t, was, k);
+    if (again && !again.faults.length) return done(k, was, again.files);
+    const got = await ask(t, k, designer);
+    if (!got.doc) return { ok: false, reasons: got.faults };
+    fs.writeFileSync(kept, JSON.stringify({ key, doc: got.doc }, null, 1));
+    return done(k, got.doc, got.files);
+  } finally { await k.browser.close(); }
+}

@@ -41,6 +41,8 @@ import { inParallel } from './parallel.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { arabicPass } from './social-arabic.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
+import { layoutReasons, layoutStep, leftToDesigner, piecePictures }
+  from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
@@ -64,6 +66,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
   describePicture, filesOf: filesGiven, arabicGate,
+  // the design agent: with one, every post and carousel is laid out for
+  // its order (a test's own writer keeps the old family path)
+  designer,
   // may the maker's labelled stand-in pass as a piece? Only a test's
   standIns = pictures !== pictureOrStandIn }) {
   const agents = carryRetrieved(given);
@@ -98,6 +103,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const briefOf = mem.briefWith(plainBrief);
   const brandFor = async (c, o) => (await brandOf?.(c, o))
     ?? defaultBrand((await briefOf(c, o)).business);
+  const lay = designer && layoutStep({ designer, door, briefOf, brandFor });
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
   // the picture, then its layout: `pre` is a picture already in hand
@@ -109,7 +115,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       dir: jobDir(jobsRoot, jobOf(o)) }),
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
-      business: (await briefOf(c, o)).business }) });
+      business: (await briefOf(c, o)).business, ...(lay ? { layout:
+        (a) => lay({ c, o, ...a }) } : {}) }) });
   const artOf = (c, o, id, p) => {
     const art = path.join(dir(c, o), `${id}-art.png`);
     return { bytes: fs.readFileSync(fs.existsSync(art) ? art
@@ -142,21 +149,27 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
   const designed = async (c, o, w0) => {
-    let cur = w0.design ? { ...w0, design: normaliseDesign(w0.design) }
-      : w0;
+    const own = (x) => lay ? leftToDesigner(x) : x;
+    let cur = own(w0.design ? { ...w0, design: normaliseDesign(w0.design) }
+      : w0);
     const b = await briefOf(c, o);
     for (let tries = 0; ; tries++) {
-      const why = DESIGNED.has(cur.kind) || !cur.design
-        ? await designReasons(cur, { proof, brand: await brandFor(c, o),
-          business: b.business, trial })
-        : ['only a post or a carousel carries `design`'];
+      const why = !DESIGNED.has(cur.kind) ? (cur.design
+        ? ['only a post or a carousel carries `design`'] : [])
+        : lay ? await layoutReasons(cur)
+          : await designReasons(cur, { proof, brand: await brandFor(c, o),
+            business: b.business, trial });
       if (!why.length) return cur;
+      // a designed order never falls back to a plain picture
+      if (tries === 2 && lay) throw new Error(`the ${cur.kind} for ${
+        cur.day} cannot be designed: ${why.join('; ')}`);
       if (tries === 2) return { ...cur, design: undefined,
         designSkipped: why };
       cur = gateCopy(await door('social-repair', 'copywriter', c, o,
         async () => agents.repair(b, cur, why.map((x) => `design: ${x}`),
           catalogue)));
-      if (cur.design) cur = { ...cur, design: normaliseDesign(cur.design) };
+      if (cur.design) cur = own({ ...cur,
+        design: normaliseDesign(cur.design) });
     }
   };
   // a motion the studio would refuse goes back to the writer with the
@@ -273,8 +286,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           describePicture, w: cur, file: path.join(dir(c, o),
             `${p.id}.png`), film })];
         if (bad.length) return { verdict: 'return', reasons: (reasons = bad) };
-        const pics = asImages(socialLook({ picture: path.join(dir(c, o),
-          `${p.id}.png`) }));
+        const pics = piecePictures(dir(c, o), now).flatMap((picture) =>
+          asImages(socialLook({ picture })));
         const a = await door('social-seat', i.seat, c, o,
           () => agents.seat(b, cur, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
@@ -341,6 +354,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         gateCopy(await door('social-revise', 'copywriter', c, o, async () =>
           agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
             request, catalogue))))));
+      // what was asked reaches the designer, not only the writer
+      if (lay && DESIGNED.has(w.kind) && w.design) w.design = {
+        ...w.design, notes: request };
       await keep(c, o, p.id, w);
       // new words or scenes: the client approves them before any render
       if (isFilm(w) && scriptOf(w).en !== scriptOf(old).en) {
