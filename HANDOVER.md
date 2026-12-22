@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 23:38Z)
+## Current state (22 December, 00:08Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -41,29 +41,33 @@ docs/history/handover-archive.md (top).
 - SIGNED 22:57Z on that review through the flow's `step` command; the
   picked picture is filed; the client's own Privacy and Terms texts
   (English and Arabic) are filed with `legal`.
-- STOPPED at website-brief: v1 was returned by its review at 23:04Z
-  (USD 3.17). tools/lib/site-facts.mjs reads the first intake, not the
-  signed brief v9, so the Marketing page, the Vision and the footer were
-  missing. W-SITE-DOCS is fixing the source for all four documents; do
-  not run the other three before that is joined.
-- The source fix is written (claude/w-site-docs 2122e6851) and with its
-  reviewer (session_01VEtrwnSE6vSWh7WsFx9nwe, claude/w-review-site-docs).
-- Trial home page 1b548be61 was sent back at 23:24Z: it did not match
-  the picked picture, had an empty scroll band and printed order rules.
-- Two units sent back after review: w-accept-reopen (its WebGL check let
-  bad files through) and three of the lead's own fixes
-  (lead/fix-review-1, local worktree /home/user/fix-review).
-- Tests filled the disk with order copies in /tmp (29 GB, cleared); the
-  clean-up is in lead/fix-review-1. Run suites with their own TMPDIR.
-- NEXT after the fix: website-brief v2, measurement-plan,
-  arabic-brand-sheet, website-copy (each `make`), the client's approval,
+- website-brief v2 made, reviewed and SIGNED 23:59Z (USD 1.77). Its
+  code-filled rows still need: the Marketing screens in proof (the
+  signer bars them until then), "as filed" wording, repeated open items,
+  hand-off dates. W-SITE-DOCS fixes these and adds `firstScreen` to
+  website-copy; then a clean version for the client's approval.
+- measurement-plan v1 running since 00:03Z; then arabic-brand-sheet;
+  website-copy waits for `firstScreen`. The page guard is joined up to
+  1c1ad1c51; join 7666a6b8a (claude/w-review-site-docs) next.
+- Home page: the builder (de563195e) has the picked picture's layout and
+  v33's words; sent back at 00:06Z for the open centre, the diagonal
+  steps, the floor reflection and thin lit edges.
+- w-accept-reopen 596c3a7c1: the helper reading of the WebGL check was
+  dropped (the old strict check stays); ready to join by merge.
+- ledger-map test is RED for 4qh (due 21 December, the two-day cap is
+  the rule, so no new date). 97 more rows are due by the 23rd: W-DEBT-A
+  (session_01VEtrwje1S3WWQecWDzH2vf, claude/w-debt-a) and W-DEBT-B
+  (session_01VEtrwmk9pr1C9zyuEixfXp, claude/w-debt-b) close them.
+- Tests filled the disk with order copies in /tmp; the clean-up is in
+  lead/fix-review-1 (local, /home/user/fix-review), not joined yet.
+- NEXT: the documents above (each `make`), the client's approval,
   the Arabic headline gate (it runs inside website-visuals), design and
   build. The client-app address for Marketing's Start is still open.
 - Reviews of this order are lifted one entry at a time (4yq): versions
-  31 to 33 of the concept and version 1 of website-brief are spent.
+  31 to 33 of the concept and 1 and 2 of website-brief are spent.
   Open: measurement-plan/account-manager, arabic-brand-sheet and
   website-copy/creative-director, all version 1. website-brief needs one
-  for version 2.
+  for version 3.
 - Joined and pushed with this file: cards 1 to 4 with their reviews,
   own-site-3, site documents and legal pages up to e2f63ce59, one
   client approval of three documents, client timeline, marketing
