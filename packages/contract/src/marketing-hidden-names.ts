@@ -17,7 +17,8 @@ export const MARKETING_HIDDEN_MODELS: readonly string[] = [
   "minimax", "mini max", "hailuo", "alibaba", "happy wan", "happy-wan",
   "happywan", "bria", "wan 3.0", "wan-3.0", "wan 3", "wan3",
   "wan 3.0 prime", "muse video", "muse video 2.0", "muse_video_2_0",
-  "happy_wan", "falcon",
+  "happy_wan", "falcon", "muse image", "muse-image",
+  "muse_image_2",
 ];
 
 /** The tools' own names, as written with their underscore and nothing

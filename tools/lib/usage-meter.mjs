@@ -285,6 +285,17 @@ function falEstimate(r, model) {
     return perUnitEstimate(r, `fal/alibaba/happy-wan:${
       j.resolution ?? "1080p"}`, 5);
   }
+  if (/^blackforestlabs\/flux-3\.1\//.test(model)) {
+    const row = `fal/blackforestlabs/flux-3.1:${j.resolution ?? "1k"}`;
+    return { micros: priceRow(row).micros, units: { images: 1 },
+      rows: [row], basis: "estimate" };
+  }
+  if (/^meta\/muse-image-2/.test(model)) {
+    const row = "fal/meta/muse-image-2:image";
+    const n = Number(j.num_images) || 1;
+    return { micros: priceRow(row).micros * n, units: { images: n },
+      rows: [row], basis: "estimate" };
+  }
   if (/^google\/nano-banana-3/.test(model)) {
     const row = "fal/google/nano-banana-3:out-image";
     const n = (Number(j.num_images) || 1) * 1120;

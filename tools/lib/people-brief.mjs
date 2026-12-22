@@ -42,10 +42,21 @@ export const BRIEF = [
 ].join('\n');
 
 /** The writer's task for one people picture. */
-export const writeTask = (prompt, scene = prompt) => 'Write the full '
-  + 'prompt of one picture with people in it. Answer with the prompt only.'
-  + `\n\n${BRIEF}\nKind of picture. ${KINDS[kindOfPicture(scene)]}\n\n`
-  + `The picture asked for:\n${prompt}`;
+// Each maker's own words for skin (video-muse, picture-* maker pages):
+// Meta says long skin lists and grain do not work; Flux already etches.
+const DIALECT = {
+  muse_image_2: 'For this model: do not list skin details or grain. Say '
+    + 'instead where the light clips on cheeks and hands and where shadow '
+    + 'keeps broad shapes, and what people do.',
+  flux_3_1: 'For this model: name the medium first, say natural skin only '
+    + '(no pore lists), no "no ..." sentences.',
+};
+
+export const writeTask = (prompt, scene = prompt, model) => 'Write the '
+  + 'full prompt of one picture with people in it. Answer with the prompt '
+  + `only.\n\n${BRIEF}\n${DIALECT[model] ? `${DIALECT[model]}\n` : ''}Kind of `
+  + `picture. ${KINDS[kindOfPicture(scene)]}\n\nThe picture asked for:\n${
+    prompt}`;
 
 /** The words of a retake: the judge's own, then the changes by turn. */
 export const changeTask = (task, prompt, words) => `${task}\n\n--- the `
@@ -61,3 +72,13 @@ export const momentTask = (task, prompt) => `${task}\n\n--- this moment `
 export const FACELESS = 'No face is shown anywhere: hands at work, a view '
   + 'from behind over the shoulder, or the place itself with the trace of '
   + 'the work just done.';
+
+// Words that bring gloss, unasked camera moves or mannequins (realism
+// research, 22 Dec 2026): never in a sent prompt.
+const BANNED = new RegExp('\\b(perfect|flawless|beautiful|stunning|'
+  + 'masterpiece|8k|4k|hyper-?realistic|ultra-?detailed|porcelain|radiant|'
+  + 'glowing|beauty light|mannequin|placeholder)\\b', 'gi');
+
+/** The prompt without the banned words. */
+export const unbanned = (prompt) => prompt.replace(BANNED, '')
+  .replace(/  +/g, ' ').replace(/ ([,.;])/g, '$1');

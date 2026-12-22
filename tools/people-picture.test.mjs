@@ -7,7 +7,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BRIEF, kindOfPicture, writeTask } from './lib/people-brief.mjs';
+import { BRIEF, kindOfPicture, unbanned, writeTask } from
+  './lib/people-brief.mjs';
 import { cropsOf, judgePeople } from './lib/people-judge.mjs';
 import { shootJudged } from './lib/people-shoot.mjs';
 import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
@@ -31,6 +32,17 @@ test('the words are a photographer\'s, the safety rules stay', () => {
   assert.match(writeTask('A desk'), /well-shot film/);
   assert.match(writeTask('A desk'), /pores, fine lines/);
   assert.equal(kindOfPicture('talking to the camera'), 'phone');
+});
+
+test('each maker is written in its own dialect', () => {
+  assert.match(writeTask('A desk', 'A desk', 'muse_image_2'),
+    /do not list skin details/);
+  assert.doesNotMatch(writeTask('A desk', 'A desk', 'nano_banana_3'),
+    /For this model/);
+});
+
+test('gloss words never reach the maker', () => {
+  assert.equal(unbanned('A stunning, flawless 8K face.').trim(), 'A, face.');
 });
 
 test('every frame follows an accepted person, never a scene', async () => {

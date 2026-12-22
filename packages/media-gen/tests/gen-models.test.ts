@@ -11,13 +11,14 @@ import { planFalOp, validateFal } from "../src";
 import { CLIENT, request, rig, sheet } from "./kit";
 
 describe("the allow-list", () => {
-  it("is read from org/gen-models.json: three models, each with its "
+  it("is read from org/gen-models.json: five models, each with its "
     + "ledger id", () => {
-    expect(genModelIds("picture")).toEqual(["nano_banana_3"]);
+    expect(genModelIds("picture").sort())
+      .toEqual(["flux_3_1", "muse_image_2", "nano_banana_3"]);
     expect(genModelIds("video").sort())
       .toEqual(["happy_wan", "muse_video_2_0"]);
     for (const e of [...list.picture, ...list.video]) {
-      expect(e.ledger).toMatch(/^4p[a-c]$/);
+      expect(e.ledger).toMatch(/^4(p[a-c]|zm)$/);
     }
   });
   it("knows each model by the names the code uses, and no others", () => {
@@ -44,8 +45,8 @@ describe("what the code holds is on the list", () => {
     + "allowed models only", () => {
     for (const [e, m] of Object.entries(FAL_ENDPOINTS)) {
       if (m.model === "happy_wan_prime") continue;
-      expect(genModelOf(m.model === "nano_banana_3" ? "picture"
-        : "video", e), e).toBe(m.model);
+      expect(genModelOf(genModelIds("picture").includes(m.model)
+        ? "picture" : "video", e), e).toBe(m.model);
     }
     for (const r of RULES_TABLE) {
       expect(genModelIds("video")).toContain(r.id);
