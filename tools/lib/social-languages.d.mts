@@ -7,3 +7,6 @@ export function lostCaptions(caption: unknown,
   langs: readonly Lang[]): Lang[];
 export function filmLanguageFaults(w: unknown,
   langs: readonly Lang[]): string[];
+export function languagesAsked(text: unknown): Lang[] | undefined;
+export function requestedLanguages(said: { form?: readonly Lang[] | undefined;
+  chat?: unknown; brief?: unknown; voice?: unknown }): Lang[] | undefined;

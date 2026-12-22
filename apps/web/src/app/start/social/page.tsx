@@ -52,6 +52,10 @@ const PACKAGES: [string, Record<L, string>, Record<L, string>][] = [
     { en: "Four posts a week", ar: T("four-posts-a-week") }],
   ["2", { en: "Package 2", ar: T("package-2") },
     { en: "Seven posts a week", ar: T("seven-posts-a-week") }]];
+const LANGUAGES: [string, Record<L, string>][] = [
+  ["en", { en: "English", ar: T("english") }],
+  ["ar", { en: "Arabic", ar: T("arabic") }],
+  ["both", { en: "English and Arabic", ar: T("english-and-arabic") }]];
 const W: Record<string, Record<L, string>> = {
   title: { en: "Set up your content", ar: T("set-up-your-content") },
   lead: { en: "Tick where you want to post and give each handle. Every post "
@@ -60,6 +64,8 @@ const W: Record<string, Record<L, string>> = {
   handle: { en: "Handle", ar: T("handle") },
   goal: { en: "Your goal", ar: T("your-goal") },
   pack: { en: "How many posts", ar: T("how-many-posts") },
+  languages: { en: "Language of your posts",
+    ar: T("language-of-your-posts") },
   send: { en: "Save", ar: T("save") },
   price: { en: "Your price", ar: T("your-price") },
   month: { en: "a month, paid in advance", ar: T("a-month-paid-in-advance") },
@@ -220,6 +226,14 @@ export default async function SocialStart({ searchParams }:
                 id={`pkg-${k}`}
                 defaultChecked={q["package"] === k} />
               <span><strong>{n[lang]}</strong> {d[lang]}</span></label>)}
+          </fieldset>
+          <fieldset className="grid gap-2" data-testid="languages">
+            <legend className="app-t-h3">{w("languages")}</legend>
+            {LANGUAGES.map(([k, v]) => <label key={k}
+              className="flex min-h-11 items-center gap-3">
+              <input type="radio" name="languages" value={k}
+                defaultChecked={(q["l"] || "en") === k} />{v[lang]}
+            </label>)}
           </fieldset>
           {PACKAGES.some(([k]) => cost(Number(k))) ? <div
             data-testid="price">

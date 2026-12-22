@@ -8,6 +8,20 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "app-start-social": {
+   "language-of-your-posts": [
+    "Language of your posts"
+   ],
+   "english": [
+    "English"
+   ],
+   "arabic": [
+    "Arabic"
+   ],
+   "english-and-arabic": [
+    "English and Arabic"
+   ]
+  },
   "app-pages": {
    "problemTitle": [
     "This page did not load"
