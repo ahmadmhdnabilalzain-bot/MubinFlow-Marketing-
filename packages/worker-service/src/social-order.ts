@@ -18,7 +18,8 @@ import {
   monthSilence, moveLate, showMonth, startMaking, watchWindow,
 } from "./social-month";
 import type {
-  ClientAct, PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
+  ClientAct, PieceState, SocialFacts, SocialOrderPorts, SocialPiece,
+  SocialRecord,
 } from "./social-order-types";
 import type { JobResult } from "./types";
 
@@ -147,7 +148,7 @@ async function one(c: Ctx) {
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
-  if (f.oneByOne) return oneByOne(c, f.count, was);
+  if (f.oneByOne) return oneByOne(c, f, was);
   await startMaking(c, f);
   if (!c.rec.made) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
@@ -174,13 +175,13 @@ async function one(c: Ctx) {
 
 /** The owner's test order (4wr): one piece, then the owner's word.
  * No month window, no silence, no slot moves. */
-async function oneByOne(c: Ctx, count: number, was: boolean) {
+async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await reviseDue(c);
-  await makeNextPiece(c, count);
+  await makeNextPiece(c, f);
   await finish(c, was,
-    c.rec.pieces.length >= count && allApproved(c));
+    c.rec.pieces.length >= f.count && allApproved(c));
 }
 
 /** Keeps the tick's work; delivers once every piece is approved. */
