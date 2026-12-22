@@ -178,6 +178,10 @@ Promise<Result<true>> {
     if (bad2) return bad2.code === "same" ? yes(true as const)
       : no(bad2.code, bad2.message);
   }
+  if (!held && await turnOf(g.value, client, set.version, "pick")
+    !== "pick") {
+    return no("remaking", "new ideas are being made; pick once they show");
+  }
   const w = held ? await s.replace(client, "concept-pick", rec,
     held.version) : await s.create(client, "concept-pick", rec);
   if (!w.ok) return lostWrite(s, client, job, i.concept, w);
@@ -210,6 +214,18 @@ async function lostWrite(s: MarketingStoreOps, client: string,
   const now = await readPick(s, client, job);
   if (now?.pick === concept) return yes(true as const);
   return now ? no("already-picked", LOCKED) : no(w.code, w.message);
+}
+
+/** Takes the set's one turn for `act`; the act that holds it. */
+async function turnOf(g: Ground, client: string, setVersion: number,
+  act: "pick" | "more"): Promise<"pick" | "more"> {
+  const w = await g.s.create(client, "concept-turn", { client,
+    jobNumber: g.job, setVersion, act, at: g.at });
+  if (w.ok) return act;
+  const had = await g.s.get(client, "concept-turn",
+    `${g.job}/${setVersion}`);
+  if (!had.ok) throw new Error(`concept turn: ${had.message}`);
+  return had.record.act;
 }
 
 /** The pick record: locked as it is made, a website order having no
@@ -246,6 +262,9 @@ export async function moreConcepts(seat: Seat, client: string,
     return no("nothing-to-refuse", "there are no concepts shown to refuse");
   }
   if (await readPick(s, client, job)) {
+    return no("already-picked", LOCKED);
+  }
+  if (await turnOf(g.value, client, seen.version, "more") !== "more") {
     return no("already-picked", LOCKED);
   }
   const words = why.trim().slice(0, 600);
