@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T23:38Z (new lead)
+Updated: 2026-12-22T09:10Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4yw).
+2. LEDGER.md, newest entries first (latest: 4xe to 4yx).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,40 +25,42 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 07:20Z)
+## Current state (22 December, 09:10Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4yw. The day's log: docs/history/handover-archive.md (top).
+LEDGER 4xy to 4yx.
 
-- Own site (order mubinflow-ae-site): concept card-s-3 picked and signed
-  (4yo). Measurement plan signed; website brief 4 and Arabic sheet 2
-  signed by our agents, awaiting the owner. website-copy 1 was returned
-  by the creative director; the PAID run of version 2 started 07:15Z
-  (log copy2.log in the lead's scratchpad, records in the order's runs).
-  When signed: the owner approves the three texts once, then visuals,
-  design and build.
-- Built and reviewed, on this branch: all 14 pages (7 in English, 7 in
-  Arabic), five social links (4yw), contact form, deploy step for the
-  form (dry run only; nothing deployed).
-- Joined today after review: return path of documents, site build and
-  inner pages, social order path, host start-up and settings, owner-rule
-  checks, full-suite fixes. 850 site and rule tests pass at b8a92108c.
-- Open for a card order to finish alone: the built page is compared with
-  the approved picture only by hand (4qh): helper on
-  claude/w-card-finish.
-- Social test (4yu, 4yv): path reviewed (claude/w-review-social joined).
-  Real run waits for designed layouts (all template families are held):
-  claude/w-social-design. Then file the lifts of 4yv per step.
-- Sub-sessions made 07:05Z, not started yet (the account's limit on
-  running sessions; the owner's other projects hold the slots):
-  W-GO-LIVE session_01VEtrwo4XQbKbj5Ds7GDBsU, W-HOST-2
-  session_01VEtrwnQPUTvaZEywgJ4jKp, W-BLOCKS
-  session_01VEtrwjc2sQsY6fBJgUMKdY. Running: W-FULL-SUITE
-  session_01VEtrwkforyZXPnHkEopBwB. Workers report as text at the end of
-  a turn: a message can stop on a permission question.
+- Own site (order mubinflow-ae-site): concept card-s-3 picked (4yo).
+  Brief 4, Arabic sheet 2 and copy 4 are signed by our seats; nothing
+  waits for the owner before the finished site (4yx). Running: visuals,
+  design, build, in one command: `node --import tsx
+  tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
+  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
+  read the site in both languages, compare with the picked card, and
+  tell the owner it is ready.
+- Social test (order mubinflow-social-1, worktree branch
+  claude/w-social-design, joined here): the static post p1 is made by
+  the flow and sent to the owner. Next: his approval (`tools/
+  social-order-run.mjs approve p1`), then `next --spend` for the
+  carousel; the film scripts go to him before any video (4xa).
+- Mended today, each with a test: a reviewer's exact words go straight
+  into a returned copy; the Arabic check takes a reader's correction; a
+  refused picture prompt goes back to its writer; every render names its
+  prompt; no money limit on our own order (4ys); a card order skips the
+  motion steps; the review lifts reach each step's own generations.
+- Running helpers: "Make the card order finish by itself"
+  (claude/w-card-finish: the built page against the approved picture,
+  4qh; needs an independent review, then join) and "Review the social
+  post code" (claude/w-review-social: join its fixes).
+- Sub-sessions: W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB. Waiting
+  for the account's limit: W-GO-LIVE session_01VEtrwo4XQbKbj5Ds7GDBsU,
+  W-HOST-2 session_01VEtrwnQPUTvaZEywgJ4jKp, W-BLOCKS
+  session_01VEtrwjc2sQsY6fBJgUMKdY.
 - The Arabic checkers must run on the machine that makes Arabic:
   `bash tools/arabic-tools-setup.sh`, then export ARABIC_TOOLS_PYTHON
   and CAMELTOOLS_DATA as it prints.
+- To ask the owner before 23 December: new due dates for the older
+  owner rules, else the ledger-map test goes red.
 - For the owner at launch: the judging hold (4oj) stops every CLIENT
   order at the concept sign-off and at visuals, design, motion.
 
