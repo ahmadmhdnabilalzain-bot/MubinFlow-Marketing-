@@ -15,7 +15,7 @@ interface Props extends Look {
 }
 
 /** A short thread is set larger: it is the whole moment. */
-const sizeOf = (pr: Props): number => (pr.messages.length > 2 ? 58 : 72);
+const sizeOf = (pr: Props): number => (pr.messages.length > 2 ? 62 : 76);
 const leadOf = (pr: Props): number => Math.round(sizeOf(pr) * 1.3);
 
 function header(ctx: Ctx, pr: Props, y: number): StudioNode[] {
@@ -30,9 +30,9 @@ function header(ctx: Ctx, pr: Props, y: number): StudioNode[] {
   const tx = lang === 'ar' ? x : x + 100;
   return [layer(ctx, 'head', [dot,
     line(ctx, 'who', pr.who.text, tx, y + 2, room(ctx) - 100,
-      { lang, size: 42, color: pr.ink }),
+      { lang, size: 52, color: pr.ink }),
     ...(pr.note ? [line(ctx, 'note', pr.note.text, tx, y + 50,
-      room(ctx) - 100, { lang, size: 30, color: muted(pr), weight: 400 })]
+      room(ctx) - 100, { lang, size: 36, color: muted(pr), weight: 400 })]
       : [])], { opacity: Math.min(1, t * 2) })];
 }
 
@@ -42,9 +42,10 @@ function measured(ctx: Ctx, pr: Props): Bubble[] {
   const sides = pr.sides.split(',');
   return pr.messages.map((m, i) => {
     const o = { lang: m.lang, size: sizeOf(pr), weight: 400 };
-    const rows = lines(ctx, m.text, 760, o);
+    const rows = lines(ctx, m.text, 820, o);
     const w = Math.max(...rows.map((r) => wide(ctx, r, o))) + 76;
-    return { rows, w, h: rows.length * leadOf(pr) + 44, ours: sides[i] === 'us' };
+    return { rows, w, h: rows.length * leadOf(pr) + 44,
+      ours: sides[i] === 'us' };
   });
 }
 

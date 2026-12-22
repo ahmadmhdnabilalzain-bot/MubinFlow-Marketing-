@@ -62,7 +62,9 @@ export async function makeFilm({ w, plate, id, dir, mp = REAL, gen,
   const r = await mp.render({ motion: w.motion, plate, id, dir, files,
     brand });
   if (!r.ok) return { error: r.message };
-  const say = await spokenTake({ w, plate, id, dir, gen,
+  // a story is all the client approved: no spoken take rides along
+  const say = w.motion.story ? { files: [] } : await spokenTake({ w, plate,
+    id, dir, gen,
     record: r.more?.record?.dialogue });
   return { file: path.basename(r.film),
     contactSheet: path.basename(r.sheet), lengthMs: r.measures.lengthMs,

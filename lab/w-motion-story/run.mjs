@@ -16,20 +16,24 @@ import { claudeAsk } from '../../tools/lib/claude-ask.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const [work, step = 'plan'] = process.argv.slice(2);
+// its own order id: the live order's one-use lifts stay untouched
+Object.assign(OWN, { client: 'lab-motion-story',
+  order: 'lab-motion-story' });
 const { client, order } = OWN;
 const at = '2026-12-23T06:00:00Z';
 const say = (k, v) => console.log(k, JSON.stringify(v));
 
 const none = () => { throw new Error('no paid picture in this lab'); };
 
-/** The real copywriter's draft: the loop's own first step (its review
- * is held, so the draft is what the seat wrote). */
+/** The real copywriter's draft: the loop's own first step. A lab order
+ * has no lift, so the loop's review stays held and no Opus runs. */
 const write = async (brief, days, platform, _c, winners, forms) => {
   const r = await generateWith({ id: 'social:write', kind: 'social',
     service: 'social', task: writerTask(brief, days, platform, winners,
       forms) }, claudeAsk, {});
   const pieces = parsePieces(r.content ?? r.draft);
-  say('writer draft', pieces.map((p) => p.motion));
+  say(r.held ? 'writer draft (review held)' : 'writer', pieces
+    .map((p) => p.motion));
   return pieces;
 };
 

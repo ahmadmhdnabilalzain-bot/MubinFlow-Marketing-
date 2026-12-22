@@ -30,7 +30,8 @@ export type SocialBrief = { business: string; sector: string;
  * studio's own door; the order asks for a story). */
 export type Motion = { story?: StoryAsk | undefined;
   family?: string | undefined; component?: string | undefined;
-  props?: Record<string, unknown> | undefined } & Partial<Record<"finish" | "then"
+  props?: Record<string, unknown> | undefined }
+  & Partial<Record<"finish" | "then"
   | "lottie" | "rive" | "alpha" | "loop" | "batch" | "dialogue"
   | "reframe" | "beats" | "handoff" | "captions", unknown>>;
 /** The generated film of a reel or a story (tools/lib/social-genfilm-
@@ -141,7 +142,8 @@ const design = (langs: Lang[]) => ({ type: "object", required: ["copy"],
   + "cover in `copy` and every later frame in `slides`.",
 properties: { family: str, slides: { type: "array",
   items: { type: "object", required: langs, properties: {
-    ...per(langs, { type: "object" }).properties, picture: str, screen: str } } },
+    ...per(langs, { type: "object" }).properties, picture: str,
+      screen: str } } },
   shape: { enum: ["4:5", "1:1"] }, look: str, sizes: { type: "array",
     items: str }, copy: per(langs, { type: "object" }),
   overlay: { type: "array", items: { type: "object" } },
@@ -306,7 +308,8 @@ const writerFor = (langs: Lang[]) => [
   + "the voice is the client's own, warm and local, with "
   + "something only this business could say. The picture is a scene in English "
   + "words for a photographer: a place, a subject, the light; no text, "
-  + "no logo, no face unless `design.people` is set, nothing generic or stock-looking. Its people, "
+  + "no logo, no face unless `design.people` is set, nothing generic or "
+  + "stock-looking. Its people, "
   + "place and things belong to one real moment of the audience's day; "
   + "nothing in it stands for something else. Keep `campaign` and every "
   + "slide's own `picture` unless the reasons ask for a change. "

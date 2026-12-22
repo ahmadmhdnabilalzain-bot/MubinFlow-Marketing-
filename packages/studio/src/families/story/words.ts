@@ -23,7 +23,9 @@ function fitted(ctx: Ctx, pr: Props): { size: number; rows: string[] } {
   for (let size = pr.size; ; size -= 4) {
     const rows = lines(ctx, pr.text.text, room(ctx), { lang, size });
     const over = rows.some((r) => wide(ctx, r, { lang, size }) > room(ctx));
-    if ((rows.length <= 3 && !over) || size <= 40) return { size, rows };
+    // three lines are set smaller, clear of the moment under them
+    const fits = rows.length < 3 || rows.length === 3 && size <= 96;
+    if ((fits && !over) || size <= 40) return { size, rows };
   }
 }
 
@@ -92,7 +94,7 @@ export const storyWords = defineComponent<Props>({
       { def: GRID.words, min: 269, max: 900 }),
     p.int('centre', '1 centres the lines.', { def: 0, min: 0, max: 1 }),
     p.int('start', 'Frame the first word starts.',
-      { def: 3, min: 0, max: 600 }),
+      { def: 3, min: -60, max: 600 }),
     EXIT_PROP, ...LOOK_PROPS,
   ],
   render,

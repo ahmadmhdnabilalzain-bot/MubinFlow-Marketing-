@@ -2,7 +2,8 @@
 // 4 to 8 beats, each with a purpose, its words, what moves and why, and
 // the drawn moment that carries it. The writer returns this as data;
 // code paces it from the word count and refuses what cannot be read.
-import { drawnFaults, figureFaults, idFaults } from './social-story-rules.mjs';
+import { controlFaults, drawnFaults, figureFaults, idFaults }
+  from './social-story-rules.mjs';
 import { paceOf } from './social-story-pace.mjs';
 
 export const PURPOSES = ['hook', 'tension', 'turn', 'payoff', 'close'];
@@ -61,9 +62,16 @@ function varietyFaults(beats) {
 export function storyFaults(motion, { facts = '' } = {}) {
   const beats = beatsOf(motion);
   if (!beats) return [NONE];
+  // what the client approves is all that is made: no hidden step
+  const beside = [...Object.keys(motion).filter((k) => k !== 'story'),
+    ...Object.keys(motion.story).filter((k) => k !== 'beats')];
+  if (beside.length) return [`a story film's motion holds the story's beats `
+    + `alone: remove ${beside.join(', ')}`];
   if (beats.length < 4 || beats.length > 8) {
     return [`the story has ${beats.length} beats; it takes 4 to 8`];
   }
+  const marks = controlFaults(beats);
+  if (marks.length) return marks;
   const arc = arcFaults(beats);
   if (arc.length) return arc;
   const out = [...beats.flatMap((b, i) => drawnFaults(b.show, i + 1)),
@@ -78,16 +86,20 @@ export function shownLines(b) {
   const rows = {
     chat: () => [s.who, ...(s.messages ?? []).map((m) => m.text)],
     alerts: () => (s.cards ?? []).map((c) => [c.from, c.text]
-      .filter(Boolean).join(': ')),
+      .filter(Boolean).join(': ') + (c.time ? ` (${c.time})` : '')),
     record: () => [s.title, ...(s.rows ?? []).map((r) =>
-      `${r.label}: ${r.value}`)],
+      `${r.label}: ${r.value}`), isArabic(s.title) ? '' : 'Example'],
     pile: () => [s.query, ...(s.items ?? [])],
     clock: () => [s.time, s.day],
-    end: () => [s.line],
+    end: () => [END_MARK, s.line],
   }[s.kind]?.() ?? [];
-  return [b.words, ...rows].filter((x) => String(x ?? '').trim());
+  return [b.words, ...rows].map((x) => String(x ?? '')
+    .replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 
+const isArabic = (t) => /[\u0621-\u064A]/.test(String(t ?? ''));
+/** The close also draws the brand itself: the script says so. */
+const END_MARK = '(the brand\'s wordmark and name)';
 const secs = (f) => Math.round(f / 3) / 10;
 
 /** The script a client reads: the story in plain words, beat by beat. */

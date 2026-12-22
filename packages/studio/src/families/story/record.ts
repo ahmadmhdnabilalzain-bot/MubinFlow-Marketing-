@@ -15,7 +15,7 @@ interface Props extends Look {
 
 const HEAD = 150;
 /** Few rows are set taller, so the card holds the stage. */
-const rowOf = (pr: Props): number => (pr.labels.length > 2 ? 136 : 176);
+const rowOf = (pr: Props): number => (pr.labels.length > 2 ? 164 : 224);
 
 function row(ctx: Ctx, pr: Props, i: number, at: number,
   top: number): StudioNode {
@@ -34,9 +34,9 @@ function row(ctx: Ctx, pr: Props, i: number, at: number,
     ...(lit ? [box('lit', ctx.safe.left + 20, y + 12, (room(ctx) - 40) * lit,
       ROW - 22, { background: alpha(pr.accent, 0.17), borderRadius: 24,
         borderLeft: `8px solid ${pr.accent}` })] : []),
-    line(ctx, 'l', label.text, x, y + ROW / 2 - 54, w, { lang, size: 34,
+    line(ctx, 'l', label.text, x, y + ROW / 2 - 68, w, { lang, size: 42,
       color: muted(pr), weight: 400 }),
-    line(ctx, 'v', value.text, x, y + ROW / 2 - 6, w, { lang, size: 50,
+    line(ctx, 'v', value.text, x, y + ROW / 2 - 8, w, { lang, size: 64,
       color: pr.ink })],
   { opacity: shown(ctx.frame, at),
     transform: `translate(${(1 - t) * (rtl ? -60 : 60)}px, 0px)` });
@@ -53,9 +53,9 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     background: surface(pr), borderRadius: 48, boxShadow: shadow,
     border: hair(pr) }),
   line(ctx, 'title', pr.title.text, x + 44, top + 44,
-    room(ctx) - 88, { lang, size: 56, color: pr.ink }),
+    room(ctx) - 88, { lang, size: 64, color: pr.ink }),
   ...(pr.tag ? [line(ctx, 'tag', pr.tag.text, x + 44, top + 62,
-    room(ctx) - 88, { lang: pr.tag.lang, size: 28, color: muted(pr),
+    room(ctx) - 88, { lang: pr.tag.lang, size: 34, color: muted(pr),
       weight: 400, align: 'end' })] : [])];
   const rows = pr.labels.map((_l, i) => (ctx.frame >= (at[i] ?? 0)
     ? row(ctx, pr, i, at[i] ?? 0, top) : box(`r${i}`, 0, 0, 0, 0)));

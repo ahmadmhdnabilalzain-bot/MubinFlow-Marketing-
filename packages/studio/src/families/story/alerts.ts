@@ -13,10 +13,10 @@ interface Props extends Look {
   at: string; exitFrames: number;
 }
 
-const BODY = 44;
+const BODY = 54;
 const GAP = 20;
 
-const heightOf = (ctx: Ctx, m: TextValue): number => 104 + 58 * lines(ctx,
+const heightOf = (ctx: Ctx, m: TextValue): number => 118 + 68 * lines(ctx,
   m.text, room(ctx) - 150, { lang: m.lang, size: BODY, weight: 400 }).length;
 
 function card(ctx: Ctx, pr: Props, i: number, y: number, h: number,
@@ -37,12 +37,12 @@ function card(ctx: Ctx, pr: Props, i: number, y: number, h: number,
     border: hot ? `3px solid ${pr.accent}` : hair(pr) }),
   box('icon', rtl ? x + w - 96 : x + 30, y + 30, 66, 66, { borderRadius: 18,
     background: hot ? pr.accent : alpha(pr.ink, 0.13) }),
-  line(ctx, 'from', from.text, tx, y + 22, w - 152, { lang, size: 33,
+  line(ctx, 'from', from.text, tx, y + 22, w - 152, { lang, size: 40,
     color: muted(pr) }),
   ...(time ? [line(ctx, 'time', time, tx, y + 22, w - 152, { lang: 'en',
-    size: 30, color: muted(pr), weight: 400, align: rtl ? 'start'
+    size: 36, color: muted(pr), weight: 400, align: rtl ? 'start'
       : 'end' })] : []),
-  ...rows.map((r, n) => line(ctx, `b${n}`, r, tx, y + 70 + n * 58,
+  ...rows.map((r, n) => line(ctx, `b${n}`, r, tx, y + 82 + n * 68,
     w - 150, { lang, size: BODY, color: pr.ink, weight: 400 }))],
   { opacity: shown(ctx.frame, at),
     transform: `translate(0px, ${(1 - t) * -90}px)` });

@@ -37,7 +37,8 @@ function beatClips(b, i, p, turn, k, before) {
   const exit = i === turn - 1 || last ? 0 : 6;
   const alone = ['words', 'picture'].includes(b.show.kind);
   const head = clip(`w${i}`, 'story-words', p.from - early, to, 5, {
-    text: tv(b.words), ...k.look, exitFrames: exit, start: i ? 1 + early / 2 : 0,
+    text: tv(b.words), ...k.look, exitFrames: exit,
+    start: i ? 1 + early / 2 : -24,
     ...(b.light ? { light: b.light } : {}),
     ...(alone ? { size: 132, top: 560 } : {}),
     ...(last ? { size: 80, top: 330, centre: 1 } : {}) });

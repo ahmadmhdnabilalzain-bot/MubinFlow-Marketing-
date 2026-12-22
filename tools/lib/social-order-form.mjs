@@ -41,6 +41,14 @@ export const makeTagged = ({ hashtags, agents, door, briefOf,
   }
 };
 
-/** Everything the order holds as fact: the only source of a figure. */
-export const factsText = (b) => JSON.stringify([b?.facts, b?.offer,
-  b?.business]);
+/** What the order says as fact, in its own words: the only source of a
+ * figure. Where a fact came from is not part of it. */
+export const factsText = (b) => said([b?.facts, b?.offer, b?.business])
+  .join('\n');
+
+function said(v) {
+  if (typeof v === 'string') return [v];
+  if (!v || typeof v !== 'object') return [];
+  return Object.entries(v).flatMap(([k, x]) => (
+    k === 'source' ? [] : said(x)));
+}
