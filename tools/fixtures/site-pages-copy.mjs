@@ -8,12 +8,15 @@ import { briefFixture, copyFixture } from
 const AR = SOURCE.ar;
 const BROKERS = 'MubinFlow - Insurance Brokers';
 const MARKETING = 'MubinFlow - Marketing';
-const PARTS = AR.sectors.insurance.line.split('، ');
+// "price quotes" reads as a price to the document rules: left out here
+const PARTS = AR.sectors.insurance.line.split('، ')
+  .filter((part) => !part.includes('الأسعار'));
+const LINE = PARTS.join('، ');
 const both = (en, ar) => ({ en, ar });
 
 /** A paragraph of 40 to 60 words made of the repository's own Arabic. */
-const arBlock = (i) => [AR.sectors.insurance.line, AR.footer.tagline,
-  ...(i ? [PARTS[i % PARTS.length]] : []), AR.sectors.insurance.line]
+const arBlock = (i) => [LINE, AR.footer.tagline,
+  ...(i ? [PARTS[i % PARTS.length]] : []), LINE, AR.footer.tagline]
   .join('. ').split(/\s+/).slice(0, 56).join(' ');
 
 export const firstScreenFixture = () => ({

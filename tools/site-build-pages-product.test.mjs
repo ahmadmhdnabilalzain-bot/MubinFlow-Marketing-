@@ -108,3 +108,24 @@ test('screens no section names keep their order, none is left out', () => {
   assert.deepEqual(pairScreens([s('One'), s('Two'), s('Three')], ['a-x']),
     [['a-x'], ['a-x'], ['a-x']]);
 });
+
+test('words no public page may hold refuse the page by name', () => {
+  for (const [bad, why] of [['It costs AED 500.', /a price/],
+    ['It includes two rounds of changes.', /an order rule/],
+    ['We reply within one day.', /a time promise/],
+    ['Reports are coming soon.', /a later product/],
+    ['It is ISO 27001 certified.', /a compliance claim/],
+    ['We guarantee more policies.', /a promise of a result/]]) {
+    const { page, ctx } = setup();
+    page.copy.english += `\n\n${bad}`;
+    assert.match(productFaults(page, ctx, ['en', 'ar']).join(' | '), why,
+      bad);
+  }
+});
+
+test('the words are checked in Arabic too', () => {
+  const { page, ctx } = setup();
+  page.copy.arabic += '\n\nقريبًا';
+  assert.match(productFaults(page, ctx, ['en', 'ar']).join(' | '),
+    /arabic: a later product/);
+});

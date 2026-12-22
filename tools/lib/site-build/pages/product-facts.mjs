@@ -1,6 +1,7 @@
 // What a product page is built from. A brief page is a product page when
 // a product of website-copy's first screen carries its name; its words
 // and screens are that product's. Nothing here writes a word.
+import { wordFaults } from './words.mjs';
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
@@ -30,5 +31,5 @@ export function productFaults(page, ctx, languages) {
   if (!page.doc.en.sections.length) out.push(`${at}: no "## " section`);
   if (!product.screens.length) out.push(`${at}: no screens of ${
     product.name} on the order`);
-  return out;
+  return [...out, ...wordFaults(page)];
 }
