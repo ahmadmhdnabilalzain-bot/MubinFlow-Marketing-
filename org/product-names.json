@@ -22,6 +22,15 @@
   "إدارة المرافق",
   "المصانع"
  ],
+ "arabicNames": {
+  "وسطاء التأمين": "Insurance Brokers",
+  "التسويق": "Marketing",
+  "إدارة المشاريع": "Projects Management",
+  "القانونية": "Legal",
+  "إدارة الفعاليات": "Event Management",
+  "إدارة المرافق": "Facilities Management",
+  "المصانع": "Factories"
+ },
  "scan": [
   "apps/web/src/messages/*.json",
   "org/client-*/*.json",

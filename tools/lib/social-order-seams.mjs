@@ -27,6 +27,7 @@ import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
 import { monthWriter, nextSeam } from './social-order-next.mjs';
 import { socialMemory } from './social-order-memory.mjs';
+import { inTerms } from './social-order-terms.mjs';
 import { gateCopy, postingDays, writeBrief }
   from './social-order-text.mjs';
 
@@ -71,7 +72,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   designer,
   // may the maker's labelled stand-in pass as a piece? Only a test's
   standIns = pictures !== pictureOrStandIn }) {
-  const agents = carryRetrieved(given);
+  const agents = inTerms(carryRetrieved(given));
   const jobOf = typeof job === 'function' ? job : () => job;
   // the client's own files (a 3D model, a Lottie, a Rive file, a clip),
   // attached on the order form: the writer is told their ids, the
