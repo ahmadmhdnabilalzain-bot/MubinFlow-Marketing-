@@ -24,7 +24,8 @@ export function clientApproved(order, artifact) {
   return !records.slice(at + 1).some(made)
     && !records.findLast(made)?.handEdited?.length
     && !order.docChanges?.some((c) => c.artifact === artifact
-      && Date.parse(c.at) > Date.parse(records[at].at));
+      // a date that cannot be read is a later return: doubt refuses
+      && !(Date.parse(c.at) <= Date.parse(records[at].at)));
 }
 
 /** Why the site may not be built from the order; [] when it may. */

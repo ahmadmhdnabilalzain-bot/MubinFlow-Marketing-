@@ -3,7 +3,9 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
-import { SITE_APPROVAL, siteApproval } from './site-approval.mjs';
+import { clientApproved, SITE_APPROVAL, SITE_APPROVED, siteApproval }
+  from './site-approval.mjs';
+import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
@@ -32,7 +34,9 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
  * needs; the build's documents are made before the design. */
 const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
   'website-copy'];
-const missing = (o) => SITE.filter((a) => !o.signed?.includes(a));
+const held = (o, a) => (SITE_APPROVED.includes(a)
+  ? clientApproved(o, a) : o.signed?.includes(a));
+const missing = (o) => SITE.filter((a) => !held(o, a));
 // a card order holds no council: its first later step makes the read
 const readFirst = (o) => (o.businessRead ? [] : ['business-read']);
 const PRE = {
@@ -75,6 +79,8 @@ function standing(order) {
 export async function makePre(flow, file, step, jobNumber) {
   const waiting = [];
   const failed = [];
+  // what only our seats signed goes back to the client, or is made again
+  if (PRE[step] === missing) requeueUnapproved(file);
   for (const pre of PRE[step]?.(readJson(file)) ?? []) {
     process.exitCode = 0;
     await flow.main(['make', file, pre, '--job-number', jobNumber]);
