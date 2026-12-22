@@ -41,14 +41,14 @@ describe("the long film reaches the order (4wi)", () => {
   });
   // the shape holds no ceiling (4za): the film plan refuses, in words,
   // what cannot be made, and the writer is asked again
-  it("twelve shots are made; thirteen are refused by the plan", async () => {
+  it("thirteen shots are made; past a minute the plan refuses", async () => {
     const n = (k: number) => ({ shots: Array.from({ length: k },
       (_x, i) => ({ scene: `shot ${i + 1}`, seconds: 4 })) });
-    expect((await write(n(12)))[0]!.film?.shots).toHaveLength(12);
-    const long = (await write(n(13)))[0]!.film;
+    expect((await write(n(13)))[0]!.film?.shots).toHaveLength(13);
+    const long = (await write(n(16)))[0]!.film;
     const { filmRefusal } = await import(
       "../../../tools/lib/social-genfilm-plan.mjs" as string);
-    expect(filmRefusal(long).join()).toMatch(/1 to 12 shots/);
+    expect(filmRefusal(long).join()).toMatch(/60 s is the limit/);
   });
   it("the tool schema the writer sees names script and seconds",
     async () => {
