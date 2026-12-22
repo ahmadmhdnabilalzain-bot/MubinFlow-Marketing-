@@ -29,7 +29,8 @@ const TASK = (w, review, desktop, business) => 'You direct the pictures of '
   + '(a frame with "screen" shows our product and takes none). A scene is '
   + 'English words for a photographer: place, person, action, light, lens '
   + 'and where the calm space for the headline is; no lettering, logo or '
-  + 'paper to read. `monitors` (leave out when no screen faces the camera) '
+  + 'paper to read. Name the main person\'s age once ("aged 44"); leave '
+  + 'their face and hair to the casting. `monitors` (leave out when no screen faces the camera) '
   + `lists up to ${MOST} monitors left to right, each {"screen":id} of our `
   + `product (${desktop.map((d) => `${d.id}: ${d.shows}`).join('; ')
     || 'none filed'}) or {"form":{"style","title","fields":[[name,value]],`

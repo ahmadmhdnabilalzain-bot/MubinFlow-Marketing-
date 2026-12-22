@@ -227,7 +227,8 @@ const MOST_HASHTAGS = 30;
 const Monitors = z.array(z.object({ screen: z.string().optional(),
   form: z.object({ style: z.string(), title: z.string(),
     fields: z.array(z.array(z.string())).optional(),
-    rows: z.array(z.string()).optional() }).optional() })).max(4);
+    rows: z.array(z.union([z.string(), z.array(z.string())]))
+      .optional() }).optional() })).max(4);
 const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   shape: z.enum(["4:5", "1:1"]).optional(),
   copy: inEach(langs, DCopy), look: z.string().optional(),

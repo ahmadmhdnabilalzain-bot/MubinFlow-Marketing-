@@ -33,8 +33,9 @@ export function adultsOnly(text) {
 export function castAge(character, scene = '') {
   adultsOnly(`${scene} ${character.sheet ?? ''}`);
   const { age } = character;
-  if (age === undefined) return agesIn(`${character.sheet ?? ''}`)[0]
-    ?? agesIn(scene)[0] ?? null;
+  // the written scene is deliberate; the sheet's age is drawn from a hash
+  if (age === undefined) return agesIn(scene)[0]
+    ?? agesIn(`${character.sheet ?? ''}`)[0] ?? null;
   if (!Number.isInteger(age) || age < MIN_AGE || age > 100) throw new Error(
     `refused: a cast person's age is a whole number from ${MIN_AGE}`);
   return age;

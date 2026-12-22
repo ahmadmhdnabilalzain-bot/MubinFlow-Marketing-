@@ -1,0 +1,46 @@
+{
+ "id": "9ab08eff5715",
+ "turn": "cast-face-1",
+ "prompt": "A wide photograph of a real, busy UAE insurance brokerage office, mid-morning, seen from a slightly raised eye line about two metres up, looking straight down the central aisle. A still from a live-action feature film in an upright 4:5 composition, a 35 mm lens look with deep focus, on 35 mm motion picture stock with gentle grain and true-to-life colour.\n\nThe aisle runs as a clear, open path from the bottom edge of the frame into the room. Tall windows along the left side of the office give warm natural daylight, the walls are deep navy-charcoal, the desktops pale oak, with a warm amber accent. The upper two fifths of the frame are calm, plain, dark navy-charcoal wall, kept empty for the headline. Every person and object stands whole in the lower three fifths of the frame, heads included. The bottom edge is plain ground.\n\nTwo desks stand on the left of the aisle and two on the right, one pair nearer the camera and one pair a little further back. A colleague works at every desk, seated to one side of the monitor so that the whole screen stays uncovered. There are exactly four monitors, one on each desk, each large, clearly separated from the others, turned to face the camera, switched on and showing a completely plain, bright, evenly lit white screen inside a thin dark bezel. From left to right: the first monitor is on the nearer left desk at the left of the frame, the second on the further left desk closer to the aisle, the third on the further right desk closer to the aisle, the fourth on the nearer right desk at the right of the frame. Every screen is seen whole with all four corners, with open space in front of it.\n\nThe main figure is the colleague at the nearer left desk, the man closest to the camera and the most brightly lit. He is an invented man of 28 who plainly reads as being in his late twenties: slim, with a round, youthful face, deep brown skin, a slightly crooked nose, slightly uneven eyebrows and one dimple. His short, thick hair is solid black-brown from root to tip, with a full, low hairline and a few stray hairs at the crown. His short beard is the same solid dark colour, a little patchy at the cheeks. His forehead is smooth and the skin around his eyes is firm and unlined, with visible pores and slightly uneven tone. He sits upright beside his monitor, his face turned three-quarters to the camera, lips parted mid-word and a half smile showing the dimple as he answers. He wears his own long-sleeved muted blue cotton shirt and trousers, modest cut, creased from the day.\n\nThe owner, an invented man in his mid-forties, short dark hair greying at the temples, a short trimmed beard, white long-sleeved shirt, charcoal trousers, is mid-stride in the middle of the aisle, a little further from the camera than the young colleague, a coffee cup in one hand, turning with his other hand open in a question to that colleague, who looks up and answers. He stands within the width of the aisle, between the two pairs of desks, and neither he, his cup nor his open hand overlaps any monitor.\n\nEveryone is caught mid-action in the warm daylight of this office, with skin as their age and the light show it, stray hairs, creased cloth and one catchlight in each eye. People and desks are brightly and crisply lit so they read at thumbnail size. Desks are clear of paper, and all surfaces are plain, smooth and unmarked. Everyone shown is an invented adult, nobody known, dressed modestly in their own everyday clothes.",
+ "model": "nano_banana_3",
+ "size": "2K",
+ "verdict": {
+  "believed": false,
+  "tells": [
+   {
+    "where": "central standing man, face and hair",
+    "tell": "Grey at the temples, a greying beard and lined eyes read as about 42 to 48, not 28. This alone fails the picture."
+   },
+   {
+    "where": "whole frame",
+    "tell": "Not a casting picture of one person: five people in an office, with the lead's face only a small part of the frame, too small to serve as a face reference."
+   },
+   {
+    "where": "all monitors",
+    "tell": "Every screen is a blank, evenly glowing white panel while people appear to work at them. A viewer would notice this at once as staged or generated."
+   },
+   {
+    "where": "front left and front right desks",
+    "tell": "The monitors face the camera and the empty near chairs, while the seated workers are behind them with a second monitor back to back. The mirrored layout looks built, not found."
+   },
+   {
+    "where": "woman at far right",
+    "tell": "Her face is cut off by the monitor so only the hair and forehead show, which looks like an accident of generation."
+   },
+   {
+    "where": "seated man at left, face",
+    "tell": "Skin is slightly smooth and the smile is posed. Fine tell, not decisive; he reads as mid to late 20s."
+   },
+   {
+    "where": "central man, open hand",
+    "tell": "The palm-up presenting gesture is stock-like. The fingers count correctly and the hand holding the cup is sound. Fine tell, not decisive."
+   },
+   {
+    "where": "upper wall",
+    "tell": "Large, smooth dark wall with faint blotchy colour shifts and little paint texture. Fine tell, not decisive."
+   }
+  ],
+  "crops": 8,
+  "change": "The lead reads about 45, roughly 17 years older than the 28 asked. Remake as a single-person casting portrait: one adult aged 28, no grey in the hair or beard, no deep lines at the eyes or forehead, clearly adult. Frame chest-up with the face large and in focus, against a plain wall, with one soft window light from the left, visible pores and a few loose hairs, and hands out of frame. No other people, desks or screens."
+ }
+}

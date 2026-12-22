@@ -14,7 +14,8 @@ const rect = (x, y, w, h, fill, more = '') => `<rect x="${x}" y="${y}" `
 const text = (x, y, size, fill, s, more = '') => `<text x="${x}" y="${y}" `
   + `font-size="${size}" fill="${fill}" ${more}>${xml(s)}</text>`;
 const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-const row = (rows, i) => rows[i % rows.length];
+const cells = (rows, i) => [rows[i % rows.length]].flat();
+const row = (rows, i) => cells(rows, i).filter(Boolean).join('   ');
 
 // an old grey desktop program: title bar, tabs, sunken fields, a grid
 function classic({ title, fields, rows }) {
@@ -84,10 +85,10 @@ function sheet({ title, rows }) {
     + times(20, (i) => rect(0, 146 + i * 38, W, 38, i % 5 === 4
       ? '#fbeadb' : '#fffdf6', 'stroke="#d8c3ae"')
       + text(20, 174 + i * 38, 24, '#8a5a3a', i + 1, serif)
-      + text(96, 174 + i * 38, 26, '#2b1a0e', row(rows, i), serif)
+      + text(96, 174 + i * 38, 26, '#2b1a0e', cells(rows, i)[0], serif)
       + times(5, (k) => text(560 + k * 210, 174 + i * 38, 26, '#2b1a0e',
-        (3000 + (i * 7 + k * 13) % 29 * 250).toLocaleString('en-GB'),
-        serif)))
+        cells(rows, i)[k + 1] ?? (3000 + (i * 7 + k * 13) % 29 * 250)
+          .toLocaleString('en-GB'), serif)))
     + times(7, (i) => rect(80 + i * 210 + (i ? 270 : 0), 96, 2, H - 96,
       '#d8c3ae'));
 }
