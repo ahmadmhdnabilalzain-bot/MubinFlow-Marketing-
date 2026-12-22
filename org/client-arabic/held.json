@@ -316,6 +316,10 @@
    ]
   },
   "order": {
+   "documents-wait": [
+    "Your website documents are ready. Read them and approve ",
+    "them once, so we can carry on."
+   ],
    "auto.concept-cards": [
     "your website ideas"
    ],
