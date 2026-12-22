@@ -76,43 +76,43 @@
       "point": "s3-5",
       "at": "claimsList/6/evidence",
       "from": "The signed record of live products: MubinFlow - Marketing",
-      "to": "Amendments 5 and 12"
+      "to": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app"
     },
     {
       "point": "s3-5",
       "at": "claimsList/17/evidence",
       "from": "The signed record of live products: MubinFlow - Marketing",
-      "to": "Amendments 5 and 12"
+      "to": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app"
     },
     {
       "point": "s3-5",
       "at": "claimsList/21/evidence",
       "from": "The signed record of live products: MubinFlow - Marketing",
-      "to": "Amendments 5 and 12"
+      "to": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app"
     },
     {
       "point": "s3-5",
       "at": "claimsList/2/evidence",
       "from": "The signed record of live products: MubinFlow - Marketing",
-      "to": "Amendment 12 and the Marketing line in source.js"
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
     },
     {
       "point": "s3-5",
       "at": "claimsList/12/evidence",
       "from": "The features filed for MubinFlow - Marketing",
-      "to": "Amendment 12 and the Marketing line in source.js"
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
     },
     {
       "point": "s3-5",
       "at": "claimsList/14/evidence",
       "from": "The features filed for MubinFlow - Marketing",
-      "to": "Amendment 12 and the Marketing line in source.js"
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
     },
     {
       "point": "s3-5",
       "at": "claimsList/22/evidence",
       "from": "The signed record of live products: MubinFlow - Marketing",
-      "to": "Amendment 12 and the Marketing line in source.js"
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
     },
     {
       "point": "s3-5",
@@ -173,6 +173,10 @@
     {
       "point": "s3-4",
       "why": "All four proposed titles write 'MubinFlow' on its own, which our rule refuses (the brand is written 'MubinFlow - <Product>' except in the client's own footer line), so the current titles stay."
+    },
+    {
+      "point": "s3-5",
+      "why": "Our rule refuses amendment numbers in this document, so the sources the reviewer cites that way are named in words in the edits instead."
     }
   ]
 }
