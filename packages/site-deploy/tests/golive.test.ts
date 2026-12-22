@@ -66,6 +66,13 @@ describe("the free checks before any write", () => {
     }
     expect(freeChecks(input()).ok).toBe(true);
   });
+  it("refuse a build that still lacks an address, naming it", () => {
+    const needs = file("golive-needs.json", JSON.stringify({ missing:
+      ["the inbox of the contact form (order.formInbox)"] }));
+    expect(freeChecks(input({ files: [...files, needs] })))
+      .toMatchObject({ ok: false, code: "not-connected",
+        message: expect.stringContaining("order.formInbox") });
+  });
   it("write nothing when they fail", async () => {
     const { http, seen } = scripted();
     const r = await goLive(opts(http), input({ stagingProved: false }));

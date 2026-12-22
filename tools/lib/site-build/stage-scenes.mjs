@@ -12,9 +12,9 @@ const isOf = (name) => (nodes) => nodes[0]?.k !== 'p'
 export const sectionOf = (sections, g, lang) =>
   sections.find(isOf(g.product[lang]));
 
-function panel(g, p, id, i) {
+function panel(g, p, id) {
   const s = p.screens[id];
-  const line = g.lines?.[i]?.[p.lang];
+  const line = g.lines?.[id]?.[p.lang];
   return `<figure class="st-card"><img src="${s.src}" width="${s.w}" `
     + `height="${s.h}" alt="${esc(altOf(g, p.lang))}" loading="lazy">${
       line ? `<figcaption>${esc(line)}</figcaption>` : ''}</figure>`;
@@ -38,7 +38,7 @@ export function stageScenes(sections, p) {
     const ids = g.screens.filter((id) => p.screens[id]);
     return `<section class="sc sc-${i ? 'b' : 'a'} n${ids.length}">\n`
       + `<div class="sc-hold">\n${say(g, i, p, sections)}\n`
-      + `<div class="sc-run">\n${ids.map((id, n) => panel(g, p, id, n))
+      + `<div class="sc-run">\n${ids.map((id) => panel(g, p, id))
         .join('\n')}\n</div>\n</div>\n</section>`;
   }).join('\n');
 }
@@ -48,7 +48,7 @@ export function stageScenes(sections, p) {
 export function stageWhat(sections, p) {
   const own = p.first.groups.map((g) => sectionOf(sections, g, p.lang));
   const names = p.first.groups.map((g, i) => `<li><a href="${
-    esc(p.links[i])}">${esc(g.product[p.lang])}</a></li>`).join('');
+    esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`).join('');
   const rest = sections.filter((s) => !own.includes(s));
   return rest.map((nodes, i) => `<section class="st-what">\n${
     nodes.map((n) => tagOf(n, n.k === 'p' ? 'st-big' : '')).join('\n')}${
@@ -61,7 +61,7 @@ export function stageWhat(sections, p) {
 export function stageClose(p) {
   const tiles = p.first.groups.map((g, i) => {
     const id = g.screens.find((s) => p.screens[s]);
-    return `<li><a href="${esc(p.links[i])}">\n${id
+    return `<li><a href="${esc(p.about[i])}">\n${id
       ? `<figure class="st-card"><img src="${p.screens[id].src}" width="${
         p.screens[id].w}" height="${p.screens[id].h}" alt="" `
         + 'loading="lazy"></figure>\n' : ''}${

@@ -148,6 +148,9 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   claimsList: marketingTable(Claim),
   firstScreen: FirstScreen.optional(),
   contactForm: ContactForm.optional(),
+  /** One line under each screen of a product's scroll turn. */
+  turns: z.array(z.strictObject({ product: text(1, 120),
+    screen: text(1, 80), line: Line })).optional(),
   selfCheck: marketingSection({
     preHandoffChecklistResult: marketingProse(800),
   }),
@@ -176,5 +179,5 @@ export const MARKETING_WEBSITE_COPY_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen",
+export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen", "turns",
   "contactForm"] as const;

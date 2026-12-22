@@ -113,8 +113,8 @@ color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
 .foot p{margin:0}
 @media(max-width:40rem){
 .lang{order:1;margin-inline-start:auto}
-.top .nav{order:2;width:100%;flex-wrap:nowrap;overflow-x:auto;margin:0;
-gap:.25rem;justify-content:space-between}
+.top .nav{order:2;width:100%;flex-wrap:wrap;overflow:visible;margin:0;
+gap:.25rem 1rem;justify-content:flex-start}
 .top .nav a{white-space:nowrap;font-size:.95rem;padding-inline:.25rem}
 }
 @media(min-width:56rem){

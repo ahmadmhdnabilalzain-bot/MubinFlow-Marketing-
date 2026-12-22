@@ -12,6 +12,7 @@ import { wrapLines } from '../site-layer.mjs';
 import { vars } from './theme.mjs';
 import { renderPage } from './render.mjs';
 import { scriptOf, withScript } from './pages/script.mjs';
+import { NEEDS_FILE } from './pages/needs.mjs';
 import { urlOf } from './inputs.mjs';
 import { esc } from './html.mjs';
 
@@ -24,7 +25,7 @@ async function writeOne(t, ctx, check) {
   const html = renderPage(t.page, t.lang, ctx.plans[t.page.key], ctx);
   // the client's legal text is carried as it is: the wording gates are
   // for our words, and the page's own frame is gated on every other page
-  const bad = t.page.legal ? [] : check(html);
+  const bad = t.page.legal ? [] : check(html, ctx.signedScreen);
   if (bad.length) return bad;
   const runtime = `mf-${t.file.replace('.html', '').replace('/', '-')}.js`;
   // a composed page may carry one small script of its own
@@ -106,6 +107,8 @@ export async function composeSite(ctx, plan, { check, harden }) {
   if (ctx.origin) applyTechnicalLayer(ctx.out, siteSpec(ctx, list));
   else applyPageBasics(ctx.out);
   dress404(ctx);
+  if (ctx.needs?.length) fs.writeFileSync(path.join(ctx.out, NEEDS_FILE),
+    `${JSON.stringify({ missing: ctx.needs }, null, 1)}\n`);
   frontDoor(ctx);
   const step = harden === false ? null : harden ?? hardenSite;
   if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin });

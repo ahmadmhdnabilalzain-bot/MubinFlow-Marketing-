@@ -118,7 +118,7 @@ const HANDLER = new RegExp('\\son(click|load|error|mouse\\w*|key\\w*|focus|'
   + 'scroll|resize)\\s*=|javascript:', 'i');
 
 /** Why a page is not kept; [] when it stands. */
-export function pageFaults(html) {
+export function pageFaults(html, signed) {
   const out = [];
   if (!/^\s*<!doctype html>/i.test(html)) out.push('no doctype');
   if (!/<html[^>]*\blang="/i.test(html)) out.push('no language');
@@ -139,7 +139,7 @@ export function pageFaults(html) {
     out.push('a script (an event attribute or javascript: link)');
   }
   if (html.length < 2000) out.push('too short');
-  out.push(...answerBlockFaults(html, false));
+  out.push(...answerBlockFaults(html, false, signed));
   return out;
 }
 
@@ -171,7 +171,8 @@ function takeAssets(out, list = []) {
 
 /** A page's gates, without the one-page rules of the doctype and length:
  * those stay in pageFaults, which a whole site's pages also pass. */
-const pageGates = (credits) => (html) => [...pageFaults(html),
+const pageGates = (credits) => (html, signed) => [...pageFaults(html,
+  signed),
   ...banFaults(html), ...termFaults(html, credits)];
 // the words are read as a page would hold them, so a ban on a word is
 // found before any seat is paid

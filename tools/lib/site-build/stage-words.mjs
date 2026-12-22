@@ -48,7 +48,8 @@ export function stageOf(copy, { pages, concept, assets }) {
     screens: screens[i],
     to: calls[i]?.destination,
     // one short line per screen, where the copy gives them
-    lines: first.scenes?.find((s) => s.product === name)?.lines,
+    lines: copy.turns && Object.fromEntries(copy.turns
+      .filter((t) => t.product === name).map((t) => [t.screen, t.line])),
   }));
   const menu = (first.menu ?? []).map((w, i) => ({ ...w,
     to: menuTo(w, i, pages) }));

@@ -4,6 +4,9 @@
 // (38). Words are counted on spaces, in English and in Arabic.
 import { indexable, isArticle, msg } from './seo-geo-util.mjs';
 import { words } from './seo-geo-page.mjs';
+import { isSignedScreen } from './signed-screen.mjs';
+
+const HOME = /\/\/[^/]+\/((en|ar)\/)?(index(\.html)?)?$/;
 
 export const BLUF = [40, 60];
 const MAX_FAQ = 79;
@@ -14,16 +17,20 @@ const MAX_RUN = 400;
 // answer block can be asked of it
 const LEGAL = /\/(privacy|terms)(\.html)?$/;
 
+function blufOf(pg, h) {
+  const at = `${pg.url} h${h.level} "${h.text.slice(0, 40)}"`;
+  if (h.answer === null) return [msg(at, 'no answer paragraph directly '
+    + 'under the heading')];
+  const n = words(h.answer);
+  return n < BLUF[0] || n > BLUF[1] ? [msg(at, `the answer block is `
+    + `${n} words, want ${BLUF[0]} to ${BLUF[1]}`)] : [];
+}
+
 export const bluf = (site) => indexable(site)
-  .filter((pg) => !LEGAL.test(pg.url)).flatMap((pg) =>
-  pg.p.headings.flatMap((h) => {
-    const at = `${pg.url} h${h.level} "${h.text.slice(0, 40)}"`;
-    if (h.answer === null) return [msg(at, 'no answer paragraph directly '
-      + 'under the heading')];
-    const n = words(h.answer);
-    return n < BLUF[0] || n > BLUF[1] ? [msg(at, `the answer block is `
-      + `${n} words, want ${BLUF[0]} to ${BLUF[1]}`)] : [];
-  }));
+  .filter((pg) => !LEGAL.test(pg.url)).flatMap((pg) => pg.p.headings
+    .slice(HOME.test(pg.url) && isSignedScreen(pg.p.headings,
+      site.config?.signedScreen) ? 1 : 0)
+    .flatMap((h) => blufOf(pg, h)));
 
 export const chunking = (site) => indexable(site).flatMap((pg) => {
   const e = pg.p.flow.filter((f) => f.tag === 'p' && words(f.text)

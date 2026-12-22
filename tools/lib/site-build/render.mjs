@@ -9,6 +9,8 @@ import { stageHero } from './stage.mjs';
 import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
+import { APP_PENDING } from './pages/needs.mjs';
+import { CLIENT_APP } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
@@ -26,6 +28,7 @@ export const formPageKey = (pages) => (pages.find((p) => /contact/i
  * nowhere. */
 export function linkOf(dest, lang, ctx) {
   const d = String(dest).trim();
+  if (d === CLIENT_APP) return ctx.clientApp ?? APP_PENDING;
   if (/^(https?:|mailto:|tel:)/i.test(d)) return d;
   const form = ctx.pages.find((p) => p.key === ctx.formKey);
   if (/^#(form|contact)$/i.test(d)) return form
@@ -123,6 +126,9 @@ function body(page, lang, plan, ctx) {
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
       links: ctx.first.groups.map((g) => linkOf(g.to, lang, ctx) ?? '') };
+    // each product's own page, where the brief has one
+    p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en
+      .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
     return [stageHero(doc.lead, p), stageWhat(doc.sections, p),
       stageScenes(doc.sections, p), stageClose(p)].join('\n');
   }

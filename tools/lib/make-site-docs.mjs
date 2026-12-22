@@ -3,6 +3,8 @@
 // Built once, filed once: a restart carries on from the product store
 // and the kept seat answers, so nothing is paid twice. A wait (a held
 // review, a client's approval) is recorded on the order under `waits`.
+import { asksOf, REASON, reopenStored, staleFile }
+  from './site-remake.mjs';
 import { oneRowPerMatter } from './site-matters.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +16,7 @@ import { arabicSheet } from './site-sheet-doc.mjs';
 import { websiteCopy } from './site-copy-doc.mjs';
 import { guardFaults } from './site-guard.mjs';
 import { clientWords } from './site-client-words.mjs';
-import { openBlocking, revised } from './site-revise.mjs';
+import { revised } from './site-revise.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
@@ -48,14 +50,15 @@ function waits(order, fileName, deps, artifact, why) {
  * again as the next version when its review returned it. */
 async function ensureBuilt(w, order, artifact, base, deps) {
   const had = await docOf(w, artifact);
-  // a client's asked change has no point: its maker revises it as before
+  // returned by a review, by the client or by us: code builds it again
   const e = had?.record.envelope;
-  const back = e?.status === 'changes-requested' && openBlocking(e).length
-    ? e : null;
+  const back = e?.status === 'changes-requested' ? e : null;
   if (had && !back) return { doc: had };
-  const facts = factsOf(order);
+  let facts = factsOf(order);
   const bad = factsProblems(facts);
   if (bad.length > 0) return { bad };
+  const asks = back ? asksOf(back) : [];
+  if (asks.length) facts = { ...facts, clientAsks: asks };
   const ctx = seatContext(order, base, deps);
   let built = await BUILDERS[artifact](order, facts, ctx);
   if (back) built = await revised(ctx, facts, back, built);
@@ -87,6 +90,20 @@ async function keepOpen(w, artifact, before, signed) {
   return docOf(w, artifact);
 }
 
+/** Corrected before the client's approval: the waiting version is kept
+ * aside, taken off the order (it can no longer be approved) and built
+ * again. False when nothing it was built from has changed. */
+async function reopened(w, fileName, order, wait, deps, loop) {
+  const file = staleFile(fileName, order, wait);
+  if (!file) return false;
+  await reopenStored(w, wait.artifact, wait.version ?? 1);
+  await loop.supersede(w, fileName, order, wait.artifact, file);
+  order.remakes.at(-1).why = REASON;
+  deps.write(fileName, order);
+  console.log(`REMAKE ${wait.artifact}: ${REASON}`);
+  return true;
+}
+
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
   model: artifact === 'website-copy' ? 'claude-sonnet-5-6' : 'code',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
@@ -99,7 +116,8 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
   const artifact = life.artifact;
   // a wait of an earlier run is not this run's
   if (order.waits) delete order.waits[artifact];
-  if (order.awaiting?.some((a) => a.artifact === artifact)) {
+  const wait = order.awaiting?.find((a) => a.artifact === artifact);
+  if (wait && !await reopened(w, fileName, order, wait, deps, loop)) {
     return waits(order, fileName, deps, artifact,
       'the client has not yet approved it on their page');
   }

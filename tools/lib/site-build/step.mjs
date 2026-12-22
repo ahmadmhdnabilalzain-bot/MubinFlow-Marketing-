@@ -26,7 +26,12 @@ const pictures = (order, artifact) => list(order.records)
  * order's supporting visuals. */
 export function siteFiles(order, concept, deps) {
   if (deps.assets) return deps.assets;
-  const mark = wordmarkFile(order, { 'brand-dir': deps.brandDir }, concept);
+  // the layout's own header file beats the concept's general logo: it
+  // is the variant drawn for that ground
+  const header = /^Header: (\S+\.svg)/.exec((concept.layout ?? [])
+    .find((l) => l.startsWith('Header:')) ?? '')?.[1];
+  const mark = wordmarkFile(order, { 'brand-dir': deps.brandDir },
+    header ? { ...concept, logo: header } : concept);
   const screens = screensOf(concept, order, {}).found.map((s) => s.file);
   const filed = screenAssetsOf(order).map((a) => a.file);
   const same = (f) => screens.some((s) => path.basename(s)
