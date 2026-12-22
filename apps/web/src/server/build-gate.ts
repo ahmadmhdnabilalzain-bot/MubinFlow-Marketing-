@@ -10,7 +10,8 @@ import type { HostKit } from "./kit";
 
 type Gate = {
   buildMatchProblems(order: object, version: number, file: string,
-    o: { pictured: boolean }): string[];
+    o: { pictured: boolean; copy: string | null }): string[];
+  deliveredCopy(job: string, root: string): string | null;
   PICTURE_DOCS: string[];
 };
 
@@ -42,8 +43,11 @@ export async function buildGate(k: HostKit, client: string, job: string,
       x.jobNumber === job && g.PICTURE_DOCS.includes(x.envelope.artifact));
     if (!docs.ok) throw new Error("the job's documents are unreadable");
     const { file, order } = orderOf(client);
+    // the same folder the job page deploys from (job-delivery.ts)
+    const copy = g.deliveredCopy(job, process.env["MARKETING_BUILDS_DIR"]
+      ?? path.join(process.cwd(), "builds"));
     const bad = g.buildMatchProblems(order, version, file,
-      { pictured: docs.records.length > 0 });
+      { pictured: docs.records.length > 0, copy });
     if (bad.length === 0) return null;
     console.error(`approval held for ${client} ${job}: ${bad.join("; ")}`);
   } catch (e) {

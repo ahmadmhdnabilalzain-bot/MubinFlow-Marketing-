@@ -173,3 +173,30 @@ test('4qh: approve is shut until build-match captured the build', () => {
   assert.doesNotMatch(run(['approve', order, '--version', '1']),
     /build match/);
 });
+
+// review: the app delivers its own copy (MARKETING_BUILDS_DIR/<job>)
+test('4qh: a delivered copy that differs from the compared build is '
+  + 'refused', async () => {
+  const order = owned();
+  order.buildMatch = [await compare(order, ok)];
+  const copy = fs.mkdtempSync(path.join(tmp, 'copy-'));
+  fs.copyFileSync(path.join(tmp, 'build', 'index.html'),
+    path.join(copy, 'index.html'));
+  const held = () => buildMatchProblems(order, 2, orderFile, { copy })
+    .join();
+  assert.equal(held(), '');
+  fs.writeFileSync(path.join(copy, 'index.html'), '<h1>Other page</h1>');
+  assert.match(held(), /delivered copy .* differs/);
+});
+
+// review: the pictures path records the client's pick as `picks`
+test('4qh: once a concept is picked, no other preview can stand in',
+  async () => {
+    const other = put('other.png', 'a passed preview nobody picked');
+    const order = { ...owned(), picks: [{ pick: 'c-1' }],
+      keptPreviews: keptFrom({ body: { fingerprint: 'f1', previews: [
+        doc.body.previews[0], { concept: 'c-2', image: other }] } },
+      ['c-1', 'c-2']) };
+    const entry = await compare(order, { ...ok, concept: 'c-2' });
+    assert.equal(entry.concept, 'c-1');
+  });

@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildOf, fileSha } from './build-folder.mjs';
+import { buildOf, fileSha, folderSha } from './build-folder.mjs';
 import { cardPickOf } from './concept-set.mjs';
 import { previewOf } from './preview-flow.mjs';
 
@@ -30,17 +30,21 @@ export function keptFrom(doc, concepts) {
 }
 
 /** The approved pictures of an order: the picked card's, else what the
- * owner's go kept, else the previews the judge passed. */
+ * owner's go kept, else the previews the judge passed; once a concept is
+ * picked, that concept's alone. */
 export function approvedPictures(order) {
   const card = cardPickOf(order);
   if (card) {
     return [{ concept: card.id, image: card.pictureFile,
       sha256: card.picture }];
   }
-  if (list(order.keptPreviews).length > 0) return order.keptPreviews;
+  const picked = list(order.picks).at(-1)?.pick;
+  const only = (all) => (picked
+    ? all.filter((p) => p.concept === picked) : all);
+  if (list(order.keptPreviews).length > 0) return only(order.keptPreviews);
   const doc = previewOf(order)?.doc;
-  return keptFrom(doc, list(doc?.body?.previews)
-    .filter((r) => r.outcome === 'passed').map((r) => r.concept));
+  return only(keptFrom(doc, list(doc?.body?.previews)
+    .filter((r) => r.outcome === 'passed').map((r) => r.concept)));
 }
 
 /** Whether the order shows it went through concept pictures or cards. */
@@ -75,10 +79,25 @@ function entryFaults(order, m, approved, orderFile) {
   return out;
 }
 
+/** The folder a job's delivered files are read from, when the host
+ * keeps one (`MARKETING_BUILDS_DIR/<job>`); else null. */
+export function deliveredCopy(job, root = process.env.MARKETING_BUILDS_DIR) {
+  return root && job ? path.join(root, String(job).toLowerCase()) : null;
+}
+
+/** Why the delivered copy is not the compared build; [] when it is. */
+function copyFaults(entry, version, copy) {
+  if (!copy || !fs.existsSync(copy)
+    || folderSha(copy) === entry.build?.sha256) return [];
+  return [`build match: the delivered copy of version ${version} differs `
+    + 'from the compared build (4qh)'];
+}
+
 /** Why `version` of the build may not be approved; [] when it may.
- * `pictured` says the caller's own records hold concept documents. */
+ * `pictured` says the caller's own records hold concept documents;
+ * `copy` is the folder delivered to the client, when there is one. */
 export function buildMatchProblems(order, version, orderFile,
-  { pictured = false } = {}) {
+  { pictured = false, copy = null } = {}) {
   const approved = approvedPictures(order);
   if (approved.length === 0) {
     return pictured || wentThroughPictures(order)
@@ -92,5 +111,6 @@ export function buildMatchProblems(order, version, orderFile,
     return [...bad, `build match: version ${version} was not compared `
       + 'with the approved picture; run build-match (4qh)'];
   }
-  return [...bad, ...entryFaults(order, last, approved, orderFile)];
+  return [...bad, ...entryFaults(order, last, approved, orderFile),
+    ...copyFaults(last, version, copy)];
 }

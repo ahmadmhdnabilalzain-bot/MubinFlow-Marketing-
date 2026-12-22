@@ -39909,9 +39909,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:541",
+   "id": "org/ledger-debt.json:507",
    "file": "org/ledger-debt.json",
-   "line": 541,
+   "line": 507,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -39924,9 +39924,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:692",
+   "id": "org/ledger-debt.json:658",
    "file": "org/ledger-debt.json",
-   "line": 692,
+   "line": 658,
    "words": [
     "\"plan\": \"drop 4K from the export question and refuse 4K ",
     "bakes\","
@@ -39939,23 +39939,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1017",
+   "id": "org/ledger-debt.json:871",
    "file": "org/ledger-debt.json",
-   "line": 1017,
-   "words": [
-    "\"whole-offer check refuses a one-product concept\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:1159",
-   "file": "org/ledger-debt.json",
-   "line": 1159,
+   "line": 871,
    "words": [
     "\"tool-byte ceiling records and warns, never fails\","
    ],

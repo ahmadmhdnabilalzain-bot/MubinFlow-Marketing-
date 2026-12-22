@@ -5,7 +5,7 @@
 // store folder beside the order file. Run with `node --import tsx`.
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildMatchProblems } from './build-match.mjs';
+import { buildMatchProblems, deliveredCopy } from './build-match.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 
@@ -97,7 +97,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
     } else if (cmd === 'approve') {
       // a concept binds the build (4qh)
       const unmatched = buildMatchProblems(order, Number(opts.version),
-        path.resolve(file));
+        path.resolve(file), { copy: deliveredCopy(w.job) });
       if (unmatched.length > 0) {
         for (const x of unmatched) console.log(`REFUSED ${x}`);
         process.exitCode = 1;
