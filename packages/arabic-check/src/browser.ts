@@ -1,7 +1,7 @@
 // The pre-installed Chromium, driven by playwright-core. Only pages on
 // the local machine are opened: the check never reaches the internet.
 import { existsSync, readdirSync, statSync } from "node:fs";
-import { chromium, type Browser } from "playwright-core";
+import type { Browser } from "playwright-core";
 
 const CANDIDATES = [process.env["MARKETING_SITE_CHROMIUM"] ?? "",
   "/opt/pw-browsers/chromium", "/opt/pw-browsers/chromium_headless_shell"];
@@ -37,6 +37,9 @@ export function findChromium(): string | null {
 export async function launch(): Promise<Browser> {
   const exe = findChromium();
   if (!exe) throw new Error("no Chromium found under /opt/pw-browsers");
+  // the driver is loaded when a page is first opened: whoever imports
+  // the package (the flow tool, for one) does not wait for it
+  const { chromium } = await import("playwright-core");
   return chromium.launch({ executablePath: exe,
     args: ["--no-sandbox", "--font-render-hinting=none"] });
 }
