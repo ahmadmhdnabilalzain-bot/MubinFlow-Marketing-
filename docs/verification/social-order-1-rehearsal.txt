@@ -1,9 +1,11 @@
 Social order 1, rehearsal on stand-ins (nothing spent or posted)
-Design families are on hold: drawn with the studio proof flag.
+Posts and carousels are laid out per order (stand-in designer,
+real renderer); the held design families are not used.
 No publisher or social account is configured.
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:0","state":"done"}
   tick 1: p1 static waiting, 2 file(s)
   owner: comment on p1
+  job: {"job":"social-order:mubinflow-social-1:revise:p1:0","slot":"mubinflow-social-1:revise","state":"done"}
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:1","state":"done"}
   tick 2: p1 static waiting, 2 file(s) | p2 carousel waiting, 8 file(s)
   owner: approve on p1
@@ -12,20 +14,20 @@ No publisher or social account is configured.
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:2","state":"done"}
   tick 4: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion held, script open, 0 file(s)
   owner: script-approve on p3
-  job: {"job":"social-order:mubinflow-social-1:video:p3","slot":"mubinflow-social-1:video","state":"done"}
+  job: {"job":"social-order:mubinflow-social-1:video:p3:0","slot":"mubinflow-social-1:video","state":"done"}
   tick 5: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion waiting, script approved, 2 file(s)
   owner: approve on p3
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:3","state":"done"}
   tick 6: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion approved, script approved, 2 file(s) | p4 cinematic held, script open, 0 file(s)
   owner: script-edit on p4
-  job: {"job":"social-order:mubinflow-social-1:video:p4","slot":"mubinflow-social-1:video","state":"done"}
+  job: {"job":"social-order:mubinflow-social-1:video:p4:1","slot":"mubinflow-social-1:video","state":"done"}
   tick 7: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion approved, script approved, 2 file(s) | p4 cinematic waiting, script approved, 2 file(s)
   owner: approve on p4
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:deliver","state":"done"}
   tick 8: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion approved, script approved, 2 file(s) | p4 cinematic approved, script approved, 2 file(s)
 the Arabic gate is a stand-in here: no Arabic was checked
-writer was told: goal "brand awareness", 22 forbidden things, 4 notes on the last piece
-stand-in calls: write 4, repair 0, revise 2, seat 4, picture 4, motion-render 1
+writer was told: goal "brand awareness", 9 forbidden things, 4 notes on the last piece
+stand-in calls: write 4, repair 0, revise 2, seat 4, picture 4, design 3, motion-render 1
 messages to the owner: delivery, done, making, p1/preview/first, p1/revised/final, p1/revising, p2/preview/first, p3/preview/first, p3/script-approved, p3/script-ready, p4/preview/first, p4/script-approved, p4/script-ready
 delivered piece p1 static approved, 2 file(s): p1.png p1-ar.png
 delivered piece p2 carousel approved, 8 file(s): p2.png p2-2.png p2-3.png p2-4.png p2-ar.png p2-2-ar.png p2-3-ar.png p2-4-ar.png

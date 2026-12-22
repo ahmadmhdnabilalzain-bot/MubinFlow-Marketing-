@@ -38411,9 +38411,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:256",
+   "id": "org/gen-loop-skip.json:257",
    "file": "org/gen-loop-skip.json",
-   "line": 256,
+   "line": 257,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -38500,36 +38500,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3500",
-   "file": "org/knowledge-map.json",
-   "line": 3500,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3504",
-   "file": "org/knowledge-map.json",
-   "line": 3504,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3508",
    "file": "org/knowledge-map.json",
    "line": 3508,
@@ -38548,6 +38518,36 @@
    "id": "org/knowledge-map.json:3512",
    "file": "org/knowledge-map.json",
    "line": 3512,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3516",
+   "file": "org/knowledge-map.json",
+   "line": 3516,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3520",
+   "file": "org/knowledge-map.json",
+   "line": 3520,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""

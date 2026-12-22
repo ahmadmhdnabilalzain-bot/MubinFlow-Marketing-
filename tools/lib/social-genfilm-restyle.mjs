@@ -70,6 +70,7 @@ export function promptOf({ mode, scene }) {
  * check fails closed: with no readable cap or spend it refuses, so a
  * missing budget never lets a paid call through (as the long film). */
 const spendOver = (budget, micros) => {
+  if (budget?.noLimit === true) return [];
   const cap = budget?.capUsd, spent = budget?.spentUsd ?? 0;
   if (typeof cap !== 'number' || !Number.isFinite(cap)
     || typeof spent !== 'number' || !Number.isFinite(spent)) {

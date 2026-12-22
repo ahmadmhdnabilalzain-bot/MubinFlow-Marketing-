@@ -2,6 +2,7 @@
 // reviewer mostly says the very words: they are put in the text as they
 // are, wherever it stands, code-made parts included, and nothing else
 // moves. Only a point that needs new writing goes on to a writer.
+import { AMENDMENT } from './site-client-words.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -56,6 +57,10 @@ function editFaults(f, open, { at, from, to }) {
   if (timesIn(was, from) !== 1) return [`${at}: "${from}" stands in it `
     + `${timesIn(was, from)} times, needs once`];
   if (typeof to !== 'string' || from === to) return [`${at}: no change`];
+  // the document's own guard refuses it later, after the paid calls
+  if (AMENDMENT.test(to)) return [`${at}: "${to}" names our amendment `
+    + 'numbers, which this document never carries: name the source in '
+    + 'words, as "the client\'s signed answer on <its subject>"'];
   if (at.startsWith('claimsList')) return [];
   return faultLines(copyFaults({ [at]: to }, f));
 }

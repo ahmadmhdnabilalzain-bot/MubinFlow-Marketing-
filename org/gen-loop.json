@@ -188,6 +188,32 @@
     "date": "2026-12-21",
     "ledger": "4yq",
     "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifacts": [
+     "website-visuals",
+     "website-design",
+     "website-motion",
+     "website-build"
+    ],
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-social-1",
+    "pieces": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ],
+    "lifted_by": "owner",
+    "date": "2026-12-22",
+    "ledger": "4yv",
+    "words": "Yes to both"
    }
   ]
  },

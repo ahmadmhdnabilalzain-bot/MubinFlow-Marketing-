@@ -27,7 +27,8 @@ async function setup(folder, fakes, say) {
     wiring: { model: 'stand-in', agents: fakes.agents,
       pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => fakes.film, describe: fakes.describe,
-      arabicGate: standInArabic, catalogue: 'CATALOGUE', proof: true } });
+      arabicGate: standInArabic, catalogue: 'CATALOGUE',
+      designer: fakes.designer } });
   return { ...run, tick: () => { now += MINUTE; return run.tick(); } };
 }
 
@@ -85,7 +86,7 @@ async function report(run, rec, fakes, say) {
     + `${writes[0]?.forbidden} forbidden things, `
     + `${writes.at(-1)?.notes} notes on the last piece`);
   say(`stand-in calls: ${['write', 'repair', 'revise', 'seat', 'picture',
-    'motion-render'].map((k) => `${k} ${count(k)}`).join(', ')}`);
+    'design', 'motion-render'].map((k) => `${k} ${count(k)}`).join(', ')}`);
   const messages = await run.ws.queuedMessages?.(run.records, C) ?? [];
   if (messages.length) say(`messages to the owner: ${messages.map((m) =>
     m.key.replace(`social/${O}/`, '')).join(', ')}`);
@@ -130,7 +131,8 @@ export async function rehearse(say) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'rehearsal-'));
   const fakes = standIns();
   say('Social order 1, rehearsal on stand-ins (nothing spent or posted)');
-  say('Design families are on hold: drawn with the studio proof flag.');
+  say('Posts and carousels are laid out per order (stand-in designer,');
+  say('real renderer); the held design families are not used.');
   say('No publisher or social account is configured.');
   const run = await setup(folder, fakes, say);
   const rec = await drive(run, say);

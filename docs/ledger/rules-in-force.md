@@ -1942,3 +1942,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yw: the footer of mubinflow.ae links all five accounts of the client material
   (Instagram, LinkedIn, TikTok, YouTube, Facebook), Facebook included (completes
   4xi); the two host settings (4yv) stay as they are.
+- 4yx: for our own site (4xe) no document waits for the owner: the build goes on
+  once our seats have signed them, and he reads them in the finished site; his
+  approval of that site approves them, and nothing goes live before it. Every
+  stop this test finds is mended in the app with a test that keeps it mended.

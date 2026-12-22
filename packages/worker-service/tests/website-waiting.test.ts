@@ -24,6 +24,7 @@ function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>) {
       notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
+        renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;
   const row = JOBS.find((j) => j.id === "website-order")!;
   const tick = (ms = 86_400_000) => orderJobs(e, row, "c",

@@ -15,6 +15,7 @@ const leased = (e: unknown, ports: JobPorts) => {
   const x = e as { host: { ports: { store: object } } };
   x.host.ports.store = { ...x.host.ports.store,
     acquireRunLease: async () => ({ ok: true }),
+    renewRunLease: async () => ({ ok: true }),
     releaseRunLease: async () => ({ ok: true }) };
   return { ...x, ports };
 };

@@ -196,3 +196,26 @@ it("what the signed brief forbids travels with the writer's brief", () => {
   expect(got.claimRules).toEqual(["No results"]);
   expect(briefOfBody({}, "c")).not.toHaveProperty("mustNotSay");
 });
+
+it("audience, pain, offer and proof travel with their source; website "
+  + "instructions and unknown fields do not", () => {
+  const got = briefOfBody({
+    snapshot: { serviceLines: ["Catering (live)"] },
+    customers: { idealCustomerWho: "Office managers (Amendment 3)",
+      idealCustomerTrigger: "Not known: not stated.",
+      idealCustomerObjection: "Not stated. Stated reasons to choose: "
+        + "cooked the same morning" },
+    brandAndAssets: { reputation: "Not known: none",
+      forbiddenClaims: ["Naming a rival on the site", "Any price"] },
+    constraintsAndPermits: { claimsRestrictions: ["No results",
+      "Footer lines exactly as given", "Domain: the client owns it"] },
+  }, "c");
+  expect(got.facts?.audience).toEqual([{ say: "Office managers",
+    source: "client brief: customers.idealCustomerWho" }]);
+  expect(got.facts?.pain?.map((f) => f.say))
+    .toEqual(["cooked the same morning"]);
+  expect(got.facts?.offers?.[0]?.say).toBe("Catering (live)");
+  expect(got.facts).not.toHaveProperty("proof");
+  expect(got.claimRules).toEqual(["No results"]);
+  expect(got.mustNotSay).toEqual(["Naming a rival", "Any price"]);
+});

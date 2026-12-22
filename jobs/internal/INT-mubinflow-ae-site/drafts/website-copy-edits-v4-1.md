@@ -1,0 +1,3 @@
+VERDICT: pass
+CLEAR F1 [edit-home-about-text-ar.text]: "ما" here is a relative pronoun meaning "everything that", with its referent in "إليه", and "كل" is the object of "يغطي". It is therefore written separately as "كل ما". The joined "كلّما" means "whenever" and would be wrong here.
+CLEAR F2 [edit-pages-0-arabic.arabic-10]: "المهل" is the plural of "مهلة", a non-human plural, which takes a feminine singular adjective. "المهل المحددة" agrees correctly.

@@ -123,3 +123,15 @@ test('an older note is not asked for ever; words a rule refuses are told',
     assert.ok(v2.envelope.openItems.some((o) =>
       /s4: The brand is never alone/.test(o.item)));
   });
+
+test('a source named by our amendment numbers is refused before the gate',
+  async () => {
+    const { body } = await v1();
+    const from = body.claimsList[0].evidence;
+    const edit = (to) => ({ edits: [{ point: 's1',
+      at: 'claimsList/0/evidence', from, to }] });
+    const check = answerFaults(F, body, POINTS.slice(0, 1));
+    assert.match(JSON.stringify(check(edit('Amendments 5 and 12'))),
+      /names our amendment numbers/);
+    assert.deepEqual(check(edit('the signed answer on the products')), []);
+  });

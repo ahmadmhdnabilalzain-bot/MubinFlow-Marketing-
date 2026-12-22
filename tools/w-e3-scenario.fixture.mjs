@@ -70,6 +70,7 @@ d.orders = flowWatch({ store, records, files });
 const fake = { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
   store: { get: async () => ({ ok: false }),
     acquireRunLease: async () => ({ ok: true }),
+    renewRunLease: async () => ({ ok: true }),
     releaseRunLease: async () => ({ ok: true }) },
   audit: { append: async () => ({ ok: true }) }, connector: {},
   clock: {} } };

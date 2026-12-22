@@ -9,26 +9,68 @@ const FILM_GUIDE = new URL('../../skills/social-media-manager/playbooks/'
 const FILM = 'For the `film` piece: kind "reel" with `film`, no `motion`. '
   + 'Build it on one idea with a beginning, a turn and an end: the first '
   + 'shot earns the next, the brand name arrives where the idea pays off. '
-  + 'Follow the guide below exactly.';
+  + 'Follow the guide below exactly. Its example shows the shape of the '
+  + 'answer only: its trade, lines and pictures are not this client\'s.';
 
-const CAROUSEL = 'For the carousel: kind "carousel" with `design`. `copy` '
-  + 'is the cover: a headline that makes the reader swipe. `slides` are '
-  + 'the later frames, three to six, each {"en":{"headline","body"},'
-  + '"ar":{...}}: one point a frame, each following from the one before, '
-  + 'the last one closing the idea with the brand name. Never a list of '
-  + 'features, never the same frame twice.';
+const LAID = 'Our own designer lays the piece out from your words, '
+  + 'the client\'s colours and wordmark and their filed product screens: '
+  + 'leave `family` and every other layout option out of `design`. The '
+  + 'wordmark is added to every frame, so a headline does not repeat the '
+  + 'brand name unless the idea needs it there.';
 
-const STATIC = 'For the static post: kind "post" with `design`. One '
-  + 'headline of a few words that carries the idea and reads at thumb '
-  + 'size, with the brand name in the design. The picture is one '
-  + 'specific, art-directed moment (name the subject, the light, the '
-  + 'lens and the empty space left for the words), never a laptop on a '
-  + 'desk or a skyline by habit.';
+const CAROUSEL = 'For the carousel: kind "carousel" with `design` as '
+  + '{"copy","slides"}. `copy` is the cover: a headline that makes the '
+  + 'reader swipe. `slides` are the later frames, three to six, each '
+  + '{"en":{"headline","body"},"ar":{...}}: one point a frame, each '
+  + 'following from the one before, the last one closing the idea. Never '
+  + 'a list of features, never the same frame twice. ' + LAID;
+
+const STATIC = 'For the static post: kind "post" with `design` as '
+  + '{"copy"}. One headline of a few words that carries the idea and '
+  + 'reads at thumb size, one short supporting line in `body` if it adds '
+  + 'something the headline does not. The picture is one specific, '
+  + 'art-directed moment (name the subject, the light, the lens and the '
+  + 'calm space left for the words), never a laptop on a desk or a '
+  + 'skyline by habit. ' + LAID;
 
 const MOTION = 'For the motion piece: kind "reel" with `motion`, no '
   + '`film`. Words in motion carry the idea: a hook readable in the '
   + 'first second, one turn, then the brand name. Use few words, large, '
-  + 'each held long enough to read in English and in Arabic.';
+  + 'each held long enough to read in English and in Arabic. It takes the '
+  + 'same look as the still pieces: the client\'s ground, ink and one '
+  + 'accent, large type, much empty space.';
+
+// examples show the craft in other trades: never a line or a picture to
+// reuse for this client
+const EXAMPLES = {
+  still: ['A dental clinic whose patients fear waiting: "Your chair is '
+    + 'ready at nine", one empty chair in morning light.',
+  'A logistics firm whose buyers chase drivers by phone: "Stop asking '
+    + 'where it is", one parcel label, very close.',
+  'A school uniform shop before term: "One visit, the whole year", a '
+    + 'folded stack seen from above.'],
+  set: ['A facilities company, one night in a tower: a lit floor, the '
+    + 'fault, the fix, the quiet morning, then the name.',
+  'A catering kitchen: the order at dawn, the pass, the lid closing, the '
+    + 'table at noon; one line a frame.'],
+  moving: ['A car wash app: one sentence loses a word each beat until '
+    + 'only the promise the brief allows is left.',
+  'A law office: a thick stack thins to one signed page as the words '
+    + 'arrive.'],
+  filmed: ['A florist: a hand hesitates over a phone, the door bell, the '
+    + 'face we never see lowers into the flowers.',
+  'A gym: one shoe lace tied in the dark; the lights come on as the '
+    + 'first line is spoken.'] };
+
+const examples = (k) => 'How the craft looks in other trades (none is '
+  + 'for this client; copy no line, subject or picture from them):\n- '
+  + EXAMPLES[k].join('\n- ');
+
+const IDEA = 'Every piece carries `campaign`: {"idea", "because", '
+  + '"from"}: the one idea in a sentence, why it will be remembered by '
+  + 'this audience, and the brief field it grows from. Build it on the '
+  + 'audience, their pain and the offer in `facts`; say as proof only '
+  + 'what `facts.proof` holds, and when it holds none, claim none.';
 
 const COLOURS = 'The brief field `brandColours` holds the client\'s '
   + 'ground, ink and accent: the picture, the scenes and the design sit '
@@ -61,10 +103,12 @@ export function guidesFor(forms, brief) {
   if (brief?.mustNotSay?.length) out.push(MUST_NOT);
   if (brief?.claimRules?.length) out.push(RULES);
   if (brief?.offer) out.push(OFFER);
+  if (brief?.facts) out.push(IDEA);
   if (brief?.brandColours) out.push(COLOURS);
-  if (/kind post/i.test(all)) out.push(STATIC);
-  if (/`motion`/i.test(all)) out.push(MOTION);
-  if (/carousel/i.test(all)) out.push(CAROUSEL);
-  if (/film/i.test(all)) out.push(FILM, fs.readFileSync(FILM_GUIDE, 'utf8'));
+  if (/kind post/i.test(all)) out.push(STATIC, examples('still'));
+  if (/`motion`/i.test(all)) out.push(MOTION, examples('moving'));
+  if (/carousel/i.test(all)) out.push(CAROUSEL, examples('set'));
+  if (/film/i.test(all)) out.push(FILM, examples('filmed'),
+    fs.readFileSync(FILM_GUIDE, 'utf8'));
   return out.length ? `\n\n${out.join('\n\n')}` : '';
 }
