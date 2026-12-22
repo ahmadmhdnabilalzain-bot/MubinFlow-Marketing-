@@ -26,15 +26,15 @@ async function pickLeft(k: HostKit, client: string, job: string) {
 
 const says = (w: { en: string; ar: string }) => `${w.en} / ${w.ar}`;
 
+const TOO_LONG: Guarded = { ok: false, code: "too-long",
+  message: "shorten the words and send them again" };
+
 /** Files a fact correction as the client's request; it is free. */
 async function fact(k: HostKit, seat: Seat, client: string, job: string,
   words: string): Promise<Guarded> {
   const wordsData = `[fact correction for ${job}, not a revision round] `
     .concat(words);
-  if (tooLong(wordsData, "change")) {
-    return { ok: false, code: "too-long",
-      message: "shorten the words and send them again" };
-  }
+  if (tooLong(wordsData, "change")) return TOO_LONG;
   const at = await k.ports.clock.now();
   const r = at.ok ? await k.ports.store.create(client, "client-request", {
     id: randomUUID(), client, by: seat.signer, at: at.instant,
@@ -45,6 +45,8 @@ async function fact(k: HostKit, seat: Seat, client: string, job: string,
 
 export async function guardChange(k: HostKit, seat: Seat, client: string,
   job: string, words: string): Promise<Guarded | null> {
+  // the one abuse guard on a client's words: told, never cut (4za)
+  if (tooLong(words, "chat")) return TOO_LONG;
   const c = classifyChange(words);
   if (c.kind === "concept") {
     const left = await pickLeft(k, client, job);

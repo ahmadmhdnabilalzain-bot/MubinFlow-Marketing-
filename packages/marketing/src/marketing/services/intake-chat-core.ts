@@ -72,9 +72,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const v = await d.reviewer(reviewInput(st)).catch(asError);
     if (v instanceof Error) return { error: v.message };
     const r: MarketingIntakeReview = { enough: v.enough,
-      gaps: v.gaps.map((g) => marketingChatClean(g, 400)).filter(Boolean)
+      gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
         .slice(0, 3), later: (v.later ?? []).map((g) =>
-        marketingChatClean(g, 400)).filter(Boolean).slice(0, 20),
+        marketingChatClean(g)).filter(Boolean).slice(0, 20),
       by: "account-manager",
       briefVersion: st.briefVersion,
       scenario: marketingChatScenario(st) ?? "new", at };

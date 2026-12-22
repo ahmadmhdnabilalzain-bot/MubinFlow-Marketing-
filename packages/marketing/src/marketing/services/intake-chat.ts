@@ -132,7 +132,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!marketingChatReviewed(st)) problems.push("no recorded yes of "
         + "the reviewer for this brief");
       const said = click ? "[the client pressed Approve]"
-        : marketingChatClean(typed, 200);
+        : marketingChatClean(typed);
       if (st.status !== "open" || st.deliverables === undefined) {
         return marketingRefuse("not-ready", MARKETING_NOT_YET);
       }
@@ -202,7 +202,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
 
 async function keepFile(d: MarketingIntakeChatDeps, client: string,
   f: { name: string; bytes: Uint8Array }, at: string) {
-  const name = marketingChatClean(f.name, 120) || "file";
+  const name = marketingChatClean(f.name) || "file";
   const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
   const put = await d.ports.files.put(client, { purpose: "other",
     bytes: f.bytes, ...(ext ? { extension: ext } : {}) });

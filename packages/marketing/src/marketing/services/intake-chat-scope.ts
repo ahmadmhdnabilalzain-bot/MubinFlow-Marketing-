@@ -49,7 +49,7 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
   if (!spoke) problems.push("no reference is recorded before the "
     + "client speaks");
   for (const b of t.benchmarks) {
-    const like = marketingChatClean(b.like, 300);
+    const like = marketingChatClean(b.like);
     if (like === "") problems.push("say what the client likes about "
       + "each reference");
     else if (b.handle !== undefined) {
@@ -123,7 +123,7 @@ Result<MarketingDeliverables | undefined> {
   if (t.deliverables === undefined) {
     return { value: st.deliverables, changed: false, problems: [] };
   }
-  const list = t.deliverables.map((l) => marketingChatClean(l, 300))
+  const list = t.deliverables.map((l) => marketingChatClean(l))
     .filter(Boolean);
   const problems = !spoke ? ["no list is recorded before the client "
     + "speaks"] : list.length < 1 || list.length > 30

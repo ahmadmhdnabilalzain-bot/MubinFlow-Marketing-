@@ -121,7 +121,7 @@ function briefOf(st: MarketingIntakeChatState,
   let changed = false;
   for (const b of t.brief ?? []) {
     const h = marketingWords(b.heading);
-    const x = marketingChatKeep(b.text, Number.POSITIVE_INFINITY);
+    const x = marketingChatKeep(b.text);
     if (h === "" || x === "") continue;
     if (h.length > HEADING_HELD) {
       problems.push(tooLong("a heading of the brief", HEADING_HELD));
