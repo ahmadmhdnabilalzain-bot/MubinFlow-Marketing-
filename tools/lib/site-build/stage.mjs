@@ -3,8 +3,13 @@
 // headline, the first screen in front (the rest of the page is
 // stage-scenes.mjs). Every word comes from website-copy (`firstScreen`); a
 // missing field stops the build.
+import fs from 'node:fs';
 import { nameLines } from './names.mjs';
 import { esc, tagOf } from './html.mjs';
+
+/** The first screen's one script: a mouse moves the stacks' depth. */
+export const stageScript = fs.readFileSync(new URL('./stage-motion.js',
+  import.meta.url), 'utf8');
 
 /** The fields the first screen cannot be made without, per language. */
 export function stageFaults(first, languages) {
@@ -37,6 +42,11 @@ export function stageFaults(first, languages) {
 const WIDE = '(min-width: 64rem) 40vw, ';
 const sizesOf = (id) => WIDE + (id === 'broker-home' ? '230vw' : '100vw');
 
+// a screen shown past its trimmed copy's foot is taken as filed (16:10)
+const WHOLE = new Set(['marketing-concepts']);
+const taken = (id, s) => (WHOLE.has(id) && /-cut\./.test(s.src)
+  ? { src: s.src.replace('-cut.', '.'), w: 2000, h: 1250 } : s);
+
 // the first screen is above the fold: nothing in it waits to load
 const shot = (id, s, alt, front) => `<figure class="st-card" data-screen="${
   esc(id)}"><img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
@@ -60,7 +70,8 @@ export const altOf = (g, lang) => [g.product[lang], g.note?.[lang]]
   .filter(Boolean).join(', ');
 
 const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
-  .map((id, i) => shot(id, screens[id], altOf(g, lang), i === 0)).join('\n');
+  .map((id, i) => shot(id, taken(id, screens[id]), altOf(g, lang), i === 0))
+  .join('\n');
 
 /** A product's action as a button, when the copy gives its label. A
  * counted one names its event, as on the product's own page. */
