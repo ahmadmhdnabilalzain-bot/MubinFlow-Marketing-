@@ -28,8 +28,8 @@ export const pluralOnly = (from, to) => words(from).length
   grown(w, words(to)[i]));
 
 const sentences = (text) => String(text ?? '').split('\n')
-  .flatMap((l) => l.split(/(?<=[.!?؟])\s+/)).map((s) => s.trim())
-  .filter((s) => s && !s.startsWith('#'));
+  .flatMap((l) => l.replace(/^#+\s*/, '').split(/(?<=[.!?؟])\s+/))
+  .map((s) => s.trim()).filter(Boolean);
 
 const RULES = 'This Arabic legal text of a UAE business addresses one '
   + 'person. For each sentence that does, answer the sentence addressing '

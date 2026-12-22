@@ -16,6 +16,7 @@ import { reglossedBody } from './site-copy-gloss.mjs';
 import { ignored, pointsOf, routed } from './site-copy-points.mjs';
 import { revisedPage, revisedRow } from './site-return-page.mjs';
 import { LINES_OF, revisedLines } from './site-return-lines.mjs';
+import { withLineRules } from './site-return-line-faults.mjs';
 import { withRulePoints } from './site-return-faults.mjs';
 
 /** The parts a writer rewrites here. The parts that code makes (the claims
@@ -98,7 +99,7 @@ export async function returnedCopy(order, given, before, seats) {
   const { of, unplaced } = await routed(ctx, f, points, partsOf(body),
     version);
   const done = await revisions(ctx, f, body,
-    withRulePoints(f, body, of), version);
+    withLineRules(f, body, withRulePoints(f, body, of)), version);
   const revised = withHeadline(await applied(ctx, f, body, done, version));
   // the legal rows' labels and search text are ours, made as they are now
   const next = await completed(ctx, f, revised,

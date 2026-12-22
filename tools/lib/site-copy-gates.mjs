@@ -6,8 +6,13 @@ import { makerCredits, withoutCredits } from './maker-credit.mjs';
 import { BRAND_TERM, ownerTermsFaults } from './owner-terms-gate.mjs';
 import { promiseFaults } from './site-promises.mjs';
 import { filedTexts } from './site-filed.mjs';
-import { marketingClientWordIn }
-  from '../../packages/contract/src/marketing-hidden-names.ts';
+import { peopleWordsIn } from './site-people-words.mjs';
+
+// the flow runs in plain node too, which loads the package's sources
+// only once this hook is in place
+await import('./ts-load.mjs');
+const { marketingClientWordIn } = await import(
+  '../../packages/contract/src/marketing-hidden-names.ts');
 
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
@@ -73,6 +78,9 @@ export function copyFaults(parts, facts) {
     const hidden = marketingClientWordIn(text);
     if (hidden) out.push({ field, fault: `how the work is made ("${hidden
       }"): never a model, a tool or an agent; say what it does` });
+    const people = peopleWordsIn(text);
+    if (people) out.push({ field, fault: `"${people}" reads as human `
+      + 'experts: our smart system does this work' });
     for (const [what, m] of promiseFaults(text, facts)) {
       out.push({ field, fault: `${what} ("${m}")` });
     }

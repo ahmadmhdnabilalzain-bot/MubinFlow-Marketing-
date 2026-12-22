@@ -39,10 +39,13 @@ test('AI named twice in Arabic is a fault of the Arabic', () => {
   assert.equal(ai.field, 'arabic');
 });
 
-test('a product page is told the Arabic limit and one approval', () => {
-  const task = productTask(OURS, 'Marketing');
-  assert.match(task, /`arabic`.*once/);
-  assert.match(task, /no other sentence with "approve"/);
+test('a product page is told its filed line and one approval', () => {
+  // the filed line of 22 December reads as people: nothing carries it
+  assert.equal(productTask(OURS, 'Marketing'), '');
+  const kept = { ...OURS, products: [{ name: 'MubinFlow - Insurance '
+    + 'Brokers', short: 'Insurance Brokers', about: 'insurance' }] };
+  assert.match(productTask(kept, 'Insurance Brokers'),
+    /word for word.*approval line once only/);
 });
 
 const legal = { privacy: { en: 'We keep what you send.',

@@ -56,6 +56,17 @@ const ABOUT = {
     + 'a request through its form.',
   ar: 'الشروط التي تسري عند استخدام هذا الموقع وإرسال طلب عبر نموذجه.' } };
 const keyOf = (name) => slugOf(name).slice(1);
+/** The page's Arabic name is the client's own first heading. */
+const arName = (f, name) => /^#+\s*(.+)$/m.exec(textOf(f, name)?.ar
+  ?? '')?.[1].trim() ?? AR_NAME[keyOf(name)] ?? 'نص قانوني';
+/** A search title says whose page it is: the filed copyright line's name,
+ * where it fits. */
+const titled = (f, title) => {
+  const owner = /^©\s*\d{4}\s+(.+)$/.exec((f.footer?.lines ?? [])
+    .find((l) => l.startsWith('©')) ?? '')?.[1];
+  const whole = owner ? `${title} | ${owner}` : title;
+  return whole.length <= 60 ? whole : title;
+};
 /** A plain notice of ours, never a translation of the legal text. */
 const AR_ONLY = 'هذه الصفحة متاحة باللغة الإنجليزية فقط.';
 
@@ -64,7 +75,7 @@ const AR_ONLY = 'هذه الصفحة متاحة باللغة الإنجليزي�
  * is never among them: its words are the client's and stay as filed. */
 export function legalLines(f, name) {
   const { ar } = textOf(f, name);
-  const own = AR_NAME[keyOf(name)] ?? 'نص قانوني';
+  const own = arName(f, name);
   const title = EN_NAME[keyOf(name)] ?? name;
   const about = ABOUT[keyOf(name)];
   return [{ id: 'title', ar: ar ? own : `${own} (بالإنجليزية)`,
@@ -91,9 +102,9 @@ export function legalRow(f, name, lines) {
     ...(ar ? {} : { englishOnly: true }),
     callsToAction: [{ label: { en: 'Contact', ar: said('cta') },
       destination: '/contact' }],
-    seo: { titleEn: EN_NAME[keyOf(name)] ?? name,
+    seo: { titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
       descriptionEn: about?.en ?? `The ${name} page.`,
-      titleAr: said('title'),
+      titleAr: titled(f, said('title')),
       descriptionAr: said(about ? 'description' : 'title') },
     evidence: [] };
 }

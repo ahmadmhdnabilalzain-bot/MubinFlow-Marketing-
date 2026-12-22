@@ -744,7 +744,7 @@
       {
         "approver": "client",
         "checked": "2026-12-22",
-        "claim": "AI specialists make your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in AI answers).",
+        "claim": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and in smart assistants' answers).",
         "confidence": "confirmed",
         "evidence": "The client's filed product line",
         "id": "c7",
@@ -917,8 +917,8 @@
         },
         {
           "line": {
-            "ar": "متخصصو الذكاء الاصطناعي يعدّون منشوراتك وإعلاناتك وشعاراتك ومواقعك ومحتوى SEO وGEO (الظهور في جوجل وفي إجابات الذكاء الاصطناعي). وأنت تعتمد كل عمل قبل استخدامه.",
-            "en": "AI specialists make your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in AI answers). You approve every piece before it is used."
+            "ar": "يتولى نظامنا الذكي إعداد منشوراتكم وإعلاناتكم وشعاراتكم ومواقعكم ومحتوى SEO وGEO (الظهور في Google وفي إجابات المساعدات الذكية). وأنتم تعتمدون كل عمل قبل استخدامه.",
+            "en": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and in smart assistants' answers). You approve every piece before it is used."
           },
           "product": "MubinFlow - Marketing"
         }
@@ -1077,7 +1077,7 @@
             }
           }
         ],
-        "english": "# One complete system for your marketing\n\nMubinFlow - Marketing is a complete system that covers work a company's marketing needs. Built for UAE businesses of every size, the system works in Arabic and English. You check every piece of work, and you see what was done and what it cost.\n\nAI specialists make your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in AI answers). You approve every piece before it is used.\n\n## Content calendar and creative concepts\n\nThe MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.\n\n## Your check on every piece\n\nEvery piece of work in MubinFlow - Marketing comes to you for check. You also see what was done and its cost, so your decisions rest on the work in front of you. Press Start to open the app and begin using MubinFlow - Marketing.",
+        "english": "# One complete system for your marketing\n\nMubinFlow - Marketing is a complete system that covers work a company's marketing needs. Built for UAE businesses of every size, the system works in Arabic and English. You check every piece of work, and you see what was done and what it cost.\n\nOur smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and in smart assistants' answers). You approve every piece before it is used.\n\n## Content calendar and creative concepts\n\nThe MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.\n\n## Your check on every piece\n\nEvery piece of work in MubinFlow - Marketing comes to you for check. You also see what was done and its cost, so your decisions rest on the work in front of you. Press Start to open the app and begin using MubinFlow - Marketing.",
         "evidence": [
           "c7",
           "c8",
