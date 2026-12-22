@@ -39925,9 +39925,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:458",
+   "id": "org/ledger-debt.json:438",
    "file": "org/ledger-debt.json",
-   "line": 458,
+   "line": 438,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -39940,9 +39940,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:609",
+   "id": "org/ledger-debt.json:578",
    "file": "org/ledger-debt.json",
-   "line": 609,
+   "line": 578,
    "words": [
     "\"plan\": \"drop 4K from the export question and refuse 4K ",
     "bakes\","

@@ -19,7 +19,8 @@ export const pointsOf = (envelope) => [
   ...asksOf(envelope).map((text, i) => ({ id: `client-${i + 1}`,
     text: `The client asks: ${text}` }))];
 
-export const ROUTE_RULES = 'A reviewer returned website copy. For each point, name every '
+export const ROUTE_RULES = 'A reviewer returned website copy. For each '
+  + 'point, name every '
   + 'part whose words must change to answer it: a point about several pages '
   + 'names each of them. Where no listed part can answer it, name only '
   + '"none" and say why in one sentence. Code itself makes or adds: a '

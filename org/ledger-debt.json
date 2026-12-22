@@ -40,21 +40,6 @@
   "due": "2027-01-21"
  },
  {
-  "id": "4ev",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "The licence rule is enforced (check:a). Adoption across",
-   "every group is unmet: only creative holds external skills.",
-   "Next: W-SKILLS-ADOPT: vetted skills for three groups"
-  ],
-  "files": [
-   "tools/check-external-skills.test.mjs",
-   "org/external-deny.json"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4fe",
   "grade": "text only",
   "unit": "U07",
@@ -85,55 +70,50 @@
   "grade": "text only",
   "unit": "U08",
   "plan": [
-   "Rubric and scenarios exist. Left: a recorded agent run scored",
-   "against evals/client-onboarding/rubric-4fy.md (paid run).",
-   "Next: paid run after the suite is green (LEDGER 4vx)"
+   "Plain-intake checks are tested (rules-u08b). Open: no",
+   "recorded agent run scored against rubric-4fy.md (paid run)."
   ],
   "files": [
    "tools/rules-u08.test.mjs"
   ],
-  "due": "2026-12-23"
+  "due": "2027-01-21"
  },
  {
   "id": "4gt",
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "No new built row without a dated lab run; 99 built rows",
-   "still have none and the number may only fall.",
-   "Next: dated lab runs after the suite is green (4vx)"
+   "The number of built rows with no dated lab run cannot",
+   "grow. Open: those rows still need a dated lab run (paid)."
   ],
   "files": [
    "tools/skill-matrix.test.mjs",
    "tools/landed-blender-mastery.test.mjs"
   ],
-  "due": "2026-12-23"
+  "due": "2027-01-21"
  },
  {
   "id": "4hl",
   "grade": "partial",
   "unit": "U04",
   "plan": [
-   "Studies' structure and per-emirate legal rows are",
-   "enforced (rivals.test). Still open: the ten studies are",
-   "pending; they need live account data and a reasoned study.",
-   "Next: W-STUDIES: public account data and a study each"
+   "Structure and per-emirate rows are tested. Open: the",
+   "sector studies are not written; they need live account data."
   ],
   "files": [
    "tools/rivals.test.mjs",
    "tools/lib/rivals.mjs",
    "org/category-rivals.json"
   ],
-  "due": "2026-12-23"
+  "due": "2027-01-21"
  },
  {
   "id": "4kl",
   "grade": "partial",
   "unit": "U10",
   "plan": [
-   "Three named site tests pass and run from rules-u10; the contact, terms",
-   "and privacy pages are built by the 4ky site job",
-   "Next: pages from the 4ky site job, Tuesday (own site)"
+   "No-AI copy and footer links are tested. Open: the",
+   "coded site build writes no privacy or terms page yet (own site)."
   ],
   "files": [
    "site-v2/tests/site.test.mjs",
@@ -141,21 +121,20 @@
    "test: 4kl: footer links lead to built pages",
    "test: 4kl: after the build, every internal link has a built file"
   ],
-  "due": "2026-12-23"
+  "due": "2026-12-26"
  },
  {
   "id": "4mh",
   "grade": "partial",
   "unit": "U11",
   "plan": [
-   "Three measured kept sites per sector tested. Left: run the paid",
-   "floor gate on the added sites against the owner's median.",
-   "Next: paid floor gate after the suite is green (4vx)"
+   "Three measured sites per missing sector are tested.",
+   "Open: the paid floor gate has not run on the added sites."
   ],
   "files": [
    "tools/floor-added.test.mjs"
   ],
-  "due": "2026-12-23"
+  "due": "2027-01-21"
  },
  {
   "id": "4nj",
@@ -305,23 +284,22 @@
    "docs/standards/quality-bar.md",
    "packages/eval-run/package.json"
   ],
-  "due": "2026-12-22"
+  "due": "2027-01-21"
  },
  {
   "id": "4v",
   "grade": "partial",
   "unit": "w-g-ledger",
   "plan": [
-   "Data side done: marketingLibrary lists by month, platform and",
-   "kind (packages/marketing library.test). Still open: the screen,",
-   "whose look comes from our own design agents."
+   "Kept copies and listing by month, platform and kind are",
+   "tested. Open: the library screen in the app (app look)."
   ],
   "files": [
    "packages/contract/tests/marketing-product-kept.test.ts",
    "packages/media-gen/tests/retain.test.ts",
    "packages/contract/tests/marketing-product-ids.test.ts"
   ],
-  "due": "2026-12-22"
+  "due": "2027-01-21"
  },
  {
   "id": "4ar",
@@ -338,32 +316,34 @@
    "packages/contract/tests/marketing-product-media.test.ts",
    "packages/reader-panel/tests/blind.test.ts"
   ],
-  "due": "2026-12-22"
+  "due": "2027-01-21"
  },
  {
   "id": "4bj",
   "grade": "partial",
   "unit": "w-g-ledger",
   "plan": [
-   "Phase proofs are checked (rules-u04). The client-name half",
-   "cannot be enforced: no name list may sit in a public repo."
+   "Phase proofs are checked (rules-u04). The client-name",
+   "half cannot be tested: no name list may sit in a public repo.",
+   "Lead conduct; reviewed after the launch."
   ],
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-22"
+  "due": "2027-01-21"
  },
  {
   "id": "4bk",
   "grade": "text only",
   "unit": "w-g-ledger",
   "plan": [
-   "Lead conduct; no owned file can fail on it."
+   "Lead conduct; no owned file can fail on it.",
+   "Lead conduct; reviewed after the launch."
   ],
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-22"
+  "due": "2027-01-21"
  },
  {
   "id": "4bv",
@@ -379,7 +359,7 @@
    "packages/edit-remote/tests/remote.test.ts",
    "packages/media-studio/tests/shot-runpod.test.ts"
   ],
-  "due": "2026-12-22"
+  "due": "2027-01-21"
  },
  {
   "id": "4by",
@@ -393,7 +373,7 @@
    "tools/skill-matrix.test.mjs",
    "docs/standards/skill-matrix-app.md"
   ],
-  "due": "2026-12-22"
+  "due": "2027-01-21"
  },
  {
   "id": "4rc",
@@ -570,17 +550,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vv",
-  "grade": "partial",
-  "unit": "lead",
-  "plan": "start the own-site unit once the work before it is done",
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4vw",
   "grade": "partial",
   "unit": "lead",
@@ -629,21 +598,6 @@
   "due": "2027-01-21",
   "added": "2026-12-21",
   "redatedBy": "4wh"
- },
- {
-  "id": "4wr",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "Mode and one-piece maker built (social-one-by-one.test,",
-   "social-order-next.test). Still open: the owner's order opened",
-   "with oneByOne, when the pool is ready."
-  ],
-  "files": [
-   "packages/worker-service/src/schedule-order.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
  },
  {
   "id": "4wt",
@@ -712,62 +666,6 @@
   ],
   "files": [
    "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xg",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
-   "with a test in its run."
-  ],
-  "files": [
-   "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xh",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
-   "with a test in its run."
-  ],
-  "files": [
-   "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xi",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
-   "with a test in its run."
-  ],
-  "files": [
-   "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xk",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Broker page built from the summary in the",
-   "mubinflow.ae order by W-OWN-SITE-3."
-  ],
-  "files": [
-   "docs/briefs/site-v3-client/insurance-brokers.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"

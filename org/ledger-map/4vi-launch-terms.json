@@ -132,12 +132,10 @@
  },
  {
   "id": "4vv",
-  "class": "rule",
-  "grade": "partial",
-  "evidence": [
-   "tools/ledger-map.test.mjs"
-  ],
-  "why": "own site held until builds, pool, audit and gaps are done"
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner 4xd and 4xj: the own site is made now, not after the audit"
  },
  {
   "id": "4vw",
@@ -360,9 +358,13 @@
  {
   "id": "4wr",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-JUDGED-RUNS adds one-at-a-time mode for the test order"
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/social-one-by-one.test.ts",
+   "tools/social-order-next.test.mjs",
+   "docs/verification/social-order-1-rehearsal.txt"
+  ],
+  "why": "the own test order is filed one piece at a time (four, 4yu)"
  },
  {
   "id": "4ws",
@@ -499,29 +501,35 @@
  {
   "id": "4xg",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/site-owner-rules.test.mjs",
+   "tools/site-host-settings.test.mjs",
+   "packages/site-deploy/tests/form-server.test.ts",
+   "docs/verification/4x-site-owner-rules-run.txt"
   ],
-  "why": "inbox only in the host setting, checked by the site run"
+  "why": "inbox read from the host setting by name, never on a page"
  },
  {
   "id": "4xh",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/site-owner-rules.test.mjs",
+   "tools/site-host-settings.test.mjs",
+   "docs/verification/4x-site-owner-rules-run.txt"
   ],
-  "why": "Start reads SITE_APP_URL, checked by the site run"
+  "why": "Start opens SITE_APP_URL, never written in the code"
  },
  {
   "id": "4xi",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/site-owner-rules.test.mjs",
+   "docs/verification/4x-site-owner-rules-run.txt"
   ],
-  "why": "owner fact for the site footer"
+  "why": "the built footer links the owner accounts only"
  },
  {
   "id": "4xj",
@@ -534,11 +542,12 @@
  {
   "id": "4xk",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/site-owner-rules.test.mjs",
+   "docs/verification/4x-site-owner-rules-run.txt"
   ],
-  "why": "broker page copy from the summary, in the site run"
+  "why": "no claim, a walkthrough link in the page body, no PDF committed"
  },
  {
   "id": "4xl",
