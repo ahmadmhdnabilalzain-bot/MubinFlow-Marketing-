@@ -106,7 +106,7 @@ Aspects each kind of piece carries:
 
 - [ ] Hierarchy holds at thumbnail size.
 - [ ] Safe zones respected in the platform's own preview.
-- [ ] Captions on video in both languages.
+- [ ] Captions on video in the order's languages.
 - [ ] Voice matches the guide.
 - [ ] Distinctiveness: with the logo covered, the asset is still
   recognisable.

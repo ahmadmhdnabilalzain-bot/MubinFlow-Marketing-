@@ -34,7 +34,7 @@ image, video, caption, creator script), how long it takes (ask; never
 assume), the validity of an approval, and what changes void it (new
 claim, new image, new price).
 
-Steps: draft in Arabic and English together; internal check against the
+Steps: draft in the order's languages together; internal check against the
 sector file; client approval; regulator or licensed reviewer where
 required; approval number or record stored; schedule only after the
 record exists.

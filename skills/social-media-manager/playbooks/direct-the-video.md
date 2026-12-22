@@ -82,7 +82,7 @@ Sahaab, a 35-second doctor reel. Script in spoken Gulf-neutral
 Arabic with English captions. Shoot: window light, doctor at eye
 level, lavalier microphone, 3 hook takes, 8 B-roll shots of the clinic
 (no patient faces). Edit brief: hook inside the window, cut every 3
-seconds, captions in both languages. Dr Reem approves every claim
+seconds, captions in the order's languages. Dr Reem approves every claim
 before the Creative Director signs the brief.
 
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md

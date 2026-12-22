@@ -735,20 +735,20 @@
   ]},
   {"file":
    "bilingual-posting.md",
-   "hash":"4f651cc63d",
+   "hash":"67263395a7",
    "tags":[
-   "language","arabic","posting","caption","english","audience","both",
-   "platform"
+   "language","arabic","posting","english","both","caption","audience",
+   "client"
   ],"sections":[
    [1,1,"Bilingual posting: one caption, two captions or two acc…"],
    [3,2,"When to use"],
    [11,2,"Decision rule"],
-   [28,2,"Craft rules"],
-   [45,2,"Community rule"],
-   [53,2,"Worked mini-example"],
-   [62,2,"Platform controls for two languages (read 2026-12-14)"],
-   [78,2,"Traps"],
-   [89,2,"Choosing"]
+   [32,2,"Craft rules"],
+   [49,2,"Community rule"],
+   [57,2,"Worked mini-example"],
+   [66,2,"Platform controls for two languages (read 2026-12-14)"],
+   [82,2,"Traps"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "brand-safety.md",
@@ -1057,7 +1057,7 @@
   ]},
   {"file":
    "repurposing.md",
-   "hash":"89c39eb6e7",
+   "hash":"9fd6279759",
    "tags":[
    "platform","post","caption","cover","same","account","content","every"
   ],"sections":[
@@ -1983,7 +1983,7 @@
   ]},
   {"file":
    "sector-approvals.md",
-   "hash":"bc19879471",
+   "hash":"a5a220d7c8",
    "tags":[
    "approvals","regulator","claim","chain","compliance","post","record",
    "rules"
@@ -2311,7 +2311,7 @@
   ]},
   {"file":
    "direct-the-video.md",
-   "hash":"107700e772",
+   "hash":"c006a14acb",
    "tags":[
    "brief","second","shot","hook","shoot","tools","captions","edit"
   ],"sections":[
@@ -2510,7 +2510,7 @@
   ]},
   {"file":
    "platform-gbp.md",
-   "hash":"eed4680a99",
+   "hash":"c9a56a191a",
    "tags":[
    "posts","profile","reviews","address","offers","business","photos",
    "name"

@@ -1946,3 +1946,14 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   once our seats have signed them, and he reads them in the finished site; his
   approval of that site approves them, and nothing goes live before it. Every
   stop this test finds is mended in the app with a test that keeps it mended.
+- 4yy: each product has its own social set, and no set mixes in another product.
+  The order is now three pieces of MubinFlow - Insurance Brokers; the set of
+  MubinFlow - Marketing waits until its app is built. No static post is owed.
+- 4yz: a social piece is made in English alone unless the client's brief asks
+  for Arabic; then it is made as the brief says. No Arabic is written, checked,
+  drawn or paid for when nobody asked for it. Websites keep their own rule.
+- 4za: such a limit is taken out of the code, not raised. A limit stays only
+  where something real breaks past it: a platform's or provider's own maximum, a
+  layout that no longer fits (measured, not counted), reading and access needs,
+  safety, security and privacy, a law, or an owner rule. What a writer should
+  aim for is told as an aim and never refused.
