@@ -7,9 +7,14 @@ import { test } from 'node:test';
 
 const root = new URL('..', import.meta.url).pathname;
 
-test('a comment is read, kept and learnt from', () => {
-  const r = spawnSync(process.execPath, ['--import', 'tsx', '--test',
-    'tools/lib/comment-reading-cases.mjs'], { cwd: root,
-    encoding: 'utf8', env: { ...process.env, NODE_TEST_CONTEXT: '' } });
+function passes(file) {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '--test', file],
+    { cwd: root, encoding: 'utf8',
+      env: { ...process.env, NODE_TEST_CONTEXT: '' } });
   assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`);
-});
+}
+
+test('a comment is read, kept and learnt from', () =>
+  passes('tools/lib/comment-reading-cases.mjs'));
+test('a broken wish is refused at the doors, before any seat', () =>
+  passes('tools/lib/comment-door-cases.mjs'));
