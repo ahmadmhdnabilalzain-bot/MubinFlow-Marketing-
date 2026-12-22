@@ -17,6 +17,7 @@ import {
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { eachClient } from "./each-client";
 import type { OrderMachine, SearchWiring } from "./order-machines";
 import {
   applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
@@ -143,9 +144,9 @@ function jobsStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
   return { id: "jobs", everyMs: 5 * MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    for (const c of await clientsOf(h)()) {
+    await eachClient(await clientsOf(h)(), async (c) => {
       out.push(...await runJobs(env, c, h.time.iso()));
-    }
+    });
     return out;
   } };
 }

@@ -85,3 +85,31 @@ describe("production Dockerfile, the Arabic checkers", () => {
       /npm install -g .*@anthropic-ai\/claude-code@\d+\.\d+\.\d+/);
   });
 });
+
+describe("production Dockerfile, what goes into the build", () => {
+  it("keeps local packages, secrets and private notes out of it", () => {
+    const ignore = readFileSync(
+      new URL("../../../.dockerignore", import.meta.url), "utf8")
+      .split("\n");
+    for (const p of ["**/node_modules", "**/.env", "**/.env.*",
+      "**/*.pem", "**/*.p12", "**/credentials.json", "lab/private"]) {
+      expect(ignore).toContain(p);
+    }
+  });
+  it("pins the large package the Arabic tools pull in", () => {
+    const setup = readFileSync(new URL(
+      "../../../tools/arabic-tools-setup.sh", import.meta.url), "utf8");
+    expect(setup).toMatch(/pip install .*\btorch==\d+\.\d+\.\d+/);
+  });
+});
+
+describe("production start", () => {
+  it("leaves no package manager between the stop signal and the host", () => {
+    const start = readFileSync(
+      new URL("../deploy/start.sh", import.meta.url), "utf8");
+    // pnpm ends on SIGTERM without waiting: the container went with it,
+    // and a running step with the container
+    expect(start).toMatch(/^exec node --import tsx src\/cli\.ts app$/m);
+    expect(start).not.toMatch(/^[^#\n]*\bpnpm\b/m);
+  });
+});

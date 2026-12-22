@@ -5,7 +5,9 @@ import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
 
-export const LANGUAGETOOL_URL = "http://127.0.0.1:8081/v2/check";
+/** The server's port: `LANGUAGETOOL_PORT`, else 8081. */
+export const LANGUAGETOOL_URL = "http://127.0.0.1:"
+  + `${Number(process.env["LANGUAGETOOL_PORT"]) || 8081}/v2/check`;
 
 /** Rules left off, each shown wrong or only typographic on the
  * vetting set (lab/w-arabic/vet): the number rule reads a masculine

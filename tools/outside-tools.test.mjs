@@ -46,3 +46,12 @@ test('no spawned program is left off the list', () => {
   assert.deepEqual(spawned.filter((p) => !known.has(p)), []);
   assert.ok(fs.existsSync('packages/host-prod/deploy/Dockerfile'));
 });
+
+test('each order type waits for what its own steps spawn', async () => {
+  const none = { run: () => false, answers: async () => false };
+  assert.deepEqual(await names(none, 'social'),
+    ['claude', 'node', 'ffmpeg', 'ffprobe']);
+  assert.deepEqual(await names(none, 'logo'), ['claude', 'node']);
+  assert.deepEqual(await names(none, 'ads'), ['claude', 'node']);
+  assert.ok((await names(none, 'video')).includes('blender'));
+});

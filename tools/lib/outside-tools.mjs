@@ -9,21 +9,23 @@ const ran = (cmd, args) => spawnSync(cmd, args, { stdio: 'ignore',
 const py = (env, name, modules) => [env[name] ?? 'python3',
   ['-c', `import ${modules}`]];
 const WEB = ['website'];
+const AGENTS = [...WEB, 'social', 'logo', 'ads'];
+const MEDIA = [...WEB, 'social', 'video'];
 
 /** tool, the services that wait for it, the programs it covers. */
 export const OUTSIDE_TOOLS = [
-  { tool: 'claude', services: WEB, programs: ['claude'],
+  { tool: 'claude', services: AGENTS, programs: ['claude'],
     probe: () => ['claude', ['--version']] },
-  { tool: 'node', services: WEB, programs: ['node'],
+  { tool: 'node', services: AGENTS, programs: ['node'],
     probe: () => ['node', ['--version']] },
   { tool: 'hunspell', services: WEB, programs: ['hunspell'],
     probe: () => ['hunspell', ['--version']] },
   { tool: 'languagetool', services: WEB },
   { tool: 'camel', services: WEB, probe: (env) => py(env,
     'ARABIC_TOOLS_PYTHON', 'camel_tools') },
-  { tool: 'ffmpeg', services: WEB, programs: ['ffmpeg'],
+  { tool: 'ffmpeg', services: MEDIA, programs: ['ffmpeg'],
     probe: () => ['ffmpeg', ['-version']] },
-  { tool: 'ffprobe', services: WEB, programs: ['ffprobe'],
+  { tool: 'ffprobe', services: MEDIA, programs: ['ffprobe'],
     probe: () => ['ffprobe', ['-version']] },
   { tool: 'git', services: [], programs: ['git'],
     probe: () => ['git', ['--version']] },
