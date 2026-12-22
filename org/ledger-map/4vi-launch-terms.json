@@ -339,9 +339,12 @@
  {
   "id": "4wp",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-JUDGED-RUNS ignores every verdict made before the lift"
+  "grade": "enforced",
+  "evidence": [
+   "tools/verdict-lift-cut.test.mjs: 4wp",
+   "tools/verdict-void.test.mjs: old and undated verdicts not counted"
+  ],
+  "why": "one dated cut for verdicts; it must move to the lift time"
  },
  {
   "id": "4wq",
@@ -378,11 +381,16 @@
  {
   "id": "4wu",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/craft-lines.test.mjs: motion",
+   "tools/sound-craft-plan.test.mjs: sound",
+   "tools/camera-craft.test.mjs: camera and colour",
+   "tools/social-genfilm-craft.test.mjs: effects",
+   "tools/craft-retrieval.test.mjs: retrieval",
+   "tools/craft-cgi-vfx-retrieval.test.mjs: retrieval"
   ],
-  "why": "W-CRAFT slices cite craft in step plans with a test each"
+  "why": "four craft slices are cited by their order steps"
  },
  {
   "id": "4wv",
