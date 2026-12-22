@@ -28,6 +28,9 @@ import { keyFaults } from './text-keys.mjs';
 import { namesOf } from './names.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
 import { filedOf } from './blocks/filed.mjs';
+import { directionOf } from './blocks/direction.mjs';
+import { formsFor } from './blocks/index.mjs';
+import { materials } from './blocks/material.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -179,7 +182,13 @@ export async function buildSite(d) {
   // gated on a plain one; what passed is kept and not paid for again
   if (fallbacks.length) return { ok: false, code: 'failed', cost,
     faults: fallbacks.map((f) => `design refused: ${f}`) };
+  const direction = directionOf(d.concept, design.systemJson);
+  const placed = Object.values(plans).flatMap((p) => p.sections ?? [])
+    .map((s) => s.layout);
+  const forms = await materials(d.out, { theme, direction,
+    count: formsFor(placed), ...d.formSize });
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
+    direction, forms, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
     // one signature scene per page: the staged first screen, when the
     // signed copy gives one, replaces the WebGL scene
     scene: base.first ? null : sceneOf(design.systemJson, theme),

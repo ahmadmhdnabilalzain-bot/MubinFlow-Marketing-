@@ -131,6 +131,7 @@ export async function composeSite(ctx, plan, { check, harden }) {
     `${JSON.stringify({ missing: ctx.needs }, null, 1)}\n`);
   frontDoor(ctx);
   const step = harden === false ? null : harden ?? hardenSite;
-  if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin });
+  if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin,
+    direction: ctx.direction });
   return faults;
 }

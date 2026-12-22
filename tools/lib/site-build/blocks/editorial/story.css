@@ -1,0 +1,11 @@
+/* editorial: the pinned picture changes sides, chapters ruled */
+.blk-story li{border-block-start:1px solid var(--ink)}
+.blk-story h3{font-size:clamp(2.2rem,4.6vw,4rem)}
+.blk-story .bk-slab{border:0;aspect-ratio:4/3}
+@media(min-width:60rem){
+.blk-story .bk-story:not(.bk-bare){grid-template-columns:5fr 7fr}
+.blk-story .bk-story:not(.bk-bare) .bk-pin{grid-column:2;grid-row:1}
+.blk-story .bk-story:not(.bk-bare) .bk-chapters{grid-column:1;grid-row:1}}
+@media(min-width:60rem) and (min-height:44rem){
+.blk-story .bk-bare .bk-pic{grid-column:1}
+.blk-story .bk-bare li::before,.blk-story .bk-bare .bk-say{grid-column:2}}

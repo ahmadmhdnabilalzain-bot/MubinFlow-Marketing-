@@ -1,23 +1,32 @@
+/* precision: a table whose own column stands up as a lit card */
 .blk-compare table{width:100%;border-collapse:collapse;table-layout:fixed}
 .blk-compare th,.blk-compare td{text-align:start;vertical-align:top;
-padding:1.5rem var(--pad);border-block-end:1px solid var(--line);
+padding:1.75rem var(--pad);border-block-end:1px solid var(--line);
 overflow-wrap:anywhere}
-.blk-compare thead th{font-size:1rem;color:var(--muted);font-weight:500;
-border-block-end:2px solid var(--ink)}
-.blk-compare tbody th{font-size:clamp(1.2rem,2vw,1.6rem);padding-inline-start:0}
-.blk-compare td{color:var(--muted);font-size:1.125rem}
-.blk-compare tr>:last-child{background:var(--raised);color:var(--ink);
-font-weight:600;font-size:clamp(1.2rem,1.9vw,1.5rem)}
-.blk-compare thead th:last-child{background:var(--accent);
-color:var(--accent-ink);border-color:var(--accent);
-border-start-start-radius:var(--bk-r);border-start-end-radius:var(--bk-r);
-font-size:1.25rem}
+.blk-compare thead th{font-size:1.25rem;color:var(--muted);font-weight:500;
+vertical-align:bottom;border-block-end:2px solid var(--ink)}
+.blk-compare tbody th{font-size:clamp(1.3rem,2.2vw,1.9rem);
+padding-inline-start:0}
+.blk-compare td{color:var(--muted);font-size:1.25rem}
+.blk-compare tr>:last-child{background:var(--ink);color:var(--bg);
+font-weight:600;font-size:clamp(1.4rem,2.4vw,2.1rem);
+border-color:color-mix(in srgb,var(--bg) 22%,var(--ink))}
+.blk-compare thead th:last-child{color:var(--bg);
+font-size:clamp(2rem,3.6vw,3.25rem);font-weight:600}
 .blk-compare tbody tr:last-child>:last-child{
 border-end-start-radius:var(--bk-r);border-end-end-radius:var(--bk-r)}
+.blk-compare .bk-shot{display:block;overflow:hidden;aspect-ratio:16/10;
+background:var(--raised);border-radius:var(--bk-r) var(--bk-r) 0 0}
+.blk-compare .bk-shot img{width:100%;height:100%;object-fit:cover}
+@media(min-width:48rem){
+.blk-compare .bk-shot{width:calc(100% / var(--cols));
+margin-inline-start:auto}}
 @media(max-width:47.99rem){
+.blk-compare .bk-shot{border-radius:var(--bk-r);margin-block-end:1rem}
 .blk-compare table,.blk-compare tbody,.blk-compare tr,.blk-compare th,
 .blk-compare td{display:block}
-.blk-compare thead{position:absolute;inset-inline-start:-200vw}
+.blk-compare thead{position:absolute;width:1px;height:1px;overflow:hidden;
+clip-path:inset(50%)}
 .blk-compare tr{border-block-start:2px solid var(--ink);
 padding-block:1.25rem 2rem}
 .blk-compare th,.blk-compare td{border:0;padding:.75rem 0}
@@ -27,6 +36,9 @@ font-weight:500;margin-block-end:.25rem}
 .blk-compare tr>td:last-child{border-radius:var(--bk-r);padding-block:1rem}}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
-.blk-compare tbody tr{animation:bk-slide both ease-out;
-animation-timeline:view();animation-range:entry 0% entry 90%}}}
-@keyframes bk-slide{from{transform:translateX(calc(var(--dir) * -2rem))}}
+.blk-compare tbody tr>td:last-child{animation:bk-slide both ease-out;
+animation-timeline:view();animation-range:entry 0% cover 35%}
+.blk-compare .bk-shot img{animation:bk-zoom both linear;
+animation-timeline:view();animation-range:entry 0% cover 60%}}}
+@keyframes bk-slide{from{transform:translateX(calc(var(--dir) * 2.5rem))}}
+@keyframes bk-zoom{from{transform:scale(1.3)}}

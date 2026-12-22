@@ -1,0 +1,20 @@
+/* cinematic: each tile is its picture, the words over its lower edge */
+.blk-bento .bk-t{min-height:24rem;justify-content:flex-end;
+background:var(--bg)}
+.blk-bento .bk-pic{position:absolute;inset:0;aspect-ratio:auto;z-index:-1}
+.blk-bento .bk-say{padding-block-start:6rem;
+background:linear-gradient(transparent,
+color-mix(in srgb,var(--bg) 88%,transparent) 45%,var(--bg))}
+.blk-bento .bk-lead{color:var(--ink)}
+.blk-bento .bk-own{order:0;inset:var(--pad) var(--pad) 30% var(--pad);
+margin:0;border-radius:12px;box-shadow:0 40px 80px -20px #000a}
+.blk-bento .bk-lead{min-height:34rem}
+.blk-bento .bk-lead h3{font-size:clamp(3rem,6.4vw,6rem);}
+@media(min-width:56rem){
+.blk-bento .bk-lead{grid-column:1/-1;grid-row:auto;min-height:44rem}
+.blk-bento .bk-lead .bk-own{position:absolute;min-height:0;
+inset-block:var(--pad);inset-inline:40% var(--pad)}
+.blk-bento .bk-lead .bk-say{background:none;max-width:40%}
+.blk-bento .bk-t:not(.bk-lead){grid-column:span 4}
+.blk-bento .bk-t:nth-child(2),.blk-bento .bk-t:nth-child(3){grid-column:span 6;
+min-height:30rem}}

@@ -119,8 +119,15 @@ async function assetsOf(out, look) {
   }));
 }
 
+function modelIn(out, from) {
+  const to = 'assets/product.glb';
+  fs.copyFileSync(from, path.join(out, to));
+  return { file: path.join(out, to), to };
+}
+
 /** Builds into `dir`/site. `p`: { ids, look, plan, system, unfiled,
- * pages, harden }: `plan` is what the stand-in seat answers for the home
+ * pages, harden, direction, model,
+ * formSize }: `plan` is what the stand-in seat answers for the home
  * page. */
 export async function buildBlocks(dir, p) {
   const look = LOOKS[p.look ?? 'sand'];
@@ -142,12 +149,15 @@ export async function buildBlocks(dir, p) {
     asked.push({ unit, task });
     const other = { hero: 'type', css: '', sections: [{ layout: 'prose' }] };
     const json = unit === 'system' ? { ground: look.ground, scene: 'none',
-      accent: look.palette[2], css: '', ...p.system }
+      accent: look.palette[2], css: '', ...(p.direction
+      ? { direction: p.direction } : {}), ...p.system }
       : unit === 'page-home' ? plan : other;
     return { content: JSON.stringify(json), costUsd: 0 };
   };
   const result = await buildSite({ order, concept: { palette: look.palette,
-    screenIds: SCREEN_IDS }, files: await assetsOf(out, look), out, ask,
+    screenIds: SCREEN_IDS }, files: [...await assetsOf(out, look),
+    ...(p.model ? [modelIn(out, p.model)] : [])], out, ask,
+  formSize: p.formSize ?? { w: 96, h: 72 },
   cache: workCache(path.join(dir, 'work')), board: [],
   harden: p.harden ? undefined : false,
   brand: look.brand, check: () => [], textCheck: () => [], qa: async () => [],

@@ -93,6 +93,8 @@ export function iconFaults(dir, pages) {
   return out;
 }
 
+const SHOWN = ['mfdisplay', 'mfdisplayar'];
+
 /** Font faults: WOFF2 self-hosted, two families, three weights. */
 export function fontFaults(dir, pages) {
   const out = [];
@@ -105,8 +107,11 @@ export function fontFaults(dir, pages) {
       const fam = /font-family\s*:\s*["']?([^;"']+)/.exec(m[1])?.[1].trim();
       const w = /font-weight\s*:\s*(\d+)/.exec(m[1])?.[1];
       const src = /url\(([^)]+)\)/.exec(m[1])?.[1].replace(/["']/g, '');
-      fams.add(fam?.replace(/\s+/g, ' ').toLowerCase());
-      if (w) weights.add(w);
+      const name = fam?.replace(/\s+/g, ' ').toLowerCase();
+      // the design direction's display pair is headings only (4xp: where
+      // a font limit would lower the look, the look wins)
+      if (!SHOWN.includes(name)) fams.add(name);
+      if (w && !SHOWN.includes(name)) weights.add(w);
       if (!src || !/^\/fonts\/[^/]+\.woff2$/.test(src)
         || !fs.existsSync(path.join(dir, src))) out.push(`fonts: ${p} `
         + `loads ${src ?? 'nothing'}; fonts are WOFF2 files in /fonts`);
@@ -123,6 +128,7 @@ export function fontFaults(dir, pages) {
         if (SF.test(n)) out.push(`fonts: ${p} names "${n}"; SF fonts are `
           + 'reached only through -apple-system and system-ui');
         else if (n && !FAMILIES.includes(n) && !SYSTEM.includes(n)
+          && !SHOWN.includes(n)
           && !n.startsWith('var(')) out.push(`fonts: ${p} names "${n}", `
           + 'which the site does not ship');
       }

@@ -14,6 +14,7 @@ import proof from './proof.mjs';
 import story from './story.mjs';
 import beforeAfter from './switch.mjs';
 import timeline from './timeline.mjs';
+import { DIRECTIONS } from './direction.mjs';
 
 export const BLOCKS = Object.fromEntries([bento, compare, figures, object,
   pricing, proof, story, beforeAfter, timeline].map((b) => [b.id, b]));
@@ -33,7 +34,8 @@ export const blockFits = (id, nodes, given) => Boolean(contentOf(id, nodes,
 /** One block as a section. `p`: { n, lang, screen, filed, acts }. */
 export function blockSection(id, nodes, p) {
   const data = contentOf(id, nodes, p);
-  return `<section class="sec blk blk-${id}" id="s${p.n}">\n`
+  const how = DIRECTIONS.includes(p.direction) ? p.direction : 'precision';
+  return `<section class="sec blk blk-${id} bk-c-${how}" id="s${p.n}">\n`
     + `<div class="wrap">\n${BLOCKS[id].html(data, p)}\n</div>\n</section>`;
 }
 
@@ -45,19 +47,42 @@ const css = (name) => fs.readFileSync(new URL(`${name}.css`,
 export function cutOf(theme) {
   const n = crypto.createHash('sha256')
     .update(`${theme.accent}${theme.bg}`.toLowerCase()).digest()[0] % 3;
-  return ['2px', '14px', '28px'][n];
+  return ['4px', '18px', '30px'][n];
 }
 
-/** The stylesheet of the blocks a page places; '' when it places none. */
-export function blockCss(ids, theme, footer) {
+const TYPE = ':is(h1,h2,h3,.bk-num,.bk-name,.bk-opt label)'
+  + '{font-family:var(--mf-display);letter-spacing:0}\n'
+  + 'html[lang=en] :is(h1,h2,.bk-num){letter-spacing:-.015em}';
+
+/** The stylesheet of the blocks a page places; '' when it places none.
+ * The composition of the direction comes after each block's own rules. */
+export function blockCss(ids, theme, footer, direction = 'precision') {
   const used = [...new Set(ids)].filter((id) => BLOCKS[id]);
   if (footer === 'index') used.push('footer');
-  if (!used.length) return '';
+  const type = direction === 'precision' ? [] : [':root{--mf-display:'
+    + 'MfDisplay,MfDisplayAr,Inter,IBM Plex Sans Arabic,sans-serif}', TYPE];
+  if (!used.length) return type.join('\n');
+  const comp = direction === 'precision' ? []
+    : used.map((id) => css(`${direction}/${id}`));
   return [`:root{--bk-r:${cutOf(theme)};--accent-text:${theme.accentText}}`,
-    css('common'), ...used.map(css)].join('\n');
+    css('common'), ...used.map(css), ...type, ...comp].join('\n');
 }
+
+/** How many material pictures a page's blocks draw on. */
+export const formsFor = (ids) => (ids.some((id) => BLOCKS[id]?.forms)
+  ? 6 : 0);
 
 /** The rules a page plan is told, one line per block it may use. */
 export const blockGuide = (ids) => [...new Set(ids)].filter((id) => BLOCKS[id])
   .map((id) => `- ${id}: use when ${BLOCKS[id].when}; not when ${
     BLOCKS[id].not}.`).join('\n');
+
+/** What the copy writer is told: the list and "###" shapes a section may
+ * take, so a real order's words can fill a block. */
+export const BLOCK_SHAPES = 'A section may hold, under its paragraph, one '
+  + 'of these shapes when the facts given truly have it (else prose only; '
+  + 'never invent an item to fill one; the Arabic keeps the same shape, '
+  + 'item for item):\n' + Object.values(BLOCKS)
+  .filter((b) => !/the order/.test(b.copy))
+  .map((b) => `- ${b.copy.replace(/^"## " heading, (optional )?paragraphs, /,
+    '')};`).join('\n');

@@ -1,0 +1,31 @@
+/* cinematic: full-width bands, the object bleeding off one side */
+.blk-figures .bk-rows{grid-template-columns:1fr}
+.blk-figures li{display:grid;background:var(--bg);position:relative;
+border-radius:var(--bk-r);isolation:isolate;min-height:22rem;
+align-content:end}
+.blk-figures .bk-pic{position:absolute;inset:0;aspect-ratio:auto;z-index:-1}
+.blk-figures .bk-num{font-size:clamp(6rem,18vw,15rem);margin:0;
+padding-block-start:3rem;
+text-shadow:0 0 40px var(--bg),0 0 12px var(--bg)}
+.blk-figures .bk-label{background:linear-gradient(90deg,
+var(--bg),color-mix(in srgb,var(--bg) 85%,transparent));max-width:none}
+html[dir=rtl] .blk-figures .bk-label{transform:none;
+background:linear-gradient(-90deg,var(--bg),
+color-mix(in srgb,var(--bg) 85%,transparent))}
+.blk-figures .bk-track{margin:0}
+@media(min-width:56rem){
+.blk-figures .bk-rows{grid-template-columns:1fr}
+.blk-figures li{min-height:28rem;align-content:center}
+.blk-figures .bk-pic{inset-inline-start:38%;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);
+mask-image:linear-gradient(90deg,transparent,#000 45%)}
+html[dir=rtl] .blk-figures .bk-pic{
+-webkit-mask-image:linear-gradient(-90deg,transparent,#000 45%);
+mask-image:linear-gradient(-90deg,transparent,#000 45%)}
+.blk-figures li:nth-child(even){justify-items:end;text-align:end}
+.blk-figures li:nth-child(even) .bk-pic{inset-inline:0 38%;
+transform:scaleX(-1)}
+.blk-figures .bk-label{background:none}
+html[dir=rtl] .blk-figures .bk-label{background:none}
+.blk-figures .bk-track{position:absolute;inset-inline:0;
+inset-block-end:0}}

@@ -3,6 +3,7 @@
 import { esc } from '../html.mjs';
 import { many, opens, shape, text } from './schema.mjs';
 import { head, listOf, opening } from './parts.mjs';
+import { formAt, pic } from './parts-media.mjs';
 
 const D = '0-9٠-٩';
 const FIGURE = new RegExp(`^([+\\-]?[${D}][${D}.,٫٬]*\\s?[%٪+×x]?)`
@@ -33,12 +34,13 @@ export default {
     return items?.length >= 2 && items.every(Boolean)
       ? { title: o.title, intro: o.intro, items } : null;
   },
-  html(d) {
-    const rows = d.items.map((x) => {
+  forms: true,
+  html(d, p) {
+    const rows = d.items.map((x, i) => {
       const n = share(x.value);
       return `<li${n === null ? '' : ` style="--v:${n / 100}"`}>\n`
-        + `<span class="bk-num"><bdi>${esc(x.value)}</bdi></span>\n`
-        + `<span class="bk-label">${esc(x.label)}</span>\n${
+        + `${pic(formAt(p, i + 3))}<span class="bk-num"><bdi>${esc(x.value)
+        }</bdi></span>\n<span class="bk-label">${esc(x.label)}</span>\n${
           n === null ? '' : '<span class="bk-track" aria-hidden="true">'
           + '<i></i></span>\n'}</li>`;
     });

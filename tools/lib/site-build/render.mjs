@@ -113,6 +113,7 @@ function footer(page, lang, ctx) {
   const change = ctx.first ? langLink(page, lang, ctx) : '';
   if (ctx.footer === 'index') {
     return indexFooter({ links: listed, brand: ctx.brand,
+      direction: ctx.direction,
       extra: `${change}\n${socialRow(ctx.social)}\n${lines.join('\n')}` });
   }
   const links = listed.map((l) => `<a href="${l.href}"${l.attrs}>${
@@ -163,7 +164,8 @@ function body(page, lang, plan, ctx) {
     // a screen already shown leaves its slot empty
     parts.push(section(nodes, { layout, html: s.html, screen: shot,
       acts: own, accent: ctx.theme.accent, n: i + 1, flip, lang,
-      filed: ctx.filed }));
+      filed: ctx.filed, direction: ctx.direction, forms: ctx.forms,
+      model: ctx.model }));
     if (layout === 'showcase') flip = !flip;
   });
   if (page.key === ctx.formKey) parts.push(formSection(lang, ctx.words[lang],
@@ -190,7 +192,7 @@ export function renderPage(page, lang, plan, ctx) {
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
     blockCss((plan.sections ?? []).map((s) => s.layout), ctx.theme,
-      ctx.footer),
+      ctx.footer, ctx.direction),
     fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

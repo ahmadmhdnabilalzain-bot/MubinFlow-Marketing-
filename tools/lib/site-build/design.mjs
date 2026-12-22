@@ -7,6 +7,7 @@ import { slotFaults } from './slots.mjs';
 import { BLOCKS, blockFits, blockGuide }
   from './blocks/index.mjs';
 import { FOOTER_RULE, FOOTERS } from './blocks/footer.mjs';
+import { DIRECTION_RULE, DIRECTIONS } from './blocks/direction.mjs';
 
 export const SCENES = ['shader-light', 'env-scene', 'none'];
 export const HEROES = ['stage', 'split', 'type'];
@@ -34,8 +35,9 @@ export function systemTask(c) {
     data('the pages', c.pages.map((p) => `${p.key}: ${p.name}: `
       + p.purpose).join('\n')),
     'The design board picture, when attached, is the look to keep.',
-    FOOTER_RULE,
-    'JSON: {"footer":"plain"|"index","ground":"dark"|"light",'
+    FOOTER_RULE, DIRECTION_RULE,
+    'JSON: {"direction":"precision"|"editorial"|"cinematic",'
+    + '"footer":"plain"|"index","ground":"dark"|"light",'
     + '"accent":"#hex of the palette",'
     + `"scene":one of ${SCENES.join('|')} (the 3D world behind the home `
     + 'hero),"css":"site-wide CSS, at most 4000 characters, that gives '
@@ -103,6 +105,8 @@ export function systemFaults(s) {
     SCENES.join(', ')}`);
   if (s.ground && !['dark', 'light'].includes(s.ground)) out.push(
     'ground: dark or light');
+  if (s.direction && !DIRECTIONS.includes(s.direction)) out.push(
+    `direction: one of ${DIRECTIONS.join(', ')}`);
   if (s.footer && !FOOTERS.includes(s.footer)) out.push(
     `footer: ${FOOTERS.join(' or ')}`);
   return out;

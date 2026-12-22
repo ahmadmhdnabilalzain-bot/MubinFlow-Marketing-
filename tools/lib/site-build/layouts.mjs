@@ -72,9 +72,14 @@ const plain = (nodes) => `<div class="words">${of(nodes, 'p', 'h3')
   .map((n) => tagOf(n)).join('\n')}\n${list(nodes)}</div>`;
 
 /** One section. `p`: { layout, html, screen, acts, accent, flip, n, lang,
- * filed }. */
+ * filed, direction, forms }. */
 export function section(nodes, p) {
-  if (BLOCKS[p.layout]) return blockSection(p.layout, nodes, p);
+  if (BLOCKS[p.layout]) {
+    // words the block cannot hold are set as prose, never dropped
+    if (!blockFits(p.layout, nodes, p)) return section(nodes, { ...p,
+      layout: 'prose' });
+    return blockSection(p.layout, nodes, p);
+  }
   if (p.html && nodes[0].k === 'h2') {
     return `<section class="sec own" id="s${p.n}">\n<div class="wrap">\n${
       fillSlots(p.html, nodes, { figure: figure(p.screen, nodes[0].t),

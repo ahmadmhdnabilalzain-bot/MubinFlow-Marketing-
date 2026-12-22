@@ -52,7 +52,7 @@ test('an order reaches every block, in English and Arabic', async () => {
     const file = path.join(r.out, lang, 'index.html');
     const html = fs.readFileSync(file, 'utf8');
     for (const id of IDS) {
-      assert.match(html, new RegExp(`class="sec blk blk-${id}"`), id);
+      assert.match(html, new RegExp(`class="sec blk blk-${id} bk-c-`), id);
     }
     assert.match(html, lang === 'ar' ? /dir="rtl"/ : /dir="ltr"/);
     assert.deepEqual(scanText(`${lang}/index.html`, html)

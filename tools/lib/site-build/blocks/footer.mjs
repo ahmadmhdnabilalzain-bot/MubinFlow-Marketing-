@@ -13,7 +13,8 @@ export const FOOTER_RULE = '"footer": "index" (the pages set large and the '
 export function indexFooter(p) {
   const links = p.links.map((l) => `<a href="${l.href}"${l.attrs ?? ''}>`
     + `<span>${esc(l.label)}</span><i aria-hidden="true"></i></a>`);
-  return '<footer class="foot bk-foot"><div class="wrap">\n'
+  return `<footer class="foot bk-foot bk-c-${p.direction ?? 'precision'}">`
+    + '<div class="wrap">\n'
     + `<nav class="bk-index">\n${links.join('\n')}\n</nav>\n${p.extra}\n`
     + `</div>\n<p class="bk-name" aria-hidden="true" style="--n:${
       Math.max(4, [...p.brand].length)}"><bdi>${esc(p.brand)

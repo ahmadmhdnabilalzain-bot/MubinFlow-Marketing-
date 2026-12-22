@@ -8,15 +8,34 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const DAY = /^\d{4}-\d\d-\d\d$/;
 const both = (v) => Boolean(v?.en && v?.ar);
 
-const read = (ref, load) => (ref?.file ? load(ref.file) : null);
+const read = (ref, load) => {
+  try {
+    return ref?.file ? load(ref.file) : null;
+  } catch {
+    // a record that cannot be read is not on file
+    return null;
+  }
+};
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
+/** A real day that has come. */
+const past = (d) => DAY.test(d ?? '') && !Number.isNaN(Date.parse(d))
+  && new Date(d).toISOString().startsWith(d) && Date.parse(d) <= Date.now();
+
 const quoteOk = (q) => both(q.quote) && both(q.name) && Boolean(q.source)
-  && DAY.test(q.consentedOn ?? '');
+  && past(q.consentedOn);
+
+/** Words filed in one language only would vanish from the other page. */
+const paired = (v) => v === undefined || both(v);
+const points = (v) => v === undefined || (Array.isArray(v.en)
+  && Array.isArray(v.ar) && v.en.length === v.ar.length);
+
+const planOk = (x) => both(x.name) && Number.isFinite(x.amount)
+  && x.amount >= 0 && paired(x.per) && points(x.points);
 
 function pricesOf(p) {
   const ok = p?.currency === 'AED' && p.source && list(p.plans).length
-    && p.plans.every((x) => both(x.name) && Number.isFinite(x.amount));
+    && p.plans.every(planOk) && paired(p.note);
   return ok ? p : null;
 }
 

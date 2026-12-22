@@ -38,8 +38,13 @@ export function siteFiles(order, concept, deps) {
     === path.basename(f));
   return [...(mark ? [mark] : []), ...screens,
     ...filed.filter((f) => !same(f)),
-    ...pictures(order, 'website-visuals')];
+    ...pictures(order, 'website-visuals'), ...modelOf(order)];
 }
+
+/** The order's own 3D model of its product, when one is filed: the
+ * "object" block turns it. */
+const modelOf = (order) => [order.productModel?.file].filter((f) => f
+  && /\.glb$/i.test(f) && fs.existsSync(f));
 
 const sharp = createRequire(new URL('../../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');

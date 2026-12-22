@@ -1,0 +1,8 @@
+/* cinematic: the featured plan stands forward of the others */
+.blk-pricing .bk-plans{gap:1rem;perspective:1600px;align-items:center}
+.blk-pricing .bk-plan{border:0;background:var(--raised);
+border-radius:var(--bk-r)}
+.blk-pricing .bk-on{background:var(--accent);color:var(--accent-ink);
+padding-block:clamp(3rem,6vw,5rem);
+box-shadow:0 50px 90px -30px color-mix(in srgb,var(--accent) 55%,#000)}
+.blk-pricing .bk-on :is(h3,.bk-price,.bk-per,li){color:var(--accent-ink)}

@@ -1,0 +1,21 @@
+/* editorial: two words set huge as the switch; the list on a card that
+   laps over a full picture */
+.blk-switch .bk-switch{justify-content:flex-start;gap:0 2.5rem}
+.blk-switch label{min-width:0;padding:0;background:none;border:0;
+border-radius:0;font-size:clamp(3rem,8vw,7rem);
+color:var(--muted);border-block-end:6px solid transparent}
+.blk-switch input:checked+label{background:none;color:var(--ink);
+border-radius:0;border-block-end-color:var(--accent)}
+.blk-switch .bk-panels>div{background:none;overflow:visible;border-radius:0}
+.blk-switch .bk-pic{border-radius:var(--bk-r);aspect-ratio:4/3}
+.blk-switch ul{background:var(--raised);border-radius:var(--bk-r);
+margin-block-start:-3rem;margin-inline:1rem;position:relative;
+box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
+@media(min-width:56rem){
+.blk-switch .bk-panels>div{grid-template-columns:repeat(12,minmax(0,1fr));
+align-items:center;min-height:0}
+.blk-switch .bk-pic{grid-column:1/10;grid-row:1;aspect-ratio:16/11;
+min-height:36rem}
+.blk-switch ul{grid-column:7/13;grid-row:1;margin:0;align-self:end;
+margin-block-end:-2.5rem}
+.blk-switch .bk-panels{margin-block-end:2.5rem}}

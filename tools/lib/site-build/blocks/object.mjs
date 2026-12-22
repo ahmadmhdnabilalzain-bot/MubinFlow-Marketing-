@@ -2,7 +2,7 @@
 // the frames behind it, turning to face the visitor as it arrives.
 // Without scroll timelines, or with less motion asked for, it stands
 // still.
-import { esc } from '../html.mjs';
+import { esc, mount } from '../html.mjs';
 import { many, opens, text } from './schema.mjs';
 import { head, img, listOf, opening } from './parts.mjs';
 
@@ -26,10 +26,18 @@ export default {
   html(d, p) {
     const facts = d.facts.length ? `\n<ul class="bk-facts">\n${d.facts
       .map((f) => `<li>${esc(f)}</li>`).join('\n')}\n</ul>` : '';
-    return `${head(d)}\n<figure class="bk-space">\n<div class="bk-solid">\n`
-      + '<i class="bk-ghost" aria-hidden="true"></i>\n<i class="bk-ghost '
-      + 'bk-far" aria-hidden="true"></i>\n<i class="bk-edge" '
-      + 'aria-hidden="true"></i>\n<i class="bk-base" aria-hidden="true">'
-      + `</i>\n${img(p.screen, d.title)}\n</div>\n</figure>${facts}`;
+    return `${head(d)}\n${p.model ? turning(d, p) : tilted(d, p)}${facts}`;
   },
 };
+
+/** The filed model, turned by the page's viewer block; its poster is the
+ * product's picture, so the page reads whole without it. */
+const turning = (d, p) => '<figure class="bk-model">\n' + mount('ar-viewer',
+  { src: p.model, poster: p.screen.src, alt: d.title, lang: p.lang ?? 'en' },
+  img(p.screen, d.title), 'bk-view') + '\n</figure>';
+
+const tilted = (d, p) => '<figure class="bk-space">\n<div class="bk-solid">'
+  + '\n<i class="bk-ghost" aria-hidden="true"></i>\n<i class="bk-ghost '
+  + 'bk-far" aria-hidden="true"></i>\n<i class="bk-edge" '
+  + 'aria-hidden="true"></i>\n<i class="bk-base" aria-hidden="true">'
+  + `</i>\n${img(p.screen, d.title)}\n</div>\n</figure>`;

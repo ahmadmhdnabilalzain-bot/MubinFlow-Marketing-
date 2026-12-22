@@ -1,38 +1,52 @@
-.blk-switch .bk-switch{display:flex;flex-wrap:wrap;gap:8px}
-.blk-switch .bk-opt{position:relative;flex:1;display:grid}
-.blk-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;
-opacity:0;cursor:pointer;z-index:1}
-.blk-switch label{min-height:56px;display:flex;align-items:center;
-padding:.5rem clamp(1.25rem,3vw,2.5rem);font-weight:600;
-font-size:clamp(1.1rem,2vw,1.5rem);border-block-end:3px solid var(--line);
-justify-content:center;color:var(--muted);text-align:center}
-.blk-switch input:checked+label{color:var(--ink);border-color:var(--accent)}
+/* precision: a segmented control over one stage, object beside the list */
+.blk-switch .bk-switch{display:flex;flex-wrap:wrap;justify-content:center;
+gap:0;position:relative}
+.blk-switch input{position:absolute;width:44px;height:44px;margin:0;opacity:0;
+pointer-events:none}
+.blk-switch label{min-height:60px;min-width:10rem;display:flex;
+align-items:center;justify-content:center;cursor:pointer;font-weight:600;
+padding:.5rem clamp(1.5rem,4vw,3.5rem);color:var(--muted);
+background:var(--raised);font-size:clamp(1.15rem,2vw,1.5rem);
+margin-block-end:1.5rem;border:4px solid var(--raised)}
+.blk-switch .bk-l0{border-start-start-radius:99px;
+border-end-start-radius:99px}
+.blk-switch .bk-l1{border-start-end-radius:99px;border-end-end-radius:99px}
+.blk-switch input:checked+label{color:var(--accent-ink);
+background:var(--accent);border-radius:99px}
 .blk-switch input:focus-visible+label{outline:3px solid var(--ink);
-outline-offset:-3px}
-.blk-switch .bk-panels{display:grid;width:100%;margin-block-start:1.5rem}
-.blk-switch ul{grid-area:1/1;visibility:hidden;border-radius:var(--bk-r);
-padding:var(--pad);display:grid;align-content:start}
-.blk-switch li{position:relative;padding-block:1.5rem;
-padding-inline-start:3rem;font-size:clamp(1.3rem,2.8vw,2.25rem)}
+outline-offset:3px}
+.blk-switch .bk-panels{display:grid;width:100%}
+.blk-switch .bk-panels>div{grid-area:1/1;visibility:hidden;display:grid;
+border-radius:var(--bk-r);overflow:hidden;background:var(--raised)}
+.blk-switch .bk-pic{display:block;overflow:hidden;min-height:16rem}
+.blk-switch .bk-pic img{width:100%;height:100%;object-fit:cover}
+.blk-switch ul{padding:var(--pad);align-self:center}
+.blk-switch li{position:relative;padding-block:1.4rem;
+padding-inline-start:2.75rem;font-size:clamp(1.35rem,2.6vw,2.25rem);
+font-weight:600;color:var(--ink)}
 html[lang=en] .blk-switch li{line-height:1.35}
 .blk-switch li+li{border-block-start:1px solid var(--line)}
 .blk-switch li::before{content:"";position:absolute;inset-inline-start:0;
-inset-block-start:2.4rem;width:1.5rem;height:3px;background:currentColor}
-.blk-switch .bk-p0{border:2px dashed var(--line);color:var(--muted)}
-.blk-switch .bk-p1{background:var(--raised)}
-.blk-switch .bk-p1 li::before{background:var(--accent);height:1.5rem;
-width:.75rem;background:none;border:solid var(--accent);
-border-width:0 4px 4px 0;transform:rotate(45deg);
-inset-block-start:1.85rem;inset-inline-start:.4rem}
-.blk-switch span:nth-of-type(1):has(input:checked)~.bk-panels
-.bk-p0,
-.blk-switch span:nth-of-type(2):has(input:checked)~.bk-panels
-.bk-p1{
+inset-block-start:2.3rem;width:1.4rem;height:3px;background:currentColor}
+.blk-switch .bk-p0 img{filter:grayscale(1) contrast(.85)}
+.blk-switch .bk-p0 li{color:var(--muted);font-weight:500}
+.blk-switch .bk-p1 li::before{background:none;width:.7rem;height:1.3rem;
+border:solid var(--accent);border-width:0 4px 4px 0;
+transform:rotate(45deg);inset-block-start:1.75rem;inset-inline-start:.35rem}
+.blk-switch input:nth-of-type(1):checked~.bk-panels .bk-p0,
+.blk-switch input:nth-of-type(2):checked~.bk-panels .bk-p1{
 visibility:visible}
+@media(min-width:56rem){
+.blk-switch .bk-panels>div{grid-template-columns:7fr 5fr;min-height:34rem}
+.blk-switch ul{padding-inline:clamp(2rem,4vw,4rem)}}
 @media(prefers-reduced-motion:no-preference){
-.blk-switch ul{transform:translateY(1.5rem) scale(.98);
-transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s}
-.blk-switch span:nth-of-type(1):has(input:checked)~.bk-panels
-.bk-p0,
-.blk-switch span:nth-of-type(2):has(input:checked)~.bk-panels
-.bk-p1{transform:none}}
+.blk-switch .bk-panels>div{transition:visibility .4s}
+.blk-switch .bk-pic img{transform:scale(1.3) rotate(calc(var(--dir) * 5deg));
+transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .4s}
+.blk-switch li{transform:translateY(1.25rem);
+transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.blk-switch li+li{transition-delay:.08s}
+.blk-switch li+li+li{transition-delay:.16s}
+.blk-switch input:nth-of-type(1):checked~.bk-panels .bk-p0 :is(img,li),
+.blk-switch input:nth-of-type(2):checked~.bk-panels .bk-p1 :is(img,li){
+transform:none}}

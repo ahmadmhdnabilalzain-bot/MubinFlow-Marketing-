@@ -1,0 +1,12 @@
+/* cinematic: the picture holds the top of the screen at full width, the
+   chapters run in a row beneath it */
+.blk-story h3{font-size:clamp(2rem,3.4vw,3rem)}
+.blk-story .bk-slab{aspect-ratio:21/10;border:0}
+@media(min-width:60rem){
+.blk-story .bk-story:not(.bk-bare){display:block}
+.blk-story .bk-story:not(.bk-bare) .bk-pin{position:static;height:auto;
+padding:0}
+.blk-story .bk-story:not(.bk-bare) .bk-chapters{display:grid;gap:3rem;
+grid-template-columns:repeat(3,1fr)}
+.blk-story .bk-story:not(.bk-bare) li{min-height:0;display:block;
+padding-block:2rem;border-block-start:3px solid var(--accent)}}

@@ -1,25 +1,31 @@
-.blk-figures .bk-rows{border-block-start:2px solid var(--ink)}
-.blk-figures li{display:grid;gap:.25rem 3rem;
-border-block-end:1px solid var(--line);padding-block:clamp(1.5rem,4vw,3rem)}
-.blk-figures .bk-num{font-weight:600;
-font-size:clamp(4.75rem,13vw,10rem);font-variant-numeric:tabular-nums}
+/* precision: a board of tiles, each number colossal under its object */
+.blk-figures .bk-rows{display:grid;gap:.75rem}
+.blk-figures li{display:flex;flex-direction:column;overflow:hidden;
+background:var(--raised);border-radius:var(--bk-r)}
+.blk-figures .bk-pic{display:block;overflow:hidden;aspect-ratio:16/9}
+.blk-figures .bk-pic img{width:100%;height:100%;object-fit:cover}
+.blk-figures .bk-num{font-weight:600;font-size:clamp(5rem,12vw,10rem);
+font-variant-numeric:tabular-nums;padding-inline:var(--pad);
+margin-block-start:-.35em;position:relative;color:var(--ink)}
 html[lang=en] .blk-figures .bk-num{letter-spacing:-.05em;line-height:.95}
 .blk-figures li:first-child .bk-num{color:var(--accent-text)}
-.blk-figures .bk-label{font-size:clamp(1.2rem,2.2vw,1.9rem);
-line-height:1.35;max-width:24ch;text-wrap:balance}
-.blk-figures .bk-track{display:block;height:6px;background:var(--raised);
-overflow:hidden;grid-column:1/-1;margin-block-start:1rem}
+.blk-figures .bk-label{font-size:clamp(1.25rem,2.2vw,1.8rem);
+line-height:1.35;max-width:22ch;padding:.5rem var(--pad) var(--pad);
+text-wrap:balance}
+.blk-figures .bk-track{display:block;height:8px;background:var(--line);
+margin-block-start:auto}
 .blk-figures .bk-track i{display:block;height:100%;background:var(--accent);
 transform-origin:calc(50% - var(--dir) * 50%) 50%;
 transform:scaleX(var(--v))}
-@media(min-width:56rem){
-.blk-figures li{grid-template-columns:7fr 5fr;align-items:end}
-.blk-figures .bk-label{padding-block-end:.6rem}}
+@media(min-width:48rem){.blk-figures .bk-rows{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
 .blk-figures .bk-track i{animation:bk-grow both ease-out;
-animation-timeline:view();animation-range:entry 20% cover 45%}
+animation-timeline:view();animation-range:entry 30% cover 50%}
 .blk-figures .bk-num{animation:bk-lift both ease-out;
-animation-timeline:view();animation-range:entry 0% entry 90%}}}
+animation-timeline:view();animation-range:entry 0% cover 35%}
+.blk-figures .bk-pic img{animation:bk-zoom both linear;
+animation-timeline:view();animation-range:entry 0% cover 60%}}}
 @keyframes bk-grow{from{transform:scaleX(0)}}
-@keyframes bk-lift{from{transform:translateY(.25em)}}
+@keyframes bk-lift{from{transform:translateY(.4em)}}
+@keyframes bk-zoom{from{transform:scale(1.3)}}

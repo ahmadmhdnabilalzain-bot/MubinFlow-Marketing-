@@ -13,10 +13,12 @@ import { BLOCKS } from '../lib/site-build/blocks/index.mjs';
 const args = process.argv.slice(2);
 const flag = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const given = args[0] && !args[0].startsWith('--') ? args[0] : null;
-const ids = given?.split(',') ?? Object.keys(BLOCKS);
+const ids = given?.split(',') ?? [...Object.keys(BLOCKS), 'footer'];
 const look = flag('--look') ?? 'sand';
+const dir3 = flag('--dir')
+  ?? (look === 'night' ? 'cinematic' : 'precision');
 const widths = (flag('--widths') ?? '390,1440').split(',').map(Number);
-const out = path.resolve('lab/w-blocks');
+const out = path.resolve(flag('--out') ?? 'lab/w-blocks');
 fs.mkdirSync(out, { recursive: true });
 
 const WATCH = `window.__l=0;window.__c=0;new PerformanceObserver((l)=>{for(
@@ -34,7 +36,7 @@ async function framesOf(page, id, lang, w) {
     await page.evaluate((y) => scrollTo(0, y), at[0] + at[1] * f - 300);
     await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(out,
-      `${id}-${look}-${lang}-${w}-frame${i + 1}.jpg`), type: 'jpeg',
+      `${id}-${dir3}-${lang}-${w}-frame${i + 1}.jpg`), type: 'jpeg',
     quality: 70 });
   }
 }
@@ -42,7 +44,8 @@ async function framesOf(page, id, lang, w) {
 const report = [];
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shoot-'));
 const built = await buildBlocks(dir, { look,
-  ids: ids.filter((i) => i !== 'footer'),
+  ids: ids.filter((i) => i !== 'footer'), direction: dir3, harden: true,
+  formSize: { w: 720, h: 540 }, system: { footer: 'index' }, pages: true,
   ...JSON.parse(flag('--extra') ?? '{}') });
 if (!built.ok) throw new Error(JSON.stringify(built.faults));
 const server = await serve(built.out);
@@ -57,6 +60,11 @@ for (const lang of ['en', 'ar']) {
     await page.goto(`${server.origin}/${lang}/index.html`,
       { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
+    // a picture is fetched when scrolled near: fetch them all first
+    await page.evaluate(() => Promise.all([...document.images].map((i) => {
+      i.loading = 'eager';
+      return i.decode().catch(() => {});
+    })));
     await page.waitForTimeout(500);
     const facts = await page.evaluate(() => ({ lcp: Math.round(window.__l),
       cls: Math.round(window.__c * 1000) / 1000,
@@ -66,7 +74,7 @@ for (const lang of ['en', 'ar']) {
       const el = await page.$(id === 'footer' ? '.bk-foot' : `.blk-${id}`);
       if (el && frames) await framesOf(page, id, lang, w);
       else if (el) await el.screenshot({ path: path.join(out,
-        `${id}-${look}-${lang}-${w}.jpg`), type: 'jpeg', quality: 72 });
+        `${id}-${dir3}-${lang}-${w}.jpg`), type: 'jpeg', quality: 72 });
     }
     await ctx.close();
   }
