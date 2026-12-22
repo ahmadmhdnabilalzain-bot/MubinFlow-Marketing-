@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { guardFaults } from './lib/site-guard.mjs';
+import { contentOf } from './lib/site-client.mjs';
 
 const ORDER = 'jobs/mubinflow-ae-site/order.json';
 const refused = (cut) => {
@@ -41,3 +42,16 @@ hole('a reply time on the screen', (s) => {
 hole('the screen headline differs from the page', (s) => {
   s.headline.ar = 'شاهد أنظمة أعمال متكاملة مبنية للعمل الذي تؤديه.'; },
 /headline: ar/);
+
+test('the client reads the first screen before approving it', () => {
+  const { body } = JSON.parse(fs.readFileSync(
+    'lab/w-site-docs/samples/website-copy.json', 'utf8'));
+  const [first] = contentOf('website-copy', body).pages;
+  assert.equal(first.heading, 'First screen');
+  const s = body.firstScreen;
+  for (const line of [s.headline, s.lead, s.demoLabel, s.menu[1],
+    s.actions[0].label]) {
+    assert.ok(first.english.includes(line.en), line.en);
+    assert.ok(first.arabic.includes(line.ar), line.ar);
+  }
+});
