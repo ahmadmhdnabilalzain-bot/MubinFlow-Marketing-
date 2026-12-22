@@ -5,7 +5,10 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-59 commits touched the pool's map, scope, cards or door in the last day:
+16 commits touched the pool's map, scope, cards or door in the last day:
+- Ingest the five pool files the 4za edits changed
+- Regenerate the derived files after the four joins
+- Handover at 13:36Z; pool and register follow the joins
 - Pool and generated files brought up to the merged tree; two long lines
 - No length of a title or description stops a site (4za); a legal page's
   Arabic title and the maker's name are read right
@@ -17,12 +20,8 @@ token is counted as four characters unless a line says it was measured.
 - Reds of the package suites: KTX2 note, Resolve replay, screenshots
 - Regenerate and ingest what the joined branches left behind
 - All five social links on the owner's site order (4yw)
-- LEDGER 4yv: the owner's yes; host settings on the order, one social order
-  lifted
-- LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
-- 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 460 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 464 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
