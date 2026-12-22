@@ -27,7 +27,8 @@ test('audience, pain, offer and proof each carry their source', () => {
     assert.ok(f[k].length, k);
     assert.ok(f[k].every((x) => x.say && x.source), k);
   }
-  assert.match(f.offers.map((x) => x.say).join(), /everything a company's /);
+  assert.match(f.offers.map((x) => x.say).join(),
+    /Insurance Brokers covers everything an insurance brokerage needs/);
   assert.ok(f.proof.some((x) => /real screen/.test(x.say)));
   // the old site's copy (other sectors, coming soon) is not a source
   assert.doesNotMatch(JSON.stringify(f), /source\.js|AI specialists/);

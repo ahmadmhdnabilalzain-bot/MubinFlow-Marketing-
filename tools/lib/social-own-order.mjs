@@ -7,6 +7,7 @@
 import './ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { productsIn } from './one-product.mjs';
 import { ownBrand, ownScreens } from './social-own-brand.mjs';
 import { fullName, pageFacts, setOf } from './social-own-products.mjs';
 
@@ -83,16 +84,15 @@ export function ownFacts(facts, body) {
       source: s.file }))] };
 }
 
-const NAMES = /MubinFlow - [A-Z][A-Za-z ]*[a-z]/g;
-const ours = (line) => (line.match(NAMES) ?? [])
-  .every((n) => n.startsWith(OWN.business));
+/** True of a rule that names no product of ours but this set's own. */
+const ours = (rule, name) => productsIn(rule).every((n) => n === name);
 
 /** The signed brief read for one product alone (4yy): our other
  * products are taken out of what the social seats are told. */
 export function oneProduct(read, name = OWN.business) {
   return { ...read, sector: String(read.sector ?? '').split(':')[0],
-    claimRules: [...(read.claimRules ?? []).filter(ours),
-      `Every piece of this set is about ${name}: no other product of `
+    claimRules: [...(read.claimRules ?? []).filter((r) => ours(r, name)),
+      `Every piece of this set is about ${name} alone: no other product of `
       + 'ours is named, shown or hinted at'] };
 }
 

@@ -57,8 +57,8 @@ function pageOf(b, c) {
   const englishOnly = legal && c.englishOnly === true;
   const parse = legal ? parseLegal : parseCopy;
   const en = parse(c.english, c.heading);
-  // a legal page's browser title ends in the maker's name, its heading
-  // does not: "شروط الاستخدام | Company"
+  // a legal page's browser title ends in the maker's name ("Terms |
+  // Company"), its heading does not
   const said = legal ? c.seo?.titleAr?.split(/\s+\|\s+/)[0]
     : c.seo?.titleAr;
   const ar = englishOnly ? en : parse(c.arabic, said);

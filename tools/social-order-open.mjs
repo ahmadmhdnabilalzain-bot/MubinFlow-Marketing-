@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Opens our own social order (four named pieces, one at a time) from the
+// Opens our own social order (three named pieces, one at a time) from the
 // signed documents. Spends nothing and makes nothing.
 //   node --import tsx tools/social-order-open.mjs [records-folder]
 import path from 'node:path';
