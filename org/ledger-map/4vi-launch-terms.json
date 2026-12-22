@@ -523,11 +523,10 @@
  {
   "id": "4xj",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "own-site review is live, owner-judged (4xe)"
+   "tools/site-owner-rules.test.mjs"
+  ]
  },
  {
   "id": "4xk",
