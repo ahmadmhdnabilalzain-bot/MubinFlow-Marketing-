@@ -24,3 +24,15 @@ test('an unknown Flux or size falls to no-row, never 3.1\'s price', () => {
     assert.equal(got.micros, null, p);
   }
 });
+
+test('Nano Banana 3 is priced by the size asked', () => {
+  const at = (resolution, n = 1) => call('google/nano-banana-3',
+    { num_images: n, ...(resolution ? { resolution } : {}) });
+  for (const [size, tokens] of [[undefined, 1120], ['1K', 1120],
+    ['2K', 1680], ['4K', 3780], ['8K', 11340]]) {
+    assert.equal(at(size).units.images, tokens, String(size));
+    assert.ok(Math.abs(at(size).micros - tokens * 35.294) < 1, size);
+  }
+  assert.equal(at('2K', 2).units.images, 3360);
+  assert.equal(at('16K').basis, 'no-row');
+});

@@ -267,9 +267,13 @@ function falVoiceEstimate(r, model) {
     rows: [row], basis: "estimate" };
 }
 
+// image tokens of one Nano Banana 3 picture by size, read 2026-12-22 at
+// https://fal.ai/models/google/nano-banana-3 (the price row's note)
+const NB3_TOKENS = { "1K": 1120, "2K": 1680, "4K": 3780, "8K": 11340 };
+
 /** A fal call: the endpoint names the model; film is by the second
- * (Happy Wan at the body's tier, 1080p if none), a picture by its 1K
- * image tokens and the number asked. */
+ * (Happy Wan at the body's tier, 1080p if none), a picture by the
+ * image tokens of the size asked and the number asked. */
 function falEstimate(r, model) {
   const j = r.json ?? {};
   if (/speech-to-text/.test(model)) {
@@ -299,7 +303,10 @@ function falEstimate(r, model) {
   }
   if (/^google\/nano-banana-3/.test(model)) {
     const row = "fal/google/nano-banana-3:out-image";
-    const n = (Number(j.num_images) || 1) * 1120;
+    const each = NB3_TOKENS[j.resolution ?? "1K"];
+    if (!each || !priceRow(row)) return { micros: null, units: {},
+      rows: [], basis: "no-row" };
+    const n = (Number(j.num_images) || 1) * each;
     return { micros: priceRow(row).micros * n, units: { images: n },
       rows: [row], basis: "estimate" };
   }
