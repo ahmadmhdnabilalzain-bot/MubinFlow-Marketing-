@@ -36,10 +36,16 @@
    "name": "mubinflow-ae-site",
    "role": "owner",
    "date": "2026-12-22",
-   "proof": "typed \"yes\" at 2026-12-22T04:53:06.456+04:00 through the signoff command"
+   "proof": "typed \"yes\" at 2026-12-22T04:56:35.480+04:00 through the signoff command"
   },
   "openItems": [],
-  "handOff": [],
+  "handOff": [
+   {
+    "to": "web-developer",
+    "next": "Build each page from these words, unchanged, in both languages.",
+    "by": "2026-12-22"
+   }
+  ],
   "ledger": []
  },
  "body": {
