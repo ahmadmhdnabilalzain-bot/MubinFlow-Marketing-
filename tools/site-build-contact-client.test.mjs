@@ -21,7 +21,7 @@ function page(answers) {
     addEventListener: (k, fn) => { on[k] = fn; } };
   vm.runInNewContext(code, { document: { querySelector: () => form },
     location: { search: '' }, URLSearchParams, Date, Math, Object,
-    String, FormData: class { *[Symbol.iterator]() {} },
+    String, performance, FormData: class { *[Symbol.iterator]() {} },
     fetch: async (_url, o) => {
       sent.push(Object.fromEntries(o.body));
       const [ok, code] = answers[sent.length - 1];
@@ -31,10 +31,12 @@ function page(answers) {
   return { sent, press };
 }
 
-test('a tick the browser kept still carries its time', async () => {
+test('a send carries how long it took, never a clock time', async () => {
   const p = page([[true]]);
   await p.press();
-  assert.match(p.sent[0].consentAt, /^\d+$/);
+  assert.match(p.sent[0].filledMs, /^\d+$/);
+  assert.equal(p.sent[0].openedAt, undefined);
+  assert.equal(p.sent[0].consentAt, undefined);
 });
 
 test('after a held send the next one is a new send', async () => {

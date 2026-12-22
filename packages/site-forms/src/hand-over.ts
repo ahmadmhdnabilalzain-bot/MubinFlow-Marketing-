@@ -45,7 +45,7 @@ function noteFor(spec: FormSpec, s: Submission, at: number,
     text: ["A visitor sent this enquiry.", "", ...line("Name", s.name),
       ...line("Email", s.email), ...line("Phone", s.phone),
       ...line("Message", s.message), "",
-      `Consent ticked at ${new Date(at).toISOString()} (page clock); `
+      `Consent ticked at ${new Date(at).toISOString()}; `
       + `received ${now}.`, `The line they agreed to: `
       + consentLine(spec, s.lang), "", "Stop these notices: "
       + "{unsubscribe}"].join("\n") };

@@ -35436,11 +35436,12 @@
   },
   {
    "id": "packages/site-deploy/src/adapters/cloudflare-form.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "* was left unset refuses them instead of losing them. */ ⏎ ",
-    "* address is never in the build or a page. */"
+    "/** The visitor's clock never counts: the page says only ",
+    "how long the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35626,7 +35627,7 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",

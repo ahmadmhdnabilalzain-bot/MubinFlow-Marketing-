@@ -5,8 +5,8 @@
 import { d1Store } from "../d1-count";
 import { createCounter, type Events, type Values } from "../site-count";
 import { plain, readPost, split } from "../site-post";
-import { limited, runHeld, takeForm, type Env, type FormConfig,
-  type MailOf } from "./cloudflare-form";
+import { formReady, limited, runHeld, takeForm, type Env,
+  type FormConfig, type MailOf } from "./cloudflare-form";
 
 export type { Env } from "./cloudflare-form";
 export type SiteWorkerConfig = {
@@ -56,6 +56,12 @@ export function createSiteWorker(config: SiteWorkerConfig,
     return json(answer);
   }
   async function click(req: Request, env: Env): Promise<Response> {
+    if (env.STAGE !== "preview" && !env.LIMIT) {
+      return json({ ok: false, code: "not-connected" }, 503);
+    }
+    if (await limited(req, env, "click:")) {
+      return json({ ok: false, code: "rate-limited" }, 429);
+    }
     const { event = "", language = "", sendId } = await readPost(req);
     if (!named(CLICKED).includes(event)
       || (sendId && !plain(sendId))) return json({ ok: false }, 422);
@@ -70,6 +76,10 @@ export function createSiteWorker(config: SiteWorkerConfig,
       const is = url.pathname === `/api/forms/${config.form.id}` ? form
         : url.pathname === "/api/count" ? click : undefined;
       if (!is) return json({ ok: false }, 404);
+      // the go-live test request: reads only
+      if (is === form && req.method === "GET") {
+        return json(await formReady(env, mailOf));
+      }
       if (req.method !== "POST") return json({ ok: false }, 405);
       const from = req.headers.get("origin");
       if (from && from !== url.origin) return json({ ok: false }, 403);

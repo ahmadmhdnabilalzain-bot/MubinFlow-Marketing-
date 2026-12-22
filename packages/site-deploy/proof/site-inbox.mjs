@@ -27,8 +27,7 @@ const send = (mf, ip = '203.0.113.7') => mf.dispatchFetch(
   body: new URLSearchParams({ formId: 'contact', lang: 'en',
     submissionId: `proof-inbox-${(n += 1)}`, name: 'TEST person',
     email: 'test@demo.example', message: 'TEST enquiry', consent: 'on',
-    openedAt: String(Date.now() - 60_000),
-    consentAt: String(Date.now() - 5_000) }).toString() });
+    filledMs: '60000' }).toString() });
 const held = async (mf) => (await mf.dispatchFetch(`${BASE}/__held`)).json();
 
 async function world(o) {
@@ -57,6 +56,13 @@ check('delivered', r.status === 200, `${r.status} ${await r.text()}`
 check('to the address from the setting',
   up.mail.sent.join() === 'inbox@demo.example', up.mail.sent.join());
 check('no held copy once delivered', (await held(up.mf)).length === 0);
+const ready = async () => (await up.mf.dispatchFetch(
+  `${BASE}/api/forms/contact`)).json();
+check('go-live test: not ready before the hourly run',
+  !(await ready()).ready);
+await (await up.mf.getWorker()).scheduled({});
+const state = await ready();
+check('go-live test: ready after it', state.ready, JSON.stringify(state));
 const codes = [];
 for (let i = 0; i < 4; i += 1) codes.push((await send(up.mf)).status);
 check('the fourth send from one connection is refused',

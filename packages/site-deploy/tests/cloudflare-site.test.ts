@@ -57,7 +57,7 @@ const enquiry = (over: Record<string, string> = {}) => new URLSearchParams({
   formId: "contact", lang: "ar", submissionId: "test-0000-0001",
   name: "TEST", email: "test@demo.example", message: "TEST", website: "",
   product: "marketing", kind: "demo", consent: "yes",
-  openedAt: String(Date.now() - 60_000),
+  openedAt: String(Date.now() - 60_000), filledMs: "60000",
   consentAt: String(Date.now() - 5_000), ...over }).toString();
 const form = (env: Partial<Env>, body = enquiry()) => contact.fetch(
   new Request("https://demo.example/api/forms/contact", { method: "POST",
@@ -109,5 +109,27 @@ describe("abuse and missing settings", () => {
       body: "language=en&event=marketing_start_clicked&sendId="
         + "z".repeat(5_000) });
     expect(res.status).toBe(422);
+  });
+});
+
+describe("clicks and clocks", () => {
+  test("a click is limited like a send, in its own allowance", async () => {
+    const keys: string[] = [];
+    const LIMIT = { limit: async ({ key }: { key: string }) => {
+      keys.push(key); return { success: false }; } };
+    expect((await send("/api/count", { STAGE: "preview", LIMIT })).status)
+      .toBe(429);
+    expect(keys).toEqual(["click:unknown"]);
+    expect((await send("/api/count", { STAGE: "live" })).status).toBe(503);
+  });
+  test("a visitor whose clock is wrong can still send", async () => {
+    const off = String(Date.now() + 3 * 86_400_000);
+    const res = await form({ STAGE: "preview" },
+      enquiry({ openedAt: off, consentAt: off, filledMs: "60000" }));
+    expect(res.status).toBe(200);
+  });
+  test("a send faster than a person types is still refused", async () => {
+    expect((await form({ STAGE: "preview" },
+      enquiry({ filledMs: "200" }))).status).toBe(422);
   });
 });
