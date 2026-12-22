@@ -3,7 +3,6 @@
 // closing. Every word comes from website-copy; nothing here writes one,
 // and no seat plans any of it.
 import { esc, tagOf } from './html.mjs';
-import { ANSWER } from '../signed-screen.mjs';
 import { actionLink } from './stage.mjs';
 import { stageMore } from './stage-more.mjs';
 import { tour } from './stage-tour.mjs';
@@ -39,18 +38,10 @@ export function unseen(text, shown) {
   return from < 0 ? '' : all.slice(from).join(' ');
 }
 
-const counted = (t) => t.split(/\s+/).length;
-// the answer a search quotes under the heading
-const answers = (t) => counted(t) >= ANSWER[0] && counted(t) <= ANSWER[1];
-
-/** The section's paragraphs, what the first screen said left out; the
- * one that can answer the heading leads. */
-function story(own, about, said) {
-  if (!own) return [about];
-  const rest = unseen(own, said);
-  if (rest === own) return [own, about];
-  return (answers(about) ? [about, rest] : [rest, about]).filter(Boolean);
-}
+/** The section's paragraphs: the page's answer paragraph leads, what
+ * the first screen said left out. */
+const story = (own, about, said) =>
+  (own ? [unseen(own, said), about].filter(Boolean) : [about]);
 
 /** The company: the concept's own heading and text, with the page's
  * answer paragraph first, and each product's entry. */

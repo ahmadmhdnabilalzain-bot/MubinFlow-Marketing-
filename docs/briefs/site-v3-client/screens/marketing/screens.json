@@ -38,14 +38,14 @@
     "id": "marketing-content-calendar",
     "file": "marketing-content-calendar.png",
     "title": "Content calendar",
-    "shows": "The month's posts, each with its picture, caption and date.",
+    "shows": "A month of posts: day, time, picture and approval state.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "marketing-approvals",
     "file": "marketing-approvals.png",
-    "title": "A post to approve",
-    "shows": "A post with its picture and caption, waiting for the client.",
+    "title": "Approvals",
+    "shows": "A post waiting: approve in one touch, or comment to say no.",
     "label": "Example: demo with fictional data"
   },
   {
@@ -73,7 +73,7 @@
     "id": "marketing-content-calendar-phone",
     "file": "marketing-content-calendar-phone.png",
     "title": "Content calendar (phone)",
-    "shows": "The month as a calendar of days with a post.",
+    "shows": "The whole month's calendar, as a phone is handed it.",
     "label": "Example: demo with fictional data"
   },
   {
@@ -136,7 +136,7 @@
     "id": "marketing-approvals-phone",
     "file": "marketing-approvals-phone.png",
     "title": "A post to approve (phone)",
-    "shows": "A post with its picture and caption, waiting for the client.",
+    "shows": "A post waiting: approve in one touch, or comment to say no.",
     "label": "Example: demo with fictional data"
   }
 ]
