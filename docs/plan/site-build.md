@@ -141,7 +141,7 @@ stand in for it.
   bindings, creates the tables and sets the hourly job; sending stays off.
   Not done: the database and key store are created by hand, no route puts
   `/api/*` on the site's address, and no launch passes `formServer`.
-- Arabic Brokers page: largest paint just over 2.5 s (Arabic fonts).
+- Arabic Brokers page: largest paint 2.48 s, little margin (six fonts).
 - The Start button on the home page is not counted.
 
 ## Open

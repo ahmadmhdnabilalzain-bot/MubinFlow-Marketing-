@@ -35592,6 +35592,19 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/form-deploy.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// key store must exist already; their ids are facts. ",
+    "Sending is left"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-deploy.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/form.ts",
    "rules": 1,
    "kinds": "website",
