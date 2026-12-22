@@ -125,7 +125,8 @@ describe("production Dockerfile, pinned and unprivileged", () => {
     expect(users.at(-1)).toBe("node");
   });
   it("pins the base image by its digest", () => {
-    expect(body).toMatch(/^FROM node:22-trixie-slim@sha256:[0-9a-f]{64}$/m);
+    expect(body).toMatch(/^ARG NODE=sha256:[0-9a-f]{64}$/m);
+    expect(body).toMatch(/^FROM node:22-trixie-slim@\$\{NODE\}$/m);
   });
   it("takes system packages from one dated snapshot, before the first "
     + "install", () => {

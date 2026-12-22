@@ -8,7 +8,8 @@
 # Debian 13: its Python 3.13 is what the pinned numpy 2.5 needs.
 # Base image by digest, system packages from one dated Debian snapshot,
 # Python packages under full version lists: move them together.
-FROM node:22-trixie-slim@sha256:45721e27b64d8e502e2f73c1662ecc4ec1e21da6c750402cbff7b508b4e42298
+ARG NODE=sha256:45721e27b64d8e502e2f73c1662ecc4ec1e21da6c750402cbff7b508b4e42298
+FROM node:22-trixie-slim@${NODE}
 
 ARG DEBIAN_SNAPSHOT=20261221T000000Z
 RUN S="$DEBIAN_SNAPSHOT" H=http://snapshot.debian.org/archive \
