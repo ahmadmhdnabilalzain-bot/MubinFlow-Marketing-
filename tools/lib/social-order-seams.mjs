@@ -39,6 +39,8 @@ const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 import { inParallel } from './parallel.mjs';
 import { inPiece } from './generation-lift.mjs';
+import { arabicPass } from './social-arabic.mjs';
+import { liveArabicGate } from './social-arabic-live.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { scriptPiece, scriptSeams }
@@ -57,7 +59,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
-  describePicture, filesOf: filesGiven,
+  describePicture, filesOf: filesGiven, arabicGate,
   // may the maker's labelled stand-in pass as a piece? Only a test's
   standIns = pictures !== pictureOrStandIn }) {
   const agents = carryRetrieved(given);
@@ -125,7 +127,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const designOf = (w, r) => r.design
     ?? (w.designSkipped ? { skipped: w.designSkipped } : undefined);
-  const keep = (c, o, id, w) => {
+  const arabic = arabicPass(arabicGate
+    ?? liveArabicGate({ jobsRoot, jobOf }));
+  const keep = async (c, o, id, w) => {
+    // nothing is kept, so nothing is drawn, with ungated Arabic (4me)
+    if (id !== 'winners') await arabic(w, { dir: dir(c, o), id, c, o });
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
   };
@@ -202,7 +208,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
           w, [`motion: the studio refused the render: ${film.error}`],
           await catFor(c, o)))));
-      keep(c, o, id, w);
+      await keep(c, o, id, w);
     }
   };
   const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
@@ -219,7 +225,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') }, fn);
   // a written piece made whole: kept, pictured, filmed
   const whole = async (c, o, w, id, person, take = picture) => {
-    keep(c, o, id, gateCopy(w));
+    await keep(c, o, id, gateCopy(w));
     const r = await take(c, o, id, w, person);
     await samePicture(c, o, id);
     const m = await madeFilm(c, o, id, w, r.bytes);
@@ -292,7 +298,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         const bad = await motionReasons(cur, motion);
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur);
-        keep(c, o, p.id, cur);
+        await keep(c, o, p.id, cur);
         now = await redesign(c, o, p.id, cur, was, now);
         if (isFilm(cur) && !sameMotion(cur, was)) {
           // a render the studio refuses goes back to the writer, as in
@@ -316,7 +322,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         gateCopy(await door('social-repair', 'copywriter', c, o, async () =>
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
             reasons, catalogue))))));
-      keep(c, o, p.id, w);
+      await keep(c, o, p.id, w);
       // a render the studio refuses goes back to the writer (madeFilm)
       const made = isFilm(w) && !sameMotion(w, old)
         ? await madeFilm(c, o, p.id, w) : { w, film: p.film };
@@ -331,7 +337,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         gateCopy(await door('social-revise', 'copywriter', c, o, async () =>
           agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
             request, catalogue))))));
-      keep(c, o, p.id, w);
+      await keep(c, o, p.id, w);
       const fresh = w.picture !== old.picture;
       const again = fresh ? await picture(c, o, p.id, w)
         : { standIn: p.standIn, ...(sameDesign(w, old) ? { files:

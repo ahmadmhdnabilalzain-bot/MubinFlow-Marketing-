@@ -70,8 +70,8 @@ export function scriptFaults(text, w) {
 
 /** A video as its plan only: the script the client approves; nothing
  * is rendered and no picture is paid for. */
-export function scriptPiece(c, o, id, w, keep) {
-  keep(c, o, id, gateCopy(w));
+export async function scriptPiece(c, o, id, w, keep) {
+  await keep(c, o, id, gateCopy(w));
   return { id, kind: w.kind, platform: w.platform, day: w.day,
     caption: w.caption, form: formOfWritten(w),
     ...(w.hashtags ? { hashtags: w.hashtags } : {}),
@@ -89,7 +89,7 @@ export function scriptSeams(k) {
         const pieces = await inParallel(made, PARALLEL, async (w, i) => {
           const id = `p${i + 1}`;
           if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
-          k.keep(c, o, id, gateCopy(w));
+          await k.keep(c, o, id, gateCopy(w));
           const r = await k.picture(c, o, id, w, people[i]);
           await k.samePicture(c, o, id);
           return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
@@ -128,7 +128,7 @@ export function scriptSeams(k) {
           `motion: ${x}`), ...requiredScriptReasons(w.shape, w.adScript)
           .map((x) => `script: ${x}`), ...scriptFaults(text, w)];
         if (why.length) return { ok: false, reasons: why };
-        k.keep(c, o, p.id, w);
+        await k.keep(c, o, p.id, w);
         return { ok: true, script: scriptOf(w) };
       } catch (e) { return { ok: false, reasons: [String(e.message)] }; }
     },

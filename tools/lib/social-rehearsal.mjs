@@ -8,6 +8,7 @@ import path from 'node:path';
 import { OWN, openOwnOrder } from './social-own-order.mjs';
 import { openRun, shape } from './social-run.mjs';
 import { standIns } from './social-rehearsal-standins.mjs';
+import { standInArabic } from './social-arabic.mjs';
 import { execFileSync } from 'node:child_process';
 import { loopWriter, ReviewHeld } from './social-loop.mjs';
 
@@ -26,7 +27,7 @@ async function setup(folder, fakes, say) {
     wiring: { model: 'stand-in', agents: fakes.agents,
       pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => fakes.film, describe: fakes.describe,
-      catalogue: 'CATALOGUE', proof: true } });
+      arabicGate: standInArabic, catalogue: 'CATALOGUE', proof: true } });
   return { ...run, tick: () => { now += MINUTE; return run.tick(); } };
 }
 
@@ -79,6 +80,7 @@ async function drive(run, say) {
 async function report(run, rec, fakes, say) {
   const count = (k) => fakes.log.filter((l) => l.call === k).length;
   const writes = fakes.log.filter((l) => l.call === 'write');
+  say('the Arabic gate is a stand-in here: no Arabic was checked');
   say(`writer was told: goal "${writes[0]?.goals}", `
     + `${writes[0]?.forbidden} forbidden things, `
     + `${writes.at(-1)?.notes} notes on the last piece`);

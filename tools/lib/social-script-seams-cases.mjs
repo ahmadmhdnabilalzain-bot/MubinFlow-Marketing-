@@ -4,6 +4,7 @@
 // screen, script-first (LEDGER 4xa, 4xb). Nothing is spent. Prints one
 // JSON line (the facts the test reads); with PROOF=1 also a timeline.
 //   node --import tsx tools/lib/social-script-seams-cases.mjs
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -58,7 +59,8 @@ const render = async ({ id, dir }) => {
 const glog = [];
 const ports = fakePorts(glog);
 ports.join = async (files, o) => { fs.writeFileSync(o, 'film'); };
-const wired = await socialOrderWiring({ records: recs, model: 'fake',
+const wired = await socialOrderWiring({ arabicGate: standInArabic,
+  records: recs, model: 'fake',
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
   pictures: dry.picture, motion: { refusal: REAL.refusal, render },
   catalogue: 'CATALOGUE', describe: async () => ({ text: 'DESCRIPTION' }),

@@ -1,5 +1,6 @@
 // Runs the cases of tools/social-order-next.test.mjs under tsx: the real
 // wiring and seams, stand-in writer, seats and pictures (no paid call).
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,13 +24,15 @@ const agents = {
         ar: `رغيف ${n} جاهز.` } }]; },
   seat: async () => ({ ok: true }), repair: async (_b, p) => p,
   revise: async (_b, p) => p };
-const { ports } = await socialOrderWiring({ records: memoryRecords(),
+const { ports } = await socialOrderWiring({ arabicGate: standInArabic,
+  records: memoryRecords(),
   model: 'stand-in', base, jobsRoot: path.join(base, 'jobs'), agents,
   catalogue: '', memory: false, pictures: dryAgents().picture,
   briefOf: async () => ({ business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
 // planted: the picture maker could not make a real picture
-const grey = await socialOrderWiring({ records: memoryRecords(),
+const grey = await socialOrderWiring({ arabicGate: standInArabic,
+  records: memoryRecords(),
   model: 'stand-in', base: path.join(base, 'grey'),
   jobsRoot: path.join(base, 'jobs'), agents, catalogue: '', memory: false,
   pictures: async () => ({ bytes: standInPng(64), standIn: true,
@@ -47,7 +50,8 @@ const kept = (id) => fs.existsSync(path.join(base, 'pieces', 'c', 'o',
 const seen = await ports.senior('c', 'o', b.piece);
 // the four-piece order: a video comes as its script, nothing is made
 const dry = dryAgents(), rendered = [];
-const films = await socialOrderWiring({ records: memoryRecords(),
+const films = await socialOrderWiring({ arabicGate: standInArabic,
+  records: memoryRecords(),
   model: 'stand-in', base: path.join(base, 'films'),
   jobsRoot: path.join(base, 'jobs'), agents: dry.agents,
   pictures: dry.picture, motion: { refusal: REAL.refusal,

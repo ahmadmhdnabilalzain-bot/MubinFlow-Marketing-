@@ -6,6 +6,7 @@
 // (recorded pages stand in for Instagram). The form keeps no price (4vf:
 // the order's package names it); the service replies to no one and runs
 // no ad (4uo).
+import { standInArabic } from "../../tools/lib/social-arabic.mjs";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import { recordedSource } from "../../packages/ig-study/src";
 import { NOW, rig } from "../../packages/ig-study/tests/kit";
@@ -119,7 +120,8 @@ export async function useBookBrief(w: World) {
     days.map((day) => ({ ...wrote, day })),
   seat: async () => ({ ok: true }), repair: async (_b: unknown,
     p: object) => p, revise: async (_b: unknown, p: object) => p };
-  w.wiring.social = (await socialOrderWiring({ records: pgRecords(w.db,
+  w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
+  records: pgRecords(w.db,
     w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
   jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
     .ports;

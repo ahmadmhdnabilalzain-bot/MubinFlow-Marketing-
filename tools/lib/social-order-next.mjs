@@ -42,7 +42,7 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   // seeds the writer's brief (traits only)
   const win = await winnersOf(await k.performanceOf?.(c, o),
     { metric: k.metric });
-  if (win) k.keep(c, o, 'winners', win);
+  if (win) await k.keep(c, o, 'winners', win);
   // results read for earlier posts join the client's record
   k.mem.results(c, await k.performanceOf?.(c, o), at.slice(0, 7));
   const { days, forms } = asked(n, at, firstDay, mix, one);

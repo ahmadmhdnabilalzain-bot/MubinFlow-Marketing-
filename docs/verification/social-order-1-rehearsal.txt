@@ -23,6 +23,7 @@ No publisher or social account is configured.
   owner: approve on p4
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:deliver","state":"done"}
   tick 8: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion approved, script approved, 2 file(s) | p4 cinematic approved, script approved, 2 file(s)
+the Arabic gate is a stand-in here: no Arabic was checked
 writer was told: goal "brand awareness", 22 forbidden things, 4 notes on the last piece
 stand-in calls: write 4, repair 0, revise 2, seat 4, picture 4, motion-render 1
 messages to the owner: delivery, done, making, p1/preview/first, p1/revised/final, p1/revising, p2/preview/first, p3/preview/first, p3/script-approved, p3/script-ready, p4/preview/first, p4/script-approved, p4/script-ready

@@ -3,6 +3,7 @@
 // social script step (socialSeams, its vetting loop and the studio's own
 // refusal) runs; the writer, repair, seat, picture and render are fakes
 // that write small files. No paid call.
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -36,7 +37,8 @@ function rig(name, writes, fix) {
     repair: async (_b, p, reasons) => { log.repairs.push(reasons);
       return fix ? fix(p) : p; },
     seat: async () => ({ ok: true }), revise: async (_b, p) => p };
-  const seams = socialSeams({ agents, base, platform: 'instagram',
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram',
     pictures: async () => ({ bytes: standInPng(), standIn: true }),
     motion: { refusal: REAL.refusal, render }, catalogue: 'CATALOGUE',
     describe: async (f) => ({ text: `WRITTEN ${path.basename(f)}` }),
