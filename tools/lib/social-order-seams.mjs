@@ -134,7 +134,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     business: (await briefOf(c, o)).business });
   const sceneDoor = async (c, o, w, cover, keepIt) => sceneSet({ w, cover,
     who: await whoOf(c, o), keep: keepIt, edit: (peopleDoor ?? falDoor({
-      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)), capUsd })).edit });
+      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)) })).edit });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
