@@ -65,6 +65,8 @@ export const RULES = [
     + 'they pass the page gate in one call on every order'),
   S('tools/device-run.mjs',
     'the right-to-left probe page of our own device check; no client'),
+  M('tools/lib/site-gate-lines.mjs', 'letter variants compared to tell '
+    + 'a spelling correction from a replaced term'),
   G('tools/lib/site-legal.mjs', 'the labels beside a legal text go '
     + 'through the page gate on every order (legalLines, legalRow)'),
   S('tools/lib/cards-expand-standin.mjs', 'rehearsal stand-in, no client'),
