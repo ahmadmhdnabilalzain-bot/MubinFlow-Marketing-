@@ -1,0 +1,38 @@
+{
+ "id": "63ee3a567d83",
+ "turn": "cast-full-0",
+ "prompt": "The same person as image 1, unchanged: A full-length photograph, upright 4:5, of one person alone in the frame: the same woman shown in the first two reference pictures, with her face, hair and build taken from those two. She is an invented adult woman aged 50, nobody known, who reads as 50 and no older: slim, with a round face, a slightly crooked nose and slightly uneven eyebrows. She has warm olive skin and her signature mark, a small dark-brown mole on her right cheek, clearly visible. Her short dark hair is flecked with grey.\n\nShe is seen in three-quarter view, turned a little towards the right of the frame so that her right cheek faces the camera. Her whole figure stands in the lower three fifths, the top of her head about 45 percent of the way down and her shoes resting just above a strip of plain floor. The upper two fifths are calm, even, shaded wall. She is caught mid-action, halfway through a step, lips slightly parted, eyes just off the frame, one hand easing the buttoned cuff of the other sleeve. She wears her own long-sleeved cotton blouse in soft off-white and loose charcoal trousers, modest cut, creased from the day, with plain dark flat shoes. Every surface is plain and unmarked.\n\nHer light and wall colour come from the last reference picture, the chosen take of one place. This picture shows only that light, a navy-charcoal wall and the floor, with her alone. The full description of the place follows, to set the quality of its light, while its furnishings, its action and its other people stay outside this frame.\n\nThe place: a wide photograph of a real, busy UAE insurance brokerage office of ten to thirty people, mid-morning, with a normal suspended ceiling about three metres high, square ceiling lights, daylight through window blinds along the left side, a navy-charcoal accent wall at the far end, pale oak desks and a warm amber accent on chair backs. Its camera is close to the front desks, about one point six metres high, just above monitor height, tilted very slightly down and looking straight up the central aisle, a clear, open path from the bottom edge into the room. Two front desks are large in the foreground, one at each side, each turned a little towards the camera. Two back desks stand one step further in, one each side of the aisle, their monitors large and easy to tell apart on a phone. Exactly four monitors face that camera, one on each of these desks, clearly separated, each switched on with a plain, bright, evenly lit white screen in a thin dark bezel, seen whole with all four corners. The front pair sit lower and the back pair a little higher. Its owner, a man aged 50 in a white long-sleeved shirt and charcoal trousers, is mid-step in the aisle, walking towards the camera, a coffee cup in his left hand and his right hand open in a question to the colleague at the front left desk. Both front colleagues sit at the outer side of their desks, beside the monitor, angled across the aisle, faces in profile or three-quarter view as they look at him. The front left colleague answers with a raised, open hand. A second colleague, at the front right desk, has turned in her chair to look at him, in a long-sleeved blouse and a headscarf. Colleagues in smart, covered office dress work seated at the back desks. The owner fits in the gap between the two back monitors, and every screen stays clear of any person, cup or hand. The desks are lived in, with closed folders and box files, a small plant, a desk phone and a jacket over one chair back. Further desks behind are soft, their monitors turned away. Faces, desks and monitors are crisply and warmly lit, 35 mm lens look, deep focus. The upper third is calm and darker, made of the accent wall and the dimmed ceiling, for the headline, with the ceiling lights low and soft, free of bright panel glare, and the light on people coming from the blinds. People, desks and monitors fill the lower two thirds, every head below the top third, and all paper closed or unreadable.\n\nThe light on her is that soft, warm mid-morning daylight from the blinds on the left. It is the one key light: it falls across her right cheek, shoulder and side, her far side is visibly darker, and her shadow falls across the floor to the right, firm where her shoes touch the ground.\n\nHer skin has the natural texture of 50 years in this light, with visible pores, fine lines and uneven tone; a few stray hairs catch the light, the cloth folds at elbows and knees, and each eye has one small catchlight. Photograph on 35 mm motion picture stock with a 50 mm lens, camera level at chest height, gentle grain, natural colour, face, hands and shoes in clear focus.",
+ "model": "nano_banana_3",
+ "size": "2K",
+ "verdict": {
+  "believed": true,
+  "tells": [
+   {
+    "where": "hand on the right of the frame (raised hand)",
+    "tell": "the fingers curl into a loose fist with the thumb mostly hidden and the fingertips evenly stacked; slightly posed, but the count and nails read as natural"
+   },
+   {
+    "where": "cuff at the raised wrist",
+    "tell": "the pinch between the lower hand's fingers and the cuff edge is a little vague, so it is not clear what is being held; only seen when zoomed in"
+   },
+   {
+    "where": "lower hand",
+    "tell": "the thumb is hidden behind the cuff and the fingers bunch closely; veins and knuckles are convincing"
+   },
+   {
+    "where": "hair edge at the nape and left side",
+    "tell": "a few flicked strands end in slightly uniform wisps against the wall; reads as ordinary layered hair"
+   },
+   {
+    "where": "face, cheek and forehead",
+    "tell": "skin is slightly smooth at full-frame size, but lines, a mole, uneven tone and under-eye creases are present"
+   },
+   {
+    "where": "wall and floor",
+    "tell": "the backdrop light falls off in a soft pool with faint fine banding, and the shadow under the feet is soft; reads as a studio wall"
+   }
+  ],
+  "crops": 3,
+  "change": "hand on the right of the frame (raised hand): the fingers curl into a loose fist with the thumb mostly hidden and the fingertips evenly stacked; slightly posed, but the count and nails read as natural; cuff at the raised wrist: the pinch between the lower hand's fingers and the cuff edge is a little vague, so it is not clear what is being held; only seen when zoomed in; lower hand: the thumb is hidden behind the cuff and the fingers bunch closely; veins and knuckles are convincing; hair edge at the nape and left side: a few flicked strands end in slightly uniform wisps against the wall; reads as ordinary layered hair; face, cheek and forehead: skin is slightly smooth at full-frame size, but lines, a mole, uneven tone and under-eye creases are present; wall and floor: the backdrop light falls off in a soft pool with faint fine banding, and the shadow under the feet is soft; reads as a studio wall"
+ }
+}

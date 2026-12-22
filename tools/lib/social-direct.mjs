@@ -57,7 +57,9 @@ const TASK = (w, review, desktop, business) => 'You direct the pictures of '
   + 'English words for a photographer: place, person, action, light, lens '
   + 'and where the calm space for the headline is; no lettering, logo or '
   + 'paper to read. Name the main person\'s age once ("aged 44"); leave '
-  + 'their face and hair to the casting. `monitors` (leave out when no '
+  + 'their face and hair to the casting. Say the main person\'s sex once; '
+  + 'the cover scene calls nobody by the other sex\'s words (the cast is '
+  + 'read from them). `monitors` (leave out when no '
   + 'screen faces the camera) '
   + `lists up to ${MOST} monitors left to right, each {"screen":id} of our `
   + `product (${desktop.map((d) => `${d.id}: ${d.shows}`).join('; ')
@@ -74,6 +76,9 @@ const TASK = (w, review, desktop, business) => 'You direct the pictures of '
   })}\n\nThe review to answer:\n${review}`;
 
 /** Why the answer cannot be taken. */
+const bothSexes = (s) => /\b(woman|she|her)\b/i.test(s)
+  && /\b(man|he|his)\b/i.test(s);
+
 export function directionFaults(a, w, desktop) {
   const out = [];
   const people = !!w.design.people;
@@ -84,6 +89,9 @@ export function directionFaults(a, w, desktop) {
       .map((x) => `${at}: ${x}`));
   };
   scene(a?.picture, 'picture');
+  if (people && bothSexes(String(a?.picture ?? ''))) out.push('picture: '
+    + 'the cast is read from these words, so name only the main person by '
+    + 'sex (colleagues: "the colleague", "their")');
   out.push(...monitorFaults(a?.monitors ?? undefined, desktop));
   if (a?.thread && !THREADS.includes(a.thread)) out.push('thread is "walk" '
     + 'or null');

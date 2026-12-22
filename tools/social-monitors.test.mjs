@@ -248,3 +248,12 @@ test('a writer\'s base is dropped; only the kept piece\'s is carried', () => {
   assert.equal(leftToDesigner(w, '0123456789ab').design.base,
     '0123456789ab');
 });
+
+test('a cover scene never names both sexes: the cast is read from it', () => {
+  const w = { design: { people: { dress: 'smart-modest' } } };
+  const faults = (picture) => directionFaults({ picture }, w, []).join();
+  assert.match(faults('The owner, a man aged 50, walks the aisle while a '
+    + 'colleague looks up from her chair.'), /name only the main person/);
+  assert.doesNotMatch(faults('The owner, a man aged 50, walks the aisle '
+    + 'while a colleague looks up from their chair.'), /name only/);
+});
