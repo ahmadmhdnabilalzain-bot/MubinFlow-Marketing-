@@ -7,7 +7,7 @@ import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
 import { stageHero } from './stage.mjs';
-import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
+import { stageBelow, stageClose } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
 import { homeCount } from './pages/clicks.mjs';
@@ -137,11 +137,10 @@ function body(page, lang, plan, ctx) {
     p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en
       .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
     p.count = (group) => homeCount(group, ctx);
-    // the opening runs straight into its scenes; the answer follows them
-    return [stageHero(doc.lead, p), stageScenes(p),
+    return [stageHero(doc.lead, p),
       // the English copy decides each section's shape for both languages
-      stageWhat(doc.sections, { ...p, english: page.doc.en.sections },
-        doc.lead, ctx.home, plan),
+      stageBelow(doc.sections, { ...p, english: page.doc.en.sections },
+        doc.lead, ctx.home),
       stageClose(p, ctx.home)].join('\n');
   }
   const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,

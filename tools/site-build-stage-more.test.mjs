@@ -1,10 +1,9 @@
-// The home page after its opening: the seat's own sections where it
-// planned them, else a composition chosen from the copy's shape.
+// The home page after its opening: composed in code from the copy's
+// shape; no seat plans it and no screen is shown a second time.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { stageWhat } from './lib/site-build/stage-scenes.mjs';
-import { detail } from './lib/site-build/stage-more.mjs';
+import { stageBelow } from './lib/site-build/stage-scenes.mjs';
 import { runsOf, shapeOf } from './lib/site-build/stage-shape.mjs';
 
 const both = (t) => ({ en: t, ar: t });
@@ -27,24 +26,16 @@ const home = { about: { heading: both('About'), text: both('We build.') },
     line: both('Line.') })) };
 const p = { lang: 'en', first: { groups }, screens, links: ['/a', '/b'],
   about: ['/a', '/b'] };
-const page = (plan) => stageWhat(sections, p, [], home, plan);
+const page = () => stageBelow(sections, p, [], home);
 const words = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ')
   .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 
-test('a staged home holds the seat’s own classes and screen', () => {
-  const html = page({ sections: sections.map(() => ({ screen: 'desk',
-    html: '<div class="x-own">{{h}}{{lead}}{{more}}{{list}}{{screen}}'
-      + '{{actions}}</div>' })) });
-  assert.equal(html.match(/class="x-own"/g).length, 3);
-  assert.equal(html.match(/class="sec own st-stage"/g).length, 3);
-  assert.match(html, /class="st-detail"/);
-  assert.match(html, /Book Desk<\/a>/);
-});
-
-test('a plan that cannot be used gives way to the composition', () => {
-  const html = page({ sections: [{ html: '<p>hi</p>' }] });
-  assert.doesNotMatch(html, /st-stage/);
-  assert.match(html, /st-places/);
+test('it opens on what the company is, then the tours, then the rest', () => {
+  const html = page();
+  const at = ['st-company', 'class="tr ', 'st-words-only', 'st-places',
+    'st-paths'].map((c) => html.indexOf(c));
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  assert.ok(at[0] > 0);
 });
 
 test('the shape comes from the words, not from the words used', () => {
@@ -67,27 +58,32 @@ test('composed sections keep every word, one paragraph each', () => {
   const part = (cls) => new RegExp(`st-${cls}"[\\s\\S]*?</section>`)
     .exec(html)[0];
   assert.equal(part('places').match(/<p>/g).length, 1);
-  assert.equal(part('places').match(/st-detail/g).length, 2);
+  assert.equal(part('places').match(/class="st-who/g).length, 2);
+  assert.match(part('places'), /<a href="\/a"><span class="st-name">/);
   assert.equal(part('paths').match(/class="btn/g).length, 2);
-  assert.match(html, /<svg class="st-draw"[^>]*aria-hidden="true"/);
-  assert.doesNotMatch(/<svg[\s\S]*<\/svg>/.exec(html)[0], /<text/);
+  assert.equal(part('words-only').match(/<p>/g).length, 1);
 });
 
-test('a section’s screen is shown whole, never cropped', () => {
-  const html = detail({ ...screens.desk, focus: screens.shop }, 'A');
-  assert.match(html, /<img src="d\.png"/);
-  const css = fs.readFileSync(new URL('./lib/site-build/stage-flow.css',
-    import.meta.url), 'utf8');
-  assert.match(css, /\.st-detail img\{[^}]*inline-size:100%/);
-  assert.doesNotMatch(css, /st-lens[^{]*\{[^}]*aspect-ratio/);
+test('after the tours no screen is shown again', () => {
+  const html = page();
+  const after = html.slice(html.indexOf('st-words-only'));
+  assert.doesNotMatch(after, /<img|<picture/);
 });
 
 test('motion sits behind the reader’s choice; no columns', () => {
   const css = fs.readFileSync(new URL('./lib/site-build/stage-flow.css',
     import.meta.url), 'utf8');
-  const still = css.split('@media(prefers-reduced-motion:no-preference)')[0];
-  assert.doesNotMatch(still, /animation:(?!none)/);
+  assert.doesNotMatch(css, /animation:(?!none)/);
   assert.doesNotMatch(css, /(^|[;{])\s*columns\s*:/m);
+});
+
+test('a section opens on a hairline: no gold bar, no haze band', () => {
+  for (const file of ['stage-flow.css', 'scenes.css']) {
+    const css = fs.readFileSync(new URL(`./lib/site-build/${file}`,
+      import.meta.url), 'utf8');
+    assert.match(css, /#5b6471/);
+    assert.doesNotMatch(css, /var\(--accent\)|gradient|box-reflect/);
+  }
 });
 
 test('the demo label is quiet: no solid box', () => {
