@@ -11,9 +11,31 @@ import { spawnSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..', '..');
 const top = fs.mkdtempSync(path.join(os.tmpdir(), 'w-site-docs-'));
 const dir = path.join(top, 'order');
-// PROOF_ORDER: a copy that already holds filed legal texts
-fs.cpSync(process.env.PROOF_ORDER
-  ?? path.join(root, 'jobs', 'mubinflow-ae-site'), dir, { recursive: true });
+// the order as it stood before any of these documents was filed for
+// real, so the run builds all four; PROOF_ORDER names another copy
+const PIN = '246f9a47a';
+const pinned = () => {
+  const tar = path.join(top, 'order.tar');
+  const run = (cmd, args) => {
+    const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(r.stderr);
+  };
+  run('git', ['archive', '-o', tar, PIN, 'jobs/mubinflow-ae-site']);
+  run('tar', ['-xf', tar, '-C', top]);
+  return path.join(top, 'jobs', 'mubinflow-ae-site');
+};
+fs.cpSync(process.env.PROOF_ORDER ?? pinned(), dir, { recursive: true });
+// an order names its waiting documents from the repository root: left as
+// they are, an approval on the copy would write the real file
+const order = JSON.parse(fs.readFileSync(path.join(dir, 'order.json'),
+  'utf8'));
+for (const a of order.awaiting ?? []) {
+  a.doc = path.join(dir, 'docs', path.basename(a.doc));
+}
+fs.writeFileSync(path.join(dir, 'order.json'), JSON.stringify(order, null, 2));
+const touched = () => spawnSync('git', ['status', '--porcelain', 'jobs'],
+  { cwd: root, encoding: 'utf8' }).stdout;
+const before = touched();
 const jobs = path.join(top, 'jobs');
 fs.mkdirSync(path.join(jobs, 'internal', 'INT-mubinflow-ae-site'),
   { recursive: true });
@@ -44,4 +66,7 @@ step('approve', 'website-documents');
 step('make', 'website-copy', 'lifted');
 step('needs');
 console.log(`\nCopy of the order: ${dir}`);
+if (touched() !== before) {
+  throw new Error(`the run wrote under jobs/:\n${touched()}`);
+}
 fs.writeFileSync(path.join(top, 'where'), dir);
