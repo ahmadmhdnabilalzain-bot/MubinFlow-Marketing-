@@ -49,29 +49,40 @@ const fail = (ref: string, reason: MarketingIntakeFileReason,
   leftOut = 0): MarketingIntakeRead => ({ ok: false, ref, reason, leftOut });
 
 type Said = { ok: true; text: string; truncated: boolean;
-  fields: MarketingReadFieldFound[] }
+  fields: MarketingReadFieldFound[]; over: string[] }
   | { ok: false; reason: MarketingReaderReason };
 
 const FIELDS = new Set(["name_en", "name_ar", "number", "authority",
   "legal_form", "activity", "issue_date", "expiry_date", "service",
   "place", "contact"]);
 
+/** What the record holds: fields, and characters in one value (the
+ * contract's ceilings). The rest stay in the paper's kept text. */
+const FIELDS_HELD = 80;
+const VALUE_HELD = 300;
+type Fields = { fields: MarketingReadFieldFound[]; over: string[] };
+
 /** The fields the reader gave that are well formed and hold no card
- * number; the rest are dropped. */
-function wellFormed(v: unknown): MarketingReadFieldFound[] {
-  if (!Array.isArray(v)) return [];
+ * number. Those the record cannot hold come back as `over` lines, so
+ * their words are kept with the paper's text. */
+function wellFormed(v: unknown): Fields {
   const out: MarketingReadFieldFound[] = [];
-  for (const f of v.slice(0, 80) as unknown[]) {
+  const over: string[] = [];
+  for (const f of (Array.isArray(v) ? v : []) as unknown[]) {
     const x = f as { field?: unknown; value?: unknown; page?: unknown };
     if (typeof x?.field !== "string" || !FIELDS.has(x.field)
       || typeof x.value !== "string" || typeof x.page !== "number"
       || !Number.isInteger(x.page) || x.page < 1 || x.page > 500) continue;
-    const value = marketingIntakeClean(x.value).trim().slice(0, 300);
+    const value = marketingIntakeClean(x.value).trim();
     if (value === "" || marketingLooksLikeCardNumber(value)) continue;
-    out.push({ field: x.field as MarketingReadFieldFound["field"],
-      value, page: x.page });
+    if (out.length >= FIELDS_HELD || value.length > VALUE_HELD) {
+      over.push(`${x.field} (page ${x.page}): ${value}`);
+    } else {
+      out.push({ field: x.field as MarketingReadFieldFound["field"],
+        value, page: x.page });
+    }
   }
-  return out;
+  return { fields: out, over };
 }
 const UNREADABLE: Said = { ok: false, reason: "unreadable" };
 
@@ -86,12 +97,17 @@ async function ask(
     reason?: unknown } | null;
   if (r && r.ok === true && typeof r.text === "string") {
     return { ok: true, text: r.text, truncated: r.truncated === true,
-      fields: wellFormed((r as { fields?: unknown }).fields) };
+      ...wellFormed((r as { fields?: unknown }).fields) };
   }
   if (r && r.ok === false && (r.reason === "unsupported"
     || r.reason === "too-large")) return { ok: false, reason: r.reason };
   return UNREADABLE;
 }
+
+/** The paper's text, then the fields the record could not hold. */
+const withOver = (text: string, over: readonly string[]): string =>
+  over.length === 0 ? text
+    : [text, "Fields read from this paper:", ...over].join("\n");
 
 /** Reads one file of a client into text, or says why not. */
 export async function marketingIntakeRead(
@@ -117,7 +133,8 @@ export async function marketingIntakeRead(
       : said.reason === "too-large" ? "too-large" : "unreadable");
   }
   const t = marketingIntakeText(said.text, s.maxText);
-  const f = marketingIntakeText(said.text, s.maxFullText);
+  const f = marketingIntakeText(withOver(said.text, said.over),
+    s.maxFullText);
   if (t.refuse || f.refuse) {
     return fail(ref, "card-number", Math.max(t.leftOut, 1));
   }

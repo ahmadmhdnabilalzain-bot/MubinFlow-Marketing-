@@ -27,20 +27,26 @@ export const MARKETING_INTAKE_EXTENSIONS: readonly string[] = [
   "jpeg", "webp",
 ];
 
+/** The body guard of one file: the reader's own (8 MB). */
+export const MARKETING_INTAKE_MAX_BYTES = 8 * 1024 * 1024;
+/** Files one client's intake record holds the reading of (the
+ * contract's `reads` ceiling); past it the client is told. */
+export const MARKETING_INTAKE_MAX_FILES = 20;
+
 /** Makes the intake service over the ports it needs. */
 export function marketingIntake(
   ports: MarketingIntakePorts, options: MarketingIntakeOptions,
 ) {
   const s: MarketingIntakeSettings = {
     reader: marketingJoinReader(options.reader),
-    maxFiles: options.maxFiles ?? 10,
-    maxBytes: options.maxBytes ?? 2 * 1024 * 1024,
+    maxFiles: options.maxFiles ?? MARKETING_INTAKE_MAX_FILES,
+    maxBytes: options.maxBytes ?? MARKETING_INTAKE_MAX_BYTES,
     maxText: Math.min(options.maxText ?? 2000, 2000),
     allowedExtensions: options.allowedExtensions
       ?? MARKETING_INTAKE_EXTENSIONS,
-    maxFullText: options.maxFullText ?? 60_000,
+    maxFullText: options.maxFullText ?? Number.POSITIVE_INFINITY,
     partChars: Math.max(options.partChars ?? 4000, 100),
-    maxJudgeChars: options.maxJudgeChars ?? 100_000,
+    maxJudgeChars: options.maxJudgeChars ?? Number.POSITIVE_INFINITY,
     readerTimeoutMs: options.readerTimeoutMs ?? 30_000,
     tableTimeoutMs: options.tableTimeoutMs ?? 30_000,
     ...(options.sorter ? { sorter: options.sorter } : {}),

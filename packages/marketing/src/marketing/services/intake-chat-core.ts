@@ -20,6 +20,7 @@ import { marketingPrefillFromStudy } from "./intake-chat-prefill";
 import {
   marketingSocialCheck, type MarketingSocialAnswers,
 } from "./intake-chat-social";
+import { marketingWordTurns } from "./chat-words";
 import { marketingStudyOf } from "./intake-chat-study";
 import {
   asError, inputOf, reviewInput, stamp, termsOf,
@@ -37,6 +38,19 @@ type Run = { cur: State; notice: string | undefined;
   sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[] };
 type Go = "again" | "stop" | "refuse" | "on";
 
+/** What the agent last said: every part of a long reply. */
+function lastSaid(st: State): string {
+  const last = st.turns.at(-1);
+  if (last?.from !== "agent") return "";
+  const parts: string[] = [];
+  for (let i = st.turns.length - 1; i >= 0; i -= 1) {
+    const t = st.turns[i]!;
+    if (t.from !== "agent" || t.at !== last.at) break;
+    parts.unshift(t.text);
+  }
+  return parts.join(" ");
+}
+
 export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** `ref` is a client, or `client/service` for a service's own chat. */
   const load = (ref: string) => {
@@ -49,9 +63,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       st, marketingChatKey(st.client, st.service)));
   async function keep(st: State) {
     const w = await save(st);
-    const last = st.turns.at(-1);
-    return w.ok ? marketingOk({ state: st,
-      say: last?.from === "agent" ? last.text : "" })
+    return w.ok ? marketingOk({ state: st, say: lastSaid(st) })
       : marketingRefuse("store-failed", w.message);
   }
 
@@ -98,13 +110,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (bad.length > 0) {
       if (++r.wrong > 1) { r.bad = bad; return "refuse"; }
       r.notice = `${bad.join("; ")}. The facts: ${
-        marketingFactsText(files)}`.slice(0, 600);
+        marketingFactsText(files)}`;
       return "again";
     }
     const owed = termsOf(t);
     if (!owed) return "on";
     r.notice = `owner terms refused this reply; say it again without `
-      + `what they refuse: ${owed}`.slice(0, 600);
+      + `what they refuse: ${owed}`;
     return "again";
   }
 
@@ -112,7 +124,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function taken(r: Run, t: Turn, at: string):
     Promise<Go | "review"> {
     const a = marketingChatApply(r.cur, t, at);
-    if (!a.ok) { r.notice = a.problems.join("; ").slice(0, 400);
+    if (!a.ok) { r.notice = a.problems.join("; ");
       return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
@@ -133,15 +145,15 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
-      r.cur.review!.gaps.join("; ")}`.slice(0, 1200); return "again"; }
+      r.cur.review!.gaps.join("; ")}`; return "again"; }
     return "on";
   }
 
   /** The turn passed every gate: kept, with the social answers. */
   async function close(r: Run, t: Turn, at: string,
     before: MarketingSocialAnswers | undefined) {
-    const next = { ...r.cur, turns: [...r.cur.turns, {
-      from: "agent" as const, text: marketingChatClean(t.say, 4000), at }] };
+    const next = { ...r.cur, turns: [...r.cur.turns,
+      ...marketingWordTurns("agent" as const, t.say, at)] };
     delete (next as { notice?: string }).notice;
     if (r.sa && r.sa !== before) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);

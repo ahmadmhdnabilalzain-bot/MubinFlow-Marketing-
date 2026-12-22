@@ -21,6 +21,7 @@ import {
   marketingRequestRoutingOpen, MARKETING_OUTSIDE_ORDER,
 } from "./job-request-routing";
 import { marketingAdjustmentAsked } from "./job-delivery";
+import { marketingWords, marketingWordTurns } from "./chat-words";
 import { marketingChatClean } from "./intake-chat-fields";
 
 /** What the agent is given at each turn. */
@@ -74,7 +75,7 @@ type Route = { route: "revision" | "request-routing"; reason?: string };
  * feedback is clear and workable, else a paid new order. */
 function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   delivered: readonly string[], left: number): string | Route | null {
-  const say = marketingChatClean(t.say, 4000);
+  const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
     const r = marketingChatClean(t.request, MAX_REQUEST + 1);
@@ -120,8 +121,10 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   async function reply(client: string, job: string, words: string,
     by: { kind: "client"; id: string }): Promise<Answer> {
     const at = await stamp();
-    const said = marketingChatClean(words, 4000);
-    if (!at || said === "") return marketingRefuse("empty", "say something");
+    const said = at ? marketingWordTurns("client" as const, words, at) : [];
+    if (!at || said.length === 0) {
+      return marketingRefuse("empty", "say something");
+    }
     const no = await marketingAdjustmentRefusal(store, client, job,
       d.rounds);
     if (no && no.code !== "rounds-used") {
@@ -132,8 +135,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const had = await store.get(client, "adjust-chat", job);
     const base: MarketingAdjustChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
-    const st: MarketingAdjustChat = { ...base, turns: [...base.turns,
-      { from: "client", text: said, at }] };
+    const st: MarketingAdjustChat = { ...base,
+      turns: [...base.turns, ...said] };
     if (no) return used(st, had.ok ? had.version : null, at);
     return advance(st, had.ok ? had.version : null, by, at, left);
   }
@@ -179,12 +182,12 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   async function conclude(st: MarketingAdjustChat, version: number | null,
     t: MarketingAdjustAgentTurn, j: Route | null,
     by: { kind: "client"; id: string }, at: string): Promise<Answer> {
-    let say = marketingChatClean(t.say, 4000);
+    let say = marketingWords(t.say);
     const first = !st.turns.some((x) => x.from === "agent");
     if (first) say += ` ${marketingClientBoth(
       MARKETING_ROUNDS_TEXT.included)}`;
     let next: MarketingAdjustChat = { ...st,
-      turns: [...st.turns, { from: "agent", text: say, at }] };
+      turns: [...st.turns, ...marketingWordTurns("agent", say, at)] };
     delete (next as { notice?: string }).notice;
     let round: number | undefined;
     let requestRouting: number | undefined;
@@ -207,8 +210,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         round = r.round;
         const l = marketingRoundLine(r.round);
         say += ` ${l.ar === l.en ? l.en : `${l.en} / ${l.ar}`}.`;
-        next = { ...next, turns: [...st.turns, { from: "agent",
-          text: say, at }] };
+        next = { ...next, turns: [...st.turns,
+          ...marketingWordTurns("agent", say, at)] };
       }
       delete (next as { pending?: unknown }).pending;
     } else if (t.withdrawn === true) {
