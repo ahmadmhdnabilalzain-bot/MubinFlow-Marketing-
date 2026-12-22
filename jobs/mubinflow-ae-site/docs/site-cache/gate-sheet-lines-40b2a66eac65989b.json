@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sample",
+    "ar": "أرسلوا طلبكم عبر النموذج.",
+    "en": "Send your request through the form."
+  },
+  {
+    "id": "crm-use",
+    "ar": "النظام المتكامل لقطاعكم",
+    "en": "the all-in-one system for your sector"
+  },
+  {
+    "id": "erp-use",
+    "ar": "النظام المتكامل لقطاعكم",
+    "en": "the all-in-one system for your sector"
+  },
+  {
+    "id": "crm-not",
+    "ar": "إدارة علاقات العملاء",
+    "en": "customer relationship management (CRM)"
+  },
+  {
+    "id": "erp-not",
+    "ar": "تخطيط موارد المؤسسات",
+    "en": "enterprise resource planning (ERP)"
+  },
+  {
+    "id": "ai-not",
+    "ar": "الذكاء الاصطناعي",
+    "en": "artificial intelligence"
+  },
+  {
+    "id": "smart",
+    "ar": "ذكي",
+    "en": "smart"
+  },
+  {
+    "id": "date",
+    "ar": "21 ديسمبر 2026",
+    "en": "21 December 2026"
+  },
+  {
+    "id": "time",
+    "ar": "2:30 م",
+    "en": "2:30pm"
+  },
+  {
+    "id": "unit",
+    "ar": "5 كيلومترات",
+    "en": "5 kilometres"
+  }
+]

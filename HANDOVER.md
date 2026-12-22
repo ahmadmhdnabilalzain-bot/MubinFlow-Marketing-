@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 01:22Z)
+## Current state (22 December, 01:38Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -83,8 +83,16 @@ docs/history/handover-archive.md (top).
   page opening. Site words in all shots are stand-ins.
 - For the owner at launch: the judging hold (4oj) stops every CLIENT
   order at the concept sign-off and again at visuals, design, motion.
-- arabic-brand-sheet 1 returned by the creative director (four points);
-  version 2's lift is filed, its source fix is with W-REVIEW site docs.
+- arabic-brand-sheet 2 SIGNED 01:36Z (66 seconds, USD 0.86). The gate's
+  bilingual check had forced a rewrite of quoted terms; fixed ca38a4d60.
+- build-match reviewed and joined (4qh closed): ledger-map all green.
+- website-copy next. Waits for: W-REVIEW site docs (the gate's writer
+  judged on its lines only; free engine check first) and W-SITE-DOCS
+  (contactForm, legal texts naming payslips, host settings fact; brief 4
+  is remade after that).
+- In review: w-cards-app 3ece35079, w-debt-a e7d4bea8, w-debt-b 41d3614b.
+  Before a deploy: `app` now also runs the queue worker (memory on the
+  512 MB staging: MARKETING_WORKER=off or a worker service).
 - ALREADY ANSWERED by the owner, never ask again: the Start address
   (4xh: setting SITE_APP_URL, Render service mubinflow-marketing-staging
   today) and the contact inbox (4xg: setting SITE_FORM_INBOX, the value

@@ -7,7 +7,7 @@ export const standInPageGate = async (lines) =>
   ({ approved: true, lines, models: ['stand-in'] });
 
 export function livePageGate({ root, jobNumber, jobsRoot, brand }) {
-  return async (lines, step) => {
+  return async (lines, step, { known = [] } = {}) => {
     if (!jobNumber) return { approved: false,
       heldBecause: 'no job number to meter the Arabic seats under' };
     const g = await import('../../packages/arabic-gate/src/index.ts');
@@ -16,7 +16,7 @@ export function livePageGate({ root, jobNumber, jobsRoot, brand }) {
     const seat = (name, role, model) => g.marketingClaudeSeat(name,
       { repo: root, role, job: jobNumber, jobsRoot, step }, model);
     const r = await g.marketingArabicApproved({ subject: step, lines,
-      known: [], keptBrand: { name: brand } }, {
+      known, keptBrand: { name: brand } }, {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor) });
