@@ -119,3 +119,16 @@ two approval lines, lines listed by w-comments and w-positioning.
   couple unless the brief says the distance.
 - Disk: /tmp/gaps-*, /tmp/mf-size-*, /tmp/mf-rm-* are test leftovers and
   may go when older than half an hour; the npm cache may go too.
+
+## 22 December, 21:25Z
+
+- Carousel p1 words are final: walk round the office, sit down, their
+  own app, month end, get up for coffee. Slide 3's headline was changed:
+  "stop ringing to ask" promised too much.
+- p3 must not repeat p1 (the walk) or p2 (the introduction). No clip is
+  paid for before the owner approves the script (4xa).
+- Website faults to refuse on sight: a phone frame with a white void
+  under the content, the same screen on two pages, a blown-up crop as a
+  first screen, yellow outlines that read as errors.
+- Film models: Muse Video 2 first; Happy Wan for a quiet spoken close-up
+  (calmer hands and mouth, but it comes out quiet: raise the loudness).
