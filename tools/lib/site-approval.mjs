@@ -41,6 +41,12 @@ export const readInSite = (order, artifact) => ownerJudges(order)
 export const buildable = (order, artifact) =>
   clientApproved(order, artifact) || readInSite(order, artifact);
 
+/** What a later step may stand on: everything signed, and on our own
+ * site also what our seats have signed and the owner reads in the
+ * finished site. Nothing is marked signed by this. */
+export const standsOn = (order) => [...new Set([...(order.signed ?? []),
+  ...SITE_APPROVED.filter((a) => readInSite(order, a))])];
+
 /** The owner's approval of the finished site is the approval of the
  * documents they read in it, each at the version that was built; one
  * made after the build was never seen and still waits. */
