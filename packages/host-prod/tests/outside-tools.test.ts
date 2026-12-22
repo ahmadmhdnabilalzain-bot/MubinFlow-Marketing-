@@ -9,8 +9,9 @@ import {
 const hostOf = () => {
   const book = new Map<string, { id: string; message: string }>();
   const h: HoldHost = { time: { iso: () => "2026-12-22T01:00:00.000Z" },
-    alerts: { book: { get: async (id) => book.get(id),
-      put: async (a) => { book.set(a.id, a); },
+    alerts: { book: { get: async (id: string) => book.get(id),
+      put: async (a: { id: string; message: string }) => {
+        book.set(a.id, a); },
       list: async () => [] } } } as never;
   return { h, book };
 };

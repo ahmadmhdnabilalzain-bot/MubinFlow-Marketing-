@@ -105,3 +105,12 @@ test('the command: preflight, rehearse (filed), and no paid run without '
   assert.match(cli(), /usage: .*--preflight \| --rehearse \| --paid/);
   assert.match(cli('--paid'), /REFUSED: a paid run needs --job-number/);
 });
+
+test('the writer call is filed once, on the kept card, not in its words',
+  async () => {
+    const o = ownOrder();
+    const ask = async (q) => ({ ...await standInAsk(o)(q), callId: 'c-1' });
+    const r = await runCards(o, d(o, ask));
+    assert.ok(r.kept.every((k) => k.planCallId === 'c-1'));
+    assert.ok(r.kept.every((k) => !('planCallId' in k.filled)));
+  });

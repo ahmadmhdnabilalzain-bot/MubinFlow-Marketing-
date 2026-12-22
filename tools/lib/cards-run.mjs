@@ -92,9 +92,11 @@ export async function runCards(order, d) {
 
 function finish(order, rec, ch, cards) {
   const t = slotTable(order);
-  const kept = ch.ranked.map(({ card, total, scores }) => ({ id: card.id,
-    lens: card.lens, planCallId: card.planCallId, total, scores,
-    filled: fillCard(card, t) }));
+  const kept = ch.ranked.map(({ card, total, scores }) => {
+    const { planCallId, ...words } = card;
+    return { id: card.id, lens: card.lens, planCallId, total, scores,
+      filled: fillCard(words, t) };
+  });
   const held = kept.length < SHOW;
   const why = [...rec.seats.filter((s) => s.error).map((s) => `writer ${
     s.lens} (round ${s.round}): ${s.error}`),

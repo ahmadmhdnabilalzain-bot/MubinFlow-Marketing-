@@ -16,6 +16,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { fileCardDocs } from "./card-filing";
+import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
 import { toolsHold } from "./outside-tools";
 
@@ -243,7 +244,7 @@ export async function deliverDue(h: ProdHost, d: OrderDeps & {
   deliver: Deliver; builds: string }): Promise<string[]> {
   const out: string[] = [];
   const all = await h.ports.store.operatorViewClientIds();
-  for (const c of all.ok ? all.clients : []) {
+  await eachClient(all.ok ? all.clients : [], async (c) => {
     const port = websiteOrders(h, d);
     for (const id of await port.orders(c)) {
       if ((await port.state(c, id)).step !== "hosting") continue;
@@ -266,6 +267,6 @@ export async function deliverDue(h: ProdHost, d: OrderDeps & {
       [key, h.time.iso()]);
       out.push(job);
     }
-  }
+  });
   return out;
 }
