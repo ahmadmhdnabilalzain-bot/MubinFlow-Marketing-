@@ -1045,5 +1045,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "one profile a client, read by every service"
+ },
+ {
+  "id": "4zr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the chat record tool and its test"
  }
 ]

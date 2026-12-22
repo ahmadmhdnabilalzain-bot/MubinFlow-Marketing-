@@ -29002,6 +29002,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zr",
+   "source": {
+    "ledger": "4zr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Update the handover of the repo every 30 minutes and make ",
+    "sure its really detailed and includes the chat history. I ",
+    "dont wanna repeat my self again if i use another account ",
+    "of claude\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "tools/chat-record.mjs writes the chat from the session ",
+    "log, whole and clean of private details; the lead runs it ",
+    "at every handover."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

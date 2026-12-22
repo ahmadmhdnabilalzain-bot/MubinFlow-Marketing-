@@ -1,0 +1,106 @@
+# Lead's working notes
+
+What the next lead needs and cannot see in the code. HANDOVER.md holds
+the state; this file holds the how, the open points and the ideas. Keep
+it true at every handover (LEDGER 4zr).
+
+## Commands
+
+- Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,
+  ARABIC_TOOLS_PYTHON and CAMELTOOLS_DATA as printed by
+  `bash tools/arabic-tools-setup.sh`, MF_JOBS_ROOT=$PWD/jobs,
+  SITE_APP_URL (the app's address), LIGHTHOUSE_BIN; then `node --import
+  tsx tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`.
+  Seat answers are cached: a rebuild is free.
+- A client's change to approved words: `node --import tsx
+  tools/client-wording.mjs <order.json> <change.json>`.
+- Social order: MARKETING_SOCIAL_MODEL set to the current Sonnet, then
+  `node --import tsx tools/social-order-run.mjs` with `next --spend`,
+  `words p1 --spend`, `read p1 --spend`, `comment p1 "..."`,
+  `approve p1`, `script-approve p2`, `redraw p1` (free), `status`.
+- After a join: build-agents, the generators, `npm run defined` (names
+  nobody defines), `node tools/check-lines.mjs`, the ledger-map test.
+- A changed file under skills/ is recorded with `node tools/pool.mjs
+  ingest <file> --service <id|common> --segment <segment>`.
+- Tests on a loaded machine: `--test-concurrency=1`; browser tests one
+  file at a time; a timeout is run again alone before it is called red.
+
+## Pictures and films (4zm)
+
+- Pictures: Nano Banana 3, Flux 3.1, Muse Image 2, by kind of picture;
+  Nano Banana 3 where parts must be isolated in layers (websites).
+- Films: Muse Video 2 and Happy Wan ("Happy 1" was read as that).
+- All through fal; `https://fal.ai/models/<id>/llms.txt` can be read.
+- People are made in steps: cast, plain reference views accepted, person
+  kept on file, scenes and films from them (4zk).
+- Never show him a film nobody watched and listened to.
+
+## Answered already: never ask again
+
+- Form inbox is a host setting given at go-live (4xg); the Start button
+  goes to the app (4xh); all five social accounts are his (4xi, 4yw);
+  he judges his own site, no review window (4xe, 4xj).
+- "AI" may be said where it is accurate, "smart" first (4yb); no prices
+  on the site; coming-soon products are left out (4ya).
+- No money limits while testing, but say what is spent (4ys); the done
+  check keeps its trace of model calls (4yt).
+- Sub-sessions run the current Sonnet (4yp); the app's agents run the
+  current versions (4yr); no sub-session on Opus.
+- Headline of the home page without "See" (4zc).
+- His sister repository holds the product documents and the app the
+  screens come from; its figures are demo data.
+- Arabic never holds the launch; ungated groups show English (4wa).
+  English first for social (4yz).
+
+## Open points
+
+Website and launch
+- Merge to main waits for: three files over 5 MB in the order's folder;
+  `npm run seo` on the old build; one full `npm run check`.
+- Contrast fix cannot read `color-mix()`; the build gate must exempt
+  filed lines from "AI once a page"; tidy the comment in
+  tools/site-build-rounds.test.mjs.
+- The product form still offers "Privacy request" as a product.
+- Go-live needs: our staging account and its login, each client's own
+  hosting access, a subdomain to send mail from, the inbox setting on
+  both the web app and the runner, and the owner's yes to switch mail
+  on. The host image was never built. The paid runner needs about 4 GB.
+- Finished social pictures live as files: move them to the shared file
+  store (six to eight files) before web and runner sit on two disks.
+- A launch that fails has no manual override; roll back is one step.
+- Card previews in the host smoke are refused without a spending cap:
+  check where a real order gets it.
+- The judging hold (4oj) stops every client order at the concept and at
+  visuals, design and motion: the owner's word at launch.
+- After our own site: prove the flow again from scratch, nobody
+  stepping in.
+
+Social and film
+- An English-only order still says "in English and Arabic" in one client
+  message; a resumed change may pay for a second picture; every senior
+  repair calls the designer again.
+- tools/lib/social-order-seams.mjs and social-agents.ts are over 300
+  lines.
+
+Knowledge
+- Each call carries about 387 KB of general text; w-pool-use compares it
+  with guides per action. No rule is dropped before the lead has read
+  the list.
+- Two files changed outside an ingest: record them.
+
+Arabic lines waiting for the paid gate (ask the owner once): four labels
+of the social start page, six lines of the site's frame, `me.launch`,
+two approval lines, lines listed by w-comments and w-positioning.
+
+## Ideas for later
+
+- Films that zoom on clicks; a moving first frame for reels; a check that
+  captions keep the first spoken words.
+- Ad fatigue against each ad's own best week, and a daily check for odd
+  figures.
+- The same facts about a client on every page they have; the phone check
+  also reads a page's own telephone links.
+- Meaning-based search of the pool (4wt); app visuals by our own agents
+  (4wx).
+- Later questions: English as the site's default language (recommended);
+  phone, address and hours on Contact; which HR services he offers.

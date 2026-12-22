@@ -905,5 +905,19 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zr",
+  "grade": "partial",
+  "unit": "w-chat-record",
+  "plan": [
+   "tools/chat-record.mjs writes the chat from the session log, whole and",
+   "clean of private details; the lead runs it at every handover."
+  ],
+  "files": [
+   "docs/history/chat-2026-12-20-21.md"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]
