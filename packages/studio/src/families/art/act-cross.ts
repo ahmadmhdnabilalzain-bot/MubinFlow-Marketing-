@@ -16,11 +16,15 @@ export const APP_X = 1900;
 export const APP_Y = 1250;
 /** The question enters, reaches the form and leaves it, on beats. */
 export const IN_AT = 4;
-export const OUT_AT = 30;
+export const OUT_AT = 28;
+/** The answer stands clear of the form, then goes into the app. */
+export const HOME_AT = 52;
+export const APP_AT = HOME_AT + 10;
 
 export const crossKeys = (from: number): Key[] => [
   { f: from + 10, d: 10, x: 540, y: 960, z: 1.04 },
-  { f: from + 48, d: 26, x: APP_X, y: 960, z: 1 }];
+  { f: from + 42, d: 14, x: 900, y: 960, z: 1 },
+  { f: from + 68, d: 18, x: APP_X, y: 960, z: 1 }];
 
 function form(c: Ctx) {
   const who = castOf(c);
@@ -47,16 +51,17 @@ function line(c: Ctx, x: number) {
 function question(c: Ctx) {
   // in from the left, a breath on the form, then out and into the app
   const x = c.g < OUT_AT ? lerp(-260, 540, inOut(c.g, IN_AT, 16))
-    : lerp(540, APP_X, inOut(c.g, OUT_AT, 22));
+    : lerp(lerp(540, 1150, inOut(c.g, OUT_AT, 12)), APP_X,
+      inOut(c.g, HOME_AT, 16));
   const y = centreOfLock[1];
   const inside = Math.abs(x - 540) < 300;
-  const flat = ramp(c.g, OUT_AT + 18, 8);
+  const flat = ramp(c.g, HOME_AT + 10, 8);
   if (c.g < IN_AT || flat >= 1) return { x, items: [] };
-  const answered = x > 540 + 260;
+  const answered = x > 800;
   return { x, items: bubble('q', answered ? c.s.cross.steps.at(-1) ?? ''
     : c.s.carry.message, answered ? c.s.cross.title : c.s.carry.who,
   c.d.display, answered ? c.d.paper : c.d.accent, c.d.ground,
-  pose(x, y, 0, (inside ? 0.62 : 0.85) * (1 - flat), 0.85 * (1 - flat))) };
+  pose(x, y, 0, (inside ? 0.68 : 0.85) * (1 - flat), 0.85 * (1 - flat))) };
 }
 
 export function cross(c: Ctx): Out {
@@ -70,7 +75,7 @@ export function cross(c: Ctx): Out {
   // the line is drawn over the form: it is seen to cross it
   return { world: [...form(c), ...line(c, q.x), ...face, ...q.items,
     ...(c.g > 20 ? app(k, c.s.cross.title, c.s.cross.steps, APP_X, APP_Y,
-      c.g, 50) : [])], screen: [
+      c.g, APP_AT) : [])], screen: [
     ...headline('h-cross', setLines(c.s.cross.line, c.d.display), c.g,
       { at: 10, out: c.len - 7, face: c.d.display, ink: c.d.paper,
         accent: c.d.accent }),

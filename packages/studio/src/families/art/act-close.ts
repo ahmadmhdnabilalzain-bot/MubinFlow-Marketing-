@@ -27,7 +27,8 @@ function sunk(c: Ctx): Item[] {
   const parts = who.flatMap(({ m, name, h }, i) => {
     const p = piece(c.d.lock, m, i, who.length, h.r, [540, y + bob], half, 1);
     return character(`c${i}`, m, name, { x: p.x, y: p.y, r: half * 0.41,
-      turned: 0, away: h.away, gaze: [0, 0], eyes: false, rot: 0, bare: ramp(c.g, 10, 14)
+      turned: 0, away: h.away, gaze: [0, 0], eyes: false, rot: 0,
+      bare: ramp(c.g, 10, 14)
     }, c.f, c.d.ground, i, p.outline);
   });
   const wink = c.d.eyes && c.g > 62 && c.g < 72;

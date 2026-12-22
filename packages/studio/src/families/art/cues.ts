@@ -2,7 +2,7 @@
 // The score is built from this list, so a hit cannot drift off its frame.
 import { VISITS } from './act-carry';
 import { LOCK_AT } from './act-join';
-import { IN_AT, OUT_AT } from './act-cross';
+import { APP_AT, IN_AT, OUT_AT } from './act-cross';
 import { nameAt } from './act-meet';
 import { actsOf, type Act, type Direction } from './types';
 
@@ -28,7 +28,7 @@ const join = (): Rel[] => [[6, 'turn'], [18, 'slam'], [26, 'slam', 1],
   [LOCK_AT - 45, 'riser'], [LOCK_AT, 'hit'], [LOCK_AT + 15, 'name']];
 
 const cross = (): Rel[] => [[IN_AT, 'pass'], [OUT_AT, 'answer'],
-  [10, 'slam'], [18, 'slam', 1], [50, 'step'], [65, 'step', 1]];
+  [10, 'slam'], [18, 'slam', 1], [APP_AT, 'step'], [APP_AT + 15, 'step', 1]];
 
 const close = (): Rel[] => [[4, 'slam'], [12, 'slam', 1], [18, 'turn'],
   [26, 'mark'], [40, 'button'], [64, 'wink']];
