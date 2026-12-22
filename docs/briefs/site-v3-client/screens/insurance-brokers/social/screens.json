@@ -17,7 +17,7 @@
     "id": "broker-quotes",
     "file": "broker-quotes.png",
     "title": "Quotations",
-    "shows": "Two quotations shared with clients: date, amount.",
+    "shows": "Under the search, two quotes shared with clients.",
     "label": "Example: demo with fictional data"
   },
   {

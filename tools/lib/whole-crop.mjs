@@ -93,6 +93,8 @@ export async function wholeCrop(file, box) {
   return { left: e.x0, top: e.y0, width: e.x1 - e.x0, height: e.y1 - e.y0 };
 }
 
+const RULE = 0.7; // a line between rows runs most of the way across
+const NEAR = 6; // and is thinner than this
 const FULL = 0.8; // a card's own edge runs most of the way across
 
 /** When `box` holds one card and the page round it, the card alone:
@@ -129,6 +131,23 @@ export async function oneCard(file, box) {
     < height * FULL) return null;
   return { left: l.i, top: t.i, width, height,
     radius: Math.round((width - t.n) / 2) };
+}
+
+/** The lowest line that parts two rows of a list, above `most` pixels of
+ * the box's height: { ...box } ending on it, or null when it has none. */
+export async function rowsOf(file, box, most) {
+  const { at } = await grey(file);
+  const [x1, need] = [box.left + box.width, box.width * RULE];
+  for (let y = box.top + Math.floor(most); y > box.top + most / 3; y--) {
+    let n = 0;
+    for (let x = box.left; x < x1; x++) {
+      const v = at(x, y);
+      if (Math.abs(v - at(x, y - NEAR)) > STEP
+        && Math.abs(v - at(x, y + NEAR)) > STEP) n += 1;
+    }
+    if (n >= need) return { ...box, height: y - NEAR - box.top };
+  }
+  return null;
 }
 
 export const sizeOf = async (file) => {

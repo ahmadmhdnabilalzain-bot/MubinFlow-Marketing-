@@ -104,3 +104,20 @@ test('the screens of a set stand on one grid, edge to edge with the words',
     assert.deepEqual(a.picture.box, b.picture.box);
     assert.deepEqual(a.text.box, b.text.box);
   });
+
+test('a list too tall for its box ends between two of its rows',
+  async () => {
+    const list = await draw('list', '<rect x="80" y="60" width="600" '
+      + 'height="800" rx="16" fill="#fff" stroke="#e4e7ec" '
+      + 'stroke-width="2"/>' + [0, 1, 2, 3].map((i) => `<rect x="110" y="${
+        100 + i * 200}" width="300" height="24" fill="#222"/><rect x="100" `
+        + `y="${240 + i * 200}" width="560" height="2" fill="#dde1e6"/>`)
+      .join(''));
+    const r = await wholeScreens({ v: 1, frames: [0, 1].map(() => frame(
+      [0.05, 0.05, 0.55, 0.92], { x: 72, y: 424, w: 936, h: 600 })
+      .frames[0]) }, [{ id: 's', file: list }], 'en');
+    const { crop, box } = r.doc.frames[0].picture;
+    const foot = (crop[1] + crop[3]) * 900;
+    assert.ok(foot > 425 && foot < 441, `${foot}`);
+    assert.ok(box.w > 760, `${box.w}`);
+  });
