@@ -15,6 +15,8 @@ import { lockRun } from './lib/run-lock.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileAccepted, orderPictures, restoreAccepted } from
+  './lib/picture-file.mjs';
 import { OWN, openOwnOrder } from './lib/social-own-order.mjs';
 import { clearWait, openRun, shape } from './lib/social-run.mjs';
 const { fileRecords } = await import(
@@ -57,6 +59,9 @@ if (verb === 'next') {
   if (!lockRun(lock)) usage(`another run is already running (${lock})`);
 }
 
+// accepted pictures are read back from the store and filed into it
+const kept = await orderPictures(home);
+await restoreAccepted(kept);
 const records = fileRecords(path.join(home, 'records'));
 await openOwnOrder(records);
 const run = await openRun({ records, folder: path.join(home, 'work'),
@@ -86,8 +91,11 @@ if (ACTS.includes(verb)) {
 }
 if (verb === 'next') {
   await clearWait(records);
-  for (const x of await run.tick()) console.log(`${x.slot}: ${x.state}`);
+  try {
+    for (const x of await run.tick()) console.log(`${x.slot}: ${x.state}`);
+  } finally { await fileAccepted(kept); }
 }
+if (verb === 'words') await fileAccepted(kept);
 const rec = await run.state();
 if (!rec?.pieces.length) console.log('no piece made yet');
 for (const p of rec?.pieces ?? []) {
