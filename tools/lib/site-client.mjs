@@ -136,11 +136,11 @@ export function approveSiteDocs(file, { typed, by, shown }) {
 
 export function askDocChange(file, artifact, { note, by, shown }) {
   return serial(async () => {
+    const long = overNote(noteOf(note)) ?? overName(by);
+    if (long) return { ...no('too-long'), message: long };
     const doc = siteDocsView(file).docs.find((d) => d.artifact === artifact);
     const said = noteOf(note);
     if (!said) return no('no-note');
-    const long = overNote(said) ?? overName(by);
-    if (long) return { ...no('too-long'), message: long };
     if (doc?.state === 'change-asked' && doc.note === said) {
       return { ok: true };
     }
