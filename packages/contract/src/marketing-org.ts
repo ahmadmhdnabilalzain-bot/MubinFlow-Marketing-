@@ -164,6 +164,12 @@ export const MarketingApprovalWhen = z.enum([
 ]);
 export type MarketingApprovalWhen = z.infer<typeof MarketingApprovalWhen>;
 
+/** The client act that closes a record no seat signs. */
+export const MarketingSettledBy = z.enum([
+  "client-pick",
+]);
+export type MarketingSettledBy = z.infer<typeof MarketingSettledBy>;
+
 /** The agents: title, group and place in the org chart. */
 export const MARKETING_AGENTS = [
   {
@@ -1337,6 +1343,7 @@ export const MARKETING_ARTIFACTS = [
     consumers: ["generation-specialist", "account-manager"],
     reviewers: [],
     signOff: null,
+    settledBy: "client-pick",
     approval: null,
   },
   {
@@ -1348,6 +1355,7 @@ export const MARKETING_ARTIFACTS = [
     consumers: ["creative-director", "account-manager"],
     reviewers: [],
     signOff: null,
+    settledBy: "client-pick",
     approval: null,
   },
   {

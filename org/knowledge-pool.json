@@ -665,11 +665,11 @@
   },
   "website/craft": {
    "files": 1734,
-   "bytes": 11301819
+   "bytes": 11301844
   },
   "logo-and-identity/craft": {
    "files": 906,
-   "bytes": 6166427
+   "bytes": 6166452
   },
   "seo-geo/craft": {
    "files": 951,
@@ -21256,9 +21256,9 @@
      "concept-cards.md": [
       "Template: concept-cards",
       "The card step of a website order (`LEDGER.md` 4...",
-      "f71d19a199c43113",
+      "1ad9f120c5f2a3de",
       "craft",
-      1263
+      1288
      ],
      "council-record.md": [
       "Template: council-record",

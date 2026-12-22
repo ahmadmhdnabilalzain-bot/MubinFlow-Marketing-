@@ -33,8 +33,11 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
   'website-copy'];
 const missing = (o) => SITE.filter((a) => !o.signed?.includes(a));
+// a card order holds no council: its first later step makes the read
+const readFirst = (o) => (o.businessRead ? [] : ['business-read']);
 const PRE = {
-  'council-record': (o) => (o.businessRead ? [] : ['business-read']),
+  'council-record': readFirst,
+  'website-visuals': readFirst,
   'website-design': missing,
   'website-build': missing,
 };
