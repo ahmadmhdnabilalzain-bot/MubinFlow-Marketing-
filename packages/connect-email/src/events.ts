@@ -5,7 +5,7 @@
 // next page is followed only on Mailgun's own host. An event's time
 // is read as the reference says (nanoseconds) or the manual says
 // (seconds), by its size. The recipient is `envelope.targets`.
-import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import { marketingOk, marketingRefuse } from "@payroll/marketing/common";
 import type { EmailCtx } from "./ctx";
 import { isDomain, openKey, tidy, type Ans, type Json } from "./mailgun";
 import { pages, type Withdrawal } from "./suppress";

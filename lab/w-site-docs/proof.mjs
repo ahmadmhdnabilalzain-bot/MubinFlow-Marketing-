@@ -14,6 +14,11 @@ const dir = path.join(top, 'order');
 // PROOF_ORDER: a copy that already holds filed legal texts
 fs.cpSync(process.env.PROOF_ORDER
   ?? path.join(root, 'jobs', 'mubinflow-ae-site'), dir, { recursive: true });
+// the paid run's own answers never mix with the stand-ins'
+const cache = path.join(dir, 'docs', 'site-cache');
+for (const n of fs.existsSync(cache) ? fs.readdirSync(cache) : []) {
+  if (n.startsWith('website-copy')) fs.rmSync(path.join(cache, n));
+}
 const jobs = path.join(top, 'jobs');
 fs.mkdirSync(path.join(jobs, 'internal', 'INT-mubinflow-ae-site'),
   { recursive: true });

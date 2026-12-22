@@ -15,6 +15,10 @@ export const FormSpec = z.strictObject({
   /** The business named in the consent line, in each language. */
   business: z.strictObject({ en: Plain, ar: Plain }),
   languages: z.array(Lang).min(1).max(2),
+  /** The line the page's tick box shows, when the page writes its own:
+   * the note to the client quotes what the visitor agreed to. */
+  consentText: z.strictObject({ en: z.string().min(1).max(600),
+    ar: z.string().min(1).max(600) }).optional(),
   /** Where the page posts: an https address or a path on the site. */
   action: z.string().max(300).regex(/^(https:\/\/|\/)[^\s"'<>]+$/),
   phone: Ask.default("optional"),

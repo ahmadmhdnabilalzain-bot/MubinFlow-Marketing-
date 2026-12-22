@@ -24,9 +24,10 @@ const consentOf = (f) => {
 
 /** The English of each word, keyed as the document keeps it. */
 export const formEnglish = (f) => ({ name: 'Your name',
-  email: 'Your email address', subject: 'Subject', demo: 'Demo',
-  inquiry: 'Enquiry', privacy: 'Privacy request',
-  message: 'Your message', consent: consentOf(f), send: 'Send request',
+  email: 'Your email address', subject: 'Subject',
+  question: 'What do you need?', demo: 'Demo', enquiry: 'Enquiry',
+  privacy: 'Privacy request', message: 'Your message',
+  consent: consentOf(f), send: 'Send request',
   success: 'Thank you. Your request has been sent.',
   invalid: 'Please fill in every field and tick the box.',
   failed: 'Your request was not sent. Please try again.' });

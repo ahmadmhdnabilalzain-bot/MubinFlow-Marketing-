@@ -875,5 +875,14 @@
    "tools/lib/host-settings.mjs"
   ],
   "why": "one more order is lifted by the owner; every other stays held"
+ },
+ {
+  "id": "4yw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/site-social-links.test.mjs"
+  ],
+  "why": "the order files all five accounts; the build links only those"
  }
 ]

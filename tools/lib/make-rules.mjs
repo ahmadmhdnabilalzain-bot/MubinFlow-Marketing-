@@ -11,6 +11,7 @@ import { staleReadProblems } from './read-brief.mjs';
 import { startProblems } from './step-loop.mjs';
 import { sectorReadyProblems } from './reference-index.mjs';
 import { internalOf, split } from './client-lines.mjs';
+import { SITE_APPROVED } from './site-approval.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -225,7 +226,9 @@ const NOT_CLIENT = ['lead', 'operator', 'agent'];
 export function signoffProblemLines(order, artifact, typed, by, ctx) {
   const out = [];
   const waits = list(order.awaiting).some((a) => a.artifact === artifact);
-  if (list(order.signed).includes(artifact)) {
+  // a website document a seat signed still takes the client's own word
+  if (list(order.signed).includes(artifact)
+    && !(waits && SITE_APPROVED.includes(artifact))) {
     return [split('signoff', 'signed',
       `signoff-signed: ${artifact} is already signed off`)];
   }

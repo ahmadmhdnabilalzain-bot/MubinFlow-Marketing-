@@ -218,6 +218,7 @@
    "why": "a judge or beat check: it scores a made piece, makes none",
    "files": [
     "tools/cd-judge.mjs",
+    "tools/lib/build-match-command.mjs",
     "tools/concept-bench.mjs",
     "tools/cursors-beat.mjs",
     "tools/effects-beat.mjs",

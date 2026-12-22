@@ -11,17 +11,37 @@ import { createHash } from 'node:crypto';
 /** False once any file of the record was changed outside the flow. */
 export const madeByAgent = (rec) => !rec?.handEdited?.length;
 
-const bodyOf = (bytes) => {
+/** The same value with every object's fields in one fixed order: the
+ * store files a document's fields in its own order (4yv). */
+const inOrder = (v) => (Array.isArray(v) ? v.map(inOrder)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort()
+    .map((k) => [k, inOrder(v[k])])) : v);
+
+const bodyOf = (bytes, tidy) => {
   try {
     const { body } = JSON.parse(bytes.toString('utf8'));
-    return body === undefined ? bytes : JSON.stringify(body);
+    return body === undefined ? bytes : JSON.stringify(tidy(body));
   } catch { return bytes; }
 };
 
-function fingerprint(file) {
-  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return 'missing';
-  return createHash('sha256').update(bodyOf(fs.readFileSync(file)))
-    .digest('hex');
+const hash = (file, tidy) => createHash('sha256')
+  .update(bodyOf(fs.readFileSync(file), tidy)).digest('hex');
+
+const there = (file) => fs.existsSync(file) && fs.statSync(file).isFile();
+
+const fingerprint = (file) => (there(file) ? `v2:${hash(file, inOrder)}`
+  : 'missing');
+
+/** Whether the file is as stamped; a stamp of the first kind, taken in
+ * the fields' own order, is renewed once it is seen to hold. */
+function holds(file, rec, k) {
+  const was = rec.fingerprints[k];
+  const now = fingerprint(file);
+  if (was === now) return true;
+  if (was.startsWith('v2:') || !there(file)
+    || was !== hash(file, (v) => v)) return false;
+  rec.fingerprints[k] = now;
+  return true;
 }
 
 const recordsIn = (order) => (Array.isArray(order?.records)
@@ -60,7 +80,7 @@ function makers(order) {
 function markHandEdits(dir, order, remade = new Set()) {
   for (const [k, rec] of makers(order)) {
     if (remade.has(k)) continue;
-    const same = fingerprint(fileOf(dir, k)) === rec.fingerprints[k];
+    const same = holds(fileOf(dir, k), rec, k);
     if (same === (rec.handEdited?.includes(k) === true)) {
       setMark(rec, k, !same);
     }

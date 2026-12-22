@@ -25,7 +25,8 @@ test('the words follow the signed facts and name no time', async () => {
   const en = formEnglish(facts(TICK));
   assert.match(en.consent, /outside the UAE/);
   assert.doesNotMatch(formEnglish(facts('')).consent, /outside/);
-  assert.equal(en.inquiry, 'Enquiry');
+  assert.equal(en.enquiry, 'Enquiry');
+  assert.ok(en.question);
   assert.doesNotMatch(Object.values(en).join(' '),
     /inquir|within|hours?\b|days?\b|shortly|soon/i);
 });
@@ -59,4 +60,13 @@ test('a line the gate would refuse goes back to our writer', async () => {
   assert.equal(n, 2);
   assert.match(draft.group.lines.find((l) => l.id === 'consent').ar,
     /الإمارات/);
+});
+
+test('the words are the ones the website\'s contract asks for', () => {
+  const src = fs.readFileSync(new URL('../packages/contract/src/'
+    + 'marketing-art-website-copy.ts', import.meta.url), 'utf8');
+  const keys = [...src.match(/ContactForm = z\.strictObject\(\{([^}]+)\}/)[1]
+    .matchAll(/(\w+): Line/g)].map((m) => m[1]);
+  assert.deepEqual(Object.keys(formEnglish(facts(TICK))).sort(),
+    keys.sort());
 });

@@ -157,7 +157,7 @@
       "costUsd": 0.266812,
       "orderFileVersion": 1,
       "fingerprints": {
-        "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
+        "docs/assessment-website.json": "v2:5c937ed53ca9bf6d7ea91ba9662e9da1709fec6dff4de27270890a7615091a7a"
       }
     },
     {
@@ -225,7 +225,7 @@
         "words": "Okay, fine, but what's the point if the account manager"
       },
       "fingerprints": {
-        "docs/client-brief.json": "2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
+        "docs/client-brief.json": "v2:2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
       }
     },
     {
@@ -275,7 +275,7 @@
         "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
       ],
       "fingerprints": {
-        "docs/website-concept.json": "5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
+        "docs/website-concept.json": "v2:5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
       }
     },
     {
@@ -328,7 +328,7 @@
       "design": "card-s-3",
       "orderFileVersion": 1,
       "fingerprints": {
-        "docs/website-concept-pictures.json": "baa400968a89b0a95382ced1b749de0af9fa3f23f7fbc55e1e20f5d415993681"
+        "docs/website-concept-pictures.json": "v2:db67a2f34e58e274b3a56b72ab76171b47ddbcf94572e3f911ee40eb05b372f8"
       }
     },
     {
@@ -350,7 +350,7 @@
       "costUsd": 0,
       "orderFileVersion": 1,
       "fingerprints": {
-        "docs/measurement-plan.json": "f3c2af426c784d6d26059721b7deed60ae5f7816aea176b34badbf7232304272"
+        "docs/measurement-plan.json": "v2:168b9fd1eb3c9acd4ddeccff9d29c03085a820f6d66356eb033be29d12af6e94"
       }
     },
     {
@@ -399,7 +399,7 @@
       "costUsd": 0,
       "orderFileVersion": 1,
       "fingerprints": {
-        "docs/arabic-brand-sheet.json": "41b32d3d53f0bcd066b322fd96d8606f01c49bef14407b44a23257d985eb6163"
+        "docs/arabic-brand-sheet.json": "v2:755eedf65a0ae1dcedbcb3f9a88fa4036b9b1febe987635ea98deaa2509feeae"
       }
     },
     {
@@ -448,7 +448,7 @@
       "costUsd": 0,
       "orderFileVersion": 1,
       "fingerprints": {
-        "docs/website-brief.json": "339565769ca137367c92eb9d3d63798d4b4bcef248bf52c5ed2e5eae716eafac"
+        "docs/website-brief.json": "v2:25b9e9d9990080f7c39b0cf1ace5fea40df5d63f4a9118d4a0d9349990249bbd"
       }
     },
     {
@@ -1502,6 +1502,28 @@
       "given": true,
       "on": "2026-12-21",
       "ledger": "4xh"
+    }
+  ],
+  "socialLinks": [
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/quotesdone.technologies"
+    },
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/company/quotesdone/"
+    },
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@quotesdone.technologies"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/@quotesdone.technologies"
+    },
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/share/1Bm84ttJGy/"
     }
   ]
 }

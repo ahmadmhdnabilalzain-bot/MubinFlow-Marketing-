@@ -2,7 +2,7 @@
 // are absent fields. A phone is written in `+` form (a number starting
 // 0 is read as a UAE number). Errors name fields, never their values.
 import { z } from "zod";
-import { marketingParse } from "@payroll/marketing/marketing";
+import { marketingParse } from "@payroll/marketing/common";
 import { Lang, type FormSpec } from "./spec";
 
 const ADDR = /^[^\s@<>",;]{1,64}@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;

@@ -54,16 +54,23 @@ test('given: the brief and plan ask for neither, and say so', async () => {
   assert.match(JSON.stringify(plan.body.dataSources), /set on the host/);
 });
 
+test('no client document names a setting in its body', async () => {
+  for (const make of [websiteBrief, measurementPlan]) {
+    const doc = await made(order(ROWS), make);
+    assert.doesNotMatch(JSON.stringify(doc.body), /SITE_[A-Z]+/);
+  }
+});
+
 test('not given: today\'s open items stay', async () => {
   const brief = await made(order(undefined), websiteBrief);
   assert.match(open(brief), /client app address is not yet given/);
   assert.match(open(brief), /inbox address[^\n]*not yet given/);
 });
 
-test('the Start button names the setting when it is given', () => {
+test('the Start button says the address is given, not where', () => {
   const f = factsOf(order(ROWS));
   const app = f.products.find((p) => p.kind === 'app');
-  assert.match(destinationOf(app, f.host), /set on the host.*SITE_APP_URL/);
+  assert.match(destinationOf(app, f.host), /client-app: given/);
   assert.match(destinationOf(app), /not yet given/);
   assert.ok(actionsOn('home', f).includes(app));
 });
