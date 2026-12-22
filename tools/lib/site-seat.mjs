@@ -2,6 +2,7 @@
 // the one generation loop, metered under the order's job number and
 // spend rule, its answer kept on disk so that a restart pays nothing
 // twice. Faults are told all at once and repaired by field only.
+import { marked } from './site-arabic-fields.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -61,6 +62,11 @@ const repairSpec = (spec, out, bad, n) => ({ ...spec,
     + `holding ONLY these fields, repaired: ${
       [...new Set(bad.map((b) => b.field))].join(', ')}.` });
 
+/** A repaired field is taken only in the shape it had: a text answered
+ * with an object is no repair. */
+const sameKind = (was, now) => now !== undefined && (was === undefined
+  || (typeof was === typeof now && Array.isArray(was) === Array.isArray(now)));
+
 /** Asks, then repairs only the faulted fields, at most REPAIRS times.
  * `check(answer)` returns [{ field, fault }]. An answer still wrong is
  * never kept as final: its files go, and a restart asks again. */
@@ -70,13 +76,14 @@ export async function seatRepaired(ctx, spec, check) {
     task: `${spec.task}\n\nAn earlier answer was refused for:\n${
       fs.readFileSync(note, 'utf8')}` } : spec;
   const used = [];
-  let out = await seatJson(ctx, asked, used);
+  let out = marked(await seatJson(ctx, asked, used));
   for (let n = 1; n <= REPAIRS; n += 1) {
     const bad = check(out);
     if (bad.length === 0) return out;
-    const patch = await seatJson(ctx, repairSpec(asked, out, bad, n), used);
+    const patch = marked(await seatJson(ctx,
+      repairSpec(asked, out, bad, n), used));
     out = { ...out, ...Object.fromEntries(bad.map((b) => b.field)
-      .filter((k) => k in patch).map((k) => [k, patch[k]])) };
+      .filter((k) => sameKind(out[k], patch[k])).map((k) => [k, patch[k]])) };
   }
   const left = check(out);
   if (left.length === 0) return out;

@@ -3,8 +3,7 @@ $ concept
 the signed website-concept is used as it stands
 
 $ make website-brief held
-REMAKE website-brief: source corrected before the client's approval
-WAITING website-brief: held (4ua): the review and sign-off of website-brief v4 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"website-brief","version":4,"agent":"operations-manager"} with `ledger`, `words` and `date` quoting the owner
+WAITING website-brief: the client has not yet approved it on their page
 seat calls: 0; agent runs: none
 
 $ make measurement-plan held
@@ -12,17 +11,17 @@ REFUSED make-exists: measurement-plan is already made and signed off for this or
 seat calls: 0; agent runs: none
 
 $ make arabic-brand-sheet held
-WAITING arabic-brand-sheet: held (4ua): the review and sign-off of arabic-brand-sheet v2 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"arabic-brand-sheet","version":2,"agent":"creative-director"} with `ledger`, `words` and `date` quoting the owner
-seat calls: 1; agent runs: none
+WAITING arabic-brand-sheet: the client has not yet approved it on their page
+seat calls: 0; agent runs: none
 
 $ make website-copy held
-REFUSED make-needs: website-copy: arabic-brand-sheet is not signed off
-seat calls: 0; agent runs: none
+WAITING website-copy: held (4ua): the review and sign-off of website-copy v1 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"website-copy","version":1,"agent":"creative-director"} with `ledger`, `words` and `date` quoting the owner
+seat calls: 19; agent runs: none
 
 === the lead writes the lift entries; new processes ===
 
 $ make website-brief lifted
-WAITING website-brief: held (4ua): the review and sign-off of website-brief v4 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"website-brief","version":4,"agent":"operations-manager"} with `ledger`, `words` and `date` quoting the owner
+WAITING website-brief: the client has not yet approved it on their page
 seat calls: 0; agent runs: none
 
 $ make measurement-plan lifted
@@ -30,36 +29,36 @@ REFUSED make-exists: measurement-plan is already made and signed off for this or
 seat calls: 0; agent runs: none
 
 $ make arabic-brand-sheet lifted
-RECORDED arabic-brand-sheet make by arabic-editor (USD 0.0000)
-RECORDED arabic-brand-sheet sign-off by creative-director (approved) (USD 0.0042)
-AWAITING arabic-brand-sheet: the client's typed confirming word signs it (signoff <order> arabic-brand-sheet --typed <word>)
-seat calls: 0; agent runs: sign arabic-brand-sheet
+WAITING arabic-brand-sheet: the client has not yet approved it on their page
+seat calls: 0; agent runs: none
 
 === the copy run dies on one page; a new process ===
 
 $ make website-copy crash
-REFUSED make-run-failed: website-copy: the process died at website-copy-contact-ar
-seat calls: 9; agent runs: none
-
-$ make website-copy lifted
 RECORDED website-copy make by copywriter (USD 0.0000)
 RECORDED website-copy sign-off by creative-director (approved) (USD 0.0042)
 AWAITING website-copy: the client's typed confirming word signs it (signoff <order> website-copy --typed <word>)
-seat calls: 10; agent runs: review website-copy, review website-copy, sign website-copy
-
-=== one client approval for the three documents ===
-
-$ approve website-documents
-REFUSED signoff-not-awaiting: website-brief is not waiting for the client's sign-off
+seat calls: 0; agent runs: review website-copy, review website-copy, sign website-copy
 
 $ make website-copy lifted
 WAITING website-copy: the client has not yet approved it on their page
 seat calls: 0; agent runs: none
 
+=== one client approval for the three documents ===
+
+$ approve website-documents
+SIGNED website-brief by the owner (typed word)
+SIGNED arabic-brand-sheet by the owner (typed word)
+SIGNED website-copy by the owner (typed word)
+
+$ make website-copy lifted
+REFUSED make-exists: website-copy is already made and signed off for this order; a signed document is not made again
+seat calls: 0; agent runs: none
+
 $ needs 
-website-design: needs still open: website-visuals, website-copy
-website-build: needs still open: website-copy, website-visuals, website-design, website-brief, website-motion-choice
-signed: assessment-website, council-record, client-brief, website-concept, website-concept-pictures, measurement-plan
+website-design: needs still open: website-visuals
+website-build: needs still open: website-visuals, website-design, website-motion-choice
+signed: assessment-website, council-record, client-brief, website-concept, website-concept-pictures, measurement-plan, website-brief, arabic-brand-sheet, website-copy
 needs met by signed sources: marketing-strategy<-website-brief, access-checklist<-measurement-plan, agency-recommendation<-measurement-plan
 
-Copy of the order: COPY/order
+Copy of the order: <copy>/order

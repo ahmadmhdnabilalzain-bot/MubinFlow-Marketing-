@@ -21,35 +21,39 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T05:16:41.940+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T06:30:09.134+04:00 through the signoff command"
     },
     "openItems": [
       {
-        "item": "Confirm that the names stay in Latin letters.",
+        "item": "Confirm that the brand and product names stay in Latin letters inside Arabic lines.",
         "owner": "client"
       },
       {
         "item": "Social and e-mail are not in this order: their register is set when ordered.",
         "owner": "arabic-editor"
+      },
+      {
+        "item": "Confirm that the names stay in Latin letters.",
+        "owner": "client"
       }
     ],
     "handOff": [],
     "answers": [
       {
         "point": "s1-1",
-        "done": "Stand-in answer: rebuilt from the signed documents."
+        "done": "The date format now reads 21 ديسمبر 2026 (day, Arabic month name, year), and its row says the numeric day-first form, 21/12/2026, is for data fields only."
       },
       {
         "point": "s1-2",
-        "done": "Stand-in answer: rebuilt from the signed documents."
+        "done": "Words not used now lists AI and الذكاء الاصطناعي, with ذكي (smart) instead: smart leads, and AI only where accurate and in context, never in a headline idea, as the emphasis or for our agency's own work."
       },
       {
         "point": "s1-3",
-        "done": "Stand-in answer: rebuilt from the signed documents."
+        "done": "The CRM and ERP rows now give النظام المتكامل لقطاعكم (the all-in-one system for your sector) instead, and إدارة علاقات العملاء and تخطيط موارد المؤسسات are listed as not used too."
       },
       {
         "point": "s1-4",
-        "done": "Stand-in answer: rebuilt from the signed documents."
+        "done": "The time is now written 2:30 م on a 12-hour clock with ص or م in UAE time (2:30pm in English copy), and the unit is written in full as 5 كيلومترات (5 kilometres in English)."
       }
     ],
     "ledger": [

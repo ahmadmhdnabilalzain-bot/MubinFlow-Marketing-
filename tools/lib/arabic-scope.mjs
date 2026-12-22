@@ -117,6 +117,7 @@ export const RULES = [
   M('tools/lib/site-owner-facts.mjs',
     'compliance-claim words looked for on a built page; never shown'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
+  S('tools/lib/social-order-next-cases.mjs', 'stand-in cases of a test'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
   F('packages/signup/src/issuer.ts',
     'the Arabic trade name of the issuer is a legal name (4vk)'),
