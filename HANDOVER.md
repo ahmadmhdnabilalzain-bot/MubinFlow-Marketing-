@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T23:38Z (new lead)
+Updated: 2026-12-22T09:10Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4yw).
+2. LEDGER.md, newest entries first (latest: 4xe to 4yx).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,130 +25,55 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 03:14Z)
+## Current state (22 December, 09:10Z)
 
-Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
-decisions today: LEDGER 4xy to 4yw. Detailed log of the day:
-docs/history/handover-archive.md (top).
+Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
+LEDGER 4xy to 4yx.
 
-- Own site (order mubinflow-ae-site): the card concept path is live
-  (4yg). Brief v9 signed (4yl, 4ym). Owner picked card-s-3 "The Working
-  Proof" (4yo).
-- CONCEPT APPROVED 22:47Z: the picked card was written out as a whole
-  page, sent back twice by the creative director's review (11 points,
-  then 2) and approved at version 33. It is filed on the order. The
-  three reviews: jobs/mubinflow-ae-site/docs/website-concept-review-*.
-- SIGNED 22:57Z on that review through the flow's `step` command; the
-  picked picture is filed; the client's own Privacy and Terms texts
-  (English and Arabic) are filed with `legal`.
-- Earlier steps of the site documents and of the joins (to 01:00Z):
-  docs/history/handover-archive.md, "22 December, early".
-- Real documents signed today: measurement-plan 2 (00:36Z) and
-  website-brief 3 (01:06Z, waits for the owner's one approval of all
-  four). Next: arabic-brand-sheet, then website-copy (both lifts filed).
+- Own site (order mubinflow-ae-site): concept card-s-3 picked (4yo).
+  Brief 4, Arabic sheet 2 and copy 4 are signed by our seats; nothing
+  waits for the owner before the finished site (4yx). Running: visuals,
+  design, build, in one command: `node --import tsx
+  tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
+  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
+  read the site in both languages, compare with the picked card, and
+  tell the owner it is ready.
+- Social test (LEDGER 4yy, worktree /home/user/wt-social, branch
+  claude/w-social-design): each product has its own set. Order
+  mubinflow-social-1 is now three pieces of Insurance Brokers: carousel,
+  motion graphics, cinematic; no static post. A worker is capturing its
+  screens in both languages; then test, commit, `next --spend` for p1.
+  The Marketing set waits for its app; its finished post is parked in
+  jobs/mubinflow-social-1-marketing-parked.
+- Website: text, pictures and design are filed; the pages are being
+  built (tools/site-build-run.mjs, log build6).
+- Mended today, each with a test: a reviewer's exact words go straight
+  into a returned copy; the Arabic check takes a reader's correction; a
+  refused picture prompt goes back to its writer; every render names its
+  prompt; no money limit on our own order (4ys); a card order skips the
+  motion steps; the review lifts reach each step's own generations.
+- Running helpers: "Make the card order finish by itself"
+  (claude/w-card-finish: the built page against the approved picture,
+  4qh; needs an independent review, then join) and "Review the social
+  post code" (claude/w-review-social: join its fixes).
+- Sub-sessions: W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB. Waiting
+  for the account's limit: W-GO-LIVE session_01VEtrwo4XQbKbj5Ds7GDBsU,
+  W-HOST-2 session_01VEtrwnQPUTvaZEywgJ4jKp, W-BLOCKS
+  session_01VEtrwjc2sQsY6fBJgUMKdY.
 - The Arabic checkers must run on the machine that makes Arabic:
-  `bash tools/arabic-tools-setup.sh` (10 to 20 minutes), then export
-  ARABIC_TOOLS_PYTHON and CAMELTOOLS_DATA as it prints. The production
-  image lacks them: W-DEBT-B is adding them (would have stopped every
-  live Arabic order).
-- Accepted looks: home first screen, Insurance Brokers page, Marketing
-  page opening. Site words in all shots are stand-ins.
+  `bash tools/arabic-tools-setup.sh`, then export ARABIC_TOOLS_PYTHON
+  and CAMELTOOLS_DATA as it prints.
+- The owner's 12 repositories (22 December) were read: none is installed
+  or copied. Ideas to build ourselves after the site and the four pieces:
+  the phone check must also read a page's own `telephone` and `tel:`
+  links (tools/lib/seo-geo-g-schema2.mjs `nap`, a real hole); demo films
+  that zoom on clicks (site_film.py); ad fatigue against each ad's own
+  best week; a moving first frame for reels; a caption check that the
+  first spoken words are not lost.
+- To ask the owner before 23 December: new due dates for the older
+  owner rules, else the ledger-map test goes red.
 - For the owner at launch: the judging hold (4oj) stops every CLIENT
-  order at the concept sign-off and again at visuals, design, motion.
-- arabic-brand-sheet 2 SIGNED 01:36Z (66 seconds, USD 0.86). The gate's
-  bilingual check had forced a rewrite of quoted terms; fixed ca38a4d60.
-- build-match reviewed and joined (4qh closed): ledger-map all green.
-- SOCIAL TEST (4yu, beside the website): four pieces for MubinFlow -
-  Marketing, goal brand awareness, one at a time, no publishing now.
-  W-SOCIAL-TEST session_01VEtrwmMfUhQzBdb84LAviy prepares it on
-  stand-ins. The real run needs the owner's lift of the judging hold for
-  that order (asked 02:05Z).
-- website-brief 4: its lift is filed; needs the two hostSettings rows in
-  the order (4xg, 4xh; asked 02:05Z).
-- New: W-REVIEW-2 session_01VEtrwkezFK5bCCL3KTeWtd (w-debt-b c1539d1bd,
-  w-debt-a cf280757), W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
-- Joined since: w-cards-app (1d54230a6), w-suite-6 d530ea822, site docs
-  5a815f294, 5130684bb.
-- 4yv: the owner said yes to both (host settings, social order review).
-  website-brief 4 signed by our agents (USD 0.86). website-copy 1 made
-  and past the Arabic gate, RETURNED by the creative director (points in
-  the store). W-SITE-DOCS makes the return reach the writer, and adds
-  the form's product choice, FAQ, Home sections and free checks. Then:
-  review, a lift for version 2 (4yq), run it, the owner's one approval.
-- The owner sleeps from 03:10Z for some hours: "leave you running. So
-  dont expect me to reply. Keep building and upgrading". Their own
-  approvals (site documents, scripts, pieces) wait for them.
-- 4yw (03:10Z): the owner had all five social links added, Facebook too;
-  they are on the order, and the two host settings stay.
-- Joined branches wait: claude/w-review-debt (merges the hand-edit stamp
-  first), claude/w-review-cards-4 11d0e9b78 (seven pages, accepted;
-  design fixes and the client-only approval rule to follow),
-  claude/w-suite-6 c4f195338 and claude/w-social-test.
-- Rulings: form mail by Cloudflare, not Mailgun; no visitor address on
-  a click; a deleted request must be gone (D1 Time Travel).
-- Rehearsal of all four documents on a copy of the real order signs end
-  to end (02:09Z). Joined: ae22fc9f7 (contactForm, legalChanges),
-  fe249758f and 1a74744cf (debt reviews). W-DEBT-B archived; W-IMAGE
-  session_01VEtrwnGKJ3cbK9fmhKe4vp takes the image smoke run.
-- Social test: 7 faults that would give a generic result (carousel was
-  one picture, no shared idea, no script approval); W-SOCIAL-TEST fixes.
-- (done) website-copy waited for: W-REVIEW site docs (the gate's writer
-  judged on its lines only; free engine check first) and W-SITE-DOCS
-  (contactForm, legal texts naming payslips, host settings fact; brief 4
-  is remade after that).
-- In review: w-cards-app 3ece35079, w-debt-a e7d4bea8, w-debt-b 41d3614b.
-  Before a deploy: `app` now also runs the queue worker (memory on the
-  512 MB staging: MARKETING_WORKER=off or a worker service).
-- ALREADY ANSWERED by the owner, never ask again: the Start address
-  (4xh: setting SITE_APP_URL, Render service mubinflow-marketing-staging
-  today) and the contact inbox (4xg: setting SITE_FORM_INBOX, the value
-  is in no container now: needed on the host at go-live). Brief 3 says
-  "not given": W-SITE-DOCS corrects the source, then make brief 4.
-- Still the owner's: English as default language; who approves the
-  final preview (4xe and 4xj say the owner reviews live).
-- NEXT: the documents above (each `make`), the client's approval,
-  the Arabic headline gate (it runs inside website-visuals), design and
-  build. The client-app address for Marketing's Start is still open.
-- Reviews of this order are lifted one entry at a time (4yq): versions
-  31 to 33 of the concept and 1 and 2 of website-brief are spent.
-  Open: measurement-plan/account-manager, arabic-brand-sheet and
-  website-copy/creative-director, all version 1. website-brief needs one
-  for version 3.
-- Joined and pushed with this file: cards 1 to 4 with their reviews,
-  own-site-3, site documents and legal pages up to e2f63ce59, one
-  client approval of three documents, client timeline, marketing
-  screens, the app's agents on 5.6 (4yr) with its finished review.
-- Running, none may do a paid run or open a PR: W-SITE-BUILD
-  (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 7 pages, two
-  languages, 3D and motion), W-CARDS-APP
-  (session_01VEtrwmCHBJoFaEo3iihADS, the card path in the live app)
-  with reviewer session_01VEtrwjGDkccmKPW8V2eB6k, W-CARDS-4
-  (session_01VEtrwmJfufpDQ6ZGNan3Rf, last rule gaps),
-  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, the source fix).
-- Joined after its review: the client's approval page. Owed: one live
-  run of a client's change request reaching the maker (4kg).
-- Known red checks, each with an owner: option-keep (the shown set of
-  cards is not kept with the pick, W-CARDS-4), pre-make 4tr (the
-  rehearsal's test kit sits in the paid command, W-CARDS-4).
-- Owner's answer (4yt): the model-call trace check stays as it is; the
-  five parts that make no model call stay reopened.
-- Acceptance: 35 open records, 4 done, 15 not done, 16 reopened
-  (claude/w-accept-reopen; never cherry-pick its removed gate patch).
-- Spend recorded 21 December: about USD 311, the own site about 119.
-- Full tools run at 6e6f50c7e: 6,418 of 6,461 pass; what stays red is
-  mostly machine tools absent here (ffmpeg prores/webm, pysubs2,
-  opencv, OTIO, hunspell). PR #66 merges when suite and check are green.
-- Environment `MubinFlow-Marketing` (env_0192RPNYns8UFp1CKfdrxtCG):
-  unrestricted network, keys saved (fal, Gemini and Google relays,
-  RunPod x3, ElevenLabs, Higgsfield; not ScrapeCreators); setup script
-  installs plugins, pnpm deps and the reranker. Default workspace still
-  reinstalls many plugins (owner to paste the trimmed script).
-- Old-account sessions were told to stop by notice (top of this file).
-- Parked: paid Arabic gate run for working-step messages (M6) and the
-  old pick-window client copy; KEEP_NOTE and FAMILY_RULE still mention
-  "Coming soon" (old path); 36 acceptance records not done/reopened.
-- Workers run narrow tests only; the lead runs the full set at
-  integration.
+  order at the concept sign-off and at visuals, design, motion.
 
 ## Branches
 

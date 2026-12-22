@@ -11,8 +11,9 @@ import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
-import { saveBuild, tellDiffers } from "./build-record";
-import { publishSite } from "./site-publish";
+import {
+  syncBuild, tellDiffers, tellWaits, type Doc,
+} from "./build-record";
 import { fileCardDocs } from "./card-filing";
 import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
@@ -66,8 +67,8 @@ export type OrderDeps = { files: Files; tools: Tools; makers?: object;
   /** Where finished sites are served from (`MARKETING_BUILDS_DIR`). */
   builds?: string | undefined };
 
-type Ran = { ok: boolean; message?: string; rebuilt?: boolean;
-  told?: boolean; doc?: { envelope: object; body: object } };
+type Ran = { ok: boolean; message?: string; told?: boolean;
+  waits?: string; doc?: Doc };
 
 /** The jobs table's website-order port, over every client's order file,
  * with the client's own pick joined at its lock. */
@@ -94,10 +95,21 @@ WebsiteOrderPorts {
       d.tools.jobNumberOf(file, id));
     if (!made.ok) console.warn(made.message);
   };
+  /** The newest build is the job's website-build document, so the
+   * change chat and the client's review find it (WL-11), and it is the
+   * one published. */
+  const built = async (c: string, id: string, doc?: Doc) => {
+    const file = d.files(c)[id];
+    if (file) {
+      await syncBuild(h, { builds: d.builds, client: c, file, doc,
+        job: d.tools.jobNumberOf(file, id) });
+    }
+  };
   return { orders: (c) => of(c).orders(c),
     state: async (c, id) => {
       const s = await of(c).state(c, id);
       await fileCards(c, id);
+      await built(c, id);
       return s;
     },
     maySpend: async (c, id, step) => {
@@ -113,19 +125,13 @@ WebsiteOrderPorts {
     run: async (c, id, step, at) => {
       await jobFolder(c, id);
       const r = await of(c).run(c, id, step, at) as Ran;
-      const file = d.files(c)[id]!;
-      const job = d.tools.jobNumberOf(file, id);
-      // the built site is the job's website-build document, so the
-      // change chat and the client's review find it (WL-11); a repair
-      // of the comparison with the approved picture files the next one
-      if (r.doc && (step === "website-build" && r.ok || r.rebuilt)) {
-        await saveBuild(h, c, job, r.doc);
-      }
-      if (step === "website-build" && r.ok || r.rebuilt) {
-        publishSite(d.builds, job, path.dirname(file));
-      }
-      // what still differs after the repairs is our team's, once
+      await built(c, id, r.doc);
+      const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
+      // what still differs after the repairs, or waits, is told once
       if (r.told) await tellDiffers(h, c, job, r.message ?? "");
+      if (r.waits) {
+        await tellWaits(h, c, job, r.waits, r.message ?? "");
+      }
       return r as never;
     } };
 }

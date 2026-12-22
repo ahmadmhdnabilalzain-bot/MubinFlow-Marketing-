@@ -9,7 +9,9 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
-import { assertPremake, current } from "./pre-make.mjs";
+import { readAnswer } from "./gen-loop-answer.mjs";
+import { fitPlan } from "./gen-loop-plan.mjs";
+import { current } from "./pre-make.mjs";
 import { guidelinesOf } from "./plan-guidelines.mjs";
 import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
@@ -47,7 +49,8 @@ async function ask(ctx, step, model, task, files = []) {
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
   // a render made from this text names this call as its plan (4tz)
-  ctx.planId = a.callId;
+  // (a review writes no prompt: the draft's call stays the plan)
+  if (step !== "review") ctx.planId = a.callId;
   ctx.record.calls.push({ step, model: a.model ?? model,
     segments: ctx.pool.segments.map((s) => s.sha) });
   return a.text;
@@ -55,20 +58,22 @@ async function ask(ctx, step, model, task, files = []) {
 
 const mark = (r, name, status) => r.steps.push({ name, status });
 
+/** A prompt held to the pre-make rules before it is rendered. */
+const fitted = (ctx, text, files) => fitPlan(ctx.job, text, files,
+  (task) => ask(ctx, "draft", ctx.models.draft, task));
+
 async function draftStep(ctx, media) {
   // a plan that makes a picture is written with the gate's guideline
   // files in front of it, and lists them (4tn); else the gate refuses
   const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
     : { files: [], text: "" };
-  const text = await ask(ctx, "draft", ctx.models.draft, g.text
-    ? `${g.text}\n\n--- job ---\n${ctx.job.task}` : ctx.job.task);
+  const first = await ask(ctx, "draft", ctx.models.draft, g.text
+    ? `${g.text}\n\n--- job ---\n${ctx.job.task}` : ctx.job.task,
+  ctx.job.files ?? []);
   mark(ctx.record, "pool", "done");
   mark(ctx.record, "draft", "done");
-  if (!media) return { text };
-  assertPremake({ kind: ctx.job.premakeKind ?? ctx.job.kind,
-    madeBy: ctx.job.madeBy, inputs: ctx.job.inputs ?? [], prompt: text,
-    checklist: g.files },
-  { config: ctx.job.premakeConfig });
+  if (!media) return { text: first };
+  const text = await fitted(ctx, first, g.files);
   const render = await ctx.ports.render({ plan: text, stage: "draft",
     job: ctx.job, planId: ctx.planId });
   noteRender(ctx.record, render);
@@ -80,15 +85,17 @@ async function reviewStep(ctx, draft) {
     + (draft.render ? `\n\n--- render ---\n${draft.render.note ?? ""}` : "");
   // the reviewer sees the draft's pixels: the render's pictures, or,
   // for text that is a page, the page shot by the port (fix-seat-sees)
-  const files = draft.render?.files
+  const files = draft.render?.files ?? ctx.job.files
     ?? (ctx.ports.look ? await ctx.ports.look({ text: draft.text,
       job: ctx.job }) : []);
   if (ctx.job.visual && files.length === 0) {
     throw new LoopRefusal("the review of a visual job carries no picture");
   }
-  const text = await ask(ctx, "review", ctx.models.review, task, files);
+  const review = await readAnswer((t) => ask(ctx, "review",
+    ctx.models.review, t, files), task, (text) =>
+    parseReview(text, ctx.pool.segments));
   mark(ctx.record, "review", "done");
-  return parseReview(text, ctx.pool.segments);
+  return review;
 }
 
 async function adjustStep(ctx, draft, review) {
@@ -97,10 +104,10 @@ async function adjustStep(ctx, draft, review) {
     return draft.text;
   }
   const list = JSON.stringify(review.adjustments);
-  const text = await ask(ctx, "adjust", ctx.models.draft,
-    `${ctx.job.task}\n\n--- draft ---\n${draft.text}\n\n--- adjustments `
-    + `---\n${list}`);
-  const a = parseAdjust(text, review.adjustments.length);
+  const a = await readAnswer((t) => ask(ctx, "adjust", ctx.models.draft,
+    t), `${ctx.job.task}\n\n--- draft ---\n${draft.text}\n\n`
+    + `--- adjustments ---\n${list}`, (text) =>
+    parseAdjust(text, review.adjustments.length));
   ctx.record.adjustments = review.adjustments.map((x, i) => ({ ...x,
     ...a.rows[i] }));
   mark(ctx.record, "adjust", "done");
@@ -115,7 +122,9 @@ function noteRender(record, r) {
 async function finalStep(ctx, adjusted, media) {
   let content = adjusted;
   if (media) {
-    const r = await ctx.ports.render({ plan: adjusted, stage: "final",
+    const plan = await fitted(ctx, adjusted,
+      guidelinesOf(ctx.job.premakeConfig ?? current()).files);
+    const r = await ctx.ports.render({ plan, stage: "final",
       job: ctx.job, planId: ctx.planId });
     noteRender(ctx.record, r);
     content = r.content;

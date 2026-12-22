@@ -20,7 +20,9 @@ export type FactsRecord = SocialFacts & { client: string; order: string;
   /** The brief the client confirmed (read back to them first). */
   brief?: { business: string; sector: string; goals: string;
     tone: string; days: string[]; mustNotSay?: string[];
-    claimRules?: string[]; offer?: string };
+    claimRules?: string[]; offer?: string;
+    /** Audience, pain, offers and filed proof, each with its source. */
+    facts?: Record<string, { say: string; source: string }[]> };
   /** When they confirmed it; absent on an order filed without one. */
   briefConfirmedAt?: string;
 };

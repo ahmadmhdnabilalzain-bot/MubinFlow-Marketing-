@@ -6,6 +6,7 @@
 // one bridge: at `lockedAt` the record is put on the order through the
 // same checks and the same keep as the owner's pick (visual-flow-moves
 // `pick`), by the client; never before.
+import { signedWithSite } from './site-approval.mjs';
 import fs from 'node:fs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
@@ -72,7 +73,8 @@ export function takeLockedPick(file, rec, now) {
  * file already carries are left as they are. */
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const next = { ...order };
+  const next = acts.approval && !order.approved
+    ? { ...signedWithSite(order, acts.approval) } : { ...order };
   if (acts.approval && !order.approved) {
     next.approved = { by: acts.approval.approvedBy?.name,
       at: acts.approval.at, version: acts.approval.version };

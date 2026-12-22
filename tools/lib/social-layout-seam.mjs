@@ -1,0 +1,51 @@
+// The layout step's place in the social order: which posts go to the
+// design agent, what goes back to the writer, and the call itself,
+// behind the order's door (seat graphic-designer).
+import fs from 'node:fs';
+import path from 'node:path';
+import { makeLayout, usesLayout } from './social-layout.mjs';
+import { designFaults, sceneProblems } from './social-design-spec.mjs';
+
+const DESIGNED = new Set(['post', 'carousel']);
+
+/** With a designer at work, the writer names no family: it gives the
+ * words, and the piece is laid out for this order. */
+export function leftToDesigner(w) {
+  if (!DESIGNED.has(w.kind) || !w.design?.family) return w;
+  const { family: _held, ...design } = w.design;
+  return { ...w, design };
+}
+
+/** Why a written post or carousel cannot go to the designer yet. */
+export async function layoutReasons(w) {
+  const d = w.design;
+  if (!d) return [`a ${w.kind} needs design.copy in English and Arabic: `
+    + 'our designer lays the words out'];
+  const out = [];
+  if (w.kind === 'carousel' && !d.slides) out.push('a carousel needs '
+    + 'design.slides: the frames after its cover');
+  out.push(...await designFaults(d));
+  if (d.people) out.push(...sceneProblems(w.picture));
+  return out;
+}
+
+/** `lay({ c, o, id, w, art, dir })`: designs the piece or throws with
+ * the reasons; a piece with no design is never passed as a photo. */
+export const layoutStep = ({ designer, door, briefOf, brandFor }) =>
+  async ({ c, o, id, w, art, dir }) => {
+    const brief = await briefOf(c, o);
+    const r = await makeLayout({ id, w, art, dir, brief,
+      brand: await brandFor(c, o), business: brief.business,
+      designer: (a) => door('social-design', 'graphic-designer', c, o,
+        () => designer(a)) });
+    if (!r.ok) throw new Error(`${id}: the design was not drawn: ${
+      r.reasons.slice(0, 4).join('; ')}`);
+    return r;
+  };
+
+/** Every picture of a finished piece, for the seat that judges it. */
+export const piecePictures = (dir, p) => (p.files ?? [`${p.id}.png`])
+  .filter((f) => f.endsWith('.png')).map((f) => path.join(dir, f))
+  .filter((f) => fs.existsSync(f));
+
+export { usesLayout };

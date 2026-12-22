@@ -26,6 +26,7 @@ export const judgeStep = async (ctx) => (await import(
 import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
   from './arabic-headlines.mjs';
 import { conceptOf } from './website-makers.mjs';
+import { inStep } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 
@@ -123,15 +124,32 @@ export async function runBound(step, ctx) {
   const make = makers[step];
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);
-  const made = await make({ step, order, file, jobNumber,
-    limits: limitsOf(order), guidelines: guidelinesOf(ctx.premake
-      ?? premakeConfig()) });
+  // what the flow would refuse whatever is made is asked before it is
+  // paid for (22 December: a finished design was refused at the filing)
+  const early = flow?.earlyFaults?.(order, step) ?? [];
+  if (early.length > 0) return fail('not-connected', early.join('; '));
+  // the owner's lift of the review hold reaches this step's generations
+  const made = await inStep({ order: String(order.orderId ?? ''),
+    artifact: step, runsDir: path.join(path.dirname(file), 'lifts') },
+  () => make({ step, order, file, jobNumber, limits: limitsOf(order),
+    guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) }));
   if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
   return r;
+}
+
+/** The build's document stays beside the order, under the number its
+ * build record will have, so a runner that stopped can still file it. */
+function keepBuildDoc(file, doc) {
+  const n = 1 + (JSON.parse(fs.readFileSync(file, 'utf8')).records ?? [])
+    .filter((r) => r.artifact === 'website-build' && r.buildDir).length;
+  const out = path.join(path.dirname(file), 'docs',
+    `website-build-${n}.json`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, JSON.stringify(doc));
 }
 
 /** Files what a maker returned, record by record, stopping at the
@@ -142,6 +160,8 @@ export async function fileMade(step, made, ctx) {
     let n = 0;
     const docFile = made.doc ? path.join(dir, 'doc.json') : null;
     if (docFile) fs.writeFileSync(docFile, JSON.stringify(made.doc));
+    if (docFile && step === 'website-build') keepBuildDoc(ctx.file,
+      made.doc);
     for (const rec of made.records ?? []) {
       const recFile = path.join(dir, `rec-${n++}.json`);
       fs.writeFileSync(recFile, JSON.stringify(rec));

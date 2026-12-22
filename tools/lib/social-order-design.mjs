@@ -15,6 +15,7 @@ import { designFaults, familyOffered, sceneProblems }
 import { standInPng } from './social-pictures.mjs';
 import { characterOf, makePeopleSet, falDoor }
   from './social-people.mjs';
+import { usesLayout } from './social-layout.mjs';
 
 const strs = (x) => typeof x === 'string' ? [x] : x && typeof x === 'object'
   ? Object.values(x).filter((v) => typeof v === 'string') : [];
@@ -84,10 +85,15 @@ export async function peopleFrames({ ws, business, order, job, dir, door,
 
 /** A post's finished files: designed (through `draw`), or the plain
  * picture. Returns { files, design?, standIn }. */
-export async function finishPost({ id, w, r, dir, draw, ...ctx }) {
+export async function finishPost({ id, w, r, dir, draw, layout,
+  ...ctx }) {
   const plain = () => { fs.writeFileSync(path.join(dir, `${id}.png`),
     r.bytes); return [`${id}.png`]; };
   if (!w.design) return { files: plain(), standIn: r.standIn };
+  if (layout && usesLayout(w)) {
+    const l = await layout({ id, w, art: r.bytes, dir });
+    return { files: l.files, standIn: r.standIn, design: l.design };
+  }
   const d = await draw({ id, d: w.design, art: r.bytes, standIn:
     r.standIn, dir, ...ctx });
   if (!d.ok) return { files: plain(), standIn: r.standIn,

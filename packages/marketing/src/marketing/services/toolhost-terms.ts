@@ -18,12 +18,23 @@ export function marketingBodyStrings(v: unknown): string[] {
   return [];
 }
 
-/** `text` without each maker credit the order's signed footer holds,
- * where it stands as its own sentence (tools/lib/maker-credit.mjs). */
+const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const MAKER = /^MubinFlow is made by (.+), Dubai, United Arab Emirates\.$/;
+
+/** The signed credit in Arabic: one wording, the same maker. */
+const arabicCredit = (credit: string) => {
+  const maker = MAKER.exec(credit)?.[1];
+  return maker === undefined ? [] : [`(?:منصة )?MubinFlow من إنتاج ${
+    esc(maker)}، دبي، الإمارات العربية المتحدة\\.`];
+};
+
+/** `text` without each maker credit the order's signed footer holds, in
+ * English or Arabic, where it stands as its own sentence
+ * (tools/lib/maker-credit.mjs). */
 function withoutCredits(text: string, credits: readonly string[]) {
-  return credits.reduce((t, c) => t.replace(new RegExp(
-    `(^|[\\n"“]|[.!?]\\s)${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`
-    + `(?=$|[\\s"”])`, "g"), "$1"), text);
+  return credits.flatMap((c) => [esc(c), ...arabicCredit(c)])
+    .reduce((t, c) => t.replace(new RegExp(
+      `(^|[\\n"“]|[.!?]\\s)${c}(?=$|[\\s"”])`, "g"), "$1"), text);
 }
 
 /** The refusal for a brief that breaks an owner term, or null. */

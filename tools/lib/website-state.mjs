@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
 import { matchDue } from './build-match.mjs';
-import { CARD_SEQUENCE, onCardPath } from './card-path.mjs';
+import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
 import { readText } from './read-text.mjs';
 
@@ -69,7 +69,7 @@ function aheadOf(order, step) {
   return order.motion?.motion === 'static'
     ? out.filter((s) => s !== 'website-motion') : out;
 }
-const sequenceOf = (order) => (onCardPath(order) ? CARD_SEQUENCE
+const sequenceOf = (order) => (onCardPath(order) ? cardSequence(order)
   : SEQUENCE);
 const PICTURES = ['website-concept-pictures', 'website-visuals',
   'website-design', 'website-motion'];

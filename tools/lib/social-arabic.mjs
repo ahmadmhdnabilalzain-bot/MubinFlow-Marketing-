@@ -10,6 +10,12 @@ import path from 'node:path';
 const ARABIC = /[\u0621-\u064A]/u;
 const SKIP = new Set(['retrieved']);
 
+/** A text as its paragraphs and the breaks between them: a seat answers
+ * in one line, so a caption goes to it a paragraph at a time (the first
+ * real post, 22 December, came back cut to its first one). */
+const partsOf = (t) => String(t).split(/(\s*\n\s*)/);
+const paragraphs = (t) => partsOf(t).filter((_x, i) => i % 2 === 0);
+
 const get = (o, keys) => keys.reduce((x, k) => x?.[k], o);
 
 /** Every Arabic string of `w` as a gate line: its path as the id, and
@@ -20,8 +26,14 @@ export function arabicLines(w) {
     if (typeof v === 'string') {
       if (!ARABIC.test(v)) return;
       const en = get(w, keys.map((k) => (k === 'ar' ? 'en' : k)));
-      out.push({ id: keys.join('.'), ar: v,
-        ...(keys.includes('ar') && typeof en === 'string' ? { en } : {}) });
+      const paired = keys.includes('ar') && typeof en === 'string';
+      const [ar, es] = [paragraphs(v), paired ? paragraphs(en) : []];
+      const id = keys.join('.');
+      if (ar.length === 1) {
+        out.push({ id, ar: v, ...(paired ? { en } : {}) });
+      } else ar.forEach((p, i) => ARABIC.test(p) && out.push({
+        id: `${id}#${i + 1}`, ar: p,
+        ...(es.length === ar.length ? { en: es[i] } : {}) }));
     } else if (v && typeof v === 'object') {
       for (const [k, x] of Object.entries(v)) {
         if (!SKIP.has(k)) walk(x, [...keys, k]);
@@ -33,9 +45,14 @@ export function arabicLines(w) {
 }
 
 function put(w, id, text) {
-  const keys = id.split('.');
+  const [at, n] = id.split('#');
+  const keys = at.split('.');
   const last = keys.pop();
-  get(w, keys)[last] = text;
+  const own = get(w, keys);
+  if (!n) { own[last] = text; return; }
+  const parts = partsOf(own[last]);
+  parts[(Number(n) - 1) * 2] = text;
+  own[last] = parts.join('');
 }
 
 const hashOf = (lines) => createHash('sha256')
@@ -55,6 +72,10 @@ export const arabicPass = (gate) => async (w, ctx) => {
   if (lines.length === 0 || readHash(file) === hashOf(lines)) return;
   const r = await gate(lines, ctx);
   if (!r.approved) {
+    // the words and the faults that stood, to troubleshoot the hold
+    fs.mkdirSync(ctx.dir, { recursive: true });
+    fs.writeFileSync(path.join(ctx.dir, `${ctx.id}.arabic-held.json`),
+      JSON.stringify({ lines, record: r.record ?? null }, null, 1));
     throw new Error(`${ctx.id}: the Arabic is held: `
       + `${r.heldBecause ?? 'no reason given'}`);
   }

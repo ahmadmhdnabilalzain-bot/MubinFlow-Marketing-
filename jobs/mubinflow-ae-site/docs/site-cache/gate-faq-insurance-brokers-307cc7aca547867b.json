@@ -1,0 +1,42 @@
+[
+  {
+    "id": "q-1",
+    "en": "What does MubinFlow - Insurance Brokers cover for a UAE insurance brokerage?",
+    "ar": "ماذا يشمل MubinFlow - Insurance Brokers لشركات وساطة التأمين في دولة الإمارات؟"
+  },
+  {
+    "id": "a-1",
+    "en": "MubinFlow - Insurance Brokers is a complete system for UAE insurance brokers. The brokerage team works with leads, quotations from several insurers, client records, renewals, claims, premiums, commissions, finance and payroll in one place. A client app, a company portal and online quotes are built in.",
+    "ar": "‏MubinFlow - Insurance Brokers نظام متكامل لوسطاء التأمين في دولة الإمارات. يعمل فريق الوساطة في مكان واحد على العملاء المحتملين، وعروض الأسعار من عدة شركات تأمين، وسجلات العملاء، والتجديدات، والمطالبات، والأقساط، والعمولات، والشؤون المالية، والرواتب. ويتضمن النظام تطبيقًا للعملاء، وبوابة للشركات، وعروض أسعار عبر الإنترنت."
+  },
+  {
+    "id": "q-2",
+    "en": "How does MubinFlow - Insurance Brokers handle renewals and claims?",
+    "ar": "كيف يتعامل MubinFlow - Insurance Brokers مع التجديدات والمطالبات؟"
+  },
+  {
+    "id": "a-2",
+    "en": "MubinFlow - Insurance Brokers flags upcoming renewals early and prepares quotations for them. The claims desk sends claims to insurers, tracks them with service timers and shows their live status. Individual customers can start and follow a claim in their own insurance app, using the same live data as the brokerage team.",
+    "ar": "ينبّه MubinFlow - Insurance Brokers مبكرًا إلى التجديدات القادمة، ويجهّز لها عروض الأسعار. ويرسل مكتب المطالبات الملفات إلى شركات التأمين، ويتابعها بمؤقتات الخدمة، ويعرض حالتها المباشرة. ويستطيع العملاء الأفراد بدء المطالبة ومتابعتها في تطبيق التأمين الخاص بهم، اعتمادًا على البيانات المباشرة نفسها التي يستخدمها فريق الوساطة."
+  },
+  {
+    "id": "q-3",
+    "en": "What can a broker's clients do for themselves?",
+    "ar": "ماذا يستطيع عملاء وسيط التأمين إنجازه بأنفسهم؟"
+  },
+  {
+    "id": "a-3",
+    "en": "Individual customers use a personal insurance app to pay premiums or instalments, start and follow claims, accept quotes and download documents. Corporate clients use a portal for HR and fleet, covering group medical members and e-cards, joiner, leaver and newborn requests, fleet changes, invoices and statements.",
+    "ar": "يستخدم العملاء الأفراد تطبيق تأمين شخصيًا لسداد أقساط التأمين أو الدفعات المجزأة، وبدء المطالبات ومتابعتها، وقبول عروض الأسعار، وتنزيل المستندات. أما العملاء من الشركات فيستخدمون بوابة للموارد البشرية وأسطول المركبات، تشمل أعضاء التأمين الصحي الجماعي وبطاقاتهم الإلكترونية، وطلبات المنضمين والمغادرين والمواليد الجدد، وتغييرات الأسطول، والفواتير، وكشوف الحساب."
+  },
+  {
+    "id": "q-4",
+    "en": "How can a prospect buy a policy online through a broker?",
+    "ar": "كيف يشتري العميل المحتمل وثيقة تأمين عبر الإنترنت من خلال وسيط؟"
+  },
+  {
+    "id": "a-4",
+    "en": "A salesperson sends each prospect a personal quote link by WhatsApp, SMS or email. The prospect compares quotations from several insurers, chooses one, pays by card or payment link and receives the policy online. Companies start from a vehicle list, census or site schedule, with surveys.",
+    "ar": "يرسل مندوب المبيعات إلى كل عميل محتمل رابطًا شخصيًا لعرض سعر عبر واتساب أو رسائل SMS النصية أو البريد الإلكتروني. ويقارن العميل المحتمل عروض الأسعار من عدة شركات تأمين، ويختار أحدها، ويدفع بالبطاقة أو برابط دفع، ويستلم وثيقة التأمين عبر الإنترنت. أما الشركات فتبدأ بقائمة المركبات أو كشف الموظفين أو جدول المواقع، مع المعاينات."
+  }
+]

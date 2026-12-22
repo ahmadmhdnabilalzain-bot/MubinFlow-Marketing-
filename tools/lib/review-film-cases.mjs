@@ -18,8 +18,9 @@ const reel = (film) => ({ kind: 'reel', platform: 'instagram',
   film });
 const log = { calls: [], repairs: [] };
 let phase = 'first'; let failed = 0; let seats = 0; let n = 0;
-const next = () => ({ ...SPOKEN, shots: [{ ...SPOKEN.shots[0], scene:
-  `She greets the camera, take ${n += 1}` }, SPOKEN.shots[1]] });
+// a new take keeps the approved words and scenes (4xa): only the look moves
+const next = () => ({ ...SPOKEN, speaker: { ...SPOKEN.speaker,
+  look: `${SPOKEN.speaker.look}, take ${n += 1}` } });
 const agents = { write: async () => [reel(SPOKEN)],
   repair: async () => { log.repairs.push(phase); phase = 'rework';
     return reel(next()); },

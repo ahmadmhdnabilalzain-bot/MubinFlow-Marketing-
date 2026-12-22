@@ -1,0 +1,2223 @@
+{
+  "envelope": {
+    "artifact": "website-copy",
+    "client": "mubinflow-ae-site",
+    "version": 4,
+    "date": "2026-12-22",
+    "author": "copywriter",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "website-concept",
+        "version": 33
+      },
+      {
+        "artifact": "arabic-brand-sheet",
+        "version": 2
+      }
+    ],
+    "reviews": [
+      {
+        "by": "arabic-editor",
+        "verdict": "agree",
+        "date": "2026-12-22",
+        "note": "Arabic agreed. The «حقوقكم» row is filed; the page keeps the filed legal text until the client approves. New About, Contact, send label and concepts term read correctly. My earlier Arabic notes are met; footer notes are dropped, as that line is the client's own.",
+        "points": [
+          {
+            "id": "ar4-faq-wording",
+            "text": "Marketing FAQ (AR): question 2 says «توافق» but the answer «تعتمدون»; use «هل تعتمد شركتنا العمل التسويقي قبل استخدامه؟». Question 3 «كيف نبدأ مع» reads as translated; use «كيف نبدأ استخدام MubinFlow - Marketing؟».",
+            "rule": "One term for one concept; no calque",
+            "kind": "note",
+            "section": "pages"
+          },
+          {
+            "id": "ar4-unjiza",
+            "text": "Marketing SEO description (AR) has «ما أنجز» without the damma, which can read as an active verb. Write «ما أُنجز», as the page body does.",
+            "rule": "A verb that can be misread carries its mark",
+            "kind": "note",
+            "section": "pages"
+          }
+        ],
+        "closes": [
+          {
+            "point": "ar3-rights-heading",
+            "how": "fixed"
+          }
+        ]
+      },
+      {
+        "by": "gulf-reader",
+        "verdict": "agree",
+        "date": "2026-12-22",
+        "note": "Non-legal Arabic: formal, plural, no dialect; no religion, nation or season issue. My earlier wording notes are fixed in v4. Model read only; pictures, built pages unseen; no attested-usage sheet filed. Privacy, Terms, legalChanges, consent wording: refused-risky (gr-legal-not-cleared). Contact details await client (gr-contact-cues). Creative director's s3 points not judged.",
+        "points": [
+          {
+            "id": "gr4-renewals-verb",
+            "text": "Broker body: «تُميَّز التجديدات مبكرًا» can read as renewals being set apart; Home and FAQ use «ينبّه». Use «ويُنبَّه إلى التجديدات مبكرًا وتُعدّ لها عروض الأسعار» (renewals are flagged early, with quotes prepared).",
+            "rule": "ui-bans-3 item 147: one term for one concept",
+            "kind": "note",
+            "section": "pages"
+          }
+        ]
+      }
+    ],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-22"
+    },
+    "openItems": [
+      {
+        "item": "Met in v4: the row «حقوقك» to «حقوقكم» is filed in legalChanges. The client accepts or refuses it with the other proposed legal edits; until then the page keeps the filed text.",
+        "owner": "client",
+        "due": "2026-12-24",
+        "point": "s3-1"
+      },
+      {
+        "item": "Met in v4: home.about EN carries the requested sentence and the modules point now appears once on Home. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "s3-2"
+      },
+      {
+        "item": "Met in v4: home.about AR carries the requested sentence; the Arabic gate record for the edit is listed. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "s3-3"
+      },
+      {
+        "item": "Withdrawn by the signer: the titles I asked for write MubinFlow alone, against the product naming rule. The current Privacy and Terms titles, EN and AR, are accepted. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "s3-4"
+      },
+      {
+        "item": "Met in v4: each named row now gives its source; naming the client's signed answers in words instead of amendment numbers is accepted. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "s3-5"
+      },
+      {
+        "item": "Met in v4: Contact names the button on this page or on the Marketing page, EN and AR, with gloss and c22 matching. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "s3-6"
+      },
+      {
+        "item": "Met in v4: Home body concepts term and the send label are changed, EN and AR, with gloss and gate records. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "s3-7"
+      },
+      {
+        "item": "Ask the client in one message: any phone, address or hours to show on Contact; and whether they offer wage protection, end-of-service pay and e-invoicing, which their Terms name. Does not hold the build.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "s3-8"
+      },
+      {
+        "item": "Marketing FAQ AR, next version: question 2 «هل تعتمد شركتنا العمل التسويقي قبل استخدامه؟»; question 3 «كيف نبدأ استخدام MubinFlow - Marketing؟». Rerun the Arabic gate.",
+        "owner": "copywriter",
+        "due": "2026-12-23",
+        "point": "ar4-faq-wording"
+      },
+      {
+        "item": "Marketing SEO description AR, next version: write «ما أُنجز» with the damma, as the page body does. Rerun the Arabic gate.",
+        "owner": "copywriter",
+        "due": "2026-12-23",
+        "point": "ar4-unjiza"
+      },
+      {
+        "item": "Insurance Brokers body AR, next version: «ويُنبَّه إلى التجديدات مبكرًا وتُعدّ لها عروض الأسعار.» in place of «تُميَّز التجديدات مبكرًا…». Rerun the Arabic gate.",
+        "owner": "copywriter",
+        "due": "2026-12-23",
+        "point": "gr4-renewals-verb"
+      },
+      {
+        "item": "UAE contact details on Contact wait for the client's answer, asked under s3-8. Add only what the client supplies.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "gr-contact-cues"
+      },
+      {
+        "item": "No legal wording is cleared by this sign-off. Privacy, Terms, every legalChanges row and the form consent line are for the client's managing director to accept or refuse.",
+        "owner": "client",
+        "due": "2026-12-24",
+        "point": "gr-legal-not-cleared"
+      },
+      {
+        "item": "Met: the Broker page opens «يُعد…» and the Home title «نظاما…». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar-latin-first"
+      },
+      {
+        "item": "Closed: the Arabic footer line is recorded as the client's own and stays word for word. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar-footer"
+      },
+      {
+        "item": "Closed: same footer line, recorded as the client's own, kept word for word; the Arabic editor dropped the note. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar3-footer-latin"
+      },
+      {
+        "item": "Met: the Marketing page's last Arabic paragraph no longer repeats the opening claim. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar-repeat-marketing"
+      },
+      {
+        "item": "Met: Home reads «وتعتمدون كل عمل، وتطّلعون على ما أُنجز وعلى تكلفته». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar-home-stiff"
+      },
+      {
+        "item": "Met: the calendar line ends «لتعرفوا ما ينتظر اعتمادكم». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar-calendar-waiting"
+      },
+      {
+        "item": "Met: «عرضًا توضيحيًا» is used throughout and (HR) is gone from the Arabic. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar-tanwin-hr"
+      },
+      {
+        "item": "Met: 24 claims rows are filed and 'results' is cut from Home. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "claims-rows"
+      },
+      {
+        "item": "Met: the Arabic now says «المهل المحددة لكل خدمة». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr-service-timers"
+      },
+      {
+        "item": "Met: the Broker page says «عمولة موظفي المبيعات المنتجين». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr-producers"
+      },
+      {
+        "item": "Met: the H1 is «نظام واحد متكامل لجميع أعمال التسويق لديكم». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr-marketing-h1"
+      },
+      {
+        "item": "Met: the label is «مثال: عرض توضيحي ببيانات تجريبية». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr-demo-label"
+      },
+      {
+        "item": "Met: the Arabic licence line names the department in Arabic, with no Latin acronym. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr-footer-det"
+      },
+      {
+        "item": "The strings «العربية» and 'English' are filed; show the switch on every page.",
+        "owner": "web-developer",
+        "due": "2026-12-24",
+        "point": "gr-lang-switch"
+      },
+      {
+        "item": "Met: Broker FAQ 1 opens «يُعد MubinFlow - Insurance Brokers نظامًا متكاملًا». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar2-latin-first"
+      },
+      {
+        "item": "Met: the Broker body and FAQ use one term each for time limits, WhatsApp, group medical cover and the member list. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar2-faq-terms"
+      },
+      {
+        "item": "Met: the Home closing reads «استعينوا بأنظمتنا في إدارة أعمالكم». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar2-closing"
+      },
+      {
+        "item": "Met: Contact now has its own Start MubinFlow - Marketing action. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr2-contact-start"
+      },
+      {
+        "item": "Met: About reads «تُباع معظم برمجيات الأعمال في صورة وحدات منفصلة» and the line is gone from home.about. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr2-software-sells"
+      },
+      {
+        "item": "Met: 'Google' is written one way on Home and Marketing. Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "gr2-google-spelling"
+      },
+      {
+        "item": "Met: the Home body uses «التصورات الإبداعية». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar3-concepts-term"
+      },
+      {
+        "item": "Met: the form and the Contact page both say 'Send your request' / «أرسلوا طلبكم». Nothing left to do.",
+        "owner": "creative-director",
+        "due": "2026-12-22",
+        "point": "ar3-send-label"
+      },
+      {
+        "item": "Privacy says the site sets no cookies, stores nothing in the browser and loads nothing from other companies. Build to match it. If any tool breaks that, stop and tell the account manager before launch.",
+        "owner": "web-developer",
+        "due": "2026-12-24"
+      },
+      {
+        "item": "Terms describe accessibility tests and a last review of 3 December 2026, made on the current site. Test the new build and report the facts, so the client can confirm or correct that text and date before launch.",
+        "owner": "web-developer",
+        "due": "2026-12-24"
+      },
+      {
+        "item": "The form now sends the product you pick, which your Privacy text does not name. A proposed change is shown with the documents: approving accepts it.",
+        "owner": "client"
+      },
+      {
+        "item": "Your Terms text names the form subject Something else, أمر آخر, which the form calls Enquiry. A proposed change is shown with the documents: approving accepts it.",
+        "owner": "client"
+      },
+      {
+        "item": "Your Arabic Privacy text addresses one person; the proposed edit addresses the reader in the plural, meaning unchanged. A proposed change is shown with the documents: approving accepts it.",
+        "owner": "client"
+      },
+      {
+        "item": "Your Arabic Terms text addresses one person; the proposed edit addresses the reader in the plural, meaning unchanged. A proposed change is shown with the documents: approving accepts it.",
+        "owner": "client"
+      },
+      {
+        "item": "Your Terms text names wage protection, end-of-service pay, e-invoicing. Our filed sources do not mention this: do you offer it?",
+        "owner": "client"
+      },
+      {
+        "item": "Not changed for s3-8: Only the client can say, in one message, whether a phone number, address or hours should show on Contact, and whether they offer the wage protection, end-of-service pay and e-invoicing that their Terms name.",
+        "owner": "client"
+      },
+      {
+        "item": "Not changed for ar3-rights-heading: The heading change it asks for is the single privacy row proposed under s3-1, so no second identical row is filed.",
+        "owner": "client"
+      },
+      {
+        "item": "Not changed for ar3-footer-latin: This is the client's own footer line, which by our rule stays word for word, so its Arabic is not reworded.",
+        "owner": "client"
+      },
+      {
+        "item": "Not changed for s3-4: All four proposed titles write 'MubinFlow' on its own, which our rule refuses (the brand is written 'MubinFlow - <Product>' except in the client's own footer line), so the current titles stay.",
+        "owner": "client"
+      },
+      {
+        "item": "Not changed for s3-5: Our rule refuses amendment numbers in this document, so the sources the reviewer cites that way are named in words in the edits instead.",
+        "owner": "client"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Build the pages and the first screen from this copy, both languages, Arabic mirrored. The contact form's product field offers MubinFlow - Insurance Brokers and MubinFlow - Marketing, and a product's own button opens it with that product chosen.",
+        "by": "2026-12-22"
+      }
+    ],
+    "answers": [
+      {
+        "point": "ar3-rights-heading",
+        "done": "legalChanges now holds a Privacy (Arabic) row changing «حقوقك» to «حقوقكم», filed once under s3-1 for the client's approval, while the page text still reads «حقوقك» as filed."
+      },
+      {
+        "point": "s3-1",
+        "done": "legalChanges now ends with one row: page privacy, Arabic, from «حقوقك» to «حقوقكم», names 'plural address', why 'language'."
+      },
+      {
+        "point": "s3-2",
+        "done": "home.about EN keeps its first sentence and replaces the rest with the requested sentence on what MubinFlow - Insurance Brokers runs and MubinFlow - Marketing covers, in Arabic and English."
+      },
+      {
+        "point": "s3-3",
+        "done": "home.about AR keeps its first sentence and replaces the rest with the requested Arabic sentence on both products, and the records list a passed Arabic gate for the edited text."
+      },
+      {
+        "point": "s3-4",
+        "done": "Not changed: all four proposed titles write 'MubinFlow' on its own, which our rule refuses outside the client's own footer line, so the current Privacy and Terms titles stay."
+      },
+      {
+        "point": "s3-5",
+        "done": "claimsList evidence now names ib-brochure, the two Marketing screens, or in words the client's signed answers and source-file line, because our rule refuses amendment numbers in this document."
+      },
+      {
+        "point": "s3-6",
+        "done": "Contact now says 'button on this page or on the Marketing page' in English and «في هذه الصفحة أو في صفحة التسويق» in Arabic, with the gloss and c22 updated to match."
+      },
+      {
+        "point": "s3-7",
+        "done": "Home body AR now reads «تقويم المحتوى والتصورات الإبداعية والموافقات», the send button reads 'Send your request' / «أرسلوا طلبكم», and the gloss and Arabic gate records cover the edits."
+      },
+      {
+        "point": "s3-8",
+        "done": "Not changed: only the client can answer, so openItems holds the question on phone, address or hours and whether they offer the wage protection, end-of-service pay and e-invoicing their Terms name."
+      }
+    ],
+    "ledger": [
+      {
+        "id": "ar-legal-singular",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Privacy and Terms (AR) address one man: ترسله، اسمك، بريدك، تختاره، يمكنك، استخدامك، قبولك. Re-edit to plural, substance unchanged: ترسلونه، اسمكم، بريدكم، تختارونه، يمكنكم، استخدامكم، قبولكم (You send, your name...).",
+        "rule": "arabic-brand-sheet v2 register: plural, never to one man; brief Amendment 8 allows a language-only re-edit",
+        "kind": "blocking",
+        "ground": "rule",
+        "section": "pages",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 2
+      },
+      {
+        "id": "ar-menu-contact",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Menu item «تواصل معنا» is a singular imperative. Write «تواصلوا معنا» (Contact us), as the Privacy and Terms buttons already do.",
+        "rule": "arabic-brand-sheet v2 register.addressRule: plural",
+        "kind": "blocking",
+        "ground": "rule",
+        "section": "firstScreen",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 2
+      },
+      {
+        "id": "ar-two-leads",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "One English lead has two Arabic texts (firstScreen; Home page). Use in both: «يجمع MubinFlow - Insurance Brokers جميع جوانب أعمال وساطة التأمين في صورة واحدة.» (brings every side of brokerage into one view), then the same Marketing sentence.",
+        "rule": "review-titles-and-graphics: two blocks of one card make the same claims",
+        "kind": "blocking",
+        "ground": "rule",
+        "section": "firstScreen",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 3,
+        "notFixed": 1
+      },
+      {
+        "id": "legal-arabic-payroll",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "English change 3 drops 'payroll advice' but no Arabic change drops «أو استشارة رواتب». The two Terms would differ, and the Arabic prevails. Settle with legal-payroll-offered: make both languages match.",
+        "rule": "Terms: Arabic and English must say the same; the Arabic text prevails",
+        "kind": "blocking",
+        "ground": "fact",
+        "section": "legalChanges",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 2
+      },
+      {
+        "id": "legal-payroll-offered",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "The client is told they do not offer payroll or a salary file, but ib-brochure and this copy say they do. Keep those words and the 'not payroll advice' disclaimer. Any other removal is a change of substance for the managing director.",
+        "rule": "Amendment 8: legal substance kept; product source ib-brochure",
+        "kind": "blocking",
+        "ground": "fact",
+        "section": "legalChanges",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 2
+      },
+      {
+        "id": "terms-subject-missing",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Terms tells the reader to choose 'Something else' / «أمر آخر»; the form has no such subject. Use 'Enquiry' / «استفسار», in both languages, and list it as a proposed legal change.",
+        "rule": "Copy must match the contact form's subjects (Demo, Enquiry, Privacy request)",
+        "kind": "blocking",
+        "ground": "fact",
+        "section": "pages",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 2
+      },
+      {
+        "id": "privacy-subject-label",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Privacy quotes «طلب متعلق بالخصوصية» but the form label is «طلب يتعلق بالخصوصية» (Privacy request). Use the form's wording in both places.",
+        "rule": "review-written-copy: names match the sheet or English letter for letter",
+        "kind": "blocking",
+        "ground": "fact",
+        "section": "pages",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 2
+      },
+      {
+        "id": "ar-latin-first",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Some AR paragraphs and SEO titles open on Latin behind a hidden RLM. Open in Arabic: «يُعد MubinFlow - Insurance Brokers نظامًا متكاملًا…»; Home title «نظاما MubinFlow - Insurance Brokers وMubinFlow - Marketing» (the two systems).",
+        "rule": "review-written-copy: the first strong character of each line is Arabic",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar-footer",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "AR footer names the two products, English names MubinFlow. Use: «منصة MubinFlow من إنتاج QuotesDone Technologies، دبي، الإمارات العربية المتحدة.» (The MubinFlow platform is made by...).",
+        "rule": "Signed footer line: MubinFlow is made by QuotesDone Technologies",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar-repeat-marketing",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Marketing, last AR paragraph repeats the opening claim, absent in English. End: «…لفتح التطبيق والبدء في العمل على تسويق شركتكم.» (open the app and begin your company's marketing). Keep the block at 40 to 60 words.",
+        "rule": "Arabic matches the English; no padding or repeated line",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar-home-stiff",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Home: «وأنتم توافقون على كل عمل من الأعمال» is padded. Write «وتعتمدون كل عمل، وتطّلعون على ما أُنجز وعلى تكلفته.» (You approve every piece and see what was done and its cost).",
+        "rule": "review-written-copy: no calque or padding",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar-calendar-waiting",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Calendar line ends «لتروا ما ينتظر منها», unclear as to what waits for what. Write «لتعرفوا ما ينتظر اعتمادكم.» (so you know what awaits your approval).",
+        "rule": "Arabic line must be clear on its own",
+        "kind": "note",
+        "section": "turns",
+        "state": "recorded"
+      },
+      {
+        "id": "ar-tanwin-hr",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Tanwin is mixed (عرضًا / عرضاً), even on the same button: use «عرضًا توضيحيًا» everywhere. Drop «(HR)» after «الموارد البشرية» (turns and Insurance page).",
+        "rule": "One house spelling; Latin in Arabic lines only for names",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "claims-rows",
+        "by": "arabic-editor",
+        "version": 1,
+        "text": "Only one claim has a row. Home also says the app holds 'results' / «النتائج», which the screens line and Marketing page do not. Give its source or cut it in both languages.",
+        "rule": "review-bar: every claim has a row and a source",
+        "kind": "note",
+        "section": "claimsList",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-quote-term",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "Broker page calls a quote «عرض التأمين/عروض التأمين»; Home says «عروض أسعار». Beside «عرض توضيحي» it can read as a presentation. Use «عرض سعر التأمين / عروض الأسعار»; H2: «كيف يتحول عرض السعر إلى وثيقة تأمين؟» (How does a price quote become a policy?)",
+        "rule": "ui-bans-3 item 147: one term for one concept",
+        "kind": "blocking",
+        "ground": "rule",
+        "section": "pages",
+        "state": "fixed",
+        "closedBy": "gulf-reader",
+        "closedIn": 2
+      },
+      {
+        "id": "gr-service-timers",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "Home and Broker: «مؤقتات للخدمة / مؤقتات خدمة» reads like device timers to an Arabic reader. Use e.g. «ويتابع مكتب المطالبات المهل المحددة لكل خدمة» (the claims desk tracks the time limit set for each service).",
+        "rule": "gulf-reader level 4: calque a UAE reader notices",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-producers",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "Broker: «عمولة المنتجين» is trade shorthand; beside «منتج» (product) a resident reader may stumble. Offer «عمولة موظفي المبيعات المنتجين» (commission of producing sales staff). Client's term decides.",
+        "rule": "gulf-reader level 4: trade word unclear to resident Arabic readers",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-marketing-h1",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "Marketing H1 «نظام واحد متكامل لكل تسويقكم» sounds translated. Use «نظام واحد متكامل لجميع أعمال التسويق لديكم» (one complete system for all your marketing work).",
+        "rule": "gulf-reader level 4: calque a UAE reader notices",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-demo-label",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "Screen label «ببيانات غير حقيقية» can read as false data. Use «مثال: عرض توضيحي ببيانات تجريبية» (example: demonstration with sample data); it still says the data are not a real client's.",
+        "rule": "website culture and trust cues: wording must not weaken trust",
+        "kind": "note",
+        "section": "firstScreen",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-footer-det",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "AR footer «الصادرة عن DET (دائرة …)» puts an acronym Arabic readers may not know. Use «رخصة «تاجر دبي» من دائرة الاقتصاد والسياحة بدبي، رقم 1633275», close to the Privacy page wording.",
+        "rule": "gulf-reader level 4: unexplained Latin acronym in an Arabic line",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-lang-switch",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "The menu strings give no language switcher. Add «العربية» and «English» on every page, or name where the build supplies them.",
+        "rule": "read-a-business-website step 3: switcher names each language in its own script",
+        "kind": "note",
+        "section": "firstScreen",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-contact-cues",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "Contact page offers only the form: no UAE phone, address or hours, which a UAE buyer looks for. Account manager to ask the client; add only what the client supplies.",
+        "rule": "website culture and trust cues: UAE contact details",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "gr-legal-not-cleared",
+        "by": "gulf-reader",
+        "version": 1,
+        "text": "refused-risky: this read clears no legal wording in Privacy, Terms, legalChanges or the form consent line. Substance stays with the managing director, per brief Amendment 8. Culture read covers tone only.",
+        "rule": "gulf-reader SKILL: a legal line is never passed, refused-risky",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "s1-1",
+        "by": "creative-director",
+        "version": 1,
+        "text": "contactForm has no product choice, yet Contact says 'Choose MubinFlow - Insurance Brokers in the form' and the action preselects it (brief, concept). Add its label and options, EN and AR. Privacy lists what the form collects: add the product there as a proposed legal change.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-2",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Marketing page claims 'everything' but names only a calendar and concepts. Name what it covers from the client's filed line (source.js): social posts, ads, logos, websites, SEO and GEO content. Smart, no AI emphasis. Say the approval-and-cost line once on the page, not twice.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-3",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Home lacks text for three sections of the concept layout: What MubinFlow is (own heading and block), the Products row (one line per product; the menu word Products lands there) and the closing with both actions. Write them in EN and AR.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-4",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Home callsToAction read 'Book a demo' and 'Start'. The concept has each action name its product, as firstScreen does. Use the firstScreen labels on Home, EN and AR, and quote the same button words in the body text.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-5",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Raised to blocking: Home says the Marketing app holds 'results' / «النتائج» with no source. Cut it in both languages. Give every product feature claim on all pages a claimsList row with its source (ib-brochure, screen or brief); four pages carry empty evidence.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-6",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Ruling: withdraw the removals of payslip, salary file and payroll; ib-brochure offers them. Wage protection, end-of-service pay and e-invoicing are not in our sources: ask the client, do not state 'you do not offer'. Correct the open item. Same changes in EN and AR.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-7",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Raised to blocking: the footer is used exactly as given. Take both Arabic lines from the client's own Arabic footer in source.js, not a new wording and not «المنتجان». If that text cannot be read, use the Arabic editor's line and the licence wording of the Privacy page.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-8",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Neither product page has an FAQ (seo-geo-bans item 33; the build gate refuses it). Add one to Insurance Brokers and one to Marketing, EN and AR: real buyer questions, answers of 40 to 60 words, facts from the sources only, no prices.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-9",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Contact H1 'Book a demo or send us a question' is 8 words; the review bar fails 8 or more. Use 'Book a demo or ask a question' (7). The Arabic H1 may stay.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-10",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Privacy and Terms SEO are stubs ('The Privacy page.'). Write real titles and descriptions, EN and AR. Add the missing English page title and use one Arabic name per page: now «إشعار» and «سياسة الخصوصية», «شروط الاستخدام» and «الشروط».",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-11",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Glosses do not match the Arabic they explain: the Home footer gloss says MubinFlow, the Arabic says two products; the Insurance Brokers gloss says 'price quote', the Arabic «عرض التأمين». Redo each gloss from the final Arabic, then rerun the Arabic gate on every changed text.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-12",
+        "by": "creative-director",
+        "version": 1,
+        "text": "Apply the two readers' other notes in the same round, or answer each with a reason. Add the switch strings «العربية» and 'English'. Invent no phone, address or hours for gr-contact-cues: the account manager asks the client.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "ar2-home-singular",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Home Marketing line (AR) addresses one man: منشوراتك، إعلاناتك، شعاراتك، مواقعك، وأنت تعتمد. Write منشوراتكم، إعلاناتكم، شعاراتكم، مواقعكم، وتعتمدون (your, you approve; plural).",
+        "rule": "arabic-brand-sheet v2 register: plural, never to one man",
+        "kind": "blocking",
+        "ground": "revision",
+        "section": "home",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 3
+      },
+      {
+        "id": "ar2-ai-wording",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Home, Marketing page, c9 say «AI specialists» / «الذكاء الاصطناعي». Use: «يتولى نظام ذكي إعداد منشوراتكم…» (a smart system prepares your posts…) and «إجابات المساعدات الذكية» (smart assistants' answers); same sense in English.",
+        "rule": "Amendments 10 and 12; sheet v2 wordsNotUsed: smart leads; AI never for our own work",
+        "kind": "blocking",
+        "ground": "rule",
+        "section": "home",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 3
+      },
+      {
+        "id": "ar2-marketing-mismatch",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Marketing page: English says «AI specialists make» your work; Arabic says «يتولى الذكاء الاصطناعي» (AI itself does it). Make both state the same doer, using the smart wording of ar2-ai-wording.",
+        "rule": "review-transcreated-advert: Arabic matches the English",
+        "kind": "blocking",
+        "ground": "fact",
+        "section": "pages",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 3
+      },
+      {
+        "id": "ar2-faq-approve",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Marketing FAQ 2 is a calque: «قطعة من العمل… تلك القطعة», «توافقون». Write: «نعم. تعتمدون كل عمل قبل استخدامه، من منشورات وإعلانات وشعارات ومواقع ومحتوى، وتطّلعون على ما أُنجز وعلى تكلفته.» (Yes. You approve every piece…). Keep 40–60 words.",
+        "rule": "review-written-copy: no calque; one term for one concept",
+        "kind": "blocking",
+        "ground": "revision",
+        "section": "pages",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 3
+      },
+      {
+        "id": "ar2-button-names",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Marketing FAQ 3 quotes «ابدؤوا MubinFlow - Marketing», Home body «ابدؤوا مع…»; no button says either. Home button: «ابدؤوا استخدام MubinFlow - Marketing»; Marketing page button: «ابدؤوا». Quote the one on that page, or give both one label.",
+        "rule": "Quoted button words match the button letter for letter",
+        "kind": "blocking",
+        "ground": "fact",
+        "section": "pages",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 3
+      },
+      {
+        "id": "ar2-latin-first",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Broker FAQ 1 answer (AR) still opens on Latin behind a hidden RLM. Open with «يُعد MubinFlow - Insurance Brokers نظامًا متكاملًا…» (MubinFlow - Insurance Brokers is a complete system…).",
+        "rule": "review-written-copy: the first strong character of each line is Arabic",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar2-faq-terms",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Broker FAQ differs from body: «مؤقتات الخدمة» vs «المهل المحددة»; «واتساب» vs «WhatsApp»; «التأمين الصحي الجماعي» vs «التأمين الطبي»; «كشف الموظفين» vs «كشف بأعضاء المجموعة». Use one of each.",
+        "rule": "ui-bans-3 item 147: one term for one concept",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar2-closing",
+        "by": "arabic-editor",
+        "version": 2,
+        "text": "Home closing «أدخلوا أنظمتنا إلى أعمالكم» reads as translated. Use «استعينوا بأنظمتنا في إدارة أعمالكم» (use our systems to run your business).",
+        "rule": "review-written-copy: no calque",
+        "kind": "note",
+        "section": "home",
+        "state": "recorded"
+      },
+      {
+        "id": "gr2-ai-people",
+        "by": "gulf-reader",
+        "version": 2,
+        "text": "Home Marketing line «متخصصو الذكاء الاصطناعي» reads as human AI experts who prepare the client's work. Fix with ar2-ai-wording: «يتولى نظام ذكي إعداد منشوراتكم…» (a smart system prepares your posts…); change English and c9 to match.",
+        "rule": "read-a-business-website: a word that reads as people where no team is claimed is a wrong-meaning finding",
+        "kind": "blocking",
+        "ground": "fact",
+        "section": "home",
+        "state": "fixed",
+        "closedBy": "gulf-reader",
+        "closedIn": 3
+      },
+      {
+        "id": "gr2-contact-start",
+        "by": "gulf-reader",
+        "version": 2,
+        "text": "Contact page (EN and AR) sends the reader to the Start button «ابدؤوا», but its only listed action is «أرسلوا طلبكم». Add a Start action there, or say “press Start on the Marketing page”: «اضغطوا زر «ابدؤوا» في صفحة التسويق».",
+        "rule": "gulf-reader level 4: a named button the reader cannot find on the page",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "gr2-software-sells",
+        "by": "gulf-reader",
+        "version": 2,
+        "text": "Home block and About: «تبيع معظم برمجيات الأعمال وحدات» says the software does the selling. Use «تُباع معظم برمجيات الأعمال في صورة وحدات منفصلة» (most business software is sold as separate modules), as the Home page body does.",
+        "rule": "gulf-reader level 4: calque a UAE reader notices",
+        "kind": "note",
+        "section": "home",
+        "state": "recorded"
+      },
+      {
+        "id": "gr2-google-spelling",
+        "by": "gulf-reader",
+        "version": 2,
+        "text": "Home Marketing line writes «جوجل»; the Marketing page writes «Google». Use one form everywhere, as for WhatsApp (ar2-faq-terms).",
+        "rule": "ui-bans-3 item 147: one term for one concept",
+        "kind": "note",
+        "section": "home",
+        "state": "recorded"
+      },
+      {
+        "id": "s2-1",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Home Marketing line, Marketing page, c9: cut 'AI specialists', 'AI answers', «الذكاء الاصطناعي». One doer everywhere: 'Our smart system prepares your social posts...' / «يتولى نظامنا الذكي إعداد منشوراتكم...»; 'smart assistants' answers'. Also closes gr2-ai-people, ar2-marketing-mismatch.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-2",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Home Marketing line, Arabic: plural throughout (منشوراتكم، إعلاناتكم، شعاراتكم، مواقعكم، وتعتمدون) and «Google», not «جوجل». Then search every non-legal Arabic text for singular address before hand-over.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-3",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Ruling: one label on every page, button and quoted text: 'Start MubinFlow - Marketing' / «ابدؤوا استخدام MubinFlow - Marketing». Change the Marketing page button, its last paragraph, FAQ 3, the Home body and Contact. Add this action to the Contact page (gr2-contact-start).",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-4",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Use the same Marketing sentence in both Arabic leads, first screen and Home: «ويغطي MubinFlow - Marketing احتياجات التسويق في شركتكم من مكان واحد.»",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-5",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Marketing FAQ 2 AR: «نعم. تعتمدون كل عمل قبل استخدامه، سواء أكان منشورًا أم إعلانًا أم شعارًا أم موقعًا إلكترونيًا أم محتوى للبحث. وتطّلعون كذلك على ما أُنجز وعلى تكلفته، فيتمكن المالكون والمديرون من متابعة أعمال التسويق في شركتهم من داخل نظام MubinFlow - Marketing.»",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-6",
+        "by": "creative-director",
+        "version": 2,
+        "text": "The product field has a label but no options. List them: MubinFlow - Insurance Brokers; MubinFlow - Marketing (same names in Arabic). If the form record has no place for options, write them in the hand-off to the web-developer, with Insurance Brokers preselected from its demo buttons.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-7",
+        "by": "creative-director",
+        "version": 2,
+        "text": "c3 to c8 cite a product section the signed brief does not have. Name the real source: ib-brochure for c3 to c6, Amendment 12 and the filed line for c7, the two marketing screens for c8. Add rows for About and Contact claims and link them. Privacy and Terms may stay without rows.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-8",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Arabic footer line 1: copy the client's own Arabic line from source.js and record that source. If it cannot be read, use «منصة MubinFlow من إنتاج QuotesDone Technologies، دبي، الإمارات العربية المتحدة.» The licence line is accepted.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-9",
+        "by": "creative-director",
+        "version": 2,
+        "text": "SEO titles: 'Privacy policy | MubinFlow by QuotesDone Technologies, Dubai' and 'Terms of use | MubinFlow by QuotesDone Technologies, Dubai', with Arabic equivalents of at most 60 characters. In Arabic call the page «إشعار الخصوصية» everywhere, as the client's own heading does.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-10",
+        "by": "creative-director",
+        "version": 2,
+        "text": "legalChanges misses one singular: the Arabic Privacy heading «حقوقك». Propose «حقوقكم» with the other plural edits, so the client approves the full set once.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-11",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Brought in by the revision: Home now makes the 'separate modules' point twice, in home.about and under 'What makes our products different?'. Keep it in the second. Rewrite home.about, EN and AR, as who we are and what we build, 40 to 60 words, from the brief only.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-12",
+        "by": "creative-director",
+        "version": 2,
+        "text": "One term each in body and FAQ: «المهل المحددة لكل خدمة», WhatsApp, «التأمين الطبي الجماعي», «كشف بأعضاء المجموعة». Open Broker FAQ 1 with «يُعد MubinFlow - Insurance Brokers نظامًا متكاملًا» (ar2-latin-first).",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-13",
+        "by": "creative-director",
+        "version": 2,
+        "text": "About, Arabic: «تُباع معظم برمجيات الأعمال في صورة وحدات منفصلة». Home closing, Arabic: «استعينوا بأنظمتنا في إدارة أعمالكم» (ar2-closing).",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-14",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Last step: redo each gloss from the final Arabic, including the quoted button words, and rerun the Arabic gate on every changed text. Answer each point as done only when the text itself shows it; five answers in this version said 'partly changed'.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "s2-15",
+        "by": "creative-director",
+        "version": 2,
+        "text": "Ask the client in one message: a phone, address or hours for Contact, if they want any shown; and whether they offer wage protection, end-of-service pay and e-invoicing, which their Terms name. This does not hold the next version.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 3
+      },
+      {
+        "id": "ar3-rights-heading",
+        "by": "arabic-editor",
+        "version": 3,
+        "text": "Privacy (AR) heading «حقوقك» is still singular and has no edit row; I wrongly closed ar-legal-singular. Add to legalChanges: «حقوقك» to «حقوقكم» (Your rights, plural), meaning unchanged. Same fix as s2-10.",
+        "rule": "arabic-brand-sheet v2 register: plural, never to one man",
+        "kind": "blocking",
+        "ground": "rule",
+        "section": "legalChanges",
+        "state": "fixed",
+        "closedBy": "arabic-editor",
+        "closedIn": 4
+      },
+      {
+        "id": "ar3-footer-latin",
+        "by": "arabic-editor",
+        "version": 3,
+        "text": "Home footer «MubinFlow من صنع…» opens on Latin. Unless it is the client's own filed line (s2-8), use «منصة MubinFlow من إنتاج QuotesDone Technologies، دبي، الإمارات العربية المتحدة.» (The MubinFlow platform is made by…).",
+        "rule": "review-written-copy: the first strong character of each line is Arabic",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar3-concepts-term",
+        "by": "arabic-editor",
+        "version": 3,
+        "text": "'Concepts' is «الأفكار الإبداعية» (creative ideas) in the Home body but «التصورات الإبداعية» (creative concepts) on the Marketing page. In the Home body write «تقويم المحتوى والتصورات الإبداعية والموافقات».",
+        "rule": "ui-bans-3 item 147: one term for one concept",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar3-send-label",
+        "by": "arabic-editor",
+        "version": 3,
+        "text": "The form button says «أرسلوا الطلب» (Send request); the Contact page button to the same form says «أرسلوا طلبكم» (Send your request). Use «أرسلوا طلبكم» / 'Send your request' on both.",
+        "rule": "ui-bans-3 item 147: one term for one concept",
+        "kind": "note",
+        "section": "contactForm",
+        "state": "recorded"
+      },
+      {
+        "id": "s3-1",
+        "by": "creative-director",
+        "version": 3,
+        "text": "legalChanges: add one row. Page privacy, Arabic, from «حقوقك» to «حقوقكم», names 'plural address', why 'language'. This also closes ar3-rights-heading, so the client approves the full plural set once.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "s3-2",
+        "by": "creative-director",
+        "version": 3,
+        "text": "home.about EN still repeats the modules point. Keep its first sentence; replace the rest with: 'MubinFlow - Insurance Brokers runs a brokerage's sales, service, claims, finance and payroll, and MubinFlow - Marketing covers everything a company's marketing needs, in Arabic and English.'",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "s3-3",
+        "by": "creative-director",
+        "version": 3,
+        "text": "home.about AR: keep the first sentence; replace the rest with «يدير نظام MubinFlow - Insurance Brokers مبيعات شركة الوساطة وخدمة عملائها ومطالباتها وماليتها ورواتبها، ويغطي نظام MubinFlow - Marketing كل ما يحتاج إليه تسويق الشركة، بالعربية والإنجليزية.» Rerun the Arabic gate.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "s3-4",
+        "by": "creative-director",
+        "version": 3,
+        "text": "SEO titles EN: 'Privacy policy | MubinFlow by QuotesDone Technologies, Dubai'; 'Terms of use | MubinFlow by QuotesDone Technologies, Dubai'. AR: «إشعار الخصوصية | MubinFlow من QuotesDone Technologies، دبي»; «شروط الاستخدام | MubinFlow من QuotesDone Technologies، دبي».",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "s3-5",
+        "by": "creative-director",
+        "version": 3,
+        "text": "claimsList evidence must name the source. c4, c9 to c12, c17, c20: ib-brochure. c7, c18, c22: Amendments 5 and 12. c3, c13, c15, c23: Amendment 12 and the Marketing line in source.js. c5, c14: screens marketing-content-calendar and marketing-concepts.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "s3-6",
+        "by": "creative-director",
+        "version": 3,
+        "text": "Brought in by the revision: Contact now has its own Start button, but its text sends the reader to the Marketing page. EN: 'button on this page or on the Marketing page'. AR: «في هذه الصفحة أو في صفحة التسويق». Update the gloss and c22.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "s3-7",
+        "by": "creative-director",
+        "version": 3,
+        "text": "Same round, two notes: Home body AR «تقويم المحتوى والتصورات الإبداعية والموافقات» (ar3-concepts-term); form button 'Send your request' / «أرسلوا طلبكم» (ar3-send-label). Update the Home gloss and rerun the Arabic gate on both texts.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "s3-8",
+        "by": "creative-director",
+        "version": 3,
+        "text": "Ask the client in one message: any phone, address or hours to show on Contact; and whether they offer wage protection, end-of-service pay and e-invoicing, which their Terms name. Not the copywriter's task; it does not hold the next version.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 4
+      },
+      {
+        "id": "ar4-faq-wording",
+        "by": "arabic-editor",
+        "version": 4,
+        "text": "Marketing FAQ (AR): question 2 says «توافق» but the answer «تعتمدون»; use «هل تعتمد شركتنا العمل التسويقي قبل استخدامه؟». Question 3 «كيف نبدأ مع» reads as translated; use «كيف نبدأ استخدام MubinFlow - Marketing؟».",
+        "rule": "One term for one concept; no calque",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ar4-unjiza",
+        "by": "arabic-editor",
+        "version": 4,
+        "text": "Marketing SEO description (AR) has «ما أنجز» without the damma, which can read as an active verb. Write «ما أُنجز», as the page body does.",
+        "rule": "A verb that can be misread carries its mark",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "gr4-renewals-verb",
+        "by": "gulf-reader",
+        "version": 4,
+        "text": "Broker body: «تُميَّز التجديدات مبكرًا» can read as renewals being set apart; Home and FAQ use «ينبّه». Use «ويُنبَّه إلى التجديدات مبكرًا وتُعدّ لها عروض الأسعار» (renewals are flagged early, with quotes prepared).",
+        "rule": "ui-bans-3 item 147: one term for one concept",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      }
+    ],
+    "returns": 3,
+    "changed": [
+      "brief",
+      "claimsList",
+      "contactForm",
+      "home",
+      "legalChanges",
+      "pages"
+    ]
+  },
+  "body": {
+    "brief": {
+      "arabic": {
+        "address": "Plural, to the business.",
+        "digits": "western",
+        "register": "msa"
+      },
+      "attentionCase": "Hook: See complete business systems built for the work you do.\nWho stops: UAE businesses of every company size: small, mid-sized and large. Owners and managers decide.\nWhy stay: Scroll moves the camera in two turns: broker-home, company-fleet, company-medical, client-claims in turn; then marketing-content-calendar, marketing-concepts. the software itself is the architecture, shown at flagship scale before any promise is made.\nShare, save, comment: none: a website page, not a post.\nOrigin: signed website-concept, card-s-3.\nPattern and asset: proof-wall; the client's own screens.",
+      "concept": "The Working Proof: the software itself is the architecture, shown at flagship scale before any promise is made.",
+      "outlook": "General outlook only, from 6 of the biggest companies of this service, home pages read 2026-12-21: what they show first and how a visitor finds the products. None is named or followed (4yj, 4yk).",
+      "reader": "Most business software sells separate modules. Each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections. Built for UAE businesses, Arabic and English.",
+      "records": "Arabic gate (4me): passed, records gate-contact-form-1362e234dabf81bf, gate-contact-form-cb90c01ab507371b, gate-contactForm-62fac291876f04cb, gate-contactForm-adf2241b92a6bfd9, gate-edit-contactForm-send-ar-e3295f6695167c51, gate-edit-home-about-text-ar-c10746cb4806757f, gate-edit-pages-0-arabic-76974567da4cd43a, gate-edit-pages-4-arabic-e0bdc467602faa4c, gate-faq-insurance-brokers-2ec8cc212e1bf29a, gate-faq-insurance-brokers-307cc7aca547867b, gate-faq-marketing-3a2b6ff3642fa2b3, gate-faq-marketing-a723154910c95ec7, gate-first-screen-a1017f024d5209f5, gate-firstScreen-2ea736b8f0ed8456, gate-home-2b98f4e002e414ff, gate-home-83ddb5b7ac835e17, gate-turns-0488e3bdb5c9a117, gate-turns-a77b054094be06c5, gate-turns-c298b0a9a664baaf, gate-website-copy--2564a3bac96dc32a, gate-website-copy--28db257bd93f5ec6, gate-website-copy--51bbaf18d20ed8aa, gate-website-copy-about-c72b0f9370112b50, gate-website-copy-about-d6abece48d04b6e0, gate-website-copy-contact-59e24e558a9890d5, gate-website-copy-contact-6691a9fedd12f373, gate-website-copy-contact-ec7220f157766044, gate-website-copy-insurance-brokers-424e832e001b69fa, gate-website-copy-insurance-brokers-4f2b2f34bddd0499, gate-website-copy-marketing-0746c70968ade27e, gate-website-copy-marketing-18335673ec44b233, gate-website-copy-marketing-d863116ce2b415ec, gate-website-copy-privacy-169d27b6a1c7f034, gate-website-copy-privacy-2059894c6407634f, gate-website-copy-privacy-f77952fc1927c215, gate-website-copy-terms-446249326fbfc0d5, gate-website-copy-terms-dfb415d1ab4c8c9f; the client's own legal text is carried as filed.\nSources: the client's screens broker-home.webp, client-claims.webp, company-fleet.webp, company-medical.webp, marketing-content-calendar.png, marketing-concepts.png; signed website-concept v33. No image, font or track is added by this document.\nCultural review: code checked UAE only and no compliance claim; the creative director records the review at sign-off.",
+      "singleAction": "Book a demo (MubinFlow - Insurance Brokers). Start (MubinFlow - Marketing)."
+    },
+    "claimsList": [
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place.",
+        "confidence": "confirmed",
+        "evidence": "The concept the client picked, built on the signed brief",
+        "id": "c1",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Insurance Brokers brings every side of a brokerage into view.",
+        "confidence": "confirmed",
+        "evidence": "The signed record of live products: MubinFlow - Insurance Brokers",
+        "id": "c2",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Marketing covers your company's marketing needs from one place.",
+        "confidence": "confirmed",
+        "evidence": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file",
+        "id": "c3",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Insurance Brokers holds sales, service, claims, finance and payroll in one system, with a client app, a company portal and online quotes.",
+        "confidence": "confirmed",
+        "evidence": "ib-brochure",
+        "id": "c4",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Marketing brings your company's content calendar, concepts and approvals into one app.",
+        "confidence": "confirmed",
+        "evidence": "screens marketing-content-calendar and marketing-concepts",
+        "id": "c5",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Book a MubinFlow - Insurance Brokers demo to see the system set up around your lines of business.",
+        "confidence": "confirmed",
+        "evidence": "The signed record of live products: MubinFlow - Insurance Brokers",
+        "id": "c6",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "For your company's marketing, press Start MubinFlow - Marketing to open the app.",
+        "confidence": "confirmed",
+        "evidence": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app",
+        "id": "c7",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers.",
+        "confidence": "confirmed",
+        "evidence": "The client's filed product line",
+        "id": "c8",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "The prospect uploads documents, compares several insurers' quotes, pays by card or payment link and receives the policy online.",
+        "confidence": "confirmed",
+        "evidence": "ib-brochure",
+        "id": "c9",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Your team handles leads, pipeline and quotations in MubinFlow - Insurance Brokers, with every policy, claim and message on one client record.",
+        "confidence": "confirmed",
+        "evidence": "ib-brochure",
+        "id": "c10",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Renewals are flagged early, with quotes prepared.",
+        "confidence": "confirmed",
+        "evidence": "ib-brochure",
+        "id": "c11",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Claims carry service timers and live status, while insurer statements are reconciled line by line and producer commission is paid through payroll.",
+        "confidence": "confirmed",
+        "evidence": "ib-brochure",
+        "id": "c12",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Marketing is a complete system for a company's marketing work, from social posts and ads to logos, websites and search content.",
+        "confidence": "confirmed",
+        "evidence": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file",
+        "id": "c13",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "The MubinFlow - Marketing screens include a content calendar and a concepts view.",
+        "confidence": "confirmed",
+        "evidence": "screens marketing-content-calendar and marketing-concepts",
+        "id": "c14",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in smart assistants' answers).",
+        "confidence": "confirmed",
+        "evidence": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file",
+        "id": "c15",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "QuotesDone Technologies, in Dubai, United Arab Emirates, builds all-in-one business solutions sector by sector.",
+        "confidence": "confirmed",
+        "evidence": "The client's filed footer",
+        "id": "c16",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Insurance Brokers brings a brokerage's sales, service, claims, finance and payroll into one system, with demos booked through Contact.",
+        "confidence": "confirmed",
+        "evidence": "ib-brochure",
+        "id": "c17",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Marketing covers everything a company's marketing needs and starts in the client app.",
+        "confidence": "confirmed",
+        "evidence": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app",
+        "id": "c18",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Use this contact form to book a demo of MubinFlow - Insurance Brokers, or to send a question about your business.",
+        "confidence": "confirmed",
+        "evidence": "The signed record of live products: MubinFlow - Insurance Brokers",
+        "id": "c19",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "A MubinFlow - Insurance Brokers demo is a live walkthrough of the customer, company and brokerage experiences, set up around your lines of business.",
+        "confidence": "confirmed",
+        "evidence": "ib-brochure",
+        "id": "c20",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "Choose MubinFlow - Insurance Brokers in the form to ask for yours.",
+        "confidence": "confirmed",
+        "evidence": "The signed record of live products: MubinFlow - Insurance Brokers",
+        "id": "c21",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "You start MubinFlow - Marketing with the “Start MubinFlow - Marketing” button on this page or on the Marketing page, which opens the client app.",
+        "confidence": "confirmed",
+        "evidence": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app",
+        "id": "c22",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Marketing covers your company's marketing needs from one place.",
+        "confidence": "confirmed",
+        "evidence": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file",
+        "id": "c23",
+        "status": "supported",
+        "type": "fact"
+      },
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "QuotesDone Technologies, based in Dubai, United Arab Emirates, makes both products.",
+        "confidence": "confirmed",
+        "evidence": "The client's filed footer",
+        "id": "c24",
+        "status": "supported",
+        "type": "fact"
+      }
+    ],
+    "contactForm": {
+      "consent": {
+        "ar": "أوافق على استخدام بياناتي للرد على هذا الطلب، وعلى أنه قد تجري معالجتها خارج دولة الإمارات العربية المتحدة، كما هو مبيّن في إشعار الخصوصية.",
+        "en": "I agree that my details are used to answer this request and that they may be processed outside the UAE, as the Privacy page says."
+      },
+      "demo": {
+        "ar": "عرض توضيحي",
+        "en": "Demo"
+      },
+      "email": {
+        "ar": "عنوان بريدكم الإلكتروني",
+        "en": "Your email address"
+      },
+      "enquiry": {
+        "ar": "استفسار",
+        "en": "Enquiry"
+      },
+      "failed": {
+        "ar": "لم يُرسل طلبكم. يُرجى المحاولة مرة أخرى.",
+        "en": "Your request was not sent. Please try again."
+      },
+      "invalid": {
+        "ar": "يُرجى ملء جميع الحقول ووضع علامة في المربع.",
+        "en": "Please fill in every field and tick the box."
+      },
+      "message": {
+        "ar": "رسالتكم",
+        "en": "Your message"
+      },
+      "name": {
+        "ar": "اسمكم",
+        "en": "Your name"
+      },
+      "privacy": {
+        "ar": "طلب متعلق بالخصوصية",
+        "en": "Privacy request"
+      },
+      "product": {
+        "ar": "المنتج",
+        "en": "Product"
+      },
+      "question": {
+        "ar": "ما الذي تحتاجون إليه؟",
+        "en": "What do you need?"
+      },
+      "send": {
+        "ar": "أرسلوا طلبكم",
+        "en": "Send your request"
+      },
+      "subject": {
+        "ar": "الموضوع",
+        "en": "Subject"
+      },
+      "success": {
+        "ar": "شكرًا لكم. أُرسل طلبكم.",
+        "en": "Thank you. Your request has been sent."
+      }
+    },
+    "firstScreen": {
+      "actions": [
+        {
+          "label": {
+            "ar": "احجزوا عرضًا توضيحيًا لنظام MubinFlow - Insurance Brokers",
+            "en": "Book a MubinFlow - Insurance Brokers demo"
+          },
+          "product": "MubinFlow - Insurance Brokers"
+        },
+        {
+          "label": {
+            "ar": "ابدؤوا استخدام MubinFlow - Marketing",
+            "en": "Start MubinFlow - Marketing"
+          },
+          "product": "MubinFlow - Marketing"
+        }
+      ],
+      "demoLabel": {
+        "ar": "مثال: عرض توضيحي ببيانات تجريبية",
+        "en": "Example: demo with fictional data"
+      },
+      "headline": {
+        "ar": "شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.",
+        "en": "See complete business systems built for the work you do."
+      },
+      "lead": {
+        "ar": "يجمع MubinFlow - Insurance Brokers جميع جوانب أعمال وساطة التأمين في صورة واحدة. ويغطي MubinFlow - Marketing احتياجات التسويق في شركتكم من مكان واحد.",
+        "en": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place."
+      },
+      "liveMark": {
+        "ar": "متاح",
+        "en": "Live"
+      },
+      "menu": [
+        {
+          "ar": "الرئيسية",
+          "en": "Home"
+        },
+        {
+          "ar": "المنتجات",
+          "en": "Products"
+        },
+        {
+          "ar": "التسويق",
+          "en": "Marketing"
+        },
+        {
+          "ar": "من نحن",
+          "en": "About"
+        },
+        {
+          "ar": "تواصلوا معنا",
+          "en": "Contact"
+        }
+      ],
+      "products": [
+        "MubinFlow - Insurance Brokers",
+        "MubinFlow - Marketing"
+      ]
+    },
+    "home": {
+      "about": {
+        "heading": {
+          "ar": "نبني أنظمة متكاملة، قطاعًا تلو قطاع",
+          "en": "We build complete systems, sector by sector"
+        },
+        "text": {
+          "ar": "نحن شركة برمجيات في دبي، نبني أنظمة أعمال شاملة للشركات في دولة الإمارات العربية المتحدة بمختلف أحجامها. يدير نظام MubinFlow - Insurance Brokers مبيعات شركة الوساطة وخدمة عملائها ومطالباتها وماليتها ورواتبها، ويغطي نظام MubinFlow - Marketing كل ما يحتاج إليه تسويق الشركة، بالعربية والإنجليزية.",
+          "en": "We are a Dubai software company building all-in-one business systems for UAE companies of every size. MubinFlow - Insurance Brokers runs a brokerage's sales, service, claims, finance and payroll, and MubinFlow - Marketing covers everything a company's marketing needs, in Arabic and English."
+        }
+      },
+      "closing": {
+        "heading": {
+          "ar": "استعينوا بأنظمتنا في إدارة أعمالكم",
+          "en": "Use our systems to run your business"
+        }
+      },
+      "products": [
+        {
+          "line": {
+            "ar": "سجلات العملاء، وتذكيرات التجديد، وعروض الأسعار من عدة شركات تأمين، والأقساط، والعمولات، والمطالبات، في نظام واحد لوسطاء التأمين في الإمارات.",
+            "en": "Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers."
+          },
+          "product": "MubinFlow - Insurance Brokers"
+        },
+        {
+          "line": {
+            "ar": "يتولى نظامنا الذكي إعداد منشوراتكم وإعلاناتكم وشعاراتكم ومواقعكم ومحتوى SEO وGEO (الظهور في Google وورود اسمكم في إجابات المساعدات الذكية). وتعتمدون كل عمل قبل استخدامه.",
+            "en": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in smart assistants' answers). You approve every piece before it is used."
+          },
+          "product": "MubinFlow - Marketing"
+        }
+      ]
+    },
+    "languageSwitch": {
+      "ar": "العربية",
+      "en": "English"
+    },
+    "legalChanges": [
+      {
+        "from": "Only what you send through the form: your name, your e-mail address, your message and the subject you choose.",
+        "language": "english",
+        "names": [
+          "product"
+        ],
+        "page": "privacy",
+        "to": "Only what you send through the form: your name, your e-mail address, your message, the product and the subject you choose.",
+        "why": "product"
+      },
+      {
+        "from": "فقط ما ترسله عبر النموذج: اسمك، وعنوان بريدك الإلكتروني، ورسالتك، والموضوع الذي تختاره.",
+        "language": "arabic",
+        "names": [
+          "المنتج"
+        ],
+        "page": "privacy",
+        "to": "فقط ما ترسلونه عبر النموذج: اسمكم، وعنوان بريدكم الإلكتروني، ورسالتكم، والمنتج، والموضوع الذي تختارونه.",
+        "why": "product"
+      },
+      {
+        "from": "To report a barrier, use the form on this site, choose 'Something else' as the subject and say what did not work; we will fix it.",
+        "language": "english",
+        "names": [
+          "Something else"
+        ],
+        "page": "terms",
+        "to": "To report a barrier, use the form on this site, choose 'Enquiry' as the subject and say what did not work; we will fix it.",
+        "why": "subject"
+      },
+      {
+        "from": "للإبلاغ عن عائق، يكفي استخدام النموذج في هذا الموقع واختيار «أمر آخر» موضوعًا وذكر ما لم يعمل، وسنصلحه.",
+        "language": "arabic",
+        "names": [
+          "أمر آخر"
+        ],
+        "page": "terms",
+        "to": "للإبلاغ عن عائق، يكفي استخدام النموذج في هذا الموقع واختيار «استفسار» موضوعًا وذكر ما لم يعمل، وسنصلحه.",
+        "why": "subject"
+      },
+      {
+        "from": "ونسجّل أيضًا لغة الصفحة التي استخدمتها.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "ونسجّل أيضًا لغة الصفحة التي استخدمتموها.",
+        "why": "language"
+      },
+      {
+        "from": "عند إرسال النموذج نستخدم عنوان IP الخاص بك لوقت قصير، فقط للحد من عدد الطلبات التي يمكن إرسالها من اتصال واحد.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "عند إرسال النموذج نستخدم عنوان IP الخاص بكم لوقت قصير، فقط للحد من عدد الطلبات التي يمكن إرسالها من اتصال واحد.",
+        "why": "language"
+      },
+      {
+        "from": "ولا يُحفظ مع رسالتك.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "ولا يُحفظ مع رسالتكم.",
+        "why": "language"
+      },
+      {
+        "from": "مزوّد الاستضافة الخاص بنا يعالج البيانات التقنية اللازمة لإيصال الصفحة إليك، مثل عنوان IP.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "مزوّد الاستضافة الخاص بنا يعالج البيانات التقنية اللازمة لإيصال الصفحة إليكم، مثل عنوان IP.",
+        "why": "language"
+      },
+      {
+        "from": "نستخدم بياناتك للرد على طلبك وترتيب عرض توضيحي، وهو ما تطلبه منا عند إرسال النموذج.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "نستخدم بياناتكم للرد على طلبكم وترتيب عرض توضيحي، وهو ما تطلبونه منا عند إرسال النموذج.",
+        "why": "language"
+      },
+      {
+        "from": "ونفعل ذلك بموافقتك التي تمنحها بتحديد المربع في النموذج (المادتان 4 و6 من المرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن حماية البيانات الشخصية).",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "ونفعل ذلك بموافقتكم التي تمنحونها بتحديد المربع في النموذج (المادتان 4 و6 من المرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن حماية البيانات الشخصية).",
+        "why": "language"
+      },
+      {
+        "from": "يمكنك سحب موافقتك في أي وقت، ولا يؤثر ذلك في ما تم قبل السحب.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "يمكنكم سحب موافقتكم في أي وقت، ولا يؤثر ذلك في ما تم قبل السحب.",
+        "why": "language"
+      },
+      {
+        "from": "لا نستخدم بياناتك للتسويق ولا لأي غرض آخر، ولا نتخذ بشأنك قرارات آلية.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "لا نستخدم بياناتكم للتسويق ولا لأي غرض آخر، ولا نتخذ بشأنكم قرارات آلية.",
+        "why": "language"
+      },
+      {
+        "from": "تشغّل Cloudflare شبكة عالمية، لذلك قد تجري هذه المعالجة خارج الإمارات، وبتحديد المربع في النموذج تمنح موافقتك على هذا النقل (المادة 23).",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "تشغّل Cloudflare شبكة عالمية، لذلك قد تجري هذه المعالجة خارج الإمارات، وبتحديد المربع في النموذج تمنحون موافقتكم على هذا النقل (المادة 23).",
+        "why": "language"
+      },
+      {
+        "from": "لا نبيع بياناتك ولا نسلّمها لأي جهة أخرى.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "لا نبيع بياناتكم ولا نسلّمها لأي جهة أخرى.",
+        "why": "language"
+      },
+      {
+        "from": "يُحفظ طلبك لدى مزوّد الاستضافة مدة أقصاها 7 أيام، إلى حين تسليمه إلى صندوق بريد الشركة، وتُحذف النسخة المحفوظة فور تسليمه.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "يُحفظ طلبكم لدى مزوّد الاستضافة مدة أقصاها 7 أيام، إلى حين تسليمه إلى صندوق بريد الشركة، وتُحذف النسخة المحفوظة فور تسليمه.",
+        "why": "language"
+      },
+      {
+        "from": "تبقى رسالتك في صندوق بريد الشركة 12 شهرًا بعد آخر رسالة بيننا، ثم نحذفها.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "تبقى رسالتكم في صندوق بريد الشركة 12 شهرًا بعد آخر رسالة بيننا، ثم نحذفها.",
+        "why": "language"
+      },
+      {
+        "from": "وإذا تعاقدنا معك، يحدد الاتفاق بيننا ما يحدث بعد ذلك.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "وإذا تعاقدنا معكم، يحدد الاتفاق بيننا ما يحدث بعد ذلك.",
+        "why": "language"
+      },
+      {
+        "from": "وإذا وقع اختراق يعرّض بياناتك لخطر جسيم، سنبلغك ونبلغ مكتب الإمارات للبيانات ونبيّن ما فعلناه (المادة 9).",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "وإذا وقع اختراق يعرّض بياناتكم لخطر جسيم، سنبلغكم ونبلغ مكتب الإمارات للبيانات ونبيّن ما فعلناه (المادة 9).",
+        "why": "language"
+      },
+      {
+        "from": "بموجب القانون نفسه يمكنك أن تسألنا عن بياناتك التي نعالجها، ولماذا، ومن يستلمها، ومدة الاحتفاظ بها (المادة 13)، وأن تستلمها بصيغة قابلة للنقل (المادة 14)، وأن تصححها أو تمحوها (المادة 15)، وأن تقيّد استخدامها (المادة 16)، وأن تعترض على استخدامها في التسويق المباشر أو الإحصاءات، أو إذا خالف القانون (المادة 17).",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "بموجب القانون نفسه يمكنكم أن تسألونا عن بياناتكم التي نعالجها، ولماذا، ومن يستلمها، ومدة الاحتفاظ بها (المادة 13)، وأن تستلموها بصيغة قابلة للنقل (المادة 14)، وأن تصححوها أو تمحوها (المادة 15)، وأن تقيّدوا استخدامها (المادة 16)، وأن تعترضوا على استخدامها في التسويق المباشر أو الإحصاءات، أو إذا خالف القانون (المادة 17).",
+        "why": "language"
+      },
+      {
+        "from": "لتقديم طلب أو سحب موافقتك، يكفي اختيار «طلب متعلق بالخصوصية» في النموذج في هذا الموقع وذكر ما تريده.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "لتقديم طلب أو سحب موافقتكم، يكفي اختيار «طلب متعلق بالخصوصية» في النموذج في هذا الموقع وذكر ما تريدونه.",
+        "why": "language"
+      },
+      {
+        "from": "إذا رأيت أننا لم نتعامل مع بياناتك كما يقتضي القانون، يمكنك تقديم شكوى إلى مكتب الإمارات للبيانات (المادة 24).",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "privacy",
+        "to": "إذا رأيتم أننا لم نتعامل مع بياناتكم كما يقتضي القانون، يمكنكم تقديم شكوى إلى مكتب الإمارات للبيانات (المادة 24).",
+        "why": "language"
+      },
+      {
+        "from": "استخدامك للموقع يعني قبولك هذه الشروط.",
+        "language": "arabic",
+        "names": [
+          "plural address"
+        ],
+        "page": "terms",
+        "to": "استخدامكم للموقع يعني قبولكم هذه الشروط.",
+        "why": "language"
+      },
+      {
+        "page": "privacy",
+        "language": "arabic",
+        "from": "حقوقك",
+        "to": "حقوقكم",
+        "names": [
+          "plural address"
+        ],
+        "why": "language"
+      }
+    ],
+    "pages": [
+      {
+        "arabic": "# شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.\n\nيجمع MubinFlow - Insurance Brokers جميع جوانب أعمال وساطة التأمين في صورة واحدة. ويغطي MubinFlow - Marketing احتياجات التسويق في شركتكم من مكان واحد. وكل منتج نظام متكامل لقطاع واحد، يشمل كل ما تحتاج إليه أي منشأة فيه. وقد بُني للشركات في دولة الإمارات بمختلف أحجامها، باللغتين العربية والإنجليزية.\n\n## بماذا تتميّز منتجاتنا؟\n\nنقدّم حلولًا شاملة متكاملة للأعمال. فمعظم برمجيات الأعمال تُباع في صورة وحدات منفصلة، للمبيعات أو الحسابات مثلًا. أما كل منتج من منتجاتنا فيغطي جميع أعمال المنشأة العاملة في قطاعه، ويجمع سير العمل وإعداد التقارير في نظام واحد يتصل بالأدوات الذكية.\n\n## ما المنتجات المتاحة لكم؟\n\nيضم MubinFlow - Insurance Brokers المبيعات والخدمة والمطالبات والمالية والرواتب في نظام واحد، مع تطبيق للعملاء وبوابة للشركات وعروض أسعار عبر الإنترنت. وينبّه إلى التجديدات قبل مواعيدها، ويتابع مكتب المطالبات المهل المحددة لكل خدمة. ويجمع MubinFlow - Marketing تقويم المحتوى والتصورات الإبداعية والموافقات الخاصة بشركتكم في تطبيق واحد.\n\n## من أين تبدؤون؟\n\nاحجزوا عرضًا توضيحيًا لنظام MubinFlow - Insurance Brokers لتشاهدوه معدًّا بما يناسب خطوط أعمالكم. وللعمل على تسويق شركتكم من مكان واحد، اضغطوا على زر «ابدؤوا استخدام MubinFlow - Marketing» لفتح التطبيق والبدء من داخله. وتعتمدون كل عمل، وتطّلعون على ما أُنجز وعلى تكلفته.\n\n---\nMubinFlow من صنع QuotesDone Technologies، دبي، الإمارات العربية المتحدة.\nرخصة تاجر دبي من دائرة الاقتصاد والسياحة، رقم 1633275\n© 2026 QuotesDone Technologies",
+        "callsToAction": [
+          {
+            "destination": "/contact?product=insurance-brokers#form",
+            "label": {
+              "ar": "احجزوا عرضًا توضيحيًا لنظام MubinFlow - Insurance Brokers",
+              "en": "Book a MubinFlow - Insurance Brokers demo"
+            }
+          },
+          {
+            "destination": "client-app: given; set on the host",
+            "label": {
+              "ar": "ابدؤوا استخدام MubinFlow - Marketing",
+              "en": "Start MubinFlow - Marketing"
+            }
+          }
+        ],
+        "english": "# See complete business systems built for the work you do.\n\nMubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place. Each product is a complete system for one sector, covering everything a business in it needs. Built for UAE businesses of every size, in Arabic and English.\n\n## What makes our products different?\n\nWe build all-in-one business solutions. Most business software sells separate modules, such as sales or accounts. Each of our products instead covers the whole of a business in its sector, bringing workflow and reporting into one system that connects with smart tools.\n\n## Which products can you use?\n\nMubinFlow - Insurance Brokers holds sales, service, claims, finance and payroll in one system, with a client app, a company portal and online quotes. Renewals are flagged ahead of their dates, and the claims desk runs service timers. MubinFlow - Marketing brings your company's content calendar, concepts and approvals into one app.\n\n## Where do you start?\n\nBook a MubinFlow - Insurance Brokers demo to see the system set up around your lines of business. For your company's marketing, press Start MubinFlow - Marketing to open the app. You approve every piece of work and see what was done and its cost.\n\n---\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies",
+        "evidence": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7"
+        ],
+        "gloss": "# See integrated business systems built for the work you do.\n\nMubinFlow - Insurance Brokers brings together all aspects of insurance brokerage work in one picture. And MubinFlow - Marketing covers the marketing needs of your company from one place. And each product is an integrated system for one sector, comprising everything that any establishment in it needs. And it has been built for companies in the United Arab Emirates of all their sizes, in the Arabic and English languages.\n\n## What sets our products apart?\n\nWe offer comprehensive, integrated solutions for business. For most business software is sold in the form of separate modules, for sales or accounts for example. As for each of our products, it covers all the work of the establishment operating in its sector, and gathers workflow and report preparation in one system that connects with smart tools.\n\n## What are the products available to you?\n\nMubinFlow - Insurance Brokers combines sales, service, claims, finance and payroll in one system, with an application for clients, a portal for companies and price quotations over the internet. And it alerts to renewals before their dates, and the claims desk follows up the time limits set for each service. And MubinFlow - Marketing gathers the content calendar, the creative concepts and the approvals belonging to your company in one application.\n\n## Where do you start?\n\nBook a demonstration of the MubinFlow - Insurance Brokers system to see it set up in a way that suits your lines of business. And to work on your company's marketing from one place, press the button \"Start using MubinFlow - Marketing\" to open the application and begin from inside it. And you approve every piece of work, and see what has been done and its cost.\n\n---\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDubai Trader licence from the Department of Economy and Tourism, number 1633275\n© 2026 QuotesDone Technologies",
+        "heading": "See complete business systems built for the work you do.",
+        "path": "/",
+        "purpose": "The Home page of the signed brief.",
+        "seo": {
+          "descriptionAr": "نظاما MubinFlow - Insurance Brokers وMubinFlow - Marketing المتكاملان لشركات الإمارات، بالعربية والإنجليزية. احجزوا عرضًا توضيحيًا أو ابدؤوا.",
+          "descriptionEn": "MubinFlow - Insurance Brokers and MubinFlow - Marketing: complete business systems for UAE companies, in Arabic and English. Book a demo or get started.",
+          "titleAr": "نظاما MubinFlow - Insurance Brokers وMubinFlow - Marketing",
+          "titleEn": "MubinFlow - Insurance Brokers and MubinFlow - Marketing"
+        }
+      },
+      {
+        "arabic": "# نظام واحد متكامل لأعمال الوساطة لديكم\n\nيُعد MubinFlow - Insurance Brokers نظامًا متكاملًا يجمع سجلات العملاء وتذكيرات التجديد وعروض الأسعار من عدة شركات تأمين والأقساط والعمولات والمطالبات، لوسطاء التأمين في دولة الإمارات العربية المتحدة. تعمل المبيعات وخدمة العملاء والمطالبات والمالية والرواتب على البيانات المباشرة نفسها، مع تطبيق شخصي للعملاء الأفراد وبوابة للعملاء من الشركات. احجزوا عرضًا توضيحيًا لمشاهدته مهيأً وفق خطوط أعمالكم.\n\n## كيف يتحول عرض السعر إلى وثيقة تأمين؟\n\nيتيح MubinFlow - Insurance Brokers لفريقكم إرسال رابط شخصي لعرض سعر التأمين إلى العميل المحتمل عبر WhatsApp أو رسائل SMS أو البريد الإلكتروني. يرفع العميل المحتمل المستندات، ويقارن عروض الأسعار من عدة شركات تأمين، ويدفع بالبطاقة أو برابط دفع، ويستلم الوثيقة عبر الإنترنت. ويمكن للشركات البدء من قائمة مركبات أو كشف بأعضاء المجموعة أو جدول مواقع.\n\n## على ماذا يعمل فريق الوساطة لديكم؟\n\nيتولى فريقكم العملاء المحتملين ومسار المبيعات وعروض الأسعار في MubinFlow - Insurance Brokers، مع جمع كل وثيقة ومطالبة ورسالة في سجل واحد لكل عميل. تُميَّز التجديدات مبكرًا وتُعدّ لها عروض الأسعار. ويتابع مكتب المطالبات المهل المحددة لكل خدمة ويعرض الحالة محدّثة مباشرة، بينما تُطابَق كشوف شركات التأمين بندًا بندًا، وتُدفع عمولة موظفي المبيعات المنتجين ضمن الرواتب.\n\n## ماذا يرى عملاؤكم؟\n\nيحصل العملاء الأفراد على تطبيق تأمين يشرح تغطية المركبات والصحة والمنازل بلغة واضحة، ويعرض شبكات المستشفيات وورش الإصلاح حسب الإمارة. وتستخدم فرق الموارد البشرية وإدارة الأساطيل في الشركات بوابة لطلبات انضمام الموظفين ومغادرتهم، والبطاقات الإلكترونية، وتحديثات الأسطول، والفواتير وكشوف الحساب. وتصل طلباتهم إلى مسؤول الحساب.",
+        "callsToAction": [
+          {
+            "destination": "/contact?product=insurance-brokers#form",
+            "label": {
+              "ar": "احجزوا عرضًا توضيحيًا لنظام MubinFlow - Insurance Brokers",
+              "en": "Book a MubinFlow - Insurance Brokers demo"
+            }
+          }
+        ],
+        "english": "# One complete system for your brokerage\n\nClient records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers. Sales, service, claims, finance and payroll work from the same live data, with a personal app for individual customers and a portal for corporate clients. Book a demo of MubinFlow - Insurance Brokers, set up around your lines of business.\n\n## How does a quote become a policy?\n\nMubinFlow - Insurance Brokers lets your team send a prospect a personal quote link by WhatsApp, SMS or email. The prospect uploads documents, compares several insurers' quotes, pays by card or payment link and receives the policy online. Companies can start from a vehicle list, census or site schedule.\n\n## What does your brokerage team work on?\n\nYour team handles leads, pipeline and quotations in MubinFlow - Insurance Brokers, with every policy, claim and message on one client record. Renewals are flagged early, with quotes prepared. Claims carry service timers and live status, while insurer statements are reconciled line by line and producer commission is paid through payroll.\n\n## What do your clients see?\n\nIndividual customers get an insurance app that explains motor, health and home cover in plain words and lists hospital and garage networks by emirate. Corporate HR and fleet teams use a portal for joiner and leaver requests, e-cards, fleet changes, invoices and statements. Their requests reach the account handler.",
+        "evidence": [
+          "c8",
+          "c9",
+          "c10",
+          "c11",
+          "c12"
+        ],
+        "faq": [
+          {
+            "answer": {
+              "ar": "يُعد MubinFlow - Insurance Brokers نظامًا متكاملًا لوسطاء التأمين في دولة الإمارات. يعمل فريق الوساطة في مكان واحد على العملاء المحتملين، وعروض الأسعار من عدة شركات تأمين، وسجلات العملاء، والتجديدات، والمطالبات، والأقساط، والعمولات، والشؤون المالية، والرواتب. ويتضمن النظام تطبيقًا للعملاء، وبوابة للشركات، وعروض أسعار عبر الإنترنت.",
+              "en": "MubinFlow - Insurance Brokers is a complete system for UAE insurance brokers. The brokerage team works with leads, quotations from several insurers, client records, renewals, claims, premiums, commissions, finance and payroll in one place. A client app, a company portal and online quotes are built in."
+            },
+            "question": {
+              "ar": "ماذا يشمل MubinFlow - Insurance Brokers لشركات وساطة التأمين في دولة الإمارات؟",
+              "en": "What does MubinFlow - Insurance Brokers cover for a UAE insurance brokerage?"
+            }
+          },
+          {
+            "answer": {
+              "ar": "ينبّه MubinFlow - Insurance Brokers مبكرًا إلى التجديدات القادمة، ويجهّز لها عروض الأسعار. ويرسل مكتب المطالبات الملفات إلى شركات التأمين، ويتابع المهل المحددة لكل خدمة، ويعرض الحالة المباشرة لكل مطالبة. ويستطيع العملاء الأفراد بدء المطالبة ومتابعتها في تطبيق التأمين الخاص بهم، اعتمادًا على البيانات المباشرة نفسها التي يستخدمها فريق الوساطة.",
+              "en": "MubinFlow - Insurance Brokers flags upcoming renewals early and prepares quotations for them. The claims desk sends claims to insurers, follows the time limit set for each service and shows each claim's live status. Individual customers can start and follow a claim in their own insurance app, using the same live data as the brokerage team."
+            },
+            "question": {
+              "ar": "كيف يتعامل MubinFlow - Insurance Brokers مع التجديدات والمطالبات؟",
+              "en": "How does MubinFlow - Insurance Brokers handle renewals and claims?"
+            }
+          },
+          {
+            "answer": {
+              "ar": "يستخدم العملاء الأفراد تطبيق تأمين شخصيًا لسداد أقساط التأمين أو الدفعات المجزأة، وبدء المطالبات ومتابعتها، وقبول عروض الأسعار، وتنزيل المستندات. أما العملاء من الشركات فيستخدمون بوابة للموارد البشرية وأسطول المركبات، تشمل أعضاء التأمين الطبي الجماعي وبطاقاتهم الإلكترونية، وطلبات المنضمين والمغادرين والمواليد الجدد، وتغييرات الأسطول، والفواتير، وكشوف الحساب.",
+              "en": "Individual customers use a personal insurance app to pay premiums or instalments, start and follow claims, accept quotes and download documents. Corporate clients use a portal for HR and fleet, covering group medical members and e-cards, joiner, leaver and newborn requests, fleet changes, invoices and statements."
+            },
+            "question": {
+              "ar": "ماذا يستطيع عملاء وسيط التأمين إنجازه بأنفسهم؟",
+              "en": "What can a broker's clients do for themselves?"
+            }
+          },
+          {
+            "answer": {
+              "ar": "يرسل مندوب المبيعات إلى كل عميل محتمل رابطًا شخصيًا لعرض سعر عبر WhatsApp أو رسائل SMS النصية أو البريد الإلكتروني. ويقارن العميل المحتمل عروض الأسعار من عدة شركات تأمين، ويختار أحدها، ويدفع بالبطاقة أو برابط دفع، ويستلم وثيقة التأمين عبر الإنترنت. أما الشركات فتبدأ بقائمة المركبات أو كشف بأعضاء المجموعة أو جدول المواقع، مع المعاينات.",
+              "en": "A salesperson sends each prospect a personal quote link by WhatsApp, SMS or email. The prospect compares quotations from several insurers, chooses one, pays by card or payment link and receives the policy online. Companies start from a vehicle list, member census or site schedule, with surveys."
+            },
+            "question": {
+              "ar": "كيف يشتري العميل المحتمل وثيقة تأمين عبر الإنترنت من خلال وسيط؟",
+              "en": "How can a prospect buy a policy online through a broker?"
+            }
+          }
+        ],
+        "gloss": "# One complete system for your brokerage work\n\nMubinFlow - Insurance Brokers is a complete system that brings together customer records, renewal reminders, quotes from several insurers, premiums, commissions and claims, for insurance brokers in the United Arab Emirates. Sales, customer service, claims, finance and salaries work on the same live data, with a personal app for individual customers and a portal for corporate customers. Book a demonstration to see it configured to your lines of business.\n\n## How does a quote turn into an insurance policy?\n\nMubinFlow - Insurance Brokers enables your team to send a personal insurance quote link to the prospective customer via WhatsApp or SMS or email. The prospective customer uploads the documents, compares quotes from several insurers, pays by card or payment link, and receives the policy online. And companies can start from a vehicle list, a group member schedule or a site table.\n\n## What does your brokerage team work on?\n\nYour team handles prospective customers, the sales pipeline and quotes in MubinFlow - Insurance Brokers, gathering every policy, claim and message in one record for each customer. Renewals are flagged early and quotes prepared for them. And the claims desk follows up the time limits set for each service and displays the status updated live, while insurers' statements are matched item by item, and the commission of producing sales employees is paid within salaries.\n\n## What do your customers see?\n\nIndividual customers get an insurance app that explains vehicle, health and home cover in clear language, and displays hospital and repair workshop networks by emirate. And companies' human resources and fleet management teams use a portal for employee joining and leaving requests, electronic cards, fleet updates, invoices and account statements. And their requests reach the account officer.",
+        "heading": "One complete system for your brokerage",
+        "path": "/insurance-brokers",
+        "purpose": "The Insurance Brokers page of the signed brief.",
+        "seo": {
+          "descriptionAr": "يدير MubinFlow - Insurance Brokers المبيعات والمطالبات والتجديدات والمالية والرواتب لوسطاء التأمين في الإمارات، مع تطبيق للعملاء. احجزوا عرضًا توضيحيًا.",
+          "descriptionEn": "MubinFlow - Insurance Brokers runs sales, claims, renewals, finance and payroll for UAE insurance brokers, with client access built in. Book a demo today.",
+          "titleAr": "نظام وسطاء التأمين بالإمارات: MubinFlow - Insurance Brokers",
+          "titleEn": "MubinFlow - Insurance Brokers: Broker Software in the UAE"
+        }
+      },
+      {
+        "arabic": "# نظام واحد متكامل لجميع أعمال التسويق لديكم\n\nيُعد MubinFlow - Marketing نظامًا متكاملًا لأعمال التسويق في الشركات، من منشورات التواصل الاجتماعي والإعلانات إلى الشعارات والمواقع الإلكترونية ومحتوى محركات البحث. صُمّم النظام لمنشآت الأعمال في دولة الإمارات العربية المتحدة بمختلف أحجامها، الصغيرة والمتوسطة والكبيرة، ويعمل بالعربية والإنجليزية. وتجمع شاشاته المحتوى المخطط له والأفكار الإبداعية في مكان واحد.\n\n## تقويم المحتوى والتصورات الإبداعية\n\nتشمل شاشات MubinFlow - Marketing تقويمًا للمحتوى وقسمًا للتصورات الإبداعية. يعرض التقويم المحتوى المخطط له، ويضم قسم التصورات الأفكار الإبداعية الخاصة بشركتكم. وكلاهما موجود ضمن النظام نفسه، ولذلك يبقى التخطيط والعمل الإبداعي معًا في مكان واحد بدلًا من توزّعهما على أدوات منفصلة.\n\n## ماذا يشمل نظام التسويق؟\n\nيتولى نظامنا الذكي إعداد منشوراتكم على وسائل التواصل الاجتماعي وإعلاناتكم وشعاراتكم ومواقعكم الإلكترونية ومحتوى SEO ومحتوى GEO (أي للظهور في Google ولورود ذكركم في إجابات المساعدات الذكية). وتعتمدون كل عمل قبل استخدامه. وتطّلعون كذلك على ما أُنجز وعلى تكلفته. اضغطوا زر «ابدؤوا استخدام MubinFlow - Marketing» لفتح التطبيق والبدء في العمل على تسويق شركتكم.",
+        "callsToAction": [
+          {
+            "destination": "client-app: given; set on the host",
+            "label": {
+              "ar": "ابدؤوا استخدام MubinFlow - Marketing",
+              "en": "Start MubinFlow - Marketing"
+            }
+          }
+        ],
+        "english": "# One complete system for your marketing\n\nMubinFlow - Marketing is a complete system for a company's marketing work, from social posts and ads to logos, websites and search content. Built for UAE businesses of every size, the system works in Arabic and English. Its screens bring planned content and creative ideas into one place.\n\n## Content calendar and creative concepts\n\nThe MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.\n\n## What does the marketing system cover?\n\nOur smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in smart assistants' answers). You approve every piece before it is used. You also see what was done and its cost. Press Start MubinFlow - Marketing to open the app and begin working on your company's marketing.",
+        "evidence": [
+          "c13",
+          "c14",
+          "c15"
+        ],
+        "faq": [
+          {
+            "answer": {
+              "ar": "يغطي MubinFlow - Marketing احتياجات الشركة التسويقية في نظام واحد: منشورات التواصل الاجتماعي، والإعلانات، والشعارات، والمواقع الإلكترونية، ومحتوى SEO وGEO. يُكتب محتوى SEO لبحث Google، أما محتوى GEO فيُكتب للإجابات التي تقدمها المساعدات الذكية. وقد بُني MubinFlow - Marketing للشركات في دولة الإمارات بجميع أحجامها، بالعربية والإنجليزية.",
+              "en": "MubinFlow - Marketing covers a company's marketing needs in one system: social posts, ads, logos, websites, and SEO and GEO content. SEO content is written for Google search. GEO content is written for the answers that smart assistants give. MubinFlow - Marketing is built for UAE businesses of every size, in Arabic and English."
+            },
+            "question": {
+              "ar": "ماذا يغطي MubinFlow - Marketing للشركة؟",
+              "en": "What does MubinFlow - Marketing cover for a company?"
+            }
+          },
+          {
+            "answer": {
+              "ar": "نعم. تعتمدون كل عمل قبل استخدامه، سواء أكان منشورًا أم إعلانًا أم شعارًا أم موقعًا إلكترونيًا أم محتوى للبحث. وتطّلعون كذلك على ما أُنجز وعلى تكلفته، فيتمكن المالكون والمديرون من متابعة أعمال التسويق في شركتهم من داخل نظام MubinFlow - Marketing.",
+              "en": "Yes. Your company approves every piece of work before it is used, whether it is a social post, an ad, a logo, a website or content for search. Your company also sees what was done and what it cost, so owners and managers can follow the company's marketing work from inside the MubinFlow - Marketing system."
+            },
+            "question": {
+              "ar": "هل توافق شركتنا على العمل التسويقي قبل استخدامه؟",
+              "en": "Does our company approve marketing work before it is used?"
+            }
+          },
+          {
+            "answer": {
+              "ar": "اختاروا «ابدؤوا استخدام MubinFlow - Marketing» لفتح تطبيق العملاء، حيث تسجل شركتكم الدخول إليه وتبدأ من هناك. ينقلكم هذا الزر مباشرة إلى التطبيق، وليس إلى نموذج تواصل أو إلى حجز عرض توضيحي. وقد بُني MubinFlow - Marketing للشركات في دولة الإمارات، باللغتين العربية والإنجليزية.",
+              "en": "Choose Start MubinFlow - Marketing to open the client app, where your company signs in and begins. The button leads straight into the app, not to a contact form or demo booking. MubinFlow - Marketing is built for UAE businesses, in Arabic and English."
+            },
+            "question": {
+              "ar": "كيف نبدأ مع MubinFlow - Marketing؟",
+              "en": "How do we start with MubinFlow - Marketing?"
+            }
+          }
+        ],
+        "gloss": "# One integrated system for all your marketing work\n\nMubinFlow - Marketing is considered an integrated system for the marketing work of companies, from social media posts and advertisements to logos, websites and search engine content. The system was designed for business establishments in the United Arab Emirates of all their sizes, small, medium and large, and it works in Arabic and English. And its screens bring together the planned content and the creative ideas in one place.\n\n## The content calendar and the creative concepts\n\nThe screens of MubinFlow - Marketing include a calendar for content and a section for creative concepts. The calendar displays the planned content, and the concepts section contains your company's creative ideas. And both of them exist within the same system, and therefore planning and creative work remain together in one place instead of being spread across separate tools.\n\n## What does the marketing system include?\n\nOur smart system takes on the preparation of your social media posts, your advertisements, your logos, your websites, SEO content and GEO content (that is, for appearing in Google and for your being mentioned in the answers of smart assistants). And you approve every piece of work before it is used. And you also see what has been done and its cost. Press the button \"Start using MubinFlow - Marketing\" to open the application and begin working on your company's marketing.",
+        "heading": "One complete system for your marketing",
+        "path": "/marketing",
+        "purpose": "The Marketing page of the signed brief.",
+        "seo": {
+          "descriptionAr": "يجمع نظام MubinFlow - Marketing منشوراتكم وإعلاناتكم وشعاراتكم ومواقعكم ومحتوى البحث لشركتكم في الإمارات، بالعربية والإنجليزية. اطّلعوا على ما أنجز وتكلفته.",
+          "descriptionEn": "MubinFlow - Marketing is one system for your UAE company's social posts, ads, logos, websites and search content, in Arabic and English. See what was done.",
+          "titleAr": "نظام MubinFlow - Marketing للتسويق المتكامل في الإمارات",
+          "titleEn": "MubinFlow - Marketing: one system for your UAE marketing"
+        }
+      },
+      {
+        "arabic": "# من نحن: أنظمة متكاملة، قطاعًا بعد قطاع\n\nتبني شركة QuotesDone Technologies، في دبي بدولة الإمارات العربية المتحدة، حلول أعمال شاملة قطاعًا بعد قطاع. وكل منتج من منتجاتنا نظام متكامل لقطاع واحد، صُمّم للشركات في الإمارات بمختلف أحجامها، سواء الصغيرة منها أو المتوسطة أو الكبيرة، مع منح اللغتين العربية والإنجليزية مكانة متساوية.\n\n## ما يميّزنا عن الوحدات المنفصلة\n\nتُباع معظم برمجيات الأعمال في صورة وحدات منفصلة، مثل المبيعات والتسويق والحسابات. أما نحن فنبدأ، بدلًا من ذلك، من القطاع نفسه. فقد صُمّم كل منتج ليغطي كل ما تحتاج إليه المنشأة في ذلك القطاع، جامعًا العمل اليومي وإعداد التقارير في نظام واحد يتصل بالأدوات الذكية.\n\n## منتجانا\n\nيجمع MubinFlow - Insurance Brokers مبيعات شركة الوساطة وخدماتها ومطالباتها وماليتها ورواتبها في نظام واحد، ويُحجز العرض التوضيحي عبر صفحة التواصل. ويغطي MubinFlow - Marketing كل ما يحتاج إليه تسويق الشركة، ويبدأ استخدامه من تطبيق العملاء. ويعتمد عملاؤه كل عمل ويطّلعون على ما أُنجز وتكلفته.\n\n## الرؤية\n\nنطمح إلى أن نكون المزوّد الأقوى والأكثر تقدمًا للحلول البرمجية في المنطقة. وهذا الطموح هو ما يرسم الطريقة التي نبني بها أنظمتنا: قطاعًا واحدًا في كل مرة، على أن يكون كل نظام متكاملًا لمن يتولّون إدارة المنشأة، وللفرق التي تعمل فيها.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "تواصلوا مع فريقنا",
+              "en": "Contact our team"
+            }
+          }
+        ],
+        "english": "# About us: complete systems, sector by sector\n\nQuotesDone Technologies, in Dubai, United Arab Emirates, builds all-in-one business solutions sector by sector. Each product is a complete system for one sector, made for UAE businesses of every size, small, mid-sized and large, with Arabic and English given equal standing.\n\n## How we differ from separate modules\n\nMost business software sells separate modules, such as sales, marketing and accounts. We start from the sector instead. Each product is designed to cover everything a business in that sector needs, bringing daily work and reporting into one system that connects with smart tools.\n\n## Our two products\n\nMubinFlow - Insurance Brokers brings a brokerage's sales, service, claims, finance and payroll into one system, with demos booked through Contact. MubinFlow - Marketing covers everything a company's marketing needs and starts in the client app. Its clients approve every piece of work and see what was done and its cost.\n\n## Vision\n\nWe aim to be the strongest and most advanced software solution provider in the region. That aim shapes how we build: one sector at a time, each system complete for the people who run the business and the teams who work in it.",
+        "evidence": [
+          "c16",
+          "c17",
+          "c18"
+        ],
+        "gloss": "# Who we are: integrated systems, sector after sector\n\nQuotesDone Technologies company, in Dubai in the United Arab Emirates, builds comprehensive business solutions sector after sector. And each of our products is an integrated system for one sector, designed for companies in the Emirates of all their sizes, whether the small ones among them or the medium or the large, with the Arabic and English languages being given equal standing.\n\n## What distinguishes us from separate modules\n\nMost business software is sold in the form of separate modules, such as sales, marketing and accounts. As for us, we start, instead of that, from the sector itself. For each product has been designed to cover everything the establishment in that sector needs, bringing together daily work and the preparation of reports in one system that connects with smart tools.\n\n## Our two products\n\nMubinFlow - Insurance Brokers brings together the brokerage company's sales, services, claims, finance and payroll in one system, and the demonstration is booked through the contact page. And MubinFlow - Marketing covers everything a company's marketing needs, and its use begins from the customer application. And its customers approve every piece of work and see what has been done and its cost.\n\n## The vision\n\nWe aspire to be the strongest and most advanced provider of software solutions in the region. And this ambition is what draws the way in which we build our systems: one sector at a time, provided that each system is integrated for those who take on the management of the establishment, and for the teams that work in it.",
+        "heading": "About us: complete systems, sector by sector",
+        "path": "/about",
+        "purpose": "The About page of the signed brief.",
+        "seo": {
+          "descriptionAr": "تبني شركة QuotesDone Technologies في دبي بالإمارات أنظمة أعمال متكاملة قطاعًا بعد قطاع، بالعربية والإنجليزية. اطّلعوا على منتجينا الاثنين وما نطمح إليه.",
+          "descriptionEn": "QuotesDone Technologies, Dubai, builds complete business systems sector by sector, in Arabic and English. Read about our two products and what we aim for.",
+          "titleAr": "من نحن: أنظمة أعمال متكاملة قطاعًا بعد قطاع في الإمارات",
+          "titleEn": "About us: complete business systems by sector, in Dubai"
+        }
+      },
+      {
+        "arabic": "# احجزوا عرضًا توضيحيًا أو أرسلوا إلينا سؤالكم\n\nاستخدموا نموذج التواصل هذا لحجز عرض توضيحي لنظام MubinFlow - Insurance Brokers، أو لإرسال سؤال عن أعمالكم. كل منتج من منتجاتنا نظام متكامل لقطاع واحد، مصمم لمنشآت الأعمال في الإمارات العربية المتحدة بمختلف أحجامها. ويتولى فريقنا الرد على كل طلب يصل إلينا.\n\n## ماذا يتضمن العرض التوضيحي لنظام MubinFlow - Insurance Brokers؟\n\nالعرض التوضيحي لنظام MubinFlow - Insurance Brokers جولة مباشرة داخل النظام تستعرض تجارب العملاء الأفراد والشركات وشركة الوساطة، معدّة وفق خطوط أعمالكم. ويضم هذا النظام المبيعات والخدمة والمطالبات والمالية والرواتب في مكان واحد. اختاروا MubinFlow - Insurance Brokers في النموذج لطلب العرض الخاص بكم.\n\n## كيف تبدؤون استخدام MubinFlow - Marketing؟\n\nتبدؤون استخدام MubinFlow - Marketing بالضغط على زر «ابدؤوا استخدام MubinFlow - Marketing» في هذه الصفحة أو في صفحة التسويق، وهو يفتح تطبيق العملاء، ولا حاجة إلى طلب عرض توضيحي قبل ذلك. يغطي MubinFlow - Marketing احتياجات شركتكم التسويقية من مكان واحد. وأنتم تعتمدون بأنفسكم كل عمل، وتطّلعون على ما أُنجز وعلى تكلفته.\n\n## من يستلم طلبكم؟\n\nيصل طلبكم المرسل عبر نموذج التواصل إلى فريقنا بالبريد الإلكتروني. وشركة QuotesDone Technologies، ومقرها دبي في الإمارات العربية المتحدة، هي مطوّرة كلا المنتجَين. اذكروا في رسالتكم اسم شركتكم وقطاعكم والعمل الذي تريدون أن يتولاه نظام واحد، ليتمكن الفريق من الرد وأعمالكم نصب عينيه.",
+        "callsToAction": [
+          {
+            "destination": "/contact#form",
+            "label": {
+              "ar": "أرسلوا طلبكم",
+              "en": "Send your request"
+            }
+          },
+          {
+            "destination": "client-app: given; set on the host",
+            "label": {
+              "ar": "ابدؤوا استخدام MubinFlow - Marketing",
+              "en": "Start MubinFlow - Marketing"
+            }
+          }
+        ],
+        "english": "# Book a demo or ask a question\n\nUse this contact form to book a demo of MubinFlow - Insurance Brokers, or to send a question about your business. Each of our products is a complete system for one sector, built for UAE businesses of every size. Our team answers every request.\n\n## What does a MubinFlow - Insurance Brokers demo show?\n\nA MubinFlow - Insurance Brokers demo is a live walkthrough of the customer, company and brokerage experiences, set up around your lines of business. The system holds sales, service, claims, finance and payroll in one place. Choose MubinFlow - Insurance Brokers in the form to ask for yours.\n\n## How do you start MubinFlow - Marketing?\n\nYou start MubinFlow - Marketing with the “Start MubinFlow - Marketing” button on this page or on the Marketing page, which opens the client app. No demo request is needed to begin. MubinFlow - Marketing covers your company's marketing needs from one place. You approve every piece of work and see what was done and its cost.\n\n## Who receives your request?\n\nYour request from the contact form reaches our team by email. QuotesDone Technologies, based in Dubai, United Arab Emirates, makes both products. In your message, name your company, your sector and the work you want one system to handle, so the team can answer with your business in view.",
+        "evidence": [
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23",
+          "c24"
+        ],
+        "gloss": "# Book a demonstration or send us your question\n\nUse this contact form to book a demonstration of the MubinFlow - Insurance Brokers system, or to send a question about your business. Each of our products is an integrated system for one sector, designed for business establishments in the United Arab Emirates of all their sizes. And our team undertakes to reply to every request that reaches us.\n\n## What does the demonstration of the MubinFlow - Insurance Brokers system include?\n\nThe demonstration of the MubinFlow - Insurance Brokers system is a live tour inside the system that reviews the experiences of individual clients, companies and the brokerage firm, set up according to your lines of business. And this system combines sales, service, claims, finance and payroll in one place. Choose MubinFlow - Insurance Brokers in the form to request your own demonstration.\n\n## How do you start using MubinFlow - Marketing?\n\nYou start using MubinFlow - Marketing by pressing the button \"Start using MubinFlow - Marketing\" on this page or on the marketing page, and it opens the client application, and there is no need to request a demonstration before that. MubinFlow - Marketing covers your company's marketing needs from one place. And you yourselves approve every piece of work, and see what has been done and its cost.\n\n## Who receives your request?\n\nYour request sent through the contact form reaches our team by email. And QuotesDone Technologies company, whose headquarters is Dubai in the United Arab Emirates, is the developer of both products. Mention in your message the name of your company, your sector and the work that you want one system to handle, so that the team can reply with your business before its eyes.",
+        "heading": "Book a demo or ask a question",
+        "path": "/contact",
+        "purpose": "The Contact page of the signed brief.",
+        "seo": {
+          "descriptionAr": "احجزوا عرضًا توضيحيًا لنظام MubinFlow - Insurance Brokers أو أرسلوا إلينا سؤالكم عن أعمالكم. يستلم فريقنا في دبي بالإمارات كل طلب تواصل ويتولى الرد عليه.",
+          "descriptionEn": "Book a demo of MubinFlow - Insurance Brokers or send us a question about your business. Our team in Dubai receives every contact request and answers it.",
+          "titleAr": "احجزوا عرضًا توضيحيًا: MubinFlow - Insurance Brokers | دبي",
+          "titleEn": "Book a MubinFlow - Insurance Brokers demo | Contact in Dubai"
+        }
+      },
+      {
+        "arabic": "## إشعار الخصوصية\n\nآخر تحديث: 4 ديسمبر 2026\n\n## من نحن\n\nيدير هذا الموقع QuotesDone Technologies، دبي، الإمارات العربية المتحدة (رخصة تاجر دبي من دائرة الاقتصاد والسياحة، رقم 1633275)، وهي صانعة MubinFlow. ونحن من يحدد كيف تُستخدم البيانات الشخصية المذكورة هنا، أي أننا المتحكم في هذه البيانات.\n\n## ما نجمعه\n\nفقط ما ترسله عبر النموذج: اسمك، وعنوان بريدك الإلكتروني، ورسالتك، والموضوع الذي تختاره. ونسجّل أيضًا لغة الصفحة التي استخدمتها.\n\nعند إرسال النموذج نستخدم عنوان IP الخاص بك لوقت قصير، فقط للحد من عدد الطلبات التي يمكن إرسالها من اتصال واحد. ولا يُحفظ مع رسالتك.\n\nهذا الموقع لا يضع ملفات تعريف ارتباط، ولا يخزّن شيئًا في المتصفح، ولا يحمّل شيئًا من شركات أخرى. مزوّد الاستضافة الخاص بنا يعالج البيانات التقنية اللازمة لإيصال الصفحة إليك، مثل عنوان IP.\n\n## لماذا، وعلى أي أساس\n\nنستخدم بياناتك للرد على طلبك وترتيب عرض توضيحي، وهو ما تطلبه منا عند إرسال النموذج. ونفعل ذلك بموافقتك التي تمنحها بتحديد المربع في النموذج (المادتان 4 و6 من المرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن حماية البيانات الشخصية).\n\nيمكنك سحب موافقتك في أي وقت، ولا يؤثر ذلك في ما تم قبل السحب. لا نستخدم بياناتك للتسويق ولا لأي غرض آخر، ولا نتخذ بشأنك قرارات آلية.\n\n## من يعالجها\n\nQuotesDone Technologies ومزوّد الاستضافة وتسليم البريد الإلكتروني لدينا Cloudflare، الذي يوصل رسالة النموذج إلى صندوق بريد الشركة ويعالج البيانات نيابة عنا. تشغّل Cloudflare شبكة عالمية، لذلك قد تجري هذه المعالجة خارج الإمارات، وبتحديد المربع في النموذج تمنح موافقتك على هذا النقل (المادة 23). لا نبيع بياناتك ولا نسلّمها لأي جهة أخرى.\n\n## مدة الاحتفاظ\n\nيُحفظ طلبك لدى مزوّد الاستضافة مدة أقصاها 7 أيام، إلى حين تسليمه إلى صندوق بريد الشركة، وتُحذف النسخة المحفوظة فور تسليمه. ويُحذف أي طلب يتعذّر تسليمه خلال 7 أيام.\n\nتبقى رسالتك في صندوق بريد الشركة 12 شهرًا بعد آخر رسالة بيننا، ثم نحذفها. وإذا تعاقدنا معك، يحدد الاتفاق بيننا ما يحدث بعد ذلك.\n\n## كيف نحميها\n\nيُرسَل النموذج عبر اتصال مشفّر، ولا يفتح صندوق البريد الذي يصل إليه إلا إدارة الشركة. وإذا وقع اختراق يعرّض بياناتك لخطر جسيم، سنبلغك ونبلغ مكتب الإمارات للبيانات ونبيّن ما فعلناه (المادة 9).\n\n## حقوقك\n\nبموجب القانون نفسه يمكنك أن تسألنا عن بياناتك التي نعالجها، ولماذا، ومن يستلمها، ومدة الاحتفاظ بها (المادة 13)، وأن تستلمها بصيغة قابلة للنقل (المادة 14)، وأن تصححها أو تمحوها (المادة 15)، وأن تقيّد استخدامها (المادة 16)، وأن تعترض على استخدامها في التسويق المباشر أو الإحصاءات، أو إذا خالف القانون (المادة 17).\n\nلتقديم طلب أو سحب موافقتك، يكفي اختيار «طلب متعلق بالخصوصية» في النموذج في هذا الموقع وذكر ما تريده. لا نتقاضى مقابلًا عن ذلك.\n\nإذا رأيت أننا لم نتعامل مع بياناتك كما يقتضي القانون، يمكنك تقديم شكوى إلى مكتب الإمارات للبيانات (المادة 24).\n\n## نقاط أخرى\n\nهذا الموقع موجَّه للشركات وليس موجَّهًا للأطفال.\n\nنحدّث هذا الإشعار عند تغيّر ما نفعله، والتاريخ في أعلى الصفحة يبيّن النسخة الحالية.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "تواصلوا معنا",
+              "en": "Contact"
+            }
+          }
+        ],
+        "english": "Last updated 4 December 2026\n\n## Who we are\n\nThis website is run by QuotesDone Technologies, Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275), the maker of MubinFlow. We decide how the personal data described here is used: we are the controller of this data.\n\n## What we collect\n\nOnly what you send through the form: your name, your e-mail address, your message and the subject you choose. We also note the language of the page you used.\n\nWhen you send the form we use your IP address for a short time, only to limit how many requests one connection can send. It is not kept with your message.\n\nThis website sets no cookies, stores nothing in your browser and loads nothing from other companies. Our hosting provider handles the technical data needed to deliver a page to you, such as your IP address.\n\n## Why, and on what basis\n\nWe use your details to answer your request and to arrange a demonstration, which is what you ask us for when you send the form. We do so with your consent, which you give by ticking the box on the form (Articles 4 and 6 of UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data).\n\nYou can withdraw your consent at any time; it does not affect what was done before. We do not use your details for marketing or for anything else, and we make no automated decisions about you.\n\n## Who handles it\n\nQuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing may take place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.\n\n## How long we keep it\n\nYour request is held on our hosting provider's servers for up to 7 days, until it is delivered to our company mailbox; the held copy is deleted once it is delivered. A request that cannot be delivered within 7 days is deleted.\n\nYour message stays in our company mailbox for 12 months after our last message with you, then we delete it. If you become a client, your agreement sets out what happens from then on.\n\n## How we protect it\n\nThe form is sent over an encrypted connection, and only the company's management can open the mailbox it arrives in. If a breach ever puts your data at serious risk, we will tell you and the UAE Data Office and say what we have done (Article 9).\n\n## Your rights\n\nUnder the same law you can ask us what data of yours we process, why, who receives it and how long we keep it (Article 13); to receive it in a form you can move elsewhere (Article 14); to correct or erase it (Article 15); to restrict its use (Article 16); and to object to its use for direct marketing or statistics, or where it does not comply with the law (Article 17).\n\nTo make a request or withdraw your consent, choose 'Privacy request' in the form on this site and say what you want. We do not charge for it.\n\nIf you believe we have not handled your data as the law requires, you can complain to the UAE Data Office (Article 24).\n\n## Other points\n\nThis website is for businesses and is not directed at children.\n\nWe update this notice when what we do changes; the date at the top shows the current version.",
+        "evidence": [],
+        "gloss": "Last updated 4 December 2026\n\n## Who we are\n\nThis website is run by QuotesDone Technologies, Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275), the maker of MubinFlow. We decide how the personal data described here is used: we are the controller of this data.\n\n## What we collect\n\nOnly what you send through the form: your name, your e-mail address, your message and the subject you choose. We also note the language of the page you used.\n\nWhen you send the form we use your IP address for a short time, only to limit how many requests one connection can send. It is not kept with your message.\n\nThis website sets no cookies, stores nothing in your browser and loads nothing from other companies. Our hosting provider handles the technical data needed to deliver a page to you, such as your IP address.\n\n## Why, and on what basis\n\nWe use your details to answer your request and to arrange a demonstration, which is what you ask us for when you send the form. We do so with your consent, which you give by ticking the box on the form (Articles 4 and 6 of UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data).\n\nYou can withdraw your consent at any time; it does not affect what was done before. We do not use your details for marketing or for anything else, and we make no automated decisions about you.\n\n## Who handles it\n\nQuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing may take place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.\n\n## How long we keep it\n\nYour request is held on our hosting provider's servers for up to 7 days, until it is delivered to our company mailbox; the held copy is deleted once it is delivered. A request that cannot be delivered within 7 days is deleted.\n\nYour message stays in our company mailbox for 12 months after our last message with you, then we delete it. If you become a client, your agreement sets out what happens from then on.\n\n## How we protect it\n\nThe form is sent over an encrypted connection, and only the company's management can open the mailbox it arrives in. If a breach ever puts your data at serious risk, we will tell you and the UAE Data Office and say what we have done (Article 9).\n\n## Your rights\n\nUnder the same law you can ask us what data of yours we process, why, who receives it and how long we keep it (Article 13); to receive it in a form you can move elsewhere (Article 14); to correct or erase it (Article 15); to restrict its use (Article 16); and to object to its use for direct marketing or statistics, or where it does not comply with the law (Article 17).\n\nTo make a request or withdraw your consent, choose 'Privacy request' in the form on this site and say what you want. We do not charge for it.\n\nIf you believe we have not handled your data as the law requires, you can complain to the UAE Data Office (Article 24).\n\n## Other points\n\nThis website is for businesses and is not directed at children.\n\nWe update this notice when what we do changes; the date at the top shows the current version.",
+        "heading": "Privacy policy",
+        "path": "/privacy",
+        "purpose": "The client's own Privacy text, word for word.",
+        "seo": {
+          "descriptionAr": "ما نجمعه في هذا الموقع وسبب جمعه ومن يطّلع عليه ومدة حفظه وكيف تسألون عن بياناتكم.",
+          "descriptionEn": "What we collect on this website, why, who sees it, how long it is kept and how to ask us about your data.",
+          "titleAr": "إشعار الخصوصية | QuotesDone Technologies",
+          "titleEn": "Privacy policy | QuotesDone Technologies"
+        }
+      },
+      {
+        "arabic": "## شروط الاستخدام\n\nآخر تحديث: 3 ديسمبر 2026\n\n## هذا الموقع\n\nيعرّف هذا الموقع بـMubinFlow، وهو منتج من QuotesDone Technologies، مؤسسة فردية مرخّصة في دبي، الإمارات العربية المتحدة (رخصة تاجر دبي من دائرة الاقتصاد والسياحة، رقم 1633275). الموقع ونموذجه موجَّهان للشركات ولمن بلغ 18 عامًا فأكثر ويتصرف باسم شركة أو مؤسسة. استخدامك للموقع يعني قبولك هذه الشروط.\n\n## معلومات وليست عرضًا\n\nيقدّم الموقع معلومات عامة عن المنتج. وهو ليس عرضًا ولا ينشئ عقدًا. يُسلَّم MubinFlow مهيَّأً لكل عميل، لذلك فإن الوحدات والمزايا والتكاملات والمواعيد والسعر التي يحصل عليها العميل هي المكتوبة في اتفاقه الموقَّع، ولا شيء في هذا الموقع يَعِد بها.\n\nالشاشات وقسيمة الراتب وملف الرواتب والأرقام الأخرى المعروضة تستخدم بيانات تجريبية خيالية: الشركة والأشخاص والمبالغ غير حقيقية.\n\n## مبني للإمارات\n\nحين يصف الموقع قواعد الإمارات، مثل نظام حماية الأجور أو مكافأة نهاية الخدمة أو الفوترة الإلكترونية، فهو يصف ما بُني البرنامج ليفعله. وليس ذلك استشارة قانونية أو ضريبية أو استشارة رواتب، ولا شهادة من أي جهة. وتبقى كل شركة مسؤولة عن التزامها بالأنظمة.\n\n## الملكية\n\nاسم MubinFlow وشعاره، ونصوص هذا الموقع وأيقوناته وتصميمه ملك لـQuotesDone Technologies. لا يجوز نسخها لاستخدام تجاري من دون إذن كتابي منا.\n\n## البرنامج\n\nيحصل العميل على ترخيص لاستخدام النظام المهيَّأ له. يبقى البرنامج وتخصيصاته ملكًا لـQuotesDone Technologies. بيانات العميل ملك له، وطريقة إعادتها أو تصديرها يحددها اتفاق العميل، وفيه الشروط كاملة.\n\n## استخدام هذا الموقع\n\nلا يجوز إساءة استخدام الموقع: لا محاولات لاختراقه أو إغراقه بالطلبات، ولا إرسال آلي للنموذج، ولا محتوى مخالف للقانون أو مضلِّل في أي رسالة.\n\n## المسؤولية\n\nنحرص على دقة هذا الموقع، لكننا نقدّمه كما هو ولا نضمن خلوّه من الأخطاء أو توافره دائمًا، ولا ينبغي الاكتفاء به وحده عند اتخاذ قرار. الروابط إلى مواقع أخرى للتيسير فقط، ولا نتحكم فيها. ولا شيء في هذه الشروط يحدّ من مسؤولية لا يجيز القانون الحد منها.\n\n## التغييرات\n\nقد نحدّث هذه الشروط، والتاريخ في أعلى الصفحة يبيّن النسخة الحالية.\n\n## إمكانية الوصول\n\nنهدف إلى أن يستوفي هذا الموقع إرشادات الوصول إلى محتوى الويب (WCAG) 2.2 من المستوى AA. وهذا هدف، وليس إقرارًا بأن الموقع يستوفيها.\n\nطريقة الاختبار اليوم: فحوص آلية لكل صفحة بالعربية والإنجليزية، وتصفّح كل صفحة بلوحة المفاتيح وحدها.\n\nحدود معروفة: لم يُراجَع الموقع بعد باستخدام قارئ شاشة.\n\nآخر مراجعة: 3 ديسمبر 2026.\n\nللإبلاغ عن عائق، يكفي استخدام النموذج في هذا الموقع واختيار «أمر آخر» موضوعًا وذكر ما لم يعمل، وسنصلحه.\n\n## القانون واللغة\n\nتخضع هذه الشروط للقوانين الاتحادية لدولة الإمارات العربية المتحدة كما تُطبَّق في إمارة دبي، وتختص محاكم إمارة دبي بالنظر فيها. هذه الشروط متاحة بالعربية والإنجليزية، وإذا اختلف النصان يُعمل بالنص العربي.\n\n## التواصل\n\nللتواصل معنا بشأن هذه الشروط، يكفي استخدام النموذج في هذا الموقع.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "تواصلوا معنا",
+              "en": "Contact"
+            }
+          }
+        ],
+        "english": "Last updated 3 December 2026\n\n## This website\n\nThis website describes MubinFlow, a product of QuotesDone Technologies, a sole establishment licensed in Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275). The site and its form are for businesses and for people aged 18 or over acting for one. By using it you accept these terms.\n\n## Information, not an offer\n\nThe site gives general information about the product. It is not an offer and does not form a contract. MubinFlow is delivered fitted to each client, so the modules, features, integrations, dates and price a client receives are those written in that client's signed agreement, and nothing on this site promises them.\n\nThe screens, payslip, salary file and other figures shown use fictional demo data: the company, the people and the amounts are not real.\n\n## Built for the UAE\n\nWhere the site describes UAE rules, such as the Wage Protection System, end-of-service pay or e-invoicing, it describes what the software is built to do. It is not legal, tax or payroll advice and not a certification by any authority. Each company remains responsible for its own compliance.\n\n## Ownership\n\nThe MubinFlow name and wordmark, the text, the icons and the design of this site belong to QuotesDone Technologies. You may not copy them for commercial use without our written permission.\n\n## The software\n\nA client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client; how it is returned or exported is set in the client's agreement, which holds the full terms.\n\n## Using this site\n\nDo not misuse the site: no attempts to break or overload it, no automated submissions of the form, no unlawful or misleading content in a message.\n\n## Liability\n\nWe take care to keep this site accurate, but we provide it as it is and do not promise that it is free of errors or always available, and you should not rely on it alone when making a decision. Links to other websites are for convenience; we do not control them. Nothing in these terms limits a liability that the law does not allow to be limited.\n\n## Changes\n\nWe may update these terms; the date at the top shows the current version.\n\n## Accessibility\n\nWe aim for this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This is an aim, not a statement that the site conforms.\n\nHow it is tested today: automated checks on every page in English and Arabic, and a walk through each page with the keyboard alone.\n\nKnown limits: the site has not yet been audited with a screen reader.\n\nLast reviewed on 3 December 2026.\n\nTo report a barrier, use the form on this site, choose 'Something else' as the subject and say what did not work; we will fix it.\n\n## Law and language\n\nThese terms are governed by the federal laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of the Emirate of Dubai have jurisdiction. These terms exist in Arabic and English; if they differ, the Arabic version prevails.\n\n## Contact\n\nTo reach us about these terms, use the form on this site.",
+        "evidence": [],
+        "gloss": "Last updated 3 December 2026\n\n## This website\n\nThis website describes MubinFlow, a product of QuotesDone Technologies, a sole establishment licensed in Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275). The site and its form are for businesses and for people aged 18 or over acting for one. By using it you accept these terms.\n\n## Information, not an offer\n\nThe site gives general information about the product. It is not an offer and does not form a contract. MubinFlow is delivered fitted to each client, so the modules, features, integrations, dates and price a client receives are those written in that client's signed agreement, and nothing on this site promises them.\n\nThe screens, payslip, salary file and other figures shown use fictional demo data: the company, the people and the amounts are not real.\n\n## Built for the UAE\n\nWhere the site describes UAE rules, such as the Wage Protection System, end-of-service pay or e-invoicing, it describes what the software is built to do. It is not legal, tax or payroll advice and not a certification by any authority. Each company remains responsible for its own compliance.\n\n## Ownership\n\nThe MubinFlow name and wordmark, the text, the icons and the design of this site belong to QuotesDone Technologies. You may not copy them for commercial use without our written permission.\n\n## The software\n\nA client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client; how it is returned or exported is set in the client's agreement, which holds the full terms.\n\n## Using this site\n\nDo not misuse the site: no attempts to break or overload it, no automated submissions of the form, no unlawful or misleading content in a message.\n\n## Liability\n\nWe take care to keep this site accurate, but we provide it as it is and do not promise that it is free of errors or always available, and you should not rely on it alone when making a decision. Links to other websites are for convenience; we do not control them. Nothing in these terms limits a liability that the law does not allow to be limited.\n\n## Changes\n\nWe may update these terms; the date at the top shows the current version.\n\n## Accessibility\n\nWe aim for this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This is an aim, not a statement that the site conforms.\n\nHow it is tested today: automated checks on every page in English and Arabic, and a walk through each page with the keyboard alone.\n\nKnown limits: the site has not yet been audited with a screen reader.\n\nLast reviewed on 3 December 2026.\n\nTo report a barrier, use the form on this site, choose 'Something else' as the subject and say what did not work; we will fix it.\n\n## Law and language\n\nThese terms are governed by the federal laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of the Emirate of Dubai have jurisdiction. These terms exist in Arabic and English; if they differ, the Arabic version prevails.\n\n## Contact\n\nTo reach us about these terms, use the form on this site.",
+        "heading": "Terms of use",
+        "path": "/terms",
+        "purpose": "The client's own Terms text, word for word.",
+        "seo": {
+          "descriptionAr": "الشروط التي تسري عند استخدام هذا الموقع وإرسال طلب عبر نموذجه.",
+          "descriptionEn": "The terms that apply when you use this website and send us a request through its form.",
+          "titleAr": "شروط الاستخدام | QuotesDone Technologies",
+          "titleEn": "Terms of use | QuotesDone Technologies"
+        }
+      }
+    ],
+    "selfCheck": {
+      "preHandoffChecklistResult": "Code checked every page: facts, live products, prices, names, AI mention, claims, UAE; Arabic passed the Arabic gate."
+    },
+    "turns": [
+      {
+        "line": {
+          "ar": "تمنح فريق الوساطة لديكم مساحة مشتركة لأعمال المبيعات وخدمة العملاء والمطالبات والمالية.",
+          "en": "Gives your brokerage team a shared home for sales, service, claims and finance work."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "broker-home"
+      },
+      {
+        "line": {
+          "ar": "تتيح لعملائكم من الشركات الاطلاع على أسطول مركباتهم وإرسال تغييرات المركبات إلى مسؤول حسابهم.",
+          "en": "Lets your corporate clients view their vehicle fleet and send vehicle changes to their account handler."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "company-fleet"
+      },
+      {
+        "line": {
+          "ar": "تتيح لفريق الموارد البشرية لدى العميل عرض أعضاء التأمين الطبي الجماعي وبطاقاتهم الإلكترونية، وإرسال طلبات المنضمين والمغادرين والمواليد الجدد.",
+          "en": "Lets a client's HR team see medical members and e-cards, and send joiner, leaver and newborn requests."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "company-medical"
+      },
+      {
+        "line": {
+          "ar": "تتيح لعملائكم بدء مطالبة تأمين ومتابعة سيرها من تطبيقهم الخاص.",
+          "en": "Lets your customers start an insurance claim and follow its progress from their own app."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "client-claims"
+      },
+      {
+        "line": {
+          "ar": "تعرض منشوراتكم للشهر مع يوم كل منشور ووقته وصورته وحالة اعتماده، لتعرفوا ما ينتظر اعتمادكم.",
+          "en": "Shows your month of posts with each day, time, picture and approval state, so you see what is waiting."
+        },
+        "product": "MubinFlow - Marketing",
+        "screen": "marketing-content-calendar"
+      },
+      {
+        "line": {
+          "ar": "تقدّم أفكار المواقع الإلكترونية في صفحات كاملة، لتتمكنوا من المقارنة بينها واختيار الاتجاه.",
+          "en": "Presents website ideas as full pages, so you can compare them and choose a direction."
+        },
+        "product": "MubinFlow - Marketing",
+        "screen": "marketing-concepts"
+      }
+    ]
+  }
+}

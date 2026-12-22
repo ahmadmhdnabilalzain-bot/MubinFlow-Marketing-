@@ -146,3 +146,59 @@ test('a comparison is due until the newest build matches (4lc)', () => {
   assert.equal(matchDue({ ...order, buildMatch: matched, records: [
     ...order.records, { ...order.records[0], finished: 'b' }] }), true);
 });
+
+test('a repair whose comparison then throws still reports the new build',
+  async () => {
+    const w = world();
+    let n = 0;
+    const first = seat(['differs']);
+    const r = await run(w, { ask: async (q) => {
+      n += 1;
+      if (n > 1) throw new Error('seat down');
+      return first(q);
+    } });
+    assert.equal(r.ok, false);
+    assert.equal(r.rebuilt, true);
+    assert.equal(r.doc.envelope.version, 2);
+  });
+
+test('a comparison that keeps failing is paid three times, then told',
+  async () => {
+    const w = world();
+    let paid = 0;
+    const deps = { ask: async () => {
+      paid += 1;
+      throw new Error('seat down');
+    } };
+    const all = [];
+    for (let i = 0; i < 6; i += 1) all.push(await run(w, deps));
+    assert.equal(paid, 3);
+    assert.equal(all.at(-1).told, true);
+    assert.match(all.at(-1).message, /could not be compared.*seat down/);
+  });
+
+test('a repair that is never connected is tried twice, then told',
+  async () => {
+    const w = world();
+    let paid = 0;
+    const maker = async () => {
+      paid += 1;
+      return { ok: false, code: 'not-connected', message: 'no key' };
+    };
+    const b = { ...builder(w), maker };
+    const all = [];
+    for (let i = 0; i < 6; i += 1) {
+      all.push(await run(w, { ask: seat(['differs']) }, b));
+    }
+    assert.equal(paid, REPAIRS);
+    assert.equal(all.at(-1).told, true);
+  });
+
+test('a waiting order names the build it waits on, to be told once',
+  async () => {
+    for (const [w, deps] of [[world({ judgeBy: 'owner' }),
+      { ask: seat(['match']) }], [world(), {}],
+    [world(), { ask: seat(['match']), loop: config(true) }]]) {
+      assert.equal((await run(w, deps)).waits, '1|build|a');
+    }
+  });

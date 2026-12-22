@@ -3,9 +3,16 @@
 // rules: facts only, live products only, no price, never CRM or ERP,
 // smart before AI, no compliance claim, UAE only, no invented figures.
 import { makerCredits, withoutCredits } from './maker-credit.mjs';
-import { ownerTermsFaults } from './owner-terms-gate.mjs';
+import { BRAND_TERM, ownerTermsFaults } from './owner-terms-gate.mjs';
 import { promiseFaults } from './site-promises.mjs';
 import { filedTexts } from './site-filed.mjs';
+import { peopleWordsIn } from './site-people-words.mjs';
+
+// the flow runs in plain node too, which loads the package's sources
+// only once this hook is in place
+await import('./ts-load.mjs');
+const { marketingClientWordIn } = await import(
+  '../../packages/contract/src/marketing-hidden-names.ts');
 
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
@@ -46,6 +53,12 @@ const numbers = (t) => western(t).match(/\d+(?:[.,]\d+)*/g) ?? [];
  * the term the Arabic seats are told to use. */
 const QUOTES = /عرو?ض (ال)?(أسعار|سعر)(?![\u0621-\u064A])/g;
 
+/** An owner term with the sentence that broke it: a writer told only the
+ * rule cannot find the place, and repairs blind. */
+const toldTerm = (f) => `${f.term}: "${f.line.slice(0, 160)}"${
+  f.term === BRAND_TERM
+    ? '; name the full product there, or say "we" or "our products"' : ''}`;
+
 /** `parts`: { field: text }. `facts`: the fact sheet. */
 export function copyFaults(parts, facts) {
   const known = new Set(numbers(JSON.stringify(facts)));
@@ -61,6 +74,13 @@ export function copyFaults(parts, facts) {
       const m = re.exec(what === 'a price' ? priced : text);
       if (m) out.push({ field, fault: `${what} ("${m[0]}")` });
     }
+    // the check of the finished document, asked while a line is written
+    const hidden = marketingClientWordIn(text);
+    if (hidden) out.push({ field, fault: `how the work is made ("${hidden
+      }"): never a model, a tool or an agent; say what it does` });
+    const people = peopleWordsIn(text);
+    if (people) out.push({ field, fault: `"${people}" reads as human `
+      + 'experts: our smart system does this work' });
     for (const [what, m] of promiseFaults(text, facts)) {
       out.push({ field, fault: `${what} ("${m}")` });
     }
@@ -83,7 +103,7 @@ export function copyFaults(parts, facts) {
     out.push(...ownerTermsFaults(withoutCredits(text, credits))
       .filter((f) => f.id !== '4kl' && !(f.id === '4rq' && facts.quotes
         && ownerTermsFaults(priced, ['4rq']).length === 0))
-      .map((f) => ({ field, fault: f.term })));
+      .map((f) => ({ field, fault: toldTerm(f) })));
   }
   if (ai > 1) out.push({ field: aiIn,
     fault: `AI is named ${ai} times; once at most on a page` });

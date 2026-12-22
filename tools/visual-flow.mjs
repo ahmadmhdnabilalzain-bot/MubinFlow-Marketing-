@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { onCardPath } from './lib/card-path.mjs';
+import { standsOn } from './lib/site-approval.mjs';
 import { countsOf } from './lib/concept-expand.mjs';
 import {
   benchOfFive, cardDesignFaults, conceptDocFaults, conceptSetFaults,
@@ -70,6 +71,17 @@ const readJsonOrNull = (f) => {
   try { return JSON.parse(readText(f)); } catch { return null; }
 };
 
+/** Why a step could not be filed whatever is made for it: asked before
+ * anything is paid for, so no finished work is refused at the door. */
+export function earlyFaults(order, step) {
+  const { needs, row } = needsOf(step, order);
+  return [...startProblems(step, standsOn(order), needs),
+    ...chainProblems(step, order.signed ?? [], order.scenario,
+      onCardPath(order)),
+    ...onlyWhenProblems(step, row, order),
+    ...brandStartProblems(step, row, order)];
+}
+
 /** Every reason a record is refused for this order; [] when it stands. */
 export function refusals(order, rec, doc, needs, producer, row) {
   const other = (order.records ?? []).filter((r) =>
@@ -81,7 +93,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
   ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
-  ...startProblems(rec.artifact, order.signed, needs),
+  ...startProblems(rec.artifact, standsOn(order), needs),
     ...(rec.artifact === 'council-record' ? []
       : chainProblems(rec.artifact, order.signed, order.scenario,
         onCardPath(order))),
@@ -188,7 +200,7 @@ async function build(file, recFile) {
   const order = read(file);
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
-  const bad = [...startProblems('website-build', order.signed, needs),
+  const bad = [...startProblems('website-build', standsOn(order), needs),
     ...payProblems(row, order), ...seoGeoRefusals(rec, file),
     ...cardDesignFaults(order, rec)];
   // 4tc: the lab vitals run, only on a build that passed every gate

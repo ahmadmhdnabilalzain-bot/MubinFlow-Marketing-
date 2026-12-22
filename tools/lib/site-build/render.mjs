@@ -12,7 +12,7 @@ import { composed } from './pages/index.mjs';
 import { homeCount } from './pages/clicks.mjs';
 import { socialRow } from './social.mjs';
 import { APP_PENDING, withPendingMark } from './pages/needs.mjs';
-import { CLIENT_APP } from '../site-cta.mjs';
+import { isClientApp } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
@@ -30,7 +30,7 @@ export const formPageKey = (pages) => (pages.find((p) => /contact/i
  * nowhere. */
 export function linkOf(dest, lang, ctx) {
   const d = String(dest).trim();
-  if (d === CLIENT_APP) return ctx.clientApp || APP_PENDING;
+  if (isClientApp(d)) return ctx.clientApp || APP_PENDING;
   if (/^(https?:|mailto:|tel:)/i.test(d)) return d;
   const form = ctx.pages.find((p) => p.key === ctx.formKey);
   if (/^#(form|contact)$/i.test(d)) return form

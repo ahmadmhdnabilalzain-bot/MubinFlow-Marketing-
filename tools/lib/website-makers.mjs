@@ -117,8 +117,10 @@ function pictureMaker(step, deps) {
       premakeConfig: deps.premake, task },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
       `${step}-${q.step}`),
-    { config: deps.loop, render: async ({ plan, stage }) => {
-      const pic = await meter(() => image({ prompt: promptOf(plan), refs }),
+    { config: deps.loop, render: async ({ plan, stage, planId }) => {
+      // the gateway refuses a render that names no plan call (4tz)
+      const pic = await meter(() => image({ prompt: promptOf(plan), refs,
+        planId }),
         `${step}-render-${stage}`);
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',

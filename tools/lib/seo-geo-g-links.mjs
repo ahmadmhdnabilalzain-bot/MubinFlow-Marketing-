@@ -63,19 +63,13 @@ export const anchors = (site) => indexable(site).flatMap((pg) =>
       + `about ${l.url}`)] : [];
   }));
 
-export const MAX_TITLE = 60;
-export const MAX_DESC = 155;
-const len = (s) => Array.from(s).length;
+// what a writer aims for: a length is told, never refused (4za)
+export const TITLE_AIM = 60;
+export const DESC_AIM = 155;
 export const metaLengths = (site) => indexable(site).flatMap((pg) => {
   const e = [];
-  const { title, description } = pg.p;
-  if (!title) e.push(msg(pg.url, 'no title'));
-  else if (len(title) > MAX_TITLE) e.push(msg(pg.url,
-    `title is ${len(title)} characters, want at most ${MAX_TITLE}`));
-  if (!description) e.push(msg(pg.url, 'no meta description'));
-  else if (len(description) > MAX_DESC) e.push(msg(pg.url,
-    `description is ${len(description)} characters, want at most `
-    + `${MAX_DESC}`));
+  if (!pg.p.title) e.push(msg(pg.url, 'no title'));
+  if (!pg.p.description) e.push(msg(pg.url, 'no meta description'));
   return e;
 });
 

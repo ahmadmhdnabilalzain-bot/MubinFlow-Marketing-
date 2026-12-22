@@ -10,7 +10,7 @@ import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { OWN, openOwnOrder } from './lib/social-own-order.mjs';
-import { openRun, shape } from './lib/social-run.mjs';
+import { clearWait, openRun, shape } from './lib/social-run.mjs';
 const { fileRecords } = await import(
   '../packages/worker-service/src/records.ts');
 
@@ -19,6 +19,9 @@ const home = process.env.MARKETING_SOCIAL_DIR
   ?? path.join(root, 'jobs', OWN.order);
 const [verb = 'status', piece, extra] = process.argv.slice(2);
 const ACTS = ['approve', 'comment', 'script-approve', 'script-edit'];
+// no money limit before launch, in the owner's words (LEDGER 4ys)
+const NO_CAP = { cap: 'none', until: 'order-finished', by: 'owner',
+  said: 'dont put limits on cost' };
 const usage = (why) => { console.error(why); process.exit(2); };
 
 if (!['status', 'next', ...ACTS].includes(verb)) usage(`unknown: ${verb}`);
@@ -48,11 +51,13 @@ if (verb === 'next') {
 const records = fileRecords(path.join(home, 'records'));
 await openOwnOrder(records);
 const run = await openRun({ records, folder: path.join(home, 'work'),
-  say: console.log, wiring: { model: model ?? 'not-set' } });
+  say: console.log, wiring: { model: model ?? 'not-set',
+    capUsd: null, spend: NO_CAP } });
 if (ACTS.includes(verb)) {
   await run.act({ piece, kind: verb, ...(text ? { text } : {}) });
 }
 if (verb === 'next') {
+  await clearWait(records);
   for (const x of await run.tick()) console.log(`${x.slot}: ${x.state}`);
 }
 const rec = await run.state();

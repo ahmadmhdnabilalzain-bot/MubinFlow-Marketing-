@@ -87,7 +87,7 @@ export const GATES = [
   g('orphans', [84], 'no orphan pages', reach.orphans),
   g('unique-meta', [86], 'unique titles and descriptions',
     links.uniqueMeta),
-  g('meta-lengths', [87], 'titles to 60, descriptions to 155',
+  g('meta-lengths', [87], 'a title and a meta description',
     links.metaLengths),
   g('broken-links', [98], 'no broken links', links.brokenLinks),
   g('snippets-open', [15], 'no opt-out of snippets or AI features',

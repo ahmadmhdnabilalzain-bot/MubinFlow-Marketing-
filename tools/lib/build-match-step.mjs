@@ -24,6 +24,8 @@ import { withUsage } from './usage.mjs';
 import { fileMade, guidelinesOf } from './website-steps.mjs';
 
 export const REPAIRS = 2;
+/** Paid comparisons of one build that may fail before our team is told. */
+export const COMPARES = 3;
 const BUILD = 'website-build';
 const list = (v) => (Array.isArray(v) ? v : []);
 const wait = (why) => ({ ok: false, code: 'not-connected',
@@ -94,9 +96,24 @@ function tell(file, note) {
     record: buildRecordOf(order).stamp, note, at: uae(Date.now()) } });
 }
 
-const still = (note) => ({ ok: false, code: 'failed', told: true,
-  message: `build-match: the built pages still differ from the approved `
-    + `picture after ${REPAIRS} repairs: ${note}` });
+/** Each paid attempt is on the order before it is paid, so a failed or
+ * unconnected one counts and a crash never pays it again for free. */
+const tried = (order, kind, stamp) => list(order.buildMatchTries)
+  .filter((t) => t.kind === kind && (!stamp || t.record === stamp));
+function note(file, kind) {
+  const order = readOrder(file);
+  writeOrder(file, { ...order, buildMatchTries: [...list(order.buildMatchTries),
+    { kind, record: buildRecordOf(order).stamp, at: uae(Date.now()) }] });
+}
+
+const still = (why) => ({ ok: false, code: 'failed', told: true,
+  message: `build-match: ${why}` });
+const give = (file, why) => {
+  tell(file, why);
+  return still(why);
+};
+const differsStill = (what) => 'the built pages still differ from the '
+  + `approved picture after ${REPAIRS} repairs: ${what}`;
 
 /** The last comparison of the build as it stands, or null. */
 function standing(order, file) {
@@ -106,29 +123,47 @@ function standing(order, file) {
     && m.build?.sha256 === sha) ?? null;
 }
 
+/** The comparison of the build as it stands, made now if none stands:
+ * { entry }, or { out } when nothing more can be tried. */
+async function comparedOf({ file, jobNumber, deps }) {
+  const have = standing(readOrder(file), file);
+  if (have) return { entry: have };
+  const stamp = buildRecordOf(readOrder(file)).stamp;
+  const left = () => COMPARES - tried(readOrder(file), 'compare',
+    stamp).length;
+  const failed = (why) => `the build could not be compared in ${COMPARES} `
+    + `tries: ${why}`;
+  if (left() <= 0) return { out: give(file, failed('each try failed')) };
+  note(file, 'compare');
+  try {
+    return { entry: await compare(file, jobNumber, deps) };
+  } catch (e) {
+    return { out: left() > 0 ? { ok: false, code: 'failed',
+      message: e.message } : give(file, failed(e.message)) };
+  }
+}
+
 /** `ctx`: { file, flow, jobNumber, deps: { ask, capture, jobsRoot, loop,
- * model }, maker }. Returns { ok, message?, doc?, rebuilt?, told? }. */
+ * model }, maker }. Returns { ok, message?, doc?, rebuilt?, told?,
+ * waits? }: `waits` names the build nothing is asked about yet. */
 export async function buildMatchStep(ctx) {
-  const { file, jobNumber, deps, maker } = ctx;
+  const { file, maker } = ctx;
   const order = readOrder(file);
   if (!matchDue(order)) return { ok: true, note: 'build-match: not due' };
-  const why = blocked(order, deps);
-  if (why) return wait(why);
+  const stamp = buildRecordOf(order)?.stamp;
+  const why = blocked(order, ctx.deps);
+  if (why) return { ...wait(why), waits: stamp };
   const told = order.buildMatchTold;
-  if (told?.record === buildRecordOf(order).stamp) return still(told.note);
+  if (told?.record === stamp) return still(told.note);
   let built = {};
   for (;;) {
-    let entry = standing(readOrder(file), file);
-    try {
-      entry ??= await compare(file, jobNumber, deps);
-    } catch (e) { return { ok: false, code: 'failed', message: e.message }; }
+    const { entry, out } = await comparedOf(ctx);
+    if (out) return { ...out, ...built };
     if (entry.verdict === 'match') return { ok: true, ...built };
-    const differs = list(readOrder(file).buildMatch)
-      .filter((m) => m.verdict === 'differs').length;
-    if (differs > REPAIRS || !maker) {
-      tell(file, entry.note);
-      return { ...still(entry.note), ...built };
+    if (!maker || tried(readOrder(file), 'repair').length >= REPAIRS) {
+      return { ...give(file, differsStill(entry.note)), ...built };
     }
+    note(file, 'repair');
     const again = await repair(ctx, entry.note);
     if (!again.ok) return { ...again, ...built };
     built = { rebuilt: true, ...(again.doc ? { doc: again.doc } : {}) };

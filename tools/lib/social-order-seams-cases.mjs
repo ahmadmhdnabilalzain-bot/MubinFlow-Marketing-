@@ -75,7 +75,7 @@ out.gated = gated;
 // hashtags (on in the production wiring): a banned tag goes back to the
 // writer; a writer that never fixes it stops the order
 {
-  const tags = { ...post, hashtags: ['#followforfollow', '#bakery'] };
+  const tags = { ...post, hashtags: ['#followforfollow'] };
   let fixed = 0;
   const mk = (repair) => socialSeams({ arabicGate: standInArabic,
   agents: { write: async () => [tags],

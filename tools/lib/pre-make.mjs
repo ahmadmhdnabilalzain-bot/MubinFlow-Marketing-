@@ -96,22 +96,28 @@ const PICTURE = new Set(["pictures", "picture", "video", "film",
   "image-looks", "models-3d", "environments-3d", "mockups", "logo",
   "logo-marks"]);
 
+/** What a prompt keeps out ("no neon", "without stock photos"), to the end
+ * of the clause: naming a ban is not breaking it. */
+const EXCLUDED = new RegExp("\\b(?:no|not|without|never|avoid|nor|free of)"
+  + "\\b(?:(?!\\bbut\\b)[^.;:\\n])*", "gi");
+
 /** Prompt rules for picture and film plans (ui-bans, 4mn, 4sd). */
 function promptFaults(plan, cfg) {
   const p = String(plan.prompt ?? "");
   if (p === "" || !PICTURE.has(plan.kind)) return [];
   const out = [];
   const add = (rule, why) => out.push({ rule, why });
+  const shown = p.replace(EXCLUDED, " ");
   if (/[\u0600-\u06FF]/.test(p)) add("arabic-in-picture", "Arabic "
     + "text in a picture prompt (4mn): letters in images are not made");
-  if (/\bneon\b|glow(?:ing)? (?:purple|cyan|magenta)/i.test(p)) {
+  if (/\bneon\b|glow(?:ing)? (?:purple|cyan|magenta)/i.test(shown)) {
     add("neon", "a neon look is banned (4sd)");
   }
   if (/stock (?:photo|image)|shutterstock|getty|unsplash|adobe stock/i
-    .test(p)) add("stock", "a stock picture is not a source (4sd)");
+    .test(shown)) add("stock", "a stock picture is not a source (4sd)");
   if (/\p{Extended_Pictographic}/u.test(p)) add("emoji", "an emoji "
     + "icon is banned (4sd)");
-  if (/#0{3}\b|#0{6}\b|pure black/i.test(p)) add("void-colour", "a "
+  if (/#0{3}\b|#0{6}\b|pure black/i.test(shown)) add("void-colour", "a "
     + "pure black void is banned (4sd)");
   return out;
 }

@@ -137,10 +137,11 @@ async function report(e: JobEnv, client: string, s: JobState,
  * longer than the lease, and a lapsed one is taken by another runner. */
 function renewing(e: JobEnv, client: string, purpose: string) {
   const ttlSeconds = e.settings.leaseSeconds;
-  return setInterval(() => {
-    void e.host.ports.store.renewRunLease(e.host.run, client,
-      { owner: e.owner, ttlSeconds, purpose }).catch(() => undefined);
-  }, ttlSeconds * 1000 / 3);
+  // a renewal that fails, or throws, never ends the work it keeps
+  const renew = async () => e.host.ports.store.renewRunLease(e.host.run,
+    client, { owner: e.owner, ttlSeconds, purpose });
+  return setInterval(() => { void renew().catch(() => undefined); },
+    ttlSeconds * 1000 / 3);
 }
 
 /** Runs one job's slot under its lease; null when it is not due, or

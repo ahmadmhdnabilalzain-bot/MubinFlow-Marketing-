@@ -40,7 +40,7 @@ async function answerFresh(r: Road) {
     !a.answer && !a.escalatedAt && a.kind === "post-behind");
   for (const x of al.records) {
     const am = await asAgent(w, client, "account-manager", "client-report",
-      "2026-12");
+      r.period);
     const a: any = await am.call("alarm_answer", { client,
       kind: x.record.kind, subject: x.record.subject,
       answer: { kind: "reason", words: WHY } });
@@ -52,7 +52,7 @@ async function answerFresh(r: Road) {
 export async function thirtyDays(r: Road) {
   const { w, client } = r;
   const svc = openService(w);
-  await enterTargets(w, client, "2026-12", "2026-12-07");
+  await enterTargets(w, client, r.period, "2026-12-07");
   // the service ticked twice for silence: those days were read then
   const early: any = await w.ports.store.list(client, "daily-reading");
   const pre = early.records.filter((x: any) => x.record.platform
@@ -134,7 +134,7 @@ export async function answerAlarm(r: Road) {
   expect(up).toHaveLength(1);
   expect(up[0].record.kind).toBe("week-behind");
   const om = await asAgent(w, client, "operations-manager",
-    "client-report", "2026-12");
+    "client-report", r.period);
   const x = up[0].record;
   const a: any = await om.call("alarm_answer", { client, kind: x.kind,
     subject: x.subject, answer: { kind: "reason", words: "The week ran low "
@@ -150,7 +150,7 @@ export async function answerAlarm(r: Road) {
 export async function learningNote(r: Road) {
   const { w, client } = r;
   const an = await asAgent(w, client, "marketing-analyst",
-    "performance-report", "2026-12");
+    "performance-report", r.period);
   const a: any = await an.call("learning_note", { client,
     week: "2026-W51" });
   expect(a.ok, JSON.stringify(a)).toBe(true);

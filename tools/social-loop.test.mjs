@@ -5,6 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loopConfig } from './lib/gen-loop-config.mjs';
+import { inTerms } from './lib/social-order-terms.mjs';
 import { loopWriter, ReviewHeld, parsePieces } from './lib/social-loop.mjs';
 
 const post = { kind: 'post', platform: 'instagram', day: '2026-12-28',
@@ -43,8 +44,8 @@ test('planted: with the hold off the five steps run', async () => {
 test('a draft with no list of posts is refused', () => {
   assert.throws(() => parsePieces('no posts here'), /no list/);
 });
-test('planted: the loop writer refuses a caption that breaks an owner '
-  + 'term (post-copy gate)', async () => {
+test('planted: a caption that breaks an owner term is refused after two '
+  + 'repairs, never at the writer\'s first word', async () => {
   const bad = { ...post, caption: { en: 'Posts by MubinFlow today.',
     ar: post.caption.ar } };
   const badAsk = async (c) => ({ text: JSON.stringify([bad]),
@@ -57,8 +58,13 @@ test('planted: the loop writer refuses a caption that breaks an owner '
   const reviewAsk = async (c) => c.step === 'review' ? ask(c)
     : badAsk(c);
   const open2 = loopWriter(reviewAsk, { config: open });
-  await assert.rejects(open2({ business: 'K' }, ['2026-12-28'], 'ig'),
-    /4sv/);
+  const why = [];
+  const never = inTerms({ write: open2,
+    repair: async (_b, w, x) => { why.push(...x); return w; } });
+  await assert.rejects(never.write({ business: 'K' }, ['2026-12-28'],
+    'ig'), /4sv/);
+  assert.equal(why.length, 2);
+  assert.match(why[0], /Posts by MubinFlow today/);
 });
 
 test('the studio catalogue is never in the task: it is in the system '

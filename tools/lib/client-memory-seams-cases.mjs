@@ -28,6 +28,8 @@ const post = (picture, en) => ({ kind: 'post', platform: 'instagram',
 const FIRST = post('Loaves on marble in morning light',
   'Fresh loaves at dawn. Order before ten.');
 
+// a job holds one order, so each order's seams have a job of their own
+let jobs = 0;
 function seams(writes, perf, bytes, seen) {
   const queue = [...writes];
   const agents = {
@@ -38,7 +40,7 @@ function seams(writes, perf, bytes, seen) {
     revise: async (_b, p) => p };
   return socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram', memory: true,
-    jobsRoot: path.join(base, 'jobs'), job: 'INT-social-fx',
+    jobsRoot: path.join(base, 'jobs'), job: `INT-social-fx${++jobs}`,
     pictures: async () => ({ bytes, standIn: false }),
     performanceOf: async () => perf,
     briefOf: async () => ({ business: 'Fixture Bakery', sector: 'bakery',

@@ -29,6 +29,7 @@ async function run() {
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
+        renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;
   const row = JOBS.find((j) => j.id === "logo-order")!;
   const tick = () => logoJobs(e, row, "cafe", iso(T0), "Asia/Dubai");

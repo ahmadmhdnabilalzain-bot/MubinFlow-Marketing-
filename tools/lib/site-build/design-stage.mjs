@@ -17,6 +17,9 @@ export function usable(unit) {
 export async function designOf(c, plan, deps) {
   const system = await seatDesign({ unit: 'system', task: systemTask(c),
     check: systemFaults, files: c.board }, deps);
+  // a refused system ends the build: no page is paid for on top of it
+  if (!system.held && system.faults.length) return { system,
+    systemJson: {}, pages: [] };
   const systemJson = usable(system) ?? {};
   const brief = JSON.stringify(systemJson);
   // a legal page has one plain design: no seat is paid for it
@@ -34,7 +37,7 @@ export async function designOf(c, plan, deps) {
 export function plansOf(design, pages, screenIds, cache) {
   const plans = {};
   const why = {};
-  pages.forEach((p, i) => {
+  pages.slice(0, design.pages.length).forEach((p, i) => {
     const u = design.pages[i];
     const json = usable(u);
     if (u.faults.length) why[p.key] = u.faults;

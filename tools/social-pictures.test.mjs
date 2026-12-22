@@ -34,3 +34,13 @@ test('the stand-in is a real PNG', () => {
   const b = standInPng();
   assert.deepEqual([...b.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47]);
 });
+
+test('the real gate lets a picture be drafted: the checklist is asked of '
+  + 'the written prompt, not of the art direction', async () => {
+  let drafted = 0;
+  const r = await makePicture({ prompt: 'a calm desk in morning light',
+    job: 'INT-gate-check', dir: '/nonexistent',
+    ask: async (c) => { drafted += 1; return { text: 'x', model: c.model }; },
+    render: async () => { throw new Error('stop at the render'); } });
+  assert.equal(drafted, 1, r.why);
+});

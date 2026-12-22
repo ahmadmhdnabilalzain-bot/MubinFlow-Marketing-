@@ -1,0 +1,1 @@
+- arabic: arabic-13: the English names "MubinFlow"; the Arabic must hold the brand as written, not translated or transliterated ("MubinFlow")

@@ -19,13 +19,14 @@ describe("website-copy", () => {
     ["Arabic script in the English text", "body.pages.0.english",
       "دفاترك مرتبة"],
     ["a page with no call to action", "body.pages.1.callsToAction", []],
-    ["a title over 60 characters", "body.pages.0.seo.titleEn",
-      "T".repeat(61)],
     ["a page that cites an unknown claim", "body.pages.0.evidence.0", "c9"],
     ["a claim type outside the list", "body.claimsList.0.type", "opinion"],
     ["a claim date in words", "body.claimsList.0.checked", "Monday"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+  it("takes a title of any ordinary length (4za)", () => {
+    expect(path("body.pages.0.seo.titleEn", "T".repeat(90))).toBe("");
   });
   it("rejects an uncertain claim marked supported", () => {
     const p = "body.claimsList.4.status";

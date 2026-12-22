@@ -13,13 +13,20 @@ function order(result: { ok: boolean }) {
   const dir = tmp();
   const file = path.join(dir, "order.json");
   writeFileSync(file, "{}");
+  // a build the flow takes is a build record on the order; nothing else
   const tools = { picks: () => null, jobNumberOf: () => "MF-7",
-    flow: null, port: () => ({ run: async () => {
+    flow: null, port: () => ({ run: async (_c: string, _o: string,
+      step: string) => {
       mkdirSync(path.join(dir, "build"), { recursive: true });
       writeFileSync(path.join(dir, "build/index.html"), "<h1>x</h1>");
+      if (result.ok && step === "website-build") {
+        writeFileSync(file, JSON.stringify({ records: [{ artifact:
+          "website-build", buildDir: "build" }] }));
+      }
       return result;
     } }) };
-  const h = { ports: { store: {} }, time: { iso: () => "" } };
+  const h = { ports: { store: {} }, time: { iso: () => "" },
+    db: { query: async () => ({ rows: [] }) } };
   const builds = tmp();
   const port = websiteOrders(h as never, { files: () => ({ o1: file }),
     tools: tools as never, builds } as OrderDeps);

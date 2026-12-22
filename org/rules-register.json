@@ -15585,9 +15585,8 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Data side done: marketingLibrary lists by month, platform ",
-    "and kind (packages/marketing library.test). Still open: ",
-    "the screen, whose look comes from our own design agents."
+    "Kept copies and listing by month, platform and kind are ",
+    "tested. Open: the library screen in the app (app look)."
    ],
    "also": [
     "packages/contract/tests/marketing-product-kept.test.ts",
@@ -16339,7 +16338,8 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "Phase proofs are checked (rules-u04). The client-name half ",
-    "cannot be enforced: no name list may sit in a public repo."
+    "cannot be tested: no name list may sit in a public repo. ",
+    "Lead conduct; reviewed after the launch."
    ],
    "also": [
     "tools/rules-u04.test.mjs"
@@ -16364,7 +16364,8 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: text ",
-    "only). Lead conduct; no owned file can fail on it."
+    "only). Lead conduct; no owned file can fail on it. Lead ",
+    "conduct; reviewed after the launch."
    ],
    "kinds": "all"
   },
@@ -18131,13 +18132,9 @@
    "applies": [
     "logo"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The licence rule is enforced (check:a). Adoption across ",
-    "every group is unmet: only creative holds external skills. ",
-    "Next: W-SKILLS-ADOPT: vetted skills for three groups"
+   "check": "code",
+   "evidence": [
+    "tools/check-external-skills.test.mjs"
    ],
    "kinds": "logo-and-identity"
   },
@@ -18669,9 +18666,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Rubric and scenarios exist. Left: a recorded agent run ",
-    "scored against evals/client-onboarding/rubric-4fy.md (paid ",
-    "run). Next: paid run after the suite is green (LEDGER 4vx)"
+    "Plain-intake checks are tested (rules-u08b). Open: no ",
+    "recorded agent run scored against rubric-4fy.md (paid ",
+    "run)."
    ],
    "also": [
     "tools/rules-u08b.test.mjs"
@@ -19147,9 +19144,8 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "No new built row without a dated lab run; 99 built rows ",
-    "still have none and the number may only fall. Next: dated ",
-    "lab runs after the suite is green (4vx)"
+    "The number of built rows with no dated lab run cannot ",
+    "grow. Open: those rows still need a dated lab run (paid)."
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -19480,10 +19476,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Studies' structure and per-emirate legal rows are enforced ",
-    "(rivals.test). Still open: the ten studies are pending; ",
-    "they need live account data and a reasoned study. Next: ",
-    "W-STUDIES: public account data and a study each"
+    "Structure and per-emirate rows are tested. Open: the ",
+    "sector studies are not written; they need live account ",
+    "data."
    ],
    "also": [
     "tools/rivals.test.mjs"
@@ -21842,10 +21837,8 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Three measured kept sites per sector tested. Left: run the ",
-    "paid floor gate on the added sites against the owner's ",
-    "median. Next: paid floor gate after the suite is green ",
-    "(4vx)"
+    "Three measured sites per missing sector are tested. Open: ",
+    "the paid floor gate has not run on the added sites."
    ],
    "also": [
     "tools/floor-added.test.mjs"
@@ -26756,16 +26749,13 @@
     "test is not gonna be the actual final code.\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
+   "check": "n/a",
+   "reasonKey": "superseded",
    "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "start the own-site unit once the work before it is done"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+    "superseded (ledger map): owner 4xd and 4xj: the own site ",
+    "is made now, not after the audit"
    ],
    "kinds": "all"
   },
@@ -27265,13 +27255,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Mode and one-piece maker built (social-one-by-one.test, ",
-    "social-order-next.test). Still open: the owner's order ",
-    "opened with oneByOne, when the pool is ready."
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-one-by-one.test.ts",
+    "tools/social-order-next.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27599,15 +27586,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
-    "test in its run."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs",
+    "tools/site-host-settings.test.mjs",
+    "packages/site-deploy/tests/form-server.test.ts"
    ],
    "kinds": "all"
   },
@@ -27623,15 +27606,10 @@
    "applies": [
     "picture"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
-    "test in its run."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs",
+    "tools/site-host-settings.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -27647,15 +27625,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
-    "test in its run."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27689,15 +27661,9 @@
    "applies": [
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Broker page built from the summary in the mubinflow.ae ",
-    "order by W-OWN-SITE-3."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28541,6 +28507,45 @@
    "check": "code",
    "evidence": [
     "tools/site-social-links.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yx",
+   "source": {
+    "ledger": "4yx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"No, you shouldn't be sending me the website text only. ",
+    "You should tell me the website is done, and we will just ",
+    "just check if everything is fine.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-approval.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4za",
+   "source": {
+    "ledger": "4za",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Limits that dont make sense should be removed from the ",
+    "code totally\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-build-pages-gates.test.mjs"
    ],
    "kinds": "all"
   },

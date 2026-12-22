@@ -195,7 +195,7 @@ test("no block line is long: a new block cannot push the segment back "
 test("every gate the build runs is in what the maker reads, with the "
   + "gate's own constants (meta lengths, share tags)", async () => {
   const { gateIds } = await import("./lib/web-gate-rules.mjs");
-  const { MAX_TITLE, MAX_DESC } = await import("./lib/seo-geo-g-links.mjs");
+  const { TITLE_AIM, DESC_AIM } = await import("./lib/seo-geo-g-links.mjs");
   const { SOCIAL } = await import("./lib/seo-geo-g-schema2.mjs");
   const { gatesAt } = await import("./lib/seo-geo-gates.mjs");
   const t = read(WEB_FILE);
@@ -206,8 +206,8 @@ test("every gate the build runs is in what the maker reads, with the "
   }
   assert.deepEqual(gateIds(), gatesAt("page").map((g) => g.id));
   const flatPart = part.replace(/\s+/g, " ");
-  assert.ok(flatPart.includes(`title is at most ${MAX_TITLE} characters, `
-    + `the meta description at most ${MAX_DESC}`));
+  assert.ok(flatPart.includes('has a title and a meta description; '
+    + `aim for about ${TITLE_AIM} and ${DESC_AIM} characters`));
   for (const k of SOCIAL) assert.ok(flatPart.includes(k), `${k} named`);
   assert.match(flatPart, /og:image is the address of a picture/);
 });

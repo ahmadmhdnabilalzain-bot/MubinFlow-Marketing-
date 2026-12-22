@@ -53,6 +53,7 @@ function rig(extra) {
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
         acquireRunLease: async () => ({ ok: true }),
+        renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };
   const row = { id: 'website-order', every: 'order', hour: 0, what: '' };
   const tick = (at = '2026-12-07T04:00:00Z') => orderJobs(e, row, 'c', at,

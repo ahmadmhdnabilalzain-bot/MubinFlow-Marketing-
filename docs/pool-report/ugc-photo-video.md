@@ -45,7 +45,7 @@ Ingest journal: 116 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1781 sources (10600 KB) are common to every service and copied into this one;
+1781 sources (10601 KB) are common to every service and copied into this one;
 837 (5263 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 343 KB | 87743 |
-| review | 193 KB | 49319 |
-| plan | 161 KB | 41312 |
-| study | 286 KB | 73336 |
-| all | 157 KB | 40188 |
+| make | 343 KB | 87827 |
+| review | 193 KB | 49404 |
+| plan | 162 KB | 41397 |
+| study | 287 KB | 73421 |
+| all | 157 KB | 40273 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 323271 | 80818 |
+| stable door prefix (cached) | 323536 | 80884 |
 | pack list after it | 462 | 116 |
 
 By size, 92.2 per cent of a call is the stable prefix, which a warm call reads

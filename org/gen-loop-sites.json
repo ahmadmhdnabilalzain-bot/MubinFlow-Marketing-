@@ -36,6 +36,13 @@
   },
   {
    "files": [
+    "tools/lib/social-layout-agent.mjs"
+   ],
+   "kind": "social",
+   "why": "the design of one social piece, as a document"
+  },
+  {
+   "files": [
     "tools/profile-pictures.mjs"
    ],
    "kind": "picture",

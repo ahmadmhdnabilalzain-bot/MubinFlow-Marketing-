@@ -4496,3 +4496,24 @@ The owner's words are in
   mubinflow.ae links all five accounts of the client material
   (Instagram, LinkedIn, TikTok, YouTube, Facebook), Facebook included
   (completes 4xi); the two host settings (4yv) stay as they are.
+- **4yx** (2026-12-22) Owner, told that the website text would be shown
+  to him next: "No, you shouldn't be sending me the website text only.
+  You should tell me the website is done, and we will just just check if
+  everything is fine." And: "in regular case scenario, this is not
+  acceptable at all. Not a single client would deal with us this way. So
+  I'm hoping that you're actually using this test to actually fix the
+  system permanently, so the app was always really smooth from the first
+  shot." Rule: for our own site (4xe) no document waits for the owner:
+  the build goes on once our seats have signed them, and he reads them in
+  the finished site; his approval of that site approves them, and nothing
+  goes live before it. Every stop this test finds is mended in the app
+  with a test that keeps it mended.
+- **4za** (2026-12-22) Owner: "Limits that dont make sense should be
+  removed from the code totally". Said when a finished website was
+  refused for one description of 156 characters where a check wanted
+  155. Rule: such a limit is taken out of the code, not raised. A limit
+  stays only where something real breaks past it: a platform's or
+  provider's own maximum, a layout that no longer fits (measured, not
+  counted), reading and access needs, safety, security and privacy, a
+  law, or an owner rule. What a writer should aim for is told as an aim
+  and never refused. Goes further than 4yi for client work.

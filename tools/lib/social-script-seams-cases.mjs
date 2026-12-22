@@ -86,6 +86,7 @@ const env = { records: recs, settings: SERVICE_DEFAULTS, owner: 'dry',
     notify: { put: async () => ({ ok: true }) },
     store: { get: async () => ({ ok: false }),
       acquireRunLease: async () => ({ ok: true }),
+      renewRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } };
 const row = JOBS.find((j) => j.id === 'social-order');
 

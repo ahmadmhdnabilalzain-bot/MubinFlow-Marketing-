@@ -34,12 +34,17 @@ function scene({ nodes, ids, i, p, lang, ctx }) {
     + `<div class="pp-stand">\n${shots}\n</div>\n</section>`;
 }
 
+/** One question as one box: a summary is a flex row, and in Arabic the
+ * names inside it are isolated, so bare words would each become a column
+ * of their own. */
+export const question = (words) => `<span class="q">${esc(words)}</span>`;
+
 /** The copy's questions, each opening on its answer. The site layer
  * reads them from here into the FAQ markup. */
 export function questions(faq, lang) {
   if (!faq?.length) return '';
   return `<section class="pp-faq">\n${faq.map((f) => `<details><summary>${
-    esc(f.question[lang])}</summary>\n<p>${esc(f.answer[lang])
+    question(f.question[lang])}</summary>\n<p>${esc(f.answer[lang])
   }</p></details>`).join('\n')}\n</section>`;
 }
 

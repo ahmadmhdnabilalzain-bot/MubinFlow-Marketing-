@@ -62,7 +62,8 @@ export function scriptedSession(seen: MarketingTask[] = [],
     dispatch: async (tool, input) => {
       const task = taskOfMessage(r.first);
       // the sample's dates move to the month the period starts in
-      const shifted = forClient(input, task.client, task.period.slice(0, 7),
+      const shifted = forClient(input, task.client,
+        task.period.slice(0, 7),
         (input as any)?.document?.envelope?.artifact
         === "content-calendar");
       if (tool === "artifact_submit" && task.artifact

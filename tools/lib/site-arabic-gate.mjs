@@ -2,6 +2,18 @@
 // 4qg, 4mn): the Arabic editor and a second reviewer, both Claude, with
 // the writer seat repairing. Never Gemini. The corrected lines come back.
 import fs from 'node:fs';
+import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
+import { standingOf } from './site-gate-again.mjs';
+
+/** A held gate is kept whole, so the reason is read and not guessed. */
+function keepHeld({ jobsRoot, jobNumber }, step, record) {
+  const dir = path.join(jobsRoot, 'internal', jobNumber, 'arabic-held');
+  fs.mkdirSync(dir, { recursive: true });
+  const at = String(record.date).replace(/[^0-9T]/g, '');
+  writeAtomic(path.join(dir, `${step}-${at}.json`),
+    `${JSON.stringify(record, null, 2)}\n`);
+}
 
 export const standInPageGate = async (lines) =>
   ({ approved: true, lines, models: ['stand-in'] });
@@ -20,7 +32,11 @@ export function livePageGate({ root, jobNumber, jobsRoot, brand }) {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor) });
+    const kept = jobsRoot ?? process.env.MF_JOBS_ROOT;
+    if (!r.approved && kept) keepHeld({ jobsRoot: kept, jobNumber }, step,
+      r.record);
     return { approved: r.approved, lines: r.lines,
-      heldBecause: r.record.heldBecause };
+      heldBecause: r.record.heldBecause,
+      ...(r.approved ? {} : { standing: standingOf(r.record) }) };
   };
 }
