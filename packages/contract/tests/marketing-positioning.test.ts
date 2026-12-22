@@ -34,9 +34,10 @@ describe("the judgement", () => {
     expect(faults({ today: [], cost: [] })).toContain("cost is missing");
   });
   it("takes what the buyer lacks today as the contrast", () => {
-    expect(marketingPositioningFaults(good({ difference: [line("Your "
-      + "clients have no app today, and now they get one, for families "
-      + "and fleets")] }))).toEqual([]);
+    expect(marketingPositioningFaults(good({ difference: [
+      line("One complete system instead of three that are not linked"),
+      line("Your clients have no app today, and now they get one, for "
+        + "families and fleets")] }))).toEqual([]);
   });
   it("refuses a list of features", () => {
     expect(faults({ difference: [line("Quotation, CRM, finance and HR")] }))
