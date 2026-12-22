@@ -283,34 +283,12 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4qt",
-  "grade": "partial",
-  "unit": "zip-and-crm",
-  "plan": "timed follow-up runner and download still open",
-  "files": [
-   "packages/site-deploy/src"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4qv",
   "grade": "missing",
   "unit": "app-design",
   "plan": "app design language; screens judged vs leaders' screens",
   "files": [
    "docs/standards/app-design.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4qz",
-  "grade": "partial",
-  "unit": "no-operator",
-  "plan": "timed runner and some operator notices still open",
-  "files": [
-   "tools/lib/delivery-cli.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -792,20 +770,6 @@
    "docs/briefs/site-v3-client/insurance-brokers.md"
   ],
   "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yi",
-  "grade": "partial",
-  "unit": "W-CONVERGE-APPLY",
-  "plan": [
-   "tool-byte ceiling records and warns, never fails",
-   "survey other size ceilings; set values from measured averages"
-  ],
-  "files": [
-   "packages/runner/tests/tool-subsets.test.ts"
-  ],
-  "due": "2026-12-23",
   "added": "2026-12-21"
  },
  {

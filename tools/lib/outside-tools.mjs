@@ -12,32 +12,32 @@ const WEB = ['website'];
 const AGENTS = [...WEB, 'social', 'logo', 'ads'];
 const MEDIA = [...WEB, 'social', 'video'];
 
-/** tool, the services that wait for it, the programs it covers. */
+/** tool, what waits for it, the programs it covers. */
 export const OUTSIDE_TOOLS = [
-  { tool: 'claude', services: AGENTS, programs: ['claude'],
+  { tool: 'claude', waits: AGENTS, programs: ['claude'],
     probe: () => ['claude', ['--version']] },
-  { tool: 'node', services: AGENTS, programs: ['node'],
+  { tool: 'node', waits: AGENTS, programs: ['node'],
     probe: () => ['node', ['--version']] },
-  { tool: 'hunspell', services: WEB, programs: ['hunspell'],
+  { tool: 'hunspell', waits: WEB, programs: ['hunspell'],
     probe: () => ['hunspell', ['--version']] },
-  { tool: 'languagetool', services: WEB },
-  { tool: 'camel', services: WEB, probe: (env) => py(env,
+  { tool: 'languagetool', waits: WEB },
+  { tool: 'camel', waits: WEB, probe: (env) => py(env,
     'ARABIC_TOOLS_PYTHON', 'camel_tools') },
-  { tool: 'ffmpeg', services: MEDIA, programs: ['ffmpeg'],
+  { tool: 'ffmpeg', waits: MEDIA, programs: ['ffmpeg'],
     probe: () => ['ffmpeg', ['-version']] },
-  { tool: 'ffprobe', services: MEDIA, programs: ['ffprobe'],
+  { tool: 'ffprobe', waits: MEDIA, programs: ['ffprobe'],
     probe: () => ['ffprobe', ['-version']] },
-  { tool: 'git', services: [], programs: ['git'],
+  { tool: 'git', waits: [], programs: ['git'],
     probe: () => ['git', ['--version']] },
-  { tool: 'ghostscript', services: ['brand-kit'], programs: ['gs'],
+  { tool: 'ghostscript', waits: ['brand-kit'], programs: ['gs'],
     probe: () => ['gs', ['--version']] },
-  { tool: 'blender', services: ['video'], probe: (env) => py(env,
+  { tool: 'blender', waits: ['video'], probe: (env) => py(env,
     'MARKETING_BPY_PYTHON', 'bpy') },
-  { tool: 'reframe', services: ['video'], probe: (env) => py(env,
+  { tool: 'reframe', waits: ['video'], probe: (env) => py(env,
     'REFRAME_PYTHON', 'cv2') },
-  { tool: 'captions', services: ['video'], probe: (env) => py(env,
+  { tool: 'captions', waits: ['video'], probe: (env) => py(env,
     'CAPTIONS_PYTHON', 'whisperx') },
-  { tool: 'video-tools', services: ['video'], probe: (env) => py(env,
+  { tool: 'video-tools', waits: ['video'], probe: (env) => py(env,
     'VIDEO_TOOLS_PYTHON', 'scenedetect, librosa') },
 ];
 
@@ -46,7 +46,7 @@ export const OUTSIDE_TOOLS = [
 export async function missingOutside({ env = process.env, service,
   io = { run: ran, answers: languageToolAnswers } } = {}) {
   const wanted = OUTSIDE_TOOLS.filter((t) => !service
-    || t.services.includes(service));
+    || t.waits.includes(service));
   const there = await Promise.all(wanted.map((t) => (t.probe
     ? io.run(...t.probe(env)) : io.answers())));
   return wanted.filter((_, i) => !there[i]).map(({ tool }) => ({ tool }));

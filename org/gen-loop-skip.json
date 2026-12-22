@@ -195,7 +195,8 @@
   {
    "why": "local open-source checkers; no model call, no work made",
    "files": [
-    "tools/lib/arabic-tools-tier.mjs"
+    "tools/lib/arabic-tools-tier.mjs",
+    "tools/lib/languagetool-server.mjs"
    ]
   },
   {

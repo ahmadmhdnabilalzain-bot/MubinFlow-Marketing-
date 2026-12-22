@@ -53,3 +53,26 @@ test('no agent, config or default names a 5.5 Sonnet or Opus (4yr)', () => {
   assert.deepEqual(list.flatMap((f) =>
     oldModelLines(f, fs.readFileSync(f, 'utf8'))), []);
 });
+
+const ANY = /claude-(opus|sonnet)-\d+(-\d+)*/g;
+const runtime = () => JSON.parse(fs.readFileSync('org/runtime.json'));
+
+/** The one Opus and the one Sonnet the runtime config seats. */
+function pair() {
+  const all = Object.values({ ...runtime().models, ...runtime().seats });
+  return [...new Set(all.filter((m) => /opus|sonnet/.test(m)))].sort();
+}
+
+export const offPair = (text, ok) =>
+  [...text.matchAll(ANY)].map((m) => m[0]).filter((m) => !ok.includes(m));
+
+test('the runtime seats one Opus and one Sonnet, both 5.6 (4yr)', () => {
+  assert.deepEqual(pair(), ['claude-opus-5-6', 'claude-sonnet-5-6']);
+});
+
+test('every Opus or Sonnet default in the app is that pair (4yr)', () => {
+  const ok = pair();
+  assert.deepEqual(offPair('a claude-opus-4-1 b', ok), ['claude-opus-4-1']);
+  assert.deepEqual(files().flatMap((f) =>
+    offPair(fs.readFileSync(f, 'utf8'), ok).map((m) => `${f}: ${m}`)), []);
+});

@@ -5,6 +5,7 @@
 import type { ProdHost } from "./build";
 import { serveRunner } from "./runner";
 import type { RunnerWiring } from "./runner-steps";
+import { tickWatchStep } from "./tick-lease";
 import { serveWorker } from "./worker";
 
 export type BackgroundOptions = { wiring: RunnerWiring; id: string;
@@ -26,8 +27,9 @@ export async function serveBackground(h: ProdHost, signal: AbortSignal,
     env["MARKETING_RUNNER"] === "off" ? undefined : guard("runner",
       // a name of its own: with the worker's, one lease would let
       // both halves run a client's job at the same time
-      serveRunner(h, signal, { id: `${o.id}-runner`, wiring: o.wiring,
-        log, ...tickMs })),
+      serveRunner(h, signal, { id: `${o.id}-runner`, log, ...tickMs,
+        wiring: { ...o.wiring, steps: [...(o.wiring.steps ?? []),
+          tickWatchStep(h, env)] } })),
     env["MARKETING_WORKER"] === "off" ? undefined : guard("worker",
       serveWorker(h, signal, { id: o.id, log })),
   ]);

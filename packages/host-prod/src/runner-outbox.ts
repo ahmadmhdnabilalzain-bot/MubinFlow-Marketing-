@@ -21,3 +21,12 @@ MarketingSendChannel {
     return { ok: true };
   } };
 }
+
+/** A mail to our own team, never to a client: it does not wait for the
+ * morning. The same id queues once. */
+export async function queueTeamAlert(db: SqlRunner, m: { id: string;
+  to: string; subject: string; text: string }, at: string): Promise<void> {
+  await db.query("insert into host_kv values ('outbox', $1, $2, $3) on "
+    + "conflict (area, key) do nothing", [m.id, JSON.stringify({
+    to: m.to, subject: m.subject, en: m.text, reason: "team-alert" }), at]);
+}

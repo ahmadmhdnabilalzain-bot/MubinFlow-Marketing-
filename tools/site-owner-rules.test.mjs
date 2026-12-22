@@ -19,7 +19,10 @@ const BUILD = has('tools/lib/site-build/maker.mjs')
 const skip = BUILD ? false : 'the site build has not landed';
 const APP = 'https://app.example.test';
 const INBOX = 'inbox-sentinel@example.test';
-const CONFIRMED = SOURCE.social.map((s) => s.url);
+// 4xi says four accounts and the client material files five: Facebook (a
+// share link, not a page address) stays off until the owner confirms it
+const CONFIRMED = SOURCE.social.filter((s) => s.id !== 'facebook')
+  .map((s) => s.url);
 const page = (file, body) => ({ file, html: `<main>${body}</main>` });
 const link = (h) => `<a href="${h}">x</a>`;
 

@@ -9,6 +9,7 @@ import { CARD_ART, distinctCardFaults } from './gate-rules-card.mjs';
 import { gateFindings } from './gate-rules.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './concept-sheet.mjs';
 import { estimateSeatTokens } from './seat-cost.mjs';
+import { warnOver } from './size-warn.mjs';
 
 /** The spend step of the writers (its own line on the job's usage). */
 export const STEP_CARDS = 'concept-cards';
@@ -84,15 +85,12 @@ async function writeOne(seat, sheet, round, d) {
   }
 }
 
-/** One round of drafting: the sheet (refused past 8 KB), the three
+/** One round of drafting: the sheet (a warning past 8 KB, 4yi), the three
  * writers at once. { sheet, seats: [{ lens, model, cards, costUsd,
  * error? }], cards }. `d`: { ask, models, job, jobsRoot }. */
 export async function draftCards(order, d, round = 1) {
   const sheet = conceptSheet(order);
-  if (sheet.bytes > SHEET_MAX_BYTES) {
-    throw new Error(`the concept sheet is ${sheet.bytes} bytes; ${
-      SHEET_MAX_BYTES} is the limit`);
-  }
+  warnOver('the concept sheet', sheet.bytes, SHEET_MAX_BYTES);
   const seats = await Promise.all(seatsOf(d.models).map((s) => writeOne(
     s, sheet.text, round, d)));
   return { sheet, seats, cards: seats.flatMap((s) => s.cards) };
