@@ -9,6 +9,7 @@ import path from 'node:path';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { returnedCopy } from './lib/site-copy-return.mjs';
 import { CODE_MADE, ROUTE_RULES } from './lib/site-copy-points.mjs';
+import { copyFaults } from './lib/site-copy-gates.mjs';
 import { headlineFaults } from './lib/site-headline.mjs';
 import { FACTS, ORDER, ctxOf, valid } from './lib/site-testkit.mjs';
 
@@ -157,4 +158,12 @@ test('a run that dies halfway pays only for what is left', async () => {
   const whole = (await returnedCopy(ORDER, FACTS, returned(v1), seats()))
     .document;
   assert.deepEqual(v2.body, whole.body);
+});
+
+test('a name fault quotes its sentence and says what to write', () => {
+  // the paid run of 22 December: told the rule and not the place, the
+  // writer repaired twice and missed it
+  const [f] = copyFaults({ arabic: 'سطر سليم.\nالموقع من MubinFlow.' }, FACTS);
+  assert.match(f.fault, /الموقع من MubinFlow/);
+  assert.match(f.fault, /name the full product/);
 });

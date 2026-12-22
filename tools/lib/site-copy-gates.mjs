@@ -3,7 +3,7 @@
 // rules: facts only, live products only, no price, never CRM or ERP,
 // smart before AI, no compliance claim, UAE only, no invented figures.
 import { makerCredits, withoutCredits } from './maker-credit.mjs';
-import { ownerTermsFaults } from './owner-terms-gate.mjs';
+import { BRAND_TERM, ownerTermsFaults } from './owner-terms-gate.mjs';
 import { promiseFaults } from './site-promises.mjs';
 import { filedTexts } from './site-filed.mjs';
 
@@ -46,6 +46,12 @@ const numbers = (t) => western(t).match(/\d+(?:[.,]\d+)*/g) ?? [];
  * the term the Arabic seats are told to use. */
 const QUOTES = /عرو?ض (ال)?(أسعار|سعر)(?![\u0621-\u064A])/g;
 
+/** An owner term with the sentence that broke it: a writer told only the
+ * rule cannot find the place, and repairs blind. */
+const toldTerm = (f) => `${f.term}: "${f.line.slice(0, 160)}"${
+  f.term === BRAND_TERM
+    ? '; name the full product there, or say "we" or "our products"' : ''}`;
+
 /** `parts`: { field: text }. `facts`: the fact sheet. */
 export function copyFaults(parts, facts) {
   const known = new Set(numbers(JSON.stringify(facts)));
@@ -83,7 +89,7 @@ export function copyFaults(parts, facts) {
     out.push(...ownerTermsFaults(withoutCredits(text, credits))
       .filter((f) => f.id !== '4kl' && !(f.id === '4rq' && facts.quotes
         && ownerTermsFaults(priced, ['4rq']).length === 0))
-      .map((f) => ({ field, fault: f.term })));
+      .map((f) => ({ field, fault: toldTerm(f) })));
   }
   if (ai > 1) out.push({ field: aiIn,
     fault: `AI is named ${ai} times; once at most on a page` });
