@@ -6,8 +6,8 @@
 import { sheetB } from "./prompt-dialect-sheet-b";
 import type { FilmDialect } from "./prompt-dialect-types";
 
-export const MUSE_REALISM = "Skin keeps its pores, fine lines and uneven "
-  + "tone; eyes catch the light; hair moves in strands; hands carry weight; "
+export const MUSE_REALISM = "Skin looks as the age and light "
+  + "show it; eyes catch the light; hair moves in strands; hands carry weight; "
   + "cloth folds; people and things move at real speed.";
 
 export const muse: FilmDialect = {

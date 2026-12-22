@@ -9048,20 +9048,6 @@
    "byName": true
   },
   {
-   "match": "skills/media-generation/video-from-image.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/media-generation/video-from-text.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/motion-design/catalogue/video-1.md",
    "services": [
     "ugc-photo-video"
@@ -12916,6 +12902,56 @@
      "segment": "rules"
     }
    }
+  },
+  {
+   "match": "skills/media-generation/references-consistency.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/media-generation/video-from-text.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "segment": "craft",
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "logo-and-identity": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "seo-geo": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/photographed-people.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/media-generation/video-from-image.md",
+   "services": "all",
+   "segment": "craft"
   }
  ]
 }

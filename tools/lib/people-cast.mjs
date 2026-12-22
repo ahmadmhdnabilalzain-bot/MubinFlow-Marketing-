@@ -12,12 +12,9 @@ const pick = (list, byte) => list[byte % list.length];
 const FACE = ['oval face, heavy eyebrows that do not quite match',
   'round face, a slightly crooked nose', 'long face, deep-set eyes',
   'square jaw, wide-set eyes, thin upper lip'];
-const SKIN = ['warm olive skin, faint old acne marks', 'light brown skin, '
-  + 'shine on the forehead and nose', 'deep brown skin, dry patches by the '
-  + 'mouth', 'fair skin that flushes, a few freckles'];
-const SIGNATURE = ['a small mole on the right cheek', 'tired shadows under '
-  + 'the eyes', 'a thin old scar through one eyebrow', 'smudged reading '
-  + 'glasses'];
+const SKIN = ['warm olive', 'light brown', 'deep brown', 'fair'];
+const SIGNATURE = ['a small mole on the right cheek', 'one dimple',
+  'a thin old scar through one eyebrow', 'thin reading glasses'];
 
 /** The bible of one invented person, the same for the same order. */
 export function bibleOf(character, scene = '') {
@@ -37,7 +34,7 @@ export const bibleText = (b) => `An adult ${b.who}. face: ${b.face}; skin: `
 // The master is shot in the location's own light, mid-action, never on
 // a grey sheet: a reference lit unlike the scene looks pasted on.
 const MASTER = 'Shot in the light of the place described below, caught '
-  + 'mid-action: pores, fine lines, uneven tone, stray hairs, creased '
+  + 'mid-action: skin as this age and light show it, stray hairs, creased '
   + 'cloth, one catchlight in each eye. 35 mm motion picture stock, gentle '
   + 'grain. An invented adult, nobody known. Every object plain and '
   + 'unmarked.';

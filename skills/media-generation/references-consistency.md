@@ -11,7 +11,10 @@ for files it stores; the agent never uploads a client's file itself
 ## What a reference can do, by model
 
 - Muse Video 2.0: up to 20 pictures, 5 videos and 5 audio files as
-  references; no start or end frame.
+  references; image-to-video starts on a given frame, and a
+  reference picture can be named as the opening or closing frame
+  (read 2026-12-22: https://fal.ai/models/meta/muse-video-2/image-to-video;
+  https://dev.meta.ai/docs/skills/muse-video-2-guide).
 - Happy Wan: up to 50 pictures, 10 videos and 10 audio files; first
   and last frame.
 - Nano Banana 3: up to 14 references with an optional hard mask
@@ -76,7 +79,12 @@ to reuse; an image cannot be added to it later.
 4. Reference by position or label, consistently: bind each subject
    to an asset with a label and use the same label every time; bind
    several assets of one subject to one label.
-5. For a character, use a headshot plus a full-body photo; multi-view
+5. For a film on Muse Video 2, give several consistent views of the
+   character (front, three-quarter, side, back, face close-up), on
+   every clip (Meta's guide, 2026-12-22:
+   https://dev.meta.ai/docs/skills/muse-video-2-guide).
+   For pictures, a headshot plus a full-body photo; on some models
+   multi-view
    character sheets can be read as several people and worsen identity
    drift.
 6. Put the assets needing the most precise reference first.

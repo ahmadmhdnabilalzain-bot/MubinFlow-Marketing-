@@ -27,8 +27,9 @@ export const BRIEF = [
   'Write it as a director of photography\'s brief, in plain sentences, '
     + 'no longer than the picture needs. The person must be a living human '
     + 'under this light:',
-  '- skin with pores, fine lines, uneven tone, shine and shadow that '
-    + 'follow the light, and the small asymmetry of a real face;',
+  '- skin exactly as this age and this light would show it: the age must '
+    + 'read true; say no list of flaws, no shine or wrinkles laid on; the '
+    + 'natural small asymmetry of a real face;',
   '- living eyes with one believable catchlight, focused on something; '
     + 'hair in strands with an uneven edge; hands with veins, knuckles and '
     + 'nails; weight and tension in the body; cloth that folds;',
@@ -37,6 +38,10 @@ export const BRIEF = [
     + 'two dressed alike; caught in the middle of doing something;',
   '- a used place with the small disorder of a working day; paper and '
     + 'screens at an angle or soft, never readable;',
+  '- the mood the scene asks: a smile, a laugh, talk, listening, '
+    + 'concentration; never tired and grave by default;',
+  '- no signs, no invented business names, no landmark skyline, and no '
+    + 'paper or screen near enough to be read;',
   '- the lens, aperture and distance; natural depth and fine grain. Never '
     + 'name a camera brand.',
 ].join('\n');

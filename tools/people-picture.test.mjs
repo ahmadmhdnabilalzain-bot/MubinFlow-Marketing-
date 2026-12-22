@@ -30,7 +30,7 @@ test('the words are a photographer\'s, the safety rules stay', () => {
     /real person/);
   assert.match(BRIEF, /light source/);
   assert.match(writeTask('A desk'), /well-shot film/);
-  assert.match(writeTask('A desk'), /pores, fine lines/);
+  assert.match(writeTask('A desk'), /the age must/);
   assert.equal(kindOfPicture('talking to the camera'), 'phone');
 });
 
