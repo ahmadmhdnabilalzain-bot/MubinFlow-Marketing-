@@ -21,6 +21,7 @@ import { composedFaults, isComposed } from './pages/index.mjs';
 import { focusScreens } from './pages/focus.mjs';
 import { needsOf } from './pages/needs.mjs';
 import { serverConfig } from './pages/server.mjs';
+import { approvedCopy, withLegalChanges } from './legal-changes.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
 
 export { SYSTEM };
@@ -108,12 +109,15 @@ const preparedScreens = async (out, whole, ids) => focusScreens(out,
  * origin, brand, hero, board, qa, layout, harden }. */
 export async function buildSite(d) {
   const brief = docOf(d.order, 'website-brief', d.read);
-  const copy = docOf(d.order, 'website-copy', d.read);
-  if (!brief || !copy) return { ok: false, code: 'not-connected',
+  const filed = docOf(d.order, 'website-copy', d.read);
+  if (!brief || !filed) return { ok: false, code: 'not-connected',
     faults: ['the order holds no filed website-brief and website-copy'] };
+  const legal = withLegalChanges(filed, approvedCopy(d.order));
+  const { copy } = legal;
   const plan = sitePlanOf(brief, copy);
-  if (plan.faults.length) return { ok: false, code: 'not-connected',
-    faults: plan.faults };
+  const unready = [...legal.faults, ...plan.faults];
+  if (unready.length) return { ok: false, code: 'not-connected',
+    faults: unready };
   const { screens, mark } = media(d.files, d.concept);
   const brand = d.brand;
   // the social picture: the concept's own, else the first product screen
