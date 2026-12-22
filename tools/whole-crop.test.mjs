@@ -91,3 +91,16 @@ test('one card is cropped to its own edge and keeps its corners; two '
   assert.equal(await oneCard(two, { left: 48, top: 68, width: 1104,
     height: 364 }), null);
 });
+
+test('the screens of a set stand on one grid, edge to edge with the words',
+  async () => {
+    const one = frame([0.05, 0.09, 0.9, 0.38], { x: 72, y: 600, w: 936,
+      h: 330 }).frames[0];
+    const off = { ...one, text: { box: { x: 90, y: 60, w: 700, h: 200 } },
+      picture: { ...one.picture, box: { x: 200, y: 480, w: 500, h: 300 } } };
+    const r = await wholeScreens({ v: 1, frames: [one, off] }, screens,
+      'en');
+    const [a, b] = r.doc.frames;
+    assert.deepEqual(a.picture.box, b.picture.box);
+    assert.deepEqual(a.text.box, b.text.box);
+  });

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Retakes the pictures of our own product for its social set, from its
-// public demo (made-up data, no sign-in): sharp enough to enlarge a
-// card, wide enough that no label breaks, and without the floating help
-// button, which lies over the content.
+// public demo (made-up data, no sign-in). Taken at a phone's width: a
+// post is read on a phone, and a desktop screen shrunk into one is not.
+// The floating help button is left out, because it lies over the content.
 //   node tools/own-demo-screens.mjs [out-dir]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,24 +11,19 @@ import { chromium } from 'playwright';
 const DEMO = 'https://hr-payroll-demo-site-223y.onrender.com/?tenant=sahra';
 const OUT = process.argv[2] ?? path.join(import.meta.dirname, '..',
   'docs/briefs/site-v3-client/screens/insurance-brokers/social');
-const DESK = { viewport: { width: 1600, height: 1000 },
-  deviceScaleFactor: 2.5 };
-const PHONE = { viewport: { width: 390, height: 1100 },
-  deviceScaleFactor: 4, isMobile: true, hasTouch: true };
-const BROKER = ['I work at the brokerage', 'Yousef Al Hammadi'];
-const CLIENT = ['I am a client', 'Faisal Barakat'];
+const PHONE = { viewport: { width: 430, height: 1400 },
+  deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 // a page is its address, or the name of its link
 const SETS = [
-  [DESK, BROKER, { 'broker-home': '#/home',
-    'broker-insurance': '#/bkprem/premiums',
-    'broker-quotes': '#/broker/quotes/qt-002',
-    'broker-renewals': '#/broker/renewals' }],
-  [DESK, CLIENT, { 'client-home': '#/client',
+  [['I work at the brokerage', 'Yousef Al Hammadi'], {
+    'broker-home': '#/home', 'broker-insurance': '#/bkprem/premiums',
+    'broker-quotes': '#/broker/quotes',
+    'broker-renewals': '#/broker/renewals',
+    'broker-commission': '#/broker/commissions' }],
+  [['I am a client', 'Faisal Barakat'], { 'client-home': '#/client',
     'client-claims': '#/client/claims' }],
-  [DESK, ['I am a company', 'Noura Al Ketbi'], { 'company-fleet': 'Fleet',
+  [['I am a company', 'Noura Al Ketbi'], { 'company-fleet': 'Fleet',
     'company-medical': 'Group medical' }],
-  [PHONE, CLIENT, { 'client-home-phone': '#/client',
-    'client-claims-phone': '#/client/claims' }],
 ];
 
 async function settle(page) {
@@ -49,8 +44,8 @@ async function settle(page) {
   await page.waitForTimeout(2500);
 }
 
-async function take(browser, [device, [door, who], pages]) {
-  const context = await browser.newContext({ ...device,
+async function take(browser, [[door, who], pages]) {
+  const context = await browser.newContext({ ...PHONE,
     colorScheme: 'light' });
   const page = await context.newPage();
   await page.goto(DEMO, { waitUntil: 'networkidle' });

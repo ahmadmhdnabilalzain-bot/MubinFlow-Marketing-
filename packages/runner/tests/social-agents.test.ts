@@ -200,7 +200,8 @@ describe("a reel may ask for a generated film instead (soc-film)", () => {
     expect(got[0]!.film?.captions).toBe(true);
   });
   it("planted: film and motion together, film on a post, "
-    + "and a film with an unknown voice language are not accepted", async () => {
+    + "and a film with an unknown voice language are not "
+    + "accepted", async () => {
     const odd = { ...FILM, speaker: { ...FILM.speaker, voice: {
       id: "v", language: "fr" } } };
     for (const piece of [{ ...REEL, film: FILM },

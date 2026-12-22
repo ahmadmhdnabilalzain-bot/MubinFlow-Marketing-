@@ -6,7 +6,7 @@ import { oneCard, sizeOf, wholeCrop } from './whole-crop.mjs';
 
 const ID = /^screen:(.+)$/;
 // under this share of its box, a screen is no longer the slide's subject
-const SMALL = 0.35;
+const SMALL = 0.38;
 // past this a screen reads soft (packages/social-templates doc/audit.ts
 // measures the drawn slide against 1.3)
 const SHARP = 1.28;
@@ -22,11 +22,29 @@ function shaped(box, px, words) {
   return { x: box.x, y: under ? box.y : box.y + box.h - h, w, h };
 }
 
+const LOW = 1350 - 172; // the example label stands under a screen
+
+/** The frames of a set that show a screen, laid on one grid: the words
+ * where the first of them has them, the screen from one height, edge to
+ * edge with the words. What a designer sets by eye drifts frame by frame.*/
+function onGrid(frames) {
+  const shows = (f) => ID.test(f.picture?.source ?? '')
+    && f.picture.box && f.text?.box;
+  const lead = frames.find(shows);
+  if (frames.length < 2 || !lead) return frames;
+  const { box, valign, align } = lead.text;
+  const y = Math.max(lead.picture.box.y, box.y + box.h + 24);
+  return frames.map((f) => (shows(f) ? { ...f,
+    text: { ...f.text, box, valign, align },
+    picture: { ...f.picture, box: { x: box.x, y, w: box.w,
+      h: LOW - y } } } : f));
+}
+
 /** `doc` with its screens whole, and what could not be: a fault says
  * which frame, in the designer's terms. */
 export async function wholeScreens(doc, screens, lang) {
   const faults = [];
-  const frames = await Promise.all((doc.frames ?? []).map(async (f, i) => {
+  const frames = await Promise.all(onGrid(doc.frames ?? []).map(async (f, i) => {
     const id = ID.exec(f.picture?.source ?? '')?.[1];
     const screen = screens.find((s) => s.id === id);
     if (!screen || !f.picture.box) return f;

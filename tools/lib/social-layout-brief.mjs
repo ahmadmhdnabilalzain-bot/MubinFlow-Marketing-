@@ -31,10 +31,11 @@ the accent colour used once. The product is shown as the real screen,
 cropped to the few cards that prove the headline, large enough to read
 on a phone (a phone screen's crop reads best),  never
 in a fake device. It must show the very thing the frame's words name: a
-phrase about quick actions needs the quick actions in the crop. Across a
-carousel the screens start at one height, and no band stands empty. A screen starts at the crop's top and reading-start
-corner and fills its box, so give a box no wider in shape than the crop
-if a sentence must not be cut. Crop round whole cards: the exact
+phrase about quick actions needs the quick actions in the crop. Take the
+full width of a card, and as many cards as the space holds. In a carousel
+the code lays every screen from one height, edge to edge with the words,
+as the first frame with a screen has them, so set that one with care and
+leave no band empty. Crop round whole cards: the exact
 edges are then set for you in the nearest empty space, and the box takes
 the crop's shape. A screen's example label is drawn for you directly
 under it: leave 100 px free there. Words never lie over a screen. Over a
