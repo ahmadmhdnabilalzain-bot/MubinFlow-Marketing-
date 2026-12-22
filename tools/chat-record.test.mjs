@@ -234,6 +234,21 @@ test('a word made private later is masked in filed blocks too', async () => {
   }
 });
 
+test('a name wrapped inside a nested quote is masked too', async () => {
+  const name = `${'a'.repeat(65)} Quux Lantern end`;
+  const rows = [lead(`> > ${name}`, '01:00:00'),
+    lead(`>> ${name}`, '02:00:00')];
+  const first = await run(rows);
+  const filed = first.files['chat-2026-12-22.md'];
+  assert.match(filed, /Quux\n> > Lantern/);
+  assert.match(filed, /Quux\n>> Lantern/);
+  const { files } = await run(rows,
+    { dir: first.dir, words: ['quux lantern'] });
+  const text = files['chat-2026-12-22.md'];
+  assert.doesNotMatch(text, /quux|lantern/i);
+  assert.equal(parseRecord(text).length, 2);
+});
+
 test('within the log a fresh block replaces the filed one', async () => {
   const start = lead('start', '01:00:00');
   const first = await run([start, lead('old wording', '02:00:00')]);
