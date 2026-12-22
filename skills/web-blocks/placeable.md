@@ -224,9 +224,9 @@ force:native|motion="native", tracks:array=[], anchors:object={} props.tracks:
 [{target: a selector in the mount, stops: [{at: 0..1 or an anchor name, look:
 {opacity, translateY, scale...}}]}], at least 2 tracks of 3 stops, rising;
 props.anchors: {name: 0..1} shared by all tracks. Budget: 4.0 KB gzip. RTL: yes.
-- ktx2-model: Loads a glTF with compressed KTX2 textures; falls back to a plain
-file where the GPU lacks the format (the page bans unsafe-eval, so KTX2 falls
-back to the plain copy). props: url:string="/models/product.glb",
+- ktx2-model: Loads a KTX2 glTF. The page keeps Meshopt and bans unsafe-eval, so
+KTX2 textures fall back to the plain copy. props:
+url:string="/models/product.glb",
 fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
 - lanyard: A name badge hanging on a rope; the visitor can grab it, throw it and
 watch it swing to rest. props: links:integer=6, length:number=1.2 the first

@@ -17,6 +17,8 @@ import { work } from "./support/env";
 const FIX = path.join(__dirname, "fixtures/resolve-transcript.json");
 const STAND = path.join(__dirname, "../engines/resolve/stand-in");
 const BRIDGE = path.join(__dirname, "../engines/resolve/bridge.py");
+// the work folder's name inside the transcript; each run has its own
+const HOME = "/tmp/edit-proof-out/resolve-engine";
 
 async function film(dir: string) {
   const src = path.join(dir, "a.mp4");
@@ -61,10 +63,11 @@ describe("the Resolve engine", () => {
           pollMs: 1 }).render(t, { base: "/", work: dir, mode: "final" });
         live.kill();
         expect(r.ok).toBe(true);
-        fs.writeFileSync(FIX, JSON.stringify(rec, null, 1));
+        fs.writeFileSync(FIX,
+          JSON.stringify(rec, null, 1).replaceAll(dir, HOME));
       }
       const replay = recordedSession(JSON.parse(fs.readFileSync(FIX,
-        "utf8")) as Call[]);
+        "utf8").replaceAll(HOME, dir)) as Call[]);
       const r = await resolveEngine({ session: replay, pollMs: 1 })
         .render(t, { base: "/", work: dir, mode: "final" });
       if (!r.ok) throw new Error(JSON.stringify(r.refusals));
