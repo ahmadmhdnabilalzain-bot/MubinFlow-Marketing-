@@ -35654,7 +35654,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/form-provision.test.ts"
+    "packages/site-deploy/tests/form-provision.test.ts",
+    "packages/site-deploy/tests/hold-batch.test.ts"
    ]
   },
   {
@@ -35673,11 +35674,12 @@
   },
   {
    "id": "packages/site-deploy/src/form-deploy.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// key store must exist already; their ids are facts. ",
-    "Sending is left"
+    "Sending is left ⏎ // MAIL_SENDING is switched on by hand: ",
+    "an upload must not drop it"
    ],
    "check": "code",
    "evidence": [
@@ -35746,15 +35748,17 @@
   },
   {
    "id": "packages/site-deploy/src/hold.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "/** Says how many are stuck, never what is in them. */"
+    "// D1 takes at most 100 values; the rest are told of next ",
+    "run ⏎ /** Says how many are stuck, never what is in them. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [
     "packages/site-deploy/tests/form-provision.test.ts",
-    "packages/site-deploy/tests/hold.test.ts"
+    "packages/site-deploy/tests/hold-batch.test.ts"
    ]
   },
   {
@@ -35861,6 +35865,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-deploy/tests/hold-batch.test.ts",
     "packages/site-deploy/tests/seal.test.ts"
    ]
   },

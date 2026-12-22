@@ -71,3 +71,10 @@ test("a refused upload creates no table and no job", async () => {
   expect(await deployForm(http, "token", input)).toMatchObject({ ok: false });
   expect(sent).toHaveLength(1);
 });
+
+test("a redeploy keeps settings switched on by hand", async () => {
+  const { http, sent } = fake();
+  await deployForm(http, "token", input);
+  expect((await metadata(sent[0]!)).keep_bindings)
+    .toEqual(["plain_text", "secret_text"]);
+});
