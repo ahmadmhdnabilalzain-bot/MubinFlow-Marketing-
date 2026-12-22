@@ -1503,5 +1503,27 @@
       "on": "2026-12-21",
       "ledger": "4xh"
     }
+  ],
+  "socialLinks": [
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/quotesdone.technologies"
+    },
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/company/quotesdone/"
+    },
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@quotesdone.technologies"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/@quotesdone.technologies"
+    },
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/share/1Bm84ttJGy/"
+    }
   ]
 }

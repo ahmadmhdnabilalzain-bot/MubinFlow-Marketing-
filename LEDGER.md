@@ -4490,3 +4490,9 @@ The owner's words are in
   settings as given (4xg, 4xh), by name, never the value; and the
   judging hold (4oj) and the review hold (4ts) are lifted for the order
   mubinflow-social-1 (4yu) only. Every other order stays held.
+- **4yw** (2026-12-22) Owner, asked whether to keep his two answers on
+  the website order and add his social links to the footer, leaving
+  Facebook out: "Add all socials links". Rule: the footer of
+  mubinflow.ae links all five accounts of the client material
+  (Instagram, LinkedIn, TikTok, YouTube, Facebook), Facebook included
+  (completes 4xi); the two host settings (4yv) stay as they are.

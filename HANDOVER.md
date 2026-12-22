@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4yt).
+2. LEDGER.md, newest entries first (today: 4xe to 4yw).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,10 +25,10 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 03:01Z)
+## Current state (22 December, 03:14Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
-decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
+decisions today: LEDGER 4xy to 4yw. Detailed log of the day:
 docs/history/handover-archive.md (top).
 
 - Own site (order mubinflow-ae-site): the card concept path is live
@@ -41,36 +41,8 @@ docs/history/handover-archive.md (top).
 - SIGNED 22:57Z on that review through the flow's `step` command; the
   picked picture is filed; the client's own Privacy and Terms texts
   (English and Arabic) are filed with `legal`.
-- website-brief v2 made, reviewed and SIGNED 23:59Z (USD 1.77). Its
-  code-filled rows still need: the Marketing screens in proof (the
-  signer bars them until then), "as filed" wording, repeated open items,
-  hand-off dates. W-SITE-DOCS fixes these and adds `firstScreen` to
-  website-copy; then a clean version for the client's approval.
-- measurement-plan v1 was RETURNED at 00:04Z by the account manager (10
-  points, USD 0.86): the code that fills it misses the reviewer's own
-  checklist. The reviewer session of the site documents fixes that
-  source, and checks arabic-brand-sheet and website-copy against their
-  reviewers' checklists before any paid run. A second review needs a
-  lift entry for measurement-plan version 2. The page guard is joined up
-  to 1c1ad1c51; join 7666a6b8a (claude/w-review-site-docs) next.
-- Home page first screen ACCEPTED by the lead at 77161e7f3 (it matches
-  the picked picture; shown to the owner). The sections below it were
-  sent back (flat stacks). W-SITE-BUILD keeps the home page; the other
-  six pages are W-SITE-PAGES (session_01VEtrwk7DZEPeKM8K2biM49,
-  claude/w-site-pages).
-- Joined at 4b5da48ca: page guard and firstScreen, card path 1 to 4 with
-  its review, the app's card path and director sign-off (review of the
-  sign-off still running), lead/fix-review-1, w-accept-reopen.
-- Full tools suite on f42d8b0f5: 45 red. The card path ones are green
-  since; video and caption files fail on tools this machine lacks (to be
-  proven in CI); six real ones are W-CARDS-4's (claude/w-suite-6).
-  Type check: 143 of 143 packages after a test fix.
-- ledger-map stays RED for 4qh (two-day cap): W-DEBT-A
-  (session_01VEtrwje1S3WWQecWDzH2vf) has it built, 6452fb2ac, and closes
-  three holes the lead found. W-DEBT-B
-  (session_01VEtrwmk9pr1C9zyuEixfXp) has the other open rules.
-- W-CARDS-APP proves a client order can walk from the concept to the
-  build with nobody present (stand-ins, PostgreSQL).
+- Earlier steps of the site documents and of the joins (to 01:00Z):
+  docs/history/handover-archive.md, "22 December, early".
 - Real documents signed today: measurement-plan 2 (00:36Z) and
   website-brief 3 (01:06Z, waits for the owner's one approval of all
   four). Next: arabic-brand-sheet, then website-copy (both lifts filed).
@@ -103,9 +75,11 @@ docs/history/handover-archive.md (top).
   the store). W-SITE-DOCS makes the return reach the writer, and adds
   the form's product choice, FAQ, Home sections and free checks. Then:
   review, a lift for version 2 (4yq), run it, the owner's one approval.
-- At 02:39Z the owner wrote "Leave the order as is" to W-SITE-DOCS. The
-  two host settings were already on the order; asked whether they stay
-  and whether the social links go on. No hand edit until answered.
+- The owner sleeps from 03:10Z for some hours: "leave you running. So
+  dont expect me to reply. Keep building and upgrading". Their own
+  approvals (site documents, scripts, pieces) wait for them.
+- 4yw (03:10Z): the owner had all five social links added, Facebook too;
+  they are on the order, and the two host settings stay.
 - Joined branches wait: claude/w-review-debt (merges the hand-edit stamp
   first), claude/w-review-cards-4 11d0e9b78 (seven pages, accepted;
   design fixes and the client-only approval rule to follow),
