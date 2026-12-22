@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { boundedData } from "./marketing-product-ids";
 
 /** The bounds of a survey: data, so that they can change. */
 export const MARKETING_SURVEY_LIMITS = {
@@ -113,7 +114,7 @@ export const MarketingLinkedAccount = z.strictObject({
   client: MarketingClientId,
   kind: MarketingAccountKind,
   platform: marketingData(40),
-  handle: marketingData(120).nullable(),
+  handle: boundedData(120, "id").nullable(),
   address,
   foundOn: address,
   place: z.enum(["header", "footer"]),

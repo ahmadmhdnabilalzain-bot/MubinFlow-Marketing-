@@ -8,6 +8,7 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
   text: text(1, 4000), at: Timestamp });
@@ -45,7 +46,7 @@ const Both = z.strictObject({ en: text(1, 2000), ar: z.string().max(2000) });
 /** One step of a built guide: its words, the picture it needs and the
  * cited help page it comes from. */
 export const MarketingGuideStepDraft = z.strictObject({
-  id: text(1, 60), each: z.literal(true).optional(), text: Both,
+  id: boundedText(1, 60, "id"), each: z.literal(true).optional(), text: Both,
   screen: text(1, 400), source: z.number().int().min(0),
 });
 /** A guide as an agent drafts it. `checked` is set only by the host,
@@ -53,10 +54,10 @@ export const MarketingGuideStepDraft = z.strictObject({
 export const MarketingGuideDraft = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/),
   provider: Both, checked: z.boolean(), read: text(10, 10),
-  sources: z.array(z.strictObject({ url: text(10, 600),
+  sources: z.array(z.strictObject({ url: boundedText(10, MARKETING_URL_CHARS, "url"),
     about: text(1, 200) })).max(12),
   root: Both, steps: z.array(MarketingGuideStepDraft).max(40),
-  nameServers: z.array(text(3, 253)).max(8),
+  nameServers: z.array(boundedText(3, 253, "standard")).max(8),
   /** Built by the tool, not written by hand. */
   built: z.literal(true).optional(),
   /** Its Arabic passed the Arabic gate (LEDGER 4me). */
@@ -68,7 +69,7 @@ export type MarketingGuideDraft = z.infer<typeof MarketingGuideDraft>;
 export const MarketingGuideCheck = z.strictObject({
   round: z.number().int().min(1).max(2), by: text(1, 60),
   passed: z.boolean(),
-  steps: z.array(z.strictObject({ id: text(1, 60), ok: z.boolean(),
+  steps: z.array(z.strictObject({ id: boundedText(1, 60, "id"), ok: z.boolean(),
     note: text(1, 400) })).max(40),
   at: Timestamp,
 });
@@ -83,9 +84,9 @@ export const MARKETING_GUIDE_TASK_STATES = ["drafting", "checked",
 export const MarketingGuideTask = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  provider: text(1, 80), providerId: z.string()
+  provider: boundedText(1, 80, "id"), providerId: z.string()
     .regex(/^[a-z0-9][a-z0-9-]{0,40}$/),
-  domain: text(3, 253),
+  domain: boundedText(3, 253, "standard"),
   state: z.enum(MARKETING_GUIDE_TASK_STATES),
   rounds: z.number().int().min(0).max(2),
   draft: MarketingGuideDraft.optional(),

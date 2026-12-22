@@ -8,6 +8,7 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const ARABIC = /[؀-ۿ]/;
 
@@ -49,7 +50,7 @@ const LEGAL_PATH = /^\/(privacy|terms)/i;
 
 const Page = z.strictObject({
   heading: text(1, 120),
-  path: text(1, 200),
+  path: boundedText(1, MARKETING_PATH_CHARS, "path"),
   purpose: marketingProse(300),
   english: marketingProse(LEGAL_MAX),
   arabic: marketingProse(LEGAL_MAX),
@@ -115,7 +116,7 @@ const LegalChange = z.strictObject({
 });
 
 const Claim = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   claim: text(1, 200),
   type: z.enum(["fact", "number", "comparison", "superlative", "offer",
     "outcome", "testimonial", "price", "health", "finance", "tax"]),

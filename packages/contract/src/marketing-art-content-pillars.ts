@@ -10,6 +10,7 @@ import {
 import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 import { marketingRequireProvisional } from "./marketing-assumed-figures";
+import { boundedText } from "./marketing-bounds";
 
 /** The four stages a content mix is split by. */
 export const MarketingContentStage = z.enum([
@@ -27,7 +28,7 @@ const StageShare = z.strictObject({
 
 const Platform = z.strictObject({
   platform: text(1, 120),
-  job: text(1, 120),
+  job: boundedText(1, 120, "id"),
   languages: z.array(Lang).min(1),
 });
 

@@ -10,6 +10,7 @@ import {
   MarketingMeetingKind, MARKETING_MEETING_IDEA_CHARS,
   MARKETING_MEETING_TEXT_CHARS,
 } from "./marketing-meeting";
+import { boundedText } from "./marketing-bounds";
 
 const Said = z.strictObject({
   round: z.union([z.literal(1), z.literal(2)]),
@@ -35,7 +36,7 @@ const Dissent = z.strictObject({
 /** The body of the notes of an internal meeting, one key per section. */
 export const MarketingMeetingNotesBody = z.strictObject({
   meeting: marketingSection({
-    id: text(1, 40),
+    id: boundedText(1, 40, "id"),
     kind: MarketingMeetingKind,
     chair: MarketingAgentId,
     attendees: z.array(MarketingAgentId).min(2).max(6),

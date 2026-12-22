@@ -6,6 +6,7 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { boundedText } from "./marketing-bounds";
 
 const Verdict = z.enum(["win", "tie", "loss"]);
 
@@ -17,7 +18,7 @@ export const MarketingSiteBar = z.strictObject({
   version: z.number().int().min(1),
   at: Timestamp,
   results: z.array(z.strictObject({
-    id: text(1, 80),
+    id: boundedText(1, 80, "id"),
     status: z.enum(["PASS", "FAIL", "INFO"]),
     evidence: text(0, 600),
   })).max(100),

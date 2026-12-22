@@ -8,14 +8,17 @@
 // template does not have it.
 import { z } from "zod";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
-import { IsoDate, Money, text } from "./primitives";
+import { IsoDate, MARKETING_RUNAWAY_CHARS, Money, text }
+  from "./primitives";
 
 const PROSE = new RegExp("^[^\\u0000-\\u0008\\u000b-\\u001f" +
   "\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$");
 
-/** Markdown text: line feed and tab allowed, other controls not. */
-export function marketingProse(max: number) {
-  return z.string().trim().min(1).max(max).regex(PROSE);
+/** Markdown text: line feed and tab allowed, other controls not.
+ * `aim` is the length to aim for, told and never refused. */
+export function marketingProse(aim: number) {
+  return z.string().trim().min(1).max(MARKETING_RUNAWAY_CHARS)
+    .regex(PROSE).meta({ aim });
 }
 
 /** A percentage from 0 to 100. */

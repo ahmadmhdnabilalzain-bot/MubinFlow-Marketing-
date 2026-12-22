@@ -6,6 +6,7 @@ import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingPlatform } from "./marketing-fields-b4b";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 const count = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 
@@ -93,7 +94,7 @@ export const MarketingPublicPost = z.strictObject({
   shares: count.optional(),
   saves: count.optional(),
   seconds: z.number().min(0).max(86400).optional(),
-  captionData: marketingData(2200).optional(),
+  captionData: boundedData(2200, "platform").optional(),
   mediaAddress: address.optional(),
   readAt: Timestamp,
   source: MarketingPublicSource,

@@ -10,6 +10,7 @@ import {
 import { MarketingAssetType, MarketingRatio } from "./marketing-fields-b4a";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Score = z.number().int().min(0).max(3);
 
@@ -31,7 +32,7 @@ const Beat = z.strictObject({
 });
 
 const Execution = z.strictObject({
-  assetId: text(1, 40),
+  assetId: boundedText(1, 40, "id"),
   channel: text(1, 120),
   type: MarketingAssetType,
   ratio: MarketingRatio,

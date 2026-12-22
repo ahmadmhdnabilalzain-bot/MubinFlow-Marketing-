@@ -8,6 +8,7 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const Sha = z.string().regex(/^[0-9a-f]{64}$/);
 
@@ -25,7 +26,7 @@ export const MarketingJobDelivery = z.strictObject({
   stored: text(1, 300),
   sha256: Sha,
   bytes: z.number().int().min(1),
-  files: z.array(z.strictObject({ path: text(1, 300),
+  files: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS, "path"),
     bytes: z.number().int().min(0) })).min(1).max(5000),
   at: Timestamp,
 });
@@ -37,7 +38,7 @@ export const marketingDeliveryKey = (d:
  * received. Written once. Key: its id. Nothing here is sent by the
  * record itself; a channel sends what is queued. */
 export const MarketingClientMessage = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   jobNumber: MarketingJobNumber.optional(),
   direction: z.enum(["out", "in"]),
@@ -75,7 +76,7 @@ export const MarketingReminder = z.strictObject({
  * its id. `no-host-yet` is raised when a zip is delivered, reminds the
  * client after 30 and 90 days, and closes when a host is connected. */
 export const MarketingFollowUp = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
   kind: z.literal("no-host-yet"),

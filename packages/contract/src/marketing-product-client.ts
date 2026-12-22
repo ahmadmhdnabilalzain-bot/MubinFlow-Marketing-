@@ -17,6 +17,7 @@ import {
 import { MarketingRegulatedAnswer } from "./marketing-product-regulated";
 
 import { marketingClientLine } from "./marketing-client-arabic";
+import { boundedText } from "./marketing-bounds";
 
 /** One line of the gated store in both languages. */
 const both = (id: string) => {
@@ -291,7 +292,7 @@ export const MarketingTermsAcceptance = z.strictObject({
   client: MarketingClientId,
   by: MarketingSigner,
   at: Timestamp,
-  termsVersion: text(1, 40),
+  termsVersion: boundedText(1, 40, "id"),
   wordingHash: MarketingHash,
 }).refine((t) => t.by.role === "client-owner",
   { message: "the client owner accepts", path: ["by", "role"] });

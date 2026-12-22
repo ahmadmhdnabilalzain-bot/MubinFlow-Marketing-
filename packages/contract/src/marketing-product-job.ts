@@ -11,6 +11,7 @@ import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
 import { marketingClientBoth, marketingClientLine }
   from "./marketing-client-arabic";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 /** The rounds of change every order includes, and no more (LEDGER
  * 4qr). A number, never free text; the flow writes it on the job and
@@ -64,7 +65,7 @@ export function marketingJobNumberParse(shown: string):
  * ours files one for an order step (LEDGER 4qp). */
 export const MarketingJobBy = z.strictObject({
   kind: z.enum(["agent", "system", "person", "client"]),
-  id: text(1, 80),
+  id: boundedText(1, 80, "id"),
 });
 export type MarketingJobBy = z.infer<typeof MarketingJobBy>;
 
@@ -129,7 +130,7 @@ export const MarketingJobEvent = z.strictObject({
   kind: MarketingJobEventKind,
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/).optional(),
   /** What it is about: a point, a version, a record. */
-  ref: text(1, 120).optional(),
+  ref: boundedText(1, 120, "id").optional(),
   what: text(1, 300),
 });
 export type MarketingJobEvent = z.infer<typeof MarketingJobEvent>;
@@ -165,13 +166,13 @@ export const MarketingStepRecord = z.strictObject({
   artifact: Step,
   role: text(1, 80),
   kind: z.enum(["make", "review", "sign-off"]),
-  model: text(1, 80),
+  model: boundedText(1, 80, "id"),
   /** The version of the order file the agent read (LEDGER 4kh). */
   orderFileVersion: z.number().int().min(1),
   round: z.number().int().min(1),
   started: Timestamp,
   finished: Timestamp.optional(),
-  files: z.array(text(1, 200)).max(100),
+  files: z.array(boundedText(1, MARKETING_PATH_CHARS, "path")).max(100),
   verdict: z.enum(["approved", "changes-asked", "rejected"]).optional(),
   costUsd: z.number().min(0),
   findings: z.number().int().min(0),
@@ -182,7 +183,7 @@ export const MarketingStepRecord = z.strictObject({
   done: z.boolean(),
   /** The business read the agent worked from (LEDGER 4jz). */
   businessRead: z.strictObject({
-    file: text(1, 200),
+    file: boundedText(1, MARKETING_PATH_CHARS, "path"),
     version: z.number().int().min(1),
     writtenBy: text(1, 80),
     signedBy: text(1, 80),
@@ -194,10 +195,10 @@ export const MarketingStepRecord = z.strictObject({
   /** The media-review file behind a creative judgement (LEDGER 4kc). */
   judgement: z.enum(["route", "picture", "render", "film", "sound",
     "web"]).optional(),
-  reviewFile: text(1, 200).optional(),
+  reviewFile: boundedText(1, MARKETING_PATH_CHARS, "path").optional(),
   /** Every review file of a step in order, the last is `reviewFile`
    * (am-17). */
-  reviewFiles: z.array(text(1, 200)).max(10).optional(),
+  reviewFiles: z.array(boundedText(1, MARKETING_PATH_CHARS, "path")).max(10).optional(),
   /** Patch rounds, and the flag once there are more than two (4it). */
   patches: z.array(z.strictObject({ round: z.number().int().min(1),
     what: text(1, 300) })).max(20).optional(),
@@ -205,9 +206,9 @@ export const MarketingStepRecord = z.strictObject({
   /** Questions sent to the owner, and those refused as a copy or
    * design choice (LEDGER 4ik). */
   ownerQuestions: z.array(z.strictObject({ text: text(1, 300),
-    kind: text(1, 40) })).max(20).optional(),
+    kind: boundedText(1, 40, "id") })).max(20).optional(),
   flaggedQuestions: z.array(z.strictObject({ text: text(1, 300),
-    kind: text(1, 40) })).max(20).optional(),
+    kind: boundedText(1, 40, "id") })).max(20).optional(),
 }).superRefine((r, ctx) => {
   const blocking = r.points.some((p) => p.kind === "blocking"
     && p.status !== "closed");

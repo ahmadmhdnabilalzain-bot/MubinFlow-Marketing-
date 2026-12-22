@@ -12,6 +12,7 @@ import { marketingPromises } from "./marketing-promises";
 import { MarketingCoverageRow, MarketingUnlock } from "./marketing-site-survey";
 import { marketingArtifact } from "./marketing-envelope";
 import type { MarketingArtifactId } from "./marketing-org";
+import { boundedText } from "./marketing-bounds";
 
 export { marketingPromises };
 
@@ -71,7 +72,7 @@ const glanceIssue = (l: z.infer<typeof Looked>) => {
 };
 
 const Finding = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   finding: marketingProse(400),
   evidence: marketingProse(500),
   restsOn: text(1, 160).optional(),
@@ -84,7 +85,7 @@ const Finding = z.strictObject({
 });
 
 const Opportunity = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   action: marketingProse(400),
   because: z.array(text(1, 40)).min(1),
   effect: marketingNoPromise(400),

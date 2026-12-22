@@ -3,10 +3,11 @@ import { IsoDate, text } from "./primitives";
 import { MarketingPercent } from "./marketing-fields";
 import { MarketingParty } from "./marketing-fields-b3";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
+import { boundedText } from "./marketing-bounds";
 
 /** Deliverables, table one: what is delivered, when, in which state. */
 export const MarketingPlanDeliverable = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   deliverable: text(1, 120),
   artifactId: MarketingArtifactId,
   due: IsoDate,
@@ -16,7 +17,7 @@ export const MarketingPlanDeliverable = z.strictObject({
 
 /** Deliverables, table two: who makes it and signs it (null: a dash). */
 export const MarketingPlanDeliverableParty = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   owner: MarketingAgentId,
   signer: MarketingAgentId.nullable(),
 });
@@ -27,7 +28,7 @@ export const MarketingTaskClass = z.enum(["copy", "design", "build",
 
 /** Task schedule, table one: what, who, how long. */
 export const MarketingPlanTask = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   task: text(1, 120),
   owner: MarketingParty,
   days: z.number().min(0),
@@ -36,7 +37,7 @@ export const MarketingPlanTask = z.strictObject({
 
 /** Task schedule, table two: signer, outside party, dates, order. */
 export const MarketingPlanDates = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   signer: MarketingAgentId.nullable(),
   outsideParty: text(1, 120).nullable(),
   start: IsoDate,

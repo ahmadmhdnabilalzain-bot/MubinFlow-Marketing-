@@ -21,6 +21,7 @@ import {
   marketingProfileExcess,
   marketingProfileMissing,
 } from "./marketing-product-media-profile";
+import { boundedText } from "./marketing-bounds";
 
 /** Where a media job stands. */
 export const MarketingMediaJobState = z.enum([
@@ -141,8 +142,8 @@ export const MarketingMediaJob = z.strictObject({
   stepId: MarketingStepId,
   component: text(1, 80),
   kind: MarketingMediaKind,
-  provider: text(1, 60),
-  model: text(1, 80),
+  provider: boundedText(1, 60, "id"),
+  model: boundedText(1, 80, "id"),
   requestSheet: MarketingFileRef,
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,

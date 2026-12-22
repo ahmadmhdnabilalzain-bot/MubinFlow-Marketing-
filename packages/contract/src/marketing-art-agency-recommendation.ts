@@ -16,6 +16,7 @@ import {
 } from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
+import { boundedText } from "./marketing-bounds";
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
@@ -56,7 +57,7 @@ const Point = z.strictObject({
 const Today = z.enum(["yes", "after-connection", "not-yet"]);
 
 const Action = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   window: z.enum(["days-1-30", "days-31-60", "days-61-90"]),
   action: marketingNoPromise(400),
   discipline: MarketingDiscipline,
@@ -97,7 +98,7 @@ const Piece = z.strictObject({
 // A service sold apart from content, with its own price for the period.
 const Service = z.strictObject({
   service: MarketingWorkService,
-  workId: text(1, 40),
+  workId: boundedText(1, 40, "id"),
   name: text(1, 80),
   priceForPeriod: Money,
 });

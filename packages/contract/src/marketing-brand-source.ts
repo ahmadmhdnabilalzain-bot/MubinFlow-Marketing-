@@ -5,6 +5,7 @@
 // The signed intake carries one field, `brandSource`.
 import { z } from "zod";
 import { text } from "./primitives";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 /** Where a piece of the brand was taken from. */
 export const MARKETING_BRAND_FROM = ["client-upload", "current-site"] as
@@ -93,7 +94,7 @@ export function marketingBrandSourceProblems(source: unknown,
 export const MarketingBrandKept = z.strictObject({
   logo: text(1, 200),
   /** Every kept logo file, `logo` (the primary) first. */
-  files: z.array(text(1, 200)).min(1).max(8).optional(),
+  files: z.array(boundedText(1, MARKETING_PATH_CHARS, "path")).min(1).max(8).optional(),
   colours: z.array(Hex).min(1).max(8),
 });
 export type MarketingBrandKept = z.infer<typeof MarketingBrandKept>;

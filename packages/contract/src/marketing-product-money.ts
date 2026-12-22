@@ -7,6 +7,7 @@ import {
   MarketingContentKind,
   MarketingUsdMicros,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The two budgets of a period: separate, and with no total. */
 export const MarketingBudgets = z.strictObject({
@@ -112,7 +113,7 @@ export type MarketingWorkService = z.infer<typeof MarketingWorkService>;
  * interfaces' cost, in the same parts. A cost only: it sets no price
  * (4ml). */
 const WorkRow = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   service: MarketingWorkService,
   /** What a client reads: plain, with no model, provider or tool. */
   name: text(1, 80),

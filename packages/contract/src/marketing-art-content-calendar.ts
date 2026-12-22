@@ -27,6 +27,7 @@ import {
   checkHookLanguage,
   requireBuiltFrom,
 } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Cadence = z.strictObject({
   platform: MarketingPlatform,
@@ -176,7 +177,7 @@ const Message = z.strictObject({
 
 const Approval = z.strictObject({
   id: MarketingPostId,
-  assetIds: z.array(text(1, 80)).min(1),
+  assetIds: z.array(boundedText(1, 80, "id")).min(1),
   publishStatus: z.enum(["planned", "brief-sent", "in-design", "in-copy",
     "final", "scheduled", "published", "pulled"]),
   clientApproval: text(1, 120),
@@ -184,7 +185,7 @@ const Approval = z.strictObject({
 
 const Reserve = marketingSection({
   reservePosts: marketingTable(z.strictObject({
-    id: text(1, 40),
+    id: boundedText(1, 40, "id"),
     description: text(1, 200),
     case: MarketingShortCase,
   }), { min: 2 }),

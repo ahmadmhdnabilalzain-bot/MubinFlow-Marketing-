@@ -21,6 +21,7 @@ import {
   MarketingPlatformId,
   MarketingSigner,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The types of payload an action may carry. */
 export const MarketingActionPayloadType = z.enum([
@@ -64,9 +65,9 @@ export const MarketingActionState = z.enum([
 /** What an action acts on, by id: a calendar slot, a campaign, a
  * reply class or a piece. */
 export const MarketingActionItem = z.discriminatedUnion("type", [
-  z.strictObject({ type: z.literal("calendar-slot"), id: text(1, 120) }),
+  z.strictObject({ type: z.literal("calendar-slot"), id: boundedText(1, 120, "id") }),
   z.strictObject({ type: z.literal("campaign"), id: MarketingId }),
-  z.strictObject({ type: z.literal("reply-class"), id: text(1, 120) }),
+  z.strictObject({ type: z.literal("reply-class"), id: boundedText(1, 120, "id") }),
   z.strictObject({ type: z.literal("piece"), id: MarketingId }),
 ]);
 
@@ -142,7 +143,7 @@ export const MarketingAction = z.strictObject({
   carriesArabic: z.boolean().optional(),
   amount: Money.optional(),
   dueAt: Timestamp,
-  idempotencyKey: text(8, 120),
+  idempotencyKey: boundedText(8, 120, "id"),
   allowedBy: MarketingAllowedBy,
   state: MarketingActionState,
   attempts: z.number().int().min(0),

@@ -10,13 +10,14 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId } from "./marketing-org";
 import { MarketingPointId, MarketingPointKind } from "./marketing-points";
+import { MARKETING_PATH_CHARS, MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
 
 const Round = marketingSection({
   round: z.number().int().min(1),
-  stagingUrl: text(1, 300),
-  buildReference: z.strictObject({ ref: text(1, 120), date: IsoDate }),
+  stagingUrl: boundedText(1, MARKETING_URL_CHARS, "url"),
+  buildReference: z.strictObject({ ref: boundedText(1, 120, "id"), date: IsoDate }),
   pages: marketingTable(z.strictObject({
-    path: text(1, 120),
+    path: boundedText(1, MARKETING_PATH_CHARS, "path"),
     lang: Lang,
     dir: z.enum(["ltr", "rtl"]),
     state: z.enum(["new", "changed", "unchanged"]),

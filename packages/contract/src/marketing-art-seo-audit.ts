@@ -10,6 +10,7 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingStrand, marketingHasEveryStrand } from "./marketing-strands";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const Rating = z.enum(["red", "amber", "green"]);
 const Line = z.strictObject({ rating: Rating, reason: text(1, 400) });
@@ -111,7 +112,7 @@ const Appendix = marketingSection({
     maxUrls: z.number().int().min(1),
   }),
   exportsSaved: marketingTable(z.strictObject({
-    file: text(1, 120),
+    file: boundedText(1, MARKETING_PATH_CHARS, "path"),
     date: IsoDate,
   }), { min: 1 }),
   sourcesCited: z.array(z.string().regex(/^S\d+$/)),

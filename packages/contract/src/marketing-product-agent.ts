@@ -11,6 +11,7 @@ import {
   MarketingUsdMicros,
   marketingData,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The job a task is billed to: a client job, or an internal job
  * `INT-<name>` of the agency's own work (LEDGER 4la). */
@@ -74,7 +75,7 @@ export const MarketingAgentRun = z.strictObject({
   jobNumber: MarketingJobNumber.optional(),
   task: MarketingId,
   agent: MarketingAgentId,
-  model: text(1, 80),
+  model: boundedText(1, 80, "id"),
   state: z.enum(["running", "done", "failed", "cancelled"]),
   usage: z.strictObject({
     inputTokens: z.number().int().min(0),

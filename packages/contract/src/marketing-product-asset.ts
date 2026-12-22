@@ -5,18 +5,12 @@ import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingAgentId } from "./marketing-org";
-import {
-  MarketingClientId,
-  MarketingFileRef,
-  MarketingHash,
-  MarketingMediaKind,
-  MarketingPlatformId,
-  marketingData,
-} from "./marketing-product-ids";
+import { MarketingClientId, MarketingFileRef, MarketingHash, MarketingMediaKind, MarketingPlatformId } from "./marketing-product-ids";
 import {
   MarketingOutputProfile,
   marketingProfileExcess,
 } from "./marketing-product-media-profile";
+import { boundedData } from "./marketing-product-ids";
 
 /** Where an asset stands. */
 export const MarketingAssetState = z.enum([
@@ -28,7 +22,7 @@ const Destination = z.strictObject({
   placement: text(1, 80),
   file: MarketingFileRef,
   profile: MarketingOutputProfile,
-  platformPostId: marketingData(200).optional(),
+  platformPostId: boundedData(200, "id").optional(),
   publishedOn: IsoDate.optional(),
 });
 

@@ -4,12 +4,13 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import { MarketingPlatform } from "./marketing-fields-b4b";
+import { boundedText } from "./marketing-bounds";
 
 const Iso = z.iso.datetime({ offset: true });
 
 /** One asset of a slot: a picture, film or carousel card. */
 export const MarketingPrepublishAsset = z.strictObject({
-  id: text(1, 80),
+  id: boundedText(1, 80, "id"),
   kind: z.enum(["picture", "film", "audio"]),
   altText: z.string().max(1000).optional(),
 });
@@ -19,15 +20,15 @@ export const MarketingPrepublishMark = z.strictObject({
   recordedAt: Iso,
   by: text(1, 80),
   /** A hash of the piece as it was checked; a later edit voids it. */
-  contentHash: text(8, 128),
+  contentHash: boundedText(8, 128, "id"),
 });
 
 /** One slot offered for release. */
 export const MarketingPrepublishSlot = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   platform: MarketingPlatform,
   dueAt: Iso,
-  contentHash: text(8, 128),
+  contentHash: boundedText(8, 128, "id"),
   aiMade: z.boolean(),
   /** Whether the platform's own AI label is set on the post. */
   aiLabelSet: z.boolean(),

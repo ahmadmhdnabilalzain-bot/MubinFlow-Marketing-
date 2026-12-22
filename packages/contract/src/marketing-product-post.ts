@@ -3,13 +3,8 @@ import { z } from "zod";
 import { Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingRef, marketingProse } from "./marketing-fields";
-import {
-  MarketingClientId,
-  MarketingContentKind,
-  MarketingFileRef,
-  MarketingPlatformId,
-  marketingData,
-} from "./marketing-product-ids";
+import { MarketingClientId, MarketingContentKind, MarketingFileRef, MarketingPlatformId } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 /** Where a post stands. */
 export const MarketingPostState = z.enum([
@@ -44,7 +39,7 @@ export const MarketingPost = z.strictObject({
   words: marketingProse(5000).optional(),
   dueAt: Timestamp,
   state: MarketingPostState,
-  platformPostId: marketingData(200).optional(),
+  platformPostId: boundedData(200, "id").optional(),
   /** When it went public, set at publish: figures are read from it. */
   publishedAt: Timestamp.optional(),
   platformFields: PlatformFields,

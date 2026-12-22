@@ -7,6 +7,7 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 export const MarketingAssetOrigin = z.enum(["made", "client-supplied",
   "our-font"]);
@@ -16,7 +17,7 @@ export const MarketingAssetRecord = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
   /** The asset's path in the site, e.g. assets/hero.png. */
-  path: text(1, 300),
+  path: boundedText(1, MARKETING_PATH_CHARS, "path"),
   origin: MarketingAssetOrigin,
   /** made: the model that rendered it and the route it went through
    * (the generation loop's record names both). */

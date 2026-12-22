@@ -14,6 +14,7 @@ import {
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
+import { boundedData } from "./marketing-product-ids";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
@@ -51,7 +52,7 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp });
 
 /** A fact of the client's own site, from the survey. */
 export const MarketingSiteFinding = z.strictObject({
-  id: marketingData(40), fact: marketingData(400) });
+  id: boundedData(40, "id"), fact: marketingData(400) });
 export type MarketingSiteFinding = z.infer<typeof MarketingSiteFinding>;
 
 /** What the survey of the client's own site gave, kept short. */
@@ -71,7 +72,7 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
      * `unknown` when it did not look or had only an og:image. */
     logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     /** The address of the logo found, the site copy for the brand. */
-    logoUrl: marketingData(400).optional(),
+    logoUrl: boundedData(400, "url").optional(),
     findings: z.array(MarketingSiteFinding) }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
@@ -86,7 +87,7 @@ export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */
 export const MarketingIntakeUpload = z.strictObject({
-  name: marketingData(120), ref: marketingData(200),
+  name: marketingData(120), ref: boundedData(200, "id"),
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
@@ -149,11 +150,11 @@ export const MarketingIntakeChatState = z.strictObject({
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),
   /** The file of the signed intake, once handed over. */
-  signedRef: marketingData(200).optional(),
+  signedRef: boundedData(200, "id").optional(),
   /** Each time the client changed the list after confirming: when,
    * why, and the signed intake file it superseded (kept, not deleted). */
   reopenings: z.array(z.strictObject({ at: Timestamp,
-    reason: marketingData(500), supersededRef: marketingData(200)
+    reason: marketingData(500), supersededRef: boundedData(200, "id")
       .optional() })).max(20).optional(),
   startedAt: Timestamp,
 });

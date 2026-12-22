@@ -7,21 +7,22 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Voice = z.strictObject({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   language: Lang,
-  voiceRef: text(1, 160),
+  voiceRef: boundedText(1, 160, "id"),
   note: marketingProse(300),
 });
 
 const Effect = z.strictObject({
   at: z.number().min(0),
   what: text(1, 160),
-  ref: text(1, 160),
+  ref: boundedText(1, 160, "id"),
 });
 
-const Stem = z.strictObject({ name: text(1, 60), ref: text(1, 160) });
+const Stem = z.strictObject({ name: text(1, 60), ref: boundedText(1, 160, "id") });
 
 /** How far a mix may sit from the platform's loudness target, in LU. */
 export const MARKETING_LOUDNESS_TOLERANCE = 1.5;
@@ -38,7 +39,7 @@ export const MarketingSoundPassBody = z.strictObject({
   voice: marketingTable(Voice, { min: 1 }),
   effects: marketingTable(Effect),
   music: marketingSection({
-    trackRef: text(1, 160),
+    trackRef: boundedText(1, 160, "id"),
     licence: text(1, 200),
     note: marketingProse(300),
   }),

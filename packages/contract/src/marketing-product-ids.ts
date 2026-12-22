@@ -2,8 +2,11 @@
 // product. Money charged to a client is `Money` (AED); a provider's
 // cost is `MarketingUsdMicros`; a secret is never held, only a ref.
 import { z } from "zod";
-import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { IsoDate, MARKETING_RUNAWAY_CHARS, Money, Timestamp, text }
+  from "./primitives";
+import type { MarketingBound } from "./marketing-bounds";
 import { MarketingId } from "./marketing-id";
+import { boundedText } from "./marketing-bounds";
 
 /** The twelve kinds of content a client may tick. */
 export const MarketingContentKind = z.enum([
@@ -105,7 +108,7 @@ export const MarketingPositiveMoney = Money.refine(
 
 /** A signed-in person with the role they hold. */
 export const MarketingSigner = z.strictObject({
-  userId: text(1, 80),
+  userId: boundedText(1, 80, "id"),
   name: text(1, 80),
   role: MarketingRole,
 });
@@ -115,8 +118,15 @@ const DATA = new RegExp("^[^\\u0000-\\u0008\\u000b-\\u001f" +
   "\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$");
 
 /** Text from outside. Use only for fields whose name ends `Data`. */
-export function marketingData(max: number, min = 1) {
-  return z.string().trim().min(min).max(max).regex(DATA);
+export function marketingData(aim: number, min = 1) {
+  return z.string().trim().min(min).max(MARKETING_RUNAWAY_CHARS)
+    .regex(DATA).meta({ aim });
+}
+
+/** Outside text with a real maximum (see marketing-bounds). */
+export function boundedData(max: number, why: MarketingBound, min = 1) {
+  return z.string().trim().min(min).max(max).regex(DATA)
+    .meta({ bound: why });
 }
 
 /** The same amount: compares two `Money` strings by cents. */

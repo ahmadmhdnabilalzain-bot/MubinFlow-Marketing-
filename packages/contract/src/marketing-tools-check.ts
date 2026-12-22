@@ -7,6 +7,7 @@ import { z } from "zod";
 import { MarketingClientId, MarketingFileRef, marketingData }
   from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { boundedData } from "./marketing-product-ids";
 
 /** The eight widths of never-list item L8, narrow to wide. */
 export const MARKETING_SITE_WIDTHS = [320, 375, 414, 768, 1024, 1280,
@@ -102,7 +103,7 @@ export const MarketingCheckNeverId = z.string().regex(/^[LSIMCTD][0-9]{1,2}$/);
 /** One check: its verdict, the evidence and the never-list items it
  * serves. INFO never fails a page. */
 export const MarketingSiteCheck = z.strictObject({
-  id: marketingData(40),
+  id: boundedData(40, "id"),
   status: z.enum(["PASS", "FAIL", "INFO"]),
   evidence: marketingData(600, 0),
   never: z.array(MarketingCheckNeverId).max(6),

@@ -17,6 +17,7 @@ import {
   checkHookLanguage,
   requireBuiltFrom,
 } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const CopyUtm = z.strictObject({
   source: text(1, 60),
@@ -31,7 +32,7 @@ const Name = z.strictObject({
 });
 
 const Brief = marketingSection({
-  job: text(1, 200),
+  job: boundedText(1, 200, "id"),
   reader: marketingProse(500),
   awarenessStage: marketingSection({
     stage: z.enum(["unaware", "problem", "solution", "product",
@@ -71,7 +72,7 @@ const ArabicRoute = marketingSection({
 
 const Block = z.strictObject({
   heading: text(1, 120),
-  assetId: text(1, 80),
+  assetId: boundedText(1, 80, "id"),
   placement: marketingProse(800),
   language: MarketingLanguageChoice,
   headline: marketingTable(Words, { min: 1 }),
@@ -83,11 +84,11 @@ const Block = z.strictObject({
   }),
   formText: marketingOrNotApplicable(marketingProse(800)),
   titleAndDescription: marketingOrNotApplicable(marketingProse(800)),
-  variant: z.strictObject({ id: text(1, 60), variable: text(1, 200) }),
+  variant: z.strictObject({ id: boundedText(1, 60, "id"), variable: text(1, 200) }),
 });
 
 const Claim = z.strictObject({
-  id: text(1, 40).optional(),
+  id: boundedText(1, 40, "id").optional(),
   claim: text(1, 200),
   type: z.enum(["fact", "number", "comparison", "superlative", "offer",
     "outcome", "testimonial", "price", "health", "finance", "tax"]),

@@ -9,11 +9,12 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const PerShot = z.strictObject({
   shot: text(1, 40),
   correction: marketingProse(300),
-  gradeRef: text(1, 160),
+  gradeRef: boundedText(1, 160, "id"),
 });
 
 const Issue = z.strictObject({
@@ -28,7 +29,7 @@ export const MarketingGradePassBody = z.strictObject({
   perShot: marketingTable(PerShot, { min: 1 }),
   skin: marketingProse(400),
   consistency: marketingSection({
-    sheetRef: text(1, 160),
+    sheetRef: boundedText(1, 160, "id"),
     result: marketingProse(400),
   }),
   openIssues: marketingOrNotApplicable(marketingTable(Issue, { min: 1 })),

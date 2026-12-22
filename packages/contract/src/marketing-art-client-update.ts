@@ -11,11 +11,12 @@ import {
 } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const Decision = z.strictObject({
   what: text(1, 400),
   decidedBy: MarketingPerson,
-  file: marketingKnown(text(1, 200)),
+  file: marketingKnown(boundedText(1, MARKETING_PATH_CHARS, "path")),
   date: IsoDate,
 });
 

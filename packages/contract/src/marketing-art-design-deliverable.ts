@@ -15,13 +15,14 @@ import {
   MarketingCasePointer,
   checkBuiltFrom,
 } from "./marketing-attention-case";
+import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 const REQUIRED_REFS = ["creative-brief", "creative-direction",
   "brand-guidelines"];
 
 const File = z.strictObject({
-  assetId: text(1, 60),
-  fileName: text(1, 120),
+  assetId: boundedText(1, 60, "id"),
+  fileName: boundedText(1, MARKETING_PATH_CHARS, "path"),
   mediaType: z.enum(["image", "carousel", "video", "thumbnail", "layout",
     "document"]),
   ratioSize: text(1, 80),
@@ -58,7 +59,7 @@ const Assets = marketingSection({
 const Variation = marketingSection({
   hypothesis: marketingProse(600),
   variants: marketingTable(z.strictObject({
-    creativeId: text(1, 60),
+    creativeId: boundedText(1, 60, "id"),
     variable: text(1, 120),
     value: text(1, 200),
   }), { min: 1 }),
@@ -73,7 +74,7 @@ const Spec = marketingSection({
   type: marketingProse(800),
   colour: marketingSection({
     swatches: marketingTable(z.strictObject({
-      token: text(1, 60),
+      token: boundedText(1, 60, "id"),
       hex: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
     }), { min: 1 }),
     pairs: marketingTable(z.strictObject({
@@ -104,7 +105,7 @@ const AiLog = z.strictObject({
   date: IsoDate,
   prompt: marketingProse(1500),
   settings: text(1, 300),
-  referenceIds: z.array(text(1, 120)),
+  referenceIds: z.array(boundedText(1, 120, "id")),
   edits: marketingProse(600),
   disclosureLabels: z.array(text(1, 120)),
   contentCredentialsKept: z.boolean(),
@@ -127,7 +128,7 @@ const Checks = marketingSection({
   claimsCleared: marketingProse(600),
   specPagesRead: marketingSection({
     platformSpecs: marketingTable(z.strictObject({
-      file: text(1, 200),
+      file: boundedText(1, MARKETING_PATH_CHARS, "path"),
       date: IsoDate,
     })),
     livePages: marketingOrNotApplicable(marketingTable(z.strictObject({

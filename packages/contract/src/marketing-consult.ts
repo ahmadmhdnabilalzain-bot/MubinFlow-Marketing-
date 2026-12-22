@@ -6,6 +6,7 @@ import { Timestamp, text } from "./primitives";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import { MarketingClientId } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** What a consult may hold: the most characters and options. */
 export const MARKETING_CONSULT_LIMITS = {
@@ -47,7 +48,7 @@ export type MarketingConsultAnswerInput =
 /** The record of a consult, kept from the question to the answer.
  * Key: its id. */
 export const MarketingConsult = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   asker: MarketingAgentId,
   to: MarketingAgentId,
@@ -58,7 +59,7 @@ export const MarketingConsult = z.strictObject({
   options: z.array(text(1, L.option)).max(L.options).optional(),
   ref: MarketingRef.optional(),
   /** The job the colleague's task is booked under, as text. */
-  jobRef: text(1, 120).optional(),
+  jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered"]),
   answer: text(1, L.answer).optional(),
   choice: z.number().int().min(0).max(L.options - 1).optional(),

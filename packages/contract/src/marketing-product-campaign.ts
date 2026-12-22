@@ -4,13 +4,8 @@ import { z } from "zod";
 import { Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
-import {
-  MarketingClientId,
-  MarketingAdPlatformId,
-  MarketingFileRef,
-  MarketingPlatformId,
-  marketingData,
-} from "./marketing-product-ids";
+import { MarketingClientId, MarketingAdPlatformId, MarketingFileRef, MarketingPlatformId } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 const Targeting = z.strictObject({
   locations: z.array(text(1, 120)).min(1),
@@ -106,7 +101,7 @@ export const MarketingPlatformCampaign = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   platform: MarketingAdPlatformId,
-  platformCampaignIdData: marketingData(200),
+  platformCampaignIdData: boundedData(200, "id"),
   spec: MarketingId,
   total: Money,
   totalEnforced: z.boolean(),

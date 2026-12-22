@@ -15,6 +15,8 @@ import { MarketingFloorSector } from "./marketing-floor";
 import {
   MarketingCouncilFamily, MarketingCouncilRework, MarketingCouncilScope,
 } from "./marketing-council-family";
+import { MARKETING_PATH_CHARS } from "./marketing-bounds";
+import { boundedData } from "./marketing-product-ids";
 
 /** At least three members sit, on at least two different models (4nb:
  * every seat is Claude, so the second opinion is another model). */
@@ -55,8 +57,8 @@ export type MarketingCouncilPhase = z.infer<typeof MarketingCouncilPhase>;
 export const MarketingCouncilCore = z.strictObject({
   hash: z.string().regex(/^[a-f0-9]{64}$/),
   text: marketingData(120_000),
-  files: z.array(marketingData(200)).min(1),
-  sections: z.array(z.strictObject({ file: marketingData(200),
+  files: z.array(boundedData(MARKETING_PATH_CHARS, "path")).min(1),
+  sections: z.array(z.strictObject({ file: boundedData(MARKETING_PATH_CHARS, "path"),
     heading: marketingData(120) })),
   ruleIds: z.array(z.string().regex(/^[A-Z]\d{1,2}$/)).min(1),
 });
@@ -74,11 +76,11 @@ export const MarketingCouncilFloor = z.strictObject({
   sites: z.array(z.strictObject({ name: marketingData(80),
     url: z.url() })).min(1),
   criteria: z.strictObject({ status: z.enum(["pending", "written"]),
-    files: z.array(marketingData(200)) }),
+    files: z.array(boundedData(MARKETING_PATH_CHARS, "path")) }),
   /** The guidelines the makers follow and the gate checks (LEDGER 4mj):
    * the general ones and the sector's own, one plain sentence each. */
   guidelines: z.strictObject({ status: z.enum(["pending", "written"]),
-    items: z.array(z.strictObject({ id: marketingData(60),
+    items: z.array(z.strictObject({ id: boundedData(60, "id"),
       sentence: marketingData(260), check: marketingData(20) })).max(200),
   }).default({ status: "pending", items: [] }),
 }).superRefine((f, ctx) => {
@@ -118,7 +120,7 @@ export const MarketingCouncilInput = z.strictObject({
    * client had none, what the logo job delivered. */
   brandSource: MarketingBrandSource,
   logoJob: z.strictObject({ delivered: z.boolean(), approved: z.boolean(),
-    file: marketingData(200).optional(),
+    file: boundedData(MARKETING_PATH_CHARS, "path").optional(),
     colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).max(8).optional(),
   }).optional(),
   /** What the signed brief records of the products (its stock record
@@ -170,7 +172,7 @@ export const MarketingCouncilConceptBody = z.strictObject({
   productAndWork: marketingData(400), motion: marketingData(400),
   statement: z.string().regex(/^S\d{1,2}$/),
   shows: z.enum(["product", "output", "none"]),
-  screenIds: z.array(marketingData(80)).max(6),
+  screenIds: z.array(boundedData(80, "id")).max(6),
   sampleLabelled: z.boolean(),
   pagePicturePrompt: marketingData(1500),
   /** The recorded logo file the concept carries (LEDGER 4lu). */
@@ -243,12 +245,12 @@ export type MarketingCouncilRepair = z.infer<typeof MarketingCouncilRepair>;
 
 /** A member as it sat: its vendor, its model, its time and cost. */
 export const MarketingCouncilSeat = z.strictObject({
-  id: Slug, vendor: marketingData(40), model: marketingData(80),
+  id: Slug, vendor: boundedData(40, "id"), model: marketingData(80),
   ms: z.number().int().min(0), costUsd: z.number().min(0),
   /** The core hash the member carried (said back to the council) and,
    * for a member that reads packs, the pack files it read. */
   core: z.strictObject({ hash: z.string(), readsPacks: z.boolean(),
-    filesRead: z.array(marketingData(200)) }).optional(),
+    filesRead: z.array(boundedData(MARKETING_PATH_CHARS, "path")) }).optional(),
   /** The item ids the member cited in the concepts it drafted. */
   cited: z.array(marketingData(8)),
   failures: z.array(z.strictObject({ phase: MarketingCouncilPhase,
@@ -260,14 +262,14 @@ const Ms = z.number().int().min(0);
 
 /** The whole council, accepted or refused. */
 export const MarketingCouncilRun = z.strictObject({
-  job: marketingData(40),
+  job: boundedData(40, "id"),
   status: z.enum(["accepted", "refused"]),
   refusedWhy: Para.optional(),
   coreHash: z.string().regex(/^[a-f0-9]{64}$/),
   seats: z.array(MarketingCouncilSeat),
   notes: z.array(MarketingCouncilNote),
   drafts: z.array(MarketingCouncilDraft),
-  dropped: z.array(z.strictObject({ id: marketingData(60),
+  dropped: z.array(z.strictObject({ id: boundedData(60, "id"),
     drafter: Slug, why: Para })),
   reviews: z.array(MarketingCouncilReview),
   picks: z.array(MarketingCouncilPick),

@@ -13,6 +13,7 @@ import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingFloorSector } from "./marketing-floor";
 import { marketingVerdictCounts } from "./marketing-verdict-void";
 import margin from "../../../org/floor-margin.json";
+import { boundedText } from "./marketing-bounds";
 
 /** The ten points of the floor (LEDGER 4mi), in the owner's order:
  * type, colour, layout and grid, navigation and menus (desktop, phone,
@@ -206,7 +207,7 @@ const shape = {
   /** The sector's guidelines, each met or not met (LEDGER 4mj). Empty
    * only where none are written yet. Any not met sends the work back
    * like a low score: the outcome follows from the falls and these. */
-  guidelines: z.array(z.strictObject({ id: text(1, 40), met: z.boolean(),
+  guidelines: z.array(z.strictObject({ id: boundedText(1, 40, "id"), met: z.boolean(),
     note: text(1, 300).optional() })).max(60),
   /** Where ours is the picture of a concept (LEDGER 4qh): the judge's
    * mark on whether it shows the concept's layout, section order,

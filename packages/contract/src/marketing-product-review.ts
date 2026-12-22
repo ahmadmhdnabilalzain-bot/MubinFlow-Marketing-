@@ -12,6 +12,8 @@ import {
   MarketingSigner,
   marketingData,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
+import { boundedData } from "./marketing-product-ids";
 
 const ARABIC = /[؀-ۿ]/;
 const arabicTerm = text(1, 120).refine((v) => ARABIC.test(v),
@@ -88,7 +90,7 @@ export type MarketingRegulatedSectors =
   z.infer<typeof MarketingRegulatedSectors>;
 
 const ClientUser = z.strictObject({
-  userId: text(1, 80),
+  userId: boundedText(1, 80, "id"),
   role: MarketingRole.refine((r) => r !== "operator",
     { message: "a client's user is not the operator" }),
 });
@@ -152,7 +154,7 @@ export const MarketingPieceTexts = z.strictObject({
   client: MarketingClientId,
   piece: MarketingId,
   version: z.number().int().min(1),
-  captionData: marketingData(2200).optional(),
+  captionData: boundedData(2200, "platform").optional(),
   speechScriptData: marketingData(5000).optional(),
   onScreenData: z.array(marketingData(300)).max(50),
   at: Timestamp,

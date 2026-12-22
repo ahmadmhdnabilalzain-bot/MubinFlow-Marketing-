@@ -7,6 +7,7 @@
 // shape and the gates that need no judgement (LEDGER 4le, 4lc).
 import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
+import { boundedData } from "./marketing-product-ids";
 
 /** The ten points of the floor (LEDGER 4mi). */
 export const MARKETING_FLOOR_POINTS = [
@@ -124,9 +125,9 @@ export const MarketingFloorGuidelines = z.strictObject({
   version: z.literal(1),
   studyHash: z.string().regex(/^[a-f0-9]{64}$/),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  writer: z.strictObject({ vendor: marketingData(40),
+  writer: z.strictObject({ vendor: boundedData(40, "id"),
     model: marketingData(80) }),
-  checker: z.strictObject({ vendor: marketingData(40),
+  checker: z.strictObject({ vendor: boundedData(40, "id"),
     model: marketingData(80) }),
   rounds: z.number().int().min(0).max(MARKETING_FLOOR_ROUNDS_BACK_MAX),
   sites: z.array(MarketingFloorStudySite).min(2).max(400),

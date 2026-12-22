@@ -9,6 +9,7 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
+import { boundedText } from "./marketing-bounds";
 
 const Grade = z.enum(["measured", "benchmarked", "inferred", "assumed"]);
 const Scenario = z.enum(["pessimistic", "base", "optimistic"]);
@@ -106,7 +107,7 @@ export const MarketingStrategyJourney = marketingSection({
   weakestStep: marketingProse(600),
   channels: marketingTable(z.strictObject({
     channel: text(1, 120),
-    job: text(1, 80),
+    job: boundedText(1, 80, "id"),
     segment: text(1, 120),
     message: text(1, 120),
     kpi: text(1, 80),

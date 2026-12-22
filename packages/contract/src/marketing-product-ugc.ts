@@ -10,6 +10,7 @@ import {
   MarketingClientId, MarketingPositiveMoney, MarketingSigner,
   marketingData,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** `open`: held, no creator yet. `accepted`: a creator holds it and
  * the payment is taken. `reopened`: the creator went quiet; open to the
@@ -20,8 +21,8 @@ export type MarketingUgcState = z.infer<typeof MarketingUgcState>;
 
 const Hold = z.strictObject({
   /** The provider's own reference for the hold. */
-  providerRef: text(1, 120),
-  idempotencyKey: text(8, 120),
+  providerRef: boundedText(1, 120, "id"),
+  idempotencyKey: boundedText(8, 120, "id"),
   heldAt: Timestamp,
   /** The last day the provider keeps the hold. */
   holdEnds: Timestamp,

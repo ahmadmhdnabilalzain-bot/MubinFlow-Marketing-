@@ -12,6 +12,7 @@ import { marketingProse } from "./marketing-fields";
 import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import { marketingConceptBrandProblems } from "./marketing-brand-source";
 import type { MarketingBrandKept } from "./marketing-brand-source";
+import { boundedText } from "./marketing-bounds";
 
 /** Five approved concepts for the landing page (LEDGER 4ku). */
 export const MARKETING_CONCEPT_COUNT = 5;
@@ -105,7 +106,7 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   lookFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
   suite: Suite,
   productAndWork: text(1, 400),
-  screenIds: z.array(text(1, 80)).max(6),
+  screenIds: z.array(boundedText(1, 80, "id")).max(6),
   /** Recorded only: no floor at the idea stage (LEDGER 4ll, 4lm). */
   shows: z.enum(MARKETING_PRODUCT_SHOWS).optional(),
   motion: text(1, 400),
@@ -316,9 +317,9 @@ export const MarketingOwnerGo = z.strictObject({
    * preview image, the concept's own fingerprint and the last image
    * prompt, as the reference of every later step. */
   previews: z.array(z.strictObject({ concept: MarketingStepId,
-    image: text(1, 200), fingerprint: text(1, 40),
+    image: text(1, 200), fingerprint: boundedText(1, 40, "id"),
     prompt: text(1, 4000) })).optional(),
-  fingerprint: text(1, 40),
+  fingerprint: boundedText(1, 40, "id"),
   by: z.strictObject({ name: text(1, 80), role: z.literal("owner") }),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });

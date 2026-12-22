@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { boundedData } from "./marketing-product-ids";
 
 /** Every service that has an order conversation: the one a client may
  * order, those listed as coming at sign-up, and the social and paid
@@ -108,7 +109,7 @@ const Source = z.union([marketingData(200),
 
 /** One question of a set. */
 export const MarketingIntakeQuestion = z.strictObject({
-  id: marketingData(40),
+  id: boundedData(40, "id"),
   field: marketingData(40).optional(),
   records: z.enum(MARKETING_INTAKE_RECORDS).optional(),
   required: z.boolean(), askLast: z.boolean().optional(),
@@ -135,7 +136,7 @@ export const MarketingIntakeSet = z.strictObject({
     questions: z.array(MarketingIntakeQuestion).min(1) })).length(5),
   guardrails: z.strictObject({
     /** Offered when the client names no reference sites. */
-    directions: z.array(z.strictObject({ id: marketingData(40),
+    directions: z.array(z.strictObject({ id: boundedData(40, "id"),
       en: Lines, ar: Lines })).length(3),
     assetKinds: z.array(z.enum(MARKETING_INTAKE_ASSET_KINDS)).length(3),
     /** What the client types to confirm the deliverable list. */
@@ -152,7 +153,7 @@ export const MARKETING_HANDLE_PLATFORMS = ["instagram", "tiktok",
  * address the client typed, or an account handle on a platform. A
  * handle stays a handle and is never turned into a web address. */
 export const MarketingBenchmark = z.union([
-  z.strictObject({ url: marketingData(400), like: marketingData(300) }),
+  z.strictObject({ url: boundedData(400, "url"), like: marketingData(300) }),
   z.strictObject({ handle: z.string().regex(/^@[\w.]{1,60}$/),
     platform: z.enum(MARKETING_HANDLE_PLATFORMS),
     like: marketingData(300) }),

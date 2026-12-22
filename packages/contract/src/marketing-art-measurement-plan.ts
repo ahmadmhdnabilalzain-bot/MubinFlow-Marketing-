@@ -19,6 +19,7 @@ import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
+import { boundedText } from "./marketing-bounds";
 
 const EventName = z.string().regex(/^[a-z][a-z0-9_]*$/);
 
@@ -102,7 +103,7 @@ const UtmRules = marketingSection({
 
 const Source = z.strictObject({
   source: text(1, 120),
-  accountId: marketingKnown(text(1, 120)),
+  accountId: marketingKnown(boundedText(1, 120, "id")),
   route: z.enum(["export", "api"]),
   method: text(1, 80),
   refresh: text(1, 60),

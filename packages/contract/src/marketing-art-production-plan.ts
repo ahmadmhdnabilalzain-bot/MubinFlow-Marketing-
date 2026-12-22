@@ -15,6 +15,7 @@ import {
   MarketingStepId,
   MarketingUsdMicros,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 const Where = z.strictObject({ where: text(1, 300), rows: text(1, 120) });
 
@@ -28,7 +29,7 @@ export const MarketingPlanRatio = z.string().regex(
   /^\d+(\.\d+)?:\d+(\.\d+)?$/, "a ratio is written 4:5, 9:16, 1.91:1");
 
 const Piece = marketingSection({
-  pieceId: text(1, 60),
+  pieceId: boundedText(1, 60, "id"),
   kind: z.enum(["video", "motion", "picture", "voice", "sound"]),
   briefLine: marketingProse(300),
   leadingPiece: z.boolean(),
@@ -39,7 +40,7 @@ const Piece = marketingSection({
 });
 
 const Destination = z.strictObject({
-  destinationId: text(1, 20),
+  destinationId: boundedText(1, 20, "id"),
   placement: text(1, 160),
   language: Lang,
 });
@@ -78,7 +79,7 @@ const Steps = marketingSection({
 });
 
 const Size = z.strictObject({
-  destinationId: text(1, 20),
+  destinationId: boundedText(1, 20, "id"),
   ceiling: text(1, 200),
   sizeAsked: text(1, 200),
 });

@@ -13,13 +13,14 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingFileRef } from "./marketing-product-ids";
+import { MARKETING_PATH_CHARS, MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
 
 const Summary = marketingSection({
-  stagingUrl: text(1, 300),
-  liveUrl: z.strictObject({ url: text(1, 300), isLive: z.boolean() }),
-  buildReference: z.strictObject({ ref: text(1, 120), date: IsoDate }),
+  stagingUrl: boundedText(1, MARKETING_URL_CHARS, "url"),
+  liveUrl: z.strictObject({ url: boundedText(1, MARKETING_URL_CHARS, "url"), isLive: z.boolean() }),
+  buildReference: z.strictObject({ ref: boundedText(1, 120, "id"), date: IsoDate }),
   pages: marketingTable(z.strictObject({
-    path: text(1, 120),
+    path: boundedText(1, MARKETING_PATH_CHARS, "path"),
     lang: Lang,
     dir: z.enum(["ltr", "rtl"]),
   }), { min: 1 }),
@@ -116,7 +117,7 @@ const Tracking = marketingSection({
   consentBehaviour: marketingProse(500),
   events: marketingTable(EventRow, { min: 1 }),
   serverSide: marketingOrNotApplicable(marketingProse(500)),
-  containerId: text(1, 80),
+  containerId: boundedText(1, 80, "id"),
   publishedVersionName: text(1, 120),
 });
 

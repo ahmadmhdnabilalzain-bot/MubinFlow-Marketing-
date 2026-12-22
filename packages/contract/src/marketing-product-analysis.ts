@@ -9,6 +9,7 @@ import {
   MarketingUsdMicros,
   marketingData,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 const ms = z.number().int().min(0);
 const unit = z.number().min(0).max(1);
@@ -63,7 +64,7 @@ const ALL_QUESTIONS = MarketingViewerQuestionId.options;
  * range. Key: the file. */
 export const MarketingViewerReport = z.strictObject({
   file: MarketingFileRef,
-  model: text(1, 80),
+  model: boundedText(1, 80, "id"),
   answers: z.array(z.discriminatedUnion("result",
     [Answered, NotApplicable, NotAnswered])).superRefine((a, ctx) => {
     const got = a.map((x) => x.question);
@@ -104,21 +105,21 @@ const Parts = {
     })),
   }),
   technical: part({
-    container: text(1, 40), durationMs: ms,
+    container: boundedText(1, 40, "id"), durationMs: ms,
     bitRateKbps: z.number().int().min(1).optional(),
     frameRateMode: z.enum(["constant", "variable"]).optional(),
     fastStart: z.boolean().optional(),
-    channelLayout: text(1, 40).optional(),
+    channelLayout: boundedText(1, 40, "id").optional(),
     video: z.strictObject({
-      codec: text(1, 40), width: z.number().int().min(1),
+      codec: boundedText(1, 40, "id"), width: z.number().int().min(1),
       height: z.number().int().min(1),
       frameRate: z.number().positive(), scan: text(1, 20),
-      pixelFormat: text(1, 40), primaries: text(1, 40),
-      transfer: text(1, 40), matrix: text(1, 40), range: text(1, 20),
+      pixelFormat: boundedText(1, 40, "id"), primaries: boundedText(1, 40, "id"),
+      transfer: boundedText(1, 40, "id"), matrix: boundedText(1, 40, "id"), range: text(1, 20),
       startMs: z.number().int(),
     }).optional(),
     audio: z.strictObject({
-      codec: text(1, 40), channels: z.number().int().min(1),
+      codec: boundedText(1, 40, "id"), channels: z.number().int().min(1),
       sampleRateHz: z.number().int().min(8000), bitDepth: z.number()
         .int().min(8).optional(), startMs: z.number().int(),
     }).optional(),

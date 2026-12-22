@@ -11,6 +11,7 @@ import {
   MarketingClientId, MarketingFileRef, MarketingHash,
   MarketingMediaKind, MarketingUsdMicros,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 const fail = (ctx: z.RefinementCtx, path: (string | number)[],
   message: string) => ctx.addIssue({ code: "custom", path, message });
@@ -20,7 +21,7 @@ const fail = (ctx: z.RefinementCtx, path: (string | number)[],
 export const MarketingConnectorOutcome = z.discriminatedUnion("ok", [
   z.strictObject({ ok: z.literal(true),
     value: z.record(z.string(), z.unknown()) }),
-  z.strictObject({ ok: z.literal(false), code: text(1, 60),
+  z.strictObject({ ok: z.literal(false), code: boundedText(1, 60, "id"),
     message: text(1, 500) }),
 ]);
 
@@ -30,7 +31,7 @@ export const MarketingConnectorOutcome = z.discriminatedUnion("ok", [
 export const MarketingConnectorLedger = z.strictObject({
   id: MarketingHash,
   client: MarketingClientId,
-  key: text(1, 300),
+  key: boundedText(1, 300, "id"),
   shape: z.string().max(200),
   op: z.string().max(80),
   steps: z.record(z.string().max(80), z.string().max(2000)),
@@ -55,8 +56,8 @@ export const MarketingMediaAttempt = z.strictObject({
   asset: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
   attempt: z.number().int().min(1).max(50),
   kind: MarketingMediaKind,
-  adapter: text(1, 40),
-  model: text(1, 80),
+  adapter: boundedText(1, 40, "id"),
+  model: boundedText(1, 80, "id"),
   prompt: text(1, 4000),
   seed: z.number().int().min(0).nullable(),
   estimate: MarketingUsdMicros,
@@ -68,7 +69,7 @@ export const MarketingMediaAttempt = z.strictObject({
   state: z.enum(["pending", "made", "accepted", "rejected", "failed",
     "failed-charged"]),
   /** The key that made the call act once, and the reviewer's note. */
-  key: text(8, 80).optional(),
+  key: boundedText(8, 80, "id").optional(),
   note: text(1, 300).optional(),
   replaces: z.number().int().min(1).optional(),
   reason: text(1, 300).optional(),
@@ -102,9 +103,9 @@ export const MarketingFirstShotRecord = z.strictObject({
   piece: text(1, 120),
   asset: text(1, 60),
   attempt: z.number().int().min(1).max(50),
-  agent: text(1, 80),
+  agent: boundedText(1, 80, "id"),
   service: text(1, 60),
-  kind: text(1, 40),
+  kind: boundedText(1, 40, "id"),
   estimate: MarketingUsdMicros,
   cost: MarketingUsdMicros,
   outcome: z.enum(["pending", "used", "waste"]),
@@ -138,12 +139,12 @@ export const MarketingFinishingAct = z.strictObject({
   file: MarketingFileRef.optional(),
   /** The delivery profile an export passed, e.g. `instagram.feed-image`:
    * what tells which platform a file was made for. */
-  profile: text(1, 60).optional(),
+  profile: boundedText(1, 60, "id").optional(),
   outcome: z.enum(["done", "refused", "failed"]),
   reason: text(1, 300).optional(),
   /** The key of the job that made the act: an act that ran again after
    * a crash is recorded once. */
-  key: text(1, 120).optional(),
+  key: boundedText(1, 120, "id").optional(),
   at: Timestamp,
 }).superRefine((a, ctx) => {
   if (a.engine === "draft" && a.pass === "video-deliverable") {

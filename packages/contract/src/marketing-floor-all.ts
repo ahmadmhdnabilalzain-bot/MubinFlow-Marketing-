@@ -25,6 +25,7 @@ import {
 import { marketingIdsFor } from "./marketing-reference-index";
 import { marketingVerdictCounts } from "./marketing-verdict-void";
 import floor from "../../../org/reference-floor.json";
+import { boundedText } from "./marketing-bounds";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
   "card-page", "post", "story", "ad", "report", "deck", "guide",
@@ -124,7 +125,7 @@ const shape = {
   judge: text(1, 80),
   costUsd: z.number().min(0),
   /** Every reference of the kind that has pictures, each judged. */
-  references: z.array(z.strictObject({ id: text(1, 80),
+  references: z.array(z.strictObject({ id: boundedText(1, 80, "id"),
     scores: MarketingFloorScores, originality: Score })).max(100),
   /** References of the kind with no pictures: "not seen". */
   notSeen: z.array(text(1, 80)).max(100),

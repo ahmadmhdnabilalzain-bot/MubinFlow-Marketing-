@@ -11,6 +11,7 @@ import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingClientId, MarketingContentKind, MarketingPlatformId,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The figures of an account in a day. */
 export const MARKETING_DAY_FIGURES = ["reach", "views", "profileVisits",
@@ -40,7 +41,7 @@ const figuresOf = <K extends readonly string[]>(names: K) =>
   typeof MarketingFigureValue>);
 
 const Failure = z.strictObject({
-  code: text(1, 60), reason: text(1, 300), attempts: z.number().int().min(1),
+  code: boundedText(1, 60, "id"), reason: text(1, 300), attempts: z.number().int().min(1),
 });
 
 const Source = z.strictObject({
@@ -52,7 +53,7 @@ const Source = z.strictObject({
  * day's figures are the difference of two such readings. */
 export const MarketingReadTotals = z.strictObject({
   followers: z.number().min(0).optional(),
-  videos: z.array(z.strictObject({ id: text(1, 100),
+  videos: z.array(z.strictObject({ id: boundedText(1, 100, "id"),
     views: z.number().min(0).optional(), likes: z.number().min(0).optional(),
     comments: z.number().min(0).optional(),
     shares: z.number().min(0).optional() })).max(100),

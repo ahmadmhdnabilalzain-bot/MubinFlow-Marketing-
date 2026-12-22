@@ -10,6 +10,7 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
+import { boundedText } from "./marketing-bounds";
 
 const Scope = marketingSection({
   business: text(1, 300),
@@ -70,7 +71,7 @@ const Scored = z.strictObject({
 });
 
 const Finding = z.strictObject({
-  id: text(1, 20),
+  id: boundedText(1, 20, "id"),
   problem: text(1, 300),
   evidence: marketingTable(z.strictObject({
     grade: z.enum(["A", "B", "C"]),

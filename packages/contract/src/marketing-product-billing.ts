@@ -16,6 +16,7 @@ import {
   MarketingUsdMicros,
   marketingSameMoney,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 type Ctx = z.RefinementCtx;
 const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
@@ -115,7 +116,7 @@ const ChargeFor = z.discriminatedUnion("kind", [
 export const MarketingCharge = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
-  providerRef: text(1, 120),
+  providerRef: boundedText(1, 120, "id"),
   amount: MarketingPositiveMoney,
   state: z.enum(["pending", "succeeded", "failed"]),
   for: ChargeFor,
@@ -155,7 +156,7 @@ export const MarketingTopUp = z.strictObject({
 export type MarketingTopUp = z.infer<typeof MarketingTopUp>;
 
 const Funding = z.strictObject({
-  provider: text(1, 60),
+  provider: boundedText(1, 60, "id"),
   estimated: MarketingUsdMicros,
   secondAttemptRoom: MarketingUsdMicros,
   mustHold: MarketingUsdMicros,

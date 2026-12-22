@@ -2,13 +2,14 @@
 // and never by an agent. It says what a task cost the agency in runs
 // and model cost, under which client, agent, document and job.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
 import {
   MarketingClientId, MarketingUsdMicros,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** The kinds of effort a finished task is booked as. */
 export const MARKETING_EFFORT_KINDS = [
@@ -26,7 +27,7 @@ export const MarketingEffortRow = z.strictObject({
   agent: MarketingAgentId,
   artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   kind: MarketingEffortKind,
-  jobRef: text(1, 120).nullable(),
+  jobRef: boundedText(1, 120, "id").nullable(),
   period: MarketingPeriod,
   runs: z.number().int().min(0),
   /** Millionths of a US dollar: the model cost of the task's runs. */
