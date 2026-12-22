@@ -11,12 +11,20 @@ import { keyOf } from './site-seat.mjs';
 const ARABIC = /[\u0600-\u06FF]/;
 const MARK = /^\s*(?:(?:#{1,3}|[-*])\s+)?/;
 
-/** The gate's lines for `lines`, kept once they pass `check`. */
-export async function gateOnce(ctx, step, lines, check = () => []) {
+const recordFile = (ctx, step, lines) => {
   const file = path.join(ctx.cacheDir,
     `gate-${step}-${keyOf(JSON.stringify(lines))}.json`);
   ctx.gateRecords?.add(path.basename(file, '.json'));
-  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  return file;
+};
+const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const keep = (ctx, file, lines) => {
+  fs.mkdirSync(ctx.cacheDir, { recursive: true });
+  writeAtomic(file, `${JSON.stringify(lines, null, 2)}\n`);
+};
+
+/** One paid gate call; throws when held or when `check` finds faults. */
+async function asked(ctx, step, lines, check) {
   const r = await ctx.pageGate(lines, step);
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
     r.heldBecause ?? 'not approved'}`);
@@ -24,9 +32,37 @@ export async function gateOnce(ctx, step, lines, check = () => []) {
   const bad = check(out);
   if (bad.length > 0) throw new Error(`${step}: the Arabic gate's `
     + `rewrite broke the page: ${bad.join('; ')}`);
-  fs.mkdirSync(ctx.cacheDir, { recursive: true });
-  writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);
   return out;
+}
+
+/** The gate's lines for `lines`, kept once they pass `check`. */
+export async function gateOnce(ctx, step, lines, check = () => []) {
+  const file = recordFile(ctx, step, lines);
+  if (fs.existsSync(file)) return read(file);
+  const out = await asked(ctx, step, lines, check);
+  keep(ctx, file, out);
+  return out;
+}
+
+const own = (all, { key }) => all.filter((l) => l.id.startsWith(`${key}.`))
+  .map((l) => ({ ...l, id: l.id.slice(key.length + 1) }));
+
+/** Several texts in one gate call: a gate call costs far more than a
+ * line, so pages share one. `groups`: [{ key, step, lines, check }],
+ * each kept by its own text, so only what changed is sent again. The
+ * answer is a Map of each key to its lines. */
+export async function gateGroups(ctx, step, groups) {
+  const filed = groups.map((g) => ({ ...g,
+    file: recordFile(ctx, g.step, g.lines) }));
+  const due = filed.filter((g) => !fs.existsSync(g.file));
+  if (due.length > 0) {
+    const sent = due.flatMap((g) => g.lines
+      .map((l) => ({ ...l, id: `${g.key}.${l.id}` })));
+    const out = await asked(ctx, step, sent, (back) => due.flatMap((g) =>
+      g.check(own(back, g)).map((fault) => `${g.key}: ${fault}`)));
+    for (const g of due) keep(ctx, g.file, own(out, g));
+  }
+  return new Map(filed.map((g) => [g.key, read(g.file)]));
 }
 
 const textLines = (text) => String(text).split('\n')
