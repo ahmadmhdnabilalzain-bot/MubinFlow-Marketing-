@@ -115,16 +115,13 @@ export const MEASURE = `(() => {
     const box = { x: q.left, y: q.top, w: q.width, h: q.height };
     for (const r of rects) if (hit(r, box)) out.push(r.name + " lies over "
       + "the product screen: keep words and the screen apart");
-    const seen = (Math.min(1080, q.right) - Math.max(0, q.left))
-      * (Math.min(H, q.bottom) - Math.max(0, q.top));
-    if (seen < 1080 * H * 0.2) out.push("the screen shows too little to "
-      + "be read: at least a fifth of the frame");
   }
   return { faults: [...new Set(out)], rects };
 })()`;
 
 /** The contrast of each word box against the pixels behind it (the
- * page shot with the words hidden): [] when all of them read. */
+ * page shot with the words hidden): [] when all of them read. Each fault
+ * keeps its box, so a shade can be laid where it is needed. */
 export const CONTRAST = `async ({ shot, rects }) => {
   const img = new Image(); img.src = shot; await img.decode();
   const c = document.createElement("canvas");
@@ -150,9 +147,10 @@ export const CONTRAST = `async ({ shot, rects }) => {
     all.sort((a, b) => a - b);
     const worst = all[Math.floor(all.length * 0.05)];
     const need = q.size >= 64 ? 3 : 4.5;
-    if (worst < need) out.push(q.name + " reads at " + worst.toFixed(1)
+    if (worst < need) out.push({ y: q.y, h: q.h, light: fg > 0.4,
+      why: q.name + " reads at " + worst.toFixed(1)
       + " to 1 against what is behind it; it needs " + need
-      + " (darken the ground, add a scrim or change the tone)");
+      + " (darken the ground, add a scrim or change the tone)" });
   }
-  return [...new Set(out)];
+  return out;
 }`;

@@ -14,8 +14,12 @@ import { config, premake } from './pre-make.mjs';
 
 export const ENDPOINT = 'google/nano-banana-3';
 // A prompt is English and a picture holds no text of any language.
-const TAIL = ' Editorial photograph, natural light, no text, no letters,'
+export const TAIL = ' Editorial photograph, natural light, no text, no letters,'
   + ' no logos, no watermark, no people\'s faces.';
+
+// a scene that asks for its invented person shows them (4zb)
+const PEOPLE_TAIL = ' Editorial photograph, natural light, no text, no'
+  + ' letters, no logos, no watermark.';
 
 /** A solid grey PNG (no dependency), `size` pixels square. */
 export function standInPng(size = 64) {
@@ -50,7 +54,7 @@ export function standInPng(size = 64) {
  * packages/media-gen (the plan is checked and priced first, the call
  * is metered and capped by the usage gateway): the loop's render port.
  * Returns { content, files, note, costUsd } or throws the reason. */
-async function render({ prompt, ratio, job, dir, planId }) {
+async function render({ prompt, ratio, job, dir, planId, people }) {
   const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
   writeCap(dir, 3);
   const m = await import(new URL('../../packages/media-gen/src/index.ts',
@@ -59,7 +63,8 @@ async function render({ prompt, ratio, job, dir, planId }) {
     '../../packages/host-prod/src/note-source.ts', import.meta.url).href);
   const check = await motionNoteCheck()('agency');
   if (!check) throw new Error('the reference notes are not on disk');
-  const op = m.planFalEndpoint(ENDPOINT, { prompt: prompt + TAIL,
+  const op = m.planFalEndpoint(ENDPOINT, {
+    prompt: prompt + (people ? PEOPLE_TAIL : TAIL),
     aspect_ratio: ratio, resolution: '1K', num_images: 1,
     output_format: 'png' }, { check, uploads: [] });
   if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
@@ -118,7 +123,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       const bad = d.planCheck?.(plan) ?? [];
       if (bad.length) throw new Error(bad.join('; '));
       return (d.render ?? render)({ prompt: plan, stage, ratio, job, dir,
-        planId });
+        planId, people: d.people });
     };
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,

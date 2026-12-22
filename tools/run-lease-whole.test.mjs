@@ -22,11 +22,22 @@ test('every open lease in a tool can be renewed', () => {
 
 test('a run started by hand does not sit out the retry wait', async () => {
   const { clearWait } = await import('./lib/social-run.mjs');
-  const kept = { v: { failures: 1, state: 'retrying', slot: 's',
-    nextTryAt: '2999-01-01T00:00:00Z' } };
-  const records = { get: async () => kept.v,
-    put: async (_k, _id, v) => { kept.v = v; } };
+  const { memoryRecords } = await import(
+    '../packages/worker-service/src/records.ts');
+  const { OWN } = await import('./lib/social-own-order.mjs');
+  const records = memoryRecords();
+  const key = `${OWN.client}/social-order:${OWN.order}`;
+  const waits = { failures: 1, state: 'retrying', slot: 's',
+    nextTryAt: '2999-01-01T00:00:00Z' };
+  // the order's own wait, a changed piece's, and another order's
+  for (const k of [key, `${key}:revise:p1:0`, `${key}0`]) {
+    await records.put('job-state', k, waits);
+  }
   assert.equal(await clearWait(records), true);
-  assert.deepEqual(kept.v, { failures: 0, state: 'retrying', slot: 's' });
+  for (const k of [key, `${key}:revise:p1:0`]) {
+    assert.deepEqual(await records.get('job-state', k),
+      { failures: 0, state: 'retrying', slot: 's' });
+  }
+  assert.deepEqual(await records.get('job-state', `${key}0`), waits);
   assert.equal(await clearWait(records), false);
 });

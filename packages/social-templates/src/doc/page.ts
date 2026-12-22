@@ -52,14 +52,16 @@ const place = (b: { x: number; y: number; w: number; h: number }) =>
   + `height:${b.h}px`;
 
 function pictureHtml(inp: FrameInput, p: Palette): string {
-  const pic = inp.frame.picture;
-  if (!pic) return "";
+  const own = inp.frame.picture;
+  if (!own) return "";
+  // an Arabic screen's rows stand elsewhere: it may have its own crop
+  const pic = inp.lang === "ar" && own.ar ? { ...own, ...own.ar } : own;
   const s = screenOf(inp, pic);
   let [x, y, w, h] = pic.crop ?? [0, 0, 1, 1];
   // an Arabic screen is laid out mirrored; a photo is turned over whole,
   // so the space left for words stays on the side the words are on
   if (s?.fileAr && inp.lang === "ar") x = 1 - x - w;
-  const flip = !s && inp.lang === "ar" ? " flip" : "";
+  const flip = !s && !pic.asIs && inp.lang === "ar" ? " flip" : "";
   const scrim = pic.scrim ? `<div class="scrim ${pic.scrim}" `
     + `style="--sc:${p.dark}"></div>` : "";
   return `<div class="pic${s ? " screen" : ""}${pic.shadow ? " lift" : ""}`

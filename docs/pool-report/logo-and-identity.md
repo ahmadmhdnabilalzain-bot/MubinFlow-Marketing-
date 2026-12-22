@@ -23,7 +23,7 @@ measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 68 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 70 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 356612 | 89153 |
+| stable door prefix (cached) | 356619 | 89155 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

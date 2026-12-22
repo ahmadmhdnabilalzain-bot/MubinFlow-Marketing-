@@ -14,6 +14,9 @@ import { chooseFirstDay, chooseSplit } from "../../../server/social-view";
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const MIN = 60_000;
 
+const ASKED: Record<string, string[] | undefined> = {
+  ar: ["ar"], both: ["en", "ar"] };
+
 /** What the page's form sent, as the host's checks take it. */
 function readForm(f: FormData) {
   const platforms = POSTING.filter((p) => f.get(`on-${p}`) !== null)
@@ -25,7 +28,10 @@ function readForm(f: FormData) {
   const split = pkg === 2 && (motion !== "" || film !== "")
     ? { videoSplit: { motion: Number(motion === "" ? 8 : motion),
       cinematic: Number(film === "" ? 8 : film) } } : {};
+  // English is the default: only a choice of Arabic is filed (4yz)
+  const asked = ASKED[text(f, "languages")];
   return { platforms, goal: text(f, "goal"), package: pkg,
+    ...(asked ? { languages: asked } : {}),
     ...(day ? { firstDay: day } : {}), ...split };
 }
 
@@ -47,6 +53,7 @@ export async function sendSocialForm(f: FormData) {
     keep.set("m", r.message);
   }
   if (input.firstDay) keep.set("fd", input.firstDay);
+  keep.set("l", text(f, "languages"));
   for (const p of input.platforms) keep.set(`h-${p.platform}`, p.handle);
   redirect(`${here}&${keep}`);
 }

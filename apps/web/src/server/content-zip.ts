@@ -11,6 +11,8 @@ export type ContentPiece = {
   date: string; platform: string; caption: string;
   /** The same caption in Arabic: both are in the package (4rs). */
   captionAr?: string;
+  /** False when the order asked for no Arabic (4yz). */
+  arabic?: boolean;
   /** A file marked as a labelled stand-in is named so, and the guide
    * says what that name means. */
   files: { name: string; bytes: Uint8Array; standIn?: boolean }[];
@@ -33,13 +35,15 @@ const part = (k: string, l: "en" | "ar") =>
  * is inside, the three steps to use a post, and that we do not post.
  * The Arabic follows once its group has its gate record (4me); until
  * then the guide is the English alone. */
-export function usageGuide(): string {
+export function usageGuide(arabic = true): string {
   const one = (l: "en" | "ar") => [part("title", l), "",
     part("inside", l) + ":", `- ${part("folders", l)}`,
     `- ${part("schedule", l)}`, `- ${part("standin", l)}`, "",
     part("steps_title", l) + ":", part("step1", l), part("step2", l),
     part("step3", l), "", part("own", l), part("changes", l)].join("\n");
-  if (!marketingClientArabicShown("social")) return `${one("en")}\n`;
+  if (!arabic || !marketingClientArabicShown("social")) {
+    return `${one("en")}\n`;
+  }
   return `${one("en")}\n\n${"=".repeat(40)}\n\n${one("ar")}\n`;
 }
 
@@ -47,7 +51,8 @@ export function usageGuide(): string {
 export function contentEntries(pieces: ContentPiece[]): Entry[] {
   const out: Entry[] = [{ name: "README.txt",
     data: Buffer.from(`${NOT_POSTED}\n`) },
-  { name: "usage-guide.txt", data: Buffer.from(usageGuide()) }];
+  { name: "usage-guide.txt", data: Buffer.from(usageGuide(
+    !pieces.every((p) => p.arabic === false))) }];
   const both = pieces.some((p) => p.captionAr !== undefined);
   const rows = [both ? "date,platform,folder,caption,caption_ar,files"
     : "date,platform,folder,caption,files"];

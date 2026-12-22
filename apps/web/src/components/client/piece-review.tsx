@@ -29,12 +29,14 @@ export function PieceReview({ piece, order, words, picture, approve,
       className="aspect-[4/5] w-full rounded-app-card object-cover" />
     {piece.standIn ? <p className="app-t-small">{words.standIn}</p> : null}
     <div className="grid gap-3">
-      <div><p className="app-t-label">{words.captionEn}</p>
+      {piece.caption.en ? <div>
+        <p className="app-t-label">{words.captionEn}</p>
         <p dir="ltr" lang="en" className="app-t-body whitespace-pre-line">
-          {piece.caption.en}</p></div>
-      <div><p className="app-t-label">{words.captionAr}</p>
+          {piece.caption.en}</p></div> : null}
+      {piece.caption.ar ? <div>
+        <p className="app-t-label">{words.captionAr}</p>
         <p dir="rtl" lang="ar" className="app-t-body whitespace-pre-line">
-          {piece.caption.ar}</p></div>
+          {piece.caption.ar}</p></div> : null}
     </div>
     {waiting ? <div className="grid gap-4 border-t border-app-line pt-4">
       <form action={approve}>{hidden}

@@ -3,43 +3,75 @@
 // behind the order's door (seat graphic-designer).
 import fs from 'node:fs';
 import path from 'node:path';
+import { coverFaults } from './social-cover.mjs';
 import { makeLayout, usesLayout } from './social-layout.mjs';
 import { designFaults, sceneProblems } from './social-design-spec.mjs';
+import { languagesOf, namesOf } from './social-languages.mjs';
 
 const DESIGNED = new Set(['post', 'carousel']);
+
+// marks a writer puts round a word to stress it would be drawn as they
+// are: the designer stresses words, so they come off
+const MARKS = /(\*\*|==|__|\*)(?=\S)(.+?)(?<=\S)\1/g;
+const plainWords = (byLang) => Object.fromEntries(Object.entries(byLang)
+  .map(([l, c]) => [l, c && typeof c === 'object' ? Object.fromEntries(
+    Object.entries(c).map(([k, v]) => [k, typeof v === 'string'
+      ? v.replace(MARKS, '$2') : v])) : c]));
+
+/** A slide whose picture is named as a product screen shows that screen:
+ * no photograph is ever made of it. */
+function slideOf({ picture, screen, ...words }) {
+  const id = /^\s*(?:product|screen)\s*:\s*([\w-]+)/.exec(picture ?? '');
+  return { ...plainWords(words), ...(id || screen ? { screen: id?.[1]
+    ?? screen } : picture ? { picture } : {}) };
+}
 
 /** With a designer at work, the writer names no family: it gives the
  * words, and the piece is laid out for this order. */
 export function leftToDesigner(w) {
-  if (!DESIGNED.has(w.kind) || !w.design?.family) return w;
-  const { family: _held, ...design } = w.design;
-  return { ...w, design };
+  if (!w.design) return w;
+  // only a post or a carousel is laid out: stray design is dropped
+  if (!DESIGNED.has(w.kind)) return { ...w, design: undefined };
+  // any old layout option would send the piece past the designer
+  const { family: _f, trend: _t, variants: _v, ...design } = w.design;
+  return { ...w, design: { ...design,
+    ...(design.copy ? { copy: plainWords(design.copy) } : {}),
+    ...(design.slides ? { slides: design.slides.map(slideOf) } : {}) } };
 }
 
 /** Why a written post or carousel cannot go to the designer yet. */
-export async function layoutReasons(w) {
+export async function layoutReasons(w, languages = languagesOf(),
+  screens = []) {
   const d = w.design;
-  if (!d) return [`a ${w.kind} needs design.copy in English and Arabic: `
-    + 'our designer lays the words out'];
+  if (!d) return [`a ${w.kind} needs design.copy in ${
+    namesOf(languages)}: our designer lays the words out`];
   const out = [];
   if (w.kind === 'carousel' && !d.slides) out.push('a carousel needs '
     + 'design.slides: the frames after its cover');
-  out.push(...await designFaults(d));
-  if (d.people) out.push(...sceneProblems(w.picture));
+  out.push(...await designFaults(d, { languages }));
+  out.push(...d.people ? sceneProblems(w.picture)
+    : coverFaults(w.picture, screens));
+  const filed = new Set(screens.map((s) => s.id));
+  for (const s of d.slides ?? []) if (s.screen && !filed.has(s.screen)) {
+    out.push(`no filed screen: ${s.screen}; choose one of ${
+      [...filed].join(', ')}, or a scene`);
+  }
+  for (const s of d.slides ?? []) if (d.people && s.picture) out.push(
+    ...sceneProblems(s.picture));
   return out;
 }
 
 /** `lay({ c, o, id, w, art, dir })`: designs the piece or throws with
  * the reasons; a piece with no design is never passed as a photo. */
 export const layoutStep = ({ designer, door, briefOf, brandFor }) =>
-  async ({ c, o, id, w, art, dir }) => {
+  async ({ c, o, id, w, art, scenes, dir }) => {
     const brief = await briefOf(c, o);
-    const r = await makeLayout({ id, w, art, dir, brief,
+    const r = await makeLayout({ id, w, art, scenes, dir, brief,
       brand: await brandFor(c, o), business: brief.business,
       designer: (a) => door('social-design', 'graphic-designer', c, o,
         () => designer(a)) });
     if (!r.ok) throw new Error(`${id}: the design was not drawn: ${
-      r.reasons.slice(0, 4).join('; ')}`);
+      r.reasons.join('; ')}`);
     return r;
   };
 

@@ -27,7 +27,8 @@ function rig(name, { proof = true, first, revised, standIn = false }) {
   const seams = socialSeams({ arabicGate: standInArabic, agents, base,
     platform: 'instagram', proof, jobsRoot: path.join(base, 'jobs'),
     job: `INT-social-${name}`, standIns: false,
-    briefOf: async () => ({ business: 'Studio', sector: 'services',
+    briefOf: async () => ({ languages: ['en', 'ar'],
+      business: 'Studio', sector: 'services',
       goals: 'be known', tone: 'calm' }),
     pictures: async ({ prompt }) => { paid.push(prompt);
       return { bytes: standInPng(540),

@@ -33,8 +33,8 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
   rough cut plan; (7) Person: editor and grade (`video-editing`);
   (8) Agent: cut-down plan (30, 15, 6 seconds) and stills; (9) Person:
   client sign-off and release.
-- **Delivered**: hero film, cut-downs, stills, captions in both
-  languages.
+- **Delivered**: hero film, cut-downs, stills, captions in
+  the order's languages.
 - **Usual failure**: beautiful and empty, the brand absent until the
   end; fix: a brand fact in the first third and a change that the
   viewer can name. Also over budget: tier 3

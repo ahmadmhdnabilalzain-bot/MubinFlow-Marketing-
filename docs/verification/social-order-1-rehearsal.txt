@@ -3,84 +3,58 @@ Posts and carousels are laid out per order (stand-in designer,
 real renderer); the held design families are not used.
 No publisher or social account is configured.
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:0","state":"done"}
-  tick 1: p1 static waiting, 2 file(s)
+  tick 1: p1 carousel waiting, 4 file(s)
   owner: comment on p1
   job: {"job":"social-order:mubinflow-social-1:revise:p1:0","slot":"mubinflow-social-1:revise","state":"done"}
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:1","state":"done"}
-  tick 2: p1 static waiting, 2 file(s) | p2 carousel waiting, 8 file(s)
+  tick 2: p1 carousel waiting, 4 file(s) | p2 motion held, script open, 0 file(s)
   owner: approve on p1
-  tick 3: p1 static approved, 2 file(s) | p2 carousel waiting, 8 file(s)
+  tick 3: p1 carousel approved, 4 file(s) | p2 motion held, script open, 0 file(s)
+  owner: script-approve on p2
+  job: {"job":"social-order:mubinflow-social-1:video:p2:0","slot":"mubinflow-social-1:video","state":"done"}
+  tick 4: p1 carousel approved, 4 file(s) | p2 motion waiting, script approved, 2 file(s)
   owner: approve on p2
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:2","state":"done"}
-  tick 4: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion held, script open, 0 file(s)
-  owner: script-approve on p3
-  job: {"job":"social-order:mubinflow-social-1:video:p3:0","slot":"mubinflow-social-1:video","state":"done"}
-  tick 5: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion waiting, script approved, 2 file(s)
+  tick 5: p1 carousel approved, 4 file(s) | p2 motion approved, script approved, 2 file(s) | p3 cinematic held, script open, 0 file(s)
+  owner: script-edit on p3
+  job: {"job":"social-order:mubinflow-social-1:video:p3:1","slot":"mubinflow-social-1:video","state":"done"}
+  tick 6: p1 carousel approved, 4 file(s) | p2 motion approved, script approved, 2 file(s) | p3 cinematic waiting, script approved, 2 file(s)
   owner: approve on p3
-  job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:make:3","state":"done"}
-  tick 6: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion approved, script approved, 2 file(s) | p4 cinematic held, script open, 0 file(s)
-  owner: script-edit on p4
-  job: {"job":"social-order:mubinflow-social-1:video:p4:1","slot":"mubinflow-social-1:video","state":"done"}
-  tick 7: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion approved, script approved, 2 file(s) | p4 cinematic waiting, script approved, 2 file(s)
-  owner: approve on p4
   job: {"job":"social-order:mubinflow-social-1","slot":"mubinflow-social-1:deliver","state":"done"}
-  tick 8: p1 static approved, 2 file(s) | p2 carousel approved, 8 file(s) | p3 motion approved, script approved, 2 file(s) | p4 cinematic approved, script approved, 2 file(s)
-the Arabic gate is a stand-in here: no Arabic was checked
-writer was told: goal "brand awareness", 9 forbidden things, 4 notes on the last piece
-stand-in calls: write 4, repair 0, revise 2, seat 4, picture 4, design 3, motion-render 1
-messages to the owner: delivery, done, making, p1/preview/first, p1/revised/final, p1/revising, p2/preview/first, p3/preview/first, p3/script-approved, p3/script-ready, p4/preview/first, p4/script-approved, p4/script-ready
-delivered piece p1 static approved, 2 file(s): p1.png p1-ar.png
-delivered piece p2 carousel approved, 8 file(s): p2.png p2-2.png p2-3.png p2-4.png p2-ar.png p2-2-ar.png p2-3-ar.png p2-4-ar.png
-delivered piece p3 motion approved, script approved, 2 file(s): p3.mp4 p3.png
-delivered piece p4 cinematic approved, script approved, 2 file(s): p4.mp4 p4.png
-changed script of p4, voice line now: One team, and you approve it.
-delivery zip, 47 files (folders -02 are the story copies, 4ul):
+  tick 7: p1 carousel approved, 4 file(s) | p2 motion approved, script approved, 2 file(s) | p3 cinematic approved, script approved, 2 file(s)
+the brief names no language: English only, no Arabic made
+writer was told: goal "brand awareness", 9 forbidden things, 3 notes on the last piece
+stand-in calls: write 3, repair 0, revise 2, seat 4, picture 3, design 2, motion-render 1
+messages to the owner: delivery, done, making, p1/preview/first, p1/revised/final, p1/revising, p2/preview/first, p2/script-approved, p2/script-ready, p3/preview/first, p3/script-approved, p3/script-ready
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+changed script of p3, voice line now: One team, and you approve it.
+delivery zip, 25 files (folders -02 are the story copies, 4ul):
   README.txt
   usage-guide.txt
-  2026-12-30-instagram-01/caption.txt
-  2026-12-30-instagram-01/caption-ar.txt
-  2026-12-30-instagram-01/p1-standin.png
-  2026-12-30-instagram-01/p1-ar-standin.png
-  2026-12-30-instagram-02/caption.txt
-  2026-12-30-instagram-02/caption-ar.txt
-  2026-12-30-instagram-02/p1-standin.png
-  2026-12-30-instagram-02/p1-ar-standin.png
   2027-01-06-instagram-01/caption.txt
-  2027-01-06-instagram-01/caption-ar.txt
-  2027-01-06-instagram-01/p2-standin.png
-  2027-01-06-instagram-01/p2-2-standin.png
-  2027-01-06-instagram-01/p2-3-standin.png
-  2027-01-06-instagram-01/p2-4-standin.png
-  2027-01-06-instagram-01/p2-ar-standin.png
-  2027-01-06-instagram-01/p2-2-ar-standin.png
-  2027-01-06-instagram-01/p2-3-ar-standin.png
-  2027-01-06-instagram-01/p2-4-ar-standin.png
+  2027-01-06-instagram-01/p1-standin.png
+  2027-01-06-instagram-01/p1-2-standin.png
+  2027-01-06-instagram-01/p1-3-standin.png
+  2027-01-06-instagram-01/p1-4-standin.png
   2027-01-06-instagram-02/caption.txt
-  2027-01-06-instagram-02/caption-ar.txt
-  2027-01-06-instagram-02/p2-standin.png
-  2027-01-06-instagram-02/p2-2-standin.png
-  2027-01-06-instagram-02/p2-3-standin.png
-  2027-01-06-instagram-02/p2-4-standin.png
-  2027-01-06-instagram-02/p2-ar-standin.png
-  2027-01-06-instagram-02/p2-2-ar-standin.png
-  2027-01-06-instagram-02/p2-3-ar-standin.png
-  2027-01-06-instagram-02/p2-4-ar-standin.png
+  2027-01-06-instagram-02/p1-standin.png
+  2027-01-06-instagram-02/p1-2-standin.png
+  2027-01-06-instagram-02/p1-3-standin.png
+  2027-01-06-instagram-02/p1-4-standin.png
   2027-01-13-instagram-01/caption.txt
-  2027-01-13-instagram-01/caption-ar.txt
-  2027-01-13-instagram-01/p3-standin.mp4
-  2027-01-13-instagram-01/p3-standin.png
+  2027-01-13-instagram-01/p2-standin.mp4
+  2027-01-13-instagram-01/p2-standin.png
   2027-01-13-instagram-02/caption.txt
-  2027-01-13-instagram-02/caption-ar.txt
-  2027-01-13-instagram-02/p3-standin.mp4
-  2027-01-13-instagram-02/p3-standin.png
+  2027-01-13-instagram-02/p2-standin.mp4
+  2027-01-13-instagram-02/p2-standin.png
   2027-01-20-instagram-01/caption.txt
-  2027-01-20-instagram-01/caption-ar.txt
-  2027-01-20-instagram-01/p4-standin.mp4
-  2027-01-20-instagram-01/p4-standin.png
+  2027-01-20-instagram-01/p3-standin.mp4
+  2027-01-20-instagram-01/p3-standin.png
   2027-01-20-instagram-02/caption.txt
-  2027-01-20-instagram-02/caption-ar.txt
-  2027-01-20-instagram-02/p4-standin.mp4
-  2027-01-20-instagram-02/p4-standin.png
+  2027-01-20-instagram-02/p3-standin.mp4
+  2027-01-20-instagram-02/p3-standin.png
   schedule.csv
 real writer, committed config: stops with "review held (4ts)"
-RESULT: four pieces approved and handed over.
+RESULT: every piece approved and handed over.

@@ -313,18 +313,18 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"1d6f6d0188",
+   "hash":"650e348175",
    "tags":[
-   "compliance","dates","pack","arabic","copy","word","write","flags"
+   "compliance","dates","pack","arabic","copy","word","keeps","write"
   ],"sections":[
    [1,1,"The UAE: what changes for the copywriter"],
    [12,2,"Language"],
-   [46,2,"Calendar and greetings"],
-   [80,2,"National symbols and content that stays out"],
-   [108,2,"Price and offer wording"],
-   [126,2,"Messaging and consent"],
-   [137,2,"Healthcare, tax and other regulated copy"],
-   [148,2,"Buying behaviour that changes the words"]
+   [47,2,"Calendar and greetings"],
+   [81,2,"National symbols and content that stays out"],
+   [109,2,"Price and offer wording"],
+   [127,2,"Messaging and consent"],
+   [138,2,"Healthcare, tax and other regulated copy"],
+   [149,2,"Buying behaviour that changes the words"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -2681,7 +2681,7 @@
   ]},
   {"file":
    "video-and-reel-scripts.md",
-   "hash":"360cfc6ebd",
+   "hash":"3442103f6b",
    "tags":[
    "line","seconds","arabic","hook","words","card","scripts","read"
   ],"sections":[

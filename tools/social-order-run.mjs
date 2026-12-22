@@ -5,7 +5,9 @@
 //   node --import tsx tools/social-order-run.mjs status
 //   node --import tsx tools/social-order-run.mjs next --spend
 //   node ... approve p1 | comment p1 "words" | script-approve p3
+//   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
+import { lockRun } from './lib/run-lock.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,37 +24,41 @@ const ACTS = ['approve', 'comment', 'script-approve', 'script-edit'];
 // no money limit before launch, in the owner's words (LEDGER 4ys)
 const NO_CAP = { cap: 'none', until: 'order-finished', by: 'owner',
   said: 'dont put limits on cost' };
+const noneAsked = async () => {
+  throw new Error('a redraw is free: this piece needs its own run');
+};
 const usage = (why) => { console.error(why); process.exit(2); };
 
-if (!['status', 'next', ...ACTS].includes(verb)) usage(`unknown: ${verb}`);
+if (!['status', 'next', 'redraw', ...ACTS].includes(verb)) usage(`unknown: ${verb}`);
 if (verb === 'next' && !process.argv.includes('--spend')) {
   usage('next makes paid calls: add --spend');
 }
 // the model is named by the environment, as on the host
 const model = process.env.MARKETING_SOCIAL_MODEL;
 if (verb === 'next' && !model) usage('set MARKETING_SOCIAL_MODEL');
-if (ACTS.includes(verb) && !piece) usage(`${verb} needs a piece, as p1`);
+if ([...ACTS, 'redraw'].includes(verb) && !piece) usage(`${verb} needs a piece, as p1`);
 const text = verb === 'script-edit' && extra
   ? fs.readFileSync(extra, 'utf8') : extra;
 if (['comment', 'script-edit'].includes(verb) && !text) {
   usage(`${verb} needs ${verb === 'comment' ? 'words' : 'a file'}`);
 }
 
-// two runs at once would each pay for the same piece
 if (verb === 'next') {
   const lock = path.join(home, 'work', 'next.lock');
-  fs.mkdirSync(path.dirname(lock), { recursive: true });
-  try { fs.writeFileSync(lock, `${process.pid}`, { flag: 'wx' }); } catch {
-    usage(`another run is already running (delete ${lock} if it died)`);
-  }
-  process.on('exit', () => fs.rmSync(lock, { force: true }));
+  if (!lockRun(lock)) usage(`another run is already running (${lock})`);
 }
 
 const records = fileRecords(path.join(home, 'records'));
 await openOwnOrder(records);
 const run = await openRun({ records, folder: path.join(home, 'work'),
   say: console.log, wiring: { model: model ?? 'not-set',
-    capUsd: null, spend: NO_CAP } });
+    capUsd: null, spend: NO_CAP,
+    // a redraw may not ask, or pay, anyone
+    ...(verb === 'redraw' ? { designer: noneAsked, pictures: noneAsked,
+      peopleDoor: { make: noneAsked, edit: noneAsked } } : {}) } });
+if (verb === 'redraw') {
+  console.log((await run.redraw(piece)).files.join(' '));
+}
 if (ACTS.includes(verb)) {
   await run.act({ piece, kind: verb, ...(text ? { text } : {}) });
 }

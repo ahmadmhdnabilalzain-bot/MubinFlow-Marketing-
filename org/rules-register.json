@@ -28531,6 +28531,48 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yy",
+   "source": {
+    "ledger": "4yy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for social media content i need. Dont mix the 2 products\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-one-product.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yz",
+   "source": {
+    "ledger": "4yz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"don't focus on Arabic. If there's one screen in Arabic, ",
+    "fine, but always 90% of the client in UAE will prefer ",
+    "English. So unless someone mentions that in the brief, ",
+    "that he strictly wants Arabic only, then that's how you do ",
+    "it. But in regular case scenarios, 90% of requested ",
+    "content on media is English.\""
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-languages.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "L-4za",
    "source": {
     "ledger": "4za",

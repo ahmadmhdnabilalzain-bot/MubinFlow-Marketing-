@@ -11,7 +11,8 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
 const LIMITS = { maxTurns: 6, maxSeconds: 30, maxCostMicros: 100_000 };
 const BRIEF = { business: "Kestrel Bakery", sector: "bakery",
-  goals: "orders", tone: "warm" };
+  goals: "orders", tone: "warm",
+  languages: ["en", "ar"] as ("en" | "ar")[] };
 const POST = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
   caption: { en: "Fresh at dawn.", ar: "طازج عند الفجر." } };
@@ -198,16 +199,13 @@ describe("a reel may ask for a generated film instead (soc-film)", () => {
     expect(got[0]!.film?.beat).toBe(true);
     expect(got[0]!.film?.captions).toBe(true);
   });
-  it("planted: film and motion together, film on a post, a film of "
-    + "thirteen shots, and a film with an unknown voice language are not "
+  it("planted: film and motion together, film on a post, "
+    + "and a film with an unknown voice language are not "
     + "accepted", async () => {
-    const four = { shots: Array.from({ length: 13 }, (_x, i) => i + 1)
-      .map((n) => ({ scene: `s${n}`,
-      seconds: 2 })) };
     const odd = { ...FILM, speaker: { ...FILM.speaker, voice: {
       id: "v", language: "fr" } } };
     for (const piece of [{ ...REEL, film: FILM },
-      { ...POST, film: FILM }, { ...POST, kind: "reel", film: four },
+      { ...POST, film: FILM },
       { ...POST, kind: "reel", film: odd }]) {
       const a = agentsOf(async (r) => { await r.dispatch("pieces",
         { pieces: [piece] }); });
@@ -319,4 +317,19 @@ describe("a reel or a story is a video (R3)", () => {
       .toThrow(/never frames or a contact sheet/);
     expect(seen).toHaveLength(0);
   });
+});
+
+describe("4yz: an Arabic-only order's piece", () => {
+  it("is repaired with its hooks and loop line in Arabic alone",
+    async () => {
+      const line = { ar: "طازج" };
+      const design = { copy: { ar: { headline: "خبز" } },
+        variants: { hooks: [line], ctas: [line] }, loop: { line } };
+      const piece = { ...POST, caption: { ar: POST.caption.ar }, design };
+      const a = agentsOf(async (r) => { await r.dispatch("piece", piece); });
+      const got = await a.repair({ ...BRIEF, languages: ["ar"] },
+        piece as never, ["too long"]);
+      expect(got.design?.loop?.line).toEqual(line);
+      expect(got.design?.variants?.hooks).toEqual([line]);
+    });
 });

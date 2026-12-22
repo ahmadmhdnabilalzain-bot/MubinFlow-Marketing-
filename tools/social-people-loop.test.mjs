@@ -1,6 +1,7 @@
 // FIX-GREEN-2 (LEDGER 4ty): a people frame is made through the
 // five-step loop, never by a bare fal call. The seat and the network
 // are replaced; the pre-make gate is asked first.
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openGate } from './lib/pre-make.mjs';
@@ -44,4 +45,11 @@ test('planted: while the review is held no frame is final', async () => {
     scenes: SCENES, ...door(true, log) });
   assert.deepEqual(set.frames.map((f) => f.standIn), [true, true]);
   assert.match(set.frames[0].why, /review held/);
+});
+
+test('an order without a cap gets none from the people door', () => {
+  const src = fs.readFileSync(new URL('./lib/social-people.mjs',
+    import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /capUsd \?\? /);
+  assert.match(src, /if \(d\.capUsd !== undefined\) u\.setCap/);
 });

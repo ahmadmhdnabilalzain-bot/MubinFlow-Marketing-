@@ -28,7 +28,8 @@ const { ports } = await socialOrderWiring({ arabicGate: standInArabic,
   records: memoryRecords(),
   model: 'stand-in', base, jobsRoot: path.join(base, 'jobs'), agents,
   catalogue: '', memory: false, pictures: dryAgents().picture,
-  briefOf: async () => ({ business: 'K',
+  briefOf: async () => ({ languages: ['en', 'ar'],
+    business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
 // planted: the picture maker could not make a real picture
 const grey = await socialOrderWiring({ arabicGate: standInArabic,
@@ -37,7 +38,8 @@ const grey = await socialOrderWiring({ arabicGate: standInArabic,
   jobsRoot: path.join(base, 'grey', 'jobs'), agents, catalogue: '',
   memory: false, pictures: async () => ({ bytes: standInPng(64), standIn: true,
     why: 'review held (4ts)' }), standIns: false,
-  briefOf: async () => ({ business: 'K', sector: 'bakery',
+  briefOf: async () => ({ languages: ['en', 'ar'],
+    business: 'K', sector: 'bakery',
     goals: 'orders', tone: 'warm' }) });
 
 const month = { count: 16, firstDay: '2026-12-28' };
@@ -56,7 +58,8 @@ const films = await socialOrderWiring({ arabicGate: standInArabic,
   jobsRoot: path.join(base, 'jobs'), agents: dry.agents,
   pictures: dry.picture, motion: { refusal: REAL.refusal,
     render: async (x) => { rendered.push(x.id); return { ok: false }; } },
-  catalogue: '', memory: false, briefOf: async () => ({ business: 'K',
+  catalogue: '', memory: false, briefOf: async () => ({ languages: ['en', 'ar'],
+    business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
 const four = { count: 4, firstDay: '2026-12-28',
   mix: { static: 1, carousel: 1, motion: 1, cinematic: 1 } };

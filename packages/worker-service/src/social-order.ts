@@ -7,8 +7,9 @@ import {
   keepStory, previewOf, save, show, slots, storyOf, tell, WINDOW,
   type Ctx, type Kept,
 } from "./social-order-ctx";
-import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
-import { makeNextPiece, makeScripted } from "./social-one-by-one";
+import { carry, makeFirstSet, plain, releaseHeld, vetted }
+  from "./social-order-make";
+import { checkMade, makeNextPiece, makeScripted } from "./social-one-by-one";
 import {
   makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
   watchVideos,
@@ -77,7 +78,14 @@ async function reviseOne(c: Ctx, p: PieceState) {
     await reopenScript(c, Object.assign(p, next), rescript);
     return;
   }
-  Object.assign(p, next, { status: "waiting", stage: "final",
+  // a changed piece is read by the senior seat like a new one; one that
+  // does not pass is made again by the slot, and never shown
+  const v = await vetted(c, { ...plain({ ...p, ...next }),
+    ...(p.request ? { request: p.request } : {}),
+    revised: roundsOf(p.revised) });
+  if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
+    + `pass our own review: ${v.reasons.join("; ")}`);
+  Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
     revised: roundsOf(p.revised) + 1 });
   keepStory(c.rec, p);
   await show(c, p, "revised");
@@ -204,6 +212,7 @@ async function one(c: Ctx) {
  * No month window, no silence, no slot moves. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c);
+  await checkMade(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);
   await reviseDue(c);

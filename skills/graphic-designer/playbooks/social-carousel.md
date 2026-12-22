@@ -16,7 +16,8 @@ itself runs after the client accepts.
 ## Inputs
 
 `creative-brief`, `creative-direction`, `brand-guidelines`, `copy-deliverable`
-(final copy, both languages), `video-brief` for covers, `content-calendar`
+(final copy, the order's languages), `video-brief` for covers,
+`content-calendar`
 (slot and date), `review-decision`. Placement list and safe zones from
 `platform-specs`.
 

@@ -3,6 +3,7 @@
 // copywriter chooses hashtags from. Split from social-order-seams.mjs.
 import { isFilm } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
+import { languagesOf } from './social-languages.mjs';
 import { checkHashtags, keptHashtags } from
   '../../packages/worker-service/src/social-hashtags.ts';
 
@@ -36,6 +37,6 @@ export const makeTagged = ({ hashtags, agents, door, briefOf,
       + `are refused: ${v.faults.join(' ')}`);
     cur = gateCopy(await door('social-repair', 'copywriter', c, o,
       async () => agents.repair(b, cur, v.faults.map(
-        (x) => `hashtags: ${x}`), catalogue)));
+        (x) => `hashtags: ${x}`), catalogue)), languagesOf(b));
   }
 };

@@ -8,6 +8,7 @@
 // the senior seat, the repair, the revision and the zip are the seams
 // the runner's wiring brings; with none, they say "not connected" and
 // the order waits. Nothing here posts: the content package never posts.
+import { marketingChatKey } from "@payroll/contract";
 import { storeBriefConfirmed } from "@payroll/marketing-signup";
 import {
   fileRecords, FIRST_DAY, recordsPorts, SPLIT, type ServiceRecords,
@@ -17,8 +18,11 @@ import {
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import {
-  mixForForm, piecesForPackage, readSocialForm,
+  mixForForm, piecesForPackage, readSocialForm, socialFormRecords,
+  type SocialForm,
 } from "./social-form";
+import { requestedLanguages }
+  from "../../../tools/lib/social-languages.mjs";
 import path from "node:path";
 import { briefFacts, plain, socialRules, type FactsBody }
   from "./social-brief-facts";
@@ -100,8 +104,29 @@ export function briefOfBook(h: ProdHost) {
     const doc = docs?.ok ? docs.records[docs.records.length - 1]?.record
       : undefined;
     if (!doc) throw new Error(`order ${o}: no confirmed brief`);
-    return briefOfBody(doc.body as BriefBody, c);
+    const forms = socialFormRecords(h);
+    const asked = await askedLanguages(h, c, o,
+      forms ? (await readSocialForm(forms, c, o))?.answers : undefined,
+      doc.body);
+    return { ...briefOfBody(doc.body as BriefBody, c),
+      ...(asked ? { languages: asked } : {}) };
   };
+}
+
+type Floor = { floor?: { language?: { value?: string } } };
+
+/** What the client asked for (4yz), from the form, the order's chat and
+ * the signed brief. The website study's languages are not a request. */
+async function askedLanguages(h: ProdHost, c: string, o: string,
+  form: SocialForm["answers"] | undefined, body: unknown) {
+  const r = await h.ports.store.get(c, "intake-chat",
+    marketingChatKey(c, "organic-social"));
+  const chat = r.ok && r.record.order === o ? r.record : undefined;
+  const fromSite = chat?.prefilled?.["language"] === "site-study";
+  return requestedLanguages({ form: form?.languages,
+    voice: form?.voiceover?.language,
+    ...(fromSite ? {} : { chat: chat?.floor["language"]?.value,
+      brief: (body as Floor).floor?.language?.value }) });
 }
 
 /** The runner's wiring: the seams, and (an older wiring) its own reader
