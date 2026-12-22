@@ -1,0 +1,13 @@
+Arabic fonts of a built site cut to the letters in use (W-GO-LIVE item 7).
+
+Built page ar/insurance-brokers.html, Lighthouse 12 mobile defaults, three
+runs, median largest paint. Same build, only the three Arabic files swapped;
+machine shared (load about 10), so read the difference, not the last digit.
+
+    before  2183 ms   (2183, 2177, 2188)
+    after   2031 ms   (2035, 2031, 2031)
+
+    Arabic faces 400/500/600: 134 KB -> 65 KB together.
+
+Picture check: all 7 Arabic pages at 412 and 1440 px wide, full page, old
+fonts against new: 14 of 14 screenshots identical byte for byte.

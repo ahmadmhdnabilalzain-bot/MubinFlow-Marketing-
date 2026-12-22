@@ -134,7 +134,8 @@ stand in for it.
 - No call was made against a real account.
 - No app screen takes the client's Cloudflare access (`hostAccess` on
   the order) or shows the launch's domain steps.
-- Arabic Brokers page: largest paint 2.48 s, little margin (six fonts).
+- Arabic Brokers page: largest paint 2.0 s with the Arabic faces cut to
+  the letters in use (`docs/verification/site-fonts.txt`).
 - The Start button on the home page is not counted.
 
 ## Open
