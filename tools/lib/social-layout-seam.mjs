@@ -21,6 +21,10 @@ const plainWords = (byLang) => Object.fromEntries(Object.entries(byLang)
 
 /** A slide whose picture is named as a product screen shows that screen:
  * no photograph is ever made of it. */
+// a client's own scene is the direction's too: carried, never written
+const kept1 = (s, had) => had?.own ? { ...s, own: had.own,
+  ...(had.monitors ? { monitors: had.monitors } : {}) } : s;
+
 function slideOf({ picture, screen, monitors, ...words }) {
   const id = /^\s*(?:product|screen)\s*:\s*([\w-]+)/.exec(picture ?? '');
   return { ...plainWords(words), ...(id || screen ? { screen: id?.[1]
@@ -43,7 +47,8 @@ export function leftToDesigner(w, had) {
     .filter((k) => had?.[k]).map((k) => [k, had[k]]));
   return { ...w, design: { ...design, ...kept,
     ...(design.copy ? { copy: plainWords(design.copy) } : {}),
-    ...(design.slides ? { slides: design.slides.map(slideOf) } : {}) } };
+    ...(design.slides ? { slides: design.slides.map(({ own: _o, ...s }, i) =>
+      kept1(slideOf(s), had?.slides?.[i])) } : {}) } };
 }
 
 /** Why a written post or carousel cannot go to the designer yet. */

@@ -61,8 +61,10 @@ import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
   usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
-import { directStep, mendOf, monitorsOf } from './social-direct.mjs';
+import { directStep, mendOf, monitorsOf, reworded }
+  from './social-direct.mjs';
 import { lockStep, lockedShot } from './social-lock.mjs';
+import { ownScenes } from './social-own-scene.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
@@ -202,6 +204,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     scenes: sceneDoor,
     monitors: monitorsOf({ brandFor, seeScreens, door }),
     chosen: (c, o, w) => lockedShot(w, jobDir(jobsRoot, jobOf(o))),
+    own: async (c, o, w, keep, pin) => ownScenes({ w, keep, pin,
+      who: await whoOf(c, o),
+      doorFor: (x) => peopleDoor ?? falDoor({ job: jobOf(o),
+        dir: jobDir(jobsRoot, jobOf(o)), blankScreens: true,
+        character: x.id }) }),
     make: async (c, o, w, words = '') => {
       const who = isFilm(w) ? null : personOf(w, await whoOf(c, o));
       const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
@@ -619,6 +626,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // the words of a change and nothing else: no picture is paid for, and
     // the change takes them up as they stand (4zd)
     // the pictures are directed anew and every word stays (4zd)
+    async say(c, o, p, change) {
+      const next = reworded(written(c, o, p.id), change);
+      await keep(c, o, p.id, { ...next, answers: roundOf(p) });
+      return next;
+    },
     async lock(c, o, p, take) {
       const w = written(c, o, p.id);
       const who = personOf(w, await whoOf(c, o));

@@ -45,15 +45,17 @@ export function mendOf(w, dir, log = console.warn) {
 /** What the picture step needs for monitors: the screens and the seer. */
 export const monitorsOf = ({ brandFor, seeScreens, door }) =>
   async (c, o) => ({ desktop: desktopOf(await brandFor(c, o)),
-    see: seeScreens && ((bytes, n) => door('social-monitors',
-      'creative-director', c, o, () => seeScreens(bytes, n))) });
+    see: seeScreens && ((bytes, n, phone) => door('social-monitors',
+      'creative-director', c, o, () => seeScreens(bytes, n, phone))) });
 
 const TASK = (w, review, desktop, business) => 'You direct the pictures of '
   + 'one social carousel again. The words are accepted and stay exactly as '
   + 'they are. Answer one JSON object only: {"picture":"the cover scene",'
   + '"monitors":[...],"thread":"walk"|null,"slides":{"4":{"picture":"the '
-  + 'scene","monitors":[...]}}}. Give only the frames that have a photograph '
-  + '(a frame with "screen" shows our product and takes none). A scene is '
+  + 'scene","monitors":[...],"client":false}}}. Give only the frames the '
+  + 'review changes. A frame with "screen" becomes a photograph only with '
+  + 'our screen in its monitors. "client": true when the person is not the '
+  + 'order\'s own (a customer at home, say). A scene is '
   + 'English words for a photographer: place, person, action, light, lens '
   + 'and where the calm space for the headline is; no lettering, logo or '
   + 'paper to read. Name the main person\'s age once ("aged 44"); leave '
@@ -88,7 +90,8 @@ export function directionFaults(a, w, desktop) {
     } else if (people) out.push(...sceneProblems(text)
       .map((x) => `${at}: ${x}`));
   };
-  scene(a?.picture, 'picture');
+  // the cover may be left as it is, and only some frames directed again
+  if (a?.picture !== undefined || !a?.slides) scene(a?.picture, 'picture');
   if (people && bothSexes(String(a?.picture ?? ''))) out.push('picture: '
     + 'the cast is read from these words, so name only the main person by '
     + 'sex (colleagues: "the colleague", "their")');
@@ -97,7 +100,9 @@ export function directionFaults(a, w, desktop) {
     + 'or null');
   for (const [n, s] of Object.entries(a?.slides ?? {})) {
     const had = w.design.slides?.[n - 2];
-    if (!had || had.screen) {
+    // a screen card becomes a photograph only if our screen is in it
+    const ours = s?.monitors?.some((m) => m?.screen);
+    if (!had || (had.screen && !ours)) {
       out.push(`slides.${n} is no photographed frame`);
       continue;
     }
@@ -113,13 +118,18 @@ export function directed(w, a, base) {
   const clean = ({ monitors: _m, ...rest }) => rest;
   const slides = (w.design.slides ?? []).map((s, i) => {
     const next = a.slides?.[i + 2];
-    return next ? { ...clean(s), picture: next.picture,
-      ...(next.monitors ? { monitors: next.monitors } : {}) } : s;
+    if (!next) return s;
+    const { screen: _s, picture: _p, own: _o, ...words } = clean(s);
+    // `client`: not the order's own person, so a cast of their own
+    return { ...words, [next.client ? 'own' : 'picture']: next.picture,
+      ...(next.monitors ? { monitors: next.monitors } : {}) };
   });
   const { thread: _t, base: _b, ...design } = clean(w.design);
-  return { ...w, picture: a.picture, design: { ...design, slides,
-    ...(a.monitors ? { monitors: a.monitors } : {}),
-    ...(a.thread ? { thread: a.thread } : {}),
+  const monitors = a.picture ? a.monitors : w.design.monitors;
+  const thread = a.thread ?? (a.picture ? undefined : w.design.thread);
+  return { ...w, picture: a.picture ?? w.picture, design: { ...design,
+    slides, ...(monitors ? { monitors } : {}),
+    ...(thread ? { thread } : {}),
     ...(base ? { base } : {}) } };
 }
 
@@ -159,4 +169,22 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
   }
   throw new Error(`${id}: the pictures were not directed: ${
     faults.join('; ')}`);
+}
+
+/** `w` with words changed exactly as asked: { cover: { kicker?, body? },
+ * slides: { "2": { body } } }. Nothing else moves. */
+export function reworded(w, change) {
+  const set = (had, next = {}) => {
+    for (const [k, v] of Object.entries(next)) {
+      if (!['kicker', 'headline', 'body'].includes(k)
+        || typeof v !== 'string' || !v.trim() || v.length > 200) {
+        throw new Error(`words to set: kicker, headline or body (${k})`);
+      }
+    }
+    return { ...had, ...next };
+  };
+  const slides = (w.design.slides ?? []).map((s, i) => change.slides?.[i + 2]
+    ? { ...s, en: set(s.en, change.slides[i + 2]) } : s);
+  return { ...w, design: { ...w.design, slides,
+    copy: { ...w.design.copy, en: set(w.design.copy.en, change.cover) } } };
 }

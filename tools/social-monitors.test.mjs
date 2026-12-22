@@ -147,7 +147,7 @@ test('the carried line keeps its band and meets at every edge', () => {
     frame(600)] });
   const want = { frames: 3, height: 1350, screens: [], photo: true };
   assert.deepEqual(marketingCheckDoc(doc(400), want), []);
-  assert.match(marketingCheckDoc(doc(1250), want)[0], /carried line/);
+  assert.deepEqual(marketingCheckDoc(doc(1270), want), []);
   const PATH = /d="M ([\d.]+) ([\d.]+).*?([\d.]+) ([\d.]+)"/;
   const ends = [0, 1, 2].map((at) => PATH
     .exec(threadHtml({ at, of: 3 }, 1350, '#f7c948', false)).slice(1)
@@ -155,6 +155,7 @@ test('the carried line keeps its band and meets at every edge', () => {
   assert.equal(ends[0][2], 1080);
   assert.deepEqual([ends[1][0], ends[1][2]], [0, 1080]);
   assert.ok(ends[2][2] < 1080, 'it comes to rest before the last edge');
+  assert.ok(ends[0][1] > 1350 - 50, 'under the name, clear of feet');
   assert.equal(new Set(ends.flatMap((e) => [e[1], e[3]])).size, 1);
   assert.ok(ends[0][1] > threadTop(1350));
 });
@@ -334,4 +335,98 @@ test('a locked picture has a covered corner completed, face on', async () => {
   const { data } = await sharp(made.bytes).extract({ left: 330, top: 440,
     width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
   assert.ok(data[0] < 80, 'what covers the screen stays on top');
+});
+
+const { pinScreens } = await import('./lib/social-pin-screen.mjs');
+
+test('a lit face in front of a screen is never painted over', async () => {
+  const photo = await room(`${lit(100, 300)}<circle cx="335" cy="440"
+    r="45" fill="#d9a98a"/>`);
+  const screen = await room('<rect width="1000" height="800" fill="#0a0"/>');
+  const out = await pinScreens(photo, [{ screen,
+    corners: [[100, 300], [339, 300], [339, 449], [100, 449]] }]);
+  const at = async (left, top) => (await sharp(out).extract({ left, top,
+    width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true })).data;
+  assert.deepEqual([...await at(320, 430)].slice(0, 3), [217, 169, 138]);
+  assert.ok((await at(150, 330))[0] < 40, 'the blank screen is filled');
+});
+
+test('a carried carousel stands on one ground', () => {
+  const k = { w: { design: { thread: 'walk' } } };
+  const doc = { frames: [{ ground: 'dark' }, { ground: 'panel' }] };
+  assert.deepEqual(carried(doc, k).frames.map((f) => f.ground),
+    ['dark', 'dark']);
+  assert.deepEqual(carried(doc, { w: { design: {} } }).frames[1],
+    { ground: 'panel' });
+});
+
+const { toneStep } = await import('./lib/social-seam.mjs');
+const { reworded } = await import('./lib/social-direct.mjs');
+const { ownCharacter, ownScenes } = await import('./lib/social-own-scene.mjs');
+
+test('a picture that stops short of the frame is found', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const draw = async (name, body) => {
+    fs.writeFileSync(path.join(tmp, name), await room(body));
+    return toneStep(path.join(tmp, name));
+  };
+  assert.equal(await draw('a.png', '<rect y="90" width="1000" '
+    + 'height="710" fill="#30384a"/>'), 90);
+  assert.equal(await draw('b.png', lit(100, 300)), 0);
+});
+
+test('a photograph runs to every edge, laid out as the others', () => {
+  const photo = { ground: 'dark', picture: { source: 'photo',
+    box: { x: 0, y: 90, w: 1080, h: 1350 } }, text: { stack: [
+    { slot: 'kicker', size: 28 }] } };
+  const card = { ground: 'panel', picture: { source: 'screen:x' },
+    text: { stack: [] } };
+  const k = { scenes: { 0: {}, 1: {} }, w: { design: { thread: 'walk' } } };
+  const [a, b, c] = carried({ frames: [photo, card, photo] }, k).frames;
+  assert.equal(a.picture.box.y, 0);
+  assert.equal(a.text.stack[0].size, 44);
+  assert.equal(b.picture.source, 'photo');
+  assert.deepEqual(b.text, c.text);
+});
+
+test('words are set exactly, and nothing else moves', () => {
+  const w = reworded(written, { cover: { body: 'One line.' },
+    slides: { 3: { body: 'Short.' } } });
+  assert.equal(w.design.copy.en.body, 'One line.');
+  assert.equal(w.design.copy.en.headline, 'Kept');
+  assert.equal(w.design.slides[1].en.body, 'Short.');
+  assert.equal(w.picture, written.picture);
+  assert.throws(() => reworded(written, { cover: { x: 'y' } }), /words/);
+});
+
+test('a screen card becomes a photograph only with our screen', () => {
+  const desk = [{ id: 'desktop-a', shows: 'a' }];
+  const w = { design: { slides: [{ screen: 'home', en: {} }] } };
+  const ask = (m) => directionFaults({ slides: { 2: { picture: SCENE,
+    monitors: m } } }, w, desk);
+  assert.match(ask([PLAN[0]]).join(), /no photograph/);
+  assert.deepEqual(ask([{ screen: 'desktop-a' }]), []);
+  const next = directed({ picture: 'old', ...w }, { slides: { 2: {
+    picture: SCENE, client: true, monitors: [{ screen: 'desktop-a' }] } } });
+  assert.equal(next.picture, 'old');
+  assert.equal(next.design.slides[0].own, SCENE);
+  assert.equal('screen' in next.design.slides[0], false);
+});
+
+test('a client in a frame is cast and seen as their own person', async () => {
+  const s = { own: 'A woman aged 38 at home holds a phone.' };
+  const who = { business: 'B', order: 'o' };
+  const c = ownCharacter(s, who, 3);
+  assert.equal(c.age, 38);
+  assert.notEqual(c.id, personOf({ design: { people: {
+    dress: 'smart-modest' } } }, who).id);
+  const said = [];
+  const out = await ownScenes({ w: { design: { slides: [{}, s] } }, who,
+    keep: (name, what, mk) => mk(), pin: null, doorFor: (x) => ({
+      person: async () => said.push(`cast ${x.id}`),
+      edit: async () => ({ bytes: said.push('scene') }) }) });
+  assert.equal(said.length, 2);
+  assert.match(said[0], /^cast char-/);
+  assert.equal(out[1].standIn, false);
 });

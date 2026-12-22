@@ -14,6 +14,7 @@
 //     mends that kept take)
 //   node ... lock p1 --take <id> --spend   (that very take is the cover,
 //     cropped, and its main person the cast person of the piece)
+//   node ... say p1 --words <json>   (words set exactly, free)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
 import { lockRun } from './lib/run-lock.mjs';
@@ -38,7 +39,8 @@ const noneAsked = async () => {
 };
 const usage = (why) => { console.error(why); process.exit(2); };
 
-if (!['status', 'next', 'words', 'read', 'redraw', 'direct', 'lock', ...ACTS]
+if (!['status', 'next', 'words', 'read', 'redraw', 'direct', 'lock',
+  'say', ...ACTS]
   .includes(verb)) {
   usage(`unknown: ${verb}`);
 }
@@ -49,7 +51,7 @@ if (PAID.includes(verb) && !process.argv.includes('--spend')) {
 // the model is named by the environment, as on the host
 const model = process.env.MARKETING_SOCIAL_MODEL;
 if (PAID.includes(verb) && !model) usage('set MARKETING_SOCIAL_MODEL');
-if ([...ACTS, 'words', 'read', 'redraw', 'direct', 'lock'].includes(verb)
+if ([...ACTS, 'words', 'read', 'redraw', 'direct', 'lock', 'say'].includes(verb)
   && !piece) {
   usage(`${verb} needs a piece, as p1`);
 }
@@ -84,6 +86,11 @@ if (verb === 'words') {
       .split(',').filter(Boolean).map(Number));
   console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
     design: w.design, caption: w.caption, left: w.left }, null, 1));
+}
+if (verb === 'say') {
+  const file = process.argv[process.argv.indexOf('--words') + 1];
+  const w = await run.say(piece, JSON.parse(fs.readFileSync(file, 'utf8')));
+  console.log(JSON.stringify({ design: w.design }));
 }
 if (verb === 'lock') {
   const take = process.argv[process.argv.indexOf('--take') + 1];

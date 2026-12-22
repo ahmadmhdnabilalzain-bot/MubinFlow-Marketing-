@@ -141,6 +141,11 @@ function white(img, inside) {
   return list.map((v) => v.sort((a, b) => a - b)[Math.floor(v.length * 0.9)]);
 }
 
+// a blank screen is near grey: a face in front of it is not, however
+// bright, and is left as photographed
+const grey = (rgb) => Math.min(1, Math.max(0,
+  (42 - (Math.max(...rgb) - Math.min(...rgb))) / 20));
+
 const SUB = [0.25, 0.75];
 
 // the pixels a quad touches, each with its share and screen colour
@@ -196,7 +201,8 @@ export async function pinScreens(photo, pins) {
     for (const [i, share, rgb] of all) {
       const under = [0, 1, 2].map((c) => img.data[i * 3 + c]);
       const clear = Math.min(1, Math.max(0,
-        (Math.min(...under) / Math.max(1, Math.min(...top)) - 0.45) / 0.25));
+        (Math.min(...under) / Math.max(1, Math.min(...top)) - 0.45) / 0.25))
+        * grey(under);
       for (let c = 0; c < 3; c++) {
         // white maps to the photograph's own pixel; glare stays on top
         const made = rgb[c] * under[c] / 255

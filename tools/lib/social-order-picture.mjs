@@ -37,11 +37,11 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 
 /** The screens seen in a take are kept beside it: a redraw asks nobody. */
 function keptSeer(see, fileOf) {
-  return see && (async (bytes, n) => {
+  return see && (async (bytes, n, phone) => {
     const file = fileOf('screens', `${n} ${sha(bytes)}`)
       .replace(/png$/, 'json');
     if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file));
-    const found = await see(bytes, n);
+    const found = await see(bytes, n, phone);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify(found));
     return found;
@@ -56,7 +56,7 @@ function keptSeer(see, fileOf) {
  * the take locked as the cover, or null. `standIns`: may a
  * labelled stand-in pass as a piece? */
 export function pictureSteps({ make, finish, dir, standIns, cover,
-  scenes, monitors, chosen }) {
+  scenes, monitors, chosen, own }) {
   const picture = async (c, o, id, w, pre) => {
     const fileOf = (name, what) => path.join(dir(c, o),
       `${id}-${name}-${sha(what)}.png`);
@@ -80,9 +80,9 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     if (!pre && r.standIn && !standIns) return r;
     // a slide's scene is made from the real cover as it was shot, its
     // screens still blank, never from a stand-in
-    const more = r.standIn ? {} : await scenes?.(c, o, w,
-      r.blank ?? r.bytes,
-      (name, what, mk) => paidFor(fileOf(name, what), mk), pin) ?? {};
+    const keep = (name, what, mk) => paidFor(fileOf(name, what), mk);
+    const more = r.standIn ? {} : { ...await scenes?.(c, o, w,
+      r.blank ?? r.bytes, keep, pin), ...await own?.(c, o, w, keep, pin) };
     const f = await finish(c, o, id, w, { ...r, scenes: more });
     return { ...r, ...f, bytes: r.bytes, scenes: more };
   };

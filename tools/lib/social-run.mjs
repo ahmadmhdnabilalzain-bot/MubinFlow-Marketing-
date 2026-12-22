@@ -55,6 +55,12 @@ export async function openRun({ records, folder, say, wiring = {},
       if (!p?.request) throw new Error(`${id} waits for no change`);
       return wired.ports.direct(C, O, p, review, base);
     },
+    say: async (id, change) => {
+      const rec = await records.get('social-order', `${C}/${O}`);
+      const p = rec?.pieces.find((x) => x.id === id);
+      if (!p?.request) throw new Error(`${id} waits for no change`);
+      return wired.ports.say(C, O, p, change);
+    },
     lock: async (id, take) => {
       const rec = await records.get('social-order', `${C}/${O}`);
       const p = rec?.pieces.find((x) => x.id === id);
