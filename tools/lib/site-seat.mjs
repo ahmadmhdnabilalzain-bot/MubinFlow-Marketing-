@@ -69,7 +69,8 @@ const sameKind = (was, now) => now !== undefined && (was === undefined
 
 /** Asks, then repairs only the faulted fields, at most REPAIRS times.
  * `check(answer)` returns [{ field, fault }]. An answer still wrong is
- * never kept as final: its files go, and a restart asks again. */
+ * never reused: its files are set aside to be read (.refused), and a
+ * restart asks again. */
 export async function seatRepaired(ctx, spec, check) {
   const note = faultsFile(ctx, spec);
   const asked = fs.existsSync(note) ? { ...spec,
@@ -87,7 +88,9 @@ export async function seatRepaired(ctx, spec, check) {
   }
   const left = check(out);
   if (left.length === 0) return out;
-  for (const file of used) fs.rmSync(file, { force: true });
+  for (const file of used.filter((x) => fs.existsSync(x))) {
+    fs.renameSync(file, `${file}.refused`);
+  }
   writeAtomic(note, `${lines(left)}\n`);
   throw new Error(`${spec.step}: still wrong after ${REPAIRS} repairs: ${
     left.map((b) => `${b.field}: ${b.fault}`).join('; ')}`);

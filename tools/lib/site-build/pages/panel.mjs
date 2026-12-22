@@ -5,9 +5,11 @@ import { esc } from '../html.mjs';
 const small = (f) => `<source media="(max-width:40rem)" srcset="${f.src}" `
   + `width="${f.w}" height="${f.h}">`;
 
-export function panel(s, cls, alt, { eager, crop } = {}) {
+export function panel(s, cls, alt, { eager, crop, sizes } = {}) {
   const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
-    esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+    esc(alt)}"${alt ? '' : ' role="presentation"'}${
+    eager ? ' fetchpriority="high"' : ' loading="lazy"'}${
+    sizes ? ` data-sizes="${sizes}"` : ''}>`;
   const inner = crop && s.focus
     ? `<picture>${small(s.focus)}${img}</picture>` : img;
   return `<figure class="pp-panel ${cls}">${inner}</figure>`;

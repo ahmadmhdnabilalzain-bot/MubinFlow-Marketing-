@@ -18,11 +18,6 @@ const both = (en, ar) => ({ en, ar });
 /** Sentences joined by one full stop each. */
 const joined = (list) => list.map((t) => t.replace(/\.$/, '')).join('. ');
 
-/** A paragraph of 40 to 60 words made of the repository's own Arabic. */
-const arBlock = (i) => joined([LINE, AR.footer.tagline,
-  ...(i ? [PARTS[i % PARTS.length]] : []), LINE, AR.footer.tagline])
-  .split(/\s+/).slice(0, 56).join(' ');
-
 export const firstScreenFixture = () => ({
   headline: both('See complete business systems built for the work you do.',
     AR.footer.tagline),
@@ -77,8 +72,8 @@ const md = (h1, lead, sections) => [`# ${h1}`, lead,
 
 const brokersPage = (base) => ({ ...base,
   english: md('One system for UAE insurance brokers', EN.lead, EN.sections),
-  arabic: md(AR.sectors.insurance.name, arBlock(0),
-    PARTS.slice(0, 4).map((h, i) => [h, arBlock(i + 1)])),
+  arabic: md(AR.sectors.insurance.name, arOwn(6),
+    PARTS.slice(0, 4).map((h, i) => [h, arOwn(7 + i)])),
   callsToAction: [{ label: both('Book a demo', 'طلب عرض توضيحي'),
     destination: '/contact?product=insurance-brokers#form' }],
 });
@@ -104,28 +99,31 @@ const MK = {
 };
 
 // Arabic: the repository's own sentences, in an order no other page uses
-const MK_AR = ['وأنت تعتمد كل عمل قبل استخدامه', AR.footer.tagline, LINE];
-const mkBlock = (i) => joined([0, 1, 2, 3, 4, 5].map((n) =>
-  MK_AR[(n + i) % MK_AR.length])).split(/\s+/).slice(0, 52).join(' ');
-
 const marketingPage = (base) => ({ ...base,
   callsToAction: [{ label: both(`Start ${MARKETING}`, `ابدأ ${MARKETING}`),
     destination: CLIENT_APP }],
   english: md('Marketing you approve before it is used', MK.lead,
     MK.sections),
-  arabic: md(AR.sectors.marketing.name, mkBlock(0),
-    [[AR.footer.product, mkBlock(1)], [AR.footer.about, mkBlock(2)]]),
+  arabic: md(AR.sectors.marketing.name, arOwn(11),
+    [[AR.footer.product, arOwn(12)], [AR.footer.about, arOwn(13)]]),
 });
 
 const AIM = 'We aim to be the strongest and most advanced software solution '
   + 'provider in the region.';
 
-// each block its own order of the pool, so no page repeats another
-const POOL = [...MK_AR, AR.footer.about, AR.footer.contact,
-  AR.sectors.marketing.name, AR.footer.product];
-const arOwn = (seed) => joined(Array.from({ length: 24 }, (_, i) =>
-  POOL[(seed + i * (seed % 2 ? 2 : 3) + Math.floor(i / POOL.length))
-    % POOL.length])).split(/\s+/).slice(0, 50).join(' ');
+// each block its own run of the gated store's sentences, so no page
+// repeats another and no phrase is stuffed
+const STORE = JSON.parse(fs.readFileSync(new URL(
+  '../../org/client-arabic/ar.json', import.meta.url), 'utf8'));
+const PLAIN = /^[\u0600-\u06FF\s\u060C.]{25,120}$/;
+// a word ending in a kaf addresses one person: the copy gate refuses it
+const SINGULAR = /ك(?![\u0621-\u064A])/;
+const POOL = [...new Set(Object.values(STORE).flatMap((g) => Object.values(g))
+  .map((v) => [v].flat().join('')).filter((v) => PLAIN.test(v)
+    && !SINGULAR.test(v) && !/الإمارات|سعر|شهادة|قريب/.test(v)))];
+// block `n` takes the n-th run of 8, so no two blocks share a sentence
+const arOwn = (n) => joined(POOL.slice((n - 1) * 8, n * 8))
+  .split(/\s+/).slice(0, 59).join(' ');
 
 const aboutPage = (base) => ({ ...base,
   english: md('One business solution, built sector by sector',
@@ -187,6 +185,7 @@ const contactFixture = () => ({
   invalid: both('Please fill in the marked fields.', AR.footer.tagline),
   failed: both('Your message was not sent. Please try again.',
     AR.footer.tagline),
+  product: both('Product', AR.footer.product),
 });
 
 const filed = (doc, lang) => fs.readFileSync(new URL(
@@ -215,12 +214,51 @@ export const pagesBriefFixture = () => {
   return brief;
 };
 
+// three questions on each product page, no sentence on two pages
+const ASK = ['Who uses it?', 'What does a day start with?',
+  'What can a client see?'];
+const answer = (name, i) => `${name}, answer ${i + 1}: the team opens the `
+  + 'work of the day on one screen, each person sees only what belongs to '
+  + 'them, every step keeps its date and status, and anything that waits '
+  + 'for a decision is shown first so nothing is left behind by mistake '
+  + 'on a busy morning.';
+// Arabic answers: runs of the store's words in reverse sentence order, so
+// none matches a page's own block
+const BACK = joined([...POOL].reverse()).split(/\s+/);
+const arAnswer = (n) => BACK.slice(n * 50, n * 50 + 50).join(' ');
+const FAQ_AT = { [BROKERS]: 0, [MARKETING]: 3 };
+
+function withFaq(pages) {
+  for (const [path, name] of [['/insurance-brokers', BROKERS],
+    ['/marketing', MARKETING]]) {
+    const page = pages.find((p) => p.path === path);
+    page.faq = ASK.map((q, i) => ({
+      question: both(`${q} (${name})`, AR.footer.product),
+      answer: both(answer(name, i), arAnswer(FAQ_AT[name] + i)) }));
+  }
+}
+
+/** The concept's own home sections, the switch and the product choice. */
+function homeKeys(products) {
+  return {
+    home: { about: { heading: both('Who makes it', AR.footer.about),
+      text: both('QuotesDone Technologies, in Dubai, makes each system '
+        + 'around the work of one sector.', AR.footer.tagline) },
+    products: products.map((product) => ({ product,
+      line: both(`${product}, in one place.`, AR.footer.tagline) })),
+    closing: { heading: both('Talk to the team', AR.footer.contact) } },
+    languageSwitch: { ar: 'العربية', en: 'English' },
+  };
+}
+
 /** The five-page fixture with the first screen and clean product pages. */
 export function pagesCopyFixture() {
   const copy = copyFixture();
   copy.firstScreen = firstScreenFixture();
   copy.contactForm = contactFixture();
+  Object.assign(copy, homeKeys([BROKERS, MARKETING]));
   copy.pages = copy.pages.map((p) => signed(CLEAN[p.path]?.(p) ?? p));
+  withFaq(copy.pages);
   copy.pages.push(...LEGAL());
   return copy;
 }

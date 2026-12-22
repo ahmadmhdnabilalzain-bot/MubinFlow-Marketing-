@@ -11,6 +11,7 @@ import http from "node:http";
 import path from "node:path";
 import { marketingFileSiteBar } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { eachClient } from "./each-client";
 import { websiteOrders } from "./runner-orders";
 import type { RunnerStep, RunnerWiring } from "./runner-steps";
 
@@ -91,15 +92,16 @@ export function siteBarStep(h: ProdHost, w: RunnerWiring): RunnerStep {
     if (!d || !w.bar) return [];
     const port = websiteOrders(h, d), out: string[] = [];
     const all = await h.ports.store.operatorViewClientIds();
-    for (const c of all.ok ? all.clients : []) {
+    const bar = w.bar;
+    await eachClient(all.ok ? all.clients : [], async (c) => {
       for (const id of await port.orders(c)) {
         const st = await port.state(c, id);
         if (st.step !== "hosting" && st.step !== "launch") continue;
         const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
-        const said = await one(h, w, w.bar, c, job);
+        const said = await one(h, w, bar, c, job);
         if (said) out.push(`${job}: ${said}`);
       }
-    }
+    });
     return out;
   } };
 }

@@ -3,8 +3,9 @@
 // rules: facts only, live products only, no price, never CRM or ERP,
 // smart before AI, no compliance claim, UAE only, no invented figures.
 import { makerCredits, withoutCredits } from './maker-credit.mjs';
-import { ownerTermsFaults } from './owner-terms-gate.mjs';
+import { BRAND_TERM, ownerTermsFaults } from './owner-terms-gate.mjs';
 import { promiseFaults } from './site-promises.mjs';
+import { filedTexts } from './site-filed.mjs';
 
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
@@ -41,16 +42,26 @@ const western = (t) => String(t).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,
 const numbers = (t) => western(t).match(/\d+(?:[.,]\d+)*/g) ?? [];
 
 /** Insurers' price quotes, a listed feature of a product: not a price of
- * ours ("our quotes" keeps its suffix and stays refused). */
-const QUOTES = /عروض (ال)?أسعار(?![\u0621-\u064A])/g;
+ * ours ("our quotes" keeps its suffix and stays refused). One quote is
+ * the term the Arabic seats are told to use. */
+const QUOTES = /عرو?ض (ال)?(أسعار|سعر)(?![\u0621-\u064A])/g;
+
+/** An owner term with the sentence that broke it: a writer told only the
+ * rule cannot find the place, and repairs blind. */
+const toldTerm = (f) => `${f.term}: "${f.line.slice(0, 160)}"${
+  f.term === BRAND_TERM
+    ? '; name the full product there, or say "we" or "our products"' : ''}`;
 
 /** `parts`: { field: text }. `facts`: the fact sheet. */
 export function copyFaults(parts, facts) {
   const known = new Set(numbers(JSON.stringify(facts)));
   const out = [];
   let ai = 0;
+  let aiIn = null;
   for (const [field, raw] of Object.entries(parts)) {
-    const text = western(raw ?? '').replace(facts.licence || '\u0000', '');
+    // the licence and the client's filed lines are not ours to judge
+    const text = [facts.licence, ...filedTexts(facts)].filter(Boolean)
+      .reduce((t, own) => t.replaceAll(western(own), ''), western(raw ?? ''));
     const priced = facts.quotes ? text.replace(QUOTES, 'العروض') : text;
     for (const [what, re] of [...RULES, ...ORDER_RULES]) {
       const m = re.exec(what === 'a price' ? priced : text);
@@ -69,15 +80,18 @@ export function copyFaults(parts, facts) {
     }
     const hits = text.match(AI)?.length ?? 0;
     ai += hits;
+    // the repair names the field to answer: English, else where it is
+    if (hits && aiIn !== 'english') aiIn = field;
     if (hits && /heading|title|cta/i.test(field)) out.push({ field,
       fault: 'AI leads here; "smart" leads, AI is mentioned in place' });
     // 4kl (never "AI") is held by the AI rule below instead (4to)
     const credits = makerCredits(facts.footer?.lines);
     out.push(...ownerTermsFaults(withoutCredits(text, credits))
-      .filter((f) => f.id !== '4kl')
-      .map((f) => ({ field, fault: f.term })));
+      .filter((f) => f.id !== '4kl' && !(f.id === '4rq' && facts.quotes
+        && ownerTermsFaults(priced, ['4rq']).length === 0))
+      .map((f) => ({ field, fault: toldTerm(f) })));
   }
-  if (ai > 1) out.push({ field: 'english',
+  if (ai > 1) out.push({ field: aiIn,
     fault: `AI is named ${ai} times; once at most on a page` });
   return out;
 }

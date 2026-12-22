@@ -33,6 +33,11 @@ export const RULES = [
   S(/^packages\/e2e-agency\/src\/client\.ts$/, 'made-up client'),
   S('packages/road/src/steps-start.ts', 'made-up client'),
   S('tools/lib/site-fixture.mjs', 'fixture builder'),
+  S('tools/lib/site-build-fixture.mjs', 'fixture of the build tests'),
+  M('tools/lib/site-build/render.mjs',
+    'the Arabic colon and comma that part a title; never shown'),
+  F('tools/lib/site-build/ui-words.mjs',
+    'the name of the Arabic language, as every language menu writes it'),
   M('tools/lib/site-build/copy-parse.mjs',
     'the Arabic question mark that ends a sentence; never shown'),
   M('tools/lib/site-copy-gates.mjs',
@@ -59,7 +64,18 @@ export const RULES = [
     'tools/lib/site-legal-offer.mjs'],
   'verb forms, headings and claim words the site text checks look for; '
     + 'never shown'),
-  G('tools/lib/site-copy-doc.mjs', 'the Vision heading the writer is told '
+  G('tools/lib/site-copy-fixed.mjs', 'the names of the two languages on '
+    + 'the switch, each in its own script'),
+  G('tools/lib/site-filed.mjs', 'the check that a filed line ends as a '
+    + 'sentence; the lines themselves are read from the client\'s source'),
+  G('tools/lib/site-lines-arabic.mjs', 'the term the Arabic seat is told to '
+    + 'use; its lines go through the gate'),
+  M('tools/lib/site-legal-subjects.mjs', 'fixed words matched in the filed '
+    + 'legal texts and proposed back to the client for approval'),
+  S('tools/lib/site-standins-parts.mjs', 'stand-in writer of the tests'),
+  M('tools/lib/site-legal-language.mjs', 'the plural letters an edit of '
+    + 'a filed legal text may add; no line of its own'),
+  G('tools/lib/site-copy-page.mjs', 'the Vision heading the writer is told '
     + 'to use: it goes through the page gate with its page on every order'),
   S('tools/lib/site-standins-testkit.mjs', 'stand-in writer of the tests'),
   G('tools/lib/site-sheet-lines.mjs', 'the brand sheet\'s Arabic lines: '
@@ -74,6 +90,8 @@ export const RULES = [
   I('org/visual-evidence.json',
     'rival page titles quoted as evidence; no client sees it'),
   S('tools/live/web-b-reach/order.mjs', 'a made-up client in a live run'),
+  M('packages/site-deploy/proof/site-worker.mjs',
+    'one Arabic letter repeated to fill a long message; never shown'),
   M('tools/live/web-b-reach/prove.mjs',
     'an Arabic phrase the proof reads on a page; never shown'),
   I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),
@@ -119,6 +137,14 @@ export const RULES = [
   S('tools/social-order-scenario.mjs', 'a scenario script'),
   S('tools/lib/social-order-next-cases.mjs', 'stand-in cases of a test'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
+  S('tools/lib/social-carousel-cases.mjs', 'test cases'),
+  S('tools/lib/social-carousel-path-cases.mjs', 'test cases'),
+  S('tools/lib/social-rehearsal-standins.mjs',
+    'rehearsal stand-in, no client'),
+  S('tools/arabic-image-check.mjs',
+    'one right and one wrong line the image build tries the checkers on'),
+  M('tools/lib/languagetool-server.mjs',
+    'the one letter the readiness ping sends; never shown'),
   F('packages/signup/src/issuer.ts',
     'the Arabic trade name of the issuer is a legal name (4vk)'),
   M(/^tools\/(arabic-check|arabic-tools|lib\/arabic-tools)/,

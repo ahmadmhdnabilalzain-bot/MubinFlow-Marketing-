@@ -45,9 +45,12 @@ describe("the host's background", () => {
       await oneLife(h, "first");
       // the scheduler holds the live checks (4qz) and the follow-ups (4qt)
       const taken = await slots(db);
-      for (const step of ["scheduler/", "jobs/"]) {
+      for (const step of ["scheduler/", "jobs/", "tick-watch/"]) {
         expect(taken.some((k) => k.startsWith(step))).toBe(true);
       }
+      // the tick ran under the one-host lease and was noted for the watch
+      expect((await db.query("select key from host_kv where area = 'lease' "
+        + "and key = 'tick-done'")).rows.length).toBe(1);
       await oneLife(await host(db, { migrate: false }), "second");
       const owners = (await beats(h)).map((b) => b.key).sort();
       expect(owners).toEqual(["first", "second"]);

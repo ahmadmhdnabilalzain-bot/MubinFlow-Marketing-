@@ -5,6 +5,7 @@
 // finding is either gone (the text was fixed at its source) or cleared
 // by a named reason in tools/arabic-tools-cleared.json (correct Arabic
 // that a tool's dictionary lacks, or a rule that misfires).
+import { LT_PORT } from './languagetool-server.mjs';
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -36,7 +37,7 @@ export async function toolVersions() {
     } catch { return "data unknown"; }
   })();
   const hs = spawnSync("hunspell", ["--version"], { encoding: "utf8" });
-  const res = await gatedFetch("http://127.0.0.1:8081/v2/check", { method:
+  const res = await gatedFetch(`http://127.0.0.1:${LT_PORT}/v2/check`, { method:
     "POST", headers: { "content-type": "application/x-www-form-urlencoded"
     }, body: new URLSearchParams({ language: "ar", text: "ا" }) })
     .then((r) => r.json()).catch(() => ({}));

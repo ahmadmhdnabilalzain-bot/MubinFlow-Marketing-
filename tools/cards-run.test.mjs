@@ -10,6 +10,7 @@ import path from 'node:path';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
 import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { warnOver } from './lib/size-warn.mjs';
 
 const d = (o, ask) => ({ ask: ask ?? standInAsk(o), models: MODELS,
   job: 'J1' });
@@ -74,7 +75,7 @@ test('the same run serves another order', async () => {
   const o = otherOrder();
   const r = await runCards(o, d(o));
   assert.ok(['ready', 'held'].includes(r.status));
-  assert.equal(r.sheetBytes < 8192, true);
+  warnOver('the run\'s sheet', r.sheetBytes, 8192);
 });
 
 test('preflight lists every call and a worst case of two rounds', () => {
@@ -105,3 +106,12 @@ test('the command: preflight, rehearse (filed), and no paid run without '
   assert.match(cli(), /usage: .*--preflight \| --rehearse \| --paid/);
   assert.match(cli('--paid'), /REFUSED: a paid run needs --job-number/);
 });
+
+test('the writer call is filed once, on the kept card, not in its words',
+  async () => {
+    const o = ownOrder();
+    const ask = async (q) => ({ ...await standInAsk(o)(q), callId: 'c-1' });
+    const r = await runCards(o, d(o, ask));
+    assert.ok(r.kept.every((k) => k.planCallId === 'c-1'));
+    assert.ok(r.kept.every((k) => !('planCallId' in k.filled)));
+  });

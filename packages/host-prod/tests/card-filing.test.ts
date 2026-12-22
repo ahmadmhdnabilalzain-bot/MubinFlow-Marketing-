@@ -96,4 +96,15 @@ describe("card records in the store", () => {
     await expect(fileCardDocs(h, CLIENT, "C-0001-J001", file))
       .rejects.toThrow(/stray/);
   });
+
+  it("takes the plan call the real writers' records carry", async () => {
+    const h = await held();
+    const file = orderDir(["concept-cards"]);
+    const doc = path.join(path.dirname(file), "docs", "concept-cards.json");
+    const body = JSON.parse(fs.readFileSync(doc, "utf8"));
+    body.kept[0].planCallId = "3f1c2a9e-1111-4222-8333-944445555666";
+    fs.writeFileSync(doc, JSON.stringify(body));
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    expect(await documents(h)).toHaveLength(1);
+  });
 });

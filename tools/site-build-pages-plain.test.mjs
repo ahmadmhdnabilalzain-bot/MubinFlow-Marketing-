@@ -32,7 +32,7 @@ test('an order rule of ours never reaches a composed page', () => {
 const WORDS = Object.fromEntries(['name', 'email', 'subject', 'demo',
   'question', 'enquiry', 'privacy', 'message', 'consent', 'send',
   'success', 'invalid',
-  'failed'].map((k) => [k, { en: k, ar: k }]));
+  'failed', 'product'].map((k) => [k, { en: k, ar: k }]));
 const contact = () => contactBody({ doc: { en: { lead: [], sections: [] } } },
   'en', { contactForm: WORDS, formKey: 'contact', first: { groups: [
     { product: { en: 'MubinFlow - Marketing', ar: 'x' } }] } });

@@ -2,6 +2,7 @@
 // product's real screens stand as a group, one on each side of the
 // headline (the rest of the page is stage-scenes.mjs). Every word comes
 // from website-copy (`firstScreen`); a missing field stops the build.
+import { nameLines } from './names.mjs';
 import { esc, tagOf } from './html.mjs';
 
 /** The fields the first screen cannot be made without, per language. */
@@ -41,7 +42,8 @@ const word = (v, lang, cls) => (v?.[lang]
 export function productName(g, lang, tag) {
   const live = g.live?.[lang] ? ` <span class="st-live"><i></i>${
     esc(g.live[lang])}</span>` : '';
-  return `<${tag} class="st-name">${esc(g.product[lang])}${live}</${tag}>`;
+  return `<${tag} class="st-name">${nameLines(g.product[lang])}${
+    live}</${tag}>`;
 }
 
 /** What a screen's picture shows, in the page's language: the product

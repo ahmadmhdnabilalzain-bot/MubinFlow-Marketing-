@@ -569,6 +569,7 @@
             "propertyNames": {"type": "string"},
             "additionalProperties": {}
           },
+          "planCallId": {"type": "string", "minLength": 1, "maxLength": 80},
           "filled": {
             "type": "object",
             "properties": {

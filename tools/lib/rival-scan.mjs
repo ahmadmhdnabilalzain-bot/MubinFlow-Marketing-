@@ -23,6 +23,16 @@ const hostOf = (url) => {
   try { return new URL(url).host.replace(/^www\./, ''); } catch { return ''; }
 };
 
+// the second part of an ending such as co.uk or com.au
+const SECOND = ['co', 'com', 'net', 'org', 'gov', 'ac', 'edu'];
+
+/** The company's own label: before the ending, never `uk.` or `shop.`. */
+function labelOf(host) {
+  const parts = host.split('.').slice(0, -1);
+  if (parts.length > 1 && SECOND.includes(parts.at(-1))) parts.pop();
+  return parts.at(-1) ?? host;
+}
+
 /** The words of the client's kind of service. */
 function serviceWords(order) {
   const long = String(order.sectorWords ?? '');
@@ -66,7 +76,7 @@ export async function scanRivals(order, { search, sites }, now) {
   const dropped = [];
   for (const [host, url] of await candidates(serviceWords(order), search)) {
     if (rivals.length >= RIVALS_MAX) break;
-    const name = host.split('.')[0];
+    const name = labelOf(host);
     const site = await sites.read(url);
     const why = weakness(site);
     if (why) dropped.push({ name, url, why });

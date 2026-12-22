@@ -15,6 +15,7 @@ export const QA_STANDINS = { posts: ['/api/count'] };
  * checks pass; going live still refuses (needsOf). */
 export const withPendingMark = (html) => (
   html.includes(`href="${APP_PENDING}"`)
+    && !html.includes(`id="${APP_PENDING.slice(1)}"`)
     ? html.replace('</main>', `<span id="${APP_PENDING.slice(1)}" `
       + 'hidden></span>\n</main>')
     : html);

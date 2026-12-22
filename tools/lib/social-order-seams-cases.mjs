@@ -1,5 +1,6 @@
 // Runs the seat cases of tools/social-order-seams.test.mjs under tsx
 // (the seams import TypeScript) and prints the counts as JSON.
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -25,8 +26,9 @@ function run({ failFirst }) {
       return { ...p, caption: { en: 'Bread, ready by 3 pm.',
         ar: p.caption.ar } }; },
     revise: async (_b, p) => p };
-  const seams = socialSeams({ agents, base, platform: 'instagram',
-    jobsRoot: path.join(base, 'jobs'), job: 'INT-social-t',
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram',
+    jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm' }) });
   return { seams, calls };
@@ -49,9 +51,10 @@ const gated = {};
 for (const [name, agents] of [['write', { write: async () => [bad] }],
   ['repair', { repair: async () => bad }],
   ['revise', { revise: async () => bad }]]) {
-  const seams = socialSeams({ agents: { seat: async () => ({ ok: true }),
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents: { seat: async () => ({ ok: true }),
     ...agents }, base, platform: 'instagram',
-  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-g',
+  jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ business: 'K', sector: 'bakery',
     goals: 'orders', tone: 'warm' }) });
   const id = `o-g-${name}`;
@@ -59,9 +62,10 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
     .catch(() => null);
   if (name === 'write') { gated.write = ok.ok === false
     && /4sv/.test(ok.message); continue; }
-  const base1 = (await (socialSeams({ agents: { write: async () => [post],
+  const base1 = (await (socialSeams({ arabicGate: standInArabic,
+  agents: { write: async () => [post],
     seat: async () => ({ ok: true }) }, base, platform: 'instagram',
-  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-g',
+  jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
   briefOf: async () => ({ business: 'K', sector: 'bakery', goals: 'o',
     tone: 'w' }) })).makeSet('c', id, 1, '2026-12-21T08:00:00Z')).pieces[0];
   gated[name] = await seams[name]('c', id, base1, 'x').then(() => false,
@@ -73,10 +77,11 @@ out.gated = gated;
 {
   const tags = { ...post, hashtags: ['#followforfollow', '#bakery'] };
   let fixed = 0;
-  const mk = (repair) => socialSeams({ agents: { write: async () => [tags],
+  const mk = (repair) => socialSeams({ arabicGate: standInArabic,
+  agents: { write: async () => [tags],
     seat: async () => ({ ok: true }), repair }, base, hashtags: true,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
-  job: 'INT-social-h', briefOf: async () => ({ business: 'K',
+  job: (o) => `INT-social-${o}`, briefOf: async () => ({ business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
   const good = await mk(async (_b, p, why) => { fixed++;
     return { ...p, hashtags: ['#bakery', '#UAE'] }; })

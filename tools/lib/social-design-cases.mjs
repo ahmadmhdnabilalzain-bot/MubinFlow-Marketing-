@@ -1,6 +1,7 @@
 // Runs the cases of tools/social-design.test.mjs under tsx: a social
 // order's seams with the design step, a scripted writer and a made
 // picture; prints the findings as JSON. No model call, no fal call.
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -34,7 +35,8 @@ async function run(name, { ws, proof = true, perf, door, repair }) {
   repair: async (_b, p, why) => { seen.repair.push(why);
     return repair ? repair(p) : p; },
   seat: async () => ({ ok: true }), revise: async (_b, p) => p };
-  const seams = socialSeams({ agents, base, platform: 'instagram',
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`, proof,
     briefOf: async () => brief, pictures: async () => ({ bytes,
       standIn: false }), performanceOf: async () => perf,

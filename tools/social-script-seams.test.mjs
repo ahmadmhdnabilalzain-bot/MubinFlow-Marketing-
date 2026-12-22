@@ -6,6 +6,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import './lib/ts-load.mjs';
+const { scriptFaults } = await import('./lib/social-order-script.mjs');
 
 const root = new URL('..', import.meta.url).pathname;
 const r = spawnSync(process.execPath, ['--import', 'tsx',
@@ -45,4 +47,23 @@ test('after the window every video is made and the month is shown', () => {
   assert.equal(got.review.videosMade, 8);
   assert.equal(got.review.allWaiting, true);
   assert.equal(got.review.shownTogether, true);
+});
+test('a comment on a script is not held as an edited script', () => {
+  const w = { film: { shots: [{ seconds: 5, scene: 'desk',
+    line: 'One door.' }] } };
+  assert.deepEqual(scriptFaults('calmer, and name us', w), []);
+  assert.equal(scriptFaults('Voice: Another line.', w).length, 1);
+});
+test('new words on a made video wait for a new approval', () => {
+  assert.equal(got.changed.words, 'open');
+  assert.equal(got.changed.wordsHeld, 'held');
+  assert.match(got.changed.wordsScript, /Open from seven/);
+});
+test('a music change is rendered and shown with no new approval', () => {
+  assert.equal(got.changed.music, 'approved');
+  assert.equal(got.changed.musicShown, 'waiting');
+});
+test('planted: a fix may not change an approved script', () => {
+  assert.match(got.fix.refused, /change the approved script/);
+  assert.equal(got.fix.rendered, 0);
 });

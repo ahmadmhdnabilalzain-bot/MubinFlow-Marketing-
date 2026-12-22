@@ -84,13 +84,19 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
   const want = piecesForPackage(pkg, days);
   const sets = () => queuedMessages(rec, client);
   const previews = (await sets()).filter((m) => m.kind === "preview");
-  expect(previews).toHaveLength(want);
+  // the month is shown whole (4wm): one email, every piece waiting
+  expect(previews).toHaveLength(1);
+  const first = await rec.get<{ pieces: { status: string }[] }>(
+    "social-order", `${client}/${order.id}`);
+  expect(first!.pieces.filter((x) => x.status === "waiting"))
+    .toHaveLength(want);
   for (const m of previews) {
     t.line("preview", m);
     expect(appHasRoute(APP, m.link!)).toBe(true);
   }
-  say(`first set: ${previews.length} previews (package ${pkg} over `
-    + `${days} days gives ${want}); each link is a route of the app`);
+  say(`first set: ${first!.pieces.length} pieces in one preview mail `
+    + `(package ${pkg} over ${days} days gives ${want}); its link is a `
+    + "route of the app");
   say(`client sees (${lang}): "${previews[0]![lang].slice(0, 110)}" `
     + `with link ${previews[0]!.link}`);
   t.did("first-set");

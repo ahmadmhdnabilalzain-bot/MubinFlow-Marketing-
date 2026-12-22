@@ -170,6 +170,12 @@
     "packages/media-gen/src/dialogue-shot.ts",
     "packages/media-gen/src/dub-relip.ts"
    ]
+  },
+  {
+   "why": "smoke run of the host: its model door is a stand-in",
+   "files": [
+    "tools/lib/host-smoke-world.mjs"
+   ]
   }
  ],
  "notGeneration": [
@@ -195,7 +201,8 @@
   {
    "why": "local open-source checkers; no model call, no work made",
    "files": [
-    "tools/lib/arabic-tools-tier.mjs"
+    "tools/lib/arabic-tools-tier.mjs",
+    "tools/lib/languagetool-server.mjs"
    ]
   },
   {

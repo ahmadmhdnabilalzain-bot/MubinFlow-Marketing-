@@ -1,6 +1,7 @@
 // The real production wiring the journeys sign up on (LEDGER 4sy): the
 // host over an in-process database, its sign-up world, the queue, and
 // Stripe as the host chooses it (its HTTP is the one stand-in).
+import { standInArabic } from "../../tools/lib/social-arabic.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -178,7 +179,8 @@ export async function payAndStart(w: World, t: {
 const AR_LINE = "خبز طازج كل صباح";
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready by 8 am.", ar: AR_LINE } };
+  caption: { en: "Fresh bread, ready by 8 am.", ar: AR_LINE },
+  hashtags: ["#UAE", "#Dubai"] };
 
 /** The production seams, records and matrix over the host's database;
  * only the writer and the seats are scripted. */
@@ -194,7 +196,8 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
       p: object) => p, revise: async (_b: unknown, p: { caption: {
       en: string; ar: string } }, req: string) => ({ ...p, caption: {
       en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
-  return (await socialOrderWiring({ records: pgRecords(h.db, h.time.iso),
+  return (await socialOrderWiring({ arabicGate: standInArabic,
+  records: pgRecords(h.db, h.time.iso),
     model: "sonnet", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
 }

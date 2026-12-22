@@ -106,27 +106,63 @@ const faultOf = (g, fault) => {
   return l ? fault.replace(l.id, `${g.key}.${l.id}`) : `${g.key}: ${fault}`;
 };
 
+/** One group's lines as the check reads them: an approved line as it
+ * was, a sent one as the gate answered it (a dropped one stays dropped). */
+function merged(g, out, approved) {
+  const got = new Map(own(out, g).map((l) => [l.id, l]));
+  return g.lines.flatMap((l) => {
+    if (approved.has(l.ar)) return [l];
+    return got.has(l.id) ? [got.get(l.id)] : [];
+  });
+}
+
+/** The new lines of every due group in one call, and each group's own
+ * faults. */
+async function judged(ctx, step, due) {
+  const approved = ctx.approved ?? new Set();
+  const sent = due.flatMap((g) => g.lines.filter((l) => !approved.has(l.ar))
+    .map((l) => ({ ...l, id: `${g.key}.${l.id}` })));
+  const faultsIn = (g, back) => g.check(merged(g, back, approved));
+  const { out, faults } = sent.length === 0 ? { out: [], faults: [] }
+    : await held(ctx, step, sent, (back) => due.flatMap((g) =>
+      faultsIn(g, back).map((fault) => faultOf(g, fault))));
+  return due.map((g) => ({ g, lines: merged(g, out, approved),
+    faults: [...faults.filter((x) => x.startsWith(`line ${g.key}.`)),
+      ...faultsIn(g, out)] }));
+}
+
 /** Several texts in one gate call: a gate call costs far more than a
  * line, so pages share one. `groups`: [{ key, step, lines, check }],
- * each kept by its own text, so only what changed is sent again. The
- * answer is a Map of each key to its lines. */
+ * each kept by its own text, so only what changed is sent again; a line
+ * in `ctx.approved` passed an earlier gate and is not sent. A group that
+ * passes is kept even when another fails. A Map of key to lines. */
 export async function gateGroups(ctx, step, groups) {
   const filed = groups.map((g) => ({ ...g,
     file: recordFile(ctx, g.step, g.lines) }));
   const due = filed.filter((g) => !fs.existsSync(g.file));
-  if (due.length > 0) {
-    const sent = due.flatMap((g) => g.lines
-      .map((l) => ({ ...l, id: `${g.key}.${l.id}` })));
-    const out = await asked(ctx, step, sent, (back) => due.flatMap((g) =>
-      g.check(own(back, g)).map((fault) => faultOf(g, fault))));
-    for (const g of due) keep(ctx, g.file, own(out, g));
+  const failed = [];
+  for (const r of due.length ? await judged(ctx, step, due) : []) {
+    if (r.faults.length === 0) keep(ctx, r.g.file, r.lines);
+    else failed.push(...r.faults.map((x) => faultOf(r.g, x)));
   }
+  if (failed.length > 0) throw new Error(`${step}: the Arabic gate's `
+    + `rewrite broke the page: ${failed.join('; ')}`);
   return new Map(filed.map((g) => [g.key, read(g.file)]));
 }
 
 const textLines = (text) => String(text).split('\n')
   .map((raw, at) => ({ at, mark: MARK.exec(raw)[0],
     text: raw.replace(MARK, '').trim() }));
+
+const textsIn = (v) => {
+  if (typeof v === 'string') return [v];
+  return v && typeof v === 'object' ? Object.values(v).flatMap(textsIn) : [];
+};
+
+/** Every Arabic line of a filed document, as the gate reads lines. */
+export const arabicLinesOf = (body) => new Set(textsIn(body)
+  .flatMap((t) => [t.trim(), ...textLines(t).map((r) => r.text)])
+  .filter((t) => ARABIC.test(t)));
 
 /** A page's lines as the gate is sent them: its text, then `ids`. */
 export function pageLines(en, ar, ids) {

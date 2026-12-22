@@ -23,6 +23,20 @@ function asked(n, at, firstDay, mix, one) {
   return { days: [days[one.n]], forms: forms && [forms[one.n]] };
 }
 
+// the set holds one idea: each later piece is told what was said before
+function earlierLines(k, c, o, n) {
+  const said = [];
+  for (let i = 1; i <= n; i++) {
+    const was = k.saidBefore(c, o, `p${i}`);
+    const caption = was?.caption?.en;
+    const head = was?.design?.copy?.en?.headline;
+    if (caption) said.push(`Piece ${i} of this set said: ${
+      JSON.stringify(caption)}${head ? `, under the headline ${
+      JSON.stringify(head)}` : ''}. Keep its one idea, from a new angle.`);
+  }
+  return said;
+}
+
 /** The month (or one piece of it) written and vetted, before anything
  * is made. `one` = { n, comments }. */
 export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
@@ -31,11 +45,12 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   // seeds the writer's brief (traits only)
   const win = await winnersOf(await k.performanceOf?.(c, o),
     { metric: k.metric });
-  if (win) k.keep(c, o, 'winners', win);
+  if (win) await k.keep(c, o, 'winners', win);
   // results read for earlier posts join the client's record
   k.mem.results(c, await k.performanceOf?.(c, o), at.slice(0, 7));
   const { days, forms } = asked(n, at, firstDay, mix, one);
-  const notes = (one?.comments ?? []).map(noteLine);
+  const notes = [...(one ? earlierLines(k, c, o, one.n) : []),
+    ...(one?.comments ?? []).map(noteLine)];
   const ws = await k.door('social-write', 'copywriter', c, o,
     async () => k.agents.write(await k.briefOf(c, o), days, k.platform,
       await k.catFor(c, o), [...seedLines(win), ...notes], forms));
@@ -51,17 +66,27 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   return { made, people, win };
 };
 
+/** Why a made piece is not what its kind names, or ''. */
+export function kindFault(p) {
+  if (p.kind !== 'carousel' || p.files.length > 2) return '';
+  const why = p.design?.skipped?.join('; ') ?? 'no design.slides';
+  return `the carousel was not made as slides: ${why}`;
+}
+
 /** Piece `n` (from 0) of the month, alone, fed by the comments. */
-export const nextSeam = (writeMonth, whole) => ({
+export const nextSeam = (writeMonth, whole, forPiece) => ({
   async makeNext(c, o, n, at, comments, month) {
     if (!(Number.isInteger(n) && n >= 0 && n < month.count)) {
       return { ok: false, message: `${n}: not a piece of the month` };
     }
     try {
-      const { made, people } = await writeMonth(c, o, month.count, at,
-        month.firstDay, month.mix, { n, comments });
-      return { ok: true, piece: await whole(c, o, made[0], `p${n + 1}`,
-        people[0]) };
+      const piece = await forPiece(o, `p${n + 1}`, async () => {
+        const { made, people } = await writeMonth(c, o, month.count, at,
+          month.firstDay, month.mix, { n, comments });
+        return whole(c, o, made[0], `p${n + 1}`, people[0]);
+      });
+      const why = kindFault(piece);
+      return why ? { ok: false, message: why } : { ok: true, piece };
     } catch (e) { return { ok: false, message: String(e.message) }; }
   },
 });

@@ -19,6 +19,7 @@ const BUILD = has('tools/lib/site-build/maker.mjs')
 const skip = BUILD ? false : 'the site build has not landed';
 const APP = 'https://app.example.test';
 const INBOX = 'inbox-sentinel@example.test';
+// 4xi, 4yw: every account of the client material is the owner's own
 const CONFIRMED = SOURCE.social.map((s) => s.url);
 const page = (file, body) => ({ file, html: `<main>${body}</main>` });
 const link = (h) => `<a href="${h}">x</a>`;

@@ -107,7 +107,7 @@ test('our Arabic beside a legal text passes the gate; the text does not go',
     const { document } = await websiteCopy(ORDER, facts,
       { ...ctxOf(dir()), pageGate: gate(true) });
     const page = document.body.pages[1];
-    assert.equal(sent.length, 2);
+    assert.equal(sent.length, 3);
     assert.ok(!sent.some((t) => AR.includes(t) || t.includes(AR)));
     assert.equal(page.seo.titleAr, `${sent[0]} ${sent[0]}`);
     assert.equal(page.callsToAction[0].label.ar, `${sent[1]} ${sent[1]}`);

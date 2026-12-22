@@ -12,7 +12,8 @@ import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
-import { withUsage, writeCap } from './usage.mjs';
+import { withUsage, writeCap, ORDER_ID, writeOrderId }
+  from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { attachFile, filesText } from './social-motion-files.mjs';
 import { requiredScriptReasons }
@@ -37,14 +38,23 @@ import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 import { inParallel } from './parallel.mjs';
+import { inPiece } from './generation-lift.mjs';
+import { arabicPass } from './social-arabic.mjs';
+import { liveArabicGate } from './social-arabic-live.mjs';
+import { bareCarousel, dropsSlides, pictureSteps }
+  from './social-order-picture.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
-import { scriptSeams } from './social-order-script.mjs';
+import { sameScript, scriptOf, scriptPiece, scriptSeams }
+  from './social-order-script.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 /** The social order's seams. Every model call goes through the door:
  * it is made under the order's job, step, role and order id, so the
  * usage line records the rules and the brief it carried. */
+const SCRIPT_KEPT = 'the fix would change the approved script: our '
+  + 'team decides';
+const DESIGNED = new Set(['post', 'carousel']);
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
@@ -53,7 +63,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
-  describePicture, filesOf: filesGiven }) {
+  describePicture, filesOf: filesGiven, arabicGate,
+  // may the maker's labelled stand-in pass as a piece? Only a test's
+  standIns = pictures !== pictureOrStandIn }) {
   const agents = carryRetrieved(given);
   const jobOf = typeof job === 'function' ? job : () => job;
   // the client's own files (a 3D model, a Lottie, a Rive file, a clip),
@@ -66,6 +78,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
+    if (ORDER_ID.test(o)) {
+      writeOrderId(jobDir(jobsRoot, jobOf(o)), o, 'social-content');
+    }
     writeBrief(jobsRoot, o, await plainBrief(c, o),
       new Date().toISOString().slice(0, 10));
     return withUsage({ job: jobOf(o), step, role, order: o,
@@ -86,16 +101,15 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
   // the picture, then its layout: `pre` is a picture already in hand
-  const picture = async (c, o, id, w, pre) => {
-    const r = pre ?? await pictures({ prompt: w.picture,
+  const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
+    standIns,
+    make: (o, w) => pictures({ prompt: w.picture,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
-      dir: jobDir(jobsRoot, jobOf(o)) });
-    const f = await finishPost({ id, w, r, dir: dir(c, o), draw,
-      brand: await brandFor(c, o), proof,
-      business: (await briefOf(c, o)).business });
-    return { ...r, ...f, bytes: r.bytes };
-  };
+      dir: jobDir(jobsRoot, jobOf(o)) }),
+    finish: async (c, o, id, w, r) => finishPost({ id, w, r,
+      dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
+      business: (await briefOf(c, o)).business }) });
   const artOf = (c, o, id, p) => {
     const art = path.join(dir(c, o), `${id}-art.png`);
     return { bytes: fs.readFileSync(fs.existsSync(art) ? art
@@ -109,7 +123,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const designOf = (w, r) => r.design
     ?? (w.designSkipped ? { skipped: w.designSkipped } : undefined);
-  const keep = (c, o, id, w) => {
+  const arabic = arabicPass(arabicGate
+    ?? liveArabicGate({ jobsRoot, jobOf }));
+  const keep = async (c, o, id, w) => {
+    // nothing is kept, so nothing is drawn, with ungated Arabic (4me)
+    if (id !== 'winners') await arabic(w, { dir: dir(c, o), id, c, o });
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
   };
@@ -128,10 +146,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       : w0;
     const b = await briefOf(c, o);
     for (let tries = 0; ; tries++) {
-      const why = cur.kind === 'post' || !cur.design
+      const why = DESIGNED.has(cur.kind) || !cur.design
         ? await designReasons(cur, { proof, brand: await brandFor(c, o),
           business: b.business, trial })
-        : ['only a post carries `design`'];
+        : ['only a post or a carousel carries `design`'];
       if (!why.length) return cur;
       if (tries === 2) return { ...cur, design: undefined,
         designSkipped: why };
@@ -186,29 +204,40 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
           w, [`motion: the studio refused the render: ${film.error}`],
           await catFor(c, o)))));
-      keep(c, o, id, w);
+      await keep(c, o, id, w);
     }
   };
   const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
     catalogue });
   // the month written and vetted, before anything is made
-  const writeMonth = monthWriter({ performanceOf, metric, keep, mem, door,
+  const saidBefore = (c, o, id) => fs.existsSync(sidecar(c, o, id))
+    ? written(c, o, id) : undefined;
+  const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
+    mem, door,
     agents, briefOf, platform, catFor, tagged, designed, vetted, fresh,
     jobOf, jobsRoot, peopleDoor });
+  // the piece being made, named for the owner's one-use lifts (4yv)
+  const forPiece = (o, id, fn) => inPiece({ order: o, piece: id,
+    runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') }, fn);
   // a written piece made whole: kept, pictured, filmed
-  const whole = async (c, o, w, id, person) => {
-    keep(c, o, id, gateCopy(w));
-    const r = await picture(c, o, id, w, person);
+  const whole = async (c, o, w, id, person, take = picture) => {
+    await keep(c, o, id, gateCopy(w));
+    const r = await take(c, o, id, w, person);
     await samePicture(c, o, id);
     const m = await madeFilm(c, o, id, w, r.bytes);
     return asPiece(id, m.w, r, m.film);
   };
-  const script = scriptSeams({ writeMonth, picture, madeFilm, keep,
+  const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
+    keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture });
+  // one at a time, a video is its script until that is approved (4xa)
+  const next = (c, o, w, id, person) => isFilm(w)
+    ? scriptPiece(c, o, id, w, keep)
+    : whole(c, o, w, id, person, pictured);
   return {
     ...script,
-    ...nextSeam(writeMonth, whole),
+    ...nextSeam(writeMonth, next, forPiece),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     async makeSet(c, o, n, at, firstDay, mix) {
@@ -262,10 +291,16 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           reasons = [String(e.message)];
           return;
         }
-        const bad = await motionReasons(cur, motion);
+        const bad = [...await motionReasons(cur, motion),
+          ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur);
-        keep(c, o, p.id, cur);
+        if (dropsSlides(was, cur)) {
+          reasons = [bareCarousel(cur)];
+          cur = was;
+          return;
+        }
+        await keep(c, o, p.id, cur);
         now = await redesign(c, o, p.id, cur, was, now);
         if (isFilm(cur) && !sameMotion(cur, was)) {
           // a render the studio refuses goes back to the writer, as in
@@ -289,7 +324,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         gateCopy(await door('social-repair', 'copywriter', c, o, async () =>
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
             reasons, catalogue))))));
-      keep(c, o, p.id, w);
+      if (!sameScript(old, w)) throw new Error(`${p.id}: ${SCRIPT_KEPT}`);
+      if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
+      await keep(c, o, p.id, w);
       // a render the studio refuses goes back to the writer (madeFilm)
       const made = isFilm(w) && !sameMotion(w, old)
         ? await madeFilm(c, o, p.id, w) : { w, film: p.film };
@@ -304,9 +341,14 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         gateCopy(await door('social-revise', 'copywriter', c, o, async () =>
           agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
             request, catalogue))))));
-      keep(c, o, p.id, w);
+      await keep(c, o, p.id, w);
+      // new words or scenes: the client approves them before any render
+      if (isFilm(w) && scriptOf(w).en !== scriptOf(old).en) {
+        return { ...p, caption: w.caption, rescript: scriptOf(w) };
+      }
       const fresh = w.picture !== old.picture;
-      const again = fresh ? await picture(c, o, p.id, w)
+      if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
+      const again = fresh ? await pictured(c, o, p.id, w)
         : { standIn: p.standIn, ...(sameDesign(w, old) ? { files:
           p.files, design: p.design } : await (async () => {
           const q = await redesign(c, o, p.id, w, old, p);

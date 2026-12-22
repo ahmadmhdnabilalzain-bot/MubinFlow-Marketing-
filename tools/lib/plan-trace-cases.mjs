@@ -4,6 +4,7 @@
 // real order seams, the film's doors faked, the describer faked with a
 // description that leaves one beat out. Nothing is sent, nothing spent.
 // Prints the transcript lines, then one JSON line of the findings.
+import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -67,7 +68,8 @@ function rig(name, { make, fix, describe }) {
     seat: async (_b, _p, _w, facts) => { log.seat.push(facts);
       return { ok: true }; },
     revise: async (_b, p) => p };
-  const seams = socialSeams({ agents, base, platform: 'instagram',
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
     pictures: async () => ({ bytes: standInPng(), standIn: true }),
     briefOf: async () => ({ business: 'K', sector: 'bakery',
@@ -150,7 +152,8 @@ const out = {};
   const agents = { write: loopWriter(askOf(post), { config: open }),
     repair: async (_b, p, why) => { asked.push(why); return p; },
     seat: async () => ({ ok: true }), revise: async (_b, p) => p };
-  const seams = socialSeams({ agents, base, platform: 'instagram',
+  const seams = socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: 'INT-social-post',
     pictures: async (o) => { for (const t of FULL) seen.push(
       o.planCheck(t)); return { bytes: standInPng(), standIn: true }; },

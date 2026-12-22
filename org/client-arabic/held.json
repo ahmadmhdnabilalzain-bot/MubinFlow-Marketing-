@@ -21,10 +21,6 @@
    ]
   },
   "intake-logo-identity": {
-   "q.naming": [
-    "Do you want help choosing the business name? If so, say ",
-    "who the name is for and what it must say."
-   ],
    "q.oldmark": [
     "Are you changing from an old name or mark? If so, tell ",
     "me what it is and what you want to keep."
@@ -205,6 +201,11 @@
    "lines.script-approved": [
     "Your script for {day} on {platform} is approved. The ",
     "video is being made now."
+   ],
+   "lines.script-ready": [
+    "The script of your video for {day} on {platform} is ready. ",
+    "Approve it or tell us what to change. Nothing is made until ",
+    "you approve it."
    ],
    "lines.script-settled": [
     "The script for {day} on {platform} is already ",

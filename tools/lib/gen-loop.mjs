@@ -14,6 +14,7 @@ import { guidelinesOf } from "./plan-guidelines.mjs";
 import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
+import { claimGeneration } from "./generation-lift.mjs";
 import { assertDeliverable, assetRecordOf, parseAdjust, parseReview, sha,
   STEPS } from "./gen-loop-record.mjs";
 
@@ -143,7 +144,11 @@ export async function generate(job, ports) {
     status: "open" };
   const ctx = { job, ports, models, pool, record };
   const draft = await draftStep(ctx, media);
-  if (reviewHeld(cfg)) {
+  // the owner's one-use lift for this very step (4yv), else held
+  const lift = reviewHeld(cfg)
+    ? claimGeneration(cfg, job, ports.root) : null;
+  if (lift) record.ownerLift = lift;
+  if (reviewHeld(cfg) && !lift) {
     record.status = "review-held";
     record.note = HELD_NOTE;
     for (const n of STEPS.slice(2)) mark(record, n, "held");

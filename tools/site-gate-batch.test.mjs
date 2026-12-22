@@ -25,12 +25,23 @@ test('many pages are one gate call, answered page by page', async () => {
   assert.deepEqual(got.get('about'), [{ id: 'title', ar: 'ب' }]);
 });
 
-test('a page a rewrite breaks is named, and nothing is kept', async () => {
-  const ctx = ctxOf([]);
-  await assert.rejects(gateGroups(ctx, 'pages', [group('home', 'أ'),
-    group('about', 'ب', () => ['over 60 characters'])]),
-  /about: over 60 characters/);
-  assert.deepEqual(fs.readdirSync(ctx.cacheDir), []);
+test('a page a rewrite breaks is named; the others are kept', async () => {
+  const seen = [];
+  const ctx = ctxOf(seen);
+  const bad = group('about', 'ب', () => ['over 60 characters']);
+  await assert.rejects(gateGroups(ctx, 'pages', [group('home', 'أ'), bad]),
+    /about: over 60 characters/);
+  await gateGroups(ctx, 'pages', [group('home', 'أ'), group('about', 'ب')]);
+  assert.deepEqual(seen.at(-1).map((l) => l.id), ['about.title']);
+});
+
+test('a line an earlier gate passed is not sent again', async () => {
+  const seen = [];
+  const ctx = { ...ctxOf(seen), approved: new Set(['أ']) };
+  const got = await gateGroups(ctx, 'pages',
+    [group('home', 'أ'), group('about', 'ب')]);
+  assert.deepEqual(seen[0].map((l) => l.id), ['about.title']);
+  assert.deepEqual(got.get('home'), [{ id: 'title', ar: 'أ' }]);
 });
 
 test('no group, no call', async () => {

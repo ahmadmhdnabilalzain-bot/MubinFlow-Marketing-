@@ -3,6 +3,7 @@
 // website-copy's own.
 import { esc } from '../html.mjs';
 import { clickEvent } from './clicks.mjs';
+import { APP_PENDING } from './needs.mjs';
 import { appWindow, desk, DESK, name } from './opening.mjs';
 import { pairScreens } from './pair.mjs';
 import { panel, screenIn } from './panel.mjs';
@@ -33,18 +34,35 @@ function scene({ nodes, ids, i, p, lang, ctx }) {
     + `<div class="pp-stand">\n${shots}\n</div>\n</section>`;
 }
 
+/** The copy's questions, each opening on its answer. The site layer
+ * reads them from here into the FAQ markup. */
+export function questions(faq, lang) {
+  if (!faq?.length) return '';
+  return `<section class="pp-faq">\n${faq.map((f) => `<details><summary>${
+    esc(f.question[lang])}</summary>\n<p>${esc(f.answer[lang])
+  }</p></details>`).join('\n')}\n</section>`;
+}
+
 /** Which screens stand where. A desk shows the signed ones and its
- * scenes come back to them; a window keeps each capture to one place. */
-function placed(p, sections) {
+ * scenes come back to them; a window keeps each capture to one place,
+ * unless the sections take them all: it still opens on the first. */
+export function placed(p, sections) {
   const paired = pairScreens(sections, p.screens);
   if (!p.window) return { opening: p.screens, scenes: paired };
   const scenes = paired.map((ids) => ids.slice(0, 1));
   const used = new Set(scenes.flat());
-  return { opening: p.screens.filter((id) => !used.has(id)), scenes };
+  const spare = p.screens.filter((id) => !used.has(id));
+  // the window is never empty: with none to spare it repeats the first
+  return { opening: spare.length ? spare : p.screens.slice(0, 1), scenes };
 }
 
-const close = (p, lang, acts) => `<section class="pp-end">\n${
-  name(p, lang)}\n<div class="acts">${acts}</div>\n</section>`;
+/** The last word. A button still waiting for its address lands here. */
+export function closing(p, lang, acts) {
+  const id = acts.includes(`href="${APP_PENDING}"`)
+    ? ` id="${APP_PENDING.slice(1)}"` : '';
+  return `<section class="pp-end"${id}>\n${name(p, lang)}\n`
+    + `<div class="acts">${acts}</div>\n</section>`;
+}
 
 /** The body of a product page. `linkOf(destination)` gives the href. */
 export function productBody(page, lang, ctx, linkOf) {
@@ -59,5 +77,6 @@ export function productBody(page, lang, ctx, linkOf) {
   return [opening({ p, lead: doc.lead, lang, ctx, acts, ids: at.opening }),
     ...doc.sections.map((nodes, i) => scene({ nodes, ids: at.scenes[i], i,
       p, lang, ctx })),
-    close(p, lang, acts)].join('\n');
+    questions(page.copy.faq, lang), closing(p, lang, acts)]
+    .filter(Boolean).join('\n');
 }

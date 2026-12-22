@@ -4,6 +4,7 @@
 // sent comes back); everything else is real: the file door, the plans
 // and prices through media-gen, the refusals, the seam's routing and
 // the record. Prints one JSON line.
+import { standInArabic } from './social-arabic.mjs';
 import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -98,7 +99,8 @@ const agents = { write: async (_b, _d, _p, cat) => { told.push(cat);
 repair: async (_b, w, why, cat) => { repaired++; told.push(why[0]);
   return { ...w, film: ask() }; },
 seat: async () => ({ ok: true }), revise: async (_b, w) => w };
-const seams = socialSeams({ agents, base, platform: 'instagram',
+const seams = socialSeams({ arabicGate: standInArabic,
+  agents, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-t', catalogue: 'CAT',
   briefOf: async () => ({ business: 'K', sector: 'dates', goals: 'g',
     tone: 'warm' }), genPorts: async () => ports(),

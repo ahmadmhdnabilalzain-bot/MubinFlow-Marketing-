@@ -13,6 +13,13 @@ import { filesOfOrder } from './social-motion-files.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
+/** The brief with the client's brand colours, when they are on file. */
+export async function briefWithBrand(records, c, o, brief) {
+  const brand = await records.get('social-brand', `${c}/${o}`);
+  return brand?.colours ? { ...brief, brandColours: brand.colours }
+    : brief;
+}
+
 /** The job's ports. `briefOf` (the host's reader of the signed
  * client-brief document) replaces the order record's brief. `agents`
  * (a test's own writer and seats, at the seat boundary) replaces the
@@ -30,7 +37,7 @@ const root = path.resolve(import.meta.dirname, '../..');
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures, describe, genPorts, capUsd, proof, draw, trial,
-  peopleDoor, brandOf, performanceOf, memory, filesOf }) {
+  peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -47,12 +54,16 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   // seat's return). A test's own agents replace all of them.
   const agents = given ? runnerAgents : { ...runnerAgents,
     write: loopWriter(claudeAsk) };
-  const briefOf = bookBrief ?? (async (c, o) => {
+  const signed = bookBrief ?? (async (c, o) => {
     const f = await records.get('social-facts', `${c}/${o}`);
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);
     return { business: f.brief.business, sector: f.brief.sector,
-      goals: f.brief.goals, tone: f.brief.tone };
+      goals: f.brief.goals, tone: f.brief.tone,
+      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer']
+        .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
+  const briefOf = async (c, o) => briefWithBrand(records, c, o,
+    await signed(c, o));
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
     // client memory is on for every real order (rule 4vy)
@@ -61,6 +72,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),
     ...(describe ? { describe } : {}),
+    ...(standIns === undefined ? {} : { standIns }),
+    ...(arabicGate ? { arabicGate } : {}),
     ...(genPorts ? { genPorts } : {}),
     ...(capUsd ? { capUsd } : {}),
     // the design step (cap map group social-static): the client's brand

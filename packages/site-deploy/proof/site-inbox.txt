@@ -8,6 +8,10 @@ ok   go-live test: not ready before the hourly run
 ok   go-live test: ready after it {"handler":"mf-form-server","ready":true,"missing":[]}
 ok   the fourth send from one connection is refused 200,200,429,429
 ok   another connection is not
-ok   provider down: taken and held [{"id":"form-inbox-contact-proof-inbox-9","tries":1}]
+ok   the held copy is encrypted
+ok   its key is outside the database
+ok   provider down: taken and held [{"id":"form-inbox-contact-proof-inbox-9","at":1797921762181,"tries":1,"note":"T1aaQhaB8C/gHhCb.esf2GwXL4Fjy9461Ck/LRvT3fT8RxzUH6SGY94O3KF18a0OtcIwXCBoNJJ79Ppt2Kp19MZaricpzImS9/H+uf9Jzo9BA3DJGZ87xypQI3pK7sfKjP9FbdQCMQiG/Zlao5xWE4l0f/r+IQdUVj6Z2yR0tutUopK6QwLOlFfbUDzd9extmNDdiu4UicadIeMhejBUEwaBtrnR2DaBS40xnxDWGomrXMRlrECg7D5jSRsbErGTsOFQMHIDkdVBm/SGM/cOjfZ/aCAXhwl6xNV53u0Kv3Zfu2QUK6x2MqL2zk2DQUiKLL0WdjgHM1omESIowCk2HbcmOvghmjh7hBWFAVN/BDppcJzC7OrBMX0M8MiuzCobATH1RoGTvrmMnYnxc38o4DwnmBhsamAb5TTFFBN9xZmX6bySVXMfmc259mF5zuMEHLu8iGEfMVQPa7vvKI9nSTybjoiZKC0W8oBtT3FenH0spjLEAIvaYvmsj9jjRbVTPNF2ipj7yUkjccmq+02UyzW+Ytf9VIlfM3xv3M5atTw4svxxpOhtuhzzvAdGU1+6Qrca2dbw13UjL2GszUiOxdOBkotAyrYVmhsx11TZiwY6WtBGekQ2+lar8XqwtfLZE+G19JaZn8COVy5gumnWbq3fy6COdx+UGMjugRZIh0iIi3s0KCvOWJgn+rABJ5++CjGOfnVW8WPiiU/cA9ndr2ImZkc521wr+4wn0zrN6640=","warned":0}]
 ok   the scheduled run delivers it and deletes the copy 1 []
+ok   the key is gone with it
+ok   the mail carries the message New enquiry from your website form contact
 all passed

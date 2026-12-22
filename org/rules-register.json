@@ -24209,7 +24209,8 @@
    "also": [
     "tools/no-person-waits.test.mjs",
     "tools/released-by.test.mjs",
-    "packages/host-prod/tests/background.test.ts"
+    "packages/host-prod/tests/background.test.ts",
+    "packages/host-prod/tests/tick-lease.test.ts"
    ],
    "kinds": "all"
   },
@@ -24298,16 +24299,13 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "timed follow-up runner and download still open"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "packages/marketing/tests/marketing/zip-delivery.test.ts",
     "tools/no-hosting.test.mjs",
-    "packages/host-prod/tests/background.test.ts"
+    "packages/host-prod/tests/background.test.ts",
+    "packages/site-deploy/tests/scheduler.test.ts",
+    "apps/web/tests/thread-world.test.ts"
    ],
    "kinds": "all"
   },
@@ -24438,15 +24436,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "timed runner and some operator notices still open"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "packages/site-deploy/tests/live-auto.test.ts",
-    "packages/host-prod/tests/background.test.ts"
+    "packages/host-prod/tests/background.test.ts",
+    "packages/site-deploy/tests/scheduler.test.ts"
    ],
    "kinds": "all"
   },
@@ -27317,8 +27311,10 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Hybrid keyword and embedding search with rerank; a test ",
-    "floors held-out paraphrase top-3 recall at 85 per cent."
+    "Run of 2026-12-22 with the index built: held-out set 2 ",
+    "top-3 recall is 71.7 per cent against the 85 bar (the ",
+    "floor test is todo). Next: a retrieval round to lift it, ",
+    "then drop the todo."
    ],
    "also": [
     "tools/retrieval.test.mjs"
@@ -28232,14 +28228,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "tool-byte ceiling records and warns, never fails survey ",
-    "other size ceilings; set values from measured averages"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "tools/sheet-ceiling-warns.test.mjs",
     "packages/runner/tests/tool-subsets.test.ts"
    ],
    "kinds": "all"

@@ -38411,9 +38411,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:249",
+   "id": "org/gen-loop-skip.json:256",
    "file": "org/gen-loop-skip.json",
-   "line": 249,
+   "line": 256,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -39925,9 +39925,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:492",
+   "id": "org/ledger-debt.json:458",
    "file": "org/ledger-debt.json",
-   "line": 492,
+   "line": 458,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -39940,26 +39940,12 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:643",
+   "id": "org/ledger-debt.json:609",
    "file": "org/ledger-debt.json",
-   "line": 643,
+   "line": 609,
    "words": [
     "\"plan\": \"drop 4K from the export question and refuse 4K ",
     "bakes\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:813",
-   "file": "org/ledger-debt.json",
-   "line": 813,
-   "words": [
-    "\"tool-byte ceiling records and warns, never fails\","
    ],
    "kinds": "all",
    "check": "code",

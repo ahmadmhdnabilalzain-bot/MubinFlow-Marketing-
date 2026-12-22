@@ -28,6 +28,9 @@ export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
   settings?: Partial<ServiceSettings>; owner?: string;
   log?: (line: string) => void;
+  /** Runs the tick only while this host may (one host at a time); null
+   * when another holds it. */
+  single?: (run: () => Promise<TickReport>) => Promise<TickReport | null>;
   /** The payment gate for walks; the store's own facts if unset. */
   maySpend?: WalkGate;
   /** The clock's own work for one client (follow-up reminders, live
@@ -261,7 +264,8 @@ export function createService(o: ServiceOptions) {
   async function run(signal: AbortSignal) {
     while (!signal.aborted) {
       // a tick that fails is logged and the next one runs
-      const r = await tick().catch((x) => {
+      const turn = o.single ? o.single(tick) : tick();
+      const r = await turn.catch((x) => {
         const at = new Date().toISOString();
         logError(x, { correlationId: idFrom("tick", at), owner, ts: at });
         log(`tick: ${String((x as Error)?.message ?? x)}`);
