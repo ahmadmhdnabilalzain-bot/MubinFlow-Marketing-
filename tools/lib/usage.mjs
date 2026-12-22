@@ -56,8 +56,21 @@ export class UsageRefusal extends Error {
  * may report it as an unknown charge; the words are here). */
 export const lastRefusal = () => refusal;
 
-/** Runs `fn` with a caller: { job, step, role, root?, dir? }. */
-export const withUsage = (ctx, fn) => store.run(ctx, fn);
+/** What a call inside a job keeps from the call around it. */
+const JOB_KEYS = ["root", "dir", "service", "order"];
+
+/** Runs `fn` with a caller: { job, step, role, root?, dir? }. A call made
+ * inside the same job inherits where its records are, its service and
+ * its order, so no maker deep in an order can lose them (22 December: a
+ * picture was refused for want of a root). Another job inherits none. */
+export function withUsage(ctx, fn) {
+  const outer = store.getStore();
+  const kept = outer?.job && (ctx.job ?? outer.job) === outer.job
+    ? Object.fromEntries(["job", ...JOB_KEYS]
+      .filter((k) => outer[k] !== undefined).map((k) => [k, outer[k]]))
+    : {};
+  return store.run({ ...kept, ...defined(ctx) }, fn);
+}
 
 /** The keys of `o` that hold a value: a caller that names no job (or
  * no root) leaves the environment's, it does not blank it. */

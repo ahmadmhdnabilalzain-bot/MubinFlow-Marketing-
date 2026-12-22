@@ -249,7 +249,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const next = (c, o, w, id, person) => isFilm(w)
     ? scriptPiece(c, o, id, w, keep)
     : whole(c, o, w, id, person, pictured);
-  return {
+  // every seam runs as this order's job: a paid call anywhere inside
+  // names the job's folder, service and order without being told
+  const asJob = (seams) => Object.fromEntries(Object.entries(seams)
+    .map(([k, f]) => [k, (c, o, ...a) => withUsage({ job: jobOf(o),
+      order: o, service: 'social-content', root: jobsRoot },
+    () => f(c, o, ...a))]));
+  return asJob({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
     // the order form's door for a client's own file (pu-file-door)
@@ -387,5 +393,5 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(
         'sha256').update(z.zip).digest('hex'), bytes: z.zip.length };
     },
-  };
+  });
 }
