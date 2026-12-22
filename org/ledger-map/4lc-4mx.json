@@ -1368,19 +1368,17 @@
  {
   "id": "4qt",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/marketing/tests/marketing/zip-delivery.test.ts",
    "test: 4qt: nothing waits on the client getting a host",
    "tools/no-hosting.test.mjs",
    "docs/verification/4qt-zip-delivery-run.txt",
-   "packages/host-prod/tests/background.test.ts"
+   "packages/host-prod/tests/background.test.ts",
+   "packages/site-deploy/tests/scheduler.test.ts",
+   "apps/web/tests/thread-world.test.ts"
   ],
-  "why": "owner: no hosting; zip delivery; own CRM with follow-ups",
-  "fix": [
-   "Host runs the follow-up runner; download route exists. Flip to",
-   "enforced when site-deploy scheduler tests are green again."
-  ]
+  "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
  },
  {
   "id": "4qu",
@@ -1448,17 +1446,14 @@
  {
   "id": "4qz",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/site-deploy/tests/live-auto.test.ts",
    "test: 4qz: the live check runs without a person and no screen confirms it",
-   "packages/host-prod/tests/background.test.ts"
+   "packages/host-prod/tests/background.test.ts",
+   "packages/site-deploy/tests/scheduler.test.ts"
   ],
-  "why": "owner: live check automatic, no person",
-  "fix": [
-   "Host runs the live checks. Flip to enforced when site-deploy",
-   "scheduler and live-auto tests are green again."
-  ]
+  "why": "owner: live check automatic, no person"
  },
  {
   "id": "4ra",

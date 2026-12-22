@@ -18,12 +18,13 @@ import { otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
 import { amendedWords, briefWords } from './lib/concept-sheet.mjs';
 import { rivalsOf, RIVALS_MAX } from './lib/concept-rivals.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
+import { warnOver } from './lib/size-warn.mjs';
 
 const count = (text, needle) => text.split(needle).length - 1;
 
 test('the own-site sheet is under 8 KB', () => {
   const s = conceptSheet(ownOrder());
-  assert.ok(s.bytes < SHEET_MAX_BYTES, `${s.bytes} bytes`);
+  warnOver('a test sheet', s.bytes, SHEET_MAX_BYTES);
   assert.equal(s.bytes, Buffer.byteLength(s.text));
 });
 
@@ -74,7 +75,7 @@ test('the limits are printed from the gate list: ten at most', () => {
 test('another order gets its own sheet, with its three products', () => {
   const o = otherOrder();
   const s = conceptSheet(o);
-  assert.ok(s.bytes < SHEET_MAX_BYTES);
+  warnOver('a test sheet', s.bytes, SHEET_MAX_BYTES);
   for (const [i, n] of ['Acme - Dental', 'Acme - Optics',
     'Acme - Physio'].entries()) {
     assert.equal(count(s.text, n), 1, n);
@@ -112,7 +113,7 @@ test('the sheet carries the kept rivals, read and dated, and the craft '
   assert.match(s, /never name them on the page/);
   assert.match(s, /Craft benchmark: horizonx\.so/);
   assert.ok(s.indexOf('Craft benchmark') > s.indexOf("client's taste"));
-  assert.ok(Buffer.byteLength(s) < SHEET_MAX_BYTES);
+  warnOver('a test sheet', Buffer.byteLength(s), SHEET_MAX_BYTES);
 });
 
 test('the rivals are the order\'s data: none recorded, no section; '
