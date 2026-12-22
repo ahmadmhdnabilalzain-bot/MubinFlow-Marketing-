@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
+import { signConcept, unsigned } from './concept-sign.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 
@@ -21,6 +22,8 @@ export function filedCard(file, id) {
 
 export async function cardExpandStep({ file, deps, jobNumber, flow }) {
   const order = readOrder(file);
+  // made already and not yet signed: sign it, never make it again
+  if (unsigned(order)) return signConcept({ file, flow });
   const pick = pickedIdOf(order);
   const card = pick && filedCard(file, pick);
   if (!card) return fail('failed', 'website-concept: no picked card');
@@ -34,7 +37,7 @@ export async function cardExpandStep({ file, deps, jobNumber, flow }) {
   const made = await ask({ order, card, pick, file, jobNumber });
   if (made.ok === false) return fail(made.code, made.message);
   // the flow's own `make` files the record and the document itself
-  if (made.filed) return { ok: true };
+  if (made.filed) return signConcept({ file, flow });
   const body = { landingConcepts: [{ ...made.concept, id: pick }] };
   const doc = fileDoc(file, 'website-concept', { envelope: {
     artifact: 'website-concept' }, body });

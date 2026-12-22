@@ -22,8 +22,8 @@ function written(order, c, suite) {
   const bare = cardPickOf(order).fixes.noFigures ?? [];
   const none = bare.join(', ');
   const screens = c.screenIds.join(', ');
-  const live = suite.live.join(' and ');
-  const shown = suite.live.filter((n) => !bare.includes(n)).join(', ');
+  const live = (suite.live ?? []).join(' and ');
+  const shown = (suite.live ?? []).filter((n) => !bare.includes(n)).join(', ');
   const hero = `Real screens (${screens}) labelled ${shown}, Live, `
     + `with Book a demo; beside them ${none} by name with its Start action.`;
   const corrections = [{ field: 'heroTreatment', was: c.heroTreatment,

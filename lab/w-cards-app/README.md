@@ -18,10 +18,13 @@ store documents, the sign-in and pick pages in a browser, the flow's
   flight were asked again (with a real provider they could be charged
   twice).
 - Expansion of the pick: passes on the client order after the fixes in
-  `run/expansion-refusals.txt`; the concept is filed. **Nothing signs
-  it**, so the order does not go on to the build steps.
-- The rerun restored the order file and cleared the one job row and the
-  refused journal entry by hand.
+  `run/expansion-refusals.txt`; the concept is filed.
+- Director's sign-off: the worker now files it itself after an approved
+  review. In this run the flow holds it under the owner's judging hold
+  (4oj), so the order waits there (`run/sign-off-held.json`). Nothing
+  was lifted. The signing itself is proven by unit tests only, not live.
+- The reruns restored the order file and cleared job rows and a refused
+  journal entry by hand.
 
 ## Stand-ins
 
@@ -47,8 +50,8 @@ PostgreSQL on 127.0.0.1:5439, then from the repository root:
     npx tsx lab/w-cards-app/tests/shots.ts before-pick --pick
     npx tsx lab/w-cards-app/tests/shots.ts picked
 
-The pick locks after 5 minutes; the running worker then starts the
-expansion.
+The pick is final at once (4yc); the running worker starts the
+expansion. The first run here predates that and waited 5 minutes.
 
 ## Files
 

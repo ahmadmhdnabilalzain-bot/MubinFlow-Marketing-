@@ -21,8 +21,8 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'site-docs-'));
 
 test('the four documents pass the contract schema', async () => {
   const ctx = ctxOf(tmp());
-  valid('website-brief', websiteBrief(ORDER, FACTS).document);
-  valid('measurement-plan', measurementPlan(ORDER, FACTS).document);
+  valid('website-brief', (await websiteBrief(ORDER, FACTS)).document);
+  valid('measurement-plan', (await measurementPlan(ORDER, FACTS)).document);
   valid('arabic-brand-sheet',
     (await arabicSheet(ORDER, FACTS, ctx)).document);
   const copy = (await websiteCopy(ORDER, FACTS, ctx)).document;
@@ -31,30 +31,31 @@ test('the four documents pass the contract schema', async () => {
   assert.equal(copy.body.pages[0].heading, FACTS.concept.headline.en);
 });
 
-test('no figure appears in the brief unless it was signed', () => {
-  const { body, envelope } = websiteBrief(ORDER, FACTS).document;
+test('no figure appears in the brief unless it was signed', async () => {
+  const { body, envelope } = (await websiteBrief(ORDER, FACTS)).document;
   for (const v of [body.goals[0].target, body.limits.budget,
     body.limits.deliveryWeeks, body.launchAndApproval.launchDate]) {
     assert.match(v.notGiven, /no signed document states/);
   }
   assert.deepEqual(envelope.openItems, []);
   const paid = { ...ORDER, payments: [{ amount: '900.00' }] };
-  assert.ok(websiteBrief(paid, FACTS).document.body.limits.budget.notGiven);
-  const signed = websiteBrief(ORDER, { ...FACTS, targetValue: 40,
-    launch: 'Launch on 2027-02-01.' }).document;
+  assert.ok(
+    (await websiteBrief(paid, FACTS)).document.body.limits.budget.notGiven);
+  const signed = (await websiteBrief(ORDER, { ...FACTS, targetValue: 40,
+    launch: 'Launch on 2027-02-01.' })).document;
   assert.deepEqual(signed.body.goals[0].target,
     { value: 40, unit: 'count' });
   assert.equal(signed.body.launchAndApproval.launchDate, '2027-02-01');
   valid('website-brief', signed);
 });
 
-test('no baseline or target is invented in the plan', () => {
-  const body = measurementPlan(ORDER, FACTS).document.body;
+test('no baseline or target is invented in the plan', async () => {
+  const body = (await measurementPlan(ORDER, FACTS)).document.body;
   assert.ok(body.kpiMap[0].target.notKnown);
   assert.equal(body.baselineAudit.baseline[0].value.value, 2);
 });
 
-test('the copy gates refuse what must not be said', () => {
+test('the copy gates refuse what must not be said', async () => {
   for (const [text, fault] of [['Only AED 99 a month', /price/i],
     ['Our ERP for bakeries', /CRM or ERP/i],
     ['Demo Later is coming soon', /coming soon/i],
@@ -76,7 +77,7 @@ test('a copy run that dies pays only the missing calls again', async () => {
   assert.deepEqual(again.calls, ['website-copy-contact-ar']);
 });
 
-test('a held sign-off names the entry it waits for', () => {
+test('a held sign-off names the entry it waits for', async () => {
   const loop = { reviewHold: { held: true, lifts: [] } };
   const why = holdReason(ORDER, 'website-copy', 1,
     { job: 'INT-demo' }, { loop });
@@ -86,7 +87,7 @@ test('a held sign-off names the entry it waits for', () => {
     { loop: { reviewHold: { held: false } } }), null);
 });
 
-test('facts and pages come from the signed intake', () => {
+test('facts and pages come from the signed intake', async () => {
   assert.deepEqual(pagesOf({ floor: { pages: { value:
     'Home, About and Contact. Terms later.' } } }),
   ['Home', 'About', 'Contact']);
