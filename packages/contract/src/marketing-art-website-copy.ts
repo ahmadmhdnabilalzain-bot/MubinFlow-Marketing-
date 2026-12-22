@@ -54,6 +54,21 @@ const Page = z.strictObject({
   evidence: z.array(text(1, 40)),
 });
 
+/** The first screen's words: English word for word from the signed
+ * concept, Arabic from the Arabic gate. `products` head each group and
+ * its section, in Latin letters in both languages. */
+const Line = z.strictObject({ en: text(1, 300), ar: text(1, 300) });
+const FirstScreen = z.strictObject({
+  headline: Line,
+  lead: Line,
+  actions: z.array(z.strictObject({ product: text(1, 120), label: Both }))
+    .min(1),
+  products: z.array(text(1, 120)).min(1),
+  liveMark: Both,
+  demoLabel: Both,
+  menu: z.array(Both).min(1),
+});
+
 const Claim = z.strictObject({
   id: text(1, 40),
   claim: text(1, 200),
@@ -123,6 +138,7 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   brief: Brief,
   pages: marketingTable(Page, { min: 1 }),
   claimsList: marketingTable(Claim),
+  firstScreen: FirstScreen.optional(),
   selfCheck: marketingSection({
     preHandoffChecklistResult: marketingProse(800),
   }),
@@ -151,4 +167,4 @@ export const MARKETING_WEBSITE_COPY_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_COPY_HEADER = [] as const;
+export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen"] as const;

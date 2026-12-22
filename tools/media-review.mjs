@@ -231,7 +231,8 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  const by = /^Model: (\S+)\s*$/m.exec(text)?.[1] ?? '';
+  // the footer's line is the last: the body may say "Model:" itself
+  const by = [...text.matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1] ?? '';
   const holds = by !== '' && seatRecordHolds(by, 'creative-director',
     REVIEW_MODEL);
   return holds && /^Cost: USD /m.test(text) ? []

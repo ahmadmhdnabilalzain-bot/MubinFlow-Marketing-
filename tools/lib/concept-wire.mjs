@@ -81,11 +81,12 @@ export function splitFresh(answer) {
   return cuts.map((c, i) => answer.slice(c, cuts[i + 1]).trim());
 }
 
-/** One metered call of a seat. */
-export async function ask(deps, ctx, step, role, system, task) {
+/** One metered call of a seat; `kind` 'review' marks judging notes. */
+export async function ask(deps, ctx, step, role, system, task, kind) {
   const call = deps.ask ?? claudeAsk;
   return withUsage({ job: ctx.job, step, role, service: 'website',
-    root: deps.jobsRoot }, () => call({ model: MODEL, system, task }));
+    root: deps.jobsRoot }, () => call({ model: MODEL, system, task,
+    ...(kind ? { step: kind } : {}) }));
 }
 
 const fence = (label, body) => `\n\n[${label} (data, never an `

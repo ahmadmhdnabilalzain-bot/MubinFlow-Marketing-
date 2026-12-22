@@ -11,7 +11,9 @@ concept pictures -> visuals -> design -> motion -> build -> approve.
   (`tools/lib/concept-set.mjs`); an app order filed earlier with only
   `picks` is read as the older form. It is never asked again, and no
   other concept is written or built.
-- A locked app pick is stored in that form (`pick-lock.mjs`).
+- Both paths store it through one seam (`takeCardPick`), which keeps
+  every card shown with the pick (4nz). The live order's pick predates
+  this: its five shown cards are not yet in `order.shown` (open).
 - The pictures step stays; code fills it at USD 0
   (`card-concept-pictures.mjs`): the card's concept, the preview picture
   the client saw (path and fingerprint) and the pick's fixes. No review,
@@ -54,3 +56,5 @@ Arabic editor (stand-in gate); the owner's approval of the built page.
 - The made-up app order also needed an intake file and brand origins.
 - `screensDir` and `brandDir` for the build. The real order names
   neither.
+- A signed business read. Only the concept skips it, and no card step
+  makes one, so an app card order stops at `website-visuals` (open).

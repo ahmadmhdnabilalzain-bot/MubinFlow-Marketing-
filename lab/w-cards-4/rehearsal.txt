@@ -1,10 +1,12 @@
-node --import tsx lab/w-cards-4/rehearse.mjs (lighthouse 12.8.2)
-Stand-ins only, USD 0.
+node --import tsx lab/w-cards-4/rehearse-make-testkit.mjs (lighthouse 12.8.2)
 == 1. command-line card order: copy of the real order ==
+OWNER-PICK <copy>/order.json: card-s-3 "1 approved" sha256:4d06f7371a42c62550625
+9b41b48248f53296f00dbe28762ebab6af6f928ddfb
+owner-pick: card-s-3 of 5 cards shown
 expansion                          -> next: website-concept
 concepts in the document: 1
 sign-off website-concept           -> next: website-concept-pictures
-MADE a copy: website-concept-pictures from the picked card, USD 0
+MADE <copy>/order.json: website-concept-pictures from the picked card, USD 0
 pictures filled by code: model code, USD 0
 website-concept-pictures           -> next: website-visuals
 RECORDED the motion choice static by owner
@@ -26,12 +28,13 @@ client picks a card                -> next: website-concept
 expansion                          -> next: website-concept
 concepts in the document: 1
 sign-off website-concept           -> next: website-concept-pictures
-MADE a copy: website-concept-pictures from the picked card, USD 0
+MADE <copy>/order.json: website-concept-pictures from the picked card, USD 0
 pictures filled by code: model code, USD 0
 website-concept-pictures           -> next: website-visuals
 RECORDED the motion choice static by client
 motion choice: static              -> next: website-visuals
 picks on file: 1 (card-p-4)
+business read: set by hand (no card step makes one)
 website-copy: marked signed by hand (no make step exists)
 website-visuals made (design card-p-4) -> next: ready-to-judge
 sign-off website-visuals           -> next: website-design
