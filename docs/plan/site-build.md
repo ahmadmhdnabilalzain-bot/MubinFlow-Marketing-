@@ -136,8 +136,11 @@ stand in for it.
       <work>/build
 
 ### Still open
-- No deploy step yet reads `<out>.server.json`, creates the tables and
-  bindings or sets the cron; nothing is created in any account.
+- `packages/site-deploy/scripts/deploy-form.mjs <out>.server.json` is the
+  deploy step: a dry run unless `--apply`. It uploads the Worker with its
+  bindings, creates the tables and sets the hourly job; sending stays off.
+  Not done: the database and key store are created by hand, no route puts
+  `/api/*` on the site's address, and no launch passes `formServer`.
 - Arabic Brokers page: largest paint just over 2.5 s (Arabic fonts).
 - The Start button on the home page is not counted.
 
