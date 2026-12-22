@@ -44,8 +44,8 @@ import { arabicPass } from './social-arabic.mjs';
 import { filmLanguageFaults, languagesOf, lostCaptions, namesOf }
   from './social-languages.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
-import { layoutReasons, layoutStep, leftToDesigner, piecePictures }
-  from './social-layout-seam.mjs';
+import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
+  usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
@@ -130,9 +130,20 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       : path.join(dir(c, o), `${id}.png`)), standIn: p.standIn };
   };
   // a changed design is laid again over the picture already made
+  // (a new picture prompt is a new picture, never the old one renamed)
   const redesign = async (c, o, id, w, old, p) => {
-    if (sameDesign(w, old)) return p;
-    const r = await picture(c, o, id, w, artOf(c, o, id, p));
+    const repictured = lay && usesLayout(w) && w.picture !== old.picture;
+    if (sameDesign(w, old) && !repictured) return p;
+    const r = await picture(c, o, id, w, repictured ? undefined
+      : artOf(c, o, id, p));
+    return { ...p, files: r.files, design: designOf(w, r) };
+  };
+  // the judge sees the words as kept, drawn: a check that stopped after
+  // new words were kept left old slides under them (22 December). A
+  // design already made is drawn again free.
+  const asWritten = async (c, o, w, p) => {
+    if (!lay || !usesLayout(w)) return p;
+    const r = await picture(c, o, p.id, w, artOf(c, o, p.id, p));
     return { ...p, files: r.files, design: designOf(w, r) };
   };
   const designOf = (w, r) => r.design
@@ -287,7 +298,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     async senior(c, o, p) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
-      let now = p;
+      let now = await asWritten(c, o, cur, p);
       let film = p.film;
       let reasons = [];
       let sheet;
@@ -329,6 +340,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur);
+        // what the judge said reaches the designer, not only the writer
+        if (lay && usesLayout(cur)) cur.design = { ...cur.design,
+          notes: `our creative director returned it: ${why.join('; ')}` };
         if (dropsSlides(was, cur)) {
           reasons = [bareCarousel(cur)];
           cur = was;
@@ -377,7 +391,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
             { ...old, caption: p.caption }, request, catalogue))))));
       // what was asked reaches the designer, not only the writer
       if (lay && DESIGNED.has(w.kind) && w.design) w.design = {
-        ...w.design, notes: request };
+        ...w.design, notes: `the client asked: ${request}` };
       await keep(c, o, p.id, w);
       // new words or scenes: the client approves them before any render
       if (isFilm(w) && scriptOf(w).en !== scriptOf(old).en) {

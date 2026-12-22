@@ -91,11 +91,11 @@ const done = (k, doc, files) => ({ ok: true, files, design: {
   layout: true, shape: k.shape, frames: doc.frames.length,
   document: `${k.id}-layout.json` } });
 
-const cached = (file, key) => {
-  try {
-    const was = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return was.key === key ? was.doc : null;
-  } catch { return null; }
+/** The last design kept for this piece: { key, doc }, or null. */
+const kept = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return null;
+  }
 };
 
 async function ask(t, k, designer) {
@@ -103,7 +103,8 @@ async function ask(t, k, designer) {
   for (let n = 0; n < TRIES; n++) {
     const task = layoutTask({ brief: k.brief, kind: k.w.kind,
       picture: k.w.picture, frames: framesOf(k.w.design), height: k.height,
-      screens: k.screens, notes: k.w.design.notes, faults, previous,
+      screens: k.screens, notes: k.w.design.notes,
+      standing: k.standing, faults, previous,
       idea: k.w.campaign?.idea, languages: k.languages });
     previous = await designer({ task, first: n === 0,
       files: filesFor(fs.readFileSync(k.art), k.screens, k.languages) });
@@ -132,17 +133,19 @@ export async function makeLayout({ id, w, art, dir, brand, business,
     height: HEIGHTS[shape], screens: screensOf(brand) };
   const key = sha(JSON.stringify([framesOf(w.design), w.picture, shape,
     w.design.notes, brand.colours, sha(art)]));
-  const kept = path.join(dir, `${id}-layout.json`);
+  const file = path.join(dir, `${id}-layout.json`);
+  const last = kept(file);
+  k.standing = last?.doc;
   k.browser = await t.marketingLaunch();
   try {
-    const was = cached(kept, key);
+    const was = last?.key === key ? last.doc : null;
     const again = was && await tryDoc(t, was, k);
     if (again && !again.faults.length) return done(k, was, again.files);
     const got = await ask(t, k, designer);
     // a refused design is kept too: when the fault was our renderer's, it
     // is drawn again free once that is mended, before anyone is asked
     const doc = got.doc ?? got.last;
-    if (doc) fs.writeFileSync(kept, JSON.stringify({ key, doc }, null, 1));
+    if (doc) fs.writeFileSync(file, JSON.stringify({ key, doc }, null, 1));
     if (!got.doc) return { ok: false, reasons: got.faults };
     return done(k, got.doc, got.files);
   } finally { await k.browser.close(); }

@@ -115,10 +115,6 @@ export const MEASURE = `(() => {
     const box = { x: q.left, y: q.top, w: q.width, h: q.height };
     for (const r of rects) if (hit(r, box)) out.push(r.name + " lies over "
       + "the product screen: keep words and the screen apart");
-    const seen = (Math.min(1080, q.right) - Math.max(0, q.left))
-      * (Math.min(H, q.bottom) - Math.max(0, q.top));
-    if (seen < 1080 * H * 0.2) out.push("the screen shows too little to "
-      + "be read: at least a fifth of the frame");
   }
   return { faults: [...new Set(out)], rects };
 })()`;

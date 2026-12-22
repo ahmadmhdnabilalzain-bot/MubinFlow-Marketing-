@@ -46,7 +46,8 @@ const frameLine = (c, i) => `Frame ${i + 1}: ${JSON.stringify(c)}`;
 
 /** The task of one design call. `faults` are the last try's. */
 export function layoutTask({ brief, kind, picture, frames, height,
-  screens, notes, faults, previous, idea, languages = languagesOf() }) {
+  screens, notes, standing, faults, previous, idea,
+  languages = languagesOf() }) {
   const said = faults?.length ? `\n\nYour last document was refused. Fix `
     + `exactly this:\n- ${faults.join('\n- ')}\nIt was:\n${previous}` : '';
   const shots = screens.length ? `Product screens (their pictures follow `
@@ -61,5 +62,8 @@ export function layoutTask({ brief, kind, picture, frames, height,
     `This piece is a ${kind} of ${frames.length} frame(s). The `
     + `photograph (first picture, source "photo") shows: ${picture}`,
     frames.map(frameLine).join('\n'), shots,
-    ...(notes ? [`The client asked: ${notes}`] : [])].join('\n\n') + said;
+    ...(notes ? [`This is a new round: ${notes}`] : []),
+    ...(notes && standing ? ['The design as it stood, where the frames '
+      + 'still match: keep what was not faulted, and answer every point '
+      + `above.\n${JSON.stringify(standing)}`] : [])].join('\n\n') + said;
 }

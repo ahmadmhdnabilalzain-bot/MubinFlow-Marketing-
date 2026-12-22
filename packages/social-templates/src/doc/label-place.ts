@@ -25,11 +25,11 @@ export const PLACE_LABEL = `(() => {
   });
   const screens = [...document.querySelectorAll(".pic.screen")].map(rectOf);
   const at = rectOf(mark);
-  const free = () => {
+  const free = (air) => {
     const q = rectOf(label);
     return !meet(q, grown(at, 24, 8))
       && !words.some((w) => meet(q, grown(w, 18, 42)))
-      && !screens.some((s) => meet(q, grown(s, 0, 4)))
+      && !screens.some((s) => meet(q, grown(s, 0, air)))
       && q.t >= M - 2 && q.b <= H - M + 2;
   };
   const set = (v) => { for (const k of ["top", "bottom",
@@ -44,9 +44,10 @@ export const PLACE_LABEL = `(() => {
   const beside = px(M + at.b - at.t + 16);
   const spots = [[near, px(M), 0], [far, px(M), 0], [far, px(M), 1],
     [near, beside, 1]];
-  for (const [edge, gap, s] of spots) {
+  // room to breathe under a screen first; a tight place only after that
+  for (const air of [18, 4]) for (const [edge, gap, s] of spots) {
     set({ [edge]: gap, [side[s]]: px(M) });
-    if (free()) return;
+    if (free(air)) return;
   }
   set({ [near]: px(M), [side[0]]: px(M) });
 })()`;
