@@ -35,7 +35,10 @@ export function socialMemory({ on, base, dir, written }) {
     },
     async delivered(c, o, pieces) {
       if (!on) return;
-      const prints = await Promise.all(pieces.map(async (p) => ({
+      // a story shares its piece's writing and pictures (4ul): it has
+      // no writing of its own to read or file
+      const own = pieces.filter((p) => !p.id.endsWith('-story'));
+      const prints = await Promise.all(own.map(async (p) => ({
         ...socialPrint(o, { ...written(c, o, p.id), caption: p.caption,
           day: p.day, platform: p.platform, kind: p.kind }, p.id),
         pictures: await hashesOf(dir(c, o), [`${p.id}.png`]) })));
