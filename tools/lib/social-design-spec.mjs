@@ -39,17 +39,17 @@ export function familyFault(t, id, proof) {
     + 'family out and the post stays a plain picture' : '';
 }
 
-function copyFaults(t, c, lang, out) {
+function copyFaults(t, c, lang, out, at = `copy.${lang}`) {
   const L = t.MARKETING_LIMITS;
   if (!c || typeof c.headline !== 'string' || !c.headline.trim()) {
-    out.push(`copy.${lang}.headline is missing`);
+    out.push(`${at}.headline is missing`);
     return;
   }
   for (const k of Object.keys(L)) {
     const v = c[k];
     if (v === undefined) continue;
     const n = [...(k === 'headline' ? t.marketingVisibleOf(v) : v)].length;
-    if (n > L[k]) out.push(`copy.${lang}.${k} is ${n} characters, the `
+    if (n > L[k]) out.push(`${at}.${k} is ${n} characters, the `
       + `limit is ${L[k]}`);
   }
 }
@@ -102,11 +102,31 @@ export async function designFaults(d, { proof = false } = {}) {
     `size ${s} is not one of ${SIZES.join(', ')}`);
   if (d.variants) variantFaults(t, d, proof, out);
   if (d.people) peopleFaults(d, out);
+  if (d.slides) slideFaults(t, d, out);
   if (d.trend && (d.family || d.variants || d.loop || d.overlay?.length)) {
     out.push('a trend post is its own layout: leave out family, '
       + 'variants, loop and overlay');
   }
   return out;
+}
+
+// the frames after the cover of a carousel; a set is 2 to 10 slides
+function slideFaults(t, d, out) {
+  if (!Array.isArray(d.slides) || !d.slides.length || d.slides.length > 9) {
+    out.push('design.slides holds one to nine frames after the cover');
+    return;
+  }
+  d.slides.forEach((s, i) => { for (const l of LANGS) copyFaults(t,
+    s?.[l], l, out, `slides[${i}].${l}`); });
+  const extra = ['trend', 'variants', 'loop', 'sizes'].filter((k) => d[k]);
+  if (d.overlay?.length) extra.push('overlay');
+  if (extra.length) out.push(`a carousel takes no ${extra.join(', ')}`);
+}
+
+/** Whether a client can be given any family at all today. */
+export async function familyOffered(proof) {
+  const { t } = await libs();
+  return t.MARKETING_FAMILIES.some((f) => !familyFault(t, f.id, proof));
 }
 
 function trendFaults(t, d, out) {

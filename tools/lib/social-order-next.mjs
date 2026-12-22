@@ -51,14 +51,22 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   return { made, people, win };
 };
 
+/** Why a made piece is not what its kind names, or ''. */
+export function kindFault(p) {
+  if (p.kind !== 'carousel' || p.files.length > 2) return '';
+  const why = p.design?.skipped?.join('; ') ?? 'no design.slides';
+  return `the carousel was not made as slides: ${why}`;
+}
+
 /** Piece `n` (from 0) of the month, alone, fed by the comments. */
 export const nextSeam = (writeMonth, whole) => ({
   async makeNext(c, o, n, at, comments, month) {
     try {
       const { made, people } = await writeMonth(c, o, month.count, at,
         month.firstDay, month.mix, { n, comments });
-      return { ok: true, piece: await whole(c, o, made[0], `p${n + 1}`,
-        people[0]) };
+      const piece = await whole(c, o, made[0], `p${n + 1}`, people[0]);
+      const why = kindFault(piece);
+      return why ? { ok: false, message: why } : { ok: true, piece };
     } catch (e) { return { ok: false, message: String(e.message) }; }
   },
 });

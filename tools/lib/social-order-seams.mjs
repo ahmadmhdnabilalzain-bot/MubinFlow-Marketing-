@@ -46,6 +46,7 @@ const root = new URL('../../', import.meta.url).pathname;
 /** The social order's seams. Every model call goes through the door:
  * it is made under the order's job, step, role and order id, so the
  * usage line records the rules and the brief it carried. */
+const DESIGNED = new Set(['post', 'carousel']);
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
@@ -129,10 +130,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       : w0;
     const b = await briefOf(c, o);
     for (let tries = 0; ; tries++) {
-      const why = cur.kind === 'post' || !cur.design
+      const why = DESIGNED.has(cur.kind) || !cur.design
         ? await designReasons(cur, { proof, brand: await brandFor(c, o),
           business: b.business, trial })
-        : ['only a post carries `design`'];
+        : ['only a post or a carousel carries `design`'];
       if (!why.length) return cur;
       if (tries === 2) return { ...cur, design: undefined,
         designSkipped: why };

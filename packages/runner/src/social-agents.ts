@@ -121,8 +121,11 @@ const ADSCRIPT = { type: "object", description: "A spoken reel or "
   + "story: the script of its fields, as the pool file ad-script-fields.md "
   + "lists them; a piece that names a `shape` must carry it." };
 const DESIGN = { type: "object", required: ["copy"], description: "A "
-  + "post only: the design laid over its picture, from the social "
-  + "design options in your system text.", properties: { family: str,
+  + "post or a carousel: the design laid over its picture, from the "
+  + "social design options in your system text. A carousel puts its "
+  + "cover in `copy` and every later frame in `slides`.",
+properties: { family: str, slides: { type: "array",
+  items: { type: "object", required: ["en", "ar"] } },
   shape: { enum: ["4:5", "1:1"] }, look: str, sizes: { type: "array",
     items: str }, copy: { type: "object", required: ["en", "ar"],
     properties: { en: { type: "object" }, ar: { type: "object" } } },
@@ -204,6 +207,8 @@ const Design = z.object({ family: z.string().optional(),
       ar: z.array(z.string()) }).optional(),
     allowNames: z.array(z.string()).optional() }).optional(),
   sizes: z.array(z.string()).max(6).optional(),
+  slides: z.array(z.object({ en: DCopy, ar: DCopy })).min(1).max(9)
+    .optional(),
   variants: z.object({ hooks: z.array(Line).max(6),
     ctas: z.array(Line).max(4),
     families: z.array(z.string()).max(3).optional() }).optional(),
@@ -221,8 +226,10 @@ shape: z.string().min(1).optional(),
 adScript: z.record(z.string(), z.unknown()).optional(),
 applied: Applied.optional(), design: Design.optional() })
   .superRefine((p, ctx) => {
-    if (p.design && p.kind !== "post") ctx.addIssue({ code: "custom",
-      path: ["design"], message: "only a post carries `design`" });
+    if (p.design && p.kind !== "post" && p.kind !== "carousel") {
+      ctx.addIssue({ code: "custom", path: ["design"],
+        message: "only a post or a carousel carries `design`" });
+    }
     const video = p.kind === "reel" || p.kind === "story";
     if (video && !p.motion && !p.film) ctx.addIssue({ code: "custom",
       path: ["motion"], message: "a reel or a story is a video: it "
@@ -274,8 +281,8 @@ const WRITER = [
   + "of one to twelve shots, or a `script` and its `seconds` for up to 60 "
   + "seconds, with one invented speaker for a spoken "
   + "line, as the system text \"Generated film for reels and stories\" "
-  + "says. A post or a carousel carries neither. A post may carry "
-  + "`design`: the picture laid out by a family, with its own words in "
+  + "says. A post or a carousel carries neither. A post or a carousel "
+  + "may carry `design`: the picture laid out by a family, its words in "
   + "both languages; the options are in your system text (the heading "
   + "\"Social design options\"). When winners are given, follow one "
   + "seed and name it in `design.seed`. When `design.people` is set the "
