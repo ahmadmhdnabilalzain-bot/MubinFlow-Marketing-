@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T16:00Z (lead)
+Updated: 2026-12-22T15:48Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 16:00Z)
+## Current state (22 December, 15:48Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
 LEDGER 4xy to 4zb.
@@ -33,7 +33,7 @@ LEDGER 4xy to 4zb.
 - Own site (order mubinflow-ae-site): text, pictures and design are
   filed; concept card-s-3 (4yo). Nothing waits for the owner before the
   finished site (4yx). All pages are joined and looked at in both
-  languages; the paid build started 15:50Z: `node --import tsx
+  languages; the paid build started 15:43Z: `node --import tsx
   tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
   (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
   an independent review, then tell the owner it is ready.
