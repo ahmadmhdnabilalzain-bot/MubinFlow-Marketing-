@@ -5,6 +5,7 @@
 import { envelopeOf, fit, openItem } from './site-doc-frame.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
+import { engineFaults } from './site-engine-check.mjs';
 import { formatsOf, gatedLines, smartLeads, wordsNotUsed }
   from './site-sheet-lines.mjs';
 
@@ -29,7 +30,9 @@ export async function headlineAr(ctx, f) {
   const a = await seatRepaired(ctx, { role: 'copywriter',
     step: 'headline-ar', system: HEADLINE, facts: f, task: 'Headline: '
       + `"${f.concept.headline.en}"\nAnswer {"arabic"}.` },
-  (x) => (ARABIC.test(x.arabic ?? '') ? []
+  (x) => (ARABIC.test(x.arabic ?? '') ? engineFaults([{ id: 'arabic',
+    ar: x.arabic, en: f.concept.headline.en }], f.client)
+    .map((fault) => ({ field: 'arabic', fault }))
     : [{ field: 'arabic', fault: 'holds no Arabic' }]));
   const [line] = await gateOnce(ctx, 'headline-ar',
     [{ id: 'arabic', ar: a.arabic, en: f.concept.headline.en }]);

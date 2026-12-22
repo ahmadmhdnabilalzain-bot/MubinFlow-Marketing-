@@ -110,7 +110,10 @@
       "started": "2026-12-18T15:35:00.178+04:00",
       "finished": "2026-12-18T15:36:34.536+04:00",
       "costUsd": 0.533393,
-      "orderFileVersion": 1
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
+      }
     },
     {
       "artifact": "assessment-website",
@@ -130,7 +133,10 @@
       "finished": "2026-12-18T15:36:56.915+04:00",
       "costUsd": 0.173647,
       "orderFileVersion": 1,
-      "verdict": "changes-asked"
+      "verdict": "changes-asked",
+      "fingerprints": {
+        "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
+      }
     },
     {
       "artifact": "assessment-website",
@@ -149,7 +155,10 @@
       "started": "2026-12-18T15:36:56.995+04:00",
       "finished": "2026-12-18T15:38:04.816+04:00",
       "costUsd": 0.266812,
-      "orderFileVersion": 1
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/assessment-website.json": "v2:5c937ed53ca9bf6d7ea91ba9662e9da1709fec6dff4de27270890a7615091a7a"
+      }
     },
     {
       "artifact": "assessment-website",
@@ -169,7 +178,10 @@
       "finished": "2026-12-18T15:38:24.246+04:00",
       "costUsd": 0.135506,
       "orderFileVersion": 1,
-      "verdict": "approved"
+      "verdict": "approved",
+      "fingerprints": {
+        "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
+      }
     },
     {
       "artifact": "council-record",
@@ -186,7 +198,8 @@
       "decidedBy": null,
       "done": true,
       "costUsd": 3.702859,
-      "orderFileVersion": 1
+      "orderFileVersion": 1,
+      "fingerprints": {}
     },
     {
       "artifact": "client-brief",
@@ -210,6 +223,9 @@
       "ownerLift": {
         "ledger": "4ym",
         "words": "Okay, fine, but what's the point if the account manager"
+      },
+      "fingerprints": {
+        "docs/client-brief.json": "v2:2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
       }
     },
     {
@@ -229,7 +245,10 @@
       "returns": 0,
       "decidedBy": null,
       "costUsd": 0,
-      "orderFileVersion": 1
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/client-brief.json": "2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
+      }
     },
     {
       "artifact": "website-concept",
@@ -254,7 +273,10 @@
         "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
         "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
         "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
-      ]
+      ],
+      "fingerprints": {
+        "docs/website-concept.json": "v2:5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
+      }
     },
     {
       "artifact": "website-concept",
@@ -281,7 +303,10 @@
         "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
       ],
       "started": "2026-12-22T02:53:28.385+04:00",
-      "finished": "2026-12-22T02:53:28.385+04:00"
+      "finished": "2026-12-22T02:53:28.385+04:00",
+      "fingerprints": {
+        "docs/website-concept.json": "5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
+      }
     },
     {
       "artifact": "website-concept-pictures",
@@ -301,7 +326,10 @@
       "finished": "2026-12-22T03:01:48.591+04:00",
       "costUsd": 0,
       "design": "card-s-3",
-      "orderFileVersion": 1
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/website-concept-pictures.json": "v2:db67a2f34e58e274b3a56b72ab76171b47ddbcf94572e3f911ee40eb05b372f8"
+      }
     },
     {
       "artifact": "measurement-plan",
@@ -320,7 +348,10 @@
       "started": "2026-12-22T04:36:19.734+04:00",
       "finished": "2026-12-22T04:36:19.734+04:00",
       "costUsd": 0,
-      "orderFileVersion": 1
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/measurement-plan.json": "v2:168b9fd1eb3c9acd4ddeccff9d29c03085a820f6d66356eb033be29d12af6e94"
+      }
     },
     {
       "artifact": "measurement-plan",
@@ -344,49 +375,9 @@
       "ownerLift": {
         "ledger": "4yq",
         "words": "allow all"
-      }
-    },
-    {
-      "artifact": "website-brief",
-      "role": "account-manager",
-      "kind": "make",
-      "model": "code",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T05:06:36.154+04:00",
-      "finished": "2026-12-22T05:06:36.154+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1
-    },
-    {
-      "artifact": "website-brief",
-      "role": "operations-manager",
-      "kind": "sign-off",
-      "model": "claude-opus-5-6",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": "operations-manager",
-      "done": true,
-      "started": "2026-12-22T05:06:06.850+04:00",
-      "finished": "2026-12-22T05:06:36.108+04:00",
-      "costUsd": 0.796721,
-      "orderFileVersion": 1,
-      "verdict": "approved",
-      "ownerLift": {
-        "ledger": "4yq",
-        "words": "allow all"
+      },
+      "fingerprints": {
+        "docs/measurement-plan.json": "f3c2af426c784d6d26059721b7deed60ae5f7816aea176b34badbf7232304272"
       }
     },
     {
@@ -406,7 +397,10 @@
       "started": "2026-12-22T05:36:09.619+04:00",
       "finished": "2026-12-22T05:36:09.619+04:00",
       "costUsd": 0,
-      "orderFileVersion": 1
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/arabic-brand-sheet.json": "v2:755eedf65a0ae1dcedbcb3f9a88fa4036b9b1febe987635ea98deaa2509feeae"
+      }
     },
     {
       "artifact": "arabic-brand-sheet",
@@ -430,6 +424,58 @@
       "ownerLift": {
         "ledger": "4yq",
         "words": "allow all"
+      },
+      "fingerprints": {
+        "docs/arabic-brand-sheet.json": "41b32d3d53f0bcd066b322fd96d8606f01c49bef14407b44a23257d985eb6163"
+      }
+    },
+    {
+      "artifact": "website-brief",
+      "role": "account-manager",
+      "kind": "make",
+      "model": "code",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T06:24:09.831+04:00",
+      "finished": "2026-12-22T06:24:09.831+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/website-brief.json": "v2:25b9e9d9990080f7c39b0cf1ace5fea40df5d63f4a9118d4a0d9349990249bbd"
+      }
+    },
+    {
+      "artifact": "website-brief",
+      "role": "operations-manager",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "operations-manager",
+      "done": true,
+      "started": "2026-12-22T06:23:30.766+04:00",
+      "finished": "2026-12-22T06:24:09.774+04:00",
+      "costUsd": 0.86062,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "4yq",
+        "words": "allow all"
+      },
+      "fingerprints": {
+        "docs/website-brief.json": "339565769ca137367c92eb9d3d63798d4b4bcef248bf52c5ed2e5eae716eafac"
       }
     }
   ],
@@ -458,16 +504,16 @@
   },
   "awaiting": [
     {
-      "artifact": "website-brief",
-      "version": 3,
-      "since": "2026-12-22T05:06:36.156+04:00",
-      "doc": "jobs/mubinflow-ae-site/docs/website-brief.json"
-    },
-    {
       "artifact": "arabic-brand-sheet",
       "version": 2,
       "since": "2026-12-22T05:36:09.620+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
+    },
+    {
+      "artifact": "website-brief",
+      "version": 4,
+      "since": "2026-12-22T06:24:09.833+04:00",
+      "doc": "jobs/mubinflow-ae-site/docs/website-brief.json"
     }
   ],
   "remakes": [
@@ -568,6 +614,14 @@
       "version": 2,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-22T01-05-27-706Z-website-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-22T01-05-27-706Z-website-brief.records.json",
+      "why": "source corrected before the client's approval"
+    },
+    {
+      "at": "2026-12-22T02:22:54.405Z",
+      "artifact": "website-brief",
+      "version": 3,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-22T02-22-54-405Z-website-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-22T02-22-54-405Z-website-brief.records.json",
       "why": "source corrected before the client's approval"
     }
   ],
@@ -1161,6 +1215,14 @@
       "decidedBy": "creative-director",
       "via": "make",
       "at": "2026-12-22T05:36:09.620+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-brief",
+      "seat": "operations-manager",
+      "decidedBy": "operations-manager",
+      "via": "make",
+      "at": "2026-12-22T06:24:09.833+04:00"
     }
   ],
   "standIn": {
@@ -1424,6 +1486,22 @@
         "deliverables.list"
       ],
       "at": "2026-12-22T04:34:21.955+04:00"
+    }
+  ],
+  "hostSettings": [
+    {
+      "setting": "SITE_FORM_INBOX",
+      "for": "contact-inbox",
+      "given": true,
+      "on": "2026-12-21",
+      "ledger": "4xg"
+    },
+    {
+      "setting": "SITE_APP_URL",
+      "for": "client-app",
+      "given": true,
+      "on": "2026-12-21",
+      "ledger": "4xh"
     }
   ]
 }

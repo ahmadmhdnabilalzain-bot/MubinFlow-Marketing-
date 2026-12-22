@@ -64,8 +64,22 @@ function artifactRow(a) {
   return { id: a.id, name: a.name, stage: a.stage, producer: a.producer,
     inProduct: a.inProduct, consumers, reviewers: a.reviewers ?? [],
     signOff: a.signOff ?? null,
+    ...(a.settledBy ? { settledBy: a.settledBy } : {}),
     approval: a.approval ? { by: a.approval.by, when: a.approval.when }
       : null };
+}
+
+/** The client acts that close a record, and the records the client
+ * picks among: no other artifact may name one. */
+const SETTLED_BY = ['client-pick'];
+const CLIENT_PICKED = ['concept-cards', 'card-preview'];
+
+function checkSettled(a) {
+  if (a.settledBy === undefined) return;
+  need(SETTLED_BY.includes(a.settledBy),
+    `${a.id}: unknown settledBy ${a.settledBy}`);
+  need(CLIENT_PICKED.includes(a.id), `${a.id}: the client does not pick it`);
+  need(a.signOff === null, `${a.id}: a sign-off seat and settledBy`);
 }
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -107,6 +121,7 @@ function checkRefs(agents, stages, arts) {
     x.reviewers.forEach((r) => known(r, `${x.id} reviewer`));
     if (x.signOff) known(x.signOff, `${x.id} signOff`);
     if (x.approval) known(x.approval.by, `${x.id} approval`);
+    checkSettled(x);
   }
 }
 
@@ -160,6 +175,8 @@ export function generate(org, catalogue) {
       'A stage of the client lifecycle, support stages included.'),
     zodEnum('MarketingApprovalWhen', whens,
       'When the catalogue asks for an approval beyond the sign-off.'),
+    zodEnum('MarketingSettledBy', SETTLED_BY,
+      'The client act that closes a record no seat signs.'),
     '/** The agents: title, group and place in the org chart. */',
     constant('MARKETING_AGENTS', agents),
     '/** The catalogue of artifacts: who makes, reads, reviews, signs. */',

@@ -1,0 +1,32 @@
+facts problems: []
+
+== website-brief
+open: client Default language English is our assumption: please confirm.
+open: client Who approves the final preview, and in how many working days?
+open: account-manager No marketing strategy is signed: this brief is built without one.
+next: creative-director Design from these pages, actions and screens.
+next: web-developer Build the pages, the form and the footer as listed. Read SITE_FORM_INBOX on the host. Read SITE_APP_URL on the host. Screens: docs/briefs/site-v3-client/screens/marketing.
+counted: Contact requests sent through the site form, by product
+counted: Clicks on Start MubinFlow - Marketing that open the client app, counted from the site; completed starts only if the app reports them. Never counted as a contact request
+need: See in seconds a complete system for their sector and reach it in one step.
+need: Judge how it serves their staff and clients, on the screens with demo data.
+proof: Demo screens of MubinFlow - Insurance Brokers (fictional data): 8 files on file
+proof: Demo screens of MubinFlow - Marketing (fictional data): 8 screen captures made by the agency on 2026-12-21
+proof: DET Dubai Trader Licence No. 1633275; no TRN
+tech: Forms: Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment.
+Contact requests inbox: given; set on the host.
+Client app address: given; set on the host.
+Footer on every page, exactly:
+MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.
+DET Dubai Trader Licence No. 1633275
+© 2026 QuotesDone Technologies
+No TRN.
+
+== measurement-plan
+open: marketing-analyst This plan rests on the signed client brief only; it is revised after a marketing strategy is approved.
+open: client Value of a contact request is not stated: 0.00 means no value is given to it.
+open: web-developer No launch date is fixed: build dates are working dates and move with staging.
+next: web-developer Build the count and the events of the build list on staging, in English and Arabic.
+next: account-manager Agree the weekly check of requests with the client.
+source: Contact requests inbox - Not listed here: the address is given; set on the host (SITE_FORM_INBOX).
+source: Count on the site's own server - Not known: the web developer names the counting setting at build.

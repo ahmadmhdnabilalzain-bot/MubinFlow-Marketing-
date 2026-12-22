@@ -125,6 +125,7 @@ import {
 import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
+import { intakeRivalStep } from './lib/rival-scan.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { materialCommand } from './lib/visual-flow-material.mjs';
 import { screensCommand } from './lib/visual-flow-screens.mjs';
@@ -169,10 +170,10 @@ import {
   councilProblems, designBuildProblems, heldNeeds, onlyWhenProblems,
   orderIsPaid, payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
+import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+const read = readOrderFile, write = writeOrderFile; // stamped (4aj)
 
 const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
@@ -403,8 +404,10 @@ export async function main(argv) {
     i += !flag || bare ? 1 : 2;
   }
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
-  else if (cmd === 'init') init(file, opts);
-  else if (cmd === 'reintake') reintake(file, opts);
+  else if (cmd === 'init' || cmd === 'reintake') {
+    await (cmd === 'init' ? init : reintake)(file, opts);
+    await intakeRivalStep(file); // LEDGER 4yj
+  }
   else if (CLIENT_TALK.includes(cmd)) {
     await clientCommand(cmd, file, opts, { read, write });
   }

@@ -9,7 +9,12 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { filed, main, needsOf, refusals } from '../../tools/visual-flow.mjs';
+import { filed, main, makeDeps, needsOf, refusals }
+  from '../../tools/visual-flow.mjs';
+import { makeDispatch } from '../../tools/lib/visual-flow-make.mjs';
+import { makePre } from '../../tools/lib/website-order-port.mjs';
+import { inOrder, readText, says, writesRead } from
+  '../../tools/lib/make-testkit.mjs';
 import { runBound } from '../../tools/lib/website-steps.mjs';
 import { stateOf } from '../../tools/lib/website-state.mjs';
 import { conceptOf, makersFor } from '../../tools/lib/website-makers.mjs';
@@ -105,14 +110,19 @@ async function cardPictures(file) {
   at(file, 'website-concept-pictures');
 }
 
-/** Every step after the concept asks for a signed business read; no card
- * step makes one, so a card order without one gets it by hand. */
-function setRead(file) {
-  const o = fx.read(file);
-  if (o.businessRead) return;
-  fx.write(file, { ...o, businessRead: { file: tmpFile({}), version: 1,
-    writtenBy: 'marketing-strategist', signedBy: 'account-manager' } });
-  say('business read: set by hand (no card step makes one)');
+/** The read the pictures step needs, made by the flow's own
+ * prerequisite and `make`, with a scripted writer and signer. */
+async function makeRead(file) {
+  const job = 'INT-rehearsal';
+  fs.mkdirSync(path.join(process.env.MF_JOBS_ROOT, 'internal', job),
+    { recursive: true });
+  const flow = { main: () => makeDispatch('make', file, 'business-read',
+    { 'job-number': job }, { ...makeDeps(), root: process.cwd(),
+      session: inOrder(writesRead(readText()),
+        says('VERDICT: approved\nGrounded.')) }) };
+  const stop = await makePre(flow, file, 'website-visuals', job);
+  if (stop) throw new Error(`business read: ${stop.message}`);
+  say('business read: made by the flow before the pictures');
 }
 
 /** Pictures to a built page: one card or five. */
@@ -123,7 +133,7 @@ async function later(file, pictures) {
     by: { name: who, role: who } });
   const { picks } = fx.read(file);
   say(`picks on file: ${picks.length} (${picks.at(-1).pick})`);
-  setRead(file);
+  await makeRead(file);
   // the copy has no make step on any path (not in MAKEABLE)
   const o = fx.read(file);
   fx.write(file, { ...o, signed: [...o.signed, 'website-copy'] });

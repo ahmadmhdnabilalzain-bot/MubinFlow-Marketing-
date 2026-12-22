@@ -164,7 +164,9 @@ export interface SocialOrderPorts {
   /** Makes piece `n` (from 0) alone, fed by the comments so far
    * (4wr); a one-at-a-time order waits without it. */
   makeNext?(client: string, order: string, n: number, at: string,
-    comments: string[]): Promise<{ ok: true; piece: SocialPiece }
+    comments: string[], month: { count: number; firstDay?: string;
+      mix?: Partial<Mix> | undefined }):
+  Promise<{ ok: true; piece: SocialPiece }
   | { ok: false; message: string }>;
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,

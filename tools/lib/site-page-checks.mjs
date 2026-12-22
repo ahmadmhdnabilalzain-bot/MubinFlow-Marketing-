@@ -46,7 +46,7 @@ export function footerFaultsOf(f, name, { english, arabic }) {
 
 const actionFaults = (f, name, row) => actionsOn(name, f).flatMap((p) => {
   const call = list(row.callsToAction)
-    .find((c) => c.destination === destinationOf(p));
+    .find((c) => c.destination === destinationOf(p, f.host));
   return call && call.label?.en?.trim() && call.label?.ar?.trim() ? []
     : [{ field: 'action', fault: `the action of ${p.name} is missing` }];
 });

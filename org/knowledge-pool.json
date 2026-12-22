@@ -665,11 +665,11 @@
   },
   "website/craft": {
    "files": 1734,
-   "bytes": 11301819
+   "bytes": 11301844
   },
   "logo-and-identity/craft": {
    "files": 906,
-   "bytes": 6166427
+   "bytes": 6166452
   },
   "seo-geo/craft": {
    "files": 951,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e4add5e41bc64d37",
+   "0a835e4d3c8ba157",
    "rules",
-   242461
+   243385
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "f40248a890917175",
+     "081970e4feed78fb",
      "order-steps",
      13679
     ]
@@ -21256,9 +21256,9 @@
      "concept-cards.md": [
       "Template: concept-cards",
       "The card step of a website order (`LEDGER.md` 4...",
-      "f71d19a199c43113",
+      "1ad9f120c5f2a3de",
       "craft",
-      1263
+      1288
      ],
      "council-record.md": [
       "Template: council-record",

@@ -101,12 +101,12 @@ describe("a social order's records", () => {
 });
 
 describe("a logo order's records", () => {
-  it("date intake, naming, kit, approval and delivery", async () => {
+  it("date intake, kit, approval and delivery (4wy: no naming)", async () => {
     const r = records(), ev = logoEvents(r);
     let now = at(2);
     await openLogoOrder(r, { client: C, order: "L1", at: now,
       confirmedAt: at(1), regulated: false, intake: { name: "Kestrel",
-        feelings: "warm", uses: "shop sign", naming: "a bakery" } });
+        feelings: "warm", uses: "shop sign" } });
     await markLogoPaid(r, C, "L1", { paid: true, event: { id: "e1",
       amount: 100, currency: "aed", at: at(2) } });
     const env = jobEnv({ logoOrders: logoOrderPorts(ev,
@@ -121,7 +121,7 @@ describe("a logo order's records", () => {
     await logoAct(env, ev, C, "L1", { kind: "accept" }, at(6));
     await tick(7);
     const steps = shown("logo", logoView(await logoRaw(C, "L1")));
-    expect(steps).toEqual(["logo-briefed", "paid", "logo-named",
+    expect(steps).toEqual(["logo-briefed", "paid",
       "logo-shown", "logo-picked", "logo-files", "logo-checked",
       "logo-accepted", "logo-delivered"]);
   });

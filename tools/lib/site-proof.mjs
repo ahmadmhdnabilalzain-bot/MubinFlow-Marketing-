@@ -28,10 +28,16 @@ function captureRow(product, assets) {
   const labelled = own.every((a) => path.dirname(a.file) === dir
     && /fictional data/i.test(listed.get(path.basename(a.file)) ?? ''));
   if (!record || !labelled) return null;
-  return { item: `${screensItem(product)}: ${own.length} captures made by `
-    + `${record.madeBy} on ${record.on}, filed in ${dir}`,
+  // the client reads no role id and no folder: the hand-off has those
+  const maker = /\s/.test(record.madeBy ?? '') ? record.madeBy : 'the agency';
+  return { item: `${screensItem(product)}: ${own.length} screen captures `
+    + `made by ${maker} on ${record.on}`,
   bringer: record.bringer, arrives: day(record.on) };
 }
+
+/** Where each product's own captures are filed, for the builder. */
+export const captureFolders = (assets) => [...new Set(list(assets)
+  .filter((a) => a.product).map((a) => path.dirname(a.file)))];
 
 export function proofOf(products, intake, assets) {
   const uploads = list(intake?.uploads);

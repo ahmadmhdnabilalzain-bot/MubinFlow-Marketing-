@@ -47,10 +47,9 @@ test('the typed sign-off refuses the other card\'s concept', async () => {
   const code = process.exitCode;
   console.log = (s) => lines.push(s);
   try {
-    // the order file sits beside its waiting document
     await signoffCommand(path.join(dir, 'o.json'), 'website-concept',
-      { typed: 'no' },
-      { read: () => order, write: () => { wrote += 1; }, agents: [] });
+      { typed: 'no' }, { read: () => order,
+        write: () => { wrote += 1; }, agents: [] });
   } finally { console.log = log; process.exitCode = code; }
   assert.match(lines.join('\n'), /picked card b/);
   assert.equal(wrote, 0);

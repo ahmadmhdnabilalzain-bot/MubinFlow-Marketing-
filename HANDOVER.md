@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 01:38Z)
+## Current state (22 December, 02:50Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -86,7 +86,35 @@ docs/history/handover-archive.md (top).
 - arabic-brand-sheet 2 SIGNED 01:36Z (66 seconds, USD 0.86). The gate's
   bilingual check had forced a rewrite of quoted terms; fixed ca38a4d60.
 - build-match reviewed and joined (4qh closed): ledger-map all green.
-- website-copy next. Waits for: W-REVIEW site docs (the gate's writer
+- SOCIAL TEST (4yu, beside the website): four pieces for MubinFlow -
+  Marketing, goal brand awareness, one at a time, no publishing now.
+  W-SOCIAL-TEST session_01VEtrwmMfUhQzBdb84LAviy prepares it on
+  stand-ins. The real run needs the owner's lift of the judging hold for
+  that order (asked 02:05Z).
+- website-brief 4: its lift is filed; needs the two hostSettings rows in
+  the order (4xg, 4xh; asked 02:05Z).
+- New: W-REVIEW-2 session_01VEtrwkezFK5bCCL3KTeWtd (w-debt-b c1539d1bd,
+  w-debt-a cf280757), W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
+- Joined since: w-cards-app (1d54230a6), w-suite-6 d530ea822, site docs
+  5a815f294, 5130684bb.
+- 4yv: the owner said yes to both (host settings, social order review).
+  website-brief 4 signed by our agents (USD 0.86). website-copy 1: first
+  run stopped (repairs named the wrong field; fixed 77ef3f785), second
+  run past the Arabic gate, in review at 02:49Z. After it: file the four
+  socialLinks (4xi, Facebook held back) on the order, then the owner's
+  one approval (`signoff <order> website-documents --typed <word>`).
+- Joined branches wait: claude/w-review-debt (merges the hand-edit stamp
+  first), claude/w-site-build 633da50ae (all seven pages, in review; four
+  fixes asked), claude/w-suite-6 c4f195338 and claude/w-social-test.
+- Rulings: form mail by Cloudflare, not Mailgun; no visitor address on
+  a click; a deleted request must be gone (D1 Time Travel).
+- Rehearsal of all four documents on a copy of the real order signs end
+  to end (02:09Z). Joined: ae22fc9f7 (contactForm, legalChanges),
+  fe249758f and 1a74744cf (debt reviews). W-DEBT-B archived; W-IMAGE
+  session_01VEtrwnGKJ3cbK9fmhKe4vp takes the image smoke run.
+- Social test: 7 faults that would give a generic result (carousel was
+  one picture, no shared idea, no script approval); W-SOCIAL-TEST fixes.
+- (done) website-copy waited for: W-REVIEW site docs (the gate's writer
   judged on its lines only; free engine check first) and W-SITE-DOCS
   (contactForm, legal texts naming payslips, host settings fact; brief 4
   is remade after that).

@@ -153,16 +153,6 @@
      ]
     },
     {
-     "id": "naming",
-     "field": "naming",
-     "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
-     "en": [
-      "Do you want help choosing the business name? If so, say",
-      "who the name is for and what it must say."
-     ]
-    },
-    {
      "id": "oldmark",
      "field": "oldmark",
      "required": false,

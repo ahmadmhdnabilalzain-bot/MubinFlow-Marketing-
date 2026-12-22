@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
+import { formSaid } from './lib/site-testkit.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { arabicSheet } from './lib/site-sheet-doc.mjs';
 import { measurementPlan } from './lib/site-plan-doc.mjs';
@@ -33,6 +34,7 @@ const ORDER = { client: 'demo-clinic', payments: [], records: [] };
 
 const seat = ({ step, task }) => {
   const home = task.startsWith('Page "Home"');
+  if (step === 'contact-form-ar') return formSaid(task);
   if (step.includes('-ar')) {
     const ar = home ? AR.replace('عنوان', FACTS.concept.headline.ar) : AR;
     return JSON.stringify({ arabic: ar, gloss: 'Gloss', ctaLabelAr: 'اسأل',

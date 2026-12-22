@@ -122,6 +122,16 @@ test('a catalogue id that is not an agent fails', () => {
   assert.throws(() => generate(ORG, bad), /ghost/);
 });
 
+test('settledBy: only the client-picked records, with no seat', () => {
+  const row = (change) => ({ artifacts: [{ ...ARTS.artifacts[0],
+    id: 'concept-cards', signOff: null, settledBy: 'client-pick',
+    ...change }, ARTS.artifacts[1]] });
+  assert.match(generate(ORG, row({})), /settledBy: "client-pick"/);
+  assert.throws(() => generate(ORG, row({ id: 'brief' })), /not pick/);
+  assert.throws(() => generate(ORG, row({ signOff: 'boss' })), /seat and/);
+  assert.throws(() => generate(ORG, row({ settledBy: 'x' })), /unknown/);
+});
+
 test('enum members and rows end with commas', () => {
   const t = generate(ORG, ARTS);
   assert.match(t, /"boss",\n/);

@@ -25,8 +25,6 @@ export interface LogoEvents {
 export type Made = JobResult;
 /** The makers: each does its work and answers ok or says why not. */
 export interface LogoMakers {
-  /** The positioning page and name shortlist; held when absent. */
-  naming?(c: string, o: string): Promise<Made>;
   routes(c: string, o: string, set: number): Promise<Made>;
   adjust(c: string, o: string): Promise<Made>;
   revise(c: string, o: string): Promise<Made>;
@@ -58,8 +56,6 @@ export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
 function work(m: LogoMakers, step: string, c: string, o: string,
   list: LogoEvent[]): Promise<Made & { languages?: string[] }> {
   switch (step) {
-    case "naming": return m.naming ? m.naming(c, o) : Promise.resolve({
-      ok: false, code: "failed", message: "no naming maker is wired" });
     case "routes":
     case "routes-more": return m.routes(c, o, setsMade(list) + 1);
     case "adjust": return m.adjust(c, o);
@@ -77,7 +73,6 @@ function work(m: LogoMakers, step: string, c: string, o: string,
 function eventsAfter(step: string, list: LogoEvent[], at: string,
   r: { languages?: string[] }): LogoEvent[] {
   switch (step) {
-    case "naming": return [{ kind: "naming-made", at }];
     case "routes":
     case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
       routes: 5, at }];

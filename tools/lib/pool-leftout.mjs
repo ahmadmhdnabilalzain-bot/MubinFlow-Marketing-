@@ -7,7 +7,7 @@ const org = (why, ...names) => g(why, ...names.map((n) => `org/${n}.json`));
 
 export const LEFT_OUT = [
   ...org("a gate or hold of the checker, not guidance for making",
-    "judging-hold", "seat-work", "gate",
+    "judging-hold", "judged-runs", "seat-work", "gate",
     "council-claude-limits", "gemini-limits", "runtime", "provider-clearance",
     "verdict-void", "approvals", "step-record", "order-file",
     "pool-scope-allow", "pool-rule-scope", "ledger-scope",

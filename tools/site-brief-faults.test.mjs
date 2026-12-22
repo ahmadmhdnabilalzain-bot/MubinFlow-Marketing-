@@ -21,8 +21,8 @@ const MARKETING = 'MubinFlow - Marketing';
 
 test('proof holds the Marketing captures, from their record', () => {
   const row = factsOf(order()).proof.find((r) => r.item.includes(MARKETING));
-  assert.match(row.item, /fictional data.*8 captures.*the agency/);
-  assert.match(row.item, /screens\/marketing$/);
+  assert.match(row.item, /fictional data.*8 screen captures.*the agency/);
+  assert.doesNotMatch(row.item, /docs\//);
   assert.equal(row.arrives, '2026-12-21');
   assert.equal(row.bringer, 'web-developer');
 });

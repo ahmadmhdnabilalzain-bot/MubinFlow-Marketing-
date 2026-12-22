@@ -75,10 +75,12 @@ const warmth = (k, model) => ({ prefix: k.prefix,
  * (LEDGER 4ui): its expected and actual cost are logged, and a call
  * over its expectation is flagged. */
 async function oneCall(a, { model, system, task, step }) {
+  // `--answers lines`: the gate's writer returns LINE records
+  const answers = a.answers;
   const alias = aliasOf(model);
   const r = await withUsage({ job: a.job, step: step ?? a.step,
     role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
-    provider: "anthropic", model, query: task,
+    provider: "anthropic", model, query: task, answers,
     stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),

@@ -36,9 +36,14 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T05:16:42.205+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T06:30:09.398+04:00 through the signoff command"
     },
-    "openItems": [],
+    "openItems": [
+      {
+        "item": "Your Terms text names payslip, salary file, wage protection, end-of-service pay, e-invoicing, payroll, which you do not offer. A proposed change is shown with the documents: approving accepts it.",
+        "owner": "client"
+      }
+    ],
     "handOff": [
       {
         "to": "web-developer",
@@ -59,7 +64,7 @@
       "concept": "The Working Proof: the software itself is the architecture, shown at flagship scale before any promise is made.",
       "outlook": "General outlook only, from 6 of the biggest companies of this service, home pages read 2026-12-21: what they show first and how a visitor finds the products. None is named or followed (4yj, 4yk).",
       "reader": "Most business software sells separate modules. Each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections. Built for UAE businesses, Arabic and English.",
-      "records": "Arabic gate (4me): passed, records gate-first-screen-91be63da3cc41276, gate-turns-223da2b19f738266, gate-website-copy--cbe597a4a16f39ce, gate-website-copy-about-d8db5f86093b005f, gate-website-copy-contact-b2fbd31272fe04a4, gate-website-copy-insurance-brokers-be761cd810d7937d, gate-website-copy-marketing-329884e954f19d4d, gate-website-copy-privacy-169d27b6a1c7f034, gate-website-copy-terms-446249326fbfc0d5; the client's own legal text is carried as filed.\nSources: the client's screens broker-home.webp, client-claims.webp, company-fleet.webp, company-medical.webp, marketing-content-calendar.png, marketing-concepts.png; signed website-concept v33. No image, font or track is added by this document.\nCultural review: code checked UAE only and no compliance claim; the creative director records the review at sign-off.",
+      "records": "Arabic gate (4me): passed, records gate-contact-form-0d9c03615f7079eb, gate-first-screen-91be63da3cc41276, gate-turns-223da2b19f738266, gate-website-copy--cbe597a4a16f39ce, gate-website-copy-about-d8db5f86093b005f, gate-website-copy-contact-b2fbd31272fe04a4, gate-website-copy-insurance-brokers-be761cd810d7937d, gate-website-copy-marketing-329884e954f19d4d, gate-website-copy-privacy-169d27b6a1c7f034, gate-website-copy-terms-446249326fbfc0d5; the client's own legal text is carried as filed.\nSources: the client's screens broker-home.webp, client-claims.webp, company-fleet.webp, company-medical.webp, marketing-content-calendar.png, marketing-concepts.png; signed website-concept v33. No image, font or track is added by this document.\nCultural review: code checked UAE only and no compliance claim; the creative director records the review at sign-off.",
       "singleAction": "Book a demo (MubinFlow - Insurance Brokers). Start (MubinFlow - Marketing)."
     },
     "claimsList": [
@@ -74,6 +79,60 @@
         "type": "fact"
       }
     ],
+    "contactForm": {
+      "consent": {
+        "ar": "نرحب بكم في موقعنا. الإمارات",
+        "en": "I agree that my details are used to answer this request and that they may be processed outside the UAE, as the Privacy page says."
+      },
+      "demo": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Demo"
+      },
+      "email": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Your email address"
+      },
+      "enquiry": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Enquiry"
+      },
+      "failed": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Your request was not sent. Please try again."
+      },
+      "invalid": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Please fill in every field and tick the box."
+      },
+      "message": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Your message"
+      },
+      "name": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Your name"
+      },
+      "privacy": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Privacy request"
+      },
+      "question": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "What do you need?"
+      },
+      "send": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Send request"
+      },
+      "subject": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Subject"
+      },
+      "success": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Thank you. Your request has been sent."
+      }
+    },
     "firstScreen": {
       "actions": [
         {
@@ -134,6 +193,59 @@
         "MubinFlow - Marketing"
       ]
     },
+    "legalChanges": [
+      {
+        "from": "The screens, payslip, salary file and other figures shown use fictional demo data: the company, the people and the amounts are not real.",
+        "language": "english",
+        "names": [
+          "payslip",
+          "salary file"
+        ],
+        "page": "terms",
+        "to": "The screens and other figures shown use fictional demo data: the company, the people and the amounts are not real."
+      },
+      {
+        "from": "Where the site describes UAE rules, such as the Wage Protection System, end-of-service pay or e-invoicing, it describes what the software is built to do.",
+        "language": "english",
+        "names": [
+          "wage protection",
+          "end-of-service pay",
+          "e-invoicing"
+        ],
+        "page": "terms",
+        "to": "Where the site describes UAE rules, it describes what the software is built to do."
+      },
+      {
+        "from": "It is not legal, tax or payroll advice and not a certification by any authority.",
+        "language": "english",
+        "names": [
+          "payroll"
+        ],
+        "page": "terms",
+        "to": "It is not legal or tax advice and not a certification by any authority."
+      },
+      {
+        "from": "الشاشات وقسيمة الراتب وملف الرواتب والأرقام الأخرى المعروضة تستخدم بيانات تجريبية خيالية: الشركة والأشخاص والمبالغ غير حقيقية.",
+        "language": "arabic",
+        "names": [
+          "payslip",
+          "salary file"
+        ],
+        "page": "terms",
+        "to": "الشاشات والأرقام الأخرى المعروضة تستخدم بيانات تجريبية خيالية: الشركة والأشخاص والمبالغ غير حقيقية."
+      },
+      {
+        "from": "حين يصف الموقع قواعد الإمارات، مثل نظام حماية الأجور أو مكافأة نهاية الخدمة أو الفوترة الإلكترونية، فهو يصف ما بُني البرنامج ليفعله.",
+        "language": "arabic",
+        "names": [
+          "wage protection",
+          "end-of-service pay",
+          "e-invoicing"
+        ],
+        "page": "terms",
+        "to": "حين يصف الموقع قواعد الإمارات، فهو يصف ما بُني البرنامج ليفعله."
+      }
+    ],
     "pages": [
       {
         "arabic": "# شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم one\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم two\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n---\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies",
@@ -146,7 +258,7 @@
             }
           },
           {
-            "destination": "client-app: address not yet given",
+            "destination": "client-app: given; set on the host",
             "label": {
               "ar": "نرحب بكم في موقعنا.",
               "en": "Start"
@@ -196,7 +308,7 @@
         "arabic": "# نرحب بكم في موقعنا.\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم one\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم two\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.",
         "callsToAction": [
           {
-            "destination": "client-app: address not yet given",
+            "destination": "client-app: given; set on the host",
             "label": {
               "ar": "نرحب بكم في موقعنا.",
               "en": "Start"

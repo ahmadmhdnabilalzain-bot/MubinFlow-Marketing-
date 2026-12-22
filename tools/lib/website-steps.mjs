@@ -19,6 +19,10 @@ import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { passThrough } from './owner-through.mjs';
+export { JUDGE } from './judge-seat.mjs';
+/** Loaded when asked: the judge reads the make tools, which read this. */
+export const judgeStep = async (ctx) => (await import(
+  './picture-judge.mjs')).judgeStep(ctx);
 import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
   from './arabic-headlines.mjs';
 import { conceptOf } from './website-makers.mjs';

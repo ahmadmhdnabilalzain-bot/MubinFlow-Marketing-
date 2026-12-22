@@ -20,11 +20,11 @@ import { requiredScriptReasons }
 import { carryRetrieved, fileSheet, missingReasons, pictureReasons }
   from './plan-trace-seams.mjs';
 import { picturePromptFaults } from './plan-picture.mjs';
-import { designReasons, finishPost, peopleFrames }
+import { designReasons, finishPost }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
-import { seedLines, winnersOf } from './social-winners.mjs';
+import { monthWriter, nextSeam } from './social-order-next.mjs';
 import { socialMemory } from './social-order-memory.mjs';
 import { gateCopy, postingDays, writeBrief }
   from './social-order-text.mjs';
@@ -36,8 +36,6 @@ import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 // The job calls deliver only once the order is paid (never before).
 const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
-import { formWords, mixOf, slotsOf } from
-  '../../packages/worker-service/src/social-calendar.ts';
 import { inParallel } from './parallel.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
@@ -193,37 +191,24 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   };
   const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
     catalogue });
-  // the month written and vetted, before anything is made (shared by
-  // the whole-set door and the script-first plan)
-  const writeMonth = async (c, o, n, at, firstDay, mix) => {
-    // the winners step: what the client's earlier posts earned
-    // seeds the writer's brief (traits only)
-    const win = await winnersOf(await performanceOf?.(c, o), { metric });
-    if (win) keep(c, o, 'winners', win);
-    // results read for earlier posts join the client's record
-    mem.results(c, await performanceOf?.(c, o), at.slice(0, 7));
-    // the month's days and forms from the client's first day
-    const plan = firstDay ? slotsOf(firstDay, mixOf(n, mix), n) : null;
-    const days = plan ? plan.map((x) => x.day) : postingDays(at, n);
-    const ws = await door('social-write', 'copywriter', c, o,
-      async () => agents.write(await briefOf(c, o), days, platform,
-        await catFor(c, o), seedLines(win),
-        plan?.map((x) => formWords(x.form))));
-    const made = await inParallel(ws, PARALLEL, async (w0, i) => tagged(
-      c, o, await designed(c, o, await vetted(c, o,
-        await fresh(c, o, gateCopy(w0), `p${i + 1}`)))));
-    const b = await briefOf(c, o);
-    // one invented character across the posts that show a person
-    const people = await peopleFrames({ ws: made, business: b.business,
-      order: o, job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)),
-      door: peopleDoor });
-    return { made, people, win };
+  // the month written and vetted, before anything is made
+  const writeMonth = monthWriter({ performanceOf, metric, keep, mem, door,
+    agents, briefOf, platform, catFor, tagged, designed, vetted, fresh,
+    jobOf, jobsRoot, peopleDoor });
+  // a written piece made whole: kept, pictured, filmed
+  const whole = async (c, o, w, id, person) => {
+    keep(c, o, id, gateCopy(w));
+    const r = await picture(c, o, id, w, person);
+    await samePicture(c, o, id);
+    const m = await madeFilm(c, o, id, w, r.bytes);
+    return asPiece(id, m.w, r, m.film);
   };
   const script = scriptSeams({ writeMonth, picture, madeFilm, keep,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture });
   return {
     ...script,
+    ...nextSeam(writeMonth, whole),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     async makeSet(c, o, n, at, firstDay, mix) {
@@ -231,14 +216,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         const { made, people, win } = await writeMonth(c, o, n, at,
           firstDay, mix);
         // every piece of the month is made at once, up to the limit
-        const pieces = await inParallel(made, PARALLEL, async (w, i) => {
-          const id = `p${i + 1}`;
-          keep(c, o, id, gateCopy(w));
-          const r = await picture(c, o, id, w, people[i]);
-          await samePicture(c, o, id);
-          const m = await madeFilm(c, o, id, w, r.bytes);
-          return asPiece(id, m.w, r, m.film);
-        });
+        const pieces = await inParallel(made, PARALLEL, async (w, i) =>
+          whole(c, o, w, `p${i + 1}`, people[i]));
         return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },

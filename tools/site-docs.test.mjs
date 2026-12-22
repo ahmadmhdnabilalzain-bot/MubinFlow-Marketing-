@@ -74,7 +74,8 @@ test('a copy run that dies pays only the missing calls again', async () => {
   await assert.rejects(websiteCopy(ORDER, FACTS, first), /died at/);
   const again = ctxOf(dir);
   await websiteCopy(ORDER, FACTS, again);
-  assert.deepEqual(again.calls, ['website-copy-contact-ar']);
+  assert.deepEqual(again.calls, ['website-copy-contact-ar',
+    'contact-form-ar']);
 });
 
 test('a held sign-off names the entry it waits for', async () => {

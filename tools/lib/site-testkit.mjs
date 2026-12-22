@@ -22,6 +22,12 @@ export const FACTS = { client: 'Demo Bakery', sector: 'food-drink',
     message: 'Cakes made for your event.', centralIdea: 'The table.',
     layout: ['Hero', 'Gallery'] } };
 
+/** The stand-in Arabic words of the contact form, one for each id. */
+export const formSaid = (task) => JSON.stringify({ lines: JSON
+  .parse(task.slice(task.indexOf('[{'), task.indexOf('}]') + 2))
+  .map(({ id, en }) => ({ id, ar: /UAE/.test(en)
+    ? 'أوافق على المعالجة خارج الإمارات' : 'أرسلوا طلبكم' })) });
+
 /** A seat that answers each call, counting them; `die` names one. */
 export function ctxOf(cacheDir, die = null) {
   const calls = [];
@@ -29,6 +35,7 @@ export function ctxOf(cacheDir, die = null) {
     if (step === die) throw new Error(`died at ${step}`);
     calls.push(step);
     if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
+    if (step === 'contact-form-ar') return formSaid(task);
     const home = task.startsWith('Page "Home"');
     if (step.endsWith('-ar')) return JSON.stringify({
       arabic: AR_PAGE(home ? AR : 'اتصل'), gloss: 'Cakes for events',
