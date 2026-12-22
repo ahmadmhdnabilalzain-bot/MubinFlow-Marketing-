@@ -34,6 +34,10 @@ export function socialFaults(pages, confirmed) {
   });
 }
 
+/** The page's own content: the menu and footer always link contact. */
+const mainOf = (html) => /<main[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1]
+  ?? '';
+
 /** 4xk: the brokers page claims no compliance and asks for a
  * walkthrough through the site form. */
 export function brokerFaults(pages) {
@@ -41,7 +45,7 @@ export function brokerFaults(pages) {
   if (own.length === 0) return ['no Insurance Brokers page was built'];
   return own.flatMap((p) => [
     ...(CLAIM.test(p.html) ? [`${p.file}: claims compliance`] : []),
-    ...(hrefs(p.html).some((h) => h.includes('contact')) ? []
+    ...(hrefs(mainOf(p.html)).some((h) => h.includes('contact')) ? []
       : [`${p.file}: no walkthrough request through the site form`]),
   ]);
 }

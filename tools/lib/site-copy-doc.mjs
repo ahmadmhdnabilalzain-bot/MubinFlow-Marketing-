@@ -112,6 +112,11 @@ async function briefOf(ctx, f) {
       address: 'Plural, to the business.' } };
 }
 
+/** What the form's product field offers: a document has no place for it. */
+const formChoices = (f) => (f.live.length > 1 ? ' The contact form\'s '
+  + `product field offers ${f.live.join(' and ')}, and a product\'s own `
+  + 'button opens it with that product chosen.' : '');
+
 /** The body in its envelope, with what still waits for the client. */
 export function framed(order, f, body, changes, extra = []) {
   const items = [
@@ -122,7 +127,7 @@ export function framed(order, f, body, changes, extra = []) {
     items.map((x) => openItem(x)), f.versions);
   return { envelope: { ...envelope, handOff: [{ to: 'web-developer',
     by: today(), next: 'Build the pages and the first screen from this '
-    + 'copy, both languages, Arabic mirrored.' }] }, body };
+    + 'copy, both languages, Arabic mirrored.' + formChoices(f) }] }, body };
 }
 
 export async function websiteCopy(order, given, seats) {

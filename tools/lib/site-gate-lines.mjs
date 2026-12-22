@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
+import { gatedAgain } from './site-gate-again.mjs';
 import { engineFaults } from './site-engine-check.mjs';
 
 const ARABIC = /[\u0600-\u06FF]/;
@@ -44,7 +45,7 @@ async function ask(ctx, lines, step) {
   const bad = engineFaults(sent);
   if (bad.length > 0) throw new Error(`${step}: a line cannot pass the `
     + `free check, so no gate is paid: ${bad.join('; ')}`);
-  const r = await ctx.pageGate(sent, step, { known });
+  const r = await gatedAgain(ctx.pageGate, sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
     r.heldBecause ?? 'not approved'}`);
   const back = new Map((r.lines ?? lines).map((l) => [l.id, l.ar]));
@@ -139,7 +140,9 @@ async function judged(ctx, step, due) {
 export async function gateGroups(ctx, step, groups) {
   const filed = groups.map((g) => ({ ...g,
     file: recordFile(ctx, g.step, g.lines) }));
-  const due = filed.filter((g) => !fs.existsSync(g.file));
+  // a kept answer is read by today's rules: a new rule asks again
+  const due = filed.filter((g) => !fs.existsSync(g.file)
+    || g.check(read(g.file)).length > 0);
   const failed = [];
   for (const r of due.length ? await judged(ctx, step, due) : []) {
     if (r.faults.length === 0) keep(ctx, r.g.file, r.lines);

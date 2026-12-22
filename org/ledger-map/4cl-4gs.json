@@ -618,11 +618,10 @@
  {
   "id": "4ev",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/check-external-skills.test.mjs 4ev ratchet"
-  ],
-  "fix": "none"
+   "tools/check-external-skills.test.mjs"
+  ]
  },
  {
   "id": "4ew",

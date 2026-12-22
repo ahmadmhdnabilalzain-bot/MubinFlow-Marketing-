@@ -38,7 +38,12 @@ const WORDS: Record<string, RegExp> = {
 /** A code of the English (a currency, VAT, UAE) may be its name in the
  * Arabic. */
 const NAMES: Record<string, RegExp> = { AED: /درهم|د\.إ/u, USD: /دولار/u,
-  VAT: /القيمة المضافة/u, UAE: /الإمارات|إماراتي/u };
+  VAT: /القيمة المضافة/u, UAE: /الإمارات|إماراتي/u,
+  AI: /ذكاء (?:ال)?[اإ]صطناعي/u, HR: /موارد (?:ال)?بشرية/u };
+
+/** Whether the text holds the code, or its Arabic name. */
+const holds = (ar: string, code: string) => ar.includes(code)
+  || NAMES[code]?.test(ar) === true;
 
 /** Terms of the English that the Arabic lacks. */
 export function marketingBilingualFaults(
@@ -46,8 +51,8 @@ export function marketingBilingualFaults(
 ): MarketingArabicFinding[] {
   if (l.en === undefined) return [];
   const ar = WESTERN(l.ar);
-  return marketingProtectedTerms(l.en).filter((t) => !ar.includes(t)
-    && !WORDS[t]?.test(ar) && !NAMES[t]?.test(ar))
+  return marketingProtectedTerms(l.en).filter((t) => !holds(ar, t)
+    && !WORDS[t]?.test(ar))
     .map((t) => ({ source: "bilingual", line: l.id, excerpt: t,
       message: `"${t}" is in the English source and not in the Arabic` }));
 }
@@ -88,7 +93,7 @@ export function marketingRewriteDrift(
   const fault = (message: string): MarketingArabicFinding[] => [{
     source: "engine", line: after.id, excerpt: after.ar, message }];
   const lost = marketingProtectedTerms(before.ar).filter((t) =>
-    !WESTERN(after.ar).includes(t));
+    !holds(WESTERN(after.ar), t));
   if (lost.length > 0) return fault(`the rewrite dropped ${lost.join(", ")}`);
   if (before.ar === after.ar) return [];
   // Placeholders and Latin labels are checked above; the comparison is

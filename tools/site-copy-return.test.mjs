@@ -8,6 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { returnedCopy } from './lib/site-copy-return.mjs';
+import { CODE_MADE, ROUTE_RULES } from './lib/site-copy-points.mjs';
+import { copyFaults } from './lib/site-copy-gates.mjs';
 import { headlineFaults } from './lib/site-headline.mjs';
 import { FACTS, ORDER, ctxOf, valid } from './lib/site-testkit.mjs';
 
@@ -113,7 +115,7 @@ test('a point the writer ignores is told as not changed', async () => {
 
 test('a part nothing rewrites is no place for a point', async () => {
   const v1 = await first();
-  for (const part of ['claimsList', 'legalChanges', '/no-such-page']) {
+  for (const part of ['footerLines', '/no-such-page']) {
     const same = () => ({ routes: [{ point: 'p1', parts: [part] }] });
     const s = planted({ 'route-v2': same, 'route-v2-repair-1': same,
       'route-v2-repair-2': same });
@@ -121,6 +123,27 @@ test('a part nothing rewrites is no place for a point', async () => {
       /route-v2: still wrong.*not listed/);
   }
 });
+
+test('every part the router is told to name is a part it may name', () => {
+  // the paid run of 22 December: told to name "legalChanges", then refused
+  const told = [...ROUTE_RULES.matchAll(/"([a-z]+[A-Z][A-Za-z]*)"/g)]
+    .map((m) => m[1]);
+  assert.deepEqual(told.sort(), [...CODE_MADE].sort());
+});
+
+test('a point on a part code makes is taken, and told if unchanged',
+  async () => {
+    const v1 = await first();
+    for (const part of CODE_MADE) {
+      const s = planted({ 'route-v2': () =>
+        ({ routes: [{ point: 'p1', parts: [part] }] }) });
+      const v2 = (await returnedCopy(ORDER, FACTS, returned(v1), s))
+        .document;
+      const same = JSON.stringify(v2.body[part])
+        === JSON.stringify(v1.body[part]);
+      assert.equal(Boolean(notChanged(v2, 'p1')), same, part);
+    }
+  });
 
 test('a run that dies halfway pays only for what is left', async () => {
   const v1 = await first();
@@ -135,4 +158,12 @@ test('a run that dies halfway pays only for what is left', async () => {
   const whole = (await returnedCopy(ORDER, FACTS, returned(v1), seats()))
     .document;
   assert.deepEqual(v2.body, whole.body);
+});
+
+test('a name fault quotes its sentence and says what to write', () => {
+  // the paid run of 22 December: told the rule and not the place, the
+  // writer repaired twice and missed it
+  const [f] = copyFaults({ arabic: 'سطر سليم.\nالموقع من MubinFlow.' }, FACTS);
+  assert.match(f.fault, /الموقع من MubinFlow/);
+  assert.match(f.fault, /name the full product/);
 });

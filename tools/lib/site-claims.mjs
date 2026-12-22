@@ -2,7 +2,7 @@
 // feature has a row naming its source, and a promise of a result that
 // no source holds is refused. Pure.
 import { today } from './site-doc-frame.mjs';
-import { slugOf } from './site-facts.mjs';
+import { LEGAL, slugOf } from './site-facts.mjs';
 import { lineOf } from './site-filed.mjs';
 import { productOf } from './site-product-page.mjs';
 
@@ -28,14 +28,23 @@ function sourceOf(f, product, sentence) {
   }
   const listed = list(f.features?.[product.name])
     .some((x) => new RegExp(x, 'i').test(sentence));
-  return listed ? 'Signed client brief, the product\'s section' : null;
+  return listed ? `The features filed for ${product.name}` : null;
+}
+
+/** On any other page: what the filed footer or the product record states. */
+function plainSource(f, sentence) {
+  const foot = list(f.footer?.lines).find((l) => l.startsWith('©'));
+  const owner = foot?.replace(/^©\s*\d{4}\s+/, '');
+  if (owner && sentence.includes(owner)) return 'The client\'s filed footer';
+  const named = list(f.products).find((p) => sentence.includes(p.name));
+  return named ? `The signed record of live products: ${named.name}` : null;
 }
 
 const row = (id, claim, evidence) => ({ id, claim: claim.slice(0, 200),
   type: 'fact', evidence, checked: today(), confidence: 'confirmed',
   status: 'supported', approver: 'client' });
 
-/** The body with a row for each feature claim, cited by its page. The
+/** The body with a row for each claim a filed source states, cited by its page. The
  * concept's own claim, c1, stays as it was. */
 export function withClaims(f, body) {
   const rows = list(body.claimsList).filter((c) => c.id === 'c1');
@@ -43,9 +52,9 @@ export function withClaims(f, body) {
   const pages = body.pages.map((page) => {
     const name = list(f.pages).find((n) => slugOf(n) === page.path);
     const product = productOf(f, name);
-    if (!product) return page;
-    const found = sentences(page.english).map((s) =>
-      [s, sourceOf(f, product, s)]).filter(([, source]) => source);
+    if (LEGAL.test(page.heading)) return page;
+    const found = sentences(page.english.split(/^-{3,}$/m)[0]).map((s) =>
+      [s, product ? sourceOf(f, product, s) : plainSource(f, s)]).filter(([, source]) => source);
     const ids = found.map(([s, source]) => {
       last += 1;
       const id = `c${last}`;

@@ -26,6 +26,7 @@ export const liveArabicGate = ({ jobsRoot, jobOf }) => async (lines,
     `${root}${SHEET}`, 'utf8')).body) : '';
   const seat = (name, role, model) => withSheet(g.marketingClaudeSeat(
     name, { repo: root, role, job: jobOf(o), jobsRoot,
+      service: 'social-content', order: o,
       step: `social-arabic-${id}` }, model), sheet);
   return g.marketingArabicApproved({ subject: `social-${o}-${id}`, lines,
     ...(ours(o) ? { keptBrand: { name: OUR_BRAND } } : {}) }, {

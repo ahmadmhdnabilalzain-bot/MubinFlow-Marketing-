@@ -18,6 +18,22 @@ function homeActions(pages, screen) {
       ? { ...c, label: screen.actions[i].label } : c)) }));
 }
 
+const isApp = (c) => /^client-app\b/.test(c.destination);
+/** A product's button reads the same on every page that has it, and the
+ * contact page carries the app's button beside the form's. */
+function oneLabel(pages) {
+  const home = pages.find((p) => p.path === '/')?.callsToAction ?? [];
+  const same = (c) => (isApp(c) || /\?product=/.test(c.destination))
+    && home.find((h) => h.destination === c.destination);
+  const app = home.find(isApp);
+  return pages.map((p) => {
+    const acts = p.callsToAction.map((c) => (same(c)
+      ? { ...c, label: same(c).label } : c));
+    return { ...p, callsToAction: app && p.path === '/contact'
+      && !acts.some(isApp) ? [...acts, app] : acts };
+  });
+}
+
 const under = (text, lines) => `${text.split(/^-{3,}$/m)[0].trimEnd()}`
   + `\n\n---\n${lines.join('\n')}`;
 
@@ -52,7 +68,8 @@ function oneTanwin(value) {
 }
 
 export function withFixed(f, body) {
-  const pages = filedFooter(f, homeActions(body.pages, body.firstScreen));
+  const pages = filedFooter(f, oneLabel(homeActions(body.pages,
+    body.firstScreen)));
   return oneTanwin(withClaims(f, { ...body, pages,
     ...filedLines(f, body.home), ...legalSubject(f, body.contactForm),
     languageSwitch: SWITCH }));

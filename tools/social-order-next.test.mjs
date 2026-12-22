@@ -2,6 +2,7 @@
 // piece, for its own day of the month, and is told the owner's comments.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -46,4 +47,17 @@ test('a piece outside the month is refused before anything is written',
 test('planted: a stand-in picture is never a piece for the client', () => {
   assert.equal(got.grey.ok, false);
   assert.match(got.grey.message, /no real picture.*review held/);
+});
+
+// LEDGER 4wr, 4yu: the owner's own test order is filed to run one piece
+// at a time, four pieces, one of each kind.
+test('4wr: the filed own order runs one piece at a time', () => {
+  const dir = `${root}jobs/mubinflow-social-1/records/social-facts`;
+  const [file] = fs.readdirSync(dir);
+  const f = JSON.parse(fs.readFileSync(`${dir}/${file}`, 'utf8')).value;
+  assert.equal(f.oneByOne, true);
+  assert.equal(f.ownOrder, true);
+  assert.equal(f.count, 4);
+  assert.deepEqual(f.perPeriod,
+    { static: 1, carousel: 1, motion: 1, cinematic: 1 });
 });
