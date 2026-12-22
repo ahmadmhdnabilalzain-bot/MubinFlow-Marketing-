@@ -93,7 +93,7 @@ const source = (name, method, refresh, lag, owner, accountId) => ({
   refresh, lag: { value: lag, unit: 'days' }, owner });
 
 const inboxAt = (host) => (host?.inbox
-  ? `Not listed here: the address is ${GIVEN} (${host.inbox.setting}).`
+  ? `Not listed here: the address is ${GIVEN}.`
   : 'Not known: the address is set in the order account.');
 
 export const dataSources = (host) => ({ sources: [
