@@ -186,8 +186,8 @@ Promise<Result<true>> {
 /** LEDGER 4xm: the pick puts the unit that takes the order forward at
  * once (the same unit a payment puts), so the build waits for no tick.
  * The order's own port decides what runs: our own site takes the pick
- * now, a client job still waits for its five minutes (4rn). A host with
- * no queue leaves it to the tick; a refusal never undoes the pick. */
+ * at once on a website order, which has no change window (4yc). A host
+ * with no queue leaves it to the tick; a refusal never undoes it. */
 export async function startAtPick(k: { prod?: { queue: { enqueue(w: {
   client: string; kind: string; key: string; payload: unknown }):
   Promise<unknown> } } }, client: string, order: string) {
@@ -198,8 +198,8 @@ export async function startAtPick(k: { prod?: { queue: { enqueue(w: {
   } catch { /* the pick stays filed; the tick takes the order on */ }
 }
 
-/** The pick record: the first, or the change of one made less than five
- * minutes ago (LEDGER 4rn). */
+/** The pick record: locked as it is made, a website order having no
+ * change window (LEDGER 4yc). */
 function pickRecord(was: MarketingConceptPick | null, g: { client: string;
   job: string; at: string; seat: Seat; shown: string[];
   i: { concept: string; comments: string } }): MarketingConceptPick {
@@ -211,8 +211,8 @@ function pickRecord(was: MarketingConceptPick | null, g: { client: string;
       ?? lockTime(g.at), changes: was ? was.changes + 1 : 0, at: g.at };
 }
 
-/** Why a second pick is not taken: locked after five minutes, or the
- * same concept again (nothing to change). */
+/** Why a second pick is not taken: the first is final (4yc), or, were
+ * a window set, the same concept again (nothing to change). */
 function changeProblem(was: MarketingConceptPick, pick: string,
   now: string) {
   if (secondsLeft(was.firstAt, now) === 0) {

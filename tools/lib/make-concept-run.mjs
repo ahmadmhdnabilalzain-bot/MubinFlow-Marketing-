@@ -5,7 +5,7 @@
 // director's sign-off (our own site, LEDGER 4qp). A gate fault gets one
 // revision and a
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
-import { RuleBreach } from './model-door.mjs';
+import { askAgain } from './ask-again.mjs';
 import {
   FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
 } from './fresh-eyes.mjs';
@@ -66,14 +66,9 @@ async function ask(deps, step, job, task, system) {
 }
 
 /** The question, asked once more when its answer broke a rule it
- * carried: a run is never lost over one phrase of a judge's notes. */
-async function askJudge(deps, step, job, task, system) {
-  try { return await ask(deps, step, job, task, system); } catch (e) {
-    if (!(e instanceof RuleBreach)) throw e;
-    return ask(deps, step, job, `${task}\n\nYour last answer broke a `
-      + `rule. Say the same without it: ${e.faults.join('; ')}`, system);
-  }
-}
+ * carried; `verdict`: what the retry may not change (ask-again). */
+const askJudge = (deps, step, job, task, system, verdict) => askAgain(
+  (t) => ask(deps, step, job, t, system), task, verdict);
 
 /** The blind bench of the five against the owner's five, filed; the
  * record, or why the five are beaten. */
@@ -89,9 +84,11 @@ async function bench(job, five, deps, file, order) {
     landingConcepts: five } }), theirs);
   const { text: system } = buildSystem('creative-director');
   const task = benchTask(items, orderContext(order));
-  const r = await ask(deps, 'concept-bench', job, task, system);
-  const rec = benchRecord({ mapping, scores: parseScores(r.text,
-    Object.keys(mapping)), costUsd: r.costUsd, model: r.model ?? MODEL });
+  const scoresOf = (t) => parseScores(t, Object.keys(mapping));
+  const r = await askJudge(deps, 'concept-bench', job, task, system,
+    (t) => JSON.stringify(scoresOf(t)));
+  const rec = benchRecord({ mapping, scores: scoresOf(r.text),
+    costUsd: r.costUsd, model: r.model ?? MODEL });
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
   return rec;
@@ -123,7 +120,8 @@ async function distinctJudge(job, order, body, deps, file) {
   const call = deps.ask ?? claudeAsk;
   const rec = await judgeSet(five, (q) => withUsage({ job,
     step: 'concept-distinct', role: 'marketing-strategist',
-    service: 'website', root: deps.jobsRoot }, () => call(q)));
+    service: 'website', root: deps.jobsRoot }, () => call({ ...q,
+    step: 'review' })));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
 }
@@ -135,9 +133,13 @@ async function freshEyes(order, job, body, deps) {
   if (!order.freshEyes) return [];
   const five = (body.landingConcepts ?? []).filter((x) =>
     x.status === 'approved');
-  const r = await ask(deps, 'concept-fresh', job, freshTask(five),
-    FRESH_SYSTEM);
-  return freshFaults(freshAnswers(r.text), five, order.freshEyes);
+  const faultsOf = (t) => freshFaults(freshAnswers(t), five,
+    order.freshEyes);
+  // the verdict is which concept fails on what, not the reader's words
+  const r = await askJudge(deps, 'concept-fresh', job, freshTask(five),
+    FRESH_SYSTEM, (t) => faultsOf(t).map((f) => f.replace(
+      /: a reader who[\s\S]*?so the /, ': ')).join('|'));
+  return faultsOf(r.text);
 }
 
 /** The creative director's review of the document, filed under its own
@@ -309,18 +311,23 @@ async function loop(w, order, life, base, deps, c) {
 const judgeCost = (file) => (fs.existsSync(file)
   ? JSON.parse(fs.readFileSync(file, 'utf8')).costUsd ?? 0 : 0);
 
+/** When the first run started (k = 0) or the last ended (k = -1); now,
+ * when a resumed make had no run of its own. */
+export function runTime(runs, k) {
+  const run = runs.at(k)?.run;
+  const at = k === 0 ? run?.startedAt : run?.endedAt;
+  return uae(at ? Date.parse(at) : Date.now());
+}
+
 /** The record of the made concept, awaiting the director's sign-off. */
 function recordOf(order, runs, c, cost) {
-  const at = (k) => {
-    const t = runs.at(k)?.run?.[k === 0 ? 'startedAt' : 'endedAt'];
-    return uae(t ? Date.parse(t) : Date.now());
-  };
   return { artifact: ART, role: 'creative-director', kind: 'make',
     model: runs.at(-1)?.model ?? 'unknown',
     round: Math.max(1, runs.length),
     files: [rel(c.docFile)], findings: 0, points: [],
     returns: runs.filter((r) => r.kind === 'submit').length,
-    decidedBy: null, done: true, started: at(0), finished: at(-1),
+    decidedBy: null, done: true, started: runTime(runs, 0),
+    finished: runTime(runs, -1),
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
     reviewFile: rel(c.reviews.at(-1).abs),
     reviewFiles: c.reviews.map((x) => rel(x.abs)) };

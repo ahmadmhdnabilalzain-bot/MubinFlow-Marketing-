@@ -10,6 +10,19 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), '..', '..');
 export const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
 
+const temps = [];
+process.on('exit', () => {
+  for (const d of temps) fs.rmSync(d, { recursive: true, force: true });
+});
+
+/** A test's temporary folder, removed when the process ends, whether the
+ * tests passed or not. Never for a command's own output. */
+export function tempDir(prefix) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  temps.push(dir);
+  return dir;
+}
+
 /** The stored own-site order, read from the repository root. */
 export function ownOrder() {
   process.chdir(ROOT);
@@ -20,7 +33,7 @@ export function ownOrder() {
 /** A made-up order of three live products and its own colours, patterns
  * and fresh-eyes words, with a client brief on disk. */
 export function otherOrder() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-other-'));
+  const dir = tempDir('cards-other-');
   const brief = path.join(dir, 'client-brief.json');
   fs.writeFileSync(brief, JSON.stringify({ body: { offerAndSalesProcess: {
     heroStock: ['Acme - Dental', 'Acme - Optics', 'Acme - Physio'].map(

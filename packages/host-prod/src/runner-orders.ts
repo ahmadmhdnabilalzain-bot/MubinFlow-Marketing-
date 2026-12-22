@@ -16,6 +16,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { fileCardDocs } from "./card-filing";
+import { ensureJobFolder } from "./job-usage";
 
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
@@ -76,6 +77,16 @@ WebsiteOrderPorts {
       await fileCardDocs(h, c, d.tools.jobNumberOf(file, id), file);
     }
   };
+  /** A card step meters its calls and writes the picked concept under
+   * the job's folder, so it stands before the step runs. */
+  const jobFolder = async (c: string, id: string) => {
+    const file = d.files(c)[id];
+    const root = process.env["MF_JOBS_ROOT"];
+    if (!file || !root || d.conceptPath === "council") return;
+    const made = await ensureJobFolder(h.ports.store, root, c,
+      d.tools.jobNumberOf(file, id));
+    if (!made.ok) console.warn(made.message);
+  };
   return { orders: (c) => of(c).orders(c),
     state: async (c, id) => {
       const s = await of(c).state(c, id);
@@ -84,6 +95,7 @@ WebsiteOrderPorts {
     },
     maySpend: (c, id, step) => of(c).maySpend(c, id, step),
     run: async (c, id, step, at) => {
+      await jobFolder(c, id);
       const r = await of(c).run(c, id, step, at) as { ok: boolean;
         doc?: { envelope: object; body: object } };
       // the built site is the job's website-build document, so the

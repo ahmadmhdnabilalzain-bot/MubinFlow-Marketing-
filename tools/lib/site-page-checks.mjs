@@ -5,6 +5,7 @@ import { actionsOn, destinationOf } from './site-cta.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { copyFaults } from './site-copy-gates.mjs';
 import { sectionsOf, shapeFaults } from './site-copy-shape.mjs';
+import { headlineFaults } from './site-headline.mjs';
 import { missingLegal } from './site-legal.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -78,6 +79,8 @@ export function copyDocFaults(f, body) {
       return [...namedFaults(f, name, row), ...footerFaultsOf(f, name, row),
         ...actionFaults(f, name, row), ...goalFaults(name, row),
         ...countFaults(row.english), ...parity(name, row),
+        ...(name.toLowerCase() === 'home'
+          ? headlineFaults(f.concept?.headline?.ar, row.arabic) : []),
         ...banFaults(f, row)].map((x) =>
         `site-guard: ${name}: ${x.field}: ${x.fault}`);
     });

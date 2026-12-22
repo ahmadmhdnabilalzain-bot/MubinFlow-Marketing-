@@ -2,8 +2,8 @@
 // is filed beside the order before it is used, so a step stopped halfway
 // replays it and pays for nothing twice. The key is the request's own
 // content (files and bytes by their hash), the scope, and how many times
-// that same request was made before in this run. A failed call files
-// nothing and is asked again.
+// that same request was made before in this run. A failed call, thrown
+// or returned as `ok: false`, files nothing and is asked again.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,6 +42,7 @@ export function journaled(dir, scope, call) {
       return JSON.parse(fs.readFileSync(file, 'utf8'), unpack);
     }
     const answer = await call(req);
+    if (answer?.ok === false) return answer;
     fs.mkdirSync(dir, { recursive: true });
     writeAtomic(file, JSON.stringify(answer, pack));
     return answer;

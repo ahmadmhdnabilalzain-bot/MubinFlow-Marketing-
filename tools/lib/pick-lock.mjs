@@ -11,7 +11,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
 import { pickProblems } from './step-loop.mjs';
 import { onCardPath } from './card-path.mjs';
-import { cardFiles, cardPickRecord } from './card-pick.mjs';
+import { takeCardPick } from './card-pick.mjs';
 import { CLIENT_WORDS } from './card-expand-live.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -25,12 +25,18 @@ export function lockedPick(rec, now) {
     at: rec.lockedAt };
 }
 
-/** On a card order the client's pick is stored as the card pick, the
- * one form every later step reads; {} on any other order. */
+/** On a card order the client's pick goes through the one card seam;
+ * the order as it was on any other order. */
 function cardForm(file, order, p) {
-  if (!onCardPath(order) || order.ownerPick?.card) return {};
-  return { ownerPick: cardPickRecord(file, { ids: [p.pick],
-    words: p.comments || CLIENT_WORDS, fixes: {} }, p.by.name, p.at) };
+  const had = order.ownerPick?.card?.id;
+  if (had && had !== p.pick) {
+    return { order, problems: [`pick: ${had} is already picked; it is not `
+      + 'picked again'] };
+  }
+  if (!onCardPath(order) || had) return { problems: [], order };
+  return takeCardPick(order, file, { ids: [p.pick],
+    words: p.comments?.trim() || CLIENT_WORDS, fixes: {} }, p.by.name,
+  p.at, p.by.role);
 }
 
 /** What the order is doing about the pick: `none` (no record), `had`
@@ -48,12 +54,11 @@ export function takeLockedPick(file, rec, now) {
     ? 'client' : 'owner' } };
   const bad = pickProblems(p, order.job, order.pictures, order.shortlist);
   if (bad.length > 0) return { status: 'refused', problems: bad };
-  if (onCardPath(order) && !fs.existsSync(cardFiles(file, p.pick)
-    .picture)) {
-    return { status: 'refused', problems: [`pick: card ${p.pick} has no `
-      + 'picture on file'] };
+  const card = cardForm(file, order, p);
+  if (card.problems.length > 0) {
+    return { status: 'refused', problems: card.problems };
   }
-  const kept = keepShown({ ...order, ...cardForm(file, order, p),
+  const kept = keepShown({ ...card.order,
     picks: [...list(order.picks), p] },
     'website-concept-pictures', p.order, p.pick, p.at);
   writeAtomic(file, JSON.stringify(kept, null, 2) + '\n');

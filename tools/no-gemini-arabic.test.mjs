@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import {
   callSiteProblems, doorProblems, doorProblemsOf, packCallFileProblems,
@@ -10,6 +9,7 @@ import {
 import {
   doorRefusal, geminiFetch, GEMINI_V1BETA, throughDoor,
 } from './lib/gemini-door.mjs';
+import { tempDir } from './lib/cards-test-kit.mjs';
 
 // LEDGER 4mn: Gemini never touches Arabic. Three guards: the seats of
 // org/runtime.json, the source files, and the pack and agent text.
@@ -62,7 +62,7 @@ test('a comment that says Gemini refuses Arabic passes, in any file',
   });
 
 test('moving a guarded file passes: there is no list', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'door-'));
+  const root = tempDir('door-');
   fs.mkdirSync(`${root}/packages/x/src`, { recursive: true });
   fs.mkdirSync(`${root}/tools/deep/er`, { recursive: true });
   const guarded = 'import { geminiFetch } from "./gemini-door.mjs";\n'
@@ -161,7 +161,7 @@ test('every Google call site is a picture, film or speech route', () => {
 });
 
 test('a new Gemini call site fails until it is listed (planted)', () => {
-  const root = fs.mkdtempSync('/tmp/nga-');
+  const root = tempDir('nga-');
   fs.mkdirSync(`${root}/packages/x/src`, { recursive: true });
   fs.mkdirSync(`${root}/tools`);
   fs.writeFileSync(`${root}/packages/x/src/a.ts`,

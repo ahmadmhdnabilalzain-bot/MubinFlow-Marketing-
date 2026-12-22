@@ -57,8 +57,9 @@ export function patchProblems(rec) {
 export function gateProblems(rec, ctx) {
   return [...orderFileProblems(rec.artifact, rec, ctx.orderVersion),
     // a picked card is written from its card and brief, with no read
-    ...(ctx.cardPicked ? [] : businessReadProblems(rec.artifact,
-      ctx.businessRead, ctx.businessVersion)),
+    ...(ctx.cardPicked && rec.artifact === 'website-concept' ? []
+      : businessReadProblems(rec.artifact, ctx.businessRead,
+        ctx.businessVersion)),
     ...recommendProblems(rec, ctx.agents), ...patchProblems(rec),
     ...list(rec.ownerQuestions).flatMap((q) =>
       ownerQuestionProblems({ to: 'owner', ...q }))];
