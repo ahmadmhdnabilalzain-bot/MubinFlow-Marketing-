@@ -91,11 +91,16 @@ const env = { records: recs, settings: SERVICE_DEFAULTS, owner: 'dry',
 const row = JOBS.find((j) => j.id === 'social-order');
 
 await ws.openSocialOrder(recs, { client: CLIENT, order, business:
-  'Kestrel Bakery', count: pkg.piecesPerMonth, regulated: false,
+  'Kestrel Bakery',
+  offer: 'from 7 am to 3 pm', count: pkg.piecesPerMonth, regulated: false,
 perPeriod: pkg.perPeriod });
 await ws.confirmSocialBrief(recs, CLIENT, order, { business:
-  'Kestrel Bakery', sector: 'bakery', goals: 'sourdough orders',
-tone: 'warm', days: [] });
+  'Kestrel Bakery',
+  offer: 'from 7 am to 3 pm', sector: 'bakery', goals: 'sourdough orders',
+tone: 'warm', days: [], positioning: Object.fromEntries(['buyer', 'today',
+  'cost', 'difference'].map((k) => [k, k === 'buyer'
+  ? { say: 'Families nearby', source: 'brief' }
+  : [{ say: `Filed ${k}`, source: 'brief' }]])) });
 await ws.setFirstDay(recs, CLIENT, order, '2026-12-28',
   new Date(T0 - 3 * H).toISOString());
 await ws.markSocialPaid(recs, CLIENT, order, testPayment({ client: CLIENT,

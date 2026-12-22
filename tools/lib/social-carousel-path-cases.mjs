@@ -28,7 +28,8 @@ function rig(name, { proof = true, first, revised, standIn = false }) {
     platform: 'instagram', proof, jobsRoot: path.join(base, 'jobs'),
     job: `INT-social-${name}`, standIns: false,
     briefOf: async () => ({ languages: ['en', 'ar'],
-      business: 'Studio', sector: 'services',
+      business: 'Studio',
+  offer: 'from 7 am to 3 pm', sector: 'services',
       goals: 'be known', tone: 'calm' }),
     pictures: async ({ prompt }) => { paid.push(prompt);
       return { bytes: standInPng(540),

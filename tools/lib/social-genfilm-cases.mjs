@@ -18,7 +18,8 @@ const AR = 'نخبز لكم كل صباح.';
 const reel = (day, film) => ({ kind: 'reel', platform: 'instagram', day,
   picture: 'Loaves on marble in morning light',
   caption: { en: 'Bread, ready by 3 pm.', ar: AR }, film });
-const brief = async () => ({ business: 'K', sector: 'bakery',
+const brief = async () => ({ business: 'K',
+  offer: 'from 7 am to 3 pm', sector: 'bakery',
   goals: 'orders', tone: 'warm' });
 
 function rig(name, writes, fix) {

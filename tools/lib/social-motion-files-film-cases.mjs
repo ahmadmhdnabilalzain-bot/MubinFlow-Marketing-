@@ -104,7 +104,8 @@ seat: async () => ({ ok: true }), revise: async (_b, w) => w };
 const seams = socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-t', catalogue: 'CAT',
-  briefOf: async () => ({ business: 'K', sector: 'dates', goals: 'g',
+  briefOf: async () => ({ business: 'K',
+  offer: 'from 7 am to 3 pm', sector: 'dates', goals: 'g',
     tone: 'warm' }), genPorts: async () => ports(),
   filesOf: async (c, o) => filesOfOrder(base, c, o) });
 const set = await seams.makeSet('c', 'o', 1, '2026-12-21T08:00:00Z');

@@ -353,7 +353,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         : [...all.map((x) => `design: ${x}`), ...(keep0 ? ['Keep this '
           + `idea, its scene and its cover line: ${keep0}`] : [])];
       const was = cur;
-      cur = await resume(c, o, 'mend', { cur, to }, async () => gated(c, o,
+      cur = await resume(c, o, 'mend', { cur, to, tries }, async () => gated(c,
+        o, await door('social-repair', 'copywriter', c, o, async () => (anew
         await door('social-repair', 'copywriter', c, o, async () => (anew
           ? agents.revise(b, was, to, catalogue)
           : agents.repair(b, was, to, catalogue)))));

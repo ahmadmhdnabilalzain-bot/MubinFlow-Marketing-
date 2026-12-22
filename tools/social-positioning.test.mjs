@@ -119,7 +119,7 @@ test('what the buyer found wrong reaches the writer before a picture',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p, r) => { why.push(...r); order.push('repair');
-          return p; } },
+          return { ...p, caption: { en: 'Copy no order twice.' } }; } },
       stranger: async () => null,
       buyer: async () => (reads++ ? { wantsMore: true }
         : { silly: ['a bride in tears'] }),

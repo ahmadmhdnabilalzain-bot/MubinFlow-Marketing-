@@ -32,7 +32,8 @@ async function run(name, design, { proof = true, repair } = {}) {
   agents, base, platform: 'instagram', proof,
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
     briefOf: async () => ({ languages: ['en', 'ar'],
-      business: 'Studio', sector: 'services',
+      business: 'Studio',
+  offer: 'from 7 am to 3 pm', sector: 'services',
       goals: 'be known', tone: 'calm' }),
     pictures: async () => ({ bytes: standInPng(540), standIn: false }) });
   const got = await seams.makeNext('c', 'o', 1,
