@@ -62,6 +62,25 @@ function held({ pixels, corners }) {
   return out.length < pixels.length * 0.004;
 }
 
+// a phone's corners are round: each side is moved out to the lit pixels
+// furthest beyond it, and the corners are where the moved sides meet
+function squareUp({ pixels, corners }) {
+  const lines = corners.map((a, i) => {
+    const b = corners[(i + 1) % 4];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = [(b[1] - a[1]) / len, (a[0] - b[0]) / len];
+    const far = pixels.map(([x, y]) => n[0] * x + n[1] * y)
+      .sort((p, q) => q - p)[Math.floor(pixels.length * 0.001)];
+    return [...n, far];
+  });
+  return lines.map((l, i) => {
+    const m = lines[(i + 3) % 4];
+    const d = m[0] * l[1] - m[1] * l[0];
+    return [Math.round((m[2] * l[1] - m[1] * l[2]) / d),
+      Math.round((m[0] * l[2] - m[2] * l[0]) / d)];
+  });
+}
+
 // a screen seen face on with something over one side or corner: it is
 // the upright rectangle round its lit pixels, and what covers it stays
 function squared({ pixels }) {
@@ -75,7 +94,7 @@ function squared({ pixels }) {
 /** The blank screens of a photograph, left to right, each as its corners
  * (top left, top right, bottom right, bottom left). */
 export async function findScreens(image, { least = 0.004,
-  faceOn = false } = {}) {
+  faceOn = false, round = false } = {}) {
   const img = await raw(image);
   const seen = new Uint8Array(img.w * img.h);
   const out = [];
@@ -86,7 +105,8 @@ export async function findScreens(image, { least = 0.004,
     const n = p.pixels.length;
     const fill = n / Math.max(1, area(p.corners));
     if (n <= least * seen.length) continue;
-    if (fill > 0.9 && fill < 1.1 && held(p)) out.push(p.corners);
+    if (round) out.push(...fill > 0.88 ? [squareUp(p)] : []);
+    else if (fill > 0.9 && fill < 1.1 && held(p)) out.push(p.corners);
     else if (faceOn) out.push(...squared(p));
   }
   return out.sort((a, b) => a[0][0] - b[0][0]);

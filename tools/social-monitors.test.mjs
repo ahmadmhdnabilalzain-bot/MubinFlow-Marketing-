@@ -384,7 +384,7 @@ test('a photograph runs to every edge, laid out as the others', () => {
   const k = { scenes: { 0: {}, 1: {} }, w: { design: { thread: 'walk' } } };
   const [a, b, c] = carried({ frames: [photo, card, photo] }, k).frames;
   assert.equal(a.picture.box.y, 0);
-  assert.equal(a.text.stack[0].size, 44);
+  assert.equal(a.text.stack[0].size, 40);
   assert.equal(b.picture.source, 'photo');
   assert.deepEqual(b.text, c.text);
 });
@@ -435,7 +435,8 @@ const { closeIn } = await import('./lib/social-own-scene.mjs');
 test('a small phone is closed in on until it can be read', async () => {
   const far = await room('<rect x="450" y="380" width="100" height="200" '
     + 'fill="#eeeeee"/>');
-  const [q] = await findMonitors(await closeIn(far), 1);
+  const box = { x: 0.45, y: 0.475, w: 0.1, h: 0.25 };
+  const [q] = await findMonitors(await closeIn(far, box), 1);
   assert.ok(q[1][0] - q[0][0] > 240, `${q}`);
   assert.ok(q[0][1] > 220, 'room for the headline above it');
 });

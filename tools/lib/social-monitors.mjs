@@ -73,7 +73,7 @@ export const screenSeer = (ask, model) => async (bytes, n, phone) => {
 const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(v)));
 
 /** The one lit screen inside a box, as corners of the whole picture. */
-async function screenIn(photo, box, { width: W, height: H }, faceOn) {
+async function screenIn(photo, box, { width: W, height: H }, how) {
   const pad = 0.12;
   const left = clamp((box.x - box.w * pad) * W, W - 2);
   const top = clamp((box.y - box.h * pad) * H, H - 2);
@@ -85,7 +85,8 @@ async function screenIn(photo, box, { width: W, height: H }, faceOn) {
   const area = (q) => (q[1][0] - q[0][0]) * (q[3][1] - q[0][1]);
   const biggest = async (how) => (await findScreens(cut, { least: 0.2,
     ...how })).sort((a, b) => area(b) - area(a))[0];
-  const best = await biggest({}) ?? (faceOn && await biggest({ faceOn }));
+  const best = how.round ? await biggest(how)
+    : await biggest({}) ?? (how.faceOn ? await biggest(how) : null);
   return best?.map(([x, y]) => [x + left, y + top]) ?? null;
 }
 
@@ -111,7 +112,7 @@ export async function findMonitors(photo, n, see, fixed = false, phone) {
     if (boxes.length !== n) throw new Error(`${boxes.length} screens seen, `
       + `${n} planned`);
     found = await Promise.all(boxes.map((b) => screenIn(photo, b, size,
-      fixed)));
+      { faceOn: fixed, round: phone })));
   } else found = await findScreens(photo);
   if (found.length !== n || found.some((q) => !q)) throw new Error(
     `${found.filter(Boolean).length} of ${n} blank screens have all four `
