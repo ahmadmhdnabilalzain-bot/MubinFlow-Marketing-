@@ -37,7 +37,8 @@ function item(g, p, id, { media, note }) {
   const said = [line ? `<span class="tr-line">${esc(line)}</span>` : '',
     note && g.note?.[p.lang]
       ? `<span class="tr-demo">${esc(g.note[p.lang])}</span>` : ''].join('');
-  const seen = shot(screenIn(p, id, p.lang), altOf(g, p.lang), media);
+  const seen = shot(screenIn(p, id, p.lang), altOf(g, p.lang),
+    media);
   return `<figure class="tr-item">${seen}${said ? `<figcaption>${said}</figcaption>` : ''}</figure>`;
 }
 
