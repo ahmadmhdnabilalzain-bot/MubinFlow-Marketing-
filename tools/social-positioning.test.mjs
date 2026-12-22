@@ -26,6 +26,7 @@ const P = { buyer: l('The owner of a UAE florist'),
   difference: [l('One book for orders, stock and the driver')] };
 const campaign = { idea: 'Two books, one bride', buyer: P.buyer.say,
   today: P.today[0].say, difference: P.difference[0].say,
+  opens: { who: 'buyer', at: 'workplace' },
   scene: { who: 'the owner', moment: 'Monday at the counter',
     trouble: 'the same order copied twice' },
   things: [{ thing: 'order book', why: 'she copies it' }],
@@ -137,8 +138,10 @@ test('a changed brief is the next version, the last one kept', () => {
   assert.ok(fs.existsSync(file.replace('.json', '.v1.json')));
 });
 
-const three = { ideas: [1, 2, 3].map((n) => ({ line: `Line ${n}`,
-  scene: `Scene ${n}`, contrast: 'two books, one', difference: 'x' })) };
+const three = { ideas: [1, 2, 3, 4].map((n) => ({ line: `Line ${n}`,
+  scene: `Scene ${n}`, contrast: 'two books, one',
+  difference: P.difference[0].say,
+  opens: { who: 'buyer', at: 'workplace' } })) };
 const door = (_s, _r, fn) => fn();
 
 test('the buyer chooses among three ideas before one is written',
@@ -149,13 +152,13 @@ test('the buyer chooses among three ideas before one is written',
         : { pick: 2, why: 'true', mend: 'shorter' }) }; });
     const got = await choose({ brief: { positioning: P }, door,
       request: 'too silly', passed: 'The old call' });
-    assert.match(got, /Line 2[\s\S]*among 3|among 3[\s\S]*Line 2/);
+    assert.match(got, /among 4[\s\S]*Line 2/);
     assert.match(got, /shorter/);
     assert.match(asked[0], /too silly[\s\S]*The old call/);
     assert.doesNotMatch(asked[1], /One book for orders/);
     await assert.rejects(ideaChooser(async () => ({ text:
       '{"ideas":[{"line":"one"}]}' }))({ brief: { positioning: P }, door }),
-    /offered 1 ideas/);
+    /offered 0 sound ideas/);
   });
 
 test('nothing is written for an order with no positioning', async () => {

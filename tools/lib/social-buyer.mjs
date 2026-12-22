@@ -10,8 +10,13 @@ import { missingPositioning } from './social-positioning.mjs';
 const TASK = 'You are the buyer described below, at work, scrolling your '
   + 'feed. You know nothing of this company beyond the post. You are '
   + 'busy, you have seen the campaigns of the large business-software '
-  + 'brands, and you dislike being talked down to. Read the whole post '
-  + 'and answer one JSON object: {"offered": "what is being offered, in '
+  + 'brands, and you dislike being talked down to. First ask yourself: is '
+  + 'this about MY business and how I run it, and do I understand in three '
+  + 'seconds, from the first picture and its words alone, what is being '
+  + 'sold? Then read the whole post and answer one JSON object: '
+  + '{"myBusiness": true or false, "clearInThree": true or false, '
+  + '"repeats": ["each thing in the post that is like something under '
+  + '<refused>"], "offered": "what is being offered, in '
   + 'one sentence", "offerClear": true or false, "differs": "how it '
   + 'differs from what you use today, in one sentence, or empty", '
   + '"silly": ["each thing that is silly, exaggerated, melodramatic or '
@@ -48,14 +53,19 @@ export function pieceAsRead(w) {
 export const whoIs = (p) => `You are: ${p.buyer.say}.\nToday: ${
   [p.today].flat().map((x) => x.say).join('. ')}.`;
 
-/** `read({ w, positioning })`: the buyer's answer, or null when the
+/** Whether the idea itself missed, which no rewording mends. */
+export const backToIdeas = (a) => a?.myBusiness === false
+  || a?.clearInThree === false;
+
+/** `read({ w, positioning, refused })`: the buyer's answer, or null when the
  * order holds no whole positioning. Told the buyer and their today,
  * never the difference or the idea. */
 export const buyerReader = (ask, { config } = {}) => async ({ w,
-  positioning }) => {
+  positioning, refused = [] }) => {
   if (missingPositioning(positioning).length) return null;
   const r = await ask({ model: loopModels(config ?? loopConfig()).draft,
     system: '', task: `${TASK}\n\n<buyer>${whoIs(positioning)}</buyer>\n\n`
+      + (refused.length ? `<refused>${refused.join('\n')}</refused>\n\n` : '')
       + `<post>${pieceAsRead(w)}</post>`, files: [], step: 'review' });
   return parseDoc(r.text);
 };
@@ -67,6 +77,12 @@ export function buyerFaults(a) {
   const took = `A buyer who read the whole piece took the offer for: ${
     a.offered || 'nothing they could name'}.`;
   const out = [];
+  if (a.myBusiness === false) out.push(`${took} They did not see their `
+    + 'business and how they run it in it: stand on the main contrast');
+  if (a.clearInThree === false) out.push(`${took} In three seconds they `
+    + 'could not tell what is being sold: the cover must say it');
+  for (const x of [a.repeats ?? []].flat().filter(Boolean)) out.push(
+    `${took} This repeats something the client refused: ${x}. Leave it out`);
   if (a.offerClear === false) out.push(`${took} The offer is not `
     + 'understood: say plainly what is being sold');
   if (a.differs !== undefined && !String(a.differs).trim()) out.push(

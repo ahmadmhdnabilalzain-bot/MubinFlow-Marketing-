@@ -42,7 +42,8 @@ function earlierLines(k, c, o, n) {
       `The client passed over this idea, never come back to it: ${no}.`);
     if (caption) said.push(`Piece ${i} of this set said: ${
       JSON.stringify(caption)}${head ? `, under the headline ${
-      JSON.stringify(head)}` : ''}. Keep its one idea, from a new angle.`);
+      JSON.stringify(head)}` : ''}. Keep its one idea, from a new angle, on `
+      + 'a difference no earlier piece stood on.');
   }
   return said;
 }
@@ -64,7 +65,8 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   const brief = await k.briefOf(c, o);
   // the set carries one idea: it is chosen before the first piece
   const chosen = notes.some((x) => x.startsWith('The campaign idea'))
-    ? '' : await k.chooseIdea?.(c, o, { passed: one?.comments?.join(' ') });
+    ? '' : await k.chooseIdea?.(c, o, { id: `p${(one?.n ?? 0) + 1}`,
+      passed: one?.comments?.join(' ') });
   const seeds = [...seedLines(win), ...notes, ...(chosen ? [chosen] : [])];
   const ask = async () => k.door('social-write', 'copywriter', c, o,
     async () => k.agents.write(brief, days, k.platform,
@@ -77,7 +79,7 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => k.tagged(c, o, await k.designed(c, o,
       await k.vetted(c, o, await k.fresh(c, o, gateCopy(w0, languagesOf(brief)),
-        `p${(one?.n ?? i) + 1}`)))));
+        `p${(one?.n ?? i) + 1}`)), undefined, `p${(one?.n ?? i) + 1}`)));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
   // (one piece alone makes its own, from the same invented person)

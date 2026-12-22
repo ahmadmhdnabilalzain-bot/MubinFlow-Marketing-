@@ -12,6 +12,9 @@ export const CAMPAIGN = { type: "object", required: ["idea", "scene",
   because: str, from: str, buyer: str, today: str, difference: { type:
     "string", description: "One line of the brief's positioning."
     + "difference, copied word for word." },
+  opens: { type: "object", required: ["who", "at"], properties: {
+    who: str, at: str }, description: "Who is on the cover (buyer, team "
+    + "or customer) and where (workplace or the place)." },
   scene: { type: "object", required: ["who",
     "moment", "trouble"], properties: { who: str, moment: str,
     trouble: str } }, things: { type: "array", items: { type: "object",

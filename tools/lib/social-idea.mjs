@@ -9,13 +9,19 @@ export const IDEA = 'Start from the buyer. The brief field `positioning`, '
   + 'costs them and what is different here; `notYet` is never claimed. '
   + 'Before you write, think of at least three ideas and keep the one '
   + 'that buyer would stop for. Every piece carries `campaign`: {"idea", '
-  + '"because", "from", "buyer", "today", "difference", "scene": {"who", '
+  + '"because", "from", "buyer", "today", "difference", "opens": {"who", '
+  + '"at"}, "scene": {"who", '
   + '"moment", "trouble"}, "things": [{"thing", "why"}], "question", '
   + '"passedOver": ["the ideas you dropped, and why"]}. `idea` is one '
   + 'sentence; `because` why this buyer remembers it; `from` the brief '
   + 'field it grows from; `today` what they put up with now; `difference` '
   + 'the one line of `positioning.difference` this piece lands, copied '
-  + 'word for word. `scene` is an ordinary working moment of this buyer: '
+  + 'word for word; the opening piece of a campaign takes the first one, '
+  + 'the main contrast, and each later piece a different one. `opens` is '
+  + 'who is on the cover ("buyer", "team" or "customer") and where '
+  + '("workplace" or the place): the buyer or their own team at work, '
+  + 'unless the client asks otherwise. `scene` is an ordinary working '
+  + 'moment of this buyer: '
   + 'who it is, the exact moment, and in `trouble` the friction today. '
   + 'Choose it because it makes that difference visible (the same thing '
   + 'entered twice in two places, a date that nothing told anybody '
@@ -48,6 +54,7 @@ export const HOOK = 'The first words and the first picture are one hook. '
   + 'page is not a hook. The piece pays the hook off honestly.';
 
 import { positioningFaults } from './social-positioning.mjs';
+import { DOUBT } from './social-refused.mjs';
 
 const PARTS = { who: 'the person', moment: 'the moment',
   trouble: 'what is at stake for them' };
@@ -59,7 +66,7 @@ const thingsOf = (c) => (Array.isArray(c?.things)
 
 /** Why this campaign is not an idea yet, in words the writer can use;
  * with a filed `positioning` it starts from the buyer (4zd). */
-export function ideaFaults(campaign, positioning) {
+export function ideaFaults(campaign, positioning, set) {
   if (!campaign) return ['the piece names no `campaign`: give the idea, '
     + 'its scene, its things and the question it leaves'];
   const out = [];
@@ -75,15 +82,9 @@ export function ideaFaults(campaign, positioning) {
   for (const x of things) if (empty(x?.why)) out.push(
     `"${x?.thing}" has no reason to be in the picture: give it one from `
     + 'the scene, or leave it out');
-  return [...out, ...positioningFaults(campaign, positioning)];
+  return [...out, ...positioningFaults(campaign, positioning, set)];
 }
 
-// a client who doubts a thing: "what's the point of the keys?", "why the
-// lamp?", "remove the cup". Asking for a thing to be bigger is no doubt.
-const DOUBT = new RegExp(`\\b(${['why', 'point of', 'relevant', 'relevance',
-  'remove', 'take out', 'get rid', 'without', "don'?t (like|want|need)",
-  'do not (like|want|need)', 'no more', 'unrelated', 'not relate',
-  "(doesn'?t|don'?t|make no) (make )?sense"].join('|')})\\b`, 'i');
 const wordsOf = (t) => new Set((t.toLowerCase().match(/[a-z]{3,}/g) ?? [])
   .map((x) => x.replace(/s$/, '')));
 

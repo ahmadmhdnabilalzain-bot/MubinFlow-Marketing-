@@ -95,6 +95,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
     requirePositioning,
+    saidOf: async (c, o) => (await records.list('social-acts',
+      `${c}/${o}/`)).map((x) => x.value.text).filter(Boolean),
     proof: proof === true, ...(draw ? { draw } : {}),
     ...(trial ? { trial } : {}), ...(peopleDoor ? { peopleDoor } : {}),
     // the client's own files, kept on the order form (pu-file-door)

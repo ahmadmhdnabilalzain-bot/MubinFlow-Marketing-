@@ -37,9 +37,39 @@ function dramaIn(campaign, p) {
   return DRAMA.filter((w) => scene.includes(w) && !trade.includes(w));
 }
 
+// the cover's person, unless the client asks for someone else there
+const OTHERS = /\b(open|cover|start)\w*\b[^.!?]*\b(customers?|clients?)\b/i;
+
+function contrastFaults(campaign, filed, { opening, used = [] }) {
+  const at = filed.findIndex((x) => bare(x) === bare(campaign.difference));
+  if (at < 0) {
+    return ['campaign.difference is not one of the filed differences: copy '
+      + 'one of these word for word and build the piece so it is seen: '
+      + filed.map((x) => JSON.stringify(x)).join(' | ')];
+  }
+  if (opening && at > 0) {
+    return ['the opening piece stands on a side point: build it on the main '
+      + `contrast, today's first line against ${JSON.stringify(filed[0])}`];
+  }
+  const taken = used.map(bare);
+  const free = filed.some((x) => !taken.includes(bare(x)));
+  return !opening && free && taken.includes(bare(filed[at]))
+    ? ['an earlier piece already stands on this difference: take another']
+    : [];
+}
+
+function castFaults(campaign, { asked = '' }) {
+  const { who, at } = campaign.opens ?? {};
+  if (['buyer', 'team'].includes(who) && at === 'workplace') return [];
+  if (OTHERS.test(asked)) return [];
+  return ['the cover must show the buyer or their own team at their own '
+    + 'place of work (`campaign.opens`: {"who": "buyer" or "team", "at": '
+    + '"workplace"}); their customer may appear in later frames'];
+}
+
 /** Why the campaign does not start from the buyer yet. Nothing is asked
  * of an order with no whole positioning: it waits before it is written. */
-export function positioningFaults(campaign, p) {
+export function positioningFaults(campaign, p, set = {}) {
   if (!complete(p) || !campaign) return [];
   const out = [];
   for (const [k, say] of [['buyer', 'who buys'],
@@ -48,11 +78,8 @@ export function positioningFaults(campaign, p) {
       + `empty: say ${say}, from the brief's \`positioning\``);
   }
   const filed = linesOf(p.difference).map((x) => x.say);
-  if (!filed.some((x) => bare(x) === bare(campaign.difference))) {
-    out.push('campaign.difference is not one of the filed differences: '
-      + 'copy one of these word for word and build the piece so it is '
-      + `seen: ${filed.map((x) => JSON.stringify(x)).join(' | ')}`);
-  }
+  out.push(...contrastFaults(campaign, filed, set),
+    ...castFaults(campaign, set));
   const drama = dramaIn(campaign, p);
   if (drama.length) out.push(`the idea leans on drama (${drama.join(', ')}`
     + '): no emergencies, accidents or fear. Choose a scene that shows '

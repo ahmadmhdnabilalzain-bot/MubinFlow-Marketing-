@@ -1,0 +1,122 @@
+// 4zd: the opening piece stands on the main contrast and opens on the
+// buyer at work; what the client refused does not come back; a buyer who
+// does not see their business sends it back to the ideas.
+import './lib/ts-load.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ideaFaults } from './lib/social-idea.mjs';
+import { doubtedWords, refusedFaults } from './lib/social-refused.mjs';
+import { backToIdeas, buyerFaults, buyerReader }
+  from './lib/social-buyer.mjs';
+import { ideaChooser } from './lib/social-ideas-first.mjs';
+import { socialSeams } from './lib/social-order-seams.mjs';
+import { SETS } from './lib/social-own-products.mjs';
+
+const l = (say) => ({ say, source: 'test' });
+const P = { buyer: l('The owner of a UAE florist'),
+  today: [l('Orders, stock and drivers sit in three books')],
+  cost: [l('A wedding date is missed')],
+  difference: [l('One system for the whole shop'),
+    l('Customers get their own app')] };
+const idea = (n, over = {}) => ({ line: `Line ${n}`, scene: `Scene ${n}`,
+  contrast: 'three books, one', difference: P.difference[0].say,
+  opens: { who: 'buyer', at: 'workplace' }, ...over });
+const campaign = { idea: 'Typed three times', buyer: P.buyer.say,
+  today: P.today[0].say, difference: P.difference[0].say,
+  opens: { who: 'team', at: 'workplace' },
+  scene: { who: 'the owner', moment: 'at the counter', trouble: 'copying' },
+  things: [{ thing: 'order book', why: 'she copies it' }],
+  question: 'What do I copy twice?' };
+
+test('the opening piece stands on the first difference alone', () => {
+  const side = { ...campaign, difference: P.difference[1].say };
+  assert.deepEqual(ideaFaults(campaign, P, { opening: true }), []);
+  assert.match(ideaFaults(side, P, { opening: true }).join(),
+    /side point[\s\S]*One system for the whole shop/);
+  assert.deepEqual(ideaFaults(side, P, { used: [campaign.difference] }),
+    []);
+  assert.match(ideaFaults(campaign, P, { used: [campaign.difference] })
+    .join(), /an earlier piece/);
+});
+
+test('the cover is the buyer or their team at work, unless asked', () => {
+  const out = { ...campaign, opens: { who: 'customer', at: 'garage' } };
+  assert.match(ideaFaults(out, P, { opening: true }).join(),
+    /buyer or their own team/);
+  assert.deepEqual(ideaFaults(out, P, { opening: true,
+    asked: 'Open on our customer at the shop' }), []);
+});
+
+test('a thing the client doubted never comes back, picture too', () => {
+  const said = ['Whats the point of the keys here? Are they relevant?',
+    'It is a bit silly'];
+  assert.deepEqual(doubtedWords(said), ['key']);
+  const w = { picture: 'A man holds a car key', campaign: { things: [] } };
+  assert.match(refusedFaults(said, w).join(), /key.*picture/);
+  assert.deepEqual(refusedFaults(said, { picture: 'A keyboard' }), []);
+});
+
+test('the buyer is asked first whether it is their business', async () => {
+  let task = '';
+  const a = await buyerReader(async (c) => { task = c.task; return {
+    text: '{"myBusiness":false,"clearInThree":false,"repeats":["x"]}' }; })({
+    positioning: P, refused: ['The old call'], w: { picture: 'A counter' } });
+  assert.match(task, /MY business[\s\S]*three seconds[\s\S]*The old call/);
+  assert.equal(backToIdeas(a), true);
+  assert.equal(backToIdeas({ myBusiness: true, clearInThree: true }), false);
+  assert.match(buyerFaults(a).join(),
+    /their business[\s\S]*three seconds[\s\S]*refused/);
+});
+
+test('four ideas on the main contrast; side points are sent back',
+  async () => {
+    const asked = [];
+    const side = idea(9, { difference: P.difference[1].say });
+    const choose = ideaChooser(async (c) => { asked.push(c.task);
+      const n = asked.length;
+      return { text: JSON.stringify(n === 1 ? { ideas: [idea(1), side] }
+        : n === 2 ? { ideas: [2, 3, 4].map((x) => idea(x)) }
+          : { pick: 4 }) }; });
+    let kept;
+    const got = await choose({ brief: { positioning: P }, opening: true,
+      door: (_s, _r, fn) => fn(), onChoice: (x) => { kept = x; } });
+    assert.match(asked[1], /side point/);
+    assert.match(got, /Line 4/);
+    assert.equal(kept.ideas.length, 4);
+    assert.doesNotMatch(asked[2], /Line 9/);
+  });
+
+test('a buyer who does not see their business sends it to the ideas',
+  async () => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'con-'));
+    const post = { kind: 'post', platform: 'instagram', day: '2027-01-04',
+      picture: 'A counter', campaign, caption: { en: 'Type it once.' } };
+    const calls = [];
+    let reads = 0;
+    const seams = socialSeams({ base, platform: 'instagram',
+      jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
+      briefOf: async () => ({ business: 'K', sector: 'florist',
+        goals: 'orders', tone: 'warm', positioning: P }),
+      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+        repair: async (_b, p) => { calls.push('repair'); return p; },
+        revise: async (_b, p, why) => { calls.push(why); return p; } },
+      stranger: async () => null,
+      buyer: async () => (reads++ ? null : { myBusiness: false }),
+      ideas: async (a) => (a.passed ? 'CHOSEN ANEW' : 'CHOSEN'),
+      pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
+      standIns: true });
+    const r = await seams.makeSet('c', 'o-1', 1, '2026-12-28T08:00:00Z');
+    assert.equal(r.ok, true, r.message);
+    assert.equal(calls.length, 1);
+    assert.match(calls[0], /CHOSEN ANEW/);
+  });
+
+test('our product files the separate systems as the main contrast', () => {
+  const p = SETS['Insurance Brokers'].positioning;
+  assert.match(p.today[0].say, /quotation system[\s\S]*not linked/);
+  assert.match(p.difference[0].say, /One complete system/);
+  assert.match(p.difference[1].say, /their own separate app/);
+});
