@@ -113,3 +113,10 @@ test('paper standing for a record is a stand-in too', () => {
   assert.match(standInFaults({ picture: 'Three printouts in a row' }, {})
     .join(), /printouts/);
 });
+
+test('shared words are no repeated list', () => {
+  const f = (body) => ({ en: { body } });
+  assert.deepEqual(listFaults({ design: { copy: f('A client, a policy and '
+    + 'a premium'), slides: [f('Your client keeps the policy and pays the '
+    + 'premium')] } }), []);
+});

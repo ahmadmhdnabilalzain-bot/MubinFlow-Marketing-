@@ -71,7 +71,7 @@ if (verb === 'words') {
     at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : '',
     process.argv.includes('--new-ideas'));
   console.log(JSON.stringify({ campaign: w.campaign, picture: w.picture,
-    design: w.design, caption: w.caption }, null, 1));
+    design: w.design, caption: w.caption, left: w.left }, null, 1));
 }
 if (verb === 'read') console.log(JSON.stringify(await run.read(piece)));
 if (verb === 'redraw') {

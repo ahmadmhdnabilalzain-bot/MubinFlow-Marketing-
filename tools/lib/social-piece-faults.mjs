@@ -35,9 +35,10 @@ export function listFaults(w) {
   const places = [w.design?.copy, ...(w.design?.slides ?? [])]
     .map((f) => Object.values(f?.en ?? {}).join('. '))
     .concat(w.caption?.en ?? '').map((t) => t.toLowerCase());
-  const items = [...new Set(places.flatMap(itemsOf))];
-  const listing = places.filter((t) => items.filter((i) =>
-    new RegExp(`\\b${i}\\b`).test(t)).length >= 3);
+  // two places each holding a list, three of its names the same
+  const lists = places.map((t) => new Set(itemsOf(t)));
+  const listing = places.filter((_, i) => lists.some((other, j) => i !== j
+    && [...lists[i]].filter((x) => other.has(x)).length >= 3));
   return listing.length > 1 ? [`the list of features stands ${listing.length} `
     + 'times (' + listing.map((t) => JSON.stringify(t.slice(0, 60)))
       .join(', ') + '): once in a piece is enough, on one frame or in the '

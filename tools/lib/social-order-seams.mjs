@@ -253,7 +253,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       ? { ...read, stranger: await look(c, o, w, pics.slice(0, 1)) } : read;
   };
   const designed = async (c, o, w0, asked, id = 'p1', idea = '',
-    locked = false) => {
+    locked = false, words = false) => {
     const own = (x) => lay ? leftToDesigner(x) : x;
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
@@ -293,7 +293,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       }
       // a designed order never falls back to a plain picture
       // an accepted idea under review keeps its paid words, faults and all
-      if (tries === 2 && locked) return (filed(c, o, { left: why }), cur);
+      if (tries === 2 && (locked || words)) {
+        return (filed(c, o, { left: why }), { ...cur, left: why });
+      }
       if (tries === 2 && lay) throw new Error(`the ${cur.kind} for ${
         cur.day} cannot be designed: ${why.join('; ')}`);
       if (tries === 2) return { ...cur, design: undefined,
@@ -434,7 +436,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       await gated(c, o, await door('social-revise', 'copywriter', c, o,
         async () => agents.revise(b, { ...old, caption: p.caption },
           chosen ? `${request}\n${chosen}` : request, catalogue)))),
-    request, p.id, chosen));
+    request, p.id, chosen, false, again));
     passOver(w, old, request,
       !again && old.answers !== roundOf({ ...p, request }));
     return { old, w, resumed };
