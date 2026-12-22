@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  goLive, hashOf, liveCheck, PRE_LAUNCH, readBuildOf, writeBuild,
+  goLive, fingerprintOf, liveCheck, PRE_LAUNCH, readBuildOf, writeBuild,
   type Resolver,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
@@ -28,7 +28,7 @@ const input = (build?: { root: string; name: string }): GoLiveInput => ({
       "2026-12-12T20:30:00Z", hash: "h", fileCount: 0, limits: [],
     liveRef: "dpl_old", rehearsal: { state: "platform-rollback" } },
   release: { classId: "publish-page-or-site-change", by: "client-owner",
-    at: "t", planHash: hashOf(files.map((f) => [f.path, f.bytes.length])) },
+    at: "t", planHash: fingerprintOf(files) },
   preLaunch: pass, stagingProved: true,
   now: Date.parse("2026-12-12T21:00:00Z"),
   smoke: { base: "https://demobakery.example", pages: ["/"],

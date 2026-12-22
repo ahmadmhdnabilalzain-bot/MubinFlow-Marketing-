@@ -96,6 +96,18 @@ own (its value); the part that uses it is "not connected" without it.
   final.
 - `MUBINFLOW_BPY_PYTHON`: older name of MARKETING_BPY_PYTHON. Without it: the
   newer name is read.
+- `MARKETING_SITE_STAGING_ACCOUNT_ID`: our Cloudflare account that holds
+  staging sites. Without it: no site is staged or launched by code.
+- `MARKETING_SITE_STAGING_TOKEN`: token of that account. Without it: staging
+  waits.
+- `MARKETING_SITE_REVIEW_USER`: name of the private staging login. Without it:
+  staging waits.
+- `MARKETING_SITE_REVIEW_PASS`: password of the private staging login. Without
+  it: staging waits.
+- `MARKETING_SITE_MAIL_SENDING`: `on`: the owner lets live contact forms send.
+  Without it: a site with a form does not go live.
+- `SITE_FORM_INBOX`: mailbox of a built site's contact form. Without it: a
+  site with a form does not go live.
 - `MARKETING_SITE_CHROMIUM`: Chromium of the site checks. Without it:
   Playwright's own.
 - `MARKETING_STUDIO_CHROMIUM`: Chromium of the studio. Without it:
