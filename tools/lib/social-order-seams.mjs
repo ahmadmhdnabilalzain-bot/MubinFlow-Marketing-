@@ -249,7 +249,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     return stranger && lay && DESIGNED.has(w.kind) && pics[0]
       ? { ...read, stranger: await look(c, o, w, pics.slice(0, 1)) } : read;
   };
-  const designed = async (c, o, w0, asked, id = 'p1') => {
+  const designed = async (c, o, w0, asked, id = 'p1', idea = '') => {
     const own = (x) => lay ? leftToDesigner(x) : x;
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
@@ -263,12 +263,15 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
       const set = await setOfPiece(c, o, id, asked);
-      if (b.positioning) why.push(...refusedFaults(set.said, cur));
+      if (b.positioning) why.push(...refusedFaults(set.said, cur,
+        set.passed));
       if (stranger || buyer) why.push(...ideaFaults(cur.campaign,
         b.positioning, set),
         ...claimFaults(cur, b.positioning),
         ...tourFaults(cur), ...questionedFaults(asked, cur));
       let anew = '';
+      // a repair mends the piece, it does not swap the chosen idea
+      let keepIdea = idea;
       if (!why.length) {
         // the words are sound: would a stranger understand and stop,
         // and would the buyer see their business and want it?
@@ -280,6 +283,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         // an idea that missed goes back to the ideas, not to the words
         if (backToIdeas(read)) anew = await chooseIdea(c, o, { id,
           request: asked, kind: cur.kind, passed: cur.campaign?.idea });
+        if (anew) idea = anew;
       }
       // a designed order never falls back to a plain picture
       if (tries === 2 && lay) throw new Error(`the ${cur.kind} for ${
@@ -289,7 +293,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       cur = await gated(c, o, await door('social-repair', 'copywriter',
         c, o, async () => (anew ? agents.revise(b, cur, `That idea is over `
           + `(${why.join('; ')}). ${anew}`, catalogue) : agents.repair(b, cur,
-          why.map((x) => `design: ${x}`), catalogue))));
+          [...why.map((x) => `design: ${x}`), ...(keepIdea ? ['Keep this '
+            + `idea, its scene and its cover line: ${keepIdea}`] : [])],
+          catalogue))));
       if (cur.design) cur = own({ ...cur,
         design: normaliseDesign(cur.design, langs) });
     }
@@ -361,7 +367,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const setOfPiece = async (c, o, id, asked) => ({ opening: id === 'p1',
     used: campaigns(c, o).filter((x) => Number(x.id.slice(1))
       < Number(id?.slice(1))).map((x) => x.difference).filter(Boolean),
-    asked, said: await said(c, o) });
+    asked, said: await said(c, o), passed: refusedIdeas(c, o) });
   const chooseIdea = async (c, o, asked) => {
     const b = await briefOf(c, o);
     if (requirePositioning) requirePositioned(b.positioning);
@@ -396,17 +402,17 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const next = (c, o, w, id, person) => isFilm(w)
     ? scriptPiece(c, o, id, w, keep)
     : whole(c, o, w, id, person, pictured);
-  const rewritten = async (c, o, p, request) => {
+  const rewritten = async (c, o, p, request, again = false) => {
     const old = written(c, o, p.id);
     // an answer already written for this request, by a run that stopped
     // before it was drawn, is taken up where it stood (never a film: its
     // new script is the client's to approve first), if it still holds
     const b = await briefOf(c, o);
     const set = await setOfPiece(c, o, p.id, request);
-    const resumed = DESIGNED.has(old.kind)
+    const resumed = !again && DESIGNED.has(old.kind)
       && old.answers === roundOf({ ...p, request })
       && !positioningFaults(old.campaign, b.positioning, set).length
-      && !refusedFaults(set.said, old).length;
+      && !refusedFaults(set.said, old, set.passed).length;
     if (resumed) {
       const w = questionedFaults(request, old).length
         ? await designed(c, o, old, request, p.id) : leftToDesigner(old);
@@ -420,7 +426,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       await gated(c, o, await door('social-revise', 'copywriter', c, o,
         async () => agents.revise(b, { ...old, caption: p.caption },
           chosen ? `${request}\n${chosen}` : request, catalogue)))),
-    request, p.id));
+    request, p.id, chosen));
     passOver(w, old, request);
     return { old, w, resumed };
   };
@@ -545,7 +551,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // the words of a change and nothing else: no picture is paid for, and
     // the change takes them up as they stand (4zd)
     async draft(c, o, p, request = p.request) {
-      const { w } = await rewritten(c, o, p, request);
+      // asked again, the words are written anew
+      const { w } = await rewritten(c, o, p, request, true);
       if (DESIGNED.has(w.kind)) w.answers = roundOf({ ...p, request });
       await keep(c, o, p.id, w);
       return w;
@@ -555,7 +562,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       // what was asked reaches the designer, not only the writer
       if (lay && !resumed && DESIGNED.has(w.kind) && w.design) w.design = {
         ...w.design, notes: designerNotes([], request) };
-      if (DESIGNED.has(w.kind)) w.answers = round;
+      if (DESIGNED.has(w.kind)) w.answers = roundOf({ ...p, request });
       await keep(c, o, p.id, w);
       // new words or scenes: the client approves them before any render
       if (isFilm(w) && scriptOf(w).en !== scriptOf(old).en) {

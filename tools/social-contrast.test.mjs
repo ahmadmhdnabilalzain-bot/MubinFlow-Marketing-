@@ -120,3 +120,70 @@ test('our product files the separate systems as the main contrast', () => {
   assert.match(p.difference[0].say, /One complete system/);
   assert.match(p.difference[1].say, /their own separate app/);
 });
+
+test('a phone-call idea once refused does not come back', () => {
+  const passed = ['The call every broker dreads (the client: "silly")'];
+  const w = { picture: 'A desk', campaign: { scene: {
+    moment: 'a client calling about cover' } } };
+  assert.match(refusedFaults([], w, passed).join(), /incoming call/);
+  assert.deepEqual(refusedFaults([], w, ['Three books, one bride']), []);
+  assert.deepEqual(refusedFaults([], { picture: 'A desk phone',
+    campaign: {} }, passed), []);
+});
+
+test('an idea that is a tour of screens is turned away', async () => {
+  const tour = idea(1, { scene: 'slide 2 a real screen, 3 a screen, 4 a '
+    + 'screen of invoices' });
+  await assert.rejects(ideaChooser(async () => ({ text: JSON.stringify({
+    ideas: [tour] }) }))({ brief: { positioning: P },
+    door: (_s, _r, fn) => fn() }), /tour of screens/);
+});
+
+test('a repair is told to keep the chosen idea', async () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'con-'));
+  const post = { kind: 'post', platform: 'instagram', day: '2027-01-04',
+    picture: 'A counter', campaign, caption: { en: 'Type it once.' } };
+  let why = [], reads = 0;
+  const seams = socialSeams({ base, platform: 'instagram',
+    jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
+    briefOf: async () => ({ business: 'K', sector: 'florist',
+      goals: 'orders', tone: 'warm', positioning: P }),
+    agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      repair: async (_b, p, r) => { why = r; return p; } },
+    stranger: async () => null,
+    buyer: async () => (reads++ ? null : { memorable: false }),
+    ideas: async () => 'CHOSEN IDEA',
+    pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
+    standIns: true });
+  await seams.makeSet('c', 'o-3', 1, '2026-12-28T08:00:00Z');
+  assert.match(why.join(), /Keep this idea[\s\S]*CHOSEN IDEA/);
+});
+
+test('a change keeps its words, and taken up again asks no model',
+  async () => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'con-'));
+    const post = { kind: 'post', platform: 'instagram', day: '2027-01-04',
+      picture: 'A counter', campaign, caption: { en: 'Type it once.' } };
+    let calls = 0;
+    const seams = socialSeams({ base, platform: 'instagram',
+      jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
+      briefOf: async () => ({ business: 'K', sector: 'florist',
+        goals: 'orders', tone: 'warm', positioning: P }),
+      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+        repair: async (_b, p) => { calls++; return p; },
+        revise: async (_b, p) => { calls++; return p; } },
+      ideas: async () => { calls++; return 'CHOSEN'; },
+      pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
+      standIns: true });
+    const made = await seams.makeSet('c', 'o-4', 1, '2026-12-28T08:00:00Z');
+    const [p] = made.pieces;
+    calls = 0;
+    await seams.revise('c', 'o-4', p, 'Say it shorter');
+    const kept = JSON.parse(fs.readFileSync(path.join(base, 'pieces', 'c',
+      'o-4', 'p1.json'), 'utf8'));
+    assert.equal(kept.answers, '0 Say it shorter');
+    assert.ok(calls > 0);
+    calls = 0;
+    await seams.revise('c', 'o-4', p, 'Say it shorter');
+    assert.equal(calls, 0);
+  });

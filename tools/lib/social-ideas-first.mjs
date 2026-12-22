@@ -15,8 +15,12 @@ const OFFER = 'Do not write any piece yet. Offer at least four truly '
   + 'not one idea four times. Each is funny or striking but true, '
   + 'understood at a glance by the buyer while scrolling, and sayable in '
   + 'one sentence. Think in the picture: the everyday absurdity of how the '
-  + 'work is done today, and then how it is done with us. No dread, no '
-  + 'queue of people waiting on the buyer. Answer one JSON object '
+  + 'work is done today, and then how it is done with us. An idea is one '
+  + 'sight a stranger gets with no sound and no explanation, on the '
+  + 'cover, with the people in it; it is never a tour of screens or a list '
+  + 'of the product\'s parts: a screen comes later, as proof, twice at '
+  + 'most. No dread, no queue of people waiting on the buyer, no call or '
+  + 'message from a worried client. Answer one JSON object '
   + '{"ideas": [{"line": "the cover line", "difference": "one of '
   + 'positioning.difference, word for word", "opens": {"who": "buyer, '
   + 'team or customer", "at": "workplace or the place"}, "scene": "what '
@@ -48,8 +52,11 @@ export const chosenLine = (idea, a, others) => 'Write this idea and no '
 const faultsOf = (x, p, set) => [...positioningFaults({ buyer: 'b',
   today: 't', difference: x.difference, opens: x.opens, idea: x.line,
   scene: { moment: x.scene } }, p, set),
-...refusedFaults(set.said, { picture: x.scene,
-  campaign: { things: [x.things ?? []].flat().map((t) => ({ thing: t })) } })];
+...((String(x.scene).match(/\bscreens?\b/gi)?.length ?? 0) > 2
+  ? ['a tour of screens is not an idea: build it on one sight'] : []),
+...refusedFaults(set.said, { picture: x.scene, campaign: { idea: x.line,
+  things: [x.things ?? []].flat().map((t) => ({ thing: t })),
+  scene: { moment: x.scene } } }, set.passed)];
 
 const WANTED = 4;
 
@@ -91,7 +98,7 @@ export const ideaChooser = (ask, { config } = {}) => async (
   const ideas = await gathered(call, door, `${IDEA}\n\n${OFFER}\nThe piece `
     + `is a ${kind ?? 'social post'}.\n${told}\n<brief>${
       JSON.stringify(brief)}</brief>`, p, { opening, used, said,
-      asked: request });
+      asked: request, passed: passed ? [passed] : [] });
   const a = await door('social-buyer', 'creative-director', () => call(
     `${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
       ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${

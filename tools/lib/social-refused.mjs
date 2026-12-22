@@ -34,13 +34,27 @@ export function doubtedWords(said = []) {
     .map(singular))];
 }
 
-/** A doubted thing listed again, or asked of the photographer. */
-export function refusedFaults(said, w) {
+// moments of a kind: once an idea built on one is refused, no other is
+const MOMENTS = [['an incoming call from a client',
+  /\b(the call|calls|calling|rings|ringing|on the line)\b/i]];
+
+function momentFaults(w, passed) {
+  const opening = [w.campaign?.idea, w.campaign?.scene?.moment,
+    w.design?.copy?.en?.headline].join(' ');
+  return MOMENTS.filter(([, re]) => passed.some((x) => re.test(x))
+    && re.test(opening)).map(([what]) => `the client refused an idea built `
+    + `on ${what}: open on another kind of moment`);
+}
+
+/** A doubted thing listed again or asked of the photographer, and a kind
+ * of moment the client refused. */
+export function refusedFaults(said, w, passed = []) {
   const places = { things: (w.campaign?.things ?? []).map((x) => x?.thing)
     .join(' '), picture: [w.picture, ...(w.design?.slides ?? [])
     .map((s) => s.picture)].join(' ') };
-  return doubtedWords(said).flatMap((thing) => Object.entries(places)
+  const things = doubtedWords(said).flatMap((thing) => Object.entries(places)
     .filter(([, t]) => wordsOf(t).map(singular).includes(thing))
     .map(([where]) => `the client questioned the ${thing}: it may not be `
       + `in \`${where}\` again, in any form`)).slice(0, 6);
+  return [...things, ...momentFaults(w, passed)];
 }
