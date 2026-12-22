@@ -105,19 +105,19 @@ export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
 emirates: ["dubai", "sharjah"],
 languages: lang === "en" ? ["english"]
   : ["modern-standard-arabic", "emirati-arabic"],
-monthlyAdBudgetAed: 4500, tier: null,
+monthlyAdBudgetAed: 18000, tier: null,
 destination: { kind: "instant-form", pageId: "100200300",
   formId: "400500600", link: "https://bakery.example/enquire" } });
 
 const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
   + "for families in Dubai"], ["goal", "Enquiries by message, AED 40 each"],
 ["whyUs", "Baked the same morning"], ["feel", "warm and friendly"],
-["channels", "Instagram, TikTok, Google"], ["budget", "AED 4500 a month"],
+["channels", "Instagram, TikTok, Google"], ["budget", "AED 18000 a month"],
 ["audience", "Families in Dubai and Sharjah"], ["language", "English "
   + "and Arabic"], ["destination", "WhatsApp"], ["access", "Admin held"],
 ["launch", "Monday 21 December"], ["licence", "Trade licence shown as "
   + "given"]].map(([field, value]) => ({ field, value }));
-const DELIVER = ["3 platforms, AED 4500 a month", "ads shown first"];
+const DELIVER = ["3 platforms, AED 18000 a month", "ads shown first"];
 
 /** The brief chat, for real, over the production store; the agent's
  * turns are recorded. Returns the chat's answers. */
