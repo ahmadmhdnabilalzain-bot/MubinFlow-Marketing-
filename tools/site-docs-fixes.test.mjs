@@ -80,7 +80,7 @@ test('c: the port\'s approval command names the versions', async () => {
     version: 2 }] }, 'website-copy=1').join(), /signoff-stale/);
 });
 
-test('d: a title over its limit is repaired, never cut', async () => {
+test('d: a long title is kept whole, never refused or cut (4za)', async () => {
   const long = 'A title that runs on '.repeat(5);
   const ctx = ctxOf(tmp());
   const plain = ctx.seat;
@@ -89,13 +89,10 @@ test('d: a title over its limit is repaired, never cut', async () => {
       return JSON.stringify({ ...JSON.parse(await plain(spec)),
         titleEn: long });
     }
-    if (spec.step.includes('-repair-')) {
-      return JSON.stringify({ titleEn: 'Contact' });
-    }
     return plain(spec);
   };
   const { document } = await websiteCopy(ORDER, FACTS, ctx);
-  assert.equal(document.body.pages[1].seo.titleEn, 'Contact');
+  assert.equal(document.body.pages[1].seo.titleEn, long.trim());
   assert.doesNotMatch(JSON.stringify(document.body.pages), /…/);
 });
 

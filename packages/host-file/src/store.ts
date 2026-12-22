@@ -5,14 +5,14 @@
 // line, so it is kept whole or not at all). Opening plays them again.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { mkdir, readdir } from "node:fs/promises";
-import { join } from "node:path";
 import {
   marketingMemoryStore, marketingOk, marketingRefuse,
   type MarketingAnswer, type MarketingClock, type MarketingStore,
   type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import { sortedKeys } from "./canon";
-import { openJournal, readLines, type Journal } from "./journal";
+import { EMPTY, openJournal, type Journal } from "./journal";
+import { PART_BYTES, journalFiles, loadJournal, partPath } from "./parts";
 import {
   LEASES, PLAIN, capKind, play, type Op, type ReplayCaps,
 } from "./store-ops";
@@ -22,6 +22,8 @@ export type FileStoreDeps = {
   /** The folder's `store` directory. */
   dir: string; clock: MarketingClock; caps: ReplayCaps;
   transactionMs?: number;
+  /** The most bytes a journal part holds. */
+  partBytes?: number;
 };
 
 /** An open file Store. */
@@ -52,21 +54,20 @@ MarketingAnswer<{ store: FileStore }, "damaged">> {
   await mkdir(deps.dir, { recursive: true });
   const journals = new Map<string, Journal>();
   const torn: string[] = [];
-  for (const f of (await readdir(deps.dir)).sort()) {
-    if (!f.endsWith(".jsonl")) continue;
-    const key = f.slice(0, -6), path = join(deps.dir, f);
-    const r = await readLines(path);
-    if (!r.ok) return marketingRefuse("damaged", `${path} line `
-      + `${r.problem.line}: ${r.problem.reason}`);
-    for (const [i, line] of r.bodies.entries()) {
-      for (const o of line.ops as Op[]) {
+  const limit = deps.partBytes ?? PART_BYTES;
+  for (const [key, parts] of journalFiles(await readdir(deps.dir))) {
+    const r = await loadJournal(deps.dir, key, parts, limit);
+    if (!r.ok) return marketingRefuse("damaged", r.message);
+    for (const l of r.lines) {
+      for (const o of l.body.ops as Op[]) {
         const a = await play(mem, deps.caps, pinned, key, o);
-        if (!a.ok) return marketingRefuse("damaged", `${path} line `
-          + `${i + 1}: does not play again (${a.code})`);
+        if (!a.ok) return marketingRefuse("damaged", `${l.path} line `
+          + `${l.line}: does not play again (${a.code})`);
       }
     }
-    if (r.torn) torn.push(path);
-    journals.set(key, await openJournal(path, r));
+    if (r.torn) torn.push(r.torn);
+    journals.set(key, await openJournal(partPath(deps.dir, key), r.end,
+      limit));
   }
   return marketingOk({ store: wrap(deps, mem, pinned, pin, journals,
     torn) });
@@ -91,8 +92,8 @@ function wrap(
   const keep = async (key: string, ops: Op[]) => {
     let j = journals.get(key);
     if (!j) {
-      j = await openJournal(join(deps.dir, `${key}.jsonl`),
-        { ok: true, bodies: [], whole: 0, torn: false });
+      j = await openJournal(partPath(deps.dir, key), EMPTY,
+        deps.partBytes ?? PART_BYTES);
       journals.set(key, j);
     }
     try { await j.append({ ops: sortedKeys(ops) }); } catch (e) {

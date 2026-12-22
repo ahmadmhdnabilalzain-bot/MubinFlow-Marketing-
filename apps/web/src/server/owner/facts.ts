@@ -1,7 +1,7 @@
 // The facts of the owner's dashboard, read from the product's own
 // records through the same data functions the operator's screens use.
 // Read only: nothing here writes, raises or sends.
-import { pgRecords } from "@payroll/marketing-host-prod";
+import path from "node:path";
 import { kit } from "../host";
 import type { Seat } from "../seat";
 import { catalogue, no, yes, type Result } from "../data/common";
@@ -10,6 +10,7 @@ import { listClients } from "../data/clients";
 import { firstShotOf } from "../data/first-shot";
 import { standingBoard } from "../data/standing";
 import { healthSource } from "../health-source";
+import { loadServer } from "../load";
 import { emptyFacts, type Facts, type HealthFact, type WaitFact }
   from "../../owner/facts";
 import {
@@ -49,22 +50,13 @@ async function healthOf(): Promise<HealthFact | null> {
   } catch { return null; }
 }
 
-/** The website orders that wait, from the order job's own records. */
+/** The website orders that wait (none without the production host). */
 async function waitsOf(k: Awaited<ReturnType<typeof kit>>,
   clients: string[]): Promise<WaitFact[]> {
   if (!k.prod) return [];
-  const records = pgRecords(k.prod.db, () => new Date().toISOString());
-  const out: WaitFact[] = [];
-  for (const client of clients) {
-    const rows = await records.list<WaitRecord>("website-order",
-      `${client}/`);
-    for (const { key, value } of rows) {
-      if (!value.waiting || value.done) continue;
-      out.push({ client, order: key.slice(client.length + 1),
-        step: value.step, since: value.since, ...value.waiting });
-    }
-  }
-  return out;
+  const node = await loadServer<typeof import("./waits-node")>(
+    path.join("owner", "waits-node.ts"));
+  return node.websiteWaits(k.prod.db, clients);
 }
 
 /** What the operator has been told about one client (the operations
@@ -78,9 +70,6 @@ async function inboxOf(client: string): Promise<Facts["inbox"]> {
       refersTo: i.refersTo.join(", "), at: i.at, read: i.read })) : [];
   } catch { return []; }
 }
-
-type WaitRecord = { step: string; since: string; done?: boolean;
-  waiting?: Pick<WaitFact, "who" | "why"> };
 
 type Base = Pick<Facts, "clients" | "views" | "standing" | "firstShot"
   | "health">;

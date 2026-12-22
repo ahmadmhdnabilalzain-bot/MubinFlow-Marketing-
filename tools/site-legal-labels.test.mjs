@@ -44,9 +44,7 @@ test('an empty line is not kept', async () => {
   await run((l) => l.map((x) => (x.id === 'notice' ? { ...x, ar: ' ' } : x)));
 });
 
-test('a label meets the copy rules and the sizes', async () => {
+test('a label meets the copy rules', async () => {
   await run((l) => l.map((x) => (x.id === 'cta'
     ? { ...x, ar: 'السعر 999 درهم' } : x)));
-  await run((l) => l.map((x) => (x.id === 'title'
-    ? { ...x, ar: 'ا'.repeat(61) } : x)));
 });

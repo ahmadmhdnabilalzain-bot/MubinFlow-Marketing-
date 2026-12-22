@@ -1,0 +1,67 @@
+Site launch, scripted run (W-GO-LIVE). Stand-in Cloudflare API and addresses;
+no account, deploy, mail or paid call. Command:
+    node --import tsx tools/site-launch-scenario.mjs <this file>
+
+dry run:
+    staging, on our account:
+    Pages project mf-staging-mf-demo-1
+    Worker script mf-staging-mf-demo-1-form
+    D1 database mf-staging-mf-demo-1-form
+    KV namespace mf-staging-mf-demo-1-form
+    tables counts, seen, beat, held
+    hourly job
+    live, on the client's account:
+    Pages project mf-mf-demo-1
+    Worker script mf-mf-demo-1-form
+    D1 database mf-mf-demo-1-form
+    KV namespace mf-mf-demo-1-form
+    tables counts, seen, beat, held
+    hourly job
+    missing:
+    MARKETING_SITE_STAGING_ACCOUNT_ID
+    MARKETING_SITE_STAGING_TOKEN
+    MARKETING_SITE_REVIEW_USER
+    MARKETING_SITE_REVIEW_PASS
+    the client's domain (hosting answer)
+    SITE_FORM_INBOX
+    MARKETING_SITE_MAIL_SENDING (owner)
+1 build made: site-staging -> staging: https://mf-staging-mf-demo-1.pages.dev
+    live address: no site
+2 repeat before approval: order stands at approve
+3 approved, DNS not yet set: site-live -> site launch: the domain
+        www.demo.example does not point at the site yet
+    client: Sign in to your Demo Names account yourself.
+    client: Open the domain, then its DNS or name-server settings.
+    client: Write down what is there now before you change anything.
+    client: Add or change exactly these records: CNAME www.demo.example ->
+        mf-mf-demo-1.pages.dev.
+    client: Save, and tell us the time you saved. We then check the change.
+    client: Do not change the owner, contacts or transfer settings.
+    client: Never send us your registrar password or code.
+    client: Forward demo.example to https://www.demo.example.
+    client: Leave the mail records (MX, SPF, DKIM, DMARC) as they are, and do
+        not turn on Email Routing: it replaces them.
+    live address: no site
+4 DNS set, hourly job not yet run: site-live -> site launch:
+        https://mf-mf-demo-1-form.team.workers.dev/api/forms/contact is not
+        ready: schedule (the hourly run has not happened)
+    live address: 404 
+5 hourly job has run: site-live -> live: https://www.demo.example
+    live address: 200 First words
+6 repeat of a live build: order stands at done
+    writes made by the repeat: 0
+7 second build: site-staging -> staging: https://mf-staging-mf-demo-1.pages.dev
+    live address: 200 First words
+8 second version, one page fails after the switch: site-live -> site launch:
+        /ar/contact/ answered 500
+    live address: 200 First words
+9 second version again: site-live -> live: https://www.demo.example
+    live address: 200 Second words
+10 roll back asked: site-rollback -> rolled back: https://www.demo.example
+    live address: 200 First words
+11 the tick after: order stands at done
+    writes made: 0
+mail sent by the launch checks: 0
+team notices: 1
+    site-live: /ar/contact/ answered 500
+a token on the order file: false

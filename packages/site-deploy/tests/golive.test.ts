@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   backUp, buildHandover, checkRemoval, deleteDue, forgetAccess,
-  freeChecks, goLive, hashFiles, hashOf, isFresh, preLaunchGate,
+  freeChecks, goLive, hashFiles, fingerprintOf, isFresh, preLaunchGate,
   PRE_LAUNCH, smokeTest, type ReleaseRecord,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
@@ -16,7 +16,7 @@ const pass: PreLaunch = Object.fromEntries(PRE_LAUNCH.map((c) =>
 const files = [file("index.html", "<h1>Demo Bakery</h1>")];
 const release = (): ReleaseRecord => ({ classId:
   "publish-page-or-site-change", by: "client-owner", at: "t",
-planHash: hashOf(files.map((f) => [f.path, f.bytes.length])) });
+planHash: fingerprintOf(files) });
 const record = (over = {}) => ({ takenAt: "2026-12-12T20:30:00Z",
   hash: "h", fileCount: 0, limits: [], liveRef: "dpl_old",
   rehearsal: { state: "platform-rollback" as const }, ...over });
@@ -66,6 +66,12 @@ describe("the free checks before any write", () => {
     }
     expect(freeChecks(input()).ok).toBe(true);
   });
+  it("refuse a release of another build of the same size (W-GO-LIVE)",
+    () => {
+      const other = [file("index.html", "<h1>Demo Cakery</h1>")];
+      expect(freeChecks(input({ files: other })))
+        .toMatchObject({ ok: false, code: "release-stale" });
+    });
   it("refuse a build that still lacks an address, naming it", () => {
     const needs = file("golive-needs.json", JSON.stringify({ missing:
       ["the inbox of the contact form (the setting SITE_FORM_INBOX)"] }));
@@ -238,7 +244,7 @@ describe("a site with a contact form", () => {
   const form = [...files, file("contact.html",
     '<form action="/api/forms/contact" method="post">')];
   const withForm = input({ files: form, release: { ...release(), planHash:
-    hashOf(form.map((f) => [f.path, f.bytes.length])) } });
+    fingerprintOf(form) } });
   it("is not switched with no form server address", async () => {
     const { http, seen } = scripted();
     const r = await goLive(opts(http), withForm);
