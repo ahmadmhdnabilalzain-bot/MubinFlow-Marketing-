@@ -53,8 +53,8 @@ vowels.ae, aimstyle. Evidence of each id is in its block under the table.
 | L16 | Email signature | BUILT | none |
 | L17 | Branded video-call background | BUILT | none |
 | L18 | Mock-up scenes: card, bag, shirt | UNREACHED | parity-logo-mockups |
-| L19 | Packaging and label design | MISSING | parity-logo-packaging |
-| L20 | Positioning and name shortlist | MISSING | parity-logo-naming |
+| L19 | Packaging and label design | OUT (4wy) | parity-logo-packaging |
+| L20 | Positioning and name shortlist | OUT (4wy) | parity-logo-naming |
 | L21 | Signage and vehicle artwork | MISSING | parity-logo-signage |
 | L22 | Digital card page, QR, vCard, NFC | BUILT | none |
 | L23 | Apple and Google Wallet pass | MISSING | parity-wallet-pass, OWNER |
@@ -65,7 +65,7 @@ vowels.ae, aimstyle. Evidence of each id is in its block under the table.
 | L28 | One brand to every person's card | BUILT | none |
 | L29 | Arabic and English identity, joined | BUILT | none |
 | L30 | CMYK, bleed, trim, spot colour | BUILT | none |
-| L31 | Rebrand pack (old to new mapping) | MISSING | parity-logo-naming |
+| L31 | Rebrand pack (old to new mapping) | OUT (4wy) | parity-logo-naming |
 | L32 | Interior and spatial design | MISSING | none, scope |
 
 Totals: 32 techniques (19 BUILT, 1 UNREACHED, 9 MISSING, 2 BARRED,

@@ -7,6 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
+import { idle } from "./idle";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
@@ -259,13 +260,15 @@ export function createService(o: ServiceOptions) {
   /** Ticks until told to stop; when a tick did nothing, waits. */
   async function run(signal: AbortSignal) {
     while (!signal.aborted) {
-      const r = await tick();
-      if (r.ran + r.silence.length + r.jobs.length > 0) continue;
-      await new Promise<void>((done) => {
-        const t = setTimeout(done, settings.idleSeconds * 1000);
-        signal.addEventListener("abort", () => { clearTimeout(t); done(); },
-          { once: true });
+      // a tick that fails is logged and the next one runs
+      const r = await tick().catch((x) => {
+        const at = new Date().toISOString();
+        logError(x, { correlationId: idFrom("tick", at), owner, ts: at });
+        log(`tick: ${String((x as Error)?.message ?? x)}`);
+        return null;
       });
+      if (r && r.ran + r.silence.length + r.jobs.length > 0) continue;
+      await idle(settings.idleSeconds * 1000, signal);
     }
     await keep.beat(new Date().toISOString(), { state: "stopped",
       running: [] });

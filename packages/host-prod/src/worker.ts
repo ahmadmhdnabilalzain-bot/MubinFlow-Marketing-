@@ -12,7 +12,9 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
+import { hostId } from "./host-id";
 import { pgRecords } from "./kv";
+import { pause } from "./pause";
 import { socialOf } from "./runner-wiring";
 import { adsDoorsOf } from "./ads-doors";
 import { registerSchedule } from "./schedule-doors";
@@ -42,7 +44,7 @@ export async function putPasses(h: ProdHost, now = h.time.ms()) {
 export async function serveWorker(h: ProdHost, signal: AbortSignal,
   o: { id?: string; log?: (l: string) => void } = {}): Promise<void> {
   const now = h.time.ms;
-  const id = o.id ?? `worker-${process.pid}`;
+  const id = o.id ?? hostId("worker");
   const host = serviceHost(h);
   await registerSchedule(h).catch((e) => o.log?.(String(e)));
   const root = path.resolve(import.meta.dirname, "../../..");
@@ -60,11 +62,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   const passes = (async () => {
     while (!signal.aborted) {
       await putPasses(h).catch((e) => o.log?.(String(e)));
-      await new Promise<void>((done) => {
-        const t = setTimeout(done, MIN);
-        signal.addEventListener("abort", () => { clearTimeout(t); done(); },
-          { once: true });
-      });
+      await pause(MIN, signal);
     }
   })();
   await Promise.all([
