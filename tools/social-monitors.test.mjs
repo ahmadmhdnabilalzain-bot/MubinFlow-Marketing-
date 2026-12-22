@@ -202,3 +202,25 @@ test('a cover that stood in is not laid out or given scenes', async (t) => {
     picture: 'x', design: { slides: [{}] } }), /face view/);
   assert.equal(after, 0);
 });
+
+const { personOf } = await import('./lib/social-scenes.mjs');
+const { mendOf } = await import('./lib/social-direct.mjs');
+
+test('the person is one age, the scene\'s; a chosen take is mended', (t) => {
+  const w = { picture: 'The owner, a man aged 50, walks.',
+    design: { people: { dress: 'smart-modest' } } };
+  const who = personOf(w, { business: 'B', order: 'o' });
+  assert.equal(who.age, 50);
+  assert.match(who.sheet, /aged 50/);
+  assert.doesNotMatch(who.sheet, /in their/);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(tmp, 'people'));
+  fs.writeFileSync(path.join(tmp, 'people', '0123456789ab.png'), 'x');
+  const mend = mendOf({ design: { base: '0123456789ab' } }, tmp);
+  assert.equal(mend.refs[0].label, 'chosen-take');
+  assert.match(mend.words, /keep its composition/);
+  assert.deepEqual(mendOf({ design: {} }, tmp), { words: '', refs: [] });
+  assert.equal(directed(written, { picture: SCENE }, '0123456789ab')
+    .design.base, '0123456789ab');
+});

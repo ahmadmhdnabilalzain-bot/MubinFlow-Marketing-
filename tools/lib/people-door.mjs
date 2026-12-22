@@ -174,8 +174,11 @@ async function viewOf(o, bible, view, before, scene) {
 export async function personOf(o, character, scene = '') {
   adultsOnly(scene);
   const had = personOnFile(o.dir, character.id);
-  if (had) return had;
   const bible = bibleOf(character, scene);
+  // a person cast at another age than the piece now states is cast again
+  const stale = had && character.age !== undefined
+    && Math.abs(had.bible.age - character.age) > 5;
+  if (had && !stale) return had;
   const views = [];
   for (const view of VIEWS) {
     views.push(await viewOf(o, bible, view, views.slice(0, 1).map((v) => ({
@@ -187,8 +190,9 @@ export async function personOf(o, character, scene = '') {
 /** `{ make, edit, person }` for `makePeopleSet`. `d` replaces the
  * network (`media`, `run`, `http`), the seat (`ask`) and the judge. */
 export function falDoor({ job, dir, planId, model = pictureModel('people'),
-  ...d }) {
-  const o = { job, dir, planId, model, d };
+  character, ...d }) {
+  // the same cast person in every picture of the order
+  const o = { job, dir, planId, model, d, character };
   return {
     make: async ({ prompt, ratio }) => peopleShot({ ...o, ratio },
       { prompt }),

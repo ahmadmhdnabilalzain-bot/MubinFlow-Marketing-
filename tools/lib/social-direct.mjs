@@ -2,6 +2,7 @@
 // 4zd): a review of what is seen is answered by new scenes, by what each
 // photographed monitor shows and by the element that carries over the
 // frames. A generation like any other: it runs the loop (4ty).
+import fs from 'node:fs';
 import path from 'node:path';
 import { sceneProblems } from './social-design-spec.mjs';
 import { MOST, monitorFaults } from './social-monitors.mjs';
@@ -14,6 +15,20 @@ export const TRIES = 3;
 /** The client's filed desktop screens, for monitors, by absolute path. */
 export const desktopOf = (brand) => (brand?.desktop ?? []).map((s) => ({
   ...s, file: path.resolve(root, s.file) }));
+
+const MEND = 'The last reference picture is the chosen take of this very '
+  + 'scene: keep its composition, its aisle, desks and colleagues, and '
+  + 'change what the description says. The main person is the person of '
+  + 'the first two references, not the one in the chosen take. ';
+
+/** A take the direction chose to mend: it rides with the cover's next
+ * take as its composition. `dir` is the job's folder. */
+export function mendOf(w, dir) {
+  const id = w.design?.base;
+  if (!id) return { words: '', refs: [] };
+  return { words: MEND, refs: [{ label: 'chosen-take',
+    bytes: fs.readFileSync(path.join(dir, 'people', `${id}.png`)) }] };
+}
 
 /** What the picture step needs for monitors: the screens and the seer. */
 export const monitorsOf = ({ brandFor, seeScreens, door }) =>
@@ -74,17 +89,18 @@ export function directionFaults(a, w, desktop) {
 }
 
 /** `w` with the new scenes, monitors and thread; the words as they were. */
-export function directed(w, a) {
+export function directed(w, a, base) {
   const clean = ({ monitors: _m, ...rest }) => rest;
   const slides = (w.design.slides ?? []).map((s, i) => {
     const next = a.slides?.[i + 2];
     return next ? { ...clean(s), picture: next.picture,
       ...(next.monitors ? { monitors: next.monitors } : {}) } : s;
   });
-  const { thread: _t, ...design } = clean(w.design);
+  const { thread: _t, base: _b, ...design } = clean(w.design);
   return { ...w, picture: a.picture, design: { ...design, slides,
     ...(a.monitors ? { monitors: a.monitors } : {}),
-    ...(a.thread ? { thread: a.thread } : {}) } };
+    ...(a.thread ? { thread: a.thread } : {}),
+    ...(base ? { base } : {}) } };
 }
 
 const json = (text) => {
@@ -101,7 +117,9 @@ async function seatAsk() {
 /** The piece with its pictures directed to `review`; throws when the
  * review of the loop is held or no sound answer comes. */
 export async function directStep({ w, review, brief, brand, door, c, o, id,
-  ask }) {
+  ask, base }) {
+  if (base && !/^[0-9a-f]{12}$/.test(base)) throw new Error('a chosen '
+    + 'take is named by its id');
   if (!review?.trim()) throw new Error('a direction needs its review');
   if (!w.design?.copy) throw new Error(`${id} has no kept design`);
   const desktop = desktopOf(brand);
@@ -117,7 +135,7 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
     if (r.held) throw new Error('review held (4ts): the direction waits');
     const a = json(r.content);
     faults = a ? directionFaults(a, w, desktop) : ['answer one JSON object'];
-    if (!faults.length) return directed(w, a);
+    if (!faults.length) return directed(w, a, base);
   }
   throw new Error(`${id}: the pictures were not directed: ${
     faults.join('; ')}`);

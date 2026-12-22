@@ -5,6 +5,7 @@
 import path from 'node:path';
 import { TAIL } from './social-pictures.mjs';
 import { characterOf, peoplePrompt } from './social-people.mjs';
+import { agesIn } from './people-age.mjs';
 
 const KEEP = 'Keep the world of the reference picture: the same place, '
   + 'materials, colours, light and lens, and every object that appears '
@@ -27,7 +28,11 @@ export function personOf(w, { business, order }) {
   if (!w.design?.people) return null;
   const c = characterOf({ business, order, dress: w.design.people.dress });
   if (!c.ok) throw new Error(c.why);
-  return c.character;
+  // an age the written scene states is the person's age, said once
+  const [age] = agesIn(String(w.picture ?? ''));
+  return age === undefined ? c.character : { ...c.character, age,
+    sheet: c.character.sheet.replace(/in their [a-z -]+ies, /,
+      `aged ${age}, `) };
 }
 
 /** The prompt of the cover (`frame` 0) or of a later scene. */

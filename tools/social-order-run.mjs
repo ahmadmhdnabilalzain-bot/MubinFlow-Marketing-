@@ -10,7 +10,8 @@
 //     with --new-ideas too; --only 2,3 mends those slides)
 //   node ... read p1 --spend    (the buyer's reading of the kept words)
 //   node ... direct p1 --review <file> --spend   (new scenes, monitors and
-//     the carried line to a review; every word stays)
+//     the carried line to a review; every word stays; --base <take id>
+//     mends that kept take)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
 import { lockRun } from './lib/run-lock.mjs';
@@ -85,7 +86,10 @@ if (verb === 'direct') {
   const at = process.argv.indexOf('--review');
   if (at < 0) usage('direct needs --review <file>');
   const w = await run.direct(piece,
-    fs.readFileSync(process.argv[at + 1], 'utf8'));
+    fs.readFileSync(process.argv[at + 1], 'utf8'),
+    // a kept take whose composition is to be mended
+    process.argv[process.argv.indexOf('--base') + 1
+      || process.argv.length]);
   console.log(JSON.stringify({ picture: w.picture, design: w.design },
     null, 1));
 }

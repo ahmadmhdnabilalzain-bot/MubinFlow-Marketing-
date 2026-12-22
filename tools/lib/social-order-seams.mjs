@@ -61,7 +61,7 @@ import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
   usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
-import { directStep, monitorsOf } from './social-direct.mjs';
+import { directStep, mendOf, monitorsOf } from './social-direct.mjs';
 import { formOfWritten, makeTagged, PARALLEL }
   from './social-order-form.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
@@ -188,9 +188,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     business: (await briefOf(c, o)).business });
   const sceneDoor = async (c, o, w, cover, keepIt, pin) => sceneSet({ w,
     cover, pin, who: await whoOf(c, o), keep: keepIt,
-    edit: (a) => (peopleDoor ?? falDoor({ job: jobOf(o),
-      dir: jobDir(jobsRoot, jobOf(o)),
-      blankScreens: a.blankScreens })).edit(a) });
+    edit: async (a) => (peopleDoor ?? falDoor({ job: jobOf(o),
+      dir: jobDir(jobsRoot, jobOf(o)), blankScreens: a.blankScreens,
+      character: personOf(w, await whoOf(c, o))?.id })).edit(a) });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
     standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
@@ -198,13 +198,17 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
     monitors: monitorsOf({ brandFor, seeScreens, door }),
-    make: async (c, o, w, words = '') => pictures({ prompt: isFilm(w)
-      ? w.picture
-      : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))) + words,
-    people: !!w.design?.people, blankScreens: !!words,
+    make: async (c, o, w, words = '') => {
+      const who = isFilm(w) ? null : personOf(w, await whoOf(c, o));
+      const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
+      return pictures({ prompt: isFilm(w) ? w.picture
+        : `${mend.words}${scenePrompt(w.picture, 0, who)}${words}`,
+      ...(who ? { character: who } : {}), refs: mend.refs,
+      people: !!w.design?.people, blankScreens: !!words,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       planCheck: (full) => picturePromptFaults(w, full),
-      dir: jobDir(jobsRoot, jobOf(o)) }),
+      dir: jobDir(jobsRoot, jobOf(o)) });
+    },
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business,
@@ -608,9 +612,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // the words of a change and nothing else: no picture is paid for, and
     // the change takes them up as they stand (4zd)
     // the pictures are directed anew and every word stays (4zd)
-    async direct(c, o, p, review) {
+    async direct(c, o, p, review, base) {
       const w = await directStep({ w: written(c, o, p.id), review, door,
-        brief: await briefOf(c, o), brand: await brandFor(c, o),
+        brief: await briefOf(c, o), brand: await brandFor(c, o), base,
         ...(directAsk ? { ask: directAsk } : {}), c, o, id: p.id });
       w.answers = roundOf(p);
       await keep(c, o, p.id, w);

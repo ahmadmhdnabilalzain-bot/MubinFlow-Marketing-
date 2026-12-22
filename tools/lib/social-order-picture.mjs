@@ -65,6 +65,7 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     // the cover's take; a retake for its monitors is kept beside it
     const shot = () => pin(w.design?.monitors, async (words, n) => {
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
+        w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),
       () => make(c, o, w, words));
       return { ...r, blank: r.bytes };
