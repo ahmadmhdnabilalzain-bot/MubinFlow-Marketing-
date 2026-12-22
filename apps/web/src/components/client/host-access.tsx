@@ -7,6 +7,7 @@ import { Card, CardHeader, Field, Input, Status } from "../app";
 import { launchWords } from "./launch-words";
 import { Submit } from "./submit";
 import { isLocale } from "../../i18n/config";
+import { outcomeToShow } from "../../lib/access-outcome";
 import { dateTime } from "../../lib/format";
 import type { LaunchView } from "../../server/data/mine-launch";
 import { giveHostAccess, removeHostAccess } from
@@ -26,7 +27,8 @@ async function Outcome({ code, rights }: { code: string;
   const { say, has } = await launchWords("access");
   const ok = DONE.includes(code);
   const key = `outcome.${code}`;
-  const names = rights.split(",").flatMap((r) => RIGHTS[r] ?? []);
+  const names = rights.split(",").flatMap((r) =>
+    Object.hasOwn(RIGHTS, r) ? [RIGHTS[r] as string] : []);
   return <p role={ok ? "status" : "alert"} data-testid="access-outcome"
     data-code={code} className={"app-t-body mb-4 rounded-app-control px-4 "
       + `py-3 ${ok ? "bg-app-ok-wash text-app-ok"
@@ -96,9 +98,10 @@ export async function HostAccess({ job, access, owner, outcome, rights }: {
   outcome?: string | undefined; rights?: string | undefined }) {
   const { say, has } = await launchWords("access");
   const raw = await getLocale();
+  const shown = outcomeToShow(outcome, access);
   return <Card data-testid="host-access" id="host-access">
     <CardHeader level={2} title={say("title")} hint={say("lead")} />
-    {outcome ? <Outcome code={outcome} rights={rights ?? ""} /> : null}
+    {shown ? <Outcome code={shown} rights={rights ?? ""} /> : null}
     {!owner ? <p className="app-t-body">{access?.held ? say("held")
       : say("ownerOnly")}</p>
       : access?.held ? <Held job={job} at={access.at} />
