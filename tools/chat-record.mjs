@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Writes the chat between the owner and the lead into one Markdown file per
 // day (UTC), with private things removed. Same input gives the same output.
-//   node tools/chat-record.mjs <log.jsonl> <out.md> [--private words.txt]
-//     [--before gap.jsonl]
+//   node tools/chat-record.mjs <log.jsonl> <out.md> --private words.txt
+//     [--before gap.jsonl]      (--no-private: there is nothing to hide)
 // <out.md> docs/history/chat.md writes docs/history/chat-YYYY-MM-DD.md.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -104,12 +104,21 @@ export function parseRecord(text) {
   }));
 }
 
-// Keeps every block a file already holds, so a day is never rewritten
+// Keeps every message a file already holds, so a day is never rewritten
 // shorter: the recovered part and an earlier session's log may be gone.
-function keepHeld(old, blocks) {
+// A filed block gives way to its fresh twin: the same words, or, where the
+// log covers the whole minute, the same sender, minute and place in it.
+function keepHeld(old, blocks, logStart) {
+  const free = [...blocks];
+  const claim = (fits) => {
+    const i = free.findIndex(fits);
+    if (i >= 0) free.splice(i, 1);
+    return i >= 0;
+  };
   const key = (x) => `${x.who} ${x.when} ${x.body.replace(/\s+/g, '')}`;
-  const have = new Set(blocks.map(key));
-  const kept = old.filter((x) => !have.has(key(x)));
+  const changed = old.filter((x) => !claim((b) => key(b) === key(x)));
+  const kept = changed.filter((x) => !(x.when > logStart
+    && claim((b) => b.who === x.who && b.when === x.when)));
   return [...kept, ...blocks].sort((x, y) => x.when.localeCompare(y.when));
 }
 
@@ -131,11 +140,11 @@ const render = (day, blocks) => [header(day), ...blocks.map((b) =>
 const baseOf = (out) => out
   .replace(/(-\d{4}-\d\d-\d\d(-evening)?)?\.md$/, '');
 
-function writeDay(file, day, blocks, scrub) {
+function writeDay(file, day, blocks, logStart, scrub) {
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   const old = parseRecord(before)
     .map((b) => ({ ...b, body: wrap(scrub(b.body)) }));
-  const all = keepHeld(old, blocks);
+  const all = keepHeld(old, blocks, logStart);
   const text = render(day, all);
   if (text !== before) fs.writeFileSync(file, text);
   const count = (who) => all.filter((b) => b.who === who).length;
@@ -151,25 +160,48 @@ function dayFile(out, day, logStart) {
   return early ? `${baseOf(out)}-${day}-evening.md` : plain;
 }
 
+// The day files already filed beside <out.md>, as [path, day].
+function filed(out) {
+  const dir = path.dirname(baseOf(out));
+  const stem = `${path.basename(baseOf(out))}-`;
+  return fs.readdirSync(dir).filter((f) => f.startsWith(stem)).flatMap((f) => {
+    const day = /^(\d{4}-\d\d-\d\d)(-evening)?\.md$/.exec(f.slice(stem.length));
+    return day ? [[path.join(dir, f), day[1]]] : [];
+  });
+}
+
+// Filed days with nothing fresh are written again too, so that a word made
+// private later is masked in them.
 export function writeRecord(messages, out, logStart, scrub) {
   const days = Map.groupBy(messages.map((m) => toBlock(m, scrub)),
     (b) => b.when.slice(0, 10));
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-  return [...days].map(([day, blocks]) =>
-    writeDay(dayFile(out, day, logStart), day, blocks, scrub));
+  const jobs = new Map(filed(out).map(([f, day]) => [f, [day, []]]));
+  for (const [day, blocks] of days) {
+    const file = path.join(path.dirname(baseOf(out)),
+      path.basename(dayFile(out, day, logStart)));
+    jobs.set(file, [day, blocks]);
+  }
+  return [...jobs].sort().map(([file, [day, blocks]]) =>
+    writeDay(file, day, blocks, logStart, scrub));
 }
 
 function parseArgs(argv) {
   const opts = { rest: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = /^--(private|before)$/.exec(argv[i]);
-    if (!flag) opts.rest.push(argv[i]);
+    if (argv[i] === '--no-private') opts.open = true;
+    else if (!flag) opts.rest.push(argv[i]);
     else if (argv[i + 1]) opts[flag[1]] = argv[i += 1];
     else throw new Error(`${argv[i]} needs a file`);
   }
   if (opts.rest.length !== 2) {
     throw new Error('use: chat-record.mjs <log.jsonl> <out.md> '
-      + '[--private words.txt] [--before gap.jsonl]');
+      + '--private words.txt|--no-private [--before gap.jsonl]');
+  }
+  if (!opts.private && !opts.open) {
+    throw new Error('the record is public: give --private words.txt, '
+      + 'or --no-private when there is nothing to hide');
   }
   return opts;
 }
@@ -180,7 +212,6 @@ const readWords = (file) => fs.readFileSync(file, 'utf8').split('\n')
 export async function main(argv) {
   const opts = parseArgs(argv);
   const [log, out] = opts.rest;
-  if (!opts.private) console.error('warning: no --private words file given');
   const { scrub, counts } = makeScrubber(
     opts.private ? readWords(opts.private) : []);
   const fromLog = await readRows(log, rowMessages);
