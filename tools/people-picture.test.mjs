@@ -16,6 +16,7 @@ import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
 import { openGate } from './lib/pre-make.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
+import { CAP_FILE } from './lib/usage.mjs';
 import { adultsOnly, agesIn, castAge } from './lib/people-age.mjs';
 import { craftMap } from './lib/craft-handover.mjs';
 import { MODELS, pictureModel } from './lib/people-door.mjs';
@@ -208,3 +209,21 @@ test('the scene judge is told the cast age and the relation asked',
     assert.match(task, /colleagues at a counter.*relation between the people/s);
     assert.match(BRIEF, /how far apart[\s\S]*never loose blank paper/);
   });
+
+test('the final\'s size picks the model, at both sides of the line', () => {
+  const at = (width, height) => pictureModel('people', { width, height });
+  assert.equal(at(1080, 1920), 'muse_image_2');
+  assert.equal(at(2000, 1200), 'muse_image_2');
+  assert.equal(at(2001, 1200), 'nano_banana_3');
+  assert.equal(at(2560, 1440), 'nano_banana_3');
+  assert.throws(() => at(4961, 3508), /without enlarging/);
+});
+
+test('an order without a cap gets none from the people door', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+  const door = testDoor(dir, []);
+  await door.person(who);
+  await door.make({ prompt: 'a desk', ratio: '4:5' });
+  assert.equal(fs.existsSync(path.join(dir, CAP_FILE)), false);
+  fs.rmSync(dir, { recursive: true });
+});

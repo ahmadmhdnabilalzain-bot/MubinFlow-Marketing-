@@ -15,7 +15,16 @@ import { keepTake, shootJudged } from './people-shoot.mjs';
 
 const here = new URL('../../', import.meta.url);
 /** The model for a kind of picture, from the one table (4zm). */
-export const pictureModel = (kind) => craftMap().pictureModels[kind].model;
+/** `need` is the final's largest use, { width, height } in pixels: a
+ * picture is never enlarged to fill it. */
+export function pictureModel(kind, need) {
+  const row = craftMap().pictureModels[kind];
+  const pixels = need ? need.width * need.height : 0;
+  if (!row.coversPixels || pixels <= row.coversPixels) return row.model;
+  if (pixels > row.largerUpToPixels) throw new Error(
+    `no picture model makes ${need.width}x${need.height} without enlarging`);
+  return row.larger;
+}
 export const SIZES = { draft: '1K', final: '2K' };
 export const MODELS = {
   nano_banana_3: { make: 'google/nano-banana-3',
@@ -182,8 +191,8 @@ export async function personOf(o, character, scene = '') {
 
 /** `{ make, edit, person }` for `makePeopleSet`. `d` replaces the
  * network (`media`, `run`, `http`), the seat (`ask`) and the judge. */
-export function falDoor({ job, dir, planId, model = pictureModel('people'),
-  ...d }) {
+export function falDoor({ job, dir, planId, need,
+  model = pictureModel('people', need), ...d }) {
   const o = { job, dir, planId, model, d };
   return {
     make: async ({ prompt, ratio }) => peopleShot({ ...o, ratio },
