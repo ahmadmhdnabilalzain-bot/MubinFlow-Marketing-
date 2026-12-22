@@ -38,6 +38,7 @@ import { qualityOf, type BuildBody, type QaBody }
 import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
+import { buildGate } from "./build-gate";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
   now: () => new Date().toISOString(),
@@ -234,6 +235,8 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
     Math.max(m, x.record.envelope.version), 0) : 0;
   if (version === 0) return { ok: false as const, code: "no-build",
     message: "there is no build to approve yet" };
+  const held = await buildGate(k, client, job, version); // LEDGER 4qh
+  if (held) return held;
   const env = envOf(k);
   return marketingFinalApproval(env, byClient(seat), { client,
     jobNumber: job, version, at: env.now(), approvedBy: {
