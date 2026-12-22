@@ -29,7 +29,7 @@ const KINDS = {
     css: () => [css('plain.css'), css('contact.css')] },
   about: { body: aboutBody,
     faults: (p) => [...wordFaults(p), ...aboutFaults(p)],
-    css: () => [css('plain.css'), css('about.css')] },
+    css: () => [css('plain.css'), css('product.css'), css('about.css')] },
   legal: { body: legalPageBody, faults: () => [],
     css: () => [css('legal-page.css')] },
 };

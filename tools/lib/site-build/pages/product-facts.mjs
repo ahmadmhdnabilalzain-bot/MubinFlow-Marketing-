@@ -27,6 +27,13 @@ export function productOf(page, ctx) {
     window: filed.length > 0, screens };
 }
 
+/** Each product's first screen, in the first screen's order. */
+export const leadScreens = (ctx) => (ctx.first?.groups ?? [])
+  .map((g) => ({ name: g.product.en,
+    id: capturesOf(g.product.en, ctx)[0]
+      ?? g.screens.find((id) => ctx.screens[id]) }))
+  .filter((x) => x.id);
+
 const WORDS = [['live', 'liveMark'], ['note', 'demoLabel']];
 
 /** Why a product page cannot be composed: every missing part by name. */

@@ -27,6 +27,14 @@ import { createSiteWorker } from '../src/adapters/cloudflare-site';
 import { SCHEMA } from '../src/d1-count';
 import { HELD_SCHEMA } from '../src/hold';
 const worker = createSiteWorker(${config.trim()} as never);
+// the send_email binding, stood in: the real one cannot be made to fail
+const mailed = (env: any) => (env.MAIL_STANDIN ? { ...env, EMAIL: {
+  async send(m: unknown) {
+    const r = await fetch('https://mail.stand-in/send', { method: 'POST',
+      body: JSON.stringify(m) });
+    if (!r.ok) throw Object.assign(new Error('down'), { code: 'E_DOWN' });
+    return r.json();
+  } } } : env);
 export default { async fetch(req: Request, env: any) {
   if (new URL(req.url).pathname === '/__schema') {
     for (const q of [...SCHEMA, HELD_SCHEMA]) await env.COUNTS.prepare(q).run();
@@ -35,9 +43,9 @@ export default { async fetch(req: Request, env: any) {
   if (new URL(req.url).pathname === '/__counts') return Response.json(
     (await env.COUNTS.prepare('SELECT * FROM counts').all()).results);
   if (new URL(req.url).pathname === '/__held') return Response.json(
-    (await env.COUNTS.prepare('SELECT id, tries FROM held').all()).results);
-  return worker.fetch(req, env);
-}, scheduled: (e: unknown, env: any) => worker.scheduled(e, env) };`;
+    (await env.COUNTS.prepare('SELECT * FROM held').all()).results);
+  return worker.fetch(req, mailed(env));
+}, scheduled: (e: unknown, env: any) => worker.scheduled(e, mailed(env)) };`;
 
 const bundle = await build({ bundle: true, write: false, format: 'esm',
   stdin: { contents: src, resolveDir: here, loader: 'ts' },
@@ -51,7 +59,9 @@ export const script = bundle.outputFiles[0].text;
 export const serve = (STAGE, o = {}) => new Miniflare({ modules: true,
   script, compatibilityDate: '2026-07-01',
   compatibilityFlags: ['nodejs_compat'], d1Databases: ['COUNTS'],
+  kvNamespaces: ['HOLD_KEYS'],
   bindings: { ...(STAGE ? { STAGE } : {}), ...o.bindings },
-  ...(o.limit ? { ratelimits: { LIMIT: { simple:
-    { limit: o.limit, period: 60 }, namespace_id: '1001' } } } : {}),
+  ratelimits: { CLICKS: { simple: { limit: 30, period: 60 },
+    namespace_id: '1002' }, ...(o.limit ? { LIMIT: { simple:
+    { limit: o.limit, period: 60 }, namespace_id: '1001' } } : {}) },
   ...(o.outbound ? { outboundService: o.outbound } : {}) });

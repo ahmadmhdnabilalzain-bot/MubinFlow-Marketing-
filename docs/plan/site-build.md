@@ -53,7 +53,7 @@ Pure CSS in `tools/lib/site-build/`; no script but the Start count.
 - About: the Vision is worded as an aim.
 - Privacy, Terms: the filed text, with a contents list. A cut in
   `legalChanges` is applied only once the client has approved the copy.
-- Server part: `packages/site-deploy/src/adapters/cloudflare-site.ts`.
+- Server part and account setup: `site-form-server.md`.
 
 ## What website-copy must hold
 In both languages: the same `## ` sections; a 40 to 60 word paragraph

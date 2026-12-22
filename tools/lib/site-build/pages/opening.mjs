@@ -7,8 +7,9 @@ import { panel, screenIn } from './panel.mjs';
 /** The places of the desk's panels, by their order. */
 export const DESK = ['wall', 'a', 'b'];
 
-export const name = (p, lang) => `<p class="pp-name">${esc(p.name)} <span `
-  + `class="pp-live"><i></i>${esc(p.live[lang])}</span></p>`;
+/** Not a paragraph: a product name and its mark mix scripts in Arabic. */
+export const name = (p, lang) => `<div class="pp-name">${esc(p.name)} <span `
+  + `class="pp-live"><i></i>${esc(p.live[lang])}</span></div>`;
 
 function words(o) {
   const [h1, ...rest] = o.lead;
@@ -22,15 +23,15 @@ function words(o) {
 export function desk(o) {
   const panels = o.ids.slice(0, DESK.length).map((id, i) => panel(
     screenIn(o.ctx, id, o.lang), i ? `pp-front pp-${DESK[i]}` : 'pp-wall',
-    o.p.name, { eager: i === 0 })).join('\n');
+    i ? '' : o.lead[0].t, { eager: i === 0 })).join('\n');
   return `<section class="pp-hero">\n${words(o)}\n<div class="pp-desk">\n${
     panels}\n</div>\n</section>`;
 }
 
+/** The app itself, one screen, large enough to read. */
 export function appWindow(o) {
-  const panels = o.ids.slice(0, 3).map((id, i) => panel(
-    screenIn(o.ctx, id, o.lang), i ? `pp-over pp-over-${i}` : 'pp-main',
-    o.p.name, { eager: i === 0, crop: i === 0 })).join('\n');
+  const main = panel(screenIn(o.ctx, o.ids[0], o.lang), 'pp-main',
+    o.lead[0].t, { eager: true, crop: true });
   return `<section class="pp-hero pp-window">\n${words(o)}\n`
-    + `<div class="pp-app">\n${panels}\n</div>\n</section>`;
+    + `<div class="pp-app">\n${main}\n</div>\n</section>`;
 }

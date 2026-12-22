@@ -3,6 +3,7 @@
 // website-copy's own.
 import { esc } from '../html.mjs';
 import { clickEvent } from './clicks.mjs';
+import { APP_PENDING } from './needs.mjs';
 import { appWindow, desk, DESK, name } from './opening.mjs';
 import { pairScreens } from './pair.mjs';
 import { panel, screenIn } from './panel.mjs';
@@ -43,8 +44,13 @@ function placed(p, sections) {
   return { opening: p.screens.filter((id) => !used.has(id)), scenes };
 }
 
-const close = (p, lang, acts) => `<section class="pp-end">\n${
-  name(p, lang)}\n<div class="acts">${acts}</div>\n</section>`;
+/** The last word. A button still waiting for its address lands here. */
+export function closing(p, lang, acts) {
+  const id = acts.includes(`href="${APP_PENDING}"`)
+    ? ` id="${APP_PENDING.slice(1)}"` : '';
+  return `<section class="pp-end"${id}>\n${name(p, lang)}\n`
+    + `<div class="acts">${acts}</div>\n</section>`;
+}
 
 /** The body of a product page. `linkOf(destination)` gives the href. */
 export function productBody(page, lang, ctx, linkOf) {
@@ -59,5 +65,5 @@ export function productBody(page, lang, ctx, linkOf) {
   return [opening({ p, lead: doc.lead, lang, ctx, acts, ids: at.opening }),
     ...doc.sections.map((nodes, i) => scene({ nodes, ids: at.scenes[i], i,
       p, lang, ctx })),
-    close(p, lang, acts)].join('\n');
+    closing(p, lang, acts)].join('\n');
 }

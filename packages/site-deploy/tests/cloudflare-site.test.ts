@@ -53,6 +53,9 @@ form: { id: "contact", client: "demo-site",
   business: { en: "Demo", ar: "العرض" }, languages: ["en", "ar"],
   action: "/api/forms/contact", phone: "optional", message: "optional",
   destination: "inbox" } as never }, () => mail);
+const HOLD_KEYS = { get: async () => null, put: async () => {},
+  delete: async () => {} };
+
 const enquiry = (over: Record<string, string> = {}) => new URLSearchParams({
   formId: "contact", lang: "ar", submissionId: "test-0000-0001",
   name: "TEST", email: "test@demo.example", message: "TEST", website: "",
@@ -87,7 +90,7 @@ describe("abuse and missing settings", () => {
     expect((await form({ STAGE: "live" })).status).toBe(503);
     expect(delivered).toEqual([]);
     const LIMIT = { limit: async () => ({ success: true }) };
-    expect((await form({ STAGE: "live", LIMIT,
+    expect((await form({ STAGE: "live", LIMIT, HOLD_KEYS,
       SITE_FORM_INBOX: "inbox@demo.example" })).status).toBe(200);
   });
   test("one connection over the limit is told to wait", async () => {
@@ -112,16 +115,24 @@ describe("abuse and missing settings", () => {
   });
 });
 
+test("a product the site does not sell is refused", async () => {
+  const res = await form({ STAGE: "preview" },
+    enquiry({ product: "something-else" }));
+  expect(res.status).toBe(422);
+});
+
 describe("clicks and clocks", () => {
-  test("a click is limited like a send, in its own allowance", async () => {
-    const keys: string[] = [];
-    const LIMIT = { limit: async ({ key }: { key: string }) => {
-      keys.push(key); return { success: false }; } };
-    expect((await send("/api/count", { STAGE: "preview", LIMIT })).status)
-      .toBe(429);
-    expect(keys).toEqual(["click:unknown"]);
-    expect((await send("/api/count", { STAGE: "live" })).status).toBe(503);
-  });
+  test("clicks are capped for the whole site, reading no address",
+    async () => {
+      const keys: string[] = [];
+      const CLICKS = { limit: async ({ key }: { key: string }) => {
+        keys.push(key); return { success: false }; } };
+      expect((await send("/api/count", { STAGE: "preview", CLICKS }))
+        .status).toBe(429);
+      expect(keys).toEqual(["click:site"]);
+      expect((await send("/api/count", { STAGE: "live" })).status)
+        .toBe(503);
+    });
   test("a visitor whose clock is wrong can still send", async () => {
     const off = String(Date.now() + 3 * 86_400_000);
     const res = await form({ STAGE: "preview" },
