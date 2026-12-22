@@ -2,11 +2,11 @@
 // Our own social order for real, one command at a time. Every word is
 // the owner's, recorded through the app's own door. `next` moves the
 // job on and SPENDS (model, picture and video calls): it needs --spend.
-//   node --import { lockRun } from './lib/run-lock.mjs';
-import tsx tools/social-order-run.mjs status
+//   node --import tsx tools/social-order-run.mjs status
 //   node --import tsx tools/social-order-run.mjs next --spend
 //   node ... approve p1 | comment p1 "words" | script-approve p3
 //   node ... script-edit p3 <file with the edited script>
+import { lockRun } from './lib/run-lock.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
