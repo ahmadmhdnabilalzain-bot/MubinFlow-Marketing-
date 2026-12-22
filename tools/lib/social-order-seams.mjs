@@ -139,9 +139,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)), capUsd })).edit });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
-    standIns, cover: async (c, o, w) => await posterOf(motion, w,
-      await brandFor(c, o)) ?? (lay && coverIds(w.picture)
-      ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined),
+    standIns, cover: (c, o, w) => (isStory(w) || lay
+      && coverIds(w.picture) ? coverOf(c, o, w) : undefined),
     scenes: sceneDoor,
     make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
       : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))), people: !!w.design?.people,
@@ -202,6 +201,10 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // back to the writer twice, then the post stays a plain picture
   const look = (c, o, w, files) => door('social-stranger',
     'creative-director', c, o, () => stranger({ w, files }));
+  // a story's poster is drawn free; a named cover, from the screens
+  const coverOf = async (c, o, w) => await posterOf(motion, w,
+    await brandFor(c, o)) ?? (lay && coverIds(w.picture)
+    ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined);
   const coldLook = async (c, o, w) => (stranger && (isStory(w)
     || lay && DESIGNED.has(w.kind))
     ? strangerFaults(await look(c, o, w)) : []);

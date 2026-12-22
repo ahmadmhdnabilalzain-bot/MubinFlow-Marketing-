@@ -40,10 +40,10 @@ test('the creative director is given the film as words: its path, '
   assert.equal(got.routes.seatWords, 'WRITTEN DESCRIPTION of p2.mp4');
   assert.equal(got.routes.approved, true);
 });
-for (const [k, words] of [['unknown', /not in the studio catalogue/],
-  ['family', /belongs to the family "type-in-motion"/],
-  ['props', /property "size": size must be a number/],
-  ['missing', /needs `motion`/]]) {
+for (const [k, words] of [['template', /not one line on one template/],
+  ['purpose', /beat 2 has no purpose/],
+  ['figure', /holds a figure the order's facts do not/],
+  ['missing', /a motion piece is a short story film/]]) {
   test(`planted: a ${k} motion is refused in words and goes back to `
     + 'the writer before any render', () => {
     const x = got[`ref-${k}`];
@@ -59,7 +59,7 @@ test('planted: a writer that never fixes the motion gets the set '
   assert.equal(x.ok, false);
   // the reason carries its `motion:` source since the script check joined
   assert.match(x.message,
-    /cannot be made as a video: motion: the component "nope"/);
+    /cannot be made as a video: motion: a motion piece is a short story/);
   assert.deepEqual([x.repairs, x.pictures, x.renders], [2, 0, 0]);
 });
 test('planted: a post that carries motion is sent back, never rendered',

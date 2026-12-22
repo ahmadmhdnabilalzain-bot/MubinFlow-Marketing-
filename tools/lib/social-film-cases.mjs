@@ -13,9 +13,22 @@ import { standInPng } from './social-pictures.mjs';
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'film-'));
 process.env.MARKETING_ZIPS_DIR = path.join(base, 'zips');
 const AR = 'نخبز لكم كل صباح.';
-const GOOD = { family: 'type-in-motion', component: 'headline', props: {
-  text: { text: 'Bread by 3 pm.', lang: 'en' }, size: 150,
-  build: 'word', y: 0.4 } };
+const say = (purpose, words, show) => ({ purpose, words, show,
+  moves: 'The next moment arrives.' });
+const BEATS = [
+  say('hook', 'Bread by three.', { kind: 'clock', time: '14:40' }),
+  say('tension', 'Which order was it?', { kind: 'pile',
+    items: ['old list', 'notes', 'inbox'] }),
+  say('turn', 'One order sheet.', { kind: 'record', title: 'Order',
+    rows: [{ label: 'Status', value: 'In the oven' }] }),
+  say('payoff', 'Collected warm.', { kind: 'chat', who: 'Client',
+    messages: [{ side: 'them', text: 'Thank you.' }] }),
+  say('close', 'Baked every morning.', { kind: 'end' })];
+const GOOD = { story: { beats: BEATS } };
+const worded = (i, x) => ({ story: { beats: BEATS.map((b, n) => (n === i
+  ? { ...b, ...x } : b)) } });
+const SINGLE = { family: 'type-in-motion', component: 'headline',
+  props: {} };
 const piece = (kind, day, motion) => ({ kind, platform: 'instagram', day,
   picture: 'Loaves on marble in morning light',
   caption: { en: 'Bread, ready by 3 pm.', ar: AR },
@@ -86,10 +99,10 @@ const AT = '2026-12-21T08:00:00Z';
   deliveredOk: d.ok };
 }
 // 2. refusals in words, before any picture or render; one repair fixes
-for (const [name, bad] of [['unknown', { family: 'x', component: 'nope',
-  props: {} }], ['family', { family: 'picture', component: 'headline',
-  props: GOOD.props }], ['props', { ...GOOD, props: { size: 'big' } }],
-['missing', null]]) {
+for (const [name, bad] of [['template', SINGLE],
+  ['purpose', worded(1, { purpose: undefined })],
+  ['figure', worded(0, { words: '50% off today.' })],
+  ['missing', null]]) {
   const r = rig(`ref-${name}`, { writes: [piece('reel', '2026-12-25',
     bad ?? undefined)], fix: (p) => ({ ...p, motion: GOOD }) });
   const s = r.seams({ motion: motion(r) });
@@ -102,7 +115,7 @@ for (const [name, bad] of [['unknown', { family: 'x', component: 'nope',
 // 3. a writer that never fixes it: the set is refused, nothing is made
 {
   const r = rig('stuck', { writes: [piece('reel', '2026-12-25',
-    { family: 'x', component: 'nope', props: {} })] });
+    SINGLE)] });
   const set = await r.seams({ motion: motion(r) })
     .makeSet('c', 'o-stuck', 1, AT);
   out.stuck = { ok: set.ok, message: set.message,
@@ -135,8 +148,8 @@ for (const [name, bad] of [['unknown', { family: 'x', component: 'nope',
 // with the refusal in words, and the repaired motion is rendered
 {
   const r = rig('contrast', { writes: [piece('reel', '2026-12-25', GOOD)],
-    fix: (p) => ({ ...p, motion: { ...GOOD, props: { ...GOOD.props,
-      color: '#ffffff' } } }), failFirst: 1 });
+    fix: (p) => ({ ...p, motion: worded(0, { words: 'Bread at three.' }) }),
+    failFirst: 1 });
   const set = await r.seams({ motion: motion(r) })
     .makeSet('c', 'o-contrast', 1, AT);
   out.contrast = { ok: set.ok, repairs: r.log.repairs.length,

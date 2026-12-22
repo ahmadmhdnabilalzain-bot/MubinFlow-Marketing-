@@ -1,0 +1,28 @@
+Length: about 20 seconds
+Voice: none
+Beat 1, the hook (4.6 seconds)
+What happens: A client's message lands at the end of your working day and asks about the morning drive.
+On-screen text: 17:40. Your client's car insurance ends tonight.
+On-screen text: Client
+On-screen text: Is my car insured for tomorrow's school run?
+Beat 2, the tension (2.2 seconds)
+What happens: Your hand stops above your keys, because you need to know this before you reply.
+On-screen text: Did we send the renewal?
+Beat 3, the turn (4.9 seconds)
+What happens: The client's record answers at once: the renewal was flagged in November and the quote link went out in December.
+On-screen text: MubinFlow - Insurance Brokers flagged it early.
+On-screen text: Car renewal
+On-screen text: Flagged: 27 November
+On-screen text: Link sent: 14 December
+On-screen text: Cover ends: Tonight
+On-screen text: Example
+Beat 4, the payoff (4.1 seconds)
+What happens: Back in the same thread, you reply to the client with the link again, and the client starts to pay.
+On-screen text: One record. A clear answer.
+On-screen text: Client
+On-screen text: Yes. Renew tonight with this link.
+On-screen text: Paying now.
+Beat 5, the close (3.8 seconds)
+What happens: The screen settles to the dark ground, and the line stays with the MubinFlow - Insurance Brokers name.
+On-screen text: Client asked tonight. Your team started in November.
+On-screen text: (the brand's wordmark and name)

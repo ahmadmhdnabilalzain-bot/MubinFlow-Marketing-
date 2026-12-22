@@ -60,7 +60,7 @@ test('each form shows the craft in other trades, none to copy, and no '
   + 'family is named', () => {
   for (const [form, trade] of [['a post (kind post)', /dental/],
     ['a carousel (kind carousel)', /facilities/],
-    ['a reel with `motion` (kind reel)', /car wash/],
+    ['a reel with `motion` (kind reel)', /moving company/],
     ['a reel with a generated `film` (kind reel)', /florist/]]) {
     assert.match(forms(form), trade);
     assert.match(forms(form), /copy no line, subject or picture/);

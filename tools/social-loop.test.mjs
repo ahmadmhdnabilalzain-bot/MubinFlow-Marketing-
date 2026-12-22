@@ -77,5 +77,5 @@ test('the studio catalogue is never in the task: it is in the system '
   assert.ok(tasks.length > 0 && tasks[0]);
   assert.ok(!tasks[0].includes('headline: type that builds'));
   assert.ok(!tasks[0].includes('<studio-catalogue>'));
-  assert.match(tasks[0], /studio catalogue in your system text/);
+  assert.match(tasks[0], /story storyboard/);
 });

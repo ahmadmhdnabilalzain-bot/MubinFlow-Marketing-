@@ -7,9 +7,12 @@ import { C, O, orderIn } from './lib/social-lang-cases.mjs';
 import { strayArabic } from './lib/social-languages.mjs';
 
 const MIX = { static: 0, carousel: 0, motion: 1, cinematic: 0 };
-const dubbed = (p) => ({ ...p, motion: { ...p.motion, props: {
-  ...p.motion.props, text: { ...p.motion.props.text, lang: 'ar' } } } });
-const NOT_ASKED = /not a language of this order/;
+const AR = 'فريق';
+/** The piece with its first headline in Arabic. */
+const dubbed = (p) => p.motion && ({ ...p, motion: { story: { beats:
+  p.motion.story.beats.map((b, i) => (i ? b : { ...b, words: AR })) } } });
+const NOT_ASKED = /holds Arabic/;
+const inArabic = (w) => /[\u0600-\u06FF]/.test(JSON.stringify(w.motion));
 
 test('a client\'s script edit cannot bring in another language',
   async () => {
@@ -21,7 +24,7 @@ test('a client\'s script edit cannot bring in another language',
     const out = await r.ports.checkScript(C, O, p, script?.en ?? 'One');
     assert.equal(out.ok, false);
     assert.match(out.reasons.join(), NOT_ASKED);
-    assert.equal(r.written(p.id).motion.props.text.lang, 'en');
+    assert.equal(inArabic(r.written(p.id)), false);
   });
 
 test('the senior rework cannot bring in another language', async () => {
@@ -34,14 +37,11 @@ test('the senior rework cannot bring in another language', async () => {
   const [p] = await r.make(MIX);
   await r.ports.senior(C, O, p);
   assert.ok(reads >= 1);
-  assert.equal(r.written(p.id).motion.props.text.lang, 'en');
+  assert.equal(inArabic(r.written(p.id)), false);
 });
 
-const AR = 'فريق';
 const PLANTS = {
-  'motion.props.text.text': (p) => p.motion && { ...p, motion: {
-    ...p.motion, props: { ...p.motion.props,
-      text: { ...p.motion.props.text, text: AR } } } },
+  'motion.story.beats.0.words': dubbed,
   'film.shots.1.scene': (p) => p.film && { ...p, film: { ...p.film,
     shots: p.film.shots.map((s, i) => i ? { ...s, scene: AR } : s) } },
   'design.overlay.0.text': (p) => p.design && { ...p, design: {
