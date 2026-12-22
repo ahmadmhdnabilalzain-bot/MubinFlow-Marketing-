@@ -112,17 +112,21 @@ html[dir=rtl] .tr-held figcaption::after{transform-origin:right}
 .tr-held .tr-item:nth-of-type(4) figcaption{grid-row:6}
 .tr-held .tr-item:nth-of-type(5) figcaption{grid-row:7}
 .tr-held .tr-item:nth-of-type(6) figcaption{grid-row:8}
+/* leaving, the held screen's own air is all that parts the two tours: at
+most a fifth of a screen */
+.tr-held+.tr{margin-block-start:-6dvh;position:relative;z-index:1}
+.tr-held+.tr .tr-hold{padding-block-start:0}
 /* each screen's share of the held scroll */
-.n3 .tr-item:nth-of-type(1){--out:contain 30% contain 38%}
-.n3 .tr-item:nth-of-type(2){--in:contain 24% contain 38%;
---out:contain 64% contain 72%}
-.n3 .tr-item:nth-of-type(3){--in:contain 58% contain 72%}
-.n4 .tr-item:nth-of-type(1){--out:contain 22% contain 28%}
-.n4 .tr-item:nth-of-type(2){--in:contain 17% contain 28%;
---out:contain 47% contain 53%}
-.n4 .tr-item:nth-of-type(3){--in:contain 42% contain 53%;
---out:contain 72% contain 78%}
-.n4 .tr-item:nth-of-type(4){--in:contain 67% contain 78%}
+.n3 .tr-item:nth-of-type(1){--out:contain 30% contain 36%}
+.n3 .tr-item:nth-of-type(2){--in:contain 30% contain 36%;
+--out:contain 64% contain 70%}
+.n3 .tr-item:nth-of-type(3){--in:contain 64% contain 70%}
+.n4 .tr-item:nth-of-type(1){--out:contain 22% contain 27%}
+.n4 .tr-item:nth-of-type(2){--in:contain 22% contain 27%;
+--out:contain 48% contain 53%}
+.n4 .tr-item:nth-of-type(3){--in:contain 48% contain 53%;
+--out:contain 74% contain 79%}
+.n4 .tr-item:nth-of-type(4){--in:contain 74% contain 79%}
 .tr-held figcaption{animation:tr-lit linear both,tr-dim linear forwards;
 animation-timeline:--tour;animation-range:var(--in,entry 0% entry 1%),
 var(--out,exit 99% exit 100%)}

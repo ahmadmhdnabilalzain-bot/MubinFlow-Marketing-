@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { focusScreens } from './lib/site-build/pages/focus.mjs';
-import { panel, phoneFirst, whole } from './lib/site-build/pages/panel.mjs';
+import { panel, whole } from './lib/site-build/pages/panel.mjs';
 import { placed } from './lib/site-build/pages/product.mjs';
 import { stageHero } from './lib/site-build/stage.mjs';
 import { shot as tourShot } from './lib/site-build/stage-tour.mjs';
@@ -56,8 +56,10 @@ test('a screen takes its twin, and the twin is not cropped', async () => {
     'broker-home-phone': at('broker-home-phone', 1290, 983) },
   ['broker-home', 'broker-home-phone']);
   const { phone } = got['broker-home'];
-  assert.equal(phone.src, 'assets/broker-home-phone.png');
-  assert.deepEqual(phone.webp.map((v) => v.w), [645, 1290]);
+  // the twin is shown inside the crops' one margin
+  assert.equal(phone.src, 'assets/broker-home-phone-in.png');
+  assert.deepEqual(phone.webp.map((v) => v.w), [
+    Math.round(phone.w / 2), phone.w]);
   assert.equal(got['broker-home-phone'].focus, undefined);
 });
 
@@ -70,8 +72,6 @@ test('a phone takes the twin, a wide screen the desktop crop', () => {
   assert.match(html, /pp-clean pp-phone/);
   assert.match(html, /max-width:40rem\)" width="9"[^>]*srcset="p\.webp 9w"/);
   assert.doesNotMatch(html, /d\.webp/);
-  assert.match(phoneFirst(shot, '<img>'), /p\.webp/);
-  assert.equal(phoneFirst({ ...shot, phone: undefined }, '<img>'), '<img>');
 });
 
 test('further captures stand beside the sections, not on the desk', () => {
@@ -91,7 +91,7 @@ test('further captures stand beside the sections, not on the desk', () => {
   assert.deepEqual(at.scenes, [['broker-quotes'], ['client-claims']]);
 });
 
-test('the first screen hands a phone the front screen’s twin only', () => {
+test('only the front screen of the first screen is its twin', () => {
   const g = { product: { en: DESK }, live: {}, note: {}, action: {},
     screens: ['broker-home', 'client-claims'] };
   const html = stageHero([{ k: 'h1', t: 'T' }], { lang: 'en', links: ['/a'],
@@ -101,7 +101,9 @@ test('the first screen hands a phone the front screen’s twin only', () => {
   assert.match(html, /data-screen="broker-home"><picture>/);
   assert.match(html, /data-screen="client-claims"><img/);
   const css = fs.readFileSync('tools/lib/site-build/stage.css', 'utf8');
-  assert.match(css, /max-width:40rem[\s\S]*aspect-ratio:1\/1\.452/);
+  // whole, in its own shape: the stack makes room for it
+  assert.match(html, /--tall:1\.468/);
+  assert.match(css, /st-framed img\{inline-size:100%;margin:0\}/);
 });
 
 test('a narrow column reads the twin, so no card is left out', () => {

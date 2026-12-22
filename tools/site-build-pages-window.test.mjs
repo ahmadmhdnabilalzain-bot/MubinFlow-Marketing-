@@ -42,9 +42,13 @@ test('it opens into the app, not on the first product\'s desk', () => {
   const hero = heroOf(bodyOf('en'));
   assert.match(hero, /pp-hero pp-window/);
   assert.doesNotMatch(hero, /pp-desk|pp-wall/);
-  // the calendar in front, the concepts behind it
-  assert.match(hero, /pp-back[^<]*>[^>]*marketing-concepts\.png/);
-  assert.match(hero, /pp-main[^<]*>[^>]*marketing-content-calendar\.png/);
+  // two screens in the window that no section below shows again
+  const body = bodyOf('en');
+  const below = body.slice(hero.length);
+  const shown = [...hero.matchAll(/assets\/(marketing-[\w-]+)\.png/g)]
+    .map((m) => m[1]);
+  assert.equal(shown.length, 2);
+  for (const id of shown) assert.ok(!below.includes(`${id}.png`), id);
 });
 
 test('under the opening no screen is shown twice', () => {
@@ -57,7 +61,7 @@ test('under the opening no screen is shown twice', () => {
 
 test('the Arabic page shows the Arabic capture where there is one', () => {
   const { page, ctx } = setup();
-  ctx.screens['marketing-concepts-ar'] = { src: 'assets/c-ar.png', w: 16,
+  ctx.screens['marketing-dashboard-ar'] = { src: 'assets/c-ar.png', w: 16,
     h: 10 };
   assert.match(heroOf(productBody(page, 'ar', ctx, () => '/x')),
     /assets\/c-ar\.png/);

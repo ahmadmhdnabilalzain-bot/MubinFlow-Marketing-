@@ -130,14 +130,6 @@ test('the stacks rest still: motion by choice, no mirror images', () => {
   }
 });
 
-test('the concepts picture is taken as filed, so no idea is cut', () => {
-  const screen = { src: 'assets/marketing-concepts-cut.png', w: 16, h: 10 };
-  const html = stageHero([{ k: 'h1', t: 'H' }], { lang: 'en', links: ['#a'],
-    screens: { 'marketing-concepts': screen },
-    first: { groups: [{ ...group, screens: ['marketing-concepts'] }] } });
-  assert.match(html, /src="assets\/marketing-concepts\.png"/);
-});
-
 test('the depth follows a mouse only, and rests when it leaves', () => {
   const set = {};
   const on = {};

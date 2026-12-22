@@ -35,8 +35,11 @@ function opening(o, cls, stand, shots) {
 
 /** `o`: { p, lead, lang, ctx, acts, ids } */
 export function desk(o) {
+  // alone, a screen with a phone twin stands as that twin: its words read
+  const alone = (s) => (o.ids.length === 1 && s.phone && s.type
+    ? 'phone' : 'rows');
   const shots = o.ids.slice(0, DESK.length).map((id, i) => panel(
-    whole(screenIn(o.ctx, id, o.lang)),
+    whole(screenIn(o.ctx, id, o.lang), alone(screenIn(o.ctx, id, o.lang))),
     i ? `pp-front pp-${DESK[i]}` : 'pp-wall', i ? '' : o.lead[0].t,
     { eager: i === 0, crop: i === 0, sizes: SHOWN[i] }));
   return opening(o, '', 'pp-desk', shots);
