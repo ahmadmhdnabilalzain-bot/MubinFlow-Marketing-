@@ -28,8 +28,11 @@ words and the wordmark. ${s}`;
 const CRAFT = `The bar is the work of the best global technology brands:
 one idea a frame, very large type, generous empty space, a strict grid,
 the accent colour used once. The product is shown as the real screen,
-cropped to the part that proves the headline, large enough to read, never
-in a fake device. A screen starts at the crop's top and reading-start
+cropped to the few cards that prove the headline, large enough to read
+on a phone (a phone screen's crop reads best),  never
+in a fake device. It must show the very thing the frame's words name: a
+phrase about quick actions needs the quick actions in the crop. Across a
+carousel the screens start at one height, and no band stands empty. A screen starts at the crop's top and reading-start
 corner and fills its box, so give a box no wider in shape than the crop
 if a sentence must not be cut. Crop round whole cards: the exact
 edges are then set for you in the nearest empty space, and the box takes
@@ -41,7 +44,8 @@ centred-title-over-gradient, no badge, no icon row, no decoration without
 a job. A carousel is one set: one wordmark corner and size, one type
 face, a rhythm that changes from frame to frame and closes on the name.`;
 
-const screenLine = (s) => `- screen:${s.id}: ${s.shows}`;
+const screenLine = (s) => `- screen:${s.id}: ${s.shows}${s.width
+  ? ` (${s.width} x ${s.height})` : ''}`;
 
 const frameLine = (c, i) => `Frame ${i + 1}: ${JSON.stringify(c)}`;
 
@@ -52,7 +56,7 @@ export function layoutTask({ brief, kind, picture, frames, height,
   const said = faults?.length ? `\n\nYour last document was refused. Fix `
     + `exactly this:\n- ${faults.join('\n- ')}\nIt was:\n${previous}` : '';
   const shots = screens.length ? `Product screens (their pictures follow `
-    + `the photograph; 2880 x 1800, crop in fractions):\n${screens
+    + `the photograph; crop in fractions of each):\n${screens
       .map(screenLine).join('\n')}`
     : 'No product screen is filed: use the photograph or type alone.';
   return [schema(`The wordmark is drawn by the renderer.`, height,

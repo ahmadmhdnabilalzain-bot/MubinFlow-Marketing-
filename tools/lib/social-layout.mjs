@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { layoutTask } from './social-layout-brief.mjs';
+import { sizeOf } from './whole-crop.mjs';
 import { wholeScreens } from './social-layout-screens.mjs';
 import { fileTag, languagesOf } from './social-languages.mjs';
 
@@ -133,9 +134,12 @@ export async function makeLayout({ id, w, art, dir, brand, business,
   const shape = w.design.shape ?? '4:5';
   const k = { id, w, dir, brand, business, brief, shape, art: artFile,
     languages: languagesOf(brief),
-    height: HEIGHTS[shape], screens: screensOf(brand) };
+    height: HEIGHTS[shape], screens: await Promise.all(
+      screensOf(brand).map(async (s) => ({ ...s,
+        ...await sizeOf(s.file) }))) };
   const key = sha(JSON.stringify([framesOf(w.design), w.picture, shape,
-    w.design.notes, brand.colours, sha(art)]));
+    w.design.notes, brand.colours, sha(art),
+    k.screens.map((s) => sha(fs.readFileSync(s.file)))]));
   const file = path.join(dir, `${id}-layout.json`);
   const last = kept(file);
   k.standing = last?.doc;

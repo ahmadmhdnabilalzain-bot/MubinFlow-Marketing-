@@ -6,7 +6,7 @@ import { oneCard, sizeOf, wholeCrop } from './whole-crop.mjs';
 
 const ID = /^screen:(.+)$/;
 // under this share of its box, a screen is no longer the slide's subject
-const SMALL = 0.4;
+const SMALL = 0.35;
 // past this a screen reads soft (packages/social-templates doc/audit.ts
 // measures the drawn slide against 1.3)
 const SHARP = 1.28;
