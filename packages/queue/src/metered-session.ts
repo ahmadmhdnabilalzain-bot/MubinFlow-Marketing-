@@ -14,8 +14,8 @@
 // the four breakpoints the page allows; a prompt under the model's
 // minimum is simply not cached, with no error). Cost is the usage
 // fields times the price table. A 429 or 529 is data: the session
-// waits `retry-after` seconds (when given) up to twice, tells
-// `onSlowDown`, and then ends as an error in the provider's words.
+// waits at least `retry-after` seconds, longer each time, up to eight
+// times, tells `onSlowDown`, and then ends in the provider's words.
 // NOT FOUND on the pages: whether a long non-streamed request is
 // refused for its length; and the server tool type strings were read
 // from a summary of the page, so the live proof must confirm them.
@@ -145,7 +145,7 @@ export function meteredSession(c: MeteredConfig): ModelSession {
           "content-type": "application/json" }, sleep,
         everyMs: c.batch?.everyMs ?? 60_000,
         looks: c.batch?.looks ?? 1440 }, r, price,
-      body(r, marked(msgs), c.maxTokens ?? 16_000));
+      body(r, marked(msgs), c.maxTokens ?? price.maxOutput));
     }
     const usage = zero();
     let cost = 0, turns = 0;
@@ -153,7 +153,7 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       const stop = await before(c, r, turns, usage, cost);
       if (stop) return stop;
       const a = await post(http, sleep, c, key, r, body(r, marked(msgs),
-        c.maxTokens ?? 16_000));
+        c.maxTokens ?? price.maxOutput));
       if ("error" in a) return fin("error", turns, usage, cost, a.error);
       turns += 1;
       cost += tally(price, a.json.usage ?? {}, usage);
@@ -180,6 +180,16 @@ async function before(c: MeteredConfig, r: SessionRequest, turns: number,
   return null;
 }
 
+/** Times a "slow down" answer is waited out: each wait at least the
+ * provider's own and longer than the last, up to a minute; the run's
+ * time limit still ends a stuck one. */
+const SLOW_TRIES = 8;
+const LONGEST_WAIT_SEC = 60;
+
+const waitSec = (after: number, tries: number): number => Math.max(
+  Number.isFinite(after) ? after : 0,
+  Math.min(2 ** tries, LONGEST_WAIT_SEC));
+
 async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,
   c: MeteredConfig, key: string, r: SessionRequest, payload: string):
 Promise<{ json: Json } | { error: string }> {
@@ -193,10 +203,11 @@ Promise<{ json: Json } | { error: string }> {
       return { error: words(String((e as Error).message), key) };
     }
     if (x.status === 200) return { json: JSON.parse(x.body) as Json };
-    if ((x.status === 429 || x.status === 529) && tries < 2) {
+    if ((x.status === 429 || x.status === 529) && tries < SLOW_TRIES
+      && !r.signal.aborted) {
       const after = Number(x.headers["retry-after"]);
       await c.onSlowDown?.(Number.isFinite(after) ? after : undefined);
-      await sleep((Number.isFinite(after) ? after : 2 ** tries) * 1000);
+      await sleep(waitSec(after, tries) * 1000);
       continue;
     }
     if (x.status === 429 || x.status === 529) {

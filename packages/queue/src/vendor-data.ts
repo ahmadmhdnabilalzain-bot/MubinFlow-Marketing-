@@ -23,7 +23,9 @@ export function limitRowsFor(model: string, tier: string,
 }
 
 export type ModelPrice = { input: number; output: number;
-  cacheWrite5m: number; cacheRead: number };
+  cacheWrite5m: number; cacheRead: number;
+  /** The most the model writes in one reply (its own maximum). */
+  maxOutput: number };
 
 export type PriceTable = { readOn: string; maxAgeDays: number;
   models: Record<string, ModelPrice> };
