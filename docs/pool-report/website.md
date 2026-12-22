@@ -22,18 +22,18 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 462 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 469 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
-4924 sources, 27638 KB.
+4930 sources, 27661 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 277 KB |
-| craft | 1732 | 11024 KB |
+| rules | 32 | 278 KB |
+| craft | 1733 | 11029 KB |
 | taste | 94 | 297 KB |
-| studies | 2763 | 14351 KB |
+| studies | 2768 | 14369 KB |
 | review-bar | 242 | 1289 KB |
 | order-steps | 61 | 400 KB |
 
@@ -46,8 +46,8 @@ Ingest journal: 462 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## Common knowledge copied into it
 
-1781 sources (10601 KB) are common to every service and copied into this one;
-2385 (12458 KB) are shared with some services; 758 (4579 KB) are this
+1783 sources (10613 KB) are common to every service and copied into this one;
+2389 (12468 KB) are shared with some services; 758 (4579 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 467 KB | 119425 |
-| review | 287 KB | 73468 |
-| plan | 252 KB | 64385 |
-| study | 605 KB | 154804 |
-| all | 244 KB | 62468 |
+| make | 467 KB | 119443 |
+| review | 287 KB | 73461 |
+| plan | 251 KB | 64377 |
+| study | 605 KB | 154951 |
+| all | 244 KB | 62461 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 386293 | 96573 |
+| stable door prefix (cached) | 386265 | 96566 |
 | pack list after it | 462 | 116 |
 
 By size, 93.4 per cent of a call is the stable prefix, which a warm call reads

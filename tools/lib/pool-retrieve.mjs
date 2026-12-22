@@ -187,8 +187,8 @@ export function retrieve(o) {
     s: fileScore(f, q, own, kind, wt, root) }))
     .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 24);
   const need = q.terms.length > 2 ? 2 : 1;
-  const all = ranked.flatMap(({ f, s }) => passagesOf(fs.readFileSync(
-    path.join(root, f.path), "utf8")).map((p) => scorePassage(p, f, s, q,
+  const all = ranked.flatMap(({ f, s }) => passagesOf(
+    pageOf(root, f.path)).map((p) => scorePassage(p, f, s, q,
     need, wt, bonusOf(f, own, kind)))).filter(Boolean)
     .sort((a, b) => b.score - a.score);
   // the floor judges what the task's words found, not where the file sits
@@ -196,6 +196,13 @@ export function retrieve(o) {
   return pick(all.filter((p) => p.ev >= floor), o.limit ?? 12,
     o.maxChars ?? 24000, ranked.slice(0, 6).map((x) => x.f.path));
 }
+
+/** A page the index lists and the disk lacks reads as empty: the work
+ * goes on, and the action's gap says what is missing (4zo). */
+const pageOf = (root, file) => {
+  const p = path.join(root, file);
+  return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
+};
 
 function scorePassage(p, f, base, q, need, wt, bonus) {
   const lo = p.text.toLowerCase();

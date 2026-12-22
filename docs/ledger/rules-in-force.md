@@ -1993,3 +1993,17 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4zi: the seat that writes a picture or film prompt is handed the photography
   and realism knowledge of the packs, by code; a picture whose people look
   generated is refused before the client sees it.
+- 4zj: that is the bar for people in pictures and films. The judge compares a
+  picture of a person with that bar, and one that looks made does not reach the
+  client.
+- 4zk: a person is made by steps in code: cast, plain reference views accepted,
+  kept on file, then scenes and films made from them by the written guides. A
+  scene of a person with no accepted person on file is refused.
+- 4zl: no agent of the app makes or judges work on its own guess where the pool
+  holds a guide: the guide for that work is handed over by code, the call is
+  refused without it, and the work says which guide it followed.
+- 4zm: "I don't mind if you use Muse 2 as well, and even Flux 3.1 for images ...
+  why I said Nano Banana first, because especially with images related to
+  websites, Nano Banana 3 generates the images in...
+- 4zn: knowledge is handed over by the action in hand, whatever the service
+  ordered.

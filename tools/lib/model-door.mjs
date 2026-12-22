@@ -17,6 +17,7 @@ import { open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { retrieve, passageBlock } from "./pool-retrieve.mjs";
+import { isLean, leanRules } from "./rule-binding.mjs";
 import { forCall } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
 
@@ -273,11 +274,18 @@ export function assemble(role, root = REPO, opts = {}) {
   // for every agent, in the registry's order), then the order's brief
   // (the same for every agent on the order); the agent's own pack list
   // comes last (LEDGER 4sk, W-T6).
-  const prefix = ["## Rules that bind you on every call", "",
-    ...files.flatMap((f) => [`### ${f.path}`, f.text, ""]),
-    ...mods.filter((x) => x.text && !x.dup).flatMap((x) => [
-      `### ${x.m.id}`, x.text, ""]), poolNotice(services, root), "",
-  ].join("\n");
+  const act = actionsOf(opts, root);
+  // a film or picture maker is sent the rules that bind its action; the
+  // reviewer and everything else get all of them (4zn)
+  const lean = opts.stepKind !== "review" && isLean(act.ids, root);
+  const blocks = [...files.map((f) => [f.path, f.text]),
+    ...mods.filter((x) => x.text && !x.dup).map((x) => [x.m.id, x.text])];
+  const notice = poolNotice(services, root);
+  const prefix = lean ? leanRules(blocks, act.ids, opts.actionText
+    ?? opts.query ?? "", root)
+    : ["## Rules that bind you on every call", "",
+      ...blocks.flatMap(([name, body]) => [`### ${name}`, body, ""]),
+      notice, ""].join("\n");
   // the order's brief comes after the role's own words (stable first:
   // the service's pool, the role, the order, the message; W-CACHE)
   const order = brief?.text ?? "";
@@ -285,12 +293,11 @@ export function assemble(role, root = REPO, opts = {}) {
   // prefix stays one cacheable block (4tz); their ids go on the record
   // the guides of the call's actions (4zn); retrieval by words is only
   // an addition, and never repeats a file the guides already carry
-  const act = actionsOf(opts, root);
   const had = new Set((act.record.opened ?? []).map((x) => x.file));
-  const passages = opts.query ? retrieve({ services, role: agent,
+  const passages = opts.query && !lean ? retrieve({ services, role: agent,
     kind: opts.stepKind, query: opts.query, root })
     .filter((p) => !had.has(p.path)) : [];
-  pool.guides = act.record;
+  pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
   // the system text (prefix, the call's own system, this tail) must be
@@ -314,7 +321,7 @@ function actionsOf(opts, root) {
   // a planted test repository with no action list declares nothing
   if (opts.filling || (!opts.actions?.length
     && !fs.existsSync(path.join(root, "org", "actions.json")))) {
-    return { block: "", gaps: [], record: {} };
+    return { ids: [], block: "", gaps: [], record: {} };
   }
   return forCall({ declared: opts.actions, kind: opts.kind,
     text: opts.actionText ?? opts.query ?? "", model: opts.renderModel,

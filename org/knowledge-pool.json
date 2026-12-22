@@ -657,31 +657,31 @@
   },
   "social-content/craft": {
    "files": 1605,
-   "bytes": 10548791
+   "bytes": 10548783
   },
   "social-campaigns/craft": {
    "files": 1691,
-   "bytes": 11147654
+   "bytes": 11147646
   },
   "website/craft": {
    "files": 1733,
-   "bytes": 11293272
+   "bytes": 11293264
   },
   "logo-and-identity/craft": {
    "files": 907,
-   "bytes": 6179944
+   "bytes": 6179936
   },
   "seo-geo/craft": {
    "files": 952,
-   "bytes": 6619051
+   "bytes": 6619043
   },
   "ugc-photo-video/craft": {
    "files": 1501,
-   "bytes": 10184604
+   "bytes": 10184596
   },
   "website/rules": {
    "files": 32,
-   "bytes": 284142
+   "bytes": 284256
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -693,7 +693,7 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 261870
+   "bytes": 261984
   },
   "seo-geo/rules": {
    "files": 26,
@@ -701,7 +701,7 @@
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227046
+   "bytes": 227160
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 239094
+   "bytes": 239208
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 203302
+   "bytes": 203416
   },
   "website/taste": {
    "files": 94,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "152cc77dcb4cd1d6",
+   "cd734edf646ca6c2",
    "rules",
-   254066
+   257019
   ],
   "docs": {
    "benchmarks": {
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "6fe23da4373c97ea",
+     "42f78be838f75725",
      "order-steps",
      13679
     ]
@@ -11913,9 +11913,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "2f118298f3a10544",
+    "b5304dbbafca4349",
     "rules",
-    6512
+    6626
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -32673,9 +32673,9 @@
     "photographed-people.md": [
      "People who read as photographed",
      "Verified: 2026-12-22",
-     "037b2360d22b96d3",
+     "5d100c4c66e57433",
      "craft",
-     4001
+     3993
     ],
     "preflight.md": [
      "Pre-flight checklist",

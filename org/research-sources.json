@@ -6,17 +6,20 @@
  ],
  "families": {
   "picture": [
-   "https://ai.google.dev/gemini-api/docs/image-generation",
+   {"join": ["https://docs.cloud.google.com/vertex-ai/generative-ai/docs/i",
+    "mage/img-gen-prompt-guide"]},
    "https://deepmind.google/models/gemini-image/prompt-guide/"
   ],
   "film": [
-   "https://ai.google.dev/gemini-api/docs/video",
+   {"join": ["https://docs.cloud.google.com/vertex-ai/generative-ai/docs/v",
+    "ideo/video-gen-prompt-guide"]},
    "https://deepmind.google/models/veo/prompt-guide/"
   ],
   "sound": [
    {"join": ["https://elevenlabs.io/docs/overview/capabilities/text-to-speech/",
     "best-practices"]},
-   "https://ai.google.dev/gemini-api/docs/speech-generation"
+   "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+   "https://docs.cloud.google.com/text-to-speech/docs/ssml"
   ],
   "words": [
    "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",

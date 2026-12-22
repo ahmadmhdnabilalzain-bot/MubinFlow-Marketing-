@@ -3420,6 +3420,14 @@
  ],
  "leftOut": [
   {
+   "match": "org/rule-actions.json",
+   "why": "which rule blocks bind which action"
+  },
+  {
+   "match": "org/binding-lines.json",
+   "why": "a copy of lines of pool files, checked by test"
+  },
+  {
    "match": "org/actions.json",
    "why": "the map of actions to guides, read by the door (4zn)"
   },

@@ -7,7 +7,8 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { actionMap, ROOT } from "./actions.mjs";
-import { asFiller, keep, readGaps, readPage, sourcesFor, stored, WRITER }
+import { asFiller, keep, noRules,
+  readGaps, readPage, sourcesFor, stored, WRITER }
   from "./action-gaps.mjs";
 
 const DAY = 24 * 3600 * 1000;
@@ -66,8 +67,8 @@ async function one(id, o) {
   if (got.verdict === "accept") {
     fs.mkdirSync(path.join(o.dir, "accepted"), { recursive: true });
     fs.writeFileSync(path.join(o.dir, "accepted", `${id}.md`),
-      `${got.guide}\n\nChecked against: ${page.url}\n`);
-    if (o.ingest) intoPool(id, got.guide, o.root);
+      `${noRules(got.guide)}\n\nChecked against: ${page.url}\n`);
+    if (o.ingest) intoPool(id, noRules(got.guide), o.root);
   }
   keep(o.dir, { action: id, audit: got.verdict, why: got.why,
     second: page.url });
