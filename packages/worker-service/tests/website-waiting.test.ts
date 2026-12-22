@@ -26,8 +26,8 @@ function rig(state: () => OrderState, more: Partial<WebsiteOrderPorts>) {
         acquireRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;
   const row = JOBS.find((j) => j.id === "website-order")!;
-  const tick = () => orderJobs(e, row, "c",
-    new Date(t += 86_400_000).toISOString(), "Asia/Dubai");
+  const tick = (ms = 86_400_000) => orderJobs(e, row, "c",
+    new Date(t += ms).toISOString(), "Asia/Dubai");
   const record = () => rec.get<{ step: string; waiting?: { who: string;
     why: string } }>("website-order", "c/o1");
   return { tick, rec, record };
@@ -64,6 +64,18 @@ describe("a made picture step", () => {
     const r = rig(held, {});
     await r.tick();
     expect((await r.record())?.waiting?.who).toBe("team");
+  });
+});
+
+describe("a run that waits for its next try", () => {
+  it("keeps who it waits for between the tries", async () => {
+    const r = rig(() => ({ step: "website-copy-final" }), {
+      run: async () => ({ ok: false, code: "not-connected",
+        message: "held (4ua)" }) });
+    await r.tick();
+    expect((await r.record())?.waiting?.who).toBe("owner");
+    await r.tick(1_000);
+    expect((await r.record())?.waiting?.who).toBe("owner");
   });
 });
 

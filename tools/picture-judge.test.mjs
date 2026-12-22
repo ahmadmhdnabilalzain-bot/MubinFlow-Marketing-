@@ -10,7 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { judgingHeld } from './lib/judging-hold.mjs';
 import {
-  approvedFor, judgeStep, signRecord, versionOf, withApproval,
+  approvedFor, heldWhy, judgeStep, reviewOf, signRecord, versionOf,
+  withApproval,
 } from './lib/picture-judge.mjs';
 import { approvalProblems, selfSignProblems } from './lib/step-loop.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
@@ -84,3 +85,34 @@ test('the signature is the director\'s: never the maker or the client',
     assert.match(by(o).join(), /no approval by creative-director/);
     assert.deepEqual(by(withApproval(o, STEP, '2026-12-22')), []);
   });
+
+test('the review hold (4ua) holds the judge as the judging hold does',
+  () => {
+    const on = { reviewHold: { held: true } };
+    const off = { reviewHold: { held: false } };
+    assert.match(heldWhy(false, on), /review step is held .*4ua/);
+    assert.match(heldWhy(true, off), /judging is held .*4oj/);
+    assert.match(heldWhy(true, on), /4oj.*4ua/);
+    assert.equal(heldWhy(false, off), null);
+  });
+
+test('the seat is asked for a review, with the signed concept', async () => {
+  const { file, o, made } = order();
+  const doc = path.join(path.dirname(file), 'concept.json');
+  fs.writeFileSync(doc, JSON.stringify({ body: { landingConcepts: [
+    { id: 'c-1', name: 'Quiet harbour' }] } }));
+  o.records.unshift({ artifact: 'website-concept', files: [doc] });
+  fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+  let asked;
+  const ask = async (a) => {
+    asked = a;
+    return { text: 'VERDICT: changes-asked', model: 'claude-opus-5-6' };
+  };
+  await reviewOf(o, STEP, made, file, { jobNumber: 'J-1', deps: { ask } });
+  assert.equal(asked.step, 'review');
+  assert.match(asked.task, /Quiet harbour/);
+  // an answer without the version line is not paid for a second time
+  asked = null;
+  await reviewOf(o, STEP, made, file, { jobNumber: 'J-1', deps: { ask } });
+  assert.equal(asked, null);
+});

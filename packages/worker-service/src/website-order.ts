@@ -97,7 +97,6 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         state: "waiting-client" });
       return;
     }
-    delete rec.waiting;
     if (st.documents !== undefined) await tellDocuments(e, client, order,
       st.documents, at);
     await e.records.put(k.record, rk, rec);
@@ -105,6 +104,9 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     let why: string | undefined;
     const ran = await runSlot(e, row, client, `${order}:${st.step}`,
       `${k.record}:${order}`, at, zone, async () => {
+        // it works only now: between two tries it still waits (4ua, 4oj)
+        delete rec.waiting;
+        await e.records.put(k.record, rk, rec);
         const r = await guarded(e, k, client, order, st.step, at);
         if (!r.ok) why = r.message;
         return r;
