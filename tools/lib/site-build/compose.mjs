@@ -16,6 +16,7 @@ import { NEEDS_FILE } from './pages/needs.mjs';
 import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
 import { esc } from './html.mjs';
+import { keepNames } from './names.mjs';
 
 /** Every (page, language) with its file name. */
 export const targets = (plan) => plan.pages.flatMap((page) =>
@@ -36,7 +37,7 @@ async function writeOne(t, ctx, check) {
       ...(ctx.catalogueFile
         ? { catalogueFile: ctx.catalogueFile } : {}) });
   if (!built.ok) return built.faults;
-  const bound = bindForms(built.html).html;
+  const bound = bindForms(keepNames(built.html, ctx.names ?? [])).html;
   const faults = assembledFaults(bound, ctx.out, undefined, runtime);
   fs.mkdirSync(path.join(ctx.out, path.dirname(t.file)), { recursive: true });
   fs.writeFileSync(path.join(ctx.out, t.file), `${rootUrls(bound)}\n`);
