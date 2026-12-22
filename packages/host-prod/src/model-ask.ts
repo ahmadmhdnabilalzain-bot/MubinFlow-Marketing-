@@ -8,6 +8,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Ask } from "./search-doors";
 
+// what a door's seat makes, by the service it files under (4zn)
+const ACTIONS: Record<string, string[]> = {
+  "seo-geo": ["keyword-research", "article-answer"], ads: ["ad-copy"] };
+
 type Env = Record<string, string | undefined>;
 export const REPO = path.resolve(import.meta.dirname, "../../..");
 
@@ -62,7 +66,8 @@ Promise<Ask | null> {
   // (4ts) it stops at the draft and throws, so nothing is final
   return async ({ role, system, task }) => {
     const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
-      service: o.service, task: `${system}\n\n${task}` }, (q) =>
+      service: o.service, actions: ACTIONS[o.service] ?? ["ad-copy"],
+      task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
           system: q.system as string, task: q.task as string })));
@@ -78,7 +83,7 @@ Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
   const { u, c, root, job } = m;
-  return async ({ role, system, task }) => (await u.withUsage({ job,
-    step: role, role, root }, () => c.claudeAsk({
+  return async ({ role, system, task }) => (await u.withUsage({
+    job, step: role, role, root }, () => c.claudeAsk({
     model: "claude-sonnet-5-6", system, task }))).text;
 }

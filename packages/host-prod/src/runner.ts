@@ -9,6 +9,7 @@ import type { ProdHost } from "./build";
 import { idFrom, logError } from "./error-log";
 import { hostId } from "./host-id";
 import { pause } from "./pause";
+import { stepRan } from "./stopped";
 import { claim, finish, slotOf, sweep } from "./runner-lease";
 import { runnerSteps, type RunnerStep, type RunnerWiring }
   from "./runner-steps";
@@ -28,12 +29,14 @@ export async function runnerTick(h: ProdHost, steps: RunnerStep[],
     try {
       await s.run();
       await finish(h.db, s.id, slot, owner, h.time.iso(), "done");
+      await stepRan(h, s.id).catch(() => undefined);
       out.push({ step: s.id, ran: true });
     } catch (x) {
       logError(x, { correlationId: idFrom(s.id, String(slot)),
         step: s.id, owner, ts: h.time.iso() });
       const error = String((x as Error)?.message ?? x).slice(0, 300);
       await finish(h.db, s.id, slot, owner, h.time.iso(), `failed: ${error}`);
+      await stepRan(h, s.id, error).catch(() => undefined);
       out.push({ step: s.id, ran: true, error });
     }
   }
@@ -48,10 +51,13 @@ export async function serveRunner(h: ProdHost, signal: AbortSignal,
   const owner = o.id ?? hostId("runner");
   const steps = runnerSteps(h, o.wiring, owner);
   while (!signal.aborted) {
+    const from = Date.now();
     const r = await runnerTick(h, steps, owner).catch((x) => {
       o.log?.(`runner: ${String(x)}`); return [];
     });
     for (const s of r) if (s.error) o.log?.(`runner ${s.step}: ${s.error}`);
-    await pause(o.tickMs ?? 60_000, signal);
+    // ticks keep their pace: a long one does not push the next one back
+    await pause(Math.max(0, (o.tickMs ?? 60_000) - (Date.now() - from)),
+      signal);
   }
 }

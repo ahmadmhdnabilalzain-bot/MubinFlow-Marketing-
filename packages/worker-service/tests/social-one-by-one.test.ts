@@ -1,7 +1,7 @@
 // LEDGER 4wr: in the owner's social test order pieces are made one at a
 // time; the next is not made until the owner approves or comments, and
 // the comments feed it. Nothing is approved by silence.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { openSocialOrder } from "../src/social-order-store";
 import { memoryRecords } from "../src/records";
 import {
@@ -179,7 +179,8 @@ describe("a comment on a made video (4xa)", () => {
 });
 
 describe("a change that cannot be made", () => {
-  it("keeps the comment, tries three times, then says so", async () => {
+  it("keeps the comment, says so, and tries again ever more slowly",
+    async () => {
     const r = rig();
     let tries = 0;
     r.ports.revise = async () => {
@@ -194,8 +195,23 @@ describe("a change that cannot be made", () => {
     }
     expect((await r.pieces())[0]).toMatchObject({ status: "revising",
       request: "another view" });
-    expect(tries).toBe(3);
+    // three tries, then one each after 1 hour, 4 hours and a day; from
+    // there it spends nothing more until the code or the client's answer
+    // has changed (4qp: it waits for nobody)
+    expect(tries).toBe(6);
     expect((await r.msgs()).some((m) => m.key.includes("delay/"))).toBe(
       true);
+    for (let i = 0; i < 14; i++) {
+      await r.tick();
+      r.hours(24);
+    }
+    expect(tries).toBe(6);
+    vi.stubEnv("MARKETING_VERSION", "v2");
+    for (let i = 0; i < 8; i++) {
+      await r.tick();
+      r.hours(24);
+    }
+    vi.unstubAllEnvs();
+    expect(tries).toBe(7);
   });
 });

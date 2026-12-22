@@ -21,7 +21,10 @@ import { marketingLaunchProblems } from "./job-launch-gate";
 /** What the job functions need: the Store and the time. */
 export type MarketingJobEnv = { store: MarketingStore; now: () => string;
   /** The pictures filed per floor reference (LEDGER 4nt). */
-  evidence?: MarketingVisualEvidence };
+  evidence?: MarketingVisualEvidence;
+  /** The fingerprint of what stands now for a website job, where the
+   * host holds the build; undefined: nothing here to compare with. */
+  stands?: (client: string, job: string) => Promise<string | undefined> };
 type Env = MarketingJobEnv;
 type By = MarketingJobBy;
 type Key = MarketingStepKey;
@@ -73,7 +76,7 @@ async function lastEvent(ops: MarketingStoreOps, client: string,
 /** Writes the next event of a job: after the last one, not before it
  * in time, and never after the job is closed. */
 async function appendIn(ops: MarketingStoreOps, now: () => string,
-  e: Event): A<{ event: MarketingJobEvent }> {
+  e: Event, stands?: string): A<{ event: MarketingJobEvent }> {
   const job = await ops.get(e.client, "job", e.job);
   if (!job.ok) return marketingRefuse("no-job", "no such job");
   const l = await lastEvent(ops, e.client, e.job);
@@ -83,7 +86,8 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   }
   if (e.kind === "closed" && job.record.kind === "website"
     && !e.silence) {
-    const p = await marketingLaunchProblems(ops, e.client, e.job);
+    const p = await marketingLaunchProblems(ops, e.client, e.job,
+      { stands });
     if (p.length) return marketingRefuse("not-live", p.join("; "));
   }
   const at = now();
@@ -135,8 +139,9 @@ export function marketingOpenJob(env: Env, i: OpenIn):
 /** Writes one event to a job's history. */
 export function marketingLogEvent(env: Env, e: Event):
   A<{ event: MarketingJobEvent }> {
-  return env.store.transaction(e.client,
-    (tx) => appendIn(tx, env.now, e));
+  return env.store.transaction(e.client, async (tx) => appendIn(tx,
+    env.now, e, e.kind === "closed"
+      ? await env.stands?.(e.client, e.job) : undefined));
 }
 
 /** Writes one record and its event together. */
@@ -296,7 +301,8 @@ export function marketingCloseStep(env: Env, k: Key, by: By,
       return { refuse: "a blocking point is open" };
     }
     if (k.artifact === "website-launch" && verdict === "approved") {
-      const p = await marketingLaunchProblems(tx, k.client, k.job);
+      const p = await marketingLaunchProblems(tx, k.client, k.job,
+        { stands: await env.stands?.(k.client, k.job) });
       if (p.length) return { refuse: `not live: ${p.join("; ")}` };
     }
     return { next: { ...r, done: true, verdict, finished: env.now() },

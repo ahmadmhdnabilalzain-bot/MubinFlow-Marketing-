@@ -7,6 +7,9 @@ import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:strategy'];
+
 const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + '"doubt"|"consult","reasons":["..."],"consult":{"seat":"<id>",'
   + '"question":"..."}}. "consult" is only for verdict consult.';
@@ -50,7 +53,8 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     // pictures ride in the message, after the cached system text
     const files = isVisual(i.artifact) ? await look?.(i.artifact, i) : [];
     if (isVisual(i.artifact)) assertSees(files, `${i.seat} on ${i.artifact}`);
-    const r = await ask({ model, system: `You are the ${i.seat} of a `
+    const r = await ask({ actions: ACTIONS,
+      model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
     ...(files.length ? { files } : {}) });
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {

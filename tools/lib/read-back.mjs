@@ -20,6 +20,9 @@ import {
   amendmentCount, missingFacts, requiredFacts,
 } from './read-back-facts.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['client-message'];
+
 const NAMES = listOf(JSON.parse(fs.readFileSync(new URL(
   '../../org/product-names.json', import.meta.url), 'utf8')));
 
@@ -190,7 +193,8 @@ export async function readBack(order, deps) {
     return { problems: ['only an order on a signed intake has a read-back'] };
   }
   const { system, task } = taskOf(order);
-  const got = parse((await deps.ask({ seat: READ_BACK_SEAT, system,
+  const got = parse((await deps.ask({ actions: ACTIONS,
+    seat: READ_BACK_SEAT, system,
     task })).text);
   if (!got?.summary || !got.facts) {
     return { problems: ['the read-back seat did not answer in the shape '

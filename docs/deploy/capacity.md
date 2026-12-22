@@ -35,9 +35,12 @@ busy). One run each: read them as sizes, not as guarantees.
 - What was measured adds up to about 2.3 to 2.9 GB at once (app,
   LanguageTool, one CAMeL check). With the items not measured, do not
   plan under 4 GB; that figure is an estimate, to be checked on the image.
-- A CAMeL check is started synchronously: the process that runs it,
-  `/health` included if it is the host, answers nothing until it ends. Probes
-  need a time limit and failure count that allow for it.
+- A CAMeL check runs beside the process, one at a time unless
+  `ARABIC_CAMEL_AT_ONCE` says more; each running one adds its memory.
+  `/health` answers meanwhile
+  (`docs/verification/health-while-checking.txt`).
+- The image runs as the user `node` (uid 1000): a disk mounted for the
+  run folders must be writable by it.
 - On the stop signal the host finishes the running step first: between a
   second and 48 s here with a slow stand-in; real steps take minutes. The
   platform's stop grace period (Docker's default is 10 s) must cover the

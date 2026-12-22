@@ -18,6 +18,9 @@ import { measureLibsProblem } from './genfilm-needs.mjs';
 import { finishPorts } from './social-genfilm-finish-ports.mjs';
 import { readUsage, jobDir, withUsage, gatedHttp } from './usage.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['film-shot', 'talking-person', 'voice-over', 'music-sound'];
+
 const here = new URL('../../', import.meta.url);
 const mod = (rel) => import(new URL(rel, here).href);
 export const CHECKLIST = ['docs/standards/ui-bans.md',
@@ -142,7 +145,8 @@ export async function genFilmPorts(o) {
       step: `social-film-${c.step}`, role: 'media-generation',
       service: 'social-content', root: o.jobsRoot },
     () => claudeAsk(c)));
-    const r = await generateWith({ id: `${o.job}:${kind}`, kind,
+    const r = await generateWith({ actions: ACTIONS,
+      id: `${o.job}:${kind}`, kind,
       service: 'social', madeBy: 'gateway', ...more,
       task: 'Write the full prompt '
         + `of one ${kind}. Answer with the prompt only.\n\n${prompt}` },

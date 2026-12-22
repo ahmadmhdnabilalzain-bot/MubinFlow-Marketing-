@@ -31,6 +31,9 @@ import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import { judgeCd, readBrief, readPiece } from './lib/cd-judge.mjs';
 import { orderAsk } from './lib/order-context.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:caption', 'judge:carousel'];
+
 // the service the pool prefix of these judge calls names (4vc)
 const SERVICE = 'social-content';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -88,7 +91,8 @@ async function once(a, i, seat, claudeAsk) {
   const { buildSystem } = await import('./media-review.mjs');
   const order = panel(a, shuffler(a.seed === undefined ? undefined
     : Number(a.seed) + i));
-  const r = await withUsage({ job: a.job, step: 'floor-social',
+  const r = await withUsage({ actions: ACTIONS,
+    job: a.job, step: 'floor-social',
     role: 'creative-director', service: SERVICE }, () => claudeAsk({
     model: seat, system: buildSystem('creative-director').text,
     task: taskOf(order), files: order.flatMap((e) => e.files) }));
@@ -119,7 +123,8 @@ export async function main(argv) {
   const { buildSystem } = await import('./media-review.mjs');
   const fit = await pictureFit({ business: a.business, copy: a.copy,
     files: a.ours, copies: a.copy,
-    ask: async (task, f) => (await withUsage({ job: a.job,
+    ask: async (task, f) => (await withUsage({ actions: ACTIONS,
+      job: a.job,
       step: 'picture-fit', role: 'creative-director',
       service: SERVICE }, () => claudeAsk({
       model: seat, system: buildSystem('creative-director').text, task,
@@ -142,7 +147,8 @@ export async function main(argv) {
   const cd = await judgeCd({ kind: a.kind, lang: a.lang, judge: seat,
     piece: readPiece(a.piece), brief: readBrief(a.brief),
     runs: Number(a.runs ?? 1), files: stillFiles(a.ours).files,
-    ask: async (task, files) => (await withUsage({ job: a.job,
+    ask: async (task, files) => (await withUsage({ actions: ACTIONS,
+      job: a.job,
       step: 'cd-judge', role: 'creative-director',
       service: SERVICE }, () => claudeAsk({
       model: seat, system: buildSystem('creative-director').text, task,

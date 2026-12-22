@@ -16,6 +16,15 @@ import { targets } from './compose.mjs';
 import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = [
+  'page-layout',
+  'web-copy',
+  'headline-hook',
+  'colour-type',
+  'diagram-icon',
+];
+
 const ROLE = 'web-developer';
 /** The pictures the built pages still ask for, beside the build. */
 export const SHOTS = 'shot-list.json';
@@ -93,7 +102,8 @@ export function loopAsk(ctx, deps) {
         files: c.step === 'draft' ? [...(c.files ?? []), ...files]
           : c.files, system: `${SYSTEM}\n\n${c.system}` }));
     };
-    return generateWith({ id: `${ctx.jobNumber}:website-build:${unit}`,
+    return generateWith({ actions: ACTIONS,
+      id: `${ctx.jobNumber}:website-build:${unit}`,
       kind: 'website', service: 'website', task, visual: false }, asked,
     { config: deps.loop });
   };

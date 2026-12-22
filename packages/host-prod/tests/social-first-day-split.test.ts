@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  fileRecords, JOBS, socialOrderJobs, SPLIT, type SocialPiece,
+  JOBS, socialOrderJobs, SPLIT, type SocialPiece,
   type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
@@ -78,7 +78,7 @@ describe("the first day and the video split reach the job", () => {
     const w = await world({ pay: true });
     await writeSocialForm(pgRecords(w.h.db, w.h.time.iso), CLIENT,
       w.order, { ...FORM, videoSplit: { motion: 6, cinematic: 10 } });
-    await fileRecords(path.join(FOLDER, "service")).put(SPLIT,
+    await pgRecords(w.h.db, w.h.time.iso).put(SPLIT,
       `${CLIENT}/${w.order}`, { motion: 2, cinematic: 14 });
     const f = await socialBookPorts(w.h).facts(CLIENT, w.order);
     expect(f.perPeriod).toMatchObject({ motion: 2, cinematic: 14 });

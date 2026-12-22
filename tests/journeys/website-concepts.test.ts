@@ -20,7 +20,7 @@ import {
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { queuedMessages }
   from "../../packages/worker-service/src/client-messages";
-import { ARABIC, LANGS, signedPaid, type Lang } from "./kit";
+import { ARABIC, isHeldLine, LANGS, signedPaid, type Lang } from "./kit";
 import { confirmBrief, SECRET, signUp, world } from "./world";
 
 describe.each(LANGS)("website concepts after payment (%s)", (lang: Lang) => {
@@ -84,11 +84,13 @@ describe.each(LANGS)("website concepts after payment (%s)", (lang: Lang) => {
     for (const m of said) {
       expect(m[lang].length).toBeGreaterThan(5);
       if (lang === "en") expect(m.en).not.toMatch(ARABIC);
-      else if (marketingClientArabicShown("order")) {
+      // the app's own rule: a held line (4wa) is English even in a
+      // gated group
+      else if (marketingClientArabicShown("order") && !isHeldLine(m.en)) {
         expect(m.ar).toMatch(ARABIC);
       } else {
         // the true current behaviour, named as the gap WEB-AR: the
-        // English stands in until the `order` group passes the gate
+        // English stands in until the group or the line passes
         expect(m.ar).toBe(m.en);
         expect(m.ar).not.toMatch(ARABIC);
       }

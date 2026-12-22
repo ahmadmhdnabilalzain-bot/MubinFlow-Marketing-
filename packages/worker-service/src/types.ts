@@ -36,6 +36,9 @@ export interface ServiceHost {
   /** The clients whose agent runs are still in the queue, which a tick
    * leaves alone until they end; absent when the host cannot say. */
   busy?(): Promise<string[]>;
+  /** Told each turn whether a client's work could be read: why not,
+   * or null. A client never read is never walked, so it is alerted. */
+  unreadable?(client: string, why: string | null): Promise<void>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<
@@ -44,10 +47,11 @@ export interface ServiceHost {
 
 /** The result of a job that came by the clock. */
 export type JobResult =
-  | { ok: true; note?: string }
-  | { ok: false; code: "not-connected" | "failed"; message: string;
-    /** Given up to our team: both pictures and what is still asked. */
-    team?: { pictures: string[]; points: string[] } };
+  | { ok: true; note?: string;
+    /** The step was made without a picture, every one being refused:
+     * the client is told once. */
+    composed?: true }
+  | { ok: false; code: "not-connected" | "failed"; message: string };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform
@@ -83,6 +87,15 @@ export interface JobPorts {
    * the job has none. Absent: no job has one. */
   alternativeRoute?(client: string, job: string, slot: string):
   Promise<JobResult | null>;
+  /** The operations mail: a record of a stop, never a question that
+   * holds an order; absent: the stop is only recorded. */
+  /** Reads the client's comments where no social order is joined. */
+  comments?: import("./social-order-types").SocialOrderPorts["comments"];
+  /** What the client has said so far, as one short mark: it changes
+   * when they answer. Absent: only new code counts as a change. */
+  clientAnswered?(client: string): Promise<string>;
+  tellOperations?(a: { id: string; subject: string; text: string }):
+  Promise<void>;
   /** The website orders of a client; absent: none are run. */
   websiteOrders?: WebsiteOrderPorts;
   /** The logo orders of a client (logo-ports.ts); absent: none. */
@@ -138,7 +151,7 @@ export type OrderState = {
  * is made over the flow's own functions (tools/lib); tests stand in. */
 export interface WebsiteOrderPorts {
   /** The creative director's judge of a made picture step (4kp);
-   * absent: such a step waits for our team. */
+   * absent: such a step waits until one is connected. */
   judge?(client: string, order: string, step: string):
   Promise<JobResult>;
   orders(client: string): Promise<string[]>;

@@ -147,3 +147,60 @@ two approval lines, lines listed by w-comments and w-positioning.
   pictures priced as small): corrected by a dated row. All figures are
   estimates from price pages; the provider's bill is the exact one.
 - Independent reviews started for w-pool-use and w-real-people.
+
+## 22 December, 22:15Z
+
+- p3 script "Some Alarms Should Stay Hers": 30 s, 8 shots, one woman, an
+  office in Business Bay, a flat in Sharjah, the abra on the Creek; no
+  music, the alarm is the motif and its absence the ending. Frames are at
+  film level. Changes asked: a true reason for the Saturday alarm (cover
+  ends tomorrow), one thought a shot, the real screen on an office
+  monitor, no drink that looks like alcohol, no stray man in the end.
+- Accepted pictures must be pushed (JPEG), never left on disk only.
+- Two reviews found faults that tests had not: each code unit keeps
+  getting an independent review before or right after joining.
+- Spending: a second correction row of USD 3.23 (text and input pictures
+  were not counted); USD 73.90 recorded under the people and film
+  branches, about USD 15.69 of it for the p3 script and frames.
+- The cloud review of the buyer work never got a place: closed, and run
+  in session.
+
+## 22 December, 22:40Z
+
+- Joined: w-join-6 (88 of 88 touched tool tests, 36 of 36 service tests)
+  and w-pool-use (reviewed twice; its tests on the merged tree were
+  still running when this was written: see the next note).
+- Not proven live: the two-turn tool loop with guides (the machine has no
+  API key of that kind): lab/w-pool-use/tool-loop.mjs, to run once the
+  host has its key.
+- Rule for hard and soft faults (w-buyer-fix): matters of taste may go
+  through with their reasons recorded; an unproven claim or a refused
+  thing never does. The sentence is cut, else a plain version is written
+  from filed facts only. Nothing waits for a person.
+- Lines saying "Our team is on it" become "We are working on it".
+- The campaign direction the client chose binds the app's own ideas.
+- Carousel: the drawn chair on slide 5 is out; slides 2 and 3 become
+  scenes (the owner at one monitor; a client with the app on a phone).
+- Each new artifact needs a row in org/artifact-actions.json and each new
+  org file an entry in org/knowledge-map.json.
+- Disk: old test folders door-, captures-, screens- in /tmp are cleared
+  when older than 90 minutes.
+
+## 22 December, 22:55Z
+
+- Pushed: pool-use (361 of 362 tests; the one failure was missing copies
+  of the picture and film model guides in four services; copied, and the
+  pool test then passed) and chat-record (18 of 18).
+- Chat record: run it as `node tools/chat-record.mjs <log>
+  docs/history/chat.md --private <words>`. The word list is kept outside
+  the repository, on this machine only; a new account must write its own
+  before running the tool: the owner's other projects and session titles,
+  and sentences on open security findings.
+- Workers must not delete folders: a deletion waits for a permission that
+  nobody gives at night (two workers stood still for it). Fresh folders.
+- Carousel: scenes 2 (owner at one screen) and 3 (client at home with the
+  app) accepted as photographs; words and screens come next.
+- Film p3: eight frames accepted for realism; same bag in shots 4 and 8, a
+  normal monitor in shot 6, then the script page for the owner.
+- Marketing page: a row of finished posts is in; the month calendar and a
+  stronger "what it covers" section are being made.

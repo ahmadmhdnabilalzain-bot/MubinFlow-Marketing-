@@ -53,6 +53,13 @@ import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
 import { barRecordOf, wired } from './concept-wire-run.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = [
+  'judge:page-layout',
+  'judge:headline-hook',
+  'judge:colour-type',
+];
+
 const ART = 'website-concept';
 const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -63,7 +70,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
  * review: usage.mjs reviewFaults). */
 async function ask(deps, step, job, task, system) {
   const call = deps.ask ?? claudeAsk;
-  return withUsage({ job, step, role: 'creative-director',
+  return withUsage({ actions: ACTIONS,
+    job, step, role: 'creative-director',
     service: 'website', root: deps.jobsRoot }, () => call({
     model: MODEL, system, task, step: 'review' }));
 }
@@ -121,7 +129,8 @@ async function distinctJudge(job, order, body, deps, file) {
     if (JSON.parse(fs.readFileSync(file, 'utf8')).fingerprint === fp) return;
   }
   const call = deps.ask ?? claudeAsk;
-  const rec = await judgeSet(five, (q) => withUsage({ job,
+  const rec = await judgeSet(five, (q) => withUsage({ actions: ACTIONS,
+    job,
     step: 'concept-distinct', role: 'marketing-strategist',
     service: 'website', root: deps.jobsRoot }, () => call({ ...q,
     step: 'review' })));

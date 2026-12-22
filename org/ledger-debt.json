@@ -781,20 +781,6 @@
   "added": "2026-12-22"
  },
  {
-  "id": "4zl",
-  "grade": "partial",
-  "unit": "w-pool-use",
-  "plan": [
-   "Every call site names its action and gets its guides; our tests turn",
-   "red on a site without them or a guide no site reads."
-  ],
-  "files": [
-   "org/gen-loop-sites.json"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
   "id": "4zm",
   "grade": "partial",
   "unit": "w-real-people",
@@ -804,34 +790,6 @@
   ],
   "files": [
    "packages/media-gen/src/gen-models.ts"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zn",
-  "grade": "partial",
-  "unit": "w-pool-use",
-  "plan": [
-   "A map from action to guides; each call names its actions and is",
-   "handed their guides; a gap is worked round and filed (4zo)."
-  ],
-  "files": [
-   "tools/lib/gen-loop-pool.mjs"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zo",
-  "grade": "partial",
-  "unit": "w-pool-use",
-  "plan": [
-   "A gap in the pool: nearest guides, research, provisional guide, gap",
-   "record, audit into the pool; proved with one guide hidden."
-  ],
-  "files": [
-   "tools/lib/gen-loop-pool.mjs"
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"

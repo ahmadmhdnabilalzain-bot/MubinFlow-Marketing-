@@ -125,3 +125,11 @@ test('a failed live check is filed and keeps the launch refused', () => {
   assert.match(out, /RECORDED the live check/);
   assert.match(run(['launch', order]), /OPEN the live check of .* failed/);
 });
+
+test('the approve command binds to what stands, as the job page does', () => {
+  const build = JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).buildDir;
+  fs.appendFileSync(path.join(tmp, build, 'index.html'), '<!-- new -->');
+  assert.match(run(['launch', order]),
+    /OPEN the site or its contact form changed since the client approved/);
+});

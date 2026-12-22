@@ -217,8 +217,15 @@ const TIMELINE = /<section data-testid="order-timeline">[\s\S]*?<\/section>/g;
 const dropHeld = (section: string) =>
   HELD.reduce((s, h) => s.split(h).join(" "), section);
 
+// The budget form's period fields are held lines too, in their section.
+const PERIOD = /<section data-testid="budget-period"[\s\S]*?<\/section>/g;
+const PERIOD_HELD = Object.values(held.lines["app-setup"])
+  .map((v) => v.join(""));
+
 const strip = (html: string) => {
-  let t = html.replace(TIMELINE, dropHeld)
+  let t = html.replace(PERIOD, (s) =>
+    PERIOD_HELD.reduce((x, h) => x.split(h).join(" "), s))
+    .replace(TIMELINE, dropHeld)
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]*>/g, " ").replace(/&#x27;|&#39;/g, "'")
     .replace(/&amp;/g, "&").replace(/&quot;/g, '"');

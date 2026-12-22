@@ -17,6 +17,11 @@ import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { designerAgent } from './social-layout-agent.mjs';
 import { catalogueSummary } from './social-motion.mjs';
 import { filesOfOrder } from './social-motion-files.mjs';
+import { briefForAll, commentPorts }
+  from './social-comment-ports.mjs';
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['caption', 'headline-hook', 'carousel', 'film-script'];
 
 const root = path.resolve(import.meta.dirname, '../..');
 
@@ -64,7 +69,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     runner);
   const { recordsPorts } = await import(store);
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
+    session: doorSession(sdkSession(), { model, estimateUsd: 0.12,
+      actions: ACTIONS }),
     model, limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the
@@ -82,8 +88,12 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
         'languages', 'positioning']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
-  const briefOf = async (c, o) => briefWithBrand(records, c, o,
-    await signed(c, o));
+  const briefOf = briefForAll(records, async (c, o) => briefWithBrand(
+    records, c, o, await signed(c, o)));
+  const jobName = (o) => `INT-social-${String(o).toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')}`;
+  const said = commentPorts({ records, ask: claudeAsk, briefOf, base,
+    jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
     // client memory is on for every real order (rule 4vy)
@@ -116,7 +126,10 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
       'social-brand', `${c}/${o}`) ?? undefined),
     performanceOf: performanceOf ?? (async (c, o) => (await records.get(
       'social-performance', `${c}/${o}`))?.rows),
-    job: (o) => `INT-social-${String(o).toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')}` });
-  return { ports: recordsPorts(records, seams), agents };
+    ...(given ? {} : { wishFaults: said.wishFaults }),
+    watchFor: said.watchFor,
+    job: jobName });
+  return { ports: { ...recordsPorts(records, seams),
+    ...(given ? {} : { comments: said.comments,
+      directions: said.directions }) }, agents };
 }

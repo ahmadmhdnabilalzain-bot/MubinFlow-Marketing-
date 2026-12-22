@@ -2,7 +2,7 @@
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
 import { pictureFor } from './people-size.mjs';
-import { admit, makeReader } from './people-read.mjs';
+import { ACTIONS, admit, makeReader } from './people-read.mjs';
 
 const here = new URL('../../', import.meta.url);
 
@@ -68,7 +68,8 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     references: [], planId, checklist: files };
-  const got = await u.withUsage({ job, step, role: 'media-generation',
+  const got = await u.withUsage({ actions: ACTIONS, job, step,
+    role: 'media-generation',
     service: 'social-content', planId, checklist: files },
   () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false) throw new Error(got.message);

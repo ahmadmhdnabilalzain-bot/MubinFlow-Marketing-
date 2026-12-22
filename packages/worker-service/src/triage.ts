@@ -22,7 +22,7 @@ export type TriageRecord = {
  * (LEDGER 4xm: no days, no dates for our own work). */
 export const DELAY_MINUTES = 60;
 
-const wordsOf = (job: string): { en: string; ar: string } =>
+export const wordsOf = (job: string): { en: string; ar: string } =>
   marketingClientLine(job.startsWith("website-order") ? "delay.website"
     : job.startsWith("read-post") || job === "read-day" ? "delay.report"
       : "delay.work");

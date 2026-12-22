@@ -72,6 +72,12 @@ export type SearchOrder = {
   /** The AI-visibility files made from the pages the geo audit read. */
   geo?: Record<string, string>;
   stuck?: string;
+  /** When it stopped, and how often it has tried again since it last
+   * got further. */
+  stuckAt?: string;
+  stops?: number;
+  /** What stood when it stopped (stops.ts). */
+  mark?: string;
   /** What one month of this order includes (the AI-answer checks). */
   plan?: SearchPlan;
   /** What the month report was made from: read, never made up. */
@@ -259,6 +265,17 @@ async function approve(o: SearchOrder, p: SearchPorts, at: string,
   o.returns += 1;
   o.done = o.done.filter((x) => x !== "change-set");
   if (seat === r.escalateTo) o.stuck = "the senior seat returned it";
+}
+
+/** Lifts a stop for one more try: the failed step once, or one more
+ * review of the change set before the senior seat. */
+export function release(o: SearchOrder, r: Rules): void {
+  const step = o.stuck?.split(":")[0] ?? "";
+  if (o.attempts[step] !== undefined) o.attempts[step] = 2;
+  else o.returns = Math.max(0, r.maxReturns - 1);
+  o.stops = (o.stops ?? 0) + 1;
+  delete o.stuck;
+  delete o.stuckAt;
 }
 
 /** One tick: runs agent steps until the order needs the client, is

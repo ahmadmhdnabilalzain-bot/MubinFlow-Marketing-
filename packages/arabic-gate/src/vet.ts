@@ -58,9 +58,10 @@ export async function vetAll(s: VetSet): Promise<VetScore[]> {
   const lines = vetLines(s);
   const rules: MarketingToolRun = { tool: "rules" as never, ran: true,
     findings: marketingArabicRules(lines) };
-  const did = marketingRunCamel(lines, ["--dialect"]);
+  const did = await marketingRunCamel(lines, ["--dialect"]);
   const runs = [rules, marketingRunHunspell(lines),
-    await marketingRunLanguageTool(lines), marketingRunCamel(lines)];
+    await marketingRunLanguageTool(lines),
+    await marketingRunCamel(lines)];
   const scores = runs.map((r) => scoreRun(s, r));
   scores.push({ ...scoreRun(s, did), tool: "camel+dialect-model" });
   scores.push(union(s, runs));

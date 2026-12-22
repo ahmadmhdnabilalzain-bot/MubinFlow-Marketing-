@@ -5,6 +5,7 @@
 // store folder beside the order file. Run with `node --import tsx`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { launchPrint } from './launch-print.mjs';
 import {
   buildMatchProblems, deliveredCopy, releaseProblems,
 } from './build-match.mjs';
@@ -19,8 +20,11 @@ async function open(file, order) {
   if (!r.ok) throw new Error(`${r.code}: ${r.message}`);
   const store = r.host.ports.store;
   const { evidenceNow } = await import('./visual-floor.mjs');
+  // what an approval binds to, read from the order file as it is now
+  const printed = () => launchPrint(
+    JSON.parse(fs.readFileSync(file, 'utf8')), file);
   const env = { store, now: () => new Date().toISOString(),
-    evidence: evidenceNow() };
+    evidence: evidenceNow(), stands: async () => printed()?.fingerprint };
   const client = order.client;
   const at = env.now();
   await store.create('operator-own', 'client-number',
@@ -105,7 +109,10 @@ export async function deliveryCommand(cmd, file, arg, opts) {
         process.exitCode = 1;
         return true;
       }
+      const shown = launchPrint(order, path.resolve(file));
       const r = await w.m.marketingFinalApproval(w.env, own, {
+        ...(shown ? { fingerprint: shown.fingerprint,
+          ...(shown.inbox ? { inbox: shown.inbox } : {}) } : {}),
         client: w.client, jobNumber: w.job,
         version: Number(opts.version), at: w.env.now(),
         approvedBy: { name: opts.by ?? 'owner', role: 'owner' },
@@ -118,7 +125,8 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       // go-live: the folder is still the approved one (4qh)
       const p = [...releaseProblems(order, path.resolve(file),
         { copy: deliveredCopy(w.job) }),
-      ...await w.m.marketingLaunchProblems(w.store, w.client, w.job)];
+      ...await w.m.marketingLaunchProblems(w.store, w.client, w.job,
+        { stands: await w.env.stands() })];
       console.log(p.length ? p.map((x) => `OPEN ${x}`).join('\n')
         : 'LAUNCH may close');
       if (p.length) process.exitCode = 1;

@@ -39,11 +39,15 @@ const REWRITE = {
 const sha = (x) => createHash('sha256').update(x).digest('hex')
   .slice(0, 16);
 
+// what these calls make (4zn)
+export const ACTIONS = ['picture-person', 'picture-edit'];
+
 /** A seat call metered under the job; `ask` replaces it (a test). */
 export const meteredAsk = (job, ask) => ask ?? (async (c) => {
   const { withUsage } = await import('./usage.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return withUsage({ job, step: `social-people-${c.step}`,
+  return withUsage({ actions: ACTIONS, job,
+    step: `social-people-${c.step}`,
     role: 'media-generation', service: 'social-content' },
   () => claudeAsk(c));
 });

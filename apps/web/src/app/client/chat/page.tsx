@@ -159,7 +159,8 @@ export default async function Messages({ searchParams }: {
         <Button type="submit" data-testid="hand-over">{c("handOver")}
         </Button></form> : null}
       {intake?.status === "handed-over" ? <p role="status"
-        data-testid="chat-done">{c("done")}</p> : null}
+        data-testid="chat-done" dir="auto">{appLine("app-client-chat",
+          "answers-in", lang)}</p> : null}
     </div>
   </div>;
 }

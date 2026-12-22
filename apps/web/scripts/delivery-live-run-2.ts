@@ -10,7 +10,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
-  fetchHttp, goLive, hashOf, PRE_LAUNCH, systemResolver, withTimeout,
+  fetchHttp, fingerprintOf, goLive, PRE_LAUNCH, systemResolver, withTimeout,
 } from "@payroll/marketing-site-deploy";
 import { marketingLaunchProblems } from "@payroll/marketing/marketing";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
@@ -70,16 +70,16 @@ async function main() {
   on("POST", "/promote/", reply(200, {})),
   (r: { url: string }) => r.url.startsWith("https://demobakery.example")
     ? reply(200, "Demo Bakery") : undefined);
+  const sent = files.map((f) => file(f.path, "")).map((f, i) => (
+    { ...f, bytes: files[i]?.bytes ?? f.bytes }));
   const live = await goLive(opts(host.http), { host: hostRef("vercel"),
-    files: files.map((f) => file(f.path, "")).map((f, i) => (
-      { ...f, bytes: files[i]?.bytes ?? f.bytes })),
+    files: sent, config: null,
     backup: { files: [], notes: [], limits: [], liveRef: "dpl_old" },
     record: { takenAt: new Date(Date.now() - 600_000).toISOString(),
       hash: "h", fileCount: 0, limits: [], liveRef: "dpl_old",
       rehearsal: { state: "platform-rollback" } },
     release: { classId: "publish-page-or-site-change", by: "client-owner",
-      at: "t", planHash: hashOf(files.map((f) => [f.path,
-        f.bytes.length])) },
+      at: "t", planHash: fingerprintOf(sent, null) },
     preLaunch: pre, stagingProved: true, now: Date.now(),
     smoke: { base: "https://demobakery.example", pages: ["/"],
       marker: "Demo Bakery" },

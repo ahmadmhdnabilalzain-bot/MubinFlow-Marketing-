@@ -34,6 +34,9 @@ import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 import { seatRecordHolds } from "./lib/past-seats.mjs";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["judge:picture-person", "judge:film-shot"];
+
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export function parseArgs(argv) {
@@ -267,7 +270,8 @@ export async function main() {
       path.resolve(process.cwd(), f))) }));
   let c;
   try {
-    c = await withUsage({ job: a.job, step: a.step, role: a.role },
+    c = await withUsage({ actions: ACTIONS,
+      job: a.job, step: a.step, role: a.role },
       () => orderAsk(claudeAsk, a.order)({ model: REVIEW_MODEL, system,
         task, files }));
   } catch (e) {

@@ -81,7 +81,8 @@ export async function jobAct(seat: Seat, client: string, job: string,
     return r.ok ? { ok: true } : r;
   }
   const r = act === "approveFinal"
-    ? await d.approveFinal(s.value, seat, client, job)
+    ? await d.approveFinal(s.value, seat, client, job,
+      String(f.get("shown") ?? ""))
     : act === "checkConnected"
       ? await d.checkConnected(s.value, client, job,
         String(f.get("lang")) === "ar" ? "ar" : "en", deps)

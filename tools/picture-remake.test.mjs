@@ -1,6 +1,7 @@
 // "changes-asked" never strands an order (LEDGER 4kf, 4kp): one remake of
-// what the points name, judged again, then our team. The holds are
-// untouched: the review and the picture here are stand-ins.
+// what the points name, judged again, then the other picture models in
+// turn, then the step made without the picture. The review and the
+// pictures here are stand-ins; the flow's gates are the real ones.
 import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,6 +11,9 @@ import path from 'node:path';
 import {
   afterChanges, pointsOf, remakeRefs, remakeTask, roundOf,
 } from './lib/picture-remake.mjs';
+import { composedSign } from './lib/picture-composed.mjs';
+import { signRecord, signStep } from './lib/picture-judge.mjs';
+import { filed, needsOf, refusals } from './visual-flow.mjs';
 import { orderAtPictures } from './lib/picture-remake-fixture.mjs';
 import { stateOf } from './lib/website-state.mjs';
 
@@ -64,15 +68,78 @@ test('the first changes-asked remakes once, from the points', async () => {
     [2, 1]);
 });
 
-test('still not right after the remake goes to our team', async () => {
-  const at = order([1, 2]);
-  const make = async () => { throw new Error('never a third picture'); };
-  const r = await run(at, { make });
-  assert.deepEqual(r.team.pictures, ['p1.png', 'p2.png']);
-  assert.equal(r.team.points.length, 2);
-  const note = fs.readFileSync(path.join(at.dir, 'docs',
-    `${STEP}-team.md`), 'utf8');
-  assert.match(note, /p1\.png[\s\S]*p2\.png[\s\S]*the sky is flat/);
+/** The real gates. This thin order lacks a business read and a brief,
+ * which refuse every record; what a sign-off itself meets refuses here. */
+const OWN = /judgement|it builds|approval|review/;
+const gated = { main: async ([, file, recFile]) => {
+  const o = JSON.parse(fs.readFileSync(file));
+  const rec = JSON.parse(fs.readFileSync(recFile));
+  const { needs, producer, row } = needsOf(rec.artifact, o);
+  const bad = refusals(o, rec, undefined, needs, producer, row)
+    .filter((r) => OWN.test(r));
+  if (bad.length) return void bad.forEach((b) =>
+    console.log(`REFUSED ${b}`));
+  fs.writeFileSync(file, JSON.stringify(filed(o, rec)));
+} };
+/** The judge's pass with a director who refuses every picture. */
+async function refusedPass(file, deps) {
+  const o = JSON.parse(fs.readFileSync(file));
+  const last = o.records.findLast((r) => r.artifact === STEP);
+  return afterChanges({ file, step: STEP, order: o, made: last,
+    review: REVIEW, flow: gated, deps, sign: (m) => signStep(
+      { file, step: STEP, flow: gated }, m,
+      { model: m.model, reviewFile: m.files[0] }) });
+}
+function scratch() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'never-held-'));
+  const first = { ...made(dir, 1, 'p1.png'), role: 'generation-specialist',
+    design: 'i3', findings: 0, points: [], returns: 0, decidedBy: null,
+    done: true, orderFileVersion: 1 };
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, JSON.stringify(orderAtPictures(dir, [first])));
+  return { dir, file, first };
+}
+
+test('refused every time, the order goes on without the picture',
+  async () => {
+    const { dir, file, first } = scratch();
+    const models = [];
+    const make = async (ctx) => {
+      if (ctx.model) models.push(ctx.model);
+      if (ctx.model) assert.deepEqual(ctx.remake.previous, []);
+      assert.equal(ctx.remake.points.length, 2);
+      const n = models.length;
+      return { records: [{ ...first, ...made(dir, 1, `n${n}.png`) }] };
+    };
+    let r;
+    for (let pass = 0; pass < 4; pass += 1) {
+      r = await refusedPass(file, { make });
+    }
+    assert.deepEqual(models, ['flux_3_1', 'muse_image_2']);
+    assert.deepEqual(r, { ok: true, composed: true });
+    const o = JSON.parse(fs.readFileSync(file));
+    assert.ok(o.signed.includes(STEP));
+    assert.equal(o.records.at(-1).composed, true);
+    assert.ok(o.records.at(-1).files.every((f) => f.endsWith('.md')),
+      'the build takes no refused picture');
+    assert.equal(stateOf(o).step, 'website-design');
+    assert.match(fs.readFileSync(path.join(dir, 'docs',
+      `${STEP}-composed.md`), 'utf8'), /p1\.png[\s\S]*the sky is flat/);
+  });
+
+test('a model that is not joined or fails is passed over, once', async () => {
+  const { dir, file, first } = scratch();
+  let paid = 0;
+  const make = async (ctx) => {
+    paid += 1;
+    if (ctx.model === 'flux_3_1') return { ok: false, code: 'not-connected' };
+    if (ctx.model) throw new Error('down');
+    return { records: [{ ...first, ...made(dir, 1, 'again.png') }] };
+  };
+  await refusedPass(file, { make });
+  const r = await refusedPass(file, { make });
+  assert.equal(r.composed, true);
+  assert.equal(paid, 3);
 });
 
 test('a remade step waits for its judge again, as round 2', () => {
@@ -94,20 +161,46 @@ test('the maker is told to change only what the points name', () => {
   assert.equal(refs[0].bytes.toString(), 'p1.png');
 });
 
-test('a remake that fails or is not connected is paid once, then our team',
-  async () => {
-    for (const fail of [async () => ({ ok: false, code: 'not-connected' }),
-      async () => { throw new Error('down'); }]) {
-      const at = order([1]);
-      let paid = 0;
-      const make = () => {
-        paid += 1;
-        return fail();
-      };
-      await run(at, { make }).catch(() => {});
-      const o = JSON.parse(fs.readFileSync(at.file));
-      const r = await run({ ...at, o }, { make });
-      assert.equal(paid, 1);
-      assert.equal(r.team.points.length, 2);
-    }
-  });
+test('a remake that fails or is not connected is paid once, then the '
+  + 'other ways', async () => {
+  for (const fail of [async () => ({ ok: false, code: 'not-connected' }),
+    async () => { throw new Error('down'); }]) {
+    const { file } = scratch();
+    let paid = 0;
+    const make = () => {
+      paid += 1;
+      return fail();
+    };
+    await refusedPass(file, { make }).catch(() => {});
+    const r = await refusedPass(file, { make });
+    assert.equal(paid, 3, 'the remake once, each other model once');
+    assert.equal(r.composed, true);
+  }
+});
+
+test('with no maker at all the step is composed at once', async () => {
+  const { file } = scratch();
+  assert.equal((await refusedPass(file, {})).composed, true);
+});
+
+test('a sign-off says which design it signs', () => {
+  const { file, first } = scratch();
+  const o = JSON.parse(fs.readFileSync(file));
+  const rec = signRecord(o, first, { model: 'claude-opus-5-6',
+    reviewFile: '/nowhere' });
+  assert.equal(rec.design, 'i3');
+});
+
+test('only a composition with no picture is signed without a review', () => {
+  const { file, first } = scratch();
+  const o = JSON.parse(fs.readFileSync(file));
+  const sign = (made) => {
+    const rec = { ...signRecord({ ...o, records: [made] }, made,
+      { model: 'composed', reviewFile: made.files[0] }) };
+    return composedSign({ ...o, records: [made] }, rec);
+  };
+  const note = `docs/${STEP}-composed.md`;
+  assert.equal(sign({ ...first, composed: true, files: [note] }), true);
+  assert.equal(sign({ ...first, composed: true }), false);
+  assert.equal(sign({ ...first, files: [note] }), false);
+});

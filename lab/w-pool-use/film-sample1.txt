@@ -1,0 +1,80 @@
+===== form (a) =====
+
+# "Did your cover keep up?"
+**[Brokerage], about 30 seconds, vertical 9:16, Dubai**
+
+The idea: the business has changed since the last renewal, and the policy may not have. We follow one owner, seen from behind and by her hands, through her workshop one morning.
+
+| Time | On screen | Spoken (voice-over) | On-screen text |
+|---|---|---|---|
+| 0–4 s | A shutter rolls up. A new van, still spotless, fills the frame as morning light hits it. | "Your business changed this year." | Your business changed this year |
+| 4–8 s | The owner unlocks a connecting door into a second unit, stacked with fresh stock. | "You bought a van. You took the unit next door." | New van. New space. |
+| 8–11 s | At her desk, a renewal reminder lights up her phone. Beside it lies last year's policy, its corner curled under a coffee cup. Her hand stops. | "Did your cover keep up?" | Did your cover keep up? |
+| 11–19 s | Her hands open a laptop. Policy options slide into line, side by side, with headings and no amounts. | "[Brokerage] puts your renewal options side by side. See what each one covers, and what it leaves out." | What's covered. What's left out. |
+| 19–24 s | She marks one option and closes last year's folder. Behind her, the team loads the van. | "Choose yours, and we'll help you renew it." | We help you renew it |
+| 24–30 s | The van pulls out past the open shutter. It clears the frame to an end card with the [Brokerage] logo. | "Before you renew, send [Brokerage] your current policy." | Send us your current policy |
+
+**Sound:** the shutter, the door latch and one phone buzz, over a calm instrumental that lifts when the options line up. Leave a beat of quiet before "Did your cover keep up?"
+
+**To confirm with the client before production**
+- **Call to action:** I assumed clients send their current policy. If they use WhatsApp or a call, name that one route on the end card.
+- **Service:** check that [Brokerage] shows options side by side, including exclusions, and helps complete the renewal.
+- **Approval:** insurance is regulated, so a named person at [Brokerage] should approve the script and final cut before release.
+
+===== form (b) =====
+
+# [Brokerage]: "Before You Renew"
+
+**30 seconds · 9:16 · English voice-over**
+**Viewer:** a Dubai business owner with a renewal coming
+**One action:** send the current policy on WhatsApp
+
+| Time | On screen | Spoken (voice-over) | Text card |
+|---|---|---|---|
+| **0–4 s**<br>Hook | Early morning. An owner's hand lifts a café shutter. A sealed envelope waits on the floor inside. | "Renewal's coming. Do you know what you're actually covered for?" | Renewal notice still unopened? |
+| **4–9 s**<br>Problem | The café now: stacked new stock, a second apron on the hook, a new coffee machine steaming. The envelope sits beside it. | "You've added stock. You've hired. Has your policy kept up?" | Your business has moved on |
+| **9–15 s**<br>Turn | At the counter, hands open the envelope. A tablet beside it shows a [Brokerage] comparison, quotes in columns. | "[Brokerage] puts your quotes side by side, in plain English." | Compare before you renew |
+| **15–21 s**<br>Proof | Close on the tablet. A finger moves down the rows: **Cover, Exclusions, Excess**. Each row lights as it's named. | "See what's covered, what isn't, and what you'd pay yourself." | Know before you sign |
+| **21–25 s**<br>Payoff | The owner taps one column. The old envelope goes into a drawer, and the drawer closes. | "You choose. We take care of the renewal." | Your choice, renewal handled |
+| **25–30 s**<br>Action | The shutter is fully up and the café is busy, seen from the street. [Brokerage] name and WhatsApp button appear. | "Send us your current policy on WhatsApp, and we'll start comparing." | WhatsApp us your policy |
+
+**Sound:** the shutter rattle opens the film. A light, steady music bed comes in at the turn and stays under the voice. Leave a short pause after the first line.
+
+**Alternative openings** (same film from 4 seconds on):
+- "Same policy as last year? Is it the same business?"
+- "Before you renew your business cover, check one thing: what's left out."
+
+**Production notes**
+- Keep faces out of close-up: hands, over-the-shoulder shots and distance only.
+- Add all tablet and card lettering in the edit. Don't generate it.
+- The comparison screen should match what [Brokerage] really sends clients, with no invented insurers or prices.
+
+**Please confirm before production**
+- [Brokerage] compares quotes from more than one insurer, presented in plain English.
+- It handles the renewal once the client chooses.
+- WhatsApp is the right contact route.
+- Any licence or permit details that must appear on the ad.
+
+===== form (c) =====
+
+# "Before You Sign Again"
+
+**30-second film for [Brokerage], vertical 9:16.** A café owner stands in for any Dubai business that has grown since its last renewal.
+
+| Time | On screen (action) | Spoken | Text on screen |
+|---|---|---|---|
+| **0–3 s** | Early morning, café shutter half up. The owner pulls a renewal notice from under a pile of delivery slips. A date is circled. | **Owner:** "My business cover's up for renewal. Same again?" | Ad · Before you sign again |
+| **3–8 s** | She looks up. A new coffee machine hisses, a second fridge is wheeled in, a new hire ties his apron. | **Owner:** "Since last year: new machine, new hire, more stock." | Your business has moved on |
+| **8–13 s** | She flips through the old policy and her finger stops mid-page. Customers are gathering outside. *Hold a beat.* | **Owner:** "Does this policy still fit? I honestly don't know." | Do you know? |
+| **13–21 s** | A [Brokerage] adviser sits with her at the counter. He circles the new fridge on her list, then turns a tablet showing her options next to each other. | **Adviser:** "Let's start with what's changed. Then we'll compare your options together." | Compare what each one covers |
+| **21–26 s** | She reads, asks a question, points to one option. Her shoulders drop. | **Owner:** "*Now* I know what I'm renewing." | Renew with your eyes open |
+| **26–30 s** | Shutter fully up, first customer in. She is already pouring. End card: [Brokerage] and a message button. | **Voice-over:** "[Brokerage]. Send us your renewal date, and compare before you sign." | Message us your renewal date |
+
+**Two other openings to test** on the same film:
+- **Question:** "When did you last read your business policy?"
+- **Contrast:** "New staff, new equipment, same old policy?"
+
+**To confirm before filming**
+- **Service:** the adviser reviews changes and compares options with the client, and [Brokerage] takes renewal enquiries by message.
+- **Tablet screen:** it should show the kind of comparison clients really receive, with no invented insurer names or prices.
+- **Compliance:** have the brokerage's compliance lead approve the wording and say which licence details the end card must carry.

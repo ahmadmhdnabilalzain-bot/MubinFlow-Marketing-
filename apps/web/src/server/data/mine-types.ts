@@ -58,6 +58,9 @@ export type SetupView = {
     lapsesOn?: string }[];
   content: { mode: "boxes" | "experts" | null; kinds: string[] };
   budgets: { contentCreating: string; boostingAndOthers: string };
+  /** The period the budget is for, when the client has one; else the
+   * form asks for it, starting from today (UAE date). */
+  fixed: { start: string; days: number } | null; today: string;
   replies: "client" | "agents" | null; silence: number | null;
   /** The five choices and the Arabic box, as saved (`LEDGER.md` 4br). */
   choices: Partial<Record<"offers" | "leads" | "focus" | "messages"

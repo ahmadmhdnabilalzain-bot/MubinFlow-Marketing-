@@ -8,7 +8,7 @@
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T21:50Z (lead)
+Updated: 2026-12-22T22:55Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -53,7 +53,7 @@ their family, companies with their fleet). Never say it is on an app
 store until he says so. Marketing is not sold that way: one marketing
 manager with our app in place of a full team.
 
-## Current state (22 December, 21:50Z)
+## Current state (22 December, 22:55Z)
 
 The owner went to sleep at about 20:00Z: "keep going".
 
@@ -68,30 +68,31 @@ people (first in 6 of 6 unlabelled); Nano Banana 3 for larger finals.
 
 Running now, worktree under /home/user on this session's machine; all
 work is on the branch of that name:
-| Branch claude/ | State at 21:50Z | Next step for the lead |
+| Branch claude/ | State at 22:55Z | Next step for the lead |
 |---|---|---|
-| w-social-cover (wt-social) | carousel p1: the pictures, our screens | |
-| | pinned on photographed monitors; busy-office cover | |
-| | chosen, being remade closer, one owner throughout | judge the cover |
-| w-social-film (wt-real) | cinematic p3 from "Your renewal system is | |
-| | her phone alarm."; script and frames, then stop | script to owner |
-| w-motion-art (cloud) | film p2: story and sound hold, look refused | |
-| | (faces, candy colours: too childish for this | |
-| | brand); being remade calm, real materials | three key frames |
-| w-site-lift (wt-site3) | home agreed; product pages: no half-empty | |
-| | phones, no screen twice, Marketing shows work | look at every page |
-| w-profile-2 (wt-lang) | reviews the client profile, closes its gaps | |
-| | (4zp, 4zq); holds w-positioning and w-client-profile | join |
-| w-pool-use (wt-pool) | 4zo live run; guides beside the task; what a | |
-| | researched page may say is held to fixed fields; | |
-| | an independent review is running | mend, join |
-| w-join-6 (wt-debt) | approve-form, no-operator, host-2, comments | join |
-| w-review-buyer (cloud) | independent review of the buyer work | mend, join |
-| w-chat-record (wt-chat) | a word made private later leaves old text | join |
+| w-social-cover (wt-social) | carousel p1: five slides made, photographs | |
+| | accepted; seven mends asked (slides 2 and 3 need | |
+| | scenes, a hard band at the top) | judge, show owner |
+| w-social-film (wt-real) | cinematic p3: eight changes to script and | |
+| | frames, then one page for the owner | script to owner |
+| w-people-fix (wt-peoplefix) | mends the review of the people work: adults | |
+| | only, right person, slides without people | review, join |
+| w-buyer-fix (wt-buyer) | a real client's social order stops for want of | |
+| | buyer facts; comments misread; eleven findings | review, join |
+| w-motion-art (cloud) | film p2: story and sound hold, look refused; | |
+| | remade calm, real materials | three key frames |
+| w-site-lift (wt-site3) | home, Insurance Brokers and the Marketing | |
+| | opening agreed; two Marketing sections left | look at every page |
+| w-profile-2 (wt-lang) | the client profile, one for every service | |
+| | (4zp, 4zq); last tests and live proof | join |
+| w-web-green (wt-debt) | why apps/web browser tests fail; leftovers of | |
+| | the last join | join |
 
 Joined: site-inner, chat-record (and tools/lead/, the lead's helpers),
-social-buyer, real-people. Order of joining: join-6, pool-use,
-profile-2, then the pieces. The owner's product PDF is read in full into
+social-buyer, real-people, join-6
+(approve-form, no-operator, host-2, comments), pool-use, chat-record.
+Order of joining: profile-2, people-fix, buyer-fix, then the pieces.
+The owner's product PDF is read in full into
 his own client profile (86 facts, on w-profile-2).
 Cloud workers must not use the message tool to report: it waits for a
 permission nobody gives. They push, and end with their report as text.

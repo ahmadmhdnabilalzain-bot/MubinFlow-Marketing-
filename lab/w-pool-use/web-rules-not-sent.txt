@@ -1,0 +1,28 @@
+actions: web-copy
+26 rule blocks, characters and name
+   9304  docs/standards/creative-director-matrix-part-2.md
+   6396  docs/standards/product-policy-2.md
+   4560  docs/standards/product-policy-3.md
+   6508  docs/standards/product-policy-4.md
+   8997  docs/standards/product-policy-5.md
+   9977  docs/standards/product-policy-6.md
+   8592  docs/standards/product-policy-7.md
+   8602  docs/standards/product-policy-8.md
+   3866  docs/standards/product-policy-9.md
+   9789  docs/standards/product-policy.md
+  17199  docs/standards/quality-bar.md
+   4108  skills/taste/slop-arabic.md
+   3878  skills/taste/slop-picture-film.md
+  29489  skills/web-blocks/placeable.md
+  19991  docs/standards/hand-offs.md
+   5279  skills/ai-search/SKILL.md
+   8959  skills/client-onboarding/frameworks/scope-and-rounds.md
+  15025  skills/seo-specialist/SKILL.md
+   5682  skills/seo-specialist/playbooks/content-gap-brief.md
+   5661  skills/seo-specialist/playbooks/site-order-seo-brief.md
+  15046  skills/web-developer/SKILL.md
+  13039  skills/web-developer/playbooks/brief-to-build.md
+   3425  skills/web-developer/playbooks/handover-notes.md
+   4836  skills/web-developer/playbooks/present-design-decisions.md
+   2545  skills/website-guide/SKILL.md
+   6441  seo-geo-rubric

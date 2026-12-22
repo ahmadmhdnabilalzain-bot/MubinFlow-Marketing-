@@ -8,6 +8,3 @@ export async function ordered(h: ProdHost, client: string,
   period: string): Promise<boolean> {
   return (await h.ports.store.get(client, "scope", period)).ok;
 }
-
-export const notOrdered = (period: string) =>
-  `no order for ${period} yet`;

@@ -24,6 +24,9 @@ import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
 import { conceptOf } from './website-makers.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:picture-person', 'judge:picture-place'];
+
 const SIGNER = 'creative-director';
 const wait = (step, why) => ({ ok: false, code: 'not-connected',
   message: `${step}: ${why}` });
@@ -45,6 +48,20 @@ export function versionOf(made) {
   return h.digest('hex');
 }
 
+/** Files the director's sign-off of `made` by the flow's own `step`. */
+export async function signStep({ file, step, flow }, made,
+  { model, reviewFile: review }) {
+  const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
+  fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
+    made, { model, reviewFile: review }),
+  ...(made.composed ? { composed: true } : {}) }, null, 2));
+  writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
+    uae(Date.now())), null, 2)}\n`);
+  const why = await refusedBy(flow, ['step', file, recFile]);
+  return (readOrder(file).signed ?? []).includes(step) ? { ok: true }
+    : unsignedResult(step, why);
+}
+
 export const approvedFor = (review, version) =>
   verdictOf(review) === 'approved'
   && review.includes(`\nVersion: ${version}\n`);
@@ -52,7 +69,8 @@ export const approvedFor = (review, version) =>
 export function signRecord(order, made, { model, reviewFile: file }) {
   const rec = directorSignOff(order, { ...made, role: SIGNER },
     { version: made.orderFileVersion ?? 1, model });
-  return { ...rec, reviewFile: file, reviewFiles: undefined };
+  return { ...rec, reviewFile: file, reviewFiles: undefined,
+    ...(made.design ? { design: made.design } : {}) };
 }
 
 /** The order with the seat's approval in its trail, as a make files it
@@ -88,7 +106,8 @@ export async function reviewOf(order, step, made, file, ctx) {
   }
   const files = made.files.map((f) => ({ name: path.basename(f),
     bytes: fs.readFileSync(path.resolve(f)) }));
-  const r = await withUsage({ job: ctx.jobNumber, step: `${step}-review`,
+  const r = await withUsage({ actions: ACTIONS,
+    job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
     spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
     system: systemText(SIGNER, []),
@@ -120,18 +139,18 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   if (!deps?.ask) return wait(step, 'no creative director seat is '
     + 'connected');
+  const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>
+    signStep({ file, step, flow }, m, by);
+  // a composition holds no picture to judge: only its sign-off is owed
+  if (made.composed) {
+    const done = await sign(made);
+    return done.ok ? { ok: true, composed: true } : done;
+  }
   const r = await reviewOf(order, step, made, file, { jobNumber, deps });
   if (!approvedFor(r.text, r.version)) {
     return afterChanges({ file, step, order, made, review: r.text, flow,
-      jobNumber, deps });
+      jobNumber, deps, sign });
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
-  const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
-  fs.writeFileSync(recFile, JSON.stringify(signRecord(order, made,
-    { model, reviewFile: r.out }), null, 2));
-  writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
-    uae(Date.now())), null, 2)}\n`);
-  const why = await refusedBy(flow, ['step', file, recFile]);
-  return (readOrder(file).signed ?? []).includes(step) ? { ok: true }
-    : unsignedResult(step, why);
+  return sign(made, { model, reviewFile: r.out });
 }

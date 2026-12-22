@@ -3,6 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { missingOutside, OUTSIDE_TOOLS } from './lib/outside-tools.mjs';
 
@@ -57,4 +59,17 @@ test('each order type waits for what its own steps spawn', async () => {
   assert.deepEqual(await names(none, 'logo'), ['claude', 'node']);
   assert.deepEqual(await names(none, 'ads'), ['claude', 'node']);
   assert.ok((await names(none, 'video')).includes('blender'));
+});
+
+test('asking for a slow package does not stop the process', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'slow-probe-'));
+  const slow = path.join(dir, 'python');
+  fs.writeFileSync(slow, '#!/bin/sh\nsleep 2\n', { mode: 0o755 });
+  const t0 = Date.now();
+  let answered = 0;
+  setTimeout(() => { answered = Date.now() - t0; }, 100);
+  await missingOutside({ env: { ARABIC_TOOLS_PYTHON: slow },
+    service: 'website' });
+  fs.rmSync(dir, { recursive: true });
+  assert.ok(answered > 0 && answered < 1000, `answered at ${answered} ms`);
 });

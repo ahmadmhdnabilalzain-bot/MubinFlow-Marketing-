@@ -43,6 +43,13 @@ describe("the order clock behind the build bar", () => {
     expect(c).toEqual({ stage: "designing", waiting: true, left: 41,
       slower: false });
   });
+  it("is held, with no time promised, while our side is stuck", async () => {
+    const r = memoryRecords();
+    await put(r, "website-design", at(0), { waiting: { who: "team",
+      why: "missing-tool: camel" } });
+    expect(await orderClockOf(r, "c1", at(500))).toMatchObject({
+      held: true, waiting: false, slower: false });
+  });
   it("is the build, waiting, at the final approval", async () => {
     const r = memoryRecords();
     await put(r, "approve", at(0));

@@ -1,0 +1,1110 @@
+===== form (a): characters, heading =====
+     15  === SYSTEM ===
+     38  ## Rules that bind you on every call
+    328  ### docs/standards/ambition-copy.md
+    790  ## The rule
+   1091  ## What the check refuses
+    744  ## What each kind of work needs
+    355  ## Who carries it
+    392  ## Worked lines
+    435  ### docs/standards/creative-director-matrix-part-2.md
+   1065  ### CD10. Claims and rights in creative
+   1238  ### CD11. Brand guidelines
+   1315  ### CD12. Testing and learning
+    801  ### CD13. Category and rival creative audit
+    976  ### CD14. Talent, influencers and permits
+    850  ### CD15. Production direction and budgets
+    778  ### CD16. Platform-native creative
+    960  ### CD17. Creative operations at volume
+    886  ### CD18. UAE audience adaptation
+    314  ### docs/standards/product-policy-2.md
+    263  ### project-manager
+   3036  ### operations-manager
+    977  ### creative-director
+    785  ### copywriter
+    286  ### graphic-designer
+   1972  ### social-media-manager
+     26  ### performance-lead
+     23  ### seo-specialist
+     22  ### ppc-specialist
+     93  ### docs/standards/product-policy-3.md
+     27  ### cro-specialist
+     36  ### crm-email-specialist
+     31  ### web-developer
+     21  ### logo-designer
+     28  ### business-kit-designer
+     25  ### community-manager
+     90  ### docs/standards/product-policy-4.md
+   2150  ## Standing releases
+   4085  ## Never automatic
+    535  ### docs/standards/product-policy-5.md
+    364  ## Settings
+   3717  ## Screens
+   2635  ## Services
+   1746  ## Conditional needs
+   9977  ### docs/standards/product-policy-6.md
+   1358  ### docs/standards/product-policy-7.md
+   7234  ## Lifecycle
+   8602  ### docs/standards/product-policy-8.md
+   3866  ### docs/standards/product-policy-9.md
+    514  ### docs/standards/product-policy.md
+     19  ## Action classes
+    630  ### all
+   1819  ### managing-director
+   4823  ### account-manager
+   1008  ### client-onboarding
+    976  ### marketing-strategist
+    484  ### docs/standards/quality-bar.md
+    706  ## 1. What the bar is for
+    355  ## 2. The area checklist
+   1370  ### How an area is checked
+   3267  ### The feeders
+   3679  ## 3. Critical failures
+   1525  ## 4. Who scores, and when
+   2330  ## 5. Against the market
+   2022  ## 6. The six tests
+   1131  ## 7. The delivery package
+    330  ## 8. The first two samples, and how the bar changes
+    822  ### docs/standards/seo-geo-bans.md
+    103  ## The owner's list, word for word
+   3102  ## 1. AI Crawler Access & Technical Architecture (1–20)
+   3945  ## 2. Content Structure & "Answer-First" Extractability (21–
+   2195  ## 3. Entity Graph, Schema.org & Structured Data (46–65)
+   1453  ## 4. Bilingual (English / Arabic) & International SEO/GEO (
+   4601  ## 5. Off-Site Authority, Brand Mentions & Media SEO (81–100
+   1484  ## The lead's rulings (LEDGER 4tc)
+    655  ## Further rulings (LEDGER 4tc)
+   3094  ## How each item is held
+   1086  ## Run it
+   1695  ## Where the gates run
+    625  ## Named gaps
+    368  ### docs/standards/ui-bans-2.md
+   1361  ## A. Where old guidance and 4sd disagreed: the ruling
+   1393  ## B. Against cheap and basic design
+   2010  ## C. Anything that looks machine-made: avoid all of it
+    374  ## D. How it is enforced
+   1132  ## E. Artwork, illustration and media (zero tolerance)
+    203  ### docs/standards/ui-bans-3.md
+     44  ## Part 1: the owner's text, word for word
+   1121  ## 1. Layout, grids and spatial architecture (1-20)
+   1783  ## 2. Typography and readability (21-40)
+   1656  ## 3. Color, surfaces and lighting (41-60)
+   1531  ## 4. Artwork, imagery and 3D graphics (61-80)
+   1703  ## 5. Iconography and micro-elements (81-100)
+   1249  ## 6. Motion, animation and physics (101-120)
+    181  ## 7. Navigation, forms and UX flows (121-140)
+   1962  ## 8. Content, copywriting and bilingual craft (141-160)
+    158  ## 9. Performance, engineering and responsiveness (161-180)
+   1958  ## 10. Brand authority and executive polish (181-200)
+   1389  ## Part 2: the lead's rulings (where the 200 meet earlier ru
+    289  ### docs/standards/ui-bans.md
+    678  ## 1. Layout and container anti-patterns
+    932  ## 2. Colour, lighting and shader anti-patterns
+    718  ## 3. Typography and bilingual (EN / AR) anti-patterns
+    665  ## 4. Iconography and graphic anti-patterns
+    423  ## 5. Motion and interaction anti-patterns
+    493  ## How the lead reads it with the other rules
+   1299  ### org/product-names.json
+    482  ### skills/copywriter/uae.md
+   1862  ## Language
+   1659  ## Calendar and greetings
+   1414  ## National symbols and content that stays out
+    914  ## Price and offer wording
+    527  ## Messaging and consent
+    457  ## Healthcare, tax and other regulated copy
+    569  ## Buying behaviour that changes the words
+    577  ### skills/social-design/SKILL.md
+   6045  ## The shape of `design`
+    268  ## Winners
+    128  ### skills/social-media-manager/frameworks/bilingual-posting
+    316  ## When to use
+    982  ## Decision rule
+    854  ## Craft rules
+    313  ## Community rule
+    400  ## Worked mini-example
+    871  ## Platform controls for two languages (read 2026-12-14)
+    479  ## Traps
+    550  ## Choosing
+    298  ### skills/social-media-manager/library/m6/sector-approvals.
+    291  ## When to use, and when not
+    691  ## What the compliance pack says, by name
+    574  ## The approval chain for the calendar
+    590  ## Rules: rule, start, depart, trap
+    440  ## Choosing
+    157  ## Quality gate
+    839  ### skills/studio-catalogue/reel-summary.md
+   2120  ### type-in-motion
+   1629  ### picture
+    861  ### graphics
+    349  ### brand
+   1561  ### recipes
+    301  ### write-on
+    115  ### path-morph
+    236  ### data-race
+    141  ### text-warp
+    274  ### geo
+    157  ### particles
+    139  ### puppet
+    114  ### physics2d
+    179  ### diagram
+    178  ### track-pin
+    851  ### made
+   2837  ### Steps of a motion (optional keys of `motion`, beside the
+    326  ### The script of a spoken reel or story (optional key `adSc
+    794  ### skills/taste/ai-tells.md
+   1400  ## How to judge
+    200  ## The families
+    557  ### 1. Importance with nothing behind it
+    451  ### 2. Arguing with nobody
+    538  ### 3. Counting to three
+    472  ### 4. Dodging the plain verb
+    342  ### 5. Authority on loan
+    981  ### 6. The template shows
+    469  ### 7. One rhythm from start to end
+    433  ### 8. Feelings named, questions for hype
+    552  ### 9. Talking to the person who asked
+   1257  ### 10. Arabic that was English first
+   2855  ### 11. Filler, hedges and borrowed gravity
+    874  ## The verdict
+    548  ## When a sign stays
+    735  ## Failure modes
+    564  ### skills/taste/defaults.md
+    766  ## The habit
+    621  ## How to tell you are holding a default
+    804  ## What counts as a reason
+    284  ## The defaults, by kind of work
+   1281  ### Logo
+   1306  ### Website
+   1310  ### Social post
+   1147  ### Brochure, profile and report
+    915  ### Film
+    859  ### Copy
+   1057  ## The moves log
+    665  ## Escapes that have already become defaults
+    373  ## When the default is right
+    606  ## Failure modes
+    346  ### skills/taste/gulf-cliches.md
+   1242  ## The list
+    205  ## When a cliché is right
+    267  ## Respect checks
+    215  ## Failure modes
+    821  ## Choosing
+    567  ### skills/taste/slop-arabic.md
+    523  ## Register
+    538  ## Calques and translated idioms
+    243  ## Over-vowelling and diacritics
+    308  ## Rhythm and shape
+    306  ## Typography and mixing scripts
+    234  ## Cultural check
+    404  ## The attested-usage note
+    411  ## Failure modes
+    574  ## Choosing
+    195  ### skills/taste/slop-design-sound.md
+   1541  ## Design
+    955  ## Sound, music and voice
+    230  ## Failure modes
+    710  ## Choosing
+    473  ### skills/taste/slop-english.md
+    563  ## Staging instead of stating
+    589  ## Rhythm by rule
+    800  ## Inflation and borrowed authority
+    316  ## Formatting by rule
+    398  ## Leftovers
+    114  ## Wrong reader
+    170  ## Brand voice check
+    145  ## When not to edit
+    265  ## Failure modes
+    593  ## Choosing
+    496  ### skills/taste/slop-picture-film.md
+   1204  ## Stills
+    643  ## Clips
+    322  ## Edit and grade
+    307  ## Review method
+    278  ## Failure modes
+    628  ## Choosing
+  14804  ### docs/ledger/rules-in-force.md
+    688  ### docs/standards/hand-offs.md
+   3424  ## 1. Five words, one meaning each
+   7021  ## 2. Release levels
+   3874  ## 3. Every template has the same frame
+     38  ## Open items
+   1979  ## Hand-off
+   1328  ## 4. Order of work
+   1284  ## 5. One home for each kind of fact
+    355  ## 6. Break-even is on contribution
+    570  ### skills/client-onboarding/frameworks/scope-and-rounds.md
+    998  ## What a senior does, and refuses
+    947  ## The scope grid
+   1840  ## Revision rounds: definitions to confirm
+    867  ## Price and revision rules (owner rules; you state them, yo
+    705  ### A new decision-maker reopens a signed brief
+    346  ## Regulated-sector rounds
+    376  ## Deliverable acceptance
+    798  ## Scope changes: pointer
+    462  ## Common failures and how to catch them
+    573  ## Worked example: Daleel Home Care
+    377  ## Choosing
+    100  ## Traps
+    662  ### skills/marketing-strategist/SKILL.md
+    559  ## Role
+   1496  ## Operating principles
+    588  ## Definition of done
+    996  ## Acting alone
+    409  ## Escalate to the Account Manager
+   2277  ## Start here: client words, then the file and section
+    204  ## Scope
+   8597  ## Router
+    301  ### skills/marketing-strategist/playbooks/annual-plan-360.md
+    213  ## Trigger
+    280  ## Inputs
+   2332  ## Steps
+   1995  ## The 360 launch sequence
+    330  ## Common failures
+    822  ## Worked example: Rimal Roastery, Ramadan and Eid 2027
+     74  ## Effort
+    172  ### skills/marketing-strategist/playbooks/journey-channel-pl
+     88  ## Trigger
+    271  ## Inputs
+   2984  ## Steps
+    513  ## Decision points
+    149  ## Quality gate
+    369  ## Failure modes
+     30  ## Effort
+    170  ### skills/marketing-strategist/playbooks/product-concept.md
+    152  ## Trigger
+    216  ## Inputs
+   1271  ## Steps
+    395  ## Decision points
+    182  ## Quality gate
+    163  ## Failure modes
+     57  ## Effort
+    444  ### skills/marketing-strategist/playbooks/team-briefing.md
+     86  ## Trigger
+    111  ## Inputs
+   1729  ## Steps
+    372  ## Decision points
+    144  ## Quality gate
+    267  ## Failure modes
+     58  ## Effort
+    785  ### skills/marketing-strategist/playbooks/win-plan.md
+   1765  ## Steps
+    470  ## Never
+    584  ### skills/social-media-manager/SKILL.md
+    800  ## Role
+   1785  ## Start here: task words that lead to a file
+   1833  ## Operating principles
+    392  ## Definition of done
+   1560  ## Acting alone
+    434  ## Escalate
+   8576  ## Files (the router)
+    429  ### skills/social-media-manager/playbooks/briefing-conduct.m
+    469  ## The person you are
+   1519  ## Turn shape
+   1105  ## Pace
+    503  ## Open with what you saw
+   2149  ## Adapt to the person
+    498  ## Use what the study found
+   2319  ## What the package is: say it right
+   1234  ## The price rule
+   1949  ## Limits: say it plainly, offer the nearest thing
+    600  ## Words the house rules refuse
+    939  ## Never
+   1173  ## Ending the meeting
+    468  ### skills/social-media-manager/playbooks/briefing-first-mee
+    594  ## What this is
+    678  ## How to use the map
+   1155  ## The must-haves
+    189  ## The areas
+    454  ### 1. Brand assets and brand guide
+    535  ### 2. Language of the captions and the pieces
+    659  ### 3. Who may appear on screen
+    458  ### 4. Products, services, offers, prices in posts
+    529  ### 5. Launches, events and the UAE calendar
+    428  ### 6. Audience and place
+    450  ### 7. The action wanted
+    425  ### 8. Taste: accounts he admires, looks to avoid
+    349  ### 9. Competitors
+    457  ### 10. Off-limits: topics, words, religion, politics
+    612  ### 11. Sector claim limits
+    744  ### 12. Approver, speed, posting times
+    206  ### 13. Hashtags, location tags, partners, mentions
+    287  ### 14. Past agency and what went wrong
+    206  ### 15. Seasonality of his trade
+    365  ### 16. Existing content: reuse, retire, rework
+    615  ### 17. Raw material: photos, clips, a person who can film
+    343  ### 18. Logo and colours on generated pieces
+    369  ### 19. Accessibility
+    457  ### 20. Sensitive moments
+    455  ### 21. Music
+    687  ### 22. Voiceover
+    713  ### 23. Video style: motion graphics, realistic generated vi
+    231  ### 24. Stories, and anything else
+    477  ### skills/social-media-manager/playbooks/briefing-hard-case
+   1407  ## The method for an ask nobody listed
+   1126  ## His own material
+   2140  ## Voice, music and look
+    744  ## People and privacy
+   1228  ## What he wants said
+   1282  ## Sectors with limits (no claim of approval, ever)
+   1131  ## Setups that are different
+   1258  ## Money, trust, and what he fears
+   1700  ## Approval and speed: no exceptions to the terms
+    581  ## When the meeting goes wrong
+    137  ### skills/social-media-manager/playbooks/carousel-and-thumb
+    386  ## Trigger
+    314  ## Tools and how the agent gets the result
+   1270  ## Carousel architecture (what the brief says)
+    153  ## Static posts
+    432  ## Thumbnails
+    332  ## Review
+    219  ## Failure modes
+    355  ## Worked mini-example
+    115  ### skills/social-media-manager/playbooks/monthly-calendar.m
+    452  ## Trigger
+    480  ## Inputs
+   2962  ## Steps
+   1616  ## The two packages: 4 and 7 pieces a week
+    628  ## Ramadan, Eid and launch months
+    624  ## Goal-backward planning
+    628  ## The first order
+    796  ## Decision points
+    143  ## Quality gate
+    445  ## Failure modes
+     39  ## Effort
+    449  ## Advanced method: the calendar stress read
+    221  ## Traps
+    255  ## Choosing (additional)
+    100  ### skills/social-media-manager/playbooks/schedule-and-publi
+    553  ## Trigger
+    139  ## Inputs
+   1532  ## Steps
+   1151  ## Banked and live posts, and the approver gap
+    267  ## Decision points
+     84  ## Quality gate
+    347  ## Failure modes
+     38  ## Effort
+    422  ## Advanced method: the post-time proof
+    371  ## Traps
+    320  ## Choosing
+    103  ### skills/social-media-manager/playbooks/video-brief.md
+    312  ## Trigger
+    189  ## Inputs
+   3945  ## Steps
+    424  ## Decision points
+    110  ## Quality gate
+    183  ## Failure modes
+     40  ## Effort
+    538  ## Platform facts to put in the spec (read 2026-12-14)
+    348  ## Advanced method: the brief test
+    233  ## Traps
+    296  ## Choosing (additional)
+   1192  ### skills/video-production/SKILL.md
+    598  ## What the agent makes and what a person does
+   1599  ## Operating principles
+    334  ## Definition of done
+    826  ## Acting alone
+   4128  ## Router
+    777  ### skills/zernio/SKILL.md
+   1115  ## What this pack is for
+    352  ## How to use it
+    834  ## Operating principles
+   3251  ## Router
+   7756  ### mistakes-of-agents
+    521  ### ui-bans-judge
+     85  ## Picture judge (17 items)
+    257  ## Visual judge (334 items)
+     88  ## Copy judge (116 items)
+     65  ## Flow judge (10 items)
+    286  ### review-bar
+   1807  ## How the director scores a piece
+   3115  ## Sign-off: must pass (a single failure is a decline)
+    449  ## Sign-off: should pass
+   1433  ## Before hand-off: all artifacts
+    368  ## The knowledge pool: a map of what exists
+    930  ### social-content
+    623  ## Your knowledge packs
+     50  ## Passages of your service's pool for this task
+     82  ### skills/copywriter/frameworks/social-search-words.md#L34-
+   3009  ## The method (about 40 minutes per post set)
+     80  ### skills/copywriter/frameworks/ad-script-craft.md#L153-194
+    540  ## 7. The call to action
+    717  ## 8. A picture for every line
+    865  ## 9. Words for the ear
+    119  ### skills/copywriter/playbooks/video-and-reel-scripts.md#L1
+    271  ## Trigger
+   4989  ## Steps
+    268  ### skills/copywriter/frameworks/ad-script-fields.md#L38-78 
+   1964  ## The check list
+     73  ### skills/copywriter/playbooks/radio-copy.md#L45-110 (d118b
+   4045  ## Steps
+    137  ### skills/copywriter/playbooks/social-captions.md#L1-61 (6b
+    334  ## Trigger
+   2904  ## Steps
+    632  ### skills/copywriter/examples/bayan-website-copy.md#L1-48 (
+    399  ## Brief
+      9  ## Pages
+   1088  ### Home
+     84  ### skills/copywriter/frameworks/social-search-words.md#L115
+    352  ## What was not found
+    340  ## Failure modes
+   1329  ## Worked example (Rimal Roastery)
+
+===== form (b): characters, heading =====
+     15  === SYSTEM ===
+     38  ## Rules that bind you on every call
+    328  ### docs/standards/ambition-copy.md
+    790  ## The rule
+   1091  ## What the check refuses
+    744  ## What each kind of work needs
+    355  ## Who carries it
+    392  ## Worked lines
+    435  ### docs/standards/creative-director-matrix-part-2.md
+   1065  ### CD10. Claims and rights in creative
+   1238  ### CD11. Brand guidelines
+   1315  ### CD12. Testing and learning
+    801  ### CD13. Category and rival creative audit
+    976  ### CD14. Talent, influencers and permits
+    850  ### CD15. Production direction and budgets
+    778  ### CD16. Platform-native creative
+    960  ### CD17. Creative operations at volume
+    886  ### CD18. UAE audience adaptation
+    314  ### docs/standards/product-policy-2.md
+    263  ### project-manager
+   3036  ### operations-manager
+    977  ### creative-director
+    785  ### copywriter
+    286  ### graphic-designer
+   1972  ### social-media-manager
+     26  ### performance-lead
+     23  ### seo-specialist
+     22  ### ppc-specialist
+     93  ### docs/standards/product-policy-3.md
+     27  ### cro-specialist
+     36  ### crm-email-specialist
+     31  ### web-developer
+     21  ### logo-designer
+     28  ### business-kit-designer
+     25  ### community-manager
+     90  ### docs/standards/product-policy-4.md
+   2150  ## Standing releases
+   4085  ## Never automatic
+    535  ### docs/standards/product-policy-5.md
+    364  ## Settings
+   3717  ## Screens
+   2635  ## Services
+   1746  ## Conditional needs
+   9977  ### docs/standards/product-policy-6.md
+   1358  ### docs/standards/product-policy-7.md
+   7234  ## Lifecycle
+   8602  ### docs/standards/product-policy-8.md
+   3866  ### docs/standards/product-policy-9.md
+    514  ### docs/standards/product-policy.md
+     19  ## Action classes
+    630  ### all
+   1819  ### managing-director
+   4823  ### account-manager
+   1008  ### client-onboarding
+    976  ### marketing-strategist
+    484  ### docs/standards/quality-bar.md
+    706  ## 1. What the bar is for
+    355  ## 2. The area checklist
+   1370  ### How an area is checked
+   3267  ### The feeders
+   3679  ## 3. Critical failures
+   1525  ## 4. Who scores, and when
+   2330  ## 5. Against the market
+   2022  ## 6. The six tests
+   1131  ## 7. The delivery package
+    330  ## 8. The first two samples, and how the bar changes
+    822  ### docs/standards/seo-geo-bans.md
+    103  ## The owner's list, word for word
+   3102  ## 1. AI Crawler Access & Technical Architecture (1–20)
+   3945  ## 2. Content Structure & "Answer-First" Extractability (21–
+   2195  ## 3. Entity Graph, Schema.org & Structured Data (46–65)
+   1453  ## 4. Bilingual (English / Arabic) & International SEO/GEO (
+   4601  ## 5. Off-Site Authority, Brand Mentions & Media SEO (81–100
+   1484  ## The lead's rulings (LEDGER 4tc)
+    655  ## Further rulings (LEDGER 4tc)
+   3094  ## How each item is held
+   1086  ## Run it
+   1695  ## Where the gates run
+    625  ## Named gaps
+    368  ### docs/standards/ui-bans-2.md
+   1361  ## A. Where old guidance and 4sd disagreed: the ruling
+   1393  ## B. Against cheap and basic design
+   2010  ## C. Anything that looks machine-made: avoid all of it
+    374  ## D. How it is enforced
+   1132  ## E. Artwork, illustration and media (zero tolerance)
+    203  ### docs/standards/ui-bans-3.md
+     44  ## Part 1: the owner's text, word for word
+   1121  ## 1. Layout, grids and spatial architecture (1-20)
+   1783  ## 2. Typography and readability (21-40)
+   1656  ## 3. Color, surfaces and lighting (41-60)
+   1531  ## 4. Artwork, imagery and 3D graphics (61-80)
+   1703  ## 5. Iconography and micro-elements (81-100)
+   1249  ## 6. Motion, animation and physics (101-120)
+    181  ## 7. Navigation, forms and UX flows (121-140)
+   1962  ## 8. Content, copywriting and bilingual craft (141-160)
+    158  ## 9. Performance, engineering and responsiveness (161-180)
+   1958  ## 10. Brand authority and executive polish (181-200)
+   1389  ## Part 2: the lead's rulings (where the 200 meet earlier ru
+    289  ### docs/standards/ui-bans.md
+    678  ## 1. Layout and container anti-patterns
+    932  ## 2. Colour, lighting and shader anti-patterns
+    718  ## 3. Typography and bilingual (EN / AR) anti-patterns
+    665  ## 4. Iconography and graphic anti-patterns
+    423  ## 5. Motion and interaction anti-patterns
+    493  ## How the lead reads it with the other rules
+   1299  ### org/product-names.json
+    482  ### skills/copywriter/uae.md
+   1862  ## Language
+   1659  ## Calendar and greetings
+   1414  ## National symbols and content that stays out
+    914  ## Price and offer wording
+    527  ## Messaging and consent
+    457  ## Healthcare, tax and other regulated copy
+    569  ## Buying behaviour that changes the words
+    577  ### skills/social-design/SKILL.md
+   6045  ## The shape of `design`
+    268  ## Winners
+    128  ### skills/social-media-manager/frameworks/bilingual-posting
+    316  ## When to use
+    982  ## Decision rule
+    854  ## Craft rules
+    313  ## Community rule
+    400  ## Worked mini-example
+    871  ## Platform controls for two languages (read 2026-12-14)
+    479  ## Traps
+    550  ## Choosing
+    298  ### skills/social-media-manager/library/m6/sector-approvals.
+    291  ## When to use, and when not
+    691  ## What the compliance pack says, by name
+    574  ## The approval chain for the calendar
+    590  ## Rules: rule, start, depart, trap
+    440  ## Choosing
+    157  ## Quality gate
+    839  ### skills/studio-catalogue/reel-summary.md
+   2120  ### type-in-motion
+   1629  ### picture
+    861  ### graphics
+    349  ### brand
+   1561  ### recipes
+    301  ### write-on
+    115  ### path-morph
+    236  ### data-race
+    141  ### text-warp
+    274  ### geo
+    157  ### particles
+    139  ### puppet
+    114  ### physics2d
+    179  ### diagram
+    178  ### track-pin
+    851  ### made
+   2837  ### Steps of a motion (optional keys of `motion`, beside the
+    326  ### The script of a spoken reel or story (optional key `adSc
+    794  ### skills/taste/ai-tells.md
+   1400  ## How to judge
+    200  ## The families
+    557  ### 1. Importance with nothing behind it
+    451  ### 2. Arguing with nobody
+    538  ### 3. Counting to three
+    472  ### 4. Dodging the plain verb
+    342  ### 5. Authority on loan
+    981  ### 6. The template shows
+    469  ### 7. One rhythm from start to end
+    433  ### 8. Feelings named, questions for hype
+    552  ### 9. Talking to the person who asked
+   1257  ### 10. Arabic that was English first
+   2855  ### 11. Filler, hedges and borrowed gravity
+    874  ## The verdict
+    548  ## When a sign stays
+    735  ## Failure modes
+    564  ### skills/taste/defaults.md
+    766  ## The habit
+    621  ## How to tell you are holding a default
+    804  ## What counts as a reason
+    284  ## The defaults, by kind of work
+   1281  ### Logo
+   1306  ### Website
+   1310  ### Social post
+   1147  ### Brochure, profile and report
+    915  ### Film
+    859  ### Copy
+   1057  ## The moves log
+    665  ## Escapes that have already become defaults
+    373  ## When the default is right
+    606  ## Failure modes
+    346  ### skills/taste/gulf-cliches.md
+   1242  ## The list
+    205  ## When a cliché is right
+    267  ## Respect checks
+    215  ## Failure modes
+    821  ## Choosing
+    567  ### skills/taste/slop-arabic.md
+    523  ## Register
+    538  ## Calques and translated idioms
+    243  ## Over-vowelling and diacritics
+    308  ## Rhythm and shape
+    306  ## Typography and mixing scripts
+    234  ## Cultural check
+    404  ## The attested-usage note
+    411  ## Failure modes
+    574  ## Choosing
+    195  ### skills/taste/slop-design-sound.md
+   1541  ## Design
+    955  ## Sound, music and voice
+    230  ## Failure modes
+    710  ## Choosing
+    473  ### skills/taste/slop-english.md
+    563  ## Staging instead of stating
+    589  ## Rhythm by rule
+    800  ## Inflation and borrowed authority
+    316  ## Formatting by rule
+    398  ## Leftovers
+    114  ## Wrong reader
+    170  ## Brand voice check
+    145  ## When not to edit
+    265  ## Failure modes
+    593  ## Choosing
+    496  ### skills/taste/slop-picture-film.md
+   1204  ## Stills
+    643  ## Clips
+    322  ## Edit and grade
+    307  ## Review method
+    278  ## Failure modes
+    628  ## Choosing
+  14804  ### docs/ledger/rules-in-force.md
+    688  ### docs/standards/hand-offs.md
+   3424  ## 1. Five words, one meaning each
+   7021  ## 2. Release levels
+   3874  ## 3. Every template has the same frame
+     38  ## Open items
+   1979  ## Hand-off
+   1328  ## 4. Order of work
+   1284  ## 5. One home for each kind of fact
+    355  ## 6. Break-even is on contribution
+    570  ### skills/client-onboarding/frameworks/scope-and-rounds.md
+    998  ## What a senior does, and refuses
+    947  ## The scope grid
+   1840  ## Revision rounds: definitions to confirm
+    867  ## Price and revision rules (owner rules; you state them, yo
+    705  ### A new decision-maker reopens a signed brief
+    346  ## Regulated-sector rounds
+    376  ## Deliverable acceptance
+    798  ## Scope changes: pointer
+    462  ## Common failures and how to catch them
+    573  ## Worked example: Daleel Home Care
+    377  ## Choosing
+    100  ## Traps
+    662  ### skills/marketing-strategist/SKILL.md
+    559  ## Role
+   1496  ## Operating principles
+    588  ## Definition of done
+    996  ## Acting alone
+    409  ## Escalate to the Account Manager
+   2277  ## Start here: client words, then the file and section
+    204  ## Scope
+   8597  ## Router
+    301  ### skills/marketing-strategist/playbooks/annual-plan-360.md
+    213  ## Trigger
+    280  ## Inputs
+   2332  ## Steps
+   1995  ## The 360 launch sequence
+    330  ## Common failures
+    822  ## Worked example: Rimal Roastery, Ramadan and Eid 2027
+     74  ## Effort
+    172  ### skills/marketing-strategist/playbooks/journey-channel-pl
+     88  ## Trigger
+    271  ## Inputs
+   2984  ## Steps
+    513  ## Decision points
+    149  ## Quality gate
+    369  ## Failure modes
+     30  ## Effort
+    170  ### skills/marketing-strategist/playbooks/product-concept.md
+    152  ## Trigger
+    216  ## Inputs
+   1271  ## Steps
+    395  ## Decision points
+    182  ## Quality gate
+    163  ## Failure modes
+     57  ## Effort
+    444  ### skills/marketing-strategist/playbooks/team-briefing.md
+     86  ## Trigger
+    111  ## Inputs
+   1729  ## Steps
+    372  ## Decision points
+    144  ## Quality gate
+    267  ## Failure modes
+     58  ## Effort
+    785  ### skills/marketing-strategist/playbooks/win-plan.md
+   1765  ## Steps
+    470  ## Never
+    584  ### skills/social-media-manager/SKILL.md
+    800  ## Role
+   1785  ## Start here: task words that lead to a file
+   1833  ## Operating principles
+    392  ## Definition of done
+   1560  ## Acting alone
+    434  ## Escalate
+   8576  ## Files (the router)
+    429  ### skills/social-media-manager/playbooks/briefing-conduct.m
+    469  ## The person you are
+   1519  ## Turn shape
+   1105  ## Pace
+    503  ## Open with what you saw
+   2149  ## Adapt to the person
+    498  ## Use what the study found
+   2319  ## What the package is: say it right
+   1234  ## The price rule
+   1949  ## Limits: say it plainly, offer the nearest thing
+    600  ## Words the house rules refuse
+    939  ## Never
+   1173  ## Ending the meeting
+    468  ### skills/social-media-manager/playbooks/briefing-first-mee
+    594  ## What this is
+    678  ## How to use the map
+   1155  ## The must-haves
+    189  ## The areas
+    454  ### 1. Brand assets and brand guide
+    535  ### 2. Language of the captions and the pieces
+    659  ### 3. Who may appear on screen
+    458  ### 4. Products, services, offers, prices in posts
+    529  ### 5. Launches, events and the UAE calendar
+    428  ### 6. Audience and place
+    450  ### 7. The action wanted
+    425  ### 8. Taste: accounts he admires, looks to avoid
+    349  ### 9. Competitors
+    457  ### 10. Off-limits: topics, words, religion, politics
+    612  ### 11. Sector claim limits
+    744  ### 12. Approver, speed, posting times
+    206  ### 13. Hashtags, location tags, partners, mentions
+    287  ### 14. Past agency and what went wrong
+    206  ### 15. Seasonality of his trade
+    365  ### 16. Existing content: reuse, retire, rework
+    615  ### 17. Raw material: photos, clips, a person who can film
+    343  ### 18. Logo and colours on generated pieces
+    369  ### 19. Accessibility
+    457  ### 20. Sensitive moments
+    455  ### 21. Music
+    687  ### 22. Voiceover
+    713  ### 23. Video style: motion graphics, realistic generated vi
+    231  ### 24. Stories, and anything else
+    477  ### skills/social-media-manager/playbooks/briefing-hard-case
+   1407  ## The method for an ask nobody listed
+   1126  ## His own material
+   2140  ## Voice, music and look
+    744  ## People and privacy
+   1228  ## What he wants said
+   1282  ## Sectors with limits (no claim of approval, ever)
+   1131  ## Setups that are different
+   1258  ## Money, trust, and what he fears
+   1700  ## Approval and speed: no exceptions to the terms
+    581  ## When the meeting goes wrong
+    137  ### skills/social-media-manager/playbooks/carousel-and-thumb
+    386  ## Trigger
+    314  ## Tools and how the agent gets the result
+   1270  ## Carousel architecture (what the brief says)
+    153  ## Static posts
+    432  ## Thumbnails
+    332  ## Review
+    219  ## Failure modes
+    355  ## Worked mini-example
+    115  ### skills/social-media-manager/playbooks/monthly-calendar.m
+    452  ## Trigger
+    480  ## Inputs
+   2962  ## Steps
+   1616  ## The two packages: 4 and 7 pieces a week
+    628  ## Ramadan, Eid and launch months
+    624  ## Goal-backward planning
+    628  ## The first order
+    796  ## Decision points
+    143  ## Quality gate
+    445  ## Failure modes
+     39  ## Effort
+    449  ## Advanced method: the calendar stress read
+    221  ## Traps
+    255  ## Choosing (additional)
+    100  ### skills/social-media-manager/playbooks/schedule-and-publi
+    553  ## Trigger
+    139  ## Inputs
+   1532  ## Steps
+   1151  ## Banked and live posts, and the approver gap
+    267  ## Decision points
+     84  ## Quality gate
+    347  ## Failure modes
+     38  ## Effort
+    422  ## Advanced method: the post-time proof
+    371  ## Traps
+    320  ## Choosing
+    103  ### skills/social-media-manager/playbooks/video-brief.md
+    312  ## Trigger
+    189  ## Inputs
+   3945  ## Steps
+    424  ## Decision points
+    110  ## Quality gate
+    183  ## Failure modes
+     40  ## Effort
+    538  ## Platform facts to put in the spec (read 2026-12-14)
+    348  ## Advanced method: the brief test
+    233  ## Traps
+    296  ## Choosing (additional)
+   1192  ### skills/video-production/SKILL.md
+    598  ## What the agent makes and what a person does
+   1599  ## Operating principles
+    334  ## Definition of done
+    826  ## Acting alone
+   4128  ## Router
+    777  ### skills/zernio/SKILL.md
+   1115  ## What this pack is for
+    352  ## How to use it
+    834  ## Operating principles
+   3251  ## Router
+   7756  ### mistakes-of-agents
+    521  ### ui-bans-judge
+     85  ## Picture judge (17 items)
+    257  ## Visual judge (334 items)
+     88  ## Copy judge (116 items)
+     65  ## Flow judge (10 items)
+    286  ### review-bar
+   1807  ## How the director scores a piece
+   3115  ## Sign-off: must pass (a single failure is a decline)
+    449  ## Sign-off: should pass
+   1433  ## Before hand-off: all artifacts
+    368  ## The knowledge pool: a map of what exists
+    930  ### social-content
+    623  ## Your knowledge packs
+     50  ## Passages of your service's pool for this task
+     82  ### skills/copywriter/frameworks/social-search-words.md#L34-
+   3009  ## The method (about 40 minutes per post set)
+     80  ### skills/copywriter/frameworks/ad-script-craft.md#L153-194
+    540  ## 7. The call to action
+    717  ## 8. A picture for every line
+    865  ## 9. Words for the ear
+    119  ### skills/copywriter/playbooks/video-and-reel-scripts.md#L1
+    271  ## Trigger
+   4989  ## Steps
+    268  ### skills/copywriter/frameworks/ad-script-fields.md#L38-78 
+   1964  ## The check list
+     73  ### skills/copywriter/playbooks/radio-copy.md#L45-110 (d118b
+   4045  ## Steps
+    137  ### skills/copywriter/playbooks/social-captions.md#L1-61 (6b
+    334  ## Trigger
+   2904  ## Steps
+    632  ### skills/copywriter/examples/bayan-website-copy.md#L1-48 (
+    399  ## Brief
+      9  ## Pages
+   1088  ### Home
+     84  ### skills/copywriter/frameworks/social-search-words.md#L115
+    352  ## What was not found
+    340  ## Failure modes
+   1067  ## Worked example (Rimal Roastery)
+    250  ## The guides for this action: film-script
+    939  ### G1 from docs/benchmarks/words/ws5-creator-founder-script
+     67  ## 1. Platform wording and placement rules (these shape a sc
+   1626  ### 1.1 Instagram and Facebook (Meta)
+    958  ### 1.2 TikTok
+    417  ### 1.3 YouTube
+   1318  ### 1.4 Regulators
+   2960  ## 2. What the creator-ad studies say
+     96  ## 3. Craft by script type
+   1483  ### 3.1 UGC and creator-led (stage 1 to 3)
+   1837  ### 3.2 Founder-led video (stage 2 to 4)
+    366  ### 3.3 Talking head and explainers
+   2131  ### 3.4 Podcast and long YouTube
+   1125  ## 4. Briefing a creator so the script still sounds like the
+    482  ## 5. Where persuasion becomes manipulation in creator work
+   2037  ## 6. What our packs lack
+    575  ## 7. Not found or claimed, not shown
+   1102  ## Sources (all read 2026-12-11 unless noted)
+    762  ### G2 from skills/copywriter/frameworks/hook-starter-bank.m
+   1115  ## Cold reach (they do not know us yet)
+    970  ## Trust (why believe a stranger)
+    973  ## Proof (a fact, a result, a date)
+    864  ## Sell (they know the problem; ask for the next step)
+    476  ## Wrong-footers and no-word openers (any stage)
+    295  ## Using the bank
+     60  ### G3 from skills/copywriter/frameworks/ad-script-craft.md
+   1499  ## 4. The hook (about 1.5 seconds)
+    433  ## 5. The lead and the stakes
+   1086  ## 6. The body loop
+    540  ## 7. The call to action
+    717  ## 8. A picture for every line
+    865  ## 9. Words for the ear
+    661  ## 10. Delivery and length
+    446  ### G4 from docs/benchmarks/words/ws2-story-for-ads.md
+   2331  ## 1. Evidence on how story works in ads
+    998  ## 2. The canon, in our words (not re-fetched)
+   1345  ## 3. Structures by length (what holds, and on what basis)
+   3148  ## 4. Award work described by what it does
+    650  ## 5. Emotion against information
+    449  ## 6. Brand role
+    635  ## 7. Series and episodic stories
+   2756  ## 8. What our packs lack
+    281  ## 9. Not found and to do
+   1067  ## Sources
+     67  ### G5 from skills/copywriter/frameworks/verbal-hooks-retent
+   1183  ## What the first seconds must do
+   1730  ## The hook list (one list, one count rule)
+     66  ### G6 from skills/copywriter/playbooks/video-and-reel-scrip
+   4989  ## Steps
+    163  ## Quality gate
+     60  ### G7 from skills/copywriter/frameworks/ad-script-craft.md
+    400  ## Failure modes
+    656  ### G8 from skills/taste/great-hook-script-story.md
+   1755  ## 1. The hook: weak signs
+   1193  ## 2. The script: weak signs
+   1161  ## 3. The story: weak signs
+    210  ## 4. Quick test
+    551  ## Choosing
+   6489  ### G9 from skills/judge-standards/standards-story.md
+   1641  ## The creative director's rubric
+    540  ## Reference sites
+
+===== form (c): characters, heading =====
+     81  === SYSTEM ===
+     32  ## Rules that bind this action
+    328  ### docs/standards/ambition-copy.md
+    790  ## The rule
+   1091  ## What the check refuses
+    744  ## What each kind of work needs
+    355  ## Who carries it
+    394  ## Worked lines
+   1301  ### org/product-names.json
+    482  ### skills/copywriter/uae.md
+   1862  ## Language
+   1659  ## Calendar and greetings
+   1414  ## National symbols and content that stays out
+    914  ## Price and offer wording
+    527  ## Messaging and consent
+    457  ## Healthcare, tax and other regulated copy
+    571  ## Buying behaviour that changes the words
+    794  ### skills/taste/ai-tells.md
+   1400  ## How to judge
+    200  ## The families
+    557  ### 1. Importance with nothing behind it
+    451  ### 2. Arguing with nobody
+    538  ### 3. Counting to three
+    472  ### 4. Dodging the plain verb
+    342  ### 5. Authority on loan
+    981  ### 6. The template shows
+    469  ### 7. One rhythm from start to end
+    433  ### 8. Feelings named, questions for hype
+    552  ### 9. Talking to the person who asked
+   1257  ### 10. Arabic that was English first
+   2855  ### 11. Filler, hedges and borrowed gravity
+    874  ## The verdict
+    548  ## When a sign stays
+    737  ## Failure modes
+    564  ### skills/taste/defaults.md
+    766  ## The habit
+    621  ## How to tell you are holding a default
+    804  ## What counts as a reason
+    284  ## The defaults, by kind of work
+   1281  ### Logo
+   1306  ### Website
+   1310  ### Social post
+   1147  ### Brochure, profile and report
+    915  ### Film
+    859  ### Copy
+   1057  ## The moves log
+    665  ## Escapes that have already become defaults
+    373  ## When the default is right
+    608  ## Failure modes
+    346  ### skills/taste/gulf-cliches.md
+   1242  ## The list
+    205  ## When a cliché is right
+    267  ## Respect checks
+    215  ## Failure modes
+    823  ## Choosing
+    473  ### skills/taste/slop-english.md
+    563  ## Staging instead of stating
+    589  ## Rhythm by rule
+    800  ## Inflation and borrowed authority
+    316  ## Formatting by rule
+    398  ## Leftovers
+    114  ## Wrong reader
+    170  ## Brand voice check
+    145  ## When not to edit
+    265  ## Failure modes
+    595  ## Choosing
+    496  ### skills/taste/slop-picture-film.md
+   1204  ## Stills
+    643  ## Clips
+    322  ## Edit and grade
+    307  ## Review method
+    278  ## Failure modes
+    630  ## Choosing
+  14806  ### docs/ledger/rules-in-force.md
+   7758  ### mistakes-of-agents
+    521  ### ui-bans-judge
+     85  ## Picture judge (17 items)
+    257  ## Visual judge (334 items)
+     88  ## Copy judge (116 items)
+     67  ## Flow judge (10 items)
+    286  ### review-bar
+   1807  ## How the director scores a piece
+   3115  ## Sign-off: must pass (a single failure is a decline)
+    449  ## Sign-off: should pass
+   1434  ## Before hand-off: all artifacts
+    250  ## The guides for this action: film-script
+    939  ### G1 from docs/benchmarks/words/ws5-creator-founder-script
+     67  ## 1. Platform wording and placement rules (these shape a sc
+   1626  ### 1.1 Instagram and Facebook (Meta)
+    958  ### 1.2 TikTok
+    417  ### 1.3 YouTube
+   1318  ### 1.4 Regulators
+   2960  ## 2. What the creator-ad studies say
+     96  ## 3. Craft by script type
+   1483  ### 3.1 UGC and creator-led (stage 1 to 3)
+   1837  ### 3.2 Founder-led video (stage 2 to 4)
+    366  ### 3.3 Talking head and explainers
+   2131  ### 3.4 Podcast and long YouTube
+   1125  ## 4. Briefing a creator so the script still sounds like the
+    482  ## 5. Where persuasion becomes manipulation in creator work
+   2037  ## 6. What our packs lack
+    575  ## 7. Not found or claimed, not shown
+   1102  ## Sources (all read 2026-12-11 unless noted)
+    762  ### G2 from skills/copywriter/frameworks/hook-starter-bank.m
+   1115  ## Cold reach (they do not know us yet)
+    970  ## Trust (why believe a stranger)
+    973  ## Proof (a fact, a result, a date)
+    864  ## Sell (they know the problem; ask for the next step)
+    476  ## Wrong-footers and no-word openers (any stage)
+    295  ## Using the bank
+     60  ### G3 from skills/copywriter/frameworks/ad-script-craft.md
+   1499  ## 4. The hook (about 1.5 seconds)
+    433  ## 5. The lead and the stakes
+   1086  ## 6. The body loop
+    540  ## 7. The call to action
+    717  ## 8. A picture for every line
+    865  ## 9. Words for the ear
+    661  ## 10. Delivery and length
+    446  ### G4 from docs/benchmarks/words/ws2-story-for-ads.md
+   2331  ## 1. Evidence on how story works in ads
+    998  ## 2. The canon, in our words (not re-fetched)
+   1345  ## 3. Structures by length (what holds, and on what basis)
+   3148  ## 4. Award work described by what it does
+    650  ## 5. Emotion against information
+    449  ## 6. Brand role
+    635  ## 7. Series and episodic stories
+   2756  ## 8. What our packs lack
+    281  ## 9. Not found and to do
+   1067  ## Sources
+     67  ### G5 from skills/copywriter/frameworks/verbal-hooks-retent
+   1183  ## What the first seconds must do
+   1730  ## The hook list (one list, one count rule)
+     66  ### G6 from skills/copywriter/playbooks/video-and-reel-scrip
+   4989  ## Steps
+    163  ## Quality gate
+     60  ### G7 from skills/copywriter/frameworks/ad-script-craft.md
+    400  ## Failure modes
+    656  ### G8 from skills/taste/great-hook-script-story.md
+   1755  ## 1. The hook: weak signs
+   1193  ## 2. The script: weak signs
+   1161  ## 3. The story: weak signs
+    210  ## 4. Quick test
+    551  ## Choosing
+   6489  ### G9 from skills/judge-standards/standards-story.md
+   1641  ## The creative director's rubric
+    540  ## Reference sites

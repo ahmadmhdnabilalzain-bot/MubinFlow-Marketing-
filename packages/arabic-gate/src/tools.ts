@@ -22,6 +22,6 @@ export async function marketingRunDefaultTools(
   if (on.includes("languagetool")) {
     out.push(await marketingRunLanguageTool(lines));
   }
-  if (on.includes("camel")) out.push(marketingRunCamel(lines));
+  if (on.includes("camel")) out.push(await marketingRunCamel(lines));
   return out;
 }
