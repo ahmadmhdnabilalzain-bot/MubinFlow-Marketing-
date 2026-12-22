@@ -80,6 +80,22 @@ function needsClient(c: Ctx, m: Release): boolean {
     || (word === "unless-standing" && m.standingRelease === undefined);
 }
 
+type Ours = Extract<MarketingMove, { kind: "source-corrected" }>;
+
+/** Our own act, never the client's: what the document was built from
+ * was corrected before the client approved it, so it is built again. */
+export function marketingSourceCorrected(c: Ctx, m: Ours): Out {
+  if (!readable(c, m)) return asRefusal();
+  try { return reopen(c, m); } catch { return asRefusal(); }
+}
+
+/** The same bars as a client's return: signed off, client approves it,
+ * not approved yet. */
+function reopen(c: Ctx, m: Ours): Out {
+  return clientBack(c, { kind: "client-return", name: m.by, role: m.by,
+    date: m.date });
+}
+
 /** A document with no signer carries its client approval in the release. */
 function carried(c: Ctx, m: Release): Out | null {
   const own = c.entry.signOff === null && needsClient(c, m);

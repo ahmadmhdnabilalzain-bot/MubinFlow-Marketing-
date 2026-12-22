@@ -24,6 +24,7 @@ export function standInSeat(log, dieAt = null) {
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
     if (step === 'first-screen-ar') return json(screenAr(task));
+    if (step.startsWith('turns-')) return json(turnsSaid(step, task));
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
       const home = page === 'Home';
@@ -33,7 +34,8 @@ export function standInSeat(log, dieAt = null) {
       return json({ heading, english: pageText(heading, '', SAMPLE,
         'Section').replace('## Section one', `## ${task.match(
         /Hold a "## ([^"]+)"/)?.[1] ?? 'Section one'}`).replace(
-        /(## Vision\n\n)/, '$1We aim higher. ') + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
+        /(## Vision\n\n)/, '$1We aim higher. ')
+        + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
         ctaLabel: one ?? 'Send the form', ctaLabel2: two, titleEn: page,
         descriptionEn: `The ${page} page.` });
     }
@@ -49,7 +51,8 @@ export function standInSeat(log, dieAt = null) {
       '## الرؤية');
     return json({ arabic,
       gloss: 'A fixture line standing in.',
-      ctaLabelAr: ar, ctaLabel2Ar: ar, titleAr: ar.slice(0, 60), descriptionAr: ar });
+      ctaLabelAr: ar, ctaLabel2Ar: ar, titleAr: ar.slice(0, 60),
+      descriptionAr: ar });
   };
 }
 
@@ -77,6 +80,12 @@ const screenAr = (task) => ({ lines: JSON.parse(task.slice(
   ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
   .join(' ') })) });
 
+/** Filler lines for each screen of the tour. */
+const turnsSaid = (step, task) => ({ lines: JSON.parse(task.slice(
+  task.lastIndexOf('\n[') + 1)).map((l) => (step.startsWith('turns-en')
+  ? { screen: l.screen, en: 'The team sees this work in one place.' }
+  : { id: l.id, ar: 'ترون هذا العمل في مكان واحد.' })) });
+
 const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])
   .map((p) => p.id);
 
@@ -95,7 +104,7 @@ export function reviewingSession(client, now, log) {
     await call(r, 'artifact_read', { client, artifact });
     if (names.includes('signoff_decide')) {
       const { signs } = await import(
-        '../../../tools/lib/make-testkit.mjs');
+        './make-testkit.mjs');
       log.push(`sign ${artifact}`);
       // a reviewer's open notes are carried as open items
       return signs(client, artifact, 'pass', version,

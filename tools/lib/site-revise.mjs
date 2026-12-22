@@ -1,6 +1,7 @@
 // A returned website document is rebuilt from the repaired facts as the
 // next version (W-SITE-DOCS), answering each open blocking point. The
 // writer states what the new version does about each; it may say none.
+import { asksOf } from './site-remake.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -27,9 +28,13 @@ const shownOf = ({ builtFrom, openItems, handOff }) =>
 
 /** The document as version `before.version + 1`, with its answers. */
 export async function revised(ctx, facts, before, built) {
-  const open = openBlocking(before);
+  const asks = asksOf(before).map((text, i) => ({ id: `client-${i + 1}`,
+    text: `The client asks: ${text}` }));
+  const open = [...openBlocking(before), ...asks];
   const document = { ...built.document, envelope: {
     ...built.document.envelope, version: before.version + 1 } };
+  // our own correction: no one asked anything, so nothing is answered
+  if (open.length === 0) return { document };
   const ids = open.map((p) => p.id);
   const said = await seatRepaired(ctx, { role: 'copywriter', system: RULES,
     step: `answers-${document.envelope.artifact}-v${before.version + 1}`,
@@ -37,7 +42,11 @@ export async function revised(ctx, facts, before, built) {
       .join('\n')}\n[ENVELOPE]\n${shownOf(document.envelope)}\n`
       + `[END ENVELOPE]\n[NEW DOCUMENT]\n${JSON.stringify(document.body)}\n`
       + '[END NEW DOCUMENT]' }, faultsOf(ids));
-  document.envelope.answers = ids.map((point) => ({ point, done:
-    said.answers.find((a) => a.point === point).done.trim() }));
+  const done = (id) => said.answers.find((a) => a.point === id).done.trim();
+  document.envelope.answers = openBlocking(before)
+    .map((p) => ({ point: p.id, done: done(p.id) }));
+  document.envelope.openItems = [...asks.map((a) => ({ owner: 'client',
+    item: `Our answer to "${a.text}": ${done(a.id)}`.slice(0, 300) })),
+  ...list(document.envelope.openItems)];
   return { document };
 }
