@@ -856,5 +856,12 @@
    "tools/lib/done-gate.mjs"
   ],
   "why": "a done visual record without a trace is refused, whatever it says"
+ },
+ {
+  "id": "4yu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the owner's own social order: four named pieces, one at a time"
  }
 ]

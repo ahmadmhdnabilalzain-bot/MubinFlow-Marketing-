@@ -11,6 +11,7 @@ import { needSentences, shortOf, sourceOf } from './site-source.mjs';
 import { legalOf } from './site-legal.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { proofOf } from './site-proof.mjs';
+import { hostOf } from './host-settings.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const val = (i, k) => i?.floor?.[k]?.value ?? '';
@@ -132,6 +133,7 @@ export function factsOf(order) {
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
     amendments: list(order.amendments).map((a) => a.said),
+    host: hostOf(order),
     concept: concept ? { id: concept.id, headline: headlineOf(concept),
       message: concept.message, leadBelief: concept.leadBelief,
       centralIdea: concept.centralIdea, layout: list(concept.layout),
@@ -142,7 +144,7 @@ export function factsOf(order) {
 /** Why the facts cannot carry the documents; [] when they can. */
 export function factsProblems(f) {
   const out = [];
-  out.push(...list(f.conflicts), ...list(f.products)
+  out.push(...list(f.host?.problems), ...list(f.conflicts), ...list(f.products)
     .filter((p) => !p.kind).map((p) => `site-source: no signed document `
       + `states the action of ${p.name}`));
   if (f.pages.length === 0) out.push('site-facts: no confirmed pages');

@@ -2,13 +2,17 @@
 // action of each product, never one button for all. Pure.
 import { slugOf } from './site-facts.mjs';
 import { productOf } from './site-rows.mjs';
+import { GIVEN } from './host-settings.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CLIENT_APP = 'client-app: address not yet given';
 const isHome = (p) => p.toLowerCase() === 'home';
 const starts = (label) => label.split(' ')[0].toLowerCase();
 
-export const destinationOf = (p) => (p.kind === 'app' ? CLIENT_APP
+const appAt = (host) => (host?.app
+  ? `client-app: ${GIVEN} (${host.app.setting})` : CLIENT_APP);
+
+export const destinationOf = (p, host) => (p.kind === 'app' ? appAt(host)
   : `/contact?product=${slugOf(p.short).slice(1)}#form`);
 
 /** The products whose actions the page carries, in button order. */
@@ -43,9 +47,9 @@ export function callsOf(name, f, en, ar) {
   const t = (v) => String(v).trim();
   const acts = actionsOn(name, f);
   const first = { label: { en: t(en.ctaLabel), ar: t(ar.ctaLabelAr) },
-    destination: acts[0] ? destinationOf(acts[0])
+    destination: acts[0] ? destinationOf(acts[0], f.host)
       : /^contact/i.test(name) ? '/contact#form' : '/contact' };
   return acts[1] ? [first, { label: { en: t(en.ctaLabel2),
-    ar: t(ar.ctaLabel2Ar) }, destination: destinationOf(acts[1]) }]
+    ar: t(ar.ctaLabel2Ar) }, destination: destinationOf(acts[1], f.host) }]
     : [first];
 }

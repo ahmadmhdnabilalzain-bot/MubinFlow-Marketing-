@@ -2,6 +2,7 @@
 // Arabic through the Arabic gate. Pages are written side by side from
 // one fact sheet, so they agree; each answer is checked and kept.
 import { conceptOf } from './website-makers.mjs';
+import { engineFaults } from './site-engine-check.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
 import { englishOfScreen, firstScreenDraft } from './site-first-screen.mjs';
@@ -12,7 +13,7 @@ import {
   arabicItem, englishOnly, legalItem, legalLines, legalRow, missingLegal,
 } from './site-legal.mjs';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
-import { gateGroups, gateOnce, splitPage } from './site-gate-lines.mjs';
+import { gateGroups, gateOnce, pageLines } from './site-gate-lines.mjs';
 import { SHAPE, sectionsOf, shapeFaults } from './site-copy-shape.mjs';
 import {
   countFaults, footerFaultsOf, namedFaults,
@@ -119,6 +120,10 @@ const arabicShape = (page, en, text) => shapeFaults(text, {
 const headline = (page, en, text) => (isHome(page)
   ? headlineFaults(en.arabicHeadline, text) : []);
 
+const engineFields = (f, en, a) => engineFaults(
+  pageLines(en, a, LINES).lines,
+  f.client).map((fault) => ({ field: 'arabic', fault }));
+
 const arabicFaults = (f, page, en) => (a) => {
   const out = copyFaults({ arabic: a.arabic, ctaLabelAr: a.ctaLabelAr,
     titleAr: a.titleAr, descriptionAr: a.descriptionAr }, f);
@@ -131,7 +136,8 @@ const arabicFaults = (f, page, en) => (a) => {
   }
   if (!/[\u0600-\u06FF]/.test(a.arabic ?? '')) out.push({ field: 'arabic',
     fault: 'holds no Arabic' });
-  return [...out, ...sizeFaults(a), ...namedFaults(f, page,
+  return [...out, ...sizeFaults(a), ...engineFields(f, en, a),
+    ...namedFaults(f, page,
     { arabic: a.arabic }), ...footerFaultsOf(f, page, { arabic: a.arabic }),
   ...headline(page, en, a.arabic), ...arabicShape(page, en, a.arabic)
       .map((x) => ({ field: 'arabic', fault: x }))];
@@ -148,10 +154,7 @@ const HOME_STEP = stepOf('home');
  * lines are kept, and they meet the same rules as the writer's own. */
 function pageGroup(f, step, en, ar) {
   const signed = step === HOME_STEP ? f.concept.headline.ar : null;
-  const page = splitPage(ar.arabic, en.english);
-  const lines = [...page.lines,
-    ...LINES.filter((id) => ar[id])
-      .map((id) => ({ id, ar: ar[id] }))];
+  const { page, lines } = pageLines(en, ar, LINES);
   const rebuilt = (back) => ({ ...ar, arabic: page.join(back),
     ...Object.fromEntries(back.filter((l) => LINES.includes(l.id))
       .map((l) => [l.id, l.ar])) });

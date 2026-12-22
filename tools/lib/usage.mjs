@@ -30,6 +30,7 @@ import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
+import { answerFaults } from './door-lines.mjs';
 import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
@@ -341,7 +342,8 @@ async function judged(dir, c, r, e, k, a, callId, order) {
   const text = typeof a?.text === "string" ? a.text
     : typeof a?.answer?.text === "string" ? a.answer.text : null;
   if (text === null) return;
-  const faults = reviewFaults(c, await checkOutput(k, text));
+  const faults = reviewFaults(c, await answerFaults(c, text,
+    (t) => checkOutput(k, t)));
   if (faults.length === 0) return;
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
     units: a.units, requestId: a.requestId, basis: "reported", order,
@@ -531,7 +533,7 @@ export async function gatedHttp(r) {
 export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
-    stepKind: spec.stepKind }) };
+    stepKind: spec.stepKind, answers: spec.answers }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
   const k = doorOf(c, dir);
