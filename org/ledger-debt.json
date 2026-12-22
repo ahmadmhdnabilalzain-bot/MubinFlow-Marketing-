@@ -703,9 +703,9 @@
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "The one-at-a-time mode is built (social-one-by-one.test). Still",
-   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
-   "and the owner's order opened with oneByOne."
+   "Mode and one-piece maker built (social-one-by-one.test,",
+   "social-order-next.test). Still open: the owner's order opened",
+   "with oneByOne, when the pool is ready."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"
