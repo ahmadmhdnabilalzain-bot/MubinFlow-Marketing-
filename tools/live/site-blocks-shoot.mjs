@@ -25,9 +25,24 @@ const e of l.getEntries())window.__l=e.startTime}).observe({type:
 for(const e of l.getEntries())if(!e.hadRecentInput)window.__c+=e.value})
 .observe({type:'layout-shift',buffered:true})`;
 
+// --frames: motion on, the screen as a visitor sees it part way through
+const frames = args.includes('--frames');
+async function framesOf(page, id, lang, w) {
+  const at = await page.$eval(`.blk-${id}`, (e) => [e.getBoundingClientRect()
+    .top + scrollY, e.offsetHeight]);
+  for (const [i, f] of [0.12, 0.45, 0.78].entries()) {
+    await page.evaluate((y) => scrollTo(0, y), at[0] + at[1] * f - 300);
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: path.join(out,
+      `${id}-${look}-${lang}-${w}-frame${i + 1}.jpg`), type: 'jpeg',
+    quality: 70 });
+  }
+}
+
 const report = [];
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shoot-'));
-const built = await buildBlocks(dir, { ids, look,
+const built = await buildBlocks(dir, { look,
+  ids: ids.filter((i) => i !== 'footer'),
   ...JSON.parse(flag('--extra') ?? '{}') });
 if (!built.ok) throw new Error(JSON.stringify(built.faults));
 const server = await serve(built.out);
@@ -35,7 +50,8 @@ const browser = await launchQa();
 for (const lang of ['en', 'ar']) {
   for (const w of widths) {
     const ctx = await browser.newContext({ viewport: { width: w,
-      height: w < 600 ? 780 : 900 }, reducedMotion: 'reduce' });
+      height: w < 600 ? 780 : 900 },
+      reducedMotion: frames ? 'no-preference' : 'reduce' });
     const page = await ctx.newPage();
     await page.addInitScript(WATCH);
     await page.goto(`${server.origin}/${lang}/index.html`,
@@ -47,8 +63,9 @@ for (const lang of ['en', 'ar']) {
       over: document.documentElement.scrollWidth - innerWidth }));
     report.push({ lang, width: w, ...facts });
     for (const id of ids) {
-      const el = await page.$(`.blk-${id}`);
-      if (el) await el.screenshot({ path: path.join(out,
+      const el = await page.$(id === 'footer' ? '.bk-foot' : `.blk-${id}`);
+      if (el && frames) await framesOf(page, id, lang, w);
+      else if (el) await el.screenshot({ path: path.join(out,
         `${id}-${look}-${lang}-${w}.jpg`), type: 'jpeg', quality: 72 });
     }
     await ctx.close();

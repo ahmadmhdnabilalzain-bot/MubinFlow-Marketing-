@@ -5,9 +5,18 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { fitFaults } from './schema.mjs';
+import bento from './bento.mjs';
+import compare from './compare.mjs';
 import figures from './figures.mjs';
+import object from './object.mjs';
+import pricing from './pricing.mjs';
+import proof from './proof.mjs';
+import story from './story.mjs';
+import beforeAfter from './switch.mjs';
+import timeline from './timeline.mjs';
 
-export const BLOCKS = Object.fromEntries([figures].map((b) => [b.id, b]));
+export const BLOCKS = Object.fromEntries([bento, compare, figures, object,
+  pricing, proof, story, beforeAfter, timeline].map((b) => [b.id, b]));
 
 /** The block's content for these nodes, or null when it cannot be made.
  * `given`: { screen, filed }. */
@@ -40,8 +49,9 @@ export function cutOf(theme) {
 }
 
 /** The stylesheet of the blocks a page places; '' when it places none. */
-export function blockCss(ids, theme) {
+export function blockCss(ids, theme, footer) {
   const used = [...new Set(ids)].filter((id) => BLOCKS[id]);
+  if (footer === 'index') used.push('footer');
   if (!used.length) return '';
   return [`:root{--bk-r:${cutOf(theme)};--accent-text:${theme.accentText}}`,
     css('common'), ...used.map(css)].join('\n');

@@ -6,6 +6,7 @@ import { arabicCss } from './arabic-css.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { BLOCKS, blockCss } from './blocks/index.mjs';
+import { indexFooter } from './blocks/footer.mjs';
 import { formSection } from './form.mjs';
 import { stageHero } from './stage.mjs';
 import { stageBelow, stageClose } from './stage-scenes.mjs';
@@ -105,13 +106,17 @@ function footer(page, lang, ctx) {
   // the wordmark is the way home; the menu names the other pages
   // an English-only page is named as such (its Arabic title says so)
   // a staged site's footer carries the legal pages; the menu the rest
-  const links = ctx.pages.filter((p) => (ctx.first ? p.legal
-    : p.key !== 'home')).map((p) => {
-    const en = lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '';
-    return `<a href="${urlOf(p.files[lang])}"${en}>${
-      esc(navLabel(p, lang))}</a>`;
-  });
+  const listed = ctx.pages.filter((p) => (ctx.first ? p.legal
+    : p.key !== 'home')).map((p) => ({ href: urlOf(p.files[lang]),
+    attrs: lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '',
+    label: navLabel(p, lang) }));
   const change = ctx.first ? langLink(page, lang, ctx) : '';
+  if (ctx.footer === 'index') {
+    return indexFooter({ links: listed, brand: ctx.brand,
+      extra: `${change}\n${socialRow(ctx.social)}\n${lines.join('\n')}` });
+  }
+  const links = listed.map((l) => `<a href="${l.href}"${l.attrs}>${
+    esc(l.label)}</a>`);
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
     links.join('\n')}${change}</nav>\n${
     socialRow(ctx.social)}\n${lines.join('\n')}\n</div></footer>`;
@@ -184,7 +189,8 @@ export function renderPage(page, lang, plan, ctx) {
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
-    blockCss((plan.sections ?? []).map((s) => s.layout), ctx.theme),
+    blockCss((plan.sections ?? []).map((s) => s.layout), ctx.theme,
+      ctx.footer),
     fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

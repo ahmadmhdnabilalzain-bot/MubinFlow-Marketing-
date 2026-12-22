@@ -33,6 +33,16 @@ function readable(colour, grounds, ink) {
   return ink;
 }
 
+/** An accent the words on it can be read on: the client's colour, else
+ * stepped away from those words only as far as it needs. */
+function fill(colour, words, away) {
+  for (let t = 0; t <= 0.5; t += 0.05) {
+    const c = mix(colour, away, t);
+    if (contrast(c, words) >= 4.6) return c;
+  }
+  return colour;
+}
+
 /** { bg, raised, ink, muted, line, accent, accentInk, glow, ground }. */
 export function themeOf(palette, choice = {}) {
   const all = list(palette).map(hex).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
@@ -47,9 +57,10 @@ export function themeOf(palette, choice = {}) {
   const raised = mix(bg, ink, 0.07);
   const asked = choice.accent && all.map((c) => c.toLowerCase())
     .includes(hex(choice.accent).toLowerCase()) ? hex(choice.accent) : null;
-  const accent = asked ?? (all.length === 1 ? all[0] : null)
+  const picked = asked ?? (all.length === 1 ? all[0] : null)
     ?? [...pool].sort((a, b) => chroma(b) - chroma(a))[0];
-  const accentInk = contrast(bg, accent) >= contrast(ink, accent) ? bg : ink;
+  const accentInk = contrast(bg, picked) >= contrast(ink, picked) ? bg : ink;
+  const accent = fill(picked, accentInk, accentInk === bg ? ink : bg);
   return { bg, raised, ink, accent, accentInk,
     accentText: readable(accent, [bg, raised], ink),
     muted: readable(mix(ink, bg, 0.35), [bg, raised], ink),

@@ -27,6 +27,7 @@ import { approvedCopy, withLegalChanges } from './legal-changes.mjs';
 import { keyFaults } from './text-keys.mjs';
 import { namesOf } from './names.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
+import { filedOf } from './blocks/filed.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -145,6 +146,7 @@ export async function buildSite(d) {
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])],
     base.first.groups.flatMap((g) => g.screens));
+  base.filed = filedOf(d.order, d.read);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;
   base.switchWords = (copy.body ?? copy).languageSwitch;
@@ -181,7 +183,8 @@ export async function buildSite(d) {
     // one signature scene per page: the staged first screen, when the
     // signed copy gives one, replaces the WebGL scene
     scene: base.first ? null : sceneOf(design.systemJson, theme),
-    systemCss: design.systemJson.css ?? '', plans } };
+    systemCss: design.systemJson.css ?? '',
+    footer: design.systemJson.footer, plans } };
   const result = await gateRounds(state, plan, c, d, deps);
   return { ...result, englishOnArabic: plan.languages.includes('ar')
     ? base.words.ar.english : [] };

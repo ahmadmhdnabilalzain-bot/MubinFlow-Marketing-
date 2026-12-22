@@ -4,7 +4,9 @@
 import { cssFaults } from './css-guard.mjs';
 import { NEEDS } from './layouts.mjs';
 import { slotFaults } from './slots.mjs';
-import { BLOCKS, blockFits, blockGuide } from './blocks/index.mjs';
+import { BLOCKS, blockFits, blockGuide }
+  from './blocks/index.mjs';
+import { FOOTER_RULE, FOOTERS } from './blocks/footer.mjs';
 
 export const SCENES = ['shader-light', 'env-scene', 'none'];
 export const HEROES = ['stage', 'split', 'type'];
@@ -32,7 +34,9 @@ export function systemTask(c) {
     data('the pages', c.pages.map((p) => `${p.key}: ${p.name}: `
       + p.purpose).join('\n')),
     'The design board picture, when attached, is the look to keep.',
-    'JSON: {"ground":"dark"|"light","accent":"#hex of the palette",'
+    FOOTER_RULE,
+    'JSON: {"footer":"plain"|"index","ground":"dark"|"light",'
+    + '"accent":"#hex of the palette",'
     + `"scene":one of ${SCENES.join('|')} (the 3D world behind the home `
     + 'hero),"css":"site-wide CSS, at most 4000 characters, that gives '
     + 'this concept its own character over the base classes .hero '
@@ -99,6 +103,8 @@ export function systemFaults(s) {
     SCENES.join(', ')}`);
   if (s.ground && !['dark', 'light'].includes(s.ground)) out.push(
     'ground: dark or light');
+  if (s.footer && !FOOTERS.includes(s.footer)) out.push(
+    `footer: ${FOOTERS.join(' or ')}`);
   return out;
 }
 
@@ -113,7 +119,7 @@ function layoutFaults(s, i, page, filed) {
   if (!can.includes(s.layout)) return [`section ${i + 1}: layout "${
     s.layout}" cannot hold its content; one of ${can.join(', ')}`];
   return BLOCKS[s.layout] && !blockFits(s.layout, ar, { screen: s.screen,
-    filed }) ? [`section ${i + 1}: the Arabic words cannot fill "${
+    filed, lang: 'ar' }) ? [`section ${i + 1}: the Arabic words cannot fill "${
     s.layout}"; choose another`] : [];
 }
 

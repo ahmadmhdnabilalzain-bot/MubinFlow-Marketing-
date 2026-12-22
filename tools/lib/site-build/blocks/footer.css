@@ -1,0 +1,24 @@
+.bk-foot{container-type:inline-size;overflow:clip;padding-block-end:0;
+background:var(--raised)}
+.bk-foot .bk-index{display:grid;gap:8px;margin-block-end:1.5rem;
+border-block-start:2px solid var(--ink)}
+.bk-foot .bk-index a{display:flex;align-items:center;gap:1rem;
+justify-content:space-between;min-height:64px;text-decoration:none;
+color:var(--ink);font-weight:600;font-size:clamp(1.75rem,5vw,3.75rem);
+padding-block:clamp(.75rem,2vw,1.5rem);border-block-end:1px solid var(--line)}
+.bk-foot .bk-index i{width:.4em;height:.4em;flex:none;
+border:solid var(--accent);
+border-width:.08em .08em 0 0;transform:rotate(45deg)}
+html[dir=rtl] .bk-foot .bk-index i{transform:rotate(-135deg)}
+.bk-foot .bk-index a:hover{color:var(--accent-text)}
+.bk-foot .bk-name{margin:1rem 0 0;max-width:none;text-align:center;
+white-space:nowrap;font-weight:600;color:var(--ink);
+font-size:min(18rem,calc(190cqi / var(--n)));padding-block-end:.15em}
+html[lang=en] .bk-foot .bk-name{letter-spacing:-.05em;line-height:1}
+@media(prefers-reduced-motion:no-preference){
+.bk-foot .bk-index :is(span,i){transition:translate .3s ease}
+.bk-foot .bk-index a:hover span{translate:calc(var(--dir) * .75rem)}
+@supports(animation-timeline:view()){
+.bk-foot .bk-name{animation:bk-name both ease-out;animation-timeline:view();
+animation-range:entry 0% entry 100%}}}
+@keyframes bk-name{from{transform:translateY(45%)}}
