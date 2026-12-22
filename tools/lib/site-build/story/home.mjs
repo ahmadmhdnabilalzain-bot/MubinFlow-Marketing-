@@ -55,7 +55,7 @@ export function storyHome(doc, p, home) {
     closing(p, home, at('paths'), unsaid(intro, said))].join('\n');
 }
 
-const SENTENCE = /(?<=[.!?؟])\s+/;
+const SENTENCE = /(?<=[.!?\u061F])\s+/;
 /** `text` without the sentences the first screen already said. */
 const unsaid = (text = '', said) => text.split(SENTENCE)
   .filter((s) => !said.replace(/\s+/g, '').includes(s.replace(/\s+/g, '')))

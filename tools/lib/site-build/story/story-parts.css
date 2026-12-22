@@ -188,6 +188,7 @@ html[dir=rtl] .sty-shelf:not(.sty-pair) li:last-child{rotate:-7deg;
 translate:4rem 0}
 .sty-shelf:not(.sty-pair) ul{column-gap:0;padding-block:3rem 4rem}
 .sty-pair li:nth-child(2){margin-block-start:4rem}
+@media(max-width:63.99rem){.sty-pair li{flex-basis:min(85vw,34rem)}}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
