@@ -2,7 +2,7 @@
   "envelope": {
     "artifact": "website-brief",
     "client": "mubinflow-ae-site",
-    "version": 3,
+    "version": 4,
     "date": "2026-12-22",
     "author": "account-manager",
     "status": "signed-off",
@@ -25,35 +25,21 @@
         "by": "marketing-strategist",
         "verdict": "agree",
         "date": "2026-12-22",
-        "note": "agree. Checked against client-brief v9 and website-concept v33: both live products and actions, two separate goals, About Vision as an aim, exact footer, v9 bans. My two v2 notes are met: Marketing screens are in proof and legal text is marked re-edited. No signed marketing strategy exists; the brief says so. The notes below do not hold the document.",
+        "note": "agree: goals, both actions, audiences and limits fit the signed client-brief v9 and leave the strategy free to be made. Home matches the layout in website-concept v33, which is still in review. My three wording points from v3 on the goal measure, audience need and internal detail are fixed. Two notes follow; neither holds the document.",
         "points": [
           {
-            "id": "start-measure",
-            "text": "The second goal's measure says how it is kept apart, not what is counted. Say: clicks on Start MubinFlow - Marketing that open the client app, counted from the site. Count completed starts too only if the app can report them.",
-            "rule": "A measure names what is counted",
-            "kind": "note",
-            "section": "goals"
-          },
-          {
-            "id": "audience-need",
-            "text": "The first need is our positioning line. State the need: see in seconds a complete system for their sector and reach it in one step. Frame the second audience as brokerage teams judging how it serves their staff and clients.",
-            "rule": "An audience need states what the visitor wants, not our positioning",
-            "kind": "note",
-            "section": "audienceAndProof"
-          },
-          {
-            "id": "internal-detail",
-            "text": "The Marketing proof line shows a role id and a repository folder path in a document the client approves. Say 'agency' and '8 demo screen captures, fictional data, 2026-12-21'; keep the path in the hand-off.",
-            "rule": "4bn: the client is not shown how the work was made",
-            "kind": "note",
-            "section": "audienceAndProof"
-          },
-          {
-            "id": "concept-state",
-            "text": "Home's sections come from website-concept v33, which reads 'in review'. If the concept changes before its sign-off, re-read the Home row against the signed version before the client approves this brief.",
-            "rule": "Built from names versions the reader can rely on",
+            "id": "ib-page-depth",
+            "text": "Insurance Brokers page: say it is the detailed explanation and list areas from the product files: sales and quotes, claims, renewals, finance, payroll, client app, company portal, workflow and reporting. Smart tools only where accurate, such as reading uploaded documents.",
+            "rule": "Amendment 6: each product page carries a detailed, professionally written explanation",
             "kind": "note",
             "section": "pages"
+          },
+          {
+            "id": "app-address-state",
+            "text": "Limits says the client app address is given and set on the host, but website-concept v33 still lists it as open with the client. Check the host holds it before the build and close that item; if it does not, carry it here as an open item with the client.",
+            "rule": "A stated fact matches the other current documents of the order",
+            "kind": "note",
+            "section": "limits"
           }
         ]
       }
@@ -64,41 +50,24 @@
     },
     "openItems": [
       {
-        "item": "Second goal: state what is counted: clicks on Start MubinFlow - Marketing that open the client app, counted from the site. Count completed starts only if the app can report them. Keep apart from contact requests.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "start-measure"
+        "item": "Insurance Brokers page: write it as the detailed explanation (Amendment 6), covering sales and quotes, claims, renewals, finance, payroll, client app, company portal, workflow and reporting, from the filed product files only. Name smart tools only where accurate.",
+        "owner": "copywriter",
+        "due": "2026-12-24",
+        "point": "ib-page-depth"
       },
       {
-        "item": "Reword both needs as the visitor's: see in seconds a complete system for their sector and reach it in one step; brokerage teams judge how it serves their staff and clients.",
-        "owner": "account-manager",
+        "item": "Before the build, confirm the host holds the client app address. If it does, tell the creative director to close that item in the concept. If it does not, tell the account manager, who asks the client.",
+        "owner": "web-developer",
         "due": "2026-12-23",
-        "point": "audience-need"
+        "point": "app-address-state"
       },
       {
-        "item": "Before the client is shown this brief: in the Marketing proof line replace the role id and folder path with 'agency' and '8 demo screen captures, fictional data, 2026-12-21'. Keep the path in the hand-off.",
+        "item": "Home's sections follow website-concept v33, which the strategist's review records as still in review. Re-read the Home row against the signed concept before the client approves this brief; make a new version if they differ.",
         "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "internal-detail"
-      },
-      {
-        "item": "Before the client approves this brief: check the Home row against the signed website-concept. The reviewer read v33 as in review; if the signed version differs, correct the row in a new version.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "concept-state"
+        "due": "2026-12-23"
       },
       {
         "item": "Default language English is our assumption: please confirm.",
-        "owner": "client",
-        "due": "2026-12-22"
-      },
-      {
-        "item": "The client app address is not yet given.",
-        "owner": "client",
-        "due": "2026-12-22"
-      },
-      {
-        "item": "The inbox address for contact requests is not yet given.",
         "owner": "client",
         "due": "2026-12-22"
       },
@@ -121,7 +90,7 @@
       },
       {
         "to": "web-developer",
-        "next": "Build the pages, the form and the footer as listed.",
+        "next": "Build the pages, the form and the footer as listed. Read SITE_FORM_INBOX on the host. Read SITE_APP_URL on the host. Screens: docs/briefs/site-v3-client/screens/marketing.",
         "by": "2026-12-22"
       }
     ],
@@ -477,6 +446,26 @@
         "kind": "note",
         "section": "pages",
         "state": "recorded"
+      },
+      {
+        "id": "ib-page-depth",
+        "by": "marketing-strategist",
+        "version": 4,
+        "text": "Insurance Brokers page: say it is the detailed explanation and list areas from the product files: sales and quotes, claims, renewals, finance, payroll, client app, company portal, workflow and reporting. Smart tools only where accurate, such as reading uploaded documents.",
+        "rule": "Amendment 6: each product page carries a detailed, professionally written explanation",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "app-address-state",
+        "by": "marketing-strategist",
+        "version": 4,
+        "text": "Limits says the client app address is given and set on the host, but website-concept v33 still lists it as open with the client. Check the host holds it before the build and close that item; if it does not, carry it here as an open item with the client.",
+        "rule": "A stated fact matches the other current documents of the order",
+        "kind": "note",
+        "section": "limits",
+        "state": "recorded"
       }
     ],
     "returns": 1,
@@ -504,7 +493,7 @@
       },
       {
         "goal": "Marketing starts in the client app.",
-        "measure": "Counted on its own; never counted as a contact request",
+        "measure": "Clicks on Start MubinFlow - Marketing that open the client app, counted from the site; completed starts only if the app reports them. Never counted as a contact request",
         "target": {
           "notGiven": "Not given: no signed document states a target."
         },
@@ -615,12 +604,12 @@
       "audiences": [
         {
           "who": "UAE businesses of every company size: small, mid-sized and large. Owners and managers decide.",
-          "need": "Most business software sells separate modules. Each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections. Built for UAE businesses, Arabic and English.",
+          "need": "See in seconds a complete system for their sector and reach it in one step.",
           "device": "Phone and desktop"
         },
         {
           "who": "Insurance brokers' staff and their clients use the demo screens.",
-          "need": "See what the screens show, with demo data.",
+          "need": "Judge how it serves their staff and clients, on the screens with demo data.",
           "device": "Phone and desktop"
         }
       ],
@@ -631,7 +620,7 @@
           "arrives": "2026-12-18"
         },
         {
-          "item": "Demo screens of MubinFlow - Marketing (fictional data): 8 captures made by the agency on 2026-12-21, filed in docs/briefs/site-v3-client/screens/marketing",
+          "item": "Demo screens of MubinFlow - Marketing (fictional data): 8 screen captures made by the agency on 2026-12-21",
           "bringer": "web-developer",
           "arrives": "2026-12-21"
         },
@@ -657,7 +646,7 @@
       "deliveryWeeks": {
         "notGiven": "Not given: no signed document states a delivery time."
       },
-      "tech": "Forms: Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment.\nFooter on every page, exactly:\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies\nNo TRN.",
+      "tech": "Forms: Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment.\nContact requests inbox: given; set on the host.\nClient app address: given; set on the host.\nFooter on every page, exactly:\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies\nNo TRN.",
       "outOfScope": [
         "Any price",
         "Any compliance or certification claim",

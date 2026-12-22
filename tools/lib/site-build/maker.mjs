@@ -124,6 +124,7 @@ export async function buildSite(d) {
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
     captures: d.order.screenAssets ?? [],
+    social: d.order.socialLinks,
     contactForm: (copy.body ?? copy).contactForm,
     clientApp: process.env.SITE_APP_URL,
     events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,

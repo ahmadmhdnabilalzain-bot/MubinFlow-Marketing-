@@ -1,8 +1,8 @@
-.ab-open{padding:8dvh 1.25rem 4rem}
+.ab-open{padding:8dvh var(--edge) 4rem}
 .ab-open p{font-size:1.25rem;color:var(--muted);max-inline-size:44rem}
-.ab-is{padding:3rem 1.25rem 5rem;border-block-start:1px solid var(--line)}
+.ab-is{padding:3rem var(--edge) 5rem;border-block-start:1px solid var(--line)}
 .ab-is p{color:var(--muted);font-size:1.15rem}
-.ab-aim{padding:5rem 1.25rem 8rem;text-align:center;
+.ab-aim{padding:5rem var(--edge) 8rem;text-align:center;
 background:radial-gradient(60% 50% at 50% 100%,rgb(36 110 136/.55),
 rgb(36 110 136/.16) 55%,transparent 80%)}
 /* the horizon: what is aimed at stands above it */
@@ -16,9 +16,9 @@ max-inline-size:24ch;text-wrap:balance}
 :where(:lang(ar)) .ab-aim p{line-height:1.7}
 .ab-aim .acts{justify-content:center;margin-block-start:2.5rem}
 @media(min-width:64rem){
-.ab-open{padding-inline:6vw;min-block-size:62dvh}
+.ab-open{padding-inline:var(--edge);min-block-size:62dvh}
 .ab-is{display:grid;grid-template-columns:4fr 6fr;column-gap:5vw;
-padding-inline:6vw;padding-block:6rem}
+padding-inline:var(--edge);padding-block:6rem}
 .ab-is h2{grid-column:1;grid-row:1/span 4;font-size:2rem}
 .ab-is>:not(h2){grid-column:2}
 .ab-aim{min-block-size:78dvh;display:flex;flex-direction:column;

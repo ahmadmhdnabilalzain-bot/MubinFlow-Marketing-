@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
+import { formSaid } from './lib/site-testkit.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { arabicSheet } from './lib/site-sheet-doc.mjs';
 import { measurementPlan } from './lib/site-plan-doc.mjs';
@@ -33,6 +34,7 @@ const ORDER = { client: 'demo-clinic', payments: [], records: [] };
 
 const seat = ({ step, task }) => {
   const home = task.startsWith('Page "Home"');
+  if (step === 'contact-form-ar') return formSaid(task);
   if (step.includes('-ar')) {
     const ar = home ? AR.replace('عنوان', FACTS.concept.headline.ar) : AR;
     return JSON.stringify({ arabic: ar, gloss: 'Gloss', ctaLabelAr: 'اسأل',
@@ -68,16 +70,17 @@ test('an Arabic gate rewrite keeps the page whole', async () => {
 
 test('a restart pays the Arabic gate nothing for passed pages', async () => {
   const dir = tmp();
-  const pass = async (lines) => ({ approved: true, lines });
-  await assert.rejects(websiteCopy(ORDER, FACTS, ctxOf(dir,
-    async (lines, step) => (step === 'website-copy-contact'
-      ? { approved: false, heldBecause: 'held' } : pass(lines)))));
   const steps = [];
-  await websiteCopy(ORDER, FACTS, ctxOf(dir, async (lines, step) => {
+  const gate = (approved) => async (lines, step) => {
     steps.push(step);
-    return pass(lines);
-  }));
-  assert.deepEqual(steps, ['website-copy-contact']);
+    return { approved, heldBecause: 'held', lines };
+  };
+  await assert.rejects(websiteCopy(ORDER, FACTS, ctxOf(dir, gate(false))));
+  await websiteCopy(ORDER, FACTS, ctxOf(dir, gate(true)));
+  const paid = steps.length;
+  await websiteCopy(ORDER, FACTS, ctxOf(dir, gate(true)));
+  assert.equal(steps.length, paid);
+  assert.ok(!steps.includes('website-copy-contact'));
 });
 
 test('the sheet and the copy share one paid headline check', async () => {
@@ -172,7 +175,7 @@ test('a home page without the picked headline is refused', async () => {
 
 test("the Arabic gate's rewrite meets the copy rules", async () => {
   const gate = async (lines) => ({ approved: true, lines: lines.map((l) =>
-    (l.id === 'titleAr' ? { ...l, ar: 'السعر 5 درهم' } : l)) });
+    (l.id.endsWith('.titleAr') ? { ...l, ar: 'السعر 5 درهم' } : l)) });
   const dir = tmp();
   await assert.rejects(websiteCopy(ORDER, FACTS, ctxOf(dir, gate)), /price/);
   assert.deepEqual(fs.readdirSync(dir).filter((f) =>

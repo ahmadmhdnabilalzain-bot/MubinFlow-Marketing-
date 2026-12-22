@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cspOf } from '../../web-assemble.mjs';
-import { clickEvent } from './clicks.mjs';
+import { clickEvent, homeCount } from './clicks.mjs';
 import { kindOf } from './kind.mjs';
 
 const read = (name) => fs.readFileSync(new URL(`client/${name}`,
@@ -15,6 +15,11 @@ const read = (name) => fs.readFileSync(new URL(`client/${name}`,
 export function scriptOf(page, ctx) {
   const kind = kindOf(page, ctx);
   if (kind === 'contact') return read('contact.js');
+  // the staged home's product buttons are counted as their pages' are
+  if (page.key === 'home' && ctx.first) {
+    return ctx.first.groups.some((g) => homeCount(g, ctx))
+      ? read('count.js') : null;
+  }
   const counted = kind === 'product' && (page.copy.callsToAction ?? [])
     .some((c) => clickEvent(page, ctx, c.destination));
   return counted ? read('count.js') : null;

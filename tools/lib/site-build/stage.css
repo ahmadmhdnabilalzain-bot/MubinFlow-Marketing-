@@ -103,7 +103,7 @@ pointer-events:none}
 .st-group .st-live{margin-inline-start:.5rem}
 .st-stack{position:relative;margin-block-start:.9rem}
 .st-stack .st-card{position:absolute;aspect-ratio:16/10}
-.st-a{inset-inline-start:4.5vw}
+.st-a{inset-inline-start:var(--edge)}
 .st-a .st-stack{inline-size:calc(var(--w) + var(--dx)*3);
 block-size:calc(var(--w)*.625 + var(--dy)*3)}
 /* a staircase: a step right and down each, so every heading shows */
@@ -119,7 +119,7 @@ inset-block-start:calc(var(--dy)*3);z-index:4}
 .st-a .st-card{transform:perspective(1400px) rotateY(11deg)}
 html[dir=rtl] .st-a .st-card{transform:perspective(1400px) rotateY(-11deg)}
 /* one dominant screen in a dark glass frame, the second behind it */
-.st-b{inset-inline-end:4.5vw;align-items:flex-end}
+.st-b{inset-inline-end:var(--edge);align-items:flex-end}
 .st-b .st-stack{inline-size:36vw;block-size:53dvh}
 .st-b .st-card{padding:8px;border-radius:16px;
 border:1px solid var(--lit);

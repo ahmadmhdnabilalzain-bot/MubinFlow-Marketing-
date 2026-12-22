@@ -156,6 +156,10 @@ function checkSignOff(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   if (needs && signer !== null && !env.signOff) {
     fail(ctx, ["signOff"], `status ${env.status} needs the sign-off`);
   }
+  if ("settledBy" in e && needs && !env.clientApproval) {
+    fail(ctx, ["clientApproval"],
+      `${e.id} is closed by the client's pick, with its proof`);
+  }
 }
 
 function checkRest(env: MarketingEnvelope, e: Entry, ctx: Ctx) {

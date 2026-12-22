@@ -1,5 +1,5 @@
 .ct{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
-padding:3rem 1.25rem 6rem;background:radial-gradient(50% 45% at 62% 60%,
+padding:3rem var(--edge) 6rem;background:radial-gradient(50% 45% at 62% 60%,
 rgb(36 110 136/.45),rgb(36 110 136/.14) 55%,transparent 80%)}
 .ct-say p{color:var(--muted);font-size:1.15rem}
 .ct-say h2{font-size:1.25rem;margin-block-start:2rem}
@@ -31,6 +31,6 @@ border:1px solid var(--lit);color:var(--ink)}
 .sec p.ct-state,p.ct-state{color:var(--ink)}
 @media(min-width:64rem){
 .ct{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:6vw;
-padding:10dvh 6vw 8rem;align-items:start}
+padding:10dvh var(--edge) 8rem;align-items:start}
 .ct-form{padding:2.5rem}
 }

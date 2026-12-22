@@ -2610,10 +2610,9 @@
   ]},
   {"file":
    "concept-cards.md",
-   "hash":"ae609156cf",
+   "hash":"d044642161",
    "tags":[
-   "card","client","shown","signed","brief","code","concept",
-   "concept-cards"
+   "card","client","picks","shown","signed","brief","checks","client's"
   ],"sections":[
    [1,1,"Template: concept-cards"]
   ]},

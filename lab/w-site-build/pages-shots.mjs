@@ -16,7 +16,7 @@ import { pagesBriefFixture, pagesCopyFixture } from
   '../../tools/fixtures/site-pages-copy.mjs';
 import { measure } from './pages-measure.mjs';
 
-const SCREENS = ['broker-home', 'client-claims', 'company-fleet',
+const SCREENS = ['broker-insurance', 'broker-home', 'client-claims', 'company-fleet',
   'company-medical', 'marketing-content-calendar', 'marketing-concepts'];
 
 const [work, shots, list = 'insurance-brokers'] = process.argv.slice(2);

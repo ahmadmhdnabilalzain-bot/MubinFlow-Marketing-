@@ -3,6 +3,7 @@
 // answer, and nothing paid. Every Arabic string is read from Arabic
 // already in the repository (the client's source.js and docs/link); the
 // builder's author writes none.
+import { CLIENT_APP } from './site-cta.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SOURCE } from '../../docs/briefs/site-v3-client/source.js';
@@ -72,7 +73,7 @@ const md = (h1, lead, sections, footer = '') => [`# ${h1}`, lead,
 const cta = (en, ar, destination) => ({ label: { en, ar }, destination });
 const DEMO = cta('Book a demo', A.insurance.action, '/contact');
 const START = cta('Start a request', `${A.marketing.action} ${A.marketing
-  .name}`, '/marketing');
+  .name}`, CLIENT_APP);
 
 const seo = (te, ta, de, da) => ({ titleEn: te, titleAr: ta,
   descriptionEn: de.slice(0, 155), descriptionAr: da.slice(0, 155) });

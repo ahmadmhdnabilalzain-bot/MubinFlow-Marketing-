@@ -6,7 +6,7 @@
 // stands in its place. Pure: it fetches and writes nothing.
 import {
   marketingClientArabicLines, marketingClientArabicShown,
-  marketingClientLine,
+  marketingClientLine, marketingClientLineHeld,
 } from "@payroll/contract";
 import {
   SECTIONS, sectionOf, type Section,
@@ -50,8 +50,9 @@ export const levelOfGeo = (l: "fix" | "check" | "note"): Level =>
 const store = () => marketingClientArabicLines("search");
 const hasWords = (id: string) => {
   const have = new Set(store().map((l) => l.id));
-  return have.has(`client.search.title.${id}`)
-    && have.has(`client.search.fix.${id}`);
+  return [`title.${id}`, `fix.${id}`].every((k) =>
+    have.has(`client.search.${k}`)
+    || marketingClientLineHeld(`search.${k}`));
 };
 
 /** The id the store uses for a finding: an `ai-crawler-*` state other
@@ -145,7 +146,9 @@ export function setProblems(s: ChangeSet): string[] {
       out.push(`${at}: English is empty`);
     }
     for (const k of ["title", "fix"]) {
-      if (!ARABIC.test(arabic.get(`client.search.${k}.${i.id}`) ?? "")) {
+      // a held line is English in both languages until its gate run
+      if (!marketingClientLineHeld(`search.${k}.${i.id}`)
+        && !ARABIC.test(arabic.get(`client.search.${k}.${i.id}`) ?? "")) {
         out.push(`${at}: the Arabic ${k} is missing in the store`);
       }
     }

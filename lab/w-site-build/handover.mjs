@@ -1,5 +1,6 @@
 // Measures the continuity of the first product screen: its box in the
-// opening (at rest) against its box when the scene takes hold, and after.
+// opening (at rest) against the scene's card as it takes over, and the
+// size it grows to.
 // usage: node lab/w-site-build/handover.mjs <build> <folder>
 import { chromium } from 'playwright';
 import { serve } from '../../tools/lib/site-qa-serve.mjs';
@@ -15,20 +16,17 @@ for (const lang of ['en', 'ar']) {
   for (const [w, h] of [[1024, 768], [1440, 900], [1920, 1080]]) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.goto(`${site.origin}/${lang}/`, { waitUntil: 'networkidle' });
-    const open = await page.evaluate(box, '.st-a .st-card');
-    await page.evaluate(() => scrollTo(0, document.querySelector('.sc-a')
-      .getBoundingClientRect().top + scrollY));
+    const open = await page.evaluate(box, '.st-a .st-card:last-child');
+    await page.evaluate(() => scrollTo({ top: 3, behavior: 'instant' }));
     await page.waitForTimeout(300);
-    const held = await page.evaluate(box, '.sc-a .st-card');
-    const off = Math.max(...open.map((v, i) => Math.abs(v - held[i])));
-    if (w === 1440 && lang === 'en') {
-      await page.screenshot({ type: 'jpeg', quality: 70,
-        path: `${dir}/handover-start.jpg` });
-    }
-    await page.evaluate(() => scrollBy(0, innerHeight * 0.5));
+    const taken = await page.evaluate(box, '.sc-a .st-card:first-child');
+    // the page has moved 3px: the card follows its own path from there
+    const off = Math.max(...open.map((v, i) => Math.abs(v - taken[i])));
+    await page.evaluate(() => scrollTo({ behavior: 'instant',
+      top: document.querySelector('.sc-a').offsetTop + 200 }));
     await page.waitForTimeout(300);
-    const done = await page.evaluate(box, '.sc-a .st-card');
-    console.log(JSON.stringify({ lang, w, h, open, held, off, done,
+    const done = await page.evaluate(box, '.sc-a .st-card:first-child');
+    console.log(JSON.stringify({ lang, w, h, open, taken, off, done,
       share: [done[2] / w, done[3] / h].map((n) => n.toFixed(2)) }));
     await page.close();
   }

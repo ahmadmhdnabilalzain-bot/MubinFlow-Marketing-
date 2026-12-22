@@ -1931,3 +1931,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yt: the done check stays as it is (4st): a visual record without a model-call
   trace is not done, whatever reason it gives; no field, flag or note stands in
   for the trace.
+- 4yu: the social test runs beside the website, no longer after it. The client
+  is MubinFlow - Marketing with the owner as the client (4wr), and the order is
+  four pieces in place of package 1's sixteen: one static post, one cinematic
+  reel, one motion graphics video, one carousel.

@@ -5,7 +5,7 @@
 @media(min-width:64rem){
 .pp-window{display:flex;flex-direction:column;block-size:max(40rem,
 calc(100dvh - 4.5rem))}
-.pp-window .pp-say{inline-size:auto;margin:0;padding:4dvh 6vw 0;
+.pp-window .pp-say{inline-size:auto;margin:0;padding:4dvh var(--edge) 0;
 display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);
 column-gap:5vw;align-content:start}
 .pp-window .pp-name{grid-column:1/-1}

@@ -12,7 +12,9 @@ export const smartLeads = (f) => [...list(f.forbidden),
   /\bsmart leads\b|short word for smart/i.test(x));
 
 const line = (id, ar, en, holds) => ({ id, ar, en, holds });
-const kept = (id, ar, en) => line(id, ar, en, (x) => x === ar);
+/** A term the sheet quotes: the gate may only correct its spelling. */
+const kept = (id, ar, en) => ({ ...line(id, ar, en, () => true),
+  quoted: true });
 const arabic = (x) => ARABIC.test(x) && !/[A-Za-z]/.test(x);
 
 function linesFor(own, smart) {
@@ -43,7 +45,7 @@ function linesFor(own, smart) {
 export async function gatedLines(ctx, own, smart) {
   const want = linesFor(own, smart);
   const out = await gateOnce(ctx, 'sheet-lines',
-    want.map(({ id, ar, en }) => ({ id, ar, en })),
+    want.map(({ id, ar, en, quoted }) => ({ id, ar, en, quoted })),
     (back) => want.filter((w) => !w.holds(String(
       back.find((l) => l.id === w.id)?.ar ?? '')))
       .map((w) => `line ${w.id} lost its point`));

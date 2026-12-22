@@ -846,5 +846,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yu",
+  "grade": "partial",
+  "unit": "w-social-test",
+  "plan": [
+   "An order of four named pieces through the coded flow, opened with",
+   "oneByOne for the owner's own page, with a test on its four kinds."
+  ],
+  "files": [
+   "packages/worker-service/src/social-order.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]
