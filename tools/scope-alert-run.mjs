@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 // usage: node --import tsx tools/scope-alert-run.mjs
 // Live: the real worker process over a local PostgreSQL, on stand-in
-// ports and a stand-in model command, with one made-up client that has a
-// budget and no scope. Proves that nothing is placed in the queue, and
-// that the team and the client are told once each. The wait is the real
-// one (30 minutes). Output: docs/verification/scope-alert.txt.
+// ports and a stand-in model command, with made-up records under the one
+// client the gate file lets walk today: a budget and no scope. Proves
+// that nothing is placed in the queue, and that the team and the client
+// are told once each. The wait is the real one (30 minutes).
+// Output: docs/verification/scope-alert.txt.
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as w from './lib/host-smoke-world.mjs';
 
-const C = 'walk-bakery';
+// while the build runs, only the client the gate file names is walked (4cg)
+const C = JSON.parse(fs.readFileSync(path.join(w.REPO, 'org/gate.json'),
+  'utf8')).ownerSiteClient;
 const OUT = path.join(w.REPO, 'docs/verification/scope-alert.txt');
 const lines = [], failed = [];
 const say = (s) => { lines.push(s); console.log(s); };
@@ -52,7 +55,7 @@ async function watch(db, t0) {
 async function main() {
   const base = w.tempBase();
   say(`NO SCOPE, ${new Date().toISOString().slice(0, 10)}: the worker `
-    + 'process as deployed, a made-up client, no key, no paid call.');
+    + 'process as deployed, made-up records, no key, no paid call.');
   const db = await w.startPostgres(base);
   const config = path.join(base, 'host.json');
   fs.writeFileSync(config, JSON.stringify({ name: 'scope-run', health: {

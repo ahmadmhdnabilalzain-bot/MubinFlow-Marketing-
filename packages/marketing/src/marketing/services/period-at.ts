@@ -18,7 +18,7 @@ const latestStart = (keys: string[]): string | null =>
 
 /** A budget saved with no period stated sits under its day alone: it
  * holds the default days from that date. */
-export const DEFAULT_PERIOD_DAYS = 30;
+export const MARKETING_DEFAULT_PERIOD_DAYS = 30;
 
 function budgetHas(b: { period: string; days?: number | undefined },
   day: string): boolean {
@@ -26,7 +26,7 @@ function budgetHas(b: { period: string; days?: number | undefined },
   if (!p || p.days !== 1 || b.days !== undefined) {
     return marketingPeriodHas(b.period, day);
   }
-  const own = marketingPeriodFrom(p.start, DEFAULT_PERIOD_DAYS);
+  const own = marketingPeriodFrom(p.start, MARKETING_DEFAULT_PERIOD_DAYS);
   return own !== null
     && marketingPeriodHas(marketingPeriodKey(own), day);
 }

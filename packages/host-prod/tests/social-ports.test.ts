@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  fileRecords, JOBS, recordSocialAct, socialOrderJobs, type SocialPiece,
+  JOBS, recordSocialAct, socialOrderJobs, type SocialPiece,
   type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
@@ -44,9 +44,10 @@ const clock = (h: Awaited<ReturnType<typeof host>>, k: SocialSeams) => {
   return (at: string) => socialOrderJobs(env as never, job, CLIENT, at,
     "Asia/Dubai");
 };
-const act = (order: string, a: Parameters<typeof recordSocialAct>[3],
-  at: string) => recordSocialAct(fileRecords(path.join(FOLDER, "service")),
-  CLIENT, order, a, at);
+// the acts are filed where the app on this host files them
+const act = (w: Awaited<ReturnType<typeof world>>,
+  a: Parameters<typeof recordSocialAct>[3], at: string) => recordSocialAct(
+  pgRecords(w.h.db, w.h.time.iso), CLIENT, w.order, a, at);
 
 describe("SOC-07: facts come from the sign-up book and the brief", () => {
   it("reads the order, its brief, its payment and its size", async () => {
@@ -139,16 +140,16 @@ describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {
     const w = await world({ pay: true });
     const k = seams(), tick = clock(w.h, k.s);
     await tick(iso(0));
-    await act(w.order, { piece: "p1", kind: "approve" }, iso(1));
-    await act(w.order, { piece: "p2", kind: "comment",
+    await act(w, { piece: "p1", kind: "approve" }, iso(1));
+    await act(w, { piece: "p2", kind: "comment",
       text: "Please make the headline shorter" }, iso(1));
     await tick(iso(2));
     expect(k.calls.revise).toEqual(["Please make the headline shorter"]);
-    await act(w.order, { piece: "p2", kind: "comment",
+    await act(w, { piece: "p2", kind: "comment",
       text: "And again please" }, iso(3));
     await tick(iso(4));
     expect(k.calls.revise).toHaveLength(2);
-    await act(w.order, { piece: "p2", kind: "comment",
+    await act(w, { piece: "p2", kind: "comment",
       text: "And once more please" }, iso(5));
     await tick(iso(6));
     expect(k.calls.revise).toHaveLength(2);
