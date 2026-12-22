@@ -121,7 +121,7 @@ export function storyComposition(story, { brand, plate } = {}) {
     turn: pace.beats[Math.max(0, turn)].from,
     stations: csv(beats.map((b) => stationOf(b.show.kind))),
     sharp: csv(beats.map((b) => SHARP[b.show.kind] ?? 0)),
-    plate: 'plate' });
+    source: 'plate' });
   return { canvas: { width: 1080, height: 1920, fps: 30, frames },
     safe: SAFE, fonts: FONTS,
     sources: [{ id: 'plate', kind: 'photograph', path: plate }],

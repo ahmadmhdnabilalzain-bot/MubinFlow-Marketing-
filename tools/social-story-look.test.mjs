@@ -65,7 +65,7 @@ test('systems becoming one, and the app, are shown in the script', () => {
 test('the film stands in one picture and the camera travels', () => {
   const comp = storyComposition({ beats: merged() }, { plate: 'p.png' });
   const [ground] = comp.tracks[0].clips;
-  assert.equal(ground.props.plate, 'plate');
+  assert.equal(ground.props.source, 'plate');
   assert.equal(comp.joins, undefined);
   const art = comp.tracks[1].clips;
   assert.ok(art.every((c, i) => !i || c.from <= art[i - 1].to + 1));

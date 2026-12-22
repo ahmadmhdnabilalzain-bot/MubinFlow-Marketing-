@@ -11,7 +11,7 @@ import { LOOK_PROPS, alpha, box, framesOf, mix, type Look } from './kit';
 import { TRAVEL, glide } from './world';
 
 interface Props extends Look {
-  beats: string; turn: number; plate?: string; stations?: string;
+  beats: string; turn: number; source?: string; stations?: string;
   sharp?: string;
 }
 
@@ -44,10 +44,10 @@ function along(frame: number, beats: number[], values: number[]): number {
 }
 
 function scene(pr: Props, ctx: Ctx, beats: number[]): StudioNode[] {
-  if (!pr.plate) return [];
+  if (!pr.source) return [];
   const f = ctx.frame;
   const { width: w, height: h } = ctx.canvas;
-  const si = need(ctx, pr.plate);
+  const si = need(ctx, pr.source);
   const fit = coverFit(si.width, si.height, w, h, 0.5, 0.5);
   // the film opens on the place itself, then the focus moves off it
   const sharp = Math.max(along(f, beats, framesOf(pr.sharp)),
@@ -99,7 +99,7 @@ export const storyBackdrop = defineComponent<Props>({
     p.str('beats', 'The first frame of each beat, by commas.'),
     p.int('turn', 'The frame the story turns.',
       { def: 0, min: 0, max: 3000 }),
-    p.source('plate', 'The picture the film stands in.', { optional: true }),
+    p.source('source', 'The picture the film stands in.', { optional: true }),
     p.str('stations', 'Where the camera stands at each beat, by commas.',
       { optional: true }),
     p.str('sharp', '1 where the beat is the scene itself, by commas.',

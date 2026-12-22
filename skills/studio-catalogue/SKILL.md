@@ -520,18 +520,23 @@ steps, by family. Open the file of the family you need.
   beat.
 - [story-words](story.md#story-words): The words of one beat of a story film,
   set large and tight, rising line by line with one word lit in the accent.
-- [story-chat](story.md#story-chat): A message thread arriving bubble by
-  bubble, the moment a story film opens or turns on.
+- [story-chat](story.md#story-chat): A message thread arriving on a phone in
+  the scene, the moment a story film opens or turns on.
 - [story-alerts](story.md#story-alerts): Phone notifications landing on one
   another, for a day that piles up or a system that answers.
 - [story-record](story.md#story-record): One record on a card, its rows
   arriving and the decisive one lit: the answer a story film turns to.
-- [story-pile](story.md#story-pile): Files, sheets and notes landing askew
+- [story-pile](story-2.md#story-pile): Files, sheets and notes landing askew
   under a search, for the moment an answer cannot be found.
 - [story-clock](story-2.md#story-clock): A time of day set very large with its
   day: the moment a story happens in.
 - [story-end](story-2.md#story-end): The last card of a story film: the
   client's wordmark, one accent rule and the product's name.
+- [story-systems](story-2.md#story-systems): Separate systems hanging apart
+  with broken links, or flying together into one system with a row for each
+  part.
+- [story-app](story-2.md#story-app): A customer's own app on a phone in the
+  scene: its name and what it does, tile by tile.
 
 ### Reel summary
 

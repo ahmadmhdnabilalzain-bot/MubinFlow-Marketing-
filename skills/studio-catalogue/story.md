@@ -14,6 +14,10 @@ Properties:
 
 - `beats` (text, required): The first frame of each beat, by commas.
 - `turn` (whole number, 0 to 3000, default 0): The frame the story turns.
+- `source` (source id, optional): The picture the film stands in.
+- `stations` (text, optional): Where the camera stands at each beat, by
+  commas.
+- `sharp` (text, optional): 1 where the beat is the scene itself, by commas.
 - `ground` (colour #rrggbb, default "#10151c"): The brand ground colour.
 - `ink` (colour #rrggbb, default "#f4f6f8"): The brand text colour.
 - `accent` (colour #rrggbb, default "#f7c948"): The one accent colour.
@@ -75,21 +79,24 @@ Worked example (frames 0 to 89):
 
 ## story-chat
 
-Use for: A message thread arriving bubble by bubble, the moment a story film
-opens or turns on.
+Use for: A message thread arriving on a phone in the scene, the moment a story
+film opens or turns on.
 Never for: A real person's words or name: senders are roles.
 Languages: en and ar.
 
 Properties:
 
 - `who` (text {text, lang}, required): Who writes: a role, never a name.
-- `note` (text {text, lang}, optional): A small line under the sender.
 - `messages` (list of text {text, lang}, 1 or 2, required): The short
   messages, oldest first.
 - `sides` (text, required): them or us for each message, by commas.
 - `at` (text, required): The frame each message lands, by commas.
-- `exitFrames` (whole number, 0 to 30, default 6): Frames in which the beat
-  lifts and fades away; 0 to hold.
+- `enterX` (whole number, -1200 to 1200, default 0): Where the moment comes
+  from, px; 0 rises in place.
+- `exitX` (whole number, -1200 to 1200, default 0): Where it leaves to, px; 0
+  fades in place.
+- `travel` (whole number, 0 to 40, default 18): Frames of arriving and
+  leaving; 0 to hold.
 - `ground` (colour #rrggbb, default "#10151c"): The brand ground colour.
 - `ink` (colour #rrggbb, default "#f4f6f8"): The brand text colour.
 - `accent` (colour #rrggbb, default "#f7c948"): The one accent colour.
@@ -140,8 +147,12 @@ Properties:
 - `urgent` (whole number, -1 to 2, default -1): The card lit in the accent; -1
   for none.
 - `at` (text, required): The frame each card lands, by commas.
-- `exitFrames` (whole number, 0 to 30, default 6): Frames in which the beat
-  lifts and fades away; 0 to hold.
+- `enterX` (whole number, -1200 to 1200, default 0): Where the moment comes
+  from, px; 0 rises in place.
+- `exitX` (whole number, -1200 to 1200, default 0): Where it leaves to, px; 0
+  fades in place.
+- `travel` (whole number, 0 to 40, default 18): Frames of arriving and
+  leaving; 0 to hold.
 - `ground` (colour #rrggbb, default "#10151c"): The brand ground colour.
 - `ink` (colour #rrggbb, default "#f4f6f8"): The brand text colour.
 - `accent` (colour #rrggbb, default "#f7c948"): The one accent colour.
@@ -191,8 +202,12 @@ Properties:
 - `tag` (text {text, lang}, optional): A small mark, such as Example.
 - `at` (text, required): The frame each row arrives, by commas.
 - `flagAt` (whole number, 0 to 600, default 40): The frame the row is lit.
-- `exitFrames` (whole number, 0 to 30, default 6): Frames in which the beat
-  lifts and fades away; 0 to hold.
+- `enterX` (whole number, -1200 to 1200, default 0): Where the moment comes
+  from, px; 0 rises in place.
+- `exitX` (whole number, -1200 to 1200, default 0): Where it leaves to, px; 0
+  fades in place.
+- `travel` (whole number, 0 to 40, default 18): Frames of arriving and
+  leaving; 0 to hold.
 - `ground` (colour #rrggbb, default "#10151c"): The brand ground colour.
 - `ink` (colour #rrggbb, default "#f4f6f8"): The brand text colour.
 - `accent` (colour #rrggbb, default "#f7c948"): The one accent colour.
@@ -223,45 +238,6 @@ Worked example (frames 0 to 119):
       }
     ],
     "at": "12"
-  }
-}
-```
-
-## story-pile
-
-Use for: Files, sheets and notes landing askew under a search, for the moment
-an answer cannot be found.
-Never for: Real file names, or a person's name.
-Languages: en and ar.
-
-Properties:
-
-- `items` (list of text {text, lang}, 1 or 2, required): Up to six short file
-  or note names.
-- `query` (text {text, lang}, optional): What is being searched for.
-- `at` (text, required): The frame each lands, by commas.
-- `exitFrames` (whole number, 0 to 30, default 6): Frames in which the beat
-  lifts and fades away; 0 to hold.
-- `ground` (colour #rrggbb, default "#10151c"): The brand ground colour.
-- `ink` (colour #rrggbb, default "#f4f6f8"): The brand text colour.
-- `accent` (colour #rrggbb, default "#f7c948"): The one accent colour.
-
-Worked example (frames 0 to 119):
-
-```json
-{
-  "id": "example",
-  "component": "story-pile",
-  "from": 0,
-  "to": 119,
-  "props": {
-    "items": [
-      {
-        "text": "quotes_final.xlsx",
-        "lang": "en"
-      }
-    ],
-    "at": "10"
   }
 }
 ```
