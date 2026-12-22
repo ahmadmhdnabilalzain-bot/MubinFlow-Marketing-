@@ -13,13 +13,14 @@ import { said } from './ui-words.mjs';
 const css = (name) => fs.readFileSync(new URL(name, import.meta.url), 'utf8');
 
 /** The home and contact pages, each named as the signed menu names it. */
-function ways(ctx, lang) {
+function ways(ctx, lang, quiet) {
   const contact = ctx.pages.find((p) => p.key === ctx.formKey);
   return [ctx.pages[0], contact].filter(Boolean).map((page, i) => {
     const url = urlOf(page.files[lang]);
     const signed = ctx.first?.menu?.find((m) => (i ? m.to.split('#')[0]
       .endsWith(page.key) : m.to === '/'))?.[lang];
-    return `<a class="btn${i ? ' alt' : ''}" href="${url}">${
+    const look = quiet ? '' : ` class="btn${i ? ' alt' : ''}"`;
+    return `<a${look} href="${url}">${
       esc(signed ?? navLabel(page, lang))}</a>`;
   }).join('\n');
 }
@@ -30,10 +31,11 @@ function part(ctx, lang, tag) {
   const title = said(ctx.words, lang, 'notFoundTitle');
   const text = said(ctx.words, lang, 'notFoundText');
   const own = lang === 'ar' ? ' lang="ar" dir="rtl"' : '';
-  const out = `<div class="nf-say"${own}>\n${title
+  const quiet = !title && !text;
+  const out = `<div class="nf-say${quiet ? ' nf-quiet' : ''}"${own}>\n${title
     ? `<${tag}>${esc(title)}</${tag}>\n` : ''}${text
     ? `<p>${esc(text)}</p>\n` : ''}<div class="acts">\n${
-    ways(ctx, lang)}\n</div>\n</div>`;
+    ways(ctx, lang, quiet)}\n</div>\n</div>`;
   return lang === 'ar' ? isolateLatin(out) : out;
 }
 

@@ -173,15 +173,46 @@ test('the 404 page is the site\'s own, naming both ways home', () => {
   const html = notFoundPage(ctx404());
   assert.match(html, /<header class="top">[\s\S]*<footer class="foot">/);
   assert.match(html, /<h1>This page is not here<\/h1>/);
-  const ar = /<div class="nf-say" lang="ar" dir="rtl">[\s\S]*?<\/div>\n<\/div>/
+  const ar = /<div class="nf-say[^"]*" lang="ar"[\s\S]*?<\/div>\n<\/div>/
     .exec(html)[0];
   for (const [href, name] of [['/ar/home.html', 'الرئيسية'],
     ['/ar/contact.html', 'تواصلوا معنا']]) {
     assert.ok(ar.includes(`href="${href}">${name}</a>`), name);
   }
-  // no approved Arabic sentence: none shown, and no English in its place
-  assert.doesNotMatch(ar, /<h2>|<p>/);
+  // no approved Arabic sentence: none shown, and no English in its place,
+  // and the two links stand as a quiet row, not an empty column
+  assert.doesNotMatch(ar, /<h2>|<p>|class="btn/);
+  assert.match(html, /<div class="nf-say nf-quiet" lang="ar"/);
   assert.match(html, />Contact us<\/a>/);
+  const approved = ctx404();
+  approved.words.ar.notFoundTitle = 'هذه الصفحة غير موجودة';
+  const two = notFoundPage(approved);
+  assert.match(two, /<h2>هذه الصفحة/);
+  assert.doesNotMatch(two, /class="nf-say nf-quiet"/);
+});
+
+test('a phone button never takes three lines', async () => {
+  const labels = { en: `Book a ${NAME} demo`,
+    ar: `احجزوا عرضًا توضيحيًا لنظام ${NAME}` };
+  const system = '.btn{padding-inline:24px;font-size:1.125rem}';
+  for (const [lang, label] of Object.entries(labels)) {
+    const link = keepNames(`<a class="btn" href="#">${label}</a>`, [NAME]);
+    const html = doc(`<div style="margin:0 20px;display:grid">${link}</div>`,
+      read('base.css') + system, lang);
+    for (const width of [360, 390]) {
+      const tab = await open(html, width);
+      const lines = await tab.evaluate(() => {
+        const a = document.querySelector('a');
+        const r = document.createRange();
+        r.selectNodeContents(a);
+        return new Set([...r.getClientRects()].filter((x) => x.width > 1)
+          .map((x) => Math.round((x.top + x.height / 2) / 10))).size;
+      });
+      const most = lang === 'en' && width === 390 ? 1 : 2;
+      assert.ok(lines <= most, `${lang} ${width}: ${lines} lines`);
+      await tab.context().close();
+    }
+  }
 });
 
 test('a product\'s questions stand under a heading where approved', () => {
