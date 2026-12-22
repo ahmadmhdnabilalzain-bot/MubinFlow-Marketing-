@@ -1,6 +1,7 @@
 // One website page's copy (W-SITE-DOCS): what the writer is told, the
 // checks both languages meet, the page's Arabic as a gate group and its
 // row in the document. Used by the first version and by a returned one.
+import { DESC_AIM, TITLE_AIM } from './seo-geo-g-links.mjs';
 import { engineFaults } from './site-engine-check.mjs';
 import { LINES, engineFieldOf } from './site-arabic-fields.mjs';
 import { slugOf } from './site-facts.mjs';
@@ -59,7 +60,7 @@ export const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
   headingRule(page)}${aboutRule(page, f)}${productTask(f, page)}${
   ctaRule(page, f)}\n${SHAPE}\n\`english\` holds that whole text.`
   + `\nAnswer {"heading","english","ctaLabel",`
-  + `"titleEn" (60),"descriptionEn" (160)}.`;
+  + `"titleEn" (aim ${TITLE_AIM}),"descriptionEn" (aim ${DESC_AIM})}.`;
 
 export const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + 'Standard Arabic, meaning for meaning, names kept in Latin letters.'
@@ -76,14 +77,14 @@ export const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + (f.sections?.[page] ?? []).map((s) => s.name === 'Vision'
     ? ' Head the Vision section "## الرؤية".' : '').join('')
   + '\nAnswer {"arabic","gloss" (literal English of the Arabic),'
-  + '"ctaLabelAr","titleAr" (60),"descriptionAr" (160)}.\n'
+  + `"ctaLabelAr","titleAr" (aim ${TITLE_AIM}),"descriptionAr" (aim ${
+    DESC_AIM})}.\n`
   + `[ENGLISH]\n${JSON.stringify(en)}\n[END ENGLISH]`;
 
 /** The contract's sizes. Over one goes back for repair: nothing is
  * ever cut. */
 export const MAX = { heading: 120, english: 2000, arabic: 2000, gloss: 2000,
-  ctaLabel: 160, ctaLabelAr: 160, titleEn: 60, titleAr: 60,
-  descriptionEn: 160, descriptionAr: 160 };
+  ctaLabel: 160, ctaLabelAr: 160, };
 export const sizeFaults = (parts) => Object.entries(MAX)
   .filter(([k, n]) => String(parts[k] ?? '').trim().length > n)
   .map(([k, n]) => ({ field: k, fault: `is over ${n} characters` }));

@@ -42,12 +42,16 @@ const sharedFaults = (faults) => {
  * with all their faults at once; after that their own CSS and scene are
  * dropped (the plain design), which costs nothing. */
 async function repair(state, plan, faults, round, c, deps) {
-  const bad = failing(plan, faults);
-  const shared = sharedFaults(faults);
-  // a fault every page has is the site system's: ask the system once
+  // a page laid out in code has no plan of a seat to ask again
+  const bad = failing(plan, faults).filter((p) => !c.composed?.(p));
+  const own = failing(plan, faults).filter((p) => c.composed?.(p));
+  const shared = [...sharedFaults(faults), ...own.flatMap((p) => plan
+    .languages.flatMap((l) => faults.get(p.files[l]) ?? []))].slice(0, 12);
+  // a fault every page has, or a coded page has with the system's CSS
+  // alone, is the site system's: ask the system once
   if (round === 0 && shared.length) {
-    const task = `${systemTask(c)}\n\nThe built site was refused on every `
-      + `page: ${shared.join('; ')}. Answer with the whole corrected JSON.`;
+    const task = `${systemTask(c)}\n\nThe built site was refused: ${
+      shared.join('; ')}. Answer with the whole corrected JSON.`;
     const r = await seatDesign({ unit: 'system', task, files: c.board,
       check: systemFaults }, deps);
     state.cost += r.cost;
@@ -74,6 +78,17 @@ async function repair(state, plan, faults, round, c, deps) {
   }
 }
 
+/** The faults of coded pages that stay without the seat's CSS: they are
+ * our own code's. No seat can mend them, so none is paid to try. */
+async function codeFaults(state, plan, faults, c, d) {
+  const own = failing(plan, faults).filter((p) => c.composed?.(p));
+  if (!own.length) return [];
+  const bare = state.ctx.systemCss ? (await composed({ ...state,
+    ctx: { ...state.ctx, systemCss: '' } }, plan, d)).faults : faults;
+  return own.flatMap((p) => plan.languages.flatMap((l) =>
+    (bare.get(p.files[l]) ?? []).map((f) => `${p.files[l]}: ${f}`)));
+}
+
 /** The flow's own SEO and GEO page gates (4tc), by page file, so a
  * refusal is met here and not after the record is filed. */
 function seoFaults(dir, { origin, signedScreen }) {
@@ -90,8 +105,8 @@ function seoFaults(dir, { origin, signedScreen }) {
 
 /** Composes the site and runs every gate: { faults, lab }. */
 async function composed(state, plan, d) {
-  let faults = await composeSite(state.ctx, plan, { check: d.check,
-    harden: d.harden });
+  let faults = await (d.compose ?? composeSite)(state.ctx, plan, {
+    check: d.check, harden: d.harden });
   let lab = new Map();
   if (count(faults)) return { faults, lab };
   ({ faults, lab } = await gateAll(state.ctx, plan, d));
@@ -114,6 +129,9 @@ export async function gateRounds(state, plan, c, d, deps) {
     // every round's faults are kept beside the cache, to troubleshoot
     d.cache.note(`round-${round}`, Object.fromEntries(faults));
     if (!count(faults) || round === 2) break;
+    const ours = await codeFaults(state, plan, faults, c, d);
+    if (ours.length) return { ok: false, code: 'failed', cost: state.cost,
+      faults: [...ours, 'our own page code is at fault: no seat was asked'] };
     await repair(state, plan, faults, round, c, deps);
   }
   const listed = [...faults].flatMap(([f, l]) => l.map((x) => `${f}: ${x}`));

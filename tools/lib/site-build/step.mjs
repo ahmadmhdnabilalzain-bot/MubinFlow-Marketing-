@@ -91,7 +91,9 @@ const boardOf = (order) => pictures(order, 'website-design').slice(0, 1)
 export async function siteStep(ctx, concept, deps, gates) {
   const out = path.join(dirOf(ctx.file), 'build');
   // an earlier round's pages never pass for this one
-  fs.rmSync(out, { recursive: true, force: true });
+  for (const d of [out, `${out}-refused`]) {
+    fs.rmSync(d, { recursive: true, force: true });
+  }
   fs.mkdirSync(out, { recursive: true });
   const brand = deps.name ?? ctx.order.brand?.name ?? concept.suite?.name
     ?? ctx.order.client ?? 'site';
@@ -104,8 +106,8 @@ export async function siteStep(ctx, concept, deps, gates) {
     board: boardOf(ctx.order), qa: deps.qa, layout: deps.layout,
     harden: deps.harden, look: deps.look ?? shoot });
   if (!r.ok) {
-    // `keep` leaves the refused pages on disk, to troubleshoot a fault
-    if (!deps.keep) fs.rmSync(out, { recursive: true, force: true });
+    // refused pages are set aside to troubleshoot, never left in `build`
+    if (!deps.keep) fs.renameSync(out, `${out}-refused`);
     return { ok: false, code: r.code, message: `website-build: the site `
       + `is not kept: ${r.faults.slice(0, 8).join('; ')}`,
     faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };

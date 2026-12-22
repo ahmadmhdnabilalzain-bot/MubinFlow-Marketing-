@@ -38,11 +38,15 @@ LEDGER 4xy to 4yx.
   (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
   read the site in both languages, compare with the picked card, and
   tell the owner it is ready.
-- Social test (order mubinflow-social-1, worktree branch
-  claude/w-social-design, joined here): the static post p1 is made by
-  the flow and sent to the owner. Next: his approval (`tools/
-  social-order-run.mjs approve p1`), then `next --spend` for the
-  carousel; the film scripts go to him before any video (4xa).
+- Social test (LEDGER 4yy, worktree /home/user/wt-social, branch
+  claude/w-social-design): each product has its own set. Order
+  mubinflow-social-1 is now three pieces of Insurance Brokers: carousel,
+  motion graphics, cinematic; no static post. A worker is capturing its
+  screens in both languages; then test, commit, `next --spend` for p1.
+  The Marketing set waits for its app; its finished post is parked in
+  jobs/mubinflow-social-1-marketing-parked.
+- Website: text, pictures and design are filed; the pages are being
+  built (tools/site-build-run.mjs, log build6).
 - Mended today, each with a test: a reviewer's exact words go straight
   into a returned copy; the Arabic check takes a reader's correction; a
   refused picture prompt goes back to its writer; every render names its

@@ -72,7 +72,9 @@ test('the built page has no unbound form and QA is told the handler, '
   const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(html, /action="\/api\/forms\/contact"/);
   assert.equal(seen.length, 2, 'once in the repair loop, once at the end');
-  assert.deepEqual(seen[0][1], { handlers: ['site-forms'] });
+  // the site server's click count is stood in for, beside the form handler
+  assert.deepEqual(seen[0][1],
+    { handlers: ['site-forms'], posts: ['/api/count'] });
   assert.ok(!/action="#"/.test(seen[1][0]));
   assert.match(seen[1][0], /application\/ld\+json|canonical|<meta/i,
     'the last read is of the page after the technical layer');

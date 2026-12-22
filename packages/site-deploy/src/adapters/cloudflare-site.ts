@@ -1,4 +1,4 @@
-// The one server part of a site we host on Cloudflare (LEDGER 4hs): the
+// The one server part of a built site on Cloudflare (LEDGER 4hs): the
 // contact form's post, handed to packages/site-forms (spam guard first),
 // and the site's own count. Everything else is static files. It sets no
 // cookie, keeps no address and logs nothing a visitor typed.
