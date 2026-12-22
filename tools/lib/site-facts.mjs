@@ -118,6 +118,7 @@ export function factsOf(order) {
       .flatMap((c) => String(c.name).replace(/\(.*?\)/g, '').split(','))
       .map((n) => n.trim()).filter(Boolean),
     forbidden: list(brief?.brandAndAssets?.forbiddenClaims),
+    baseline: list(brief?.baseline?.numbers),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
     amendments: list(order.amendments).map((a) => a.said),

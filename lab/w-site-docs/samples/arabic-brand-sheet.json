@@ -21,12 +21,16 @@
    "name": "mubinflow-ae-site",
    "role": "owner",
    "date": "2026-12-22",
-   "proof": "typed \"yes\" at 2026-12-22T04:43:15.063+04:00 through the signoff command"
+   "proof": "typed \"yes\" at 2026-12-22T04:48:06.910+04:00 through the signoff command"
   },
   "openItems": [
    {
     "item": "Confirm that the names stay in Latin letters.",
     "owner": "client"
+   },
+   {
+    "item": "Social and e-mail are not in this order: their register is set when ordered.",
+    "owner": "arabic-editor"
    }
   ],
   "handOff": []
@@ -101,7 +105,7 @@
     {
      "kind": "phone",
      "readAloud": "Country code first",
-     "written": "+971 4 000 0000"
+     "written": "+971 then the number"
     },
     {
      "kind": "percentage",
@@ -117,13 +121,13 @@
   },
   "register": {
    "address": "plural",
-   "addressRule": "Speak to the business, plural.",
+   "addressRule": "Speak to readers in the plural, which covers a mixed audience; never to one man or one woman.",
    "channels": [
     {
      "channel": "Website",
      "register": "msa",
-     "sampleLine": "شاهد أنظمة أعمال متكاملة مبنية للعمل الذي تؤديه.",
-     "whereAndWhy": "All pages: one register read by every Arabic reader in the UAE."
+     "sampleLine": "أرسلوا طلبكم عبر النموذج.",
+     "whereAndWhy": "All pages: one register read by every Arabic reader in the UAE. Sample line in English: \"Send your request through the form.\""
     }
    ],
    "greetingsAndOccasions": "No greeting or occasion line on the site."

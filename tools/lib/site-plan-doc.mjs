@@ -1,113 +1,138 @@
 // measurement-plan, built by code (W-SITE-DOCS). No model call: every
 // field is a fact of the signed documents, a fixed measuring choice of
 // a website with one contact form, or an honest "not known". No target
-// and no baseline is invented; the one baseline is a counted fact.
+// and no baseline is invented.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { sized } from './site-sentences.mjs';
 import { consentOf, privacyOf } from './site-privacy.mjs';
+import {
+  DECISIONS, HAND_OFF, NOT_MEASURED, NOT_TAGGED, RECONCILE, SUBMIT_EVENT,
+  appProducts, buildList, dataSources, formProducts, startEvent, utmRules,
+} from './site-plan-rules.mjs';
 
 const unknown = (what) => ({ notKnown: `Not known: ${what}` });
 
-const SUBMIT = { event: 'contact_request_sent', trigger:
+const SUBMIT = { event: SUBMIT_EVENT, trigger:
   'The contact form is sent and accepted', parameters: ['product',
   'language'], keyEvent: true, valueAed: '0.00', builder:
   'web-developer', test: 'Send a test request and see it arrive' };
 
-const DECISIONS = [
-  { decision: 'Which product draws contact requests', owner: 'client',
-    cadence: 'monthly' },
-  { decision: 'Which page the requests come from', owner:
-    'marketing-analyst', cadence: 'monthly' },
-  { decision: 'Whether the form is losing visitors', owner:
-    'web-developer', cadence: 'weekly' }];
+const startRow = (p) => ({ ...SUBMIT, event: startEvent(p), trigger:
+  `${p.label} is pressed for ${p.name}, opening the client app`,
+parameters: ['language'], test: 'Press it and see the app open' });
 
-const baselineAudit = (f) => ({ baseline: [{ figure:
-  'Pages the signed brief confirms for the new site', source:
-  'signed client brief', window: { from: today(), to: today() },
-value: { value: f.pages.length, unit: 'count' } }],
-measurableToday: ['Contact requests that reach the team inbox'],
-faults: [{ fault: 'No request count is held before this site.',
-  severity: 'biases-decisions' }],
-reporting: { currency: 'AED', timeZone: 'Gulf Standard Time',
-  weekStart: 'monday' } });
-
-async function kpiMap(f, ctx) {
-  const at = (field, text, max) => sized(ctx, f, { field, max,
-    must: [text] });
-  const rows = [{ kpi: await at('kpi', f.metric
-    || 'Contact requests sent', 160), kind: 'outcome',
-  eventsOrSource: [SUBMIT.event],
-  dataSource: 'The contact requests in the team inbox',
-  target: unknown('no target given; none is promised.'),
-  basis: { kind: 'client-goal', note: await at('kpi-note',
-    f.lead || f.action, 200) } }];
-  return [...rows, ...appRows(f)];
+/** The signed brief's own baseline rows, known or not. */
+function baselineRows(f) {
+  const rows = f.baseline?.length ? f.baseline : [{ number:
+    'Contact requests per month' }];
+  const day = today();
+  return rows.map((r) => ({ figure: String(r.number).slice(0, 160),
+    source: 'signed client brief', window: { from: day, to: day },
+    value: typeof r.value?.value === 'number'
+      ? { value: r.value.value, unit: r.value.unit }
+      : unknown('taken after access to the inbox or analytics.') }));
 }
 
-/** A product started in the client app is counted on its own. */
-const appRows = (f) => (f.products ?? []).filter((p) => p.kind === 'app')
-  .map((p) => ({ kpi: `${p.label} clicks into the client app (${p.name})`,
-    kind: 'outcome', eventsOrSource: [startEvent(p)],
-    dataSource: 'The site\'s own event count',
-    target: unknown('no target given; none is promised.'),
-    basis: { kind: 'client-goal', note: 'Never counted as a contact '
-      + 'request.' } }));
+function baselineAudit(f) {
+  const baseline = baselineRows(f);
+  return { baseline, measurableToday: baseline.map((r) => (r.value.notKnown
+    ? `Nothing yet: "${r.figure}" is not known before access.`.slice(0, 200)
+    : `${r.figure}, as the signed client brief states it.`.slice(0, 200))),
+  faults: [{ fault: 'No request count is held before this site.',
+    severity: 'biases-decisions' },
+  { fault: NOT_MEASURED, severity: 'biases-decisions' }],
+  reporting: { currency: 'AED', timeZone: 'Gulf Standard Time',
+    weekStart: 'monday' } };
+}
 
-const startEvent = (p) => `${p.short.toLowerCase()
-  .replace(/[^a-z0-9]+/g, '_')}_start_clicked`;
+const owned = (where) => `${where} Owner: marketing-analyst; read weekly.`;
 
-const startEvents = (f) => (f.products ?? []).filter((p) => p.kind === 'app')
-  .map((p) => ({ ...SUBMIT, event: startEvent(p), trigger:
-    `${p.label} is pressed for ${p.name}, opening the client app`,
-  parameters: ['language'], test: 'Press it and see the app open' }));
+function kpiRows(f) {
+  const goal = (note) => ({ kind: 'client-goal', note });
+  const target = unknown('no target given; none is promised.');
+  return [{ kpi: f.metric || 'Contact requests sent',
+    kind: 'outcome', eventsOrSource: [SUBMIT_EVENT], target,
+    dataSource: owned('Request emails in the team inbox.'),
+    basis: goal(f.lead || f.action) },
+  ...appProducts(f).map((p) => ({ kpi:
+    `${p.label} clicks into the client app (${p.name})`.slice(0, 160),
+  kind: 'outcome', eventsOrSource: [startEvent(p)], target,
+  dataSource: owned('Count on the site\'s own server.'),
+  basis: goal('Clicks, not app sign-ins; never counted as a contact '
+    + 'request.') }))];
+}
 
 /** Pages and products measured, as the signed brief names them. */
-const covered = (f) => 'Visits to these pages: '
-  + `${f.pages.join(', ')}. Contact requests sent by the form, by product`
-  + ((f.products ?? []).length
-    ? `: ${f.products.map((p) => p.name).join(', ')}.` : '.');
+function covered(f) {
+  const names = (rows) => rows.map((p) => p.name).join(', ');
+  const form = formProducts(f);
+  const app = appProducts(f);
+  return `Visits to these pages are not counted: ${f.pages.join(', ')}. `
+    + 'Contact requests sent by the form'
+    + (form.length ? `, by product: ${names(form)}.` : '.')
+    + (app.length ? ` Clicks that open the client app: ${names(app)}.` : '');
+}
 
-const sources = () => ({ sources: [{ source: 'Contact requests inbox',
-  accountId: unknown('the address is set in the order account.'),
-  route: 'export', method: 'Email of each request', refresh: 'On arrival',
-  lag: { value: 0, unit: 'days' }, owner: 'client' }],
-joinKeys: ['product', 'language'], currency: 'AED',
-timeZone: 'Gulf Standard Time' });
+function consentPrivacy(f) {
+  const months = consentOf(f.legal).retentionMonths;
+  const basis = privacyOf(f.legal).months
+    ? `As the filed Privacy text states, request emails stay ${months} months`
+      + ' in the company mailbox, by consent, and the company deletes them.'
+    : `Proposed: request emails stay ${months} months in the company mailbox,`
+      + ' until your Privacy text states it.';
+  return { ...consentOf(f.legal), modellingExpected: false,
+    personalDataRule: `No personal data in events or links. ${basis}`,
+    contentReview: { notApplicable: 'No regulated content in this order.' } };
+}
 
-export async function measurementPlan(order, f, ctx) {
-  const body = { baselineAudit: baselineAudit(f), decisions: DECISIONS,
-    kpiMap: await kpiMap(f, ctx), growthTargets: { tier: 'standard', rows: [],
-      noBasisYet: [] },
-    events: { expected: await sized(ctx, f, { field: 'expected',
-      max: 400, must: [covered(f)] }),
-    list: [SUBMIT, ...startEvents(f)],
-    offline: { captureRoute:
-      'None: the order holds no offline enquiry capture.',
-    undercount: 0 } },
-    utmRules: { allowedValues: [{ parameter: 'utm_medium', values:
-      ['referral', 'social', 'email', 'cpc'] }], caseRule: 'lower case',
-    linksCreatedBy: 'The team that shares the link', registerLocation:
-      'The order record' },
-    dataSources: sources(),
+const events = (f) => ({ expected: covered(f),
+list: [{ ...SUBMIT }, ...appProducts(f).map(startRow)],
+offline: { captureRoute:
+  'None: the order holds no offline enquiry capture.', undercount: 0 } });
+
+function openOf(f) {
+  return [['This plan rests on the signed client brief only; it is revised '
+    + 'after a marketing strategy is approved.', 'marketing-analyst'],
+  ['Value of a contact request is not stated: 0.00 means no value is given '
+    + 'to it.'],
+  ...(privacyOf(f.legal).months ? [] : [['How long data is kept is not '
+    + 'known: 12 months is a proposed setting until your Privacy text states '
+    + 'it.']]),
+  ...(appProducts(f).length ? [['The client app address is not known: the '
+    + 'client confirms it before the start buttons can open it.']] : []),
+  ['No launch date is fixed: build dates are working dates and move with '
+    + 'staging.', 'web-developer'],
+  ['The inbox address for requests is set in the order account.']]
+    .map(([item, owner]) => openItem(item, owner));
+}
+
+/** The part of the plan that needs no writer; its two sized lines are
+ * added by `measurementPlan`. */
+export const planBody = (f) => ({ baselineAudit: baselineAudit(f),
+    decisions: DECISIONS.map((d) => ({ ...d })),
+    kpiMap: kpiRows(f),
+    growthTargets: { tier: 'standard', rows: [], noBasisYet: [] },
+    events: events(f), utmRules: utmRules(f),
+    dataSources: dataSources(),
     attributionStance: { outcomeQuestion: 'How many contact requests?',
-      channelQuestion: 'Which source sent them?', campaignQuestion:
-      'Which link sent them?', tolerances: 'No model: counts as they '
-        + 'arrive.' },
-    consentPrivacy: { ...consentOf(f.legal), modellingExpected: false,
-    personalDataRule: 'No personal data is put in '
-      + 'events or links.', contentReview: { notApplicable:
-      'No regulated content in this order.' } },
+      channelQuestion: NOT_TAGGED('source'),
+      campaignQuestion: NOT_TAGGED('link'), tolerances: RECONCILE },
+    consentPrivacy: consentPrivacy(f),
     reportingRhythm: { weeklyReportDay: 'monday', monthlyReportDay: 3,
       alerts: ['No contact request has arrived in the reporting week'],
       recipients: ['marketing-analyst', 'account-manager'] },
-    buildList: [{ task: 'Set the contact form event and test it',
-      owner: 'web-developer', due: today(), verifiedBy:
-      'marketing-analyst', howVerified: 'A test request arrives' }] };
-  const open = ['Value of a contact request is not stated: 0.00 means '
-    + 'no value is given to it.', ...(privacyOf(f.legal).months ? []
-    : ['How long data is kept is not known: 12 months is a proposed '
-      + 'setting until your Privacy text states it.']),
-  'The inbox address for requests is set in the order account.'];
-  return { document: { envelope: envelopeOf('measurement-plan', order,
-    open.map((o) => openItem(o)), f.versions), body } };
+    buildList: buildList(f) });
+
+export async function measurementPlan(order, f, ctx) {
+  const body = planBody(f);
+  const at = (field, text, max) => sized(ctx, f, { field, max,
+    must: [text] });
+  body.kpiMap[0].kpi = await at('kpi', body.kpiMap[0].kpi, 160);
+  body.kpiMap[0].basis.note = await at('kpi-note',
+    body.kpiMap[0].basis.note, 200);
+  body.events.expected = await at('expected', body.events.expected, 800);
+  const envelope = envelopeOf('measurement-plan', order, openOf(f),
+    f.versions);
+  const handOff = HAND_OFF.map((h) => ({ ...h }));
+  return { document: { envelope: { ...envelope, handOff }, body } };
 }

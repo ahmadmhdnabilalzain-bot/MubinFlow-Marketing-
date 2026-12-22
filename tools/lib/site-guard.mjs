@@ -8,7 +8,9 @@ import { briefPages, shortOf } from './site-source.mjs';
 import { factsOf, versionsOf } from './site-facts.mjs';
 import { AMENDMENT, clientWords } from './site-client-words.mjs';
 import { copyDocFaults } from './site-page-checks.mjs';
-import { promiseFaults } from './site-promises.mjs';
+import { planFaults } from './site-plan-checks.mjs';
+import { eventNames } from './site-plan-rules.mjs';
+import { sheetFaults } from './site-sheet-checks.mjs';
 import { screenFaults } from './site-screen-checks.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { legalOf } from './site-legal.mjs';
@@ -127,10 +129,6 @@ function rowFaults(body, f) {
     .map((p) => `site-guard: ${p.name} has priority ${p.priority}`)];
 }
 
-const eventNames = (f) => ['contact_request_sent', ...list(f.products)
-  .filter((p) => p.kind === 'app').map((p) => `${p.short.toLowerCase()
-    .replace(/[^a-z0-9]+/g, '_')}_start_clicked`)];
-
 const eventFaults = (body, f) => {
   const got = list(body.events?.list).map((x) => x.event);
   return got.join() === eventNames(f).join() ? []
@@ -139,19 +137,15 @@ const eventFaults = (body, f) => {
 };
 
 /** What the signed documents fix, row by row. */
-function signedFaults(order, artifact, body) {
-  if (artifact === 'arabic-brand-sheet') {
-    return list(body.register?.channels).flatMap((c) =>
-      promiseFaults(c.sampleLine ?? '', {}).map(([what, m]) =>
-        `site-guard: sample line: ${what} ("${m}")`));
-  }
+function signedFaults(order, artifact, body, document) {
+  if (artifact === 'arabic-brand-sheet') return sheetFaults(body);
   const f = factsOf(order);
   if (artifact === 'website-copy') {
     return [...copyDocFaults(f, body),
       ...screenFaults(f, conceptOf(order), body)];
   }
   return artifact === 'website-brief' ? rowFaults(body, f)
-    : eventFaults(body, f);
+    : [...eventFaults(body, f), ...planFaults(document, f)];
 }
 
 const OF = {
@@ -185,7 +179,8 @@ export function guardFaults(order, artifact, document, skip = []) {
     ? copyPagesFaults(document.body, e, skip) : OF[artifact](document.body, e);
   const privacy = artifact === 'measurement-plan'
     ? privacyFaults(document.body, legalOf(order)) : [];
-  return [...own, ...refs, ...signedFaults(order, artifact, document.body),
+  return [...own, ...refs,
+    ...signedFaults(order, artifact, document.body, document),
     ...privacy, ...staleFaults(order, document),
     ...cuts(document.body)];
 }

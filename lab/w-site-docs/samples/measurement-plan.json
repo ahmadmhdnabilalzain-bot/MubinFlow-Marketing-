@@ -19,31 +19,51 @@
   },
   "openItems": [
    {
+    "item": "This plan rests on the signed client brief only; it is revised after a marketing strategy is approved.",
+    "owner": "marketing-analyst"
+   },
+   {
     "item": "Value of a contact request is not stated: 0.00 means no value is given to it.",
     "owner": "client"
+   },
+   {
+    "item": "The client app address is not known: the client confirms it before the start buttons can open it.",
+    "owner": "client"
+   },
+   {
+    "item": "No launch date is fixed: build dates are working dates and move with staging.",
+    "owner": "web-developer"
    },
    {
     "item": "The inbox address for requests is set in the order account.",
     "owner": "client"
    }
   ],
-  "handOff": []
+  "handOff": [
+   {
+    "to": "web-developer",
+    "next": "Build the count and the events of the build list on staging, in English and Arabic."
+   },
+   {
+    "to": "account-manager",
+    "next": "Ask the client for the inbox address and the weekly check of requests."
+   }
+  ]
  },
  "body": {
   "attributionStance": {
-   "campaignQuestion": "Which link sent them?",
-   "channelQuestion": "Which source sent them?",
+   "campaignQuestion": "Which link sent them? Not answered: no link tag is kept with a request or in the browser.",
+   "channelQuestion": "Which source sent them? Not answered: no link tag is kept with a request or in the browser.",
    "outcomeQuestion": "How many contact requests?",
-   "tolerances": "No model: counts as they arrive."
+   "tolerances": "Checked weekly against the inbox; the inbox number wins and any difference is looked into. Tests marked TEST, spam and a request sent twice are left out before counting."
   },
   "baselineAudit": {
    "baseline": [
     {
-     "figure": "Pages the signed brief confirms for the new site",
+     "figure": "Contact requests per month",
      "source": "signed client brief",
      "value": {
-      "unit": "count",
-      "value": 7
+      "notKnown": "Not known: taken after access to the inbox or analytics."
      },
      "window": {
       "from": "2026-12-22",
@@ -55,10 +75,14 @@
     {
      "fault": "No request count is held before this site.",
      "severity": "biases-decisions"
+    },
+    {
+     "fault": "Not measured: which page a request came from and where visitors leave the form. Nothing is recorded beyond what the form sends and the page language.",
+     "severity": "biases-decisions"
     }
    ],
    "measurableToday": [
-    "Contact requests that reach the team inbox"
+    "Nothing yet: \"Contact requests per month\" is not known before access."
    ],
    "reporting": {
     "currency": "AED",
@@ -68,11 +92,32 @@
   },
   "buildList": [
    {
-    "due": "2026-12-22",
-    "howVerified": "A test request arrives",
+    "due": "2027-01-05",
+    "howVerified": "The browser shows no cookie and no stored item",
     "owner": "web-developer",
-    "task": "Set the contact form event and test it",
+    "task": "Build the count on the site's own server: no cookie, nothing stored in the browser, no identifier",
     "verifiedBy": "marketing-analyst"
+   },
+   {
+    "due": "2027-01-05",
+    "howVerified": "One test in each language is counted once",
+    "owner": "web-developer",
+    "task": "Set contact_request_sent in English and Arabic on staging; it passes before launch",
+    "verifiedBy": "marketing-analyst"
+   },
+   {
+    "due": "2027-01-05",
+    "howVerified": "One test in each language is counted once",
+    "owner": "web-developer",
+    "task": "Set marketing_start_clicked in English and Arabic on staging; it passes before launch",
+    "verifiedBy": "marketing-analyst"
+   },
+   {
+    "due": "2027-01-05",
+    "howVerified": "The two numbers and any difference are noted",
+    "owner": "marketing-analyst",
+    "task": "Match the count with the inbox each week",
+    "verifiedBy": "account-manager"
    }
   ],
   "consentPrivacy": {
@@ -81,7 +126,7 @@
     "notApplicable": "No regulated content in this order."
    },
    "modellingExpected": false,
-   "personalDataRule": "No personal data is put in events or links.",
+   "personalDataRule": "No personal data in events or links. As the filed Privacy text states, request emails stay 12 months in the company mailbox, by consent, and the company deletes them.",
    "retentionMonths": 12
   },
   "dataSources": {
@@ -104,6 +149,20 @@
      "refresh": "On arrival",
      "route": "export",
      "source": "Contact requests inbox"
+    },
+    {
+     "accountId": {
+      "notKnown": "Not known: the web developer names the counting setting at build."
+     },
+     "lag": {
+      "unit": "days",
+      "value": 1
+     },
+     "method": "A number per event per day",
+     "owner": "web-developer",
+     "refresh": "Daily",
+     "route": "export",
+     "source": "Count on the site's own server"
     }
    ],
    "timeZone": "Gulf Standard Time"
@@ -115,18 +174,18 @@
     "owner": "client"
    },
    {
-    "cadence": "monthly",
-    "decision": "Which page the requests come from",
+    "cadence": "weekly",
+    "decision": "Whether contact requests are arriving at all",
     "owner": "marketing-analyst"
    },
    {
-    "cadence": "weekly",
-    "decision": "Whether the form is losing visitors",
-    "owner": "web-developer"
+    "cadence": "monthly",
+    "decision": "Which language contact requests are sent in",
+    "owner": "marketing-analyst"
    }
   ],
   "events": {
-   "expected": "Visits to these pages: Home, Insurance Brokers, Marketing, About, Contact, Privacy, Terms. Contact requests sent by the form, by product: MubinFlow - Insurance Brokers, MubinFlow - Marketing.",
+   "expected": "Visits to these pages are not counted: Home, Insurance Brokers, Marketing, About, Contact, Privacy, Terms. Contact requests sent by the form, by product: MubinFlow - Insurance Brokers. Clicks that open the client app: MubinFlow - Marketing.",
    "list": [
     {
      "builder": "web-developer",
@@ -168,7 +227,7 @@
      "kind": "client-goal",
      "note": "A completed Contact form with a product chosen, sent to the team inbox."
     },
-    "dataSource": "The contact requests in the team inbox",
+    "dataSource": "Request emails in the team inbox. Owner: marketing-analyst; read weekly.",
     "eventsOrSource": [
      "contact_request_sent"
     ],
@@ -181,9 +240,9 @@
    {
     "basis": {
      "kind": "client-goal",
-     "note": "Never counted as a contact request."
+     "note": "Clicks, not app sign-ins; never counted as a contact request."
     },
-    "dataSource": "The site's own event count",
+    "dataSource": "Count on the site's own server. Owner: marketing-analyst; read weekly.",
     "eventsOrSource": [
      "marketing_start_clicked"
     ],
@@ -208,16 +267,37 @@
   "utmRules": {
    "allowedValues": [
     {
+     "parameter": "utm_source",
+     "values": [
+      "google",
+      "facebook",
+      "instagram",
+      "linkedin",
+      "youtube",
+      "tiktok",
+      "whatsapp",
+      "newsletter",
+      "qr",
+      "gbp",
+      "partner-<name>"
+     ]
+    },
+    {
      "parameter": "utm_medium",
      "values": [
       "referral",
       "social",
-      "email",
-      "cpc"
+      "email"
+     ]
+    },
+    {
+     "parameter": "utm_campaign",
+     "values": [
+      "<brand>_uae_<objective>_<source>_<theme>_<yyyymm>"
      ]
     }
    ],
-   "caseRule": "lower case",
+   "caseRule": "Lower case; letters, digits, hyphens; underscores part the campaign fields",
    "linksCreatedBy": "The team that shares the link",
    "registerLocation": "The order record"
   }
