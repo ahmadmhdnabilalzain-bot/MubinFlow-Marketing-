@@ -6,7 +6,7 @@
     {"heading": "Claims list", "key": "claimsList"},
     {"heading": "Self-check", "key": "selfCheck"}
   ],
-  "headerKeys": [],
+  "headerKeys": ["firstScreen"],
   "body": {
     "type": "object",
     "properties": {
