@@ -145,7 +145,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
-      : judgeStep({ file: files[id], step, flow, deps: makers[JUDGE],
+      : judgeStep({ file: files[id], step, flow,
+        deps: makers[JUDGE] && { ...makers[JUDGE], make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };

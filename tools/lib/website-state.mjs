@@ -49,10 +49,10 @@ export function stateOf(order, floorReady = true) {
       : 'approve';
   }
   // a maker's work is filed but not judged: the judging is held (4sm)
-  const made = list(order.records).some((r) => r.artifact === step
-    && r.kind === 'make') && !signed.includes(step);
-  if (made && PICTURES.includes(step)) {
-    return { step: 'ready-to-judge', of: step,
+  const round = list(order.records).filter((r) => r.artifact === step
+    && r.kind === 'make').length;
+  if (round && !signed.includes(step) && PICTURES.includes(step)) {
+    return { step: 'ready-to-judge', of: step, round,
       ahead: aheadOf(order, step) };
   }
   return { step, ahead: aheadOf(order, step) };

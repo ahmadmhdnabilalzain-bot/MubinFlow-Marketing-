@@ -17,6 +17,7 @@ import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
 import { judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
+import { afterChanges, roundOf } from './picture-remake.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
@@ -68,13 +69,17 @@ const taskOf = (order, step, version) => [
   'The first line of your answer is exactly "VERDICT: approved" or',
   '"VERDICT: changes-asked". The second is exactly this line:',
   `Version: ${version}`,
-  `Then your reasons. Order: ${order.client}.`,
+  'Then your reasons; each change you ask for goes on its own line',
+  `starting with "- ". Order: ${order.client}.`,
 ].join('\n');
 
 /** The review of this version: the one on file, else asked once. */
 export async function reviewOf(order, step, made, file, ctx) {
   const version = versionOf(made);
-  const out = path.join(docsDir(file), `${step}-review.md`);
+  // each round keeps its own review: the first one's points stay readable
+  const round = roundOf(order, step);
+  const out = path.join(docsDir(file),
+    `${step}-review${round > 1 ? `-${round}` : ''}.md`);
   const had = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
   if (had.includes(`\nVersion: ${version}\n`)) {
     return { out, text: had, version };
@@ -95,7 +100,7 @@ export async function reviewOf(order, step, made, file, ctx) {
   return { out, text, version };
 }
 
-/** `deps`: { ask, jobsRoot }, the seat's door. */
+/** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
 export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const order = readOrder(file);
   if ((order.signed ?? []).includes(step)) return { ok: true };
@@ -113,8 +118,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     + 'connected');
   const r = await reviewOf(order, step, made, file, { jobNumber, deps });
   if (!approvedFor(r.text, r.version)) {
-    return wait(step, 'the creative director asked for changes: '
-      + path.basename(r.out));
+    return afterChanges({ file, step, order, made, review: r.text, flow,
+      jobNumber, deps });
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
   const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
