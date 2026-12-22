@@ -15,7 +15,6 @@ export const BEATS = ["problem", "solution", "step", "step", "step",
   "proof", "cta"];
 export const MAX_WORDS_PER_SECOND = 2.5;
 export const MAX_LINE_WORDS_PER_SECOND = 3;
-export const MAX_SCENE_SECONDS = 15;
 export const CUTDOWNS = [6, 15, 30];
 export const BEAT_TOLERANCE = 0.2;
 export const REVEAL_BY = 8;
@@ -111,18 +110,10 @@ function explainerScenes(s: AdScript): ScriptFault[] {
   for (const x of sc.values()) if (!x.idea || /;| and also /.test(x.idea)) {
     out.push(F("scene-idea", x.id, "one idea a scene, in one phrase"));
   }
-  const span = new Map<string, [number, number]>();
   for (const [i, l] of lines(s).entries()) {
     if (!l.scene || !sc.has(l.scene)) out.push(F("scene-idea",
       `line ${i}`, "every line sits in a named scene"));
-    else {
-      const [a, b] = span.get(l.scene) ?? [l.t0, l.t1];
-      span.set(l.scene, [Math.min(a, l.t0), Math.max(b, l.t1)]);
-    }
   }
-  for (const [id, [a, b]] of span) if (b - a > MAX_SCENE_SECONDS) out.push(
-    F("scene-idea", id, `a scene runs ${b - a} s (at most `
-      + `${MAX_SCENE_SECONDS})`));
   return out;
 }
 
