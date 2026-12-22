@@ -951,8 +951,11 @@
  {
   "id": "4zd",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-positioning.test.mjs",
+   "tools/social-contrast.test.mjs"
+  ],
   "why": "a social piece speaks to the buyer and lands one difference"
  },
  {
@@ -986,8 +989,11 @@
  {
   "id": "4zi",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/craft-handover.test.mjs",
+   "tools/people-picture.test.mjs"
+  ],
   "why": "realism knowledge reaches every picture prompt"
  },
  {
@@ -1000,8 +1006,10 @@
  {
   "id": "4zk",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/people-picture.test.mjs"
+  ],
   "why": "a person is made by steps, then used in scenes and films"
  },
  {
