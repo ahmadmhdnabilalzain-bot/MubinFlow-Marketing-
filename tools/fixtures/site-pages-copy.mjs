@@ -150,8 +150,8 @@ const aboutPage = (base) => ({ ...base,
 });
 
 const contactPage = (base) => ({ ...base,
-  english: md('Ask for a demo or send an inquiry', 'Choose the product, say '
-    + 'whether you want a demo or have an inquiry, and tell us what your '
+  english: md('Ask for a demo or send an enquiry', 'Choose the product, say '
+    + 'whether you want a demo or have an enquiry, and tell us what your '
     + 'company does. The form asks for your name, your email address and '
     + 'your message. For a request about your personal data, choose Privacy '
     + 'request as the subject.', []),
@@ -174,8 +174,9 @@ const contactFixture = () => ({
   name: both('Full name', 'الاسم الكامل'),
   email: both('Email address', 'البريد الإلكتروني'),
   subject: both('Subject', AR.footer.product),
+  question: both('What would you like?', 'ماذا تريد؟'),
   demo: both('A demo', 'طلب عرض توضيحي'),
-  inquiry: both('An inquiry', 'هذا الاستفسار'),
+  enquiry: both('An enquiry', 'استفسار'),
   privacy: both('Privacy request', 'طلب متعلق بالخصوصية'),
   message: both('Your message', 'رسالتك'),
   consent: both('I agree that my name, email address and message are used '

@@ -72,7 +72,8 @@ const FirstScreen = z.strictObject({
 /** Every word of the contact form, so none is written by the build. The
  * consent line says what the filed Privacy text says the tick agrees. */
 const ContactForm = z.strictObject({
-  name: Line, email: Line, subject: Line, demo: Line, inquiry: Line,
+  name: Line, email: Line, subject: Line, question: Line, demo: Line,
+  enquiry: Line,
   privacy: Line, message: Line, consent: Line, send: Line,
   success: Line, invalid: Line, failed: Line,
 });

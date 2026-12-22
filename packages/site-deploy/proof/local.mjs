@@ -13,7 +13,7 @@ const worker = createSiteWorker({ events: eventsOf(plan as never),
   values: { language: ['en', 'ar'],
     product: ['insurance-brokers', 'marketing'] },
   form: { id: 'contact', client: 'demo-site',
-    business: { en: 'Demo', ar: 'العرض' }, languages: ['en', 'ar'],
+    business: { en: 'Demo', ar: 'Demo' }, languages: ['en', 'ar'],
     action: '/api/forms/contact', phone: 'optional', message: 'optional',
     destination: 'inbox', inbox: { to: 'preview@demo.example' } } as never });
 export default { async fetch(req: Request, env: any) {
