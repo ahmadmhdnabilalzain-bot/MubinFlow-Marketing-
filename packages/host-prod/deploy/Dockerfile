@@ -27,8 +27,8 @@ RUN apt-get update \
 
 # The reranker's pinned runtime in its own venv, and the model fetched
 # now (bge-reranker-base about 280 MB, MiniLM 23 MB as its fallback, and
-# the embedding model 118 MB) so a start never downloads them. The cache is under
-# /opt so every user of the image reads the same copy.
+# the embedding model 118 MB) so a start never downloads them. The cache is
+# under /opt so every user of the image reads the same copy.
 ENV RERANK_PYTHON=/opt/rerank/venv/bin/python HF_HOME=/opt/rerank/hf
 COPY tools/rerank-requirements.txt tools/rerank.py tools/embed.py \
      /opt/rerank/src/
