@@ -124,6 +124,10 @@ export async function runBound(step, ctx) {
   const make = makers[step];
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);
+  // what the flow would refuse whatever is made is asked before it is
+  // paid for (22 December: a finished design was refused at the filing)
+  const early = flow?.earlyFaults?.(order, step) ?? [];
+  if (early.length > 0) return fail('not-connected', early.join('; '));
   // the owner's lift of the review hold reaches this step's generations
   const made = await inStep({ order: orderIdOf(order, file),
     artifact: step, runsDir: path.join(path.dirname(file), 'lifts') },

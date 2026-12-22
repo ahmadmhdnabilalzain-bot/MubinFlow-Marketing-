@@ -11,11 +11,16 @@ export const sha = (x) => crypto.createHash("sha256").update(x)
 /** The text of an answer that holds one JSON object (it may be fenced). */
 export function jsonOf(text, what) {
   const t = String(text ?? "");
+  // the whole span first: a string inside may hold a code fence
   const m = /```(?:json)?\s*([\s\S]*?)```/.exec(t);
-  const body = m ? m[1] : t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1);
-  try { return JSON.parse(body); } catch {
-    throw new LoopRefusal(`${what} is not one JSON object`);
+  for (const body of [t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1),
+    m?.[1]]) {
+    try {
+      const v = JSON.parse(body);
+      if (v && typeof v === "object") return v;
+    } catch { /* the next form */ }
   }
+  throw new LoopRefusal(`${what} is not one JSON object`);
 }
 
 /** The adjustments of a review, or a refusal: each says what, where

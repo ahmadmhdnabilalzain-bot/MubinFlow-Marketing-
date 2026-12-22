@@ -114,6 +114,19 @@ test('4xe: owner-judged, the made steps run straight to the build, '
   assert.equal(stateOf(o).step, 'approve');
 });
 
+test('a step the flow would refuse is stopped before it is paid for',
+  async () => {
+    const f = withConcept();
+    const log = [];
+    const r = await runBound('website-visuals', { file: f, jobNumber: 'j',
+      flow: { ...flowOn(f), earlyFaults: () => ['the copy is not signed'] },
+      makers: { [ARABIC_GATE]: standInGate,
+        'website-visuals': stub(log, 'website-visuals') } });
+    assert.equal(r.ok, false);
+    assert.match(r.message, /the copy is not signed/);
+    assert.deepEqual(log, [], 'nothing was made');
+  });
+
 test('a client job is not passed on: its made step waits for a judge',
   async () => {
     const f = withConcept(HEAD, { ownSite: false, judgeBy: undefined,

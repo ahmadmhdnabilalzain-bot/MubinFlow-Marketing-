@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { approvalFaults, clientApproved, signedWithSite, SITE_APPROVED,
-  siteApproval, staleShown } from './lib/site-approval.mjs';
+  siteApproval, staleShown, standsOn } from './lib/site-approval.mjs';
 import { signoffProblems } from './lib/make-rules.mjs';
 
 const wait = (artifact, version = 1) => ({ artifact, version, doc: 'd' });
@@ -132,4 +132,18 @@ test('4yx: approving the finished site approves what was read in it', () => {
   assert.deepEqual(next.awaiting.map((a) => a.artifact), ['website-copy']);
   const client = { ...order, judgeBy: undefined };
   assert.equal(signedWithSite(client, { at: SINCE }), client);
+});
+
+test('4yx: every step before the build may stand on them too', async () => {
+  const { earlyFaults } = await import('./visual-flow.mjs');
+  const about = (o) => earlyFaults(o, 'website-design')
+    .filter((x) => /website-copy|website-brief/.test(x));
+  const order = { ...OWN, signed: ['client-brief'], records: [],
+    awaiting: waits, scenario: 'new' };
+  assert.deepEqual(about(order), []);
+  assert.ok(standsOn(order).includes('website-copy'));
+  assert.deepEqual(order.signed, ['client-brief'], 'nothing is signed');
+  // a client's order, and a text our seats never signed, still wait
+  assert.ok(about({ ...order, judgeBy: undefined }).length > 0);
+  assert.ok(about({ ...order, awaiting: [] }).length > 0);
 });

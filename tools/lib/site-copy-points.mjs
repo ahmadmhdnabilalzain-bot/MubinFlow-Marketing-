@@ -12,9 +12,14 @@ export const NONE = 'none';
  * open when the part comes back as it was. */
 export const CODE_MADE = ['legalChanges', 'claimsList'];
 
+/** An older version's note was answered with that version, and its
+ * reader did not raise it again: only a blocking point outlives one. */
+const stands = (p, version) => p.state === 'open' && (p.kind !== 'note'
+  || p.version === undefined || p.version === version);
+
 /** Every open point of the returned version, and the client's asks. */
 export const pointsOf = (envelope) => [
-  ...list(envelope.ledger).filter((p) => p.state === 'open')
+  ...list(envelope.ledger).filter((p) => stands(p, envelope.version))
     .map((p) => ({ id: p.id, section: p.section, text: p.text })),
   ...asksOf(envelope).map((text, i) => ({ id: `client-${i + 1}`,
     text: `The client asks: ${text}` }))];

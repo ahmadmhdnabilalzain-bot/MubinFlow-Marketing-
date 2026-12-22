@@ -13,6 +13,17 @@ export const CARD_STEPS = ['concept-cards', 'card-preview'];
 export const onCardPath = (order) => order?.conceptPath === CARD_MARK
   || Boolean(cardPickOf(order));
 
+/** A film is made only where the client asked for one (`3d`, `animated`).
+ * A card states its own motion, which the build writes in code, so the
+ * pick is that choice: nobody is asked again and nothing waits (4xm). */
+export const filmAsked = (order) => ['3d', 'animated']
+  .includes(order?.motion?.motion);
+const FILM = ['website-motion-choice', 'website-motion'];
+
+/** The card path's steps for one order. */
+export const cardSequence = (order) => CARD_SEQUENCE
+  .filter((s) => filmAsked(order) || !FILM.includes(s));
+
 /** The card path's order of steps, the client's moves among them. */
 export const CARD_SEQUENCE = ['brief-confirm', 'payment', 'concept-cards',
   'card-preview', 'pick', 'website-concept',
@@ -42,12 +53,13 @@ export function cardNext(order) {
     if (list(order.picks).length === 0) return step('pick');
   }
   if (!signed.includes('website-concept')) return step('website-concept');
-  const still = order.motion?.motion === 'static';
   return step(AFTER.find((s) => !signed.includes(s)
-    && !(still && s === 'website-motion')) ?? 'website-build');
+    && (filmAsked(order) || s !== 'website-motion')) ?? 'website-build');
 }
 
-const STANDS_FOR = { 'council-record': null, 'concept-preview': null };
+const STANDS_FOR = { 'council-record': null, 'concept-preview': null,
+  // the card states its motion: the pick is that choice
+  'website-motion-choice': null };
 
 /** A lifecycle row's needs as a card order meets them. */
 export const cardNeeds = (needs) => needs.map((n) => (n in STANDS_FOR

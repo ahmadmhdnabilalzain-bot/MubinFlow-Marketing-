@@ -27,6 +27,10 @@ const AGAIN = 'This page was returned by its reviewers. Change only what '
   + 'and the form: write none of them into the page. '
   + 'Answer one JSON object with the same keys as PREVIOUS.';
 
+/** What a page row of the document breaks today. */
+export const pageFaults = (f, name, row) => faultsOf(f, name)(
+  answerOf(row));
+
 const faultsOf = (f, name) => (a) => [...englishFaults(name, f)(a),
   ...arabicFaults(f, name, { ...a,
     arabicHeadline: f.concept.headline.ar })({ ...a, gloss: '-' })];

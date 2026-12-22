@@ -1,0 +1,208 @@
+{
+  "edits": [
+    {
+      "point": "ar3-footer-latin",
+      "at": "pages/0/arabic",
+      "from": "MubinFlow من صنع QuotesDone Technologies",
+      "to": "منصة MubinFlow من إنتاج QuotesDone Technologies"
+    },
+    {
+      "point": "ar-home-stiff",
+      "at": "pages/4/arabic",
+      "from": "وأنتم تعتمدون بأنفسكم كل عمل",
+      "to": "وتعتمدون كل عمل"
+    },
+    {
+      "point": "gr-footer-det",
+      "at": "pages/0/arabic",
+      "from": "رخصة تاجر دبي من دائرة الاقتصاد والسياحة، رقم 1633275",
+      "to": "رخصة «تاجر دبي» من دائرة الاقتصاد والسياحة بدبي، رقم 1633275"
+    },
+    {
+      "point": "ar2-faq-terms",
+      "at": "pages/1/faq/3/answer/ar",
+      "from": "رسائل SMS النصية",
+      "to": "رسائل SMS"
+    },
+    {
+      "point": "gr2-software-sells",
+      "at": "pages/0/english",
+      "from": "Most business software sells separate modules",
+      "to": "Most business software is sold as separate modules"
+    },
+    {
+      "point": "gr2-software-sells",
+      "at": "pages/3/english",
+      "from": "Most business software sells separate modules",
+      "to": "Most business software is sold as separate modules"
+    },
+    {
+      "point": "ar3-concepts-term",
+      "at": "pages/0/arabic",
+      "from": "تقويم المحتوى والأفكار الإبداعية والموافقات",
+      "to": "تقويم المحتوى والتصورات الإبداعية والموافقات"
+    },
+    {
+      "point": "ar3-send-label",
+      "at": "contactForm/send/ar",
+      "from": "أرسلوا الطلب",
+      "to": "أرسلوا طلبكم"
+    },
+    {
+      "point": "s3-7",
+      "at": "contactForm/send/en",
+      "from": "Send request",
+      "to": "Send your request"
+    },
+    {
+      "point": "s3-2",
+      "at": "home/about/text/en",
+      "from": "Where most business software is sold as separate modules, each of our products is one complete system: MubinFlow - Insurance Brokers for insurance brokerages, and MubinFlow - Marketing for a company's marketing needs.",
+      "to": "MubinFlow - Insurance Brokers runs a brokerage's sales, service, claims, finance and payroll, and MubinFlow - Marketing covers everything a company's marketing needs, in Arabic and English."
+    },
+    {
+      "point": "s3-3",
+      "at": "home/about/text/ar",
+      "from": "وبينما تُباع معظم برمجيات الأعمال في صورة وحدات منفصلة، فإن كل منتج من منتجاتنا نظام واحد متكامل: لشركات وساطة التأمين نظام MubinFlow - Insurance Brokers، ولاحتياجات التسويق في الشركة نظام MubinFlow - Marketing.",
+      "to": "يدير نظام MubinFlow - Insurance Brokers مبيعات شركة الوساطة وخدمة عملائها ومطالباتها وماليتها ورواتبها، ويغطي نظام MubinFlow - Marketing كل ما يحتاج إليه تسويق الشركة، بالعربية والإنجليزية."
+    },
+    {
+      "point": "s3-4",
+      "at": "pages/5/seo/titleEn",
+      "from": "Privacy policy | QuotesDone Technologies",
+      "to": "Privacy policy | MubinFlow by QuotesDone Technologies, Dubai"
+    },
+    {
+      "point": "s3-4",
+      "at": "pages/6/seo/titleEn",
+      "from": "Terms of use | QuotesDone Technologies",
+      "to": "Terms of use | MubinFlow by QuotesDone Technologies, Dubai"
+    },
+    {
+      "point": "s3-4",
+      "at": "pages/5/seo/titleAr",
+      "from": "إشعار الخصوصية | QuotesDone Technologies",
+      "to": "إشعار الخصوصية | MubinFlow من QuotesDone Technologies، دبي"
+    },
+    {
+      "point": "s3-4",
+      "at": "pages/6/seo/titleAr",
+      "from": "شروط الاستخدام | QuotesDone Technologies",
+      "to": "شروط الاستخدام | MubinFlow من QuotesDone Technologies، دبي"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/3/evidence",
+      "from": "The signed record of live products: MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/8/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/9/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/10/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/11/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/16/evidence",
+      "from": "The signed record of live products: MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/19/evidence",
+      "from": "The signed record of live products: MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/6/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "Amendments 5 and 12"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/17/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "Amendments 5 and 12"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/21/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "Amendments 5 and 12"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/2/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "Amendment 12 and the Marketing line in source.js"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/12/evidence",
+      "from": "The features filed for MubinFlow - Marketing",
+      "to": "Amendment 12 and the Marketing line in source.js"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/14/evidence",
+      "from": "The features filed for MubinFlow - Marketing",
+      "to": "Amendment 12 and the Marketing line in source.js"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/22/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "Amendment 12 and the Marketing line in source.js"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/4/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "screens marketing-content-calendar and marketing-concepts"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/13/evidence",
+      "from": "The features filed for MubinFlow - Marketing",
+      "to": "screens marketing-content-calendar and marketing-concepts"
+    },
+    {
+      "point": "s3-6",
+      "at": "pages/4/english",
+      "from": "button on the Marketing page",
+      "to": "button on this page or on the Marketing page"
+    },
+    {
+      "point": "s3-6",
+      "at": "pages/4/arabic",
+      "from": "MubinFlow - Marketing» في صفحة التسويق",
+      "to": "MubinFlow - Marketing» في هذه الصفحة أو في صفحة التسويق"
+    },
+    {
+      "point": "s3-6",
+      "at": "claimsList/21/claim",
+      "from": "button on the Marketing page",
+      "to": "button on this page or on the Marketing page"
+    }
+  ]
+}

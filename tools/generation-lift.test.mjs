@@ -120,6 +120,15 @@ test('"allow all" reaches the making steps of that site only', () => {
     false);
 });
 
+test('an order whose own folder is the job\'s claims once, not twice',
+  () => {
+    const r = rig({ artifacts: ['website-visuals'], artifact: undefined,
+      version: undefined, step: undefined, agent: undefined });
+    const runsDir = path.join(r.dir, 'jobs', 'demo-social-1', 'lifts');
+    assert.ok(inStep({ order: 'demo-social-1', artifact: 'website-visuals',
+      runsDir }, () => claimGeneration(r.cfg, { kind: 'picture' }, r.dir)));
+  });
+
 test('the real lift by step is our own site\'s, on "allow all"', () => {
   const real = JSON.parse(fs.readFileSync(new URL('../org/gen-loop.json',
     import.meta.url), 'utf8'));

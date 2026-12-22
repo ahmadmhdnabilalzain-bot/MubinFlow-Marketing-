@@ -26,7 +26,11 @@ const returned = (doc) => ({ body: doc.body,
 /** A writer that routes p1 to the contact page and changes one line. */
 function seats(route = ['/contact']) {
   const seen = { calls: [], gated: [], tasks: {} };
-  const answer = { 'route-v2': () => ({ routes: [{ point: 'p1',
+  // no exact correction here: every point asks for new writing
+  const answer = { 'edits-v2': (task) => ({ write: [...task.split(
+    '[END POINTS]')[0].matchAll(/^- ([^:\n]+):/gm)].map((m) =>
+    ({ point: m[1], why: 'new writing' })) }),
+  'route-v2': () => ({ routes: [{ point: 'p1',
     parts: route, why: 'The client must say it.' }] }),
   'revise-contact-v2': (task) => {
     const a = JSON.parse(task.split('[PREVIOUS]\n')[1]
@@ -50,8 +54,8 @@ test('only the page a point names is written and gated', async () => {
   const v1 = await first();
   const s = seats();
   const v2 = (await returnedCopy(ORDER, FACTS, returned(v1), s)).document;
-  assert.deepEqual(s.seen.calls, ['route-v2', 'revise-contact-v2',
-    'gloss-v2']);
+  assert.deepEqual(s.seen.calls, ['edits-v2', 'route-v2',
+    'revise-contact-v2', 'gloss-v2']);
   assert.match(s.seen.tasks['revise-contact-v2'], /say "welcome"/);
   assert.equal(s.seen.gated.length, 1);
   assert.match(s.seen.gated[0], /^contact\.arabic-/);
@@ -68,7 +72,7 @@ test('a point no part can answer is told, and nothing is written',
     const v1 = await first();
     const s = seats(['none']);
     const v2 = (await returnedCopy(ORDER, FACTS, returned(v1), s)).document;
-    assert.deepEqual(s.seen.calls, ['route-v2']);
+    assert.deepEqual(s.seen.calls, ['edits-v2', 'route-v2']);
     assert.deepEqual(v2.body.pages, v1.body.pages);
     assert.ok(v2.envelope.openItems.some((o) =>
       /Not changed for p1: The client must say it/.test(o.item)));
