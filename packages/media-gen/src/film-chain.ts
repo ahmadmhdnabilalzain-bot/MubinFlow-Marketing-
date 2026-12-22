@@ -5,6 +5,9 @@ import type { Sheet } from "./sheet";
 import type { PlannedShot, ShotIn } from "./film-plan";
 import { RULES_TABLE } from "./rules-data";
 
+/** The most a request sheet's prompt holds (`sheet.ts`). */
+const SHEET_PROMPT_MAX = 30_000;
+
 /** What a model's rule table allows for one take's length. */
 export type TakeLimits = { min: number; max: number;
   only?: readonly number[] };
@@ -82,8 +85,12 @@ Sheet | string {
     refs.push({ file: firstFrame, role: "first-frame" });
   }
   const notes = p.looks.length ? ` ${p.looks.join("; ")}.` : "";
-  return { sheet: 1, kind: "video", purpose: "finished",
-    prompt: `${p.prompt}${notes}`.slice(0, 30_000),
+  const prompt = `${p.prompt}${notes}`;
+  if (prompt.length > SHEET_PROMPT_MAX) {
+    return `shot "${p.id}": the prompt with its looks is over `
+      + `${SHEET_PROMPT_MAX} characters; shorten it`;
+  }
+  return { sheet: 1, kind: "video", purpose: "finished", prompt,
     ...(refs.length ? { references: refs } : {}),
     job: p.identities.length ? "character-across-shots" : "film-from-still" };
 }

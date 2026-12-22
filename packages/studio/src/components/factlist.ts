@@ -84,8 +84,8 @@ export const factList = defineComponent<Props>({
     purpose: 'A short stack of facts, one per line, each arriving after '
       + 'the one before with a dot or a rule at its reading start: the '
       + 'three facts of a listing, the three benefits of an offer.',
-    notFor: 'More than five items or long sentences (a fact is two to '
-      + 'four words); a paragraph; a price (use counter).',
+    notFor: 'Long sentences or a paragraph (a fact is a short phrase); '
+      + 'a price (use counter).',
     languages: ['en', 'ar'],
     example: {
       from: 0, to: 89,
@@ -125,21 +125,11 @@ export const factList = defineComponent<Props>({
     * (1.3 + pr.gap), pr.size),
   check: (pr, env) => {
     const out: string[] = [];
-    if (pr.items.length > 5) {
-      out.push('property "items": a fact list holds 5 facts at most; '
-        + 'make two lists');
-    }
     const span = staggerSpan(pr.items.length, pr.stagger, pr.duration);
     if (span >= env.clipFrames) {
       out.push(`property "stagger": the last fact is at rest at frame `
         + `${span}, but the clip is ${env.clipFrames} frames`);
     }
-    pr.items.forEach((t, i) => {
-      if (t.text.split(/\s+/).length > 6) {
-        out.push(`property "items": fact ${i} is over 6 words; a fact is `
-          + 'a short phrase');
-      }
-    });
     return out;
   },
 });

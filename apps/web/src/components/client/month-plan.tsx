@@ -6,9 +6,10 @@
 import { Badge, Button, Card, Textarea } from "../app";
 import { appLine } from "../../lib/app-lines";
 import { day as dayLabel } from "../../lib/format";
-import { SCRIPT_TEXT_MAX } from "../../lib/script-limits";
 import type { Month } from "../../server/social-view";
 import type { PieceState } from "@payroll/marketing-worker-service";
+import { WordGuard }
+  from "./word-guard";
 
 type L = "en" | "ar";
 type Send = (f: FormData) => Promise<void>;
@@ -37,8 +38,10 @@ function Script({ p, order, l, approve, edit }: { p: PieceState;
         <form action={edit} className="grid gap-2">{hidden}
           <label htmlFor={`s-${p.id}`} className="app-t-label">
             {w(l, "script.edit")}</label>
-          <Textarea id={`s-${p.id}`} name="text" dir="auto" required
-            maxLength={SCRIPT_TEXT_MAX} defaultValue={s.text.en} />
+          <WordGuard kind="script">
+            <Textarea id={`s-${p.id}`} name="text" dir="auto" required
+              defaultValue={s.text.en} />
+          </WordGuard>
           <Button type="submit" variant="secondary" block
             data-testid="edit-script">{w(l, "script.send")}</Button>
         </form></>}

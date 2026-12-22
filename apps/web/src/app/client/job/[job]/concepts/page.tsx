@@ -9,6 +9,8 @@ import { ConceptChat } from "./chat";
 import { conceptChatOf } from
   "../../../../../server/data/mine-concept-chat";
 import { moreAction, pickAction } from "./actions";
+import { WordGuard }
+  from "../../../../../components/client/word-guard";
 
 /** The five concept pictures, large; the client picks one (LEDGER 4qp). */
 export default async function Concepts({ params, searchParams }: {
@@ -82,8 +84,10 @@ export default async function Concepts({ params, searchParams }: {
         <div className="grid max-w-xl gap-2">
           <label htmlFor="comments" className="app-t-label">
             {t("likeLabel")}</label>
-          <Textarea id="comments" name="comments" maxLength={600} dir="auto"
-            rows={3} placeholder={t("likeHint")} />
+          <WordGuard kind="concept">
+            <Textarea id="comments" name="comments" dir="auto"
+              rows={3} placeholder={t("likeHint")} />
+          </WordGuard>
           <Button type="submit" size="lg" data-testid="pick">
             {t("pick")}</Button>
           <p className="app-t-small">{t("rounds")}</p>
@@ -95,8 +99,10 @@ export default async function Concepts({ params, searchParams }: {
       <input type="hidden" name="job" value={job} />
       <h2 className="app-t-h3">{t("moreTitle")}</h2>
       <p className="app-t-small">{t("moreNote")}</p>
-      <Textarea name="why" maxLength={600} dir="auto" rows={2}
-        aria-label={t("moreWhy")} placeholder={t("moreWhy")} />
+      <WordGuard kind="concept">
+        <Textarea name="why" dir="auto" rows={2}
+          aria-label={t("moreWhy")} placeholder={t("moreWhy")} />
+      </WordGuard>
       <Button type="submit" variant="secondary" size="lg"
         data-testid="more">{t("more")}</Button>
     </form> : null}

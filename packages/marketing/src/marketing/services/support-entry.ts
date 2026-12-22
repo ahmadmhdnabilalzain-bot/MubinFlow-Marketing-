@@ -69,11 +69,17 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
   return marketingRefuse("store-failed", "no free entry number");
 }
 
+/** The message as the forwarded line carries it: a long one says
+ * where the whole of it is (the line holds 1,200 characters). */
+const FORWARDED = 700;
+const forwarded = (m: string) => m.length <= FORWARDED ? m
+  : `${m.slice(0, FORWARDED)} [the whole message is in the entry]`;
+
 /** The copy for the owner: who, what about, what they wrote. */
 function forwardText(e: MarketingSupportEntry) {
   const body = `${e.topic} | ${e.email} | `
     + `${e.signedIn ? "client " + e.client : "visitor"}`
     + `${e.order ? " | order " + e.order : ""} | seat ${e.seat} | `
-    + e.message.slice(0, 700);
+    + forwarded(e.message);
   return marketingClientLine("support-entry.forward", { id: e.id, body });
 }

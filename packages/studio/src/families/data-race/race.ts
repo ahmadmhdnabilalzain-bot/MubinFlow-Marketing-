@@ -33,8 +33,6 @@ interface Props {
 
 const PAD = 36;
 const HEAD = 104;
-const MAX_ROWS = 12;
-const MAX_NAME = 26;
 
 const timing = (pr: Props): Timing =>
   ({ stepFrames: pr.stepFrames, delay: pr.delay });
@@ -104,12 +102,13 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
 function shape(pr: Props, steps: number[][]): string[] {
   const out: string[] = [];
   const n = pr.labels.length;
-  if (n < 2 || n > MAX_ROWS) {
-    out.push(`property "labels": a bar race takes 2 to ${MAX_ROWS} rows, `
-      + `not ${n}`);
+  // How many rows, steps or letters fit is not guessed here: the
+  // measuring pass refuses a frame whose words are small or collide.
+  if (n < 2) {
+    out.push(`property "labels": a bar race takes 2 rows or more, not ${n}`);
   }
-  if (steps.length < 2 || steps.length > 12) {
-    out.push('property "values": a race takes 2 to 12 steps, not '
+  if (steps.length < 2) {
+    out.push('property "values": a race takes 2 steps or more, not '
       + `${steps.length}`);
   }
   const ragged = steps.findIndex((r) => r.length !== n);
@@ -125,10 +124,6 @@ function shape(pr: Props, steps: number[][]): string[] {
   const all = [...pr.labels, ...pr.stepLabels];
   if (new Set(all.map((l) => l.lang)).size > 1) {
     out.push('property "labels": mix no languages in one race');
-  }
-  if (pr.labels.some((l) => l.text.length > MAX_NAME)) {
-    out.push(`property "labels": a name is at most ${MAX_NAME} letters `
-      + 'so it fits its column');
   }
   return out;
 }
@@ -160,12 +155,12 @@ export const barRace = defineComponent<Props>({
   meta: {
     id: 'data-bar-race',
     family: 'data-race',
-    purpose: 'A ranking that changes over steps: up to 12 rows grow and '
+    purpose: 'A ranking that changes over steps: rows grow and '
       + 'overtake one another on a single fixed scale, each row in its '
       + 'own slot (no two bars overlap), the step title above. Arabic '
       + 'reads right to left, bars growing from the right.',
-    notFor: 'A scale that changes part-way; more than 12 rows or 12 '
-      + 'steps; negative values; real figures presented as measured '
+    notFor: 'A scale that changes part-way; so many rows that names turn '
+      + 'small; negative values; real figures presented as measured '
       + 'without a source.',
     languages: ['en', 'ar'],
     example: {
@@ -182,13 +177,13 @@ export const barRace = defineComponent<Props>({
   props: [
     p.str('values', 'One line of numbers for each step, in the order of '
       + 'labels; numbers split by commas, steps by semicolons.'),
-    p.texts('labels', 'One name for each row (2 to 12), same language.'),
+    p.texts('labels', 'One name for each row (2 or more), same language.'),
     p.texts('stepLabels', 'One title for each step, such as a week.'),
     p.num('max', 'Top of the one scale; the largest value in the data '
       + 'when left out. Never below the data.',
     { optional: true, min: 0.0001, max: 1e9 }),
     p.int('highlight', 'Index of the row in the accent colour, from 0; '
-      + '-1 colours them all.', { def: -1, min: -1, max: 11 }),
+      + '-1 colours them all.', { def: -1, min: -1, max: 999 }),
     p.int('decimals', 'Digits after the point.',
       { def: 0, min: 0, max: 2 }),
     p.str('unit', 'Text after each value, such as k or % (Latin).',

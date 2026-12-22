@@ -17,7 +17,9 @@ export type MarketingDecision =
 const WORDS = {
   approve: marketingClientLine("support-decide.approve"),
   decline: marketingClientLine("support-decide.decline") };
-const one = (s: string) => s.replace(/\s+/g, " ").trim().slice(0, 1200);
+/** What a reply record holds (the contract's ceiling). */
+const REPLY_HELD = 1200;
+const one = (s: string) => s.replace(/\s+/g, " ").trim();
 
 type Env = { store: MarketingStore; now: () => string };
 type A = Promise<MarketingAnswer<{ answer: MarketingOwnerAnswer }, string>>;
@@ -37,6 +39,10 @@ export async function marketingDecide(env: Env, i: { client: string;
     ? { en: one(i.en), ar: one(i.ar) } : WORDS[i.kind];
   if (!text.en || !text.ar) return marketingRefuse("invalid-input",
     "a reply is written in English and in Arabic");
+  if (Math.max(text.en.length, text.ar.length) > REPLY_HELD) {
+    return marketingRefuse("invalid-input", `a reply is ${REPLY_HELD} `
+      + "characters or less; nothing was sent");
+  }
   const answer: MarketingOwnerAnswer = { id, decision: d.record.id,
     entry: d.record.entry, client: i.client, kind: i.kind, text,
     by: i.by, at: env.now() };

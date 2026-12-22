@@ -50,6 +50,8 @@
     "wrong-role": "Your account cannot do this.",
     "not-permitted": "That is not open to you.",
     "not-found": "We could not find that.",
+    "too-long": "Too long to keep. Please shorten it and send it again.",
+    "too-many": "No more files fit this chat. Send the rest to support.",
     "other": "That did not go through. Try again, or ask us for help.",
     "final-check": "Our final checks are running. Please approve shortly.",
     "hash-changed": "This changed since you looked. Please look again.",
@@ -695,6 +697,7 @@
         "x": "X",
         "pinterest": "Pinterest"
       },
+      "tooLong": "That is too long. Please shorten it and send it again.",
       "failed": "We could not record that. Please try again.",
       "said": {
         "ad": "We have your approval of this ad. It shows here once saved.",

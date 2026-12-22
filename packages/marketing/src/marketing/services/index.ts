@@ -18,6 +18,7 @@ export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";
 export * from "./orchestrator-facts";
 export * from "./orchestrator-todo";
+export * from "./told-cut";
 export * from "./orchestrator-reviewers";
 export * from "./orchestrator-walk";
 export * from "./orchestrator-steps";

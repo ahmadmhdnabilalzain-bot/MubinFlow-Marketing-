@@ -9,12 +9,14 @@ import { createHash } from "node:crypto";
 import type {
   MarketingIntakeKind, MarketingSortedStatement,
 } from "@payroll/contract";
+import { marketingPackNotes, marketingWordParts } from "./chat-words";
 import { marketingIntakeClean } from "./intake-text";
 
 export const MARKETING_INTAKE_KINDS: readonly MarketingIntakeKind[] =
   ["fact", "wish", "limit", "claim"];
 
-/** Statements kept from one set of notes, and the length of each. */
+/** What the intake record holds of sorted notes, and of one statement
+ * (the contract's ceilings). Longer notes are packed, never dropped. */
 export const MARKETING_SORT_MAX = 60;
 const STATEMENT_MAX = 400;
 
@@ -65,13 +67,17 @@ const CLAIM = new RegExp(
 /** Whether a statement reads like a claim, whatever the sorter said. */
 export const marketingReadsAsClaim = (s: string): boolean => CLAIM.test(s);
 
-/** The statements of the notes: sentences and lines, cleaned, cut. */
-export function marketingStatements(notes: string): string[] {
-  return marketingIntakeClean(notes)
+/** The statements of the notes: sentences and lines, cleaned, a long
+ * one split at words. More than `atMost` are packed together (a packed
+ * claim still reads as a claim); every word is kept. */
+export function marketingStatements(notes: string,
+  atMost = Number.POSITIVE_INFINITY): string[] {
+  const all = marketingIntakeClean(notes)
     .split(/(?<=[.!?؟])\s+|\n+/u).map((x) => x.trim())
     .filter((x) => /[\p{L}\p{N}]/u.test(x))
-    .slice(0, MARKETING_SORT_MAX)
-    .map((x) => (x.length > STATEMENT_MAX ? x.slice(0, STATEMENT_MAX) : x));
+    .flatMap((x) => marketingWordParts(x, STATEMENT_MAX));
+  return all.length > atMost
+    ? marketingPackNotes(all, STATEMENT_MAX) : all;
 }
 
 const sha = (t: string) => createHash("sha256").update(t).digest("hex");
@@ -99,10 +105,10 @@ async function answered(sorter: MarketingIntakeSorter, client: string,
 /** Sorts the notes of one client. Never throws. */
 export async function marketingSortNotes(
   deps: { sorter: MarketingIntakeSorter; screen: MarketingIntakeScreen;
-    timeoutMs?: number },
+    timeoutMs?: number; atMost?: number },
   client: string, notes: string,
 ): Promise<MarketingSortedStatement[]> {
-  const st = marketingStatements(notes);
+  const st = marketingStatements(notes, deps.atMost);
   if (st.length === 0) return [];
   let clear = false;
   try { clear = await deps.screen(client, st.join("\n")); } catch { /* held */ }

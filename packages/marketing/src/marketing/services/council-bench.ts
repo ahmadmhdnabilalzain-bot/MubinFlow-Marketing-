@@ -7,6 +7,7 @@ import type {
 } from "@payroll/contract";
 import { z } from "zod";
 import { jsonOf } from "./council-prompts";
+import { marketingToldCut } from "./told-cut";
 
 /** The owner's numbered items, as plain lines. Fewer than five is an
  * error: the reference is not the owner's five. */
@@ -56,7 +57,8 @@ export function readVerdict(text: string, flip: boolean):
   { verdict: "council" | "reference" | "tie"; why: string } {
   const v = Verdict.parse(jsonOf(text));
   const council = flip ? "Y" : "X";
-  return { why: v.why.slice(0, 600), verdict: v.better === "tie" ? "tie"
+  return { why: marketingToldCut(v.why, 600),
+    verdict: v.better === "tie" ? "tie"
     : v.better === council ? "council" : "reference" };
 }
 

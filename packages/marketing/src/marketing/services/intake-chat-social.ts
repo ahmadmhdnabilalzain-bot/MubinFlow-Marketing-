@@ -7,7 +7,7 @@
 // refused with the reason, and the brief is not ready until every
 // topic is answered or declined. The answers live in the `answers` of
 // the order's social form record, read and written through one port.
-import { marketingChatClean } from "./intake-chat-fields";
+import { marketingWords } from "./chat-words";
 
 /** The `answers` of the social form record (host-prod social-form). */
 export type MarketingSocialAnswers = {
@@ -86,15 +86,15 @@ export const marketingSocialGuide = (a: MarketingSocialAnswers):
 MarketingSocialGuide => ({ topics: TOPICS, answers: a,
   open: marketingSocialOpen(a), dialects: MARKETING_SOCIAL_DIALECTS });
 
-const text = (v: unknown, n: number) =>
-  typeof v === "string" ? marketingChatClean(v, n) : "";
+const text = (v: unknown) => typeof v === "string"
+  ? marketingWords(v) : "";
 
 const DIALECT_ONLY = `only ${MARKETING_SOCIAL_DIALECTS.join(", ")} can `
   + "be made: offer the client those";
 
 function dialectOf(v: unknown, language: string):
 { ok: true; dialect?: string } | { ok: false; why: string } {
-  const d = text(v, 60);
+  const d = text(v);
   const ar = /arab|عرب/i.test(language);
   if (OTHER_DIALECT.test(d) || OTHER_DIALECT.test(language)) {
     return { ok: false, why: DIALECT_ONLY };
@@ -114,7 +114,7 @@ function voiceOf(v: unknown, out: MarketingSocialAnswers,
   problems: string[]) {
   if (v === "none") { delete out.voiceover; return "none"; }
   const o = (v ?? {}) as Record<string, unknown>;
-  const language = text(o["language"], 40);
+  const language = text(o["language"]);
   const voice = o["voice"];
   if ((voice !== "male" && voice !== "female") || language === "") {
     problems.push("voiceover is 'none' or a male or female voice with a "
@@ -133,7 +133,7 @@ function musicOf(v: unknown, out: MarketingSocialAnswers,
   if (v === "none" || v === "no-lyrics" || v === "calm") {
     out.music = v; return;
   }
-  const other = text((v as { other?: unknown } | null)?.other, 200);
+  const other = text((v as { other?: unknown } | null)?.other);
   if (other === "") {
     problems.push("music is none, no-lyrics, calm, or {other: the "
       + "client's own words}");
@@ -151,8 +151,8 @@ export function marketingSocialTake(was: MarketingSocialAnswers,
   const out: MarketingSocialAnswers = { ...was };
   const problems: string[] = [];
   if (t?.material !== undefined) {
-    out.material = Array.isArray(t.material) ? t.material.map((m) =>
-      text(m, 120)).filter(Boolean).slice(0, 20) : [];
+    out.material = Array.isArray(t.material)
+      ? t.material.map(text).filter(Boolean) : [];
   }
   if (t?.music !== undefined) musicOf(t.music, out, problems);
   const ls = lines(was);
@@ -162,7 +162,7 @@ export function marketingSocialTake(was: MarketingSocialAnswers,
     noVoice = r === "none" || (r === "bad" && noVoice);
   }
   if (out.voiceover) noVoice = false;
-  const free = t?.notes !== undefined ? text(t.notes, 600)
+  const free = t?.notes !== undefined ? text(t.notes)
     : ls.filter((l) => l !== "" && !MARKERS.has(l)).join(" ");
   const kept = [...(noVoice ? [NO_VOICE] : []), ...(free ? [free] : []),
     ...(!free && (t?.nothingElse === true || ls.includes(NO_MORE))

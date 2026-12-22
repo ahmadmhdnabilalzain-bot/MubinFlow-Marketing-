@@ -135,36 +135,26 @@ describe("what a paper says is data", () => {
 });
 
 describe("limits", () => {
-  it("says what the page limit left out", async () => {
-    const { got, sink } = sinkOf();
-    const { reader } = createIntakeReader({ sink,
-      limits: { maxPages: 2 } });
-    const pdf = await pdfOf([["Page one has plenty of words in it."],
-      ["Page two has plenty of words in it."],
-      ["Page three has plenty of words in it."]]);
+  it("reads every page of a long file (4za)", async () => {
+    const { reader } = createIntakeReader();
+    const pdf = await pdfOf(Array.from({ length: 45 },
+      (_, i) => [`Page ${i + 1} has plenty of words in it.`]));
     const r = await reader({ bytes: pdf, extension: "pdf",
-      purpose: "other" });
-    expect(r.ok && r.text).toContain("[page 3 was not read: page limit]");
-    expect(r.ok && r.truncated).toBe(true);
-    expect(got[0]?.leftOut[0]).toContain("page limit");
+      purpose: "catalogue" });
+    expect(r.ok && r.text).toContain("Page 45 has plenty of words");
+    expect(r.ok && r.truncated).toBeFalsy();
   });
-  it("limits the pages seen in one intake, not the cost (4ui)", async () => {
-    const m = scripted((r) => answerFor(r, { 1: ["x"], 2: ["y"] }),
-      { cost: 900 });
-    const { reader, newIntake } = createIntakeReader({ see: m.see,
-      limits: { maxSeenPagesPerIntake: 1, maxCostMicrosPerIntake: 1 } });
-    const pdf = await pdfOf([null, null]);
+  it("asks further questions for more pictures, never skips", async () => {
+    const m = scripted((r) => answerFor(r, { 1: ["one"], 2: ["two"],
+      3: ["three"] }), { cost: 900 });
+    const { reader } = createIntakeReader({ see: m.see,
+      limits: { pagesPerQuestion: 2 } });
+    const pdf = await pdfOf([null, null, null]);
     const r = await reader({ bytes: pdf, extension: "pdf",
-      purpose: "other" });
-    expect(r.ok && r.text).toContain("[Page 2 was not read: limit on "
-      + "pages seen in this intake]");
-    const again = await reader({ bytes: pngOf(), extension: "png",
-      purpose: "other" });
-    expect(again).toEqual({ ok: false, reason: "image-only" });
-    newIntake();
-    expect(m.calls).toHaveLength(1);
-    expect(await reader({ bytes: pngOf(), extension: "png",
-      purpose: "other" })).toMatchObject({ ok: true });
+      purpose: "catalogue" });
+    expect(m.calls).toHaveLength(2);
+    expect(r.ok && r.text).toContain("three");
+    expect(r.ok && r.truncated).toBeFalsy();
   });
   it("stops on time and on size", async () => {
     const slow = { see: () => new Promise<never>(() => undefined) };

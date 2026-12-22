@@ -99,7 +99,7 @@ export function panelReadOver(ask: Ask): PanelRead {
         verdict?: string; why?: string };
       return a.verdict === "clear" || a.verdict === "stop"
         || a.verdict === "unsure" ? { verdict: a.verdict,
-          why: String(a.why ?? "").slice(0, 300) || "no reason given",
+          why: String(a.why ?? "") || "no reason given",
           costMicros: 0 } : none;
     } catch { return none; }
   };

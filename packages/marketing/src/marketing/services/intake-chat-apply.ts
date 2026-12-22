@@ -22,6 +22,17 @@ import {
   marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
 
+import { marketingWords } from "./chat-words";
+/** What the chat record holds of one field (the contract's ceilings):
+ * a longer one is sent back to the agent, never cut. */
+const VALUE_HELD = 600;
+const HEADING_HELD = 60;
+const SECTION_HELD = 2000;
+const SECTOR_HELD = 300;
+const tooLong = (what: string, max: number) =>
+  `${what} is longer than ${max} characters: say it in ${max} or less, `
+  + "or split it, and leave nothing out";
+
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
@@ -80,12 +91,14 @@ function floorOf(st: MarketingIntakeChatState,
   const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
   for (const f of t.floor ?? []) {
     const known = marketingIntakeKnown(st.service).includes(f.field);
-    const v = marketingChatClean(f.value, 600);
+    const v = marketingWords(f.value);
     if (!spoke(st)) problems.push("nothing is recorded before the client "
       + "speaks");
     else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
     else if (v === "") problems.push(`"${f.field}" has no value`);
+    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
+      VALUE_HELD));
     else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);
@@ -104,15 +117,18 @@ function floorOf(st: MarketingIntakeChatState,
 function briefOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn) {
   const brief = { ...st.brief };
+  const problems: string[] = [];
   let changed = false;
   for (const b of t.brief ?? []) {
-    const h = marketingChatClean(b.heading, 60);
-    const x = marketingChatKeep(b.text, 2000);
+    const h = marketingWords(b.heading);
+    const x = marketingChatKeep(b.text, Number.POSITIVE_INFINITY);
     if (h === "" || x === "") continue;
-    if (brief[h] !== x) { brief[h] = x; changed = true; }
+    if (h.length > HEADING_HELD) {
+      problems.push(tooLong("a heading of the brief", HEADING_HELD));
+    } else if (x.length > SECTION_HELD) {
+      problems.push(tooLong(`the brief's "${h}"`, SECTION_HELD));
+    } else if (brief[h] !== x) { brief[h] = x; changed = true; }
   }
-  const problems = Object.keys(brief).length > 60
-    ? ["at most 60 headings in the brief"] : [];
   return { brief, changed, problems };
 }
 
@@ -131,13 +147,16 @@ function sectorOf(st: MarketingIntakeChatState,
       + "record `sector` with the client's own words; nothing else is "
       + "taken before it"] } : none;
   }
-  const words = marketingChatClean(t.sector.words, 300);
+  const words = marketingWords(t.sector.words);
   const id = MarketingSector.safeParse(t.sector.id);
   const problems: string[] = [];
   if (!spoke(st)) problems.push("nothing is recorded before the client "
     + "speaks");
   if (words === "") problems.push("sector: the client's own words are "
     + "kept with it");
+  if (words.length > SECTOR_HELD) {
+    problems.push(tooLong("sector words", SECTOR_HELD));
+  }
   if (!id.success) problems.push("sector: a kebab-case id that is not "
     + "`general`; a business outside our list gets a new id");
   if (problems.length > 0 || !id.success) return { ...none, problems };
@@ -188,7 +207,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const early = siteFirst(st, f.floor, t);
   const sec = sectorOf(st, t);
   const s = scopeOf(st, t, spoke(st));
-  const problems = [...(marketingChatClean(t.say, 4000) === ""
+  const problems = [...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
   ...f.problems,
   ...b.problems, ...bs.problems, ...sec.problems, ...early,
@@ -196,8 +215,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)
     ? [`ready: set \`deliverables\` and read the exact list back to the `
       + "client in `say`, line by line, in the same words (not shown: "
-      + `${marketingScopeMissing(t.say, s.deliverables).slice(0, 3)
-        .join(" | ").slice(0, 200)})`] : [])];
+      + `${marketingScopeMissing(t.say, s.deliverables)
+        .join(" | ")})`] : [])];
   if (problems.length > 0) return { ok: false, problems };
   const scenario = marketingChatScenario({ floor: f.floor,
     service: st.service });

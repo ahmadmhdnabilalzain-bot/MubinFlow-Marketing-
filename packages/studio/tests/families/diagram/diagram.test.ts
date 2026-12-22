@@ -313,19 +313,19 @@ describe('refusals name the property', () => {
   const check = (pr: never, e = env) =>
     flowDiagram.check?.(pr, e) as string[];
 
-  it('refuses one step and nine steps', () => {
-    expect(check(flow(1))[0]).toMatch(/property "steps".*2 to 8/);
-    expect(check(flow(9)).join()).toMatch(/property "steps".*2 to 8/);
+  it('refuses one step, and counts no ceiling of its own', () => {
+    expect(check(flow(1))[0]).toMatch(/property "steps".*2 steps or more/);
+    expect(check(flow(9)).join()).not.toMatch(/a flow takes/);
   });
 
-  it('refuses two languages and an over-long label', () => {
+  it('refuses two languages; a long label is for the measuring pass', () => {
     const mixed = resolveProps(flowDiagram, { steps: [
       { text: 'One', lang: 'en' }, { text: 'اثنان', lang: 'ar' }] }) as never;
     expect(check(mixed).join()).toMatch(/mix no languages/);
     const long = resolveProps(flowDiagram, { steps: [
       { text: 'x'.repeat(31), lang: 'en' },
       { text: 'Two', lang: 'en' }] }) as never;
-    expect(check(long).join()).toMatch(/at most 30 letters/);
+    expect(check(long).join()).not.toMatch(/letters/);
   });
 
   it('refuses a flow that is not drawn before the clip ends', () => {

@@ -66,11 +66,12 @@ describe("the profile study of an order", () => {
       expect(calls).toEqual([]); // nothing was read, nothing guessed
     });
 
-  it("reads no more than the most rivals", async () => {
+  it("reads every rival named, up to a loop guard", async () => {
     const { calls, p } = ports();
     const many = Array.from({ length: 9 }, (_, i) => `rival${i}`);
     await studyOrder(await world("acme"), "acme", "o1", p, many);
-    expect(calls).toHaveLength(1 + MAX_RIVALS);
+    expect(calls).toHaveLength(1 + 9);
+    expect(MAX_RIVALS).toBeGreaterThan(9);
   });
 
   it("cleans handles and address forms", () => {

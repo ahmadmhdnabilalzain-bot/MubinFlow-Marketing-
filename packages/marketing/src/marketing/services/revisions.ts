@@ -13,6 +13,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import type { MarketingChanges } from "./changes";
+import { marketingToldCut } from "./told-cut";
 
 /** The period's revisions as kept: pieces in the package (the size on
  * the approved plan; the posts of the period when the plan has none),
@@ -63,9 +64,17 @@ export type RevisionAnswer =
     order: string; offer?: "new-piece" }
   | { ok: false; code: "unreadable" | "refused"; message: string };
 
+/** What a change record holds of the client's words (the contract's
+ * ceiling). A longer change is refused in words, never cut. */
+const CHANGE_HELD = 2000;
+
 /** Sorts, counts, and only then sends the piece back. */
 export async function marketingRequestRevision(
   d: Deps, a: RevisionAsk): Promise<RevisionAnswer> {
+  if (a.words.length > CHANGE_HELD) {
+    return { ok: false, code: "refused", message: `a change is `
+      + `${CHANGE_HELD} characters or less; nothing was recorded` };
+  }
   const c = a.chosen ? { kind: a.chosen }
     : await classifyRequest(a.words, d.classifier);
   if (c.kind === "ask-client") return { ok: false, code: "ask-client",
@@ -79,7 +88,7 @@ export async function marketingRequestRevision(
   const r = await d.changes.ask({ client: a.client, id: a.id,
     session: a.session,
     about: { type: "piece", action: a.action }, revision: v.kind,
-    wordsData: a.words.slice(0, 2000) });
+    wordsData: a.words });
   return (r as { ok: boolean }).ok ? { ok: true, kind: v.kind }
     : { ok: false, code: "refused", message: String(
       (r as { message?: string }).message ?? "refused") };
@@ -92,8 +101,8 @@ async function orderFor(d: Deps, a: RevisionAsk,
   Promise<RevisionAnswer> {
   const w = await d.store.create(a.client, "revision-order", { id: a.id,
     client: a.client, period: a.period, piece: a.piece, kind,
-    reason: v.reason, reasonData: v.message.slice(0, 300),
-    wordsData: a.words.slice(0, 2000), state: "open",
+    reason: v.reason, reasonData: marketingToldCut(v.message, 300),
+    wordsData: a.words, state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
   return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
     message: v.message, order: a.id,

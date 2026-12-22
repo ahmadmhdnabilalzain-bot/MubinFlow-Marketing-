@@ -17,6 +17,7 @@ import type {
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import { marketingFilmStage, type FilmStage } from "./toolhost-film";
 import { given } from "./toolhost-site";
 import { marketingAuditMove } from "./toolhost-moves";
@@ -89,7 +90,7 @@ async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
 async function reserve(env: MarketingToolEnv, t: Target, of: string,
   at: string, films: number) {
   const { run, ports, opts } = env;
-  const limit = opts.checks ?? MARKETING_CHECK_LIMITS.perTask;
+  const limit = opts.checks ?? MARKETING_LOOP_GUARD.checks;
   let n = 0;
   let over = "";
   let filmed = films > 0;
@@ -104,7 +105,8 @@ async function reserve(env: MarketingToolEnv, t: Target, of: string,
       }
       n = all.records.length + 1;
       const used = all.records.reduce((a, x) => a + (x.record.films ?? 0), 0);
-      filmed = films > 0 && used + films <= MARKETING_FILM_LIMITS.perTask;
+      filmed = films > 0
+        && used + films <= (opts.films ?? MARKETING_LOOP_GUARD.films);
       return tx.create(run.client, "site-check-use", { client: run.client,
         task: run.task.id, n, target: t.kind, of, at,
         ...(filmed ? { films } : {}) });

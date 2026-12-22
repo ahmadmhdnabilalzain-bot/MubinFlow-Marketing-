@@ -4,12 +4,14 @@
 // client's files and says whether the GPU drew them. Nothing here
 // throws: every failure becomes a note and a FAIL `film-gpu`, so the
 // checks already made are never lost. What the port answers is data.
+import { MARKETING_LOOP_GUARD } from "./loop-guards";
 import {
   MARKETING_FILM_CHECK_ID, MARKETING_FILM_LIMITS, marketingSiteAddressCheck,
   type MarketingSiteCheck, type MarketingSiteCheckFilm,
 } from "@payroll/contract";
 import type { MarketingFilmPort } from "../ports";
 import type { MarketingToolEnv } from "./toolhost-types";
+import { marketingToldCut } from "./told-cut";
 
 const PURPOSE = "evidence";
 // eslint-disable-next-line no-control-regex
@@ -124,7 +126,7 @@ function verdict(films: MarketingSiteCheckFilm[],
       films.length < asked ? `${films.length} of ${asked} films made`
         : ""].filter(Boolean).join("; ");
   return { id: MARKETING_FILM_CHECK_ID, status: ok ? "PASS" : "FAIL",
-    evidence: evidence.slice(0, 600), never: [] };
+    evidence: marketingToldCut(evidence, 600), never: [] };
 }
 
 /** Films the page and the references. `allowed` is false when the task
@@ -134,7 +136,7 @@ export async function marketingFilmStage(env: MarketingToolEnv,
   allowed: boolean): Promise<FilmStage> {
   if (!port) return noFilm("films not made: no film studio is configured");
   if (!allowed) return noFilm("films not made: this task has used its "
-    + `${MARKETING_FILM_LIMITS.perTask} films`);
+    + `${env.opts.films ?? MARKETING_LOOP_GUARD.films} films`);
   const notes: string[] = [];
   try {
     const jobs = [...await pageJobs(port, env, p, notes),

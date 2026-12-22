@@ -11,6 +11,8 @@ import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import { Area } from "./form";
 import { SearchFix } from "./search-fix";
+import { WordGuard }
+  from "./word-guard";
 
 type Found = Extract<SearchView, { found: true }>;
 // Arabic needs a roomier line and 14 px at least (the app's standard)
@@ -58,8 +60,10 @@ export async function SearchPreview({ v }: { v: Found }) {
           {t("commentsOpen")}</summary>
         <form action={commentSearch} className="mt-2 grid gap-2">
           <input type="hidden" name="order" value={v.id} />
-          <Area name="comment" required maxLength={1500}
-            aria-label={t("comment")} placeholder={t("commentHint")} />
+          <WordGuard kind="other">
+            <Area name="comment" required
+              aria-label={t("comment")} placeholder={t("commentHint")} />
+          </WordGuard>
           <Button type="submit" variant="outline" className="leading-relaxed">
             {t("send")}</Button>
         </form>

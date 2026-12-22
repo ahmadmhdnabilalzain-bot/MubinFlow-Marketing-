@@ -1,3 +1,6 @@
+/** Files one chat's record holds (the contract's ceiling). */
+const UPLOADS_HELD = 40;
+
 // The intake chat (LEDGER 4lm, 4lq, 4ls): a web agency's discovery
 // meeting held by the client-onboarding agent. The agent decides every
 // question and writes the draft brief in its own headings. The code
@@ -16,6 +19,10 @@ import {
   marketingChatClean, marketingChatProblems, marketingChatReviewed,
   marketingChatScenario,
 } from "./intake-chat-fields";
+import {
+  marketingPackNotes, marketingWordParts, marketingWords,
+  marketingWordTurns,
+} from "./chat-words";
 import { marketingPrefillAtStart } from "./intake-chat-prefill";
 import {
   MARKETING_CONFIRM_HINT, MARKETING_NOT_YET, marketingDeliverablesHash,
@@ -64,10 +71,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await open(client);
       const at = await stamp(d.ports);
       if (!held.ok) return held;
-      const said = marketingChatClean(words, 4000);
-      if (said === "" || !at) return marketingRefuse("empty", "say something");
-      return advance({ ...held.record, turns: [...held.record.turns,
-        { from: "client", text: said, at }] });
+      const said = at ? marketingWordTurns("client" as const, words, at) : [];
+      if (said.length === 0) {
+        return marketingRefuse("empty", "say something");
+      }
+      return advance({ ...held.record,
+        turns: [...held.record.turns, ...said] });
     },
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
@@ -80,19 +89,24 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!at || files.length === 0) {
         return marketingRefuse("empty", "no file given");
       }
+      if (held.record.uploads.length + files.length > UPLOADS_HELD) {
+        return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
+          + "files; nothing was taken");
+      }
       const ups: MarketingIntakeUpload[] = [];
       for (const f of files) {
         const up = await keepFile(d, client, f, at);
         if (!up.ok) return up;
         ups.push(up.upload);
       }
-      const said = marketingChatClean(words, 1500);
-      const note = ups.map((u) => `[the client uploaded ${u.name}: ${
-        u.read ? u.summary : "it could not be read"}]`).join(" ");
+      const notes = ups.map((u) => `[the client uploaded ${u.name}: ${
+        u.read ? u.summary : "it could not be read"}]`);
+      const texts = [...marketingWordParts(words),
+        ...marketingPackNotes(notes)];
       const st = held.record;
       return advance({ ...st, uploads: [...st.uploads, ...ups],
-        turns: [...st.turns, { from: "client", at,
-          text: `${said} ${note}`.trim().slice(0, 3900) }] });
+        turns: [...st.turns, ...texts.map((text) =>
+          ({ from: "client" as const, text, at }))] });
     },
     /** The agent tries again after it was refused. */
     async resume(client: string) {
@@ -150,7 +164,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-confirmed", "the intake was never "
           + "confirmed: there is nothing to reopen");
       }
-      const why = marketingChatClean(reason, 500);
+      const why = marketingWords(reason);
+      if (why.length > REASON_HELD) {
+        return marketingRefuse("too-long", `say why in ${REASON_HELD} `
+          + "characters or less; nothing was changed");
+      }
       if (why === "" || !at) return marketingRefuse("empty", "say why");
       const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
       const list = st.deliverables;
@@ -193,8 +211,21 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
     purpose: "other" }).catch(() => null) : null;
   const upload: MarketingIntakeUpload = { name, ref: put.ref,
     read: r?.ok === true, at,
-    summary: r?.ok ? marketingChatClean(r.text, 1000) : "" };
+    summary: r?.ok ? summaryOf(r.text) : "" };
   return marketingOk({ upload });
+}
+
+/** The contract's ceilings of a reason and of an upload's summary. */
+const REASON_HELD = 500;
+const SUMMARY_HELD = 1000;
+const IN_FILE = " [the rest is in the file]";
+
+/** The start of a read file, saying so where there is more. The file
+ * itself is kept whole. */
+function summaryOf(text: string): string {
+  const [first = "", ...rest] = marketingWordParts(text,
+    SUMMARY_HELD - IN_FILE.length);
+  return rest.length === 0 ? first : `${first}${IN_FILE}`;
 }
 
 /** The chat service. */

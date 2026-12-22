@@ -86,7 +86,7 @@ describe("vendor limits", () => {
 });
 
 describe("budgets", () => {
-  it("refuses what would pass the day, and settles", async () => {
+  it("flags what passes the day, and settles", async () => {
     const db = await freshQueue();
     await setBudget(db, "acme-co", 1000);
     expect(await reserveBudget(db, "acme-co", "2026-12-07", 600)).toBe(true);
@@ -94,8 +94,9 @@ describe("budgets", () => {
       .toBe(false);
     await settleBudget(db, "acme-co", "2026-12-07", 600, 200);
     expect(await spendOf(db, "acme-co", "2026-12-07")).toMatchObject(
-      { reserved: 0, spent: 200, budget: 1000 });
-    expect(await reserveBudget(db, "acme-co", "2026-12-07", 800)).toBe(true);
+      { reserved: 600, spent: 200, budget: 1000 });
+    expect(await reserveBudget(db, "acme-co", "2026-12-07", 800))
+      .toBe(false);
     expect(await reserveBudget(db, "acme-co", "2026-12-08", 800)).toBe(true);
   });
 });
