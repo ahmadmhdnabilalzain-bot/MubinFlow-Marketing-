@@ -38,7 +38,8 @@ LEDGER 4xy to 4zc.
   paragraph said twice on the home page, one picture twice on Marketing,
   About's two screens) with the reviewer's findings on those pages;
   claude/w-site-frame mends the legal pages, 404, form, menu, product
-  names, footer and share pictures. Then join both, build again (seat answers are cached,
+  names, footer and share pictures. Then join both, build again (seat
+  answers are cached,
   so it is free), look, and tell the owner. The command: `node --import
   tsx tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
   (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below).
@@ -54,7 +55,8 @@ LEDGER 4xy to 4zc.
   shown to the owner at 15:20Z and waits for approve or comment:
   `node --import tsx tools/social-order-run.mjs approve p1`. `redraw p1`
   draws it again free. p2 (motion) was one line on one template:
-  claude/w-motion-story makes it a story of several beats; its script is then written again
+  claude/w-motion-story makes it a story of several beats; its script
+  is then written again
   before the owner sees it (4xa). The Marketing set
   waits for its app.
 - Limits that make no sense are removed (4za): claude/w-limits-1 and

@@ -31,11 +31,17 @@ const holds = (doc, words) => JSON.stringify(doc).includes(
 const texts = (v) => (typeof v === 'string' ? [v]
   : v && typeof v === 'object' ? Object.values(v).flatMap(texts) : []);
 
+const END = /(?<=[.!?؟])\s+|\n+/;
+const holding = (text, words) => {
+  const own = text.split(END).filter((s) => s.includes(words));
+  // words that run over a sentence's end are read in their whole text
+  return own.length ? own : [text];
+};
+
 /** The whole sentences of `doc` that hold `words`: a reader judges a
  * phrase where it stands, not alone. */
 export const sentencesWith = (doc, words) => [...new Set(texts(doc)
-  .flatMap((t) => (t.includes(words) ? t.split(/(?<=[.!?؟])\s+|\n+/) : []))
-  .filter((s) => s.includes(words)))];
+  .filter((t) => t.includes(words)).flatMap((t) => holding(t, words)))];
 
 /** Why a change cannot be filed; [] when it can. `doc`: the filed copy
  * as it reads now. */

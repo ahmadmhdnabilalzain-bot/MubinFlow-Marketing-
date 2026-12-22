@@ -58,6 +58,14 @@ test('a phrase is judged in its sentence, unchanged Arabic is not',
       gate)).faults[0], /nothing/);
   });
 
+test('a change over two sentences reaches the gate whole', async () => {
+  let seen;
+  const gate = async (lines) => { seen = lines; return standInGate(); };
+  const two = { ...change, to: { ...to, ar: 'خبز طازج. كل يوم.' } };
+  assert.ok((await fileWording(orderFile(), two, gate)).ok);
+  assert.ok(seen.length && seen.every((l) => l.ar.includes(two.to.ar)));
+});
+
 test('words not in the text, or Arabic not approved, are refused',
   async () => {
     const file = orderFile();
