@@ -128,7 +128,7 @@
   },
   {
    "files": [
-    "tools/lib/social-people.mjs"
+    "tools/lib/people-door.mjs"
    ],
    "kind": "picture",
    "why": "people frames: the loop, Nano Banana 3 render"
