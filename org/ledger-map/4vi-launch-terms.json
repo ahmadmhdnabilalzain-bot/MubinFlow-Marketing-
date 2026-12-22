@@ -951,8 +951,11 @@
  {
   "id": "4zd",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-positioning.test.mjs",
+   "tools/social-contrast.test.mjs"
+  ],
   "why": "a social piece speaks to the buyer and lands one difference"
  },
  {
@@ -986,8 +989,11 @@
  {
   "id": "4zi",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/craft-handover.test.mjs",
+   "tools/people-picture.test.mjs"
+  ],
   "why": "realism knowledge reaches every picture prompt"
  },
  {
@@ -1000,8 +1006,10 @@
  {
   "id": "4zk",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/people-picture.test.mjs"
+  ],
   "why": "a person is made by steps, then used in scenes and films"
  },
  {
@@ -1024,5 +1032,35 @@
   "grade": "partial",
   "evidence": [],
   "why": "each action opens the guides written for it"
+ },
+ {
+  "id": "4zo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a missing guide is researched, used, recorded and filed"
+ },
+ {
+  "id": "4zp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a client's documents reach every service's agents"
+ },
+ {
+  "id": "4zq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "one profile a client, read by every service"
+ },
+ {
+  "id": "4zr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/chat-record.test.mjs"
+  ],
+  "why": "the chat record tool and its test"
  }
 ]

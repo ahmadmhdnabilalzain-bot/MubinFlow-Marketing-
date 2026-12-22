@@ -28865,8 +28865,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Every call site names its guides; a call without them is ",
-    "refused; a guide no site reads turns the check red."
+    "Every call site names its action and gets its guides; our ",
+    "tests turn red on a site without them or a guide no site ",
+    "reads."
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28923,10 +28924,103 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "A map from action to guides; each call names its actions ",
-    "and is handed their guides; a call without them is ",
-    "refused."
+    "and is handed their guides; a gap is worked round and ",
+    "filed (4zo)."
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zo",
+   "source": {
+    "ledger": "4zo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We cant stop the work if the agent didnt find a referral ",
+    "in the pool, thats why he need find a solution or you know ",
+    "audit whatever is missing and make sure it never happens\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A gap in the pool: nearest guides, research, provisional ",
+    "guide, gap record, audit into the pool; proved with one ",
+    "guide hidden."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zp",
+   "source": {
+    "ledger": "4zp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Quote, crm, erp, payroll and many more. Seems like the ",
+    "agent skipped the brief pdf i shared for the insurance ",
+    "brokers app\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One shared function hands a client's filed documents to ",
+    "the seats of every service; a service without them turns ",
+    "the check red."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zq",
+   "source": {
+    "ledger": "4zq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But it should have been in the client profile. And now i ",
+    "am the client\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One client profile store with sources; every service's ",
+    "seats read it; a document given in one order is known to ",
+    "the next."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zr",
+   "source": {
+    "ledger": "4zr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Update the handover of the repo every 30 minutes and make ",
+    "sure its really detailed and includes the chat history. I ",
+    "dont wanna repeat my self again if i use another account ",
+    "of claude\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/chat-record.test.mjs"
+   ],
+   "kinds": "all"
   },
   {
    "id": "am-1",

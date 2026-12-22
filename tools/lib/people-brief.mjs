@@ -36,6 +36,10 @@ export const BRIEF = [
   '- one named light source, its direction, contrast and fall-off;',
   '- an ordinary, particular person of the UAE\'s people, no costume; no '
     + 'two dressed alike; caught in the middle of doing something;',
+  '- say how far apart the people are and what they are to each other '
+    + '(colleagues at work, a client across a table), so it reads so;',
+  '- vary the set dressing to the trade; never loose blank paper as filler, '
+    + 'no object twice;',
   '- a used place with the small disorder of a working day; paper and '
     + 'screens at an angle or soft, never readable;',
   '- the mood the scene asks: a smile, a laugh, talk, listening, '

@@ -24,15 +24,26 @@ export function postingDays(at, n) {
   return out;
 }
 
+const readJson = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return null;
+  }
+};
+
 /** The signed brief the knowledge door reads for an order (LEDGER 4sk,
  * 4su): the brief the client confirmed after the read-back, as the
- * signed-off document the door's briefOf accepts. Written once. */
+ * signed-off document the door's briefOf accepts. A brief that changed
+ * is taken up as its next version, the one before kept beside it. */
 export function writeBrief(jobsRoot, order, brief, date) {
   const file = path.join(jobsRoot, order, 'docs', 'client-brief.json');
-  if (fs.existsSync(file)) return;
+  const was = readJson(file);
+  if (was && JSON.stringify(was.body) === JSON.stringify(brief)) return;
+  const version = (was?.envelope?.version ?? 0) + 1;
   fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (was) fs.copyFileSync(file, file.replace(/\.json$/,
+    `.v${was.envelope?.version ?? 1}.json`));
   fs.writeFileSync(file, JSON.stringify({ envelope: { status: 'signed-off',
-    version: 1, date, signOff: { by: 'account-manager', date },
+    version, date, signOff: { by: 'account-manager', date },
     clientApproval: { name: brief.business, role: 'client-owner', date,
       proof: 'read-back confirmed' } }, body: brief }, null, 1));
 }

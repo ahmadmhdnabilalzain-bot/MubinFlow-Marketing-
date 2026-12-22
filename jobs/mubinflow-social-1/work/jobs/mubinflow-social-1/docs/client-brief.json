@@ -1,7 +1,7 @@
 {
  "envelope": {
   "status": "signed-off",
-  "version": 1,
+  "version": 5,
   "date": "2026-12-22",
   "signOff": {
    "by": "account-manager",
@@ -35,7 +35,11 @@
    "Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure",
    "Smart leads; the short word for smart tools only where accurate and in context, never the emphasis",
    "The Vision on About states an aim, never a claim of fact",
-   "Every piece of this set is about MubinFlow - Insurance Brokers alone: no other product of ours is named, shown or hinted at"
+   "Every piece of this set is about MubinFlow - Insurance Brokers alone: no other product of ours is named, shown or hinted at",
+   "An amount inside a labelled example screen is made-up demo data that shows the product at work, not a price of ours: such a screen may show it",
+   "Never say the customer app is on an app store today",
+   "Say \"many brokerages\": never a number, never a named rival, never \"the only\" or \"the first\"",
+   "The brokerage's clients get \"their own app\": never say portal"
   ],
   "offer": "MubinFlow - Insurance Brokers covers everything an insurance brokerage needs",
   "facts": {
@@ -79,44 +83,168 @@
      "source": "jobs/mubinflow-ae-site/docs/website-copy.json, /insurance-brokers"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: Policies in force, renewals due and what needs attention.",
+     "say": "The whole brokerage in one live system: sales, service, claims, finance and payroll in one place, with a client app, a company portal and online quotes, made for insurance brokers in the UAE.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Individual customers, a personal app: motor, health and home cover in plain words; hospital and garage networks by emirate and specialty; pay premiums or instalments, start and follow claims, accept quotes, download documents.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Corporate clients, a portal for HR and fleet: group medical members and e-cards; joiner, leaver and newborn requests; fleet certificates and changes; property cover per site; invoices, statements and documents; requests reach the account handler.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "The brokerage, one operating system: leads, pipeline and quotations from several insurers; a full client view (every policy, claim and message); renewals flagged at 45, 30 and 15 days; a claims desk with service timers.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Documents read on upload: Emirates ID, vehicle registration, trade licence, census files, vehicle lists, title deeds. A problem found (an expired ID, a name mismatch) is a note, never a block.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "An assistant on every side: customers ask which hospitals cover them by specialty; companies ask about members; staff about renewals and overdue premiums.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Right book, right hands: the sales manager assigns accounts and shares leads fairly; each salesperson sees only their own book, against target.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "A personal quote link by WhatsApp, SMS or email. Six steps: campaign link; short form, no account; documents read on upload; compare several insurers, cheapest first; choose and pay by card or payment link; policy issued at once, app ready. Companies start from a vehicle list, census or site schedule, with surveys.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Motor and fleet (instant quotes, pro-rata vehicle changes); health and group medical (plan comparison, census, endorsements); home (owners and tenants: building, contents, liability); commercial property (offices, shops, factories, warehouses); claims (insurer dispatch, timers, live status); renewals (flagged at 45, 30, 15 days, quotes prepared).",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Premium book, receipts, overdue follow-up; insurer remittance with dual control; cancellations with refund and clawback; insurer statements reconciled line by line; producer and handler commission splits; commission accounting with ledger journals; HR, leave, attendance; payroll with producer commission; role-based access; client consent on every channel; full audit trail and one-click hide amounts.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Grow faster (sell online around the clock); keep more clients (timely renewals, cross-sell prompts, a client app); work with less effort (documents read themselves, requests arrive ready); see the whole business on one dashboard.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "\"Book a walkthrough\": a live walkthrough on the broker's own lines of business. It uses the site form (SITE_FORM_INBOX, 4xg).",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "The team sees the sale, the premium and the margin at once, and growth is measured in premium.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Every figure ties, from insurer statement to payslip.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Commission is accounted with VAT on commission and ledger journals.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "Payroll and the salary file are made in one run.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "HR keeps leave, attendance and staff documents.",
+     "source": "docs/briefs/site-v3-client/insurance-brokers.md, the client's document"
+    },
+    {
+     "say": "A real screen of the product, with made-up demo data: Policies in force, renewals due, what needs attention.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/broker-home.png"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: Premium invoices with client, policy, amount and status.",
+     "say": "A real screen of the product, with made-up demo data: Premium invoices: client, policy, amount, status.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/broker-insurance.png"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: A motor quotation: three insurers' options side by side.",
+     "say": "A real screen of the product, with made-up demo data: Under the search, two quotes shared with clients.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/broker-quotes.png"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: Policies grouped by the days left to their renewal.",
+     "say": "A real screen of the product, with made-up demo data: Renewals by days left, 45 to 15, and reminders.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/broker-renewals.png"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: A client's cover, payments and claims, with quick actions.",
+     "say": "A real screen of the product, with made-up demo data: Commission by insurer: expected, stated, gap.",
+     "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/broker-commission.png"
+    },
+    {
+     "say": "A real screen of the product, with made-up demo data: A client's app: cover, claims and quick actions.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/client-home.png"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: Where a client starts a claim and follows its status.",
+     "say": "A real screen of the product, with made-up demo data: Start a claim, and a filed one being reviewed.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/client-claims.png"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: A company's vehicles, with certificates and change requests.",
+     "say": "A real screen of the product, with made-up demo data: A company's vehicles, dates and certificates.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/company-fleet.png"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: A company's medical members, with joiner and leaver requests.",
+     "say": "A real screen of the product, with made-up demo data: Group medical members: status and e-cards.",
      "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/company-medical.png"
+    }
+   ]
+  },
+  "positioning": {
+   "buyer": {
+    "say": "The owner or manager of a UAE insurance brokerage",
+    "source": "owner, LEDGER 4zd"
+   },
+   "today": [
+    {
+     "say": "A brokerage's work is spread over a quotation system, a CRM, an ERP, payroll and many more, with many staff, and leads, renewals and notifications not linked",
+     "source": "owner, LEDGER 4zd"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: The client's home page on a phone, with quick actions.",
-     "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/client-home-phone.png"
+     "say": "Their own clients usually have no app: only the company has a system",
+     "source": "owner, LEDGER 4zd"
+    }
+   ],
+   "cost": [
+    {
+     "say": "Leads, renewals and notifications are not linked",
+     "source": "owner, LEDGER 4zd"
+    }
+   ],
+   "difference": [
+    {
+     "say": "One complete system built for insurance brokerage: quotations, CRM, finance and HR, every side of the brokerage, with no separate modules to join up",
+     "source": "owner, LEDGER 4zd"
     },
     {
-     "say": "A real screen of the product, with made-up demo data: The claims page on a phone, with one claim being reviewed.",
-     "source": "docs/briefs/site-v3-client/screens/insurance-brokers/social/client-claims-phone.png"
+     "say": "The brokerage's customers get their own separate app, where they sign up as an individual with their family or as a company with its fleet",
+     "source": "owner, LEDGER 4zd"
+    },
+    {
+     "say": "Less paperwork and less manual work: more of it is automated",
+     "source": "owner, LEDGER 4zd"
+    }
+   ],
+   "access": [
+    {
+     "say": "It is one system with different access, not three apps",
+     "source": "owner, LEDGER 4zd"
+    },
+    {
+     "say": "The brokerage's own side is not on the app stores",
+     "source": "owner, LEDGER 4zd"
+    }
+   ],
+   "notYet": [
+    {
+     "say": "Never say the customer app is on an app store today",
+     "source": "owner, LEDGER 4zd"
+    },
+    {
+     "say": "Say \"many brokerages\": never a number, never a named rival, never \"the only\" or \"the first\"",
+     "source": "owner, LEDGER 4zd"
+    },
+    {
+     "say": "The brokerage's clients get \"their own app\": never say portal",
+     "source": "owner, LEDGER 4zd"
     }
    ]
   },

@@ -20,7 +20,7 @@ export const shape = (f) => (f.h ? ` width="${f.w}" height="${f.h}"` : '');
 export const withCrop = (s, img) => (s.focus?.webp ? `<picture>${
   source(` media="(max-width:40rem)"${shape(s.focus)}`, [s.focus.webp].flat(),
     '100vw')}${
-  source('', s.webp, '(max-width: 63.99rem) 100vw, 60vw')}${img}</picture>`
+  source('', [s.webp].flat(), '100vw')}${img}</picture>`
   : img);
 
 export function panel(s, cls, alt, { eager, crop, sizes, measured } = {}) {
@@ -45,7 +45,3 @@ export const screenIn = (ctx, id, lang) => ctx.screens[`${id}-${lang}`]
  * (`variant`), and on a phone its twin, else its detail. */
 export const whole = (s, variant = 'rows') => ({ ...s, ...s[variant],
   focus: s.phone ?? s.detail ?? s.focus });
-
-/** A picture drawn elsewhere, handing a phone the screen's twin. */
-export const phoneFirst = (s, img) => (s.phone
-  ? withCrop({ ...s, focus: s.phone }, img) : img);

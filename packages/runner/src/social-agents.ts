@@ -21,6 +21,8 @@ export type SocialBrief = { business: string; sector: string;
   languages?: Lang[];
   goals: string; tone: string; mustNotSay?: string[];
   claimRules?: string[]; offer?: string;
+  /** Who buys, what they use today, the cost, the difference (4zd). */
+  positioning?: Record<string, unknown>;
   facts?: Record<string, { say: string; source: string }[]>;
   brandColours?: Record<string, string> };
 /** The motion of a reel or a story: one component of the generated
@@ -355,7 +357,10 @@ const seatFor = (langs: Lang[]) => [
   + "is a tour of screens or features, one that shows an object whose "
   + "presence has to be explained, and one any other company could post. "
   + "`stranger`, when given, is what someone who saw only the cover said: "
-  + "weigh it against the idea. "
+  + "weigh it against the idea. `buyer`, when given, is what a buyer of "
+  + "this offer said after reading the whole piece: return it when they "
+  + "did not understand the offer or how it differs, found it silly or "
+  + "exaggerated, or would ask nothing more. "
   + "A reel or a story is read with its rendered film as "
   + "words: the figures code measured (length, frame rate, dropped "
   + "frames) and a written description of what happens in it, made by "

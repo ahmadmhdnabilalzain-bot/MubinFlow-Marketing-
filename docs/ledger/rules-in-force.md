@@ -2000,10 +2000,23 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   kept on file, then scenes and films made from them by the written guides. A
   scene of a person with no accepted person on file is refused.
 - 4zl: no agent of the app makes or judges work on its own guess where the pool
-  holds a guide: the guide for that work is handed over by code, the call is
-  refused without it, and the work says which guide it followed.
+  holds a guide: the guide for that work is handed over by code, the work says
+  which guide it followed (a missing guide: see 4zo).
 - 4zm: "I don't mind if you use Muse 2 as well, and even Flux 3.1 for images ...
   why I said Nano Banana first, because especially with images related to
   websites, Nano Banana 3 generates the images in...
 - 4zn: knowledge is handed over by the action in hand, whatever the service
   ordered.
+- 4zo: "We cant stop the work if the agent didnt find a referral in the pool,
+  thats why he need find a solution or you know audit whatever is missing and
+  make sure it never happens".
+- 4zp: what a client gives us, for any service, is read and handed to every
+  service's agents for that client; a service that was not given it turns the
+  check red.
+- 4zq: a client has one profile. What they give or say, in any order or chat
+  (documents, links, products, buyers, brand, answers, comments), is kept there
+  once with its source, and every service reads it from there; it is never held
+  by one order only.
+- 4zr: every 30 minutes while work runs, the lead refreshes the chat record
+  (tools/chat-record.mjs), brings HANDOVER.md and docs/briefs/lead-notes.md up
+  to date, and pushes.

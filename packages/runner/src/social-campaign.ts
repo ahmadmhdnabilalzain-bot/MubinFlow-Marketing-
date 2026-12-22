@@ -6,9 +6,16 @@ import { z } from "zod";
 const str = { type: "string" };
 /** The tool's field, so the writer fills parts and not a paragraph. */
 export const CAMPAIGN = { type: "object", required: ["idea", "scene",
-  "things", "question"], description: "The idea of the piece: a real "
-  + "moment of the audience's day.", properties: { idea: str,
-  because: str, from: str, scene: { type: "object", required: ["who",
+  "things", "question"], description: "The idea of the piece: it starts "
+  + "from the buyer, in a real moment of their working day.",
+  properties: { idea: str,
+  because: str, from: str, buyer: str, today: str, difference: { type:
+    "string", description: "One line of the brief's positioning."
+    + "difference, copied word for word." },
+  opens: { type: "object", required: ["who", "at"], properties: {
+    who: str, at: str }, description: "Who is on the cover (buyer, team "
+    + "or customer) and where (workplace or the place)." },
+  scene: { type: "object", required: ["who",
     "moment", "trouble"], properties: { who: str, moment: str,
     trouble: str } }, things: { type: "array", items: { type: "object",
     required: ["thing", "why"], properties: { thing: str, why: str } } },

@@ -16,7 +16,10 @@ import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
 import { openGate } from './lib/pre-make.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
+import { CAP_FILE } from './lib/usage.mjs';
 import { adultsOnly, agesIn, castAge } from './lib/people-age.mjs';
+import { craftMap } from './lib/craft-handover.mjs';
+import { MODELS, pictureModel } from './lib/people-door.mjs';
 import { acceptView, bibleOf, bibleText, personOnFile } from
   './lib/people-cast.mjs';
 
@@ -102,6 +105,7 @@ const PNG = Buffer.from('p');
 function testDoor(dir, sizes, verdict = true) {
   const model = fakeModel({});
   return falDoor({ job: 'INT-people', dir, check: {},
+    model: 'nano_banana_3',
     media: { makeUpload: (_k, label) => ({ label }),
       planFalEndpoint: (_e, body) => (sizes.push(body.resolution), {}) },
     config: config(false), premake: openGate(),
@@ -183,3 +187,43 @@ test('cast, views, file, scene: drafts small, finals 2K, kept',
     assert.ok(kept.prompt && kept.verdict.believed);
     fs.rmSync(dir, { recursive: true });
   });
+
+test('the model follows the kind of picture, from one table', () => {
+  const rows = craftMap().pictureModels;
+  for (const [kind, row] of Object.entries(rows)) {
+    assert.ok(MODELS[row.model], `${kind}: not an allowed picture model`);
+    assert.ok(row.reason.length > 8, `${kind}: no reason`);
+  }
+  assert.equal(pictureModel('people'), 'muse_image_2');
+  assert.equal(pictureModel('layers'), 'nano_banana_3');
+});
+
+test('the scene judge is told the cast age and the relation asked',
+  async () => {
+    let task = '';
+    const ask = async (c) => (c.step === 'locate' ? { text: '{"boxes":[]}' }
+      : (task = c.task, { text: '{"believed":true}' }));
+    await judgePeople({ bytes: PNG, ask, models: { find: 'a', judge: 'b' },
+      cut: () => [], age: 42, scene: 'two colleagues at a counter' });
+    assert.match(task, /cast as 42 \(the cast sheet\)/);
+    assert.match(task, /colleagues at a counter.*relation between the people/s);
+    assert.match(BRIEF, /how far apart[\s\S]*never loose blank paper/);
+  });
+
+test('the final\'s size picks the model, at both sides of the line', () => {
+  const at = (width, height) => pictureModel('people', { width, height });
+  assert.equal(at(1080, 1920), 'muse_image_2');
+  assert.equal(at(2000, 1200), 'muse_image_2');
+  assert.equal(at(2001, 1200), 'nano_banana_3');
+  assert.equal(at(2560, 1440), 'nano_banana_3');
+  assert.throws(() => at(4961, 3508), /without enlarging/);
+});
+
+test('an order without a cap gets none from the people door', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+  const door = testDoor(dir, []);
+  await door.person(who);
+  await door.make({ prompt: 'a desk', ratio: '4:5' });
+  assert.equal(fs.existsSync(path.join(dir, CAP_FILE)), false);
+  fs.rmSync(dir, { recursive: true });
+});

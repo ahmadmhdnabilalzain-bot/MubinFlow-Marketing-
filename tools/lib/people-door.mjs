@@ -8,6 +8,7 @@ import { changeTask, FACELESS, momentTask, unbanned, writeTask } from
   './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
+import { craftMap } from './craft-handover.mjs';
 import { adultsOnly } from './people-age.mjs';
 import { judgePeople } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
@@ -15,6 +16,17 @@ import { keepTake, shootJudged } from './people-shoot.mjs';
 // what these calls make (4zn)
 const ACTIONS = ['picture-person', 'picture-edit'];
 const here = new URL('../../', import.meta.url);
+/** The model for a kind of picture, from the one table (4zm). */
+/** `need` is the final's largest use, { width, height } in pixels: a
+ * picture is never enlarged to fill it. */
+export function pictureModel(kind, need) {
+  const row = craftMap().pictureModels[kind];
+  const pixels = need ? need.width * need.height : 0;
+  if (!row.coversPixels || pixels <= row.coversPixels) return row.model;
+  if (pixels > row.largerUpToPixels) throw new Error(
+    `no picture model makes ${need.width}x${need.height} without enlarging`);
+  return row.larger;
+}
 export const SIZES = { draft: '1K', final: '2K' };
 export const MODELS = {
   nano_banana_3: { make: 'google/nano-banana-3',
@@ -129,7 +141,8 @@ export function peopleShot(o, { prompt, uploads = [], character }) {
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
     faceless: () => take({ task: `${task}\n\n${FACELESS}`, uploads: [],
       people: false }),
-    judge: (bytes) => judgeOf(o, bytes, { reference: person.refs[0] }),
+    judge: (bytes) => judgeOf(o, bytes, { reference: person.refs[0],
+      age: person.bible.age, scene: prompt }),
     keep: (t, verdict, turn) => o.dir
       && keepTake(o.dir, t, verdict, turn) });
 }
@@ -142,7 +155,8 @@ export async function oneTake(o, { prompt, character, label = 'one' }) {
   const task = writeTask(`${prompt}\n\nThe main person, unchanged: ${
     bibleText(person.bible)}`, prompt, o.model);
   const t = await takeOf(o, { task, uploads: person.refs });
-  const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0] });
+  const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0],
+    age: person.bible.age, scene: prompt });
   return { ...t, verdict, record: o.dir
     && keepTake(o.dir, t, verdict, label) };
 }
@@ -153,7 +167,8 @@ async function viewOf(o, bible, view, before, scene) {
   let task = `Write the full prompt of one casting picture. Answer with the `
     + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
   for (let n = 0; n < 3; n += 1) {
-    const t = await takeOf({ ...o, ratio: view.ratio }, { task,
+    const t = await takeOf({ ...o, ratio: view.ratio,
+      model: pictureModel('cast') }, { task,
       uploads: before, role: 'The same person as image 1, unchanged: ' });
     const verdict = await judgeOf(o, t.bytes, { question: acceptView(bible) });
     if (o.dir) keepTake(o.dir, t, verdict, `cast-${view.id}-${n}`);
@@ -180,8 +195,8 @@ export async function personOf(o, character, scene = '') {
 
 /** `{ make, edit, person }` for `makePeopleSet`. `d` replaces the
  * network (`media`, `run`, `http`), the seat (`ask`) and the judge. */
-export function falDoor({ job, dir, planId, model = 'nano_banana_3',
-  ...d }) {
+export function falDoor({ job, dir, planId, need,
+  model = pictureModel('people', need), ...d }) {
   const o = { job, dir, planId, model, d };
   return {
     make: async ({ prompt, ratio }) => peopleShot({ ...o, ratio },

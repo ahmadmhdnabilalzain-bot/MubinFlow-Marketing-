@@ -5,7 +5,7 @@
 // missing field stops the build.
 import fs from 'node:fs';
 import { nameLines } from './names.mjs';
-import { phoneFirst } from './pages/panel.mjs';
+import { screenIn, source } from './pages/panel.mjs';
 import { esc, tagOf } from './html.mjs';
 
 /** The first screen's one script: a mouse moves the stacks' depth. */
@@ -43,19 +43,18 @@ export function stageFaults(first, languages) {
 const WIDE = '(min-width: 64rem) 40vw, ';
 const sizesOf = (id) => WIDE + (id === 'broker-home' ? '230vw' : '100vw');
 
-// a screen shown past its trimmed copy's foot is taken as filed (16:10)
-const WHOLE = new Set(['marketing-concepts']);
-const taken = (id, s) => (WHOLE.has(id) && /-cut\./.test(s.src)
-  ? { src: s.src.replace('-cut.', '.'), w: 2000, h: 1250 } : s);
-
 // the first screen is above the fold: nothing in it waits to load. A phone
 // is handed the front screen's own phone twin.
 const shot = (id, s, alt, front) => {
-  const img = `<img src="${s.src}" width="${s.w}" height="${s.h}" alt="${
-    esc(alt)}" data-sizes="${sizesOf(id)}"${
+  // in front, a filed twin is what reads at any width
+  const seen = front && s.phone ? s.phone : s;
+  const img = `<img src="${seen.src}" width="${seen.w}" height="${seen.h
+  }" alt="${esc(alt)}" data-sizes="${sizesOf(id)}"${
     front ? ' fetchpriority="high"' : ''}>`;
-  return `<figure class="st-card" data-screen="${esc(id)}">${
-    front ? phoneFirst(s, img) : img}</figure>`;
+  const framed = seen === s ? '' : ' st-framed';
+  return `<figure class="st-card${framed}" data-screen="${esc(id)}">${
+    framed ? `<picture>${source('', s.phone.webp, '100vw')}${img}</picture>`
+      : img}</figure>`;
 };
 
 const word = (v, lang, cls) => (v?.[lang]
@@ -75,7 +74,8 @@ export const altOf = (g, lang) => [g.product[lang], g.note?.[lang]]
   .filter(Boolean).join(', ');
 
 const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
-  .map((id, i) => shot(id, taken(id, screens[id]), altOf(g, lang), i === 0))
+  .map((id, i) => shot(id, screenIn({ screens }, id, lang),
+    altOf(g, lang), i === 0))
   .join('\n');
 
 /** A product's action as a button, when the copy gives its label. A
@@ -88,6 +88,26 @@ export function actionLink(g, p, i, cls) {
   return `<a class="${cls}" href="${esc(p.links[i])}"${count}>${
     esc(g.action[p.lang])}</a>`;
 }
+
+// three strips of heading stand behind the first product's front screen
+const STRIPS = 0.69;
+
+/** Each front screen's height to its width, where one is known. */
+function fronts({ first, screens }) {
+  const [a, b] = first.groups.map((g) => {
+    const s = screens[g.screens.find((id) => screens[id])];
+    const seen = s?.phone ?? s;
+    return seen?.w ? seen.h / seen.w : null;
+  });
+  return [a ? `--tall:${(STRIPS + a).toFixed(3)}` : '',
+    b ? `--front-b:${b.toFixed(3)}` : ''].filter(Boolean);
+}
+
+/** The headline's length and longest word, which its size and column
+ * follow, and the shapes of the screens in front. */
+const measureOf = (text, p) => [`--chars:${text.length}`, `--word:${
+  Math.max(...text.split(/\s+/).map((w) => w.length))}`,
+...fronts(p)].join(';');
 
 /** The first screen: words between the two groups. `p`: { lang, first,
  * screens, links: [href] }. */
@@ -105,7 +125,8 @@ export function stageHero(lead, p) {
       cards(g, p.lang, p.screens)}\n</div>\n</div>`).join('\n');
   const title = tagOf(head ? { k: 'h1', t: head } : h1);
   const lede = text ? tagOf(text, 'lede') : '';
-  return `<section class="hero st">\n<div class="st-grid">\n`
+  return `<section class="hero st" style="${measureOf(head ?? h1.t, p)}">\n`
+    + `<div class="st-grid">\n`
     + `<div class="st-words">\n${title}\n${lede}\n<div class="acts">${
       acts}</div>\n</div>\n${groups}\n</div>\n`
     + `</section>`;
