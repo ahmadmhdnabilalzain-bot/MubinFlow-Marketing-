@@ -1,0 +1,40 @@
+{
+  "answers": [
+    {
+      "point": "ar3-rights-heading",
+      "done": "legalChanges now holds the Arabic Privacy row from «حقوقك» to «حقوقكم», the same single row filed under s3-1, as a proposed edit that the client's approval would accept."
+    },
+    {
+      "point": "s3-1",
+      "done": "legalChanges now holds one added row: page privacy, Arabic, from «حقوقك» to «حقوقكم», names 'plural address', why 'language'."
+    },
+    {
+      "point": "s3-2",
+      "done": "home.about in English keeps its first sentence and now follows it with the requested sentence on what MubinFlow - Insurance Brokers runs and MubinFlow - Marketing covers, in place of the repeated modules point."
+    },
+    {
+      "point": "s3-3",
+      "done": "home.about in Arabic keeps its first sentence followed by the requested replacement sentence on both products, and the document lists an Arabic gate record for this edit."
+    },
+    {
+      "point": "s3-4",
+      "done": "Not changed: all four proposed titles write 'MubinFlow' on its own, which our rule refuses outside the client's own footer line, so the current Privacy and Terms titles with 'QuotesDone Technologies' stay."
+    },
+    {
+      "point": "s3-5",
+      "done": "claimsList evidence now names ib-brochure for c4, c9 to c12, c17 and c20, Amendments 5 and 12 for c7, c18 and c22, Amendment 12 and source.js for c3, c13, c15 and c23, and the two Marketing screens for c5 and c14."
+    },
+    {
+      "point": "s3-6",
+      "done": "The Contact text in English and Arabic, its gloss and claim c22 now say the Start button is on this page or on the Marketing page."
+    },
+    {
+      "point": "s3-7",
+      "done": "Home's Arabic body now reads «تقويم المحتوى والتصورات الإبداعية والموافقات», with its gloss to match, the form button reads 'Send your request' / «أرسلوا طلبكم», and Arabic gate records are listed for both edits."
+    },
+    {
+      "point": "s3-8",
+      "done": "Not changed: only the client can answer, so openItems holds for the client the questions on a phone, address or hours for Contact and on whether they offer wage protection, end-of-service pay and e-invoicing."
+    }
+  ]
+}
