@@ -18,6 +18,8 @@ import { runScheduler } from '../packages/site-deploy/src/index.ts';
 import { fileRecords } from
   '../packages/worker-service/src/records.ts';
 import { flowWatch, schedulerDeps } from './lib/scheduler-wiring.mjs';
+import { gapDir } from './lib/action-gaps.mjs';
+import { auditDue, auditSeat } from './lib/guide-audit.mjs';
 
 const arg = (n) => { const i = process.argv.indexOf(n);
   return i < 0 ? undefined : process.argv[i + 1]; };
@@ -42,4 +44,9 @@ if (orders) {
 }
 const report = await runScheduler(d);
 console.log(JSON.stringify(report));
+// the guides running orders found missing are audited once a day (4zo)
+const jobs = process.env.MF_JOBS_ROOT;
+const audit = jobs ? await auditDue({ dir: gapDir(process.env, jobs),
+  ask: await auditSeat(jobs) }) : null;
+if (audit) console.log(JSON.stringify({ guideAudit: audit }));
 await o.host.close();

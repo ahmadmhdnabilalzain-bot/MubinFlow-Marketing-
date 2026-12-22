@@ -41,6 +41,14 @@ import { previewFactsOf } from './preview-facts.mjs';
 import { assertNoModelJudge, ownerJudges } from './judge-by.mjs';
 import { summaryLines, summaryOf, writeSummary } from './preview-summary.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = [
+  'page-layout',
+  'headline-hook',
+  'colour-type',
+  'judge:page-layout',
+];
+
 const list = (v) => (Array.isArray(v) ? v : []);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -48,7 +56,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 /** The seams of a run: the real ones, each replaceable by a test's. */
 export function seamsOf(order, opts, deps) {
   const model = deps.model ?? writerModel(root);
-  const meter = (role, fn) => withUsage({ job: opts['job-number'],
+  const meter = (role, fn) => withUsage({ actions: ACTIONS,
+    job: opts['job-number'],
     step: PREVIEW, role, service: 'website', root: deps.jobsRoot,
     spend: order.spend }, fn);
   const ask = deps.ask ?? ((r) => meter(WRITER, () => claudeAsk(r)));

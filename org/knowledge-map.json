@@ -3420,6 +3420,26 @@
  ],
  "leftOut": [
   {
+   "match": "org/actions.json",
+   "why": "the map of actions to guides, read by the door (4zn)"
+  },
+  {
+   "match": "org/action-sites.json",
+   "why": "which call sites declare which actions"
+  },
+  {
+   "match": "org/actions-unread.json",
+   "why": "why guides are unopened, not guidance"
+  },
+  {
+   "match": "org/craft-handover.json",
+   "why": "the map of craft guides by work, not guidance"
+  },
+  {
+   "match": "org/research-sources.json",
+   "why": "addresses the research step may read"
+  },
+  {
    "match": "org/web-blocks.json",
    "why": "source data of the generated skills/web-blocks pages"
   },

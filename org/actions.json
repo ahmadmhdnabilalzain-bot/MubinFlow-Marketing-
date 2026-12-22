@@ -169,6 +169,7 @@
    "makes": ["text", "film", "social"],
    "why": "the owner: a scenario must open storyline and hooks (4zn)",
    "guides": [
+     ["@words/ws5-creator-founder-scripts.md"],
     ["@copy/frameworks/hook-starter-bank.md"],
     [
      "@copy/frameworks/ad-script-craft.md",
@@ -291,6 +292,7 @@
    "makes": ["text", "website", "social"],
    "why": "most readers only see this line",
    "guides": [
+     ["@words/ws1-hooks-first-seconds.md"],
     [
      "@copy/frameworks/headlines-hooks-ctas.md",
      "What a first line must do",
@@ -423,6 +425,7 @@
    "makes": ["text", "social"],
    "why": "paid words are checked by the platform and cost per click",
    "guides": [
+     ["@words/ws3-direct-response.md"],
     ["@copy/playbooks/paid-ad-copy.md"],
     ["@copy/frameworks/static-ad-copy-formats.md"],
     ["@copy/frameworks/policy-safe-wording.md"]
@@ -530,6 +533,7 @@
    "makes": ["text", "website", "social", "film", "logo"],
    "why": "translated-sounding Arabic is seen at once",
    "guides": [
+     ["@words/ws4-arabic-gulf-copy.md"],
     [
      "@copy/frameworks/arabic-craft.md",
      "Register: formal Modern Standard Arabic",
@@ -567,5 +571,50 @@
     ["@analyst/checklists/report-review.md"]
    ]
   }
+ },
+ "families": {
+  "picture": [
+   "picture-person",
+   "picture-place",
+   "picture-product",
+   "picture-edit",
+   "picture-layers"
+  ],
+  "film": [
+   "film-shot",
+   "talking-person",
+   "film-script",
+   "motion-script"
+  ],
+  "sound": [
+   "voice-over",
+   "music-sound",
+   "talking-person"
+  ],
+  "words": [
+   "headline-hook",
+   "web-copy",
+   "caption",
+   "carousel",
+   "ad-copy",
+   "client-message",
+   "client-question",
+   "report",
+   "strategy",
+   "arabic-wording"
+  ],
+  "page": [
+   "page-layout",
+   "colour-type",
+   "diagram-icon",
+   "app-screen",
+   "logo-mark"
+  ],
+  "search": [
+   "keyword-research",
+   "article-answer",
+   "blog-brief",
+   "alt-titles"
+  ]
  }
 }

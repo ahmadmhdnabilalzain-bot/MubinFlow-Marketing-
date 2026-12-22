@@ -53,8 +53,12 @@ test('the maker page follows the model that renders', () => {
   assert.ok(nano.files.some((f) => f.endsWith('nano-banana-3.md')));
   assert.ok(muse.files.some((f) => f.endsWith('video-muse.md')));
   assert.ok(!muse.files.some((f) => f.endsWith('nano-banana-3.md')));
-  assert.throws(() => craftFor({ work: 'picture-write', model: 'x1' }),
-    /no maker page/);
+  // 4zo: never a stop; the gap is named, and no shipped work has one
+  assert.match(craftFor({ work: 'picture-write', model: 'x1' }).missing
+    .join(), /no maker page/);
+  for (const work of Object.keys(craftMap().works)) {
+    assert.deepEqual(craftFor({ work, people: true }).missing, [], work);
+  }
 });
 
 test('people work carries casting, light, skin and the tells', () => {

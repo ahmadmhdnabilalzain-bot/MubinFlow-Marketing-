@@ -34,11 +34,19 @@ export function makerRows(model, map = craftMap()) {
   return hit[1];
 }
 
-function rowsOf(work, model, people, map) {
+function rowsOf(work, model, people, map, missing) {
   const rows = map.works[work];
-  if (!rows) throw new Error(`no craft pages for the work "${work}"`);
-  const own = rows.flatMap((r) => r[0] === 'MAKER'
-    ? makerRows(model, map) : [r]);
+  if (!rows) {
+    missing.push(`no craft pages for the work "${work}"`);
+    return [];
+  }
+  const maker = () => {
+    try { return makerRows(model, map); } catch (e) {
+      missing.push(e.message);
+      return [];
+    }
+  };
+  const own = rows.flatMap((r) => r[0] === 'MAKER' ? maker() : [r]);
   if (!people) return own;
   return [...own, ...map.people[work.endsWith('judge') ? 'judge'
     : 'write']];
@@ -47,21 +55,33 @@ function rowsOf(work, model, people, map) {
 /** The mark that opens the hand-over: a test looks for it. */
 export const markOf = (work, model) => `[CRAFT ${work} for ${model}]`;
 
-/** { files, text } for one piece of work. */
+/** One row's text, or null with why it is missing. */
+function partOf(root, [file, ...heads], missing) {
+  try {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    const body = heads.length ? heads.map((h) => sectionOf(text, h, file))
+      .join('\n\n') : text.trim();
+    if (!body) throw new Error(`${file} is empty`);
+    return { file, body };
+  } catch (e) {
+    missing.push(e.code === 'ENOENT' ? `${file} is missing` : e.message);
+    return null;
+  }
+}
+
+/** { files, text, missing } for one piece of work. A page that is not
+ * there never stops an order (4zo): it is named in `missing`, which the
+ * door fills and tools/craft-handover.test.mjs holds empty. */
 export function craftFor({ work, model, people = false, root = ROOT }) {
   const map = craftMap(root);
   const made = model ?? map.defaultModel[work.split('-')[0]];
-  const files = [];
-  const parts = rowsOf(work, made, people, map).map(([file, ...heads]) => {
-    const text = fs.readFileSync(path.join(root, file), 'utf8');
-    files.push(file);
-    const body = heads.length ? heads.map((h) => sectionOf(text, h, file))
-      .join('\n\n') : text.trim();
-    return `### from ${file}\n${body}`;
-  });
-  return { files: [...new Set(files)], text: `${markOf(work, made)}\n`
-    + 'How this work is done here. Obey it.\n\n' + parts.join('\n\n')
-    + '\n[END CRAFT]' };
+  const missing = [];
+  const got = rowsOf(work, made, people, map, missing)
+    .map((r) => partOf(root, r, missing)).filter(Boolean);
+  return { files: [...new Set(got.map((x) => x.file))], missing,
+    text: `${markOf(work, made)}\n`
+    + 'How this work is done here. Obey it.\n\n' + got.map((x) =>
+      `### from ${x.file}\n${x.body}`).join('\n\n') + '\n[END CRAFT]' };
 }
 
 const WORK = { picture: 'picture', film: 'film' };

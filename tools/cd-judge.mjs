@@ -25,6 +25,9 @@ import {
   captureFiles, checkedSeat, seatModel, stillFiles,
 } from './lib/floor-run.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
+
 const FLAGS = ['--kind', '--job', '--subject', '--lang', '--brief',
   '--out', '--piece', '--capture', '--runs', '--order'];
 
@@ -71,7 +74,8 @@ export async function main(argv) {
   signed: signedHeadlines(a.order) };
   const files = cap ? cap.files : stillFiles(a.ours).files;
   const ask = checkedSeat(async ({ task, files: f }) => {
-    const r = await withUsage({ job: a.job, step: 'cd-judge',
+    const r = await withUsage({ actions: ACTIONS,
+      job: a.job, step: 'cd-judge',
       role: 'creative-director' }, () => claudeAsk({ model: seat, system,
       task, files: f }));
     fs.appendFileSync(`${a.out}.answers.txt`,

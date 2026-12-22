@@ -10,6 +10,9 @@ import fs from 'node:fs';
 import { shuffler } from './floor-run.mjs';
 import { assertSees } from './seat-eyes.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
+
 const CRITERIA = ['clarity of what the company is',
   'ambition and level against the best companies in the world', 'originality',
   'persuasion', "fit to the client's vision"];
@@ -142,7 +145,8 @@ export async function barJudge(input, d = {}) {
   // the judge sees the pixels of each concept (fix-seat-sees): blind
   // names, in the message after the cached system text
   const files = blindPictures(blind, key, input.pictures, input.visual);
-  const r = await withUsage({ job: input.job, step: 'bar-judge',
+  const r = await withUsage({ actions: ACTIONS,
+    job: input.job, step: 'bar-judge',
     service: input.service,
     role: JUDGE_SEAT }, () => ask({ model,
     system: JUDGE_SYSTEM, task, ...(files.length ? { files } : {}) }));

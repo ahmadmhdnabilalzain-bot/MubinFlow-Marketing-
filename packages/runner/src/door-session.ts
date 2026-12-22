@@ -20,10 +20,11 @@ export const knowledgeSystem = (system: string,
  * per-call part of the door's text, so it rides after the cached system
  * (LEDGER 4tz). */
 export const knowledgeMessage = (text: string,
-  k: { passageBlock?: string }): string =>
-  k.passageBlock ? `${k.passageBlock}\n\n${text}` : text;
+  k: { passageBlock?: string; guides?: string }): string =>
+  [k.passageBlock, k.guides, text].filter(Boolean).join("\n\n");
 
-export type DoorSessionSpec = { model?: string; estimateUsd: number };
+export type DoorSessionSpec = { model?: string; estimateUsd: number;
+  actions?: string[] };
 
 /** `inner`, with every run carrying the door's knowledge and rules. */
 export function doorSession(inner: ModelSession,
@@ -31,7 +32,8 @@ export function doorSession(inner: ModelSession,
   return { run: async (r) => {
     let end!: Awaited<ReturnType<ModelSession["run"]>>;
     await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
-      query: r.first, estimateUsd: spec.estimateUsd }, async (k) => {
+      query: r.first, estimateUsd: spec.estimateUsd,
+      actions: spec.actions }, async (k) => {
       end = await inner.run({ ...r,
         system: knowledgeSystem(r.system, k),
         first: knowledgeMessage(r.first, k) });

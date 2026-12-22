@@ -16,6 +16,9 @@ import { benchRecord, benchTask, blindSet, MODEL, parseScores }
   from './lib/concept-bench.mjs';
 import { orderAsk } from './lib/order-context.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
+
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEIRS = path.join(ROOT, 'docs/references/owner-concepts/'
   + 'gemini-five.md');
@@ -56,7 +59,8 @@ export async function main(argv) {
   const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
-  const r = await withUsage({ job: a.job, step: 'concept-bench',
+  const r = await withUsage({ actions: ACTIONS,
+    job: a.job, step: 'concept-bench',
     role: 'creative-director' }, () => claudeAsk({ model: MODEL, system,
     task: benchTask(items) }));
   const scores = parseScores(r.text, Object.keys(mapping));

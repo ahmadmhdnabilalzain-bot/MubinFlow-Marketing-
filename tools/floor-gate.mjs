@@ -28,6 +28,9 @@ import { layoutGate } from './lib/floor-layout-gate.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { cachedCaptureDir, pruneCache } from './lib/capture-cache.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** The judge, given the order's shared context first (LEDGER 4px). */
@@ -139,7 +142,8 @@ export async function floorVerdict(a, d = {}) {
       ours.notes = [...(ours.notes ?? []), g.note];
     }
     const judge = d.judge ?? (async ({ task, files }) => {
-      const r = await withUsage({ job: a.job, step: 'floor-gate',
+      const r = await withUsage({ actions: ACTIONS,
+        job: a.job, step: 'floor-gate',
         role: 'creative-director' }, () => claudeAsk({ model: seat,
         system, task, files }));
       // Every answer is filed beside the verdict, as the judge said it.

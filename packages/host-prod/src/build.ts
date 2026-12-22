@@ -50,6 +50,9 @@ import { buildQueue, kindTable, type HostQueue } from "./queue";
 import { studyStep } from "./study-record";
 import { PAY, TOKEN, sealVault, type Vault } from "./vault";
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["client-message", "client-question"];
+
 /** What a caller may hand in besides the configuration: tests give
  * scripted seams, the real host gives none. */
 export type HostDeps = {
@@ -233,7 +236,8 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
 async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
   parts: Parts) {
   const m = await chooseSession(vendors.metered, d.session
-    ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
+    ?? doorSession(sdkSession(), { estimateUsd: 0.12,
+      actions: ACTIONS }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
   else if (c.vendors.model.on) parts.notConnected("vendor:model", m.why);
   else parts.off("vendor:model", m.why);

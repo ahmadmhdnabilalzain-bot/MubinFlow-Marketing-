@@ -21,6 +21,9 @@ import { withUsage, writeCap, writeOrderId, gatedHttp } from
   './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['picture-person', 'picture-product'];
+
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
   return i < 0 ? d : process.argv[i + 1]; };
 const ENDPOINT = 'google/nano-banana-3';
@@ -54,7 +57,8 @@ async function imageOf(prompt, step, d, planId) {
   const ctx = { client: 'agency', key: 'x', http: d.http ?? gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
-  const got = await withUsage({ job: JOB, step, role: 'graphic-designer',
+  const got = await withUsage({ actions: ACTIONS,
+    job: JOB, step, role: 'graphic-designer',
     planId }, () => m.runFalOp({ ...ctx, planId }, op));
   if (got.ok === false) throw new Error(`image call failed: ${got.message}`);
   if (!got.files?.[0]) throw new Error('no picture came back');
@@ -69,11 +73,13 @@ async function imageOf(prompt, step, d, planId) {
  * it, Sonnet adjusts the prompt, the final is rendered. */
 function pictureLoop(k, direction, ask, d) {
   const step = (c) => `profile-picture-${k}-${c}`;
-  return generateWith({ id: `${JOB}:profile-${k}`, kind: 'picture',
+  return generateWith({ actions: ACTIONS,
+    id: `${JOB}:profile-${k}`, kind: 'picture',
     service: 'social-content', madeBy: 'gateway', premakeConfig: d.premake,
     task: `Write the full prompt of the ${k} picture. Answer with the `
       + `prompt only.\n\n${direction}` },
-  (c) => withUsage({ job: JOB, step: step(c.step), role:
+  (c) => withUsage({ actions: ACTIONS,
+    job: JOB, step: step(c.step), role:
     'graphic-designer' }, () => ask(c)),
   { config: d.config, render: ({ plan, stage, planId }) => imageOf(plan,
     step(`render-${stage}`), d, planId) });
@@ -98,7 +104,8 @@ export async function main() {
   const route = JSON.parse(fs.readFileSync(path.join(orderDir,
     'overrides.json'), 'utf8'));
   const { text: system } = buildSystem('graphic-designer');
-  const asked = await withUsage({ job: JOB, step: 'profile-picture-brief',
+  const asked = await withUsage({ actions: ACTIONS,
+    job: JOB, step: 'profile-picture-brief',
     role: 'graphic-designer' }, () => ask({ model: 'claude-sonnet-5-6',
     system, task: `${BRIEF_RULES}\nBrand route: ${JSON.stringify(
       Object.values(route)[0] ?? {})}` }));

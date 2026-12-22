@@ -14,6 +14,9 @@ import { questionsFromRead } from './client-questions-read.mjs';
 import { confirmReadBack, readBack } from './read-back.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['client-message', 'client-question', 'arabic-wording'];
+
 const hostLog = async (file, order, actor, what, id, text) => {
   const w = await openMakeHost(file, order);
   try { await logEvent(w, actor, what, undefined, id, text); } finally {
@@ -30,7 +33,8 @@ export function liveAsk(job, service) {
     // a talk to the client is a generation (4ty) that must not stop:
     // the loop, not held; the Opus review waits for the owner's hold
     // the call names its service, or the door refuses it (4tz)
-    const talk = chatAsk((a) => withUsage({ job, step: `client-talk-${
+    const talk = chatAsk((a) => withUsage({ actions: ACTIONS,
+      job, step: `client-talk-${
       a.step ?? 'ask'}`, role: seat, service }, () => claudeAsk(a)),
     { services: [].concat(service ?? []),
       usage: { job, role: seat, service } });

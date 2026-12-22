@@ -5,13 +5,13 @@
   "that is in no list here or that does not declare its actions."
  ],
  "sites": {
+  "tools/lib/people-door.mjs": ["picture-person", "picture-edit"],
   "tools/claude-seat.mjs": ["arabic-wording"],
   "tools/lib/social-pictures.mjs": [
    "picture-person",
    "picture-place",
    "picture-product"
   ],
-  "tools/lib/social-people.mjs": ["picture-person"],
   "tools/lib/social-genfilm-ports.mjs": [
    "film-shot",
    "talking-person",
@@ -112,9 +112,15 @@
   ]
  },
  "none": {
+  "it checks a guide, and makes nothing for an order": [
+    "tools/lib/guide-audit.mjs"
+  ],
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",
    "packages/runner/src/sorter.ts"
+  ],
+  "it asks through the seam social-pictures declares": [
+   "tools/lib/social-people.mjs"
   ]
  }
 }

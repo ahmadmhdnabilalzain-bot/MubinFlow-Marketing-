@@ -24,6 +24,9 @@ import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
 import { conceptOf } from './website-makers.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:picture-person', 'judge:picture-place'];
+
 const SIGNER = 'creative-director';
 const wait = (step, why) => ({ ok: false, code: 'not-connected',
   message: `${step}: ${why}` });
@@ -88,7 +91,8 @@ export async function reviewOf(order, step, made, file, ctx) {
   }
   const files = made.files.map((f) => ({ name: path.basename(f),
     bytes: fs.readFileSync(path.resolve(f)) }));
-  const r = await withUsage({ job: ctx.jobNumber, step: `${step}-review`,
+  const r = await withUsage({ actions: ACTIONS,
+    job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
     spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
     system: systemText(SIGNER, []),

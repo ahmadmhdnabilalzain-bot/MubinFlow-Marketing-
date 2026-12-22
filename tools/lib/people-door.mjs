@@ -11,6 +11,8 @@ import { ACCEPT_VIEW, bibleOf, bibleText, filePerson, personOnFile,
 import { judgePeople } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
 
+// what these calls make (4zn)
+const ACTIONS = ['picture-person', 'picture-edit'];
 const here = new URL('../../', import.meta.url);
 export const SIZES = { draft: '1K', final: '2K' };
 export const MODELS = {
@@ -45,7 +47,8 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     references: [], planId, checklist: files };
-  const got = await u.withUsage({ job, step, role: 'media-generation',
+  const got = await u.withUsage({ actions: ACTIONS, job, step,
+    role: 'media-generation',
     service: 'social-content', planId, checklist: files },
   () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false) throw new Error(got.message);
@@ -59,7 +62,8 @@ export function seatOf(job, d) {
   return async (c) => {
     const { withUsage } = await import('./usage.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
-    return withUsage({ job, step: `social-people-${c.step}`,
+    return withUsage({ actions: ACTIONS, job,
+      step: `social-people-${c.step}`,
       role: 'media-generation', service: 'social-content' },
     () => claudeAsk(c));
   };

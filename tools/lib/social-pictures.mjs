@@ -12,6 +12,9 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { config, premake } from './pre-make.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['picture-person', 'picture-place', 'picture-product'];
+
 export const ENDPOINT = 'google/nano-banana-3';
 // A prompt is English and a picture holds no text of any language.
 export const TAIL = ' Editorial photograph, natural light, no text, no letters,'
@@ -75,7 +78,8 @@ async function render({ prompt, ratio, job, dir, planId, people,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     checklist: files,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
-  const got = await withUsage({ job, step: 'social-picture',
+  const got = await withUsage({ actions: ACTIONS,
+    job, step: 'social-picture',
     role: 'media-generation', planId, checklist: files },
     () => m.runFalOp({ ...c, planId }, op));
   if (got.ok === false) throw new Error(got.message);
@@ -120,7 +124,8 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     const { orderAsk } = await import('./order-context.mjs');
     // the seat is given the order context first when the order is named
     const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
-    const ask = d.ask ?? ((c) => withUsage({ job, step: `social-picture-${
+    const ask = d.ask ?? ((c) => withUsage({ actions: ACTIONS,
+      job, step: `social-picture-${
       c.step}`, role: 'media-generation', service: 'social-content' },
       () => seat(c)));
     const shot = (plan, stage, planId) => {
@@ -131,7 +136,8 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       return (d.render ?? render)({ prompt: plan, stage, ratio, job, dir,
         planId, people: d.people });
     };
-    const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
+    const r = await generateWith({ actions: ACTIONS,
+      id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
       planCheck: d.planCheck,
       task: 'Write the full prompt of one picture for this art direction. '
@@ -164,7 +170,8 @@ async function peoplePicture({ prompt, ratio, job, dir, model =
       const { orderAsk } = await import('./order-context.mjs');
       const { withUsage } = await import('./usage.mjs');
       const seat = orderAsk(claudeAsk, order);
-      ask = (c) => withUsage({ job, step: `social-picture-${c.step}`,
+      ask = (c) => withUsage({ actions: ACTIONS,
+        job, step: `social-picture-${c.step}`,
         role: 'media-generation', service: 'social-content' },
       () => seat(c));
     }

@@ -8,12 +8,16 @@ import { compareBuild } from './build-match-compare.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ['judge:page-layout'];
+
 /** `deps`: { read, write, ask, capture }. */
 export async function buildMatchCommand(file, opts, deps) {
   const order = deps.read(file);
   const ask = deps.ask ?? (async (a) => {
     const { claudeAsk } = await import('./claude-ask.mjs');
-    return withUsage({ job: opts['job-number'], step: 'build-match',
+    return withUsage({ actions: ACTIONS,
+      job: opts['job-number'], step: 'build-match',
       role: 'creative-director', service: 'website',
       root: process.env.MF_JOBS_ROOT, spend: order.spend },
     () => claudeAsk(a));
