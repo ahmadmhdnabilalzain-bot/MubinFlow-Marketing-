@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// usage: node --import tsx tools/scope-alert-run.mjs
+// usage: node --import tsx tools/scope-alert-run.mjs [unreadable]
 // Live: the real worker process over a local PostgreSQL, on stand-in
 // ports and a stand-in model command, with made-up records under the one
 // client the gate file lets walk today: a budget and no scope. Proves
 // that nothing is placed in the queue, and that the team and the client
 // are told once each. The wait is the real one (30 minutes).
-// Output: docs/verification/scope-alert.txt.
+// `unreadable`: the content choice is left out instead, so the client's
+// records cannot be read and it is never walked.
+// Output: docs/verification/scope-alert.txt or unreadable-alert.txt.
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +16,14 @@ import * as w from './lib/host-smoke-world.mjs';
 // while the build runs, only the client the gate file names is walked (4cg)
 const C = JSON.parse(fs.readFileSync(path.join(w.REPO, 'org/gate.json'),
   'utf8')).ownerSiteClient;
-const OUT = path.join(w.REPO, 'docs/verification/scope-alert.txt');
+const MODE = process.argv[2] === 'unreadable'
+  ? { id: 'unreadable', tries: 'stuck-read', out: 'unreadable-alert.txt',
+    title: 'UNREADABLE CLIENT', omit: ['content-choice'],
+    seen: 'the worker\'s own service could not read the client' }
+  : { id: 'no-scope', tries: 'stuck-walk', out: 'scope-alert.txt',
+    title: 'NO SCOPE', omit: [],
+    seen: 'the worker\'s own service walked the client and held the walk' };
+const OUT = path.join(w.REPO, 'docs/verification', MODE.out);
 const lines = [], failed = [];
 const say = (s) => { lines.push(s); console.log(s); };
 const check = (ok, what) => {
@@ -28,13 +37,12 @@ const host = (args, env) => execFileSync(process.execPath,
 async function watch(db, t0) {
   const count = (q) => Number(db.sql(`select count(*) from ${q}`));
   const alerts = () => count('host_kv where area = \'alerts\' and value '
-    + 'like \'%work-stopped:no-scope%\'');
+    + `like '%work-stopped:${MODE.id}%'`);
   const told = () => count('host_kv where area = \'svc/client-message\' '
-    + 'and key like \'%stopped/no-scope%\'');
+    + `and key like '%stopped/${MODE.id}%'`);
   const min = () => Math.round((Date.now() - t0) / 60_000);
   check(await w.until(() => count('host_kv where area = '
-    + '\'svc/stuck-walk\'') > 0, 3 * 60_000),
-  'the worker\'s own service walked the client and held the walk');
+    + `'svc/${MODE.tries}'`) > 0, 3 * 60_000), MODE.seen);
   await w.pause(5 * 60_000);
   check(alerts() === 0 && told() === 0, `after ${min()} minutes nobody `
     + 'is told yet: a set-up under way is given its time');
@@ -46,15 +54,15 @@ async function watch(db, t0) {
   check(count('queue_units where kind = \'agent-run\'') === 0,
     'no agent run was placed in the queue');
   say(`  alert: ${JSON.parse(db.sql('select value from host_kv where '
-    + 'area = \'alerts\' and value like \'%no-scope%\'')).message}`);
+    + `area = 'alerts' and value like '%:${MODE.id}:%'`)).message}`);
   say(`  client reads: ${JSON.parse(db.sql('select value from host_kv '
-    + 'where area = \'svc/client-message\' and key like '
-    + '\'%no-scope%\'')).en}`);
+    + `where area = 'svc/client-message' and key like '%${MODE.id}%'`))
+    .en}`);
 }
 
 async function main() {
   const base = w.tempBase();
-  say(`NO SCOPE, ${new Date().toISOString().slice(0, 10)}: the worker `
+  say(`${MODE.title}, ${new Date().toISOString().slice(0, 10)}: the worker `
     + 'process as deployed, made-up records, no key, no paid call.');
   const db = await w.startPostgres(base);
   const config = path.join(base, 'host.json');
@@ -67,7 +75,7 @@ async function main() {
   let child;
   try {
     host(['src/cli.ts', 'migrate'], env);
-    host(['scripts/scope-alert-seed.ts', C], env);
+    host(['scripts/scope-alert-seed.ts', C, ...MODE.omit], env);
     const log = fs.openSync(path.join(base, 'worker.log'), 'a');
     child = spawn(process.execPath, ['--import', 'tsx', 'src/cli.ts',
       'worker'], { cwd: path.join(w.REPO, 'packages/host-prod'), env,

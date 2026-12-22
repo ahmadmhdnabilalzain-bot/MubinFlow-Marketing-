@@ -1,5 +1,6 @@
 // Seeds the made-up client of the no-scope run (tools/scope-alert-run.mjs):
-// a budget, a content choice and a profile, and no scope stored.
+// a budget, a content choice and a profile, and no scope stored. A second
+// argument names a record to leave out.
 // Needs MARKETING_HOST_CONFIG and DATABASE_URL; migrations have run.
 import { readFileSync } from "node:fs";
 import { marketingFixture } from "@payroll/marketing/marketing";
@@ -19,6 +20,7 @@ must(await h.operator.costTable({ userId: "u-op", name: "Op",
 for (const [col, name] of [["period-budget", "period-budget"],
   ["profile", "client-profile"], ["content-choice", "content-choice"],
   ["settings", "client-settings"], ["switch", "switch"]] as const) {
+  if (col === process.argv[3]) continue;
   must(await h.ports.store.create(client, col,
     { ...marketingFixture(name), client } as never));
 }

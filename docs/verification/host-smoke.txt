@@ -15,7 +15,8 @@ PASS order smoke-b waits: no step made
 PASS the team has an alert naming languagetool
 PASS its client is told it waits, never that work has started
 PASS the host started LanguageTool again
-PASS order smoke-b took its step 54 s after LanguageTool answered again
+PASS order smoke-b was taken up 50 s after LanguageTool answered again
+PASS order smoke-b took its step 51 s after LanguageTool answered again
 
 3. A second host over the same database and orders
 PASS host-b: health answers ok
@@ -24,12 +25,12 @@ PASS the second host uses the LanguageTool already running
 PASS order smoke-c took its step
 PASS its records are filed once each
 PASS smoke-c made 5 model calls, as one order on one host did (5): no step ran twice
-PASS each clock slot has one owner; 1 runner(s) took slots
+PASS each clock slot has one owner; 2 runner(s) took slots
   host-b stopped: {"code":0,"signal":null}
 
 4. SIGTERM during a running step, then a restart
 PASS a step of order smoke-d is running (model call in flight)
-PASS the host ended 49 s after SIGTERM: {"code":0,"signal":null}
+PASS the host ended 48 s after SIGTERM: {"code":0,"signal":null}
 PASS the running step was finished and filed before the end
 PASS no process left behind (0)
 PASS host-a-again: health answers ok
@@ -38,4 +39,5 @@ PASS work that came while the host was down (smoke-e) is taken up
 PASS the finished step of smoke-d was not made again
 PASS an idle host ends on SIGTERM
 PASS no step of any host failed (0 error lines)
+kept: /tmp/host-smoke-YIBwsy
 RESULT: all checks passed

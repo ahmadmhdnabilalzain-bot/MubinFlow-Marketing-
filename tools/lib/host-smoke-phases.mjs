@@ -122,10 +122,14 @@ async function toolBack(c) {
   c.check(await w.until(answers, 2 * MIN, 500) && c.a.text()
     .includes('starting again'), 'the host started LanguageTool again');
   const t0 = Date.now();
+  const since = () => Math.round((Date.now() - t0) / 1000);
+  // taken up: its first model call, within one tick of the runner
+  const up = await w.until(() => calls(c.env, 'smoke-b') > 0, 3 * MIN, 500);
+  const s = since();
+  c.check(up && s <= 75, `order smoke-b was taken up ${s} s after `
+    + 'LanguageTool answered again');
   const got = await w.until(() => stood(c.files['smoke-b']), 3 * MIN);
-  const s = Math.round((Date.now() - t0) / 1000);
-  // one minute to take it up, then the step itself
-  c.check(got && s <= 100, `order smoke-b took its step ${s} s after `
+  c.check(got, `order smoke-b took its step ${since()} s after `
     + 'LanguageTool answered again');
 }
 
