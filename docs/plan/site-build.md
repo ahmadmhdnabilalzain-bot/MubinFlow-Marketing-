@@ -39,7 +39,8 @@ Pure CSS in `tools/lib/site-build/`; no script but the Start count.
   leaves its place and grows into the first scene; the words ride the
   same travel above it, so they never cross. Each next screen comes in
   front, opaque; the one behind darkens and loses its reflection.
-- Then the copy's sections and a closing with both actions.
+- Then the company block (answer paragraph, a line per product), the
+  copy's other sections and a closing with both actions.
 - Reduced motion, older browsers, narrow windows: a plain sequence.
 - A product name breaks only after its dash (`names.mjs`).
 - `--edge` (base.css) is the one left and right edge of every page.
@@ -49,6 +50,7 @@ Pure CSS in `tools/lib/site-build/`; no script but the Start count.
 `pages/`, picked by `kind.mjs`.
 - Product: its own opening, then one scene per section of the copy. With
   several screens the words span the width and the screens share it.
+  Its questions follow, open on demand and marked up as FAQPage.
 - Contact: every word from `contactForm`; without it the build refuses.
 - About: the Vision is worded as an aim.
 - Privacy, Terms: the filed text, with a contents list. A cut in
@@ -59,13 +61,17 @@ Pure CSS in `tools/lib/site-build/`; no script but the Start count.
 In both languages: the same `## ` sections; a 40 to 60 word paragraph
 under the first heading and each `## `; Arabic with its own `# ` line.
 
+The concept's own words, each named when missing (`text-keys.mjs`):
+`home.about`, `home.products[].line`, `home.closing.heading`, each product
+page's `faq` (3 or 4), `languageSwitch`, `contactForm.product`.
+
 ## The paid step (one command)
 `node --import tsx tools/site-build-run.mjs <order.json>` lists what
 holds the run and spends nothing; `--go` builds through the flow's port.
-- Inputs: order at `website-build`; website-brief and website-copy
-  signed; picked concept; screens and wordmark filed; `SITE_APP_URL`,
-  `SITE_FORM_INBOX`; Claude access. `origin` and `socialLinks` are noted
-  if missing, not held.
+- Inputs: order at `website-build`; website-brief, website-copy and
+  arabic-brand-sheet approved by the client; picked concept; screens and
+  wordmark filed; `SITE_APP_URL`, `SITE_FORM_INBOX`; Claude access.
+  `origin` and `socialLinks` are noted if missing, not held.
 - Holds: a missing input, the order's pay, read-back and question holds,
   and the review hold (4ua), under which no site can be filed.
 - Calls on composed pages: system, home page, one design pass, plus one
