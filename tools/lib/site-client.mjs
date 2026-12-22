@@ -26,7 +26,9 @@ export function contentOf(artifact, body) {
     return { text: text.replace(/^( *)Gloss:/gm, '$1Meaning:')
       .replace(/^( *Not (?:Given|Known): )Not (?:given|known): /gm, '$1') };
   }
-  const screen = body.firstScreen ? [screenPage(body.firstScreen)] : [];
+  const screen = [
+    ...(body.firstScreen ? [screenPage(body.firstScreen)] : []),
+    ...(body.turns ? [turnsPage(body.turns)] : [])];
   return { pages: [...screen, ...(body.pages ?? []).map((p) => ({
     path: p.path, heading: p.heading, english: p.english,
     arabic: p.arabic }))] };
@@ -38,6 +40,13 @@ function screenPage(s) {
     s.liveMark, s.demoLabel, ...s.menu];
   const text = (lang) => lines.map((l) => l[lang]).join('\n');
   return { path: 'first-screen', heading: 'First screen', english: text('en'),
+    arabic: text('ar') };
+}
+
+/** The lines under the screens of each product's scroll turn. */
+function turnsPage(turns) {
+  const text = (lang) => turns.map((t) => t.line[lang]).join('\n');
+  return { path: 'screen-tour', heading: 'Screen tour', english: text('en'),
     arabic: text('ar') };
 }
 

@@ -28,6 +28,8 @@ pass" is a decline.
   effects, animation). Name the rival piece and the type compared for
   each; equal fails, and a type with no comparison fails. Where the
   comparison cannot be made, decline and ask for the reference set.
+  A website copy that carries a general outlook row meets this by that
+  row: no company is named or followed (4yj, 4yk).
 - [ ] Text contrast meets the guidelines' computed ratios.
 - [ ] Brand assets used per the guidelines.
 - [ ] The case for attention passes, field by field, and the
@@ -38,7 +40,8 @@ pass" is a decline.
   part: the hook as written, or the first frame. A field that repeats
   another, a bare "none", a finding that points nowhere, a claim in a
   hook with no proof, a generality: each fails, and a failed field
-  leaves one choice, decline.
+  leaves one choice, decline. A website copy carries its case in the
+  document, taken from the signed concept, and needs no `caseOf`.
 - [ ] The hook's promise is kept by the piece. No invented fact,
   figure, scarcity or testimonial; regulated wording as the rules
   have it; nothing promises reach or a trend.

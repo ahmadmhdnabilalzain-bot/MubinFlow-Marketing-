@@ -55,3 +55,6 @@ test('the client reads the first screen before approving it', () => {
     assert.ok(first.arabic.includes(line.ar), line.ar);
   }
 });
+
+hole('a turn line changed after writing', (_s, b) => {
+  b.turns[0].line.ar = 'سنرد خلال يوم واحد'; }, /turns: 1: ar/);

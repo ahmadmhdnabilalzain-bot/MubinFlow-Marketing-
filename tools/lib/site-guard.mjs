@@ -11,7 +11,7 @@ import { copyDocFaults } from './site-page-checks.mjs';
 import { planFaults } from './site-plan-checks.mjs';
 import { eventNames } from './site-plan-rules.mjs';
 import { sheetFaults } from './site-sheet-checks.mjs';
-import { screenFaults } from './site-screen-checks.mjs';
+import { screenFaults, turnFaults } from './site-screen-checks.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { legalOf } from './site-legal.mjs';
 import { privacyFaults } from './site-privacy.mjs';
@@ -142,7 +142,7 @@ function signedFaults(order, artifact, body, document) {
   const f = factsOf(order);
   if (artifact === 'website-copy') {
     return [...copyDocFaults(f, body),
-      ...screenFaults(f, conceptOf(order), body)];
+      ...screenFaults(f, conceptOf(order), body), ...turnFaults(f, body)];
   }
   return artifact === 'website-brief' ? rowFaults(body, f)
     : [...eventFaults(body, f), ...planFaults(document, f)];
