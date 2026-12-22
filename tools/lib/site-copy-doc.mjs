@@ -243,7 +243,9 @@ export async function websiteCopy(order, given, ctx) {
   const byName = new Map(done.map((d) => [d.value.name, d.value]));
   const pages = wanted.map((p) => (LEGAL.test(p)
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
-  const screen = await firstScreen(ctx, f, concept);
+  const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
+    ?? '')?.[1];
+  const screen = await firstScreen(ctx, f, concept, h1);
   const body = { brief: await briefOf(ctx, f), pages,
     ...(screen ? { firstScreen: screen } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:

@@ -13,7 +13,7 @@ import { MarketingWebsiteCopyBody } from
 const ORDER = 'jobs/mubinflow-ae-site/order.json';
 const concept = () => conceptOf(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
 const facts = { live: [], notLive: [] };
-const AR = 'حدّثنا عن نشاطك';
+const AR = 'نرحب بكم';
 
 /** A seat and a gate that answer every line, keeping the names. */
 function ctxOf(change = (l) => l) {
