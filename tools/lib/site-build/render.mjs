@@ -6,6 +6,7 @@ import { arabicCss } from './arabic-css.mjs';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { autoBlock, BLOCKS, blockCss } from './blocks/index.mjs';
+import { picturesOf } from './blocks/shots.mjs';
 import { kindOf } from './pages/kind.mjs';
 import { indexFooter } from './blocks/footer.mjs';
 import { formSection } from './form.mjs';
@@ -165,7 +166,9 @@ function body(page, lang, plan, ctx) {
     // a screen already shown leaves its slot empty
     parts.push(section(nodes, { layout, html: s.html, screen: shot,
       acts: own, accent: ctx.theme.accent, n: i + 1, flip, lang,
-      filed: ctx.filed, direction: ctx.direction, forms: ctx.forms,
+      filed: ctx.filed, direction: ctx.direction,
+      pics: picturesOf(layout, page.doc.en.sections[i], { screen: shot,
+        filed: ctx.filed }, ctx.screens),
       model: ctx.model }));
     if (layout === 'showcase') flip = !flip;
   });

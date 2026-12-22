@@ -3,7 +3,7 @@
 import { esc } from '../html.mjs';
 import { many, opens, text } from './schema.mjs';
 import { head, listOf, opening } from './parts.mjs';
-import { formAt, pic } from './parts-media.mjs';
+import { picAt, pic } from './parts-media.mjs';
 
 const cellsOf = (line) => line.split('|').map((c) => c.trim());
 
@@ -24,7 +24,8 @@ export default {
     return rows.every((r) => r.length === columns.length && r.every(Boolean))
       ? { title: o.title, intro: o.intro, columns, rows } : null;
   },
-  forms: true,
+  shots: (d) => [{ name: d.title,
+    say: d.rows.map((r) => r[0]).join('; ') }],
   html(d, p) {
     const th = d.columns.map((c) => `<th role="columnheader" scope="col">${
       esc(c)}</th>`);
@@ -33,7 +34,7 @@ export default {
         + `role="cell" data-h="${esc(d.columns[i + 1])}">${esc(c)}</td>`)
         .join('\n')}\n</tr>`);
     return `${head(d)}\n<div class="bk-vs" style="--cols:${
-      d.columns.length}">\n${pic(formAt(p, 0), 'bk-shot')
+      d.columns.length}">\n${pic(picAt(p, 0), 'bk-shot')
     }<table class="bk-table" role="table">\n<thead role="rowgroup">\n<tr `
       + `role="row">${th.join('')}</tr>\n</thead>\n<tbody role="rowgroup">`
       + `\n${rows.join('\n')}\n</tbody>\n</table>\n</div>`;

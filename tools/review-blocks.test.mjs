@@ -9,7 +9,7 @@ import { filedOf } from './lib/site-build/blocks/filed.mjs';
 import { section } from './lib/site-build/layouts.mjs';
 import { parseCopy } from './lib/site-build/copy-parse.mjs';
 import { rootUrls } from './lib/site-build/compose.mjs';
-import { installFonts } from './lib/site-fonts.mjs';
+import { DISPLAY, installFonts } from './lib/site-fonts.mjs';
 import { listed } from './lib/site-build/pages/product.mjs';
 import { englishTask } from './lib/site-copy-page.mjs';
 import { fontFaults } from './lib/site-qa-files.mjs';
@@ -81,16 +81,58 @@ test('a repair still knows what the order has filed', () => {
   assert.match(src, /planFaults\(j, page, c\.screenIds, c\.filed\)/);
 });
 
-test('the font gate takes a direction\'s display pair, and no other', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fonts-'));
-  const { css: faces } = installFonts(dir, true, 'cinematic');
-  const page = (more) => fs.writeFileSync(path.join(dir, 'index.html'),
-    `<style>${faces.join('')}${more}</style>`);
-  page(':root{--mf-display:MfDisplay,MfDisplayAr,Inter,sans-serif}');
-  assert.deepEqual(fontFaults(dir, ['index.html']), []);
-  page('@font-face{font-family:Other;src:url(/fonts/x.woff2)}');
-  assert.match(fontFaults(dir, ['index.html']).join(), /family "other"/);
-  assert.ok(fs.existsSync(path.join(dir, 'fonts/OFL-Bricolage-Grotesque.txt')));
+// What the font gate allows now, in full: the text pair as before
+// (Inter, IBM Plex Sans Arabic, three weights), plus at most one heading
+// pair, both faces from one direction's filed list, byte for byte.
+test('the font gate takes one filed heading pair and nothing else', () => {
+  const built = (direction, arabic) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fonts-'));
+    const faces = installFonts(dir, arabic, direction).css;
+    return { dir, faces, run: (css) => {
+      fs.writeFileSync(path.join(dir, 'index.html'), `<style>${css}`
+        + ':root{--mf-display:MfDisplay,MfDisplayAr,Inter,sans-serif}'
+        + '</style>');
+      return fontFaults(dir, ['index.html']).join();
+    } };
+  };
+  for (const d of ['editorial', 'cinematic']) {
+    for (const arabic of [true, false]) {
+      const s = built(d, arabic);
+      assert.equal(s.run(s.faces.join('')), '', `${d} ${arabic}`);
+    }
+  }
+  const { dir, faces, run } = built('cinematic', true);
+  const all = faces.join('');
+  const head = faces.filter((f) => f.includes('MfDisplay'));
+  const bad = /not one filed pair/;
+  // a second heading pair, or one face of each direction
+  const other = installFonts(dir, true, 'editorial').css
+    .filter((f) => f.includes('MfDisplay'));
+  assert.match(run(all + other.join('')), bad);
+  assert.match(run(all.replace(head[0], other[0])), bad);
+  // another weight, a wider range, a file that is not the filed one
+  assert.match(run(all.replace(head[0], head[0].replace(':700', ':800'))),
+    bad);
+  assert.match(run(all.replace(head[0], head[0]
+    .replace(/unicode-range:[^}]*/, 'unicode-range:U+0-10FFFF'))), bad);
+  const file = /url\((\/fonts\/bricolage[^)]*)\)/.exec(all)[1];
+  fs.appendFileSync(path.join(dir, file), 'x');
+  assert.match(run(all), bad);
+  // the text pair's limits are what they were
+  const extra = (f) => `${all}@font-face{font-family:${f};font-weight:700;`
+    + 'src:url(/fonts/x.woff2)}';
+  assert.match(run(extra('Other')), /family "other"/);
+  assert.match(run(extra('Inter')), /4 weights/);
+  // the heading names are nothing without a filed face behind them
+  assert.match(run('h1{font-family:MfDisplay}'), /names "mfdisplay"/);
+});
+
+test('each heading face is no larger than the filed subsets', () => {
+  for (const [, file] of Object.values(DISPLAY).flat()) {
+    const size = fs.statSync(new URL(`./lib/site-fonts/${file}.woff2`,
+      import.meta.url)).size;
+    assert.ok(size < 60_000, `${file}: ${size}`);
+  }
 });
 
 test('a mounted block\'s files are named from the root', () => {

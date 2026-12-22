@@ -32,12 +32,40 @@ const FACES = [
 export const DISPLAY = {
   editorial: [['MfDisplay', 'fraunces-latin-600', 600, 'Fraunces'],
     ['MfDisplayAr', 'amiri-arabic-700', 700, 'Amiri']],
-  cinematic: [['MfDisplay', 'bricolage', '200 800', 'Bricolage-Grotesque'],
-    ['MfDisplayAr', 'kufi-arabic', '100 900', 'Noto-Kufi-Arabic']],
+  cinematic: [['MfDisplay', 'bricolage-latin-700', 700,
+    'Bricolage-Grotesque'], ['MfDisplayAr', 'kufi-arabic-700', 700,
+    'Noto-Kufi-Arabic']],
 };
 
 const hashOf = (b) => crypto.createHash('sha256').update(b).digest('hex')
   .slice(0, 8);
+const rangeOf = (family) => FACES[family === 'MfDisplay' ? 0 : 1].range;
+const filedName = (file) => `${file}.${hashOf(fs.readFileSync(path.join(SRC,
+  `${file}.woff2`)))}.woff2`;
+
+/** The display families a page may name. */
+export const DISPLAY_NAMES = ['mfdisplay', 'mfdisplayar'];
+
+/** Why a page's display faces are not one direction's filed pair; [] when
+ * they are. `faces`: [{ family, weight, src, range }] of the display
+ * families a page declares; `dir`: the site's folder. A face must be the
+ * filed file byte for byte (so its subset and size are the filed ones),
+ * at the filed weight and range. */
+export function displayFaults(faces, dir) {
+  const fits = (pair) => faces.every((f) => {
+    const row = pair.find(([name]) => name.toLowerCase() === f.family);
+    if (!row) return false;
+    const [name, file, weight] = row;
+    const at = path.join(dir, f.src ?? '');
+    return f.src === `/${FONT_DIR}/${filedName(file)}`
+      && f.weight === String(weight) && f.range === rangeOf(name)
+      && fs.existsSync(at) && `${file}.${hashOf(fs.readFileSync(at))
+      }.woff2` === filedName(file);
+  });
+  const once = new Set(faces.map((f) => f.family)).size === faces.length;
+  return !faces.length || (once && Object.values(DISPLAY).some(fits)) ? []
+    : ['fonts: the heading faces are not one filed pair of a direction'];
+}
 
 /** Copies the fonts into dir/fonts under hashed names; returns the
  * @font-face CSS (one rule a line) and the files to preload. Latin
@@ -68,7 +96,7 @@ export function installFonts(dir, arabic = false, direction = null) {
     const buf = fs.readFileSync(path.join(SRC, `${file}.woff2`));
     const name = `${file}.${hashOf(buf)}.woff2`;
     fs.writeFileSync(path.join(to, name), buf);
-    const range = FACES[family === 'MfDisplay' ? 0 : 1].range;
+    const range = rangeOf(family);
     css.push(`@font-face{font-family:${family};font-weight:${weight};`
       + `font-display:swap;src:url(/${FONT_DIR}/${name}) format("woff2");`
       + `unicode-range:${range}}`);

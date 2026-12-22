@@ -68,10 +68,6 @@ export function blockCss(ids, theme, footer, direction = 'precision') {
     css('common'), ...used.map(css), ...type, ...comp].join('\n');
 }
 
-/** How many material pictures a page's blocks draw on. */
-export const formsFor = (ids) => (ids.some((id) => BLOCKS[id]?.forms)
-  ? 6 : 0);
-
 /** The rules a page plan is told, one line per block it may use. */
 export const blockGuide = (ids) => [...new Set(ids)].filter((id) => BLOCKS[id])
   .map((id) => `- ${id}: use when ${BLOCKS[id].when}; not when ${

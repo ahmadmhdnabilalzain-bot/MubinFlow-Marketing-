@@ -72,7 +72,7 @@ const plain = (nodes) => `<div class="words">${of(nodes, 'p', 'h3')
   .map((n) => tagOf(n)).join('\n')}\n${list(nodes)}</div>`;
 
 /** One section. `p`: { layout, html, screen, acts, accent, flip, n, lang,
- * filed, direction, forms }. */
+ * filed, direction, pics }. */
 export function section(nodes, p) {
   if (BLOCKS[p.layout]) {
     // words the block cannot hold are set as prose, never dropped

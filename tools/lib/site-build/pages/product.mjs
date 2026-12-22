@@ -3,6 +3,7 @@
 // website-copy's own.
 import { esc } from '../html.mjs';
 import { autoBlock, blockFits, blockSection } from '../blocks/index.mjs';
+import { picturesOf } from '../blocks/shots.mjs';
 import { clickEvent } from './clicks.mjs';
 import { APP_PENDING } from './needs.mjs';
 import { appWindow, desk, DESK, label, name } from './opening.mjs';
@@ -30,7 +31,8 @@ function action(call, lang, href, event) {
 export function listed(nodes, english, { i, lang, ctx }) {
   const id = autoBlock(english);
   return id && blockFits(id, nodes, {}) ? blockSection(id, nodes, {
-    n: i + 1, lang, direction: ctx.direction, forms: ctx.forms }) : null;
+    n: i + 1, lang, direction: ctx.direction,
+    pics: picturesOf(id, english, {}, ctx.screens) }) : null;
 }
 
 function scene({ nodes, ids, i, p, lang, ctx }) {

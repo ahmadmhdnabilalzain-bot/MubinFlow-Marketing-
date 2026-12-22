@@ -3,7 +3,7 @@
 import { esc } from '../html.mjs';
 import { many, opens, shape, text } from './schema.mjs';
 import { head, listOf, opening } from './parts.mjs';
-import { formAt, pic } from './parts-media.mjs';
+import { picAt, pic } from './parts-media.mjs';
 
 /** "Name: what happens" as the two parts; else the whole line. */
 export function titled(line) {
@@ -24,10 +24,10 @@ export default {
     return list?.length >= 3 && !list.some((t) => t.includes('|'))
       ? { title: o.title, intro: o.intro, steps: list.map(titled) } : null;
   },
-  forms: true,
+  shots: (d) => d.steps.map((s) => ({ name: s.name ?? s.say, say: s.say })),
   html(d, p) {
     const steps = d.steps.map((s, i) => `<li style="--i:${i}">\n<i `
-      + `aria-hidden="true"></i>\n${pic(formAt(p, i + 2))}<div class=`
+      + `aria-hidden="true"></i>\n${pic(picAt(p, i))}<div class=`
       + `"bk-say">\n${s.name ? `<h3>${esc(s.name)}</h3>\n` : ''}<p>${
         esc(s.say)}</p>\n</div>\n</li>`);
     return `${head(d)}\n<ol class="bk-line" style="--n:${

@@ -5,7 +5,7 @@
 // SF fonts only through the system stack. Reads files only: no browser.
 import fs from 'node:fs';
 import path from 'node:path';
-import { SHORT } from './site-fonts.mjs';
+import { DISPLAY_NAMES, displayFaults, SHORT } from './site-fonts.mjs';
 
 export const FAMILIES = ['inter', 'ibm plex sans arabic'];
 const SYSTEM = ['-apple-system', 'system-ui', 'blinkmacsystemfont',
@@ -93,8 +93,6 @@ export function iconFaults(dir, pages) {
   return out;
 }
 
-const SHOWN = ['mfdisplay', 'mfdisplayar'];
-
 /** Font faults: WOFF2 self-hosted, two families, three weights. */
 export function fontFaults(dir, pages) {
   const out = [];
@@ -103,15 +101,22 @@ export function fontFaults(dir, pages) {
   const fams = new Set(), weights = new Set();
   for (const p of pages) {
     const c = css(read(path.join(dir, p)));
+    const shown = [];
     for (const m of c.matchAll(/@font-face\s*\{([^}]*)\}/g)) {
       const fam = /font-family\s*:\s*["']?([^;"']+)/.exec(m[1])?.[1].trim();
       const w = /font-weight\s*:\s*(\d+)/.exec(m[1])?.[1];
       const src = /url\(([^)]+)\)/.exec(m[1])?.[1].replace(/["']/g, '');
       const name = fam?.replace(/\s+/g, ' ').toLowerCase();
-      // the design direction's display pair is headings only (4xp: where
-      // a font limit would lower the look, the look wins)
-      if (!SHOWN.includes(name)) fams.add(name);
-      if (w && !SHOWN.includes(name)) weights.add(w);
+      // the design direction's heading pair is checked on its own
+      // (displayFaults); every other face is counted as before
+      if (DISPLAY_NAMES.includes(name)) {
+        shown.push({ family: name, src, weight: /font-weight\s*:\s*([^;]+)/
+          .exec(m[1])?.[1].trim(), range: /unicode-range\s*:\s*([^;]+)/
+          .exec(m[1])?.[1].replace(/\s+/g, '') });
+      } else {
+        fams.add(name);
+        if (w) weights.add(w);
+      }
       if (!src || !/^\/fonts\/[^/]+\.woff2$/.test(src)
         || !fs.existsSync(path.join(dir, src))) out.push(`fonts: ${p} `
         + `loads ${src ?? 'nothing'}; fonts are WOFF2 files in /fonts`);
@@ -128,11 +133,12 @@ export function fontFaults(dir, pages) {
         if (SF.test(n)) out.push(`fonts: ${p} names "${n}"; SF fonts are `
           + 'reached only through -apple-system and system-ui');
         else if (n && !FAMILIES.includes(n) && !SYSTEM.includes(n)
-          && !SHOWN.includes(n)
+          && !(shown.length && DISPLAY_NAMES.includes(n))
           && !n.startsWith('var(')) out.push(`fonts: ${p} names "${n}", `
           + 'which the site does not ship');
       }
     }
+    out.push(...displayFaults(shown, dir));
   }
   fams.delete(undefined);
   for (const f of fams) if (!FAMILIES.includes(f)) out.push(`fonts: `

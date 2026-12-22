@@ -3,7 +3,7 @@
 import { esc } from '../html.mjs';
 import { many, opens, shape, text } from './schema.mjs';
 import { chapters, head, img, opening, paras } from './parts.mjs';
-import { formAt, pic } from './parts-media.mjs';
+import { picAt, pic } from './parts-media.mjs';
 
 const stage = (d, p) => (p.screen ? '<div class="bk-pin">\n<div class='
   + `"bk-slab">${img(p.screen, d.title)}</div>\n<div class="bk-bar" `
@@ -25,11 +25,13 @@ export default {
     return list?.length >= 3 && !list.some((c) => /[?؟]$/.test(c.title))
       ? { title: o.title, intro: o.intro, chapters: list } : null;
   },
-  forms: true,
+  // a story with a screen is pictured by that screen
+  shots: (d, given) => (given.screen ? [] : d.chapters
+    .map((c) => ({ name: c.title, say: c.text.join(' ') }))),
   html(d, p) {
-    // with no screen each chapter carries its own material picture
+    // with no screen each chapter may carry its own picture
     const list = d.chapters.map((c, i) => `<li style="--i:${i}">\n${
-      p.screen ? '' : pic(formAt(p, i))}<div class="bk-say">\n<h3>${
+      p.screen ? '' : pic(picAt(p, i))}<div class="bk-say">\n<h3>${
       esc(c.title)}</h3>\n${paras(c.text)}\n</div>\n</li>`);
     return `${head(d)}\n<div class="bk-story${p.screen ? '' : ' bk-bare'
     }">\n${stage(d, p)}<ol class="bk-chapters">\n${list.join('\n')

@@ -4,7 +4,7 @@ import { esc } from '../html.mjs';
 import { many, opens, shape, text } from './schema.mjs';
 import { chapters, head, img, listOf, opening } from './parts.mjs';
 import { titled } from './timeline.mjs';
-import { formAt, pic } from './parts-media.mjs';
+import { picAt, pic } from './parts-media.mjs';
 
 const tilesOf = (body) => chapters(body)?.map((c) => ({ name: c.title,
   say: c.text.join(' ') })) ?? listOf(body)?.map(titled);
@@ -36,13 +36,13 @@ export default {
     return tiles?.length >= 4 && tiles.every((t) => t.name)
       ? { title: o.title, intro: o.intro, tiles } : null;
   },
-  forms: true,
+  shots: (d) => d.tiles,
   html(d, p) {
     const wide = spans(d.tiles.length);
     const tiles = d.tiles.map((t, i) => {
       // the lead carries the order's own screen when there is one
       const shot = !i && p.screen ? `<span class="bk-pic bk-own">${
-        img(p.screen, t.name)}</span>\n` : pic(formAt(p, i));
+        img(p.screen, t.name)}</span>\n` : pic(picAt(p, i));
       return `<li class="bk-t${i ? '' : ' bk-lead'}" style="--w:${wide[i]
       }">\n${shot}<div class="bk-say">\n<h3>${esc(t.name)}</h3>\n<p>${
         esc(t.say)}</p>\n</div>\n</li>`;

@@ -119,6 +119,15 @@ async function assetsOf(out, look) {
   }));
 }
 
+/** Pictures filed for tiles, by the file's stem: { stem: source file }. */
+const picturesIn = (out, tiles) => Promise.all(Object.entries(tiles)
+  .map(async ([stem, from]) => {
+    const to = `assets/${stem}.jpg`;
+    await sharp(from).resize({ width: 1200, withoutEnlargement: true })
+      .jpeg({ quality: 80 }).toFile(path.join(out, to));
+    return { file: path.join(out, to), to };
+  }));
+
 function modelIn(out, from) {
   const to = 'assets/product.glb';
   fs.copyFileSync(from, path.join(out, to));
@@ -127,7 +136,7 @@ function modelIn(out, from) {
 
 /** Builds into `dir`/site. `p`: { ids, look, plan, system, unfiled,
  * pages, harden, direction, model,
- * formSize }: `plan` is what the stand-in seat answers for the home
+ * tiles }: `plan` is what the stand-in seat answers for the home
  * page. */
 export async function buildBlocks(dir, p) {
   const look = LOOKS[p.look ?? 'sand'];
@@ -156,8 +165,8 @@ export async function buildBlocks(dir, p) {
   };
   const result = await buildSite({ order, concept: { palette: look.palette,
     screenIds: SCREEN_IDS }, files: [...await assetsOf(out, look),
+    ...await picturesIn(out, p.tiles ?? {}),
     ...(p.model ? [modelIn(out, p.model)] : [])], out, ask,
-  formSize: p.formSize ?? { w: 96, h: 72 },
   cache: workCache(path.join(dir, 'work')), board: [],
   harden: p.harden ? undefined : false,
   brand: look.brand, check: () => [], textCheck: () => [], qa: async () => [],

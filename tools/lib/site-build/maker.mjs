@@ -29,8 +29,7 @@ import { namesOf } from './names.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
 import { filedOf } from './blocks/filed.mjs';
 import { directionOf } from './blocks/direction.mjs';
-import { formsFor } from './blocks/index.mjs';
-import { materials } from './blocks/material.mjs';
+import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -183,17 +182,16 @@ export async function buildSite(d) {
   if (fallbacks.length) return { ok: false, code: 'failed', cost,
     faults: fallbacks.map((f) => `design refused: ${f}`) };
   const direction = directionOf(d.concept, design.systemJson);
-  const placed = plan.pages.flatMap((p) => placedOn(p, plans[p.key], base));
-  const forms = await materials(d.out, { theme, direction,
-    count: formsFor(placed), ...d.formSize });
+  const shots = shotList(placedSections(plan.pages, plans, base),
+    base.screens, audienceOf(brief));
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
-    direction, forms, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
+    direction, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
     // one signature scene per page: the staged first screen, when the
     // signed copy gives one, replaces the WebGL scene
     scene: base.first ? null : sceneOf(design.systemJson, theme),
     systemCss: design.systemJson.css ?? '',
     footer: design.systemJson.footer, plans } };
   const result = await gateRounds(state, plan, c, d, deps);
-  return { ...result, englishOnArabic: plan.languages.includes('ar')
+  return { ...result, shots, englishOnArabic: plan.languages.includes('ar')
     ? base.words.ar.english : [] };
 }

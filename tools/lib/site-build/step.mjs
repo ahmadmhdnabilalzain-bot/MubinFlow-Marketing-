@@ -17,6 +17,8 @@ import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
 
 const ROLE = 'web-developer';
+/** The pictures the built pages still ask for, beside the build. */
+export const SHOTS = 'shot-list.json';
 const list = (v) => (Array.isArray(v) ? v : []);
 const pictures = (order, artifact) => list(order.records)
   .findLast((r) => r.artifact === artifact)?.files
@@ -128,6 +130,8 @@ export async function siteStep(ctx, concept, deps, gates) {
       + `is not kept: ${r.faults.slice(0, 8).join('; ')}`,
     faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
   }
+  fs.writeFileSync(path.join(dirOf(ctx.file), SHOTS),
+    `${JSON.stringify(r.shots, null, 1)}\n`);
   return filed(ctx, deps, gates, { r, out, concept, started, brand });
 }
 

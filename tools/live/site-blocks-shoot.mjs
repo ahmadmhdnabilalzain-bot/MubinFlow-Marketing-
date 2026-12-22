@@ -45,7 +45,7 @@ const report = [];
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shoot-'));
 const built = await buildBlocks(dir, { look,
   ids: ids.filter((i) => i !== 'footer'), direction: dir3, harden: true,
-  formSize: { w: 720, h: 540 }, system: { footer: 'index' }, pages: true,
+   system: { footer: 'index' }, pages: true,
   ...JSON.parse(flag('--extra') ?? '{}') });
 if (!built.ok) throw new Error(JSON.stringify(built.faults));
 const server = await serve(built.out);
