@@ -1,28 +1,45 @@
-Length: about 20 seconds
+Length: about 22 seconds
 Voice: none
-Beat 1, the hook (4.6 seconds)
-What happens: A client's message lands at the end of your working day and asks about the morning drive.
-On-screen text: 17:40. Your client's car insurance ends tonight.
+Beat 1, the hook (4.1 seconds)
+What happens: Three separate tools hang apart over the manager's desk with nothing joining them, so a broker recognises the set-up at once.
+On-screen text: Your systems have never been introduced.
+On-screen text: Quote system: quotes
+On-screen text: CRM: clients
+On-screen text: ERP: money
+Beat 2, the tension (2.6 seconds)
+What happens: A client asks about a claim, and it is left to the manager to go and find the answer.
+On-screen text: You're the go-between.
 On-screen text: Client
-On-screen text: Is my car insured for tomorrow's school run?
-Beat 2, the tension (2.2 seconds)
-What happens: Your hand stops above your keys, because you need to know this before you reply.
-On-screen text: Did we send the renewal?
-Beat 3, the turn (4.9 seconds)
-What happens: The client's record answers at once: the renewal was flagged in November and the quote link went out in December.
-On-screen text: MubinFlow - Insurance Brokers flagged it early.
-On-screen text: Car renewal
-On-screen text: Flagged: 27 November
-On-screen text: Link sent: 14 December
-On-screen text: Cover ends: Tonight
-On-screen text: Example
-Beat 4, the payoff (4.1 seconds)
-What happens: Back in the same thread, you reply to the client with the link again, and the client starts to pay.
-On-screen text: One record. A clear answer.
+On-screen text: Any news on my claim?
+Beat 3, the turn (5.1 seconds)
+What happens: The three tools glide together into one system, and claims take their place beside quotes, policies and commissions.
+On-screen text: Now they're one.
+On-screen text: Quote system: quotes
+On-screen text: CRM: clients
+On-screen text: ERP: money
+On-screen text: MubinFlow - Insurance Brokers
+On-screen text: Quotes: Compared
+On-screen text: Policies: Linked
+On-screen text: Claims: Live
+On-screen text: Commissions: Reconciled
+Beat 4, the payoff (2.3 seconds)
+What happens: The same client thread returns, and the team replies with the claim's status from the client's record.
+On-screen text: Same question. One look.
 On-screen text: Client
-On-screen text: Yes. Renew tonight with this link.
-On-screen text: Paying now.
-Beat 5, the close (3.8 seconds)
-What happens: The screen settles to the dark ground, and the line stays with the MubinFlow - Insurance Brokers name.
-On-screen text: Client asked tonight. Your team started in November.
+On-screen text: It's under review.
+Beat 5, the payoff (2.3 seconds)
+What happens: The clock moves on to later that evening, when the same client thinks about the claim once more.
+On-screen text: Later, your client wonders again.
+On-screen text: 21:10
+On-screen text: Monday
+Beat 6, the payoff (2.6 seconds)
+What happens: Instead of sending another message, the client opens their own insurance app and sees the same claim under review.
+On-screen text: Their own app shows it.
+On-screen text: Your claim
+On-screen text: Filed
+On-screen text: Under review
+Beat 7, the close (3 seconds)
+What happens: The screen quietens to the name and product, answering the opening line with a calm wink.
+On-screen text: Finally introduced.
 On-screen text: (the brand's wordmark and name)
+On-screen text: Book a demo

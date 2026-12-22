@@ -1,0 +1,14 @@
+Planted case, run through the real creative director seat: cover ends
+tonight, the client asks about tomorrow, the reply says Yes.
+
+{
+ "ok": false,
+ "reasons": [
+  "The answer is untrue against the film's own dates. Cover ends tonight and the client asks about tomorrow's school run, so 'Yes.' is false until the policy is renewed. Reading that, a broker would see a promise of cover that does not exist yet. The honest answer is along the lines of: 'Not yet. Renew tonight with this link.' Show cover for tomorrow only after the renewal is paid and the new policy has arrived.",
+  "The product never enters as the turn. Nothing shows the brokerage's system doing anything: no renewal flagged, no quote prepared, no link sent by the team. Only a typed reply appears. Show one or two of the brief's steps on screen: the renewal is flagged, the quote is ready, and your team sends the quote link by WhatsApp.",
+  "The story works against the product. The brief says renewals are flagged early with quotes prepared, but the film opens with a client finding out on the last night, as if the brokerage missed it. Either open on the broker seeing the renewal flagged days ahead with the quote ready, or make clear that the quote was already prepared before tonight's question arrives.",
+  "It is hard to follow with no sound. Both messages are labelled 'Client', so the reply reads as the client answering their own question. Mark clearly which message is from the client and which is from the brokerage.",
+  "The payoff line 'A clear answer.' is filler and does not answer the hook, which is about cover ending tonight. The payoff should show that cover carrying on: the link sent, the renewal paid and the new policy received, in that order.",
+  "Another company could post this unchanged. Nothing on screen is specific to MubinFlow - Insurance Brokers or to how a brokerage works in it. Name the product at the turn and show the renewal record with its quote, using made-up demo data."
+ ]
+}

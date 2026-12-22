@@ -27,7 +27,8 @@ const MOTION = { story: { beats: [
     rows: [{ label: 'Status', value: 'Ready to send' }] }),
   say('payoff', 'Sent before closing.', { kind: 'chat', who: 'Client',
     messages: [{ side: 'them', text: 'Received, thank you.' }] }),
-  say('close', 'One team for it.', { kind: 'end' })] } };
+  say('close', 'One team for it.', { kind: 'end',
+    action: 'Book a demo' })] } };
 const FILM = { speaker: { look: 'A woman in her thirties in a plain abaya '
   + 'at an office desk', voice: { id: 'EXAVITQu4vr4xnSDxMaL',
   language: 'en' } }, shots: [

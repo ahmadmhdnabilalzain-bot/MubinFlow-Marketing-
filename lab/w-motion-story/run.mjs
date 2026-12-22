@@ -38,7 +38,12 @@ const DIRECTION = ' For the motion piece: the buyer is the owner or '
   + 'emergency and no drama: confident, a little wit. The `picture` is a '
   + 'brokerage office, the manager at the desk. Say insurance things by '
   + 'name (quotes, policies, claims, commissions), and only what the '
-  + 'facts say the product does.';
+  + 'facts say the product does. Five beats only: the three systems '
+  + 'apart; what that costs the manager (a pile: one search, files that '
+  + 'match it); the same three joining into "MubinFlow - Insurance '
+  + 'Brokers", one system and not a link between tools, each row a team '
+  + 'and what it works on; the app its individual customers get; the end. '
+  + 'No client question and no chat.';
 const directed = (b) => ({ ...b, goals: `${b.goals}.${DIRECTION}` });
 
 /** The real copywriter's draft: the loop's own first step. A lab order

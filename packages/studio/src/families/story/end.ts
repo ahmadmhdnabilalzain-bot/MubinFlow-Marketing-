@@ -19,7 +19,7 @@ function mark(ctx: Ctx, pr: Props): StudioNode {
   const body = pr.wordmark ? { key: 'img', tag: 'img' as const,
     src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
       pr.wordmark)}`, style: { position: 'absolute', left: x + 70,
-      top: 682, width: room(ctx) - 140, height: 210,
+      top: 660, width: room(ctx) - 140, height: 210,
       objectFit: 'contain' } }
     : line(ctx, 'name', pr.name.text, x, 590, room(ctx), { lang:
       pr.name.lang, size: 100, color: pr.ink, align: 'centre' });
@@ -34,7 +34,7 @@ function button(ctx: Ctx, pr: Props): StudioNode[] {
   const x = ctx.safe.left + 20;
   const w = room(ctx) - 40;
   const rows = lines(ctx, text, w - 90, { lang, size: 56 });
-  const h = Math.max(216, 90 + rows.length * 70);
+  const h = Math.max(190, 76 + rows.length * 70);
   const y = 1236 - h;
   const on = readable(pr.accent, pr.ground, pr.ink);
   const k = spring(ctx.frame, 24, 22);
@@ -52,12 +52,12 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const x = ctx.safe.left;
   const rule = 620 * arrive(ctx.frame, 14, 20);
   const product = pr.product ? lines(ctx, pr.product.text, room(ctx) - 80,
-    { lang: pr.product.lang, size: 58 }).map((r, i) => line(ctx, `p${i}`, r,
-    x + 40, 962 + i * 66, room(ctx) - 80, { lang: pr.product!.lang,
-      size: 58, color: muted(pr), align: 'centre' })) : [];
+    { lang: pr.product.lang, size: 52 }).map((r, i) => line(ctx, `p${i}`, r,
+    x + 40, 916 + i * 62, room(ctx) - 80, { lang: pr.product!.lang,
+      size: 52, color: muted(pr), align: 'centre' })) : [];
   const breathe = 1 + 0.035 * (ctx.frame / Math.max(1, ctx.length));
   return [layer(ctx, 'end', [mark(ctx, pr),
-    box('rule', 540 - rule / 2, 920, rule, 8, { borderRadius: 4,
+    box('rule', 540 - rule / 2, 888, rule, 8, { borderRadius: 4,
       background: pr.accent }),
     layer(ctx, 'product', product, { opacity: shown(ctx.frame, 20),
       transform: `translate(0px, ${(1 - arrive(ctx.frame, 20)) * 30}px)
