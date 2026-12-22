@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 02:04Z)
+## Current state (22 December, 02:22Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -97,7 +97,13 @@ docs/history/handover-archive.md (top).
   w-debt-a cf280757), W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
 - Joined since: w-cards-app (1d54230a6), w-suite-6 d530ea822, site docs
   5a815f294, 5130684bb.
-- website-copy next. Waits for: W-REVIEW site docs (the gate's writer
+- Rehearsal of all four documents on a copy of the real order signs end
+  to end (02:09Z). Joined: ae22fc9f7 (contactForm, legalChanges),
+  fe249758f and 1a74744cf (debt reviews). W-DEBT-B archived; W-IMAGE
+  session_01VEtrwnGKJ3cbK9fmhKe4vp takes the image smoke run.
+- Social test: 7 faults that would give a generic result (carousel was
+  one picture, no shared idea, no script approval); W-SOCIAL-TEST fixes.
+- (done) website-copy waited for: W-REVIEW site docs (the gate's writer
   judged on its lines only; free engine check first) and W-SITE-DOCS
   (contactForm, legal texts naming payslips, host settings fact; brief 4
   is remade after that).
