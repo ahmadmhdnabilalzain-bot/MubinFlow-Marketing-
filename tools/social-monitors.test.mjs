@@ -224,3 +224,27 @@ test('the person is one age, the scene\'s; a chosen take is mended', (t) => {
   assert.equal(directed(written, { picture: SCENE }, '0123456789ab')
     .design.base, '0123456789ab');
 });
+
+test('a chosen take is a take id with a picture, else none', (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(tmp, 'job', 'people'), { recursive: true });
+  fs.writeFileSync(path.join(tmp, 'x.png'), 'outside');
+  const said = [];
+  for (const base of ['../../x', path.join(tmp, 'x'), 7, ['0'], '',
+    'ffffffffffff']) {
+    assert.deepEqual(mendOf({ design: { base } }, path.join(tmp, 'job'),
+      (m) => said.push(m)), { words: '', refs: [] }, `${base}`);
+  }
+  assert.equal(said.length, 6);
+  assert.match(said[0], /not a take id/);
+  assert.match(said[5], /not there/);
+});
+
+test('a writer\'s base is dropped; only the kept piece\'s is carried', () => {
+  const w = { kind: 'post', design: { copy: { en: { headline: 'A' } },
+    base: '../../x' } };
+  assert.equal('base' in leftToDesigner(w).design, false);
+  assert.equal(leftToDesigner(w, '0123456789ab').design.base,
+    '0123456789ab');
+});
