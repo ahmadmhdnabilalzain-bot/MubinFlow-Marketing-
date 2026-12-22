@@ -233,3 +233,24 @@ describe("hand-over and revoke", () => {
       expect(CLIENT).toBe("demo-bakery");
     });
 });
+
+describe("a site with a contact form", () => {
+  const form = [...files, file("contact.html",
+    '<form action="/api/forms/contact" method="post">')];
+  const withForm = input({ files: form, release: { ...release(), planHash:
+    hashOf(form.map((f) => [f.path, f.bytes.length])) } });
+  it("is not switched with no form server address", async () => {
+    const { http, seen } = scripted();
+    const r = await goLive(opts(http), withForm);
+    expect(r).toMatchObject({ ok: false, code: "not-connected" });
+    expect(seen).toHaveLength(0);
+  });
+  it("is not switched when the server part does not answer", async () => {
+    const { http, seen } = scripted(() => reply(404, {}));
+    const r = await goLive(opts(http), { ...withForm,
+      formServer: "https://forms.demo.example" });
+    expect(r).toMatchObject({ ok: false, code: "not-connected" });
+    expect(seen.map((s) => s.url))
+      .toEqual(["https://forms.demo.example/api/forms/contact"]);
+  });
+});

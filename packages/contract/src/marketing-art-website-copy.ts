@@ -20,6 +20,10 @@ const Brief = marketingSection({
     digits: z.enum(["western", "arabic-indic"]),
     address: marketingProse(600),
   }),
+  /** Filled by code for the signer (4yj, 4yk; the Arabic gate, 4me). */
+  outlook: marketingProse(800).optional(),
+  attentionCase: marketingProse(1200).optional(),
+  records: marketingProse(2000).optional(),
 });
 
 const Both = z.strictObject({ en: text(1, 160), ar: text(1, 160) });
@@ -76,6 +80,16 @@ const ContactForm = z.strictObject({
   enquiry: Line,
   privacy: Line, message: Line, consent: Line, send: Line,
   success: Line, invalid: Line, failed: Line,
+});
+
+/** A filed legal sentence that names something not offered, with the
+ * words the client is asked to take out. The page stays as filed. */
+const LegalChange = z.strictObject({
+  page: text(1, 40),
+  language: z.enum(["english", "arabic"]),
+  from: text(1, 2000),
+  to: text(1, 2000),
+  names: z.array(text(1, 60)).min(1),
 });
 
 const Claim = z.strictObject({
@@ -149,6 +163,7 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   claimsList: marketingTable(Claim),
   firstScreen: FirstScreen.optional(),
   contactForm: ContactForm.optional(),
+  legalChanges: z.array(LegalChange).optional(),
   /** One line under each screen of a product's scroll turn. */
   turns: z.array(z.strictObject({ product: text(1, 120),
     screen: text(1, 80), line: Line })).optional(),
@@ -181,4 +196,4 @@ export const MARKETING_WEBSITE_COPY_SECTIONS = {
 
 /** Body keys that hold header facts and have no `## ` heading. */
 export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen", "turns",
-  "contactForm"] as const;
+  "contactForm", "legalChanges"] as const;

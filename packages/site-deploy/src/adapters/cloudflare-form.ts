@@ -8,6 +8,7 @@ import type { Doors, InboxPort, SubmitAnswer }
 import type { D1 } from "../d1-count";
 import { d1Held, holdingInbox, retryHeld } from "../hold";
 import { mailDoor, type MailEnv } from "./cloudflare-mail";
+import { beat, readiness } from "./form-ready";
 
 /** Cloudflare's rate limiting binding: it counts, we keep nothing. */
 export type Limit = { limit(o: { key: string }):
@@ -19,10 +20,12 @@ export type Env = MailEnv & { COUNTS: D1; STAGE?: "live" | "preview";
 export type MailOf = (env: Env) => InboxPort | undefined;
 export type FormConfig = { id: string; client?: string };
 
-/** The connection's address goes to the limiter and nowhere else. */
-export async function limited(req: Request, env: Env): Promise<boolean> {
+/** The connection's address goes to the limiter and nowhere else. Each
+ * `use` has its own allowance. */
+export async function limited(req: Request, env: Env, use = ""):
+  Promise<boolean> {
   if (!env.LIMIT) return false;
-  const key = req.headers.get("cf-connecting-ip") ?? "unknown";
+  const key = use + (req.headers.get("cf-connecting-ip") ?? "unknown");
   return !(await env.LIMIT.limit({ key })).success;
 }
 
@@ -45,6 +48,20 @@ function doorsFor(env: Env, mailOf: MailOf): Doors | undefined {
     Date.now) };
 }
 
+/** The visitor's clock never counts: the page says only how long the
+ * form was open, and the times are the server's own. */
+export function serverTimes(post: Record<string, string>, now: number) {
+  const { filledMs, openedAt: _o, consentAt: _c, ...rest } = post;
+  const took = /^\d{1,12}$/.test(filledMs ?? "") ? Number(filledMs) : 0;
+  return { ...rest, openedAt: String(now - took), consentAt: String(now) };
+}
+
+/** Whether this host could take a real enquiry now. */
+export const formReady = (env: Env, mailOf: MailOf = mailDoor) =>
+  readiness(env.COUNTS, env.STAGE === "live"
+    && doorsFor(env, mailOf) !== undefined
+    && Boolean(env.SITE_FORM_INBOX), Date.now());
+
 /** The form's spec with the mailbox from the host's setting: the
  * address is never in the build or a page. */
 export function takeForm(config: FormConfig, env: Env,
@@ -53,8 +70,9 @@ export function takeForm(config: FormConfig, env: Env,
   if (!doors) return undefined;
   const to = env.STAGE === "preview" ? "preview@site.invalid"
     : env.SITE_FORM_INBOX;
-  return async (post: unknown): Promise<SubmitAnswer> =>
-    createFormHandler({ ...config, inbox: { to } }, doors).submit(post);
+  return async (post: Record<string, string>): Promise<SubmitAnswer> =>
+    createFormHandler({ ...config, inbox: { to } }, doors)
+      .submit(serverTimes(post, Date.now()));
 }
 
 /** The scheduled run: retry what is held, delete what is 7 days old. */
@@ -64,4 +82,5 @@ export async function runHeld(config: FormConfig, env: Env,
     code: "not-connected", message: "sending is off" }) } as InboxPort;
   await retryHeld(d1Held(env.COUNTS), { mail, cap: worker(),
     client: config.client ?? "site" }, Date.now());
+  await beat(env.COUNTS, Date.now());
 }

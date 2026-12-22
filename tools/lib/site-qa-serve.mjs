@@ -23,14 +23,12 @@ export function fileFor(root, urlPath) {
   return fs.existsSync(f) && fs.statSync(f).isFile() ? f : null;
 }
 
-/** Serve root; resolves to { origin, close }. */
-export function serve(root) {
+/** Serve root; resolves to { origin, close }. A POST to one of `posts`
+ * is taken and dropped, as the site's server part would take it. */
+export function serve(root, { posts = [] } = {}) {
   const dir = path.resolve(root);
-  // a build with a server part (site build: <folder>.server.json) has
-  // its count answered by the host, so a press in QA is no dead request
-  const hosted = fs.existsSync(`${dir}.server.json`);
   const server = http.createServer((req, res) => {
-    if (hosted && req.method === 'POST' && req.url === '/api/count') {
+    if (req.method === 'POST' && posts.includes(req.url.split('?')[0])) {
       res.writeHead(204);
       return res.end();
     }

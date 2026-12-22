@@ -114,6 +114,8 @@ export type SocialFacts = {
   count: number; business: string;
   /** The first publishing day the client chose (4wm), Gulf date. */
   firstDay?: string;
+  /** The owner's test order (4wr): one piece at a time. */
+  oneByOne?: boolean;
   /** When the verified payment arrived. */
   paidAt?: string;
   /** The package's per-month mix; an even share when not given. */
@@ -158,6 +160,13 @@ export interface SocialOrderPorts {
   makePlan?(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):
   Promise<{ ok: true; pieces: SocialPiece[] }
+  | { ok: false; message: string }>;
+  /** Makes piece `n` (from 0) alone, fed by the comments so far
+   * (4wr); a one-at-a-time order waits without it. */
+  makeNext?(client: string, order: string, n: number, at: string,
+    comments: string[], month: { count: number; firstDay?: string;
+      mix?: Partial<Mix> | undefined }):
+  Promise<{ ok: true; piece: SocialPiece }
   | { ok: false; message: string }>;
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,

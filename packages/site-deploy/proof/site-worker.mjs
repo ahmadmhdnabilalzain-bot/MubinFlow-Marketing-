@@ -14,8 +14,7 @@ const enquiry = (over = {}) => ({ formId: 'contact', lang: 'en',
   submissionId: 'proof-0001', name: 'TEST person',
   email: 'test@demo.example', message: 'TEST enquiry', website: '',
   product: 'insurance-brokers', kind: 'demo', consent: 'on',
-  openedAt: String(Date.now() - 60_000),
-  consentAt: String(Date.now() - 5_000), ...over });
+  filledMs: '60000', ...over });
 const out = [`script bytes: ${script.length}`];
 let failed = 0;
 async function check(name, res, want) {
@@ -43,7 +42,7 @@ await unset.dispatchFetch(`${BASE}/__schema`);
 await counts(unset, 'nothing counted when refused', []);
 await unset.dispose();
 
-const mf = serve('preview');
+const mf = serve('preview', { limit: 6 });
 await mf.dispatchFetch(`${BASE}/__schema`);
 await check('preview send', post(mf, '/api/forms/contact', enquiry()), 200);
 await check('spam trap filled', post(mf, '/api/forms/contact',
@@ -59,10 +58,26 @@ await check('unknown event', post(mf, '/api/count',
 await counts(mf, 'preview sends are kept apart, marked TEST', [
   'TEST contact_request_sent|product=insurance-brokers|language=en 1',
   'TEST marketing_start_clicked|language=ar 1']);
+const from = { 'cf-connecting-ip': '203.0.113.9' };
+await check('longest Arabic message', post(mf, '/api/forms/contact',
+  enquiry({ lang: 'ar', message: 'ب'.repeat(1900),
+    submissionId: 'proof-0004' }), from), 200);
+await check('a forged subject', post(mf, '/api/forms/contact',
+  enquiry({ product: 'x\nName: y' }), from), 422);
+await check('a huge body', post(mf, '/api/forms/contact',
+  enquiry({ message: 'x'.repeat(70_000) }), from), 400);
+await check('a long click id', post(mf, '/api/count',
+  { event: 'marketing_start_clicked', language: 'ar',
+    sendId: 'z'.repeat(500) }), 422);
+for (let i = 0; i < 3; i += 1) {
+  await post(mf, '/api/forms/contact', enquiry(), from);
+}
+await check('one connection over the limit', post(mf,
+  '/api/forms/contact', enquiry(), from), 429);
 await mf.dispose();
 
 // the counting itself, on D1: live stage, clicks need no inbox
-const live = serve('live');
+const live = serve('live', { limit: 100 });
 await live.dispatchFetch(`${BASE}/__schema`);
 const click = (sendId, language = 'en') => post(live, '/api/count',
   { event: 'marketing_start_clicked', language, sendId });
@@ -72,6 +87,12 @@ await click('c-ar', 'ar');
 await counts(live, '20 at once, one repeat, one Arabic',
   ['marketing_start_clicked|language=ar 1',
     'marketing_start_clicked|language=en 20']);
+const test = await live.dispatchFetch(`${BASE}/api/forms/contact`);
+const said = await test.text();
+const unready = test.status === 200 && said.includes('mf-form-server')
+  && said.includes('"ready":false');
+failed += unready ? 0 : 1;
+out.push(`${unready ? 'ok  ' : 'FAIL'} go-live test, no mail: ${said}`);
 await live.dispose();
 out.push(failed ? `${failed} FAILED` : 'all passed');
 console.log(out.join('\n'));

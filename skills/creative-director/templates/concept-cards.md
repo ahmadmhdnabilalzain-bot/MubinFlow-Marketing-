@@ -2,11 +2,11 @@
 
 The card step of a website order (`LEDGER.md` 4yg): one page per client
 is read from the signed brief, three writers draft twelve short concept
-cards, code gates drop the weak ones, a reader who has not seen the brief
-checks what each is for, and a blind ranking picks five to show. The code
-gates are the sign-off. Costs, faults and seats stay internal: a client
-sees a card's words and picture only. Where something does not apply
-write "Not applicable:" and why.
+cards, code gates drop the weak ones, a reader who has not seen the
+brief checks what each is for, and a blind ranking picks five to show.
+The code gates check them; the client's pick closes them. Costs, faults
+and seats stay internal: a client sees a card's words and picture only.
+Where something does not apply write "Not applicable:" and why.
 
 ```
 # Concept cards (`concept-cards`)

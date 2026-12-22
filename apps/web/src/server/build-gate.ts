@@ -1,0 +1,57 @@
+// LEDGER 4qh in the app: the approve button is held by the same
+// decision as the flow tool's approve command (tools/lib/
+// build-match.mjs), read from the order's own record. The client is
+// told only that our checks are not finished; the reason is logged for
+// our team.
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import type { HostKit } from "./kit";
+
+type Gate = {
+  buildMatchProblems(order: object, version: number, file: string,
+    o: { pictured: boolean; copy: string | null }): string[];
+  deliveredCopy(job: string, root: string): string | null;
+  PICTURE_DOCS: string[];
+};
+
+const repo = () => process.env["MARKETING_REPO_ROOT"]
+  ?? path.resolve(process.cwd(), "../..");
+let gate: Promise<Gate> | undefined;
+const load = () => (gate ??= import(/* webpackIgnore: true */
+  /* turbopackIgnore: true */
+  pathToFileURL(path.join(repo(), "tools/lib/build-match.mjs")).href)
+  .then((m) => m as unknown as Gate));
+
+function orderOf(client: string) {
+  const dir = process.env["MARKETING_ORDERS_DIR"];
+  const file = dir ? path.resolve(dir, client, "order.json") : "";
+  return file && fs.existsSync(file) ? { file,
+    order: JSON.parse(fs.readFileSync(file, "utf8")) as object }
+    : { file: "", order: {} };
+}
+
+export const HELD = { ok: false as const, code: "final-check",
+  message: "our final checks are not finished" };
+
+/** The refusal for this version of the client's job, or null. */
+export async function buildGate(k: HostKit, client: string, job: string,
+  version: number) {
+  try {
+    const g = await load();
+    const docs = await k.ports.store.list(client, "document", (x) =>
+      x.jobNumber === job && g.PICTURE_DOCS.includes(x.envelope.artifact));
+    if (!docs.ok) throw new Error("the job's documents are unreadable");
+    const { file, order } = orderOf(client);
+    // the same folder the job page deploys from (job-delivery.ts)
+    const copy = g.deliveredCopy(job, process.env["MARKETING_BUILDS_DIR"]
+      ?? path.join(process.cwd(), "builds"));
+    const bad = g.buildMatchProblems(order, version, file,
+      { pictured: docs.records.length > 0, copy });
+    if (bad.length === 0) return null;
+    console.error(`approval held for ${client} ${job}: ${bad.join("; ")}`);
+  } catch (e) {
+    console.error(`approval held for ${client} ${job}`, e);
+  }
+  return HELD;
+}

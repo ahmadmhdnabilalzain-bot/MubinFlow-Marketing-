@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -15167,22 +15167,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/barred-words.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"Words the naming step refuses in a name (LEDGER 4rz, ",
-    "4ro): a\", ⏎ \"code looks for; never shown to a client. Read ",
-    "by\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/en.json",
    "rules": 6,
    "kinds": "all",
@@ -16655,17 +16639,15 @@
   },
   {
    "id": "org/intake/logo-identity.json",
-   "rules": 4,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, look\", ",
     "⏎ \"Is there anything we must avoid: colours, symbols or\","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/logo-scope.test.mjs"
    ]
   },
   {
@@ -16830,7 +16812,7 @@
   },
   {
    "id": "org/rival-gaps/logo.json",
-   "rules": 5,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "\"Card platforms are a separate service we do not offer ",
@@ -17243,11 +17225,12 @@
   },
   {
    "id": "packages/arabic-gate/src/seats-live.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// from org/runtime.json, never from a name in this code. ",
-    "No other"
+    "No other ⏎ // the seat is its own process: it must know ",
+    "the job it works for, so"
    ],
    "check": "code",
    "evidence": [
@@ -17596,21 +17579,6 @@
    ]
   },
   {
-   "id": "packages/brand-kit/src/packaging.ts",
-   "rules": 2,
-   "kinds": "logo-and-identity",
-   "words": [
-    "* size: a large minimum or clear space must not refuse the ",
-    "kit. A size ⏎ * the caller states is never grown; the ",
-    "preflight refuses it instead. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/brand-kit/tests/packaging.test.ts",
-    "packages/brand-kit/tests/review-packaging.test.ts"
-   ]
-  },
-  {
    "id": "packages/brand-kit/src/print-page.ts",
    "rules": 2,
    "kinds": "logo-and-identity",
@@ -17621,8 +17589,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/brand-kit/tests/packaging.test.ts",
-    "packages/brand-kit/tests/print-vector.test.ts"
+    "packages/brand-kit/tests/print-vector.test.ts",
+    "packages/brand-kit/tests/print.test.ts"
    ]
   },
   {
@@ -26505,6 +26473,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/background.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* that fails is logged and never stops the other. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/budget.ts",
    "rules": 1,
    "kinds": "all",
@@ -26635,29 +26617,15 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/logo-naming-agent.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// a map only when the brief names an old mark (the step ",
-    "checks it)"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/logo-naming-wire.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/logo-wiring.ts",
    "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "* labelled stand-in. `real` is the real kit maker, given ",
-    "only when"
+    "* maker, given only when visual making is open (4tr): the ",
+    "kit step then"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/logo-naming-wire.test.ts",
     "packages/host-prod/tests/order-machines.test.ts"
    ]
   },
@@ -26859,9 +26827,11 @@
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
     "set for a client who did not connect one. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/logo-naming-wire.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35465,6 +35435,50 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/adapters/cloudflare-form.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "* was left unset refuses them instead of losing them. */ ⏎ ",
+    "/** The visitor's clock never counts: the page says only ",
+    "how long the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/cloudflare-mail.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the form then refuses rather than take what it cannot ",
+    "deliver."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/cloudflare-site.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A counting fault never undoes a delivered enquiry. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/cloudflare-site.test.ts",
+    "packages/site-deploy/tests/form-server.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/adapters/sftp.ts",
    "rules": 1,
    "kinds": "website",
@@ -35553,6 +35567,21 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/d1-count.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// at once are two, never one. Ids of counted sends go ",
+    "after their day."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/dns-access.ts",
    "rules": 1,
    "kinds": "website",
@@ -35599,12 +35628,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ * triage seat with both reasons (4ea: never a ",
-    "dead end). */"
+    "ten checks ⏎ * a site with anything on that list never ",
+    "goes live. */"
    ],
    "check": "code",
    "evidence": [
@@ -40257,26 +40286,12 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/logo-naming.ts",
-   "rules": 3,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// a claim about a domain, a registration or a price: ",
-    "never in a name. ⏎ * one with its reason and never throws ",
-    "out of the order's run. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts"
-   ]
-  },
-  {
    "id": "packages/worker-service/src/logo-order.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "* client's own facts never does (4rl). */ ⏎ // positioning ",
-    "and names come before the routes, and only when the"
+    "* client's own facts never does (4rl). */ ⏎ // a different ",
+    "name: the job never runs the same slot twice in a row"
    ],
    "check": "code",
    "evidence": [
@@ -40299,7 +40314,7 @@
   },
   {
    "id": "packages/worker-service/src/logo-standin.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "/** The real kit maker, joined only when visual making is ",
@@ -40308,22 +40323,21 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts",
+    "packages/worker-service/tests/logo-scope.test.ts",
     "packages/worker-service/tests/logo-standin.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/logo-store.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "/** The brief's naming line: who the name is for and what ",
-    "it must say. ⏎ * proof, and whether the client is ",
-    "regulated (silence never approves"
+    "* proof, and whether the client is regulated (silence ",
+    "never approves"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts",
+    "packages/worker-service/tests/logo-scope.test.ts",
     "packages/worker-service/tests/logo-standin.test.ts"
    ]
   },
@@ -40337,7 +40351,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts",
     "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
@@ -40772,6 +40785,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-one-by-one.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* no one-piece maker the order waits: it is never made in ",
+    "bulk. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-order-close.ts",
    "rules": 1,
    "kinds": "all",
@@ -40976,7 +41004,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/website-order.test.ts"
+    "packages/worker-service/tests/website-order.test.ts",
+    "packages/worker-service/tests/website-waiting.test.ts"
    ]
   },
   {

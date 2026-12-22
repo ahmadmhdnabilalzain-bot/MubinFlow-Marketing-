@@ -3,8 +3,11 @@
 // difference means its source was corrected since it was built.
 import { isDeepStrictEqual } from 'node:util';
 import { clientWords } from './site-client-words.mjs';
+import { formEnglish, hasContact } from './site-contact-form.mjs';
+import { legalQuestions } from './site-legal-offer.mjs';
 import { englishOfScreen } from './site-first-screen.mjs';
 import { missingLegal } from './site-legal.mjs';
+import { planBody } from './site-plan-doc.mjs';
 import { rowsByCode } from './site-rows.mjs';
 import { turnScreens } from './site-turns.mjs';
 
@@ -34,13 +37,18 @@ const copyRows = {
     .filter((p) => !missingLegal(f, p)).length,
   turns: turnScreens(concept, f.products).map((s) => s.screen),
   screen: expectedScreen(concept),
-  footer: list(f.footer?.lines).map(() => true) }),
+  footer: list(f.footer?.lines).map(() => true),
+  form: hasContact(f) ? formEnglish(f) : null,
+  legal: legalQuestions(f).map((q) => q.from) }),
   held: (body, f) => {
     const home = list(body.pages).find((p) => p.path === '/')?.english ?? '';
     return { pages: list(body.pages).length,
       turns: list(body.turns).map((t) => t.screen),
       screen: english(body.firstScreen),
-      footer: list(f.footer?.lines).map((line) => home.includes(line)) };
+      footer: list(f.footer?.lines).map((line) => home.includes(line)),
+      form: body.contactForm ? Object.fromEntries(Object.entries(
+        body.contactForm).map(([k, v]) => [k, v.en])) : null,
+      legal: list(body.legalChanges).map((c) => c.from) };
   },
 };
 
@@ -50,7 +58,22 @@ const sheetRows = {
     JSON.stringify(body.namesAndTerms ?? []).includes(name)),
 };
 
-const ROWS = { 'website-brief': briefRows, 'website-copy': copyRows,
+/** The plan's measuring choices; its dates move with the day. */
+const planParts = (b) => ({
+  baseline: list(b.baselineAudit?.baseline)
+    .map((r) => ({ figure: r.figure, value: r.value })),
+  events: b.events?.list, links: b.utmRules, sources: b.dataSources,
+  decisions: b.decisions, consent: b.consentPrivacy,
+  tasks: list(b.buildList).map((t) => t.task),
+  measures: list(b.kpiMap).map((k) => [k.eventsOrSource, k.dataSource]) });
+
+const planRows = {
+  now: (f) => planParts(planBody(f)),
+  held: (body) => planParts(body),
+};
+
+const ROWS = { 'measurement-plan': planRows,
+  'website-brief': briefRows, 'website-copy': copyRows,
   'arabic-brand-sheet': sheetRows };
 
 export function codeChanged(artifact, facts, concept, body) {

@@ -5,7 +5,7 @@ import '../../../tools/lib/gate-testkit.mjs';
 import '../../../tools/lib/gen-loop-open-testkit.mjs';
 import { plantBrief } from '../../../tools/lib/brief-fixture.mjs';
 import { read, write } from '../../../tools/lib/make-testkit.mjs';
-import { standInSeat, reviewingSession } from './standins.mjs';
+import { standInSeat, reviewingSession } from '../../../tools/lib/site-standins-testkit.mjs';
 import { conceptStandIn } from './concept-standin.mjs';
 import { makeDispatch } from '../../../tools/lib/visual-flow-make.mjs';
 import { loopConfig } from '../../../tools/lib/gen-loop-config.mjs';
@@ -42,7 +42,7 @@ function loop(lifted) {
     order: 'mubinflow-ae-site', version: 1, date: '2026-12-21',
     ...quoted() });
   const { SIGNER } = loop.frame;
-  const rows = Object.entries(SIGNER).flatMap(([a, s]) => [1, 2, 3]
+  const rows = Object.entries(SIGNER).flatMap(([a, s]) => [1, 2, 3, 4]
     .map((version) => ({ ...entry(a, s), version })));
   return { ...cfg, reviewHold: { ...cfg.reviewHold,
     lifts: lifted ? rows : [] } };

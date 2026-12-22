@@ -2,10 +2,13 @@
 // screen cut to its content so it can be read.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stageFaults } from './lib/site-build/stage.mjs';
+import { actionLink, stageFaults } from './lib/site-build/stage.mjs';
+import { homeCount } from './lib/site-build/pages/clicks.mjs';
+import { scriptOf } from './lib/site-build/pages/script.mjs';
+import { CLIENT_APP } from './lib/site-cta.mjs';
 import { contentBox } from './lib/site-build/crop.mjs';
 import { stageOf } from './lib/site-build/stage-words.mjs';
-import { stageClose } from './lib/site-build/stage-scenes.mjs';
+import { stageClose, stageWhat } from './lib/site-build/stage-scenes.mjs';
 
 const both = (t) => ({ en: t, ar: t });
 const group = { product: both('A'), live: both('Live'), note: both('Demo'),
@@ -64,4 +67,28 @@ test('the closing repeats no picture and leads with a copy line', () => {
   assert.ok(!html.includes('<img'));
   assert.match(html, /class="st-big">The line</);
   assert.equal(html.match(/class="btn/g).length, 2);
+});
+
+test('a home button counts under its product, and the script agrees', () => {
+  const ctx = { events: [{ event: 'marketing_start_clicked' }],
+    first: { groups: [{ ...group, product: both('Marketing'),
+      to: CLIENT_APP }] } };
+  const home = { key: 'home', name: 'Home' };
+  const [g] = ctx.first.groups;
+  const html = actionLink(g, { lang: 'en', links: ['#a'],
+    count: (grp) => homeCount(grp, ctx) }, 0, 'btn');
+  assert.match(html, /data-mf-block="count"/);
+  assert.match(html, /data-count="marketing_start_clicked"/);
+  assert.match(scriptOf(home, ctx), /sendBeacon/);
+});
+
+test('the answer paragraph stays on the page when the first screen has '
+  + 'its own line', () => {
+  const lead = [{ k: 'h1', t: 'H' }, { k: 'p', t: 'The answer.' }];
+  const p = { lang: 'en', about: ['#a'],
+    first: { lead: both('Short line.'), groups: [group] } };
+  const sections = [[{ k: 'h2', t: 'What' }, { k: 'p', t: 'Text.' }]];
+  assert.match(stageWhat(sections, p, lead), /The answer\./);
+  const same = { ...p, first: { groups: [group] } };
+  assert.doesNotMatch(stageWhat(sections, same, lead), /The answer\./);
 });

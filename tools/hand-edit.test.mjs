@@ -1,0 +1,77 @@
+// LEDGER 4aj: the module proves who made what. Every filed output gets a
+// fingerprint; a file that differs when next read is a hand edit, and a
+// hand-edited output is not signed off as made by the agent.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { madeByAgent } from './lib/hand-edit.mjs';
+import { makeDeps } from './visual-flow.mjs';
+
+const { read, write } = makeDeps();
+
+function rig() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-'));
+  const file = path.join(dir, 'order.json');
+  const doc = path.join(dir, 'docs', 'a.json');
+  fs.mkdirSync(path.dirname(doc));
+  const make = (words, status = 'draft') => fs.writeFileSync(doc,
+    JSON.stringify({ envelope: { status }, body: { words } }));
+  const rec = (kind) => ({ artifact: 'a', kind, role: 'maker',
+    files: [doc] });
+  const add = (kind) => {
+    const order = read(file);
+    order.records.push(rec(kind));
+    write(file, order);
+  };
+  write(file, { records: [] });
+  make('by the agent');
+  add('make');
+  const first = () => read(file).records[0];
+  return { make, add, first };
+}
+
+test('the fingerprint is taken when the output is filed', () => {
+  const r = rig();
+  assert.equal(Object.keys(r.first().fingerprints).length, 1);
+  assert.equal(madeByAgent(r.first()), true);
+});
+
+test('a changed file is a hand edit and is not signed off', () => {
+  const r = rig();
+  r.make('by a hand');
+  assert.equal(madeByAgent(r.first()), false);
+  assert.throws(() => r.add('sign-off'), /hand edit.*not made by the agent/);
+});
+
+test('a removed file counts too, and the mark stays', () => {
+  const r = rig();
+  r.make('by a hand');
+  r.add('note');
+  r.make('by the agent');
+  assert.equal(madeByAgent(r.first()), false);
+});
+
+test('the agent making it again is signed off', () => {
+  const r = rig();
+  r.make('second round, by the agent');
+  r.add('make');
+  r.add('sign-off');
+});
+
+test('a status change of the envelope is not a hand edit', () => {
+  const r = rig();
+  r.make('by the agent', 'signed-off');
+  assert.equal(madeByAgent(r.first()), true);
+});
+
+// review: the director signs, then a hand edits, then the client signs
+test('a sign-off or review does not take over the made file', () => {
+  for (const kind of ['sign-off', 'review']) {
+    const r = rig();
+    r.add(kind);
+    r.make('by a hand');
+    assert.throws(() => r.add('sign-off'), /hand edit/, kind);
+  }
+});

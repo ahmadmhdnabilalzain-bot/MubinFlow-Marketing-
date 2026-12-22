@@ -9,6 +9,8 @@ import { promiseFaults } from './site-promises.mjs';
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
   ['CRM or ERP', /\b(?:CRM|ERP)\b/i],
+  ['CRM or ERP', /إدارة علاقات العملاء|تخطيط موارد ال(?:مؤسس|منش)/],
+  ['a numeric date; name the month', /\b\d{1,2}[/]\d{1,2}[/]\d{2,4}\b/],
   ['a later product', /coming[- ]soon|\broadmap\b|launching soon/i],
   ['a compliance claim',
     /\bcompli(?:ant|ance)\b|\bcertifi\w+|\bregulator\w*|\bISO\s?\d/i],
@@ -38,6 +40,10 @@ const western = (t) => String(t).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,
   (d) => String(d.charCodeAt(0) % 16));
 const numbers = (t) => western(t).match(/\d+(?:[.,]\d+)*/g) ?? [];
 
+/** Insurers' price quotes, a listed feature of a product: not a price of
+ * ours ("our quotes" keeps its suffix and stays refused). */
+const QUOTES = /عروض (ال)?أسعار(?![\u0621-\u064A])/g;
+
 /** `parts`: { field: text }. `facts`: the fact sheet. */
 export function copyFaults(parts, facts) {
   const known = new Set(numbers(JSON.stringify(facts)));
@@ -45,8 +51,9 @@ export function copyFaults(parts, facts) {
   let ai = 0;
   for (const [field, raw] of Object.entries(parts)) {
     const text = western(raw ?? '').replace(facts.licence || '\u0000', '');
+    const priced = facts.quotes ? text.replace(QUOTES, 'العروض') : text;
     for (const [what, re] of [...RULES, ...ORDER_RULES]) {
-      const m = re.exec(text);
+      const m = re.exec(what === 'a price' ? priced : text);
       if (m) out.push({ field, fault: `${what} ("${m[0]}")` });
     }
     for (const [what, m] of promiseFaults(text, facts)) {

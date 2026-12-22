@@ -1,5 +1,5 @@
-// One left and one right edge: the inner pages start where the header's
-// and footer's 76rem column starts, not at a share of the window.
+// One left and one right edge: the inner pages take the edge that the
+// header and footer take (--edge), and set no share of their own.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,6 +12,6 @@ test('no inner page pads or indents its sides by a share of the window',
     for (const f of ['about', 'contact', 'window', 'product']) {
       assert.doesNotMatch(css(f),
         /(padding(-inline)?|margin-inline-start):[^;}]*\b[56]vw/, f);
-      assert.match(css(f), /38rem\)/, f);
+      assert.match(css(f), /var\(--edge\)/, f);
     }
   });

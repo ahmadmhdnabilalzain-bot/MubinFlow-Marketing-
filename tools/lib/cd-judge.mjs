@@ -106,7 +106,8 @@ export function cdTask({ kind, lang, piece, brief, aspects }) {
 export const faultsOf = (piece, brief, template) => ({ template,
   headline: piece.headline, ctas: piece.ctas, copy: piece.copy,
   brief: [...brief.facts, ...brief.results], focal: piece.focal?.count
-    ?? null, hasResult: brief.results.length > 0 });
+    ?? null, hasResult: brief.results.length > 0,
+  ...(piece.signed?.length ? { signed: piece.signed } : {}) });
 
 /** One line of the judge's words, cut to what the contract holds. */
 const text = (v, at, max = 500) => {
@@ -177,11 +178,12 @@ export function buildCd({ kind, lang, judge, costUsd, piece, brief,
   const counts = c.marketingCdCount(f);
   const all = c.marketingCdAspectsOf(kind);
   const math = c.marketingCdMath(kind, f.hasResult, r.scores, counts,
-    r.template.yes);
+    r.template.yes, c.marketingCdSigned(piece.headline, piece.signed));
   return c.MarketingCdVerdict.parse({ kind, lang, judge, runs: runs.length,
     costUsd, piece: { headline: piece.headline, ctas: piece.ctas,
       copy: piece.copy, facts: brief.facts, results: brief.results,
-      focal: piece.focal ?? null },
+      focal: piece.focal ?? null,
+      ...(piece.signed?.length ? { signedHeadlines: piece.signed } : {}) },
     critique: all.map((a) => aspects.includes(a) ? { aspect: a,
       score: r.scores[a], ...r.critique[a] } : { aspect: a, score: null,
       visual: 'not applicable', copy: 'not applicable',

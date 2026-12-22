@@ -35,8 +35,11 @@ function say(g, i, p, sections) {
 /** One held scene per product. `p`: { lang, first, screens, links }. */
 export function stageScenes(sections, p) {
   return p.first.groups.map((g, i) => {
-    const ids = g.screens.filter((id) => p.screens[id]);
-    return `<section class="sc sc-${i ? 'b' : 'a'} n${ids.length}">\n`
+    const held = g.screens.filter((id) => p.screens[id]);
+    // the first scene takes the opening's front screen, then peels back
+    const ids = i ? held : held.reverse();
+    return `<section class="sc sc-${i ? 'b' : 'a'} n${ids.length}"${
+      i ? '' : ' id="products"'}>\n`
       + `<div class="sc-hold">\n${say(g, i, p, sections)}\n`
       + `<div class="sc-run">\n${ids.map((id) => panel(g, p, id))
         .join('\n')}\n</div>\n</div>\n</section>`;
@@ -46,20 +49,28 @@ export function stageScenes(sections, p) {
 const texts = (nodes, cls) => nodes.map((n) => tagOf(n,
   n.k === 'p' ? cls : '')).join('\n');
 
+/** The page's answer paragraph, when the first screen speaks its own
+ * line instead: the search markup quotes it, so the page must show it. */
+function answerOf(p, lead) {
+  const said = p.first.lead?.[p.lang];
+  const own = said && lead?.find((n) => n.k === 'p' && n.t !== said);
+  return own ? `<section class="st-what">\n${tagOf(own, 'st-big')
+  }\n</section>\n` : '';
+}
+
 /** The copy's sections that are not a product's own: the first is the
  * answer, set large once; the rest sit smaller in two columns. The
  * product names follow as their anchors ("Products" leads here). */
-export function stageWhat(sections, p) {
+export function stageWhat(sections, p, lead) {
   const own = p.first.groups.map((g) => sectionOf(sections, g, p.lang));
   const names = `<ul>${p.first.groups.map((g, i) => `<li><a href="${
     esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`).join('')}</ul>`;
   const rest = sections.filter((s) => !own.includes(s));
-  return rest.map((nodes, i) => {
+  return answerOf(p, lead) + rest.map((nodes, i) => {
     const [head, ...body] = nodes;
     const last = i === rest.length - 1 ? `\n${names}` : '';
-    const at = i === 0 ? ' id="products"' : '';
     return i === 0
-      ? `<section class="st-what"${at}>\n${texts(nodes, 'st-big')}${
+      ? `<section class="st-what">\n${texts(nodes, 'st-big')}${
         last}\n</section>`
       : `<section class="st-what st-more">\n${tagOf(head)}\n`
         + `<div class="cols">\n${texts(body, '')}\n</div>${

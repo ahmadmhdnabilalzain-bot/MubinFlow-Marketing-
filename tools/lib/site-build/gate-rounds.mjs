@@ -2,6 +2,7 @@
 // repair only what failed. All faults at once, never the whole site.
 import path from 'node:path';
 import { siteQaFaults } from '../site-qa.mjs';
+import { QA_STANDINS } from './pages/needs.mjs';
 import { FORM_HANDLER } from '../site-form-bind.mjs';
 import { siteFileFaults } from '../site-qa-files.mjs';
 import { checkSeoGeoDir } from '../seo-geo-gates.mjs';
@@ -19,7 +20,7 @@ async function gateAll(ctx, plan, d) {
   const layout = await (d.layout ?? layoutFaults)(ctx.out, files);
   const found = await pool(files, 3, async (f) => [f, await (d.qa
     ?? siteQaFaults)(path.join(ctx.out, f), { handlers: [FORM_HANDLER],
-      root: ctx.out })]);
+      root: ctx.out, ...QA_STANDINS })]);
   const faults = new Map(found.map(([f, list]) => [f,
     [...list, ...(layout.faults.get(f) ?? [])]]));
   return { faults, lab: layout.lab };

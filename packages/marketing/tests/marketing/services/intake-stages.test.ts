@@ -113,12 +113,13 @@ describe("no reference sites: three style directions", () => {
   });
 });
 
-describe("the logo intake's naming and old-mark questions", () => {
+describe("the logo intake's old-mark question (4wy: no naming)", () => {
   const qs = () => marketingIntakeSet("logo-identity").stages
     .flatMap((st) => st.questions);
-  it("are asked, are optional, and are held in English until their "
-    + "Arabic is written (4wa)", () => {
-    for (const f of ["naming", "oldmark"]) {
+  it("is asked, is optional, and is held in English until its "
+    + "Arabic is written (4wa); no name is offered", () => {
+    expect(qs().some((x) => x.field === "naming")).toBe(false);
+    for (const f of ["oldmark"]) {
       const q = qs().find((x) => x.field === f);
       expect(q?.required, f).toBe(false);
       expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional).toContain(f);
@@ -127,9 +128,8 @@ describe("the logo intake's naming and old-mark questions", () => {
       expect(q!.ar).toEqual(q!.en);
     }
   });
-  it("land in the chat's floor under the keys the order reads", async () => {
+  it("lands in the chat's floor under its key", async () => {
     const { st } = await whole("logo-identity");
-    expect(st.floor["naming"]?.value).toBe("answer for naming");
     expect(st.floor["oldmark"]?.value).toBe("answer for oldmark");
     expect(marketingChatProblems(st, true)).toEqual([]);
   });

@@ -3,11 +3,14 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
-import { SITE_APPROVAL, siteApproval } from './site-approval.mjs';
+import { clientApproved, SITE_APPROVAL, SITE_APPROVED, siteApproval }
+  from './site-approval.mjs';
+import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
-import { allowance, BOUND, runBound } from './website-steps.mjs';
+import { allowance, BOUND, JUDGE, judgeStep, runBound }
+  from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
@@ -31,9 +34,14 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
  * needs; the build's documents are made before the design. */
 const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
   'website-copy'];
-const missing = (o) => SITE.filter((a) => !o.signed?.includes(a));
+const held = (o, a) => (SITE_APPROVED.includes(a)
+  ? clientApproved(o, a) : o.signed?.includes(a));
+const missing = (o) => SITE.filter((a) => !held(o, a));
+// a card order holds no council: its first later step makes the read
+const readFirst = (o) => (o.businessRead ? [] : ['business-read']);
 const PRE = {
-  'council-record': (o) => (o.businessRead ? [] : ['business-read']),
+  'council-record': readFirst,
+  'website-visuals': readFirst,
   'website-design': missing,
   'website-build': missing,
 };
@@ -55,6 +63,15 @@ function approvalNeed(order) {
       .join(',')}\``];
 }
 
+/** Where the order stands, with the documents the client's one approval
+ * is due for, once all of them wait. */
+function standing(order) {
+  const { due, blocked } = siteApproval(order);
+  const documents = due.length > 0 && blocked.length === 0
+    ? due.map((d) => `${d.artifact}=${d.version}`).join(',') : null;
+  return { ...stateOf(order), ...(documents ? { documents } : {}) };
+}
+
 /** Makes each missing product once, by the flow's own `make`. A wait
  * (held review, client approval) stops the step cleanly; the others are
  * still made where their needs stand, and a product that needs a waiting
@@ -62,6 +79,8 @@ function approvalNeed(order) {
 export async function makePre(flow, file, step, jobNumber) {
   const waiting = [];
   const failed = [];
+  // what only our seats signed goes back to the client, or is made again
+  if (PRE[step] === missing) requeueUnapproved(file);
   for (const pre of PRE[step]?.(readJson(file)) ?? []) {
     process.exitCode = 0;
     await flow.main(['make', file, pre, '--job-number', jobNumber]);
@@ -127,9 +146,13 @@ export function websiteOrderPort(client, files, flow, dry = false,
       await takeAdjusts(c, id);
       await takeActs(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
-        : stateOf(readJson(files[id]));
+        : standing(readJson(files[id]));
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
+    judge: async (c, id, step) => (dry
+      ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
+      : judgeStep({ file: files[id], step, flow, deps: makers[JUDGE],
+        jobNumber: jobNumberOf(files[id], id) })),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);

@@ -1,6 +1,10 @@
 // Puts a copy of a website order in `dir` with the stand-in brief and
 // copy filed on it, for a free run of the real build step (no paid
 // call). The order given is never changed.
+import { approveAsStandIn } from
+  '../fixtures/site-client-approval.mjs';
+import { pagesCopyFixture } from
+  '../fixtures/site-pages-copy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pickedIdOf } from './concept-set.mjs';
@@ -31,6 +35,20 @@ function distinct({ body }) {
 
 const MARKETING = ['marketing-content-calendar', 'marketing-concepts'];
 
+// a sample written before the form's own words were part of the copy
+const withForm = (doc) => {
+  doc.body.contactForm ??= pagesCopyFixture().contactForm;
+  return doc;
+};
+
+// the accounts the owner confirmed, from the client's own site source
+const SOCIAL = [
+  ['linkedin', 'https://www.linkedin.com/company/quotesdone/'],
+  ['instagram', 'https://www.instagram.com/quotesdone.technologies'],
+  ['tiktok', 'https://www.tiktok.com/@quotesdone.technologies'],
+  ['youtube', 'https://youtube.com/@quotesdone.technologies'],
+].map(([platform, url]) => ({ platform, url }));
+
 /** { file, order, deps } for the build maker. */
 export function standInOrder(dir, job = path.join(ROOT,
   'jobs/mubinflow-ae-site'), { samples } = {}) {
@@ -54,14 +72,16 @@ export function standInOrder(dir, job = path.join(ROOT,
   if (picked) concept.body.landingConcepts[0].id = picked;
   order.records.push(...[['website-concept', concept], ['website-brief',
     samples ? sample('website-brief') : { body: briefFixture() }],
-  ['website-copy', samples ? distinct(sample('website-copy'))
+  ['website-copy', samples ? withForm(distinct(sample('website-copy')))
     : { body: copyFixture() }]]
     .map(([artifact, doc]) => ({ artifact, kind: 'make', done: true,
       files: [write(`${artifact}.json`, doc)] })));
+  approveAsStandIn(order);
   order.origin = 'https://mubinflow.ae';
   order.brand = { ...order.brand, name: 'MubinFlow' };
   // the business that receives the form's enquiries
   order.legalName = 'QuotesDone Technologies';
+  order.socialLinks = SOCIAL;
   order.screensDir = path.join(CLIENT, 'screens/insurance-brokers');
   // the second product's screens, registered as the order's own
   if (samples) order.screenAssets = MARKETING.map((id) => ({ id,

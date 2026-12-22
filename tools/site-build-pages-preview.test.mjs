@@ -1,5 +1,5 @@
 // Preview before the app address is given: the Start button stays on the
-// page, and the QA server answers the count as the host's server would.
+// page, and the QA server takes the count as the host's server would.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,18 +17,16 @@ test('a pending button has its target on the page', () => {
   assert.doesNotMatch(closing(p, 'en', '<a href="/x">Start</a>'), / id=/);
 });
 
-const post = async (dir, url) => {
-  const s = await serve(dir);
+const post = async (dir, url, posts) => {
+  const s = await serve(dir, { posts });
   const r = await fetch(s.origin + url, { method: 'POST' });
   await s.close();
   return r.status;
 };
 
-test('the count is answered only for a build with a server part',
-  async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-serve-'));
-    assert.equal(await post(dir, '/api/count'), 404);
-    fs.writeFileSync(`${dir}.server.json`, '{}');
-    assert.equal(await post(dir, '/api/count'), 204);
-    assert.equal(await post(dir, '/api/other'), 404);
-  });
+test('the QA server takes only the posts it is told of', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-serve-'));
+  assert.equal(await post(dir, '/api/count'), 404);
+  assert.equal(await post(dir, '/api/count', ['/api/count']), 204);
+  assert.equal(await post(dir, '/api/other', ['/api/count']), 404);
+});

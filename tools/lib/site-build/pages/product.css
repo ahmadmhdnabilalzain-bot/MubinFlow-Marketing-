@@ -17,7 +17,7 @@ background:var(--accent)}
 p.pp-demo{display:inline-block;background:var(--ink);color:var(--bg);
 font-size:1rem;padding:.1rem .6rem;border-radius:8px;margin:1.25rem 0 0}
 .pp-hero{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);
-gap:2rem;padding:2rem 1.25rem 4rem;
+gap:2rem;padding:2rem var(--edge) 4rem;
 background:radial-gradient(55% 45% at 62% 68%,rgb(36 110 136/.5),
 rgb(36 110 136/.14) 55%,transparent 80%)}
 html[dir=rtl] .pp-hero{background:radial-gradient(55% 45% at 38% 68%,
@@ -39,7 +39,7 @@ transform:perspective(1600px) rotateY(calc(var(--s)*9deg));
 rgb(0 0 0/.1) 78%,rgb(0 0 0/.34))}
 .pp-b{display:none}
 .pp-scene{--x:50%;display:grid;grid-template-columns:minmax(0,1fr);
-gap:2rem;padding:5rem 1.25rem;overflow:clip;
+gap:2rem;padding:5rem var(--edge);overflow:clip;
 border-block-start:1px solid var(--line);
 background:radial-gradient(48% 52% at var(--x) 66%,rgb(36 110 136/.5),
 rgb(36 110 136/.14) 55%,transparent 80%)}
@@ -62,7 +62,7 @@ transparent 62%,rgb(0 0 0/.1) 80%,rgb(0 0 0/.32))}
 @media(max-width:40rem){.pp-shot{aspect-ratio:4/3}
 .pp-shot.pp-extra{inline-size:100%}}
 .pp-end{display:grid;justify-items:center;text-align:center;
-padding:5rem 1.25rem;border-block-start:1px solid var(--line)}
+padding:5rem var(--edge);border-block-start:1px solid var(--line)}
 .pp-end .acts{margin:0;justify-content:center}
 /* phone: a screen is in view before the long paragraph */
 @media(max-width:63.99rem){
@@ -82,9 +82,8 @@ calc(100dvh - 4.5rem))}
 inset-block-end:0;block-size:15dvh;pointer-events:none;
 background:linear-gradient(transparent,rgb(174 183 196/.11) 35%,
 rgb(91 100 113/.05) 65%,transparent)}
-.pp-hero .pp-say{position:relative;z-index:6;
-inline-size:min(33vw,40vw - max(1.25rem,50vw - 38rem));
-margin-inline-start:max(1.25rem,50vw - 38rem);padding-block-start:10dvh}
+.pp-hero .pp-say{position:relative;z-index:6;inline-size:33vw;
+margin-inline-start:var(--edge);padding-block-start:10dvh}
 .pp-desk{position:absolute;inset-block:0;inset-inline:41vw 0;
 block-size:auto}
 .pp-wall{inset-block-start:7dvh;inset-inline-start:3vw;inline-size:60vw;
@@ -99,7 +98,7 @@ transform:perspective(1600px) rotateY(calc(var(--s)*-10deg));
 -webkit-box-reflect:below 4px linear-gradient(transparent 60%,
 rgb(0 0 0/.1) 78%,rgb(0 0 0/.34))}
 .pp-scene{min-block-size:min(52rem,78dvh);align-items:center;
-column-gap:5vw;padding:4rem max(1.25rem,50% - 38rem) 6rem}
+column-gap:5vw;padding:4rem var(--edge) 6rem}
 /* whole screens, never cut: the words change sides and height */
 .pp-close{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
 .pp-close .pp-stand{order:-1}
@@ -117,7 +116,8 @@ html[dir=rtl] .pp-floor{--x:32%}
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
 /* the home page's turn (stage.css), started from the opening */
-.pp-shot{animation:forward linear both;animation-timeline:view();
+/* their own short step in: the home page brings screens from the edge */
+.pp-shot{--away:16%;animation:forward linear both;animation-timeline:view();
 animation-range:entry 0% cover 40%}
 }}
 /* a flex button drops the space around an isolated Latin name */

@@ -9,11 +9,11 @@
   "segments": [
    {
     "id": "website/rules",
-    "sha": "3c2e28fb7362aed4"
+    "sha": "18b1d47573d677cc"
    },
    {
     "id": "website/order-steps",
-    "sha": "6bd9d1b3933d8108"
+    "sha": "738dddd4ede503c7"
    }
   ]
  },
@@ -25,5 +25,5 @@
   "ledger": "4yq",
   "words": "allow all"
  },
- "docVersion": 2
+ "docVersion": 4
 }

@@ -2,7 +2,7 @@
   "envelope": {
     "artifact": "website-brief",
     "client": "mubinflow-ae-site",
-    "version": 2,
+    "version": 4,
     "date": "2026-12-22",
     "author": "account-manager",
     "status": "signed-off",
@@ -25,47 +25,21 @@
         "by": "marketing-strategist",
         "verdict": "agree",
         "date": "2026-12-22",
-        "note": "agree. My six blocking points are fixed and my earlier notes are answered. Both live products have their own page and action, the two revenue events are counted apart, the Vision is worded as an aim, and the footer matches client-brief v9. No signed marketing strategy exists; an open item records that. Two new notes, neither blocks.",
+        "note": "agree: goals, both actions, audiences and limits fit the signed client-brief v9 and leave the strategy free to be made. Home matches the layout in website-concept v33, which is still in review. My three wording points from v3 on the goal measure, audience need and internal detail are fixed. Two notes follow; neither holds the document.",
         "points": [
           {
-            "id": "marketing-proof",
-            "text": "Pages rely on Marketing screens, but proof lists only Insurance Brokers files, and client-brief v9 records no Marketing screenshots. Add the Marketing screens (demo, fictional data) with who brought them and the date.",
-            "rule": "Proof names each file relied on, who brings it and when",
-            "kind": "note",
-            "section": "audienceAndProof"
-          },
-          {
-            "id": "legal-as-filed",
-            "text": "Privacy and Terms sections say 'text as filed' while their purpose says it is re-edited for language. Say 'as filed, re-edited for language only' so the build does not paste the old text.",
-            "rule": "Amendment 8: Privacy and Terms re-edited for language only",
+            "id": "ib-page-depth",
+            "text": "Insurance Brokers page: say it is the detailed explanation and list areas from the product files: sales and quotes, claims, renewals, finance, payroll, client app, company portal, workflow and reporting. Smart tools only where accurate, such as reading uploaded documents.",
+            "rule": "Amendment 6: each product page carries a detailed, professionally written explanation",
             "kind": "note",
             "section": "pages"
-          }
-        ],
-        "closes": [
-          {
-            "point": "marketing-page",
-            "how": "fixed"
           },
           {
-            "point": "home-cut",
-            "how": "fixed"
-          },
-          {
-            "point": "about-vision",
-            "how": "fixed"
-          },
-          {
-            "point": "marketing-start-goal",
-            "how": "fixed"
-          },
-          {
-            "point": "footer-lines",
-            "how": "fixed"
-          },
-          {
-            "point": "smart-lead",
-            "how": "fixed"
+            "id": "app-address-state",
+            "text": "Limits says the client app address is given and set on the host, but website-concept v33 still lists it as open with the client. Check the host holds it before the build and close that item; if it does not, carry it here as an open item with the client.",
+            "rule": "A stated fact matches the other current documents of the order",
+            "kind": "note",
+            "section": "limits"
           }
         ]
       }
@@ -76,85 +50,19 @@
     },
     "openItems": [
       {
-        "item": "Eight MubinFlow - Marketing screens are listed on Home and Marketing, but client-brief v9 records none. State who supplied them, the date and where they are filed, and add them to proof as demo, fictional data. Until then no Marketing screen is used in the build.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "marketing-proof"
+        "item": "Insurance Brokers page: write it as the detailed explanation (Amendment 6), covering sales and quotes, claims, renewals, finance, payroll, client app, company portal, workflow and reporting, from the filed product files only. Name smart tools only where accurate.",
+        "owner": "copywriter",
+        "due": "2026-12-24",
+        "point": "ib-page-depth"
       },
       {
-        "item": "Built-from versions could not be confirmed from the document. Record client-brief v9 and assessment-website v2; where they differ, client-brief v9 wins.",
-        "owner": "account-manager",
+        "item": "Before the build, confirm the host holds the client app address. If it does, tell the creative director to close that item in the concept. If it does not, tell the account manager, who asks the client.",
+        "owner": "web-developer",
         "due": "2026-12-23",
-        "point": "s1-11"
+        "point": "app-address-state"
       },
       {
-        "item": "Same matter as s1-11: record client-brief v9 and assessment-website v2 as the versions used.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "built-from"
-      },
-      {
-        "item": "Privacy and Terms sections say 'as filed'. Read them as: as filed, re-edited for language only, legal substance kept. The old text is not pasted in. Correct the wording in the next version.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "legal-as-filed"
-      },
-      {
-        "item": "No marketing strategy is signed: this brief is built without one. Check the brief against the strategy once it is signed.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "s1-12"
-      },
-      {
-        "item": "Client app address for MubinFlow - Marketing Start is not yet given.",
-        "owner": "client",
-        "due": "2026-12-23",
-        "point": "s1-1"
-      },
-      {
-        "item": "English as the default language is our assumption: please confirm.",
-        "owner": "client",
-        "due": "2026-12-23",
-        "point": "s1-10"
-      },
-      {
-        "item": "Marked as our assumption in v2, as asked; closes when the client confirms the default language.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "default-language"
-      },
-      {
-        "item": "Who approves the final preview, and in how many working days?",
-        "owner": "client",
-        "due": "2026-12-23",
-        "point": "s1-14"
-      },
-      {
-        "item": "Inbox address for contact requests is not yet given.",
-        "owner": "client",
-        "due": "2026-12-23",
-        "point": "s1-15"
-      },
-      {
-        "item": "Seen done in v2: Book a demo with the product preselected, and eight demo screens listed. Strategist to close the note.",
-        "owner": "marketing-strategist",
-        "due": "2026-12-23",
-        "point": "ib-action"
-      },
-      {
-        "item": "Seen done in v2: the need line is whole and the approval and cost line sits on the Marketing page only. Strategist to close the note.",
-        "owner": "marketing-strategist",
-        "due": "2026-12-23",
-        "point": "approval-claim"
-      },
-      {
-        "item": "Seen done in v2: eight Insurance Brokers screens and the licence line are in proof, and brokers' staff and clients are an audience. Strategist to close the note.",
-        "owner": "marketing-strategist",
-        "due": "2026-12-23",
-        "point": "proof-empty"
-      },
-      {
-        "item": "Hand-off rows for creative-director and web-developer carry no By date. Add them.",
+        "item": "Home's sections follow website-concept v33, which the strategist's review records as still in review. Re-read the Home row against the signed concept before the client approves this brief; make a new version if they differ.",
         "owner": "account-manager",
         "due": "2026-12-23"
       },
@@ -164,12 +72,7 @@
         "due": "2026-12-22"
       },
       {
-        "item": "The client app address is not yet given.",
-        "owner": "client",
-        "due": "2026-12-22"
-      },
-      {
-        "item": "The inbox address for contact requests is not yet given.",
+        "item": "Who approves the final preview, and in how many working days?",
         "owner": "client",
         "due": "2026-12-22"
       },
@@ -182,97 +85,13 @@
     "handOff": [
       {
         "to": "creative-director",
-        "next": "Design from these pages, actions and screens."
+        "next": "Design from these pages, actions and screens.",
+        "by": "2026-12-22"
       },
       {
         "to": "web-developer",
-        "next": "Build the pages, the form and the footer as listed."
-      }
-    ],
-    "answers": [
-      {
-        "point": "marketing-page",
-        "done": "A Marketing page row now states that it covers everything a company's marketing needs, with the action Start opening the client app; the app address is not marked as not known."
-      },
-      {
-        "point": "home-cut",
-        "done": "Home's purpose is now whole, naming the all-in-one solution, both live products, Book a demo (Insurance Brokers preselected) and Start (client app); its sections still carry layout lines."
-      },
-      {
-        "point": "about-vision",
-        "done": "About now holds the Vision in its purpose and as a section, worded as an aim only: to be the strongest and most advanced software solution provider in the region."
-      },
-      {
-        "point": "marketing-start-goal",
-        "done": "A second, non-primary goal now holds Marketing starts in the client app, counted on its own and never as a contact request, with target not given and baseline not known."
-      },
-      {
-        "point": "footer-lines",
-        "done": "The limits now state the footer for every page: the QuotesDone Technologies maker line, DET Dubai Trader Licence No. 1633275, © 2026 QuotesDone Technologies, and no TRN."
-      },
-      {
-        "point": "smart-lead",
-        "done": "Out of scope now bars the short word for smart tools as the lead idea or emphasis of a page or concept, and from ever describing our agency's own work to clients."
-      },
-      {
-        "point": "s1-1",
-        "done": "The Marketing page row is added with its purpose and Start opening the client app, giving seven pages; the app address is not marked as not known, and no owner is recorded for it."
-      },
-      {
-        "point": "s1-2",
-        "done": "Home's purpose is rewritten whole, within 300 characters, with what the company is, both live products, Book a demo and Start; layout lines remain in Home's sections."
-      },
-      {
-        "point": "s1-3",
-        "done": "The About row now carries the Vision section, worded as an aim only: we aim to be the strongest and most advanced software solution provider in the region."
-      },
-      {
-        "point": "s1-4",
-        "done": "A second, non-primary goal for Marketing starts is added, counted apart from contact requests, with its target marked not given and its baseline not known."
-      },
-      {
-        "point": "s1-5",
-        "done": "The footer is stated for every page with the maker line, DET Dubai Trader Licence No. 1633275 and © 2026 QuotesDone Technologies, with no TRN."
-      },
-      {
-        "point": "s1-6",
-        "done": "Out of scope now holds the ban on the short word for smart tools as the lead idea or emphasis of a page or concept, or as a description of our agency's work to clients."
-      },
-      {
-        "point": "s1-7",
-        "done": "Insurance Brokers names Book a demo with the product preselected and lists all eight screens as demo, fictional data; Contact names the product choice and the demo or inquiry."
-      },
-      {
-        "point": "s1-8",
-        "done": "The audience need lines are now complete, and the promise that the client approves every piece of work and sees its cost appears on the Marketing page row."
-      },
-      {
-        "point": "s1-9",
-        "done": "The proof list now holds the eight Insurance Brokers demo screens and the licence line, each from the client and dated 2026-12-18, and brokers' staff and their clients are an audience."
-      },
-      {
-        "point": "s1-10",
-        "done": "The languages section now marks English as the default as our assumption, to be confirmed."
-      },
-      {
-        "point": "s1-11",
-        "done": "Not changed: the document as shown records no built-from versions, although it holds seven pages, Marketing Start into the client app and only the two live products."
-      },
-      {
-        "point": "s1-12",
-        "done": "Not changed: the document names no signed marketing-strategy version and holds no open item about one."
-      },
-      {
-        "point": "s1-13",
-        "done": "The Privacy and Terms rows now state English and Arabic, a language-only re-edit with legal substance kept, and that any change of substance stops with the managing director."
-      },
-      {
-        "point": "s1-14",
-        "done": "Approver and delegate are now both marked Not known, with no name or turnaround, but no open item carries the question to the client."
-      },
-      {
-        "point": "s1-15",
-        "done": "Not changed: the document as shown has no open-items list or hand-off table, so the client app address, form inbox address and approver are not carried there with dates."
+        "next": "Build the pages, the form and the footer as listed. Read SITE_FORM_INBOX on the host. Read SITE_APP_URL on the host. Screens: docs/briefs/site-v3-client/screens/marketing.",
+        "by": "2026-12-22"
       }
     ],
     "ledger": [
@@ -587,6 +406,66 @@
         "kind": "note",
         "section": "pages",
         "state": "recorded"
+      },
+      {
+        "id": "start-measure",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "The second goal's measure says how it is kept apart, not what is counted. Say: clicks on Start MubinFlow - Marketing that open the client app, counted from the site. Count completed starts too only if the app can report them.",
+        "rule": "A measure names what is counted",
+        "kind": "note",
+        "section": "goals",
+        "state": "recorded"
+      },
+      {
+        "id": "audience-need",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "The first need is our positioning line. State the need: see in seconds a complete system for their sector and reach it in one step. Frame the second audience as brokerage teams judging how it serves their staff and clients.",
+        "rule": "An audience need states what the visitor wants, not our positioning",
+        "kind": "note",
+        "section": "audienceAndProof",
+        "state": "recorded"
+      },
+      {
+        "id": "internal-detail",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "The Marketing proof line shows a role id and a repository folder path in a document the client approves. Say 'agency' and '8 demo screen captures, fictional data, 2026-12-21'; keep the path in the hand-off.",
+        "rule": "4bn: the client is not shown how the work was made",
+        "kind": "note",
+        "section": "audienceAndProof",
+        "state": "recorded"
+      },
+      {
+        "id": "concept-state",
+        "by": "marketing-strategist",
+        "version": 3,
+        "text": "Home's sections come from website-concept v33, which reads 'in review'. If the concept changes before its sign-off, re-read the Home row against the signed version before the client approves this brief.",
+        "rule": "Built from names versions the reader can rely on",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "ib-page-depth",
+        "by": "marketing-strategist",
+        "version": 4,
+        "text": "Insurance Brokers page: say it is the detailed explanation and list areas from the product files: sales and quotes, claims, renewals, finance, payroll, client app, company portal, workflow and reporting. Smart tools only where accurate, such as reading uploaded documents.",
+        "rule": "Amendment 6: each product page carries a detailed, professionally written explanation",
+        "kind": "note",
+        "section": "pages",
+        "state": "recorded"
+      },
+      {
+        "id": "app-address-state",
+        "by": "marketing-strategist",
+        "version": 4,
+        "text": "Limits says the client app address is given and set on the host, but website-concept v33 still lists it as open with the client. Check the host holds it before the build and close that item; if it does not, carry it here as an open item with the client.",
+        "rule": "A stated fact matches the other current documents of the order",
+        "kind": "note",
+        "section": "limits",
+        "state": "recorded"
       }
     ],
     "returns": 1,
@@ -614,7 +493,7 @@
       },
       {
         "goal": "Marketing starts in the client app.",
-        "measure": "Counted on its own; never counted as a contact request",
+        "measure": "Clicks on Start MubinFlow - Marketing that open the client app, counted from the site; completed starts only if the app reports them. Never counted as a contact request",
         "target": {
           "notGiven": "Not given: no signed document states a target."
         },
@@ -708,7 +587,7 @@
         "action": "Read the text",
         "priority": "must",
         "sections": [
-          "The Privacy text as filed"
+          "The Privacy text as filed, re-edited for language only"
         ]
       },
       {
@@ -717,7 +596,7 @@
         "action": "Read the text",
         "priority": "must",
         "sections": [
-          "The Terms text as filed"
+          "The Terms text as filed, re-edited for language only"
         ]
       }
     ],
@@ -725,12 +604,12 @@
       "audiences": [
         {
           "who": "UAE businesses of every company size: small, mid-sized and large. Owners and managers decide.",
-          "need": "Most business software sells separate modules. Each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections. Built for UAE businesses, Arabic and English.",
+          "need": "See in seconds a complete system for their sector and reach it in one step.",
           "device": "Phone and desktop"
         },
         {
           "who": "Insurance brokers' staff and their clients use the demo screens.",
-          "need": "See what the screens show, with demo data.",
+          "need": "Judge how it serves their staff and clients, on the screens with demo data.",
           "device": "Phone and desktop"
         }
       ],
@@ -739,6 +618,11 @@
           "item": "Demo screens of MubinFlow - Insurance Brokers (fictional data): 8 files on file",
           "bringer": "client",
           "arrives": "2026-12-18"
+        },
+        {
+          "item": "Demo screens of MubinFlow - Marketing (fictional data): 8 screen captures made by the agency on 2026-12-21",
+          "bringer": "web-developer",
+          "arrives": "2026-12-21"
         },
         {
           "item": "DET Dubai Trader Licence No. 1633275; no TRN",
@@ -762,18 +646,18 @@
       "deliveryWeeks": {
         "notGiven": "Not given: no signed document states a delivery time."
       },
-      "tech": "Forms: Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment.\nFooter on every page, exactly:\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies\nNo TRN.",
+      "tech": "Forms: Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment.\nContact requests inbox: given; set on the host.\nClient app address: given; set on the host.\nFooter on every page, exactly:\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies\nNo TRN.",
       "outOfScope": [
         "Any price",
         "Any compliance or certification claim",
-        "Any promise of a result, of higher efficiency or of fewer staff, and any figure for them (Amendment 9)",
-        "Describing any product as only a CRM or ERP (Amendments 9, 12)",
-        "Any coming-soon product, roadmap, coming-soon mark or count of further products, on any page, concept or picture (Amendment 11)",
-        "Marketing Start leading to Contact (Amendment 5: it opens the client app)",
-        "Any wording that narrows the company to small businesses (Amendments 3, 12)",
+        "Any promise of a result, of higher efficiency or of fewer staff, and any figure for them",
+        "Describing any product as only a CRM or ERP",
+        "Any coming-soon product, roadmap, coming-soon mark or count of further products, on any page, concept or picture",
+        "Marketing Start leading to Contact (it opens the client app)",
+        "Any wording that narrows the company to small businesses",
         "Naming a rival on the site",
         "Legal substance drafted or changed without the managing director",
-        "The short word for smart tools as the lead idea or the emphasis of a page or concept; it never describes our agency's own work to clients (Amendment 12)",
+        "The short word for smart tools as the lead idea or the emphasis of a page or concept; it never describes our agency's own work to clients",
         "The Vision stated as a fact of leadership: it states an aim only"
       ]
     },

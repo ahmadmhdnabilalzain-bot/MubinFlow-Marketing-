@@ -1,0 +1,46 @@
+// The one-at-a-time mode of a social order (LEDGER 4wr): a piece is
+// made and shown, and the next is made only once the owner approved it
+// or commented. Every comment so far is handed to the maker.
+import { runSlot } from "./jobs";
+import { save, show, tell, type Ctx } from "./social-order-ctx";
+import { socialLine } from "./social-order-lines";
+import { carry } from "./social-order-make";
+import type { PieceState, SocialFacts } from "./social-order-types";
+import { settleFirstDay } from "./social-first-day";
+
+const answered = (p: PieceState | undefined) => p === undefined
+  || p.status === "approved" || p.request !== undefined;
+
+async function makeOne(c: Ctx, n: number, f: SocialFacts) {
+  const comments = c.rec.pieces.flatMap((p) => p.request ?? []);
+  // the first day is settled once, so each piece keeps its own day
+  c.rec.firstDay ??= settleFirstDay(f.firstDay, f.paidAt ?? c.at).day;
+  const made = await c.p.makeNext!(c.client, c.order, n, c.at, comments,
+    { count: f.count, firstDay: c.rec.firstDay, mix: f.perPeriod });
+  if (!made.ok) return { ok: false as const, code: "failed" as const,
+    message: made.message };
+  const p: PieceState = { ...made.piece, status: "held", stage: "first",
+    reminded: false, revised: 0, check: "todo" };
+  c.rec.pieces.push(p);
+  await save(c);
+  await carry(c, p);
+  if (p.check === "passed" && p.status === "held") {
+    await show(c, p, "preview");
+    await save(c);
+  }
+  return { ok: true as const };
+}
+
+/** Makes the next piece when the last one has the owner's word. With
+ * no one-piece maker the order waits: it is never made in bulk. */
+export async function makeNextPiece(c: Ctx, f: SocialFacts) {
+  const n = c.rec.pieces.length;
+  const { count } = f;
+  if (n >= count || !answered(c.rec.pieces[n - 1]) || !c.p.makeNext) return;
+  if (n === 0) await tell(c, "making", "stage",
+    socialLine("making", { count }));
+  const ran = await runSlot(c.e, c.row, c.client,
+    `${c.order}:make:${n}`, `social-order:${c.order}`, c.at, c.zone,
+    () => makeOne(c, n, f));
+  if (ran) c.out.push(ran);
+}

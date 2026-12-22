@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 00:27Z)
+## Current state (22 December, 02:22Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -71,6 +71,52 @@ docs/history/handover-archive.md (top).
   (session_01VEtrwmk9pr1C9zyuEixfXp) has the other open rules.
 - W-CARDS-APP proves a client order can walk from the concept to the
   build with nobody present (stand-ins, PostgreSQL).
+- Real documents signed today: measurement-plan 2 (00:36Z) and
+  website-brief 3 (01:06Z, waits for the owner's one approval of all
+  four). Next: arabic-brand-sheet, then website-copy (both lifts filed).
+- The Arabic checkers must run on the machine that makes Arabic:
+  `bash tools/arabic-tools-setup.sh` (10 to 20 minutes), then export
+  ARABIC_TOOLS_PYTHON and CAMELTOOLS_DATA as it prints. The production
+  image lacks them: W-DEBT-B is adding them (would have stopped every
+  live Arabic order).
+- Accepted looks: home first screen, Insurance Brokers page, Marketing
+  page opening. Site words in all shots are stand-ins.
+- For the owner at launch: the judging hold (4oj) stops every CLIENT
+  order at the concept sign-off and again at visuals, design, motion.
+- arabic-brand-sheet 2 SIGNED 01:36Z (66 seconds, USD 0.86). The gate's
+  bilingual check had forced a rewrite of quoted terms; fixed ca38a4d60.
+- build-match reviewed and joined (4qh closed): ledger-map all green.
+- SOCIAL TEST (4yu, beside the website): four pieces for MubinFlow -
+  Marketing, goal brand awareness, one at a time, no publishing now.
+  W-SOCIAL-TEST session_01VEtrwmMfUhQzBdb84LAviy prepares it on
+  stand-ins. The real run needs the owner's lift of the judging hold for
+  that order (asked 02:05Z).
+- website-brief 4: its lift is filed; needs the two hostSettings rows in
+  the order (4xg, 4xh; asked 02:05Z).
+- New: W-REVIEW-2 session_01VEtrwkezFK5bCCL3KTeWtd (w-debt-b c1539d1bd,
+  w-debt-a cf280757), W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
+- Joined since: w-cards-app (1d54230a6), w-suite-6 d530ea822, site docs
+  5a815f294, 5130684bb.
+- Rehearsal of all four documents on a copy of the real order signs end
+  to end (02:09Z). Joined: ae22fc9f7 (contactForm, legalChanges),
+  fe249758f and 1a74744cf (debt reviews). W-DEBT-B archived; W-IMAGE
+  session_01VEtrwnGKJ3cbK9fmhKe4vp takes the image smoke run.
+- Social test: 7 faults that would give a generic result (carousel was
+  one picture, no shared idea, no script approval); W-SOCIAL-TEST fixes.
+- (done) website-copy waited for: W-REVIEW site docs (the gate's writer
+  judged on its lines only; free engine check first) and W-SITE-DOCS
+  (contactForm, legal texts naming payslips, host settings fact; brief 4
+  is remade after that).
+- In review: w-cards-app 3ece35079, w-debt-a e7d4bea8, w-debt-b 41d3614b.
+  Before a deploy: `app` now also runs the queue worker (memory on the
+  512 MB staging: MARKETING_WORKER=off or a worker service).
+- ALREADY ANSWERED by the owner, never ask again: the Start address
+  (4xh: setting SITE_APP_URL, Render service mubinflow-marketing-staging
+  today) and the contact inbox (4xg: setting SITE_FORM_INBOX, the value
+  is in no container now: needed on the host at go-live). Brief 3 says
+  "not given": W-SITE-DOCS corrects the source, then make brief 4.
+- Still the owner's: English as default language; who approves the
+  final preview (4xe and 4xj say the owner reviews live).
 - NEXT: the documents above (each `make`), the client's approval,
   the Arabic headline gate (it runs inside website-visuals), design and
   build. The client-app address for Marketing's Start is still open.

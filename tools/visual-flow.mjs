@@ -80,6 +80,10 @@
 //     records it done)
 //   node --import tsx tools/visual-flow.mjs approve <order.json>
 //     --version n   (the client's final approval, LEDGER 4lo)
+//   node tools/visual-flow.mjs build-match <order.json> --version n
+//     [--concept id] [--by owner --verdict match|differs]
+//     (LEDGER 4qh: the built page against the approved picture; the
+//     approve command is refused until it matches)
 //   node --import tsx tools/visual-flow.mjs live-check <order.json>
 //     --domain d --points-at ip --pages-dir dir [--type A|CNAME]
 //     [--version n]   (the same functions as the web app's job page)
@@ -121,6 +125,7 @@ import {
 import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
+import { intakeRivalStep } from './lib/rival-scan.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { materialCommand } from './lib/visual-flow-material.mjs';
 import { screensCommand } from './lib/visual-flow-screens.mjs';
@@ -132,6 +137,7 @@ import { spendCommand } from './lib/spend-rule.mjs';
 import { standInCommand } from './lib/stand-in-command.mjs';
 import { ownerJudges } from './lib/judge-by.mjs';
 import { ownerPickCommand } from './lib/owner-pick.mjs';
+import { buildMatchCommand } from './lib/build-match-command.mjs';
 import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 import {
   logo, motion, pick,
@@ -164,10 +170,10 @@ import {
   councilProblems, designBuildProblems, heldNeeds, onlyWhenProblems,
   orderIsPaid, payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
+import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+const read = readOrderFile, write = writeOrderFile; // stamped (4aj)
 
 const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
@@ -363,7 +369,8 @@ export async function main(argv) {
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'screens', 'legal', 'spend',
     'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
-    'owner-answer', 'owner-pick', 'pick', 'motion', ...CLIENT_TALK]
+    'owner-answer', 'owner-pick', 'build-match',
+    'pick', 'motion', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
@@ -384,7 +391,7 @@ export async function main(argv) {
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
     'cards-preview', 'cards-expand', 'amend', 'material', 'screens',
-    'legal', 'spend',
+    'legal', 'spend', 'build-match',
     'stand-in', ...CLIENT_TALK,
     ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
@@ -397,8 +404,10 @@ export async function main(argv) {
     i += !flag || bare ? 1 : 2;
   }
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
-  else if (cmd === 'init') init(file, opts);
-  else if (cmd === 'reintake') reintake(file, opts);
+  else if (cmd === 'init' || cmd === 'reintake') {
+    await (cmd === 'init' ? init : reintake)(file, opts);
+    await intakeRivalStep(file); // LEDGER 4yj
+  }
   else if (CLIENT_TALK.includes(cmd)) {
     await clientCommand(cmd, file, opts, { read, write });
   }
@@ -424,6 +433,9 @@ export async function main(argv) {
   }
   else if (cmd === 'owner-pick') {
     await ownerPickCommand(file, rec, opts, { read, write });
+  }
+  else if (cmd === 'build-match') {
+    await buildMatchCommand(file, opts, { read, write });
   }
   else if (cmd === 'owner-answer') {
     await ownerAnswerCommand(file, { ...opts, answers: rec }, { read, write });

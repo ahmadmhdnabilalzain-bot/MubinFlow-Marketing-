@@ -1,0 +1,48 @@
+4wy live run: one logo order through the real step loop (stand-in
+makers, no model). Intake still carries a naming and old-mark line.
+
+Events: intake, brief-confirmed, paid, routes, picked, kit, kit-gates, approved, accepted, delivered
+
+Zip files:
+  logo/logo.txt
+  business-cards/card-1.txt
+  business-cards/card-2.txt
+  business-cards/card-3.txt
+  signature/signature.txt
+  stamp/round-blue.svg
+  stamp/round-black.svg
+  stamp/rect-blue.svg
+  stamp/rect-black.svg
+  README.txt
+  guide/index.html
+  guide/godaddy.html
+  guide/namecheap.html
+  guide/cloudflare.html
+  guide/squarespace.html
+  guide/hostinger.html
+  guide/porkbun.html
+  guide/ae.html
+  guide/netlify.html
+  guide/vercel.html
+  guide/cloudflare-pages.html
+  guide/github-pages.html
+  guide/cpanel.html
+  guide/dns.html
+  guide/https.html
+  guide/check.html
+  guide/ar/index.html
+  guide/ar/godaddy.html
+  guide/ar/namecheap.html
+  guide/ar/cloudflare.html
+  guide/ar/squarespace.html
+  guide/ar/hostinger.html
+  guide/ar/porkbun.html
+  guide/ar/ae.html
+  guide/ar/netlify.html
+  guide/ar/vercel.html
+  guide/ar/cloudflare-pages.html
+  guide/ar/github-pages.html
+  guide/ar/cpanel.html
+  guide/ar/dns.html
+  guide/ar/https.html
+  guide/ar/check.html

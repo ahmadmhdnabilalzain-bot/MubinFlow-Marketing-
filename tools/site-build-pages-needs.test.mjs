@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CLIENT_APP } from './lib/site-cta.mjs';
-import { needsOf } from './lib/site-build/pages/needs.mjs';
+import { needsOf, withPendingMark } from './lib/site-build/pages/needs.mjs';
 import { linkOf } from './lib/site-build/render.mjs';
 
 const ctx = { first: { groups: [] }, formKey: 'contact', captures: [],
@@ -32,4 +32,10 @@ test('the app button builds for preview and takes the given address', () => {
   assert.equal(linkOf(CLIENT_APP, 'en', ctx), '#client-app-pending');
   assert.equal(linkOf(CLIENT_APP, 'en', { ...ctx,
     clientApp: 'https://app.example' }), 'https://app.example');
+});
+
+test('a waiting button lands on a place the page holds', () => {
+  const page = '<main><a href="#client-app-pending">Start</a></main>';
+  assert.match(withPendingMark(page), /id="client-app-pending" hidden/);
+  assert.equal(withPendingMark('<main></main>'), '<main></main>');
 });

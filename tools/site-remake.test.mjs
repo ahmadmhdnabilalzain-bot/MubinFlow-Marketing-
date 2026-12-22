@@ -13,6 +13,7 @@ import { clientWords } from './lib/site-client-words.mjs';
 import { conceptOf } from './lib/website-makers.mjs';
 import { asksOf, staleFile } from './lib/site-remake.mjs';
 import { revised } from './lib/site-revise.mjs';
+import { measurementPlan } from './lib/site-plan-doc.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const order = () => read('jobs/mubinflow-ae-site/order.json');
@@ -38,7 +39,11 @@ test('a brief just built matches, whatever the writer wrote', async () => {
   assert.equal(changed(body), true);
 });
 
-test('the waiting file is named only when it is stale', () => {
+test('the waiting file is named only when it is stale', async () => {
+  const seat = async ({ task }) => JSON.stringify({
+    text: `${task.split('\n').at(-1).slice(0, 120)}.` });
+  const fresh = await websiteBrief(order(), factsOf(order()),
+    { seat, cacheDir: tmp() });
   const dir = tmp();
   const o = { ...order(), awaiting: [] };
   const file = path.join(dir, 'order.json');
@@ -46,7 +51,7 @@ test('the waiting file is named only when it is stale', () => {
   fs.writeFileSync(doc, JSON.stringify(V2));
   const wait = { artifact: 'website-brief', version: 2, doc };
   assert.equal(staleFile(file, o, wait), doc);
-  fs.copyFileSync('lab/w-site-docs/samples/website-brief.json', doc);
+  fs.writeFileSync(doc, JSON.stringify(fresh.document));
   assert.equal(staleFile(file, o, wait), null);
 });
 
@@ -63,4 +68,15 @@ test('the client\'s words are answered on the new version', async () => {
   assert.deepEqual(document.envelope.answers, []);
   assert.match(document.envelope.openItems[0].item,
     /^Our answer to "The client asks: Say Dubai first": Not changed/);
+});
+
+test('a plan built now matches; a changed choice does not', async () => {
+  const f = factsOf(order());
+  const seat = async () => { throw new Error('no seat is needed'); };
+  const { body } = (await measurementPlan(order(), f,
+    { seat, cacheDir: tmp() })).document;
+  const stale = (b) => codeChanged('measurement-plan', f, null, b);
+  assert.equal(stale(body), false);
+  body.buildList.pop();
+  assert.equal(stale(body), true);
 });

@@ -27,7 +27,7 @@ export const TIMELINE_STEPS = {
   "social-changed": "month", "social-approved": "month",
   "social-silence": "month", "social-settled": "month",
   "social-delivered": "messages",
-  "logo-briefed": null, "logo-named": "messages",
+  "logo-briefed": null,
   "logo-shown": "messages", "logo-more": null, "logo-picked": null,
   "logo-changed": null, "logo-updated": "messages",
   "logo-files": "messages", "logo-checked": null,

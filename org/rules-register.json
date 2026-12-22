@@ -15585,9 +15585,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "Retention days and kept copies are tested. The library ",
-    "screen by month, platform and kind is absent: no 'library' ",
-    "in apps/web/src."
+    "Data side done: marketingLibrary lists by month, platform ",
+    "and kind (packages/marketing library.test). Still open: ",
+    "the screen, whose look comes from our own design agents."
    ],
    "also": [
     "packages/contract/tests/marketing-product-kept.test.ts",
@@ -15844,15 +15844,9 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Only agents and signers can write the trail. Stamping a ",
-    "hand edit needs a field in the run record (src, not in ",
-    "U03)."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "tools/hand-edit.test.mjs",
     "packages/runner/tests/packs.test.ts",
     "packages/marketing/tests/marketing/audit-tamper.test.ts"
    ],
@@ -18719,16 +18713,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Price part enforced (flat 20%, rules-u08). Left: the ",
-    "creator sign-up app, after the gate (4fv); the app sign-up ",
-    "page holds only the client sign-up. Next: W-TALENT-SIGNUP ",
-    "(running)"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/talent-join-page.test.ts",
+    "apps/web/tests/talent-rules.test.ts",
     "tools/rules-u08b.test.mjs"
    ],
    "kinds": "all"
@@ -18773,15 +18761,10 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Price part enforced (20% of the shoot lines, rules-u08). ",
-    "Left: the shooter sign-up app, after the gate (4fv). Next: ",
-    "W-TALENT-SIGNUP (running)"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/talent-join-page.test.ts",
+    "apps/web/tests/talent-rules.test.ts",
     "tools/rules-u08b.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
@@ -19386,21 +19369,8 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Stored study is read, not searched (rivals.test). Still ",
-    "open: the proposal needs [] and sits before the costing in ",
-    "onboarding.json. Not closable by a worker: needing the ",
-    "costing makes a cycle for a client who came by a proposal ",
-    "(client-brief needsWhen proposal; cost-model needs ",
-    "generation-plan and production-plan, which need ",
-    "client-brief). The lead decides how that client is ",
-    "modelled. Next: FIX-PROPOSAL-COST: lead ruling in the ",
-    "brief"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "tools/rivals.test.mjs"
    ],
    "kinds": "all"
@@ -24048,11 +24018,10 @@
    "applies": [
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "ownerGo keeps the preview; build capture judged against it"
+   "check": "code",
+   "evidence": [
+    "tools/build-match.test.mjs",
+    "apps/web/tests/build-gate.test.ts"
    ],
    "kinds": "all"
   },
@@ -24183,12 +24152,10 @@
    "applies": [
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "owner positioning in the order; leader scan; fresh-model ",
-    "bar"
+   "check": "code",
+   "evidence": [
+    "tools/bar-test.test.mjs",
+    "tools/leaders.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24209,12 +24176,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "create pass, then rule pass; blind bar vs leaders and ",
-    "fresh model"
+   "check": "code",
+   "evidence": [
+    "tools/create-edit-pass.test.mjs",
+    "tools/make-concept-wire.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24243,7 +24208,8 @@
    ],
    "also": [
     "tools/no-person-waits.test.mjs",
-    "tools/released-by.test.mjs"
+    "tools/released-by.test.mjs",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -24340,7 +24306,8 @@
    ],
    "also": [
     "packages/marketing/tests/marketing/zip-delivery.test.ts",
-    "tools/no-hosting.test.mjs"
+    "tools/no-hosting.test.mjs",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -24478,7 +24445,8 @@
     "timed runner and some operator notices still open"
    ],
    "also": [
-    "packages/site-deploy/tests/live-auto.test.ts"
+    "packages/site-deploy/tests/live-auto.test.ts",
+    "packages/host-prod/tests/background.test.ts"
    ],
    "kinds": "all"
   },
@@ -25110,12 +25078,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "owner-path acceptance run per rule; done gate in ",
-    "ledger-map"
+   "check": "code",
+   "evidence": [
+    "tools/owner-path.test.mjs",
+    "tools/done-gate.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25131,15 +25097,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "reports name the real-phone gap; WebKit and mobile ",
-    "Chromium runs"
-   ],
-   "also": [
-    "tools/device-profiles.test.mjs",
+   "check": "code",
+   "evidence": [
+    "tools/device-run.test.mjs",
     "tools/device-profiles.test.mjs"
    ],
    "kinds": "all"
@@ -25183,12 +25143,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "per-service rival gate in launch-readiness; blind ",
-    "side-by-side"
+   "check": "code",
+   "evidence": [
+    "packages/pay-stripe/tests/launch.test.ts",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26628,15 +26586,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "per-service rule cards, a check, live A/B; then Fable ",
-    "audit"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/door-split.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26715,15 +26668,10 @@
    "applies": [
     "arabic"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "arabic-gate runs under withScope('arabic-gate'), capped ",
-    "USD 15"
-   ],
-   "also": [
-    "tools/judging-hold.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/arabic-gate-scope.test.mjs",
+    "tools/arabic-gate-uncapped.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26968,15 +26916,9 @@
    "applies": [
     "logo"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "a 4wb self-serve exception kind in rival-gaps, logo rows ",
-    "moved"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "logo-and-identity"
   },
@@ -26995,15 +26937,11 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "talent sign-up pages; client ordering of UGC and shoots ",
-    "off"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/talent-join-page.test.ts",
+    "apps/web/tests/talent-services-closed.test.ts",
+    "packages/signup/tests/talent-not-orderable.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -27021,15 +26959,10 @@
     "logo",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "4wd exception kinds app-edits and studio-meetings; logo ",
-    "rows"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps-after-launch.test.mjs"
    ],
    "kinds": "logo-and-identity"
   },
@@ -27065,14 +26998,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "no 4K in the export question; a 4K ask is made at 1920"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/web-exports.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27130,12 +27058,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Reel films up to 60 s (standard 30-45 s) through the film ",
-    "ask, spend capped and shown before making."
+   "check": "code",
+   "evidence": [
+    "tools/social-genfilm-long.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27186,12 +27111,13 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Client media files of 500 MB and more: streamed to ",
-    "storage, a test with a generated file over 500 MB."
+   "check": "code",
+   "evidence": [
+    "tools/client-memory.test.mjs",
+    "tools/client-memory-wiring.test.mjs",
+    "packages/engine/tests/marketing/period-compare.test.ts",
+    "apps/web/tests/figures-compare.test.ts",
+    "packages/worker-service/tests/client-memory.test.ts"
    ],
    "kinds": "all"
   },
@@ -27210,16 +27136,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Client media files of 500 MB and more: streamed to ",
-    "storage, a test with a generated file over 500 MB."
-   ],
-   "also": [
-    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+   "check": "code",
+   "evidence": [
     "tools/result-lessons.test.mjs",
+    "tools/result-lessons-route.test.mjs",
+    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
     "packages/worker-service/tests/result-lessons-job.test.ts",
     "packages/host-prod/tests/result-lessons-clock.test.ts"
    ],
@@ -27244,12 +27165,11 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Client media files of 500 MB and more: streamed to ",
-    "storage, a test with a generated file over 500 MB."
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-month.test.ts",
+    "apps/web/tests/month-plan.test.tsx",
+    "packages/worker-service/tests/social-calendar.test.ts"
    ],
    "kinds": "all"
   },
@@ -27265,12 +27185,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Client media files of 500 MB and more: streamed to ",
-    "storage, a test with a generated file over 500 MB."
+   "check": "code",
+   "evidence": [
+    "packages/spec-cost/tests/spec-cost.test.ts",
+    "apps/web/tests/social-form.test.ts"
    ],
    "kinds": "all"
   },
@@ -27289,12 +27207,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Client media files of 500 MB and more: streamed to ",
-    "storage, a test with a generated file over 500 MB."
+   "check": "code",
+   "evidence": [
+    "tools/capacity.test.mjs",
+    "apps/web/tests/social-capacity.test.ts",
+    "packages/worker-service/tests/social-month.test.ts"
    ],
    "kinds": "all"
   },
@@ -27312,12 +27229,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Judged runs read no verdict made before the 4vx lift; a ",
-    "test plants an old verdict and shows it is ignored."
+   "check": "code",
+   "evidence": [
+    "tools/verdict-lift-cut.test.mjs",
+    "tools/verdict-void.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27334,12 +27249,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The website judged run is the own-site order (4lc); the ",
-    "judged-run list names no other website order."
+   "check": "code",
+   "evidence": [
+    "tools/judged-runs.test.mjs",
+    "tools/judging-hold.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27362,8 +27275,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "A one-at-a-time mode for the owner's test order: a piece ",
-    "waits for approval or comments before the next."
+    "Mode and one-piece maker built (social-one-by-one.test, ",
+    "social-order-next.test). Still open: the owner's order ",
+    "opened with oneByOne, when the pool is ready."
    ],
    "kinds": "all"
   },
@@ -27380,12 +27294,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The 4wr test order publishes through connect-zernio; a ",
-    "test shows no other publisher is wired."
+   "check": "code",
+   "evidence": [
+    "tools/publisher-one.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27428,15 +27339,14 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Craft files for CGI/VFX, sound, motion graphics and camera ",
-    "ingested; step plans cite them; a test per slice."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/craft-lines.test.mjs",
+    "tools/sound-craft-plan.test.mjs",
+    "tools/camera-craft.test.mjs",
+    "tools/social-genfilm-craft.test.mjs",
+    "tools/craft-retrieval.test.mjs",
+    "tools/craft-cgi-vfx-retrieval.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27524,15 +27434,10 @@
     "logo",
     "card"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Add exception kind logo-scope for 4wy, a planted test, and ",
-    "mark the card, naming, strategy, packaging rows."
-   ],
-   "also": [
-    "tools/rival-gaps.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/logo-scope.test.mjs",
+    "packages/worker-service/tests/logo-scope.test.ts"
    ],
    "kinds": "logo-and-identity"
   },
@@ -27548,15 +27453,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Report shows cost per result, return and platform share; ",
-    "14 after-sale rows to exception human-calls."
-   ],
-   "also": [
-    "tools/rival-gaps.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/ads-no-call.test.mjs",
+    "tools/rival-gaps.test.mjs",
+    "packages/worker-service/tests/ads-roi-proof.test.ts"
    ],
    "kinds": "all"
   },
@@ -27573,15 +27474,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Plan and scripts first, 2 working days to approve, first ",
-    "day 5 UAE working days after payment."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-script.test.ts",
+    "packages/worker-service/tests/review-scriptfirst.test.ts"
    ],
    "kinds": "all"
   },
@@ -27597,15 +27493,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Plan and scripts first, 2 working days to approve, first ",
-    "day 5 UAE working days after payment."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-calendar.test.ts"
    ],
    "kinds": "all"
   },
@@ -27672,15 +27562,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Order judgeBy owner; test that no judge seat or floor ",
-    "judge runs; concepts stop at the owner."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/own-site-owner-judge.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27791,15 +27675,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
-    "test in its run."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/site-owner-rules.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27841,15 +27719,9 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "judgeBy owner keeps the creative director loop and turns ",
-    "off only the floor judge and judged marks."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/own-site-owner-director.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27893,10 +27765,6 @@
    "check": "code",
    "evidence": [
     "tools/web-fix-site.test.mjs",
-    "tools/web-fix-site.test.mjs",
-    "tools/web-fix-site.test.mjs",
-    "tools/web-fix-site.test.mjs",
-    "tools/web-fix-site-form.test.mjs",
     "tools/web-rebuild.test.mjs"
    ],
    "kinds": "seo-geo"
@@ -27913,15 +27781,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Typed sign-off of client-brief in the order, by the owner, ",
-    "through visual-flow signoff."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/own-site-brief-signoff.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27940,17 +27802,9 @@
    "applies": [
     "3D"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "web200 rows that cut visuals are marked visuals-win a ",
-    "check fails if a fix removes motion or 3D from a site"
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs",
-    "tools/web-fix-site.test.mjs",
-    "tools/web-rebuild.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/web-fix-keeps-motion.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -27970,10 +27824,7 @@
    "check": "code",
    "evidence": [
     "tools/web-fix-site.test.mjs",
-    "tools/web-fix-site.test.mjs",
-    "tools/web-fix-site.test.mjs",
-    "tools/site-qa.test.mjs",
-    "tools/web-b-adapters.test.mjs"
+    "tools/site-qa.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27994,12 +27845,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "whole-offer check refuses a one-product concept ",
-    "family-feature check on the message"
+   "check": "code",
+   "evidence": [
+    "tools/concept-gate-wiring.test.mjs",
+    "tools/concept-whole-offer.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28020,12 +27869,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "brief-coverage check in the concept door for every service ",
-    "statements set emphasis only; tests fail first"
+   "check": "code",
+   "evidence": [
+    "tools/concept-gate-wiring.test.mjs",
+    "tools/brief-coverage.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28041,13 +27888,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "sector-leader study filed before concepts; each concept ",
-    "names its pattern fresh-eyes first-screen check names ",
-    "sector and offer, else refused"
+   "check": "code",
+   "evidence": [
+    "tools/concept-gate-wiring.test.mjs",
+    "tools/own-site-owner-director.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28070,12 +27914,9 @@
     "3D",
     "picture"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "preview step refused for a judgeBy owner order until the ",
-    "owner picks owner pick recorded through owner-answer"
+   "check": "code",
+   "evidence": [
+    "tools/owner-pick.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28137,12 +27978,11 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "field-level repair for every concept gate fault council ",
-    "and concept runs resume from the last passed part"
+   "check": "code",
+   "evidence": [
+    "tools/converge.test.mjs",
+    "tools/review-converge.test.mjs",
+    "tools/card-steps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28204,13 +28044,10 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "amend client brief v8 to v9 through the flow: live ",
-    "products only remake council and concepts from v9; gates ",
-    "and tests follow"
+   "check": "code",
+   "evidence": [
+    "tools/own-site-brief-v9.test.mjs",
+    "tools/concept-gate-wiring.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28234,13 +28071,10 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "brief v9: brand definition, Vision section, actions, AI ",
-    "wording, rival set creative director studies the rival set ",
-    "before concepts"
+   "check": "code",
+   "evidence": [
+    "tools/own-site-brief-v9.test.mjs",
+    "tools/review-own-site-4.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28258,13 +28092,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "no pick change lock on website orders; build starts on ",
-    "selection concepts selectable on the client's page within ",
-    "the day"
+   "check": "code",
+   "evidence": [
+    "tools/pick-lock.test.mjs",
+    "apps/web/tests/concepts.test.ts"
    ],
    "kinds": "all"
   },
@@ -28353,13 +28184,10 @@
     "picture",
     "card"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "stage 1: sheet, card contract, card gates, writers and ",
-    "choice, text run stage 2: pictures with code-set facts; ",
-    "expansion of the pick"
+   "check": "code",
+   "evidence": [
+    "tools/gate-rules-card.test.mjs",
+    "tools/card-steps.test.mjs"
    ],
    "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
@@ -28380,12 +28208,10 @@
     "card",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Nano Banana preview per card with logo and screens as ",
-    "references reader checks facts; one remake; else held"
+   "check": "code",
+   "evidence": [
+    "tools/card-preview.test.mjs",
+    "tools/card-steps.test.mjs"
    ],
    "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
@@ -28446,6 +28272,9 @@
     "sheet rivals read from order data; global leaders; weak ",
     "sites dropped intake rival scan follows the same rule for ",
     "every client"
+   ],
+   "also": [
+    "tools/intake-rival-scan.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28540,13 +28369,10 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "client dashboard timeline of every recorded order step ",
-    "from the order's records; client language; internals ",
-    "hidden"
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/timeline-records.test.ts",
+    "apps/web/tests/order-timeline.test.tsx"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28660,6 +28486,52 @@
    "check": "code",
    "evidence": [
     "tools/done-gate.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yu",
+   "source": {
+    "ledger": "4yu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"in parallel you test another service such as the social ",
+    "media\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An order of four named pieces through the coded flow, ",
+    "opened with oneByOne for the owner's own page, with a test ",
+    "on its four kinds."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yv",
+   "source": {
+    "ledger": "4yv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked (1) to add his two answers of 21 December to ",
+    "the website order (contact requests go to his inbox, ",
+    "\"Start\" opens the app) and (2) to let our senior agents ",
+    "review each of the four social pieces before he sees them, ",
+    "for that one o"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/judging-hold.test.mjs",
+    "tools/judged-runs.test.mjs"
    ],
    "kinds": "all"
   },

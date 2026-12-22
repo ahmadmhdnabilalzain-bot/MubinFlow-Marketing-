@@ -4,8 +4,9 @@
 // cookie, keeps no address and logs nothing a visitor typed.
 import { d1Store } from "../d1-count";
 import { createCounter, type Events, type Values } from "../site-count";
-import { limited, runHeld, takeForm, type Env, type FormConfig,
-  type MailOf } from "./cloudflare-form";
+import { plain, readPost, split } from "../site-post";
+import { formReady, limited, runHeld, takeForm, type Env,
+  type FormConfig, type MailOf } from "./cloudflare-form";
 
 export type { Env } from "./cloudflare-form";
 export type SiteWorkerConfig = {
@@ -14,7 +15,6 @@ export type SiteWorkerConfig = {
   form: FormConfig;
   events: Events; values: Values;
 };
-const MAX_BYTES = 10_000;
 /** Server-counted events end "_sent"; the browser's end "_clicked". */
 const SENT = /_sent$/;
 const CLICKED = /_clicked$/;
@@ -24,50 +24,47 @@ const json = (body: unknown, status = 200) => new Response(
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store" } });
 
-async function read(req: Request): Promise<Record<string, string>> {
-  const text = await req.text();
-  if (text.length > MAX_BYTES) throw new Error("too large");
-  if ((req.headers.get("content-type") ?? "").includes("json")) {
-    return JSON.parse(text) as Record<string, string>;
-  }
-  return Object.fromEntries(new URLSearchParams(text));
-}
-
-/** The product and the enquiry type travel at the top of the message:
- * the form handler takes its own fields only. */
-function split(post: Record<string, string>) {
-  const { product = "", kind = "", message = "", ...rest } = post;
-  const head = [product && `product: ${product}`,
-    kind && `type: ${kind}`].filter(Boolean).join(", ");
-  const out: Record<string, string> = { ...rest,
-    message: [head, message].filter(Boolean).join("\n") };
-  return { product, rest: out };
-}
-
 export function createSiteWorker(config: SiteWorkerConfig,
   mailOf?: MailOf) {
   const counter = (env: Env) => createCounter({ events: config.events,
     values: config.values, store: d1Store(env.COUNTS) });
   const named = (re: RegExp) => Object.keys(config.events)
     .filter((e) => re.test(e));
+  /** A counting fault never undoes a delivered enquiry. */
+  async function countSent(env: Env, product: string, language: string,
+    sendId: string): Promise<void> {
+    try {
+      for (const event of named(SENT)) {
+        await counter(env)({ event, sendId,
+          params: { product, language },
+          test: env.STAGE === "preview" });
+      }
+    } catch { console.error("count failed after a delivered enquiry"); }
+  }
   async function form(req: Request, env: Env): Promise<Response> {
     const submit = takeForm(config.form, env, mailOf);
     if (!submit) return json({ ok: false, code: "not-connected" }, 503);
     if (await limited(req, env)) return json(
       { ok: false, code: "rate-limited" }, 429);
-    const { product, rest } = split(await read(req));
+    const sent = split(await readPost(req));
+    if (!sent) return json({ ok: false, code: "invalid-input" }, 422);
+    const { product, rest } = sent;
     const answer = await submit(rest);
     if (!answer.ok) return json(answer, 422);
-    for (const event of named(SENT)) {
-      await counter(env)({ event, sendId: answer.receipt.submissionId,
-        params: { product, language: rest["lang"] ?? "" },
-        test: env.STAGE === "preview" });
-    }
+    await countSent(env, product, rest["lang"] ?? "",
+      answer.receipt.submissionId);
     return json(answer);
   }
   async function click(req: Request, env: Env): Promise<Response> {
-    const { event = "", language = "", sendId } = await read(req);
-    if (!named(CLICKED).includes(event)) return json({ ok: false }, 422);
+    if (env.STAGE !== "preview" && !env.LIMIT) {
+      return json({ ok: false, code: "not-connected" }, 503);
+    }
+    if (await limited(req, env, "click:")) {
+      return json({ ok: false, code: "rate-limited" }, 429);
+    }
+    const { event = "", language = "", sendId } = await readPost(req);
+    if (!named(CLICKED).includes(event)
+      || (sendId && !plain(sendId))) return json({ ok: false }, 422);
     await counter(env)({ event, params: { language },
       ...(sendId ? { sendId } : {}),
       test: env.STAGE === "preview" });
@@ -79,6 +76,10 @@ export function createSiteWorker(config: SiteWorkerConfig,
       const is = url.pathname === `/api/forms/${config.form.id}` ? form
         : url.pathname === "/api/count" ? click : undefined;
       if (!is) return json({ ok: false }, 404);
+      // the go-live test request: reads only
+      if (is === form && req.method === "GET") {
+        return json(await formReady(env, mailOf));
+      }
       if (req.method !== "POST") return json({ ok: false }, 405);
       const from = req.headers.get("origin");
       if (from && from !== url.origin) return json({ ok: false }, 403);

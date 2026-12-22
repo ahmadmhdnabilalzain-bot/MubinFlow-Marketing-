@@ -3452,6 +3452,10 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/judged-runs.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
    "match": "org/seat-work.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
