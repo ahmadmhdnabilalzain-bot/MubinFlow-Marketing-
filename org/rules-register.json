@@ -28504,6 +28504,29 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yu",
+   "source": {
+    "ledger": "4yu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"in parallel you test another service such as the social ",
+    "media\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An order of four named pieces through the coded flow, ",
+    "opened with oneByOne for the owner's own page, with a test ",
+    "on its four kinds."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

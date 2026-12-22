@@ -4468,3 +4468,13 @@ The owner's words are in
   check". Rule: the done check stays as it is (4st): a visual record
   without a model-call trace is not done, whatever reason it gives; no
   field, flag or note stands in for the trace.
+- **4yu** (2026-12-22) Owner: "in parallel you test another service such
+  as the social media", then: "We can assume also that i am the client
+  with mubinflow. I want 1 static post, 1 reel cinematic, 1 motion
+  graphics, and one carousel". Rule: the social test runs beside the
+  website, no longer after it. The client is MubinFlow - Marketing with
+  the owner as the client (4wr), and the order is four pieces in place
+  of package 1's sixteen: one static post, one cinematic reel, one
+  motion graphics video, one carousel. The rest of 4wr stands: made
+  through the coded flow, shown one at a time, nothing posts without
+  the owner's approval of that piece; Zernio publishes (4ws).
