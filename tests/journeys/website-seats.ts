@@ -25,7 +25,6 @@ import {
 // @ts-expect-error plain module of the flow's tools
 import { stateOf } from "../../tools/lib/website-state.mjs";
 import type { Trail, Lang } from "./kit";
-import { chooseMotion } from "./website-motion";
 import { cardSeams, designSaid, matchSeat } from "./website-cards";
 import { after } from "./website-after";
 import { payAndStart, type World } from "./world";
@@ -339,13 +338,6 @@ export function seats(w: World, c: Ctx) {
         }
       }
       return { steps, st: stateOf(readOrder(file)) };
-    },
-    /** The client's motion choice, written to the order file by the
-     * app's own server function (WL-6). */
-    async chooseMotion(motion: string) {
-      const r = await chooseMotion(c.client, c.job, motion, {
-        MARKETING_ORDERS_DIR: w.ordersDir });
-      return { refused: !r.ok, lines: r.ok ? [] : [r.message] };
     },
     ...after(w, c),
     /** The clock moves on, then the jobs run once. */

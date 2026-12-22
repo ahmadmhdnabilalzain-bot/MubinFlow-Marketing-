@@ -7,6 +7,7 @@ import { keptColourFaults } from './lib/gate-rules-card.mjs';
 import { contrastProblems, contrastRatio }
   from './lib/make-concept-design.mjs';
 import { themeOf } from './lib/site-build/theme.mjs';
+import { groundFacts } from './lib/concept-facts-ground.mjs';
 
 const order = (hex) => ({ brand: { kind: 'existing',
   logo: { file: 'logo.svg' }, colours: [{ hex }] } });
@@ -33,4 +34,11 @@ test('the built site wears the one colour', () => {
   const t = themeOf(['#C2410C']);
   assert.equal(t.accent.toUpperCase(), '#C2410C');
   assert.ok(contrastRatio(t.ink.slice(1), t.bg.slice(1)) >= 4.5);
+});
+
+test('the concept keeps a palette of three from one colour', () => {
+  const brand = { colours: ['C2410C'], logo: 'logo.svg' };
+  const rule = { marketingLogoForGround: () => 'logo.svg' };
+  assert.deepEqual(groundFacts({ palette: [] }, brand, rule).palette,
+    withInkAndGround(['C2410C']));
 });

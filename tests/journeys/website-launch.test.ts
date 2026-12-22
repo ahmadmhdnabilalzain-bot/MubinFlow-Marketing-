@@ -137,27 +137,16 @@ const walk = (lang: Lang) => async () => {
   say(`pick: ${picked} joined the order at once; its picture is the `
     + `approved one (${owned.card.picture.slice(0, 19)}...)`);
   t.did("pick");
-  // 8. the pictures, the design, the motion choice and the build
-  const more = await s.advance(30);
-  say(`steps after the pick: ${more.steps.join(" > ")}`);
-  expect(more.st.step).toBe("website-motion-choice");
-  const mc = (await said()).find((m) => m.key.endsWith(
-    "/website-motion-choice"));
-  expect(mc, "the client was not asked for the motion").toBeDefined();
-  t.line("motion-choice", mc!);
-  say(`client sees (${lang}): "${mc![lang].slice(0, 100)}"`);
-  const chose = await s.chooseMotion("static");
-  say(`WL-6 fixed: the client's static choice was written to the order `
-    + `file by the app's own function: ${chose.refused
-      ? chose.lines.join("; ") : "ok"}`);
-  expect(chose.refused).toBe(false);
-  expect(readOrder(s.file()).motion.motion).toBe("static");
+  // 8. the pictures, the design and the build: a picked card states its
+  // own motion, so nobody is asked anything on the way (4xm)
   const built = await s.advance(30);
-  say(`steps after the motion choice: ${built.steps.join(" > ")}`);
-  say("WL-7 fixed: a static choice never waited for a motion maker: "
-    + `${built.steps.includes("website-motion") ? "it waited" : "it did "
-      + "not wait"}`);
+  say(`steps after the pick: ${built.steps.join(" > ")}`);
+  expect(built.steps).not.toContain("website-motion-choice");
   expect(built.steps).not.toContain("website-motion");
+  expect((await said()).some((m) => m.key.endsWith(
+    "/website-motion-choice"))).toBe(false);
+  say("WL-7 fixed: a card's motion waited for no choice and no motion "
+    + "maker");
   // 9. the preview link: the client is told to check the site
   expect(built.st.step).toBe("approve");
   // the runner compared the built page with the approved picture itself

@@ -6,6 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 // @ts-expect-error plain module of the flow's tools
+import { withInkAndGround } from "../../tools/lib/brand-pair.mjs";
+// @ts-expect-error plain module of the flow's tools
 import { standInDeps } from "../../tools/lib/card-steps-testkit.mjs";
 
 type Seams = { models: unknown; readerModel: unknown; brandDir: string;
@@ -37,7 +39,10 @@ export function cardSeams(order: () => string) {
         status: "approved", headline: "Rooms that feel settled / غرف هادئة",
         centralIdea: "the cake, made to order", message: "made to order",
         leadBelief: "fresh", statement: "S1", lookAndFeel: "warm",
-        layout: ["hero", "shop", "contact"], palette: CARD_COLOURS,
+        // the seat keeps the palette as given: the kept colours, with
+        // ink and ground where the brand has one colour alone
+        layout: ["hero", "shop", "contact"],
+        palette: withInkAndGround(CARD_COLOURS),
         heroTreatment: "the cake" } };
     } };
 }
