@@ -3,7 +3,7 @@
 // replies a chat allows or refuses, the API over the same data, and
 // the delivered zip: only the client it was delivered to can fetch it.
 import { expectServedArabic } from "./ar-served";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { vi, afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -236,6 +236,17 @@ describe("the delivered zip", () => {
       expect((await zipOf(w.owner, CLIENT, w.job, 2)).ok).toBe(false);
       expect((await zipOf(w.owner, CLIENT, "C-9999-J001", 1)).ok)
         .toBe(false);
+    });
+  it("is refused when the job cannot be read to hold the release",
+    async () => {
+      const store = w.kit.ports.store;
+      const real = store.get.bind(store) as (...a: unknown[]) => unknown;
+      const spy = vi.spyOn(store, "get").mockImplementation((async (
+        ...a: unknown[]) => (a[1] === "job" ? { ok: false,
+        code: "unavailable", message: "down" } : real(...a))) as never);
+      const r = await zipOf(w.owner, CLIENT, w.job, 1);
+      spy.mockRestore();
+      expect(r).toMatchObject({ ok: false, code: "final-check" });
     });
   it("is refused when the kept bytes no longer match the record",
     async () => {

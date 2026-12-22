@@ -209,7 +209,8 @@ export async function zipOf(seat: Seat, client: string, job: string,
   if (d.ok) {
     // a site's zip leaves only while its build is the approved one (4qh)
     const j = await s.value.ports.store.get(client, "job", job);
-    if (j.ok && j.record.kind === "website"
+    // a job we cannot read may be a site: its zip does not leave
+    if (!j.ok || j.record.kind === "website"
       && await releaseGate(s.value, client, job)) {
       return no("final-check", "our final checks are not finished");
     }
