@@ -1,15 +1,21 @@
 #!/usr/bin/env node
 // The script and storyboard of our order's cinematic reel (p3), free of
 // any film clip: the owner approves the script before the film is made.
-//   node --import tsx tools/social-film-board.mjs script|mend|board|sheet
+//   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
+//   verbs: script | mend | board [n...] | sheet
 import './lib/ts-load.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { mendScript, writeFilmScript } from './lib/social-film-script.mjs';
+import { allowedScenes } from './lib/social-storyboard.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const order = 'mubinflow-social-1', piece = 'p3';
+const [verb, order, piece, ...rest] = process.argv.slice(2);
+if (!['script', 'mend', 'board', 'sheet'].includes(verb) || !order || !piece) {
+  console.error('script | mend | board [n...] | sheet <order> <piece>');
+  process.exit(2);
+}
 const home = path.join(root, 'jobs', order);
 const dir = path.join(home, 'work', piece);
 const job = `INT-social-${order}`;
@@ -19,9 +25,6 @@ fs.mkdirSync(path.join(process.env.MF_JOBS_ROOT, 'internal', job),
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const facts = () => { const d = path.join(home, 'records', 'social-facts');
   return json(path.join(d, fs.readdirSync(d)[0])).value.brief; };
-const SCREEN = path.join(root, 'docs/briefs/site-v3-client/screens/'
-  + 'insurance-brokers/social/broker-renewals.png');
-
 const { withUsage } = await import('./lib/usage.mjs');
 const { inPiece } = await import('./lib/generation-lift.mjs');
 const piecewise = (fn) => inPiece({ order, piece,
@@ -40,10 +43,11 @@ async function writeScript(mend) {
     return String(r.content);
   });
   const file = path.join(dir, 'script.json');
+  const onFile = path.join(home, 'ideas-on-file.json');
   const got = mend
     ? await mendScript({ ask, write, brief: facts(), got: json(file) })
     : await writeFilmScript({ ask, write, brief: facts(),
-      onFile: json(path.join(home, 'ideas-on-file.json'))[0].line });
+      onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(got, null, 1)}\n`);
   console.log(JSON.stringify(got.script, null, 1), got.reading,
@@ -54,15 +58,28 @@ async function board(only) {
   const door = await import('./lib/people-door.mjs');
   const sp = await import('./lib/social-people.mjs');
   const { script } = json(path.join(dir, 'script.json'));
-  const base = sp.characterOf({ business: 'brokerage', order: `${order}-p3` })
-    .character;
-  const c = { ...base, age: 34 };
+  const base = sp.characterOf({ business: facts().business,
+    order: `${order}-${piece}` }).character;
+  const who = script.person.who;
+  const c = { ...base, age: script.person.age, sheet: who };
   const o = { job, dir, ratio: '9:16', d: {},
     model: door.pictureModel('people', { width: 1080, height: 1920 }) };
-  const shots = script.shots.map((x, i) => ({ ...x, n: i + 1 }))
+  const wanted = script.shots.map((x, i) => ({ ...x, n: i + 1 }))
     .filter((x) => !x.screen && (!only || only.includes(x.n)));
-  const scene = (x) => sp.peoplePrompt({ character: c, scene: `${x.still} A `
-    + 'woman in her thirties. A still from a live-action film.' }).prompt;
+  const shots = await allowedScenes({ shots: wanted, say: console.log,
+    check: (still) => sp.peoplePrompt({ character: c,
+      scene: `${still} ${who}. A still from a live-action film.` }),
+    rewrite: async (still, why) => {
+      const { claudeAsk } = await import('./lib/claude-ask.mjs');
+      const { loopConfig, loopModels } = await import(
+        './lib/gen-loop-config.mjs');
+      return (await metered('rescene', () => claudeAsk({ step: 'adjust',
+        model: loopModels(loopConfig()).draft, system: '', files: [],
+        task: `This first frame was refused: ${why}. Write it again without `
+          + `that, the same moment. Answer with the prompt only.\n${still}` })))
+        .text;
+    } });
+  const scene = (x) => x.prompt;
   await piecewise(() => door.personOf(o, c, scene(shots[0])));
   const make = async (x) => {
     try {
@@ -79,8 +96,8 @@ async function board(only) {
 
 function sheet() {
   const { script } = json(path.join(dir, 'script.json'));
-  const files = script.shots.map((x, i) => (x.screen ? SCREEN
-    : path.join(dir, `shot-${i + 1}.png`)));
+  const files = script.shots.map((x, i) => (x.screen
+    ? path.join(root, x.screen) : path.join(dir, `shot-${i + 1}.png`)));
   const have = files.filter((f) => fs.existsSync(f));
   const cell = (i) => `[${i}]scale=360:640:force_original_aspect_ratio=`
     + `decrease,pad=366:646:-1:-1:white[c${i}]`;
@@ -93,14 +110,12 @@ function sheet() {
     `${have.map((_, i) => cell(i)).join(';')};${have.map((_, i) =>
       `[c${i}]`).join('')}xstack=inputs=${have.length}:layout=${lay}:`
     + 'fill=gray', '-frames:v', '1', '-q:v', '4',
-    path.join(out, 'p3-board.jpg')]);
+    path.join(out, `${piece}-board.jpg`)]);
   if (r.status !== 0) throw new Error(String(r.stderr));
   console.log(`${have.length}/${files.length} frames`);
 }
 
-const [verb, ...rest] = process.argv.slice(2);
 if (verb === 'script') await writeScript();
 else if (verb === 'mend') await writeScript(true);
 else if (verb === 'board') await board(rest.length && rest.map(Number));
-else if (verb === 'sheet') sheet();
-else { console.error('script | mend | board [n...] | sheet'); process.exit(2); }
+else sheet();
