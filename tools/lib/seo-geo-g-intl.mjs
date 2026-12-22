@@ -84,6 +84,12 @@ function brandTokens(site) {
   }
   return t;
 }
+/** The maker the signed footer credits: that exact string is a name. */
+const MAKER = /MubinFlow is made by ([^.!?"]+?), Dubai,/;
+const makersOf = (site) => indexable(site)
+  .map((pg) => MAKER.exec(pg.p.text)?.[1]).filter(Boolean);
+const without = (text, names) =>
+  names.reduce((t, n) => t.split(n).join(' '), text);
 const strip = (s, ok) => s.replace(/[A-Za-z]+/g, (w) =>
   (ok.has(w.toLowerCase()) ? ' ' : w));
 /** True when the text is Arabic, apart from names the brand keeps. */
@@ -110,11 +116,12 @@ export const arabicMetadata = (site) => {
 
 export const mixedCopy = (site) => {
   const ok = brandTokens(site);
+  const makers = makersOf(site);
   return indexable(site).flatMap((pg) => {
     const loc = localeOf(pg);
     return pg.p.flow.filter((f) => f.tag === 'p').flatMap((f) => {
       const ar = count(f.text, AR);
-      const lat = count(strip(f.text, ok), LATIN);
+      const lat = count(strip(without(f.text, makers), ok), LATIN);
       const mixed = loc === 'ar' ? lat > 0.2 * (ar + lat)
         : loc === 'en' && ar > 0;
       return mixed ? [msg(pg.url, `a ${loc} paragraph mixes both scripts: `

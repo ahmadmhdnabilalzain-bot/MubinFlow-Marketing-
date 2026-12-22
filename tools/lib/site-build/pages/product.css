@@ -9,7 +9,7 @@ box-shadow:0 32px 64px -12px rgb(10 14 20/.72),
 .pp-panel img{display:block;inline-size:100%;block-size:100%;
 object-fit:cover;object-position:top;border-radius:8px}
 .pp-name{font-size:1rem;font-weight:600;margin:0 0 1.25rem}
-.sec p.pp-name,p.pp-name{color:var(--ink)}
+.sec .pp-name,.pp-name{color:var(--ink)}
 .pp-live{display:inline-flex;align-items:center;gap:.4rem;font-weight:500;
 margin-inline-start:.75rem}
 .pp-live i{inline-size:8px;block-size:8px;border-radius:99px;
@@ -120,3 +120,5 @@ html[dir=rtl] .pp-floor{--x:32%}
 .pp-shot{--away:16%;animation:forward linear both;animation-timeline:view();
 animation-range:entry 0% cover 40%}
 }}
+/* a flex button drops the space around an isolated Latin name */
+.btn{column-gap:.28em}

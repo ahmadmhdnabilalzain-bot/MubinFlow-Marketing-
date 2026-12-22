@@ -2444,9 +2444,6 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
-      '@payroll/marketing-connect-email':
-        specifier: workspace:*
-        version: link:../connect-email
       '@payroll/marketing-site-forms':
         specifier: workspace:*
         version: link:../site-forms

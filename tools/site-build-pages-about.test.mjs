@@ -1,0 +1,39 @@
+// About opens on the two products standing together, each with a real
+// screen of its own; the Marketing window carries no unreadable extras.
+import fs from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { aboutBody } from './lib/site-build/pages/about.mjs';
+import { appWindow } from './lib/site-build/pages/opening.mjs';
+
+const shot = (id) => ({ src: `img/${id}.avif`, w: 1600, h: 1000 });
+const group = (name, screens) => ({ product: { en: name, ar: name },
+  screens, live: { en: 'Live' }, note: { en: 'Demo' } });
+const ctx = { first: { groups: [group('MubinFlow - Insurance Brokers',
+  ['broker-home']), group('MubinFlow - Marketing', [])] },
+screens: { 'broker-home': shot('broker-home'), 'mk-home': shot('mk-home') },
+captures: [{ product: 'MubinFlow - Marketing', id: 'mk-home' }] };
+const nodes = (t) => [{ k: 'h', level: 1, t }, { k: 'p', t: 'words' }];
+const page = { copy: { callsToAction: [] }, doc: { en: { lead: nodes('About'),
+  sections: [nodes('Is'), nodes('Aim')] } } };
+
+test('one screen of each product opens About', () => {
+  const html = aboutBody(page, 'en', ctx, () => '');
+  const open = html.slice(0, html.indexOf('</section>'));
+  assert.equal(open.match(/<figure/g)?.length, 2);
+  assert.match(open, /broker-home[\s\S]*mk-home/);
+});
+
+test('the app window shows one screen, large', () => {
+  const html = appWindow({ p: { name: 'MubinFlow - Marketing',
+    live: { en: 'Live' }, note: { en: 'Demo' } }, lead: nodes('M'),
+  lang: 'en', ctx, acts: '', ids: ['mk-home', 'broker-home'] });
+  assert.equal(html.match(/<figure/g)?.length, 1);
+});
+
+test('a button keeps the space before an isolated Latin name', () => {
+  // .btn is a flex box: without a gap the <bdi> name touches the verb
+  const css = fs.readFileSync(new URL('./lib/site-build/pages/product.css',
+    import.meta.url), 'utf8');
+  assert.match(css, /\.btn\{column-gap:\.28em\}/);
+});

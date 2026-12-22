@@ -35455,14 +35455,12 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "// the form then refuses rather than take what it cannot ",
-    "deliver."
+    "// with any setting missing there is no door, and the form ",
+    "then refuses"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/mail-door.test.ts"
    ]
   },
   {
@@ -35574,11 +35572,9 @@
     "// at once are two, never one. Ids of counted sends go ",
     "after their day."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-provision.test.ts"
    ]
   },
   {
@@ -35593,6 +35589,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/form-deploy.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// key store must exist already; their ids are facts. ",
+    "Sending is left"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-deploy.test.ts"
    ]
   },
   {
@@ -35653,6 +35662,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/hold.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** Says how many are stuck, never what is in them. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-provision.test.ts",
+    "packages/site-deploy/tests/hold.test.ts"
    ]
   },
   {

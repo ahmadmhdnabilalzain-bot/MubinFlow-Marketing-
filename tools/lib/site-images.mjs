@@ -47,8 +47,11 @@ async function variants(dir, src) {
   return out;
 }
 
-/** The sizes attribute: the width the picture is shown at, at most. */
+/** The sizes attribute: the width the picture is shown at, at most. A
+ * page that knows its layout says so in `data-sizes`. */
 const sizesOf = (tag) => {
+  const stated = get(tag, 'data-sizes');
+  if (stated) return stated;
   const w = Number(get(tag, 'width'));
   return w > 0 ? `(max-width: ${w}px) 100vw, ${w}px` : '100vw';
 };
@@ -76,11 +79,11 @@ export async function optimisePictures(dir, html, seen = {}) {
     const v = await variants(dir, r.src);
     const s = seen[r.src] ?? { top: 0, fold: 900, mount: false };
     const high = rank === r;
+    const sizes = sizesOf(r.tag);
     let tag = strip(r.tag, ['loading', 'fetchpriority', 'decoding', 'sizes',
-      'srcset']).replace(/\s*\/?>$/, '');
+      'srcset', 'data-sizes']).replace(/\s*\/?>$/, '');
     if (!get(tag, 'width') && !get(tag, 'height')) tag += ` width="${
       v.width}" height="${v.height}"`;
-    const sizes = sizesOf(tag);
     tag += ` sizes="${sizes}"`;
     if (high) tag += ' fetchpriority="high" decoding="async"';
     else if (laterCopy(rows, r) || (s.top >= s.fold && !s.mount)) tag
