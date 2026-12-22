@@ -147,6 +147,13 @@ Checks by eye (`lab/w-site-build/`): `handover.mjs` (continuity),
 `windows.mjs` (a frame every tenth of a window; touch on a phone width),
 `edges.mjs` (the shared edges).
 
+## Legal text
+
+The legal pages are the client's filed text. `website-copy.legalChanges`
+(cuts that name things not offered) is applied only when the client has
+approved `website-copy` (signed, not waiting again); a cut whose sentence
+is no longer in the filed text stops the build (`legal-changes.mjs`).
+
 ## Files
 `tools/lib/site-build/`: inputs, copy-parse, ui-words, theme, design,
 design-stage, seat-run, work-cache, css-guard, html, layouts, form,
