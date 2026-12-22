@@ -48,7 +48,9 @@ const nameLines = (name: string): string[] => {
 function label(id: string, m: Member, name: string, s: State, base: Mat,
   ink: string): Item[] {
   const rows = nameLines(name);
-  const most = s.r * (m.shape === 'disc' || m.shape === 'hex' ? 1.62 : 1.76);
+  // inside a hollow ring the words stand in the hole
+  const most = s.r * (ink === m.colour ? 1.3
+    : m.shape === 'disc' || m.shape === 'hex' ? 1.62 : 1.76);
   const tall = s.r * (m.face === 'condensed' ? 0.95 : 0.6);
   const size = Math.min(tall, ...rows.map((t) =>
     (most * 100) / textWidth(t, m.face, 100)));

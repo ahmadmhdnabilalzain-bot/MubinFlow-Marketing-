@@ -20,7 +20,7 @@ const studio = (f) => import(at(`packages/studio/src/${f}.ts`).href);
 const MADE = 'packages/studio/assets/made';
 
 /** The face files and the score, copied where a composition may read. */
-async function assetsOf(direction) {
+export async function assetsOf(direction) {
   const { FACE_FILES } = await studio('families/art/cast');
   const { score } = await studio('families/art/score');
   const { writeWav } = await studio('sound/wav');

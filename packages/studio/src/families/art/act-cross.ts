@@ -34,7 +34,8 @@ function form(c: Ctx) {
       LOCK_HALF, 1);
     return character(`c${i}`, m, name, { x: p.x, y: p.y, r: LOCK_HALF * 0.41,
       turned: 0, away: h.away, gaze: [0, 0], eyes: false,
-      squash: 1 + 0.05 * hit, rot: 0 }, c.f, c.d.ground, i, p.outline);
+      squash: 1 + 0.05 * hit, rot: 0,
+      bare: c.d.lock === 'rings' ? 1 : 0 }, c.f, c.d.ground, i, p.outline);
   });
 }
 

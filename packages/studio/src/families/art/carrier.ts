@@ -30,18 +30,33 @@ export function along(start: Pt, hops: Hop[], g: number): Pt {
 }
 
 /** The message bubble, centred, its tail below left. */
+/** A long message is broken in two, so it stays in the frame at a size
+ * a phone can read. */
+function linesOf(text: string, face: Face, size: number): string[] {
+  const w = text.split(' ');
+  if (textWidth(text, face, size) <= 660 || w.length < 3) return [text];
+  const cut = w.map((_x, i) => i).slice(1).sort((a, b) =>
+    widest(w, a) - widest(w, b))[0]!;
+  return [w.slice(0, cut).join(' '), w.slice(cut).join(' ')];
+}
+
+const widest = (w: string[], at: number): number =>
+  Math.max(w.slice(0, at).join(' ').length, w.slice(at).join(' ').length);
+
 export function bubble(id: string, text: string, who: string, face: Face,
   fill: string, ink: string, m: Mat, size = 64): Item[] {
-  const w = Math.max(textWidth(text, face, size),
+  const rows = linesOf(text, face, size);
+  const w = Math.max(...rows.map((t) => textWidth(t, face, size)),
     textWidth(who, face, 60)) + 100;
+  const more = (rows.length - 1) * size * 1.1;
   const tail: Pt[] = [[-w / 2 + 60, 70], [-w / 2 + 130, 70],
     [-w / 2 + 40, 128]];
-  return [shape(`${id}-tail`, 'carrier', tail, { fill }, m),
-    shape(`${id}-box`, 'carrier', roundRect(w, 200, 60), { fill }, m),
+  return [shape(`${id}-tail`, 'carrier', tail, { fill }, mulY(m, more / 2)),
+    shape(`${id}-box`, 'carrier', roundRect(w, 200 + more, 60), { fill }, m),
     words(`${id}-who`, 'carrier', who, { face, size: 60, fill: ink,
-      opacity: 0.72 }, mulY(m, -22)),
-    words(`${id}-text`, 'carrier', text, { face, size, fill: ink },
-      mulY(m, 58))];
+      opacity: 0.72 }, mulY(m, -22 - more / 2)),
+    ...rows.map((t, i) => words(`${id}-text${i || ''}`, 'carrier', t,
+      { face, size, fill: ink }, mulY(m, 58 - more / 2 + i * size * 1.1)))];
 }
 
 const mulY = (m: Mat, y: number): Mat => {

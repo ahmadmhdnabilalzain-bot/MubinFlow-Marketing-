@@ -133,3 +133,17 @@ test('a seat that cannot be reached: code directs', async () => {
     ask: async () => { throw new Error('refused'); } });
   assert.equal(got.by, 'code');
 });
+
+test('a long name with no wordmark file stays in the safe area', () => {
+  const long = { ...script, close: { ...script.close,
+    brand: 'Qaswa Cooling and Ventilation' } };
+  assert.deepEqual(filmFaults({ d: fallbackDirection(long), s: long }), []);
+});
+
+test('another client keeps its own light brand with no seat at all', () => {
+  const colours = { ground: '#f3efe6', ink: '#17202a', accent: '#c2410c' };
+  const d = fallbackDirection(script, colours);
+  assert.equal(d.ground, colours.ground);
+  assert.equal(d.accent, colours.accent);
+  assert.equal(parseDirection(d, script).ok, true);
+});

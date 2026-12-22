@@ -54,9 +54,12 @@ function mark(c: Ctx, wordmark: string): Item[] {
   });
   const src = `data:image/svg+xml;charset=utf-8,${
     encodeURIComponent(wordmark)}`;
+  // a client with no wordmark file gets its name, fitted to the frame
+  const size = Math.min(150, 85000 / textWidth(c.s.close.brand,
+    c.d.display, 100));
   const art = wordmark ? picture('mark', src, 780, 120, pose(540, 850, 0,
     0.9 + 0.1 * k), clamp01((c.g - 26) / 6)) : words('mark', 'type',
-    c.s.close.brand, { face: c.d.display, size: 150, fill: c.d.paper,
+    c.s.close.brand, { face: c.d.display, size, fill: c.d.paper,
       opacity: clamp01((c.g - 26) / 6) }, pose(540, 900, 0, 0.9 + 0.1 * k));
   return [...bars, art];
 }

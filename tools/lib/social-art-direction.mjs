@@ -23,7 +23,8 @@ export async function directionTask(script, brand, faults = []) {
     + 'then they turn, meet and lock into one form, and the answer comes '
     + 'straight out. Make it unmistakably this client\'s, never generic.',
   `The approved words (never change them): ${JSON.stringify(script)}`,
-  `The client: ${brand?.name ?? ''}. Brand colours: `
+  `The client: ${brand?.name ?? ''}${brand?.sector
+    ? `, ${brand.sector}` : ''}. Brand colours: `
     + `${JSON.stringify(brand?.colours ?? {})}; keep them for ground, `
     + 'paper and accent when given.',
   'Reply with one JSON object and nothing else: {"metaphor": one '
@@ -76,7 +77,7 @@ export async function directionFor({ script, brand, ask, wordmark }) {
     tries.push(got.faults);
   }
   const { fallbackDirection } = await studio('fallback');
-  const got = faultsOf(fallbackDirection(script));
+  const got = faultsOf(fallbackDirection(script, brand?.colours));
   if (!got.ok) throw new Error(`no direction passes: ${got.faults.join('; ')}`);
   return { direction: got.direction, by: 'code', tries };
 }

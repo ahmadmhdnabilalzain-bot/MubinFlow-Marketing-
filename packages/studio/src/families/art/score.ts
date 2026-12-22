@@ -79,6 +79,22 @@ function music(o: Stereo, d: Direction, fps: number): void {
   kick(o, { at: end - 1, len: 0.5, gain: 0.6 });
 }
 
+/** The music steps back for a moment so each landing is heard. */
+function duck(o: Stereo, at: number[]): void {
+  const long = Math.round(0.14 * o.sampleRate);
+  const lead = Math.round(0.012 * o.sampleRate);
+  for (const t of at) {
+    const from = Math.round(t * o.sampleRate) - lead;
+    for (let i = Math.max(0, from); i < from + lead + long; i++) {
+      const down = i < from + lead ? (i - from) / lead
+        : 1 - ((i - from - lead) / long) ** 2;
+      for (const ch of [o.left, o.right]) {
+        if (i < ch.length) ch[i] = (ch[i] ?? 0) * (1 - 0.68 * down);
+      }
+    }
+  }
+}
+
 /** Holds peaks softly under full scale, then fades the very ends. */
 function master(o: Stereo, fps: number): void {
   const n = o.left.length;
@@ -87,7 +103,8 @@ function master(o: Stereo, fps: number): void {
   for (const ch of [o.left, o.right]) {
     for (let i = 0; i < n; i++) {
       const edge = Math.min(1, i / fadeIn, (n - 1 - i) / fadeOut);
-      ch[i] = Math.tanh((ch[i] ?? 0) * 0.95) * edge;
+      // softly driven: less crest, so loudness sits under the peak limit
+      ch[i] = Math.tanh((ch[i] ?? 0) * 1.7) * 0.7 * edge;
     }
   }
 }
@@ -96,6 +113,8 @@ function master(o: Stereo, fps: number): void {
 export function score(d: Direction, fps = 30): Stereo {
   const out = bus(totalFrames(d) / fps);
   music(out, d, fps);
+  duck(out, cuesOf(d).filter((c) => c.sfx === 'slam' || c.sfx === 'button')
+    .map((c) => c.f / fps));
   for (const c of cuesOf(d)) sound(out, c, fps);
   master(out, fps);
   return out;
