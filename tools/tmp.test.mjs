@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { withTmp } from './with-tmp.mjs';
+import { withTmp } from './tmp.mjs';
 
 const leave = (code) => ['-e', 'const fs=require("fs"),os=require("os");'
   + 'fs.mkdtempSync(os.tmpdir()+"/left-");'
@@ -27,6 +27,6 @@ test('every suite script runs inside it', () => {
   const { scripts } = JSON.parse(read('../package.json'));
   for (const s of ['test:tools', 'test:packs', 'test:ts', 'test:core',
     'journeys']) {
-    assert.match(scripts[s], /^node tools\/with-tmp\.mjs /, s);
+    assert.match(scripts[s], /^node tools\/tmp\.mjs /, s);
   }
 });

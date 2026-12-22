@@ -134,8 +134,8 @@ test('a handle stays a handle: no page, no made-up address', () => {
   assert.equal(recs[0].url, undefined);
   assert.equal(recs[0].handle, '@pulse.studio');
   assert.equal(recs[0].dir, null);
-  const at = fs.realpathSync(os.tmpdir());
-  const clone = fs.mkdtempSync(path.join(at, 'refs-'));
+  const tmp = fs.realpathSync(os.tmpdir());
+  const clone = fs.mkdtempSync(path.join(tmp, 'refs-'));
   const seen = [];
   const r = captureBenchmarks(recs, { refDir: clone,
     run: (a) => { seen.push(a); return 0; } });
