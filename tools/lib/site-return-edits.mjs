@@ -34,8 +34,16 @@ export const EDIT_RULES = 'Reviewers returned a UAE business website\'s '
   + 'or heading of LEGAL and `to` the same words in the plural. A point '
   + 'that needs a passage written anew goes in `write`; one only the '
   + 'client or another person can answer goes in `ask`, each with why in '
-  + 'one sentence. Answer one JSON object {"edits":[],"proposals":[],'
-  + '"write":[{"point","why"}],"ask":[{"point","why"}]}.';
+  + 'one sentence. Our own rules stand above a reviewer\'s wording: the '
+  + 'brand is always written "MubinFlow - <Product>" except in the '
+  + 'client\'s own footer line, and that line stays word for word. Where '
+  + 'a point asks for words a rule refuses, or for a change to a line of '
+  + 'the client\'s, leave the text and put the point in `keep` with the '
+  + 'rule as why. Every point is in at least one list. Answer one JSON '
+  + 'object {"edits":[],"proposals":[],"write":[{"point","why"}],'
+  + '"ask":[{"point","why"}],"keep":[{"point","why"}]}.';
+
+const KINDS = ['edits', 'proposals', 'write', 'ask', 'keep'];
 
 const sentences = (text) => String(text ?? '').split('\n')
   .flatMap((l) => l.replace(/^#+\s*/, '').split(/(?<=[.!?؟])\s+/))
@@ -77,19 +85,21 @@ const brought = (f, body, next) => f.pages.filter((p) => !LEGAL.test(p))
 
 export const answerFaults = (f, body, points) => (a) => {
   const open = new Map(editable(body).map((t) => [t.at, t.text]));
-  const said = new Set(['edits', 'proposals', 'write', 'ask']
-    .flatMap((k) => list(a[k]).map((x) => x.point)));
+  const said = new Set(KINDS.flatMap((k) => list(a[k]).map((x) => x.point)));
   const bad = list(a.edits).flatMap((e) => editFaults(f, open, e));
-  return [...bad, ...(bad.length ? []
+  const all = [...bad, ...(bad.length ? []
     : brought(f, body, edited(body, list(a.edits)))),
   ...points.filter((p) => !said.has(p.id)).map((p) =>
-    `${p.id}: has no edit and is in neither write nor ask`)]
-    .map((fault) => ({ field: 'edits', fault }))
+    `${p.id}: is in no list of the answer`)];
+  // a repair may move a point from the edits to the points kept
+  const moved = all.length ? [{ field: 'keep', fault: 'answer this list '
+    + 'whole again, with every point whose words a rule refuses' }] : [];
+  return all.map((fault) => ({ field: 'edits', fault })).concat(moved)
     .concat(list(a.proposals).flatMap((p) => proposalFaults(f, p))
       .map((fault) => ({ field: 'proposals', fault })));
 };
 
-/** The answer to the points: { edits, proposals, write, ask }. */
+/** The answer to the points, a list for each of KINDS. */
 export async function exactEdits(ctx, f, body, points, version) {
   const a = await seatRepaired(ctx, { role: 'copywriter',
     step: `edits-v${version}`, system: EDIT_RULES, facts: f,
@@ -97,8 +107,7 @@ export async function exactEdits(ctx, f, body, points, version) {
       JSON.stringify(editable(body))}\n[END TEXTS]\n[LEGAL]\n${
       JSON.stringify(f.legal ?? {})}\n[END LEGAL]` },
   answerFaults(f, body, points));
-  return Object.fromEntries(['edits', 'proposals', 'write', 'ask']
-    .map((k) => [k, list(a[k])]));
+  return Object.fromEntries(KINDS.map((k) => [k, list(a[k])]));
 }
 
 /** The proposals of `body` with the new ones, one for each sentence. */

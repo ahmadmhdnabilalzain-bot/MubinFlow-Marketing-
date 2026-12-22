@@ -127,14 +127,15 @@ export async function returnedCopy(order, given, before, seats) {
   const all = pointsOf(envelope);
   const asked = all.length ? [...all, ...ruled(f, before.body)] : [];
   const exact = asked.length ? await exactEdits(ctx, f, before.body, asked,
-    version) : { edits: [], proposals: [], write: [], ask: [] };
+    version) : { edits: [], proposals: [], write: [], ask: [], keep: [] };
+  const kept = [...exact.ask, ...exact.keep];
   const body = asked.length ? await corrected(ctx, f, before.body, exact,
     version) : before.body;
   // a rule the corrections left broken is a writer's work after all
   if (asked.length && exact.write.length === 0
     && ruled(f, body).length === 0) {
     return { document: await settled(ctx, order, f, before.body, body,
-      exact.ask, version) };
+      kept, version) };
   }
   const points = all.filter((p) => exact.write.some((w) =>
     w.point === p.id));
@@ -153,7 +154,7 @@ export async function returnedCopy(order, given, before, seats) {
     ...(changes.length ? { legalChanges: changes } : {}) }));
   const document = framed(order, f,
     await reglossedBody(ctx, f, before.body, fixed, version), changes,
-    [...exact.ask.map((u) => ({ id: u.point, why: u.why })), ...unplaced,
+    [...kept.map((u) => ({ id: u.point, why: u.why })), ...unplaced,
       ...ignored(points, of, body, fixed)]
       .map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
   return { document };
