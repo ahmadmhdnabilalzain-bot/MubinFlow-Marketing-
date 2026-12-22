@@ -47,9 +47,8 @@ corrected and passing alone.
 ## After the 13:41 join
 
 Web app: 159 files, 1197 of 1197 passed, 22 minutes. Road: 25 of 25.
-The web live stubs stay at 1 passed, 4 failed. The unsigned council
-record and the outdated stand-in answers are fixed; the one-page
-stand-in site is now refused by the site gates.
+The four one-page live scripts and their test (`web-live-stub`) are
+retired: they proved a build the site gates now refuse.
 
 ## Open
 
@@ -61,5 +60,3 @@ stand-in site is now refused by the site gates.
   store loads the whole marketing package.
 - A client whose agent run keeps retrying gets no daily reading while
   it does: the service skips all of that client's work.
-- The four scripts `web-live-stub` runs prove the one-page build, which
-  the site gates now refuse: retire or rewrite them.

@@ -1,7 +1,6 @@
 // Live proof of R2B-media (LEDGER 4kg, 4vy): one stand-in UAE order
-// through the flow's own build step, as tools/web-assemble-live.mjs
-// does, with the order's own model, film, clip and picture. The draft
-// is a real Sonnet call on the session (4us); the review is held (4ts).
+// through the flow's own build step, with the order's own model, film,
+// clip and picture. The draft is a real Sonnet call on the session (4us); the review is held (4ts).
 //   node --import tsx tools/live/web-media/live.mjs <out-dir>
 import fs from 'node:fs';
 import path from 'node:path';
