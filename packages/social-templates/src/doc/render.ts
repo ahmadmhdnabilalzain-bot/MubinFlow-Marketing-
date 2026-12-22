@@ -3,6 +3,7 @@
 import type { Browser } from "playwright-core";
 import { launch } from "../render";
 import { CONTRAST, FIT, MEASURE } from "./audit";
+import { PLACE_LABEL } from "./label-place";
 import { docPage, type FrameInput } from "./page";
 
 export interface Drawn { file: string; faults: string[] }
@@ -17,6 +18,7 @@ export async function renderFrame(inp: FrameInput, out: string,
       await page.setContent(docPage(inp), { waitUntil: "load" });
       const fit = await page.evaluate(FIT((inp.index ?? 1) === 1)) as
         string[];
+      await page.evaluate(PLACE_LABEL);
       const m = await page.evaluate(MEASURE) as { faults: string[];
         rects: unknown[] };
       await page.screenshot({ path: out, type: "png" });

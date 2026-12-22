@@ -99,7 +99,7 @@ const cached = (file, key) => {
 };
 
 async function ask(t, k, designer) {
-  let faults, previous;
+  let faults, previous, last;
   for (let n = 0; n < TRIES; n++) {
     const task = layoutTask({ brief: k.brief, kind: k.w.kind,
       picture: k.w.picture, frames: framesOf(k.w.design), height: k.height,
@@ -111,9 +111,10 @@ async function ask(t, k, designer) {
     const r = doc ? await tryDoc(t, doc, k)
       : { faults: ['answer one JSON object, a design document'] };
     if (!r.faults.length) return { doc, files: r.files };
-    faults = r.faults.slice(0, 12);
+    faults = r.faults;
+    last = doc ?? last;
   }
-  return { faults };
+  return { faults, last };
 }
 
 /** Designs one piece over its picture (`art` bytes). Returns
@@ -138,8 +139,11 @@ export async function makeLayout({ id, w, art, dir, brand, business,
     const again = was && await tryDoc(t, was, k);
     if (again && !again.faults.length) return done(k, was, again.files);
     const got = await ask(t, k, designer);
+    // a refused design is kept too: when the fault was our renderer's, it
+    // is drawn again free once that is mended, before anyone is asked
+    const doc = got.doc ?? got.last;
+    if (doc) fs.writeFileSync(kept, JSON.stringify({ key, doc }, null, 1));
     if (!got.doc) return { ok: false, reasons: got.faults };
-    fs.writeFileSync(kept, JSON.stringify({ key, doc: got.doc }, null, 1));
     return done(k, got.doc, got.files);
   } finally { await k.browser.close(); }
 }

@@ -60,4 +60,25 @@ describe.skipIf(!marketingChromiumReady())("design document render", () => {
     f.text.box.h = 90;
     expect((await draw(f)).faults.join()).toMatch(/do not fit/);
   }, 60_000);
+
+  // 22 December: a long product name left the label no room beside it
+  it("finds the example label a free place beside a long name", async () => {
+    const file = path.join(path.dirname(out()), "s.png");
+    await draw(frame(), "en").then((d) => fs.copyFileSync(d.file, file));
+    for (const corner of ["top-start", "top-end", "bottom-start",
+      "bottom-end"] as const) {
+      const f = frame();
+      f.mark = { corner, size: 44 };
+      f.text.box = { x: 72, y: corner.startsWith("top") ? 220 : 72, w: 936,
+        h: 420 };
+      f.picture = { source: "screen:s", crop: [0, 0, 1, 0.5],
+        box: { x: 72, y: 660, w: 936, h: 440 } };
+      const d = await marketingRenderFrame({ frame: f, lang: "en",
+        height: 1350, copy, brand: { ...brand, name: "Sample Company "
+          + "Insurance Brokers" }, screens: [{ id: "s", file, shows: "a list",
+          label: { en: "Example screen, made-up data", ar: "مثال" } }] },
+      out());
+      expect(d.faults.filter((x) => /label/.test(x)), corner).toEqual([]);
+    }
+  }, 90_000);
 });
