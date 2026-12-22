@@ -1,0 +1,13 @@
+order opened: <scratch>/order.json
+release before any approval -> REFUSED build match: there is no approved version to release (4qh)
+REFUSED build match: version 2 is not the build record's version 1 (4qh)
+BUILD-MATCH <scratch>/order.json: version 1 match
+record 1|build|rehearsal-1
+seen {"phone":"sha256:2c8daa38289bb61f199f5cb6222702b537e5a1de041cfed73600bb20350fdd2c","arabic":"sha256:2748c00e39f1b5f529ef99408e549550e6bd676de3dd966d021812eaa17559d3"}
+release after approval -> ok
+release after the folder changed -> REFUSED build match: the build of version 1 changed or is gone since it was compared; run build-match again (4qh)
+release with a changed app copy -> REFUSED build match: the delivered copy of version 1 differs from the compared build (4qh)
+captured v1-arabic.png 13225 bytes
+captured v1-phone.png 16294 bytes
+captured v1.png 20046 bytes
+exit 0
