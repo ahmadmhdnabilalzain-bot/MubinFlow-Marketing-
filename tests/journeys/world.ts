@@ -178,7 +178,8 @@ export async function payAndStart(w: World, t: {
 const AR_LINE = "خبز طازج كل صباح";
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready by 8 am.", ar: AR_LINE } };
+  caption: { en: "Fresh bread, ready by 8 am.", ar: AR_LINE },
+  hashtags: ["#UAE", "#Dubai"] };
 
 /** The production seams, records and matrix over the host's database;
  * only the writer and the seats are scripted. */
