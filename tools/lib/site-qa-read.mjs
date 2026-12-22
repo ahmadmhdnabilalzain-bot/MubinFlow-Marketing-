@@ -93,6 +93,9 @@ export function readLoader() {
 
 /** The pictures: where they are, how they load, and what carries them. */
 export function readPictures() {
+  // the fold is the first screen: measured from the top, not where the
+  // keyboard checks left the page (a pinned picture moves with it)
+  scrollTo({ top: 0, behavior: 'instant' });
   const H = innerHeight;
   return [...document.images].filter((i) => i.checkVisibility?.()
     || i.loading === 'lazy').map((i) => {

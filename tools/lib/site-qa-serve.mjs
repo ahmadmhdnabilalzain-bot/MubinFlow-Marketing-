@@ -23,10 +23,15 @@ export function fileFor(root, urlPath) {
   return fs.existsSync(f) && fs.statSync(f).isFile() ? f : null;
 }
 
-/** Serve root; resolves to { origin, close }. */
-export function serve(root) {
+/** Serve root; resolves to { origin, close }. A POST to one of `posts`
+ * is taken and dropped, as the site's server part would take it. */
+export function serve(root, { posts = [] } = {}) {
   const dir = path.resolve(root);
   const server = http.createServer((req, res) => {
+    if (req.method === 'POST' && posts.includes(req.url.split('?')[0])) {
+      res.writeHead(204);
+      return res.end();
+    }
     const f = fileFor(dir, req.url);
     if (!f) { res.writeHead(404); return res.end('not found'); }
     res.writeHead(200, { 'content-type':

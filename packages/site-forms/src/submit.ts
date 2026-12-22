@@ -8,7 +8,7 @@
 // repeat a request), so a resend after a hold takes a fresh
 // submission id, which a reloaded page does by itself; the CRM write
 // is an upsert on the email, so a second try makes no second contact.
-import { marketingHolds } from "@payroll/marketing/marketing";
+import { marketingHolds } from "@payroll/marketing/capability";
 import type { MarketingClock } from "@payroll/marketing/marketing";
 import { judgeSpam } from "./guard";
 import { refuse, type Doors, type SubmitAnswer } from "./answer";

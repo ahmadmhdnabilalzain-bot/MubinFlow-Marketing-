@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "pages": [
+  "en/index.html",
+  "ar/index.html",
+  "en/insurance-brokers.html",
+  "ar/insurance-brokers.html",
+  "en/marketing.html",
+  "ar/marketing.html",
+  "en/about.html",
+  "ar/about.html",
+  "en/contact.html",
+  "ar/contact.html"
+ ],
+ "fallbacks": [],
+ "designPass": {
+  "done": true,
+  "said": [
+   {
+    "page": "marketing",
+    "say": "the statement reads small; give it more scale"
+   }
+  ],
+  "kept": true,
+  "redone": [
+   "marketing"
+  ]
+ },
+ "calls": 8,
+ "seconds": 132,
+ "build": "(scratch folder)"
+}

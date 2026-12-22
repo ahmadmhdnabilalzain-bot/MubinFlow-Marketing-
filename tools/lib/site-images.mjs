@@ -83,7 +83,8 @@ export async function optimisePictures(dir, html, seen = {}) {
     const sizes = sizesOf(tag);
     tag += ` sizes="${sizes}"`;
     if (high) tag += ' fetchpriority="high" decoding="async"';
-    else if (s.top >= s.fold && !s.mount) tag += ' loading="lazy" '
+    else if (laterCopy(rows, r) || (s.top >= s.fold && !s.mount)) tag
+      += ' loading="lazy" '
       + 'decoding="async"';
     else tag += ' decoding="async"';
     const pic = `<picture><source type="image/avif" srcset="${v.avif
@@ -97,6 +98,11 @@ export async function optimisePictures(dir, html, seen = {}) {
   // picture that paints first: it carries the priority then
   return first && !rank ? prioritise(out, first) : out;
 }
+
+// the page is measured by src, so a picture shown again further down
+// has no place of its own: where the page asked for it lazy, it stays so
+const laterCopy = (rows, r) => get(r.tag, 'loading') === 'lazy'
+  && rows.find((x) => x.src === r.src) !== r;
 
 /** The src of the largest picture above the fold, of any format. */
 function firstPainted(html, seen) {

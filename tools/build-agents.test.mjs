@@ -792,10 +792,10 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
 // Every agent carries every platform tool's schema in its front matter,
 // so each new tool adds its block to all files. Owner rule 4yi: a size
 // cap is measured and monitored, never a stop. Each file's line count
-// is filed in org/monitor/agent-lines.json and a file over 1320 lines
+// is filed in org/monitor/line-caps.json and a file over 1320 lines
 // is a warning (1310 was the cap until `artifact_patch`, 4xx).
 const LINES_CAP = 1320;
-const LINES_FILE = path.join(ROOT, 'org', 'monitor', 'agent-lines.json');
+const LINES_FILE = path.join(ROOT, 'org', 'monitor', 'line-caps.json');
 
 test('agent file lines are monitored, never a stop', () => {
   const lines = {};

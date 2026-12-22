@@ -1,0 +1,15 @@
+{
+ "pages": 10,
+ "widths": [
+  320,
+  390,
+  768,
+  1024,
+  1440
+ ],
+ "modes": [
+  "reduced",
+  "no-script"
+ ],
+ "faults": []
+}

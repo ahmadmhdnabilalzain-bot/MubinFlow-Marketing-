@@ -78,3 +78,25 @@ export function pairFaults(name, en, ar) {
   }
   return out;
 }
+
+const same = (a, b) => String(a).trim().toLowerCase()
+  === String(b ?? '').trim().toLowerCase();
+
+/** The client's own Privacy or Terms text: kept in its order, word for
+ * word. A title line of its own is the heading (never printed twice);
+ * a --- line is not a footer. */
+export function parseLegal(text, heading) {
+  const all = nodesOf(text).filter((n) => n.k !== 'br');
+  const own = all[0] && (all[0].k === 'h1' || (all[0].k === 'h2'
+    && same(all[0].t, heading)));
+  const nodes = own ? [{ k: 'h1', t: all[0].t }, ...all.slice(1)]
+    : [{ k: 'h1', t: heading }, ...all];
+  const cut = nodes.findIndex((n) => n.k === 'h2');
+  const lead = cut < 0 ? nodes : nodes.slice(0, cut);
+  const sections = [];
+  for (const n of nodes.slice(lead.length)) {
+    if (n.k === 'h2') sections.push([n]);
+    else sections.at(-1).push(n);
+  }
+  return { lead, sections, footer: [] };
+}
