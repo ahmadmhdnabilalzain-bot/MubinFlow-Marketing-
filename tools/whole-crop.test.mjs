@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { oneCard, wholeCrop } from './lib/whole-crop.mjs';
+import { wholeBand } from './lib/screen-bands.mjs';
 import { wholeScreens, withScreens } from './lib/social-layout-screens.mjs';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
@@ -128,7 +129,28 @@ test('planted: words alone in a set of screens go back; the writer is '
     h: 400 }).frames[0];
   const r = await wholeScreens({ v: 1, frames: [f, f, { text: f.text }] },
     screens, 'en');
-  assert.match(r.faults.join(), /frames\[2\] is words alone/);
+  assert.match(r.faults.join(), /frames\[2\] is without a screen/);
   assert.deepEqual(withScreens({ a: 1 }, { screens: [{ shows: 'x' }] }),
     { a: 1, productScreens: ['x'] });
+});
+
+test('a part of a phone screen never ends on a heading with nothing '
+  + 'under it', async () => {
+  const card = (y) => `<rect x="80" y="${y}" width="1040" height="300" `
+    + 'rx="16" fill="#fff" stroke="#c9d1da" stroke-width="3"/>';
+  const file = await draw('headed', card(100) + '<rect x="80" y="480" '
+    + 'width="300" height="40" fill="#222"/>' + card(600), 2400);
+  const box = { left: 0, top: 60, width: 1200, height: 480 };
+  const b = await wholeBand(file, box);
+  assert.ok(b.top + b.height < 480, JSON.stringify(b));
+});
+
+test('a phone screen is never cut along the edge of a field', async () => {
+  const file = await draw('field', '<rect x="80" y="100" width="1040" '
+    + 'height="140" rx="30" fill="#fff" stroke="#667085" '
+    + 'stroke-width="3"/><rect x="60" y="60" width="1080" height="900" '
+    + 'fill="none" stroke="#c9d1da" stroke-width="3"/>', 2400);
+  const b = await wholeBand(file, { left: 0, top: 100, width: 1200,
+    height: 140 });
+  assert.ok(b.top < 60 && b.top + b.height > 960, JSON.stringify(b));
 });

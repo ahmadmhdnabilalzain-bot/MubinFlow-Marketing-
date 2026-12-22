@@ -1,9 +1,9 @@
 {
- "key": "db49f110770356b062b730a0fce45bdc61677bcd5767617deeb8f810bfc46021",
+ "key": "1e3949e22e0a0943966468c88719b4de44eed2ba7253e3d8e5b060be75edd11d",
  "doc": {
   "v": 1,
   "face": "sans",
-  "note": "Not checked in a render. Do not release the carousel yet. SLIDE 2 IS HELD: the supplied quotes screen does not show insurers side by side, so it needs a new capture of the motor comparison (insurer, cover and premium before VAT), or new words from the copywriter that describe only the existing list. SLIDE 5 now shows the first two whole insurer rows of the commission list (Hayat and Mizan), each with expected, on the statement and difference, and no VAT line. Check that neither edge cuts text. SLIDE 4 needs a render check: 'What happened?' must not be clipped at the top, and the cut claim card must not look like a fault.",
+  "note": "Not checked in a render. Only slides 2 and 4 changed. Slide 2 starts below the bar under the tabs and shows the two quote rows only. Slide 4 shows the filed claim with its Being reviewed status. In the render, check that the automatic edge adjustment does not pull the bar back in on slide 2, that the example label fits under both screens, and that the space below the shorter screen on slide 2 looks intended.",
   "frames": [
    {
     "ground": "dark",
@@ -27,9 +27,9 @@
     "text": {
      "box": {
       "x": 72,
-      "y": 144,
+      "y": 156,
       "w": 936,
-      "h": 440
+      "h": 420
      },
      "valign": "top",
      "align": "start",
@@ -64,24 +64,47 @@
     }
    },
    {
-    "ground": "dark",
+    "ground": "panel",
+    "picture": {
+     "source": "screen:broker-quotes",
+     "box": {
+      "x": 72,
+      "y": 430,
+      "w": 936,
+      "h": 497
+     },
+     "crop": [
+      0.045,
+      0.3626,
+      0.91,
+      0.1483
+     ],
+     "radius": 24
+    },
     "text": {
      "box": {
       "x": 72,
       "y": 144,
       "w": 936,
-      "h": 296
+      "h": 270
      },
      "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
-       "slot": "headline",
-       "size": 72,
-       "weight": 700,
-       "tone": "auto",
+       "slot": "kicker",
+       "size": 28,
+       "weight": 500,
+       "tone": "muted",
        "gap": 0
+      },
+      {
+       "slot": "headline",
+       "size": 64,
+       "weight": 600,
+       "tone": "auto",
+       "gap": 12
       },
       {
        "slot": "support",
@@ -103,15 +126,15 @@
      "source": "screen:client-home",
      "box": {
       "x": 72,
-      "y": 464,
+      "y": 430,
       "w": 936,
-      "h": 611
+      "h": 615
      },
      "crop": [
-      0.0379,
-      0.1533,
-      0.9254,
-      0.1856
+      0,
+      0.1444,
+      1,
+      0.2019
      ],
      "radius": 24
     },
@@ -120,18 +143,25 @@
       "x": 72,
       "y": 144,
       "w": 936,
-      "h": 296
+      "h": 270
      },
      "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
-       "slot": "headline",
-       "size": 72,
-       "weight": 700,
-       "tone": "auto",
+       "slot": "kicker",
+       "size": 28,
+       "weight": 500,
+       "tone": "muted",
        "gap": 0
+      },
+      {
+       "slot": "headline",
+       "size": 64,
+       "weight": 600,
+       "tone": "auto",
+       "gap": 12
       },
       {
        "slot": "support",
@@ -148,20 +178,20 @@
     }
    },
    {
-    "ground": "dark",
+    "ground": "panel",
     "picture": {
      "source": "screen:client-claims",
      "box": {
       "x": 72,
-      "y": 464,
+      "y": 430,
       "w": 936,
-      "h": 757
+      "h": 608
      },
      "crop": [
       0,
-      0.2438,
+      0.3773,
       1,
-      0.2484
+      0.1996
      ],
      "radius": 24
     },
@@ -170,18 +200,25 @@
       "x": 72,
       "y": 144,
       "w": 936,
-      "h": 296
+      "h": 270
      },
      "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
-       "slot": "headline",
-       "size": 72,
-       "weight": 700,
-       "tone": "auto",
+       "slot": "kicker",
+       "size": 28,
+       "weight": 500,
+       "tone": "muted",
        "gap": 0
+      },
+      {
+       "slot": "headline",
+       "size": 64,
+       "weight": 600,
+       "tone": "auto",
+       "gap": 12
       },
       {
        "slot": "support",
@@ -203,15 +240,15 @@
      "source": "screen:broker-commission",
      "box": {
       "x": 72,
-      "y": 464,
+      "y": 430,
       "w": 936,
-      "h": 622
+      "h": 773
      },
      "crop": [
-      0.045,
-      0.3125,
-      0.91,
-      0.1855
+      0,
+      0.6962,
+      1,
+      0.2536
      ],
      "radius": 24
     },
@@ -220,18 +257,25 @@
       "x": 72,
       "y": 144,
       "w": 936,
-      "h": 296
+      "h": 270
      },
      "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
-       "slot": "headline",
-       "size": 72,
-       "weight": 700,
-       "tone": "auto",
+       "slot": "kicker",
+       "size": 28,
+       "weight": 500,
+       "tone": "muted",
        "gap": 0
+      },
+      {
+       "slot": "headline",
+       "size": 64,
+       "weight": 600,
+       "tone": "auto",
+       "gap": 12
       },
       {
        "slot": "support",
@@ -248,20 +292,20 @@
     }
    },
    {
-    "ground": "dark",
+    "ground": "panel",
     "picture": {
      "source": "screen:broker-renewals",
      "box": {
       "x": 72,
-      "y": 464,
+      "y": 430,
       "w": 936,
-      "h": 671
+      "h": 781
      },
      "crop": [
-      0.0379,
-      0.2321,
-      0.9242,
-      0.2034
+      0,
+      0.1813,
+      1,
+      0.2562
      ],
      "radius": 24
     },
@@ -270,18 +314,25 @@
       "x": 72,
       "y": 144,
       "w": 936,
-      "h": 296
+      "h": 270
      },
      "valign": "top",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
-       "slot": "headline",
-       "size": 72,
-       "weight": 700,
-       "tone": "auto",
+       "slot": "kicker",
+       "size": 28,
+       "weight": 500,
+       "tone": "muted",
        "gap": 0
+      },
+      {
+       "slot": "headline",
+       "size": 64,
+       "weight": 600,
+       "tone": "auto",
+       "gap": 12
       },
       {
        "slot": "support",

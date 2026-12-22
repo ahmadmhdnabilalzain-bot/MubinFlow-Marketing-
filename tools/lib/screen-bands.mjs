@@ -11,6 +11,9 @@ const STEP = 3; // a pale card on a pale page differs by about ten
 const GAP = 20; // the page between two cards is at least this high
 const RULE = 0.7; // a line between rows runs most of the way across
 const NEAR = 6; // and is thinner than this
+const CORNER = 40; // the roundest corner of a field
+const SIDE = 50; // past that corner, where its side runs straight
+const LINE = 90; // a lone line, such as a heading, is no taller than this
 const PAD = 32; // of the page, kept round what is shown
 
 /** Whether a picture is a phone's: a column to be cut across only. */
@@ -31,16 +34,34 @@ const even = ({ W, at }, y) => {
   return true;
 };
 
+/** Whether the line is the edge of a field: a thin line runs up or down
+ * from its end, just outside it where the corner is round. */
+function boxed({ H, at }, left, y) {
+  return [y - SIDE, y + SIDE].some((row) => {
+    if (row < 0 || row >= H) return false;
+    for (let x = Math.max(NEAR, left - CORNER); x < left + 2; x++) {
+      const [v, out, inside] = [at(x, row), at(x - NEAR, row),
+        at(x + NEAR, row)];
+      if (Math.abs(v - out) > STEP && Math.abs(v - inside) > STEP
+        && Math.abs(out - inside) <= STEP) return true;
+    }
+    return false;
+  });
+}
+
 function isRule({ W, H, at }, y) {
   if (y < NEAR || y >= H - NEAR) return false;
-  let n = 0;
+  let n = 0, left = -1;
   for (let x = 0; x < W; x++) {
     const [v, over, under] = [at(x, y), at(x, y - NEAR), at(x, y + NEAR)];
     // the same card on both sides: a card's own edge has the page on one
     if (Math.abs(v - over) > STEP && Math.abs(v - under) > STEP
-      && Math.abs(over - under) <= STEP) n += 1;
+      && Math.abs(over - under) <= STEP) {
+      n += 1;
+      if (left < 0) left = x;
+    }
   }
-  return n >= W * RULE;
+  return n >= W * RULE && !boxed({ H, at }, left, y);
 }
 
 /** Every place the column may be cut: { up, down }, the last row a part
@@ -80,16 +101,22 @@ function sides(s, top, foot) {
 const nearest = (list, y) => list.reduce((a, b) =>
   (Math.abs(b - y) < Math.abs(a - y) ? b : a));
 
+/** Whether one line of words is all that stands between two breaks: a part
+ * that ends on it ends on a heading with nothing under it. */
+const alone = (over, foot) => Boolean(over)
+  && foot.up - over.down - 2 * PAD < LINE;
+
 /** `box` moved to whole cards and rows of a phone screen, no taller than
- * `shape` (height by width) where one is given and any part is so low; null when the picture has
- * no two places to cut. */
+ * `shape` (height by width) where one is given and any part is so low;
+ * null when the picture has no two places to cut. */
 export async function wholeBand(file, box, shape = Infinity) {
   const s = await scan(file);
   const breaks = breaksOf(s);
   if (breaks.length < 2) return null;
   const top = nearest(breaks.map((b) => b.down), box.top);
   const want = box.top + box.height;
-  const under = breaks.map((b) => b.up).filter((y) => y > top + PAD)
+  const under = breaks.filter((b, i) => b.up > top + PAD
+    && !alone(breaks[i - 1], b)).map((b) => b.up)
     .sort((a, b) => Math.abs(a - want) - Math.abs(b - want));
   const cut = (foot) => {
     const [left, right] = sides(s, top, foot);

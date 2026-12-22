@@ -68,10 +68,12 @@ export const withoutScreens = ({ productScreens: _, ...brief }) => brief;
 /** A frame of words alone among frames that show the product reads as
  * unfinished: it is sent back. */
 function bare(frames) {
-  const shown = frames.filter((f) => ID.test(f.picture?.source ?? ''));
+  const shows = (f) => ID.test(f.picture?.source ?? '');
+  const shown = frames.filter(shows);
   if (shown.length < 2) return [];
-  return frames.flatMap((f, i) => (f.picture ? [] : [`frames[${i}] is `
-    + 'words alone beside frames that show the product: give it the '
+  return frames.flatMap((f, i) => (!i || shows(f)
+    || (f.picture && i === frames.length - 1) ? [] : [`frames[${i}] is `
+    + 'without a screen beside frames that show the product: give it the '
     + 'screen nearest to its words']));
 }
 
@@ -111,8 +113,9 @@ export async function wholeScreens(doc, screens, lang) {
       + 'other whole cards');
     return { ...f, picture: { ...f.picture, crop: [px.left / W, px.top / H,
       px.width / W, px.height / H].map(share),
-    box, ...(card ? { radius: Math.min(ROUNDEST, Math.ceil(card.radius
-      * box.w / px.width) + 1) } : {}) } };
+    box, ...(card ? { radius: Math.min(ROUNDEST, Math.max(
+      f.picture.radius ?? 0, Math.ceil(card.radius * box.w / px.width)
+        + 1)) } : {}) } };
   }));
   return { doc: { ...doc, frames }, faults };
 }

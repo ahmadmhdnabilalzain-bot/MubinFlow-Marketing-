@@ -33,6 +33,10 @@ async function settle(page) {
     await document.fonts.ready;
     document.activeElement?.blur();
     scrollTo(0, 0);
+    // no word is left alone on a last line; the wording is untouched
+    const css = document.createElement('style');
+    css.textContent = '* { text-wrap: pretty }';
+    document.head.append(css);
     for (const b of document.querySelectorAll('button, a')) {
       let el = b;
       while (el && getComputedStyle(el).position !== 'fixed') {
