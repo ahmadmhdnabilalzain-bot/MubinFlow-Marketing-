@@ -12,6 +12,7 @@ import {
 import type { ProdHost } from "./build";
 import { budgetWait } from "./budget";
 import { opened } from "./open-client";
+import { notOrdered, ordered } from "./ordered";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
@@ -37,6 +38,9 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       if (!open.ok) return open;
       const wait = await budgetWait(h, r.client, h.time.ms());
       if (wait) return { ok: false, message: wait };
+      if (!await ordered(h, r.client, r.period)) {
+        return { ok: false, message: notOrdered(r.period) };
+      }
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
