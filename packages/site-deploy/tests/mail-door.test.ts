@@ -5,7 +5,8 @@ import { mailDoor, type MailEnv } from "../src/adapters/cloudflare-mail";
 
 const note = { idempotencyKey: "k", to: "team@demo.example",
   subject: "s", text: "t" };
-const env = (send: (m: unknown) => Promise<unknown>,
+type Send = NonNullable<MailEnv["EMAIL"]>["send"];
+const env = (send: Send,
   o: Partial<MailEnv> = {}): MailEnv => ({ MAIL_SENDING: "on",
   SITE_FORM_INBOX: "team@demo.example", MAIL_FROM: "form@demo.example",
   EMAIL: { send }, ...o });
@@ -13,10 +14,13 @@ const env = (send: (m: unknown) => Promise<unknown>,
 describe("the mail door", () => {
   test("there is none while sending is off or a setting is gone", () => {
     const ok = async () => ({});
-    for (const o of [{ MAIL_SENDING: "" }, { MAIL_FROM: "" },
-      { SITE_FORM_INBOX: "" }, { EMAIL: undefined }]) {
+    const gone: Partial<MailEnv>[] = [{ MAIL_SENDING: "" },
+      { MAIL_FROM: "" }, { SITE_FORM_INBOX: "" }];
+    for (const o of gone) {
       expect(mailDoor(env(ok, o))).toBeUndefined();
     }
+    const { EMAIL: _none, ...unbound } = env(ok);
+    expect(mailDoor(unbound)).toBeUndefined();
   });
   test("sends the note from our sender to the mailbox", async () => {
     const sent: unknown[] = [];
