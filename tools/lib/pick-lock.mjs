@@ -28,9 +28,12 @@ export function lockedPick(rec, now) {
 /** On a card order the client's pick goes through the one card seam;
  * the order as it was on any other order. */
 function cardForm(file, order, p) {
-  if (!onCardPath(order) || order.ownerPick?.card) {
-    return { problems: [], order };
+  const had = order.ownerPick?.card?.id;
+  if (had && had !== p.pick) {
+    return { order, problems: [`pick: ${had} is already picked; it is not `
+      + 'picked again'] };
   }
+  if (!onCardPath(order) || had) return { problems: [], order };
   return takeCardPick(order, file, { ids: [p.pick],
     words: p.comments?.trim() || CLIENT_WORDS, fixes: {} }, p.by.name,
   p.at, p.by.role);

@@ -73,3 +73,16 @@ test('the command line keeps the same set', async () => {
   assert.equal(path.basename(got.order.ownerPick.card.pictureFile),
     'preview.png');
 });
+
+test('another card locked in the app is refused', async () => {
+  const { file, all, id } = await shown();
+  assert.equal(takeLockedPick(file, lock(id, all), AT).status, 'taken');
+  // the pick came from the command line: no app pick is on the order yet
+  const o = { ...read(file), picks: undefined };
+  fs.writeFileSync(file, JSON.stringify(o));
+  const other = all.find((x) => x !== id);
+  const r = takeLockedPick(file, lock(other, all), AT);
+  assert.equal(r.status, 'refused');
+  assert.match(r.problems.join('; '), /already picked/);
+  assert.equal(read(file).picks, undefined);
+});

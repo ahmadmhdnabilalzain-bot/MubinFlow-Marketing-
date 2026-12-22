@@ -348,15 +348,15 @@
   ]},
   {"file":
    "zahra-card-preview.md",
-   "hash":"da19e073d8",
+   "hash":"c9b831b3a6",
    "tags":[
-   "card","passed","pictures","client","creative-director","items","open",
-   "signed"
+   "card","passed","pictures","client","items","open","signed",
+   "account-manager"
   ],"sections":[
    [1,1,"Card previews (card-preview)"],
-   [10,2,"Pictures"],
-   [18,2,"Open items"],
-   [23,2,"Hand-off"]
+   [9,2,"Pictures"],
+   [17,2,"Open items"],
+   [22,2,"Hand-off"]
   ]},
   {"file":
    "zahra-concept-preview.md",
@@ -1786,10 +1786,9 @@
  {"dir":"templates","files":[
   {"file":
    "card-preview.md",
-   "hash":"bcbaf53a00",
+   "hash":"f9536a95f1",
    "tags":[
-   "card","held","client","picture","shown","yyyy-mm-dd","card-preview",
-   "creative-director"
+   "card","held","client","picture","shown","card-preview","items","open"
   ],"sections":[
    [1,1,"Template: card-preview"]
   ]},

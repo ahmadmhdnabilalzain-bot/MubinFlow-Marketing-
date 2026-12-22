@@ -978,7 +978,7 @@
       "stage": "production",
       "inProduct": true,
       "producer": "creative-director",
-      "signOff": "creative-director",
+      "signOff": null,
       "consumers": [
         "generation-specialist",
         "account-manager"
@@ -990,7 +990,7 @@
       "stage": "production",
       "inProduct": true,
       "producer": "generation-specialist",
-      "signOff": "creative-director",
+      "signOff": null,
       "consumers": [
         "creative-director",
         "account-manager"

@@ -972,7 +972,7 @@ For every task:
 - `concept-cards`: Concept cards: the written cards and the five shown
   - stage production; cadence once
   - reviewed by: none
-  - signed off by: `creative-director`
+  - signed off by: none
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `generation-specialist`, `account-manager` (one Hand-off row
@@ -1010,10 +1010,9 @@ For every task:
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `generation-plan`, `rough-cut`, `video-deliverable`,
-  `video-brief`, `website-concept`, `concept-cards`, `card-preview`,
-  `website-copy`, `website-concept-pictures`, `website-visuals`,
-  `website-design`, `website-motion`, `logo-brief`, `logo-routes`,
-  `business-kit`.
+  `video-brief`, `website-concept`, `website-copy`, `website-concept-pictures`,
+  `website-visuals`, `website-design`, `website-motion`, `logo-brief`,
+  `logo-routes`, `business-kit`.
 - You approve: none.
 
 ### Stages you work in
@@ -1093,10 +1092,6 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `video-brief` (you sign): maker `social-media-manager`; signer
   `creative-director`; signer's manager `managing-director`
 - `website-concept` (you sign): maker `creative-director`; signer
-  `creative-director`; signer's manager `managing-director`
-- `concept-cards` (you sign): maker `creative-director`; signer
-  `creative-director`; signer's manager `managing-director`
-- `card-preview` (you sign): maker `generation-specialist`; signer
   `creative-director`; signer's manager `managing-director`
 - `concept-preview` (you review): maker `generation-specialist`; signer
   `operations-manager`; signer's manager `managing-director`

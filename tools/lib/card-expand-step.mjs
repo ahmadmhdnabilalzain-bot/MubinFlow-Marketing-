@@ -19,20 +19,6 @@ export function filedCard(file, id) {
   return rec.kept.find((k) => k.id === id)?.filled;
 }
 
-/** A refusal is not journalled: it is asked again on the next run (the
- * owner's lift may have come), never replayed. */
-async function answered(dir, expand, req) {
-  const ask = journaled(dir, 'expand', async (q) => {
-    const answer = await expand(q);
-    if (answer.ok !== false) return answer;
-    throw Object.assign(new Error('refused'), { answer });
-  });
-  try { return await ask(req); } catch (e) {
-    if (e.answer) return e.answer;
-    throw e;
-  }
-}
-
 export async function cardExpandStep({ file, deps, jobNumber, flow }) {
   const order = readOrder(file);
   const pick = pickedIdOf(order);
@@ -43,8 +29,9 @@ export async function cardExpandStep({ file, deps, jobNumber, flow }) {
       + 'picked card is joined (cards-expand)');
   }
   const dir = path.join(docsDir(file), 'journal', `expand-${pick}`);
-  const made = await answered(dir, (q) => deps.expand(q, flow),
-    { order, card, pick, file, jobNumber });
+  // a refusal is never journalled: the next run asks again
+  const ask = journaled(dir, 'expand', (q) => deps.expand(q, flow));
+  const made = await ask({ order, card, pick, file, jobNumber });
   if (made.ok === false) return fail(made.code, made.message);
   // the flow's own `make` files the record and the document itself
   if (made.filed) return { ok: true };
