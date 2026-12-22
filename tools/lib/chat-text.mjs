@@ -70,7 +70,8 @@ const RULES = [
 // A filed line may have been wrapped inside the word, so a line break (with
 // its indent or quote mark) is allowed between any two of its characters.
 const BREAK = '(?:\\n[ \\t>]*)?';
-const GAP = '(?:[\\s_-]|\\n[ \\t]*>)+';
+// One flat class, so that nested quote marks pass and long text stays quick.
+const GAP = '[\\s_>-]+';
 const literal = (c) => c.replace(/[.*+?^${}()|[\]\\]/, '\\$&');
 
 function wordRule(word) {
