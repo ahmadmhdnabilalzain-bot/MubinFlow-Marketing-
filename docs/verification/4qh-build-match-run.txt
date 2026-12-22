@@ -1,0 +1,26 @@
+4qh live run (copy of the own-site order, stand-in built page)
+
+$ approve <copy>/order.json --version 1
+REFUSED build match: version 1 was not compared with the approved picture; run
+ build-match (4qh)
+
+$ build-match <copy>/order.json --version 1
+REFUSED build match: this order is judged by its owner: give --by <owner> --ve
+rdict match|differs. Compare jobs/mubinflow-ae-site/docs/card-preview/card-s-3
+/preview.png with <copy>/docs/build-match/v1.png
+
+$ build-match <copy>/order.json --version 1 --by Owner --verdict differs --note stand-in page, not the card
+BUILD-MATCH <copy>/order.json: version 1 differs (stand-in page, not the card)
+
+$ approve <copy>/order.json --version 1
+REFUSED build match: version 1 differs from the approved picture: stand-in pag
+e, not the card
+
+$ build-match <copy>/order.json --version 1 --by Owner --verdict match
+BUILD-MATCH <copy>/order.json: version 1 match
+
+$ approve <copy>/order.json --version 1
+REFUSED build match: the build of version 1 changed or is gone since it was co
+mpared; run build-match again (4qh)
+ 
+11278 v1.png
