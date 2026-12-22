@@ -26692,6 +26692,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/order-inputs.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* name recorded the brand is kept as written (LEDGER 4pu): ",
+    "never ⏎ * translated, never the client's id. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/order-inputs.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/order-machines.ts",
    "rules": 2,
    "kinds": "all",

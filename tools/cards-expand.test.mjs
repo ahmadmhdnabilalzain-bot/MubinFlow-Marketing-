@@ -13,7 +13,7 @@ import {
   cardConcept, cardExpandFaults, countsOf, expandShared, pickedCard,
 } from './lib/concept-expand.mjs';
 import { reviewBlock } from './lib/expand-hold.mjs';
-import { beforeConcept, ROOT } from './lib/cards-test-kit.mjs';
+import { beforeConcept, ROOT, tempDir } from './lib/cards-test-kit.mjs';
 
 const JOB = path.join(ROOT, 'jobs/mubinflow-ae-site');
 const PICK = { ids: ['card-s-3'], words: '1 approved', fixes: {
@@ -21,7 +21,7 @@ const PICK = { ids: ['card-s-3'], words: '1 approved', fixes: {
   noFigures: ['MubinFlow - Marketing'] } };
 
 function copy() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-expand-test-'));
+  const dir = tempDir('cards-expand-test-');
   fs.cpSync(JOB, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
   const order = beforeConcept(JSON.parse(fs.readFileSync(file, 'utf8')));
@@ -130,8 +130,10 @@ for (const on of [false, true]) test(`the rehearsal files the one picked `
   const pick = path.join(path.dirname(file), 'pick.json');
   fs.writeFileSync(pick, JSON.stringify(JSON.parse(fs.readFileSync(
     path.join(JOB, 'docs/card-pick.json'), 'utf8'))));
+  // the rehearsal keeps its folder for its user: here it is the test's
+  const env = { ...process.env, TMPDIR: tempDir('cards-expand-run-') };
   const flow = (...a) => execFileSync('node', ['--import', 'tsx',
-    'tools/visual-flow.mjs', ...a], { cwd: ROOT, encoding: 'utf8' });
+    'tools/visual-flow.mjs', ...a], { cwd: ROOT, encoding: 'utf8', env });
   flow('owner-pick', file, pick, '--by', 'owner');
   const out = flow('cards-expand', file, '--rehearse');
   assert.match(out, /RECORDED website-concept make/);

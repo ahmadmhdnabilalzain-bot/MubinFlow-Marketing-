@@ -12,7 +12,9 @@ import type { ProdHost } from "./build";
 import {
   applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
 } from "./runner-orders";
-import { briefOnOrder, keepSignedIntake } from "./order-inputs";
+import {
+  briefOnOrder, keepSignedIntake, namesOnOrder,
+} from "./order-inputs";
 
 export type Opened = { ok: true; file: string; opened: boolean }
   | { ok: false; code: "no-intake" | "refused" | "no-tools";
@@ -104,6 +106,7 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
       || "the flow refused to open the order" };
   }
   await keepRecords(h, p, file);
+  if (d.conceptPath !== "council") await namesOnOrder(h, p.client, file);
   await recordVerifiedPayment(h.db, p);
   await applyPayments(h.db, filesIn(dir));
   return { ok: true, file, opened: true };

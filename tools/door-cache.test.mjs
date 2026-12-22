@@ -5,13 +5,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { assemble, withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { writeCap, withUsage } from "./lib/usage.mjs";
+import { tempDir } from "./lib/cards-test-kit.mjs";
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "door-cache-"));
+const dir = tempDir("door-cache-");
 const bin = path.join(dir, "bin");
 const seen = path.join(dir, "seen");
 fs.mkdirSync(bin);

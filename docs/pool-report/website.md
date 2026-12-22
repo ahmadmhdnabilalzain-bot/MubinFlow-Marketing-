@@ -5,24 +5,24 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-196 commits touched the pool's map, scope, cards or door in the last day:
-- Survey ten repositories; three ingests; scroll-kit address-bar fix
-- Handover for the owner's account switch; chat record of 20-21 December
-- Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
-- Record 4xw: own-site cap USD 70, council repair pass
-- Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
-  trimmed to current state
-- Record 4xv: Supabase URL set by the owner
-- Record 4xu: written concepts first on the owner's site
-- Record 4xt: concepts read as the client's real sector
-- Record 4xs: every concept carries the whole brief, all clients
-- LEDGER 4xr: a home-page concept carries the whole offer
-- Fix ui-bans breaches in the build steps: font-synthesis, 404 share tags,
-  peel default grey, scene layers only when asked
-- Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
-  400 only; type errors
+30 commits touched the pool's map, scope, cards or door in the last day:
+- LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
+- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
+- HANDOVER to current state (archive the day's log); close survey gap via
+  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
+- Owner's one-step lift of 4ua for the brief v9 review (4ym)
+- LEDGER 4ym: one-step owner lift of 4ua for the brief v9 review
+- LEDGER 4yl: owner signs brief v9 ("appoved")
+- LEDGER 4yk: rivals for outlook only; horizonx is our website service's rival
+  (owner)
+- LEDGER 4yj: rivals are the biggest companies worldwide in the same service;
+  weak sites dropped (owner)
+- LEDGER 4yi: internal size ceilings monitor, not stop (owner)
+- LEDGER 4yh: previews by Nano Banana, facts checked by a reader (owner)
+- LEDGER 4yg: card concept path approved; brief W-CARDS-1 (stage 1)
+- LEDGER 4yf: no fictional-client benchmark; our site first (owner)
 
-Ingest journal: 450 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 452 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 459 KB | 117379 |
-| review | 279 KB | 71367 |
-| plan | 243 KB | 62317 |
-| study | 597 KB | 152736 |
-| all | 236 KB | 60400 |
+| make | 459 KB | 117389 |
+| review | 279 KB | 71377 |
+| plan | 243 KB | 62327 |
+| study | 597 KB | 152746 |
+| all | 236 KB | 60410 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 377783 | 94446 |
+| stable door prefix (cached) | 377822 | 94456 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
