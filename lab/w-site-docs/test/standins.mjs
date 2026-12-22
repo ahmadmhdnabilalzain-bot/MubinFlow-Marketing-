@@ -1,19 +1,14 @@
 // Free stand-ins for the proof run: the copy seat, the Arabic gate, and
 // the reviewer and signer sessions, which act through the real tool host.
-// Arabic comes only from text already in the repository (a contract
-// fixture's line); it is filler for the shape, not copy.
-import fs from 'node:fs';
-
+// Arabic is one plain plural line: filler for the shape, not copy.
 const json = (v) => JSON.stringify(v);
-const AR = JSON.parse(fs.readFileSync(new URL('../../../packages/contract/'
-  + 'tests/fixtures/marketing/website-copy.json', import.meta.url),
-'utf8').match(/"arabic": ("[^"]*")/)[1]);
+const AR = 'نرحب بكم في موقعنا.';
 
 const SAMPLE = 'This is stand-in text that only shows the shape of the '
   + 'page, so the page builder has real headings and paragraphs to place. '
   + 'The copy seat writes the true words from the signed brief and the '
   + 'picked concept when the order is paid and the run is live.';
-const AR_BLOCK = Array(5).fill(AR).join(' ');
+const AR_BLOCK = Array(12).fill('نرحب بكم في صفحتنا.').join(' ');
 
 /** A page text in the shape the writer is told to keep. */
 export const pageText = (h1, first, block, part) =>
@@ -36,14 +31,22 @@ export function standInSeat(log, dieAt = null) {
       const foot = home ? facts.footer?.lines ?? [] : [];
       const [one, two] = buttonsOf(task);
       return json({ heading, english: pageText(heading, '', SAMPLE,
-        'Section') + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
+        'Section').replace('## Section one', `## ${task.match(
+        /Hold a "## ([^"]+)"/)?.[1] ?? 'Section one'}`).replace(
+        /(## Vision\n\n)/, '$1We aim higher. ') + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
         ctaLabel: one ?? 'Send the form', ctaLabel2: two, titleEn: page,
         descriptionEn: `The ${page} page.` });
     }
     const ar = AR;
     const h1 = task.match(/picked Arabic headline "([^"]+)"/)?.[1]
       ?? (page === 'Home' ? ar : AR.split('،')[0]);
-    return json({ arabic: pageText(h1, '', AR_BLOCK, 'القسم'),
+    const [, under] = JSON.parse(task.split('[ENGLISH]\n')[1]
+      .split('\n[END ENGLISH]')[0]).english.split('\n---\n');
+    const foot = under ? `\n\n---\n${under}` : '';
+    let arabic = pageText(h1, '', AR_BLOCK, 'القسم') + foot;
+    if (task.includes('## الرؤية')) arabic = arabic.replace('## القسم one',
+      '## الرؤية');
+    return json({ arabic,
       gloss: 'A fixture line standing in.',
       ctaLabelAr: ar, ctaLabel2Ar: ar, titleAr: ar.slice(0, 60), descriptionAr: ar });
   };

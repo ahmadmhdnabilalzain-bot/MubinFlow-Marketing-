@@ -8,7 +8,7 @@ export const CLIENT_APP = 'client-app: address not yet given';
 const isHome = (p) => p.toLowerCase() === 'home';
 const starts = (label) => label.split(' ')[0].toLowerCase();
 
-const destinationOf = (p) => (p.kind === 'app' ? CLIENT_APP
+export const destinationOf = (p) => (p.kind === 'app' ? CLIENT_APP
   : `/contact?product=${slugOf(p.short).slice(1)}#form`);
 
 /** The products whose actions the page carries, in button order. */

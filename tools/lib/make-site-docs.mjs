@@ -12,10 +12,11 @@ import { measurementPlan } from './site-plan-doc.mjs';
 import { arabicSheet } from './site-sheet-doc.mjs';
 import { websiteCopy } from './site-copy-doc.mjs';
 import { guardFaults } from './site-guard.mjs';
+import { clientWords } from './site-client-words.mjs';
 import { openBlocking, revised } from './site-revise.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
-import { PRODUCER, SIGNER } from './site-doc-frame.mjs';
+import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
 import { dirOf, docOf, refuse, uae } from './make-util.mjs';
 
@@ -56,10 +57,11 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   if (bad.length > 0) return { bad };
   const ctx = seatContext(order, base, deps);
   let built = await BUILDERS[artifact](order, facts, ctx);
+  if (back) built = await revised(ctx, facts, back, built);
+  built = { ...built, document: clientWords(built.document) };
   const left = guardFaults(order, artifact, built.document,
     facts.pages.filter((p) => missingLegal(facts, p)));
   if (left.length > 0) return { bad: left };
-  if (back) built = await revised(ctx, facts, back, built);
   const { faults } = await submitBuilt(w, artifact, built.document, base,
     back?.version);
   if (faults.length > 0) return { bad: faults.map((f) =>
@@ -116,6 +118,12 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
     signer: SIGNER[artifact] }, base, deps);
   if (!made.doc) return refuse([made.why]);
   const doc = await keepOpen(w, artifact, got.doc, made.doc);
+  const unread = (REVIEWERS[artifact] ?? []).filter((by) =>
+    !doc.record.envelope.reviews.some((r) => r.by === by));
+  if (unread.length) {
+    return refuse([`make-unreviewed: ${artifact}: ${unread.join(', ')} `
+      + 'recorded no review of this version; nothing is filed']);
+  }
   await loop.file(w, fileName, order, artifact, { ...made, doc,
     runs: [makerRun(artifact), ...made.runs] }, life, deps);
 }

@@ -5,7 +5,10 @@ import fs from 'node:fs';
 import { intakeFile } from './need-sources.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { briefPages, shortOf } from './site-source.mjs';
-import { versionsOf } from './site-facts.mjs';
+import { factsOf, versionsOf } from './site-facts.mjs';
+import { AMENDMENT, clientWords } from './site-client-words.mjs';
+import { copyDocFaults } from './site-page-checks.mjs';
+import { promiseFaults } from './site-promises.mjs';
 import { legalOf } from './site-legal.mjs';
 import { privacyFaults } from './site-privacy.mjs';
 
@@ -44,7 +47,7 @@ const cuts = (body) => strings(body).filter((s) => /…\s*$/.test(s))
 
 /** A ban is held when a row keeps most of its words. */
 const held = (ban, rows) => {
-  const own = (t) => flat(t.replace(/\bheadline\b/gi, 'lead'))
+  const own = (t) => flat(clientWords(t).replace(/\bheadline\b/gi, 'lead'))
     .replace(/[.\s]+$/, '');
   // a ban that fits a row stands there whole: no word put before it
   if (ban.length <= 200) return rows.some((r) => own(r) === own(ban));
@@ -71,9 +74,6 @@ function briefFaults(body, e) {
       .filter((g) => !list(body.goals).some((x) => !x.primary
         && flat(x.goal).includes(flat(g))))
       .map((g) => `site-guard: goal "${g}" is not a second goal`),
-    ...list(body.pages).filter((p) => p.priority === 'later'
-      && !/^(privacy|terms)/i.test(p.name))
-      .map((p) => `site-guard: ${p.name} is put off to later`),
     ...list(body.pages).filter((p) => !/[.!?]$/.test(p.purpose ?? ''))
       .map((p) => `site-guard: the purpose of ${p.name} is cut`)];
 }
@@ -96,6 +96,47 @@ const copyPagesFaults = (body, e, skip) => {
 const startsFaults = (body, e) => e.products.filter((n) => /marketing/i
   .test(n) && !list(body.events?.list).some((x) => /_start_clicked$/
   .test(x.event))).map((n) => `site-guard: the start of ${n} has no event`);
+
+/** Rows the signed brief fixes: compared exactly, never "any mention". */
+function rowFaults(body, f) {
+  const about = (n) => list(body.pages).find((p) => p.name === n);
+  const tech = String(body.limits?.tech ?? '').split('\n');
+  return [...Object.entries(f.sections ?? {}).flatMap(([n, ss]) => ss
+    .map((s) => clientWords(`${s.name} (an aim, never a claim of fact)${
+      s.text ? `: ${s.text}` : ''}`))
+    .filter((row) => !list(about(n)?.sections).includes(row))
+    .map(() => `site-guard: the Vision or named section of ${n} is not as `
+      + 'signed')),
+  ...list(f.footer?.lines).filter((l) => !tech.includes(l))
+    .map((l) => `site-guard: footer line "${l}" is not on its own line`),
+  ...list(body.pages).filter((p) => !/^(privacy|terms)/i.test(p.name)
+    && p.priority !== 'must')
+    .map((p) => `site-guard: ${p.name} has priority ${p.priority}`)];
+}
+
+const eventNames = (f) => ['contact_request_sent', ...list(f.products)
+  .filter((p) => p.kind === 'app').map((p) => `${p.short.toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')}_start_clicked`)];
+
+const eventFaults = (body, f) => {
+  const got = list(body.events?.list).map((x) => x.event);
+  return got.join() === eventNames(f).join() ? []
+    : [`site-guard: the event list is ${got.join(', ')}; the signed actions `
+      + `need ${eventNames(f).join(', ')}`];
+};
+
+/** What the signed documents fix, row by row. */
+function signedFaults(order, artifact, body) {
+  if (artifact === 'arabic-brand-sheet') {
+    return list(body.register?.channels).flatMap((c) =>
+      promiseFaults(c.sampleLine ?? '', {}).map(([what, m]) =>
+        `site-guard: sample line: ${what} ("${m}")`));
+  }
+  const f = factsOf(order);
+  if (artifact === 'website-copy') return copyDocFaults(f, body);
+  return artifact === 'website-brief' ? rowFaults(body, f)
+    : eventFaults(body, f);
+}
 
 const OF = {
   'website-brief': briefFaults,
@@ -122,10 +163,13 @@ const staleFaults = (order, document) => {
 export function guardFaults(order, artifact, document, skip = []) {
   const e = expectedOf(order);
   if (e.pages.length === 0) return cuts(document.body);
+  const refs = AMENDMENT.test(strings(document.body).join('\n'))
+    ? ['site-guard: an amendment number is left in the document'] : [];
   const own = artifact === 'website-copy'
     ? copyPagesFaults(document.body, e, skip) : OF[artifact](document.body, e);
   const privacy = artifact === 'measurement-plan'
     ? privacyFaults(document.body, legalOf(order)) : [];
-  return [...own, ...privacy, ...staleFaults(order, document),
+  return [...own, ...refs, ...signedFaults(order, artifact, document.body),
+    ...privacy, ...staleFaults(order, document),
     ...cuts(document.body)];
 }

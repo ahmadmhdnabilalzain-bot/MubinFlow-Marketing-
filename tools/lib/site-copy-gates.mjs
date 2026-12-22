@@ -4,6 +4,7 @@
 // smart before AI, no compliance claim, UAE only, no invented figures.
 import { makerCredits, withoutCredits } from './maker-credit.mjs';
 import { ownerTermsFaults } from './owner-terms-gate.mjs';
+import { promiseFaults } from './site-promises.mjs';
 
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
@@ -47,6 +48,9 @@ export function copyFaults(parts, facts) {
     for (const [what, re] of [...RULES, ...ORDER_RULES]) {
       const m = re.exec(text);
       if (m) out.push({ field, fault: `${what} ("${m[0]}")` });
+    }
+    for (const [what, m] of promiseFaults(text, facts)) {
+      out.push({ field, fault: `${what} ("${m}")` });
     }
     for (const n of numbers(text)) {
       if (!known.has(n)) out.push({ field,
