@@ -65,4 +65,14 @@ describe("card records in the store", () => {
     const read = await h.ports.files.read(CLIENT, image);
     expect(read.ok && read.bytes[0]).toBe(0x89);
   });
+
+  it("says which field of a record the store refuses", async () => {
+    const h = await held();
+    const file = orderDir(["concept-cards"]);
+    const doc = path.join(path.dirname(file), "docs", "concept-cards.json");
+    fs.writeFileSync(doc, JSON.stringify({ ...JSON.parse(fs.readFileSync(
+      doc, "utf8")), stray: 1 }));
+    await expect(fileCardDocs(h, CLIENT, "C-0001-J001", file))
+      .rejects.toThrow(/stray/);
+  });
 });

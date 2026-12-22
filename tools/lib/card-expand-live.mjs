@@ -2,11 +2,16 @@
 // (LEDGER 4yg step 8), so its maker, gates and review hold (4ua) are the
 // same as on the command line. The client's pick is filed on the order
 // as a card pick first; a refusal is returned with the flow's words.
-import { cardPickRecord } from './card-pick.mjs';
+import { takeCardPick } from './card-pick.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { readOrder } from './card-record.mjs';
 
 export const CLIENT_WORDS = 'Picked by the client on their own page';
+
+/** The client's own words on the latest pick of this card, else the
+ * standard ones. */
+const wordsOf = (order, pick) => (order.picks ?? [])
+  .findLast((p) => p.pick === pick)?.comments?.trim() || CLIENT_WORDS;
 
 /** `req`: { pick, file, jobNumber }; `flow`: the flow's `main`. */
 export async function expandViaFlow({ pick, file, jobNumber }, flow) {
@@ -19,11 +24,14 @@ export async function expandViaFlow({ pick, file, jobNumber }, flow) {
       + 'is already picked; no other concept is written' };
   }
   if (!had) {
-    const ownerPick = cardPickRecord(file, { ids: [pick],
-      words: CLIENT_WORDS, fixes: {} }, order.client,
-    new Date().toISOString());
-    writeAtomic(file, `${JSON.stringify({ ...readOrder(file), ownerPick },
-      null, 2)}\n`);
+    const got = takeCardPick(order, file, { ids: [pick],
+      words: wordsOf(order, pick), fixes: {} }, order.client,
+    new Date().toISOString(), 'client');
+    if (got.problems.length > 0) {
+      return { ok: false, code: 'failed',
+        message: `website-concept: ${got.problems.join('; ')}` };
+    }
+    writeAtomic(file, `${JSON.stringify(got.order, null, 2)}\n`);
   }
   const lines = [];
   const log = console.log;

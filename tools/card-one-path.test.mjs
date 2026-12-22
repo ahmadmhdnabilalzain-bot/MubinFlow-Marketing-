@@ -19,8 +19,10 @@ import { takeLockedPick } from './lib/pick-lock.mjs';
 import { copyHero } from './lib/website-build-maker.mjs';
 import { runBound } from './lib/website-steps.mjs';
 import { main, refusals } from './visual-flow.mjs';
-import { MarketingWebsiteConceptPictures } from
-  '../packages/contract/src/index.ts';
+import { tsImport } from 'tsx/esm/api';
+
+const { MarketingWebsiteConceptPictures } = await tsImport(
+  '../packages/contract/src/index.ts', import.meta.url);
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const write = (f, v) => fs.writeFileSync(f, JSON.stringify(v));

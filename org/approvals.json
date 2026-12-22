@@ -151,6 +151,6 @@
         "publishing-log", "engagement-log", "optimisation-plan",
         "performance-report", "social-report", "client-update",
         "escalation", "agency-scorecard", "service-update",
-        "meeting-notes"
+        "meeting-notes", "concept-cards", "card-preview"
       ]
 }

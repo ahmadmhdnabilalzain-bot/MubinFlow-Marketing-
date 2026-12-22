@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { ownerJudges } from './judge-by.mjs';
 import { cardPickCommand } from './card-pick.mjs';
+import { keepShown } from './option-keep.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -61,8 +62,12 @@ export async function ownerPickCommand(file, pickFile, opts, deps) {
     await logEvent(w, { kind: 'client', id: String(opts.by).trim() },
       'order-file', undefined, 'owner-pick', `${opts.by} named the `
       + `concepts to make: ${pick.ids.join(', ')}`);
-    deps.write(file, { ...order, ownerPick: { ids: pick.ids,
-      by: String(opts.by).trim().slice(0, 80) } });
+    const ownerPick = { ids: pick.ids,
+      by: String(opts.by).trim().slice(0, 80) };
+    // 4nz: several may be named; the record's one pick is then null
+    deps.write(file, keepShown({ ...order, ownerPick }, 'owner-pick',
+      concepts.map((c) => c.id), pick.ids.length === 1 ? pick.ids[0] : null,
+      new Date().toISOString()));
   } finally { await w.close(); }
   console.log(`OWNER-PICK ${file}: ${pick.ids.join(', ')}`);
 }

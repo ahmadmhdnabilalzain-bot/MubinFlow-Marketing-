@@ -216,10 +216,13 @@ function filed(order, artifact, made, life, recs, docFile) {
   return 'awaiting';
 }
 
+/** The version a run saved; the first, when a resumed make had none. */
+export const refOf = (artifact, run) => `${artifact}-v${run?.version ?? 1}`;
+
 /** Writes the history of the runs in the store's job log. */
 export async function logRuns(w, artifact, recs, runs) {
   for (const [i, r] of recs.entries()) {
-    const ref = `${artifact}-v${runs[i].version ?? 1}`;
+    const ref = refOf(artifact, runs[i]);
     await logEvent(w, { kind: 'agent', id: r.role },
       r.kind === 'make' ? 'version-saved' : 'sign-off', artifact, ref,
       `${r.role} ${r.kind === 'make' ? 'made' : r.verdict === 'approved'
