@@ -54,7 +54,7 @@ export async function takeComment({ records, profile = records, ask, model,
       told, wishes: liveWishes(book), lessons, service: row.service });
   } catch (e) { await failed(records, row, e); return null; }
   const meta = { words: row.words, at: row.at, piece: row.piece,
-    order: row.order, service: row.service };
+    order: row.order, service: row.service, business: told?.business };
   const kept = await keepReading(profile, row.client, reading, meta);
   const filed = await fileLessons(records, reading.lessons, {
     client: row.client, comment: row.words, at: row.at,

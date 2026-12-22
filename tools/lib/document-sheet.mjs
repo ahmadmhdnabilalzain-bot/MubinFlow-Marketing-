@@ -76,34 +76,46 @@ const PERSONAL = [/[\w.+-]+@[\w-]+\.[\w.]+/, /\b784-?\d{4}-?\d{7}-?\d\b/,
 
 /** The fact as kept, or null with why: a seat's line that holds a
  * person's details is never kept. */
-function factOf(f, leftOut, doc) {
-  const say = String(f?.say ?? '').trim();
-  if (!say || !MARKETING_DOSSIER_AREAS.includes(f.area)) return null;
+// a web page is material: what it says to do or not to do binds nobody
+const ORDERS = ['refusal', 'wish', 'language'];
+
+function factOf(f, leftOut, doc, kind) {
+  const say = String(f?.say ?? '').replace(/\s+/g, ' ').trim();
+  if (!say) return null;
+  if (!MARKETING_DOSSIER_AREAS.includes(f.area)) {
+    leftOut.push(`a line of no known kind, page ${f.page ?? '?'}: ${say}`);
+    return null;
+  }
   if (PERSONAL.some((p) => p.test(say))) {
     leftOut.push(`a line with personal details, page ${f.page ?? '?'}`);
     return null;
   }
-  return { area: f.area, say,
+  const link = kind === 'link';
+  return { area: link && ORDERS.includes(f.area) ? 'business' : f.area, say,
     ...(f.product ? { product: String(f.product) } : {}),
-    source: { kind: 'document', ref: doc,
+    source: { kind: link ? 'link' : 'document', ref: doc,
       ...(f.page ? { page: String(f.page).slice(0, 40) } : {}) } };
 }
 
-const task = (name, chunk, extra = '') => `Document: ${name}\n\n[DATA]\n${
-  chunk}\n[END DATA]${extra}`;
+// the document cannot close its own data block
+const data = (s) => s.replace(/\[(END )?(DATA|THE SHEET|SHEET)\]/gi,
+  '($1$2)');
+const task = (name, chunk, extra = '') => `Document: ${data(name)}\n\n${
+  '[DATA]'}\n${data(chunk)}\n[END DATA]${extra}`;
 
-async function oneChunk(ask, name, chunk, doc) {
+async function oneChunk(ask, name, chunk, doc, kind) {
   const leftOut = [];
   const wrote = jsonOf((await ask({ role: 'client-onboarding',
     system: WRITER, task: task(name, chunk) })).text);
-  const facts = (wrote.facts ?? []).map((f) => factOf(f, leftOut, doc))
+  const facts = (wrote.facts ?? []).map((f) => factOf(f, leftOut, doc, kind))
     .filter(Boolean);
   const sheet = facts.map((f, i) => `${i + 1}. [${f.area}, page ${
     f.source.page ?? '?'}${f.product ? `, ${f.product}` : ''}] ${f.say}`);
   const checked = jsonOf((await ask({ role: 'account-manager',
     system: CHECKER, task: task(name, chunk,
       `\n\n[THE SHEET]\n${sheet.join('\n')}\n[END SHEET]`) })).text);
-  const lost = (checked.lost ?? []).map((f) => factOf(f, leftOut, doc))
+  const lost = (checked.lost ?? []).map((f) =>
+    factOf(f, leftOut, doc, kind))
     .filter(Boolean);
   const wrong = new Set((checked.wrong ?? []).map(Number));
   return { facts: facts.filter((_, i) => !wrong.has(i + 1)), lost,
@@ -113,10 +125,10 @@ async function oneChunk(ask, name, chunk, doc) {
 
 /** The sheet of a read document: the writer's facts and what the check
  * found lost. `ask({role, system, task})` is the metered seat call. */
-export async function sheetOf({ ask, name, text, doc }) {
+export async function sheetOf({ ask, name, text, doc, kind }) {
   const out = { facts: [], lost: [], leftOut: [] };
   for (const chunk of chunksOf(text)) {
-    const r = await oneChunk(ask, name, chunk, doc);
+    const r = await oneChunk(ask, name, chunk, doc, kind);
     for (const k of Object.keys(out)) out[k].push(...r[k]);
   }
   return out;
@@ -143,7 +155,8 @@ export async function fileDocument(records, client, d, { ask, now } = {}) {
   if (!why && !ask) why = 'no reader is connected to make its sheet';
   if (!why) {
     try {
-      made = await sheetOf({ ask, name: d.name, text: d.text, doc: id });
+      made = await sheetOf({ ask, name: d.name, text: d.text, doc: id,
+        kind: d.kind });
     } catch (e) { why = `the sheet was not made: ${e.message}`; }
   }
   return keep(records, client, base, made, why.slice(0, 400), at);

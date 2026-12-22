@@ -94,5 +94,7 @@ test('4yy: a line that speaks of the other product is not handed over',
       { area: 'buyer', say: 'Bakery: offices. Catering: weddings.',
         source: { kind: 'chat', ref: 'c' } });
     const got = marketingDossierFor(d, { product: 'Bakery' }).facts;
-    assert.deepEqual(got.map((f) => f.say), ['Hot bread']);
+    // the answer on both is divided: each product hears its own half
+    assert.deepEqual(got.map((f) => f.say).sort(),
+      ['Bakery: offices.', 'Hot bread']);
   });

@@ -32,7 +32,7 @@ export type MarketingDossierSource =
 
 /** A wish or fact taken from the client's comment on a piece (4zh). */
 export const MarketingDossierComment = z.strictObject({
-  words: text(1, 4000), piece: text(0, 200), order: text(0, 120),
+  words: text(1, 100_000), piece: text(0, 200), order: text(0, 120),
   service: text(1, 60),
   /** Words never to be used, and words never to stand together. */
   ban: z.array(text(1, 200)).optional(),
@@ -48,11 +48,17 @@ export const MarketingDossierFact = z.strictObject({
   /** The question it answers: a newer fact of the same key, area and
    * product replaces this one. */
   key: text(1, 60).optional(),
-  say: text(1, 1200),
+  say: text(1, 4000),
   source: MarketingDossierSource,
+  /** Where else the same was said: one line, every source kept. */
+  also: z.array(MarketingDossierSource).optional(),
+  /** It speaks of these products together, by name. */
+  products: z.array(text(1, 120)).optional(),
   at: Timestamp,
   replacedBy: text(1, 80).optional(),
   removedAt: Timestamp.optional(),
+  /** Removed with this document: giving it again brings it back. */
+  withDocument: text(1, 80).optional(),
   /** A fact read from a comment waits for the client's yes. */
   unconfirmed: z.boolean().optional(),
   confirmedAt: Timestamp.optional(),
@@ -92,10 +98,12 @@ export const MarketingDossierDocument = z.strictObject({
 export type MarketingDossierDocument =
   z.infer<typeof MarketingDossierDocument>;
 
-/** A piece the client approved. */
+/** A piece the client approved, or a concept they chose. */
 export const MarketingDossierPiece = z.strictObject({
   id: text(1, 120), product: text(1, 120).optional(),
-  service: text(1, 60), order: text(0, 120), say: text(1, 600),
+  service: text(1, 60), order: text(0, 120), say: text(1, 4000),
+  /** Absent: approved. */
+  kind: z.enum(["approved", "chosen"]).optional(),
   at: Timestamp,
 });
 export type MarketingDossierPiece = z.infer<typeof MarketingDossierPiece>;

@@ -7,6 +7,12 @@
 import {
   changeDossier, dossierOfOrder, readDossier,
 } from './client-dossier.mjs';
+import {
+  marketingDossierProduct,
+} from '../../packages/contract/src/marketing-dossier-read.ts';
+import {
+  marketingProductKey,
+} from '../../packages/contract/src/marketing-dossier-words.ts';
 import { bookRows, comment, oldValue } from './client-dossier-older.mjs';
 
 const MOST = 60;
@@ -17,7 +23,7 @@ export const emptyBook = () => ({ version: 1, wishes: [], facts: [] });
 // standing answers and refusals, facts the answers a comment gave. An
 // old book is read into the profile once and never written again.
 const lineOf = (f) => ({ id: f.id, say: f.say, at: f.at,
-  ...f.comment,
+  ...f.comment, ...(f.product ? { product: f.product } : {}),
   ...(f.removedAt ? { removedAt: f.removedAt } : {}),
   ...(f.replacedBy ? { replacedBy: f.replacedBy } : {}) });
 
@@ -65,14 +71,16 @@ function addFact(dossier, say, meta) {
   const book = bookOf(dossier);
   if (liveFacts(book).some((x) => norm(x.say) === norm(say))) return null;
   const id = newId('f', book.facts, meta.at);
+  const product = marketingDossierProduct(dossier, meta.product,
+    meta.business);
   dossier.facts.push({ ...rowOf(id, 'answer', say, meta),
-    unconfirmed: true });
+    ...(product ? { product } : {}), unconfirmed: true });
   return { id, say, ...comment({ ...meta, say }), at: meta.at,
     confirmed: false };
 }
 
 /** Keeps the wishes and facts of one reading; returns what was new.
- * `meta`: { words, at, piece, order, service }. */
+ * `meta`: { words, at, piece, order, service, product?, business? }. */
 export async function keepReading(records, client, reading, meta) {
   await readDossier(records, client);
   let kept = { wishes: [], facts: [] };
@@ -115,7 +123,11 @@ export const confirmFact = (records, client, id, at) =>
  * wish as the order's languages. */
 export function briefWith(brief, book) {
   const wishes = liveWishes(book);
-  const facts = liveFacts(book).filter((f) => f.confirmed);
+  // a fact told of one product is not the other's (4yy)
+  const facts = liveFacts(book).filter((f) => f.confirmed
+    && !f.replacedBy && (!f.product || !brief.business
+      || marketingProductKey(f.product)
+        === marketingProductKey(brief.business)));
   if (!wishes.length && !facts.length) return brief;
   const lang = wishes.filter((w) => w.languages).at(-1)?.languages;
   return { ...brief,

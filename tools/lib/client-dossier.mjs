@@ -13,9 +13,10 @@ import {
   marketingDossierAdd,
 } from '../../packages/contract/src/marketing-dossier-ops.ts';
 import {
-  marketingDossierBlock, marketingDossierFor,
+  marketingDossierBlock, marketingDossierData, marketingDossierFor,
 } from '../../packages/contract/src/marketing-dossier-read.ts';
 import { oldBook, olderFacts } from './client-dossier-older.mjs';
+import { withoutGone } from './client-dossier-gone.mjs';
 
 export const DOSSIER = 'client-dossier';
 
@@ -97,7 +98,7 @@ export async function remember(records, client, facts,
   await changeDossier(records, client, (d) => {
     const r = marketingDossierAdd(d, facts, at);
     added = r.added;
-    return added.length ? r.dossier : null;
+    return r.changed ? r.dossier : null;
   });
   return added;
 }
@@ -114,15 +115,23 @@ export async function giveFacts(records, client, ask = {}) {
  * the client's refusals among what must not be said. */
 export async function briefWithProfile(records, client, brief, ask = {}) {
   const g = await giveFacts(records, client,
-    { product: brief.business, ...ask });
-  if (!g.facts.length) return brief;
+    { about: brief.business, ...ask });
+  const dossier = await readDossier(records, client);
+  // what they removed or changed is taken out of older records too
+  const clean = withoutGone(dossier, brief);
+  if (!g.facts.length && !g.approved.length) return clean;
   const never = g.facts.filter((f) => f.area === 'refusal'
     || f.area === 'not-yet').map((f) => f.say);
-  return { ...brief,
-    clientFacts: g.facts.map((f) => ({ about: f.area, say: f.say,
+  return { ...clean,
+    clientFacts: g.facts.map((f) => ({ about: f.area,
+      say: marketingDossierData(f.say),
+      ...(f.products ? { for: f.products } : {}),
       ...(f.source.page ? { page: f.source.page } : {}) })),
+    ...(g.approved.length ? { approvedBefore: g.approved.map((x) => ({
+      kind: x.kind ?? 'approved', service: x.service,
+      say: marketingDossierData(x.say) })) } : {}),
     ...(never.length ? { mustNotSay:
-      [...new Set([...brief.mustNotSay ?? [], ...never])] } : {}),
+      [...new Set([...clean.mustNotSay ?? [], ...never])] } : {}),
     ...(g.left.length ? { factsLeftOut: g.left } : {}) };
 }
 
