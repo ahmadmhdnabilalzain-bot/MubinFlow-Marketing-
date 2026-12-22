@@ -102,8 +102,8 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
       aria-label={w(l, "hashtags")} data-testid="hashtags">
       {p.hashtags.join(" ")}</p> : null}
     <p className="app-t-small">{w(l, "story")}</p>
-    {p.replies?.length ? <ul className="grid gap-1" data-testid="replies">
-      {p.replies.map((r, i) => <li key={i} dir="auto"
+    {p.answers?.length ? <ul className="grid gap-1" data-testid="replies">
+      {p.answers.map((r, i) => <li key={i} dir="auto"
         className="app-t-small">{r[l]}</li>)}</ul> : null}
     {p.moved ? <p className="app-t-small" role="status">
       {w(l, "moved")}</p> : null}

@@ -13,7 +13,7 @@ import type {
 /** The lines of one reading; a line with words a client may not read
  * is left out, never sent. */
 export function replyLines(read: CommentRead): Words[] {
-  return read.replies.flatMap((r) => {
+  return read.answers.flatMap((r) => {
     try {
       const w = socialLine(r.id, r.vars);
       return plainProblems(w.en).length ? [] : [w];
@@ -21,13 +21,13 @@ export function replyLines(read: CommentRead): Words[] {
   });
 }
 
-/** Keeps the replies beside the piece they answer, and sends them. */
+/** Keeps the answers beside the piece they answer, and sends them. */
 async function send(e: JobEnv, client: string, at: string,
   read: CommentRead, rec?: SocialRecord) {
   const { order, piece, id } = read.row;
   const lines = replyLines(read);
   const p = rec?.pieces.find((x) => x.id === piece);
-  if (p && lines.length) p.replies = [...p.replies ?? [], ...lines].slice(-6);
+  if (p && lines.length) p.answers = [...p.answers ?? [], ...lines].slice(-6);
   for (const [n, w] of lines.entries()) {
     await queueClientMessage(e, { client, at, kind: "stage",
       key: `comment/${order}/${id}/${n}`, ...w,
