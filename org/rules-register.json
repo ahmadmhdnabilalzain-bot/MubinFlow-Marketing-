@@ -28794,6 +28794,235 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4zj",
+   "source": {
+    "ledger": "4zj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"This is ai generated and looking real. Thats what i am ",
+    "expecting in terms of realism of people\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The judge of a people picture reads face and hand crops ",
+    "against the bar, and a picture that looks made is refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zk",
+   "source": {
+    "ledger": "4zk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Muse2 is our default video generation that's gonna be ",
+    "used with the FAL API. Also, there's a procedure always ",
+    "how you generate pictures of people, like the models, and ",
+    "how you use them later ... So there's a guide of using ",
+    "image prompting in general and even video generations. ",
+    "It's not like you just write a prompt and that's it.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Cast, reference views, person on file, scene, film: steps ",
+    "in code; a scene without an accepted person is refused by ",
+    "a test."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zl",
+   "source": {
+    "ledger": "4zl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's about the skin, the look in general. It's not about ",
+    "the camera. It can be a cinematic camera ... This is how ",
+    "all our videos or images will come out. It's not accepted ",
+    "that our people ... They're looking fake. So do your ",
+    "research. You have to solve this and make sure that the ",
+    "agents are using always the pool whenever it's needed. ",
+    "They don't improvise on such things.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every call site names its action and gets its guides; our ",
+    "tests turn red on a site without them or a guide no site ",
+    "reads."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zm",
+   "source": {
+    "ledger": "4zm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I don't mind if you use Muse 2 as well, and even Flux 3.1 ",
+    "for images ... why I said Nano Banana first, because ",
+    "especially with images related to websites, Nano Banana 3 ",
+    "generates the images in layers where you can isolate stuff ",
+    "... That was the only reason. But ... other models are ",
+    "really good, especially Flux 3.1 for realism with people. ",
+    "Even Muse 2 ... For videos, we have Muse 2 and Happy 1. ",
+    "Those are the only two we're gonna use.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Flux 3.1 and Muse Image 2 join the allow-list; the kind of ",
+    "picture chooses the model by a judged test."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zn",
+   "source": {
+    "ledger": "4zn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"agents knowing what is there in the pool, and they get ",
+    "triggered when such thing is happening ... it's a website ",
+    "order, but if in the website there is a picture of humans ",
+    "... then automatically the skills of image generation ",
+    "should be triggered ... If they are writing a scenario, ",
+    "automatically the knowledge related to the storyline, ",
+    "hooks and stuff like that should be triggered. Every ",
+    "action should trigger something.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A map from action to guides; each call names its actions ",
+    "and is handed their guides; a gap is worked round and ",
+    "filed (4zo)."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zo",
+   "source": {
+    "ledger": "4zo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We cant stop the work if the agent didnt find a referral ",
+    "in the pool, thats why he need find a solution or you know ",
+    "audit whatever is missing and make sure it never happens\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A gap in the pool: nearest guides, research, provisional ",
+    "guide, gap record, audit into the pool; proved with one ",
+    "guide hidden."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zp",
+   "source": {
+    "ledger": "4zp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Quote, crm, erp, payroll and many more. Seems like the ",
+    "agent skipped the brief pdf i shared for the insurance ",
+    "brokers app\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One shared function hands a client's filed documents to ",
+    "the seats of every service; a service without them turns ",
+    "the check red."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zq",
+   "source": {
+    "ledger": "4zq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But it should have been in the client profile. And now i ",
+    "am the client\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One client profile store with sources; every service's ",
+    "seats read it; a document given in one order is known to ",
+    "the next."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zr",
+   "source": {
+    "ledger": "4zr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Update the handover of the repo every 30 minutes and make ",
+    "sure its really detailed and includes the chat history. I ",
+    "dont wanna repeat my self again if i use another account ",
+    "of claude\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/chat-record.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

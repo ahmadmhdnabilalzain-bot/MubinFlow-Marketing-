@@ -4638,3 +4638,72 @@ The owner's words are in
   is handed the photography and realism knowledge of the packs, by code;
   a picture whose people look generated is refused before the client
   sees it.
+- **4zj** (2026-12-22) Owner, sharing a short video of a woman talking
+  in a car (youtube.com/shorts/xm8O3O0FzZ8): "This is ai generated and
+  looking real. Thats what i am expecting in terms of realism of
+  people". Rule: that is the bar for people in pictures and films. The
+  judge compares a picture of a person with that bar, and one that
+  looks made does not reach the client.
+- **4zk** (2026-12-22) Owner: "Muse2 is our default video generation
+  that's gonna be used with the FAL API. Also, there's a procedure always
+  how you generate pictures of people, like the models, and how you use
+  them later ... So there's a guide of using image prompting in general
+  and even video generations. It's not like you just write a prompt and
+  that's it." Confirms 4pa and 4pc (films on Muse Video 2, pictures on
+  Nano Banana 3). Rule: a person is made by steps in code: cast, plain
+  reference views accepted, kept on file, then scenes and films made from
+  them by the written guides. A scene of a person with no accepted person
+  on file is refused.
+- **4zl** (2026-12-22) Owner: "It's about the skin, the look in general.
+  It's not about the camera. It can be a cinematic camera ... This is how
+  all our videos or images will come out. It's not accepted that our
+  people ... They're looking fake. So do your research. You have to solve
+  this and make sure that the agents are using always the pool whenever
+  it's needed. They don't improvise on such things." Rule: no agent of
+  the app makes or judges work on its own guess where the pool holds a
+  guide: the guide for that work is handed over by code, the work says
+  which guide it followed (a missing guide: see 4zo).
+- **4zm** (2026-12-22) Owner: "I don't mind if you use Muse 2 as well,
+  and even Flux 3.1 for images ... why I said Nano Banana first, because
+  especially with images related to websites, Nano Banana 3 generates the
+  images in layers where you can isolate stuff ... That was the only
+  reason. But ... other models are really good, especially Flux 3.1 for
+  realism with people. Even Muse 2 ... For videos, we have Muse 2 and
+  Happy 1. Those are the only two we're gonna use." Rule, in place of
+  4pc: pictures may be made by Nano Banana 3, Flux 3.1 and Muse Image 2,
+  chosen by the kind of picture; Nano Banana 3 where parts are lifted
+  out (websites). Films stay on Muse Video 2 and Happy Wan (4pa).
+- **4zn** (2026-12-22) Owner: "agents knowing what is there in the pool,
+  and they get triggered when such thing is happening ... it's a website
+  order, but if in the website there is a picture of humans ... then
+  automatically the skills of image generation should be triggered ...
+  If they are writing a scenario, automatically the knowledge related to
+  the storyline, hooks and stuff like that should be triggered. Every
+  action should trigger something." Rule: knowledge is handed over by
+  the action in hand, whatever the service ordered.
+- **4zo** (2026-12-22) Owner: "We cant stop the work if the agent didnt
+  find a referral in the pool, thats why he need find a solution or you
+  know audit whatever is missing and make sure it never happens". Rule,
+  which corrects 4zl: a missing guide never stops an order. The agent
+  takes the nearest guides, researches what they lack, and works from
+  that; the gap is recorded, checked and put into the pool, so the next
+  order finds it. Only our own tests are strict before a release.
+- **4zp** (2026-12-22) Owner, on the carousel's words: "Quote, crm, erp,
+  payroll and many more. Seems like the agent skipped the brief pdf i
+  shared for the insurance brokers app". Found true: the website read
+  the summary of that document (4xk), the social seats did not. Rule:
+  what a client gives us, for any service, is read and handed to every
+  service's agents for that client; a service that was not given it
+  turns the check red.
+- **4zq** (2026-12-22) Owner, sharing the Insurance Broker Edition
+  document again: "But it should have been in the client profile. And now
+  i am the client". Rule: a client has one profile. What they give or
+  say, in any order or chat (documents, links, products, buyers, brand,
+  answers, comments), is kept there once with its source, and every
+  service reads it from there; it is never held by one order only.
+- **4zr** (2026-12-22) Owner: "Update the handover of the repo every 30
+  minutes and make sure its really detailed and includes the chat
+  history. I dont wanna repeat my self again if i use another account of
+  claude". Rule: every 30 minutes while work runs, the lead refreshes the
+  chat record (tools/chat-record.mjs), brings HANDOVER.md and
+  docs/briefs/lead-notes.md up to date, and pushes.

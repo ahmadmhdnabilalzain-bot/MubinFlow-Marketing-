@@ -3,6 +3,9 @@ a stack of real screens each side and the words between them. Each screen
 behind shows its heading strip only; at rest nothing moves. The accent stays
 on the main button and the live dot. */
 .hero.st::before{display:none}
+/* the grid keeps its own air: a seat's hero padding would push the
+buttons off the first screen */
+.hero.st{padding-block:0}
 .st-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
 padding:1.75rem 1.25rem 3.5rem}
 .st-words{text-align:center;container-type:inline-size;display:flex;
@@ -55,7 +58,7 @@ gap:.6rem;font-size:1rem;color:var(--ink)}
 .st p.st-note{margin-block-end:1.25rem}
 /* the stack: --s is one heading strip, in the stack's own width */
 .st-stack{position:relative;container-type:inline-size;margin-block-start:auto;
-aspect-ratio:1/1.316}
+aspect-ratio:1/var(--tall,1.316)}
 .st-stack .st-card{--s:23cqi;position:absolute;direction:ltr;
 inset-inline:0;border:1px solid #434c59;background:#f4f5f7}
 .st-stack picture{display:block}
@@ -68,9 +71,10 @@ inset-inline:2%}
 inset-inline:2.75%}
 .st-a .st-card:nth-child(4){z-index:1;inset-block-start:0;
 inset-inline:3.5%}
-.st-b .st-card:nth-child(1){z-index:2;inset-block:85.8cqi 0}
+.st-b .st-card:nth-child(1){z-index:2;inset-block:auto 0;
+block-size:calc(var(--front-b,.458)*100cqi)}
 .st-b .st-card:nth-child(2){z-index:1;inset-block-start:0;inset-inline:3%;
-block-size:90cqi}
+block-size:calc((var(--tall,1.316) - var(--front-b,.458))*100cqi + 2cqi)}
 .st-stack .st-card:nth-child(2){filter:brightness(.96)}
 .st-stack .st-card:nth-child(3){filter:brightness(.92)}
 .st-stack .st-card:nth-child(4){filter:brightness(.88)}
@@ -86,22 +90,12 @@ margin:0;margin-inline-start:-3.16%}
 /* the calendar is filed already cut to its posts: shown from its corner */
 .st-stack [data-screen=marketing-content-calendar] img{inline-size:100%;
 margin:0}
-/* concepts is cut from the screen as filed: the heading and all five ideas */
-.st-stack [data-screen=marketing-concepts] img{inline-size:181.13%;
-margin:-11.26% 0 0;margin-inline-start:-40.57%}
-/* phone: the dashboard's heading and first card, large enough to read */
-@media(max-width:39.99rem){
-.st-a .st-stack{aspect-ratio:1/1.257}
-.st-stack [data-screen=broker-home] img{inline-size:245.23%;
-margin-block-start:-25.07%;margin-inline-start:-40.87%}
-}
-/* a phone twin is the screen as a phone lays it out, shown whole: the
-front card takes the twin's own shape */
-@media(max-width:40rem){
-.st-a .st-stack:has(picture>source[media]){aspect-ratio:1/1.452}
-.st-stack [data-screen] picture:has(>source[media]) img{inline-size:100%;
-margin:0;mask-image:none}
-}
+/* concepts is filed already cut to its heading and first ideas */
+.st-stack [data-screen=marketing-concepts] img{inline-size:100%;
+margin:0}
+/* a front screen with a phone twin is that twin, whole inside its margin,
+and takes its shape */
+.st-stack .st-card.st-framed img{inline-size:100%;margin:0}
 @media(min-width:40rem) and (max-width:63.99rem){
 .st-grid{grid-template-columns:1fr 1fr;column-gap:2rem}
 .st-words{grid-column:1/-1;inline-size:100%;max-inline-size:36rem;
@@ -112,15 +106,13 @@ take their width from the screen's height too, so the three columns fill
 the first screen with the same air above and below */
 @media(min-width:64rem){
 .st-grid{--pad:clamp(3.5rem,7dvh,4.5rem);--side:var(--edge);
---w:max(14rem,min((min(100vw,128rem) - var(--side)*2 - 3rem)/3,
-(100dvh - 4.5rem - var(--pad)*2 - 8rem)/1.316));
+--w:max(14rem,min((min(100vw,128rem) - var(--side)*2 - 3rem)*.29,
+(100dvh - 4.5rem - var(--pad)*2 - 8rem)/var(--tall,1.316)));
 grid-template-columns:var(--w) minmax(0,1fr) var(--w);
 grid-template-areas:"a words b";column-gap:1.5rem;align-content:center;
 max-inline-size:128rem;margin-inline:auto;box-sizing:border-box;
 min-block-size:calc(100dvh - 4.5rem);padding:var(--pad) var(--side)}
-.st-words{grid-area:words;justify-content:space-between;gap:1rem}
-.st-words h1{font-size:clamp(2rem,min(11.6cqi,9dvh),6rem)}
-html[lang=ar] .st-words h1{font-size:clamp(2rem,min(11.6cqi,8.4dvh),5.4rem)}
+.st-words{grid-area:words;justify-content:center;gap:2.5rem}
 :where(:root:not(:lang(ar))) .st-words .lede{
 font-size:clamp(1rem,min(4.8cqi,2.5dvh),1.45rem)}
 :where(:lang(ar)) .st-words .lede{
@@ -132,6 +124,16 @@ font-size:clamp(1rem,calc(var(--w)*.052),1.45rem)}
 .st .st-group p.st-note{margin-block-end:2rem}
 .st-a{grid-area:a}
 .st-b{grid-area:b}
+}
+/* three or four even lines for a headline of any length: --per is the
+letters a line holds; a seat's own measure and size give way */
+.hero.st .st-words h1{--per:max(var(--word,8) + 2,var(--chars,48)/3 + 2);
+max-inline-size:none;margin:0;text-wrap:balance}
+@media(min-width:64rem){
+.hero.st .st-words h1{font-size:clamp(1.5rem,
+min(100cqi/(var(--per)*.475),9.4dvh),6rem)}
+html[lang=ar] .hero.st .st-words h1{font-size:clamp(1.5rem,
+min(100cqi/(var(--per)*.49),8.6dvh),5.4rem)}
 }
 /* the opening plays once: the front screen settles, then each screen
 behind rises out of it in turn */

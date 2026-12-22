@@ -21,28 +21,24 @@ const spread = (nodes, shape, n, parts) => `<section class="st-what st-${
   shape}" id="m${n}">\n${tagOf(nodes[0])}\n<div class="st-two">\n${parts
   .join('\n')}\n</div>\n</section>`;
 
-/** A row per product: its name and live mark (the way to its page), the
- * copy's sentences about it, its own action. Each paragraph stays one
- * paragraph; the styles stand its runs in their rows. */
+/** A row per product: its name and live mark (the way to its page) and
+ * the copy's sentences about it. Each paragraph stays one paragraph; the
+ * styles stand its runs in their rows. The buttons are the closing's:
+ * each stands once in the page's last scene. */
 function places(nodes, p, n) {
   const named = spoken(runsOf(nodes, p.first.groups, p.lang));
   const sides = named.flatMap((i) => {
     const g = p.first.groups[i];
     const to = p.about?.[i] ?? p.links[i];
     return [`<div class="st-who st-who-${i + 1}"><a href="${esc(to)}">${
-      productName(g, p.lang, 'span')}</a></div>`,
-    `<div class="st-act st-act-${i + 1}">${button(p, i)}</div>`];
+      productName(g, p.lang, 'span')}</a></div>`];
   });
   return spread(nodes, 'places', n, [...paragraphs(nodes, p), ...sides]);
 }
 
-/** Two ways in, side by side: what each says over its button. */
-function paths(nodes, p, n) {
-  const named = spoken(runsOf(nodes, p.first.groups, p.lang));
-  const under = named.map((i) => `<div class="st-under st-under-${i + 1}">${
-    button(p, i)}</div>`);
-  return spread(nodes, 'paths', n, [...paragraphs(nodes, p), ...under]);
-}
+/** Two ways in, side by side: what each says. */
+const paths = (nodes, p, n) => spread(nodes, 'paths', n,
+  paragraphs(nodes, p));
 
 /** A heading beside its sentences, each ruled and large. */
 function words(nodes, n) {

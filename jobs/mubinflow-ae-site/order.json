@@ -1991,14 +1991,64 @@
       "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-medical-phone.webp"
     },
     {
-      "id": "marketing-content-calendar-phone",
+      "id": "marketing-results-phone",
       "product": "MubinFlow - Marketing",
-      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar-phone.png"
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-phone.png"
     },
     {
       "id": "marketing-concepts-phone",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-phone.png"
+    },
+    {
+      "id": "marketing-content-calendar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar-phone.png"
+    },
+    {
+      "id": "marketing-dashboard-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-phone.png"
+    },
+    {
+      "id": "marketing-dashboard-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar-phone.png"
+    },
+    {
+      "id": "marketing-concepts-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-ar.png"
+    },
+    {
+      "id": "marketing-results-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-ar.png"
+    },
+    {
+      "id": "marketing-order-timeline-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-phone.png"
+    },
+    {
+      "id": "marketing-order-timeline-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar-phone.png"
+    },
+    {
+      "id": "marketing-concepts-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-ar-phone.png"
+    },
+    {
+      "id": "marketing-results-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-ar-phone.png"
+    },
+    {
+      "id": "marketing-approvals-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals-phone.png"
     }
   ],
   "legalTexts": {

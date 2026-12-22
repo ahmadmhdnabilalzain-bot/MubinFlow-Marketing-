@@ -796,5 +796,117 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zj",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "The judge of a people picture reads face and hand crops against the",
+   "bar, and a picture that looks made is refused."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zk",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "Cast, reference views, person on file, scene, film: steps in code; a",
+   "scene without an accepted person is refused by a test."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zl",
+  "grade": "partial",
+  "unit": "w-pool-use",
+  "plan": [
+   "Every call site names its action and gets its guides; our tests turn",
+   "red on a site without them or a guide no site reads."
+  ],
+  "files": [
+   "org/gen-loop-sites.json"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zm",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "Flux 3.1 and Muse Image 2 join the allow-list; the kind of picture",
+   "chooses the model by a judged test."
+  ],
+  "files": [
+   "packages/media-gen/src/gen-models.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zn",
+  "grade": "partial",
+  "unit": "w-pool-use",
+  "plan": [
+   "A map from action to guides; each call names its actions and is",
+   "handed their guides; a gap is worked round and filed (4zo)."
+  ],
+  "files": [
+   "tools/lib/gen-loop-pool.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zo",
+  "grade": "partial",
+  "unit": "w-pool-use",
+  "plan": [
+   "A gap in the pool: nearest guides, research, provisional guide, gap",
+   "record, audit into the pool; proved with one guide hidden."
+  ],
+  "files": [
+   "tools/lib/gen-loop-pool.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zp",
+  "grade": "partial",
+  "unit": "w-client-profile",
+  "plan": [
+   "One shared function hands a client's filed documents to the seats of",
+   "every service; a service without them turns the check red."
+  ],
+  "files": [
+   "tools/lib/social-own-products.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
+ },
+ {
+  "id": "4zq",
+  "grade": "partial",
+  "unit": "w-client-profile",
+  "plan": [
+   "One client profile store with sources; every service's seats read it;",
+   "a document given in one order is known to the next."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/ports/collections.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]
