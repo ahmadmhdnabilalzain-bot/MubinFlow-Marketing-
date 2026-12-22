@@ -27,6 +27,8 @@ export type Progress = {
   slower: boolean;
   /** The job waits on the client: no time is shown. */
   waiting: boolean;
+  /** Our side holds the step: no time is shown. */
+  held: boolean;
   /** Percent of the bar: the steps counted done, plus the part of the
    * current step already worked through. */
   percent: number;
@@ -34,7 +36,7 @@ export type Progress = {
 
 /** What the order job filed (worker-service order-clock.ts). */
 export type OrderFacts = { waiting: boolean; left: number;
-  slower: boolean };
+  slower: boolean; held?: boolean };
 
 /** The bar fills by steps, so it always agrees with "N of 6 steps
  * done"; time inside a step moves it, never as far as the next count.
@@ -71,7 +73,8 @@ export function clockOf(f: StageFacts, o: { table?: Readonly<
   const percent = live ? 100
     : barPercent(done, table[STAGES[i]!], stageNow);
   return { done, total: STAGES.length, current: STAGES[i]!, left, slower,
-    waiting: ord?.waiting ?? false, percent };
+    waiting: ord?.waiting ?? false,
+    held: !live && (o.order?.held ?? false), percent };
 }
 
 /** Minutes as the client reads them: 1 to 59 minutes, then hours. */

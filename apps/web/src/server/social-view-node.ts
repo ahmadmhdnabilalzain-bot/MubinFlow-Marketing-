@@ -23,9 +23,9 @@ export type ServiceMessage = { client: string; key: string; kind: string;
   at: string; en: string; ar: string; link?: string };
 
 /** What the job queued for the client: previews, reminders, notices. */
-export async function serviceMessages(client: string):
-Promise<ServiceMessage[]> {
-  const r = serviceRecords();
+export async function serviceMessages(client: string,
+  records?: ServiceRecords): Promise<ServiceMessage[]> {
+  const r = records ?? serviceRecords();
   if (!r) return [];
   return (await r.list<ServiceMessage>("client-message"))
     .map((x) => x.value).filter((m) => m.client === client);

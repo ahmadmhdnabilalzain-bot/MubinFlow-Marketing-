@@ -11,7 +11,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type {
-  Making, PieceState, SocialRecord,
+  Making, PieceState, ServiceRecords, SocialRecord,
 } from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
 import type * as Node from "./social-view-node";
@@ -25,8 +25,9 @@ const OWN = ["client-owner", "client-member"] as const;
 const FILE = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
 const node = () => loadServer<typeof Node>("social-view-node.ts");
 
-export const serviceMessages = async (client: string) =>
-  (await node()).serviceMessages(client);
+export const serviceMessages = async (client: string,
+  records?: ServiceRecords) =>
+  (await node()).serviceMessages(client, records);
 export const socialDelivery = async (client: string, order: string) =>
   (await node()).socialDelivery(client, order);
 export const logoDelivery = async (client: string, order: string) =>

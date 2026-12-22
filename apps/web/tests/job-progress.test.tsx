@@ -159,6 +159,19 @@ describe.each(["en", "ar"] as const)("the page parts in %s", (l) => {
     expect(html).toContain(l === "ar" ? "حان دورك" : "It is your turn");
     expect(html).not.toContain('data-testid="bar-left"');
   });
+  it("says we are on it, never building, while the order is held",
+    async () => {
+      const f = { ...F, buildStarted: true };
+      const html = renderToStaticMarkup(await JobProgress({
+        rows: timelineOf(f), paid: true, progress: clockOf(f, { order: {
+          waiting: false, held: true, left: 38, slower: false } }) }));
+      expect(html).toContain("We are on it");
+      expect(html).not.toContain('data-testid="bar-left"');
+      expect(html).not.toContain(l === "ar" ? "نبني موقعك"
+        : "building your site");
+      expect(html).not.toContain(l === "ar" ? "بناء موقعك"
+        : "Building your site");
+    });
   it("has no bar to wait on once the site is live", async () => {
     const f = { ...F, built: true, checked: true, live: true };
     const html = renderToStaticMarkup(await JobProgress({
