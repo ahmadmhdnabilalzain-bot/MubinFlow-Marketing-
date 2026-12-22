@@ -17,7 +17,7 @@ import {
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import {
-  mixForForm, piecesForPackage, readSocialForm,
+  mixForForm, piecesForPackage, readSocialForm, socialFormRecords,
 } from "./social-form";
 import path from "node:path";
 import { briefFacts, plain, socialRules, type FactsBody }
@@ -100,7 +100,11 @@ export function briefOfBook(h: ProdHost) {
     const doc = docs?.ok ? docs.records[docs.records.length - 1]?.record
       : undefined;
     if (!doc) throw new Error(`order ${o}: no confirmed brief`);
-    return briefOfBody(doc.body as BriefBody, c);
+    const forms = socialFormRecords(h);
+    const asked = forms ? (await readSocialForm(forms, c, o))?.answers
+      .languages : undefined;
+    return { ...briefOfBody(doc.body as BriefBody, c),
+      ...(asked ? { languages: asked } : {}) };
   };
 }
 

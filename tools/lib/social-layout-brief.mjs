@@ -1,11 +1,13 @@
 // What the design agent is told: the schema of a design document, the
 // craft it is held to, and this one order's words, picture and screens.
+import { languagesOf } from './social-languages.mjs';
 export const RULES = 'You are the graphic designer of this order. Lay '
   + 'out this one piece for this one client. You write no words: the '
   + 'copy is fixed, and you only place it. Answer one JSON object, a '
   + 'design document, and nothing else.';
 
-const schema = (s, height) => `The document: {"v":1,"face":"sans"|"plex",
+const schema = (s, height, mirrors) => `The document: {"v":1,
+"face":"sans"|"plex",
 "frames":[{"ground":"dark"|"panel"|"light"|"accent",
 "picture":{"source","box":{x,y,w,h},"crop":[x,y,w,h],"radius":0-48,
 "scrim":"top"|"bottom"|"start"|"full","shadow":true} (optional),
@@ -15,8 +17,9 @@ const schema = (s, height) => `The document: {"v":1,"face":"sans"|"plex",
 "weight":400-800,"tone":"auto"|"muted"|"accent"|"light"|"dark","gap"}]},
 "mark":{"corner":"top-start"|"top-end"|"bottom-start"|"bottom-end",
 "size":26-56},"rule":{x,y,w,h} (optional)}]}
-Canvas: 1080 x ${height} px. x counts from the edge where reading starts,
-so the Arabic frame mirrors itself. Words and the mark stay 72 px inside
+Canvas: 1080 x ${height} px. x counts from the edge where reading starts${
+  mirrors ? `,
+so the Arabic frame mirrors itself` : ''}. Words and the mark stay 72 px inside
 every edge; a picture may bleed off the canvas. Sizes: headline 64-230
 (cover 92 or more, at least 1.9 times the support), support 32-52,
 kicker 28-40, figure 28-320 (the frame's number). Keep 40 px between the
@@ -43,14 +46,15 @@ const frameLine = (c, i) => `Frame ${i + 1}: ${JSON.stringify(c)}`;
 
 /** The task of one design call. `faults` are the last try's. */
 export function layoutTask({ brief, kind, picture, frames, height,
-  screens, notes, faults, previous, idea }) {
+  screens, notes, faults, previous, idea, languages = languagesOf() }) {
   const said = faults?.length ? `\n\nYour last document was refused. Fix `
     + `exactly this:\n- ${faults.join('\n- ')}\nIt was:\n${previous}` : '';
   const shots = screens.length ? `Product screens (their pictures follow `
     + `the photograph; 2880 x 1800, crop in fractions):\n${screens
       .map(screenLine).join('\n')}`
     : 'No product screen is filed: use the photograph or type alone.';
-  return [schema(`The wordmark is drawn by the renderer.`, height), CRAFT,
+  return [schema(`The wordmark is drawn by the renderer.`, height,
+    languages.includes('ar')), CRAFT,
     `Client: ${JSON.stringify({ business: brief.business,
       sector: brief.sector, goals: brief.goals, tone: brief.tone })}`,
     ...(idea ? [`The campaign idea: ${idea}`] : []),

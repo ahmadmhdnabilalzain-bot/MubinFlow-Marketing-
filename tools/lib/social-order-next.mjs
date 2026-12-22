@@ -5,6 +5,7 @@ import path from 'node:path';
 import { inParallel } from './parallel.mjs';
 import { PARALLEL } from './social-order-form.mjs';
 import { gateCopy, postingDays } from './social-order-text.mjs';
+import { languagesOf } from './social-languages.mjs';
 import { seedLines, winnersOf } from './social-winners.mjs';
 import { peopleFrames } from './social-order-design.mjs';
 import { jobDir } from './social-pictures.mjs';
@@ -30,8 +31,9 @@ function earlierLines(k, c, o, n) {
   const said = [];
   for (let i = 1; i <= n; i++) {
     const was = k.saidBefore(c, o, `p${i}`);
-    const caption = was?.caption?.en;
-    const head = was?.design?.copy?.en?.headline;
+    const caption = was?.caption?.en ?? was?.caption?.ar;
+    const head = (was?.design?.copy?.en
+      ?? was?.design?.copy?.ar)?.headline;
     const idea = was?.campaign?.idea;
     if (idea) said.push(`The campaign idea, already chosen: ${
       JSON.stringify(idea)}. Every piece carries it.`);
@@ -67,7 +69,7 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   { brief, days, forms, seeds, platform: k.platform }, ask) : await ask();
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => k.tagged(c, o, await k.designed(c, o,
-      await k.vetted(c, o, await k.fresh(c, o, gateCopy(w0),
+      await k.vetted(c, o, await k.fresh(c, o, gateCopy(w0, languagesOf(brief)),
         `p${(one?.n ?? i) + 1}`)))));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person

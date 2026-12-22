@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { OwnerTermsRefusal } from './owner-terms-gate.mjs';
 import { gateCopy } from './social-order-text.mjs';
+import { languagesOf } from './social-languages.mjs';
 
 const TRIES = 2;
 const LIST = JSON.parse(fs.readFileSync(
@@ -28,8 +29,8 @@ export function latinNames(value) {
 }
 
 /** The refusal of one piece, or null; another error is thrown. */
-function refusal(w) {
-  try { gateCopy(w); return null; } catch (e) {
+function refusal(w, langs) {
+  try { gateCopy(w, langs); return null; } catch (e) {
     if (e instanceof OwnerTermsRefusal) return e;
     throw e;
   }
@@ -41,7 +42,7 @@ export function inTerms(agents) {
   const passed = async (brief, given, catalogue) => {
     let w = latinNames(given);
     for (let tries = 0; ; tries++) {
-      const why = refusal(w);
+      const why = refusal(w, languagesOf(brief));
       if (!why) return w;
       if (tries === TRIES) throw why;
       w = latinNames(await agents.repair(brief, w,

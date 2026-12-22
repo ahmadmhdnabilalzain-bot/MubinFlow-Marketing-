@@ -41,5 +41,8 @@ test('no website instruction reaches a social prompt', () => {
 
 test('the design brand holds our wordmark and labelled screens', () => {
   assert.match(got.brand.wordmark.onDark, /<svg/);
-  assert.ok(got.brand.screens.every((s) => s.label.en && s.label.ar));
+  assert.ok(got.brand.screens.length > 0);
+  // an Arabic label goes with an Arabic twin, never without one
+  assert.ok(got.brand.screens.every((s) => s.label.en
+    && Boolean(s.label.ar) === Boolean(s.fileAr)));
 });

@@ -2,6 +2,7 @@
 // only the guides the asked forms and the order's goal need. Plain text
 // appended to the writer's task.
 import fs from 'node:fs';
+import { languagesOf, namesOf } from './social-languages.mjs';
 
 const FILM_GUIDE = new URL('../../skills/social-media-manager/playbooks/'
   + 'generated-film-for-reels.md', import.meta.url);
@@ -18,10 +19,12 @@ const LAID = 'Our own designer lays the piece out from your words, '
   + 'wordmark is added to every frame, so a headline does not repeat the '
   + 'brand name unless the idea needs it there.';
 
-const CAROUSEL = 'For the carousel: kind "carousel" with `design` as '
+const carousel = (langs) => 'For the carousel: kind "carousel" with '
+  + '`design` as '
   + '{"copy","slides"}. `copy` is the cover: a headline that makes the '
   + 'reader swipe. `slides` are the later frames, three to six, each '
-  + '{"en":{"headline","body"},"ar":{...}}: one point a frame, each '
+  + (langs.length > 1 ? '{"en":{"headline","body"},"ar":{...}}'
+    : `{"${langs[0]}":{"headline","body"}}`) + ': one point a frame, each '
   + 'following from the one before, the last one closing the idea. Never '
   + 'a list of features, never the same frame twice. ' + LAID;
 
@@ -33,10 +36,11 @@ const STATIC = 'For the static post: kind "post" with `design` as '
   + 'calm space left for the words), never a laptop on a desk or a '
   + 'skyline by habit. ' + LAID;
 
-const MOTION = 'For the motion piece: kind "reel" with `motion`, no '
+const motion = (langs) => 'For the motion piece: kind "reel" with `motion`, no '
   + '`film`. Words in motion carry the idea: a hook readable in the '
   + 'first second, one turn, then the brand name. Use few words, large, '
-  + 'each held long enough to read in English and in Arabic. It takes the '
+  + `each held long enough to read in ${namesOf(langs, ' and in ')}. `
+  + 'It takes the '
   + 'same look as the still pieces: the client\'s ground, ink and one '
   + 'accent, large type, much empty space.';
 
@@ -94,11 +98,24 @@ const AWARENESS = 'The goal is brand awareness: find one idea people will '
 const MUST_NOT = 'The brief field `mustNotSay` is what the client has '
   + 'forbidden: none of it in any caption, picture, script or design.';
 
+// the film guide as an English order reads it: one language, no dub
+const englishOnly = (text) => text
+  .replace('"en" or "ar": the line is written in that language.',
+    '"en": the line is written in English.')
+  .replace('; each speaks English or Arabic.', '.')
+  .replace(/^- `dub`:.*\n(?: {2}.*\n)*/m, '');
+
+const filmGuide = (langs) => {
+  const text = fs.readFileSync(FILM_GUIDE, 'utf8');
+  return langs.includes('ar') ? text : englishOnly(text);
+};
+
 /** The text to append for `forms` (the asked forms, in words) and the
  * brief; '' when nothing applies. */
 export function guidesFor(forms, brief) {
   const all = (forms ?? []).join(' ');
   const out = [];
+  const langs = languagesOf(brief);
   if (/aware/i.test(brief?.goals ?? '')) out.push(AWARENESS);
   if (brief?.mustNotSay?.length) out.push(MUST_NOT);
   if (brief?.claimRules?.length) out.push(RULES);
@@ -106,9 +123,9 @@ export function guidesFor(forms, brief) {
   if (brief?.facts) out.push(IDEA);
   if (brief?.brandColours) out.push(COLOURS);
   if (/kind post/i.test(all)) out.push(STATIC, examples('still'));
-  if (/`motion`/i.test(all)) out.push(MOTION, examples('moving'));
-  if (/carousel/i.test(all)) out.push(CAROUSEL, examples('set'));
+  if (/`motion`/i.test(all)) out.push(motion(langs), examples('moving'));
+  if (/carousel/i.test(all)) out.push(carousel(langs), examples('set'));
   if (/film/i.test(all)) out.push(FILM, examples('filmed'),
-    fs.readFileSync(FILM_GUIDE, 'utf8'));
+    filmGuide(langs));
   return out.length ? `\n\n${out.join('\n\n')}` : '';
 }

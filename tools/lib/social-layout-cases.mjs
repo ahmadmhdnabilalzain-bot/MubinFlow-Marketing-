@@ -18,7 +18,8 @@ const brand = { name: 'Sample', colours: { ground: '#10151c',
   ink: '#f4f6f8', accent: '#f7c948' } };
 const run = async (w, designer, dir = tmp(), extra = {}) => {
   const r = await makeLayout({ id: 'p1', w, art: standInPng(512), dir,
-    brand, business: 'Sample', brief: { business: 'Sample' }, designer,
+    brand, business: 'Sample', brief: { business: 'Sample', languages: ['en', 'ar'] },
+    designer,
     ...extra });
   return { ...r, dir };
 };

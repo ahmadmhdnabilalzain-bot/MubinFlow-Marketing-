@@ -41,6 +41,8 @@ import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 import { inParallel } from './parallel.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { arabicPass } from './social-arabic.mjs';
+import { filmLanguageFaults, languagesOf, lostCaptions, namesOf }
+  from './social-languages.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
 import { layoutReasons, layoutStep, leftToDesigner, piecePictures }
   from './social-layout-seam.mjs';
@@ -104,6 +106,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const briefOf = mem.briefWith(plainBrief);
   const brandFor = async (c, o) => (await brandOf?.(c, o))
     ?? defaultBrand((await briefOf(c, o)).business);
+  const langsOf = async (c, o) => languagesOf(await briefOf(c, o));
+  // every answer of the writer passes this: the order's languages only
+  const gated = async (c, o, w) => gateCopy(w, await langsOf(c, o));
   const lay = designer && layoutStep({ designer, door, briefOf, brandFor });
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
@@ -116,7 +121,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       dir: jobDir(jobsRoot, jobOf(o)) }),
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
-      business: (await briefOf(c, o)).business, ...(lay ? { layout:
+      business: (await briefOf(c, o)).business,
+      languages: await langsOf(c, o), ...(lay ? { layout:
         (a) => lay({ c, o, ...a }) } : {}) }) });
   const artOf = (c, o, id, p) => {
     const art = path.join(dir(c, o), `${id}-art.png`);
@@ -134,8 +140,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const arabic = arabicPass(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf }));
   const keep = async (c, o, id, w) => {
-    // nothing is kept, so nothing is drawn, with ungated Arabic (4me)
-    if (id !== 'winners') await arabic(w, { dir: dir(c, o), id, c, o });
+    // nothing is kept, so nothing is drawn, with ungated Arabic (4me);
+    // with no Arabic asked there is none to gate
+    if (id !== 'winners') {
+      if ((await gated(c, o, w)).caption.ar !== undefined) {
+        await arabic(w, { dir: dir(c, o), id, c, o });
+      }
+    }
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
   };
@@ -151,26 +162,27 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // back to the writer twice, then the post stays a plain picture
   const designed = async (c, o, w0) => {
     const own = (x) => lay ? leftToDesigner(x) : x;
-    let cur = own(w0.design ? { ...w0, design: normaliseDesign(w0.design) }
-      : w0);
     const b = await briefOf(c, o);
+    const langs = languagesOf(b);
+    let cur = own(w0.design ? { ...w0,
+      design: normaliseDesign(w0.design, langs) } : w0);
     for (let tries = 0; ; tries++) {
       const why = !DESIGNED.has(cur.kind) ? (cur.design
         ? ['only a post or a carousel carries `design`'] : [])
-        : lay ? await layoutReasons(cur)
+        : lay ? await layoutReasons(cur, langs)
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
-            business: b.business, trial });
+            business: b.business, trial, languages: langs });
       if (!why.length) return cur;
       // a designed order never falls back to a plain picture
       if (tries === 2 && lay) throw new Error(`the ${cur.kind} for ${
         cur.day} cannot be designed: ${why.join('; ')}`);
       if (tries === 2) return { ...cur, design: undefined,
         designSkipped: why };
-      cur = gateCopy(await door('social-repair', 'copywriter', c, o,
-        async () => agents.repair(b, cur, why.map((x) => `design: ${x}`),
-          catalogue)));
+      cur = await gated(c, o, await door('social-repair', 'copywriter',
+        c, o, async () => agents.repair(b, cur,
+          why.map((x) => `design: ${x}`), catalogue)));
       if (cur.design) cur = own({ ...cur,
-        design: normaliseDesign(cur.design) });
+        design: normaliseDesign(cur.design, langs) });
     }
   };
   // a motion the studio would refuse goes back to the writer with the
@@ -183,13 +195,15 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       // MUST carry it; both go back together
       const why = [...(await motionReasons(cur, motion,
         await clientFiles(c, o))).map((x) => `motion: ${x}`),
+        ...filmLanguageFaults(cur, await langsOf(c, o))
+          .map((x) => `motion: ${x}`),
         ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
           `script: ${x}`)];
       if (!why.length) return cur;
       if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
         + `cannot be made as a video: ${why.join('; ')}`);
-      cur = gateCopy(await door('social-repair', 'copywriter', c, o,
-        async () => agents.repair(await briefOf(c, o), cur, why,
+      cur = await gated(c, o, await door('social-repair', 'copywriter',
+        c, o, async () => agents.repair(await briefOf(c, o), cur, why,
           await catFor(c, o))));
     }
   };
@@ -214,7 +228,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     for (let tries = 0; ; tries++) {
       const film = await filmOf(c, o, id, w, plate);
       if (!film?.error || tries === 2) return { w, film };
-      w = await vetted(c, o, gateCopy(await door('social-repair',
+      w = await vetted(c, o, await gated(c, o, await door('social-repair',
         'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
           w, [`motion: the studio refused the render: ${film.error}`],
           await catFor(c, o)))));
@@ -235,7 +249,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') }, fn);
   // a written piece made whole: kept, pictured, filmed
   const whole = async (c, o, w, id, person, take = picture) => {
-    await keep(c, o, id, gateCopy(w));
+    await keep(c, o, id, w);
     const r = await take(c, o, id, w, person);
     await samePicture(c, o, id);
     const m = await madeFilm(c, o, id, w, r.bytes);
@@ -307,7 +321,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         const w = await door('social-repair', 'copywriter', c, o,
           () => agents.repair(b, cur, why, catalogue));
         const was = cur;
-        try { cur = gateCopy(w); } catch (e) {
+        try { cur = await gated(c, o, w); } catch (e) {
           reasons = [String(e.message)];
           return;
         }
@@ -341,9 +355,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     async repair(c, o, p, reasons) {
       const old = written(c, o, p.id);
       const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
-        gateCopy(await door('social-repair', 'copywriter', c, o, async () =>
-          agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
-            reasons, catalogue))))));
+        await gated(c, o, await door('social-repair', 'copywriter', c, o,
+          async () => agents.repair(await briefOf(c, o),
+            { ...old, caption: p.caption }, reasons, catalogue))))));
       if (!sameScript(old, w)) throw new Error(`${p.id}: ${SCRIPT_KEPT}`);
       if (dropsSlides(old, w)) throw new Error(bareCarousel(w));
       await keep(c, o, p.id, w);
@@ -358,9 +372,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     async revise(c, o, p, request) {
       const old = written(c, o, p.id);
       const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
-        gateCopy(await door('social-revise', 'copywriter', c, o, async () =>
-          agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
-            request, catalogue))))));
+        await gated(c, o, await door('social-revise', 'copywriter', c, o,
+          async () => agents.revise(await briefOf(c, o),
+            { ...old, caption: p.caption }, request, catalogue))))));
       // what was asked reaches the designer, not only the writer
       if (lay && DESIGNED.has(w.kind) && w.design) w.design = {
         ...w.design, notes: request };
@@ -383,9 +397,16 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       return { ...asPiece(p.id, made.w, again, made.film), day: p.day };
     },
     async deliver(c, o, pieces) {
+      const [main, second] = await langsOf(c, o);
+      const lost = pieces.flatMap((p) => lostCaptions(p.caption,
+        second ? [main, second] : [main]).map((l) =>
+        `${p.id} has no ${namesOf([l])} caption`));
+      if (lost.length) return { ok: false, message: lost.join('; ') };
       const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({
-        date: p.day, platform: p.platform, caption: p.caption.en,
-        captionAr: p.caption.ar, files: p.files.map((f) => ({ name: f,
+        date: p.day, platform: p.platform, caption: p.caption[main],
+        ...(second ? { captionAr: p.caption[second] } : {}),
+        arabic: p.caption.ar !== undefined,
+        files: p.files.map((f) => ({ name: f,
           bytes: fs.readFileSync(path.join(dir(c, o), f)),
           standIn: p.standIn })) })) });
       if (!z.ok) return { ok: false, message: z.reason };

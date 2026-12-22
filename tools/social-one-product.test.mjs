@@ -9,15 +9,16 @@ import { oneProduct, openOwnOrder, OWN } from './lib/social-own-order.mjs';
 import { setOf } from './lib/social-own-products.mjs';
 import { memoryRecords } from '../packages/worker-service/src/records.ts';
 
+const TWO = ['en', 'ar'];
 const post = (en) => ({ caption: { en, ar: 'نص عربي.' } });
 const BOTH = 'MubinFlow - Marketing and MubinFlow - Insurance Brokers.';
 
 test('a piece that names two products is refused, one passes', () => {
-  assert.throws(() => gateCopy(post(BOTH)), /4yy/);
-  assert.ok(gateCopy(post('MubinFlow - Marketing is complete.')));
-  assert.ok(gateCopy(post('A client writes of their own bakery.')));
+  assert.throws(() => gateCopy(post(BOTH), TWO), /4yy/);
+  assert.ok(gateCopy(post('MubinFlow - Marketing is complete.'), TWO));
+  assert.ok(gateCopy(post('A client writes of their own bakery.'), TWO));
   assert.throws(() => gateCopy({ ...post('MubinFlow - Marketing.'),
-    film: { line: 'MubinFlow - Insurance Brokers' } }), /4yy/);
+    film: { line: 'MubinFlow - Insurance Brokers' } }, TWO), /4yy/);
 });
 
 test('it goes back to its writer with the reason', async () => {

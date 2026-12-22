@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { makeLayout, usesLayout } from './social-layout.mjs';
 import { designFaults, sceneProblems } from './social-design-spec.mjs';
+import { languagesOf, namesOf } from './social-languages.mjs';
 
 const DESIGNED = new Set(['post', 'carousel']);
 
@@ -20,14 +21,14 @@ export function leftToDesigner(w) {
 }
 
 /** Why a written post or carousel cannot go to the designer yet. */
-export async function layoutReasons(w) {
+export async function layoutReasons(w, languages = languagesOf()) {
   const d = w.design;
-  if (!d) return [`a ${w.kind} needs design.copy in English and Arabic: `
-    + 'our designer lays the words out'];
+  if (!d) return [`a ${w.kind} needs design.copy in ${
+    namesOf(languages)}: our designer lays the words out`];
   const out = [];
   if (w.kind === 'carousel' && !d.slides) out.push('a carousel needs '
     + 'design.slides: the frames after its cover');
-  out.push(...await designFaults(d));
+  out.push(...await designFaults(d, { languages }));
   if (d.people) out.push(...sceneProblems(w.picture));
   return out;
 }

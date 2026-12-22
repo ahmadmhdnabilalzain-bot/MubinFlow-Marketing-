@@ -41,7 +41,9 @@ test('the order runs from intake to delivery on stand-ins', () => {
     'tools/social-order-rehearsal.mjs'], { cwd: root, encoding: 'utf8',
     timeout: 280_000 });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.match(r.stdout, /p1 carousel approved, 8 file/);
+  // our own brief names no language: English alone (4yz)
+  assert.match(r.stdout, /p1 carousel approved, 4 file/);
+  assert.doesNotMatch(r.stdout, /-ar[.-]/);
   assert.match(r.stdout, /voice line now: One team, and you approve it/);
   assert.match(r.stdout, /stops with "review held \(4ts\)"/);
 });

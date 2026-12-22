@@ -61,7 +61,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);
     return { business: f.brief.business, sector: f.brief.sector,
       goals: f.brief.goals, tone: f.brief.tone,
-      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer', 'facts']
+      ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer', 'facts',
+        'languages']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
   const briefOf = async (c, o) => briefWithBrand(records, c, o,

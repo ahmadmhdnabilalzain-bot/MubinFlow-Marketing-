@@ -30,10 +30,11 @@ const firstLine = (s) => String(s ?? '').split(/(?<=[.!?])\s|\n/)[0]
 /** A social piece as the record and the gate see it. `w`: the writer's
  * piece (picture idea, caption). */
 export function socialPrint(order, w, id) {
-  const en = w.caption?.en ?? '';
+  // an Arabic-only piece is remembered by its Arabic words
+  const words = w.caption?.en ?? w.caption?.ar ?? '';
   return { id: `${order}/${id}`, date: w.day, channel: w.platform,
     format: w.kind, idea: w.idea ?? w.picture ?? '',
-    hook: w.hook ?? firstLine(en), copy: en,
+    hook: w.hook ?? firstLine(words), copy: words,
     ...(w.visualWorld ? { visualWorld: w.visualWorld } : {}),
     ...(w.heroDevice ? { heroDevice: w.heroDevice } : {}),
     ...(w.paletteFamily ? { paletteFamily: w.paletteFamily } : {}) };

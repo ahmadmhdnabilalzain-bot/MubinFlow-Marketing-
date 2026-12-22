@@ -13,7 +13,8 @@ const art = path.join(tmp, 'art.png');
 execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i',
   'testsrc=s=540x675', '-frames:v', '1', art]);
 const bytes = fs.readFileSync(art);
-const brief = { business: 'Majlis Tea House', sector: 'cafe, Dubai',
+const brief = { languages: ['en', 'ar'],
+  business: 'Majlis Tea House', sector: 'cafe, Dubai',
   goals: 'weekday visits', tone: 'warm' };
 const copy = { en: { headline: 'Fresh **karak** every ==morning==',
   kicker: 'Dubai', cta: 'Visit us' }, ar: { headline: 'كرك طازج كل صباح',

@@ -1,12 +1,13 @@
 // The layout step of a social order: the design agent writes a design
 // document for this one piece (data only), our own renderer draws it in
-// English and Arabic, and every fault it meets goes back in words, twice
+// the order's languages, and every fault it meets goes back in words, twice
 // at most. A piece that cannot be designed is refused, never passed as a
 // plain picture. The same words and picture are never designed twice.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { layoutTask } from './social-layout-brief.mjs';
+import { fileTag, languagesOf } from './social-languages.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const T = new URL('../../packages/social-templates/src/index.ts',
@@ -22,8 +23,8 @@ export const usesLayout = (w) => DESIGNED.has(w.kind) && !!w.design
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
 const framesOf = (d) => [d.copy, ...(d.slides ?? [])];
-const nameOf = (id, i, lang) => `${id}${i ? `-${i + 1}` : ''}${
-  lang === 'ar' ? '-ar' : ''}.png`;
+const nameOf = (id, i, lang, langs) => `${id}${i ? `-${i + 1}` : ''}${
+  fileTag(lang, langs)}.png`;
 
 const at = (f) => path.resolve(root, f);
 /** The brand's filed screens, with absolute paths. */
@@ -32,9 +33,10 @@ export const screensOf = (brand) => (brand.screens ?? []).map((s) => ({
 
 const picture = (name, bytes) => ({ name, bytes, type: 'image/png' });
 
-function filesFor(art, screens) {
+function filesFor(art, screens, [main]) {
   return [picture('photograph.png', art), ...screens.map((s) =>
-    picture(`${s.id}.png`, fs.readFileSync(s.file)))];
+    picture(`${s.id}.png`, fs.readFileSync(main === 'ar' && s.fileAr
+      ? s.fileAr : s.file)))];
 }
 
 export function parseDoc(text) {
@@ -43,21 +45,21 @@ export function parseDoc(text) {
 }
 
 /** Every line of copy has a place: one left out of a frame's stack
- * would be lost without a word, in English and in Arabic. */
-export function unplaced(doc, frames) {
+ * would be lost without a word, in any of the order's languages. */
+export function unplaced(doc, frames, languages = languagesOf()) {
   return doc.frames.flatMap((f, i) => [['body', 'support'],
     ['kicker', 'kicker']].filter(([key, slot]) =>
-    ['en', 'ar'].some((l) => frames[i][l]?.[key]?.trim())
+    languages.some((l) => frames[i][l]?.[key]?.trim())
       && !f.text.stack.some((x) => x.slot === slot)).map(([key, slot]) =>
     `frames[${i}] leaves out the ${key}: add a ${slot} line to its stack`));
 }
 
-/** Draws `doc` in both languages into `tmp`; the faults, in words. */
+/** Draws `doc` in each language into `tmp`; the faults, in words. */
 async function drawAll(t, doc, k, tmp) {
   const faults = [], files = [];
-  for (const lang of ['en', 'ar']) {
+  for (const lang of k.languages) {
     for (const [i, frame] of doc.frames.entries()) {
-      const file = nameOf(k.id, i, lang);
+      const file = nameOf(k.id, i, lang, k.languages);
       const r = await t.marketingRenderFrame({ frame, lang, index: i + 1,
         brand: k.brand, copy: framesOf(k.w.design)[i][lang], face: doc.face,
         height: k.height, photo: k.art, business: k.business,
@@ -73,7 +75,7 @@ async function tryDoc(t, doc, k) {
   const why = t.marketingCheckDoc(doc, { frames: framesOf(k.w.design)
     .length, height: k.height, screens: k.screens, photo: true });
   if (why.length) return { faults: why };
-  const lost = unplaced(doc, framesOf(k.w.design));
+  const lost = unplaced(doc, framesOf(k.w.design), k.languages);
   if (lost.length) return { faults: lost };
   const tmp = fs.mkdtempSync(path.join(k.dir, `${k.id}-draw-`));
   try {
@@ -102,9 +104,9 @@ async function ask(t, k, designer) {
     const task = layoutTask({ brief: k.brief, kind: k.w.kind,
       picture: k.w.picture, frames: framesOf(k.w.design), height: k.height,
       screens: k.screens, notes: k.w.design.notes, faults, previous,
-      idea: k.w.campaign?.idea });
+      idea: k.w.campaign?.idea, languages: k.languages });
     previous = await designer({ task, first: n === 0,
-      files: filesFor(fs.readFileSync(k.art), k.screens) });
+      files: filesFor(fs.readFileSync(k.art), k.screens, k.languages) });
     const doc = parseDoc(previous);
     const r = doc ? await tryDoc(t, doc, k)
       : { faults: ['answer one JSON object, a design document'] };
@@ -125,6 +127,7 @@ export async function makeLayout({ id, w, art, dir, brand, business,
   t.marketingTagPicture(artFile, business);
   const shape = w.design.shape ?? '4:5';
   const k = { id, w, dir, brand, business, brief, shape, art: artFile,
+    languages: languagesOf(brief),
     height: HEIGHTS[shape], screens: screensOf(brand) };
   const key = sha(JSON.stringify([framesOf(w.design), w.picture, shape,
     w.design.notes, brand.colours, sha(art)]));

@@ -9,6 +9,7 @@ import { historyOf } from './client-history.mjs';
 import { noveltyProblems } from './client-novelty.mjs';
 import { readRecord } from './client-record.mjs';
 import { gateCopy } from './social-order-text.mjs';
+import { languagesOf } from './social-languages.mjs';
 
 const day = () => new Date().toISOString().slice(0, 10);
 
@@ -61,9 +62,11 @@ function guardsOf(mem, { agents, door, briefOf, catalogue }) {
         if (!why.length) return cur;
         if (tries === 2) throw new Error(`the post ${id} repeats the `
           + `client's earlier work: ${why.join('; ')}`);
+        const b = await briefOf(c, o);
         cur = gateCopy(await door('social-repair', 'copywriter', c, o,
-          async () => agents.repair(await briefOf(c, o), cur,
-            why.map((x) => `client memory: ${x}`), catalogue)));
+          async () => agents.repair(b, cur,
+            why.map((x) => `client memory: ${x}`), catalogue)),
+        languagesOf(b));
       }
     },
     async samePicture(c, o, id) {

@@ -10,6 +10,7 @@ import path from 'node:path';
 import { inTerms, keptAnswer, latinNames }
   from './lib/social-order-terms.mjs';
 
+const BOTH = { languages: ['en', 'ar'] };
 const post = (ar, en = 'MubinFlow - Marketing is one system.') => ({
   kind: 'post', caption: { en, ar }, design: { copy: { ar: {
     headline: 'MubinFlow - التسويق' } } } });
@@ -19,7 +20,7 @@ test('a product name in Arabic letters is put right for free', async () => {
   const a = inTerms({ write: async () => [
     post('بُني MubinFlow - التسويق لشركات الإمارات.')],
   repair: async (_b, w) => { asked += 1; return w; } });
-  const [w] = await a.write({}, ['d'], 'instagram', '');
+  const [w] = await a.write(BOTH, ['d'], 'instagram', '');
   assert.equal(w.caption.ar,
     'بُني MubinFlow - Marketing لشركات الإمارات.');
   assert.equal(w.design.copy.ar.headline, 'MubinFlow - Marketing');
@@ -32,7 +33,7 @@ test('another fault goes back with its reason, then passes', async () => {
   const a = inTerms({ write: async () => [post('نص', 'By MubinFlow now.')],
     repair: async (_b, w, x) => { why.push(...x);
       return { ...w, caption: post('نص').caption }; } });
-  const [w] = await a.write({}, ['d'], 'instagram', '');
+  const [w] = await a.write(BOTH, ['d'], 'instagram', '');
   assert.equal(w.caption.en, 'MubinFlow - Marketing is one system.');
   assert.equal(why.length, 1);
   assert.match(why[0], /in Latin.*By MubinFlow now/);

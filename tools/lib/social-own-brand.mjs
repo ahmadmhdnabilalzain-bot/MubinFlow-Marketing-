@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fullName, SETS } from './social-own-products.mjs';
+import { languagesOf } from './social-languages.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const SITE = 'docs/briefs/site-v3-client';
@@ -14,18 +15,22 @@ export const ownWordmark = () => ({
   onDark: read(`${SITE}/brand/mubinflow-wordmark-paper.svg`),
   onLight: read(`${SITE}/brand/mubinflow-wordmark-ink.svg`) });
 
-/** The filed screens that exist in both languages: a piece is made in
- * English and in Arabic, and an English screen never sits in an Arabic
- * frame. */
-export function ownScreens(product) {
+/** The filed screens for the order's languages: every one for English;
+ * with Arabic, only those with an Arabic twin, because an English screen
+ * never sits in an Arabic frame. */
+export function ownScreens(product, languages = languagesOf()) {
   const { shots } = SETS[product];
   const rows = JSON.parse(read(`${shots}/screens.json`));
   // paths from the repository's root: the record travels with the order
   const file = (n) => `${shots}/${n}`;
-  return rows.flatMap((r) => {
+  const twins = rows.map((r) => r.id);
+  return rows.filter((r) => !(r.id.endsWith('-ar')
+    && twins.includes(r.id.slice(0, -3)))).flatMap((r) => {
     const ar = rows.find((x) => x.id === `${r.id}-ar`);
-    return ar ? [{ id: r.id, file: file(r.file), fileAr: file(ar.file),
-      shows: r.shows, label: { en: r.label, ar: LABEL_AR } }] : [];
+    if (!ar && languages.includes('ar')) return [];
+    return [{ id: r.id, file: file(r.file), shows: r.shows,
+      ...(ar ? { fileAr: file(ar.file) } : {}),
+      label: { en: r.label, ...(ar ? { ar: LABEL_AR } : {}) } }];
   });
 }
 

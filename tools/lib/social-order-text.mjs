@@ -6,6 +6,8 @@ import path from 'node:path';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { oneProductOnly } from './one-product.mjs';
 import { gateDesign } from './social-order-design.mjs';
+import { lostCaptions, namesOf, onlyAsked }
+  from './social-languages.mjs';
 
 const DAY = 86_400_000;
 
@@ -37,11 +39,14 @@ export function writeBrief(jobsRoot, order, brief, date) {
 
 /** The post copy leaves the writer only when it keeps the owner terms
  * (the one gate of every client-facing text, `post-copy`); a refused
- * post is thrown, never kept, shown or sent. English and Arabic. */
-export function gateCopy(w) {
-  gateClientText(w.caption.en, 'post-copy');
-  gateClientText(w.caption.ar, 'post-copy');
+ * post is thrown, never kept, shown or sent. Only the order's languages
+ * stay (`langs`), and one of them missing is refused. */
+export function gateCopy(w, langs) {
+  onlyAsked(w, langs);
+  const lost = lostCaptions(w.caption, langs);
+  if (lost.length) throw new Error(`the ${w.kind ?? 'post'} has no `
+    + `${namesOf(lost)} caption`);
+  for (const l of langs) gateClientText(w.caption[l], 'post-copy');
   gateDesign(w.design);
   return oneProductOnly(w);
 }
-

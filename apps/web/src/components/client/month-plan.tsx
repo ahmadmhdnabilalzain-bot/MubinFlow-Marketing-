@@ -69,11 +69,13 @@ export function MonthPlan({ month, order, l, at, approve, edit }: {
         <p className="app-t-small">{w(l, "at", { day: dayLabel(l, p.day),
           time: p.time ?? "" })}</p>
         {p.hook ? <p dir="auto" className="app-t-body font-medium">
-          {p.hook[l]}</p> : null}
-        <p dir="ltr" lang="en" className="app-t-body whitespace-pre-line">
-          {p.caption.en}</p>
-        <p dir="rtl" lang="ar" className="app-t-body whitespace-pre-line">
-          {p.caption.ar}</p>
+          {p.hook[l] ?? p.hook.en ?? p.hook.ar}</p> : null}
+        {p.caption.en ? <p dir="ltr" lang="en"
+          className="app-t-body whitespace-pre-line">
+          {p.caption.en}</p> : null}
+        {p.caption.ar ? <p dir="rtl" lang="ar"
+          className="app-t-body whitespace-pre-line">
+          {p.caption.ar}</p> : null}
         {p.hashtags?.length ? <p dir="auto" className="app-t-small">
           {p.hashtags.join(" ")}</p> : null}
         {p.scripting ? <Script p={p} order={order} l={l}

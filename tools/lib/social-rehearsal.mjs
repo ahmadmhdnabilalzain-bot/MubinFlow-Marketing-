@@ -81,7 +81,7 @@ async function drive(run, say) {
 async function report(run, rec, fakes, say) {
   const count = (k) => fakes.log.filter((l) => l.call === k).length;
   const writes = fakes.log.filter((l) => l.call === 'write');
-  say('the Arabic gate is a stand-in here: no Arabic was checked');
+  say('the brief names no language: English only, no Arabic made');
   say(`writer was told: goal "${writes[0]?.goals}", `
     + `${writes[0]?.forbidden} forbidden things, `
     + `${writes.at(-1)?.notes} notes on the last piece`);

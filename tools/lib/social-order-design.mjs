@@ -42,21 +42,23 @@ export function gateDesign(d) {
 
 /** Faults of a post's design in words, before any picture is made: the
  * spec, the people scene, and a trial layout on a stand-in picture. */
-export async function designReasons(w, { proof, brand, business, trial }) {
+export async function designReasons(w, { proof, brand, business, trial,
+  languages }) {
   const d = w.design;
   // a carousel without its slides goes back, once a family can draw them
   const bare = w.kind === 'carousel' && !d?.slides;
   const missing = bare && await familyOffered(proof)
     ? ['a carousel needs design.slides: the frames after its cover'] : [];
   if (!d) return missing;
-  const out = [...missing, ...await designFaults(d, { proof })];
+  const out = [...missing, ...await designFaults(d, { proof,
+    languages })];
   if (d.people) out.push(...sceneProblems(w.picture));
   if (out.length) return out;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sd-trial-'));
   try {
     const t = await (trial ?? makeDesign)({ id: 'trial', d: { ...d,
       loop: undefined }, art: standInPng(64), standIn: true, dir, brand,
-    proof, business });
+    proof, business, languages });
     return t.ok ? [] : t.reasons;
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
