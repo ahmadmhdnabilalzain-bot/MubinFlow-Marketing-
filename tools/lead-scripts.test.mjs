@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { createRequire } from 'node:module';
+import http from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { serve } from './lib/site-qa-serve.mjs';
 
 const LEAD = fileURLToPath(new URL('./lead/', import.meta.url));
-const { fileFor } = createRequire(import.meta.url)('./lead/serve.cjs');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lead-'));
 const MAP = 'org/ledger-map/a.json';
 const rule = (n) => `- **${n}** rule ${n}\n`;
@@ -81,12 +81,29 @@ test('sheet lays pictures out in rows with a gap', () => {
   assert.equal(out.trim(), '(324, 116) (108, 58)');
 });
 
-test('the site server finds index and .html pages, not folders', () => {
+// Sends the path as written; fetch would tidy the dots away first.
+const status = (origin, at) => new Promise((done, fail) => {
+  const { hostname, port } = new URL(origin);
+  http.get({ hostname, port, path: at }, (res) => {
+    res.resume();
+    done(res.statusCode);
+  }).on('error', fail);
+});
+
+test('the server of the site helpers stays inside its folder', async () => {
   const dir = tmp();
-  fs.mkdirSync(path.join(dir, 'en'));
-  fs.writeFileSync(path.join(dir, 'en', 'index.html'), 'x');
-  fs.writeFileSync(path.join(dir, 'about.html'), 'x');
-  assert.equal(fileFor(dir, '/en/'), path.join(dir, 'en', 'index.html'));
-  assert.equal(fileFor(dir, '/about?x=1'), path.join(dir, 'about.html'));
-  assert.equal(fileFor(dir, '/en'), null);
+  const root = path.join(dir, 'site');
+  fs.mkdirSync(root);
+  fs.writeFileSync(path.join(root, 'index.html'), 'x');
+  fs.writeFileSync(path.join(dir, 'private.txt'), 'x');
+  const site = await serve(root);
+  try {
+    assert.match(site.origin, /^http:\/\/127\.0\.0\.1:/);
+    assert.equal(await status(site.origin, '/'), 200);
+    for (const at of ['/../private.txt', '/..%2fprivate.txt', '/%']) {
+      assert.equal(await status(site.origin, at), 404, at);
+    }
+  } finally {
+    await site.close();
+  }
 });

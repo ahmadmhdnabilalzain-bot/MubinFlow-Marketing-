@@ -1,9 +1,9 @@
 // node weigh.cjs <site dir> [page]: what a page downloads on arrival and
 // after scrolling, desktop and phone, with the heaviest files.
 const { chromium } = require('playwright');
-const { serve } = require('./serve.cjs');
 
 const [, , dir, target = 'en/index.html'] = process.argv;
+const load = () => import('../lib/site-qa-serve.mjs');
 const total = (rows) => rows.reduce((sum, row) => sum + row[0], 0);
 const kb = (bytes) => (bytes / 1e3) | 0;
 
@@ -30,10 +30,10 @@ async function weigh(browser, url, width, height) {
 }
 
 (async () => {
-  const site = await serve(dir);
+  const site = await (await load()).serve(dir);
   const browser = await chromium.launch();
   for (const [w, h] of [[1440, 900], [390, 844]]) {
-    await weigh(browser, `${site.url}/${target}`, w, h);
+    await weigh(browser, `${site.origin}/${target}`, w, h);
   }
   await browser.close();
   site.close();

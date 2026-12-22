@@ -1,11 +1,16 @@
 // node shot.cjs <site dir> <out dir> <page>...: desktop and phone pictures,
 // screen by screen, and what sticks out sideways.
+const fs = require('node:fs');
+const path = require('node:path');
 const { chromium } = require('playwright');
-const { serve } = require('./serve.cjs');
 const offscreen = require('./offscreen.cjs');
 
 const [, , dir, out, ...pages] = process.argv;
 const SIZES = [['d', 1440, 900], ['m', 390, 844]];
+const load = () => import('../lib/site-qa-serve.mjs');
+// An address without its .html still finds the page.
+const pageFile = (p) => (!fs.existsSync(path.join(dir, p))
+  && fs.existsSync(path.join(dir, `${p}.html`)) ? `${p}.html` : p);
 
 async function scroll(page, height) {
   for (let y = 0; y < height; y += 500) {
@@ -19,7 +24,7 @@ async function shoot(browser, origin, p, [name, width, height]) {
     viewport: { width, height }, isMobile: name === 'm',
   });
   const page = await context.newPage();
-  await page.goto(`${origin}/${p}`, { waitUntil: 'load' });
+  await page.goto(`${origin}/${pageFile(p)}`, { waitUntil: 'load' });
   await page.waitForTimeout(800);
   console.log(p, name, JSON.stringify(await page.evaluate(offscreen, 14)));
   const full = await page.evaluate(
@@ -36,10 +41,10 @@ async function shoot(browser, origin, p, [name, width, height]) {
 }
 
 (async () => {
-  const site = await serve(dir);
+  const site = await (await load()).serve(dir);
   const browser = await chromium.launch();
   for (const p of pages) {
-    for (const size of SIZES) await shoot(browser, site.url, p, size);
+    for (const size of SIZES) await shoot(browser, site.origin, p, size);
   }
   await browser.close();
   site.close();
