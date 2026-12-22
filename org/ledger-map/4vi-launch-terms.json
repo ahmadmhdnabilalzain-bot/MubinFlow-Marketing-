@@ -755,9 +755,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/concept-sheet.mjs"
+   "tools/lib/concept-sheet.mjs",
+   "tools/intake-rival-scan.test.mjs",
+   "docs/verification/4yj-intake-rival-scan-run.txt"
   ],
-  "why": "card sheet rivals from order data (W-CARDS-1)"
+  "why": "intake scan and card sheet done; paid live search not yet run"
  },
  {
   "id": "4yk",
