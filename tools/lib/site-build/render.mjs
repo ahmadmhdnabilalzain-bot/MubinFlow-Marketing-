@@ -9,7 +9,7 @@ import { stageHero } from './stage.mjs';
 import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
-import { APP_PENDING } from './pages/needs.mjs';
+import { APP_PENDING, withPendingMark } from './pages/needs.mjs';
 import { CLIENT_APP } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
@@ -179,5 +179,6 @@ export function renderPage(page, lang, plan, ctx) {
       esc(ctx.words[lang].skip)}</a>\n${header(page, lang, ctx)}\n`
     + `<main id="main">\n${body(page, lang, plan, ctx)}\n</main>\n`
     + `${footer(page, lang, ctx)}\n</body>\n</html>\n`;
-  return lang === 'ar' ? isolateLatin(doc) : doc;
+  const out = withPendingMark(doc);
+  return lang === 'ar' ? isolateLatin(out) : out;
 }
