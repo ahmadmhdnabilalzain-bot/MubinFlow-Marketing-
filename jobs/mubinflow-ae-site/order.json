@@ -2014,6 +2014,41 @@
       "id": "marketing-dashboard-ar-phone",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar-phone.png"
+    },
+    {
+      "id": "marketing-concepts-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-ar.png"
+    },
+    {
+      "id": "marketing-results-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-ar.png"
+    },
+    {
+      "id": "marketing-order-timeline-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-phone.png"
+    },
+    {
+      "id": "marketing-order-timeline-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar-phone.png"
+    },
+    {
+      "id": "marketing-concepts-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-ar-phone.png"
+    },
+    {
+      "id": "marketing-results-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-ar-phone.png"
+    },
+    {
+      "id": "marketing-approvals-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals-phone.png"
     }
   ],
   "legalTexts": {

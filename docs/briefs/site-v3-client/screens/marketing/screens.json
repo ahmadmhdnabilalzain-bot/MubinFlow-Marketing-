@@ -38,14 +38,14 @@
     "id": "marketing-content-calendar",
     "file": "marketing-content-calendar.png",
     "title": "Content calendar",
-    "shows": "A month of posts: day, time, picture and approval state.",
+    "shows": "The month's posts, each with its picture, caption and date.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "marketing-approvals",
     "file": "marketing-approvals.png",
-    "title": "Approvals",
-    "shows": "A post waiting: approve in one touch, or comment to say no.",
+    "title": "A post to approve",
+    "shows": "A post with its picture and caption, waiting for the client.",
     "label": "Example: demo with fictional data"
   },
   {
@@ -73,7 +73,7 @@
     "id": "marketing-content-calendar-phone",
     "file": "marketing-content-calendar-phone.png",
     "title": "Content calendar (phone)",
-    "shows": "The whole month's calendar, as a phone is handed it.",
+    "shows": "The month as a calendar of days with a post.",
     "label": "Example: demo with fictional data"
   },
   {
@@ -88,6 +88,55 @@
     "file": "marketing-dashboard-ar-phone.png",
     "title": "Home, Arabic (phone)",
     "shows": "The order's two top cards, whole.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-concepts-ar",
+    "file": "marketing-concepts-ar.png",
+    "title": "Concepts page (Arabic)",
+    "shows": "Five website ideas as full pages, to choose a direction.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-results-ar",
+    "file": "marketing-results-ar.png",
+    "title": "Results (Arabic)",
+    "shows": "Each target against its path, ahead or behind, with charts.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-order-timeline-phone",
+    "file": "marketing-order-timeline-phone.png",
+    "title": "Order timeline (phone)",
+    "shows": "A website order, paid to live, with its private preview link.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-order-timeline-ar-phone",
+    "file": "marketing-order-timeline-ar-phone.png",
+    "title": "Order timeline (Arabic, phone)",
+    "shows": "A website order, paid to live, with its private preview link.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-concepts-ar-phone",
+    "file": "marketing-concepts-ar-phone.png",
+    "title": "Concepts page (Arabic, phone)",
+    "shows": "Five website ideas as full pages, to choose a direction.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-results-ar-phone",
+    "file": "marketing-results-ar-phone.png",
+    "title": "Results (Arabic, phone)",
+    "shows": "Each target against its path, ahead or behind, with charts.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-approvals-phone",
+    "file": "marketing-approvals-phone.png",
+    "title": "A post to approve (phone)",
+    "shows": "A post with its picture and caption, waiting for the client.",
     "label": "Example: demo with fictional data"
   }
 ]
