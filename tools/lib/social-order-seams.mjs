@@ -41,7 +41,8 @@ import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 import { inParallel } from './parallel.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { arabicPass } from './social-arabic.mjs';
-import { filmLanguageFaults, languagesOf, lostCaptions, namesOf }
+import { filmLanguageFaults, languagesOf, lostCaptions, namesOf,
+  strayArabic }
   from './social-languages.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
 import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
@@ -151,12 +152,12 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const arabic = arabicPass(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf }));
   const keep = async (c, o, id, w) => {
-    // nothing is kept, so nothing is drawn, with ungated Arabic (4me);
-    // with no Arabic asked there is none to gate
+    // nothing is kept, so nothing is drawn, with ungated Arabic (4me),
+    // or with any Arabic in an order that asked for none (4yz)
     if (id !== 'winners') {
-      if ((await gated(c, o, w)).caption.ar !== undefined) {
-        await arabic(w, { dir: dir(c, o), id, c, o });
-      }
+      const stray = strayArabic(await gated(c, o, w), await langsOf(c, o));
+      if (stray.length) throw new Error(`${id}: ${stray.join('; ')}`);
+      await arabic(w, { dir: dir(c, o), id, c, o });
     }
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
@@ -178,11 +179,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     let cur = own(w0.design ? { ...w0,
       design: normaliseDesign(w0.design, langs) } : w0);
     for (let tries = 0; ; tries++) {
-      const why = !DESIGNED.has(cur.kind) ? (cur.design
-        ? ['only a post or a carousel carries `design`'] : [])
+      const why = [...strayArabic(cur, langs), ...!DESIGNED.has(cur.kind)
+        ? (cur.design ? ['only a post or a carousel carries `design`'] : [])
         : lay ? await layoutReasons(cur, langs)
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
-            business: b.business, trial, languages: langs });
+            business: b.business, trial, languages: langs })];
       if (!why.length) return cur;
       // a designed order never falls back to a plain picture
       if (tries === 2 && lay) throw new Error(`the ${cur.kind} for ${
@@ -208,6 +209,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         await clientFiles(c, o))).map((x) => `motion: ${x}`),
         ...filmLanguageFaults(cur, await langsOf(c, o))
           .map((x) => `motion: ${x}`),
+        ...strayArabic(cur, await langsOf(c, o)),
         ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
           `script: ${x}`)];
       if (!why.length) return cur;
@@ -337,6 +339,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           return;
         }
         const bad = [...await motionReasons(cur, motion),
+          ...filmLanguageFaults(cur, await langsOf(c, o)),
+          ...strayArabic(cur, await langsOf(c, o)),
           ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
         if (bad.length) { cur = was; reasons = bad; return; }
         cur = await designed(c, o, cur);

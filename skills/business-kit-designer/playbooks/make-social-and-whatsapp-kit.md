@@ -14,7 +14,7 @@ the platforms the client uses, the client's approved copy.
 ## Steps
 
 1. List the platforms and what each needs: profile picture (circle-safe),
-   cover or banner, post and story templates in both languages, highlight
+   cover or banner, post and story templates in the order's languages, highlight
    covers. Sizes come from the
    [platform specs](../../platform-specs/SKILL.md); do not restate them.
    Done when each asset has a size read from the specs on the day.

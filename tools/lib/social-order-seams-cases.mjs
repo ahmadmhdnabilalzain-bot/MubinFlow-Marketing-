@@ -84,8 +84,8 @@ out.gated = gated;
   agents: { write: async () => [tags],
     seat: async () => ({ ok: true }), repair }, base, hashtags: true,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
-  job: (o) => `INT-social-${o}`, briefOf: async () => ({ languages: ['en', 'ar'],
-    business: 'K',
+  job: (o) => `INT-social-${o}`, briefOf: async () => ({
+    languages: ['en', 'ar'], business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
   const good = await mk(async (_b, p, why) => { fixed++;
     return { ...p, hashtags: ['#bakery', '#UAE'] }; })

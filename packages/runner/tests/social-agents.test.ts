@@ -11,7 +11,8 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
 const LIMITS = { maxTurns: 6, maxSeconds: 30, maxCostMicros: 100_000 };
 const BRIEF = { business: "Kestrel Bakery", sector: "bakery",
-  goals: "orders", tone: "warm" };
+  goals: "orders", tone: "warm",
+  languages: ["en", "ar"] as ("en" | "ar")[] };
 const POST = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
   caption: { en: "Fresh at dawn.", ar: "طازج عند الفجر." } };
@@ -319,4 +320,19 @@ describe("a reel or a story is a video (R3)", () => {
       .toThrow(/never frames or a contact sheet/);
     expect(seen).toHaveLength(0);
   });
+});
+
+describe("4yz: an Arabic-only order's piece", () => {
+  it("is repaired with its hooks and loop line in Arabic alone",
+    async () => {
+      const line = { ar: "طازج" };
+      const design = { copy: { ar: { headline: "خبز" } },
+        variants: { hooks: [line], ctas: [line] }, loop: { line } };
+      const piece = { ...POST, caption: { ar: POST.caption.ar }, design };
+      const a = agentsOf(async (r) => { await r.dispatch("piece", piece); });
+      const got = await a.repair({ ...BRIEF, languages: ["ar"] },
+        piece as never, ["too long"]);
+      expect(got.design?.loop?.line).toEqual(line);
+      expect(got.design?.variants?.hooks).toEqual([line]);
+    });
 });

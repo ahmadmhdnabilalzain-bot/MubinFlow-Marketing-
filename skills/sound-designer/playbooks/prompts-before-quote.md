@@ -11,7 +11,7 @@ generated or bought now: the client's approval of
 presses generate. The 16-piece package is a list of the same piece
 ids; it gets no prompts of its own.
 **Inputs:** the calendar rows and `production-plan` of the kind,
-`video-brief`, the final `copy-deliverable` (both languages),
+`video-brief`, the final `copy-deliverable` (the order's languages),
 `creative-brief`, `brand-guidelines`, `arabic-brand-sheet` where a
 film speaks Arabic, the client's rights for any voice or track.
 **Output:** the voice and music rows the `generation-plan` carries for

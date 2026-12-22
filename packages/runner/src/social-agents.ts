@@ -202,9 +202,10 @@ score: z.object({ prompt: z.string().min(1) }).optional(),
 beat: z.boolean().optional(), captions: z.boolean().optional() })
   .refine((f) => (f.shots === undefined) !== (f.script === undefined),
     { message: "`shots` or `script`, not both and not neither" });
-// a line given in one language or in both: the English one is drawn
-const Line = z.union([z.string().min(1), z.object({ en: z.string().min(1),
-  ar: z.string().optional() })]);
+// a line given as one string or by language: the order's first is drawn
+const lineOf = (langs: Lang[]) => z.union([z.string().min(1), z.object(
+  Object.fromEntries(langs.map((l, i) => [l, i ? z.string().optional()
+    : z.string().min(1)])))]);
 const DCopy = z.object({ headline: z.string().min(1),
   kicker: z.string().optional(), body: z.string().optional(),
   cta: z.string().optional(), stat: z.string().optional() });
@@ -223,10 +224,10 @@ const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   sizes: z.array(z.string()).max(6).optional(),
   slides: z.array(inEach(langs, DCopy)).min(1).max(9)
     .optional(),
-  variants: z.object({ hooks: z.array(Line).max(6),
-    ctas: z.array(Line).max(4),
+  variants: z.object({ hooks: z.array(lineOf(langs)).max(6),
+    ctas: z.array(lineOf(langs)).max(4),
     families: z.array(z.string()).max(3).optional() }).optional(),
-  loop: z.object({ line: Line, accentWords: z.unknown().optional() })
+  loop: z.object({ line: lineOf(langs), accentWords: z.unknown().optional() })
     .optional(),
   people: z.object({ dress: z.string().optional() }).optional(),
   seed: z.number().optional() });

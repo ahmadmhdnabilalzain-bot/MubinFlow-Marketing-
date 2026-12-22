@@ -109,7 +109,7 @@ until the permit number, and the QR code where issued, are on file
 - Decision rule: video views for a story, reach for a launch; a
   conversion goal belongs in Demand Gen [judgment].
 - Default: skippable in-stream and Shorts, 9:16 and 16:9 files, hook in
-  the first five seconds, captions in both languages.
+  the first five seconds, captions in the order's languages.
 - Trap: a 90-second film with the offer at the end; most leave before.
 
 ## 7. Conversion set-up that all three share

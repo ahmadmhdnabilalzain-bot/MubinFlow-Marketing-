@@ -64,7 +64,7 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    frame, not by mirroring the English card. Record the check per
    card in the script table.
 6. **Subtitles**: write them for sound-off viewing; break by meaning,
-   not by character count; both languages if the audience is mixed.
+   not by character count; in the order's languages.
 7. **Ending and call to action.** One rule, chosen by job. Short
    organic feed: a loop-friendly ending, the last frame leading back
    to the first, one action. Paid placement: an end card with the
@@ -113,7 +113,7 @@ the voice-over.
 ## Quality gate
 
 The hook window works silent; one action; timing fits; claims shown
-on camera are true; two languages if needed; on-screen text within
+on camera are true; the order's languages; on-screen text within
 safe zones.
 
 ## Output

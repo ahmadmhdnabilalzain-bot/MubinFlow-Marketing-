@@ -276,3 +276,17 @@ describe("the page", () => {
       expect(h).toContain('value="kept"');
     });
 });
+
+describe("4yz: the page's one choice of language", () => {
+  it("offers English, Arabic and both, English chosen", async () => {
+    const res = await prerender(await Page({
+      searchParams: Promise.resolve({ order: social }) }));
+    const html = await new Response(res.prelude).text();
+    const radios = [...html.matchAll(/<input[^>]*name="languages"[^>]*>/g)]
+      .map((m) => m[0]);
+    expect(radios.map((r) => /value="(\w+)"/.exec(r)![1]))
+      .toEqual(["en", "ar", "both"]);
+    expect(radios.filter((r) => r.includes("checked"))).toHaveLength(1);
+    expect(radios[0]).toContain("checked");
+  });
+});
