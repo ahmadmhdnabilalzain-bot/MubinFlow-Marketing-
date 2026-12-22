@@ -46,9 +46,13 @@ docs/history/handover-archive.md (top).
   signer bars them until then), "as filed" wording, repeated open items,
   hand-off dates. W-SITE-DOCS fixes these and adds `firstScreen` to
   website-copy; then a clean version for the client's approval.
-- measurement-plan v1 running since 00:03Z; then arabic-brand-sheet;
-  website-copy waits for `firstScreen`. The page guard is joined up to
-  1c1ad1c51; join 7666a6b8a (claude/w-review-site-docs) next.
+- measurement-plan v1 was RETURNED at 00:04Z by the account manager (10
+  points, USD 0.86): the code that fills it misses the reviewer's own
+  checklist. The reviewer session of the site documents fixes that
+  source, and checks arabic-brand-sheet and website-copy against their
+  reviewers' checklists before any paid run. A second review needs a
+  lift entry for measurement-plan version 2. The page guard is joined up
+  to 1c1ad1c51; join 7666a6b8a (claude/w-review-site-docs) next.
 - Home page: the builder (de563195e) has the picked picture's layout and
   v33's words; sent back at 00:06Z for the open centre, the diagonal
   steps, the floor reflection and thin lit edges.
