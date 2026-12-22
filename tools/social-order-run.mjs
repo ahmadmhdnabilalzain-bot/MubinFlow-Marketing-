@@ -10,7 +10,7 @@ import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { OWN, openOwnOrder } from './lib/social-own-order.mjs';
-import { openRun, shape } from './lib/social-run.mjs';
+import { clearWait, openRun, shape } from './lib/social-run.mjs';
 const { fileRecords } = await import(
   '../packages/worker-service/src/records.ts');
 
@@ -53,6 +53,7 @@ if (ACTS.includes(verb)) {
   await run.act({ piece, kind: verb, ...(text ? { text } : {}) });
 }
 if (verb === 'next') {
+  await clearWait(records);
   for (const x of await run.tick()) console.log(`${x.slot}: ${x.state}`);
 }
 const rec = await run.state();

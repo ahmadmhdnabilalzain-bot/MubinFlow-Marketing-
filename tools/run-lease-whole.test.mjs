@@ -19,3 +19,14 @@ test('every open lease in a tool can be renewed', () => {
   });
   assert.deepEqual(lacks, []);
 });
+
+test('a run started by hand does not sit out the retry wait', async () => {
+  const { clearWait } = await import('./lib/social-run.mjs');
+  const kept = { v: { failures: 1, state: 'retrying', slot: 's',
+    nextTryAt: '2999-01-01T00:00:00Z' } };
+  const records = { get: async () => kept.v,
+    put: async (_k, _id, v) => { kept.v = v; } };
+  assert.equal(await clearWait(records), true);
+  assert.deepEqual(kept.v, { failures: 0, state: 'retrying', slot: 's' });
+  assert.equal(await clearWait(records), false);
+});

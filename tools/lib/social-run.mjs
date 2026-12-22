@@ -43,6 +43,17 @@ export async function openRun({ records, folder, say, wiring = {},
     state: () => records.get('social-order', `${C}/${O}`) };
 }
 
+/** A run a person starts now does not sit out the job's own retry wait. */
+export async function clearWait(records, name = `social-order:${O}`) {
+  const key = `${C}/${name}`;
+  const was = await records.get('job-state', key);
+  if (!was?.nextTryAt && was?.state !== 'gave-up') return false;
+  const { nextTryAt: _wait, doneSlot: _done, ...rest } = was;
+  await records.put('job-state', key, { ...rest, failures: 0,
+    state: 'retrying' });
+  return true;
+}
+
 export const shape = (p) => `${p.id} ${p.form} ${p.status}`
   + (p.scripting ? `, script ${p.scripting.status}` : '')
   + `, ${p.files.length} file(s)`;
