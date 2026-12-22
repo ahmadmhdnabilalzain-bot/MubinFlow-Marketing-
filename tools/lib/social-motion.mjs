@@ -182,15 +182,14 @@ export async function renderComp(comp, id, dir) {
     frames: o.frames.map((f) => f.atMs) };
 }
 
-/** One frame of a composition as PNG bytes, at `seconds`. */
-export async function stillOf(comp, seconds) {
+/** Frames of a composition as PNG bytes, at each of `times`. */
+export async function stillsOf(comp, times) {
   const { files, media, put } = await doorsOf(comp);
   if (!put.ok) throw new Error(put.message);
-  const r = await media.renderPiece(CLIENT, { piece: 'poster',
-    route: 'composition', source: put.ref, mode: 'stills',
-    times: [seconds] });
+  const r = await media.renderPiece(CLIENT, { piece: 'stills',
+    route: 'composition', source: put.ref, mode: 'stills', times });
   if (!r.ok) throw new Error(r.message);
-  return read(files, r.rendered.frames[0].ref);
+  return Promise.all(r.rendered.frames.map((f) => read(files, f.ref)));
 }
 
 /** `use(path)` with the plate written where a composition may read it,

@@ -20,7 +20,12 @@ export function landing(show) {
     record: () => (s.rows ?? []).map((r) => words(r.label) + words(r.value)),
     pile: () => (s.items ?? []).map(() => 1),
     clock: () => (s.day ? [words(s.day) + 1] : []),
-    end: () => (s.line ? [words(s.line)] : []),
+    // apart, the names are taken in; joined, the one name and its rows
+    systems: () => (s.one ? [words(s.one.name), ...(s.one.rows ?? [])
+      .map((r) => words(r.label) + words(r.value))]
+      : (s.systems ?? []).map((x) => words(x.name) + words(x.note))),
+    app: () => (s.items ?? []).map(words),
+    end: () => [s.line, s.action].filter(Boolean).map(words),
   };
   return rows[s.kind]?.() ?? [];
 }
@@ -33,7 +38,8 @@ const gapOf = (kind, n) => (kind === 'pile' ? 7
 export function beatPace(b) {
   const head = words(b.words);
   const kind = b.show?.kind;
-  const first = 8 + Math.min(head, 5) * 3;
+  // one system is seen to be made before its rows are read
+  const first = 8 + Math.min(head, 5) * 3 + (b.show?.one ? 30 : 0);
   const at = [];
   let t = first;
   for (const n of landing(b.show)) {

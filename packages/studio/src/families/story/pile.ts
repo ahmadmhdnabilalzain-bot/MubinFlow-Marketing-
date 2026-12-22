@@ -4,12 +4,12 @@ import { defineComponent } from '../../component';
 import type { Ctx, StudioNode } from '../../node';
 import { p, type TextValue } from '../../props';
 import {
-  EXIT_PROP, GRID, LOOK_PROPS, alpha, box, framesOf, hair, layer, leaving,
-  line, lines, wide, muted, room, shadow, shown, spring, surface, type Look,
+  GRID, LOOK_PROPS, alpha, box, framesOf, hair, layer, line, lines, wide, muted, room, shadow, shown, spring, surface, type Look,
 } from './kit';
+import { STATION_PROPS, station, type Station } from './world';
 
-interface Props extends Look {
-  items: TextValue[]; query?: TextValue; at: string; exitFrames: number;
+interface Props extends Look, Station {
+  items: TextValue[]; query?: TextValue; at: string;
 }
 
 /** One column for a few files, so long names are read; more take two. */
@@ -84,8 +84,8 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const at = framesOf(pr.at);
   const out = pr.items.flatMap((_m, i) => (ctx.frame >= (at[i] ?? 0)
     ? [file(ctx, pr, i, at[i] ?? 0)] : []));
-  return [layer(ctx, 'pile', [...(pr.query ? [field(ctx, pr, pr.query)]
-    : []), ...out], leaving(ctx, pr.exitFrames))];
+  return [station(ctx, pr, [layer(ctx, 'pile', [...(pr.query
+    ? [field(ctx, pr, pr.query)] : []), ...out])])];
 }
 
 export const storyPile = defineComponent<Props>({
@@ -102,7 +102,7 @@ export const storyPile = defineComponent<Props>({
     p.texts('items', 'Up to six short file or note names.'),
     p.text('query', 'What is being searched for.', { optional: true }),
     p.str('at', 'The frame each lands, by commas.'),
-    EXIT_PROP, ...LOOK_PROPS,
+    ...STATION_PROPS, ...LOOK_PROPS,
   ],
   render,
 });

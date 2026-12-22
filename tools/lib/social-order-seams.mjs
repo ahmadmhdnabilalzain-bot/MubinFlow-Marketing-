@@ -58,7 +58,7 @@ import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
 import { formOfWritten, makeTagged, PARALLEL, factsText }
   from './social-order-form.mjs';
-import { isStory, posterOf } from './social-story.mjs';
+import { isStory } from './social-story.mjs';
 import { sameScript, scriptOf, scriptPiece, scriptSeams }
   from './social-order-script.mjs';
 
@@ -139,8 +139,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)), capUsd })).edit });
   // the picture, then its layout: `pre` is a picture already in hand
   const { picture, pictured } = pictureSteps({ dir: (c, o) => dir(c, o),
-    standIns, cover: (c, o, w) => (isStory(w) || lay
-      && coverIds(w.picture) ? coverOf(c, o, w) : undefined),
+    standIns, cover: lay && (async (c, o, w) => (coverIds(w.picture)
+      ? drawCover(w.picture, screened(await brandFor(c, o)),
+        (await langsOf(c, o))[0]) : undefined)),
     scenes: sceneDoor,
     make: async (c, o, w) => pictures({ prompt: isFilm(w) ? w.picture
       : scenePrompt(w.picture, 0, personOf(w, await whoOf(c, o))), people: !!w.design?.people,
@@ -201,10 +202,6 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // back to the writer twice, then the post stays a plain picture
   const look = (c, o, w, files) => door('social-stranger',
     'creative-director', c, o, () => stranger({ w, files }));
-  // a story's poster is drawn free; a named cover, from the screens
-  const coverOf = async (c, o, w) => await posterOf(motion, w,
-    await brandFor(c, o)) ?? (lay && coverIds(w.picture)
-    ? drawCover(w.picture, screened(await brandFor(c, o))) : undefined);
   const coldLook = async (c, o, w) => (stranger && (isStory(w)
     || lay && DESIGNED.has(w.kind))
     ? strangerFaults(await look(c, o, w)) : []);

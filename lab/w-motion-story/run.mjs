@@ -30,12 +30,24 @@ const filed = async () => {
   return { bytes: fs.readFileSync(f), standIn: false };
 };
 
+// what this lab film is to show, part of the brief every seat reads
+const DIRECTION = ' For the motion piece: the buyer is the owner or '
+  + 'manager of a brokerage. Show the separate systems many run today (a '
+  + 'quotation system, a CRM, an ERP) that are not linked, becoming one; '
+  + 'then the app the brokerage\'s own customers get; then the name. No '
+  + 'emergency and no drama: confident, a little wit. The `picture` is a '
+  + 'brokerage office, the manager at the desk. Say insurance things by '
+  + 'name (quotes, policies, claims, commissions), and only what the '
+  + 'facts say the product does.';
+const directed = (b) => ({ ...b, goals: `${b.goals}.${DIRECTION}` });
+
 /** The real copywriter's draft: the loop's own first step. A lab order
  * has no lift, so the loop's review stays held and no Opus runs. */
 const write = async (brief, days, platform, _c, winners, forms) => {
   const r = await generateWith({ id: 'social:write', kind: 'social',
-    service: 'social', task: writerTask(brief, days, platform, winners,
+    service: 'social', task: writerTask(directed(brief), days, platform, winners,
       forms) }, claudeAsk, {});
+  fs.writeFileSync(path.join(work, "raw.txt"), String(r.content ?? r.draft));
   const pieces = parsePieces(r.content ?? r.draft);
   say(r.held ? 'writer draft (review held)' : 'writer', pieces
     .map((p) => p.motion));
@@ -54,9 +66,9 @@ async function open() {
     session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
     limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } },
   undefined, guidesOfPiece);
-  const logged = (name) => async (...a) => {
-    const r = await real[name](...a);
-    say(name, name === 'repair' ? { why: a[2], motion: r.motion } : r);
+  const logged = (name) => async (b, ...a) => {
+    const r = await real[name](directed(b), ...a);
+    say(name, name === 'repair' ? { why: a[1], motion: r.motion } : r);
     return r;
   };
   const read = strangerReader(claudeAsk);

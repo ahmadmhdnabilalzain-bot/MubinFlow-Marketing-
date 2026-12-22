@@ -32,8 +32,16 @@ const DRAW = {
     ...(s.query ? { query: tv(s.query) } : {}) } }),
   clock: (s, p) => ({ component: 'story-clock', props: { time: s.time,
     ...(s.day ? { day: tv(s.day) } : {}), start: 2 + p.early } }),
-  picture: () => ({ component: 'picture', layer: 1, still: true,
-    props: { source: 'plate', push: 1.12, gain: 0.55, saturation: 0.85 } }),
+  // apart they stand; with `one` they fly into it, row by row
+  systems: (s, p) => ({ component: 'story-systems', props: {
+    names: s.systems.map((x) => tv(x.name)),
+    notes: s.systems.map((x) => tv(x.note)),
+    ...(s.one ? { one: tv(s.one.name), joinAt: 22 + p.early,
+      labels: s.one.rows.map((r) => tv(r.label)),
+      values: s.one.rows.map((r) => tv(r.value)) } : {}) } }),
+  app: (s, p) => ({ component: 'story-app', props: { title: tv(s.title),
+    items: s.items.map(tv), at: lands(p) } }),
+  picture: () => null,
   end: (s, _p, { brand, look }) => {
     const dark = parseInt(look.ground.slice(1, 3), 16) < 128;
     const mark = brand?.wordmark?.[dark ? 'onDark' : 'onLight'];
@@ -41,7 +49,7 @@ const DRAW = {
       name: tv(brand?.name?.split(' - ')[0] ?? s.line ?? 'Brand'),
       ...(mark ? { wordmark: mark } : {}),
       ...(s.line ?? brand?.name ? { product: tv(s.line ?? brand.name) }
-        : {}) } };
+        : {}), ...(s.action ? { action: tv(s.action) } : {}) } };
   },
 };
 

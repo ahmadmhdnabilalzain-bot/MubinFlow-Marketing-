@@ -1,13 +1,19 @@
-// The one ground every beat of a story stands on, so the film is one
-// place: a fine grid that drifts, and two soft lights that move to a new
-// position at each beat and warm at the turn.
+// The one place every beat of a story stands in: the piece's picture,
+// held behind the whole film (sharp when the beat is the scene, soft
+// behind a phone or a card) and panned by the same camera that travels
+// between the moments; over it a drifting grid and two moving lights.
 import { defineComponent } from '../../component';
 import { bezier } from '../../core';
 import type { Ctx, StudioNode } from '../../node';
+import { coverFit, need, sourceUrl } from '../../picturekit';
 import { p } from '../../props';
 import { LOOK_PROPS, alpha, box, framesOf, mix, type Look } from './kit';
+import { TRAVEL, glide } from './world';
 
-interface Props extends Look { beats: string; turn: number }
+interface Props extends Look {
+  beats: string; turn: number; plate?: string; stations?: string;
+  sharp?: string;
+}
 
 const SPOTS = [[180, 420], [900, 1100], [220, 1450], [860, 380],
   [540, 1000], [120, 900], [940, 700], [540, 620]] as const;
@@ -30,13 +36,46 @@ const light = (key: string, xy: number[], r: number, colour: string,
   2 * r, 2 * r, { background: `radial-gradient(circle, ${alpha(colour, a)} `
     + `0%, ${alpha(colour, a * 0.45)} 38%, ${alpha(colour, 0)} 70%)` });
 
+/** A value that changes beat by beat, eased across each travel. */
+function along(frame: number, beats: number[], values: number[]): number {
+  return beats.reduce((v, at, i) => (i ? v + ((values[i] ?? 0)
+    - (values[i - 1] ?? 0)) * glide(Math.min(1, Math.max(0,
+    (frame - at + TRAVEL / 2) / TRAVEL))) : v), values[0] ?? 0);
+}
+
+function scene(pr: Props, ctx: Ctx, beats: number[]): StudioNode[] {
+  if (!pr.plate) return [];
+  const f = ctx.frame;
+  const { width: w, height: h } = ctx.canvas;
+  const si = need(ctx, pr.plate);
+  const fit = coverFit(si.width, si.height, w, h, 0.5, 0.5);
+  // the film opens on the place itself, then the focus moves off it
+  const sharp = Math.max(along(f, beats, framesOf(pr.sharp)),
+    1 - glide(Math.min(1, f / 40)));
+  const pan = along(f, beats, framesOf(pr.stations));
+  const zoom = 1.16 + 0.12 * (f / Math.max(1, ctx.length))
+    + 0.02 * Math.sin(f / 23) - 0.06 * sharp;
+  // blurred small and scaled up: the same soft picture at a fraction of
+  // the work of blurring every pixel of every frame
+  const down = sharp > 0.9 ? 1 : 4;
+  const blur = 14 * (1 - sharp) / down;
+  return [{ key: 'plate', tag: 'img', src: sourceUrl(si, ctx, f),
+    style: { position: 'absolute',
+      left: fit.left + (fit.width - fit.width / down) / 2,
+      top: fit.top + (fit.height - fit.height / down) / 2,
+      width: fit.width / down, height: fit.height / down,
+      filter: `blur(${blur}px) brightness(${0.34 + 0.3 * sharp})`,
+      transform: `translate(${34 * Math.sin(f / 47) - 90 * pan}px, ${
+        14 * Math.cos(f / 39)}px) scale(${zoom * down})` } }];
+}
+
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const f = ctx.frame;
   const { width: w, height: h } = ctx.canvas;
   const beats = framesOf(pr.beats);
   const warm = Math.min(1, Math.max(0, (f - pr.turn) / 24));
   return [box('ground', 0, 0, w, h, { background: pr.ground,
-    overflow: 'hidden' }, [
+    overflow: 'hidden' }, [...scene(pr, ctx, beats),
     light('cool', spot(f, beats, 3), 760, mix(pr.ink, pr.ground, 0.45),
       0.2),
     light('warm', spot(f, beats, 0), 640, pr.accent, 0.09 + 0.14 * warm),
@@ -60,6 +99,11 @@ export const storyBackdrop = defineComponent<Props>({
     p.str('beats', 'The first frame of each beat, by commas.'),
     p.int('turn', 'The frame the story turns.',
       { def: 0, min: 0, max: 3000 }),
+    p.source('plate', 'The picture the film stands in.', { optional: true }),
+    p.str('stations', 'Where the camera stands at each beat, by commas.',
+      { optional: true }),
+    p.str('sharp', '1 where the beat is the scene itself, by commas.',
+      { optional: true }),
     ...LOOK_PROPS,
   ],
   render,

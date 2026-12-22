@@ -4,13 +4,13 @@ import { defineComponent } from '../../component';
 import type { Ctx, StudioNode } from '../../node';
 import { p, type TextValue } from '../../props';
 import {
-  EXIT_PROP, GRID, LOOK_PROPS, alpha, box, framesOf, hair, layer, leaving,
-  line, lines, muted, room, shadow, shown, sit, spring, surface, type Look,
+  GRID, LOOK_PROPS, alpha, box, framesOf, hair, layer, line, lines, muted, room, shadow, shown, sit, spring, surface, type Look,
 } from './kit';
+import { STATION_PROPS, station, type Station } from './world';
 
-interface Props extends Look {
+interface Props extends Look, Station {
   from: TextValue[]; body: TextValue[]; times?: string; urgent: number;
-  at: string; exitFrames: number;
+  at: string;
 }
 
 const BODY = 54;
@@ -63,7 +63,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     out.push(card(ctx, pr, i, top + down, hs[i] ?? 0,
       spring(ctx.frame, start), start));
   });
-  return [layer(ctx, 'alerts', out, leaving(ctx, pr.exitFrames))];
+  return [station(ctx, pr, [layer(ctx, 'alerts', out)])];
 }
 
 export const storyAlerts = defineComponent<Props>({
@@ -84,7 +84,7 @@ export const storyAlerts = defineComponent<Props>({
     p.int('urgent', 'The card lit in the accent; -1 for none.',
       { def: -1, min: -1, max: 2 }),
     p.str('at', 'The frame each card lands, by commas.'),
-    EXIT_PROP, ...LOOK_PROPS,
+    ...STATION_PROPS, ...LOOK_PROPS,
   ],
   render,
 });

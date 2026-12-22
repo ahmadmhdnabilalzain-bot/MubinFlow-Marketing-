@@ -5,6 +5,7 @@
 import { controlFaults, drawnFaults, figureFaults, idFaults }
   from './social-story-rules.mjs';
 import { paceOf } from './social-story-pace.mjs';
+import { actionFaults, answerFaults } from './social-story-truth.mjs';
 
 export const PURPOSES = ['hook', 'tension', 'turn', 'payoff', 'close'];
 const LABEL = { hook: 'the hook', tension: 'the tension', turn: 'the turn',
@@ -76,7 +77,8 @@ export function storyFaults(motion, { facts = '' } = {}) {
   if (arc.length) return arc;
   const out = [...beats.flatMap((b, i) => drawnFaults(b.show, i + 1)),
     ...varietyFaults(beats), ...figureFaults(beats, facts),
-    ...idFaults(beats)];
+    ...idFaults(beats), ...answerFaults(beats),
+    ...actionFaults(beats, facts)];
   return out.length ? out : paceOf(beats).faults;
 }
 
@@ -90,8 +92,12 @@ export function shownLines(b) {
     record: () => [s.title, ...(s.rows ?? []).map((r) =>
       `${r.label}: ${r.value}`), isArabic(s.title) ? '' : 'Example'],
     pile: () => [s.query, ...(s.items ?? [])],
+    systems: () => (s.one ? [s.one.name, ...(s.one.rows ?? []).map((r) =>
+      `${r.label}: ${r.value}`)] : (s.systems ?? []).map((x) =>
+      `${x.name}: ${x.note}`)),
+    app: () => [s.title, ...(s.items ?? [])],
     clock: () => [s.time, s.day],
-    end: () => [END_MARK, s.line],
+    end: () => [END_MARK, s.line, s.action],
   }[s.kind]?.() ?? [];
   return [b.words, ...rows].map((x) => String(x ?? '')
     .replace(/\s+/g, ' ').trim()).filter(Boolean);
@@ -112,13 +118,4 @@ export function storyScript(motion) {
         secs(pace.beats[i].frames)} seconds)`,
       `What happens: ${String(b.moves).replace(/\s+/g, ' ').trim()}`,
       ...shownLines(b).map((t) => `On-screen text: ${t}`)])];
-}
-
-/** The poster of a story that shows no picture, drawn free by `motion`;
- * undefined when the piece needs its own picture. */
-export async function posterOf(motion, w, brand) {
-  if (!isStory(w) || !motion.poster
-    || beatsOf(w.motion).some((b) => b.show?.kind === 'picture')) return;
-  return { bytes: await motion.poster({ motion: w.motion, brand }),
-    standIn: false };
 }

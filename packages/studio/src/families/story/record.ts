@@ -4,18 +4,22 @@ import { defineComponent } from '../../component';
 import type { Ctx, StudioNode } from '../../node';
 import { p, type TextValue } from '../../props';
 import {
-  EXIT_PROP, GRID, LOOK_PROPS, alpha, arrive, box, framesOf, hair, layer,
-  leaving, line, muted, room, shadow, shown, sit, spring, surface, type Look,
+  GRID, LOOK_PROPS, alpha, arrive, box, framesOf, hair, layer,
+  line, muted, room, shadow, shown, sit, spring, surface, type Look,
+  glare,
 } from './kit';
+import { STATION_PROPS, station, type Station } from './world';
 
-interface Props extends Look {
+interface Props extends Look, Station {
   title: TextValue; labels: TextValue[]; values: TextValue[]; flag: number;
-  tag?: TextValue; at: string; flagAt: number; exitFrames: number;
+  tag?: TextValue; at: string; flagAt: number;
 }
 
 const HEAD = 150;
 /** Few rows are set taller, so the card holds the stage. */
-const rowOf = (pr: Props): number => (pr.labels.length > 2 ? 164 : 224);
+const rowOf = (pr: Props): number => (pr.labels.length > 2
+  ? Math.min(164, Math.floor((1236 - GRID.stage - HEAD - 16)
+    / pr.labels.length)) : 224);
 
 function row(ctx: Ctx, pr: Props, i: number, at: number,
   top: number): StudioNode {
@@ -51,7 +55,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const top = GRID.stage + sit(h);
   const card: StudioNode[] = [box('bg', x, top, room(ctx), h, {
     background: surface(pr), borderRadius: 48, boxShadow: shadow,
-    border: hair(pr) }),
+    border: hair(pr), overflow: 'hidden' }, [glare(ctx, 230, h)]),
   line(ctx, 'title', pr.title.text, x + 44, top + 44,
     room(ctx) - 88, { lang, size: 64, color: pr.ink }),
   ...(pr.tag ? [line(ctx, 'tag', pr.tag.text, x + 44, top + 62,
@@ -59,10 +63,10 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
       weight: 400, align: 'end' })] : [])];
   const rows = pr.labels.map((_l, i) => (ctx.frame >= (at[i] ?? 0)
     ? row(ctx, pr, i, at[i] ?? 0, top) : box(`r${i}`, 0, 0, 0, 0)));
-  return [layer(ctx, 'record', [layer(ctx, 'in', [...card, ...rows], {
+  const inside = [layer(ctx, 'in', [...card, ...rows], {
     opacity: Math.min(1, t * 2),
-    transform: `translate(0px, ${(1 - t) * 110}px)` })],
-  leaving(ctx, pr.exitFrames))];
+    transform: `translate(0px, ${(1 - t) * 110}px)` })];
+  return [station(ctx, pr, inside)];
 }
 
 export const storyRecord = defineComponent<Props>({
@@ -87,7 +91,7 @@ export const storyRecord = defineComponent<Props>({
     p.str('at', 'The frame each row arrives, by commas.'),
     p.int('flagAt', 'The frame the row is lit.',
       { def: 40, min: 0, max: 600 }),
-    EXIT_PROP, ...LOOK_PROPS,
+    ...STATION_PROPS, ...LOOK_PROPS,
   ],
   render,
 });

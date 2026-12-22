@@ -106,6 +106,13 @@ export const lines = (ctx: Ctx, t: string, w: number,
 export const sit = (h: number): number =>
   Math.round(Math.max(0, GRID.floor - GRID.stage - h) * 0.55);
 
+/** A soft band of light that crosses a surface again and again. */
+export const glare = (ctx: Ctx, w: number, h: number): StudioNode =>
+  box('glare', ((ctx.frame * 8) % 1900) - 400, -100, w, h + 200, {
+    transform: 'rotate(14deg)', background: 'linear-gradient(90deg, '
+      + 'rgba(255,255,255,0), rgba(255,255,255,0.07), '
+      + 'rgba(255,255,255,0))' });
+
 export const room = (ctx: Ctx): number => safeWidth(ctx);
 /** The surface a card is drawn on. */
 export const surface = (l: Look): string => mix(l.ground, l.ink, 0.085);
