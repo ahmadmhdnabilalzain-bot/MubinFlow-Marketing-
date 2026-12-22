@@ -130,7 +130,7 @@ export const gatesAt = (level = 'site') => level === 'page'
 export const ORIGIN_GATES = ['robots-bots', 'robots-assets', 'canonical-self',
   'canonical-lang', 'sitemap-clean', 'real-404', 'jsonld-valid',
   'in-language', 'social-tags', 'hreflang-pairs', 'hreflang-targets',
-  'ld-linked', 'ld-visible', 'llms-curated', 'llms-dated'];
+  'ld-linked', 'ld-visible', 'llms-curated', 'llms-dated', 'breadcrumbs'];
 
 /** Every item number a gate covers. */
 export const COVERED = [...new Set(GATES.flatMap((x) => x.items)

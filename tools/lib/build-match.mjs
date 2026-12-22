@@ -86,6 +86,21 @@ function entryFaults(order, m, approved, orderFile) {
   return out;
 }
 
+/** True while the newest build of a pictured order has no comparison
+ * that matches: the order's own step before approval (4qh, 4lc). */
+export function matchDue(order) {
+  const rec = buildRecordOf(order);
+  try {
+    if (!rec || approvedPictures(order).length === 0) return false;
+  } catch { return true; /* a lost picture is the step's to report */ }
+  return !list(order.buildMatch).some((m) => m.verdict === 'match'
+    && m.record === rec.stamp);
+}
+
+/** The order with one comparison filed on it. */
+export const fileMatch = (order, entry) => ({ ...order,
+  buildMatch: [...list(order.buildMatch), entry] });
+
 /** The folder a job's delivered files are read from, when the host
  * keeps one (`MARKETING_BUILDS_DIR/<job>`); else null. */
 export function deliveredCopy(job, root = process.env.MARKETING_BUILDS_DIR) {

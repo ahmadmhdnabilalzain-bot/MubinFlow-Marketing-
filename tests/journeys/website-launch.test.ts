@@ -23,6 +23,8 @@ import { allOrderWatch } from "../../packages/host-prod/src";
 import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { signUp, world } from "./world";
 import { briefChat, LIST } from "./website-wire";
+import { CARD_COLOURS, shownCards } from "./website-cards";
+import "../../tools/lib/open-hold-for-tests.mjs";
 import {
   barSeams, readOrder, refusals, seats, thrown, websiteSeams,
 } from "./website-seats";
@@ -33,7 +35,10 @@ const walk = (lang: Lang) => async () => {
   const t = new Trail("website-launch", lang, "WEB-AR");
   const story: string[] = [];
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
-  const w = await world({ website: websiteSeams(), bar: barSeams() });
+  const compared: string[][] = [];
+  let orderFile = "";
+  const w = await world({ conceptPath: "cards", bar: barSeams(),
+    website: websiteSeams({ order: () => orderFile, seen: compared }) });
   // the store stamps some events with the machine's own clock: the
   // walk starts no earlier than it, so its events stay in order
   w.clock.set(Math.max(Date.parse("2026-12-20T09:00:00Z"), Date.now()));
@@ -48,7 +53,8 @@ const walk = (lang: Lang) => async () => {
     + `job ${job}`);
   t.did("sign-up");
   // 2. the form (pages, sections, goal, language) held by the chat
-  const chat = await briefChat(w, client, order.id, lang);
+  const chat = await briefChat(w, client, order.id, lang,
+    CARD_COLOURS);
   expect(chat.said.every((r) => r.ok)).toBe(true);
   expect(chat.confirmed.ok).toBe(true);
   if (!chat.handed.ok) throw new Error(chat.handed.message);
@@ -87,6 +93,7 @@ const walk = (lang: Lang) => async () => {
     "website-concept-pictures", "website-visuals", "website-design",
     "website-build", "floor-guidelines"]));
   const opened = { ok: true as const, file };
+  orderFile = opened.file;
   s.use(opened.file);
   const f0 = readOrder(opened.file);
   expect(f0.payments).toHaveLength(1);
@@ -100,37 +107,38 @@ const walk = (lang: Lang) => async () => {
   s.readBack();
   await s.tick(1);
   const said = async () => queuedMessages(rec, client);
-  const first = (await said()).find((m) => m.key.includes("council"));
+  const first = (await said()).find((m) => m.key.endsWith("/concept-cards"));
   expect(first, "the client was told nothing of the first step")
     .toBeDefined();
-  t.line("council", first!);
+  t.line("concept-cards", first!);
   say(`client sees (${lang}): "${first![lang].slice(0, 110)}"`);
   t.did("first-step-told");
-  // 6. the council, the five concepts and their previews; the order
-  // then waits for the client's pick
+  // 6. the cards and their pictures; the order then waits for the pick
   const ran = await s.advance();
   say(`steps to the client's turn: ${ran.steps.join(" > ")}`);
-  const o1 = readOrder(s.file());
-  expect((o1.records as { artifact: string }[]).map((r) => r.artifact))
-    .toEqual(expect.arrayContaining(["council-record", "website-concept",
-      "concept-preview"]));
-  const shown = await s.showConcepts();
-  expect(shown).toBe(5);
+  expect(ran.st.step).toBe("pick");
+  const shown = shownCards(s.file());
+  expect(shown.length).toBeGreaterThanOrEqual(5);
+  await s.tick(0);
   const pickMsg = (await said()).find((m) => m.key.endsWith("/pick"));
   expect(pickMsg, "the client was not asked to pick").toBeDefined();
   t.line("pick", pickMsg!);
-  say(`concepts: ${shown} shown to the client; client sees (${lang}): `
+  say(`cards: ${shown.length} shown to the client; client sees (${lang}): `
     + `"${pickMsg![lang].slice(0, 110)}"`);
   t.did("concepts-shown");
-  // 7. the pick joins the order at once: no change window (4yc)
-  await s.pick("c3", "Warmer colours, please");
+  // 7. the pick joins the order at once and approves that card's picture
+  const picked = shown[2]!;
+  await s.pick(picked, "Warmer colours, please", shown);
   await s.tick(0);
-  const picks = readOrder(s.file()).picks as { concept?: string }[];
-  say(`pick: c3 joined the order at once: ${JSON.stringify(picks)}`);
-  expect(picks?.length).toBe(1);
+  const owned = readOrder(s.file()).ownerPick as { card: { id: string;
+    picture: string } };
+  expect(owned.card.id).toBe(picked);
+  expect(owned.card.picture).toMatch(/^sha256:/);
+  say(`pick: ${picked} joined the order at once; its picture is the `
+    + `approved one (${owned.card.picture.slice(0, 19)}...)`);
   t.did("pick");
   // 8. the pictures, the design, the motion choice and the build
-  const more = await s.advance();
+  const more = await s.advance(30);
   say(`steps after the pick: ${more.steps.join(" > ")}`);
   expect(more.st.step).toBe("website-motion-choice");
   const mc = (await said()).find((m) => m.key.endsWith(
@@ -144,7 +152,7 @@ const walk = (lang: Lang) => async () => {
       ? chose.lines.join("; ") : "ok"}`);
   expect(chose.refused).toBe(false);
   expect(readOrder(s.file()).motion.motion).toBe("static");
-  const built = await s.advance();
+  const built = await s.advance(30);
   say(`steps after the motion choice: ${built.steps.join(" > ")}`);
   say("WL-7 fixed: a static choice never waited for a motion maker: "
     + `${built.steps.includes("website-motion") ? "it waited" : "it did "
@@ -152,6 +160,13 @@ const walk = (lang: Lang) => async () => {
   expect(built.steps).not.toContain("website-motion");
   // 9. the preview link: the client is told to check the site
   expect(built.st.step).toBe("approve");
+  // the runner compared the built page with the approved picture itself
+  const matched = readOrder(s.file()).buildMatch as { verdict: string;
+    picture: string; version: number }[];
+  expect(matched.map((m) => [m.verdict, m.picture]))
+    .toEqual([["match", owned.card.picture]]);
+  say(`4qh: the built page was compared with the approved picture by the `
+    + `runner (seat stand-in saw ${compared[0]!.join(", ")}): match`);
   const ap = (await said()).find((m) => m.key.endsWith("/approve"));
   expect(ap, "the client was not asked to approve").toBeDefined();
   t.line("approve", ap!);
@@ -230,15 +245,19 @@ const walk = (lang: Lang) => async () => {
   for (const f of ["robots.txt", "sitemap.xml", "llms.txt", "404.html"]) {
     expect(given.entries, f).toContain(f);
   }
-  const homePage = given.zip.get("index.html") ?? "";
+  // a whole site: the root sends to the English home, which carries the
+  // tags of a page and of its Arabic twin
+  expect(given.zip.get("index.html")).toMatch(new RegExp(
+    'rel="canonical"\\s+href="https://demo-bakery\\.ae/en/"'));
+  const homePage = given.zip.get("en/index.html") ?? "";
   expect(homePage).toMatch(new RegExp('rel="canonical"\\s+href="https://'
-    + 'demo-bakery\\.ae/"'));
+    + 'demo-bakery\\.ae/en/"'));
   expect(homePage).toMatch(new RegExp('og:image"\\s+content="https://'
-    + 'demo-bakery\\.ae/[^"]*hero-picture\\.png"'));
-  expect(given.entries.some((f) => /hero-picture\.png$/.test(f))).toBe(true);
+    + 'demo-bakery\\.ae/assets/'));
+  expect(homePage).toMatch(/hreflang="ar"\s+href="https:[^"]*\/ar\/"/);
   say("domain named: the layer was written at hand-over; robots, sitemap, "
-    + "llms, the 404 page, the canonical and og:image (the hero picture, "
-    + "beside index.html) are in the zip");
+    + "llms, the 404 page, the canonical, og:image and the two languages' "
+    + "links are in the zip");
   const sent = given.msgs.find((m) => (m as { reason: string }).reason
     === "delivery");
   say(`hand-over: zip delivered for ${given.delivered.join(",")}; zip `
@@ -301,7 +320,7 @@ const walk = (lang: Lang) => async () => {
       + "served in English to the Arabic reader");
     expect(t.notes.length).toBeGreaterThan(0);
   } else t.end();
-  say(`WL-17 fixed: the one-page build passed the page-level SEO and GEO `
+  say(`WL-17 fixed: the whole-site build passed the page-level SEO and GEO `
     + `gates with no stand-in (the lab vitals run is off on this machine: `
     + `no Lighthouse): ${refusals.length} refusals`);
   say(`WL-5 fixed: the flow's own filing of the makers' records refused `
@@ -320,5 +339,5 @@ const walk = (lang: Lang) => async () => {
 };
 
 describe.each(LANGS)("website launch journey (%s)", (lang: Lang) => {
-  it("sign-up to the 30-day window", walk(lang), 240_000);
+  it("sign-up to the 30-day window", walk(lang), 480_000);
 });

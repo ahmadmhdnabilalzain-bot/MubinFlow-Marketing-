@@ -14,6 +14,7 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
+import { buildMatchStep, MATCH } from './build-match-step.mjs';
 import { CARDS } from './card-deps.mjs';
 
 export { stateOf };
@@ -160,6 +161,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (isCardStep(readJson(files[id]), step)) {
         return runCardStep(step, { file: files[id], deps: makers[CARDS],
           jobNumber, flow });
+      }
+      // the built pages against the approved picture (4qh)
+      if (step === 'build-match') {
+        return buildMatchStep({ file: files[id], flow, jobNumber,
+          deps: makers[MATCH], maker: makers['website-build'] });
       }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council

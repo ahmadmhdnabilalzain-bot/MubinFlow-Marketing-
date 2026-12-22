@@ -18,7 +18,7 @@ export const CARD_SEQUENCE = ['brief-confirm', 'payment', 'concept-cards',
   'card-preview', 'pick', 'website-concept',
   'website-concept-pictures', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion',
-  'website-build', 'approve', 'hosting', 'launch'];
+  'website-build', 'build-match', 'approve', 'hosting', 'launch'];
 
 const AFTER = ['website-concept-pictures', 'website-visuals',
   'website-design', 'website-motion'];

@@ -8,6 +8,7 @@
 // no key here), the build (the web-developer toolchain is not wired)
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
+import { MATCH } from './build-match-step.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -159,6 +160,11 @@ export function makersFor(deps = {}) {
   // where the host asks (as the Arabic gate is)
   if (deps.judgeLive) out[JUDGE] = { ask: deps.ask ?? claudeAsk,
     jobsRoot: deps.jobsRoot };
+  // the built pages against the approved picture, by the senior seat
+  // (4qh): the same door; `matchAsk` and `capture` are a test's stand-ins
+  if (deps.judgeLive || deps.matchAsk) out[MATCH] = { capture: deps.capture,
+    ask: deps.matchAsk ?? deps.ask ?? claudeAsk, jobsRoot: deps.jobsRoot,
+    loop: deps.loop };
   const cards = cardDeps(deps);
   if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,

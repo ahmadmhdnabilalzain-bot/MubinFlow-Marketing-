@@ -48,6 +48,32 @@ function capturesOf(orderDir: string): Capture[] {
   } catch { return []; }
 }
 
+type MadeRecord = { files?: string[]; loop?: { job?: string;
+  render?: { model?: string; route?: string } } };
+
+/** The pictures the order's own steps made, by their bytes: the model,
+ * route and loop record their licence line names. */
+export function madeOf(orderDir: string) {
+  const out = new Map<string, { model: string; route: string;
+    loop: string }>();
+  let records: MadeRecord[] = [];
+  try {
+    records = (JSON.parse(fs.readFileSync(path.join(orderDir,
+      "order.json"), "utf8")) as { records?: MadeRecord[] }).records ?? [];
+  } catch { return out; }
+  for (const r of records) {
+    const { job, render } = r.loop ?? {};
+    if (!job || !render?.model || !render.route) continue;
+    for (const f of r.files ?? []) {
+      const at = path.join(orderDir, "pictures", path.basename(f));
+      if (!fs.existsSync(at)) continue;
+      out.set(shaOf(fs.readFileSync(at)), { model: render.model,
+        route: render.route, loop: job });
+    }
+  }
+  return out;
+}
+
 /** Files the records of a built site before it is delivered. A refused
  * or standing record is left to the delivery's own check. */
 export async function fileSiteAssets(h: ProdHost, client: string,
@@ -57,6 +83,7 @@ export async function fileSiteAssets(h: ProdHost, client: string,
     { client, jobNumber: job, at: h.time.iso(), ...rec } as never);
   const uploads = uploadsOf(orderDir);
   const captures = capturesOf(orderDir);
+  const pictures = madeOf(orderDir);
   for (const f of built) {
     const sha256 = shaOf(f.bytes);
     const up = uploads.find((u) => shaOf(u.bytes) === sha256);
@@ -70,6 +97,11 @@ export async function fileSiteAssets(h: ProdHost, client: string,
       await file({ path: f.path, origin: "agency-capture", sha256,
         source: shot.source, capturedOn: shot.date,
         allowedBy: shot.allowedBy });
+      continue;
+    }
+    const picture = pictures.get(sha256);
+    if (picture) {
+      await file({ path: f.path, origin: "made", sha256, ...picture });
     }
   }
   // parents (fonts have none) are filed before what was made from them

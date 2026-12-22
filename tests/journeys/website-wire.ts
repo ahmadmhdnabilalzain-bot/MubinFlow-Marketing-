@@ -44,12 +44,14 @@ const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
 /** The chat to the signed intake: start, three client turns, the
  * client's yes, the hand-over. Returns each step's answer. */
 export async function briefChat(w: World, client: string, order: string,
-  lang: Lang) {
+  lang: Lang, colours = BRAND.colours.map((c) => c.hex)) {
+  const brand = { ...BRAND, colours: colours.map((hex) => ({ hex,
+    from: "client-upload" })) };
   const turns = [{ say: "What do you do, and who is it for?" },
     { say: "Pages, the goal and the language?", sector: SECTOR,
       floor: floor(lang), brief: BRIEF },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`, ready: true,
-      brief: BRIEF, brandSource: BRAND, ...GUARD, sector: SECTOR }];
+      brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => turns[Math.min(n++, turns.length - 1)] as never,

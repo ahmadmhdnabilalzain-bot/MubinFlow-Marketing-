@@ -136,7 +136,7 @@ export async function runBound(step, ctx) {
 
 /** Files what a maker returned, record by record, stopping at the
  * first one the flow refuses. */
-async function fileMade(step, made, ctx) {
+export async function fileMade(step, made, ctx) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-'));
   try {
     let n = 0;

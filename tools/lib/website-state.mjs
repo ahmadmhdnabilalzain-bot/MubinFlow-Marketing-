@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
+import { matchDue } from './build-match.mjs';
 import { CARD_SEQUENCE, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
 import { readText } from './read-text.mjs';
@@ -15,7 +16,7 @@ export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
   'council-record', 'website-concept', 'concept-preview',
   'website-concept-pictures', 'pick', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion', 'website-build',
-  'approve', 'hosting', 'launch'];
+  'build-match', 'approve', 'hosting', 'launch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -45,8 +46,9 @@ export function stateOf(order, floorReady = true) {
     'website-build')) step = orderIsPaid(order) || order.ownSite
     ? 'website-build' : 'payment';
   else if (signed.includes('website-build')) {
+    // the built site is compared with the approved picture first (4qh)
     step = order.approved ? (order.hosting ? 'launch' : 'hosting')
-      : 'approve';
+      : matchDue(order) ? 'build-match' : 'approve';
   }
   // a maker's work is filed but not judged: the judging is held (4sm)
   const round = list(order.records).filter((r) => r.artifact === step

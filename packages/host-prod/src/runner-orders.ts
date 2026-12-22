@@ -10,8 +10,9 @@ import { pathToFileURL } from "node:url";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
-import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { saveBuild, tellDiffers } from "./build-record";
+import { publishSite } from "./site-publish";
 import { fileCardDocs } from "./card-filing";
 import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
@@ -65,6 +66,9 @@ export type OrderDeps = { files: Files; tools: Tools; makers?: object;
   /** Where finished sites are served from (`MARKETING_BUILDS_DIR`). */
   builds?: string | undefined };
 
+type Ran = { ok: boolean; message?: string; rebuilt?: boolean;
+  told?: boolean; doc?: { envelope: object; body: object } };
+
 /** The jobs table's website-order port, over every client's order file,
  * with the client's own pick joined at its lock. */
 export function websiteOrders(h: ProdHost, d: OrderDeps):
@@ -108,22 +112,20 @@ WebsiteOrderPorts {
     },
     run: async (c, id, step, at) => {
       await jobFolder(c, id);
-      const r = await of(c).run(c, id, step, at) as { ok: boolean;
-        doc?: { envelope: object; body: object } };
+      const r = await of(c).run(c, id, step, at) as Ran;
+      const file = d.files(c)[id]!;
+      const job = d.tools.jobNumberOf(file, id);
       // the built site is the job's website-build document, so the
-      // change chat and the client's review find it (WL-11)
-      if (step === "website-build" && r.ok && r.doc) {
-        await marketingSaveVersion({ store: h.ports.store,
-          now: h.time.iso } as never, { kind: "agent",
-          id: "web-developer" }, { client: c, jobNumber: d.tools
-          .jobNumberOf(d.files(c)[id]!, id), envelope: { ...r.doc
-          .envelope, client: c }, body: r.doc.body });
+      // change chat and the client's review find it (WL-11); a repair
+      // of the comparison with the approved picture files the next one
+      if (r.doc && (step === "website-build" && r.ok || r.rebuilt)) {
+        await saveBuild(h, c, job, r.doc);
       }
-      if (step === "website-build" && r.ok) {
-        const file = d.files(c)[id]!;
-        publishSite(d.builds, d.tools.jobNumberOf(file, id),
-          path.dirname(file));
+      if (step === "website-build" && r.ok || r.rebuilt) {
+        publishSite(d.builds, job, path.dirname(file));
       }
+      // what still differs after the repairs is our team's, once
+      if (r.told) await tellDiffers(h, c, job, r.message ?? "");
       return r as never;
     } };
 }
