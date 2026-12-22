@@ -1,0 +1,4 @@
+sand en/index.html {"lcp":132,"cls":0} no faults
+sand ar/index.html {"lcp":168,"cls":0} no faults
+night en/index.html {"lcp":128,"cls":0} no faults
+night ar/index.html {"lcp":160,"cls":0} no faults
