@@ -35,7 +35,7 @@ export function parseExports(text) {
   const rate = /\b(\d{2,3})\s*(?:fps|f\/s|frames|hz)/i.exec(t);
   const fps = rate ? Number(rate[1]) : 30;
   const capped = width < asked ? { reason: NO_4K } : {};
-  return { format, width, fps, words: t.slice(0, 200), ...capped };
+  return { format, width, fps, words: t, ...capped };
 }
 
 const readJson = (f) => {

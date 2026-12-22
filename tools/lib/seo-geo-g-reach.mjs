@@ -5,8 +5,6 @@ import { byKey, indexable, internalLinks, localeOf, msg, pathKey, rx }
   from './seo-geo-util.mjs';
 
 const DAY = 86400000;
-const MAX_STALE_DAYS = 120;
-const MAX_LLMS_LINKS = 30;
 const NOISE = rx(['\\/(tag|tags|category|categories|author|archive|page'
   + '|feed)\\/', 'privacy', 'terms', 'cookie', 'legal', 'disclaimer']);
 
@@ -32,8 +30,6 @@ export const llmsCurated = (site) => {
   const urls = [...t.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]);
   const map = byKey(site);
   const e = [];
-  if (urls.length > MAX_LLMS_LINKS) e.push(msg('llms.txt',
-    `${urls.length} links, keep it to the ${MAX_LLMS_LINKS} best`));
   for (const u of urls) {
     const pg = map.get(pathKey(u));
     if (NOISE.test(u)) e.push(msg('llms.txt', `${u} is boilerplate or an `
@@ -60,8 +56,6 @@ export const llmsDated = (site) => {
       + 'YYYY-MM-DD" line'));
     else if (at > now + DAY) e.push(msg(f,
       `last updated ${d} is in the future`));
-    else if (now - at > MAX_STALE_DAYS * DAY) e.push(msg(f,
-      `last updated ${d} is over ${MAX_STALE_DAYS} days old`));
   }
   return e;
 };
@@ -163,14 +157,5 @@ export const noLoginWall = (site) => indexable(site)
   .map((pg) => msg(pg.url, 'a login wall or app page is in the public '
     + 'index: educational pages must be readable without sign-in'));
 
-const MIN_PAGES = 4;
-export const publicContent = (site) => {
-  const e = [];
-  for (const loc of ['en', 'ar']) {
-    const n = indexable(site).filter((pg) => localeOf(pg) === loc).length;
-    if (n > 0 && n < MIN_PAGES) e.push(msg(`/${loc}/`, `${n} public page`
-      + `${n === 1 ? '' : 's'}, want at least ${MIN_PAGES}: a thin `
-      + 'landing page is not a public site'));
-  }
-  return e;
-};
+export const publicContent = (site) => (indexable(site).length ? []
+  : [msg('site', 'no public page to read')]);

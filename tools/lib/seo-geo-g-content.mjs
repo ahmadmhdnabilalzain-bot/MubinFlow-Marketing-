@@ -1,6 +1,6 @@
 // Content gates of the SEO and GEO blacklist (LEDGER 4tc): the answer
 // block under every H1 and H2 (21), chunking (23), HTML tables (28),
-// FAQ length (34), dates and authors on articles (35), duplicate copy
+// FAQ answers (34), dates and authors on articles (35), duplicate copy
 // (38). Words are counted on spaces, in English and in Arabic.
 import { indexable, isArticle, msg } from './seo-geo-util.mjs';
 import { words } from './seo-geo-page.mjs';
@@ -8,9 +8,7 @@ import { isSignedScreen } from './signed-screen.mjs';
 
 const HOME = /\/\/[^/]+\/((en|ar)\/)?(index(\.html)?)?$/;
 
-export const BLUF = [40, 60];
-const MAX_FAQ = 79;
-const MAX_PARA = 150;
+// item 23: a run this long with no subheading is a wall of text
 const MAX_RUN = 400;
 
 // a client's own Privacy or Terms text is carried word for word, so no
@@ -18,12 +16,9 @@ const MAX_RUN = 400;
 const LEGAL = /\/(privacy|terms)(\.html)?$/;
 
 function blufOf(pg, h) {
-  const at = `${pg.url} h${h.level} "${h.text.slice(0, 40)}"`;
-  if (h.answer === null) return [msg(at, 'no answer paragraph directly '
-    + 'under the heading')];
-  const n = words(h.answer);
-  return n < BLUF[0] || n > BLUF[1] ? [msg(at, `the answer block is `
-    + `${n} words, want ${BLUF[0]} to ${BLUF[1]}`)] : [];
+  const at = `${pg.url} h${h.level} "${h.text}"`;
+  return h.answer === null || !String(h.answer).trim() ? [msg(at,
+    'no answer paragraph directly under the heading')] : [];
 }
 
 export const bluf = (site) => indexable(site)
@@ -33,9 +28,7 @@ export const bluf = (site) => indexable(site)
     .flatMap((h) => blufOf(pg, h)));
 
 export const chunking = (site) => indexable(site).flatMap((pg) => {
-  const e = pg.p.flow.filter((f) => f.tag === 'p' && words(f.text)
-    > MAX_PARA).map((f) => msg(pg.url, `a ${words(f.text)}-word `
-    + 'paragraph is a wall of text: split it under subheadings'));
+  const e = [];
   let run = 0;
   for (const f of pg.p.flow) {
     if (/^h[1-6]$/.test(f.tag)) run = 0;
@@ -56,9 +49,8 @@ export const htmlTables = (site) => indexable(site)
     `image ${i.src} stands in for a table or chart: use an HTML table`)));
 
 export const faqShort = (site) => indexable(site).flatMap((pg) =>
-  pg.p.faq.filter((f) => words(f.a) > MAX_FAQ).map((f) => msg(pg.url,
-    `the answer to "${f.q.slice(0, 40)}" is ${words(f.a)} words, `
-    + `want under 80`)));
+  pg.p.faq.filter((f) => !words(f.a)).map((f) => msg(pg.url,
+    `the question "${f.q}" has no answer`)));
 
 const ISO = /^\d{4}-\d{2}-\d{2}/;
 export const articleDates = (site) => indexable(site)

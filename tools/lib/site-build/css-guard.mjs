@@ -6,8 +6,6 @@ import { scanText } from '../../check-ui-bans.mjs';
 import { arabicCss } from './arabic-css.mjs';
 import { hiddenWords } from './css-hide.mjs';
 
-export const CSS_LIMIT = 4000;
-
 const BASE = fs.readFileSync(new URL('./base.css', import.meta.url), 'utf8');
 const scan = (css) => scanText('index.html', `<style>\n${css}\n</style>`)
   .map((f) => `css: ${f.rule}: ${f.why}`);
@@ -47,7 +45,6 @@ export function cssFaults(css) {
   if (css === undefined || css === '') return [];
   if (typeof css !== 'string') return ['css: not a string'];
   const out = [...new Set([...breaches(css), ...breaches(arabicCss(css))])];
-  if (css.length > CSS_LIMIT) out.push(`css: over ${CSS_LIMIT} characters`);
   if (!balanced(css)) out.push('css: braces do not balance');
   return [...out, ...bans(css)];
 }

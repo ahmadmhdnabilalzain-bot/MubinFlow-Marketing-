@@ -72,7 +72,7 @@ const HOW = {
   "briefing-gate": "briefingFaults refuses a password ask or a price "
     + "figure, only for a call that names the briefing gate",
   "seo-geo-answer-blocks": "answerBlockFaults counts the words of the "
-    + "answer paragraph under every H1 and H2 (40 to 60 words)",
+    + "answer paragraph under every H1 and H2 (aim 40 to 60 words)",
 };
 
 /** The modules a code gate enforces (a `check` in the registry): each

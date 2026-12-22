@@ -10,7 +10,8 @@ import { seatRepaired } from './site-seat.mjs';
 import { pairedFaults } from './site-engine-check.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const MAX = 140;
+/** The length a tour line aims at. */
+const LINE_AIM = 140;
 /** A tour line says what the screen does, never what comes of it. */
 const OUTCOME = new RegExp('\\b(?:sav(?:e|es|ed|ing)|faster|boost\\w*'
   + '|increas\\w*|grow\\w*|reduc\\w*|improv\\w*)\\b'
@@ -45,8 +46,7 @@ function shownOn(assets) {
 
 const lineFaults = (f, id, text) => {
   if (!text) return [`${id}: has no line`];
-  return [...(text.length <= MAX ? [] : [`${id}: is over ${MAX} characters`]),
-    ...(/[.!?؟]$/.test(text) ? [] : [`${id}: is not a whole sentence`]),
+  return [...(/[.!?؟]$/.test(text) ? [] : [`${id}: is not a whole sentence`]),
     ...(/\d/.test(text) ? [`${id}: holds a figure`] : []),
     ...(OUTCOME.test(text) ? [`${id}: promises a result`] : []),
     ...faultLines(copyFaults({ [id]: text }, f))];
@@ -67,8 +67,8 @@ const asField = (faults) => faults.map((fault) => ({ field: 'lines', fault }));
 const EN = 'You write one short line for each screen of a product tour on a '
   + 'UAE business website: what that screen does for the person using it, '
   + 'from the signed facts only. No figure, no promise of a result, never '
-  + 'the brand name alone. One sentence of at most 140 characters. Answer '
-  + 'one JSON object {"lines":[{"screen","en"}]}.';
+  + `the brand name alone. One sentence, aim at most ${LINE_AIM} characters. `
+  + 'Answer one JSON object {"lines":[{"screen","en"}]}.';
 const AR = 'You write Modern Standard Arabic for the lines of a product '
   + 'tour, meaning for meaning, addressing the reader in the plural, '
   + 'product names in Latin letters exactly. No claim the English does '

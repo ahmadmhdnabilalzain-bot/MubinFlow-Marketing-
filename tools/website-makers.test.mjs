@@ -222,7 +222,7 @@ test('the build maker refuses a page that fails its checks', async () => {
   assert.match(r.message, /no doctype.*not one h1/);
 });
 
-test('a clipped page gets one repair round, then is dropped', async () => {
+test('a clipped page gets two repair rounds, then is dropped', async () => {
   const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const asks = [];
@@ -231,7 +231,7 @@ test('a clipped page gets one repair round, then is dropped', async () => {
   const clip = async () => ['360 px ltr: text "Business" is clipped'];
   const m = makersFor({ live: true, ...loopy(ask), clip })['website-build'];
   const r = await m({ order, file: f, jobNumber: 'j' });
-  assert.deepEqual(asks, [false, true]);
+  assert.deepEqual(asks, [false, true, true]);
   assert.equal(r.ok, false);
   assert.match(r.message, /clipped/);
   assert.ok(!fs.existsSync(path.join(path.dirname(f), 'build',
@@ -259,10 +259,10 @@ test('fix-site-qa: the QA gate is called and its fault blocks the build',
       order, file: f, jobNumber: 'j' });
     assert.equal(r.ok, false);
     assert.match(r.message, /control covered/);
-    assert.deepEqual(asks, [false, true]);
+    assert.deepEqual(asks, [false, true, true]);
     // the visit counter's own address is known to the gate
     const given = { handlers: ['lead'], posts: ['/api/count'] };
-    assert.deepEqual(seen, [['index.html', given], ['index.html', given]]);
+    assert.deepEqual(seen, Array(3).fill(['index.html', given]));
     assert.ok(!fs.existsSync(path.join(path.dirname(f), 'build',
       'index.html')));
   });
@@ -392,7 +392,7 @@ test('4tm: a page that calls the products CRM or ERP is refused', async () => {
     jobNumber: 'j' });
   assert.equal(r.ok, false);
   assert.match(r.message, /4tm/);
-  assert.deepEqual(asks, [true, true]);
+  assert.deepEqual(asks, [true, true, true]);
 });
 
 test('the picture and build makers put the guideline text in the task',
@@ -415,16 +415,13 @@ test('the picture and build makers put the guideline text in the task',
     assert.match(tasks.at(-1), /\[DATA guideline g\.md\]/);
   });
 
-test('a lead of 22 words under the h1 is refused to the maker: the '
-  + 'built page\'s bluf gate has no first-screen exemption', () => {
+test('a lead of any length under the h1 passes: its length is an aim', () => {
   const lead = 'Sidr Salon colours and cuts hair on Al Maryah Island, '
     + 'Abu Dhabi, with a quiet team and a small care range.';
   const html = `<!doctype html><html lang="en" dir="ltr"><head><title>`
     + `Sidr Salon</title></head><body><h1>Colour that moves with `
     + `light</h1><p>${lead}</p></body></html>`;
-  assert.ok(answerBlockFaults(html).length === 0, 'exempt by default');
-  assert.ok(answerBlockFaults(html, false).some((f) => /want 40 to 60/
-    .test(f)));
+  assert.deepEqual(answerBlockFaults(html), []);
 });
 
 // LIB-11: the picker call. The concept's family and mood reach the

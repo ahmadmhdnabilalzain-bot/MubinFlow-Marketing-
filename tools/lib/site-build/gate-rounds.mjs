@@ -35,7 +35,7 @@ const failing = (plan, faults) => plan.pages.filter((p) => plan.languages
 const sharedFaults = (faults) => {
   const lists = [...faults.values()];
   return lists.length > 1 ? [...new Set(lists[0])].filter((f) => lists
-    .every((l) => l.includes(f))).slice(0, 8) : [];
+    .every((l) => l.includes(f))) : [];
 };
 
 /** Repairs only what failed: the failing pages' plans are asked again
@@ -46,7 +46,7 @@ async function repair(state, plan, faults, round, c, deps) {
   const bad = failing(plan, faults).filter((p) => !c.composed?.(p));
   const own = failing(plan, faults).filter((p) => c.composed?.(p));
   const shared = [...sharedFaults(faults), ...own.flatMap((p) => plan
-    .languages.flatMap((l) => faults.get(p.files[l]) ?? []))].slice(0, 12);
+    .languages.flatMap((l) => faults.get(p.files[l]) ?? []))];
   // a fault every page has, or a coded page has with the system's CSS
   // alone, is the site system's: ask the system once
   if (round === 0 && shared.length) {
@@ -60,7 +60,7 @@ async function repair(state, plan, faults, round, c, deps) {
   }
   for (const page of bad) {
     const said = plan.languages.flatMap((l) => faults.get(page.files[l])
-      ?? []).slice(0, 12);
+      ?? []);
     if (round > 0) {
       state.ctx.plans[page.key] = fallbackPlan(page, c.screenIds);
       if (page.key === 'home') state.ctx.scene = null;

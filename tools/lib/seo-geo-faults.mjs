@@ -71,13 +71,13 @@ export const FAULTS_A = {
     + '&filter=x&page=99">Services sorted</a>'),
   'real-404': (f) => { delete f['404.html']; },
   'bluf': (f) => edit(f, A, /<h1>About Example Studio<\/h1><p>[^<]+<\/p>/,
-    '<h1>About Example Studio</h1><p>Short answer.</p>'),
-  'chunking': (f) => inMain(f, A, `<p>${'long words here '.repeat(70)}</p>`),
+    '<h1>About Example Studio</h1><ul><li>One point.</li></ul>'),
+  'chunking': (f) => inMain(f, A, `<p>${'long words here '.repeat(140)}</p>`),
   'html-tables': (f) => inMain(f, A, '<img src="/img/example-studio-'
     + 'pricing-table.webp" alt="Pricing table of the plans">'),
   'faq-short': (f) => edit(f, SEO, '<p>The client approves every piece '
     + 'in the app before it is used.</p>',
-    `<p>${'More words. '.repeat(50)}</p>`),
+    '<p></p>'),
   'article-dates': (f) => edit(f, GUIDE, /<time[^>]*>[^<]*<\/time>/g, ''),
   'duplicate-copy': (f) => {
     const para = /<h2>[^<]+<\/h2><p>([^<]+)<\/p>/.exec(f[A])[1];

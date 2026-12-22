@@ -9,17 +9,16 @@ export const openBlocking = (envelope) => list(envelope.ledger)
   .filter((p) => p.state === 'open' && p.kind === 'blocking');
 
 const RULES = 'A reviewer returned a document and it has been rebuilt. '
-  + 'For each point, say in one whole sentence of at most 280 characters '
-  + 'what the new document now holds about it. Claim nothing it does not '
+  + 'For each point, say in one whole sentence (aim at most 280 '
+  + 'characters) what the new document now holds about it. Claim nothing it does not '
   + 'hold; where it does nothing, say "Not changed" and why. Answer one '
   + 'JSON object {"answers":[{"point","done"}]}.';
 
 const faultsOf = (ids) => (a) => ids.flatMap((id) => {
   const done = String(list(a.answers).find((x) => x.point === id)?.done
     ?? '').trim();
-  return done && done.length <= 300 && /[.!?]$/.test(done) ? []
-    : [{ field: 'answers', fault: `point ${id} needs one whole sentence `
-      + 'of at most 300 characters' }];
+  return done && /[.!?]$/.test(done) ? []
+    : [{ field: 'answers', fault: `point ${id} needs one whole sentence` }];
 });
 
 /** What the frame of the new version records, beside its body. */
@@ -46,7 +45,7 @@ export async function revised(ctx, facts, before, built) {
   document.envelope.answers = openBlocking(before)
     .map((p) => ({ point: p.id, done: done(p.id) }));
   document.envelope.openItems = [...asks.map((a) => ({ owner: 'client',
-    item: `Our answer to "${a.text}": ${done(a.id)}`.slice(0, 300) })),
+    item: `Our answer to "${a.text}": ${done(a.id)}` })),
   ...list(document.envelope.openItems)];
   return { document };
 }

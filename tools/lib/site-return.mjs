@@ -15,10 +15,9 @@ import { uaeToday } from './uae-today.mjs';
 export const CHANGEABLE = ['website-brief', 'arabic-brand-sheet',
   'website-copy'];
 
-/** The client's words as kept: no leading dash (it would read as a
- * flag to the command), cut to the note's size. */
-export const noteOf = (v) => String(v).replace(/^[\s-]+/, '')
-  .slice(0, 280).trim();
+/** The client's words as kept, whole: no leading dash (it would read as
+ * a flag to the command). */
+export const noteOf = (v) => String(v).replace(/^[\s-]+/, '').trim();
 
 /** The document returned in the product store, the note on it. */
 async function sendBack(w, artifact, version, who, note) {
@@ -29,10 +28,10 @@ async function sendBack(w, artifact, version, who, note) {
     { kind: 'client-return', name: who, role: 'client', date: today },
     { today, major: false, newerSignedOff: false });
   if (!moved.ok) return moved.message;
-  // first: a maker is told only the first few open items
-  const openItems = [{ item: `The client asks: ${note}`.slice(0, 300),
+  // first, so that the maker reads the client's words before the rest
+  const openItems = [{ item: `The client asks: ${note}`,
     owner: PRODUCER[artifact] },
-  ...(moved.envelope.openItems ?? []).slice(0, 29)];
+  ...(moved.envelope.openItems ?? [])];
   const put = await w.store.replace(w.client, 'document', { ...found.record,
     envelope: { ...moved.envelope, openItems } }, found.version);
   return put.ok ? null : put.message;
@@ -42,7 +41,7 @@ export async function returnSiteDoc(fileName, artifact, opts, deps) {
   const order = deps.read(fileName);
   const mark = order.awaiting?.find((a) => a.artifact === artifact);
   const note = noteOf(opts.change);
-  const who = String(opts.by ?? order.client).slice(0, 80);
+  const who = String(opts.by ?? order.client);
   if (!CHANGEABLE.includes(artifact) || !mark) {
     return refuse(['signoff-not-awaiting: nothing waits']);
   }

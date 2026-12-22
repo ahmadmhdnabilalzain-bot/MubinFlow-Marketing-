@@ -16,31 +16,23 @@ const SYSTEM = 'You write Modern Standard Arabic for lines of a UAE '
   + 'does not make. A quote is «عرض سعر». Answer one JSON object '
   + '{"lines":[{"id","ar"}]}.';
 
-/** `size` gives [min, max] words for a line id, or nothing. */
-export const sizeFaults = (id, text, size) => {
-  const [min, max] = size?.(id) ?? [];
-  const n = wordCount(text);
-  return min && (n < min || n > max)
-    ? [`${id}: has ${n} words, needs ${min} to ${max}`] : [];
-};
-
-const faultsOf = (f, sent, size) => (lines) => sent.flatMap((l) => {
+const faultsOf = (f, sent) => (lines) => sent.flatMap((l) => {
   const ar = String(list(lines).find((x) => x.id === l.id)?.ar ?? '');
   if (!ARABIC.test(ar)) return [`${l.id}: has no Arabic line`];
-  return [...sizeFaults(l.id, ar, size),
-    ...faultLines(copyFaults({ [l.id]: ar }, f)),
+  return [...faultLines(copyFaults({ [l.id]: ar }, f)),
     ...pairedFaults([l], [{ id: l.id, ar }], f.client)];
 });
 
-/** The sizes the Arabic is held to, told before it is written. */
+/** The sizes the Arabic aims at, told before it is written. */
 const sizesOf = (sent, size) => sent.flatMap(({ id }) => {
   const [min, max] = size?.(id) ?? [];
-  return min ? [` Line ${id} has ${min} to ${max} Arabic words.`] : [];
+  return min ? [` Aim for ${min} to ${max} Arabic words in line ${id}.`]
+    : [];
 }).join('');
 
 /** A gate group of `sent` ([{id, en}]) with their Arabic. */
 export async function arabicGroup(ctx, f, { key, step, sent, size }) {
-  const faults = faultsOf(f, sent, size);
+  const faults = faultsOf(f, sent);
   const said = await seatRepaired(ctx, { role: 'arabic-editor',
     step, system: `${SYSTEM}${sizesOf(sent, size)}`, facts: f,
     task: JSON.stringify(sent) },

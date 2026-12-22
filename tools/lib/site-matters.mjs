@@ -20,7 +20,7 @@ function folded(rows) {
   const also = rows.filter((r) => r !== keep && r.point)
     .map((r) => r.point);
   const item = also.length
-    ? `${keep.item} (also: ${also.join(', ')})`.slice(0, 300) : keep.item;
+    ? `${keep.item} (also: ${also.join(', ')})` : keep.item;
   return { ...keep, owner, item };
 }
 

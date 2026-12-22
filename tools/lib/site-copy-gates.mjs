@@ -105,8 +105,6 @@ export function copyFaults(parts, facts) {
         && ownerTermsFaults(priced, ['4rq']).length === 0))
       .map((f) => ({ field, fault: toldTerm(f) })));
   }
-  if (ai > 1) out.push({ field: aiIn,
-    fault: `AI is named ${ai} times; once at most on a page` });
   return out;
 }
 

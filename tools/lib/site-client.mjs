@@ -18,11 +18,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
+/** The most the order page shows of one document; a longer one says so. */
+const VIEW_MAX = 60_000;
+const shown = (all) => (all.length <= VIEW_MAX ? all
+  : `${all.slice(0, VIEW_MAX)}\n\n[This view stops here: ${
+    all.length - VIEW_MAX} more characters are in the filed document.]`);
+
 /** Only what the client is to read: never the envelope, the reviews, the
  * copy's own check notes or its claim list. */
 export function contentOf(artifact, body) {
   if (artifact !== 'website-copy') {
-    const text = flatten(body).join('\n').slice(0, 60_000);
+    const text = shown(flatten(body).join('\n'));
     // a figure nobody gave shows its reason, never a zero
     return { text: text.replace(/^( *)Gloss:/gm, '$1Meaning:')
       .replace(/^( *Not (?:Given|Known): )Not (?:given|known): /gm, '$1') };

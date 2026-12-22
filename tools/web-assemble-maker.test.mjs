@@ -85,7 +85,7 @@ test('a refused mount is told in words, once; then the page is dropped',
   async () => {
     const bad = page(mount('shader-sky', '{"shader":"nope"}'));
     const { r, asks, build: out } = await build([bad]);
-    assert.equal(asks.length, 2);
+    assert.equal(asks.length, 3);
     assert.match(asks[1], /Your page was refused: .*not one of the listed/);
     assert.equal(r.ok, false);
     assert.ok(!fs.existsSync(path.join(out, 'index.html')));

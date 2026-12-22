@@ -16,6 +16,7 @@ import { conceptText, promptOf, writerModel, CLAIM_WORD }
 import { conceptOf } from './website-makers.mjs';
 import { buildInputs } from './build-assets.mjs';
 import { orderContext } from './order-context.mjs';
+import { BLOCK, TITLE_AIM } from './aims.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
 import { siteQaFaults } from './site-qa.mjs';
@@ -44,6 +45,8 @@ import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 
+/** Builds of one page before it is given up: the loop's bound. */
+const ROUNDS = 3;
 const PICTURE_FAULT = /\bpicture: /;
 const IMAGE = /\.(png|jpe?g|webp|svg)$/i;
 const ROLE = 'web-developer';
@@ -74,11 +77,12 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
   + 'Build the landing page of the concept as ONE complete HTML file with '
   + 'its CSS inline and no external request: lowercase doctype, '
   + '<html lang="en" dir="ltr"> (an Arabic page is a second file, not '
-  + 'this one), a <title> of at most 60 characters, one <h1>, a header '
+  + `this one), a <title> (aim ${TITLE_AIM} characters), one <h1>, a header `
   + 'with the wordmark text, the '
   + 'hero, three short sections, a footer; directly under the h1 and '
-  + 'under every h2 ONE paragraph of 40 to 60 words that answers the '
-  + 'heading outright (the answer block, LEDGER 4tc); semantic '
+  + 'under every h2 ONE paragraph that answers the heading outright '
+  + `(the answer block, LEDGER 4tc; aim ${BLOCK[0]} to ${BLOCK[1]} words)`
+  + '; semantic '
   + 'landmarks, a visible '
   + 'focus ring, responsive from 320 px to 1440 px, text contrast at '
   + 'least 4.5:1, no script of your own (no <script>, no on-event '
@@ -119,6 +123,10 @@ const HANDLER = new RegExp('\\son(click|load|error|mouse\\w*|key\\w*|focus|'
   + 'blur|change|submit|input|touch\\w*|pointer\\w*|animation\\w*|toggle|'
   + 'scroll|resize)\\s*=|javascript:', 'i');
 
+/** The words the body shows: none of them is an empty page. */
+const bodyText = (html) => visibleText(String(html)
+  .replace(/<head[\s\S]*?<\/head>/i, '')).trim();
+
 /** Why a page is not kept; [] when it stands. */
 export function pageFaults(html, signed) {
   const out = [];
@@ -140,8 +148,8 @@ export function pageFaults(html, signed) {
   if (HANDLER.test(html)) {
     out.push('a script (an event attribute or javascript: link)');
   }
-  if (html.length < 2000) out.push('too short');
-  out.push(...answerBlockFaults(html, false, signed));
+  if (!bodyText(html)) out.push('an empty page');
+  out.push(...answerBlockFaults(html, signed));
   return out;
 }
 
@@ -280,8 +288,8 @@ export function buildMaker(deps = {}) {
     let cost = said.costUsd;
     let bad = [];
     let built = null;
-    // one repair round: the faults are told, the whole page again
-    for (let round = 0; round < 2; round += 1) {
+    // repair rounds: every fault is told, the whole page again
+    for (let round = 0; round < ROUNDS; round += 1) {
       const html = promptOf(said.content);
       bad = [...pageFaults(html), ...banFaults(html),
         ...termFaults(html, creditsOfIntake(intakeFile(ctx.order)))];
@@ -309,8 +317,8 @@ export function buildMaker(deps = {}) {
           ...(await qa(file)).filter((f) => deps.harden !== undefined
             || !PICTURE_FAULT.test(f))];
       }
-      if (bad.length === 0 || round === 1) break;
-      const fix = `${full}\n\nYour page was refused: ${bad.slice(0, 6)
+      if (bad.length === 0 || round === ROUNDS - 1) break;
+      const fix = `${full}\n\nYour page was refused: ${bad
         .join('; ')}. Answer with the whole corrected page.`;
       said = await gen(fix);
       if (said.held) return held(said, file);
@@ -319,7 +327,7 @@ export function buildMaker(deps = {}) {
     if (bad.length > 0) {
       fs.rmSync(file, { force: true });
       return { ok: false, code: 'failed', message: 'website-build: the '
-        + `page is not kept: ${bad.slice(0, 6).join('; ')}` };
+        + `page is not kept: ${bad.join('; ')}` };
     }
     // 4tc: every build gets the technical layer; the flow's build
     // command then runs the SEO and GEO gates over the folder
@@ -349,7 +357,7 @@ export function buildMaker(deps = {}) {
     if (last.length > 0) {
       fs.rmSync(file, { force: true });
       return { ok: false, code: 'failed', message: 'website-build: the '
-        + `final site is not kept: ${last.slice(0, 6).join('; ')}` };
+        + `final site is not kept: ${last.join('; ')}` };
     }
     const doc = await buildDoc(ctx, out, deps);
     return { ...(doc ? { doc } : {}),

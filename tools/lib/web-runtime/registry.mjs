@@ -149,7 +149,7 @@ export const HINTS = {
     + 'rising; props.anchors: {name: 0..1} shared by all tracks',
   'msdf-text': 'the mount\'s words as real HTML are drawn from a font '
     + 'atlas made from the brand font; props.text must equal '
-    + 'them (at most 120 letters); props.font is an optional '
+    + 'them; props.font is an optional '
     + '.ttf or .otf of the order; give the mount a height',
   'ar-viewer': 'props.src is a .glb of the order (Draco and meshopt '
     + 'are unpacked by the build; KTX2 textures are refused), '
