@@ -7,11 +7,12 @@ import { APP_PENDING } from './needs.mjs';
 import { appWindow, desk, DESK, label, name } from './opening.mjs';
 import { pairScreens } from './pair.mjs';
 import { panel, screenIn, whole } from './panel.mjs';
+import { tooWide } from './type-size.mjs';
 import { wordsOf } from './words-of.mjs';
 import { productOf } from './product-facts.mjs';
 
 /** The scene compositions, in turn, each page its own; a section with
- * two screens always sets them as an offset pair. */
+ * two screens always sets them as an offset pair, three as a row. */
 export const SCENES = { desk: ['full', 'bleed', 'pair'],
   window: ['full', 'side'] };
 
@@ -23,22 +24,45 @@ function action(call, lang, href, event) {
     esc(call.label[lang])}</a>`;
 }
 
+/** A scene's composition. A desktop too wide to be read where it would
+ * stand gives way to its phone twin, beside the words. */
+function kindOf(screens, turn) {
+  if (screens.length > 2) return 'trio';
+  if (screens.length > 1) return 'pair';
+  return tooWide(screens[0]) ? 'side pp-phones' : turn;
+}
+
+// wider than tall enough to fill its column; else it is held narrower
+const squarish = (s) => s.h > s.w * 0.8;
+
+function shot(s, { kind, variant, n, from, alt }) {
+  // a row's columns are narrow: there a filed twin is what reads
+  const phone = kind === 'trio' ? Boolean(s.phone && s.type) : tooWide(s);
+  const seen = whole(s, phone ? 'phone' : variant);
+  const cls = `pp-shot${n ? ' pp-extra' : ''} st-card${from
+    ? ` pp-from-${from}` : ''}${phone ? ' pp-mobile' : ''}${
+    !phone && kind !== 'trio' && squarish(seen) ? ' pp-square' : ''}`;
+  return panel(seen, cls, alt, { crop: true, measured: true });
+}
+
 /** `s`: { nodes, ids, i, p, lang, ctx } */
 function scene({ nodes, ids, i, p, lang, ctx }) {
   const turns = p.window ? SCENES.window : SCENES.desk;
-  const kind = ids.length > 1 ? 'pair' : turns[i % turns.length];
+  const screens = ids.map((id) => screenIn(ctx, id, lang));
+  const kind = kindOf(screens, turns[i % turns.length]);
   // beside the words a screen is shown for all it holds
   const variant = kind === 'side' ? 'tall' : 'rows';
   // st-card: the home page's turn motion, from the opening's own angle
-  const shots = ids.map((id, n) => {
-    const from = p.window ? null : DESK[p.screens.indexOf(id)];
-    return panel(whole(screenIn(ctx, id, lang), variant), `pp-shot${n
-      ? ' pp-extra' : ''} st-card${from ? ` pp-from-${from}` : ''}`,
-    nodes[0].t, { crop: true });
-  }).join('\n');
-  return `<section class="pp-scene pp-${kind}" id="s${i + 1}">\n`
+  const shots = screens.map((s, n) => shot(s, { kind, variant, n,
+    from: p.window ? null : DESK[p.screens.indexOf(ids[n])],
+    alt: nodes[0].t })).join('\n');
+  // three stand in a row of their own, which a tablet swipes
+  const row = kind === 'trio' ? `<div class="pp-row">\n${shots}\n</div>`
+    : shots;
+  const flip = kind.endsWith('pp-phones') && i % 2 ? ' pp-flip' : '';
+  return `<section class="pp-scene pp-${kind}${flip}" id="s${i + 1}">\n`
     + `<div class="pp-say">\n${wordsOf(nodes)}\n</div>\n`
-    + `<div class="pp-stand">\n${shots}\n${label(p, lang)}\n</div>\n`
+    + `<div class="pp-stand">\n${row}\n${label(p, lang)}\n</div>\n`
     + '</section>';
 }
 
@@ -57,11 +81,16 @@ export function questions(faq, lang) {
 }
 
 /** Which screens stand where. A desk shows the signed ones and its
- * scenes come back to them. A window opens on the signed two, the first
- * section's in front, and each section holds one screen. */
+ * scenes come back to them; with further captures the scenes take those
+ * first, three at most each, and leave the desk's large screen to the
+ * opening. A window opens on the signed two, the first section's in
+ * front, and each section holds one screen. */
 export function placed(p, sections) {
-  const paired = pairScreens(sections, p.screens);
-  if (!p.window) return { opening: p.screens, scenes: paired };
+  const more = !p.window && p.extra?.length;
+  const paired = pairScreens(sections, more ? p.screens.slice(1)
+    : p.screens);
+  if (!p.window) return { opening: p.screens,
+    scenes: more ? paired.map((ids) => ids.slice(0, 3)) : paired };
   const scenes = paired.map((ids) => ids.slice(0, 1));
   const front = scenes[0]?.[0];
   const signed = (p.signed ?? []).filter((id) => p.screens.includes(id));

@@ -24,10 +24,14 @@ function opening(lead, lang, ctx) {
   const family = leadScreens(ctx).map((p, i) => {
     const note = ctx.first.groups.find((g) => g.product.en === p.name)
       ?.note?.[lang];
-    return `<div class="ab-one">\n${panel(whole(screenIn(ctx, p.id, lang)),
-      `ab-shot ab-shot-${i + 1}`, i ? '' : lead[0].t,
-      { eager: true, crop: true })}\n<p class="pp-demo">${esc(note)}</p>\n`
-      + '</div>';
+    // two stand side by side, so a filed phone twin is what reads there
+    const s = screenIn(ctx, p.id, lang);
+    const phone = Boolean(s.phone && s.type);
+    const shot = panel(whole(s, phone ? 'phone' : 'rows'),
+      `ab-shot ab-shot-${i + 1}${phone ? ' ab-mobile' : ''}`,
+      i ? '' : lead[0].t, { eager: true, crop: true, measured: true });
+    return `<div class="ab-one">\n${shot}\n<p class="pp-demo">${
+      esc(note)}</p>\n</div>`;
   }).join('\n');
   return `<section class="pl ab-open">\n<div class="ab-say">\n${
     wordsOf(lead)}\n</div>\n<div class="ab-family">\n${family}\n</div>\n`
