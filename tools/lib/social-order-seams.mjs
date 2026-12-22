@@ -623,7 +623,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       const w = written(c, o, p.id);
       const who = personOf(w, await whoOf(c, o));
       const next = await lockStep({ w, take, character: who,
-        dir: jobDir(jobsRoot, jobOf(o)), ...lockSeat });
+        dir: jobDir(jobsRoot, jobOf(o)), model: lockSeat?.model,
+        ask: (a) => door('social-lock', 'creative-director', c, o,
+          () => lockSeat.ask(a)) });
       await keep(c, o, p.id, { ...next, answers: roundOf(p) });
       return next;
     },
