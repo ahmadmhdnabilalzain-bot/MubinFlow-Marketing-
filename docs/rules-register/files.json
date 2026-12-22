@@ -26693,11 +26693,12 @@
   },
   {
    "id": "packages/host-prod/src/order-inputs.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* name recorded the brand is kept as written (LEDGER 4pu): ",
-    "never ⏎ * translated, never the client's id. */"
+    "* silently: the build refuses an order whose named logo is ",
+    "missing. */ ⏎ * name recorded the brand is kept as written ",
+    "(LEDGER 4pu): never"
    ],
    "check": "code",
    "evidence": [
@@ -26820,7 +26821,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/review-wire-green.test.ts",
-    "packages/host-prod/tests/website-wire.test.ts"
+    "packages/host-prod/tests/site-publish.test.ts"
    ]
   },
   {
@@ -26906,6 +26907,19 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/vendor-gate.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/site-assets.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// nothing here accounts for stays unrecorded, and ",
+    "delivery refuses it."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/site-captures.test.ts"
    ]
   },
   {
@@ -28038,6 +28052,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/asset-derived.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// refused by name. Never a blanket allow."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/asset-derived.test.ts"
    ]
   },
   {
@@ -35508,11 +35534,12 @@
   },
   {
    "id": "packages/site-deploy/src/build-folder.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "* as a zip must carry them, not only the pages the live ",
-    "check reads. */"
+    "* new, so a reader never sees a part of either. */ ⏎ * as ",
+    "a zip must carry them, not only the pages the live check ",
+    "reads. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

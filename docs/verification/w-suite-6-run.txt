@@ -15,3 +15,6 @@ built page: build/index.html
 review: the order waits at "approve"
 built page: build/index.html
 website-launch walk, en and ar: 2 passed; the walk copies no build
+
+full tool tests 2026-12-22: 6876 pass, 36 fail, 9 skipped of 6922;
+own causes fixed (shape file, two rule rows, stand-in Arabic rule).
