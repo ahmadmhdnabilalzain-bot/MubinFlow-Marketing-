@@ -1,5 +1,6 @@
 // The runner's wiring from the environment: what a host that starts it
 // sets, named in docs/deploy/runner.md. Nothing here holds a value.
+import { commentsOf } from "./comment-wiring";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -174,13 +175,16 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);
   await sayWhat(h, env, tools, mail);
+  const comments = social?.comments || !tools ? undefined
+    : await commentsOf(h, env).catch(() => undefined);
   const self: { w?: RunnerWiring } = {};
   const logo = logoWiring(h, () => self.w!, "runner");
   // the ads order's doors, made once for the host (ads-doors.ts)
   const ads = await adsDoorsOf(h);
   const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
     ...(schedule ? { schedule } : {}),
-    logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs },
+    logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs,
+      ...(comments ? { comments } : {}) },
     campaigns: adsMachine(ads.ports, ads.env),
     watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),

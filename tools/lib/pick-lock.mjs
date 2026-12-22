@@ -74,8 +74,19 @@ function approvedBuild(order, file, { version, at }) {
   // a build finished after the approval was never seen by the client
   const finished = buildRecordOf(order).rec.finished;
   if (Date.parse(finished) > Date.parse(at)) return {};
-  return { stamp: buildRecordOf(order).stamp, sha256: build.sha256 };
+  return { stamp: buildRecordOf(order).stamp };
 }
+
+/** What the client was shown when they clicked, never what is on disk
+ * now: the launch accepts it only while it still matches. */
+const shownOf = (a) => (a.fingerprint
+  ? { fingerprint: a.fingerprint, inbox: a.inbox ?? null } : {});
+
+/** A later version's approval replaces the earlier one, and so does a
+ * newer one of the same version for what has changed since. */
+const newer = (a, was) => !was || a.version > was.version
+  || (a.version === was.version && a.at > was.at
+    && Boolean(a.fingerprint) && a.fingerprint !== was.fingerprint);
 
 /** The client's final approval and hand-over choice reach the order
  * file (WL-10): `approved` from the job's approval record, `hosting`
@@ -94,13 +105,12 @@ function joinAccess(next, access) {
 
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  // a later version's approval replaces the earlier one
-  const fresh = acts.approval && (!order.approved
-    || acts.approval.version > order.approved.version);
+  const fresh = acts.approval && newer(acts.approval, order.approved);
   const next = fresh ? { ...signedWithSite(order, acts.approval) }
     : { ...order };
   if (fresh) next.approved = { by: acts.approval.approvedBy?.name,
     at: acts.approval.at, version: acts.approval.version,
+    ...shownOf(acts.approval),
     ...approvedBuild(order, file, acts.approval) };
   const h = acts.hosting;
   if (h && h.host !== 'none-yet' && !order.hosting) {
@@ -142,7 +152,8 @@ export const storePicks = (store, now) => ({
       (r) => r.jobNumber === jobNumber);
     const h = await store.get(client, 'job-hosting', jobNumber);
     const top = a.ok ? a.records.map((x) => x.record)
-      .sort((x, y) => y.version - x.version)[0] : undefined;
+      .sort((x, y) => y.version - x.version
+        || y.at.localeCompare(x.at))[0] : undefined;
     const x = await store.get(client, 'job-host-access', jobNumber);
     return { approval: top ?? null,
       hosting: h.ok ? h.record : null, access: x.ok ? x.record : null };

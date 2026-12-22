@@ -16,17 +16,22 @@ set -euo pipefail
 DIR="${1:-/opt/arabic-tools}"
 LT_VERSION="6.6"
 LT_SHA256="53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631"
+# every version of the venv, beside this script
+LOCK="$(cd "$(dirname "$0")" && pwd)/arabic-tools-constraints.txt"
 mkdir -p "$DIR"
 cd "$DIR"
 apt-get update -qq
 apt-get install -y hunspell g++ python3-dev python3-venv unzip default-jre
 python3 -m venv venv
+export PIP_CONSTRAINT="$LOCK"
 ./venv/bin/pip install -q setuptools==84.2.1 wheel==0.48.0 \
   pdm-backend==2.5.0 cython==3.3.2
 ./venv/bin/pip install -q --no-build-isolation docopt==0.6.2 \
   editdistance==0.8.1
-# pinned: camel-tools names no version of it, and it is the largest part
-./venv/bin/pip install -q torch==2.16.0
+# pinned: camel-tools names no version of it, and it is the largest part.
+# The processor-only build: the checkers use no graphics card.
+./venv/bin/pip install -q torch==2.16.0+cpu \
+  --extra-index-url https://download.pytorch.org/whl/cpu
 ./venv/bin/pip install -q --no-build-isolation camel-tools==1.6.0
 mkdir -p camel_data
 export CAMELTOOLS_DATA="$DIR/camel_data"

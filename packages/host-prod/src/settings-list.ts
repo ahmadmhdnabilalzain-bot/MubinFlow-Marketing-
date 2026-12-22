@@ -48,6 +48,7 @@ const HOST = rows("optional", [
     "the Arabic check uses python3, and fails without CAMeL"],
   ["CAMELTOOLS_DATA", "CAMeL's data folder", "CAMeL has no data"],
   ["LANGUAGETOOL_PORT", "port of LanguageTool on this machine", "8081"],
+  ["ARABIC_CAMEL_AT_ONCE", "Arabic word checks run at once", "1"],
   ["LANGUAGETOOL_HEAP_MB", "memory limit of LanguageTool", "768 MB"],
   ["MARKETING_BUILDS_DIR", "folder of the built sites",
     "no live check and no zip delivery"],
@@ -144,6 +145,9 @@ const WEB = rows("optional", [
     "a default"],
   ["MARKETING_OPERATIONS_EMAIL", "invited to a client's host accounts",
     "no address is named to the client"],
+  ["MARKETING_VERSION", "the code version that runs",
+    "the host's commit is read; with none, only a client's answer lets a "
+    + "stopped paid step try again"],
   ["MARKETING_OWNER_JOBS", "the owner's job list file", "the run folder"],
   ["MARKETING_PAYMENTS", "switches payments on", "no payment is taken"],
   ["MARKETING_PAY_HOLDER", "name the payments are taken in",

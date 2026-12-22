@@ -130,21 +130,29 @@ function slow(ids, ms) {
     await nap(ms + (ids.length - at) * 20);
     return { png: PNG, costUsd: 0.07 };
   };
-  k.floor = async (a) => { await nap(ms); return floor(a); };
+  k.floor = async (a) => {
+    await nap(ms);
+    k.events.push('end');
+    return floor(a);
+  };
+  const image = k.image;
+  k.events = [];
+  k.image = async (a) => { k.events.push('start'); return image(a); };
   return k;
 }
 
-test('speed: concepts run concurrently, finish in about one '
-  + 'concept\'s time, keep their rows in order and print progress',
+/** How many concepts had started a picture before any was judged. */
+const startedBeforeFirstEnd = (k) => k.events.indexOf('end');
+
+test('speed: concepts run concurrently, keep their rows in order and '
+  + 'print progress',
 async () => {
   const f = await filed('previews-speed');
   const k = slow(f.ids, 300);
-  const t0 = Date.now();
   const pv = await realMake(f, k);
-  const took = Date.now() - t0;
   assert.equal(pv.code, 0, pv.out);
-  // One concept alone takes about 0.9 s here; five in turn took 4.5 s.
-  assert.ok(took < 2500, `took ${took} ms`);
+  // by the order of events, so a busy machine cannot fail it
+  assert.equal(startedBeforeFirstEnd(k), 5, k.events.join());
   assert.equal(pv.out.match(/\[\d\/5\] council-\d/g).length, 5);
   assert.match(pv.out, /\[5\/5\]/);
   const order = read(f.w.file);
@@ -159,10 +167,9 @@ test('speed: concurrency 1 runs the concepts one after another',
 async () => {
   const f = await filed('previews-serial');
   const k = slow(f.ids, 40);
-  const t0 = Date.now();
   const pv = await realMake(f, k, { concurrency: 1 });
   assert.equal(pv.code, 0, pv.out);
-  assert.ok(Date.now() - t0 >= 5 * 3 * 40, 'one at a time');
+  assert.equal(startedBeforeFirstEnd(k), 1, k.events.join());
 });
 
 test('speed: the spend rule counts every concept together and stops '

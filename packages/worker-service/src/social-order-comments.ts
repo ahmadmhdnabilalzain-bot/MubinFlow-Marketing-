@@ -53,7 +53,8 @@ export async function noted(c: Ctx, a: ClientAct, piece: string,
 }
 
 /** Comments of any service still unread: a retry, or a website's. */
-export async function readLeftOver(e: JobEnv, p: SocialOrderPorts,
+export async function readLeftOver(e: JobEnv,
+  p: Pick<SocialOrderPorts, "comments">,
   client: string, at: string) {
   for (const read of await p.comments?.readAll(client) ?? []) {
     await send(e, client, at, read);

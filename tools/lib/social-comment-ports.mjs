@@ -11,7 +11,7 @@ import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { makeDirections } from './social-directions.mjs';
 import { writeBrief } from './social-order-text.mjs';
-import { setCap, withUsage } from './usage.mjs';
+import { withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
 
 /** The brief every writer, designer and judge reads: the client's
@@ -36,10 +36,10 @@ const pieceFile = (base, c, o, id) => {
 
 export function commentPorts({ records, profile = records, ask, briefOf,
   base, jobsRoot, jobOf,
-  capUsd = 3, model = loopModels(loopConfig()).draft }) {
+  model = loopModels(loopConfig()).draft }) {
   const metered = async (client, role, step, o, fn) => {
     const job = jobOf(o ?? 'comments');
-    setCap(jobDir(jobsRoot, job), capUsd);
+    fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
     // the usage door reads the order's signed brief, as for every seat
     if (o) writeBrief(jobsRoot, o, await briefOf(client, o),
       new Date().toISOString().slice(0, 10));

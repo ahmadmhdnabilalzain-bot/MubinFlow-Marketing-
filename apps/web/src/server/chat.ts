@@ -39,8 +39,11 @@ async function people(): Promise<Partial<ChatPeople>> {
   return (slot.__mubinChat = { agent, reviewer, reader });
 }
 
-/** The service's records: files when the host names a folder. */
+/** The service's records: the host's database on the production host,
+ * else files when a folder is named. */
 export async function records() {
+  const held = (await kit()).records;
+  if (held) return held;
   const w = await loadServer<typeof import("./search-start")>(
     "search-start.ts");
   return (slot.__mubinRecords ??= w.serviceRecords(

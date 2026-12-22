@@ -32,7 +32,8 @@ Promise<number> {
     Math.max(m, x.record.envelope.version), 0) : 0;
 }
 
-async function approval(s: Ops, c: string, job: string) {
+async function approval(s: Ops, c: string, job: string,
+  stands?: string) {
   const out: string[] = [];
   const rounds = await s.list(c, "job-adjustment",
     (x) => x.jobNumber === job);
@@ -43,7 +44,8 @@ async function approval(s: Ops, c: string, job: string) {
   }
   const all = await s.list(c, "job-approval", (x) => x.jobNumber === job);
   const last = all.ok ? all.records.map((x) => x.record)
-    .sort((a, b) => a.version - b.version).at(-1) : undefined;
+    .sort((a, b) => a.version - b.version
+      || a.at.localeCompare(b.at)).at(-1) : undefined;
   if (!last) {
     return [...out, "the client has not approved the final version"];
   }
@@ -51,6 +53,10 @@ async function approval(s: Ops, c: string, job: string) {
   if (last.version !== built) {
     out.push(`the client approved version ${last.version}, the build is `
       + `at version ${built}`);
+  }
+  if (stands !== undefined && stands !== last.fingerprint) {
+    out.push("the site or its contact form changed since the client "
+      + "approved it: the client approves it again");
   }
   const late = rounds.ok ? rounds.records.filter((r) =>
     r.record.askedAt > last.at) : [];
@@ -102,8 +108,8 @@ async function zipSent(s: Ops, c: string, job: string) {
   return r.ok && r.records.length > 0;
 }
 
-const CHECKS: Record<string, (s: Ops, c: string, j: string) =>
-Promise<string[]>> = { "hosting-record": hosting,
+const CHECKS: Record<string, (s: Ops, c: string, j: string,
+  stands?: string) => Promise<string[]>> = { "hosting-record": hosting,
   "final-approval": approval, "live-check": live, "site-bar": siteBar };
 
 /** Records a zip hand-over does not need (LEDGER 4qt): the client has
@@ -112,16 +118,19 @@ Promise<string[]>> = { "hosting-record": hosting,
 const ZIP_SKIPS = ["hosting-record", "live-check"];
 
 /** What stops the launch closing; [] when nothing does. With `zip`, or
- * once the zip is filed, the host and the live check are not needed. */
+ * once the zip is filed, the host and the live check are not needed.
+ * `stands` is the fingerprint of what is on disk now, when known: an
+ * approval of anything else does not count. */
 export async function marketingLaunchProblems(
-  s: Ops, client: string, job: string, o: { zip?: boolean } = {},
+  s: Ops, client: string, job: string,
+  o: { zip?: boolean; stands?: string | undefined } = {},
 ): Promise<string[]> {
   const out: string[] = [];
   const sent = o.zip || await zipSent(s, client, job);
   for (const n of NEEDED) {
     if (sent && ZIP_SKIPS.includes(n)) continue;
     const check = CHECKS[n];
-    out.push(...(check ? await check(s, client, job)
+    out.push(...(check ? await check(s, client, job, o.stands)
       : [`the record ${n} has no check`]));
   }
   return out;

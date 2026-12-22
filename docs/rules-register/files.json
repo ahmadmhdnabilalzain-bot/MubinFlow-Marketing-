@@ -15615,7 +15615,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -35814,6 +35814,21 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/fingerprint.mjs",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "/** The inbox the form mails to, as a hash: it is never ",
+    "kept or printed ⏎ // never the client's choice."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/form-deploy.ts",
    "rules": 2,
    "kinds": "website",
@@ -40676,11 +40691,12 @@
   },
   {
    "id": "packages/worker-service/src/jobs.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// a renewal that fails, or throws, never ends the work it ",
-    "keeps"
+    "* order's step (`again`) is never closed by giving up: it ",
+    "rests and is ⏎ // a renewal that fails, or throws, never ",
+    "ends the work it keeps"
    ],
    "check": "code",
    "evidence": [
@@ -40809,7 +40825,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/card-steps-words.test.ts",
-    "packages/worker-service/tests/gave-up.test.ts"
+    "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
   {
@@ -41400,11 +41416,12 @@
   },
   {
    "id": "packages/worker-service/src/types.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Steps still to come before the next one the client ",
-    "must take, in"
+    "/** The operations mail: a record of a stop, never a ",
+    "question that ⏎ /** Steps still to come before the next ",
+    "one the client must take, in"
    ],
    "check": "code",
    "evidence": [
@@ -41437,7 +41454,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/gave-up.test.ts",
+    "packages/worker-service/tests/stops.test.ts",
     "packages/worker-service/tests/website-order.test.ts"
    ]
   },

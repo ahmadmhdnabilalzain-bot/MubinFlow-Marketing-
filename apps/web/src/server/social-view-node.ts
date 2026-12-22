@@ -2,6 +2,7 @@
 // service: loaded as Node loads it (never bundled), by social-view.ts.
 // It holds no seat and no host: the seat checks stay in social-view.ts.
 import path from "node:path";
+import { hostRecords } from "./host-records";
 import { capacityCheck } from "./social-capacity-node";
 import {
   confirmFact, fileComment, fileRecords, liveFacts, liveWishes,
@@ -17,6 +18,8 @@ export const serviceFolder = (): string | null =>
   ?? process.env["MARKETING_RUN_FOLDER"] ?? null;
 
 export function serviceRecords(): ServiceRecords | null {
+  const held = hostRecords();
+  if (held) return held;
   const f = serviceFolder();
   return f ? fileRecords(path.join(f, "service")) : null;
 }
@@ -25,9 +28,9 @@ export type ServiceMessage = { client: string; key: string; kind: string;
   at: string; en: string; ar: string; link?: string };
 
 /** What the job queued for the client: previews, reminders, notices. */
-export async function serviceMessages(client: string):
-Promise<ServiceMessage[]> {
-  const r = serviceRecords();
+export async function serviceMessages(client: string,
+  records?: ServiceRecords): Promise<ServiceMessage[]> {
+  const r = records ?? serviceRecords();
   if (!r) return [];
   return (await r.list<ServiceMessage>("client-message"))
     .map((x) => x.value).filter((m) => m.client === client);

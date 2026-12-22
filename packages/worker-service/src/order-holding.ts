@@ -2,6 +2,7 @@
 // picture step goes to its judge, and documents due for the client's
 // approval are told to the client once. Every wait is kept on the
 // order's record with who is waited for.
+import { tellDelay } from "./stops";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { documentsWait } from "./order-texts";
@@ -21,21 +22,6 @@ export type Held = { e: JobEnv; row: JobRow; k: OrderKind;
   client: string; order: string; st: OrderState; at: string;
   zone: string; out: JobRan[]; rec: OrderRecord | undefined };
 
-type Team = { pictures: string[]; points: string[] };
-
-/** Our team is told once; the order's record says what they read. */
-async function toTeam(h: Held, of: string, message: string, team: Team) {
-  const { e, client, order, st, at } = h;
-  const mark = `${client}/${order}/${of}/${st.round ?? 1}`;
-  if (!await e.records.get("judge-told", mark)) {
-    await e.host.ports.notify.put(client, { to: { kind: "operator" },
-      kind: "to-read", refersTo: ["picture-held", order, of] });
-    await e.records.put("judge-told", mark, { at });
-  }
-  return `${message} | pictures: ${team.pictures.join(", ")} | points: ${
-    team.points.join("; ")}`;
-}
-
 /** A made step nobody has judged: its judge is asked. True once it is
  * signed or remade (read the order again); else the wait is kept and
  * nothing says "working". The judge's slot names the picture's round, so
@@ -54,10 +40,15 @@ export async function heldStep(h: Held): Promise<boolean> {
         const r = await guarded(e, { ...k, ports: { ...k.ports,
           run: () => judge.call(k.ports, client, order, of) } }, client,
         order, of, at);
-        if (r.ok) return r;
+        if (r.ok) {
+          if (r.composed) {
+            await tellDelay(e, client, `picture/${order}/${of}/composed`,
+              at, "delay.picture-composed");
+          }
+          return r;
+        }
         why = r.message;
-        waiting = r.team ? { who: "team",
-          why: await toTeam(h, of, r.message, r.team) } : waitedFor(st, why);
+        waiting = waitedFor(st, why);
         return r;
       });
     if (ran?.state === "done") return true;

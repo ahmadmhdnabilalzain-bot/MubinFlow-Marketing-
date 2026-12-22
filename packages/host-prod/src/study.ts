@@ -16,7 +16,7 @@ import { marketingPeriodAt } from "@payroll/marketing/marketing";
 import type { JobPorts } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgKeyValue } from "./kv";
-import { notOrdered, ordered } from "./ordered";
+import { ordered } from "./ordered";
 
 const fail = (message: string) => ({ ok: false as const,
   code: "failed" as const, message });
@@ -38,9 +38,12 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
   const kv = pgKeyValue(h.db, "field-library", h.time.iso);
   return {
     startTrendWatch: async (client, week) => {
+      // a run with no scope stored can only fail, at every try
       const period = await periodOf(h, client, week);
       if (!await ordered(h, client, period)) {
-        return { ok: true, note: `gap: ${notOrdered(period)}` };
+        // not done: the week is asked again, so none is lost
+        return { ok: false, code: "not-connected",
+          message: `${week}: no scope yet, nothing queued` };
       }
       const r = await h.queue.enqueue({ client, kind: "agent-run",
         key: `trend:${week}`, payload: { task: {

@@ -1,15 +1,18 @@
 // What follows the director's "changes-asked" (LEDGER 4kf, 4kp): the
 // maker remakes once, only what the points name, and the step is judged
-// again; still not right, our team gets both pictures and the points.
-// Nothing here signs anything or tells the client anything.
+// again; still not right, the other picture models are tried in turn,
+// and after them the step is made without that picture. It never stays
+// held. The client is told by the order's own job.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { docsDir, readOrder } from './card-record.mjs';
+import { readOrder } from './card-record.mjs';
 import { refusedBy } from './flow-step.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
+import { composeStep } from './picture-composed.mjs';
+import { otherModels } from './picture-models.mjs';
 
 const makes = (order, step) => (order.records ?? []).filter((r) =>
   r.artifact === step && r.kind === 'make');
@@ -25,10 +28,15 @@ export function pointsOf(review) {
   return listed.length ? listed.map((l) => l.slice(2)) : body;
 }
 
+const corrected = 'This is a remake. The first picture is sent as the '
+  + 'reference: change only what these points name and keep everything '
+  + 'else.';
+const afresh = 'An earlier picture was refused. Make a new one from the '
+  + 'start that answers these points.';
+
 /** The lines the maker adds to its task for a remake; '' otherwise. */
 export const remakeTask = (remake) => (remake
-  ? '\n\nThis is a remake. The first picture is sent as the reference: '
-    + 'change only what these points name and keep everything else.\n'
+  ? `\n\n${remake.previous?.length === 0 ? afresh : corrected}\n`
     + remake.points.map((p) => `- ${p}`).join('\n') : '');
 
 export const remakeRefs = (remake) => (remake?.previous ?? []).map((f) =>
@@ -36,14 +44,14 @@ export const remakeRefs = (remake) => (remake?.previous ?? []).map((f) =>
     fs.readFileSync(path.resolve(f)) }));
 
 /** Files the remade record as round 2 by the flow's own `step`. */
-async function fileRemade(file, step, rec, flow) {
+async function fileRemade(file, step, rec, flow, round = 2) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
   try {
     const recFile = path.join(dir, 'record.json');
-    fs.writeFileSync(recFile, JSON.stringify({ ...rec, round: 2,
-      returns: 1 }));
+    fs.writeFileSync(recFile, JSON.stringify({ ...rec, round,
+      returns: round - 1 }));
     const why = await refusedBy(flow, ['step', file, recFile]);
-    if (roundOf(readOrder(file), step) === 2) return null;
+    if (roundOf(readOrder(file), step) === round) return null;
     const held = why.find((w) => w.startsWith('held'));
     return { ok: false, code: held ? 'not-connected' : 'failed', message:
       `${step}: the flow refused the remade picture: ${why.join(' | ')
@@ -51,15 +59,16 @@ async function fileRemade(file, step, rec, flow) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
-async function remake({ file, step, order, made, flow, jobNumber, deps },
-  points) {
-  if (!deps.make) return { ok: false, code: 'not-connected', message:
-    `${step}: changes asked, and no maker is connected to remake it` };
+async function remake({ file, step, order, made, flow, jobNumber, deps,
+  sign }, points) {
+  if (!deps.make) return otherWays({ file, step, flow, jobNumber, deps,
+    sign, made }, points);
   // the one remake is on the order before it is paid: a failed or
-  // unconnected one is never paid again, our team takes it from here
+  // unconnected one is never paid again, the other ways follow
   const now = readOrder(file);
   if (now.remakeTried?.includes(step)) {
-    return forTeam({ file, step, order: now }, points);
+    return otherWays({ file, step, flow, jobNumber, deps, sign, made },
+      points);
   }
   writeOrderFile(file, { ...now,
     remakeTried: [...(now.remakeTried ?? []), step] });
@@ -72,23 +81,47 @@ async function remake({ file, step, order, made, flow, jobNumber, deps },
     + 'remade once, waits for the creative director\'s second review' };
 }
 
-/** Both pictures and the points, filed where our team reads them. */
-function forTeam({ file, step, order }, points) {
-  const pictures = makes(order, step).flatMap((r) => r.files);
-  const out = path.join(docsDir(file), `${step}-team.md`);
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, [`# ${step}: for our team`, '', 'Pictures, first '
-    + 'then remade:', ...pictures.map((p) => `- ${p}`), '',
-  'What the creative director still asks:',
-  ...points.map((p) => `- ${p}`), ''].join('\n'));
-  return { ok: false, code: 'not-connected', message: `${step}: the `
-    + 'creative director still asks for changes after the remake',
-  team: { pictures: pictures.map((p) => path.basename(p)), points } };
+/** One new picture with another model, told why the others were refused.
+ * The model is on the order before it is paid, so each is tried once.
+ * False when this one gave no picture to judge. */
+async function withModel({ file, step, flow, jobNumber, deps }, model,
+  points) {
+  const order = readOrder(file);
+  writeOrderFile(file, { ...order, modelsTried: { ...order.modelsTried,
+    [step]: [...order.modelsTried?.[step] ?? [], model] } });
+  try {
+    const out = await deps.make({ step, order, file, jobNumber, model,
+      guidelines: guidelinesOf(premakeConfig()),
+      remake: { points, previous: [] } });
+    return out?.ok !== false && await fileRemade(file, step,
+      out.records[0], flow, roundOf(order, step) + 1) === null;
+  } catch (e) {
+    console.warn(`${step}: ${model} made no picture: ${e.message}`);
+    return false;
+  }
 }
 
-/** `ctx`: { file, step, order, made, review, flow, jobNumber, deps }. */
+/** Refused after the remake: the other models in turn, one a pass, then
+ * the step without the picture. It never stays held. */
+async function otherWays(ctx, points) {
+  const { file, step, deps, made, sign, flow } = ctx;
+  const tried = () => readOrder(file).modelsTried?.[step] ?? [];
+  const left = () => (deps.make && !made?.composed
+    ? otherModels().filter((m) => !tried().includes(m)) : []);
+  for (let model = left()[0]; model; model = left()[0]) {
+    if (await withModel(ctx, model, points)) {
+      return { ok: false, code: 'not-connected', message: `${step}: made `
+        + `with ${model}, waits for the creative director's review` };
+    }
+  }
+  return composeStep({ file, step, sign, fileRemade: (rec) => fileRemade(
+    file, step, rec, flow, rec.round) }, points);
+}
+
+/** `ctx`: { file, step, order, made, review, flow, jobNumber, deps,
+ * sign }; `sign(made)` signs the step as the director's seat does. */
 export async function afterChanges(ctx) {
   const points = pointsOf(ctx.review);
   return roundOf(ctx.order, ctx.step) < 2 ? remake(ctx, points)
-    : forTeam(ctx, points);
+    : otherWays(ctx, points);
 }

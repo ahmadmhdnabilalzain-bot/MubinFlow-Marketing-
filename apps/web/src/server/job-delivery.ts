@@ -2,6 +2,7 @@
 // what the client's job page shows and what its acts do. The rules
 // are the packages' own functions; this file only reads the book and
 // the Store and hands them over. Loaded by file address (load.ts).
+import { tooLong } from "@payroll/marketing-client-api/limits";
 import path from "node:path";
 import {
   marketingAdjustmentAsked, marketingBuildFactsOf, marketingPeriodAt,
@@ -38,10 +39,10 @@ import { qualityOf, type BuildBody, type QaBody }
 import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
-import { buildGate } from "./build-gate";
+import { buildGate, shownLaunch, standsNow } from "./build-gate";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
-  now: () => new Date().toISOString(),
+  stands: standsNow, now: () => new Date().toISOString(),
   ...(k.ports.visualEvidence ? { evidence: k.ports.visualEvidence } : {}) });
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
@@ -154,14 +155,16 @@ export async function jobView(k: HostKit, client: string, job: string,
   const built = await builtVersion(s, client, job);
   const now = new Date().toISOString();
   const node = await loadServer<typeof OrderNode>("order-clock-node.ts");
-  const order = await node.orderClockFor(client, now);
+  const order = await node.orderClockFor(client, now, k.records);
   const facts = { ...prog.facts, built: built > 0,
     buildStarted: order?.stage === "building" };
   return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
     waiting }, order: pay.order ?? null, paid,
   hosting: h.ok ? h.record : null,
   rounds: rounds.ok ? rounds.records.map((r) => r.record) : [],
-  approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
+  approval: ap.ok ? ap.records.map((r) => r.record).sort((x, y) =>
+    x.version - y.version || x.at.localeCompare(y.at)).at(-1) ?? null : null,
+  shown: (await shownLaunch(client, job))?.fingerprint ?? null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
   // LEDGER 4qy: no new order is shown, priced or paid
@@ -217,24 +220,32 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
   return g.ok || g.code === "not-a-guide-case" ? r : g;
 }
 
+/** Files a change request for the reading agent, which is paid for:
+ * never an empty one, nor one too long to be taken (4za). */
+async function keepWords(client: string, job: string, words: string) {
+  if (!words || tooLong(words, "chat")) return;
+  const notes = await loadServer<typeof import("./social-view-node")>(
+    "social-view-node.ts");
+  await notes.noteComment(client, { id: `site-${job}-${Date.now()}`,
+    words, at: new Date().toISOString(), piece: job, order: "",
+    service: "website" });
+}
+
 /** A change the client asks for: one round, one patch step. */
 export async function askChange(k: HostKit, seat: Seat, client: string,
   job: string, f: FormData) {
   // the words are kept before anything is decided about them (4zh)
-  const notes = await loadServer<typeof import("./social-view-node")>(
-    "social-view-node.ts");
-  await notes.noteComment(client, { id: `site-${job}-${Date.now()}`,
-    words: text(f, "request"), at: new Date().toISOString(), piece: job,
-    order: "", service: "website" });
+  await keepWords(client, job, text(f, "request").trim());
   const g = await guardChange(k, seat, client, job, text(f, "request"));
   if (g) return g;
   return marketingAdjustmentAsked(envOf(k), client, job, byClient(seat),
     text(f, "request"));
 }
 
-/** The client's approval of the final version. */
+/** The client's approval of the final version. `posted` is what the page
+ * showed: it counts only if it is what stands now. */
 export async function approveFinal(k: HostKit, seat: Seat, client: string,
-  job: string) {
+  job: string, posted = "") {
   const d = await k.ports.store.list(client, "document", (x) =>
     x.jobNumber === job && x.envelope.artifact === "website-build");
   const version = d.ok ? d.records.reduce((m, x) =>
@@ -243,10 +254,17 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
     message: "there is no build to approve yet" };
   const held = await buildGate(k, client, job, version); // LEDGER 4qh
   if (held) return held;
+  const now = await shownLaunch(client, job);
+  if (now && posted !== now.fingerprint) {
+    return { ok: false as const, code: "approve-again", message: "the site "
+      + "changed since the page was opened: check it and approve again" };
+  }
   const env = envOf(k);
   return marketingFinalApproval(env, byClient(seat), { client,
     jobNumber: job, version, at: env.now(), approvedBy: {
       name: seat.signer.name, role: seat.signer.role },
+    ...(now ? { fingerprint: now.fingerprint,
+      ...(now.inbox ? { inbox: now.inbox } : {}) } : {}),
     proof: "the approve button on the job page" });
 }
 

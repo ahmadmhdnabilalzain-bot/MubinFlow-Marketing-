@@ -1,0 +1,10 @@
+NO SCOPE, 2026-12-22: the worker process as deployed, made-up records, no key, no paid call.
+PASS the worker's own service walked the client and held the walk
+PASS after 6 minutes nobody is told yet: a set-up under way is given its time
+PASS the team and the client are told after 31 minutes
+PASS one alert after 34 minutes: 1
+PASS one message to the client: 1
+PASS no agent run was placed in the queue
+  alert: No work runs for mubinflow-site: no scope is stored for 2026-12-01-31d after 63 tries. The set-up of this client needs a look.
+  client reads: Something on our side is holding your work. Our team is on it and you do not need to do anything. We will tell you when it carries on.
+RESULT: all checks passed

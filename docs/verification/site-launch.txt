@@ -42,6 +42,19 @@ dry run:
     client: Leave the mail records (MX, SPF, DKIM, DMARC) as they are, and do
         not turn on Email Routing: it replaces them.
     live address: no site
+form settings of build 1 changed after the approval:
+3a: site-live -> site launch: the client has not approved this exact site and
+        its contact form settings: ask them to approve it again
+    live address: no site
+settings put back; the approval is one of the folder alone:
+3b: site-live -> site launch: the client has not approved this exact site and
+        its contact form settings: ask them to approve it again
+    live address: no site
+the host inbox changed after the approval:
+3c: site-live -> site launch: the contact form's inbox changed since you
+        approved: please approve it again
+    live address: no site
+the recorded approval and inbox are back:
 4 DNS set, hourly job not yet run: site-live -> site launch:
         https://mf-mf-demo-1-form.team.workers.dev/api/forms/contact is not
         ready: schedule (the hourly run has not happened)
@@ -57,11 +70,14 @@ dry run:
     live address: 200 First words
 9 second version again: site-live -> live: https://www.demo.example
     live address: 200 Second words
+    form product on the live Worker: bread
 10 roll back asked: site-rollback -> rolled back: https://www.demo.example
     live address: 200 First words
 11 the tick after: order stands at done
     writes made: 0
+form product on the live Worker after the roll back: cakes
 mail sent by the launch checks: 0
 team notices: 1
     site-live: /ar/contact/ answered 500
+an inbox address on the order file or in this record: false
 a token on the order file: false

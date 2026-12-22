@@ -38,9 +38,11 @@ export const tell = (e: JobEnv, client: string, key: string, at: string,
   queueClientMessage(e, { client, key, kind, at, ...w,
     ...(link ? { link } : {}) });
 
-/** A paid step is held until the spend rule lets it through. */
+/** A paid step is held until the spend rule lets it through; `begin`
+ * is called only when the step's run really starts. */
 export async function guarded(e: JobEnv, k: OrderKind, client: string,
-  order: string, step: string, at: string): Promise<JobResult> {
+  order: string, step: string, at: string,
+  begin?: () => Promise<void>): Promise<JobResult> {
   const p = k.ports;
   if (k.paid.includes(step)) {
     const m = await p.maySpend(client, order, step);
@@ -56,6 +58,7 @@ export async function guarded(e: JobEnv, k: OrderKind, client: string,
       return { ok: false, code: "not-connected", message: m.reason };
     }
   }
+  await begin?.();
   return p.run(client, order, step, at);
 }
 
