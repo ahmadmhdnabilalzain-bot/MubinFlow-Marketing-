@@ -28587,9 +28587,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/site-build-pages-gates.test.mjs",
-    "packages/contract/tests/marketing-limits.test.ts",
-    "tools/ad-script.test.mjs"
+    "tools/site-build-pages-gates.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28653,8 +28651,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "a social piece speaks to the buyer and lands one ",
-    "difference"
+    "The writer is told who buys, what they use and what ",
+    "differs, and a buyer's check reads the piece before a ",
+    "picture is paid for."
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -28682,8 +28681,91 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "every client is asked who buys and why them; the writer ",
-    "researches"
+    "Onboarding asks who buys and why them; a research step ",
+    "adds the market, with sources; every writer receives it."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zf",
+   "source": {
+    "ledger": "4zf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"mubinflow in general ... is having like it's a brand ",
+    "name. Think of it like Odoo or Zoho. The difference is, ",
+    "like, I don't have modules, I have full developed ",
+    "solutions per sector ... I check a sector as it is, and I ",
+    "think of their requirements, and I build products for them ",
+    "that are all-in-one solutions. So they don't have ",
+    "different systems, and I can, as much as possible, reduce ",
+    "the documentation and keep things automated and the manual ",
+    "work ... it's more about the efficiency and covering all"
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The brand's positioning filed and told to every service."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zg",
+   "source": {
+    "ledger": "4zg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all my apps are for sale, so I sell them for clients, for ",
+    "companies. The same way Odoo and Zoho sell their system ",
+    "... The only product that I have different is the ",
+    "marketing. I don't sell the marketing, but at the same ",
+    "time, each company needs marketing. So if everyone is ",
+    "using my marketing, they can avoid actually having a full ",
+    "team. They can have one marketing manager in the company ",
+    "who will use our app, and that's it. So this is the only ",
+    "difference from the other products.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The Marketing product's positioning filed and told to its ",
+    "set."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zh",
+   "source": {
+    "ledger": "4zh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"think how you're gonna structure how this whole workflow ",
+    "is running and what I'm commenting and stuff like that, to ",
+    "adjust the code, do some upgrades so that with other ",
+    "clients things go smoother.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A comment mends the piece, is kept for the client and is ",
+    "filed as a lesson; a campaign direction is picked before ",
+    "design."
    ],
    "kinds": "all"
   },
