@@ -64,6 +64,9 @@ export type GoLiveInput = {
   /** Where the site's server part answers before the switch; needed
    * when the build has a form. */
   formServer?: string;
+  /** The launch's secret: with it the server part says why it is not
+   * ready. */
+  formKey?: string;
   /** Where the live check finds the built files (LEDGER 4lo). */
   build?: BuildFolder;
   watch?: { minutes: number; everyMinutes: number;
@@ -137,7 +140,8 @@ async function formCheck(http: Http, i: GoLiveInput, forms: string[]):
   if (!forms.length) return ok({});
   if (!i.formServer) return refuse("not-connected", "the site has a form "
     + "and no address of its server part was given", "client");
-  const bad = await formServerFaults(http, i.formServer, forms);
+  const bad = await formServerFaults(http, i.formServer, forms,
+    i.formKey);
   return bad.length ? refuse("not-connected", bad.join("; "), "retry")
     : ok({});
 }
@@ -154,7 +158,7 @@ export async function goLive(
     const d = await a.deploy(i.files, "live");
     const bad = [...await smokeTest(o.http, i.smoke),
       // the live address must reach the same handler
-      ...await formServerFaults(o.http, i.smoke.base, forms),
+      ...await formServerFaults(o.http, i.smoke.base, forms, i.formKey),
       ...await watchLive(i, o.http)];
     if (bad.length) return putBack(a, i, d, bad);
     if (i.build) writeBuild(i.build, i.files);

@@ -5,7 +5,7 @@
 import { d1Store } from "../d1-count";
 import { createCounter, type Events, type Values } from "../site-count";
 import { plain, readPost, split } from "../site-post";
-import { busy, formReady, isLaunchTest, limited, runHeld, takeForm,
+import { busy, formReady, isOurs, limited, runHeld, takeForm,
   type Env, type FormConfig, type MailOf } from "./cloudflare-form";
 
 export type { Env } from "./cloudflare-form";
@@ -42,7 +42,7 @@ export function createSiteWorker(config: SiteWorkerConfig,
     } catch { console.error("count failed after a delivered enquiry"); }
   }
   async function form(req: Request, env: Env): Promise<Response> {
-    const test = isLaunchTest(req, env);
+    const test = await isOurs(req, env);
     const submit = takeForm(config.form, env, mailOf, test);
     if (!submit) return json({ ok: false, code: "not-connected" }, 503);
     if (await limited(req, env)) return json(
@@ -81,9 +81,12 @@ export function createSiteWorker(config: SiteWorkerConfig,
       const is = url.pathname === `/api/forms/${config.form.id}` ? form
         : url.pathname === "/api/count" ? click : undefined;
       if (!is) return json({ ok: false }, 404);
-      // the go-live test request: reads only
+      // the go-live test request: reads only. Why it is not ready, and
+      // how many requests are stuck, are for our own callers alone
       if (is === form && req.method === "GET") {
-        return json(await formReady(env, mailOf));
+        const all = await formReady(env, mailOf);
+        return json(await isOurs(req, env) ? all
+          : { handler: all.handler, ready: all.ready });
       }
       if (req.method !== "POST") return json({ ok: false }, 405);
       const from = req.headers.get("origin");

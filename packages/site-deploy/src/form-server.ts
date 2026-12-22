@@ -8,6 +8,7 @@ import { type Http, json } from "./http";
  * with a page is not taken for it. */
 export const FORM_SERVER = "mf-form-server";
 
+/** An anonymous caller is told `handler` and `ready` only. */
 export type Readiness = { handler: typeof FORM_SERVER; ready: boolean;
   missing: string[];
   /** Held requests past the warning day. */
@@ -23,20 +24,22 @@ export function formActions(files: SiteFile[]): string[] {
   return [...new Set(found)];
 }
 
-async function faultOf(http: Http, url: string): Promise<string | null> {
+async function faultOf(http: Http, url: string, key?: string):
+  Promise<string | null> {
   try {
-    const r = await http({ method: "GET", url, headers: {} });
+    const r = await http({ method: "GET", url,
+      headers: key ? { "x-mf-launch-test": key } : {} });
     if (r.status !== 200) return `${url} answered ${r.status}`;
     const a = json(r) as Partial<Readiness> | undefined;
     if (a?.handler !== FORM_SERVER) return `${url} is not our form handler`;
-    return a.ready ? null : `${url} is not ready: ${
-      (a.missing ?? []).join(", ")}`;
+    const why = (a.missing ?? []).join(", ");
+    return a.ready ? null : `${url} is not ready${why ? `: ${why}` : ""}`;
   } catch { return `${url} did not answer`; }
 }
 
 export async function formServerFaults(http: Http, base: string,
-  actions: string[]): Promise<string[]> {
+  actions: string[], key?: string): Promise<string[]> {
   const found = await Promise.all(actions.map((a) =>
-    faultOf(http, base.replace(/\/$/, "") + a)));
+    faultOf(http, base.replace(/\/$/, "") + a, key)));
   return found.filter((f): f is string => f !== null);
 }

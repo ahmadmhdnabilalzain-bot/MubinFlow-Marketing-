@@ -56,13 +56,39 @@ describe("the marked test request", () => {
   });
 });
 
-test("the readiness answer counts stuck requests, and no more",
-  async () => {
-    const env = await live();
-    const store = d1Held(env.COUNTS, env.HOLD_KEYS!);
-    await store.add({ idempotencyKey: "a1", to: "x@demo.example",
-      subject: "s", text: "t" }, Date.now() - WARN_MS - 1000);
-    const r = await worker.fetch(new Request(
-      "https://demo.example/api/forms/contact"), env);
-    expect(await r.json()).toMatchObject({ ready: true, overdue: 1 });
+const ask = async (env: Env, headers: Record<string, string>) =>
+  (await worker.fetch(new Request(
+    "https://demo.example/api/forms/contact", { headers }), env)).json();
+
+async function stuckAndStale(): Promise<Env> {
+  const env = await live();
+  const store = d1Held(env.COUNTS, env.HOLD_KEYS!);
+  await store.add({ idempotencyKey: "a1", to: "x@demo.example",
+    subject: "s", text: "t" }, Date.now() - WARN_MS - 1000);
+  await beat(env.COUNTS, 0);
+  return env;
+}
+
+describe("the readiness answer", () => {
+  test("tells a stranger ready or not, and nothing else", async () => {
+    const env = await stuckAndStale();
+    for (const headers of [{}, { "x-mf-launch-test": "guess" },
+      { "x-mf-launch-test": "" }] as Record<string, string>[]) {
+      expect(await ask(env, headers))
+        .toEqual({ handler: "mf-form-server", ready: false });
+    }
   });
+  test("tells our own caller what is missing and what is stuck",
+    async () => {
+      const env = await stuckAndStale();
+      expect(await ask(env, { "x-mf-launch-test": "k1" })).toMatchObject({
+        ready: false, overdue: 1,
+        missing: [expect.stringContaining("schedule")] });
+    });
+  test("a site with no secret set tells nobody", async () => {
+    const env = await stuckAndStale();
+    delete env.LAUNCH_TEST;
+    expect(await ask(env, { "x-mf-launch-test": "" }))
+      .toEqual({ handler: "mf-form-server", ready: false });
+  });
+});

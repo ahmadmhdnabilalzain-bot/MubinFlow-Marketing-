@@ -61,14 +61,22 @@ function doorsFor(env: Env, mailOf: MailOf): Doors | undefined {
     d1Held(env.COUNTS, env.HOLD_KEYS), mail, Date.now) };
 }
 
-/** The launch check's own request (a secret mark the launch set). */
-export const isLaunchTest = (req: Request, env: Env) =>
-  Boolean(env.LAUNCH_TEST)
-  && req.headers.get("x-mf-launch-test") === env.LAUNCH_TEST;
+const digest = async (v: string) => new Uint8Array(
+  await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
+
+/** A request of ours: it carries the secret the launch set. Both sides
+ * are hashed first and every byte compared, so time tells nothing. */
+export async function isOurs(req: Request, env: Env): Promise<boolean> {
+  const [a, b] = await Promise.all([digest(env.LAUNCH_TEST ?? ""),
+    digest(req.headers.get("x-mf-launch-test") ?? "")]);
+  let differ = 0;
+  for (let i = 0; i < a.length; i += 1) differ |= a[i]! ^ b[i]!;
+  return Boolean(env.LAUNCH_TEST) && differ === 0;
+}
 
 /** Takes the test into the hold and removes it: storage is proved and
  * nothing is mailed. */
-function removedAtOnce(env: Env): Doors["inbox"] {
+function removedAtOnce(env: Env): NonNullable<Doors["inbox"]> {
   const store = d1Held(env.COUNTS, env.HOLD_KEYS!);
   return { async deliver(_cap, _client, note) {
     await store.add(note, Date.now());
