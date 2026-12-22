@@ -3,7 +3,7 @@
 import { app } from './app';
 import { bubble } from './carrier';
 import { character, eyes } from './cast';
-import { accel, inOut, lerp, pose, ramp, shake, type Pt } from './geom';
+import { inOut, lerp, pose, ramp, shake, type Pt } from './geom';
 import { shape } from './items';
 import { piece } from './lock';
 import { headline, nameOf, setLines } from './typeact';
@@ -15,7 +15,7 @@ import type { Key } from './camera';
 export const APP_X = 1900;
 export const APP_Y = 1250;
 /** The question enters, reaches the form and leaves it, on beats. */
-export const IN_AT = 8;
+export const IN_AT = 4;
 export const OUT_AT = 30;
 
 export const crossKeys = (from: number): Key[] => [
@@ -37,18 +37,20 @@ function form(c: Ctx) {
 /** The one straight line, drawn behind the question as it goes. */
 function line(c: Ctx, x: number) {
   const y = centreOfLock[1];
-  if (c.g < IN_AT) return [];
-  const end = Math.min(x, APP_X - 390);
-  return [shape('straight', 'decor', [[-200, y - 24], [end, y - 24],
-    [end, y + 24], [-200, y + 24]], { fill: c.d.accent })];
+  const end = Math.min(x, APP_X - 420);
+  if (c.g < IN_AT || end <= -200) return [];
+  return [shape('straight', 'decor', [[-200, y - 26], [end, y - 26],
+    [end, y + 26], [-200, y + 26]], { fill: c.d.accent, stroke: c.d.ground,
+    sw: 10 })];
 }
 
 function question(c: Ctx) {
-  const x = c.g < OUT_AT ? lerp(-420, 540, accel(c.g, IN_AT, OUT_AT - IN_AT))
-    : lerp(540, APP_X - 420, inOut(c.g, OUT_AT, 20));
+  // in from the left, a breath on the form, then out and into the app
+  const x = c.g < OUT_AT ? lerp(-260, 540, inOut(c.g, IN_AT, 16))
+    : lerp(540, APP_X, inOut(c.g, OUT_AT, 22));
   const y = centreOfLock[1];
   const inside = Math.abs(x - 540) < 300;
-  const flat = ramp(c.g, OUT_AT + 20, 8);
+  const flat = ramp(c.g, OUT_AT + 18, 8);
   if (c.g < IN_AT || flat >= 1) return { x, items: [] };
   const answered = x > 540 + 260;
   return { x, items: bubble('q', answered ? c.s.cross.steps.at(-1) ?? ''
@@ -65,7 +67,8 @@ export function cross(c: Ctx): Out {
   c.d.ground, c.f, 3) : [];
   const k = { paper: c.d.paper, ink: c.d.ground, accent: c.d.accent,
     face: c.d.display };
-  return { world: [...line(c, q.x), ...form(c), ...face, ...q.items,
+  // the line is drawn over the form: it is seen to cross it
+  return { world: [...form(c), ...line(c, q.x), ...face, ...q.items,
     ...(c.g > 20 ? app(k, c.s.cross.title, c.s.cross.steps, APP_X, APP_Y,
       c.g, 50) : [])], screen: [
     ...headline('h-cross', setLines(c.s.cross.line, c.d.display), c.g,

@@ -58,7 +58,7 @@ export async function artComposition(film, { fonts, wav }) {
     camera: { moves: [{ id: 'lean', kind: 'push', from: 0, to: frames - 1,
       props: { zoom: 1.03, travel: 1, ease: 'sineInOut', focus: 1,
         aperture: 3 } }] },
-    render: { blurSamples: 2, shutter: 0.5 } };
+    render: { blurSamples: 6, shutter: 0.4 } };
 }
 
 const hashOf = (x) => createHash('sha256').update(JSON.stringify(x))

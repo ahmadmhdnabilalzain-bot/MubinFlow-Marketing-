@@ -156,4 +156,17 @@ for (const [name, bad] of [['template', SINGLE],
     reason: r.log.repairs[0]?.join(' | '), renders: r.log.render.length,
     film: set.pieces[0].film?.file, error: set.pieces[0].film?.error };
 }
+// 7. the same refusal after the client approved the script: the render
+// is tried again, the writer is not asked and the script stands
+{
+  const r = rig('approved', { writes: [piece('reel', '2026-12-25', GOOD)],
+    fix: (p) => ({ ...p, motion: worded(0, { words: 'Bread at three.' }) }),
+    failFirst: 99 });
+  const s = r.seams({ motion: motion(r) });
+  const plan = await s.makePlan('c', 'o-approved', 1, AT);
+  const made = await s.makeVideo('c', 'o-approved', plan.pieces[0],
+    plan.pieces[0].script);
+  out.approved = { repairs: r.log.repairs.length,
+    renders: r.log.render.length, error: made.film?.error };
+}
 console.log(JSON.stringify(out));

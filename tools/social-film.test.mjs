@@ -80,6 +80,13 @@ test('planted: a failed render is recorded on the piece and the order '
   assert.equal(x.delivered, true);
 });
 
+test('a layout fault never reopens an approved script: the render is '
+  + 'tried again and the writer is not asked', () => {
+  assert.equal(got.approved.repairs, 0);
+  assert.equal(got.approved.renders, 2);
+  assert.match(got.approved.error, /4\.5 to 1/);
+});
+
 // the real render, when the studio can (Chromium and its fonts)
 const studio = new URL('../packages/studio/assets/fonts/'
   + 'IBMPlexSans-Bold.woff2', import.meta.url).pathname;

@@ -67,6 +67,6 @@ export function join(c: Ctx): Out {
     ...headline('h-join', setLines(c.s.join.line, c.d.display), c.g,
       { at: 18, out: c.len - 7, face: c.d.display, ink: c.d.paper,
         accent: c.d.accent }),
-    ...(c.g >= LOCK_AT + 15 ? nameOf(c, clamp01(named)
-      * (1 - ramp(c.g, c.len - 7, 7)), named) : [])] };
+    ...(c.g >= LOCK_AT + 15 ? nameOf(c, clamp01(named),
+      named) : [])] };
 }

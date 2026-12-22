@@ -142,7 +142,8 @@ export function scriptSeams(k) {
         + 'approved plan');
       const r = await k.pictured(c, o, p.id, w);
       await k.samePicture(c, o, p.id);
-      const m = await k.madeFilm(c, o, p.id, w, r.bytes);
+      const m = await k.madeFilm(c, o, p.id, w, r.bytes,
+        { approved: true });
       // a render that needed the plan changed is not the approved video
       if (scriptOf(m.w).en !== script.en) throw new Error(`${p.id}: the `
         + 'render needed a change to the approved script');

@@ -292,11 +292,16 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // a render the studio refuses (a contrast the page cannot show) goes
   // back to the writer with the refusal in words, twice at most, like a
   // motion refused before the render: the writer changes the colours
-  const madeFilm = async (c, o, id, w0, plate) => {
+  // once the script is approved, a fault of the layout is ours: the
+  // writer is not asked, and the words stay as the client passed them
+  const madeFilm = async (c, o, id, w0, plate, { approved } = {}) => {
     let w = w0;
     for (let tries = 0; ; tries++) {
       const film = await filmOf(c, o, id, w, plate);
-      if (!film?.error || tries === 2) return { w, film };
+      if (!film?.error || tries === 2 || (approved && tries === 1)) {
+        return { w, film };
+      }
+      if (approved) continue;
       w = await vetted(c, o, await gated(c, o, await door('social-repair',
         'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
           w, [`motion: the studio refused the render: ${film.error}`],
