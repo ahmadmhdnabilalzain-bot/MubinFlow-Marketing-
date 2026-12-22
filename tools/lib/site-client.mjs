@@ -12,6 +12,7 @@ import { SITE_APPROVAL, SITE_APPROVED, siteApproval }
   from './site-approval.mjs';
 import { flatten, serial, viaFlow } from './owner-sign.mjs';
 import { noteOf } from './site-return.mjs';
+import { overName, overNote } from './client-bounds.mjs';
 import { changesPage } from './site-legal-offer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -118,6 +119,8 @@ const flow = async (args) => {
  * second press after the first finds them signed: done, not twice. */
 export function approveSiteDocs(file, { typed, by, shown }) {
   return serial(async () => {
+    const long = overName(by) ?? overName(typed, 'the word typed');
+    if (long) return { ...no('too-long'), message: long };
     const v = siteDocsView(file);
     if (v.docs.every((d) => d.state === 'approved')) return { ok: true };
     if (!v.canApprove) return no('not-ready');
@@ -136,6 +139,8 @@ export function askDocChange(file, artifact, { note, by, shown }) {
     const doc = siteDocsView(file).docs.find((d) => d.artifact === artifact);
     const said = noteOf(note);
     if (!said) return no('no-note');
+    const long = overNote(said) ?? overName(by);
+    if (long) return { ...no('too-long'), message: long };
     if (doc?.state === 'change-asked' && doc.note === said) {
       return { ok: true };
     }

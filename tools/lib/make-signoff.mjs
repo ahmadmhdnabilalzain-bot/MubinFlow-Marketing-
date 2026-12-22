@@ -62,6 +62,8 @@ function cardFaults(fileName, order, artifact) {
 /** `signoff <order> <artifact> --typed <word> [--by name]`: the
  * client's approval, by the typed confirming word alone. */
 export async function signoffCommand(fileName, artifact, opts, deps) {
+  const long = overName(opts.by);
+  if (long) return refuse([`signoff-long: ${long}`]);
   // `--change "<note>"`: the client asks for a change instead
   if (opts.change !== undefined) {
     return returnSiteDoc(fileName, artifact, opts, deps);

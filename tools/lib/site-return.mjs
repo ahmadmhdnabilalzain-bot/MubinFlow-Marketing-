@@ -11,6 +11,7 @@ import {
 } from './make-util.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { uaeToday } from './uae-today.mjs';
+import { overName, overNote } from './client-bounds.mjs';
 
 export const CHANGEABLE = ['website-brief', 'arabic-brand-sheet',
   'website-copy'];
@@ -48,6 +49,8 @@ export async function returnSiteDoc(fileName, artifact, opts, deps) {
   if (!note || opts.change === true) {
     return refuse(['signoff-change: say what should change']);
   }
+  const long = overNote(note) ?? overName(who);
+  if (long) return refuse([`signoff-long: ${long}`]);
   const w = await openMakeHost(fileName, order);
   try {
     const version = mark.version ?? 1;

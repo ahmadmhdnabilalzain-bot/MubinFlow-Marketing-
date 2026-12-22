@@ -2,6 +2,7 @@
 // written from (W-SITE-DOCS), read from the order's signed documents
 // only: the signed intake, the signed client brief, the suite record and
 // the picked concept. Nothing here is guessed; what is absent stays so.
+import { overLong } from './client-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { conceptOf } from './concept-of.mjs';
@@ -158,5 +159,8 @@ export function factsProblems(f) {
   if (!f.concept) out.push('site-facts: no picked concept');
   if (f.stocked && f.live.length === 0) out.push('site-facts: no live product');
   if (!f.action) out.push('site-facts: the brief holds no action');
+  // the client's legal text has its own, higher bound
+  const { legal: _own, ...said } = f;
+  out.push(...overLong(said, 'site-facts'));
   return out;
 }
