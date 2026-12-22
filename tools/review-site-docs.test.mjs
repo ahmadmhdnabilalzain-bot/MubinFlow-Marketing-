@@ -58,6 +58,7 @@ test('an Arabic gate rewrite keeps the page whole', async () => {
   const seen = [];
   const { document } = await websiteCopy(ORDER, FACTS,
     ctxOf(tmp(), rewriting(seen)));
+  assert.equal(document.envelope.handOff[0]?.to, 'web-developer');
   const ar = document.body.pages[1].arabic;
   assert.ok(ar.startsWith('# عنوان\n\n'));
   assert.match(ar, /\n\n## قسم\n\n/);

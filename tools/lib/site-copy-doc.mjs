@@ -259,13 +259,12 @@ export async function websiteCopy(order, given, seats) {
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
-  const envelope = envelopeOf('website-copy', order,
+  const handOff = [{ to: 'web-developer', by: today(), next: 'Build each page '
+    + 'and the first screen from these words, unchanged, both languages.' }];
+  return { document: { envelope: { ...envelopeOf('website-copy', order,
     [...f.pages
       .filter((p) => missingLegal(f, p))
       .map((p) => openItem(legalItem(p))), ...f.pages
       .filter((p) => englishOnly(f, p))
-      .map((p) => openItem(arabicItem(p)))], f.versions);
-  return { document: { envelope: { ...envelope, handOff: [{ to:
-    'web-developer', next: 'Build the pages and the first screen from this '
-    + 'copy, both languages, Arabic mirrored.' }] }, body } };
+      .map((p) => openItem(arabicItem(p)))], f.versions), handOff }, body } };
 }

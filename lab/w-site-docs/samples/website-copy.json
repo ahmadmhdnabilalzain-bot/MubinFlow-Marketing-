@@ -36,13 +36,14 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T05:00:14.983+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T05:06:32.486+04:00 through the signoff command"
     },
     "openItems": [],
     "handOff": [
       {
         "to": "web-developer",
-        "next": "Build the pages and the first screen from this copy, both languages, Arabic mirrored."
+        "next": "Build each page and the first screen from these words, unchanged, both languages.",
+        "by": "2026-12-22"
       }
     ],
     "ledger": []
