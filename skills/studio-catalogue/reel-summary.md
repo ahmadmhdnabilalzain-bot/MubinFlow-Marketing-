@@ -132,9 +132,9 @@ component takes are refused.
   into a circle and back.
 
 ### data-race
-- data-bar-race: A ranking that changes over steps: up to 12 rows grow and
-  overtake one another on a single fixed scale, each row in its own slot (no
-  two bars overlap), the step title above. Needs: values, labels, stepLabels.
+- data-bar-race: A ranking that changes over steps: rows grow and overtake
+  one another on a single fixed scale, each row in its own slot (no two bars
+  overlap), the step title above. Needs: values, labels, stepLabels.
 
 ### text-warp
 - text-warp: A hero line bent along an arc, a travelling wave, a flag pinned

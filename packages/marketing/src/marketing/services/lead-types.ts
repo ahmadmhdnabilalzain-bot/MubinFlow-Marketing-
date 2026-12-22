@@ -23,8 +23,8 @@ export const MarketingLeadRecord = z.object({
   email: z.string().email().optional(),
   phone: z.string().regex(/^\+?[0-9 ()-]{7,20}$/).optional(),
   handle: z.string().min(1).max(100).optional(),
-  /** The words the person wrote, kept short for the reader. */
-  note: z.string().max(500),
+  /** The words the person wrote, whole. */
+  note: z.string(),
   interest: z.string().min(1).max(200).optional(),
   consent: z.object({
     basis: z.enum(MARKETING_LEAD_CONSENT_BASES),

@@ -16,8 +16,6 @@ describe("seo-change-set", () => {
       undefined, "body.scopeAndPurpose.appliedBy"],
     ["a missing site", "body.scopeAndPurpose.site", undefined,
       "body.scopeAndPurpose.site"],
-    ["four samples instead of five", "body.templateRules.samples",
-      ["a", "b", "c", "d"], "body.templateRules.samples"],
     ["a rollback decider who is not an owner",
       "body.checksAndRollback.rollbackDecidedBy", "boss",
       "body.checksAndRollback.rollbackDecidedBy"],
@@ -46,5 +44,11 @@ describe("seo-change-set", () => {
       "body.redirects.0.newUrl"],
   ])("rejects %s, at its path", (_n, p, value, want) => {
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["four samples instead of five", "body.templateRules.samples",
+      ["a", "b", "c", "d"], "body.templateRules.samples"],
+  ])("takes %s: no limit (4za)", (_n, p, value, want) => {
+    expect(path(p, value)).toBe("");
   });
 });

@@ -13,7 +13,7 @@ import { RUNPOD_PRICES } from "./matte-prices";
 import { estimateRunpod, type Transfer } from "./matte-runpod";
 import type { MatteJob } from "./matte-types";
 import { callContext } from "./route-context";
-import { routeGuard, withinCap } from "./route-guard";
+import { routeGuard } from "./route-guard";
 import type { GeneratingMediaOptions } from "./types";
 
 export type MatteRoute = { endpointId?: string; transfer?: Transfer;
@@ -38,13 +38,11 @@ export function matteTools(o: GeneratingMediaOptions, m: MatteRoute = {}) {
   };
   return {
     plan,
-    async cut(client: string, job: MatteJob, maxCost?: number) {
+    async cut(client: string, job: MatteJob) {
       const p = plan(job);
       if (!p.ok) return p;
       let key = "";
       if (p.where === "runpod") {
-        const over = withinCap(p.estimate, maxCost);
-        if (over) return over;
         const g = await routeGuard(o, client, "runpod", RUNPOD_PRICES);
         if (!g.ok) return g;
         key = g.key;

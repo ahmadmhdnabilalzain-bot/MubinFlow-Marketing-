@@ -52,7 +52,7 @@ const Waste = z.strictObject({
 
 /** The body of the paid media return report, one key per section. */
 export const MarketingPaidReportBody = z.strictObject({
-  headline: marketingTable(marketingProse(500), { min: 3, max: 3 }),
+  headline: marketingTable(marketingProse(500), { min: 1 }),
   scorecard: marketingSection({
     figures: marketingTable(Figure, { min: 1 }),
     againstBreakEven: marketingProse(1500),

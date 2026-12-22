@@ -22,8 +22,9 @@ export type StudyResult<R> =
   | { ok: true; handles: string[]; report: R }
   | { ok: false; code: "no-form" | "no-handle"; message: string };
 
-/** The most competitors one order's study reads. */
-export const MAX_RIVALS = 5;
+/** A loop guard on one study's reads, well above the five leaders of
+ * 4ax; those past it are listed as not read (4za). */
+export const MAX_RIVALS = 50;
 const HANDLE = /^[a-z0-9._]{1,30}$/;
 const NOT_PAGES = new Set(["p", "reel", "reels", "tv", "stories",
   "explore", "accounts", "direct", "tags", "locations"]);
@@ -50,7 +51,7 @@ async function readOne<A>(ports: { read: StudyPorts<A, unknown>["read"] },
 }
 
 /** The rivals to read: clean, once each, never the client's own page,
- * and no more than `MAX_RIVALS`. A rival that is no handle is dropped
+ * up to `MAX_RIVALS`. A rival that is no handle is dropped
  * from the read and listed unreadable in the report. */
 function rivalsOf(own: string, rivals: string[]) {
   const seen = new Set([own]);
@@ -63,7 +64,11 @@ function rivalsOf(own: string, rivals: string[]) {
     if (seen.has(h)) continue;
     seen.add(h); ok.push(h);
   }
-  return { ok: ok.slice(0, MAX_RIVALS), bad };
+  for (const handle of ok.splice(MAX_RIVALS)) {
+    bad.push({ handle, role: "rival",
+      unreadable: `not read: over ${MAX_RIVALS} rivals on one study` });
+  }
+  return { ok, bad };
 }
 
 /** Study an order: the client's page from its form, then the rivals. */

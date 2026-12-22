@@ -1,10 +1,10 @@
-// A budget for each client and day (Gulf date), in millionths of a US
-// dollar. A run reserves its ceiling before it starts; a run that
-// would pass the budget does not start and waits for the operator.
+// Spend for each client and day (Gulf date), in millionths of a US
+// dollar. A run reserves what it expects to cost before it starts. The
+// budget is the expected figure, never a stop (owner rule 4ys): a run
+// that passes it still starts, and the health page reports the overrun.
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 
-/** The budget used for a client with none of its own: a setting with
- * its basis written beside it, not a vendor's figure. */
+/** The expected daily spend for a client with none of its own. */
 export const DEFAULT_DAILY_MICROS = 20_000_000;
 
 export async function setBudget(db: SqlRunner, client: string,
@@ -14,23 +14,22 @@ export async function setBudget(db: SqlRunner, client: string,
   [client, micros]);
 }
 
-/** Reserves `ceiling` for the day; false when it would pass the
- * budget (nothing is taken then). */
+/** Reserves `ceiling` for the day, always. False says the day now
+ * passes the expected figure, which is a flag and not a refusal. */
 export async function reserveBudget(db: SqlRunner, client: string,
   day: string, ceiling: number, fallback = DEFAULT_DAILY_MICROS):
 Promise<boolean> {
-  // One statement, no lock: the row for the day is created or raised
-  // only when the new total stays inside the cap; two runs asking at
-  // once meet on the row, and the second sees the first's total.
+  // One statement, no lock: two runs asking at once meet on the row,
+  // and the second sees the first's total.
   const cap = "coalesce((select daily_micros from client_budgets "
     + "where client = $1), $4::bigint)";
   const r = await db.query("insert into budget_spend (client, day, "
-    + "reserved, spent) select $1, $2, $3::bigint, 0 where $3::bigint <= "
-    + `${cap} on conflict (client, day) do update set reserved = `
-    + "budget_spend.reserved + $3::bigint where budget_spend.reserved + "
-    + `budget_spend.spent + $3::bigint <= ${cap} returning client`,
+    + "reserved, spent) values ($1, $2, $3::bigint, 0) on conflict "
+    + "(client, day) do update set reserved = budget_spend.reserved "
+    + "+ $3::bigint returning budget_spend.reserved + "
+    + `budget_spend.spent <= ${cap} as within`,
   [client, day, ceiling, fallback]);
-  return r.rows.length === 1;
+  return r.rows[0]?.within === true;
 }
 
 /** Settles a run: the ceiling is let go, the real cost is spent. */

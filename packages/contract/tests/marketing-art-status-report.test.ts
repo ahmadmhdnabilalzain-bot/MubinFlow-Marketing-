@@ -24,8 +24,6 @@ describe("status-report", () => {
       "Copywriter"],
     ["a cause outside the playbook", "body.redAndAmberItems.0.cause",
       "bad luck"],
-    ["two milestones", "body.progress.milestones",
-      [{ name: "a", date: "2027-03-02" }, { name: "b", date: "2027-03-03" }]],
     ["an impact that is words", "body.redAndAmberItems.0.impactDays",
       "two days"],
     ["an escalation level of 4", "body.redAndAmberItems.0.escalationLevel",
@@ -39,5 +37,11 @@ describe("status-report", () => {
     const want = p === "body.progress.capacityAbove90"
       ? `${p}.0.percent` : p;
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["two milestones", "body.progress.milestones",
+      [{ name: "a", date: "2027-03-02" }, { name: "b", date: "2027-03-03" }]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });

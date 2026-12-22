@@ -4,6 +4,7 @@
 // log fields; S35 TDRA FAQs: SMS window 07:00 to 21:00 Gulf time,
 // unsubscribe), skills/compliance/data-protection.md (PDPL), retrieved
 // 6 Dec 2026.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
@@ -23,10 +24,10 @@ const Input = z.strictObject({
     "event-scan", "unknown"]),
   /** Who, when, the wording shown, and where it was given. */
   record: z.strictObject({
-    identity: z.string().min(1).max(200).optional(),
+    identity: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
     capturedOn: marketingPreflightDate.optional(),
-    wording: z.string().min(1).max(1000).optional(),
-    source: z.string().min(1).max(200).optional(),
+    wording: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
+    source: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
   }).optional(),
   withdrawnRemoved: z.boolean().optional(),
   unsubscribeInPiece: z.boolean().optional(),

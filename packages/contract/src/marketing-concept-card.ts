@@ -66,9 +66,10 @@ export const MarketingConceptCard = z.strictObject({
 });
 export type MarketingConceptCard = z.infer<typeof MarketingConceptCard>;
 
-/** What a writer returns: exactly four cards. */
+/** What a writer returns: asked for four cards. */
 export const MarketingConceptCards = z.strictObject({
   cards: z.array(MarketingConceptCard.omit({ id: true, lens: true }))
-    .length(MARKETING_CARDS_PER_WRITER),
+    // bound: id: a card id carries one digit
+    .min(1).max(9),
 });
 export type MarketingConceptCards = z.infer<typeof MarketingConceptCards>;

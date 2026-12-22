@@ -64,8 +64,8 @@ const Body = z.strictObject({
     published: MarketingCount,
     planned: MarketingCount,
     misses: marketingTable(Miss),
-    topThree: marketingTable(Post, { min: 3, max: 3 }),
-    bottomThree: marketingTable(Post, { min: 3, max: 3 }),
+    topThree: marketingTable(Post, { min: 1 }),
+    bottomThree: marketingTable(Post, { min: 1 }),
     community: marketingSection({
       volume: MarketingCount,
       answeredInWindow: MarketingMeasure,
@@ -80,7 +80,7 @@ const Body = z.strictObject({
     notes: z.array(text(1, 300)),
   }),
   conversionPath: marketingTable(PathRow, { min: 1 }),
-  findings: marketingTable(Finding, { min: 2, max: 4 }),
+  findings: marketingTable(Finding, { min: 1 }),
   changesForNextWeek: marketingTable(Change, { min: 1 }),
 });
 

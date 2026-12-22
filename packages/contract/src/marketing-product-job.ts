@@ -11,6 +11,8 @@ import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
 import { marketingClientBoth, marketingClientLine }
   from "./marketing-client-arabic";
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_PATH_CHARS, boundedText }
+  from "./marketing-bounds";
 
 /** The rounds of change every order includes, and no more (LEDGER
  * 4qr). A number, never free text; the flow writes it on the job and
@@ -64,7 +66,7 @@ export function marketingJobNumberParse(shown: string):
  * ours files one for an order step (LEDGER 4qp). */
 export const MarketingJobBy = z.strictObject({
   kind: z.enum(["agent", "system", "person", "client"]),
-  id: text(1, 80),
+  id: boundedText(1, 80, "id"),
 });
 export type MarketingJobBy = z.infer<typeof MarketingJobBy>;
 
@@ -129,7 +131,7 @@ export const MarketingJobEvent = z.strictObject({
   kind: MarketingJobEventKind,
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/).optional(),
   /** What it is about: a point, a version, a record. */
-  ref: text(1, 120).optional(),
+  ref: boundedText(1, 120, "id").optional(),
   what: text(1, 300),
 });
 export type MarketingJobEvent = z.infer<typeof MarketingJobEvent>;
@@ -165,24 +167,25 @@ export const MarketingStepRecord = z.strictObject({
   artifact: Step,
   role: text(1, 80),
   kind: z.enum(["make", "review", "sign-off"]),
-  model: text(1, 80),
+  model: boundedText(1, 80, "id"),
   /** The version of the order file the agent read (LEDGER 4kh). */
   orderFileVersion: z.number().int().min(1),
   round: z.number().int().min(1),
   started: Timestamp,
   finished: Timestamp.optional(),
-  files: z.array(text(1, 200)).max(100),
+  files: z.array(boundedText(1, MARKETING_PATH_CHARS, "path"))
+    .max(MARKETING_RUNAWAY_ITEMS),
   verdict: z.enum(["approved", "changes-asked", "rejected"]).optional(),
   costUsd: z.number().min(0),
   findings: z.number().int().min(0),
-  points: z.array(MarketingStepPoint).max(200),
+  points: z.array(MarketingStepPoint).max(MARKETING_RUNAWAY_ITEMS),
   returns: z.number().int().min(0),
   /** The agent seat that decided (LEDGER 4rd): never a person. */
   decidedBy: MarketingAgentId.nullable(),
   done: z.boolean(),
   /** The business read the agent worked from (LEDGER 4jz). */
   businessRead: z.strictObject({
-    file: text(1, 200),
+    file: boundedText(1, MARKETING_PATH_CHARS, "path"),
     version: z.number().int().min(1),
     writtenBy: text(1, 80),
     signedBy: text(1, 80),
@@ -194,20 +197,21 @@ export const MarketingStepRecord = z.strictObject({
   /** The media-review file behind a creative judgement (LEDGER 4kc). */
   judgement: z.enum(["route", "picture", "render", "film", "sound",
     "web"]).optional(),
-  reviewFile: text(1, 200).optional(),
+  reviewFile: boundedText(1, MARKETING_PATH_CHARS, "path").optional(),
   /** Every review file of a step in order, the last is `reviewFile`
    * (am-17). */
-  reviewFiles: z.array(text(1, 200)).max(10).optional(),
+  reviewFiles: z.array(boundedText(1, MARKETING_PATH_CHARS, "path"))
+    .max(MARKETING_RUNAWAY_ITEMS).optional(),
   /** Patch rounds, and the flag once there are more than two (4it). */
   patches: z.array(z.strictObject({ round: z.number().int().min(1),
-    what: text(1, 300) })).max(20).optional(),
+    what: text(1, 300) })).max(MARKETING_RUNAWAY_ITEMS).optional(),
   patchFlagged: z.boolean().optional(),
   /** Questions sent to the owner, and those refused as a copy or
    * design choice (LEDGER 4ik). */
   ownerQuestions: z.array(z.strictObject({ text: text(1, 300),
-    kind: text(1, 40) })).max(20).optional(),
+    kind: boundedText(1, 40, "id") })).max(MARKETING_RUNAWAY_ITEMS).optional(),
   flaggedQuestions: z.array(z.strictObject({ text: text(1, 300),
-    kind: text(1, 40) })).max(20).optional(),
+    kind: boundedText(1, 40, "id") })).max(MARKETING_RUNAWAY_ITEMS).optional(),
 }).superRefine((r, ctx) => {
   const blocking = r.points.some((p) => p.kind === "blocking"
     && p.status !== "closed");
@@ -232,7 +236,7 @@ export const MarketingOrderFile = z.strictObject({
   jobNumber: MarketingJobNumber,
   version: z.number().int().min(1),
   sections: z.record(z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
-    z.array(text(1, 200)).max(200)),
+    z.array(text(1, 200)).max(MARKETING_RUNAWAY_ITEMS)),
   at: Timestamp,
   by: MarketingJobBy,
 });
@@ -276,6 +280,7 @@ export const MARKETING_JOB_COLLECTIONS = [
   "cost-entry", "step-record", "job-review", "job-test",
   "job-hosting", "job-adjustment", "job-approval", "job-live-check",
   "job-site-bar", "job-grant", "job-dns-change", "job-floor",
+  "job-host-access", "job-launch-domain",
   "adjust-chat", "scene-chat", "guide-task", "job-request-routing",
   "concept-chat",
   "concept-adjustment",

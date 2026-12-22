@@ -1,6 +1,8 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
+import { tooLong } from "@payroll/marketing-client-api/limits";
+
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
 import { startServiceOrder } from "./service-hooks";
@@ -68,6 +70,10 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
 /** Runs one act of the chat and says how it went. */
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
+  if ("text" in a && tooLong(a.text, "chat")) {
+    return { ok: false, code: "too-long",
+      message: "shorten the words and send them again" };
+  }
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
   if (a.kind !== "hand-over") return { ok: true };

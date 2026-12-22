@@ -4,12 +4,13 @@ import { marketingProse, marketingTable } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { marketingAlternatives } from "./marketing-alternatives";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import { boundedText } from "./marketing-bounds";
 
 const Shot = z.strictObject({
   shot: text(1, 40),
   work: marketingProse(400),
-  beforeRef: text(1, 160),
-  afterRef: text(1, 160),
+  beforeRef: boundedText(1, 160, "id"),
+  afterRef: boundedText(1, 160, "id"),
 });
 
 /** The body of a composite pass, one key per template section. */

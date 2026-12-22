@@ -427,12 +427,16 @@ describe("platform_read", () => {
     ["a 41-character platform",
       { ...good, platform: "a".repeat(41) }, "platform"],
     ["an empty about", { ...good, about: "" }, "about"],
-    ["a 201-character about",
-      { ...good, about: "a".repeat(201) }, "about"],
     ["a non-text param", { ...good, params: { n: 5 } }, "params.n"],
     ["an extra key", { ...good, agent: "copywriter" }, ""],
   ])("rejects %s", (_n, v, p) => {
     expect(at(MarketingPlatformReadInput, v)).toBe(p);
+  });
+  it.each([
+    ["a long about",
+      { ...good, about: "a".repeat(900) }, "about"],
+  ])("takes %s: no limit (4za)", (_n, v, p) => {
+    expect(at(MarketingPlatformReadInput, v)).toBe("");
   });
   it("accepts a platform of 2 and of 40 characters", () => {
     expect(issues(MarketingPlatformReadInput, { ...good, platform: "ab" }))

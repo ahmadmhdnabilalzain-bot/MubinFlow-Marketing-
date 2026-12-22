@@ -61,9 +61,9 @@ describe("marketing-strategy", () => {
 
   describe("at most three objectives", () => {
     const list = rows("body.objectivesAndKpiTree.objectives");
-    it("rejects four, at the table", () => {
+    it("takes four, at the table (rule 4za)", () => {
       expect(path("body.objectivesAndKpiTree.objectives", cut(list, 4)))
-        .toBe("body.objectivesAndKpiTree.objectives");
+        .toBe("");
     });
     it("accepts three", () => {
       expect(path("body.objectivesAndKpiTree.objectives", cut(list, 3)))
@@ -73,20 +73,20 @@ describe("marketing-strategy", () => {
 
   describe("three to five actions", () => {
     const list = rows("body.pageOne.actions");
-    it.each([[0], [2], [6]])("rejects %i, at the table", (n) => {
-      expect(path("body.pageOne.actions", cut(list, n)))
+    it("rejects none, at the table", () => {
+      expect(path("body.pageOne.actions", []))
         .toBe("body.pageOne.actions");
     });
-    it.each([[3], [5]])("accepts %i", (n) => {
+    it.each([[2], [3], [5], [6]])("accepts %i", (n) => {
       expect(path("body.pageOne.actions", cut(list, n))).toBe("");
     });
   });
 
   describe("first five tests", () => {
     const list = rows("body.testAndLearnAgenda.firstFiveTests");
-    it("rejects six", () => {
+    it("takes six (rule 4za)", () => {
       expect(path("body.testAndLearnAgenda.firstFiveTests", cut(list, 6)))
-        .toBe("body.testAndLearnAgenda.firstFiveTests");
+        .toBe("");
     });
   });
 

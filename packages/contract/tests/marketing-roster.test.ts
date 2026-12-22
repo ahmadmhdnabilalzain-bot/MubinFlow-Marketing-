@@ -41,12 +41,16 @@ describe("generation-plan", () => {
   it.each([
     ["a kind outside the list", "body.assets.0.kind", "film"],
     ["an attempt count of three", "body.assets.0.attempts", 3],
-    ["fewer than three checks", "body.assets.0.accept", ["a", "b"]],
     ["an estimate that is a decimal", "body.assets.0.estimate", 1.5],
     ["an asset id with capitals", "body.assets.0.id", "Steam Plate"],
     ["no settings", "body.assets.0.settings", []],
   ])("rejects %s, at its path", (_n, p, v) => {
     expect(at(G, id, p, v)).toBe(p);
+  });
+  it.each([
+    ["fewer than three checks", "body.assets.0.accept", ["a", "b"]],
+  ])("takes %s: no limit (4za)", (_n, p, v) => {
+    expect(at(G, id, p, v)).toBe("");
   });
   it("rejects a total that is not the sum of the estimates", () => {
     const p = "body.total.total";

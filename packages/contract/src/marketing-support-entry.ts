@@ -22,7 +22,8 @@ export const MarketingSupportEntry = z.strictObject({
   client: MarketingClientId,
   signedIn: z.boolean(),
   topic: MarketingSupportTopic,
-  email: z.email().max(200),
+  // bound: standard: RFC 5321
+  email: z.email().max(254),
   /** The order it is about, when the sender named one. */
   order: text(1, 80).optional(),
   message: text(1, 2000),
@@ -82,7 +83,7 @@ export const MarketingOwnerDecision = z.strictObject({
   message: text(1, 2000),
   draft: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) }),
   /** The working days the client was told to wait for an answer. */
-  promisedDays: z.number().int().min(1).max(30),
+  promisedDays: z.number().int().min(1),
   at: Timestamp,
   state: z.enum(["open", "decided"]),
 });

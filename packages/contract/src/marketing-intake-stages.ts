@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { boundedData } from "./marketing-product-ids";
 
 /** Every service that has an order conversation: the one a client may
  * order, those listed as coming at sign-up, and the social and paid
@@ -101,14 +102,15 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
     optional: ["exports", "traffic", "maintainer", "licence"] },
 };
 
-const Lines = z.array(marketingData(200)).min(1).max(8);
+const Lines = z.array(marketingData(200)).min(1);
 const Pair = z.strictObject({ en: Lines, ar: Lines });
 const Source = z.union([marketingData(200),
+  // bound: path: a pack file and its heading
   z.array(marketingData(100)).length(2)]);
 
 /** One question of a set. */
 export const MarketingIntakeQuestion = z.strictObject({
-  id: marketingData(40),
+  id: boundedData(40, "id"),
   field: marketingData(40).optional(),
   records: z.enum(MARKETING_INTAKE_RECORDS).optional(),
   required: z.boolean(), askLast: z.boolean().optional(),
@@ -117,7 +119,7 @@ export const MarketingIntakeQuestion = z.strictObject({
   requiredFor: z.array(marketingData(40)).min(1).optional(),
   source: Source,
   choices: z.array(z.strictObject({ en: marketingData(120),
-    ar: marketingData(120) })).length(3).optional(),
+    ar: marketingData(120) })).min(2).optional(),
   en: Lines, ar: Lines,
 }).refine((q) => (q.field === undefined) !== (q.records === undefined),
   { message: "a question has a field or records, not both" });
@@ -132,12 +134,14 @@ export const MarketingIntakeSet = z.strictObject({
   stages: z.array(z.strictObject({
     id: z.enum(MARKETING_INTAKE_STAGES),
     title: z.strictObject({ en: marketingData(80), ar: marketingData(80) }),
-    questions: z.array(MarketingIntakeQuestion).min(1) })).length(5),
+    questions: z.array(MarketingIntakeQuestion).min(1) }))
+    // bound: rule 4pj: one entry for each of the five stages
+    .length(MARKETING_INTAKE_STAGES.length),
   guardrails: z.strictObject({
     /** Offered when the client names no reference sites. */
-    directions: z.array(z.strictObject({ id: marketingData(40),
-      en: Lines, ar: Lines })).length(3),
-    assetKinds: z.array(z.enum(MARKETING_INTAKE_ASSET_KINDS)).length(3),
+    directions: z.array(z.strictObject({ id: boundedData(40, "id"),
+      en: Lines, ar: Lines })).min(1),
+    assetKinds: z.array(z.enum(MARKETING_INTAKE_ASSET_KINDS)).min(1),
     /** What the client types to confirm the deliverable list. */
     confirmWords: z.array(marketingData(40)).min(1) }),
 });
@@ -152,7 +156,7 @@ export const MARKETING_HANDLE_PLATFORMS = ["instagram", "tiktok",
  * address the client typed, or an account handle on a platform. A
  * handle stays a handle and is never turned into a web address. */
 export const MarketingBenchmark = z.union([
-  z.strictObject({ url: marketingData(400), like: marketingData(300) }),
+  z.strictObject({ url: boundedData(400, "url"), like: marketingData(300) }),
   z.strictObject({ handle: z.string().regex(/^@[\w.]{1,60}$/),
     platform: z.enum(MARKETING_HANDLE_PLATFORMS),
     like: marketingData(300) }),
@@ -168,7 +172,7 @@ export type MarketingAssetsMissing = z.infer<typeof MarketingAssetsMissing>;
 /** The deliverable list the client confirms by typing the word: the
  * hash is of the lines, so a changed list is a different one. */
 export const MarketingDeliverables = z.strictObject({
-  list: z.array(marketingData(300)).min(1).max(30),
+  list: z.array(marketingData(300)).min(1),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   confirmedSha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   confirmedAt: Timestamp.optional() });

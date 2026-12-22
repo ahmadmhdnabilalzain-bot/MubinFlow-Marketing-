@@ -94,7 +94,7 @@ export const MarketingTargetWorking = z.strictObject({
   platform: MarketingPlatformId,
   formula: text(1, 600),
   inputs: z.array(z.strictObject({ name: text(1, 120), low: z.number(),
-    high: z.number(), source: text(1, 400) })).max(40),
+    high: z.number(), source: text(1, 400) })),
 });
 export type MarketingTargetWorking =
   z.infer<typeof MarketingTargetWorking>;
@@ -104,7 +104,7 @@ export const MarketingTierTargets = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
   rows: z.array(MarketingTargetRow),
   noBasisYet: z.array(MarketingTargetOpen),
-  workings: z.array(MarketingTargetWorking).max(20).optional(),
+  workings: z.array(MarketingTargetWorking).optional(),
 }).superRefine((t, ctx) => {
   const seen = new Set<string>();
   t.rows.forEach((r, i) => {
@@ -127,7 +127,7 @@ export const MarketingGrowthTargets = z.strictObject({
   period: MarketingPeriod,
   version: z.number().int().min(1),
   startsOn: IsoDate,
-  tiers: z.array(MarketingTierTargets).min(1).max(3),
+  tiers: z.array(MarketingTierTargets).min(1),
   chosen: z.enum(["lean", "standard", "ambitious"]).optional(),
   computedAt: Timestamp,
 }).superRefine((g, ctx) => {

@@ -10,6 +10,7 @@ import {
 } from "./marketing-policy";
 
 /** The id of one standing-release record: kebab-case. */
+// bound: id
 export const MarketingStandingReleaseRecordId = z.string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80);
 

@@ -14,6 +14,8 @@ import {
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
+import { boundedData } from "./marketing-product-ids";
+import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
@@ -51,7 +53,7 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp });
 
 /** A fact of the client's own site, from the survey. */
 export const MarketingSiteFinding = z.strictObject({
-  id: marketingData(40), fact: marketingData(400) });
+  id: boundedData(40, "id"), fact: marketingData(400) });
 export type MarketingSiteFinding = z.infer<typeof MarketingSiteFinding>;
 
 /** What the survey of the client's own site gave, kept short. */
@@ -63,7 +65,7 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
     byKind: z.array(z.strictObject({ kind: marketingData(20),
       of: z.number().int().min(0), read: z.number().int().min(0) })),
     homeTitle: marketingData(300, 0), homeWords: z.number().int().min(0),
-    homeHeadings: z.array(marketingData(200)).max(12),
+    homeHeadings: z.array(marketingData(200)),
     linkedAccounts: z.number().int().min(0),
     /** Whether the survey found a logo on the site (LEDGER 4lx): `yes`
      * on a strong hint (a logo in the header or navigation, or the
@@ -71,7 +73,7 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
      * `unknown` when it did not look or had only an og:image. */
     logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     /** The address of the logo found, the site copy for the brand. */
-    logoUrl: marketingData(400).optional(),
+    logoUrl: boundedData(400, "url").optional(),
     findings: z.array(MarketingSiteFinding) }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
@@ -86,15 +88,15 @@ export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */
 export const MarketingIntakeUpload = z.strictObject({
-  name: marketingData(120), ref: marketingData(200),
+  name: marketingData(120), ref: boundedData(200, "id"),
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */
 export const MarketingIntakeReview = z.strictObject({
-  enough: z.boolean(), gaps: z.array(marketingData(400)).max(3),
+  enough: z.boolean(), gaps: z.array(marketingData(400)),
   /** Nice to have, never blocking. */
-  later: z.array(marketingData(400)).max(20).default([]),
+  later: z.array(marketingData(400)).default([]),
   by: z.literal("account-manager"), briefVersion: z.number().int().min(0),
   scenario: MarketingIntakeScenario, at: Timestamp });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
@@ -109,7 +111,7 @@ export const MarketingIntakeChatState = z.strictObject({
   status: z.enum(["open", "confirmed", "handed-over"]),
   /** Set when the site fact is known: an address is `upgrade`. */
   scenario: MarketingIntakeScenario.nullable(),
-  turns: z.array(Turn).max(500),
+  turns: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS),
   floor: z.record(marketingData(40), At),
   /** Answers already known, put in `floor` before the client spoke and
    * still to be confirmed or corrected by the client: field -> where it
@@ -117,7 +119,7 @@ export const MarketingIntakeChatState = z.strictObject({
   prefilled: z.record(marketingData(40), z.enum(["sign-up",
     "site-study"])).optional(),
   /** Reference sites the client named, with what they like (4pj). */
-  benchmarks: z.array(MarketingBenchmark).max(5).default([]),
+  benchmarks: z.array(MarketingBenchmark).default([]),
   /** The style direction the client picked when it named no sites. */
   directionPicked: marketingData(40).optional(),
   /** Which assets the client lacks; absent until recorded. */
@@ -128,7 +130,7 @@ export const MarketingIntakeChatState = z.strictObject({
   brief: z.record(marketingData(60), marketingData(2000)),
   /** Rises each time the brief changes; a review is of one version. */
   briefVersion: z.number().int().min(0),
-  uploads: z.array(MarketingIntakeUpload).max(40),
+  uploads: z.array(MarketingIntakeUpload).max(MARKETING_RUNAWAY_ITEMS),
   /** Whether the client has a brand; absent until the agent records it. */
   brandSource: MarketingBrandSource.optional(),
   /** The business sector, asked first (LEDGER 4ph, 4pi): the client's
@@ -149,12 +151,12 @@ export const MarketingIntakeChatState = z.strictObject({
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),
   /** The file of the signed intake, once handed over. */
-  signedRef: marketingData(200).optional(),
+  signedRef: boundedData(200, "id").optional(),
   /** Each time the client changed the list after confirming: when,
    * why, and the signed intake file it superseded (kept, not deleted). */
   reopenings: z.array(z.strictObject({ at: Timestamp,
-    reason: marketingData(500), supersededRef: marketingData(200)
-      .optional() })).max(20).optional(),
+    reason: marketingData(500), supersededRef: boundedData(200, "id")
+      .optional() })).max(MARKETING_RUNAWAY_ITEMS).optional(),
   startedAt: Timestamp,
 });
 export type MarketingIntakeChatState =
@@ -185,7 +187,7 @@ export const MarketingSignedIntake = z.strictObject({
   signedAt: Timestamp,
   clientConfirmedAt: Timestamp,
   floor: z.record(marketingData(40), At),
-  benchmarks: z.array(MarketingBenchmark).max(5),
+  benchmarks: z.array(MarketingBenchmark),
   directionPicked: marketingData(40).optional(),
   assetsMissing: MarketingAssetsMissing,
   deliverables: MarketingDeliverables.extend({
@@ -203,7 +205,7 @@ export const MarketingSignedIntake = z.strictObject({
   noLogoConfirmedAt: Timestamp.optional(),
   websiteStudy: MarketingWebsiteStudy.nullable(),
   /** An upgrade's change list against the current site (LEDGER 4py b). */
-  changeList: z.array(MarketingChangeItem).max(200).optional(),
+  changeList: z.array(MarketingChangeItem).optional(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
   transcript: z.strictObject({
     turns: z.number().int().min(1),

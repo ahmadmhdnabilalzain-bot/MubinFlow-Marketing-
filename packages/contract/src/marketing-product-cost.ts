@@ -1,6 +1,6 @@
 // What the operator pays for a client, and what platforms spend.
 import { z } from "zod";
-import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingPeriod } from "./marketing-fields";
@@ -12,6 +12,7 @@ import {
   MarketingRate,
   MarketingUsdMicros,
 } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 type Ctx = z.RefinementCtx;
 const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
@@ -42,10 +43,10 @@ export const MarketingCostEntry = z.strictObject({
   /** Where an agent's run belongs: its task, agent, document and
    * version, so a cost can be summed by role, document and stage. */
   task: MarketingId.optional(),
-  agent: text(1, 60).optional(),
-  artifact: text(1, 60).optional(),
+  agent: boundedText(1, 60, "id").optional(),
+  artifact: boundedText(1, 60, "id").optional(),
   version: z.number().int().min(1).optional(),
-  provider: text(1, 60),
+  provider: boundedText(1, 60, "id"),
   source: z.strictObject({
     type: MarketingCostSource,
     id: MarketingId.optional(),

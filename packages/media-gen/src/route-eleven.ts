@@ -18,7 +18,7 @@ import { addRules, createDictionary, type Rule } from "./eleven-pron";
 import { ELEVEN_MORE_PRICES } from "./eleven-prices";
 import { ELEVEN_PRICES } from "./prices-eleven";
 import { priceOf } from "./prices";
-import { routeGuard, withinCap } from "./route-guard";
+import { routeGuard } from "./route-guard";
 import { callContext } from "./route-context";
 import { storeRouted } from "./route-store";
 import type { Failure, GeneratingMediaOptions } from "./types";
@@ -51,22 +51,18 @@ const minutes = (s: number) => Math.ceil(s / 60);
 /** The ElevenLabs tools, bound to the host's options. */
 export function elevenTools(o: GeneratingMediaOptions) {
   const run = async <T extends { ok: true }>(client: string, tool: string,
-    estimate: number, maxCost: number | undefined,
     call: (c: ReturnType<typeof callContext>) => Promise<T | Failure>) => {
     const g = await routeGuard(o, client, "elevenlabs", ELEVEN_PRICES);
     if (!g.ok) return g;
-    const over = withinCap(estimate, maxCost);
-    if (over) return over;
     const out = await call(callContext(o, client, g.key));
     return { g, out, tool };
   };
   return {
     /** Long text said in parts, with voice settings and dictionaries. */
-    async speak(client: string, a: LongArgs, maxCost?: number) {
+    async speak(client: string, a: LongArgs) {
       const probe = checkSpeak({ ...a, text: "x" });
       if (probe) return failed(probe);
-      const est = priceOf(ELEVEN_PRICES, a.model, a.text.length);
-      const r = await run(client, "speak", est, maxCost,
+      const r = await run(client, "speak",
         (c) => speakLong(c, a));
       if (!("out" in r)) return r;
       if (!r.out.ok) return failed(r.out);
@@ -89,12 +85,10 @@ export function elevenTools(o: GeneratingMediaOptions) {
       return d.ok ? marketingOk({ dictionary: d }) : failed(d);
     },
     /** Clean dialogue from a recording. */
-    async isolate(client: string, a: RecordingRef, maxCost?: number) {
+    async isolate(client: string, a: RecordingRef) {
       const rec = await recording(o.files, client, a);
       if (!rec.ok) return rec;
-      const est = priceOf(ELEVEN_MORE_PRICES, "voice_isolation",
-        minutes(a.seconds));
-      const r = await run(client, "isolate", est, maxCost,
+      const r = await run(client, "isolate",
         (c) => isolateVoice(c, rec));
       if (!("out" in r)) return r;
       if (!r.out.ok) return failed(r.out);
@@ -105,13 +99,10 @@ export function elevenTools(o: GeneratingMediaOptions) {
         units: `${minutes(a.seconds)} minutes` });
     },
     /** A recording said again in another voice. */
-    async change(client: string, a: RecordingRef, v: ChangeArgs,
-      maxCost?: number) {
+    async change(client: string, a: RecordingRef, v: ChangeArgs) {
       const rec = await recording(o.files, client, a);
       if (!rec.ok) return rec;
-      const est = priceOf(ELEVEN_MORE_PRICES, "voice_changer",
-        minutes(a.seconds));
-      const r = await run(client, "change", est, maxCost,
+      const r = await run(client, "change",
         (c) => changeVoice(c, rec, v));
       if (!("out" in r)) return r;
       if (!r.out.ok) return failed(r.out);
@@ -121,8 +112,7 @@ export function elevenTools(o: GeneratingMediaOptions) {
         readAt: ELEVEN_MORE_PRICES.readAt,
         units: `${minutes(a.seconds)} minutes` });
     },
-    dub: (client: string, a: DubJob, maxCost?: number) =>
-      dubbed(o, client, a, maxCost),
+    dub: (client: string, a: DubJob) => dubbed(o, client, a),
     /** What a dub of `languages` languages is estimated to cost. */
     dubEstimate,
   };
@@ -133,7 +123,7 @@ export type DubJob = RecordingRef & { languages: string[];
   keyterms?: string[]; cloningStrength?: number };
 
 async function dubbed(o: GeneratingMediaOptions, client: string,
-  a: DubJob, maxCost?: number) {
+  a: DubJob) {
   if (a.languages.length === 0) return bad("a dub names a language");
   const model = a.model ?? "dubbing_v2";
   const est = dubEstimate(model, a.seconds, a.languages.length);
@@ -141,8 +131,6 @@ async function dubbed(o: GeneratingMediaOptions, client: string,
   if (!rec.ok) return rec;
   const g = await routeGuard(o, client, "elevenlabs", ELEVEN_MORE_PRICES);
   if (!g.ok) return g;
-  const over = withinCap(est, maxCost);
-  if (over) return over;
   const c = callContext(o, client, g.key);
   const p = await createDub(c, { source: rec, seconds: a.seconds, model,
     ...(a.sourceLanguage ? { sourceLanguage: a.sourceLanguage } : {}),

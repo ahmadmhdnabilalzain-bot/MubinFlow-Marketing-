@@ -1,0 +1,64 @@
+Client launch screens, live run. Stand-in Cloudflare; no account,
+deploy, mail or paid call. The build and its quality verdict are
+seeded; hosting, access, approval and removal are done on the page.
+Command, in apps/web:
+  node --import tsx scripts/launch-screens-run.ts <this folder>
+
+1 hosting named: domain beforeApproval; access not held
+access answer: scope-too-narrow
+2 refused token: domain beforeApproval; access not held
+access answer: saved
+3 access given: domain beforeApproval; access held
+4 approved: domain preparing; access held
+tick: site-staging -> staging: https://mf-staging-c-0012-j001.pages.dev
+tick: site-live -> site launch: the domain www.demo.example does not point at 
+    the site yet
+order file: hostAccess ["ref","accountId"]
+calls on the client's account: 4
+5 first launch run: domain waiting; access held
+tick: site-live -> site launch: https://mf-c-0012-j001-form.team.workers.dev/a
+    pi/forms/contact is not ready: schedule (the hourly run has not happened)
+6 record seen, not yet live: domain seen; access held
+tick: site-live -> site launch: https://mf-c-0012-j001-form.team.workers.dev/a
+    pi/forms/contact is not ready: schedule (the hourly run has not happened)
+7 after the next run: domain seen; access held
+tick: site-live -> live: https://www.demo.example
+8 after the hourly job: domain live; access held
+another client opens the page: status 200, access card 0, domain named false
+9 access removed: domain live; access not held
+tick: order stands at done
+order file keeps hostAccess: false
+1-ask-en-390.jpg: sideways scroll 0px
+1-ask-en-1440.jpg: sideways scroll 0px
+1-ask-ar-390.jpg: sideways scroll 0px
+1-ask-ar-1440.jpg: sideways scroll 0px
+2-missing-right-en-390.jpg: sideways scroll 0px
+2-missing-right-en-1440.jpg: sideways scroll 0px
+2-missing-right-ar-390.jpg: sideways scroll 0px
+2-missing-right-ar-1440.jpg: sideways scroll 0px
+3-held-en-390.jpg: sideways scroll 0px
+3-held-en-1440.jpg: sideways scroll 0px
+3-held-ar-390.jpg: sideways scroll 0px
+3-held-ar-1440.jpg: sideways scroll 0px
+4-waiting-en-390.jpg: sideways scroll 0px
+4-waiting-en-1440.jpg: sideways scroll 0px
+4-waiting-ar-390.jpg: sideways scroll 0px
+4-waiting-ar-1440.jpg: sideways scroll 0px
+5-seen-en-390.jpg: sideways scroll 0px
+5-seen-en-1440.jpg: sideways scroll 0px
+5-seen-ar-390.jpg: sideways scroll 0px
+5-seen-ar-1440.jpg: sideways scroll 0px
+6-live-en-390.jpg: sideways scroll 0px
+6-live-en-1440.jpg: sideways scroll 0px
+6-live-ar-390.jpg: sideways scroll 0px
+6-live-ar-1440.jpg: sideways scroll 0px
+7-removed-en-390.jpg: sideways scroll 0px
+7-removed-en-1440.jpg: sideways scroll 0px
+7-removed-ar-390.jpg: sideways scroll 0px
+7-removed-ar-1440.jpg: sideways scroll 0px
+live address: https://www.demo.example; mail sent: 0
+token in any page or response: false
+token in the order file: false
+token in the store on disk: false
+token in the process log: false
+token in team notices: false

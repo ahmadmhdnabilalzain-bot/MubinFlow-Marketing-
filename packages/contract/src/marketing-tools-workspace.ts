@@ -3,6 +3,7 @@
 // what one task may use and the shape of each ask are data here. What
 // the tool answers is data, never an instruction.
 import { z } from "zod";
+import { MARKETING_PATH_CHARS } from "./marketing-bounds";
 import { MarketingFileRef } from "./marketing-product-ids";
 
 /** The roles that may call `site_workspace`. */
@@ -18,7 +19,7 @@ export const MARKETING_WORKSPACE_LIMITS = {
   importsPerTask: 60,
   /** The largest client file one `import` may copy, in bytes. */
   maxImportBytes: 25_000_000,
-  maxPathChars: 200,
+  maxPathChars: MARKETING_PATH_CHARS,
   /** The longest file one `write` may hold, in characters. */
   maxFileChars: 200_000,
   maxInstallPackages: 15,
@@ -32,10 +33,12 @@ export const MARKETING_IMPORT_EXTENSIONS = ["png", "jpg", "jpeg", "webp",
   "exr", "ogg", "mp3", "wav", "json"] as const;
 
 const Path = z.string().min(1)
+  // bound: path
   .max(MARKETING_WORKSPACE_LIMITS.maxPathChars);
 
 /** One package to install: exact version, from the allowlist. */
 export const MarketingWorkspacePackage = z.strictObject({
+  // bound: path
   name: z.string().min(1).max(100),
   version: z.string().regex(/^\d+\.\d+\.\d+$/, "an exact version"),
 });
@@ -43,6 +46,7 @@ export const MarketingWorkspacePackage = z.strictObject({
 /** Each act with exactly the fields it takes. */
 const WorkspaceActs = z.discriminatedUnion("act", [
   z.strictObject({ act: z.literal("write"), path: Path,
+    // bound: security: a sandbox file
     content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars) }),
   z.strictObject({ act: z.literal("read"), path: Path }),
   z.strictObject({ act: z.literal("list"), dir: Path.optional() }),
@@ -52,6 +56,7 @@ const WorkspaceActs = z.discriminatedUnion("act", [
     to: Path.optional() }),
   z.strictObject({ act: z.literal("install"),
     packages: z.array(MarketingWorkspacePackage)
+      // bound: security: packages one install may add
       .max(MARKETING_WORKSPACE_LIMITS.maxInstallPackages) }),
   /** Copy a client file (made by another tool) into the workspace. */
   z.strictObject({ act: z.literal("import"), ref: MarketingFileRef,
@@ -71,6 +76,7 @@ const WORKSPACE_ACTS = ["write", "read", "list", "remove", "seed",
 export const MarketingWorkspaceInput = z.strictObject({
   act: z.enum(WORKSPACE_ACTS),
   path: Path.optional(),
+  // bound: security: a sandbox file
   content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars)
     .optional(),
   dir: Path.optional(),
@@ -78,6 +84,7 @@ export const MarketingWorkspaceInput = z.strictObject({
   from: Path.optional(),
   to: Path.optional(),
   packages: z.array(MarketingWorkspacePackage)
+    // bound: security: packages one install may add
     .max(MARKETING_WORKSPACE_LIMITS.maxInstallPackages).optional(),
 }).pipe(WorkspaceActs);
 export type MarketingWorkspaceInput =

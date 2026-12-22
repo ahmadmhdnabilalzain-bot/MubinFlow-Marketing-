@@ -65,9 +65,7 @@ export type MarketingJudgeLoopDeps = {
   remake: (i: { round: number; reasons: string[] }) => Promise<boolean>;
 };
 
-const LINE = 140;
-const MAX_LINES = 10;
-const cut = (s: string) => s.replace(/\s+/g, " ").trim().slice(0, LINE);
+const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** Every reason the judge gave, most important first: each aspect that
  * fell short (ours and the floor), the picture-fit failures, each
@@ -98,7 +96,7 @@ export function marketingBackReasons(v: MarketingLoopVerdict,
     ...(v.guidelines ?? []).filter((g) => !g.met).map((g) =>
       `guideline ${g.id} not met${g.note ? `: ${g.note}` : ""}`),
     ...(v.reskin ?? []).map((r) => `re-skin of ${r.url}: ${r.reason}`),
-    ...own, ...cd.map((n) => `creative director: ${n}`)].map(cut);
+    ...own, ...cd.map((n) => `creative director: ${n}`)].map(oneLine);
   return out.length === 0 && !marketingVerdictPasses(v, fit)
     ? ["the judge did not pass it and named no reason"] : out;
 }
@@ -113,11 +111,8 @@ export const marketingVerdictPasses = (v: MarketingLoopVerdict,
  * reasons quoted as the reviewers' words are (orchestrator-todo). */
 export function marketingBackTodo(s: MarketingStep, reasons: string[]):
   string {
-  const shown = reasons.slice(0, MAX_LINES);
-  const more = reasons.length - shown.length;
-  const notes = more > 0 ? [...shown, `and ${more} more`] : shown;
   return marketingTodoOf({ ...s, kind: "submit" }, [], { status:
-    "changes-requested", by: [], notes }, "");
+    "changes-requested", by: [], notes: reasons }, "");
 }
 
 async function judgeRound(deps: MarketingJudgeLoopDeps, round: number):

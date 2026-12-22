@@ -13,7 +13,6 @@ describe("client-report", () => {
   });
 
   it.each([
-    ["one reason, not two", "body.executiveSummary.reasons", ["only one"]],
     ["a status outside the list",
       "body.resultsAgainstGoal.kpis.0.status", "late"],
     ["a goal with no date", "body.resultsAgainstGoal.kpis.0.goal.date",
@@ -35,6 +34,11 @@ describe("client-report", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
+  it.each([
+    ["one reason, not two", "body.executiveSummary.reasons", ["only one"]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
+  });
 
   it("rejects a review by a non-reviewer, at its path", () => {
     const review = { by: "copywriter", verdict: "agree",
@@ -45,11 +49,11 @@ describe("client-report", () => {
 
   describe("two or three insights", () => {
     const list = good.body.theStoryOfTheMonth as any[];
-    it("rejects one and four, at the table", () => {
+    it("takes one and four, at the table (rule 4za)", () => {
       expect(path("body.theStoryOfTheMonth", list.slice(0, 1)))
-        .toBe("body.theStoryOfTheMonth");
+        .toBe("");
       expect(path("body.theStoryOfTheMonth", [...list, list[0]]))
-        .toBe("body.theStoryOfTheMonth");
+        .toBe("");
     });
     it("accepts two", () => {
       expect(path("body.theStoryOfTheMonth", list.slice(0, 2))).toBe("");

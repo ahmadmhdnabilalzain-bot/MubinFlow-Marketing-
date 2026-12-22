@@ -5,6 +5,7 @@
 // is `null`, never 0: the watcher must tell "no conversions" from
 // "conversions not reported".
 import { z } from "zod";
+import { MARKETING_RUNAWAY_CHARS } from "./primitives";
 
 /** The platforms that give this shape. */
 export const AD_SPEND_PLATFORMS = ["tiktok", "linkedin", "snapchat",
@@ -16,8 +17,9 @@ export const AdSpendRow = z.strictObject({
   /** The UTC calendar day, `YYYY-MM-DD`. */
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   platform: z.enum(AD_SPEND_PLATFORMS),
+  // bound: id
   campaignId: z.string().min(1).max(100),
-  campaignName: z.string().max(300),
+  campaignName: z.string().max(MARKETING_RUNAWAY_CHARS),
   /** Money spent that day, in major units. */
   spend: z.number().nonnegative(),
   /** ISO 4217 code, upper case (AED, USD). */

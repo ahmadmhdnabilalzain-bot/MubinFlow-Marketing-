@@ -5,7 +5,9 @@ import {
 import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
 } from "@payroll/engine/marketing";
-import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
+import {
+  marketingAnswerAlarm, marketingToldCut,
+} from "@payroll/marketing/marketing";
 import type { FigureDeps } from "./figures-deps";
 import { createOnce, upsert } from "./figures-store";
 
@@ -17,8 +19,8 @@ export async function raiseAlarm(d: FigureDeps, client: string,
   const at = await d.now();
   return createOnce(d.store, client, "alarm", { client, kind, subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
-    figures: figures.slice(0, 400),
-    clientWords: marketingAlarmWords(kind, what).slice(0, 400),
+    figures: marketingToldCut(figures, 400),
+    clientWords: marketingToldCut(marketingAlarmWords(kind, what), 400),
     owner: "account-manager" });
 }
 

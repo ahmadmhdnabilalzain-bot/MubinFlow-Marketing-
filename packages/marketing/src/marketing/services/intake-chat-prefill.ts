@@ -31,7 +31,7 @@ export async function marketingPrefillAtStart(ports: Ports, client: string,
   if (acc.ok && known.includes("contact")) {
     const how = acc.record.mobile ?? acc.record.email;
     out.floor["contact"] = { at, value: marketingChatClean(
-      `${acc.record.business}, ${how}`, 600) };
+      `${acc.record.business}, ${how}`) };
     out.prefilled["contact"] = "sign-up";
   }
   const own = await ports.store.get(client, "intake", client);

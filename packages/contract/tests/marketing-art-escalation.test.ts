@@ -20,10 +20,14 @@ describe("escalation", () => {
     ["a timeline time that is words", "body.timeline.0.when", "noon"],
     ["a recommendation not among the options", "body.recommendation.option",
       "z"],
-    ["one option only", "body.options",
-      [{ label: "a", description: "d", cost: "1.00", risk: "r",
-        clientEffect: "c", teamEffect: "t" }]],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+
+  it("takes one option when it is the one recommended (rule 4za)", () => {
+    const only = [good.body.options[0]];
+    const doc = withPath(withPath(good, "body.options", only),
+      "body.recommendation.option", only[0].label);
+    expect(firstIssuePath(MarketingEscalation, doc)).toBe("");
   });
 });

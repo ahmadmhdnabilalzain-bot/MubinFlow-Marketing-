@@ -39,20 +39,22 @@ export type MarketingIntakeReader = (input: {
 /** What the factory is given besides the ports. */
 export type MarketingIntakeOptions = {
   reader: MarketingIntakeReader;
-  /** Most files kept for one client. Default 10. */
+  /** Most files kept for one client. Default 20: what the intake
+   * record holds the reading of. */
   maxFiles?: number;
-  /** Most bytes in one file. Default 2 MiB. */
+  /** Most bytes in one file. Default 8 MiB, the reader's own guard. */
   maxBytes?: number;
   /** Most characters kept from one file, at most 2000. Default 2000. */
   maxText?: number;
   /** Extensions allowed, lower case. */
   allowedExtensions?: readonly string[];
-  /** Most characters of a paper's whole text kept in parts. A paper
-   * longer than this is cut and says so. Default 60000. */
+  /** Most characters of a paper's whole text kept in parts; a host that
+   * sets one is told of a cut. Default: none, the whole text. */
   maxFullText?: number;
-  /** Characters in one part of a paper's text. Default 4000. */
+  /** Characters in one part of a paper's text. Default 4000; grows for
+   * a paper so long that the record's 200 parts would not hold it. */
   partChars?: number;
-  /** Longest text the verdict on a licence will read. Default 100000. */
+  /** Longest text the verdict on a licence will read. Default: all. */
   maxJudgeChars?: number;
   /** Milliseconds the reader may take for one file. Default 30000. */
   readerTimeoutMs?: number;

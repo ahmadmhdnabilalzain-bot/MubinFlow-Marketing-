@@ -58,6 +58,9 @@ export type FlowDeps = {
 const slug = (s: string) => s.toLowerCase().normalize("NFKD")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 
+/** A guard on the name, well above any registered one (4za). */
+const BUSINESS_NAME_MAX = 300;
+
 /** A UAE mobile number as +9715xxxxxxxx, or null: it is written
  * 05x, 5x, 9715x, +9715x or 009715x, with spaces or dashes. */
 export function normalMobile(raw: string): string | null {
@@ -154,8 +157,12 @@ export function createFlow(d: FlowDeps) {
         return refuse("email-not-proved", "Prove the e-mail first.");
       }
       const business = i.business.trim();
-      if (business.length < 2 || business.length > 80) {
+      if (business.length < 2) {
         return refuse("bad-business", "Give the business's name.");
+      }
+      if (business.length > BUSINESS_NAME_MAX) {
+        return refuse("too-long", `The business's name is over ${
+          BUSINESS_NAME_MAX} characters; shorten it.`);
       }
       if (i.terms !== d.texts.terms.version
         || i.privacy !== d.texts.privacy.version) {

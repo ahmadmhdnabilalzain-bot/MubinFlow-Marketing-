@@ -35,7 +35,7 @@ export const FLOW: readonly FlowStep[] = [
 /** Flow steps never listed to the client: internal, or with no record
  * that says whether they are done. */
 export const NOT_LISTED: readonly string[] = ["floor-guidelines",
-  "council-record", "website-concept-pictures"];
+  "council-record", "website-concept-pictures", "build-match"];
 
 export const FLOWS: Record<Service, readonly FlowStep[]> = {
   website: FLOW,

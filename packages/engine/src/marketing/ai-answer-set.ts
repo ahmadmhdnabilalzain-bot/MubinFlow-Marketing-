@@ -2,6 +2,7 @@
 // show it used the same wording. Size 30 to 50, split by language
 // (skills/ai-search/measurement.md, read 2026-12-10); a set that is
 // smaller or lopsided is still allowed to run, with a named warning.
+import { MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import {
@@ -51,7 +52,7 @@ function problems(list: MarketingAiPrompt[]): string | null {
 /** Reads a prompt set. Refuses a malformed or repeated prompt. */
 export function marketingAiAnswerSet(input: unknown):
   MarketingAiSetCheck | MarketingRefusal<MarketingAiAnswerCode> {
-  const parsed = MarketingAiPrompt.array().min(1).max(200)
+  const parsed = MarketingAiPrompt.array().min(1).max(MARKETING_RUNAWAY_ITEMS)
     .safeParse(input);
   if (!parsed.success) {
     return marketingRefuse("bad-prompt-set",

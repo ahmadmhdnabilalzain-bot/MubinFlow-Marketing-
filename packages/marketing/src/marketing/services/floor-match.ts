@@ -4,6 +4,7 @@
 // layout, its section order, its palette and its hero. A point not met
 // sends the image back like a fall short; the asking and the reading
 // live here so the judge's file stays short.
+import { marketingToldCut } from "./told-cut";
 export const MARKETING_MATCH_POINTS =
   ["layout", "order", "palette", "hero"] as const;
 export type MarketingMatch = { point: typeof MARKETING_MATCH_POINTS[number];
@@ -40,8 +41,8 @@ export function marketingFloorMatches(answer: string,
       throw new Error(`floor judge: no met or not met for the match of ${
         point}`);
     }
-    const note = typeof x.note === "string" ? x.note.trim().slice(0, 300)
-      : "";
+    const note = typeof x.note === "string"
+      ? marketingToldCut(x.note.trim(), 300) : "";
     return { point, met: x.met, ...(note === "" ? {} : { note }) };
   });
 }

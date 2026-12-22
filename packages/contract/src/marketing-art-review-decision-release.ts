@@ -37,7 +37,7 @@ export const MARKETING_REFERENCE_COUNT = 5;
 export const MarketingReleaseScorecard = marketingOptionalSection({
   passMark: z.literal(90),
   aspects: marketingTable(AspectScore),
-  references: marketingTable(Reference, { min: 5, max: 5 }),
+  references: marketingTable(Reference, { min: 5 }),
   feedersNotScored: z.array(text(1, 300)),
   total: z.number().min(0).max(100),
 });

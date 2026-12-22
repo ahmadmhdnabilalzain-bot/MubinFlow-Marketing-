@@ -118,7 +118,7 @@ export { createFirstShot } from "./first-shot";
 export type {
   FirstShotDeps, FirstShotGate, FirstShotUse,
 } from "./first-shot";
-export { routeGuard, withinCap } from "./route-guard";
+export { routeGuard } from "./route-guard";
 export { elevenTools } from "./route-eleven";
 export type { DubJob, RecordingRef } from "./route-eleven";
 export { RUNPOD_STUDIO_PRICES } from "./prices-runpod-studio";

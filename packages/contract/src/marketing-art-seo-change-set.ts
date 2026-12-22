@@ -11,6 +11,7 @@ import {
 import { marketingHasArabic } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingStrand } from "./marketing-strands";
+import { MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
 
 const ChangeId = z.string().regex(/^CR-\d{2}$/);
 
@@ -32,7 +33,7 @@ const Field = z.strictObject({
   current: text(1, 300),
   new: text(1, 300),
   reason: text(1, 300).regex(/[A-Z]{1,2}-?\d/),
-  pairedUrl: text(1, 300).optional(),
+  pairedUrl: boundedText(1, MARKETING_URL_CHARS, "url").optional(),
   gloss: text(1, 300).optional(),
 }).superRefine((f, ctx) => {
   if (!marketingHasArabic(f.new)) return;
@@ -63,13 +64,13 @@ const Scope = marketingSection({
 const Rules = marketingSection({
   pattern: z.array(text(1, 300)).min(1),
   fieldsDrawnOn: z.array(text(1, 80)).min(1),
-  samples: z.array(text(1, 200)).length(5),
+  samples: z.array(text(1, 200)).min(1),
   edgeCases: z.array(text(1, 300)).min(1),
 });
 
 const Redirect = z.strictObject({
-  oldUrl: text(1, 200),
-  newUrl: text(1, 200),
+  oldUrl: boundedText(1, MARKETING_URL_CHARS, "url"),
+  newUrl: boundedText(1, MARKETING_URL_CHARS, "url"),
   status: z.union([z.literal(301), z.literal(308)]),
   reason: text(1, 200),
 });
@@ -117,7 +118,7 @@ const StrandRow = z.strictObject({
 export const MarketingSeoChangeSetBody = z.strictObject({
   scopeAndPurpose: Scope,
   changes: marketingTable(Change, { min: 1 }),
-  strands: marketingTable(StrandRow, { min: 1, max: 5 }),
+  strands: marketingTable(StrandRow, { min: 1 }),
   fieldChanges: marketingTable(Field, { min: 1 }),
   templateRules: Rules,
   redirects: z.union([

@@ -12,6 +12,8 @@ import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Area, Field, Input, Tick } from "./form";
 import { FilmUpload } from "./film-upload";
+import { WordGuard }
+  from "./word-guard";
 
 export async function Business({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
@@ -50,7 +52,9 @@ export async function Files({ v }: { v: SetupView }) {
           {t("fileKept", { n: have(p) })}</Badge> : null}
       </Field>)}
     <Field label={t("notes")} hint={t("notesHint")}>
-      <Area name="notes" defaultValue={v.notes} maxLength={4000} /></Field>
+      <WordGuard kind="setupNotes">
+        <Area name="notes" defaultValue={v.notes} />
+      </WordGuard></Field>
     <p className="text-xs text-ink-2">{t("fileTypes")}</p>
     <Button type="submit">{t("save")}</Button>
   </form>

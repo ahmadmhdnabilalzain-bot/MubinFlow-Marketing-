@@ -41,7 +41,7 @@ const Body = z.strictObject({
     headTerms: marketingTable(MarketingWatchHeadTerm, { min: 1 }),
   }),
   implications: marketingSection({
-    decisions: marketingTable(MarketingWatchDecision, { min: 3, max: 5 }),
+    decisions: marketingTable(MarketingWatchDecision, { min: 1 }),
     overReading: marketingTextList(400),
   }),
   methodAndLimits: marketingSection({

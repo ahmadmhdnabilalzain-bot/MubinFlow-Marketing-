@@ -3,6 +3,8 @@ import { Button, Textarea } from "../../../../../components/app";
 import type { ConceptChatView } from
   "../../../../../server/data/mine-concept-chat";
 import { sayAction } from "./actions";
+import { WordGuard }
+  from "../../../../../components/client/word-guard";
 
 /** The chat about the concepts (LEDGER 4rq): the account manager asks
  * what is missing and, after the client's yes, adjusts one concept. No
@@ -26,8 +28,10 @@ export async function ConceptChat({ job, chat, canSay }: { job: string;
     {canSay ? <form action={sayAction} className="mt-4 grid gap-2">
       <input type="hidden" name="job" value={job} />
       <label htmlFor="cc-text" className="app-t-label">{t("say")}</label>
-      <Textarea id="cc-text" name="text" dir="auto" rows={3}
-        maxLength={2000} required />
+      <WordGuard kind="chat">
+        <Textarea id="cc-text" name="text" dir="auto" rows={3}
+          required />
+      </WordGuard>
       <Button type="submit" variant="secondary" data-testid="concept-say">
         {t("send")}</Button>
     </form> : null}

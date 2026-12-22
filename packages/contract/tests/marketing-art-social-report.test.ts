@@ -23,14 +23,22 @@ describe("social-report", () => {
     ["three metrics for a platform", "body.numbers.rows",
       good.body.numbers.rows.slice(0, 3)],
     ["a miss with no cause", "body.whatHappened.misses", []],
-    ["two top posts", "body.whatHappened.topThree",
-      [{ post: "a", result: "r", reason: "b" },
-        { post: "c", result: "r", reason: "d" }]],
-  ])("rejects %s, at its path", (name, p, value) => {
+    ])("rejects %s, at its path", (name, p, value) => {
     const want: Record<string, string> = {
       "three metrics for a platform": "body.numbers.rows.0",
       "a week that starts on a Tuesday": "body.verdict.weekStart",
     };
     expect(path(p, value)).toBe(want[name] ?? p);
+  });
+  it.each([
+    ["two top posts", "body.whatHappened.topThree",
+      [{ post: "a", result: "r", reason: "b" },
+        { post: "c", result: "r", reason: "d" }]],
+  ])("takes %s: no limit (4za)", (name, p, value) => {
+    const want: Record<string, string> = {
+      "three metrics for a platform": "body.numbers.rows.0",
+      "a week that starts on a Tuesday": "body.verdict.weekStart",
+    };
+    expect(path(p, value)).toBe("");
   });
 });

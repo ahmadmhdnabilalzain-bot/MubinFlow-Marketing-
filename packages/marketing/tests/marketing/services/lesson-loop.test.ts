@@ -18,7 +18,7 @@ describe("proposing and deciding", () => {
     const t = await x.r.ports.audit.list(CLIENT);
     expect(t.ok && t.entries.length).toBeGreaterThanOrEqual(2);
   });
-  it("refuses a rule over 300 characters or not starting Do",
+  it("takes a long rule; refuses one not starting Do (rule 4za)",
     async () => {
       const x = await rig();
       const h = await x.as("creative-director", "review");
@@ -26,7 +26,7 @@ describe("proposing and deciding", () => {
         rule: "Do " + "a".repeat(300) }) as never));
       const bare = ASK(await h.call("lesson_propose", propose({
         rule: "Always state the budget." }) as never));
-      expect(long.ok).toBe(false);
+      expect(long.ok, long.message).toBe(true);
       expect(bare.ok).toBe(false);
     });
   it("refuses a rule that quotes client words of 25 or more",

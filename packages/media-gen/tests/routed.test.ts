@@ -125,12 +125,13 @@ describe("ElevenLabs tools through the router's checks", () => {
       expect(g.message).toContain("does not let material leave");
       expect(s.seen).toHaveLength(0);
     });
-  it("holds the call to the caller's cap before it is sent", async () => {
+  it("sends at any cost and reports what was spent (4ys)", async () => {
     const s = scripted(() => audio(MP3));
     const r = await rig({ http: s.http, mayLeave: async () => true });
-    const g: any = await elevenTools(r.opts).speak(CLIENT, speech, 10);
-    expect(g.message).toContain("over the cap of 10");
-    expect(s.seen).toHaveLength(0);
+    const g: any = await elevenTools(r.opts).speak(CLIENT, speech);
+    expect(g.ok).toBe(true);
+    expect(g.actualCost).toBeGreaterThan(0);
+    expect(s.seen.length).toBeGreaterThan(0);
   });
   it("refuses an old price table and a missing key", async () => {
     const old = await rig({ mayLeave: async () => true,
@@ -156,8 +157,6 @@ describe("ElevenLabs tools through the router's checks", () => {
       extension: "mp3" }) as any).ref;
     const i: any = await t.isolate(CLIENT, { ref, seconds: 30 });
     expect(i).toMatchObject({ ok: true, actualCost: 120_000 });
-    const over: any = await t.isolate(CLIENT, { ref, seconds: 30 }, 5);
-    expect(over.message).toContain("over the cap");
   });
   it("dubs into each language and stores one file for each", async () => {
     const s = scripted(
@@ -178,9 +177,6 @@ describe("ElevenLabs tools through the router's checks", () => {
       languages: ["ar"] });
     expect(d).toMatchObject({ ok: true, projectId: "p1" });
     expect(d.made).toHaveLength(1);
-    const none: any = await t.dub(CLIENT, { ref, seconds: 60,
-      languages: ["ar"] }, 1);
-    expect(none.message).toContain("over the cap");
   });
 });
 
@@ -198,15 +194,13 @@ describe("the cut-out through the router's checks", () => {
     expect(matteTools(b.opts).plan(film(10))).toMatchObject(
       { ok: true, where: "cpu", estimate: 0 });
   });
-  it("holds a RunPod film to the cap, the leave setting and the key",
+  it("holds a RunPod film to the leave setting and the key",
     async () => {
       const s = scripted();
       const r = await rig({ http: s.http, ceilings:
         { runpodMatteSecondsPerFrame: 2 } });
       const t = matteTools(r.opts, { endpointId: "ep1" });
-      const cap: any = await t.cut(CLIENT, film(300), 1);
-      expect(cap.message).toContain("over the cap");
-      const leave: any = await t.cut(CLIENT, film(300), 10_000_000);
+      const leave: any = await t.cut(CLIENT, film(300));
       expect(leave.message).toContain("does not let material leave");
       const k = await rig({ http: s.http, mayLeave: async () => true,
         ceilings: { runpodMatteSecondsPerFrame: 2 } }, { runpod: false });

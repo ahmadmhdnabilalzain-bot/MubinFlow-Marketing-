@@ -3,6 +3,7 @@
 // asked. It never invents a figure and never reads a clock: the day
 // is passed in. Basis rules from
 // skills/ppc-specialist/playbooks/media-flowchart.md (2026-12-10).
+import { MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import { z } from "zod";
 import { MarketingRateRow, rateRefuse } from "./rates-types";
 import type { MarketingRate, MarketingRateRefusal } from "./rates-types";
@@ -13,7 +14,7 @@ import {
 const Query = z.strictObject({
   platform: z.enum(MARKETING_RATE_PLATFORMS),
   metric: z.enum(MARKETING_RATE_METRICS),
-  segment: z.string().min(1).max(60).optional(),
+  segment: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   /** Today, YYYY-MM-DD. */
   asOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   /** Older than this many days since the read is stale. */
@@ -39,7 +40,8 @@ const dayNumber = (s: string): number => Date.parse(`${s}T00:00:00Z`) / 864e5;
  * repeated id. */
 export function marketingRateTable(rows: unknown):
   { ok: true; table: MarketingRateTable } | MarketingRateRefusal {
-  const parsed = z.array(MarketingRateRow).max(500).safeParse(rows);
+  const parsed = z.array(MarketingRateRow).max(MARKETING_RUNAWAY_ITEMS)
+    .safeParse(rows);
   if (!parsed.success) {
     const i = parsed.error.issues[0];
     const where = i ? i.path.map(String).join(".") : "(rows)";

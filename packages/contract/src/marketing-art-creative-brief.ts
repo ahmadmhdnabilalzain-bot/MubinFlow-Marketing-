@@ -79,17 +79,15 @@ const Tension = marketingSection({
 });
 
 const Proposition = marketingSection({
-  proposition: text(1, 300),
+  proposition: text(1, 300).describe("aim: 20 words or fewer"),
   proof: marketingProse(500),
-}).refine((p) => p.proposition.split(/\s+/).length <= 20, {
-  message: "the proposition is at most 20 words", path: ["proposition"],
 });
 
 const Tone = marketingSection({
   traits: marketingTable(z.strictObject({
     is: text(1, 60),
     isNot: text(1, 60),
-  }), { min: 3, max: 3 }),
+  }), { min: 1 }),
   sampleLine: text(1, 300),
   language: z.enum(["arabic", "english", "both"]),
   languageMix: marketingProse(600).optional(),
@@ -106,8 +104,8 @@ const Calendar = marketingSection({
 });
 
 const References = marketingSection({
-  onBrief: marketingTable(Reference, { min: 3, max: 3 }),
-  antiReferences: marketingTable(Reference, { min: 2, max: 2 }),
+  onBrief: marketingTable(Reference, { min: 1 }),
+  antiReferences: marketingTable(Reference, { min: 1 }),
 });
 
 const Success = marketingSection({

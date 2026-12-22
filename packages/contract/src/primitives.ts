@@ -15,9 +15,15 @@ export const Lang = z.enum(["en", "ar"]);
 /** No control or bidi-override characters. */
 export const SAFE_TEXT = new RegExp("^[^\\u0000-\\u001f\\u007f-\\u009f" +
   "\\u202a-\\u202e\\u2066-\\u2069]*$");
-/** Trimmed single-line text of bounded length. */
-export function text(min: number, max: number) {
-  return z.string().trim().min(min).max(max).regex(SAFE_TEXT);
+/** No writer is refused for length (LEDGER 4za): this only stops a
+ * runaway text. */
+export const MARKETING_RUNAWAY_CHARS = 100_000;
+/** Trimmed single-line text. `aim` is the length a writer aims for,
+ * told in the field's metadata and never refused. A real maximum
+ * uses `boundedText` (marketing-bounds). */
+export function text(min: number, aim: number) {
+  return z.string().trim().min(min).max(MARKETING_RUNAWAY_CHARS)
+    .regex(SAFE_TEXT).meta({ aim });
 }
 /** A list wrapper: `{ items: [...] }`. */
 export function listOf<T extends z.ZodType>(item: T) {

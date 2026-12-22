@@ -28,15 +28,35 @@ export function marketingIntakeSplit(text: string, size: number): string[] {
   return parts.length === 0 ? [""] : parts;
 }
 
+/** What one record holds: parts of a paper, claims of a part (the
+ * contract's ceilings). */
+const PARTS_HELD = 200;
+const CLAIMS_HELD = 60;
+
+/** The parts of a paper: of `size` characters, larger where the record
+ * could not otherwise hold them all. */
+function partsOf(full: string, size: number) {
+  let chars = size;
+  let parts = marketingIntakeSplit(full, chars);
+  while (parts.length > PARTS_HELD) {
+    chars = Math.ceil(chars * parts.length / PARTS_HELD) + 1;
+    parts = marketingIntakeSplit(full, chars);
+  }
+  return { chars, parts };
+}
+
 async function oneGoes(
   s: MarketingIntakeSettings, client: string, part: string,
 ): Promise<{ held: boolean; claims: string[] }> {
   if (!s.sorter) return { held: true, claims: [] };
   const sorted = await marketingSortNotes({ sorter: s.sorter,
     screen: s.screen ?? (async () => false) }, client, part);
-  const held = sorted.some((x) => x.held);
-  return { held, claims: held ? [] : sorted.filter((x) =>
-    x.kind === "claim").map((x) => x.text).slice(0, 60) };
+  const claims = sorted.filter((x) => x.kind === "claim")
+    .map((x) => x.text);
+  // More claims than a part's record holds: the part is held, so every
+  // statement in it counts as a claim; none is dropped.
+  const held = sorted.some((x) => x.held) || claims.length > CLAIMS_HELD;
+  return { held, claims: held ? [] : claims };
 }
 
 /** Keeps a read paper's whole text in Files and says how it was read;
@@ -51,12 +71,11 @@ export async function marketingIntakeParts(
   const put = await ports.files.put(client, { purpose: "other",
     bytes: new TextEncoder().encode(r.full), extension: "txt" });
   if (!put.ok) return null;
+  const cut = partsOf(r.full, s.partChars);
   const parts = [];
-  for (const p of marketingIntakeSplit(r.full, s.partChars)) {
-    parts.push(await oneGoes(s, client, p));
-  }
+  for (const p of cut.parts) parts.push(await oneGoes(s, client, p));
   return { ref: r.ref, textRef: put.ref, chars: r.full.length,
-    partChars: s.partChars, parts,
+    partChars: cut.chars, parts,
     fields: r.fields.map((f) => ({ ...f,
       basis: "given by the client, not checked" as const })) };
 }

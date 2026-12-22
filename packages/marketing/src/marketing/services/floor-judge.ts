@@ -24,6 +24,7 @@ import {
 } from "./floor-match";
 import { marketingEnsureReferences } from "./references";
 import { marketingStandardsFor } from "./standards";
+import { marketingToldCut } from "./told-cut";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
 /** A capture: its pictures (and film, where it has one) and measures. */
@@ -249,7 +250,7 @@ export function marketingFloorAbsent(j: Judged[string] | undefined,
   for (const c of nulls) {
     const why = given[c];
     if (typeof why === "string" && why.trim() !== "") {
-      out[c] = why.trim().slice(0, 200);
+      out[c] = marketingToldCut(why.trim(), 200);
     } else bad.push(`null for ${c} with no reason that it is absent `
       + `(add "absent": {"${c}": "<reason>"})`);
   }
@@ -350,8 +351,8 @@ export function marketingFloorMarks(answer: string,
     if (typeof x?.met !== "boolean") {
       throw new Error(`floor judge: no met or not met for guideline ${g.id}`);
     }
-    const note = typeof x.note === "string" ? x.note.trim().slice(0, 300)
-      : "";
+    const note = typeof x.note === "string"
+      ? marketingToldCut(x.note.trim(), 300) : "";
     return { id: g.id, met: x.met, ...(note === "" ? {} : { note }) };
   });
 }

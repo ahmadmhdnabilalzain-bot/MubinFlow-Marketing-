@@ -82,9 +82,12 @@ function neverSet(list: readonly string[]): Set<string> | null {
 }
 
 const Input = z.strictObject({
+  // bound: guard: compared word by word
   script: z.string().max(MAX_TEXT), transcript: z.string().max(MAX_TEXT),
+  // bound: guard: compared word by word
   protectedTerms: z.array(z.string().max(300)).max(500),
   failAt: z.unknown(),
+  // bound: guard: compared word by word
   neverDiffer: z.array(z.string().max(100)).max(2000).optional(),
 });
 const Unit = z.number().min(0).max(1);

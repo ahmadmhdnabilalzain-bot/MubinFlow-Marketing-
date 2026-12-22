@@ -1,3 +1,5 @@
+import { MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS }
+  from "@payroll/contract";
 // The UTM builder and checker. A link is tagged from the campaign
 // name, the placement and the variant; source and medium come from
 // the campaign's channel, so one name gives one tag. Rules:
@@ -15,8 +17,9 @@ import { MARKETING_UTM_PLACEMENTS, MARKETING_UTM_ROUTES } from "./utm-lists";
 const value = z.string().regex(/^[a-z0-9]+([_-][a-z0-9]+)*$/,
   "lowercase letters, digits, hyphens and underscores only");
 const Input = z.strictObject({
-  url: z.url({ protocol: /^https?$/ }).max(2000),
-  campaign: z.string().min(1).max(80),
+  url: z.url({ protocol: /^https?$/ }).max(MARKETING_URL_CHARS), // bound: url
+  // bound: platform: GA4 cuts a parameter value at 100
+  campaign: z.string().min(1).max(100),
   placement: z.enum(MARKETING_UTM_PLACEMENTS),
   variant: z.string().regex(/^v\d+$/, "v and a number, like v2"),
   /** `paid` (default) or `organic` for a link in an unpaid post. */
@@ -25,10 +28,11 @@ const Input = z.strictObject({
    * to pick instagram for a Meta link. */
   source: value.optional(),
   /** The ad's name, which is then the content value. */
-  ad: z.string().min(1).max(80).optional(),
+  // bound: platform: GA4 cuts a parameter value at 100
+  ad: z.string().min(1).max(100).optional(),
   term: value.optional(),
   id: value.optional(),
-  clients: z.array(z.string()).max(500).optional(),
+  clients: z.array(z.string()).max(MARKETING_RUNAWAY_ITEMS).optional(),
 });
 /** What a tagged link is built from. */
 export type MarketingUtmInput = z.input<typeof Input>;

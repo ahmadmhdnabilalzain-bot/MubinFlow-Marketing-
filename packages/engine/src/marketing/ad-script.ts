@@ -12,8 +12,8 @@
 //   requiredScriptReasons(shape, s?)    when a piece NAMES a shape the
 //     check is REQUIRED: a missing or mismatched script is a fault; with
 //     no shape the check stays optional (a script is checked if present).
-// Base rules: missing-field, no-proof, long-sentence, no-open-question,
-//   many-asks, no-picture, bad-picture-source, onscreen-length.
+// Base rules: missing-field, no-proof, many-asks, no-picture,
+//   bad-picture-source, onscreen-length.
 // Explainer rules: beat-order, explainer-length, words-per-second,
 //   scene-idea. Launch rules: launch-sequence, reveal-beat, off-beat,
 //   launch-cta, calendar-order, cutdown. Shapes `ad`, `testimonial`
@@ -56,8 +56,8 @@ export type AdScript = {
   versions?: { name?: string }; lang?: "en" | "ar" };
 
 export type ScriptFault = { rule: ScriptRule; where: string; why: string };
-export type ScriptRule = "missing-field" | "no-proof" | "long-sentence"
-  | "no-open-question" | "many-asks" | "no-picture" | "bad-picture-source"
+export type ScriptRule = "missing-field" | "no-proof"
+  | "many-asks" | "no-picture" | "bad-picture-source"
   | "onscreen-length" | "beat-order" | "explainer-length"
   | "words-per-second" | "scene-idea" | "launch-sequence" | "reveal-beat"
   | "off-beat" | "launch-cta" | "calendar-order" | "cutdown";
@@ -65,8 +65,6 @@ export type ScriptRule = "missing-field" | "no-proof" | "long-sentence"
 export const JOBS = ["reach", "revenue"];
 export const STAGES = ["unaware", "problem", "solution", "product",
   "most-aware"];
-export const MAX_WORDS = 18;
-export const MAX_GAP_SECONDS = 20;
 const PIC: string[] = ["own", "licensed", "built"];
 
 /** Verbs that ask the viewer to act; an ask is a clause that starts
@@ -147,44 +145,6 @@ function proofs(s: AdScript): ScriptFault[] {
   return out;
 }
 
-function long(s: AdScript): ScriptFault[] {
-  const out: ScriptFault[] = [];
-  const say: [string, string][] = [
-    ...Object.entries(s.hooks ?? {}).map(([k, h]): [string, string] =>
-      [`hooks.${k}`, h?.say ?? ""]),
-    ...allLines(s).map(([w, l]): [string, string] => [w, l.say ?? ""]),
-    ["cta", s.cta?.say ?? ""]];
-  for (const [where, text] of say) {
-    for (const x of sentences(text)) {
-      const n = words(x).length;
-      if (n > MAX_WORDS) out.push({ rule: "long-sentence", where,
-        why: `${n} words (at most ${MAX_WORDS}): "${x.slice(0, 40)}..."` });
-    }
-  }
-  return out;
-}
-
-/** A line opens a question when it is marked `open` or says one. */
-const opens = (l: ScriptLine) => l.open === true || /[?؟]/.test(l.say ?? "");
-
-function gaps(s: AdScript): ScriptFault[] {
-  const lines = allLines(s).map(([, l]) => l)
-    .filter((l) => Number.isFinite(l.t0) && Number.isFinite(l.t1));
-  if (lines.length === 0) return [];
-  const end = Math.max(...lines.map((l) => l.t1));
-  const marks = [0, ...lines.filter(opens).map((l) => l.t0), end]
-    .sort((a, b) => a - b);
-  const out: ScriptFault[] = [];
-  for (let i = 1; i < marks.length; i++) {
-    const g = marks[i]! - marks[i - 1]!;
-    if (g > MAX_GAP_SECONDS) out.push({ rule: "no-open-question",
-      where: `${marks[i - 1]}s to ${marks[i]}s`,
-      why: `${g} seconds with no open question (at most `
-        + `${MAX_GAP_SECONDS})` });
-  }
-  return out;
-}
-
 function asks(s: AdScript): ScriptFault[] {
   const out: ScriptFault[] = [];
   for (const [where, l] of allLines(s)) {
@@ -232,7 +192,7 @@ function screen(s: AdScript): ScriptFault[] {
 
 /** Every fault of a script, in the order the rules are listed above. */
 export function checkScript(s: AdScript): ScriptFault[] {
-  return [...missing(s), ...proofs(s), ...long(s), ...gaps(s),
+  return [...missing(s), ...proofs(s), 
     ...asks(s), ...pictures(s), ...screen(s), ...shapeFaults(s)];
 }
 

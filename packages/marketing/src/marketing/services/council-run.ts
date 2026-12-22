@@ -40,12 +40,13 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  each, elapsed, Hold, overLimit, startRun, type CouncilRun,
+  budgetSpent, each, elapsed, Hold, overLimit, startRun, type CouncilRun,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
   MarketingCouncilOptions,
 } from "./council-types";
+import { marketingToldCut } from "./told-cut";
 
 type Work = { notes: MarketingCouncilNote[];
   distinct?: MarketingCouncilDistinct;
@@ -144,7 +145,7 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
       const why = slotProblems(c, i, kept, dealt.get(member.id)?.[n],
         rooms.get(member.id)?.[n] ?? []);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
-        why: why.join("; ").slice(0, 600) });
+        why: marketingToldCut(why.join("; "), 600) });
       else w.drafts.push({ ...c, id, drafter: member.id });
     });
   }
@@ -191,7 +192,7 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
     const said = got[0]?.value;
     if (!said) stop("the judge of distinctness gave no verdict");
     const scope = said.scope?.map((x) => ({ pick: ids[x.n - 1] as string,
-      holds: x.holds, why: x.why.slice(0, 300) || "none" }));
+      holds: x.holds, why: marketingToldCut(x.why, 300) || "none" }));
     rounds.push({ picks: ids, why: said.why || "none",
       pairs: said.pairs.map(([a, b]) => [ids[a] as string,
         ids[b] as string]),
@@ -267,13 +268,13 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
   const { refills, ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
-    ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
+    ...(why === undefined ? {} : { refusedWhy: marketingToldCut(why, 600) }),
     seats, ...rest, ...(ownerJudged ? { ownerJudged } : {}),
     ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
     ...(r.slips === 0 ? {} : { failureBudget: { limit:
       MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
-      held: r.slips > MARKETING_COUNCIL_FAILURES_MAX } }),
+      held: budgetSpent(r) } }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
     limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(

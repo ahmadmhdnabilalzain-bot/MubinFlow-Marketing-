@@ -14,9 +14,10 @@ import {
 } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Campaign = marketingSection({
-  id: text(1, 40),
+  id: boundedText(1, 40, "id"),
   name: text(1, 200),
   channel: z.enum(["email", "whatsapp", "sms", "mixed"]),
   send: z.strictObject({
@@ -115,7 +116,7 @@ const Message = marketingSection({
 
 const SendPlan = marketingSection({
   schedule: text(1, 300),
-  timeZone: text(1, 60),
+  timeZone: boundedText(1, 60, "id"),
   frequencyCap: text(1, 200),
   releaseGate: z.strictObject({
     threshold: MarketingCount,

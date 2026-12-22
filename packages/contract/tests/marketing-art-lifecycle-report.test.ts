@@ -21,7 +21,6 @@ describe("lifecycle-report", () => {
     expect(path("body.crmAndPipeline.leadStage", stage)).toBe("");
   });
   it.each([
-    ["two headline lines", "body.headline", ["a", "b"]],
     ["no sent count", "body.whatsappAndSms.whatsapp.sent", undefined],
     ["a refusal rate with no after", "body.whatsappAndSms.refusalRate",
       { before: { value: 14, unit: "percent" } }],
@@ -40,5 +39,10 @@ describe("lifecycle-report", () => {
     const want = p === "envelope.reviews" ? "envelope.reviews.0.by"
       : p === "body.listHealth.rates.bounce" ? `${p}.value` : p;
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["two headline lines", "body.headline", ["a", "b"]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });

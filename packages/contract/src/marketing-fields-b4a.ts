@@ -1,6 +1,6 @@
 // Field kinds shared by the creative production artifacts (unit b4a).
 import { z } from "zod";
-import { text } from "./primitives";
+import { boundedText } from "./marketing-bounds";
 
 /** The kind of a creative asset, as the creative id naming rule has it. */
 export const MarketingAssetType = z.enum(["img", "vid", "car", "doc"]);
@@ -18,4 +18,4 @@ export const MarketingCriterion = z.enum([
 export type MarketingCriterion = z.infer<typeof MarketingCriterion>;
 
 /** A creative asset id, such as c0207. */
-export const MarketingAssetId = text(1, 40);
+export const MarketingAssetId = boundedText(1, 40, "id");

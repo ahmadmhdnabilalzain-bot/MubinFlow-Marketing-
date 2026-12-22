@@ -20748,6 +20748,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/marketing-limits.test.ts",
     "packages/contract/tests/marketing-product-ids-walk.test.ts"
    ]
   },
@@ -21175,6 +21176,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-bounds.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// Everything else a writer is asked for is an aim, told ",
+    "and never ⏎ * a hang or runaway, never ordinary work. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-brand-source.ts",
    "rules": 1,
    "kinds": "all",
@@ -21402,6 +21418,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-expert-decides.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* bound: security: a standing approval must lapse and be ",
+    "given again. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-fields-b2.ts",
    "rules": 1,
    "kinds": "all",
@@ -21417,12 +21448,12 @@
   },
   {
    "id": "packages/contract/src/marketing-fields.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// `<id>.patches.json`; the schema stays tight. A section ",
-    "is never ⏎ /** What a measured value counts, so a reader ",
-    "never guesses the unit. */"
+    "is never ⏎ * `aim` is the length to aim for, told and ",
+    "never refused. */"
    ],
    "check": "code",
    "evidence": [
@@ -22374,7 +22405,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-check.ts",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "// `site_check`: the mechanical checks of the web never ",
@@ -22496,7 +22527,7 @@
   },
   {
    "id": "packages/contract/src/primitives.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// marketing module uses. Keep it identical there; do not ",
@@ -22505,6 +22536,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/marketing-limits.test.ts",
     "packages/contract/tests/marketing-product-ids-walk.test.ts"
    ]
   },
@@ -28507,8 +28539,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// own schema (never typed by hand, so the prompt cannot ",
-    "drift from what ⏎ // the schema refuses)."
+    "// concept's own schema (never typed by hand, so the ",
+    "prompt cannot drift ⏎ // from it). A text length is an ",
+    "aim, never a refusal (LEDGER 4za); a"
    ],
    "check": "code",
    "evidence": [
@@ -28596,12 +28629,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/council-worst.ts",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "// can absorb at most two slips (a 5xx retry, a second ",
-    "repair turn or a ⏎ // so at most two extra asks at the ",
-    "largest ceiling. A seat's first"
+    "/** Of the total: the refill rounds, which a clean run ",
+    "never needs. */"
    ],
    "check": "code",
    "evidence": [
@@ -54594,7 +54626,7 @@
   },
   {
    "id": "skills/copywriter/frameworks/ad-script-fields.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
     "`not-yet` or `never`; an empty list if there is no claim. ",
@@ -63918,8 +63950,7 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "\"never\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": ",
-    "500} ⏎ \"required\": [\"tone\", \"arabicNote\", \"never\"],"
+    "\"never\": { ⏎ \"required\": [\"tone\", \"arabicNote\", \"never\"],"
    ],
    "check": "review",
    "reasonKey": "guidance",
