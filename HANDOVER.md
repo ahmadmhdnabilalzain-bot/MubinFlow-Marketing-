@@ -70,7 +70,7 @@ Running now, worktree under /home/user on this session's machine; all
 work is on the branch of that name:
 | Branch claude/ | State at 22:40Z | Next step for the lead |
 |---|---|---|
-| w-social-cover (wt-social) | carousel p1: all five slides made, photographs | |
+| w-social-cover (wt-social) | carousel p1: five slides made, photographs | |
 | | accepted; seven mends asked (slides 2 and 3 need | |
 | | scenes, a hard band at the top) | judge, show owner |
 | w-social-film (wt-real) | cinematic p3: eight changes to script and | |
@@ -80,7 +80,7 @@ work is on the branch of that name:
 | w-buyer-fix (wt-buyer) | a real client's social order stops for want of | |
 | | buyer facts; comments misread; eleven findings | review, join |
 | w-motion-art (cloud) | film p2: story and sound hold, look refused; | |
-| | being remade calm, real materials | three key frames |
+| | remade calm, real materials | three key frames |
 | w-site-lift (wt-site3) | home, Insurance Brokers and the Marketing | |
 | | opening agreed; two Marketing sections left | look at every page |
 | w-profile-2 (wt-lang) | the client profile, one for every service | |
@@ -91,8 +91,9 @@ work is on the branch of that name:
 
 Joined: site-inner, chat-record (and tools/lead/, the lead's helpers),
 social-buyer, real-people, join-6
-(approve-form, no-operator, host-2, comments), pool-use. Order of joining: profile-2,
-people-fix, buyer-fix, then the pieces. The owner's product PDF is read in full into
+(approve-form, no-operator, host-2, comments), pool-use.
+Order of joining: profile-2, people-fix, buyer-fix, then the pieces.
+The owner's product PDF is read in full into
 his own client profile (86 facts, on w-profile-2).
 Cloud workers must not use the message tool to report: it waits for a
 permission nobody gives. They push, and end with their report as text.
