@@ -18,7 +18,8 @@ const seat = (ar) => async ({ task }) => JSON.stringify({ lines: JSON
   .map(({ id }) => ({ id, ar: ar(id) })) });
 const ctx = (ar) => ({ seat: seat(ar),
   cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'form-')) });
-const word = () => 'أرسلوا طلبكم';
+const word = (id) => (id === 'consent' ? 'أوافق على المعالجة خارج الإمارات'
+  : 'أرسلوا طلبكم');
 
 test('the words follow the signed facts and name no time', async () => {
   const en = formEnglish(facts(TICK));
@@ -45,5 +46,17 @@ test('a missing word or form is refused', () => {
 
 test('an Arabic reply time is refused', async () => {
   await assert.rejects(contactFormDraft(ctx((id) => (id === 'success'
-    ? 'نرد خلال يوم' : word())), facts(TICK)), /reply time/);
+    ? 'نرد خلال يوم' : word(id))), facts(TICK)), /reply time/);
+});
+
+test('a line the gate would refuse goes back to our writer', async () => {
+  const f = facts(TICK);
+  let n = 0;
+  const once = ctx((id) => word(n > 1 ? id : 'name'));
+  const { seat: say } = once;
+  once.seat = async (x) => { n += 1; return say(x); };
+  const draft = await contactFormDraft(once, f);
+  assert.equal(n, 2);
+  assert.match(draft.group.lines.find((l) => l.id === 'consent').ar,
+    /الإمارات/);
 });

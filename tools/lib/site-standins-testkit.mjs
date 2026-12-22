@@ -80,6 +80,7 @@ function restated(task) {
 /** Filler Arabic for each first-screen line, product names kept. */
 const screenAr = (task) => ({ lines: JSON.parse(task.slice(
   task.lastIndexOf('[{'))).map(({ id, en }) => ({ id, ar: [AR.split('،')[0],
+  ...(/UAE/.test(en) ? ['الإمارات'] : []),
   ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
   .join(' ') })) });
 

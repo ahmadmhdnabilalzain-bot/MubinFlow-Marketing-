@@ -3,6 +3,7 @@
 // the Arabic is the Arabic seat's, gated with the first screen's lines.
 // No word promises a reply time.
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
+import { engineFaults } from './site-engine-check.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -31,12 +32,13 @@ export const formEnglish = (f) => ({ name: 'Your name',
   failed: 'Your request was not sent. Please try again.' });
 
 /** Why the Arabic lines are refused: each sent one must come back. */
-const faultsOf = (f, sent) => (back) => sent.flatMap(({ id }) => {
+const faultsOf = (f, sent) => (back) => sent.flatMap(({ id, en }) => {
   const ar = String(list(back).find((l) => l.id === id)?.ar ?? '').trim();
   if (!ARABIC.test(ar)) return [`${id}: has no Arabic line`];
   if (ar.length > MAX) return [`${id}: is over ${MAX} characters`];
   if (TIME.test(ar)) return [`${id}: names a time; promise no reply time`];
-  return faultLines(copyFaults({ [id]: ar }, f));
+  return [...faultLines(copyFaults({ [id]: ar }, f)),
+    ...engineFaults([{ id, ar, en }])];
 });
 
 const RULES = 'You write Modern Standard Arabic for the contact form of a '

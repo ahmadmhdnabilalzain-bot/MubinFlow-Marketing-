@@ -25,7 +25,8 @@ export const FACTS = { client: 'Demo Bakery', sector: 'food-drink',
 /** The stand-in Arabic words of the contact form, one for each id. */
 export const formSaid = (task) => JSON.stringify({ lines: JSON
   .parse(task.slice(task.indexOf('[{'), task.indexOf('}]') + 2))
-  .map(({ id }) => ({ id, ar: 'أرسلوا طلبكم' })) });
+  .map(({ id, en }) => ({ id, ar: /UAE/.test(en)
+    ? 'أوافق على المعالجة خارج الإمارات' : 'أرسلوا طلبكم' })) });
 
 /** A seat that answers each call, counting them; `die` names one. */
 export function ctxOf(cacheDir, die = null) {
