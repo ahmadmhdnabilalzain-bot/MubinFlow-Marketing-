@@ -10,6 +10,7 @@ import path from 'node:path';
 import { buildMatchStep, REPAIRS } from './lib/build-match-step.mjs';
 import { fileSha } from './lib/build-folder.mjs';
 import { matchDue } from './lib/build-match.mjs';
+import { stateOf } from './lib/website-state.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 
 const put = (file, text) => {
@@ -202,3 +203,14 @@ test('a waiting order names the build it waits on, to be told once',
       assert.equal((await run(w, deps)).waits, '1|build|a');
     }
   });
+
+test('the state names which build the comparison is of', () => {
+  const base = read(world().file);
+  const at = (records) => stateOf({ ...base, records,
+    signed: ['brief-confirm', 'website-build'], conceptPath: 'cards',
+    cardPick: undefined });
+  assert.equal(at(base.records).step, 'build-match');
+  assert.equal(at(base.records).round, 1);
+  assert.equal(at([...base.records, { ...base.records[0],
+    finished: 'b' }]).round, 2);
+});

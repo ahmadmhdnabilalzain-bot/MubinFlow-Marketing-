@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
+import { buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
@@ -57,7 +58,10 @@ export function stateOf(order, floorReady = true) {
     return { step: 'ready-to-judge', of: step, round,
       ahead: aheadOf(order, step) };
   }
-  return { step, ahead: aheadOf(order, step) };
+  // each build record is compared afresh: its number names the run
+  const build = step === 'build-match' ? buildRecordOf(order) : null;
+  return { step, ahead: aheadOf(order, step),
+    ...(build ? { round: build.n } : {}) };
 }
 
 /** The steps after `step`; a static site holds no film, so its time

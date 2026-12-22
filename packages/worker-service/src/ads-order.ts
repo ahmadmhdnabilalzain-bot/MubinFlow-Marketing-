@@ -4,6 +4,7 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
+import { tellGaveUps } from "./gave-up";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
@@ -356,7 +357,8 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
   await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
   return { job: `ads-order:${r.order}`, slot: s.step,
-    state: n >= MAX_TRIES ? "gave-up" : "retrying" };
+    state: n >= MAX_TRIES ? "gave-up" : "retrying",
+    why: s.held[s.step]![0]! };
 }
 
 /** Takes each paid ads order of a client forward as far as it goes. */
@@ -367,5 +369,6 @@ export async function adsOrderJobs(e: JobEnv, p: AdsPorts, client: string,
     const ran = await one(e, p, client, order, at);
     if (ran) out.push(ran);
   }
+  await tellGaveUps(e, client, out, at);
   return out;
 }

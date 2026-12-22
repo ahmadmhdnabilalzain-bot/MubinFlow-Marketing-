@@ -61,6 +61,7 @@ export async function heldStep(h: Held): Promise<boolean> {
         return r;
       });
     if (ran?.state === "done") return true;
+    if (ran?.state === "gave-up") h.out.push(ran);
     const now = await k.ports.state(client, order);
     if (ran && (now.round ?? 1) > (st.round ?? 1)) return true;
   }

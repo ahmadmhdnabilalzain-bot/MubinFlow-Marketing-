@@ -233,8 +233,8 @@ async function failed(e: JobEnv, key: string, order: string, plan: AdsPlan,
   rec.failures += 1;
   rec.held.error = String((x as Error).message).slice(0, 200);
   await e.records.put(CATALOGUES, key, rec);
-  return jobOf(order, "error", rec.failures >= MAX_TRIES ? "gave-up"
-    : "retrying");
+  return { ...jobOf(order, "error", rec.failures >= MAX_TRIES ? "gave-up"
+    : "retrying"), why: rec.held.error! };
 }
 
 /** Takes each paid ads order of a client through its catalogue step. */
