@@ -1038,5 +1038,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "a client's documents reach every service's agents"
+ },
+ {
+  "id": "4zq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "one profile a client, read by every service"
  }
 ]

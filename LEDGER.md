@@ -4695,3 +4695,9 @@ The owner's words are in
   what a client gives us, for any service, is read and handed to every
   service's agents for that client; a service that was not given it
   turns the check red.
+- **4zq** (2026-12-22) Owner, sharing the Insurance Broker Edition
+  document again: "But it should have been in the client profile. And now
+  i am the client". Rule: a client has one profile. What they give or
+  say, in any order or chat (documents, links, products, buyers, brand,
+  answers, comments), is kept there once with its source, and every
+  service reads it from there; it is never held by one order only.

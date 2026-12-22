@@ -28979,6 +28979,29 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zq",
+   "source": {
+    "ledger": "4zq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But it should have been in the client profile. And now i ",
+    "am the client\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One client profile store with sources; every service's ",
+    "seats read it; a document given in one order is known to ",
+    "the next."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T19:55Z (lead)
+Updated: 2026-12-22T20:05Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zo).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zq).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,8 +25,13 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 19:55Z)
+## Current state (22 December, 20:05Z)
 
+- The owner went to sleep at about 20:00Z ("keep going").
+- 4zp, 4zq: the social seats never got his product document; everything a
+  client gives belongs in one client profile that every service reads:
+  claude/w-client-profile. claude/w-join-6 reviews and joins approve-form,
+  no-operator, host-2, comments (all finished or finishing).
 - 4zi, 4zj: people in our pictures look fake to the owner; his bar is a
   short video he sent. Cause: no code read the pool's picture guides, and
   our fixed words asked for "clean" pictures of an "AI character".
