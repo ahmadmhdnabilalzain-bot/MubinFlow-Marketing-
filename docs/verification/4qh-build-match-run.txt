@@ -1,0 +1,21 @@
+4qh live run, 2026-12-22 (real visual-flow tool, real screenshots,
+owner-judged order, no model call). The last refusal below is another,
+earlier gate (4nt): the 4qh gate no longer stands in the way.
+
+order opened: <run>/order.json
+$ owner-answer
+OWNER-ANSWER <run>/order.json: c-1 pick
+$ approve, nothing compared
+REFUSED build match: version 1 was not compared with the approved picture; 
+run build-match (4qh)
+$ build-match, drifted page
+BUILD-MATCH <run>/order.json: version 1 differs (white page, approved picture 
+is navy)
+$ approve
+REFUSED build match: version 1 differs from the approved picture: white page, 
+approved picture is navy
+$ build-match, rebuilt page
+BUILD-MATCH <run>/order.json: version 1 match
+$ approve
+REFUSED floor of the whole list: page C-0001-J001 v1 has no passing verdict; 
+it is not put to the client for approval

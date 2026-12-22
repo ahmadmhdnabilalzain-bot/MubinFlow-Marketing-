@@ -1244,9 +1244,12 @@
  {
   "id": "4qh",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "fix": "go records the chosen preview; the build is judged against it"
+  "grade": "enforced",
+  "evidence": [
+   "tools/build-match.test.mjs",
+   "test: 4qh: the approve command is shut until build-match passes",
+   "test: 4qh: the go keeps the picked preview, file and fingerprint"
+  ]
  },
  {
   "id": "4qi",
