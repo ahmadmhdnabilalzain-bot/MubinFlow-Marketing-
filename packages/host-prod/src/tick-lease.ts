@@ -7,6 +7,7 @@ import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { ProdHost } from "./build";
 import { idFrom, logError } from "./error-log";
 import type { RunnerStep } from "./runner-steps";
+import { queueTeamAlert } from "./runner-outbox";
 
 export const PERIOD_MS = 5 * 60_000;
 /** A holder that stops renewing loses the lease after this long. */
@@ -80,10 +81,8 @@ async function tell(h: ProdHost, since: string, to: string | undefined) {
     ts: h.time.iso() });
   if (!to) return "logged only: MARKETING_OPERATIONS_EMAIL is not set";
   // one mail for each silence: the id carries the last tick
-  await h.db.query("insert into host_kv values ('outbox', $1, $2, $3) on "
-    + "conflict (area, key) do nothing", [`tick-silent/${since}`,
-    JSON.stringify({ to, subject: "The service has stopped ticking",
-      en: text, reason: "team-alert" }), h.time.iso()]);
+  await queueTeamAlert(h.db, { id: `tick-silent/${since}`, to,
+    subject: "The service has stopped ticking", text }, h.time.iso());
   return "team told";
 }
 
