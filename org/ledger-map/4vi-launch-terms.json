@@ -982,5 +982,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "a comment mends, is remembered, and teaches the app"
+ },
+ {
+  "id": "4zi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "realism knowledge reaches every picture prompt"
  }
 ]

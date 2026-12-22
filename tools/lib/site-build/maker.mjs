@@ -109,11 +109,10 @@ const sceneOf = (json, theme) => {
 };
 
 /** The staged screens trimmed to content, each with its crops and,
- * where one is filed, its phone twin; the home tours' own crops
- * (`toured`) end on whole rows. */
-const preparedScreens = async (out, whole, ids, toured, captures) =>
-  typed(await rowScreens(out, await focusScreens(out,
-    await cropScreens(out, whole, ids), ids, whole), toured), captures);
+ * where one is filed, its phone twin. */
+const preparedScreens = async (out, whole, ids, captures) => typed(
+  await focusScreens(out, await cropScreens(out, whole, ids), ids, whole),
+  captures);
 
 /** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
@@ -150,8 +149,7 @@ export async function buildSite(d) {
       copy.firstScreen) };
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
-      ...base.captures.map((a) => a.id)])],
-    base.first.groups.flatMap((g) => g.screens), base.captures);
+      ...base.captures.map((a) => a.id)])], base.captures);
   base.filed = filedOf(d.order, d.read);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;

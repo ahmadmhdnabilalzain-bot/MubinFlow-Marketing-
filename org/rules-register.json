@@ -28770,6 +28770,30 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zi",
+   "source": {
+    "ledger": "4zi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Why the people in the picture looks fake? I gave you ",
+    "plenty of knowledge related to prompting generation so ",
+    "that in such cases they are realistic 100%\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The packs' photography and realism pages reach each ",
+    "picture and film prompt, and a realism check refuses ",
+    "people that look generated."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

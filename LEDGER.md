@@ -4631,3 +4631,10 @@ The owner's words are in
   lesson that ends in a check for every client. The client picks the
   direction of a campaign from a few ideas in plain words before
   anything is designed, once an order.
+- **4zi** (2026-12-22) Owner, on the people in the social pictures: "Why
+  the people in the picture looks fake? I gave you plenty of knowledge
+  related to prompting generation so that in such cases they are
+  realistic 100%". Rule: the seat that writes a picture or film prompt
+  is handed the photography and realism knowledge of the packs, by code;
+  a picture whose people look generated is refused before the client
+  sees it.

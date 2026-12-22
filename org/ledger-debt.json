@@ -779,5 +779,19 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zi",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "The packs' photography and realism pages reach each picture and film",
+   "prompt, and a realism check refuses people that look generated."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]
