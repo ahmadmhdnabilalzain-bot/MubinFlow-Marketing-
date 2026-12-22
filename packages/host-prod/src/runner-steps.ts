@@ -177,6 +177,24 @@ RunnerStep {
   } };
 }
 
+/** Work held for a missing tool is asked for every minute, so it is
+ * taken up within a minute of the tool's return. */
+function toolWaitStep(h: ProdHost, w: RunnerWiring, owner: string):
+RunnerStep {
+  return { id: "tool-wait", everyMs: MIN, run: async () => {
+    const env = jobsEnv(h, w, owner), out: unknown[] = [];
+    await eachClient(await clientsOf(h)(), async (c) => {
+      const held = await env.records.get<{ waits: boolean }>("tool-wait", c);
+      const jobs = await env.records.list<{ lastError?: string }>(
+        "job-state", `${c}/`);
+      if (!held?.waits && !jobs.some((j) => j.value.lastError
+        ?.startsWith("not connected: missing-tool"))) return;
+      out.push(...await runJobs(env, c, h.time.iso()));
+    });
+    return out;
+  } };
+}
+
 function deliveryStep(h: ProdHost, w: RunnerWiring): RunnerStep {
   return { id: "delivery", everyMs: 5 * MIN, run: async () => {
     if (!w.order || !w.deliver) return [];
@@ -204,7 +222,8 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), lessonsExportStep(h), siteBarStep(h, w),
+    jobsStep(h, w, owner), toolWaitStep(h, w, owner),
+    lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),
     renewalStep(h),
