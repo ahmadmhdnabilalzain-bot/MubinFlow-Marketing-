@@ -9,6 +9,8 @@ import { promiseFaults } from './site-promises.mjs';
 const RULES = [
   ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
   ['CRM or ERP', /\b(?:CRM|ERP)\b/i],
+  ['CRM or ERP', /إدارة علاقات العملاء|تخطيط موارد ال(?:مؤسس|منش)/],
+  ['a numeric date; name the month', /\b\d{1,2}[/]\d{1,2}[/]\d{2,4}\b/],
   ['a later product', /coming[- ]soon|\broadmap\b|launching soon/i],
   ['a compliance claim',
     /\bcompli(?:ant|ance)\b|\bcertifi\w+|\bregulator\w*|\bISO\s?\d/i],

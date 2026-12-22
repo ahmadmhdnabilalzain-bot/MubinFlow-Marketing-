@@ -3,8 +3,7 @@ $ concept
 the signed website-concept is used as it stands
 
 $ make website-brief held
-REMAKE website-brief: source corrected before the client's approval
-WAITING website-brief: held (4ua): the review and sign-off of website-brief v3 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"website-brief","version":3,"agent":"operations-manager"} with `ledger`, `words` and `date` quoting the owner
+WAITING website-brief: the client has not yet approved it on their page
 seat calls: 0; agent runs: none
 
 $ make measurement-plan held
@@ -12,8 +11,8 @@ REFUSED make-exists: measurement-plan is already made and signed off for this or
 seat calls: 0; agent runs: none
 
 $ make arabic-brand-sheet held
-WAITING arabic-brand-sheet: held (4ua): the review and sign-off of arabic-brand-sheet v1 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"arabic-brand-sheet","version":1,"agent":"creative-director"} with `ledger`, `words` and `date` quoting the owner
-seat calls: 0; agent runs: none
+WAITING arabic-brand-sheet: held (4ua): the review and sign-off of arabic-brand-sheet v2 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"arabic-brand-sheet","version":2,"agent":"creative-director"} with `ledger`, `words` and `date` quoting the owner
+seat calls: 1; agent runs: none
 
 $ make website-copy held
 REFUSED make-needs: website-copy: arabic-brand-sheet is not signed off
@@ -22,10 +21,8 @@ seat calls: 0; agent runs: none
 === the lead writes the lift entries; new processes ===
 
 $ make website-brief lifted
-RECORDED website-brief make by account-manager (USD 0.0000)
-RECORDED website-brief sign-off by operations-manager (approved) (USD 0.0042)
-AWAITING website-brief: the client's typed confirming word signs it (signoff <order> website-brief --typed <word>)
-seat calls: 0; agent runs: review website-brief, sign website-brief
+WAITING website-brief: the client has not yet approved it on their page
+seat calls: 0; agent runs: none
 
 $ make measurement-plan lifted
 REFUSED make-exists: measurement-plan is already made and signed off for this order; a signed document is not made again
@@ -66,4 +63,4 @@ website-build: needs still open: website-visuals, website-design, website-motion
 signed: assessment-website, council-record, client-brief, website-concept, website-concept-pictures, measurement-plan, website-brief, arabic-brand-sheet, website-copy
 needs met by signed sources: marketing-strategy<-website-brief, access-checklist<-measurement-plan, agency-recommendation<-measurement-plan
 
-Copy of the order: /tmp/w-site-docs-UFUNjO/order
+Copy of the order: /tmp/w-site-docs-98lWIP/order
