@@ -15,6 +15,7 @@ const MARK = /^\s*(?:(?:#{1,3}|[-*])\s+)?/;
 export async function gateOnce(ctx, step, lines, check = () => []) {
   const file = path.join(ctx.cacheDir,
     `gate-${step}-${keyOf(JSON.stringify(lines))}.json`);
+  ctx.gateRecords?.add(path.basename(file, '.json'));
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   const r = await ctx.pageGate(lines, step);
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${

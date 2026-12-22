@@ -20,11 +20,11 @@ async function order(real?: RealKit) {
   await logoEvents(r).add("c", "o", { kind: "picked", concept: "c1-1",
     at: AT });
   const ev = logoEvents(r);
-  return { r, m: standInMakers(r, ev.list, undefined, undefined, real) };
+  return { r, m: standInMakers(r, ev.list, undefined, real) };
 }
 
 describe("the kit step with the real maker joined", () => {
-  it("reaches mock-ups, signage and packaging, and passes its gates",
+  it("reaches mock-ups and signage, no packaging (4wy), and passes its gates",
     async () => {
       const real: RealKit = { identityOf: async () => sidra,
         build: (id) => buildKitFull(id) };
@@ -37,13 +37,14 @@ describe("the kit step with the real maker joined", () => {
       }
       expect(paths).toContain("logo/mockups/sidra-card.png");
       expect(paths).toContain("logo/signage/sidra-fascia.pdf");
-      expect(paths).toContain("logo/packaging/sidra-carton-sleeve.pdf");
+      expect(paths.filter((p) => /packaging/.test(p))).toEqual([]);
       expect(Object.keys(w.kit ?? {})).not.toContain("logo/logo.txt");
       expect(await m.gates("c", "o")).toMatchObject({ ok: true });
       expect(await m.deliver("c", "o")).toMatchObject({ ok: true });
       const z = (await logoWorkOf(r, "c", "o")).zip!;
       expect(z.paths).toContain("logo/mockups/sidra-card.png");
-      expect(z.paths).toContain("logo/packaging/sidra-label.pdf");
+      expect(z.paths.filter((p) => /packaging|strategy/.test(p)))
+        .toEqual([]);
     }, 240_000);
   it("holds when the maker refuses the identity, with its reason",
     async () => {
