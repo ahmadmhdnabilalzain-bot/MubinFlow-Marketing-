@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -26118,11 +26118,9 @@
    "words": [
     "// must make the same entries again."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-file/tests/parts.test.ts"
    ]
   },
   {
@@ -26210,6 +26208,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-file/src/parts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Lines cut into groups of at most `limit` bytes each. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-file/tests/parts.test.ts"
    ]
   },
   {
@@ -35610,7 +35621,7 @@
    "check": "code",
    "evidence": [
     "packages/site-deploy/tests/cloudflare-site.test.ts",
-    "packages/site-deploy/tests/form-server.test.ts"
+    "packages/site-deploy/tests/fake-cloudflare.ts"
    ]
   },
   {
@@ -35689,7 +35700,7 @@
   },
   {
    "id": "packages/site-deploy/src/credential.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "// code that calls `withHost` never sees the value; every ",
@@ -35712,8 +35723,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/form-provision.test.ts",
-    "packages/site-deploy/tests/hold-batch.test.ts"
+    "packages/site-deploy/tests/fake-d1.ts",
+    "packages/site-deploy/tests/form-provision.test.ts"
    ]
   },
   {
@@ -35815,8 +35826,64 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/form-provision.test.ts",
-    "packages/site-deploy/tests/hold-batch.test.ts"
+    "packages/site-deploy/tests/fake-d1.ts",
+    "packages/site-deploy/tests/form-provision.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/launch/account.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the host lists 100 a page and refuses a title twice"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/review-site-launch.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/launch/domain.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// Their mail records are never replaced."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/launch/names.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** The sender: a subdomain kept for sending, never the ",
+    "domain whose"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/launch/stage.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// never indexed, with the same checks the live address ",
+    "gets. The form"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35923,8 +35990,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/hold-batch.test.ts",
-    "packages/site-deploy/tests/seal.test.ts"
+    "packages/site-deploy/tests/fake-d1.ts",
+    "packages/site-deploy/tests/hold-batch.test.ts"
    ]
   },
   {
