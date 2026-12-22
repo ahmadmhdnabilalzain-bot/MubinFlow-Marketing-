@@ -7,6 +7,12 @@
  ],
  "infra": [
   {
+   "why": "hands the card steps their seams; makes no call itself",
+   "files": [
+    "tools/lib/card-deps.mjs"
+   ]
+  },
+  {
    "why": "the usage gateway: every call, loop or not, passes it",
    "files": [
     "tools/lib/usage.mjs"
@@ -167,6 +173,12 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "reads a filed record's model (4yr); imports a pure function",
+   "files": [
+    "tools/lib/past-seats.mjs"
+   ]
+  },
   {
    "why": "cases of the generated film's reach test: fake doors, nothing sent",
    "files": [
