@@ -83,3 +83,12 @@ test('a menu item keeps its whole words', () => {
   assert.deepEqual(read('Home; Products to the Home row; Marketing page'),
     ['Home', 'Products', 'Marketing']);
 });
+
+test('a finding that denies demo data brings no demo label', () => {
+  for (const finding of ['Real bookings, no demo data.',
+    'These are not demo data.', 'Taken without any demo data.']) {
+    assert.ok(!demoScreens({}, { brandAndAssets: {
+      inventoryResultPerAsset: [{ asset: 'App screenshots', finding }] } }),
+    finding);
+  }
+});

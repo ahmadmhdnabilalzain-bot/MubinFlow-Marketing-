@@ -37,13 +37,14 @@ export async function keepUploads(h: ProdHost, client: string,
   }
 }
 
-/** A client's uploads are their order's brand folder, so no other
- * brand's file is ever taken for it. A folder already named stays. */
+/** A client's uploads folder is their order's brand folder, empty or
+ * not, so the host's shared folder is never searched for their mark. A
+ * folder already named stays. */
 export function brandOnOrder(orderFile: string): void {
   const dir = path.join(path.dirname(orderFile), "uploads");
   const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
     { brandDir?: string };
-  if (order.brandDir || !fs.existsSync(dir)) return;
+  if (order.brandDir) return;
   fs.writeFileSync(orderFile, `${JSON.stringify({ ...order,
     brandDir: dir }, null, 2)}\n`);
 }

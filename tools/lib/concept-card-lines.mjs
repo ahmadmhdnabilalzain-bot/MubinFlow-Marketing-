@@ -75,12 +75,15 @@ export function withCardLines(layout, lines) {
   return [...kept.slice(0, cut), ...lines, ...kept.slice(cut)];
 }
 
+const DENIED = /\b(no|not|without)\b[^.;,]{0,20}demo data/i;
+
 /** Whether a screen of this order holds demo data: a registered screen
  * says so, or the signed brief's inventory says it of the screenshots. */
 export function demoScreens(order, brief) {
   if (list(order.screenAssets).some((a) => a.demo === true)) return true;
   return list(brief?.brandAndAssets?.inventoryResultPerAsset).some((a) =>
-    /screenshot|screen/i.test(a.asset) && /demo data/i.test(a.finding));
+    /screenshot|screen/i.test(a.asset) && /demo data/i.test(a.finding)
+    && !DENIED.test(a.finding));
 }
 
 /** The two words of the first screen, as every whole page states them
