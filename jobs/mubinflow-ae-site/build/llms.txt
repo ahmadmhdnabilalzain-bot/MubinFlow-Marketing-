@@ -1,0 +1,17 @@
+# mubinflow-ae-site
+
+> MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place. Each product is a complete system for one sector, covering everything a business in it needs. Built for UAE businesses of every size, in Arabic and English.
+
+Last updated: 2026-12-22
+
+## Core pages
+
+- [MubinFlow - Insurance Brokers and MubinFlow - Marketing](https://mubinflow.ae/en/): MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place. Each product is a complete system for one sector, covering everything a business in it needs. Built for UAE businesses of every size, in Arabic and English.
+- [MubinFlow - Insurance Brokers: Broker Software in the UAE](https://mubinflow.ae/en/insurance-brokers.html): Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers. Sales, service, claims, finance and payroll work from the same live data, with a personal app for individual customers and a portal for corporate clients. Book a demo of MubinFlow - Insurance Brokers, set up around your lines of business.
+- [MubinFlow - Marketing: one system for your UAE marketing](https://mubinflow.ae/en/marketing.html): MubinFlow - Marketing is a complete system for a company's marketing work, from social posts and ads to logos, websites and search content. Built for UAE businesses of every size, the system works in Arabic and English. Its screens bring planned content and creative ideas into one place.
+- [About us: complete business systems by sector, in Dubai](https://mubinflow.ae/en/about.html): QuotesDone Technologies, in Dubai, United Arab Emirates, builds all-in-one business solutions sector by sector. Each product is a complete system for one sector, made for UAE businesses of every size, small, mid-sized and large, with Arabic and English given equal standing.
+- [Book a MubinFlow - Insurance Brokers demo | Contact in Dubai](https://mubinflow.ae/en/contact.html): Use this contact form to book a demo of MubinFlow - Insurance Brokers, or to send a question about your business. Each of our products is a complete system for one sector, built for UAE businesses of every size. Our team answers every request.
+
+## Full text
+
+- [llms-full.txt](https://mubinflow.ae/llms-full.txt): the facts of the site in one plain file.
