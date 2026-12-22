@@ -37,6 +37,10 @@ export function pickedCard(order) {
   return found.filled;
 }
 
+/** A concept names at most this many screens: the contract's own schema
+ * refuses more, and filed documents hold the same first ones. */
+const SCREENS_MAX = 6;
+
 /** The registered screens of the products the pick allows no invented
  * figures for: [] when the order holds none. */
 export function figureScreens(order) {
@@ -50,8 +54,9 @@ function screensFor(order, card) {
   const extra = figureScreens(order);
   const first = extra.filter((a, i) => extra.findIndex((b) => b.product
     === a.product) === i);
-  return [...new Set([...screenIdsOf(card), ...first.map((a) => a.id),
-    ...extra.map((a) => a.id)])];
+  const own = screenIdsOf(card).slice(0, SCREENS_MAX - first.length);
+  return [...new Set([...own, ...first.map((a) => a.id),
+    ...extra.map((a) => a.id)])].slice(0, SCREENS_MAX);
 }
 
 /** The whole page as sections, from the live products: the maker fills
