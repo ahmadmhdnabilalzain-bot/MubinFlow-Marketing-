@@ -1,0 +1,49 @@
+[12-07T04:18] website-build tried: host down
+HAND EDIT assessment-website: docs/assessment-website.json
+HAND EDIT website-concept: docs/website-concept.json
+HAND EDIT website-concept-pictures: docs/website-concept-pictures.json
+HAND EDIT measurement-plan: docs/measurement-plan.json
+HAND EDIT arabic-brand-sheet: docs/arabic-brand-sheet.json
+HAND EDIT website-brief: docs/website-brief.json
+HAND EDIT website-copy: docs/website-copy.json
+RECORDED website-visuals make by generation-specialist
+[12-07T04:18] judge (stand-in review), pictures made 2: website-visuals: remade once, waits for the creative director's second review
+[12-07T04:18] judge (stand-in review), pictures made 2: website-visuals: the creative director still asks for changes after the remake
+gave up: demo-bakery o-picture website-visuals: website-visuals: the creative director still asks for changes after the remake
+[12-07T04:18] ops mail: demo-bakery, order o-picture, step website-visuals: website-visuals: the creative director still asks for changes after the remake. For the record only: nothing waits for an answer.
+[12-07T04:18] CLIENT: We are now working on your website. We expect it in about 15 minutes.
+[12-07T04:18] CLIENT: One of your pictures is not yet up to our standard. We will make a fresh one on our own. You do not need to do anything.
+[12-07T04:36] website-build tried: host down
+[12-07T04:36] judge (stand-in review), pictures made 2: website-visuals: the creative director still asks for changes after the remake
+[12-07T04:54] judge (stand-in review), pictures made 2: website-visuals: the creative director still asks for changes after the remake
+gave up: demo-bakery S1 audit-technical: audit-technical: stand-in audit door is down
+[12-07T04:54] ops mail: demo-bakery, order S1, step audit-technical: audit-technical: stand-in audit door is down. For the record only: nothing waits for an answer.
+[12-07T04:54] CLIENT: There is a short delay with your marketing work. We are on it and expect to be back on track in about 1 hour.
+[12-07T05:12] judge (stand-in review), pictures made 2: website-visuals: the creative director still asks for changes after the remake
+[12-07T05:12] --- one hour on
+[12-07T06:18] website-build tried: host down
+[12-07T06:18] judge (stand-in review), pictures made 2: website-visuals: the creative director still asks for changes after the remake
+gave up: demo-bakery o-build website-build: stand-in host is down
+[12-07T06:18] ops mail: demo-bakery, order o-build, step website-build: stand-in host is down. For the record only: nothing waits for an answer.
+[12-07T06:18] CLIENT: We have not been able to finish your marketing work yet. We try again on our own, next in about 4 hours. You do not need to do anything.
+[12-07T06:18] CLIENT: There is a short delay with your website. We are on it and expect to be back on track in about 1 hour.
+[12-07T10:24] website-build tried: host down
+[12-07T10:24] judge (stand-in review), pictures made 2: website-visuals: the creative director still asks for changes after the remake
+[12-07T10:24] CLIENT: We have not been able to finish your website yet. We try again on our own, next in about 4 hours. You do not need to do anything.
+[12-07T10:24] --- the doors come back
+RECORDED website-visuals make by generation-specialist
+[12-08T10:24] judge (stand-in review), pictures made 3: website-visuals: made afresh, waits for the creative director's review
+[12-08T10:24] judge (stand-in review), pictures made 3: website-visuals: the creative director still asks for changes after the remake
+gave up: demo-bakery o-picture website-visuals: website-visuals: the creative director still asks for changes after the remake
+[12-08T10:24] ops mail: demo-bakery, order o-picture, step website-visuals: website-visuals: the creative director still asks for changes after the remake. For the record only: nothing waits for an answer.
+[12-08T10:24] CLIENT: Your turn: please check the site and give your final approval. We carry on at once when you reply, and expect to finish in a few minutes.
+[12-08T10:24] CLIENT: We could not bring one of your pictures up to our standard. We have stopped making new versions of it, so nothing more is spent on it, and it is not used.
+[12-08T10:24] CLIENT: We are reading your site and writing your changes.
+[12-08T10:24] CLIENT: Your change set is ready to read. Sign in to see it, then approve it or send your comments. You have two revision rounds. If we hear nothing in 48 hours, we approve it.
+[12-09T10:24] judge (stand-in review), pictures made 3: website-visuals: the creative director still asks for changes after the remake
+[12-09T10:24] CLIENT: A reminder: your change set is waiting for you. Sign in to approve it or send your comments. After 48 hours of silence we approve it.
+
+website build order: step approve, waits for client
+picture order: round 3, pictures made 3, signed false, waits for team
+search order: done brief,readback,payment,audit-technical,audit-onpage,audit-local,audit-geo,themes,change-set,approval,preview; stuck no
+operations mails 4; operator inbox 0

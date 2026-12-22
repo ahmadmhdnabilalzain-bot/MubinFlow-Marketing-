@@ -138,7 +138,8 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   if (o.stuck) o.stuckAt = at;
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   if (o.stuck) {
-    out.push({ job: `search-order:${o.id}`, slot: o.stuck,
+    // the step alone names the slot; the whole reason is the why
+    out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,
       state: "gave-up", why: o.stuck });
     await tellStop(e, o, at);
   }
@@ -162,7 +163,10 @@ async function weekly(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
  * are. */
 async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
   const key = `delay/search/${o.id}`;
-  if (o.stops) return tellStillTrying(e, o.client, `${key}/still`, at);
+  if (o.stops) {
+    return tellStillTrying(e, o.client, `${key}/still`, at,
+      marketingClientLine("delay.work").en);
+  }
   await tellDelay(e, o.client, key, at, "delay.message-time",
     { what: marketingClientLine("delay.work").en,
       time: timePhrase(restMinutes(0)) });

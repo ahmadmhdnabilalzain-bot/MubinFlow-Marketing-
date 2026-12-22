@@ -7,8 +7,10 @@ import { queueClientMessage } from "./client-messages";
 import { timePhrase } from "./step-times";
 import type { JobEnv, JobRan } from "./jobs";
 
-/** Minutes of rest after the third, fourth and every later failure. */
-export const REST_MINUTES = [60, 240, 1440] as const;
+/** Minutes of rest after the third, fourth, fifth and every later
+ * failure. The last is a week: a step may spend each time it is tried,
+ * so one that keeps failing goes on, but cheaply. */
+export const REST_MINUTES = [60, 240, 1440, 10_080] as const;
 
 /** The rest after `n` rounds of giving up (0: the first). */
 export const restMinutes = (n: number): number =>
@@ -60,7 +62,7 @@ export async function tellDelay(e: JobEnv, client: string, key: string,
 
 /** The first rest failed too: the client hears the truth, once. */
 export async function tellStillTrying(e: JobEnv, client: string,
-  key: string, at: string) {
+  key: string, at: string, what: string) {
   await tellDelay(e, client, key, at, "delay.still-trying",
-    { time: timePhrase(REST_MINUTES[1]) });
+    { what, time: timePhrase(REST_MINUTES[1]) });
 }

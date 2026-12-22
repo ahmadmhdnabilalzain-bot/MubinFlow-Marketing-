@@ -343,7 +343,7 @@
   },
   "delay": {
    "still-trying": [
-    "We have not been able to finish this yet. We try again on our ",
+    "We have not been able to finish {what} yet. We try again on our ",
     "own, next in {time}. You do not need to do anything."
    ],
    "picture-again": [

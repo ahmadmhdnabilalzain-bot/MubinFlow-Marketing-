@@ -3,7 +3,7 @@
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
 import { recordStops, restMinutes, tellStillTrying } from "./stops";
-import { triage } from "./triage";
+import { triage, wordsOf } from "./triage";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
 import { localOf } from "./clock-time";
 import { fileChannelFigures } from "./client-memory";
@@ -139,7 +139,8 @@ async function report(e: JobEnv, client: string, s: JobState,
   at: string) {
   if (s.failures === 3) await triage(e, client, s, at);
   else if (s.failures === 4) {
-    await tellStillTrying(e, client, `delay/${s.job}/${s.slot}/still`, at);
+    await tellStillTrying(e, client, `delay/${s.job}/${s.slot}/still`, at,
+      wordsOf(s.job).en);
   }
 }
 
