@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs a test command with a temporary folder of its own and removes it
 // afterwards, so no test leaves folders behind, pass or fail. The exit
-// code is the command's. Usage: node tools/with-tmp.mjs <cmd> [args...]
+// code is the command's. Usage: node tools/tmp.mjs <cmd> [args...]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,7 +33,7 @@ if (process.argv[1]
   && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [cmd, ...args] = process.argv.slice(2);
   if (!cmd) {
-    console.error('usage: node tools/with-tmp.mjs <cmd> [args...]');
+    console.error('usage: node tools/tmp.mjs <cmd> [args...]');
     process.exit(2);
   }
   process.exitCode = await withTmp(cmd, args);
