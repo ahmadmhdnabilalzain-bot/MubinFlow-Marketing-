@@ -29,8 +29,12 @@ export function linkOf(dest, lang, ctx) {
   const form = ctx.pages.find((p) => p.key === ctx.formKey);
   if (/^#(form|contact)$/i.test(d)) return form
     ? `${urlOf(form.files[lang])}#contact` : null;
-  const page = ctx.pages.find((p) => p.key === keyOf(d.split('#')[0]));
-  return page ? urlOf(page.files[lang]) : null;
+  // a query (which product is asked about) travels with the address
+  const [, path, query = ''] = /^([^?#]*)(\?[^#]*)?/.exec(d);
+  const page = ctx.pages.find((p) => p.key === keyOf(path));
+  if (!page) return null;
+  const at = d.endsWith('#form') && page === form ? '#contact' : '';
+  return `${urlOf(page.files[lang])}${query}${at}`;
 }
 
 /** Every call to action that points nowhere. */

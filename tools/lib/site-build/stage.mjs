@@ -12,7 +12,7 @@ export function stageFaults(first, languages) {
   }
   const out = [];
   first.groups.forEach((g, i) => {
-    for (const k of ['product', 'live', 'note', 'line', 'action']) {
+    for (const k of ['product', 'live', 'note', 'action']) {
       for (const lang of languages) {
         if (!g[k]?.[lang]) out.push(`website-copy home: firstScreen group ${
           i + 1} has no ${lang} "${k}"`);
@@ -44,7 +44,10 @@ const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
  * screens, links: [href] }. */
 export function stageHero(lead, p) {
   const [h1, ...rest] = lead;
-  const text = rest.find((n) => n.k === 'p');
+  // the copy's own first-screen words, where it gives them
+  const head = p.first.headline?.[p.lang];
+  const said = p.first.lead?.[p.lang];
+  const text = said ? { k: 'p', t: said } : rest.find((n) => n.k === 'p');
   const acts = p.first.groups.map((g, i) => (g.action?.[p.lang]
     ? `<a class="btn${i ? ' alt' : ''}" href="${esc(p.links[i])}">${
       esc(g.action[p.lang])}</a>` : '')).join('');
@@ -52,9 +55,11 @@ export function stageHero(lead, p) {
     + `st-${i ? 'b' : 'a'}">\n${name(g, p.lang, 'p')}\n${
       word(g.note, p.lang, 'st-note')}\n<div class="st-stack">\n${
       cards(g, p.lang, p.screens)}\n</div>\n</div>`).join('\n');
+  const title = tagOf(head ? { k: 'h1', t: head } : h1);
+  const lede = text ? tagOf(text, 'lede') : '';
   return `<section class="hero st">\n<div class="st-grid">\n`
-    + `<div class="st-words">\n${tagOf(h1)}\n${text ? tagOf(text, 'lede')
-      : ''}\n<div class="acts">${acts}</div>\n</div>\n${groups}\n</div>\n`
+    + `<div class="st-words">\n${title}\n${lede}\n<div class="acts">${
+      acts}</div>\n</div>\n${groups}\n</div>\n`
     + `</section>`;
 }
 

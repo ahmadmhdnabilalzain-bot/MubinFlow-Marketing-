@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { stageFaults } from './lib/site-build/stage.mjs';
 import { contentBox } from './lib/site-build/crop.mjs';
+import { stageOf } from './lib/site-build/stage-words.mjs';
 
 const both = (t) => ({ en: t, ar: t });
 const group = { product: both('A'), live: both('Live'), note: both('Demo'),
@@ -26,4 +27,32 @@ test('a screen with side margins is cut; a full one is kept', async () => {
   assert.ok(cut.width < 2880 * 0.7 && cut.left > 2880 * 0.15);
   assert.ok(cut.top > 0, 'the header bar goes with the margins');
   assert.equal(await contentBox(`${at}/broker-home.webp`), null);
+});
+
+const concept = { screenIds: ['home', 'claims', 'fleet', 'calendar'],
+  motion: 'Two turns: home, fleet, claims in turn; then calendar.' };
+const copy = { firstScreen: { headline: both('H'), lead: both('L'),
+  products: ['Brokers', 'Marketing'], liveMark: both('Live'),
+  demoLabel: both('Demo'), menu: [{ en: 'Home' }, { en: 'Products' },
+    { en: 'About' }],
+  actions: [{ product: 'Marketing', label: both('Start') },
+    { product: 'Brokers', label: both('Book') }] } };
+const pages = [{ key: 'home', copy: { callsToAction: [
+  { destination: '/contact' }, { destination: '/marketing' }] } },
+{ key: 'about' }];
+
+test('the copy, concept and order make each product’s group', () => {
+  const first = stageOf(copy, { pages, concept,
+    assets: [{ id: 'calendar', product: 'Marketing' }] });
+  const [brokers, marketing] = first.groups;
+  assert.deepEqual(brokers.screens, ['home', 'fleet', 'claims']);
+  assert.deepEqual(marketing.screens, ['calendar']);
+  assert.equal(brokers.action.en, 'Book');
+  assert.equal(marketing.to, '/marketing');
+  assert.deepEqual(first.menu.map((m) => m.to),
+    ['/', '/#products', '/about']);
+});
+
+test('no firstScreen in the copy gives no staged screen', () => {
+  assert.equal(stageOf({}, { pages, concept }), null);
 });
