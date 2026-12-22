@@ -1120,7 +1120,29 @@
           "MubinFlow - Marketing"
         ]
       }
-    }
+    },
+    "shown": [
+      {
+        "id": "card-s-3",
+        "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb"
+      },
+      {
+        "id": "card-s-4",
+        "picture": "sha256:67c4f23e0d3517293a96e590b59c16dc61bade3ee3fce628471e4e0f032bab33"
+      },
+      {
+        "id": "card-b-3",
+        "picture": "sha256:4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09"
+      },
+      {
+        "id": "card-s-1",
+        "picture": "sha256:fa31f293653beadd398b751456a74f54aa0144083a17e28724f0253990f3f8cc"
+      },
+      {
+        "id": "card-s-2",
+        "picture": "sha256:85d5819d2ef49bf96216290d9ecf90871e00fe90142feaf5a0568ef362956fff"
+      }
+    ]
   },
   "screenAssets": [
     {
@@ -1219,6 +1241,20 @@
       "step": "website-concept-pictures",
       "shown": [
         "card-s-3"
+      ],
+      "picked": "card-s-3",
+      "at": "2026-12-21T20:45:25.032Z"
+    },
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "concept-card-pick",
+      "shown": [
+        "card-s-3",
+        "card-s-4",
+        "card-b-3",
+        "card-s-1",
+        "card-s-2"
       ],
       "picked": "card-s-3",
       "at": "2026-12-21T20:45:25.032Z"

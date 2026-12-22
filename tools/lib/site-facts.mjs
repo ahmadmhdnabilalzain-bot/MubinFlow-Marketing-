@@ -10,6 +10,7 @@ import { currentWords } from './site-current.mjs';
 import { needSentences, shortOf, sourceOf } from './site-source.mjs';
 import { legalOf } from './site-legal.mjs';
 import { intakeFile } from './need-sources.mjs';
+import { proofOf } from './site-proof.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const val = (i, k) => i?.floor?.[k]?.value ?? '';
@@ -60,20 +61,6 @@ function usedIn(concept, screens) {
     n.replace(/\.\w+$/, '')}(?![\\w-])`).test(text));
 }
 
-function proofOf(products, intake) {
-  const day = (v) => String(v ?? '').slice(0, 10);
-  const uploads = list(intake?.uploads);
-  const rows = products.filter((p) => p.screens
-    .some((n) => uploads.some((u) => u.name === n))).map((p) => ({
-    item: `Demo screens of ${p.name} (fictional data): ${
-      p.screens.length} files on file`, bringer: 'client',
-    arrives: day(uploads.find((u) => p.screens.includes(u.name))?.at) }));
-  const licence = val(intake, 'licence');
-  return [...rows, ...(licence ? [{ item: licence, bringer: 'client',
-    arrives: day(intake.clientConfirmedAt) }] : [])]
-    .filter((r) => /^\d{4}-\d\d-\d\d$/.test(r.arrives));
-}
-
 /** Pages, products and actions by the one source rule; the intake fills
  * only what the signed documents do not say. */
 function sourced(order, intake, brief, live, concept) {
@@ -84,7 +71,8 @@ function sourced(order, intake, brief, live, concept) {
       order.screenAssets);
     return { ...p, screens, used: usedIn(concept, screens) };
   });
-  return { ...src, products, proof: proofOf(products, intake),
+  return { ...src, products,
+    proof: proofOf(products, intake, order.screenAssets),
     pages: src.pages.length ? src.pages : pagesOf(intake) };
 }
 
@@ -130,6 +118,7 @@ export function factsOf(order) {
       .flatMap((c) => String(c.name).replace(/\(.*?\)/g, '').split(','))
       .map((n) => n.trim()).filter(Boolean),
     forbidden: list(brief?.brandAndAssets?.forbiddenClaims),
+    baseline: list(brief?.baseline?.numbers),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
     amendments: list(order.amendments).map((a) => a.said),

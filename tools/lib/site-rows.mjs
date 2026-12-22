@@ -72,7 +72,9 @@ function sectionsOf(name, f) {
     + `never a claim of fact)${s.text ? `: ${s.text}` : ''}`);
   if (/^contact/i.test(name)) return ['The contact form, with a product '
     + 'choice, for a demo or an inquiry'];
-  if (LEGAL.test(name)) return [`The ${name} text as filed`];
+  if (LEGAL.test(name)) return [`The ${name} text as filed${
+    /language/i.test(f.legalRule ?? '')
+      ? ', re-edited for language only' : ''}`];
   return clip(['What the company is', ...named]);
 }
 

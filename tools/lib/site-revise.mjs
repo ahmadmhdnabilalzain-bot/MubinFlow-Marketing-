@@ -21,6 +21,10 @@ const faultsOf = (ids) => (a) => ids.flatMap((id) => {
       + 'of at most 300 characters' }];
 });
 
+/** What the frame of the new version records, beside its body. */
+const shownOf = ({ builtFrom, openItems, handOff }) =>
+  JSON.stringify({ builtFrom, openItems, handOff });
+
 /** The document as version `before.version + 1`, with its answers. */
 export async function revised(ctx, facts, before, built) {
   const open = openBlocking(before);
@@ -30,7 +34,8 @@ export async function revised(ctx, facts, before, built) {
   const said = await seatRepaired(ctx, { role: 'copywriter', system: RULES,
     step: `answers-${document.envelope.artifact}-v${before.version + 1}`,
     facts, task: `Points:\n${open.map((p) => `${p.id}: ${p.text}`)
-      .join('\n')}\n[NEW DOCUMENT]\n${JSON.stringify(document.body)}\n`
+      .join('\n')}\n[ENVELOPE]\n${shownOf(document.envelope)}\n`
+      + `[END ENVELOPE]\n[NEW DOCUMENT]\n${JSON.stringify(document.body)}\n`
       + '[END NEW DOCUMENT]' }, faultsOf(ids));
   document.envelope.answers = ids.map((point) => ({ point, done:
     said.answers.find((a) => a.point === point).done.trim() }));
