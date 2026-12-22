@@ -36,7 +36,7 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T04:01:10.372+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T04:09:35.990+04:00 through the signoff command"
     },
     "openItems": [],
     "handOff": [],
@@ -65,9 +65,69 @@
         "type": "fact"
       }
     ],
+    "firstScreen": {
+      "actions": [
+        {
+          "label": {
+            "ar": "نرحب بكم في موقعنا. MubinFlow - Insurance Brokers",
+            "en": "Book a MubinFlow - Insurance Brokers demo"
+          },
+          "product": "MubinFlow - Insurance Brokers"
+        },
+        {
+          "label": {
+            "ar": "نرحب بكم في موقعنا. MubinFlow - Marketing",
+            "en": "Start MubinFlow - Marketing"
+          },
+          "product": "MubinFlow - Marketing"
+        }
+      ],
+      "demoLabel": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Example: demo with fictional data"
+      },
+      "headline": {
+        "ar": "شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.",
+        "en": "See complete business systems built for the work you do."
+      },
+      "lead": {
+        "ar": "نرحب بكم في موقعنا. MubinFlow - Insurance Brokers MubinFlow - Marketing",
+        "en": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place."
+      },
+      "liveMark": {
+        "ar": "نرحب بكم في موقعنا.",
+        "en": "Live"
+      },
+      "menu": [
+        {
+          "ar": "نرحب بكم في موقعنا.",
+          "en": "Home"
+        },
+        {
+          "ar": "نرحب بكم في موقعنا.",
+          "en": "Products"
+        },
+        {
+          "ar": "نرحب بكم في موقعنا.",
+          "en": "Marketing"
+        },
+        {
+          "ar": "نرحب بكم في موقعنا.",
+          "en": "About"
+        },
+        {
+          "ar": "نرحب بكم في موقعنا.",
+          "en": "Contact"
+        }
+      ],
+      "products": [
+        "MubinFlow - Insurance Brokers",
+        "MubinFlow - Marketing"
+      ]
+    },
     "pages": [
       {
-        "arabic": "# شاهد أنظمة أعمال متكاملة مبنية للعمل الذي تؤديه.\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم one\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم two\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n---\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies",
+        "arabic": "# شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم one\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n## القسم two\n\nنرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا. نرحب بكم في صفحتنا.\n\n---\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies",
         "callsToAction": [
           {
             "destination": "/contact?product=insurance-brokers#form",

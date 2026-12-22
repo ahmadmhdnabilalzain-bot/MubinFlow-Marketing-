@@ -9,6 +9,8 @@ import { factsOf, versionsOf } from './site-facts.mjs';
 import { AMENDMENT, clientWords } from './site-client-words.mjs';
 import { copyDocFaults } from './site-page-checks.mjs';
 import { promiseFaults } from './site-promises.mjs';
+import { screenFaults } from './site-screen-checks.mjs';
+import { conceptOf } from './website-makers.mjs';
 import { legalOf } from './site-legal.mjs';
 import { privacyFaults } from './site-privacy.mjs';
 
@@ -133,7 +135,10 @@ function signedFaults(order, artifact, body) {
         `site-guard: sample line: ${what} ("${m}")`));
   }
   const f = factsOf(order);
-  if (artifact === 'website-copy') return copyDocFaults(f, body);
+  if (artifact === 'website-copy') {
+    return [...copyDocFaults(f, body),
+      ...screenFaults(f, conceptOf(order), body)];
+  }
   return artifact === 'website-brief' ? rowFaults(body, f)
     : eventFaults(body, f);
 }
