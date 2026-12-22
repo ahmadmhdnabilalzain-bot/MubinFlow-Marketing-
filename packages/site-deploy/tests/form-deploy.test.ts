@@ -9,7 +9,7 @@ const input: FormDeploy = {
   code: "export default {}",
   facts: { accountId: "acc", script: "site-form", databaseId: "db",
     keysId: "kv", inbox: "team@demo.example",
-    mailFrom: "form@send.demo.example", stage: "preview" },
+    mailFrom: "form@send.demo.example", stage: "live" },
 };
 const fake = (fail?: string) => {
   const sent: HttpRequest[] = [];
@@ -46,6 +46,14 @@ test("uploads with its bindings, then tables, then the job", async () => {
   expect(byName["EMAIL"]).toMatchObject({ type: "send_email",
     destination_address: "team@demo.example" });
   expect(sent.at(-1)!.url).toContain("/schedules");
+});
+
+test("a preview gets no mail binding", async () => {
+  const { http, sent } = fake();
+  await deployForm(http, "token",
+    { ...input, facts: { ...input.facts, stage: "preview" } });
+  expect((await metadata(sent[0]!)).bindings.map(
+    (b: { name: string }) => b.name)).not.toContain("EMAIL");
 });
 
 test("sending stays off: no deploy switches it on", async () => {

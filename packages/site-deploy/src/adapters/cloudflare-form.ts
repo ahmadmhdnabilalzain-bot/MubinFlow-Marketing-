@@ -21,7 +21,9 @@ export type Env = MailEnv & { COUNTS: D1; STAGE?: "live" | "preview";
   /** The site-wide cap of counted clicks: no address is used. */
   CLICKS?: Limit;
   /** KV: one key per held request (seal.ts). */
-  HOLD_KEYS?: Keys };
+  HOLD_KEYS?: Keys;
+  /** Set by each launch: the mark of its one test request. */
+  LAUNCH_TEST?: string };
 export type MailOf = (env: Env) => InboxPort | undefined;
 export type FormConfig = { id: string; client?: string };
 
@@ -59,6 +61,22 @@ function doorsFor(env: Env, mailOf: MailOf): Doors | undefined {
     d1Held(env.COUNTS, env.HOLD_KEYS), mail, Date.now) };
 }
 
+/** The launch check's own request (a secret mark the launch set). */
+export const isLaunchTest = (req: Request, env: Env) =>
+  Boolean(env.LAUNCH_TEST)
+  && req.headers.get("x-mf-launch-test") === env.LAUNCH_TEST;
+
+/** Takes the test into the hold and removes it: storage is proved and
+ * nothing is mailed. */
+function removedAtOnce(env: Env): Doors["inbox"] {
+  const store = d1Held(env.COUNTS, env.HOLD_KEYS!);
+  return { async deliver(_cap, _client, note) {
+    await store.add(note, Date.now());
+    await store.remove(note.idempotencyKey);
+    return { ok: true, ref: "launch-test" };
+  } };
+}
+
 /** The visitor's clock never counts: the page says only how long the
  * form was open, and the times are the server's own. */
 export function serverTimes(post: Record<string, string>, now: number) {
@@ -76,9 +94,11 @@ export const formReady = (env: Env, mailOf: MailOf = mailDoor) =>
 /** The form's spec with the mailbox from the host's setting: the
  * address is never in the build or a page. */
 export function takeForm(config: FormConfig, env: Env,
-  mailOf: MailOf = mailDoor) {
-  const doors = doorsFor(env, mailOf);
-  if (!doors) return undefined;
+  mailOf: MailOf = mailDoor, test = false) {
+  const ready = doorsFor(env, mailOf);
+  if (!ready) return undefined;
+  const doors = test && env.HOLD_KEYS
+    ? { ...ready, inbox: removedAtOnce(env) } : ready;
   const to = env.STAGE === "preview" ? "preview@site.invalid"
     : env.SITE_FORM_INBOX;
   return async (post: Record<string, string>): Promise<SubmitAnswer> =>

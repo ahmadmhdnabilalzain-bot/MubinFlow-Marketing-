@@ -9,7 +9,9 @@ import { type Http, json } from "./http";
 export const FORM_SERVER = "mf-form-server";
 
 export type Readiness = { handler: typeof FORM_SERVER; ready: boolean;
-  missing: string[] };
+  missing: string[];
+  /** Held requests past the warning day. */
+  overdue?: number };
 
 const ACTION = /<form\b[^>]*\saction="(\/api\/forms\/[A-Za-z0-9_-]+)"/g;
 

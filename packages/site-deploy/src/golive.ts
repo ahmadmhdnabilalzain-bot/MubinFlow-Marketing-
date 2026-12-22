@@ -10,7 +10,7 @@ import { type DeployOptions, type HostRef, withHost } from "./credential";
 import { type Http, text } from "./http";
 import { type BuildFolder, writeBuild } from "./build-folder";
 import { formActions, formServerFaults } from "./form-server";
-import { checkRelease, hashOf, type ReleaseRecord } from "./release";
+import { checkRelease, fingerprintOf, type ReleaseRecord } from "./release";
 
 // "seo-geo" is the owner's SEO and GEO blacklist as gates (4tc): the
 // caller runs tools/check-seo-geo.mjs over the built files and passes
@@ -96,7 +96,7 @@ export function freeChecks(i: GoLiveInput): Answer {
   if (!i.stagingProved) return refuse("staging-not-proved", "staging was "
     + "not read as a visitor and a crawler would", "retry");
   const r = checkRelease(i.release, "publish-page-or-site-change",
-    hashOf(i.files.map((f) => [f.path, f.bytes.length])));
+    fingerprintOf(i.files));
   if (!r.ok) return r;
   if (!isFresh(i.record, i.now)) return refuse("restore-point-stale",
     "retake the live restore point: it must be under an hour old", "retry");
