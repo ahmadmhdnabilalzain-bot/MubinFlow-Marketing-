@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 02:22Z)
+## Current state (22 December, 02:50Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -97,6 +97,17 @@ docs/history/handover-archive.md (top).
   w-debt-a cf280757), W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
 - Joined since: w-cards-app (1d54230a6), w-suite-6 d530ea822, site docs
   5a815f294, 5130684bb.
+- 4yv: the owner said yes to both (host settings, social order review).
+  website-brief 4 signed by our agents (USD 0.86). website-copy 1: first
+  run stopped (repairs named the wrong field; fixed 77ef3f785), second
+  run past the Arabic gate, in review at 02:49Z. After it: file the four
+  socialLinks (4xi, Facebook held back) on the order, then the owner's
+  one approval (`signoff <order> website-documents --typed <word>`).
+- Joined branches wait: claude/w-review-debt (merges the hand-edit stamp
+  first), claude/w-site-build 633da50ae (all seven pages, in review; four
+  fixes asked), claude/w-suite-6 c4f195338 and claude/w-social-test.
+- Rulings: form mail by Cloudflare, not Mailgun; no visitor address on
+  a click; a deleted request must be gone (D1 Time Travel).
 - Rehearsal of all four documents on a copy of the real order signs end
   to end (02:09Z). Joined: ae22fc9f7 (contactForm, legalChanges),
   fe249758f and 1a74744cf (debt reviews). W-DEBT-B archived; W-IMAGE
