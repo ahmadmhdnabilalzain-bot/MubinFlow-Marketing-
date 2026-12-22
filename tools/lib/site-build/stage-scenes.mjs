@@ -27,13 +27,29 @@ function entry(g, i, p, home, sections) {
     tagOf(n, '')}`).join('')}</li>`;
 }
 
+const SENTENCE = /(?<=[.!?؟])\s+/;
+const bare = (t) => t.replace(/\s+/g, '');
+
+/** `text` without the opening sentences that `shown` already holds. */
+export function unseen(text, shown) {
+  const said = bare(shown ?? '');
+  const all = String(text ?? '').split(SENTENCE);
+  const from = all.findIndex((s) => !said.includes(bare(s)));
+  return from < 0 ? '' : all.slice(from).join(' ');
+}
+
+/** The section's paragraphs: the page's answer paragraph leads, what
+ * the first screen said left out. */
+const story = (own, about, said) =>
+  (own ? [unseen(own, said), about].filter(Boolean) : [about]);
+
 /** The company: the concept's own heading and text, with the page's
  * answer paragraph first, and each product's entry. */
 export function stageAbout(p, lead, home, sections) {
   if (!home) return '';
   const said = p.first.lead?.[p.lang];
   const own = lead?.find((n) => n.k === 'p' && n.t !== said);
-  const text = [own?.t, home.about.text[p.lang]].filter(Boolean);
+  const text = story(own?.t, home.about.text[p.lang], said);
   const lines = p.first.groups
     .map((g, i) => entry(g, i, p, home, sections)).join('\n');
   return `<section class="st-what st-company">\n<h2>${
@@ -47,8 +63,9 @@ export function stageAbout(p, lead, home, sections) {
 function answerOf(p, lead) {
   const said = p.first.lead?.[p.lang];
   const own = said && lead?.find((n) => n.k === 'p' && n.t !== said);
-  return own ? `<section class="st-what">\n${tagOf(own, 'st-big')
-  }\n</section>\n` : '';
+  const rest = own && unseen(own.t, said);
+  return rest ? `<section class="st-what">\n${tagOf({ ...own, t: rest },
+    'st-big')}\n</section>\n` : '';
 }
 
 const flow = (inner) => (inner ? `<div class="st-flow">\n${inner}\n</div>`

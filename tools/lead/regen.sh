@@ -1,0 +1,15 @@
+#!/bin/bash
+# regen.sh [worktree]: regenerate, register, check and stage everything.
+cd "${1:-.}" || exit 1
+(npm run -s gen && npm run -s gen:web-blocks && node tools/build-pool.mjs \
+  && node tools/pool.mjs ingest-generated) 2>&1 | tail -3
+git add -A
+node tools/rules-register.mjs build 2>&1 | tail -1
+git restore --staged --worktree spend lab/door-ab/gated.json
+git add -A
+node tools/pool.mjs ingest-check 2>&1 | tail -5
+node tools/check-lines.mjs 2>&1 | tail -5
+node --test tools/ledger-map.test.mjs tools/ledger-scope.test.mjs \
+  tools/rules-register.test.mjs tools/rules-register-sweep.test.mjs 2>&1 \
+  | grep -E '^not ok|^# (pass|fail)'
+git status -s | head -20

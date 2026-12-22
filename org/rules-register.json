@@ -29002,6 +29002,27 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zr",
+   "source": {
+    "ledger": "4zr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Update the handover of the repo every 30 minutes and make ",
+    "sure its really detailed and includes the chat history. I ",
+    "dont wanna repeat my self again if i use another account ",
+    "of claude\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/chat-record.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

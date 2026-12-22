@@ -2878,6 +2878,14 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4zr:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3745,6 +3753,10 @@
   },
   {
    "match": "org/gen-loop.json",
+   "why": "a gate's own data; the rule is in docs/standards"
+  },
+  {
+   "match": "org/craft-handover.json",
    "why": "a gate's own data; the rule is in docs/standards"
   },
   {
@@ -9048,20 +9060,6 @@
    "byName": true
   },
   {
-   "match": "skills/media-generation/video-from-image.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/media-generation/video-from-text.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/motion-design/catalogue/video-1.md",
    "services": [
     "ugc-photo-video"
@@ -11412,14 +11410,6 @@
    "byName": true
   },
   {
-   "match": "skills/video-production/format-methods-stories.md",
-   "services": [
-    "social-content",
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/video-production/formats-and-trends.md",
    "services": [
     "ugc-photo-video"
@@ -12630,20 +12620,6 @@
    }
   },
   {
-   "match": "skills/media-generation/SKILL.md",
-   "services": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "social-content": {
-     "segment": "craft"
-    }
-   }
-  },
-  {
    "match": "skills/media-generation/cgi-vfx-review-bar.md",
    "services": [
     "website",
@@ -12916,6 +12892,137 @@
      "segment": "rules"
     }
    }
+  },
+  {
+   "match": "skills/media-generation/references-consistency.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/media-generation/video-from-text.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "segment": "craft",
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "logo-and-identity": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "seo-geo": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/photographed-people.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/media-generation/video-from-image.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "segment": "craft",
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "logo-and-identity": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "seo-geo": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "docs/benchmarks/makers/picture-flux-3-1.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "docs/benchmarks/makers/picture-muse-image-2.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "docs/benchmarks/makers/video-muse.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/video-production/format-methods-stories.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "segment": "craft",
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "logo-and-identity": {
+     "segment": "studies",
+     "inline": false
+    },
+    "seo-geo": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/SKILL.md",
+   "services": "all",
+   "segment": "craft"
   }
  ]
 }

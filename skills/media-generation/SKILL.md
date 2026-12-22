@@ -128,6 +128,9 @@ piece, with its steps, worst case, route table and evidence.
   scene exists and a clip is needed.
 - [Video from a still or frames](video-from-image.md): read when a
   clip should start from, or run between, the client's pictures.
+- [People who read as photographed](photographed-people.md): read
+  whenever a person is in a picture or a film shot: casting, skin,
+  light and what the judge refuses.
 - [References and consistency](references-consistency.md): read when
   a product or character must match the client's real one or stay
   the same across pieces.

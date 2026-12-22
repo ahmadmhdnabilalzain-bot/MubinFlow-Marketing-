@@ -91,28 +91,39 @@ export function questions(faq, lang) {
   }</p></details>`).join('\n')}\n</section>`;
 }
 
-/** Which screens stand where. A desk shows the signed ones and its
- * scenes come back to them; with further captures the scenes take those
- * first, three at most each, and leave the desk's large screen to the
- * opening. A window opens on the signed two, the first section's in
- * front, and each section holds one screen. */
+function fresh(p, scenes) {
+  const taken = new Set(scenes.flat());
+  const unseen = p.screens.filter((id) => !taken.has(id)
+    && !p.signed?.includes(id));
+  // two stay back for the opening's window
+  for (const [i, ids] of scenes.entries()) {
+    if (i && p.signed?.includes(ids[0]) && unseen.length > 2) {
+      scenes[i] = [unseen.pop()];
+    }
+  }
+}
+
+/** Which screens stand where. With further captures the scenes take
+ * those first, three at most each, and leave the desk's large screen to
+ * the opening. A window holds one screen a section. */
 export function placed(p, sections) {
   const more = !p.window && p.extra?.length;
   const paired = pairScreens(sections, more ? p.screens.slice(1)
     : p.screens);
-  if (!p.window) return { opening: p.screens,
-    scenes: more ? paired.map((ids) => ids.slice(0, 3)) : paired };
-  const scenes = paired.map((ids) => ids.slice(0, 1));
-  const front = scenes[0]?.[0];
-  const signed = (p.signed ?? []).filter((id) => p.screens.includes(id));
-  if (signed.length) {
-    return { scenes, opening: [...signed.filter((id) => id === front),
-      ...signed.filter((id) => id !== front)] };
-  }
-  // the window is never empty: with no spare capture it repeats the first
+  const scenes = paired.map((ids) => ids.slice(0, p.window ? 1 : 3));
+  // the opening takes what no section shows: a page shows a screen once
+  // the home page has shown the signed screens: a later section of a
+  // window takes one the visitor has not seen, the latest filed first
+  if (p.window) fresh(p, scenes);
   const used = new Set(scenes.flat());
-  const spare = p.screens.filter((id) => !used.has(id));
-  return { opening: spare.length ? spare : p.screens.slice(0, 1), scenes };
+  const spare = [false, true].flatMap((signed) => p.screens.filter(
+    (id) => !used.has(id) && p.signed?.includes(id) === signed));
+  if (spare.length) return { opening: spare, scenes };
+  // none to spare: it repeats, the first section's screen in front
+  const front = scenes[0]?.[0];
+  const lead = p.screens.filter((id) => id === front);
+  return { scenes, opening: p.window ? lead
+    : [...lead, ...p.screens.filter((id) => id !== front)] };
 }
 
 /** The last word: the name and its action on one line of the page's

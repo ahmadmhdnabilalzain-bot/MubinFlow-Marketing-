@@ -2,6 +2,7 @@
 // heading, a little over a third of the width.
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { framed } from '../framed.mjs';
 import { detailBox, rowsBox } from '../rows.mjs';
 
 const sharp = createRequire(new URL('../../../../packages/asset-pipe/'
@@ -123,6 +124,13 @@ async function cut(out, from, box, tag) {
     webp: await webp(out, src, undefined, '') };
 }
 
+/** A crop read close up, inside its margin, with its WebP. */
+async function margined(out, c) {
+  const src = c.src.replace(/(\.\w+)$/, '-in.png');
+  const size = await framed(path.join(out, c.src), path.join(out, src));
+  return { src, ...size, webp: await webp(out, src, undefined, '') };
+}
+
 /** The crops the composed pages take, which end between things: `rows`
  * and `tall` for the screen, `detail` for a phone. */
 async function cleanCrops(out, from, heading) {
@@ -137,16 +145,17 @@ async function cleanCrops(out, from, heading) {
   }
   const detail = await cut(out, from, await detailBox(file, heading),
     'detail');
-  return detail ? { ...made, detail } : made;
+  return detail ? { ...made, detail: await margined(out, detail) } : made;
 }
 
 /** A phone twin, filed as `<id>-phone`: the same screen as the product
  * lays it out on a phone, already ending on a whole card. */
 async function twin(out, s) {
   if (!s) return {};
-  const webps = [await webp(out, s.src, Math.round(s.w / 2), '-half'),
-    await webp(out, s.src, undefined, '')];
-  return { phone: { src: s.src, w: s.w, h: s.h, webp: webps } };
+  const { src, w, h } = await margined(out, s);
+  const webps = [await webp(out, src, Math.round(w / 2), '-half'),
+    await webp(out, src, undefined, '')];
+  return { phone: { src, w, h, webp: webps } };
 }
 
 /** `screens` with a `focus` crop on each of `ids`, cut from the screen

@@ -6,125 +6,123 @@
 > website-concept, and push nothing more. The new lead
 > (session_01VEtrwk35GCShxK7z6Jiygu) owns every unit.
 
-## START HERE (lead on the owner's next account, from 21 December)
+## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T20:05Z (lead)
+Updated: 2026-12-22T21:50Z (lead)
 
-The owner is moving to another account again. Nothing is lost: all
-work is on GitHub, and this file, LEDGER.md and the chat record below
-hold everything the owner said and decided.
-
-Read, in this order:
+The owner may move to another account at any moment and must never have
+to repeat himself (4zr). Everything he said and decided is in this
+repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zq).
-3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
-   lead's replies of 20 and 21 December, word for word (emails, ids
-   and keys removed; the repository is public). Read it so the owner
-   never has to repeat themselves.
-4. docs/history/handover-archive.md for older state.
+2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
+   unit owes, questions already answered (never ask those again).
+3. LEDGER.md, newest entries first (latest: 4yx to 4zr).
+4. The chat, word for word (addresses, keys and ids removed), newest
+   first: docs/history/chat-2026-12-22.md, chat-2026-12-21-evening.md,
+   chat-2026-12-20-21.md. The newest is refreshed at every handover
+   push: `node tools/chat-record.mjs <session log.jsonl>
+   docs/history/chat-<date>.md --private <words file>`.
+5. docs/history/handover-archive.md for older state.
 
-Rule 4uw: push this file at least every 30 minutes while work runs.
+Every 30 minutes while work runs: refresh the chat record, bring this
+file up to date in detail, push (4uw, 4zr).
 
-## Current state (22 December, 20:05Z)
+## What the owner wants now, in order
 
-- The owner went to sleep at about 20:00Z ("keep going").
-- 4zp, 4zq: the social seats never got his product document; everything a
-  client gives belongs in one client profile that every service reads:
-  claude/w-client-profile. claude/w-join-6 reviews and joins approve-form,
-  no-operator, host-2, comments (all finished or finishing).
-- 4zi, 4zj: people in our pictures look fake to the owner; his bar is a
-  short video he sent. Cause: no code read the pool's picture guides, and
-  our fixed words asked for "clean" pictures of an "AI character".
-  claude/w-real-people (worktree wt-real) mends it by the written steps (4zk):
-  cast, reference views, person on file, scenes on the best of Nano Banana 3,
-  Flux 3.1 and Muse Image 2 (4zm), films on Muse Video 2; one film test.
-- claude/w-pool-use (worktree wt-pool): knowledge is opened by the
-  action in hand, not by the service ordered (4zl, 4zn); a missing guide is
-  researched, used, recorded and filed, never a stop (4zo). No
-  picture of a person is paid for elsewhere until it is joined.
-- w-blocks is joined (df525b674).
-- Joined since: w-site-frame, w-join-5, w-limits-3. A join left a name
-  nobody defines in the design step; mended, and `npm run defined` finds
-  such names in every tool from now on.
-- Website: w-site-inner round 5 accepted; on its last round (new captures
-  of our Marketing app: no "Behind", a fuller calendar; phone and Arabic
-  captures; About's cards). Then: join, free rebuild, every page looked
-  at, an independent look, and only then the owner is told.
-- Also running: claude/w-no-operator (no stopped order waits for a person
-  who is not there), w-host-2, w-approve-form.
-- The owner refused the first carousel: it was not written for the buyer.
-  4zd to 4zh hold his positioning (sell complete systems per sector,
-  never modules; Marketing is one manager with our app in place of a
-  team). Built by: claude/w-social-buyer (writer, buyer's check, new
-  carousel), claude/w-positioning (questions, research, every service),
-  claude/w-comments (a comment mends, is remembered, teaches; a campaign
-  direction is picked first), claude/w-motion-story (film form). Two more
-  lines are filed for the site: less paperwork, and one manager.
+1. His website mubinflow.ae finished; he is told only when the FINISHED
+   site is ready to check (4yx). Order mubinflow-ae-site.
+2. Three social pieces for MubinFlow - Insurance Brokers (carousel,
+   motion graphics, cinematic film), as if he were a client; goal brand
+   awareness; English (4yu, 4yy, 4yz). The Marketing set waits for its
+   app. Nothing is posted; publishing is set aside.
+3. The test mends the app for good: smooth from the first shot, for
+   every client, with nobody there (4ye, 4yx). Every stop gets a
+   permanent fix with a test.
+4. Then: say honestly whether "the app is built fully". Only when their
+   own site has gone from pick to finished with nobody stepping in, all
+   checks pass and the open list is closed. Not yet true.
 
-Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4zj.
+How he sells, which every text must carry (4zd to 4zg): MubinFlow sells
+complete systems, one per business sector, ready made, never modules;
+like Odoo or Zoho in standing. Insurance Brokers is sold to the owner or
+manager of a UAE insurance brokerage, whose work is spread today over a
+quotation system, a CRM, an ERP, payroll "and many more", with many
+staff, and whose clients have no app. Ours is one system with different
+access; the brokerage's clients get their own app (individuals with
+their family, companies with their fleet). Never say it is on an app
+store until he says so. Marketing is not sold that way: one marketing
+manager with our app in place of a full team.
 
-- Own site (order mubinflow-ae-site): the whole-site build passed every
-  gate of the flow at 16:50Z (jobs/mubinflow-ae-site/build). Nothing
-  waits for the owner before the finished site (4yx). Not shown yet: an
-  independent review runs, and four faults seen by the lead are being
-  mended on claude/w-site-inner (headline in five lines at 1440, a
-  paragraph said twice on the home page, one picture twice on Marketing,
-  About's two screens) with the reviewer's findings on those pages;
-  claude/w-site-frame mends the legal pages, 404, form, menu, product
-  names, footer and share pictures. Then join both, build again (seat
-  answers are cached,
-  so it is free), look, and tell the owner. The command: `node --import
-  tsx tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
-  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below).
-- 4zc: the owner's change to approved words: `node --import tsx
-  tools/client-wording.mjs <order.json> <change.json>`; the design is
-  not paid for again.
-- Social test (4yy, worktree /home/user/wt-social, branch
-  claude/w-social-design, not yet joined): three pieces of Insurance
-  Brokers: carousel, motion graphics, cinematic; English only (4yz).
-  4zb: a photographed scene is wanted; every piece carries a scenario
-  and a hook, never app screenshots alone, never an object that only
-  stands for something. Carousel p1 is
-  being written afresh for the buyer (4zd); approve later with
-  `node --import tsx tools/social-order-run.mjs approve p1`. `redraw p1`
-  draws it again free. p2 (motion) was one line on one template:
-  claude/w-motion-story makes it a story of several beats; its script
-  is then written again
-  before the owner sees it (4xa). The Marketing set
-  waits for its app.
-- Limits that make no sense are removed (4za): claude/w-limits-1 and
-  claude/w-limits-4 and claude/w-limits-3 are done; 3 is joined with 1.
-- W-JOIN-5 session_01VEtrwk3xLW43hwfsJW1KW2 reviews and joins limits-1,
-  limits-4, launch-screens and full-suite into claude/w-join-5;
-  W-REVIEW-SOCIAL-DESIGN session_01VEtrwkGVQhoeT6HZRhx9je reviews the
-  social branch: both run. W-FULL-SUITE is finished and archived.
-- Helpers in this session: claude/w-host-2 (reviewed; live run left),
-  claude/w-blocks (block library), claude/w-approve-form (an approval
-  also covers the form's settings).
-- Before a merge to main: three files over 5 MB under
-  jobs/mubinflow-ae-site, and `npm run seo` on that job's old build.
-- The Arabic checkers must run on the machine that makes Arabic:
-  `bash tools/arabic-tools-setup.sh`, then export ARABIC_TOOLS_PYTHON
-  and CAMELTOOLS_DATA as it prints.
-- The owner's 12 repositories (22 December) were read: none is installed
-  or copied. Ideas to build ourselves after the site and the four pieces:
-  the phone check must also read a page's own `telephone` and `tel:`
-  links (tools/lib/seo-geo-g-schema2.mjs `nap`, a real hole); demo films
-  that zoom on clicks (site_film.py); ad fatigue against each ad's own
-  best week; a moving first frame for reels; a caption check that the
-  first spoken words are not lost.
-- To ask the owner before 23 December: new due dates for the older
-  owner rules, else the ledger-map test goes red.
-- For the owner at launch: the judging hold (4oj) stops every CLIENT
-  order at the concept sign-off and at visuals, design, motion.
+## Current state (22 December, 21:50Z)
+
+The owner went to sleep at about 20:00Z: "keep going".
+
+People in pictures (his hottest topic, 4zi to 4zm): they must look real,
+skin and face above all; cinematic is fine. The written steps are proved
+on six scenes (alone, a group, laughter, Emirati dress, the same woman
+in other light, a craftsman's hands) on Nano Banana 3, Flux 3.1 and Muse
+Image 2: the lead accepted them at full size (lab/w-real-people/) and
+the sheets were sent to the owner, who has not answered yet. A film shot
+each on Muse Video 2 and Happy Wan also holds. Muse Image 2 leads for
+people (first in 6 of 6 unlabelled); Nano Banana 3 for larger finals.
+
+Running now, worktree under /home/user on this session's machine; all
+work is on the branch of that name:
+| Branch claude/ | State at 21:50Z | Next step for the lead |
+|---|---|---|
+| w-social-cover (wt-social) | carousel p1: the pictures, our screens | |
+| | pinned on photographed monitors; busy-office cover | |
+| | chosen, being remade closer, one owner throughout | judge the cover |
+| w-social-film (wt-real) | cinematic p3 from "Your renewal system is | |
+| | her phone alarm."; script and frames, then stop | script to owner |
+| w-motion-art (cloud) | film p2: story and sound hold, look refused | |
+| | (faces, candy colours: too childish for this | |
+| | brand); being remade calm, real materials | three key frames |
+| w-site-lift (wt-site3) | home agreed; product pages: no half-empty | |
+| | phones, no screen twice, Marketing shows work | look at every page |
+| w-profile-2 (wt-lang) | reviews the client profile, closes its gaps | |
+| | (4zp, 4zq); holds w-positioning and w-client-profile | join |
+| w-pool-use (wt-pool) | 4zo live run; guides beside the task; what a | |
+| | researched page may say is held to fixed fields; | |
+| | an independent review is running | mend, join |
+| w-join-6 (wt-debt) | approve-form, no-operator, host-2, comments | join |
+| w-review-buyer (cloud) | independent review of the buyer work | mend, join |
+| w-chat-record (wt-chat) | a word made private later leaves old text | join |
+
+Joined: site-inner, chat-record (and tools/lead/, the lead's helpers),
+social-buyer, real-people. Order of joining: join-6, pool-use,
+profile-2, then the pieces. The owner's product PDF is read in full into
+his own client profile (86 facts, on w-profile-2).
+Cloud workers must not use the message tool to report: it waits for a
+permission nobody gives. They push, and end with their report as text.
+The senior review lift for the social order (4yv) covers its two films
+as well. w-motion-story is inside w-motion-art; its look was refused.
+
+Website (order mubinflow-ae-site): the whole build passed every gate of
+the flow on 22 December, and the inner pages are joined. The lead judged it
+clean but ordinary: w-site-lift works on it. Then: join, free rebuild, every
+page looked at in both languages at 1440, 1280, 1024, 768 and 390, an
+independent look, then the owner is told.
+
+Social: p1 carousel refused twice (keys as a symbol; not written for
+the buyer). The chosen idea now: "Your dashboard is a walk around the
+office." (the owner walks from the quotation screen to the CRM, the ERP,
+payroll and more; then he sits down: one screen). Words are judged
+first, then pictures, then he sees it. p2 script goes to him before the
+film is final (4xa). p3: idea chosen, script in work.
+
+To ask the owner once: before 23 December, new due dates for 26 older
+rules (recommended yes), else the ledger-map test goes red; and whether
+the few new Arabic lines may go through the paid Arabic check
+(recommended yes).
 
 ## Branches
 
 - Integration: `claude/magical-wright-yhgtbn` (tip at handover is the
   commit that adds this file). Draft PR #66 to main is open; merge it
   once the suite and the PR check are green (4bb).
-- Merge helper used by the last lead (not in the repo): fetch the
+- Merge helpers are in tools/lead/ (README there; a dirty tree stops a
+  join without a word: commit first). What they do: fetch the
   branch, merge, and on conflict take ours for generated files
   (docs/pool-report, docs/rules-register, docs/ledger/rules-in-force.md,
   org/knowledge-pool.json, knowledge-index, org/web-blocks.json,

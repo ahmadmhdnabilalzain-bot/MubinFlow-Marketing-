@@ -4701,3 +4701,9 @@ The owner's words are in
   say, in any order or chat (documents, links, products, buyers, brand,
   answers, comments), is kept there once with its source, and every
   service reads it from there; it is never held by one order only.
+- **4zr** (2026-12-22) Owner: "Update the handover of the repo every 30
+  minutes and make sure its really detailed and includes the chat
+  history. I dont wanna repeat my self again if i use another account of
+  claude". Rule: every 30 minutes while work runs, the lead refreshes the
+  chat record (tools/chat-record.mjs), brings HANDOVER.md and
+  docs/briefs/lead-notes.md up to date, and pushes.
