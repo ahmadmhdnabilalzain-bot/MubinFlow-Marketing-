@@ -10,7 +10,8 @@ import {
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
 import {
-  marketingProfileKeep, marketingProfileShown,
+  marketingPrefillFromProfile, marketingProfileKeep,
+  marketingProfileShown,
 } from "./intake-chat-profile";
 import {
   marketingDistinctFiles, marketingFactsText, marketingTurnFiles,
@@ -41,7 +42,7 @@ type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
 /** What one try of the loop holds, and what the gates say to do next:
  * try again, give up the loop, refuse for the facts, or go on. */
-type Run = { cur: State; notice: string | undefined;
+type Run = { was: State; cur: State; notice: string | undefined;
   sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[] };
 type Go = "again" | "stop" | "refuse" | "on";
 
@@ -179,8 +180,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
       if (!w.ok) return marketingRefuse("store-failed", w.message);
     }
-    await marketingProfileKeep(d.profile, next);
-    return keep(next);
+    const product = await marketingProfileKeep(d.profile, next, r.was);
+    return keep(product ? { ...next, product } : next);
   }
 
   /** No turn passed: the record is held, not ready, with the notice. */
@@ -194,10 +195,14 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** Runs the agent until a turn passes the gates, then keeps it. */
   async function advance(st0: State) {
     const sw = await socialOf(st0);
-    const r: Run = { cur: st0, notice: st0.notice, sa: sw, wrong: 0,
+    // the product may only now be named: what is known of it goes in
+    const now = await stamp(d.ports);
+    const st1 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
+      : st0;
+    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
       bad: [] };
     const files = marketingTurnFiles(st0);
-    const known = await marketingProfileShown(d.profile, st0);
+    const known = await marketingProfileShown(d.profile, st1);
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");

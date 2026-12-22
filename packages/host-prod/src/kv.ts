@@ -37,6 +37,26 @@ ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
       return v === undefined ? undefined : JSON.parse(v) as T;
     },
     put: async (c, k, v) => kv(c).put(k, JSON.stringify(v)),
+    // compare and set on the text read: another process's write makes
+    // this one read again
+    change: async <T>(c: string, k: string,
+      fn: (held: T | undefined) => T | undefined) => {
+      for (let i = 0; i < 100; i++) {
+        const raw = await kv(c).get(k);
+        const held = raw === undefined ? undefined : JSON.parse(raw) as T;
+        const next = fn(held);
+        if (next === undefined) return held;
+        const s = JSON.stringify(next);
+        const done = raw === undefined ? await db.query("insert into "
+          + "host_kv values ($1, $2, $3, $4) on conflict (area, key) do "
+          + "nothing returning key", [`svc/${c}`, k, s, now()])
+          : await db.query("update host_kv set value = $3, updated_at = "
+            + "$4 where area = $1 and key = $2 and value = $5 returning "
+            + "key", [`svc/${c}`, k, s, now(), raw]);
+        if (done.rows.length > 0) return next;
+      }
+      throw new Error(`the record ${c}/${k} kept changing: try again`);
+    },
     putIfAbsent: async (c, k, v) => (await db.query("insert into "
       + "host_kv values ($1, $2, $3, $4) on conflict (area, key) do "
       + "nothing returning key", [`svc/${c}`, k, JSON.stringify(v),

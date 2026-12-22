@@ -20,7 +20,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
-import { profiled } from "./client-profile";
+import { profiled, profileRecords } from "./client-profile";
 import {
   mixForForm, piecesForPackage, readSocialForm, socialFormRecords,
   type SocialForm,
@@ -115,9 +115,9 @@ export function briefOfBook(h: ProdHost) {
     const asked = await askedLanguages(h, c, o,
       forms ? (await readSocialForm(forms, c, o))?.answers : undefined,
       doc.body);
-    return profiled(socialActRecords(h), h.ports.store, c,
+    return profiled(profileRecords(h), h.ports.store, c,
       { ...briefOfBody(doc.body as BriefBody, c),
-        ...(asked ? { languages: asked } : {}) });
+        ...(asked ? { languages: asked } : {}) }, o);
   };
 }
 

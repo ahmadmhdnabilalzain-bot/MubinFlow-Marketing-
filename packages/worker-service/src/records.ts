@@ -4,6 +4,7 @@
 // has one writer at a time (its holder's lease), so no version is kept.
 import {
   mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync,
+  rmSync, statSync,
 } from "node:fs";
 import path from "node:path";
 
@@ -15,6 +16,11 @@ export interface ServiceRecords {
    * the keys that begin with it. */
   list<T>(collection: string, prefix?: string):
   Promise<{ key: string; value: T }[]>;
+  /** Reads, changes and writes one record as one step, whatever else
+   * writes it meanwhile. `fn` must be quick and may run again;
+   * undefined leaves the record as it is. Returns what is kept. */
+  change?<T>(collection: string, key: string,
+    fn: (held: T | undefined) => T | undefined): Promise<T | undefined>;
 }
 
 // one-to-one: "_" is escaped first, so "a/b_2Fc" and "a_2Fb/c" differ
@@ -31,18 +37,68 @@ export function memoryRecords(): ServiceRecords {
       return v === undefined ? undefined : JSON.parse(v) as T;
     },
     put: async (c, k, v) => { of(c).set(k, JSON.stringify(v)); },
+    change: async <T>(c: string, k: string,
+      fn: (held: T | undefined) => T | undefined) => {
+      const v = of(c).get(k);
+      const held = v === undefined ? undefined : JSON.parse(v) as T;
+      const next = fn(held);
+      if (next !== undefined) of(c).set(k, JSON.stringify(next));
+      return next ?? held;
+    },
     list: async <T>(c: string, prefix = "") => [...of(c)].filter(([k]) =>
       k.startsWith(prefix)).sort(([a], [b]) => a < b ? -1 : 1).map(
       ([key, v]) => ({ key, value: JSON.parse(v) as T })),
   };
 }
 
+// a writer that died holding a lock is passed over after this long
+const STALE = 30_000;
+
+/** Takes a lock file, waiting for the process that holds it. */
+async function locked(lock: string): Promise<void> {
+  for (;;) {
+    try {
+      writeFileSync(lock, "", { flag: "wx" });
+      return;
+    } catch (e) {
+      if ((e as { code?: string }).code !== "EEXIST") throw e;
+      try {
+        if (Date.now() - statSync(lock).mtimeMs > STALE) {
+          rmSync(lock, { force: true });
+        }
+      } catch { /* freed meanwhile */ }
+      await new Promise((r) => setTimeout(r, 5));
+    }
+  }
+}
+
+/** The one place a client's profile is kept (4zq), for every service
+ * and for the client's own page: the service folder when the host names
+ * one, else the host's database. */
+export const profileStore = (env: Readonly<Record<string,
+  string | undefined>>, database: () => ServiceRecords): ServiceRecords => {
+  const f = env["MARKETING_SERVICE_FOLDER"] ?? env["MARKETING_RUN_FOLDER"];
+  return f ? fileRecords(path.join(f, "service")) : database();
+};
+
 /** Records as files under a folder, each written whole then renamed, so
  * a process killed mid-write leaves the old record, never half of one. */
 export function fileRecords(folder: string): ServiceRecords {
   const file = (c: string, k: string) =>
     path.join(folder, safe(c), `${safe(k)}.json`);
-  return {
+  const records: ServiceRecords = {
+    change: async <T>(c: string, k: string,
+      fn: (held: T | undefined) => T | undefined) => {
+      const lock = `${file(c, k)}.lock`;
+      mkdirSync(path.dirname(lock), { recursive: true });
+      await locked(lock);
+      try {
+        const held = await records.get<T>(c, k);
+        const next = fn(held);
+        if (next !== undefined) await records.put(c, k, next);
+        return next ?? held;
+      } finally { rmSync(lock, { force: true }); }
+    },
     get: async <T>(c: string, k: string) => {
       try {
         return (JSON.parse(readFileSync(file(c, k), "utf8")) as {
@@ -72,4 +128,5 @@ export function fileRecords(folder: string): ServiceRecords {
       return out;
     },
   };
+  return records;
 }

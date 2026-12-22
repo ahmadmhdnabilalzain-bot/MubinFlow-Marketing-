@@ -4,6 +4,8 @@ import type {
 
 export function chatsOf(store: unknown, client: string):
 Promise<{ service: string; chat: unknown }[]>;
+export function productOfOrder(store: unknown, client: string,
+  order: string): Promise<string | undefined>;
 export function storeOlder(store: unknown):
 (client: string) => Promise<MarketingDossierNewFact[]>;
 export function fileOldUploads(o: { store: unknown; records: unknown;

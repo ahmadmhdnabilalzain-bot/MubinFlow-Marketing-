@@ -33,6 +33,11 @@ async function briefFacts(store, client) {
     x.record.body, `the signed brief of job ${x.record.jobNumber}`)) : [];
 }
 
+/** The product the client's chat of this order is about, if said. */
+export const productOfOrder = async (store, client, order) =>
+  (await chatsOf(store, client)).find((x) => x.chat.order === order
+    && x.chat.product)?.chat.product;
+
 /** The reader of older Store records, for `readDossier`. */
 export const storeOlder = (store) => async (client) => [
   ...(await chatsOf(store, client)).flatMap(({ service, chat }) =>

@@ -40,7 +40,8 @@ export async function briefWithBrand(records, c, o, brief) {
  * must not spend); `genPorts(c, o, dir)` the generated film's doors
  * (soc-film: a proof sends its own), `proof` lets
  * a studio proof reach a held family. */
-export async function socialOrderWiring({ records, model, base, jobsRoot,
+export async function socialOrderWiring({ records, profile = records, model,
+  base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures, describe, genPorts, spend, proof, draw, trial,
   peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
@@ -73,10 +74,11 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   });
   // every seat of a piece reads the client's one profile (4zq)
   const briefOf = briefForAll(records, async (c, o) => briefWithProfile(
-    records, c, await briefWithBrand(records, c, o, await signed(c, o))));
+    profile, c, await briefWithBrand(records, c, o, await signed(c, o))),
+  profile);
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
-  const said = commentPorts({ records, ask: claudeAsk, briefOf, base,
+  const said = commentPorts({ records, profile, ask: claudeAsk, briefOf, base,
     jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,

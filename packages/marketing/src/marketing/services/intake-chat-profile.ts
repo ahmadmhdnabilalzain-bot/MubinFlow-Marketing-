@@ -118,15 +118,23 @@ export async function marketingProfileShown(port: MarketingDossierPort
 /** Files what this chat now holds of the client into the profile. An
  * answer still only prefilled is not a new statement. */
 export async function marketingProfileKeep(port: MarketingDossierPort
-  | undefined, st: MarketingIntakeChatState): Promise<void> {
-  if (!port) return;
+  | undefined, st: MarketingIntakeChatState,
+prior?: MarketingIntakeChatState): Promise<string | undefined> {
+  if (!port) return undefined;
   const d = await port.read(st.client);
   const product = marketingChatProduct(st, d);
-  const floor = Object.fromEntries(Object.entries(st.floor)
-    .filter(([k]) => !st.prefilled?.[k]));
-  const facts = marketingDossierOfIntake({ ...st, floor },
-    { kind: "chat", ref: `the ${st.service} intake chat` });
+  const from = { kind: "chat" as const,
+    ref: `the ${st.service} intake chat` };
+  const of = (s: MarketingIntakeChatState) => marketingDossierOfIntake(
+    { ...s, floor: Object.fromEntries(Object.entries(s.floor)
+      .filter(([k]) => !s.prefilled?.[k])) }, from);
+  // only what the client says in this turn may bring a removed line back
+  const before = new Set(prior ? of(prior).map((f) => `${f.area}|${f.say}`)
+    : []);
+  const facts = of(st).map((f) => prior && !before.has(`${f.area}|${f.say}`)
+    ? { ...f, stated: true } : f);
   const many = d.products.length > 1 || st.product !== undefined;
   await port.keep(st.client, facts.map((f) => many && product
     && PER_PRODUCT.includes(f.area) ? { ...f, product } : f));
+  return product;
 }

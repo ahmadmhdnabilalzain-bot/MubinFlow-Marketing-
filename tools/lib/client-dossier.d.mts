@@ -8,11 +8,15 @@ export type ProfileAsk = { product?: string | undefined;
   task?: "write" | "design" | "build" | "talk"; room?: number;
   older?: (client: string) => Promise<(MarketingDossierNewFact
     & { at?: string })[]> };
-export type ProfileBrief = { business?: string; mustNotSay?: string[] };
+export type ProfileBrief = { business?: string; mustNotSay?: string[];
+  languages?: string[] };
 export type ClientFact = { about: string; say: string; page?: string };
 export const DOSSIER: string;
-export function writeDossier(records: Records, d: MarketingDossier):
-Promise<void>;
+export function changeDossier(records: Records, client: string,
+  fn: (d: MarketingDossier) => MarketingDossier | null):
+Promise<MarketingDossier>;
+export function dossierOfOrder(order: { client?: string },
+  env?: Readonly<Record<string, string | undefined>>): MarketingDossier;
 export function readDossier(records: Records, client: string,
   o?: Pick<ProfileAsk, "older">): Promise<MarketingDossier>;
 export function remember(records: Records, client: string,

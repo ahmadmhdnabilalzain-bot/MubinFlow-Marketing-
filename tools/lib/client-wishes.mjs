@@ -5,7 +5,7 @@
 // older one it contradicts. The client sees them and may remove one.
 // `records` is the service's own store (get, put).
 import {
-  dossierOfOrder, readDossier, writeDossier,
+  changeDossier, dossierOfOrder, readDossier,
 } from './client-dossier.mjs';
 import { bookRows, comment, oldValue } from './client-dossier-older.mjs';
 
@@ -74,22 +74,30 @@ function addFact(dossier, say, meta) {
 /** Keeps the wishes and facts of one reading; returns what was new.
  * `meta`: { words, at, piece, order, service }. */
 export async function keepReading(records, client, reading, meta) {
-  const dossier = await readDossier(records, client);
-  const wishes = reading.wishes.slice(0, MOST)
-    .map((w) => addWish(dossier, w, meta)).filter(Boolean);
-  const facts = reading.facts.slice(0, MOST)
-    .map((f) => addFact(dossier, f, meta)).filter(Boolean);
-  await writeDossier(records, dossier);
-  return { wishes, facts };
+  await readDossier(records, client);
+  let kept = { wishes: [], facts: [] };
+  await changeDossier(records, client, (dossier) => {
+    kept = {
+      wishes: reading.wishes.slice(0, MOST)
+        .map((w) => addWish(dossier, w, meta)).filter(Boolean),
+      facts: reading.facts.slice(0, MOST)
+        .map((f) => addFact(dossier, f, meta)).filter(Boolean) };
+    return dossier;
+  });
+  return kept;
 }
 
 async function change(records, client, id, fn) {
-  const dossier = await readDossier(records, client);
-  const row = dossier.facts.find((x) => x.id === id);
-  if (!row || row.removedAt) return false;
-  fn(row);
-  await writeDossier(records, dossier);
-  return true;
+  await readDossier(records, client);
+  let done = false;
+  await changeDossier(records, client, (dossier) => {
+    const row = dossier.facts.find((x) => x.id === id);
+    done = Boolean(row && !row.removedAt);
+    if (!done) return null;
+    fn(row);
+    return dossier;
+  });
+  return done;
 }
 
 /** The client removes a line; it is kept as history, never applied. */

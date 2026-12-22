@@ -4,8 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { briefOfBook } from "./social-ports";
-import { giveFacts } from "../../../tools/lib/client-dossier.mjs";
-import { storeOlder } from "./client-profile";
+import { profileDoors, profileRecords } from "./client-profile";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { filesIn, loadTools, type OrderDeps,
@@ -89,11 +88,12 @@ Promise<RunnerWiring["social"]> {
     "../../../tools/lib/social-order-wiring.mjs");
   if (!fs.existsSync(file)) return undefined;
   const w = await import(pathToFileURL(file).href) as {
-    socialOrderWiring(o: { records: unknown; model: string; base: string;
-      jobsRoot: string; briefOf?: unknown }):
+    socialOrderWiring(o: { records: unknown; profile: unknown;
+      model: string; base: string; jobsRoot: string; briefOf?: unknown }):
     Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
-  return (await w.socialOrderWiring({ records: pgRecords(h.db,
+  return (await w.socialOrderWiring({ profile: profileRecords(h),
+    records: pgRecords(h.db,
     h.time.iso), model, base, jobsRoot,
     briefOf: briefOfBook(h) })).ports;
 }
@@ -169,8 +169,7 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h),
-    profile: async (c) => (await giveFacts(pgRecords(h.db, h.time.iso), c,
-      { older: storeOlder(h.ports.store) })).block }),
+    profile: (c) => profileDoors(h).block(c) }),
   open: openSearch(h) } : undefined;
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);

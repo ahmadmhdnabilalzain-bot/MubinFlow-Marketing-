@@ -44,6 +44,7 @@ export { httpsMailTransport, mailTransportOf, microsoftTransport,
 export { wiringOf, type WiringSeams } from "./runner-wiring";
 export { claim as claimRunnerSlot, slotOf } from "./runner-lease";
 export { pgRecords } from "./kv";
+export { profileRecords } from "./client-profile";
 export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
   loadTools, websiteOrders, zipPath, type Deliver, type OrderDeps }
   from "./runner-orders";

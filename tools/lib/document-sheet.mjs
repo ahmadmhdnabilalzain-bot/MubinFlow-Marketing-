@@ -10,7 +10,7 @@ import {
 import {
   marketingDossierAdd, marketingDossierDocument,
 } from '../../packages/contract/src/marketing-dossier-ops.ts';
-import { readDossier, writeDossier } from './client-dossier.mjs';
+import { changeDossier, readDossier } from './client-dossier.mjs';
 
 export const SHEET_MODEL = 'claude-sonnet-5-6';
 const CHUNK = 30_000;
@@ -146,10 +146,11 @@ export async function fileDocument(records, client, d, { ask, now } = {}) {
       made = await sheetOf({ ask, name: d.name, text: d.text, doc: id });
     } catch (e) { why = `the sheet was not made: ${e.message}`; }
   }
-  return keep(records, client, held, base, made, why.slice(0, 400), at);
+  return keep(records, client, base, made, why.slice(0, 400), at);
 }
 
-async function keep(records, client, held, base, made, why, at) {
+// the sheet is made first; the profile is read and written only now
+async function keep(records, client, base, made, why, at) {
   const facts = made ? [...made.facts, ...made.lost].map((f) => ({ ...f,
     // a document filed for one product is about it, whatever it calls it
     product: base.product ?? f.product })) : [];
@@ -158,8 +159,12 @@ async function keep(records, client, held, base, made, why, at) {
   facts: facts.length, added: made.lost.length,
   leftOut: made.leftOut } } : { ...base, why };
   // the newer copy first retires the older one's facts
-  const withDoc = marketingDossierDocument(held, document);
-  const r = marketingDossierAdd(withDoc, facts, at);
-  await writeDossier(records, r.dossier);
-  return { document, added: r.added, lost: made?.lost.length ?? 0 };
+  let added = [];
+  await changeDossier(records, client, (held) => {
+    const r = marketingDossierAdd(marketingDossierDocument(held, document),
+      facts, at);
+    added = r.added;
+    return r.dossier;
+  });
+  return { document, added, lost: made?.lost.length ?? 0 };
 }

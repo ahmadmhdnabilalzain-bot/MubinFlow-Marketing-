@@ -1,7 +1,8 @@
 export { createService, type Service, type ServiceOptions, type TickReport }
   from "./service";
 export { pilotHost } from "./pilot-host";
-export { fileRecords, memoryRecords, type ServiceRecords } from "./records";
+export { fileRecords, memoryRecords, profileStore, type ServiceRecords }
+  from "./records";
 export {
   CLIENT_RULES_DEFAULT, SERVICE_DEFAULTS, serviceSettings,
   type ClientRules, type ServiceSettings,

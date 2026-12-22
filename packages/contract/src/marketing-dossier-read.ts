@@ -50,6 +50,10 @@ export function marketingDossierProduct(d: MarketingDossier,
   return !asked && d.products.length === 1 ? d.products[0] : undefined;
 }
 
+const speaksOf = (say: string, product: string) =>
+  ` ${say.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `
+    .includes(` ${marketingProductKey(product)} `);
+
 const rank = (order: MarketingDossierArea[]) =>
   (f: MarketingDossierFact) => {
     const n = [...FIRST, ...order].indexOf(f.area);
@@ -81,8 +85,12 @@ export function marketingDossierFor(d: MarketingDossier,
   const product = marketingDossierProduct(d, ask.product);
   const live = d.facts.filter((f) => marketingDossierLive(f)
     && !f.unconfirmed);
-  const mine = live.filter((f) => !f.product || f.product === product
-    || (!product && ask.every === true));
+  const theirs = d.products.filter((p) => p !== product);
+  // a line that speaks of another product is not this product's (4yy)
+  const mixed = (f: MarketingDossierFact) => product !== undefined
+    && !FIRST.includes(f.area) && theirs.some((p) => speaksOf(f.say, p));
+  const mine = live.filter((f) => f.product ? f.product === product
+    || (!product && ask.every === true) : !mixed(f));
   const left: string[] = [];
   const others = live.length - mine.length;
   if (others) {

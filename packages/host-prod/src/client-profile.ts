@@ -1,17 +1,62 @@
 // The production host's part of the client's one profile (LEDGER 4zq):
 // a writer's brief with the profile in it, filled on first read from
 // what the Store holds of earlier orders.
-import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import {
-  briefWithProfile, type ProfileBrief,
+  profileStore, type ServiceRecords,
+} from "@payroll/marketing-worker-service";
+import {
+  briefWithProfile, dossierOfOrder, giveFacts, readDossier,
+  type ProfileBrief,
 } from "../../../tools/lib/client-dossier.mjs";
-import { storeOlder } from "../../../tools/lib/client-dossier-store.mjs";
+import {
+  productOfOrder, storeOlder,
+} from "../../../tools/lib/client-dossier-store.mjs";
 import type { ProdHost } from "./build";
+import { pgRecords } from "./kv";
 
 export { storeOlder };
 
-/** A writer's brief with the client's profile in it. */
-export const profiled = <B extends ProfileBrief>(records: ServiceRecords,
-  store: ProdHost["ports"]["store"], client: string, brief: B) =>
-  briefWithProfile(records, client, brief,
-    { older: storeOlder(store) });
+type Env = Readonly<Record<string, string | undefined>>;
+
+/** The one store of the client's profile: every service reads it here,
+ * and the client's own page writes it here. */
+export const profileRecords = (h: ProdHost, env: Env = process.env):
+ServiceRecords => profileStore(env, () => pgRecords(h.db, h.time.iso));
+
+/** A writer's brief with the client's profile in it, for the product
+ * the order's chat is about. */
+export async function profiled<B extends ProfileBrief>(
+  records: ServiceRecords, store: ProdHost["ports"]["store"],
+  client: string, brief: B, order?: string) {
+  const product = order
+    ? await productOfOrder(store, client, order) : undefined;
+  return briefWithProfile(records, client, brief,
+    { older: storeOlder(store), ...(product ? { product } : {}) });
+}
+
+/** What each service is given of a client, all from the one store. */
+export function profileDoors(h: ProdHost, env: Env = process.env) {
+  const records = profileRecords(h, env);
+  const older = storeOlder(h.ports.store);
+  const facts = (client: string, task: "design" | "talk" | "write") =>
+    giveFacts(records, client, { task, older });
+  const brief = async (client: string) => JSON.stringify(await profiled(
+    records, h.ports.store, client, { languages: ["en"] }));
+  const block = async (client: string) =>
+    (await facts(client, "write")).block;
+  return { records, facts, block, services: {
+    website: async (client: string) => JSON.stringify(dossierFacts(
+      dossierOfOrder({ client }, env))),
+    "organic-social": brief,
+    paid: brief,
+    "search-optimisation": block,
+    "logo-identity": async (client: string) => JSON.stringify(
+      (await facts(client, "design")).facts),
+    intake: async (client: string) => JSON.stringify(dossierFacts(
+      await readDossier(records, client, { older }))),
+  } };
+}
+
+const dossierFacts = (d: { facts: { removedAt?: string | undefined;
+  replacedBy?: string | undefined; say: string }[] }) =>
+  d.facts.filter((f) => !f.removedAt && !f.replacedBy).map((f) => f.say);

@@ -18,8 +18,7 @@ import { keepLogoZip } from "./logo-zip";
 import { holdOrders } from "./outside-tools";
 import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
-import { giveFacts } from "../../../tools/lib/client-dossier.mjs";
-import { storeOlder } from "./client-profile";
+import { profileDoors } from "./client-profile";
 
 export const LOGO_SERVICE = "logo-identity";
 
@@ -41,8 +40,7 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
     uses: f["usages"]?.value ?? "",
     ...(st.sector ? { sector: st.sector } : {}),
     ...(st.directionPicked ? { direction: st.directionPicked } : {}) };
-  const given = await giveFacts(pgRecords(h.db, h.time.iso), client,
-    { task: "design", older: storeOlder(h.ports.store) });
+  const given = await profileDoors(h).facts(client, "design");
   const facts = given.facts.map((x) => `${x.area}: ${x.say}`);
   return { intake: { ...intake, ...(facts.length ? { facts } : {}) },
     ...(st.confirmedAt ? { confirmedAt: st.confirmedAt } : {}) };

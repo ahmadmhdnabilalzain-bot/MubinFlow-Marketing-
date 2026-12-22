@@ -8,12 +8,13 @@ import {
 import type {
   MarketingDossierPort, MarketingIntakeReader, MarketingPorts,
 } from "@payroll/marketing/marketing";
+import type { ProdHost } from "@payroll/marketing-host-prod";
 import {
-  fileRecords, type ServiceRecords,
+  profileStore, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import path from "node:path";
 import {
-  readDossier, remember, writeDossier,
+  changeDossier, readDossier, remember,
 } from "../../../../tools/lib/client-dossier.mjs";
 import {
   fileOldUploads, storeOlder,
@@ -27,11 +28,17 @@ export type ProfileHost = { ports: Pick<MarketingPorts, "store"
   /** The sheet's two seats; absent: a document is kept unread. */
   ask?: SheetAsk | undefined };
 
-/** The folder's records when the host names one. */
-export const profileRecords = (env = process.env) => {
-  const f = env["MARKETING_SERVICE_FOLDER"] ?? env["MARKETING_RUN_FOLDER"];
-  return f ? fileRecords(path.join(f, "service")) : undefined;
-};
+/** The one profile store, the same as every service reads: the service
+ * folder, else the production host's database, else the app's. */
+export async function profileRecords(prod: ProdHost | undefined,
+  other: () => Promise<ServiceRecords>): Promise<ServiceRecords> {
+  if (prod) {
+    const m = await import("@payroll/marketing-host-prod");
+    return m.profileRecords(prod);
+  }
+  const rest = await other();
+  return profileStore(process.env, () => rest);
+}
 
 const older = (h: ProfileHost) => ({ older: storeOlder(h.ports.store) });
 
@@ -76,11 +83,14 @@ export type ProfileAct = { kind: "remove" | "confirm"; id: string }
  * line. Only their own record is ever opened. */
 export async function profileAct(h: ProfileHost, client: string,
   a: ProfileAct, at = new Date().toISOString()): Promise<boolean> {
-  const d = await profileOf(h, client);
-  const next = a.kind === "remove" ? marketingDossierRemove(d, a.id, at)
-    : a.kind === "confirm" ? marketingDossierConfirm(d, a.id, at)
-      : marketingDossierChange(d, a.id, "say" in a ? a.say : "", at);
-  if (!next) return false;
-  await writeDossier(h.records, next);
-  return true;
+  await profileOf(h, client);
+  let done = false;
+  await changeDossier(h.records, client, (d) => {
+    const next = a.kind === "remove" ? marketingDossierRemove(d, a.id, at)
+      : a.kind === "confirm" ? marketingDossierConfirm(d, a.id, at)
+        : marketingDossierChange(d, a.id, "say" in a ? a.say : "", at);
+    done = next !== null;
+    return next;
+  });
+  return done;
 }

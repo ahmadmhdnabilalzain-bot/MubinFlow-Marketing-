@@ -8,6 +8,52 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+    "profile": {
+      "title": ["Your profile"],
+      "lead": [
+        "What we know about your business. Every service wo",
+        "rks from it."
+      ],
+      "empty": ["Nothing here yet"],
+      "emptyBody": [
+        "What you tell us or send us in any chat or order a",
+        "ppears here."
+      ],
+      "business": ["Your business"],
+      "documents": ["Your documents"],
+      "read": ["Read: {n} points kept"],
+      "unread": ["Not read yet"],
+      "change": ["Change"],
+      "save": ["Save"],
+      "remove": ["Remove"],
+      "right": ["That is right"],
+      "unsure": ["Please confirm"],
+      "before": ["Before: {words}"],
+      "page": ["page {page}"],
+      "from.chat": ["You told us in {ref}, {day}"],
+      "from.form": ["From {ref}, {day}"],
+      "from.document": ["From your document {ref}, {day}"],
+      "from.link": ["From the page {ref}, {day}"],
+      "from.comment": ["From your comment, {day}"],
+      "from.client-page": ["You changed this here, {day}"],
+      "from.brief": ["From {ref}, {day}"],
+      "from.owner": ["From {ref}, {day}"],
+      "area.business": ["The business"],
+      "area.product": ["What it does"],
+      "area.buyer": ["Who buys"],
+      "area.today": ["What they use today"],
+      "area.cost": ["What that costs them"],
+      "area.difference": ["Why you are different"],
+      "area.proof": ["Proof"],
+      "area.brand": ["Brand"],
+      "area.language": ["Languages"],
+      "area.reach": ["People to reach"],
+      "area.link": ["Links"],
+      "area.answer": ["Your answers"],
+      "area.wish": ["How you like things"],
+      "area.refusal": ["What you do not want"],
+      "area.not-yet": ["Not ready yet"]
+    },
   "app-start-social": {
    "language-of-your-posts": [
     "Language of your posts"

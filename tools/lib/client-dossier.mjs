@@ -28,9 +28,34 @@ function own(found, client) {
   return d;
 }
 
-export async function writeDossier(records, dossier) {
-  await records.put(DOSSIER, dossier.client,
-    MarketingDossier.parse(dossier));
+// for a store with no guarded change of its own: one change at a time
+const turns = new WeakMap();
+
+function inTurn(records, client, step) {
+  const of = turns.get(records) ?? turns.set(records, new Map()).get(records);
+  const run = (of.get(client) ?? Promise.resolve()).then(async () => {
+    const next = step(await records.get(DOSSIER, client));
+    if (next !== undefined) await records.put(DOSSIER, client, next);
+  });
+  of.set(client, run.catch(() => {}));
+  return run;
+}
+
+/** THE only write of a profile: read, change and write as one step, so
+ * nothing written meanwhile is lost. `fn` gets the profile as it is now
+ * and returns the new one, or null to leave it; it may run again. */
+export async function changeDossier(records, client, fn) {
+  let now;
+  const step = (held) => {
+    now = own(held, client) ?? marketingEmptyDossier(client);
+    const next = fn(now);
+    if (!next) return undefined;
+    now = MarketingDossier.parse(next);
+    return now;
+  };
+  if (records.change) await records.change(DOSSIER, client, step);
+  else await inTurn(records, client, step);
+  return now;
 }
 
 /** Adds what is not held yet. An older record never replaces what the
@@ -55,22 +80,26 @@ function filled(dossier, older, rows, at) {
 export async function readDossier(records, client, { older } = {}) {
   const held = own(await records.get(DOSSIER, client), client);
   if (held && !older) return held;
-  const dossier = filled(held ?? marketingEmptyDossier(client),
-    await olderFacts(records, client, older),
-    held ? [] : await oldBook(records, client), new Date().toISOString());
-  if (dossier.facts.length > (held?.facts.length ?? 0)) {
-    await writeDossier(records, dossier);
-  }
-  return dossier;
+  const found = await olderFacts(records, client, older);
+  const book = held ? [] : await oldBook(records, client);
+  const at = new Date().toISOString();
+  return changeDossier(records, client, (now) => {
+    const d = filled(now, found, now.facts.length ? [] : book, at);
+    return d.facts.length > now.facts.length ? d : null;
+  });
 }
 
 /** Keeps facts the client gave; returns the ones that were new. */
 export async function remember(records, client, facts,
   at = new Date().toISOString()) {
-  const r = marketingDossierAdd(await readDossier(records, client), facts,
-    at);
-  if (r.added.length) await writeDossier(records, r.dossier);
-  return r.added;
+  await readDossier(records, client);
+  let added = [];
+  await changeDossier(records, client, (d) => {
+    const r = marketingDossierAdd(d, facts, at);
+    added = r.added;
+    return added.length ? r.dossier : null;
+  });
+  return added;
 }
 
 /** THE function every service's brief builder uses: the client's facts

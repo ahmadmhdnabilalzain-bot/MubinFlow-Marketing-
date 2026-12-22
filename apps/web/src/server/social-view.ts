@@ -20,6 +20,7 @@ import type * as Node from "./social-view-node";
 import type { Seat } from "./seat";
 import { no, seatFor, yes, type Result } from "./data/common";
 import { SCRIPT_TEXT_MAX } from "../lib/script-limits";
+import { profileStoreForSeat } from "./profile-view";
 
 export type { DeliveryRow, ServiceMessage } from "./social-view-node";
 
@@ -118,15 +119,16 @@ export const noteComment = async (client: string, c: { id: string;
 /** The seat's own list of what we learnt about them (4zh). */
 export async function learntFor(seat: Seat, client: string) {
   const s = await seatFor(seat, client, OWN);
-  return s.ok ? yes(await (await node()).learntOf(client)) : s;
+  return s.ok ? yes(await (await node()).learntOf(
+    await profileStoreForSeat(), client)) : s;
 }
 
 export async function changeLearntFor(seat: Seat, client: string,
   id: string, act: "remove" | "confirm") {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return false;
-  return (await node()).changeLearnt(client, id, act,
-    new Date().toISOString());
+  return (await node()).changeLearnt(await profileStoreForSeat(), client,
+    id, act, new Date().toISOString());
 }
 
 /** Lessons still needing code: the page itself asks for the owner. */

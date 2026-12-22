@@ -42,9 +42,10 @@ async function failed(records, row, e) {
 /** Reads one filed comment and keeps what it holds. `ask` is the metered
  * seat call, `told` the brief the seats read, `terms` the names that
  * may never reach a lesson. null when the reading failed. */
-export async function takeComment({ records, ask, model, row, told,
+export async function takeComment({ records, profile = records, ask, model,
+  row, told,
   piece, terms = [] }) {
-  const book = await readBook(records, row.client);
+  const book = await readBook(profile, row.client);
   const lessons = (await openLessons(records, row.service))
     .map((r) => r.lesson);
   let reading;
@@ -54,7 +55,7 @@ export async function takeComment({ records, ask, model, row, told,
   } catch (e) { await failed(records, row, e); return null; }
   const meta = { words: row.words, at: row.at, piece: row.piece,
     order: row.order, service: row.service };
-  const kept = await keepReading(records, row.client, reading, meta);
+  const kept = await keepReading(profile, row.client, reading, meta);
   const filed = await fileLessons(records, reading.lessons, {
     client: row.client, comment: row.words, at: row.at,
     service: row.service, terms: [...terms, row.client] });

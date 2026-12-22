@@ -56,7 +56,7 @@ async function profileFor(k: Awaited<ReturnType<typeof kit>>,
     ? await loadServer<typeof import("./chat-people")>("chat-people.ts")
     : undefined;
   const h = { ports: k.ports, reader: p.reader,
-    records: m.profileRecords() ?? await records(),
+    records: await m.profileRecords(k.prod, records),
     ask: chat?.runnerSheetAsk };
   return { port: m.profilePort(h),
     sheets: (client: string) => m.sheetOldUploads(h, client) };

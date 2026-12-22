@@ -10,6 +10,10 @@ export type MarketingDossierNewFact = {
   area: MarketingDossierArea; say: string; source: MarketingDossierSource;
   product?: string | undefined; key?: string | undefined;
   unconfirmed?: boolean | undefined;
+  /** The client says it now, in the live chat or on their page: only
+   * this brings back a line they removed or replaced. Never set by an
+   * import of a record. */
+  stated?: boolean | undefined;
   comment?: MarketingDossierFact["comment"] };
 
 /** A product's name as it is compared: no brand before it, no case. */
@@ -39,18 +43,26 @@ const slot = (f: { area: string; key?: string | undefined;
   product?: string | undefined }) =>
   f.key ? `${f.product ?? ""}|${f.area}|${f.key}` : null;
 
+/** A line the client removed or replaced, by product, area and words,
+ * whatever record it is imported from. A line retired only by a newer
+ * copy of its document is not one. */
+const buried = (d: MarketingDossier, area: string, say: string,
+  product: string | undefined) => d.facts.some((x) => x.area === area
+  && norm(x.say) === norm(say)
+  && (!x.product || !product || x.product === product)
+  && (x.removedAt !== undefined
+    || d.facts.some((y) => y.id === x.replacedBy)));
+
 function addOne(d: MarketingDossier, f: MarketingDossierNewFact,
   at: string): MarketingDossierFact | null {
   const say = f.say.trim().slice(0, 1200);
   if (!say) return null;
   const product = named(d, f.product);
   const live = d.facts.filter(marketingDossierLive);
-  // said once is kept once; what the client removed does not come back
-  // from the same place, only from a new statement
-  const same = d.facts.filter((x) => x.product === product
-    && x.area === f.area && norm(x.say) === norm(say));
-  if (same.some((x) => marketingDossierLive(x)
-    || x.source.ref === f.source.ref)) return null;
+  // said once is kept once
+  if (live.some((x) => x.product === product && x.area === f.area
+    && norm(x.say) === norm(say))) return null;
+  if (!f.stated && buried(d, f.area, say, product)) return null;
   const id = `f${d.facts.length + 1}-${Date.parse(at).toString(36)}`;
   const key = slot({ ...f, product });
   if (key) {
@@ -101,7 +113,8 @@ export function marketingDossierChange(d: MarketingDossier, id: string,
   const old = d.facts.find((x) => x.id === id && marketingDossierLive(x));
   if (!old || !say.trim()) return null;
   const { dossier, added } = marketingDossierAdd(d, [{ area: old.area,
-    product: old.product, say, source: { kind: "client-page",
+    product: old.product, say, stated: true,
+    source: { kind: "client-page",
       ref: "changed by the client on their profile" } }], at);
   const row = added[0];
   if (!row) return d;
