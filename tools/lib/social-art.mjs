@@ -97,6 +97,6 @@ export async function renderArt({ motion, id, dir, brand, ask = claudeAsk }) {
       return still.length ? { ok: false, message: still.join('; ') } : out;
     } finally { assets.drop(); }
   } catch (e) {
-    return { ok: false, message: String(e?.message ?? e).slice(0, 500) };
+    return { ok: false, message: String(e?.message ?? e) };
   }
 }

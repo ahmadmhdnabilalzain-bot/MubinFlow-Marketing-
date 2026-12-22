@@ -64,6 +64,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/study-claude.mjs',
     why: 'the study reads a public profile before any order exists (the '
       + 'form step of 4uk); its input is the profile, not the order' },
+  { file: 'tools/lib/social-art.mjs',
+    why: 'the direction seat decides only how an approved script looks: '
+      + 'it is given those words, the sector and the brand colours' },
   { file: 'tools/lib/social-order-wiring.mjs',
     why: 'the writer is given the order\'s confirmed brief (business, '
       + 'sector, goals, tone) from its records, not the order context' },
