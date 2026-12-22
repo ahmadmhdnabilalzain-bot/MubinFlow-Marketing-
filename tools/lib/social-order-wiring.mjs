@@ -75,7 +75,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const said = commentPorts({ records, ask: claudeAsk, briefOf, base,
-    jobsRoot, jobOf: jobName, ...(capUsd === undefined ? {} : { capUsd }) });
+    jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
     // client memory is on for every real order (rule 4vy)

@@ -11,6 +11,7 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { judgingHeld } from './lib/judging-hold.mjs';
 import { commentPorts } from './lib/social-comment-ports.mjs';
+import { CAP_FILE, jobDir } from './lib/usage.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'comments-hold-'));
 /** A `claude` that answers every call with `text`, as the asked model. */
@@ -63,4 +64,17 @@ test('a website change request is read with no social order', async () => {
   const read = await comments.readAll('c2');
   assert.equal(read.length, 1);
   assert.equal(read[0].row.service, 'website');
+});
+
+test('reading a comment sets no cap on the order\'s own job', async () => {
+  standIn('{"wishes":[],"facts":[],"lessons":[],"questions":[],'
+    + '"changesPiece":false}');
+  const records = store();
+  const { comments } = ports(records);
+  await comments.file({ client: 'c3', id: 'a1', words: 'Lovely',
+    at: '2026-12-22T10:00:00Z', piece: 'p1', order: 'o9',
+    service: 'social' });
+  assert.equal((await comments.readAll('c3')).length, 1);
+  assert.equal(fs.existsSync(path.join(jobDir(path.join(dir, 'jobs'),
+    'INT-comments-o9'), CAP_FILE)), false);
 });
