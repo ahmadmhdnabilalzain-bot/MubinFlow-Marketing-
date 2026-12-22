@@ -8,7 +8,7 @@
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T20:58Z (lead)
+Updated: 2026-12-22T21:25Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -53,7 +53,7 @@ their family, companies with their fleet). Never say it is on an app
 store until he says so. Marketing is not sold that way: one marketing
 manager with our app in place of a full team.
 
-## Current state (22 December, 20:58Z)
+## Current state (22 December, 21:25Z)
 
 The owner went to sleep at about 20:00Z: "keep going".
 
@@ -61,41 +61,39 @@ People in pictures (his hottest topic, 4zi to 4zm): they must look real,
 skin and face above all; cinematic is fine. The written steps are proved
 on six scenes (alone, a group, laughter, Emirati dress, the same woman
 in other light, a craftsman's hands) on Nano Banana 3, Flux 3.1 and Muse
-Image 2: the lead accepted them at full size. Sheets:
-lab/w-real-people/ on that branch. The owner has not seen them. Next:
-one film shot each on Muse Video 2 and Happy Wan.
+Image 2: the lead accepted them at full size (lab/w-real-people/) and
+the sheets were sent to the owner, who has not answered yet. A film shot
+each on Muse Video 2 and Happy Wan also holds. Muse Image 2 leads for
+people (first in 6 of 6 unlabelled); Nano Banana 3 for larger finals.
 
 Running now, worktree under /home/user on this session's machine; all
 work is on the branch of that name:
-| Branch claude/ | State at 20:58Z | Next step for the lead |
+| Branch claude/ | State at 21:25Z | Next step for the lead |
 |---|---|---|
-| w-real-people (wt-real) | five hard scenes accepted on all three | |
-| | picture models; film shot for p3 next | join first |
-| w-pool-use (wt-pool) | 4zo built, live run to come; film and picture | |
-| | makers get only the rules that bind them, words | |
-| | keep all; reviewers and checks keep all | review, join |
-| w-client-profile (wt-lang) | built; mending three review faults (a | |
-| | removed fact coming back, a lost removal, two stores) | review |
-| w-social-buyer (wt-social) | p1 words accepted; two lines reworded; | |
-| | real screens pinned on monitors | judge pictures |
+| w-social-cover (wt-social) | carousel p1: the pictures, our screens | |
+| | pinned on photographed monitors, five slides | judge the cover |
+| w-social-film (wt-real) | cinematic p3 from "Your renewal system is | |
+| | her phone alarm."; script and frames, then stop | script to owner |
 | w-motion-art (cloud) | film p2 drawn anew, direction A: systems as | |
 | | strangers whose shapes fit | key frames, animatic |
-| w-site-lift (wt-site3) | first screen "the desk" and "one record, | |
-| | both sides" agreed, faults sent | look at every page |
-| w-join-6 (wt-debt) | reviews and joins approve-form, no-operator, | |
-| | host-2, comments | re-run checks |
-| w-positioning (cloud) | asks who buys, today, why different | join |
-| w-comments (cloud) | a comment mends, is kept, teaches (4zh) | join |
+| w-site-lift (wt-site3) | home agreed; product pages: no half-empty | |
+| | phones, no screen twice, Marketing shows work | look at every page |
+| w-profile-2 (wt-lang) | reviews the client profile, closes its gaps | |
+| | (4zp, 4zq); holds w-positioning and w-client-profile | join |
+| w-pool-use (wt-pool) | 4zo live run; guides beside the task; what a | |
+| | researched page may say is held to fixed fields | review, join |
+| w-join-6 (wt-debt) | approve-form, no-operator, host-2, comments | join |
+| w-review-buyer (cloud) | independent review of the buyer work | mend, join |
 | w-chat-record (wt-chat) | a word made private later leaves old text | join |
 
-w-motion-story is finished and joined into w-motion-art: its engine and
-script stand, its look was refused (grey boxes, half the frame empty).
-The senior review lift for the social order (4yv) covers its two films.
-
-Joined: site-inner, chat-record (and tools/lead/, the lead's helpers).
-Order of joining: join-6, positioning, then real-people with
-pool-use, then client-profile, social-buyer, motion-story. No picture of
-a person is paid for elsewhere until w-real-people is joined.
+Joined: site-inner, chat-record (and tools/lead/, the lead's helpers),
+social-buyer, real-people. Order of joining: join-6, pool-use,
+profile-2, then the pieces. The owner's product PDF is read in full into
+his own client profile (86 facts, on w-profile-2).
+Cloud workers must not use the message tool to report: it waits for a
+permission nobody gives. They push, and end with their report as text.
+The senior review lift for the social order (4yv) covers its two films
+as well. w-motion-story is inside w-motion-art; its look was refused.
 
 Website (order mubinflow-ae-site): the whole build passed every gate of
 the flow on 22 December, and the inner pages are joined. The lead judged it
@@ -108,7 +106,7 @@ the buyer). The chosen idea now: "Your dashboard is a walk around the
 office." (the owner walks from the quotation screen to the CRM, the ERP,
 payroll and more; then he sits down: one screen). Words are judged
 first, then pictures, then he sees it. p2 script goes to him before the
-film is final (4xa). p3 film: its first shot is being made.
+film is final (4xa). p3: idea chosen, script in work.
 
 To ask the owner once: before 23 December, new due dates for 26 older
 rules (recommended yes), else the ledger-map test goes red; and whether
