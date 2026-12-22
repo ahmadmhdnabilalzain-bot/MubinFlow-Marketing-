@@ -88,3 +88,35 @@ test("the scheduled audit never puts anything into the pool", () => {
   assert.match(src, /auditDue\(/);
   assert.doesNotMatch(src, /ingest/);
 });
+
+const one = (text) => JSON.stringify({ steps: [...good, text].map((t) => ({
+  text: t, source: U })) });
+
+test("text is normalised once: what is checked is what is stored", () => {
+  const nb = "\u00a0", zw = "\u200b";
+  for (const line of ["Read it without  asking", "Read it without\nasking",
+    `Read it without${nb}asking`, `Read it without ask${zw}ing`,
+    `Then pub${zw}lish the take`, "Then ｐｕｂｌｉｓｈ the take"]) {
+    assert.match(checkGuide(one(line), [U]).refused ?? "", /touches/,
+      JSON.stringify(line));
+  }
+  const got = checkGuide(one(` Hold  the${nb}last\nnote${zw} `), [U]);
+  assert.equal(got.guide.steps.at(-1).text, "Hold the last note");
+});
+
+test("a sum of money is found however it is written", () => {
+  for (const line of ["Set aside $500 for it", "Around €40 a day works",
+    "Roughly AED 500 a week", "Allow 300 USD each", "About Dhs 90 each",
+    "Use د.إ 50 a day"]) {
+    assert.equal(checkGuide(one(line), [U]).refused, "touches money", line);
+  }
+});
+
+test("only an exact CRAFT passes the screen", async () => {
+  const g = checkGuide(of(), [U]).guide;
+  for (const said of ["CRAFT or REFUSE", "Not CRAFT", "CRAFT, mostly",
+    "I cannot say if it is CRAFT", "", "craft\nREFUSE"]) {
+    assert.equal(await gateGuide(g, async () => said, "m"), false, said);
+  }
+  assert.equal(await gateGuide(g, async () => " CRAFT\n", "m"), true);
+});
