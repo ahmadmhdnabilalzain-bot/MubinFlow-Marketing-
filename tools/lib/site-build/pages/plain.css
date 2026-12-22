@@ -1,0 +1,10 @@
+/* The calm pages: one opening each, the same floor and cool light. */
+.pl{--lit:rgb(174 183 196/.6);position:relative;overflow:clip;
+isolation:isolate}
+.pl::after{content:"";position:absolute;z-index:-1;inset-inline:0;
+inset-block-end:0;block-size:12rem;pointer-events:none;
+background:linear-gradient(transparent,rgb(174 183 196/.11) 40%,
+rgb(91 100 113/.05) 70%,transparent)}
+.pl h1{font-size:clamp(2.25rem,4.4vw,4.25rem);max-inline-size:12em}
+html[lang=ar] .pl h1{font-size:clamp(2.1rem,4vw,3.9rem);line-height:1.6}
+.pl .lede{color:var(--muted)}

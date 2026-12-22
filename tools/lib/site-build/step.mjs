@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { claudeAsk } from '../claude-ask.mjs';
 import { withUsage } from '../usage.mjs';
 import { generateWith } from '../gen-loop-ports.mjs';
-import { screensOf } from '../preview-screens.mjs';
+import { screenAssetsOf, screensOf } from '../preview-screens.mjs';
 import { wordmarkFile } from '../preview-image.mjs';
 import { dirOf, uae } from '../make-util.mjs';
 import { buildSite, SYSTEM } from './maker.mjs';
@@ -33,7 +33,11 @@ export function siteFiles(order, concept, deps) {
   const mark = wordmarkFile(order, { 'brand-dir': deps.brandDir },
     header ? { ...concept, logo: header } : concept);
   const screens = screensOf(concept, order, {}).found.map((s) => s.file);
+  const filed = screenAssetsOf(order).map((a) => a.file);
+  const same = (f) => screens.some((s) => path.basename(s)
+    === path.basename(f));
   return [...(mark ? [mark] : []), ...screens,
+    ...filed.filter((f) => !same(f)),
     ...pictures(order, 'website-visuals')];
 }
 

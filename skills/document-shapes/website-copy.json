@@ -6,7 +6,7 @@
     {"heading": "Claims list", "key": "claimsList"},
     {"heading": "Self-check", "key": "selfCheck"}
   ],
-  "headerKeys": ["firstScreen", "turns"],
+  "headerKeys": ["firstScreen", "turns", "contactForm"],
   "body": {
     "type": "object",
     "properties": {
@@ -14,8 +14,9 @@
       "pages": {"$ref": "#/$defs/__schema22"},
       "claimsList": {"$ref": "#/$defs/__schema26"},
       "firstScreen": {"$ref": "#/$defs/__schema27"},
-      "turns": {"$ref": "#/$defs/__schema31"},
-      "selfCheck": {"$ref": "#/$defs/__schema32"}
+      "contactForm": {"$ref": "#/$defs/__schema31"},
+      "turns": {"$ref": "#/$defs/__schema32"},
+      "selfCheck": {"$ref": "#/$defs/__schema33"}
     },
     "required": ["brief", "pages", "claimsList", "selfCheck"],
     "additionalProperties": false,
@@ -699,6 +700,38 @@
       },
       "__schema30": {"type": "string", "minLength": 1, "maxLength": 120},
       "__schema31": {
+        "type": "object",
+        "properties": {
+          "name": {"$ref": "#/$defs/__schema28"},
+          "email": {"$ref": "#/$defs/__schema28"},
+          "subject": {"$ref": "#/$defs/__schema28"},
+          "demo": {"$ref": "#/$defs/__schema28"},
+          "inquiry": {"$ref": "#/$defs/__schema28"},
+          "privacy": {"$ref": "#/$defs/__schema28"},
+          "message": {"$ref": "#/$defs/__schema28"},
+          "consent": {"$ref": "#/$defs/__schema28"},
+          "send": {"$ref": "#/$defs/__schema28"},
+          "success": {"$ref": "#/$defs/__schema28"},
+          "invalid": {"$ref": "#/$defs/__schema28"},
+          "failed": {"$ref": "#/$defs/__schema28"}
+        },
+        "required": [
+          "name",
+          "email",
+          "subject",
+          "demo",
+          "inquiry",
+          "privacy",
+          "message",
+          "consent",
+          "send",
+          "success",
+          "invalid",
+          "failed"
+        ],
+        "additionalProperties": false
+      },
+      "__schema32": {
         "type": "array",
         "items": {
           "type": "object",
@@ -711,7 +744,7 @@
           "additionalProperties": false
         }
       },
-      "__schema32": {
+      "__schema33": {
         "type": "object",
         "properties": {
           "preHandoffChecklistResult": {

@@ -17,6 +17,9 @@ import { gateRounds } from './gate-rounds.mjs';
 import { stageFaults } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
+import { composedFaults, isComposed } from './pages/index.mjs';
+import { focusScreens } from './pages/focus.mjs';
+import { needsOf } from './pages/needs.mjs';
 import { signedScreenOf } from '../signed-screen.mjs';
 
 export { SYSTEM };
@@ -95,6 +98,10 @@ const sceneOf = (json, theme) => {
   return null;
 };
 
+/** The staged screens trimmed to content, each with its phone crop. */
+const preparedScreens = async (out, whole, ids) => focusScreens(out,
+  await cropScreens(out, whole, ids), ids, whole);
+
 /** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
  * origin, brand, hero, board, qa, layout, harden }. */
@@ -115,19 +122,28 @@ export async function buildSite(d) {
     legalName: d.order.legalName,
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
+    captures: d.order.screenAssets ?? [],
+    contactForm: (copy.body ?? copy).contactForm,
+    clientApp: d.order.clientAppUrl,
+    events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }),
     signedScreen: signedScreenOf(d.concept, copy.firstScreen) };
-  if (base.first) base.screens = await cropScreens(d.out, base.screens,
-    base.first.groups.flatMap((g) => g.screens));
+  if (base.first) base.screens = await preparedScreens(d.out, base.screens,
+    [...new Set([...base.first.groups.flatMap((g) => g.screens),
+      ...base.captures.map((a) => a.id)])]);
+  base.needs = needsOf(d.order, base);
   const bad = [...linkFaults(base),
     ...(base.first ? stageFaults(base.first, plan.languages) : []),
+    ...composedFaults(plan.pages, base, plan.languages),
     ...copyFaults(plan.pages, d.textCheck),
     ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
     conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };
   const deps = { ask: d.ask, cache: d.cache };
+  // a page composed in code needs no page plan from a seat
+  c.composed = (page) => isComposed(page, base);
   const design = await designOf(c, plan, deps);
   const units = [design.system, ...design.pages];
   const cost = units.reduce((n, u) => n + u.cost, 0);

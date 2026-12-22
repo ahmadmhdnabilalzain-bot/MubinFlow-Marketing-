@@ -5,10 +5,12 @@ import path from 'node:path';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
-import { legalBody } from './legal.mjs';
 import { stageHero } from './stage.mjs';
 import { stageClose, stageScenes, stageWhat } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
+import { composed } from './pages/index.mjs';
+import { APP_PENDING } from './pages/needs.mjs';
+import { CLIENT_APP } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
@@ -26,6 +28,7 @@ export const formPageKey = (pages) => (pages.find((p) => /contact/i
  * nowhere. */
 export function linkOf(dest, lang, ctx) {
   const d = String(dest).trim();
+  if (d === CLIENT_APP) return ctx.clientApp ?? APP_PENDING;
   if (/^(https?:|mailto:|tel:)/i.test(d)) return d;
   const form = ctx.pages.find((p) => p.key === ctx.formKey);
   if (/^#(form|contact)$/i.test(d)) return form
@@ -110,7 +113,8 @@ function footer(page, lang, ctx) {
 
 function body(page, lang, plan, ctx) {
   const doc = page.doc[lang];
-  if (page.legal) return legalBody(doc);
+  const made = composed(page, lang, ctx, (d) => linkOf(d, lang, ctx));
+  if (made) return made.body;
   const acts = actionsOf(page, lang, ctx);
   // a screen is shown once on a page: repeated it reads as filler, and
   // the image step decides how a file loads once, by its name
@@ -165,6 +169,7 @@ export function renderPage(page, lang, plan, ctx) {
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
     ...(page.key === 'home' && ctx.first
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
+    composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
     ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

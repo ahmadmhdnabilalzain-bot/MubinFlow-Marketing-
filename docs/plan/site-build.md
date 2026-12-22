@@ -86,6 +86,36 @@ Arabic site is the same design filled with the Arabic copy.
 - Plain prose is read (heading taken from the copy), but the answer
   block gate still applies.
 
+## Inner pages (composed in code, no design seat)
+`tools/lib/site-build/pages/`. `kind.mjs` picks: a product named in the
+first screen, the contact page, `/about`, Privacy and Terms.
+
+- Product: its own opening (lit desk, or the app window where captures
+  are filed), then one scene per section with one screen.
+- Contact: `contactForm` of website-copy holds every word; without it
+  the build refuses. Fields: name, e-mail, subject, message, consent.
+- About: the Vision must be worded as an aim.
+- Privacy, Terms: the filed text unchanged, with a contents list.
+- Server part (Cloudflare): `packages/site-deploy/src/adapters/
+  cloudflare-site.ts`, counts in D1, events from measurement-plan.
+- Going live: the build lists what is missing (`order.clientAppUrl`,
+  `order.formInbox`) in `golive-needs.json`; `golive.ts` refuses.
+
+### Prove it
+    node --import tsx lab/w-site-build/pages-shots.mjs <work> <shots> \
+      insurance-brokers,marketing,about,contact,privacy,terms
+    node lab/w-site-build/pages-form.mjs <work>/build
+    node packages/site-deploy/proof/site-worker.mjs
+    LIGHTHOUSE_DIR=<dir> node lab/w-site-build/pages-lighthouse.mjs \
+      <work>/build
+
+### Still open
+- No real inbox door; the Worker's config is not emitted by the build.
+- No IP rate limit, which the filed Privacy text describes.
+- Arabic Brokers page: largest paint 2.56 s against 2.5 s (Arabic
+  fonts).
+- The Start button on the home page is not counted.
+
 ## Open
 - Home pages miss the lab blocking-time budget on a machine with no
   graphics processor: the WebGL scene is drawn in software.

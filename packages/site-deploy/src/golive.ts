@@ -69,10 +69,26 @@ export type Live = {
   url: string; deployId: string; notify: string[];
 };
 
+/** The build says what it still lacks (an app address, a form inbox):
+ * a site with anything on that list never goes live. */
+function missingFrom(files: SiteFile[]): string[] {
+  const f = files.find((x) => x.path === "golive-needs.json");
+  if (!f) return [];
+  try {
+    const list: unknown = JSON.parse(new TextDecoder().decode(f.bytes))
+      .missing;
+    return Array.isArray(list) ? list.map(String)
+      : ["golive-needs.json holds no list"];
+  } catch { return ["golive-needs.json cannot be read"]; }
+}
+
 /** Free checks only; no write. */
 export function freeChecks(i: GoLiveInput): Answer {
   const g = preLaunchGate(i.preLaunch);
   if (!g.ok) return g;
+  const needs = missingFrom(i.files);
+  if (needs.length) return refuse("not-connected",
+    `the site still lacks: ${needs.join("; ")}`, "client");
   if (!i.stagingProved) return refuse("staging-not-proved", "staging was "
     + "not read as a visitor and a crawler would", "retry");
   const r = checkRelease(i.release, "publish-page-or-site-change",

@@ -11,6 +11,8 @@ import { hardenSite } from '../site-harden.mjs';
 import { wrapLines } from '../site-layer.mjs';
 import { vars } from './theme.mjs';
 import { renderPage } from './render.mjs';
+import { scriptOf, withScript } from './pages/script.mjs';
+import { NEEDS_FILE } from './pages/needs.mjs';
 import { urlOf } from './inputs.mjs';
 import { esc } from './html.mjs';
 
@@ -26,9 +28,12 @@ async function writeOne(t, ctx, check) {
   const bad = t.page.legal ? [] : check(html, ctx.signedScreen);
   if (bad.length) return bad;
   const runtime = `mf-${t.file.replace('.html', '').replace('/', '-')}.js`;
-  const built = await assemble(html, { dir: ctx.out, files: ctx.files,
-    runtime,
-    ...(ctx.catalogueFile ? { catalogueFile: ctx.catalogueFile } : {}) });
+  // a composed page may carry one small script of its own
+  const own = scriptOf(t.page, ctx);
+  const built = own ? withScript(html, ctx.out, runtime, own)
+    : await assemble(html, { dir: ctx.out, files: ctx.files, runtime,
+      ...(ctx.catalogueFile
+        ? { catalogueFile: ctx.catalogueFile } : {}) });
   if (!built.ok) return built.faults;
   const bound = bindForms(built.html).html;
   const faults = assembledFaults(bound, ctx.out, undefined, runtime);
@@ -39,7 +44,7 @@ async function writeOne(t, ctx, check) {
 
 /** A page sits in /en/ or /ar/: the shared files are named from the root. */
 const rootUrls = (html) => html.replace(
-  /((?:src|href)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
+  /((?:src|href|srcset)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
 
 /** The root address sends a visitor to the English home. */
 function frontDoor(ctx) {
@@ -102,6 +107,8 @@ export async function composeSite(ctx, plan, { check, harden }) {
   if (ctx.origin) applyTechnicalLayer(ctx.out, siteSpec(ctx, list));
   else applyPageBasics(ctx.out);
   dress404(ctx);
+  if (ctx.needs?.length) fs.writeFileSync(path.join(ctx.out, NEEDS_FILE),
+    `${JSON.stringify({ missing: ctx.needs }, null, 1)}\n`);
   frontDoor(ctx);
   const step = harden === false ? null : harden ?? hardenSite;
   if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin });

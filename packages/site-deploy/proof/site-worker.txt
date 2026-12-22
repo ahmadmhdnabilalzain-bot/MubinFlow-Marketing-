@@ -1,0 +1,12 @@
+script bytes: 981973
+ok   stage not set, form: 503 {"ok":false,"code":"not-connected"}
+ok   nothing counted when refused: []
+ok   preview send: 200 {"ok":true,"notice":"Thank you. We have your message and will reply soon.","receipt":{"formId":"contact","submissionId":
+ok   spam trap filled: 422 {"ok":false,"code":"spam","notice":"We could not accept this message.","message":"We could not accept this message.","re
+ok   no consent: 422 {"ok":false,"code":"no-consent","notice":"Please tick the box to agree before sending.","message":"Please tick the box t
+ok   other site: 403 {"ok":false}
+ok   click in preview: 204 
+ok   unknown event: 422 {"ok":false}
+ok   preview sends are kept apart, marked TEST: ["TEST contact_request_sent|product=insurance-brokers|language=en 1","TEST marketing_start_clicked|language=ar 1"]
+ok   20 at once, one repeat, one Arabic: ["marketing_start_clicked|language=ar 1","marketing_start_clicked|language=en 20"]
+all passed

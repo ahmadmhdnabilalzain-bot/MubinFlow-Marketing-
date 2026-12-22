@@ -24,6 +24,7 @@ export async function designOf(c, plan, deps) {
     task: pageTask({ ...c, system: brief }, page),
     check: (j) => planFaults(j, page, c.screenIds) }, deps);
   const pages = await pool(plan.pages, 4, (page) => (page.legal
+    || c.composed?.(page)
     ? { json: { hero: 'type', sections: [] }, faults: [], cost: 0 }
     : planOf(page)));
   return { system, systemJson, pages };
