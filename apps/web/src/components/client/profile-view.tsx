@@ -14,8 +14,10 @@ type Acts = { remove: Send; confirm: Send; change: Send };
 const w = (l: L, k: string, v: Record<string, string> = {}) =>
   appLine("profile", k, l, v);
 
-const from = (l: L, f: MarketingDossierFact) => w(l,
-  `from.${f.source.kind}`, { ref: f.source.ref,
+const from = (l: L, f: MarketingDossierFact,
+  names: ReadonlyMap<string, string>) => w(l,
+  `from.${f.source.kind}`, { ref: names.get(f.source.ref)
+    ?? f.source.ref,
     day: dayLabel(l, f.at.slice(0, 10)) })
   + (f.source.page ? ` · ${w(l, "page", { page: f.source.page })}` : "");
 
@@ -26,19 +28,21 @@ function Act({ id, action, label, variant }: { id: string; action: Send;
   </form>;
 }
 
-function Line({ f, was, l, acts }: { f: MarketingDossierFact;
-  was: MarketingDossierFact[]; l: L; acts: Acts }) {
+function Line({ f, was, l, acts, names }: { f: MarketingDossierFact;
+  was: MarketingDossierFact[]; l: L; acts: Acts;
+  names: ReadonlyMap<string, string> }) {
   return <li className="grid gap-2 py-4" data-testid="profile-line">
     <p dir="auto" className="app-t-body break-words">{f.say}</p>
-    <p dir="auto" className="app-t-small break-words">{from(l, f)}</p>
+    <p dir="auto" className="app-t-small break-words">{from(l, f, names)}</p>
     <div className="flex flex-wrap items-start gap-2">
       {f.unconfirmed ? <><Badge tone="warn">{w(l, "unsure")}</Badge>
         <Act id={f.id} action={acts.confirm} label={w(l, "right")}
           variant="primary" /></> : null}
       <details className="min-w-0 open:basis-full">
-        <summary className={"app-focus app-t-label flex min-h-11 "
-          + "cursor-pointer items-center rounded-app-control px-3 "
-          + "md:min-h-9"}>{w(l, "change")}</summary>
+        <summary className={"app-focus flex min-h-11 cursor-pointer "
+          + "items-center rounded-app-control px-3.5 text-[0.9375rem] "
+          + "font-medium text-app-ink hover:bg-app-sunken md:min-h-9 "
+          + "md:text-[0.8125rem]"}>{w(l, "change")}</summary>
         <form action={acts.change} className="mt-2 flex flex-wrap gap-2">
           <input type="hidden" name="id" value={f.id} />
           <Input name="say" defaultValue={f.say} dir="auto" required
@@ -61,6 +65,7 @@ function Group({ d, product, l, acts }: { d: MarketingDossier;
   const live = d.facts.filter((f) => f.product === product
     && !f.replacedBy && !f.removedAt);
   if (!live.length) return null;
+  const names = new Map(d.documents.map((x) => [x.id, x.name]));
   const areas = [...new Set(live.map((f) => f.area))];
   return <section className="grid gap-3">
     <h2 className="app-t-h2" dir="auto">{product ?? w(l, "business")}</h2>
@@ -68,7 +73,7 @@ function Group({ d, product, l, acts }: { d: MarketingDossier;
       <h3 className="app-t-h3 pt-2">{w(l, `area.${a}`)}</h3>
       <ul className="m-0 list-none divide-y divide-app-line p-0">
         {live.filter((f) => f.area === a).map((f) => <Line key={f.id}
-          f={f} l={l} acts={acts}
+          f={f} l={l} acts={acts} names={names}
           was={d.facts.filter((o) => o.replacedBy === f.id)} />)}
       </ul></Card>)}
   </section>;
