@@ -25437,12 +25437,12 @@
   },
   {
    "id": "packages/engine/src/marketing/status-release.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* from the lifecycle row, narrowed (never widened) by the ",
-    "facts. */ ⏎ /** The standing release a release names must ",
-    "be a live one of the client. */"
+    "/** Our own act, never the client's: what the document was ",
+    "built from ⏎ * from the lifecycle row, narrowed (never ",
+    "widened) by the facts. */"
    ],
    "check": "code",
    "evidence": [

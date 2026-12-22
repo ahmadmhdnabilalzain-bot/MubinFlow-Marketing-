@@ -1,0 +1,58 @@
+// The parts of a website document that code alone fills, as the signed
+// facts give them now and as the waiting document holds them. A
+// difference means its source was corrected since it was built.
+import { isDeepStrictEqual } from 'node:util';
+import { clientWords } from './site-client-words.mjs';
+import { englishOfScreen } from './site-first-screen.mjs';
+import { missingLegal } from './site-legal.mjs';
+import { rowsByCode } from './site-rows.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const PAGE = ['name', 'action', 'priority', 'sections', 'screens'];
+const pick = (row) => Object.fromEntries(PAGE
+  .filter((k) => row[k] !== undefined).map((k) => [k, row[k]]));
+
+const english = (s) => (s ? { headline: s.headline.en, lead: s.lead.en,
+  actions: s.actions.map((a) => a.label.en), live: s.liveMark.en,
+  demo: s.demoLabel.en, menu: s.menu.map((m) => m.en) } : null);
+
+const expectedScreen = (concept) => {
+  const en = englishOfScreen(concept);
+  return en ? { headline: en.headline, lead: en.lead, actions: en.actions,
+    live: en.liveMark, demo: en.demoLabel, menu: en.menu } : null;
+};
+
+const briefRows = {
+  now: (f) => ({ proof: list(f.proof), pages: rowsByCode(f).map(pick) }),
+  held: (body) => ({ proof: list(body.audienceAndProof?.proof),
+    pages: list(body.pages).map(pick) }),
+};
+
+const copyRows = {
+  now: (f, concept) => ({ pages: f.pages
+    .filter((p) => !missingLegal(f, p)).length,
+  screen: expectedScreen(concept),
+  footer: list(f.footer?.lines).map(() => true) }),
+  held: (body, f) => {
+    const home = list(body.pages).find((p) => p.path === '/')?.english ?? '';
+    return { pages: list(body.pages).length,
+      screen: english(body.firstScreen),
+      footer: list(f.footer?.lines).map((line) => home.includes(line)) };
+  },
+};
+
+const sheetRows = {
+  now: (f) => list(f.live).map(() => true),
+  held: (body, f) => list(f.live).map((name) =>
+    JSON.stringify(body.namesAndTerms ?? []).includes(name)),
+};
+
+const ROWS = { 'website-brief': briefRows, 'website-copy': copyRows,
+  'arabic-brand-sheet': sheetRows };
+
+export function codeChanged(artifact, facts, concept, body) {
+  const rows = ROWS[artifact];
+  if (!rows) return false;
+  return !isDeepStrictEqual(clientWords(rows.now(facts, concept)),
+    rows.held(body, facts));
+}

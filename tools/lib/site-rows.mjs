@@ -102,17 +102,22 @@ function screensOf(name, f) {
   return of.filter((p) => p.screens?.length).flatMap(screenRows);
 }
 
-export async function pageRows(f, ctx) {
-  const rows = [];
-  for (const name of f.pages) {
-    const { must, may } = sentencesOf(name, f);
-    const screens = screensOf(name, f);
-    rows.push({ name, purpose: await sized(ctx, f, { field:
-      `purpose-${slugOf(name).slice(1) || 'home'}`, must, may, max: 300 }),
-    action: actionOf(name, f),
+/** Each page row's parts that no writer touches. */
+export const rowsByCode = (f) => f.pages.map((name) => {
+  const screens = screensOf(name, f);
+  return { name, action: actionOf(name, f),
     priority: missingLegal(f, name) ? 'later' : 'must',
     sections: sectionsOf(name, f),
-    ...(screens.length ? { screens } : {}) });
+    ...(screens.length ? { screens } : {}) };
+});
+
+export async function pageRows(f, ctx) {
+  const rows = [];
+  for (const { name, ...code } of rowsByCode(f)) {
+    const { must, may } = sentencesOf(name, f);
+    rows.push({ name, purpose: await sized(ctx, f, { field:
+      `purpose-${slugOf(name).slice(1) || 'home'}`, must, may, max: 300 }),
+    ...code });
   }
   return rows;
 }
