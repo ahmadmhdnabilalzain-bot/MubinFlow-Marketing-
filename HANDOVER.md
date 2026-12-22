@@ -8,7 +8,7 @@
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T20:10Z (lead)
+Updated: 2026-12-22T20:25Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -19,8 +19,9 @@ repository. Read, in this order:
 3. LEDGER.md, newest entries first (latest: 4yx to 4zr).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-22.md, chat-2026-12-21-evening.md,
-   chat-2026-12-20-21.md. The first two are being written by
-   claude/w-chat-record and are refreshed at every handover push.
+   chat-2026-12-20-21.md. The newest is refreshed at every handover
+   push: `node tools/chat-record.mjs <session log.jsonl>
+   docs/history/chat-<date>.md --private <words file>`.
 5. docs/history/handover-archive.md for older state.
 
 Every 30 minutes while work runs: refresh the chat record, bring this
@@ -52,7 +53,7 @@ their family, companies with their fleet). Never say it is on an app
 store until he says so. Marketing is not sold that way: one marketing
 manager with our app in place of a full team.
 
-## Current state (22 December, 20:10Z)
+## Current state (22 December, 20:25Z)
 
 The owner went to sleep at about 20:00Z: "keep going".
 
@@ -76,26 +77,28 @@ work is on the branch of that name:
 | | from the full product facts | judge words first |
 | w-motion-story (wt-review-social) | film p2, "Your systems have | |
 | | never been introduced." | watch and listen |
-| w-site-inner (wt-site3) | last round: Product, About, Contact | join |
+| w-site-lift (wt-site3) | lifts the site to his bar: no repeats, one | |
+| | strong first view, three views of one record | choose, look |
 | w-join-6 (wt-debt) | reviews and joins approve-form, no-operator, | |
 | | host-2, comments | re-run checks |
 | w-positioning (cloud) | asks who buys, today, why different | join |
 | w-comments (cloud) | a comment mends, is kept, teaches (4zh) | join |
-| w-no-operator (cloud) | no order waits for a person not there | join |
-| w-chat-record (wt-chat) | the chat record tool | join |
 
-Order of joining: site-inner, join-6, positioning, then real-people with
+Joined: site-inner, chat-record (and tools/lead/, the lead's helpers).
+Order of joining: join-6, positioning, then real-people with
 pool-use, then client-profile, social-buyer, motion-story. No picture of
 a person is paid for elsewhere until w-real-people is joined.
 
 Website (order mubinflow-ae-site): the whole build passed every gate of
-the flow on 22 December. After w-site-inner: join, free rebuild, every
+the flow on 22 December, and the inner pages are joined. The lead judged it
+clean but ordinary: w-site-lift works on it. Then: join, free rebuild, every
 page looked at in both languages at 1440, 1280, 1024, 768 and 390, an
 independent look, then the owner is told.
 
 Social: p1 carousel refused twice (keys as a symbol; not written for
-the buyer). Its third idea stands on the waste of the same client typed
-into system after system. Words are judged first, then pictures, then he
+the buyer). The chosen idea now: "Your dashboard is a walk around the
+office." (the owner walks from the quotation screen to the CRM, the ERP,
+payroll and more; then he sits down: one screen). Words are judged first, then pictures, then he
 sees it. p2 script goes to him before the film is final (4xa). p3 film
 needs the real people.
 

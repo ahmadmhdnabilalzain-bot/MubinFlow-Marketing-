@@ -1049,8 +1049,10 @@
  {
   "id": "4zr",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/chat-record.test.mjs"
+  ],
   "why": "the chat record tool and its test"
  }
 ]

@@ -29016,13 +29016,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "tools/chat-record.mjs writes the chat from the session ",
-    "log, whole and clean of private details; the lead runs it ",
-    "at every handover."
+   "check": "code",
+   "evidence": [
+    "tools/chat-record.test.mjs"
    ],
    "kinds": "all"
   },
