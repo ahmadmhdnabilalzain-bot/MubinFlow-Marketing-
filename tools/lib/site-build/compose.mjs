@@ -16,6 +16,7 @@ import { NEEDS_FILE } from './pages/needs.mjs';
 import { kindOf } from './pages/kind.mjs';
 import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
+import { decode, faqOf } from '../seo-geo-page.mjs';
 import { esc } from './html.mjs';
 import { keepNames } from './names.mjs';
 
@@ -61,6 +62,15 @@ function frontDoor(ctx) {
     + `<a href="${to}">${esc(ctx.brand)}</a>\n</body>\n</html>\n`);
 }
 
+/** The questions a written page shows, for its FAQPage markup. */
+function faqIn(ctx, file) {
+  const at = path.join(ctx.out, file);
+  if (!fs.existsSync(at)) return {};
+  const faq = faqOf(fs.readFileSync(at, 'utf8'))
+    .map((f) => [decode(f.q), decode(f.a)]).filter(([q, a]) => q && a);
+  return faq.length ? { faq } : {};
+}
+
 /** The technical layer spec of the whole site. */
 export function siteSpec(ctx, list) {
   const pages = list.map(({ page, lang, file }) => {
@@ -68,6 +78,7 @@ export function siteSpec(ctx, list) {
     const ar = lang === 'ar';
     // privacy and terms are not what an assistant is asked to read
     return { path: urlOf(file), lang, core: kindOf(page, ctx) !== 'legal',
+      ...faqIn(ctx, file),
       title: ar ? seo.titleAr : seo.titleEn,
       // markup may only say what the page shows (SEO gate 51): its own
       // first paragraph, not the separate meta description

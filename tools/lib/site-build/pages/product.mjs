@@ -44,13 +44,15 @@ export function questions(faq, lang) {
 }
 
 /** Which screens stand where. A desk shows the signed ones and its
- * scenes come back to them; a window keeps each capture to one place. */
-function placed(p, sections) {
+ * scenes come back to them; a window keeps each capture to one place,
+ * unless the sections take them all: it still opens on the first. */
+export function placed(p, sections) {
   const paired = pairScreens(sections, p.screens);
   if (!p.window) return { opening: p.screens, scenes: paired };
   const scenes = paired.map((ids) => ids.slice(0, 1));
   const used = new Set(scenes.flat());
-  return { opening: p.screens.filter((id) => !used.has(id)), scenes };
+  const left = p.screens.filter((id) => !used.has(id));
+  return { opening: left.length ? left : p.screens.slice(0, 1), scenes };
 }
 
 /** The last word. A button still waiting for its address lands here. */

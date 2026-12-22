@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { keepNames, nameLines, namesOf } from './lib/site-build/names.mjs';
+import { placed } from './lib/site-build/pages/product.mjs';
 
 const NAME = 'MubinFlow - Insurance Brokers';
 const KEPT = 'MubinFlow&nbsp;- Insurance&nbsp;Brokers';
@@ -22,4 +23,12 @@ test('names come from the signed copy, both languages', () => {
   const copy = { body: { firstScreen: { products: [NAME] } } };
   const first = { groups: [{ product: { en: 'A - B', ar: 'ا - ب' } }] };
   assert.deepEqual(namesOf(copy, first), [NAME, 'A - B', 'ا - ب']);
+});
+
+test('a window opens on a capture even when the sections take all', () => {
+  const sections = ['calendar', 'concepts']
+    .map((t) => [{ k: 'h2', t }, { k: 'p', t }]);
+  const at = placed({ window: true, screens: ['calendar', 'concepts'] },
+    sections);
+  assert.deepEqual(at.opening, ['calendar']);
 });

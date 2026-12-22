@@ -21,12 +21,17 @@ const named = (text, name) => text.split('\n').map((line) => (
   !line.trim() || /^(#\s|---|MubinFlow is made|DET |©)/.test(line)
     ? line : `${line} (${name})`)).join('\n');
 
+// the client's filed Marketing line names AI twice; the word rule allows
+// once on a page, so the free run words the second one differently
+const oneAi = (text) => text.replace('named in AI answers',
+  'named in search answers');
+
 function distinct({ body }) {
   return { body: { ...body, pages: body.pages.map((page) => {
     const name = page.path.replace(/\W+/g, ' ').trim() || 'home';
     const seo = Object.fromEntries(Object.entries(page.seo)
       .map(([k, v]) => [k, `${v} (${name})`]));
-    return { ...page, seo, english: named(page.english, name),
+    return { ...page, seo, english: named(oneAi(page.english), name),
       arabic: named(page.arabic, name), callsToAction: page.callsToAction
         .map((c) => (/^client-app:/.test(c.destination)
           ? { ...c, destination: '/marketing' } : c)) };
