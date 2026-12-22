@@ -42,6 +42,22 @@ test('the new words stand on every page and in the signed screen',
     assert.equal(withWording(copy, {}), copy);
   });
 
+test('a phrase is judged in its sentence, unchanged Arabic is not',
+  async () => {
+    const file = orderFile();
+    const seen = [];
+    const gate = async (lines) => { seen.push(...lines.map((l) => l.ar));
+      return standInGate(); };
+    const arOnly = { ...change, to: { ar: from.ar.replace('طازجًا',
+      'ساخنًا'), en: from.en } };
+    assert.ok((await fileWording(file, { ...arOnly, from: { ...from,
+      ar: 'طازجًا' }, to: { ...arOnly.to, ar: 'ساخنًا' } }, gate)).ok);
+    assert.deepEqual(seen, ['شاهدوا خبزًا ساخنًا.']);
+    const same = { ...change, to: from };
+    assert.match((await fileWording(orderFile(), same,
+      gate)).faults[0], /nothing/);
+  });
+
 test('words not in the text, or Arabic not approved, are refused',
   async () => {
     const file = orderFile();
