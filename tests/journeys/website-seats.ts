@@ -342,7 +342,7 @@ export function seats(w: World, c: Ctx) {
         MARKETING_ORDERS_DIR: w.ordersDir });
       return { refused: !r.ok, lines: r.ok ? [] : [r.message] };
     },
-    ...after(w, c, () => file),
+    ...after(w, c),
     /** The clock moves on, then the jobs run once. */
     async tick(hours = 0) {
       w.clock.add(hours * HOUR);

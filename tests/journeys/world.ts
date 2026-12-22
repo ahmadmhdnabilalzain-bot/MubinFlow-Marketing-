@@ -78,7 +78,8 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   // the flow's tools read the jobs root from the worker's environment
   if (o.website) process.env["MF_JOBS_ROOT"] = jobsRoot;
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
-    ...(o.website ? { MF_JOBS_ROOT: jobsRoot } : {}) },
+    ...(o.website ? { MF_JOBS_ROOT: jobsRoot, MARKETING_BUILDS_DIR:
+      fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-")) } : {}) },
   // these walks drive the older council path, which orders opened
   // before the card path still take
   { conceptPath: "council",

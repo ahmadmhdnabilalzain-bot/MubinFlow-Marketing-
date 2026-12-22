@@ -2,7 +2,8 @@
 // them (LEDGER 4lo): the deploy step writes them, the live check reads
 // them, so nothing hand-made stands in for the build.
 import {
-  mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync,
+  cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
+  readlinkSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import type { SiteFile } from "./adapter";
@@ -34,6 +35,32 @@ export function writeBuild(b: BuildFolder, files: readonly SiteFile[]):
     mkdirSync(path.dirname(to), { recursive: true });
     writeFileSync(to, f.bytes);
   }
+  return dir;
+}
+
+const kindOf = (p: string) => lstatSync(p, { throwIfNoEntry: false });
+
+/** Puts a finished build folder where the name is served from, whole.
+ * The name is a link that one rename moves from the old copy to the
+ * new, so a reader never sees a part of either. */
+export function publishBuild(b: BuildFolder, from: string): string {
+  const dir = dirOf(b);
+  if (!readBuild(from).some((p) => p.path.endsWith("/")
+    || p.path.endsWith(".html"))) {
+    throw new Error("the finished build has no page to publish");
+  }
+  mkdirSync(b.root, { recursive: true });
+  const copy = mkdtempSync(path.join(b.root, `.${b.name}-`));
+  cpSync(from, copy, { recursive: true });
+  const was = kindOf(dir);
+  const old = was?.isSymbolicLink()
+    ? path.resolve(b.root, readlinkSync(dir)) : null;
+  const link = `${copy}.link`;
+  symlinkSync(path.basename(copy), link);
+  // a plain folder cannot be renamed over: it is from before this rule
+  if (was && !old) rmSync(dir, { recursive: true, force: true });
+  renameSync(link, dir);
+  if (old) rmSync(old, { recursive: true, force: true });
   return dir;
 }
 

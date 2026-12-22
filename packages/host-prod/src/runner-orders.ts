@@ -18,6 +18,7 @@ import {
 import type { ProdHost } from "./build";
 import { fileCardDocs } from "./card-filing";
 import { fileSiteAssets } from "./site-assets";
+import { publishSite } from "./site-publish";
 import { ensureJobFolder } from "./job-usage";
 
 type Files = (client: string) => Record<string, string>;
@@ -64,7 +65,9 @@ export type OrderDeps = { files: Files; tools: Tools; makers?: object;
    * unless a walk of the older council path names it. */
   conceptPath?: "cards" | "council";
   /** Where the jobs' folders are (`MF_JOBS_ROOT`). */
-  jobsRoot?: string };
+  jobsRoot?: string;
+  /** Where finished sites are served from (`MARKETING_BUILDS_DIR`). */
+  builds?: string | undefined };
 
 /** The jobs table's website-order port, over every client's order file,
  * with the client's own pick joined at its lock. */
@@ -110,6 +113,11 @@ WebsiteOrderPorts {
           id: "web-developer" }, { client: c, jobNumber: d.tools
           .jobNumberOf(d.files(c)[id]!, id), envelope: { ...r.doc
           .envelope, client: c }, body: r.doc.body });
+      }
+      if (step === "website-build" && r.ok) {
+        const file = d.files(c)[id]!;
+        publishSite(d.builds, d.tools.jobNumberOf(file, id),
+          path.dirname(file));
       }
       return r as never;
     } };
@@ -244,6 +252,10 @@ export async function deliverDue(h: ProdHost, d: OrderDeps & {
     for (const id of await port.orders(c)) {
       if ((await port.state(c, id)).step !== "hosting") continue;
       const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
+      const served = path.join(d.builds, job.toLowerCase());
+      if (d.builds && !fs.existsSync(served)) {
+        publishSite(d.builds, job, path.dirname(d.files(c)[id]!));
+      }
       let built: ReturnType<typeof readBuildFilesOf> = [];
       try { built = readBuildFilesOf({ root: d.builds,
         name: job.toLowerCase() }); } catch { /* no build yet */ }
