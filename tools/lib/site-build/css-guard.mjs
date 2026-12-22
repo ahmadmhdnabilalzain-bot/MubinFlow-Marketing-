@@ -21,7 +21,8 @@ const OWN = new Set(scan(BASE));
 /** The owner's UI bans (LEDGER 4sd) read on the site's CSS with the
  * seat's after it, so a banned look is refused to the unit that asked
  * for it, and what the base already sets (heading wrap) is not missed. */
-const bans = (css) => scan(`${BASE}\n${oneScale(css)}`).filter((f) => !OWN.has(f));
+const bans = (css) => scan(`${BASE}\n${oneScale(css)}`)
+  .filter((f) => !OWN.has(f));
 
 const BANNED = [
   [/url\s*\(|@import|@font-face|expression\s*\(|<\//i, 'it may not load '
