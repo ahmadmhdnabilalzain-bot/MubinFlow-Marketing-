@@ -7,7 +7,8 @@ import { SITE_APPROVAL, siteApproval } from './site-approval.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
-import { allowance, BOUND, runBound } from './website-steps.mjs';
+import { allowance, BOUND, JUDGE, judgeStep, runBound }
+  from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
@@ -56,6 +57,15 @@ function approvalNeed(order) {
     + `\`signoff <order> ${SITE_APPROVAL} --typed <word> `
     + `--versions ${due.map((d) => `${d.artifact}=${d.version}`)
       .join(',')}\``];
+}
+
+/** Where the order stands, with the documents the client's one approval
+ * is due for, once all of them wait. */
+function standing(order) {
+  const { due, blocked } = siteApproval(order);
+  const documents = due.length > 0 && blocked.length === 0
+    ? due.map((d) => `${d.artifact}=${d.version}`).join(',') : null;
+  return { ...stateOf(order), ...(documents ? { documents } : {}) };
 }
 
 /** Makes each missing product once, by the flow's own `make`. A wait
@@ -130,9 +140,14 @@ export function websiteOrderPort(client, files, flow, dry = false,
       await takeAdjusts(c, id);
       await takeActs(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
-        : stateOf(readJson(files[id]));
+        : standing(readJson(files[id]));
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
+    judge: async (c, id, step) => (dry
+      ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
+      : judgeStep({ file: files[id], step, flow,
+        deps: makers[JUDGE] && { ...makers[JUDGE], make: makers[step] },
+        jobNumber: jobNumberOf(files[id], id) })),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);

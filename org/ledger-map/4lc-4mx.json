@@ -1,6 +1,7 @@
 [
  {
   "id": "4lc",
+  "ownerPath": true,
   "class": "rule",
   "grade": "enforced",
   "evidence": [
@@ -1244,9 +1245,13 @@
  {
   "id": "4qh",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "fix": "go records the chosen preview; the build is judged against it"
+  "grade": "enforced",
+  "evidence": [
+   "tools/build-match.test.mjs",
+   "apps/web/tests/build-gate.test.ts",
+   "test: 4qh: approve is shut until build-match captured the build",
+   "test: 4qh: the go keeps the picked preview, file and fingerprint"
+  ]
  },
  {
   "id": "4qi",
@@ -1298,16 +1303,20 @@
  {
   "id": "4qn",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: redo concepts whole; beat a fresh model"
+  "grade": "enforced",
+  "evidence": [
+   "tools/bar-test.test.mjs",
+   "tools/leaders.test.mjs"
+  ]
  },
  {
   "id": "4qo",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: quality first, measured against the best"
+  "grade": "enforced",
+  "evidence": [
+   "tools/create-edit-pass.test.mjs",
+   "tools/make-concept-wire.test.mjs"
+  ]
  },
  {
   "id": "4qp",
@@ -1780,20 +1789,24 @@
  },
  {
   "id": "4si",
+  "ownerPath": true,
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: a rule is done only after prompt, check, live and owner run"
+  "grade": "enforced",
+  "evidence": [
+   "tools/owner-path.test.mjs",
+   "tools/done-gate.test.mjs"
+  ],
+  "why": "done gate asks for a filed owner-path run where a row says so"
  },
  {
   "id": "4sj",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/device-profiles.test.mjs: 4sj: the profiles are real",
-   "tools/device-profiles.test.mjs: planted 4sj: a report without the gap"
+   "tools/device-run.test.mjs",
+   "tools/device-profiles.test.mjs"
   ],
-  "why": "profiles and gap line coded; a WebKit run needs the browser installed"
+  "why": "CI runs both device profiles; a missing browser fails the job"
  },
  {
   "id": "4sk",
@@ -1810,9 +1823,12 @@
  {
   "id": "4sl",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: beat every filed rival on every aspect before launch"
+  "grade": "enforced",
+  "evidence": [
+   "packages/pay-stripe/tests/launch.test.ts",
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "live Stripe key refused while any rival row is open"
  },
  {
   "id": "4sm",

@@ -30,6 +30,11 @@ const arabicFaults = (f, en, name, ar, said) => (!/[\u0600-\u06FF]/
 const homeH1 = (body) => /^# (.+)$/m.exec(list(body.pages)
   .find((p) => p.path === '/')?.arabic ?? '')?.[1];
 
+/** The line shown at each turn of the scroll meets the same bans. */
+export const turnFaults = (f, body) => list(body.turns).flatMap((t, i) =>
+  ['en', 'ar'].flatMap((lang) => copyFaults({ x: t.line?.[lang] ?? '' }, f)
+    .map((x) => `site-guard: turns: ${i + 1}: ${lang}: ${x.fault}`)));
+
 export function screenFaults(f, concept, body) {
   let en;
   try {

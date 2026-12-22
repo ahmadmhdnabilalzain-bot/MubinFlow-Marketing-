@@ -20,6 +20,10 @@ const Brief = marketingSection({
     digits: z.enum(["western", "arabic-indic"]),
     address: marketingProse(600),
   }),
+  /** Filled by code for the signer (4yj, 4yk; the Arabic gate, 4me). */
+  outlook: marketingProse(800).optional(),
+  attentionCase: marketingProse(1200).optional(),
+  records: marketingProse(2000).optional(),
 });
 
 const Both = z.strictObject({ en: text(1, 160), ar: text(1, 160) });
@@ -140,6 +144,9 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   pages: marketingTable(Page, { min: 1 }),
   claimsList: marketingTable(Claim),
   firstScreen: FirstScreen.optional(),
+  /** One line under each screen of a product's scroll turn. */
+  turns: z.array(z.strictObject({ product: text(1, 120),
+    screen: text(1, 80), line: Line })).optional(),
   selfCheck: marketingSection({
     preHandoffChecklistResult: marketingProse(800),
   }),
@@ -168,4 +175,4 @@ export const MARKETING_WEBSITE_COPY_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen"] as const;
+export const MARKETING_WEBSITE_COPY_HEADER = ["firstScreen", "turns"] as const;

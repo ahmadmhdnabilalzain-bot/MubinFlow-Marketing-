@@ -1,6 +1,7 @@
 // The facts of the owner's dashboard, read from the product's own
 // records through the same data functions the operator's screens use.
 // Read only: nothing here writes, raises or sends.
+import { pgRecords } from "@payroll/marketing-host-prod";
 import { kit } from "../host";
 import type { Seat } from "../seat";
 import { catalogue, no, yes, type Result } from "../data/common";
@@ -9,7 +10,7 @@ import { listClients } from "../data/clients";
 import { firstShotOf } from "../data/first-shot";
 import { standingBoard } from "../data/standing";
 import { healthSource } from "../health-source";
-import { emptyFacts, type Facts, type HealthFact }
+import { emptyFacts, type Facts, type HealthFact, type WaitFact }
   from "../../owner/facts";
 import {
   costFact, decisionFact, entryFact, KINDS, orderFact, runFact, supportFact,
@@ -48,6 +49,24 @@ async function healthOf(): Promise<HealthFact | null> {
   } catch { return null; }
 }
 
+/** The website orders that wait, from the order job's own records. */
+async function waitsOf(k: Awaited<ReturnType<typeof kit>>,
+  clients: string[]): Promise<WaitFact[]> {
+  if (!k.prod) return [];
+  const records = pgRecords(k.prod.db, () => new Date().toISOString());
+  const out: WaitFact[] = [];
+  for (const client of clients) {
+    const rows = await records.list<WaitRecord>("website-order",
+      `${client}/`);
+    for (const { key, value } of rows) {
+      if (!value.waiting || value.done) continue;
+      out.push({ client, order: key.slice(client.length + 1),
+        step: value.step, since: value.since, ...value.waiting });
+    }
+  }
+  return out;
+}
+
 /** What the operator has been told about one client (the operations
  * inbox): read only. Empty on a fixture or when the port fails. */
 async function inboxOf(client: string): Promise<Facts["inbox"]> {
@@ -59,6 +78,9 @@ async function inboxOf(client: string): Promise<Facts["inbox"]> {
       refersTo: i.refersTo.join(", "), at: i.at, read: i.read })) : [];
   } catch { return []; }
 }
+
+type WaitRecord = { step: string; since: string; done?: boolean;
+  waiting?: Pick<WaitFact, "who" | "why"> };
 
 type Base = Pick<Facts, "clients" | "views" | "standing" | "firstShot"
   | "health">;
@@ -107,7 +129,9 @@ export async function loadFacts(seat: Seat): Promise<Result<Facts>> {
     clientView(seat, c.client)));
   got.forEach((v, i) => { if (v.ok) views[list.value[i]!.client] = v.value; });
   const shot = await firstShotOf(k);
-  return yes(await assemble({ clients: list.value, views,
+  const facts = await assemble({ clients: list.value, views,
     standing: board.value, firstShot: shot.ok ? shot.value : null,
-    health: await healthOf() }, await liveReader()));
+    health: await healthOf() }, await liveReader());
+  facts.waits = await waitsOf(k, list.value.map((c) => c.client));
+  return yes(facts);
 }

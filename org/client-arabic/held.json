@@ -316,6 +316,10 @@
    ]
   },
   "order": {
+   "documents-wait": [
+    "Your website documents are ready. Read them and approve ",
+    "them once, so we can carry on."
+   ],
    "auto.concept-cards": [
     "your website ideas"
    ],
@@ -650,6 +654,91 @@
    ],
    "half-website": [
     "Your website"
+   ]
+  },
+  "search": {
+   "title.cro-cta-missing": [
+    "No call to action found"
+   ],
+   "fix.cro-cta-missing": [
+    "Add one clear action (book, call, order, WhatsApp) ",
+    "near the top of the page."
+   ],
+   "title.cro-cta-below-fold": [
+    "The first call to action comes late in the page"
+   ],
+   "fix.cro-cta-below-fold": [
+    "Move one clear action into the first screen (a ",
+    "markup-order estimate, not a layout measure)."
+   ],
+   "title.cro-form-long": [
+    "Forms that ask for many fields"
+   ],
+   "fix.cro-form-long": [
+    "Ask only for what a reply needs (a name and one ",
+    "contact route); collect the rest after the first ",
+    "reply."
+   ],
+   "title.cro-no-trust-marks": [
+    "No trust marks on the home page"
+   ],
+   "fix.cro-no-trust-marks": [
+    "Show proof the client really holds: reviews, a ",
+    "licence number, a guarantee, years or clients ",
+    "served."
+   ],
+   "title.engine-raw-html-thin": [
+    "Pages that are nearly empty without script"
+   ],
+   "fix.engine-raw-html-thin": [
+    "Put the main text in the HTML itself; other search ",
+    "engines may not run script."
+   ],
+   "title.engine-bing-tag-missing": [
+    "No Bing Webmaster Tools tag on the home page"
+   ],
+   "fix.engine-bing-tag-missing": [
+    "If the site is not yet verified in Bing, add the ",
+    "msvalidate.01 tag (verification by file or DNS, ",
+    "which this audit cannot see, also counts)."
+   ],
+   "title.engine-video-no-markup": [
+    "Pages with a video and no VideoObject markup"
+   ],
+   "fix.engine-video-no-markup": [
+    "Add VideoObject JSON-LD (name, description, ",
+    "thumbnail, upload date) so video search can read ",
+    "the page."
+   ],
+   "title.store-no-product-schema": [
+    "Product pages with no Product markup"
+   ],
+   "fix.store-no-product-schema": [
+    "Add Product JSON-LD with an offer (price, AED, ",
+    "availability) that matches the page."
+   ],
+   "title.store-offer-incomplete": [
+    "Product markup missing its offer, price, currency ",
+    "or stock status"
+   ],
+   "fix.store-offer-incomplete": [
+    "Give each Product an offer with price, ",
+    "priceCurrency and availability."
+   ],
+   "title.store-currency-not-aed": [
+    "Product markup priced in a currency other than AED"
+   ],
+   "fix.store-currency-not-aed": [
+    "Check the currency: a store selling in the UAE ",
+    "names AED."
+   ],
+   "title.store-price-mismatch": [
+    "Price in the markup is not the price shown on the ",
+    "page"
+   ],
+   "fix.store-price-mismatch": [
+    "Make the markup read the same price the shopper ",
+    "sees."
    ]
   }
  }

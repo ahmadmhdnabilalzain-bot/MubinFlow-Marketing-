@@ -10,6 +10,8 @@ import { currentWords } from './site-current.mjs';
 import { needSentences, shortOf, sourceOf } from './site-source.mjs';
 import { legalOf } from './site-legal.mjs';
 import { intakeFile } from './need-sources.mjs';
+import { proofOf } from './site-proof.mjs';
+import { hostOf } from './host-settings.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const val = (i, k) => i?.floor?.[k]?.value ?? '';
@@ -60,20 +62,6 @@ function usedIn(concept, screens) {
     n.replace(/\.\w+$/, '')}(?![\\w-])`).test(text));
 }
 
-function proofOf(products, intake) {
-  const day = (v) => String(v ?? '').slice(0, 10);
-  const uploads = list(intake?.uploads);
-  const rows = products.filter((p) => p.screens
-    .some((n) => uploads.some((u) => u.name === n))).map((p) => ({
-    item: `Demo screens of ${p.name} (fictional data): ${
-      p.screens.length} files on file`, bringer: 'client',
-    arrives: day(uploads.find((u) => p.screens.includes(u.name))?.at) }));
-  const licence = val(intake, 'licence');
-  return [...rows, ...(licence ? [{ item: licence, bringer: 'client',
-    arrives: day(intake.clientConfirmedAt) }] : [])]
-    .filter((r) => /^\d{4}-\d\d-\d\d$/.test(r.arrives));
-}
-
 /** Pages, products and actions by the one source rule; the intake fills
  * only what the signed documents do not say. */
 function sourced(order, intake, brief, live, concept) {
@@ -84,7 +72,8 @@ function sourced(order, intake, brief, live, concept) {
       order.screenAssets);
     return { ...p, screens, used: usedIn(concept, screens) };
   });
-  return { ...src, products, proof: proofOf(products, intake),
+  return { ...src, products,
+    proof: proofOf(products, intake, order.screenAssets),
     pages: src.pages.length ? src.pages : pagesOf(intake) };
 }
 
@@ -99,6 +88,14 @@ function brandName(order, live) {
 export function headlineOf(concept) {
   const [en, ...ar] = String(concept?.headline ?? '').split(' / ');
   return { en: en.trim(), ar: ar.join(' / ').trim() };
+}
+
+/** The brief's product sections list price quotes as a feature (4xr). */
+function quotesListed(order, live) {
+  const file = order.productFeatures?.file;
+  if (!file || !fs.existsSync(file)) return false;
+  const by = JSON.parse(fs.readFileSync(file, 'utf8')).features ?? {};
+  return live.some((p) => list(by[p]).some((x) => /quot/i.test(x)));
 }
 
 export function factsOf(order) {
@@ -130,19 +127,24 @@ export function factsOf(order) {
       .flatMap((c) => String(c.name).replace(/\(.*?\)/g, '').split(','))
       .map((n) => n.trim()).filter(Boolean),
     forbidden: list(brief?.brandAndAssets?.forbiddenClaims),
+    restrictions: list(brief?.constraintsAndPermits?.claimsRestrictions),
+    baseline: list(brief?.baseline?.numbers),
+    quotes: quotesListed(order, list(suite?.live)),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
     amendments: list(order.amendments).map((a) => a.said),
+    host: hostOf(order),
     concept: concept ? { id: concept.id, headline: headlineOf(concept),
       message: concept.message, leadBelief: concept.leadBelief,
       centralIdea: concept.centralIdea, layout: list(concept.layout),
+      motion: concept.motion, sectorPattern: concept.sectorPattern,
       lookAndFeel: concept.lookAndFeel } : null };
 }
 
 /** Why the facts cannot carry the documents; [] when they can. */
 export function factsProblems(f) {
   const out = [];
-  out.push(...list(f.conflicts), ...list(f.products)
+  out.push(...list(f.host?.problems), ...list(f.conflicts), ...list(f.products)
     .filter((p) => !p.kind).map((p) => `site-source: no signed document `
       + `states the action of ${p.name}`));
   if (f.pages.length === 0) out.push('site-facts: no confirmed pages');

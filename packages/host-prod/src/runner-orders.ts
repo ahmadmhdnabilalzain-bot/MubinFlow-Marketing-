@@ -20,6 +20,7 @@ import { fileCardDocs } from "./card-filing";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
 import { ensureJobFolder } from "./job-usage";
+import { releaseHeld } from "./release-hold";
 
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
@@ -101,6 +102,10 @@ WebsiteOrderPorts {
       return s;
     },
     maySpend: (c, id, step) => of(c).maySpend(c, id, step),
+    judge: async (c, id, step) => {
+      await jobFolder(c, id);
+      return of(c).judge!(c, id, step);
+    },
     run: async (c, id, step, at) => {
       await jobFolder(c, id);
       const r = await of(c).run(c, id, step, at) as { ok: boolean;
@@ -265,6 +270,10 @@ export async function deliverDue(h: ProdHost, d: OrderDeps & {
       const seen = await h.db.query("select 1 from host_kv where area = "
         + "'runner-done' and key = $1", [key]);
       if (seen.rows.length > 0) continue;
+      // the folder must still be the one approved (4qh)
+      const no = await releaseHeld(h, { client: c, job,
+        file: d.files(c)[id]!, builds: d.builds });
+      if (no) continue;
       await fileHeroAsset(h, c, job, d.files(c)[id]!, built);
       await fileSiteAssets(h, c, job, path.dirname(d.files(c)[id]!),
         built);

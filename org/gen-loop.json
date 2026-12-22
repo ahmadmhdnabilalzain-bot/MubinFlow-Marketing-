@@ -72,6 +72,16 @@
    {
     "order": "mubinflow-ae-site",
     "artifact": "website-brief",
+    "version": 4,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
     "version": 1,
     "agent": "operations-manager",
     "lifted_by": "owner",
@@ -91,6 +101,16 @@
    },
    {
     "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 3,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
     "artifact": "measurement-plan",
     "version": 1,
     "agent": "account-manager",
@@ -101,8 +121,28 @@
    },
    {
     "order": "mubinflow-ae-site",
+    "artifact": "measurement-plan",
+    "version": 2,
+    "agent": "account-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
     "artifact": "arabic-brand-sheet",
     "version": 1,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "arabic-brand-sheet",
+    "version": 2,
     "agent": "creative-director",
     "lifted_by": "owner",
     "date": "2026-12-21",

@@ -42,6 +42,7 @@ export { httpsMailTransport, mailTransportOf, microsoftTransport,
   type MailMessage, type MailResult } from "./mail-transport";
 export { wiringOf, type WiringSeams } from "./runner-wiring";
 export { claim as claimRunnerSlot, slotOf } from "./runner-lease";
+export { pgRecords } from "./kv";
 export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
   loadTools, websiteOrders, zipPath, type Deliver, type OrderDeps }
   from "./runner-orders";

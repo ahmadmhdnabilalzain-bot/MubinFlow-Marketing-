@@ -55,7 +55,8 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
   return `You are the writer of this fixed Arabic text. ${RULES}\n\n`
     + `The text:\n${show(lines)}\n\nFaults to put right:\n${f}\n\n`
     + "Answer with one LINE record for every line you change, in the form "
-    + "LINE <line id>: <the corrected Arabic>. Change nothing else.";
+    + "LINE <line id>: <the corrected Arabic>. Change nothing else. "
+    + "Return the LINE records only: no explanation, no preamble, no notes.";
 }
 
 type Rec = { key: string; id: string; body: string };

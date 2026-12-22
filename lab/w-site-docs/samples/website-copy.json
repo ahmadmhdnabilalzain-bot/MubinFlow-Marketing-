@@ -13,7 +13,7 @@
       },
       {
         "artifact": "arabic-brand-sheet",
-        "version": 1
+        "version": 2
       }
     ],
     "reviews": [
@@ -36,10 +36,16 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T04:09:35.990+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T05:16:42.205+04:00 through the signoff command"
     },
     "openItems": [],
-    "handOff": [],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Build the pages and the first screen from this copy, both languages, Arabic mirrored.",
+        "by": "2026-12-22"
+      }
+    ],
     "ledger": []
   },
   "body": {
@@ -49,8 +55,11 @@
         "digits": "western",
         "register": "msa"
       },
+      "attentionCase": "Hook: See complete business systems built for the work you do.\nWho stops: UAE businesses of every company size: small, mid-sized and large. Owners and managers decide.\nWhy stay: Scroll moves the camera in two turns: broker-home, company-fleet, company-medical, client-claims in turn; then marketing-content-calendar, marketing-concepts. the software itself is the architecture, shown at flagship scale before any promise is made.\nShare, save, comment: none: a website page, not a post.\nOrigin: signed website-concept, card-s-3.\nPattern and asset: proof-wall; the client's own screens.",
       "concept": "The Working Proof: the software itself is the architecture, shown at flagship scale before any promise is made.",
+      "outlook": "General outlook only, from 6 of the biggest companies of this service, home pages read 2026-12-21: what they show first and how a visitor finds the products. None is named or followed (4yj, 4yk).",
       "reader": "Most business software sells separate modules. Each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections. Built for UAE businesses, Arabic and English.",
+      "records": "Arabic gate (4me): passed, records gate-first-screen-91be63da3cc41276, gate-turns-223da2b19f738266, gate-website-copy--cbe597a4a16f39ce, gate-website-copy-about-d8db5f86093b005f, gate-website-copy-contact-b2fbd31272fe04a4, gate-website-copy-insurance-brokers-be761cd810d7937d, gate-website-copy-marketing-329884e954f19d4d, gate-website-copy-privacy-169d27b6a1c7f034, gate-website-copy-terms-446249326fbfc0d5; the client's own legal text is carried as filed.\nSources: the client's screens broker-home.webp, client-claims.webp, company-fleet.webp, company-medical.webp, marketing-content-calendar.png, marketing-concepts.png; signed website-concept v33. No image, font or track is added by this document.\nCultural review: code checked UAE only and no compliance claim; the creative director records the review at sign-off.",
       "singleAction": "Book a demo (MubinFlow - Insurance Brokers). Start (MubinFlow - Marketing)."
     },
     "claimsList": [
@@ -306,6 +315,56 @@
     ],
     "selfCheck": {
       "preHandoffChecklistResult": "Code checked every page: facts, live products, prices, names, AI mention, claims, UAE; Arabic passed the Arabic gate."
-    }
+    },
+    "turns": [
+      {
+        "line": {
+          "ar": "ترون هذا العمل في مكان واحد.",
+          "en": "The team sees this work in one place."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "broker-home"
+      },
+      {
+        "line": {
+          "ar": "ترون هذا العمل في مكان واحد.",
+          "en": "The team sees this work in one place."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "company-fleet"
+      },
+      {
+        "line": {
+          "ar": "ترون هذا العمل في مكان واحد.",
+          "en": "The team sees this work in one place."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "company-medical"
+      },
+      {
+        "line": {
+          "ar": "ترون هذا العمل في مكان واحد.",
+          "en": "The team sees this work in one place."
+        },
+        "product": "MubinFlow - Insurance Brokers",
+        "screen": "client-claims"
+      },
+      {
+        "line": {
+          "ar": "ترون هذا العمل في مكان واحد.",
+          "en": "The team sees this work in one place."
+        },
+        "product": "MubinFlow - Marketing",
+        "screen": "marketing-content-calendar"
+      },
+      {
+        "line": {
+          "ar": "ترون هذا العمل في مكان واحد.",
+          "en": "The team sees this work in one place."
+        },
+        "product": "MubinFlow - Marketing",
+        "screen": "marketing-concepts"
+      }
+    ]
   }
 }

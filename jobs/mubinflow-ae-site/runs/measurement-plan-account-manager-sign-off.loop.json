@@ -9,7 +9,7 @@
   "segments": [
    {
     "id": "website/rules",
-    "sha": "3c2e28fb7362aed4"
+    "sha": "18b1d47573d677cc"
    },
    {
     "id": "website/order-steps",
@@ -25,5 +25,5 @@
   "ledger": "4yq",
   "words": "allow all"
  },
- "docVersion": 1
+ "docVersion": 2
 }

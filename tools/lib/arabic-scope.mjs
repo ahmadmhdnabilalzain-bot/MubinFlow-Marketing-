@@ -53,6 +53,20 @@ export const RULES = [
   M('tools/lib/legal-text.mjs',
     'letters and marks that show a legal text is Arabic and whole'),
   S('tools/lib/site-testkit.mjs', 'fixture builder'),
+  M(['tools/lib/site-headline.mjs', 'tools/lib/site-page-checks.mjs',
+    'tools/lib/site-promises.mjs', 'tools/lib/site-turns.mjs',
+    'tools/lib/site-sheet-checks.mjs'],
+  'verb forms, headings and claim words the site text checks look for; '
+    + 'never shown'),
+  G('tools/lib/site-copy-doc.mjs', 'the Vision heading the writer is told '
+    + 'to use: it goes through the page gate with its page on every order'),
+  S('tools/lib/site-standins-testkit.mjs', 'stand-in writer of the tests'),
+  G('tools/lib/site-sheet-lines.mjs', 'the brand sheet\'s Arabic lines: '
+    + 'they pass the page gate in one call on every order'),
+  S('tools/device-run.mjs',
+    'the right-to-left probe page of our own device check; no client'),
+  M('tools/lib/site-gate-lines.mjs', 'letter variants compared to tell '
+    + 'a spelling correction from a replaced term'),
   G('tools/lib/site-legal.mjs', 'the labels beside a legal text go '
     + 'through the page gate on every order (legalLines, legalRow)'),
   S('tools/lib/cards-expand-standin.mjs', 'rehearsal stand-in, no client'),

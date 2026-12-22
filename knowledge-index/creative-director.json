@@ -304,15 +304,15 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"efdc57c6cb",
+   "hash":"80f70224cf",
    "tags":[
    "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
    [1,1,"The creative director's review bar"],
    [8,2,"How the director scores a piece"],
-   [50,2,"Sign-off: must pass (a single failure is a decline)"],
-   [101,2,"Sign-off: should pass"],
-   [113,2,"Before hand-off: all artifacts"]
+   [51,2,"Sign-off: must pass (a single failure is a decline)"],
+   [105,2,"Sign-off: should pass"],
+   [117,2,"Before hand-off: all artifacts"]
   ]},
   {"file":
    "script-review.md",
@@ -338,17 +338,17 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"88178c1ab9",
+   "hash":"50c2daa0a5",
    "tags":[
    "file","arabic","every","check","failed","field","piece","record"
   ],"sections":[
    [1,1,"Checklist: sign-off (others' work)"],
    [7,2,"Must pass"],
-   [58,2,"Reviewers and what cannot be checked"],
-   [72,2,"Should pass"],
-   [84,2,"Video brief extras"],
-   [93,2,"Outdoor and screen extras"],
-   [99,2,"Record"]
+   [61,2,"Reviewers and what cannot be checked"],
+   [75,2,"Should pass"],
+   [87,2,"Video brief extras"],
+   [96,2,"Outdoor and screen extras"],
+   [102,2,"Record"]
   ]},
   {"file":
    "vendor-and-craft-checks.md",

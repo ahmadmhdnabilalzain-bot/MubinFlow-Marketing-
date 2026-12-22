@@ -45,7 +45,9 @@ export interface ServiceHost {
 /** The result of a job that came by the clock. */
 export type JobResult =
   | { ok: true; note?: string }
-  | { ok: false; code: "not-connected" | "failed"; message: string };
+  | { ok: false; code: "not-connected" | "failed"; message: string;
+    /** Given up to our team: both pictures and what is still asked. */
+    team?: { pictures: string[]; points: string[] } };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform
@@ -123,11 +125,22 @@ export type OrderState = {
   /** The order waits for this time, not for the client (the five
    * minutes in which a pick may be changed, LEDGER 4rn). */
   until?: string;
+  /** The made step that waits for its judge (`ready-to-judge`), and
+   * which picture of it this is (2: remade once). */
+  of?: string;
+  round?: number;
+  /** The site documents due for the client's one approval, as
+   * `artifact=version,...`. */
+  documents?: string;
 };
 
 /** The website flow's functions, as the job needs them. The real one
  * is made over the flow's own functions (tools/lib); tests stand in. */
 export interface WebsiteOrderPorts {
+  /** The creative director's judge of a made picture step (4kp);
+   * absent: such a step waits for our team. */
+  judge?(client: string, order: string, step: string):
+  Promise<JobResult>;
   orders(client: string): Promise<string[]>;
   state(client: string, order: string): Promise<OrderState>;
   /** Asks the spend rule before a paid step; a refusal holds it. */
