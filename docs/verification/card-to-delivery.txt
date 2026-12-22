@@ -1,4 +1,5 @@
-Card pick to delivery, run of 2026-12-22 (worktree branch claude/w-card-finish)
+Card pick to delivery, run of 2026-12-22 (branch claude/w-card-finish, after the
+independent review fixes)
 
 Command: GU_PROOF_FILE=<file> npx vitest run
     tests/journeys/website-launch.test.ts
@@ -15,20 +16,20 @@ stands. No live model run of the comparison has been made.
 
 The story the run wrote:
 
-[en] sign-up by e-mail code ok; website chosen; order
-    demo-bakery-2d78c0-2026-12-20-45d, job C-0001-J001
+[en] sign-up by e-mail code ok; website chosen; order demo-
+    bakery-360c6a-2026-12-20-45d, job C-0001-J001
 [en] form (chat): pages "Home, shop, about, contact"; goal "Order a cake on
     WhatsApp"; language "English and Arabic"; sections "A home bakery selling
     custom cakes in Dubai. Hero, signature cakes, ho"
 [en] payment by a signed event; the production door:
-    {"state":"done","result":{"started":"demo-bakery-2d78c0-2026-12-20-45d"}}
+    {"state":"done","result":{"started":"demo-bakery-360c6a-2026-12-20-45d"}}
 [en] WL-1 fixed: the paid unit opened the order file: true; WL-2 fixed: the
     verified payment is on the file (0 waiting)
-[en] WL-4 fixed: the production door wires the website makers:
-    website-concept-pictures, website-visuals, website-design, website-build,
-    picture-judge, floor-guidelines, website-motion
-[en] order file opened from the signed intake through the flow's own init:
-    demo-bakery-2d78c0/order.json
+[en] WL-4 fixed: the production door wires the website makers: website-concept-
+    pictures, website-visuals, website-design, website-build, picture-judge,
+    floor-guidelines, website-motion
+[en] order file opened from the signed intake through the flow's own init: demo-
+    bakery-360c6a/order.json
 [en] client sees (en): "We are now working on your website ideas. We expect it
     in about 7 minutes."
 [en] steps to the client's turn: pick
@@ -37,18 +38,11 @@ The story the run wrote:
     expect to "
 [en] pick: card-s-1 joined the order at once; its picture is the approved one
     (sha256:c414cd0e204d...)
-[en] steps after the pick: website-visuals > website-design >
-    website-motion-choice
-[en] client sees (en): "Your turn: please choose how much movement the site
-    has. We carry on at once when you reply, and exp"
-[en] WL-6 fixed: the client's static choice was written to the order file by
-    the app's own function: ok
-[en] steps after the motion choice: approve
-[en] WL-7 fixed: a static choice never waited for a motion maker: it did not
-    wait
+[en] steps after the pick: website-visuals > website-design > approve
+[en] WL-7 fixed: a card's motion waited for no choice and no motion maker
 [en] 4qh: the built page was compared with the approved picture by the runner
-    (seat stand-in saw approved.png, page.png, page-phone.png,
-    page-arabic.png): match
+    (seat stand-in saw approved.png, page.png, page-phone.png, page-arabic.png):
+    match
 [en] client sees (en): "Your turn: please check the site and give your final
     approval. We carry on at once when you reply, a" link
     /client/job/C-0001-J001
@@ -60,13 +54,12 @@ The story the run wrote:
 [en] WL-11 fixed: the built site was filed as a document: the change chat
     answers "ok"
 [en] revision round 1: asked, said back, confirmed true; made true; reviewed
-    true; client lines: "I will make the phone number larger. Shall I go
-    ahead?"
+    true; client lines: "I will make the phone number larger. Shall I go ahead?"
 [en] WL-10 fixed: the approval reached the order file:
-    {"by":"Noor","at":"2026-12-23T17:09:42.972Z","version":1}; the order stands
+    {"by":"Noor","at":"2026-12-23T17:46:20.066Z","version":1}; the order stands
     at "hosting" (no host yet: handed over as a zip)
-[en] WL-12 fixed: the hosting line (en) is "tell us where the site should go,
-    so we can hand it over"; owner terms say: clean; ticks that threw: 0
+[en] WL-12 fixed: the hosting line (en) is "tell us where the site should go, so
+    we can hand it over"; owner terms say: clean; ticks that threw: 0
 [en] WL-13 fixed: the runner's site-bar step: ["C-0001-J001: site bar filed"];
     site bar records filed: 1
 [en] no domain: the hand-over waits (delivered 0, zip files 0); the client was
@@ -77,18 +70,16 @@ The story the run wrote:
     the zip
 [en] hand-over: zip delivered for C-0001-J001; zip holds 72 files: .htaccess,
     404.html, _headers, apple-touch-icon.png, ar/about.html, ar/contact.html,
-    ar/index.html, ar/shop.html, assets/demo-bakery-logo.svg,
-    assets/website-visuals-card-s-1.png, en/about.html, en/contact.html,
-    en/index.html, en/shop.html, favicon.ico,
-    fonts/OFL-IBM-Plex-Sans-Arabic.txt, fonts/OFL-Inter.txt,
-    fonts/ibm-plex-sans-arabic-arabic-400.6010e7fd.woff2,
-    fonts/ibm-plex-sans-arabic-arabic-500.90aef64f.woff2,
-    fonts/ibm-plex-sans-arabic-arabic-600.16734a5a.woff2,
-    fonts/inter-latin-400.8909904a.woff2, fonts/inter-latin-500.f3779f1e.woff2,
-    fonts/inter-latin-600.f9a06e79.woff2, icon-192.png, icon-512.png,
-    icon-maskable.png, index.html, llms-full.txt, llms.txt, mf-ar-contact.js,
-    mf-en-contact.js, robots.txt, site.webmanifest, sitemap.xml,
-    guide/index.html, guide/godaddy.html, guide/namecheap.html,
+    ar/index.html, ar/shop.html, assets/demo-bakery-logo.svg, assets/website-
+    visuals-card-s-1.png, en/about.html, en/contact.html, en/index.html,
+    en/shop.html, favicon.ico, fonts/OFL-IBM-Plex-Sans-Arabic.txt, fonts/OFL-
+    Inter.txt, fonts/ibm-plex-sans-arabic-arabic-400.6010e7fd.woff2, fonts/ibm-
+    plex-sans-arabic-arabic-500.90aef64f.woff2, fonts/ibm-plex-sans-arabic-
+    arabic-600.16734a5a.woff2, fonts/inter-latin-400.8909904a.woff2,
+    fonts/inter-latin-500.f3779f1e.woff2, fonts/inter-latin-600.f9a06e79.woff2,
+    icon-192.png, icon-512.png, icon-maskable.png, index.html, llms-full.txt,
+    llms.txt, mf-ar-contact.js, mf-en-contact.js, robots.txt, site.webmanifest,
+    sitemap.xml, guide/index.html, guide/godaddy.html, guide/namecheap.html,
     guide/cloudflare.html, guide/squarespace.html, guide/hostinger.html,
     guide/porkbun.html, guide/ae.html, guide/netlify.html, guide/vercel.html,
     guide/cloudflare-pages.html, guide/github-pages.html, guide/cpanel.html,
@@ -101,62 +92,55 @@ The story the run wrote:
     guide/ar/check.html, reports/LICENCE.txt, reports/scan-report.md,
     reports/audit-ai-visibility-schema.md, fonts/IBM-Plex-Sans-Arabic-OFL.txt,
     fonts/Inter-OFL.txt, README.txt
-[en] client sees (en): "Your website demo-bakery-2d78c0-site is finished.
+[en] client sees (en): "Your website demo-bakery-360c6a-site is finished.
     Download it from your order page. This is your web"
 [en] nothing published: the hosting record is the client's own choice (no host
     yet), no live check; the zip is the whole hand-over
 [en] WL-14 fixed: the order rules read the order as job "C-0001-J001": approved
     true, rounds used 1
 [en] WL-14 fixed: support window: order rules at day 2 ["C-0001-J001:
-    reminded"], day 8 ["C-0001-J001: reminded"], day 32 ["C-0001-J001:
-    closed"]; the order is open: false
+    reminded"], day 8 ["C-0001-J001: reminded"], day 32 ["C-0001-J001: closed"];
+    the order is open: false
 [en] WL-3 fixed: rivals study job: done ()
 [en] client e-mails waiting in the outbox: 0; no mail provider is set, so none
     is sent (SUP-05)
 [en] WL-17 fixed: the whole-site build passed the page-level SEO and GEO gates
-    with no stand-in (the lab vitals run is off on this machine: no
-    Lighthouse): 0 refusals
-[en] WL-5 fixed: the flow's own filing of the makers' records refused nothing:
+    with no stand-in (the lab vitals run is off on this machine: no Lighthouse):
     0 refusals
+[en] WL-5 fixed: the flow's own filing of the makers' records refused nothing: 0
+    refusals
 [en] WL-0 decision: no website form page; the intake chat and the signed brief
     are the form
 [en] HOLD 4sm/4oj/4ok judging: the director's approval of the concept and the
-    pictures' judging are recorded stand-ins (judgedBy on the file):
-    ["website-visuals","website-design"]
-[ar] sign-up by e-mail code ok; website chosen; order
-    demo-bakery-1ee728-2026-12-20-45d, job C-0001-J001
+    pictures' judging are recorded stand-ins (judgedBy on the file): ["website-
+    visuals","website-design"]
+[ar] sign-up by e-mail code ok; website chosen; order demo-
+    bakery-21b8ed-2026-12-20-45d, job C-0001-J001
 [ar] form (chat): pages "Home, shop, about, contact"; goal "Order a cake on
     WhatsApp"; language "Arabic first, English second"; sections "A home bakery
     selling custom cakes in Dubai. Hero, signature cakes, ho"
 [ar] payment by a signed event; the production door:
-    {"state":"done","result":{"started":"demo-bakery-1ee728-2026-12-20-45d"}}
+    {"state":"done","result":{"started":"demo-bakery-21b8ed-2026-12-20-45d"}}
 [ar] WL-1 fixed: the paid unit opened the order file: true; WL-2 fixed: the
     verified payment is on the file (0 waiting)
-[ar] WL-4 fixed: the production door wires the website makers:
-    website-concept-pictures, website-visuals, website-design, website-build,
-    picture-judge, floor-guidelines, website-motion
-[ar] order file opened from the signed intake through the flow's own init:
-    demo-bakery-1ee728/order.json
+[ar] WL-4 fixed: the production door wires the website makers: website-concept-
+    pictures, website-visuals, website-design, website-build, picture-judge,
+    floor-guidelines, website-motion
+[ar] order file opened from the signed intake through the flow's own init: demo-
+    bakery-21b8ed/order.json
 [ar] client sees (ar): "We are now working on your website ideas. We expect it
     in about 7 minutes."
 [ar] steps to the client's turn: pick
 [ar] cards: 5 shown to the client; client sees (ar): "Your turn: please choose
     the website concept you like best. We carry on at once when you reply, and
     expect to "
-[ar] pick: card-s-1 joined the order at once; its picture is the approved one
+[ar] pick: card-p-4 joined the order at once; its picture is the approved one
     (sha256:c414cd0e204d...)
-[ar] steps after the pick: website-visuals > website-design >
-    website-motion-choice
-[ar] client sees (ar): "Your turn: please choose how much movement the site
-    has. We carry on at once when you reply, and exp"
-[ar] WL-6 fixed: the client's static choice was written to the order file by
-    the app's own function: ok
-[ar] steps after the motion choice: approve
-[ar] WL-7 fixed: a static choice never waited for a motion maker: it did not
-    wait
+[ar] steps after the pick: website-visuals > website-design > approve
+[ar] WL-7 fixed: a card's motion waited for no choice and no motion maker
 [ar] 4qh: the built page was compared with the approved picture by the runner
-    (seat stand-in saw approved.png, page.png, page-phone.png,
-    page-arabic.png): match
+    (seat stand-in saw approved.png, page.png, page-phone.png, page-arabic.png):
+    match
 [ar] client sees (ar): "Your turn: please check the site and give your final
     approval. We carry on at once when you reply, a" link
     /client/job/C-0001-J001
@@ -168,10 +152,9 @@ The story the run wrote:
 [ar] WL-11 fixed: the built site was filed as a document: the change chat
     answers "ok"
 [ar] revision round 1: asked, said back, confirmed true; made true; reviewed
-    true; client lines: "I will make the phone number larger. Shall I go
-    ahead?"
+    true; client lines: "I will make the phone number larger. Shall I go ahead?"
 [ar] WL-10 fixed: the approval reached the order file:
-    {"by":"Noor","at":"2026-12-23T17:15:11.960Z","version":1}; the order stands
+    {"by":"Noor","at":"2026-12-23T17:49:32.230Z","version":1}; the order stands
     at "hosting" (no host yet: handed over as a zip)
 [ar] WL-12 fixed: the hosting line (ar) is "أخبرنا أين يجب أن يوضع الموقع
     لنسلّمه إليك"; owner terms say: clean; ticks that threw: 0
@@ -185,18 +168,16 @@ The story the run wrote:
     the zip
 [ar] hand-over: zip delivered for C-0001-J001; zip holds 72 files: .htaccess,
     404.html, _headers, apple-touch-icon.png, ar/about.html, ar/contact.html,
-    ar/index.html, ar/shop.html, assets/demo-bakery-logo.svg,
-    assets/website-visuals-card-s-1.png, en/about.html, en/contact.html,
-    en/index.html, en/shop.html, favicon.ico,
-    fonts/OFL-IBM-Plex-Sans-Arabic.txt, fonts/OFL-Inter.txt,
-    fonts/ibm-plex-sans-arabic-arabic-400.6010e7fd.woff2,
-    fonts/ibm-plex-sans-arabic-arabic-500.90aef64f.woff2,
-    fonts/ibm-plex-sans-arabic-arabic-600.16734a5a.woff2,
-    fonts/inter-latin-400.8909904a.woff2, fonts/inter-latin-500.f3779f1e.woff2,
-    fonts/inter-latin-600.f9a06e79.woff2, icon-192.png, icon-512.png,
-    icon-maskable.png, index.html, llms-full.txt, llms.txt, mf-ar-contact.js,
-    mf-en-contact.js, robots.txt, site.webmanifest, sitemap.xml,
-    guide/index.html, guide/godaddy.html, guide/namecheap.html,
+    ar/index.html, ar/shop.html, assets/demo-bakery-logo.svg, assets/website-
+    visuals-card-p-4.png, en/about.html, en/contact.html, en/index.html,
+    en/shop.html, favicon.ico, fonts/OFL-IBM-Plex-Sans-Arabic.txt, fonts/OFL-
+    Inter.txt, fonts/ibm-plex-sans-arabic-arabic-400.6010e7fd.woff2, fonts/ibm-
+    plex-sans-arabic-arabic-500.90aef64f.woff2, fonts/ibm-plex-sans-arabic-
+    arabic-600.16734a5a.woff2, fonts/inter-latin-400.8909904a.woff2,
+    fonts/inter-latin-500.f3779f1e.woff2, fonts/inter-latin-600.f9a06e79.woff2,
+    icon-192.png, icon-512.png, icon-maskable.png, index.html, llms-full.txt,
+    llms.txt, mf-ar-contact.js, mf-en-contact.js, robots.txt, site.webmanifest,
+    sitemap.xml, guide/index.html, guide/godaddy.html, guide/namecheap.html,
     guide/cloudflare.html, guide/squarespace.html, guide/hostinger.html,
     guide/porkbun.html, guide/ae.html, guide/netlify.html, guide/vercel.html,
     guide/cloudflare-pages.html, guide/github-pages.html, guide/cpanel.html,
@@ -209,27 +190,30 @@ The story the run wrote:
     guide/ar/check.html, reports/LICENCE.txt, reports/scan-report.md,
     reports/audit-ai-visibility-schema.md, fonts/IBM-Plex-Sans-Arabic-OFL.txt,
     fonts/Inter-OFL.txt, README.txt
-[ar] client sees (ar): "موقعك demo-bakery-1ee728-site جاهز. حمّله من صفحة طلبك.
+[ar] client sees (ar): "موقعك demo-bakery-21b8ed-site جاهز. حمّله من صفحة طلبك.
     هذا هو موقعك. يبيّن لك مجلد الدليل خطوة بعد "
 [ar] nothing published: the hosting record is the client's own choice (no host
     yet), no live check; the zip is the whole hand-over
 [ar] WL-14 fixed: the order rules read the order as job "C-0001-J001": approved
     true, rounds used 1
 [ar] WL-14 fixed: support window: order rules at day 2 ["C-0001-J001:
-    reminded"], day 8 ["C-0001-J001: reminded"], day 32 ["C-0001-J001:
-    closed"]; the order is open: false
+    reminded"], day 8 ["C-0001-J001: reminded"], day 32 ["C-0001-J001: closed"];
+    the order is open: false
 [ar] WL-3 fixed: rivals study job: done ()
 [ar] client e-mails waiting in the outbox: 0; no mail provider is set, so none
     is sent (SUP-05)
 [ar] BREAK WEB-AR (held, owner): 1 order lines were served in English to the
     Arabic reader
 [ar] WL-17 fixed: the whole-site build passed the page-level SEO and GEO gates
-    with no stand-in (the lab vitals run is off on this machine: no
-    Lighthouse): 0 refusals
-[ar] WL-5 fixed: the flow's own filing of the makers' records refused nothing:
+    with no stand-in (the lab vitals run is off on this machine: no Lighthouse):
     0 refusals
+[ar] WL-5 fixed: the flow's own filing of the makers' records refused nothing: 0
+    refusals
 [ar] WL-0 decision: no website form page; the intake chat and the signed brief
     are the form
 [ar] HOLD 4sm/4oj/4ok judging: the director's approval of the concept and the
-    pictures' judging are recorded stand-ins (judgedBy on the file):
-    ["website-visuals","website-design"]
+    pictures' judging are recorded stand-ins (judgedBy on the file): ["website-
+    visuals","website-design"]
+
+Also run the same day (English, not filed above): the same journey with a
+brand of one colour (#C2410C) walked from the pick to the delivered zip.
