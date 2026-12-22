@@ -4478,3 +4478,7 @@ The owner's words are in
   motion graphics video, one carousel. The rest of 4wr stands: made
   through the coded flow, shown one at a time, nothing posts without
   the owner's approval of that piece; Zernio publishes (4ws).
+  Owner, same day: "The goal is brand awareness" and "Dont worry about
+  zernio now. Lets worry about the content first". The order's goal is
+  brand awareness; it ends with the approved files, and publishing is
+  taken up afterwards.
