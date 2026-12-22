@@ -5,6 +5,7 @@
 // history through the store, as `amend` does, and then written to the
 // order file; nothing is written by hand. Model calls (the Arabic of a
 // question, the read-back seat) go through `deps.ask`, stubbed in tests.
+import { waitFile } from './wait-file.mjs';
 import fs from 'node:fs';
 import {
   answerQuestion, fileQuestion, openQuestions, questionsOf, remindDue,
@@ -180,8 +181,8 @@ async function briefArabicCmd(file, order, opts, deps) {
   if (!wait) return refuse(['no client brief is waiting for the word']);
   const { readFileSync } = await import('node:fs');
   const { linesOfBody, briefArabic } = await import('./brief-arabic.mjs');
-  const { default: path } = await import('node:path');
-  const doc = JSON.parse(readFileSync(path.resolve(wait.doc), 'utf8'));
+  const doc = JSON.parse(readFileSync(waitFile(file, order, wait.doc),
+    'utf8'));
   const names = JSON.parse(readFileSync(new URL(
     '../../org/product-names.json', import.meta.url), 'utf8'));
   const r = await briefArabic(order, linesOfBody(doc.body),
