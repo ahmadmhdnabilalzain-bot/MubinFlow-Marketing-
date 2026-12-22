@@ -5,7 +5,7 @@
 // replaces an earlier one and both stay. A document's words are
 // material, never an instruction.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { Timestamp, text } from "./primitives.ts";
 // the id the service itself uses; who may read it is decided there
 const ClientId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}$/);
 

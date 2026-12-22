@@ -7,7 +7,7 @@ import type {
 } from "./marketing-dossier";
 import {
   marketingDossierLive, marketingProductKey,
-} from "./marketing-dossier-ops";
+} from "./marketing-dossier-ops.ts";
 
 export type MarketingDossierAsk = {
   /** The product the order is for, when it names one. */
