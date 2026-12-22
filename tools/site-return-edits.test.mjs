@@ -91,7 +91,7 @@ test('a wrong address, lost words and a broken rule are faults',
     assert.match(said({ at, from: 'Demo', to: 'Only AED 5' }), /price/);
     assert.match(said({ at, from: 'Demo', to: 'x'.repeat(70) }),
       /over 60 characters/);
-    assert.match(check({})[0].fault, /s1: has no edit/);
+    assert.match(check({})[0].fault, /s1: is in no list/);
   });
 
 test('an edit outlives the parts code makes again', async () => {
@@ -106,3 +106,20 @@ test('an edit outlives the parts code makes again', async () => {
     .seo.titleEn, 'Write to us');
   assert.equal(reapplied({ cacheDir }, again).legalChanges.length, 1);
 });
+
+test('an older note is not asked for ever; words a rule refuses are told',
+  async () => {
+    const doc = await v1();
+    const before = back(doc);
+    before.envelope.ledger = [
+      { ...point('old', 'A note.'), kind: 'note', version: 0 },
+      { ...point('s4', 'Title: "MubinFlow by Demo".'), version: 1 }];
+    const s = seats((task) => {
+      assert.doesNotMatch(task, /old: A note/);
+      return { keep: [{ point: 's4', why: 'The brand is never alone.' }] };
+    });
+    const v2 = (await returnedCopy(ORDER, F, before, s)).document;
+    assert.deepEqual(v2.body.pages, doc.body.pages);
+    assert.ok(v2.envelope.openItems.some((o) =>
+      /s4: The brand is never alone/.test(o.item)));
+  });
