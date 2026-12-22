@@ -7,6 +7,7 @@ import path from 'node:path';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
 import { seatRepaired } from './site-seat.mjs';
+import { pairedFaults } from './site-engine-check.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const MAX = 140;
@@ -90,7 +91,8 @@ async function arabicOf(ctx, f, english) {
   const faults = faultsOf(f, sent.map((l) => l.id), 'id', 'ar');
   const said = await seatRepaired(ctx, { role: 'arabic-editor',
     step: 'turns-ar', system: AR, facts: f, task: JSON.stringify(sent) },
-  (a) => asField(faults(a.lines)));
+  (a) => asField([...faults(a.lines),
+    ...pairedFaults(sent, a.lines, f.client)]));
   return { key: 'turns', step: 'turns', check: faults, lines: sent.map((l) =>
     ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
 }

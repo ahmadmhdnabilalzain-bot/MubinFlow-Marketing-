@@ -346,21 +346,6 @@
   "due": "2026-12-22"
  },
  {
-  "id": "4aj",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "Only agents and signers can write the trail. Stamping a hand",
-   "edit needs a field in the run record (src, not in U03)."
-  ],
-  "files": [
-   "packages/runner/tests/packs.test.ts",
-   "org/external-skills.json",
-   "tools/check-external-skills.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4ar",
   "grade": "partial",
   "unit": "w-g-ledger",
@@ -680,27 +665,13 @@
   "redatedBy": "4wh"
  },
  {
-  "id": "4wq",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "The website judged run is the own-site order (4lc);",
-   "the judged-run list names no other website order."
-  ],
-  "files": [
-   "tools/lib/judging-hold.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4wr",
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "The one-at-a-time mode is built (social-one-by-one.test). Still",
-   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
-   "and the owner's order opened with oneByOne."
+   "Mode and one-piece maker built (social-one-by-one.test,",
+   "social-order-next.test). Still open: the owner's order opened",
+   "with oneByOne, when the pool is ready."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"
@@ -746,21 +717,6 @@
   ],
   "files": [
    "docs/briefs/w-staging.md"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wy",
-  "grade": "partial",
-  "unit": "w-logo-scope",
-  "plan": [
-   "Add exception kind logo-scope for 4wy, a planted test,",
-   "and mark the card, naming, strategy, packaging rows."
-  ],
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
@@ -836,20 +792,6 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4xj",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
-   "with a test in its run."
-  ],
-  "files": [
-   "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4xk",
   "grade": "partial",
   "unit": "w-own-site-3",
@@ -904,5 +846,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yu",
+  "grade": "partial",
+  "unit": "w-social-test",
+  "plan": [
+   "An order of four named pieces through the coded flow, opened with",
+   "oneByOne for the owner's own page, with a test on its four kinds."
+  ],
+  "files": [
+   "packages/worker-service/src/social-order.ts"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]

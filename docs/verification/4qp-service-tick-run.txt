@@ -1,0 +1,13 @@
+4qp live run, 2026-12-22: the real `marketing-host app` command against a
+real PostgreSQL 16, example configuration, no client, no paid call.
+
+First life (stopped after 75 s): "app up", no error lines. Every runner
+step claimed its slot and ended "done": scheduler, paid, jobs,
+ads-replies, delivery, lessons-export, site-bar, mail-outbox,
+renewal-notice, notify-watch. The service tick wrote its heartbeat and
+its job states (actions-due, support-answer, rival-study, trend-watch,
+pacing-week, disk-clean).
+
+Second life (same database, stop signal after 45 s): exit 0 in 2 s, no
+error lines. Heartbeats: first life stopped at tick 3, second life
+stopped at tick 2.
