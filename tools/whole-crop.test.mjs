@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { wholeCrop } from './lib/whole-crop.mjs';
+import { oneCard, wholeCrop } from './lib/whole-crop.mjs';
 import { wholeScreens } from './lib/social-layout-screens.mjs';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
@@ -79,4 +79,15 @@ test('a small card is never enlarged until it reads soft', async () => {
   const { box, crop } = r.doc.frames[0].picture;
   assert.ok(box.w / (crop[2] * 1200) <= 1.3, JSON.stringify(box));
   assert.deepEqual(r.faults, []);
+});
+
+test('one card is cropped to its own edge and keeps its corners; two '
+  + 'cards keep the page between them', async () => {
+  const one = await oneCard(two, { left: 48, top: 68, width: 544,
+    height: 364 });
+  assert.ok(Math.abs(one.left - 79) < 3 && Math.abs(one.width - 482) < 4,
+    JSON.stringify(one));
+  assert.ok(one.radius > 6 && one.radius < 24, `${one.radius}`);
+  assert.equal(await oneCard(two, { left: 48, top: 68, width: 1104,
+    height: 364 }), null);
 });

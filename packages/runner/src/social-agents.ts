@@ -212,8 +212,8 @@ const DCopy = z.object({ headline: z.string().min(1),
 // keys of a language not asked for are dropped by the object itself
 const inEach = <T extends z.ZodType>(langs: Lang[], t: T) => z.object(
   Object.fromEntries(langs.map((l) => [l, t])) as Record<Lang, T>);
-// the platform's own maxima (Instagram: 20 pictures, 30 hashtags)
-const MOST_SLIDES = 20;
+// the platforms' own maxima when published: 10 pictures, 30 hashtags
+const MOST_SLIDES = 10;
 const MOST_HASHTAGS = 30;
 const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   shape: z.enum(["4:5", "1:1"]).optional(),
@@ -260,8 +260,9 @@ applied: Applied.optional(), design: designOf(langs).optional() })
       path: ["motion"], message: "only a reel or a story carries "
         + "`motion` or `film`" });
   });
-const piecesOf = (langs: Lang[]) => z.object({
-  pieces: z.array(pieceOf(langs)).min(1) });
+// never more pieces than were asked: each is made and paid for
+const piecesOf = (langs: Lang[], asked: number) => z.object({
+  pieces: z.array(pieceOf(langs)).min(1).max(asked) });
 const Verdict = z.object({ verdict: z.enum(["approve", "return"]),
   reasons: z.array(z.string()) });
 
@@ -362,7 +363,7 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
       : days;
     const langs = languagesOf(b);
     const r = await marketingRunnerOne(cfg, stats, "copywriter",
-      writerFor(langs), piecesTool(langs), piecesOf(langs), [
+      writerFor(langs), piecesTool(langs), piecesOf(langs, days.length), [
         `Write ${days.length} posts for ${platform}, one `
         + `for each day: ${asked.join(", ")}.`, brief(b),
       ...studio(catalogue), ...(winners.length ? ["Winners of the "

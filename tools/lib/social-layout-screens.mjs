@@ -2,14 +2,15 @@
 // crop ends on whole cards, and its box takes the crop's own shape, so
 // nothing is sliced at an edge. The designer chooses what is shown and
 // about where; code settles the exact edges.
-import { sizeOf, wholeCrop } from './whole-crop.mjs';
+import { oneCard, sizeOf, wholeCrop } from './whole-crop.mjs';
 
 const ID = /^screen:(.+)$/;
 // under this share of its box, a screen is no longer the slide's subject
-const SMALL = 0.5;
+const SMALL = 0.4;
 // past this a screen reads soft (packages/social-templates doc/audit.ts
 // measures the drawn slide against 1.3)
 const SHARP = 1.28;
+const ROUNDEST = 48; // the document's own largest corner
 const share = (v) => Math.round(v * 1e4) / 1e4;
 
 /** `box` drawn in to the shape of `px`, kept against the words: a screen
@@ -34,15 +35,17 @@ export async function wholeScreens(doc, screens, lang) {
     const { width: W, height: H } = await sizeOf(file);
     const [x, y, w, h] = f.picture.crop ?? [0, 0, 1, 1];
     const left = Math.round(x * W), top = Math.round(y * H);
-    const px = await wholeCrop(file, { left, top,
+    const whole = await wholeCrop(file, { left, top,
       width: Math.min(Math.round(w * W), W - left),
       height: Math.min(Math.round(h * H), H - top) });
-    if (!px) {
+    if (!whole) {
       faults.push(`frames[${i}]: the crop of ${id} cuts through its `
         + 'content and no whole part lies near: choose a crop around '
         + 'whole cards');
       return f;
     }
+    const card = await oneCard(file, whole);
+    const px = card ?? whole;
     const box = shaped(f.picture.box, px, f.text?.box);
     const asked = f.picture.box;
     if (box.w * box.h < asked.w * asked.h * SMALL) faults.push(`frames[${
@@ -53,7 +56,8 @@ export async function wholeScreens(doc, screens, lang) {
       + 'other whole cards');
     return { ...f, picture: { ...f.picture, crop: [px.left / W, px.top / H,
       px.width / W, px.height / H].map(share),
-    box } };
+    box, ...(card ? { radius: Math.min(ROUNDEST, Math.ceil(card.radius
+      * box.w / px.width) + 1) } : {}) } };
   }));
   return { doc: { ...doc, frames }, faults };
 }

@@ -1,9 +1,9 @@
 {
- "key": "8f03cedba0261b1973b9cfdfc6bf78ea96dd8999ffdea556921de424e4c0e893",
+ "key": "98d8ac4f6493d03ea91aa0acd03fcfe379fe66d5d6e296f376655092ef9f55c7",
  "doc": {
   "v": 1,
   "face": "sans",
-  "note": "One point is only partly met. The insurer quote cards cannot be shown whole without their premium, VAT and total rows. Slide 2 therefore uses a complete 'Get a new quote' card with no amounts, but it shows no insurer name or cover type. To show those, the quote view needs to be re-captured without the price rows.",
+  "note": "Not ready for release. Slide 2 is held: re-capture broker-quotes with the Premium, Subtotal and VAT rows hidden, so each quote card closes under its insurer name, cover type and total. Show all three insurers if they stay readable. The current slide 2 crop is a placeholder. Slide 5 is held: it has no screen until the Mismatches waiting for sign-off card, the Insurer statements view or the Producer commission view is captured whole, wide and at full resolution. Slide 4 needs client-claims-phone re-captured without the floating Ask button, because the Being reviewed status in the desktop view is only about 16 px. New crops on slides 3, 4 and 6 need a visual check of the render.",
   "frames": [
    {
     "ground": "dark",
@@ -64,32 +64,165 @@
     }
    },
    {
-    "ground": "light",
+    "ground": "panel",
     "picture": {
-     "source": "screen:client-home",
+     "source": "screen:broker-quotes",
      "box": {
       "x": 72,
-      "y": 805,
+      "y": 783,
       "w": 936,
-      "h": 421
+      "h": 387
      },
      "crop": [
-      0.5855,
-      0.4061,
-      0.1707,
-      0.123
+      0.1934,
+      0.6534,
+      0.3814,
+      0.2143
      ],
-     "radius": 24,
-     "shadow": true
+     "radius": 24
     },
     "text": {
      "box": {
       "x": 72,
       "y": 176,
       "w": 880,
-      "h": 581
+      "h": 567
      },
      "valign": "bottom",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 104,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 32
+      }
+     ]
+    },
+    "mark": {
+     "corner": "top-end",
+     "size": 32
+    }
+   },
+   {
+    "ground": "light",
+    "picture": {
+     "source": "screen:client-home",
+     "box": {
+      "x": 72,
+      "y": 783,
+      "w": 936,
+      "h": 387
+     },
+     "crop": [
+      0.243,
+      0.4054,
+      0.3421,
+      0.2262
+     ],
+     "radius": 24
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 176,
+      "w": 880,
+      "h": 567
+     },
+     "valign": "bottom",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 104,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 32
+      }
+     ]
+    },
+    "mark": {
+     "corner": "top-end",
+     "size": 32
+    }
+   },
+   {
+    "ground": "dark",
+    "picture": {
+     "source": "screen:client-claims",
+     "box": {
+      "x": 72,
+      "y": 783,
+      "w": 936,
+      "h": 387
+     },
+     "crop": [
+      0.2413,
+      0.2897,
+      0.5174,
+      0.3426
+     ],
+     "radius": 24
+    },
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 176,
+      "w": 880,
+      "h": 567
+     },
+     "valign": "bottom",
+     "align": "start",
+     "accentWords": 0,
+     "stack": [
+      {
+       "slot": "headline",
+       "size": 104,
+       "weight": 700,
+       "tone": "auto",
+       "gap": 0
+      },
+      {
+       "slot": "support",
+       "size": 36,
+       "weight": 400,
+       "tone": "muted",
+       "gap": 32
+      }
+     ]
+    },
+    "mark": {
+     "corner": "top-end",
+     "size": 32
+    }
+   },
+   {
+    "ground": "panel",
+    "text": {
+     "box": {
+      "x": 72,
+      "y": 176,
+      "w": 880,
+      "h": 1050
+     },
+     "valign": "middle",
      "align": "start",
      "accentWords": 0,
      "stack": [
@@ -115,191 +248,37 @@
     }
    },
    {
-    "ground": "panel",
-    "picture": {
-     "source": "screen:client-home-phone",
-     "box": {
-      "x": 72,
-      "y": 594,
-      "w": 936,
-      "h": 632
-     },
-     "crop": [
-      0.0205,
-      0.2638,
-      0.959,
-      0.299
-     ],
-     "radius": 24,
-     "shadow": true
-    },
-    "text": {
-     "box": {
-      "x": 72,
-      "y": 176,
-      "w": 880,
-      "h": 394
-     },
-     "valign": "top",
-     "align": "start",
-     "accentWords": 0,
-     "stack": [
-      {
-       "slot": "headline",
-       "size": 96,
-       "weight": 700,
-       "tone": "auto",
-       "gap": 0
-      },
-      {
-       "slot": "support",
-       "size": 36,
-       "weight": 400,
-       "tone": "muted",
-       "gap": 24
-      }
-     ]
-    },
-    "mark": {
-     "corner": "top-end",
-     "size": 32
-    }
-   },
-   {
     "ground": "dark",
     "picture": {
-     "source": "screen:client-claims-phone",
+     "source": "screen:broker-renewals",
      "box": {
       "x": 72,
-      "y": 688,
+      "y": 783,
       "w": 936,
-      "h": 538
+      "h": 387
      },
      "crop": [
-      0.0154,
-      0.6904,
-      0.9692,
-      0.2575
+      0.1781,
+      0.246,
+      0.4756,
+      0.3146
      ],
-     "radius": 24,
-     "shadow": true
+     "radius": 24
     },
     "text": {
      "box": {
       "x": 72,
       "y": 176,
       "w": 880,
-      "h": 464
-     },
-     "valign": "top",
-     "align": "start",
-     "accentWords": 0,
-     "stack": [
-      {
-       "slot": "headline",
-       "size": 104,
-       "weight": 700,
-       "tone": "auto",
-       "gap": 0
-      },
-      {
-       "slot": "support",
-       "size": 36,
-       "weight": 400,
-       "tone": "muted",
-       "gap": 32
-      }
-     ]
-    },
-    "mark": {
-     "corner": "top-end",
-     "size": 32
-    }
-   },
-   {
-    "ground": "light",
-    "picture": {
-     "source": "screen:broker-home",
-     "box": {
-      "x": 72,
-      "y": 659,
-      "w": 936,
       "h": 567
      },
-     "crop": [
-      0.5752,
-      0.7923,
-      0.2033,
-      0.1971
-     ],
-     "radius": 24,
-     "shadow": true
-    },
-    "text": {
-     "box": {
-      "x": 72,
-      "y": 160,
-      "w": 880,
-      "h": 459
-     },
-     "valign": "top",
+     "valign": "bottom",
      "align": "start",
      "accentWords": 0,
      "stack": [
       {
        "slot": "headline",
        "size": 104,
-       "weight": 700,
-       "tone": "auto",
-       "gap": 0
-      },
-      {
-       "slot": "support",
-       "size": 36,
-       "weight": 400,
-       "tone": "muted",
-       "gap": 32
-      }
-     ]
-    },
-    "mark": {
-     "corner": "top-end",
-     "size": 32
-    }
-   },
-   {
-    "ground": "dark",
-    "picture": {
-     "source": "screen:broker-home",
-     "box": {
-      "x": 72,
-      "y": 891,
-      "w": 936,
-      "h": 335
-     },
-     "crop": [
-      0.7091,
-      0.5813,
-      0.2645,
-      0.1515
-     ],
-     "radius": 20,
-     "shadow": true
-    },
-    "text": {
-     "box": {
-      "x": 72,
-      "y": 176,
-      "w": 880,
-      "h": 600
-     },
-     "valign": "top",
-     "align": "start",
-     "accentWords": 0,
-     "stack": [
-      {
-       "slot": "headline",
-       "size": 112,
        "weight": 700,
        "tone": "auto",
        "gap": 0

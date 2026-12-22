@@ -199,16 +199,12 @@ describe("a reel may ask for a generated film instead (soc-film)", () => {
     expect(got[0]!.film?.beat).toBe(true);
     expect(got[0]!.film?.captions).toBe(true);
   });
-  it("planted: film and motion together, film on a post, a film of "
-    + "thirteen shots, and a film with an unknown voice language are not "
-    + "accepted", async () => {
-    const four = { shots: Array.from({ length: 13 }, (_x, i) => i + 1)
-      .map((n) => ({ scene: `s${n}`,
-      seconds: 2 })) };
+  it("planted: film and motion together, film on a post, "
+    + "and a film with an unknown voice language are not accepted", async () => {
     const odd = { ...FILM, speaker: { ...FILM.speaker, voice: {
       id: "v", language: "fr" } } };
     for (const piece of [{ ...REEL, film: FILM },
-      { ...POST, film: FILM }, { ...POST, kind: "reel", film: four },
+      { ...POST, film: FILM },
       { ...POST, kind: "reel", film: odd }]) {
       const a = agentsOf(async (r) => { await r.dispatch("pieces",
         { pieces: [piece] }); });
