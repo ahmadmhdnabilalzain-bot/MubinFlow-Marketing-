@@ -40372,21 +40372,6 @@
    "file": "org/ledger-scope.json",
    "line": 1334,
    "words": [
-    "\"Ask the sector as an open question; never show the sector ",
-    "list;\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/pool-audit-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-scope.json:1333",
-   "file": "org/ledger-scope.json",
-   "line": 1333,
-   "words": [
     "\"never refuse an order for being outside it.\""
    ],
    "kinds": "all",
