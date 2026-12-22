@@ -42,10 +42,10 @@ const minFor = (model: string, fn: string) => model === "happy_wan"
 const MODELS = [...list.picture, ...list.video];
 
 describe("the functions each model has on fal", () => {
-  it("holds the endpoints of the allow-list, 8 + 5 + 5, each in the "
+  it("holds the endpoints of the allow-list, 8 + 2 + 2 + 5 + 5, each in the "
     + "schemas read from fal", () => {
     const n = MODELS.map((m) => m.functions.length);
-    expect(n).toEqual([8, 5, 5]);
+    expect(n).toEqual([8, 2, 2, 5, 5]);
     for (const m of MODELS) {
       for (const f of m.functions) {
         expect(FAL_ENDPOINTS[f.endpoint]?.model, f.endpoint).toBe(m.id);

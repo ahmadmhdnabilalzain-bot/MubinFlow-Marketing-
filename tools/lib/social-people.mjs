@@ -9,22 +9,28 @@ import { createHash } from 'node:crypto';
 import { standInPng } from './social-pictures.mjs';
 
 export const DRESS = {
-  'smart-modest': 'a smart long-sleeved top and trousers, modest cut',
-  'casual-modest': 'a relaxed long-sleeved shirt and long trousers',
-  abaya: 'a plain, well-cut abaya and a matching headscarf',
-  kandura: 'a crisp white kandura and a ghutra',
-  apron: 'a plain work apron over a long-sleeved top',
+  'smart-modest': 'their own long-sleeved shirt or blouse and trousers, '
+    + 'modest cut, creased from the day',
+  'casual-modest': 'a soft long-sleeved shirt and long trousers, worn in',
+  abaya: 'a plain abaya and headscarf, the cloth folding as worn',
+  kandura: 'a white kandura with the creases of a working day, ghutra or '
+    + 'bare head',
+  apron: 'a work apron with marks of use over a long-sleeved top',
 };
+// what makes a face one person's and not a catalogue's
+const MARKS = ['a small mole on one cheek', 'slightly uneven eyebrows',
+  'faint marks of old acne', 'tired shadows under the eyes',
+  'a slightly crooked nose', 'reading glasses with a smudge'];
 const BUILDS = ['slim', 'medium build', 'broad-shouldered'];
 const HAIR = ['short dark hair', 'dark hair tied back', 'short grey-flecked'
   + ' hair', 'neat dark hair'];
 const AGES = ['in their late twenties', 'in their thirties',
   'in their early forties'];
 
-/** The tail of every people prompt. */
-export const TAIL = ' Editorial photograph, natural light, no text, no'
-  + ' letters, no logos, no watermark. The person is an invented AI'
-  + ' character who looks like nobody real.';
+/** The tail of every people prompt: the safety rules in plain words. */
+export const TAIL = ' Photograph. No lettering, logos or watermarks, and '
+  + 'every object unbranded. Everyone shown is an invented adult, nobody '
+  + 'known, dressed modestly.';
 
 const CUE = new RegExp('\\b(?:named|called|starring|featuring|'
   + 'resembling|lookalike of|likeness of|version of)\\s+(?:the\\s+)?'
@@ -67,9 +73,9 @@ export function characterOf(brief) {
     + ` one of ${Object.keys(DRESS).join(', ')}` };
   const h = createHash('sha256').update(`${brief?.business ?? ''}|${
     brief?.order ?? ''}|${dress}`).digest();
-  const sheet = `One adult AI character, ${AGES[h[0] % AGES.length]}, `
+  const sheet = `One adult, ${AGES[h[0] % AGES.length]}, `
     + `${BUILDS[h[1] % BUILDS.length]}, ${HAIR[h[2] % HAIR.length]}, `
-    + `wearing ${DRESS[dress]}.`;
+    + `${MARKS[h[3] % MARKS.length]}, wearing ${DRESS[dress]}.`;
   return { ok: true, character: { id: `char-${h.toString('hex')
     .slice(0, 8)}`, dress, sheet } };
 }
@@ -87,101 +93,47 @@ export function peoplePrompt({ character, scene, frame = 0 }) {
 
 /** A set of people frames with one character. `make({ prompt, ratio })`
  * and `edit({ prompt, ratio, refs })` return `{ bytes, standIn?, costUsd }`
- * or throw. Nothing is made when any scene is refused. Frames after a
- * stand-in first frame are stand-ins (no reference to keep). */
+ * or throw. Nothing is made when any scene is refused. With `person`
+ * (the real door), the person is cast, made, accepted and kept first,
+ * and every frame is edited from their views (4zi): no finished scene
+ * is a reference. Without it the first frame is the reference; frames
+ * after a stand-in first frame are stand-ins. */
 export async function makePeopleSet({ character, scenes, ratio = '4:5',
-  make, edit }) {
+  make, edit, person }) {
   const prompts = scenes.map((scene, frame) => peoplePrompt({ character,
-    scene, frame }));
+    scene, frame: person ? 0 : frame }));
   const bad = prompts.find((p) => !p.ok);
   if (bad) return { ok: false, why: bad.why };
+  const cast = person && await person(character, scenes.join(' '))
+    .catch((e) => ({ why: String(e?.message ?? e) }));
   const frames = [];
   for (const [i, p] of prompts.entries()) {
     let got;
     try {
-      got = i === 0 ? await make({ prompt: p.prompt, ratio })
-        : frames[0].standIn ? { standIn: true, bytes: frames[0].bytes }
-          : await edit({ prompt: p.prompt, ratio, refs: [{
-            label: 'character-frame', bytes: frames[0].bytes }] });
+      got = await frameOf({ i, p, ratio, cast, first: frames[0], make,
+        edit });
     } catch (e) {
       got = { standIn: true, bytes: frames[0]?.bytes ?? standInPng(),
         why: String(e?.message ?? e) };
     }
-    frames.push({ id: `${character.id}-f${i + 1}`, characterId: character.id,
-      bytes: got.bytes, standIn: !!got.standIn, costUsd: got.costUsd ?? 0,
-      why: got.why });
+    frames.push({ ...got, id: `${character.id}-f${i + 1}`,
+      characterId: character.id, standIn: !!got.standIn,
+      costUsd: got.costUsd ?? 0 });
   }
   return { ok: true, character, frames };
 }
 
-const MAKE = 'google/nano-banana-3';
-const EDIT = 'google/nano-banana-3/edit';
-const here = new URL('../../', import.meta.url);
-
-/** The real door: one frame through the five-step loop (LEDGER 4ty).
- * Sonnet writes the frame's prompt, the typed fal path of
- * packages/media-gen renders it (the plan is checked and priced first,
- * the call is metered and capped by the usage gateway), Opus reviews
- * the render, Sonnet adjusts, the final render is made. While the
- * review is held (4ts) nothing is final and the frame is a stand-in.
- * `job` and `dir` are the order's; `d.run` and `d.http` replace the
- * network, `d.media` the media-gen module and `d.ask` the seat
- * (tests). Returns `{ make, edit }` for
- * `makePeopleSet`. */
-export function falDoor({ job, dir, planId, ...d }) {
-  const render = async (endpoint, ratio, uploads, plan, stage, pid) => {
-    const u = await import('./usage.mjs');
-    const m = d.media ?? await import(new URL(
-      'packages/media-gen/src/index.ts', here).href);
-    const check = d.check ?? await (await import(new URL(
-      'packages/host-prod/src/note-source.ts', here).href))
-      .motionNoteCheck()('agency');
-    if (!check) throw new Error('the reference notes are not on disk');
-    const ups = uploads.map((r) => m.makeUpload('image_urls', r.label,
-      r.bytes));
-    const badUp = ups.find((x) => x.ok === false);
-    if (badUp) throw new Error(`reference refused: ${badUp.message}`);
-    const op = m.planFalEndpoint(endpoint, { prompt: plan,
-      aspect_ratio: ratio, resolution: '1K', num_images: 1,
-      output_format: 'png' },
-    { check, uploads: ups, facts: { inputPictures: ups.length } });
-    if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
-    const files = d.checklist ?? (await import('./plan-guidelines.mjs'))
-      .guidelinesOf(d.premake).files;
-    const ctx = { client: 'agency', key: 'x', http: d.http ?? u.gatedHttp,
-      timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-      sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-      references: [], planId: pid ?? planId, checklist: files };
-    const got = await u.withUsage({ job, step: `social-people-${stage}`,
-      role: 'media-generation', service: 'social-content',
-      planId: pid ?? planId, checklist: files },
-    () => (d.run ?? m.runFalOp)(ctx, op));
-    if (got.ok === false) throw new Error(got.message);
-    if (!got.files?.[0]) throw new Error('no picture came back');
-    const bytes = Buffer.from(got.files[0]);
-    return { content: bytes, files: [{ name: 'picture.png', bytes }],
-      note: 'the picture', costUsd: got.cost / 1e6,
-      model: 'nano_banana_3', route: 'fal' };
-  };
-  const call = async (endpoint, prompt, ratio, uploads) => {
-    const { generateWith } = await import('./gen-loop-ports.mjs');
-    const { withUsage } = await import('./usage.mjs');
-    const { claudeAsk } = await import('./claude-ask.mjs');
-    const ask = d.ask ?? ((c) => withUsage({ job, step: `social-people-${
-      c.step}`, role: 'media-generation', service: 'social-content' },
-    () => claudeAsk(c)));
-    const r = await generateWith({ id: `${job}:people`, kind: 'picture',
-      service: 'social', madeBy: 'gateway',
-      premakeConfig: d.premake, task: 'Write the full prompt '
-        + 'of one picture of a person. Answer with the prompt only.\n\n'
-        + prompt }, ask, { config: d.config, render: ({ plan, stage,
-      planId: pid }) => render(endpoint, ratio, uploads, plan, stage,
-      pid) });
-    if (r.held) throw new Error('review held (4ts): the frame is a stand-in');
-    return { bytes: r.content, costUsd: r.costUsd };
-  };
-  return {
-    make: ({ prompt, ratio }) => call(MAKE, prompt, ratio, []),
-    edit: ({ prompt, ratio, refs }) => call(EDIT, prompt, ratio, refs),
-  };
+function frameOf({ i, p, ratio, cast, first, make, edit }) {
+  if (cast) {
+    if (!cast.refs) throw new Error(`no accepted person: ${cast.why}`);
+    // the door adds the accepted person's own views
+    return edit({ prompt: p.prompt, ratio, refs: [] });
+  }
+  if (i === 0) return make({ prompt: p.prompt, ratio });
+  if (first.standIn) return { standIn: true, bytes: first.bytes };
+  return edit({ prompt: p.prompt, ratio, refs: [{
+    label: 'character-frame', bytes: first.bytes }] });
 }
+
+// the real door lives beside the loop and the judge
+export { falDoor } from './people-door.mjs';

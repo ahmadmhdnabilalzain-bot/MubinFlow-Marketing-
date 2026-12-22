@@ -22,6 +22,19 @@ import { clause } from "./prompt-assemble";
 import type { PictureDialect } from "./prompt-dialect-types";
 import { keepLine, refParts, zone } from "./prompt-grammar-picture";
 
+/** The closing words by kind: clean surfaces belong to product
+ * cut-outs; a photograph of people keeps the wear of a used place. */
+function surfaces(kind: string): string {
+  if (kind === "illustration") {
+    return "Pure artwork made of shape, colour and light.";
+  }
+  if (["product", "logo", "background"].includes(kind)) {
+    return "Natural photographic detail on clean, unmarked surfaces.";
+  }
+  return "Natural photographic detail, with the wear of real use and "
+    + "nothing lettered.";
+}
+
 export const nanoBanana: PictureDialect = {
   kind: "picture", family: "nano-banana", sep: " ",
   kinds: ["photo", "product", "illustration", "character-sheet", "edit",
@@ -48,10 +61,7 @@ export const nanoBanana: PictureDialect = {
       clause(s.details === undefined ? ""
         : `${s.details.charAt(0).toUpperCase()}${s.details.slice(1)}.`,
       6, "details"),
-      clause(s.kind === "illustration"
-        ? "Pure artwork made of shape, colour and light."
-        : "Natural photographic detail on clean, unmarked "
-          + "surfaces.", 3, "no words", false)];
+      clause(surfaces(s.kind), 3, "no words", false)];
   },
   fields: (s) => s.background === "transparent"
     ? { aspect_ratio: s.aspect, background: "transparent" }
