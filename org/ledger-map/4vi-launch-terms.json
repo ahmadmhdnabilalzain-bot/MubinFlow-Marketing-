@@ -947,5 +947,19 @@
    "tools/client-wording.test.mjs"
   ],
   "why": "a client's later wording is read into every page of the build"
+ },
+ {
+  "id": "4zd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a social piece speaks to the buyer and lands one difference"
+ },
+ {
+  "id": "4ze",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "every client is asked who buys and why them; the writer researches"
  }
 ]

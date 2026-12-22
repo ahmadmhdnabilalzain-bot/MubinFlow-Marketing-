@@ -4560,3 +4560,37 @@ The owner's words are in
   built for the work you do.", the Arabic changed the same way. A
   client's change to words already approved is filed on the order and
   read everywhere those words stand; the approved design is kept.
+- **4zd** (2026-12-22) Owner, on the first carousel of Insurance Brokers
+  (a client's phone call after a crash): "I feel it's a bit silly and
+  it's exaggerating a bit ... they will not be like amazed, because who
+  are the targets for this actually? It's insurance brokers ... I want
+  them to buy the system from me. So think of me like Zoho or Odoo". The
+  market as he tells it: brokers run a separate quotation system
+  connected to the insurers, a CRM, a separate ERP, many staff, and the
+  leads, renewals and notifications are not linked; their clients
+  usually have no app. The difference: "it's like an all-in-one. You can
+  do the quotations there, you can do the CRM and the finance and the HR
+  stuff"; it is one system with different access, not three apps; the
+  brokerage's own side is not on the app stores; its customers get a
+  separate app, where they sign up as an individual (family included) or
+  a company (fleets included). Rule: a piece speaks to the person who
+  buys. Every order files who buys, what they use today, what that costs
+  them and what is different here; no writer starts without it; the
+  piece must make that buyer see the difference, and a reader in the
+  buyer's place checks it before a picture is paid for. Nothing says the
+  customer app is on an app store until he says it is.
+- **4ze** (2026-12-22) Owner, going on from 4zd: "now the writer should
+  ask ... with other clients, not me only ... like the target precisely.
+  So who is your customer? And why you are different. So apart from what
+  the client answers, the writer need to do his own research as well ...
+  If you just list the features of it, then you're not doing a great job
+  as a marketing guy. You need to also show somehow that you're stronger
+  than the rest, better than the rest, but in a catchy way that will get
+  in the ... targeted people ... there should be some adjustments in the
+  code for the app writer, because this is very sensitive." Rule: every
+  client is asked in plain words who buys from them, what those buyers
+  use today and why they are different; the writer also does its own
+  research of the buyer and the market before writing; the work shows
+  the client is stronger, in a way that catches that buyer, and is never
+  a list of features. Every strength rests on the client's answer or a
+  source; no rival is named.

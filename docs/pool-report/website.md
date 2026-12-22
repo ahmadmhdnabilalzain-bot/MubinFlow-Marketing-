@@ -22,7 +22,7 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 460 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 462 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -30,9 +30,9 @@ Ingest journal: 460 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 31 | 269 KB |
-| craft | 1734 | 11037 KB |
-| taste | 93 | 292 KB |
+| rules | 32 | 277 KB |
+| craft | 1732 | 11024 KB |
+| taste | 94 | 297 KB |
 | studies | 2763 | 14351 KB |
 | review-bar | 242 | 1289 KB |
 | order-steps | 61 | 400 KB |
@@ -57,7 +57,7 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 39 rule and order-step files
+The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 136 cards of 125 owner rules (12419 characters) bind this service;
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 459 KB | 117469 |
-| review | 279 KB | 71457 |
-| plan | 244 KB | 62407 |
-| study | 597 KB | 152826 |
-| all | 236 KB | 60490 |
+| make | 467 KB | 119425 |
+| review | 287 KB | 73468 |
+| plan | 252 KB | 64385 |
+| study | 605 KB | 154804 |
+| all | 244 KB | 62468 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,10 +102,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 378409 | 94602 |
+| stable door prefix (cached) | 386293 | 96573 |
 | pack list after it | 462 | 116 |
 
-By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.4 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

@@ -29,14 +29,18 @@ const noneAsked = async () => {
 };
 const usage = (why) => { console.error(why); process.exit(2); };
 
-if (!['status', 'next', 'redraw', ...ACTS].includes(verb)) usage(`unknown: ${verb}`);
+if (!['status', 'next', 'redraw', ...ACTS].includes(verb)) {
+  usage(`unknown: ${verb}`);
+}
 if (verb === 'next' && !process.argv.includes('--spend')) {
   usage('next makes paid calls: add --spend');
 }
 // the model is named by the environment, as on the host
 const model = process.env.MARKETING_SOCIAL_MODEL;
 if (verb === 'next' && !model) usage('set MARKETING_SOCIAL_MODEL');
-if ([...ACTS, 'redraw'].includes(verb) && !piece) usage(`${verb} needs a piece, as p1`);
+if ([...ACTS, 'redraw'].includes(verb) && !piece) {
+  usage(`${verb} needs a piece, as p1`);
+}
 const text = verb === 'script-edit' && extra
   ? fs.readFileSync(extra, 'utf8') : extra;
 if (['comment', 'script-edit'].includes(verb) && !text) {

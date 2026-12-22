@@ -23,7 +23,7 @@ measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 68 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 70 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -31,9 +31,9 @@ Ingest journal: 68 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 225 KB |
-| craft | 907 | 6035 KB |
-| taste | 140 | 387 KB |
+| rules | 29 | 233 KB |
+| craft | 905 | 6022 KB |
+| taste | 141 | 392 KB |
 | studies | 2257 | 10995 KB |
 | review-bar | 208 | 1177 KB |
 | order-steps | 34 | 217 KB |
@@ -58,7 +58,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 42 rule and order-step files
+The door: every call of the service carries 43 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 133 cards of 88 owner rules (12070 characters) bind this service;
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 323 KB | 82570 |
-| review | 237 KB | 60720 |
-| plan | 197 KB | 50347 |
-| study | 487 KB | 124592 |
-| all | 192 KB | 49221 |
+| make | 330 KB | 84526 |
+| review | 245 KB | 62731 |
+| plan | 204 KB | 52325 |
+| study | 494 KB | 126570 |
+| all | 200 KB | 51199 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 356619 | 89155 |
+| stable door prefix (cached) | 364503 | 91126 |
 | pack list after it | 462 | 116 |
 
-By size, 92.8 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.0 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

@@ -1966,3 +1966,13 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   the work you do.", the Arabic changed the same way. A client's change to words
   already approved is filed on the order and read everywhere those words stand;
   the approved design is kept.
+- 4zd: a piece speaks to the person who buys. Every order files who buys, what
+  they use today, what that costs them and what is different here; no writer
+  starts without it; the piece must make that buyer see the difference, and a
+  reader in the buyer's place checks it before a picture is paid for. Nothing
+  says the customer app is on an app store until he says it is.
+- 4ze: every client is asked in plain words who buys from them, what those
+  buyers use today and why they are different; the writer also does its own
+  research of the buyer and the market before writing; the work shows the client
+  is stronger, in a way that catches that buyer, and is never a list of
+  features.
