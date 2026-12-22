@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2763,
-   "bytes": 14695430
+   "bytes": 14695536
   },
   "logo-and-identity/studies": {
    "files": 2257,
-   "bytes": 11259071
+   "bytes": 11259123
   },
   "social-content/studies": {
    "files": 2527,
-   "bytes": 12935395
+   "bytes": 12935501
   },
   "social-campaigns/studies": {
    "files": 2694,
-   "bytes": 13861989
+   "bytes": 13862095
   },
   "website/order-steps": {
    "files": 61,
@@ -665,11 +665,11 @@
   },
   "website/craft": {
    "files": 1734,
-   "bytes": 11301819
+   "bytes": 11301953
   },
   "logo-and-identity/craft": {
    "files": 906,
-   "bytes": 6166427
+   "bytes": 6166507
   },
   "seo-geo/craft": {
    "files": 951,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5538209
+   "bytes": 5538315
   },
   "seo-geo/studies": {
    "files": 832,
-   "bytes": 4577799
+   "bytes": 4577851
   },
   "social-content/rules": {
    "files": 30,
@@ -20414,9 +20414,9 @@
      "zahra-concept-cards.md": [
       "Concept cards (`concept-cards`)",
       "Twelve cards were drafted; the gates dropped th...",
-      "4f2c16c51f5bad61",
+      "27b0a4ac423ff594",
       "studies",
-      879
+      931
      ]
     },
     "frameworks": {
@@ -21256,9 +21256,9 @@
      "concept-cards.md": [
       "Template: concept-cards",
       "The card step of a website order (`LEDGER.md` 4...",
-      "f71d19a199c43113",
+      "a241ca9d3cb43457",
       "craft",
-      1263
+      1343
      ],
      "council-record.md": [
       "Template: council-record",
@@ -26078,9 +26078,9 @@
      "zahra-card-preview.md": [
       "Card previews (`card-preview`)",
       "Both pictures passed the fact reader on the fir...",
-      "d0659b5348e3ec06",
+      "e28d188552229f99",
       "studies",
-      738
+      792
      ],
      "zahra-concept-preview.md": [
       "Concept previews (`concept-preview`)",
@@ -26706,9 +26706,9 @@
      "card-preview.md": [
       "Template: card-preview",
       "The picture step of the card path (`LEDGER.md`...",
-      "35b3446b3ce26bf5",
+      "ef8caa62e499d8be",
       "craft",
-      1126
+      1180
      ],
      "concept-preview.md": [
       "Template: concept-preview",

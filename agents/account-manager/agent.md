@@ -966,7 +966,8 @@ For every task:
   `assessment-social`, `research-dossier`, `competitor-watch`,
   `marketing-strategy`, `roadmap-90d`, `content-pillars`, `measurement-plan`,
   `brand-guidelines`, `creative-direction`, `content-calendar`, `trend-watch`,
-  `community-rules`, `performance-dashboard`, `client-report`, `service-plan`.
+  `community-rules`, `concept-cards`, `performance-dashboard`, `client-report`,
+  `service-plan`.
 - You approve: none.
 
 ### Stages you work in
@@ -1116,6 +1117,8 @@ Not in the product, so never request them: `routine-client-updates`,
 - `trend-watch` (you sign): maker `trend-analyst`; signer `account-manager`;
   signer's manager `managing-director`
 - `community-rules` (you sign): maker `community-manager`; signer
+  `account-manager`; signer's manager `managing-director`
+- `concept-cards` (you sign): maker `creative-director`; signer
   `account-manager`; signer's manager `managing-director`
 - `performance-dashboard` (you sign): maker `marketing-analyst`; signer
   `account-manager`; signer's manager `managing-director`

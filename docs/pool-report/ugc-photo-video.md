@@ -6,22 +6,20 @@ measured.
 
 ## What was upgraded (from git)
 
-30 commits touched the pool's map, scope, cards or door in the last day:
+38 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the joins
+- Fix review faults in seat records, ambition gate and judge retries
+- LEDGER 4yt: the model-call trace check stays
+- Order mubinflow-ae-site: the approved concept is filed
+- ar-viewer: the build unpacks Draco and meshopt models
+- Move Sonnet and Opus seats to 5.6 (4yr)
+- Merge the expansion review; record 4ys; list the new card files
+- LEDGER 4yr: the app's agents move to 5.6; regenerate after the merges
 - LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
+- LEDGER 4yp: new sub-sessions on Sonnet 5.6 (owner), held by a test
 - LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
 - HANDOVER to current state (archive the day's log); close survey gap via
   ingest; register regenerated; LEDGER 4yn: client timeline (owner)
-- Owner's one-step lift of 4ua for the brief v9 review (4ym)
-- LEDGER 4ym: one-step owner lift of 4ua for the brief v9 review
-- LEDGER 4yl: owner signs brief v9 ("appoved")
-- LEDGER 4yk: rivals for outlook only; horizonx is our website service's rival
-  (owner)
-- LEDGER 4yj: rivals are the biggest companies worldwide in the same service;
-  weak sites dropped (owner)
-- LEDGER 4yi: internal size ceilings monitor, not stop (owner)
-- LEDGER 4yh: previews by Nano Banana, facts checked by a reader (owner)
-- LEDGER 4yg: card concept path approved; brief W-CARDS-1 (stage 1)
-- LEDGER 4yf: no fictional-client benchmark; our site first (owner)
 
 Ingest journal: 116 ingests on 2026-12-20, 2026-12-21.
 
@@ -34,7 +32,7 @@ Ingest journal: 116 ingests on 2026-12-20, 2026-12-21.
 | rules | 26 | 190 KB |
 | craft | 1502 | 9954 KB |
 | taste | 40 | 125 KB |
-| studies | 988 | 5408 KB |
+| studies | 988 | 5409 KB |
 | review-bar | 226 | 1250 KB |
 | order-steps | 36 | 238 KB |
 

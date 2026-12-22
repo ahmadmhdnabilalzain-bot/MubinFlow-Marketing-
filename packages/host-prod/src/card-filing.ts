@@ -5,7 +5,8 @@
 // loses nothing and files nothing twice.
 import fs from "node:fs";
 import path from "node:path";
-import { MarketingStoredDocument } from "@payroll/contract";
+import { MARKETING_ARTIFACTS, MarketingStoredDocument }
+  from "@payroll/contract";
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 
@@ -54,9 +55,27 @@ async function withPictures(h: ProdHost, client: string, docs: string,
 function envelope(name: Name, client: string, date: string) {
   const d = DOCS[name];
   return { artifact: name, client, version: 1, date, author: d.author,
-    status: "signed-off", builtFrom: [{ artifact: d.from, version: 1 }],
+    status: "in-review", builtFrom: [{ artifact: d.from, version: 1 }],
     reviews: [], openItems: [],
     handOff: d.to.map((to) => ({ to, next: "takes the record on" })) };
+}
+
+/** Cards are settled by the client's own pick (LEDGER 4yg): the pick
+ * itself files each record's sign-off under the catalogue's signer. */
+async function signPicked(h: ProdHost, client: string, job: string) {
+  const l = await h.ports.store.list(client, "document", (d) =>
+    d.jobNumber === job && d.envelope.status === "in-review"
+    && d.envelope.artifact in DOCS);
+  if (!l.ok) throw new Error(`card records: ${l.message}`);
+  for (const { record, version } of l.records) {
+    const signer = MARKETING_ARTIFACTS.find((a) =>
+      a.id === record.envelope.artifact)!.signOff!;
+    const envelope = { ...record.envelope, status: "signed-off" as const,
+      signOff: { by: signer, date: h.time.iso().slice(0, 10) } };
+    const put = await h.ports.store.replace(client, "document",
+      { ...record, envelope }, version);
+    if (!put.ok) throw new Error(`card sign-off: ${put.message}`);
+  }
 }
 
 /** The first faults of a refused record, by field. */
@@ -89,4 +108,7 @@ export async function fileCardDocs(h: ProdHost, client: string,
   for (const name of await missing(h, client, job, orderFile)) {
     await fileOne(h, client, job, docs, name);
   }
+  const pick = readJson(orderFile)["ownerPick"] as
+    { card?: string } | undefined;
+  if (pick?.card) await signPicked(h, client, job);
 }

@@ -66,6 +66,24 @@ describe("card records in the store", () => {
     expect(read.ok && read.bytes[0]).toBe(0x89);
   });
 
+  it("waits for the client's pick to sign each off", async () => {
+    const h = await held();
+    const file = orderDir(["concept-cards", "card-preview"]);
+    const signs = async () => (await documents(h)).map((d) =>
+      `${d.envelope.artifact} ${d.envelope.status} ${
+        d.envelope.signOff?.by ?? "-"}`).sort();
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    expect(await signs()).toEqual(["card-preview in-review -",
+      "concept-cards in-review -"]);
+    fs.writeFileSync(file, JSON.stringify({ signed: ["concept-cards",
+      "card-preview"], ownerPick: { card: "card-s-1" } }));
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    expect(await signs()).toEqual([
+      "card-preview signed-off creative-director",
+      "concept-cards signed-off account-manager"]);
+  });
+
   it("says which field of a record the store refuses", async () => {
     const h = await held();
     const file = orderDir(["concept-cards"]);

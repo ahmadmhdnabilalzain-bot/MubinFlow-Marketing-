@@ -25,7 +25,7 @@
       "artifacts": [
         "website-concept", "website-concept-pictures", "website-visuals",
         "website-design", "website-motion", "design-deliverable",
-        "production-plan", "generation-plan", "rough-cut",
+        "production-plan", "generation-plan", "rough-cut", "card-preview",
         "video-deliverable", "video-brief", "logo-brief", "logo-routes",
         "business-kit", "assessment-design"
       ]
@@ -81,7 +81,8 @@
       "artifacts": [
         "client-brief", "access-checklist", "onboarding-pack",
         "assessment-social", "content-calendar", "community-rules",
-        "performance-dashboard", "client-report", "service-plan"
+        "performance-dashboard", "client-report", "service-plan",
+        "concept-cards"
       ]
     },
     "build-qa": {
@@ -151,6 +152,6 @@
         "publishing-log", "engagement-log", "optimisation-plan",
         "performance-report", "social-report", "client-update",
         "escalation", "agency-scorecard", "service-update",
-        "meeting-notes", "concept-cards", "card-preview"
+        "meeting-notes"
       ]
 }

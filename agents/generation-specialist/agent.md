@@ -874,7 +874,7 @@ For every task:
 - `card-preview`: Card previews: the first screen of each shown card
   - stage production; cadence once
   - reviewed by: none
-  - signed off by: none
+  - signed off by: `creative-director`
   - client approval: none
   - needs first: `concept-cards` (signed-off)
   - hands off to: `creative-director`, `account-manager` (one Hand-off row for

@@ -1,6 +1,6 @@
 // The card path's written record (LEDGER 4yg, 4yn), filed as a job
 // document: `concept-cards`, the written cards and which are shown. The
-// pictures are `card-preview`. The code gates are their sign-off. Costs,
+// pictures are `card-preview`. The client's pick signs them off. Costs,
 // faults and seats stay internal: a client page takes the card's words
 // and picture only.
 import { z } from "zod";
