@@ -5,8 +5,8 @@ import { defineComponent } from '../../component';
 import type { Ctx, StudioNode } from '../../node';
 import { p, type TextValue } from '../../props';
 import {
-  LOOK_PROPS, box, clamp01, framesOf, layer, line, lines, muted, readable, shadow,
-  shown, spring, wide, type Look,
+  LOOK_PROPS, box, clamp01, framesOf, layer, line, lines, muted, readable,
+  shadow, shown, spring, wide, type Look,
 } from './kit';
 import { PHONE, RAISED, shell } from './phone';
 import { STATION_PROPS, glide, station, type Station } from './world';

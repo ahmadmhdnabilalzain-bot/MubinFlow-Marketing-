@@ -4,7 +4,8 @@ import { defineComponent } from '../../component';
 import type { Ctx, StudioNode } from '../../node';
 import { p, type TextValue } from '../../props';
 import {
-  GRID, LOOK_PROPS, alpha, box, framesOf, hair, layer, line, lines, muted, room, shadow, shown, sit, spring, surface, type Look,
+  GRID, LOOK_PROPS, alpha, box, framesOf, hair, layer, line, lines, muted,
+  room, shadow, shown, sit, spring, surface, type Look,
 } from './kit';
 import { STATION_PROPS, station, type Station } from './world';
 

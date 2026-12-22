@@ -92,9 +92,10 @@ export function shownLines(b) {
     record: () => [s.title, ...(s.rows ?? []).map((r) =>
       `${r.label}: ${r.value}`), isArabic(s.title) ? '' : 'Example'],
     pile: () => [s.query, ...(s.items ?? [])],
-    systems: () => (s.one ? [s.one.name, ...(s.one.rows ?? []).map((r) =>
-      `${r.label}: ${r.value}`)] : (s.systems ?? []).map((x) =>
-      `${x.name}: ${x.note}`)),
+    // the separate ones are seen before they fly together: both are read
+    systems: () => [...(s.systems ?? []).map((x) => `${x.name}: ${x.note}`),
+      ...(s.one ? [s.one.name, ...(s.one.rows ?? []).map((r) =>
+        `${r.label}: ${r.value}`)] : [])],
     app: () => [s.title, ...(s.items ?? [])],
     clock: () => [s.time, s.day],
     end: () => [END_MARK, s.line, s.action],

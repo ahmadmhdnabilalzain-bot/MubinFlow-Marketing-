@@ -40,6 +40,7 @@ export const STORY = 'For the motion piece: kind "reel" with `motion` = '
   + 'product truly does by the brief\'s facts: every step it is shown '
   + 'doing is one the facts name. Every answer is true by the film\'s '
   + 'own dates. The piece\'s `picture` is the one place the whole film '
-  + 'happens in, with the person the story is about, room above them. Few words everywhere: all '
+  + 'happens in, with the person the story is about, room above them. '
+  + 'Few words everywhere: all '
   + 'of it is read without sound; keep the whole film\'s on-screen words '
   + 'under 60.';

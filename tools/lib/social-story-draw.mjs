@@ -56,3 +56,5 @@ const DRAW = {
 /** { component, props, layer?, still? } for a beat, or null for words. */
 export const drawn = (show, pace, k) =>
   DRAW[show.kind]?.(show, pace, k) ?? null;
+
+export const DRAWN_KINDS = Object.keys(DRAW);

@@ -53,6 +53,8 @@ const KINDS = {
   clock: (s) => bad(!CLOCK.test(s.time ?? ''), 'clock: `time` as 17:40'),
 };
 
+export const SHOW_KINDS = Object.keys(KINDS);
+
 export function drawnFaults(show, n) {
   const check = KINDS[show?.kind];
   if (!check) return [`beat ${n}: show.kind is one of ${

@@ -41,7 +41,8 @@ function button(ctx: Ctx, pr: Props): StudioNode[] {
   const beat = 1 + 0.014 * Math.sin(ctx.frame / 7);
   return [layer(ctx, 'action', [box('pill', x, y, w, h, {
     background: pr.accent, borderRadius: 60, boxShadow: shadow }),
-  ...rows.map((r, i) => line(ctx, `a${i}`, r, x + 45, y + (h - rows.length * 70) / 2 + i * 70,
+  ...rows.map((r, i) => line(ctx, `a${i}`, r, x + 45,
+    y + (h - rows.length * 70) / 2 + i * 70,
     w - 90, { lang, size: 56, color: on, align: 'centre' }))],
   { opacity: shown(ctx.frame, 24), transformOrigin: `540px ${y + h / 2}px`,
     transform: `translate(0px, ${(1 - k) * 80}px) scale(${beat})` })];
