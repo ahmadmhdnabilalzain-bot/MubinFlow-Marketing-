@@ -18,9 +18,8 @@ import { revisedPage, revisedRow } from './site-return-page.mjs';
 import { LINES_OF, revisedLines } from './site-return-lines.mjs';
 import { withRulePoints } from './site-return-faults.mjs';
 
-/** The parts a point may be routed to: only what is rewritten here. A
- * legal page's text is the client's own, changed only by a proposal, and
- * the claims list is made by code, so neither is a part. */
+/** The parts a writer rewrites here. The parts that code makes (the claims
+ * list, the legal proposals) are added by the router (CODE_MADE). */
 const partsOf = (body) => [
   ...body.pages.filter((p) => !LEGAL.test(p.heading)).map((p) => p.path),
   ...Object.keys(LINES_OF).filter((k) => body[k])];
@@ -110,7 +109,7 @@ export async function returnedCopy(order, given, before, seats) {
     ...(changes.length ? { legalChanges: changes } : {}) });
   const document = framed(order, f,
     await reglossedBody(ctx, f, body, fixed, version), changes,
-    [...unplaced, ...ignored(points, of, body, revised)]
+    [...unplaced, ...ignored(points, of, body, fixed)]
       .map((u) => `Not changed for ${u.id}: ${u.why}`.slice(0, 300)));
   return { document };
 }
