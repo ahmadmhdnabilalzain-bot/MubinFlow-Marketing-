@@ -7,7 +7,7 @@ export type StyleValue = string | number;
 /** SVG elements, built in the SVG namespace by the page. */
 export const SVG_TAGS = ['svg', 'g', 'path', 'rect', 'circle', 'line',
   'defs', 'linearGradient', 'radialGradient', 'stop', 'mask',
-  'clipPath'] as const;
+  'clipPath', 'text', 'image'] as const;
 export type SvgTag = typeof SVG_TAGS[number];
 
 export interface Grade {

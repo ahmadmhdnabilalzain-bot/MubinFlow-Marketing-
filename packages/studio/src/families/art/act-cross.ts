@@ -1,0 +1,75 @@
+// Act 4, the payoff: the question crosses the one form in one straight
+// line and comes out as an answer in the client's own app.
+import { app } from './app';
+import { bubble } from './carrier';
+import { character, eyes } from './cast';
+import { accel, inOut, lerp, pose, ramp, shake, type Pt } from './geom';
+import { shape } from './items';
+import { piece } from './lock';
+import { headline, nameOf, setLines } from './typeact';
+import { LOCK_HALF, castOf, centreOfLock, type Ctx, type Out }
+  from './stage';
+import type { Key } from './camera';
+
+/** Where the app stands: one room further along. */
+export const APP_X = 1900;
+export const APP_Y = 1330;
+/** The question enters, reaches the form and leaves it, on beats. */
+export const IN_AT = 8;
+export const OUT_AT = 30;
+
+export const crossKeys = (from: number): Key[] => [
+  { f: from + 10, d: 10, x: 540, y: 960, z: 1.04 },
+  { f: from + 48, d: 26, x: APP_X, y: 960, z: 1 }];
+
+function form(c: Ctx) {
+  const who = castOf(c);
+  const hit = shake(c.g, (IN_AT + OUT_AT) / 2, 0.8, 7);
+  return who.flatMap(({ m, name, h }, i) => {
+    const p = piece(c.d.lock, m, i, who.length, h.r, centreOfLock,
+      LOCK_HALF, 1);
+    return character(`c${i}`, m, name, { x: p.x, y: p.y, r: h.r * 1.1,
+      turned: 0, away: h.away, gaze: [0, 0], eyes: false,
+      squash: 1 + 0.05 * hit, rot: 0 }, c.f, c.d.ground, i, p.outline);
+  });
+}
+
+/** The one straight line, drawn behind the question as it goes. */
+function line(c: Ctx, x: number) {
+  const y = centreOfLock[1];
+  if (c.g < IN_AT) return [];
+  const end = Math.min(x, APP_X - 390);
+  return [shape('straight', 'decor', [[-200, y - 24], [end, y - 24],
+    [end, y + 24], [-200, y + 24]], { fill: c.d.accent })];
+}
+
+function question(c: Ctx) {
+  const x = c.g < OUT_AT ? lerp(-420, 540, accel(c.g, IN_AT, OUT_AT - IN_AT))
+    : lerp(540, APP_X - 420, inOut(c.g, OUT_AT, 20));
+  const y = centreOfLock[1];
+  const inside = Math.abs(x - 540) < 300;
+  const flat = ramp(c.g, OUT_AT + 20, 8);
+  if (c.g < IN_AT || flat >= 1) return { x, items: [] };
+  const answered = x > 540 + 260;
+  return { x, items: bubble('q', answered ? c.s.cross.steps.at(-1) ?? ''
+    : c.s.carry.message, answered ? c.s.cross.title : c.s.carry.who,
+  c.d.display, answered ? c.d.paper : c.d.accent, c.d.ground,
+  pose(x, y, 0, (inside ? 0.62 : 0.85) * (1 - flat), 0.85 * (1 - flat))) };
+}
+
+export function cross(c: Ctx): Out {
+  const q = question(c);
+  const look: Pt = [q.x < 540 ? -1 : 1, 0];
+  const face = c.d.eyes ? eyes('one', pose(centreOfLock[0],
+    centreOfLock[1] + 130), 300, { turned: 0, away: 1, gaze: look },
+  c.d.ground, c.f, 3) : [];
+  const k = { paper: c.d.paper, ink: c.d.ground, accent: c.d.accent,
+    face: c.d.display };
+  return { world: [...line(c, q.x), ...form(c), ...face, ...q.items,
+    ...(c.g > 20 ? app(k, c.s.cross.title, c.s.cross.steps, APP_X, APP_Y,
+      c.g, 50) : [])], screen: [
+    ...headline('h-cross', setLines(c.s.cross.line, c.d.display), c.g,
+      { at: 36, out: c.len - 7, face: c.d.display, ink: c.d.paper,
+        accent: c.d.accent }),
+    ...(c.g < 20 ? nameOf(c, 1 - ramp(c.g, 10, 10), 1) : [])] };
+}

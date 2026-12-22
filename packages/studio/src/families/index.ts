@@ -23,10 +23,11 @@ import { family as diagram } from './diagram';
 import { family as trackPin } from './track-pin';
 import { family as made } from './made';
 import { family as story } from './story';
+import { family as art } from './art';
 
 export const FAMILIES: readonly Family[] = [
   typeInMotion, joins, camera, picture, finish, graphics, brand,
   recipes, writeOn, pathMorph, dataRace, textWarp,
   stylise, geo, particles, joinsFx, puppet, physics2d, diagram,
-  trackPin, made, story,
+  trackPin, made, story, art,
 ];
