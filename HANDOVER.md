@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T19:05Z (lead)
+Updated: 2026-12-22T19:35Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zh).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zj).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,8 +25,15 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 19:05Z)
+## Current state (22 December, 19:35Z)
 
+- 4zi, 4zj: people in our pictures look fake to the owner; his bar is a
+  short video he sent. Cause: no code read the pool's picture guides, and
+  our fixed words asked for "clean" pictures of an "AI character".
+  claude/w-real-people (worktree wt-real) mends it, compares Nano Banana
+  3 with Muse Image 2 (the owner picks) and makes one Muse film test. No
+  picture of a person is paid for elsewhere until it is joined.
+- w-blocks is joined (df525b674).
 - Joined since: w-site-frame, w-join-5, w-limits-3. A join left a name
   nobody defines in the design step; mended, and `npm run defined` finds
   such names in every tool from now on.
@@ -35,7 +42,7 @@ Rule 4uw: push this file at least every 30 minutes while work runs.
   captures; About's cards). Then: join, free rebuild, every page looked
   at, an independent look, and only then the owner is told.
 - Also running: claude/w-no-operator (no stopped order waits for a person
-  who is not there), w-blocks (reporting), w-host-2, w-approve-form.
+  who is not there), w-host-2, w-approve-form.
 - The owner refused the first carousel: it was not written for the buyer.
   4zd to 4zh hold his positioning (sell complete systems per sector,
   never modules; Marketing is one manager with our app in place of a
@@ -46,7 +53,7 @@ Rule 4uw: push this file at least every 30 minutes while work runs.
   lines are filed for the site: less paperwork, and one manager.
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4zh.
+LEDGER 4xy to 4zj.
 
 - Own site (order mubinflow-ae-site): the whole-site build passed every
   gate of the flow at 16:50Z (jobs/mubinflow-ae-site/build). Nothing
@@ -69,8 +76,8 @@ LEDGER 4xy to 4zh.
   Brokers: carousel, motion graphics, cinematic; English only (4yz).
   4zb: a photographed scene is wanted; every piece carries a scenario
   and a hook, never app screenshots alone, never an object that only
-  stands for something. Carousel p1 (a client's call after a crash) was
-  shown to the owner at 15:20Z and waits for approve or comment:
+  stands for something. Carousel p1 is
+  being written afresh for the buyer (4zd); approve later with
   `node --import tsx tools/social-order-run.mjs approve p1`. `redraw p1`
   draws it again free. p2 (motion) was one line on one template:
   claude/w-motion-story makes it a story of several beats; its script
