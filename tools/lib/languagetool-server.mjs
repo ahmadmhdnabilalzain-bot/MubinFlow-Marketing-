@@ -3,6 +3,7 @@
 // default without --public) with a memory limit. `ready` is true once it
 // answers.
 import { spawn } from 'node:child_process';
+import { gatedFetch } from './usage.mjs';
 
 export const LT_PORT = 8081;
 export const LT_VERSION = '6.6'; // as tools/arabic-tools-setup.sh pins it
@@ -14,7 +15,7 @@ export const javaArgs = ({ dir, port = LT_PORT, heapMb = 768 }) => [
 
 export async function languageToolAnswers(port = LT_PORT) {
   try {
-    const res = await fetch(`http://127.0.0.1:${port}/v2/check`, {
+    const res = await gatedFetch(`http://127.0.0.1:${port}/v2/check`, {
       method: 'POST', body: new URLSearchParams({ language: 'ar',
         text: 'ا' }), signal: AbortSignal.timeout(5000) });
     return res.ok;
