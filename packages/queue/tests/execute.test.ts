@@ -133,4 +133,17 @@ describe("the payment gate", () => {
     expect((await getUnit(db, "u1"))!.state).toBe("done");
     expect(asked).toBe(0);
   });
+
+  it("says once that a unit stopped, after its last try", async () => {
+    const { db, now, o } = await rig(() => ({ ok: false, retryable: true,
+      cause: "no scope stored" }));
+    await setLimits(db, lim(100_000));
+    const said: string[] = [];
+    const all = { ...o, onStopped: async (u: { id: string },
+      cause: string) => { said.push(`${u.id} ${cause}`); } };
+    await add(db, now, "u1");
+    for (let i = 0; i < 6; i++) { await workRound(all); now.add(3600e3); }
+    expect((await getUnit(db, "u1"))!.state).toBe("failed");
+    expect(said).toEqual(["u1 no scope stored"]);
+  });
 });

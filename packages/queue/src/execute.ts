@@ -42,6 +42,8 @@ export type ExecDeps = {
   /** Asked before any unit that spends; unpaid holds it with the
    * reason. Unset: every unit runs (tests of other things). */
   maySpend?: (u: Unit) => Promise<SpendAnswer>;
+  /** Told when a unit fails for good, with the cause, to alert. */
+  onStopped?: (u: Unit, cause: string) => Promise<void>;
   db: SqlRunner; now: Clock; handlers: Record<string, Handler>;
   settings?: QueueSettings; budgetFallback?: number;
   /** Starts a heartbeat for a unit; returns the way to stop it. */
@@ -145,8 +147,10 @@ Promise<Executed> {
   const ok = await fail(d.db, d.now, u, out.cause, out.retryable ?? false,
     s);
   if (!ok) return "lost";
-  return out.retryable && u.attempts <= s.retryMs.length ? "retry"
-    : "failed";
+  if (out.retryable && u.attempts <= s.retryMs.length) return "retry";
+  // an alert that cannot be filed never undoes the unit's end
+  await d.onStopped?.(u, out.cause).catch(() => undefined);
+  return "failed";
 }
 
 /** A heartbeat on the real clock, a third of a lease apart. */

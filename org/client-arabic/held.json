@@ -330,6 +330,11 @@
     "Your order is waiting on our side, so work on this step is ",
     "not under way yet. Our team is on it and you do not need to ",
     "do anything. We will tell you when work starts."
+   ],
+   "looking-into-it": [
+    "Something on our side is holding your work. Our team is on it ",
+    "and you do not need to do anything. We will tell you when it ",
+    "carries on."
    ]
   },
   "delay": {

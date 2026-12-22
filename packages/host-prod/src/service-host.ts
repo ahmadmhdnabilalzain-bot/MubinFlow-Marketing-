@@ -16,6 +16,7 @@ import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
+import { walkBlocked } from "./stopped";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -35,7 +36,8 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       if (!first.ok) return first;
       const open = await opened(h, r.client);
       if (!open.ok) return open;
-      const wait = await budgetWait(h, r.client, h.time.ms());
+      const wait = await budgetWait(h, r.client, h.time.ms())
+        ?? await walkBlocked(h, r.client, r.period);
       if (wait) return { ok: false, message: wait };
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
