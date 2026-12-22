@@ -11,9 +11,20 @@ import { spawnSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..', '..');
 const top = fs.mkdtempSync(path.join(os.tmpdir(), 'w-site-docs-'));
 const dir = path.join(top, 'order');
-// PROOF_ORDER: a copy that already holds filed legal texts
-fs.cpSync(process.env.PROOF_ORDER
-  ?? path.join(root, 'jobs', 'mubinflow-ae-site'), dir, { recursive: true });
+// the order as it stood before any of these documents was filed for
+// real, so the run builds all four; PROOF_ORDER names another copy
+const PIN = '246f9a47a';
+const pinned = () => {
+  const tar = path.join(top, 'order.tar');
+  const run = (cmd, args) => {
+    const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(r.stderr);
+  };
+  run('git', ['archive', '-o', tar, PIN, 'jobs/mubinflow-ae-site']);
+  run('tar', ['-xf', tar, '-C', top]);
+  return path.join(top, 'jobs', 'mubinflow-ae-site');
+};
+fs.cpSync(process.env.PROOF_ORDER ?? pinned(), dir, { recursive: true });
 const jobs = path.join(top, 'jobs');
 fs.mkdirSync(path.join(jobs, 'internal', 'INT-mubinflow-ae-site'),
   { recursive: true });

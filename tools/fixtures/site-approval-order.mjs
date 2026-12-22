@@ -13,7 +13,7 @@ import { SIGNER } from '../lib/site-doc-frame.mjs';
 const AR = 'حدّثنا عن نشاطك التجاري';
 const words = (w, n) => Array(n).fill(w).join(' ');
 const page = (h1, block) => `# ${h1}\n\n${block}\n\n## ${h1} part`
-  + `\n\n${block}`;
+  + `\n\n${block}\n\n## ${h1} next\n\n${block}`;
 const EN = `Cakes made for your event. ${words('cake', 42)}`;
 const FACTS = { client: 'Demo Bakery', sector: 'food-drink',
   pages: ['Home', 'Contact'], live: ['Demo Box'], notLive: [],
@@ -51,7 +51,7 @@ export async function approvalOrder(client = 'demo-bakery') {
     intake: { kind: 'chat', file: intake } };
   const ctx = { cacheDir: path.join(home, 'cache'), seat,
     pageGate: async (lines) => ({ approved: true, lines }) };
-  const built = [websiteBrief(order, FACTS),
+  const built = [await websiteBrief(order, FACTS),
     await arabicSheet(order, FACTS, ctx),
     await websiteCopy(order, FACTS, ctx)];
   const w = await openMakeHost(file, order);

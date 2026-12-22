@@ -151,8 +151,9 @@ export const HINTS = {
     + 'atlas made from the brand font; props.text must equal '
     + 'them (at most 120 letters); props.font is an optional '
     + '.ttf or .otf of the order; give the mount a height',
-  'ar-viewer': 'props.src is a plain .glb of the order (no Draco, '
-    + 'meshopt or KTX2), props.poster a picture; it adds about '
+  'ar-viewer': 'props.src is a .glb of the order (Draco and meshopt '
+    + 'are unpacked by the build; KTX2 textures are refused), '
+    + 'props.poster a picture; it adds about '
     + '200 KB gzip, so place few other 3D blocks. The mount\'s '
     + 'words must not speak of AR: its button shows only where '
     + 'the device has AR',

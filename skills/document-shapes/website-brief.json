@@ -696,7 +696,15 @@
           "name": {"type": "string", "minLength": 1, "maxLength": 80},
           "purpose": {"type": "string", "minLength": 1, "maxLength": 300},
           "action": {"type": "string", "minLength": 1, "maxLength": 200},
-          "priority": {"type": "string", "enum": ["must", "should", "later"]}
+          "priority": {"type": "string", "enum": ["must", "should", "later"]},
+          "sections": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 300}
+          },
+          "screens": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 300}
+          }
         },
         "required": ["name", "purpose", "action", "priority"],
         "additionalProperties": false

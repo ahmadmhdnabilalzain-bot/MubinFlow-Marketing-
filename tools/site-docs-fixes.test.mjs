@@ -43,7 +43,7 @@ test('b: a legal page with no client text is not written', async () => {
   assert.match(document.envelope.openItems.map((o) => o.item).join(),
     /Privacy.*your own text/);
   assert.ok(!ctx.calls.some((c) => c.includes('privacy')));
-  const brief = websiteBrief(ORDER, LEGAL_FACTS).document;
+  const brief = (await websiteBrief(ORDER, LEGAL_FACTS)).document;
   assert.equal(brief.body.pages[1].priority, 'later');
 });
 
@@ -62,7 +62,7 @@ test('b: the client\'s own legal text is carried word for word',
     const long = structuredClone(document);
     long.body.pages[0].english = 'word '.repeat(600);
     assert.throws(() => valid('website-copy', long), /at most 2000/);
-    assert.equal(websiteBrief(ORDER, facts).document.body.pages[1]
+    assert.equal((await websiteBrief(ORDER, facts)).document.body.pages[1]
       .priority, 'must');
   });
 
@@ -113,12 +113,13 @@ test('e: the audience is today\'s brief, amendments applied', async () => {
   assert.equal(old.need, 'For small firms.');
 });
 
-test('f: a launch date only when given as the date', () => {
-  const dateOf = (launch) => websiteBrief(ORDER, { ...FACTS, launch })
+test('f: a launch date only when given as the date', async () => {
+  const dateOf = async (launch) =>
+    (await websiteBrief(ORDER, { ...FACTS, launch }))
     .document.body.launchAndApproval.launchDate;
-  assert.equal(dateOf('2027-02-01'), '2027-02-01');
-  assert.equal(dateOf('Launch on 2027-02-01.'), '2027-02-01');
-  assert.match(dateOf('Not before 2027-02-01').notGiven,
+  assert.equal((await dateOf('2027-02-01')), '2027-02-01');
+  assert.equal((await dateOf('Launch on 2027-02-01.')), '2027-02-01');
+  assert.match((await dateOf('Not before 2027-02-01')).notGiven,
     /Not before 2027-02-01/);
-  assert.match(dateOf('No fixed date').notGiven, /No fixed date/);
+  assert.match((await dateOf('No fixed date')).notGiven, /No fixed date/);
 });

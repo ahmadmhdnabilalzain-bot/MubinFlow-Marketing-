@@ -1,11 +1,103 @@
 filed: 2026-12-21
 live re-run for gap-web-reach (free, no paid call)
-$ (.) node --import tsx tools/live/web-b-reach/order.mjs /tmp/claude-0/s/59260
-5004856/scratchpad/out/r3 && node --import tsx tools/live/web-b-reach/prove.mj
-s /tmp/claude-0/s/592605004856/scratchpad/out/r3 /tmp/claude-0/s/592605004856/
-scratchpad/out/r3o
-exit 0
-
+$ node --import tsx tools/live/web-b-reach/order.mjs <out> && prove.mjs
+{"build":"/tmp/claude-0/s/592605004856/scratchpad/out/r3","blocks":["msdf-text","ar-viewer","audio-bed"],"runtimeGzip":288964,"hash":"sha256-yCufrukV5Ig9vs5fceQxhOoH8v/exHn8An1lKhMgK90=","files":["bot
+{
+ "normal": {
+  "states": {
+   "msdf-text#0": {
+    "state": "mounted",
+    "why": ""
+   },
+   "msdf-text#1": {
+    "state": "mounted",
+    "why": ""
+   },
+   "ar-viewer#2": {
+    "state": "mounted",
+    "why": ""
+   },
+   "audio-bed#3": {
+    "state": "mounted",
+    "why": ""
+   }
+  },
+  "msdf": [
+   {
+    "text": "Marsa Roasters 2026",
+    "canvases": 1,
+    "hostBox": [
+     720,
+     150
+    ],
+    "inkPixels": 6615,
+    "domInkPixels": 5041,
+    "columnCorrelation": 0.935,
+    "drawnSpan": 512,
+    "realSpan": 438
+   },
+   {
+    "text": "محمصة مرسى ٢٠٢٦",
+    "canvases": 1,
+    "hostBox": [
+     720,
+     150
+    ],
+    "inkPixels": 3439,
+    "domInkPixels": 2628,
+    "columnCorrelation": 0.901,
+    "drawnSpan": 425,
+    "realSpan": 363
+   }
+  ],
+  "ar": {
+   "form": "full",
+   "element": true,
+   "defined": true,
+   "loaded": true,
+   "canActivateAR": false,
+   "arAttr": null,
+   "button": {
+    "hidden": true,
+    "text": "View in your space"
+   },
+   "note": "Drag to turn the model",
+   "scripts": 1,
+   "scriptSrc": [
+    "mf-runtime.js"
+   ],
+   "foreignRequests": []
+  },
+  "audio": {
+   "before": {
+    "wavRequests": 0,
+    "toggle": {
+     "text": "Sound off",
+     "pressed": "false"
+    },
+    "ctxs": 0
+   },
+   "afterToggle": {
+    "ctxs": 1,
+    "starts": [
+     {
+      "loop": true,
+      "seconds": 4
+     }
+    ],
+    "loops": 1,
+    "ramps": 0,
+    "pressed": "true"
+   },
+   "wavFiles": [
+    "mf-sound-arrive.wav",
+    "mf-sound-bed.wav",
+    "mf-sound-press.wav",
+    "mf-sound-warm.wav"
+   ],
+   "played": 3,
+   "bedLoops": 1,
+   "duckRamps": 9,
    "starts": [
     {
      "loop": true,
@@ -66,3 +158,4 @@ exit 0
   "errors": []
  }
 }
+exit 0

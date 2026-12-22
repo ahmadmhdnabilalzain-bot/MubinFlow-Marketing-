@@ -4,6 +4,8 @@
 // package runner that runs one agent step against both. Nothing here
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
+import { creditsOfIntake } from './maker-credit.mjs';
+import { intakeFile } from './need-sources.mjs';
 import { inScope } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -84,8 +86,20 @@ export async function openMakeHost(file, order) {
   const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
   return { m, e, host, env, store: env.store, client, job, gates,
     clock, tools: m.marketingToolHost(ports, flagger, { stepGates,
-      checkFirst: checkFirstOf(process.env) }),
+      checkFirst: checkFirstOf(process.env),
+      signedCredits: signedCreditsOf(order) }),
     close: () => host.close() };
+}
+
+/** A written (stand-in) brief is not a signed intake: it has no
+ * footer, so no sentence is set aside for it. */
+function signedCreditsOf(order) {
+  try {
+    return creditsOfIntake(intakeFile(order));
+  } catch (e) {
+    if (e instanceof SyntaxError) return [];
+    throw e;
+  }
 }
 
 /** Whether a for-review submit needs a clean `artifact_check` (am-40).
