@@ -108,6 +108,15 @@
  ],
  "exempt": [
   {
+   "dir": "apps/web/src/server",
+   "file": "social-view.ts",
+   "export": "chooseDirection",
+   "why": [
+    "files the client's tap; the order job keeps the three ideas and",
+    "the pick in shown-options (social-direction.ts)"
+   ]
+  },
+  {
    "dir": "tools/lib",
    "file": "visual-flow-args.mjs",
    "export": "optionsOf",

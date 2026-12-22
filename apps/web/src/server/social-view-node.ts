@@ -5,7 +5,9 @@ import path from "node:path";
 import { hostRecords } from "./host-records";
 import { capacityCheck } from "./social-capacity-node";
 import {
-  fileRecords, offerFirstDay, recordSocialAct, setFirstDay, setSplit,
+  confirmFact, fileComment, fileRecords, liveFacts, liveWishes,
+  offerFirstDay, openLessons, readBook, removeLine,
+  recordSocialAct, setFirstDay, setSplit,
   socialPieces,
   type PieceState, type ServiceRecords, type SocialRecord,
 } from "@payroll/marketing-worker-service";
@@ -97,4 +99,35 @@ export async function chooseSplit(client: string, order: string,
   motion: number, cinematic: number) {
   const r = serviceRecords();
   return r ? setSplit(r, client, order, motion, cinematic) : undefined;
+}
+
+/** A change asked for in any service joins the comments the reading
+ * agent reads (4zh); without a records folder there is none to keep. */
+export async function noteComment(client: string, c: { id: string;
+  words: string; at: string; piece: string; order: string;
+  service: string }) {
+  const r = serviceRecords();
+  if (r) await fileComment(r, { client, ...c });
+}
+
+/** What the client's own list shows: live wishes and facts. */
+export async function learntOf(client: string) {
+  const r = serviceRecords();
+  if (!r) return { wishes: [], facts: [] };
+  const book = await readBook(r, client);
+  return { wishes: liveWishes(book), facts: liveFacts(book) };
+}
+
+export async function changeLearnt(client: string, id: string,
+  act: "remove" | "confirm", at: string) {
+  const r = serviceRecords();
+  if (!r) return false;
+  return act === "remove" ? removeLine(r, client, id, at)
+    : confirmFact(r, client, id, at);
+}
+
+/** The app's lessons that still need code, for the operations view. */
+export async function lessonsToMend() {
+  const r = serviceRecords();
+  return r ? openLessons(r) : [];
 }

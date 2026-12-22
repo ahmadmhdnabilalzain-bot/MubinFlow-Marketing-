@@ -40,6 +40,7 @@ export {
 } from "./search-set";
 export { logoEventsOver, recordLogoPayment } from "./logo-events";
 export { socialOrderJobs } from "./social-order";
+export * from "./client-comments";
 export { closeSocialOrder, isSocialClosed } from "./social-order-close";
 export {
   confirmSocialBrief, markSocialPaid, openSocialOrder, recordSocialAct,

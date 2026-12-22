@@ -9,6 +9,7 @@ import { appLine } from "../../lib/app-lines";
 import { withBase } from "../../lib/base-path";
 import { day as dayLabel } from "../../lib/format";
 import type { Month } from "../../server/social-view";
+import { DirectionPick } from "./direction-pick";
 import { MonthPlan } from "./month-plan";
 import type { PieceState } from "@payroll/marketing-worker-service";
 import { WordGuard }
@@ -78,7 +79,7 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
   comment: (f: FormData) => Promise<void> }) {
   const hidden = <><input type="hidden" name="order" value={order} />
     <input type="hidden" name="piece" value={p.id} /></>;
-  return <Card id={`piece-${p.id}`} className="grid gap-3"
+  return <Card id={`piece-${p.id}`} className="grid content-start gap-3"
     data-testid="month-piece">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="app-t-h3">{NAMES[p.platform] ?? p.platform}</h3>
@@ -101,6 +102,9 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
       aria-label={w(l, "hashtags")} data-testid="hashtags">
       {p.hashtags.join(" ")}</p> : null}
     <p className="app-t-small">{w(l, "story")}</p>
+    {p.replies?.length ? <ul className="grid gap-1" data-testid="replies">
+      {p.replies.map((r, i) => <li key={i} dir="auto"
+        className="app-t-small">{r[l]}</li>)}</ul> : null}
     {p.moved ? <p className="app-t-small" role="status">
       {w(l, "moved")}</p> : null}
     {p.status === "waiting" ? <div className={
@@ -121,12 +125,13 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
 }
 
 export function MonthView({ order, month, lang, at, approve, comment,
-  approveScript, editScript }: {
+  approveScript, editScript, pick }: {
   order: string; month: Month; lang: L; note: string; at: string;
   approve: (f: FormData) => Promise<void>;
   comment: (f: FormData) => Promise<void>;
   approveScript: (f: FormData) => Promise<void>;
-  editScript: (f: FormData) => Promise<void> }) {
+  editScript: (f: FormData) => Promise<void>;
+  pick: (f: FormData) => Promise<void> }) {
   const shown = month.pieces.filter((p) => p.shownAt);
   const by = (i: string) => new Intl.DateTimeFormat(lang === "ar"
     ? "ar-AE-u-nu-latn" : "en-GB", { timeZone: "Asia/Dubai",
@@ -136,14 +141,21 @@ export function MonthView({ order, month, lang, at, approve, comment,
   return <main data-testid="month" data-now={at} className={"app-scope "
     + "mx-auto grid max-w-3xl gap-4 px-4 pb-24 pt-6 md:px-8"}>
     <h1 className="app-t-h1">{w(lang, "title")}</h1>
-    <p className="app-t-lead">{w(lang, "lead")}</p>
+    {month.direction && !month.direction.chosen ? null
+      : <p className="app-t-lead">{w(lang, "lead")}</p>}
+    {month.direction ? <DirectionPick d={month.direction} order={order}
+      l={lang} pick={pick} /> : null}
+    <p><a className="app-focus app-t-small underline"
+      href={withBase("/client/learnt")}>{w(lang, "learnt")}</a></p>
     {m && !m.shownAt ? <Card role="status" data-testid="progress">
       <p>{w(lang, "progress", { made: m.made, total: m.total })}</p>
       <p className="app-t-small mt-1">{w(lang, "deadline",
         { by: by(m.deadline) })}</p></Card> : null}
     <MonthPlan month={month} order={order} l={lang} at={at}
       approve={approveScript} edit={editScript} />
-    {shown.length === 0 ? <p data-testid="empty">{w(lang, "empty")}</p>
+    {shown.length === 0
+      ? month.direction && !month.direction.chosen ? null
+        : <p data-testid="empty">{w(lang, "empty")}</p>
       : <>
         <Calendar month={{ ...month, pieces: shown }} l={lang} />
         <h2 className="app-t-h2">{w(lang, "list")}</h2>

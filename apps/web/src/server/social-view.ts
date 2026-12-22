@@ -77,7 +77,8 @@ export async function fileOf(seat: Seat, client: string, order: string,
 }
 
 export type Month = { pieces: PieceState[]; firstDay?: string;
-  making?: Making; scripts?: SocialRecord["scripts"] };
+  making?: Making; scripts?: SocialRecord["scripts"];
+  direction?: SocialRecord["direction"] };
 
 /** The month of an order of the seat's own client (4wm). */
 export async function monthOf(seat: Seat, client: string, order: string):
@@ -88,7 +89,8 @@ Promise<Result<Month>> {
   const r = await (await node()).recordOf(client, order);
   return r ? yes({ pieces: r.pieces, ...(r.firstDay
     ? { firstDay: r.firstDay } : {}), ...(r.making
-    ? { making: r.making } : {}), ...(r.scripts
+    ? { making: r.making } : {}), ...(r.direction
+    ? { direction: r.direction } : {}), ...(r.scripts
     ? { scripts: r.scripts } : {}) })
     : no("not-found", "there is no such order");
 }
@@ -108,6 +110,43 @@ export async function chooseFirstDay(seat: Seat, client: string,
   if (!s.ok || !FILE.test(order)) return undefined;
   return (await node()).chooseFirstDay(client, order, day,
     new Date().toISOString());
+}
+
+export const noteComment = async (client: string, c: { id: string;
+  words: string; at: string; piece: string; order: string;
+  service: string }) => (await node()).noteComment(client, c);
+
+/** The seat's own list of what we learnt about them (4zh). */
+export async function learntFor(seat: Seat, client: string) {
+  const s = await seatFor(seat, client, OWN);
+  return s.ok ? yes(await (await node()).learntOf(client)) : s;
+}
+
+export async function changeLearntFor(seat: Seat, client: string,
+  id: string, act: "remove" | "confirm") {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok) return false;
+  return (await node()).changeLearnt(client, id, act,
+    new Date().toISOString());
+}
+
+/** Lessons still needing code: the page itself asks for the owner. */
+export const lessonsToMend = async () => (await node()).lessonsToMend();
+
+/** The campaign ideas of an order, and the one chosen. */
+export async function chooseDirection(seat: Seat, client: string,
+  order: string, text: string): Promise<Result<true>> {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok) return s;
+  if (!FILE.test(order)) return no("not-found", "there is no such order");
+  const r = await (await node()).recordOf(client, order);
+  if (!r?.direction || r.direction.chosen) return no("not-waiting",
+    "there is no idea waiting for you");
+  if (!text.trim()) return no("empty", "say what you would rather");
+  await (await node()).fileAct(client, order, { piece: "direction",
+    kind: "direction", text: text.trim().slice(0, 300) },
+  new Date().toISOString());
+  return yes(true);
 }
 
 type Act = { kind: "approve" } | { kind: "comment"; text: string }

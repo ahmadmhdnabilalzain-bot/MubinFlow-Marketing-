@@ -43,7 +43,8 @@ describe("4me: the social order lines", () => {
   it("each line is filled, in English or in the gated Arabic", () => {
     const vars = { day: "2027-01-04", platform: "instagram", count: 6,
       hours: 48, left: 12, by: "x", first: "2027-01-04", to: "2027-01-05",
-      time: "12:30", made: 3, total: 6, why: "w" };
+      time: "12:30", made: 3, total: 6, why: "w", list: "l", pick: 1,
+      idea: "i", answer: "a", wish: "w", old: "o", fact: "f" };
     for (const id of socialLineIds()) {
       const w = socialLine(id, vars);
       // a line added after the gate is held in English (4wa, 4wm)

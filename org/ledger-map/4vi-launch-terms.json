@@ -979,8 +979,12 @@
  {
   "id": "4zh",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/comment-wishes.test.mjs",
+   "tools/comment-reading.test.mjs",
+   "packages/worker-service/tests/social-direction.test.ts"
+  ],
   "why": "a comment mends, is remembered, and teaches the app"
  },
  {

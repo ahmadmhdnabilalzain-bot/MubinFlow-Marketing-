@@ -147,6 +147,8 @@ SocialOrderPorts {
     ...(seams.makeVideo ? { makeVideo: seams.makeVideo } : {}),
     ...(seams.checkScript ? { checkScript: seams.checkScript } : {}),
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
+    ...(seams.comments ? { comments: seams.comments } : {}),
+    ...(seams.directions ? { directions: seams.directions } : {}),
     senior: seams.senior,
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,

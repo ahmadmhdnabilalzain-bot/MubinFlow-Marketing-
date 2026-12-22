@@ -13,6 +13,8 @@ import { capRefusal, withUsage } from './usage.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { assertJudgingOpen } from './judging-hold.mjs';
 import { JUDGE, WRITER } from './preview-prompt.mjs';
+import { bookFromFolder, liveWishes } from './client-wishes.mjs';
+import { wishFaults } from './wish-checks.mjs';
 
 const SEATS = ['generation-specialist', 'creative-director'];
 
@@ -60,6 +62,12 @@ export function holdFaults(i) {
   return [];
 }
 
+/** A concept that breaks a standing wish of the client is not drawn,
+ * so it is never shown (4zh). */
+export const standingFaults = (c, order) => wishFaults(liveWishes(
+  bookFromFolder(process.env.MARKETING_SERVICE_FOLDER
+    ?? process.env.MARKETING_RUN_FOLDER, order?.client)), { caption: c });
+
 /** One concept's free preflight: { reasons, screens, logo }; no reasons
  * means ready. `i`: { order, opts, root, wordmark }. */
 export function preflightOne(c, i) {
@@ -75,6 +83,7 @@ export function preflightOne(c, i) {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   const wm = wordmarkFor(c, i);
   if (!wm) reasons.push(noWordmarkReason(c));
+  reasons.push(...standingFaults(c, i.order));
   reasons.push(...seatFaults(i.root, i.order), ...gatewayFaults(i),
     ...holdFaults(i));
   return { reasons, screens: sc.found.length,
