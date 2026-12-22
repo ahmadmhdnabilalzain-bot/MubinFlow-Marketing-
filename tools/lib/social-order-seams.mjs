@@ -55,7 +55,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
   peopleDoor, metric, hashtags = false, memory = false,
-  describePicture, filesOf: filesGiven }) {
+  describePicture, filesOf: filesGiven,
+  // may the maker's labelled stand-in pass as a piece? Only a test's
+  standIns = pictures !== pictureOrStandIn }) {
   const agents = carryRetrieved(given);
   const jobOf = typeof job === 'function' ? job : () => job;
   // the client's own files (a 3D model, a Lottie, a Rive file, a clip),
@@ -97,6 +99,13 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business });
     return { ...r, ...f, bytes: r.bytes };
+  };
+  // a grey stand-in is not a piece: the piece waits and says why
+  const pictured = async (...a) => {
+    const r = await picture(...a);
+    if (r.standIn && !standIns) throw new Error(
+      `no real picture was made: ${r.why ?? 'no reason given'}`);
+    return r;
   };
   const artOf = (c, o, id, p) => {
     const art = path.join(dir(c, o), `${id}-art.png`);
@@ -201,19 +210,21 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     agents, briefOf, platform, catFor, tagged, designed, vetted, fresh,
     jobOf, jobsRoot, peopleDoor });
   // a written piece made whole: kept, pictured, filmed
-  const whole = async (c, o, w, id, person) => {
+  const whole = async (c, o, w, id, person, take = picture) => {
     keep(c, o, id, gateCopy(w));
-    const r = await picture(c, o, id, w, person);
+    const r = await take(c, o, id, w, person);
     await samePicture(c, o, id);
     const m = await madeFilm(c, o, id, w, r.bytes);
     return asPiece(id, m.w, r, m.film);
   };
-  const script = scriptSeams({ writeMonth, picture, madeFilm, keep,
+  const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
+    keep,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture });
   // one at a time, a video is its script until that is approved (4xa)
   const next = (c, o, w, id, person) => isFilm(w)
-    ? scriptPiece(c, o, id, w, keep) : whole(c, o, w, id, person);
+    ? scriptPiece(c, o, id, w, keep)
+    : whole(c, o, w, id, person, pictured);
   return {
     ...script,
     ...nextSeam(writeMonth, next),

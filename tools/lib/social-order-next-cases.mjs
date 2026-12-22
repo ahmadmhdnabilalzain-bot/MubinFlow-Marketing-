@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { socialOrderWiring } from './social-order-wiring.mjs';
 import { REAL } from './social-film.mjs';
+import { standInPng } from './social-pictures.mjs';
 import { dryAgents } from './social-calendar-dry-agents.mjs';
 import { memoryRecords }
   from '../../packages/worker-service/src/records.ts';
@@ -24,8 +25,17 @@ const agents = {
   revise: async (_b, p) => p };
 const { ports } = await socialOrderWiring({ records: memoryRecords(),
   model: 'stand-in', base, jobsRoot: path.join(base, 'jobs'), agents,
-  catalogue: '', memory: false, briefOf: async () => ({ business: 'K',
+  catalogue: '', memory: false, pictures: dryAgents().picture,
+  briefOf: async () => ({ business: 'K',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
+// planted: the picture maker could not make a real picture
+const grey = await socialOrderWiring({ records: memoryRecords(),
+  model: 'stand-in', base: path.join(base, 'grey'),
+  jobsRoot: path.join(base, 'jobs'), agents, catalogue: '', memory: false,
+  pictures: async () => ({ bytes: standInPng(64), standIn: true,
+    why: 'review held (4ts)' }), standIns: false,
+  briefOf: async () => ({ business: 'K', sector: 'bakery',
+    goals: 'orders', tone: 'warm' }) });
 
 const month = { count: 16, firstDay: '2026-12-28' };
 const at = '2026-12-22T08:00:00Z';
@@ -50,6 +60,8 @@ const videos = [];
 for (const n of [2, 3]) {
   videos.push(await films.ports.makeNext('c', 'o', n, at, [], four));
 }
-console.log(JSON.stringify({ videos, rendered, a, b, past, asked,
+const grey1 = await grey.ports.makeNext('c', 'o', 0, at, [], month);
+asked.pop();
+console.log(JSON.stringify({ grey: grey1, videos, rendered, a, b, past, asked,
   kept: [kept('p1'), kept('p2')],
   files: b.piece?.files.length, senior: seen.ok }));

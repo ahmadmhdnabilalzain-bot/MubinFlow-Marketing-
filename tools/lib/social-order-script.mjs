@@ -103,7 +103,7 @@ export function scriptSeams(k) {
       if (!isFilm(w) || scriptOf(w).en !== script.en) throw new Error(
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
-      const r = await k.picture(c, o, p.id, w);
+      const r = await k.pictured(c, o, p.id, w);
       await k.samePicture(c, o, p.id);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);
       // a render that needed the plan changed is not the approved video

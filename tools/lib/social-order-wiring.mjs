@@ -30,7 +30,7 @@ const root = path.resolve(import.meta.dirname, '../..');
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures, describe, genPorts, capUsd, proof, draw, trial,
-  peopleDoor, brandOf, performanceOf, memory, filesOf }) {
+  peopleDoor, brandOf, performanceOf, memory, filesOf, standIns }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -62,6 +62,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),
     ...(describe ? { describe } : {}),
+    ...(standIns === undefined ? {} : { standIns }),
     ...(genPorts ? { genPorts } : {}),
     ...(capUsd ? { capUsd } : {}),
     // the design step (cap map group social-static): the client's brand

@@ -43,3 +43,7 @@ test('a piece outside the month is refused before anything is written',
     assert.match(got.past.message, /not a piece of the month/);
     assert.equal(got.asked.length, 2);
   });
+test('planted: a stand-in picture is never a piece for the client', () => {
+  assert.equal(got.grey.ok, false);
+  assert.match(got.grey.message, /no real picture.*review held/);
+});
