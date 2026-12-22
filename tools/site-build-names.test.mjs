@@ -9,12 +9,19 @@ import { APP_PENDING, withPendingMark }
   from './lib/site-build/pages/needs.mjs';
 
 const NAME = 'MubinFlow - Insurance Brokers';
-const KEPT = 'MubinFlow&nbsp;- Insurance&nbsp;Brokers';
+const KEPT = '<span class="nm">MubinFlow - Insurance</span> Brokers';
 
-test('a title sets the name on two lines, the dash on the first', () => {
-  assert.equal(nameLines(NAME),
-    '<span dir="ltr">MubinFlow&nbsp;-<br>Insurance&nbsp;Brokers</span>');
+// one line where it fits; a break never leaves the dash at a line's edge
+test('a title may break only after the first sector word', () => {
+  assert.equal(nameLines(NAME), `<span dir="ltr">${KEPT}</span>`);
+  assert.equal(nameLines('MubinFlow - Marketing'), '<span dir="ltr">'
+    + '<span class="nm">MubinFlow - Marketing</span></span>');
   assert.equal(nameLines('MubinFlow'), 'MubinFlow');
+});
+
+test('a question is left whole: its summary is a flex row', () => {
+  const html = `<summary>${NAME}?</summary>`;
+  assert.equal(keepNames(html, [NAME]), html);
 });
 
 test('running text keeps the dash with the brand; tags stay', () => {
@@ -38,8 +45,8 @@ test('a window opens on a capture even when the sections take all', () => {
   assert.deepEqual(at.opening, ['calendar']);
 });
 
-// the title on two lines is still one name to the brand rule (4sv)
-test('the brand rule reads a two-line title as one name', () => {
+// the held title is still one name to the brand rule (4sv)
+test('the brand rule reads a held title as one name', () => {
   for (const name of [NAME, 'MubinFlow - Marketing']) {
     const page = `<p class="st-name">${nameLines(name)}</p>`;
     assert.deepEqual(termFaults(page, []), [], name);

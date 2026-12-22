@@ -34,8 +34,6 @@ line-height:1.7}
 color:var(--ink);max-inline-size:30ch;margin:0;text-wrap:balance;
 font-variant-numeric:normal}
 :where(:root:not(:lang(ar))) .st-big{line-height:1.25}
-.st-more .cols{columns:22rem 2;column-gap:4rem;font-size:1.125rem}
-.st-more .cols p{margin:0 0 1rem}
 .st-what ul{list-style:none;padding:0;margin:3rem 0 0;display:flex;
 flex-wrap:wrap;gap:1rem 3rem}
 .st-what li a{display:block;padding-block-start:1rem;min-height:44px;

@@ -4,6 +4,7 @@
 // word comes from website-copy; nothing here writes one.
 import { esc, tagOf } from './html.mjs';
 import { actionLink, altOf, productName } from './stage.mjs';
+import { stageMore } from './stage-more.mjs';
 
 const isOf = (name) => (nodes) => nodes[0]?.k !== 'p'
   && nodes[0]?.t?.includes(name);
@@ -82,24 +83,18 @@ function answerOf(p, lead) {
 /** The copy's sections that are not a product's own, under the company
  * block. Without it the first is the answer, set large once, and the
  * product names follow as anchors. */
-export function stageWhat(sections, p, lead, home) {
+export function stageWhat(sections, p, lead, home, plan) {
   const own = p.first.groups.map((g) => sectionOf(sections, g, p.lang));
-  const names = home ? '' : `\n<ul>${p.first.groups.map((g, i) => `<li><a `
+  const rest = sections.filter((s) => !own.includes(s));
+  if (home) return `<div class="st-flow">\n${stageAbout(p, lead, home,
+    sections)}${stageMore(rest, p, sections, plan)}\n</div>`;
+  const names = `\n<ul>${p.first.groups.map((g, i) => `<li><a `
     + `href="${esc(p.about[i])}">${esc(g.product[p.lang])}</a></li>`)
     .join('')}</ul>`;
-  const rest = sections.filter((s) => !own.includes(s));
-  const first = home ? stageAbout(p, lead, home, sections)
-    : answerOf(p, lead);
-  return first + rest.map((nodes, i) => {
-    const [head, ...body] = nodes;
-    const last = i === rest.length - 1 ? names : '';
-    return i === 0 && !home
-      ? `<section class="st-what">\n${texts(nodes, 'st-big')}${
-        last}\n</section>`
-      : `<section class="st-what st-more">\n${tagOf(head)}\n`
-        + `<div class="cols">\n${texts(body, '')}\n</div>${
-          last}\n</section>`;
-  }).join('\n');
+  const [answer = [], ...more] = rest;
+  return `<div class="st-flow">\n${answerOf(p, lead)}<section `
+    + `class="st-what">\n${texts(answer, 'st-big')}${names}\n</section>\n${
+      stageMore(more, p, sections, plan)}\n</div>`;
 }
 
 /** The closing: its own heading (else the signed line once more), both

@@ -34,6 +34,7 @@ color:var(--muted)}
 .nav a[aria-current=page]{color:var(--ink);
 border-block-end:2px solid var(--accent)}
 .lang{border:1px solid var(--line);border-radius:99px;padding-inline:1rem}
+.nm{white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.75rem}
 .btn{display:inline-flex;align-items:center;min-height:52px;
 padding:.5rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;
