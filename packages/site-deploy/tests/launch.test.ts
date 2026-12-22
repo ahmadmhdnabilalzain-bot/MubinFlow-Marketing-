@@ -62,6 +62,9 @@ describe("a launch, step by step", () => {
     expect((r as { steps: string[] }).steps.join(" "))
       .toContain("CNAME www.demo.example -> mf-mf-demo-1.pages.dev");
     cf.dns.add("www.demo.example");
+    expect(box.state.domain).toMatchObject({ host: "www.demo.example" });
+    expect(box.state.domain?.target).toMatch(/\.pages\.dev$/);
+    expect(box.state.domain?.seenAt).toBeUndefined();
   });
 
   test("waits for the hourly job before the first switch", async () => {
