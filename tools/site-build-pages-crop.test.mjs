@@ -99,3 +99,10 @@ test('a phone shows the crop from before its first letter', async () => {
     server.close();
   }
 });
+
+test('a wide screen fades at its far side on a phone, so no word is cut',
+  async () => {
+    const css = (await import('node:fs')).readFileSync(new URL(
+      './lib/site-build/base.css', import.meta.url), 'utf8');
+    assert.match(css, /max-width:40rem[^@]*source\[media\][^@]*mask-image/);
+  });

@@ -185,3 +185,10 @@ min-height:44px;min-width:44px;color:var(--muted)}
 .social a:hover{color:var(--ink)}
 /* one run of text: a flex button sets a product name as its own column */
 .btn{display:inline-block;align-content:center;text-align:center}
+/* a phone reads the near part of a wide screen: its far side fades, so
+no word ends in a cut */
+@media(max-width:40rem){
+picture:has(>source[media]) img{mask-image:linear-gradient(to right,
+#000 82%,transparent)}
+picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
+#000 82%,transparent)}}
