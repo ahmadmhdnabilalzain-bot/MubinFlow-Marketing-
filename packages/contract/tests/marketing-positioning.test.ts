@@ -14,7 +14,7 @@ const line = (say: string, source = "client: we said it") =>
 const good = (over: object = {}) => MarketingPositioning.parse({
   buyer: { who: "Owners of small insurance brokerages",
     decides: "The owner or the manager",
-    wants: "Less retyping between systems" },
+    wants: "Less retyping between systems", source: "client: we said it" },
   today: [line("A quotation system, a CRM and an ERP, not linked")],
   cost: [line("Staff type the same details again and again")],
   difference: [line("Quotes, clients and finance in one system, "
@@ -73,7 +73,8 @@ describe("the judgement", () => {
   });
   it("refuses a vague buyer", () => {
     expect(faults({ buyer: { who: "Everyone", decides: "Them",
-      wants: "Good things" } })).toContain("buyer.who is vague");
+      wants: "Good things",
+      source: "client: x" } })).toContain("buyer.who is vague");
   });
 });
 

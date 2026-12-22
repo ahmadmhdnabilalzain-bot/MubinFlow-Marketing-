@@ -33,7 +33,7 @@ const lines = z.array(MarketingPositioningLine)
 export const MarketingPositioning = z.strictObject({
   buyer: z.strictObject({
     who: text(1, SAY_MAX), decides: text(1, DECIDES_MAX),
-    wants: text(1, SAY_MAX),
+    wants: text(1, SAY_MAX), source: text(1, SOURCE_MAX),
   }),
   today: lines,
   cost: lines,
@@ -103,3 +103,8 @@ string[] {
 export const marketingPositioningBlock = (p?: MarketingPositioning) =>
   p ? `\n\n${MARKETING_POSITIONING_RULE}\n${
     marketingPositioningLines(p).map((l) => `- ${l}`).join("\n")}` : "";
+
+/** The shape the social seats read: the buyer is one `say` line too. */
+export const marketingPositioningForSeats = (p: MarketingPositioning) =>
+  ({ ...p, buyer: { ...p.buyer,
+    say: `${p.buyer.who}; decides: ${p.buyer.decides}` } });

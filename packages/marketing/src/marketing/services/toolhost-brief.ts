@@ -5,8 +5,9 @@
 import {
   marketingBriefReview, type BriefFault,
 } from "@payroll/engine/marketing";
-import type {
-  MarketingArtifactSubmitInput, MarketingClientIntake,
+import {
+  MarketingPositioning, marketingPositioningFaults,
+  type MarketingArtifactSubmitInput, type MarketingClientIntake,
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
@@ -35,6 +36,14 @@ function recordedFrom(t: MarketingClientIntake | null,
 
 const sentence = (f: BriefFault) => `${f.field}: ${f.why}`;
 
+// a positioning is judged where the brief holds one (4zd)
+function positioningFaults(body: unknown): string[] {
+  const p = MarketingPositioning.safeParse(
+    (body as { positioning?: unknown }).positioning);
+  return p.success ? marketingPositioningFaults(p.data)
+    .map((f) => `positioning: ${f}`) : [];
+}
+
 /** The refusal for a client brief with a fault of its own, or null. */
 export async function marketingBriefCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
@@ -50,8 +59,8 @@ export async function marketingBriefCheck(env: MarketingToolEnv,
   const r = marketingBriefReview({ cameBy, body: i.document.body,
     stated: t.ok ? t.record.notesData : "", observed: "", entered,
     recorded: recordedFrom(t.ok ? t.record : null, p.ok) });
-  if (r.ok) return null;
-  const own = r.faults.filter((f) => OWN.includes(f.code));
+  const own = [...(r.ok ? [] : r.faults.filter((f) => OWN.includes(f.code))
+    .map(sentence)), ...positioningFaults(i.document.body)];
   return own.length === 0 ? null : marketingToolNo("not-ready",
-    "the brief is returned for: " + own.map(sentence).join("; "));
+    "the brief is returned for: " + own.join("; "));
 }

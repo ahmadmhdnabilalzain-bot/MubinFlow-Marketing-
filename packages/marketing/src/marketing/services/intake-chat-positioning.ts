@@ -120,7 +120,10 @@ export function marketingPositioningTaken(st: State, raw: unknown):
     return l ? [[k, l.map((x) => ({ say: x.say,
       source: sourced(st, x.source, problems) }))] as const] : [];
   });
-  return { value: { ...p.data, ...Object.fromEntries(filled) }, problems };
+  const buyer = { ...p.data.buyer,
+    source: sourced(st, p.data.buyer.source, problems) };
+  return { value: { ...p.data, ...Object.fromEntries(filled), buyer },
+    problems };
 }
 
 // an answer that holds nothing back: matches "nothing" and "all ready",

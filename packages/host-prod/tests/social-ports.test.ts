@@ -219,3 +219,12 @@ it("audience, pain, offer and proof travel with their source; website "
   expect(got.claimRules).toEqual(["No results"]);
   expect(got.mustNotSay).toEqual(["Naming a rival", "Any price"]);
 });
+
+it("the brief's positioning travels to the writers, buyer as a line", () => {
+  const positioning = { buyer: { who: "Drivers", decides: "The owner",
+    wants: "No surprises", source: "client: drivers" }, today: [], cost: [],
+  difference: [], proof: [], notYet: [] };
+  const got = briefOfBody({ positioning }, "c");
+  expect(got.positioning?.buyer.say).toBe("Drivers; decides: The owner");
+  expect(briefOfBody({}, "c")).not.toHaveProperty("positioning");
+});

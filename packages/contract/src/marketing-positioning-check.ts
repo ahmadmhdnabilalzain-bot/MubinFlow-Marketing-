@@ -90,7 +90,8 @@ function sourceFaults(p: MarketingPositioning,
   held: MarketingPositioningHeld): string[] {
   const known = new Set((held.research?.findings ?? [])
     .map(marketingWebSource));
-  return allLines(p).flatMap((l) => {
+  const buyer = { say: p.buyer.who, source: p.buyer.source };
+  return [buyer, ...allLines(p)].flatMap((l) => {
     if (CLIENT_SOURCE.test(l.source)) return [];
     if (!WEB_SOURCE.test(l.source)) {
       return [`"${l.say}" has no client answer or source: give the `

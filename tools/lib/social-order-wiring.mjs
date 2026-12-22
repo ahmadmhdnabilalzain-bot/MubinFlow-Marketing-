@@ -65,7 +65,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     return { business: f.brief.business, sector: f.brief.sector,
       goals: f.brief.goals, tone: f.brief.tone,
       ...Object.fromEntries(['mustNotSay', 'claimRules', 'offer', 'facts',
-        'languages']
+        'languages', 'positioning']
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
   const briefOf = async (c, o) => briefWithBrand(records, c, o,

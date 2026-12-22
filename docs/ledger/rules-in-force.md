@@ -1976,3 +1976,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   research of the buyer and the market before writing; the work shows the client
   is stronger, in a way that catches that buyer, and is never a list of
   features.
+- 4zf: this is the positioning of MubinFlow for every service we do for it: a
+  complete system built for one sector from its real needs, never modules; one
+  system in place of several; less paperwork, less manual work, more done by
+  itself. "As much as possible" stands: no work is said to vanish. The other
+  brands are never named in public work.

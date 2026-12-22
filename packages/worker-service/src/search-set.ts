@@ -38,7 +38,10 @@ export type ChangeSet = { site: string; at: string; items: ChangeItem[];
   pages?: PageToWrite[]; arabicShown: boolean; approval?: Approval };
 
 /** What the client's search form said: sector, UAE areas, goals. */
-export type BriefIn = { sector: string; areas: string[]; goals: string[] };
+export type BriefIn = { sector: string; areas: string[]; goals: string[];
+  /** Who the pages are written for and why the client is stronger, as
+   * the lines of the client's positioning (4zd). */
+  positioning?: string[] };
 
 const WEIGHT: Record<Level, number> = { high: 3, medium: 2, low: 1 };
 

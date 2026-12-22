@@ -15,7 +15,7 @@ export const DIFFERENCE = "You see the sketch before we bake, instead of "
 
 export const POSITIONING = {
   buyer: { who: "Parents planning a child's birthday", decides: "A parent",
-    wants: "A cake that looks as promised" },
+    wants: "A cake that looks as promised", source: "client:buyer" },
   today: [{ say: "Order from a supermarket or ask around",
     source: "client:today" }],
   cost: [{ say: "The cake does not match the picture",

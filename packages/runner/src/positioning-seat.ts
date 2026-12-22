@@ -100,8 +100,8 @@ const lineList = { type: "array", items: line };
 
 /** The reply tool's `positioning`, and the rules of writing it. */
 export const positioningProp = { ...obj({
-  buyer: obj({ who: str, decides: str, wants: str },
-    ["who", "decides", "wants"]),
+  buyer: obj({ who: str, decides: str, wants: str, source: str },
+    ["who", "decides", "wants", "source"]),
   today: lineList, cost: lineList, difference: lineList,
   access: lineList, proof: lineList, notYet: lineList,
 }, ["buyer", "today", "cost", "difference"]), description: "Who buys "

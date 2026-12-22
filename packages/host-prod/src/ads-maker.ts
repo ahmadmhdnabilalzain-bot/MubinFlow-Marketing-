@@ -6,7 +6,10 @@
 // sees the preview. A paid order never receives canned text: with no
 // door, no signed brief, or no usable answer the maker throws, and the
 // machine holds the order under that reason and tries again.
-import type { MarketingAdsForm } from "@payroll/contract";
+import {
+  marketingPositioningBlock, type MarketingAdsForm,
+  type MarketingPositioning,
+} from "@payroll/contract";
 import {
   preflightMaker,
   type AdsCreative, type AdsPlan, type CreativeMaker, type JobEnv,
@@ -15,7 +18,7 @@ import {
 import type { Ask } from "./search-doors";
 
 export type Brief = { business: string; sector: string; goals: string;
-  tone: string };
+  tone: string; positioning?: MarketingPositioning };
 export type MakerDeps = { ask: Ask | null;
   brief(client: string, order: string): Promise<Brief>;
   form(order: string): Promise<MarketingAdsForm | undefined> };
@@ -70,7 +73,8 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
       + `What it wants: ${b.goals}\nTone of voice: ${b.tone}\n`
       + `Goal of the ads: ${form.goal}\nPlaces: ${form.emirates.join(", ")}\n`
       + `Languages: ${form.languages.join(", ")}\nPlatforms: `
-      + plan.platforms.map((p) => p.platform).join(", ");
+      + plan.platforms.map((p) => p.platform).join(", ")
+      + marketingPositioningBlock(b.positioning);
     const text = await d.ask({ role: "ads-copywriter", system: SYSTEM,
       task });
     const made = creativesFrom(text, plan);

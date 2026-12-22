@@ -1,0 +1,48 @@
+// Our own brand's and Insurance Brokers' positioning (LEDGER 4zd, 4zf):
+// who buys, what they use today, what it costs and why we are stronger,
+// filed from the owner's rules. Nothing here is made up: a new line
+// needs the owner's word or a page read.
+const SOURCE = 'owner, LEDGER 4zd/4zf';
+const own = (...says) => says.map((say) => ({ say, source: SOURCE }));
+
+const BRAND = {
+  buyer: { who: 'The owner or manager of a UAE business in a sector we '
+    + 'build for', decides: 'The owner or the manager',
+  wants: 'Everything their trade needs covered, with less documentation '
+    + 'and manual work', source: SOURCE },
+  today: own('Different systems for different parts of the same work'),
+  cost: own('Documentation and manual work that eat the team\'s time'),
+  difference: own('A complete solution built for one sector, instead of '
+    + 'separate modules to join up',
+  'We study the sector\'s requirements first, so one system covers them '
+    + 'and there are no different systems to keep',
+  'Less documentation and manual work, because more is automated'),
+  proof: [],
+  notYet: own('Name no rival, and never say the only or the first'),
+};
+
+const BROKERS = {
+  buyer: { who: 'The owner or manager of a UAE insurance brokerage',
+    decides: 'The owner or the manager', wants: 'To run the whole '
+      + 'brokerage with less paperwork and less manual work',
+    source: SOURCE },
+  today: own('Many brokerages run a separate quotation system, a CRM and '
+    + 'an ERP that are not linked',
+  'Their clients usually have no app: only the company has a system'),
+  cost: own('Paperwork and manual work to carry the same work between '
+    + 'systems that are not linked'),
+  difference: own('Quotations, CRM, finance and HR in one system with '
+    + 'different access, instead of separate systems to join up',
+  'Less paperwork and less manual work, because more of it is automated',
+  'The brokerage\'s customers get their own separate app, unlike today '
+    + 'when only the company has a system: individuals with their family, '
+    + 'companies with their fleet'),
+  access: own('One system with different access for the brokerage\'s own '
+    + 'people'),
+  proof: [],
+  notYet: own('The customer app is not on an app store',
+    'Say many brokerages, never a number and never a named rival'),
+};
+
+export const OWN_POSITIONING = { brand: BRAND,
+  'Insurance Brokers': BROKERS };

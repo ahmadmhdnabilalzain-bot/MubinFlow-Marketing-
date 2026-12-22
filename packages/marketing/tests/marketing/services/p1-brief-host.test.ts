@@ -83,4 +83,16 @@ describe("the brief's own faults, checked at submit", () => {
     }));
     expect(said(a)).toMatch(/customers\.sourceOfClaims/);
   });
+  it("refuses a positioning that is only a list of features", async () => {
+    const r = await m2aRig();
+    const line = (say: string) => [{ say, source: "client: we said" }];
+    const a = await submit(r, brief((b) => {
+      b.positioning = { buyer: { who: "Owners of small cafes",
+        decides: "The owner", wants: "Fewer lost orders",
+        source: "client: we said" }, today: line("A notebook"),
+      cost: line("Orders get lost"),
+      difference: line("Menu, orders and billing") };
+    }));
+    expect(said(a)).toMatch(/positioning: .*only lists features/);
+  });
 });

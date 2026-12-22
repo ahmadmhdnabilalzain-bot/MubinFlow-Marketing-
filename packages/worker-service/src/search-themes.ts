@@ -33,7 +33,7 @@ export type Theme = { id: string; basis: "pages" | "sector pack";
 
 export type ThemeSet = { site: string; at: string;
   volume: "no volume data"; arabicShown: boolean; themes: Theme[];
-  note?: string };
+  note?: string; writeFor?: string[] };
 
 export const MIN_TERMS = 10;
 const store = () => new Set(marketingClientArabicLines("search")
@@ -116,7 +116,8 @@ export function themesOf(i: ThemeIn): ThemeSet {
       goals: goalsOf(i.brief!.goals),
       issues: t.url ? issuesOf(t.url, i.findings) : [] } };
   });
-  return { ...base, themes };
+  const write = i.brief.positioning;
+  return { ...base, themes, ...(write?.length ? { writeFor: write } : {}) };
 }
 
 /** Why a theme set is not ready; [] when it is. */
