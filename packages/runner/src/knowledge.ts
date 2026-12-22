@@ -213,21 +213,21 @@ export class Knowledge {
     return (pack ? new Bm25(where) : this.bm).search(query, n, this.keep);
   }
 
-  private render(hits: { doc: Section }[], query: string): string {
+  private render(hits: { doc: Section }[]): string {
     if (hits.length === 0) return "(no section matches; try other words)";
     return hits.map((h, i) => {
       this.seen(h.doc);
       const head = `${i + 1}. ${h.doc.path}:${h.doc.start}-${h.doc.end}`
         + `${h.doc.heading ? ` | ${h.doc.heading}` : ""}`;
-      return i < 3 ? `${head}\n${excerpt(h.doc, query)}` : head;
+      return `${head}\n${h.doc.text}`;
     }).join("\n\n");
   }
 
   /** The `limit` best sections for a question, as text for the model:
-   * path, lines, heading, and the best lines of the three best. */
+   * path, lines, heading, and each section whole (LEDGER 4za). */
   search(query: string, pack?: string, limit = 5): string {
     return this.render(this.pick(query, pack, Math.min(Math.max(limit, 1),
-      8)), query);
+      8)));
   }
 
   /** The agent's search: the ask and up to three rewrites from the
@@ -248,31 +248,7 @@ export class Knowledge {
       kit: denseKit(this.root), cache: this.cache, ctx: this.ctx });
     this.dense = r.dense;
     this.rerank = r.rerank;
-    const text = this.render(r.hits.slice(0, n), query);
+    const text = this.render(r.hits.slice(0, n));
     return r.weak ? `${text}\n\n${WEAK_LINE}` : text;
   }
-}
-
-const MAX_EXCERPT = 900;
-
-/** The lines of a section around the one that fits the query best. */
-export function excerpt(s: Section, query: string): string {
-  const q = queryTerms(query);
-  const lines = s.text.split("\n");
-  if (s.text.length <= MAX_EXCERPT) return s.text;
-  let best = 0;
-  let top = -1;
-  lines.forEach((l, i) => {
-    const low = new Set(terms(l));
-    let n = 0;
-    for (const [t, w] of q) if (low.has(t)) n += w;
-    if (n > top) { top = n; best = i; }
-  });
-  const from = Math.max(0, best - 2);
-  let out = `[excerpt from line ${s.start + from}]`;
-  for (const l of lines.slice(from)) {
-    if (out.length + l.length + 1 > MAX_EXCERPT) break;
-    out += `\n${l}`;
-  }
-  return out;
 }
