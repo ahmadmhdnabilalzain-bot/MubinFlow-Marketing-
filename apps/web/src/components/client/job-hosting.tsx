@@ -16,7 +16,10 @@ const Hidden = ({ job }: { job: string }) =>
   <input type="hidden" name="job" value={job} />;
 const list = "app-t-body m-0 mt-2 grid gap-1.5 ps-5";
 
-export async function JobHosting({ v, job }: { v: JobView; job: string }) {
+/** `launched`: the launch screens below take the access and give the
+ * domain steps, so the older connect block is not shown beside them. */
+export async function JobHosting({ v, job, launched }: { v: JobView;
+  job: string; launched?: boolean }) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
@@ -37,7 +40,8 @@ export async function JobHosting({ v, job }: { v: JobView; job: string }) {
       {v.steps.map((s) => <li key={s.id}>{lang === "ar" ? s.ar : s.en}
         {s.id === "zip" && v.delivery ? ` (${v.delivery.name})` : ""}</li>)}
     </ol> : null}
-    {next ? <Connect v={v} job={job} next={next} lang={lang} /> : null}
+    {next && !launched
+      ? <Connect v={v} job={job} next={next} lang={lang} /> : null}
     <form action={saveHosting} className="mt-4 grid gap-4">
       <Hidden job={job} />
       <Field id="host" label={t("hosting.host")}>

@@ -63,9 +63,11 @@ export const redirects301 = (site) => redirectRules(site.files.redirects)
 
 export const pdfSummary = (site) => indexable(site).flatMap((pg) => {
   const pdfs = pg.p.links.filter((l) => /\.pdf(\?|$)/i.test(l.href ?? ''));
-  return pdfs.length && words(pg.p.text) < 150 ? [msg(pg.url,
-    'a PDF is linked from a page with no crawlable HTML summary '
-    + '(under 150 words)')] : [];
+  const links = new Set(pdfs.map((l) => (l.text ?? '').trim()));
+  const summed = pg.p.flow.some((f) => f.tag === 'p' && words(f.text)
+    && !links.has(f.text.trim()));
+  return pdfs.length && !summed ? [msg(pg.url,
+    'a PDF is linked from a page with no crawlable HTML summary')] : [];
 });
 
 const TAKE = rx(['key takeaways', 'takeaways', 'الخلاصة', 'أبرز النقاط',

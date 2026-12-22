@@ -4,7 +4,7 @@
 // a clock or a word of outside text. The routes, the evidence and the
 // stored-action rule are in their own files, re-exported here.
 import { z } from "zod";
-import { Money } from "@payroll/contract";
+import { Money, MARKETING_RUNAWAY_ITEMS } from "@payroll/contract";
 import type { MarketingNeverId } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -115,8 +115,9 @@ export function marketingFlagAudience(input: unknown): MarketingRaised {
 
 const DestinationFacts = z.strictObject({
   toClientUsers: z.boolean().optional(),
-  destination: z.string().min(1).max(200).optional(),
-  known: z.array(z.string().max(200)).max(1000),
+  destination: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
+  // bound: id: each entry is a name
+  known: z.array(z.string().max(200)).max(MARKETING_RUNAWAY_ITEMS),
 });
 
 /** A report or export that goes to anyone but the client's own users,
@@ -151,7 +152,7 @@ const SettingFacts = z.strictObject({
     unreadable: z.boolean().optional(),
     before: z.json().optional(),
     after: z.json().optional(),
-  })).max(100),
+  })).max(MARKETING_RUNAWAY_ITEMS),
 });
 
 /** A tracked setting that is no longer what it was; one that cannot be

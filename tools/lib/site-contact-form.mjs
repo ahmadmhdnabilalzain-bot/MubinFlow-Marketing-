@@ -8,7 +8,6 @@ import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
-const MAX = 300;
 /** A time in an Arabic form line would read as a promised reply time. */
 const TIME = /\d|خلال|ساعة|ساعات|دقيقة|دقائق|يوم|أيام|فور/;
 
@@ -37,7 +36,6 @@ export const formEnglish = (f) => ({ name: 'Your name',
 const faultsOf = (f, sent) => (back) => sent.flatMap(({ id, en }) => {
   const ar = String(list(back).find((l) => l.id === id)?.ar ?? '').trim();
   if (!ARABIC.test(ar)) return [`${id}: has no Arabic line`];
-  if (ar.length > MAX) return [`${id}: is over ${MAX} characters`];
   if (TIME.test(ar)) return [`${id}: names a time; promise no reply time`];
   return [...faultLines(copyFaults({ [id]: ar }, f)),
     ...engineFaults([{ id, ar, en }])];

@@ -17,14 +17,18 @@ test('a page in the shape passes, footer on the home page only', () => {
 });
 
 test('every break of the shape is told at once', () => {
-  const bad = `Head\n\n## Only AI\n\n${block(10)}`;
+  const bad = `Head\n\n## Only AI`;
   const out = shapeFaults(bad, { count: 2 }).join(' | ');
   for (const re of [/"# " heading line/, /1 "## " sections/,
-    /names AI in a heading/, /10 words/]) assert.match(out, re);
-  assert.match(shapeFaults(page(30)).join(), /30 words/);
-  assert.match(shapeFaults(page(70)).join(), /70 words/);
+    /names AI in a heading/, /no answer paragraph/]) assert.match(out, re);
   assert.match(shapeFaults(page(), { heading: 'Other' }).join(),
     /exactly the heading/);
+});
+
+test('a paragraph of any length stands: 40 to 60 words is an aim', () => {
+  for (const n of [1, 30, 70, 400]) {
+    assert.deepEqual(shapeFaults(page(n)), [], String(n));
+  }
 });
 
 test('the sample copy builds: the builder reads every page', () => {

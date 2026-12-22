@@ -11,6 +11,8 @@ import { day as dayLabel } from "../../lib/format";
 import type { Month } from "../../server/social-view";
 import { MonthPlan } from "./month-plan";
 import type { PieceState } from "@payroll/marketing-worker-service";
+import { WordGuard }
+  from "./word-guard";
 
 type L = "en" | "ar";
 const FILM = /\.(mp4|webm)$/i;
@@ -108,8 +110,10 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
       <form action={comment} className="grid gap-2">{hidden}
         <label htmlFor={`c-${p.id}`} className="app-t-label">
           {w(l, "change")}</label>
-        <Textarea id={`c-${p.id}`} name="text" dir="auto" required
-          maxLength={600} />
+        <WordGuard kind="other">
+          <Textarea id={`c-${p.id}`} name="text" dir="auto" required
+            />
+        </WordGuard>
         <Button type="submit" variant="secondary" block
           data-testid="change-piece">{w(l, "send")}</Button></form>
     </div> : null}

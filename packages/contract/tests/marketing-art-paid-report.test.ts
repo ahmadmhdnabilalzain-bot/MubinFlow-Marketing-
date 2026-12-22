@@ -12,7 +12,6 @@ describe("paid-report", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["two headline sentences", "body.headline", ["a", "b"]],
     ["a figure with no target", "body.scorecard.figures.0.target",
       undefined],
     ["a direction that is a symbol", "body.scorecard.figures.0.direction",
@@ -30,5 +29,10 @@ describe("paid-report", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     const want = p === "envelope.reviews" ? "envelope.reviews.0.by" : p;
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["two headline sentences", "body.headline", ["a", "b"]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });

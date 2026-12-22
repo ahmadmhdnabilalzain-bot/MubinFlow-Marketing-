@@ -130,6 +130,8 @@ Each file here is named \`<artifact-id>.json\` and holds four things:
    Where it allows \`{ "notApplicable": "..." }\`, a section or cell
    that does not apply is that object, with why.
 5. Every text is plain: no control characters.
+   An \`aim\` on a field is the length to write towards, not a limit: a
+   longer text is accepted. \`maxLength\` is a real maximum.
 6. A shape does not carry the rules across fields: rows that must add
    up, a total that must equal its lines, one row per id. The host
    checks those and names them in its refusal.

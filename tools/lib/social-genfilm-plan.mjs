@@ -11,14 +11,16 @@ import { craftOf, camRefusal } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
 import { assemblyFaults } from './social-genfilm-assemble.mjs';
+import { overLong } from './client-bounds.mjs';
 import { lookRefusal } from './social-genfilm-look.mjs';
 import { heldBy, refsFaults } from './social-genfilm-refs.mjs';
 import { extendFaults, sourceSeconds }
   from './social-genfilm-extend.mjs';
 
-// 4wi: up to 60 s (30 to 45 the standard), cut into shots of 2 to 8 s
-export const LIMITS = { shots: 12, totalSeconds: 60, minShot: 2,
-  maxShot: 8, line: 160, scene: 400 };
+// 4wi: up to 60 s (30 to 45 the standard), cut into shots of 2 to 8 s.
+// The words of a scene or a line go whole: the video model's own prompt
+// size is checked where the prompt is built (media-gen).
+export const LIMITS = { totalSeconds: 60, minShot: 2, maxShot: 8 };
 const LANGS = ['en', 'ar'];
 /** A dubbed spoken shot is at least what the re-timing model takes
  * (media-gen relipLimits().min, kept equal by a test). */
@@ -52,13 +54,11 @@ function shotFaults(s, i, lang) {
   if (!s || typeof s !== 'object') return [`${at} is { scene, seconds, `
     + 'line? }'];
   const out = [];
-  if (!str(s.scene) || s.scene.length > LIMITS.scene) out.push(`${at}: `
-    + `scene is 1 to ${LIMITS.scene} characters`);
+  if (!str(s.scene)) out.push(`${at}: scene is the words of the shot`);
   else out.push(...sceneFaults(s.scene).map((x) => `${at}: ${x}`),
     ...lookRefusal(s.scene).map((x) => `${at}: ${x}`));
   if (s.line !== undefined) {
-    if (!str(s.line) || s.line.length > LIMITS.line) out.push(`${at}: `
-      + `line is 1 to ${LIMITS.line} characters`);
+    if (!str(s.line)) out.push(`${at}: line is the words spoken`);
     else if (lang === 'en' && /[\u0600-\u06FF]/.test(s.line)) out.push(
       `${at}: the line holds Arabic but the speaker's voice is English`);
     else if (lang === 'ar' && !/[\u0600-\u06FF]/.test(s.line)) out.push(
@@ -79,9 +79,11 @@ export function filmRefusal(film) {
     return ['`film` is { speaker?, shots: [{ scene, seconds, line? }], '
       + 'dub? }'];
   }
+  const long = overLong(film, 'film');
+  if (long.length) return long;
   const n = film.shots.length;
-  if (n < 1 || n > LIMITS.shots) return [`a film has 1 to ${LIMITS.shots}`
-    + ' shots'];
+  // how many shots is set by the film's 60 seconds, not by a count
+  if (n < 1) return ['a film has at least one shot'];
   const lines = film.shots.filter((s) => s?.line !== undefined).length;
   const spoken = lines > 0;
   if (lines > 1) return ['a film carries one spoken line: the voice is '

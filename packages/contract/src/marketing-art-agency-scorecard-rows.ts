@@ -25,7 +25,7 @@ export const MarketingScorecardAccounts = marketingSection({
   topFive: marketingTable(z.strictObject({
     client: text(1, 120),
     share: MarketingMeasure,
-  }), { min: 5, max: 5 }),
+  }), { min: 1 }),
   largestShare: MarketingMeasure,
   aboveCap: z.array(text(1, 120)),
   health: marketingTable(z.strictObject({

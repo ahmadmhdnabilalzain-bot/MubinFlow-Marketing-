@@ -28,7 +28,12 @@ test('am-40: every recorded refusal of attempts 11 and 12 is told by '
 async () => {
   const r = await replay();
   assert.ok(r.reasons >= 57, `recorded reasons: ${r.reasons}`);
-  assert.equal(r.caught, r.reasons);
+  // rule 4za removed length and count ceilings, so those recorded
+  // refusals no longer happen; every other one is still told
+  const missed = r.rows.flatMap((x) => x.reasons).filter((x) => !x.caught);
+  assert.deepEqual(missed.filter((x) => !/: Too big:/.test(x.reason)), []);
+  assert.equal(r.caught, r.reasons - missed.length);
+  assert.ok(r.caught >= 22, `still told: ${r.caught}`);
   assert.equal(r.stored, 0);
   assert.ok(r.rows.every((x) => x.reasons.length > 0));
 });

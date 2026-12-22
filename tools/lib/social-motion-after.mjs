@@ -47,7 +47,7 @@ export async function alphaOut({ comp, id, dir, kind = 'webm-vp9' }) {
     await renderFile(file, out, { transparent: kind });
     return { files: [name], record: { file: name, kind,
       bytes: fs.statSync(out).size } };
-  } catch (e) { return { error: String(e.message).slice(0, 400) };
+  } catch (e) { return { error: String(e.message) };
   } finally { fs.rmSync(file, { force: true }); }
 }
 
@@ -60,7 +60,7 @@ export async function loopOf({ film }) {
       direction: r.direction.verdict, seamStep: r.seamStep,
       usualStep: r.usualStep, findings: [...r.seam.findings,
         ...r.direction.findings].map((f) => f.message ?? String(f)) } };
-  } catch (e) { return { error: String(e.message).slice(0, 400) }; }
+  } catch (e) { return { error: String(e.message) }; }
 }
 
 /** The reasons a batch cannot be made; [] when it can. */
@@ -97,7 +97,7 @@ export async function batchOf({ comp, batch, id, dir }) {
       record: { rows } } : { error: `batch rows not made: ${rows
       .filter((x) => x.status !== 'done').map((x) => `${x.id} `
         + `${x.status} ${x.error ?? ''}`).join('; ')}` };
-  } catch (e) { return { error: String(e.message).slice(0, 400) };
+  } catch (e) { return { error: String(e.message) };
   } finally {
     fs.rmSync(file, { force: true });
     fs.rmSync(out, { recursive: true, force: true });
@@ -127,5 +127,5 @@ export async function dialogueOf({ dialogue, speaker }) {
       check: { notes: [], sections: [] } });
     return 'ok' in plan ? { error: plan.message }
       : { files: [], record: { fit: plan.fit, planned: true } };
-  } catch (e) { return { error: String(e.message).slice(0, 400) }; }
+  } catch (e) { return { error: String(e.message) }; }
 }

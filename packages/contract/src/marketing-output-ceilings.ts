@@ -7,7 +7,8 @@
 // from skills/platform-specs (delivery-ceilings.md and the organic
 // ceilings file); Instagram and X were read again on 2026-12-21.
 import { z } from "zod";
-import { IsoDate } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, IsoDate }
+  from "./primitives";
 
 export const MARKETING_OUTPUT_KINDS = [
   "image", "video", "story", "reel", "cover",
@@ -26,7 +27,7 @@ export const MarketingStatedCeiling = z.strictObject({
   fps: z.number().positive().max(240).optional(),
   bitrate: z.number().int().min(1).optional(),
   basis: z.enum(["delivered", "recommended"]),
-  says: z.string().min(1).max(300),
+  says: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   source: z.httpUrl(), read: IsoDate,
 }).refine((c) => [c.width, c.height, c.fps, c.bitrate]
   .some((v) => v !== undefined), "a stated ceiling states a figure");

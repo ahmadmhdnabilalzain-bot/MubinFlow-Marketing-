@@ -38,7 +38,7 @@ async function cardsStep({ file, deps, jobNumber }) {
   const doc = fileDoc(file, 'concept-cards', body);
   if (rec.status !== 'ready') {
     return fail('failed', `concept-cards held: ${rec.reasons
-      .slice(0, 4).join(' | ')}`);
+      .join(' | ')}`);
   }
   fileStep(file, 'concept-cards', { role: 'creative-director',
     model: deps.models.cd, files: [doc], costUsd: rec.costUsd });

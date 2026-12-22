@@ -38,13 +38,17 @@ describe("content-pillars", () => {
     expect(path("body.pillars.details", three))
       .toBe("body.pillars.details");
   });
-  it("rejects two pillars, at the list", () => {
-    const two = good.body.pillars.list.slice(0, 2);
-    expect(path("body.pillars.list", two)).toBe("body.pillars.list");
+  it("takes two pillars with their details (rule 4za)", () => {
+    const two = withPath(good, "body.pillars.list",
+      good.body.pillars.list.slice(0, 2));
+    const doc = withPath(two, "body.pillars.details",
+      good.body.pillars.details.slice(0, 2));
+    expect(firstIssuePath(MarketingContentPillars, doc))
+      .not.toBe("body.pillars.list");
   });
-  it("rejects nine topics for a pillar", () => {
+  it("takes nine topics for a pillar (rule 4za)", () => {
     const nine = Array.from({ length: 9 }, (_x, i) => `topic ${i}`);
     expect(path("body.pillars.details.0.topics", nine))
-      .toBe("body.pillars.details.0.topics");
+      .toBe("");
   });
 });

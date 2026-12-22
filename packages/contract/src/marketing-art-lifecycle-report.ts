@@ -72,7 +72,7 @@ const Test = z.strictObject({
 export const MarketingLifecycleReportBody = z.strictObject({
   period: marketingSection({ month: MarketingCalendarMonth,
     dataCutOff: IsoDate }),
-  headline: marketingTable(marketingProse(500), { min: 3, max: 3 }),
+  headline: marketingTable(marketingProse(500), { min: 1 }),
   listHealth: marketingSection({
     sendableList: marketingSection({
       size: MarketingCount,

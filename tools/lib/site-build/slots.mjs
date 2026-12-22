@@ -11,7 +11,6 @@ const TAGS = new Set(['div', 'span', 'figure', 'aside', 'header']);
 const SLOT = /\{\{(\w+)\}\}/g;
 const TAG = /<(\/?)([a-z0-9]+)((?:\s+class="[a-z0-9 -]*")?)\s*>/g;
 const CLASS = /^(x-[a-z0-9-]+|rv)$/;
-export const HTML_LIMIT = 2000;
 
 function tagFaults(html) {
   const out = [];
@@ -33,7 +32,6 @@ function tagFaults(html) {
 export function slotFaults(html, screen) {
   if (typeof html !== 'string') return ['html: not a string'];
   const out = [...tagFaults(html)];
-  if (html.length > HTML_LIMIT) out.push(`html: over ${HTML_LIMIT} characters`);
   // whatever is neither an allowed tag nor a slot would be a word or an
   // attribute of the seat's own
   if (html.replace(TAG, '').replace(SLOT, '').trim()) {

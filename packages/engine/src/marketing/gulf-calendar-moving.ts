@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IsoDate } from "@payroll/contract";
+import { IsoDate, MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { GULF_COUNTRIES, GULF_MOVING, GULF_MOVING_HOLIDAYS,
@@ -24,7 +24,7 @@ export const GulfAnnouncement = z.strictObject({
   hijriYear: z.number().int(),
   date: IsoDate,
   holidayDates: z.array(IsoDate).min(1).optional(),
-  source: z.string().min(1).max(200),
+  source: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   announcedOn: IsoDate,
 });
 export type GulfAnnouncement = z.infer<typeof GulfAnnouncement>;

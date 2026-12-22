@@ -5,7 +5,8 @@
 // when), with the actor `client`. Written once; a second pick is a
 // refusal, never a change.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Timestamp, text }
+  from "./primitives";
 import { MarketingClientId, MarketingStepId } from
   "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
@@ -19,9 +20,10 @@ export const MarketingConceptPick = z.strictObject({
   /** The concept picked: what every later step builds. */
   pick: MarketingStepId,
   /** Every concept shown, the pick first. */
+  // bound: rule: 4ku, the pick is among five concepts
   order: z.array(MarketingStepId).min(1).max(MARKETING_PICK_MAX),
   /** What the client liked, in their own words (may be empty). */
-  comments: z.string().max(600),
+  comments: z.string().max(MARKETING_RUNAWAY_CHARS),
   by: z.strictObject({ name: text(1, 80),
     role: z.enum(["client", "owner"]) }),
   /** When the pick was first made, and when it locks: the same moment

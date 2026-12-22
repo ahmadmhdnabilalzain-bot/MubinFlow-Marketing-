@@ -1,29 +1,31 @@
-// The questions and answers of each product page: 3 or 4, answers of 40
-// to 60 words in both languages, from the filed facts only.
+// The questions and answers of each product page, from the filed facts
+// only. How many and how long are aims (4za); an empty one is refused.
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { slugOf } from './site-facts.mjs';
 import { lineOf } from './site-filed.mjs';
 import { productOf } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
-import { arabicGroup, sizeFaults } from './site-lines-arabic.mjs';
+import { BLOCK } from './aims.mjs';
+import { arabicGroup } from './site-lines-arabic.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-export const ANSWER = [40, 60];
+export const ANSWER = BLOCK;
 const sizeOf = (id) => (id.startsWith('a-') ? ANSWER : null);
 
 const EN = 'You write the frequent questions of one product page of a UAE '
-  + 'business website, from the signed facts only: 3 or 4 questions a '
-  + 'buyer asks, each answered in 40 to 60 words. No figure, price or '
-  + 'promise of a result that the facts do not hold, never "everything". '
-  + 'Answer one JSON object {"faq":[{"question","answer"}]}.';
+  + 'business website, from the signed facts only: the questions a buyer '
+  + `asks (3 or 4 is usual), each answered (aim ${ANSWER[0]} to ${
+    ANSWER[1]} words). No figure, price or promise of a result that the `
+  + 'facts do not hold, never "everything". Answer one JSON object '
+  + '{"faq":[{"question","answer"}]}.';
 
 const englishFaults = (f) => (a) => {
   const faq = list(a.faq);
-  const out = faq.length >= 3 && faq.length <= 4 ? []
-    : ['needs 3 or 4 questions'];
+  const out = faq.length ? [] : ['holds no question'];
   faq.forEach((x, i) => out.push(
-    ...sizeFaults(`a-${i + 1}`, x.answer, sizeOf),
+    ...['question', 'answer'].filter((k) => !String(x?.[k] ?? '').trim())
+      .map((k) => `${k} ${i + 1}: is empty`),
     ...faultLines(copyFaults({ question: x.question, answer: x.answer }, f)),
     ...resultFaults(f, x.answer).map((r) => r.fault)));
   return out.map((fault) => ({ field: 'faq', fault }));

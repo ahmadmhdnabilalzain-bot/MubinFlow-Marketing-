@@ -39,11 +39,8 @@ function headlineFaults(h, S, o, shared) {
   const offer = body.filter((t) => has(S.offer, t));
   const ownWords = body.filter((t) => has(S.offer, t) || has(S.audience, t)
     || has(S.outcome, t));
-  const [lo, hi] = shared.headlineWords;
   if (n <= 1) f.push('The headline is a single word. Say what the '
     + 'company offers and for whom.');
-  else if (n < lo || n > hi) f.push(`The headline is ${n} words; keep it `
-    + `between ${lo} and ${hi}.`);
   const proc = phrase(shared.processWords, h);
   if (proc && offer.length === 0) f.push(`The headline is about a `
     + `process step ("${proc}"), not what the company offers.`);
@@ -108,10 +105,6 @@ export function firstScreenFaults(copy, opts = {}) {
     + 'the company offers (software, a platform, systems, a CRM...).');
   if (needFor) f.push('Neither the headline nor the lead says who it '
     + 'is for or what they get (businesses, companies, sectors...).');
-  const [lo, hi] = shared.leadWords;
-  const ln = count(lead);
-  if (ln < lo || ln > hi) f.push(`The lead is ${ln} words; keep it `
-    + `between ${lo} and ${hi}.`);
   f.push(...sentenceFaults('headline', headline, opts, shared),
     ...sentenceFaults('lead', lead, opts, shared),
     ...(proof ? sentenceFaults('proof line', proof, opts, shared) : []),

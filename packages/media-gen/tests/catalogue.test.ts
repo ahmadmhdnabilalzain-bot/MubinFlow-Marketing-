@@ -36,10 +36,8 @@ describe("catalogue", () => {
     expect(c.swap).toMatchObject({ from: "muse_video_2_0",
       to: "happy_wan" });
   });
-  it("skips a model with no rate or over the ceiling", () => {
-    const c: any = chooseForShot({ ...base, ceiling: 50 }, price);
-    expect(c.ok).toBe(false);
-    expect(c.message).toContain("over the 50 ceiling");
+  it("skips a model with no rate; no cost figure stops a shot (4ys)", () => {
+    expect(chooseForShot(base, () => 1_000_000).ok).toBe(true);
     const d: any = chooseForShot(base, (m) => m === "happy_wan" ? 100
       : null);
     expect(d.model).toBe("happy_wan");

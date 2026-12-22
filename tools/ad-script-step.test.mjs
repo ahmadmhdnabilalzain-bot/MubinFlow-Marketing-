@@ -20,7 +20,7 @@ test('cafe, clinic, UGC, explainer and launch pass the step unrepaired',
 });
 test('each planted bad script is sent back with its rule, then passes',
   () => {
-    assert.equal(got.planted.length, 24);
+    assert.equal(got.planted.length, 22);
     for (const p of got.planted) {
       assert.equal(p.repairs, 1, p.rule);
       assert.equal(p.named, true, p.rule);

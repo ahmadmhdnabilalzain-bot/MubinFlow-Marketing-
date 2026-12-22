@@ -8,6 +8,8 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { sendHelp } from "../../app/client/actions";
 import { Textarea } from "../app/input";
 import { Submit } from "./submit";
+import { WordGuard }
+  from "./word-guard";
 
 export type HelpLabels = { open: string; title: string; stuck: string;
   complaint: string; words: string; send: string; sent: string;
@@ -21,8 +23,10 @@ function Ask({ kind, label, l, page }: { kind: "stuck" | "complaint";
     <input type="hidden" name="page" value={page} />
     <input type="hidden" name="lang" value={l.lang} />
     <span className="app-t-label">{label}</span>
-    <Textarea name="words" required maxLength={2000} dir="auto" rows={3}
-      aria-label={l.words} placeholder={l.words} />
+    <WordGuard kind="support">
+      <Textarea name="words" required dir="auto" rows={3}
+        aria-label={l.words} placeholder={l.words} />
+    </WordGuard>
     <Submit>{l.send}</Submit>
   </form>;
 }

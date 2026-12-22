@@ -6,7 +6,7 @@ import { text } from "./primitives";
 
 /** The fields every picture row has for the words inside the picture. */
 export const marketingPictureWords = {
-  words: z.array(text(1, 80)).max(20),
+  words: z.array(text(1, 80)),
   spellingChecked: z.boolean(),
 };
 

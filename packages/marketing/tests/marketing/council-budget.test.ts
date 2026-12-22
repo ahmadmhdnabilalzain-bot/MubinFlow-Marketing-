@@ -1,7 +1,7 @@
-// The run-wide failure budget of two (LEDGER 4mq): a 5xx retry, a
-// second repair turn in a phase or a failed ask counts one slip, shared
-// by all seats (a seat's first repair per phase is free); the
-// third holds the run, so a fault costs a call or two, never the run.
+// Each seat's failure budget of two (LEDGER 4mq, per seat since 4za): a
+// 5xx retry, a second repair turn in a phase or a failed ask counts one
+// slip for that seat (its first repair per phase is free); a seat's
+// third holds the run, so one bad seat never eats another's budget.
 import { describe, expect, it } from "vitest";
 import {
   MarketingCouncilRun, MARKETING_COUNCIL_FAILURES_MAX,
@@ -52,7 +52,7 @@ describe("the failure budget", () => {
       expect(r.repairs![0]).toMatchObject({ seat: "delta", fixed: false });
       expect(r.seats[3]!.failures).toHaveLength(1);
     });
-  it("holds the run on the third failed ask, with no further ask",
+  it("gives each seat its own budget: three lost seats do not hold",
     async () => {
       resetJudge();
       const lost = (id: string) => member(id, { vendor: "openai",
@@ -62,11 +62,8 @@ describe("the failure budget", () => {
           text: `Strategy statement number ${n}.` }))] };
       const r = await marketingRunCouncil(wide, [...three(), lost("d1"),
         lost("d2"), lost("d3")], { rng: seeded(), repair: true });
-      expect(r.status).toBe("refused");
-      expect(r.refusedWhy).toMatch(/failure budget of 2 is spent/);
-      expect(r.refusedWhy).toMatch(/a run again pays only for what is/);
-      expect(r.failureBudget).toMatchObject({ limit: 2, held: true });
-      expect(r.phaseMs.review).toBe(0);
+      expect(r.failureBudget).toEqual({ limit: 2, used: 3, held: false });
+      expect(r.refusedWhy ?? "").not.toMatch(/failure budget/);
     });
   it("counts a seat that gives no answer as a slip", async () => {
     resetJudge();
@@ -77,34 +74,38 @@ describe("the failure budget", () => {
     expect(r.failureBudget).toEqual({ limit: 2, used: 1, held: false });
     expect(r.seats[3]!.failures).toHaveLength(1);
   });
-  it("counts a retry a seat asks for, and refuses the third", async () => {
+  it("counts a retry a seat asks for, and refuses its third", async () => {
     resetJudge();
     const allowed: boolean[] = [];
-    const seat = (id: string): M => { const b = member(id);
-      return { ...b, async ask(a) {
-        if (a.phase === "brainstorm") allowed.push(a.retry?.() === true);
-        return b.ask(a);
-      } }; };
-    const r = await go([seat("alpha"), seat("beta"), seat("gamma")]);
+    const b = member("alpha");
+    const greedy: M = { ...b, async ask(a) {
+      if (a.phase === "brainstorm") {
+        for (let n = 0; n < 3; n += 1) allowed.push(a.retry?.() === true);
+      }
+      return b.ask(a);
+    } };
+    const r = await go([greedy, member("beta"), member("gamma")]);
     expect(allowed).toEqual([true, true, false]);
     expect(r.status).toBe("accepted");
     expect(r.failureBudget).toEqual({ limit: 2, used: 2, held: false });
   });
-  it("holds the run when a refused retry leaves the ask failed",
-    async () => {
-      resetJudge();
-      const seat = (id: string, last: boolean): M => { const b = member(id);
-        return { ...b, async ask(a) {
-          if (a.phase === "draft") {
-            if (a.retry?.() !== true && last) throw new Error("HTTP 524");
-          }
-          return b.ask(a);
-        } }; };
-      const r = await go([seat("alpha", false), seat("beta", false),
-        seat("gamma", true)]);
-      expect(r.status).toBe("refused");
-      expect(r.failureBudget).toMatchObject({ used: 3, held: true });
-    });
+  it("holds the run when a seat fails past its own budget", async () => {
+    resetJudge();
+    const b = member("gamma");
+    const lost: M = { ...b, async ask(a) {
+      if (a.phase === "draft") {
+        while (a.retry?.() === true) { /* spend the seat's two */ }
+        throw new Error("HTTP 524");
+      }
+      return b.ask(a);
+    } };
+    const r = await go([member("alpha"), member("beta"), lost]);
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/failure budget of 2 is spent for seat/);
+    expect(r.refusedWhy).toMatch(/a run again pays only for what is/);
+    expect(r.failureBudget).toMatchObject({ limit: 2, held: true });
+    expect(r.phaseMs.review).toBe(0);
+  });
   it("counts nothing when nothing went wrong, and writes nothing",
     async () => {
       resetJudge();

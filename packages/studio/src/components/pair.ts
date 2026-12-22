@@ -64,8 +64,7 @@ export const pair = defineComponent<Props>({
     purpose: 'The same line in English and Arabic stacked in one frame, '
       + 'one box and one size, the leader first and the second '
       + '6 frames later.',
-    notFor: 'More than 7 words a language or 4 lines in the frame '
-      + '(make two files); Arabic sized by a copied percentage (the '
+    notFor: 'A paragraph; Arabic sized by a copied percentage (the '
       + 'size comes from the font entry measured scale).',
     languages: ['en', 'ar'],
     example: {
@@ -96,15 +95,4 @@ export const pair = defineComponent<Props>({
   ],
   render,
   band: (pr, env) => bandOf(env, pr.y, pr.size * 3.2, pr.size),
-  check: (pr) => {
-    const count = (s: string) => s.split(/\s+/).filter(Boolean).length;
-    const out: string[] = [];
-    for (const lang of ['en', 'ar'] as const) {
-      if (count(pr[lang]) > 7) {
-        out.push(`property "${lang}": more than 7 words; a two-language `
-          + 'frame holds 7 words a line at most');
-      }
-    }
-    return out;
-  },
 });

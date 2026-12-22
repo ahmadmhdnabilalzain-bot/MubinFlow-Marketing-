@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T18:25Z (lead)
+Updated: 2026-12-22T19:05Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -25,8 +25,17 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 18:25Z)
+## Current state (22 December, 19:05Z)
 
+- Joined since: w-site-frame, w-join-5, w-limits-3. A join left a name
+  nobody defines in the design step; mended, and `npm run defined` finds
+  such names in every tool from now on.
+- Website: w-site-inner round 5 accepted; on its last round (new captures
+  of our Marketing app: no "Behind", a fuller calendar; phone and Arabic
+  captures; About's cards). Then: join, free rebuild, every page looked
+  at, an independent look, and only then the owner is told.
+- Also running: claude/w-no-operator (no stopped order waits for a person
+  who is not there), w-blocks (reporting), w-host-2, w-approve-form.
 - The owner refused the first carousel: it was not written for the buyer.
   4zd to 4zh hold his positioning (sell complete systems per sector,
   never modules; Marketing is one manager with our app in place of a

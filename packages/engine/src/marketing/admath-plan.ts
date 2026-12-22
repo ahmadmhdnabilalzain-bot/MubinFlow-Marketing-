@@ -1,6 +1,9 @@
 // The plan checker: redoes the sums of a paid plan and names each one
 // that does not add up. It judges arithmetic only: a plan whose sums
 // add up may still be a poor plan, and the answer says so.
+import {
+  MARKETING_RUNAWAY_CHARS, MARKETING_RUNAWAY_ITEMS,
+} from "@payroll/contract";
 import { z } from "zod";
 import { amNonNegative, amPositive, amRead } from "./admath-input";
 import type { MarketingAdMathRefusal } from "./admath-input";
@@ -10,7 +13,7 @@ import {
 } from "./admath-plan-checks";
 
 const Line = z.strictObject({
-  name: z.string().min(1).max(80),
+  name: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   budget: amNonNegative.optional(),
   share: z.number().min(0).max(1).optional(),
   days: z.number().int().positive().optional(),
@@ -22,7 +25,7 @@ const Line = z.strictObject({
 });
 const Plan = z.strictObject({
   totalBudget: amNonNegative.optional(),
-  lines: z.array(Line).min(1).max(200),
+  lines: z.array(Line).min(1).max(MARKETING_RUNAWAY_ITEMS),
   totalResults: amNonNegative.optional(),
   blendedCostPerResult: amPositive.optional(),
   totalRevenue: amNonNegative.optional(),

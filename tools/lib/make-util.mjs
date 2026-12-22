@@ -46,5 +46,5 @@ export function specOf(w, base, o) {
 
 export const outOfStep = (artifact, bad, runs) => ({ runs, why: 'make-out-of-'
   + `step: ${artifact} still says what the record does not after one `
-  + `revision, so nothing is filed: ${bad.join(' | ').slice(0, 900)}` });
+  + `revision, so nothing is filed: ${bad.join(' | ')}` });
 

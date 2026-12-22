@@ -8,9 +8,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-/** At most this many rivals are kept. */
-export const RIVALS_MAX = 6;
-
 const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); }
   catch { return {}; } };
 
@@ -21,8 +18,7 @@ export function rivalsOf(order) {
   const f = order?.rivals?.file ?? (order?.intake?.file ? path.join(
     path.dirname(path.resolve(order.intake.file)), 'rivals.json') : '');
   const r = f ? read(f) : {};
-  return { readOn: r.readOn ?? '', rivals: list(r.rivals).slice(0,
-    RIVALS_MAX),
+  return { readOn: r.readOn ?? '', rivals: list(r.rivals),
     craft: list(r.craft) };
 }
 

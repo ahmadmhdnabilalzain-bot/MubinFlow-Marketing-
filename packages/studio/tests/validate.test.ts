@@ -188,10 +188,10 @@ describe('refuses with a reason a writer can act on', () => {
     expect(refusals(raw).join('\n')).toContain('is one line');
   });
 
-  it('a pair with more than seven words in a language', () => {
+  it('takes a pair of eight words: fit is measured, not counted', () => {
     const raw = composition([{ id: 'p', component: 'bilingual-pair',
       from: 0, to: 89, props: { en: 'a b c d e f g h', ar: 'مرحبا' } }]);
-    expect(refusals(raw).join('\n')).toContain('more than 7 words');
+    expect(refusals(raw).join('\n')).not.toContain('words');
   });
 
   it('JSON that is not a composition at all', () => {

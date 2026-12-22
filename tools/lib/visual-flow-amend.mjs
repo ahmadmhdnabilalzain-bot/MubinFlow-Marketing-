@@ -125,7 +125,7 @@ function changesFrom(file) {
     return { list: v?.changes };
   } catch (e) {
     return { why: `the changes file cannot be read: ${
-      String(e.message).slice(0, 120)}` };
+      String(e.message)}` };
   }
 }
 
@@ -174,10 +174,10 @@ export function amendedSuite(suite, order) {
     for (const k of Object.keys(s)) s[k] = s[k].filter((x) => x !== n);
   };
   for (const c of productChanges(order)) {
-    const name = c.name.slice(0, 60);
+    const name = c.name;
     if (c.action === 'remove') out(name);
     if (c.action === 'add' || c.action === 'change') {
-      const was = c.was?.slice(0, 60);
+      const was = c.was;
       if (was) for (const k of Object.keys(s)) {
         s[k] = s[k].map((x) => (x === was ? name : x));
       }
@@ -211,7 +211,7 @@ export async function amendCommand(file, opts, deps) {
   bad.push(...amendProblems(opts.said, opts.by, got.list, order));
   if (bad.length > 0) return refuse(bad);
   const entry = { date: uae(Date.now()).slice(0, 10),
-    by: opts.by.trim().slice(0, 80), said: opts.said,
+    by: opts.by.trim(), said: opts.said,
     changes: got.list.map(kept) };
   const n = amendmentsOf(order).length + 1;
   const w = await openMakeHost(file, order);

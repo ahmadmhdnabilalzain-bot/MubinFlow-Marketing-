@@ -34,7 +34,5 @@ export function productTask(f, name) {
   return ` Say what it covers with this filed sentence, word for word: `
     + `"${filed}" Never write "everything". ${/\bapprov/i.test(filed)
       ? 'That sentence already gives the approval line: write no other '
-        + 'sentence with "approve".' : 'Say the approval line once only.'}${
-      (filed.match(/\bAI\b/g)?.length ?? 0) > 1 ? ' In `arabic`, name AI '
-        + 'once at most; say a second mention by its meaning.' : ''}`;
+        + 'sentence with "approve".' : 'Say the approval line once only.'}`;
 }

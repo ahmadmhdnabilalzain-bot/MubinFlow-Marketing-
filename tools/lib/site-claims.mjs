@@ -40,7 +40,7 @@ function plainSource(f, sentence) {
   return named ? `The signed record of live products: ${named.name}` : null;
 }
 
-const row = (id, claim, evidence) => ({ id, claim: claim.slice(0, 200),
+const row = (id, claim, evidence) => ({ id, claim,
   type: 'fact', evidence, checked: today(), confidence: 'confirmed',
   status: 'supported', approver: 'client' });
 

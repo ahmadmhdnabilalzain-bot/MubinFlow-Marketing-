@@ -12,17 +12,24 @@ import { SITE_APPROVAL, SITE_APPROVED, siteApproval }
   from './site-approval.mjs';
 import { flatten, serial, viaFlow } from './owner-sign.mjs';
 import { noteOf } from './site-return.mjs';
+import { overName, overNote } from './client-bounds.mjs';
 import { changesPage } from './site-legal-offer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
+/** The most the order page shows of one document; a longer one says so. */
+const VIEW_MAX = 60_000;
+const shown = (all) => (all.length <= VIEW_MAX ? all
+  : `${all.slice(0, VIEW_MAX)}\n\n[This view stops here: ${
+    all.length - VIEW_MAX} more characters are in the filed document.]`);
+
 /** Only what the client is to read: never the envelope, the reviews, the
  * copy's own check notes or its claim list. */
 export function contentOf(artifact, body) {
   if (artifact !== 'website-copy') {
-    const text = flatten(body).join('\n').slice(0, 60_000);
+    const text = shown(flatten(body).join('\n'));
     // a figure nobody gave shows its reason, never a zero
     return { text: text.replace(/^( *)Gloss:/gm, '$1Meaning:')
       .replace(/^( *Not (?:Given|Known): )Not (?:given|known): /gm, '$1') };
@@ -112,6 +119,8 @@ const flow = async (args) => {
  * second press after the first finds them signed: done, not twice. */
 export function approveSiteDocs(file, { typed, by, shown }) {
   return serial(async () => {
+    const long = overName(by) ?? overName(typed, 'the word typed');
+    if (long) return { ...no('too-long'), message: long };
     const v = siteDocsView(file);
     if (v.docs.every((d) => d.state === 'approved')) return { ok: true };
     if (!v.canApprove) return no('not-ready');
@@ -127,6 +136,8 @@ export function approveSiteDocs(file, { typed, by, shown }) {
 
 export function askDocChange(file, artifact, { note, by, shown }) {
   return serial(async () => {
+    const long = overNote(noteOf(note)) ?? overName(by);
+    if (long) return { ...no('too-long'), message: long };
     const doc = siteDocsView(file).docs.find((d) => d.artifact === artifact);
     const said = noteOf(note);
     if (!said) return no('no-note');

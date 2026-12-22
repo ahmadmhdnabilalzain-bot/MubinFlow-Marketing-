@@ -71,7 +71,7 @@ export async function previewCard(card, i, d) {
     return fileRow(card, k, faults);
   } catch (e) {
     return fileRow(card, k, [`the call failed: ${
-      String(e.message).slice(0, 300)}`]);
+      String(e.message)}`]);
   }
 }
 

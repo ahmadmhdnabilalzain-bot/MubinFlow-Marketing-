@@ -29,7 +29,6 @@ describe("optimisation-plan", () => {
     ["a light that is not a colour", "body.channelStatus.0.light", "blue"],
     ["spend that is a number", "body.channelStatus.0.spendMonthToDate", 450],
     ["a layer outside the six", "body.decisionsThisWeek.0.layer", "price"],
-    ["four decisions", "body.decisionsThisWeek", dec(4)],
     ["a pacing ratio outside the band with no cause",
       "body.reconciledPosition.pacing.0.ratio", 1.4],
   ])("rejects %s, at its path", (name, p, value) => {
@@ -37,6 +36,11 @@ describe("optimisation-plan", () => {
       : name.startsWith("a pacing")
         ? "body.reconciledPosition.pacing.0.cause" : p;
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["four decisions", "body.decisionsThisWeek", dec(4)],
+  ])("takes %s: no limit (4za)", (name, p, value) => {
+    expect(path(p, value)).toBe("");
   });
   it("accepts a pacing ratio outside the band with its cause", () => {
     const pace = [{ channel: "All", planned: "100.00", actual: "140.00",

@@ -38,5 +38,10 @@ export function trimPrompt(prompt, concept, target) {
   return rows.filter((r) => kept.has(r.at)).map((r) => r.s).join(' ');
 }
 
+/** The sentences of `prompt` that `cut` no longer holds: said in the
+ * result, so nothing is left out without a word of it. */
+export const leftOut = (prompt, cut) => sentences(prompt)
+  .filter((s) => !cut.includes(s));
+
 /** Whether a fault line is the length fault. */
 export const isLength = (f) => /^the prompt is \d+ characters/.test(f);

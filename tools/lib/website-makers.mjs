@@ -155,7 +155,7 @@ export function makersFor(deps = {}) {
   const cards = cardDeps(deps);
   if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
-    capUsd: deps.floorCapUsd, extra: deps.floorArgs ?? [],
+    extra: deps.floorArgs ?? [],
     ...(deps.floorRun ? { run: deps.floorRun }
       : {}) });
   for (const [s, why] of Object.entries(GAPS)) {

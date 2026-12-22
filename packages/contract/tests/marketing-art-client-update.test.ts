@@ -17,14 +17,18 @@ describe("client-update", () => {
       + ".status", "ok"],
     ["a due date that is words", "body.progressAgainstThePlan.dueNextWeek.0"
       + ".date", "next week"],
+    ["a window that is words", "body.resultsThisWeek.0.window.from", "June"],
+    ["a time that is words", "body.meeting.nextMeeting.time", "ten"],
+  ])("rejects %s, at its path", (_n, p, value) => {
+    expect(path(p, value)).toBe(p);
+  });
+  it.each([
     ["two deliverables, not three", "body.progressAgainstThePlan.dueNextWeek",
       [{ deliverable: "a", date: "2026-06-12" },
         { deliverable: "b", date: "2026-06-13" }]],
     ["six results", "body.resultsThisWeek",
       Array.from({ length: 6 }, () => good.body.resultsThisWeek[0])],
-    ["a window that is words", "body.resultsThisWeek.0.window.from", "June"],
-    ["a time that is words", "body.meeting.nextMeeting.time", "ten"],
-  ])("rejects %s, at its path", (_n, p, value) => {
-    expect(path(p, value)).toBe(p);
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });

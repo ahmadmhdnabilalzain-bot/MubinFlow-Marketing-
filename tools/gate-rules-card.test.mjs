@@ -68,7 +68,7 @@ test('version 30\'s five, cut to cards, are refused for what they typed '
     .test(f)), 'typed product names');
   assert.ok(by('card-facts').some((f) => /licence or registration/
     .test(f)), 'a typed licence line (council-4)');
-  assert.ok(by('card-size').length === 5, 'all five are long');
+  assert.deepEqual(by('card-size'), [], 'length is an aim (4za)');
   assert.ok(by('card-stock').some((f) => /orbits/.test(f)));
   assert.ok(by('card-coverage').some((f) => /leaves it out/.test(f)));
   assert.ok(by('card-whole-offer').length >= 2);
@@ -102,21 +102,14 @@ test('each gate refuses on its own', () => {
   assert.match(f({ headline: 'Systems' }, 'card-copy'), /headline/i);
 });
 
-test('the lead and headline word counts are the copy gate\'s own', () => {
+test('a card headline, lead or card of any length passes the gates', () => {
   const o = ownOrder();
-  const filled = (n) => `${Array(n).fill('systems').join(' ')}`;
-  const L = (n) => run(o, [good({ lead: filled(n) })]).filter((x) =>
-    /lead is \d+ words/.test(x.fault));
-  assert.equal(L(11).length, 1);
-  assert.equal(L(12).length, 0);
-  assert.equal(L(35).length, 0);
-  assert.equal(L(36).length, 1);
-  const H = (n) => run(o, [good({ headline: Array(n).fill('platform')
-    .join(' ') })]).filter((x) => /headline is \d+ words/.test(x.fault));
-  assert.equal(H(2).length, 1);
-  assert.equal(H(3).length, 0);
-  assert.equal(H(12).length, 0);
-  assert.equal(H(13).length, 1);
+  const many = (w, n) => Array(n).fill(w).join(' ');
+  for (const patch of [{ lead: many('systems', 40) }, { lead: 'Systems.' },
+    { headline: many('platform', 20) }, { motion: many('calm', 300) }]) {
+    const faults = run(o, [good(patch)]).map((x) => x.fault).join('|');
+    assert.doesNotMatch(faults, /words;|is \d+ words|has \d+ words/);
+  }
 });
 
 test('a card never names a rival or the craft benchmark', () => {

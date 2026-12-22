@@ -1,8 +1,9 @@
 // The shape of one page's copy (W-SITE-DOCS), as the page builder reads
-// it: "# " heading first, the same "## " sections in both languages, a
-// 40 to 60 word answer paragraph under every heading (LEDGER 4tc, the
-// build's own gate), and on the home page only, "---" before footer
-// lines. Pure; every fault at once.
+// it: "# " heading first, the same "## " sections in both languages, an
+// answer paragraph under every heading (LEDGER 4tc, the build's own
+// gate; its length is an aim), and on the home page only, "---" before
+// footer lines. Pure; every fault at once.
+import { BLOCK } from './aims.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { parseCopy } from './site-build/copy-parse.mjs';
 
@@ -39,15 +40,16 @@ export function shapeFaults(text, { heading, count, home } = {}) {
   if (heads.some((x) => /\bAI\b|artificial intelligence/i.test(x.t))) {
     out.push('names AI in a heading');
   }
-  return [...out, ...answerBlockFaults(asHtml(doc), false)];
+  return [...out, ...answerBlockFaults(asHtml(doc))];
 }
 
+const [LOW, HIGH] = BLOCK;
 /** What the writer is told, with one short example. */
 export const SHAPE = 'Shape of the page text, exactly:\n'
   + '- first line "# " and the page heading;\n'
-  + '- directly under it one paragraph of 40 to 60 words;\n'
-  + '- then 2 or 3 sections, each a "## " heading line with its own '
-  + 'paragraph of 40 to 60 words directly under it;\n'
-  + '- a blank line between blocks; at most 1800 characters in all.\n'
-  + 'Example:\n# Orders in one place\n\n(one paragraph, 40 to 60 words)'
-  + '\n\n## How a day runs\n\n(one paragraph, 40 to 60 words)';
+  + `- directly under it one paragraph, aim ${LOW} to ${HIGH} words;\n`
+  + '- then sections (2 or 3 is usual), each a "## " heading line with '
+  + `its own paragraph (aim ${LOW} to ${HIGH} words) directly under it;\n`
+  + '- a blank line between blocks.\n'
+  + 'Example:\n# Orders in one place\n\n(one paragraph)'
+  + '\n\n## How a day runs\n\n(one paragraph)';

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkScript, requiredScriptReasons } from
   './ad-script-check.mjs';
-import { BAD, BAD_SHAPES, GOOD } from
+import { BAD, BAD_SHAPES, GOOD, ONCE_REFUSED } from
   './lib/ad-script-fixtures.mjs';
 
 const rules = (s) => [...new Set(checkScript(s).map((f) => f.rule))];
@@ -22,12 +22,17 @@ for (const [rule, s] of [...BAD, ...BAD_SHAPES]) {
   });
 }
 
+for (const [name, s] of ONCE_REFUSED) {
+  test(`${name} is no longer a fault (rule 4za)`, () => {
+    assert.deepEqual(checkScript(s), []);
+  });
+}
+
 test('every rule of the check has a planted script', () => {
   const all = ['beat-order', 'explainer-length', 'words-per-second',
     'scene-idea', 'launch-sequence', 'reveal-beat', 'off-beat',
     'launch-cta', 'calendar-order', 'cutdown', 'missing-field', 'no-proof',
-    'long-sentence',
-    'no-open-question', 'many-asks', 'no-picture', 'bad-picture-source',
+    'many-asks', 'no-picture', 'bad-picture-source',
     'onscreen-length'];
   assert.deepEqual(all.filter((r) => ![...BAD, ...BAD_SHAPES]
     .some(([x]) => x === r)), []);

@@ -57,7 +57,7 @@ describe("folded statements", () => {
     expect(Number(t.rows[0]!.last_ms)).toBe(now());
   });
 
-  it("reserves the budget in one statement and refuses past the cap",
+  it("reserves in one statement and flags, never refuses, past the cap",
     async () => {
       const db = await freshQueue();
       await setBudget(db, "acme-co", 250);
@@ -67,10 +67,10 @@ describe("folded statements", () => {
       expect(await reserveBudget(db, "acme-co", "d2", 300)).toBe(false);
       await settleBudget(db, "acme-co", "d1", 100, 40);
       expect(await spendOf(db, "acme-co", "d1")).toMatchObject(
-        { reserved: 100, spent: 40 });
-      expect(await reserveBudget(db, "acme-co", "d1", 110)).toBe(true);
-      expect(await reserveBudget(db, "other-co", "d1", 21, 20)).toBe(false);
+        { reserved: 200, spent: 40 });
       expect(await reserveBudget(db, "other-co", "d1", 20, 20)).toBe(true);
+      expect(await reserveBudget(db, "other-co", "d1", 21, 20)).toBe(false);
+      expect((await spendOf(db, "other-co", "d1")).reserved).toBe(41);
     });
 
   it("never lets two asks at once pass the budget", async () => {
@@ -79,6 +79,7 @@ describe("folded statements", () => {
     const r = await Promise.all(Array.from({ length: 6 }, () =>
       reserveBudget(db, "acme-co", "d1", 100)));
     expect(r.filter(Boolean)).toHaveLength(2);
+    expect((await spendOf(db, "acme-co", "d1")).reserved).toBe(600);
   });
 
   it("takes and gives back several dimensions together", async () => {

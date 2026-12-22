@@ -3,7 +3,7 @@
 // pictures has those pictures seen instead.
 import { SLIDE, WORD, xmlLines } from "./office-text";
 import { sheetPages } from "./office-sheet";
-import type { PagePlan, Plan, ReaderLimits, SeePart } from "./types";
+import type { PagePlan, Plan, SeePart } from "./types";
 import { readZip, zipText, type ZipEntry } from "./zip";
 import { attr, tokens } from "./xml";
 
@@ -66,18 +66,16 @@ export function slidesPlan(bytes: Uint8Array): Plan | null {
   names.forEach((name, i) => {
     const text = xmlLines(zipText(z, name) ?? "", SLIDE).join("\n");
     const pics = text.length >= MIN_TEXT ? [] : slideImages(z, name);
-    const first = pics[0];
-    pages.push(first ? { n: i + 1, text: "", see: first }
+    const [first, ...more] = pics;
+    pages.push(first ? { n: i + 1, text: "", see: first, more }
       : { n: i + 1, text });
   });
   return { kind: "slides", pages, leftOut: [] };
 }
 
 /** An Excel file: each sheet a page, rows as lines. */
-export function sheetPlan(bytes: Uint8Array, lim: ReaderLimits):
-Plan | null {
+export function sheetPlan(bytes: Uint8Array): Plan | null {
   const z = readZip(bytes);
   if (!z || !z.has("xl/workbook.xml")) return null;
-  const r = sheetPages(z, lim.maxRows);
-  return { kind: "sheet", pages: r.pages, leftOut: r.leftOut };
+  return { kind: "sheet", pages: sheetPages(z), leftOut: [] };
 }

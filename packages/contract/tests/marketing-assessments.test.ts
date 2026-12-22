@@ -59,9 +59,9 @@ describe("an assessment body", () => {
   it("refuses a top three naming no opportunity", () => {
     expect(bodyPath("topThree", ["zzz"])).toBe("topThree.0");
   });
-  it("refuses more than three in the top three", () => {
+  it("refuses one opportunity named twice in the top three", () => {
     expect(bodyPath("topThree", ["o1", "o2", "o3", "o3"]))
-      .toBe("topThree");
+      .toBe("topThree.3");
   });
   it.each(["This will double your orders.", "We guarantee page one.",
     "It lifts sales by 40% more than now."])("refuses %s", (s) => {

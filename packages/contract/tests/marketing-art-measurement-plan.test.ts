@@ -25,10 +25,10 @@ describe("measurement-plan", () => {
     expect(path(p, value)).toBe(p);
   });
 
-  it.each([[2], [6]])("rejects %i decisions, at the list", (n) => {
+  it.each([[2], [6]])("takes %i decisions (rule 4za)", (n) => {
     const rows = Array.from({ length: n },
       (_x, i) => good.body.decisions[i % 4]);
-    expect(path("body.decisions", rows)).toBe("body.decisions");
+    expect(path("body.decisions", rows)).toBe("");
   });
   it("rejects an undercount over 100 percent", () => {
     expect(path("body.events.offline.undercount", 150))

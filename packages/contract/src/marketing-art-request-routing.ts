@@ -49,7 +49,7 @@ export const MarketingRequestRoutingBody = z.strictObject({
   request: Request,
   change: Change,
   effect: Effect,
-  options: marketingTable(Option, { min: 2, max: 3 }),
+  options: marketingTable(Option, { min: 1 }),
   recommendation: marketingProse(2500),
 }).superRefine((b, ctx) => {
   const { hours, rate, price } = b.change;

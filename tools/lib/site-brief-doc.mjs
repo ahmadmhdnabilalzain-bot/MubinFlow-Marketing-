@@ -1,12 +1,11 @@
 // website-brief, built from the signed brief, its amendments and the
-// picked concept (W-SITE-DOCS). Code writes it; a writer seat restates
-// only what does not fit whole. A figure no signed document states reads
+// picked concept (W-SITE-DOCS). Code writes it, every
+// line whole. A figure no signed document states reads
 // "not given" with its reason: none is filled in.
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { pageRows } from './site-rows.mjs';
 import { GIVEN } from './host-settings.mjs';
 import { captureFolders } from './site-proof.mjs';
-import { sized } from './site-sentences.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const notGiven = (what) => ({ notGiven:
@@ -27,10 +26,9 @@ function measureOf(goal, f) {
     + 'Never counted as a contact request';
 }
 
-async function goalsOf(f, ctx) {
-  const lead = { goal: await sized(ctx, f, { field: 'goal', max: 300,
-    must: [f.lead ? `Contact requests: ${f.lead}`
-      : 'Every confirmed page live in English and Arabic.'] }),
+function goalsOf(f) {
+  const lead = { goal: f.lead ? `Contact requests: ${f.lead}`
+    : 'Every confirmed page live in English and Arabic.',
   measure: f.metric || 'Confirmed pages live in both languages',
   target: typeof f.targetValue === 'number'
     ? { value: f.targetValue, unit: 'count' } : notGiven('a target'),
@@ -54,15 +52,13 @@ function launchOf(f) {
   return { notGiven: `Not given as a date; the client wrote: ${said}` };
 }
 
-async function audiencesOf(f, ctx) {
+function audiencesOf(f) {
   const device = 'Phone and desktop';
   const what = list(f.products).length
     ? 'a complete system for their sector' : 'what is offered';
-  const main = { who: await sized(ctx, f, { field: 'who', max: 200,
-    must: [f.audience || 'Not stated in the signed brief.'] }),
+  const main = { who: f.audience || 'Not stated in the signed brief.',
   need: `See in seconds ${what} and reach it in one step.`, device };
-  return f.second ? [main, { who: await sized(ctx, f, { field: 'who-2',
-    max: 200, must: [f.second] }),
+  return f.second ? [main, { who: f.second,
   need: 'Judge how it serves their staff and clients, on the screens with '
     + 'demo data.', device }] : [main];
 }
@@ -72,20 +68,15 @@ const hostLines = (f) => [['inbox', 'Contact requests inbox'],
   ['app', 'Client app address']].filter(([k]) => f.host?.[k])
   .map(([, what]) => `\n${what}: ${GIVEN}.`).join('');
 
-const limitsOf = async (f, ctx) => {
+const limitsOf = (f) => {
   // each footer line stands alone: only so is the maker line exempt
   const footer = f.footer?.lines?.length
     ? `\nFooter on every page, exactly:\n${f.footer.lines.join('\n')}\n${
       f.footer.note}` : '';
-  const out = [];
-  for (const [n, ban] of list(f.bans ?? f.forbidden).entries()) {
-    out.push(await sized(ctx, f, { field: `ban-${n}`, max: 200,
-      must: [ban] }));
-  }
+  const out = list(f.bans ?? f.forbidden);
   return { budget: notGiven('a website budget'),
     deliveryWeeks: notGiven('a delivery time'),
-    tech: await sized(ctx, f, { field: 'tech', max: 600,
-      must: [`Forms: ${f.tools}${hostLines(f)}${footer}`.trim()] }),
+    tech: `Forms: ${f.tools}${hostLines(f)}${footer}`.trim(),
     outOfScope: out.filter((x) => !/headline|verbatim|as written/i
       .test(x)) };
 };
@@ -120,20 +111,20 @@ const handOff = (order, f) => [
   .map((row) => ({ ...row, by: today() }));
 
 const personOf = (f) => (f.approver
-  ? { name: 'Not known', role: f.approver.slice(0, 120) }
+  ? { name: 'Not known', role: f.approver }
   : { name: 'The client\'s own team', role: 'Approves on the order page' });
 
 export async function websiteBrief(order, f, ctx) {
   const person = personOf(f);
-  const body = { goals: await goalsOf(f, ctx),
-    pages: await pageRows(f, ctx),
-    audienceAndProof: { audiences: await audiencesOf(f, ctx),
+  const body = { goals: goalsOf(f),
+    pages: pageRows(f),
+    audienceAndProof: { audiences: audiencesOf(f),
       proof: list(f.proof) },
     languages: { languages: ['English', 'Modern Standard Arabic'],
       bothOn: 'Every page is published in English and in Arabic, right '
         + 'to left. English as the default is our assumption, to be '
         + 'confirmed.', defaultLanguage: 'English' },
-    limits: await limitsOf(f, ctx),
+    limits: limitsOf(f),
     launchAndApproval: { launchDate: launchOf(f), approver: person,
       delegate: person } };
   const envelope = envelopeOf('website-brief', order, openOf(f),

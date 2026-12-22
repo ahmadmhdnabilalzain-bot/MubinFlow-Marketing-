@@ -7,6 +7,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { boundedText } from "./marketing-bounds";
 
 const Spend = z.strictObject({
   name: text(1, 120),
@@ -16,7 +17,7 @@ const Spend = z.strictObject({
 });
 
 const Unknown = z.strictObject({
-  requestId: text(1, 120),
+  requestId: boundedText(1, 120, "id"),
   step: text(1, 80),
   provider: text(1, 40),
   outcome: z.enum(["error", "timeout", "unknown"]),
@@ -34,7 +35,7 @@ const Balance = z.strictObject({
 /** The body of a usage report: what a job's paid calls cost so far. */
 export const MarketingUsageReportBody = z.strictObject({
   scope: marketingSection({
-    job: text(1, 40),
+    job: boundedText(1, 40, "id"),
     at: z.enum(["step", "delivery"]),
     step: text(1, 80),
     from: MarketingGulfTime,

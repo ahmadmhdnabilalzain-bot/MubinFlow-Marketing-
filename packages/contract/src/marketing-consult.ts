@@ -6,6 +6,7 @@ import { Timestamp, text } from "./primitives";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import { MarketingClientId } from "./marketing-product-ids";
+import { boundedText } from "./marketing-bounds";
 
 /** What a consult may hold: the most characters and options. */
 export const MARKETING_CONSULT_LIMITS = {
@@ -29,7 +30,7 @@ export const MarketingConsultInput = z.strictObject({
   // agent in words that say what to do instead.
   to: text(1, 60),
   question: text(1, L.question),
-  options: z.array(text(1, L.option)).min(1).max(L.options).optional(),
+  options: z.array(text(1, L.option)).min(1).optional(),
   ref: MarketingConsultRef.optional(),
 });
 export type MarketingConsultInput = z.infer<typeof MarketingConsultInput>;
@@ -39,7 +40,7 @@ export const MarketingConsultAnswerInput = z.strictObject({
   client,
   consult: text(1, 120),
   answer: text(1, L.answer),
-  choice: z.number().int().min(0).max(L.options - 1).optional(),
+  choice: z.number().int().min(0).optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -47,21 +48,22 @@ export type MarketingConsultAnswerInput =
 /** The record of a consult, kept from the question to the answer.
  * Key: its id. */
 export const MarketingConsult = z.strictObject({
-  id: text(1, 120),
+  id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   asker: MarketingAgentId,
   to: MarketingAgentId,
   askerTask: text(1, 120),
   consultTask: text(1, 120),
+  // bound: guard: consults per task, so agents cannot loop
   n: z.number().int().min(1).max(L.perTask),
   question: text(1, L.question),
-  options: z.array(text(1, L.option)).max(L.options).optional(),
+  options: z.array(text(1, L.option)).optional(),
   ref: MarketingRef.optional(),
   /** The job the colleague's task is booked under, as text. */
-  jobRef: text(1, 120).optional(),
+  jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered"]),
   answer: text(1, L.answer).optional(),
-  choice: z.number().int().min(0).max(L.options - 1).optional(),
+  choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
 }).superRefine((c, ctx) => {

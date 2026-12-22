@@ -41,8 +41,9 @@ export default async function Support({ searchParams }: {
     emailHint: t("emailHint"), emailSaved: t("emailSaved"),
     message: t("message"), messageHint: t("messageHint"),
     send: t("send") };
-  const err = q.e ? (["bad-input", "bad-email", "too-many"].includes(q.e)
-    ? q.e : "other") : null;
+  const err = q.e ? (["bad-input", "bad-email", "too-many", "too-long"]
+    .includes(q.e) ? q.e : "other") : null;
+  const refusal = await getTranslations("refusal");
   return <main className={"app-scope rise mx-auto max-w-3xl px-4 pb-24 "
     + "pt-6 md:px-8"}>
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -82,7 +83,8 @@ export default async function Support({ searchParams }: {
           hint={t("sentBody")} action={<CircleCheck size={20} aria-hidden
             className="text-app-ok" />} /></Card> : <Card className="mt-4">
         {err ? <p role="alert" className="app-t-small mb-4 text-app-bad">
-          {t(`error.${err}`)}</p> : null}
+          {err === "too-long" ? refusal("too-long")
+            : t(`error.${err}`)}</p> : null}
         <SupportForm w={w} email={mine ? mine.email : null}
           orders={mine?.orders ?? []} error={err} />
       </Card>}

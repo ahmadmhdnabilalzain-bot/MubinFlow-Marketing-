@@ -13,7 +13,6 @@ import {
 } from './site-legal.mjs';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateGroups, gateOnce } from './site-gate-lines.mjs';
-import { sized } from './site-sentences.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { headlineAr } from './site-sheet-doc.mjs';
 import { glossesOf } from './site-copy-gloss.mjs';
@@ -22,7 +21,7 @@ import { lineParts } from './site-copy-parts.mjs';
 import { actionsOn } from './site-cta.mjs';
 import {
   HOME_STEP, ROLE, RULES, arabicFaults, arabicTask, englishFaults,
-  englishTask, isHome, keyFor, pageGroup, pageRow, sizeFaults, stepOf,
+  englishTask, isHome, keyFor, pageGroup, pageRow, stepOf,
 } from './site-copy-page.mjs';
 
 async function writePage(ctx, f, name) {
@@ -47,7 +46,7 @@ const labelFaults = (f, sent) => (back) => {
     String(back.find((l) => l.id === id)?.ar ?? '').trim()]));
   return [...Object.entries(said).filter(([, v]) => !v)
     .map(([k]) => `${k}: did not come back`),
-  ...faultLines(copyFaults(said, f)), ...faultLines(sizeFaults(said))];
+  ...faultLines(copyFaults(said, f))];
 };
 
 /** A legal page's group: the client's text as filed, our Arabic labels. */
@@ -99,15 +98,12 @@ const claimsOf = (f, claim) => (claim ? [{ id: 'c1', claim,
 checked: today(), confidence: 'confirmed', status: 'supported',
 approver: 'client' }] : []);
 
-/** The writer's brief as the document keeps it, whole sentences. */
-async function briefOf(ctx, f) {
-  const at = (field, text, max) => sized(ctx, f, { field, max,
-    must: [text] });
+/** The writer's brief as the document keeps it, whole. */
+function briefOf(f) {
   const acts = actionsOn('home', f).map((p) => `${p.label} (${p.name}).`);
-  return { concept: await at('concept', f.concept.centralIdea, 500),
-    reader: await at('reader', f.offerWords || f.sector, 500),
-    singleAction: await at('single-action',
-      acts.join(' ') || f.action, 200),
+  return { concept: f.concept.centralIdea,
+    reader: f.offerWords || f.sector,
+    singleAction: acts.join(' ') || f.action,
     arabic: { register: 'msa', digits: 'western',
       address: 'Plural, to the business.' } };
 }
@@ -148,8 +144,7 @@ export async function websiteCopy(order, given, seats) {
   const byName = await reglossed(ctx, f,
     await gatedPages(ctx, done.map((d) => d.value)));
   const claim = f.concept.message && f.pages.some(isHome)
-    ? await sized(ctx, f, { field: 'claim', max: 200,
-      must: [f.concept.message] }) : '';
+    ? f.concept.message : '';
   const pages = wanted.map((p) => (LEGAL.test(p)
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
   const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
@@ -157,7 +152,7 @@ export async function websiteCopy(order, given, seats) {
   const { screen, turns, form, home, faqs } = await lineParts(ctx, f,
     concept, h1);
   const changes = await legalChanges(ctx, f);
-  const brief = { ...await briefOf(ctx, f),
+  const brief = { ...briefOf(f),
     ...copyRecord(order, f, rivalsOf(order), ctx.gateRecords) };
   const body = { brief, pages: pages.map((p) => (faqs.has(p.path)
     ? { ...p, faq: faqs.get(p.path) } : p)),

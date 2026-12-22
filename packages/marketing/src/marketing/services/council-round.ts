@@ -20,7 +20,7 @@ import type {
 
 type Seat = Omit<MarketingCouncilSeat, "core" | "cited">;
 
-/** The run's failure budget is spent (LEDGER 4mq): it stops here, and
+/** A seat's failure budget is spent (LEDGER 4mq): the run stops here, and
  * the answers filed so far are kept for a run again. */
 export class Hold extends Error {}
 
@@ -32,8 +32,10 @@ export type CouncilRun = {
   arabic: boolean;
   /** A slip in shape or reading is asked once more. */
   repair: boolean;
-  /** Slips used: a 5xx retry, a repair turn or a failed ask counts one. */
+  /** Slips used: a 5xx retry, a repair turn or a failed ask counts one.
+   * The budget is each seat's own; `slips` is the run's total. */
   slips: number;
+  seatSlips: Map<string, number>;
   seats: Map<string, Seat>;
   /** The seat and phase pairs whose one free repair is spent: the
    * first repair of a seat in a phase costs the run no slip. */
@@ -57,7 +59,7 @@ export function startRun(members: MarketingCouncilMember[],
   return { members, now, acked: new Map(), read: new Map(),
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
-    repair: o.repair !== false, slips: 0,
+    repair: o.repair !== false, slips: 0, seatSlips: new Map(),
     repairs: [], repaired: new Set(), renewed: new Set(),
     phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
@@ -87,24 +89,31 @@ const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
   else signal.addEventListener("abort", stop, { once: true });
 });
 
-/** Counts one slip against the run's budget; false when it is spent. */
-export function take(r: CouncilRun): boolean {
+const slipsOf = (r: CouncilRun, id: string) => r.seatSlips.get(id) ?? 0;
+
+/** Counts one slip against the seat's budget; false when it is spent. */
+export function take(r: CouncilRun, id: string): boolean {
   r.slips += 1;
-  return r.slips <= MARKETING_COUNCIL_FAILURES_MAX;
+  r.seatSlips.set(id, slipsOf(r, id) + 1);
+  return slipsOf(r, id) <= MARKETING_COUNCIL_FAILURES_MAX;
 }
 
-/** A seat's own retry after a 5xx: a slip, if the budget has one left.
+/** A seat's own retry after a 5xx: a slip, if its budget has one left.
  * A refused retry costs nothing unless the ask then fails. */
-function retryAllowed(r: CouncilRun): boolean {
-  if (r.slips >= MARKETING_COUNCIL_FAILURES_MAX) return false;
-  r.slips += 1;
-  return true;
+function retryAllowed(r: CouncilRun, id: string): boolean {
+  if (slipsOf(r, id) >= MARKETING_COUNCIL_FAILURES_MAX) return false;
+  return take(r, id);
 }
 
-const held = (r: CouncilRun) => new Hold(`the failure budget of ${
-  MARKETING_COUNCIL_FAILURES_MAX} is spent (${r.slips} slips: retries, `
-  + "repairs or failed asks): the run is held; its answers are filed and "
-  + "a run again pays only for what is missing");
+/** Whether any seat has spent more than its budget. */
+export const budgetSpent = (r: CouncilRun) => [...r.seatSlips.values()]
+  .some((n) => n > MARKETING_COUNCIL_FAILURES_MAX);
+
+const held = (r: CouncilRun, id: string) => new Hold(`the failure budget `
+  + `of ${MARKETING_COUNCIL_FAILURES_MAX} is spent for seat ${id} `
+  + `(${slipsOf(r, id)} slips: retries, repairs or failed asks): the run `
+  + "is held; its answers are filed and a run again pays only for what "
+  + "is missing");
 
 type Reader<T> = (m: MarketingCouncilMember,
   a: MarketingCouncilAnswer) => T;
@@ -119,7 +128,8 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
   const ask = async (prompt: string) => {
     const seen = seenBy(member, r.arabic, system, prompt);
     const a = await Promise.race([member.ask({ phase, ...seen,
-      signal: r.ctl.signal, retry: () => retryAllowed(r) }),
+      signal: r.ctl.signal,
+      retry: () => retryAllowed(r, member.id) }),
     late(r.ctl.signal)]);
     spend(r, member.id, a);
     const files = r.read.get(member.id) ?? new Set<string>();
@@ -133,7 +143,9 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
     if (breached(e) && r.repair && !r.ctl.signal.aborted) {
       return refusedOnce(r, member, phase, e, (p) => ask(withRepair(text, p)));
     }
-    if (!r.ctl.signal.aborted && !take(r)) throw held(r);
+    if (!r.ctl.signal.aborted && !take(r, member.id)) {
+      throw held(r, member.id);
+    }
     throw e;
   });
   let value: T;
@@ -211,7 +223,9 @@ async function refusedOnce(r: CouncilRun, member: MarketingCouncilMember,
     }
   }
   r.repairs.push({ ...note, fixed: false });
-  if (!r.ctl.signal.aborted && !take(r)) throw held(r);
+  if (!r.ctl.signal.aborted && !take(r, member.id)) {
+    throw held(r, member.id);
+  }
   throw err;
 }
 
@@ -225,7 +239,7 @@ async function repaired<T>(r: CouncilRun, member: MarketingCouncilMember,
   r.repaired.add(`${member.id}|${phase}`);
   // a seat's first repair in a phase costs the run no slip (LEDGER 4mq:
   // a fault costs one call, never the run); a later one is a slip
-  if (!free && !take(r)) throw held(r);
+  if (!free && !take(r, member.id)) throw held(r, member.id);
   const problem = first instanceof Error ? first.message : "no answer";
   const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
   let value: T;

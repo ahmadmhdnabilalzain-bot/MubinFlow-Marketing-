@@ -7,9 +7,8 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 Use for: The same line in English and Arabic stacked in one frame, one box and
 one size, the leader first and the second 6 frames later.
-Never for: More than 7 words a language or 4 lines in the frame (make two
-files); Arabic sized by a copied percentage (the size comes from the font
-entry measured scale).
+Never for: A paragraph; Arabic sized by a copied percentage (the size comes
+from the font entry measured scale).
 Languages: en and ar.
 
 Properties:
@@ -127,8 +126,8 @@ Worked example (frames 0 to 59):
 Use for: A short stack of facts, one per line, each arriving after the one
 before with a dot or a rule at its reading start: the three facts of a
 listing, the three benefits of an offer.
-Never for: More than five items or long sentences (a fact is two to four
-words); a paragraph; a price (use counter).
+Never for: Long sentences or a paragraph (a fact is a short phrase); a price
+(use counter).
 Languages: en and ar.
 
 Properties:

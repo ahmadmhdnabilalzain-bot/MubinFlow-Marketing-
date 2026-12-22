@@ -3,6 +3,7 @@
 // if none holds and one does, and passes only when all pass. Facts a
 // kind of piece needs and the caller left out hold it: unread counts
 // as not shown. A pass is "within the rules we hold", never "legal".
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { z } from "zod";
 import {
   MARKETING_PREFLIGHT_NOTE, marketingPreflightBad,
@@ -21,7 +22,7 @@ import { marketingRefuse } from "./common";
 
 const Input = z.strictObject({
   kind: z.enum(["post", "ad", "creator-post", "message"]),
-  text: z.string().max(20000),
+  text: z.string().max(MARKETING_RUNAWAY_CHARS),
   today: marketingPreflightDate,
   claims: z.unknown().optional(),
   offer: z.unknown().optional(),

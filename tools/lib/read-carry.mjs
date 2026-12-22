@@ -59,7 +59,7 @@ export function carriedFaults(order, text) {
       for (const [k, re] of Object.entries(CARRIED)) {
         if (a[k] && re.test(unknown) && !addressOpen(a[k], unknown)) {
           out.push(`the read says "Not known" of `
-          + `${k}, which the client answered: ${a[k].slice(0, 120)}; `
+          + `${k}, which the client answered: ${a[k]}; `
           + 'write that answer on the line');
         }
       }

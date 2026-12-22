@@ -70,7 +70,7 @@ function extraFaults({ s, expected, prompt }) {
   if (writing.length) out.push(`${at}: the prompt asks for words on `
     + `screen the plan did not (${writing.join(', ')})`);
   if (added.length && !out.length) out.push(`${at}: the prompt holds `
-    + `words the plan did not ask for: ${added.slice(0, 8).join(', ')}`);
+    + `words the plan did not ask for: ${added.join(', ')}`);
   return out;
 }
 

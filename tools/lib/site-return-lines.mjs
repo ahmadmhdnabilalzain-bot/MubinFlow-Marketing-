@@ -7,11 +7,9 @@ import { seatRepaired } from './site-seat.mjs';
 import { listed } from './site-copy-points.mjs';
 import { ANSWER } from './site-faq.mjs';
 import { resultFaults } from './site-claims.mjs';
-import { sizeFaults } from './site-lines-arabic.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
-const MAX = 600;
 
 /** Each part as [id, { en, ar }], in the field's own objects. */
 export const LINES_OF = {
@@ -43,18 +41,16 @@ const RULES_BOTH = RULES.replace('Correct the Arabic of only the lines the '
   .replace('The English stays. ', '')
   .replace('{"id","ar"}', '{"id","en","ar"}');
 
-const answerSize = (id) => (id.startsWith('a-') ? ANSWER : null);
-const ANSWERS = ' Each answer line (id "a-...") has 40 to 60 words.';
+const ANSWERS = ` Aim for ${ANSWER[0]} to ${ANSWER[1]} words in each `
+  + 'answer line (id "a-...").';
 
-const faultsOf = (f, sent, size) => (a) => list(a.lines).flatMap((
+const faultsOf = (f, sent) => (a) => list(a.lines).flatMap((
   { id, ar, en }) => {
   const was = sent.find((l) => l.id === id);
   const line = was && { ...was, en: en ?? was.en };
   if (!line) return [`${id}: is not a line of this part`];
   if (!ARABIC.test(ar ?? '')) return [`${id}: has no Arabic line`];
-  if (ar.length > MAX) return [`${id}: is over ${MAX} characters`];
-  return [...sizeFaults(id, ar, size),
-    ...(line.en === was.en ? [] : [...sizeFaults(id, line.en, size),
+  return [...(line.en === was.en ? [] : [
       ...faultLines(copyFaults({ [id]: line.en }, f)),
       ...resultFaults(f, line.en).map((r) => `${id}: ${r.fault}`)]),
     ...faultLines(copyFaults({ [id]: ar }, f)),
@@ -70,7 +66,7 @@ export async function revisedLines(ctx, f, part, field, points, version,
     .map(([id, { en, ar }]) => ({ id, en, ar }));
   const faq = part === 'faq';
   const both = BOTH.has(part);
-  const faults = faultsOf(f, sent, faq ? answerSize : undefined);
+  const faults = faultsOf(f, sent);
   const a = await seatRepaired(ctx, { role: 'arabic-editor',
     system: `${both ? RULES_BOTH : RULES}${faq ? ANSWERS : ''}`,
     step: `revise-${key}-v${version}`, facts: f,

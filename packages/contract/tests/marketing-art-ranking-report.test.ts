@@ -16,8 +16,6 @@ describe("ranking-report", () => {
     expect(path("body.localAndLinks", na)).toBe("");
   });
   it.each([
-    ["six headline lines", "body.headline",
-      ["a", "b", "c", "d", "e", "f"]],
     ["a missing tracker city", "body.methodNote.tracker.city", undefined],
     ["a date range in words", "body.methodNote.dateRange.from", "1 Nov"],
     ["a change set id that is a word", "body.workShipped.0.changeSet",
@@ -32,5 +30,11 @@ describe("ranking-report", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     const want = p === "envelope.signOff" ? "envelope.signOff.by" : p;
     expect(path(p, value)).toBe(want);
+  });
+  it.each([
+    ["six headline lines", "body.headline",
+      ["a", "b", "c", "d", "e", "f"]],
+  ])("takes %s: no limit (4za)", (_n, p, value) => {
+    expect(path(p, value)).toBe("");
   });
 });

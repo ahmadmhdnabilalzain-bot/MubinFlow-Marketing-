@@ -275,10 +275,10 @@ const CARD_REVIEW_TASK = 'You are the creative director. Review the '
   + 'against the signed client brief, website study and business read in '
   + 'the order context below; the owner\'s latest word there wins. Frame '
   + 'nothing as minor, and never write that something "does" or '
-  + '"doesn\'t" "need" a thing. The fields are short: `heroTreatment`, '
-  + '`lookAndFeel`, `motion` and `productAndWork` hold 400 characters, '
+  + '"doesn\'t" "need" a thing. The fields aim short: `heroTreatment`, '
+  + '`lookAndFeel`, `motion` and `productAndWork` about 400 characters, '
   + 'the two of `type` 200, `pagePicture.prompt` 2000, and `layout` 20 '
-  + 'lines of 80. Ask only for what fits there. Exact widths, spacing, '
+  + 'lines of 80; a longer field is never a fault. Exact widths, spacing, '
   + 'breakpoints, section copy and per-screen states belong to the site '
   + 'copy and the page design, made and reviewed after this concept: '
   + 'never ask for them here. Your reply starts with `VERDICT: approved` '
@@ -297,7 +297,7 @@ export function reviewTask(body, record, brand, tail = '', context = '',
     + changedBlock(changed);
   const ask = body?.cardPick ? CARD_REVIEW_TASK : REVIEW_TASK;
   return `${ask}${round}${facts}${earlierBlock(earlier, body)}${
-    JSON.stringify(body).slice(0, 80_000)}${tail}`;
+    JSON.stringify(body)}${tail}`;
 }
 
 /** The product screens recorded on the order since the signed brief, so

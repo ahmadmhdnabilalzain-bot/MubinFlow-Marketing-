@@ -23,14 +23,14 @@ const Taken = z.strictObject({ id: z.enum(["template", "buzzword",
  * applicable. `focal` is from the capture's layout data, null where
  * there is none. */
 const Piece = z.strictObject({ headline: text(1, 300),
-  ctas: z.array(text(1, 80)).max(20), copy: z.array(text(1, 1200)).max(60),
-  facts: z.array(text(1, 1200)).max(60),
-  results: z.array(text(1, 600)).max(30),
+  ctas: z.array(text(1, 80)), copy: z.array(text(1, 1200)),
+  facts: z.array(text(1, 1200)),
+  results: z.array(text(1, 600)),
   focal: z.strictObject({ count: z.number().int().min(0),
     headline: z.number().int().min(0), pictures: z.number().int().min(0),
     action: z.number().int().min(0) }).nullable(),
   /** The owner-approved headlines of the order: those may be long. */
-  signedHeadlines: z.array(text(1, 300)).max(2).optional() });
+  signedHeadlines: z.array(text(1, 300)).optional() });
 type PieceT = z.infer<typeof Piece>;
 
 /** One verdict of the rubric, over `runs` calls of the judge (the score
@@ -41,7 +41,7 @@ export const MarketingCdVerdict = z.strictObject({
   runs: z.number().int().min(1), costUsd: z.number().min(0), piece: Piece,
   critique: z.array(z.strictObject({ aspect: Aspect,
     score: Score.nullable(), visual: text(1, 500), copy: text(1, 500),
-    critique: text(1, 800) })).max(6),
+    critique: text(1, 800) })),
   template: z.strictObject({ yes: z.boolean(), reason: text(1, 300) }),
   counts: z.strictObject({ headlineWords: z.number().int().min(0),
     buzzwords: z.array(z.string()), passive: z.array(z.string()),

@@ -33,7 +33,7 @@ export function systemTask(c) {
     'The design board picture, when attached, is the look to keep.',
     'JSON: {"ground":"dark"|"light","accent":"#hex of the palette",'
     + `"scene":one of ${SCENES.join('|')} (the 3D world behind the home `
-    + 'hero),"css":"site-wide CSS, at most 4000 characters, that gives '
+    + 'hero),"css":"site-wide CSS that gives '
     + 'this concept its own character over the base classes .hero '
     + '.hero-stage .hero-split .hero-type .lede .sec .prose .show .rows '
     + '.steps .faq .statement .band .frame .device .btn .top .foot"}']
@@ -71,7 +71,7 @@ export function pageTask(c, page) {
   'JSON: {"hero":"stage"|"split"|"type","heroScreen":screen id|null,'
   + '"sections":[{"layout":a listed layout,"screen":screen id|null} or '
   + '{"html":markup with slots,"screen":screen id|null}] one per section '
-  + 'in order,"css":"rules inside this page only, at most 4000 characters"}']
+  + 'in order,"css":"rules inside this page only"}']
     .join('\n\n');
 }
 

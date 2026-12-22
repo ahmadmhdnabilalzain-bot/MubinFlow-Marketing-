@@ -61,8 +61,7 @@ function bibleFaults(p, who) {
   for (const [k, v] of Object.entries(p.bible)) {
     if (!ANCHORS.includes(k)) out.push(`${who}.bible: "${k}" is not an `
       + `anchor (${ANCHORS.join(', ')})`);
-    else if (!str(v) || v.length > 80) out.push(`${who}.bible.${k} is `
-      + '1 to 80 characters');
+    else if (!str(v)) out.push(`${who}.bible.${k} is words`);
     else out.push(...sceneFaults(v).map((x) => `${who}.bible.${k}: ${x}`));
   }
   return out;
@@ -83,9 +82,8 @@ function personFaults(film) {
 
 function placeFaults(film) {
   if (film.place === undefined) return [];
-  if (!str(film.place) || film.place.length > 160) return ['place is 1 '
-    + 'to 160 characters: what to take from the order\'s plate picture '
-    + '(its layout and light)'];
+  if (!str(film.place)) return ['place is words: what to take from the '
+    + 'order\'s plate picture (its layout and light)'];
   return lookRefusal(film.place).map((x) => `place: ${x}`);
 }
 

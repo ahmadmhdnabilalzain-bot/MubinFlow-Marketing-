@@ -51,12 +51,13 @@ describe("the worst case of a run", () => {
     expect(w.seats[0]!.usd).toBeCloseTo(0.21 + 0.11, 9);
     expect(w.seats[1]!.usd).toBeCloseTo(0.32 + 4 * 0.04, 9);
   });
-  it("adds two slips at the largest ceiling, no more", () => {
+  it("adds two slips for each seat at its largest ceiling", () => {
     const w = councilWorstCase(input, [priced("a", 0.01),
       priced("b", 0.01), priced("c", 0.01)], "b");
-    expect(w.slips).toEqual({ asks: 2, usd: 2 * 0.05 });
+    expect(w.slips.asks).toBe(6);
+    expect(w.slips.usd).toBeCloseTo(3 * 2 * 0.05, 9);
     const seats = w.seats.reduce((a, s) => a + s.usd, 0);
-    expect(w.usd).toBeCloseTo(seats + 0.1, 9);
+    expect(w.usd).toBeCloseTo(seats + 0.3, 9);
   });
   it("puts the judge's rounds on the creative director's seat", () => {
     const w = councilWorstCase(input, [priced("a", 1),

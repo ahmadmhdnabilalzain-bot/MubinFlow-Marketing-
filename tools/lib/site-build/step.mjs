@@ -129,7 +129,7 @@ export async function siteStep(ctx, concept, deps, gates) {
     // refused pages are set aside to troubleshoot, never left in `build`
     if (!deps.keep) fs.renameSync(out, `${out}-refused`);
     return { ok: false, code: r.code, message: `website-build: the site `
-      + `is not kept: ${r.faults.slice(0, 8).join('; ')}`,
+      + `is not kept: ${r.faults.join('; ')}`,
     faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
   }
   return filed(ctx, deps, gates, { r, out, concept, started, brand });

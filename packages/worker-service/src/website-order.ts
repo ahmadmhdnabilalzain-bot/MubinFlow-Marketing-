@@ -23,7 +23,8 @@ import {
 } from "./order-kind";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
-const MAX_STEPS = 12;
+/** An endless-loop guard, well above the real count of steps. */
+const MAX_STEPS = 100;
 
 /** Where the client does what a step asks (the app's own pages): the
  * concepts page for the pick, the job's page for the rest. None when

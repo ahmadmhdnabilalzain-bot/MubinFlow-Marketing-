@@ -31,12 +31,11 @@ test('a client who sells quotes may name a price quote', () => {
   assert.notDeepEqual(copyFaults({ arabic: said }, {}), []);
 });
 
-test('AI named twice in Arabic is a fault of the Arabic', () => {
+test('how often AI is named is no fault; it is never a heading (4to)', () => {
   const twice = words('الذكاء الاصطناعي', 2);
   const out = arabicFaults(FACTS, 'About', { english: '# A' })(
     { arabic: twice, gloss: 'x' });
-  const ai = out.find((x) => x.fault.startsWith('AI is named'));
-  assert.equal(ai.field, 'arabic');
+  assert.equal(out.some((x) => x.fault.startsWith('AI is named')), false);
 });
 
 test('a product page is told its filed line and one approval', () => {
@@ -88,7 +87,7 @@ test('the gloss is of the Arabic with the filed footer', async () => {
   assert.ok(seen.join().includes(SOURCE.ar.footer.made));
 });
 
-test('a paragraph the gate shortens is asked again alone', async () => {
+test('a paragraph the gate shortens is kept: length is an aim', async () => {
   const block = words('كعك', 45);
   const text = `# عنوان\n\n${block}\n\n## قسم\n\n${block}`;
   const en = { english: `# A\n\n${words('a', 45)}\n\n## B\n\n${
@@ -98,11 +97,11 @@ test('a paragraph the gate shortens is asked again alone', async () => {
   const sent = [];
   const pageGate = async (lines) => {
     sent.push(lines.length);
-    return { approved: true, lines: lines.map((l, i) => (sent.length === 1
-      && i === 1 ? { ...l, ar: words('كعك', 30) } : l)) };
+    return { approved: true, lines: lines.map((l, i) => (i === 1
+      ? { ...l, ar: words('كعك', 30) } : l)) };
   };
   await gateGroups({ cacheDir: tmp(), pageGate }, 'pages', [g]);
-  assert.deepEqual(sent, [4, 1]);
+  assert.deepEqual(sent, [4]);
 });
 
 test('a returned line the gate drops is faulted, not a crash', async () => {
@@ -113,20 +112,21 @@ test('a returned line the gate drops is faulted, not a crash', async () => {
   assert.match(group.check([]).join(), /turn-1: .*missing|no Arabic/);
 });
 
-test('a revised answer keeps 40 to 60 words, and is told', async () => {
-  let told = '';
-  const seat = async ({ system }) => {
-    told = system;
-    return JSON.stringify({ lines: [] });
-  };
-  const faq = [{ question: { en: 'Q?', ar: 'سؤال؟' },
-    answer: { en: words('a', 45), ar: words('كعك', 45) } }];
-  const { group } = await revisedLines({ cacheDir: tmp(), seat }, FACTS,
-    'faq', faq, [{ id: 'p', text: 'x' }], 3);
-  assert.match(told, /40 to 60 words/);
-  const short = group.lines.map((l) => ({ ...l, ar: 'كعك.' }));
-  assert.match(group.check(short).join(), /needs 40 to 60/);
-});
+test('a revised answer is told its aim, and no length is refused',
+  async () => {
+    let told = '';
+    const seat = async ({ system }) => {
+      told = system;
+      return JSON.stringify({ lines: [] });
+    };
+    const faq = [{ question: { en: 'Q?', ar: 'سؤال؟' },
+      answer: { en: words('a', 45), ar: words('كعك', 45) } }];
+    const { group } = await revisedLines({ cacheDir: tmp(), seat }, FACTS,
+      'faq', faq, [{ id: 'p', text: 'x' }], 3);
+    assert.match(told, /Aim for 40 to 60 words/);
+    const short = group.lines.map((l) => ({ ...l, ar: 'كعك.' }));
+    assert.deepEqual(group.check(short), []);
+  });
 
 test('the language seat is told the only letters it may add', async () => {
   let told = '';

@@ -17,6 +17,7 @@ export const ask = (a: unknown) => a as { ok: boolean; message: string;
 export type T9Options = { media?: FakeMediaOptions;
   viewer?: FakeViewerOptions; plan?: "signed-off" | "in-review" | "none";
   renders?: { stills: number; draft: number; final: number };
+  pieceRenders?: { draft: number };
   failedRenders?: number; site?: FakeSiteOptions; looks?: number;
   rivalLooks?: number;
   workspace?: MarketingToolOptions["workspace"] };
@@ -37,6 +38,7 @@ export async function t9Rig(o: T9Options = {}) {
     classifier: marketingScriptedClassifier(() => undefined) });
   const tools = marketingToolHost(ports, flagger, {
     ...(o.renders ? { renders: o.renders } : {}),
+    ...(o.pieceRenders ? { pieceRenders: o.pieceRenders } : {}),
     ...(o.failedRenders ? { failedRenders: o.failedRenders } : {}),
     ...(o.looks ? { looks: o.looks } : {}),
     ...(o.rivalLooks ? { rivalLooks: o.rivalLooks } : {}),

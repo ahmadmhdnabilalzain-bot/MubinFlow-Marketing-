@@ -46,7 +46,7 @@ export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
   const r = { db, w, s: await w.services.signup(), acct: accountBook(), clock,
     x, stripe, tiktok, meta, period: PERIOD, client: "", owner: undefined as
       Person | undefined, session: "", waiting: [] as any[],
-    pieces: [] as any[], answered: [] as string[],
+    pieces: [] as any[], answered: [] as string[], floored: [] as string[],
     refs: { picture: "", film: "" },
     /** The operator turns Meta on: a second host over the same
      * database, the same clock. */

@@ -10,6 +10,7 @@ import {
   MarketingFloorVerdict, marketingFloorCompare, marketingFloorOutcome,
   marketingFloorSectorOf, type MarketingFloorScores,
 } from "@payroll/contract";
+import { marketingToldCut } from "./told-cut";
 
 export type MarketingFloorReskin = { url: string; by: "judge" | "layout";
   reason: string };
@@ -47,8 +48,8 @@ export function marketingFloorReskins(answer: string,
       throw new Error(`floor judge: no re-skin answer (yes or no) for `
         + `candidate ${s.letter}`);
     }
-    const reason = typeof x.reason === "string" ? x.reason.trim()
-      .slice(0, 300) : "";
+    const reason = typeof x.reason === "string"
+      ? marketingToldCut(x.reason.trim(), 300) : "";
     if (x.yes && reason === "") {
       throw new Error("floor judge: a re-skin yes for candidate "
         + `${s.letter} has no reason`);

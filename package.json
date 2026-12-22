@@ -7,6 +7,7 @@
   },
   "scripts": {
     "lines": "node tools/check-lines.mjs",
+    "defined": "node tools/check-names.mjs",
     "handover:fresh": "node tools/check-handover-fresh.mjs",
     "pick-host": "node tools/pick-host.mjs",
     "names": "node tools/check-product-names.mjs",
@@ -61,7 +62,8 @@
     "seo": "node tools/check-seo-geo-all.mjs",
     "ready": "node tools/build-machine-ready.mjs",
     "check:n": "npm run lines && npm run names && npm run ui-bans",
-    "check:n2": "npm run check:n && npm run arabic",
+    "check:n1": "npm run check:n && npm run defined",
+    "check:n2": "npm run check:n1 && npm run arabic",
     "spend": "node tools/spend.mjs check",
     "check:cache": "npm run spend && npm run cache:static",
     "cache:static": "node tools/cache-check.mjs static",

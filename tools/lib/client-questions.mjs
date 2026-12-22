@@ -128,7 +128,7 @@ export async function bilingual(q, translate) {
 export async function fileQuestion(order, q, deps) {
   const bad = questionProblems(q, deps.known);
   if (bad.length > 0) return { problems: bad };
-  const point = q.point ? String(q.point).slice(0, 60) : undefined;
+  const point = q.point ? String(q.point) : undefined;
   const twin = questionsOf(order).find((x) => x.status === 'open'
     && (point ? x.point === point : same(x.question.en, q.question)));
   if (twin) return { order, entry: twin, duplicate: true };

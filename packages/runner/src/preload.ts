@@ -3,7 +3,7 @@
 // and put in the first message, each labelled by file, so that the
 // agent starts with the do's and don'ts of its step.
 import type { MarketingTask } from "@payroll/contract";
-import { excerpt, type Knowledge, type Section } from "./knowledge";
+import type { Knowledge, Section } from "./knowledge";
 
 /** What org/artifacts.json says of the task's artifact. */
 export type ArtifactInfo = { name: string; stage: string };
@@ -13,8 +13,8 @@ const WORDS = ["rules?", "do'?s", "don'?ts?", "dont", "never",
   "standards?", "guidelines?", "guide", "pre-?handoff", "before", "quality",
   "anti-?patterns?", "mistakes?", "forbidden", "red flags?", "premium"];
 const RULE = new RegExp(`\\b(${WORDS.join("|")})\\b`, "i");
+/** How many rule sections are chosen; each is given whole (4za). */
 const MAX_SECTIONS = 4;
-const MAX_CHARS = 5000;
 
 const ruleLike = (s: Section): boolean => !s.path.startsWith("my-role/")
   && (RULE.test(s.heading) || RULE.test(s.path.replace(/[/._-]/g, " ")));
@@ -43,14 +43,10 @@ export function stepPreload(k: Knowledge, t: MarketingTask,
   if (entry) picked.push(entry);
   picked.push(...k.rank(query, ruleLike, MAX_SECTIONS));
   const parts: string[] = [];
-  let used = 0;
   for (const s of picked) {
-    const body = excerpt(s, query).slice(0, 1200);
     const label = `[from ${s.path}:${s.start}-${s.end}${s.heading
       ? ` | ${s.heading}` : ""}]`;
-    if (used + body.length > MAX_CHARS) break;
-    used += body.length;
-    parts.push(`${label}\n${body}`);
+    parts.push(`${label}\n${s.text}`);
   }
   if (parts.length === 0) return "";
   return ["", "Rules and do's and don'ts for this step, chosen by the host "

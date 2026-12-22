@@ -32,7 +32,7 @@ const Line = z.strictObject({
  * table price times the count), our cost of it and the flag. */
 const Priced = z.strictObject({
   item: text(1, 60),
-  count: z.number().int().min(1).max(120),
+  count: z.number().int().min(1),
   price: Money,
   cost: Money,
   costOverHalf: z.boolean(),

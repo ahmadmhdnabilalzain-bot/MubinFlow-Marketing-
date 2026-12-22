@@ -21,8 +21,7 @@ const BUILT_FROM = {
 
 export const today = () => uaeToday(Date.now());
 
-export const openItem = (item, owner = 'client') => ({ item:
-  item.slice(0, 300), owner });
+export const openItem = (item, owner = 'client') => ({ item, owner });
 
 /** `versions`: those of the signed documents actually read. */
 export function envelopeOf(artifact, order, openItems = [],
@@ -31,12 +30,4 @@ export function envelopeOf(artifact, order, openItems = [],
     author: PRODUCER[artifact], status: 'in-review', reviews: [],
     builtFrom: BUILT_FROM[artifact].map((a) =>
       ({ artifact: a, version: versions[a] ?? 1 })), openItems, handOff: [] };
-}
-
-/** Text cut to a field's size: recorded, never refused. */
-export function fit(text, max, cuts, field) {
-  const t = String(text ?? '').trim();
-  if (t.length <= max) return t;
-  cuts?.push(`${field}: cut from ${t.length} to ${max} characters`);
-  return `${t.slice(0, max - 1).trimEnd()}…`;
 }

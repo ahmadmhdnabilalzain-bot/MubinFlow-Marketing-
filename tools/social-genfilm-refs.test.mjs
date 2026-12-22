@@ -65,7 +65,9 @@ test('a reference that cannot be used is refused in words, free', () => {
     'plate' }] }), /end frame is for a silent shot/);
   assert.match(bad({ ...SPOKEN, shots: [{ ...SPOKEN.shots[0], with: [] }] }),
     /a spoken shot holds the speaker/);
-  assert.match(bad(one({}, { place: 'x'.repeat(161) })), /place is 1 to 160/);
+  assert.equal(bad(one({}, { place: 'A long bakery counter. '
+    .repeat(20) })), '');
+  assert.match(bad(one({}, { place: '' })), /place is words/);
   assert.match(bad(one({}, { place: 'A cinematic counter' })),
     /place: the scene holds "cinematic"/);
 });
@@ -77,7 +79,7 @@ test('a second character is held to the film\'s own rules', () => {
   assert.match(g({ look: 'A man at the counter', bible: { eyes: 'x' } }),
     /"eyes" is not an anchor/);
   assert.match(g({ look: 'A man at the counter', bible: { face: '' } }),
-    /guest.bible.face is 1 to 80/);
+    /guest.bible.face is words/);
   assert.deepEqual(g(GUEST), '');
 });
 test('a count over the model\'s is refused', () => {

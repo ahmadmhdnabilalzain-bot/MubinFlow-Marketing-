@@ -14,7 +14,6 @@ const root = path.resolve(import.meta.dirname, '..', '..');
 const FONTS = path.join(root, 'packages/brand-kit/fonts');
 const ARABIC = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
 const FONT_FILE = /\.(ttf|otf)$/i;
-export const MSDF_TEXT_MAX = 120;
 export const ATLAS_MAX = 200000;
 const load = (f) => import(pathToFileURL(path.join(root, f)).href);
 
@@ -36,8 +35,6 @@ function fontOf(props, ctx) {
 function wordFaults(props, inner) {
   const t = String(props.text ?? '');
   if (!t.trim()) return ['msdf-text: "text" holds no words'];
-  if ([...t].length > MSDF_TEXT_MAX) return [`msdf-text: "text" is `
-    + `${[...t].length} letters; ${MSDF_TEXT_MAX} is the most`];
   // the real words stay in the page for readers, search and no-script
   return plainOf(inner).includes(t.replace(/\s+/g, ' ').trim()) ? []
     : [`msdf-text: the mount's own words must hold the same text as `

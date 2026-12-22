@@ -8,6 +8,9 @@ import {
 } from "./marketing-fields";
 import { marketingHasArabic } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
+import {
+  MARKETING_PATH_CHARS, MARKETING_URL_CHARS, boundedText,
+} from "./marketing-bounds";
 
 const ClusterId = z.string().regex(/^C\d+$/);
 
@@ -58,7 +61,7 @@ const Scope = marketingSection({
     tool: text(1, 120),
     exportDate: IsoDate,
     note: text(1, 200),
-    files: z.array(text(1, 120)),
+    files: z.array(boundedText(1, MARKETING_PATH_CHARS, "path")),
   }), { min: 1 }),
   sharedTopTenUrls: z.number().int().min(1).max(10),
   excluded: marketingTable(z.strictObject({
@@ -79,8 +82,8 @@ const Clusters = marketingSection({
 });
 
 const Pair = z.strictObject({
-  urlA: text(1, 200),
-  urlB: text(1, 200),
+  urlA: boundedText(1, MARKETING_URL_CHARS, "url"),
+  urlB: boundedText(1, MARKETING_URL_CHARS, "url"),
   winner: text(1, 200),
   action: text(1, 200),
 });

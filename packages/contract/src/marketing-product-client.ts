@@ -17,6 +17,7 @@ import {
 import { MarketingRegulatedAnswer } from "./marketing-product-regulated";
 
 import { marketingClientLine } from "./marketing-client-arabic";
+import { boundedText } from "./marketing-bounds";
 
 /** One line of the gated store in both languages. */
 const both = (id: string) => {
@@ -104,7 +105,7 @@ export type MarketingReadField = z.infer<typeof MarketingReadField>;
  * agent reads it. A held part counts as unproven claims. */
 export const MarketingReadPart = z.strictObject({
   held: z.boolean(),
-  claims: z.array(marketingData(400)).max(60),
+  claims: z.array(marketingData(400)),
 });
 
 /** How a paper was read: its whole text kept in Files in parts, the
@@ -115,8 +116,8 @@ export const MarketingIntakeRead = z.strictObject({
   chars: z.number().int().min(0),
   /** The characters of one part; the last may be shorter. */
   partChars: z.number().int().min(100),
-  parts: z.array(MarketingReadPart).min(1).max(200),
-  fields: z.array(MarketingReadField).max(80),
+  parts: z.array(MarketingReadPart).min(1),
+  fields: z.array(MarketingReadField),
 });
 export type MarketingIntakeRead = z.infer<typeof MarketingIntakeRead>;
 
@@ -137,9 +138,9 @@ export const MarketingClientIntake = z.strictObject({
   })),
   notesData: marketingData(5000, 0),
   /** The notes, statement by statement; absent until sorted. */
-  sorted: z.array(MarketingSortedStatement).max(60).optional(),
+  sorted: z.array(MarketingSortedStatement).optional(),
   /** How each long or field-bearing paper was read; absent if none. */
-  reads: z.array(MarketingIntakeRead).max(20).optional(),
+  reads: z.array(MarketingIntakeRead).optional(),
   submittedAt: Timestamp,
 });
 export type MarketingClientIntake = z.infer<typeof MarketingClientIntake>;
@@ -291,7 +292,7 @@ export const MarketingTermsAcceptance = z.strictObject({
   client: MarketingClientId,
   by: MarketingSigner,
   at: Timestamp,
-  termsVersion: text(1, 40),
+  termsVersion: boundedText(1, 40, "id"),
   wordingHash: MarketingHash,
 }).refine((t) => t.by.role === "client-owner",
   { message: "the client owner accepts", path: ["by", "role"] });

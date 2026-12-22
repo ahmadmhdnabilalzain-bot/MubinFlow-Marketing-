@@ -66,8 +66,17 @@ type Order = { job?: string; ownerPick?: Pick };
 function proofOf(order: Order, pick: Pick) {
   return { name: pick.by.slice(0, 80),
     role: order.job === "client" ? "client" : "owner",
-    date: pick.at.slice(0, 10), proof: (`picked ${pick.card} at ${pick.at}`
-      + (pick.words ? `: "${pick.words}"` : "")).slice(0, 300) };
+    date: pick.at.slice(0, 10), proof: proofLine(pick) };
+}
+
+/** The proof line holds 300 characters (the publishing log's own
+ * ceiling); longer words stay whole on the order, and it says so. */
+function proofLine(pick: Pick): string {
+  const line = `picked ${pick.card} at ${pick.at}`
+    + (pick.words ? `: "${pick.words}"` : "");
+  const told = "… (whole words on the order)";
+  return line.length <= 300 ? line
+    : `${line.slice(0, 300 - told.length)}${told}`;
 }
 
 /** No seat signs a card record: the client's pick closes each one

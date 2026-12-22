@@ -52,10 +52,11 @@ part is screened and sorted before an agent reads it.
 
 ## Limits (data, `ReaderLimits`)
 
-Pages, bytes, seconds and cost for one file; pages seen and cost for
-one intake (`newIntake()` starts a new one); spreadsheet rows. Past a
-limit the text says what was left out and `truncated` is set, so a
-licence verdict is cautious.
+Bytes for one file, and seconds for one question and for one file, so
+nothing hangs. Pages, spreadsheet rows and fields are never limited;
+pictures beyond one question are asked in further questions. What
+could not be read is said in the text and `truncated` is set, so a
+licence verdict is cautious. Spend is recorded, never a stop.
 
 ## The record
 

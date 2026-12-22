@@ -48,11 +48,13 @@ test('applied: the beats of a script and a picture piece are checked '
   assert.deepEqual(appliedFaults({ ...p, applied: ok('social/craft') }),
     []);
 });
-test('applied: a long how is refused and the claims are told to the '
-  + 'reviewer', () => {
+test('applied: a long how passes whole, an empty one is refused, and '
+  + 'the claims are told to the reviewer', () => {
   const w = { retrieved: R, film: { shots: [{ scene: 's', applied: [{
     id: 'social/craft', how: 'x'.repeat(201) }] }] } };
-  assert.match(appliedFaults(w)[0], /how is one line/);
+  assert.deepEqual(appliedFaults(w), []);
+  w.film.shots[0].applied[0].how = '';
+  assert.match(appliedFaults(w)[0], /how is missing/);
   const v = { film: { shots: [{ scene: 's', applied: ok('social/craft') }],
     beats: [{ beat: 'hook', shots: ['s1'], applied: ok('social/craft') }] } };
   const t = claimsText(v);

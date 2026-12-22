@@ -20,7 +20,7 @@ const ask = (items, scope) => [
   'no other live product; one statement says what the coming products',
   'share, by name only; the rest is family-wide (proof, alternatives,',
   `conceded points). At least ${MIN}. Each is one paragraph opening`,
-  '"S<n> TITLE:", at most 590 characters, claims graded stated,',
+  '"S<n> TITLE:", aim at most 590 characters, claims graded stated,',
   'observed or assumed, smart not AI, UAE only. Products:',
   `${items.map((p) => `${p.name} (${p.live ? 'live' : 'coming soon'})`)
     .join('; ')}.`,
@@ -38,7 +38,6 @@ export function setProblems(list, scope, gates) {
   list.forEach((x, n) => {
     if (!new RegExp(`^S${n + 1}\\s`).test(x.text)) out.push(`statement ${n
       + 1} does not open "S${n + 1} TITLE:"`);
-    if (x.text.length > 590) out.push(`S${n + 1} is over 590 characters`);
   });
   const input = { statements: list, family: scope.family,
     ...(scope.rework ? { rework: scope.rework } : {}) };
@@ -78,7 +77,7 @@ export async function strategyStatements(o, seat, gates) {
     const refused = record.attempts.at(-1)?.problems ?? [];
     const prompt = `${data}\n${ask(items, scope)}${refused.length === 0 ? ''
       : ` Your last set was refused by the code: ${refused.slice(0, 4)
-        .join('; ').slice(0, 500)}. Write the whole set again.`}`;
+        .join('; ')}. Write the whole set again.`}`;
     const t0 = Date.now();
     const got = await seat.ask({ phase: 'brainstorm', system: 'You are '
       + 'the marketing strategist of an agency for UAE businesses. '
@@ -92,7 +91,7 @@ export async function strategyStatements(o, seat, gates) {
     }
     if (problems.length === 0) problems = setProblems(list, scope, gates);
     record.attempts.push({ ms: Date.now() - t0, costUsd: got.costUsd,
-      answer: got.text.slice(0, 20_000), problems,
+      answer: got.text, problems,
       filesRead: got.filesRead ?? [] });
     if (problems.length === 0) { said = list; break; }
   }

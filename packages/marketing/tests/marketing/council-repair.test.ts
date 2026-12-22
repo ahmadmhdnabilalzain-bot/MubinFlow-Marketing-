@@ -39,11 +39,11 @@ function flaky(m: M, bad: (phase: string) => string | undefined,
     return m.ask(a);
   } };
 }
-/** The member's own draft answer with a layout name over 80 characters
+/** The member's own draft answer with a runaway layout line
  * (a list that is too long: code cannot cut words, so it is asked). */
 const longLayout = (m: M) => (text: string) => {
   const o = JSON.parse(text) as { concepts: { layout: string[] }[] };
-  o.concepts.forEach((c) => { c.layout[0] = "x".repeat(90); });
+  o.concepts.forEach((c) => { c.layout[0] = "x".repeat(100_001); });
   return JSON.stringify(o);
 };
 const slip = (p: string) => p === "draft" ? "not json at all" : undefined;
@@ -76,7 +76,7 @@ describe("a repair turn for a shape or reading slip", () => {
     expect(r.repairs).toHaveLength(1);
     const [f] = r.repairs!;
     expect(f).toMatchObject({ seat: "alpha", phase: "draft", fixed: true });
-    expect(f!.problem).toMatch(/layout.*80/);
+    expect(f!.problem).toMatch(/layout.*100000/);
     expect(drafts(a)).toHaveLength(2);
     expect(drafts(a)[1]!.prompt).toContain("FIELD REPAIR");
     expect(drafts(a)[1]!.prompt).toMatch(/layout/);

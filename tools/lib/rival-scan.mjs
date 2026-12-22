@@ -5,7 +5,6 @@
 // rivals.json beside the signed intake, where the card sheet reads it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RIVALS_MAX } from './concept-rivals.mjs';
 
 export const SCAN_RULE = '4yj: the biggest companies worldwide doing the '
   + 'same kind of service; weak or basic sites dropped; at most six kept';
@@ -69,13 +68,16 @@ const firstLine = (text) => (text.split('\n')
   .map((l) => l.replace(/[#*_>[\]]|\(http[^)]*\)/g, '').trim())
   .find((l) => l.length > 15) ?? '').slice(0, 160);
 
+/** How many rivals one scan reads off the web: a bound on the fetching. */
+const SCAN_MAX = 6;
+
 /** Reads each candidate's home page once. The name is the site's own
  * address label, so the never-name-a-rival gate has no generic word. */
 export async function scanRivals(order, { search, sites }, now) {
   const rivals = [];
   const dropped = [];
   for (const [host, url] of await candidates(serviceWords(order), search)) {
-    if (rivals.length >= RIVALS_MAX) break;
+    if (rivals.length >= SCAN_MAX) break;
     const name = labelOf(host);
     const site = await sites.read(url);
     const why = weakness(site);

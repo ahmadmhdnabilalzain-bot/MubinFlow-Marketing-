@@ -197,8 +197,10 @@ export function statementsOfRead(md: string): { id: string; text: string }[] {
   const out: { id: string; text: string }[] = [];
   for (const para of md.split(/\n\s*\n/)) {
     const flat = para.replace(/\s+/g, " ").trim().replace(/^[-*]\s+/, "");
-    if (!/^S\d{1,2}\b/.test(flat) || out.length >= 16) continue;
-    out.push({ id: `S${out.length + 1}`, text: flat.slice(0, 590) });
+    // ids run S1 to S99; a statement longer than the packet holds is
+    // refused by the packet's own schema, never cut
+    if (!/^S\d{1,2}\b/.test(flat) || out.length >= 99) continue;
+    out.push({ id: `S${out.length + 1}`, text: flat });
   }
   return out;
 }

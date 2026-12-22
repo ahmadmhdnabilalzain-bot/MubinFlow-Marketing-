@@ -15,7 +15,7 @@ const baseline = (b, f) => {
     return ['the baseline has a row the signed brief does not'];
   }
   const same = !want.length || want.every((w) => rows.some((r) =>
-    r.figure === String(w.number).slice(0, 160)
+    r.figure === String(w.number)
     && (typeof w.value?.value === 'number'
       ? r.value?.value === w.value.value : !!r.value?.notKnown)));
   return same ? [] : ['the baseline is not the signed brief\'s'];

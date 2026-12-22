@@ -70,9 +70,9 @@ test('skipped documents are in the always service (2)', () => {
 test('the envelope states conditions, in the protocol and standard (5)', () => {
   const src = flat('packages/contract/src/marketing-envelope.ts');
   assert.match(src,
-    /conditions: z\.array\(text\(1, 300\)\)\.min\(1\)\.max\(20\)/);
+    /conditions: z\.array\(text\(1, 300\)\)\.min\(1\)\.optional/);
   assert.match(flat('protocol/operating-protocol.md'),
-    /`conditions`: optional, 1 to 20 strings of 1 to 300 characters/);
+    /`conditions`: optional, one or more strings, aim 300 characters/);
   assert.match(flat('docs/standards/hand-offs.md'),
     /never goes in `openItems`.*`handOff\.next`/);
 });
