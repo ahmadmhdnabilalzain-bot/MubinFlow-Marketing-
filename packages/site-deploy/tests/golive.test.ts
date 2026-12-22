@@ -66,6 +66,13 @@ describe("the free checks before any write", () => {
     }
     expect(freeChecks(input()).ok).toBe(true);
   });
+  it("refuse a build that still lacks an address, naming it", () => {
+    const needs = file("golive-needs.json", JSON.stringify({ missing:
+      ["the inbox of the contact form (the setting SITE_FORM_INBOX)"] }));
+    expect(freeChecks(input({ files: [...files, needs] })))
+      .toMatchObject({ ok: false, code: "not-connected",
+        message: expect.stringContaining("SITE_FORM_INBOX") });
+  });
   it("write nothing when they fail", async () => {
     const { http, seen } = scripted();
     const r = await goLive(opts(http), input({ stagingProved: false }));
@@ -225,4 +232,25 @@ describe("hand-over and revoke", () => {
       expect(v.forgotten).toEqual(["secret:site-host:abcd1234"]);
       expect(CLIENT).toBe("demo-bakery");
     });
+});
+
+describe("a site with a contact form", () => {
+  const form = [...files, file("contact.html",
+    '<form action="/api/forms/contact" method="post">')];
+  const withForm = input({ files: form, release: { ...release(), planHash:
+    hashOf(form.map((f) => [f.path, f.bytes.length])) } });
+  it("is not switched with no form server address", async () => {
+    const { http, seen } = scripted();
+    const r = await goLive(opts(http), withForm);
+    expect(r).toMatchObject({ ok: false, code: "not-connected" });
+    expect(seen).toHaveLength(0);
+  });
+  it("is not switched when the server part does not answer", async () => {
+    const { http, seen } = scripted(() => reply(404, {}));
+    const r = await goLive(opts(http), { ...withForm,
+      formServer: "https://forms.demo.example" });
+    expect(r).toMatchObject({ ok: false, code: "not-connected" });
+    expect(seen.map((s) => s.url))
+      .toEqual(["https://forms.demo.example/api/forms/contact"]);
+  });
 });

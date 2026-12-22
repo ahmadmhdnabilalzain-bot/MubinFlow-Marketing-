@@ -1939,3 +1939,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   name, never the value; and the judging hold (4oj) and the review hold (4ts)
   are lifted for the order mubinflow-social-1 (4yu) only. Every other order
   stays held.
+- 4yw: the footer of mubinflow.ae links all five accounts of the client material
+  (Instagram, LinkedIn, TikTok, YouTube, Facebook), Facebook included (completes
+  4xi); the two host settings (4yv) stay as they are.

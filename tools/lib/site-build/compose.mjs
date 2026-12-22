@@ -1,0 +1,119 @@
+// The pure build of a design: render every page, assemble each page's
+// blocks, write the files, then the technical layer and the hardening
+// once over the folder. No model is called here.
+import fs from 'node:fs';
+import path from 'node:path';
+import { assemble, assembledFaults } from '../web-assemble.mjs';
+import { bindForms } from '../site-form-bind.mjs';
+import { applyPageBasics, applyTechnicalLayer }
+  from '../site-layer-apply.mjs';
+import { hardenSite } from '../site-harden.mjs';
+import { wrapLines } from '../site-layer.mjs';
+import { vars } from './theme.mjs';
+import { renderPage } from './render.mjs';
+import { scriptOf, withScript } from './pages/script.mjs';
+import { NEEDS_FILE } from './pages/needs.mjs';
+import { serverFile } from './pages/server.mjs';
+import { urlOf } from './inputs.mjs';
+import { esc } from './html.mjs';
+
+/** Every (page, language) with its file name. */
+export const targets = (plan) => plan.pages.flatMap((page) =>
+  plan.languages.filter((lang) => !(page.englishOnly && lang === 'ar'))
+    .map((lang) => ({ page, lang, file: page.files[lang] })));
+
+async function writeOne(t, ctx, check) {
+  const html = renderPage(t.page, t.lang, ctx.plans[t.page.key], ctx);
+  // the client's legal text is carried as it is: the wording gates are
+  // for our words, and the page's own frame is gated on every other page
+  const bad = t.page.legal ? [] : check(html, ctx.signedScreen);
+  if (bad.length) return bad;
+  const runtime = `mf-${t.file.replace('.html', '').replace('/', '-')}.js`;
+  // a composed page may carry one small script of its own
+  const own = scriptOf(t.page, ctx);
+  const built = own ? withScript(html, ctx.out, runtime, own)
+    : await assemble(html, { dir: ctx.out, files: ctx.files, runtime,
+      ...(ctx.catalogueFile
+        ? { catalogueFile: ctx.catalogueFile } : {}) });
+  if (!built.ok) return built.faults;
+  const bound = bindForms(built.html).html;
+  const faults = assembledFaults(bound, ctx.out, undefined, runtime);
+  fs.mkdirSync(path.join(ctx.out, path.dirname(t.file)), { recursive: true });
+  fs.writeFileSync(path.join(ctx.out, t.file), `${rootUrls(bound)}\n`);
+  return faults;
+}
+
+/** A page sits in /en/ or /ar/: the shared files are named from the root. */
+const rootUrls = (html) => html.replace(
+  /((?:src|href|srcset)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
+
+/** The root address sends a visitor to the English home. */
+function frontDoor(ctx) {
+  const to = urlOf(ctx.pages[0].files.en);
+  const canon = ctx.origin
+    ? `<link rel="canonical" href="${ctx.origin}${to}">\n` : '';
+  fs.writeFileSync(path.join(ctx.out, 'index.html'), '<!doctype html>\n'
+    + '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + `<meta http-equiv="refresh" content="0; url=${to}">\n${canon}`
+    + `<title>${esc(ctx.brand)}</title>\n</head>\n<body>\n`
+    + `<a href="${to}">${esc(ctx.brand)}</a>\n</body>\n</html>\n`);
+}
+
+/** The technical layer spec of the whole site. */
+export function siteSpec(ctx, list) {
+  const pages = list.map(({ page, lang, file }) => {
+    const seo = page.copy.seo;
+    const ar = lang === 'ar';
+    return { path: urlOf(file), lang, core: true,
+      title: ar ? seo.titleAr : seo.titleEn,
+      // markup may only say what the page shows (SEO gate 51): its own
+      // first paragraph, not the separate meta description
+      description: page.doc[lang].lead.find((n) => n.k === 'p')?.t
+        ?? (ar ? seo.descriptionAr : seo.descriptionEn),
+      ...(page.key === 'home' ? { home: true, homeLabel: ctx.brand }
+        : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
+          [ar ? seo.titleAr : page.name, urlOf(file)]] }),
+      ...(ctx.hero ? { image: `/${ctx.hero}`, imageAlt: ctx.brand } : {}),
+      ...(ctx.languages.length > 1 && !page.englishOnly
+        ? { alternates: [...ctx.languages.map((l) => [l,
+          urlOf(page.files[l])]), ['x-default', urlOf(page.files.en)]] }
+        : {}) };
+  });
+  const home = pages[0];
+  return { origin: ctx.origin, now: new Date().toISOString().slice(0, 10),
+    name: ctx.brand, brand: ctx.brand, summary: home.description, facts: [],
+    org: { name: ctx.brand, ...(ctx.legalName
+      ? { legalName: ctx.legalName } : {}) }, pages };
+}
+
+/** The 404 page in the site's own colours. */
+function dress404(ctx) {
+  const f = path.join(ctx.out, '404.html');
+  if (!fs.existsSync(f)) return;
+  const css = `<style>\n${vars(ctx.theme)}\nbody{margin:0;padding:20vh 1.5rem;`
+    + 'background:var(--bg);color:var(--ink);font:400 1.1rem/1.6 Inter,'
+    + 'system-ui,sans-serif;text-align:center}\na{color:var(--ink);'
+    + 'display:inline-block;min-height:44px;padding:.6rem 1rem}\n</style>';
+  const html = fs.readFileSync(f, 'utf8');
+  if (!html.includes(css)) fs.writeFileSync(f, wrapLines(
+    html.replace('</head>', `${css}\n</head>`)));
+}
+
+/** Renders and writes the site; returns Map file -> faults. */
+export async function composeSite(ctx, plan, { check, harden }) {
+  const list = targets(plan);
+  const faults = new Map();
+  for (const t of list) faults.set(t.file, await writeOne(t, ctx, check));
+  if ([...faults.values()].some((f) => f.length)) return faults;
+  if (ctx.origin) applyTechnicalLayer(ctx.out, siteSpec(ctx, list));
+  else applyPageBasics(ctx.out);
+  dress404(ctx);
+  if (ctx.server) fs.writeFileSync(serverFile(ctx.out),
+    `${JSON.stringify(ctx.server, null, 1)}\n`);
+  if (ctx.needs?.length) fs.writeFileSync(path.join(ctx.out, NEEDS_FILE),
+    `${JSON.stringify({ missing: ctx.needs }, null, 1)}\n`);
+  frontDoor(ctx);
+  const step = harden === false ? null : harden ?? hardenSite;
+  if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin });
+  return faults;
+}

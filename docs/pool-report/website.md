@@ -20,7 +20,7 @@ token is counted as four characters unless a line says it was measured.
 - HANDOVER to current state (archive the day's log); close survey gap via
   ingest; register regenerated; LEDGER 4yn: client timeline (owner)
 
-Ingest journal: 452 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 456 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -44,8 +44,8 @@ Ingest journal: 452 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## Common knowledge copied into it
 
-1780 sources (10587 KB) are common to every service and copied into this one;
-2386 (12471 KB) are shared with some services; 758 (4579 KB) are this
+1781 sources (10600 KB) are common to every service and copied into this one;
+2385 (12458 KB) are shared with some services; 758 (4579 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)

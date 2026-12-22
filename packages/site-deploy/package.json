@@ -12,9 +12,13 @@
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",
-    "@payroll/marketing": "workspace:*"
+    "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-connect-email": "workspace:*",
+    "@payroll/marketing-site-forms": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "22.20.7"
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "miniflare": "^4.20260730.0"
   }
 }

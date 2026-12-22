@@ -28519,11 +28519,11 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "Owner, asked (1) to add his two answers of 21 December to ",
-    "the website order (contact requests go to his inbox, ",
-    "\"Start\" opens the app) and (2) to let our senior agents ",
-    "review each of the four social pieces before he sees them, ",
-    "for that one o"
+    "Owner: \"Yes to both\", asked (1) to add his two answers of ",
+    "21 December to the website order (contact requests go to ",
+    "his inbox, \"Start\" opens the app) and (2) to let our ",
+    "senior agents review each of the four social pieces before ",
+    "he sees them,"
    ],
    "applies": [
     "flow"
@@ -28532,6 +28532,24 @@
    "evidence": [
     "tools/judging-hold.test.mjs",
     "tools/judged-runs.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yw",
+   "source": {
+    "ledger": "4yw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Add all socials links\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-social-links.test.mjs"
    ],
    "kinds": "all"
   },

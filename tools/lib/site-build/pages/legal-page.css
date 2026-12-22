@@ -1,0 +1,21 @@
+/* Reading type: one column, generous leading, contents beside it. */
+.legal{padding-block:3rem 6rem}
+.legal .wrap{width:auto;margin-inline:var(--edge)}
+.legal .words{max-inline-size:40rem}
+.legal h1{font-size:clamp(2.25rem,4.4vw,3.75rem);margin-block-end:1.5rem}
+.legal h2{font-size:1.5rem;margin:3rem 0 1rem;scroll-margin-block-start:2rem}
+html[lang=ar] .legal h2{font-size:1.6rem}
+.legal p,.legal li{color:var(--ink);font-size:1.125rem;line-height:1.75}
+html[lang=ar] .legal :is(p,li){font-size:1.25rem;line-height:1.9}
+.toc ol{margin:0 0 2rem;padding:0;list-style:none;
+border-block:1px solid var(--line)}
+.toc a{display:flex;align-items:center;min-height:44px;
+text-decoration:none;color:var(--muted)}
+.toc a:hover{color:var(--ink);text-decoration:underline}
+@media(min-width:64rem){
+.legal .wrap:has(.toc){display:grid;column-gap:6vw;
+grid-template-columns:14rem minmax(0,40rem);justify-content:start}
+.toc{grid-column:1;grid-row:1/span 2;position:sticky;inset-block-start:2rem;
+align-self:start;padding-block-start:1rem}
+.legal .wrap:has(.toc) .words{grid-column:2}
+}

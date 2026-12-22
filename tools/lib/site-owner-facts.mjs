@@ -27,7 +27,8 @@ export function socialFaults(pages, confirmed) {
     const found = hrefs(p.html).filter((h) => SOCIAL.test(h));
     const other = found.filter((h) => !confirmed.includes(h))
       .map((h) => `${p.file}: ${h} is not a confirmed account`);
-    const none = found.length === 0
+    // a redirect or a not-found page has no footer to link them from
+    const none = found.length === 0 && p.html.includes('<footer')
       ? [`${p.file}: the footer links no social account`] : [];
     return [...other, ...none];
   });

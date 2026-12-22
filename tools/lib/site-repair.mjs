@@ -21,7 +21,8 @@ export async function measurePage(dir, file) {
       const ctx = await browser.newContext({ viewport: { width,
         height: 900 }, ...(width < 500 ? { isMobile: true } : {}) });
       const page = await ctx.newPage();
-      await page.goto(`${site.origin}/${path.basename(file)}`);
+      // `file` is relative to the folder: a page in /ar/ opens there
+      await page.goto(`${site.origin}/${file.split(path.sep).join('/')}`);
       await page.waitForFunction(() => !window.__mf || window.__mf.done,
         null, { timeout: 15000 }).catch(() => null);
       await page.evaluate(() => document.getAnimations().forEach((a) => {

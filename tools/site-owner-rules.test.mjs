@@ -38,6 +38,13 @@ test('4xg 4xh 4xi 4xk: the checker refuses each planted fault', () => {
   assert.equal(brokerFaults([]).length, 1);
 });
 
+test('4xi: a page with a footer must link them; a redirect need not', () => {
+  const bare = { file: 'index.html', html: '<a href="/en/">x</a>' };
+  const foot = { file: 'en/index.html', html: '<footer></footer>' };
+  assert.deepEqual(socialFaults([bare], CONFIRMED), []);
+  assert.match(socialFaults([foot], CONFIRMED)[0], /links no social/);
+});
+
 test('4xh: no app address is written into the site code', () => {
   const dirs = ['tools/lib/site-build', 'packages/site-deploy/src'];
   const bad = dirs.filter(has).flatMap((d) => fs.readdirSync(
