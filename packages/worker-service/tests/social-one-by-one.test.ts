@@ -8,8 +8,8 @@ import {
   MIX1, monthPieces, monthRig, planPieces,
 } from "./social-month-kit";
 
-function rig() {
-  const r = monthRig({ mix: MIX1 });
+function rig(order?: string) {
+  const r = monthRig({ mix: MIX1, ...(order ? { order } : {}) });
   r.facts.oneByOne = true;
   r.facts.count = 3;
   const asked: string[][] = [];
@@ -74,16 +74,20 @@ describe("one piece at a time", () => {
 /** A one-at-a-time order whose first piece is a video (planPieces of
  * MIX1: index 8 is the first video). */
 describe("our own order", () => {
-  it("is made with no payment; a client's unpaid order waits", async () => {
-    const theirs = rig();
-    theirs.facts.paid = false;
-    await theirs.tick();
-    expect(theirs.asked).toHaveLength(0);
-    const ours = rig();
-    ours.facts.paid = false;
-    ours.facts.ownOrder = true;
-    await ours.tick();
-    expect((await ours.pieces()).map((p) => p.status)).toEqual(["waiting"]);
+  const run = async (order: string, flag: boolean) => {
+    const r = rig(order);
+    r.facts.paid = false;
+    if (flag) r.facts.ownOrder = true;
+    await r.tick();
+    return r.asked.length;
+  };
+  it("is made with no payment when it is on the owner's list", async () => {
+    expect(await run("mubinflow-social-1", true)).toBe(1);
+  });
+  it("planted: the flag alone pays for nothing", async () => {
+    expect(await run("o1", true)).toBe(0);
+    expect(await run("mubinflow-ae-site", true)).toBe(0);
+    expect(await run("mubinflow-social-1", false)).toBe(0);
   });
 });
 

@@ -45,6 +45,8 @@ export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
   held?: (p: SocialPiece) => string[]; at?: string; best?: Best;
   /** Script-first ports (4xa): a plan, then videos on approval. */
   plan?: boolean;
+  /** The order id, when it matters. */
+  order?: string;
   /** Makes the writer's checks on an edited script fail. */
   badScript?: (text: string) => string[]; };
 
@@ -73,7 +75,7 @@ export function monthRig(o: Kit) {
     plan: 0, video: [] as string[], videoScripts: {} as Record<string,
       string>, checked: [] as string[], prompts: [] as string[] };
   const ports: SocialOrderPorts = {
-    orders: async () => ["o1"], facts: async () => facts,
+    orders: async () => [o.order ?? "o1"], facts: async () => facts,
     ...(o.best ? { bestHours: async () => o.best } : {}),
     makeSet: async (_c, _o, _n, _at, firstDay) => { calls.make++;
       calls.firstDay = firstDay;

@@ -1,4 +1,5 @@
 import { roundsOf } from "@payroll/engine/marketing";
+import { isOwnOrder } from "./own-order";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { isSocialClosed } from "./social-order-close";
@@ -149,7 +150,9 @@ async function one(c: Ctx) {
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
   // 4re: nothing is made, and no paid call is made, before payment
-  if (!f.paid && !f.ownOrder) return waitsOnClient(c, "payment");
+  if (!f.paid && !(f.ownOrder && isOwnOrder(c.order))) {
+    return waitsOnClient(c, "payment");
+  }
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
