@@ -40772,6 +40772,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-one-by-one.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* no one-piece maker the order waits: it is never made in ",
+    "bulk. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-order-close.ts",
    "rules": 1,
    "kinds": "all",
