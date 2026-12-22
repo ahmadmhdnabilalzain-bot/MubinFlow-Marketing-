@@ -28759,13 +28759,11 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "A comment mends the piece, is kept for the client and is ",
-    "filed as a lesson; a campaign direction is picked before ",
-    "design."
+   "check": "code",
+   "evidence": [
+    "tools/comment-wishes.test.mjs",
+    "tools/comment-reading.test.mjs",
+    "packages/worker-service/tests/social-direction.test.ts"
    ],
    "kinds": "all"
   },
@@ -28968,13 +28966,10 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "One shared function hands a client's filed documents to ",
-    "the seats of every service; a service without them turns ",
-    "the check red."
+   "check": "code",
+   "evidence": [
+    "tools/client-profile.test.mjs",
+    "packages/host-prod/tests/client-profile.test.ts"
    ],
    "kinds": "all"
   },
@@ -28991,13 +28986,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "One client profile store with sources; every service's ",
-    "seats read it; a document given in one order is known to ",
-    "the next."
+   "check": "code",
+   "evidence": [
+    "tools/client-profile.test.mjs",
+    "packages/host-prod/tests/client-profile.test.ts"
    ],
    "kinds": "all"
   },

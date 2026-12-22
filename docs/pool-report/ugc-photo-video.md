@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 331427 | 82857 |
+| stable door prefix (cached) | 331429 | 82857 |
 | pack list after it | 462 | 116 |
 
 By size, 92.3 per cent of a call is the stable prefix, which a warm call reads

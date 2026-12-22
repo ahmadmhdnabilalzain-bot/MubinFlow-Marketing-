@@ -22,7 +22,7 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
 - 4wq: the judge door refuses a run not on the judged-run list
 
-Ingest journal: 462 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 467 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 
 ## What it includes
 
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 467 KB | 119425 |
-| review | 287 KB | 73468 |
-| plan | 252 KB | 64385 |
-| study | 605 KB | 154804 |
-| all | 244 KB | 62468 |
+| make | 466 KB | 119418 |
+| review | 287 KB | 73461 |
+| plan | 251 KB | 64377 |
+| study | 605 KB | 154796 |
+| all | 244 KB | 62461 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 386293 | 96573 |
+| stable door prefix (cached) | 386265 | 96566 |
 | pack list after it | 462 | 116 |
 
 By size, 93.4 per cent of a call is the stable prefix, which a warm call reads

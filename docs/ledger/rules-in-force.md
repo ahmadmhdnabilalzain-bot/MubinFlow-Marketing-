@@ -2017,3 +2017,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   (documents, links, products, buyers, brand, answers, comments), is kept there
   once with its source, and every service reads it from there; it is never held
   by one order only.
+- 4zr: every 30 minutes while work runs, the lead refreshes the chat record
+  (tools/chat-record.mjs), brings HANDOVER.md and docs/briefs/lead-notes.md up
+  to date, and pushes.

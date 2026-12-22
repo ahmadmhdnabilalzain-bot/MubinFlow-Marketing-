@@ -38500,36 +38500,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3508",
-   "file": "org/knowledge-map.json",
-   "line": 3508,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3512",
-   "file": "org/knowledge-map.json",
-   "line": 3512,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3516",
    "file": "org/knowledge-map.json",
    "line": 3516,
@@ -38548,6 +38518,36 @@
    "id": "org/knowledge-map.json:3520",
    "file": "org/knowledge-map.json",
    "line": 3520,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3524",
+   "file": "org/knowledge-map.json",
+   "line": 3524,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3528",
+   "file": "org/knowledge-map.json",
+   "line": 3528,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -41027,9 +41027,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:120",
+   "id": "org/option-sites.json:129",
    "file": "org/option-sites.json",
-   "line": 120,
+   "line": 129,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -41041,9 +41041,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:162",
+   "id": "org/option-sites.json:171",
    "file": "org/option-sites.json",
-   "line": 162,
+   "line": 171,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -41054,9 +41054,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:201",
+   "id": "org/option-sites.json:210",
    "file": "org/option-sites.json",
-   "line": 201,
+   "line": 210,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -41068,9 +41068,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:213",
+   "id": "org/option-sites.json:222",
    "file": "org/option-sites.json",
-   "line": 213,
+   "line": 222,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
