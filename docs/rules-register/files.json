@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -17243,11 +17243,12 @@
   },
   {
    "id": "packages/arabic-gate/src/seats-live.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// from org/runtime.json, never from a name in this code. ",
-    "No other"
+    "No other ⏎ // the seat is its own process: it must know ",
+    "the job it works for, so"
    ],
    "check": "code",
    "evidence": [
@@ -40772,6 +40773,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-one-by-one.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* no one-piece maker the order waits: it is never made in ",
+    "bulk. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-order-close.ts",
    "rules": 1,
    "kinds": "all",
@@ -40976,7 +40992,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/website-order.test.ts"
+    "packages/worker-service/tests/website-order.test.ts",
+    "packages/worker-service/tests/website-waiting.test.ts"
    ]
   },
   {

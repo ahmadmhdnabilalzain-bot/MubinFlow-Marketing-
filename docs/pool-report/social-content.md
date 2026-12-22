@@ -6,28 +6,26 @@ measured.
 
 ## What was upgraded (from git)
 
-30 commits touched the pool's map, scope, cards or door in the last day:
+38 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the joins
+- Fix review faults in seat records, ambition gate and judge retries
+- LEDGER 4yt: the model-call trace check stays
+- Order mubinflow-ae-site: the approved concept is filed
+- ar-viewer: the build unpacks Draco and meshopt models
+- Move Sonnet and Opus seats to 5.6 (4yr)
+- Merge the expansion review; record 4ys; list the new card files
+- LEDGER 4yr: the app's agents move to 5.6; regenerate after the merges
 - LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
+- LEDGER 4yp: new sub-sessions on Sonnet 5.6 (owner), held by a test
 - LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
 - HANDOVER to current state (archive the day's log); close survey gap via
   ingest; register regenerated; LEDGER 4yn: client timeline (owner)
-- Owner's one-step lift of 4ua for the brief v9 review (4ym)
-- LEDGER 4ym: one-step owner lift of 4ua for the brief v9 review
-- LEDGER 4yl: owner signs brief v9 ("appoved")
-- LEDGER 4yk: rivals for outlook only; horizonx is our website service's rival
-  (owner)
-- LEDGER 4yj: rivals are the biggest companies worldwide in the same service;
-  weak sites dropped (owner)
-- LEDGER 4yi: internal size ceilings monitor, not stop (owner)
-- LEDGER 4yh: previews by Nano Banana, facts checked by a reader (owner)
-- LEDGER 4yg: card concept path approved; brief W-CARDS-1 (stage 1)
-- LEDGER 4yf: no fictional-client benchmark; our site first (owner)
 
 Ingest journal: 181 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4526 sources, 25031 KB.
+4526 sources, 25032 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -35,7 +33,7 @@ Ingest journal: 181 ingests on 2026-12-20, 2026-12-21.
 | craft | 1606 | 10310 KB |
 | taste | 76 | 224 KB |
 | studies | 2527 | 12632 KB |
-| review-bar | 237 | 1276 KB |
+| review-bar | 237 | 1277 KB |
 | order-steps | 50 | 349 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -103,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 405829 | 101457 |
+| stable door prefix (cached) | 406162 | 101541 |
 | pack list after it | 462 | 116 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

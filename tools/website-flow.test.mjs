@@ -51,7 +51,9 @@ test('every website artifact names a producer and a sign-off', () => {
   for (const id of service.artifacts) {
     const a = arts.get(id);
     assert.ok(agents.has(a.producer), `${id} producer`);
-    assert.ok(agents.has(a.signOff), `${id} signOff`);
+    // a sign-off seat, or a named client act
+    assert.ok(a.settledBy === 'client-pick' ? a.signOff === null
+      : agents.has(a.signOff), `${id} signOff`);
   }
 });
 

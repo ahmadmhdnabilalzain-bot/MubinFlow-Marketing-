@@ -95,35 +95,6 @@
   "due": "2026-12-23"
  },
  {
-  "id": "4ga",
-  "grade": "missing",
-  "unit": "U08",
-  "plan": [
-   "Price part enforced (flat 20%, rules-u08). Left: the creator",
-   "sign-up app, after the gate (4fv); the app sign-up page holds only",
-   "the client sign-up.",
-   "Next: W-TALENT-SIGNUP (running)"
-  ],
-  "files": [
-   "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
-  "id": "4gc",
-  "grade": "missing",
-  "unit": "U08",
-  "plan": [
-   "Price part enforced (20% of the shoot lines, rules-u08). Left:",
-   "the shooter sign-up app, after the gate (4fv).",
-   "Next: W-TALENT-SIGNUP (running)"
-  ],
-  "files": [
-   "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4gt",
   "grade": "partial",
   "unit": "U03",
@@ -137,24 +108,6 @@
    "tools/landed-blender-mastery.test.mjs"
   ],
   "due": "2026-12-23"
- },
- {
-  "id": "4he",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "Stored study is read, not searched (rivals.test). Still open: the",
-   "proposal needs [] and sits before the costing in onboarding.json.",
-   "Not closable by a worker: needing the costing makes a cycle for a",
-   "client who came by a proposal (client-brief needsWhen proposal;",
-   "cost-model needs generation-plan and production-plan, which need",
-   "client-brief). The lead decides how that client is modelled.",
-   "Next: FIX-PROPOSAL-COST: lead ruling in the brief"
-  ],
-  "files": [
-   "tools/rivals.test.mjs"
-  ],
-  "due": "2026-12-22"
  },
  {
   "id": "4hl",
@@ -318,40 +271,6 @@
   "redatedBy": "4ql"
  },
  {
-  "id": "4qh",
-  "grade": "missing",
-  "unit": "concept-binds-build",
-  "plan": "ownerGo keeps the preview; build capture judged against it",
-  "files": [
-   "tools/lib/brand-source.mjs",
-   "tools/floor-gate.mjs"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-19"
- },
- {
-  "id": "4qn",
-  "grade": "missing",
-  "unit": "concept-redo",
-  "plan": "owner positioning in the order; leader scan; fresh-model bar",
-  "files": [
-   "tools/lib/make-concept.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4qo",
-  "grade": "missing",
-  "unit": "make-then-check",
-  "plan": "create pass, then rule pass; blind bar vs leaders and fresh model",
-  "files": [
-   "tools/lib/make-concept.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4qp",
   "grade": "partial",
   "unit": "no-operator",
@@ -415,9 +334,9 @@
   "grade": "partial",
   "unit": "w-g-ledger",
   "plan": [
-   "Retention days and kept copies are tested. The library",
-   "screen by month, platform and kind is absent: no 'library'",
-   "in apps/web/src."
+   "Data side done: marketingLibrary lists by month, platform and",
+   "kind (packages/marketing library.test). Still open: the screen,",
+   "whose look comes from our own design agents."
   ],
   "files": [
    "packages/contract/tests/marketing-product-kept.test.ts",
@@ -542,39 +461,6 @@
   "unit": "app-directions",
   "plan": "judge shots against the owner's two mock-ups",
   "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4si",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "owner-path acceptance run per rule; done gate in ledger-map",
-  "files": [
-   "org/ledger-map"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sj",
-  "grade": "missing",
-  "unit": "acceptance",
-  "plan": "reports name the real-phone gap; WebKit and mobile Chromium runs",
-  "files": [
-   "org/ledger-map"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sl",
-  "grade": "missing",
-  "unit": "launch-gate",
-  "plan": "per-service rival gate in launch-readiness; blind side-by-side",
-  "files": [
-   "docs/plan/launch-readiness.md"
-  ],
   "due": "2026-12-22",
   "added": "2026-12-20"
  },
@@ -711,28 +597,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vn",
-  "grade": "partial",
-  "unit": "W-DOOR-SPLIT",
-  "plan": "per-service rule cards, a check, live A/B; then Fable audit",
-  "files": [
-   "org/ledger-scope.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4vr",
-  "grade": "partial",
-  "unit": "W-ARABIC-GATE",
-  "plan": "arabic-gate runs under withScope('arabic-gate'), capped USD 15",
-  "files": [
-   "tools/lib/judging-hold.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4vs",
   "grade": "partial",
   "unit": "W-INVOICE-DESIGN",
@@ -801,53 +665,6 @@
   "redatedBy": "4we"
  },
  {
-  "id": "4wb",
-  "grade": "partial",
-  "unit": "fix-self-serve",
-  "plan": "a 4wb self-serve exception kind in rival-gaps, logo rows moved",
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wc",
-  "grade": "partial",
-  "unit": "w-talent-signup",
-  "plan": "talent sign-up pages; client ordering of UGC and shoots off",
-  "files": [
-   "apps/web/src/app/join"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wd",
-  "grade": "partial",
-  "unit": "fix-self-serve",
-  "plan": "4wd exception kinds app-edits and studio-meetings; logo rows",
-  "files": [
-   "tools/lib/rival-gaps.mjs",
-   "org/rival-gaps/logo.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wf",
-  "grade": "partial",
-  "unit": "fix-no-4k",
-  "plan": "no 4K in the export question; a 4K ask is made at 1920",
-  "files": [
-   "tools/lib/web-exports.mjs",
-   "org/intake/website.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4wh",
   "grade": "partial",
   "unit": "after-launch",
@@ -861,104 +678,6 @@
   "due": "2027-01-21",
   "added": "2026-12-21",
   "redatedBy": "4wh"
- },
- {
-  "id": "4wi",
-  "grade": "partial",
-  "unit": "parity-film-long",
-  "plan": [
-   "Reel films up to 60 s (standard 30-45 s) through the",
-   "film ask, spend capped and shown before making."
-  ],
-  "files": [
-   "tools/lib/social-genfilm-plan.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wk",
-  "grade": "partial",
-  "unit": "w-client-memory",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wl",
-  "grade": "partial",
-  "unit": "w-result-lessons",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wm",
-  "grade": "partial",
-  "unit": "w-social-calendar",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wn",
-  "grade": "partial",
-  "unit": "w-social-calendar",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wo",
-  "grade": "partial",
-  "unit": "w-capacity",
-  "plan": [
-   "Client media files of 500 MB and more: streamed to",
-   "storage, a test with a generated file over 500 MB."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/files.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wp",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "Judged runs read no verdict made before the 4vx lift;",
-   "a test plants an old verdict and shows it is ignored."
-  ],
-  "files": [
-   "tools/lib/judging-hold.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
  },
  {
   "id": "4wq",
@@ -979,25 +698,12 @@
   "grade": "partial",
   "unit": "w-judged-runs",
   "plan": [
-   "A one-at-a-time mode for the owner's test order: a",
-   "piece waits for approval or comments before the next."
+   "The one-at-a-time mode is built (social-one-by-one.test). Still",
+   "open: a one-piece maker (makeNext) in social-order-wiring.mjs,",
+   "and the owner's order opened with oneByOne."
   ],
   "files": [
    "packages/worker-service/src/schedule-order.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4ws",
-  "grade": "partial",
-  "unit": "w-judged-runs",
-  "plan": [
-   "The 4wr test order publishes through connect-zernio;",
-   "a test shows no other publisher is wired."
-  ],
-  "files": [
-   "packages/connect-zernio/src/index.ts"
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
@@ -1012,20 +718,6 @@
   ],
   "files": [
    "tools/retrieval.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4wu",
-  "grade": "partial",
-  "unit": "w-craft-pack",
-  "plan": [
-   "Craft files for CGI/VFX, sound, motion graphics and camera",
-   "ingested; step plans cite them; a test per slice."
-  ],
-  "files": [
-   "docs/briefs/w-craft-pack.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
@@ -1074,48 +766,6 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4wz",
-  "grade": "partial",
-  "unit": "w-ads-roi",
-  "plan": [
-   "Report shows cost per result, return and platform share;",
-   "14 after-sale rows to exception human-calls."
-  ],
-  "files": [
-   "packages/worker-service/src/ads-report.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xa",
-  "grade": "partial",
-  "unit": "w-script-first",
-  "plan": [
-   "Plan and scripts first, 2 working days to approve,",
-   "first day 5 UAE working days after payment."
-  ],
-  "files": [
-   "packages/worker-service/src/social-first-day.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xb",
-  "grade": "partial",
-  "unit": "w-script-first",
-  "plan": [
-   "Plan and scripts first, 2 working days to approve,",
-   "first day 5 UAE working days after payment."
-  ],
-  "files": [
-   "packages/worker-service/src/social-first-day.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4xc",
   "grade": "partial",
   "unit": "w-staging",
@@ -1136,20 +786,6 @@
   "plan": [
    "After the green suite: mubinflow.ae made through the",
    "coded flow and judged, before the Fable units."
-  ],
-  "files": [
-   "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xe",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Order judgeBy owner; test that no judge seat or",
-   "floor judge runs; concepts stop at the owner."
   ],
   "files": [
    "docs/briefs/w-own-site-3.md"
@@ -1228,218 +864,6 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4xl",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "judgeBy owner keeps the creative director loop and",
-   "turns off only the floor judge and judged marks."
-  ],
-  "files": [
-   "docs/briefs/w-own-site-3.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xn",
-  "grade": "partial",
-  "unit": "w-web200",
-  "plan": [
-   "Audit both sides with evidence; build the",
-   "missing points; site check per point."
-  ],
-  "files": [
-   "docs/briefs/w-web200.md"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xo",
-  "grade": "partial",
-  "unit": "w-own-site-3",
-  "plan": [
-   "Typed sign-off of client-brief in the order,",
-   "by the owner, through visual-flow signoff."
-  ],
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xp",
-  "grade": "partial",
-  "unit": "W-WEB200",
-  "plan": [
-   "web200 rows that cut visuals are marked visuals-win",
-   "a check fails if a fix removes motion or 3D from a site"
-  ],
-  "files": [
-   "docs/verification/web200-pool.md"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xq",
-  "grade": "partial",
-  "unit": "W-WEB-FIX",
-  "plan": [
-   "contrast, 44 px, font and no-loader checks in the site QA gate",
-   "pool text changed to match"
-  ],
-  "files": [
-   "tools/lib/site-qa.mjs"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xr",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-3",
-  "plan": [
-   "whole-offer check refuses a one-product concept",
-   "family-feature check on the message"
-  ],
-  "files": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xs",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-3",
-  "plan": [
-   "brief-coverage check in the concept door for every service",
-   "statements set emphasis only; tests fail first"
-  ],
-  "files": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xt",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-3",
-  "plan": [
-   "sector-leader study filed before concepts; each concept names its pattern",
-   "fresh-eyes first-screen check names sector and offer, else refused"
-  ],
-  "files": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xu",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-3",
-  "plan": [
-   "preview step refused for a judgeBy owner order until the owner picks",
-   "owner pick recorded through owner-answer"
-  ],
-  "files": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4xx",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-3",
-  "plan": [
-   "field-level repair for every concept gate fault",
-   "council and concept runs resume from the last passed part"
-  ],
-  "files": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4ya",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-4",
-  "plan": [
-   "amend client brief v8 to v9 through the flow: live products only",
-   "remake council and concepts from v9; gates and tests follow"
-  ],
-  "files": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yb",
-  "grade": "partial",
-  "unit": "W-OWN-SITE-4",
-  "plan": [
-   "brief v9: brand definition, Vision section, actions, AI wording, rival set",
-   "creative director studies the rival set before concepts"
-  ],
-  "files": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yc",
-  "grade": "partial",
-  "unit": "W-BUILD-REHEARSAL",
-  "plan": [
-   "no pick change lock on website orders; build starts on selection",
-   "concepts selectable on the client's page within the day"
-  ],
-  "files": [
-   "tools/lib/website-order-port.mjs",
-   "tools/lib/pick-lock.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yg",
-  "grade": "partial",
-  "unit": "W-CARDS-1",
-  "plan": [
-   "stage 1: sheet, card contract, card gates, writers and choice, text run",
-   "stage 2: pictures with code-set facts; expansion of the pick"
-  ],
-  "files": [
-   "tools/lib/concept-sheet.mjs",
-   "tools/lib/concept-cards.mjs"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yh",
-  "grade": "partial",
-  "unit": "W-CARDS-2",
-  "plan": [
-   "Nano Banana preview per card with logo and screens as references",
-   "reader checks facts; one remake; else held"
-  ],
-  "files": [
-   "tools/lib/preview-run.mjs"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
   "id": "4yi",
   "grade": "partial",
   "unit": "W-CONVERGE-APPLY",
@@ -1477,34 +901,6 @@
   ],
   "files": [
    "skills/web-blocks"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yn",
-  "grade": "partial",
-  "unit": "W-CLIENT-TIMELINE",
-  "plan": [
-   "client dashboard timeline of every recorded order step",
-   "from the order's records; client language; internals hidden"
-  ],
-  "files": [
-   "apps/web"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
-  "id": "4yr",
-  "grade": "partial",
-  "unit": "W-MODELS-56",
-  "plan": [
-   "every agent file and default on 5.6; price rows of 5.5 kept",
-   "a test that fails on a 5.5 Sonnet or Opus for a new run"
-  ],
-  "files": [
-   "org/runtime.json"
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"

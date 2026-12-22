@@ -71,18 +71,13 @@ async function arabicOf(ctx, f, en) {
     step: 'first-screen-ar', system: RULES, facts: f,
     task: JSON.stringify(sent) }, (a) => faults(a.lines)
     .map((fault) => ({ field: 'lines', fault })));
-  const gated = await gateOnce(ctx, 'first-screen', sent.map((l) =>
-    ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })), faults);
-  return Object.fromEntries(gated.map((l) => [l.id, l.ar.trim()]));
+  return { key: 'first-screen', step: 'first-screen', check: faults,
+    lines: sent.map((l) =>
+    ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
 }
 
-/** The `firstScreen` field, or undefined for a concept with none.
- * `pageH1`: the home page's Arabic heading, the plural of the signed
- * line: the screen shows the same words. */
-export async function firstScreen(ctx, f, concept, pageH1) {
-  const en = englishOfScreen(concept);
-  if (!en) return undefined;
-  const ar = await arabicOf(ctx, f, en);
+const fieldOf = (en, pageH1, gated) => {
+  const ar = Object.fromEntries(gated.map((l) => [l.id, l.ar.trim()]));
   const both = (text, id) => ({ en: text, ar: ar[id] });
   return { headline: { en: en.headline,
     ar: pageH1 || (ar.headline ?? en.headlineAr) },
@@ -92,4 +87,23 @@ export async function firstScreen(ctx, f, concept, pageH1) {
   products: en.products, liveMark: both(en.liveMark, 'live'),
   demoLabel: both(en.demoLabel, 'demo'),
   menu: en.menu.map((m, i) => both(m, `menu-${i + 1}`)) };
+};
+
+/** The Arabic written but not yet gated, and how to build the field
+ * from the gate's answer; undefined for a concept with no first screen.
+ * `pageH1`: the home page's Arabic heading, the plural of the signed
+ * line: the screen shows the same words. */
+export async function firstScreenDraft(ctx, f, concept, pageH1) {
+  const en = englishOfScreen(concept);
+  if (!en) return undefined;
+  return { group: await arabicOf(ctx, f, en),
+    build: (gated) => fieldOf(en, pageH1, gated) };
+}
+
+/** The `firstScreen` field, gated on its own. */
+export async function firstScreen(ctx, f, concept, pageH1) {
+  const draft = await firstScreenDraft(ctx, f, concept, pageH1);
+  if (!draft) return undefined;
+  const { key, lines, check } = draft.group;
+  return draft.build(await gateOnce(ctx, key, lines, check));
 }

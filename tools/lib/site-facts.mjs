@@ -89,6 +89,14 @@ export function headlineOf(concept) {
   return { en: en.trim(), ar: ar.join(' / ').trim() };
 }
 
+/** The brief's product sections list price quotes as a feature (4xr). */
+function quotesListed(order, live) {
+  const file = order.productFeatures?.file;
+  if (!file || !fs.existsSync(file)) return false;
+  const by = JSON.parse(fs.readFileSync(file, 'utf8')).features ?? {};
+  return live.some((p) => list(by[p]).some((x) => /quot/i.test(x)));
+}
+
 export function factsOf(order) {
   const intake = intakeFile(order);
   const brief = docFrom(order, 'client-brief')?.body ?? null;
@@ -118,12 +126,16 @@ export function factsOf(order) {
       .flatMap((c) => String(c.name).replace(/\(.*?\)/g, '').split(','))
       .map((n) => n.trim()).filter(Boolean),
     forbidden: list(brief?.brandAndAssets?.forbiddenClaims),
+    restrictions: list(brief?.constraintsAndPermits?.claimsRestrictions),
+    baseline: list(brief?.baseline?.numbers),
+    quotes: quotesListed(order, list(suite?.live)),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
     amendments: list(order.amendments).map((a) => a.said),
     concept: concept ? { id: concept.id, headline: headlineOf(concept),
       message: concept.message, leadBelief: concept.leadBelief,
       centralIdea: concept.centralIdea, layout: list(concept.layout),
+      motion: concept.motion, sectorPattern: concept.sectorPattern,
       lookAndFeel: concept.lookAndFeel } : null };
 }
 

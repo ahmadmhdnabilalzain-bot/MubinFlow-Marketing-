@@ -52,7 +52,7 @@ test('no figure appears in the brief unless it was signed', async () => {
 test('no baseline or target is invented in the plan', async () => {
   const body = (await measurementPlan(ORDER, FACTS)).document.body;
   assert.ok(body.kpiMap[0].target.notKnown);
-  assert.equal(body.baselineAudit.baseline[0].value.value, 2);
+  assert.ok(body.baselineAudit.baseline[0].value.notKnown);
 });
 
 test('the copy gates refuse what must not be said', async () => {

@@ -1,5 +1,6 @@
 // What `make` and `signoff` share (LEDGER 4lc): the host loaded on
 // first use, the printing of a refusal, the paths and the step's spec.
+import crypto from 'node:crypto';
 import path from 'node:path';
 
 // the product store and runner load the packages' TypeScript: only
@@ -27,6 +28,9 @@ export const rel = (p) => path.relative(process.cwd(), p);
 export const sum = (runs) => runs.reduce((a, r) => a + (r.costUsd ?? 0), 0);
 export const dirOf = (fileName) => path.dirname(path.resolve(fileName));
 export const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
+/** The mark of a document's exact text: what a review was given. */
+export const markOf = (text) => `sha256:${crypto.createHash('sha256')
+  .update(text).digest('hex')}`;
 
 /** The spec of one step for the host: the words are the host's own
  * (`marketingTodoOf`), with the line the artifact adds. */

@@ -665,11 +665,11 @@
   },
   "website/craft": {
    "files": 1734,
-   "bytes": 11301819
+   "bytes": 11301844
   },
   "logo-and-identity/craft": {
    "files": 906,
-   "bytes": 6166427
+   "bytes": 6166452
   },
   "seo-geo/craft": {
    "files": 951,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1319376
+   "bytes": 1319936
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1204997
+   "bytes": 1205557
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1306920
+   "bytes": 1307480
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1251145
+   "bytes": 1251705
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1353594
+   "bytes": 1354154
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1280260
+   "bytes": 1280820
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -20314,9 +20314,9 @@
      "review-bar.md": [
       "The creative director's review bar",
       "Every maker and the director work to this bar....",
-      "847062f0ba76b710",
+      "ef59aa67f62105bf",
       "review-bar",
-      6733
+      7066
      ],
      "script-review.md": [
       "Checklist: script review",
@@ -20335,9 +20335,9 @@
      "signoff-review.md": [
       "Checklist: sign-off (others' work)",
       "Use before signing off a `copy-deliverable`, `d...",
-      "cd25dfcb0e583719",
+      "332d6e730818a938",
       "review-bar",
-      4735
+      4962
      ],
      "vendor-and-craft-checks.md": [
       "Checks: vendors, coaching and craft standard",
@@ -21256,9 +21256,9 @@
      "concept-cards.md": [
       "Template: concept-cards",
       "The card step of a website order (`LEDGER.md` 4...",
-      "f71d19a199c43113",
+      "1ad9f120c5f2a3de",
       "craft",
-      1263
+      1288
      ],
      "council-record.md": [
       "Template: council-record",

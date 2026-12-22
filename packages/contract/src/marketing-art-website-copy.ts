@@ -20,6 +20,10 @@ const Brief = marketingSection({
     digits: z.enum(["western", "arabic-indic"]),
     address: marketingProse(600),
   }),
+  /** Filled by code for the signer (4yj, 4yk; the Arabic gate, 4me). */
+  outlook: marketingProse(800).optional(),
+  attentionCase: marketingProse(1200).optional(),
+  records: marketingProse(2000).optional(),
 });
 
 const Both = z.strictObject({ en: text(1, 160), ar: text(1, 160) });

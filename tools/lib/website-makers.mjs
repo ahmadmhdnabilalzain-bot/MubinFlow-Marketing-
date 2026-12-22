@@ -23,6 +23,7 @@ import { dirOf, uae } from './make-util.mjs';
 import { floorMaker } from './floor-preflight.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
+import { JUDGE } from './judge-seat.mjs';
 import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 import { CARDS, cardDeps } from './card-deps.mjs';
 
@@ -151,6 +152,10 @@ export function makersFor(deps = {}) {
   const gate = deps.arabicGate ?? (deps.arabicLive ? liveGate({ root: repo,
     jobNumber: deps.jobNumber, jobsRoot: deps.jobsRoot }) : null);
   if (gate) out[ARABIC_GATE] = gate;
+  // the creative director's seat over made picture steps (4kp), joined
+  // where the host asks (as the Arabic gate is)
+  if (deps.judgeLive) out[JUDGE] = { ask: deps.ask ?? claudeAsk,
+    jobsRoot: deps.jobsRoot };
   const cards = cardDeps(deps);
   if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,

@@ -7,46 +7,22 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
-import { queueClientMessage } from "./client-messages";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
+import { waitedFor } from "./order-waiting";
 import {
   isClientStep, isHeldStep, PAID_STEPS, stretch,
 } from "./order-steps";
 import { noteStepTime, timeLeft } from "./order-timing";
-import type { WebsiteOrderPorts } from "./types";
+import { heldStep, tellDocuments } from "./order-holding";
 import * as say from "./order-texts";
-import type { JobResult, OrderState } from "./types";
-
-export type OrderRecord = {
-  step: string; since: string; done?: boolean;
-  /** When the step really began (the run's own clock), for the build
-   * bar's time left; `since` is the scheduler's tick time. */
-  began?: string;
-  /** The automatic steps still to come, as the flow counted them
-   * (a static site has no motion step), for the build bar. */
-  ahead?: string[];
-  /** Closed by the scheduler after 30 silent days: no step runs. */
-  closed?: boolean;
-};
+import type { OrderState } from "./types";
+import {
+  guarded, keep, tell, type OrderKind, type OrderRecord,
+} from "./order-kind";
+export type { OrderKind, OrderRecord } from "./order-kind";
 
 const MAX_STEPS = 12;
-
-const NOT_A_PAYMENT = /^(premake|held-by-read-back|held-by-question)/;
-
-/** What differs between one kind of order and another: where its
- * record is kept, its door, and which steps are the client's or paid. */
-export type OrderKind = { record: string; ports: WebsiteOrderPorts;
-  isClient: (step: string) => boolean; paid: readonly string[];
-  /** The words the client reads; absent: the website's own. */
-  words?: Pick<typeof say, "working" | "needsYou" | "finished">;
-  /** Milliseconds now, for timing a step; absent: the real clock. */
-  now?: () => number };
-
-const tell = (e: JobEnv, client: string, key: string, at: string,
-  kind: string, w: say.Words, link?: string) =>
-  queueClientMessage(e, { client, key, kind, at, ...w,
-    ...(link ? { link } : {}) });
 
 /** Where the client does what a step asks (the app's own pages): the
  * concepts page for the pick, the job's page for the rest. None when
@@ -83,27 +59,6 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
     (k.words ?? say).working(st.step, time));
 }
 
-/** A paid step is held until the spend rule lets it through. */
-async function guarded(e: JobEnv, k: OrderKind, client: string,
-  order: string, step: string, at: string): Promise<JobResult> {
-  const p = k.ports;
-  if (k.paid.includes(step)) {
-    const m = await p.maySpend(client, order, step);
-    // a pre-make refusal (4tr, the pause) or a hold on the signed brief
-    // (read-back, open questions) is no payment the client owes: the
-    // client is told nothing here
-    if (!m.ok && NOT_A_PAYMENT.test(m.reason)) {
-      return { ok: false, code: "not-connected", message: m.reason };
-    }
-    if (!m.ok) {
-      await tell(e, client, `order/${order}/payment/${step}`, at, "stage",
-        (k.words ?? say).needsYou("payment", await timeLeft(e, [step])));
-      return { ok: false, code: "not-connected", message: m.reason };
-    }
-  }
-  return p.run(client, order, step, at);
-}
-
 async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
   order: string, at: string, zone: string, out: JobRan[]) {
   const p = k.ports;
@@ -120,10 +75,8 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
       return;
     }
     if (isHeldStep(st.step)) {
-      await e.records.put("website-order", rk, { step: st.step,
-        since: rec?.step === st.step ? rec.since : at });
-      out.push({ job: `website-order:${order}`, slot: st.step,
-        state: "held" });
+      if (await heldStep({ e, row, k, client, order, st, at, zone, out,
+        rec })) continue;
       return;
     }
     if (rec === undefined || rec.step !== st.step) {
@@ -133,24 +86,42 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         ahead: [...(st.ahead ?? [])] };
     }
     if (st.until !== undefined) {
-      await e.records.put(k.record, rk, rec);
+      await keep(e, k, rk, rec, waitedFor(st));
       out.push({ job: `website-order:${order}`, slot: st.step,
         state: "waiting-time" });
       return;
     }
     if (k.isClient(st.step)) {
-      await e.records.put(k.record, rk, rec);
+      await keep(e, k, rk, rec, waitedFor(st));
       out.push({ job: `${k.record}:${order}`, slot: st.step,
         state: "waiting-client" });
       return;
     }
+    if (st.documents !== undefined) await tellDocuments(e, client, order,
+      st.documents, at);
     await e.records.put(k.record, rk, rec);
     const t0 = (k.now ?? Date.now)();
+    let why: string | undefined;
     const ran = await runSlot(e, row, client, `${order}:${st.step}`,
-      `${k.record}:${order}`, at, zone, () =>
-        guarded(e, k, client, order, st.step, at));
+      `${k.record}:${order}`, at, zone, async () => {
+        // it works only now: between two tries it still waits (4ua, 4oj)
+        delete rec.waiting;
+        await e.records.put(k.record, rk, rec);
+        const r = await guarded(e, k, client, order, st.step, at);
+        if (!r.ok) why = r.message;
+        return r;
+      });
     if (ran) out.push(ran);
-    if (ran?.state !== "done") return;
+    if (ran?.state !== "done") {
+      const now = await p.state(client, order);
+      if (now.documents !== undefined) {
+        await tellDocuments(e, client, order, now.documents, at);
+      }
+      if (why !== undefined || now.documents !== undefined) {
+        await keep(e, k, rk, rec, waitedFor(now, why));
+      }
+      return;
+    }
     await noteStepTime(e, client, order, st.step,
       ((k.now ?? Date.now)() - t0) / 60_000, at);
   }

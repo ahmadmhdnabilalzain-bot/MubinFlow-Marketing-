@@ -111,12 +111,10 @@
   {
     "id": "4he",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "docs/plan/quote-flow-design.md",
       "tools/rivals.test.mjs"
-    ],
-    "fix": "Stored study tested; proposal prerequisites open (cycle)"
+    ]
   },
   {
     "id": "4hf",

@@ -1,0 +1,128 @@
+// The judge of a made picture step of a client order (LEDGER 4kp, 4ld):
+// the creative director's seat reviews the made files, and only an
+// approved review of that same version is filed as the sign-off, by the
+// flow's own `step`. While judging (4oj) or the review step (4ua) is
+// held nothing is asked and nothing is signed: the step waits and says
+// why.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { trailOf } from './approval-gate.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { reviewFile, systemText } from '../media-review.mjs';
+import { docsDir, readOrder } from './card-record.mjs';
+import { MODEL } from './concept-bench.mjs';
+import { refusedBy, unsignedResult } from './flow-step.mjs';
+import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
+import { JUDGED_STEPS } from './judge-seat.mjs';
+import { judgingHeld } from './judging-hold.mjs';
+import { verdictOf } from './make-rules.mjs';
+import { uae } from './make-util.mjs';
+import { withUsage } from './usage.mjs';
+import { directorSignOff } from './visual-flow-make.mjs';
+import { conceptOf } from './website-makers.mjs';
+
+const SIGNER = 'creative-director';
+const wait = (step, why) => ({ ok: false, code: 'not-connected',
+  message: `${step}: ${why}` });
+
+/** Why the owner's holds keep the seat silent, or null. A judgement
+ * that signs is both a judging run (4oj) and the review step (4ua). */
+export function heldWhy(judging = judgingHeld(), cfg = loopConfig()) {
+  const why = [judging && 'judging is held by the owner (4oj)',
+    reviewHeld(cfg) && 'the review step is held by the owner (4ua)']
+    .filter(Boolean);
+  return why.length ? why.join('; ') : null;
+}
+
+/** The version judged: the bytes of the files the make record names. */
+export function versionOf(made) {
+  const h = crypto.createHash('sha256');
+  for (const f of made.files) h.update(fs.readFileSync(path.resolve(f)));
+  return h.digest('hex');
+}
+
+export const approvedFor = (review, version) =>
+  verdictOf(review) === 'approved'
+  && review.includes(`\nVersion: ${version}\n`);
+
+export function signRecord(order, made, { model, reviewFile: file }) {
+  const rec = directorSignOff(order, { ...made, role: SIGNER },
+    { version: made.orderFileVersion ?? 1, model });
+  return { ...rec, reviewFile: file, reviewFiles: undefined };
+}
+
+/** The order with the seat's approval in its trail, as a make files it
+ * (4rd): filed once, after an approved review only. */
+export function withApproval(order, step, at) {
+  const had = (order.approvals ?? []).some((a) => a.artifact === step
+    && a.seat === SIGNER);
+  return had ? order : { ...order, approvals: [...order.approvals ?? [],
+    { ...trailOf(step, SIGNER, at), via: 'review' }] };
+}
+
+const taskOf = (order, step, version) => [
+  `Judge the ${step} files sent, made for this client's website, against`,
+  'the signed concept below and the creative bar.',
+  `Signed concept: ${JSON.stringify(conceptOf(order) ?? null)}`,
+  'The first line of your answer is exactly "VERDICT: approved" or',
+  '"VERDICT: changes-asked". The second is exactly this line:',
+  `Version: ${version}`,
+  `Then your reasons. Order: ${order.client}.`,
+].join('\n');
+
+/** The review of this version: the one on file, else asked once. */
+export async function reviewOf(order, step, made, file, ctx) {
+  const version = versionOf(made);
+  const out = path.join(docsDir(file), `${step}-review.md`);
+  const had = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
+  if (had.includes(`\nVersion: ${version}\n`)) {
+    return { out, text: had, version };
+  }
+  const files = made.files.map((f) => ({ name: path.basename(f),
+    bytes: fs.readFileSync(path.resolve(f)) }));
+  const r = await withUsage({ job: ctx.jobNumber, step: `${step}-review`,
+    role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
+    spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
+    system: systemText(SIGNER, []),
+    task: taskOf(order, step, version), files, step: 'review' }));
+  // the version is what was sent, written by us: a paid review is never
+  // asked again because the answer left the line out
+  const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,
+    outputTokens: r.units?.tokensOut, thoughtTokens: 0 }, r.model,
+  Number(r.costUsd ?? 0).toFixed(4))}Version: ${version}\n`;
+  fs.writeFileSync(out, text);
+  return { out, text, version };
+}
+
+/** `deps`: { ask, jobsRoot }, the seat's door. */
+export async function judgeStep({ file, step, flow, jobNumber, deps }) {
+  const order = readOrder(file);
+  if ((order.signed ?? []).includes(step)) return { ok: true };
+  const made = (order.records ?? []).findLast((r) => r.artifact === step
+    && r.kind === 'make');
+  if (!JUDGED_STEPS.includes(step) || !made) {
+    return { ok: false, code: 'failed',
+      message: `${step}: no made picture step to judge` };
+  }
+  const held = heldWhy();
+  if (held) {
+    return wait(step, `waits for the creative director's review: ${held}`);
+  }
+  if (!deps?.ask) return wait(step, 'no creative director seat is '
+    + 'connected');
+  const r = await reviewOf(order, step, made, file, { jobNumber, deps });
+  if (!approvedFor(r.text, r.version)) {
+    return wait(step, 'the creative director asked for changes: '
+      + path.basename(r.out));
+  }
+  const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
+  const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
+  fs.writeFileSync(recFile, JSON.stringify(signRecord(order, made,
+    { model, reviewFile: r.out }), null, 2));
+  writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
+    uae(Date.now())), null, 2)}\n`);
+  const why = await refusedBy(flow, ['step', file, recFile]);
+  return (readOrder(file).signed ?? []).includes(step) ? { ok: true }
+    : unsignedResult(step, why);
+}

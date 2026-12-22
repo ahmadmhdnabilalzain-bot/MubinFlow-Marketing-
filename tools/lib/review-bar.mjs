@@ -34,8 +34,9 @@ function wrap(text, lead = '') {
 
 function rubricLines(r) {
   const out = [...wrap(`Pass mark ${r.pass} of 100. A headline of `
-    + `${r.headlineFail} words or more fails. At most ${r.focalMax} focal `
-    + 'points above the fold.'), '',
+    + `${r.headlineFail} words or more fails, unless it is the signed `
+    + 'concept\'s headline word for word (its Arabic: the text the Arabic '
+    + `gate passed). At most ${r.focalMax} focal points above the fold.`), '',
   ...wrap('Weights (out of 100): ' + Object.entries(r.weights)
     .map(([k, v]) => `${k} ${v}`).join(', ') + '.'),
   ...wrap('Deductions: ' + Object.entries(r.deductions)

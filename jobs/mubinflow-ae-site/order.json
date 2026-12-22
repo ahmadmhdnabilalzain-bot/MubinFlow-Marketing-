@@ -53,7 +53,8 @@
     "council-record",
     "client-brief",
     "website-concept",
-    "website-concept-pictures"
+    "website-concept-pictures",
+    "measurement-plan"
   ],
   "orderId": "mubinflow-ae-site",
   "payments": [],
@@ -303,6 +304,49 @@
       "orderFileVersion": 1
     },
     {
+      "artifact": "measurement-plan",
+      "role": "marketing-analyst",
+      "kind": "make",
+      "model": "code",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/measurement-plan.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T04:36:19.734+04:00",
+      "finished": "2026-12-22T04:36:19.734+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "measurement-plan",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/measurement-plan.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "account-manager",
+      "done": true,
+      "started": "2026-12-22T04:34:41.973+04:00",
+      "finished": "2026-12-22T04:36:19.688+04:00",
+      "costUsd": 2.483428,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "4yq",
+        "words": "allow all"
+      }
+    },
+    {
       "artifact": "website-brief",
       "role": "account-manager",
       "kind": "make",
@@ -316,8 +360,8 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-22T03:59:26.311+04:00",
-      "finished": "2026-12-22T03:59:26.311+04:00",
+      "started": "2026-12-22T05:06:36.154+04:00",
+      "finished": "2026-12-22T05:06:36.154+04:00",
       "costUsd": 0,
       "orderFileVersion": 1
     },
@@ -335,9 +379,52 @@
       "returns": 0,
       "decidedBy": "operations-manager",
       "done": true,
-      "started": "2026-12-22T03:58:10.011+04:00",
-      "finished": "2026-12-22T03:59:26.268+04:00",
-      "costUsd": 1.221462,
+      "started": "2026-12-22T05:06:06.850+04:00",
+      "finished": "2026-12-22T05:06:36.108+04:00",
+      "costUsd": 0.796721,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "4yq",
+        "words": "allow all"
+      }
+    },
+    {
+      "artifact": "arabic-brand-sheet",
+      "role": "arabic-editor",
+      "kind": "make",
+      "model": "code",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T05:36:09.619+04:00",
+      "finished": "2026-12-22T05:36:09.619+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "arabic-brand-sheet",
+      "role": "creative-director",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "creative-director",
+      "done": true,
+      "started": "2026-12-22T05:35:34.770+04:00",
+      "finished": "2026-12-22T05:36:09.583+04:00",
+      "costUsd": 0.447503,
       "orderFileVersion": 1,
       "verdict": "approved",
       "ownerLift": {
@@ -372,9 +459,15 @@
   "awaiting": [
     {
       "artifact": "website-brief",
-      "version": 2,
-      "since": "2026-12-22T03:59:26.313+04:00",
+      "version": 3,
+      "since": "2026-12-22T05:06:36.156+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/website-brief.json"
+    },
+    {
+      "artifact": "arabic-brand-sheet",
+      "version": 2,
+      "since": "2026-12-22T05:36:09.620+04:00",
+      "doc": "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
     }
   ],
   "remakes": [
@@ -468,6 +561,14 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-21T19-59-44-750Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-21T19-59-44-750Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-22T01:05:27.706Z",
+      "artifact": "website-brief",
+      "version": 2,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-22T01-05-27-706Z-website-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-22T01-05-27-706Z-website-brief.records.json",
+      "why": "source corrected before the client's approval"
     }
   ],
   "amendments": [
@@ -1036,6 +1137,30 @@
       "decidedBy": "operations-manager",
       "via": "make",
       "at": "2026-12-22T03:59:26.313+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "measurement-plan",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-22T04:36:19.735+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-brief",
+      "seat": "operations-manager",
+      "decidedBy": "operations-manager",
+      "via": "make",
+      "at": "2026-12-22T05:06:36.156+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "arabic-brand-sheet",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-22T05:36:09.620+04:00"
     }
   ],
   "standIn": {
@@ -1120,7 +1245,29 @@
           "MubinFlow - Marketing"
         ]
       }
-    }
+    },
+    "shown": [
+      {
+        "id": "card-s-3",
+        "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb"
+      },
+      {
+        "id": "card-s-4",
+        "picture": "sha256:67c4f23e0d3517293a96e590b59c16dc61bade3ee3fce628471e4e0f032bab33"
+      },
+      {
+        "id": "card-b-3",
+        "picture": "sha256:4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09"
+      },
+      {
+        "id": "card-s-1",
+        "picture": "sha256:fa31f293653beadd398b751456a74f54aa0144083a17e28724f0253990f3f8cc"
+      },
+      {
+        "id": "card-s-2",
+        "picture": "sha256:85d5819d2ef49bf96216290d9ecf90871e00fe90142feaf5a0568ef362956fff"
+      }
+    ]
   },
   "screenAssets": [
     {
@@ -1222,6 +1369,20 @@
       ],
       "picked": "card-s-3",
       "at": "2026-12-21T20:45:25.032Z"
+    },
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "concept-card-pick",
+      "shown": [
+        "card-s-3",
+        "card-s-4",
+        "card-b-3",
+        "card-s-1",
+        "card-s-2"
+      ],
+      "picked": "card-s-3",
+      "at": "2026-12-21T20:45:25.032Z"
     }
   ],
   "needsMet": [
@@ -1239,6 +1400,30 @@
         "picks or ownerPick.ids"
       ],
       "at": "2026-12-22T03:56:58.013+04:00"
+    },
+    {
+      "for": "measurement-plan",
+      "need": "access-checklist",
+      "sources": [
+        "signed intake"
+      ],
+      "fields": [
+        "floor.domain.value",
+        "floor.enquiries.value"
+      ],
+      "at": "2026-12-22T04:34:21.955+04:00"
+    },
+    {
+      "for": "measurement-plan",
+      "need": "agency-recommendation",
+      "sources": [
+        "confirmed deliverables"
+      ],
+      "fields": [
+        "deliverables.confirmedAt",
+        "deliverables.list"
+      ],
+      "at": "2026-12-22T04:34:21.955+04:00"
     }
   ]
 }

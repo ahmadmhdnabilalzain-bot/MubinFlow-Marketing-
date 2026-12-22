@@ -50,7 +50,8 @@ export const marketingCdAspectsOf = (kind: string):
  * applicable. `focal` is null where there is no capture to count. */
 export type MarketingCdFaults = { template: boolean;
   headline: string; ctas: string[]; copy: string[]; brief: string[];
-  focal: number | null; hasResult: boolean };
+  focal: number | null; hasResult: boolean;
+  signed?: readonly string[] };
 
 /** The aspects scored for a piece: those its kind carries, less proof
  * where the brief has no real result. */
@@ -69,6 +70,12 @@ export function marketingCdWeights(kind: string, hasResult: boolean):
 export type MarketingCdCounts = { headlineWords: number;
   buzzwords: string[]; passive: string[]; focal: number | null;
   invented: string[] };
+
+/** The owner approved the signed concept's own headline: it alone may be
+ * long, word for word (its Arabic: the text the Arabic gate passed). */
+export const marketingCdSigned = (headline: string,
+  signed: readonly string[] = []): boolean =>
+  signed.some((s) => s.trim() === headline.trim());
 
 /** Every countable fault, counted from the piece's own words. */
 export const marketingCdCount = (f: MarketingCdFaults):
@@ -94,7 +101,8 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
  * Throws when a scored aspect has no score: never read as zero. */
 export function marketingCdMath(kind: string, hasResult: boolean,
   scores: Partial<Record<MarketingCdAspect, number | null>>,
-  c: MarketingCdCounts, template: boolean): MarketingCdMath {
+  c: MarketingCdCounts, template: boolean, signed = false):
+  MarketingCdMath {
   const w = marketingCdWeights(kind, hasResult);
   const rows = marketingCdScored(kind, hasResult).map((aspect) => {
     const score = scores[aspect];
@@ -118,7 +126,8 @@ export function marketingCdMath(kind: string, hasResult: boolean,
       points: D.passive, why: `passive call to action: ${c.passive.join(
         ", ")}` }] : [])];
   const hardFails = [
-    ...(c.headlineWords >= MARKETING_CD_HEADLINE_FAIL ? [`headline of `
+    ...(!signed && c.headlineWords >= MARKETING_CD_HEADLINE_FAIL ? [
+      `headline of `
       + `${c.headlineWords} words (fails at ${MARKETING_CD_HEADLINE_FAIL}`
       + " or more)"] : []),
     ...c.invented.map((n) => `the number ${n} is not in the brief`)];

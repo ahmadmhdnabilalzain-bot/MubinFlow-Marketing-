@@ -28,8 +28,9 @@ async function run(rewrite) {
   await assert.rejects(legalPage(gate(rewrite), f, 'Privacy'),
     /rewrite broke the page/);
   assert.deepEqual(fs.readdirSync(cacheDir), []);
+  const asked = sent.length; // a broken line is asked once more, alone
   const got = await legalPage(gate((l) => l), f, 'Privacy');
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, asked + 1);
   assert.ok(sent.every((s) => !s.includes(TEXT)));
   return got;
 }

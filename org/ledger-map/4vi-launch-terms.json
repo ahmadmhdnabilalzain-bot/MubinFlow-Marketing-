@@ -54,11 +54,12 @@
  {
   "id": "4vn",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/ledger-map.test.mjs"
+   "tools/ledger-scope.test.mjs: the real doors",
+   "tools/door-split.test.mjs: ceilings once switched"
   ],
-  "why": "door split per service by W-DOOR-SPLIT"
+  "why": "doors carry own-service cards only; audit is lead conduct"
  },
  {
   "id": "4vo",
@@ -94,11 +95,12 @@
  {
   "id": "4vr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/judging-hold.test.mjs"
+   "tools/arabic-gate-scope.test.mjs: the gate's scope only",
+   "tools/arabic-gate-uncapped.test.mjs: no money cap stops a Claude call"
   ],
-  "why": "scope arabic-gate lifted; code scope added by W-ARABIC-GATE"
+  "why": "scope lifted; the USD 15 cap is superseded by 4ui, 4ys"
  },
  {
   "id": "4vs",
@@ -186,29 +188,32 @@
  {
   "id": "4wb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/ledger-map.test.mjs"
+   "tools/rival-gaps.test.mjs: 4wb"
   ],
-  "why": "the self-serve exception kind is briefed"
+  "why": "self-serve rows must be exceptions"
  },
  {
   "id": "4wc",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/ledger-map.test.mjs"
+   "apps/web/tests/talent-join-page.test.ts: both sign-up pages",
+   "apps/web/tests/talent-services-closed.test.ts: stays closed",
+   "packages/signup/tests/talent-not-orderable.test.ts: not orderable"
   ],
-  "why": "talent sign-up briefed as W-TALENT-SIGNUP"
+  "why": "both sign-up pages serve; no client can order talent work"
  },
  {
   "id": "4wd",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/ledger-map.test.mjs"
+   "tools/rival-gaps.test.mjs: 4wd",
+   "tools/rival-gaps-after-launch.test.mjs: 4wd"
   ],
-  "why": "the app-edit and studio-meeting exception kinds are briefed"
+  "why": "app-edit and studio-meeting rows must be exceptions"
  },
  {
   "id": "4we",
@@ -222,11 +227,11 @@
  {
   "id": "4wf",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/ledger-map.test.mjs"
+   "tools/web-exports.test.mjs: 4wf"
   ],
-  "why": "briefed as FIX-NO-4K"
+  "why": "no 4K offered; a 4K ask is made at 1920 and said so"
  },
  {
   "id": "4wg",
@@ -249,9 +254,11 @@
  {
   "id": "4wi",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "film-long unit builds 60 s reels; test lands with it"
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-genfilm-long.test.mjs: limits, cap, 61 s"
+  ],
+  "why": "60 s ceiling, 30-45 standard, spend cap before making"
  },
  {
   "id": "4wj",
@@ -275,51 +282,70 @@
  {
   "id": "4wk",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-CLIENT-MEMORY builds history, no-repeat, targets, pacing"
+  "grade": "enforced",
+  "evidence": [
+   "tools/client-memory.test.mjs: no repeat, targets",
+   "tools/client-memory-wiring.test.mjs: a repeated idea goes back",
+   "packages/engine/tests/marketing/period-compare.test.ts: pacing",
+   "apps/web/tests/figures-compare.test.ts: dashboard comparison",
+   "packages/worker-service/tests/client-memory.test.ts: service hooks"
+  ],
+  "why": "no repeat, targets, comparison and pacing are tested"
  },
  {
   "id": "4wl",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/result-lessons.test.mjs: candidates",
+   "tools/result-lessons-route.test.mjs: 4wl",
    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
-   "tools/result-lessons.test.mjs",
    "packages/worker-service/tests/result-lessons-job.test.ts",
-   "packages/host-prod/tests/result-lessons-clock.test.ts",
-   "docs/verification/result-lessons.txt",
-   "docs/verification/result-lessons-clock.txt"
+   "packages/host-prod/tests/result-lessons-clock.test.ts"
   ],
-  "why": "W-RESULT-LESSONS built; the lead grades after review"
+  "why": "one loop, client-free candidates, no code writes a pack"
  },
  {
   "id": "4wm",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-SOCIAL-CALENDAR builds 72 h floor, 24 h month, preview"
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/social-month.test.ts: 24 h, 48 h",
+   "apps/web/tests/month-plan.test.tsx: caption, hashtags, date",
+   "packages/worker-service/tests/social-calendar.test.ts: floor"
+  ],
+  "why": "24 h month, preview, clock; 72 h floor replaced by 4xa"
  },
  {
   "id": "4wn",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-SOCIAL-CALENDAR moves package 2 to 30 with a chosen split"
+  "grade": "enforced",
+  "evidence": [
+   "packages/spec-cost/tests/spec-cost.test.ts: package data, counted (4wn)",
+   "apps/web/tests/social-form.test.ts: sizes the month (4wn)"
+  ],
+  "why": "package sizes and video split are held as data"
  },
  {
   "id": "4wo",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-CAPACITY sizes for 1-2 clients a day on today's set-up"
+  "grade": "enforced",
+  "evidence": [
+   "tools/capacity.test.mjs: a full queue",
+   "apps/web/tests/social-capacity.test.ts: a crowded queue",
+   "packages/worker-service/tests/social-month.test.ts: first day"
+  ],
+  "why": "a queue that cannot make it moves the day and refuses"
  },
  {
   "id": "4wp",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "W-JUDGED-RUNS ignores every verdict made before the lift"
+  "grade": "enforced",
+  "evidence": [
+   "tools/verdict-lift-cut.test.mjs: 4wp",
+   "tools/verdict-void.test.mjs: old and undated verdicts not counted"
+  ],
+  "why": "one dated cut for verdicts; it must move to the lift time"
  },
  {
   "id": "4wq",
@@ -338,11 +364,11 @@
  {
   "id": "4ws",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/connect-zernio/src/index.ts"
+   "tools/publisher-one.test.mjs: 4ws"
   ],
-  "why": "publishing goes only through the Zernio port"
+  "why": "one publisher: the Zernio port; no other vendor dependency"
  },
  {
   "id": "4wt",
@@ -356,11 +382,16 @@
  {
   "id": "4wu",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/craft-lines.test.mjs: motion",
+   "tools/sound-craft-plan.test.mjs: sound",
+   "tools/camera-craft.test.mjs: camera and colour",
+   "tools/social-genfilm-craft.test.mjs: effects",
+   "tools/craft-retrieval.test.mjs: retrieval",
+   "tools/craft-cgi-vfx-retrieval.test.mjs: retrieval"
   ],
-  "why": "W-CRAFT slices cite craft in step plans with a test each"
+  "why": "four craft slices are cited by their order steps"
  },
  {
   "id": "4wv",
@@ -401,29 +432,30 @@
  {
   "id": "4wz",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rival-gaps.test.mjs"
+   "tools/ads-no-call.test.mjs: 4wz",
+   "tools/rival-gaps.test.mjs: 4wz",
+   "packages/worker-service/tests/ads-roi-proof.test.ts: cost and credit"
   ],
-  "why": "human-calls exception kind and ROI report land in W-ADS-ROI"
+  "why": "no call offered; report shows cost and return"
  },
  {
   "id": "4xa",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "script-first window built in W-SCRIPT-FIRST"
+   "packages/worker-service/tests/social-script.test.ts",
+   "packages/worker-service/tests/review-scriptfirst.test.ts"
+  ]
  },
  {
   "id": "4xb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "5 working days first day built in W-SCRIPT-FIRST"
+   "packages/worker-service/tests/social-calendar.test.ts"
+  ]
  },
  {
   "id": "4xc",
@@ -446,11 +478,10 @@
  {
   "id": "4xe",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "owner-judge test lands with W-OWN-SITE-3 (judgeBy owner)"
+   "tools/own-site-owner-judge.test.mjs"
+  ]
  },
  {
   "id": "4xf",
@@ -510,11 +541,10 @@
  {
   "id": "4xl",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "own-site-owner-judge test: CD runs, judge off"
+   "tools/own-site-owner-director.test.mjs"
+  ]
  },
  {
   "id": "4xm",
@@ -530,83 +560,69 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/web-fix-site.test.mjs: headers: both files",
-   "tools/web-fix-site.test.mjs: icons: a favicon set",
-   "tools/web-fix-site.test.mjs: pictures: AVIF and WebP",
-   "tools/web-fix-site.test.mjs: motion: a canvas gets a pause",
-   "tools/web-fix-site-form.test.mjs",
+   "tools/web-fix-site.test.mjs",
    "tools/web-rebuild.test.mjs"
-  ],
-  "why": "site QA gate: headers, icons, pictures, pause"
+  ]
  },
  {
   "id": "4xo",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
-  ],
-  "why": "sign-off recorded in the order by W-OWN-SITE-3"
+   "tools/own-site-brief-signoff.test.mjs"
+  ]
  },
  {
   "id": "4xp",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs",
-   "tools/web-fix-site.test.mjs: motion: a canvas gets a pause",
-   "tools/web-rebuild.test.mjs"
-  ],
-  "why": "visuals win: motion made controllable, never removed"
+   "tools/web-fix-keeps-motion.test.mjs"
+  ]
  },
  {
   "id": "4xq",
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/web-fix-site.test.mjs: contrast: body 4.5:1",
-   "tools/web-fix-site.test.mjs: no loader: the rule",
-   "tools/web-fix-site.test.mjs: fonts: Inter and IBM Plex",
-   "tools/site-qa.test.mjs: the pure readers",
-   "tools/web-b-adapters.test.mjs: an order that places the loader"
-  ],
-  "why": "gate: contrast, 44 px targets, no preloader, fonts"
+   "tools/web-fix-site.test.mjs",
+   "tools/site-qa.test.mjs"
+  ]
  },
  {
   "id": "4xr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "whole-offer check in the concept door (W-OWN-SITE-3)"
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/concept-whole-offer.test.mjs"
+  ]
  },
  {
   "id": "4xs",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "brief-coverage check for every concept, all services (W-OWN-SITE-3)"
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/brief-coverage.test.mjs"
+  ]
  },
  {
   "id": "4xt",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "sector study and fresh-eyes check (W-OWN-SITE-3)"
+   "tools/concept-gate-wiring.test.mjs",
+   "tools/own-site-owner-director.test.mjs"
+  ]
  },
  {
   "id": "4xu",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "written concepts first; no preview until owner picks"
+   "tools/owner-pick.test.mjs"
+  ]
  },
  {
   "id": "4xv",
@@ -629,11 +645,12 @@
  {
   "id": "4xx",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/visual-flow-council.mjs"
-  ],
-  "why": "repair in place and resume per part (W-OWN-SITE-3)"
+   "tools/converge.test.mjs",
+   "tools/review-converge.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4xy",
@@ -656,29 +673,29 @@
  {
   "id": "4ya",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "why": "brief amendment and concept remake pending (W-OWN-SITE-4)"
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/concept-gate-wiring.test.mjs"
+  ]
  },
  {
   "id": "4yb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "jobs/mubinflow-ae-site/docs/client-brief.json"
-  ],
-  "why": "brief v9 wording pending (W-OWN-SITE-4)"
+   "tools/own-site-brief-v9.test.mjs",
+   "tools/review-own-site-4.test.mjs"
+  ]
  },
  {
   "id": "4yc",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/website-order-port.mjs"
-  ],
-  "why": "pick lock removal pending (W-BUILD-REHEARSAL)"
+   "tools/pick-lock.test.mjs",
+   "apps/web/tests/concepts.test.ts"
+  ]
  },
  {
   "id": "4yd",
@@ -710,20 +727,20 @@
  {
   "id": "4yg",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-cards-1.md"
-  ],
-  "why": "card path stage 1 in build (W-CARDS-1)"
+   "tools/gate-rules-card.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4yh",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/preview-run.mjs"
-  ],
-  "why": "card-path pictures by Nano Banana with a fact check: stage 2"
+   "tools/card-preview.test.mjs",
+   "tools/card-steps.test.mjs"
+  ]
  },
  {
   "id": "4yi",
@@ -773,11 +790,11 @@
  {
   "id": "4yn",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "apps/web"
-  ],
-  "why": "client order timeline from records: to build"
+   "apps/web/tests/timeline-records.test.ts",
+   "apps/web/tests/order-timeline.test.tsx"
+  ]
  },
  {
   "id": "4yo",
@@ -814,10 +831,8 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/model-ids.test.mjs",
-   "org/runtime.json"
-  ],
-  "why": "a test fails when a seat, setting or default names a 5.5 model"
+   "tools/model-ids.test.mjs"
+  ]
  },
  {
   "id": "4ys",

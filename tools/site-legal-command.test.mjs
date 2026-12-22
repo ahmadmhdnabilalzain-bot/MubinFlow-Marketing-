@@ -97,11 +97,12 @@ test('our Arabic beside a legal text passes the gate; the text does not go',
     const facts = { ...FACTS, pages: ['Home', 'Privacy'],
       legal: { privacy: { en: BODY, ar: AR } } };
     const sent = [];
-    const gate = (approved) => async (lines, step) => {
-      if (!step.endsWith('-privacy')) return { approved: true, lines };
-      sent.push(...lines.map((l) => l.ar));
-      return { approved, heldBecause: 'a planted hold',
-        lines: lines.map((l) => ({ ...l, ar: `${l.ar} ${l.ar}` })) };
+    const legal = (l) => l.id.startsWith('privacy.');
+    const gate = (approved) => async (lines) => {
+      if (!lines.some(legal)) return { approved: true, lines };
+      sent.push(...lines.filter(legal).map((l) => l.ar));
+      return { approved, heldBecause: 'a planted hold', lines: lines
+        .map((l) => (legal(l) ? { ...l, ar: `${l.ar} ${l.ar}` } : l)) };
     };
     const { document } = await websiteCopy(ORDER, facts,
       { ...ctxOf(dir()), pageGate: gate(true) });

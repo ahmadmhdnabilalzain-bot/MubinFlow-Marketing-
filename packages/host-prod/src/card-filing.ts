@@ -54,9 +54,42 @@ async function withPictures(h: ProdHost, client: string, docs: string,
 function envelope(name: Name, client: string, date: string) {
   const d = DOCS[name];
   return { artifact: name, client, version: 1, date, author: d.author,
-    status: "signed-off", builtFrom: [{ artifact: d.from, version: 1 }],
+    status: "in-review", builtFrom: [{ artifact: d.from, version: 1 }],
     reviews: [], openItems: [],
     handOff: d.to.map((to) => ({ to, next: "takes the record on" })) };
+}
+
+type Pick = { card?: string; by: string; at: string; words?: string };
+type Order = { job?: string; ownerPick?: Pick };
+
+/** The client's own act, as the record that settles both cards. */
+function proofOf(order: Order, pick: Pick) {
+  return { name: pick.by.slice(0, 80),
+    role: order.job === "client" ? "client" : "owner",
+    date: pick.at.slice(0, 10), proof: (`picked ${pick.card} at ${pick.at}`
+      + (pick.words ? `: "${pick.words}"` : "")).slice(0, 300) };
+}
+
+/** No seat signs a card record: the client's pick closes each one
+ * (LEDGER 4yg), with the pick itself as the proof. */
+async function closePicked(h: ProdHost, client: string, job: string,
+  orderFile: string) {
+  const order = readJson(orderFile) as Order;
+  const pick = order.ownerPick;
+  if (!pick?.card) return;
+  const l = await h.ports.store.list(client, "document", (d) =>
+    d.jobNumber === job && d.envelope.status === "in-review"
+    && d.envelope.artifact in DOCS);
+  if (!l.ok) throw new Error(`card records: ${l.message}`);
+  for (const { record, version } of l.records) {
+    const envelope = { ...record.envelope, status: "signed-off" as const,
+      clientApproval: proofOf(order, pick) };
+    const next = MarketingStoredDocument.safeParse({ ...record, envelope });
+    if (!next.success) throw new Error(`card close: ${why(next)}`);
+    const put = await h.ports.store.replace(client, "document", next.data,
+      version);
+    if (!put.ok) throw new Error(`card close: ${put.message}`);
+  }
 }
 
 /** The first faults of a refused record, by field. */
@@ -89,4 +122,5 @@ export async function fileCardDocs(h: ProdHost, client: string,
   for (const name of await missing(h, client, job, orderFile)) {
     await fileOne(h, client, job, docs, name);
   }
+  await closePicked(h, client, job, orderFile);
 }

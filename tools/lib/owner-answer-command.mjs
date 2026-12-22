@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { applyOwnerAnswers, ownerAnswerProblems, ownerJudges } from
   './judge-by.mjs';
 import { logEvent, openMakeHost, refuse, json } from './make-util.mjs';
+import { keptFrom } from './build-match.mjs';
 import { PREVIEW, previewOf } from './preview-flow.mjs';
 
 /** `owner-answer <order.json> <answers.json> --by <owner>`. */
@@ -38,6 +39,10 @@ export async function ownerAnswerCommand(file, opts, deps) {
     if (doc.body.previews.some((p) => p.outcome === 'passed')) {
       order.signed = [...new Set([...order.signed, PREVIEW])];
     }
+    // the go keeps the preview the build is judged against (4qh)
+    const picked = answers.filter((a) => a.decision === 'pick')
+      .map((a) => a.concept);
+    if (picked.length > 0) order.keptPreviews = keptFrom(doc, picked);
     deps.write(file, order);
   } finally { await w.close(); }
   console.log(`OWNER-ANSWER ${file}: ${answers.map((a) =>
