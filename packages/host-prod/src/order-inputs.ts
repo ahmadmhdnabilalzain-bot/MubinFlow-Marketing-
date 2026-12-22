@@ -40,3 +40,17 @@ export async function briefOnOrder(h: ProdHost, client: string,
   fs.writeFileSync(orderFile, `${JSON.stringify({ ...order, records:
     [...records, { artifact: BRIEF, files: [file] }] }, null, 2)}\n`);
 }
+
+/** The client's trade name as they wrote it at sign-up. With no Arabic
+ * name recorded the brand is kept as written (LEDGER 4pu): never
+ * translated, never the client's id. */
+export async function namesOnOrder(h: ProdHost, client: string,
+  orderFile: string): Promise<void> {
+  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
+    { names?: object };
+  const a = await h.ports.store.get(client, "signup-account", client);
+  if (order.names || !a.ok) return;
+  const business = a.record.business;
+  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order,
+    names: { en: business, ar: business } }, null, 2)}\n`);
+}

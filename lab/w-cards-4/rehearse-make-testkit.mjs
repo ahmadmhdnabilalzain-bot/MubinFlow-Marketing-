@@ -2,7 +2,7 @@
 // end: a command-line card order (a copy of the real one), an app card
 // order, a five-concept copy and a logo-only order with no concepts.
 // Stand-ins only, USD 0; the real order is only read.
-//   node --import tsx lab/w-cards-4/rehearse.mjs
+//   node --import tsx lab/w-cards-4/rehearse-make-testkit.mjs
 import '../../tools/lib/gate-testkit.mjs';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -21,6 +21,7 @@ import { websiteOrderPort } from
 import { takeLockedPick } from '../../tools/lib/pick-lock.mjs';
 import { cardOrder, standInDeps } from
   '../../tools/lib/card-steps-testkit.mjs';
+import { beforeConcept } from '../../tools/lib/cards-test-kit.mjs';
 import * as fx from './fixtures.mjs';
 
 const REAL = 'jobs/mubinflow-ae-site';
@@ -104,6 +105,16 @@ async function cardPictures(file) {
   at(file, 'website-concept-pictures');
 }
 
+/** Every step after the concept asks for a signed business read; no card
+ * step makes one, so a card order without one gets it by hand. */
+function setRead(file) {
+  const o = fx.read(file);
+  if (o.businessRead) return;
+  fx.write(file, { ...o, businessRead: { file: tmpFile({}), version: 1,
+    writtenBy: 'marketing-strategist', signedBy: 'account-manager' } });
+  say('business read: set by hand (no card step makes one)');
+}
+
 /** Pictures to a built page: one card or five. */
 async function later(file, pictures) {
   await pictures(file);
@@ -112,6 +123,7 @@ async function later(file, pictures) {
     by: { name: who, role: who } });
   const { picks } = fx.read(file);
   say(`picks on file: ${picks.length} (${picks.at(-1).pick})`);
+  setRead(file);
   // the copy has no make step on any path (not in MAKEABLE)
   const o = fx.read(file);
   fx.write(file, { ...o, signed: [...o.signed, 'website-copy'] });
@@ -149,12 +161,15 @@ async function reviewStands(file) {
   say(`review: the order waits at "${stateOf(fx.read(file)).step}"`);
 }
 
+/** The real order as it stood before its concept: no pick, no showing. */
+const fresh = (o) => ({ ...beforeConcept(o), picks: [], shown: [] });
+
 /** A copy of the real order with no card: five concepts, signed. */
 function fiveCopy(ids, arabic) {
   const dir = path.join(top, 'five');
   fs.cpSync(REAL, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
-  const { ownerPick, ...o } = fx.read(file);
+  const o = fresh(fx.read(file));
   const doc = tmpFile({ body: { landingConcepts: ids.map((id) => ({ id,
     centralIdea: id, headline: `${id} / ${arabic}`, palette: ['112233'], layout: ['hero'],
     heroTreatment: 'x', lookAndFeel: 'calm' })) } });
@@ -187,7 +202,16 @@ async function expandAndBuild(order) {
 
 async function cliRun() {
   say('== 1. command-line card order: copy of the real order ==');
-  return expandAndBuild(`${REAL}/order.json`);
+  const dir = path.join(top, 'cli');
+  fs.cpSync(REAL, dir, { recursive: true });
+  const file = path.join(dir, 'order.json');
+  fx.write(file, fresh(fx.read(file)));
+  await main(['owner-pick', file, path.join(dir, 'docs/card-pick.json'),
+    '--by', 'owner']);
+  const kept = fx.read(file).shown.findLast((e) =>
+    e.step === 'concept-card-pick');
+  say(`owner-pick: ${kept.picked} of ${kept.shown.length} cards shown`);
+  return expandAndBuild(file);
 }
 
 /** The app's steps through the worker's own port, then the same. */

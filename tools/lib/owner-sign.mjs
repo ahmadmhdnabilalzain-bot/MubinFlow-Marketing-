@@ -4,6 +4,7 @@
 // so the checks, the confirming word and the job's history are the
 // same as at the command line; the app never judges the word itself.
 // `ownerView` is what the card shows. No word is ever typed here.
+import { waitFile } from './wait-file.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,9 +32,9 @@ export function readBackCurrent(order) {
 }
 
 /** The open items of the brief waiting for the word, as plain lines. */
-function briefOpenItems(wait) {
+function briefOpenItems(at) {
   try {
-    return (read(path.resolve(wait.doc)).envelope?.openItems ?? [])
+    return (read(at()).envelope?.openItems ?? [])
       .map((o) => String(o.item).slice(0, 200));
   } catch { return []; }
 }
@@ -62,9 +63,9 @@ export function flatten(v, name = '', depth = 0, out = []) {
 }
 
 /** The whole text of the brief waiting for the word. */
-function briefText(wait) {
+function briefText(at) {
   try {
-    const d = read(path.resolve(wait.doc));
+    const d = read(at());
     return flatten(d.body).join('\n').slice(0, 60_000);
   } catch { return ''; }
 }
@@ -72,9 +73,9 @@ function briefText(wait) {
 /** The Arabic of the waiting brief, if it is the one for this English
  * text and the Arabic gate passed it; else null (the card shows no
  * Arabic and no English stand-in). */
-function arabicOf(order, wait) {
+function arabicOf(order, at) {
   try {
-    const d = read(path.resolve(wait.doc));
+    const d = read(at());
     const a = currentArabic(order, linesOfBody(d.body));
     // ungated Arabic is never shown (LEDGER 4me): only a draft the
     // Arabic gate has passed
@@ -89,6 +90,7 @@ export function ownerView(file) {
   const order = read(file);
   const wait = (order.awaiting ?? []).find((a) => a.artifact
     === 'client-brief');
+  const at = () => waitFile(file, order, wait.doc);
   const rb = readBackCurrent(order) ? order.readBack : null;
   const next = wait ? 'sign-brief' : rb ? 'confirm-readback'
     : order.readBack?.status === 'awaiting-client' ? 'readback-pending'
@@ -97,8 +99,8 @@ export function ownerView(file) {
     next, brief: wait ? { version: wait.version ?? 1, since: wait.since,
       changes: (order.amendments ?? []).map((a, i) => ({ n: i + 1,
         said: String(a.said ?? '').slice(0, 700) })),
-      open: briefOpenItems(wait), text: briefText(wait),
-      ar: arabicOf(order, wait) } : null,
+      open: briefOpenItems(at), text: briefText(at),
+      ar: arabicOf(order, at) } : null,
     readBack: rb ? { status: rb.status, lang: clientLangOf(order),
       en: rb.summary?.en ?? '', ar: rb.summary?.ar ?? '' } : null };
 }

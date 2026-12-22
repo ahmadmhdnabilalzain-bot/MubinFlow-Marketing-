@@ -15,6 +15,41 @@
  ],
  "sites": [
   {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "cardPickCommand",
+   "keeps": "keepCardShown",
+   "shows": "the concept cards and the owner's pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "keepCardShown",
+   "keeps": "keepShown",
+   "shows": "the concept cards and the pick, for both seams"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "takeCardPick",
+   "keeps": "keepCardShown",
+   "shows": "the concept cards and the client's app pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "withCardPick",
+   "keeps": "keepShown",
+   "shows": "the picked card among the pictures"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-pick.mjs",
+   "export": "ownerPickCommand",
+   "keeps": "keepShown",
+   "shows": "the approved concepts and the ones named"
+  },
+  {
    "dir": "packages/marketing/src/marketing/services",
    "file": "toolhost-docs-submit.ts",
    "export": "marketingToolSubmit",
@@ -72,6 +107,60 @@
   }
  ],
  "exempt": [
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "cardPickProblems",
+   "why": "checks a pick; writes nothing and drops no card"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-pick.mjs",
+   "export": "cardPickRecord",
+   "why": "builds the pick's record; keepCardShown keeps the set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-preview-command.mjs",
+   "export": "shownCards",
+   "why": "reads the kept cards to draw them; takes no pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-expand.mjs",
+   "export": "pickedCard",
+   "why": "reads the one picked card; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "cardPickOf",
+   "why": "reads the recorded pick; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "pickedIdOf",
+   "why": "reads the recorded pick's id; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "concept-set.mjs",
+   "export": "repickFaults",
+   "why": "refuses a second pick; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-pick.mjs",
+   "export": "ownerPickedIds",
+   "why": "reads which concepts to make; shows no set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-pick.mjs",
+   "export": "ownerPickProblems",
+   "why": "checks a pick; writes nothing"
+  },
   {
    "dir": "tools/lib",
    "file": "arabic-headlines.mjs",

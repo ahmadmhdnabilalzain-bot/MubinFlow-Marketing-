@@ -112,10 +112,10 @@ an image sequence and a clean fall back. props: <6 props in
 skills/web-blocks/enums.md#alpha-loop>. Budget: 3.0 KB gzip. RTL: yes.
 - ar-viewer: A model viewer with a poster and an AR button only where the device
 has an AR path. props: <6 props in skills/web-blocks/enums.md#ar-viewer>
-props.src is a plain .glb of the order (no Draco, meshopt or KTX2), props.poster
-a picture; it adds about 200 KB gzip, so place few other 3D blocks. The mount's
-words must not speak of AR: its button shows only where the device has AR.
-Budget: 5.0 KB gzip. RTL: yes.
+props.src is a .glb of the order (Draco and meshopt are unpacked by the build;
+KTX2 textures are refused), props.poster a picture; it adds about 200 KB gzip,
+so place few other 3D blocks. The mount's words must not speak of AR: its button
+shows only where the device has AR. Budget: 5.0 KB gzip. RTL: yes.
 - atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero. props:
 fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget: 9.0 KB gzip.
 RTL: yes.
