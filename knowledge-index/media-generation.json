@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d497525e33",
+   "hash":"209a6d6ca2",
    "tags":[
-   "read","request","generation","shot","model","piece","never","voice"
+   "read","request","shot","generation","model","piece","never","voice"
   ],"sections":[
    [16,1,"Media generation"],
    [27,2,"The hard rule"],
