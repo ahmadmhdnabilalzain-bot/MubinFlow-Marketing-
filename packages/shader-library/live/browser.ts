@@ -114,6 +114,26 @@ function pixels(id: string, t: number, s: Record<string, unknown>,
   });
 }
 
+/** Frames drawn while a mount is scrolled away, and once it is back. */
+async function offscreen(id: string) {
+  const c = document.createElement("canvas");
+  c.style.cssText = "display:block;width:320px;height:180px";
+  document.body.append(c);
+  const m = MF.marketingMountShader(c, id, { settings: { budget: false } });
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  await wait(300);
+  c.style.marginTop = "5000px";
+  await wait(300);
+  const gone = m.frames;
+  await wait(500);
+  const later = m.frames;
+  c.style.marginTop = "0";
+  await wait(500);
+  const back = m.frames;
+  m.dispose(); c.remove();
+  return { gone, later, back };
+}
+
 /** Forces the browser to take the context away from a live mount. */
 async function lose(id: string) {
   const c = document.createElement("canvas");
@@ -161,5 +181,6 @@ const alive = (gl: WebGL2RenderingContext, k: string, o: unknown) =>
     : k === "Shader" ? gl.isShader(o as WebGLShader)
       : gl.isBuffer(o as WebGLBuffer);
 
-Object.assign(globalThis, { LIVE: { check, frame, mount, pixels, lose,
+Object.assign(globalThis, { LIVE: { check, frame, mount, offscreen,
+  pixels, lose,
   dispose } });

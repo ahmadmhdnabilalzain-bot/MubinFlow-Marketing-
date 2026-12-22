@@ -73,15 +73,22 @@ function panel(controls: MarketingLookControl[]): void {
   }
 }
 
+// Reduced motion holds one still frame; off screen nothing is drawn (a
+// hidden tab gets no animation frames at all).
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let seen = true;
+
 function frame(now: number): void {
-  const dpr = Math.min(2, devicePixelRatio || 1);
+  if (!seen) { requestAnimationFrame(frame); return; }
+  const dpr = Math.min(devicePixelRatio || 1, 2);
   const w = Math.round(canvas.clientWidth * dpr);
   const h = Math.round(canvas.clientHeight * dpr);
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w; canvas.height = h; }
   const s = marketingLookNormalise(marketingLookSchema(row,
     marketingTechniqueById(row.tech)), values);
-  renderer?.draw(now / 1000, s, pointer);
+  const t = calm ? marketingTechniqueById(row.tech).stillAt : now / 1000;
+  renderer?.draw(t, s, pointer);
   requestAnimationFrame(frame);
 }
 
@@ -108,6 +115,10 @@ function boot(): void {
     $(`export-${f}`).onclick = () => exportCode(f);
   $("closedialog").onclick = () => { $("dialog").hidden = true; };
   select(row.id);
+  if (typeof IntersectionObserver === "function") {
+    new IntersectionObserver((es) => {
+      seen = es[es.length - 1]!.isIntersecting; }).observe(canvas);
+  }
   requestAnimationFrame(frame);
 }
 boot();

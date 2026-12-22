@@ -90,10 +90,14 @@ describe.each(["en", "ar"] as const)("keyboard in %s", (lang) => {
       const open = p.getByRole("button", { name: S(lang).ui.modalOpen });
       await open.click();
       expect(await p.locator("dialog[open]").count()).toBe(1);
+      expect(await p.evaluate(() =>
+        document.documentElement.style.overflow)).toBe("hidden");
       expect(await p.evaluate(() => !!document.activeElement
         ?.closest("dialog"))).toBe(true);
       await p.keyboard.press("Escape");
       expect(await p.locator("dialog[open]").count()).toBe(0);
+      await expect.poll(() => p.evaluate(() =>
+        document.documentElement.style.overflow)).toBe("");
       expect(await p.evaluate(() => document.activeElement?.textContent))
         .toBe(S(lang).ui.modalOpen);
     });

@@ -12833,6 +12833,27 @@
      "inline": false
     }
    }
+  },
+  {
+   "match": [
+    "skills/creative-director/templates/concept-cards.m",
+    "d"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity"
+   ],
+   "byName": true
+  },
+  {
+   "match": [
+    "skills/generation-specialist/templates/card-previe",
+    "w.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "byName": true
   }
  ]
 }

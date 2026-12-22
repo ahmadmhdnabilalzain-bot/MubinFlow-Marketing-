@@ -40,6 +40,6 @@ tools/rules-register.mjs build` then its tests if you add rule lines.
 Branch: claude/w-debt-<n> (n from your kickoff) from
 origin/claude/magical-wright-yhgtbn. Push there only; no pull
 request; no sub-sessions. Time limit 150 minutes; push what is done
-every 40 minutes. Report to session_01MHFn2qZfGw49HcEZ9PSRiG with
+every 40 minutes. Report to session_01VEtrwk35GCShxK7z6Jiygu with
 send_message: ids enforced (test file and name), ids that cannot be
 enforced with why, ids left with the reason.
