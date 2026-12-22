@@ -319,3 +319,19 @@ test('a locked cover is never bought again', async (t) => {
     picture: 'x', design: {} });
   assert.ok(r.art.equals(kept));
 });
+
+const { pinPlan } = await import('./lib/social-monitors.mjs');
+
+test('a locked picture has a covered corner completed, face on', async () => {
+  const covered = await room(`${lit(100, 300)}<circle cx="335" cy="440"
+    r="45" fill="#2b1d16"/>`);
+  const see = async () => ({ boxes: [{ x: 0.09, y: 0.37, w: 0.26, h: 0.2 }],
+    problem: 'a head covers a corner' });
+  await assert.rejects(findMonitors(covered, 1, see), /head/);
+  const [q] = await findMonitors(covered, 1, see, true);
+  assert.ok(q[1][0] >= 339 && q[2][1] >= 449, `${q}`);
+  const made = await pinPlan(covered, [PLAN[0]], [], see, true);
+  const { data } = await sharp(made.bytes).extract({ left: 330, top: 440,
+    width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
+  assert.ok(data[0] < 80, 'what covers the screen stays on top');
+});

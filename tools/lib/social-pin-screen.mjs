@@ -62,9 +62,20 @@ function held({ pixels, corners }) {
   return out.length < pixels.length * 0.004;
 }
 
+// a screen seen face on with something over one side or corner: it is
+// the upright rectangle round its lit pixels, and what covers it stays
+function squared({ pixels }) {
+  const at = (k, f) => pixels.reduce((m, p) => f(m, p[k]), pixels[0][k]);
+  const [l, r] = [at(0, Math.min), at(0, Math.max)];
+  const [t, b] = [at(1, Math.min), at(1, Math.max)];
+  return pixels.length > 0.78 * (r - l + 1) * (b - t + 1)
+    ? [[[l, t], [r, t], [r, b], [l, b]]] : [];
+}
+
 /** The blank screens of a photograph, left to right, each as its corners
  * (top left, top right, bottom right, bottom left). */
-export async function findScreens(image, { least = 0.004 } = {}) {
+export async function findScreens(image, { least = 0.004,
+  faceOn = false } = {}) {
   const img = await raw(image);
   const seen = new Uint8Array(img.w * img.h);
   const out = [];
@@ -74,9 +85,9 @@ export async function findScreens(image, { least = 0.004 } = {}) {
     // a screen fills its own four corners; a lamp or a shirt does not
     const n = p.pixels.length;
     const fill = n / Math.max(1, area(p.corners));
-    if (n > least * seen.length && fill > 0.9 && fill < 1.1 && held(p)) {
-      out.push(p.corners);
-    }
+    if (n <= least * seen.length) continue;
+    if (fill > 0.9 && fill < 1.1 && held(p)) out.push(p.corners);
+    else if (faceOn) out.push(...squared(p));
   }
   return out.sort((a, b) => a[0][0] - b[0][0]);
 }

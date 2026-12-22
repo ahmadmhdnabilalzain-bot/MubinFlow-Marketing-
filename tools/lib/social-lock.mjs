@@ -44,7 +44,7 @@ export async function lockedShot(w, dir, log = console.warn) {
     left: Math.round(x * width), top: Math.round(y * height),
     width: Math.round(part * width), height: Math.round(part * height) })
     .png().toBuffer();
-  return { bytes, blank: bytes, standIn: false };
+  return { bytes, blank: bytes, standIn: false, fixed: true };
 }
 
 /** The box, padded, as a crop of `ratio` (width/height) that stays
