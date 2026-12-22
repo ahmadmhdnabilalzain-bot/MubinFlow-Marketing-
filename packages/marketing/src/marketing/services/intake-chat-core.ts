@@ -11,6 +11,7 @@ import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
 import {
   marketingPrefillFromProfile, marketingProfileKeep,
+  marketingProfileRemember,
   marketingProfileShown, marketingWithoutRemoved,
 } from "./intake-chat-profile";
 import {
@@ -182,6 +183,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (!w.ok) return marketingRefuse("store-failed", w.message);
     }
     const product = await marketingProfileKeep(d.profile, next, r.was);
+    await marketingProfileRemember(d.profile, next, t.remember);
     return keep(product ? { ...next, product } : next);
   }
 

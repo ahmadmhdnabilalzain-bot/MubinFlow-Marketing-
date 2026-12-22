@@ -11,7 +11,8 @@
  },
  "files": {
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
-    "packages/marketing/src/marketing/services/intake-chat-positioning.ts": [3, "m"],
+    "packages/marketing/src/marketing/services/intake-chat-positioning.ts":
+      [3, "m"],
     "packages/runner/src/positioning-seat.ts": [4, "m"],
     "apps/web/src/components/client/profile-line.tsx": [1, "v"],
   "apps/web/src/app/client/job/[job]/actions.ts": [2, "d"],

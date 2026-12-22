@@ -47,6 +47,12 @@ const PAGE = "Sidr Post lockers. A chilled compartment keeps food and "
   + "medicine when a courier cannot reach a resident.";
 
 const out: Record<string, unknown> = {};
+// long texts as arrays of pieces, so the filed run keeps to 80 columns
+const wrap = (v: unknown): unknown => typeof v === "string"
+  ? v.length > 60 ? v.match(/[^]{1,55}/g) : v
+  : Array.isArray(v) ? v.map(wrap) : v && typeof v === "object"
+    ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, wrap(x)]))
+    : v;
 const host = marketingMemoryHost({ start: new Date().toISOString() });
 const records = fileRecords(path.join(work, "service"));
 const people = runnerChatPeople("claude-sonnet-5-6");
@@ -124,7 +130,7 @@ out["spend"] = { calls: lines.length, usd: spentUsd(lines),
   models: [...new Set(lines.map((l: { model: string }) => l.model))] };
 writeFileSync(path.resolve("../../docs/verification/"
   + "client-profile-review-live.json"),
-`${JSON.stringify(out, null, 1)}\n`);
+`${JSON.stringify(wrap(out), null, 1)}\n`);
 console.log(JSON.stringify({ standing: stands.length,
   notInPrompt: out["standingNotInPrompt"], removed: out["removed"],
   removedInPrompt: out["removedInPrompt"], spend: out["spend"],

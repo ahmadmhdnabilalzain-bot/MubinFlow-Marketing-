@@ -7,7 +7,7 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   marketingAddressesIn, marketingIntakeChat, marketingProfileKeep,
-  marketingWithoutRemoved,
+  marketingProfileRemember, marketingWithoutRemoved,
 } from "../../../src/marketing";
 import { CLIENT, scriptedWith, verdicts, YES } from "./intake-chat-kit";
 import { t9Rig } from "./t9-kit";
@@ -71,5 +71,20 @@ describe("what the agent reads out of a file", () => {
       buyer: { value: "We sell lockers" } } };
     await marketingProfileKeep(port, st as never);
     expect(kept).toEqual(["We sell lockers"]);
+  });
+});
+
+describe("what they say that no question asks", () => {
+  it("is kept, as far as they typed it", async () => {
+    const kept: string[] = [];
+    const port = { read: async () => marketingEmptyDossier(CLIENT),
+      keep: async (_c: string, f: { say: string }[]) => {
+        kept.push(...f.map((x) => x.say));
+      } };
+    const st = { client: CLIENT, service: "organic-social", turns: [
+      { from: "client", text: "We never deliver on Fridays.", at: AT }] };
+    await marketingProfileRemember(port, st as never, [
+      "Never deliver on Fridays.", "Installation takes one morning."]);
+    expect(kept).toEqual(["Never deliver on Fridays."]);
   });
 });

@@ -5,6 +5,7 @@ import { marketingToldCut } from "./told-cut";
 import {
   marketingDossierArea,
   marketingDossierBlock, marketingDossierFor, marketingDossierOfIntake,
+  marketingDossierOwnWords,
   marketingDossierProduct, marketingProductKey,
   type MarketingDossier, type MarketingDossierArea,
   type MarketingDossierNewFact, type MarketingIntakeChatState,
@@ -167,6 +168,19 @@ export async function marketingProfileShown(port: MarketingDossierPort
 
 /** Files what this chat now holds of the client into the profile. An
  * answer still only prefilled is not a new statement. */
+/** What they said that no field holds, filed only as far as their own
+ * typed words carry it. */
+export async function marketingProfileRemember(port: MarketingDossierPort
+  | undefined, st: MarketingIntakeChatState, said: readonly string[] = []) {
+  if (!port || !said.length) return;
+  const mine = marketingDossierOwnWords({ ...st, research: true });
+  const source = { kind: "chat" as const,
+    ref: `the ${st.service} intake chat` };
+  await port.keep(st.client, said.map((s) => s.trim())
+    .filter((s) => s && mine(s))
+    .map((say) => ({ area: "answer" as const, say, source })));
+}
+
 export async function marketingProfileKeep(port: MarketingDossierPort
   | undefined, st: MarketingIntakeChatState,
 prior?: MarketingIntakeChatState): Promise<string | undefined> {

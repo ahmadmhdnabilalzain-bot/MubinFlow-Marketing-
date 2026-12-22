@@ -43,6 +43,9 @@ export type MarketingIntakeAgentTurn = {
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
   floor?: { field: string; value: string }[] | undefined;
+  /** What the client just said of their business, or what they will not
+   * have, that no field holds: kept in their profile (4zq). */
+  remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
   benchmarks?: { url?: string | undefined; handle?: string | undefined;
