@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T09:10Z (lead)
+Updated: 2026-12-22T11:06Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4xe to 4yx).
+2. LEDGER.md, newest entries first (latest: 4yx to 4za).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,10 +25,10 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 09:10Z)
+## Current state (22 December, 11:06Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4yx.
+LEDGER 4xy to 4za.
 
 - Own site (order mubinflow-ae-site): concept card-s-3 picked (4yo).
   Brief 4, Arabic sheet 2 and copy 4 are signed by our seats; nothing
@@ -40,13 +40,25 @@ LEDGER 4xy to 4yx.
   tell the owner it is ready.
 - Social test (LEDGER 4yy, worktree /home/user/wt-social, branch
   claude/w-social-design): each product has its own set. Order
-  mubinflow-social-1 is now three pieces of Insurance Brokers: carousel,
-  motion graphics, cinematic; no static post. A worker is capturing its
-  screens in both languages; then test, commit, `next --spend` for p1.
-  The Marketing set waits for its app; its finished post is parked in
+  mubinflow-social-1 is three pieces of Insurance Brokers: carousel,
+  motion graphics, cinematic; no static post; English only (4yz). The
+  carousel is designed and being checked by the creative director
+  (`node --import tsx tools/social-order-run.mjs next --spend`). A
+  video's script goes to the owner before it is made (4xa). The
+  Marketing set waits for its app; its finished post is parked in
   jobs/mubinflow-social-1-marketing-parked.
-- Website: text, pictures and design are filed; the pages are being
-  built (tools/site-build-run.mjs, log build6).
+- Website: text, pictures and design are filed. Build 6 was refused by
+  small limits and faults in our own page code; all are mended with
+  tests, and a free rebuild of all 14 pages passed every check. The home
+  page's lower sections were then redrawn with real screens
+  (claude/w-site-polish, joined at fa28a271c; its last fixes are still
+  to join). Then: free rebuild, the paid build (build 7), look at every
+  page, and only then tell the owner (4yx).
+- Limits that make no sense are removed from the code, not raised
+  (4za). W-LIMITS-1 (contract, engine)
+  session_01VEtrwmj4MNWBsKXFNmmHme and W-LIMITS-4 (app, services,
+  intake) session_01VEtrwnhSPeeJTU4i6n1b2P; the website tools and the
+  card, social, film and money tools follow once their branches are in.
 - Mended today, each with a test: a reviewer's exact words go straight
   into a returned copy; the Arabic check takes a reader's correction; a
   refused picture prompt goes back to its writer; every render names its
@@ -54,8 +66,9 @@ LEDGER 4xy to 4yx.
   motion steps; the review lifts reach each step's own generations.
 - Running helpers: "Make the card order finish by itself"
   (claude/w-card-finish: the built page against the approved picture,
-  4qh; needs an independent review, then join) and "Review the social
-  post code" (claude/w-review-social: join its fixes).
+  4qh; reviewed, its findings are being fixed: do not join before) and
+  "Make social pieces English by default" (claude/w-social-lang, to join
+  into claude/w-social-design).
 - Sub-sessions: W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB. Waiting
   for the account's limit: W-GO-LIVE session_01VEtrwo4XQbKbj5Ds7GDBsU,
   W-HOST-2 session_01VEtrwnQPUTvaZEywgJ4jKp, W-BLOCKS
