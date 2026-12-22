@@ -380,21 +380,6 @@
   "due": "2026-12-22"
  },
  {
-  "id": "4aj",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "Only agents and signers can write the trail. Stamping a hand",
-   "edit needs a field in the run record (src, not in U03)."
-  ],
-  "files": [
-   "packages/runner/tests/packs.test.ts",
-   "org/external-skills.json",
-   "tools/check-external-skills.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4ar",
   "grade": "partial",
   "unit": "w-g-ledger",
