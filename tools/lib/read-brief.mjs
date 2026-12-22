@@ -32,10 +32,20 @@ function intakeSignedAt(order) {
  * history is kept there, `job-history` records); [] when unreadable. */
 function journalOps(order, file) {
   try {
-    return fs.readFileSync(path.join(`${path.resolve(file)}.store`,
-      'store', `${order.client}.jsonl`), 'utf8').split('\n')
-      .filter(Boolean).flatMap((l) => JSON.parse(l).ops ?? []);
+    const dir = path.join(`${path.resolve(file)}.store`, 'store');
+    return partsOf(dir, order.client).flatMap((f) =>
+      fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)
+        .flatMap((l) => JSON.parse(l).ops ?? []));
   } catch { return []; }
+}
+
+/** A client's journal is in parts (host-file/src/parts.ts): the first
+ * is `<client>.jsonl`, the next `<client>.0002.jsonl`, in order. */
+function partsOf(dir, client) {
+  const later = fs.readdirSync(dir).filter((f) =>
+    f.startsWith(`${client}.`) && /^\.\d{4,}\.jsonl$/
+      .test(f.slice(client.length))).sort();
+  return [`${client}.jsonl`, ...later].map((f) => path.join(dir, f));
 }
 
 /** When the business read was last signed (ms), from the `sign-off`
