@@ -25,6 +25,8 @@ python3 -m venv venv
   pdm-backend==2.5.0 cython==3.3.2
 ./venv/bin/pip install -q --no-build-isolation docopt==0.6.2 \
   editdistance==0.8.1
+# pinned: camel-tools names no version of it, and it is the largest part
+./venv/bin/pip install -q torch==2.16.0
 ./venv/bin/pip install -q --no-build-isolation camel-tools==1.6.0
 mkdir -p camel_data
 export CAMELTOOLS_DATA="$DIR/camel_data"

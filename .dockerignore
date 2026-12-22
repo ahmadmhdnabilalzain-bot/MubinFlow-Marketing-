@@ -1,0 +1,16 @@
+# What stays out of the image's build context: installed packages (the
+# image installs its own), secrets, and files that are never committed.
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.p12
+**/id_rsa
+**/id_ed25519
+**/credentials.json
+**/__pycache__
+**/.cache
+**/.asset-cache
+lab/private
+.claude/worktrees
