@@ -325,6 +325,11 @@
    "needs-you-time": [
     "Your turn: please {step}. We carry on at once when you ",
     "reply, and expect to finish in {time}."
+   ],
+   "waiting-us": [
+    "Your order is waiting on our side, so work on this step is ",
+    "not under way yet. Our team is on it and you do not need to ",
+    "do anything. We will tell you when work starts."
    ]
   },
   "delay": {

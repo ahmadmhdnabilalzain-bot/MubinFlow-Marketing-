@@ -40,7 +40,8 @@ Promise<string | undefined> {
   } catch { return undefined; }
 }
 
-/** The message for the order arriving at a step. */
+/** The message for the order arriving at a step that is the client's.
+ * A step of ours is told as started only when it really starts. */
 async function announce(e: JobEnv, k: OrderKind, client: string,
   order: string, st: OrderState, at: string) {
   const key = `order/${order}/${st.step}`;
@@ -55,10 +56,18 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
       await linkOf(e, client, st.step));
     return;
   }
-  const time = await timeLeft(e, stretch([st.step, ...(st.ahead ?? [])]));
-  await tell(e, client, key, at, "stage",
-    (k.words ?? say).working(st.step, time));
 }
+
+/** Said as the step's run begins, once: never while it only waits. */
+const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
+  st: OrderState, at: string) => async () => {
+  const time = await timeLeft(e, stretch([st.step, ...(st.ahead ?? [])]));
+  await tell(e, client, `order/${order}/${st.step}`, at, "stage",
+    (k.words ?? say).working(st.step, time));
+};
+
+/** Why a step did not start for a reason on our side. */
+const OUR_SIDE = /^(missing-tool|premake)/;
 
 async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
   order: string, at: string, zone: string, out: JobRan[]) {
@@ -111,8 +120,13 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         // it works only now: between two tries it still waits (4ua, 4oj)
         delete rec.waiting;
         await e.records.put(k.record, rk, rec);
-        const r = await guarded(e, k, client, order, st.step, at);
+        const r = await guarded(e, k, client, order, st.step, at,
+          begin(e, k, client, order, st, at));
         if (!r.ok) why = r.message;
+        if (!r.ok && OUR_SIDE.test(r.message)) {
+          await tell(e, client, `order/${order}/waiting/${st.step}`, at,
+            "stage", say.waitingOnUs);
+        }
         return r;
       });
     if (ran) out.push(ran);

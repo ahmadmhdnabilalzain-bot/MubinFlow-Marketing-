@@ -113,7 +113,9 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
   if (r.ok) return { ...base, failures: 0, doneSlot: base.slot,
     lastOk: at, state: "done" };
   if (r.code === "not-connected") {
-    const wait = e.settings.retryMinutes[0]!;
+    // a tool of ours that is missing may be back at any moment
+    const wait = r.message.startsWith("missing-tool") ? 0.5
+      : e.settings.retryMinutes[0]!;
     return { ...base, failures: was?.failures ?? 0, lastError:
       `not connected: ${r.message}`, nextTryAt: after(at, wait),
     state: "not-connected" };
