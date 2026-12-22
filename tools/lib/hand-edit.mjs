@@ -27,8 +27,18 @@ function fingerprint(file) {
 const recordsIn = (order) => (Array.isArray(order?.records)
   ? order.records.filter(Boolean) : []);
 
-/** A record's file as kept: relative to the order file's folder. */
-const keyOf = (dir, f) => path.relative(dir, path.resolve(f));
+/** A record's file as kept: from the order file's folder when inside
+ * it, else from the working folder, as the flow itself reads it, so an
+ * order copied elsewhere still finds the documents it left behind. */
+const keyOf = (dir, f) => {
+  const inside = path.relative(dir, path.resolve(f));
+  return inside.startsWith('..')
+    ? path.relative(process.cwd(), path.resolve(f)) : inside;
+};
+const fileOf = (dir, k) => {
+  const own = path.resolve(dir, k);
+  return fs.existsSync(own) ? own : path.resolve(k);
+};
 
 const isMake = (rec) => rec.kind === 'make';
 
@@ -50,7 +60,7 @@ function makers(order) {
 function markHandEdits(dir, order, remade = new Set()) {
   for (const [k, rec] of makers(order)) {
     if (remade.has(k)) continue;
-    const same = fingerprint(path.resolve(dir, k)) === rec.fingerprints[k];
+    const same = fingerprint(fileOf(dir, k)) === rec.fingerprints[k];
     if (same === (rec.handEdited?.includes(k) === true)) {
       setMark(rec, k, !same);
     }
@@ -84,7 +94,8 @@ function stampNew(file, order) {
     .flatMap((r) => r.files.map((f) => keyOf(dir, f)))));
   for (const r of fresh) {
     refuseSignOff(order, r);
-    if (!isMake(r)) continue;
+    // an empty stamp: seen once, so an old sign-off is never judged again
+    if (!isMake(r)) { r.fingerprints = {}; continue; }
     // a file not there now is not stamped: nothing to compare later
     r.fingerprints = Object.fromEntries(r.files
       .map((f) => [keyOf(dir, f), fingerprint(path.resolve(f))])

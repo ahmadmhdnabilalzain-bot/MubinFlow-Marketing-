@@ -97,3 +97,31 @@ test('an edit made before the answers stays marked', async () => {
   write(file, order);
   assert.equal(madeByAgent(r.records()[0]), false);
 });
+
+test('a filed sign-off is not judged again at a later write', () => {
+  const r = rig();
+  r.add('make');
+  r.add('sign-off', 'approved');
+  r.make('by a hand');
+  const order = read(r.file);
+  assert.doesNotThrow(() => write(r.file, order));
+});
+
+test('an order copied elsewhere, its documents left, is not edited', () => {
+  const top = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-move-'));
+  const from = path.join(top, 'a', 'order.json');
+  const to = path.join(top, 'b', 'deeper', 'order.json');
+  const doc = path.join(top, 'docs', 'a.json');
+  for (const f of [from, to, doc]) {
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+  }
+  fs.writeFileSync(doc, '{"body":1}');
+  // the record names the file from the working folder, as the flow does
+  const named = path.relative(process.cwd(), doc);
+  write(from, { records: [{ artifact: 'a', kind: 'make', role: 'r',
+    files: [named] }] });
+  fs.copyFileSync(from, to);
+  assert.equal(madeByAgent(read(to).records[0]), true);
+  fs.writeFileSync(doc, '{"body":2}');
+  assert.equal(madeByAgent(read(to).records[0]), false);
+});
