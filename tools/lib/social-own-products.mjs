@@ -9,8 +9,33 @@ const SITE = 'jobs/mubinflow-ae-site';
 const SHOTS = 'docs/briefs/site-v3-client/screens';
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 
+// who each product is sold to and what is different (LEDGER 4zd), in
+// the owner's words; a line is filed, never made up
+const OWNER = 'owner, LEDGER 4zd';
+const own = (...says) => says.map((say) => ({ say, source: OWNER }));
+const BROKERS = {
+  buyer: own('The owner or manager of a UAE insurance brokerage')[0],
+  today: own('Many brokerages run a separate quotation system connected '
+    + 'to the insurers, a CRM, a separate ERP, or a mix of these',
+  'Many staff work across those systems',
+  'Their own clients usually have no app: only the company has a system'),
+  cost: own('Leads, renewals and notifications are not linked'),
+  difference: own('All in one system: quotations, CRM, finance and HR, '
+    + 'every side of the brokerage',
+  'A complete system built for one sector, insurance brokerage: never '
+    + 'separate modules to join up',
+  'Less paperwork and less manual work: more of it is automated',
+  'The brokerage\'s customers get their own separate app, where they sign '
+    + 'up as an individual with their family or as a company with its fleet'),
+  access: own('It is one system with different access, not three apps',
+    'The brokerage\'s own side is not on the app stores'),
+  notYet: own('Never say the customer app is on an app store today',
+    'Say "many brokerages": never a number, never a named rival, never '
+    + '"the only" or "the first"'),
+};
+
 export const SETS = {
-  'Insurance Brokers': { page: '/insurance-brokers',
+  'Insurance Brokers': { page: '/insurance-brokers', positioning: BROKERS,
     shots: `${SHOTS}/insurance-brokers/social`,
     audience: 'UAE insurance brokerages of every size. Owners and managers '
       + 'decide.' },

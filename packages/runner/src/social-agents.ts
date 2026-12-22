@@ -21,6 +21,8 @@ export type SocialBrief = { business: string; sector: string;
   languages?: Lang[];
   goals: string; tone: string; mustNotSay?: string[];
   claimRules?: string[]; offer?: string;
+  /** Who buys, what they use today, the cost, the difference (4zd). */
+  positioning?: Record<string, unknown>;
   facts?: Record<string, { say: string; source: string }[]>;
   brandColours?: Record<string, string> };
 /** The motion of a reel or a story: one component of the generated
@@ -139,7 +141,8 @@ const design = (langs: Lang[]) => ({ type: "object", required: ["copy"],
   + "cover in `copy` and every later frame in `slides`.",
 properties: { family: str, slides: { type: "array",
   items: { type: "object", required: langs, properties: {
-    ...per(langs, { type: "object" }).properties, picture: str, screen: str } } },
+    ...per(langs, { type: "object" }).properties, picture: str,
+    screen: str } } },
   shape: { enum: ["4:5", "1:1"] }, look: str, sizes: { type: "array",
     items: str }, copy: per(langs, { type: "object" }),
   overlay: { type: "array", items: { type: "object" } },
@@ -302,7 +305,8 @@ const writerFor = (langs: Lang[]) => [
   + "the voice is the client's own, warm and local, with "
   + "something only this business could say. The picture is a scene in English "
   + "words for a photographer: a place, a subject, the light; no text, "
-  + "no logo, no face unless `design.people` is set, nothing generic or stock-looking. Its people, "
+  + "no logo, no face unless `design.people` is set, nothing generic "
+  + "or stock-looking. Its people, "
   + "place and things belong to one real moment of the audience's day; "
   + "nothing in it stands for something else. Keep `campaign` and every "
   + "slide's own `picture` unless the reasons ask for a change. "
@@ -353,7 +357,10 @@ const seatFor = (langs: Lang[]) => [
   + "is a tour of screens or features, one that shows an object whose "
   + "presence has to be explained, and one any other company could post. "
   + "`stranger`, when given, is what someone who saw only the cover said: "
-  + "weigh it against the idea. "
+  + "weigh it against the idea. `buyer`, when given, is what a buyer of "
+  + "this offer said after reading the whole piece: return it when they "
+  + "did not understand the offer or how it differs, found it silly or "
+  + "exaggerated, or would ask nothing more. "
   + "A reel or a story is read with its rendered film as "
   + "words: the figures code measured (length, frame rate, dropped "
   + "frames) and a written description of what happens in it, made by "

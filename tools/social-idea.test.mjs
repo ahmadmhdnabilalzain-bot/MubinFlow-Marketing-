@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { questionedFaults, ideaFaults, tourFaults } from './lib/social-idea.mjs';
+import { questionedFaults, ideaFaults, tourFaults }
+  from './lib/social-idea.mjs';
 import { strangerFaults, strangerReader }
   from './lib/social-stranger.mjs';
 import { layoutReasons, leftToDesigner }
