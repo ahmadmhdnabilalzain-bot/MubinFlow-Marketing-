@@ -4,7 +4,7 @@ import { defineComponent } from '../../component';
 import type { Ctx, StudioNode } from '../../node';
 import { p, type TextValue } from '../../props';
 import {
-  LOOK_PROPS, arrive, box, layer, line, lines, muted, readable, room,
+  LOOK_PROPS, arrive, box, layer, line, lines, readable, room,
   shadow, shown, spring, type Look,
 } from './kit';
 
@@ -54,7 +54,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const product = pr.product ? lines(ctx, pr.product.text, room(ctx) - 80,
     { lang: pr.product.lang, size: 52 }).map((r, i) => line(ctx, `p${i}`, r,
     x + 40, 916 + i * 62, room(ctx) - 80, { lang: pr.product!.lang,
-      size: 52, color: muted(pr), align: 'centre' })) : [];
+      size: 52, color: pr.ink, align: 'centre' })) : [];
   const breathe = 1 + 0.035 * (ctx.frame / Math.max(1, ctx.length));
   return [layer(ctx, 'end', [mark(ctx, pr),
     box('rule', 540 - rule / 2, 888, rule, 8, { borderRadius: 4,

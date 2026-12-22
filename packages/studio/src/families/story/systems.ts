@@ -21,7 +21,7 @@ const FEW: Rect[] = [{ x: 65, y: 606, w: 800, h: 196, turn: 12 },
   { x: 215, y: 826, w: 800, h: 196, turn: -12 },
   { x: 90, y: 1046, w: 800, h: 196, turn: 9 }];
 const HEAD = 122;
-const TOP = 590;
+const TOP = 500;
 
 /** Where each of `n` windows hangs: a staircase for two or three, two
  * columns at different heights for more. */

@@ -1,0 +1,44 @@
+Length: about 22 seconds
+Voice: none
+Beat 1, the hook (4.3 seconds)
+What happens: The places a brokerage's work lives today hang apart, nothing joining them.
+On-screen text: Your systems have never been introduced.
+On-screen text: Quotation system
+On-screen text: CRM
+On-screen text: ERP
+On-screen text: Payroll
+On-screen text: Spreadsheets
+On-screen text: Email
+On-screen text: WhatsApp
+Beat 2, the tension (2.6 seconds)
+What happens: A client asks about a claim, and it is left to the manager to go and find the answer.
+On-screen text: You're the go-between.
+On-screen text: Client
+On-screen text: Any news on my claim?
+Beat 3, the turn (8.9 seconds)
+What happens: All of them fly together into one system, each team working on the same live data.
+On-screen text: Now they're one.
+On-screen text: Quotation system
+On-screen text: CRM
+On-screen text: ERP
+On-screen text: Payroll
+On-screen text: Spreadsheets
+On-screen text: Email
+On-screen text: WhatsApp
+On-screen text: MubinFlow - Insurance Brokers
+On-screen text: Sales: Leads and quotations
+On-screen text: Service: Every policy and message
+On-screen text: Claims: Live status, service timers
+On-screen text: Finance: Statements matched line by line
+On-screen text: Payroll: With producer commission
+Beat 4, the payoff (2.6 seconds)
+What happens: The client opens their own insurance app and sees the same claim under review.
+On-screen text: Their own app shows it.
+On-screen text: Your claim
+On-screen text: Filed
+On-screen text: Under review
+Beat 5, the close (3 seconds)
+What happens: The screen quietens to the name and product, answering the opening line with a calm wink.
+On-screen text: Finally introduced.
+On-screen text: (the brand's wordmark and name)
+On-screen text: Book a demo
