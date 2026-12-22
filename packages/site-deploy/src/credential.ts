@@ -89,4 +89,24 @@ export async function withHost<T extends object>(
   }
 }
 
+const API = "https://api.cloudflare.com/client/v4/";
+
+/** The host's API with the token added inside this module: the caller
+ * makes calls and never sees it. A call that brings its own short-lived
+ * token (an upload) keeps it. */
+export const authorised = (http: Http, secret: string): Http => (r) =>
+  http(r.url.startsWith(API) && !r.headers["authorization"]?.slice(7)
+    ? { ...r, headers: { ...r.headers,
+      authorization: `Bearer ${secret}` } } : r);
+
+/** As `withHost`, for work on a Cloudflare account beyond the adapter. */
+export async function withAccount<T extends object>(
+  o: DeployOptions, h: HostRef,
+  fn: (http: Http, adapter: HostAdapter) => Promise<T>,
+): Promise<Answer<T>> {
+  const opened = await o.secrets.open(h.client, h.ref, o.adapter);
+  const secret = opened.ok ? opened.value : "";
+  return withHost(o, h, (a) => fn(authorised(o.http, secret), a));
+}
+
 export { HOST_PURPOSE };

@@ -1,39 +1,58 @@
 // The commands of tools/visual-flow.mjs, one entry each. `flow` is what
 // the tool hands them: read, write (stamped), needsOf, agents, root,
 // refusals, step and build. Delivery commands and init stay in the tool.
-import { approveCommand } from './approve-command.mjs';
-import { buildMatchCommand } from './build-match-command.mjs';
-import { cardsPreviewCommand } from './card-preview-command.mjs';
-import { cardsCommand } from './cards-command.mjs';
-import { cardsExpandCommand } from './cards-expand-command.mjs';
 import { CLIENT_TALK } from './visual-flow-args.mjs';
-import { clientCommand } from './client-flow-commands.mjs';
-import { deliveryCommand } from './delivery-dispatch.mjs';
-import { floorCommand } from './floor-cli.mjs';
 import { nextStep } from './brand-source.mjs';
+import { deliveryCommand } from './delivery-dispatch.mjs';
 import { holdProblems } from './order-holds.mjs';
-import { ownerAnswerCommand } from './owner-answer-command.mjs';
-import { ownerPickCommand } from './owner-pick.mjs';
 import { readText } from './read-text.mjs';
-import { spendCommand } from './spend-rule.mjs';
-import { standInCommand } from './stand-in-command.mjs';
-import { visualFloorCommand } from './visual-floor-cli.mjs';
-import { amendCommand } from './visual-flow-amend.mjs';
-import { councilCommand, floorReady } from './visual-flow-council.mjs';
-import { legalCommand } from './visual-flow-legal.mjs';
-import { makeDispatch } from './visual-flow-make.mjs';
-import { materialCommand } from './visual-flow-material.mjs';
-import { logo, motion, pick } from './visual-flow-moves.mjs';
-import { screensCommand } from './visual-flow-screens.mjs';
-import { send } from './visual-flow-send.mjs';
+
+/** A command's module is loaded when the command is run: the owner's
+ * signing waits for what signing needs and nothing else (the whole tool
+ * takes seconds to load). */
+const from = (file, name) => async (...args) =>
+  (await import(file))[name](...args);
+
+const approveCommand = from('./approve-command.mjs', 'approveCommand');
+const buildMatchCommand = from('./build-match-command.mjs',
+  'buildMatchCommand');
+const cardsPreviewCommand = from('./card-preview-command.mjs',
+  'cardsPreviewCommand');
+const cardsCommand = from('./cards-command.mjs', 'cardsCommand');
+const cardsExpandCommand = from('./cards-expand-command.mjs',
+  'cardsExpandCommand');
+const clientCommand = from('./client-flow-commands.mjs', 'clientCommand');
+const floorCommand = from('./floor-cli.mjs', 'floorCommand');
+const ownerAnswerCommand = from('./owner-answer-command.mjs',
+  'ownerAnswerCommand');
+const ownerPickCommand = from('./owner-pick.mjs', 'ownerPickCommand');
+const spendCommand = from('./spend-rule.mjs', 'spendCommand');
+const standInCommand = from('./stand-in-command.mjs', 'standInCommand');
+const visualFloorCommand = from('./visual-floor-cli.mjs',
+  'visualFloorCommand');
+const amendCommand = from('./visual-flow-amend.mjs', 'amendCommand');
+const councilCommand = from('./visual-flow-council.mjs', 'councilCommand');
+const floorReady = from('./visual-flow-council.mjs', 'floorReady');
+const legalCommand = from('./visual-flow-legal.mjs', 'legalCommand');
+const makeDispatch = from('./visual-flow-make.mjs', 'makeDispatch');
+const signoffCommand = from('./make-signoff.mjs', 'signoffCommand');
+const materialCommand = from('./visual-flow-material.mjs',
+  'materialCommand');
+const logo = from('./visual-flow-moves.mjs', 'logo');
+const motion = from('./visual-flow-moves.mjs', 'motion');
+const pick = from('./visual-flow-moves.mjs', 'pick');
+const screensCommand = from('./visual-flow-screens.mjs', 'screensCommand');
+const send = from('./visual-flow-send.mjs', 'send');
 
 const io = ({ read, write }) => ({ read, write });
 
 /** `make` and `signoff`: the agents make or a seat signs a document. */
 const make = (c) => {
   const { read, write, needsOf, agents, root, refusals } = c.flow;
-  return makeDispatch(c.cmd, c.file, c.rec, c.opts,
-    { read, write, needsOf, agents, root, refusals });
+  const deps = { read, write, needsOf, agents, root, refusals };
+  return c.cmd === 'signoff'
+    ? signoffCommand(c.file, c.rec, c.opts, deps)
+    : makeDispatch(c.cmd, c.file, c.rec, c.opts, deps);
 };
 
 async function council({ file, opts, flow }) {

@@ -6,20 +6,22 @@ measured.
 
 ## What was upgraded (from git)
 
-38 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after the joins
-- Fix review faults in seat records, ambition gate and judge retries
-- LEDGER 4yt: the model-call trace check stays
-- Order mubinflow-ae-site: the approved concept is filed
-- ar-viewer: the build unpacks Draco and meshopt models
-- Move Sonnet and Opus seats to 5.6 (4yr)
-- Merge the expansion review; record 4ys; list the new card files
-- LEDGER 4yr: the app's agents move to 5.6; regenerate after the merges
-- LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
-- LEDGER 4yp: new sub-sessions on Sonnet 5.6 (owner), held by a test
-- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
-- HANDOVER to current state (archive the day's log); close survey gap via
-  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
+59 commits touched the pool's map, scope, cards or door in the last day:
+- Pool and generated files brought up to the merged tree; two long lines
+- No length of a title or description stops a site (4za); a legal page's
+  Arabic title and the maker's name are read right
+- Pool: record the change to the product names
+- Regenerate after the join
+- Our own site no longer waits for the owner; wording is checked as it is
+  written (4yx)
+- Full suite: pin the sample headline, faster pool rule lookup
+- Reds of the package suites: KTX2 note, Resolve replay, screenshots
+- Regenerate and ingest what the joined branches left behind
+- All five social links on the owner's site order (4yw)
+- LEDGER 4yv: the owner's yes; host settings on the order, one social order
+  lifted
+- LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
+- 4wq: the judge door refuses a run not on the judged-run list
 
 Ingest journal: 181 ingests on 2026-12-20, 2026-12-21.
 
@@ -66,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 411 KB | 105101 |
-| review | 248 KB | 63578 |
-| plan | 213 KB | 54573 |
-| study | 535 KB | 137085 |
-| all | 207 KB | 52959 |
+| make | 411 KB | 105109 |
+| review | 248 KB | 63586 |
+| plan | 213 KB | 54580 |
+| study | 536 KB | 137093 |
+| all | 207 KB | 52966 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 406427 | 101607 |
+| stable door prefix (cached) | 406458 | 101615 |
 | pack list after it | 462 | 116 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

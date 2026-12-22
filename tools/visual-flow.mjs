@@ -25,8 +25,6 @@ import {
   startProblems,
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
-import { init } from './lib/visual-flow-init.mjs';
-import { reintake } from './lib/visual-flow-reintake.mjs';
 import { intakeRivalStep } from './lib/rival-scan.mjs';
 import { payHolds } from './lib/pay-first.mjs';
 import { sectorReadyProblems } from './lib/reference-index.mjs';
@@ -39,7 +37,7 @@ import { readText } from './lib/read-text.mjs';
 import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { arabicHeadlineProblems } from './lib/arabic-headlines.mjs';
-import { conceptOf } from './lib/website-makers.mjs';
+import { conceptOf } from './lib/concept-of.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
 import {
@@ -254,7 +252,11 @@ export async function main(argv) {
   const opts = optionsOf(cmd, rec, rest);
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init' || cmd === 'reintake') {
-    await (cmd === 'init' ? init : reintake)(file, opts);
+    // loaded on use, as every command is (visual-flow-commands.mjs)
+    const run = cmd === 'init'
+      ? (await import('./lib/visual-flow-init.mjs')).init
+      : (await import('./lib/visual-flow-reintake.mjs')).reintake;
+    await run(file, opts);
     await intakeRivalStep(file); // LEDGER 4yj
   } else {
     await runCommand(cmd, file, rec, opts, { ...makeDeps(), step, build });
