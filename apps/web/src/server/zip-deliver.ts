@@ -10,6 +10,7 @@ import {
 import { handoverSite } from "../../../../tools/lib/site-handover.mjs";
 import { bundleQaFaults }
   from "../../../../tools/lib/site-bundle-qa.mjs";
+import { standsNow } from "./build-gate";
 import type { HostKit } from "./kit";
 import { hostRights } from "./asset-rights";
 import { buildSiteReports } from "./site-reports";
@@ -53,7 +54,7 @@ export async function deliverSiteZip(k: HostKit, i: { client: string;
   /** Replaces the QA gate over the delivered bundle (tests). */
   qa?: (file: string, d: { handlers: string[] }) => Promise<string[]> }) {
   const env: MarketingJobEnv = { store: k.ports.store,
-    now: () => new Date().toISOString() };
+    now: () => new Date().toISOString(), stands: standsNow };
   const site = await addressed(env, i.client, i.job, i.files);
   if (!site.ok) return site;
   // the delivered bundle is opened once more, as the client's visitors

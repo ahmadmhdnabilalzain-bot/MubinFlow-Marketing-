@@ -38,10 +38,10 @@ import { qualityOf, type BuildBody, type QaBody }
 import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
-import { buildGate, shownLaunch } from "./build-gate";
+import { buildGate, shownLaunch, standsNow } from "./build-gate";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
-  now: () => new Date().toISOString(),
+  stands: standsNow, now: () => new Date().toISOString(),
   ...(k.ports.visualEvidence ? { evidence: k.ports.visualEvidence } : {}) });
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });

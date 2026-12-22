@@ -123,7 +123,10 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
     const had = await tx.list(a.client, "job-approval", (x) =>
       x.jobNumber === a.jobNumber && x.version === a.version);
     if (!had.ok) return had;
-    if (had.records.some((x) => x.record.fingerprint === a.fingerprint)) {
+    // only the newest counts: a change and back is approved again
+    const last = had.records.map((x) => x.record)
+      .sort((x, y) => x.at.localeCompare(y.at)).at(-1);
+    if (last && last.fingerprint === a.fingerprint) {
       return marketingRefuse("exists", "this version is already approved");
     }
     const put = await tx.create(a.client, "job-approval", a);

@@ -48,6 +48,11 @@ export async function shownLaunch(client: string, job: string) {
   return (m as unknown as Print).launchPrint(order, file);
 }
 
+/** The fingerprint of what stands for the job; undefined when nothing
+ * of it is on disk to compare an approval with. */
+export const standsNow = async (client: string, job: string) =>
+  (await shownLaunch(client, job))?.fingerprint;
+
 export const HELD = { ok: false as const, code: "final-check",
   message: "our final checks are not finished" };
 
@@ -91,6 +96,19 @@ async function held(k: HostKit, client: string, job: string,
   return HELD;
 }
 
+/** Refused when what stands is no longer what the client approved. */
+async function outdated(k: HostKit, client: string, job: string) {
+  const now = await standsNow(client, job);
+  if (now === undefined) return null;
+  const all = await k.ports.store.list(client, "job-approval",
+    (x) => x.jobNumber === job);
+  const last = all.ok ? all.records.map((x) => x.record).sort((x, y) =>
+    x.version - y.version || x.at.localeCompare(y.at)).at(-1) : undefined;
+  if (last?.fingerprint === now) return null;
+  console.error(`release held for ${client} ${job}: not what was approved`);
+  return HELD;
+}
+
 /** The refusal for this version of the client's job, or null. */
 export const buildGate = (k: HostKit, client: string, job: string,
   version: number) => held(k, client, job, "approval", (g, r) =>
@@ -101,7 +119,8 @@ export const buildGate = (k: HostKit, client: string, job: string,
 export async function releaseGate(k: HostKit, client: string,
   job: string) {
   const no = await held(k, client, job, "release", (g, r) =>
-    g.releaseProblems(r.order, r.file, r));
+    g.releaseProblems(r.order, r.file, r))
+    ?? await outdated(k, client, job);
   if (no) {
     await k.ports.notify.put(client, { to: { kind: "operator" },
       kind: "to-read", refersTo: ["release-held", job.toLowerCase()] });
