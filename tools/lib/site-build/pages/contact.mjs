@@ -39,7 +39,7 @@ function subject(w, lang, groups) {
 /** What is said beside each field that is wrong. Where a line has no
  * approved Arabic yet, the field's own approved words stand in. */
 export function fieldErrors(w, lang, words) {
-  const need = words[lang].required;
+  const need = words?.[lang]?.required ?? w.invalid[lang];
   return { name: said(words, lang, 'wrongName') ?? need,
     email: said(words, lang, 'wrongEmail')
       ?? `${need}: ${w.email[lang]}`,
@@ -54,7 +54,7 @@ const PHRASE = (name) => new RegExp(`(?:the )?${name.replace(
  * it; where they do not name it, the link follows them. */
 export function consentWords(w, lang, ctx) {
   const words = esc(w.consent[lang]);
-  const page = ctx.pages.find((p) => p.legal
+  const page = ctx.pages?.find((p) => p.legal
     && /privacy/i.test(`${p.key} ${p.name}`));
   if (!page) return words;
   const name = lang === 'en' ? page.name : navLabel(page, lang);

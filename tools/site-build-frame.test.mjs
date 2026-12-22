@@ -10,9 +10,9 @@ import { launchQa } from './lib/site-qa.mjs';
 import { legalPageBody } from './lib/site-build/pages/legal-page.mjs';
 import { headedFaq } from './lib/site-build/pages/index.mjs';
 import { withMenu } from './lib/site-build/menu.mjs';
-import { nameLines } from './lib/site-build/names.mjs';
+import { keepNames, nameLines, unheld } from './lib/site-build/names.mjs';
 import { notFoundPage } from './lib/site-build/not-found.mjs';
-import { CARD, cardFile, drawCards, shareOf }
+import { CARD, cardFile, cardHtml, drawCards, screenOf, shareOf }
   from './lib/site-build/share.mjs';
 import { headTags } from './lib/site-layer.mjs';
 import { answerBlockFaults } from './lib/answer-block-gate.mjs';
@@ -102,6 +102,15 @@ test('a product name moves whole, else breaks after its dash', async () => {
       <= innerWidth), `${width}: no sideways scroll`);
     await tab.context().close();
   }
+});
+
+test('a name in a question is held, and reads back as written', () => {
+  const html = `<summary><span class="q">About ${NAME}?</span></summary>`;
+  const held = keepNames(html, [NAME]);
+  assert.match(held, /class="nm"/);
+  assert.equal(unheld(held), html);
+  assert.equal(keepNames(`<summary>${NAME}</summary>`, [NAME]),
+    `<summary>${NAME}</summary>`);
 });
 
 const MENU = '<header class="top"><div class="wrap"><button type="button" '
@@ -211,4 +220,19 @@ test('each page and language gets its own designed card', async () => {
     assert.match(tags, /og:image:width" content="1200"/);
     assert.match(tags, /og:image:alt" content="Brand: /);
   }
+});
+
+test('a page that shows no screen of its own borrows none', () => {
+  const ctx = { ...ctx404(), screens: { one: { src: 'assets/one.png' } } };
+  ctx.first.groups = [{ product: { en: 'B - Thing' }, screens: ['one'] }];
+  const [home, contact] = ctx.pages;
+  const legal = { ...contact, key: 'privacy', legal: true };
+  assert.equal(screenOf(home, 'en', ctx).src, 'assets/one.png');
+  for (const page of [legal, contact]) {
+    assert.equal(screenOf(page, 'en', ctx), null, page.key);
+  }
+  const card = cardHtml({ ...legal, doc: { en: { lead: [
+    { k: 'h1', t: 'Privacy policy' }] } } }, 'en', ctx, []);
+  assert.match(card, /<body class="type">/);
+  assert.doesNotMatch(card, /class="shot"/);
 });
