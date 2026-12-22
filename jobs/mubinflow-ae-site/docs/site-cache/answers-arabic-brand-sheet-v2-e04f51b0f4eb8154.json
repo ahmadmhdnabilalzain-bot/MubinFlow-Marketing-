@@ -1,0 +1,20 @@
+{
+  "answers": [
+    {
+      "point": "s1-1",
+      "done": "The date format now reads 21 ديسمبر 2026 (day, Arabic month name, year), and its row says the numeric day-first form, 21/12/2026, is for data fields only."
+    },
+    {
+      "point": "s1-2",
+      "done": "Words not used now lists AI and الذكاء الاصطناعي, with ذكي (smart) instead: smart leads, and AI only where accurate and in context, never in a headline idea, as the emphasis or for our agency's own work."
+    },
+    {
+      "point": "s1-3",
+      "done": "The CRM and ERP rows now give النظام المتكامل لقطاعكم (the all-in-one system for your sector) instead, and إدارة علاقات العملاء and تخطيط موارد المؤسسات are listed as not used too."
+    },
+    {
+      "point": "s1-4",
+      "done": "The time is now written 2:30 م on a 12-hour clock with ص or م in UAE time (2:30pm in English copy), and the unit is written in full as 5 كيلومترات (5 kilometres in English)."
+    }
+  ]
+}
