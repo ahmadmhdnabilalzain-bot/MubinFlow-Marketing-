@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-22T15:48Z (lead)
+Updated: 2026-12-22T16:56Z (lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zb).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zc).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,18 +25,26 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (22 December, 15:48Z)
+## Current state (22 December, 16:56Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu`. Owner decisions today:
-LEDGER 4xy to 4zb.
+LEDGER 4xy to 4zc.
 
-- Own site (order mubinflow-ae-site): text, pictures and design are
-  filed; concept card-s-3 (4yo). Nothing waits for the owner before the
-  finished site (4yx). All pages are joined and looked at in both
-  languages; the paid build started 15:43Z: `node --import tsx
-  tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
-  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below). Then
-  an independent review, then tell the owner it is ready.
+- Own site (order mubinflow-ae-site): the whole-site build passed every
+  gate of the flow at 16:50Z (jobs/mubinflow-ae-site/build). Nothing
+  waits for the owner before the finished site (4yx). Not shown yet: an
+  independent review runs, and four faults seen by the lead are being
+  mended on claude/w-site-inner (headline in five lines at 1440, a
+  paragraph said twice on the home page, one picture twice on Marketing,
+  About's two screens) with the reviewer's findings on those pages;
+  claude/w-site-frame mends the legal pages, 404, form, menu, product
+  names, footer and share pictures. Then join both, build again (seat answers are cached,
+  so it is free), look, and tell the owner. The command: `node --import
+  tsx tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`
+  (needs SITE_APP_URL, LIGHTHOUSE_BIN, the Arabic settings below).
+- 4zc: the owner's change to approved words: `node --import tsx
+  tools/client-wording.mjs <order.json> <change.json>`; the design is
+  not paid for again.
 - Social test (4yy, worktree /home/user/wt-social, branch
   claude/w-social-design, not yet joined): three pieces of Insurance
   Brokers: carousel, motion graphics, cinematic; English only (4yz).
@@ -45,16 +53,16 @@ LEDGER 4xy to 4zb.
   stands for something. Carousel p1 (a client's call after a crash) was
   shown to the owner at 15:20Z and waits for approve or comment:
   `node --import tsx tools/social-order-run.mjs approve p1`. `redraw p1`
-  draws it again free. p2's open script was written on the refused idea:
-  it is written again before the owner sees it (4xa). The Marketing set
+  draws it again free. p2 (motion) was one line on one template:
+  claude/w-motion-story makes it a story of several beats; its script is then written again
+  before the owner sees it (4xa). The Marketing set
   waits for its app.
 - Limits that make no sense are removed (4za): claude/w-limits-1 and
-  claude/w-limits-4 are done, claude/w-limits-3 is finishing.
+  claude/w-limits-4 and claude/w-limits-3 are done; 3 is joined with 1.
 - W-JOIN-5 session_01VEtrwk3xLW43hwfsJW1KW2 reviews and joins limits-1,
   limits-4, launch-screens and full-suite into claude/w-join-5;
   W-REVIEW-SOCIAL-DESIGN session_01VEtrwkGVQhoeT6HZRhx9je reviews the
-  social branch: both were waiting for a free place at 15:20Z (one
-  message starts them). W-FULL-SUITE session_01VEtrwkforyZXPnHkEopBwB.
+  social branch: both run. W-FULL-SUITE is finished and archived.
 - Helpers in this session: claude/w-host-2 (reviewed; live run left),
   claude/w-blocks (block library), claude/w-approve-form (an approval
   also covers the form's settings).

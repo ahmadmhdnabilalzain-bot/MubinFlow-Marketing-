@@ -28,6 +28,15 @@ export function withWording(doc, order) {
 const holds = (doc, words) => JSON.stringify(doc).includes(
   JSON.stringify(words).slice(1, -1));
 
+const texts = (v) => (typeof v === 'string' ? [v]
+  : v && typeof v === 'object' ? Object.values(v).flatMap(texts) : []);
+
+/** The whole sentences of `doc` that hold `words`: a reader judges a
+ * phrase where it stands, not alone. */
+export const sentencesWith = (doc, words) => [...new Set(texts(doc)
+  .flatMap((t) => (t.includes(words) ? t.split(/(?<=[.!?؟])\s+|\n+/) : []))
+  .filter((s) => s.includes(words)))];
+
 /** Why a change cannot be filed; [] when it can. `doc`: the filed copy
  * as it reads now. */
 export function wordingFaults(change, doc) {
@@ -35,10 +44,10 @@ export function wordingFaults(change, doc) {
   const faults = ['en', 'ar'].flatMap((lang) => {
     if (!from[lang] || !to[lang]) return [`${lang}: give the words as they `
       + 'stand and as they should read, in both languages'];
-    if (from[lang] === to[lang]) return [`${lang}: nothing changes`];
     return holds(doc, from[lang]) ? []
       : [`${lang}: the approved text does not hold "${from[lang]}"`];
   });
+  if (from.en === to.en && from.ar === to.ar) faults.push('nothing changes');
   return by && said ? faults
     : [...faults, 'say who asked for it and in which words'];
 }

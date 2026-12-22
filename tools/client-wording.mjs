@@ -7,7 +7,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { liveGate } from './lib/arabic-headlines.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
-import { withWording, wordingFaults } from './lib/client-wording.mjs';
+import { sentencesWith, withWording, wordingFaults }
+  from './lib/client-wording.mjs';
 import { docOf } from './lib/site-build/inputs.mjs';
 import { uaeToday } from './lib/uae-today.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
@@ -20,8 +21,11 @@ export async function fileWording(file, change, gate) {
   const copy = withWording(docOf(order, 'website-copy'), order);
   const faults = wordingFaults(change, copy);
   if (faults.length) return { ok: false, faults };
-  const said = await gate([{ id: 'client-wording', ar: change.to.ar,
-    en: change.to.en }]);
+  const next = withWording(copy, { wording: [change] });
+  // Arabic that stays as it was has been approved already
+  const said = change.from.ar === change.to.ar ? { approved: true, models: [] }
+    : await gate(sentencesWith(next, change.to.ar).map((ar, i) => ({
+      id: `client-wording-${i + 1}`, ar, en: change.to.en })));
   if (!said.approved) return { ok: false, faults: ['the Arabic editor did '
     + `not approve the new line: ${said.heldBecause ?? 'no reason given'}`] };
   const { from, to, by, said: words } = change;
