@@ -99,8 +99,11 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
 // a line over 2000 characters is skipped by the scanner (minified
 // code): the page is broken into lines first, so none can hide
 /** The owner terms a page's words must keep (the brand written right). */
+// the isolation of a Latin name on an Arabic page is not a break in its
+// sentence: the signed credit is still read whole
 export const termFaults = (html, credits) => clientTextFaults(
-  withoutCredits(visibleText(html), credits), 'page-text')
+  withoutCredits(visibleText(String(html).replace(/<\/?bdi>/g, '')),
+    credits), 'page-text')
   .map((f) => `${f.id}: ${f.term}: "${f.line}"`);
 
 export const banFaults = (html) => scanText('index.html',
@@ -168,8 +171,8 @@ function takeAssets(out, list = []) {
 
 /** A page's gates, without the one-page rules of the doctype and length:
  * those stay in pageFaults, which a whole site's pages also pass. */
-const pageGates = (html) => [...pageFaults(html), ...banFaults(html),
-  ...termFaults(html)];
+const pageGates = (credits) => (html) => [...pageFaults(html),
+  ...banFaults(html), ...termFaults(html, credits)];
 // the words are read as a page would hold them, so a ban on a word is
 // found before any seat is paid
 const asPage = (text) => text.split('\n').filter(Boolean)
@@ -202,7 +205,8 @@ export function buildMaker(deps = {}) {
     if (site) {
       if (!deps.live) return { ok: false, code: 'not-connected',
         message: 'website-build: dry; live is off' };
-      return siteStep(ctx, c, deps, { check: pageGates,
+      return siteStep(ctx, c, deps, { check: pageGates(
+        creditsOfIntake(intakeFile(ctx.order))),
         textCheck: textGates, doc: buildDoc,
         hero: (out, name) => copyHero(ctx.order, out, name) });
     }

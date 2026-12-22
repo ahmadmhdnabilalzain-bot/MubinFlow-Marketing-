@@ -18,7 +18,11 @@ const { buildMaker } = await import('../../tools/lib/website-build-maker.mjs');
 const { guidelinesOf } = await import('../../tools/lib/plan-guidelines.mjs');
 const { config } = await import('../../tools/lib/pre-make.mjs');
 
-const { file, order, deps } = standInOrder(dir);
+// usage: ... <work folder> [--samples]: the site documents' sample brief
+// and copy (real shapes, stand-in Arabic) instead of the fixtures
+const samples = process.argv.includes('--samples')
+  ? path.resolve('lab/w-site-docs/samples') : undefined;
+const { file, order, deps } = standInOrder(dir, undefined, { samples });
 const calls = [];
 const make = buildMaker({ ...deps, live: true, keep: true, ask: stepAsk(standInAsk(calls)),
   loop: loopOf(false) });

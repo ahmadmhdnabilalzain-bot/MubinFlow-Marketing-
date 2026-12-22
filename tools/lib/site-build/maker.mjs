@@ -116,7 +116,7 @@ export async function buildSite(d) {
     words: await uiWords(d.order.legalName ?? brand),
     first: stageOf(copy, { pages: plan.pages, concept: d.concept,
       assets: d.order.screenAssets }) };
-  if (base.first) base.screens = await cropScreens(out, base.screens,
+  if (base.first) base.screens = await cropScreens(d.out, base.screens,
     base.first.groups.flatMap((g) => g.screens));
   const bad = [...linkFaults(base),
     ...(base.first ? stageFaults(base.first, plan.languages) : []),

@@ -13,9 +13,10 @@ rgb(36 110 136/.55),rgb(36 110 136/.16) 55%,transparent 80%)}
 margin:0 auto .75rem;max-inline-size:none}
 html[lang=ar] .st-words h1{font-size:clamp(2rem,min(3.6vw,5.8dvh),3.3rem);
 line-height:1.3}
-.st-words .lede,.st-turn .lede{font-variant-numeric:normal}
-.st-words .lede{font-size:.95rem;line-height:1.5;margin:0 auto;
-text-wrap:balance}
+.st-words .lede,.sc .lede{font-variant-numeric:normal}
+.st-words .lede{margin:0 auto;text-wrap:balance}
+:where(:root:not(:lang(ar))) .st-words .lede{font-size:.95rem;line-height:1.5}
+:where(:lang(ar)) .st-words .lede{font-size:1rem;line-height:1.7}
 .st-words .acts{justify-content:center;gap:.75rem;margin-block-start:1rem}
 .st-words .btn{min-height:48px;font-size:.95rem}
 .st-name{font-size:1.05rem;font-weight:600;color:var(--ink);margin:0 0 .3rem}
@@ -26,11 +27,14 @@ text-wrap:balance}
 margin-inline-start:.5rem}
 .st-live i{inline-size:8px;block-size:8px;border-radius:99px;
 background:var(--accent)}
-.st p.st-note,.st-turn p.st-note{display:inline-block;background:var(--ink);
-color:var(--bg);font-size:.75rem;padding:.1rem .6rem;border-radius:8px;
-margin:0 0 .6rem}
+.st p.st-note,.sc p.st-note{display:inline-block;background:var(--ink);
+color:var(--bg);padding:.1rem .6rem;border-radius:8px;margin:0 0 .6rem}
+:where(:root:not(:lang(ar))) .st p.st-note,
+:where(:root:not(:lang(ar))) .sc p.st-note{font-size:.75rem}
+:where(:lang(ar)) .st p.st-note,
+:where(:lang(ar)) .sc p.st-note{font-size:1rem}
 .st-card{position:relative;margin:0;border-radius:8px;overflow:hidden;
-background:var(--raised);box-shadow:0 18px 30px rgb(0 0 0/.45),
+background:var(--raised);box-shadow:0 12px 18px rgb(0 0 0/.34),
 0 50px 90px -24px rgb(0 0 0/.8)}
 /* the lit near edge of a standing panel */
 .st-stack .st-card::before{content:"";position:absolute;z-index:1;
@@ -44,11 +48,16 @@ object-fit:cover;object-position:top}
 .st-grid{gap:.6rem;padding-block-start:.75rem}
 .st-words h1{font-size:1.75rem;margin-block-end:.5rem}
 html[lang=ar] .st-words h1{font-size:1.65rem}
-.st-words .lede{font-size:.82rem;line-height:1.4}
+:where(:root:not(:lang(ar))) .st-words .lede{font-size:.82rem;line-height:1.4}
+:where(:lang(ar)) .st-words .lede{font-size:1rem;line-height:1.7}
 .st-words .acts{gap:.4rem;margin-block-start:.6rem}
 .st-words .btn{min-height:44px;font-size:.82rem;padding:.3rem .9rem}
-.st p.st-name{font-size:.9rem;margin-block-end:.15rem}
-.st p.st-note{font-size:.68rem;margin-block-end:.4rem}
+.st p.st-name{margin-block-end:.15rem}
+:where(:root:not(:lang(ar))) .st p.st-name{font-size:.9rem}
+:where(:lang(ar)) .st p.st-name{font-size:1rem}
+.st p.st-note{margin-block-end:.4rem}
+:where(:root:not(:lang(ar))) .st p.st-note{font-size:.68rem}
+:where(:lang(ar)) .st p.st-note{font-size:1rem}
 .st-stack .st-card{aspect-ratio:16/9}
 .st-a .st-card:not(:last-child),.st-b .st-card:not(:first-child){
 display:none}
@@ -66,12 +75,18 @@ margin-inline:auto;padding-block-start:calc(16dvh - 4.5rem)}
 @media(max-width:89.9rem){
 .st-grid{--w:min(19vw,29dvh)}
 .st-words .btn{font-size:.8rem;padding-inline:.8rem;min-height:44px}
-.st-words .lede{font-size:.85rem}
-.st-group .st-name{font-size:.8rem}
-.st-group .st-live{font-size:.8rem}
-.st p.st-note{font-size:.68rem}
+:where(:root:not(:lang(ar))) .st-words .lede{font-size:.85rem}
+:where(:lang(ar)) .st-words .lede{font-size:1rem}
+:where(:root:not(:lang(ar))) .st-group .st-name{font-size:.8rem}
+:where(:lang(ar)) .st-group .st-name{font-size:1rem}
+:where(:root:not(:lang(ar))) .st-group .st-live{font-size:.8rem}
+:where(:lang(ar)) .st-group .st-live{font-size:1rem}
+:where(:root:not(:lang(ar))) .st p.st-note{font-size:.68rem}
+:where(:lang(ar)) .st p.st-note{font-size:1rem}
 }
-@media(max-width:72rem){.st-grid{--w:min(16.5vw,27dvh)}}
+@media(max-width:72rem){.st-grid{--w:min(16.5vw,27dvh)}
+.st-group .st-live{display:flex;margin:0}
+.st-b .st-stack .st-card:nth-child(2){inline-size:19vw}}
 /* the floor the panels stand on */
 .st-grid::after{content:"";position:absolute;inset-inline:0;
 inset-block-end:0;block-size:13dvh;pointer-events:none;
@@ -80,8 +95,11 @@ rgb(91 100 113/.05) 60%,transparent)}
 .st-group{position:absolute;z-index:2;inset-block-end:12dvh;
 display:flex;flex-direction:column;align-items:flex-start;
 pointer-events:none}
-.st-group .st-name{font-size:.95rem}
-.st-group .st-live{display:flex;margin:0;font-size:.9rem}
+:where(:root:not(:lang(ar))) .st-group .st-name{font-size:.95rem}
+:where(:lang(ar)) .st-group .st-name{font-size:1rem}
+.st-group .st-live{margin-inline-start:.5rem}
+:where(:root:not(:lang(ar))) .st-group .st-live{font-size:.9rem}
+:where(:lang(ar)) .st-group .st-live{font-size:1rem}
 .st-stack{position:relative;margin-block-start:.9rem}
 .st-stack .st-card{position:absolute;aspect-ratio:16/10}
 .st-a{inset-inline-start:4.5vw}
@@ -100,9 +118,9 @@ inset-block-start:calc(var(--dy)*3);z-index:4}
 .st-a .st-card{transform:perspective(1400px) rotateY(11deg)}
 html[dir=rtl] .st-a .st-card{transform:perspective(1400px) rotateY(-11deg)}
 /* one dominant screen in a dark glass frame, the second behind it */
-.st-b{inset-inline-end:2vw;align-items:flex-end}
+.st-b{inset-inline-end:4.5vw;align-items:flex-end}
 .st-b .st-stack{inline-size:36vw;block-size:53dvh}
-.st-b .st-card{padding:7px;border-radius:16px;
+.st-b .st-card{padding:8px;border-radius:16px;
 border:1px solid var(--lit);
 background:linear-gradient(160deg,#3a4452,#232b36 45%,#10151c)}
 .st-b .st-card img{border-radius:8px}
@@ -122,77 +140,3 @@ transform:perspective(1600px) rotateY(16deg)}
 -webkit-box-reflect:below 4px linear-gradient(transparent 55%,
 rgb(0 0 0/.12) 75%,rgb(0 0 0/.38))}
 }
-.st-turn {
-  display: grid;
-  gap: 2rem;
-  padding: 4rem 1.25rem;
-  border-block-start: 1px solid var(--line);
-}
-.st-turn .st-name {
-  font-size: clamp(1.35rem, 1.9vw, 1.9rem);
-  text-wrap: balance;
-}
-.st-run {
-  display: grid;
-  gap: 3rem;
-  perspective: 1600px;
-}
-.st-run .st-card {
-  aspect-ratio: 16/10;
-}
-@media (min-width: 64rem) {
-  .st-turn {
-    grid-template-columns: 1fr 2.2fr;
-    column-gap: 4rem;
-    padding-inline: 6vw;
-    align-items: start;
-  }
-  .st-turn.flip {
-    grid-template-columns: 2.2fr 1fr;
-  }
-  .st-turn.flip .st-say {
-    order: 2;
-  }
-  .st-say {
-    position: sticky;
-    inset-block-start: 30dvh;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .st-run .st-card {
-      animation: forward linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-  }
-}
-@keyframes forward {
-  from {
-    transform: perspective(1500px) rotateY(14deg) scale(0.9);
-  }
-  to {
-    transform: none;
-  }
-}
-/* below the first screen: 128px between sections, and the wordmark's
-dash as a hairline leading to each product's name */
-.st-what{padding:4rem 1.25rem;text-align:center;
-border-block-start:1px solid var(--line)}
-.st-big{font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.35;
-color:var(--ink);max-inline-size:30ch;margin:0 auto;text-wrap:balance;
-font-variant-numeric:normal}
-.st-say::before,.st-row li::before{content:"";display:block;
-inline-size:4rem;margin-block-end:1rem;
-border-block-start:2px solid color-mix(in srgb,var(--muted) 50%,
-var(--line))}
-.st-row{padding:4rem 1.25rem}
-.st-row ul{list-style:none;margin:0 auto;padding:0;display:grid;gap:1.5rem;
-max-inline-size:62rem}
-.st-row li{background:var(--raised);border-radius:16px;padding:2rem;
-display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
-.st-row .st-name{font-size:1.35rem;margin:0;flex:1}
-@media(min-width:48rem){.st-row ul{grid-template-columns:1fr 1fr}}
-.st-end{padding:4rem 1.25rem;display:flex;justify-content:center;
-border-block-start:1px solid var(--line)}
-.st-end .acts{margin:0;justify-content:center}
