@@ -1,0 +1,24 @@
+[
+ {
+  "id": "4zp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/client-profile.test.mjs",
+   "packages/host-prod/tests/client-profile.test.ts"
+  ],
+  "fix": "None needed",
+  "why": "a client's document reaches every service's seats"
+ },
+ {
+  "id": "4zq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/client-profile.test.mjs",
+   "packages/host-prod/tests/client-profile.test.ts"
+  ],
+  "fix": "None needed",
+  "why": "one profile per client, kept once, read by every service"
+ }
+]
