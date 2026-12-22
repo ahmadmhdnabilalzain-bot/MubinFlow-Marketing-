@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (latest: 4yx to 4zj).
+2. LEDGER.md, newest entries first (latest: 4yx to 4zk).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -30,8 +30,9 @@ Rule 4uw: push this file at least every 30 minutes while work runs.
 - 4zi, 4zj: people in our pictures look fake to the owner; his bar is a
   short video he sent. Cause: no code read the pool's picture guides, and
   our fixed words asked for "clean" pictures of an "AI character".
-  claude/w-real-people (worktree wt-real) mends it, compares Nano Banana
-  3 with Muse Image 2 (the owner picks) and makes one Muse film test. No
+  claude/w-real-people (worktree wt-real) mends it by the written steps (4zk):
+  cast, reference views, person on file, scenes on Nano Banana 3 only
+  (4pc), films on Muse Video 2 (4pa); one film test. No
   picture of a person is paid for elsewhere until it is joined.
 - w-blocks is joined (df525b674).
 - Joined since: w-site-frame, w-join-5, w-limits-3. A join left a name

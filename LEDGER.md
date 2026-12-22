@@ -4644,3 +4644,13 @@ The owner's words are in
   people". Rule: that is the bar for people in pictures and films. The
   judge compares a picture of a person with that bar, and one that
   looks made does not reach the client.
+- **4zk** (2026-12-22) Owner: "Muse2 is our default video generation
+  that's gonna be used with the FAL API. Also, there's a procedure always
+  how you generate pictures of people, like the models, and how you use
+  them later ... So there's a guide of using image prompting in general
+  and even video generations. It's not like you just write a prompt and
+  that's it." Confirms 4pa and 4pc (films on Muse Video 2, pictures on
+  Nano Banana 3). Rule: a person is made by steps in code: cast, plain
+  reference views accepted, kept on file, then scenes and films made from
+  them by the written guides. A scene of a person with no accepted person
+  on file is refused.

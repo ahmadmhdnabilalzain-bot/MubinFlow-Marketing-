@@ -807,5 +807,19 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zk",
+  "grade": "partial",
+  "unit": "w-real-people",
+  "plan": [
+   "Cast, reference views, person on file, scene, film: steps in code; a",
+   "scene without an accepted person is refused by a test."
+  ],
+  "files": [
+   "tools/lib/social-people.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-22"
  }
 ]

@@ -28816,6 +28816,33 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4zk",
+   "source": {
+    "ledger": "4zk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Muse2 is our default video generation that's gonna be ",
+    "used with the FAL API. Also, there's a procedure always ",
+    "how you generate pictures of people, like the models, and ",
+    "how you use them later ... So there's a guide of using ",
+    "image prompting in general and even video generations. ",
+    "It's not like you just write a prompt and that's it.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Cast, reference views, person on file, scene, film: steps ",
+    "in code; a scene without an accepted person is refused by ",
+    "a test."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

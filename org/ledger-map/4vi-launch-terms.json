@@ -996,5 +996,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "the owner's bar for people in pictures and films"
+ },
+ {
+  "id": "4zk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "a person is made by steps, then used in scenes and films"
  }
 ]
