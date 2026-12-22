@@ -82,7 +82,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 Empty segments: none.
 Left out of the pool on purpose:
-- a gate or hold of the checker, not guidance for making (18)
+- a gate or hold of the checker, not guidance for making (19)
 - selling prices: read by the engine, never by a maker (4)
 - service and pack scope: the map is built from it (4on, 4rw) (9)
 - the door's own registry: its documents are in the pool (5)
