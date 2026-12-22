@@ -20,15 +20,7 @@ export function hashOf(v: unknown): string {
   return createHash("sha256").update(JSON.stringify(norm(v))).digest("hex");
 }
 
-/** The exact build: every file's path and content. The client's
- * approval, the staging proof and the release all name it. */
-export function fingerprintOf(
-  files: readonly { path: string; bytes: Uint8Array }[],
-): string {
-  return hashOf(files.map((f) => [f.path,
-    createHash("sha256").update(f.bytes).digest("hex")]).sort(
-    ([a], [b]) => a! < b! ? -1 : 1));
-}
+export { fingerprintOf } from "./fingerprint.mjs";
 
 export function checkRelease(
   r: ReleaseRecord | undefined, classId: ClassId, planHash: string,

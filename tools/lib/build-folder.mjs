@@ -23,6 +23,16 @@ export function folderSha(dir) {
   return `sha256:${h.digest('hex')}`;
 }
 
+/** A built folder as the launch puts it up: every file, and the form's
+ * server settings that stand beside it. */
+export function builtSite(dir) {
+  const server = `${dir}.server.json`;
+  return { files: filesUnder(dir).map((f) => ({
+    path: f.split(path.sep).join('/'),
+    bytes: fs.readFileSync(path.join(dir, f)) })),
+  config: fs.existsSync(server) ? fs.readFileSync(server, 'utf8') : null };
+}
+
 /** The newest build record, its place among the order's builds and the
  * stamp that names it; null when the order has none. */
 export function buildRecordOf(order) {

@@ -24,7 +24,7 @@ export type LiveInput = { site: Site; tools: Tools; stamp: string;
   host: Pick<HostRef, "client" | "ref"> & { accountId: string };
   domain: string; registrar: string; inbox?: string | undefined;
   mailSending: boolean;
-  /** The client's approval of the build they were shown. */
+  /** The client's approval of the build and form settings. */
   approved?: { fingerprint: string; at: string } | undefined;
   /** How the build passed the flow's own gates. */
   gates: string;
@@ -41,11 +41,12 @@ type Made = { files: ReturnType<typeof forPages>; fingerprint: string;
 /** Everything that can be refused without a call. */
 function free(i: LiveInput, fingerprint: string, host: string | undefined):
   Refusal | null {
+  // asked first: a change after approval is the client's to approve
+  if (i.approved?.fingerprint !== fingerprint) return stop(
+    "release-missing", "the client has not approved this exact site and "
+    + "its contact form settings: ask them to approve it again", "client");
   if (i.state.staging?.fingerprint !== fingerprint) return stop(
     "staging-not-proved", "this build has not passed staging");
-  if (i.approved?.fingerprint !== fingerprint) return stop(
-    "release-missing", "the client has not approved this exact build",
-    "client");
   const f = i.state.failed;
   if (f && f.fingerprint === fingerprint && f.n >= 2
     && i.tools.now() - f.at < HOLD_MS) return stop("rolled-back",
@@ -129,7 +130,8 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
   const answer = await goLive(i.options, { host, files: m.files, backup,
     record, release: { classId: "publish-page-or-site-change",
       by: "client-owner", at: i.approved!.at,
-      planHash: fingerprintOf(m.files) },
+      planHash: fingerprintOf(m.files, i.site.config) },
+    config: i.site.config,
     preLaunch: evidenceOf(i.site.files, i.state.staging!, i.gates,
       i.site.config !== null) as PreLaunch,
     stagingProved: true, now: i.tools.now(),
@@ -183,9 +185,9 @@ async function record(i: LiveInput, m: Made, deployId: string) {
 }
 
 export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
-  const fingerprint = fingerprintOf(i.site.files);
+  const fingerprint = fingerprintOf(i.site.files, i.site.config);
   if (i.state.live?.fingerprint === fingerprint) {
-    // the same files under a later build number: done for that one too
+    // the same files and settings, a later build number: done for it too
     if (i.state.live.stamp !== i.stamp) {
       i.state.live = { ...i.state.live, stamp: i.stamp };
       i.save(i.state);

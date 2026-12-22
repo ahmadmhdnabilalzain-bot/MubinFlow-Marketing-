@@ -15,7 +15,8 @@ const html = (path: string, words: string) => `<!doctype html><html lang="${
   + `${words}${path.endsWith("contact/") ? '<form method="post" '
     + 'action="/api/forms/contact"></form>' : ""}</body></html>`;
 
-export function build(words = "First words"): Site {
+export function build(words = "First words",
+  product = "cakes"): Site {
   const files = ["", ...PAGES].map((p) => ({ path: `${p}index.html`,
     bytes: enc(html(p, words)) }));
   const map = PAGES.map((p) => `<url><loc>${ORIGIN}/${p}</loc></url>`)
@@ -28,7 +29,7 @@ export function build(words = "First words"): Site {
       business: { en: "Demo", ar: "Demo" }, languages: ["en", "ar"],
       action: "/api/forms/contact", phone: "off", message: "required",
       destination: "inbox" }, events: {},
-    values: { language: ["en", "ar"], product: ["cakes"] } }) };
+    values: { language: ["en", "ar"], product: [product] } }) };
 }
 
 export const STAGING_ENV = { MARKETING_SITE_STAGING_ACCOUNT_ID: "ours",
@@ -48,4 +49,5 @@ export function store() {
 }
 
 export const approvalOf = (site: Site) => ({
-  fingerprint: fingerprintOf(site.files), at: new Date().toISOString() });
+  fingerprint: fingerprintOf(site.files, site.config),
+  at: new Date().toISOString() });

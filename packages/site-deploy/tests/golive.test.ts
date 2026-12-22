@@ -16,12 +16,12 @@ const pass: PreLaunch = Object.fromEntries(PRE_LAUNCH.map((c) =>
 const files = [file("index.html", "<h1>Demo Bakery</h1>")];
 const release = (): ReleaseRecord => ({ classId:
   "publish-page-or-site-change", by: "client-owner", at: "t",
-planHash: fingerprintOf(files) });
+planHash: fingerprintOf(files, null) });
 const record = (over = {}) => ({ takenAt: "2026-12-12T20:30:00Z",
   hash: "h", fileCount: 0, limits: [], liveRef: "dpl_old",
   rehearsal: { state: "platform-rollback" as const }, ...over });
 const input = (over: Partial<GoLiveInput> = {}): GoLiveInput => ({
-  host: hostRef("vercel"), files, backup: { files: [], notes: [],
+  host: hostRef("vercel"), files, config: null, backup: { files: [], notes: [],
     limits: [], liveRef: "dpl_old" }, record: record(), release: release(),
   preLaunch: pass, stagingProved: true, now: NOW,
   smoke: { base: "https://demobakery.example", pages: ["/", "/contact"],
@@ -244,7 +244,7 @@ describe("a site with a contact form", () => {
   const form = [...files, file("contact.html",
     '<form action="/api/forms/contact" method="post">')];
   const withForm = input({ files: form, release: { ...release(), planHash:
-    fingerprintOf(form) } });
+    fingerprintOf(form, null) } });
   it("is not switched with no form server address", async () => {
     const { http, seen } = scripted();
     const r = await goLive(opts(http), withForm);

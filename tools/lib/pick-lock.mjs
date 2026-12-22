@@ -7,8 +7,12 @@
 // same checks and the same keep as the owner's pick (visual-flow-moves
 // `pick`), by the client; never before.
 import { signedWithSite } from './site-approval.mjs';
-import { buildOf, buildRecordOf, versionFaults } from './build-folder.mjs';
+import { buildOf, buildRecordOf, builtSite, versionFaults }
+  from './build-folder.mjs';
+import { fingerprintOf }
+  from '../../packages/site-deploy/src/fingerprint.mjs';
 import fs from 'node:fs';
+import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
 import { pickProblems } from './step-loop.mjs';
@@ -67,14 +71,17 @@ export function takeLockedPick(file, rec, now) {
   return { status: 'taken' };
 }
 
-/** The exact build the client approved: the launch puts up no other. */
+/** The exact build and form settings the client approved: the launch
+ * puts up no other. */
 function approvedBuild(order, file, { version, at }) {
   const build = buildOf(order, file);
   if (!build || versionFaults(order, version).length > 0) return {};
   // a build finished after the approval was never seen by the client
   const finished = buildRecordOf(order).rec.finished;
   if (Date.parse(finished) > Date.parse(at)) return {};
-  return { stamp: buildRecordOf(order).stamp, sha256: build.sha256 };
+  const site = builtSite(path.resolve(path.dirname(file), build.dir));
+  return { stamp: buildRecordOf(order).stamp,
+    fingerprint: fingerprintOf(site.files, site.config) };
 }
 
 /** The client's final approval and hand-over choice reach the order

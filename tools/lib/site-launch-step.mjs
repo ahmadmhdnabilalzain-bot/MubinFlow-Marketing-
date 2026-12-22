@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { buildRecordOf, folderSha } from './build-folder.mjs';
+import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
 import { BACK, LIVE, STAGING } from './site-launch-due.mjs';
 
@@ -28,11 +28,8 @@ async function siteOf(order, file, jobNumber) {
   const build = buildRecordOf(order);
   const dir = build && path.resolve(path.dirname(file), build.rec.buildDir);
   if (!dir || !fs.existsSync(dir)) return null;
-  const { readBuildFiles } = await pkg('build-folder.ts');
-  const server = `${dir}.server.json`;
-  return { dir, stamp: build.stamp, site: { job: jobNumber,
-    client: order.client, files: readBuildFiles(dir), config:
-      fs.existsSync(server) ? fs.readFileSync(server, 'utf8') : null } };
+  return { stamp: build.stamp, site: { job: jobNumber,
+    client: order.client, ...builtSite(dir) } };
 }
 
 // loaded when a form is bundled: the order port needs no bundler to tick
@@ -68,13 +65,11 @@ async function stage(ctx, at) {
   return { ok: true, note: `staging: ${r.staged.url}` };
 }
 
-/** The client's approval names the build folder as it stood then. */
-async function approvalOf(order, at) {
-  if (order.approved?.sha256 !== folderSha(at.dir)) return undefined;
-  const { fingerprintOf } = await pkg('release.ts');
-  return { fingerprint: fingerprintOf(at.site.files),
-    at: order.approved.at };
-}
+/** What the client approved, as recorded then. A record without the
+ * fingerprint covers no form settings, so it approves nothing. */
+const approvalOf = (order) => order.approved?.fingerprint
+  ? { fingerprint: order.approved.fingerprint, at: order.approved.at }
+  : undefined;
 
 const hostOf = (order) => ({ client: order.client,
   ref: order.hostAccess?.ref, accountId: order.hostAccess?.accountId });
@@ -105,7 +100,7 @@ async function live(ctx, at) {
     domain: order.hosting.domain, registrar: order.hosting.registrar,
     inbox: order.hosting.inbox ?? env.SITE_FORM_INBOX,
     mailSending: env[SENDING] === 'on',
-    approved: await approvalOf(order, at),
+    approved: approvalOf(order),
     gates: `${at.stamp} filed through the flow's gates`,
     state, save: (s) => keep(file, s.prepared ? s
       : { ...s, prepared: undefined }) });
