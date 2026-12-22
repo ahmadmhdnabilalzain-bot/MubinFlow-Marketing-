@@ -17,6 +17,8 @@ import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
 import { CARDS } from './card-deps.mjs';
+import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
+import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -149,6 +151,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
       await takeActs(c, id);
+      await watchLaunch({ file: files[id], deps: makers[LAUNCH],
+        jobNumber: jobNumberOf(files[id], id) });
       return waiting ? { step: 'pick-lock', until: waiting }
         : standing(readJson(files[id]));
     },
@@ -161,6 +165,10 @@ export function websiteOrderPort(client, files, flow, dry = false,
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);
+      if (LAUNCH_STEPS.includes(step)) {
+        return siteLaunchStep({ file: files[id], step, jobNumber,
+          deps: makers[LAUNCH] });
+      }
       if (isCardStep(readJson(files[id]), step)) {
         return runCardStep(step, { file: files[id], deps: makers[CARDS],
           jobNumber, flow });
