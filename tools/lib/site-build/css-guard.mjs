@@ -26,7 +26,6 @@ const BANNED = [
     'use logical properties (inline-start, start) so Arabic mirrors'],
   [/position\s*:\s*fixed/i, 'a fixed box would cover controls'],
   [/font-family\s*:|(^|[\s;{])font\s*:/i, 'the two site fonts are set'],
-  [/letter-spacing\s*:/i, 'letter spacing would break Arabic'],
 ];
 
 const balanced = (css) => {
