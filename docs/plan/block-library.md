@@ -23,24 +23,26 @@ captures of HorizonX's bento and footer collections, an Apple product
 page and an NVIDIA data-centre page. Tesla answered 403 and was not
 seen. Nothing was copied.
 
-| Kind of block | Offered by others | Ours now | Gap | Where we differ |
+Short names: HX = HorizonX (number = designs in their collection).
+
+| Kind | Others | Ours | Gap | Our difference |
 | --- | --- | --- | --- | --- |
-| Hero | HorizonX 21+ | stage, split, type, scenes | fewer | built from the order's own words |
-| Bento overview | HorizonX | `bento` | one design | lead size follows the words, any count |
-| Story on scroll | Apple | `story` | no video | no script; stacks cleanly without a picture |
-| 3D object | HorizonX scenes, Apple | `object` | no true model | still by default, nothing to download |
-| Data story | Apple numerals | `figures` | no charts | only numbers in the signed words |
-| Comparison | Apple columns | `compare` | one design | never names a rival |
-| Before and after | HorizonX | `switch` | lists only | keyboard radios, no script |
-| Process | NVIDIA, HorizonX | `timeline` | one design | real order only |
-| Customer proof | HorizonX | `proof` | no logo wall | only with filed, consented quotes |
-| Pricing | HorizonX | `pricing` | no billing toggle | only with a filed AED list |
-| Footer | HorizonX 4, NVIDIA | plain, `index` | two | every page listed, name set large |
+| Hero | HX 33 | 3 types, scenes | fewer | the order's words |
+| Bento | HX 17 | `bento` | 1 design | any count of parts |
+| Scroll story | Apple | `story` | no video | no script |
+| 3D object | HX, Apple | `object` | no model | nothing to load |
+| Data story | Apple | `figures` | no charts | signed numbers only |
+| Comparison | Apple | `compare` | 1 design | never names a rival |
+| Before, after | HX | `switch` | lists only | keyboard, no script |
+| Process | NVIDIA, HX | `timeline` | 1 design | real order only |
+| Proof | HX | `proof` | no logo wall | filed consent only |
+| Pricing | HX | `pricing` | no toggle | filed AED list only |
+| Footer | HX 4, NVIDIA | plain, `index` | fewer | name set large |
 | Card rows, news | NVIDIA | none | open | |
-| Contact, sign-in, newsletter | HorizonX | contact page only | open | |
-| Gallery, logo wall, team | HorizonX, NVIDIA | none | open | |
-| Templates by trade | HorizonX 34+ | page plans | open | |
-| Dashboards, app screens | HorizonX | app platforms | not a site block | |
+| Forms, sign-in | HX | contact page | open | |
+| Gallery, team | HX, NVIDIA | none | open | |
+| Templates by trade | HX 62 | page plans | open | |
+| Dashboards | HX 68 | app platforms | not a block | |
 
 All of ours: English and Arabic mirrored from one layout, the client's
 own colours and a corner radius drawn from them, and CSS only for the
