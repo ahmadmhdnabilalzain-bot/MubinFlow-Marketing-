@@ -9,14 +9,17 @@ import { APP_PENDING, withPendingMark }
   from './lib/site-build/pages/needs.mjs';
 
 const NAME = 'MubinFlow - Insurance Brokers';
-const KEPT = '<span class="nm">MubinFlow - Insurance</span> Brokers';
+const held = (words) => '<span class="nm" dir="ltr"><span>MubinFlow -'
+  + `</span> <span>${words}</span></span>`;
+const KEPT = held('Insurance Brokers');
 
-// one line where it fits; a break never leaves the dash at a line's edge
-test('a title may break only after the first sector word', () => {
+// one box that moves whole; its two parts break only at the dash
+test('a name is held as the brand with its dash, then its words', () => {
   assert.equal(nameLines(NAME), `<span dir="ltr">${KEPT}</span>`);
-  assert.equal(nameLines('MubinFlow - Marketing'), '<span dir="ltr">'
-    + '<span class="nm">MubinFlow - Marketing</span></span>');
+  assert.equal(nameLines('MubinFlow - Marketing'),
+    `<span dir="ltr">${held('Marketing')}</span>`);
   assert.equal(nameLines('MubinFlow'), 'MubinFlow');
+  assert.match(keepNames('<p>أ - ب</p>', ['أ - ب']), /class="nm"><span>/);
 });
 
 test('a question is left whole: its summary is a flex row', () => {
@@ -24,7 +27,7 @@ test('a question is left whole: its summary is a flex row', () => {
   assert.equal(keepNames(html, [NAME]), html);
 });
 
-test('running text keeps the dash with the brand; tags stay', () => {
+test('running text holds the whole name; tags stay', () => {
   const html = `<title>${NAME}</title><img alt="${NAME}">`
     + `<a>Book a ${NAME} demo</a><select><option>${NAME}</option></select>`;
   const out = keepNames(html, [NAME]);

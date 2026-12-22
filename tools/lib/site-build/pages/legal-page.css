@@ -1,21 +1,36 @@
-/* Reading type: one column, generous leading, contents beside it. */
-.legal{padding-block:3rem 6rem}
-.legal .wrap{width:auto;margin-inline:var(--edge)}
-.legal .words{max-inline-size:40rem}
-.legal h1{font-size:clamp(2.25rem,4.4vw,3.75rem);margin-block-end:1.5rem}
-.legal h2{font-size:1.5rem;margin:3rem 0 1rem;scroll-margin-block-start:2rem}
-html[lang=ar] .legal h2{font-size:1.6rem}
-.legal p,.legal li{color:var(--ink);font-size:1.125rem;line-height:1.75}
-html[lang=ar] .legal :is(p,li){font-size:1.25rem;line-height:1.9}
-.toc ol{margin:0 0 2rem;padding:0;list-style:none;
+/* A reading page: one column of about 68 characters, its contents beside
+   it on a wide screen. No class a design system styles, and widths given
+   here so none of its general rules can squeeze the text. */
+.legal{padding-block:4rem 6rem}
+.legal .lg{inline-size:auto;max-inline-size:none;margin-inline:var(--edge)}
+.legal .lg-text{max-inline-size:68ch;font-size:1.0625rem;min-inline-size:0;
+margin:0}
+.legal h1{font-size:clamp(2.25rem,4.4vw,3.5rem);line-height:1.1;
+margin:0 0 1.25rem;max-inline-size:none;color:var(--ink)}
+.legal .lg-lead p{color:var(--muted)}
+.legal h2{font-size:1.4rem;line-height:1.35;margin:3rem 0 .75rem;
+max-inline-size:none;scroll-margin-block-start:2rem;color:var(--ink)}
+.legal .lg-text :is(p,li){color:var(--body);font-size:1.0625rem;
+line-height:1.75;max-inline-size:none;margin:0 0 1rem}
+.legal .lg-text ul{margin:0 0 1rem;padding-inline-start:1.25rem}
+.legal .lg-text li{margin-block-end:.5rem}
+.legal .lg-text li::marker{color:var(--muted)}
+html[lang=ar] .legal .lg-text{font-size:1.1875rem}
+html[lang=ar] .legal h1{line-height:1.5}
+html[lang=ar] .legal h2{font-size:1.5rem;line-height:1.6}
+html[lang=ar] .legal .lg-text :is(p,li){font-size:1.1875rem;line-height:2}
+.legal .toc ol{margin:0 0 2rem;padding:.5rem 0;list-style:none;
 border-block:1px solid var(--line)}
-.toc a{display:flex;align-items:center;min-height:44px;
-text-decoration:none;color:var(--muted)}
-.toc a:hover{color:var(--ink);text-decoration:underline}
+.legal .toc a{display:flex;align-items:center;min-block-size:44px;
+text-decoration:none;color:var(--muted);line-height:1.4}
+.legal .toc a:hover{color:var(--ink);text-decoration:underline}
 @media(min-width:64rem){
-.legal .wrap:has(.toc){display:grid;column-gap:6vw;
-grid-template-columns:14rem minmax(0,40rem);justify-content:start}
-.toc{grid-column:1;grid-row:1/span 2;position:sticky;inset-block-start:2rem;
-align-self:start;padding-block-start:1rem}
-.legal .wrap:has(.toc) .words{grid-column:2}
+.legal .lg:has(.toc){display:grid;column-gap:clamp(3rem,7vw,8rem);
+grid-template-columns:15rem minmax(0,44rem);justify-content:center}
+.legal .lg:not(:has(.toc)){display:grid;justify-content:center;
+grid-template-columns:minmax(0,44rem)}
+.legal .toc{grid-column:1;grid-row:1/span 2;position:sticky;
+inset-block-start:2rem;align-self:start;margin-block-start:.5rem}
+.legal .toc ol{border-block-start:0;border-block-end:0;padding:0 0 0 0}
+.legal .lg:has(.toc) .lg-text{grid-column:2}
 }

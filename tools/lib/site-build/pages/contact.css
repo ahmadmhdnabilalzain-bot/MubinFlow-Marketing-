@@ -10,6 +10,10 @@ background:var(--bg);border:1px solid #7b8494;border-radius:8px;
 padding:.75rem .9rem;min-block-size:48px;inline-size:100%}
 .ct-form textarea{resize:vertical}
 .ct-form [aria-invalid=true]{border:2px solid #ff9a8a}
+.ct-form .ct-err,.sec .ct-form .ct-err{color:#ff9a8a;font-size:1rem;
+line-height:1.6;margin:0;max-inline-size:none}
+.ct-consent a{color:var(--ink);text-decoration:underline;white-space:nowrap;
+text-underline-offset:.25em}
 .ct-kind{display:grid;gap:.5rem}
 .ct-list{position:relative;display:block}
 .ct-form select{appearance:none;padding-inline-end:2.25rem}

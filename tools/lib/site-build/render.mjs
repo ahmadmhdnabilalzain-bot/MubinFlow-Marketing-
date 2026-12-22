@@ -78,7 +78,7 @@ function langLink(page, lang, ctx) {
 
 /** The wordmark is above the fold at every width (a hero screen is not,
  * once a phone stacks it under the words), so it is fetched first. */
-function header(page, lang, ctx) {
+export function header(page, lang, ctx) {
   const u = ctx.words[lang];
   const own = ctx.first?.menu?.map((m) => `<a href="${
     esc(linkOf(m.to.split('#')[0] || '/', lang, ctx) ?? '')}${
@@ -100,7 +100,7 @@ function header(page, lang, ctx) {
     + `aria-label="${esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
 }
 
-function footer(page, lang, ctx) {
+export function footer(page, lang, ctx) {
   const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
   // the wordmark is the way home; the menu names the other pages
   // an English-only page is named as such (its Arabic title says so)

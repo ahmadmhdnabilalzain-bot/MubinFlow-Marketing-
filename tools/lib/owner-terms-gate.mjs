@@ -7,6 +7,8 @@
 // (the brand name).
 // The seat runs it on every reply it drafts (tools/claude-seat.mjs).
 
+import { unheld } from './site-build/names.mjs';
+
 // A pattern written as alternatives, one per string.
 const alt = (parts, flags = 'i') => new RegExp(parts.join('|'), flags);
 
@@ -192,7 +194,8 @@ export class OwnerTermsRefusal extends Error {
 
 /** The visible words of a page: tags, scripts and styles removed. */
 // a title set on two lines after the name's dash is still one name
-export const visibleText = (html) => String(html)
+// (a product name held in two boxes is one name)
+export const visibleText = (html) => unheld(html)
   .replace(/&nbsp;-<br\s*\/?>(?=\s*(?:<bdi>)?[\p{L}])/gu, ' - ')
   .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
   .replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g, ' ');
