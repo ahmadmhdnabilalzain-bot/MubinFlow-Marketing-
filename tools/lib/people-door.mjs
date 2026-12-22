@@ -4,10 +4,11 @@
 // (4zi) and kept with its prompt. Finals are 2K; drafts stay small.
 import fs from 'node:fs';
 import path from 'node:path';
-import { changeTask, FACELESS, momentTask, writeTask } from
+import { changeTask, FACELESS, momentTask, unbanned, writeTask } from
   './people-brief.mjs';
-import { ACCEPT_VIEW, bibleOf, bibleText, filePerson, personOnFile,
+import { acceptView, bibleOf, bibleText, filePerson, personOnFile,
   requirePerson, ROLES, VIEWS, viewPrompt } from './people-cast.mjs';
+import { adultsOnly } from './people-age.mjs';
 import { judgePeople } from './people-judge.mjs';
 import { keepTake, shootJudged } from './people-shoot.mjs';
 
@@ -18,7 +19,13 @@ export const SIZES = { draft: '1K', final: '2K' };
 export const MODELS = {
   nano_banana_3: { make: 'google/nano-banana-3',
     edit: 'google/nano-banana-3/edit',
-    body: (size) => ({ resolution: size }) },
+    body: (size) => ({ resolution: size, num_images: 1 }) },
+  flux_3_1: { make: 'blackforestlabs/flux-3.1/text-to-image',
+    edit: 'blackforestlabs/flux-3.1/edit-image',
+    body: (size) => ({ resolution: size.toLowerCase() }) },
+  // one size only, about 2.4 megapixels
+  muse_image_2: { make: 'meta/muse-image-2', edit: 'meta/muse-image-2/edit',
+    body: () => ({ num_images: 1 }) },
 };
 
 /** One render on fal of an endpoint, metered under the job. */
@@ -37,7 +44,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   if (badUp) throw new Error(`reference refused: ${badUp.message}`);
   const maker = MODELS[model];
   const op = m.planFalEndpoint(ups.length ? maker.edit : maker.make, {
-    prompt, aspect_ratio: ratio, ...maker.body(size), num_images: 1,
+    prompt, aspect_ratio: ratio, ...maker.body(size),
     output_format: 'png' }, { check, uploads: ups,
     facts: { inputPictures: ups.length } });
   if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
@@ -79,7 +86,12 @@ async function takeOf(o, { task, uploads, people = true, role = ROLES }) {
     people, model, edit: uploads.length > 0, planCheck: d.planCheck },
   seatOf(job, d),
   { config: d.config, render: async ({ plan, stage, planId }) => {
-    const prompt = role && uploads.length ? `${role}${plan}` : plan;
+    const words = unbanned(plan);
+    // Meta tags references @Image1; the others count them in words
+    const tagged = model === 'muse_image_2' && role
+      ? role.replace('Image 1', '@Image1').replace('image 2', '@Image2')
+      : role;
+    const prompt = tagged && uploads.length ? `${tagged}${words}` : words;
     sent = { prompt, size: SIZES[stage], model, planId };
     const got = await renderPeople({ model, size: SIZES[stage], prompt,
       ratio, uploads, step: `social-people-${stage}`,
@@ -104,11 +116,12 @@ async function judgeOf(o, bytes, more = {}) {
 /** One believed scene with the accepted person, or an error: never
  * one that looks made, never a person who is not on file. */
 export function peopleShot(o, { prompt, uploads = [], character }) {
+  adultsOnly(prompt);
   const person = requirePerson(o.dir, character ?? o.character);
   const refs = [...person.refs, ...uploads.filter((u) =>
     u.label !== 'character-sheet')];
   const task = writeTask(`${prompt}\n\nThe main person, unchanged: ${
-    bibleText(person.bible)}`, prompt);
+    bibleText(person.bible)}`, prompt, o.model);
   const take = (more) => takeOf(o, { task, uploads: refs, ...more });
   return shootJudged({
     first: () => take({}),
@@ -121,15 +134,28 @@ export function peopleShot(o, { prompt, uploads = [], character }) {
       && keepTake(o.dir, t, verdict, turn) });
 }
 
+/** One take of a scene with the accepted person, judged and kept: the
+ * blind side-by-side of the models uses it. */
+export async function oneTake(o, { prompt, character, label = 'one' }) {
+  adultsOnly(prompt);
+  const person = requirePerson(o.dir, character);
+  const task = writeTask(`${prompt}\n\nThe main person, unchanged: ${
+    bibleText(person.bible)}`, prompt, o.model);
+  const t = await takeOf(o, { task, uploads: person.refs });
+  const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0] });
+  return { ...t, verdict, record: o.dir
+    && keepTake(o.dir, t, verdict, label) };
+}
+
 /** One plain reference view, taken again in the judge's words until it
  * is accepted (three takes), edited from the views before it. */
-async function viewOf(o, bible, view, before) {
-  let task = `Write the full prompt of one plain reference photograph. `
-    + `Answer with the prompt only.\n\n${viewPrompt(bible, view)}`;
+async function viewOf(o, bible, view, before, scene) {
+  let task = `Write the full prompt of one casting picture. Answer with the `
+    + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
   for (let n = 0; n < 3; n += 1) {
     const t = await takeOf({ ...o, ratio: view.ratio }, { task,
       uploads: before, role: 'The same person as image 1, unchanged: ' });
-    const verdict = await judgeOf(o, t.bytes, { question: ACCEPT_VIEW });
+    const verdict = await judgeOf(o, t.bytes, { question: acceptView(bible) });
     if (o.dir) keepTake(o.dir, t, verdict, `cast-${view.id}-${n}`);
     if (verdict.believed) return { ...t, id: view.id, verdict };
     task = changeTask(task, t.prompt, verdict.change);
@@ -140,13 +166,14 @@ async function viewOf(o, bible, view, before) {
 /** Steps 1 to 3: cast, make and accept, keep with the order. A person
  * already on file is reused as they are. */
 export async function personOf(o, character, scene = '') {
+  adultsOnly(scene);
   const had = personOnFile(o.dir, character.id);
   if (had) return had;
   const bible = bibleOf(character, scene);
   const views = [];
   for (const view of VIEWS) {
     views.push(await viewOf(o, bible, view, views.slice(0, 1).map((v) => ({
-      label: 'person-face', bytes: v.bytes }))));
+      label: 'person-face', bytes: v.bytes })), scene));
   }
   return filePerson(o.dir, character.id, bible, views);
 }

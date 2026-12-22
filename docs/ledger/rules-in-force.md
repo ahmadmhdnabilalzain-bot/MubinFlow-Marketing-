@@ -1976,3 +1976,20 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   research of the buyer and the market before writing; the work shows the client
   is stronger, in a way that catches that buyer, and is never a list of
   features.
+- 4zf: this is the positioning of MubinFlow for every service we do for it: a
+  complete system built for one sector from its real needs, never modules; one
+  system in place of several; less paperwork, less manual work, more done by
+  itself. "As much as possible" stands: no work is said to vanish. The other
+  brands are never named in public work.
+- 4zg: a sector product is sold to a company as its system, by a demo; MubinFlow
+  - Marketing is not sold that way: a company of any sector uses it directly.
+  Its buyer is the company that would otherwise need a full marketing team; its
+  difference is one marketing manager with our app in place of that team.
+- 4zh: a client's comment does three jobs, by code: it mends the piece, it is
+  kept as that client's standing wish for all later work, and where the app
+  itself was at fault it is filed as a lesson that ends in a check for every
+  client. The client picks the direction of a campaign from a few ideas in plain
+  words before anything is designed, once an order.
+- 4zi: the seat that writes a picture or film prompt is handed the photography
+  and realism knowledge of the packs, by code; a picture whose people look
+  generated is refused before the client sees it.

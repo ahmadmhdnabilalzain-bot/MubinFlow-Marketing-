@@ -112,6 +112,6 @@ test('every prompting guide is read or listed with a reason', () => {
       .map((f) => `${d}/${f}`));
   assert.ok(all.length > 100, 'the guides are on disk');
   assert.deepEqual(unreadGuides(all), []);
-  assert.deepEqual(unreadGuides(['skills/x/new-prompt-guide.md']),
-    ['skills/x/new-prompt-guide.md']);
+  const planted = 'skills/media-generation/new-prompt-guide.md';
+  assert.deepEqual(unreadGuides([planted]), [planted]);
 });

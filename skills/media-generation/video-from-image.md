@@ -32,8 +32,8 @@ pushes in very slightly. Everything else stays still."
 
 - One subject motion and one camera move at most: a single type of
   camera movement per shot, and slow, gentle, continuous movement.
-- Do not state timings inside the prompt: precise timing is
-  unstable.
+- Time ranges and timed shots are allowed on Muse Video 2 (Meta's
+  guide, 2026-12-22); treat them as guidance, not exact cuts.
 - Exclusions: neither film model is assumed to have an exclusion
   field; put constraint wording inside the prompt: "keep it
   subtitle-free", "do not generate a logo", "do not generate a
@@ -53,8 +53,12 @@ Use a last frame when the piece must end on a given picture.
   [judgment]
 - The prompt describes the move between them, not either frame.
 - A last frame never contains words; the renderer adds them.
-- Only Happy Wan takes a last frame; Muse Video 2.0 has no start or
-  end frame (`generation-specialist`, `frameworks/model-facts.md`).
+- Muse Video 2 starts on the given picture in image-to-video, and
+  takes opening, closing and middle keyframes by name in
+  reference-to-video (read 2026-12-22:
+  https://fal.ai/models/meta/muse-video-2/image-to-video;
+  https://dev.meta.ai/docs/skills/muse-video-2-guide).
+  Name no unwanted thing to it: say what is in the picture.
 
 ## Loops
 

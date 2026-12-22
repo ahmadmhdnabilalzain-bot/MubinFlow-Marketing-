@@ -37,12 +37,13 @@ style, length, exclusions; then reorder to the chosen model's guide.
    track, fixed shot.
 5. Feeling as visible detail: turn "nervous" into glances at a
    watch, tapping fingers, quick breathing.
-6. No timings inside the prompt: precise timing is unstable. Length
-   goes in the field.
+6. Length goes in the field. On Muse Video 2 timed shots are allowed
+   as guidance (Meta's guide, read 2026-12-22).
 7. Exclusions: put constraint wording inside the prompt (subtitle-free,
    no logo, no watermark); name no unwanted object more than once.
    [judgment]
-8. Audio is a separate decision: set the audio flag
+8. Audio is a separate decision: Muse Video 2 has no audio field, so
+   say the sound in words (fal page, 2026-12-22); else set the flag
    explicitly; the usual setting is off, with voice and music made
    separately (sound-and-music.md).
 9. Speech inside a clip is not used for client words
@@ -115,5 +116,7 @@ the reviewer reads
   clips (video-from-image.md sets the count).
 - Never borrow an uncallable model's field names; the one-moment habit
   is the only thing that carries over.
-- Never put quoted speech in a text-to-video request: quotation marks
-  can make the model draw the quoted words.
+- On Muse Video 2 put each spoken line in quotes with the speaker
+  named, once (Meta's guide, read 2026-12-22:
+  https://dev.meta.ai/docs/skills/muse-video-2-guide).
+  On other models quoted words may be drawn: check the frames.

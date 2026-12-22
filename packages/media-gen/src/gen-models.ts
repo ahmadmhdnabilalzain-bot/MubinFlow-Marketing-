@@ -22,6 +22,6 @@ export function genModelOf(k: GenKind, name: string): string | undefined {
 export function whyNotAllowed(k: GenKind, name: string): string | null {
   if (genModelOf(k, name)) return null;
   return `"${name}" is not an allowed ${k} model: only ${
-    genModelIds(k).join(" and ")} (LEDGER ${k === "picture" ? "4pc"
+    genModelIds(k).join(" and ")} (LEDGER ${k === "picture" ? "4zm"
     : "4pa"})`;
 }

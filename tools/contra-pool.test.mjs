@@ -97,7 +97,7 @@ test('4ry: the silence check sees the old and the bare rule', () => {
     + 'never for a regulated client.'), []);
 });
 
-test('4pc 4ud 4sg: no picture model but Nano Banana 3 is a route', () => {
+test('4zm 4ud 4sg: no picture model off the allow-list is a route', () => {
   assert.deepEqual(found(pictureRouteFaults, SKILLS), []);
   for (const f of Object.keys(PIC_KEPT)) assert.ok(read(f).length > 0);
   assert.equal(fs.existsSync(path.join(ROOT, 'skills/higgsfield')), false);

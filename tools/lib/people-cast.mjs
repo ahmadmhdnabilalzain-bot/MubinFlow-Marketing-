@@ -7,17 +7,15 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { castAge } from './people-age.mjs';
 
 const pick = (list, byte) => list[byte % list.length];
 const FACE = ['oval face, heavy eyebrows that do not quite match',
   'round face, a slightly crooked nose', 'long face, deep-set eyes',
   'square jaw, wide-set eyes, thin upper lip'];
-const SKIN = ['warm olive skin, faint old acne marks', 'light brown skin, '
-  + 'shine on the forehead and nose', 'deep brown skin, dry patches by the '
-  + 'mouth', 'fair skin that flushes, a few freckles'];
-const SIGNATURE = ['a small mole on the right cheek', 'tired shadows under '
-  + 'the eyes', 'a thin old scar through one eyebrow', 'smudged reading '
-  + 'glasses'];
+const SKIN = ['warm olive', 'light brown', 'deep brown', 'fair'];
+const SIGNATURE = ['a small mole on the right cheek', 'one dimple',
+  'a thin old scar through one eyebrow', 'thin reading glasses'];
 
 /** The bible of one invented person, the same for the same order. */
 export function bibleOf(character, scene = '') {
@@ -26,29 +24,36 @@ export function bibleOf(character, scene = '') {
     .test(scene);
   const man = character.dress === 'kandura' || /\b(man|he|his)\b/i
     .test(scene);
-  return { who: woman ? 'woman' : man ? 'man' : pick(['woman', 'man'], h[0]),
+  const age = castAge(character, scene) ?? pick([29, 34, 38], h[4]);
+  const who = woman ? 'woman' : man ? 'man' : pick(['woman', 'man'], h[0]);
+  return { age, who,
     face: pick(FACE, h[1]), skin: pick(SKIN, h[2]),
     signature: pick(SIGNATURE, h[3]), sheet: character.sheet };
 }
 
-export const bibleText = (b) => `An adult ${b.who}. face: ${b.face}; skin: `
-  + `${b.skin}; signature: ${b.signature}. ${b.sheet}`;
+export const bibleText = (b) => `An adult ${b.who} aged ${b.age}, who `
+  + `reads as that age and no older. face: ${b.face}; skin: ${b.skin}; `
+  + ` signature: ${b.signature}. ${b.sheet}`;
 
-const PLAIN = 'Plain white wall, flat daylight from a window, arms '
-  + 'relaxed, a neutral face, no retouching: pores, uneven tone, stray '
-  + 'hairs, creased cloth. A passport-plain reference photograph of an '
-  + 'invented adult, nobody known. No lettering.';
+// The master is shot in the location's own light, mid-action, never on
+// a grey sheet: a reference lit unlike the scene looks pasted on.
+const MASTER = 'Shot in the light of the place described below, caught '
+  + 'mid-action: skin as this age and light show it, stray hairs, creased '
+  + 'cloth, one catchlight in each eye. 35 mm motion picture stock, gentle '
+  + 'grain. An invented adult, nobody known. Every object plain and '
+  + 'unmarked.';
 
-/** The views made, in order; the second is edited from the first. */
+/** The views made, in order; each one hop from the first. */
 export const VIEWS = [
-  { id: 'face', ratio: '1:1', words: 'Head and shoulders, facing the '
-    + 'camera, 85 mm lens.' },
-  { id: 'full', ratio: '2:3', words: 'The same person standing, full '
-    + 'length from hair to shoes, three-quarter view, 50 mm lens.' },
+  { id: 'face', ratio: '4:5', words: 'A close head-and-shoulders still from '
+    + 'a live-action feature film, 85 mm lens at T2.8, eye height.' },
+  { id: 'full', ratio: '2:3', words: 'The same person standing in the same '
+    + 'light, full length from hair to shoes, three-quarter view, 50 mm '
+    + 'lens.' },
 ];
 
-export const viewPrompt = (bible, view) => `${view.words} ${
-  bibleText(bible)} ${PLAIN}`;
+export const viewPrompt = (bible, view, place = '') => `${view.words} ${
+  bibleText(bible)} ${MASTER}${place ? ` The place: ${place}` : ''}`;
 
 /** The roles the references are given in a scene. */
 export const ROLES = 'Image 1 is the main person\'s face and image 2 the '
@@ -56,11 +61,18 @@ export const ROLES = 'Image 1 is the main person\'s face and image 2 the '
   + 'build from them. The light, pose, expression, the clothes\' creases '
   + 'and the place come from this description, never from the references: ';
 
-export const ACCEPT_VIEW = 'This is one plain reference photograph of a '
-  + 'person, on purpose flat and still: do not mark it down for that. Would '
-  + 'a photographer believe it is a real photograph of a real person? Look '
-  + 'at skin, eyes, teeth, hair edge, ears and hands. Answer one JSON '
-  + 'object: {"believed":true|false,"tells":[{"where","tell"}],"change":""}.';
+export const ACCEPT_VIEW = 'This is a casting picture of one person, to be '
+  + 'the reference for later pictures. Would a viewer of it on a screen take '
+  + 'it for a photograph of a real person? Look at skin, eyes, teeth, hair '
+  + 'edge, ears and hands. List every fine tell, but answer no only for one '
+  + 'that viewer would notice. Answer one JSON object: '
+  + '{"believed":true|false,"tells":[{"where","tell"}],"change":""}.';
+
+/** The casting question, with the age the views must read as. */
+export const acceptView = (bible) => `${ACCEPT_VIEW} The person is meant `
+  + `to be ${bible.age}: if they read more than about five years older or `
+  + 'younger, answer no and say so in "change". Whatever the age asked, '
+  + 'answer no for any face that could read as under 18.';
 
 const castDir = (dir, id) => path.join(dir, 'cast', id);
 

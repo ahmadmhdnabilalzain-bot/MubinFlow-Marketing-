@@ -14,8 +14,8 @@ import { config, fakeModel, fakeRender, job } from
 const FILES = ['docs/standards/ui-bans.md', 'docs/standards/ui-bans-2.md',
   'docs/standards/ui-bans-3.md'];
 const gate = { ...openGate(), requiredGuidelines: FILES };
-const media = () => job({ kind: 'picture', madeBy: 'gateway',
-  premakeConfig: gate });
+const media = (o) => job({ kind: 'picture', madeBy: 'gateway',
+  premakeConfig: gate, ...o });
 
 test('the gate names three guideline files and the loop reads them', () => {
   const g = guidelinesOf(gate);

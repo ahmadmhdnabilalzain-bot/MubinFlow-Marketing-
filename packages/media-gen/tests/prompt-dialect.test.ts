@@ -36,7 +36,7 @@ describe("film dialects write sheet B", () => {
       expect(r.prompt).toContain("Shot 1 [0-4 s] Medium shot.");
       expect(r.prompt).toContain("Shot 2 [4-10 s] Close-up shot.");
       // Meta's guide: say what is in the picture, never a ban list
-      expect(r.prompt).toContain("Skin keeps its pores");
+      expect(r.prompt).toContain("Skin looks as the age");
       expect(r.prompt).not.toContain(REALISM);
       expect(r.prompt).not.toContain(NO_WORDS);
       expect(r.fields).toMatchObject({ mode: "generate", duration: 10,

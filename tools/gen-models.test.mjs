@@ -13,14 +13,15 @@ import {
 
 const list = () => JSON.parse(fs.readFileSync('org/gen-models.json'));
 
-test('4pa, 4pc: the allow-list is exactly the three models', () => {
+test('4pa, 4pc: the allow-list is exactly the five models', () => {
   assert.deepEqual(listProblems(list()), []);
   const bad = list();
   bad.video.push({ id: 'kling_3', ledger: '4pa', names: ['kling_3'] });
   assert.match(listProblems(bad).join(), /must be exactly happy_wan/);
   const pic = list();
   pic.picture[0].id = 'gpt_image';
-  assert.match(listProblems(pic).join(), /exactly nano_banana_3/);
+  assert.match(listProblems(pic).join(),
+    /exactly flux_3_1,muse_image_2,nano_banana_3/);
 });
 
 test('4pa, 4pc: each model has its provider and an endpoint per function',
@@ -28,7 +29,7 @@ test('4pa, 4pc: each model has its provider and an endpoint per function',
     const l = list();
     for (const m of [...l.picture, ...l.video]) {
       assert.equal(m.provider, 'fal');
-      assert.ok(m.functions.length >= 5, m.id);
+      assert.ok(m.functions.length >= 2, m.id);
     }
     const none = list();
     none.video[0].provider = 'someone';

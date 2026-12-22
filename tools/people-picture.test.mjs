@@ -7,7 +7,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BRIEF, kindOfPicture, writeTask } from './lib/people-brief.mjs';
+import { BRIEF, kindOfPicture, unbanned, writeTask } from
+  './lib/people-brief.mjs';
 import { cropsOf, judgePeople } from './lib/people-judge.mjs';
 import { shootJudged } from './lib/people-shoot.mjs';
 import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
@@ -15,7 +16,9 @@ import { characterOf, makePeopleSet, peoplePrompt, sceneFaults } from
 import { openGate } from './lib/pre-make.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
-import { personOnFile } from './lib/people-cast.mjs';
+import { adultsOnly, agesIn, castAge } from './lib/people-age.mjs';
+import { acceptView, bibleOf, bibleText, personOnFile } from
+  './lib/people-cast.mjs';
 
 const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
   .character;
@@ -29,8 +32,19 @@ test('the words are a photographer\'s, the safety rules stay', () => {
     /real person/);
   assert.match(BRIEF, /light source/);
   assert.match(writeTask('A desk'), /well-shot film/);
-  assert.match(writeTask('A desk'), /pores, fine lines/);
+  assert.match(writeTask('A desk'), /the age must/);
   assert.equal(kindOfPicture('talking to the camera'), 'phone');
+});
+
+test('each maker is written in its own dialect', () => {
+  assert.match(writeTask('A desk', 'A desk', 'muse_image_2'),
+    /do not list skin details/);
+  assert.doesNotMatch(writeTask('A desk', 'A desk', 'nano_banana_3'),
+    /For this model/);
+});
+
+test('gloss words never reach the maker', () => {
+  assert.equal(unbanned('A stunning, flawless 8K face.').trim(), 'A, face.');
 });
 
 test('every frame follows an accepted person, never a scene', async () => {
@@ -111,6 +125,41 @@ test('a scene of a person with nobody accepted on file is refused',
       /was not accepted/);
     assert.equal(personOnFile(dir), null);
     fs.rmSync(dir, { recursive: true });
+  });
+
+test('the age asked for is cast and judged on the reference views', () => {
+  const bible = bibleOf(who, 'a woman in her early forties');
+  assert.equal(bible.age, 42);
+  assert.match(bibleText(bible), /aged 42, who reads as that age/);
+  assert.match(acceptView(bible), /meant to be 42/);
+});
+
+test('the age is a field or a real age phrase, never any number', () => {
+  assert.equal(castAge({ age: 44 }, 'a man of 12 policies'), 44);
+  assert.equal(castAge({}, 'she keeps a list of 12 policies, desk 30'), null);
+  assert.equal(agesIn('a woman of 41, seated')[0], 41);
+  assert.equal(agesIn('aged 52; a man 33 years old')[0], 52);
+  assert.equal(agesIn('in his late thirties')[0], 38);
+});
+
+test('under age is refused in words or numbers, before any call',
+  async () => {
+    for (const s of ['a child at a desk', 'two teenagers', 'a 15-year-old',
+      'a boy aged 9', 'a man of 19, smiling', 'in her early teens']) {
+      assert.throws(() => adultsOnly(s), /adults only/, s);
+    }
+    for (const age of [17, 20, 30.5, '40']) {
+      assert.throws(() => castAge({ age }), /refused/, String(age));
+    }
+    assert.match(acceptView({ age: 30 }), /could read as under 18/);
+    const sizes = [];
+    const door = testDoor(fs.mkdtempSync(path.join(os.tmpdir(), 'pp-')),
+      sizes);
+    await assert.rejects(door.person({ ...who, age: 17 }), /refused/);
+    await assert.rejects(door.person(who, 'a teenager'), /adults only/);
+    await assert.rejects(door.make({ prompt: 'a child', ratio: '4:5' }),
+      /adults only/);
+    assert.deepEqual(sizes, []);
   });
 
 test('cast, views, file, scene: drafts small, finals 2K, kept',

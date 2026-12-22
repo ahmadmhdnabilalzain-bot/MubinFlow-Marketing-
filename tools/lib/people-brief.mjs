@@ -27,8 +27,9 @@ export const BRIEF = [
   'Write it as a director of photography\'s brief, in plain sentences, '
     + 'no longer than the picture needs. The person must be a living human '
     + 'under this light:',
-  '- skin with pores, fine lines, uneven tone, shine and shadow that '
-    + 'follow the light, and the small asymmetry of a real face;',
+  '- skin exactly as this age and this light would show it: the age must '
+    + 'read true; say no list of flaws, no shine or wrinkles laid on; the '
+    + 'natural small asymmetry of a real face;',
   '- living eyes with one believable catchlight, focused on something; '
     + 'hair in strands with an uneven edge; hands with veins, knuckles and '
     + 'nails; weight and tension in the body; cloth that folds;',
@@ -37,15 +38,30 @@ export const BRIEF = [
     + 'two dressed alike; caught in the middle of doing something;',
   '- a used place with the small disorder of a working day; paper and '
     + 'screens at an angle or soft, never readable;',
+  '- the mood the scene asks: a smile, a laugh, talk, listening, '
+    + 'concentration; never tired and grave by default;',
+  '- no signs, no invented business names, no landmark skyline, and no '
+    + 'paper or screen near enough to be read;',
   '- the lens, aperture and distance; natural depth and fine grain. Never '
     + 'name a camera brand.',
 ].join('\n');
 
 /** The writer's task for one people picture. */
-export const writeTask = (prompt, scene = prompt) => 'Write the full '
-  + 'prompt of one picture with people in it. Answer with the prompt only.'
-  + `\n\n${BRIEF}\nKind of picture. ${KINDS[kindOfPicture(scene)]}\n\n`
-  + `The picture asked for:\n${prompt}`;
+// Each maker's own words for skin (video-muse, picture-* maker pages):
+// Meta says long skin lists and grain do not work; Flux already etches.
+const DIALECT = {
+  muse_image_2: 'For this model: do not list skin details or grain. Say '
+    + 'instead where the light clips on cheeks and hands and where shadow '
+    + 'keeps broad shapes, and what people do.',
+  flux_3_1: 'For this model: name the medium first, say natural skin only '
+    + '(no pore lists), no "no ..." sentences.',
+};
+
+export const writeTask = (prompt, scene = prompt, model) => 'Write the '
+  + 'full prompt of one picture with people in it. Answer with the prompt '
+  + `only.\n\n${BRIEF}\n${DIALECT[model] ? `${DIALECT[model]}\n` : ''}Kind of `
+  + `picture. ${KINDS[kindOfPicture(scene)]}\n\nThe picture asked for:\n${
+    prompt}`;
 
 /** The words of a retake: the judge's own, then the changes by turn. */
 export const changeTask = (task, prompt, words) => `${task}\n\n--- the `
@@ -61,3 +77,13 @@ export const momentTask = (task, prompt) => `${task}\n\n--- this moment `
 export const FACELESS = 'No face is shown anywhere: hands at work, a view '
   + 'from behind over the shoulder, or the place itself with the trace of '
   + 'the work just done.';
+
+// Words that bring gloss, unasked camera moves or mannequins (realism
+// research, 22 Dec 2026): never in a sent prompt.
+const BANNED = new RegExp('\\b(perfect|flawless|beautiful|stunning|'
+  + 'masterpiece|8k|4k|hyper-?realistic|ultra-?detailed|porcelain|radiant|'
+  + 'glowing|beauty light|mannequin|placeholder)\\b', 'gi');
+
+/** The prompt without the banned words. */
+export const unbanned = (prompt) => prompt.replace(BANNED, '')
+  .replace(/  +/g, ' ').replace(/ ([,.;])/g, '$1');
