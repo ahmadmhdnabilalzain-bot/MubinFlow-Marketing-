@@ -2,7 +2,8 @@
 // screen cut to its content so it can be read.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actionLink, stageFaults } from './lib/site-build/stage.mjs';
+import fs from 'node:fs';
+import { actionLink, stageFaults, stageHero } from './lib/site-build/stage.mjs';
 import { homeCount } from './lib/site-build/pages/clicks.mjs';
 import { scriptOf } from './lib/site-build/pages/script.mjs';
 import { CLIENT_APP } from './lib/site-cta.mjs';
@@ -91,4 +92,38 @@ test('the answer paragraph stays on the page when the first screen has '
   assert.match(stageWhat(sections, p, lead), /The answer\./);
   const same = { ...p, first: { groups: [group] } };
   assert.doesNotMatch(stageWhat(sections, same, lead), /The answer\./);
+});
+
+const css = () => fs.readFileSync(new URL('./lib/site-build/stage.css',
+  import.meta.url), 'utf8');
+
+test('each stack leads with its first screen, and none waits to load',
+  () => {
+    const screen = { src: 's.png', w: 20, h: 10 };
+    const html = stageHero([{ k: 'h1', t: 'H' }], { lang: 'en',
+      links: ['#a'], screens: { a: screen, b: screen },
+      first: { groups: [{ ...group, screens: ['a', 'b'] }] } });
+    assert.deepEqual(html.match(/data-screen="\w+"/g),
+      ['data-screen="a"', 'data-screen="b"']);
+    assert.doesNotMatch(html, /loading="lazy"/);
+    assert.equal(html.match(/fetchpriority="high"/g).length, 1);
+    assert.match(html, /data-screen="a">[^>]*fetchpriority/);
+  });
+
+test('each of the six picked screens has its own readable cut', () => {
+  for (const id of ['broker-home', 'company-fleet', 'company-medical',
+    'client-claims', 'marketing-content-calendar', 'marketing-concepts']) {
+    assert.ok(css().includes(`[data-screen=${id}] img{`), id);
+  }
+});
+
+test('the stacks rest still: motion by choice, no mirror images', () => {
+  const [still, moving] = css()
+    .split('@media(prefers-reduced-motion:no-preference)');
+  assert.doesNotMatch(still, /animation|transition/);
+  assert.doesNotMatch(css(), /box-reflect/);
+  for (const [, frames] of moving.matchAll(/@keyframes [\w-]+\{(.*?\})\}/gs)) {
+    assert.doesNotMatch(frames.replace(/transform:[^;}]+|from|to/g, ''),
+      /[a-z-]+:/);
+  }
 });
