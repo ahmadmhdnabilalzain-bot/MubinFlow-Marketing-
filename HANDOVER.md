@@ -8,7 +8,7 @@
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-22T21:50Z (lead)
+Updated: 2026-12-22T22:15Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -53,7 +53,7 @@ their family, companies with their fleet). Never say it is on an app
 store until he says so. Marketing is not sold that way: one marketing
 manager with our app in place of a full team.
 
-## Current state (22 December, 21:50Z)
+## Current state (22 December, 22:15Z)
 
 The owner went to sleep at about 20:00Z: "keep going".
 
@@ -68,25 +68,26 @@ people (first in 6 of 6 unlabelled); Nano Banana 3 for larger finals.
 
 Running now, worktree under /home/user on this session's machine; all
 work is on the branch of that name:
-| Branch claude/ | State at 21:50Z | Next step for the lead |
+| Branch claude/ | State at 22:15Z | Next step for the lead |
 |---|---|---|
-| w-social-cover (wt-social) | carousel p1: the pictures, our screens | |
-| | pinned on photographed monitors; busy-office cover | |
-| | chosen, being remade closer, one owner throughout | judge the cover |
-| w-social-film (wt-real) | cinematic p3 from "Your renewal system is | |
-| | her phone alarm."; script and frames, then stop | script to owner |
+| w-social-cover (wt-social) | carousel p1: cover picture chosen (bright | |
+| | office, owner of about fifty with a coffee); | |
+| | screens and words are going on | judge the cover |
+| w-social-film (wt-real) | cinematic p3: script and frames made; eight | |
+| | changes asked, then one page for the owner | script to owner |
+| w-people-fix (wt-peoplefix) | mends the review of the people work: adults | |
+| | only, right person, slides without people | review, join |
 | w-motion-art (cloud) | film p2: story and sound hold, look refused | |
 | | (faces, candy colours: too childish for this | |
 | | brand); being remade calm, real materials | three key frames |
-| w-site-lift (wt-site3) | home agreed; product pages: no half-empty | |
-| | phones, no screen twice, Marketing shows work | look at every page |
+| w-site-lift (wt-site3) | home and Insurance Brokers close; Marketing | |
+| | page still thin; then all widths, Arabic | look at every page |
 | w-profile-2 (wt-lang) | reviews the client profile, closes its gaps | |
 | | (4zp, 4zq); holds w-positioning and w-client-profile | join |
-| w-pool-use (wt-pool) | 4zo live run; guides beside the task; what a | |
-| | researched page may say is held to fixed fields; | |
-| | an independent review is running | mend, join |
+| w-pool-use (wt-pool) | guides per action, 4zo: twelve findings of the | |
+| | first review mended; being looked at again | join if safe |
 | w-join-6 (wt-debt) | approve-form, no-operator, host-2, comments | join |
-| w-review-buyer (cloud) | independent review of the buyer work | mend, join |
+| (reviewer, in session) | independent review of the joined buyer work | mend |
 | w-chat-record (wt-chat) | a word made private later leaves old text | join |
 
 Joined: site-inner, chat-record (and tools/lead/, the lead's helpers),
