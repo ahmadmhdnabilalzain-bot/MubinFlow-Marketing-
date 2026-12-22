@@ -35772,6 +35772,19 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/seal.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* readable or not this row's. It never stops the retry ",
+    "run. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/seal.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/staging.ts",
    "rules": 5,
    "kinds": "website",

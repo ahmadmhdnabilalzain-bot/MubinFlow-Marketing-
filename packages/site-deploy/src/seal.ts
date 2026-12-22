@@ -34,14 +34,20 @@ export function sealer(keys: Keys, ttl: number) {
         await keyOf(raw), new TextEncoder().encode(text));
       return `${b64(iv)}.${b64(new Uint8Array(data))}`;
     },
-    /** null when the key is gone or not yet readable. */
+    /** null when the row cannot be read: the key is gone, not yet
+     * readable or not this row's. It never stops the retry run. */
     async open(id: string, sealed: string): Promise<string | null> {
       const raw = await keys.get(id);
       const [iv = "", data = ""] = sealed.split(".");
       if (!raw) return null;
-      const out = await crypto.subtle.decrypt({ name: AES, iv: bytes(iv) },
-        await keyOf(raw), bytes(data));
-      return new TextDecoder().decode(out);
+      try {
+        const out = await crypto.subtle.decrypt({ name: AES,
+          iv: bytes(iv) }, await keyOf(raw), bytes(data));
+        return new TextDecoder().decode(out);
+      } catch {
+        console.error("a held form request cannot be read");
+        return null;
+      }
     },
     forget: (id: string) => keys.delete(id),
   };

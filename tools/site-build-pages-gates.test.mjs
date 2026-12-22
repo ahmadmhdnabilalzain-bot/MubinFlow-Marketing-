@@ -15,7 +15,10 @@ test('a denial passes only where the negation governs the word', () => {
   'why not get our certification', 'Why not certification?',
   'We do not hide that we are certified.',
   'حاصلون على شهادة من الجهة.', 'نحن معتمدون من الهيئة.',
-  'ليس سرًا أننا معتمدون من الهيئة.']) assert.match(bad, CLAIM, bad);
+  'ليس سرًا أننا معتمدون من الهيئة.',
+  // a word that only ends like a denial denies nothing
+  'نحن فعلا معتمدون من الهيئة.',
+  'أولا معتمدون من الهيئة.']) assert.match(bad, CLAIM, bad);
 });
 
 test('the client approving the work is no claim', () => {

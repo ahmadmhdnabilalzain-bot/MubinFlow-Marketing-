@@ -34,6 +34,16 @@ describe("a held request", () => {
     await s.seal("a", "one");
     expect(await s.open("a", first)).toBe("one");
   });
+  // one unreadable row must not stop the run that delivers the others
+  test("under another key it reads as nothing, not an error", async () => {
+    const m = kv();
+    const s = sealer(m.keys, 600);
+    const sealed = await s.seal("a", "one");
+    await s.forget("a");
+    await s.seal("a", "two");
+    expect(await s.open("a", sealed)).toBeNull();
+    expect(await s.open("a", "torn")).toBeNull();
+  });
   test("the key expires by itself", async () => {
     const m = kv();
     await sealer(m.keys, 600).seal("a", "x");

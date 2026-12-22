@@ -28,7 +28,9 @@ async function bundle() {
       + 'const require = createRequire("/");' },
     stdin: { resolveDir: import.meta.dirname, loader: 'ts', contents:
       "import { createSiteWorker } from '../src/adapters/cloudflare-site';\n"
-      + `export default createSiteWorker(${config.trim()} as never);` } });
+      // parsed and written again: the file can only ever be data here
+      + `export default createSiteWorker(${
+          JSON.stringify(JSON.parse(config))} as never);` } });
   return made.outputFiles[0].text;
 }
 

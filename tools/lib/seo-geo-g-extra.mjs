@@ -35,7 +35,8 @@ export const footprint = (site) => indexable(site)
 
 // a denial governs the very word it precedes; "why not" denies nothing
 const DENIED = '(?<!(?<!\\bwhy )\\bnot (?:a |an )?)';
-const DENIED_AR = '(?<!(?:ولا|لا|ليس|ليست|غير) )';
+// the denial is a whole word: "فعلا" ends like one and denies nothing
+const DENIED_AR = '(?<!(?<![\\u0621-\\u065F])[وف]?(?:لا|ليس|ليست|غير) )';
 export const CLAIM = rx(['\\bISO ?\\d{4,5}\\b', '\\bSOC ?2\\b',
   '\\bPCI[- ]?DSS\\b', '\\bHIPAA\\b', 'GDPR[- ]compliant',
   `${DENIED}\\bcertified\\b`, `${DENIED}\\bcertification\\b`,
