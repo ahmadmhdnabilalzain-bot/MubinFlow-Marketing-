@@ -40,6 +40,7 @@ import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { exportsOf, formatsOf } from './web-exports.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
+import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 
@@ -207,6 +208,9 @@ export function buildMaker(deps = {}) {
     if (site) {
       if (!deps.live) return { ok: false, code: 'not-connected',
         message: 'website-build: dry; live is off' };
+      const unapproved = approvalFaults(ctx.order);
+      if (unapproved.length) return { ok: false, code: 'not-connected',
+        message: `website-build: ${unapproved.join('; ')}` };
       return siteStep(ctx, c, deps, { check: pageGates(
         creditsOfIntake(intakeFile(ctx.order))),
         textCheck: textGates, doc: buildDoc,

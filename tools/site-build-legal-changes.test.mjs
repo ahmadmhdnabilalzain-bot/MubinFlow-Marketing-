@@ -36,7 +36,8 @@ test('a sentence no longer in the filed text is refused by name', () => {
 });
 
 const make = { artifact: 'website-copy', kind: 'make' };
-const client = { artifact: 'website-copy', kind: 'sign-off', typed: 'yes' };
+const client = { artifact: 'website-copy', kind: 'sign-off', typed: 'yes',
+  role: 'client' };
 const seat = { artifact: 'website-copy', kind: 'sign-off' };
 const signed = (records, more) =>
   ({ signed: ['website-copy'], records, ...more });

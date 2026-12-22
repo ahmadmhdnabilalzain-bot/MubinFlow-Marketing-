@@ -1,6 +1,8 @@
 // Puts a copy of a website order in `dir` with the stand-in brief and
 // copy filed on it, for a free run of the real build step (no paid
 // call). The order given is never changed.
+import { approveAsStandIn } from
+  '../fixtures/site-client-approval.mjs';
 import { pagesCopyFixture } from
   '../fixtures/site-pages-copy.mjs';
 import fs from 'node:fs';
@@ -74,6 +76,7 @@ export function standInOrder(dir, job = path.join(ROOT,
     : { body: copyFixture() }]]
     .map(([artifact, doc]) => ({ artifact, kind: 'make', done: true,
       files: [write(`${artifact}.json`, doc)] })));
+  approveAsStandIn(order);
   order.origin = 'https://mubinflow.ae';
   order.brand = { ...order.brand, name: 'MubinFlow' };
   // the business that receives the form's enquiries
