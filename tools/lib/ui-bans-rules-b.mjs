@@ -93,7 +93,8 @@ function radiusScale({ text }) {
     for (const m of d.value.matchAll(/(\d+(?:\.\d+)?)px/g)) set.add(+m[1]);
   }
   set.delete(0);
-  [...set].filter((v) => v >= 999).forEach((v) => set.delete(v));
+  // 99 px and up is a pill (a fully round end), not a corner size
+  [...set].filter((v) => v >= 99).forEach((v) => set.delete(v));
   return set.size > 3 ? [{ line: 1,
     why: `${set.size} corner radii: ${[...set].join(', ')}` }] : [];
 }
@@ -226,7 +227,8 @@ export const RULES_B = [
     'At most three corner radii.', radiusScale,
     css('a{border-radius:4px}b{border-radius:8px}c{border-radius:12px}'
       + 'd{border-radius:20px}'),
-    css('a{border-radius:4px}b{border-radius:8px}c{border-radius:16px}')),
+    css('a{border-radius:4px}b{border-radius:8px}c{border-radius:16px}'
+      + 'd{border-radius:99px}')),
   gate('select-arrow', '4sh-97', ['.html'],
     'A select is styled.', selectArrow,
     '<select><option>a</option></select>',
