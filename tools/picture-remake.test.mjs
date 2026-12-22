@@ -11,7 +11,8 @@ import path from 'node:path';
 import {
   afterChanges, pointsOf, remakeRefs, remakeTask, roundOf,
 } from './lib/picture-remake.mjs';
-import { signStep } from './lib/picture-judge.mjs';
+import { composedSign } from './lib/picture-composed.mjs';
+import { signRecord, signStep } from './lib/picture-judge.mjs';
 import { filed, needsOf, refusals } from './visual-flow.mjs';
 import { orderAtPictures } from './lib/picture-remake-fixture.mjs';
 import { stateOf } from './lib/website-state.mjs';
@@ -67,17 +68,15 @@ test('the first changes-asked remakes once, from the points', async () => {
     [2, 1]);
 });
 
-/** The real gates, less what this thin order meets whatever is filed:
- * a composition must be refused for nothing a picture would not be. */
+/** The real gates. This thin order lacks a business read and a brief,
+ * which refuse every record; what a sign-off itself meets refuses here. */
+const OWN = /judgement|it builds|approval|review/;
 const gated = { main: async ([, file, recFile]) => {
   const o = JSON.parse(fs.readFileSync(file));
   const rec = JSON.parse(fs.readFileSync(recFile));
   const { needs, producer, row } = needsOf(rec.artifact, o);
-  const meets = (r) => refusals(o, r, undefined, needs, producer, row);
-  const { composed: _composed, ...plain } = rec;
-  const usual = meets({ ...plain, files: o.records.find((r) =>
-    r.artifact === rec.artifact && r.kind === 'make').files });
-  const bad = meets(rec).filter((b) => !usual.includes(b));
+  const bad = refusals(o, rec, undefined, needs, producer, row)
+    .filter((r) => OWN.test(r));
   if (bad.length) return void bad.forEach((b) =>
     console.log(`REFUSED ${b}`));
   fs.writeFileSync(file, JSON.stringify(filed(o, rec)));
@@ -182,4 +181,26 @@ test('a remake that fails or is not connected is paid once, then the '
 test('with no maker at all the step is composed at once', async () => {
   const { file } = scratch();
   assert.equal((await refusedPass(file, {})).composed, true);
+});
+
+test('a sign-off says which design it signs', () => {
+  const { file, first } = scratch();
+  const o = JSON.parse(fs.readFileSync(file));
+  const rec = signRecord(o, first, { model: 'claude-opus-5-6',
+    reviewFile: '/nowhere' });
+  assert.equal(rec.design, 'i3');
+});
+
+test('only a composition with no picture is signed without a review', () => {
+  const { file, first } = scratch();
+  const o = JSON.parse(fs.readFileSync(file));
+  const sign = (made) => {
+    const rec = { ...signRecord({ ...o, records: [made] }, made,
+      { model: 'composed', reviewFile: made.files[0] }) };
+    return composedSign({ ...o, records: [made] }, rec);
+  };
+  const note = `docs/${STEP}-composed.md`;
+  assert.equal(sign({ ...first, composed: true, files: [note] }), true);
+  assert.equal(sign({ ...first, composed: true }), false);
+  assert.equal(sign({ ...first, files: [note] }), false);
 });

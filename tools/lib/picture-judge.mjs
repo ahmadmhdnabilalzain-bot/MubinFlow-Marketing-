@@ -66,7 +66,8 @@ export const approvedFor = (review, version) =>
 export function signRecord(order, made, { model, reviewFile: file }) {
   const rec = directorSignOff(order, { ...made, role: SIGNER },
     { version: made.orderFileVersion ?? 1, model });
-  return { ...rec, reviewFile: file, reviewFiles: undefined };
+  return { ...rec, reviewFile: file, reviewFiles: undefined,
+    ...(made.design ? { design: made.design } : {}) };
 }
 
 /** The order with the seat's approval in its trail, as a make files it

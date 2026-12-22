@@ -32,6 +32,7 @@ import { floorSignProblems } from './lib/floor-gate.mjs';
 import {
   deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
+import { composedSign } from './lib/picture-composed.mjs';
 import { judgementProblems } from './media-review.mjs';
 import { readText } from './lib/read-text.mjs';
 import { signoffPreviewProblems } from './lib/preview-flow.mjs';
@@ -88,8 +89,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     businessRead: order.businessRead, agents,
     businessVersion: order.businessRead?.version,
     cardPicked: Boolean(order.ownerPick?.card) }),
-  ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
-    readText),
+  ...(composedSign(order, rec) ? [] : judgementProblems(
+    approves(rec, doc) ? { ...rec, judgement: true } : rec, readText)),
   ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
   ...startProblems(rec.artifact, standsOn(order), needs),
     ...(rec.artifact === 'council-record' ? []

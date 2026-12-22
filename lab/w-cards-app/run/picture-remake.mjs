@@ -1,7 +1,9 @@
 // Live rehearsal (4kg): "changes-asked" through the real flow's `step`
 // on a copy, in $S, of our own site's order. The review, the two pictures
-// and the Arabic editor's gate are stand-ins (no model call); no hold is
-// touched and nothing is signed. Run from the repository root: S=<dir> node --import tsx <this file>
+// and the Arabic editor's gate are stand-ins (no model call); the maker
+// asked for another model is the real one, which has no seam for it. No
+// hold is touched. Every picture refused: the step is composed and signed.
+// Run from the repository root: S=<dir> node --import tsx <this file>
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -43,7 +45,10 @@ console.log(`state ${JSON.stringify(stateOf(read()).step)}`);
 
 const review = 'VERDICT: changes-asked\nVersion: stand-in\n'
   + '- the sky is flat\n';
-const make = async () => ({ records: [record('p2.png')] });
+const { makersFor } = await at('tools/lib/website-makers.mjs');
+const real = makersFor({})[STEP];
+const make = async (ctx) => (ctx.model ? real(ctx)
+  : { records: [record('p2.png')] });
 const judge = async () => {
   const order = read();
   const made = order.records.findLast((r) => r.artifact === STEP);
@@ -59,6 +64,7 @@ const judge = async () => {
 console.log(`holds in force: ${heldWhy()}`);
 await judge();
 await judge();
+console.log(`models tried ${JSON.stringify(read().modelsTried?.[STEP])}`);
 console.log(fs.readFileSync(path.join(S, 'docs', `${STEP}-composed.md`),
   'utf8'));
 process.exitCode = 0;

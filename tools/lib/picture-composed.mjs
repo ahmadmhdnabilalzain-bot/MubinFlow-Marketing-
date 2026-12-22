@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
+import { JUDGED_STEPS } from './judge-seat.mjs';
 
 export const COMPOSED = 'composed';
 
@@ -28,6 +29,18 @@ function composedRecord(file, step, makes, points) {
   return { ...last, files: [path.relative(process.cwd(), out)],
     composed: true, model: COMPOSED, costUsd: 0,
     round: makes.length + 1, returns: makes.length };
+}
+
+/** True for the sign-off of a composition that holds no picture: there is
+ * nothing to judge, so no review is owed. The finished site is still
+ * seen whole, by its own checks and by the client. */
+export function composedSign(order, rec) {
+  const made = (order?.records ?? []).findLast((r) =>
+    r.artifact === rec?.artifact && r.kind === 'make');
+  const note = `${rec?.artifact}-composed.md`;
+  return rec?.kind === 'sign-off' && JUDGED_STEPS.includes(rec.artifact)
+    && made?.composed === true && [made, rec].every((r) =>
+    r.files?.length === 1 && path.basename(r.files[0]) === note);
 }
 
 /** Files the composition once and signs the step with `sign`. */
