@@ -75,5 +75,19 @@
     "title": "Content calendar (phone)",
     "shows": "The whole month's calendar, as a phone is handed it.",
     "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-dashboard-phone",
+    "file": "marketing-dashboard-phone.png",
+    "title": "Home (phone)",
+    "shows": "The order's two top cards, whole.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-dashboard-ar-phone",
+    "file": "marketing-dashboard-ar-phone.png",
+    "title": "Home, Arabic (phone)",
+    "shows": "The order's two top cards, whole.",
+    "label": "Example: demo with fictional data"
   }
 ]

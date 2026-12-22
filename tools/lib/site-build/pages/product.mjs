@@ -110,8 +110,9 @@ export function placed(p, sections) {
   if (spare.length) return { opening: spare, scenes };
   // none to spare: it repeats, the first section's screen in front
   const front = scenes[0]?.[0];
-  return { scenes, opening: [...p.screens.filter((id) => id === front),
-    ...p.screens.filter((id) => id !== front)] };
+  const lead = p.screens.filter((id) => id === front);
+  return { scenes, opening: p.window ? lead
+    : [...lead, ...p.screens.filter((id) => id !== front)] };
 }
 
 /** The last word: the name and its action on one line of the page's

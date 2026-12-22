@@ -60,7 +60,8 @@ test('composed sections keep every word, one paragraph each', () => {
   assert.equal(part('places').match(/<p>/g).length, 1);
   assert.equal(part('places').match(/class="st-who/g).length, 2);
   assert.match(part('places'), /<a href="\/a"><span class="st-name">/);
-  assert.equal(part('paths').match(/class="btn/g).length, 2);
+  // the buttons are the closing scene's: each stands once there
+  assert.doesNotMatch(part('paths') + part('places'), /class="btn/);
   assert.equal(part('words-only').match(/<p>/g).length, 1);
 });
 

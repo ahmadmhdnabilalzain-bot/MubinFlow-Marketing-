@@ -2004,6 +2004,16 @@
       "id": "marketing-content-calendar-phone",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar-phone.png"
+    },
+    {
+      "id": "marketing-dashboard-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-phone.png"
+    },
+    {
+      "id": "marketing-dashboard-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar-phone.png"
     }
   ],
   "legalTexts": {

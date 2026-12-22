@@ -16,7 +16,7 @@ const LOOKED_AT = {
   'company-fleet': '60efca1be525',
   'company-medical': 'f756126c124d',
   'client-claims': '7f36799c6903',
-  'marketing-content-calendar': 'e78f2f9f2225',
+  'marketing-content-calendar': 'cfc6ebf53ce9',
   'marketing-concepts': '032c0482c01c',
 };
 
