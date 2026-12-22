@@ -126,6 +126,7 @@ export function factsOf(order) {
       .flatMap((c) => String(c.name).replace(/\(.*?\)/g, '').split(','))
       .map((n) => n.trim()).filter(Boolean),
     forbidden: list(brief?.brandAndAssets?.forbiddenClaims),
+    restrictions: list(brief?.constraintsAndPermits?.claimsRestrictions),
     baseline: list(brief?.baseline?.numbers),
     quotes: quotesListed(order, list(suite?.live)),
     lead: goal.leadDefinition?.counts ?? '',
