@@ -1,6 +1,6 @@
 // The hand-edit stamp (LEDGER 4aj). The visual flow reads and writes its
-// order file here, the one place it files outputs: each new record gets
-// the fingerprint of its files; a file that differs when next read is
+// order file here, the one place it files outputs: each new maker's
+// record gets the fingerprint of its files; a file that differs when next read is
 // recorded on the record as a hand edit, and such an output is not
 // signed off. A document is fingerprinted by its body, so the status
 // changes code makes to its envelope do not count.
@@ -30,20 +30,30 @@ const recordsIn = (order) => (Array.isArray(order?.records)
 /** A record's file as kept: relative to the order file's folder. */
 const keyOf = (dir, f) => path.relative(dir, path.resolve(f));
 
-/** Marks the latest record of each file that does not match it now; a
- * file back at its stamped bytes (git restores it) is not one. What was
- * ever seen stays in `handEdits`. `remade` holds the files a record not
- * yet filed is about to claim. */
-function markHandEdits(dir, order, remade = new Set()) {
-  const latest = new Map();
-  for (const rec of recordsIn(order)) {
-    for (const k of Object.keys(rec.fingerprints ?? {})) latest.set(k, rec);
+const isMake = (rec) => rec.kind === 'make';
+
+/** For each file, the latest maker's record that lists it. Only that one
+ * is stamped and marked: a review's record files no new bytes, so it
+ * neither takes the mark off the output nor stamps an edit as made. */
+function makers(order) {
+  const out = new Map();
+  for (const rec of recordsIn(order).filter(isMake)) {
+    for (const k of Object.keys(rec.fingerprints ?? {})) out.set(k, rec);
   }
-  for (const [k, rec] of latest) {
+  return out;
+}
+
+/** Marks the maker of each file that does not match its stamp now; a
+ * file back at its stamped bytes (git restores it) is not one. What was
+ * ever seen stays in `handEdits`. `remade` holds the files a maker's
+ * record not yet filed is about to claim. */
+function markHandEdits(dir, order, remade = new Set()) {
+  for (const [k, rec] of makers(order)) {
     if (remade.has(k)) continue;
     const same = fingerprint(path.resolve(dir, k)) === rec.fingerprints[k];
-    const marked = rec.handEdited?.includes(k) === true;
-    if (same === marked) setMark(rec, k, !same);
+    if (same === (rec.handEdited?.includes(k) === true)) {
+      setMark(rec, k, !same);
+    }
   }
 }
 
@@ -70,10 +80,11 @@ function stampNew(file, order) {
   const dir = path.dirname(path.resolve(file));
   const fresh = recordsIn(order).filter((r) => !r.fingerprints
     && Array.isArray(r.files));
-  markHandEdits(dir, order,
-    new Set(fresh.flatMap((r) => r.files.map((f) => keyOf(dir, f)))));
+  markHandEdits(dir, order, new Set(fresh.filter(isMake)
+    .flatMap((r) => r.files.map((f) => keyOf(dir, f)))));
   for (const r of fresh) {
     refuseSignOff(order, r);
+    if (!isMake(r)) continue;
     // a file not there now is not stamped: nothing to compare later
     r.fingerprints = Object.fromEntries(r.files
       .map((f) => [keyOf(dir, f), fingerprint(path.resolve(f))])
@@ -87,6 +98,17 @@ export function readOrderFile(file) {
     markHandEdits(path.dirname(path.resolve(file)), order);
   }
   return order;
+}
+
+/** A flow step that writes a filed document again files no new record
+ * (the owner's answers on the preview): the maker's record takes the new
+ * bytes. A mark already there stays. */
+export function refiled(file, order, doc) {
+  const k = keyOf(path.dirname(path.resolve(file)), doc);
+  const rec = makers(order).get(k);
+  if (rec && !rec.handEdited?.includes(k)) {
+    rec.fingerprints[k] = fingerprint(path.resolve(doc));
+  }
 }
 
 export function writeOrderFile(file, order) {

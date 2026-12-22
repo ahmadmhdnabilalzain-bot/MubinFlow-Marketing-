@@ -9,6 +9,7 @@ import { applyOwnerAnswers, ownerAnswerProblems, ownerJudges } from
 import { logEvent, openMakeHost, refuse, json } from './make-util.mjs';
 import { keptFrom } from './build-match.mjs';
 import { PREVIEW, previewOf } from './preview-flow.mjs';
+import { refiled } from './hand-edit.mjs';
 
 /** `owner-answer <order.json> <answers.json> --by <owner>`. */
 export async function ownerAnswerCommand(file, opts, deps) {
@@ -36,6 +37,7 @@ export async function ownerAnswerCommand(file, opts, deps) {
       + `${answers.length} concept preview(s): ${answers.map((a) =>
         `${a.concept} ${a.decision}`).join(', ')}`);
     fs.writeFileSync(got.file, json(doc));
+    refiled(file, order, got.file);
     if (doc.body.previews.some((p) => p.outcome === 'passed')) {
       order.signed = [...new Set([...order.signed, PREVIEW])];
     }
