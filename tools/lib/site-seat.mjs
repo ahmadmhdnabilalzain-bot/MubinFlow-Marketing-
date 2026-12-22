@@ -67,6 +67,16 @@ const repairSpec = (spec, out, bad, n) => ({ ...spec,
 const sameKind = (was, now) => now !== undefined && (was === undefined
   || (typeof was === typeof now && Array.isArray(was) === Array.isArray(now)));
 
+/** A fault that names no key of the answer would throw a good repair
+ * away unread: that is a fault of the check, told at once. */
+function named(spec, out, bad, patch) {
+  const lost = bad.map((b) => b.field).find((k) => !(k in out)
+    && patch[k] && typeof patch[k] === 'object'
+    && Object.keys(patch[k]).some((x) => x in out));
+  if (lost) throw new Error(`${spec.step}: the check names "${lost}", which `
+    + 'is no key of the answer');
+}
+
 /** Asks, then repairs only the faulted fields, at most REPAIRS times.
  * `check(answer)` returns [{ field, fault }]. An answer still wrong is
  * never reused: its files are set aside to be read (.refused), and a
@@ -83,6 +93,7 @@ export async function seatRepaired(ctx, spec, check) {
     if (bad.length === 0) return out;
     const patch = marked(await seatJson(ctx,
       repairSpec(asked, out, bad, n), used));
+    named(spec, out, bad, patch);
     out = { ...out, ...Object.fromEntries(bad.map((b) => b.field)
       .filter((k) => sameKind(out[k], patch[k])).map((k) => [k, patch[k]])) };
   }

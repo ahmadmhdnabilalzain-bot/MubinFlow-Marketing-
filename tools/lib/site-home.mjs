@@ -17,6 +17,7 @@ const EN = 'You write the home page sections of a UAE business website from '
   + 'promise the facts do not hold, never "everything". Answer one JSON '
   + 'object {"heading","text","closing","products":[{"product","line"}]}.';
 
+const KEYS = { heading: 1, text: 1, closing: 1 };
 const fields = (a, write) => [['heading', a.heading, MAX.heading],
   ['text', a.text, MAX.text], ['closing', a.closing, MAX.heading],
   ...write.map((p) => [p, list(a.products)
@@ -24,11 +25,13 @@ const fields = (a, write) => [['heading', a.heading, MAX.heading],
 
 const englishFaults = (f, write) => (a) => fields(a, write).flatMap(
   ([id, text, max]) => {
-    if (!String(text ?? '').trim()) return [`${id}: is empty`];
+    // the repair is taken by the answer's own key, so a fault names it
+    const at = (fault) => ({ field: id in KEYS ? id : 'products', fault });
+    if (!String(text ?? '').trim()) return [at(`${id}: is empty`)];
     return [...(text.length > max ? [`${id}: is over ${max} characters`]
       : []), ...faultLines(copyFaults({ [id]: text }, f)),
-    ...resultFaults(f, text).map((r) => r.fault)];
-  }).map((fault) => ({ field: 'home', fault }));
+    ...resultFaults(f, text).map((r) => r.fault)].map(at);
+  });
 
 /** The section as the document holds it; `ar` gives each line id's. */
 function built(products, en, ar) {
