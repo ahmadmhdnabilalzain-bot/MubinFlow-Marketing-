@@ -19,7 +19,7 @@ export function entryOf(opts) {
   m.commit = opts.commit ?? execFileSync('git', ['-C', dir, 'rev-parse',
     'HEAD'], { encoding: 'utf8' }).trim();
   try { m.sha256 = hashOf(m, dir); } catch (e) {
-    return { why: [`material: ${String(e.message).slice(0, 100)}`] };
+    return { why: [`material: ${String(e.message)}`] };
   }
   const bad = materialProblems(m);
   if (bad.length > 0) return { why: bad };

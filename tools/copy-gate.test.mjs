@@ -77,12 +77,12 @@ test("4qm: the lead can supply the offer and the audience", () => {
     lead: LEAD }, {});
   assert.deepEqual(f, []);
 });
-test("4qm: length bands", () => {
-  assert.match(run("UAE software").join(" "), /headline is 2 words/);
-  assert.match(run("Business software for every sector, company, team, "
-    + "firm and owner in the UAE today").join(" "), /words; keep/);
-  assert.match(run("Business software for UAE sectors", { lead: "Short." })
-    .join(" "), /lead is 1 words/);
+test("4qm, 4za: a long or short headline or lead is not a fault", () => {
+  for (const [h, o] of [["UAE software", {}], ["Business software for every "
+    + "sector, company, team, firm and owner in the UAE today", {}],
+  ["Business software for UAE sectors", { lead: "Short." }]]) {
+    assert.doesNotMatch(run(h, o).join(" "), /words; keep|lead is \d+ words/);
+  }
 });
 test("4qm: no exclamation, no AI, no compliance claim", () => {
   assert.match(run("Business software for UAE sectors!").join(" "),

@@ -71,10 +71,7 @@ export const FAULTS_B = {
   'meta-lengths': (f) => edit(f, A, /name="description" content="[^"]+"/,
     'name="description" content=""'),
   'broken-links': (f) => inMain(f, A, '<a href="/en/gone/">Gone page</a>'),
-  'public-content': (f) => {
-    for (const k of ['ar/about/', 'ar/services/', 'ar/guides/uae-seo-guide/']) {
-      delete f[`${k}index.html`];
-    }
-  },
+  'public-content': (f) => every(f, '<head>',
+    '<head><meta name="robots" content="noindex">'),
 };
 

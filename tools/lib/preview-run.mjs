@@ -18,7 +18,7 @@ import path from 'node:path';
 import {
   conceptText, promptFaults, promptOf, targetOf, writerTask,
 } from './preview-prompt.mjs';
-import { isLength, trimPrompt } from './preview-trim.mjs';
+import { isLength, leftOut, trimPrompt } from './preview-trim.mjs';
 import { previewFactsOf } from './preview-facts.mjs';
 import { ownerFixOf, ownerJudges } from './judge-by.mjs';
 import { makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
@@ -51,9 +51,9 @@ export function plainOf(v) {
     v.outcome}`];
 }
 
-/** What the writer is told after a fail: the two worst reasons, in
- * plain words (never the verdict's own JSON). */
-export const fixOf = (v) => plainOf(v).slice(0, 2).map((x) => `The last `
+/** What the writer is told after a fail: every reason, in plain words
+ * (never the verdict's own JSON). */
+export const fixOf = (v) => plainOf(v).map((x) => `The last `
   + `image went back: ${x}.`);
 
 /** How near a verdict is to passing: 100 is a pass. */
@@ -76,7 +76,8 @@ function held(prompt, c, i) {
   const cut = trimPrompt(prompt, c, targetOf(i.limit));
   const after = check(cut);
   return after.some(isLength) ? { prompt, faults }
-    : { prompt: cut, faults: after, cut: [prompt.length, cut.length] };
+    : { prompt: cut, faults: after, cut: [prompt.length, cut.length],
+      leftOut: leftOut(prompt, cut) };
 }
 
 /** One prompt, written and held; a refusal is written again once with
@@ -288,7 +289,7 @@ export async function previewOne(c, i0, d) {
     k.refs = await refsOf({ ...i, wmFile }, d, sc.found);
     return await rounds(c, i, d, k);
   } catch (e) {
-    return stop([`the call failed: ${String(e.message).slice(0, 300)}`]);
+    return stop([`the call failed: ${String(e.message)}`]);
   }
 }
 

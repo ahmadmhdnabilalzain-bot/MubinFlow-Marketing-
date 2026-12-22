@@ -1,0 +1,21 @@
+Live run of tools/live/limits-proof.mjs, 2026-12-22 (stand-in seats,
+no paid call). Run on this branch with packages/contract taken from
+claude/w-limits-1, which lifts the record ceilings; without it the
+website record still refuses a page past 2000 characters.
+
+WEBSITE: copy filed and passes its schema; seat calls 6
+  answer paragraph words 288 whole on the page: true
+  title characters 99 whole: true
+  answer-block faults: 0
+CONCEPT CARD: sheet characters 6039
+  card motion characters 1342 words 255 | kept: 1 | faults: 0
+  concept holds the motion whole: true
+SOCIAL: set made: true  | repairs 0 
+  caption characters 1439 whole: true
+  scene characters 921 whole in a shot prompt: true | film file: true
+GUARD: a note of 20001 characters: the note is 20001 characters long, more 
+than the 20000 we can take; nothing was recorded. Please send a shorter one.
+CONTEXT: talk characters 86400 whole: true
+  past the bound: the order's context is 272264 characters, more than the 
+272000 the model can take with room to answer; the largest part is "talk" at 
+272000 characters. Nothing was sent or cut.

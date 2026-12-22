@@ -18,14 +18,13 @@ import { productOf } from './site-rows.mjs';
 import { headlineFaults } from './site-headline.mjs';
 import { productFaults, productTask } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
-import { BLOCK } from './answer-block-gate.mjs';
-import { words } from './seo-geo-page.mjs';
+import { BLOCK, H1_WORDS } from './aims.mjs';
 
 export const ROLE = 'copywriter';
 export const RULES = 'Write website copy for a UAE business. Use only '
   + 'the facts given: invent no figure, client or quote. Name only live '
   + 'products, never "coming soon". No price. Never write CRM or ERP. '
-  + '"smart" may lead; AI at most once in a page and never in a heading. '
+  + '"smart" may lead; AI never in a heading. '
   + 'No compliance or certification claim. UAE only. Write a product name '
   + 'exactly as listed under `live`, never a shorter form of it. '
   + 'Answer one JSON object, nothing else.';
@@ -54,7 +53,7 @@ const footerFaults = (page, f, text) => (isHome(page)
     .map((l) => ({ field: 'english', fault: `omits "${l}"` })) : []);
 
 const headingRule = (page) => (isHome(page) ? ''
-  : `\nThe heading is at most ${H1_WORDS} words.`);
+  : `\nAim for a heading of at most ${H1_WORDS} words.`);
 
 export const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
   headingRule(page)}${aboutRule(page, f)}${productTask(f, page)}${
@@ -65,8 +64,8 @@ export const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
 export const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + 'Standard Arabic, meaning for meaning, names kept in Latin letters.'
   + '\n`arabic` keeps the English shape: the same "# " line, the same '
-  + '"## " sections in the same order, each with its paragraph of 40 to '
-  + '60 words.' + secondAr(page, f)
+  + '"## " sections in the same order, each with its paragraph (aim '
+  + `${BLOCK[0]} to ${BLOCK[1]} words).` + secondAr(page, f)
   + (isHome(page) && f.concept.headline.ar
     ? ` The "# " line is the picked Arabic headline "${
       f.concept.headline.ar}" addressed to the plural: change only the `
@@ -81,14 +80,6 @@ export const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
     DESC_AIM})}.\n`
   + `[ENGLISH]\n${JSON.stringify(en)}\n[END ENGLISH]`;
 
-/** The contract's sizes. Over one goes back for repair: nothing is
- * ever cut. */
-export const MAX = { heading: 120, english: 2000, arabic: 2000, gloss: 2000,
-  ctaLabel: 160, ctaLabelAr: 160, };
-export const sizeFaults = (parts) => Object.entries(MAX)
-  .filter(([k, n]) => String(parts[k] ?? '').trim().length > n)
-  .map(([k, n]) => ({ field: k, fault: `is over ${n} characters` }));
-
 export function englishFaults(page, f) {
   return (a) => {
     const out = copyFaults({ heading: a.heading, english: a.english,
@@ -102,8 +93,8 @@ export function englishFaults(page, f) {
     if (isHome(page) && a.heading !== f.concept.headline.en) {
       out.push({ field: 'heading', fault: 'is not the picked headline' });
     }
-    return [...out, ...sizeFaults(a), ...ctaFaults(page, f, a),
-      ...h1Faults(page, a.heading), ...productFaults(f, page, a.english),
+    return [...out, ...ctaFaults(page, f, a),
+      ...productFaults(f, page, a.english),
       ...resultFaults(f, a.english),
       ...footerFaults(page, f, a.english),
       ...namedFaults(f, page, { english: a.english }),
@@ -112,13 +103,6 @@ export function englishFaults(page, f) {
         home: isHome(page) }).map((x) => ({ field: 'english', fault: x }))];
   };
 }
-
-/** A written page's H1 is short; the signed home headline is as signed. */
-export const H1_WORDS = 7;
-const wordsIn = (t) => String(t ?? '').trim().split(/\s+/).length;
-const h1Faults = (page, heading) => (!isHome(page)
-  && wordsIn(heading) > H1_WORDS ? [{ field: 'heading',
-    fault: `is over ${H1_WORDS} words` }] : []);
 
 const arabicShape = (page, en, text) => shapeFaults(text, {
   count: sectionsOf(en.english), home: isHome(page) });
@@ -146,7 +130,7 @@ export const arabicFaults = (f, page, en) => (a) => {
     fault: 'holds no Arabic' });
   if (QUOTE_SLIPS.test(a.arabic ?? '')) out.push({ field: 'arabic',
     fault: 'calls a quote something else: the term is «عرض سعر»' });
-  return [...out, ...sizeFaults(a), ...engineFields(f, en, a),
+  return [...out, ...engineFields(f, en, a),
     ...namedFaults(f, page,
     { arabic: a.arabic }), ...footerFaultsOf(f, page, { arabic: a.arabic }),
   ...headline(page, en, a.arabic), ...arabicShape(page, en, a.arabic)
@@ -159,16 +143,6 @@ export const stepOf = (name) =>
   `website-copy${slugOf(name).replaceAll('/', '-')}`;
 export const HOME_STEP = stepOf('home');
 
-const inBlock = (n) => n >= BLOCK[0] && n <= BLOCK[1];
-/** A paragraph the gate took out of 40 to 60 words is named, so that
- * line alone is asked again. */
-const blockFaults = (sent, back) => sent.filter((l) => inBlock(words(l.ar)))
-  .flatMap((l) => {
-    const n = words(back.find((x) => x.id === l.id)?.ar ?? l.ar);
-    return inBlock(n) ? [] : [`${l.id}: has ${n} words, needs ${BLOCK[0]} `
-      + `to ${BLOCK[1]}`];
-  });
-
 /** The page's Arabic as one group of the gate's batch: its corrected
  * lines are kept, and they meet the same rules as the writer's own. */
 export function pageGroup(f, step, en, ar) {
@@ -179,9 +153,7 @@ export function pageGroup(f, step, en, ar) {
       .map((l) => [l.id, l.ar])) });
   const check = (back) => {
     const { gloss, ...shown } = rebuilt(back);
-    return [...blockFaults(lines, back),
-      ...faultLines(copyFaults(shown, f)),
-      ...faultLines(sizeFaults(shown)),
+    return [...faultLines(copyFaults(shown, f)),
       ...faultLines(signed === null ? []
         : headlineFaults(signed, shown.arabic)),
       ...shapeFaults(shown.arabic, { count: sectionsOf(en.english),

@@ -30,6 +30,6 @@ function readSeats(root) {
     return Array.isArray(seats) && seats.length > 0 ? { seats }
       : { error: 'marketingCouncilMembers returned no seat' };
   } catch (e) {
-    return { error: String(e.message ?? e).split('\n')[0].slice(0, 160) };
+    return { error: String(e.message ?? e).split('\n')[0] };
   }
 }

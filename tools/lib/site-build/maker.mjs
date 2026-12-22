@@ -90,7 +90,7 @@ export function copyFaults(pages, checks) {
   return pages.filter((p) => !p.legal).flatMap((p) => ['english',
     'arabic'].flatMap((k) => {
     const text = p.copy[k].split(/\n\s*-{3,}/)[0];
-    return [...answerBlockFaults(text, false), ...checks(text)]
+    return [...answerBlockFaults(text), ...checks(text)]
       .map((f) => `website-copy page "${p.name}" ${k}: ${f}`);
   }));
 }

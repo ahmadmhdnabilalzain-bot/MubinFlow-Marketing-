@@ -94,7 +94,7 @@ export function filmRecords({ made, film, id, dir, out, fin, spend, d,
   const files = []; let error;
   const put = (name, input, note) => {
     try { files.push(written({ dir, name, input, banned, d, note })); }
-    catch (e) { error = String(e?.message ?? e).slice(0, 300); }
+    catch (e) { error = String(e?.message ?? e); }
   };
   for (const m of made) {
     shotRecords({ m, film, id, dir, fin, at, d, put });

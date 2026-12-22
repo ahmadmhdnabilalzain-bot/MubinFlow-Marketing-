@@ -22,7 +22,7 @@ export const shaOfLines = (lines) => crypto.createHash('sha256')
 
 /** The lines of a brief document's body, as the card shows them. */
 export const linesOfBody = (body) => flatten(body)
-  .join('\n').slice(0, 60_000).split('\n');
+  .join('\n').split('\n');
 
 /** Faults of an Arabic draft against its English lines: empty. */
 export function arabicDraftProblems(en, ar, names) {

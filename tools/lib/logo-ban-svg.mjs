@@ -80,7 +80,7 @@ export function gridFaults(svg) {
   const vb = viewBoxOf(svg);
   if (vb && ![vb.x, vb.y, vb.w, vb.h].every(onHalf)) bad.push('viewBox');
   return bad.length ? [fault(116, 'fractional', `off the 0.5 grid: `
-    + `${[...new Set(bad)].slice(0, 4).join(', ')}`)] : [];
+    + `${[...new Set(bad)].join(', ')}`)] : [];
 }
 
 /** Items 50, 124, 125: strokes, open and duplicate paths, stray

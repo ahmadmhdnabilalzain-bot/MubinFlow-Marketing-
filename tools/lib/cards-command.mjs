@@ -71,7 +71,7 @@ export async function cardsCommand(orderFile, opts, io) {
   file(opts.out, { mode: paid ? 'paid' : 'rehearsal', ...rec });
   console.log(brief(rec));
   if (rec.status === 'held') {
-    console.log(`HELD: ${rec.reasons.slice(0, 4).join(' | ')}`);
+    console.log(`HELD: ${rec.reasons.join(' | ')}`);
     process.exitCode = 1;
   }
 }

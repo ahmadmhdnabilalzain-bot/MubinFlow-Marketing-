@@ -18,8 +18,7 @@ function listFaults(list, at, ids) {
     const out = [];
     if (!str(c.id) || !ids.has(c.id)) out.push(`${n}: "${c.id}" is not a `
       + 'section this step retrieved');
-    if (!str(c.how) || c.how.length > MAX_HOW) out.push(`${n}: how is `
-      + `one line of 1 to ${MAX_HOW} characters`);
+    if (!str(c.how)) out.push(`${n}: how is missing (one line)`);
     return out;
   });
 }

@@ -87,7 +87,7 @@ test('the spec: a good design passes, each fault is named', () => {
   assert.equal(u.bad.length, 5);
   assert.match(u.held[0], /held/);
   assert.match(u.trend.join(), /trend post is its own layout/);
-  assert.match(u.many.join(), /at most 12/);
+  assert.doesNotMatch(u.many.join(), /variants; at most/);
   assert.match(u.dress.join(), /dress is one of/);
 });
 

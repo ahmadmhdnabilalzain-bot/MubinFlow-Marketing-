@@ -62,8 +62,6 @@ const linesOf = (en) => [
 const faultsOf = (f, en, sent) => (back) => sent.flatMap(({ id, en: said }) => {
   const ar = String(list(back).find((l) => l.id === id)?.ar ?? '').trim();
   if (!ARABIC.test(ar)) return [`${id}: has no Arabic line`];
-  const max = id === 'headline' || id === 'lead' ? 300 : 160;
-  if (ar.length > max) return [`${id}: is over ${max} characters`];
   return [...en.products.filter((p) => said.includes(p) && !ar.includes(p))
     .map((p) => `${id}: lost the name ${p}`),
   ...faultLines(copyFaults({ [id]: ar }, f))];

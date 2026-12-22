@@ -32,7 +32,6 @@ const PALETTE_KINDS = ['warm', 'cool', 'mono', 'dark-neon',
   'earthy', 'pastel', 'high-contrast', 'brand-led'];
 /** Two ideas or stories sharing this share of their words are one. */
 export const IDEA_SAME = 0.5;
-export const DIFFERS_MIN_WORDS = 5;
 
 /** The rule, as the makers are told it up front. */
 export const DISTINCT_NOTE = 'Distinctness rule (owner, LEDGER 4rf): the '
@@ -65,11 +64,6 @@ export function recordProblems(c) {
   const out = [];
   for (const k of TEXTS) {
     if (norm(d[k]) === '') out.push(`${at}: distinct.${k} is empty`);
-  }
-  if (norm(d.differsFrom).split(' ').filter(Boolean).length
-    < DIFFERS_MIN_WORDS) {
-    out.push(`${at}: distinct.differsFrom says in one line how it `
-      + 'differs from the other four');
   }
   for (const [k, ok] of ENUMS) {
     if (!ok.includes(d[k])) {

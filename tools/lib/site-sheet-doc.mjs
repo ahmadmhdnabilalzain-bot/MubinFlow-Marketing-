@@ -2,7 +2,7 @@
 // names are kept in Latin letters as the brand writes them (LEDGER 4pu).
 // Every Arabic line passes the Arabic gate; the sheet's own lines go in
 // one call. Never Gemini.
-import { envelopeOf, fit, openItem } from './site-doc-frame.mjs';
+import { envelopeOf, openItem } from './site-doc-frame.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
 import { engineFaults } from './site-engine-check.mjs';
@@ -11,8 +11,8 @@ import { formatsOf, gatedLines, smartLeads, wordsNotUsed }
 
 export { smartLeads };
 
-const name = (kind, latin) => ({ kind, latinForm: fit(latin, 120),
-  arabicForm: fit(latin, 160), saidAs: fit(latin, 200),
+const name = (kind, latin) => ({ kind, latinForm: latin,
+  arabicForm: latin, saidAs: latin,
   inAnArabicLine: 'Kept in Latin letters as written, never translated '
     + 'or transliterated.', confirmation: {
     notKnown: 'Not known: you confirm it on your page.' } });
@@ -48,7 +48,7 @@ export async function arabicSheet(order, f, ctx) {
     register: 'msa', whereAndWhy: 'All pages: one register read by '
       + 'every Arabic reader in the UAE. Sample line in English: '
       + `"${lines.sample.en}"`,
-    sampleLine: fit(lines.sample.ar, 300) }],
+    sampleLine: lines.sample.ar }],
   address: 'plural', addressRule: 'Speak to readers in the plural, which '
     + 'covers a mixed audience; never to one man or one woman.',
   greetingsAndOccasions: 'No greeting or occasion line on the site.' },

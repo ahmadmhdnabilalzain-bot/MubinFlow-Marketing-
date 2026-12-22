@@ -137,8 +137,8 @@ test('msdf-text: wrong words are refused in words', async () => {
   assert.match(await said(mount('msdf-text', { text: ' ' }, '<p> </p>'),
     o()), /holds no words|no fallback/);
   const long = 'a'.repeat(121);
-  assert.match(await said(mount('msdf-text', { text: long },
-    `<p>${long}</p>`), o()), /121 letters; 120 is the most/);
+  assert.equal(await said(mount('msdf-text', { text: long },
+    `<p>${long}</p>`), o()), undefined);
 });
 
 test('ar-viewer: a plain model of the order is placed, the viewer is '

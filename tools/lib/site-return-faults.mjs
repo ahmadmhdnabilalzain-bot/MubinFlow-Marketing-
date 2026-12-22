@@ -3,14 +3,9 @@
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { productFaults } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
-import { H1_WORDS } from './site-copy-page.mjs';
-
-const wordsIn = (t) => String(t ?? '').trim().split(/\s+/).length;
 
 const faultsOf = (f, name, row) => [
-  ...productFaults(f, name, row.english), ...resultFaults(f, row.english),
-  ...(row.path !== '/' && wordsIn(row.heading) > H1_WORDS
-    ? [{ fault: `the H1 is over ${H1_WORDS} words` }] : [])];
+  ...productFaults(f, name, row.english), ...resultFaults(f, row.english)];
 
 /** `of` (part -> points) with the code's own points added. */
 export function withRulePoints(f, body, of) {

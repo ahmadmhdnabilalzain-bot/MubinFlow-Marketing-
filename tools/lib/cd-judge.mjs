@@ -55,10 +55,9 @@ export function pieceFromCapture(manifest) {
   const head = top.find((s) => s.heading?.trim());
   if (!head) throw new Error('the capture has no heading above the fold');
   const ctas = [...new Set(v.sections.flatMap((s) => s.buttons))]
-    .slice(0, 20);
+;
   const copy = v.sections.flatMap((s) => [s.heading, s.text])
-    .map((t) => (t ?? '').trim()).filter(Boolean)
-    .map((t) => t.slice(0, 1200)).slice(0, 60);
+    .map((t) => (t ?? '').trim()).filter(Boolean);
   return { headline: head.heading, ctas, copy,
     focal: c.marketingCdFocal(v) };
 }
@@ -109,12 +108,12 @@ export const faultsOf = (piece, brief, template) => ({ template,
     ?? null, hasResult: brief.results.length > 0,
   ...(piece.signed?.length ? { signed: piece.signed } : {}) });
 
-/** One line of the judge's words, cut to what the contract holds. */
-const text = (v, at, max = 500) => {
+/** One line of the judge's words, whole. */
+const text = (v, at) => {
   if (typeof v !== 'string' || !v.trim()) {
     throw new Error(`rubric: ${at} is missing`);
   }
-  return v.replace(/\s+/g, ' ').trim().slice(0, max);
+  return v.replace(/\s+/g, ' ').trim();
 };
 
 /** The judge's answer as scores, critiques, template and notes; throws
@@ -134,16 +133,16 @@ export function parseCd(answer, aspects) {
     const k = j.critique?.[a] ?? {};
     critique[a] = { visual: text(k.visual, `${a}.visual`),
       copy: text(k.copy, `${a}.copy`),
-      critique: text(k.critique, `${a}.critique`, 800) };
+      critique: text(k.critique, `${a}.critique`) };
   }
   if (typeof j.template?.yes !== 'boolean') {
     throw new Error('rubric: template.yes is missing');
   }
   return { scores, critique, template: { yes: j.template.yes,
-    reason: text(j.template.reason, 'template.reason', 300) },
-  notes: { concept: text(j.notes?.concept, 'notes.concept', 600),
-    copy: text(j.notes?.copy, 'notes.copy', 600),
-    art: text(j.notes?.art, 'notes.art', 600) } };
+    reason: text(j.template.reason, 'template.reason') },
+  notes: { concept: text(j.notes?.concept, 'notes.concept'),
+    copy: text(j.notes?.copy, 'notes.copy'),
+    art: text(j.notes?.art, 'notes.art') } };
 }
 
 export function median(xs) {

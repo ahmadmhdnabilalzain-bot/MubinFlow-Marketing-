@@ -170,6 +170,6 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
     if (d.trend) rec.trend = d.trend.format;
     return { ok: true, files, design: rec };
   } catch (e) {
-    return { ok: false, reasons: [String(e?.message ?? e).slice(0, 300)] };
+    return { ok: false, reasons: [String(e?.message ?? e)] };
   } finally { await b.close(); }
 }

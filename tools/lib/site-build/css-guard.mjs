@@ -7,8 +7,6 @@ import { arabicCss } from './arabic-css.mjs';
 import { oneScale } from './corners.mjs';
 import { hiddenWords } from './css-hide.mjs';
 
-export const CSS_LIMIT = 4000;
-
 // every style of our own that a seat's CSS can stand beside on a page
 const cssIn = (dir) => fs.readdirSync(new URL(dir, import.meta.url))
   .filter((f) => f.endsWith('.css')).sort()
@@ -53,7 +51,6 @@ export function cssFaults(css) {
   if (css === undefined || css === '') return [];
   if (typeof css !== 'string') return ['css: not a string'];
   const out = [...new Set([...breaches(css), ...breaches(arabicCss(css))])];
-  if (css.length > CSS_LIMIT) out.push(`css: over ${CSS_LIMIT} characters`);
   if (!balanced(css)) out.push('css: braces do not balance');
   return [...out, ...bans(css)];
 }

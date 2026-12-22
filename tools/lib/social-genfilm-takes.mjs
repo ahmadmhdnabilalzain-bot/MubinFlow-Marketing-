@@ -22,8 +22,7 @@ export const FIXES = {
   empty: 'The picture is never blank.' };
 const tried = async (fn) => {
   try { return await fn(); } catch (e) {
-    return { verdict: 'not run', reason: String(e?.message ?? e)
-      .slice(0, 200) };
+    return { verdict: 'not run', reason: String(e?.message ?? e) };
   }
 };
 const usd = (...xs) => Math.round(xs.reduce((a, x) => a + (x ?? 0), 0)
@@ -98,7 +97,7 @@ export async function retake({ s, got, file, id, make, speaker, d }) {
     // the second take was refused (the order's cap, fal): the first take
     // is paid for and kept; the film goes on, the refusal is recorded
     return { got, takes: [{ ...view(1, file, m1, c1, true), stopped:
-      `second take refused: ${String(e?.message ?? e).slice(0, 200)}` }],
+      `second take refused: ${String(e?.message ?? e)}` }],
     files: [] };
   }
   fs.writeFileSync(two, again.bytes);
