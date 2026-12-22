@@ -4,15 +4,15 @@
 import { conceptOf } from './website-makers.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
-import { englishOfScreen, firstScreen } from './site-first-screen.mjs';
-import { turnLines } from './site-turns.mjs';
+import { englishOfScreen, firstScreenDraft } from './site-first-screen.mjs';
+import { turnsDraft } from './site-turns.mjs';
 import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import {
   arabicItem, englishOnly, legalItem, legalLines, legalRow, missingLegal,
 } from './site-legal.mjs';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
-import { gateOnce, splitPage } from './site-gate-lines.mjs';
+import { gateGroups, gateOnce, splitPage } from './site-gate-lines.mjs';
 import { SHAPE, sectionsOf, shapeFaults } from './site-copy-shape.mjs';
 import {
   countFaults, footerFaultsOf, namedFaults,
@@ -138,13 +138,15 @@ const arabicFaults = (f, page, en) => (a) => {
 };
 
 const LINES = ['ctaLabelAr', 'ctaLabel2Ar', 'titleAr', 'descriptionAr'];
+const keyFor = (name) => slugOf(name).slice(1).replace(/\W+/g, '-')
+  || 'home';
 const stepOf = (name) =>
   `website-copy${slugOf(name).replaceAll('/', '-')}`;
 const HOME_STEP = stepOf('home');
 
-/** The page's Arabic through the gate; its corrected lines are kept,
- * and they meet the same rules as the writer's own. */
-async function gated(ctx, f, step, en, ar) {
+/** The page's Arabic as one group of the gate's batch: its corrected
+ * lines are kept, and they meet the same rules as the writer's own. */
+function pageGroup(f, step, en, ar) {
   const signed = step === HOME_STEP ? f.concept.headline.ar : null;
   const page = splitPage(ar.arabic, en.english);
   const lines = [...page.lines,
@@ -153,7 +155,7 @@ async function gated(ctx, f, step, en, ar) {
   const rebuilt = (back) => ({ ...ar, arabic: page.join(back),
     ...Object.fromEntries(back.filter((l) => LINES.includes(l.id))
       .map((l) => [l.id, l.ar])) });
-  return rebuilt(await gateOnce(ctx, step, lines, (back) => {
+  const check = (back) => {
     const { gloss, ...shown } = rebuilt(back);
     return [...faultLines(copyFaults(shown, f)),
       ...faultLines(sizeFaults(shown)),
@@ -161,7 +163,8 @@ async function gated(ctx, f, step, en, ar) {
         : headlineFaults(signed, shown.arabic)),
       ...shapeFaults(shown.arabic, { count: sectionsOf(en.english),
         home: step === HOME_STEP })];
-  }));
+  };
+  return { lines, check, rebuilt };
 }
 
 async function writePage(ctx, f, name) {
@@ -172,7 +175,8 @@ async function writePage(ctx, f, name) {
   const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
     task: arabicTask(name, en, f) }, arabicFaults(f, name,
     { ...en, arabicHeadline: f.concept.headline.ar }));
-  return { name, en, ar: await gated(ctx, f, step, en, ar) };
+  return { name, en, group: { key: keyFor(name),
+    step, ...pageGroup(f, step, en, ar) } };
 }
 
 /** Which field of the page each legal label becomes. */
@@ -187,12 +191,28 @@ const labelFaults = (f, sent) => (back) => {
   ...faultLines(copyFaults(said, f)), ...faultLines(sizeFaults(said))];
 };
 
-/** A legal page: the client's text as filed, our Arabic labels through
- * the gate. */
-export async function legalPage(ctx, f, name) {
+/** A legal page's group: the client's text as filed, our Arabic labels. */
+function legalGroup(ctx, f, name) {
   const sent = legalLines(f, name);
-  return { name, lines: await gateOnce(ctx, stepOf(name), sent,
-    labelFaults(f, sent)) };
+  return { name, group: { key: keyFor(name), step: stepOf(name),
+    lines: sent, check: labelFaults(f, sent) } };
+}
+
+/** A legal page alone through the gate. */
+export async function legalPage(ctx, f, name) {
+  const { group } = legalGroup(ctx, f, name);
+  return { name, lines: await gateOnce(ctx, stepOf(name), group.lines,
+    group.check) };
+}
+
+/** Every page's Arabic in one gate call. */
+async function gatedPages(ctx, drafts) {
+  const said = await gateGroups(ctx, 'website-copy-pages',
+    drafts.map((d) => d.group));
+  return new Map(drafts.map(({ name, en, group }) => {
+    const lines = said.get(group.key);
+    return [name, { name, en, lines, ar: group.rebuilt?.(lines) }];
+  }));
 }
 
 function pageRow({ name, en, ar }, f) {
@@ -226,6 +246,15 @@ async function briefOf(ctx, f) {
       address: 'Plural, to the business.' } };
 }
 
+/** The first screen and the tour lines, in one gate call. */
+async function screensAndTurns(ctx, f, concept, h1) {
+  const parts = [await firstScreenDraft(ctx, f, concept, h1),
+    await turnsDraft(ctx, f, concept)];
+  const said = await gateGroups(ctx, 'website-copy-screens',
+    parts.filter(Boolean).map((p) => p.group));
+  return parts.map((p) => p?.build(said.get(p.group.key)));
+}
+
 export async function websiteCopy(order, given, seats) {
   const ctx = { ...seats, gateRecords: new Set() };
   // a line the concept lacks is refused before any seat is paid
@@ -237,20 +266,19 @@ export async function websiteCopy(order, given, seats) {
   // for again on the next run
   const wanted = f.pages.filter((p) => !missingLegal(f, p));
   const done = await Promise.allSettled(wanted.map((p) =>
-    (LEGAL.test(p) ? legalPage : writePage)(ctx, f, p)));
+    (LEGAL.test(p) ? legalGroup : writePage)(ctx, f, p)));
   const bad = done.filter((d) => d.status === 'rejected');
   if (bad.length > 0) throw new Error(bad.map((b) => b.reason.message)
     .join(' | '));
+  const byName = await gatedPages(ctx, done.map((d) => d.value));
   const claim = f.concept.message && f.pages.some(isHome)
     ? await sized(ctx, f, { field: 'claim', max: 200,
       must: [f.concept.message] }) : '';
-  const byName = new Map(done.map((d) => [d.value.name, d.value]));
   const pages = wanted.map((p) => (LEGAL.test(p)
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
   const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
     ?? '')?.[1];
-  const screen = await firstScreen(ctx, f, concept, h1);
-  const turns = await turnLines(ctx, f, concept);
+  const [screen, turns] = await screensAndTurns(ctx, f, concept, h1);
   const brief = { ...await briefOf(ctx, f),
     ...copyRecord(order, f, rivalsOf(order), ctx.gateRecords) };
   const body = { brief, pages,
