@@ -2,6 +2,7 @@
 // Fetches the fonts and the test media into packages/studio/assets
 // (git-ignored), and makes the test sounds with FFmpeg. Sources and
 // licences are recorded in THIRD-PARTY.md. Safe to run again.
+// `--fonts` fetches the fonts alone.
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -143,6 +144,6 @@ function media() {
 
 fs.mkdirSync(tmp, { recursive: true });
 fonts();
-media();
+if (!process.argv.includes('--fonts')) media();
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('assets ready in', assets);
