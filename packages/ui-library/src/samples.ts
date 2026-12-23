@@ -71,12 +71,12 @@ export const SAMPLE_EN = {
       { id: "b", label: "Logo refresh", price: 900 },
       { id: "c", label: "Photo day", price: 1200 }] },
   quotes: [
-    { quote: "Enquiries doubled and half of them now arrive in Arabic.",
-      name: "Clinic owner", role: "Dental clinic, Dubai" },
-    { quote: "The monthly page is the only report I need to read.",
-      name: "Managing partner", role: "Property agency, Abu Dhabi" },
-    { quote: "They answered every question before we asked it.",
-      name: "Founder", role: "Coffee roaster, Sharjah" }],
+    { quote: "Your client's own words go here, with their permission.",
+      name: "Client name", role: "Example quote" },
+    { quote: "A second client's words go here, with their permission.",
+      name: "Client name", role: "Example quote" },
+    { quote: "A third client's words go here, with their permission.",
+      name: "Client name", role: "Example quote" }],
   logos: ["Coffee roaster", "Dental clinic", "Property agency",
     "Fashion label", "Law office", "Fitness studio"],
   badges: [
@@ -100,13 +100,16 @@ export const SAMPLE_EN = {
     { id: "q5", question: "How do I pay?",
       answer: "By card or bank transfer, in dirhams." }],
   stats: [{ icon: ic("globe"),
-      value: 120, suffix: "+", label: "Sites launched" },
-    { icon: ic("mail"), value: 18, suffix: "k", label: "Enquiries a year" },
-    { icon: ic("heart"), value: 96, suffix: "%", label: "Clients who stay" },
-    { icon: ic("clock"), value: 24, suffix: "h", label: "Longest reply time" }],
-  meters: [{ label: "Pages that load in under 3 seconds", value: 94 },
-    { label: "Posts published on time", value: 98 },
-    { label: "Enquiries answered in a day", value: 91 }],
+      value: 120, suffix: "+", label: "Example: Sites launched" },
+    { icon: ic("mail"), value: 18, suffix: "k", label:
+      "Example: Enquiries a year" },
+    { icon: ic("heart"), value: 96, suffix: "%", label:
+      "Example: Clients who stay" },
+    { icon: ic("clock"), value: 24, suffix: "h", label:
+      "Example: Longest reply time" }],
+  meters: [{ label: "Example: Pages that load in under 3 seconds", value: 94 },
+    { label: "Example: Posts published on time", value: 98 },
+    { label: "Example: Enquiries answered in a day", value: 91 }],
   milestones: [
     { when: "Week 1", title: "Kick-off", body: "We learn your "
       + "customers and goals." },
@@ -145,17 +148,19 @@ export const SAMPLE_EN = {
       excerpt: "Three numbers and one decision.",
       date: "2026-10-05", minutes: "3 min read", seed: 53 }],
   products: [
-    { name: "Starter site pack", price: 2500, was: 3200, href: "#r1",
+    { name: "Example: Starter site pack", price: 2500, was: 3200, href: "#r1",
       badge: "Sale", seed: 61, wasLabel: "Was" },
-    { name: "Photo day", price: 1200, href: "#r2", seed: 62,
+    { name: "Example: Photo day", price: 1200, href: "#r2", seed: 62,
       wasLabel: "Was" },
-    { name: "Search audit", price: 900, href: "#r3", seed: 63,
+    { name: "Example: Search audit", price: 900, href: "#r3", seed: 63,
       wasLabel: "Was" }],
   cases: [
     { title: "A clinic fills its week", result: "+82%",
-      summary: "More booked visits in four months.", href: "#k1", seed: 71 },
+      summary: "Example: More booked visits in four months.", href:
+      "#k1", seed: 71 },
     { title: "A roaster sells online", result: "3x",
-      summary: "Online orders in the first season.", href: "#k2", seed: 72 }],
+      summary: "Example: Online orders in the first season.", href:
+      "#k2", seed: 72 }],
   places: [
     { city: "Dubai", address: "Business Bay, Dubai",
       hours: "Sunday to Thursday, 9:00 to 18:00", phone: "+971 4 000 0000",
@@ -233,7 +238,7 @@ export const SAMPLE_EN = {
     story: "How we work", checklist: "Included in every plan",
     pricing: "Simple prices for a set period", table: "Compare plans",
     builder: "Build your package", testimonials: "What clients say",
-    big: "A client's words", logos: "Businesses we serve",
+    big: "A client's words", logos: "Example: Businesses we serve",
     badges: "Our promises", stats: "In numbers", meters: "Our standards",
     timeline: "Your first month", steps: "How it runs",
     faq: "Questions, answered", services: "Services", team: "The team",
