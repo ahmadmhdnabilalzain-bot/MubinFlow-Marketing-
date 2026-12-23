@@ -12,17 +12,18 @@ Times below are seconds in the desktop recording (273 s) unless "phone"
 page change at thirty.
 
 Recordings in the store: main walk good-meat-desktop.mp4 and phone walk
-good-meat-phone.mp4; the return visit is the study-c 038, 046, 053 desktop
-and 063 phone files.
+good-meat-phone.mp4. First return: study-c 038, 046, 053 desktop and 063
+phone. Second return: rec-20261223-2*-r18- 002, 012, 025 desktop, 032 phone
+and 038 tablet.
 
 ## 1. Page list
 
 Menu: Eat (United States, Singapore), Learn (Purpose, Process, FAQ),
 Stories, About (About us, Contact, Newsroom, Careers); legal links.
-Seen: home, both Eat pages, Process, Purpose, FAQ, Stories, the four About
-pages, an own not-found page. Not seen: a single story (our click went to
-another page), and the legal texts (the privacy link did nothing in two
-tries and the typed address gave the not-found page).
+Seen: home, both Eat pages, Process, Purpose, FAQ, Stories, a single story
+("A Family Affair"), the four About pages, Terms of use (last modified
+6 January 2022), the Privacy Policy (effective 1 January 2022) and an own
+not-found page. Both legal links open from the footer.
 
 ## 2. Arrival
 
@@ -79,7 +80,18 @@ Purpose page:
    "We only have this planet.", "Any choice we make...", "It's time we
    nurture both."
 
-Other pages, from the return visit:
+Story page (from a Stories card): full-screen picture with ragged
+film-frame side edges, text in a right-hand column, large pull quotes,
+full-width photographs and film stills, breadcrumb (Home, Stories, title),
+mailing form, footer. The Stories page adds an orange "Where to buy" block.
+
+Process, further down (phone walk of the second return): "Feeding" over a
+tank photograph that alternates with amber liquid, a black "Growth medium"
+list (glucose, protein, fats, fibre, vitamins, minerals, each with its
+source), a line drawing of a bird around a cultivator, "Division" over
+drifting double rings, then one line on not growing feathers or bones.
+
+Other pages, from the return visits:
 
 - Eat, United States: a film of skewers over smoke, "Tastes like chicken.",
   the restaurant story with a shop photograph, film clips, "This is GOOD
@@ -105,7 +117,7 @@ Other pages, from the return visit:
 
 No 3D model file and no canvas on the home page. Two videos. The hen reads
 as filmed footage. The rings and the splitting planet are flat line
-animation; how they are drawn could not be told from the recording.
+animation; whether it is vector or canvas does not show in a recording.
 
 ## 5. Materials, light, effects
 
@@ -142,7 +154,14 @@ another, the words below slide down, the arrow turns from down to up (about
 
 The icon pressed again closes it without choosing, and so does Escape. A
 word fades from orange back to white in about 0.15 s when the pointer
-leaves. Phone: a cream page with the four words, arrows and a cross.
+leaves. Phone: a cream page with the four words, arrows and a cross; a tap
+on Learn turns it orange, flips its arrow and fades in Purpose, Process and
+FAQ one by one (about 0.35 s). Tablet: the same cream list.
+
+FAQ: choosing a category slides the cream panel in from the right (about
+0.5 s), Escape slides it out (about 0.3 s) and leaves an outline box on the
+category. Tab moves the outline on and Return opens. An opened question flips
+its arrow up and shows the answer under it.
 
 ## 10. Page changes
 
@@ -165,18 +184,24 @@ then comes in word by word (0.35 s).
 | Arrow repeat | | loops while the pointer stays | each 1.7 s |
 | Learn | closed | sub-links fade in, arrow flips | 0.3 s |
 | Claim arrow | drawn | redraws itself with nobody pointing | 1.6 s |
-| Video (Eat) | film | a large orange play disc follows the pointer | |
-| Text link | with arrow | hover not filmed | |
-| Footer, Subscribe | small | hover not filmed | |
+| Video (Eat) | film | orange play disc follows the pointer | |
+| Play disc press | film | black player, a line drawing at centre | |
+| Footer link | white | hand cursor, no colour change | |
+| Social icon | white | the glyph changes under the hand | 0.1 s |
+| Subscribe | grey | brightens to white | |
+| Terms link | grey | dims | |
+| Carousel arrow | white, dim | next one slides in from the right | 0.9 s |
 
 The pointer is the system one. A round orange bulge showed for 0.15 s on the
 hero split edge (171.7 s) as the pointer crossed it.
 
 ## 12. Play
 
-Scroll and menu. On the Eat pages a play disc on the film (not pressed). On
-About a photograph carousel with arrows (not pressed). Nothing to drag was
-tried.
+Scroll and menu. On the Eat pages the play disc opens a black full-screen
+player; it drew only its line for about 20 s, and Escape closed it (page
+wipes back in about 0.4 s). On About a full-screen photograph carousel:
+arrows slide the next picture in and dim at either end; a drag and the Right
+key were tried on it. Nothing else invites a drag.
 
 ## 13. Pictures and film
 
@@ -207,7 +232,8 @@ pages seen.
 ## 17. Phone
 
 Same order, re-stacked: photograph on top, orange block below, each half a
-screen; claims break to three or four lines at the bottom of the picture.
+screen (the tablet, 768 wide, does the same and wipes on scroll);
+claims break to three or four lines at the bottom of the picture.
 Menu icon moves to top right; its menu is below. Page changes
 run as on desktop. Scrolled by swipe.
 
@@ -256,9 +282,14 @@ A cheap version would be a three-column feature grid with stock food.
 - Small client: colour-block hero, three claims, where to buy.
 - Recipe: photography, two short videos, CSS wipes and SVG lines; no 3D.
 
-Owed before this is complete: one story page (no second rental: the credit
-was below what the tool requires). Not seen, and why: legal texts (the link
-did not open), Process and Purpose on the phone.
+Unseen:
+
+- The choices in the Contact reason list: the visit tool refused the click
+  because it would send a form, and it was not worked around.
+- The film inside the Eat player: it drew its line and did not play in our
+  browser in about 20 s.
+- The Purpose page on the phone: the second tap in the submenu did not open
+  it; Process was scrolled through.
 
 ## Second look
 
@@ -266,17 +297,17 @@ did not open), Process and Purpose on the phone.
 |---|---|---|
 | 2026-12-23 | claim and card detail; ring and planet cycles; | listed |
 | | other pages; menu times; Eat play button | below |
+| 2026-12-23 | legal texts open; story page; Process to the end; FAQ, | the |
+| (return) | carousel, play disc, keys, phone submenu, tablet | three |
+| | | above |
 
 ## Where this stands
 
-Second look, 2026-12-23. `studied` stays unset until the return visit.
+Second look and second return visit, 2026-12-23. Ready for the lead;
+`studied` is not set here.
 
 - Counted with tools/sheets-seen.mjs, the sound picture included: desktop
-  82 of 82 sheets, phone 7 of 7 sheets. Return
-  files 038, 046, 053 (desktop) and 063 (phone) read at one picture a
-  second; close-ups cut at thirty for menu, page change, arrow, words, play.
-- Still open (visit): one story page; the legal texts; Process and Purpose
-  scrolled on the phone; the phone submenu; the tablet; hover of text and
-  footer links and Subscribe; an FAQ question opened; the Contact choices;
-  the Careers carousel arrows; the Eat play button; keys and drag.
-- Next step: that visit, then the table and the mark.
+  82 of 82 sheets, phone 7 of 7 sheets.
+- Return files read at one picture a second; close-ups cut at thirty for
+  menu, page change, arrow, words, play, FAQ panel, carousel, footer hover
+  and phone submenu.

@@ -13,14 +13,16 @@ Times below are on the recording's clock (kombu-desktop.mp4 unless said).
 
 Recordings in the store: main walk kombu-desktop.mp4 and phone walk
 kombu-phone.mp4; the return visit is the rec-20261223-17*-study-c-005, 012,
-019, 026 and 030 desktop files.
+019, 026 and 030 desktop files. Second return: rec-20261223-2*-r18- 041
+desktop, 049 and 051 phone, 053 tablet.
 
 ## 1. Page list
 
 Home (flavour slider), a flavour page per flavour, Products, Cocktails,
 About, Retailers, a blog link ("les dessous du like"), Contact, Privacy
-policy, the cart, an own not-found page. Seen: all of these. Flavour pages
-opened: two of the four, same layout. The blog link leads to a bare server
+policy, the cart, an own not-found page. Seen: all of these. All four
+flavour pages have been opened; they share one layout.
+The blog link leads to a bare server
 "404 Not Found" page (tried in two separate takes).
 
 ## 2. Arrival
@@ -60,7 +62,8 @@ Flavour page scroll (63.3-66.5 s)
   paragraph, ingredients. Then very large white words "better taste" and
   "healthy benefits", a repeating grid of the fruit, a photo of a hand
   holding the can, a large thin "01/04" with dots, and the footer. About
-  three screens (estimate).
+  three screens (estimate). Maple's copy opens "No need to hug trees", and
+  its photograph counter reads "01/03".
 
 Back to start (105.4-108.5 s)
 - About 2 s of blank, then the strawberry can and band slide in from the
@@ -80,7 +83,9 @@ Inner pages, from the return visit:
   hashtag.
 - Retailers: address or postcode field, distance list, search, a map, then
   an "interested?" form (business, name, email, phone, message, send). The
-  browser asks for the visitor's location (we did not answer).
+  browser asks for the visitor's location (we did not answer). The address
+  is /en/retailler/. The map marks clusters with counts; on a touch screen it
+  says to use two fingers to move it.
 - Contact: text, email, social links, then a form (name, email, subject,
   message, send; nothing filled). Privacy: handwritten title, plain text.
 - Not-found (the site's own, under /en/): a tiled "404" pattern that changes
@@ -131,7 +136,8 @@ dessous du like, contact, social links, en|fr, newsletter field) and the
 four cans stand in four colour quarters on the right. It closes upwards in
 about 0.7 s (13.3-14.0 s). On the phone it is one grey list, about 0.6 s
 (22.7-23.3 s), and the badge shows a cross. The footer repeats the list very
-large on every inner page.
+large on every inner page. On the phone the current page is underlined in
+the menu.
 
 ## 10. Page changes
 
@@ -149,18 +155,23 @@ header (logo, cart) carries over.
 | Cart block | black | turns the flavour colour; click: panel in |
 | Footer link | plain | thin underline draws in; its colour changes |
 | Menu badge | ring | phone: a blue tap flash, then a cross |
-| Mixed case | bold | underlined at rest |
-| Flavour tile | solid | not yet tried |
+| Mixed case | underlined | hand cursor only; click: cart panel in |
+| Flavour tile | upright can | can tips flat (0.4 s), block draws back |
+| | | from the left; click: that flavour's page |
+| en, fr | underline | same page reloads in French, about 2 s |
 
 A hand cursor on controls, otherwise the plain system cursor. Frames of the
 label roll: kombu-desktop.mp4 111.5-112.1 s.
 
 ## 12. Play
 
-Wheel or swipe changes flavour; dots and arrows are drawn; "discover"; add to
-cart; open the cart. The cart is a pale panel sliding in from the right over
+Wheel or swipe changes flavour; dots and arrows move it; "discover"; add to
+cart; open the cart. In the return take one press on the dots row moved to
+cherry; a later arrow press, the Right and Down keys and two drags did not
+change the slide. A drag only selects text and paints the can dark.
+The cart is a pale panel sliding in from the right over
 the whole screen (about 0.35 s, 115.07-115.45 s) with a turning blue arc and
-"We're getting your cart ready". It never filled in four openings (10 to
+"We're getting your cart ready". It never filled in five openings (10 to
 21 s each). "Continue shopping" closes it. Nothing was bought.
 
 ## 13. Pictures and film
@@ -194,9 +205,15 @@ flavour in about 1.7 s (7.8-9.5 s): the band bends and blends, cans slide,
 words fade out and in; no fruit cut-outs and no name or description are on
 the phone's screen. A second swipe did not change it in that take.
 
-Tablet (first screen only, from the frames): menu badge and logo, a corner
-cart, one large can, price and buttons under it; no flavour name or
-description 8 s after load.
+Inner pages on the phone: About is one column; Products stacks the four
+tiles, each on its fruit, with price and both buttons; Cocktails lists the
+recipes in one column; Contact stacks the form; Retailers stacks search, map
+and form. The footer is one large column.
+
+Tablet (768x1024): menu badge and logo, a corner cart, one large can, price
+and buttons under it, dots; no flavour name or description. Swipes and a dot
+tap were tried. About sets its text in two columns, Products is a 2 by 2
+grid, Cocktails runs two columns, Contact pairs name and email.
 
 ## 18. Speed
 
@@ -236,8 +253,13 @@ Faults a visitor meets: the cart does not load and the blog link is broken.
   fade, a wheel-step controller, a shop cart. The client supplies product
   photos, one line per flavour, price.
 
-Not seen, and why: two of the four flavour pages (same layout), the inner
-pages on the phone and tablet, sound (the site has none to switch).
+Unseen:
+
+- A filled cart and checkout: the cart panel never loaded, and nothing may
+  be bought.
+- Retailer search results: an address would have to be typed into a form,
+  which this study does not do.
+- A flavour page on the phone and tablet: neither walk opened one.
 
 ## Second look
 
@@ -245,16 +267,17 @@ pages on the phone and tablet, sound (the site has none to switch).
 |---|---|---|
 | 2026-12-23 | hover and press states; inner pages that move | listed |
 | | on their own; menu and change times; colours | below |
+| 2026-12-23 | four flavour pages; tile hover; French; keys and | the |
+| (return) | drag; inner pages on phone and tablet | three |
+| | | above |
 
 ## Where this stands
 
-Second look, 2026-12-23. `studied` stays unset until the return visit.
+Second look and second return visit, 2026-12-23. Ready for the lead;
+`studied` is not set here.
 
 - Counted with tools/sheets-seen.mjs, the sound picture included: desktop
-  62 of 62 sheets, phone 14 of 14 sheets. Return
-  files 005, 012, 019, 026, 030 read at one picture a second; close-ups cut
-  at thirty for change, page change, add to cart, menu, footer, cart, swipe.
-- Still open (visit): inner pages on phone and tablet; the other two flavour
-  pages; flavour tile and mixed case hover and press; dots and arrows;
-  keys and drag; the French switch; the tablet beyond the first screen.
-- Next step: that visit, then the table and the mark.
+  62 of 62 sheets, phone 14 of 14 sheets.
+- Return files read at one picture a second; close-ups cut at thirty for
+  change, page change, add to cart, menu, footer, cart, swipe, tile hover
+  and the French switch.
