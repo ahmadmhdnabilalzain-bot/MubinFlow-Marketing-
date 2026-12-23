@@ -58,6 +58,11 @@ background:var(--mf-bg);color:var(--mf-fg);}
 .mf-root :where(a){color:inherit;}
 .mf-root :focus-visible{outline:3px solid var(--mf-focus);outline-offset:3px;
 border-radius:var(--mf-r1);}
+/* at 200% text on a phone a long word may be wider than the screen: it
+then wraps rather than push the page sideways */
+.mf-root :where(h1,h2,h3,h4,p,li,small,strong,legend,label,output,span){
+overflow-wrap:anywhere;}
+.mf-root fieldset{min-inline-size:0;}
 .mf-h{font-weight:700;line-height:var(--mf-lh-h);letter-spacing:var(--mf-track);
 font-size:var(--mf-fs-h2);text-wrap:balance;}
 .mf-h1{font-size:var(--mf-fs-h1);font-weight:760;letter-spacing:-0.045em;}
