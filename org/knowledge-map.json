@@ -13161,6 +13161,17 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": "skills/taste/library/websites/kombu.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }

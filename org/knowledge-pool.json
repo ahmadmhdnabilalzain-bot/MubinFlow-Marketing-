@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2772,
-   "bytes": 14746150
+   "files": 2773,
+   "bytes": 14749237
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42607,6 +42607,13 @@
        "92a50f0069b42291",
        "taste",
        3065
+      ],
+      "kombu.md": [
+       "Kombu",
+       "Home slider of four flavours, a flavour page, c...",
+       "324cd05d0b0ddc5c",
+       "studies",
+       3087
       ],
       "kvart-cafe.md": [
        "Kvart café",
