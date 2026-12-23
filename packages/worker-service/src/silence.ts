@@ -3,6 +3,7 @@
 // the move on the document and tells the client. It never approves a
 // plan, a budget, a recommendation, a regulated client's piece, or
 // anything a person must release; the engine says so, not this file.
+import { MARKETING_SILENCE_DOCUMENTS } from "@payroll/contract";
 import {
   marketingApplyMove, marketingIsPieceDocument,
   marketingIsSilenceProof, marketingSilenceProof,
@@ -14,7 +15,8 @@ import {
 import {
   marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
 } from "@payroll/marketing/marketing";
-import { mailPiece, pieceWindow } from "./piece-mail";
+import { clientTold } from "./client-told";
+import { mailPiece } from "./piece-mail";
 import type { ServiceRecords } from "./records";
 import { CLIENT_RULES_DEFAULT, type ClientRules } from "./settings";
 import type { ServicePorts } from "./types";
@@ -195,7 +197,9 @@ export async function approveBySilence(ports: ServicePorts,
     if (!d) continue;
     let since = await shownAt(records, idOf(w.client, s), now);
     let window = rules.silenceHours;
-    if (marketingIsPieceDocument(s.artifact)) {
+    // every document silence can approve is mailed to the client
+    if (marketingIsPieceDocument(s.artifact)
+      || MARKETING_SILENCE_DOCUMENTS.includes(s.artifact)) {
       // the client is told their own window, so not while it is unread;
       // and the window runs only from when they were really told
       if (unread) continue;
@@ -204,12 +208,12 @@ export async function approveBySilence(ports: ServicePorts,
       const waited = was === null ? 0 : Math.max(0, (Date.parse(now)
         - Date.parse(later(since, was))) / 3_600_000);
       await mailPiece(ports, records, w.client, s, now, waited, answer);
-      const told = await toldAt(records, w.client, `${key}/preview`);
-      if (told === null) continue;
-      const held = await pieceWindow(ports, records, w.client, s, now,
-        answer, later(since, told));
-      window = held?.hours ?? "never";
-      since = held?.since ?? later(since, told);
+      const heard = await clientTold(ports, records, w.client, {
+        base: key, keys: [`${key}/preview`], shownAt: since, now,
+        hours: answer });
+      if (!heard) continue;
+      window = heard.window;
+      since = heard.since;
     }
     const v = marketingSilenceVerdict({ artifact: s.artifact,
       step: s.kind as "client-approve" | "release",

@@ -92,3 +92,8 @@ Thursday 24 Dec at 12:00.
     Your answer time has changed. Nothing waiting for you is approved before
 Thursday 24 Dec at 00:00.
   never, no idea picked after 51 h, team item: open
+
+The logo kit, its mail queued but not sent
+  after 5 days queued, kit accepted: false
+  47 h after the send, accepted: false
+  49 h after the send, accepted: true
