@@ -162,3 +162,16 @@ ccb050eb6cf3 packages/marketing/tests/marketing/services/inherited.ts
 3387a6860855 packages/marketing/tests/marketing/services/intake-arabic-store.test.ts
 760e57a8e81d packages/marketing/tests/marketing/services/intake-chat-arabic.test.ts
 cc59892bdeb7 packages/marketing/tests/marketing/services/intake-chat-facts.test.ts
+cf0d35dee91c packages/marketing/tests/marketing/services/intake-chat-friendly.test.ts
+53d4e2265cb1 packages/marketing/tests/marketing/services/intake-chat-kit.ts
+dd96d4967f6a packages/marketing/tests/marketing/services/intake-chat-positioning.test.ts
+2918222e9ae1 packages/marketing/tests/marketing/services/intake-chat-reopen.test.ts
+28eba6580efb packages/marketing/tests/marketing/services/intake-chat-scenario.test.ts
+7c3e77ce5584 packages/marketing/tests/marketing/services/intake-chat-sector.test.ts
+89737fd47562 packages/marketing/tests/marketing/services/intake-chat-settle.test.ts
+d3d67cbaf914 packages/marketing/tests/marketing/services/intake-chat-social.test.ts
+7950e2a116af packages/marketing/tests/marketing/services/intake-chat-terms.test.ts
+4efc03094852 packages/marketing/tests/marketing/services/intake-chat.test.ts
+23972691dbdf packages/marketing/tests/marketing/services/intake-fields-parity.test.ts
+e416d6c02f42 packages/marketing/tests/marketing/services/intake-guard.test.ts
+5ab0dcf6c644 packages/marketing/tests/marketing/services/intake-join.test.ts
