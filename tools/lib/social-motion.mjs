@@ -199,6 +199,9 @@ export async function renderClip(comp, dir) {
  * made first, in a work folder removed after. */
 export async function renderMotion({ motion, plate, id, dir, doors,
   files }) {
+  const { drawnRefusal } = await import(pkg('studio/src/drawn.ts'));
+  const drawn = drawnRefusal(motion.component, motion.props);
+  if (drawn) return { ok: false, message: drawn };
   const hash = createHash('sha256').update(plate).digest('hex')
     .slice(0, 16);
   const plates = path.join(studioDir, 'assets', 'plates');

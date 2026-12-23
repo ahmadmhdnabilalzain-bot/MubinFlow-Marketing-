@@ -111,7 +111,7 @@ test('icons: no console error, no failed request, on a hardened page',
 test('a link inside a block that draws is not under its canvas',
   { skip, timeout: 120000 }, async () => {
     const d = tmp();
-    const html = SHELL('<div data-mf-block="strands-hair" data-mf-props=\''
+    const html = SHELL('<div data-mf-block="shader-lines" data-mf-props=\''
       + '{}\' style="min-height:420px"><h2 id="b">Book</h2><p>Colour and '
       + 'care, readable without script.</p><a href="#b" style="display:'
       + 'inline-flex;align-items:center;min-height:48px;padding:0 24px">'
@@ -222,8 +222,8 @@ test('motion: a canvas gets a pause control that holds and releases '
   + 'its frames, and none under reduced motion', { skip, timeout: 120000 },
 async () => {
   const d = tmp();
-  const r = await assemble(SHELL('<div data-mf-block="strands-hair" '
-    + 'data-mf-props=\'{}\' style="min-height:300px"><p>Strands, readable '
+  const r = await assemble(SHELL('<div data-mf-block="shader-lines" '
+    + 'data-mf-props=\'{}\' style="min-height:300px"><p>Lines, readable '
     + 'without script.</p></div>'), { dir: d, files: [] });
   fs.writeFileSync(path.join(d, 'index.html'), r.html);
   await hardenSite(d, { name: 'Test Co' });

@@ -21,18 +21,20 @@ const one = (id, over, inner) => {
   const m = mountOf(id, over);
   return pageOf([], inner ? m.replace(MOUNTS[id].inner, inner) : m);
 };
+const { DRAWN_BLOCKS } = await import('./lib/drawn-objects.mjs');
 const FOLDERS = fs.readdirSync('packages/site-runtime/src/fx')
   .filter((f) => fs.existsSync(`packages/site-runtime/src/fx/${f}/index.ts`));
 const SERVED = new Set(['bg-liquid', 'bg-retro', 'cursor-image', 'gallery-fx',
   'electric', 'globe', 'glow-surfaces', 'lanyard', 'micro-tactile',
   'nav-fx', 'paper-fx', 'path-scrub', 'site-utils', 'text-cycle', 'text-gl',
   'text-glyph', 'text-marks', 'text-swap',
-  'webcam-grid']);
+  'webcam-grid'].filter((id) => !DRAWN_BLOCKS[id]));
 
 test('every folder of fx is a block or is held out, with a reason', () => {
   for (const f of FOLDERS) {
     // live-cursors needs a relay beside the page: its own test file
-    if (f === 'gallery-fx' || f === 'live-cursors' || SERVED.has(f)) continue;
+    if (f === 'gallery-fx' || f === 'live-cursors' || SERVED.has(f)
+      || DRAWN_BLOCKS[f]) continue;
     assert.ok(FX_HELD_OUT[f], `${f}: neither a block nor held out`);
   }
   for (const f of Object.keys(FX_HELD_OUT)) {
@@ -78,6 +80,14 @@ test('every block mounts from its placed data and keeps its words',
       assert.equal((a.html.match(/<script\b/g) ?? []).length, 1);
     }
   });
+
+test('the folders that draw an object are refused', async () => {
+  for (const id of ['globe', 'lanyard']) {
+    assert.match(await say(pageOf([], mountOf(id))),
+      /objects are never drawn in code/, id);
+    assert.doesNotMatch(summaryOf(), new RegExp(`- ${id}:`), id);
+  }
+});
 
 test('a bad prop is refused in words, for every block', async () => {
   for (const id of SERVED) {
