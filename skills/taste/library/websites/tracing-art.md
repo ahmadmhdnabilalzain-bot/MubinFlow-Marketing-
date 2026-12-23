@@ -89,7 +89,8 @@ under each.
 
 ## 14. Sound
 
-None heard on the recordings; no switch found.
+Silent: only a faint blip at the very start and end of the phone
+recording; no switch found.
 
 ## 15. Words
 

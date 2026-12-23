@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2772,
-   "bytes": 14762072
+   "bytes": 14762259
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42667,9 +42667,9 @@
       "siena-film.md": [
        "Siena Film Foundation",
        "sources: Niccolò Miranda and others on one, ano...",
-       "9d4d248af0cdc31e",
+       "d7c97c4084bcdb14",
        "studies",
-       5430
+       5513
       ],
       "simetra-bio.md": [
        "Simetra Biosciences",
@@ -42695,9 +42695,9 @@
       "star-atlas.md": [
        "Star Atlas",
        "separate 3D \"Experience\" site",
-       "1abde34110648c52",
+       "d35920e0599aac5f",
        "studies",
-       6360
+       6418
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
@@ -42709,9 +42709,9 @@
       "tracing-art.md": [
        "Tracing Art",
        "floating pictures",
-       "94b6fc03a55dfbd0",
+       "b45388046570a8f3",
        "studies",
-       4755
+       4801
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",

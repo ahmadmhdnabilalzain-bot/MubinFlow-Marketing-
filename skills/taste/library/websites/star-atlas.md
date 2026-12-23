@@ -97,9 +97,10 @@ different depths that drift as one scrolls.
 
 ## 14. Sound
 
-Main site: the films play with an orchestral sci-fi score and effects.
-Experience: a low synth drone, with a sound toggle by the "scroll" mark
-at the foot.
+Main site: silent; its films autoplay without sound (measured on the
+recording). Experience: a low synth drone starts after "click, enter"
+(peak about -38 dB), with a sound toggle by the "scroll" mark at the
+foot.
 
 ## 15. Words
 

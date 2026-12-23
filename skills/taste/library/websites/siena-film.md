@@ -94,7 +94,8 @@ film pages.
 
 ## 14. Sound
 
-None heard before a trailer; no sound switch seen.
+Silent but for one short click-like sound near 173 s of the desktop
+walk, on a press; no sound switch seen. Trailers were not played.
 
 ## 15. Words
 
