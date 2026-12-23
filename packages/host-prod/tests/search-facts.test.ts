@@ -4,7 +4,7 @@
 // asks the model, through the door, the questions agreed in the brief.
 import { describe, expect, it } from "vitest";
 import {
-  newSearchOrder, tickSearchOrder,
+  newSearchOrder,
 } from "@payroll/marketing-worker-service";
 import {
   agreedQuestions, namedIn, reportFacts, searchDoors, type Ask, type GscDoor,
@@ -102,7 +102,7 @@ describe("the AI-answer check", () => {
 });
 
 describe("the month report over the doors", () => {
-  it("is written from the facts, asks once, and files the figures",
+  it("is written from the facts, asked once",
     async () => {
       const tasks: { role: string; task: string }[] = [];
       const ask: Ask = async (a) => { tasks.push(a); return a.role ===
@@ -114,12 +114,13 @@ describe("the month report over the doors", () => {
       const o = order();
       const first = await ports.facts!(o);
       o.facts = first;
-      await ports.report!(o);
+      const before = tasks.length;
+      expect(await ports.report!(o)).toContain("Month report.");
+      expect(tasks.length - before).toBe(1);
       const rep = tasks.at(-1)!;
       expect(JSON.parse(rep.task).searchConsole).toMatchObject({
         clicks: 3, position: 12.1 });
       expect(JSON.parse(rep.task).answers).toMatchObject({
         state: "checked" });
-      expect(typeof tickSearchOrder).toBe("function");
     });
 });

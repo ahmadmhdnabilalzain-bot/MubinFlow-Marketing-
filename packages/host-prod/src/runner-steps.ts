@@ -29,6 +29,7 @@ import { pgRecords } from "./kv";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { commerceSweep } from "./commerce-shop";
+import { tidyForms } from "./form-receiver";
 import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
@@ -260,6 +261,7 @@ function mailStep(h: ProdHost, w: RunnerWiring): RunnerStep {
     if (!m.transport) return { sent: 0, note: "mail not sent: no "
       + "provider configured" };
     const out = await drainOutbox(h, m.transport);
+    await tidyForms(h, process.env["MARKETING_OPERATIONS_EMAIL"]);
     await reportMail(h, m.transport, m.why);
     return out;
   } };

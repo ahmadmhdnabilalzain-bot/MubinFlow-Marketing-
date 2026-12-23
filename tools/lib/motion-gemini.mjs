@@ -277,14 +277,17 @@ export async function describeVideo(file, { usage, date, root, askFn,
     model: done[0].model, date });
   const problems = noteProblems(note);
   if (problems.length > 0) return { note: null, asks, problems, refused };
+  // kept before the speech step: a failure there must not cost the
+  // description again
+  writeNote(note, root);
   // on by default: speech-to-text runs through fal (fal-scribe.mjs)
   const voice = withVoice
     ? await voiceOf(file, measured.hasAudio, usage, voiceAsk) : null;
   if (voice) {
     note.voiceLanguage = voice.language;
     if (voice.arabic) note.arabicVoice = voice.words;
+    writeNote(note, root);
   }
-  writeNote(note, root);
   return { note, asks, problems: [], refused };
 }
 

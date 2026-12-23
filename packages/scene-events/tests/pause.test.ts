@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import type { Browser } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { clientLine } from "../../../org/client-arabic/lines";
 import { chromiumFound, launch } from "../live/bundle";
+import { WORDS } from "../src/pause";
 
 const has = chromiumFound();
 let browser: Browser;
@@ -42,8 +44,14 @@ async function open(lang: string, loop: number | undefined,
 }
 const count = (p: any) => p.evaluate(() => (window as any).v.length);
 
+it("carries the gated words, letter for letter", () => {
+  const [stop, go] = ["pause", "play"].map((k) =>
+    clientLine(`ui-words.${k}`));
+  expect(WORDS).toEqual({ en: [stop!.en, go!.en], ar: [stop!.ar, go!.ar] });
+});
+
 describe.skipIf(!has)("looping stages", () => {
-  it.each([["en", "Pause", "Play"], ["ar", "إيقاف", "تشغيل"]])(
+  it.each([["en", "Pause", "Play"], ["ar", "إيقاف مؤقت", "تشغيل"]])(
     "%s: stop and restart", async (lang, stop, go) => {
       const p = await open(lang, 4000);
       const b = p.getByRole("button", { name: stop });

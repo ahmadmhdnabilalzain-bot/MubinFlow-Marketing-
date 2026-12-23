@@ -155,6 +155,14 @@ describe("the shop door", () => {
     expect(r.status).toBe(200);
   });
 
+  it("sweeps the other clients past a record that no longer reads",
+    async () => {
+      const w = await world();
+      await w.h.db.query("insert into host_kv values "
+        + "('svc/commerce-settings', 'broken', '{}', 'x')");
+      await expect(commerceSweep(w.h)).resolves.toBeUndefined();
+    });
+
   it("never uses a door that is not the client's", async () => {
     const ours = recordedDoor("acct-ours");
     const w = await world({ doorFor: () => ours }, "acct-client");

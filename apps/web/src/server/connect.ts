@@ -41,9 +41,21 @@ export interface ConnectDriver {
   returnId(platform: string): string;
   /** Why this platform cannot be signed in here, or null. */
   why(platform: string): string | null;
+  /** Google Ads: the client's choice of account and their words. */
+  gads?: GadsChoice;
   /** The typed address does not name the account the sign-in needs. */
   unnamed(platform: string, typed?: string): boolean;
 }
+
+export type GadsWordsIn = { finalUrl: string; keywords: string[];
+  headlines: string[]; descriptions: string[]; wholeUae: boolean };
+export type GadsView = { accounts: { id: string; name: string;
+  currency: string }[]; customer?: string; words?: GadsWordsIn };
+export type GadsChoice = {
+  view(client: string): Promise<({ ok: true } & GadsView) | Said>;
+  choose(client: string, customer: string, words: GadsWordsIn):
+  Promise<Done>;
+};
 
 type Raw = { ok: boolean; code?: string; message?: string;
   url?: string };
@@ -138,6 +150,8 @@ export function connectDriver(o: { signIns: Partial<Record<string,
         ? ` (${o.why(id)})` : ""}`
       : `not connected: no connector serves ${platform}` });
   return {
+    gads: gadsChoice(o.signIns["google-ads"], o.cap,
+      () => refuse("google-ads", "google-ads")),
     returnId: (p) => p === ADS_ACCOUNT ? ADS_RETURN : o.owner[p] ?? p,
     why: (p) => { const { id, si } = of(p);
       return si ? null : refuse(p, id).message; },
@@ -177,6 +191,25 @@ export function connectDriver(o: { signIns: Partial<Record<string,
   };
 }
 
+function gadsChoice(signIn: unknown, cap: MarketingLinkCapability,
+  off: () => Said): GadsChoice {
+  const g = signIn as { accounts(c: string): Promise<Raw>;
+    choose(cap: unknown, c: string, id: string, w: GadsWordsIn):
+    Promise<Raw> } | undefined;
+  return {
+    async view(client) {
+      if (!g) return off();
+      const r = await g.accounts(client);
+      return r.ok ? r as unknown as { ok: true } & GadsView : fail(r);
+    },
+    async choose(client, customer, words) {
+      if (!g) return off();
+      const r = await g.choose(cap, client, customer, words);
+      return r.ok ? { ok: true } : fail(r);
+    },
+  };
+}
+
 /** A host with no platform sign-in says so, by name. */
 export const noConnect = (why: string): ConnectDriver => ({
   returnId: (p) => p,
@@ -206,6 +239,7 @@ export function scriptedConnect(o: { link: Link;
     Map<string, { client: string; platform: string; seat: string }> };
   const held = (g.__mubinConnect ??= new Map());
   return {
+    gads: scriptedGads(),
     returnId: (p) => p,
     why: () => null,
     unnamed: () => false,
@@ -236,6 +270,29 @@ export function scriptedConnect(o: { link: Link;
     async unlink(a) {
       const r = await o.unlink(a.client, a.platform);
       return r.ok ? { ok: true } : fail(r);
+    },
+  };
+}
+
+/** Two made-up accounts for a scripted run; the choice is kept in this
+ * process only, and words are checked as the form asks for them. */
+function scriptedGads(): GadsChoice {
+  const g = globalThis as unknown as { __mubinGads?:
+    Map<string, { customer: string; words: GadsWordsIn }> };
+  const kept = (g.__mubinGads ??= new Map());
+  return {
+    view: async (client) => ({ ok: true, accounts: [
+      { id: "1234567890", name: "Demo Bakery", currency: "AED" },
+      { id: "2345678901", name: "Demo Bakery events", currency: "AED" }],
+    ...kept.get(client) }),
+    async choose(client, customer, words) {
+      if (!words.finalUrl.startsWith("https://")
+        || words.headlines.length < 3 || words.descriptions.length < 2
+        || !words.keywords.length) {
+        return { ok: false, code: "invalid-input", message: "words" };
+      }
+      kept.set(client, { customer, words });
+      return { ok: true };
     },
   };
 }

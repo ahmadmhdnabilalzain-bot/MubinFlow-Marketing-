@@ -61,3 +61,16 @@ describe("a Zoho token", () => {
       code: "platform-error" });
   });
 });
+
+describe("a Zoho grant that was refused", () => {
+  it("is not sent again until a day has passed", async () => {
+    const z = await setup(() => json(200, { error: "invalid_code" }));
+    expect((await z.read()).code).toBe("token-lapsed");
+    z.at("2026-12-07T07:01:00.000Z");
+    expect((await z.read()).message).toMatch(/connect Zoho CRM again/);
+    expect(z.tokens()).toHaveLength(1);
+    z.at("2026-12-08T07:01:00.000Z");
+    await z.read();
+    expect(z.tokens()).toHaveLength(2);
+  });
+});

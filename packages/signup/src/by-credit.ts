@@ -8,16 +8,18 @@ import type { FlowDeps } from "./flow";
 import { ensureInvoice } from "./invoice";
 import { refuse, type R } from "./result";
 
-export const creditSettler = (d: FlowDeps) =>
+export const settleCovered = (d: FlowDeps) =>
   async (client: string, id: string): Promise<R<{ invoice: string }>> => {
     const o = await d.book.order(client, id);
     if (!o) return refuse("no-order", "No such order.");
+    // asked here, where paid is written, and not only by the caller
+    if (!(o.grossFils > 0) || o.creditFils !== o.grossFils) {
+      return refuse("not-covered", "The credit does not cover this order.");
+    }
     const at = d.now().toISOString();
     const paid: Order = { ...o, state: "paid", paidAt: at };
-    if (o.creditFils > 0) {
-      await d.book.settle({ id: `credit-${id}`, client, order: id,
-        kind: "paid", amountFils: o.creditFils, at }, paid);
-    } else await d.book.saveOrder(paid);
+    await d.book.settle({ id: `credit-${id}`, client, order: id,
+      kind: "paid", amountFils: o.creditFils, at }, paid);
     const inv = await ensureInvoice({ book: d.book,
       supplier: d.supplier, order: paid, at });
     if (!inv) return refuse("no-invoice", "No invoice number yet.");

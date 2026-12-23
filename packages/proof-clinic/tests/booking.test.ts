@@ -73,6 +73,9 @@ describe("booking form", () => {
     expect(await page.getAttribute("#submit", "aria-busy")).toBe("true");
     await page.waitForSelector("#s-ok:not([hidden])");
     expect(await page.textContent("#ref")).toMatch(/^SD-[0-9A-Z]{6}$/);
+    // a sample form says so: nothing was received and nobody will call
+    expect(await page.textContent("#s-ok")).toContain("nothing is sent");
+    expect(await page.textContent("#s-ok")).not.toMatch(/received|call you/i);
     expect(await page.isVisible("#book")).toBe(false);
     await page.click("#again");
     expect(await page.isVisible("#book")).toBe(true);

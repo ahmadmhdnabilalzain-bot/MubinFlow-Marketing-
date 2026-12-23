@@ -1,49 +1,69 @@
-// People in a generated film against the owner's bar (LEDGER 4zj): a
-// few frames of every shot that shows anyone go to the realism judge; a
-// shot that looks made never reaches the client. The judge sees the
-// shots before captions and screens are laid on them.
-import { spawnSync } from 'node:child_process';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
+// People in a generated film against the owner's bar (LEDGER 4zj, 4ox):
+// the video viewer writes what each shot shows of its people, and a
+// judge seat weighs those words against the same bar as a picture. No
+// frame is cut for any model. A shot that looks made never reaches the
+// client; the judge sees shots before captions and screens are laid on.
+import { meteredAsk } from './people-read.mjs';
+import { ADULTS, adultsSeen, BAR } from './people-judge.mjs';
+import { judged } from './people-shoot.mjs';
+import { watchPeople } from './motion-people.mjs';
 
-/** Where in a shot the frames are taken, as parts of its length. */
-export const AT = [0.2, 0.5, 0.8];
+const unread = (why) => Object.assign(new Error(`${why}, so nobody looked `
+  + 'at the shot'), { unreadable: true });
 
-function frameOf(file, seconds) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ff-'));
-  try {
-    const out = path.join(dir, 'f.png');
-    const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss',
-      String(seconds), '-i', file, '-frames:v', '1', out]);
-    if (r.status !== 0 || !fs.existsSync(out)) throw new Error(
-      'a frame of the shot could not be cut, so nobody looked at it');
-    return fs.readFileSync(out);
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+const TASK = (seen) => `${BAR}You did not see the film. A viewer who did `
+  + 'wrote down what its people look like; it judged nothing. Would a person '
+  + 'scrolling take these people for real? Answer no only for a tell a '
+  + 'viewer would notice (waxy or embossed skin, dead eyes, painted hair, '
+  + 'wrong anatomy, a second copy of a person, warping, lips off the sound, '
+  + 'garbled words). Answer one JSON object only: {"believed":true|false,'
+  + '"tells":[{"where","tell"}],"change":"the words to add to the prompt so '
+  + 'the next take has none of them"}.\n\nWHAT WAS SEEN:\n'
+  + seen.map((x) => `- ${x}`).join('\n');
+
+async function described(watch, file) {
+  const got = await watch(file);
+  if (got?.youngest === 'nobody') return got;
+  if (typeof got?.youngest !== 'number' || !Array.isArray(got.seen)
+    || !got.seen.some((x) => String(x).trim())) {
+    throw unread('the viewer described no person');
+  }
+  return got;
 }
 
-/** The port: `{ believed, change }` of one shot. `age(bytes)` says who
- * is visible; `judge(bytes)` is the realism judge. */
-export const looksRealDoor = ({ age, judge }) => async (file, seconds) => {
-  for (const part of AT) {
-    const bytes = frameOf(file, seconds * part);
-    if ((await age(bytes)).youngest === 'nobody') continue;
-    const v = await judge(bytes);
-    if (!v.believed) return v;
+async function verdict(ask, model, seen) {
+  const r = await ask({ step: 'judge', model, task: TASK(seen), files: [] });
+  let a;
+  try { a = JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]); } catch {
+    throw unread('the judge gave no answer to read');
   }
-  return { believed: true };
+  if (typeof a.believed !== 'boolean') throw unread('the judge gave no '
+    + 'verdict');
+  return a;
+}
+
+/** The port: `{ believed, change }` of one shot. `watch(file)` is the
+ * video viewer; `ask` the judge seat, on `model`. */
+export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
+  const got = await judged((f) => described(watch, f), file);
+  if (got.youngest === 'nobody') return { believed: true };
+  const a = await judged((s) => verdict(ask, model, s), got.seen);
+  if (!adultsSeen(got)) return { believed: false, change: ADULTS };
+  return { believed: a.believed, change: a.change || (a.tells ?? [])
+    .map((t) => `${t.where}: ${t.tell}`).join('; ') };
 };
 
-/** The real judges of an order, the same ones its pictures meet. */
+/** The real viewer and judge seat of an order. */
 export function filmJudges({ job, dir }) {
-  const o = { job, dir, d: {} };
-  const load = () => import('./people-verdict.mjs');
-  return { age: async (b) => (await load()).ageOf(o, b),
-    judge: async (b) => {
-      const { judged } = await import('./people-shoot.mjs');
-      const { judgeOf } = await load();
-      return judged((x) => judgeOf(o, x), b);
-    } };
+  const seat = meteredAsk(job);
+  return { watch: (file) => watchPeople(file, { job, dir,
+    step: 'social-film-people', role: 'motion-notes',
+    service: 'social-content' }),
+  async ask(call) {
+    const { loopConfig, loopModels } = await import(
+      './gen-loop-config.mjs');
+    return seat({ ...call, model: loopModels(loopConfig()).review });
+  } };
 }
 
 /** '' when every shot passes, else why the film is stopped. Every shot

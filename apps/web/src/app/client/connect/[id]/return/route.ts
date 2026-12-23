@@ -38,7 +38,9 @@ export async function GET(req: NextRequest,
     ...(q.get("code") ? { code: q.get("code")! } : {}),
     ...(q.get("error") ? { error: q.get("error")! } : {}),
     ...(typed ? { typed } : {}) });
-  const to = r.ok ? `${SETUP}&r=ok` : `${SETUP}&e=${r.code}`;
+  // Google Ads: the client now says which account and what to say
+  const to = !r.ok ? `${SETUP}&e=${r.code}` : platform === "google-ads"
+    ? "/client/connect/google-ads-account" : `${SETUP}&r=ok`;
   const out = NextResponse.redirect(new URL(withBase(to), req.url), 303);
   out.cookies.delete({ name: CONNECT_COOKIE,
     path: cookiePath("/client/connect") });

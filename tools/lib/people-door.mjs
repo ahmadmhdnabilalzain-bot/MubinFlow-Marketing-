@@ -98,6 +98,11 @@ export async function placeShot(o, { prompt, uploads = [] }) {
     files.drop?.();
     throw new AgeRefused('the picture may show someone under age');
   }
+  // people in it were judged for age only, never for looking made
+  if (!t.verdict.believed) {
+    files.drop?.();
+    throw new Error('the scene asked with nobody in it still shows people');
+  }
   return { ...t, costUsd: cost };
 }
 

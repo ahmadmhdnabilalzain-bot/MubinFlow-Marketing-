@@ -45,8 +45,16 @@ export type Saved = CommerceSettings & { savedAt: string };
 
 const records = (h: ProdHost) => pgRecords(h.db, () => h.time.iso());
 
-export const readSettings = (h: ProdHost, client: string):
-Promise<Saved | undefined> => records(h).get("commerce-settings", client);
+/** A record that no longer reads is no settings, never a crash that
+ * stops the sweep for every other client. */
+export async function readSettings(h: ProdHost, client: string):
+Promise<Saved | undefined> {
+  const had = await records(h).get<Saved>("commerce-settings", client);
+  if (!had) return undefined;
+  const { savedAt, ...rest } = had;
+  const p = CommerceSettings.safeParse(rest);
+  return p.success ? { ...p.data, savedAt } : undefined;
+}
 
 /** Every client who has a booking page or a shop. */
 export const commerceClients = async (h: ProdHost): Promise<string[]> =>

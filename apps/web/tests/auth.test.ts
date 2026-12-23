@@ -54,9 +54,11 @@ describe("sign-in by e-mail code (Supabase, no link)", () => {
     });
 
   it("keeps the token out of what it says", async () => {
-    const r = await script(400, { error_description:
-      "token has expired" }).verifyCode("a@example.test", "1");
+    const r = await script(400, { error_description: "token has expired",
+      access_token: "secret-token-value" })
+      .verifyCode("a@example.test", "1");
     expect(r).toEqual({ ok: false, message: "token has expired" });
+    expect(JSON.stringify(r)).not.toContain("secret-token-value");
   });
 });
 

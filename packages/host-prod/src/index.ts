@@ -73,3 +73,4 @@ export { adsFormGate, FILL_THE_FORM } from "./ads-checkout";
 export { adsMaker, creativesFrom, panelReadOver } from "./ads-maker";
 export { hostTakes, inflightOf, videoGate, VIDEO_INFLIGHT_DEFAULT,
   VIDEO_INFLIGHT_ENV } from "./vendor-gate";
+export { formRequest, receiveSite, tidyForms } from "./form-receiver";

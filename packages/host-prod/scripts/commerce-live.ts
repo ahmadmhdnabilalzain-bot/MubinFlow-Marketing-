@@ -1,6 +1,7 @@
 // Live run (4kg) of a client's booking page and shop: two hosts, each
 // with its own pool, on one real PostgreSQL, through the public doors.
-// Stand-in payment door; nothing is sent. Needs MARKETING_PG_URL.
+// Stand-in payment door; nothing is sent. MARKETING_PG_URL names an
+// empty database.
 import { connectPg } from "@payroll/marketing-host-pg";
 import {
   createBooking, recordedCalendar, storedBookings,

@@ -10,22 +10,12 @@ outbox: visitor-reply:Your booking is confirmed | visitor-reply:Your order
 00000001-0000-4000-8000-000000000000
 
 online order placed; sold out: true
-/home/user/MubinFlow-Marketing-/packages/host-prod/src/commerce-settings.ts:84
-    text: { en: shop.returns.en, ar: shop.returns.ar },
-                             ^
+29 min: awaiting-payment
+30 min: cancelled; sold out: false
+paid late, two sweeps at once: refunded; refunds asked: 1
 
-TypeError: Cannot read properties of undefined (reading 'en')
-    at policyOf
-(/home/user/MubinFlow-Marketing-/packages/host-prod/src/commerce-settings.ts:84:
-30)
-    at doorOf
-(/home/user/MubinFlow-Marketing-/packages/host-prod/src/commerce-shop.ts:26:34)
-    at commerceSweep
-(/home/user/MubinFlow-Marketing-/packages/host-prod/src/commerce-shop.ts:103:47)
-    at process.processTicksAndRejections
-(node:internal/process/task_queues:103:5)
-    at async <anonymous>
-(/home/user/MubinFlow-Marketing-/packages/host-prod/scripts/commerce-live.ts:96:
-1)
+25 rounds, 4 requests for one time over 2 hosts: 25 booked, 0 rounds doubled
+25 rounds, 4 orders for the last item over 2 hosts: 25 sold, 0 rounds oversold
 
-Node.js v22.24.0
+write's reply lost, then retried by 2 hosts: 1 calendar entry
+cancel reply lost: hold; asked again: cancelled; entries left: 0

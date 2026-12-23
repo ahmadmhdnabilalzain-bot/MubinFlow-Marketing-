@@ -1,0 +1,42 @@
+Wave 1, unit reach: live runs of the real code. Platform answers are
+scripted; nothing left the machine and nothing paid was called.
+
+1. Google Ads and Threads on the production host (PostgreSQL in
+process): sign-in, account choice, campaign made paused, approval,
+spend and totals from the chosen account, pause, renewal, one
+reconnect message, disconnect.
+
+{"ts":"2027-02-02T09:00:00.000Z","level":"warn","msg":"renew: token-lapsed","k
+ind":"grant-renewal","client":"demo-bakery","retryable":false}
+ ✓ tests/threads-google-ads.test.ts > Threads on the host > links by sign-in
+, renews, asks once to reconnect, disconnects 2094ms
+ ✓ tests/threads-google-ads.test.ts > Google Ads on the host > takes a clien
+t from sign-in to a paused campaign, an approved start, spend, pause and disco
+nnect 147ms
+      Tests  2 passed (2)
+
+2. Zoho token renewal.
+
+ ✓ tests/zoho-token.test.ts > a Zoho token > is fetched once, kept, and rene
+wed before it ends 14ms
+ ✓ tests/zoho-token.test.ts > a Zoho token > that Zoho will not renew is sai
+d in plain words, with no secret 3ms
+ ✓ tests/zoho-token.test.ts > a Zoho token > is not called lapsed when Zoho 
+has a fault 2ms
+ ✓ tests/zoho-token.test.ts > a Zoho grant that was refused > is not sent ag
+ain until a day has passed 1ms
+      Tests  4 passed (4)
+
+3. The ads report with more than 14 places.
+
+20 places in, report: [ 'meta', 'other' ] conversions 20
+shapley { meta: 5, other: 15 }
+
+4. Screens, in Chromium, phone and computer, English and Arabic
+(apps/web/tests/e2e/google-ads.test.ts): 4 of 4 passed. Connect pages,
+the Google Ads account and words page, the set-up step with platforms
+marked as coming on a host with no sign-in, and the ads form marked
+where no campaign can be built.
+
+5. Arabic checkers (hunspell, LanguageTool 6.6, CAMeL Tools 1.6.0) on
+the new lines: no open finding from hunspell or CAMeL.

@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { buildPage } from "../src/page";
 import { openPilot } from "../src/host";
 import { seedClient } from "../src/seed";
-import { CLIENT, ROOT, decisionsOf, tempRun, writeDecisions }
+import { CLIENT, ROOT, decisionsOf, tempRun, pinnedClock, writeDecisions }
   from "./kit";
 import { LEADERS, NOW, OWN, provider, seam, secrets, toolsFor }
   from "./p1-kit";
@@ -27,7 +27,7 @@ describe("Phase 1 used, scripted, no model", () => {
             "tiktok", url: "https://www.tiktok.com/@demo.bakery" }],
         notes: "A made-up bakery." } });
       writeDecisions(folder, d);
-      const o = await openPilot({ folder, root: ROOT,
+      const o = await openPilot({ folder, root: ROOT, clock: pinnedClock(NOW),
         sources: { env: { P: t.PROVIDER }, now: () => NOW,
           provider: { env: "P" }, http: { provider: prov.http } } });
       if (!o.ok) throw new Error(o.message);

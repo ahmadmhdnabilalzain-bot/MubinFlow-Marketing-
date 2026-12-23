@@ -2,8 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { runScriptTests } from './lib/script-test.mjs';
 
 const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
@@ -80,8 +80,7 @@ test("4 scripts run and their tests have an edge case", () => {
     const tt = read(join(dir, `${c.script}.test.mjs`));
     assert.ok((tt.match(/^test\(/gm) || []).length >= 2);
     assert.ok(/edge/.test(tt));
-    execFileSync("node", ["--test", join(dir, `${c.script}.test.mjs`)],
-      { stdio: "pipe" });
+    runScriptTests(join(dir, `${c.script}.test.mjs`));
   }
 });
 

@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./team-queue": "./src/team-queue.ts"
   },
   "bin": {
     "marketing-host": "./src/cli.ts"
@@ -29,6 +30,7 @@
     "@payroll/marketing-connect-linkedin": "workspace:*",
     "@payroll/marketing-connect-meta": "workspace:*",
     "@payroll/marketing-connect-snapchat": "workspace:*",
+    "@payroll/marketing-connect-threads": "workspace:*",
     "@payroll/marketing-connect-tiktok": "workspace:*",
     "@payroll/marketing-connect-whatsapp": "workspace:*",
     "@payroll/marketing-connect-x": "workspace:*",
@@ -45,8 +47,8 @@
     "@payroll/marketing-media-gen": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",
     "@payroll/marketing-notify": "workspace:*",
-    "@payroll/marketing-piece-make": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",
+    "@payroll/marketing-piece-make": "workspace:*",
     "@payroll/marketing-public-provider": "workspace:*",
     "@payroll/marketing-queue": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
@@ -54,6 +56,7 @@
     "@payroll/marketing-site-booking": "workspace:*",
     "@payroll/marketing-site-audit": "workspace:*",
     "@payroll/marketing-site-deploy": "workspace:*",
+    "@payroll/marketing-site-forms": "workspace:*",
     "@payroll/marketing-site-look": "workspace:*",
     "@payroll/marketing-site-shop": "workspace:*",
     "@payroll/marketing-site-workspace": "workspace:*",
