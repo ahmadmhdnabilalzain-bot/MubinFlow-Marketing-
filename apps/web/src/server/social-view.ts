@@ -80,7 +80,9 @@ export async function fileOf(seat: Seat, client: string, order: string,
 
 export type Month = { pieces: PieceState[]; firstDay?: string;
   making?: Making; scripts?: SocialRecord["scripts"];
-  direction?: SocialRecord["direction"] };
+  direction?: SocialRecord["direction"];
+  /** Hours a shown post waits; null: nothing without an answer. */
+  answerHours?: number | null };
 
 /** The month of an order of the seat's own client (4wm). */
 export async function monthOf(seat: Seat, client: string, order: string):
@@ -93,7 +95,8 @@ Promise<Result<Month>> {
     ? { firstDay: r.firstDay } : {}), ...(r.making
     ? { making: r.making } : {}), ...(r.direction
     ? { direction: r.direction } : {}), ...(r.scripts
-    ? { scripts: r.scripts } : {}) })
+    ? { scripts: r.scripts } : {}), ...(r.answerHours !== undefined
+    ? { answerHours: r.answerHours } : {}) })
     : no("not-found", "there is no such order");
 }
 

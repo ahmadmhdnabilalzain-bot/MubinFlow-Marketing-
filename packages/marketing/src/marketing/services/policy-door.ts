@@ -7,7 +7,9 @@ import { marketingPreflightPolicy } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 
 export type MarketingPolicyVerdict = { kind: "pass" }
-  | { kind: "barred" | "person"; why: string };
+  | { kind: "barred" | "person"; why: string;
+    /** The gate could not run: nobody's approval stands in for it. */
+    unread?: true };
 
 /** Adverts that run words: the other paid actions move money only. */
 const ADVERTS = ["run-creative-in-paid", "launch-or-unpause-campaign",
@@ -32,13 +34,15 @@ export async function marketingPolicyDoor(
   today: string): Promise<MarketingPolicyVerdict> {
   const p = await store.get(client, "profile", client);
   if (!p.ok && p.code !== "not-found") {
-    return { kind: "person", why: "the client's sector cannot be read" };
+    return { kind: "person", unread: true,
+      why: "the client's sector cannot be read" };
   }
   const r = p.ok ? p.record.regulated : undefined;
   const declaredSectors = r && r.verdict !== "not-regulated"
     ? r.sectors : [];
   const got = marketingPreflightPolicy({ text, today, declaredSectors });
-  if (!got.ok) return { kind: "person", why: "the words cannot be checked" };
+  if (!got.ok) return { kind: "person", unread: true,
+    why: "the words cannot be checked" };
   if (got.outcome === "pass") return { kind: "pass" };
   const barred = got.findings.find((f) => f.rule === "banned-sector");
   return barred ? { kind: "barred", why: barred.reason }

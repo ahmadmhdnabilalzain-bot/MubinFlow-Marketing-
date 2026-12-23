@@ -43,15 +43,9 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
   const queue: NewUnit[] = [];
   const state = { pieces: o.pieces ?? [piece()], approval: o.approval,
     pay: o.pay ?? true };
-  const approvedSilence: string[] = [];
   const ports: SchedulePorts = {
     orders: async () => ["o1"], config: async () => cfg,
     content: async () => state.pieces,
-    approveBySilence: async (_c, _o, id, at) => {
-      approvedSilence.push(id);
-      return { how: "silence", at, fingerprint: state.pieces.find((x) =>
-        x.id === id)!.fingerprint };
-    },
     zernio: createZernio({ apiKey: "k", http: fake.http,
       wait: async () => {} }),
     connectUrl: async (_c, _o, p) => `https://link.example/${p}`,
@@ -78,5 +72,5 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
     return out;
   };
   return { fake, ports, queue, state, tick, drain, records, e,
-    approvedSilence, market, seeded, notified };
+    market, seeded, notified };
 }

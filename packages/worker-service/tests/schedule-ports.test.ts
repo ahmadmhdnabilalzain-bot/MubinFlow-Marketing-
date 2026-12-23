@@ -86,7 +86,7 @@ describe("the real doors, over fakes", () => {
       expect(await p.orders("other-co")).toEqual([]);
       const cfg = await p.config("demo-bakery", "o1");
       expect(cfg.agencyAccountIds).toEqual(["ours1"]);
-      expect(cfg.silenceHours).toBe(24);
+      expect(cfg.silenceHours).toBe(48); // the default (two days)
       const c = await p.content("demo-bakery", "o1");
       expect(c.map((x) => x.id)).toEqual(["a", "b"]); // held, unknown out
       expect(c[0]!.approval?.how).toBe("client-signed-in");

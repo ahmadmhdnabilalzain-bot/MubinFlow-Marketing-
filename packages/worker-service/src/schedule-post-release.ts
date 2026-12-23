@@ -110,6 +110,8 @@ async function policy(e: JobEnv, x: PostToRelease, today: string) {
   const v = await marketingPolicyDoor(e.host.ports.store, x.client, x.words,
     today);
   if (v.kind === "barred") return ["policy-barred"];
+  // a gate that did not run is not one a client can answer
+  if (v.kind === "person" && v.unread) return unread(v.why);
   return v.kind === "person" && x.how !== "client-signed-in"
     ? ["policy-person"] : [];
 }

@@ -48,6 +48,15 @@ function Media({ p, order, l }: { p: PieceState; order: string; l: L }) {
     : img(p.files[0] ?? "", 0);
 }
 
+/** What happens to a post with no answer, in the client's own hours; a
+ * record from before the setting was kept waits for their answer. */
+function Lead({ month, l }: { month: Month; l: L }) {
+  const hours = month.answerHours;
+  return <p className="app-t-lead" data-testid="lead">
+    {typeof hours === "number" ? w(l, "lead", { hours })
+      : w(l, "lead-wait")}</p>;
+}
+
 function Calendar({ month, l }: { month: Month; l: L }) {
   const by = new Map<string, PieceState[]>();
   for (const p of month.pieces) by.set(p.day, [...by.get(p.day) ?? [], p]);
@@ -149,7 +158,7 @@ export function MonthView({ order, month, lang, at, approve, comment,
     + "mx-auto grid max-w-3xl gap-4 px-4 pb-24 pt-6 md:px-8"}>
     <h1 className="app-t-h1">{w(lang, "title")}</h1>
     {month.direction && !month.direction.chosen ? null
-      : <p className="app-t-lead">{w(lang, "lead")}</p>}
+      : <Lead month={month} l={lang} />}
     {said && !placed ? said.node : null}
     {month.direction ? <DirectionPick d={month.direction} order={order}
       l={lang} pick={pick} /> : null}

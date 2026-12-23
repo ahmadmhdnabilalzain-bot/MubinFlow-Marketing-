@@ -51,6 +51,21 @@ describe("a client's records", () => {
     await r.tick(at(21, "06:10"));
     expect(await r.drain(at(21, "06:10"))).toEqual(["posted"]);
   });
+  it("unread sector: a signed approval never stands in", async () => {
+    const r = rig({ pieces: [one()] });
+    await r.seeded;
+    const s = r.market.ports.store as { get: (...a: unknown[]) => unknown };
+    const get = s.get.bind(s);
+    let down = true;
+    s.get = async (...a: unknown[]) => a[1] === "profile" && down
+      ? { ok: false, code: "unavailable", message: "down" } : get(...a);
+    await started(r);
+    await r.tick(at(21, "06:10"));
+    expect(r.queue).toEqual([]);
+    down = false;
+    await r.tick(at(21, "06:20"));
+    expect(await r.drain(at(21, "06:20"))).toEqual(["posted"]);
+  });
   it("without a switch hold the post, a matter for the team", async () => {
     const r = rig({ pieces: [one()] });
     await without(r, "switch");

@@ -404,9 +404,9 @@
     "Your month"
    ],
    "month.lead": [
-    "Every post of your month is made and has its date and ",
-    "time. Approve a post or tell us what to change. A post with no ",
-    "answer in 48 hours is approved for you."
+    "Every post of your month is made and has its date and time. ",
+    "Approve a post or tell us what to change. A post with no ",
+    "answer in {hours} hours is approved for you."
    ],
    "month.calendar": [
     "Calendar"
@@ -580,6 +580,42 @@
    ],
    "month.script.returned": [
     "Your last edit did not pass our checks and was not used: {why}."
+   ],
+   "lines.preview-wait": [
+    "Your post for {day} on {platform} is ready. Sign in to approve ",
+    "it or tell us what to change. Nothing is approved without your ",
+    "answer."
+   ],
+   "lines.revised-wait": [
+    "Your changed post for {day} on {platform} is ready. Sign in to ",
+    "approve it. Nothing is approved without your answer."
+   ],
+   "lines.reminder-wait": [
+    "A reminder: your post for {day} on {platform} is waiting for ",
+    "you. It stays waiting until you answer."
+   ],
+   "lines.month-ready-wait": [
+    "Your month is ready: {count} posts, each with its caption, ",
+    "hashtags, date and time. Sign in to approve them or tell us ",
+    "what to change. Nothing is approved without your answer."
+   ],
+   "lines.month-reminder-wait": [
+    "A reminder: {count} of your posts are still waiting for you. ",
+    "They stay waiting until you answer."
+   ],
+   "lines.direction-choose-wait": [
+    "Before we design anything, pick the idea for this campaign. ",
+    "{list} We would pick number {pick}. Tap one, or tell us what ",
+    "you would rather. We start when you answer."
+   ],
+   "lines.direction-reminder-wait": [
+    "Your campaign idea is waiting for you. We start your posts ",
+    "when you answer."
+   ],
+   "month.lead-wait": [
+    "Every post of your month is made and has its date and time. ",
+    "Approve a post or tell us what to change. Nothing is approved ",
+    "without your answer."
    ]
   },
   "ads-order": {
@@ -1363,6 +1399,17 @@
    ],
    "failed": [
     "Your confirmation was not kept. Try again."
+   ]
+  },
+  "piece": {
+   "preview-wait": [
+    "A new piece is ready. Sign in to see it, then approve it or ",
+    "send your comments. You have two revision rounds on each ",
+    "piece. Nothing is approved without your answer."
+   ],
+   "reminder-wait": [
+    "A reminder: a piece is waiting for you. Sign in to approve it ",
+    "or send your comments. It stays waiting until you answer."
    ]
   }
  }
