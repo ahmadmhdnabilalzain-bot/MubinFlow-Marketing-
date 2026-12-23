@@ -349,11 +349,19 @@ Corrected earlier: a fourth statement was missing; an open painting keeps
 moving after the pointer leaves; the phone gallery was walked on the
 return visit; times, colours and type sizes measured.
 
-Still open: sound switch, Close and Esc hover, scrolling back, not-found,
-tablet, header hovers, clicking a catalogue frame, footer links, phone
-painting and All works, desktop frame rate.
 Unseen: the sound by ear: the brief allows no listening model.
+
+Return visit, same day: tablet 35 of 35 sheets opened (sound picture
+included). Upright at 1024 x 1366 the walk matches the desktop one: doors
+open in about 0.7 s, Skip fades to the corridor, and "Museums & sources"
+opens in one step under the catalogue. The phone and desktop recordings of
+that visit are still being opened.
 
 ## Where this stands
 
-Not marked as studied. Next: one visit for the open lines above.
+Not marked as studied; the lead decides. The return visit tried the sound
+switch, the hovers, scrolling back, the not-found page, a catalogue frame
+and the phone and tablet looks. Its phone and desktop sheets are still being
+opened.
+
+Unseen: the sound by ear: the brief allows no listening model.

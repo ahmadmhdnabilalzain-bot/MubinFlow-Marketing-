@@ -281,16 +281,19 @@ of 17 sheets, return walk 32 of 32 sheets.
 | 3 | the sphere at the end is pulled back by scrolling back up |
 | 18 | the park loader takes about 10 s, not 6 |
 
+Return visit, same day: phone 34 of 34 sheets and tablet 18 of 18 sheets
+opened (sound pictures included). The phone run shows the menu rows sliding
+in from alternate sides in about 0.7 s, the park loader in about 4.5 s, a
+6 s flight to the Aquarium and its own swimming-fish loader of about 2 s.
+The 391 s desktop recording of that visit is still being opened.
+
 ## Where this stands
 
-Not marked as studied. All sheets of the three walks were seen. Still open,
-each needing a new visit:
+Not marked as studied; the lead decides. The return visit opened the area
+screens, the not-found page, a pin's card, the round panel, the volume
+slider, and the phone and tablet looks. Its desktop sheets are still being
+opened.
 
-- four area screens, legal and not-found pages: not tried;
-- the sound switch, the NL choice, a pin or animal clicked: not tried;
-- the journey on the phone and a tablet look: not tried;
-- hovers and presses at thirty pictures a second: not timed;
-- phone frame rate and type sizes read from the page: not measured.
-
-Next step: one visit for the list above, then run
-`tools/site-study-pass.mjs` on this file.
+Unseen: the journey scenes on the phone: the return walk there stopped at
+the introduction and left by the menu. Unseen: the sound by ear: the brief
+allows no listening model.
