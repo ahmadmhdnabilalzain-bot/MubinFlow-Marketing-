@@ -1380,6 +1380,7 @@
   "policy": "Policy"
  },
  "commerce": {
+  "email": "Email (optional)",
   "bookTitle": "Book a time",
   "free": "Free times",
   "noTimes": "No free times just now.",

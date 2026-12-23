@@ -3,10 +3,15 @@
  "tier": "tools",
  "subject": "client:commerce",
  "textHash": [
-  "127e23a65fdb219a99e13158198daa871e28ce80c92056ece6d9",
-  "f282310b381f"
+  "ccb7f991d0cf69cc4a0d17f4d363ee398f3723c48afde2af9dd8",
+  "4ec9157a4ed5"
  ],
  "lines": [
+  {
+   "id": "client.commerce.email",
+   "ar": "البريد الإلكتروني (اختياري)",
+   "en": "Email (optional)"
+  },
   {
    "id": "client.commerce.bookTitle",
    "ar": "احجز موعدًا",

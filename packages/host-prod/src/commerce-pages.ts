@@ -90,7 +90,7 @@ export function shopPage(c: Ctx, s: Saved, a: { action: string;
     `<input type="hidden" name="order" value="${a.order}">${goods}`
     + input(c, "name", "nameLabel")
     + input(c, "phone", "site-shop.phone", `required inputmode="tel"`)
-    + input(c, "email", "contact", `type="email"`)
+    + input(c, "email", "email", `type="email"`)
     + `<label>${t(c, "site-shop.emirate")}<select name="emirate">${
       emirates.join("")}</select></label>`
     + input(c, "address", "site-shop.address")

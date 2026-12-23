@@ -35,7 +35,8 @@ export function Bookings({ list, say, locale }:
         <br /><span className="app-t-small">{when(b, locale)} ·{" "}
           {say(b.status)}</span></span>
       {b.status !== "cancelled" && <Act action={actOnBooking}
-        label={clientLine("site-booking.cancel")[locale]} fields={{ id: b.id }} />}
+        label={clientLine("site-booking.cancel")[locale]}
+        fields={{ id: b.id }} />}
     </li>)}
   </ul></Card>;
 }

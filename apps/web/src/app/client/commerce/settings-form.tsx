@@ -14,7 +14,8 @@ const BOX = "app-focus block min-h-11 w-full min-w-0 rounded-md border "
 const Field = ({ name, label, value, type = "text" }: { name: string;
   label: string; value?: string | number | undefined; type?: string }) =>
   <label className="app-t-label block min-w-0">{label}
-    <input className={BOX} dir="auto" name={name} type={type} defaultValue={value}
+    <input className={BOX} dir="auto" name={name} type={type}
+      defaultValue={value}
       {...(type === "number" ? { min: 0, step: "any" } : {})} /></label>;
 
 const aedOf = (fils?: number) => fils === undefined ? undefined : fils / 100;
