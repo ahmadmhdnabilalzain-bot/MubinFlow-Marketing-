@@ -1,0 +1,346 @@
+{
+ "ledger": "5af",
+ "note": [
+  "The owner's minimum bar for a website, by sector (23 December 2026).",
+  "References are studied, never copied and never named on a client's",
+  "site. `guide` is the pool file written from the study."
+ ],
+ "sectors": [
+  {
+   "id": "gaming-sports-entertainment",
+   "guide": null,
+   "references": [
+    {
+     "name": "Lando Norris",
+     "url": "https://landonorris.com/",
+     "studied": null
+    },
+    {
+     "name": "Messenger by Abeto",
+     "url": "https://messenger.abeto.co/",
+     "studied": null
+    },
+    {
+     "name": "Star Atlas",
+     "url": "https://staratlas.com/",
+     "studied": null
+    },
+    {
+     "name": "Tracing Art",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Siena Film Foundation",
+     "url": null,
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "automotive-mobility",
+   "guide": null,
+   "references": [
+    {
+     "name": "Forge Automotive",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Rivian",
+     "url": "https://rivian.com/",
+     "studied": null
+    },
+    {
+     "name": "Lightship",
+     "url": "https://lightshiprv.com/",
+     "studied": null
+    },
+    {
+     "name": "Pebble",
+     "url": "https://pebblelife.com/",
+     "studied": null
+    },
+    {
+     "name": "Polestar",
+     "url": "https://www.polestar.com/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "real-estate-architecture-hospitality",
+   "guide": null,
+   "references": [
+    {
+     "name": "Hubtown",
+     "url": "https://hubtown.co.in/",
+     "studied": null
+    },
+    {
+     "name": "BBF",
+     "url": "https://bbf.com/",
+     "studied": null
+    },
+    {
+     "name": "Explore Primland",
+     "url": "https://ownprimland.com/",
+     "studied": null
+    },
+    {
+     "name": "Springs",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Casa Momo",
+     "url": null,
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "luxury-fashion-watchmaking",
+   "guide": null,
+   "references": [
+    {
+     "name": "Cartier Watches & Wonders",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Cartier, Le Choeur des Pierres",
+     "url": "https://www.cartier.com/",
+     "studied": null
+    },
+    {
+     "name": "Gucci Dive",
+     "url": "https://www.gucci.com/",
+     "studied": null
+    },
+    {
+     "name": "Moncler Grenoble",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Dior Sauvage and Parfums",
+     "url": "https://www.dior.com/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "finance-commodities-web3",
+   "guide": null,
+   "references": [
+    {
+     "name": "Montfort",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Zentry",
+     "url": "https://zentry.com/",
+     "studied": null
+    },
+    {
+     "name": "Igloo Inc.",
+     "url": "https://www.igloo.inc/",
+     "studied": null
+    },
+    {
+     "name": "KPR",
+     "url": "https://kprverse.com/",
+     "studied": null
+    },
+    {
+     "name": "EverSwap",
+     "url": null,
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "tech-ai-saas",
+   "guide": null,
+   "references": [
+    {
+     "name": "Oryzo AI",
+     "url": "https://oryzo.ai/",
+     "studied": null
+    },
+    {
+     "name": "Kriss.ai",
+     "url": "https://kriss.ai/",
+     "studied": null
+    },
+    {
+     "name": "Navigate",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Terminal Industries",
+     "url": "https://terminal-industries.com/",
+     "studied": null
+    },
+    {
+     "name": "Autopilot",
+     "url": null,
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "healthcare-biotech-wellness",
+   "guide": null,
+   "references": [
+    {
+     "name": "Vibrant Wellness",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "M2 Clinic",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Seed",
+     "url": "https://seed.com/",
+     "studied": null
+    },
+    {
+     "name": "Google Cloud Healthcare",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Anima Wellness",
+     "url": null,
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "energy-industrial-engineering",
+   "guide": null,
+   "references": [
+    {
+     "name": "ON Energy",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "ZettaJoule",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Hanwha Ocean FPSO",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Anduril",
+     "url": "https://www.anduril.com/",
+     "studied": null
+    },
+    {
+     "name": "General Fusion",
+     "url": "https://generalfusion.com/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "food-beverage-culinary",
+   "guide": null,
+   "references": [
+    {
+     "name": "Santioni Spirits",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Chartogne-Taillet",
+     "url": "https://chartogne-taillet.com/",
+     "studied": null
+    },
+    {
+     "name": "Umami Land",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "GOOD Meat",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Kombu",
+     "url": null,
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "museums-culture-education",
+   "guide": null,
+   "references": [
+    {
+     "name": "Penderecki's Garden",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "ARTIS, From the Milky Way to a Microbe",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "ESA Solar Eclipses",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Benno's Light",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Monet 100",
+     "url": "https://100yearsmonet.com/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "climate-sustainability-non-profit",
+   "guide": null,
+   "references": [
+    {
+     "name": "Sea Shepherd, No Fishing Net",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "RSPCA, Animal Futures",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Floema",
+     "url": null,
+     "studied": null
+    },
+    {
+     "name": "Into the Storm",
+     "url": null,
+     "studied": null
+    }
+   ]
+  }
+ ]
+}

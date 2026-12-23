@@ -4798,3 +4798,14 @@ The owner's words are in
   wants; quality decides when a unit is done. Open rules that had a
   date up to 31 December carry a later one for the check alone. It does
   not lower 4yk or any other rule.
+- **5af** (2026-12-23) Owner: "i will try share the minimum requirement
+  i am expecting per sector", with a list of 54 named websites in
+  eleven sectors (`org/sector-bar.json`): real-time 3D worlds, real
+  product and architectural models, directed camera and scroll, custom
+  shaders, spatial sound. Rule: this is the least a client's website may
+  be, judged against the references of the client's own sector. A
+  concept says how it reaches them; the finished site is compared with
+  them side by side before the owner or a client sees it. They are
+  studied, never copied (4yj, 4tj). Objects in 3D are real models with
+  real materials and light, never simple shapes (5ad). A sector not on
+  the list takes the nearest one until he names its own.

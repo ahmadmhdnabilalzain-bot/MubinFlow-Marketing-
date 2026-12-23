@@ -1,0 +1,86 @@
+ROLE: WORKER
+
+# W-SECTOR-BAR: the owner's minimum website, sector by sector
+
+Read `docs/briefs/attachments/lean-rules.md` first and follow it. Your
+lane is in the message that started you. Do the work yourself, start no
+sub-sessions, skip any plugin set-up prompt. Never read `HANDOVER.md`
+or `LEDGER.md`.
+
+## Goal (rule 5af)
+
+The owner named the least he expects of a client's website in each
+sector: `org/sector-bar.json`. Our agents must know what those sites do
+and how, and no site of ours may be weaker.
+
+## Study lanes (`study-a`, `study-b`, `study-c`)
+
+- `study-a`: gaming, automotive, real estate, luxury.
+- `study-b`: finance, tech, healthcare, energy.
+- `study-c`: food, museums, climate; then the trades of UAE clients the
+  list does not name: beauty and salons, retail and e-commerce, law and
+  professional services, contracting and fit-out, schools and nurseries,
+  events, logistics. For those find five sites each of the same class.
+
+For every reference:
+
+1. Find its own address (search; where none is given check that it is
+   the right project and studio, and correct a wrong credit). A project
+   that is offline is studied from the studio's case page and the award
+   page; say so.
+2. Open it as a visitor on desktop and phone (`tools/capture.mjs`), go
+   through the entry gate, scroll and move the pointer, record it, and
+   look at the frames. A site that refuses automated visits is left
+   alone: no way round it; use the public case page and award page.
+3. Write `skills/taste/library/websites/<id>.md` in the form of the
+   files there, and add what those lack: the shot list (what the camera
+   does, chapter by chapter, with scroll share), the models (what they
+   are, how detailed, how lit), materials and shaders by name, what
+   reacts to the pointer, sound, how text sits with the scene, loading,
+   the phone version, and what a small business would need instead.
+
+Then one guide per sector, `skills/taste/library/sector-bars/<id>.md`:
+the least a site must have there as points a reviewer can answer yes or
+no from looking, three scene ideas' worth of principles (never a scene
+to copy), how it still sells (offer, proof, contact and price within
+reach, words readable without the scene), and typical weak versions.
+File through `node tools/pool.mjs ingest`, set `guide` and `studied`.
+
+Study only. Copy no code, model, picture, text or layout; keep captures
+out of the repository; describe in your own words.
+
+## Lane `wire`
+
+- An order's sector finds its row (nearest row when none fits, recorded).
+- The concept step gets the sector guide and must state, per scene, the
+  subject, its model or picture source, the camera's path and what the
+  visitor can do. The creative director returns a concept that would not
+  reach the sector's points.
+- A finished site is compared blind with the sector's references: same
+  number of frames, desktop and phone, no names. The judge says which is
+  weaker and why. A site weaker than all of them goes back, with the
+  reasons to the seat that can mend each. `org/judging-hold.json` rules
+  stay as they are: build it, prove it with scripted seats, and leave
+  the hold alone.
+- A test fails when a website order can pass without its sector row, the
+  concept's scene lines or the comparison. Planted faults for each.
+- Speed, access, search and Arabic gates stay as they are.
+
+## Rules and checks
+
+Lines at most 80 characters, files about 300, functions about 30,
+British spelling. A foreign site is studied for design only: no other
+country's law, prices or market enters a guide. The repository is
+public: no client name, no list of our weaknesses. Never skip or loosen
+a test, never delete a folder, do not edit `LEDGER.md`, `HANDOVER.md` or
+the ledger files in `org/`. You make no visual. Run `npm run gen:check`,
+`node tools/check-lines.mjs` and the tests of what you touched.
+
+## Report
+
+Branch `claude/w-sector-bar-<lane>`, based on
+`claude/dazzling-meitner-68qe52`: push there only, no pull request, at
+least every 30 minutes. Do not stop to ask: decide and say so. Your last
+message is the report: which references you saw yourself, which only
+through a case page, which you could not find, and what the lead must
+check.

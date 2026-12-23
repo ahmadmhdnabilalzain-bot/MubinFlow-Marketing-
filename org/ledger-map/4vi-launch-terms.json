@@ -1218,5 +1218,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "dates moved on his word; the check still names each open rule"
+ },
+ {
+  "id": "5af",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/sector-bar.json"
+  ],
+  "why": "the list is filed; study, guides, 3D scene step and gate are open"
  }
 ]

@@ -849,5 +849,22 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5af",
+  "grade": "partial",
+  "unit": "w-sector-bar",
+  "plan": [
+   "Study every reference, a guide per sector, the concept and judge",
+   "steps bound to it, and the directed 3D scene step with its gate."
+  ],
+  "files": [
+   "org/sector-bar.json",
+   "docs/briefs/w-sector-bar.md",
+   "docs/briefs/w-site-3d.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]
