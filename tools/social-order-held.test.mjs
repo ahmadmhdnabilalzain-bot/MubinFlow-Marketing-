@@ -57,3 +57,14 @@ test('a client edit that claims a figure nothing holds is said back',
     assert.equal(got.ok, false);
     assert.match(got.reasons.join(), /figure "2"/);
   });
+
+test('the whole set and one piece at a time set it aside too', async () => {
+  for (const run of [(s) => s.makeSet('c', 'o3', 1, AT),
+    (s) => s.makeNext('c', 'o3', 0, AT, [], { count: 1 })]) {
+    const { seams, drawn } = rig(reel('Ready in 2 minutes.'));
+    const got = await run(seams);
+    assert.equal(got.ok, true, got.message);
+    assert.match((got.piece ?? got.pieces[0]).blocked.join(), /figure "2"/);
+    assert.equal(drawn.length, 0);
+  }
+});
