@@ -23,6 +23,11 @@ export async function tellTeam(records: ServiceRecords,
     // once for each opening: a matter filed again carries a new time
     const was = await records.get<{ of?: string }>(TOLD, key);
     if (was && was.of === (m.at ?? "")) continue;
+    // a record from before openings were told apart: it was announced
+    if (was && was.of === undefined) {
+      await records.put(TOLD, key, { at, of: m.at ?? "" });
+      continue;
+    }
     const sent = await notify.put(m.client, { to: { kind: "operator" },
       kind: "to-read", refersTo: ["team-queue", m.kind],
       idempotencyKey: marketingKeyedId("team-matter", m.client,

@@ -17,6 +17,8 @@ export const launchOn = (env = process.env) =>
 export function launchDue(order, env = process.env) {
   if (!launchOn(env) || !order.signed?.includes('website-build')) return null;
   if (order.siteLaunch?.rollbackAsked) return BACK;
+  // a half-done publish is put back whatever else has changed since
+  if (order.siteLaunch?.restore?.pending) return LIVE;
   const build = buildRecordOf(order);
   if (!build || (!order.approved && matchDue(order))) return null;
   const at = order.siteLaunch ?? {};

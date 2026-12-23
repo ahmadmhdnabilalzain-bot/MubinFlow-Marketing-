@@ -4,6 +4,7 @@
 // comes back when the read-back fails. The delivered copy's forms post
 // to our receiver, and one small file names the release, so the read
 // proves that the domain serves what was just sent.
+import { randomUUID } from "node:crypto";
 import { ok, type Answer, type Refusal } from "../answer";
 import type { Backup, SiteFile } from "../adapter";
 import { backUp, type BackupRecord, type KeptBackups } from "../backup";
@@ -18,7 +19,7 @@ import { sameDomain } from "./domain";
 import { evidenceOf, needsOf } from "./evidence";
 import { following } from "./follow";
 import { mergeHtaccess } from "./htaccess";
-import { restorePending } from "./restore";
+import { placeOf, restorePending } from "./restore";
 import { stop, type LaunchState, type Site, type Tools } from "./state";
 
 export const MARKER = "mf-release.txt";
@@ -49,6 +50,10 @@ function free(i: ElsewhereInput, fingerprint: string): Refusal | null {
     !== fingerprintOf(i.site.files, i.site.config)) return stop(
     "staging-not-proved", "this build has not passed staging");
   const f = i.state.failed;
+  if (f?.held && f.fingerprint === fingerprint) return stop(
+    "no-earlier-version", "the first launch of this build failed with "
+    + "nothing to go back to: it is held until the site is built again",
+    "triage");
   if (f && f.fingerprint === fingerprint && f.n >= 2
     && i.tools.now() - f.at < HOLD_MS) return stop("rolled-back",
     `this build was put back ${f.n} times: it is held for 6 hours`,
@@ -110,13 +115,18 @@ async function readBack(i: ElsewhereInput, files: SiteFile[],
  * pending until the publish has ended well or the old site is back. */
 async function send(i: ElsewhereInput, sending: SiteFile[],
   fingerprint: string): Promise<Answer<{ deployId: string }> | Held> {
-  const kept = await backUp(i.options, i.host, i.backups,
-    { now: i.tools.now }, sending.map((f) => f.path));
+  // one copy to each attempt: none ever takes another's place
+  const key = `${fingerprint.slice(0, 12)}-${randomUUID()}`;
+  const kept = await backUp(i.options, i.host, { put: (client, _at, b) =>
+    i.backups.put(client, key, b) }, { now: i.tools.now },
+  sending.map((f) => f.path));
   if (!kept.ok) return kept;
   const { backup, record } = kept as unknown as
     { backup: Backup; record: BackupRecord };
   const files = mergeHtaccess(sending, backup);
-  i.state.restore = { takenAt: record.takenAt, pending: true };
+  const attempt = `${fingerprint}:${i.state.tries ?? 0}`;
+  i.state.restore = { key, place: placeOf(i.host),
+    pending: true };
   i.save(i.state);
   const http = following(i.options.http, i.domain);
   const answer = await goLive({ ...i.options, http }, { host: i.host, files,
@@ -126,21 +136,50 @@ async function send(i: ElsewhereInput, sending: SiteFile[],
       planHash: fingerprintOf(files, i.site.config, i.inbox) },
     preLaunch: evidenceOf(i.site.files, i.state.staging!, i.gates,
       i.site.config !== null) as PreLaunch,
-    stagingProved: true, now: i.tools.now(), attempt: fingerprint,
+    stagingProved: true, now: i.tools.now(), attempt,
     hostBackups: i.confirms,
+    // on the order at once: a queued build can be cancelled after a stop
+    created: (id) => {
+      i.state.restore!.deployId = id;
+      i.save(i.state);
+    },
     // the receiver's addresses are whole, so no server of the host's own
     formServer: `https://${i.domain}`,
     smoke: { base: `https://${i.domain}`, pages: ["/"], marker: "<html" },
     readBack: () => readBack({ ...i, options: { ...i.options, http } },
       files, fingerprint) });
   if (answer.ok) i.state.restore.deployId = answer.deployId;
-  // every other end has put the old site back or never wrote to it
-  i.state.restore.pending = !answer.ok && answer.code === "not-restored";
+  settle(i.state, answer.ok ? "" : answer.code);
   i.save(i.state);
   return answer;
 }
 
-const PANEL: Record<string, string> = { netlify: "Netlify, open your site, "
+/** Refusals made before anything is written to the site. */
+const BEFORE_WRITE = ["pre-launch-checks", "release-missing",
+  "release-wrong", "release-stale", "staging-not-proved",
+  "restore-point-stale", "rehearsal-invalid", "host-backup-needed",
+  "not-connected"];
+
+/** What the attempt left behind. Anything not known to have written
+ * nothing, or to have been put back, stays pending. */
+function settle(s: LaunchState, code: string): void {
+  if (BEFORE_WRITE.includes(code)) {
+    delete s.restore;
+    return;
+  }
+  s.tries = (s.tries ?? 0) + 1;
+  if (code === "rolled-back" || code === "no-earlier-version") {
+    delete s.restore;
+  } else if (!code && s.restore) {
+    const { pending: _, ...kept } = s.restore;
+    if (s.back) s.backBefore = s.back;
+    s.back = kept;
+    delete s.restore;
+  }
+}
+
+const PANEL: Record<string, string> = { cpanel: "cPanel, open "
+  + "Domains and point the domain at the folder you gave us", netlify: "Netlify, open your site, "
   + "then Domain management", vercel: "Vercel, open your project, then "
   + "Settings, Domains" };
 
@@ -150,9 +189,9 @@ async function serves(i: ElsewhereInput): Promise<Held | null> {
     yes: await a.servesDomain?.(i.domain) ?? true }));
   if (!r.ok) return r;
   if (r.yes) return null;
-  return { ...stop("wrong-domain", `the ${i.host.type} site you gave does `
-    + `not serve ${i.domain}`, "client"), steps: [
-    `In ${PANEL[i.host.type] ?? "your host"}, add ${i.domain}.`,
+  const code = i.host.type === "cpanel" ? "wrong-folder" : "wrong-domain";
+  return { ...stop(code, `what you gave does not serve ${i.domain}`,
+    "client"), steps: [`In ${PANEL[i.host.type] ?? "your host"}.`,
     "At your domain registrar, set the DNS record shown there."] };
 }
 
@@ -160,7 +199,7 @@ export async function goLiveElsewhere(i: ElsewhereInput):
   Promise<Answer<{ url: string; already: boolean }> | Held> {
   const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
   const url = `https://${i.domain}`;
-  const undone = await restorePending(i);
+  const undone = await restorePending({ ...i, stamp: i.stamp });
   if (!undone.ok) return undone;
   if (i.state.live?.fingerprint === fingerprint) {
     if (i.state.live.stamp !== i.stamp) {
@@ -178,10 +217,12 @@ export async function goLiveElsewhere(i: ElsewhereInput):
   const sent = await send(i, [...copy.files, { path: MARKER,
     bytes: new TextEncoder().encode(fingerprint) }], fingerprint);
   if (!sent.ok) {
-    if (sent.code === "rolled-back" || sent.code === "not-restored") {
+    if (["rolled-back", "not-restored", "no-earlier-version"]
+      .includes(sent.code)) {
       const was = i.state.failed?.fingerprint === fingerprint
         ? i.state.failed.n : 0;
-      i.state.failed = { fingerprint, n: was + 1, at: i.tools.now() };
+      i.state.failed = { fingerprint, n: was + 1, at: i.tools.now(),
+        ...(sent.code === "no-earlier-version" ? { held: true } : {}) };
       i.save(i.state);
     }
     return sent;

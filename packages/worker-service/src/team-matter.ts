@@ -6,7 +6,9 @@ import type { JobEnv } from "./jobs";
 export const TEAM_MATTERS = "senior-queue";
 
 export type Matter = { client: string; order?: string; kind: string;
-  at: string; reasons: string[] };
+  at: string; reasons: string[];
+  /** Worse than a wait: a team already told is told again. */
+  grave?: boolean };
 type Filed = Matter & { seat: string; status: string };
 
 /** A matter marked done is left alone this long, to be mended. */
@@ -26,7 +28,14 @@ async function back(e: JobEnv, key: string, of: string, at: string) {
 export async function fileMatter(e: JobEnv, key: string, m: Matter):
   Promise<void> {
   const had = await e.records.get<Filed>(TEAM_MATTERS, key);
-  if (had?.status === "open" && !await back(e, key, had.at, m.at)) return;
+  if (had?.status === "open" && !await back(e, key, had.at, m.at)) {
+    const worse = m.grave === true && !had.grave;
+    if (!worse && String(had.reasons) === String(m.reasons)) return;
+    // the newest reason always; a new opening only when it got worse
+    await e.records.put(TEAM_MATTERS, key, { ...had, reasons: m.reasons,
+      ...(worse ? { grave: true, at: m.at } : {}) });
+    return;
+  }
   await e.records.put(TEAM_MATTERS, key,
     { ...m, seat: "operations-manager", status: "open" });
 }

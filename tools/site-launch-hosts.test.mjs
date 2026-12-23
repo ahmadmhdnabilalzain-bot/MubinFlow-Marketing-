@@ -54,7 +54,16 @@ test('cPanel: stuck, confirmed, live, and back', async () => {
       JSON.stringify({ handler: 'mf-form-server', ready: true })) }
     : cp.http(r)));
   options.secrets.open = async () => ({ ok: true, value: TOKEN });
+  const { sealedBackups } = await import(new URL(
+    '../packages/host-prod/src/sealed-backups.ts', import.meta.url).href);
+  const rows = new Map();
+  const sealed = sealedBackups({ get: async (k) => rows.get(k),
+    put: async (k, v) => rows.set(k, v),
+    keys: async (p) => [...rows.keys()].filter((k) => k.startsWith(p)),
+    drop: async (k) => rows.delete(k) }, Buffer.alloc(32, 1),
+  () => new Date().toISOString());
   const deps = { env: {}, options, sleep: async () => {},
+    backups: (job) => sealed.for(job),
     tools: tools(), tell: async () => {},
     matter: async (_c, _j, why) => stuck.push(why),
     matterDone: async () => cleared.push(1),
@@ -93,12 +102,25 @@ test('cPanel: stuck, confirmed, live, and back', async () => {
   assert.equal(done.ok, true, done.message);
   assert.equal(inboxes.at(-1), 'orders@demo.example');
   assert.equal(cleared.length, 1);
-  assert.equal(fs.readdirSync(path.join(dir, 'host-backups')).length >= 1,
-    true);
+  // the copy is sealed, and none of it lies beside the order
+  assert.equal(rows.size >= 1, true);
+  assert.equal(fs.existsSync(path.join(dir, 'host-backups')), false);
   const back = await siteLaunchStep({ file, step: 'site-rollback',
     jobNumber: 'J-1', deps });
   assert.equal(back.ok, true, back.message);
   assert.equal(String(cp.disk.get(`${ROOT}/index.html`)), '<html>OLD');
+  assert.equal(read().siteLaunch.live, undefined, 'gone from the order');
+  // a publish stopped part way is put back before anything else is asked,
+  // even once the approval no longer covers the build
+  const o = read();
+  fs.writeFileSync(file, JSON.stringify({ ...o, approved: undefined,
+    siteLaunch: { ...o.siteLaunch, rolledBack: undefined, restore: {
+      key: 'none', place: 'cpanel|elsewhere', pending: true } } }));
+  const { launchDue } = await import('./lib/site-launch-due.mjs');
+  assert.equal(launchDue(read(), { MARKETING_SITE_STAGING_ACCOUNT_ID: 'o' }),
+    'site-live');
+  const half = await live();
+  assert.match(half.message, /another host or folder/);
   cp.close();
   fs.rmSync(dir, { recursive: true, force: true });
 });

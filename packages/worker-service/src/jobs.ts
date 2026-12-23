@@ -202,7 +202,9 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     await e.records.put("job-state", key(client, name), next);
     if (next.state === "gave-up") await report(e, client, next, at);
     // it works again: the matter filed when it gave up is cleared
-    if (next.state === "done" && again && again.failures >= 3) {
+    // a later day's run says nothing of the day that failed
+    if (next.state === "done" && again && again.failures >= 3
+      && (again.slot === slot || row.every === "order")) {
       await clearMatter(e, `${client}/triage/${again.job}/${again.slot}`);
     }
     return { job: name, slot, state: next.state,

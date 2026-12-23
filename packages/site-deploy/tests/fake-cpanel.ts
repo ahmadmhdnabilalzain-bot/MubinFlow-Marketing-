@@ -4,7 +4,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { fetchHttp, type Http } from "../src/http";
-import { CPANEL, outside } from "./provider-specs";
+import { CPANEL, CPANEL_SINCE, outside } from "./provider-specs";
 
 export const ROOT = "/public_html";
 
@@ -13,7 +13,10 @@ export async function fakeCpanel(token: string) {
   const dirs = new Set<string>([ROOT]);
   const stamps = new Map<string, number>();
   const state = { down: false, stale: false, calls: 0,
-    refused: [] as string[], failAfter: Infinity };
+    refused: [] as string[], failAfter: Infinity, version: 140,
+    main: "demo.example", parked: [] as string[],
+    roots: { "demo.example": "/home/u/public_html/" } as
+      Record<string, string>, writes: 0 };
   const put = (path: string, bytes: Buffer) => {
     disk.set(path, bytes);
     stamps.set(path, (stamps.get(path) ?? 0) + 1);
@@ -61,10 +64,22 @@ export async function fakeCpanel(token: string) {
       return res.end(bad);
     }
     const q = (k: string) => u.searchParams.get(k)!;
-    const call = u.pathname.split("/").pop();
+    const call = u.pathname.split("/").pop()!;
+    if ((CPANEL_SINCE[call] ?? 0) > state.version) {
+      res.statusCode = 404;
+      return res.end("this server has no such function");
+    }
     let data: unknown = {}, status = 1;
     // a folder that is not there cannot be listed or written into
-    if (call === "list_files") {
+    if (call === "get_server_information") {
+      data = { version: `11.${state.version}.0.5` };
+    } else if (call === "list_domains") {
+      data = { main_domain: state.main, parked_domains: state.parked };
+    } else if (call === "single_domain_data") {
+      const documentroot = state.roots[q("domain")];
+      if (!documentroot) status = 0;
+      else data = { documentroot, homedir: "/home/u" };
+    } else if (call === "list_files") {
       if (!dirs.has(q("dir"))) status = 0;
       else data = rows(q("dir"));
     } else if (call === "get_file_content") {
@@ -81,8 +96,11 @@ export async function fakeCpanel(token: string) {
     } else {
       const file = form!.get("file-0");
       const dir = String(form!.get("dir"));
-      if (!dirs.has(dir) || !(file instanceof File)
-        || state.failAfter-- <= 0) {
+      state.writes++;
+      // an upload makes the folders on its way
+      for (let at = dir; at.lastIndexOf("/") > 0;
+        at = at.slice(0, at.lastIndexOf("/"))) dirs.add(at);
+      if (!(file instanceof File) || state.failAfter-- <= 0) {
         data = { succeeded: 0, failed: 1 };
       } else {
         put(`${dir}/${file.name}`, Buffer.from(await file.arrayBuffer()));

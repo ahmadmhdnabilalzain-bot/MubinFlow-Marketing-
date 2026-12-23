@@ -18,6 +18,8 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
   const blobs = new Map<string, Buffer>();
   const state = { live: "old" as string, domains: [domain],
     building: false, stale: false, cancelled: [] as string[],
+    queued: new Set<string>(), made: new Map<string, number>([["old", 1]]),
+    dies: false,
     promoteFails: false, refused: [] as string[], n: 0 };
   const site = (path: string): HttpResponse => {
     const files = deploys.get(state.stale ? "old" : state.live);
@@ -28,6 +30,8 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
   const fresh = () => {
     const id = `dpl${++state.n}`;
     deploys.set(id, new Map());
+    state.made.set(id, 100 + state.n);
+    if (state.building) state.queued.add(id);
     return id;
   };
   const netlify = (r: HttpRequest, u: URL): HttpResponse => {
@@ -87,10 +91,18 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     }
     if (p[0] === "deployments" && r.method === "PATCH") {
       state.cancelled.push(p[1]!);
+      state.queued.delete(p[1]!);
       return out(200);
     }
-    if (p[0] === "deployments") return out(200, { readyState:
-      state.building ? "QUEUED" : "READY" });
+    if (u.pathname === "/v7/deployments") {
+      const since = Number(u.searchParams.get("since") ?? 0);
+      return out(200, { deployments: [...state.queued]
+        .filter((id) => state.made.get(id)! > since)
+        .map((uid) => ({ uid })) });
+    }
+    if (p[0] === "deployments") return out(200, {
+      readyState: state.queued.has(p[1]!) ? "QUEUED" : "READY",
+      createdAt: state.made.get(p[1]!) });
     if (p[2] === "promote") {
       if (state.promoteFails) return out(500);
       state.live = p[3]!;

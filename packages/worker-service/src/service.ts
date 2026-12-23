@@ -268,7 +268,9 @@ export function createService(o: ServiceOptions) {
     while (!signal.aborted) {
       // a tick that fails is logged and the next one runs
       // a long job beats too: working is not "not heard from"
+      const until = Date.now() + (settings.maxTickSeconds ?? 7200) * 1000;
       const pulse = setInterval(() => {
+        if (Date.now() > until) return clearInterval(pulse);
         void keep.beat(new Date().toISOString()).catch(() => undefined);
       }, settings.heartbeatSeconds * 250);
       const turn = o.single ? o.single(tick) : tick();

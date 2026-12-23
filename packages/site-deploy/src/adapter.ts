@@ -52,14 +52,16 @@ export interface HostAdapter {
   backup(paths?: string[]): Promise<Backup>;
   /** Whether this site or project is the one serving `domain`. */
   servesDomain?(domain: string): Promise<boolean>;
-  deploy(files: SiteFile[], target: Target): Promise<Deployed>;
+  /** `created`: told the host's id as soon as there is one. */
+  deploy(files: SiteFile[], target: Target,
+    created?: (id: string) => void): Promise<Deployed>;
   rollback(r: Restore): Promise<void>;
 }
 
 export type HostCode =
   | "token-rejected" | "scope-too-narrow" | "not-found" | "rate-limited"
   | "host-error" | "bad-answer" | "refused-by-host" | "rolled-back"
-  | "not-restored" | "no-earlier-version";
+  | "not-restored" | "no-earlier-version" | "host-too-old";
 
 /** Says what failed in words that carry no secret. */
 export class HostError extends Error {
@@ -95,4 +97,5 @@ export const WHY: Record<HostCode, string> = {
     + "restored",
   "no-earlier-version": "the live check failed, and there was no earlier "
     + "version to go back to",
+  "host-too-old": "the host's software is too old to publish to safely",
 };

@@ -16,6 +16,9 @@ export type Released = Staged & { deployId: string;
   workerVersion?: string | undefined;
   /** Where that version's form answers. */
   action?: string | undefined };
+/** A kept copy, and the only place it may be put back. */
+export type Kept = { key: string; place: string;
+  deployId?: string | undefined };
 export type LaunchState = {
   staging?: Staged;
   /** The form Worker already put up for a build not yet switched. */
@@ -26,13 +29,20 @@ export type LaunchState = {
    * `seenAt` once the host sees their record. */
   domain?: { host: string; target: string; checkedAt: string;
     seenAt?: string | undefined };
-  /** The kept copy of what the last publish wrote over. `pending`: the
-   * publish has not ended well, so it is restored before anything. */
-  restore?: { takenAt: string; pending: boolean; deployId?: string };
+  /** The attempt under way. `pending`: it has written, or may have,
+   * and has not ended well, so it is restored before anything. */
+  restore?: Kept & { pending: boolean };
+  /** What undoes the publish that is live, and the one before it. Only
+   * a publish that goes live moves these. */
+  back?: Kept; backBefore?: Kept;
+  /** Publishes that have written, for confirmations given for one. */
+  tries?: number;
   /** The build taken down by hand: it is not put up again. */
   rolledBack?: string;
   /** Switches of one build that were put back, and when the last. */
-  failed?: { fingerprint: string; n: number; at: number };
+  failed?: { fingerprint: string; n: number; at: number;
+    /** Not put up again until it is built anew. */
+    held?: boolean };
 };
 
 export type Site = { job: string; client: string; files: SiteFile[];

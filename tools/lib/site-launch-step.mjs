@@ -10,7 +10,6 @@ import { writeAtomic } from './atomic-write.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
-import { backupFiles } from './host-backups.mjs';
 import { inboxOf } from './launch-print.mjs';
 import { BACK, LIVE, STAGING } from './site-launch-due.mjs';
 
@@ -26,6 +25,17 @@ export function note(file, change) {
 }
 const keep = (file, patch) => note(file, (o) => ({ ...o,
   siteLaunch: { ...o.siteLaunch, ...patch } }));
+
+/** What the launch steps themselves keep: written whole, so a key they
+ * delete is gone from the order too. */
+const STATE = ['staging', 'prepared', 'live', 'previous', 'domain',
+  'rolledBack', 'failed', 'restore', 'back', 'backBefore', 'tries'];
+const saveState = (file, more = {}) => (s) => note(file, (o) => {
+  const launch = { ...o.siteLaunch, ...more };
+  for (const k of STATE) delete launch[k];
+  for (const k of STATE) if (s[k] !== undefined) launch[k] = s[k];
+  return { ...o, siteLaunch: launch };
+});
 
 async function siteOf(order, file, jobNumber) {
   const build = buildRecordOf(order);
@@ -62,7 +72,8 @@ async function failed(ctx, step, r) {
   // own backup is their move, filed when they give it
   if (r.code !== 'host-backup-needed') {
     await deps.matter?.(order.client, jobNumber,
-      `${step}: ${r.message}`);
+      `${step}: ${r.message}`,
+      ['not-restored', 'no-earlier-version'].includes(r.code));
   }
   return wait(r.message, r.steps ? { clientSteps: r.steps } : {});
 }
@@ -108,9 +119,6 @@ function blocked(ctx) {
   return null;
 }
 
-const saveState = (file) => (s) => keep(file, s.prepared ? s
-  : { ...s, prepared: undefined });
-
 /** The order is live: said once on the order, the problem cleared. */
 async function up({ file, deps, order, jobNumber }, url) {
   await deps.matterDone?.(order.client, jobNumber);
@@ -124,15 +132,19 @@ async function up({ file, deps, order, jobNumber }, url) {
 async function liveElsewhere(ctx, at, host) {
   const { order, file, deps, jobNumber } = ctx;
   const { goLiveElsewhere } = await pkg('launch/index.ts');
+  const backups = deps.backups?.(jobNumber);
+  if (!backups) return failed(ctx, LIVE, { code: 'not-connected',
+    message: 'there is no sealed store to keep the old site in' });
+  const state = order.siteLaunch ?? {};
   const r = await goLiveElsewhere({ site: at.site, stamp: at.stamp,
     tools: toolsOf(deps), options: deps.options, host,
     domain: order.hosting.domain,
     inbox: inboxOf(order, deps.env ?? process.env) ?? undefined,
     approved: approvalOf(order),
     gates: `${at.stamp} filed through the flow's gates`,
-    state: order.siteLaunch ?? {}, save: saveState(file),
+    state, save: saveState(file),
     confirms: await deps.hostBackups?.(host) ?? [],
-    backups: backupFiles(file), sleep: deps.sleep,
+    backups, sleep: deps.sleep,
     // enquiries go to the inbox the client approved with the build
     receive: (files) => (deps.receive
       ? deps.receive({ client: order.client, job: jobNumber, files,
@@ -140,7 +152,30 @@ async function liveElsewhere(ctx, at, host) {
         ...(at.site.config === null ? {}
           : { inbox: inboxOf(order, deps.env ?? process.env) }) })
       : Promise.resolve({ ok: true, files })) });
-  return r.ok ? up(ctx, r.url) : failed(ctx, LIVE, r);
+  if (!r.ok) return failed(ctx, LIVE, r);
+  // the copies no way back needs any more start their 30 days
+  await backups.retire?.(order.client,
+    [state.back?.key, state.backBefore?.key]);
+  return up(ctx, r.url);
+}
+
+/** A publish that stopped part way is undone before anything else is
+ * asked of the order: approval, build or domain may have changed since. */
+async function undone(ctx, step) {
+  const { file, deps, order, jobNumber } = ctx;
+  const state = order.siteLaunch ?? {};
+  if (!state.restore?.pending) return null;
+  const host = elsewhere(order);
+  const backups = deps.backups?.(jobNumber);
+  if (!host || !backups || !deps.options) {
+    return failed(ctx, step, { code: 'not-restored', next: 'triage',
+      message: 'a publish stopped part way and the old site cannot be put '
+        + 'back: the access to the host is gone' });
+  }
+  const { restorePending } = await pkg('launch/restore.ts');
+  const r = await restorePending({ options: deps.options, host, backups,
+    state, save: saveState(file) });
+  return r.ok ? null : failed(ctx, step, r);
 }
 
 async function live(ctx, at) {
@@ -171,6 +206,9 @@ export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
   const order = readJson(file);
   if (step === BACK) return rollbackStep({ file, jobNumber, deps });
   const ctx = { file, deps, order, jobNumber };
+  const stuck = await undone(ctx, step);
+  if (stuck) return stuck;
+  ctx.order = readJson(file);
   const at = await siteOf(order, file, jobNumber);
   if (!at) return wait('the order has no built site on disk');
   return step === STAGING ? stage(ctx, at) : live(ctx, at);
@@ -186,10 +224,15 @@ async function backElsewhere(ctx, host) {
   const { file, deps, order } = ctx;
   const { rollbackElsewhere } = await pkg('launch/index.ts');
   const state = order.siteLaunch ?? {};
+  const backups = deps.backups?.(ctx.jobNumber);
+  if (!backups) return wait('there is no sealed store of the old site');
   const r = await rollbackElsewhere({ options: deps.options, host,
-    backups: backupFiles(file), state,
-    save: (s) => keep(file, { ...s, rollbackAsked: undefined }) });
-  if (r.ok) return { ok: true, note: 'rolled back' };
+    backups, state, stamp: buildRecordOf(order)?.stamp,
+    save: saveState(file, { rollbackAsked: undefined }) });
+  if (r.ok) {
+    keep(file, { rollbackAsked: undefined });
+    return { ok: true, note: 'rolled back' };
+  }
   // said once, on the queue; asking again is a new request
   keep(file, { rollbackAsked: undefined });
   return failed(ctx, BACK, r);

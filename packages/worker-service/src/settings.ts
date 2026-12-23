@@ -24,6 +24,8 @@ export type ServiceSettings = {
   retryMinutes: number[];
   /** Seconds after which a process's heartbeat counts as lost. */
   heartbeatSeconds: number;
+  /** A turn running longer than this stops beating, so it shows. */
+  maxTickSeconds?: number;
 };
 
 export const SERVICE_DEFAULTS: Readonly<ServiceSettings> = {

@@ -45,7 +45,7 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
       notes: [ref ? `deploy ${ref} is the restore point`
         : "no earlier deploy: this is a first launch"] };
     },
-    async deploy(files, target) {
+    async deploy(files, target, created) {
       const barred = files.find((f) => BARRED.test(f.path));
       if (barred) throw new HostError("refused-by-host",
         `Netlify takes no file name with # or ?: ${barred.path}`);
@@ -58,6 +58,7 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
             [`/${p}`, h])) }) });
       const id = str(d["id"]);
       if (!id) throw new HostError("bad-answer", "no deploy id");
+      created?.(id);
       const need = new Set(arr(d["required"]).map(String));
       for (const f of files) {
         if (!need.has(sums.get(f.path) ?? "")) continue;

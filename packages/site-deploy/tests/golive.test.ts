@@ -97,6 +97,7 @@ const vercel = [on("POST", "/v13/deployments", reply(200,
   { id: "dpl_new", url: "demo.vercel.example" })),
 on("POST", "/v2/files", reply(200, {})),
 on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
+on("GET", "/v7/deployments", reply(200, { deployments: [] })),
 on("GET", "/v9/projects/", reply(200, { id: "prj",
   targets: { production: { id: "dpl_new" } } })),
 on("POST", "/v10/projects/prj/promote/", reply(201, {}))];

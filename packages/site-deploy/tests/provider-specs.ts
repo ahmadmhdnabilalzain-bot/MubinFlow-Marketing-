@@ -16,6 +16,8 @@ export const VERCEL: Call[] = [
     "skipAutoDetectionConfirmation"], ["name", "project", "target",
     "files", "projectSettings"]],
   ["GET", at("/v13/deployments/*"), [...team, "withGitRepoInfo"]],
+  ["GET", at("/v7/deployments"), [...team, "projectId", "target",
+    "state", "since", "limit"]],
   ["PATCH", at("/v12/deployments/*/cancel"), team],
   ["POST", at("/v10/projects/*/promote/*"), team, []]];
 
@@ -33,10 +35,18 @@ export const CPANEL: Call[] = [
   ["GET", at("/execute/Fileman/get_file_content"), ["dir", "file",
     "from_charset", "to_charset"]],
   ["GET", at("/execute/Fileman/trash_file"), ["path"]],
+  ["GET", at("/execute/Variables/get_server_information"), ["name"]],
+  ["GET", at("/execute/DomainInfo/list_domains"), []],
+  ["GET", at("/execute/DomainInfo/single_domain_data"), ["domain"]],
   ["POST", at("/execute/Fileman/mkdir"), ["name", "path",
     "permissions"]],
   ["POST", at("/execute/Fileman/upload_files"), [], ["dir", "overwrite",
     "file-0"]]];
+
+/** The cPanel version each call first appears in, as published
+ * (`x-cpanel-available-version`); older servers do not have it. */
+export const CPANEL_SINCE: Record<string, number> = {
+  mkdir: 140, trash_file: 136, get_server_information: 86 };
 
 /** Why the specification has no such call; "" when it does. */
 export function outside(spec: Call[], method: string, url: URL,

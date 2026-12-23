@@ -17,8 +17,6 @@ export type FileOps = {
   /** False where `read` would not give the bytes as they are; asked
    * before a read, and again after it for what only the read shows. */
   faithful?(path: string): boolean;
-  /** Makes one folder; its parent is there. */
-  mkdir?(dir: string): Promise<void>;
   /** Size and date of a file a listing showed, where the host says. */
   stamp?(path: string): string | undefined;
 };
@@ -77,25 +75,6 @@ async function there(ops: FileOps, root: string, path: string,
     dir = join(dir, part);
   }
   return true;
-}
-
-/** Each folder on the way to `path`, made where it is not there. */
-async function folders(ops: FileOps, root: string, path: string,
-  seen: Map<string, string[]>): Promise<void> {
-  if (!ops.mkdir) return;
-  const base = root.replace(/\/$/, "");
-  let dir = root;
-  for (const part of path.slice(base.length + 1).split("/").slice(0, -1)) {
-    const names = seen.get(dir) ?? await ops.list(dir);
-    seen.set(dir, names);
-    const next = join(dir, part);
-    if (!names.includes(`${part}/`)) {
-      await ops.mkdir(next);
-      names.push(`${part}/`);
-      seen.set(next, []);
-    }
-    dir = next;
-  }
 }
 
 /** What a deploy of `paths` would write over, and nothing else: a large
@@ -190,7 +169,6 @@ export function fileHost(o: FileHostOptions): HostAdapter {
         created.push(f.path);
         const id = pathOf(target, f.path);
         try {
-          await folders(o.ops, o.root, id, seen);
           let was: Made["was"] = null;
           if (await there(o.ops, o.root, id, seen)) {
             const old = o.ops.faithful?.(id) === false ? null

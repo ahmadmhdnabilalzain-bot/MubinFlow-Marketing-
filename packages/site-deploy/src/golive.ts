@@ -70,6 +70,8 @@ export type GoLiveInput = {
   /** People's confirmations of the host's own backup, needed when the
    * publish overwrites files the restore point could not copy. */
   hostBackups?: BackupConfirm[];
+  /** Told the host's id for the new release as soon as it has one. */
+  created?: (id: string) => void;
   /** The publish the confirmations must be for. */
   attempt?: string;
   /** Where the site's server part answers before the switch; needed
@@ -173,7 +175,7 @@ export async function goLive(
   if (!served.ok) return served;
   return withHost(o, i.host, async (a) => {
     let d: Deployed;
-    try { d = await a.deploy(i.files, "live"); } catch (e) {
+    try { d = await a.deploy(i.files, "live", i.created); } catch (e) {
       if (!(e instanceof PartialDeploy)) throw e;
       return putBack(a, i, e.deployed,
         [`the deploy stopped part way: ${e.message}`]);

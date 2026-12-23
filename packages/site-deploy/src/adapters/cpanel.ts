@@ -66,6 +66,27 @@ function cpanelOps(o: CpanelOptions): FileOps {
       throw new HostError("refused-by-host", "cPanel did not save the file");
     }
   };
+  const upload = async (p: string, bytes: Uint8Array) => {
+    const { dir, file } = split(p);
+    const form = new FormData();
+    form.set("dir", dir);
+    form.set("overwrite", "1");
+    form.set("file-0", new Blob([new Uint8Array(bytes)]), file);
+    await post(`${base}/Fileman/upload_files`, form);
+  };
+  /** Makes `dir` where it is not there; false when it was. */
+  const folder = async (dir: string): Promise<boolean> => {
+    try {
+      await data(q("Fileman/list_files", { dir }));
+      return false;
+    } catch {
+      const { dir: path, file: name } = split(dir);
+      if (!path) return false;
+      await folder(path);
+      await post(q("Fileman/mkdir", { path, name }));
+      return true;
+    }
+  };
   return {
     async list(dir) {
       // hidden files too: one we do not see is one we would take as ours
@@ -87,18 +108,14 @@ function cpanelOps(o: CpanelOptions): FileOps {
     },
     faithful: (p) => TEXT.test(p) && !unfaithful.has(p),
     stamp: (p) => stamps.get(p),
-    async mkdir(path) {
-      const { dir, file } = split(path);
-      await post(q("Fileman/mkdir", { path: dir, name: file }));
-    },
     // every file as an upload: bytes as they are, whatever their size
     async write(p, bytes) {
-      const { dir, file } = split(p);
-      const form = new FormData();
-      form.set("dir", dir);
-      form.set("overwrite", "1");
-      form.set("file-0", new Blob([new Uint8Array(bytes)]), file);
-      await post(`${base}/Fileman/upload_files`, form);
+      try { await upload(p, bytes); } catch (e) {
+        // a server that does not make the folder itself is asked to
+        const missing = await folder(split(p).dir);
+        if (!missing) throw e;
+        await upload(p, bytes);
+      }
     },
     async remove(p) {
       await data(q("Fileman/trash_file", { path: p }));
@@ -106,11 +123,46 @@ function cpanelOps(o: CpanelOptions): FileOps {
   };
 }
 
+/** Removal (`Fileman::trash_file`) first appears in this version. */
+const OLDEST = 136;
+
+/** Whether the folder given is the one `domain` is served from, on a
+ * server that can also take a file away again. No answer means no. */
+async function serves(o: CpanelOptions, domain: string): Promise<boolean> {
+  const headers = { authorization:
+    `cpanel ${o.facts["cpanelUser"]}:${o.secret}` };
+  const ask = async (path: string) => {
+    const r = obj(json(await call(o.http, { method: "GET", headers,
+      url: `https://${o.facts["host"]}:2083/execute/${path}` })));
+    return r["status"] === 1 ? obj(r["data"]) : {};
+  };
+  const version = str((await ask(
+    "Variables/get_server_information?name=version"))["version"]);
+  const parts = version.split(".").map(Number);
+  const major = parts[0] === 11 ? parts[1] : parts[0];
+  if (!(major! >= OLDEST)) throw new HostError("host-too-old",
+    `cPanel ${version || "of an unknown version"}: 11.${OLDEST} or newer `
+    + "is needed to take a file away again");
+  const bare = domain.toLowerCase().replace(/^www\./, "");
+  const all = await ask("DomainInfo/list_domains");
+  const alias = arr(all["parked_domains"]).some((d) =>
+    str(d).toLowerCase() === bare);
+  const data = await ask(`DomainInfo/single_domain_data?${
+    new URLSearchParams({ domain: alias ? str(all["main_domain"])
+      : bare })}`);
+  const home = str(data["homedir"]).replace(/\/$/, "");
+  const norm = (p: string) => (home && p.startsWith(`${home}/`)
+    ? p.slice(home.length) : p).replace(/^\/+|\/+$/g, "");
+  const root = str(data["documentroot"]);
+  return root !== ""
+    && norm(root) === norm(o.facts["docroot"] ?? "/public_html");
+}
+
 export function cpanelAdapter(o: CpanelOptions): HostAdapter {
   const root = o.facts["docroot"] ?? "/public_html";
   const guard = protectedStagingFiles(o.review.user, o.review.pass,
     `${root}/_staging/.htpasswd`);
-  return fileHost({ type: "cpanel", platform: "cpanel", root,
+  return { ...fileHost({ type: "cpanel", platform: "cpanel", root,
     ops: cpanelOps(o), stagingDir: "_staging", stagingGuard: guard,
-    broad: true });
+    broad: true }), servesDomain: (domain) => serves(o, domain) };
 }

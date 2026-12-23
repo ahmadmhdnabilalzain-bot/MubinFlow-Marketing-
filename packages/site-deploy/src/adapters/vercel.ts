@@ -33,6 +33,24 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
         "content-length": String(bytes.length) } });
     return { sha, size: bytes.length };
   };
+  /** Every production build waiting that is newer than the one kept,
+   * and the one we made: a stop may have left one we never heard of. */
+  const cancelWaiting = async (made: string, keptRef?: string) => {
+    const since = keptRef ? Number((await get(
+      `/v13/deployments/${keptRef}`))["createdAt"] ?? 0) : 0;
+    const projectId = str((await project())["id"]);
+    const listed = arr((await callJson(o.http, { method: "GET", headers,
+      url: `${url("/v7/deployments")}&${new URLSearchParams({ projectId,
+        target: "production", state: WAITING.join(","),
+        since: String(since) })}` }))["deployments"]).map((d) =>
+      str(obj(d)["uid"]));
+    const mine = made && WAITING.includes(str(
+      (await get(`/v13/deployments/${made}`))["readyState"]));
+    for (const id of new Set([...listed, ...(mine ? [made] : [])])) {
+      await call(o.http, { method: "PATCH", headers,
+        url: url(`/v12/deployments/${id}/cancel`) });
+    }
+  };
   return {
     type: "vercel",
     async probe(): Promise<Probe> {
@@ -56,7 +74,7 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
         limits: ["Vercel keeps every deployment; the restore point is the "
           + "deployment now live"] };
     },
-    async deploy(files, target) {
+    async deploy(files, target, created) {
       const sent = [];
       for (const f of files) {
         sent.push({ file: f.path, ...await upload(f.bytes) });
@@ -68,20 +86,16 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
           projectSettings: { framework: null } }) });
       const id = str(r["id"]);
       if (!id) throw new HostError("bad-answer", "no deployment id");
+      created?.(id);
       return { id, target, created: files.map((f) => f.path),
         url: `https://${str(r["url"])}` };
     },
     async rollback(r) {
-      const id = r.deployed.id;
       const to = r.backup.liveRef;
       // one still waiting to build must not go live after the restore
-      try {
-        if (id && WAITING.includes(str(
-          (await get(`/v13/deployments/${id}`))["readyState"]))) {
-          await call(o.http, { method: "PATCH", headers,
-            url: url(`/v12/deployments/${id}/cancel`) });
-        }
-      } catch (e) { if (to) throw e; }
+      try { await cancelWaiting(r.deployed.id, to); } catch (e) {
+        if (to) throw e;
+      }
       if (!to) throw new HostError("no-earlier-version",
         "a first launch has no earlier deployment");
       const p = await project();

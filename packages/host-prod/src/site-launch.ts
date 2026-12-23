@@ -5,6 +5,7 @@ import { hostBackups, type HostRef, type SiteFile }
   from "@payroll/marketing-site-deploy";
 import type { ProdHost } from "./build";
 import { receiveSite } from "./form-receiver";
+import { hostBackupStore } from "./sealed-backups";
 import { pgRecords } from "./kv";
 import { clearMatter, fileMatter } from "@payroll/marketing-worker-service";
 
@@ -23,10 +24,12 @@ export const siteLaunchDoors = (h: ProdHost,
       i.client);
     return a.ok ? a.record.email : null;
   } }, env),
-  matter: (client: string, job: string, why: string) =>
+  backups: (job: string) => hostBackupStore(h, env,
+    h.config.database.secretsKeyEnv)?.for(job),
+  matter: (client: string, job: string, why: string, grave?: boolean) =>
     fileMatter({ records: pgRecords(h.db, h.time.iso) } as never,
       stuckKey(client, job), { client, order: job, kind: "launch-stuck",
-        at: h.time.iso(), reasons: [why] }),
+        at: h.time.iso(), reasons: [why], ...(grave ? { grave } : {}) }),
   matterDone: (client: string, job: string) =>
     clearMatter({ records: pgRecords(h.db, h.time.iso) } as never,
       stuckKey(client, job)),
