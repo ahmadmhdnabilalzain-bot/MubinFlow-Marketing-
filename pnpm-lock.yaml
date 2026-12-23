@@ -1297,6 +1297,9 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-domain-connect':
+        specifier: workspace:*
+        version: link:../domain-connect
       '@payroll/marketing-edit':
         specifier: workspace:*
         version: link:../edit
