@@ -139,12 +139,13 @@ Build" block with name, way of contact, email, optional message and
 "Submit enquiry". The card said 60 frames a second in desktop mode.
 
 **Contact.** A car under a dark sheet in warm side light and "Every
-Build Starts With A Conversation". Scrolling floods the page oxblood from
-the foot and lifts a column of four ways to reach them; the badge row;
-"Define Your Specification" held on the left while the form passes on
-the right; a full-bleed photo of gloved hands polishing with "A
-Considered Process Built Around You"; three frosted cards rising at
-different speeds (01 review, 02 call or visit, 03 proposal).
+Build Starts With A Conversation". Scrolling floods the page oxblood
+from the foot and lifts a column of four ways to reach them; a row of
+car makers' badges that drifts left by itself; "Define Your
+Specification" held on the left while the form passes on the right; a
+full-bleed photo of gloved hands polishing with "A Considered Process
+Built Around You"; three frosted cards rising at different speeds (01
+review, 02 call or visit, 03 proposal).
 
 ## 4. Models and scenes
 
@@ -363,7 +364,7 @@ upload and a message; the earlier recordings are in the store.
 Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 248 of 257,
 phone 31 of 31, tablet 8 of 8, earlier lane 20 of 35. `studied` stays
 null.
-Lane r1 is reading the walks again: desktop 200 of 257 so far.
+Lane r1 is reading the walks again: desktop 216 of 257 so far.
 
 Open: nine desktop sheets and fifteen earlier-lane sheets never reached
 the reader (opened more than eight at once). The Privacy and Terms
