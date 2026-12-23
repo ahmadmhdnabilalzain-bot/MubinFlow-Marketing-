@@ -21,7 +21,10 @@ const liveImports = (f) => [...read(f).matchAll(
   /(?:from |import\()\s*'(\.\/live\/[^']+)'/g)]
   .map((m) => path.join(HERE, m[1]));
 const launches = (f) => /\blaunch\(/.test(read(f));
-const browsing = files.filter((f) => launches(f)
+// a file that asks whether a browser is here also drives one, through a
+// bake or the site gate
+const asks = (f) => /findChromium|pw-browsers|CHROMIUM_PATH/.test(read(f));
+const browsing = files.filter((f) => launches(f) || asks(f)
   || liveImports(f).some(launches));
 
 test('the site tools have browser tests to hold to the rule', () => {
