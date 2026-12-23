@@ -31,6 +31,8 @@ export type Transfer = {
   /** A URL the worker may write its result to, and one to read it. */
   slot(name: string): Promise<{ put: string; get: string }>;
   fetch(url: string): Promise<Uint8Array>;
+  /** Removes what stands behind an address this transfer gave. */
+  discard?(url: string): Promise<void>;
 };
 
 export type RunpodDeps = {
@@ -105,6 +107,15 @@ async function wait(d: RunpodDeps, id: string): Promise<Status | MatteFail> {
   }
 }
 
+/** Removes what the job itself staged; a failure is only logged. */
+async function discard(d: RunpodDeps, urls: string[]): Promise<void> {
+  for (const u of urls) {
+    try { await d.transfer.discard?.(u); } catch {
+      console.error("runpod: a staged file could not be removed");
+    }
+  }
+}
+
 /** Cuts a film out on RunPod: one job, paid by execution seconds. */
 export async function matteRunpod(d: RunpodDeps, j: MatteJob):
 Promise<MatteDone | MatteFail> {
@@ -114,26 +125,36 @@ Promise<MatteDone | MatteFail> {
   if (!est.ok) return est;
   const bytes = await (d.read ?? readFile)(j.src);
   const slot = await d.transfer.slot("cut.mov");
-  const input = { video_url: await d.transfer.share(bytes, "film"),
+  const shared = await d.transfer.share(bytes, "film");
+  const both = [shared, slot.get];
+  const input = { video_url: shared,
     result_put_url: slot.put, ...(j.fps ? { fps: j.fps } : {}),
     ...(j.longSide ? { long_side: j.longSide } : {}) };
   const sub = await call(d, "POST", `${BASE}/${d.endpointId}/run`, {
     input, policy: { executionTimeout: 1_200_000, ttl: 3_600_000 } });
-  if (!sub.ok) return sub;
+  if (!sub.ok) {
+    if (!sub.chargeUnknown) await discard(d, both);
+    return sub;
+  }
   const done = await wait(d, String(sub.j.id));
+  // the job may still run, so it may still read and write
   if ("ok" in done) return done;
   const cost = typeof done.executionTime === "number"
     ? priceOf(RUNPOD_PRICES, ROW, done.executionTime / 1000) : undefined;
-  if (done.status !== "COMPLETED" || !done.output?.ok) return fail(
-    `runpod: the job ended ${done.status}`, cost === undefined ? {}
-      : { charged: cost });
+  if (done.status !== "COMPLETED" || !done.output?.ok) {
+    await discard(d, both);
+    return fail(`runpod: the job ended ${done.status}`,
+      cost === undefined ? {} : { charged: cost });
+  }
   const file = path.join(j.outDir, "cut.mov");
   try {
     await (d.write ?? writeFile)(file, await d.transfer.fetch(slot.get));
   } catch {
+    await discard(d, [shared]);
     return fail("runpod: the film was cut but the result could not be "
       + "fetched or written", { charged: cost ?? est.estimate });
   }
+  await discard(d, both);
   return { ok: true, where: "runpod", cut: file, video: file,
     frames: Number(done.output.frames ?? j.frames),
     seconds: (done.executionTime ?? 0) / 1000, cost: cost ?? est.estimate,

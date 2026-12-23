@@ -8,6 +8,7 @@ export type MarketingStrings = {
   next: string; play: string; pause: string; skip: string;
   forDays: (n: number) => string;
   mostChosen: string; required: string; sent: string;
+  sendFailed: string;
   dismiss: string; breadcrumb: string; pages: string; page: string;
   slide: string; of: string; zoom: string; compare: string;
   accept: string; decline: string; days: string; hours: string;
@@ -36,6 +37,8 @@ const dayKey = (l: MarketingLang, n: number): string =>
 
 const build = (l: MarketingLang): MarketingStrings => ({
   ...Object.fromEntries(KEYS.map((k) => [k, line(k, l)])),
+  // the gated "could not be saved, try again" line
+  sendFailed: clientLine("search.form.err.other")[l],
   forDays: (n: number) => line(dayKey(l, n), l, n),
 } as MarketingStrings);
 

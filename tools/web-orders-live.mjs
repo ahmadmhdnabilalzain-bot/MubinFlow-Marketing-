@@ -6,6 +6,7 @@
 //   node --import tsx tools/web-orders-live.mjs <set> <out-dir>
 import fs from 'node:fs';
 import path from 'node:path';
+import { emptyDir } from './live/empty-dir.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { makersFor } from './lib/website-makers.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
@@ -17,8 +18,7 @@ import { media, pictures } from './live/web-orders/files.mjs';
 
 const [name = 'fx', dest] = process.argv.slice(2);
 const set = SETS[name];
-const out = path.resolve(dest ?? `lab/cap/web-orders/${name}`);
-fs.rmSync(out, { recursive: true, force: true });
+const out = emptyDir(dest ?? `lab/cap/web-orders/${name}`);
 fs.mkdirSync(path.join(out, 'order'), { recursive: true });
 process.env.SEO_GEO_VITALS = process.env.SEO_GEO_VITALS ?? 'off';
 const say = (s) => process.stdout.write(`${s}\n`);

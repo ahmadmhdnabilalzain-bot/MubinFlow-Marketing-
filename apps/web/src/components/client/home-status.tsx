@@ -20,7 +20,7 @@ export async function HomeStatus({ waiting, openQuestions, docs = null }:
         ? { href: "/client/documents", label: docs.action }
         : { href: "/client/waiting", label: a("needsAction") } },
     ask: { Icon: CircleHelp, title: q("title"), lead: q("lead"),
-      go: { href: "/client/questions", label: q("open") } },
+      go: { href: "/client/chat", label: q("open") } },
     clear: { Icon: CheckCircle2, title: a("clearTitle"),
       lead: a("clearLead"), go: null },
   }[state];

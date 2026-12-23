@@ -447,18 +447,23 @@ align-items:center;align-content:center}
 .sty-flow .sty-words{display:block;margin:0}
 .sty-flow .sty-words h2{margin-block-end:1.5rem}
 .sty-flow .sty-run{overflow-x:clip;overflow-y:visible;grid-column:2;
-grid-row:1/span 2}
-.sty-flow .sty-run ol{inline-size:max-content}
-.sty-flow .sty-run li{flex:none;inline-size:min(24rem,calc((100dvh - 14rem)/2))}
-.sty-flow .sty-run ol{animation:sty-walk linear both;
+grid-row:1/span 2;justify-self:center;padding-inline:0;
+--one:min(20rem,calc((100dvh - 14rem)/2),17vw);
+inline-size:calc(2.35*var(--one) + 4rem)}
+.sty-flow .sty-run ol{inline-size:max-content;padding:0}
+.sty-flow .sty-run li{flex:none;inline-size:var(--one)}
+/* it walks a whole phone at a time, so it rests on whole phones */
+.sty-flow .sty-run ol{animation:sty-walk
+steps(calc(var(--steps) - 1),jump-none) both;
 animation-timeline:--flow;animation-range:contain 4% contain 96%}
 html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(min(0px,calc(100cqi - 100%)))}}
-@keyframes sty-walk-back{to{transform:translateX(max(0px,
-calc(100% - 100cqi)))}}
+@keyframes sty-walk{to{transform:translateX(
+calc((2 - var(--steps))*(var(--one) + 2rem)))}}
+@keyframes sty-walk-back{to{transform:translateX(
+calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
@@ -539,21 +544,28 @@ gap:1.5rem}
 .sty-sheet .sty-month li:nth-child(odd):not(:first-child){
 margin-block-start:2rem}
 }
-/* a row that runs on fades at its far edge, and keeps a bar */
+/* a row that runs on shows whole pieces and a clear part of the next,
+   its frame in sight; nothing lies over it */
+.sty-shot picture:has(>source[media]) img{mask-image:none}
 @media(max-width:63.99rem){
 .sty-run,.sty-wall:not(.sty-collage,.sty-month),.sty-stack ul{
-scrollbar-width:thin;scrollbar-color:var(--accent) transparent;
-mask-image:linear-gradient(90deg,#000 0 84%,#0006 94%,#000 100%)}
-html[dir=rtl] :is(.sty-run,.sty-wall:not(.sty-collage,.sty-month),
-.sty-stack ul){
-mask-image:linear-gradient(270deg,#000 0 84%,#0006 94%,#000 100%)}
-/* one piece alone takes the width, with nothing to fade */
+scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.sty-stack{inline-size:auto}
+.sty-run ol,.sty-stack ul{gap:1.25rem}
+.sty-run li{inline-size:calc((100cqi - 1.25rem)/1.35)}
+.sty-stack li{flex:0 0 calc((100% - 1.25rem)/1.35);
+scroll-snap-align:start}
+/* one piece alone takes the width */
 .sty-wall li:only-child{flex-basis:100%}
-html .sty-wall:has(li:only-child){mask-image:none}
 }
-/* stacked on a phone, no row runs on: no fade lies over a piece */
-@media(max-width:39.99rem){
-html[dir] .sty-wall:not(.sty-collage,.sty-month){mask-image:none}
+@media(min-width:40rem) and (max-width:63.99rem){
+.sty-run li{inline-size:calc((100cqi - 2.5rem)/2.4)}
+.sty-stack li{flex-basis:calc((100% - 2.5rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li{
+flex-basis:calc((100% - 3rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li:first-child:nth-last-child(2),
+.sty-wall:not(.sty-collage,.sty-month) li:nth-child(2):last-child{
+flex-basis:calc((100% - 1.5rem)/2)}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
@@ -921,7 +933,7 @@ Insurance Brokers">
 <meta name="twitter:image"
 content="https://mubinflow.ae/assets/share-ar-insurance-brokers.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","logo":"https://mubinflow.ae/icon-512.png","areaServed":"AE","sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/insurance-brokers.html#webpage","url":"https://mubinflow.ae/ar/insurance-brokers.html","name":"نظام\u0020وسطاء\u0020التأمين\u0020بالإمارات:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers","description":"يُعد\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020نظامًا\u0020متكاملًا\u0020يجمع\u0020سجلات\u0020العملاء\u0020وتذكيرات\u0020التجديد\u0020وعروض\u0020الأسعار\u0020من\u0020عدة\u0020شركات\u0020تأمين\u0020والأقساط\u0020والعمولات\u0020والمطالبات،\u0020لوسطاء\u0020التأمين\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة.\u0020تعمل\u0020المبيعات\u0020وخدمة\u0020العملاء\u0020والمطالبات\u0020والمالية\u0020والرواتب\u0020على\u0020البيانات\u0020المباشرة\u0020نفسها،\u0020مع\u0020تطبيق\u0020شخصي\u0020للعملاء\u0020الأفراد\u0020وبوابة\u0020للعملاء\u0020من\u0020الشركات.\u0020احجزوا\u0020عرضًا\u0020توضيحيًا\u0020لمشاهدته\u0020مهيأً\u0020وفق\u0020فروع\u0020التأمين\u0020لديكم.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/insurance-brokers.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يشمل\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020لشركات\u0020وساطة\u0020التأمين\u0020في\u0020دولة\u0020الإمارات؟","acceptedAnswer":{"@type":"Answer","text":"يُعد\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020نظامًا\u0020متكاملًا\u0020لوسطاء\u0020التأمين\u0020في\u0020دولة\u0020الإمارات.\u0020يعمل\u0020فريق\u0020الوساطة\u0020في\u0020مكان\u0020واحد\u0020على\u0020العملاء\u0020المحتملين،\u0020وعروض\u0020الأسعار\u0020من\u0020عدة\u0020شركات\u0020تأمين،\u0020وسجلات\u0020العملاء،\u0020والتجديدات،\u0020والمطالبات،\u0020والأقساط،\u0020والعمولات،\u0020والشؤون\u0020المالية،\u0020والرواتب.\u0020ويتضمن\u0020النظام\u0020تطبيقًا\u0020للعملاء،\u0020وبوابة\u0020للشركات،\u0020وعروض\u0020أسعار\u0020عبر\u0020الإنترنت."}},{"@type":"Question","name":"كيف\u0020يتعامل\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020مع\u0020التجديدات\u0020والمطالبات؟","acceptedAnswer":{"@type":"Answer","text":"ينبّه\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020مبكرًا\u0020إلى\u0020التجديدات\u0020القادمة،\u0020ويجهّز\u0020لها\u0020عروض\u0020الأسعار.\u0020ويرسل\u0020مكتب\u0020المطالبات\u0020الملفات\u0020إلى\u0020شركات\u0020التأمين،\u0020ويتابع\u0020المهل\u0020المحددة\u0020لكل\u0020خدمة،\u0020ويعرض\u0020الحالة\u0020المباشرة\u0020لكل\u0020مطالبة.\u0020ويستطيع\u0020العملاء\u0020الأفراد\u0020بدء\u0020المطالبة\u0020ومتابعتها\u0020في\u0020تطبيق\u0020التأمين\u0020الخاص\u0020بهم،\u0020اعتمادًا\u0020على\u0020البيانات\u0020المباشرة\u0020نفسها\u0020التي\u0020يستخدمها\u0020فريق\u0020الوساطة."}},{"@type":"Question","name":"ماذا\u0020يستطيع\u0020عملاء\u0020وسيط\u0020التأمين\u0020إنجازه\u0020بأنفسهم؟","acceptedAnswer":{"@type":"Answer","text":"يستخدم\u0020العملاء\u0020الأفراد\u0020تطبيق\u0020تأمين\u0020شخصيًا\u0020لسداد\u0020أقساط\u0020التأمين\u0020أو\u0020الدفعات\u0020المجزأة،\u0020وبدء\u0020المطالبات\u0020ومتابعتها،\u0020وقبول\u0020عروض\u0020الأسعار،\u0020وتنزيل\u0020المستندات.\u0020أما\u0020العملاء\u0020من\u0020الشركات\u0020فيستخدمون\u0020بوابة\u0020للموارد\u0020البشرية\u0020وأسطول\u0020المركبات،\u0020تشمل\u0020أعضاء\u0020التأمين\u0020الطبي\u0020الجماعي\u0020وبطاقاتهم\u0020الإلكترونية،\u0020وطلبات\u0020المنضمين\u0020والمغادرين\u0020والمواليد\u0020الجدد،\u0020وتغييرات\u0020الأسطول،\u0020والفواتير،\u0020وكشوف\u0020الحساب."}},{"@type":"Question","name":"كيف\u0020يشتري\u0020العميل\u0020المحتمل\u0020وثيقة\u0020تأمين\u0020عبر\u0020الإنترنت\u0020من\u0020خلال\u0020وسيط؟","acceptedAnswer":{"@type":"Answer","text":"يرسل\u0020مندوب\u0020المبيعات\u0020إلى\u0020كل\u0020عميل\u0020محتمل\u0020رابطًا\u0020شخصيًا\u0020لعرض\u0020سعر\u0020عبر\u0020WhatsApp\u0020أو\u0020رسائل\u0020SMS\u0020النصية\u0020أو\u0020البريد\u0020الإلكتروني.\u0020ويقارن\u0020العميل\u0020المحتمل\u0020عروض\u0020الأسعار\u0020من\u0020عدة\u0020شركات\u0020تأمين،\u0020ويختار\u0020أحدها،\u0020ويدفع\u0020بالبطاقة\u0020أو\u0020برابط\u0020دفع،\u0020ويستلم\u0020وثيقة\u0020التأمين\u0020عبر\u0020الإنترنت.\u0020أما\u0020الشركات\u0020فتبدأ\u0020بقائمة\u0020المركبات\u0020أو\u0020كشف\u0020بأعضاء\u0020المجموعة\u0020أو\u0020جدول\u0020المواقع،\u0020مع\u0020المعاينات."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020وسطاء\u0020التأمين\u0020بالإمارات:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers","item":"https://mubinflow.ae/ar/insurance-brokers.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/insurance-brokers.html#webpage","url":"https://mubinflow.ae/ar/insurance-brokers.html","name":"نظام\u0020وسطاء\u0020التأمين\u0020بالإمارات:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers","description":"يُعد\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020نظامًا\u0020متكاملًا\u0020يجمع\u0020سجلات\u0020العملاء\u0020وتذكيرات\u0020التجديد\u0020وعروض\u0020الأسعار\u0020من\u0020عدة\u0020شركات\u0020تأمين\u0020والأقساط\u0020والعمولات\u0020والمطالبات،\u0020لوسطاء\u0020التأمين\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة.\u0020تعمل\u0020المبيعات\u0020وخدمة\u0020العملاء\u0020والمطالبات\u0020والمالية\u0020والرواتب\u0020على\u0020البيانات\u0020المباشرة\u0020نفسها،\u0020مع\u0020تطبيق\u0020شخصي\u0020للعملاء\u0020الأفراد\u0020وبوابة\u0020للعملاء\u0020من\u0020الشركات.\u0020احجزوا\u0020عرضًا\u0020توضيحيًا\u0020لمشاهدته\u0020مهيأً\u0020وفق\u0020فروع\u0020التأمين\u0020لديكم.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/insurance-brokers.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يشمل\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020لشركات\u0020وساطة\u0020التأمين\u0020في\u0020دولة\u0020الإمارات؟","acceptedAnswer":{"@type":"Answer","text":"يُعد\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020نظامًا\u0020متكاملًا\u0020لوسطاء\u0020التأمين\u0020في\u0020دولة\u0020الإمارات.\u0020يعمل\u0020فريق\u0020الوساطة\u0020في\u0020مكان\u0020واحد\u0020على\u0020العملاء\u0020المحتملين،\u0020وعروض\u0020الأسعار\u0020من\u0020عدة\u0020شركات\u0020تأمين،\u0020وسجلات\u0020العملاء،\u0020والتجديدات،\u0020والمطالبات،\u0020والأقساط،\u0020والعمولات،\u0020والشؤون\u0020المالية،\u0020والرواتب.\u0020ويتضمن\u0020النظام\u0020تطبيقًا\u0020للعملاء،\u0020وبوابة\u0020للشركات،\u0020وعروض\u0020أسعار\u0020عبر\u0020الإنترنت."}},{"@type":"Question","name":"كيف\u0020يتعامل\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020مع\u0020التجديدات\u0020والمطالبات؟","acceptedAnswer":{"@type":"Answer","text":"ينبّه\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020مبكرًا\u0020إلى\u0020التجديدات\u0020القادمة،\u0020ويجهّز\u0020لها\u0020عروض\u0020الأسعار.\u0020ويرسل\u0020مكتب\u0020المطالبات\u0020الملفات\u0020إلى\u0020شركات\u0020التأمين،\u0020ويتابع\u0020المهل\u0020المحددة\u0020لكل\u0020خدمة،\u0020ويعرض\u0020الحالة\u0020المباشرة\u0020لكل\u0020مطالبة.\u0020ويستطيع\u0020العملاء\u0020الأفراد\u0020بدء\u0020المطالبة\u0020ومتابعتها\u0020في\u0020تطبيق\u0020التأمين\u0020الخاص\u0020بهم،\u0020اعتمادًا\u0020على\u0020البيانات\u0020المباشرة\u0020نفسها\u0020التي\u0020يستخدمها\u0020فريق\u0020الوساطة."}},{"@type":"Question","name":"ماذا\u0020يستطيع\u0020عملاء\u0020وسيط\u0020التأمين\u0020إنجازه\u0020بأنفسهم؟","acceptedAnswer":{"@type":"Answer","text":"يستخدم\u0020العملاء\u0020الأفراد\u0020تطبيق\u0020تأمين\u0020شخصيًا\u0020لسداد\u0020أقساط\u0020التأمين\u0020أو\u0020الدفعات\u0020المجزأة،\u0020وبدء\u0020المطالبات\u0020ومتابعتها،\u0020وقبول\u0020عروض\u0020الأسعار،\u0020وتنزيل\u0020المستندات.\u0020أما\u0020العملاء\u0020من\u0020الشركات\u0020فيستخدمون\u0020بوابة\u0020للموارد\u0020البشرية\u0020وأسطول\u0020المركبات،\u0020تشمل\u0020أعضاء\u0020التأمين\u0020الطبي\u0020الجماعي\u0020وبطاقاتهم\u0020الإلكترونية،\u0020وطلبات\u0020المنضمين\u0020والمغادرين\u0020والمواليد\u0020الجدد،\u0020وتغييرات\u0020الأسطول،\u0020والفواتير،\u0020وكشوف\u0020الحساب."}},{"@type":"Question","name":"كيف\u0020يشتري\u0020العميل\u0020المحتمل\u0020وثيقة\u0020تأمين\u0020عبر\u0020الإنترنت\u0020من\u0020خلال\u0020وسيط؟","acceptedAnswer":{"@type":"Answer","text":"يرسل\u0020مندوب\u0020المبيعات\u0020إلى\u0020كل\u0020عميل\u0020محتمل\u0020رابطًا\u0020شخصيًا\u0020لعرض\u0020سعر\u0020عبر\u0020WhatsApp\u0020أو\u0020رسائل\u0020SMS\u0020النصية\u0020أو\u0020البريد\u0020الإلكتروني.\u0020ويقارن\u0020العميل\u0020المحتمل\u0020عروض\u0020الأسعار\u0020من\u0020عدة\u0020شركات\u0020تأمين،\u0020ويختار\u0020أحدها،\u0020ويدفع\u0020بالبطاقة\u0020أو\u0020برابط\u0020دفع،\u0020ويستلم\u0020وثيقة\u0020التأمين\u0020عبر\u0020الإنترنت.\u0020أما\u0020الشركات\u0020فتبدأ\u0020بقائمة\u0020المركبات\u0020أو\u0020كشف\u0020بأعضاء\u0020المجموعة\u0020أو\u0020جدول\u0020المواقع،\u0020مع\u0020المعاينات."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020وسطاء\u0020التأمين\u0020بالإمارات:\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers","item":"https://mubinflow.ae/ar/insurance-brokers.html"}]}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -1094,32 +1106,32 @@ fetchpriority="high"></picture></div></div></div>
 </div>
 <div class="sty-run" tabindex="0" role="group" aria-label="كيف يتحول عرض السعر
 إلى وثيقة تأمين؟"><ol>
-<li style="--n:0"><span class="sty-num" aria-hidden="true">1</span><div
-class="sty-shot sty-hand" dir="ltr"><picture><source type="image/webp"
-srcset="/assets/sty-flow-1-ar-half.webp 585w, /assets/sty-flow-1-ar.webp 1170w"
+<li style="--n:0"><span class="sty-step">بياناتك</span><div class="sty-shot
+sty-hand" dir="ltr"><picture><source type="image/webp"
+srcset="/assets/sty-flow-1-half.webp 585w, /assets/sty-flow-1.webp 1170w"
 sizes="(min-width: 64rem) 24vw, 76vw"></source><img
-src="/assets/sty-flow-1-ar.webp" width="1170" height="2065" alt="كيف يتحول عرض
+src="/assets/sty-flow-1.webp" width="1170" height="1948" alt="كيف يتحول عرض
 السعر إلى وثيقة تأمين؟, 1" loading="lazy"></picture></div></li>
-<li style="--n:1"><span class="sty-num" aria-hidden="true">2</span><div
-class="sty-shot sty-hand" dir="ltr"><picture><source type="image/webp"
+<li style="--n:1"><span class="sty-step">المستندات</span><div class="sty-shot
+sty-hand" dir="ltr"><picture><source type="image/webp"
 srcset="/assets/sty-flow-2-half.webp 585w, /assets/sty-flow-2.webp 1170w"
 sizes="(min-width: 64rem) 24vw, 76vw"></source><img
 src="/assets/sty-flow-2.webp" width="1170" height="2340" alt="كيف يتحول عرض
 السعر إلى وثيقة تأمين؟, 2" loading="lazy"></picture></div></li>
-<li style="--n:2"><span class="sty-num" aria-hidden="true">3</span><div
-class="sty-shot sty-hand" dir="ltr"><picture><source type="image/webp"
+<li style="--n:2"><span class="sty-step">العروض</span><div class="sty-shot
+sty-hand" dir="ltr"><picture><source type="image/webp"
 srcset="/assets/sty-flow-3-half.webp 585w, /assets/sty-flow-3.webp 1170w"
 sizes="(min-width: 64rem) 24vw, 76vw"></source><img
 src="/assets/sty-flow-3.webp" width="1170" height="2340" alt="كيف يتحول عرض
 السعر إلى وثيقة تأمين؟, 3" loading="lazy"></picture></div></li>
-<li style="--n:3"><span class="sty-num" aria-hidden="true">4</span><div
-class="sty-shot sty-hand" dir="ltr"><picture><source type="image/webp"
+<li style="--n:3"><span class="sty-step">الدفع</span><div class="sty-shot
+sty-hand" dir="ltr"><picture><source type="image/webp"
 srcset="/assets/sty-flow-4-half.webp 585w, /assets/sty-flow-4.webp 1170w"
 sizes="(min-width: 64rem) 24vw, 76vw"></source><img
 src="/assets/sty-flow-4.webp" width="1170" height="2340" alt="كيف يتحول عرض
 السعر إلى وثيقة تأمين؟, 4" loading="lazy"></picture></div></li>
-<li style="--n:4"><span class="sty-num" aria-hidden="true">5</span><div
-class="sty-shot sty-hand" dir="ltr"><picture><source type="image/webp"
+<li style="--n:4"><span class="sty-step">الوثيقة</span><div class="sty-shot
+sty-hand" dir="ltr"><picture><source type="image/webp"
 srcset="/assets/sty-flow-5-half.webp 585w, /assets/sty-flow-5.webp 1170w"
 sizes="(min-width: 64rem) 24vw, 76vw"></source><img
 src="/assets/sty-flow-5.webp" width="1170" height="2340" alt="كيف يتحول عرض

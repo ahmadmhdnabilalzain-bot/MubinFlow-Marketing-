@@ -7,7 +7,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { trailOf } from './approval-gate.mjs';
+import { documentMark, standing, trailOf }
+  from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { reviewFile, systemText } from '../media-review.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
@@ -76,10 +77,11 @@ export function signRecord(order, made, { model, reviewFile: file }) {
 /** The order with the seat's approval in its trail, as a make files it
  * (4rd): filed once, after an approved review only. */
 export function withApproval(order, step, at) {
-  const had = (order.approvals ?? []).some((a) => a.artifact === step
-    && a.seat === SIGNER);
+  const mark = documentMark(order, step);
+  const had = standing(order, step, SIGNER).some((a) => !a.docMark
+    || !mark || a.docMark === mark);
   return had ? order : { ...order, approvals: [...order.approvals ?? [],
-    { ...trailOf(step, SIGNER, at), via: 'review' }] };
+    { ...trailOf(step, SIGNER, at, mark), via: 'review' }] };
 }
 
 const taskOf = (order, step, version) => [

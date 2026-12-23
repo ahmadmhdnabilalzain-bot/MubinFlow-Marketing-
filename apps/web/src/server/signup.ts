@@ -3,6 +3,7 @@
 // development and the browser tests, never production.
 import { ConfigError, kit } from "./host";
 import { loadServer } from "./load";
+import { NO_PAY_KEYS, standInRefused } from "./pay-start";
 import type { SignupWorld } from "./signup-world";
 
 export type { SignupWorld };
@@ -23,5 +24,10 @@ export async function signupWorld(): Promise<SignupWorld> {
       }
       throw e;
     });
-  return mod.world(await kit());
+  const w = await mod.world(await kit());
+  // the keys named may still not open: then the stand-in was chosen
+  if (w.provider === "scripted" && standInRefused()) {
+    throw new ConfigError(NO_PAY_KEYS);
+  }
+  return w;
 }

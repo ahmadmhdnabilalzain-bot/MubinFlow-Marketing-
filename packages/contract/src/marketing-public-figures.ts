@@ -4,6 +4,7 @@
 // never an estimate.
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
+import { marketingDubaiDay } from "./marketing-period";
 import { MarketingPlatform } from "./marketing-fields-b4b";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { boundedData } from "./marketing-product-ids";
@@ -107,8 +108,9 @@ export const MarketingPublicPost = z.strictObject({
 });
 export type MarketingPublicPost = z.infer<typeof MarketingPublicPost>;
 
-/** The day of a reading: the first ten characters of its time. */
-export const marketingReadDay = (readAt: string) => readAt.slice(0, 10);
+/** The day of a reading: the day it was in Dubai. */
+export const marketingReadDay = (readAt: string) =>
+  marketingDubaiDay(readAt);
 
 /** The key of an account reading: platform, handle and day. */
 export function marketingPublicAccountKey(

@@ -17,8 +17,11 @@ const config: NextConfig = {
     "@napi-rs/canvas", "paper", "harfbuzzjs", "fontkit", "opentype.js",
     "playwright-core", "esbuild",
   ],
-  // talent sign-up uploads: a permit and a few sample photos or videos
-  experimental: { serverActions: { bodySizeLimit: "100mb" } },
+  // Uploads: a permit and samples, a client's papers and pictures. The
+  // proxy keeps as much, and it holds every other request to a small
+  // size (src/lib/body-limit.ts).
+  experimental: { proxyClientMaxBodySize: "100mb",
+    serverActions: { bodySizeLimit: "100mb" } },
   agentRules: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   async headers() { return appHeaders(); },

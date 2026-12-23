@@ -36,22 +36,25 @@ export const keepOf = (ctx: GbpCtx) => async (client: string,
 const label = (given: string, title: string) =>
   [given, title].filter(Boolean).join(" - ").slice(0, 200);
 
-/** Checks a refresh token with Google and finds the location. */
+type Held = { token: string; until: number } | undefined;
+
+/** Checks a refresh token with Google and finds the location. The
+ * access token made is handed back, and held only once the link is. */
 async function inspect(ctx: GbpCtx, client: string, refresh: string,
-  want: Want): Ans<{ s: Session; title: string }> {
+  want: Want): Ans<{ s: Session; title: string; held: Held }> {
   const t = await exchange(ctx, client, { refresh_token: refresh,
     grant_type: "refresh_token" });
   if (!t.ok) return t;
   if (!t.scope.split(" ").includes(SCOPE)) return bad("the grant does not "
     + `hold the scope ${SCOPE}; sign in again and allow it`);
   const at = await ctx.o.clock.now();
-  if (at.ok) ctx.access.set(client, { token: t.access, until:
-    Date.parse(at.instant) + Math.max(0, t.expiresIn - 60) * 1000 });
+  const held = at.ok ? { token: t.access, until: Date.parse(at.instant)
+    + Math.max(0, t.expiresIn - 60) * 1000 } : undefined;
   const all = await locationsOf(ctx, client, t.access);
   if (!all.ok) return all;
   const p = await choose(all.found, want);
   if (!p.ok) return p;
-  return marketingOk({ title: p.pick.title, s: { v: 1, refresh,
+  return marketingOk({ held, title: p.pick.title, s: { v: 1, refresh,
     account: p.pick.account, location: p.pick.location,
     title: p.pick.title } });
 }
@@ -71,6 +74,7 @@ export async function refreshLink(ctx: GbpCtx, client: string,
       await stamp(ctx) }, c.version);
     return f;
   }
+  if (f.held) ctx.access.set(client, f.held);
   return keepOf(ctx)(client, { ...c.record, updatedAt: await stamp(ctx) },
     c.version);
 }
@@ -102,6 +106,7 @@ export function gbpLinks(ctx: GbpCtx): Links {
     }
     const out = await keep(client, rec.data, old.ok ? old.version
       : undefined);
+    if (out.ok && f.held) ctx.access.set(client, f.held);
     const gone = await forgetSecret(ctx, client, out.ok
       ? (old.ok ? old.record.secretRef : undefined) : sealed.ref);
     if (!gone.ok) return gone;

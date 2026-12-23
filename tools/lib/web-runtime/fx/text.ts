@@ -31,7 +31,9 @@ export const textMarks: Adapter = (host, p) => {
 
 /** The phrases are the mount's <li> or <span> children, as written. */
 export const textSwap: Adapter = (host, p, env) => {
-  const rows = Array.from(host.querySelectorAll('li,span'));
+  const all = Array.from(host.querySelectorAll('li,span'));
+  // a <span> inside an <li> is the same phrase, not a second one
+  const rows = all.filter((r) => !all.some((o) => o !== r && o.contains(r)));
   const phrases = rows.map(textOf).filter(Boolean);
   if (!phrases.length) throw new Error('no phrases in the mount');
   host.textContent = '';

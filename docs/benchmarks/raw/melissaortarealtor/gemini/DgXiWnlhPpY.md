@@ -39,7 +39,7 @@ Usage: 5011 in, 1167 out, 1477 thought tokens
   cutout, 3x3 photo grid overlay, and pulsing green phone icon.
 - motion_graphics_and_onscreen_type: Bold Latin sans-serif kinetic text
   (black, white, blue), price tags ($260,000-$300,000), phone icon, and
-  glowing gold/white end-card logos (MO Melissa Orta, Marzucco Real Estate).
+  glowing gold/white end-card logos (MO [Realtor], Marzucco Real Estate).
   No Arabic.
 - captions_on_screen: Burned-in English kinetic subtitles synced to dialogue
   at 00:04-00:08, 00:15-00:20, and 00:29-00:32.
@@ -52,7 +52,7 @@ Usage: 5011 in, 1167 out, 1477 thought tokens
   and clear dialogue mixed over ducked background music.
 - cuts_per_10_seconds: 4.0
 - ending_and_call_to_action: Woman on couch says 'Call me today!' with a green
-  phone icon (00:31-00:32), cutting to Melissa Orta / Marzucco Real Estate
+  phone icon (00:31-00:32), cutting to [Realtor] / Marzucco Real Estate
   logo card (00:32-00:35).
 - real_filming_or_real_product_needed: Authentic footage of the specific
   Lehigh Acres properties for sale and the real estate agent's likeness and

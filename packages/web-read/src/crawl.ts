@@ -2,6 +2,7 @@
 // robots.txt obeyed, one request a second to the host. Pages and
 // depth are capped; include and exclude are path patterns, where `*`
 // stands for any run of characters.
+import { sameSite } from "./deny";
 import { read } from "./read";
 import {
   MAX_CRAWL_PAGES, type CrawlOptions, type CrawlResult, type ReadResult,
@@ -29,7 +30,7 @@ function enqueue(r: ReadResult, d: number, host: string, seen: Set<string>,
   inc: RegExp[], exc: RegExp[]) {
   for (const l of r.links) {
     const a = new URL(l.href);
-    if (a.hostname !== host || seen.has(a.href)) continue;
+    if (!sameSite(a.hostname, host) || seen.has(a.href)) continue;
     seen.add(a.href);
     const why = wanted(a.pathname, inc, exc);
     if (why !== null) skipped.push({ url: a.href, why });

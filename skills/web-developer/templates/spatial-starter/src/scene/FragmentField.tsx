@@ -54,9 +54,10 @@ export function FragmentField() {
   const m4 = useMemo(() => new Matrix4(), []);
   const one = useMemo(() => new Vector3(), []);
 
+  // the count remounts the mesh, and with it the material
   useEffect(() => {
     if (material.current) applyDisplacement(material.current, uniforms);
-  }, [uniforms]);
+  }, [uniforms, count]);
 
   useEffect(() => {
     const m = mesh.current;

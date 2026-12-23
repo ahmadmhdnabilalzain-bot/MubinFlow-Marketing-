@@ -15,7 +15,7 @@ import { composedSign } from './lib/picture-composed.mjs';
 import { takePictureAsks } from './lib/picture-again.mjs';
 import { signRecord, signStep } from './lib/picture-judge.mjs';
 import { filed, needsOf, refusals } from './visual-flow.mjs';
-import { orderAtPictures } from './lib/picture-remake-fixture.mjs';
+import { orderAtPictures } from './fixtures/picture-remake-order.mjs';
 import { stateOf } from './lib/website-state.mjs';
 
 const STEP = 'website-visuals';

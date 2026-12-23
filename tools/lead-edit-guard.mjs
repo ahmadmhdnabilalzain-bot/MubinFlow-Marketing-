@@ -12,6 +12,7 @@
 // caught.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export const LEAD_MAY_EDIT = [
   /^LEDGER\.md$/, /^HANDOVER\.md$/, /^docs\/briefs\/[^/]+\.md$/,
@@ -55,7 +56,7 @@ async function main() {
   return 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main().then((c) => process.exit(c), (e) => {
     console.error(e.message); process.exit(2);
   });

@@ -216,3 +216,33 @@ describe.skipIf(!has)("each component target, mounted for real", () => {
   });
 });
 
+
+describe.skipIf(!has)("less motion asked for while the page is open", () => {
+  it("stops drawing, and starts again when the wish is taken back",
+    async () => {
+      const ctx = await browser.newContext(VP);
+      const page = await open(ctx, BOX());
+      await mount(page, { lazyLoad: false });
+      await page.waitForTimeout(400);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.waitForTimeout(200);
+      const held = await info(page);
+      expect(held.mode).toBe("still");
+      await page.waitForTimeout(300);
+      expect((await info(page)).frames).toBe(held.frames);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.waitForTimeout(400);
+      const again = await info(page);
+      expect(again.mode).toBe("shader");
+      expect(again.frames).toBeGreaterThan(held.frames);
+      await ctx.close();
+    });
+  it("hides the canvas from screen readers", async () => {
+    const ctx = await browser.newContext(VP);
+    const page = await open(ctx, BOX());
+    await mount(page, { lazyLoad: false });
+    expect(await page.locator("#b canvas").getAttribute("aria-hidden"))
+      .toBe("true");
+    await ctx.close();
+  });
+});

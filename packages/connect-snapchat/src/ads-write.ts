@@ -125,16 +125,17 @@ export function targetingOf(a: MarketingAudienceSpec):
 
 const UNKNOWN = "outcome unknown: look at the account";
 const unsure = (m: string) => m.startsWith("Snapchat gave no answer")
-  || m.startsWith("Snapchat answered, try again");
-/** Notes the call before it goes; a repeat that finds the note with no
- * answer sends nothing. Any answer of Snapchat's clears it. */
+  || m.startsWith("Snapchat answered, try again")
+  || m.startsWith("Snapchat's answer was not JSON");
+/** Notes the call before it goes; a repeat that finds the note sends
+ * nothing. Only a refusal that shows nothing was made clears it. */
 async function sendOnce(st: Steps, name: string,
   f: () => Ans<{ json: Json }>) {
   const k = `sending:${name}`;
   if (st.get(k) === "1") return marketingRefuse("platform-error", UNKNOWN);
   await st.set(k, "1");
   const r = await f();
-  if (r.ok || !unsure(r.message)) await st.set(k, "0");
+  if (!r.ok && !unsure(r.message)) await st.set(k, "0");
   return r;
 }
 

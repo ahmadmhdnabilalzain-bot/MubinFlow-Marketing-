@@ -33,7 +33,7 @@ Caption line: "Today, we recognize the hardworking individuals who contribu"
 - Sound effects, mix: not visible
 - Edit pace: not visible
 - Ending, CTA: Website URL "www.abdullaalawadi.com" at the bottom.
-- What it does: Celebrates Labour Day and promotes Abdulla Alawadi & Associates.
+- What it does: Celebrates Labour Day and promotes [Lawyer A] & Associates.
 - Real product or venue: No, fully illustrated graphic.
 
 ### DI29RDdsePs (single, 2025-04-25)
@@ -62,7 +62,7 @@ Caption line: "Behind every successful business, there’s a strong legal bac"
 - Voice-over: Not visible.
 - Sound effects, mix: Not visible.
 - Edit pace: Not visible.
-- Ending, CTA: Bottom bar: 'Call to find our more +971 56 166 6558' and
+- Ending, CTA: Bottom bar: 'Call to find our more [phone]' and
   'WWW.ABDULLAALAWADI.COM'.
 - What it does: Promotes a law firm using a quote about sound legal counsel.
 - Real product or venue: No; standard legal props on a studio table.
@@ -105,7 +105,7 @@ Caption line: "Understanding your end-of-service benefits is key when worki"
 - Sound effects, mix: Not visible.
 - Edit pace: Not visible.
 - Ending, CTA: Slide 5: 'Feel free to reach out for trusted legal support.' with
-  phone '+971 56 166 6558' and 'WWW.ABDULLAALAWADI.COM'.
+  phone '[phone]' and 'WWW.ABDULLAALAWADI.COM'.
 - What it does: Educates UAE employees on End-of-Service Benefits (EOSB) rules
   and promotes legal consultation services.
 - Real product or venue: No; generic office and legal props (gavel, scales) can
@@ -117,7 +117,7 @@ Link: https://www.instagram.com/p/DItNpDdB7Sk/
 Counts: likes 3, comments 0, plays None
 Audio: {"audio_type": null}
 Caption: 319 chars, English, 0 emoji, 5 hashtags
-Caption line: "We’re proud to share that our Partner, Mr. Ibrahim Hanifeh, "
+Caption line: "We’re proud to share that our Partner, Mr. [Lawyer C], "
 - Format, length: Single static image post, portrait orientation.
 - Hook, first 2 s: not visible
 - Shots: Slide 1: Medium shot of man seated at desk, static.
@@ -130,17 +130,17 @@ Caption line: "We’re proud to share that our Partner, Mr. Ibrahim Hanifeh, "
 - Set, location: Law office with wooden bookshelves, desk, phone, and tablet.
 - Transitions: not visible
 - Effects: Blue horizontal accent bar, top blue gradient, bottom dark vignette.
-- Motion graphics, type: Static sans-serif text: 'MR. IBRAHIM HANIFEH', 'Partner
-  at Abdulla Alawadi & Associates...', and firm logo.
+- Motion graphics, type: Static sans-serif text: 'MR. [Lawyer C]', 'Partner
+  at [Lawyer A] & Associates...', and firm logo.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
 - Ending, CTA: No explicit call to action; announces DIFC Courts registration.
-- What it does: Announces Ibrahim Hanifeh's official registration as a
+- What it does: Announces [Lawyer C]'s official registration as a
   practitioner before the DIFC Courts.
-- Real product or venue: Real person (Ibrahim Hanifeh) and law firm branding;
+- Real product or venue: Real person ([Lawyer C]) and law firm branding;
   office backdrop.
 
 ### DInghB1xTNo (single, 2025-04-19)
@@ -165,14 +165,14 @@ Caption line: "Legal risk can disrupt your business faster than you think. "
 - Set, location: Bright, modern office desk.
 - Transitions: Not visible.
 - Effects: Shallow depth-of-field blur and translucent blue graphic overlays.
-- Motion graphics, type: Static type. Logo: 'ABDULLA ALAWADI & ASSOCIATES'.
+- Motion graphics, type: Static type. Logo: '[Lawyer A] & ASSOCIATES'.
   Headline: 'Why Legal Risk Management Should Be a Priority for Every Business'.
 - On-screen captions: Not visible.
 - Music: Not visible.
 - Voice-over: Not visible.
 - Sound effects, mix: Not visible.
 - Edit pace: Not visible.
-- Ending, CTA: 'Read the caption to learn more.', phone '+971 56 166 6558', and
+- Ending, CTA: 'Read the caption to learn more.', phone '[phone]', and
   website 'WWW.ABDULLAALAWADI.COM'.
 - What it does: Promotes legal risk management services for businesses.
 - Real product or venue: No.
@@ -187,7 +187,7 @@ Caption: 322 chars, English, 0 emoji, 3 hashtags
 Caption line: "From serving in the police force to leading one of the UAE’s"
 - Format, length: Vertical video, 9:16, 1:20
 - Hook, first 2 s: 00:00–00:02: Teal-tinted office shot with yellow box title
-  'THE JOURNEY OF ABDULLA ALAWADI: HOW IT ALL BEGAN' and company logo.
+  'THE JOURNEY OF [Lawyer A]: HOW IT ALL BEGAN' and company logo.
 - Shots: 00:00–00:02: Medium shot of man at desk with another person's back,
   static; 00:02–01:17: Medium shot of man sitting in armchair speaking to
   camera, static; 01:17–01:20: Medium shot of man at desk with another person's
@@ -206,8 +206,8 @@ Caption line: "From serving in the police force to leading one of the UAE’s"
 - Transitions: 00:02: Hard cut; 01:17: Bright orange/white flash transition.
 - Effects: Teal color overlay on intro and outro; subtle background blur.
 - Motion graphics, type: 00:00–00:02: Yellow rectangular outline around white
-  text 'THE JOURNEY OF ABDULLA ALAWADI: HOW IT ALL BEGAN' and blue/white logo
-  'ABDULLA ALAWADI & ASSOCIATES'; 01:17–01:20: Logo repeated.
+  text 'THE JOURNEY OF [Lawyer A]: HOW IT ALL BEGAN' and blue/white logo
+  '[Lawyer A] & ASSOCIATES'; 01:17–01:20: Logo repeated.
 - On-screen captions: 00:03–01:16: Large, bold, white uppercase English
   subtitles centered at the bottom, with the currently spoken word highlighted
   in a blue box.
@@ -218,7 +218,7 @@ Caption line: "From serving in the police force to leading one of the UAE’s"
 - Sound effects, mix: Clean voice mix with music ducked underneath; no prominent
   sound effects.
 - Edit pace: Very slow, ~0.25 cuts per 10s (only 3 shots total).
-- Ending, CTA: Ends with the firm's logo 'ABDULLA ALAWADI & ASSOCIATES' over the
+- Ending, CTA: Ends with the firm's logo '[Lawyer A] & ASSOCIATES' over the
   office shot; no explicit call to action.
 - What it does: Shares the founder's personal backstory of leaving the Dubai
   Police to pursue his passion for becoming an independent lawyer.

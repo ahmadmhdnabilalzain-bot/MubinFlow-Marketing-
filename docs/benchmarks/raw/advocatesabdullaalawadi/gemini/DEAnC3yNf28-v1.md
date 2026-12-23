@@ -17,7 +17,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "motion_graphics": "blue wipe transition, hanging ornaments, animated text,
   confetti, logo reveal",
  "type_latin_arabic": "clean sans-serif Latin and Arabic lettering",
- "onscreen_text_quote": "Happy Holidays from all of us at Abdulla Alawadi &
+ "onscreen_text_quote": "Happy Holidays from all of us at [Lawyer A] &
   Associates!",
  "sound_music_voice": "soft festive instrumental music and direct-to-camera male
   voice",

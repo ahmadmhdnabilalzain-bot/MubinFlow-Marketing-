@@ -18,6 +18,7 @@ import {
 import { marketingOk, marketingRefuse } from "../ports";
 import {
   marketingActionRaises, marketingGuardOf, marketingRaisesOf,
+  marketingSendRaises,
 } from "./flagger-facts";
 import {
   marketingRaiseAll, marketingSettle,
@@ -36,6 +37,8 @@ export type { MarketingTextOutcome } from "./flagger-text";
 
 const Action = z.strictObject({ client: MarketingClientId,
   action: MarketingId });
+const Send = z.strictObject({ client: MarketingClientId,
+  subject: MarketingId, agent: MarketingAgentId });
 const Type = z.enum(["action", "incoming"]);
 const Facts = z.strictObject({ client: MarketingClientId,
   subject: MarketingId,
@@ -116,6 +119,15 @@ export function marketingFlagger(
           agent: a.agent }, "rule");
       return made.ok ? marketingSettle(env, a.client, subjects(a),
         "to-release") : made;
+    }),
+    /** Raises what a send to people calls for, under the send's own id,
+     * and says every flag standing against it. */
+    flagSend: door(async (input) => {
+      const p = Send.safeParse(input);
+      if (!p.success) return bad("client, send and agent are needed");
+      return raise(p.data.client, { type: "action", id: p.data.subject },
+        p.data.agent, await marketingSendRaises(ports.store,
+          p.data.client));
     }),
     /** Every flag standing against a stored action. */
     flagsOf: door(async (input) => {

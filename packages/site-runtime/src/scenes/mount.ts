@@ -139,6 +139,7 @@ function run(ctx: Ctx, b: Built, st: St, meter: FrameMeter,
     ctx.canvas.removeEventListener("webglcontextlost", lost);
     b.dispose();
     renderer.dispose();
+    renderer.forceContextLoss?.();
     ctx.canvas.remove();
   };
 }

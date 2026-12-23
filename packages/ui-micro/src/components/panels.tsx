@@ -52,7 +52,8 @@ export const MODAL_SCHEMA = [
 ] as const satisfies TuneSchema;
 
 export type ModalProps = MicroProps & { title: string; open: boolean;
-  onClose: () => void; children?: ReactNode; confirm?: string };
+  onClose: () => void; children?: ReactNode; confirm?: string;
+  onConfirm?: () => void };
 
 export function Modal(p: ModalProps): ReactNode {
   const t = resolveTune(MODAL_SCHEMA, p.tune);
@@ -62,8 +63,13 @@ export function Modal(p: ModalProps): ReactNode {
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (p.open && !d.open) d.showModal();
-    if (!p.open && d.open) d.close();
+    // a browser without <dialog> methods still shows and hides it
+    if (p.open && !d.open) {
+      if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    }
+    if (!p.open && d.open) {
+      if (d.close) d.close(); else d.removeAttribute("open");
+    }
   }, [p.open]);
   return (
     <dialog ref={ref} className="mu mu-modal" aria-labelledby={id}
@@ -85,7 +91,8 @@ export function Modal(p: ModalProps): ReactNode {
           <button type="button" className="mu-btn" onClick={p.onClose}>
             {w.cancel}</button>
           <button type="button" className="mu-btn" data-primary
-            onClick={p.onClose}>{p.confirm ?? w.confirm}</button>
+            onClick={() => { p.onConfirm?.(); p.onClose(); }}>
+            {p.confirm ?? w.confirm}</button>
         </div>
       </div>
     </dialog>

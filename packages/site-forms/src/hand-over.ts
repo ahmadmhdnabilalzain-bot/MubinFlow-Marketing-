@@ -16,15 +16,27 @@ type Loose = { ok: boolean; code?: string; held?: boolean;
   id?: unknown };
 type Step = { ok: true; handed: Handed } | { ok: false;
   failed: { door: Door; reason: string } };
-const key = (door: string, s: Submission) =>
-  `form-${door}-${s.formId}-${s.submissionId}`.toLowerCase();
+/** The browser mints the submission id, so two visitors could arrive
+ * with one: what they sent is part of the key, and only a resend of
+ * the same enquiry shares it. Within the 120 the connectors take. */
+async function key(door: string, s: Submission): Promise<string> {
+  const said = JSON.stringify([s.formId, s.submissionId, s.name,
+    s.email, s.phone ?? "", s.message ?? ""]);
+  const hash = await crypto.subtle.digest("SHA-256",
+    new TextEncoder().encode(said));
+  const tail = [...new Uint8Array(hash).slice(0, 8)]
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
+  const head = `form-${door}-${s.formId}-${s.submissionId}`
+    .toLowerCase().slice(0, 103).replace(/-+$/, "");
+  return `${head}-${tail}`;
+}
 
 async function toCrm(spec: FormSpec, d: Doors, s: Submission, at: number):
   Promise<Step> {
   if (!d.crm || !spec.crm) return { ok: false, failed: { door: "crm",
     reason: "no-door" } };
   const a = await d.crm.writeLead(d.cap, spec.client, {
-    idempotencyKey: key("crm", s), provider: spec.crm.provider,
+    idempotencyKey: await key("crm", s), provider: spec.crm.provider,
     person: { email: s.email, ...splitName(s.name),
       ...(s.phone ? { phone: s.phone } : {}) },
     source: "website-form", sourceDetail: s.formId,
@@ -37,10 +49,10 @@ async function toCrm(spec: FormSpec, d: Doors, s: Submission, at: number):
     : { door: "crm", state: "written", ref: String(a.id ?? "") } };
 }
 
-function noteFor(spec: FormSpec, s: Submission, at: number,
-  now: string): InboxNote {
+async function noteFor(spec: FormSpec, s: Submission, at: number,
+  now: string): Promise<InboxNote> {
   const line = (k: string, v?: string) => v ? [`${k}: ${v}`] : [];
-  return { idempotencyKey: key("inbox", s), to: spec.inbox?.to ?? "",
+  return { idempotencyKey: await key("inbox", s), to: spec.inbox?.to ?? "",
     subject: `New enquiry from your website form ${spec.id}`,
     text: ["A visitor sent this enquiry.", "", ...line("Name", s.name),
       ...line("Email", s.email), ...line("Phone", s.phone),
@@ -56,7 +68,7 @@ async function toInbox(spec: FormSpec, d: Doors, s: Submission,
   if (!d.inbox || !spec.inbox) return { ok: false, failed: {
     door: "inbox", reason: "no-door" } };
   const a = await d.inbox.deliver(d.cap, spec.client,
-    noteFor(spec, s, at, now));
+    await noteFor(spec, s, at, now));
   return a.ok ? { ok: true, handed: { door: "inbox",
     state: "delivered", ref: a.ref } }
     : { ok: false, failed: { door: "inbox", reason: a.code } };

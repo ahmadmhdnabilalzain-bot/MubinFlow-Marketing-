@@ -94,15 +94,14 @@ const MIN_WINDOW = 5;
 const tooLate = (at: string) => marketingRefuse("outside-hours",
   `under ${MIN_WINDOW} minutes of the sending hours are left at ${at}; `
   + "nothing more was sent");
-/** One recipient: write the step first, then ask, then write what
- * Mailgun said. A 429 or a lapsed key sent nothing: the step clears. */
+/** One recipient: claim them in the ledger first, then ask, then write
+ * what Mailgun said. A claim already there is left as it is (`pending`
+ * reads as unknown). A 429 or a lapsed key sent nothing: it clears. */
 async function sendOne(ctx: EmailCtx, client: string, key: string,
   i: SendInput, r: Recipient, left: number, steps: Steps,
   now: number): Promise<Stop> {
   const h = whoIs(client, r.address);
-  if (steps.get(h) === "pending") await steps.set(h, "unknown");
-  if (steps.get(h)) return undefined;
-  await steps.set(h, "pending");
+  if (steps.get(h) || !await steps.claim(h)) return undefined;
   const a = await call(ctx, client, key, { method: "POST",
     path: `/v3/${encodeURIComponent(i.domain)}/messages`,
     fields: fieldsFor(i, r, left) });
@@ -137,7 +136,7 @@ function tally(rs: Recipient[], client: string, steps: Steps): Tally {
     const s = steps.get(whoIs(client, r.address)) ?? "";
     if (s.startsWith("sent:")) t.sent.push({ id: r.id,
       messageId: s.slice(5) });
-    else if (s === "unknown") t.unknown.push(r.id);
+    else if (s === "unknown" || s === "pending") t.unknown.push(r.id);
     else if (s.startsWith("refused:")) t.refused.push({ id: r.id,
       reason: s.slice(8) });
   }
@@ -199,6 +198,7 @@ async function afterChecks(ctx: EmailCtx, client: string, i: SendInput,
         + `${done().sent.length} sent so far; repeat with the same key `
         + "to go on");
     }
+    await steps.refresh();
     return marketingOk({ ...done(), domain: i.domain, weeklyCap: cap,
       leftOut: split.left.filter((l) => !reached(l.id)),
       testMode: i.testMode === true });

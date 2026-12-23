@@ -122,9 +122,10 @@ marks FAILED.
 
 The worker reads weights and Blender from the network volume at
 `/runpod-volume` [S39654]. A user job never installs: if
-`/runpod-volume/READY` is missing it fails at once with "the studio
-volume is not set up", so no install is ever billed inside a picture.
-The operator populates an empty volume once: set `STUDIO_ALLOW_SETUP=1`
+`/runpod-volume/READY` is missing, or names another model revision, it
+fails at once with "the studio volume is not set up", so no install is
+ever billed inside a picture. The operator sets up an empty volume, or
+one behind a new revision: set `STUDIO_ALLOW_SETUP=1`
 on the endpoint, send one `{"kind": "setup"}` job, then unset it.
 `setup.sh` runs under a lock, so two workers cannot collide, and skips
 any step already done: Blender 5.3.1 (405,880,728 bytes, SHA-256

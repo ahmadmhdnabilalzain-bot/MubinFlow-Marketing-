@@ -123,3 +123,42 @@ test("a judge or review step is not a generation: it runs as it was",
     assert.equal(log.runs[0].first, "judge it");
     assert.deepEqual(log.host.map((x) => x[0]), ["read", "submit"]);
   });
+
+/** A host that refuses the filing calls named by `no(input)`, in the
+ * words the runner's door answers with. */
+const refusing = (log, no) => async (name, input) => {
+  log.host.push([name, input.text ?? input.path]);
+  return { images: [], text: name === "submit" && no(input)
+    ? "[DATA submit: material to weigh]\n" + JSON.stringify({
+      refused: true, code: "invalid-input", message: "no headline" })
+      + "\n[END DATA]" : "ok" };
+};
+
+async function filedWith(no, submits = ["a"]) {
+  const log = { host: [], said: [] };
+  const session = { run: async (r) => {
+    for (const text of submits) await r.dispatch("submit", { text });
+    r.emit({ kind: "message", text: "done" });
+    return END;
+  } };
+  const s = loopSession(session, { services: ["logo"],
+    config: config(false), ask: async (a) => ({ text: REVIEW([]),
+      costUsd: 0.01, model: a.model }) });
+  const end = await withUsage({ job: "J", step: "logo-make", role: "x" },
+    () => s.run({ first: "f", model: "claude-opus-5-6",
+      dispatch: refusing(log, no),
+      emit: (e) => log.said.push(e.text) }));
+  return { log, end };
+}
+
+test("a refused filing ends as not filed and says why", async () => {
+  const { end } = await filedWith(() => true);
+  assert.equal(end.reason, "error");
+  assert.match(end.error, /not filed: submit: invalid-input: no headline/);
+  assert.ok(end.costMicros > 0);
+});
+
+test("a refusal made good by a later filing call is filed", async () => {
+  const { end } = await filedWith((i) => i.text === "a", ["a", "b"]);
+  assert.equal(end.reason, "finished", end.error);
+});

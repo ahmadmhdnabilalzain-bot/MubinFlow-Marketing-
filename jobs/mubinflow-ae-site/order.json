@@ -47,8 +47,10 @@
   "guidelinesOrdered": false,
   "sector": "software",
   "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
-  "profile": { "file": "jobs/mubinflow-ae-site/client-profile.json",
-    "client": "mubinflow" },
+  "profile": {
+    "file": "jobs/mubinflow-ae-site/client-profile.json",
+    "client": "mubinflow"
+  },
   "client": "mubinflow-ae-site",
   "signed": [
     "assessment-website",
@@ -2363,6 +2365,57 @@
       "by": "owner",
       "said": "They can have one marketing manager in the company who will use our app, and that's it.",
       "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "## Content calendar and creative concepts\n\nThe MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.",
+        "ar": "## تقويم المحتوى والتصورات الإبداعية\n\nتشمل شاشات MubinFlow - Marketing تقويمًا للمحتوى وقسمًا للتصورات الإبداعية. يعرض التقويم المحتوى المخطط له، ويضم قسم التصورات الأفكار الإبداعية الخاصة بشركتكم. وكلاهما موجود ضمن النظام نفسه، ولذلك يبقى التخطيط والعمل الإبداعي معًا في مكان واحد بدلًا من توزّعهما على أدوات منفصلة."
+      },
+      "to": {
+        "en": "## One marketing manager, the work of a full team\n\nWith MubinFlow - Marketing, one marketing manager using our app does the work that otherwise needs a full marketing team. Your business gets social posts, ads, logos, websites and content for search engines and smart assistants. Plans and ideas sit in one place. You approve every piece before use and see what was done and its cost.",
+        "ar": "## مدير تسويق واحد يقوم بعمل فريق كامل\n\nمع MubinFlow - Marketing، ينجز مدير تسويق واحد بالاستعانة بتطبيقنا العمل الذي يتطلب في العادة فريق تسويق كاملًا. تحصل منشأتكم على منشورات التواصل الاجتماعي والإعلانات والشعارات والمواقع الإلكترونية ومحتوى لمحركات البحث والمساعدات الذكية. تجتمع الخطط والأفكار في مكان واحد، وتعتمدون كل عمل قبل استخدامه، وتطّلعون على ما أُنجز وتكلفته."
+      },
+      "by": "MubinFlow owner",
+      "said": "A passage that describes screens is mended to say what the buyer gets (23 December 2026)",
+      "on": "2026-12-23",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "## Vision\n\nWe aim to be the strongest and most advanced software solution provider in the region. That aim shapes how we build: one sector at a time, each system complete for the people who run the business and the teams who work in it.",
+        "ar": "## الرؤية\n\nنطمح إلى أن نكون المزوّد الأقوى والأكثر تقدمًا للحلول البرمجية في المنطقة. وهذا الطموح هو ما يرسم الطريقة التي نبني بها أنظمتنا: قطاعًا واحدًا في كل مرة، على أن يكون كل نظام متكاملًا لمن يتولّون إدارة المنشأة، وللفرق التي تعمل فيها."
+      },
+      "to": {
+        "en": "## Vision\n\nWe aim to be the strongest and most advanced software solution provider in the region. That aim shapes how we build: one sector at a time, each system complete for the people who run the business and the teams who work in it.\n\n## Our founder\n\nAhmad Alzain founded QuotesDone Technologies, the Dubai company that MubinFlow belongs to, and he leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in systems engineering, technical sales and procurement in the UAE and the wider region.",
+        "ar": "## الرؤية\n\nنطمح إلى أن نكون المزوّد الأقوى والأكثر تقدمًا للحلول البرمجية في المنطقة. وهذا الطموح هو ما يرسم الطريقة التي نبني بها أنظمتنا: قطاعًا واحدًا في كل مرة، على أن يكون كل نظام متكاملًا لمن يتولّون إدارة المنشأة، وللفرق التي تعمل فيها.\n\n## مؤسس الشركة\n\nأحمد الزين هو مؤسس QuotesDone Technologies، وهي الشركة التي يتبع لها MubinFlow ومقرها دبي، ويتولى قيادة منتجاتها. وهو حاصل على بكالوريوس الهندسة في الإلكترونيات والاتصالات، وأمضى قرابة عشر سنوات في هندسة الأنظمة والمبيعات التقنية والمشتريات في دولة الإمارات والمنطقة الأوسع."
+      },
+      "by": "MubinFlow owner",
+      "said": "A short founder passage on the About page, from the facts on the company page (23 December 2026)",
+      "on": "2026-12-23",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "## Our founder\n\nAhmad Alzain founded QuotesDone Technologies, the Dubai company that MubinFlow belongs to, and he leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in systems engineering, technical sales and procurement in the UAE and the wider region.",
+        "ar": "## مؤسس الشركة\n\nأحمد الزين هو مؤسس QuotesDone Technologies، وهي الشركة التي يتبع لها MubinFlow ومقرها دبي، ويتولى قيادة منتجاتها. وهو حاصل على بكالوريوس الهندسة في الإلكترونيات والاتصالات، وأمضى قرابة عشر سنوات في هندسة الأنظمة والمبيعات التقنية والمشتريات في دولة الإمارات والمنطقة الأوسع."
+      },
+      "to": {
+        "en": "## Our founder\n\nAhmad Alzain founded QuotesDone Technologies, the Dubai company behind our products, and he leads them. He holds a B.Eng in Electronics and Communication and spent close to a decade in systems engineering, technical sales and procurement in the UAE and the wider region.",
+        "ar": "## مؤسس الشركة\n\nأحمد الزين هو مؤسس QuotesDone Technologies، الشركة المالكة لمنتجاتنا ومقرها دبي، ويتولى قيادة هذه المنتجات. وهو حاصل على بكالوريوس الهندسة في الإلكترونيات والاتصالات، وأمضى قرابة عشر سنوات في هندسة الأنظمة والمبيعات التقنية والمشتريات في دولة الإمارات والمنطقة الأوسع."
+      },
+      "by": "MubinFlow owner",
+      "said": "A short founder passage on the About page, from the facts on the company page (23 December 2026)",
+      "on": "2026-12-23",
       "models": [
         "claude-sonnet-5-6",
         "claude-opus-5-6"

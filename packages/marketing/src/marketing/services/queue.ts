@@ -24,6 +24,8 @@ import { marketingQueueList } from "./queue-reading";
 import { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
 import { marketingReleaseStep } from "./queue-release";
+import { marketingShowReleased } from "./queue-show";
+import { marketingDecline } from "./queue-decline";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
 import {
@@ -51,6 +53,8 @@ export function marketingQueue(
     list: guard((i) => marketingQueueList(ports, i)),
     /** The exact actions released, each against its hash as shown. */
     release: guard((i) => release(ports, i, gate)),
+    /** No to a held send, by the kind of person it waits for. */
+    decline: guard((i) => marketingDecline(ports, i)),
     /** A release withdrawn by the same kind of person. */
     withdraw: guard((i) => withdraw(ports, i)),
     /** The posts due in a window gathered into one batch. */
@@ -86,6 +90,7 @@ async function release(p: Ports, input: unknown, g: MarketingGateConfig):
   const ids = (tx as unknown as { releases: { id: string }[] }).releases
     .map((r) => r.id);
   const fresh = (tx as unknown as { fresh: string[] }).fresh;
+  await marketingShowReleased(p, i.client, ids);
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
     "release", ids, marketingKeyedId("audit-release", i.client, ...ids));
   return a.ok ? marketingOk({ releases: ids, already: fresh.length === 0 })
@@ -155,6 +160,7 @@ async function releaseBatch(p: Ports,
       i.shown.map((x) => ({ action: x.action, hash: x.hash })) }));
   if (!tx.ok) return tx as never;
   const ids = (tx as unknown as { releases: string[] }).releases;
+  await marketingShowReleased(p, i.client, ids);
   const fresh = (tx as unknown as { fresh: string[] }).fresh;
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
     "release", ids, marketingKeyedId("audit-batch", i.client, i.batch));

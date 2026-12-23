@@ -16,9 +16,11 @@ const hidden = (f: HTMLFormElement, name: string): HTMLInputElement => {
   return el;
 };
 
-const newId = (): string => typeof window.crypto?.randomUUID === "function"
-  ? crypto.randomUUID() : `f${Date.now().toString(16)}${Math.random()
-    .toString(16).slice(2, 10)}`;
+// randomUUID needs https; getRandomValues works on any page
+const newId = (): string => typeof crypto.randomUUID === "function"
+  ? crypto.randomUUID()
+  : [...crypto.getRandomValues(new Uint8Array(16))]
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
 
 export function siteForm(host: HTMLElement): { dispose: () => void } {
   const forms = [...host.querySelectorAll("form")];

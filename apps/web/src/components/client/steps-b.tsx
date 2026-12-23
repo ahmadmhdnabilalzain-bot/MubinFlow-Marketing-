@@ -68,7 +68,7 @@ export async function Budgets({ v }: { v: SetupView }) {
   </form>;
 }
 
-const SILENCE = ["12", "24", "48", "72", "never"] as const;
+const SILENCE = ["48", "72", "168", "never"] as const;
 
 export async function People({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");

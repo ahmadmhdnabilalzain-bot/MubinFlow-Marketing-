@@ -8,6 +8,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { keep, launch } from '../../lib/web-browser-keep.mjs';
 import { assemble } from '../../lib/web-assemble.mjs';
 import { FILES, IDS, pageOf } from './mounts.mjs';
 
@@ -68,12 +69,12 @@ const READ = () => [...document.querySelectorAll('[data-mf-block]')]
 export async function browse(dirs, chromiumPath) {
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
   const { chromium } = req('playwright-core');
-  const browser = await chromium.launch({ executablePath: chromiumPath,
+  const browser = await launch(chromium, { executablePath: chromiumPath,
     args: ['--use-gl=angle', '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const rows = [];
   for (const dir of dirs) {
-    const srv = await serve(dir);
+    const srv = keep(await serve(dir));
     const base = `http://127.0.0.1:${srv.address().port}/`;
     for (const w of [390, 1440]) {
       for (const mode of ['normal', 'reduced', 'no-script']) {

@@ -1,0 +1,42 @@
+Round 2, unit core: live runs of the real code, 2026-12-23.
+No paid call, nothing sent, no one contacted.
+
+$ node tools/branch-delete.mjs <open PR branch> --reason x --dry-run
+branch-delete: refusing to delete claude/dazzling-meitner-68qe52
+
+$ node tools/branch-delete.mjs claude/w-round2-core --reason x --dry-run
+branch-delete: dry run, nothing deleted
+{"branch":"claude/w-round2-core","reason":"x","head":"144731a6c40633b1805de372
+3230bd343865746a"}
+
+$ HOME=<tmp> node "<folder with a space>/gateway-token.mjs" create --local
+gateway secrets created; token kept in <tmp>/live dir/.config/mubinflow/gatewa
+y-token
+TOKEN_SHA256=<64 hex>
+
+
+$ node <script calling the real functions>
+## approval tied to a version (seat answers are scripted)
+FILED approval marketing-strategy by account-manager (approve)
+SIGNED-OFF marketing-strategy by account-manager
+same version: 0 faults
+changed document: marketing-strategy: the approval by account-manager is for
+another version of the document (org/approvals.json, LEDGER 4rd); a sign-off is
+made by the seat, not written by hand
+
+## one comment counts a lesson once
+client one: repeats 0, reach 1
+client one: repeats 0, reach 1
+client two: repeats 1, reach 2
+client two: repeats 1, reach 2
+
+## change list: whole words
+Parking space for all -> 0 faults
+Visit our Spa. -> 1 faults
+
+$ node --test tools/entry-point-form.test.mjs
+ok 1 - no file of tools/ or skills/ uses a form that fails on a space
+ok 2 - each old form is seen, the file address form is not
+ok 3 - a tool started from a folder with a space still runs
+# pass 3
+# fail 0

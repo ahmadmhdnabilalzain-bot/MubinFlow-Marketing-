@@ -84,7 +84,7 @@ export async function marketingWorkerFinish(
 
 /** Writes the entry the turn owes and clears the debt; if the entry
  * cannot be written the debt stays on the action for the next run. */
-async function marketingWorkerSettleAudit(
+export async function marketingWorkerSettleAudit(
   c: MarketingWorkerCtx, lease: Lease, answer: Record<string, unknown>,
 ): Promise<void> {
   const a = lease.action;

@@ -13,6 +13,7 @@ import { spawnSync } from 'node:child_process';
 import { benchmarkRecords, captureBenchmarks } from
   './lib/client-benchmarks.mjs';
 import { refsDir, requireClone } from './lib/references.mjs';
+import { pathToFileURL } from 'node:url';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
@@ -47,7 +48,7 @@ export function main(argv, env = process.env) {
   return r.ok ? 0 : 1;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try { process.exitCode = main(process.argv.slice(2)); } catch (e) {
     console.error(`client-benchmarks: ${e.message}`);
     process.exitCode = 1;

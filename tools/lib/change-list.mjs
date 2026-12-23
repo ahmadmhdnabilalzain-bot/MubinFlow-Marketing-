@@ -11,6 +11,24 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const norm = (s) => String(s ?? '').toLowerCase().replace(/\s+/g, ' ')
   .trim();
 
+// Arabic joins "and", "for", "with" and "the" to the word that follows
+const JOINED = '(?:[وف]?(?:لل|[بكل]?ال|[بكل])?)?';
+
+/** Whether `name` stands in `text` as whole words. A document filed as
+ * JSON writes a new line as \n. */
+function says(text, name) {
+  const hay = norm(String(text ?? '').replace(/\\[nrt]/g, ' '));
+  let word = norm(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!word) return false;
+  if (/^\p{Script=Arabic}/u.test(word)) {
+    word = word.startsWith('ال')
+      ? `(?:${word}|[وف]?(?:لل|[بك]ال)${word.slice(2)}|[وف]${word})`
+      : `${JOINED}${word}`;
+  }
+  return new RegExp(`(?<![\\p{L}\\p{N}])${word}(?![\\p{L}\\p{N}])`, 'u')
+    .test(hay);
+}
+
 /** The change list of an order: the intake's items, then the
  * amendments', one mark per kind and name (the latest wins). */
 export function changeListOf(order, intake = {}) {
@@ -45,10 +63,9 @@ export function changeListText(order, intake = {}) {
  * `text`: the document or page text. */
 export function changeListFaults(order, text, { build = false } = {},
   intake = {}) {
-  const hay = norm(text);
   const out = [];
   for (const c of changeListOf(order, intake)) {
-    const shown = hay.includes(norm(c.name));
+    const shown = says(text, c.name);
     if (c.action === 'remove' && shown) {
       out.push(`the change list removes ${c.kind} "${c.name}", yet it `
         + 'is shown');

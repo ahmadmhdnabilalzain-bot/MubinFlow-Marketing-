@@ -30,6 +30,22 @@ test("a drawer reopened at once stays open", (t) => {
   assert.equal(drawer.hidden, true);
 });
 
+test("review-menu: closed twice then reopened stays open", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const drawer = el(), open = el(), shut = el(), link = el();
+  drawer.querySelector = (s) => (s === "a" ? link : shut);
+  globalThis.document = { getElementById: () => drawer,
+    querySelector: () => open };
+  initMenu({ onLock() {} });
+  open.on.click();
+  shut.on.click();
+  t.mock.timers.tick(100);
+  shut.on.click();
+  open.on.click();
+  t.mock.timers.tick(1000);
+  assert.equal(drawer.hidden, false);
+});
+
 test("the cursor runs one frame loop after the tab is hidden", () => {
   let queue = [];
   const doc = el();

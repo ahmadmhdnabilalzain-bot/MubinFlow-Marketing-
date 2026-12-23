@@ -260,8 +260,8 @@ as seen; judged as AI characters in the account file. Newest first.
   prominent over low music bed.
 - Edit pace: Fast-paced, approximately 4 to 5 cuts per 10 seconds.
 - Ending, CTA: White end-card with Dopamine Travel logo, 'المقاعد محدودة',
-  orange 'احجز الآن' button, website (dopaminetravel.com), and WhatsApp (+971
-  4577 3380).
+  orange 'احجز الآن' button, website (dopaminetravel.com), and WhatsApp ([phone]
+  ).
 - Generation notes: AI would struggle with exact Dopamine Travel
   logo/branding, consistent Emirati kandura/Dubai skyline integration, and
   accurate Arabic typography. Real agency branding and contact details are

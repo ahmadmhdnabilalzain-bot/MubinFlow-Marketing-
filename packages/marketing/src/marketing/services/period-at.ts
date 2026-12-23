@@ -6,18 +6,14 @@
 // latest start wins when periods overlap. None found: null, and the
 // caller says so; it never invents a month.
 import {
-  marketingPeriodFrom, marketingPeriodHas, marketingPeriodKey,
+  marketingDubaiDay, marketingPeriodFrom, marketingPeriodHas,
+  marketingPeriodKey,
   marketingPeriodOf, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 
-/** The day in Dubai (UTC+4, no summer time) of an instant; a day
- * given as a day stays as it is. */
-export function marketingGulfDay(t: string): string {
-  const at = Date.parse(t);
-  return Number.isNaN(at) ? t.slice(0, 10)
-    : new Date(at + 4 * 3_600_000).toISOString().slice(0, 10);
-}
+/** The day in Dubai of an instant: the contract's one reading. */
+export const marketingGulfDay = marketingDubaiDay;
 
 // latest start first; of one start, the longer period
 const latestStart = (keys: string[]): string | null =>

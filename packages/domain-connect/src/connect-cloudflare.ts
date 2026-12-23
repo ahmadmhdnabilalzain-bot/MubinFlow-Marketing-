@@ -7,7 +7,8 @@
 // grant is ended, our copy of the token is destroyed, and the client
 // is told exactly where to delete theirs. A problem is told in plain
 // words and the grant stays until it is fixed or expires.
-import type { MarketingHostGrant } from "@payroll/contract";
+import type { MarketingDnsChange, MarketingHostGrant }
+  from "@payroll/contract";
 import {
   marketingStepAgent, type MarketingAdapterCapability,
   type MarketingJobEnv, type MarketingSecrets, type MarketingStepAgent,
@@ -17,7 +18,8 @@ import {
   marketingCloseGrant, marketingSiteCheck, type SiteCheck, type SiteExpect,
 } from "./check";
 import {
-  cfPut, marketingCfVerify, marketingCfZone, type Cf, type CfAction,
+  cfPut, cfRemove, marketingCfBefore, marketingCfOne, marketingCfVerify,
+  marketingCfZone, type Cf, type CfAction,
 } from "./cloudflare";
 import { appendLog, loadGrant, loadLog, saveGrant } from "./connect-book";
 import type { Lookup } from "./doh";
@@ -69,7 +71,7 @@ export function marketingCfDeleteAdvice(): string {
     + "(expires)\" and delete it. We keep no copy.";
 }
 
-async function sealed(d: CloudflareDeps, i: CloudflareInput,
+export async function sealed(d: CloudflareDeps, i: CloudflareInput,
   had: MarketingHostGrant | null) {
   if (!i.token) {
     const ref = i.ref ?? had?.secretRef;
@@ -80,7 +82,8 @@ async function sealed(d: CloudflareDeps, i: CloudflareInput,
   return s.ok ? { ref: s.ref } : null;
 }
 
-async function opened(d: CloudflareDeps, i: CloudflareInput, ref: string) {
+export async function opened(d: CloudflareDeps, i: CloudflareInput,
+  ref: string) {
   const o = await d.secrets.open(i.client, ref, d.adapter);
   return o.ok ? o.value : null;
 }
@@ -88,14 +91,19 @@ async function opened(d: CloudflareDeps, i: CloudflareInput, ref: string) {
 const forget = (d: CloudflareDeps, i: CloudflareInput, ref: string) =>
   d.secrets.forget(i.client, ref, d.adapter);
 
-async function grantOf(d: CloudflareDeps, i: CloudflareInput,
+export async function grantOf(d: CloudflareDeps, i: CloudflareInput,
   had: MarketingHostGrant | null, ref: string) {
-  const g = had ?? marketingOpenGrant({ id: `${i.job}-cloudflare`,
+  // a token pasted after the grant ended is a new approval
+  const pasted = Boolean(i.token)
+    || (i.ref !== undefined && i.ref !== had?.secretRef);
+  const open = had && !(pasted
+    && marketingGrantState(had, d.now) !== "active") ? had : null;
+  const g = open ?? marketingOpenGrant({ id: `${i.job}-cloudflare`,
     client: i.client, jobNumber: i.job, domain: i.domain,
     provider: "Cloudflare", method: "scoped-token",
     scope: ["records", "hosting"], validForHours: i.validForHours }, d.now);
   const held = { ...g, secretRef: ref };
-  const saved = held.secretRef === had?.secretRef ? { ok: true }
+  const saved = open && held.secretRef === open.secretRef ? { ok: true }
     : await saveGrant(d.env, held);
   if (!saved.ok) return null;
   if (had?.secretRef && had.secretRef !== ref) {
@@ -106,16 +114,50 @@ async function grantOf(d: CloudflareDeps, i: CloudflareInput,
 
 async function change(d: CloudflareDeps, cf: Cf, zone: string,
   g: MarketingHostGrant, c: ChangeRequest): Promise<Applied> {
+  // the old value is read and filed before anything is written over it
+  const had = await marketingCfOne(cf, zone, c.recordType as string, c.name);
+  if (!had.ok) return { change: c, accepted: true, problem: had.reason };
   const log = await loadLog(d.env, g.client, g.id);
-  const r = marketingRecordChange(log, g, c, d.now,
-    marketingSiteRule(g.domain, d.records));
-  await appendLog(d.env, g.client, log.length, r.log);
+  const r = marketingRecordChange(log, g, { ...c,
+    before: marketingCfBefore(had.value) }, d.now,
+  marketingSiteRule(g.domain, d.records));
+  const filed = await appendLog(d.env, g.client, log.length, r.log);
   if (!r.decision.ok) return { change: c, accepted: false,
     problem: r.decision.refusal };
+  if (!filed.ok) return { change: c, accepted: true,
+    problem: "the old record could not be filed, so nothing was written" };
   const w = await cfPut(cf, zone, { type: c.recordType as "A" | "CNAME",
-    name: c.name, content: c.value as string });
+    name: c.name, content: c.value as string }, had.value);
   return w.ok ? { change: c, accepted: true, action: w.value }
     : { change: c, accepted: true, problem: w.reason };
+}
+
+type Restored = "restored" | "kept" | "already" | { problem: string };
+
+/** Puts one record back to what a log line says was there, through the
+ * gate; a record that no longer says what we wrote is left alone. */
+export async function restoreRecord(d: CloudflareDeps, cf: Cf,
+  zone: string, g: MarketingHostGrant, l: MarketingDnsChange):
+Promise<Restored> {
+  const type = l.recordType as "A" | "CNAME";
+  const now = await marketingCfOne(cf, zone, type, l.name);
+  if (!now.ok) return { problem: now.reason };
+  const before = l.before ?? null;
+  if (now.value?.content !== l.value) {
+    return now.value?.content === before?.content ? "already" : "kept";
+  }
+  const log = await loadLog(d.env, g.client, g.id);
+  const r = marketingRecordChange(log, g, { name: l.name, recordType: type,
+    kind: before ? "record-set" : "record-remove",
+    ...(before ? { value: before.content } : {}) }, d.now);
+  const filed = await appendLog(d.env, g.client, log.length, r.log);
+  if (!r.decision.ok) return { problem: r.decision.refusal };
+  if (!filed.ok) return { problem: "the change could not be filed" };
+  const w = before
+    ? await cfPut(cf, zone, { type, name: l.name, content: before.content },
+      now.value, before)
+    : await cfRemove(cf, zone, now.value!.id);
+  return w.ok ? "restored" : { problem: w.reason };
 }
 
 async function makeAll(d: CloudflareDeps, cf: Cf, zone: string,

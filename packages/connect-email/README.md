@@ -59,9 +59,12 @@ missing reference.
 8. One request per recipient, so each carries its own
    `List-Unsubscribe` (HTTPS, plus an optional mailto) and
    `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058; Gmail
-   and Yahoo pages). A step is written before each request. An answer
-   lost on the way is `unknown` and is never sent again; a 429 or a
-   refused key sent nothing, and a repeat with the key resumes.
+   and Yahoo pages). Each recipient is claimed in the ledger
+   (`claimStep`, an atomic first-wins) before the request. An answer
+   lost on the way, or a claim left by a run that died, is `unknown`
+   and is never sent again; a 429 or a refused key sent nothing, and a
+   repeat with the key resumes. The default ledger is memory: a host
+   must give a durable one with the same atomic claims.
 
 The unsubscribe address is the client's own, so it works without the
 agency. A withdrawal read back (unsubscribe, complaint, hard bounce)

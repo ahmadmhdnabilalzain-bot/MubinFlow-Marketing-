@@ -25,7 +25,7 @@ Answer, unedited apart from line wrapping:
 - language_and_dialect: English.
 - edit_pace: Steady, rhythmic side-scrolling pace.
 - cut_count_estimate: 1
-- call_to_action: Contact us now! +971 58 545 6651
+- call_to_action: Contact us now! [phone]
 - why_it_works: Clever visual metaphor of driving past storefronts to showcase
   services.
 - needs_real_filming_or_people: No, achievable with 2D motion graphics and

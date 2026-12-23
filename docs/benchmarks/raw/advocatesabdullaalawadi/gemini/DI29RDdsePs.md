@@ -40,8 +40,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Not visible.
 
-**ending_and_call_to_action**: Bottom bar: 'Call to find our more +971 56 166
-  6558' and 'WWW.ABDULLAALAWADI.COM'.
+**ending_and_call_to_action**: Bottom bar: 'Call to find our more [phone]
+  ' and 'WWW.ABDULLAALAWADI.COM'.
 
 **what_it_does**: Promotes a law firm using a quote about sound legal counsel.
 

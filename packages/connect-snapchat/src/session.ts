@@ -41,7 +41,7 @@ export async function sealSession(ctx: SnapCtx, client: string,
     : marketingRefuse("invalid-input", "the credential was not accepted");
 }
 
-type Opened = { session: Session; version: number; ref: string;
+export type Opened = { session: Session; version: number; ref: string;
   record: any };
 
 /** Opens the session of a live link; says why it cannot. */
@@ -115,6 +115,22 @@ const fresh = async (ctx: SnapCtx, o: Opened) => {
     : o.session.expiresAt - at > SOON_MS;
 };
 
+/** Runs `f` as the one renewal of this client's token: a call that
+ * finds one running waits for it and then reads the link again. */
+export async function renewing(ctx: SnapCtx, client: string,
+  f: () => Ans<Opened>): Ans<Opened> {
+  const id = `refresh\n${client}`;
+  const run = ctx.flying.get(id) as Promise<Awaited<Ans<Opened>>>
+    | undefined;
+  if (run) {
+    const j = await run;
+    return j.ok ? openSession(ctx, client) : j;
+  }
+  const job = f();
+  ctx.flying.set(id, job);
+  try { return await job; } finally { ctx.flying.delete(id); }
+}
+
 /** The session, renewed first if the access token is about to lapse.
  * The link is read again once the renew lock is held, or after joining
  * the renewal that holds it: what was read before may carry a refresh
@@ -126,20 +142,11 @@ export async function liveSession(ctx: SnapCtx, client: string):
   const f = await fresh(ctx, o);
   if (f === undefined) return noClock();
   if (f) return o;
-  const id = `refresh\n${client}`;
-  const run = ctx.flying.get(id) as Promise<Awaited<Ans<Opened>>>
-    | undefined;
-  if (run) {
-    const j = await run;
-    return j.ok ? openSession(ctx, client) : j;
-  }
-  const job = (async () => {
+  return renewing(ctx, client, async () => {
     const again = await openSession(ctx, client);
     if (!again.ok) return again;
     const g = await fresh(ctx, again);
     if (g === undefined) return noClock();
     return g ? again : renewNow(ctx, client, again);
-  })();
-  ctx.flying.set(id, job);
-  try { return await job; } finally { ctx.flying.delete(id); }
+  });
 }

@@ -14,12 +14,18 @@ const TEXT = Object.fromEntries(OWNER_TERM_TEXTS) as Record<string, string>;
 const rx = (k: string): RegExp => P[k] as RegExp;
 const test = (k: string, l: string) => rx(k).test(l);
 
-// the pattern matches, and no negation stands just before the match
+// some match of the pattern has no negation just before it; the words
+// that negated an earlier match do not count again
 function plain(l: string, k: string): boolean {
-  const m = rx(k).exec(l);
-  if (!m) return false;
-  const before = l.slice(Math.max(0, m.index - 45), m.index) + m[0];
-  return !(test("NEG_EN", before) || test("NEG_AR", before));
+  let from = 0;
+  const re = rx(k);
+  for (const m of l.matchAll(new RegExp(re.source, `${re.flags}g`))) {
+    const at = m.index ?? 0;
+    const before = l.slice(Math.max(from, at - 45), at) + m[0];
+    if (!(test("NEG_EN", before) || test("NEG_AR", before))) return true;
+    from = at + m[0].length;
+  }
+  return false;
 }
 
 const postFault = (l: string) => plain(l, "POST");

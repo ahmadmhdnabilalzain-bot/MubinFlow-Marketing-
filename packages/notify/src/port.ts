@@ -3,13 +3,17 @@
 // sends nothing. `notify` is the one act: it writes the bell's list,
 // then pushes to the client's devices, or holds the push for the
 // morning when it is quiet hours in the Gulf and the news can wait.
-import type { Agent } from "node:https";
+import { lookup, type LookupAddress, type LookupOptions }
+  from "node:dns";
+import { Agent } from "node:https";
+import { marketingSiteIpPrivate } from "@payroll/contract";
 import webpush from "web-push";
 import { notificationFor, type NotifyKind, type NotifyLang }
   from "./words";
 import { subId, type NotifyStore, type Sub, type WebSub }
   from "./store";
 import type { Vapid } from "./vapid";
+import { judge } from "../../web-read/src/safe";
 
 export type Payload = { title: string; body: string; url: string;
   tag: string; kind: NotifyKind; lang: NotifyLang };
@@ -20,14 +24,37 @@ export interface PushPort {
   send(sub: WebSub, payload: Payload): Promise<SendResult>;
 }
 
-/** The real port: web push over the browser's own push service. */
-export function webPushPort(v: Vapid, o: { agent?: Agent } = {}):
-PushPort {
+type Found = (e: Error | null, address?: string | LookupAddress[],
+  family?: number) => void;
+
+/** The name lookup of the connection itself: the address connected to
+ * is the one judged, whatever the name answered a moment earlier. */
+export function publicLookup(host: string, o: LookupOptions,
+  done: Found): void {
+  lookup(host, { ...o, all: true }, (err, list) => {
+    if (err) return done(err);
+    const all = list as LookupAddress[];
+    if (all.some((a) => marketingSiteIpPrivate(a.address))) {
+      return done(new Error("refused: a private address"));
+    }
+    if (o.all) return done(null, all);
+    done(null, all[0]!.address, all[0]!.family);
+  });
+}
+
+/** The real port: web push over the browser's own push service. A push
+ * address comes from a device, so its name is resolved and judged at
+ * each send; `allowLocal` is for tests and proofs. */
+export function webPushPort(v: Vapid, o: { agent?: Agent;
+  allowLocal?: boolean } = {}): PushPort {
+  const agent = o.agent ?? (o.allowLocal ? undefined
+    : new Agent({ lookup: publicLookup as never }));
   return { async send(sub, payload) {
     try {
+      await judge(sub.endpoint, o.allowLocal === true);
       await webpush.sendNotification({ endpoint: sub.endpoint,
         keys: sub.keys }, JSON.stringify(payload), { TTL: 86_400,
-        ...(o.agent ? { agent: o.agent } : {}),
+        ...(agent ? { agent } : {}),
         vapidDetails: { subject: v.subject, publicKey: v.publicKey,
           privateKey: v.privateKey } });
       return "sent";
@@ -66,22 +93,27 @@ export const quietAt = (at: Date) => {
 
 export type NotifyDeps = { store: NotifyStore; port: PushPort;
   base?: string; now?: () => Date };
-export type NotifyAsk = { client: string; kind: NotifyKind; ref?: string };
+export type NotifyAsk = { client: string; kind: NotifyKind; ref?: string;
+  /** What this is about: a repeat with it adds and sends nothing new. */
+  key?: string };
 export type NotifyOut = { id: string; pushed: number; held: boolean };
 
 const webSubs = (s: Sub[]) => s.filter((x): x is WebSub =>
   x.kind === "web");
 
-async function pushTo(d: NotifyDeps, client: string, kind: NotifyKind,
-  ref: string | undefined): Promise<number> {
+/** Sends to each device once for `id`, marked after it is sent. */
+async function pushTo(d: NotifyDeps, id: string, client: string,
+  kind: NotifyKind, ref: string | undefined): Promise<number> {
   const subs = webSubs(await d.store.subsOf(client));
   let n = 0;
   for (const s of subs) {
+    const key = `push|${id}|${s.id}`;
+    if (await d.store.seen(key)) continue;
     const w = notificationFor(kind, s.lang,
       { ...(d.base ? { base: d.base } : {}), ...(ref ? { ref } : {}) });
     const r = await d.port.send(s, { title: w.title, body: w.body,
       url: w.url, tag: w.tag, kind, lang: s.lang });
-    if (r === "sent") n++;
+    if (r === "sent") { n++; await d.store.once(key); }
     if (r === "gone") await d.store.removeSub(client, s.id);
   }
   return n;
@@ -94,7 +126,8 @@ Promise<NotifyOut> {
   const en = notificationFor(a.kind, "en",
     { ...(d.base ? { base: d.base } : {}),
       ...(a.ref ? { ref: a.ref } : {}) });
-  const id = subId(a.client, `${a.kind}|${a.ref ?? ""}|${at.getTime()}`);
+  const id = subId(a.client,
+    a.key ?? `${a.kind}|${a.ref ?? ""}|${at.getTime()}`);
   await d.store.addInbox({ id, client: a.client, kind: a.kind,
     ...(a.ref ? { ref: a.ref } : {}), title: en.title, body: en.body,
     url: en.url, at: at.toISOString(), read: false });
@@ -103,18 +136,24 @@ Promise<NotifyOut> {
       ...(a.ref ? { ref: a.ref } : {}), at: at.toISOString() });
     return { id, pushed: 0, held: true };
   }
-  return { id, pushed: await pushTo(d, a.client, a.kind, a.ref),
+  return { id, pushed: await pushTo(d, id, a.client, a.kind, a.ref),
     held: false };
 }
 
 /** Sends what was held, once the quiet hours are over; the caller
- * runs it on a timer. Returns how many pushes went out. */
+ * runs it on a timer. A push leaves the held list only once sent.
+ * Returns how many pushes went out. */
 export async function releaseHeld(d: NotifyDeps): Promise<number> {
   const at = (d.now ?? (() => new Date()))();
   if (quietAt(at)) return 0;
   let n = 0;
-  for (const h of await d.store.takeHeld()) {
-    n += await pushTo(d, h.client, h.kind, h.ref);
+  const failed: unknown[] = [];
+  for (const h of await d.store.takeHeld(at.getTime())) {
+    try {
+      n += await pushTo(d, h.id, h.client, h.kind, h.ref);
+      await d.store.doneHeld(h.id);
+    } catch (e) { failed.push(e); } // it stays held for a later run
   }
+  if (failed.length > 0) throw failed[0];
   return n;
 }

@@ -1,7 +1,7 @@
 // The four scroll blocks reach a page through the assembler: each works
 // over the mount's own children. Refusals and browser facts below fail
 // when a block is not wired in (registry, catalogue or check).
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,13 +41,13 @@ test('a wrong prop is refused and a full set is placed', async () => {
 async function open(id, props, kids, o = {}) {
   const b = await build(id, props, kids);
   assert.equal(b.r.ok, true, String(b.r.faults));
-  const srv = await serve(b.dir, b.r.html);
+  const srv = keep(await serve(b.dir, b.r.html));
   const req = createRequire(path.resolve('packages/site-runtime/'
     + 'package.json'));
   const { chromium } = req('playwright-core');
   const { findChromium } = await import(
     '../packages/site-look/src/chromium.ts');
-  const browser = await chromium.launch({
+  const browser = await launch(chromium, {
     executablePath: await findChromium() });
   const ctx = await browser.newContext({ viewport: { width: 1440,
     height: 800 }, ...o });

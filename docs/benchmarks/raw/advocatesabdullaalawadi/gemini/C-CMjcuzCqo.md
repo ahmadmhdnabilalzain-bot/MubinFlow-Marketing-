@@ -35,7 +35,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: Smooth gimbal stabilization and subtle speed-ramping.
 
 **motion_graphics_and_onscreen_type**: Centered logo overlay at 00:09-00:12:
-  'ABDULLA ALAWADI & ASSOCIATES' with Arabic text.
+  '[Lawyer A] & ASSOCIATES' with Arabic text.
 
 **captions_or_subtitles_on_screen**: Not visible.
 
@@ -51,7 +51,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **ending_and_call_to_action**: Ends on a waiting room shot with the firm's logo
   centered; no explicit call to action.
 
-**what_it_does**: Showcases the luxury interior and branding of Abdulla Alawadi
+**what_it_does**: Showcases the luxury interior and branding of [Lawyer A]
   & Associates law firm.
 
 **real_product_or_venue_needed**: Yes, the real law firm office venue.

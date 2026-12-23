@@ -267,7 +267,7 @@ test('4qf: --preflight checks the screens, the wordmark and the seats, '
   assert.match(bare.out, /the logo file logo\.svg the concept names/);
 });
 
-test('am-32, 4ys: preflight holds no concept of an order for a missing '
+test('am-32: 4ys, preflight holds no concept of an order for a missing '
   + 'cap', async () => {
   const f = await filed('previews-gateway');
   const out = await run('make', f.w.file, 'concept-preview', { ...f.w.o,

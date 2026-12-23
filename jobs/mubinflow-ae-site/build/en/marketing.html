@@ -447,18 +447,23 @@ align-items:center;align-content:center}
 .sty-flow .sty-words{display:block;margin:0}
 .sty-flow .sty-words h2{margin-block-end:1.5rem}
 .sty-flow .sty-run{overflow-x:clip;overflow-y:visible;grid-column:2;
-grid-row:1/span 2}
-.sty-flow .sty-run ol{inline-size:max-content}
-.sty-flow .sty-run li{flex:none;inline-size:min(24rem,calc((100dvh - 14rem)/2))}
-.sty-flow .sty-run ol{animation:sty-walk linear both;
+grid-row:1/span 2;justify-self:center;padding-inline:0;
+--one:min(20rem,calc((100dvh - 14rem)/2),17vw);
+inline-size:calc(2.35*var(--one) + 4rem)}
+.sty-flow .sty-run ol{inline-size:max-content;padding:0}
+.sty-flow .sty-run li{flex:none;inline-size:var(--one)}
+/* it walks a whole phone at a time, so it rests on whole phones */
+.sty-flow .sty-run ol{animation:sty-walk
+steps(calc(var(--steps) - 1),jump-none) both;
 animation-timeline:--flow;animation-range:contain 4% contain 96%}
 html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(min(0px,calc(100cqi - 100%)))}}
-@keyframes sty-walk-back{to{transform:translateX(max(0px,
-calc(100% - 100cqi)))}}
+@keyframes sty-walk{to{transform:translateX(
+calc((2 - var(--steps))*(var(--one) + 2rem)))}}
+@keyframes sty-walk-back{to{transform:translateX(
+calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
@@ -539,21 +544,28 @@ gap:1.5rem}
 .sty-sheet .sty-month li:nth-child(odd):not(:first-child){
 margin-block-start:2rem}
 }
-/* a row that runs on fades at its far edge, and keeps a bar */
+/* a row that runs on shows whole pieces and a clear part of the next,
+   its frame in sight; nothing lies over it */
+.sty-shot picture:has(>source[media]) img{mask-image:none}
 @media(max-width:63.99rem){
 .sty-run,.sty-wall:not(.sty-collage,.sty-month),.sty-stack ul{
-scrollbar-width:thin;scrollbar-color:var(--accent) transparent;
-mask-image:linear-gradient(90deg,#000 0 84%,#0006 94%,#000 100%)}
-html[dir=rtl] :is(.sty-run,.sty-wall:not(.sty-collage,.sty-month),
-.sty-stack ul){
-mask-image:linear-gradient(270deg,#000 0 84%,#0006 94%,#000 100%)}
-/* one piece alone takes the width, with nothing to fade */
+scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.sty-stack{inline-size:auto}
+.sty-run ol,.sty-stack ul{gap:1.25rem}
+.sty-run li{inline-size:calc((100cqi - 1.25rem)/1.35)}
+.sty-stack li{flex:0 0 calc((100% - 1.25rem)/1.35);
+scroll-snap-align:start}
+/* one piece alone takes the width */
 .sty-wall li:only-child{flex-basis:100%}
-html .sty-wall:has(li:only-child){mask-image:none}
 }
-/* stacked on a phone, no row runs on: no fade lies over a piece */
-@media(max-width:39.99rem){
-html[dir] .sty-wall:not(.sty-collage,.sty-month){mask-image:none}
+@media(min-width:40rem) and (max-width:63.99rem){
+.sty-run li{inline-size:calc((100cqi - 2.5rem)/2.4)}
+.sty-stack li{flex-basis:calc((100% - 2.5rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li{
+flex-basis:calc((100% - 3rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li:first-child:nth-last-child(2),
+.sty-wall:not(.sty-collage,.sty-month) li:nth-child(2):last-child{
+flex-basis:calc((100% - 1.5rem)/2)}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
@@ -927,7 +939,7 @@ a full team.">
 <meta name="twitter:image"
 content="https://mubinflow.ae/assets/share-en-marketing.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","logo":"https://mubinflow.ae/icon-512.png","areaServed":"AE","sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/marketing.html#webpage","url":"https://mubinflow.ae/en/marketing.html","name":"MubinFlow\u0020-\u0020Marketing:\u0020one\u0020system\u0020for\u0020your\u0020UAE\u0020marketing","description":"MubinFlow\u0020-\u0020Marketing\u0020is\u0020a\u0020complete\u0020system\u0020for\u0020a\u0020company's\u0020marketing\u0020work,\u0020from\u0020social\u0020posts\u0020and\u0020ads\u0020to\u0020logos,\u0020websites\u0020and\u0020search\u0020content.\u0020Built\u0020for\u0020UAE\u0020businesses\u0020of\u0020every\u0020size,\u0020the\u0020system\u0020works\u0020in\u0020Arabic\u0020and\u0020English.\u0020One\u0020marketing\u0020manager\u0020can\u0020run\u0020it,\u0020with\u0020no\u0020need\u0020for\u0020a\u0020full\u0020team.","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/en/marketing.html#faq","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"What\u0020does\u0020MubinFlow\u0020-\u0020Marketing\u0020cover\u0020for\u0020a\u0020company?","acceptedAnswer":{"@type":"Answer","text":"MubinFlow\u0020-\u0020Marketing\u0020covers\u0020a\u0020company's\u0020marketing\u0020needs\u0020in\u0020one\u0020system:\u0020social\u0020posts,\u0020ads,\u0020logos,\u0020websites,\u0020and\u0020SEO\u0020and\u0020GEO\u0020content.\u0020SEO\u0020content\u0020is\u0020written\u0020for\u0020Google\u0020search.\u0020GEO\u0020content\u0020is\u0020written\u0020for\u0020the\u0020answers\u0020that\u0020smart\u0020assistants\u0020give.\u0020MubinFlow\u0020-\u0020Marketing\u0020is\u0020built\u0020for\u0020UAE\u0020businesses\u0020of\u0020every\u0020size,\u0020in\u0020Arabic\u0020and\u0020English."}},{"@type":"Question","name":"Does\u0020our\u0020company\u0020approve\u0020marketing\u0020work\u0020before\u0020it\u0020is\u0020used?","acceptedAnswer":{"@type":"Answer","text":"Yes.\u0020Your\u0020company\u0020approves\u0020every\u0020piece\u0020of\u0020work\u0020before\u0020it\u0020is\u0020used,\u0020whether\u0020it\u0020is\u0020a\u0020social\u0020post,\u0020an\u0020ad,\u0020a\u0020logo,\u0020a\u0020website\u0020or\u0020content\u0020for\u0020search.\u0020Your\u0020company\u0020also\u0020sees\u0020what\u0020was\u0020done\u0020and\u0020what\u0020it\u0020cost,\u0020so\u0020owners\u0020and\u0020managers\u0020can\u0020follow\u0020the\u0020company's\u0020marketing\u0020work\u0020from\u0020inside\u0020the\u0020MubinFlow\u0020-\u0020Marketing\u0020system."}},{"@type":"Question","name":"How\u0020do\u0020we\u0020start\u0020with\u0020MubinFlow\u0020-\u0020Marketing?","acceptedAnswer":{"@type":"Answer","text":"Choose\u0020Start\u0020MubinFlow\u0020-\u0020Marketing\u0020to\u0020open\u0020the\u0020client\u0020app,\u0020where\u0020your\u0020company\u0020signs\u0020in\u0020and\u0020begins.\u0020The\u0020button\u0020leads\u0020straight\u0020into\u0020the\u0020app,\u0020not\u0020to\u0020a\u0020contact\u0020form\u0020or\u0020demo\u0020booking.\u0020MubinFlow\u0020-\u0020Marketing\u0020is\u0020built\u0020for\u0020UAE\u0020businesses,\u0020in\u0020Arabic\u0020and\u0020English."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"Marketing","item":"https://mubinflow.ae/en/marketing.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/marketing.html#webpage","url":"https://mubinflow.ae/en/marketing.html","name":"MubinFlow\u0020-\u0020Marketing:\u0020one\u0020system\u0020for\u0020your\u0020UAE\u0020marketing","description":"MubinFlow\u0020-\u0020Marketing\u0020is\u0020a\u0020complete\u0020system\u0020for\u0020a\u0020company's\u0020marketing\u0020work,\u0020from\u0020social\u0020posts\u0020and\u0020ads\u0020to\u0020logos,\u0020websites\u0020and\u0020search\u0020content.\u0020Built\u0020for\u0020UAE\u0020businesses\u0020of\u0020every\u0020size,\u0020the\u0020system\u0020works\u0020in\u0020Arabic\u0020and\u0020English.\u0020One\u0020marketing\u0020manager\u0020can\u0020run\u0020it,\u0020with\u0020no\u0020need\u0020for\u0020a\u0020full\u0020team.","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/en/marketing.html#faq","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"What\u0020does\u0020MubinFlow\u0020-\u0020Marketing\u0020cover\u0020for\u0020a\u0020company?","acceptedAnswer":{"@type":"Answer","text":"MubinFlow\u0020-\u0020Marketing\u0020covers\u0020a\u0020company's\u0020marketing\u0020needs\u0020in\u0020one\u0020system:\u0020social\u0020posts,\u0020ads,\u0020logos,\u0020websites,\u0020and\u0020SEO\u0020and\u0020GEO\u0020content.\u0020SEO\u0020content\u0020is\u0020written\u0020for\u0020Google\u0020search.\u0020GEO\u0020content\u0020is\u0020written\u0020for\u0020the\u0020answers\u0020that\u0020smart\u0020assistants\u0020give.\u0020MubinFlow\u0020-\u0020Marketing\u0020is\u0020built\u0020for\u0020UAE\u0020businesses\u0020of\u0020every\u0020size,\u0020in\u0020Arabic\u0020and\u0020English."}},{"@type":"Question","name":"Does\u0020our\u0020company\u0020approve\u0020marketing\u0020work\u0020before\u0020it\u0020is\u0020used?","acceptedAnswer":{"@type":"Answer","text":"Yes.\u0020Your\u0020company\u0020approves\u0020every\u0020piece\u0020of\u0020work\u0020before\u0020it\u0020is\u0020used,\u0020whether\u0020it\u0020is\u0020a\u0020social\u0020post,\u0020an\u0020ad,\u0020a\u0020logo,\u0020a\u0020website\u0020or\u0020content\u0020for\u0020search.\u0020Your\u0020company\u0020also\u0020sees\u0020what\u0020was\u0020done\u0020and\u0020what\u0020it\u0020cost,\u0020so\u0020owners\u0020and\u0020managers\u0020can\u0020follow\u0020the\u0020company's\u0020marketing\u0020work\u0020from\u0020inside\u0020the\u0020MubinFlow\u0020-\u0020Marketing\u0020system."}},{"@type":"Question","name":"How\u0020do\u0020we\u0020start\u0020with\u0020MubinFlow\u0020-\u0020Marketing?","acceptedAnswer":{"@type":"Answer","text":"Choose\u0020Start\u0020MubinFlow\u0020-\u0020Marketing\u0020to\u0020open\u0020the\u0020client\u0020app,\u0020where\u0020your\u0020company\u0020signs\u0020in\u0020and\u0020begins.\u0020The\u0020button\u0020leads\u0020straight\u0020into\u0020the\u0020app,\u0020not\u0020to\u0020a\u0020contact\u0020form\u0020or\u0020demo\u0020booking.\u0020MubinFlow\u0020-\u0020Marketing\u0020is\u0020built\u0020for\u0020UAE\u0020businesses,\u0020in\u0020Arabic\u0020and\u0020English."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"Marketing","item":"https://mubinflow.ae/en/marketing.html"}]}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -975,11 +987,11 @@ html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
 div:nth-child(1) > div:nth-child(4) > a:nth-child(1) > span:nth-child(1) >
 span:nth-child(2){color:#10151c !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
-div:nth-child(1) > div:nth-child(2) > p:nth-child(1) > span:nth-child(1) >
-span:nth-child(1){color:#a4a7ab !important}
+div:nth-child(1) > p:nth-child(2) > span:nth-child(1) >
+span:nth-child(1){color:#c9ced6 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
-div:nth-child(1) > div:nth-child(2) > p:nth-child(1) > span:nth-child(1) >
-span:nth-child(2){color:#a4a7ab !important}
+div:nth-child(1) > p:nth-child(2) > span:nth-child(1) >
+span:nth-child(2){color:#c9ced6 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
 div:nth-child(1) > div:nth-child(2) > p:nth-child(1){color:#6b6f74 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
@@ -1057,59 +1069,39 @@ type="image/webp" srcset="/assets/sty-post-approve-half.webp 350w,
 72vw"></source><img src="/assets/sty-post-approve.webp" width="699"
 height="1337" alt="One complete system for your marketing"
 fetchpriority="high"></picture></div></li>
-<li style="--r:0.937"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-idea-1-half.webp 247w,
-/assets/sty-idea-1.webp 494w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-idea-1.webp" width="494" height="527"
+<li style="--r:0.494"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-post-14-half.webp 346w,
+/assets/sty-post-14.webp 692w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-post-14.webp" width="692" height="1401"
 alt="One complete system for your marketing"
 fetchpriority="high"></picture></div></li>
 </ul>
 <p class="pp-demo">Example: demo with fictional data</p>
 </div>
 </section>
-<section class="sty-sec sty-sheet">
-<div class="sty-words">
-<h2>Content calendar and creative concepts</h2>
-<div><p>The <span class="nm" dir="ltr"><span>MubinFlow -</span>
-<span>Marketing</span></span> screens include a content calendar and a concepts
-view. The calendar sets out planned content, and the concepts view holds
-creative ideas for your company. Both sit in the same system, so planning and
-creative work stay together rather than in separate tools.</p></div>
+<section class="pp-scene pp-full" id="s1">
+<div class="pp-say">
+<h2>One marketing manager, the work of a full team</h2>
+<p>With <span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span>, one marketing manager using our app does the work
+that otherwise needs a full marketing team. Your business gets social posts,
+ads, logos, websites and content for search engines and smart assistants. Plans
+and ideas sit in one place. You approve every piece before use and see what was
+done and its cost.</p>
 </div>
-<ul class="sty-wall sty-month" tabindex="0" aria-label="Content calendar and
-creative concepts">
-<li style="--r:2.095"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-days-half.webp 708w,
-/assets/sty-month-days.webp 1416w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-days.webp" width="1416" height="676"
-alt="Content calendar and creative concepts"
-loading="lazy"></picture></div></li>
-<li style="--r:0.514"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-1-half.webp 347w,
-/assets/sty-month-1.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-1.webp" width="693" height="1348"
-alt="Content calendar and creative concepts"
-loading="lazy"></picture></div></li>
-<li style="--r:0.514"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-2-half.webp 347w,
-/assets/sty-month-2.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-2.webp" width="693" height="1348"
-alt="Content calendar and creative concepts"
-loading="lazy"></picture></div></li>
-<li style="--r:0.554"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-3-half.webp 347w,
-/assets/sty-month-3.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-3.webp" width="693" height="1252"
-alt="Content calendar and creative concepts"
-loading="lazy"></picture></div></li>
-<li style="--r:0.554"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-4-half.webp 347w,
-/assets/sty-month-4.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-4.webp" width="693" height="1252"
-alt="Content calendar and creative concepts"
-loading="lazy"></picture></div></li>
-</ul>
-<p class="sty-note">Example: demo with fictional data</p>
+<div class="pp-stand">
+<figure class="pp-panel pp-shot st-card pp-square pp-clean
+pp-phone"><picture><source media="(max-width:40rem)" width="1082" height="1112"
+type="image/webp" srcset="/assets/marketing-content-calendar-phone-in-half.webp
+541w, /assets/marketing-content-calendar-phone-in.webp 1082w"
+sizes="100vw"></source><source type="image/webp"
+srcset="/assets/marketing-content-calendar-half.webp 960w,
+/assets/marketing-content-calendar-full.webp 1472w" sizes="100vw"></source><img
+src="/assets/marketing-content-calendar.png" width="1472" height="1906" alt="One
+marketing manager, the work of a full team" loading="lazy" data-type="12"
+data-css="736"></picture></figure>
+<p class="pp-demo">Example: demo with fictional data</p>
+</div>
 </section>
 <section class="sty-sec sty-light sty-shelf">
 <div class="sty-words">
@@ -1123,26 +1115,18 @@ company's marketing.</p></div>
 </div>
 <ul class="sty-wall" tabindex="0" aria-label="What does the marketing system
 cover?">
-<li style="--r:1.421"><div class="sty-shot sty-card" dir="ltr"><picture><source
-media="(max-width:39.99rem)" type="image/webp"
-srcset="/assets/sty-marketing-results-phone-half.webp 585w,
-/assets/sty-marketing-results-phone.webp 1170w" sizes="80vw" width="1170"
-height="1662"></source><source type="image/webp"
-srcset="/assets/sty-marketing-results-half.webp 864w,
-/assets/sty-marketing-results.webp 1728w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-marketing-results.webp" width="1728"
-height="1216" alt="What does the marketing system cover?"
+<li style="--r:0.704"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-marketing-results-phone-half.webp 585w,
+/assets/sty-marketing-results-phone.webp 1170w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-marketing-results-phone.webp" width="1170"
+height="1662" alt="What does the marketing system cover?"
 loading="lazy"></picture></div></li>
-<li style="--r:1.455"><div class="sty-shot sty-card" dir="ltr"><picture><source
-media="(max-width:39.99rem)" type="image/webp"
-srcset="/assets/sty-marketing-order-timeline-phone-half.webp 585w,
-/assets/sty-marketing-order-timeline-phone.webp 1170w" sizes="80vw" width="1170"
-height="1416"></source><source type="image/webp"
-srcset="/assets/sty-marketing-order-timeline-half.webp 864w,
-/assets/sty-marketing-order-timeline.webp 1728w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-marketing-order-timeline.webp" width="1728"
-height="1188" alt="What does the marketing system cover?"
-loading="lazy"></picture></div></li>
+<li style="--r:0.826"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-marketing-order-timeline-phone-half.webp
+585w, /assets/sty-marketing-order-timeline-phone.webp 1170w" sizes="(min-width:
+64rem) 30vw, 72vw"></source><img
+src="/assets/sty-marketing-order-timeline-phone.webp" width="1170" height="1416"
+alt="What does the marketing system cover?" loading="lazy"></picture></div></li>
 </ul>
 <p class="sty-note">Example: demo with fictional data</p>
 </section>

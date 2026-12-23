@@ -74,7 +74,8 @@ test('a concept line that names the brand bare is reworded', async () => {
 });
 
 test('a reworded ban is refused', () => {
-  if (!fs.existsSync(ORDER)) return;
+  // the order is in the repository: a missing one is a failure, not a pass
+  assert.ok(fs.existsSync(ORDER), ORDER);
   const order = JSON.parse(fs.readFileSync(ORDER, 'utf8'));
   const doc = JSON.parse(fs.readFileSync(
     'lab/w-site-docs/samples/website-brief.json', 'utf8'));

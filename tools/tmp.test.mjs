@@ -2,10 +2,11 @@
 // it whether the run passed or failed, and the exit code is kept.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { withTmp } from './tmp.mjs';
+import { checked, withTmp } from './tmp.mjs';
 
 const leave = (code) => ['-e', 'const fs=require("fs"),os=require("os");'
   + 'fs.mkdtempSync(os.tmpdir()+"/left-");'
@@ -29,4 +30,41 @@ test('every suite script runs inside it', () => {
     'journeys']) {
     assert.match(scripts[s], /^node tools\/tmp\.mjs /, s);
   }
+});
+
+const git = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=t',
+  '-c', 'user.email=t@example.invalid', ...a], { cwd, stdio: 'pipe' });
+
+/** A repository of one tracked file, already edited by its owner. */
+function planted() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'repo-'));
+  git(root, 'init', '-q');
+  fs.writeFileSync(path.join(root, 'kept.json'), '{}\n');
+  git(root, 'add', 'kept.json');
+  git(root, 'commit', '-qm', 'one');
+  fs.writeFileSync(path.join(root, 'kept.json'), '{"mine":1}\n');
+  return root;
+}
+const run = (root, code, file = 'tools/x.test.mjs') => checked(
+  process.execPath, ['-e', code, file], { root, stdio: 'ignore' });
+
+test('a tools test that changes a tracked file fails the run', async () => {
+  const root = planted();
+  const got = await run(root,
+    'require("fs").writeFileSync("' + root + '/kept.json","{}x")');
+  assert.equal(got.code, 1);
+  assert.deepEqual(got.changed, ['kept.json']);
+});
+
+test('work already in hand does not fail a clean run', async () => {
+  const got = await run(planted(), '0');
+  assert.deepEqual(got, { code: 0, changed: [] });
+});
+
+test('a run of other commands is not held to it', async () => {
+  const root = planted();
+  const got = await run(root,
+    'require("fs").writeFileSync("' + root + '/kept.json","{}x")',
+    'build');
+  assert.equal(got.code, 0);
 });
