@@ -6,7 +6,7 @@ import type { View } from "./gate";
 import { KitRefused } from "./types";
 
 const esc = (s: string): string => s.replace(/\\/g, "\\\\")
-  .replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  .replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const quote = (s: string): string => `"${s.replace(/"/g, "'")}"`;
 
 export const telUri = (p: string): string => {

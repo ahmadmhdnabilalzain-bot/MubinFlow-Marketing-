@@ -6,7 +6,7 @@ import { H, M } from "./forms-doc";
 import { COL, footer, header } from "./forms-head";
 import { FORM_LABELS } from "./forms-labels";
 import { lab, labH } from "./forms-lab";
-import { money, tint, totals } from "./forms-text";
+import { lineAmount, money, tint, totals } from "./forms-text";
 import type { FormData, FormLang } from "./forms-types";
 import type { Identity } from "@payroll/marketing-brand-kit";
 import type { View } from "./gate";
@@ -57,7 +57,7 @@ function tableRows(d: Doc, f: Commercial, y: number): number {
     d.text(r.description, M + COLS.desc[0], ry + 1, COLS.desc[1], PITCH - 1,
       { size: 8.5, lh: 1.15 });
     const nums: [keyof typeof COLS, string][] = [["qty", String(r.qty)],
-      ["unit", money(r.unit)], ["amt", money(r.qty * r.unit)]];
+      ["unit", money(r.unit)], ["amt", money(lineAmount(r))]];
     for (const [k, s] of nums) {
       d.text(s, M + COLS[k][0], ry + 1, COLS[k][1], 5,
         { size: 8.5, align: "end" });
