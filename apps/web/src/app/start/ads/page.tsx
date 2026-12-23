@@ -1,4 +1,4 @@
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import {
   ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES, ADS_PLATFORMS, ADS_SALES_EVENTS,
   ADS_TIERS,
@@ -8,6 +8,7 @@ import { Card, Frame } from "../../../components/signup/frame";
 import { signedWords } from "../../../server/signed-words";
 import { requireSeat } from "../../../server/seat";
 import { appArabic } from "../../../lib/app-lines";
+import { adsBuilders } from "../../../server/ads-builders";
 import { saveAdsForm } from "./actions";
 
 // The words, in English and Arabic (plain Modern Standard Arabic);
@@ -68,6 +69,8 @@ const input = "app-focus rounded-app-control bg-app-sunken px-3 py-2 "
 export default async function AdsForm({ searchParams }:
   { searchParams: Promise<Q> }) {
   await requireSeat();
+  const ready = await adsBuilders();
+  const soon = (await getTranslations("me.setup"))("soon");
   const q = await searchParams;
   const w = WORDS[(await getLocale()) === "ar" ? "ar" : "en"];
   const was = (k: string) => [q[k] ?? []].flat()[0] ?? "";
@@ -83,7 +86,10 @@ export default async function AdsForm({ searchParams }:
         {ADS_PLATFORMS.map((p) => <div key={p} className="grid gap-1">
           <label className={box}><input type="checkbox" name="platform"
             value={p}
-            defaultChecked={had("platform", p)} />{w.platform[p]}</label>
+            defaultChecked={had("platform", p)} />{w.platform[p]}
+            {ready.has(p) ? null : <span data-testid={`soon-${p}`}
+              className="rounded-full bg-app-sunken px-2 text-xs">{soon}
+            </span>}</label>
           <input name={`account-${p}`} dir="ltr" className={input}
             defaultValue={was(`account-${p}`)}
             placeholder={w.account} aria-label={`${w.platform[p]}: `

@@ -22,6 +22,7 @@ import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
 } from "@payroll/marketing-watch";
 import { buildConnectors, type Built } from "./connectors";
+import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
 import { healthPort } from "./health";
@@ -277,6 +278,7 @@ Promise<ProdHost> {
       await pg.close(); if (!d.db) await db.close();
     } } as ProdHost;
   host.openClient = (client, by) => openClient(host, client, by);
+  wireGoogleAds(host);
   return host;
 }
 
