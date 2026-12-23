@@ -2085,3 +2085,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   second; (2) a cinematic film runs at 24; (3) every film keeps inside
   Instagram's limits as Meta publishes them, read again before they are relied
   on.
+- 5aj: "is the study involving every aspect of each site? i dont wanna know do
+  this again so you need to capture and do it extremely well".
+- 5ak: "our pool need to match the brain and knowledge of all top marketing
+  agencies in UAE. there should be a single thing or technique or rule or guide
+  or such thing they have and we dont.

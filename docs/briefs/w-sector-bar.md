@@ -22,6 +22,11 @@ and how, and no site of ours may be weaker.
   professional services, contracting and fit-out, schools and nurseries,
   events, logistics. For those find five sites each of the same class.
 
+The full list of what a study holds, how it is kept and the second look
+are in `docs/briefs/attachments/site-study-list.md` (rule 5aj). It
+stands above the shorter list in steps 2 and 4. A site already visited
+is visited again for what that list asks and the notes do not have.
+
 For every reference:
 
 1. Find its own address (search; where none is given check that it is
@@ -35,7 +40,7 @@ For every reference:
    speed): wait through the loading, press enter, turn sound on, move
    the pointer slowly over the scene, scroll at a reader's pace and back
    up, open the menu and go through it, hover every kind of button,
-   open at least three inner pages, drag or play what can be dragged or
+   open one page of every kind, drag or play what can be dragged or
    played, reach the contact or buying step (send nothing, buy nothing).
    Decide each next move from what you see. Then the same on a phone
    size. A site that refuses automated visits is left alone: no way
