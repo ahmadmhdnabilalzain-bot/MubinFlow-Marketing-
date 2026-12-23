@@ -4,6 +4,7 @@
 // "not offered". The filed page stays word for word: nothing changes
 // without the client's approval.
 import { seatRepaired } from './site-seat.mjs';
+import { all } from './site-all.mjs';
 import { codeChanges } from './site-legal-subjects.mjs';
 import { joined, languageChanges, pluralOnly } from './site-legal-language.mjs';
 
@@ -101,7 +102,7 @@ async function proposal(ctx, f, q, n) {
 /** The proposed changes: the cuts and code's own, each sentence's
  * plural address inside them. */
 export const legalChanges = async (ctx, f) => joined([
-  ...await Promise.all(legalQuestions(f)
+  ...await all(legalQuestions(f)
     .map((q, n) => proposal(ctx, f, q, n))),
   ...codeChanges(f)], await languageChanges(ctx, f));
 

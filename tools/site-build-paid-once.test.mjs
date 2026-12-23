@@ -9,6 +9,7 @@ import { loopAsk } from './lib/site-build/step.mjs';
 import { seatDesign } from './lib/site-build/seat-run.mjs';
 import { workCache } from './lib/site-build/work-cache.mjs';
 import { seatJson } from './lib/site-seat.mjs';
+import { languageChanges } from './lib/site-legal-language.mjs';
 import { config, emptyReview } from './lib/gen-loop-testkit.mjs';
 import { stepOf } from './lib/gen-loop-fake.mjs';
 
@@ -60,3 +61,19 @@ test('a website-copy seat keeps its draft the same way', async () => {
   assert.deepEqual(fs.readdirSync(ctx.cacheDir).filter((f) =>
     f.endsWith('.draft')), []);
 });
+
+test('one refused legal seat waits for the others, so none is rebought',
+  async () => {
+    let kept = 0;
+    const seat = async ({ step }) => {
+      if (step.startsWith('legal-language-terms')) throw new Error('down');
+      await new Promise((r) => setTimeout(r, 40));
+      kept += 1;
+      return '{"changes":[]}';
+    };
+    const ctx = { seat, cacheDir: path.join(dir, 'legal') };
+    const f = { legal: { terms: { ar: 'نص أول.' },
+      privacy: { ar: 'نص ثان.' } } };
+    await assert.rejects(languageChanges(ctx, f), /down/);
+    assert.equal(kept, 1);
+  });
