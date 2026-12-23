@@ -25,6 +25,11 @@
   "NO",
   "Notifications"
  ],
+ "/client/commerce": [
+  "Bookings and orders",
+  "NO",
+  "Notifications"
+ ],
  "/client/connect/[id]": [
   "Instagram",
   "NO",
