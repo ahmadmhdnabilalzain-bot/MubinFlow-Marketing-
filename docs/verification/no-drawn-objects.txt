@@ -1,13 +1,13 @@
 No drawn objects: live run of the assembler, 2026-12-23.
 
 One page asking for 12 withdrawn things:
-  env-scene {}
   sdf-solid {}
   globe {}
   lanyard {}
   strands-hair {}
   mockup-still {}
   mockup-screen-clip {}
+  env-scene {"family":"abstract"}
   fx-piece {"name":"blob"}
   cursor-piece {"cursor":"y2k-bunny"}
   fx-piece {"name":"tunnel"}
@@ -16,10 +16,6 @@ One page asking for 12 withdrawn things:
 
 Result: ok=false, 12 faults; runtime written: false.
 
-- env-scene: refused, it builds a world of towers, palms, boats and solids
-from shapes; objects are never drawn in code: ask the picture seat for a
-generated picture or film, or use the client's own picture or a supplied 3D
-model
 - sdf-solid: refused, it draws a 3D solid from maths; objects are never drawn
 in code: ask the picture seat for a generated picture or film, or use the
 client's own picture or a supplied 3D model
@@ -40,6 +36,9 @@ supplied 3D model
 photographed; objects are never drawn in code: ask the picture seat for a
 generated picture or film, or use the client's own picture or a supplied 3D
 model
+- env-scene: family "abstract" refused, its world is faceted shapes built from
+shapes; objects are never drawn in code: ask the picture seat for a generated
+picture or film, or use the client's own picture or a supplied 3D model
 - fx-piece: name "blob" refused, it draws a solid object in a shader; objects
 are never drawn in code: ask the picture seat for a generated picture or film,
 or use the client's own picture or a supplied 3D model
@@ -59,3 +58,6 @@ picture or film, or use the client's own picture or a supplied 3D model
 
 Control, a page with a light shader only:
   ok=true, blocks shader-light
+
+Control, a page with the landscapes only:
+  ok=true, blocks env-scene
