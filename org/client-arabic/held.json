@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "signup-error": {
+   "order-replaced": [
+    "You changed the dates. The earlier payment pa",
+    "ge is closed: pay for this order."
+   ]
+  },
   "profile": {
    "title": [
     "Your profile"

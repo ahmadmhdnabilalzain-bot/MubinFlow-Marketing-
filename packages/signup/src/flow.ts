@@ -17,6 +17,8 @@ import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
 import { creditSettler, startPaid } from "./by-credit";
+import { closeOld, pointTo, releaseCredit, replacedByNew }
+  from "./replace";
 import { marketingPayAsk } from "./pay-ask";
 import {
   dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
@@ -66,6 +68,8 @@ export { normalMobile };
 /** The owner a new client gets; the host opens its session. */
 export type Owner = { userId: string; name: string };
 
+const replaced = () => refuse("order-replaced", "You changed the dates: "
+  + "pay the newer order instead.");
 const paidAlready = () =>
   refuse("already-paid", "This order is paid.");
 
@@ -89,6 +93,23 @@ export function createFlow(d: FlowDeps) {
     if (!ask.ok) return ask;
     return { ok: true, order: atJobPrice(o, ask.netFils) };
   }
+  /** With a study fee set, the order that asks for it (once). With
+   * none, null: the study starts at sign-up. */
+  async function startStudy(client: string):
+  Promise<R<{ order: Order | null }>> {
+    const fee = await d.studyFee();
+    if (fee === null) return { ok: true, order: null };
+    const id = `${client}-${STUDY}`;
+    const had = await d.book.order(client, id);
+    if (had) return { ok: true, order: had };
+    const order: Order = { ...studyOrder(fee), id, client,
+      period: dayPeriod(today()), creditFils: 0,
+      state: "awaiting-payment",
+      notices: [], createdAt: d.now().toISOString() };
+    await d.book.saveOrder(order);
+    return { ok: true, order };
+  }
+
   return {
     start: (email: string) => d.proof.start(email),
     /** The tiers a client may choose, by name. */
@@ -156,25 +177,13 @@ export function createFlow(d: FlowDeps) {
             name: business } },
         { registry: d.supplier.issuer, strict: d.strictJobs === true })
         .catch((e) => { verified.set(i.proof, i.email); throw e; });
+      // a study that costs is asked for now, so none starts unpaid
+      await startStudy(client);
       return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business }, receivedBy: marketingStepAgent("sign-up") };
     },
-    /** With a study fee set, the order that asks for it (once). With
-     * none, null: the study starts at sign-up. */
-    async startStudy(client: string): Promise<R<{ order: Order | null }>> {
-      const fee = await d.studyFee();
-      if (fee === null) return { ok: true, order: null };
-      const id = `${client}-${STUDY}`;
-      const had = await d.book.order(client, id);
-      if (had) return { ok: true, order: had };
-      const order: Order = { ...studyOrder(fee), id, client,
-        period: dayPeriod(today()), creditFils: 0,
-        state: "awaiting-payment",
-        notices: [], createdAt: d.now().toISOString() };
-      await d.book.saveOrder(order);
-      return { ok: true, order };
-    },
+    startStudy,
     /** The order of a chosen tier for the period the client chose (a
      * start and its days); not once it is paid. A paid study fee is
      * credited to the first order. */
@@ -218,6 +227,14 @@ export function createFlow(d: FlowDeps) {
       if (had?.state === "paid") {
         return refuse("already-paid", "This period is paid.");
       }
+      // an unpaid order for another period of this service is closed
+      // before anything else: the client could otherwise pay twice
+      const old = replacedByNew(await d.book.orders(client),
+        { id, service: picked || undefined });
+      const gone = await closeOld(d, old);
+      if (!gone.ok) return gone;
+      await releaseCredit(d.book, old, await d.book.order(client,
+        `${client}-${STUDY}`));
       const study = await d.book.order(client, `${client}-${STUDY}`);
       const free = study?.state === "paid"
         && (!study.creditedTo || study.creditedTo === id);
@@ -258,6 +275,7 @@ export function createFlow(d: FlowDeps) {
         }
         throw e;
       });
+      await pointTo(d.book, old, id);
       await d.opened?.(client, order);
       if (creditFils === order.grossFils) {
         await settleByCredit(client, id);
@@ -278,6 +296,7 @@ export function createFlow(d: FlowDeps) {
       const o = await d.book.order(client, id);
       if (!o) return refuse("no-order", "No such order.");
       if (o.state === "paid") return paidAlready();
+      if (o.replacedBy) return replaced();
       const r = await priceOfJob(o);
       return r.ok ? { ok: true } : r;
     },
@@ -288,6 +307,7 @@ export function createFlow(d: FlowDeps) {
       const a = o && await d.book.account(client);
       if (!o || !a) return refuse("no-order", "No such order.");
       if (o.state === "paid") return paidAlready();
+      if (o.replacedBy) return replaced();
       const priced = await priceOfJob(o);
       if (!priced.ok) return priced;
       const p = priced.order;

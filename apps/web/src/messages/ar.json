@@ -1443,6 +1443,7 @@
       "unknown-proof": "لا يوجد إثبات بهذا الرقم.",
       "bad-tier": "لا يمكن طلب هذه الباقة.",
       "already-paid": "هذه الباقة مدفوعة.",
+      "order-replaced": "You changed the dates. The earlier payment page is closed: pay for this order.",
       "other": "حدث خطأ. حاول مرة أخرى.",
       "mobile-required": "يُرجى كتابة رقم جوالك.",
       "bad-mobile": "يُرجى كتابة رقم جوال إماراتي صحيح، مثل 050 123 4567.",

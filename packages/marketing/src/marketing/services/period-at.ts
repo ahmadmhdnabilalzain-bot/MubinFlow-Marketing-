@@ -51,7 +51,8 @@ export async function marketingPeriodAt(
     return latestStart(budgets.records.map((r) => r.record.period));
   }
   const orders = await ops.list(client, "signup-order",
-    (o) => holds(marketingPeriodKey(o.period as MarketingPlanPeriod)));
+    (o) => o.replacedBy === undefined
+      && holds(marketingPeriodKey(o.period as MarketingPlanPeriod)));
   if (orders.ok && orders.records.length > 0) {
     return latestStart(orders.records.map((r) =>
       marketingPeriodKey(r.record.period)));

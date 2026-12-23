@@ -7,7 +7,7 @@ import {
   marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
 import {
-  MarketingCharge, MarketingPlanApproval, marketingPeriodKey,
+  MarketingCharge, MarketingPlanApproval, marketingPeriodKey, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingKeyedId } from "./common";
@@ -22,6 +22,9 @@ export async function marketingPeriodPayment(store: MarketingStore,
   if (!l.ok) return { period, paid: false, note: "plans unreadable" };
   const a = l.records.map((r) => r.record)
     .sort((x, y) => y.approvedAt.localeCompare(x.approvedAt))[0];
+  // an order the client has paid for this period is paid work, whether
+  // or not its service writes a plan approval
+  if (await paidOrder(store, client, period)) return { period, paid: true };
   if (a === undefined) return { period, paid: false,
     note: "no approved plan" };
   if (a.charge === undefined) return { period, paid: marketingPlanInForce(
@@ -32,6 +35,44 @@ export async function marketingPeriodPayment(store: MarketingStore,
     false, chargeState: c.record.state });
   return paid ? { period, paid } : { period, paid,
     note: `charge ${c.record.state}` };
+}
+
+/** A paid order, of any service but the study, whose period this is. */
+async function paidOrder(store: MarketingStore, client: string,
+  period: string): Promise<boolean> {
+  const l = await store.list(client, "signup-order", (o) =>
+    o.state === "paid" && o.tier !== "study" && marketingPeriodKey(
+      o.period as MarketingPlanPeriod) === period);
+  return l.ok && l.records.length > 0;
+}
+
+/** What the study makes: the reading of the business and what we
+ * recommend, all before any plan is bought. */
+const STUDY_DOCS = new RegExp("^(client-brief|research-dossier|"
+  + "competitor-watch|assessment-[a-z]+|win-plan|cost-model|proposal|"
+  + "proposal-draft|agency-recommendation)$");
+
+/** The study is its own purchase: free with
+ * no fee set, and otherwise open once its order is paid. An unreadable
+ * fact is not free. */
+async function studyOpen(store: MarketingStore, client: string):
+  Promise<boolean> {
+  const l = await store.list(client, "signup-order",
+    (o) => o.tier === "study");
+  return l.ok && (l.records.length === 0
+    || l.records.some((r) => r.record.state === "paid"));
+}
+
+/** May an agent step on this document run? The one rule over the whole
+ * step walk: nothing runs for a period that is not paid, and the study
+ * that is paid for (or given free) is not stopped. */
+export async function marketingStepGate(store: MarketingStore,
+  gate: (client: string, period: string) => Promise<SpendVerdict>,
+  s: { client: string; period: string; artifact: string }):
+  Promise<SpendVerdict> {
+  if (STUDY_DOCS.test(s.artifact)
+    && await studyOpen(store, s.client)) return { ok: true };
+  return gate(s.client, s.period);
 }
 
 /** The gate a walk or a queue worker holds: asks, then decides. */

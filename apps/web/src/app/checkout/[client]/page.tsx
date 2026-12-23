@@ -21,6 +21,20 @@ import { seatForClient } from "../../../server/signup-seat";
 import { chooseTier, startPayment } from "./actions";
 import { pageTitle } from "../../../lib/page-title";
 
+/** The order that stands for the one asked for. */
+function newestOf(all: { id: string; replacedBy?: string | undefined }[],
+  id: string | undefined): string | undefined {
+  let at = id;
+  const seen = new Set<string>();
+  while (at !== undefined && !seen.has(at)) {
+    seen.add(at);
+    const next = all.find((o) => o.id === at)?.replacedBy;
+    if (next === undefined) break;
+    at = next;
+  }
+  return at;
+}
+
 export const generateMetadata = pageTitle("checkoutClient");
 
 export default async function Checkout({ params, searchParams }: {
@@ -32,9 +46,13 @@ export default async function Checkout({ params, searchParams }: {
   const w = await signupWorld();
   const t = await getTranslations("signup.checkout");
   const a = await w.book.account(client);
-  const all = await w.book.orders(client);
+  const every = await w.book.orders(client);
+  // an order another one replaced is never offered for payment: a link
+  // to it shows the order that took its place
+  const all = every.filter((o) => o.replacedBy === undefined);
+  const asked = newestOf(every, q.order);
   // a job asks for payment of its own order by id (LEDGER 4lt)
-  const order = all.find((o) => o.id === q.order && o.tier !== "study")
+  const order = all.find((o) => o.id === asked && o.tier !== "study")
     ?? all.filter((o) => o.tier !== "study" && o.tier !== "change").at(-1);
   const study = all.find((o) => o.tier === "study");
   const fee = await w.studyFee();
@@ -55,6 +73,8 @@ export default async function Checkout({ params, searchParams }: {
       : t("titleNoName")}
     lead={t("lead")}>
     {q.error ? <Problem code={q.error} /> : null}
+    {asked !== undefined && asked !== q.order
+      ? <Problem code="order-replaced" /> : null}
     {w.provider === "stripe" ? <p className="text-xs text-ink-3"
       data-testid="provider">{t("provider.stripe")}</p> : null}
     {order?.notices.map((n, i) => <p key={i} role="status"
