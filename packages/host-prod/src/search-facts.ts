@@ -6,6 +6,8 @@
 // door (no key of ours: 4us), recording whether the client was named.
 // No paid rank tool is used. Each part says plainly when it could not
 // be read, and the plan caps the questions in a month.
+import { isBatchPending } from "@payroll/marketing-worker-service";
+import { scopeOf } from "./batch-scope";
 import { marketingClientLine, marketingPeriodOf } from "@payroll/contract";
 import type {
   AnswerFacts, ConsoleFacts, ReportFacts, SearchOrder,
@@ -92,14 +94,20 @@ Promise<AnswerFacts> {
   const names = [...siteNames(order.site), ...(await o.names?.(order)
     .catch(() => []) ?? [])];
   const questions: { question: string; named: boolean }[] = [];
-  let why = "";
+  let why = "", pending: unknown;
+  // every question is sent before the first wait, so they wait together
   for (const question of qs) {
     try {
       const text = await o.ask({ role: "marketing-analyst",
-        system: SYSTEM, task: question });
+        system: SYSTEM, task: question,
+        batch: scopeOf(order, "monthly-report") });
       questions.push({ question, named: namedIn(text, names) });
-    } catch (e) { why = (e as Error).message.slice(0, 200); }
+    } catch (e) {
+      if (isBatchPending(e)) pending = e;
+      else why = (e as Error).message.slice(0, 200);
+    }
   }
+  if (pending) throw pending;
   if (questions.length === 0) return { state: "failed", why };
   return { state: "checked", asked: questions.length, cap,
     named: questions.filter((q) => q.named).length, questions };

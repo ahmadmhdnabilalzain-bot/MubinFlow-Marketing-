@@ -1,0 +1,28 @@
+W-WAVE2, lane batch: where the work stands (paused by the lead)
+
+Branch: claude/w-wave2-batch. Not ready to join: the host test is not
+yet green, and the full checks have not been run.
+
+Done
+- Batch path (packages/queue): one look that never waits; a batch older
+  than an hour is cancelled and the call is made live.
+  Run: tests/batch*, tests/round2-batch: 12 passed. Runner
+  tests/batchable: 3 passed.
+- Host: one batched ask through the same knowledge door, rule checks and
+  usage log (packages/host-prod/src/batch-ask.ts).
+- Marked as batched: the search order's month report, its AI-answer
+  questions and its fix wording. A pending answer counts no attempt.
+
+Finding
+- Every agent run holds tools (knowledge search, task_update), so no
+  lifecycle step run can go to the batch as one request. The batched
+  calls are the single tool-free asks above.
+
+Not done
+- packages/host-prod/tests/batch-ask.test.ts: 2 of 2 fail. The order
+  stops at its approval step because the command-line stand-in in
+  batch-kit.ts gives an empty review with no reason for a pool segment
+  (seo-geo/bar). This is the stand-in, before any batched call is made.
+  So the restart, repeat and late-batch cases are not yet proved.
+- Planted faults for the new checks.
+- Full package tests, tsc over every touched package, npm run gen:check.

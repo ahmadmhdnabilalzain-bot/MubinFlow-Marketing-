@@ -168,6 +168,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     await tellStop(e, o, at);
   }
   else if (r.waitingFor) rec("waiting-client", r.waitingFor);
+  else if (r.batched) rec("waiting-time", r.batched);
   else rec("done", nextStep(o)?.id ?? "whole");
 }
 

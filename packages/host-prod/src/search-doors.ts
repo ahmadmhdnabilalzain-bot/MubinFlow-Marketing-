@@ -6,6 +6,7 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { scopeOf } from "./batch-scope";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { audit } from "@payroll/marketing-site-audit";
@@ -25,8 +26,10 @@ import type { FixDoors } from "../../worker-service/src/search-fix-step";
 import { proposeForOrder, type PageReader } from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
-export type Ask = (a: { role: string; system: string; task: string }) =>
-  Promise<string>;
+/** `batch`: what the answer is for, when nobody waits for it; it may
+ * then come at a later tick (batch-ask.ts). */
+export type Ask = (a: { role: string; system: string; task: string;
+  batch?: string }) => Promise<string>;
 
 type Level = "high" | "medium" | "low";
 type FindingIn = Awaited<ReturnType<SearchPorts["audit"]>>[number];
@@ -180,6 +183,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     report: async (order) => {
       const known = await o.profile?.(order.client) ?? "";
       return o.ask({ role: "marketing-analyst",
+      batch: scopeOf(order, "monthly-report"),
       system: "You write the monthly search and AI-visibility report for "
         + "a client in two short plain paragraphs, English then Arabic. "
         + "Use only the facts given. A figure that is not in the facts "

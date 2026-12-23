@@ -85,7 +85,8 @@ export type MeteredConfig = {
 
 type Json = Record<string, any>;
 
-async function openKey(c: MeteredConfig): Promise<string | null> {
+/** The model's key, or null when it is not stored. */
+export async function openKey(c: MeteredConfig): Promise<string | null> {
   if (!c.key.ref) return null;
   try {
     const r = await c.secrets.open(c.holder, c.key.ref, c.cap);

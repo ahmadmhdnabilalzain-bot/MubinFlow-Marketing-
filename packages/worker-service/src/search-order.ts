@@ -6,6 +6,7 @@
 // 4rz), and a monthly report when it was sold. Every step is the
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
+import { isBatchPending } from "./batch-pending";
 import {
   deliveryZip, searchLine, searchPreviewLink, show, watchSilence,
 } from "./search-client";
@@ -286,7 +287,9 @@ export function release(o: SearchOrder, r: Rules): void {
 /** One tick: runs agent steps until the order needs the client, is
  * whole, or a step fails (retried next tick; stuck after three). */
 export async function tick(o: SearchOrder, p: SearchPorts, at: string,
-  r: Rules): Promise<{ ran: string[]; waitingFor: string | null }> {
+  r: Rules): Promise<{ ran: string[]; waitingFor: string | null;
+  /** The step whose answer is still in the batch. */
+  batched?: string }> {
   const ran: string[] = [];
   await watchSilence(o, p, at, r.regulated ?? false);
   for (let n = 0; n < 20 && !o.stuck && !o.closed; n += 1) {
@@ -298,6 +301,9 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
       if (kept) o.done.push(s.id);
       ran.push(s.id);
     } catch (e) {
+      // not a fault: the step is made again when the answer is in
+      if (isBatchPending(e)) return { ran, waitingFor: null,
+        batched: s.id };
       o.attempts[s.id] = (o.attempts[s.id] ?? 0) + 1;
       o.log.push(`${s.id}: ${(e as Error).message}`);
       if (o.attempts[s.id]! >= 3) o.stuck = `${s.id}: ${(e as Error).message}`;

@@ -6,6 +6,8 @@
 // client's developer. The new words come from the copywriter seat
 // through the knowledge door, and a reply that is not one plain line of
 // the right length is refused. Nothing is written by anything here.
+import { isBatchPending } from "@payroll/marketing-worker-service";
+import { scopeOf } from "./batch-scope";
 import type { SearchOrder } from "@payroll/marketing-worker-service";
 import {
   proposeFix, type Fix, type FixPorts, type Kind, type Refusal,
@@ -71,23 +73,33 @@ Promise<{ wants: Want[]; left: string[] }> {
   const known = await o.profile?.(o.order.client) ?? "";
   const wants: Want[] = [];
   const left: string[] = [];
+  let pending: unknown;
   for (const item of o.order.set?.items ?? []) {
     const rule = REACH[item.id];
     if (!rule) continue;
     for (const e of item.evidence) {
       const page = o.pages.find((p) => key(p.link) === key(e.url));
       if (!page) { left.push(`${item.id}: ${e.url}`); continue; }
-      const text = await o.ask({ role: "copywriter",
+      // the client is not waiting for a proposal, so it may be batched
+      const asked = o.ask({ role: "copywriter",
+        batch: scopeOf(o.order, "fix-propose"),
         system: `You write one ${rule.what} for a page of a UAE `
           + "business's site. Reply with the new words only, one line, "
           + `at most ${rule.max} characters, no quotation marks.`,
         task: JSON.stringify({ site: o.order.site, page: e.url,
           now: page.title, ...(o.order.brief ? { brief: o.order.brief }
             : {}) }) + known });
+      let text: string;
+      try { text = await asked; } catch (e) {
+        if (!isBatchPending(e)) throw e;
+        pending = e;
+        continue;
+      }
       wants.push({ kind: rule.kind, type: "page", id: page.id,
         finding: item.id, to: wordsOf(text, rule.max) });
     }
   }
+  if (pending) throw pending;
   return { wants, left };
 }
 
