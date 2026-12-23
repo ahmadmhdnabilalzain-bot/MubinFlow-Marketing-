@@ -170,7 +170,8 @@ Measured on the desktop track, not heard. Silent until the gate is pressed
 (sound at 9.5 s after the cookie box), a low steady tone on the title, dense
 speech-like sound through chapter 1 with short breaks, silent on the loading
 screen (125 to 131 s), sound again in chapter 3. Bars bottom right move
-while sound plays. Music and effects cannot be told apart by measurement.
+while sound plays. Unseen: sound by ear, so music and effects are not
+told apart (nobody listens; the track is only measured).
 
 ## 15. Words
 

@@ -212,9 +212,9 @@ model files. Menu, lightbox and camera moves look even on the recording.
 
 "3D photogrammetry": found, the scanned garden drawn as points. "Custom
 GLSL shaders": found, point size and arrival. "Spatial Web Audio": the
-garden asks for headphones and plays sound; its placement in space cannot
-be judged from a recording. "Botanical soundscape": the Studio's question
-and the Labyrinth's hidden fragments.
+garden asks for headphones and plays sound. Unseen: its placement in
+space (nobody listens; a recording gives no direction). "Botanical
+soundscape": the Studio's question and the Labyrinth's hidden fragments.
 
 ## 20. Why it feels expensive
 
