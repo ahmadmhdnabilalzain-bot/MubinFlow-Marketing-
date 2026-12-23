@@ -27,6 +27,9 @@ function world(o: { currency?: string; zone?: string | null;
       put: async (c: string, k: string, v: unknown) => {
         kept.set(`${c}/${k}`, v); } } as never,
     http: async (r) => {
+      // the search after an unclear create: the account holds none
+      if (r.method === "GET" && r.url.includes("campaigns")) return {
+        status: 200, body: { data: [], pagination: {} } };
       sent.push(r);
       if (r.url.endsWith("/status-changes")) return job({ results: [{
         updated: 1 }] });

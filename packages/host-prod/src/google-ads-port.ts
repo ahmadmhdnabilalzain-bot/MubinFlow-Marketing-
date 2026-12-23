@@ -7,7 +7,8 @@
 // says why and nothing is made. Money is whole dirhams.
 import { createHash } from "node:crypto";
 import {
-  adsRead, createAdsStatus, createAdsWriter, type Plan,
+  adsRead, createAdsStatus, createAdsWriter, findCampaign,
+  type AdsOptions, type Plan,
 } from "@payroll/marketing-connect-google";
 import { StartRefused, type AdsMend }
   from "@payroll/marketing-worker-service";
@@ -104,14 +105,12 @@ async function build(d: GadsPortDeps, client: string, order: string,
   if (!made.ok) return no(made.why, made.mend);
   if (made.plan.campaign.endDate! < d.today()) return no("the days of the "
     + "plan are over", "ended");
-  const writer = createAdsWriter({ ...readerOptions(d.gads, o.ref, client,
-    true), store: d.gads.store, client });
-  const r = await writer.create(made.plan, { dailyBudget: p.dailyAed,
-    currency: "AED" }, `${client}/${order}/${made.plan.customer}/${p.dailyAed}`
-    + `/${p.days}/${day}`);
+  const r = await createOnce(d, client, readerOptions(d.gads, o.ref,
+    client, true), made.plan, p.dailyAed, `${client}/${order}/`
+    + `${made.plan.customer}/${p.dailyAed}/${p.days}/${day}`);
   if (!r.ok) return no(r.message, /outcome unknown/.test(r.message)
     ? "unknown" : r.code === "invalid-input" ? "refused" : undefined);
-  const { campaign, resources } = r.written;
+  const { campaign, resources } = r.written!;
   if (!campaign) return no("Google named no campaign");
   const id = campaign.split("/").pop()!;
   await d.records.put(BUILT, `${client}/${id}`, { order,
@@ -122,6 +121,23 @@ async function build(d: GadsPortDeps, client: string, order: string,
   const built: AdsBuilt = { platform: "google", campaignId: id,
     status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed };
   return { ok: true, built };
+}
+
+/** One create for one key. After no clear answer the account is
+ * searched for the campaign's name first: what is there is taken, a
+ * clear "none" lets it be sent again, and anything else holds. */
+async function createOnce(d: GadsPortDeps, client: string,
+  o: AdsOptions, plan: Plan, dailyBudget: number, key: string) {
+  const writer = createAdsWriter({ ...o, store: d.gads.store, client });
+  const limit = { dailyBudget, currency: "AED" };
+  const r = await writer.create(plan, limit, key);
+  if (r.ok || !/outcome unknown/.test(r.message)) return r;
+  const f = await findCampaign(o, plan.customer, plan.campaign.name);
+  if (f.kind === "found") return { ok: true as const,
+    written: f.written };
+  if (f.kind === "unclear") return r;
+  await writer.reopen(key);
+  return writer.create(plan, limit, key);
 }
 
 /** Sets the status of a campaign this order made. */

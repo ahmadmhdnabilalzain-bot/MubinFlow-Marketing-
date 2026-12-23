@@ -16,6 +16,7 @@ import {
   type AdsPlatform, type AdsPlatformPlan, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
+import { findByName } from "./ads-zernio-find";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
 
@@ -149,10 +150,13 @@ const lost = (status: number, j: Job | null) => j
   ? j.status === "queued" || j.status === "running" : !refusal(status);
 
 /** Sends once per body. A clean refusal frees the next, corrected, body;
- * an unclear answer keeps the order locked to the same one, which is
- * sent again as it was and answered with the same job. */
-async function create(d: ZernioPortDeps, at: string, ref: string,
-  body: object, file: string, share: () => Promise<object | undefined>):
+ * an unclear answer keeps the order locked to the same one: the account
+ * is searched first, and only when it holds no such campaign is it sent
+ * again as it was, answered with the same job. */
+async function create(d: ZernioPortDeps, x: AdsPlatform, at: string,
+  ref: string, body: { name: string } & Record<string, unknown>,
+  file: string,
+  share: () => Promise<object | undefined>):
 Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
   // the file counts by its own name, never by an address of it
   const hash = createHash("sha256").update(JSON.stringify([body, file]))
@@ -161,11 +165,17 @@ Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
   const now = d.ms?.() ?? Date.now();
   if (held?.hash && held.hash !== hash) return { why: UNKNOWN,
     mend: "unknown" };
-  // past the key's life a second send could make a second campaign. The
-  // service has no documented search by name, so a person looks it up.
+  if (held?.hash) {
+    const found = await findByName(d, x, ref, body.name);
+    if (found.kind === "found") return { id: found.id };
+    if (found.kind === "unclear") return { why: `${UNKNOWN}. It is not `
+      + `sent again: look in the ad account for “${body.name}” before `
+      + "anything is made", mend: "unknown" };
+  }
+  // past the key's life a second send could make a second campaign
   if (held?.hash && !(now - (held.first ?? 0) < RESEND_HOURS * 36e5)) {
     return { why: `${UNKNOWN}. It is not sent again: look in the ad `
-      + `account for “${(body as { name: string }).name}” before anything `
+      + `account for “${body.name}” before anything `
       + "is made", mend: "unknown" };
   }
   const address = held?.sent ?? await share();
@@ -220,7 +230,7 @@ Promise<AdsBuildAnswer> {
   const endDate = plusDays(p.startDate, p.days - 1);
   if (endDate < d.today()) return no("the days of the plan are over",
     "ended");
-  const sent = await create(d, `${client}/${order}/${x}/${p.adAccountId}/`
+  const sent = await create(d, x, `${client}/${order}/${x}/${p.adAccountId}/`
     + `${p.startDate}/${p.dailyAed}`, p.accountRef, {
     accountId: p.adAccountId, adAccountId: p.accountRef, ...made.parts,
     name: `MubinFlow - Marketing ${order} ${x} ${createHash("sha256")

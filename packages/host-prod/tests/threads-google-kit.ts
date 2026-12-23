@@ -12,7 +12,8 @@ export const res = (status: number, v: unknown) => ({ status, headers: {},
 export const script = { threadsDead: false, googleSpend: 25_000_000,
   pauseDown: false, token: "ok" as string, refuseWords: false,
   zone: "Asia/Dubai", currency: "AED", unreadable: "", status: "PAUSED",
-  names: new Set<string>(), reach: ["1111111111", "2222222222"] };
+  lost: "", found: true, names: new Set<string>(),
+  reach: ["1111111111", "2222222222"] };
 
 export async function threads(r: { url: string; body?: unknown }) {
   const u = new URL(r.url);
@@ -54,6 +55,13 @@ export async function google(r: { url: string; method: string; body?:
       o.campaignOperation].map((x) => x?.create?.name)).filter(Boolean);
     if (names.some((n) => script.names.has(n))) return res(400, { error: {
       message: "duplicate name", status: "INVALID_ARGUMENT" } });
+    // no answer comes back, whether or not Google made it
+    if (script.lost) {
+      if (script.lost === "made") for (const n of names) {
+        script.names.add(n);
+      }
+      return res(503, {});
+    }
     for (const n of names) script.names.add(n);
     return res(200, { mutateOperationResponses: [
       { campaignResult: { resourceName: `customers/${id}/campaigns/9` } },
@@ -62,6 +70,12 @@ export async function google(r: { url: string; method: string; body?:
   }
   if (body.includes("customer_client")
     && id === script.unreadable) return res(503, {});
+  if (body.includes("WHERE campaign.name =") && !script.found) {
+    return res(200, { results: [] });
+  }
+  if (body.includes("FROM ad_group_ad WHERE")) return res(200, {
+    results: [{ adGroupAd: { resourceName:
+      `customers/${id}/adGroupAds/5~6` } }] });
   if (body.includes("campaign.status FROM campaign WHERE")) return res(200,
     { results: [{ campaign: { id: "9", name: "c",
       status: script.status } }] });
@@ -80,7 +94,8 @@ export async function google(r: { url: string; method: string; body?:
 export const ORIGIN = "https://app.example";
 export async function world() {
   seen.length = 0;
-  Object.assign(script, { threadsDead: false, pauseDown: false,
+  Object.assign(script, { lost: "", found: true,
+    threadsDead: false, pauseDown: false,
     token: "ok", refuseWords: false, zone: "Asia/Dubai",
     currency: "AED", unreadable: "", status: "PAUSED",
     names: new Set<string>(),

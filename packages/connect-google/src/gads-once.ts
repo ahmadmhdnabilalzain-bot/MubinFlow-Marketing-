@@ -19,6 +19,14 @@ export function writtenKeys(store: MarketingStoreOps, client: string,
   const ledger = marketingStoreLedger(store,
     () => new Date(now()).toISOString());
   return {
+    /** For one who has looked in the account and found nothing: the
+     * next request with this key is sent. */
+    async reopen(key: string) {
+      const k = `gads:${key}`;
+      const e = await ledger.get(client, k);
+      if (e?.steps.sent && !e.outcome) await ledger.put(client, k,
+        { shape: e.shape, op: e.op, steps: {} });
+    },
     async take(key: string, asked: object) {
       const k = `gads:${key}`, at = now();
       const shape = createHash("sha256").update(JSON.stringify(asked))
