@@ -275,3 +275,15 @@ at the gate (an earlier version quoted its message; no recording or kept
 frame shows it); what each "hold" changes; whether a flavour can be chosen,
 on desktop and phone; the phone's arrows, menu, sound switch and footer; an
 unknown address.
+
+## Where this stands
+
+2026-12-23, check-17, stopped on the lead's wrap-up. Not a pass; `studied`
+stays null.
+
+- Main walk (desktop): 175 sheets made, 175 opened.
+- Phone walk: 78 sheets made, 78 opened.
+- Open: everything listed under "Still owed to a visit" above. No return
+  visit was made.
+- Next step: one visit for those points (machine credit needed), then
+  update the text and run the pass check.

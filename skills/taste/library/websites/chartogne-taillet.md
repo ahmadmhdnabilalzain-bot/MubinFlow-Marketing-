@@ -38,7 +38,8 @@ plot views for Les Barres and Les Oriseaux.
 4. The words break into tiles that become the engraved village (1 s); the
    camera settles by itself.
 
-About 5 s from Enter to the village.
+About 8 to 9 s from Enter to the village on both desktop entries (23.5 to
+32 s, and 325 to 333 s).
 
 ## 3. Shot list
 
@@ -47,7 +48,8 @@ The engraved tiles behind the age sentence keep shifting; the text is still.
 
 1. Village (30 to 38 s): a bird's-eye engraving with faint clouds and small
    markers on the plots.
-2. Map (38 to 41 s): the camera rises to a flat parcel map; a framed title
+2. Map (38 to 41 s): pressing Map raises the camera from oblique to
+   straight down (2.4 s) to a flat parcel map; a framed title
    "Merfy et Saint Thierry", an inset detail card on the right and the plot
    names in one row at the foot.
 3. Choosing a plot (87 to 90 s): its title assembles, the map turns and
@@ -57,7 +59,7 @@ The engraved tiles behind the age sentence keep shifting; the text is still.
 5. It then stays, leaves shimmering and drifting, the title scattering and
    reforming now and then (seen for more than 60 s).
 6. Plot page (423 to 511 s): the painting bursts into dots and is gone
-   (1.3 s); "The plot's soil" with colour, moisture, exposure; long text; a
+   (1.4 s); "The plot's soil" with colour, moisture, exposure; long text; a
    dark photograph of a bottle lying on the soil; a soil depth diagram with
    named layers; a root drawn downward as one scrolls; "The wine's
    specificities"; the bottle rising into view; a large pull quote; "Aging"
@@ -133,8 +135,10 @@ About 1.5 to 2.5 s. No hard cut and no sliding panel.
 Move and click the map, pick plots, pick wines, scroll the reading pages,
 download a technical sheet, switch language. The village can be dragged.
 
-Wines (225 to 260 s): the old bottle fades out upward (0.4 s), the next fades
-in and its name assembles; grape, planting and exposure sit beside it.
+Wines (225 to 260 s): the old bottle fades out (0.3 s), the next fades in and
+its name assembles; grape, planting and exposure sit beside it. The wines
+changed about every 2.2 s in list order; whether by themselves or under the
+pointer is not settled. A health warning line sits at the foot.
 Sainte-Anne, Le Rosé, Orizeaux, Les Barres, Chemin de Reims, Les Couarres
 and Heurtebise were all shown.
 
@@ -227,3 +231,25 @@ to buy.
 Owed before this is complete: tablet past the gate (no further rental: the
 credit was below what the tool requires). Not seen, and why: the other
 plots' pages (same layout), phone plot reading page, hover on links.
+
+## Where this stands
+
+2026-12-23, check-17, stopped early on the lead's wrap-up. Not a pass;
+`studied` stays null.
+
+- Main walk (desktop): 190 sheets made, 190 opened.
+- Phone walk: 23 sheets made, 8 opened (to 16 s).
+- Return files 085, 090, 100: not opened by this checker, so what the
+  study takes from them (Les Oriseaux, legal, not-found, phone second
+  visit) is the writer's word only.
+- No close-ups at thirty a second were cut. Sections 3 to 19 are only
+  partly corrected from the sheets; the heading list is not rechecked.
+- Seen on the sheets and not yet worked into the text: the map view's
+  thin ring pointer and red bar on the inset; title letters breaking up
+  about every 12 to 17 s on the painted plot; soil layers named Thanetian
+  limestone sands and Campanian Chalk (0.5 m); chapter marks I, II, III.
+- Owed to a visit: tablet past the gate; phone plot page; link hover;
+  whether wines advance alone.
+- Next step: cut the phone walk again (`--wide 240`), open sheets 9 to 23
+  and the three return files, cut close-ups, finish the corrections, then
+  one return visit.
