@@ -196,6 +196,12 @@ function placeGlyphs(f: Face, glyphs: Placed[], size: number) {
 export function resolveType(model: TextModel, assetDir: string):
 { mesh: Mesh; hull: number[]; spec: TypeSpec } {
   const file = path.resolve(assetDir, model.font);
+  const rel = path.relative(path.resolve(assetDir), file);
+  if (rel === ".." || rel.startsWith(`..${path.sep}`)
+    || path.isAbsolute(rel)) {
+    throw new TypeRefused(`the font file ${model.font} is not inside the `
+      + "asset folder");
+  }
   if (!existsSync(file)) {
     throw new TypeRefused(`the font file ${model.font} was not found`);
   }

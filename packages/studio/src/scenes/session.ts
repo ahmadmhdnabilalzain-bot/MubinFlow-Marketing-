@@ -14,7 +14,9 @@ const ARGS = ['--no-sandbox', '--font-render-hinting=none',
   '--disable-lcd-text', '--force-color-profile=srgb',
   '--disable-gpu-vsync', '--hide-scrollbars', '--use-gl=angle',
   '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-  '--ignore-gpu-blocklist'];
+  '--ignore-gpu-blocklist',
+  '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
+  '--host-resolver-rules=MAP * ~NOTFOUND'];
 
 /** Runs inside the page: the seek of the contract. */
 const SEEK = async ([t, meta]: readonly [number, FrameMeta | null])

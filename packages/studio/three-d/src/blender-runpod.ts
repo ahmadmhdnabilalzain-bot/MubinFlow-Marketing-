@@ -52,16 +52,27 @@ async function call(d: RunpodShotDeps, method: string, url: string,
   return JSON.parse(text);
 }
 
+const MAX_FAILED_READS = 5;
+
 async function finished(d: RunpodShotDeps, id: string): Promise<Status> {
   const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   const base = `${BASE}/${d.endpointId}`;
-  let spent = 0, gap = 1000;
+  const cancel = () => call(d, "POST", `${base}/cancel/${id}`)
+    .catch(() => undefined);
+  let spent = 0, gap = 1000, failed = 0;
   for (;;) {
-    const s: Status & { id?: string } = await call(d, "GET",
-      `${base}/status/${id}`);
+    let s: Status = {};
+    try {
+      s = await call(d, "GET", `${base}/status/${id}`);
+      failed = 0;
+    } catch (e) {
+      // The job runs on (and is charged) while a read fails: ask again,
+      // and stop it rather than leave it behind.
+      if (++failed >= MAX_FAILED_READS) { await cancel(); throw e; }
+    }
     if (s.status && END.includes(s.status)) return s;
     if (spent >= (d.maxWaitMs ?? 900_000)) {
-      await call(d, "POST", `${base}/cancel/${id}`).catch(() => undefined);
+      await cancel();
       throw new Error(`runpod job ${id} did not finish in time and was `
         + "cancelled; the time it ran may be charged");
     }

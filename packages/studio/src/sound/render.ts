@@ -21,6 +21,8 @@ export async function renderMix(plan: MixPlan, files: string[],
   const t = first.stderr;
   const j = JSON.parse(t.slice(t.lastIndexOf('{'),
     t.indexOf('}', t.lastIndexOf('{')) + 1));
+  // Silence has no loudness to bring to the target: it stays as it is.
+  if (j.input_i === '-inf') return fs.renameSync(raw, outWav);
   const second = normaliseFilter({ i: j.input_i, tp: j.input_tp,
     lra: j.input_lra, thresh: j.input_thresh, offset: j.target_offset });
   await run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-af', second,

@@ -73,12 +73,12 @@ async function one(o: BatchOptions, tpl: unknown, row: Row, index: number,
     return { ...base, status: 'refused', error: (e as Error).message };
   }
   const work = path.join(o.outDir, 'compositions');
-  fs.mkdirSync(work, { recursive: true });
   const comp = path.join(work, `${name}.json`);
-  fs.writeFileSync(comp, JSON.stringify(
-    absolutise(filled, path.dirname(path.resolve(o.templateFile))), null, 2));
   const t0 = Date.now();
   try {
+    fs.mkdirSync(work, { recursive: true });
+    fs.writeFileSync(comp, JSON.stringify(absolutise(filled,
+      path.dirname(path.resolve(o.templateFile))), null, 2));
     const r = await render(comp, path.join(o.outDir, file));
     return { ...base, frames: r.frames, bytes: r.bytes,
       seconds: Math.round((Date.now() - t0) / 100) / 10 };

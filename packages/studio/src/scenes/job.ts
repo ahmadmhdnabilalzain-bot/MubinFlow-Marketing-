@@ -58,15 +58,20 @@ async function film(
 ): Promise<string> {
   const enc = new ChunkEncoder(plan.encode, work);
   const step = s.pages.length * 2;
-  for (let f = 0; f < plan.frames; f += step) {
-    const batch = Array.from({ length: Math.min(step, plan.frames - f) },
-      (_, i) => f + i);
-    for (const png of await captureFrames(s, batch, plan.capture)) {
-      await enc.push(png);
-    }
-  }
   const file = path.join(out, `${name}.mp4`);
-  await enc.finish(file);
+  try {
+    for (let f = 0; f < plan.frames; f += step) {
+      const batch = Array.from({ length: Math.min(step, plan.frames - f) },
+        (_, i) => f + i);
+      for (const png of await captureFrames(s, batch, plan.capture)) {
+        await enc.push(png);
+      }
+    }
+    await enc.finish(file);
+  } catch (e) {
+    await enc.abort();
+    throw e;
+  }
   return file;
 }
 

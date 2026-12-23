@@ -42,6 +42,8 @@ export async function grayBytes(
     const chunks: Buffer[] = [];
     p.stdout.on('data', (c: Buffer) => chunks.push(c));
     p.on('error', reject);
+    // A dead ffmpeg breaks the pipe; its exit code says why.
+    p.stdin.on('error', () => undefined);
     p.on('close', (code) => (code === 0
       ? resolve(new Uint8Array(Buffer.concat(chunks)))
       : reject(new Error(`ffmpeg failed on ${file}`))));

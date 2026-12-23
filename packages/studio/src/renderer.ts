@@ -60,6 +60,16 @@ export interface OpenOptions {
 
 const CLEAR = 'html,body,#root{background:transparent !important;}';
 
+const faults = new WeakMap<Page, () => void>();
+
+/** Keeps the first error a page throws; the returned check raises it.
+ * Throwing from the event itself would end the whole process. */
+export function pageFaults(page: Pick<Page, 'on'>): () => void {
+  let first: Error | null = null;
+  page.on('pageerror', (e) => { first ??= e; });
+  return () => { if (first) throw first; };
+}
+
 async function openPage(
   browser: Browser, pre: Prepared, url: string, scale: number,
   transparent = false,
@@ -67,7 +77,8 @@ async function openPage(
   const { width, height } = pre.composition.canvas;
   const page = await browser.newPage({ viewport: { width, height },
     deviceScaleFactor: scale });
-  page.on('pageerror', (e) => { throw e; });
+  const check = pageFaults(page);
+  faults.set(page, check);
   await page.goto(url);
   if (transparent) {
     await page.addStyleTag({ content: CLEAR });
@@ -76,6 +87,7 @@ async function openPage(
       { color: { r: 0, g: 0, b: 0, a: 0 } });
   }
   await page.evaluate(() => window.__studio.ready());
+  check();
   return page;
 }
 
@@ -95,8 +107,14 @@ class PageRenderer implements MarketingStudioRenderer {
    * plain picture at its own size. */
   private async frame(lane: number, f: number): Promise<Buffer> {
     const shooter = this.shooters[lane] as Shooter;
-    if (this.draft !== null || this.transparent) return shooter.shot(f);
+    const check = faults.get(this.pages[lane] as Page) as () => void;
+    if (this.draft !== null || this.transparent) {
+      const shot = await shooter.shot(f);
+      check();
+      return shot;
+    }
     const blurred = await this.blurred(shooter, f);
+    check();
     const t = Date.now();
     const done = finishFrame(this.pre.composition, f, blurred);
     stepTimes.finish += Date.now() - t;
@@ -132,28 +150,32 @@ class PageRenderer implements MarketingStudioRenderer {
       { workers: this.pages.length });
   }
 
-  async layout(frame: number): Promise<TextBox[]> {
+  /** The first page, moved to a frame; a page error is raised. */
+  private async at(frame: number): Promise<Page> {
     const page = this.pages[0] as Page;
     await page.evaluate((f) => window.__studio.seek(f), frame);
+    faults.get(page)?.();
+    return page;
+  }
+
+  async layout(frame: number): Promise<TextBox[]> {
+    const page = await this.at(frame);
     return page.evaluate(PROBE_JS) as Promise<TextBox[]>;
   }
 
   async ink(frame: number): Promise<InkBox[]> {
-    const page = this.pages[0] as Page;
-    await page.evaluate((f) => window.__studio.seek(f), frame);
+    const page = await this.at(frame);
     return page.evaluate(() => window.__studio.ink());
   }
 
   async background(frame: number): Promise<Buffer> {
-    const page = this.pages[0] as Page;
-    await page.evaluate((f) => window.__studio.seek(f), frame);
+    const page = await this.at(frame);
     await page.evaluate(() => window.__studio.hideInk(true));
     return page.screenshot({ type: 'png', animations: 'disabled' });
   }
 
   async census(frame: number): Promise<Record<string, number>> {
-    const page = this.pages[0] as Page;
-    await page.evaluate((f) => window.__studio.seek(f), frame);
+    const page = await this.at(frame);
     return page.evaluate(() => window.__studio.census());
   }
 

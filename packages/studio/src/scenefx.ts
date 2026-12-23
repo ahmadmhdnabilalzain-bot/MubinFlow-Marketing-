@@ -18,12 +18,15 @@ export const windowProgress = (f: number, at: number, frames: number)
 export function cameraAt(c: Composition, frame: number): CameraState {
   const states = c.camera.moves.flatMap((m) => {
     const def = moveOf(m.kind);
-    if (!def || frame < m.from || frame > m.to) return [];
+    // A shutter sample belongs to the frame it rounds to (see clipLive).
+    const whole = Math.round(frame);
+    if (!def || whole < m.from || whole > m.to) return [];
     const frames = m.to - m.from + 1;
     const env = { fps: c.canvas.fps, canvas: c.canvas, safe: c.safe,
       frames };
     return [def.at(resolveMoveProps(def, m.props),
-      windowProgress(frame, m.from, frames), env)];
+      windowProgress(Math.min(Math.max(frame, m.from), m.to), m.from,
+        frames), env)];
   });
   return combineStates(states);
 }
@@ -50,7 +53,8 @@ export function joinsAt(c: Composition, frame: number): JoinFrame {
       windowProgress(frame, j.at, j.frames), env);
     add(j.out, r.out);
     add(j.in, r.in);
-    if (r.over && frame >= j.at && frame <= j.at + j.frames - 1) {
+    const whole = Math.round(frame);
+    if (r.over && whole >= j.at && whole <= j.at + j.frames - 1) {
       over.push({ id: j.id, nodes: r.over });
     }
   }
