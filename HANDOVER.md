@@ -22,7 +22,7 @@ first. Nothing else moves but mends already begun; no social work at all.
   Terminal, -b3 Navigate and Autopilot, -f climate, -h ZettaJoule, -h2
   Anduril, General Fusion, Hanwha, -j finance. Checking (they set
   `studied`, 5aj): second-look M2, Vibrant; -2 Hubtown, Rivian, Sea
-  Shepherd; check-3 to -14, sites in docs/briefs/lead-notes.md, 18:35Z.
+  Shepherd; check-3 to -18, sites in docs/briefs/lead-notes.md, 18:35Z.
   -wire binds the study in code. Tool: tools/site-visit.mjs.
 - RunPod credit: he adds it later; do not raise it again.
 - His order after it (5am), each finished before the next: 1) tell him

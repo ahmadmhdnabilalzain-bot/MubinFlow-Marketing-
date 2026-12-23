@@ -396,11 +396,13 @@ two approval lines, lines listed by w-comments and w-positioning.
 
 - The owner allows more sessions; every site has a lane or a checker.
 - Checkers: 3 Lando, Messenger; 4 BBF, Primland, Casa Momo; 5 both
-  Cartier, Lightship; 6 Forge, Pebble, Polestar; 7 the five museums; 8
-  Oryzo, Kriss, ON.energy; 9 food; 10 Siena, Star Atlas, Tracing Art; 11
-  Gucci, Moncler, Dior, Springs (public films only); 12 Animal Futures,
-  Floema, Into the Storm; 13 finance; 14 Seed, Anima, Google Cloud. 7 and
-  8 run in the lead's container, worktrees check7 and check8.
+  Cartier; 6 Forge, Pebble; 7 Monet, ESA, ARTIS; 8 Oryzo, Kriss; 9 Kombu,
+  GOOD Meat; 10 Siena, Star Atlas, Tracing Art; 11 Gucci, Moncler, Dior,
+  Springs (public films only); 12 Animal Futures, Floema, Into the Storm;
+  13 Montfort, Zentry; 14 Seed, Anima, Google Cloud; 15 Lightship,
+  Polestar; 16 KPR, EverSwap; 17 Santioni, Chartogne-Taillet; 18
+  Penderecki, Benno's Light, ON.energy. 7 and 8 run in the lead's
+  container, worktrees check7 and check8.
 - Hold every study's address against org/sector-bar.json when it comes in:
   one was written on a resort's sales site, not on its 3D map.
 - A study claimed as passed is read by the lead. "Not rechecked", "not
