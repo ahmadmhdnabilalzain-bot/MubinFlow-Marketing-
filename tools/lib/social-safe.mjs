@@ -51,7 +51,7 @@ function plain(w, brief, opts) {
   const { film, motion, adScript, script, hook, ...rest } = w;
   const tags = rest.hashtags?.filter((t) => !hardFaults({ caption: {
     en: t } }, brief, opts).length);
-  return { ...rest, seat: 'code', kind: 'post', picture, caption,
+  return { ...rest, seat: 'code', unproven: w, kind: 'post', picture, caption,
     design: { copy },
     ...(tags ? { hashtags: tags } : {}),
     ...(w.campaign ? { campaign: { ...w.campaign, things: [] } } : {}) };

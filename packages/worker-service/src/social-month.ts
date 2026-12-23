@@ -99,7 +99,9 @@ export async function showMonth(c: Ctx) {
   const m = c.rec.making;
   if (!m || m.shownAt || c.rec.pieces.length === 0) return;
   const ready = passed(c);
-  const all = ready.length === c.rec.pieces.length;
+  // a blocked piece is not waited for: the others go to the client
+  const all = ready.length === c.rec.pieces.filter((p) => !p.blocked)
+    .length;
   if (ready.length === 0 || (!all && Date.parse(c.at)
     < Date.parse(showBy(c)))) return;
   for (const p of ready) {

@@ -159,6 +159,10 @@ export function MonthView({ order, month, lang, at, approve, comment,
       <p>{w(lang, "progress", { made: m.made, total: m.total })}</p>
       <p className="app-t-small mt-1">{w(lang, "deadline",
         { by: by(m.deadline) })}</p></Card> : null}
+    {month.pieces.filter((p) => p.blocked).map((p) =>
+      <Card key={p.id} role="status" data-testid="held-piece">
+        <p>{`${dayLabel(lang, p.day)}: ${w(lang, "status.held")}`}</p>
+      </Card>)}
     <MonthPlan month={month} order={order} l={lang} at={at}
       approve={approveScript} edit={editScript} said={said} />
     {shown.length === 0

@@ -146,7 +146,7 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
           month.firstDay, month.mix, { n, comments });
         return whole(c, o, made[0], `p${n + 1}`, people[0]);
       });
-      const why = kindFault(piece);
+      const why = piece.blocked ? '' : kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };
     } catch (e) { return { ok: false, message: String(e.message) }; }
   },

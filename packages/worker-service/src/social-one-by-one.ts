@@ -12,7 +12,8 @@ import type { PieceState, SocialFacts } from "./social-order-types";
 import { settleFirstDay } from "./social-first-day";
 
 const answered = (p: PieceState | undefined) => p === undefined
-  || p.status === "approved" || p.request !== undefined;
+  || p.status === "approved" || p.request !== undefined
+  || p.blocked !== undefined;
 
 async function makeOne(c: Ctx, n: number, f: SocialFacts) {
   const comments = c.rec.pieces.flatMap((p) => p.request ?? []);

@@ -38,8 +38,9 @@ test('a reel that keeps its unfiled figure is held with the reason',
   async () => {
     const { seams, drawn } = rig(reel('Ready in 2 minutes.'));
     const got = await seams.makePlan('c', 'o1', 1, AT);
-    assert.equal(got.ok, false);
-    assert.match(got.message, /held for our team.*figure "2"/);
+    assert.equal(got.ok, true, got.message);
+    assert.match(got.pieces[0].blocked.join(), /figure "2"/);
+    assert.deepEqual(got.pieces[0].caption, {});
     assert.equal(drawn.length, 0);
   });
 

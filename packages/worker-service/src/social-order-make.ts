@@ -11,7 +11,7 @@ import {
 import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
 import {
-  announceScripts, planned, scripted, scriptWindow,
+  announceScripts, planned, scripted, scriptWindow, tellScript,
 } from "./social-script";
 import type { PicturePipe } from "./social-look";
 import type { PieceState, SocialFacts, SocialPiece }
@@ -140,6 +140,23 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
   return { ok: true };
 }
 
+/** A blocked piece is tried again, alone: nothing else is made. */
+async function takeUp(c: Ctx, p: PieceState) {
+  p.checkedAt = c.at;
+  const got = await c.p.retake?.(c.client, c.order, plain(p));
+  if (got) {
+    delete p.blocked;
+    delete p.reasons;
+    Object.assign(p, got, planned(got, c.at, c.at));
+    const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
+    if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
+      status: "released", releasedAt: c.at });
+    if (p.scripting) await tellScript(c, p);
+    else await carry(c, p);
+  }
+  await save(c);
+}
+
 /** A held piece the seat now passes goes to the client. The seat is
  * asked again once a day, never every tick. */
 export async function releaseHeld(c: Ctx) {
@@ -148,6 +165,10 @@ export async function releaseHeld(c: Ctx) {
       && p.check !== "passed" && p.check !== "script";
     if (!held || (p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
+    if (p.blocked) {
+      await takeUp(c, p);
+      continue;
+    }
     const a = await c.p.senior(c.client, c.order, plain(p));
     p.checkedAt = c.at;
     if (!a.ok) p.reasons = a.reasons;

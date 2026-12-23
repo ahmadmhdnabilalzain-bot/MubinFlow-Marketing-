@@ -66,3 +66,28 @@ made p4: waiting, check passed, files p4.mp4 p4.png
   caption: {"en":"Piece D: one team, one place.","ar":"القطعة د: فريق واحد في مكان واحد."}
 delivered: true; package o-reh-en-ar-content.zip, 819819 bytes
 calls (all stand-ins): {"write":1,"picture":4,"design":2,"seat":4,"motion-render":1}
+
+
+One held piece in a three-post order (the second claims a figure
+nothing holds). Every model and picture is a stand-in.
+
+-- month made
+p1: waiting, check passed, files p1.png
+p2: held, check returned, files none, held for our team
+p3: waiting, check passed, files p3.png
+writer calls 1, rounds back 2, pictures 2; team tasks 1 (open)
+messages: buyer-ask, month/late, month/making, month/preview, p2/hold
+
+-- two hours later
+p1: waiting, check passed, files p1.png
+p2: held, check returned, files none, held for our team
+p3: waiting, check passed, files p3.png
+writer calls 1, rounds back 2, pictures 2; team tasks 1 (open)
+messages: buyer-ask, month/late, month/making, month/preview, p2/hold
+
+-- after the fact was filed
+p1: waiting, check passed, files p1.png
+p2: waiting, check passed, files p2.png
+p3: waiting, check passed, files p3.png
+writer calls 1, rounds back 2, pictures 3; team tasks 1 (released)
+messages: buyer-ask, month/late, month/making, month/preview, month/reminder, p2/hold, p2/preview/first

@@ -49,6 +49,10 @@ export type SocialPiece = {
   /** Why it went on although a check or a buyer still said no; the
    * lead's report carries it (4zd). */
   left?: string[];
+  /** Why this one piece waits for our team: its words claim what nothing
+   * on file holds. It has no caption and no file, and the client reads
+   * only that it is still being worked on. */
+  blocked?: string[];
   /** A video only: the writer's script, shown to the client before
    * the video is made (4xa). A static or a carousel has none. */
   script?: Words;
@@ -189,6 +193,10 @@ export interface SocialOrderPorts {
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
   buyerGaps?(client: string, order: string): Promise<string[]>;
+  /** A blocked piece taken up again, alone; nothing while its words
+   * still cannot go. */
+  retake?(client: string, order: string, piece: SocialPiece):
+  Promise<SocialPiece | undefined>;
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):

@@ -5,7 +5,8 @@ import { isFilm } from './social-film.mjs';
 import { monthWriter } from './social-order-next.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
-import { scriptPiece, scriptSeams } from './social-order-script.mjs';
+import { orSetAside, scriptPiece, scriptSeams }
+  from './social-order-script.mjs';
 
 export function makingDoors(k) {
   const {
@@ -36,8 +37,8 @@ export function makingDoors(k) {
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture, dir });
   // one at a time, a video is its script until that is approved (4xa)
-  const next = (c, o, w, id, person) => isFilm(w)
+  const next = (c, o, w, id, person) => orSetAside(dir(c, o), () => (isFilm(w)
     ? scriptPiece(c, o, id, w, keep)
-    : whole(c, o, w, id, person, pictured);
+    : whole(c, o, w, id, person, pictured)));
   return { writeMonth, forPiece, whole, script, next };
 }

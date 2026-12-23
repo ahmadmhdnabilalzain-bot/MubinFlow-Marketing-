@@ -2,6 +2,7 @@
 // client, the files, what was refused and the idea chosen.
 import { commentSorter, resumer } from './social-order-sorted.mjs';
 import { safe } from './social-safe.mjs';
+import { HeldPiece } from './social-held.mjs';
 import fs from 'node:fs';
 import { filesOf } from './social-film.mjs';
 import { arabicPass } from './social-arabic.mjs';
@@ -14,22 +15,45 @@ import { kindsOf, withPiece } from './action-steps.mjs';
 export function keepingDoors(k) {
   const {
     jobsRoot, arabicGate, ideas, sorter, jobOf, door, dir, sidecar, filed,
-    written, briefOf, langsOf, gated, designOf
+    written, briefOf, langsOf, gated, designOf, agents, catalogue
   } = k;
   const arabic = arabicPass(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf }));
   // whatever rewrote it, no piece is kept with a claim nothing proves or a
   // thing the client refused (4zd)
-  const held = async (c, o, id, w) => {
-    const got = safe(w, await briefOf(c, o), { things: things(c, o),
-      passed: refusedIdeas(c, o), langs: await langsOf(c, o) });
-    if (got.way === 'as written') return;
-    filed(c, o, { piece: id, way: got.way, faults: got.faults });
-    if (got.way === 'held') throw new Error(`${id}: the ${w.kind} for ${
-      w.day} is held for our team: ${got.faults.join('; ')}`);
-    const left = [...w.left ?? [], ...got.faults, `gone on: ${got.way}`];
+  const look = async (c, o, w) => safe(w, await briefOf(c, o), {
+    things: things(c, o), passed: refusedIdeas(c, o),
+    langs: await langsOf(c, o) });
+  // nothing to take out would leave the writer's own piece
+  const stuck = (w, got) => got.way === 'held' || w.seat === 'code'
+    || got.way === 'plain from filed facts';
+  // one more round with its writer, for faults it has not been told of
+  const again = async (c, o, w, faults) => {
+    if (faults.every((f) => w.left?.includes(f))) return null;
+    const b = await briefOf(c, o);
+    const got = await gated(c, o, await door('social-repair', 'copywriter',
+      c, o, () => agents.repair(b, w, faults.map((f) => `claim: ${f}`),
+        catalogue)));
+    return (await look(c, o, got)).way === 'as written' ? got : null;
+  };
+  const take = (w, next) => {
     for (const k of Object.keys(w)) delete w[k];
-    Object.assign(w, got.w, { left });
+    Object.assign(w, next);
+  };
+  const held = async (c, o, id, w) => {
+    const got = await look(c, o, w);
+    if (got.way === 'as written' && w.seat !== 'code') return;
+    filed(c, o, { piece: id, way: got.way, faults: got.faults });
+    if (!stuck(w, got)) {
+      return take(w, { ...got.w, left: [...w.left ?? [], ...got.faults,
+        `gone on: ${got.way}`] });
+    }
+    const mended = await again(c, o, w, got.faults);
+    if (mended) return take(w, mended);
+    const words = w.unproven ?? w;
+    throw new HeldPiece(id, { ...words, left: [...w.left ?? [],
+      ...got.faults] }, got.faults.length ? got.faults
+      : (w.left ?? []).filter((x) => !x.startsWith('gone on:')));
   };
   const keep = async (c, o, id, w) => {
     if (id !== 'winners') await held(c, o, id, w);

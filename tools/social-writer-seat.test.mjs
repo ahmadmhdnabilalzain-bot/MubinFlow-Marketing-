@@ -58,8 +58,9 @@ test('a plain post written by code is not drawn', async () => {
     picture: 'Loaves', caption: { en: 'Saves 10 hours.' } };
   const { seams, paid } = rig(post);
   const got = await seams.makeSet('c', 'o1', 1, AT);
-  assert.equal(got.ok, false);
-  assert.match(got.message, /copywriter/);
+  assert.equal(got.ok, true, got.message);
+  assert.match(got.pieces[0].blocked.join(), /figure "10"/);
+  assert.deepEqual(got.pieces[0].files, []);
   assert.deepEqual(paid, []);
 });
 

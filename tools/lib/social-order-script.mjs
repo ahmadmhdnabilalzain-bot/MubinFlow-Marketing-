@@ -17,6 +17,8 @@ import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
 import { fileApproval } from './social-script-approval.mjs';
+import { HeldPiece, heldWords, release, setAside }
+  from './social-held.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
@@ -93,19 +95,29 @@ export async function scriptPiece(c, o, id, w, keep) {
     hook: hookOf(w), files: [], standIn: false, script: scriptOf(w) };
 }
 
-// the month as planned: statics and carousels made whole, a video as
-// its script only
+// one piece of the plan: a video as its script only
+async function planned(k, c, o, w, id, person) {
+  if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
+  await k.keep(c, o, id, w);
+  const r = await k.picture(c, o, id, w, person);
+  await k.samePicture(c, o, id);
+  return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
+}
+
+/** A piece that cannot go on is set aside alone; the rest go on. */
+export async function orSetAside(dir, make) {
+  try { return await make(); } catch (e) {
+    if (!(e instanceof HeldPiece)) throw e;
+    return setAside(dir, e);
+  }
+}
+
+// the month as planned: statics and carousels made whole
 async function month(k, c, o, n, at, firstDay, mix) {
   const { made, people, win } = await k.writeMonth(c, o, n, at, firstDay,
     mix);
-  const pieces = await inParallel(made, PARALLEL, async (w, i) => {
-    const id = `p${i + 1}`;
-    if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
-    await k.keep(c, o, id, w);
-    const r = await k.picture(c, o, id, w, people[i]);
-    await k.samePicture(c, o, id);
-    return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
-  });
+  const pieces = await inParallel(made, PARALLEL, (w, i) => orSetAside(
+    k.dir(c, o), () => planned(k, c, o, w, `p${i + 1}`, people[i])));
   return { pieces, win };
 }
 
@@ -126,6 +138,17 @@ export function scriptSeams(k) {
         const { pieces, win } = await month(k, c, o, n, at, firstDay, mix);
         return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
+    },
+    /** A held piece taken up again, alone: nothing when its words still
+     * claim what nothing on file holds. */
+    async retake(c, o, p) {
+      const dir = k.dir(c, o);
+      const { left: _l, ...w } = heldWords(dir, p.id);
+      const got = await orSetAside(dir, () => k.forPiece(o, p.id,
+        () => planned(k, c, o, { ...w, left: _l }, p.id)));
+      if (got.blocked) return undefined;
+      release(dir, p.id);
+      return got;
     },
     /** One video, from its approved script and no other. */
     makeVideo: (c, o, p, script) => k.forPiece(o, p.id, async () => {
