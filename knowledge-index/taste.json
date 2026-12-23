@@ -2873,6 +2873,35 @@
    [67,2,"Suits and does not suit"]
   ]},
   {"file":
+   "bbf.md",
+   "hash":"1fb5175d14",
+   "tags":[
+   "page","projects","white","film","pictures","colon","card","list"
+  ],"sections":[
+   [1,1,"BBF"],
+   [16,2,"1. Page list"],
+   [25,2,"2. Arrival"],
+   [34,2,"3. Shot list"],
+   [54,2,"4. Models and scenes"],
+   [59,2,"5. Materials, light, effects"],
+   [66,2,"6. Colour and theme"],
+   [72,2,"7. Type"],
+   [80,2,"8. Layout"],
+   [87,2,"9. Menu and moving about"],
+   [97,2,"10. Page changes"],
+   [105,2,"11. Buttons, links, cursor"],
+   [117,2,"12. Play"],
+   [124,2,"13. Pictures and film"],
+   [131,2,"14. Sound"],
+   [136,2,"15. Words"],
+   [143,2,"16. How it sells"],
+   [154,2,"17. Phone"],
+   [163,2,"18. Speed"],
+   [169,2,"19. The owner's words"],
+   [179,2,"20. Why it feels expensive"],
+   [190,2,"21. For our agents"]
+  ]},
+  {"file":
    "breakpoint-club.md",
    "hash":"19f79f255e",
    "tags":[
@@ -3178,6 +3207,35 @@
    [64,2,"Suits and does not suit"]
   ]},
   {"file":
+   "hubtown.md",
+   "hash":"9c08304560",
+   "tags":[
+   "projects","page","cube","panel","light","list","chapters","button"
+  ],"sections":[
+   [1,1,"Hubtown"],
+   [19,2,"1. Page list"],
+   [32,2,"2. Arrival"],
+   [46,2,"3. Shot list"],
+   [77,2,"4. Models and scenes"],
+   [87,2,"5. Materials, light, effects"],
+   [99,2,"6. Colour and theme"],
+   [107,2,"7. Type"],
+   [119,2,"8. Layout"],
+   [126,2,"9. Menu and moving about"],
+   [139,2,"10. Page changes"],
+   [147,2,"11. Buttons, links, cursor"],
+   [160,2,"12. Play"],
+   [169,2,"13. Pictures and film"],
+   [175,2,"14. Sound"],
+   [186,2,"15. Words"],
+   [194,2,"16. How it sells"],
+   [206,2,"17. Phone"],
+   [219,2,"18. Speed"],
+   [226,2,"19. The owner's words"],
+   [237,2,"20. Why it feels expensive"],
+   [249,2,"21. For our agents"]
+  ]},
+  {"file":
    "igloo-inc.md",
    "hash":"f25ffdefbf",
    "tags":[
@@ -3208,17 +3266,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"491787704b",
+   "hash":"0240e345a3",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [76,2,"Ten patterns that separate the top from the average"],
-   [128,2,"Gulf and Arabic pieces"],
-   [183,2,"Gulf government services"],
-   [216,2,"Not studied"],
-   [265,2,"Choosing"]
+   [78,2,"Ten patterns that separate the top from the average"],
+   [130,2,"Gulf and Arabic pieces"],
+   [185,2,"Gulf government services"],
+   [218,2,"Not studied"],
+   [267,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
