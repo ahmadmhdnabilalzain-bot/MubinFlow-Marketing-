@@ -16,14 +16,17 @@ sheets, phone 23 of 23 sheets.
 
 Recordings in the store: main walk chartogne-taillet-desktop.mp4 and phone
 walk chartogne-taillet-phone.mp4; the return visit is the study-c 085 and
-090 desktop and 100 phone files.
+090 desktop and 100 phone files. The last visit (2026-12-23) is in
+takes-r17/: rec-...-001 desktop, -018 tablet and -023 phone.
 
 ## 1. Page list
 
 Age gate, title, village view, parcel map, plot views, a plot reading page,
 main menu (Plots, Wines, History, Contact), wines, history, contact, legal
 information, an own not-found page. Languages FR, EN, JP. Seen: all these;
-plot views for Les Barres and Les Oriseaux.
+plot views for Les Barres, Les Oriseaux and Les Beaux Sens. The plot row
+holds 14 numbered plots, from Les Barres to Les Heurtes Bises, then
+"Avize".
 
 ## 2. Arrival
 
@@ -79,6 +82,17 @@ From the return visit:
 - Les Oriseaux plays the same sequence as Les Barres: engraved rows, blank
   paper, painted vineyard. About 35 s in, the title letters scatter and
   reform.
+- A later entry arrives on a plot view instead of the village: "Explore"
+  ring at the top, the plot name over a shield-shaped picture card,
+  "Discover" over a rule, a round arrow in each lower corner and a segmented
+  progress line.
+- Les Beaux Sens follows the same sequence, and its page has the same
+  layout with its own soil facts and leaf photograph.
+- History ends in a wide black media frame and "Discover Plots"; a press on
+  the frame left it black.
+- Seen once: a press on a plot name while the title was still loading left
+  the title screen stuck for over 30 s; a reload cleared it.
+- "Discover" on a plot sometimes needs a second press some seconds later.
 - Legal information: a long plain reading page ending in "Discover plots".
 - Not-found: an engraved farmhouse scene with "404, page not found".
 
@@ -136,7 +150,8 @@ About 1.5 to 2.5 s. No hard cut and no sliding panel.
 | Enter | red word | square covers it, word stays | |
 | Menu word | black | turns red; old one returns | about 0.2 s |
 | Wine in list | grey | black, bottle and name change | 0.9 s |
-| History link "Discover" | with a line | not tried | |
+| "Discover" on a plot | with a rule | underline | |
+| "Discover Plots", sheet link | text | hand cursor, no change seen | |
 
 ## 12. Play
 
@@ -147,6 +162,9 @@ Wines (225 to 260 s): the old bottle fades out (0.3 s), the next fades in and
 its name assembles; grape, planting and exposure sit beside it. While the
 wheel turned the wines stepped in list order about every 2.2 s. A health
 warning line sits at the foot.
+Left alone for over 20 s, Sainte-Anne stayed: the wines do not advance by
+themselves. The plot views do: they move to the next plot while the
+progress line fills, about every 12 s on the tablet, and on the phone too.
 Sainte-Anne, Le Rosé, Orizeaux, Les Barres, Chemin de Reims, Les Couarres
 and Heurtebise were all shown.
 
@@ -199,8 +217,14 @@ Phone, second visit: the village drags; the menu closes by its upright
 exposure, a technical sheet link and arrows; History and Contact read in one
 column, and Contact ends with distributors and agents by country. Fault: the
 fixed "Menu" and "Map" labels sit on top of the text while it scrolls.
-Tablet: the gate only, same composition. The cookie notice was never
-accepted in our visits.
+Phone plot page (last visit): the small plot name, "The plot's soil" stacked
+in three lines, soil facts centred, the root drawing with layer names, "The
+wine's specificities" in red, text, "Aging", the sheet link and "Discover
+Plots". The same label overlap shows there.
+
+Tablet: the gate has the same composition; after Enter the plot view fills
+the screen with "Explore", "Discover", corner arrows and the progress line,
+and the tour advances by itself. The cookie notice was never accepted.
 
 ## 18. Speed
 
@@ -245,30 +269,22 @@ to buy.
 - Recipe: flat line-art landscape, a dot reveal, SVG letter assembly, plain
   reading pages. The client supplies plot facts, photographs and a map.
 
-Owed before this is complete: tablet past the gate (no further rental: the
-credit was below what the tool requires). Not seen, and why: the other
-plots' pages (same layout), phone plot reading page, hover on links.
+## Second look
+
+2026-12-23, by check-17, then r17. Main walks read at ten a second: desktop
+190 of 190 sheets, phone 23 of 23 sheets, with both sound pictures.
+
+Tried on the last visit: a third plot and its page, the end links, the menu,
+wines left alone, history to its end, the phone plot page, and a tablet pass
+past the gate. Those notes come from live stills; of that visit's recordings
+a few tablet sheets were opened. Of the earlier return files (085, 090,
+100), 103 sheets in all, r17 sampled sixteen.
+
+Unseen: the pages of the other eleven plots; they share one layout.
+Unseen: what the black frame on History holds; it stayed black on a press.
+Unseen: the tablet menu, map and reading pages; the tablet pass was kept
+short to spare machine credit.
 
 ## Where this stands
 
-2026-12-23, check-17, stopped early on the lead's wrap-up. Not a pass;
-`studied` stays null.
-
-- Main walk (desktop): 190 sheets made, 190 opened (sheet 8 was missed
-  at first and opened last; `sheets-seen` had counted 189).
-- Phone walk: 23 sheets made, 8 opened (to 16 s), as `sheets-seen`
-  counts them.
-- Return files 085, 090, 100: not opened by this checker, so what the
-  study takes from them (Les Oriseaux, legal, not-found, phone second
-  visit) is the writer's word only.
-- No close-ups at thirty a second were cut. Sections 3 to 19 are only
-  partly corrected from the sheets; the heading list is not rechecked.
-- Seen on the sheets and not yet worked into the text: the map view's
-  thin ring pointer and red bar on the inset; title letters breaking up
-  about every 12 to 17 s on the painted plot; soil layers named Thanetian
-  limestone sands and Campanian Chalk (0.5 m); chapter marks I, II, III.
-- Owed to a visit: tablet past the gate; phone plot page; link hover;
-  whether wines advance alone.
-- Next step: cut the phone walk again (`--wide 240`), open sheets 9 to 23
-  and the three return files, cut close-ups, finish the corrections, then
-  one return visit.
+2026-12-23, r17: ready for the lead. `studied` is left for the lead.

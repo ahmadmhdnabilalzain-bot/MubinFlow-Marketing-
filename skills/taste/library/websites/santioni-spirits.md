@@ -12,7 +12,8 @@ or a return file (070, 073, 078) is named.
 
 Recordings in the store: santioni-spirits-desktop.mp4 (main walk),
 santioni-spirits-phone.mp4 (phone walk), and the study-c 070, 073 and 078
-desktop files (return visit).
+desktop files (return visit). The last visit (2026-12-23) is in takes-r17/:
+rec-...-032 and -072 desktop, -059 tablet and -064 phone.
 
 ## 1. Page list
 
@@ -24,8 +25,11 @@ the bottle screen, a stockists line, the footer. Nothing else was found.
   stays a plain arrow over the flourish on three recordings, and nothing
   changes: it reads as decoration, not a third page.
 - Footer: Instagram, an email address, two maker credits, Legal.
-- Legal: pressing it (078, 1:37) gives one white frame, then the footer
-  again. It looks like a new tab; the page itself was not seen.
+- Legal: pressing it (078, and again on the last visit) leaves the same
+  window on the footer, so it opens elsewhere. Typing /legal shows the age
+  gate and then the story.
+- An unknown address also shows the gate and the story; there is no own
+  not-found page.
 - No shop, list, item, about or contact page.
 
 ## 2. Arrival
@@ -41,6 +45,8 @@ the bottle screen, a stockists line, the footer. Nothing else was found.
    6 s on the phone), a white liquid rises from below, the menu box wipes in.
 5. A cookie notice (Accept, Decline) comes up bottom right a few seconds
    after the gate on a first visit (070, 7 s).
+6. NO gives a charcoal screen with "Access denied" and one small line: a
+   visitor needs to be of legal age. There is no way back on that screen.
 
 About 7 s to the gate; about 4 s more (desktop) or 13 s (phone) from YES to
 a finished first screen.
@@ -161,6 +167,7 @@ wipe. The flood follows the scroll and reverses with it.
 | Hold & pour | off corner | flies to pointer, oval in motion | 1.0 s |
 | Prompt leaving | disc | shrinks to a dot | 0.3 s |
 | Flavour arrow | white disc | replaces the pointer at the side | |
+| Flavour side name | small capitals | pale disc; press changes it | |
 | Sound bars | moving bars | sink into four dots | 1.4 s |
 | Menu words | one bold | pressed word becomes the bold one | |
 | Flourish | red script | no change, arrow cursor | |
@@ -169,14 +176,17 @@ wipe. The flood follows the scroll and reverses with it.
 ## 12. Play
 
 - Scroll, both directions.
-- "Hold" prompts at the hand ("Hold & move"), the pour ("Hold & pour"), the
-  eyes and the fall ("Hold"). What holding changes was not seen apart from
-  what scrolling does.
-- Bottle screen: the pointer straightens and tilts the bottle. At 316 s the
-  side arrow sent the flavour name out to the right in breaking strokes
-  (0.55 s) while a yellow layer rose in the bottle (0.65 s); about 1 s later
-  it reversed and the same name drew back. No recording shows the flavour
-  changing for good.
+- "Hold" prompts, pressed on the last visit:
+  - Hand, "Hold & move": dragging moves the hand and opens a red-lined slit
+    in the wall, shown in the inset panel too.
+  - "Hold & pour": the disc shrinks to a dot, the bottle tips level and a
+    blue stream runs into the glass. Release stops it and tips it back.
+  - Fall, "Hold": blue drops burst around the figure; they clear after
+    release.
+- Bottle screen: the pointer straightens and tilts the bottle. A press on a
+  side name, or a drag of the bottle, changes the flavour and it stays:
+  N.01 mint (green), N.02 orange (blue), N.03 marshmallow coffee (yellow).
+  The big name draws out and the next draws in.
 
 ## 13. Pictures and film
 
@@ -223,15 +233,22 @@ all three. Held screens stay alive on very little: the round doorway
 the label "Notturno N.02, 13% ABV, 700 ml", the flavour name behind the
 bottle, then a white strip with the two names and the flourish.
 Problem seen: caption boxes pass under the fixed name and menu box and are
-half hidden (52 to 65 s, near 93 s and at 145 s). A tablet showed the gate
-only. The phone walk pressed no arrow, no menu word and no sound switch, and
-did not reach the footer.
+half hidden (52 to 65 s, near 93 s and at 145 s). On the last visit the
+sound bars sank into four dots on a press, COLLECTION in the menu box went
+to the bottle screen, the two round arrows stepped through all three
+flavours, and the footer matched the desktop one (Instagram, email, maker
+credits, Legal) in a single column.
+
+Tablet (1024 by 1366): the same gate; after YES the same story with a
+slightly smaller name top left, the menu box with its flourish, and panels
+filling most of the width, through to the slogan card and glass.
 
 ## 18. Speed
 
-The first visit's notes record 60 frames a second on desktop and phone; a
-recording cannot show that by itself. The loader runs about 7 s before the
-gate. Page weight after the gate was not measured.
+The first visit's notes record 60 frames a second on desktop and phone. The
+loader runs about 7 s before the gate. Read at the gate on the last visit:
+about 8 MB in 77 requests (fetched data 7.2 MB, script 0.6 MB, fonts
+0.1 MB), 60 frames a second, no model or texture files listed.
 
 ## 19. The owner's words
 
@@ -267,32 +284,24 @@ header that covers captions, and a first-time gate of about 7 s.
 
 ## Second look
 
-2026-12-23, by check-17. Opened every sheet of the main walk (175) and the
-phone walk (78) at ten a second, the three return files at one a second,
-and close-ups at thirty. The checker had printed this study once before
-writing its own notes.
+2026-12-23, by check-17, then r17. Main walks read at ten a second: desktop
+175 of 175 sheets, phone 78 of 78 sheets, with both sound pictures. The
+return files 070, 073 and 078 were read by check-17 at one a second.
 
-Corrected: the middle "menu item" (decoration), Legal, arrival times, type
-sizes, colour values, robe and eye timings, sound (switch time, when it
-plays), strength shown, the order after the story, the phone header fault.
-Added: cookie notice, menu replay and rewind, verse card, flavour names.
+Corrected from the sheets: the middle "menu item" (decoration), arrival
+times, type sizes, colour values, robe and eye timings, sound, the order
+after the story, the phone header fault.
 
-Still owed to a visit: tablet past the gate; the Legal page; the NO button
-at the gate (an earlier version quoted its message; no recording or kept
-frame shows it); what each "hold" changes; whether a flavour can be chosen,
-on desktop and phone; the phone's arrows, menu, sound switch and footer; an
-unknown address.
+Tried on the last visit: NO at the gate, an unknown address, /legal, the
+Legal link, the hand, pour and fall holds, a flavour by side name, drag and
+phone arrows, the phone sound switch and menu, the footer, a tablet pass and
+the page figures. Those notes come from live stills; of that visit's
+recordings the sheets around the pour and fall holds were opened.
+
+Unseen: the Legal page's own text; it opens outside the recorded window.
+Unseen: the eyes "Hold", and any hold on the phone or tablet; the visit was
+kept short to spare machine credit.
 
 ## Where this stands
 
-2026-12-23, check-17, stopped on the lead's wrap-up. Not a pass; `studied`
-stays null.
-
-- Main walk (desktop): 175 sheets made, 175 opened.
-- Phone walk: 78 sheets made, 78 opened.
-- Both counts confirmed by `sheets-seen`; the desktop sound picture was
-  not opened (sound was measured instead).
-- Open: everything listed under "Still owed to a visit" above. No return
-  visit was made.
-- Next step: one visit for those points (machine credit needed), then
-  update the text and run the pass check.
+2026-12-23, r17: ready for the lead. `studied` is left for the lead.
