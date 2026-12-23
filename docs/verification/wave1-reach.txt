@@ -123,3 +123,8 @@ request (mutateOperations, partialFailure, validateOnly), the eight
 operation kinds, the response (mutateOperationResponses), the campaign
 and budget fields used, and the campaign statuses. No call was made to
 Google, so its error bodies and refusals are not proven here.
+
+After the base branch was merged in (2026-12-23): worker-service 1,013
+passed, host-prod 637, connect-google 146, web 1,439 of 1,445; the six
+others give the same result on the base branch alone. Browser proofs of
+the Google Ads screens and the ad's words pass in that run.
