@@ -1,0 +1,9 @@
+shown 48 frames, sites A B C D; ours is B, before this 0 comparisons
+weaker than every reference: {"ok":false,"code":"failed","told":true,"message":"bar-compare: the site is weaker than every reference (film-producer: nothing moves as the page scrolls); it goes back to the seats named"}
+approve refused: [
+  'sector bar: version 1 is weaker than every reference: nothing moves as the page scrolls'
+]
+shown 48 frames, sites A B C D; ours is B, before this 1 comparisons
+rebuilt, compared again: {"ok":true}
+approve problems: []
+frames per site: 6
