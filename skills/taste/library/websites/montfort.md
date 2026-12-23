@@ -1,6 +1,6 @@
 # Montfort
 
-- Link: the group's own site (address to be confirmed on the next visit)
+- Link: https://mont-fort.com/ (from the footer mail addresses and page title)
 - Kind: company site of a commodity trading and asset investment group
 - Business and audience: trading, shipping and investment divisions; counter-
   parties, banks, partners and recruits

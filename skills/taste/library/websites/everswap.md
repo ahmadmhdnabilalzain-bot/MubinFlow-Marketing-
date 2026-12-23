@@ -1,6 +1,6 @@
 # EverSwap
 
-- Link: the protocol's site (address to be confirmed on the next visit)
+- Link: https://everswap.com/ (title and description match what was filmed)
 - Kind: landing page of a decentralised finance protocol
 - Business and audience: swapping, lending and borrowing from single-sided
   pools; liquidity providers, traders and borrowers
@@ -101,7 +101,7 @@ violet, day again, dark green. No light and dark switch.
   body and buttons.
 - At 1920 wide (scaled estimates): the name about 90 px cap height and a
   third of the width; chapter words 50 to 60 px; body 14 to 16 px; small
-  overline 12 px.
+  overline 12 px. [judgment]
 - Letters appear one at a time out of order, about 1 s for a word.
 
 ## 8. Layout

@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2771,
+   "bytes": 14773590
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 242,
-   "bytes": 1319953
+   "files": 244,
+   "bytes": 1324274
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 94,
+   "bytes": 300494
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 405646
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238901
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137256
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238901
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 137256
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
+     "08ab14362273dca2",
      "taste",
-     5878
+     6010
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "finance-commodities-web3.md": [
+       "Finance, commodities and Web3: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "f17f3e4f33c120ef",
+       "review-bar",
+       4101
+      ],
+      "index.md": [
+       "Sector floors for websites",
+       "The least a client's website must do in its sec...",
+       "4a8724b3ff476126",
+       "review-bar",
+       220
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42447,6 +42463,13 @@
        "taste",
        2634
       ],
+      "everswap.md": [
+       "EverSwap",
+       "pools; liquidity providers, traders and borrowers",
+       "5dbccfa1d0ff1eae",
+       "studies",
+       8141
+      ],
       "factura.md": [
        "Factura",
        "invoices; finance teams at mid-sized firms",
@@ -42548,9 +42571,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
-       "taste",
-       14766
+       "31d65ba1a1a88c08",
+       "studies",
+       14991
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42565,6 +42588,13 @@
        "92a50f0069b42291",
        "taste",
        3065
+      ],
+      "kpr.md": [
+       "KPR",
+       "fiction; collectors, fans, partners and recruits",
+       "2de3524476810b3a",
+       "studies",
+       9859
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42607,6 +42637,13 @@
        "a627096600cdd6af",
        "taste",
        3033
+      ],
+      "montfort.md": [
+       "Montfort",
+       "parties, banks, partners and recruits",
+       "1efced3c830e839e",
+       "studies",
+       13723
       ],
       "motive-one.md": [
        "Motive",
@@ -42754,6 +42791,13 @@
        "ddb08471b558500c",
        "taste",
        3036
+      ],
+      "zentry.md": [
+       "Zentry",
+       "token holders, investors and partners",
+       "16643b6b31d512e0",
+       "studies",
+       10209
       ]
      }
     },
