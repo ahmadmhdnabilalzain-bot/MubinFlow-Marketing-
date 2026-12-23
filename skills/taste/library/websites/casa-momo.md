@@ -6,7 +6,7 @@
 - Business and audience: boutique apartments; travellers who book direct
 - Source: the owner's reference list (rule 5af). Lucas Roßmann,
   Developer Award listing found by search; the footer credit reads
-  "Made with love by Navarre"
+  "Made with love by Nexene"
 - Seen: 23 December 2026, live, on an RTX 4090; desktop 1920 x 1080 page
   drawn at 2560 x 1440 and recorded at 60 frames a second; phone 390 x
   844; tablet 768 x 1024 (one picture). Sizes are page pixels at 1920 wide
@@ -15,10 +15,11 @@
 
 ## 1. Page list
 
-Home (holds the list of nine apartments); one apartment page (Urban N°1);
-about; contact; a written not-found page. All visited. Imprint, terms and
-privacy are linked and were not opened. "Book now" and "check
-availability" lead to booking and were not followed.
+Home (holds the list of nine apartments); two apartment pages (Urban N°1
+and Boutique N°3); about; contact; a written not-found page; imprint,
+terms and privacy (long plain text on the dark ground). All visited.
+"Book now" and "check availability" lead to booking and were not
+followed.
 
 ## 2. Arrival
 
@@ -118,8 +119,9 @@ Book Now) rise one after another from below a line; all settled about
 Between pages there is a plain dark ground with no header for about 1 s
 (longer for the apartment page, about 1.5 s), then the heading and the
 text rise line by line over 0.4 to 0.6 s and the header fades in last
-(about 0.4 s). No shared element carries across. A card click was tried
-near the middle of the grid and did not navigate.
+(about 0.4 s). No shared element carries across. From a card (seen on
+the return visit) the grid dims, the dark ground arrives and the name
+rises, about 1 s in all.
 
 ## 11. Buttons, links, cursor
 
@@ -133,7 +135,7 @@ near the middle of the grid and did not navigate.
 | | | follows the pointer | |
 | Text link | plain words | line draws left to right | page or |
 | | | (0.4 s), and stays | mail |
-| Header link | small, soft box | not tried | page |
+| Header link | small, soft box | a soft disc | page |
 
 The pointer is a small pale dot on pages with a custom cursor; the chip
 grows from the dot in about 0.2 s and shrinks back to it on leaving.
@@ -181,7 +183,8 @@ sentence with email and phone inside it.
 - Faults seen: card text slides under the fixed wordmark as one scrolls,
   so words overlap; the host's text leaves a blank dark screen for about
   2 s with only its button before it rises again.
-- Tablet 768 x 1024: first screen only was taken.
+- Tablet 768 x 1024: header is the name and "Menu"; the interior photo
+  with its two tags, then "Apartments" with one card across.
 
 ## 18. Speed
 
@@ -227,15 +230,28 @@ wide-angle pictures, star icons and many buttons.
 ## Second look
 
 23 December 2026. All sheets opened: main walk 161 of 161, phone walk 22
-of 22.
+of 22; one return visit.
 
 | Point | Corrected or added |
 |---|---|
-| 2 | arrival counted on desktop and phone |
-| 3 | hero shots, object scene, cream chapter, footer loop |
-| 9, 10, 11 | phone menu, page changes, button hovers measured |
-| 12, 16, 17 | apartment page, sizes and guests, phone faults |
+| source | footer credit is Nexene |
+| 1 | two apartment pages; imprint, terms, privacy opened |
+| 2, 3 | arrival counted; hero shots, object scene, footer loop |
+| 9, 10, 11 | phone menu, page changes, hovers measured |
+| 12, 16, 17 | apartment page, sizes, phone faults, tablet |
 
-Unseen, awaiting a return visit: imprint, terms, privacy, the change
-from a card to its apartment page, header link hover, the tablet beyond
-the first screen. Not marked yet.
+Unseen: the booking step (not followed by rule).
+
+## Where this stands
+
+Sheets: main walk 161 of 161, phone walk 22 of 22; return take seen at
+one picture a second.
+
+Open (tools/site-study-pass.mjs): download size not measured. Desktop
+frame rate is not stated either. Card to page and header hover were seen
+once, at one picture a second.
+
+Next: one short visit for weight and frame rate, then pass and mark.
+
+The sheets-seen tool could not run (session record too large); counts
+are the checker's own. `studied` stays null.

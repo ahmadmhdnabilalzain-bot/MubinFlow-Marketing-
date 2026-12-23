@@ -1,207 +1,244 @@
-# Explore Primland (Primland Residences)
+# Explore Primland
 
-- Link: https://ownprimland.com/
-- Kind: sales site of a mountain resort community: photography, a
-  dawn opening and a terrain map one can fly into and click
+- Link: https://explore.ownprimland.com/
+- Kind: one full-screen 3D terrain of a mountain resort that the visitor
+  moves over, with homes to open and an inquiry form
 - Business and audience: homes and homesites on a resort estate; wealthy
   second-home buyers
-- Source: the owner's reference list (rule 5af); no studio is named in
-  our bar file, the footer credits a maker and the sales agent
-- Seen: 23 December 2026, live, on an RTX 4090; desktop 1920 x 1080 page
-  drawn at 2560 x 1440 and recorded at 60 frames a second; phone 390 x
-  844; tablet 768 x 1024 (one picture). Sizes are page pixels at 1920 wide
-- Store: kept primland (primland-desktop.mp4, primland-phone.mp4,
-  primland-frames.tar). Times "t" are on the desktop recording's clock
+- Source: the owner's reference list (rule 5af). Studio named in our bar
+  file: Outpost
+- Seen: 23 December 2026, live, on an RTX 4090: desktop 1920 x 1080 page
+  recorded at 2560 x 1440 and 60 frames a second; phone 390 x 844; tablet
+  768 x 1024 (first screen). Times "t" are on the desktop film's clock
+- Store: kept explore-primland (explore-desktop, explore-phone,
+  tablet-explore); five short earlier takes under kept primland
+- A separate sales site, ownprimland.com, was studied first by mistake;
+  it is a scrolling page with a top-down map and is not this reference
+- Capture note: the main desktop film shows a hard-edged pale band across
+  the middle of the map. An earlier take has none, so it is our
+  recorder's fault; colours here come from the earlier take and stills
 
 ## 1. Page list
 
-Home; about; experiences; news and press ("journal"); gallery (with a
-filter); auberge residences; the estates; availability (list of homes);
-inquire. All visited. A typed address with no page, and /availability
-typed directly, gave an empty cream page: the not-found page is blank.
-Menu links for outdoor, wellbeing, culinary and golf (under experiences),
-disclaimer, privacy and the outside booking link were not opened.
+One page with states, no scrolling page behind it: loader; welcome over
+the clouds; onboarding; the whole-estate map; place panels (lodge, courts
+and others); a close level for the Auberge Residences with a panel for
+each house; a list of places; the inquiry form. "Terms & Conditions" is
+linked in the list and was not opened. No not-found page was tried.
 
 ## 2. Arrival
 
-- t 1.5 to 3: forest-green cover with the small logo, fading out.
-- t 3: night sky with the Milky Way over a black ridge. A thin vertical
-  line pulses at the foot.
-- t 4 to 7: "On top of the mountain / beneath the stars" sharpens out of
-  blur, word by word; the second line has one word in italic.
-- t 6.5 to 11.5: the same view turns to dawn and then full morning, a
-  true time-lapse of one place. The first words blur away.
-- t 11.5 to 14: "A mountain home for all seasons", then "scroll to
-  explore". About 12 s from cover to rest. A cookie card sits low left.
+- Desktop: forest green, a small leaf with a thin circle and an orbiting
+  dot (about 4 s), then the terrain fades in under cloud banks (t 6.4 to
+  7.1). "In the heart of / the Blue Ridge Mountains" rises letter by
+  letter, line by line (7.2 to 9.1), then "Explore the map" and, at the
+  foot, "Start without audio". About 7 s to act.
+- A green square turned behind the leaf for about 2 s once (a fault or a
+  capture fault).
+- Phone: the loader ran about 14 s before the map showed.
+- A small cookie card sits low left with an opt-out link.
+- Explore: the words fade (1 s), the clouds part, and cards "Drag to
+  move" and "Scroll to zoom" (phone: "Swipe to move", "Pinch to zoom")
+  alternate about every 4 s, each with a hand tracing the gesture, until
+  the visitor acts.
 
 ## 3. Shot list
 
-A scrolling page with one pinned map. Chapters, down:
+The camera is driven by the visitor, not by scroll.
 
-1. Hero: the fixed ridge view; only light and words change.
-2. Cream sheet slides over: one large centred sentence; then photograph
-   and text pairs, set asymmetrically, with a pale leaf watermark.
-3. Full-width aerial film of autumn forest, slowly moving.
-4. "Spectacular elevated living": two offer cards, one pale green
-   (residences), one sand (estates), each with a photograph and a link.
-5. Map, pinned (t 92 to 123, about five pushes of 600 px):
-   - first frame: high straight-down view of river bends and forest, two
-     cloud banks at top and foot, a two-line title at left;
-   - pushes 1 and 2: the clouds thin and drift off, the title leaves;
-   - pushes 3 to 5: the camera sinks toward the golf and lodge, light
-     brightens from dull olive to sunny green;
-   - last frame: the resort core with four or five white pins, a place
-     list top left, a card for the lodge low right.
-   It eases and settles within about 1 s of the hand stopping.
-6. Quotation on a floral sheet, a sideways photo strip of activities,
-   a green "own your piece" block, four link cards, the footer.
+1. Welcome: high view under slow clouds; nothing else moves.
+2. Whole estate: tilted view from high up; drag pans with inertia, wheel
+   zooms. Cloud shadows drift over the land.
+3. Flight to a place: on a pin or a list choice the camera eases to it in
+   0.5 to 1 s while the panel slides in; closing flies back.
+4. Close level (Auberge Residences): a green cover with the leaf loader
+   (1 to 2 s), wiped aside onto modelled houses among single trees, seen
+   at a slant; drag and zoom as before.
+5. Back to the estate: green wipe and parting clouds, about 3 s.
 
 ## 4. Models and scenes
 
-A terrain of the estate: thousands of individual tree crowns, roads,
-fairways with mown edges, ponds, roofs, a river in a gorge, all casting
-one low-sun shadow. It reads as a rendered 3D model looked at from
-straight above; no tilt or turn was possible, and whether it is drawn
-live or from rendered layers could not be told. Clouds are soft flat
-banks with their own drift.
+- Terrain with relief from one height model (elevation.glb, 531 KB),
+  a river gorge, golf fairways and roads, thousands of tree crowns.
+- Small house and lodge blocks at the estate level; detailed houses with
+  roofs, windows, decks and cars at the close level.
+- Tree and shrub textures for five species; bird models that fly; layers
+  of soft cloud.
 
 ## 5. Materials, light, effects
 
-- One low warm sun on the map; shadows to one side give the relief.
-- Clouds: opaque white to nothing, soft edged; they hide, then reveal.
-- Homesites: plot lines drawn on the ground with a pale lit fill.
-- Words: blur-to-sharp on the hero. Parallax on photograph pairs.
-- No particles, glass or glow seen.
+- One warm low sun; long soft shadows give the relief; the river is dark
+  blue-green.
+- Clouds: soft white sprites that hide the edges and part on entry.
+- Gentle tree sway and moving cloud shadows at the close level.
+- A round button low right (a sun) is offered as a light switch; its
+  effect could not be seen on the film.
 
 ## 6. Colour and theme
 
-Cream #fefae5 page, forest green #44694a for blocks, menu and covers,
-pale green and sand panels for the two offers, burnt-orange small labels.
-The pictures bring autumn orange and ridge blue. One light theme; the
-hero alone runs from night to day.
+Forest greens and olive on the land; cream (about #fefae5) panels and
+bars; forest green (about #466a4b) loader, wipes and panel title bars;
+small orange labels; white type over the map. One theme.
 
 ## 7. Type
 
-A classic serif for headlines, sentence or title case, one word in
-italic for emphasis; a geometric sans in capitals, widely spaced, for
-labels, menu and buttons. Hero about 50 px on two lines; section titles
-about 34 to 40 px; body serif about 16 to 20 px, lines of 45 to 60
-characters; labels about 12 to 13 px.
+A geometric sans in spaced capitals for the welcome headline (about 40 px
+on two lines) and labels; a light serif for panel titles (about 24 px),
+list items and body (about 14 to 16 px).
 
 ## 8. Layout
 
-Header: menu left, logo centre, "availability" and "inquire" right; clear
-over the hero, a white bar once scrolled. Side margins about 20 px for
-full pictures; text columns centred or set off-centre with much air.
-Offers are a picture two-thirds wide beside a coloured text panel.
+The map fills the screen. Fixed: a sound mark top left, logo top centre,
+"inquire" top right, a compass low left, the place bar with a home button
+low centre, the light button low right. Panels take about 31 % of the
+width at the right; on the phone they take the screen.
 
 ## 9. Menu and moving about
 
-- Opening: a full green sheet drops in under 0.6 s: four columns of
-  links by group, address with a map button, phone and email with copy
-  buttons, one large photograph low right.
-- "Menu" turns to a cross. The footer repeats the same columns.
-- Map: "skip" button low left to leave the pinned part.
+- No menu in the usual sense. The place bar ("Explore Primland") opens a
+  list: The Lodge, Auberge Residences, Pool & Fitness, Stables Saloon,
+  Terms. A dot appears before the item under the pointer.
+- The bar then shows the chosen place; the home button returns.
+- Phone: the list rises as a cream sheet in about 0.8 s, names fading in
+  from the bottom up, with a green close bar.
 
 ## 10. Page changes
 
-Cream while the page loads, a flat green cover, then the new page fades
-up through the green in about 0.8 s (t 361 to 362). The cover held under
-0.6 s; the cream wait before it was about 2 s on this visit.
+- Between levels: a green sheet wipes over with the leaf loader and wipes
+  away (desktop 1 to 2 s; phone about 10 s).
+- Phone, once: after choosing Stables Saloon the screen stayed flat
+  orange for 13 s with only the header and bar, until the form was
+  opened. A fault on our emulated phone; report it as seen once.
+- After a panel closes on desktop, a cream strip stood at the foot for a
+  few seconds while the map resized.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | After press |
 |---|---|---|---|
-| Header link | small capitals | underline | page |
-| Text link | capitals, thin rule | not measured | page |
-| Map pin | white dot, ring | name chip | side panel |
-| Place list | dim names | dot, full white | camera moves there |
-| Filled button | green block | not tried | not pressed |
-
-System cursor: arrow and hand.
+| Explore the map | cream block | label rolls, 0.2 s | map opens |
+| Pin | white dot in ring | name chip, 0.2 s | panel, flight |
+| House | dot | chip with number | house panel |
+| Place bar | cream bar | not timed | list |
+| Gallery expand | round icon | not tried | full view, 0.4 s |
+| Close cross | on green bar | hand | slides out, 0.5 s |
 
 ## 12. Play
 
-- Pins: a panel about 27 % wide slides in at the right: photograph, name,
-  three lines, distance and minutes from each kind of home, and "in the
-  area" links.
-- Place list: moves the view to the lodge, the estates or the
-  residences; the estates view lights the plots.
-- Dragging the map moved nothing. Gallery and availability have filters.
-- The photo strip and link cards move sideways with arrows.
+- Drag to pan, wheel or pinch to zoom, pins and houses to open.
+- A house panel: picture with expand, text, "Gallery (6)", "Floorplan
+  (2)", design and details, an inquiry prompt, share, and links to the
+  neighbouring houses.
+- A compass shows the bearing.
 
 ## 13. Pictures and film
 
-The owner's own photography of the land, houses and people outdoors,
-warm and natural; autumn aerial film; renderings of homes not yet built
-look like the photography. Pictures are large, never filtered hard.
+Place panels: one photograph of people doing the thing. House panels:
+renderings of the house and its rooms with warm daylight. The full view
+carries a caption with the house number and bedrooms.
 
 ## 14. Sound
 
-Not on this site: silent recording, no switch seen.
+Off until "Explore the map" (the film is silent before t 46.9 on desktop,
+35.8 on phone); "Start without audio" is offered beside it. A waveform
+mark top left switches it (silent after the click, t 331.6). Sound was
+timed, not listened to.
 
 ## 15. Words
 
-Warm, plain invitation. Hero lines of 5 to 8 words; one long sentence
-that states what and where; lists of days out; scarcity stated as counts
-of homes. One press quotation.
+A welcome of place and one line ("journey to the ultimate adventure
+paradise"), then very little: place names, short panel texts, house
+facts.
 
 ## 16. How it sells
 
-- Offer: finished residences and homesites, each explained on its own
-  page; availability is a list with size, beds, baths, number and price
-  and a "more details" button.
-- Proof: acreage, the resort's brand, a quotation, the sales agent.
-- Contact: "inquire" on every screen; email and phone in menu and footer.
-  Form: first and last name, email, phone, several choices, whether one
-  has an agent, a message. Nothing was sent.
+- "Inquire" on every state. The form states opportunities start at USD
+  5.8 million, first residences in summer 2026, 25 Auberge Residences and
+  26 homesites; it asks name, email, phone, property kind, a message,
+  whether one has a broker, SMS consent and terms. Not sent.
+- Scarcity by count; house pages show what is near and what is inside.
+- Contact is one tap from any view; no price on the house panels seen.
 
 ## 17. Phone
 
-- Same order. The hero is a tall crop of the dawn view; header keeps
-  menu, logo, inquire ("availability" moves into the menu).
-- The map stays, full screen, clouds and zoom kept; flicks drive it.
-- Menu: full green screen, one column of grouped links.
-- 60 frames a second. Tablet 768 x 1024: only the first screen was seen.
+- Same states on a tall crop; bar full width at the foot, sound mark and
+  inquire at the top; compass not shown.
+- Gesture cards say swipe and pinch. Panels and the form are full screen.
+- Faults seen: the 14 s first load, the long level loader and the orange
+  screen above.
+- Tablet 768 x 1024: the welcome screen with the headline on two lines.
 
 ## 18. Speed
 
-About 2 s to the first scene; the dawn takes about 9 s more by design.
-60 frames a second at the map on desktop and at phone size. Download
-size: not measured.
+Desktop: first picture about 0.9 s, 74 requests, about 7.1 MB (images
+3.1, script 1.8, fetched data 1.6), 60 frames a second on the RTX 4090.
+Phone speed was not measured in frames.
 
 ## 19. The owner's words
 
 - "Replaces flat property maps with a live, cloud-draped 3D topographic
-  terrain model": the clouds, the terrain with relief, the fly-in and the
-  clickable places are all there. It is seen from above only; no free 3D
-  camera was found, so "live 3D" is not proven.
+  terrain model": found, all of it. It is real 3D with relief, a slanted
+  camera, moving cloud shadows, a second level of modelled houses, and
+  places that open.
 
 ## 20. Why it feels expensive
 
-1. The opening is the product itself: one view, night to day.
-2. A map that looks like the land, not like a street plan.
-3. Calm two-face type and only cream and green.
-4. Slow reveals: blur to sharp, cloud to clear.
-5. Real distances, sizes and prices where the buyer looks for them.
-A cheaper version would use a road-map embed with red pins, a stock
-drone clip, and a brochure download instead of a list.
+1. The estate itself is the interface: no page to read before looking.
+2. Clouds that part make the first move feel like arriving.
+3. Two scales: the whole land, then single houses among single trees.
+4. Panels keep the map in view and the camera answers every choice.
+5. Cream and one green; the land supplies the rest of the colour.
+A cheaper version would use a flat drawn plan with red pins, pop-up
+boxes over the plan, and a brochure download.
 
 ## 21. For our agents
 
-- Principle: for land, show the whole place from above first, then let
-  the visitor go down to a home and see what is near it.
-- Principle: open with one true view that changes with time of day.
-- Principle: put travel time to amenities on each place card.
-- Principle: list what is for sale as rows a buyer can compare.
-- Recipe: a top-down render of the site (terrain from survey data,
-  scattered tree models, one low sun) at two or three scales; cloud
-  layers; scroll-driven zoom with easing; pins from a small table; a
-  side panel; a time-lapse or graded sequence for the hero. The client
-  supplies the site plan or survey, plot list, photographs and prices.
-  An accurate terrain of a real place is the part our makers cannot yet
-  do without that data; never invent roads or plots.
-- A small client's site would use one drawn site plan with numbered
-  plots, a list beside it and a still hero.
-- Never copy the night-to-day opening or the wording.
+- Principle: for land or a masterplan, open on the whole place in 3D and
+  let the buyer go from the estate to one home and its facts.
+- Principle: teach the gesture once, with a moving hand, then get out of
+  the way. Offer to start without sound.
+- Principle: every place card says what it is, and every home panel ends
+  in an inquiry already naming that home.
+- Recipe: height model of the site; baked or instanced trees by species;
+  one sun; cloud sprites and shadow maps; two levels of detail swapped
+  behind a branded wipe; an orbit-limited camera with eased flights; pins
+  from a table. The client supplies survey or height data, the site plan,
+  house models or drawings, renderings and prices.
+- Test the level change on a real phone and give it a fallback: a flat
+  colour for seconds loses the buyer.
+- A small client's site would use one rendered top view in three zoom
+  layers, pins, and side panels.
+- Never copy the artwork, the wording or the estate's data.
+
+## Second look
+
+23 December 2026. The first study was of the sales site, so this one was
+written new from our own films of the reference. All sheets opened:
+desktop 181 of 181, phone 44 of 44; earlier takes at one a second.
+
+| Point | Corrected or added |
+|---|---|
+| all | replaced: right address |
+| 19 | the 3D terrain claim is met in full |
+| 16 | price is from the inquiry form |
+
+Unseen: the terms page, a not-found page, the light button's effect,
+tablet beyond the first screen, sound by ear.
+
+## Where this stands
+
+Sheets: desktop 181 of 181, phone 44 of 44; phone sheets were shown at
+about half size.
+
+Open (tools/site-study-pass.mjs): place bar hover, gallery expand
+hover, phone frame rate, the light button's effect. Also no close-ups
+at thirty a second of its hovers, panels and wipes; terms and a
+not-found address not visited. This study is new from the checker, so it
+needs a second look by someone else.
+
+Next: another checker does that look; then a short visit for the open
+points. The sector guide still rests on the wrong (sales) site for
+Primland and must be redone from this study.
+
+The sheets-seen tool could not run (session record too large); counts
+are the checker's own. `studied` stays null.

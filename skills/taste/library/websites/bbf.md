@@ -20,9 +20,10 @@
   opened); services; about us; magazine (grid with year filter at the
   left and page numbers 1 to 12 at the foot); careers; contacts; a
   designed not-found page. All visited.
-- An article page: the card was clicked and the list stayed; not seen.
-- Terms and privacy are in the footer and were not opened (the guessed
-  address for privacy gave the not-found page).
+- An article page: cards were clicked on two visits and the list
+  stayed; not seen.
+- Terms and privacy, opened from the footer. Each opens with the colon
+  and its title; the terms page carries privacy wording (a fault seen).
 
 ## 2. Arrival
 
@@ -117,6 +118,8 @@ Text blocks sit off-centre against one large picture.
   the colon shows while hovered and shrinks away in 0.2 s on leaving.
 - The header stays on every page; over white the pill turns to a thin
   outline. On the list page "search projects" joins the header.
+- Search (list page): a white bar drops over the top with "search for a
+  project", "search" and a cross; the page behind dims to about half.
 - Phone: the panel takes the whole width in about 0.35 s, links centred,
   languages at the foot.
 
@@ -143,7 +146,8 @@ Text blocks sit off-centre against one large picture.
 | Project name | colon and name | colon closes to one dot, | page |
 | | | about 0.1 s | |
 | "close" | word | colon before it | panel shuts |
-| Filter words | pale grey words | not tried | not pressed |
+| Filter words | pale grey words | underline | list swaps |
+| Card dots | two dots | film or still | stays |
 
 System cursor only: arrow, hand over links.
 
@@ -152,9 +156,11 @@ System cursor only: arrow, hand over links.
 The hero of the project list ("our projects", a name and city at bottom
 left, "discover", four dots) slides between projects by itself, about
 every 10 s (two takes), the new picture wiping in from the right in
-about 0.4 s. Cards carry two dots, a second medium each; switching them
-was not tried. The list has a filter and a search field (not used).
-Nothing to drag or turn.
+about 0.4 s. A card's two dots switch between a still and a film (the
+tower card turns into feet walking in surf, cross-faded in under 1 s).
+The filter words swap the grid (all to commercial shows other projects,
+with prices). Search opens a bar; nothing was submitted. Nothing to drag
+or turn.
 
 ## 13. Pictures and film
 
@@ -202,8 +208,8 @@ long description, interiors.
 - The sea-pool still adds "build. better. future." above the company
   line; at one scroll point the header pill covers that heading.
 - Project page: tall hero, then text. 60 frames a second.
-- Tablet 768 x 1024: the desktop header and film, tagline low; only the
-  first screen was looked at.
+- Tablet 768 x 1024: the desktop header; the years line, small photos
+  scattered, then cards two across.
 
 ## 18. Speed
 
@@ -255,17 +261,30 @@ several button colours, and hide prices behind a form.
 ## Second look
 
 23 December 2026. All sheets opened: main walk 180 of 180, phone walk 22
-of 22; the other three takes at one picture a second.
+of 22; the other takes at one picture a second; one return visit.
 
 | Point | Corrected or added |
 |---|---|
-| 2 | loader counted; the first dark frame is not BBF; reload replays |
-| 3 | hero counted (about 25 shots); pinned column on services |
-| 9, 10 | menu and page change timed at thirty a second |
-| 11 | button, card and close hovers, earlier "not tried" |
-| 12 | list hero changes about every 10 s, wipe from the right |
+| 1 | two project pages; magazine pages; terms and privacy opened |
+| 2, 3 | loader and hero counted; pinned column on services |
+| 9, 10 | menu, search bar and page change timed |
+| 11, 12 | hovers, filters, card media switch |
 | 16, 17 | numbers on about; sold-out projects still priced; phone |
+| 14 | confirmed: digitally silent in all takes |
 
-Unseen, awaiting a return visit: an article page, terms, privacy, the
-card's second medium, filter and search in use, chip hovers, the tablet
-beyond the first screen. Not marked yet.
+Unseen: an article page (the cards did not open), the search result.
+
+## Where this stands
+
+Sheets: main walk 180 of 180, phone walk 22 of 22; return take seen at
+one picture a second.
+
+Open (tools/site-study-pass.mjs): desktop frame rate and download size
+not measured; "contact us" hover not seen. Also an article page (cards
+did not open) and close-ups of the search bar.
+
+Next: one short visit for the frame rate, weight and that hover, then
+run the pass tool and mark.
+
+The sheets-seen tool could not run (session record too large); counts
+are the checker's own. `studied` stays null.
