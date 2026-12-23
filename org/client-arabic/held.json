@@ -306,6 +306,10 @@
     "We want to have this right about you: {fact} Please confirm it or ",
     "remove it on your list."
    ],
+   "lines.making-one": [
+    "Payment received. We are writing and designing your ",
+    "first {count} posts now."
+   ],
    "lines.month-making": [
     "Payment received. We are making your whole month, ",
     "{count} posts, now. It will be ready within 24 hours, by ",
