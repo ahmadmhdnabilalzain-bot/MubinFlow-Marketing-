@@ -97,7 +97,9 @@ width at the right; on the phone they take the screen.
 
 - No menu in the usual sense. The place bar ("Explore Primland") opens a
   list: The Lodge, Auberge Residences, Pool & Fitness, Stables Saloon,
-  Terms. A dot appears before the item under the pointer.
+  Terms & Conditions. A dot appears before the item under the pointer.
+  "Terms & Conditions" opens a "Privacy Policy" panel at the right.
+- An address that does not exist gives a blank white page (status 404).
 - The bar then shows the chosen place; the home button returns.
 - Phone: the list rises as a cream sheet in about 0.8 s, names fading in
   from the bottom up, with a green close bar.
@@ -120,7 +122,7 @@ width at the right; on the phone they take the screen.
 | Pin | white dot in ring | name chip, 0.2 s | panel, flight |
 | House | dot | chip with number | house panel |
 | Place bar | cream bar | not timed | list |
-| Gallery expand | round icon | not tried | full view, 0.4 s |
+| Gallery expand | round icon | on return film | full view; cross closes |
 | Close cross | on green bar | hand | slides out, 0.5 s |
 
 ## 12. Play
@@ -172,7 +174,11 @@ facts.
 
 Desktop: first picture about 0.9 s, 74 requests, about 7.1 MB (images
 3.1, script 1.8, fetched data 1.6), 60 frames a second on the RTX 4090.
-Phone speed was not measured in frames.
+Return visit, same card: 60 frames a second on desktop, phone and tablet;
+desktop first picture 1.2 s, load 1.6 s, quiet at 8 s, about 28 MB after
+opening places (phone about 13 MB); 5 model files and 12 compressed
+textures, the two seasonal terrain textures about 10 MB each on desktop
+and about 2.9 MB on phone.
 
 ## 19. The owner's words
 
@@ -222,26 +228,21 @@ phone 44. Not all were seen; see below.
 | 19 | the 3D terrain claim is met in full |
 | 16 | price is from the inquiry form |
 
-Unseen: the terms page, a not-found page, the light button's effect,
-tablet beyond the first screen, sound by ear.
+Return visit (same day, a later worker): the terms panel, a wrong address,
+the gallery expand and its cross, Escape, phone and tablet, figures. The
+map drew with no flat grey band, so the band in the first film came from
+the capture. The light button was clicked in two views; the stills showed
+no clear change, and the film of it is still to be opened.
 
 ## Where this stands
 
-Sheets: asked for in batches of up to about forty; pictures over the limit
-came back removed and were never seen, so the counts of sheets made (desktop
-181, phone 44) are not counts of sheets seen. Seen count: not verified. In
-the desktop film at least sheets 132-135, 137-141, 143-147, 149-153 and
-155-158 were not seen.
+Not ready for the lead. Most sheets of this site are still to be opened:
+this worker opened 24 of 181 desktop sheets and none of the 44 phone ones,
+and none of the four return recordings' sheets (160, 23, 32 and 34).
 
-Open (tools/site-study-pass.mjs): place bar hover, gallery expand
-hover, phone frame rate, the light button's effect. Also no close-ups
-at thirty a second of its hovers, panels and wipes; terms and a
-not-found address not visited. This study is new from the checker, so it
-needs a second look by someone else.
+Return recordings in the store: rec-20261223-213030-r6-021-desktop,
+213622-r6-040-desktop, 213722-r6-044-phone, 213834-r6-047-tablet.
 
-Next: another checker does that look; then a short visit for the open
-points. The sector guide still rests on the wrong (sales) site for
-Primland and must be redone from this study.
-
-The sheets-seen tool could not run (session record too large).
-`studied` stays null.
+Next: open those sheets (the light button and the place bar hover first),
+then correct sections 9 to 18. The sector guide still rests on the sales
+site for Primland and must be redone from this study. `studied` stays null.
