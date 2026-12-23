@@ -10,6 +10,7 @@ import {
 import path from "node:path";
 import { finished } from "node:stream/promises";
 import type { MediaFetcher } from "@payroll/marketing-ig-study";
+import { checkHandle, checkPostId } from "./names";
 import { Pacer, type PacerOptions } from "./pace";
 import type { Downloader, PostDetail } from "./types";
 
@@ -92,7 +93,8 @@ StoreFetcher {
     }
   }
 
-  const manifestPath = (h: string) => path.join(dir, h, "manifest.json");
+  const manifestPath = (h: string) =>
+    path.join(dir, checkHandle(h), "manifest.json");
   function manifest(handle: string): Manifest {
     const f = manifestPath(handle);
     return existsSync(f)
@@ -108,6 +110,7 @@ StoreFetcher {
 
   async function fetchPost(handle: string, post: PostDetail) {
     const m = manifest(handle);
+    checkPostId(post.id);
     const old = m.posts.find((p) => p.postId === post.id);
     const files: ManifestFile[] = [];
     let fetched = 0, skipped = 0;

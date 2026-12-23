@@ -5,6 +5,7 @@ import type { PostPage, PostSource } from "@payroll/marketing-ig-study";
 import { Pacer, type PacerOptions } from "./pace";
 import { parseMedia } from "./parse";
 import { detectWall, isSlowDown } from "./wall";
+import { isHandle } from "./names";
 import { liveTransport } from "./transport";
 import type {
   HttpRequest, HttpResponse, PageResult, PostDetail, Transport,
@@ -52,6 +53,7 @@ export function instagramSource(o: SourceOptions = {}): InstagramSource {
 
   async function pageResult(handle: string, cursor: string | null):
   Promise<PageResult> {
+    if (!isHandle(handle)) return gaveUp("not an Instagram user name");
     if (cursor === null) {
       const first = await send({ method: "GET",
         url: `${HOST}/${handle.toLowerCase()}/` });
