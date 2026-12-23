@@ -39,8 +39,7 @@ type Quote = { text: string; name: string; role: string };
 const quote = (q: Quote, i = 1, big = false): string =>
   `<figure class="mt-card mt-rise mt-quote${big ? " big" : ""}" `
   + `style="margin:0"><span class="mt-mark" aria-hidden="true">\u201c`
-  + `</span><span class="mt-stars" aria-label="5 / 5">\u2605\u2605`
-  + `\u2605\u2605\u2605</span><blockquote class="mt-q" style="margin:0">`
+  + `</span><blockquote class="mt-q" style="margin:0">`
   + `${esc(q.text)}</blockquote><figcaption class="mt-who">`
   + `<span class="mt-av" aria-hidden="true">${esc(initials(q.name))}`
   + `</span><span><b>${esc(q.name)}</b><br><span class="mt-muted">`

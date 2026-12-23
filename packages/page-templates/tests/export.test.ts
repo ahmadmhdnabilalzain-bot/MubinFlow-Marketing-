@@ -12,7 +12,7 @@ import { MARKETING_TEMPLATES, MARKETING_VITE_VERSIONS,
 
 const text = (html: string): string => html.replace(/<style[\s\S]*?<\/style>/g,
   "").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")
-  .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
+  .replace(/&#(39|x27);/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 
 const dir = fs.mkdtempSync(path.join(__dirname, "tmp-"));
