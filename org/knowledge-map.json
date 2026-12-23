@@ -13117,6 +13117,17 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": "skills/taste/library/websites/chartogne-taillet.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }
