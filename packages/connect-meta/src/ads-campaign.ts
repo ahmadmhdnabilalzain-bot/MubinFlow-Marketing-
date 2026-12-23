@@ -84,6 +84,10 @@ async function audiencesOf(ctx: MetaCtx, client: string, ids: string[],
       "an audience belongs to another client");
     const why = restricted(a, cats);
     if (why) return bad(why);
+    // Only a targeting audience is built: any other kind would reach
+    // everyone in the country instead of the people it names.
+    if (a.source !== "targeting") return gone(`${a.source} audiences `
+      + "are not offered for Meta plans");
     list.push(a);
   }
   return marketingOk({ list });

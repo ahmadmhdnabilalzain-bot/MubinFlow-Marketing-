@@ -53,6 +53,9 @@ export async function pause(ctx: MetaCtx, client: string,
   });
 }
 
+/** The statuses of a campaign that is switched on and may deliver. */
+const RUNNING = '["ACTIVE","IN_PROCESS","WITH_ISSUES"]';
+
 /** Pauses every running campaign of the account, and says which. A
  * campaign that could not be paused is named; the rest still are. */
 export async function stopAll(ctx: MetaCtx, client: string,
@@ -61,7 +64,7 @@ export async function stopAll(ctx: MetaCtx, client: string,
   if (!o.ok) return o;
   return once(ctx, client, i.idempotencyKey, "stopAll", i, async (st) => {
     const run = await listIds(ctx, client, o, `act_${o.acct}/campaigns`,
-      { effective_status: '["ACTIVE"]' });
+      { effective_status: RUNNING });
     if (!run.ok) return run;
     const paused: { id: string; name?: string }[] = [];
     const failed: { id: string; why: string }[] = [];
