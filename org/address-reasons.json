@@ -1,8 +1,8 @@
 {
   "files": {
     "LEDGER.md": "the owner's own record; only the lead edits it",
-    "docs/ledger/rules-in-force.md": "generated from the owner's record; changes with it",
-    "org/rules-register.json": "generated from the owner's record; changes with it"
+    "docs/ledger/rules-in-force.md": "generated from the owner's record",
+    "org/rules-register.json": "generated from the owner's record"
   },
   "domains": {
     "a.ae": "made up for a test or a template",
