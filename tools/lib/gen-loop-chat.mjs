@@ -33,6 +33,11 @@ const NOTE = "\n\nAdjust your reply as told, say it again whole, and end "
   + "with a fenced block ```outcomes holding {\"outcomes\":[{\"index\","
   + '"status":"applied|refused","reason"}]}.';
 const OUT = /```outcomes\s*([\s\S]*?)```/;
+/** The outcomes of a reply; [] when the block cannot be read. */
+const outcomesOf = (block) => {
+  try { return [].concat(jsonOf(block, "the outcomes").outcomes ?? []); }
+  catch { return []; }
+};
 
 /** One run with its messages held back; tools run as they are. */
 async function held(inner, r, first, model) {
@@ -87,11 +92,12 @@ async function chat(inner, r, o) {
     const m = OUT.exec(t.said);
     t.said = t.said.replace(OUT, "").trimEnd();
     t.messages = [...t.messages.slice(0, -1), t.said];
-    const outs = m ? jsonOf(m[1], "the outcomes").outcomes : [];
+    const outs = m ? outcomesOf(m[1]) : [];
     rec.adjustments = adj.map((a, i) => ({ ...a, outcome:
       outs[i]?.status ?? "applied", reason: outs[i]?.reason ?? "" }));
     cost.micros += t.end.costMicros;
     if (gate(t.said).length) return { ...t.end, reason: "error",
+      costMicros: cost.micros + Math.round(cost.usd * 1e6),
       error: "the owner-terms gate refused the reply again", loop: rec };
   }
   rec.status = reviewHeld(cfg) ? "chat-draft" : "final";
@@ -128,6 +134,7 @@ export function chatAsk(ask, o = {}) {
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
     let r = await ask({ ...a, model: cfg.models.draft, task: base });
+    let paid = r.costUsd ?? 0;
     let adj = gate(r.text).map((f) => ({ what: f, where: "answer",
       rule: "owner-terms gate" }));
     if (!reviewHeld(cfg) && adj.length === 0) {
@@ -138,6 +145,7 @@ export function chatAsk(ask, o = {}) {
       r = await ask({ ...a, model: cfg.models.draft, task: `${base}\n\n`
         + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
         + `${JSON.stringify(adj)}\nAnswer again, in the same form.` });
+      paid += r.costUsd ?? 0;
       if (gate(r.text).length) throw new Error("the owner-terms gate "
         + "refused the answer again");
     }
@@ -145,6 +153,6 @@ export function chatAsk(ask, o = {}) {
       services.join(","), pool: { segments: pool.segments.map((s) => ({
         id: s.id, sha: s.sha })) }, adjustments: adj, finalHash:
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" });
-    return { ...r, costUsd: (r.costUsd ?? 0) + cost.usd };
+    return { ...r, costUsd: paid + cost.usd };
   };
 }
