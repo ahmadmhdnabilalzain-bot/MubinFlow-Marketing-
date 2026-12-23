@@ -15,7 +15,8 @@ export const dynamic = "force-dynamic";
 /** The client's bookings, orders and the settings behind their public
  * pages: the seat's client, never one named in the address. */
 export default async function Commerce({ searchParams }: {
-  searchParams: Promise<{ r?: string; e?: string; field?: string; pay?: string }> }) {
+  searchParams: Promise<{ r?: string; e?: string; field?: string;
+    pay?: string }> }) {
   const seat = await requireClientPerson();
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";

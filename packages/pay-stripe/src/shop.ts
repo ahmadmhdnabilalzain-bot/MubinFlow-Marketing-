@@ -33,11 +33,12 @@ const OPEN_SECS = 31 * 60;
 const STEP_SECS = 5 * 60;
 
 type Reply = { status: number; json: Record<string, unknown> };
+type Method = "GET" | "POST" | "DELETE";
 
-async function call(http: Http, key: string, method: "GET" | "POST"
-  | "DELETE", path: string, form?: URLSearchParams, once?: string):
-Promise<Reply> {
-  const res = await http({ method, url: `${API}${path}`, ...(form ? { body: form.toString() } : {}),
+async function call(http: Http, key: string, method: Method,
+  path: string, form?: URLSearchParams, once?: string): Promise<Reply> {
+  const res = await http({ method, url: `${API}${path}`,
+    ...(form ? { body: form.toString() } : {}),
     headers: { "authorization": `Bearer ${key}`,
       "stripe-version": VERSION,
       ...(form ? { "content-type": "application/x-www-form-urlencoded" }
