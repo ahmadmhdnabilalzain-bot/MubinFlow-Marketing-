@@ -44,6 +44,16 @@ export const depthWindow = craft("depth-window", WINDOW, (c) => {
     sy = clamp((innerHeight / 2 - r.top - r.height / 2) / innerHeight, -1, 1);
     lay();
   });
+  // the keys look round the opening as the pointer does
+  arch.tabIndex = 0;
+  arch.setAttribute("aria-label", img.alt);
+  arch.setAttribute("role", "group");
+  c.on(arch, "keydown", (e) => {
+    const dx = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dx) return;
+    px = clamp(px + dx * 0.2, -0.5, 0.5);
+    lay();
+  });
   c.on(c.host, "pointermove", (e) => {
     const r = c.host.getBoundingClientRect();
     px = (e.clientX - r.left) / r.width - 0.5;
