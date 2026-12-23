@@ -3178,6 +3178,35 @@
    [64,2,"Suits and does not suit"]
   ]},
   {"file":
+   "hubtown.md",
+   "hash":"9c08304560",
+   "tags":[
+   "projects","page","cube","panel","light","list","chapters","button"
+  ],"sections":[
+   [1,1,"Hubtown"],
+   [19,2,"1. Page list"],
+   [32,2,"2. Arrival"],
+   [46,2,"3. Shot list"],
+   [77,2,"4. Models and scenes"],
+   [87,2,"5. Materials, light, effects"],
+   [99,2,"6. Colour and theme"],
+   [107,2,"7. Type"],
+   [119,2,"8. Layout"],
+   [126,2,"9. Menu and moving about"],
+   [139,2,"10. Page changes"],
+   [147,2,"11. Buttons, links, cursor"],
+   [160,2,"12. Play"],
+   [169,2,"13. Pictures and film"],
+   [175,2,"14. Sound"],
+   [186,2,"15. Words"],
+   [194,2,"16. How it sells"],
+   [206,2,"17. Phone"],
+   [219,2,"18. Speed"],
+   [226,2,"19. The owner's words"],
+   [237,2,"20. Why it feels expensive"],
+   [249,2,"21. For our agents"]
+  ]},
+  {"file":
    "igloo-inc.md",
    "hash":"41e8bfca50",
    "tags":[
@@ -3208,17 +3237,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"491787704b",
+   "hash":"403ad57a6d",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [76,2,"Ten patterns that separate the top from the average"],
-   [128,2,"Gulf and Arabic pieces"],
-   [183,2,"Gulf government services"],
-   [216,2,"Not studied"],
-   [265,2,"Choosing"]
+   [77,2,"Ten patterns that separate the top from the average"],
+   [129,2,"Gulf and Arabic pieces"],
+   [184,2,"Gulf government services"],
+   [217,2,"Not studied"],
+   [266,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
