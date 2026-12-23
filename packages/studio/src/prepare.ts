@@ -11,6 +11,7 @@ import type { Analysis } from './component';
 import type { Composition, Source } from './schema';
 import type { Prepared } from './scene';
 import type { SourceInfo } from './node';
+import { stagedFont } from './page';
 import { visibleCrop } from './picturekit';
 import { drawn, glyphTest } from './glyphs';
 
@@ -211,7 +212,7 @@ export async function prepare(
     if (!fs.existsSync(file)) {
       throw new Error(`font "${f.id}": no file ${file}`);
     }
-    link(file, path.join(stage, 'fonts', path.basename(file)));
+    link(file, path.join(stage, 'fonts', stagedFont(f.file)));
   }
   checkGlyphs(c, base);
   const derived = await analyse(c, sources, stage);

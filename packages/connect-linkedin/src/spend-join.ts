@@ -8,7 +8,8 @@ import {
 import { entriesOf, type SpendEntry } from "./spend-join-map";
 import type { AdSpendInput, createLinkedInAdSpend } from "./ads-read";
 
-type Ans = Promise<MarketingAnswer<{ spend: SpendEntry[] },
+type Ans = Promise<MarketingAnswer<{ spend: SpendEntry[];
+  notRead: { what: string; why: string }[] },
   MarketingConnectorCode>>;
 type Asked = { platform?: string; from?: string; to?: string;
   account?: string };
@@ -23,7 +24,9 @@ export function linkedinReadSpend(
       from: i.from, to: i.to } as AdSpendInput);
     if (!r.ok) return r;
     const e = entriesOf(r.read.rows);
-    return e.ok ? marketingOk({ spend: e.spend })
+    // What the reader could not read goes with the figures.
+    return e.ok ? marketingOk({ spend: e.spend,
+      notRead: r.read.notRead })
       : marketingRefuse("platform-error", e.why);
   };
 }

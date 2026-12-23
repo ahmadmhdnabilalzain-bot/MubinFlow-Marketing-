@@ -50,12 +50,37 @@ function toCue(c: RawCue, i: number, fps: number): Cue {
   fadeOutFrames: frames(c.fadeOut, fps) };
 }
 
+const NAME = /^[\w-]{1,40}$/;
+const NUMBERS = ['at', 'to', 'gainDb', 'fadeIn', 'fadeOut'] as const;
+
+/** An id names a sound file and a source, so it is a plain unique name;
+ * `wav` and `page` are the scene's own two beds. */
+function checkCues(cues: RawCue[]): void {
+  const seen = new Set(['wav', 'page']);
+  cues.forEach((c, i) => {
+    if (!c || typeof c !== 'object') {
+      throw new Error(`cue ${i} must be an object`);
+    }
+    const id = c.id ?? `cue${i}`;
+    if (typeof id !== 'string' || !NAME.test(id) || seen.has(id)) {
+      throw new Error(`cue ${i}: "id" must be a unique name of letters, `
+        + 'digits, - or _ (not "wav" or "page")');
+    }
+    seen.add(id);
+    const bad = NUMBERS.find((k) => c[k] !== undefined
+      && !Number.isFinite(c[k]));
+    if (bad) throw new Error(`cue ${i}: "${bad}" must be a number`);
+  });
+}
+
 function readCues(root: string): RawCue[] {
   const f = path.join(root, 'cues.json');
   if (!fs.existsSync(f)) return [];
   try {
-    const j = JSON.parse(fs.readFileSync(f, 'utf8')) as { cues?: RawCue[] };
+    const text = fs.readFileSync(inside(root, 'cues.json'), 'utf8');
+    const j = JSON.parse(text) as { cues?: RawCue[] };
     if (!Array.isArray(j.cues)) throw new Error('"cues" must be a list');
+    checkCues(j.cues);
     return j.cues;
   } catch (e) {
     throw fault({ code: 'bad-sound', message: `cues.json: ${
@@ -103,7 +128,9 @@ export async function loadSound(
       cues.length, fps));
     sources[`f-${m.id}`] = source(`f-${m.id}`, m.file);
   }
-  const unsounded = synth ? [] : events.map((c) => `${c.event}@${c.at ?? 0}`);
+  const sounded = new Set(made.map((m) => m.id));
+  const unsounded = events.filter((c, i) => !sounded.has(c.id ?? `ev${i}`))
+    .map((c) => `${c.event}@${c.at ?? 0}`);
   const composition = { canvas: { fps, frames: Math.round(seconds * fps) },
     cues } as unknown as Prepared['composition'];
   return { unsounded, prepared: cues.length === 0 ? null

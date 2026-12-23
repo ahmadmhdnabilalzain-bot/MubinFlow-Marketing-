@@ -68,7 +68,8 @@ function accountFindings(p: SchedulePiece, c: ScheduleContext) {
 function timeFindings(p: SchedulePiece, c: ScheduleContext,
   others: SchedulePiece[]) {
   const out: ScheduleFinding[] = [];
-  if (at(p.publishAt) <= at(c.now)) out.push({ code: "past", message:
+  // a time that cannot be read is no time ahead
+  if (!(at(p.publishAt) > at(c.now))) out.push({ code: "past", message:
     `${p.id} is set for a time that has gone` });
   const near = [...c.taken, ...others.filter((o) => o.id !== p.id)
     .map((o) => ({ accountId: o.accountId, at: o.publishAt }))]

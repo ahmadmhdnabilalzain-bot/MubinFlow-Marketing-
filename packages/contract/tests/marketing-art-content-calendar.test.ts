@@ -46,7 +46,7 @@ describe("content-calendar", () => {
     rows[1] = { ...rows[1], id: rows[0].id };
     expect(firstIssuePath(MarketingContentCalendar,
       withPath(good, "body.postContent", rows)))
-      .not.toBeUndefined();
+      .toBe("body.postContent");
   });
   it("rejects a post id of another month than the calendar's", () => {
     const b = (good as any).body;
@@ -54,7 +54,7 @@ describe("content-calendar", () => {
       ? { ...r, id: r.id.replace("202702", "202703") } : r);
     expect(firstIssuePath(MarketingContentCalendar,
       withPath(good, "body.postSlots", slots)))
-      .not.toBeUndefined();
+      .toBe("body.postSlots.0.id");
   });
   it("rejects a table with a post missing", () => {
     const rows = (good as any).body.postMessage.slice(1);

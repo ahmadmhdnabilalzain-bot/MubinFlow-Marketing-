@@ -22,9 +22,6 @@ export type UsageCaller = {
   /** A render's plan: the id of the pool-carrying call that wrote its
    * prompt (LEDGER 4tz). */
   planId?: string | undefined;
-  /** The services the step serves, and its step kind: carried with
-   * the caller (the runner sets both); the gateway does not price on them. */
-  services?: string[] | undefined; kind?: string | undefined;
 };
 export type UsageLine = {
   at: string; job: string; order: string | null; kind: string;
@@ -40,6 +37,10 @@ export type UsageLine = {
 export const USAGE_FILE: string;
 export const CAP_FILE: string;
 export function lastRefusal(): string | null;
+/** What the gateway would answer a paid call that costs `nextUsd`, with
+ * nothing sent: the refusal in words, or null. */
+export function capRefusal(ctx: UsageCaller, provider: string,
+  nextUsd?: number): string | null;
 export function withUsage<T>(c: UsageCaller, fn: () => T): T;
 export function serviceOfJob(root: string | undefined, job: string):
   string | string[] | undefined;

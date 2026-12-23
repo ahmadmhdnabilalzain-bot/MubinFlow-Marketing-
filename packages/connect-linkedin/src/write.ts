@@ -10,7 +10,7 @@ import {
 import { isPost, rl, send, type Ans } from "./api";
 import { commentOf, deleteComment, replyTo, waiting } from "./comments";
 import type { LiCtx } from "./ctx";
-import { once } from "./ledger";
+import { once, sendOnce } from "./ledger";
 import { liPublish } from "./publish";
 import { extrasOf } from "./plan";
 import { openSession } from "./session";
@@ -88,9 +88,9 @@ async function talk(ctx: LiCtx, client: string, i: {
   if (!o.ok) return o;
   const { session } = o;
   return once(ctx, client, i.idempotencyKey, reply ? "reply"
-    : "moderate", i, async () => reply ? replyTo(ctx, client, session,
-    c.comment, String(i.words)) : deleteComment(ctx, client, session,
-    c.comment));
+    : "moderate", i, async (st) => reply ? sendOnce(st, "reply",
+    () => replyTo(ctx, client, session, c.comment, String(i.words)))
+    : deleteComment(ctx, client, session, c.comment));
 }
 
 /** The writing operations offered. */

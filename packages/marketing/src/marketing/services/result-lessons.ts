@@ -55,11 +55,15 @@ export function marketingResultRule(r: TraitReading): string {
 }
 
 /** The evidence line: the trait's identity and the figures, parseable. */
-export const marketingResultEvidence = (r: TraitReading, sector: string) =>
-  `${TAG} ch=${r.channel} trait=${r.dimension}:${r.value} dir=${
-    r.direction} n=${r.posts} imp=${r.impressions} lift=${r.lift} sector=${
-    sector.replace(/\s+/g, "-").toLowerCase()} season=${r.season ?? "none"}`
-  .slice(0, 160);
+export function marketingResultEvidence(r: TraitReading, sector: string) {
+  const head = `${TAG} ch=${r.channel} trait=${r.dimension}:${r.value} dir=${
+    r.direction} n=${r.posts} imp=${r.impressions} lift=${r.lift} sector=`;
+  const tail = ` season=${r.season ?? "none"}`;
+  // the sector gives way, so the parts the lesson is matched by stay whole
+  const room = Math.max(0, 160 - head.length - tail.length);
+  return `${head}${sector.replace(/\s+/g, "-").toLowerCase()
+    .slice(0, room)}${tail}`.slice(0, 160);
+}
 
 /** What a lesson's evidence line says; null when it is not a result's. */
 export function marketingParseResultEvidence(e: string): { channel: string;

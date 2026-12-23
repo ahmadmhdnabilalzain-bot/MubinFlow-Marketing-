@@ -1,0 +1,22 @@
+Audit, scope marketing-c: live scenario with the real code (no model, no
+paid call): the file adapter on disk, the preview server and the site
+check in a real browser, the tool host and the flagger.
+
+  open descriptors before 33, after 32
+PASS file adapter on disk: 200 looks at a file leave nothing open
+PASS site_check on a real preview server ran a real browser
+PASS the page opened lies under its own preview
+PASS the check kept 1 picture(s)
+PASS a path out of the preview is refused
+  stored document key: 2026-W49
+PASS the real flagger filed a host flag
+PASS release_request answered
+PASS flagged update: held, client shown nothing (document draft)
+PASS release_request answered
+PASS clean update: shown and released (document released)
+PASS another client's lesson arrives as its rule alone
+All passed.
+
+Package marketing: 271 test files, 3032 tests passed; typecheck passed.
+Packages host-file (82 passed) and host-pg (104 passed, 47 skipped).
+node tools/check-lines.mjs: passed.

@@ -5,7 +5,9 @@ import type {
   MarketingMeeting, MarketingMeetingCloseInput,
 } from "@payroll/contract";
 import { MarketingAgentId } from "@payroll/contract";
-import { marketingOk, marketingRefuse, type MarketingStoreOps } from "../ports";
+import {
+  marketingGulfDate, marketingOk, marketingRefuse, type MarketingStoreOps,
+} from "../ports";
 import { actionTask, makeTasks, roundIn } from "./meeting-state";
 import { meetingActionId } from "./meeting-text";
 import { refusal } from "./toolhost-refusal";
@@ -54,7 +56,7 @@ function documentOf(m: MarketingMeeting, i: MarketingMeetingCloseInput,
   });
   return { client: m.client, period: m.period, key: m.id,
     envelope: { artifact: "meeting-notes", client: m.client, version: 1,
-      date: at.slice(0, 10), author: "project-manager", status: "draft",
+      date: marketingGulfDate(at), author: "project-manager", status: "draft",
       builtFrom: refs, reviews: [],
       openItems: i.actions.map((a) => ({ item: a.what, owner: a.owner,
         due: a.due })), handOff: [] },
@@ -104,7 +106,7 @@ export async function marketingToolMeetingClose(env: MarketingToolEnv,
     if (!await roundIn(tx, m, m.rounds)) {
       return marketingRefuse("not-ready", "the last round is not in");
     }
-    const bad = badClose(m, i, now.instant.slice(0, 10));
+    const bad = badClose(m, i, marketingGulfDate(now.instant));
     if (bad !== null) return marketingRefuse("bad-input", bad);
     return write(tx, m, got.version, i, now.instant);
   });

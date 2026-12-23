@@ -74,7 +74,8 @@ export function marketingCdNumbers(text: string): string[] {
   const plain = text.normalize("NFKC").replace(INDIC, (d) =>
     String(d.charCodeAt(0) & 0xf)).replace(/[\u066C\u060C]/g, ",")
     .replace(/\u066B/g, ".");
-  return [...plain.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) =>
+  // a comma groups thousands only before three digits; else it lists
+  return [...plain.matchAll(/\d+(?:,\d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
     m[0].replace(/,/g, "").replace(/^0+(?=\d)/, ""));
 }
 

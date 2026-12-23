@@ -90,7 +90,7 @@ export const MarketingCampaignSpec = z.strictObject({
     ctx.addIssue({ code: "custom", path: ["common", "budget", "amount"],
       message: "the budget is not above the total" });
   }
-  if (schedule.end <= schedule.start) {
+  if (Date.parse(schedule.end) <= Date.parse(schedule.start)) {
     ctx.addIssue({ code: "custom", path: ["common", "schedule", "end"],
       message: "the end is after the start" });
   }

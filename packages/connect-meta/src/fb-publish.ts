@@ -102,29 +102,39 @@ async function film(c: Cx): Ans<Done> {
       title: c.x.title, published: true }))));
 }
 
-async function reel(c: Cx): Ans<Done> {
+/** Starts the reel once and sends its bytes until Meta has them. */
+async function uploadReel(c: Cx): Ans<{ id: string }> {
   let id = c.steps.get("reel");
-  if (!id) {
-    const b = await filmOf(c.ctx, c.client, "facebook", c.p.media[0]!);
-    if (!b.ok) return b;
-    try {
+  if (id && c.steps.get("reel-up")) return marketingOk({ id });
+  const b = await filmOf(c.ctx, c.client, "facebook", c.p.media[0]!);
+  if (!b.ok) return b;
+  try {
+    if (!id) {
       const s = await post(c, `${c.page}/video_reels`,
         { upload_phase: "start" });
       if (!s.ok) return s;
       id = String(s.json.video_id ?? "");
       if (!ID.test(id)) return unsafe();
       await c.steps.set("reel", id);
-      const u = await send(c.ctx, c.w, c.token, { method: "POST", path: id,
-        url: "https://rupload.facebook.com/video-upload/"
-          + `${c.ctx.version}/${id}`, scheme: "OAuth",
-        timeoutMs: upTime(c.ctx), headers: { offset: "0",
-          file_size: String(b.size) }, file: { path: b.path, size: b.size,
-          type: "application/octet-stream" } });
-      if (!u.ok) return u;
-      if (u.json.success !== true) return marketingRefuse("platform-error",
-        "Meta did not confirm the upload");
-    } finally { b.done(); }
-  }
+    }
+    const u = await send(c.ctx, c.w, c.token, { method: "POST", path: id,
+      url: "https://rupload.facebook.com/video-upload/"
+        + `${c.ctx.version}/${id}`, scheme: "OAuth",
+      timeoutMs: upTime(c.ctx), headers: { offset: "0",
+        file_size: String(b.size) }, file: { path: b.path, size: b.size,
+        type: "application/octet-stream" } });
+    if (!u.ok) return u;
+    if (u.json.success !== true) return marketingRefuse("platform-error",
+      "Meta did not confirm the upload");
+    await c.steps.set("reel-up", "1");
+    return marketingOk({ id });
+  } finally { b.done(); }
+}
+
+async function reel(c: Cx): Ans<Done> {
+  const up = await uploadReel(c);
+  if (!up.ok) return up;
+  const id = up.id;
   const f = await sendOnce(c.steps, "finish", () => post(c,
     `${c.page}/video_reels`, opt({ video_id: id, upload_phase: "finish",
       video_state: "PUBLISHED", description: c.p.words,

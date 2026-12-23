@@ -57,8 +57,28 @@ export async function marketingUgcPost(e: Env, input: unknown):
       : held.code === "timeout" ? "timeout" : "payment-failed",
     held.message);
   }
+  // the same key answers the first hold again, even one since let go
+  if (held.charge.state !== "authorised") {
+    return marketingBillingRefuse("payment-failed", "the hold of this "
+      + "request was let go; post it as a new request");
+  }
   return keepPosted(e, i, who.signer, now.instant, held.charge.providerRef,
     win.days);
+}
+
+/** Every strike against a creator, whichever client's request it was
+ * (LEDGER 4gb: the ban is from the agency); null when unreadable. */
+export async function ugcStrikes(e: Env, creator: string) {
+  const all = await e.ports.store.operatorViewClientIds();
+  if (!all.ok) return null;
+  const out = [];
+  for (const client of all.clients) {
+    const l = await e.ports.store.list(client, "ugc-strike",
+      (s) => s.creator === creator);
+    if (!l.ok) return null;
+    out.push(...l.records.map((x) => x.record));
+  }
+  return out;
 }
 
 async function keepPosted(e: Env, i: ReturnType<
@@ -104,9 +124,12 @@ export async function marketingUgcAccept(e: Env, input: unknown):
     return marketingBillingRefuse(r.state === "accepted" ? "already-taken"
       : "not-open", `the request is ${r.state}`);
   }
-  const ban = await e.ports.store.list(i.client, "ugc-strike",
-    (s) => s.creator === i.creator && s.kind === "ban");
-  if ((ban.ok && ban.records.length > 0) || r.silent.includes(i.creator)) {
+  const strikes = await ugcStrikes(e, i.creator);
+  if (!strikes) {
+    return marketingBillingRefuse("store-failed", "cannot read the strikes");
+  }
+  if (strikes.some((s) => s.kind === "ban")
+    || r.silent.includes(i.creator)) {
     return marketingBillingRefuse("creator-banned",
       "the creator is banned, or went quiet on this request");
   }

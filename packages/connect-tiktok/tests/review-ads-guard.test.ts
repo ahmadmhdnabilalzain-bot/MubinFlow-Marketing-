@@ -43,7 +43,7 @@ const aud = (id: string) => ({ id, client: CLIENT, platform: "tiktok",
 const spec = (common: object = {}): any => ({ id: SPEC, client: CLIENT,
   period: "2026-12-01-31d", statusAtCreation: "paused", common: {
     objective: "sales", budget: { amount: "50.00", per: "day" },
-    total: "300.00", schedule: { start: "2026-12-10T08:00:00.000Z",
+    total: "350.00", schedule: { start: "2026-12-10T08:00:00.000Z",
       end: "2026-12-16T08:00:00.000Z" }, audiences: [AUD, AUD2],
     placements: ["feed"], bidding: { strategy: "lowest-cost" },
     creative: [CR1], tracking: { pixel: "CPIXEL001",

@@ -11,8 +11,22 @@ export class ShotRefused extends Error {
 type V3 = [number, number, number];
 const path = (p: PropertyKey[]) => p.map(String).join(".") || "(shot)";
 
+/** Every texture or panel picture a shot names, wherever it stands. */
+function namedFiles(v: unknown, at: string): [string, string][] {
+  if (!v || typeof v !== "object") return [];
+  return Object.entries(v).flatMap(([k, x]): [string, string][] =>
+    (k === "texture" || k === "image") && typeof x === "string"
+      ? [[`${at}${k}`, x]] : namedFiles(x, `${at}${k}.`));
+}
+
+/** A relative name with no way out of the folder and no address. */
+const outside = (file: string): boolean =>
+  /^([a-z][a-z0-9+.-]*:|[\\/])/i.test(file)
+  || file.split(/[\\/]/).includes("..");
+
 function semantic(s: Shot): string[] {
-  const out: string[] = [];
+  const out: string[] = namedFiles(s, "").filter(([, f]) => outside(f))
+    .map(([where]) => `${where}: name a file inside the texture folder`);
   const ids = new Set<string>();
   for (const o of s.objects) {
     if (ids.has(o.id)) out.push(`objects: id "${o.id}" is used twice`);

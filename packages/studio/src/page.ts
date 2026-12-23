@@ -16,10 +16,15 @@ export async function bundleRuntime(): Promise<string> {
   return r.outputFiles[0]?.text ?? '';
 }
 
+/** The staged name of a font: its whole path, so that two files called
+ * alike in different folders stay two files. */
+export const stagedFont = (file: string): string =>
+  file.replace(/[^\w.-]+/g, '_').slice(-200);
+
 export function pageHtml(pre: Prepared, script: string): string {
   const c = pre.composition;
   const faces = c.fonts.map((f) => `@font-face{font-family:"studio-${f.id}";`
-    + `src:url("fonts/${path.basename(f.file)}");font-weight:${f.weight};}`);
+    + `src:url("fonts/${stagedFont(f.file)}");font-weight:${f.weight};}`);
   const data = JSON.stringify(pre).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html><head><meta charset="utf-8">

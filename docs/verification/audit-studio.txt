@@ -1,0 +1,10 @@
+Studio live runs, 2026-12-23. Real code, real Chromium and ffmpeg.
+
+1. Scene route, final mode (folder with index.html and cues.json, the
+   kit sound engine registered), 540x960, 2 s:
+   ok, no refusals, no blocked requests; 60 frames h264 and an aac
+   track; loudness -14.7 LUFS, true peak -1.5 dBTP; an event the engine
+   does not know came back as unsounded "mystery@1".
+
+2. Composition route (renderFile): a counter from 2400 to 0, 1080x1920,
+   60 frames. First frame shows 2,400; last frame shows 0, centred.

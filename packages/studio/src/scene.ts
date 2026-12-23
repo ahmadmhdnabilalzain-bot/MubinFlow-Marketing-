@@ -33,8 +33,9 @@ export type Measure = Ctx['measure'];
 /** Layer order: explicit layer, then track order, then clip order. */
 export function orderedClips(c: Composition) {
   const all = c.tracks.flatMap((t, ti) => t.clips.map((clip, ci) => ({
-    clip, key: (clip.layer ?? ti) * 10000 + ti * 100 + ci })));
-  return all.sort((a, b) => a.key - b.key).map((x) => x.clip);
+    clip, layer: clip.layer ?? ti, ti, ci })));
+  return all.sort((a, b) => a.layer - b.layer || a.ti - b.ti || a.ci - b.ci)
+    .map((x) => x.clip);
 }
 
 /** Whether a clip is on screen at a (possibly fractional) frame. A

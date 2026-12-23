@@ -44,7 +44,8 @@ export function altFindings(s: Slot): Finding[] {
 /** The slot lies inside the days and the piece count the plan holds. */
 export function sizingFindings(s: Slot, z: MarketingPrepublishSizing,
   slotsInPeriod: number): Finding[] {
-  const start = Date.parse(`${z.periodStart}T00:00:00Z`);
+  // the plan's days are Dubai days
+  const start = Date.parse(`${z.periodStart}T00:00:00+04:00`);
   const due = Date.parse(s.dueAt);
   const out: Finding[] = [];
   if (due < start || due >= start + z.days * DAY) {

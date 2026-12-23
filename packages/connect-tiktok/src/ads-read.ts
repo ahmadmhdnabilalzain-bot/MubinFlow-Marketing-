@@ -96,7 +96,11 @@ async function span(ctx: TtCtx, token: string, key: string, id: string,
     page_size: String(PAGE_SIZE) });
     if (!r.ok) return r;
     rows.push(...tiktokAdRows(r.data.list, notRead));
-    if (p >= Number(r.data.page_info?.total_page ?? 1)) break;
+    const total = Number(r.data.page_info?.total_page ?? 1);
+    if (p >= total) break;
+    if (p === (ctx.o.maxPages ?? 5)) notRead.push({ what: `later rows, `
+      + `${s.from} to ${s.to}`, why: `TikTok holds ${total} pages; ${p} `
+      + "were read" });
   }
   return marketingOk({ rows });
 }

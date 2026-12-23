@@ -26,7 +26,9 @@ function adds(lines: readonly Row[], total: Row): boolean {
   const parts = lines.map((r) => marketingFigureValue(r.amount));
   const sum = marketingFigureValue(total.amount);
   if (sum === undefined || parts.some((p) => p === undefined)) return true;
-  return (parts as number[]).reduce((n, x) => n + x, 0) === sum;
+  // half a fil apart is the same figure: decimals do not add exactly
+  const added = (parts as number[]).reduce((n, x) => n + x, 0);
+  return Math.abs(added - sum) < 0.005;
 }
 
 function checkBridge(rows: Bridge, ctx: z.RefinementCtx) {

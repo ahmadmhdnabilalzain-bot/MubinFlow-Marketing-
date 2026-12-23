@@ -48,22 +48,23 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
       forward: forwardTo ? "queued" : "no-address", state: "open" });
     if (!parsed.success) return marketingRefuse("invalid-input",
       parsed.error.issues.map((x) => x.message).join("; "));
-    const put = await env.store.create(client, "support-entry",
-      parsed.data);
-    if (!put.ok && put.code === "exists") continue;
-    if (!put.ok) return marketingRefuse("store-failed", put.message);
-    const msg = await env.store.create(client, "client-message", {
-      id: `msg-${id}`, client, direction: "out", state: "queued",
-      reason: "support-received", text: ACK, to: i.email,
-      at: parsed.data.at });
-    if (!msg.ok) return marketingRefuse("store-failed", msg.message);
-    if (forwardTo) {
-      const fwd = await env.store.create(client, "client-message", {
+    // the entry and its messages are kept together, or none of them
+    const put = await env.store.transaction(client, async (tx) => {
+      const made = await tx.create(client, "support-entry", parsed.data);
+      if (!made.ok) return made;
+      const msg = await tx.create(client, "client-message", {
+        id: `msg-${id}`, client, direction: "out", state: "queued",
+        reason: "support-received", text: ACK, to: i.email,
+        at: parsed.data.at });
+      if (!msg.ok || !forwardTo) return msg.ok ? marketingOk() : msg;
+      const fwd = await tx.create(client, "client-message", {
         id: `fwd-${id}`, client, direction: "out", state: "queued",
         reason: "support-forward", text: forwardText(parsed.data),
         to: forwardTo, at: parsed.data.at });
-      if (!fwd.ok) return marketingRefuse("store-failed", fwd.message);
-    }
+      return fwd.ok ? marketingOk() : fwd;
+    });
+    if (!put.ok && put.code === "exists") continue;
+    if (!put.ok) return marketingRefuse("store-failed", put.message);
     return marketingOk({ entry: parsed.data });
   }
   return marketingRefuse("store-failed", "no free entry number");

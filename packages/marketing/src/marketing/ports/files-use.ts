@@ -7,23 +7,32 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { MarketingFiles } from "./files";
 
+/** Ends a stream that is not wanted, so that what it holds open is let
+ * go: one piece is asked for first, as an unstarted stream ignores a
+ * request to stop. */
+export async function marketingCloseStream(s: AsyncIterable<Uint8Array>) {
+  const it = s[Symbol.asyncIterator]();
+  await it.next().catch(() => undefined);
+  await it.return?.().catch(() => undefined);
+}
+
 /** Whether the file is there for this client; the file is opened and
- * left unread. */
+ * closed again. */
 export async function marketingFileThere(files: MarketingFiles,
   client: string, ref: string): Promise<boolean> {
   const r = await files.readStream(client, ref);
   if (!r.ok) return false;
-  await r.stream[Symbol.asyncIterator]().return?.();
+  await marketingCloseStream(r.stream);
   return true;
 }
 
-/** The size of a stored file in bytes, from opening it and reading none
+/** The size of a stored file in bytes, from opening it and keeping none
  * of it; null if it cannot be opened. */
 export async function marketingFileSize(files: MarketingFiles,
   client: string, ref: string): Promise<number | null> {
   const r = await files.readStream(client, ref);
   if (!r.ok) return null;
-  await r.stream[Symbol.asyncIterator]().return?.();
+  await marketingCloseStream(r.stream);
   return r.size;
 }
 
@@ -52,13 +61,19 @@ export async function marketingLocalFile(
   const dir = mkdtempSync(join(root ?? tmpdir(), "local-"));
   const path = join(dir, `file.${ref.split(".").pop() ?? "bin"}`);
   const done = () => rmSync(dir, { recursive: true, force: true });
-  const got = files.readToFile ? await files.readToFile(client, ref, path)
-    : await files.read(client, ref).then((r) => {
-      if (r.ok) writeFileSync(path, r.bytes);
-      return r.ok ? { ok: true as const, size: r.bytes.length } : r;
-    });
-  if (!got.ok) { done(); return { ok: false, message: got.message }; }
-  return { ok: true, path, size: got.size, done };
+  try {
+    const got = files.readToFile
+      ? await files.readToFile(client, ref, path)
+      : await files.read(client, ref).then((r) => {
+        if (r.ok) writeFileSync(path, r.bytes);
+        return r.ok ? { ok: true as const, size: r.bytes.length } : r;
+      });
+    if (!got.ok) { done(); return { ok: false, message: got.message }; }
+    return { ok: true, path, size: got.size, done };
+  } catch {
+    done();
+    return { ok: false, message: "the file could not be read" };
+  }
 }
 
 /** Bytes `start` up to `end` of a file, read from disk: one chunk of a

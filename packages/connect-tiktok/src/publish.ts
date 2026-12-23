@@ -80,6 +80,11 @@ function photoInit(p: Plan, urls: string[]) {
 }
 
 type Started = { publishId: string };
+/** How a refusal begins when TikTok may still have taken the call. */
+const UNSURE = ["TikTok gave no answer", "TikTok failed",
+  "TikTok's answer was not JSON"];
+const unknownInit = () => marketingRefuse("platform-error",
+  "outcome unknown: look at the account");
 
 type Film = { path: string; size: number; done: () => void };
 
@@ -120,12 +125,21 @@ async function begin(ctx: TtCtx, client: string, s: Session, p: Plan,
       total_chunk_count: plan.count } : { source: "PULL_FROM_URL",
       video_url: urls[0] };
     const init = video ? filmInit(p, source) : photoInit(p, urls);
+    // A pull or a photo post publishes on its own once taken: with no
+    // answer it is never started again. An upload sends nothing yet.
+    if (!film && steps.get("init") === "1") return unknownInit();
+    if (!film) await steps.set("init", "1");
     const r = await send(ctx, { client }, s.access, { method: "POST",
       ...init });
-    if (!r.ok) return r;
+    if (!r.ok) {
+      if (!film && !UNSURE.some((u) => r.message.startsWith(u))) {
+        await steps.set("init", "0");
+      }
+      return r;
+    }
     const id = r.json.data?.publish_id;
-    if (!isPublishId(id)) return marketingRefuse("platform-error",
-      "TikTok gave no usable publish id");
+    if (!isPublishId(id)) return film ? marketingRefuse("platform-error",
+      "TikTok gave no usable publish id") : unknownInit();
     await steps.set("publishId", id);
     if (film) {
       const url = r.json.data?.upload_url;

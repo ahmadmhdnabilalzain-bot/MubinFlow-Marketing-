@@ -18,7 +18,8 @@ import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingKeyedId, marketingNow } from "./common";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingRequiredReviewers } from "./orchestrator-reviewers";
-import { marketingExpertUseStep } from "./switches-expert";
+import { marketingExpertUseStep, marketingLiveChoice }
+  from "./switches-expert";
 import type { MarketingExpertOps } from "./switches-expert";
 import { marketingTx } from "./queue-seat";
 import { marketingVisualDocProblems } from "./floor-gate";
@@ -82,8 +83,10 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
   const found = await marketingFindDocument(s, v.client, step);
   const entry = marketingCatalogueEntry(step.artifact);
   const money = await moneyOf(s, v.client, v.period);
+  const running = marketingLiveChoice(live.records, today)
+    ?? live.records[0]!;
   const flags = await raised(s, v.client,
-    String(live.records[0]!.record["chosenAt"]));
+    String(running.record["chosenAt"]));
   if (money === "no-budget") return marketingActRefuse("facts-missing",
     "no budget is entered yet: nothing is reserved for the expert's choice");
   if (!found.ok || !entry || !money || !flags) return marketingActRefuse(

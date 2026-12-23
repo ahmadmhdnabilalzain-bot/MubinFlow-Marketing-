@@ -14,7 +14,6 @@ describe("arabic-brand-sheet", () => {
     const r = MarketingArabicBrandSheet.safeParse(good);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
-  const nf = (good.body as any).numbersAndFormats;
   const indic = () => {
     const g = structuredClone(good) as any;
     const n = g.body.numbersAndFormats;
@@ -57,7 +56,8 @@ describe("arabic-brand-sheet", () => {
         .toBe("body.numbersAndFormats.formats.3.machineForm");
     });
   it("keeps the rule for the written form on a Western sheet", () => {
-    expect(nf.formats).toHaveLength(6);
+    const p = "body.numbersAndFormats.formats.3.written";
+    expect(path(p, "+٩٧١ ٤ ٠٠٠ ٠٠٠٠")).toBe(p);
   });
   it.each([
     ["a machine form that is empty",

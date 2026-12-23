@@ -18,8 +18,10 @@ export type Code = MarketingConnectorCode;
 export type Ans<T extends object> = Promise<MarketingAnswer<T, Code>>;
 export type Json = Record<string, any>;
 
-/** Error codes the rate-limit page lists as throttling. */
-const THROTTLE = new Set([4, 17, 32, 341, 613]);
+/** Error codes the rate-limit page lists as throttling, the business
+ * use case ones of ads included (read 2026-12-23). */
+const THROTTLE = new Set([4, 17, 32, 341, 613, 80000, 80001, 80002,
+  80003, 80004, 80005, 80006, 80008, 80009, 80014]);
 /** Error codes and subcodes the error page ties to a token. */
 const TOKEN = new Set([102, 190]);
 const TOKEN_SUB = new Set([458, 459, 460, 463, 464, 467, 492]);
@@ -179,7 +181,9 @@ export async function send(ctx: MetaCtx, w: Who, token: string, c: Send,
   try {
     return marketingOk({ json: JSON.parse(dec(res.body)) as Json });
   } catch {
-    return marketingRefuse("platform-error", "Meta's answer was not JSON");
+    // A write may have taken: it is treated as no answer at all.
+    return marketingRefuse("platform-error",
+      "Meta gave no answer that can be read: it was not JSON");
   }
 }
 

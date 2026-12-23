@@ -255,7 +255,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
       difference: [{ say: "Photos before any work", source: "client: x" }],
       proof: [], notYet: [] };
       const maker = adsMaker({ ask: async (q) => { seen.push(q.task);
-        return ANSWER; }, form: async () => ({ ...FORM, client: CLIENT }),
+        return ANSWER; }, form: async () =>
+        ({ ...FORM, client: CLIENT }) as never,
       brief: async () => ({ business: "B", sector: "s", goals: "g",
         tone: "t", positioning }) });
       await maker(CLIENT, ORDER, PLAN);

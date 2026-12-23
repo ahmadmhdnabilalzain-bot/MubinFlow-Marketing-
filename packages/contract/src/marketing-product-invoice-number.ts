@@ -29,6 +29,10 @@ export function marketingInvoiceNumberParse(shown: string): {
   return { issuer: m[1] as string, year: Number(m[2]), number };
 }
 
+/** The year in Dubai, four hours ahead of UTC all year. */
+const gulfYear = (instant: string) =>
+  new Date(Date.parse(instant) + 4 * 3_600_000).getUTCFullYear();
+
 /** One invoice number, issued to one charge. The issuer is the
  * operator's own client slug (`operatorClient` in the operator
  * settings). Key: (issuer, year, number); a second key: the charge, so
@@ -41,6 +45,6 @@ export const MarketingInvoiceNumber = z.strictObject({
   charge: MarketingId,
   client: MarketingClientId,
   issuedAt: Timestamp,
-}).refine((n) => n.issuedAt.slice(0, 4) === String(n.year),
+}).refine((n) => gulfYear(n.issuedAt) === n.year,
   { message: "the year is the year it was issued", path: ["year"] });
 export type MarketingInvoiceNumber = z.infer<typeof MarketingInvoiceNumber>;

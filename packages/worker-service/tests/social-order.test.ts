@@ -39,10 +39,10 @@ function stub(o: { facts?: Partial<SocialFacts>; count?: number;
       const why = (o.senior ?? (() => []))(p);
       return why.length ? { ok: false, reasons: why } : { ok: true }; },
     repair: async (_c, _o, p) => { calls.repair++;
-      return { ...p, caption: { en: p.caption.en, ar: `خبز ${p.id}` } }; },
+      return { ...p, caption: { ...p.caption, ar: `خبز ${p.id}` } }; },
     revise: async (_c, _o, p, req) => { calls.revise++;
-      return { ...p, caption: { en: `${p.caption.en} (${req})`,
-        ar: p.caption.ar } }; },
+      return { ...p, caption: { ...p.caption,
+        en: `${p.caption.en} (${req})` } }; },
     acts: async () => acts.splice(0), settle: async () => {},
     deliver: async () => { calls.deliver++;
       return fails-- > 0 ? { ok: false, message: "disk full" }
@@ -129,7 +129,7 @@ describe("the first set (4rp, 4rr, 4rs)", () => {
   });
   it("planted: a piece with no Arabic is returned, repaired, then held",
     async () => {
-      const bad = (p: SocialPiece) => AR.test(p.caption.ar)
+      const bad = (p: SocialPiece) => AR.test(p.caption.ar ?? "")
         ? [] : ["no Arabic caption"];
       const noAr = stub({ senior: bad });
       noAr.ports.makeSet = async () => ({ ok: true,

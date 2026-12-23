@@ -102,6 +102,8 @@ export async function renderLottie(o: LottieRenderOptions)
   const browser = await chromium.launch({ executablePath: exe, args: ARGS });
   try {
     const page = await browser.newPage({ viewport: { width, height } });
+    // The file is drawn from its own bytes: nothing is fetched.
+    await page.route('**/*', (r) => r.abort());
     await page.setContent(PAGE(width, height));
     await page.addScriptTag({ content: playerText() });
     await page.evaluate((data) => new Promise<void>((done) => {
