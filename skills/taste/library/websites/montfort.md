@@ -10,7 +10,7 @@
   second (the page is drawn about 1.33 x its own size). Main walk 303 s,
   menu and Trading page 62 s. Phone walk lost; to be filmed again.
 - Store: montfort/ (desktop-walk.mp4, desktop-menu-trading.mp4, frames in
-  montfort-frames.tar with its list frames.md)
+  *-study-j-montfort-frames.tar with its list *-montfort-frames.md)
 
 Times are on desktop-walk.mp4 unless "menu" says the second recording. A
 faint blue striped box over the header and the wordmark from 6.6 to 49 s is
