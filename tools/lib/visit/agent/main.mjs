@@ -49,6 +49,7 @@ const m = { mode: 'desktop', count: 0, dir: DIR, x, sleep, status: 0,
   read: (f) => fs.readFile(f), size: async (f) => (await fs.stat(f)).size };
 
 function onEvent(method, p, send) {
+  if (m.net && method.startsWith('Network.')) m.net.push([method, p]);
   if (method === 'Network.responseReceived' && p.type === 'Document'
     && p.frameId === m.frame) m.status = p.response.status;
   if (method === 'Page.javascriptDialogOpening') {

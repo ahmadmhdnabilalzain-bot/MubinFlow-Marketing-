@@ -24,6 +24,7 @@ export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   fetch <file> [--out]   copy a recording or picture here
   watch <recording.mp4>  Gemini's timed account, and frames (paid by the
                          minute: cut long recordings before watching)
+  figures                weight, timings, 3D files, rate, height
   fps | gpu | proof
   keep <site> <files...> put files in our private store (and check them)
   kept [site] | kept fetch <site>/<file> [--out] | kept stop`;
