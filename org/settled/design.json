@@ -986,6 +986,178 @@
 "becomes": "holds"
 }
 ]
+},
+{
+"question": "Which PDF standard goes to the printer?",
+"answer": [
+"The one the printer names. When silent: CMYK PDF/X-3 from our",
+"kit, fonts embedded, 3 mm bleed. X-4 or X-1a only when asked."
+],
+"condition": [
+"X-1a needs a tool we do not run in the kit (a Scribus user may",
+"export it)."
+],
+"authority": [
+"brand-kit print-pdfx (what our tools write); logo pack",
+"file-matrix"
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/print.md",
+"line": 36,
+"says": "silent printer: X-1a",
+"becomes": "silent: the kit PDF/X-3"
+},
+{
+"file": "skills/graphic-designer/playbooks/prepare-print-files.md",
+"line": 101,
+"says": "send X-1a",
+"becomes": "send the kit PDF/X-3"
+},
+{
+"file": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
+"line": 39,
+"says": "X-1a when silent",
+"becomes": "X-3 when silent"
+},
+{
+"file": "packages/brand-kit/src/print-pdfx.ts",
+"line": 38,
+"says": "writes X-3",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "Which colour profile is used when the printer names none?",
+"answer": [
+"Coated: PSO Coated v3 (FOGRA51). Uncoated: PSO Uncoated v3",
+"(FOGRA52). Laminated: the matching laminate set. Stock",
+"unknown: no conversion yet."
+],
+"condition": [
+"The printer profile wins. A file made with another profile",
+"says which."
+],
+"authority": "business-kit colour-and-proofs [S5204][S5205]",
+"date": "2026-12-23",
+"places": [
+{
+"file": "packages/brand-kit/src/print-profile.ts",
+"line": 67,
+"says": "kit default is the Ghostscript CMYK profile",
+"becomes": "use FOGRA51/52 by stock, or state the bundled one"
+},
+{
+"file": "skills/business-kit-designer/library/f2/colour-and-proofs.md",
+"line": 21,
+"says": "FOGRA51 and 52",
+"becomes": "holds"
+},
+{
+"file": "skills/graphic-designer/frameworks/print.md",
+"line": 70,
+"says": "by paper type",
+"becomes": "add: FOGRA51 coated, FOGRA52 uncoated"
+}
+]
+},
+{
+"question": "Is an EPS file part of a logo delivery?",
+"answer": [
+"Yes: the logo kit writes SVG, EPS and PDF masters. A native AI",
+"file is not written."
+],
+"condition": "EPS is flat RGB; CMYK values travel in the PDF.",
+"authority": "brand-kit file-matrix (made); owner logo bans item 110",
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/business-kit-designer/playbooks/deliver-editable-sources.md",
+"line": 47,
+"says": "EPS not written",
+"becomes": "EPS written by the logo kit; AI not"
+},
+{
+"file": "skills/business-kit-designer/frameworks/formats-and-libraries.md",
+"line": 31,
+"says": "EPS not produced",
+"becomes": "EPS is produced"
+},
+{
+"file": "packages/brand-kit/src/file-matrix.ts",
+"line": 30,
+"says": "made",
+"becomes": "holds"
+},
+{
+"file": "skills/logo-designer/frameworks/file-matrix.md",
+"line": 29,
+"says": "SVG, EPS, PDF",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How thick is a UI icon stroke?",
+"answer": "1 to 1.25 px; 1.25 px at 16 px and below.",
+"condition": [
+"Screen interface icons. Print, signage and pictogram sets keep",
+"their own heavier line."
+],
+"authority": "Owner 4sd, ruled in ui-bans-2 item 6",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/web-developer/frameworks/brand-and-art-direction.md",
+"line": 155,
+"says": "1.5 px",
+"becomes": "1.25 px"
+},
+{
+"file": "skills/design-foundations/space/density-alignment-optical.md",
+"line": 77,
+"says": "1.5 to 2 px",
+"becomes": "1 to 1.25 px on screen"
+},
+{
+"file": "skills/graphic-designer/library/f1/sahaab-retouch-and-icons.md",
+"line": 50,
+"says": "2 px on 24 px",
+"becomes": "1.25 px on screen"
+},
+{
+"file": "docs/standards/ui-bans-2.md",
+"line": 26,
+"says": "1 to 1.25 px",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How fine may a foil line be?",
+"answer": [
+"Draw foil lines 0.3 mm or wider; 0.1 mm is the stated limit of",
+"the process and needs the finisher to agree."
+],
+"condition": "Foil on small Arabic is refused (under 8 pt).",
+"authority": "finishes-reference [S5211]; card libraries [judgment]",
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/business-kit-designer/library/f2/finishes-reference.md",
+"line": 21,
+"says": "holds to 0.1 mm",
+"becomes": "add: draw 0.3 mm"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-commerce.md",
+"line": 25,
+"says": "0.3 mm floor",
+"becomes": "holds"
+}
+]
 }
 ]
 }
