@@ -6,6 +6,7 @@ import { chooseForm, mountClipReveal, mountHScroll, mountMarquee, mountPin }
   from '@rt/scroll';
 import { clientLine } from '../../../org/client-arabic/lines';
 import type { Adapter, Done } from './core';
+import { langOf } from './lang';
 
 const wrap = (host: HTMLElement, css = ''): HTMLElement => {
   const box = document.createElement('div');
@@ -20,6 +21,14 @@ const unwrap = (_host: HTMLElement, box: HTMLElement): void => {
 const kidsOf = (box: HTMLElement): HTMLElement[] =>
   Array.from(box.children) as HTMLElement[];
 const clamp = (v: number): number => Math.min(1, Math.max(0, v));
+
+/** The stop button's words. Until the marquee's own Arabic is filed,
+ * an Arabic page takes the store's plain pause and play. */
+function stopWords(k: 'pause' | 'play', lang: 'en' | 'ar'): string {
+  const own = clientLine(`fx-marquee.${k}`);
+  if (lang === 'en') return own.en;
+  return own.ar === own.en ? clientLine(`ui-words.${k}`).ar : own.ar;
+}
 
 export const clipReveal: Adapter = (host, p, env) => {
   const b = mountClipReveal(host, env, { selector: ':scope > *',
@@ -45,8 +54,7 @@ export const marquee: Adapter = (host, p, env) => {
   btn.type = 'button';
   btn.style.cssText = 'font:inherit;margin-block-end:.5em';
   const say = (): void => {
-    btn.textContent = clientLine(`fx-marquee.${held ? 'play' : 'pause'}`)
-      .en;
+    btn.textContent = stopWords(held ? 'play' : 'pause', langOf(host));
   };
   say();
   btn.addEventListener('click', () => {
