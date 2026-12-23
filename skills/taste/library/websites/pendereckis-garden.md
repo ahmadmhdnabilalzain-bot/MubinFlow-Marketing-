@@ -14,11 +14,10 @@ Times below are seconds in the desktop recording (172 s) unless "phone"
 
 Entry, seven rooms (Maestro's Manor, The Park, Music Salon, Amphitheatre,
 Labyrinth, Studio, Garden of Memory), pop-ups, privacy, accessibility.
-Seen: entry, the Manor title, the Park map and one photograph, a room with
-markers round a house, a keyboard-instruction screen and a fly-through of a
-planted room with a four-step row. Not opened: Studio, Garden of Memory,
-privacy, accessibility, not-found. Which menu row led to each scene could
-not be read for certain.
+Seen: entry, the Manor title, the Park map and one photograph, the Music
+Salon, the Labyrinth, and the Park title on the phone. Not opened: the
+Amphitheatre, Studio, Garden of Memory, inside the Manor, privacy,
+accessibility, not-found. Each room has a number (01 to 07) by its name.
 
 ## 2. Arrival
 
@@ -40,11 +39,14 @@ First screen, nobody touching: 0 to 9 s desktop, 0 to 27 s phone. Static.
    about seventy round markers; a compass bottom right.
 4. A photograph (74 to 118 s): dark garden with a small deer, in a lightbox
    with arrows and a cross.
-5. Music room (126.6 to 128.5 s): points gather into a house with about
-   thirty markers floating round it; the view pans slowly.
-6. Keyboard instructions on plain ground (128.6 s), then the camera flies
-   low over banks of planting for 24 s: near points grow into large discs,
-   four numbered steps at the foot.
+5. Music Salon (126.6 to 128.5 s): points gather into a house with about
+   thirty markers (play and quotation marks) floating round it and one
+   larger play button on a line, "Stabat Mater"; the view pans slowly.
+6. Labyrinth: a short text on plain ground (128.6 s) says the hedge maze
+   hides music: find four fragments, using keyboard and mouse. The camera
+   then flies low over the hedges for 24 s; near points grow into large
+   discs; a spot found answers "Amazing! Please, find another spot!"; four
+   numbered steps at the foot count the fragments.
 
 ## 4. Models and scenes
 
@@ -77,10 +79,12 @@ as the menu button top left; compass bottom right.
 ## 9. Menu and moving about
 
 Open (52.3 to 52.7 s, 0.4 s): the seven room names slide in from the left
-with thin rules over the dimmed scene. Choosing a row (57.6 to 58.2 s): rows
-part, slide out, plain ground for about 0.5 s, the new scene builds from
-dots (1 to 2 s). Arrows on the room title change room (phone 36.3 to 39 s:
-title slides left, button flips, new name rises; about 2.5 s).
+with thin rules over the dimmed scene. Under the pointer a row pulls apart
+from its neighbours; choosing it (57.6 to 58.2 s) slides the list out, plain
+ground for about 0.5 s, and the new scene builds from dots (1 to 2 s).
+Near the logo a line and "Home" slide out beside it (about 0.3 s). Arrows
+on the room title change room (phone 36.3 to 39 s: title slides left, the
+next name rises; about 2.5 s).
 
 ## 10. Page changes
 
@@ -93,14 +97,16 @@ Every change goes through plain aubergine and a cloud of dots. 2 to 4 s.
 | ENTER | round, per-room colour | squeezes flat, flips | 0.4 s |
 | Menu row | cream | row under pointer shifts apart | 0.3 s |
 | Marker | round icon | press opens a lightbox | 0.5 s |
-| Lightbox | photograph | wipes down to close | 0.3 s |
+| Lightbox | wipes up, blurred, then sharp | cross: wipes down | 1 s |
 | Step numbers | 1 to 4 | current one lit | |
+| Logo | alone | "Home" slides out | 0.3 s |
 | Pointer in flight | ring | | |
 
 ## 12. Play
 
-Choose rooms, press markers, step through the planted room, turn the view
-with the keys or by dragging (instructions shown on screen).
+Choose rooms, press markers, and search the Labyrinth for four music
+fragments, moving with keyboard and mouse. The search is the one game, and
+it gives a reason to stay.
 
 ## 13. Pictures and film
 
@@ -108,9 +114,10 @@ Dim, natural photographs of the real garden. A deer stands in the one opened.
 
 ## 14. Sound
 
-Headphones are asked for. The desktop and phone tracks report sound; it was
-not heard by the viewer. Placement in space and which piece plays where are
-not judged.
+Headphones are asked for. Measured on the desktop track, not heard: silent
+until ENTER, then a broad swell; a quieter bed in the Park; melody-like
+lines under the photograph; short repeated bursts in the Labyrinth.
+Placement in space and which piece plays where are not judged.
 
 ## 15. Words
 
@@ -124,10 +131,11 @@ No sale. The aim is time spent and listening.
 
 ## 17. Phone
 
-Same entry and point garden, taller; room name wraps to two lines; rooms
-change with arrows; menu fills the screen with the seven rooms, Polski,
-social links, privacy and accessibility. The cookie bar takes about a fifth
-of the screen until accepted. 60 frames a second on the test machine.
+Same entry (without the headphone line) and point garden, taller; room name
+wraps to two lines; rooms change with arrows; menu fills the screen with
+the seven rooms, Polski, an accessibility icon, Instagram, privacy and
+accessibility. The cookie bar takes about a fifth of the screen until
+accepted. 60 frames a second on the test machine.
 
 Tablet: not looked at.
 
@@ -167,5 +175,13 @@ on one map give no order to follow.
 - Recipe: phone photogrammetry to a point cloud, a point shader, marker data,
   lightbox. The client supplies the walk-through and recordings.
 
-Missing before this is complete: Studio and Memory rooms, audio per marker,
-hover on markers, dragging, legal pages, not-found, tablet.
+## Second look
+
+| Item | Result |
+| --- | --- |
+| Date | 2026-12-23 |
+| Frames read | desktop and phone sheets, sampled through, 10 a second |
+| Corrected | Labyrinth and its game, room names, logo hover, lightbox |
+| Not rechecked | colour values, type sizes, section 18 figures |
+| Unseen | Amphitheatre, Studio, Memory, inside the Manor, drag, legal |
+| Also unseen | sound by ear, marker hover, not-found, tablet |
