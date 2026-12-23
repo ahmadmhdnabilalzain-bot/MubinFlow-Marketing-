@@ -8,7 +8,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { DEFAULT_PURPOSE, type CrmCtx, type Provider } from "./ctx";
 import { DEFAULT_MAX_BYTES, type HttpResponse } from "./http";
-import { zohoKey } from "./zoho-token";
+import { NO_GRANT, zohoKey } from "./zoho-token";
 
 export type Code =
   | "invalid-input" | "not-permitted" | "not-connected" | "not-found"
@@ -93,7 +93,11 @@ async function refuseFor(ctx: CrmCtx, client: string, p: Provider,
     return marketingRefuse("rate-limited", `${said}. Come back after `
       + `${new Date(until).toISOString()} (a wait of ours).`);
   }
-  if (res.status === 401 && p === "zoho") ctx.zoho.delete(client);
+  if (res.status === 401 && p === "zoho") {
+    // a renewed token is dropped, to be renewed; a plain one cannot be
+    if (!ctx.zoho.delete(client)) return marketingRefuse("token-lapsed",
+      `${NO_GRANT} (${said})`);
+  }
   if (res.status === 401 || res.status === 403) {
     return marketingRefuse("token-lapsed", said);
   }
