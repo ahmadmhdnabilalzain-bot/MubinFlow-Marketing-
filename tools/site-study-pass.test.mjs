@@ -70,3 +70,11 @@ test('a mark needs its study on file', () => {
   fs.writeFileSync(path.join(dir, 'a.md'), study());
   assert.deepEqual(wrongMarks(bar(ref), dir), []);
 });
+
+test('5ao: the site the owner dropped stays off his list of 53', () => {
+  const file = new URL('../org/sector-bar.json', import.meta.url);
+  const refs = JSON.parse(fs.readFileSync(file, 'utf8')).sectors
+    .flatMap((s) => s.references.map((r) => r.name));
+  assert.equal(refs.length, 53);
+  assert.ok(!refs.some((n) => /into the storm/i.test(n)));
+});

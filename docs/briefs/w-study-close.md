@@ -12,7 +12,7 @@ or `LEDGER.md`.
 
 ## Goal
 
-The owner's order: his 54 reference websites are studied so fully that
+The owner's order: his 53 reference websites are studied so fully that
 nobody has to do it again. Each site below has a study file; most owe
 one return visit. You wrote none of them. Bring your sites, one after
 the other, to a state where nothing is open.
@@ -49,7 +49,7 @@ Branch `claude/w-study-close-<lane>`, based on
 | r19 | pendereckis-garden, bennos-light (check-18) |
 | r20 | artis-milky-way, esa-eclipse-trio, monet-100 (check-7) |
 | r21 | rspca-animal-futures, floema (check-12) |
-| r22 | sea-shepherd-no-fishing-net (study-f), into-the-storm (check-19) |
+| r22 | sea-shepherd-no-fishing-net (study-f) |
 | r23 | springs, gucci-dive, both dior, moncler (check-11), films only |
 
 Where two branches are named, read both and join them by hand: a line

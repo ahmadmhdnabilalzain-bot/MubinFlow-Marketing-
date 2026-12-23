@@ -12,7 +12,7 @@
 > Created but refused for the account's session limit (send each one
 > message when a place is free, never create it again): r7, r20, the ads
 > mends. Not created: r4, r5, r6, r13, r15, r16, r22, r23, frame rate, no
-> drawn objects. CONFIRMED BY THE LEAD: 1 of 54,
+> drawn objects. CONFIRMED BY THE LEAD: 1 of 53,
 > Lando Norris (file on claude/w-study-close-r3; joined with the study).
 > Pull request 68 replaces 67.
 
@@ -58,11 +58,10 @@ is in this repository. Read, in this order, before the first word to him:
 
 ## The state in ten lines
 
-- THE ORDER (5ag): the study of his 54 websites first. No social work, no
+- THE ORDER (5ag): the study of his 53 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 1 of 54 (Lando Norris, 20:50Z). 53 have a
-  study file; most owe one
-  return visit and some owe sheets.
+- Confirmed by the lead: 1 of 53 (Lando Norris). The owner dropped Into
+  the Storm (5ao). Most sites owe one return visit, some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
 - Two mends are finished but not reviewed (launch, ads); frame rate and
@@ -104,7 +103,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5ao. A push of notes alone carries [skip ci].
+- Next ledger number: 5ap. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 

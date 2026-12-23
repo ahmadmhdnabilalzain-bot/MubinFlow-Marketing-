@@ -102,8 +102,8 @@ fault is open and all checks are green. The plan (43 items) went to him.
   Google Ads approval, the Meta Threads review, real ad accounts.
 - The exact link of the Polestar 3D site, if he has one.
 
-Not yet put to him: whether Into the Storm stays under climate (it is a
-rescue documentary); how a study made from films alone counts.
+Into the Storm: he dropped it (5ao), so 53 sites. Told to him on 23
+December: a site known only from films counts as "from films".
 
 ## Limits that never change
 
