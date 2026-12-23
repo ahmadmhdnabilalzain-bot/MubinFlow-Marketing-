@@ -21,7 +21,7 @@ export {
   checkStaging, protectedStagingFiles, testModesOk,
 } from "./staging";
 export {
-  applyPlan, isMail, mailDiff, planChanges, planPartHash, restoreZone,
+  applyPlan, isMail, mailDiff, planChanges, planPartHash,
   snapshot,
 } from "./dns";
 export type { Change, DnsProvider, DnsRecord, Plan, Snapshot } from "./dns";
