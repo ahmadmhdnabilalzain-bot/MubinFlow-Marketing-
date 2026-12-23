@@ -76,6 +76,20 @@ async function document(g: Go, about: Extract<In["about"],
   return r.ok ? marketingOk({ post: "" }) : r;
 }
 
+/** Whether this very change (same id, same thing, same words) is
+ * already recorded. */
+async function alreadySent(s: MarketingStoreOps, i: In): Promise<boolean> {
+  const had = await s.get(i.client, "client-change", i.id);
+  if (!had.ok || had.record.wordsData !== i.wordsData) return false;
+  const was = had.record.about;
+  if (i.about.type === "piece") {
+    return was.type === "piece" && was.action === i.about.action;
+  }
+  return was.type === "document" && was.artifact === i.about.artifact
+    && was.version === i.about.version && was.period === i.about.period
+    && was.key === i.about.key;
+}
+
 async function ask(p: Ports, input: unknown):
   Promise<MarketingActAnswer<{ id: string }>> {
   const d = marketingDoor(MarketingChangesIn, input);
@@ -86,6 +100,8 @@ async function ask(p: Ports, input: unknown):
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
   const tx = await marketingTx(p.store, i.client, async (s) => {
+    // the same change sent again is answered as it was
+    if (await alreadySent(s, i)) return marketingOk({});
     const g = { s, i, signer: seat.signer, now: seat.now, today: day.date };
     const moved = i.about.type === "piece"
       ? await piece(g, i.about.action) : await document(g, i.about);
