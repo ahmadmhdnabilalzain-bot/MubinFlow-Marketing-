@@ -5,20 +5,14 @@ Verified: 2026-12-14
 When you need X, read from the line of Y: the loop is under "Minimal
 code"; the numbers are under "Settings"; one section per use follows.
 
-**Objects are never drawn in code.** A thing a visitor would name
-is a generated picture or film, the client's own picture, or a 3D model
-that is generated, scanned or supplied. Ask the picture seat for it.
-The `cap-physics-starter` is refused: its pile is built from shapes.
-Use the physics notes only for the page's own cards, words and
-supplied models.
-
 ## Technique
 
 Run a Rapier world on a fixed 1/60 s step, draw it with interpolated
 poses, push bodies with impulses inside the step, and stop stepping and
-drawing when everything sleeps. Four uses, with working code in the starter
+drawing when everything sleeps. Uses, with working code in the starter
 `templates/cap-physics-starter/` (copy it with `site_workspace` act
-`seed`, then `install`, `build`, `preview`):
+`seed`, then `install`, `build`, `preview`; the items in a pile are
+supplied models you load yourself):
 a pile you can throw (01), a pointer-repelled cluster (02), magnetic
 buttons with a custom cursor (03), cards that fall into their layout
 slots (04), plus a no-engine inertia page (inertia). Everything has a
@@ -80,11 +74,9 @@ Demand loop: draw only while something moves
 sim.awake > 0 || held; })`. Pointer, resize and button handlers call
 `wake()`. At rest the page runs zero frames.
 
-One size table feeds both the mesh and the collider
-(`src/lib/items.js`): rounded box = `RoundedBoxGeometry` plus
-`roundCuboid`; capsule = `CapsuleGeometry` plus `capsule`; coin =
-`LatheGeometry` plus `roundCylinder`; ring = `TorusGeometry` plus a
-`convexHull` of every fifth vertex.
+Each item is a supplied model loaded from its file; its collider is a
+box, a round cylinder or a convex hull of the model's own vertices,
+sized from the same bounds as the mesh.
 
 ## Pile you can throw
 

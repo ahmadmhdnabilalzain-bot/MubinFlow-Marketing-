@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ce6f2bceac",
+   "hash":"401e7775f4",
    "tags":[
-   "read","motion","catalogue","piece","ideas","renders","code","moves"
+   "read","motion","catalogue","piece","ideas","renders","moves","checks"
   ],"sections":[
    [18,1,"Motion design"],
    [20,2,"What this pack is for"],
@@ -48,9 +48,10 @@
   ]},
   {"file":
    "character-and-rigs.md",
-   "hash":"e64e28a9c1",
+   "hash":"1c2c306e00",
    "tags":[
-   "frames","character","poses","frame","holds","loops","lottie","parts"
+   "frames","character","poses","frame","holds","loops","lottie",
+   "judgment"
   ],"sections":[
    [1,1,"Two-dimensional character and object animation, and rigs"],
    [13,2,"Decide the scope first"],
@@ -60,10 +61,10 @@
    [74,2,"Lip sync"],
    [84,2,"Loops"],
    [93,2,"Formats for delivery of the rig"],
-   [119,2,"Checks"],
-   [129,2,"Failure modes"],
-   [138,2,"Read today"],
-   [146,2,"Choosing"]
+   [115,2,"Checks"],
+   [125,2,"Failure modes"],
+   [134,2,"Read today"],
+   [142,2,"Choosing"]
   ]},
   {"file":
    "choreography.md",
@@ -84,22 +85,22 @@
   ]},
   {"file":
    "code-or-generation.md",
-   "hash":"600456f1a6",
+   "hash":"eb1692e548",
    "tags":[
-   "generation","code","shot","footage","real","client's","light",
-   "motion"
+   "generation","code","shot","footage","light","product","real",
+   "client's"
   ],"sections":[
    [1,1,"Code or generation: how a shot is made"],
    [15,2,"What is judged, and what makes a render cheap"],
    [33,2,"The ladder, cheapest first"],
-   [56,2,"What code draws well"],
-   [75,2,"What code finds hard"],
-   [83,2,"What generation must never be asked for"],
-   [90,2,"Deciding a shot"],
-   [103,2,"After a shot is generated"],
-   [119,2,"Worked mini-example"],
-   [131,2,"Failure modes"],
-   [152,2,"Choosing"]
+   [57,2,"What code draws well"],
+   [76,2,"What code finds hard"],
+   [84,2,"What generation must never be asked for"],
+   [91,2,"Deciding a shot"],
+   [104,2,"After a shot is generated"],
+   [120,2,"Worked mini-example"],
+   [132,2,"Failure modes"],
+   [153,2,"Choosing"]
   ]},
   {"file":
    "compositing-basics.md",
@@ -154,7 +155,7 @@
   ]},
   {"file":
    "craft-lines.md",
-   "hash":"4f7b1ff154",
+   "hash":"a5e220d729",
    "tags":[
    "frame","lines","frames","word","read","type","zone","cent"
   ],"sections":[
@@ -204,19 +205,19 @@
   ]},
   {"file":
    "device-frames.md",
-   "hash":"7d89bb6db4",
+   "hash":"7d2b65f454",
    "tags":[
-   "screen","frame","device","corner","frames","judgment","text","cent"
+   "screen","device","frame","corner","frames","picture","text","filmed"
   ],"sections":[
    [1,1,"Device frames, screen replacement and perspective"],
-   [10,2,"Frames: drawn, not borrowed"],
-   [26,2,"Size and legibility on the canvas"],
-   [37,2,"Perspective and turns"],
-   [56,2,"Screen replacement on filmed footage"],
-   [83,2,"Right to left products"],
-   [91,2,"Checks"],
-   [104,2,"Failure modes"],
-   [115,2,"Choosing"]
+   [10,2,"Frames: a picture of a device, or none"],
+   [27,2,"Size and legibility on the canvas"],
+   [38,2,"Perspective and turns"],
+   [57,2,"Screen replacement on filmed footage"],
+   [84,2,"Right to left products"],
+   [92,2,"Checks"],
+   [105,2,"Failure modes"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "easing-and-springs.md",
@@ -1077,21 +1078,21 @@
   ]},
   {"file":
    "tool-motion-libraries.md",
-   "hash":"9fdbad99f7",
+   "hash":"7dfcdf18b6",
    "tags":[
-   "three","rendered","motion","scene","canvas","scroll","gsap","times"
+   "three","rendered","scene","motion","canvas","scroll","const","gsap"
   ],"sections":[
    [1,1,"GSAP, anime.js, three, PixiJS and D3: movement, depth, …"],
    [12,2,"Licence rules, one line each (no legal advice)"],
    [32,2,"GSAP (kept out of the product) and anime.js"],
    [50,2,"three: depth and 3D"],
-   [92,2,"PixiJS: filtered 2D"],
-   [118,2,"D3: a chart in SVG"],
-   [137,3,"What makes three look expensive or cheap"],
-   [173,2,"Motion and native scroll for the live web, read 2026-12…"],
-   [203,2,"Choosing"],
-   [226,2,"Failure modes met"],
-   [235,2,"Checks on the output"]
+   [93,2,"PixiJS: filtered 2D"],
+   [119,2,"D3: a chart in SVG"],
+   [138,3,"What makes three look expensive or cheap"],
+   [174,2,"Motion and native scroll for the live web, read 2026-12…"],
+   [204,2,"Choosing"],
+   [227,2,"Failure modes met"],
+   [236,2,"Checks on the output"]
   ]},
   {"file":
    "tool-remotion.md",
@@ -1311,7 +1312,7 @@
   ]},
   {"file":
    "canvas-and-3d-2.md",
-   "hash":"1652396037",
+   "hash":"284ae2370d",
    "tags":[
    "const","judgment","canvas","reduced","width","drag","height","still"
   ],"sections":[

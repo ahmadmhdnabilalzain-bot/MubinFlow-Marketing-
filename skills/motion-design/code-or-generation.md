@@ -34,10 +34,11 @@ whether to go there at all.
 
 Cost and risk order the routes; it never says one is lesser work.
 
-1. **Code draws it.** Type, shapes, charts, screens, device frames,
-   logos, patterns, gradients, procedural texture, particles with a
-   seed, simulated physics, lit and shaded three-dimensional scenes, a
-   camera move over a supplied still.
+1. **Code sets it.** Type, charts, interface screens, the logo,
+   licensed icons, gradients, patterns, particles with a seed, colour,
+   light, sky and ground, a camera move over a supplied still. A thing
+   a viewer would name (a product, a device, a room, a person) is never
+   made here: it comes from a file.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).

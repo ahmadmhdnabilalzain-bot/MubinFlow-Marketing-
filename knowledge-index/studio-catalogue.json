@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3980027874",
+   "hash":"1bdd434696",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -27,14 +27,13 @@
    [402,3,"Data race"],
    [409,3,"Warped type"],
    [415,3,"Stylise"],
-   [429,3,"Map route and globe arcs"],
-   [434,3,"Particles"],
-   [441,3,"Filter-built transitions"],
-   [465,3,"Baked 2D physics"],
-   [471,3,"Flow diagram"],
-   [479,3,"Track pin"],
-   [486,3,"Layers made for the order"],
-   [503,3,"Reel summary"]
+   [429,3,"Particles"],
+   [436,3,"Filter-built transitions"],
+   [460,3,"Baked 2D physics"],
+   [466,3,"Flow diagram"],
+   [474,3,"Track pin"],
+   [481,3,"Layers made for the order"],
+   [498,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -102,15 +101,6 @@
    [151,2,"halation (finish)"],
    [186,2,"optics (finish)"],
    [214,2,"light-sweep (finish)"]
-  ]},
-  {"file":
-   "geo.md",
-   "hash":"2b9e638191",
-   "tags":[
-   "default","route","number","city","abu-dhabi","dubai","safe","width"
-  ],"sections":[
-   [1,1,"Studio catalogue: Map route and globe arcs"],
-   [6,2,"geo-route"]
   ]},
   {"file":
    "graphics-2.md",
@@ -262,7 +252,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"8dc4a2916a",
+   "hash":"7e75e4f9aa",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
@@ -276,14 +266,13 @@
    [130,3,"path-morph"],
    [134,3,"data-race"],
    [139,3,"text-warp"],
-   [143,3,"geo"],
-   [147,3,"particles"],
-   [151,3,"physics2d"],
-   [155,3,"diagram"],
-   [160,3,"track-pin"],
-   [165,3,"made"],
-   [176,3,"Steps of a motion (optional keys of motion, beside the …"],
-   [219,3,"The script of a spoken reel or story (optional key adSc…"]
+   [143,3,"particles"],
+   [147,3,"physics2d"],
+   [151,3,"diagram"],
+   [156,3,"track-pin"],
+   [161,3,"made"],
+   [172,3,"Steps of a motion (optional keys of motion, beside the …"],
+   [215,3,"The script of a spoken reel or story (optional key adSc…"]
   ]},
   {"file":
    "stylise.md",

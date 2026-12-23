@@ -426,11 +426,6 @@ steps, by family. Open the file of the family you need.
   of the picture, and can flatten the tones under them: a cel or comic-panel
   look.
 
-### Map route and globe arcs
-
-- [geo-route](geo.md#geo-route): A route drawn from one UAE city to another on
-  a flat map, with a dot at its head and both city names in English or Arabic.
-
 ### Particles
 
 - [particles](particles.md#particles): Confetti that bursts and falls, dust

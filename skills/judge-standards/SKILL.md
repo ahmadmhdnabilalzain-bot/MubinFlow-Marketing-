@@ -34,3 +34,9 @@ be judged.
 - [floor guidelines](guidelines.md): every guideline, met or not met
 - [reference notes](reference-notes.md): the sites, and what is filed of each
 
+## First of all
+
+First question, of every piece you see: is there any object, product, person,
+device or place here that is not from a photograph, film, generated picture or
+detailed model? A yes sends it back: name the thing, and fail that piece with
+your lowest marks, or let it lose.

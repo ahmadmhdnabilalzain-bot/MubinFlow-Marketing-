@@ -2,17 +2,13 @@
 
 Verified: 2026-12-14
 
-**Objects are never drawn in code.** A thing a visitor would name
-is a generated picture or film, the client's own picture, or a 3D model
-that is generated, scanned or supplied. Ask the picture seat for it.
-The `cap-perf-starter` is refused: its hero is built from shapes. Use
-the loading and budget notes with a supplied model or a film.
-
 ## Technique
 
 Poster first, live scene behind it, budgeted by pixels. Start from
 the starter `templates/cap-perf-starter/` (seed it with
-`site_workspace`, then write your own scene and posters). Pieces:
+`site_workspace`; supply `public/models/product.glb`, a record-bearing
+model, and `public/poster-wide.webp` and `poster-tall.webp`, stills of
+it; the build stops until all three are there). Pieces:
 
 1. `tier.js` classifies the GPU before three.js exists (poster, low,
    high; software GL gets the poster only).

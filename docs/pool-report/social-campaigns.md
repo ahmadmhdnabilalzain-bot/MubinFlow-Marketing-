@@ -21,19 +21,19 @@ measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 268 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 276 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4792 sources, 26500 KB.
+4791 sources, 26499 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 222 KB |
+| rules | 29 | 221 KB |
 | craft | 1693 | 10888 KB |
 | taste | 77 | 229 KB |
-| studies | 2697 | 13556 KB |
-| review-bar | 251 | 1322 KB |
+| studies | 2696 | 13554 KB |
+| review-bar | 251 | 1323 KB |
 | order-steps | 45 | 284 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,7 +46,7 @@ Ingest journal: 268 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2468 (12909 KB) are shared with some services; 537 (2969 KB) are this
+2467 (12907 KB) are shared with some services; 537 (2969 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 402 KB | 102987 |
-| review | 231 KB | 59214 |
-| plan | 193 KB | 49526 |
-| study | 542 KB | 138658 |
-| all | 188 KB | 48076 |
+| make | 402 KB | 102951 |
+| review | 231 KB | 59177 |
+| plan | 193 KB | 49490 |
+| study | 541 KB | 138591 |
+| all | 188 KB | 48039 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 277064 | 69266 |
+| stable door prefix (cached) | 276917 | 69229 |
 | pack list after it | 462 | 116 |
 
 By size, 91.0 per cent of a call is the stable prefix, which a warm call reads

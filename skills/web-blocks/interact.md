@@ -76,27 +76,9 @@ Props (JSON):
 
 ## lanyard
 
-**Not on client pages:** it draws a badge on a rope in code; objects
-are never drawn in code: ask the picture seat for a generated picture
-or film, or use the client's own picture or a supplied 3D model. The
-assembler refuses this block; do not place it.
-
-A name badge hanging on a rope; the visitor can grab it, throw it and
-watch it swing to rest.
-
-**Package:** `@payroll/marketing-site-runtime`, `mountLanyard` (mount)
-**Needs:** none
-**Budget:** 9000 bytes gzip, 16 ms a frame
-**Reduced motion:** One posed badge on its rope; nothing moves.
-**Right to left:** yes; The badge hangs centred; its words follow the
-page direction.
-**No-script fallback:** The three lines as plain text.
-
-Props (JSON):
-
-- `links` (integer, default `6`): Joints in the rope. values: 3 to 10
-- `length` (number, default `1.2`): Rope length in metres. values: 0.6 to
-  2
+**Withdrawn:** it draws a badge on a rope in code; objects are never
+drawn in code: ask the picture seat for a generated picture or film,
+or use the client's own picture or a supplied 3D model.
 
 ## live-cursors
 

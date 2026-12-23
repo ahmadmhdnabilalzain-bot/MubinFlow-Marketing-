@@ -140,10 +140,6 @@ Props outside what the component takes are refused.
 - text-warp: A hero line bent along an arc, a travelling wave, a flag pinned
   where reading starts, or a bulge. Needs: text.
 
-### geo
-- geo-route: A route drawn from one UAE city to another on a flat map, with
-  a dot at its head and both city names in English or Arabic.
-
 ### particles
 - particles: Confetti that bursts and falls, dust that drifts and glints, or
   sparks that fly and die, drawn on one canvas over the picture.

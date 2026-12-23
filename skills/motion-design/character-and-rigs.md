@@ -103,14 +103,10 @@ limits (video-production `accessibility.md`).
   platform; features vary by runtime and the Canvas renderer lacks
   layer masks and bitmap cache, while the WebGL renderer supports
   every editor feature [S31][S32]. Strong where the character reacts
-  to input; for a fixed video use the runtime's frame export or
-  rebuild the rig in code.
-- **Code rig** (SVG or canvas in a renderer): total control and
-  determinism; the cost is authoring time.
-- **Desktop tool project** (After Effects, Apple Motion): the system
-  does not use it; the rig is built in code instead, with parts,
-  pivots and a pose list
-  [S34][S35].
+  to input; for a fixed video use the runtime's frame export of the
+  client's own file.
+- **No drawn figures**: a character is a generated picture or film, or
+  the client's own artwork file. None is built from shapes in code.
 
 Rule: pick the format by where it will play. A video output
 means any of them render to frames; an interactive product means Rive

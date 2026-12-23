@@ -64,7 +64,8 @@ export function banOf(d) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const blocks = await collect();
   const files = { [JSON_FILE]: buildJson(blocks) };
-  for (const [name, text] of Object.entries(buildPages(blocks, banOf))) {
+  for (const [name, text] of Object.entries(buildPages(blocks, banOf,
+    (d) => Object.hasOwn(DRAWN_BLOCKS, d.id)))) {
     files[path.join(DIR, name)] = text;
   }
   // the website pool's block segment, from the catalogue just built

@@ -20,11 +20,11 @@ token is counted as four characters unless a line says it was measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 45 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
+Ingest journal: 46 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-2094 sources, 12658 KB.
+2094 sources, 12659 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Ingest journal: 45 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 | craft | 956 | 6477 KB |
 | taste | 41 | 130 KB |
 | studies | 835 | 4493 KB |
-| review-bar | 215 | 1222 KB |
+| review-bar | 215 | 1223 KB |
 | order-steps | 21 | 136 KB |
 
 - rules: Ban lists, standards and owner rules binding every output

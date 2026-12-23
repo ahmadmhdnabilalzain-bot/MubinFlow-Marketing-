@@ -7,6 +7,7 @@
 // fresh best. The owner's judging hold applies exactly as in the floor
 // gate: assertJudgingOpen, then ensureReferences.
 import fs from 'node:fs';
+import { EYE_QUESTION } from './eye-question.mjs';
 import { keptAsk } from './bar-keep.mjs';
 import { shuffler } from './floor-run.mjs';
 import { assertSees } from './seat-eyes.mjs';
@@ -86,7 +87,7 @@ export function judgeTask({ blind, vision, siteUrl }) {
   const body = blind.map((s) => [`## Set ${s.label}`,
     ...s.concepts.map((c, i) => `### ${s.label}${i + 1}\n${c}`)]
     .join('\n\n')).join('\n\n');
-  return [`The client's site: ${siteUrl ?? '(not given)'}`,
+  return [EYE_QUESTION, `The client's site: ${siteUrl ?? '(not given)'}`,
     `The client's own words: ${String(vision).trim()}`, '',
     `Judge on: ${CRITERIA.join('; ')}.`, '', body, '',
     'Reply with JSON only: {"setRanks":["<best label>", ...],'

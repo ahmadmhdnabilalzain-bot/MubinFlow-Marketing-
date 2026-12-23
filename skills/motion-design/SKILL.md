@@ -164,7 +164,7 @@ Craft, once an idea is chosen:
 - [Holds and ambient motion](holds-and-ambient-motion.md): read
   for holds.
 - [The product and the hook frame](product-and-hook-frame.md):
-  read to plan the first seconds or draw a product in code.
+  read to plan the first seconds and show the product from a file.
 - [End cards](end-cards.md): read to design the last card.
 - [Transitions](transitions.md): read when joining scenes;
   [timings](transition-timings.md) for eight joins by job.

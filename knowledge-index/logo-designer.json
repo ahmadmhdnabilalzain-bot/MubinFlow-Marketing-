@@ -1145,16 +1145,17 @@
   ]},
   {"file":
    "mockups.md",
-   "hash":"e2a2a88452",
+   "hash":"93cd262cac",
    "tags":[
-   "mark","licence","mock-ups","client","scene","fails","really","route"
+   "mark","mock-ups","client","licence","scene","fails","really",
+   "rendered"
   ],"sections":[
    [1,1,"Framework: mock-ups, in the studio and in front of the …"],
    [5,2,"When to use"],
    [12,2,"Rules"],
    [26,2,"How to make one without a paid set"],
-   [47,2,"Quality gate"],
-   [55,2,"Choosing"]
+   [48,2,"Quality gate"],
+   [56,2,"Choosing"]
   ]},
   {"file":
    "naming-and-tagline-lockups.md",

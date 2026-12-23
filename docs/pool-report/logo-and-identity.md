@@ -21,7 +21,7 @@ measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 221 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 223 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
@@ -33,7 +33,7 @@ Ingest journal: 221 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | craft | 911 | 6049 KB |
 | taste | 141 | 392 KB |
 | studies | 2260 | 11016 KB |
-| review-bar | 208 | 1177 KB |
+| review-bar | 208 | 1178 KB |
 | order-steps | 34 | 217 KB |
 
 - rules: Ban lists, standards and owner rules binding every output

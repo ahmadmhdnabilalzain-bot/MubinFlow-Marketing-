@@ -53,9 +53,8 @@ const cam = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, .1, 100);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x223, 2));
 const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(3, 5, 2);
 scene.add(sun);
-for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(
-  new THREE.TorusKnotGeometry(.8, .25, 700, 64),
-  new THREE.MeshStandardMaterial({ color: [0xd9a441, 0xe8d9b5, 0xb8691f][i] }));
+const item = await new GLTFLoader().loadAsync('/item.glb');  // supplied
+for (let i = 0; i < 3; i++) { const m = item.scene.clone();
   m.position.set(i * 6 - 6, 0, i * -4); scene.add(m); }
 
 // Camera rail: scroll 0..1 -> position and look-at along two curves.

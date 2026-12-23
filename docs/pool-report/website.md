@@ -20,18 +20,18 @@ token is counted as four characters unless a line says it was measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 668 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 697 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4931 sources, 27674 KB.
+4930 sources, 27653 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 281 KB |
-| craft | 1738 | 11049 KB |
+| craft | 1738 | 11042 KB |
 | taste | 94 | 297 KB |
-| studies | 2764 | 14358 KB |
+| studies | 2763 | 14345 KB |
 | review-bar | 242 | 1289 KB |
 | order-steps | 61 | 400 KB |
 
@@ -45,7 +45,7 @@ Ingest journal: 668 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2384 (12451 KB) are shared with some services; 760 (4596 KB) are this
+2383 (12449 KB) are shared with some services; 760 (4578 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 470 KB | 120404 |
 | review | 290 KB | 74248 |
 | plan | 255 KB | 65165 |
-| study | 608 KB | 155588 |
+| study | 608 KB | 155553 |
 | all | 247 KB | 63248 |
 
 - make opens: rules, craft, taste
