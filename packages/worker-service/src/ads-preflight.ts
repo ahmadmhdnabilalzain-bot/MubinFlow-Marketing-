@@ -50,8 +50,10 @@ export const GATE = { key: "claims", question: "Does the ad promise "
   + "or use an unproven superlative such as best, first or guaranteed? "
   + "Say clear only if it has none of these; stop if it has any." };
 
-const material = (c: AdsCreative) =>
-  `English: ${c.text.en}\nArabic: ${c.text.ar}`;
+const material = (c: AdsCreative) => [
+  `English: ${c.text.en}`, `Arabic: ${c.text.ar}`,
+  ...Object.entries(c.search ?? {}).map(([k, v]) =>
+    `${k}: ${v.join(" | ")}`)].join("\n");
 
 async function readOne(read: PanelRead, c: AdsCreative,
   k: { key: string; question: string }) {
@@ -130,8 +132,8 @@ export function inAdviceOrder(cs: AdsCreative[], a: PreflightAdvice):
 export function preflightMaker(e: Env, inner: CreativeMaker,
   read: PanelRead, now: () => string = () => new Date().toISOString()):
   CreativeMaker {
-  return async (client, order, plan) => {
-    const made = await inner(client, order, plan);
+  return async (client, order, plan, change) => {
+    const made = await inner(client, order, plan, change);
     const advice = await preflight(read, made, plan.id, now());
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,

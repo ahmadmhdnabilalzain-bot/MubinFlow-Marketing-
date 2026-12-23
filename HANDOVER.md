@@ -12,18 +12,26 @@
 > place (send one message, never create again; ids in lead-notes): r23,
 > frame rate, no drawn objects. About 24 workers fit at once; RunPod
 > gives 8 graphics machines at once, so return visits queue and each lane
-> retries by itself. CONFIRMED BY THE LEAD: 15 of 53.
-> Visited (12): Lando Norris, Messenger, Siena film (r3), Autopilot
-> (r12), Everswap (r10), Igloo, KPR (r9), Good Meat, Kombu (r18), Sea
-> Shepherd (r22), Penderecki's Garden, Benno's Light (r19). From films
-> only (3): Navigate (r12), Springs, Rouge Dior (r23; it stands in for
-> the Dior perfume project, which was not found). Each on its lane's
+> retries by itself. CONFIRMED BY THE LEAD: 43 of 53.
+> Visited (36): Lando Norris, Messenger, Siena film (r3), Autopilot
+> (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
+> Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
+> BBF, Casa Momo (r2), Kriss, Terminal Industries (r11), Vibrant
+> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed, Anima (r14),
+> Floema, RSPCA (r21), Star Atlas, Tracing Art (r4), ESA eclipse,
+> ARTIS, Monet (r20), Lightship, Pebble (r5), both Cartier (r7),
+> Explore Primland (r24).
+> From films only (7): Navigate (r12), Google Cloud healthcare (r14),
+> Springs, Rouge Dior, Dioriviera, Gucci Dive, Moncler Mondogenius
+> (r23, closed; Rouge Dior
+> stands in for the Dior perfume project and Mondogenius for Grenoble,
+> neither of which was found). Each on its lane's
 > branch `claude/w-study-close-rN`, joined with the study.
-> Pull request 68 replaces 67.
+> Pull request 68 is merged (918e661a9).
 
 ## START HERE
 
-Updated: 2026-12-23T21:45Z (lead)
+Updated: 2026-12-23T22:15Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:
@@ -65,7 +73,7 @@ is in this repository. Read, in this order, before the first word to him:
 
 - THE ORDER (5ag): the study of his 53 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 15 of 53 (named at the top). The owner dropped Into
+- Confirmed by the lead: 43 of 53 (named at the top). The owner dropped Into
   the Storm (5ao). Most sites owe one return visit, some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.

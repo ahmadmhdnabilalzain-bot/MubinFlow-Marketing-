@@ -1320,5 +1320,59 @@
   "evidence": [
    "tools/three-video-sources.test.mjs"
   ]
+ },
+ {
+  "id": "5aq",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "docs/history/chat-lead2-2026-12-23.md"
+  ],
+  "why": "a one-time order: the record holds the comparison again"
+ },
+ {
+  "id": "5ar",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/lead-notes.md"
+  ],
+  "why": "the bar is noted; the film upgrade and its test follow"
+ },
+ {
+  "id": "5as",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/social-genfilm-people.mjs"
+  ],
+  "why": "shots with people are judged; the film upgrade raises the bar"
+ },
+ {
+  "id": "5at",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/social-genfilm-refs.mjs"
+  ],
+  "why": "shots take reference pictures; the full preparation is being built"
+ },
+ {
+  "id": "5au",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/motion-notes.mjs"
+  ],
+  "why": "a note must fill its fields; the audit of each shot is not built"
+ },
+ {
+  "id": "5av",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/social-genfilm.mjs"
+  ],
+  "why": "one film model serves every shot; choice by kept results is not built"
  }
 ]

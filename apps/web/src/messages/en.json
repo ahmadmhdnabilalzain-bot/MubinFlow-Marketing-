@@ -1290,16 +1290,9 @@
     },
     "googleAds": {
       "back": "Google Ads",
-      "title": "Your Google search ad",
       "which": "Which account should the ads run from?",
-      "page": "The page people go to",
-      "keywords": "Searches to show for, one on each line",
-      "headlines": "3 headlines or more, one a line, 30 letters at most",
-      "descriptions": "2 descriptions or more, one a line, 90 letters at most",
-      "wholeUae": "My ads may show anywhere in the UAE.",
       "save": "Save",
       "saved": "Saved.",
-      "error": "Not saved. Check the page address and each line's length.",
       "none": "Connect Google Ads first."
     }
   },

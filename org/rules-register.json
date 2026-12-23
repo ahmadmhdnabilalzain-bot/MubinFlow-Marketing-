@@ -29567,6 +29567,142 @@
    "kinds": "all"
   },
   {
+   "id": "L-5aq",
+   "source": {
+    "ledger": "5aq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont take anyone out. till we finish\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): a one-time order: the record holds the ",
+    "comparison again"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ar",
+   "source": {
+    "ledger": "5ar",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"are basically the standards for us in terms of the ",
+    "quality, editing, vfx, sfx\""
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Guides made from the 21 films reach the film makers, the ",
+    "film making gaps are closed, and each finished film is ",
+    "compared with the bar."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5as",
+   "source": {
+    "ledger": "5as",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"this is not about 480p or 4k. this is about how people ",
+    "are generated in a very realistic way also\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A cast held through every shot, directed acting, a person ",
+    "check of each shot, and a film the owner takes for real ",
+    "beside his examples."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5at",
+   "source": {
+    "ledger": "5at",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea so you need to figure out how to generate realistic ",
+    "stuff. search and find the exact steps\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One method guide in the film agents' calls, and a paid ",
+    "shot refused while any prepared part of the film is ",
+    "missing."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5au",
+   "source": {
+    "ledger": "5au",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i dont want my credits wasted for nothing. unless he is ",
+    "literally auditing and explaining every single aspect of ",
+    "every video then there is no point\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An audit of each shot, refused when a shot or an aspect is ",
+    "missing or its times disagree with the cuts measured by ",
+    "code."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5av",
+   "source": {
+    "ledger": "5av",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"exactly. its happy wan\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The model of each shot is chosen from kept side-by-side ",
+    "results or a small test of both; a test fails when a shot ",
+    "has neither on file."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

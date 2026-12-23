@@ -35,7 +35,8 @@ RUN pip install --no-cache-dir "playwright==1.63.0" \
 # The knowledge reranker (W-RETRIEVAL): pinned runtime, and the model
 # fetched now so a run never downloads it. NOT built by the unit that
 # wrote these lines: the lead builds the image.
-COPY tools/rerank-requirements.txt tools/rerank.py /opt/rerank/
+COPY tools/rerank-requirements.txt tools/rerank.py tools/model_pins.py \
+     /opt/rerank/
 RUN pip install --no-cache-dir -r /opt/rerank/rerank-requirements.txt \
     && python3 /opt/rerank/rerank.py --prefetch
 

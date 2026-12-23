@@ -8,24 +8,37 @@ import {
 } from "@payroll/marketing-worker-service";
 import { serviceRecords } from "./social-view-node";
 
-export type PlatformFigures = { platform: string; spendAed: number;
+export type PlatformFigures = { platform: string;
+  /** Null when the platform could not be read: never shown as 0. */
+  spendAed: number | null;
   /** The plan's total for this platform; null when none is recorded. */
-  limitAed: number | null; results: number;
+  limitAed: number | null; results: number | null;
   /** The 30 days before we started; null when nothing was read. */
   resultsBefore: number | null; paused: boolean };
 export type MonthFigures = { order: string; from: string; to: string;
-  spentAed: number; approvedAed: number; rows: PlatformFigures[] };
+  /** What the platforms read add up to; null when none was read. */
+  spentAed: number | null; approvedAed: number; rows: PlatformFigures[];
+  /** The platforms left out of the sum, and the UAE day of the read. */
+  unread: string[]; since: string };
+
+const uaeDay = (at: string) => new Date(Date.parse(at) + 4 * 3_600_000)
+  .toISOString().slice(0, 10);
 
 /** One report as the page shows it, platform by platform. */
 export function monthFigures(r: AdsMonthReport,
   plan: AdsState["plan"] | undefined): MonthFigures {
   const limit = (p: string) => plan?.platforms
     .find((x) => x.platform === p)?.totalAed ?? null;
-  return { order: r.order, from: r.from, to: r.to, spentAed: r.spentAed,
-    approvedAed: r.approvedAed,
+  const unread = r.rows.filter((x) => x.missing).map((x) => x.platform);
+  const none = unread.length > 0 && unread.length === r.rows.length;
+  return { order: r.order, from: r.from, to: r.to,
+    spentAed: none ? null : r.spentAed, approvedAed: r.approvedAed,
+    unread, since: unread.length > 0 ? uaeDay(r.madeAt) : "",
     rows: r.rows.map((x) => ({ platform: x.platform,
-      spendAed: x.now.spendAed, limitAed: limit(x.platform),
-      results: x.now.results, resultsBefore: x.before?.results ?? null,
+      spendAed: x.missing ? null : x.now.spendAed,
+      limitAed: limit(x.platform),
+      results: x.missing ? null : x.now.results,
+      resultsBefore: x.before?.results ?? null,
       paused: r.pausedAt.includes(x.platform) })) };
 }
 

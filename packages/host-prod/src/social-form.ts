@@ -73,8 +73,8 @@ export const piecesForPackage = (pkg: 1 | 2, _days?: number) =>
 /** The platforms a client may tick, as the content service posts to
  * them. */
 export const SOCIAL_PLATFORMS = ["instagram", "facebook", "tiktok",
-  "youtube", "x", "linkedin", "snapchat", "google-business-profile"] as
-  const;
+  "youtube", "x", "linkedin", "snapchat", "google-business-profile",
+  "threads"] as const;
 
 /** The preset goals a client picks from (never typed free). */
 export const SOCIAL_GOALS = ["awareness", "followers", "enquiries",

@@ -4,13 +4,14 @@
 // production door: the form record, the signed-in acts, the jobs table
 // at later instants and the reply step. Nothing here is a real platform.
 import { marketingFixture } from "../../packages/marketing/src/marketing";
-import { actAds, type AdsSeams } from "../../packages/host-prod/src";
+import { actAds, adsViewOf, type AdsSeams } from "../../packages/host-prod/src";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
   queuedMessages, runJobs, standInCreatives, type AdsInbound, type JobEnv,
 } from "../../packages/worker-service/src";
+import { saveProfile } from "./profile";
 import { payAndStart, signUp, type World } from "./world";
 
 export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
@@ -77,6 +78,7 @@ export async function paidAdsClient(w: World, t: { did(s: string): void }) {
     up.order.id, FORM);
   if (!saved.ok) throw new Error(saved.why);
   t.did("ads-form-saved");
+  await saveProfile(w, up.client);
   // paid on the 20th: the plan begins on the 21st, when the client acts
   w.clock.set(Date.UTC(2026, 11, 20, 9));
   const unit = await payAndStart(w, t, up as Required<typeof up>);
@@ -93,17 +95,25 @@ export async function paidAdsClient(w: World, t: { did(s: string): void }) {
   };
   const keys = async () => (await queuedMessages(records, up.client))
     .map((m) => m.key);
-  return { up, unit, env, records, at, tick, act, keys,
+  return { up, unit, env, records, at, tick, act, keys, h: w.h,
     order: up.order.id, client: up.client };
 }
 export type AdsClient = Awaited<ReturnType<typeof paidAdsClient>>;
+
+/** The version of an ad that the client's page shows. */
+export async function shownMark(h: Parameters<typeof adsViewOf>[0],
+  c: { client: string; order: string }, plan: string, creative: string) {
+  const v = await adsViewOf(h, c.client, c.order, plan);
+  return v!.creatives.find((x) => x.id === creative)!.mark;
+}
 
 /** The ad approved, the budget approved, the campaigns started: the
  * client's own acts, each followed by the jobs table. Returns the id
  * of the plan the client approved. */
 export async function launchAds(c: AdsClient, from = 10) {
   const plan = `${c.order}-plan1`;
-  await c.act(from, { kind: "approve-creative", creative: "cr-meta" });
+  await c.act(from, { kind: "approve-creative", creative: "cr-meta",
+    shown: await shownMark(c.h, c, plan, "cr-meta") });
   await c.tick(from + 1);
   await c.act(from + 2, { kind: "approve-money", plan, totalAed: 3000 });
   await c.tick(from + 3);

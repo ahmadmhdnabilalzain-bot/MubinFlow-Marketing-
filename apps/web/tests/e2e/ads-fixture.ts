@@ -29,7 +29,15 @@ const world = (async () => {
     for (const [k, v] of Object.entries(rows)) await r.records.put(c, k, v);
   }
   const now = () => at(kept.hours);
-  r.ports.preview = adsPreviewOver(r.e as never, standInCreatives, now);
+  // a walk of the search words asks for an ad that carries them
+  const make = process.env["MARKETING_ADS_FIXTURE_SEARCH"]
+    ? async (...a: Parameters<typeof standInCreatives>) =>
+      (await standInCreatives(...a)).map((c) => ({ ...c, search: {
+        keywords: ["fresh bread dubai"], headlines: ["Fresh bread",
+          "Baked at dawn", "Demo Bakery"], descriptions: [
+          "Bread baked daily.", "Come and see us."] } }))
+    : standInCreatives;
+  r.ports.preview = adsPreviewOver(r.e as never, make, now);
   const save = async () => {
     const rows: Kept["rows"] = {};
     for (const c of ["ads-order-config", "ads-order", "ads-act-row",
@@ -74,6 +82,13 @@ export async function actAds(_h: unknown, seat: { client: string;
   await w.r.tick(w.now());
   await w.save();
   return done;
+}
+
+/** The client's own words, taken as the production door takes them. */
+export async function adsDoorsOf() {
+  return { edit: (seat: { client: string; name: string }, order: string,
+    creative: string, words: { en: string; ar: string }) => actAds(
+    undefined, seat, order, { kind: "edit", creative, ...words }) };
 }
 
 /** The cause form's doors, over the same records. */

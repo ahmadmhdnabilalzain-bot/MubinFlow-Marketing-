@@ -31,8 +31,10 @@ export type AdsOrderRecord = { paid: true; paidAt: string;
 export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
   | "launch" | "running";
 export type CreativeState = { creative: AdsCreative; shownAt: string;
-  status: "shown" | "approved"; how?: "client-signed-in" | "silence";
-  rounds: number;
+  status: "shown" | "approved" | "rewriting";
+  how?: "client-signed-in" | "silence"; rounds: number;
+  /** The change asked for, until the new words are made. */
+  note?: string;
   /** The mail that told the client of this version; unset for one
    * changed since, or filed before it was kept. */
   told?: string };
@@ -125,7 +127,9 @@ export function makePlan(order: string, form: MarketingAdsForm,
   const plan = { id: `${order}-plan${no}`, monthlyAed: form.adBudget.monthlyAed,
     totalAed: platforms.reduce((t, x) => t + x.totalAed, 0),
     startDate, platforms };
-  return { ...plan, forecast: forecastPlan(plan, at) };
+  const narrow = new Set(form.emirates).size < 7;
+  return { ...plan, ...(narrow ? { wholeUae: true } : {}),
+    forecast: forecastPlan(plan, at) };
 }
 
 /** What the scheduler's order rules read of an ads order (the shape of

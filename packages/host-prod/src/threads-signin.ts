@@ -16,7 +16,7 @@ export const THREADS_AUTHORIZE = "https://threads.com/oauth/authorize";
 const TOKEN = "https://graph.threads.com/oauth/access_token";
 const LONG = "https://graph.threads.com/access_token";
 export const THREADS_SCOPES = ["threads_basic",
-  "threads_content_publish"];
+  "threads_content_publish", "threads_manage_insights"];
 const MAX_BYTES = 200_000;
 
 const no = (m: string) => marketingRefuse("invalid-input", m);

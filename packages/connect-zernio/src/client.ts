@@ -1,5 +1,6 @@
 // The seam: one function sends a request. A test scripts it; a live
 // run uses `fetch`. No other place sends anything out of the package.
+import { randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { Readable } from "node:stream";
 import {
@@ -12,8 +13,8 @@ import {
 import {
   accountMetricsRequest, boostedCampaign, campaignMetricsRequest,
   campaignRequest, campaignTotalRequest, jobRequest, pausedOk,
-  pauseRequest, readAccountTotals, readCampaignDay, readCampaignTotal,
-  readJob,
+  liveStatusRequest, pauseRequest, readLiveStatus, readAccountTotals,
+  readCampaignDay, readCampaignTotal, readJob,
   type CampaignApproval, type CampaignPlan,
 } from "./campaign";
 import { setSlotsRequest, type QueueSlot } from "./calendar";
@@ -132,10 +133,22 @@ export function createZernio(o: { apiKey: string; http?: Http;
       return id;
     },
     /** Pauses one campaign and waits for the job to say so. */
-    async pauseCampaign(id: string, platform: string) {
-      const r = await http(pauseRequest(o.apiKey, id, platform));
+    async pauseCampaign(id: string, platform: string,
+      intent: string = randomUUID()) {
+      const r = await http(pauseRequest(o.apiKey, id, platform, intent));
       const j = await settle(r);
+      // false is a clear "not done"; no clear answer is an error
+      const refused = r.status >= 400 && r.status < 500
+        && r.status !== 408 && r.status !== 409;
+      if (!j && !refused) {
+        throw new Error(`no clear answer to the pause: ${r.status}`);
+      }
       return j !== null && pausedOk(j);
+    },
+    /** The status read from the network now. */
+    async campaignStatus(id: string) {
+      const r = await http(liveStatusRequest(o.apiKey, id));
+      return r.status === 200 ? readLiveStatus(r.body) : "unknown";
     },
     /** One day's spend, or the whole spend so far without a day. */
     async campaignSpend(id: string, day?: string) {

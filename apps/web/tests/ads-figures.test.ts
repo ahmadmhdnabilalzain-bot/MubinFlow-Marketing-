@@ -16,6 +16,7 @@ import {
 import {
   C, ORDER, rig, START,
 } from "../../../packages/worker-service/tests/ads-kit";
+import { monthReport } from "../../../packages/worker-service/src/ads-report";
 import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
 
@@ -114,6 +115,59 @@ describe("the client's ads figures", () => {
     expect(h).toContain("Before we started: 4");
     expect(h).toContain("No earlier figures: none shown");
     expect(h.match(/Paused at its limit/g)).toHaveLength(1);
+  });
+  /** A month whose report the real code made with a platform (or
+   * both) not answering, kept as the job keeps it. */
+  async function unreadMonth(order: string, silent: string[]) {
+    const s = (await records.get<AdsState>(ADS_ORDER_STATE,
+      `${C}/${ORDER}`))!;
+    const r = rig();
+    r.ports.run.totals = async (_c, _o, x) => {
+      if (silent.includes(x)) throw new Error("no answer");
+      return T(1500, 3000, 90, 5);
+    };
+    const rep = await monthReport(r.ports, C, order, s, { start:
+      "2027-01-02", days: 30 }, [], "2027-02-02T22:00:00.000Z", true);
+    await records.put(ADS_REPORT, `${C}/${order}`, rep);
+    await records.put(ADS_ORDER_STATE, `${C}/${order}`, s);
+    const h = await page();
+    await records.put(ADS_REPORT, `${C}/${order}`, { ...rep, client: "x" });
+    return h.split('data-testid="ads-month"').find((x) =>
+      x.includes("2027-01-02"))!;
+  }
+  it("says an unread platform was not read and since when, never 0, and "
+    + "keeps it out of the sum", async () => {
+    const h = await unreadMonth("o-part", ["meta"]);
+    // the day in the UAE, not the day in London
+    expect(cells(h, "spend")).toEqual(
+      ["Could not be read since 2027-02-03.", "1,500"]);
+    expect(cells(h, "results")).toEqual(
+      ["Could not be read since 2027-02-03.", "5"]);
+    expect(h).toContain("Spent AED 1,500 that we could read, of the AED "
+      + "3,000 you approved. Not in this sum: Facebook and Instagram, "
+      + "not read since 2027-02-03.");
+    expect(h).not.toMatch(/>0</);
+    expect(h).not.toContain("Spent AED 1,500 of");
+  });
+  it("shows no sum at all when nothing was read", async () => {
+    const h = await unreadMonth("o-none", ["meta", "tiktok"]);
+    expect(h).toContain("We could not read what was spent since "
+      + "2027-02-03, so no sum is shown. You approved AED 3,000.");
+    expect(h).not.toMatch(/>0<|AED 0\b|Spent AED/);
+  });
+  it("reads a report kept before the mark as it did", async () => {
+    const row = { platform: "meta", before: null, change: {},
+      now: { spendAed: 0, clicks: 0, results: 0 } };
+    await records.put(ADS_REPORT, `${C}/o-old`, { client: C,
+      order: "o-old", from: "2026-10-02", to: "2026-10-31", rows: [row],
+      spentAed: 0, approvedAed: 500, pausedAt: [], madeAt: START,
+      before: { from: "", to: "" } });
+    const h = (await page()).split('data-testid="ads-month"').find((x) =>
+      x.includes("2026-10-02"))!;
+    expect(cells(h, "spend")).toEqual(["0"]);
+    expect(h).toContain("Spent AED 0 of the AED 500 you approved.");
+    await records.put(ADS_REPORT, `${C}/o-old`, { client: "x",
+      order: "o-old", from: "", to: "", rows: [] });
   });
   it("is read only: no form, field, button or action", async () => {
     const h = await page();

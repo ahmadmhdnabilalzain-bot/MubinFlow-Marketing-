@@ -1,10 +1,11 @@
 // When a reference site counts as studied (LEDGER 5aj): its study is on
 // file, stands on the site the owner named, holds all 21 points, says
 // how many picture sheets were made and that the same number were
-// opened, and has no point left open. A mark set too early is refused
-// here, whoever set it.
+// opened, and has no point left open, in its points or in its own open
+// list. A mark set too early is refused here, whoever set it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { openList } from './open-list.mjs';
 
 export const POINTS = 21;
 const DONE = 'checked|tried|timed|measured|confirmed|verified|tested';
@@ -35,6 +36,11 @@ export function sheetCounts(text) {
     .map((m) => [Number(m[1]), Number(m[2])]);
 }
 
+/** A site that is offline or refuses visitors may be known from desktop
+ * films alone. Its study says so in these words and gives one count. */
+const filmsOnly = (text) => /desktop films only; no phone film exists/i
+  .test(flat(text.slice(text.search(/^## Second look/m))));
+
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 
 /** What keeps one study from counting; empty when nothing does. */
@@ -50,14 +56,15 @@ export function faults(ref, text) {
   }
   const counts = sheetCounts(text);
   if (!counts) out.push('no "Second look" section');
-  else if (counts.length < 2) {
+  else if (counts.length < (filmsOnly(text) ? 1 : 2)) {
     out.push('the second look gives no sheet counts for desktop and phone'
       + ' ("147 of 147")');
   }
   for (const [opened, made] of counts ?? []) {
     if (opened !== made) out.push(`${opened} of ${made} sheets opened`);
   }
-  return [...out, ...openPoints(text).map((w) => `still open: ${w}`)];
+  const open = [...openPoints(text), ...openList(text)];
+  return [...out, ...open.map((w) => `still open: ${w}`)];
 }
 
 /** Every reference marked studied, with what is wrong with its mark. */
