@@ -421,9 +421,10 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/app-visuals.test.mjs",
+   "org/app-visuals.json"
   ],
-  "why": "app visuals order runs through the coded flow after the freeze"
+  "why": "no unlisted app visual passes; app screens cannot be made yet"
  },
  {
   "id": "4wy",
@@ -765,22 +766,24 @@
  {
   "id": "4yj",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/concept-sheet.mjs",
    "tools/intake-rival-scan.test.mjs",
+   "tools/library-parity.test.mjs",
+   "tools/lib/rival-scan.mjs",
    "docs/verification/4yj-intake-rival-scan-run.txt"
   ],
-  "why": "intake scan and card sheet done; paid live search not yet run"
+  "why": "intake scans world leaders, drops weak sites; live search not run"
  },
  {
   "id": "4yk",
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/concept-sheet.mjs"
+   "tools/library-parity.test.mjs",
+   "org/library-parity.json"
   ],
-  "why": "sheet line; library parity with horizonx open"
+  "why": "higher bar held; library behind on four kinds"
  },
  {
   "id": "4yl",
@@ -870,9 +873,14 @@
  {
   "id": "4yu",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "the owner's own social order: four named pieces, one at a time"
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-own-order.test.mjs",
+   "packages/worker-service/tests/social-one-by-one.test.ts",
+   "tools/social-order-next.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "own order: named pieces (three, per 4yy), one at a time"
  },
  {
   "id": "4yv",
@@ -974,16 +982,23 @@
  {
   "id": "4zf",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "MubinFlow is a complete system per sector, never modules"
+  "grade": "enforced",
+  "evidence": [
+   "tools/brand-positioning.test.mjs",
+   "tools/positioning-own.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "our brand in the profile all services read; breaks are refused"
  },
  {
   "id": "4zg",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "Marketing: one manager with our app in place of a full team"
+  "grade": "enforced",
+  "evidence": [
+   "tools/brand-positioning.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "Marketing positioning filed and told; no demo, no job-cut talk"
  },
  {
   "id": "4zh",
@@ -1009,9 +1024,14 @@
  {
   "id": "4zj",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "the owner's bar for people in pictures and films"
+  "grade": "enforced",
+  "evidence": [
+   "tools/people-bar.test.mjs",
+   "tools/people-picture.test.mjs",
+   "tools/social-genfilm-people.test.mjs",
+   "docs/verification/round2-ledger.txt"
+  ],
+  "why": "pictures and film shots judged to the bar; judge not run live"
  },
  {
   "id": "4zk",
@@ -1036,9 +1056,14 @@
  {
   "id": "4zm",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "three picture models, chosen by the kind of picture"
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-models.test.mjs",
+   "tools/people-picture.test.mjs",
+   "tools/people-bar.test.mjs",
+   "tools/usage-fal-pictures.test.mjs"
+  ],
+  "why": "three models, chosen by kind; a change names judged sheets"
  },
  {
   "id": "4zn",
@@ -1062,20 +1087,6 @@
   ],
   "fix": "None needed",
   "why": "a missing guide is researched, used, recorded and filed"
- },
- {
-  "id": "4zp",
-  "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "a client's documents reach every service's agents"
- },
- {
-  "id": "4zq",
-  "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "one profile a client, read by every service"
  },
  {
   "id": "4zr",

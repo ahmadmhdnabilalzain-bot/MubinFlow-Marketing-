@@ -25,6 +25,7 @@ import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
   from './social-genfilm-refs.mjs';
+import { shotsLookMade } from './social-genfilm-people.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
 import { promptTrace } from './plan-prompt.mjs';
@@ -253,6 +254,8 @@ async function run({ film, cut, plate, id, dir, d }) {
   const made = await shots({ plan, film, plate, speaker, voice, guest, id,
     dir, d });
   const dub = await dubbed({ made, film, id, dir, d });
+  const unreal = await shotsLookMade(made, d);
+  if (unreal) throw new Error(unreal);
   const grade = await matchLook({ made, id, dir, d });
   const out = at(dir, `${id}.mp4`);
   const { bed, cut: fit } = await assembled({ film, made, id, dir, d });
