@@ -114,12 +114,19 @@ export function createPlayback(v: VideoLike, onFail: (why: string) => void,
   const onShown = () => { loaded = true; settle(); };
   v.addEventListener("error", onError);
   v.addEventListener("loadeddata", onShown);
+  // a play() cut short by our own pause rejects too: not a failure
+  const refused = (e: unknown) => {
+    if ((e as { name?: string } | null)?.name !== "AbortError") {
+      fail("play refused");
+    }
+  };
+  let gone = false;
   const start = () => {
     state = "playing";
     if (!loaded && wait === undefined) {
       wait = timer.set(() => fail("video stalled"), STALL_MS);
     }
-    v.play().catch(() => fail("play refused"));
+    v.play().catch((e) => { if (!gone) refused(e); });
   };
   return {
     state: () => state, why: () => why,
@@ -129,6 +136,7 @@ export function createPlayback(v: VideoLike, onFail: (why: string) => void,
       if (state === "playing") { v.pause(); state = "paused"; settle(); }
     },
     dispose: () => {
+      gone = true;
       settle();
       v.removeEventListener("error", onError);
       v.removeEventListener("loadeddata", onShown);
