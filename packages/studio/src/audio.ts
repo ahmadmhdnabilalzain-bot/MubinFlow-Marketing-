@@ -68,6 +68,11 @@ export async function mixAudio(
   const first = await runStderr(['-hide_banner', '-i', raw, '-af',
     `loudnorm=${NORM}:print_format=json`, '-f', 'null', '-']);
   const m = parsePass1(first);
+  // Silence has no loudness to bring to the target: it stays as it is.
+  if (m.input_i === '-inf') {
+    fs.renameSync(raw, outWav);
+    return true;
+  }
   const second = `loudnorm=${NORM}:measured_I=${m.input_i}:`
     + `measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:`
     + `measured_thresh=${m.input_thresh}:offset=${m.target_offset}:`

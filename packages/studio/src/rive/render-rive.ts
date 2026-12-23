@@ -103,6 +103,8 @@ async function openPage(
   try {
     const page = await browser.newPage({ deviceScaleFactor: 1 });
     await page.addInitScript(FAKE_CLOCK);
+    // Only the player's own files are served; the later route wins.
+    await page.route('**/*', (r) => r.abort());
     await page.route(`${RIVE_ORIGIN}/**`, (r) => {
       const u = new URL(r.request().url()).pathname;
       const body = u === '/rive.js' ? fs.readFileSync(rt.js)

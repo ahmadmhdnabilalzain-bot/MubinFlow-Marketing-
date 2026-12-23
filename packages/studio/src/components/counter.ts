@@ -51,9 +51,16 @@ function value(pr: Props, ctx: Ctx): number {
   return Math.round(v * f) / f;
 }
 
+/** The longer of the two ends: every value of the count fits in it. */
+function widestText(pr: Props): string {
+  const a = formatNumber(pr.from, pr.decimals);
+  const b = formatNumber(pr.to, pr.decimals);
+  return a.length > b.length ? a : b;
+}
+
 // Every slot has the width of a digit, so the number never shifts.
 function slots(pr: Props, ctx: Ctx, lang: 'en' | 'ar'): StudioNode[] {
-  const final = formatNumber(pr.to, pr.decimals);
+  const final = widestText(pr);
   const now = formatNumber(value(pr, ctx), pr.decimals)
     .padStart(final.length, ' ');
   return [...final].map((slot, i) => {
@@ -79,7 +86,7 @@ function side(tv: TextValue | undefined, key: string): StudioNode[] {
 function fitSize(
   pr: Props, ctx: Ctx, lang: 'en' | 'ar',
 ): { size: number; width: number } {
-  const final = formatNumber(pr.to, pr.decimals);
+  const final = widestText(pr);
   const em = [...final].reduce((n, c) => n + (/[,.]/.test(c) ? 0.3 : 0.62),
     0);
   const extra = [pr.prefix, pr.suffix].reduce((n, t) => n + (t
