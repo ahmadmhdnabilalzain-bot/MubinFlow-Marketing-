@@ -111,7 +111,9 @@ const DAY = 86_400_000;
 const OLD_PROPOSAL_DAYS = 14;
 
 function viewOf(l: MarketingLesson, now: string, own: boolean) {
-  const { client: _c, evidence: _e, ...rest } = l;
+  // another client's lesson travels without any words from that client
+  const { client: _c, evidence: _e, quotes: _q, also: _a, reason: _r,
+    ...rest } = l;
   const age = Math.floor((Date.parse(now) - Date.parse(l.createdAt)) / DAY);
   return { ...(own ? l : rest), ...(own ? {} : { fromAnotherClient: true }),
     dueForReview: marketingLessonDue(l, now),
@@ -124,7 +126,8 @@ const late = (x: { overdue?: boolean; ageDays?: number }) =>
   x.overdue ? 0 : 1;
 
 /** `lesson_list`: the client's lessons, narrowed, and the agency's
- * approved ones from other clients without their client or evidence. */
+ * approved ones from other clients without their client, evidence, quoted
+ * words or reason. */
 export async function marketingToolLessonList(env: MarketingToolEnv,
   i: MarketingLessonListInput): Promise<MarketingToolAnswer> {
   const lessons = store(env);

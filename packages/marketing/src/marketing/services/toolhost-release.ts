@@ -180,30 +180,51 @@ export async function marketingToolRelease(env: MarketingToolEnv,
   }
   const flagged = await env.flagger.flagAction({ client: run.client,
     action: r.id });
-  const flags = flagged.ok && "flags" in flagged
+  if (!flagged.ok) return unflagged(env, r.id);
+  const flags = "flags" in flagged
     ? flagged.flags.map((f) => f.id as string) : [];
-  if (!flagged.ok) return marketingToolNo("facts-unreadable",
-    "the flags cannot be read");
   const after = await holdIfFlagged(env, r.id, flags.length > 0);
   const level = r.view.level;
-  const held = flags.length > 0 || after === "held";
+  const held = flags.length > 0 || after.state === "held";
   return marketingOk({ output: { action: r.id, replay: r.replay,
-    state: after, level,
+    state: after.state, level,
     waitsFor: held ? "a-person" : "nothing", flags,
-    shown: await showIfShown(env, i, r.id) } });
+    shown: maySend(after, flags.length > 0)
+      && await showIfShown(env, i, r.id) } });
 }
+
+/** Flags that cannot be read count as flags: the action waits for a
+ * person and the operator is told. */
+async function unflagged(env: MarketingToolEnv, id: string) {
+  await holdIfFlagged(env, id, true);
+  await env.ports.notify.put(env.run.client, { to: { kind: "operator" },
+    kind: "operator-advice", refersTo: [id],
+    idempotencyKey: `unflagged-${id}` });
+  return marketingToolNo("facts-unreadable", "the flags cannot be read; "
+    + "the action is held for a person");
+}
+
+type After = { state: string; by?: string };
+
+/** Whether the client may be shown the document: not while the action is
+ * held or stopped, and a flagged one only once a person released it. */
+const maySend = (a: After, flagged: boolean) =>
+  !["held", "refused", "cancelled", "failed"].includes(a.state)
+  && (!flagged || a.by === "person");
 
 /** A flagged action that was stored is held: a person decides it. */
 async function holdIfFlagged(env: MarketingToolEnv, id: string,
-  flagged: boolean): Promise<string> {
+  flagged: boolean): Promise<After> {
   const { store } = env.ports;
   const a = await store.get(env.run.client, "action", id);
-  if (!a.ok) return "stored";
-  if (!flagged || a.record.state !== "stored") return a.record.state;
+  if (!a.ok) return { state: "stored" };
+  const as = { state: a.record.state, by: a.record.allowedBy.by };
+  // a person's own release stands: it is not held again
+  if (!flagged || as.state !== "stored" || as.by === "person") return as;
   const next = { ...a.record, state: "held" as const,
     allowedBy: heldBasis(a.record.classId) };
   const w = await store.replace(env.run.client, "action", next, a.version);
-  return w.ok ? "held" : a.record.state;
+  return w.ok ? { state: "held", by: next.allowedBy.by } : as;
 }
 
 async function showIfShown(env: MarketingToolEnv, i: Input,

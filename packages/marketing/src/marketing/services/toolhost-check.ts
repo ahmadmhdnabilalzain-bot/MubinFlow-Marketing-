@@ -48,6 +48,14 @@ async function runDefault(o: SiteCheckOptions): Promise<SiteCheckRun> {
 type Target = { url: string; shown: string; local: boolean;
   kind: "preview" | "own-site"; hosts?: string[] };
 
+/** A page under the preview's own address, or null: a preview may be
+ * served under a path, and no step of the page path may leave it. */
+function inPreview(base: URL, path: string): URL | null {
+  if (path.startsWith("//") || /\\|%2f|%5c/i.test(path)) return null;
+  const u = new URL(`.${path}`, base);
+  return u.href.startsWith(base.href) ? u : null;
+}
+
 /** The page to check, or the refusal: a preview of this task's client by
  * id, or a page of the client's own site, under the rule of `site_look`. */
 async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
@@ -60,15 +68,12 @@ async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
     if (!r.ok) return marketingToolNo(r.code === "not-yours"
       ? "other-client" : r.code === "not-ready" ? "not-ready"
         : "no-such-document", r.message.slice(0, 300));
-    const base = new URL(r.baseUrl);
+    const base = new URL(r.baseUrl.replace(/\/?$/, "/"));
     if (!/^https?:$/.test(base.protocol)) {
       return marketingToolNo("internal", "the preview is not served");
     }
-    if (i.path && (i.path.startsWith("//") || i.path.includes("\\"))) {
-      return marketingToolNo("site-refused", "a bad path");
-    }
-    const u = new URL(i.path ?? "/", base);
-    if (u.origin !== base.origin) {
+    const u = inPreview(base, i.path ?? "/");
+    if (u === null) {
       return marketingToolNo("site-refused", "the path left the preview");
     }
     return { url: u.href, shown: `${i.preview}${i.path ?? "/"}`,
