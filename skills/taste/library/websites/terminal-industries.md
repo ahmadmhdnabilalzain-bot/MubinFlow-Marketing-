@@ -8,9 +8,10 @@
   3 September 2025, credited to Rejouice and Propagande
 - Seen: 2026-12-23, live, on an RTX 4090 (the odd pages later on an RTX
   A6000 that drew in software); desktop 1920 x 1080 and 2560 x 1440, phone
-  390 x 844. No model watched for this text.
+  390 x 844. Return visit the same day on an RTX 5090: desktop, phone and
+  a 768 x 1024 tablet. No model watched for this text.
 - Store: kept terminal-industries (desktop-walk.mp4, phone-walk.mp4,
-  *-b2-*.jpg)
+  *-b2-*.jpg, three rec-*-r11-*.mp4 return recordings)
 
 "Walk" is desktop-walk.mp4 (653 s), times from its clock.
 
@@ -19,16 +20,21 @@
 | Page | Seen | What it is for |
 |---|---|---|
 | Home | whole | film, then logos, starting points, calculator, demo |
-| About | top half | story, investors, photo-and-text pairs |
-| Resources | top | news and articles index |
+| About | whole | story, leaders, investors, advisors, join link |
+| Resources | whole | news, press, podcasts, videos, cases, webinars |
+| Contact | whole | heading, form, datasheet, ROI and newsletter cards |
+| Request demo | first screen | own screen: product video and form |
+| Calculator | whole | its own page, form left and result card right |
 | Privacy | top | one plain column |
 | Not found | whole | its own page: big lime 404, home button |
-| Contact | not loaded | logo loader only in the time given |
-| Markets, System, Featured, demo | not seen | menu items and buttons |
+| Server error | once | branded 500 page: home button, resources link |
+| Menu targets | menus only | Markets, System and Featured pages |
 
-A /request-demo address gives the same 404: the demo form sits on home.
-Footer: home, operating system, calculator, about, resources, contact,
-three social icons, a Gartner mention, copyright.
+A typed /request-demo address gives the 404; the button opens the demo
+screen. The first desktop load of the return visit answered with the 500
+page; a retry about 15 s later loaded. Footer: home, operating system,
+calculator, about, resources, contact, three social icons, a Gartner
+mention, copyright.
 
 ## 2. Arrival
 
@@ -42,12 +48,14 @@ three social icons, a Gartner mention, copyright.
 
 ## 3. Shot list
 
-The film is scroll-scrubbed (four video elements and one canvas on the
-page: drawn live was not settled). Scroll share: about the first fifth.
+The film is scroll-scrubbed (four video elements and one canvas; no model
+or texture files are downloaded, so the scenes look rendered ahead).
+Scroll share: about the first fifth. Scrolling back runs it in reverse,
+words and all, and a fast wheel replays it in about 2 s.
 
 1. Truck side on. Flat side view filling 85% of the width on a black
-   ground line, amber dusk, headlight cone ahead. Nothing moves until you
-   scroll.
+   ground line, amber dusk, headlight cone ahead. It waits still; after
+   about 10 s idle "scroll to explore" types in the top corner.
 2. "We have reinvented the future of logistics through the yard" (walk
    508 to 520 s): the camera swings behind and up; the word types letter by
    letter, newest letter lime; ground light appears.
@@ -58,7 +66,7 @@ page: drawn live was not settled). Scroll share: about the first fifth.
    gate and your dock..." types over it; then all falls to black.
 5. One wire truck turns and the camera goes through it (550 to 565 s).
 6. Smoke ribbons over a tile grid; "into one connected, automated system".
-7. White page with a notched edge: logo wall (19 names in two rows), three
+7. White page with a notched edge: logo wall (20 names in two rows), three
    starting-point cards with aerial photos, savings calculator, feature
    story with a top-down yard that stays while four points scroll, platform
    tab row with cards, investor logos, a quote over a night truck photo,
@@ -72,8 +80,10 @@ page: drawn live was not settled). Scroll share: about the first fifth.
   lamps.
 - Scan models: thin lines and dots on black with small green tags ("asset
   detected", "assign to spot 11"); spot numbers on the ground.
-- Feature square: the same yard from straight above, switching between
-  photographic and scan view, trucks driving on a lime path line.
+- Feature square: the same yard from straight above, looping between a
+  daylight render and a black wire view (a circle of dots opens to swap
+  them, about every 5 s); trucks drive on a lime path line, a box follows
+  a truck and tags name its spot.
 
 ## 5. Materials, light, effects
 
@@ -115,12 +125,16 @@ Cards and images have a small notch in one corner, the brand's own shape.
 - Nav pill floating at the top centre, grey frosted: logo, System,
   Markets, Featured, Resources, About, lime "Explore product", white
   "Request demo", grey "Contact us". It turns dark over dark sections.
-- Hover a name: it turns lime and a dark olive panel drops (about 1 s to
-  full, walk 615 s): list at left, description or thumbnails at right.
-  System lists the operating system, computer vision, yard security, top
-  problems, TMS and WMS; Resources lists press, podcasts, videos, blogs,
-  case studies, webinars, calculator, grader.
-- Phone: a dark bar with logo and a two-line menu button (not opened).
+- Hover a name: it turns lime, its chevron flips and a dark olive panel
+  drops (about 1 s to full): list at left, text, links or thumbnails at
+  right. System: operating system, computer vision, yard security, top
+  problems, TMS and WMS. Markets: by size, need, role, industry, facility.
+  Featured: events as a card grid, security grader, calculator, webinar.
+  Resources: nine entries with a preview picture.
+- Phone: a dark bar with logo and a two-line button opens a frosted panel
+  from the right: the five names with ">" sub-levels and a "<" back, then
+  the three buttons stacked at the bottom. A tap outside closes it. The
+  page behind still scrolls while it is open.
 - No language switch seen.
 
 ## 10. Page changes
@@ -133,20 +147,22 @@ The same opening as arrival.
 
 | Control | At rest | Hover | Pressed or done |
 |---|---|---|---|
-| Explore product | lime, mono | not seen close | not pressed |
-| Request demo, Contact | white, grey | lighten | not pressed |
+| Explore product | lime, mono | dark fill, lime text | not pressed |
+| Request demo, Contact | white, grey | dark green fill | own screen |
 | Nav name | white | lime, panel drops | follows |
-| Calculator slider | dot on line | not seen | totals change |
+| Calculator slider | dot on line | pointer | totals change at once |
 | Platform tabs | outline chips | active filled | card row shifts |
-| FAQ row | plus at right | none seen | not opened |
+| FAQ row | plus at right | pointer | answer opens indented |
+| FAQ tabs | outline chips | darker | question list swaps |
 
-System arrow and hand only. Hover states were not filmed close up.
+System arrow and hand only.
 
 ## 12. Play
 
 - The savings calculator: gates, shifts, days, spotters, checks, wage and
-  a risk slider give a large yearly figure with three parts. Numbers change
-  as inputs do (seen already filled, not typed: we type into no form).
+  a risk slider give a large yearly figure with three parts. It comes
+  filled in; dragging the slider from 5 to 10 took it from $641,626 (23%)
+  to $881,626 (22%). We typed into no field and sent nothing.
 - Tabs and arrows on the platform row.
 
 ## 13. Pictures and film
@@ -157,7 +173,7 @@ rendered, warm at dusk then cold in scan.
 
 ## 14. Sound
 
-None: the walk's track is silent and no switch is shown.
+None: both walks' sound charts are empty and no switch is shown.
 
 ## 15. Words
 
@@ -173,25 +189,33 @@ platform, backers, a quote, ask for a demo, answers, a closing line.
   feature copy, the calculator.
 - Price: none; "priced as a service".
 - Contact: three buttons in the nav on every screen, a form near the end
-  (name, role, phone, email, company, need) and an email box under the
-  calculator. Nothing was sent.
+  (name, role, phone, email, company, need), an email box under the
+  calculator, a datasheet and a newsletter on the contact page. Nothing
+  was sent.
 
 ## 17. Phone
 
 The film is composed again for portrait: the truck's cab fills the width,
-the typed lines run larger (six lines on the scan view), the logo wall
-becomes two columns. The stored walk ends at the logo wall: the calculator,
-feature square, form and footer on a phone could not be seen. Tablet: could
-not be seen.
+the typed lines run larger (eight lines for the first headline), the logo
+wall becomes two columns. Below it: cards stacked, calculator fields in one
+column with the dark result under them, feature pictures above numbered
+copy that swipes with arrows, one platform card at a time under scrolling
+tabs, quote over the snow photo, form card, FAQ, footer in two columns.
+
+Tablet (768 x 1024): the same order with wider spacing: two starting
+cards then one, calculator fields and form in two columns, logos in two
+columns, the menu button in place of the names.
 
 ## 18. Speed
 
-- First contentful paint 1.5 s desktop, 1.2 s phone (build container).
-- About 3 MB desktop, 2.1 MB phone at first load, about 560 requests; no 3D
-  model files in the log.
-- Frame rate: could not be measured (the card that drew the site reported
-  no figure; no stall shows in the walk).
-- Page height about 15 700 px desktop, 17 200 px phone.
+- On an RTX 5090: 60 frames a second on desktop and tablet, 58 to 60 on
+  phone, measured while scrolling.
+- Desktop: first picture 336 ms, load 456 ms, quiet network at 3 s, 558
+  requests, about 4.5 MB (3.2 MB pictures, 0.9 MB script, 0.2 MB fonts).
+- Phone: first picture 348 ms, load 450 ms, quiet at 6 s, 689 requests,
+  about 2.7 MB.
+- No 3D model or texture files.
+- Page height about 17 900 px desktop (1920 x 1080), 17 200 px phone.
 
 ## 19. The owner's words
 
@@ -224,8 +248,32 @@ A cheaper version uses stock yard video and an icon grid.
   short form and answers.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+23 December 2026, lane r11, from the stored recordings and one return
+visit. Every sheet of both walks was opened, at most eight a turn
+(tools/sheets-seen.mjs): desktop walk 231 of 231 sheets, phone walk 13 of
+13 sheets (each count includes its sound chart). The return recordings
+were read at one frame every two seconds.
+
+| Point | Corrected or added |
+|---|---|
+| 1 | contact, demo, calculator, whole About and Resources, 500 page |
+| 3 | reverse scroll, idle hint, 20 logos |
+| 4 | the feature square's loop |
+| 9 | Markets and Featured menus, the phone menu |
+| 11 | hovers, slider, FAQ row and tabs |
+| 12 | what the slider does to the totals |
+| 17 | the lower half on a phone, the tablet |
+| 18 | frame rate and weight, measured again |
+
+Unseen: the pages behind the Markets, System and Featured menu entries
+(the return visit was kept short and only their menus were opened); what
+the forms show after sending (nothing is sent); the social accounts
+(other sites).
+
 ## Where this stands
 
-Not marked ready. Stored walks seen at one a second (desktop sheets 1 to 17,
-phone all), a few moments at ten or thirty. Open: contact, market and demo
-pages, tablet, lower phone half, close hovers. Next: one return visit.
+Sheets seen of made (tools/sheets-seen.mjs): desktop walk 231 of 231,
+phone walk 13 of 13. Nothing is open beyond the "Unseen" line above. Not
+marked studied: that is the lead's step.
