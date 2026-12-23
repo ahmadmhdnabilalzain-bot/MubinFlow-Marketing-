@@ -97,7 +97,8 @@ grain, no particles, no glow.
 
 ## 6. Colour and theme
 
-White and warm off-white (#f3f0eb panels, faint plus marks on them), black type, one red-orange
+White and warm off-white (#f3f0eb panels, faint plus marks on them), black
+type, one red-orange
 (about #fa5f3f) for "Inquire now", "Build and inquire", the arc and the
 hotspot dots. Pale grey secondary type. Outdoor colour carries the
 rest. No theme switch.
@@ -158,7 +159,8 @@ with a picture, a title, a paragraph and the next feature, the scene
 blurred behind; "360 view" with "Drag to explore" and a Close button;
 Camp Mode or Road Mode (the canopy rises or drops, the hotspots move);
 three paints. Changing paint or mode dims the toolbar and
-changes the picture in about 1 s (B 8:25 to 8:27, 8:32 to 8:33). Interior: a picture with two trim colours. Floor plan:
+changes the picture in about 1 s (B 8:25 to 8:27, 8:32 to 8:33). Interior: a
+picture with two trim colours. Floor plan:
 top view with six dots. The builder: paint, interior, three upgrades
 with Add, a service package, a sticky price with "Review", "Copy
 configuration link" and "Get in touch". Film "Watch video" buttons,
@@ -198,7 +200,8 @@ FAQ; newsletter (zip, email). Nothing was sent.
 ## 17. Phone
 
 Full-screen film hero with the two lines stacked. On the product page a
-price bar with "Inquire now" is pinned. Cards become swipe rows with arrows and dots;
+price bar with "Inquire now" is pinned. Cards become swipe rows with arrows
+and dots;
 the stage keeps "360 view", Camp and Road, and the three paint dots;
 the floor plan and "See full specs" stay. Menu opening was not seen on
 the phone. Tablet (tablet walk): home film with the split lines
