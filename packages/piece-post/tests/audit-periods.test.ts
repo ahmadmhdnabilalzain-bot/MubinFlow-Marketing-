@@ -9,7 +9,7 @@ const piece = (period: string, network: Network): Piece => ({
   spec: { id: "twice-a-week-01-picture", kind: "picture",
     topic: "cots", hook: "Safe cots", cover: "Safe cots",
     beats: [{ t: 0, picture: "a cot", voice: "", text: "Cot" }] } as
-    Piece["spec"] });
+    unknown as Piece["spec"] });
 const approve = (p: Piece): Approval => ({ client: p.client,
   period: p.period, pieceId: p.spec.id, fingerprint: fingerprint(p.file),
   by: "owner", at: "2026-12-19T10:00:00Z" });
