@@ -33,13 +33,7 @@ at full size and one contact sheet for the owner.
 
 ## motion: social piece p2
 
-The lead accepts the three calm key frames (lab/w-motion-art/calm) with
-these mends: no visible band or seam behind the headline; more light on
-the dark blocks, so ERP and Payroll read on a phone; "and many more"
-takes a proper place or goes. Then make the whole film from them on the
-structure and timing already held, watch every second of it and listen
-to it, and deliver the film with a contact sheet and its script as one
-page for the owner (4xa: he sees the script before it is final).
+Stopped: the owner refused the film on 23 December. Do not start it.
 
 ## suite: the whole check
 
