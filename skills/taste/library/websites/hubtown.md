@@ -13,8 +13,10 @@
   phone 390 x 844; tablet 768 x 1024 (pictures only). Sizes below are
   in page pixels at 1920 x 1080 unless said otherwise
 - Store: kept hubtown (hubtown-desktop.mp4, hubtown-phone.mp4,
-  hubtown-frames.tar with look-*.jpg). Times "t" are on the desktop
-  recording's clock
+  hubtown-frames.tar with look-*.jpg, and three lane recordings:
+  "walk 2" is ...rec-001-desktop.mp4, a clean second desktop walk; also
+  rec-029 (map) and rec-034 (phone). Times "t" are on hubtown-desktop.mp4
+  and "w" on walk 2
 
 ## 1. Page list
 
@@ -24,60 +26,75 @@
   one project panel and its picture viewer. Visited.
 - About: statement, facts, three figure cards, values, "work with us".
 - Contact: headline over the scene, then the form. Visited, not sent.
-- News: a grid of press items. Careers: visited (two screens).
+- News: a grid of press items (picture, source, date, headline, a plus
+  button), an article count above it, more rows load while scrolling.
+  Careers: "build together" headline over a night canyon with a river
+  of light, then large words scrolling up (futures, communities,
+  experiences). The about page ends with "work with us".
 - Legal: privacy policy visited. Terms, approvals, regulation policy,
   investor relations and FAQs are linked but were not opened.
-- Not found: its own page. Login and WhatsApp: not followed.
+- Not found: its own page: "4", the logo mark as the zero, "4" stacked,
+  a short line that it is not built yet, and a "go to home" button.
+  Login and WhatsApp: not followed.
 
 ## 2. Arrival
 
-- First visit, cold: a dark navy screen (about #051223) with 13 small
-  squares, a percentage at their right and "loading content" below. A
-  lit group of squares runs along the row.
-- The number sat at 40 % for tens of seconds. 100 % came at about t 65,
-  so the first loading took about 64 s. This is the site's worst fault.
-- About t 66: the row folds into the wordmark, which unscrambles, with
-  "100 % loaded, ready to explore"; it holds about 1.5 s.
-- About t 68: the scene fades up; by t 69 the headline has decoded from
-  scattered letters. No start button; one can scroll at once.
-- Later loads in the same browser: about 8 to 12 s (phone, contact,
-  about). Every page opened by address shows the loader again.
+- A dark navy screen (#010b17 on the pixels) with 13 small squares, a
+  percentage above their right end and "loading content" below their
+  left. A lit group spreads along the row from the middle.
+- First visit, cold (t): the number read about 41 % from t 4 to t 56,
+  97 % to t 64; wordmark t 66; scene t 68. About 64 s: the worst fault.
+- A second fresh visit (w): squares from w 2.1, 100 % at w 4.0, held to
+  w 6.8; the row blinks, the wordmark unscrambles w 7.4 to 8.0, "100 %
+  loaded, ready to explore" types in by w 8.3, fades w 9.5 to 9.9.
+- The scene opens w 10.2 to 11.0 through square tiles from the centre;
+  headline and nav letters decode by w 11.3. No start button.
+- Later page loads: about 6 to 10 s, each with the same loader.
 
 ## 3. Shot list
 
-Scroll does not move a page on home: a push starts the next chapter,
-which plays by itself. A push of 500 px only turned the cube; pushes of
-900 px moved on. Text is centred low and decodes after the camera
-arrives. The left rail names the chapter.
+A push starts the next chapter; text is centred low and decodes letter
+by letter in random order (about 1.2 s) after the camera arrives; the
+left rail lights the chapter name. A push of 500 px only turned the
+cube, 900 px moved on (from the visit's commands, not the picture).
+Two kinds of change: a tiled swap (square blocks open from the centre
+and replace the old picture, colour fringes, about 0.9 s) and a plain
+camera move with the text fading out in about 0.6 s.
 
-1. Future (look-006). First frame: level view over water, the glowing
-   cube centred, lit slopes left and right. The camera barely moves; the
-   cube turns and tumbles slowly by itself, its faces changing from
-   plain to a fine studded pattern. Last frame: the cube grown to about
-   a third of the screen's height and tilted.
-2. Change (t 154 to 155): the cube breaks into square tiles that pass
-   the lens and vanish, under 1 s, with colour fringes at their edges.
-3. Innovation (look-013). A night canyon seen from above and behind; a
-   river of light appears about t 157 and winds away; the camera drifts
-   along it. Headline decodes t 158 to 160, then holds.
-4. Collaboration (look-014): the canyon goes; three or four strands of
-   light run up the screen, bending and splitting; the camera rises and
-   small cubes appear on a horizon at the top.
-5. Excellence (look-018): camera drops to a low eye level; three cubes
-   of different sizes stand on a dark plain joined by light trails, then
-   the near ones slide past the lens. Ends in a tiled dark wipe.
-6. Purpose: almost black hills, the lowest light of the whole page, for
-   about 25 s on the recording (waiting for the next push).
-7. Legacy (look-022): high view over a lit valley: a road net with
-   dozens of small glowing blocks, ridges lit cyan, pale dusk horizon.
-   Footer links appear here. An upward push dims to the ridge alone.
+1. Future (look-006): level view over water, the glowing cube centred,
+   lit slopes left and right, camera still. The cube turns and bobs; its
+   faces pass soft bright and dark patches, and about every 10 s a fine
+   studded pattern shows for about 1 s. Button: explore our projects.
+   A push (w 36 to 48): the camera comes in, the cube grows and tilts;
+   text stays until w 48.4, then fades.
+2. Tiled swap (w 49.4 to 50.3) to Innovation (look-013): a night canyon
+   from above; a river of light from w 50.6, the camera follows and
+   turns with it, widening to a long diagonal. Button: work with us.
+3. Tiled swap (w 74.4 to 75.0) to Collaboration (look-014): two upright
+   strands of light, a third arcing in; the camera pulls on and they
+   bend into branching trails. No button. Ends with no tiles: the
+   camera flies on and a horizon of cubes slides in from the top.
+4. Excellence (look-018): a low plain of glowing trails that meet, three
+   large cubes and dozens of small blocks, ridge behind; the camera
+   drifts, then rises to a far slope of small lights (w 133). Button:
+   discover our vision. Ends in a tiled swap to dark (w 134 to 136).
+5. Purpose: almost black ridges, a few faint points, the lowest light of
+   the page. No button. Held about 29 s with no push.
+6. Legacy (look-022): high view over a lit valley: a road net with dozens
+   of small glowing blocks, ridges lit cyan, pale dusk horizon. Button:
+   explore our projects. The bottom bar becomes web address and four
+   social icons. A push back up dims the valley to the ridge line.
 
+Headline subjects, in order: building the future of property; leading
+in development; a network of experts; building what others only
+imagine; shaping land with purpose; defining tomorrow's landscape.
 Share of the scroll: one push each; no free scrolling to measure.
 
 ## 4. Models and scenes
 
-- Hero cube: one box with shallow stepped panels and an entrance-like
-  recess, lit from inside, about 17 % of screen width at rest.
+- Hero cube: one box with shallow stepped panels and, on one face, the
+  logo's square cut by a diagonal in low relief (seen side on it reads
+  like a doorway), lit from inside, about 17 % of screen width.
 - Land: low-detail ridges, mostly silhouette, with lit snow-like flanks.
 - Water: flat plane with long horizontal ripples and broken reflection.
 - Canyon, light strands, trails, plain cubes, block town: simple shapes.
@@ -101,7 +118,7 @@ Share of the scroll: one push each; no free scrolling to measure.
 Night navy to electric blue, one hue. Read off frames: sky top #051223,
 mid sky #113b6e, cube #1ec1fe to #1075fc, lit water #15326e to #30608f,
 dark land #0b0b17. Panels (menu, list, project page lower half) and the
-main button are pale ice-lilac #d8ddfd with near-black text. There is no
+menu button are pale ice-lilac #d6e1ff with near-black text. There is no
 light/dark switch; pale panels sit on the dark world.
 
 ## 7. Type
@@ -114,7 +131,8 @@ light/dark switch; pale panels sit on the dark world.
   widely spaced (about 0.2 em).
 - Body: light sans about 16 px, line pitch 26 px, grey-blue, lines of up
   to about 80 characters. It is thin and hard to read over the water.
-- Letters arrive by decoding from random characters, about 1 to 2 s.
+- Letters arrive by decoding from random characters, about 1 to 2 s,
+  the same on headlines, nav, buttons and menu words.
 
 ## 8. Layout
 
@@ -127,43 +145,64 @@ hint (centre) and chat (right). The middle and top are left to the scene.
 
 - Header: five text links, login and a pale "menu" button stay on every
   page. The nav links are small; the button repeats them large.
-- Opening (t 341.4 to 343): page dims in about 0.4 s, a pale panel 28 %
-  of the width slides from the right in about 0.4 s, the words unscramble
-  in about 1 s. Panel: five large links, six numbered legal links, web
-  address and four social icons, "close" button top right.
-- Hover on an item: the others fade to about 20 %; it does not move.
-- Projects map: scroll zooms, drag pans, a mini map and compass show
-  where one is; "open project list" and "filters" sit in the bottom bar.
+- Opening (w 184.2 to 185.4): the page dims in about 0.5 s, a pale panel
+  28 % of the width widens from the right edge in about 0.2 s, the words
+  decode in about 0.4 to 1 s. Panel: five large links, six numbered
+  legal links, web address, four social icons, "close" top right.
+- Closing (w 183.1 to 183.3): panel and dim fade out in about 0.3 s.
+- Hovering a word (t 382): it decodes again, the other four fade to
+  about 15 %; nothing moves. Choosing it goes to the page inside the
+  site in about 2 s with no loader (t 386 to 390, to the map).
+- Projects map: scroll zooms, drag pans, a mini map, scale and compass
+  show where one is; city names on the left rail; "open project list"
+  and "filters" in the bottom bar.
 - Back: close buttons on panels. No language switch.
 
 ## 10. Page changes
 
-- Home chapters: section 3. Menu to projects: the chosen word stays,
-  then the "how to use the map" card after about 3 s.
-- Pages opened by address: the loader, then the scene.
+- Home chapters: section 3. Menu word to map: the card "how to use the
+  map" (scroll, drag, click) with "enter the map". It showed on the
+  first visit, not on a later one (rec-029 opened straight on the map).
+- Pages opened by address: black, the loader, then the scene.
 - List to project: a large panel with cut corners opens over the dimmed
-  map and its title unscrambles. Viewer: fades up over the panel.
+  map and its title decodes. Viewer: fades up over the panel.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | After press |
 |---|---|---|---|
 | Menu | pale block, cut corner | hand cursor | panel, "close" |
-| Menu item | near-black, large | others fade | page change |
-| Sound | crossed speaker, "off" | not tried | waves, "on" |
-| Text buttons | dim glass, cut corner | not tried | page or panel |
-| Map card "enter" | pale block | not tried | map |
-| List row | name, type, city | not tried | project panel |
+| Menu word | near-black, large | decodes; rest fade | page |
+| Text button | dim glass | see below | page or panel |
+| Map "enter" | pale block | label decodes | fades, 0.3 s |
+| List row | name, type, city | see below | project panel |
+| Sound | crossed speaker | not filmed | waves, "on" |
 
-System cursor only (arrow and hand). No custom cursor.
+- Text button hover (t 586.7 to 587.2, "open gallery"): the label
+  scrambles and decodes left to right in about 0.5 s, the four-square
+  icon shuffles, the face brightens for about 0.1 s and short lines run
+  round the outline.
+- List row hover (t 538.5): a near-black fill wipes up from the bottom
+  in about 0.2 s, the text turns white and steps right, "discover" and
+  an arrow appear at the right.
+- Pointer: system arrow and hand only. On home and map, until sound is
+  on, a small two-line label "click to enable audio" with a square dot
+  follows the pointer a little behind it (w 14.7 onwards).
 
 ## 12. Play
 
 - Map: drag moved it; wheel zoomed from a city-wide road drawing to
   blocks marking projects. A click on the mini map changed nothing seen.
   Clicking a block on the map was not achieved.
-- Project list: scrolls; two location filters at its foot (not pressed).
-- Gallery: one picture at a time with its size, previous and next.
+- Project list: scrolls; each row name (sold-out ones say so), type,
+  status, city; two location chips at its foot (not pressed).
+- Project panel: status tag and huge name over a blue-toned picture,
+  registration chip top right, about text with quick links; a location
+  part with two very large map coordinates over a blue map tile and
+  "view on map"; a media part with "open gallery"; credits with the
+  architect's logo; "contact us" on the bottom bar.
+- Gallery: one picture at a time with its size and file weight,
+  previous and next.
 - Home: nothing to drag; the pointer did not visibly push the scene.
 
 ## 13. Pictures and film
@@ -180,8 +219,7 @@ and in news (press cuttings and event photographs). No film seen.
   drone, repeating about every 56 s (measured on the level).
 - With the menu open the level fell by about 15 dB.
 - A new page load starts silent again.
-- The watcher named clicks and whooshes; the levels do not bear them out
-  for the loading screen, so effects are not claimed here.
+- On walk 2 sound starts with the press on the switch (w 113).
 
 ## 15. Words
 
@@ -195,13 +233,15 @@ construction and planned.
 
 - Offer: developments, reached by "explore our projects" (first screen
   and last chapter) or the map. Sold-out ones are marked in the list.
-- Proof: years in business and area figures (about), project list with
-  status and city, registration number on a project, awards in news.
+- Proof: years in business; three cards (completed, ongoing, upcoming)
+  that count up from 00, each with floor area (about); project list with
+  status and city; registration chip on a project; awards in news.
 - Price: none seen.
 - Contact: WhatsApp on the bottom bar of home, contact in the header,
   "contact us" on each project panel. The form asks first name, last
-  name, email, phone, further choice fields and an optional file, with a
-  consent line. Nothing was typed or sent.
+  name, email, dialling code (preset), phone, message and an optional
+  file, with a consent line and links to terms and privacy. Nothing was
+  typed or sent.
 
 ## 17. Phone
 
@@ -209,9 +249,13 @@ construction and planned.
   menu only; the rail becomes one label above a left-aligned headline,
   body in larger lines, the main button under it.
 - The bottom bar shows sound, "next" (and "previous" after the first
-  chapter) and WhatsApp: chapters change by button, not by swiping.
-- Menu is a full screen with centred large links.
-- Map fills the screen with "project list" and filters in the bar.
+  chapter) and WhatsApp: the walk changed chapters with these buttons,
+  through the same tiled swap. No swipe was tried.
+- Menu is a full-height panel with centred large links, legal links and
+  social icons below.
+- Map fills the screen with a zoom figure, "project list" and filters.
+- Only the first two chapters, the menu and the map were filmed at
+  phone size; the other chapters and pages were not.
 - 61 frames a second.
 - Tablet 768 x 1024: the desktop layout narrowed, rail kept, "explore"
   in the bar; 60 frames a second.
@@ -266,3 +310,28 @@ accent colours, and a map widget in its default colours.
   free scrolling instead of locked pushes, and a short project grid.
 - Never copy the cube, the canyon or the frame; make the symbol from the
   client's own business.
+
+## Second look
+
+23 December 2026, by a second reader, from the stored recordings.
+
+| Point | Corrected or added |
+|---|---|
+| 1 | news, careers, about ending and not-found page described |
+| 2 | loader figures timed on two visits; later loads 6 to 10 s |
+| 3 | tiled swap (not a breaking cube), buttons and timings |
+| 4, 6, 7 | cube mark, measured colours, decoding everywhere |
+| 9, 10 | menu timing and closing, word hover, in-site change |
+| 11 | button, row and map hovers added; "click to enable audio" |
+| 12, 16 | project panel, count-up cards, form fields |
+| 14 | an unsupported Gemini note removed |
+| 17 | what the phone walk did and did not cover |
+
+How it was looked at: walk 2 to 1:35 sheet by sheet at 10 a second,
+after that every second or third sheet, changes and the menu again close
+up; the other recordings at one picture a second or slower.
+
+Unseen: phone size beyond the first two chapters and the map; sound
+button hover; login, terms, approvals, regulation, investor and FAQ
+pages; a click on a map block; swiping on the phone; download weight.
+
