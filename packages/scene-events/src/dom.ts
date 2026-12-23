@@ -58,7 +58,7 @@ function watchEnv(hub: Hub, win: Window, on: On, kick: () => void): void {
     kick();
   });
   const m = win.matchMedia?.("(prefers-reduced-motion: reduce)");
-  if (m) on(m, "change", () => {
+  if (m?.addEventListener) on(m, "change", () => {
     hub.setEnv({ reducedMotion: m.matches }); kick();
   });
 }
