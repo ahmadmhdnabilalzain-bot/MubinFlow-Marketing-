@@ -11,8 +11,8 @@ either.
 
 1. The first screen shows the vehicle or the work itself, from the
    business's own film or photography, never stock.
-2. The first screen is usable within 3 seconds; a gate, if any, is one
-   line with a plain choice.
+2. The first screen is usable within 5 seconds; a gate, if any, offers
+   a plain choice.
 3. The name of the model or service and one plain claim are on the first
    screen, readable over the picture.
 4. The next step (order, book a test drive or tour, start a project,
@@ -29,15 +29,15 @@ either.
    award, a service or retailer location. Nothing invented.
 10. Pictures share one light and one grade; the interface uses at most
     one accent for actions.
-11. One or two typefaces; a large headline; body text at least 16 px.
-    Legal footnotes stay readable.
+11. One or two typefaces; a large headline; the body text and the next
+    step can be read on a phone without zooming.
 12. There is one movement or scene tied to the vehicle (a reveal of the
     product, a mask that opens with scroll, a choice that changes the
     picture); it works smoothly or gives way to a still.
 13. The phone version keeps the facts and the next step: a pinned button
     or bar, pickers that work by touch.
 14. A not-found page says so and leads home.
-15. Film has a pause control; sound, if any, is off until asked.
+15. Sound, if any, is off until asked.
 
 ## Principles for a scene (never a scene to copy)
 

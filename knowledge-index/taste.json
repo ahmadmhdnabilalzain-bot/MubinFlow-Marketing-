@@ -2277,9 +2277,9 @@
  {"dir":"library/sector-bars","files":[
   {"file":
    "automotive-mobility.md",
-   "hash":"4ac497e5d2",
+   "hash":"b7c1c1759a",
    "tags":[
-   "vehicle","real","shows","film","first","model","phone","picture"
+   "vehicle","phone","real","shows","step","first","model","next"
   ],"sections":[
    [1,1,"Sector bar: automotive and mobility"],
    [10,2,"Points a site must meet"],
