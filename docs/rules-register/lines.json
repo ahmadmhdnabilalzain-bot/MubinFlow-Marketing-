@@ -38758,8 +38758,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
+    "tools/audit-pool-ingest.test.mjs",
+    "tools/gen-loop-services.test.mjs"
    ]
   },
   {
@@ -38773,8 +38773,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
+    "tools/audit-pool-ingest.test.mjs",
+    "tools/gen-loop-services.test.mjs"
    ]
   },
   {
@@ -38788,8 +38788,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
+    "tools/audit-pool-ingest.test.mjs",
+    "tools/gen-loop-services.test.mjs"
    ]
   },
   {
@@ -38803,8 +38803,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
+    "tools/audit-pool-ingest.test.mjs",
+    "tools/gen-loop-services.test.mjs"
    ]
   },
   {
@@ -38818,8 +38818,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
+    "tools/audit-pool-ingest.test.mjs",
+    "tools/gen-loop-services.test.mjs"
    ]
   },
   {
