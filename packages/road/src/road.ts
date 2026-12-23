@@ -25,6 +25,10 @@ export const WORDS = ["New today at the shop", "New today at the shop",
   "Question for you today: which cake next",
   "Question for you today: which drink next", "New today at the shop"];
 
+/** The application's origin: each connector's one return address is
+ * derived from it. */
+const APP = { origin: "https://app.example.test" };
+
 export type Person = { userId: string; name: string; role: string };
 
 export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
@@ -41,8 +45,8 @@ export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
     now: () => clock.metaMs });
   const http = () => ({ x: x.http, tiktok: tiktok.http,
     stripe: stripe.http, meta: meta.http });
-  const w = await openWorld({ db, start: START, config,
-    http: http() });
+  const w = await openWorld({ db, start: START,
+    config: { ...config, app: APP }, http: http() });
   const r = { db, w, s: await w.services.signup(), acct: accountBook(), clock,
     x, stripe, tiktok, meta, period: PERIOD, client: "", owner: undefined as
       Person | undefined, session: "", waiting: [] as any[],
@@ -53,8 +57,8 @@ export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
     async reopenWithMeta() {
       const at = r.w.time.iso();
       await r.w.stop();
-      r.w = await openWorld({ db, start: at, config: ROAD_WITH_META,
-        http: http() });
+      r.w = await openWorld({ db, start: at,
+        config: { ...ROAD_WITH_META, app: APP }, http: http() });
       r.s = await r.w.services.signup();
       r.session = r.w.signIn(r.owner!, r.client);
     },
