@@ -6,6 +6,7 @@ import type { MarketingIntakeAgent, MarketingIntakeReviewer }
 import { chatAct } from "../src/server/chat-run";
 import type { HostKit } from "../src/server/kit";
 import { CLIENT } from "./job-world";
+import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 export const LIST = ["A website of five pages in English and Arabic",
   "A booking form that reaches you on WhatsApp",
@@ -19,13 +20,14 @@ const FLOOR = ["contact", "site", "offer", "action", "whyUs", "feel",
           : field === "whyUs" ? "The finest bakery in Dubai, known for "
             + "its sourdough across the whole city"
             : field === "feel" ? "Warm, confident and generous"
-              : `answer for ${field}` }));
-const READ = `We deliver: ${LIST.join(", ")}.`;
+              : `answer for ${field}` })).concat(ASKED);
+const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 
 export const people = { reviewer: (async () => ({ enough: true,
   gaps: [] })) as MarketingIntakeReviewer,
 agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
-  floor: FLOOR, brief: [{ heading: "Vision", text: "The most loved "
+  floor: FLOOR, positioning: POSITIONING, brief: [{ heading: "Vision", text:
+  "The most loved "
     + "bakery in the Emirates, online and in every home." }],
   brandSource: { kind: "none" },
   sector: { words: "A home bakery", id: "food-drink" },

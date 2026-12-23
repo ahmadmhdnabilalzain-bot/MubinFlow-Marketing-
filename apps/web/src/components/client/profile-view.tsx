@@ -79,7 +79,7 @@ export function ProfileView({ profile: d, l, ...acts }:
     p === undefined || liveOf(d, p).length > 0);
   const none = !d.facts.some((f) => !f.removedAt)
     && !d.documents.some((x) => !x.removedAt);
-  return <main data-testid="profile-page" className={"app-scope mx-auto "
+  return <div data-testid="profile-page" className={"app-scope mx-auto "
     + "grid max-w-3xl gap-8 px-4 pb-24 pt-6 md:px-8"}>
     <header><h1 className="app-t-h1">{w(l, "title")}</h1>
       <p dir="auto" className="app-t-lead mt-2">{w(l, "lead")}</p></header>
@@ -90,5 +90,5 @@ export function ProfileView({ profile: d, l, ...acts }:
     {parts.map((p, i) => <Part key={p ?? ""} d={d} product={p}
       id={`part-${i}`} l={l} acts={acts} />)}
     <Documents d={d} l={l} acts={acts} />
-  </main>;
+  </div>;
 }

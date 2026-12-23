@@ -48,8 +48,13 @@ Promise<{ name: string; bytes: Uint8Array } | NextResponse> {
   return { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) };
 }
 
+/** The file's name from the header; empty when badly encoded. */
+function fileName(raw: string) {
+  try { return decodeURIComponent(raw); } catch { return ""; }
+}
+
 async function streamed(req: NextRequest, client: string) {
-  const name = decodeURIComponent(req.headers.get("x-file-name") ?? "");
+  const name = fileName(req.headers.get("x-file-name") ?? "");
   const ext = name.toLowerCase().split(".").pop() ?? "";
   if (!req.body || !name) return say(400, "Choose a model file.");
   const files = (await kit()).ports.files;

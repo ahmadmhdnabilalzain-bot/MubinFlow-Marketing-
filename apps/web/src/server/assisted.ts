@@ -54,6 +54,7 @@ const env = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
 export function deliverCode(client: string, job: string, code: string) {
   const w = codes.get(key(client, job));
   if (!w || !code.trim()) return false;
+  runs.set(key(client, job), { state: "running" });
   w(code.trim());
   return true;
 }
@@ -115,7 +116,8 @@ export async function startAssisted(k: HostKit, client: string,
   if (!provider) return { ok: false as const, code: "no-assisted-path",
     message: "we cannot do this for that provider yet" };
   const id = key(client, job);
-  if (runs.get(id)?.state === "running") return { ok: true as const };
+  const at = runs.get(id)?.state;
+  if (at === "running" || at === "needs-code") return { ok: true as const };
   runs.set(id, { state: "running" });
   void marketingConnectAssisted(depsFor(k, client, job, d, provider),
     client, job, h.record.domain, h.record.registrar || h.record.host)

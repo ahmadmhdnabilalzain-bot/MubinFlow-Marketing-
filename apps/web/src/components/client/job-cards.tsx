@@ -8,6 +8,7 @@ import type { JobView } from "../../server/data/mine-job";
 import { Badge, Card, CardHeader, Status, Textarea, Field, Button }
   from "../app";
 import { Submit } from "./submit";
+import { WordGuard } from "./word-guard";
 import { approveFinal, askChange, chooseMotionAction } from
   "../../app/client/job/[job]/actions";
 
@@ -73,8 +74,10 @@ export async function JobChanges({ v, job }: P) {
       {a("roundsUsedUp")}</p> : <form action={askChange}
       className="mt-4 grid gap-3">
       <Hidden job={job} />
-      <Field id="change-request" label={t("changes.ask")}>
-        <Textarea name="request" required /></Field>
+      <WordGuard kind="chat">
+        <Field id="change-request" label={t("changes.ask")}>
+          <Textarea name="request" required /></Field>
+      </WordGuard>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {t("changes.send")}</Submit>
     </form>}
