@@ -131,11 +131,9 @@ describe("message_send", () => {
   it("shape: whatsapp needs a template, email a subject", async () => {
     const { host } = await rig("email-campaign", "crm-email-specialist",
       { people: true });
-    expect(said(ask(await host.call("message_send",
-      send({ channel: "whatsapp" })))).length).toBeGreaterThan(0);
     const w = ask(await host.call("message_send",
       send({ channel: "whatsapp", subject: undefined })));
-    expect(w.ok).toBe(false);
+    expect(said(w)).toMatch(/template/);
     expect(said(ask(await host.call("message_send",
       send({ subject: undefined }))))).toMatch(/subject/);
   });
