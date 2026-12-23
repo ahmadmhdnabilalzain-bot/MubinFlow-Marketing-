@@ -132,6 +132,7 @@ export * from "./marketing-client-groups";
 export * from "./marketing-concept-card";
 export * from "./marketing-concept-more";
 export * from "./marketing-concept-pick";
+export * from "./marketing-concept-scenes";
 export * from "./marketing-concept-set";
 export * from "./marketing-consult";
 export * from "./marketing-council";

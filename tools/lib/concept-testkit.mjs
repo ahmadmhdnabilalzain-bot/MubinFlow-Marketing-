@@ -8,6 +8,7 @@ import { session } from './make-testkit.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { gatedCommand } from './usage.mjs';
 import './open-hold-for-tests.mjs';
+import { barAnswer, barLines, withSector } from './sector-bar-testkit.mjs';
 
 const SUITE = { live: ['Marketing', 'Insurance Brokers'],
   coming: ['Projects Management', 'Legal', 'F&B', 'Event Management',
@@ -111,7 +112,8 @@ export function conceptInput(order, kept, bench, change = (b) => b) {
     colours: ['C9A227', '10151C'] },
   landingConcepts: [corrected(kept[0]), ...kept.slice(1), ...extra]
     .map((c) => ({ ...c, elementFamily: 'buttons', elementMood: 'calm' }))
-    .map((c, i) => (i < 5 ? { ...c, distinct: distinctOf(c, i) } : c)),
+    .map((c, i) => (i < 5 ? { ...c, distinct: distinctOf(c, i) } : c))
+    .map((c) => ({ ...c, ...barLines(withSector(order)) })),
   conceptComments: [],
   conceptReview: { job: 'agency-only', bench,
     distinct: bench.replace('-bench.json', '-distinct.json') } };
@@ -185,6 +187,8 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
     const base = { model: MODEL, costUsd: 0.01, requestId: 'r-1',
       units: { tokensIn: 5, tokensOut: 5 } };
     o.systems.push(system);
+    // the seat says how it met each point the door carried (5af)
+    const answered = (a) => ({ ...a, text: `${a.text}${barAnswer(k)}` });
     o.doors.push({ agent: k.agent, prefix: k.prefix, task });
     o.calls.push(/^\[THE CLIENT/.test(task) ? 'create'
       : /^Apply every/.test(task) ? 'edit' : /^My website/.test(task)
@@ -192,19 +196,23 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
           : /^Ten/.test(task) ? 'bench' : /^Read the five/.test(task)
             ? 'independent' : /^\[DATA concept/.test(task) ? 'distinct'
               : 'review');
-    if (WIRE.test(task)) return { ...base, text: wireAnswer(task, o) };
+    if (WIRE.test(task)) {
+      return answered({ ...base, text: wireAnswer(task, o) });
+    }
     if (task.startsWith('Read the five concepts below')) {
       o.independent.push(task);
-      return { ...base, text: `VERDICT: ${wire.independent ?? 'approved'}` };
+      return answered({ ...base,
+        text: `VERDICT: ${wire.independent ?? 'approved'}` });
     }
     if (task.startsWith('[DATA concept X]')) {
       judged.push(task);
-      return { ...base, text: '{"difference": 9, "reason": "unlike"}' };
+      return answered({ ...base,
+        text: '{"difference": 9, "reason": "unlike"}' });
     }
     seen.push(task);
     if (!task.startsWith('Ten landing-page')) {
       const v = left.shift() ?? verdicts.at(-1);
-      return { ...base, text: `VERDICT: ${v}\nThe five differ.` };
+      return answered({ ...base, text: `VERDICT: ${v}\nThe five differ.` });
     }
     const rows = [...task.matchAll(/^([A-J])\. (.+)$/gm)];
     const s = Object.fromEntries(rows.map(([, l, title]) => {
@@ -212,7 +220,7 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
       const v = ours === behind ? 3 : 9;
       return [l, { idea: v, suite: v, distinct: v, premium: v }];
     }));
-    return { ...base, text: JSON.stringify(s) };
+    return answered({ ...base, text: JSON.stringify(s) });
   });
   o.systems = [];
   o.independent = [];

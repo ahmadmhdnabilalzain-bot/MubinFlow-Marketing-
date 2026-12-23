@@ -9,6 +9,7 @@
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
 import { MATCH } from './build-match-key.mjs';
+import { BAR } from './sector-bar-step.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';
 import { wantedTiles } from './tile-pictures.mjs';
 import { conceptOf } from './concept-of.mjs';
@@ -187,6 +188,10 @@ export function makersFor(deps = {}) {
   if (deps.judgeLive || deps.matchAsk) out[MATCH] = { capture: deps.capture,
     ask: deps.matchAsk ?? deps.ask ?? claudeAsk, jobsRoot: deps.jobsRoot,
     loop: deps.loop };
+  // the finished site blind beside the sector's references (5af)
+  if (deps.judgeLive || deps.barAsk) out[BAR] = { walk: deps.walk,
+    frames: deps.frames, ask: deps.barAsk ?? deps.ask ?? claudeAsk,
+    jobsRoot: deps.jobsRoot, loop: deps.loop };
   const cards = cardDeps(deps);
   if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
