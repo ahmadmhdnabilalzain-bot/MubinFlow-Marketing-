@@ -3,7 +3,7 @@
 // client is made in the Store; its owner's session is the host's.
 import {
   MARKETING_SIGNUP_COMING,
-  marketingPeriodKey, marketingPeriodOrderId,
+  marketingOrderPlanKey, marketingPeriodKey, marketingPeriodOrderId,
 } from "@payroll/contract";
 import {
   marketingStepAgent, type MarketingStepAgent,
@@ -59,6 +59,8 @@ export type FlowDeps = {
   paymentsOn?: () => boolean;
   /** The owner's price table (4qs, 4qy). Absent: empty. */
   prices?: PriceTable;
+  /** The key of the plan the client last filed, if any. */
+  planned?: (client: string) => Promise<string | undefined>;
 };
 
 export { normalMobile };
@@ -89,6 +91,17 @@ export function createFlow(d: FlowDeps) {
     if (!ask.ok) return ask;
     return { ok: true, order: atJobPrice(o, ask.netFils) };
   }
+  /** The plan the client filed for an earlier start, unless it has been
+   * paid for already. */
+  async function movedPlan(client: string, start: string, id: string) {
+    const key = await d.planned?.(client);
+    if (!key || key.slice(0, 10) >= start) return {};
+    const paid = (await d.book.orders(client)).some((o) => o.id !== id
+      && o.state === "paid" && o.tier !== STUDY
+      && marketingOrderPlanKey(o) === key);
+    return paid ? {} : { planned: key };
+  }
+
   return {
     start: (email: string) => d.proof.start(email),
     /** The tiers a client may choose, by name. */
@@ -252,6 +265,7 @@ export function createFlow(d: FlowDeps) {
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
         ...(closed.length ? { closedPages: closed } : {}),
         ...(had?.differs ? { differs: had.differs } : {}),
+        ...await movedPlan(client, period.start, id),
         state: "awaiting-payment", notices: had?.notices ?? [],
         createdAt: d.now().toISOString() };
       await d.book.saveOrder(order).catch(async (e) => {

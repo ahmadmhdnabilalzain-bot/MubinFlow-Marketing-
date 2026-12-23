@@ -1,7 +1,7 @@
 // Work that spends starts only when the period is paid, by the
 // provider's verified event (LEDGER 4qx: no one marks an order paid).
 // Work that costs nothing is not asked.
-import { marketingPeriodKey } from "@payroll/contract";
+import { marketingOrderPlanKey } from "@payroll/contract";
 import {
   marketingPeriodAt, type MarketingStore,
 } from "@payroll/marketing/marketing";
@@ -13,23 +13,12 @@ export const STUDY = "study";
 
 export type GateCode = "no-order" | "unpaid" | "payment-failed";
 
-/** The planned period (its key) has no order of its own, and this one
- * starts later within its days: the client moved the start at payment,
- * and what was filed under the plan is what they paid for. */
-function movedFrom(o: { period: { start: string } }, key: string) {
-  const [, start, days] = /^(\d{4}-\d\d-\d\d)-(\d+)d$/.exec(key) ?? [];
-  if (!start) return false;
-  const end = new Date(Date.parse(start) + Number(days) * 864e5)
-    .toISOString().slice(0, 10);
-  return o.period.start > start && o.period.start < end;
-}
-
 /** May spending work for this client and period (its key) start? */
 export async function maySpend(book: Book, client: string,
   period: string): Promise<R<{ by: "payment" }, GateCode>> {
-  const mine = (await book.orders(client)).filter((x) => x.tier !== STUDY);
-  const p = mine.find((x) => marketingPeriodKey(x.period) === period)
-    ?? mine.find((x) => x.state === "paid" && movedFrom(x, period));
+  const mine = (await book.orders(client)).filter((x) =>
+    x.tier !== STUDY && marketingOrderPlanKey(x) === period);
+  const p = mine.find((x) => x.state === "paid") ?? mine[0];
   if (!p) return refuse("no-order", "No order for this period.");
   if (p.state === "paid") {
     return { ok: true, by: "payment" };

@@ -7,7 +7,7 @@
 // caller says so; it never invents a month.
 import {
   marketingDubaiDay, marketingPeriodFrom, marketingPeriodHas,
-  marketingPeriodKey,
+  marketingOrderPlanKey, marketingPeriodKey,
   marketingPeriodOf, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
@@ -50,11 +50,12 @@ export async function marketingPeriodAt(
   if (budgets.ok && budgets.records.length > 0) {
     return latestStart(budgets.records.map((r) => r.record.period));
   }
+  // an order moved at payment holds its days for the plan's own key
   const orders = await ops.list(client, "signup-order",
     (o) => holds(marketingPeriodKey(o.period as MarketingPlanPeriod)));
   if (orders.ok && orders.records.length > 0) {
     return latestStart(orders.records.map((r) =>
-      marketingPeriodKey(r.record.period)));
+      marketingOrderPlanKey(r.record)));
   }
   const scopes = await ops.list(client, "scope", (x) => holds(x.period));
   if (scopes.ok && scopes.records.length > 0) {

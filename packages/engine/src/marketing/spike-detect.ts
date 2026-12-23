@@ -67,7 +67,7 @@ export interface SpikeFinding {
   readonly evidence: string;
   /** Enough seen to call it a rise: a measured signal, a voice, or
    * trigger words from several writers. Level 1 needs it. */
-  readonly rise: boolean;
+  readonly rise?: boolean;
 }
 
 export interface SpikeOptions {
