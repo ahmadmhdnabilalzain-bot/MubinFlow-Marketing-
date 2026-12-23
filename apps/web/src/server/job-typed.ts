@@ -34,7 +34,9 @@ export async function noteTyped(seat: Seat, job: string, f: FormData,
   const user = seat.signer.userId;
   const t = await typedOf(user, job);
   for (const k of sent) {
-    if (refused) t[k] = String(f.get(k)).slice(0, LONGEST);
+    const v = String(f.get(k));
+    // whole or not at all: an empty box is seen, a cut text is not
+    if (refused && v.length <= LONGEST) t[k] = v;
     else delete t[k];
   }
   await save(user, job, t);

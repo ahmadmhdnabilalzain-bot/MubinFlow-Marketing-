@@ -83,7 +83,9 @@ export async function marketingSurveyAccounts(ports: SurveyPorts,
   client: string, at: string, readings: readonly MarketingSiteReading[]) {
   const found = marketingLinkedFrom(client, at, readings);
   const was = await ports.store.list(client, "linked-account");
-  const old = new Map((was.ok ? was.records : []).map((r) =>
+  // a standing the client or we set would be written over: stop here
+  if (!was.ok) throw new Error("the linked accounts cannot be read");
+  const old = new Map(was.records.map((r) =>
     [r.record.address, r.record.standing]));
   const rows = found.map((a) => ({ record: { ...a,
     standing: old.get(a.address) ?? a.standing },
