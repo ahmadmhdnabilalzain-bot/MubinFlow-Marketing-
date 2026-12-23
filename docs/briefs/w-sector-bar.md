@@ -22,6 +22,11 @@ and how, and no site of ours may be weaker.
   professional services, contracting and fit-out, schools and nurseries,
   events, logistics. For those find five sites each of the same class.
 
+The full list of what a study holds, how it is kept and the second look
+are in `docs/briefs/attachments/site-study-list.md` (rule 5aj). It
+stands above the shorter list in steps 2 and 4. A site already visited
+is visited again for what that list asks and the notes do not have.
+
 For every reference:
 
 1. Find its own address (search; where none is given check that it is
@@ -35,7 +40,7 @@ For every reference:
    speed): wait through the loading, press enter, turn sound on, move
    the pointer slowly over the scene, scroll at a reader's pace and back
    up, open the menu and go through it, hover every kind of button,
-   open at least three inner pages, drag or play what can be dragged or
+   open one page of every kind, drag or play what can be dragged or
    played, reach the contact or buying step (send nothing, buy nothing).
    Decide each next move from what you see. Then the same on a phone
    size. A site that refuses automated visits is left alone: no way
@@ -90,7 +95,28 @@ out of the repository; describe in your own words.
   the hold alone.
 - A test fails when a website order can pass without its sector row, the
   concept's scene lines or the comparison. Planted faults for each.
-- Speed, access, search and Arabic gates stay as they are.
+- The study wins over the pool (rule 5ah). In every website call it
+  stands above the other passages, and the call is told that it wins
+  wherever they differ. A pool card listed in `org/bar-conflicts.json`
+  as beaten reaches no website call; test both with a planted conflict.
+- Access, search and Arabic gates stay as they are. A speed or size
+  limit that the references themselves would fail is a conflict: list
+  it with the measured figures of the references, do not work round it.
+
+## Conflict lane (`conflicts`, once every study is in)
+
+Compare the finished study with everything that reaches a website call:
+packs, cards, templates, checkers and limits. Go through the study point
+by point and search the pool for what says otherwise (words, numbers,
+"never" and "always", and what a checker would refuse on the references
+themselves: run our own checkers over the recordings' figures).
+`org/bar-conflicts.json` gets one row for each: the study's point and
+its source, the pool's file and line, what differs in plain words, and
+the correction made. Correct the pool side at its source and regenerate;
+never bend the study. Only a true conflict counts: say where both hold,
+each for its own case. Where the study meets one of the owner's own
+decisions, change nothing: put it in the report, for him. The test fails
+when a row's old text is still in the pool.
 
 ## Rules and checks
 

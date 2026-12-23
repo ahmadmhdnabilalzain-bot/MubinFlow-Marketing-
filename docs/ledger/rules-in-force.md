@@ -2075,3 +2075,15 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   part per sector; (3) every website call that plans, makes or judges opens it
   and says how it met it, and a site below it is refused by code; (4) then the
   client's brief, then media generated for that...
+- 5ah: when the study is finished it is compared with every pack, card,
+  template, checker and limit that reaches a website call. Each conflict is
+  listed for him in plain words, and the pool side is corrected or taken out,
+  never the study. Until that is done the code puts the study above any passage
+  it contradicts.
+- 5ai: (1) animation of every kind (logo and graphic motion, website clip,
+  real-time scene, scroll and interface motion, app) shows 30 to 60 new frames a
+  second; (2) a cinematic film runs at 24; (3) every film keeps inside
+  Instagram's limits as Meta publishes them, read again before they are relied
+  on.
+- 5aj: "is the study involving every aspect of each site? i dont wanna know do
+  this again so you need to capture and do it extremely well".

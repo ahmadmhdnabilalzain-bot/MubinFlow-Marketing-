@@ -4832,3 +4832,33 @@ The owner's words are in
   for that brief, then the build. Nothing else but mends already begun
   goes on, no social work at all, until this is proven on a finished
   opening of a real site that he accepts.
+- **5ah** (2026-12-23) Owner, on the study of 5ag: "once the study is
+  done. i need you to tell me if it conflicts with anything in the pool,
+  if it does, the study always win over the pool". Rule: when the study
+  is finished it is compared with every pack, card, template, checker
+  and limit that reaches a website call. Each conflict is listed for him
+  in plain words, and the pool side is corrected or taken out, never the
+  study. Until that is done the code puts the study above any passage it
+  contradicts. A speed or size limit the references themselves would
+  fail is such a conflict. His own earlier decisions are not pool: where
+  the study meets one of them, he is told and decides.
+- **5ai** (2026-12-23) Owner: "all animation in general must be 30 fps at
+  least with max at 60 fps"; then: "films follow current instagram
+  limits"; "cinematic movies are at 24". Rule: (1) animation of every
+  kind (logo and graphic motion, website clip, real-time scene, scroll
+  and interface motion, app) shows 30 to 60 new frames a second; (2) a
+  cinematic film runs at 24; (3) every film keeps inside Instagram's
+  limits as Meta publishes them, read again before they are relied on.
+  On 23 December 2026: 23 to 60 frames a second, 9:16 advised, at most
+  1920 wide, 25 Mbps, 3 seconds to 15 minutes, 300 MB; story 60 seconds
+  and 100 MB. A maker below its rate is brought up by true in-between
+  frames, never by repeats, or the take is refused. A real-time scene
+  under 30 on a phone is made lighter until it holds. The finished file
+  or page is measured, not its label.
+- **5aj** (2026-12-23) Owner, on the study: "is the study involving every
+  aspect of each site? i dont wanna know do this again so you need to
+  capture and do it extremely well". So each study answers every point
+  of `docs/briefs/attachments/site-study-list.md`, every kind of page is
+  visited, the recordings are kept for good in a private store, and a
+  second person checks each study against its recording before the site
+  counts as studied.
