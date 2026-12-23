@@ -6,6 +6,8 @@ import path from "node:path";
 import { openFileKit } from "../src/server/host-file";
 import { costsOf } from "../src/server/data/costs";
 import type { HostKit } from "../src/server/kit";
+import { loadFixture } from
+  "../../../packages/contract/tests/marketing-fixture";
 
 let kit: HostKit;
 beforeAll(async () => {
@@ -42,6 +44,14 @@ describe("the operator's cost screen", () => {
   });
   it("sums the study and each month for the client, and spreads it",
     async () => {
+      // a recommendation with a standard tier: the demo run has none
+      const fx = loadFixture("agency-recommendation") as
+        { envelope: object; body: object };
+      const doc = await kit.ports.store.create("demo-bakery", "document", {
+        client: "demo-bakery", envelope: { ...fx.envelope,
+          client: "demo-bakery", version: 99, status: "signed-off" },
+        body: fx.body } as never);
+      expect(doc.ok ? "" : doc.message).toBe("");
       const r = await costsOf(kit);
       if (!r.ok) throw new Error(r.message);
       const c = r.value.clients.find((x) => x.client === "demo-bakery")!;
@@ -50,9 +60,8 @@ describe("the operator's cost screen", () => {
         .toContain("client-brief");
       expect(c.unlinked).toBe(0);
       const last = c.months.at(-1);
-      if (c.spread.length > 0 && last) {
-        expect(c.spread.reduce((n, s) => n + s.micros, 0))
-          .toBe(last.micros);
-      }
+      expect(c.spread.length).toBeGreaterThan(0);
+      expect(c.spread.reduce((n, x) => n + x.micros, 0))
+        .toBe(last!.micros);
     });
 });

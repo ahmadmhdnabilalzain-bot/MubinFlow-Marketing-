@@ -61,6 +61,15 @@ describe("a delivered website order", () => {
     expect(!d.ok && d.message).toMatch(/index\.html: 390 px/);
     expect(readdirSync(dir).length).toBe(before);
   });
+  it("stops a dead link with the real QA gate", async () => {
+    const { w, k } = await set();
+    const page = Buffer.from(PAGE.toString()
+      .replace("</body>", "<a href=\"gone.html\">Menu</a></body>"));
+    const d = await deliverSiteZip(k, { client: C, job: w.job,
+      version: 1, name: "Rimal Cafe", reports: REPORTS,
+      files: [{ path: "index.html", bytes: page }, ...SITE.slice(1)] });
+    expect(!d.ok && d.code).toBe("qa-gate");
+  });
   it("runs the real QA gate when none is given", async () => {
     const { w, k } = await set();
     const d = await deliverSiteZip(k, { client: C, job: w.job, version: 1,
