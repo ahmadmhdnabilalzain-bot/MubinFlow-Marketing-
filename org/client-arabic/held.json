@@ -1279,7 +1279,42 @@
    "causeLead": [
     "If something happened, such as a late delivery or a price ",
     "change, tell us. We count it for seven days when we watch your ",
-    "comments, so we can warn you sooner."
+    "comments. When comments turn, we pause your ads and replies ",
+    "until you lift the pause here."
+   ],
+   "alertSeen": [
+    "We have seen comments on {name} that complain or make serious ",
+    "claims. Your ads there are paused and no automatic reply goes ",
+    "out. Please read the comments and tell us the line you want. ",
+    "Nothing restarts by itself: when it is calm, lift the pause on ",
+    "your ads page. Silence never restarts it."
+   ],
+   "askCause": [
+    "Has something happened that people on {name} are commenting ",
+    "about? Tell us on your ads page."
+   ],
+   "liftTitle": [
+    "Your ads are paused"
+   ],
+   "liftSince": [
+    "Paused since"
+   ],
+   "liftWhere": [
+    "Paused"
+   ],
+   "liftWhy": [
+    "Why: comments that complain or make serious claims. Automatic ",
+    "replies are held too."
+   ],
+   "liftButton": [
+    "It is calm: start my ads again"
+   ],
+   "liftNote": [
+    "Ads start again at our next check, only within the budget you ",
+    "approved."
+   ],
+   "liftSaved": [
+    "Thank you. We have recorded that you lifted the pause."
    ],
    "causeAbout": [
     "Where do the comments appear?"

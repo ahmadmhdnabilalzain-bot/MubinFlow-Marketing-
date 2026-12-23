@@ -26,7 +26,7 @@ import type {
 import { queueClientMessage } from "./client-messages";
 import { platformAds } from "./platform-names";
 import { adsLine, AR_COMMA } from "./ads-lines";
-import { COMPLAINT } from "./ads-reply-rules";
+import { recordedNegative, recordedPraise } from "./ads-crisis-signals";
 import { causesBySubject, type CrisisCause } from "./ads-crisis-cause";
 import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
@@ -63,18 +63,16 @@ export type CrisisState = { alarms: SpikeAlarm[];
   paused: Partial<Record<AdsPlatform, { at: string; alarm: string }>>;
   pending: AdsPlatform[]; lifted: Record<string, string>;
   seenLifts: string[]; log: { at: string; what: string }[];
-  held: string[] };
+  held: string[];
+  /** When the client was asked, once, what happened. */
+  asked?: string };
 
 const fresh = (): CrisisState => ({ alarms: [], paused: {}, pending: [],
   lifted: {}, seenLifts: [], log: [], held: [] });
 const NO_BASELINE: SpikeBaseline = { hourlyMean: Infinity,
   hourlyP95: Infinity, negativeShare: null };
 
-/** The recorded stand-in for the sentiment test (4sm): a short list of
- * plain complaint words, English and Arabic (held in ads-reply-rules).
- * It never judges a reply. */
-export const recordedNegative = (text: string): boolean =>
-  COMPLAINT.some((w) => text.toLowerCase().includes(w));
+export { recordedNegative };
 
 type Words = { en: string; ar: string };
 const nameOf = (subject: string): Words => platformAds(subject);
@@ -83,9 +81,11 @@ const HELD_NOTE = "Held: a comment alarm is open on this order.";
 /** What the client reads when an alarm opens: the crisis playbook's
  * steps in plain words. Nothing restarts without the client's word. */
 export function alertWords(subject: string, level: number,
-  sensitive: boolean): Words {
+  sensitive: boolean, measured = true): Words {
   const n = nameOf(subject);
-  const a = adsLine("ads-crisis.alert", { name: n.en }, { name: n.ar });
+  // "risen sharply" only where the volume was measured
+  const a = adsLine(measured ? "ads-crisis.alert" : "ads-crisis.alertSeen",
+    { name: n.en }, { name: n.ar });
   const m = adsLine("ads-crisis.major"), s = adsLine("ads-crisis.sensitive");
   return { en: a.en + (level >= 3 ? m.en : "") + (sensitive ? s.en : ""),
     ar: a.ar + (level >= 3 ? m.ar : "") + (sensitive ? s.ar : "") };
@@ -157,7 +157,7 @@ Promise<SpikeComment[]> {
       if (m.at <= (c.s.lifted[subject] ?? "")) continue;
       const neg = c.d.negative?.(m.text), voice = c.d.voice?.(m);
       out.push({ id: m.id, platform: m.platform, subject, at: m.at,
-        text: m.text, author: m.from,
+        text: m.text, author: m.from, praise: recordedPraise(m.text),
         ...(neg === undefined ? {} : { negative: neg }),
         ...(voice ? { voice } : {}) });
     }
@@ -233,7 +233,7 @@ async function raised(c: Ctx, found: SpikeAlarm[],
     note(c.s, c.at, `alarm ${a.key} level ${a.level}; playbook ${PLAYBOOK}`
       + (cause ? `; cause from ${cause.by}: ${cause.words}` : ""));
     await tell(c, `${a.key}/${a.level}`, alertWords(a.subject, a.level,
-      a.routeToAccountManager));
+      a.routeToAccountManager, /signals [^;]*volume/.test(a.figures)));
     if (failed.length > 0) await tell(c, `${a.key}/pause-failed`,
       notPaused(failed));
   }
@@ -255,12 +255,22 @@ async function pass(c: Ctx, platforms: AdsPlatform[]): Promise<JobRan> {
   }
   const why = causesBySubject(filed, c.client, c.at, all,
     c.s.lifted);
-  const r = spikeRaise(c.s.alarms, detectSpikes(all, { now: c.at,
-    baseline: base, causeKnown: new Set(why.keys()) }), c.at);
+  const found = detectSpikes(all, { now: c.at, baseline: base,
+    causeKnown: new Set(why.keys()) });
+  const r = spikeRaise(c.s.alarms, found, c.at);
   c.s.alarms = [...r.alarms];
   await raised(c, [...r.raised, ...r.raisedLevel], why);
   const retry = await pauseSpend(c, "retry", c.s.pending);
   c.s.pending = retry;
+  const rose = found.find((f) => f.rise && f.level === 0
+    && !why.has(f.subject));
+  // asked once, never again
+  if (rose && !c.s.asked && openOf(c.s).length === 0) {
+    c.s.asked = c.at;
+    const n = nameOf(rose.subject);
+    await tell(c, "ask-cause", adsLine("ads-crisis.askCause",
+      { name: n.en }, { name: n.ar }));
+  }
   await restart(c);
   for (const a of done) await tell(c, `lifted/${a.key}/${c.at}`,
     liftedWords(openOf(c.s).length === 0));

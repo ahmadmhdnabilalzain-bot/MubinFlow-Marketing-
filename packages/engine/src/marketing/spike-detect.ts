@@ -29,6 +29,9 @@ export interface SpikeComment {
   readonly text: string;
   /** Set only where the sentiment test passed; else leave out. */
   readonly negative?: boolean;
+  /** Praise: its words never raise a boycott, religious or government
+   * trigger. Safety, money and legal words always count. */
+  readonly praise?: boolean;
   readonly voice?: SpikeVoice;
   /** Who wrote it. A comment with none counts as its own person: an
    * unnamed writer never makes the quorum harder to reach. */
@@ -62,6 +65,9 @@ export interface SpikeFinding {
   readonly voices: readonly SpikeVoice[];
   readonly routeToAccountManager: boolean;
   readonly evidence: string;
+  /** Enough seen to call it a rise: a measured signal, a voice, or
+   * trigger words from several writers. Level 1 needs it. */
+  readonly rise: boolean;
 }
 
 export interface SpikeOptions {
@@ -131,8 +137,11 @@ function judgeSubject(subject: string, cs: readonly SpikeComment[],
   o: SpikeOptions): SpikeFinding | null {
   const now = Date.parse(o.now);
   const vol = volumeLevel(hourly(cs, now, 6), o.baseline);
-  const hits = cs.filter((c) => Date.parse(c.at) <= now)
-    .flatMap((c) => spikeWordHits(c.text));
+  const hitsOf = (c: SpikeComment) => spikeWordHits(c.text).filter((h) =>
+    !c.praise || SPIKE_LEVEL2_TOPICS.includes(h.topic));
+  const said = cs.filter((c) => Date.parse(c.at) <= now
+    && hitsOf(c).length > 0);
+  const hits = said.flatMap(hitsOf);
   const topics = [...new Set(hits.map((h) => h.topic))];
   const voices = [...new Set(cs.flatMap((c) => c.voice ?? []))];
   const signals: SpikeSignal[] = [];
@@ -150,10 +159,13 @@ function judgeSubject(subject: string, cs: readonly SpikeComment[],
   // raises an alarm; anything else is watched
   const alarm = quorum(cs, now, 6) || press || voices.length > 0
     || topics.some((t) => ALONE.includes(t));
-  const level = !alarm ? 0 : rate({ signals, topics, voices, press,
+  const rise = signals.some((x) => x !== "trigger-word")
+    || new Set(said.map((c) => c.author ?? `id:${c.id}`)).size
+      >= SPIKE_QUORUM.people;
+  const level = !alarm ? 0 : rate({ signals, topics, voices, press, rise,
     sustained: vol.sustained && quorum(cs, now, 6),
     cause: o.causeKnown?.has(subject) === true });
-  return { subject, level, signals, topics, voices,
+  return { subject, level, signals, topics, voices, rise,
     routeToAccountManager: topics.some((t) =>
       SPIKE_DIRECT_TOPICS.includes(t)),
     evidence: `${cs.length} comments; signals ${signals.join(", ")}; `
@@ -162,13 +174,13 @@ function judgeSubject(subject: string, cs: readonly SpikeComment[],
 
 function rate(x: { signals: SpikeSignal[]; topics: SpikeTopic[];
   voices: SpikeVoice[]; press: boolean; sustained: boolean;
-  cause: boolean }): 0 | 1 | 2 | 3 {
+  cause: boolean; rise: boolean }): 0 | 1 | 2 | 3 {
   if (x.press || x.sustained) return 3;
   const strong = x.signals.length >= 2
     || x.topics.some((t) => SPIKE_LEVEL2_TOPICS.includes(t))
     || x.voices.some((v) => v === "media" || v === "regulator");
   if (strong) return 2;
-  return x.cause ? 1 : 0;
+  return x.cause && x.rise ? 1 : 0;
 }
 
 /** Findings by subject, worst first. One finding per subject. */

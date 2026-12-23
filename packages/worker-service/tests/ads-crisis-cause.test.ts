@@ -32,7 +32,7 @@ describe("a known cause", () => {
     expect(await levels(r)).toEqual([1]);
     expect((await r.open())[0]!.answerBy).toBe(at(30.5));
     expect(r.calls).toEqual(["pause:meta"].concat("pause:tiktok"));
-    expect((await r.msgs()).some((m) => m.en.includes("Comments on")))
+    expect((await r.msgs()).some((m) => m.en.includes("comments on")))
       .toBe(true);
     expect((await r.state())!.log.map((x) => x.what).join(" "))
       .toContain("cause from Owner: our delivery was late");

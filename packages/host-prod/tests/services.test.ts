@@ -63,7 +63,9 @@ describe("the product's services over the built host", () => {
       const w = await hostServices(h).signup();
       await w.book.saveOrder(awaiting(h.time.iso()));
       // a signature that is not the provider's pays for nothing
-      expect((await run("t=1,v1=00")).state).toBe("failed");
+      const forged = `t=${call.signature.slice(2).split(",")[0]},v1=`
+        + "0".repeat(64);
+      expect((await run(forged)).state).toBe("failed");
       expect((await w.book.order(CLIENT, ORDER))!.state)
         .toBe("awaiting-payment");
       expect((await run()).state).toBe("done");
