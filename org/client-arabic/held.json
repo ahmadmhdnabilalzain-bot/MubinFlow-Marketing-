@@ -8,6 +8,32 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "testimonial": {
+   "filed": [
+    "Filed from your answer, word for word: {",
+    "list}"
+   ],
+   "none": [
+    "We filed no testimonial from that answer",
+    "."
+   ],
+   "quote": [
+    "Not filed, put the exact words in quotat",
+    "ion marks: {text}"
+   ],
+   "name": [
+    "Not filed, who said it? Add the name: {t",
+    "ext}"
+   ],
+   "agreed": [
+    "Not filed, did they agree to it being sh",
+    "own? Add (agreed): {text}"
+   ],
+   "form": [
+    "Send it like this: \"words\" - Name (agree",
+    "d)."
+   ]
+  },
   "refusal": {
    "card-number-refused": [
     "We saw a card number; it was not kept. R",
