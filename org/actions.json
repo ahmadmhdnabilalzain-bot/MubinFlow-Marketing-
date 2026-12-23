@@ -665,6 +665,79 @@
    "judgeGuides": [
     ["@account/frameworks/feedback-translation.md", "Rules", "Failure modes"]
    ]
+  },
+  "web-concept": {
+   "is": "a website concept: the idea of a whole page design",
+   "makes": ["text", "website"],
+   "why": "a concept that is one more template loses to a plain chat",
+   "guides": [
+    ["skills/website-guide/concept-lessons.md"],
+    ["skills/creative-director/frameworks/concept-routes.md"],
+    ["skills/creative-director/frameworks/web-hero-direction.md"]
+   ],
+   "judgeGuides": [
+    ["skills/website-guide/concept-lessons.md"],
+    ["skills/creative-director/frameworks/web-hero-direction.md"]
+   ]
+  },
+  "design-system": {
+   "is": "a site's design system: tokens, colour, components",
+   "makes": ["text", "website"],
+   "why": "a look with no tokens drifts from page to page",
+   "guides": [
+    ["@web/frameworks/design-system-and-tokens.md"],
+    ["@web/frameworks/colour-tokens-oklch.md"]
+   ],
+   "judgeGuides": [
+    [
+     "@web/frameworks/design-system-and-tokens.md",
+     "What a senior owns, decides and refuses",
+     "Component rules"]
+   ]
+  },
+  "legal-page": {
+   "is": "the words of a privacy, terms or consent page",
+   "makes": ["text", "website"],
+   "why": "a promise or a data line written by habit binds the client",
+   "guides": [
+    ["skills/compliance/promises-and-own-terms.md"],
+    [
+     "skills/compliance/cookies-and-tracking.md",
+     "1. What the UAE law actually says",
+     "2. Which standard to build to"],
+    [
+     "skills/compliance/data-protection.md",
+     "1. The three regimes and which one binds a client"]
+   ],
+   "judgeGuides": [
+    ["skills/compliance/promises-and-own-terms.md"]
+   ]
+  },
+  "tracking-plan": {
+   "is": "what a website measures, and with what consent",
+   "makes": ["text", "website"],
+   "why": "tags set without a plan count the wrong things",
+   "guides": [
+    ["@web/playbooks/tracking-implementation.md"],
+    ["skills/measurement/playbooks/gtm-ga4-build.md"]
+   ],
+   "judgeGuides": [
+    ["@web/playbooks/tracking-implementation.md"]
+   ]
+  },
+  "web-arabic": {
+   "is": "the Arabic of a website: register, terms, line setting",
+   "makes": ["text", "website"],
+   "why": "Arabic translated line by line reads as translated",
+   "guides": [
+    ["@arabic/playbooks/review-website-arabic.md"],
+    ["@arabic/frameworks/arabic-web-typography.md"],
+    ["@arabic/frameworks/web-ui-and-insurance-terms.md"]
+   ],
+   "judgeGuides": [
+    ["@arabic/playbooks/review-website-arabic.md"],
+    ["@arabic/frameworks/arabic-web-typography.md"]
+   ]
   }
  },
  "families": {
@@ -702,14 +775,19 @@
    "buyer-reading",
    "stranger-reading",
    "campaign-direction",
-   "comment-reading"
+   "comment-reading",
+   "web-concept",
+   "legal-page",
+   "web-arabic"
   ],
   "page": [
    "page-layout",
    "colour-type",
    "diagram-icon",
    "app-screen",
-   "logo-mark"
+   "logo-mark",
+   "design-system",
+   "tracking-plan"
   ],
   "search": [
    "keyword-research",

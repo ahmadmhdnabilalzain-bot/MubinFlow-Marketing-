@@ -25,7 +25,7 @@ import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
 import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
   from "./action-gaps.mjs";
-import { forStep } from "./action-steps.mjs";
+import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
@@ -347,9 +347,9 @@ function doorOf(c, dir) {
   const declared = [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])];
   const order = c.order ?? readOrderId(dir) ?? undefined;
   // a call that names no action is given its step's (4zt)
-  const byStep = declared.length || isFilling() ? null : forStep({
-    step: c.step, askStep: c.askStep, role: c.role, order,
-    stepKind: c.stepKind });
+  const { actions, step: byStep } = isFilling() ? { actions: declared }
+    : actionsFor(declared, { step: c.step, askStep: c.askStep,
+      role: c.role, order, stepKind: c.stepKind });
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
@@ -358,7 +358,7 @@ function doorOf(c, dir) {
       preBrief: c.preBrief, kind: c.kind ?? a.kind,
       actionText: c.actionText ?? c.query,
       renderModel: c.renderModel ?? a.model, filling: isFilling(),
-      actions: byStep?.actions ?? declared });
+      actions });
     if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
       + "no pool record");
     // the receipt of a piece reads this off the line (social-receipt)

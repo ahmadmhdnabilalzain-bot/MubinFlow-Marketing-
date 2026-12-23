@@ -1135,7 +1135,11 @@
   "id": "4zx",
   "class": "rule",
   "grade": "partial",
-  "evidence": [],
+  "evidence": [
+   "tools/order-steps-replay.test.mjs",
+   "tools/pool-wanted.test.mjs",
+   "tools/social-receipt.test.mjs"
+  ],
   "why": "every website step opens its own guides; ours is judged again"
  }
 ]

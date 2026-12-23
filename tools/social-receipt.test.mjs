@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { file } from './lib/visual-flow-make.mjs';
 import { receiptFaults, receiptOf } from './lib/social-receipt.mjs';
 
 const line = (step, actions, opened, more = {}) => ({ outcome: 'ok', step,
@@ -64,3 +65,40 @@ test('the senior read of the social seams holds a bare piece', () => {
   assert.match(got.bare.reasons[0], /made without its guides/);
   assert.equal(got.kept, 'p1');
 });
+
+test('a website design whose call opened no guide is refused by the '
+  + 'same receipt', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'receipt-web-'));
+  const put = (rows) => fs.writeFileSync(path.join(d, 'usage.jsonl'),
+    rows.map((x) => JSON.stringify(x)).join('\n'));
+  put([line('website-design-draft', ['page-layout'], []),
+    line('home-en-draft', ['web-copy'], ['c.md'])]);
+  const ask = (artifact) => receiptFaults({ dir: d, keepIn: d, artifact });
+  assert.match(ask('website-design')[0], /at website-design-draft/);
+  assert.deepEqual(ask('website-copy'), []);
+  put([line('website-design-draft', ['page-layout'], ['p.md'])]);
+  assert.deepEqual(ask('website-design'), []);
+});
+
+test('the website order files no document its calls made without guides',
+  async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'receipt-file-'));
+    const d = path.join(root, 'internal', 'INT-x');
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'usage.jsonl'), JSON.stringify(
+      line('website-design-draft', ['page-layout'], [])));
+    const said = [];
+    const was = [console.log, console.error, process.exitCode];
+    console.log = console.error = (x) => said.push(String(x));
+    let wrote = false;
+    try {
+      await file({ usageJob: 'INT-x' }, path.join(root, 'order.json'),
+        { records: [] }, 'website-design', { runs: [],
+          doc: { record: { body: {} } } }, {}, { jobsRoot: root,
+          agents: [], write: () => { wrote = true; } });
+    } finally {
+      [console.log, console.error, process.exitCode] = was;
+    }
+    assert.match(said.join('\n'), /without its guides at website-design/);
+    assert.equal(wrote, false);
+  });

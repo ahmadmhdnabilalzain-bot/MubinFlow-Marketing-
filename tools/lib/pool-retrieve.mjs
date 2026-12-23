@@ -169,11 +169,27 @@ function ownedPacks(root, role) {
   return new Set(Object.keys(owners).filter((p) => owners[p].includes(role)));
 }
 
-/** A list of links teaches a maker or a judge nothing; with `packs`
- * (the role's and those the actions open) another craft's page is out. */
-const wanted = (file, kind, packs) => (kind === "study"
-  || !/(^|\/)sources\.md$/.test(file))
-  && (!packs || !packOf(file) || packs.has(packOf(file)));
+// packs every craft may read from, beside those of the opened guides
+const SHARED = ["compliance", "uae-market", "industry-playbooks", "taste"];
+// pages of one craft inside a pack of many: the actions that need them
+const CRAFTS = [
+  [/(^|[-/])(voice|sound|music|sonic)/,
+    /voice|sound|talking|film|motion/],
+  [/amazon|noon|marketplace|retail-media|pmax|[-/]ads[-.]/, /ad-copy/],
+];
+const otherCraft = (file, actions) => CRAFTS.some(([page, needs]) =>
+  page.test(file) && !actions.some((a) => needs.test(a)));
+
+/** A list of links teaches a maker or a judge nothing; with `opened`
+ * (the call's actions and the packs of the guides they opened) another
+ * craft's page is out. */
+function wanted(file, kind, opened) {
+  if (kind !== "study" && /(^|\/)sources\.md$/.test(file)) return false;
+  if (!opened) return true;
+  const pack = packOf(file);
+  return (!pack || opened.packs.has(pack) || SHARED.includes(pack))
+    && !otherCraft(file, opened.actions);
+}
 
 /** The top passages for a task in the segments the step kind reads.
  * { services, role, kind, query, limit, maxChars, root }. A passage
@@ -192,7 +208,7 @@ export function retrieve(o) {
   const own = ownedPacks(root, o.role);
   const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
     open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))))
-    .filter((f) => wanted(f.path, kind, o.packs));
+    .filter((f) => wanted(f.path, kind, o.opened));
   const wt = weights(files, q, root);
   const ranked = files.map((f) => ({ f,
     s: fileScore(f, q, own, kind, wt, root) }))

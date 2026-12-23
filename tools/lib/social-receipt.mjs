@@ -1,7 +1,8 @@
-// The receipt of a social piece (LEDGER 4zl, 4zt): which calls made and
-// judged it, the guides each opened and those the seat says it followed,
-// read off the job's usage lines and kept with the piece. A making or
-// judging call that opened none means the piece is not shown.
+// The receipt of a social piece or a website document (LEDGER 4zl,
+// 4zt): which calls made and judged it, the guides each opened and those
+// the seat says it followed, read off the job's usage lines and kept with
+// the work. A making or judging call that opened none means the work is
+// not shown.
 import fs from "node:fs";
 import path from "node:path";
 import { rowOf, stepTable } from "./action-steps.mjs";
@@ -36,13 +37,24 @@ export function receiptOf(lines, piece, table = stepTable()) {
     .filter((c) => !c.opened.length).map((c) => c.step))] };
 }
 
-/** Keeps the receipt beside the piece and says why it may not be shown;
- * [] when every call that counts opened a guide. */
-export function receiptFaults({ dir, keepIn, piece }) {
-  const got = receiptOf(readUsage(dir), piece);
+/** The steps of a website document: its own name, or its row. */
+const stepsOf = (artifact, table) => {
+  const own = table.artifacts[artifact];
+  return new RegExp(own ? [own.join ?? own].flat().join("")
+    : `^(answers-)?${artifact}(-|$)`);
+};
+
+/** Keeps the receipt beside the work and says why it may not be shown;
+ * [] when every call that counts opened a guide. `piece`: a social
+ * piece; `artifact`: a website document, by its steps. */
+export function receiptFaults({ dir, keepIn, piece, artifact }) {
+  const table = stepTable();
+  const steps = artifact && stepsOf(artifact, table);
+  const lines = readUsage(dir).filter((l) => !steps || steps.test(l.step));
+  const got = receiptOf(lines, piece ?? artifact, table);
   if (got.calls.length) {
     fs.mkdirSync(keepIn, { recursive: true });
-    fs.writeFileSync(path.join(keepIn, `${piece}-receipt.json`),
+    fs.writeFileSync(path.join(keepIn, `${piece ?? artifact}-receipt.json`),
       `${JSON.stringify(got, null, 1)}\n`);
   }
   return got.unguided.map((s) => `made without its guides at ${s}: make `

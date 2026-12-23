@@ -297,8 +297,8 @@ export function assemble(role, root = REPO, opts = {}) {
   const passages = opts.query && !lean ? retrieve({ services, role: agent,
     kind: opts.stepKind, query: opts.query, root,
     // other crafts' pages only when the call's actions open them
-    ...(had.size ? { packs: new Set([...ids, ...[...had].map(packOfFile)]) }
-      : {}) })
+    ...(had.size ? { opened: { actions: act.ids,
+      packs: new Set([...had].map(packOfFile)) } } : {}) })
     .filter((p) => !had.has(p.path)) : [];
   pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,

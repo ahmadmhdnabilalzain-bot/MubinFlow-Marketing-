@@ -11,19 +11,36 @@ import { actionContext, documentActions, judging, ROOT, withActions }
 export const stepTable = (root = ROOT) => JSON.parse(fs.readFileSync(
   path.join(root, "org", "action-steps.json"), "utf8"));
 
-/** The row of a step name, or null: exact, then the first pattern. */
-export function rowOf(step, table = stepTable()) {
+// the loop's own steps of a named step: `x-draft`, `x-review`, repairs
+const LOOP = /^(.+?)-(draft|review|adjust|repair(-\d+)?)$/;
+
+/** A step name without the loop's endings. */
+export const baseOf = (step) => {
+  const m = LOOP.exec(step);
+  return m ? baseOf(m[1]) : step;
+};
+
+/** The row of a step name, or null: the role's own (`role/step`), the
+ * exact name, the first pattern, then the same without loop endings. */
+export function rowOf(step, table = stepTable(), role) {
   if (!step) return null;
-  const exact = table.steps[step];
+  const exact = table.steps[`${role}/${step}`] ?? table.steps[step];
   if (exact) return exact;
   const hit = table.patterns.find(([p]) => new RegExp(p).test(step));
   if (hit) return table.steps[hit[1]];
-  // the loop's own steps of a named step: `x-draft`, `x-review`, repairs
-  const loop = /^(.+?)-(draft|review|adjust|repair(-\d+)?)$/.exec(step);
-  const row = loop && rowOf(loop[1], table);
+  const loop = LOOP.exec(step);
+  const row = loop && rowOf(loop[1], table, role);
   if (!row) return null;
   return loop[2] === "review" ? { ...row, does: "judge" } : row;
 }
+
+// a step that writes in Arabic opens the Arabic guide as well
+const ARABIC_ROLES = new Set(["arabic-editor", "gulf-reader"]);
+const ARABIC_STEP = /(^|-)ar(-|$)|arabic|^sheet-|^gloss-/i;
+
+const arabicOf = ({ step, role }, row) => ARABIC_ROLES.has(role)
+  || ARABIC_STEP.test(step ?? "")
+  ? ["arabic-wording", ...row?.web ? ["web-arabic"] : []] : [];
 
 /** The piece kinds a written piece (or words naming its form) is. */
 export function kindsOf(w) {
@@ -52,23 +69,33 @@ const judged = (row, { step, stepKind }) => row.does === "judge"
 function found(row, at, table) {
   const more = row.byPiece ? (at.pieces ?? [])
     .flatMap((k) => table.pieces[k] ?? []) : [];
-  return { actions: [...new Set([...row.actions, ...more])],
-    judge: judged(row, at) };
+  return { actions: [...new Set([...row.byRole?.[at.role] ?? row.actions,
+    ...more, ...arabicOf(at, row)])],
+  judge: judged(row, at), add: !!row.add };
 }
 
-/** { actions, judge, gap? } of a call that declared none, or null when
- * the call is on no order and its step is in no row. `stepAs` names
- * the row when one step makes two different calls. */
+// an answer to a review's findings on a document opens its guides
+function docsOf(step, root) {
+  const base = baseOf(step ?? "");
+  const name = /^answers-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
+  return name ? documentActions(name, { root }) : [];
+}
+
+/** { actions, judge, add, gap? } of a call by its step, or null when
+ * the call is on no order and its step is in no row. `add`: the row's
+ * actions join those a call declares; Arabic is added in any case.
+ * `stepAs` names the row when one step makes two different calls. */
 export function forStep(at, root = ROOT) {
   const table = stepTable(root);
   const ctx = actionContext();
   const step = ctx.stepAs ?? at.step;
-  const call = { ...at, pieces: at.pieces ?? ctx.pieces };
-  const row = rowOf(step, table);
+  const call = { ...at, step, pieces: at.pieces ?? ctx.pieces };
+  const row = rowOf(step, table, at.role);
   if (row) return found(row, call, table);
-  const doc = step ? documentActions(step, { root }) : [];
+  const doc = step ? docsOf(step, root) : [];
   if (doc.length) {
-    return { actions: doc, judge: doc[0].startsWith("judge:") };
+    return { actions: [...doc, ...arabicOf(call, { web: true })],
+      judge: doc[0].startsWith("judge:") || at.stepKind === "review" };
   }
   const asked = table.askSteps[at.askStep];
   if (asked) return found(asked, call, table);
@@ -77,6 +104,16 @@ export function forStep(at, root = ROOT) {
   return { actions, judge: at.stepKind === "review" || judging(at),
     gap: { action: actions[0], is: "a step with no actions listed",
       why: `undeclared step ${step ?? "none"}`, undeclared: true } };
+}
+
+/** The actions of a call: its own when it declares any (with its row's,
+ * where the row adds them, and Arabic), else its step's. */
+export function actionsFor(declared, at, root = ROOT) {
+  const step = forStep(at, root);
+  if (!declared.length) return { actions: step?.actions ?? [], step };
+  const more = step?.add ? step.actions
+    : step?.actions.filter((a) => /arabic/.test(a)) ?? [];
+  return { actions: [...new Set([...declared, ...more])], step: null };
 }
 
 /** The writer's and seat's calls, each under the kind of its piece. */
