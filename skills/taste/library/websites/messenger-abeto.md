@@ -26,8 +26,9 @@ there is no not-found page.
 - 0 to 1 s: blank white.
 - 1 to 3.9 s: a hand-drawn envelope, under it "loading", very small in the
   centre; it wobbles like a hand-drawn loop.
-- 3.9 to 5.2 s: a flat teal sheet slides up from the lower left on a
-  slant and fills the screen; the planet rises behind its edge.
+- 3.9 to 5.3 s: the envelope fades, a flat teal sheet rises from the
+  lower left on a slant that levels as it goes, and fills the screen;
+  the planet comes up from the foot from 4.5 s.
 - 5 to 7 s: the planet grows to the centre while nine letter blocks fly in
   and stack into "MES / SEN / GER".
 - 7 to 7.6 s: a yellow block, "BEGIN", pops up under it.
@@ -43,7 +44,8 @@ The page is played, not scrolled.
    and specks drift behind. It does not move on its own towards anything.
 2. Begin (25.2 s). The button tumbles like a solid block for 0.6 s; from
    0.4 s the camera dives at the planet and the letters slide off to the
-   right; 1.0 to 1.4 s a white slanted sheet wipes up.
+   right; 0.8 to 1.4 s a white slanted sheet wipes up while the picture
+   above it washes out to pale.
 3. Second loading, 26.5 to 32.5 s: the envelope on white (6 s).
 4. Entry. The sheet slides away on the slant in 0.7 s on a town street,
    camera behind and above the girl. At 35 s the camera swings round to
@@ -222,3 +224,21 @@ on a large screen, and a camera that enters walls and the character.
 - A small client: a short scripted scene with three places to click, a
   plain button to the offer and the contact always visible.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+
+23 December 2026, by a second reader, from the stored recordings.
+
+| Point | Corrected or added |
+|---|---|
+| 2 | the sheet's slant and timing on arrival |
+| 10 | Begin's wipe starts at 0.8 s and washes the picture out |
+| 14 | confirmed: silent to 25.3 s, gap at 28.5 s, mute at 103.2 s |
+
+How it was looked at: all three recordings at one picture a second;
+arrival and Begin again at 10 a second. The sheets of ten a second of
+the whole walk were not read; hover states rest on the first reader.
+
+Unseen: tablet; the emote button; a finished errand; what the sounds
+are, by ear.
+
