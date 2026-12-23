@@ -2,17 +2,24 @@
 // owner's study, 5aj): it is studied from its studio's film and case
 // page. A lane once recorded such a site, so the tool asks, not the
 // brief. A refused robots file (401, 403) is a refusal too.
-/** The rules every visitor must follow (the `*` group). */
-function rulesForAll(text) {
+// The name of an agent that visits for a person, as we do. The names of
+// training crawlers (ClaudeBot, Claude-Web) are not ours: we look at a
+// page once and train nothing.
+const US = ['claude-user'];
+
+/** The rules of the groups that name one of `names`. */
+function rulesFor(text, names) {
   const rules = [];
   let mine = false;
   let naming = false;
+  let found = false;
   for (const raw of text.split('\n')) {
     const m = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i.exec(raw.split('#')[0]);
     if (!m) continue;
     const key = m[1].toLowerCase();
     if (key === 'user-agent') {
-      mine = m[2] === '*' || (naming && mine);
+      mine = names.includes(m[2].toLowerCase()) || (naming && mine);
+      found ||= mine;
       naming = true;
       continue;
     }
@@ -20,7 +27,7 @@ function rulesForAll(text) {
     naming = false;
     if (mine && m[2]) rules.push({ allow: key === 'allow', path: m[2] });
   }
-  return rules;
+  return found ? rules : null;
 }
 
 function fits(rule, path) {
@@ -30,10 +37,12 @@ function fits(rule, path) {
   return new RegExp(`^${words.join('.*')}${end ? '$' : ''}`).test(path);
 }
 
-/** True when the file bars every visitor from this path: the longest
- * rule that fits decides, and an even match allows. */
+/** True when the file bars us from this path. A group that names us is
+ * ours, else the one for everyone; the longest rule that fits decides,
+ * and an even match allows. */
 export function barred(text, path) {
-  const hits = rulesForAll(text).filter((r) => fits(r.path, path))
+  const rules = rulesFor(text, US) ?? rulesFor(text, ['*']) ?? [];
+  const hits = rules.filter((r) => fits(r.path, path))
     .sort((a, b) => b.path.length - a.path.length
       || Number(b.allow) - Number(a.allow));
   return hits.length > 0 && !hits[0].allow;

@@ -26,9 +26,10 @@ export type Made = JobResult;
 /** The makers: each does its work and answers ok or says why not. */
 export interface LogoMakers {
   routes(c: string, o: string, set: number): Promise<Made>;
-  adjust(c: string, o: string): Promise<Made>;
-  revise(c: string, o: string): Promise<Made>;
-  fix(c: string, o: string): Promise<Made>;
+  /** `said`: the client's own words for this run, oldest first. */
+  adjust(c: string, o: string, said?: string[]): Promise<Made>;
+  revise(c: string, o: string, said?: string[]): Promise<Made>;
+  fix(c: string, o: string, said?: string[]): Promise<Made>;
   kit(c: string, o: string): Promise<Made & { languages?: string[] }>;
   gates(c: string, o: string): Promise<Made>;
   approve(c: string, o: string): Promise<Made>;
@@ -63,6 +64,18 @@ const LEAVES: Record<string, LogoEvent["kind"]> = { adjust: "adjusted",
   revise: "revision-made", fix: "fixed", kit: "kit",
   "kit-gates": "kit-gates", approval: "approved" };
 
+/** The words the client wrote that no run has answered yet. */
+function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
+  const asked = list.flatMap((e) => e.kind === "feedback"
+    && of === "feedback" && e.text
+    ? [e.concept ? `${e.concept}: ${e.text}` : e.text]
+    : e.kind === "revision-asked" && e.matter === of && e.text
+      ? [e.piece ? `${e.piece}: ${e.text}` : e.text] : []);
+  const done = of === "feedback" ? "adjusted"
+    : of === "taste" ? "revision-made" : "fixed";
+  return asked.slice(list.filter((e) => e.kind === done).length);
+}
+
 const madeBefore = (step: string, list: LogoEvent[]) =>
   list.filter((e) => e.kind === LEAVES[step]).length;
 
@@ -71,9 +84,9 @@ function work(m: LogoMakers, step: string, c: string, o: string,
   switch (step) {
     case "routes":
     case "routes-more": return m.routes(c, o, setsMade(list) + 1);
-    case "adjust": return m.adjust(c, o);
-    case "revise": return m.revise(c, o);
-    case "fix": return m.fix(c, o);
+    case "adjust": return m.adjust(c, o, said(list, "feedback"));
+    case "revise": return m.revise(c, o, said(list, "taste"));
+    case "fix": return m.fix(c, o, said(list, "fact"));
     case "kit": return m.kit(c, o);
     case "kit-gates": return m.gates(c, o);
     case "approval": return m.approve(c, o);

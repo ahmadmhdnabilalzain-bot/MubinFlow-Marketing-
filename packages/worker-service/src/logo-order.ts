@@ -21,10 +21,11 @@ export type LogoEvent =
   | { kind: "routes"; set: number; routes: number; at: string }
   | { kind: "more-asked"; at: string }
   | { kind: "picked"; concept: string; at: string }
-  | { kind: "feedback"; at: string } | { kind: "adjusted"; at: string }
+  | { kind: "feedback"; at: string; text?: string; concept?: string }
+  | { kind: "adjusted"; at: string }
   | { kind: "fixed"; at: string } | { kind: "accepted"; at: string }
   | { kind: "revision-asked"; matter: "taste" | "fact"; at: string;
-    piece?: string }
+    piece?: string; text?: string }
   | { kind: "revision-made"; at: string }
   | ({ kind: "kit"; languages: readonly string[] } & Dated)
   | ({ kind: "kit-gates" | "approved" | "delivered" } & Dated);

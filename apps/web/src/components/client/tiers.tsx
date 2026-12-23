@@ -2,7 +2,8 @@
 // buys beside it.
 import { getLocale, getTranslations } from "next-intl/server";
 import { decideDocument } from "../../app/client/actions";
-import { aed } from "../../lib/format";
+import { aed, DOT } from
+  "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import type { Tier } from "../../server/data/mine-types";
 import type { PricedTier } from "../../server/data/mine-money";
@@ -47,7 +48,7 @@ export async function Tiers({ tiers, priced, d }: { tiers: Tier[];
         <PricedLines s={priced.find((p) => p.tier === x.tier)!} />
       </details> : null}
       {x.leavesOut.length > 0 ? <p className="mt-2 text-xs text-ink-2">
-        {t("leaves")} <span dir="auto">{x.leavesOut.join(" · ")}</span>
+        {t("leaves")} <span dir="auto">{x.leavesOut.join(DOT)}</span>
       </p> : null}
       {form(x.tier, x.tier === "standard", t("choose",
         { name: t(`name.${x.tier}`) }))}

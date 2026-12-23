@@ -21,6 +21,17 @@ test('barred: the group for everyone, the longest rule decides', () => {
   assert.equal(barred('User-agent: *\nDisallow: /*.pdf$', '/a'), false);
 });
 
+test('a group that names us decides over the one for everyone', () => {
+  const named = 'User-agent: *\nAllow: /\n\nUser-agent: GPTBot\n'
+    + 'User-agent: Claude-User\nDisallow: /\n';
+  assert.equal(barred(named, '/'), true);
+  assert.equal(barred('User-agent: *\nDisallow: /\n'
+    + 'User-agent: Claude-User\nAllow: /', '/'), false);
+  // a site that bars training crawlers only is open to a visitor
+  assert.equal(barred('User-agent: *\nAllow: /\n'
+    + 'User-agent: ClaudeBot\nDisallow: /', '/'), false);
+});
+
 test('a refusal names the site; a missing file or no answer opens',
   async () => {
     const at = 'https://closed.example/home';

@@ -4,7 +4,8 @@
 import { Bot, Download, FileArchive, Globe, Bell } from "lucide-react";
 import { Badge, Button } from "../app";
 import { withBase } from "../../lib/base-path";
-import { dateTime } from "../../lib/format";
+import { dateTime, DOT } from
+  "../../lib/format";
 import { intlTag } from "../../i18n/config";
 import type { ThreadEntry } from "../../lib/thread";
 import type { Locale } from "../../i18n/config";
@@ -29,7 +30,7 @@ function Bubble({ e, lang, t }: { e: ThreadEntry; lang: Locale;
       : "ms-8 items-end")}>
     <span className="app-t-caption flex items-center gap-1.5">
       {agent ? <Bot size={14} aria-hidden /> : null}
-      {t.from[e.from]} · {t.kind[KIND[e.kind]]}
+      {t.from[e.from]}{DOT}{t.kind[KIND[e.kind]]}
       {e.job ? <> · <bdi>{e.job}</bdi></> : null}
       {e.unread ? <Badge tone="mark">{t.fresh}</Badge> : null}</span>
     <p dir="auto" className={"max-w-full whitespace-pre-line px-4 py-3 "
