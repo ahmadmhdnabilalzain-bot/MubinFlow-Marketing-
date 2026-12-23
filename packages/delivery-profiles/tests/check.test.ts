@@ -1,7 +1,8 @@
 // The checker: small real files that pass, and that fail each rule.
 import { describe, expect, it, vi } from "vitest";
 import {
-  checkFile, getProfile, staleness, type DeliveryProfile,
+  checkFile, checkMeasured, getProfile, staleness,
+  type DeliveryProfile,
 } from "../src/index";
 import { AAC, H264, make, text, tone, video } from "./kit";
 
@@ -40,6 +41,12 @@ describe("a film that breaks a published figure", () => {
     const d = await diffs(reelFile("1080x1920", 20));
     expect(d.join()).toContain("frame rate is 20 fps; the profile needs "
       + "at least 23");
+  });
+
+  it("is refused at 301 MB", () => {
+    const d = checkMeasured({ kind: "video", format: "mp4",
+      bytes: 301_000_000, frameRate: 30 }, reel, NOW).differences;
+    expect(d.join()).toContain("file is 301000000 bytes");
   });
 
   it("holds the frame-rate class it is given (rule 5ai)", async () => {
