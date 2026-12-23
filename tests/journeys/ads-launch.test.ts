@@ -22,8 +22,10 @@ import {
   approvePlan, briefChat, D0, DAY, formOf, maker, note, PLATFORMS,
   platforms, reader, reads, said, story,
 } from "./ads-launch-kit";
+import { shownMark } from "./ads-drive";
 import { ARABIC, LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import { saveProfile } from "./profile";
 
 const WALK = process.env["WALK_OUT"];
 const T0 = D0 + 6 * 36e5, MIN = 6e4;
@@ -41,6 +43,7 @@ async function start(lang: Lang, p: Door) {
   const records = pgRecords(w.h.db, w.h.time.iso);
   const up = await signUp(w, "paid-social");
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
+  await saveProfile(w, up.client);
   const at = (ms: number) => { w.clock.set(ms); return w.h.time.iso(); };
   const { client } = up, order = up.order.id;
   return { lang, w, p, env, records, up, client, order, at,
@@ -116,7 +119,8 @@ async function creatives(c: C) {
   reads(lang, "revision", await said(env, client, lang, "round-1"));
   for (const [i, id] of ["cr-meta", "cr-meta-b", "cr-tiktok",
     "cr-google"].entries()) {
-    await act(5 + i, { kind: "approve-creative", creative: id });
+    await act(5 + i, { kind: "approve-creative", creative: id,
+      shown: await shownMark(c.w.h, c, plan, id) });
   }
   await tick(T0 + 10 * MIN);
   expect(p.log.filter((x) => x.startsWith("build")).length).toBe(3);

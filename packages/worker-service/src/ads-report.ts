@@ -5,7 +5,8 @@
 // plain words. It claims no cause: both columns are what each platform
 // reports. A platform with no earlier figures shows none, never a guess.
 import {
-  addDays, COLL, gulfDate, ORDERS, type AdsOrderRecord, type AdsState,
+  addDays, COLL, gulfDate, MAX_TRIES, ORDERS, type AdsOrderRecord,
+  type AdsState,
 } from "./ads-core";
 import { addRoi, type RoiBlock } from "./ads-roi";
 import { queueClientMessage } from "./client-messages";
@@ -18,11 +19,14 @@ import type { AdsPlatform, AdsPorts, AdsTotals } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
 
 export const REPORT = "ads-report";
+const TRIES = "ads-report-tries";
 const KEYS = ["reach", "clicks", "results"] as const;
 type Key = typeof KEYS[number];
 
 export type Row = { platform: AdsPlatform; before: AdsTotals | null;
   now: AdsTotals;
+  /** The figures could not be read: none is shown, never a zero. */
+  missing?: true;
   /** Whole per cent; null when there is nothing earlier to compare. */
   change: Record<Key, number | null> };
 export type MonthReport = { client: string; order: string; from: string;
@@ -48,17 +52,22 @@ export const planWindow = (s: AdsState) => ({ start: s.plan!.startDate,
  * in the order's state) beside the month's figures read now. */
 export async function monthReport(p: AdsPorts, client: string,
   order: string, s: AdsState, period: { start: string; days: number },
-  paused: string[], at: string): Promise<MonthReport> {
+  paused: string[], at: string, last = false): Promise<MonthReport> {
   const to = addDays(period.start, period.days - 1);
   const rows: Row[] = [];
   for (const pp of s.plan!.platforms) {
     const x = pp.platform;
     if (!s.launched[x]) continue;
-    const now = await p.run.totals(client, order, x, period.start, to);
+    const read = await p.run.totals(client, order, x, period.start, to)
+      .catch((e: unknown) => { if (!last) throw e; return undefined; });
+    const now = read ?? { spendAed: 0, clicks: 0, results: 0 };
     const before = s.baseline?.[x] ?? null;
     const change = {} as Row["change"];
-    for (const k of KEYS) change[k] = pct(before?.[k], now[k]);
-    rows.push({ platform: x, before, now, change });
+    for (const k of KEYS) {
+      change[k] = now[k] === undefined ? null : pct(before?.[k], now[k]);
+    }
+    rows.push({ platform: x, before, now, change,
+      ...(read ? {} : { missing: true as const }) });
   }
   return { client, order, from: period.start, to,
     before: s.baselineRange ?? { from: addDays(period.start, -30),
@@ -82,10 +91,15 @@ function delta(c: number | null, lang: "en" | "ar"): string {
 }
 
 function rowLine(r: Row, lang: "en" | "ar"): string {
-  const bits = KEYS.map((k) => adsLine("ads-report.bit", {
-    now: n(r.now[k]), label: LABEL[k][lang],
-    was: r.before ? n(r.before[k]) : "-",
-    delta: delta(r.before ? r.change[k] : null, lang) })[lang]);
+  if (r.missing) return adsLine("ads-report.missing",
+    { name: NAMES[r.platform].en }, { name: NAMES[r.platform].ar })[lang];
+  // a figure the platform does not give is left out, never shown as 0
+  const bits = KEYS.filter((k) => r.now[k] !== undefined).map((k) => {
+    const was = r.before?.[k];
+    return adsLine("ads-report.bit", { now: n(r.now[k]!),
+      label: LABEL[k][lang], was: was === undefined ? "-" : n(was),
+      delta: delta(r.before ? r.change[k] : null, lang) })[lang];
+  });
   return `${NAMES[r.platform][lang]}: ${bits.join(lang === "en" ? ", "
     : AR_COMMA)}.`;
 }
@@ -98,6 +112,12 @@ export function reportWords(r: MonthReport): Words {
     ? adsLine("ads-report.gap") : { en: "", ar: "" };
   const v = { from: r.from, to: r.to, spent: n(r.spentAed),
     approved: n(r.approvedAed) };
+  // nothing read at all: no sum is said, for it would read as nothing
+  if (r.rows.length > 0 && r.rows.every((x) => x.missing)) {
+    const none = adsLine("ads-report.unreadAll", v);
+    return { en: `${none.en}${r.roi?.words.en ?? ""}`,
+      ar: `${none.ar}${r.roi?.words.ar ?? ""}` };
+  }
   return adsLine("ads-report.report",
     { ...v, lines: lines("en"), gap: gap.en, roi: r.roi?.words.en ?? "" },
     { ...v, lines: lines("ar"), gap: gap.ar, roi: r.roi?.words.ar ?? "" });
@@ -110,9 +130,10 @@ export function reportWords(r: MonthReport): Words {
 async function barOf(e: JobEnv, client: string, rep: MonthReport):
 Promise<string> {
   const period = rep.from.slice(0, 7);
-  for (const r of rep.rows) {
+  for (const r of rep.rows.filter((x) => !x.missing)) {
     await fileChannelFigures(e.records, client, period, r.platform,
-      { reach: r.now.reach, clicks: r.now.clicks, results: r.now.results });
+      { ...(r.now.reach === undefined ? {} : { reach: r.now.reach }),
+        clicks: r.now.clicks, results: r.now.results });
   }
   const lines = await barLinesFor(e.records, client, period);
   return lines.length ? `Against last period: ${lines.join("; ")}.` : "";
@@ -155,8 +176,10 @@ async function due(e: JobEnv, p: AdsPorts, client: string, order: string,
     if (!rep) {
       const run = await e.records.get<{ paused: Record<string, unknown> }>(
         "ads-run", key);
+      const tries = (await e.records.get<number>(TRIES, key) ?? 0) + 1;
+      await e.records.put(TRIES, key, tries);
       rep = await monthReport(p, client, order, s, period,
-        Object.keys(run?.paused ?? {}), at);
+        Object.keys(run?.paused ?? {}), at, tries >= MAX_TRIES);
       rep = await addRoi(e, rep, at);
       await e.records.put(REPORT, key, rep);
     }

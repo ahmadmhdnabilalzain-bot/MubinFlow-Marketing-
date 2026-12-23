@@ -2104,3 +2104,22 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5ap: "fine install what is needed only and skip the rest", naming "favstash /
   ReelCue / mg-styles-15", "of course if they are commercial free", and "i am
   just trying to add more tools to the pool".
+- 5aq: Owner, on the lead taking a competitor's name, link and comparison out of
+  the public chat record: "dont take anyone out. till we finish", then "I meant
+  the competitor".
+- 5ar: they "are basically the standards for us in terms of the quality,
+  editing, vfx, sfx"; "tell me honestly what we need to upgrade to let our
+  agents create these.
+- 5as: "this is not about 480p or 4k. this is about how people are generated in
+  a very realistic way also"; "average people wont even know this is AI".
+- 5at: "yea so you need to figure out how to generate realistic stuff. search
+  and find the exact steps"; "pro cinematic videos are never generated with a
+  prompt only.
+- 5au: "i dont want my credits wasted for nothing. unless he is literally
+  auditing and explaining every single aspect of every video then there is no
+  point".
+- 5av: "exactly. its happy wan"; then, on a fixed rule made from that one clip:
+  "its an ocean of knowledge to understand perfect video generation. in some
+  videos must 2 was more realistic".
+- 5aw: "so confirm first that the pool contains the exact guidelines for every
+  model fully". Checked the same day: it did not.

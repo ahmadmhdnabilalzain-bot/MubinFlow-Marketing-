@@ -72,7 +72,8 @@ async function renew(ctx: XCtx, client: string):
     refresh_token: o.session.refresh }, app, at);
   // Only X refusing the grant lapses it; a fault on the way does not.
   if (!g.ok) return g.code === "platform-error"
-    && /^X said: HTTP 40[03]\b/.test(g.message)
+    && /^X said: HTTP 400\b/.test(g.message)
+    && !/invalid_client|unauthorized_client/.test(g.message)
     ? marketingRefuse("token-lapsed", g.message) : g;
   const c = await ctx.o.store.get(client, "connection", "x");
   if (!c.ok) return marketingRefuse("not-linked", "no link to X");

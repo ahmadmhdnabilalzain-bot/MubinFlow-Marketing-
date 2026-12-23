@@ -1,0 +1,86 @@
+Independent review of the ads create, change, pause, resume and stop paths
+Base: claude/w-ads-mends at 1e013086, with adoring-rubin merged once.
+No real ad account was touched and no paid call was made.
+
+FIXED (each test was seen failing before its fix, unless noted)
+1 Zernio: a re-send that was refused cleared the memory of an earlier
+  create that got no answer, so the next build could make a second one.
+  src: host-prod/src/ads-zernio-port.ts
+  test: host-prod/tests/review-ads-zernio.test.ts
+2 Zernio: 422 idempotency_conflict (still processing) was read as a
+  refusal. src and test: as above.
+3 Zernio: ads were created paused at all three levels, while a resume
+  writes only the campaign switch, so an approved ad would not deliver.
+  Now paused at campaign level only. src and test: as above.
+  One existing assertion changed to match:
+  host-prod/tests/ads-zernio-port.test.ts (create body).
+4 A pause or hold set while a platform call was running was written
+  over by the older record, and the campaign ended live.
+  src: worker-service/src/ads-switch.ts
+  test: worker-service/tests/review-ads-switch.test.ts
+5 A campaign given a daily budget only (Zernio) was not stopped early,
+  so it could pass the approved total.
+  src: worker-service/src/ads-run.ts, ads-ports.ts
+  test: worker-service/tests/review-ads-switch.test.ts
+6 Meta door: the end time ran to 08:00 Gulf after the last day.
+  src: host-prod/src/ads-ports-meta.ts
+  test: host-prod/tests/review-ads-meta-end.test.ts
+7 Google: a re-send refused (duplicate name) after an unanswered create
+  cleared the key's memory; a campaign that showed late in search was
+  refused at every later build and never taken.
+  src: connect-google/src/gads-once.ts, host-prod/src/google-ads-port.ts
+  test: host-prod/tests/review-ads-google-once.test.ts
+
+PLATFORM DOCUMENTATION READ
+docs.zernio.com/v2/ads/create-ad-account-ad
+  "Without `status` the ad is created live, except for Google
+  Performance Max, Demand Gen and Shopping campaigns and The Trade
+  Desk, which are always created paused. Send `status: PAUSED`, or
+  `campaignStatus`, `adSetStatus` and `adStatus` per level, to create
+  the ad paused, so nothing spends until you switch it on."
+  "`Idempotency-Key` is required: a retry with the same key returns the
+  first job instead of creating a second ad."
+docs.zernio.com/v2/ads/create-campaign-status-change
+  "Only each campaign's own switch is written, never its ad sets' or
+  ads', except on The Trade Desk..."
+docs.zernio.com/v2/errors
+  idempotency_conflict, status 409 or 422: "A request with this
+  Idempotency-Key is still being processed."
+docs.zernio.com/v2/ads/list-ad-account-live-campaigns
+  "Lists the campaigns of one ad account live from the platform (Meta,
+  TikTok and Pinterest)... Nothing is stored or cached"
+docs.zernio.com/v2/ads/list-ad-account-campaigns
+  "Statuses and metrics are the values Zernio last synced, not live."
+developers.facebook.com/docs/marketing-api/bidding/overview/budgets/
+  "On days with better opportunities, up to 25% more than your daily
+  budget may be spent."
+support.google.com/google-ads/answer/2375423
+  "On a given day, your campaign might spend up to twice your average
+  daily budget"
+developers.google.com/google-ads/api/reference/rpc/latest/
+CampaignErrorEnum.CampaignError
+  DUPLICATE_CAMPAIGN_NAME: the "name is already assigned to another
+  active or paused campaign."
+
+NOT SETTLED BY THE DOCUMENTATION OR NOT VERIFIED
+- How long Zernio keeps an ads idempotency key (the code assumes 12 h).
+- TikTok and X daily overspend limits: no page read gave a figure.
+- The per-level status fields on each platform: no real account used.
+- Fix 7 rests on a scripted answer for Google's duplicate-name refusal.
+
+CHECKS
+tsc --noEmit (tsconfig.json and tsconfig.node.json), each exit 0:
+  worker-service, host-prod, connect-google
+connect-google vitest: 18 files passed, 1 skipped; 146 passed, 3 skipped
+host-prod vitest:
+ Test Files  141 passed | 4 skipped (145)
+      Tests  684 passed | 4 skipped (688)
+journeys ads-launch, order-steps, social-campaigns:
+ Test Files  3 passed (3)
+      Tests  31 passed | 2 skipped (33)
+node tools/check-lines.mjs: line length ok (max 80)
+npm run gen:check: exit 0
+worker-service vitest (tests/):
+ Test Files  141 passed | 1 skipped (142)
+      Tests  1056 passed | 2 skipped (1058)
+New tests from this review: 10 (worker-service 5, host-prod 5).

@@ -14,12 +14,14 @@ type Filed = Matter & { seat: string; status: string };
 /** A matter marked done is left alone this long, to be mended. */
 const DONE_HOLDS_MS = 3_600_000;
 
-/** Done by a person, and the fault is still there an hour later. */
-async function back(e: JobEnv, key: string, of: string, at: string) {
+/** Done by a person, and the fault is still there: at once for an ad,
+ * where money and days run, else an hour later. */
+async function back(e: JobEnv, key: string, of: string, m: Matter) {
   const w = await e.records.get<{ of?: string; done?: { at: string } }>(
     "senior-queue-work", key);
-  return w?.of === of && w.done !== undefined
-    && Date.parse(at) - Date.parse(w.done.at) >= DONE_HOLDS_MS;
+  if (w?.of !== of || w.done === undefined) return false;
+  return m.kind.startsWith("ads-") ? m.at > of
+    : Date.parse(m.at) - Date.parse(w.done.at) >= DONE_HOLDS_MS;
 }
 
 /** Files `m` under `key`. A matter still open keeps its time, so what a
@@ -28,7 +30,7 @@ async function back(e: JobEnv, key: string, of: string, at: string) {
 export async function fileMatter(e: JobEnv, key: string, m: Matter):
   Promise<void> {
   const had = await e.records.get<Filed>(TEAM_MATTERS, key);
-  if (had?.status === "open" && !await back(e, key, had.at, m.at)) {
+  if (had?.status === "open" && !await back(e, key, had.at, m)) {
     const worse = m.grave === true && !had.grave;
     if (!worse && String(had.reasons) === String(m.reasons)) return;
     // the newest reason always; a new opening only when it got worse

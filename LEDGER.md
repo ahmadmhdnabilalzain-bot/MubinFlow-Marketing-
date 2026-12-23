@@ -4920,3 +4920,50 @@ The owner's words are in
   skipped. Each part must be free for commercial use: Remotion, sample
   packs, model weights, fonts and named people's styles stay out. One
   worker does it beside the website study, which keeps its place (5ag).
+- **5aq** (2026-12-23) Owner, on the lead taking a competitor's name, link
+  and comparison out of the public chat record: "dont take anyone out.
+  till we finish", then "I meant the competitor". So the record keeps the
+  competitor he named and the comparison he was given, until the work is
+  finished. Keys, private details and client names still stay out.
+- **5ar** (2026-12-23) Owner, sharing 21 films in his Dropbox: they "are
+  basically the standards for us in terms of the quality, editing, vfx,
+  sfx"; "tell me honestly what we need to upgrade to let our agents create
+  these. all these were created with claude, muse 2, nano banana 3 and
+  blender"; "so there is no excuse for us not to be able to have this
+  standard". So these films are the bar for every film we make; Google
+  Flash watches them (4ox, 4ud), and what our film making lacks beside
+  them is closed. The films are other people's: study only, never in
+  this repository, never copied (4pk).
+- **5as** (2026-12-23) Owner, on the visuals of those films: "this is not
+  about 480p or 4k. this is about how people are generated in a very
+  realistic way also"; "average people wont even know this is AI". So the
+  test of a person in our films is an ordinary viewer who does not notice
+  it is AI: face, skin, eyes, hands, movement, acting and voice, the same
+  person in every shot. Size is not the answer to this.
+- **5at** (2026-12-23) Owner: "yea so you need to figure out how to
+  generate realistic stuff. search and find the exact steps"; "pro
+  cinematic videos are never generated with a prompt only. there are many
+  things to consider and our agents need to know". So a film is prepared
+  before any request is written: story, look, storyboard, cast, clothes,
+  places, props and a small test; the agents get that method in their
+  calls, and a paid shot is refused while a part is missing.
+- **5au** (2026-12-23) Owner, on Google Flash watching his films: "i dont
+  want my credits wasted for nothing. unless he is literally auditing and
+  explaining every single aspect of every video then there is no point".
+  So no film is watched for a summary: a watch covers every shot and
+  every aspect, its times are checked against the measured cuts, and one
+  film's audit is shown to him before any other is paid for.
+- **5av** (2026-12-23) Owner, shown Muse Video 2 and Happy Wan from the same
+  prompt: "exactly. its happy wan"; then, on a fixed rule made from that
+  one clip: "its an ocean of knowledge to understand perfect video
+  generation. in some videos must 2 was more realistic". So no model is
+  fixed to a kind of shot. The model is chosen for each shot from kept
+  side-by-side results, and by a small test of both on the same shot where
+  those do not settle it. Every result is kept, with what made it look
+  real or false, so the knowledge grows.
+- **5aw** (2026-12-23) Owner: "so confirm first that the pool contains the
+  exact guidelines for every model fully". Checked the same day: it did
+  not. So every allowed model has a record of each page of its maker's own
+  guide, each piece of advice is in our guide or left out with a reason,
+  and the whole guide reaches the agents' calls; no paid film or picture is
+  made with a model whose record is not complete.

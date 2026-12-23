@@ -7,12 +7,18 @@ import { loadServer } from "../../../../server/load";
 
 const FILE = "../../../../packages/host-prod/src/ads-doors.ts";
 export type AdsView = { plan: { id: string; totalAed: number;
-  startDate: string; platforms: { platform: string; dailyAed: number;
-    days: number; totalAed: number }[] };
+  startDate: string; wholeUae?: boolean; platforms: { platform: string;
+    dailyAed: number; days: number; totalAed: number }[] };
 creatives: { id: string; platform: string; text: { en: string; ar: string };
-  status: string; left: number }[]; moneyAsked: boolean;
+  search?: AdsSearch; media?: { kind: "image" | "video"; file: string };
+  status: string; left: number; mark: string; changing: boolean }[];
+moneyAsked: boolean;
 moneyApproved: boolean };
-export type AdsAct = { kind: "approve-creative"; creative: string }
+export type AdsSearch = { keywords: string[]; headlines: string[];
+  descriptions: string[] };
+export type AdsWords = { en: string; ar: string; search?: AdsSearch };
+export type AdsAct = { kind: "approve-creative"; creative: string;
+  shown: string }
   | { kind: "revise"; creative: string; note: string }
   | { kind: "approve-money"; plan: string; totalAed: number };
 type Words = { en: string; ar: string };
@@ -35,6 +41,9 @@ type Door = {
   Promise<AdsView | null>;
   actAds(h: unknown, seat: { client: string; name: string }, o: string,
     a: AdsAct): Promise<{ ok: true } | { ok: false; why: string }>;
+  adsDoorsOf?(h: unknown): Promise<{ edit(s: { client: string;
+    name: string }, o: string, creative: string, w: AdsWords):
+    Promise<{ ok: true } | { ok: false; why: string }> }>;
 };
 
 /** The door and the host it works on; null when the host is not prod.
@@ -53,6 +62,10 @@ export async function adsDoor() {
     m.adsViewOf(prod, c, o, p),
   act: (s: { client: string; name: string }, o: string, a: AdsAct) =>
     m.actAds(prod, s, o, a),
+  edit: async (s: { client: string; name: string }, o: string,
+    creative: string, w: AdsWords) => m.adsDoorsOf
+    ? (await m.adsDoorsOf(prod)).edit(s, o, creative, w)
+    : { ok: false as const, why: "" },
   causes: (c: string, o: string) => m.adsCauseView(prod, c, o),
   lift: (s: { client: string; name: string }, o: string, alarm: string) =>
     m.liftAds(prod, s, o, alarm),

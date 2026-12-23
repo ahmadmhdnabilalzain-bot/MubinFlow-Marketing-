@@ -17,7 +17,7 @@ import {
   checkSocialForm, piecesForPackage, readSocialForm, SOCIAL_GOALS,
   SOCIAL_PLATFORMS, writeSocialForm,
 } from "../../../packages/host-prod/src/social-form";
-import { POSTING } from "../src/lib/platforms";
+import { SOCIAL } from "../src/lib/platforms";
 import { CLIENT, jobWorld } from "./job-world";
 
 const FOLDER = fs.mkdtempSync(path.join(os.tmpdir(), "sform-"));
@@ -63,7 +63,7 @@ package: 1 };
 
 describe("the checks", () => {
   it("offers the platforms of the page, and presets for the goal", () => {
-    expect([...SOCIAL_PLATFORMS]).toEqual([...POSTING]);
+    expect([...SOCIAL_PLATFORMS]).toEqual([...SOCIAL]);
     expect(SOCIAL_GOALS.length).toBeGreaterThan(3);
   });
   it("takes platforms with handles, a preset goal and package 1 or 2",
@@ -203,7 +203,7 @@ describe("the page", () => {
     + "and both packages", async () => {
     fresh();
     const h = await html();
-    for (const p of POSTING) {
+    for (const p of SOCIAL) {
       expect(h).toContain(`data-logo="${p}"`);
       expect(h).toContain(`name="handle-${p}"`);
       expect(h).toContain(`name="on-${p}"`);

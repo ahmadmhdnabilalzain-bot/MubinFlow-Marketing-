@@ -68,11 +68,11 @@ describe("the requests are the docs' requests", () => {
       expect(typeof b.name).toBe("string");
     });
   it("pause: POST /v2/campaigns/status-changes with the platform", () => {
-    const r = pauseRequest("k", "123", "tiktok");
+    const r = pauseRequest("k", "123", "tiktok", "i1");
     expect(r.url).toBe(`${ZERNIO_API}/campaigns/status-changes`);
     expect(JSON.parse(r.body!)).toEqual({ status: "paused", campaigns: [
       { platformCampaignId: "123", platform: "tiktok" }] });
-    expect(r.headers["idempotency-key"]).toBe("pause:123");
+    expect(r.headers["idempotency-key"]).toBe("paused:123:i1");
   });
   it("metrics: GET /v2/metrics/campaigns for one day, by day", () => {
     const u = new URL(campaignMetricsRequest("k", "123", "2026-11-02",

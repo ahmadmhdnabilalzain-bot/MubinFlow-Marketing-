@@ -557,3 +557,76 @@ two approval lines, lines listed by w-comments and w-positioning.
   (Hippocratic licence, not plainly free), lux (downloads other people's
   videos), crawlee (declined in packages/site-audit/README.md); the
   other interface kits, helpers, foreign-language tools and link lists.
+
+## 23 December, 22:30Z
+
+- 36 of 53: Anima (r14, closed) matches its films.
+- Read whole and matching, one short visit each still out for what was
+  never pressed: ZettaJoule (r15), Lightship and Pebble (r5), ARTIS and
+  Monet (r20, phone only), Santioni and Chartogne-Taillet (r17).
+- Sent back to open the coarse recordings whole, then one visit:
+  Anduril, General Fusion, Hanwha (r16).
+- Being visited or written: ON Energy (r15), Polestar (r6), Explore
+  Primland (r24), both Cartier (r7), Montfort and Zentry (r8).
+- The extra pass over side recordings is done for r2, r9, r10, r13; all
+  stay counted. r2, r10, r14 closed. One more short visit asked of r9
+  (KPR holds and phone pages) and r13 (Vibrant panels, M2 stages).
+- Launch mends: dfae7a11 on claude/w-launch-mends; the independent
+  review runs in its own session on claude/w-review-launch-mends. Open
+  there: promote or rollback for the way back on Vercel, and a locked
+  deploy on Netlify, both to be read in the hosts' own pages.
+- The demo plan asked for the UTC day, so tests/demo-seed failed from
+  midnight to 04:00 in the UAE: mended in fe733d138, whose whole CI run
+  decides the merge of pull request 68.
+
+## 23 December, 22:50Z
+
+- 42 of 53: Lightship, Pebble (r5), ARTIS, Monet (r20) and both Cartier
+  (r7) match their films. r5, r7, r13 and r20 are closed.
+- The eleven left each have one short visit out: ON Energy, ZettaJoule
+  (r15), Santioni, Chartogne-Taillet (r17), Anduril, General Fusion,
+  Hanwha (r16), Polestar (r6), Explore Primland (r24), Montfort, Zentry
+  (r8). Montfort, Zentry, Polestar, Primland and ON Energy are read and
+  match; only the visit's new recordings are left to compare.
+- The chat record keeps the competitor he named (5aq): run
+  `chat-record.mjs` with the private word list and nothing after it.
+- Ads mends: 1e013086 on claude/w-ads-mends; the independent review runs
+  on claude/w-review-ads-mends.
+
+## 23 December, 23:05Z
+
+- 43 of 53: Explore Primland (r24, closed) matches its films.
+- Pull request 68 merged as 918e661a9 with all 30 checks green on
+  fe733d138; 67 closed, it held nothing more. Main builds a new
+  mf-gpu-studio image; the live endpoint is pinned to an older one and
+  was not touched.
+
+## 23 December, 23:15Z
+
+- The owner: "i have also downloaded a collection of videos which are
+  basically the standards for us in terms of the quality, editing, vfx,
+  sfx". Asked to put them in one Dropbox folder (that connector works;
+  his computer's folders are not offered to cloud sessions). When they
+  arrive: a ledger entry, then a study film by film (shots, cuts, effects,
+  sound), after the last website studies (5ag). The films are other
+  people's: study only, stored privately, never in this repository.
+
+## 23 December, 23:20Z: why our people look made (5as)
+
+The owner put a fashion film beside the refused carousel. Causes in code:
+
+- `people-cast.mjs`: a face is drawn by lot from four faces, four skins
+  and four marks; nobody casts for the brand or the role.
+- `social-people.mjs`: six plain outfits; no styling.
+- `people-brief.mjs`: asks for "an ordinary, particular person" in "a
+  used place"; nothing directs set, colour or attitude to a look.
+- Screens and objects are made blank and unmarked.
+- `people-judge.mjs` asks only "would a person scrolling take it for a
+  photograph"; never "is it as good as the bar". Every picture with a
+  verdict on file passed, with 4 to 10 faults listed.
+- Film: at most two people are held (`social-genfilm-refs.mjs`), from
+  one picture each; a spoken shot always looks at the camera.
+
+Mend: casting, styling, set, light and posing directed per brief; judge
+side by side with the bar; the cast kept with several views and
+outfits; then film. Modest dress stays.

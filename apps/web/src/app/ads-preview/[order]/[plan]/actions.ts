@@ -17,6 +17,10 @@ const place = (order: string, plan: string) => withoutBase(
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
+/** The door's reasons that have a sentence of their own. */
+const WHY: Record<string, string> = { changing: "changing",
+  changed: "changed", "already made": "made" };
+
 async function act(f: FormData, said: string,
   a: (plan: string) => AdsAct | null) {
   const order = text(f, "order"), plan = text(f, "plan");
@@ -28,13 +32,15 @@ async function act(f: FormData, said: string,
   const door = await adsDoor();
   const made = a(plan);
   const r = door && made ? await door.act({ client: seat.client,
-    name: seat.signer.name }, order, made) : { ok: false as const };
-  redirect(here + (r.ok ? `?r=${said}` : "?e=other"));
+    name: seat.signer.name }, order, made)
+    : { ok: false as const, why: "" };
+  redirect(here + (r.ok ? `?r=${said}`
+    : `?e=${WHY[r.why] ?? "other"}`));
 }
 
 export async function approveAd(f: FormData) {
   return act(f, "ad", () => ({ kind: "approve-creative",
-    creative: text(f, "creative") }));
+    creative: text(f, "creative"), shown: text(f, "shown") }));
 }
 
 export async function changeAd(f: FormData) {
@@ -58,6 +64,41 @@ export async function changeAd(f: FormData) {
 export async function approveBudget(f: FormData) {
   return act(f, "money", (plan) => ({ kind: "approve-money", plan,
     totalAed: Number(text(f, "total")) }));
+}
+
+/** Which of our own sentences says why the words were not taken. */
+function editReason(why: string) {
+  if (/claim|never/.test(why)) return "claim";
+  if (/headlines|descriptions|keywords|long|characters/.test(why)) {
+    return "length";
+  }
+  if (/already made/.test(why)) return "made";
+  return /could not be checked/.test(why) ? "busy" : "other";
+}
+
+const lines = (f: FormData, k: string) => text(f, k).split(/\r?\n/)
+  .map((x) => x.trim()).filter(Boolean);
+
+/** The client's own words for one ad, through the same checks as ours. */
+export async function editAd(f: FormData) {
+  const order = text(f, "order"), here = place(order, text(f, "plan"));
+  const seat = await requireClientPerson();
+  if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
+  if ([...f.values()].some((v) => String(v).length > 6000)) {
+    redirect(`${here}?e=too-long`);
+  }
+  if (marketingCardRefusal(...["en", "ar", "keywords", "headlines",
+    "descriptions"].map((k) => text(f, k)))) redirect(`${here}?e=card`);
+  const door = await adsDoor();
+  const r = door ? await door.edit({ client: seat.client,
+    name: seat.signer.name }, order, text(f, "creative"), {
+    en: text(f, "en"), ar: text(f, "ar"),
+    ...(f.has("headlines") ? { search: { keywords: lines(f, "keywords"),
+      headlines: lines(f, "headlines"),
+      descriptions: lines(f, "descriptions") } } : {}) })
+    : { ok: false as const, why: "" };
+  redirect(here + (r.ok ? "?r=edited"
+    : `?e=edit&why=${editReason(r.why)}`));
 }
 
 /** What the client says happened: counted by the comment watch. */

@@ -972,5 +972,89 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5ar",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "Guides made from the 21 films reach the film makers, the film making",
+   "gaps are closed, and each finished film is compared with the bar."
+  ],
+  "files": [
+   "docs/briefs/lead-notes.md"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5as",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "A cast held through every shot, directed acting, a person check of",
+   "each shot, and a film the owner takes for real beside his examples."
+  ],
+  "files": [
+   "tools/lib/social-genfilm-people.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5at",
+  "grade": "partial",
+  "unit": "w-film-method",
+  "plan": [
+   "One method guide in the film agents' calls, and a paid shot refused",
+   "while any prepared part of the film is missing."
+  ],
+  "files": [
+   "tools/lib/social-genfilm-refs.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5au",
+  "grade": "partial",
+  "unit": "w-film-audit",
+  "plan": [
+   "An audit of each shot, refused when a shot or an aspect is missing or",
+   "its times disagree with the cuts measured by code."
+  ],
+  "files": [
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5av",
+  "grade": "partial",
+  "unit": "w-film-method",
+  "plan": [
+   "The model of each shot is chosen from kept side-by-side results or a",
+   "small test of both; a test fails when a shot has neither on file."
+  ],
+  "files": [
+   "tools/lib/social-genfilm.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5aw",
+  "grade": "partial",
+  "unit": "w-maker-guides",
+  "plan": [
+   "A record of each maker page and line of advice for every allowed model;",
+   "a check fails when a page, a line or its hand-over is missing."
+  ],
+  "files": [
+   "org/craft-handover.json"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]

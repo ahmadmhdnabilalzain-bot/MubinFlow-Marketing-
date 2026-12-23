@@ -58,20 +58,38 @@ export interface AdsAccountsPort {
 }
 
 /** What the plan holds for one platform; dirhams, whole numbers. */
+/** What only the client can put right before a campaign is made. */
+export type AdsMend = "words" | "uae" | "currency" | "timezone"
+  | "refused" | "unknown" | "ended" | "goal" | "media" | "site" | "long"
+  | "account" | "other";
+export class StartRefused extends Error {
+  constructor(readonly mend: AdsMend, why: string) { super(why); }
+}
+/** A start or a pause whose answer never came: the platform may or may
+ * not have done it, so the retry carries the same key. */
+export class AnswerLost extends Error {}
 export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
+  /** The plan's first day and the connection's own name for the ad
+   * account, given to the writer at the build. */
+  startDate?: string; accountRef?: string;
   dailyAed: number; days: number; totalAed: number };
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
 export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
   startDate: string; platforms: AdsPlatformPlan[];
   /** Sourced estimate ranges, never promises (`ads-forecast`). */
-  forecast?: AdsForecast };
+  forecast?: AdsForecast;
+  /** Fewer than all seven emirates were chosen, and a platform can only
+   * reach the whole UAE: the client is told before approving money. */
+  wholeUae?: boolean };
 
 /** What a seat sees of a creative (LEDGER 4or, 4vc): a still is a file
  * path to its picture; a video is the written description of the film
  * (Gemini Flash, with the figures code measured), never frames. */
 export type AdsPicture = { kind: "still"; file: string }
   | { kind: "video"; description: string };
+export type AdsSearchWords = { keywords: string[]; headlines: string[];
+  descriptions: string[] };
 /** One ad the client is shown. `picture` is what the campaign-build
  * seat looks at; a creative without it is refused by the seat. */
 export type AdsCreative = { id: string; platform: AdsPlatform;
@@ -79,6 +97,10 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   /** A spoken or shown video creative carries its script; the order
    * refuses one that fails the script check (`scriptReasons`). */
   script?: AdScript;
+  /** The client's own picture or film the ad is made with. */
+  media?: { kind: "image" | "video"; file: string };
+  /** A search ad's words: the client sees and approves every one. */
+  search?: AdsSearchWords;
   /** A creative that names a shape MUST carry a script of that shape. */
   shape?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
@@ -87,8 +109,12 @@ export type AdsShown = { link: string; creatives: AdsCreative[] };
  * `signedInAs`; the machine refuses an act of another client. */
 export type AdsAct = { id: string; at: string; by: string;
   signedInAs: string } & (
-  | { kind: "approve-creative"; creative: string }
+  /** `shown`: the version of the ad the page showed (`adMark`). */
+  | { kind: "approve-creative"; creative: string; shown?: string }
   | { kind: "revise"; creative: string; note: string }
+  /** The client's own change to the words, already gated at the door. */
+  | { kind: "edit"; creative: string; en: string; ar: string;
+    search?: AdsSearchWords }
   | { kind: "approve-money"; plan: string; totalAed: number });
 export type AdsRevision = { ok: true; round: number }
   | { ok: false; why: string };
@@ -96,8 +122,14 @@ export type AdsRevision = { ok: true; round: number }
 /** gu-ads-preview. Makes the creatives, mails the plan, creatives and
  * budget with a preview link at once, and applies the two-round rule. */
 export interface AdsPreviewPort {
-  /** Idempotent for a plan id: the mail goes once. */
-  show(client: string, order: string, plan: AdsPlan): Promise<AdsShown>;
+  /** Idempotent for a plan id: the mail goes once. `keep` holds the
+   * ads already made: they are shown again, never written anew. */
+  show(client: string, order: string, plan: AdsPlan,
+    keep?: AdsCreative[]): Promise<AdsShown>;
+  /** The ad written again with the client's change. Absent: no one is
+   * joined to write it, and the ad is held for the team. */
+  rewrite?(client: string, order: string, old: AdsCreative,
+    note: string): Promise<AdsCreative>;
   /** The client's acts on the order so far, oldest first. */
   acts(client: string, order: string): Promise<AdsAct[]>;
   /** One revision asked on a creative (`decideRevision`). `actId` is
@@ -111,9 +143,15 @@ export type AdsMoneyApproval = { plan: string; totalAed: number;
   by: string; at: string; how: "client-signed-in" };
 /** A campaign as built: always paused; the limit it was built under. */
 export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
-  status: "paused"; dailyAed: number; totalAed: number };
+  status: "paused"; dailyAed: number; totalAed: number;
+  /** The platform was given no total: only the daily run holds it. */
+  dailyOnly?: true };
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
-  | { ok: false; why: string };
+  /** `retry`: nothing was sent, and the next pass may try again. */
+  | { ok: false; why: string; mend?: AdsMend; retry?: boolean };
+
+/** A campaign's own status as the platform says it now. */
+export type AdsSeen = "live" | "paused" | "ended" | "unknown";
 
 /** gu-ads-meta, and one writer for each other platform. A platform with
  * no writer is a named hold, never a failure. */
@@ -123,13 +161,15 @@ export interface AdsCampaignPort {
    * above either is refused with a reason, nothing is created. */
   build(client: string, order: string, p: AdsPlatformPlan,
     creatives: AdsCreative[]): Promise<AdsBuildAnswer>;
-  /** Starts a built campaign. Called only after the approval. */
+  /** Starts a built campaign. Called only after the approval.
+   * `intent` names this one start: a retry of it carries it again. */
   start(client: string, order: string, built: AdsBuilt,
-    approval: AdsMoneyApproval): Promise<void>;
+    approval: AdsMoneyApproval, intent?: string): Promise<void>;
 }
 
 /** Figures of one platform over a range of Gulf days (inclusive). */
-export type AdsTotals = { spendAed: number; reach: number;
+/** `reach` is left out where the platform does not say it. */
+export type AdsTotals = { spendAed: number; reach?: number;
   clicks: number; results: number };
 export type AdsDay = { spentAed: number; results: number };
 
@@ -139,7 +179,10 @@ export interface AdsRunPort {
   spend(client: string, order: string, platform: AdsPlatform,
     campaignId: string, day: string): Promise<AdsDay>;
   pause(client: string, order: string, platform: AdsPlatform,
-    campaignId: string): Promise<void>;
+    campaignId: string, intent?: string): Promise<void>;
+  /** Read from the platform now; `unknown` where it cannot be. */
+  status?(client: string, order: string, platform: AdsPlatform,
+    campaignId: string): Promise<AdsSeen>;
   /** Figures for a range; the machine reads the 30 days before we
    * started (the baseline), the month's report reads the month. */
   totals(client: string, order: string, platform: AdsPlatform,

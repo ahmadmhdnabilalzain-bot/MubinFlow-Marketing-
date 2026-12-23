@@ -13,23 +13,26 @@ import { marketingToldCut } from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
 import {
-  addDays, COLL, fresh, gulfDate, HOLDS, HOUR, makePlan, markDone,
-  MAX_TRIES, NO_FORM, ORDERS, replanned, tell, type AdsOrderRecord,
-  type AdsRun, type AdsState,
-  type AdsStep, type CreativeState,
+  COLL, fresh, gulfDate, HOLDS, HOUR, markDone, MAX_TRIES, NO_FORM, ORDERS,
+  tell, type AdsOrderRecord, type AdsRun, type AdsState, type AdsStep,
+  type CreativeState,
 } from "./ads-core";
 import { changedReady } from "./ads-changed";
-import * as say from "./ads-order-texts";
 import { adsShownKey } from "./ads-preview";
+import * as say from "./ads-order-texts";
 import { chosenHours } from "./answer-window";
 import { clientTold } from "./client-told";
-import type {
-  AdsPlan, AdsPlatform, AdsPorts, AdsTotals,
-} from "./ads-ports";
+import type { AdsPorts } from "./ads-ports";
+import {
+  countsLive, over, settle, switchBuilt, syncLaunched, want,
+} from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
+import { acts, rewrite } from "./ads-order-acts";
+import { build, renew } from "./ads-order-build";
+import { link, plan, StrangerAccount, type AdsGo }
+  from "./ads-order-plan";
 
 export * from "./ads-core";
-type Go = "next" | "wait";
 const win = (r: AdsRun) => typeof r.cfg.silenceHours === "number"
   ? Math.max(r.cfg.silenceHours, marketingWindowFloor("first"))
   : marketingWindowFloor("first");
@@ -58,134 +61,14 @@ joined = true): Promise<AdsOrderRecord> {
   return rec;
 }
 
-/** Ad accounts of the client's own; one link for each platform ticked
- * and not yet linked. The month before we start is read once. */
-async function link(r: AdsRun): Promise<Go> {
-  const all = await r.p.accounts.linked(r.client, r.order);
-  const bad = all.find((a) => !a.owned);
-  if (bad) throw new StrangerAccount(bad.platform);
-  r.s.linked = all;
-  const ticked = r.cfg.form.platforms.map((x) => x.platform);
-  const missing = ticked.filter((x) => !all.some((a) => a.platform === x));
-  if (missing.length === 0) {
-    r.s.baseline ??= await baseline(r, ticked);
-    return "next";
-  }
-  const ask = missing.filter((m) => !r.s.asked.includes(m));
-  if (ask.length > 0) {
-    const links = await Promise.all(ask.map((m) =>
-      r.p.accounts.connectUrl(r.client, r.order, m)));
-    r.s.asked.push(...ask);
-    await tell(r, `link/${ask.join("-")}`, say.linkAccounts(links));
-  }
-  return "wait";
-}
-
-async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
-  const to = addDays(r.cfg.periodStart, -1);
-  const from = addDays(r.cfg.periodStart, -30);
-  const out: Partial<Record<AdsPlatform, AdsTotals>> = {};
-  r.s.baselineRange = { from, to };
-  for (const x of platforms) {
-    out[x] = await r.p.run.totals(r.client, r.order, x, from, to);
-  }
-  return out;
-}
-
-const shape = (p: AdsPlan) => JSON.stringify([p.monthlyAed,
-  p.platforms.map((x) => [x.platform, x.dailyAed, x.days, x.totalAed])]);
-
-/** The plan is kept, so the client approves the same one. When the
- * client changes the budget or drops a platform before anything has
- * started, a new plan (a new id) is made: the creatives already
- * approved stay, a campaign built for an unchanged share stays, and the
- * money is asked again for the new plan only. */
-async function plan(r: AdsRun): Promise<Go> {
-  const no = r.s.planNo ?? 1, start = addDays(gulfDate(r.at), 1);
-  const made = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at, no);
-  const old = r.s.plan;
-  if (!old) { r.s.plan = made; r.s.planNo = no; return "next"; }
-  if (shape(old) === shape(made)
-    || Object.keys(r.s.launched).length > 0) return "next";
-  const next = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at,
-    no + 1);
-  const same = (x: AdsPlatform) => {
-    const a = old.platforms.find((p) => p.platform === x);
-    const b = next.platforms.find((p) => p.platform === x);
-    return !!a && !!b && a.totalAed === b.totalAed
-      && a.dailyAed === b.dailyAed && a.days === b.days;
-  };
-  for (const x of Object.keys(r.s.built) as AdsPlatform[]) {
-    if (same(x)) continue;
-    // never deleted: the old paused campaign is kept on the record
-    (r.s.retired ??= []).push({ platform: x, campaignId:
-      r.s.built[x]!.campaignId, plan: old.id, replacedBy: next.id,
-    at: r.at });
-    delete r.s.built[x];
-  }
-  const kept = next.platforms.map((p) => p.platform);
-  for (const [id, c] of Object.entries(r.s.creatives)) {
-    if (!kept.includes(c.creative.platform)) delete r.s.creatives[id];
-  }
-  for (const x of Object.keys(r.s.held)) {
-    if (x !== "acts" && !kept.includes(x as AdsPlatform)) delete r.s.held[x];
-  }
-  delete r.s.link; delete r.s.moneyAsked; delete r.s.money;
-  delete r.s.held.money;
-  r.s.plan = next; r.s.planNo = no + 1;
-  replanned(r.s, r.at);
-  return "next";
-}
-
-/** The client's acts, each taken once. An act of another client's
- * sign-in counts for nothing; money counts only when it was asked and
- * names this plan and its full total. */
-async function acts(r: AdsRun): Promise<void> {
-  delete r.s.held.acts;
-  for (const a of await r.p.preview.acts(r.client, r.order)) {
-    if (r.s.seenActs.includes(a.id)) continue;
-    if (a.kind === "approve-money" && !r.s.moneyAsked) continue;
-    r.s.seenActs.push(a.id);
-    // instants, not text: an offset time, or one that cannot be read,
-    // never counts as given after the ask
-    if (a.kind === "approve-money" && !(Date.parse(a.at)
-      >= Date.parse(r.s.moneyAsked!))) continue;
-    if (a.signedInAs !== r.client) { r.s.held.acts = ["another client "
-      + "was signed in"]; continue; }
-    r.s.lastClientAt = a.at;
-    const c = "creative" in a ? r.s.creatives[a.creative] : undefined;
-    if (a.kind === "approve-creative" && c) {
-      Object.assign(c, { status: "approved", how: "client-signed-in" });
-    } else if (a.kind === "revise" && c) {
-      const v = await r.p.preview.revise(r.client, r.order, a.creative,
-        a.note, a.id);
-      if (v.ok) { delete c.told; Object.assign(c, { rounds: v.round,
-        status: "shown", shownAt: a.at }); r.s.lastRoundAt = a.at;
-      (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
-      else r.s.held[a.creative] = [v.why];
-    } else if (a.kind === "approve-money") money(r, a);
-  }
-}
-
-function money(r: AdsRun, a: { by: string; at: string; plan: string;
-  totalAed: number }) {
-  const p = r.s.plan;
-  if (!p || a.plan !== p.id || a.totalAed !== p.totalAed) {
-    r.s.held.money = ["the approval does not match the plan"];
-    return;
-  }
-  delete r.s.held.money;
-  r.s.money = { plan: p.id, totalAed: p.totalAed, by: a.by.trim() || "client",
-    at: a.at, how: "client-signed-in" };
-}
-
 /** The client is shown the creatives, the plan and the budget at once.
  * A creative may be approved by silence after the window, with one
  * reminder; the money never is. A regulated sector's piece is
  * released by a person only. */
-async function creatives(r: AdsRun): Promise<Go> {
+async function creatives(r: AdsRun): Promise<AdsGo> {
   if (!r.s.link) {
-    const shown = await r.p.preview.show(r.client, r.order, r.s.plan!);
+    const shown = await r.p.preview.show(r.client, r.order, r.s.plan!,
+      Object.values(r.s.creatives).map((c) => c.creative));
     const bare = r.s.plan!.platforms.filter((x) => !shown.creatives
       .some((c) => c.platform === x.platform));
     if (bare.length > 0) throw new Error("no creatives were made for "
@@ -205,9 +88,10 @@ async function creatives(r: AdsRun): Promise<Go> {
       told: adsShownKey(r.order, r.s.plan!.id) };
   }
   await acts(r);
+  await rewrite(r);
   const open = Object.values(r.s.creatives).filter((c) =>
-    c.status === "shown");
-  for (const c of open) {
+    c.status !== "approved");
+  for (const c of open.filter((x) => x.status === "shown")) {
     // silence counts only from the send of the message that says so
     const hours = chosenHours(r.cfg.silenceHours);
     const key = c.told ?? await sayChanged(r, c, hours);
@@ -242,43 +126,10 @@ async function sayChanged(r: AdsRun, c: CreativeState,
 const stamp = (d: Date) => new Date(d.getTime() + 4 * HOUR).toISOString()
   .slice(0, 16).replace("T", " ");
 
-/** Every platform's campaign is built paused; a platform with no writer
- * yet, or a refusal (a plan above the account's limit), is a named wait. */
-async function build(r: AdsRun): Promise<Go> {
-  let waiting = false;
-  for (const pp of r.s.plan!.platforms) {
-    if (r.s.built[pp.platform]) continue;
-    // a share under the platform's own minimum is refused: nothing is
-    // built, and the client is told once to raise the budget or drop it
-    const f = r.s.plan!.forecast?.platforms.find((x) =>
-      x.platform === pp.platform);
-    if (f?.refused) {
-      r.s.held[pp.platform] = [f.refused]; waiting = true;
-      await tell(r, `below-min/${r.s.plan!.id}/${pp.platform}`,
-        say.belowMinimum(pp.platform, pp.dailyAed,
-          f.minimum?.dailyAed ?? 0));
-      continue;
-    }
-    const w = r.p.writers[pp.platform];
-    if (!w) { r.s.held[pp.platform] = ["no campaign writer for this "
-      + "platform yet"]; waiting = true; continue; }
-    const a = await w.build(r.client, r.order, pp, Object.values(
-      r.s.creatives).map((c) => c.creative).filter((c) =>
-      c.platform === pp.platform));
-    if (!a.ok) { r.s.held[pp.platform] = [a.why]; waiting = true; continue; }
-    const b = a.built;
-    if (b.status !== "paused" || b.totalAed > pp.totalAed
-      || b.dailyAed > pp.dailyAed) throw new Error(`the ${pp.platform} `
-      + "campaign was not built paused within the plan");
-    delete r.s.held[pp.platform];
-    r.s.built[pp.platform] = b;
-  }
-  return waiting ? "wait" : "next";
-}
-
 /** The client is asked for the money once, after everything is built
- * paused; only a signed-in approval of the full plan answers. */
-async function ask(r: AdsRun): Promise<Go> {
+ * paused; only a signed-in `approve-money` of the
+ * full plan answers. */
+async function ask(r: AdsRun): Promise<AdsGo> {
   const p = r.s.plan!;
   if (!r.s.moneyAsked) {
     r.s.moneyAsked = r.at;
@@ -286,12 +137,14 @@ async function ask(r: AdsRun): Promise<Go> {
       Math.max(...p.platforms.map((x) => x.dailyAed))));
   }
   await acts(r);
-  return r.s.money ? "next" : "wait";
+  // a change asked for since the ads were approved holds the start
+  return r.s.money && Object.values(r.s.creatives).every((c) =>
+    c.status === "approved") ? "next" : "wait";
 }
 
 /** The start: after the approval and the payment gate, one platform at
  * a time, each recorded as it starts. */
-async function launch(r: AdsRun): Promise<Go> {
+async function launch(r: AdsRun): Promise<AdsGo> {
   const p = r.s.plan!, m = r.s.money!;
   if (m.plan !== p.id || m.totalAed !== p.totalAed
     || m.how !== "client-signed-in") {
@@ -299,12 +152,30 @@ async function launch(r: AdsRun): Promise<Go> {
   }
   const ok = await r.p.maySpend(r.client, r.order, "launch");
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
+  // what the start rests on is stored before anything that can spend
+  await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
+  let all = true, there = false;
   for (const pp of p.platforms) {
-    if (r.s.launched[pp.platform]) continue;
-    await r.p.writers[pp.platform]!.start(r.client, r.order,
-      r.s.built[pp.platform]!, m);
-    r.s.launched[pp.platform] = { at: r.at };
+    const built = r.s.built[pp.platform]!;
+    await switchBuilt(r.e, r.client, r.order, built);
+    await want(r.e, r.client, r.order, built.campaignId,
+      (s) => { s.approval = m; });
+    const s = await settle(r.e, r.p, r.client, r.order, built.campaignId,
+      r.at);
+    if (s && (s.ran || countsLive(s))) {
+      r.s.launched[pp.platform] ??= { at: s.ran ?? r.at };
+    }
+    // paused in the account, or its days run: the switch has said so
+    if (s?.outside || (s && over(s))) { there = true; continue; }
+    if (s?.observed === "live") continue;
+    all = false;
+    r.s.held[pp.platform] = [s?.refused?.why ?? "not started yet"];
+    if (s?.refused?.mend === "ended" && !s.ran) {
+      await renew(r, pp.platform);
+      return "wait";
+    }
   }
+  if (!all) return "wait";
   // client memory: the approved creatives are what was delivered
   await fileHandOver(r.e.records, r.client, Object.values(r.s.creatives)
     .filter((c) => c.status === "approved").map((c) => ({
@@ -313,12 +184,12 @@ async function launch(r: AdsRun): Promise<Go> {
       idea: marketingToldCut(c.creative.text.en, 120),
       hook: marketingToldCut(
         c.creative.text.en.split(/(?<=[.!?])\s/)[0]!, 120) })));
-  await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
+  if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
   r.s.step = "running";
   return "next";
 }
 
-const STEPS: [AdsStep, (r: AdsRun) => Promise<Go>][] = [["link", link],
+const STEPS: [AdsStep, (r: AdsRun) => Promise<AdsGo>][] = [["link", link],
   ["plan", plan], ["creatives", creatives], ["build", build],
   ["money", ask], ["launch", launch]];
 const CLIENT: AdsStep[] = ["link", "creatives", "money"];
@@ -341,6 +212,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   }
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
   if (s.step === "running") return { job, slot: "running", state: "done" };
+  await syncLaunched(e, client, order, s);
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
   const began = s.step;
@@ -359,13 +231,6 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"
     : CLIENT.includes(waiting) ? "waiting-client"
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
-}
-
-/** An ad account that is not the client's own (WLA-07). */
-class StrangerAccount extends Error {
-  constructor(readonly platform: AdsPlatform) {
-    super(`an account is not the client's: ${platform}`);
-  }
 }
 
 async function failed(r: AdsRun, x: unknown): Promise<JobRan> {

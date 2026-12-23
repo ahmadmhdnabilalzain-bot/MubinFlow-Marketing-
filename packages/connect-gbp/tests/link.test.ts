@@ -84,6 +84,12 @@ describe("link", () => {
       const b = await link(bad);
       expect(b).toMatchObject({ ok: false, code: "token-lapsed" });
     });
+  it("a wrong application of ours does not lapse the grant", async () => {
+    const bad = rig([at("POST", "oauth2.googleapis.com", "token", () =>
+      json(401, { error: "invalid_client" })), ...healthy()]);
+    expect(await link(bad)).toMatchObject({ ok: false,
+      code: "platform-error" });
+  });
   it("unlink forgets the credential and revokes the connection",
     async () => {
       const r = rig();
