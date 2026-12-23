@@ -197,3 +197,15 @@ a4783f38a971 tools/social-genfilm-look.test.mjs
 6024794e7dfa tools/social-genfilm-refs.test.mjs
 ae28e4f59c6f tools/social-genfilm-refused.test.mjs
 15cd93286df1 tools/social-genfilm-takes.test.mjs
+9a2809246ea7 tools/social-genfilm.test.mjs
+73d982d74502 tools/social-guides.test.mjs
+84cc93fb8176 tools/social-idea.test.mjs
+f2e43d360436 tools/social-inputs.test.mjs
+29e5179682c0 tools/social-language-packs.test.mjs
+4895e1b3572b tools/social-language-review.test.mjs
+974d0aa1b79f tools/social-languages.test.mjs
+4b07defe0a0e tools/social-layers.test.mjs
+eca119b46f9a tools/social-layout.test.mjs
+582aa5b0d91d tools/social-loop.test.mjs
+536192c85756 tools/social-monitors.test.mjs
+b2e61fbd3ecf tools/social-motion-files.test.mjs
