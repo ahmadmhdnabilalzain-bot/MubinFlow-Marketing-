@@ -53,12 +53,14 @@ every change up to the film cards.
    the coaster holds its place and size.
 3. "Not just a coaster", ch-not-just-a-coaster, ch-coaster-rim (12 to
    20 s; 5%). Headline left, paragraph right, both revealed from their
-   last letters back to their first over about 2.5 s. The coaster turns
+   last letters back to their first. The reveal follows the scroll, not a
+   clock: with the page still it stays half written. The coaster turns
    on two axes with the scroll: face, edge, underside; the rim lights gold
    from low right. It holds any pose when the hand stops.
 4. "Powered by AI", ch-powered-by-ai (20 to 25 s; 3%). The headline comes
-   in from blurred to sharp, group by group, in about 1 s; the coaster
-   shrinks and a dark hand rises from the foot and takes it. A joke sits
+   in from blurred to sharp, group by group, again as far as the scroll has
+   gone; the coaster shrinks and a dark hand rises from the foot and takes
+   it. A joke about its six fingers sits
    lower right, a footnote explains the asterisk. At 23 s the prompt to
    hover the hand appears with a coloured glow round the whole screen.
 5. Portable, ch-foil-packet, ch-wearable-glow (25 to 30 s; 3%). The hand
@@ -108,7 +110,7 @@ every change up to the film cards.
 
 - Coaster: thick disc with raised rim and stepped foot, grain sharp even
   filling the screen; turns in all axes; stacks to two and three.
-- Hand: dark, smooth, five fingers curled round the disc.
+- Hand: dark, smooth, six fingers (the joke), curled round the disc.
 - Foil packet: two printed sheets that tear and crumple.
 - Desk: pinboard wall, jars with sweets, green keyboard, game pad, paper
   cup with lid, cutting mat with printed scale, pencils, knife, rubber,
@@ -175,7 +177,9 @@ thin cream scroll bar at the right edge is the only progress mark.
   while the page dims; four large links, an email at the foot; "Close"
   replaces the pill. Closing takes about the same.
 - Footer: terms, privacy, studio, three socials, two emails, newsletter.
-  No language switch. Browser back: not tried.
+  No language switch.
+- Browser back after a menu click goes straight to the top within 0.4 s,
+  with no scroll shown; the address stays the same.
 
 ## 10. Page changes
 
@@ -189,7 +193,7 @@ to full screen (1.5 s), and a black beat of about 5 s before the bark
 | Control | At rest | Hover | Pressed or done |
 |---|---|---|---|
 | Nav link | cream caps | letters roll, page dims | fast scroll |
-| Lead text | cream | none; an orange band reads as selected text | |
+| Lead text | cream | none | a drag selects it in orange |
 | Dark pill | brown | orange ring, letters roll 0.2 s | follows link |
 | Version pill | brown | ring | copy wipes out and in, 0.4 s |
 | Side tab | cream tab | none seen | jumps to release |
@@ -211,8 +215,10 @@ white dot trails on the hand.
   turns it a little.
 - Friction card: the two dots move by themselves; a pointer drag shows a
   hand and moves the dot, and the figure stays 0.80.
-- Decode field: it arrives filled with "ORYZO" above a "Decode message"
-  button; nothing was typed and the button was not pressed.
+- Flip message: the field arrives filled with "ORYZO". "Decode message"
+  turns the coaster over to show the word printed underneath; the button
+  darkens and reads "Encode message". A second press turns it back.
+  Nothing is sent.
 - Desk: the pointer tilted and moved nothing (five frames compared).
 
 ## 13. Pictures and film
@@ -228,6 +234,7 @@ caption, a cross below to close.
 
 None while browsing: the sound track of every recording is flat (-91 dB)
 except the walk that opens the founder film, which peaks at -7 dB. The
+return visit's recordings are silent too. The
 film has sound and a speaker button. No site sound switch was seen.
 
 ## 15. Words
@@ -258,8 +265,10 @@ sent.
   stay; the hand's glow runs by itself. Hover effects have no touch form.
 - Flicks drive it; menu as in 9; 60 frames a second.
 - Tablet 768 x 1024: the desktop composition made tall, the four links
-  kept, no Menu pill, 60 frames a second. Recorded from the loader to the
-  grip chapter (1 min 18 s); the tablet past it: not checked.
+  kept, no Menu pill, 60 frames a second.
+- Tablet 1024 x 1366, whole page: the same order as the desktop to the
+  foot, with the friction card, the flip message, the comparison table,
+  the research release and the coffee beans all present.
 
 ## 18. Speed
 
@@ -268,8 +277,8 @@ sent.
 - 16.2 MB in 172 requests (phone 10.3 MB, 146): pictures 7.5 MB, data
   7 MB, scripts 0.3 MB, fonts 0.3 MB.
 - 60 frames a second, RTX 4090: first screen, hand chapter, claims, grip
-  macro, versions, phone and tablet. The bark was 60 at rest; rates while
-  scrolling hard could not be read, and no stall shows in the walk.
+  macro, versions, phone and tablet. It also read 60 while scrolling hard
+  down and back up the whole page (wheel, 8 s each way).
 
 ## 19. The owner's words
 
