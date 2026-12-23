@@ -20,14 +20,23 @@ export type Entry = {
 };
 
 /** A keyed memory for each client. The default forgets on restart: a
- * host must give a durable one, and `claim` must be atomic in it. */
+ * host must give a durable one, and `claim` and `claimStep` must be
+ * atomic in it. */
 export interface EmailLedger {
   get(client: string, key: string): Promise<Entry | undefined>;
   /** Stores `e` if the key has no entry; returns the entry kept and
    * whether it is the one given. */
   claim(client: string, key: string, e: Entry):
   Promise<{ entry: Entry; fresh: boolean }>;
-  put(client: string, key: string, e: Entry): Promise<void>;
+  /** Atomically notes a recipient as `pending` in the key's entry:
+   * `true` for the first caller only. */
+  claimStep(client: string, key: string, name: string): Promise<boolean>;
+  setStep(client: string, key: string, name: string, value: string):
+  Promise<void>;
+  /** Frees a claim whose request sent nothing. */
+  releaseStep(client: string, key: string, name: string): Promise<void>;
+  /** Keeps the final answer; the steps are left as they are. */
+  close(client: string, key: string, outcome: Outcome): Promise<void>;
   /** Sends noted for an address (by hash) at or after `sinceMs`. */
   count(client: string, who: string, sinceMs: number): Promise<number>;
   note(client: string, who: string, atMs: number): Promise<void>;
@@ -38,6 +47,14 @@ export function memoryLedger(): EmailLedger {
   const m = new Map<string, string>();
   const sends = new Map<string, number[]>();
   const id = (c: string, k: string) => `${c}\n${k}`;
+  // Read, change and write with no wait between: atomic here.
+  const edit = (c: string, k: string, f: (e: Entry) => void) => {
+    const v = m.get(id(c, k));
+    if (!v) return;
+    const e = JSON.parse(v) as Entry;
+    f(e);
+    m.set(id(c, k), JSON.stringify(e));
+  };
   return {
     get: async (c, k) => {
       const v = m.get(id(c, k));
@@ -49,7 +66,18 @@ export function memoryLedger(): EmailLedger {
       m.set(id(c, k), JSON.stringify(e));
       return { entry: e, fresh: true };
     },
-    put: async (c, k, e) => { m.set(id(c, k), JSON.stringify(e)); },
+    claimStep: async (c, k, n) => {
+      let mine = false;
+      edit(c, k, (e) => {
+        if (e.steps[n] === undefined) { e.steps[n] = "pending"; mine = true; }
+      });
+      return mine;
+    },
+    setStep: async (c, k, n, v) => edit(c, k, (e) => { e.steps[n] = v; }),
+    releaseStep: async (c, k, n) => edit(c, k, (e) => {
+      delete e.steps[n];
+    }),
+    close: async (c, k, o) => edit(c, k, (e) => { e.outcome = o; }),
     count: async (c, w, since) =>
       (sends.get(id(c, w)) ?? []).filter((t) => t >= since).length,
     note: async (c, w, at) => {

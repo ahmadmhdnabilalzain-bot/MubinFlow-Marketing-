@@ -132,7 +132,8 @@ describe("the client follows the jobs on the fake", () => {
     const { f, z: c } = z();
     const id = await c.startCampaign(PLAN, APPROVAL, LINKED);
     f.currency.v = "USD";
-    await expect(c.campaignSpend(id, "2026-12-03")).rejects.toThrow();
+    await expect(c.campaignSpend(id, "2026-12-03")).rejects
+      .toThrow(/campaign figures failed/);
   });
   it("a pause of a campaign that is not there is not a pause", async () => {
     expect(await z().z.pauseCampaign("nope", "facebook")).toBe(false);
@@ -157,7 +158,7 @@ describe("the whole spend so far", () => {
     expect(await c.campaignSpend(id)).toEqual({ spentAed: 123.5,
       results: 0 });
     f.currency.v = "USD";
-    await expect(c.campaignSpend(id)).rejects.toThrow();
+    await expect(c.campaignSpend(id)).rejects.toThrow(/spend failed/);
   });
 });
 

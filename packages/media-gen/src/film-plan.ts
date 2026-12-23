@@ -5,6 +5,15 @@
 import { filmChecks, type FilmChecks, type FilmGuard }
   from "./film-chain-guard";
 import type { ContinuitySheet, Identity, Subject } from "./continuity";
+import { FAL_ENDPOINTS, falEndpoint } from "./fal-ops";
+
+/** The most reference pictures a film model says it takes. */
+const picturesOf = (model: string): number => FAL_ENDPOINTS[
+  falEndpoint(model, "reference-to-video") ?? ""]?.params
+  .reference_image_urls?.maxN ?? 0;
+/** With no model chosen yet: what the roomiest one takes. */
+const MOST = Math.max(picturesOf("muse_video_2_0"),
+  picturesOf("happy_wan"));
 
 /** One shot as the planner is told it. */
 export type ShotIn = {
@@ -60,8 +69,8 @@ function lookNote(c: ContinuitySheet, shot: ShotIn) {
   return { out, refs };
 }
 
-function oneShot(c: ContinuitySheet, s: ShotIn, prev: ShotIn | undefined):
-PlannedShot | string {
+function oneShot(c: ContinuitySheet, s: ShotIn, prev: ShotIn | undefined,
+  model: string | undefined): PlannedShot | string {
   if (s.chain && !prev) return `shot "${s.id}" chains from nothing`;
   const refs: PlannedRef[] = []; const ids: Identity[] = [];
   const named: [string, Subject[], string[]][] = [
@@ -83,8 +92,10 @@ PlannedShot | string {
   }
   const l = lookNote(c, s);
   if (typeof l === "string") return `shot "${s.id}": ${l}`;
-  if (refs.length + l.refs.length > 13) {
-    return `shot "${s.id}" has more references than one call takes`;
+  const most = picturesOf(model ?? "") || MOST;
+  if (refs.length + l.refs.length > most) {
+    return `shot "${s.id}" has ${refs.length + l.refs.length} reference `
+      + `pictures; ${model ?? "no film model"} takes at most ${most}`;
   }
   return { id: s.id, prompt: s.prompt, seconds: s.seconds,
     references: [...refs, ...l.refs], identities: ids,
@@ -101,7 +112,7 @@ export function planFilm(c: ContinuitySheet, shots: ShotIn[],
   const checked = guard ? filmChecks(guard, shots) : undefined;
   if (checked && !checked.ok) return { ok: false,
     message: checked.message };
-  const out = planShots(c, shots);
+  const out = planShots(c, shots, checked?.ok ? checked.models : {});
   return out.ok && checked?.ok ? { ...out, checks: {
     warnings: checked.warnings, swaps: checked.swaps,
     models: checked.models } } : out;
@@ -122,7 +133,8 @@ PlanOut | undefined {
       .join(" or ")} (4da)` };
 }
 
-function planShots(c: ContinuitySheet, shots: ShotIn[]): PlanOut {
+function planShots(c: ContinuitySheet, shots: ShotIn[],
+  models: Record<string, string> = {}): PlanOut {
   const seen = new Set<string>(); const out: PlannedShot[] = [];
   for (const [i, s] of shots.entries()) {
     if (seen.has(s.id)) return { ok: false,
@@ -130,7 +142,7 @@ function planShots(c: ContinuitySheet, shots: ShotIn[]): PlanOut {
     seen.add(s.id);
     if (!(s.seconds > 0)) return { ok: false,
       message: `shot "${s.id}" has no length` };
-    const p = oneShot(c, s, shots[i - 1]);
+    const p = oneShot(c, s, shots[i - 1], models[s.id]);
     if (typeof p === "string") return { ok: false, message: p };
     out.push(p);
   }

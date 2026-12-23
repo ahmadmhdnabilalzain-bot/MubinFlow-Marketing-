@@ -2,10 +2,12 @@
 // the exact words and pictures it was asked with. A run that stops later
 // (the join, a measure, the host) takes it up again instead of buying it
 // twice; a changed ask is a new one. An answer that can never pass is
-// not kept for ever: after REUSES takings it is bought anew.
+// not kept for ever: after REUSES takings it is bought anew. A shot the
+// realism judge refused is dropped at once (social-genfilm-refused.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { refusals } from './social-genfilm-refused.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
 export const PAID = ['speech', 'voiceCheck', 'shot', 'restyle',
@@ -48,16 +50,28 @@ function taken(file) {
 }
 
 /** `d` with each paid door answering from `dir` when the same was asked
- * before. A door that throws keeps nothing. */
-export function paidOnce(d, dir) {
+ * before. A door that throws keeps nothing. `id` names the film whose
+ * refused shots are remembered (`d.refusals`). */
+export function paidOnce(d, dir, id = 'film') {
+  const entry = (key) => path.join(dir, 'paid', key);
+  const memo = refusals({ dir, id, entry });
   const wrapped = PAID.filter((n) => d[n]).map((name) => [name,
     async (args) => {
-      const file = path.join(dir, 'paid', keyOf(name, args));
-      const had = taken(file);
+      const key = keyOf(name, args);
+      let had = taken(entry(key));
+      if (name === 'shot') {
+        const { start: _first, ...rest } = args;
+        const words = keyOf(name, rest);
+        const held = !had && args.start && memo.heldFor(args.shot, words);
+        // accepted last run: kept, though the frame it opens on is new
+        had ??= held ? taken(entry(held)) : null;
+        if (held && had) keep(entry(key), had);
+        memo.asked(args.shot, key, words);
+      }
       if (had) return had;
       const got = await d[name](args);
-      keep(file, got);
+      keep(entry(key), got);
       return got;
     }]);
-  return { ...d, ...Object.fromEntries(wrapped) };
+  return { ...d, ...Object.fromEntries(wrapped), refusals: memo };
 }

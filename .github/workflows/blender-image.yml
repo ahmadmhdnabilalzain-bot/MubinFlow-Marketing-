@@ -1,7 +1,7 @@
 name: blender-image
 on:
   push:
-    branches: [main, claude/w-blender-runpod]
+    branches: [main]
     paths:
       - engines/blender-image/**
       - packages/edit/engines/blender/**

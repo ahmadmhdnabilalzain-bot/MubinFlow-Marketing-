@@ -97,13 +97,36 @@ test("batch results are priced at the half-rate rows", () => {
   assert.equal(a.model, "claude-sonnet-5-5");
 });
 
-test("a batch result that used the cache has no batch row: unknown", () => {
+// This test once expected "unknown". The vendor's price page says
+// cache multipliers stack with the Batch API discount (read 2026-12-23,
+// https://platform.claude.com/docs/en/about-claude/pricing), so a
+// batch's cache tokens have a price: their row at the batch rate.
+test("a batch result that used the cache is priced at half rate", () => {
   const r = getRes();
   const text = results([{ model: "claude-sonnet-5-5", usage: {
-    input_tokens: 10, output_tokens: 10, cache_read_input_tokens: 9 } }]);
+    input_tokens: 10, output_tokens: 20, cache_read_input_tokens: 1000,
+    cache_creation_input_tokens: 500, cache_creation: {
+      ephemeral_5m_input_tokens: 300,
+      ephemeral_1h_input_tokens: 200 } } }]);
   const a = readAnswer(r, estimateCall(r), 200,
     { "content-type": "application/x-jsonl" }, Buffer.from(text));
-  assert.equal(a.micros, null);
+  const p = (k) => priceRow(`anthropic/claude-sonnet-5-5:${k}`).micros;
+  assert.equal(a.micros, 10 * p("batch-in") + 20 * p("batch-out")
+    + (1000 * p("cache-read") + 300 * p("cache-write-5m")
+      + 200 * p("cache-write-1h")) * 0.5);
+  assert.deepEqual(a.units, { tokensIn: 1510, tokensOut: 20,
+    cacheTokens: 1500, cacheRead: 1000, cacheWrite: 500 });
+});
+
+test("an answer's input tokens include the cached ones", () => {
+  const r = req("/v1/messages", { model: "claude-sonnet-5-5",
+    max_tokens: 100, messages: [] });
+  const a = readAnswer(r, estimateCall(r), 200,
+    { "content-type": "application/json" }, Buffer.from(JSON.stringify({
+      usage: { input_tokens: 10, output_tokens: 1,
+        cache_read_input_tokens: 90,
+        cache_creation_input_tokens: 100 } })));
+  assert.equal(a.units.tokensIn, 200);
 });
 
 test("the gateway files a batch's results with model and cost",

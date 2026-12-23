@@ -13,8 +13,8 @@ Model gemini-4-hydrogen, run 2026-12-10.
   overlays on slides 2 to 4",
  "grade_and_texture": "cool blue palette with rich contrast on slide 1,
   monochrome blue tint and subtle grain on slides 2 to 4",
- "product_or_subject": "legal tips on UAE real estate disputes by Abdulla
-  Alawadi & Associates",
+ "product_or_subject": "legal tips on UAE real estate disputes by [Lawyer A]
+   & Associates",
  "people": "anonymous cropped hands in background stock-style photos on slides 2
   to 4; no faces",
  "motion_graphics": "not present",

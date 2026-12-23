@@ -15,11 +15,11 @@ async function delivered(product = "dates-ajwa", rule?: RefundRule) {
   const o = placeOrder({ id: "o1", cart: c.value, catalog: f.catalog,
     policy: f.policy, buyer: b.value, now: NOW });
   if (!o.ok) throw new Error(o.reason);
-  f.store.put(o.value);
+  await f.store.put(o.value);
   await startPayment(f.store, f.door, f.policy.merchant, "o1", "https://x");
-  f.door.settle(f.store.get("o1")!.payRef!, "paid");
+  f.door.settle((await f.store.get("o1"))!.payRef!, "paid");
   await confirmPayment(f.store, f.door, "o1", NOW);
-  markDelivered(f.store, "o1", NOW);
+  await markDelivered(f.store, "o1", NOW);
   return f;
 }
 const later = (days: number) =>
@@ -28,29 +28,29 @@ const later = (days: number) =>
 describe("the refund rule is the client's", () => {
   it("accepts a request inside the client's window", async () => {
     const f = await delivered();
-    const r = requestRefund(f.store, f.policy.refund, "o1", later(6));
+    const r = await requestRefund(f.store, f.policy.refund, "o1", later(6));
     expect(r.ok && r.value.state).toBe("refund-requested");
   });
   it("refuses past the client's window", async () => {
     const f = await delivered();
-    const r = requestRefund(f.store, f.policy.refund, "o1", later(8));
+    const r = await requestRefund(f.store, f.policy.refund, "o1", later(8));
     expect(!r.ok && r.code).toBe("client-window");
   });
   it("follows a longer window when the client sets one", async () => {
     const rule = { ...policy().refund, windowDays: 30 };
     const f = await delivered("dates-ajwa", rule);
-    const r = requestRefund(f.store, f.policy.refund, "o1", later(20));
+    const r = await requestRefund(f.store, f.policy.refund, "o1", later(20));
     expect(r.ok).toBe(true);
   });
   it("refuses a product the client excluded", async () => {
     const f = await delivered("custom-box");
-    const r = requestRefund(f.store, f.policy.refund, "o1", later(1));
+    const r = await requestRefund(f.store, f.policy.refund, "o1", later(1));
     expect(!r.ok && r.code).toBe("client-excluded");
   });
   it("refuses everything when the client gives no refunds", async () => {
     const rule = { ...policy().refund, windowDays: 0 };
     const f = await delivered("dates-ajwa", rule);
-    const r = requestRefund(f.store, rule, "o1", later(0));
+    const r = await requestRefund(f.store, rule, "o1", later(0));
     expect(!r.ok && r.code).toBe("client-no-refunds");
   });
 });
@@ -58,7 +58,7 @@ describe("the refund rule is the client's", () => {
 describe("only the client owner moves money back", () => {
   it("refunds the whole total through the client's door", async () => {
     const f = await delivered();
-    requestRefund(f.store, f.policy.refund, "o1", later(1));
+    await requestRefund(f.store, f.policy.refund, "o1", later(1));
     const r = await approveRefund(f.store, f.door, f.policy.merchant, "o1",
       "client-owner");
     expect(r.ok && r.value.state).toBe("refunded");
@@ -70,7 +70,7 @@ describe("only the client owner moves money back", () => {
     const none = await approveRefund(f.store, f.door, f.policy.merchant,
       "o1", "client-owner");
     expect(!none.ok && none.code).toBe("not-requested");
-    requestRefund(f.store, f.policy.refund, "o1", later(1));
+    await requestRefund(f.store, f.policy.refund, "o1", later(1));
     const foreign = recordedDoor("platform-account-999");
     const r = await approveRefund(f.store, foreign, f.policy.merchant,
       "o1", "client-owner");
@@ -79,10 +79,10 @@ describe("only the client owner moves money back", () => {
   });
   it("refuses anyone but the client owner", async () => {
     const f = await delivered();
-    requestRefund(f.store, f.policy.refund, "o1", later(1));
+    await requestRefund(f.store, f.policy.refund, "o1", later(1));
     const r = await approveRefund(f.store, f.door, f.policy.merchant, "o1",
       "agent" as never);
     expect(!r.ok && r.code).toBe("not-client");
-    expect(f.store.get("o1")?.state).toBe("refund-requested");
+    expect((await f.store.get("o1"))?.state).toBe("refund-requested");
   });
 });

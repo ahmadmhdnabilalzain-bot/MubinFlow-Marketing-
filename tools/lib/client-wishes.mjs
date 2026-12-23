@@ -15,7 +15,6 @@ import {
 } from '../../packages/contract/src/marketing-dossier-words.ts';
 import { bookRows, comment, oldValue } from './client-dossier-older.mjs';
 
-const MOST = 60;
 
 export const emptyBook = () => ({ version: 1, wishes: [], facts: [] });
 
@@ -86,9 +85,9 @@ export async function keepReading(records, client, reading, meta) {
   let kept = { wishes: [], facts: [] };
   await changeDossier(records, client, (dossier) => {
     kept = {
-      wishes: reading.wishes.slice(0, MOST)
+      wishes: reading.wishes
         .map((w) => addWish(dossier, w, meta)).filter(Boolean),
-      facts: reading.facts.slice(0, MOST)
+      facts: reading.facts
         .map((f) => addFact(dossier, f, meta)).filter(Boolean) };
     return dossier;
   });

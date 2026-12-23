@@ -3,12 +3,14 @@
 // card written out. Each step asks the spend rule and its own turn,
 // journals every answer, and files its record. `deps`: { ask, image,
 // expand, models, readerModel, live, jobsRoot, brandDir, screensDir }.
+import fs from 'node:fs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem } from './concept-select.mjs';
 import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
+import { afreshAsk, askedAfresh } from './card-held.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
 import { cardExpandStep } from './card-expand-step.mjs';
 import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
@@ -46,15 +48,23 @@ const keptOnly = (ask) => async (q) => {
   return readable(q, r.text) ? r : { ...r, ok: false };
 };
 
+/** The set's record on file, if a run has filed one. */
+function filed(file) {
+  const f = path.join(docsDir(file), 'concept-cards.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+
 /** The writers, the gates, the reader and the ranking. A short set is
  * held and shown to nobody. */
 async function cardsStep({ file, deps, jobNumber }) {
   const order = readOrder(file);
   const dir = path.join(docsDir(file), 'journal', 'cards');
+  const asked = askedAfresh(filed(file));
   const rec = await runCards(order, { models: deps.models,
     job: jobNumber, jobsRoot: deps.jobsRoot,
-    ask: journaled(dir, 'cards', keptOnly(deps.ask)) });
-  const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec,
+    ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
+      call), deps.models, asked) });
+  const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec, asked,
     at: new Date().toISOString() };
   const doc = fileDoc(file, 'concept-cards', body);
   if (rec.status !== 'ready') {

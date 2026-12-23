@@ -177,12 +177,16 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerdown", onDown);
   }
+  let gone = false;
   const stop = () => {
+    if (gone) return;
+    gone = true;
     visible = false; cancelAnimationFrame(raf); io.disconnect();
     ro.disconnect(); canvas.remove();
     host.removeEventListener("pointermove", onMove);
     host.removeEventListener("pointerdown", onDown);
     host.dataset.shaderState = "fallback";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
   };
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault(); stop();

@@ -12,7 +12,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   background",
  "grade_and_texture": "clean digital composite, high contrast, smooth finish,
   navy, gold, and white palette",
- "product_or_subject": "Legal arbitration services at DIAC by Ibrahim Al Banna
+ "product_or_subject": "Legal arbitration services at DIAC by [Lawyer B]
   Advocates & Legal Consultants",
  "people": "one real man (lawyer) in a blue blazer and black shirt, seated with
   clasped hands",

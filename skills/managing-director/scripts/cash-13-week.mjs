@@ -1,6 +1,7 @@
 // 13-week cash model: weekly in and out, closing balance, floor check.
 // Usage: node cash-13-week.mjs plan.json   (see library/g12/cash-model.md)
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 export function cash13({ opening, weeks, floor = 0 }) {
   const n = 13;
@@ -25,7 +26,7 @@ export function weekOfDue(startDate, dueDate) {
   return w < 1 ? 1 : w > 13 ? null : w;
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1])) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const plan = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const r = cash13(plan);
   for (const x of r.rows) {

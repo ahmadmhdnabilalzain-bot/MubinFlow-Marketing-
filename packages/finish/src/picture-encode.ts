@@ -7,6 +7,7 @@ import { promisify } from "node:util";
 import type { DeliveryProfile } from "@payroll/marketing-delivery-profiles";
 import { SRGB_ICC_BASE64 } from "./picture-icc";
 import type { EncodingFacts } from "./picture-types";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const exec = promisify(execFile);
 const BIG = { maxBuffer: 1 << 28 };
@@ -52,8 +53,9 @@ export async function encodePicture(p: DeliveryProfile, from: string,
     const codec = e.format === "jpg" ? ["-c:v", "mjpeg", "-q:v", String(q),
       "-pix_fmt", e.chroma === "4:2:0" ? "yuvj420p" : "yuvj444p"]
       : ["-c:v", "png", "-pix_fmt", "rgb24"];
-    await exec("ffmpeg", ["-v", "error", "-y", "-i", from, "-vf",
-      scaleTo(w, h), "-frames:v", "1", ...codec, to], BIG);
+    const args = ["-v", "error", "-y", "-i", from, "-vf", scaleTo(w, h),
+      "-frames:v", "1", ...codec, to];
+    await exec("ffmpeg", args, { ...BIG, ...ffLimit("ffmpeg", args) });
     if (e.format === "jpg") fs.writeFileSync(to,
       withSrgb(fs.readFileSync(to)));
     if (!max || fs.statSync(to).size <= max || q >= 31 || e.format

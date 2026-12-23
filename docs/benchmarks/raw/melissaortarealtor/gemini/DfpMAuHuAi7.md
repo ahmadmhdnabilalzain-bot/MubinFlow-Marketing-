@@ -5,7 +5,7 @@ Model: gemini-4-hydrogen; status completed; id None
 Usage: 4375 in, 1140 out, 1004 thought tokens
 
 - summary: A 29-second vertical real estate reel in Spanish featuring realtor
-  Melissa Orta showcasing modern, newly built homes in Lehigh Acres with price
+  [Realtor] showcasing modern, newly built homes in Lehigh Acres with price
   overlays and a direct comment CTA.
 - format_and_length: 9:16 vertical, 29 seconds (00:00–00:29).
 - hook_first_2s: 00:00–00:02: Medium shot of a woman on a white sofa speaking
@@ -24,7 +24,7 @@ Usage: 4375 in, 1140 out, 1004 thought tokens
   natural wood tones, and moderate contrast.
 - texture: Sharp, clean digital real-footage look with minimal grain and no
   CGI or AI artifacts.
-- people_as_ai_characters: Melissa Orta (realtor): young woman, long dark
+- people_as_ai_characters: [Realtor] (realtor): young woman, long dark
   hair, black sleeveless dress/top, speaking Spanish. AI recreation would need
   to maintain her facial identity, natural hand gestures, lip-sync, and
   wardrobe continuity across three shots (00:00, 00:17, 00:22).
@@ -40,7 +40,7 @@ Usage: 4375 in, 1140 out, 1004 thought tokens
   grid (00:05–00:08), and dark vignette fade for the end card (00:26).
 - motion_graphics_and_onscreen_type: Bold white/black sans-serif Latin text
   with drop shadows; pop-in listing grid with white price tags ($260,000,
-  $275,000, $300,000) at 00:05–00:08; gold 'MO MELISSA ORTA' house-roof logo
+  $275,000, $300,000) at 00:05–00:08; gold 'MO [Realtor]' house-roof logo
   and white 'MARZUCCO REAL ESTATE' logo at 00:26–00:29.
 - captions_on_screen: Burned-in Spanish subtitles in bold white/black sans-
   serif, popping in word-by-word/phrase-by-phrase synced to speech
@@ -58,7 +58,7 @@ Usage: 4375 in, 1140 out, 1004 thought tokens
   y te envío todas las opciones disponibles,' followed by 00:26–00:29 brand
   logo end card.
 - real_filming_or_real_product_needed: Real on-location footage of the
-  specific Lehigh listings and the actual licensed realtor (Melissa Orta) for
+  specific Lehigh listings and the actual licensed realtor ([Realtor]) for
   authenticity and legal compliance.
 - why_it_works: Combines a strong local hook, concrete price anchors
   ($260k–$300k), fast-paced aspirational B-roll, and a low-friction comment

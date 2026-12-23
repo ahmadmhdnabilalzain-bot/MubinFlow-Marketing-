@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { keep, launch } from '../../lib/web-browser-keep.mjs';
 import { assemble } from '../../lib/web-assemble.mjs';
 import { serve } from
   '../../../packages/site-runtime/relay/node-server.mjs';
@@ -64,10 +65,10 @@ export async function prove(chromiumPath) {
     files: [] });
   ok('a page that leaves it off is refused in words', !off.ok
     && /off by default/.test(off.faults.join(' ')), off.faults?.[0] ?? '');
-  const s = await serve({ port: 0, site: dir });
+  const s = keep(await serve({ port: 0, site: dir }));
   const url = `http://127.0.0.1:${s.port}/`;
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
-  const browser = await req('playwright-core').chromium.launch({
+  const browser = await launch(req('playwright-core').chromium, {
     executablePath: chromiumPath });
   const open = async (o = {}, init = '') => {
     const ctx = await browser.newContext({ viewport: { width: 1280,

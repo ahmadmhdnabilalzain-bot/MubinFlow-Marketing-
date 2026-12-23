@@ -6,6 +6,7 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import type { MarketingSupportTopic } from "@payroll/contract";
 import { marketingFileSupport } from "@payroll/marketing/marketing";
 import { kit } from "../host";
+import { tries } from "../limit-store";
 import type { Seat } from "../seat";
 import { accountOf } from "./mine-api";
 import { moneyOf } from "./mine-money";
@@ -14,7 +15,9 @@ import { no, yes, type Result } from "./common";
 export const SUPPORT_TOPICS: readonly MarketingSupportTopic[] =
   ["complaint", "payment", "delivery", "account", "other"];
 export type SupportIn = { topic: string; email?: string | undefined;
-  order?: string | undefined; message: string; lang: "en" | "ar" };
+  order?: string | undefined; message: string; lang: "en" | "ar";
+  /** A visitor's network address; a signed-in person is themselves. */
+  visitor?: string | undefined };
 
 const operatorClient = () => process.env["MARKETING_OPERATOR_CLIENT"]
   ?? "operator-own";
@@ -51,8 +54,10 @@ export async function fileSupport(seat: Seat | null, client: string | null,
   const k = await kit();
   const r = await marketingFileSupport({ store: k.ports.store,
     now: () => new Date().toISOString(), fallbackClient: operatorClient(),
-    forwardTo: process.env["SUPPORT_FORWARD_TO"] },
+    forwardTo: process.env["SUPPORT_FORWARD_TO"],
+    limit: k.prod?.tries ?? { hit: tries } },
   { client: seat ? client : null, topic, email, order,
+    visitor: seat?.signer.userId ?? i.visitor ?? "local",
     message: i.message.trim(), lang: i.lang });
   return r.ok ? yes({ ref: r.entry.id }) : no(r.code, r.message);
 }

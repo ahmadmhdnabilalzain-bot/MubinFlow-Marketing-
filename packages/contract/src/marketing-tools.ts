@@ -15,7 +15,7 @@ import {
 import { MarketingId } from "./marketing-id";
 import { MARKETING_CLASS_PAYLOADS }
   from "./marketing-product-class-payloads";
-import { MarketingPayloadBody } from "./marketing-product-payload";
+import { MarketingRequestPayloadBody } from "./marketing-product-payload";
 import { marketingSchemaFor } from "./marketing-registry";
 import { MarketingStandingReleaseRecordId }
   from "./marketing-standing-release";
@@ -268,7 +268,7 @@ export const MarketingReleaseRequestInput = z.strictObject({
   action: MarketingActionClassId,
   summary: note,
   ref: MarketingRef.optional(),
-  payload: MarketingPayloadBody.optional(),
+  payload: MarketingRequestPayloadBody.optional(),
   post: MarketingId.optional(),
   standingRelease: MarketingStandingReleaseRecordId.optional(),
   amount: Money.optional(),

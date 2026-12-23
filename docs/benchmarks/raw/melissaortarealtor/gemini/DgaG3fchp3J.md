@@ -4,7 +4,7 @@ Piece: https://www.instagram.com/reel/DgaG3fchp3J/
 Model: gemini-4-hydrogen; status completed; id None
 Usage: 4697 in, 1165 out, 2065 thought tokens
 
-- summary: A 32-second vertical real estate update by Melissa Orta announcing
+- summary: A 32-second vertical real estate update by [Realtor] announcing
   Target's $9M land purchase and upcoming retail development in Lehigh Acres,
   Florida.
 - format_and_length: 9:16 vertical, 32 seconds (00:00-00:32).
@@ -23,7 +23,7 @@ Usage: 4697 in, 1165 out, 2065 thought tokens
   desaturated greens, and warm earth tones on dirt pads.
 - texture: Crisp digital smartphone/mirrorless and drone footage, minimal
   grain, real footage with overlaid 2D graphics.
-- people_as_ai_characters: One presenter (Melissa Orta), long dark hair, black
+- people_as_ai_characters: One presenter ([Realtor]), long dark hair, black
   sleeveless keyhole top, black wide-leg pants, black heels, speaking
   throughout. AI must hold consistent face, outfit, natural hand gestures,
   walking gait (00:10-00:13), and accurate lip-sync.
@@ -40,7 +40,7 @@ Usage: 4697 in, 1165 out, 2065 thought tokens
   (00:29-00:32).
 - motion_graphics_and_onscreen_type: Clean sans-serif Latin typography (black,
   white, red) popping in on beat; Target (00:00), Publix (00:19), Home Depot
-  (00:20), and gold/white 'MO Melissa Orta / Marzucco Real Estate' logos
+  (00:20), and gold/white 'MO [Realtor] / Marzucco Real Estate' logos
   (00:29-00:32).
 - captions_on_screen: Burned-in white sans-serif English subtitles centered in
   the lower third during drone shots (00:03-00:10, 00:13-00:21), switching to
@@ -54,7 +54,7 @@ Usage: 4697 in, 1165 out, 2065 thought tokens
   00:18, 00:22); voice mixed clearly above background music.
 - cuts_per_10_seconds: 2.2
 - ending_and_call_to_action: 00:28-00:32 presenter says 'Follow me to stay
-  updated' followed by a branded end-card for Melissa Orta and Marzucco Real
+  updated' followed by a branded end-card for [Realtor] and Marzucco Real
   Estate.
 - real_filming_or_real_product_needed: Actual aerial drone footage of the
   specific Lehigh Acres intersection and construction site, plus the real

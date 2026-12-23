@@ -43,3 +43,19 @@ test("an object request without a key says so", async () => {
     "https://f.test/o/a?exp=2000&sig=1"), { BUCKET: {} }, {}, NOW);
   assert.equal(res.status, 503);
 });
+
+// HTTP/2 has no transfer-encoding: an unsized stream shows as a body
+test("review-gateway: a body with no length is refused", async () => {
+  const e = env();
+  const res = await worker.fetch(new Request(await url("a.bin", "PUT"),
+    { method: "PUT", body: "abc" }), e, {}, NOW);
+  assert.equal(res.status, 411);
+  assert.deepEqual(e.put, []);
+});
+
+test("review-gateway: an empty PUT with no body still passes", async () => {
+  const e = env();
+  const res = await worker.fetch(new Request(await url("a.bin", "PUT"),
+    { method: "PUT" }), e, {}, NOW);
+  assert.equal(res.status, 200);
+});

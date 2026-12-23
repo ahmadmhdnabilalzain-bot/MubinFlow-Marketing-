@@ -23,6 +23,7 @@ function exec(cmd: string, args: string[]): Promise<void> {
     const p = spawn(cmd, args, { stdio: ["ignore", "ignore", "pipe"] });
     let err = "";
     p.stderr.on("data", (d) => (err += d));
+    p.on("error", reject);
     p.on("close", (c) => c === 0 ? resolve()
       : reject(new Error(`${cmd} exited ${c}: ${err.slice(-600)}`)));
   });

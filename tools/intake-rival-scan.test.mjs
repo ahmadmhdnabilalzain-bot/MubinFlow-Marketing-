@@ -1,10 +1,14 @@
 // LEDGER 4yj: the intake step runs the rival scan. The research port is
 // a stand-in: no network, no paid call.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { signedIntake } from './lib/intake-testkit.mjs';
 import { rivalsOf } from './lib/concept-rivals.mjs';
 import { intakeRivalStep, livePorts, scanAtIntake, scanQueries }
   from './lib/rival-scan.mjs';
@@ -74,9 +78,22 @@ test('4yj: without a key nothing is called and the step says so',
     assert.match(await scanAtIntake(orderIn().order, null, NOW), /NOT RUN/);
   });
 
+// the two commands are run for real, with no key, so nothing is called:
+// each must still say what became of its scan
 test('4yj: init and reintake both run the step', () => {
-  const src = fs.readFileSync(new URL('./visual-flow.mjs', import.meta.url),
-    'utf8');
-  const at = src.indexOf("cmd === 'init' || cmd === 'reintake'");
-  assert.ok(at > 0 && src.slice(at, at + 200).includes('intakeRivalStep('));
+  const tool = fileURLToPath(new URL('./visual-flow.mjs', import.meta.url));
+  const { MARKETING_CLAUDE_API_KEY: _key, ...env } = process.env;
+  env.MF_USAGE_SERVICE ??= 'website';
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scan-cli-'));
+  const signed = path.join(dir, 'signed.json');
+  fs.writeFileSync(signed, JSON.stringify(signedIntake()));
+  const order = path.join(dir, 'order.json');
+  for (const args of [['init', order, '--intake', signed, '--client',
+    'demo-bakery', '--order-id', 'o-1'],
+  ['reintake', order, '--intake', signed]]) {
+    const r = spawnSync(process.execPath, [tool, ...args],
+      { encoding: 'utf8', env });
+    assert.equal(r.status, 0, `${args[0]}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stdout, /rival scan NOT RUN/, `${args[0]} ran no scan`);
+  }
 });

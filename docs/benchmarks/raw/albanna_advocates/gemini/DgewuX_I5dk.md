@@ -43,7 +43,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible (static image)
 
-**ending_and_call_to_action**: Bottom bar with phone '+971 54 445 2993' and
+**ending_and_call_to_action**: Bottom bar with phone '[phone]' and
   website 'www.albannaadvocates.com'.
 
 **what_it_does**: Promotes legal services for Worldwide Freezing Orders (WFO) in

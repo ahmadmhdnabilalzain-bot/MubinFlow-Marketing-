@@ -42,8 +42,10 @@ test('the expected cost of a call is at the 5.6 list prices', () => {
   const text = 'a'.repeat(52_000);
   const tokens = estimateSeatTokens(text, '');
   const pre = Math.ceil(text.length / 2.6);
-  for (const alias of ['sonnet', 'opus']) {
-    const at = (k) => rows[`anthropic/claude-${alias}-5-6:${k}`].micros;
+  // Haiku has no 5.6: its seat is the 5.5 one
+  for (const [alias, v] of [['sonnet', '5-6'], ['opus', '5-6'],
+    ['haiku', '5-5']]) {
+    const at = (k) => rows[`anthropic/claude-${alias}-${v}:${k}`].micros;
     const want = (rate) => ((tokens - pre) * at('cache-write-1h')
       + pre * rate + EXPECTED_OUT_TOKENS * at('out')) / 1e6;
     const got = (warm) => estimateSeatUsd(alias, text, '', 0,

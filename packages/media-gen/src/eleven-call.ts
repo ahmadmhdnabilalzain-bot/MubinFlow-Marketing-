@@ -10,7 +10,7 @@ import {
   errorWords, keyRefused, providerWords, unknownCharge,
 } from "./answer";
 import { ELEVEN_BASE } from "./eleven-common";
-import type { CallContext, Failure, HttpResponse } from "./types";
+import type { CallContext, Failure, HttpResponse, Meter } from "./types";
 
 export type Answer = { ok: true; res: HttpResponse };
 export type Part = { name: string; value: string }
@@ -38,7 +38,7 @@ export function multipart(parts: Part[]):
 }
 
 export type Send = { method: "GET" | "POST"; path: string;
-  json?: object; form?: Part[] };
+  json?: object; form?: Part[]; meter?: Meter };
 
 /** Sends one call; the answer is any 2xx, else a refusal as data. */
 export async function elevenSend(c: CallContext, s: Send):
@@ -56,6 +56,7 @@ Promise<Answer | Failure> {
   let res: HttpResponse;
   try {
     res = await c.http({ method: s.method, headers, ...req,
+      ...(s.meter ? { meter: s.meter } : {}),
       url: `${ELEVEN_BASE}${s.path}` });
   } catch {
     return unknownCharge("elevenlabs: the call went out and no answer "

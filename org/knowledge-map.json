@@ -3720,6 +3720,14 @@
    "why": "a verdict, baseline or gap list that may only shrink"
   },
   {
+   "match": "org/library-parity.json",
+   "why": "a verdict, baseline or gap list that may only shrink"
+  },
+  {
+   "match": "org/app-visuals.json",
+   "why": "a verdict, baseline or gap list that may only shrink"
+  },
+  {
    "match": "org/cursor-next.json",
    "why": "a verdict, baseline or gap list that may only shrink"
   },

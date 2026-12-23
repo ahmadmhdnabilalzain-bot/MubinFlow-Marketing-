@@ -37,6 +37,9 @@ export const SERVICE_FROM_CALLER = {
   "tools/lib/motion-voice.mjs": "usage comes from motion-notes",
   "tools/lib/motion-gemini.mjs": "usage comes from motion-notes",
   "tools/lib/preview-preflight.mjs": "a free check, no model call",
+  // loads the gateway and passes the caller's context on; every caller
+  // of it is scanned by the same rule
+  "apps/web/src/server/usage-context.ts": "passes the caller's context",
 };
 
 /** SDK files whose callers wrap them (and where). */

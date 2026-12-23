@@ -49,7 +49,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **ending_and_call_to_action**: "GET LEGAL SUPPORT FROM EXPERIENCED LAWYERS" with
   phone, website, and Dubai location.
 
-**what_it_does**: Promotes legal services by Ibrahim Al Banna Advocates for
+**what_it_does**: Promotes legal services by [Lawyer B] Advocates for
   business partners facing withheld profits.
 
 **real_product_or_venue_needed**: No physical product; a Dubai office backdrop

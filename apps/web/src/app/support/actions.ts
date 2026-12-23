@@ -29,7 +29,7 @@ export async function sendSupport(_: Sent, f: FormData): Promise<Sent> {
   const r = values.message === ""
     ? { ok: false as const, code: "bad-input" }
     : await fileSupport(seat?.client ? seat : null, seat?.client ?? null,
-      { ...values, lang });
+      { ...values, lang, visitor: ip });
   if (r.ok) redirect("/support?r=ok");
   return { error: r.code, values };
 }

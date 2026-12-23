@@ -109,6 +109,8 @@ export const RULES = [
   M('tools/live/web-b-reach/prove.mjs',
     'an Arabic phrase the proof reads on a page; never shown'),
   I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),
+  M('tools/lib/change-list.mjs',
+    'the Arabic joined particles a name may carry in text; never shown'),
   M(['tools/own-demo-story.mjs', 'tools/lib/demo-capture.mjs'],
     'words the story capture looks for on the product demo; never shown'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),

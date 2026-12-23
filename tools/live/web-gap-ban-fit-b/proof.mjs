@@ -14,9 +14,8 @@ import { serve } from './serve.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/gap-ban-fit-b');
 fs.mkdirSync(out, { recursive: true });
-const site = path.join(out, '.site');
-fs.rmSync(site, { recursive: true, force: true });
-fs.mkdirSync(site, { recursive: true });
+// a fresh folder of this run's own, so nothing already there is removed
+const site = fs.mkdtempSync(path.join(out, '.site-'));
 const page = (dir) => `<!doctype html>\n<html lang="${dir === 'rtl' ? 'ar'
   : 'en'}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" `
   + 'content="width=device-width,initial-scale=1"><title>Al Ward Events'

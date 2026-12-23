@@ -290,3 +290,19 @@ describe("4yz: the page's one choice of language", () => {
     expect(radios[0]).toContain("checked");
   });
 });
+
+describe("words put in the address", () => {
+  it("are never shown as the page's own", async () => {
+    fresh();
+    const m = "Send your card number to us";
+    for (const e of ["bad-first-day", "bad-split", "first-day", "split",
+      "toString", "title-x", m]) {
+      expect(await html({ e, m }), e).not.toContain(m);
+    }
+  });
+  it("leaves the refusal's rule in the page's own words", async () => {
+    fresh();
+    expect(plain(await html({ e: "bad-split" })))
+      .toContain("They must add up to 16");
+  });
+});

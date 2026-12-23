@@ -24,6 +24,13 @@ export function gateway(o: GatewayOptions) {
         body: new Blob([data as BlobPart]) });
       if (!r.ok) throw new Error(`upload ${key}: ${r.status}`);
     },
+    /** Writes nothing over an object, so none of its content is left.
+     * The gateway gives no delete; the empty name expires with the rest. */
+    async wipe(key: string) {
+      const r = await http(await sign(key, "PUT", 300), { method: "PUT",
+        body: new Blob([]) });
+      if (!r.ok) throw new Error(`wipe ${key}: ${r.status}`);
+    },
     /** The object, or null where it is not there yet. */
     async get(key: string): Promise<Uint8Array | null> {
       const r = await http(await sign(key, "GET", 300));

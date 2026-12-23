@@ -2,7 +2,7 @@
 // the site QA gate now refuses. The pure rules run on plain data; the
 // browser ones open small pages in Chromium (skipped, and said so, when
 // there is none). Each test fails on the code before the fix.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

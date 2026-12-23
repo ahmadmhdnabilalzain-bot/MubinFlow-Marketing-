@@ -9,7 +9,7 @@ $ curl -X POST http://localhost:3951/marketing/api/v1/auth/code -H content-type:
 (scripted provider: the code is in the answer above: 963070)
 
 $ curl -X POST http://localhost:3951/marketing/api/v1/auth/token -H content-type: application/json -d {"email":"owner@kestrel.example","code":"963070","device":"live-run"}
-{"tokenType":"Bearer","accessToken":"mfa_Was1d830Woxmcn1QdJuN6g0SCQvYnH8Ganh4VdHHki0","expiresIn":900,"refreshToken":"mfr_Ea7lfXYcA58-2J2H2YGL3-pF10yvzFVF-XZkMBJwZk0","refreshExpiresIn":2592000,"device":"dev_ea01ec4254ca"}
+{"tokenType":"Bearer","accessToken":"[token]","expiresIn":900,"refreshToken":"[token]","refreshExpiresIn":2592000,"device":"dev_ea01ec4254ca"}
 [HTTP 200]
 
 $ curl -H 'authorization: Bearer <access>' http://localhost:3951/marketing/api/v1/me
@@ -56,30 +56,30 @@ $ curl -H 'authorization: Bearer <access>' http://localhost:3951/marketing/api/v
 {"error":{"code":"not-found","message":"no such order"}}
 [HTTP 404]
 
-$ curl -X POST http://localhost:3951/marketing/api/v1/questions/answers -H authorization: Bearer mfa_Was1d830Woxmcn1QdJuN6g0SCQvYnH8Ganh4VdHHki0 -H content-type: application/json -d {"answers":{"who.for":"Families in Dubai"}}
+$ curl -X POST http://localhost:3951/marketing/api/v1/questions/answers -H authorization: Bearer [token] -H content-type: application/json -d {"answers":{"who.for":"Families in Dubai"}}
 {"ok":true}
 [HTTP 200]
 
-$ curl -X POST http://localhost:3951/marketing/api/v1/messages -H authorization: Bearer mfa_Was1d830Woxmcn1QdJuN6g0SCQvYnH8Ganh4VdHHki0 -H content-type: application/json -d {"text":"Hello"}
+$ curl -X POST http://localhost:3951/marketing/api/v1/messages -H authorization: Bearer [token] -H content-type: application/json -d {"text":"Hello"}
 {"error":{"code":"no-chat","message":"no chat is open"}}
 [HTTP 409]
 
-$ curl -X POST http://localhost:3951/marketing/api/v1/brief/confirm -H authorization: Bearer mfa_Was1d830Woxmcn1QdJuN6g0SCQvYnH8Ganh4VdHHki0 -H content-type: application/json -d {"text":"yes"}
+$ curl -X POST http://localhost:3951/marketing/api/v1/brief/confirm -H authorization: Bearer [token] -H content-type: application/json -d {"text":"yes"}
 {"error":{"code":"no-chat","message":"no chat"}}
 [HTTP 409]
 
 --- refresh, and the old refresh token replayed ---
 
-$ curl -X POST http://localhost:3951/marketing/api/v1/auth/refresh -H content-type: application/json -d {"refreshToken":"mfr_Ea7lfXYcA58-2J2H2YGL3-pF10yvzFVF-XZkMBJwZk0"}
-{"tokenType":"Bearer","accessToken":"mfa_Hb8UbpcRtGS60H6WKrkTFl4uzSPY68Z0vAzYKwW84FQ","expiresIn":900,"refreshToken":"mfr_HcypBzpEhkribRk9DE5n_dhxo-AwZHZOhbTEfBAuMKw","refreshExpiresIn":2592000,"device":"dev_ea01ec4254ca"}
+$ curl -X POST http://localhost:3951/marketing/api/v1/auth/refresh -H content-type: application/json -d {"refreshToken":"[token]"}
+{"tokenType":"Bearer","accessToken":"[token]","expiresIn":900,"refreshToken":"[token]","refreshExpiresIn":2592000,"device":"dev_ea01ec4254ca"}
 [HTTP 200]
 
-$ curl -X POST http://localhost:3951/marketing/api/v1/auth/refresh -H content-type: application/json -d {"refreshToken":"mfr_Ea7lfXYcA58-2J2H2YGL3-pF10yvzFVF-XZkMBJwZk0"}
+$ curl -X POST http://localhost:3951/marketing/api/v1/auth/refresh -H content-type: application/json -d {"refreshToken":"[token]"}
 {"error":{"code":"unauthenticated","message":"sign in again"}}
 [HTTP 401]
 --- the replay ended the device: the newer access token is refused ---
 
-$ curl http://localhost:3951/marketing/api/v1/me -H authorization: Bearer mfa_Hb8UbpcRtGS60H6WKrkTFl4uzSPY68Z0vAzYKwW84FQ
+$ curl http://localhost:3951/marketing/api/v1/me -H authorization: Bearer [token]
 {"error":{"code":"unauthenticated","message":"sign in first"}}
 [HTTP 401]
 --- a phone number is not a way in ---

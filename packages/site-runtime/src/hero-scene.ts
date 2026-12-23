@@ -1,5 +1,6 @@
 // The three.js part of the hero. It is imported only when the scene
 // tier is chosen and the hero is near the viewport.
+import { disposeTree } from "./scenes/dispose";
 import type { Env } from "./capabilities";
 import { pixelRatioCap } from "./capabilities";
 
@@ -80,13 +81,9 @@ function loop(renderer: import("three").WebGLRenderer,
       pause();
       ro.disconnect();
       loaded.dispose();
-      scene.traverse((o) => {
-        const m = o as import("three").Mesh;
-        m.geometry?.dispose();
-        const mat = m.material as import("three").Material | undefined;
-        mat?.dispose();
-      });
+      disposeTree(scene);
       renderer.dispose();
+      renderer.forceContextLoss?.();
     },
   };
 }
