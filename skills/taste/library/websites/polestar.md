@@ -16,7 +16,9 @@
   183 s), -212555 desktop (360 viewer, 94 s), -212851 phone menu (40 s);
   second return visit: -215901 desktop (contest years, 368 s), -220646
   desktop (Formula 2030, 245 s), -221117 desktop (concept cars and their
-  articles, 162 s), -221422 phone (winners and Formula 2030, 162 s)
+  articles, 162 s), -221422 phone (winners and Formula 2030, 162 s);
+  last visit: -224647 (Polestar 0 rows, 37 s), -224836 ("By Design" film,
+  178 s), -225223 (design entry pages, 207 s), all desktop
 - Sector: automotive and mobility
 
 ## 1. Page list
@@ -29,6 +31,7 @@ they come first here; the sales site is second.
 | Design contest | 2024 podium, a film, how to enter the community, |
 | | past contests (2022-23, 2021, 2020) as "+" rows |
 | Contest year (4) | that year's brief, prize, film, winners, finalists |
+| Design entry | one design: sentence, slideshow, its story |
 | Concept cars | three concept cars as full-width stills, two articles |
 | Formula 2030 | the one concept with its own page, about 21000 px |
 | News article | "The importance of concept cars", 2024.09.30 |
@@ -80,6 +83,14 @@ renders, a mention, thirteen finalist cards three across (one link is
 misspelled), contact box, footer. Each card is picture, role, name, one
 line, a link; nothing animates in.
 
+**A design's own page** (a 2024 runner-up, a 2024 finalist, a 2020
+winner). Breadcrumb; role in sand over the design's name at left, one large
+sentence at right; a wide slideshow with round arrows and dots; "About the
+design" as label and paragraphs, on the 2020 page running on into questions
+and answers; then the grey footer. The 2020 page also ends on a grey block,
+"Back to overview" and two other entries with "Read more". Its opening
+sentence calls the professional winner a "finalist".
+
 **Concept cars.** Heading row "Concept cars" with one sentence at right,
 then three blocks, each a still about nine tenths of the view, name and two
 lines at left, car at right. Only Formula 2030 has a "Discover" button;
@@ -102,6 +113,11 @@ into a speed card (about 0.8 s) and counts up; four looping detail films;
 black back to white; a side view labelled "Seamless tonality"; three seat
 crops over three material columns; a "By Design" film; "The sketches" as
 three slideshows (5, 3 and 6 slides); three "Read more" cards; footer.
+
+**Polestar 0 rows.** Three "+" rows (research, applied sciences, product
+development): the pointer darkens the row's rule; a click turns "+" to "-"
+and fades the text in while the rows below slide down, about 0.3 s. All
+three stay open together; closing runs the same way back.
 
 **The two articles.** "Importance of concept cars": a narrow centre column,
 a large pencil side sketch, render pairs, a slideshow counted "01/02", a
@@ -167,6 +183,16 @@ body from the side on black ("increased strength and stiffness"); two
 small still lifes (tail light line, seat back); the car in profile as a
 near-silhouette on pale grey; "From Concept to Car", which names the
 Precept concept.
+
+**Formula 2030 "By Design" film** (2:26, pressed): macro details and
+silhouettes, clay model and studio, designers speaking, blue pencil
+sketches, a pen-plotter title card (about 22 s in), VR and wireframes,
+black-and-white racing archive, a covered car unveiled (about 1:52), line
+drawings layering up to white, lamps lighting (rear bar drawn left to right
+about 2:21, then a front lamp), the star badge. Hard cuts, about 1 to 2 s a
+shot. Thin white one-line subtitles; over pale shots they nearly vanish,
+once a name card and once a hand-lettered note sit on top of them, and one
+has a typo.
 
 Film runs on its own clock; no film follows the scroll. At reading pace
 a model page took about 40 s.
@@ -244,8 +270,12 @@ Safety, Tech specs; an underline on the open one) with "Test drive" and
 ## 10. Page changes
 
 Plain loads: white or grey placeholder blocks for 0.5 to 3 s, then the
-page. No transition. The not-found page is white for about 0.3 s, then
-a silver car over a huge grey "404" and a black "Return Home".
+page. No transition. A design entry shows its words first (about 0.2 s of
+white), a grey box with arrows, then the picture, about 0.7 to 2 s after
+the press. "Back" returns to the list at the same scroll place at once.
+
+The not-found page is white for about 0.3 s, then a silver car over a
+huge grey "404" and a black "Return Home".
 
 ## 11. Buttons, links, cursor
 
@@ -263,6 +293,7 @@ a silver car over a huge grey "404" and a black "Return Home".
 | Text link, "Read more" | black, arrow | greys | about 0.1 s |
 | Slideshow arrow | thin arrow | goes faint | at once |
 | Slideshow arrow or dot | | new slide pushes the old out | 0.4 to 0.5 s |
+| Design entry arrow | white disc | next picture covers from the right | 0.4 s |
 | Film play mark | white disc | dim layer lifts as it appears | 0.2 to 0.3 s |
 | Film pressed | | black, then control bar and film | 0.5 to 3 s |
 | Pause | ring that fills | hand | stops film |
@@ -287,10 +318,15 @@ through the sketch slideshows. Nothing else there responds to play.
 Concept cars are stills. The 2020 contest film, pressed, plays in place
 with a control bar (03:20): line drawings, a modelling screen wiping in,
 a turning render, an interview whose name caption draws a short rule and
-then fades in line by line. The Formula 2030 film, pressed, opens on black
-for about 3 s, then an overhead car on grey sand with doors opening, a
-desert side view, a slow push on a seat, a whip pan, lamps that draw
-themselves, a screen booting from a line to read-outs.
+then fades in line by line.
+
+The "By Design" film, pressed, takes its poster's place in about 0.5 s
+with the browser's control bar, which fades after about 2 s of a still
+pointer, and ends on its poster with a replay mark. The Formula 2030 top
+film, pressed, opens on black for about 3 s, then an overhead car on
+grey sand with doors opening, a desert side view, a slow push on a seat,
+a whip pan, lamps that draw themselves, a screen booting from a line to
+read-outs.
 
 The Polestar 3 page loops wheel, sunset and
 road films with a pause ring; its roof view is scrubbed by scroll, leader
@@ -305,8 +341,10 @@ an overhead car park in hard sun.
 ## 14. Sound
 
 Silent until a film is pressed: on the contest recording only the 2020
-film sounds, on the Formula 2030 recording only its pressed film. The
-concept cars, article and phone recordings are silent. No sound switch.
+film sounds, on the Formula 2030 recordings only the pressed films (the
+"By Design" one carries sound from start to end). The
+concept cars, article, design entry, Polestar 0 rows and phone recordings
+are silent. No sound switch.
 
 ## 15. Words
 
@@ -408,6 +446,9 @@ recording, at one picture a second or finer:
 - -220646 Formula 2030: 50 of 50 sheets
 - -221117 concept cars and articles: 34 of 34 sheets
 - -221422 phone, winners and Formula 2030: 25 of 25 sheets
+- -224647 Polestar 0 rows: 12 of 12 sheets
+- -224836 "By Design" film: 71 of 71 sheets
+- -225223 design entry pages: 29 of 29 sheets
 
 Corrected: the hero loop's shot lengths; the menu timings; the About,
 charging, legal and not-found pages; the phone and tablet, which were
@@ -416,19 +457,19 @@ return visit: the design contest and concept cars, the 360 viewer, the
 phone menu, frames a second. The later desktop walk was filmed with the
 consent dialog open until 188 s. The second return visit added the four
 contest year pages, Formula 2030 on desktop and phone, and both articles,
-and corrected the past-contest row (a minus when open, not an "x").
+and corrected the past-contest row (a minus when open, not an "x"). The
+last visit added the Polestar 0 rows, the "By Design" film to its end and
+three design entry pages.
 
 ## Where this stands
 
-The return visit is done. `studied` stays null for the lead to set.
+The visits are done. `studied` stays null for the lead to set.
 
 Unseen:
 
 - Precept and Roadster pages: the concept cars page links to none.
-- The designs' own pages behind each finalist card's link: outside the
-  visit's list.
+- The other design entry pages: three were opened.
 - Sound by ear: it was judged from the drawn sound picture only.
-- The "+" rows on the Polestar 0 page and the "By Design" film: left shut.
 - Sending any form (test drive, order, subscribe): nothing was sent.
 - Polestar 1 and 2, pre-owned, ownership and careers pages: listed in the
   footer and menu, outside the owner's subject.
