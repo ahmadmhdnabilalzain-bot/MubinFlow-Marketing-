@@ -376,3 +376,41 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-21
 - tier: S
 - supports: cloth moves by weight, gravity and pinned points
+
+## S21110
+- title: How to make AI video look real in 2026
+- publisher: Higgsfield
+- url: https://higgsfield.ai/blog/ai-video-look-real-2026
+- published: 2026
+- retrieved: 2026-12-23
+- tier: X
+- supports: named light source, a camera that is not too steady; a claim
+
+## S21111
+- title: Muse Video 2.0 guide
+- publisher: Higgsfield
+- url: https://higgsfield.ai/guides/muse-video-2
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: character sheets per role as references; a claim
+
+## S21112
+- title: AI for one-person short film production
+- publisher: MindStudio
+- url: https://mindstudio.ai/blog/ai-one-person-short-film-production-workflow
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: storyboard as a guide, location references, specific acting,
+  fast cuts and one grade; a claim
+
+## S21113
+- title: AI filmmaking: from storyboard to multi-shot video
+- publisher: WaveSpeed
+- url: https://wavespeed.ai/blog/ai-workflows/ai-filmmaking/
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: story in one line before the shots, one camera move a shot,
+  sounds named per shot; a claim

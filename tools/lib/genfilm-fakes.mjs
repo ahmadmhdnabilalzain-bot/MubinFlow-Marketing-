@@ -14,6 +14,9 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
   };
   const png = (n) => Buffer.concat([standInPng(), Buffer.from([n])]);
   return { log,
+    // these tests are about the flow after the gate; the gate's own
+    // tests use the real check (social-genfilm-prepared.test.mjs)
+    prepared: () => [],
     // the order's cap and what it has spent (not a logged call)
     budget: async () => ({ capUsd: cap, spentUsd: spent,
       dubMicros: () => 1_400_000 }),

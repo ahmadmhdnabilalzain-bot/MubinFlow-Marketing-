@@ -72,7 +72,8 @@ export function vettingDoors(k) {
     let w = w0;
     for (let tries = 0; ; tries++) {
       const film = await filmOf(c, o, id, w, plate);
-      if (!film?.error || tries === 2) return { w, film };
+      // an unprepared film is not the writer's render fault: no repair
+      if (!film?.error || film.unprepared || tries === 2) return { w, film };
       const next = await mend(c, o, w, film);
       if (!sameScript(w0, next)) return { w, changed: true,
         film: { error: 'the render needs a change to the approved script: '

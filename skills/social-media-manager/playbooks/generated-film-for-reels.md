@@ -11,7 +11,22 @@ reel. Do not answer it with a text `motion`: a text component cannot make a
 person speak. Use `motion` only when the reel is words or figures on the
 picture.
 
-`film` = { speaker?, shots, dub? }.
+`film` = { speaker?, shots, dub?, prepared }.
+
+`prepared` is the film's prepared list and every film carries it (the
+method is in `media-generation`, `film-method.md`). Settle the story
+before the shots. Write the parts that are words:
+
+- `story`: scenes, each { line, place }.
+- `look`: { light, colour, lens, texture }, light from named sources.
+- `storyboard`: a frame per beat, { beat, who, size, camera }.
+- `clothes`: each { who, wear }, set against the room.
+- `shotList`: one { shot: "s1", action, camera } for each shot.
+- `places`, `props`, `cast`: name each; their pictures and the `testTake`
+  are files made later. A film with no people writes { "none": "why" } for
+  `cast` and `clothes`, one with no product for `props`.
+
+No paid call is made until every part is on file: never invent a file name.
 
 - `shots`: one to twelve shots, each { scene, seconds, line? }. A scene is a
   place, a subject and the light, in English words, with no text on screen.

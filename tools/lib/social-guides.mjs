@@ -11,6 +11,8 @@ const FILM_GUIDE = new URL('../../skills/social-media-manager/playbooks/'
 const FILM = 'For the `film` piece: kind "reel" with `film`, no `motion`. '
   + 'Build it on one idea with a beginning, a turn and an end: the first '
   + 'shot earns the next, the brand name arrives where the idea pays off. '
+  + 'Every film carries `prepared`, the list in the guide: settle the '
+  + 'story first and write the parts that are words. '
   + 'Follow the guide below exactly. Its example shows the shape of the '
   + 'answer only: its trade, lines and pictures are not this client\'s.';
 

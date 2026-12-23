@@ -21,6 +21,7 @@ import { bedOf, beatCut, beatRecord, captioned }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
+import { preparedGate } from './social-genfilm-prepared.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -34,12 +35,17 @@ import { promptTrace } from './plan-prompt.mjs';
 export async function makeGenFilm({ w, plate, id, dir, d: doors, files }) {
   // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);
-  if (isRestyle(w.film)) return restyleFilm({ film: w.film, files, plate,
-    id, dir, d });
+  if (isRestyle(w.film)) {
+    const r = await restyleFilm({ film: w.film, files, plate, id, dir, d });
+    return r.error ? r : { ...r, prepared: 'not asked: a restyle of the '
+      + 'client\'s own clip' };
+  }
   const ex = await expandFilm(w.film);
   if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
-    fs.mkdirSync(dir, { recursive: true });
+    const held = preparedGate({ film: ex.film, id, dir, check: d.prepared,
+      shots: planShots(ex.film).shots.map((s) => s.id) });
+    if (held) return held;
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d });
   } catch (e) {
     return { error: String(e?.message ?? e) };

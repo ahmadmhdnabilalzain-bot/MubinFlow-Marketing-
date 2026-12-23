@@ -87,7 +87,8 @@ All reported [S17837]: write how a real phone would film the moment;
 let the camera arrive a beat late; let a crowd react at slightly
 different moments; keep the product in use, not held up to the lens;
 let room noise sit over the speech and keep lines short; leave nothing
-to read. Start from a checked still as the first frame, and look at two
+to read. A made first frame is one way; try references only first, since
+a weak first frame spreads its faults. Look at two
 frames a second for hands, faces and product before keeping a take.
 For client work add: no one claims a result or says they used the
 product (compliance pack).
