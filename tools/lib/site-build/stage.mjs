@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { nameLines } from './names.mjs';
 import { screenIn, source } from './pages/panel.mjs';
 import { esc, tagOf } from './html.mjs';
+import { wideOf } from './face-width.mjs';
 
 /** The first screen's one script: a mouse moves the stacks' depth. */
 export const stageScript = fs.readFileSync(new URL('./stage-motion.js',
@@ -104,10 +105,15 @@ function fronts({ first, screens }) {
 }
 
 /** The headline's length and longest word, which its size and column
- * follow, and the shapes of the screens in front. */
-const measureOf = (text, p) => [`--chars:${text.length}`, `--word:${
-  Math.max(...text.split(/\s+/).map((w) => w.length))}`,
-...fronts(p)].join(';');
+ * follow, with how wide its face runs and the shapes of the screens in
+ * front. */
+function measureOf(text, p) {
+  const wide = wideOf(p.lang, p.direction, p.face);
+  return [`--chars:${text.length}`, `--word:${
+    Math.max(...text.split(/\s+/).map((w) => w.length))}`,
+  ...(wide > 1 ? [`--wide:${wide.toFixed(3)}`] : []),
+  ...fronts(p)].join(';');
+}
 
 /** The first screen: words between the two groups. `p`: { lang, first,
  * screens, links: [href] }. */

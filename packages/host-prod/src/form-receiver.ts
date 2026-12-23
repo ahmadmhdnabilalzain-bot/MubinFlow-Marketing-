@@ -12,23 +12,17 @@ import {
   type SiteFile,
 } from "@payroll/marketing-site-deploy";
 import {
-  createFormHandler, notice, type InboxPort, type Lang,
+  createFormHandler, FormSpec, notice, type InboxPort, type Lang,
 } from "@payroll/marketing-site-forms";
-import type { SqlRunner } from "@payroll/marketing-host-pg";
-import { digestForms, forgetCounts, keep } from "./form-overflow";
-import {
-  dropEnquiry, endedEnquiries, queueTeamAlert, retryEnquiry,
-} from "./runner-outbox";
+import { callerOf, limited } from "./form-limits";
+import { addressOf, keep, type Keeping } from "./form-overflow";
 import { mailTransportOf } from "./mail-transport";
 
 type Env = Record<string, string | undefined>;
-export type Receiving = { db: SqlRunner;
-  time: { iso(): string; ms(): number };
+export type Receiving = Keeping & {
   config: { app?: { origin: string } | undefined } };
 
 const AREA = "form-site";
-const PER_MINUTE = 5;
-const seen = new Map<string, number[]>();
 
 /** The application's public address, with its base path. */
 export function receiverBase(h: Receiving, env: Env = process.env):
@@ -71,9 +65,16 @@ export async function receiveSite(h: Receiving, i: { client: string;
   if (!email) return { ok: false, message: "the site has a form and "
     + "no e-mail address of the client is on file" };
   const site = i.job.toLowerCase();
-  for (const id of ids) {
-    const spec = { ...specOf(i.orderDir, i.client, id),
-      destination: "inbox", inbox: { to: email } };
+  const specs = ids.map((id) => [id, { ...specOf(i.orderDir, i.client, id),
+    destination: "inbox", inbox: { to: email } }] as const);
+  const bad = specs.flatMap(([id, spec]) => {
+    const r = FormSpec.safeParse(spec);
+    return r.success ? [] : [`${id} (${r.error.issues
+      .map((x) => x.path.join(".")).join(", ")})`];
+  });
+  if (bad.length) return { ok: false, message: "the site's form settings "
+    + `cannot be used: ${bad.join("; ")}` };
+  for (const [id, spec] of specs) {
     await h.db.query("insert into host_kv values ($1, $2, $3, $4) on "
       + "conflict (area, key) do update set value = excluded.value, "
       + "updated_at = excluded.updated_at",
@@ -83,37 +84,22 @@ export async function receiveSite(h: Receiving, i: { client: string;
 }
 
 /** The door: kept in the database before the visitor is told "sent". */
-const outboxDoor = (h: Receiving, site: string): InboxPort => ({
+const outboxDoor = (h: Receiving, site: string,
+  source: string): InboxPort => ({
   async deliver(_cap, client, note) {
     try {
-      const kept = await keep(h, site, note.idempotencyKey, { client,
+      const kept = await keep(h, site, note.idempotencyKey, source, {
+        client,
         to: note.to, subject: note.subject, reason: "enquiry",
         en: note.text.replace(/\n+Stop these notices: \{unsubscribe\}$/,
           "") });
       return kept ? { ok: true, ref: note.idempotencyKey } : { ok: false,
-        code: "rate-limited", message: "the site is over its ceiling" };
+        code: "day-full", message: "no more today" };
     } catch {
       console.error("an enquiry could not be stored");
       return { ok: false, code: "platform-error", message: "not stored" };
     }
   } });
-
-/** The caller's address as our own proxy saw it: the entry it added, at
- * the right (MARKETING_TRUSTED_HOPS names more proxies, as for the app).
- * What the sender wrote stands to the left and is never read. */
-function callerOf(req: Request, env: Env): string {
-  const hops = Math.max(1, Number(env.MARKETING_TRUSTED_HOPS) || 1);
-  const parts = (req.headers.get("x-forwarded-for") ?? "").split(",")
-    .map((p) => p.trim()).filter(Boolean);
-  return parts[Math.max(0, parts.length - hops)] ?? "local";
-}
-
-function limited(who: string, now: number): boolean {
-  if (seen.size > 5000) seen.clear();
-  const recent = (seen.get(who) ?? []).filter((t) => now - t < 60_000);
-  seen.set(who, [...recent, now]);
-  return recent.length >= PER_MINUTE;
-}
 
 const HEAD = { "access-control-allow-origin": "*",
   "cache-control": "no-store" };
@@ -154,28 +140,32 @@ function timed(post: Record<string, string>, now: number) {
     : { ...post, filledMs: String(Math.max(0, now - opened)) }, now);
 }
 
-/** Over a ceiling: said, never dropped without a word. */
-const later = (req: Request, lang: Lang) => reply(req, lang, 429,
-  { ok: false, code: "rate-limited", notice: notice("held", lang) });
+/** Over a limit: said, never dropped without a word, and truly. */
+const later = (req: Request, lang: Lang, full = false) =>
+  reply(req, lang, 429, { ok: false,
+    code: full ? "day-full" : "rate-limited",
+    notice: notice(full ? "full" : "held", lang) });
+
+type Spec = { client: string; inbox: { to: string } };
 
 async function take(h: Receiving, req: Request, site: string, id: string,
-  spec: object, env: Env): Promise<Response> {
+  spec: Spec, env: Env): Promise<Response> {
   const sent = split(await readPost(req));
   if (!sent) return reply(req, "en", 422, { ok: false });
   const post = completed(req, id, sent.rest);
   const lang: Lang = post["lang"] === "ar" ? "ar" : "en";
-  if (limited(`${site} ${callerOf(req, env)}`, h.time.ms())) {
-    return later(req, lang);
-  }
+  const source = callerOf(req, env);
+  if (limited(`${site} ${source}`, h.time.ms())) return later(req, lang);
   const minted = marketingMintCapabilities({}, []);
-  const handler = createFormHandler(spec, {
+  const to = await addressOf(h, spec.client, spec.inbox.to);
+  const handler = createFormHandler({ ...spec, inbox: { to } }, {
     cap: minted.ok ? minted.capabilities.worker : undefined,
     clock: { now: async () => ({ ok: true, instant: h.time.iso() }) } as
       never,
-    inbox: outboxDoor(h, site) });
+    inbox: outboxDoor(h, site, source) });
   const answer = await handler.submit(timed(post, h.time.ms()));
   if (!answer.ok && answer.hold?.failed
-    .some((f) => f.reason === "rate-limited")) return later(req, lang);
+    .some((f) => f.reason === "day-full")) return later(req, lang, true);
   return reply(req, lang, answer.ok ? 200 : 422, answer);
 }
 
@@ -187,7 +177,9 @@ export async function formRequest(h: Receiving, req: Request,
       + "and key = $2", [AREA, `${site}/${id}`]);
     const spec = r.rows[0] ? JSON.parse(String(r.rows[0].value)) : null;
     if (req.method === "GET") {
-      const missing = [...(spec ? [] : ["this form (not registered)"]),
+      const missing = [...(!spec ? ["this form (not registered)"]
+        : FormSpec.safeParse(spec).success ? []
+          : ["this form (its settings cannot be used)"]),
         ...(mailTransportOf(env).transport ? [] : ["mail sending"])];
       return json({ handler: FORM_SERVER, ready: !missing.length,
         missing });
@@ -197,30 +189,4 @@ export async function formRequest(h: Receiving, req: Request,
   } catch {
     return reply(req, "en", 503, { ok: false });
   }
-}
-
-/** Removes the copy of each mailed enquiry; one that was given up is
- * queued for another round and our team is told once. */
-export async function tidyForms(h: Receiving, team: string | undefined):
-  Promise<{ removed: number; requeued: number }> {
-  const ended = await endedEnquiries(h.db, new Date(h.time.ms()
-    - 3_600_000).toISOString());
-  const out = { removed: 0, requeued: 0 };
-  await digestForms(h);
-  await forgetCounts(h);
-  for (const { key, sent } of ended) {
-    if (sent) {
-      await dropEnquiry(h.db, key);
-      out.removed += 1;
-      continue;
-    }
-    await retryEnquiry(h.db, key);
-    out.requeued += 1;
-    if (team) await queueTeamAlert(h.db, { id: `form-unsent/${key}`,
-      to: team, subject: "A website enquiry could not be e-mailed",
-      text: `The enquiry ${key} was not accepted by the mail provider. It `
-        + "is kept and tried again every hour. Check the client's "
-        + "address and the mail settings." }, h.time.iso());
-  }
-  return out;
 }

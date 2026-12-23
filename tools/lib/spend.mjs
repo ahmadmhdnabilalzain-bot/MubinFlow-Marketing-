@@ -122,6 +122,7 @@ export function spendLine(line, extra = {}, source = "") {
     ...(line.provider === "anthropic" && Number.isFinite(u.cacheRead)
       ? { cacheRead: u.cacheRead, cacheWrite: u.cacheWrite ?? 0 } : {}),
     ...(extra.backfilled ? { backfilled: true } : {}),
+    ...(line.corrects ? { corrects: true } : {}),
   };
 }
 
@@ -130,9 +131,14 @@ const fileOf = (root, day) => path.join(root, `${day}.jsonl`);
 /** The spend lines of a root, oldest file first. */
 export function readSpend(root = spendRoot()) {
   if (!fs.existsSync(root)) return [];
-  return fs.readdirSync(root).filter((n) => /^\d{4}-\d\d-\d\d\.jsonl$/
+  const all = fs.readdirSync(root).filter((n) => /^\d{4}-\d\d-\d\d\.jsonl$/
     .test(n)).sort().flatMap((n) => fs.readFileSync(path.join(root, n),
     "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)));
+  // a later word on an ended job replaces the line of its call
+  const fixed = new Map(all.filter((l) => l.corrects)
+    .map((l) => [l.callId, l]));
+  return all.filter((l) => !fixed.has(l.callId) || l.outcome === 'pending'
+    || fixed.get(l.callId) === l);
 }
 
 /** The "callId outcome" keys already in a root. */

@@ -22,6 +22,8 @@ export const textGl: Adapter = (host, p, env) => {
 export const textMarks: Adapter = (host, p) => {
   if (p.mode === 'focus') {
     const f = trueFocus(host, { interval: p.interval, blur: p.blur });
+    // it moves on a timer: the page's pause control is owed
+    if (f.words.length > 1) host.setAttribute('data-mf-moves', '');
     return { dispose: () => { f.stop(); f.revert(); } };
   }
   const marks = Array.from(host.querySelectorAll('em')).map((e) =>
@@ -40,5 +42,6 @@ export const textSwap: Adapter = (host, p, env) => {
   const h = p.mode === 'flap' ? mountFlapBoard(host, phrases, env,
     { cols: p.cols, dwell: p.dwell })
     : mountRotator(host, phrases, env, { dwell: p.dwell });
+  if (phrases.length > 1) host.setAttribute('data-mf-moves', '');
   return { dispose: h.dispose };
 };

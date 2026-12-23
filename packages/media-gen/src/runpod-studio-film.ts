@@ -10,8 +10,8 @@
 // environment. Costs are not computed here: the host's money check
 // runs before this is called.
 import {
-  claim, heldUnknown, jobKey, mayHaveBeenTaken, paidJobsDir, unknownWords,
-  type Claim,
+  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  scope, unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { fetchHttp, withTimeout } from "./http";
@@ -30,7 +30,9 @@ export type FilmCode = "not-configured" | "too-big" | "refused"
   | "failed";
 export type FilmAnswer =
   | { ok: true; video: Uint8Array; frames: Uint8Array[];
-    renderer: string; gpu: boolean; seconds: number }
+    renderer: string; gpu: boolean; seconds: number;
+    /** Call once the film is stored: the job's record is then let go. */
+    stored?: () => void }
   | { ok: false; code: FilmCode; message: string };
 export type FilmDeps = {
   endpointId?: string | undefined; key?: string | undefined; http: Http;
@@ -42,7 +44,12 @@ export type FilmDeps = {
   /** Where open jobs are recorded; the home folder if unset and `http`
    * is the real one. */
   jobs?: string | undefined;
+  /** Whose film it is: one client never collects another's. */
+  client?: string;
 };
+
+/** RunPod keeps a finished job's answer for a short time only. */
+const KEPT_MS = 2 * 3_600_000;
 
 const no = (code: FilmCode, message: string): FilmAnswer =>
   ({ ok: false, code, message });
@@ -120,14 +127,19 @@ async function waitFor(d: FilmDeps, key: string, base: string,
     // any other bad answer leaves the job to be looked up again
     if (r.status >= 400 && r.status !== 404) return no("failed",
       `runpod film ${id}: status unreadable (HTTP ${r.status})`);
-    if (r.status >= 400 || !j) return no("failed",
-      `runpod film ${id}: status answered HTTP ${r.status}`);
+    if (r.status === 404) return no("failed",
+      `runpod film ${id}: status answered HTTP 404`);
+    // an answer that cannot be read says nothing about the job
+    if (!j) return no("failed",
+      `runpod film ${id}: status unreadable (no answer in it)`);
     if (END.includes(j.status)) return j;
     if (spent >= (d.maxWaitMs ?? 600_000)) {
-      await d.http({ method: "POST", url: `${base}/cancel/${id}`,
+      const c = await d.http({ method: "POST", url: `${base}/cancel/${id}`,
         headers: head(key) }).catch(() => undefined);
-      return no("failed", `runpod film ${id} did not finish in time `
-        + "and was cancelled; the time it ran may be charged");
+      return no("failed", c && c.status < 300 ? `runpod film ${id} did not `
+        + "finish in time and was cancelled; the time it ran may be charged"
+        : `runpod film ${id}: status unreadable (not finished, and not `
+          + "cancelled)");
     }
     await sleep(gap); spent += gap; gap = Math.min(gap * 2, 8000);
   }
@@ -175,7 +187,7 @@ async function submit(deps: FilmDeps, key: string, base: string,
     return no("failed",
       `runpod film: the submit answered HTTP ${sub.status}`);
   }
-  open.put({ id: String(j.id) });
+  open.put({ id: String(j.id), keepMs: KEPT_MS });
   return { id: String(j.id) };
 }
 
@@ -193,8 +205,10 @@ Promise<FilmAnswer> {
     ?? (deps.http === fetchHttp ? paidJobsDir() : undefined);
   const base = `${BASE}/${deps.endpointId}`;
   const input = filmInput(ask);
-  const key = jobs ? jobKey("film", deps.endpointId, input) : "";
+  const key = jobs ? jobKey("film", scope(deps.client), deps.endpointId,
+    input) : "";
   const open = claim(jobs, key);
+  if (open.busy) return no("failed", inProgress("runpod film: this film"));
   try {
     if (heldUnknown(open.rec)) {
       return no("failed", `runpod film: ${unknownWords(jobs!, key)}`);
@@ -204,13 +218,15 @@ Promise<FilmAnswer> {
     if ("ok" in sent) return sent;
     const done = await waitFor(d, deps.key, base, sent.id);
     // unreadable is left open; an end or a cancel closes the record
-    const unread = "ok" in done && !done.ok
-      && /status unreadable/.test(done.message);
-    if (!unread) open.drop();
-    if ("ok" in done) return done;
+    if ("ok" in done) {
+      if (done.ok || !/status unreadable/.test(done.message)) open.drop();
+      return done;
+    }
     const out = answerOf(done, sent.id, deps.key);
     bookEnd(sent.id, { ok: out.ok,
       ...(out.ok ? {} : { reason: out.message }) });
+    if (out.ok) return { ...out, stored: () => open.drop() };
+    open.drop();
     return out;
   } finally {
     open.done();

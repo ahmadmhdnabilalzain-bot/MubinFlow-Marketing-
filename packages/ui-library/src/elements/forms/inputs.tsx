@@ -25,7 +25,8 @@ export function ElText(p: FieldBase & { type?: string; placeholder?: string;
       <label className="mfe-label" htmlFor={id}>{p.label}</label>
       <div className="mfe-box" data-state={state}
         data-disabled={p.disabled ? "true" : "false"}>
-        {p.prefix ? <span className="mfe-chip">{p.prefix}</span> : null}
+        {p.prefix ? <span className="mfe-chip" dir="ltr">{p.prefix}</span>
+          : null}
         <input id={id} className="mfe-input" name={p.name} value={v}
           type={p.type ?? "text"} disabled={p.disabled}
           {...(ltr ? { dir: "ltr" } : {})}
@@ -95,7 +96,7 @@ export function ElOtp(p: { label: string; name: string; length?: number;
   return (
     <div className="mfe-field" role="group" aria-label={p.label}>
       <span className="mfe-label" aria-hidden="true">{p.label}</span>
-      <div className="mfe-otp"
+      <div className="mfe-otp" dir="ltr"
         {...(p.state ? { "data-state": p.state } : {})}>
         {v.map((d, i) => (
           <input key={i} ref={(el) => { refs.current[i] = el; }}

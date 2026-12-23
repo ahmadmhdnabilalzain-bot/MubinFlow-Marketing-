@@ -23,7 +23,10 @@ export type MarketingOutgoing = { id: string; client: string;
  * does not send it again. */
 export interface MarketingSendChannel {
   send(m: MarketingOutgoing):
-  Promise<{ ok: true } | { ok: false; message: string }>;
+  Promise<{ ok: true;
+    /** The channel itself delivered it; absent when it only queued it
+     * for its own sender. */
+    delivered?: true } | { ok: false; message: string }>;
 }
 
 /** The test double: keeps what it was handed, once for each id. */
@@ -34,7 +37,7 @@ export function marketingMemoryChannel(failWith?: () => string | null):
     const bad = failWith?.();
     if (bad) return { ok: false, message: bad };
     if (!sent.some((x) => x.id === m.id)) sent.push(m);
-    return { ok: true };
+    return { ok: true, delivered: true };
   } };
 }
 

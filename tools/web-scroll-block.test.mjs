@@ -158,7 +158,7 @@ async () => {
   // pointer leaving or focus moving on does not start it again
   const btn = live.locator('#blk > button');
   assert.equal(await btn.count(), 1);
-  assert.equal(await btn.innerText(), 'Pause moving text');
+  assert.equal(await btn.getAttribute('aria-label'), 'Pause moving text');
   assert.ok(await btn.isVisible());
   await live.focus('a[href="/before"]');
   await live.keyboard.press('Tab');
@@ -168,7 +168,7 @@ async () => {
   const state = () => live.evaluate(() => document.getAnimations()
     .map((a) => a.playState));
   assert.deepEqual(await state(), ['paused']);
-  assert.equal(await btn.innerText(), 'Play moving text');
+  assert.equal(await btn.getAttribute('aria-label'), 'Play moving text');
   await live.mouse.move(5, 5); await live.mouse.move(700, 300);
   await live.mouse.move(5, 5); await live.waitForTimeout(150);
   assert.deepEqual(await state(), ['paused']);

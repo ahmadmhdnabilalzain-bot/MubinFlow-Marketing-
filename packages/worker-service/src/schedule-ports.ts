@@ -185,8 +185,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
       ...(fault ? { mediaFault: fault } : {}),
       approval: p.approvedBy === "client"
         ? { how: "client-signed-in", at: p.shownAt, fingerprint }
-        : p.approvedBy === "silence" ? { how: "silence", at: d.now(),
-          fingerprint } : undefined });
+        : p.approvedBy === "silence" ? { how: "silence",
+          at: p.approvedAt ?? d.now(), fingerprint } : undefined });
   }
   return out;
 }
@@ -238,12 +238,6 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     },
     content: async (client, order) => content(d, await need(client, order),
       client),
-    approveBySilence: async (client, order, piece, at) => {
-      const x = (await content(d, await need(client, order), client))
-        .find((c) => c.id === piece);
-      if (!x) throw new Error(`no piece ${piece}`);
-      return { how: "silence", at, fingerprint: x.fingerprint };
-    },
     connectUrl: async (client, order, platform) => zernio.connect({
       platform: zernioPlatform(platform),
       profileId: await profile(client, order),

@@ -7,6 +7,7 @@
 // client confirms what was said back, and it counts as one round
 // (4rl). A fact of the client's own is put right at once and uses no
 // round. The schema is read, never imported: the host hands it in.
+import { marketingCardRefusal } from "./card-words";
 import {
   MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingClientLine,
   marketingRoundLine,
@@ -176,6 +177,8 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
 
   async function reply(client: string, job: string, words: string,
     by: { kind: "client"; id: string }): Promise<SceneAnswer> {
+    const card = marketingCardRefusal(words);
+    if (card) return card;
     const n = await d.ports.clock.now();
     if (!n.ok) return marketingRefuse("empty", "say something");
     // every word is kept (4za): a long message is several turns

@@ -4771,3 +4771,10 @@ The owner's words are in
   before new design work. It is finished when every hand-written code
   file has been read whole, with a record of the version read
   (tools/audit-read.mjs), and its findings stand in one plan.
+- **5ac** (2026-12-23) Owner, shown the three directions for the app's
+  look: "option B is good." Rule: the client app is built in direction B,
+  Daylight Gallery (large type, a lot of space, one clear thing to do
+  first). The seats of the app-look order make the screens; the faults
+  the creative director still held on it are mended before he sees them,
+  and no hand-made screen takes their place (4wx). He says yes to the
+  finished screens before they go in.

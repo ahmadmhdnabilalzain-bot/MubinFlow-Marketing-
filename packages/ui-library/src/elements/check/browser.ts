@@ -1,6 +1,7 @@
 // The generic browser checks for a set of elements (every unit uses
 // them): names, targets and contrast (the library audit), sideways
-// overflow, Arabic reading rules, and reduced motion, in real Chromium.
+// overflow, Arabic reading rules, reduced motion and the access rules
+// (access.ts), in real Chromium.
 // A unit gives the entry of its gallery page (a tsx file that renders
 // its elements as [data-spec] sections and exposes marketingAudit).
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -9,6 +10,7 @@ import { join } from "node:path";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright-core";
 import type { MarketingIssue } from "../../audit";
+import { accessProblems } from "./access";
 
 export type Result = Record<string, string[]>;
 
@@ -120,6 +122,8 @@ export async function runBrowserChecks(entry: string): Promise<
   const alive = await np.evaluate(() => document.getAnimations().length);
   if (alive === 0) motion.push("no animation even when allowed");
   await np.close();
+  // forced colours, 200% text, keyboard, still, right to left, pause
+  merge(responsive, await accessProblems(b, `file://${file}`), "access");
   await b.close();
   return { responsive, arabic, motion };
 }

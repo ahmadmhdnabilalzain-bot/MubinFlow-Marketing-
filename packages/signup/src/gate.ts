@@ -1,7 +1,7 @@
 // Work that spends starts only when the period is paid, by the
 // provider's verified event (LEDGER 4qx: no one marks an order paid).
 // Work that costs nothing is not asked.
-import { marketingPeriodKey } from "@payroll/contract";
+import { marketingOrderPlanKey } from "@payroll/contract";
 import {
   marketingPeriodAt, type MarketingStore,
 } from "@payroll/marketing/marketing";
@@ -16,9 +16,9 @@ export type GateCode = "no-order" | "unpaid" | "payment-failed";
 /** May spending work for this client and period (its key) start? */
 export async function maySpend(book: Book, client: string,
   period: string): Promise<R<{ by: "payment" }, GateCode>> {
-  const p = (await book.orders(client))
-    .find((x) => marketingPeriodKey(x.period) === period
-      && x.tier !== STUDY);
+  const mine = (await book.orders(client)).filter((x) =>
+    x.tier !== STUDY && marketingOrderPlanKey(x) === period);
+  const p = mine.find((x) => x.state === "paid") ?? mine[0];
   if (!p) return refuse("no-order", "No order for this period.");
   if (p.state === "paid") {
     return { ok: true, by: "payment" };

@@ -1,15 +1,16 @@
-import { useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { useMarketing } from "../../context";
-import { useMarketingReducedMotion } from "../../motion";
+import { useMarketingRun } from "../../motion";
 
 /** A heading whose words rise in one after another. Read as one line
  * by a screen reader; with reduced motion it simply shows. */
 export function ElWords(p: { text: string; level?: 1 | 2 | 3 }) {
   const H = `h${p.level ?? 2}` as "h2";
   return (
-    <H className="mfe-words">
+    <H className="mfe-words" aria-label={p.text}>
       {p.text.split(" ").map((w, k) => (
-        <span key={`${w}${k}`} style={{ "--k": k } as CSSProperties}>
+        <span key={`${w}${k}`} aria-hidden="true"
+          style={{ "--k": k } as CSSProperties}>
           {w}{" "}</span>
       ))}
     </H>
@@ -22,9 +23,7 @@ export function ElWords(p: { text: string; level?: 1 | 2 | 3 }) {
  * shows every word. */
 export function ElTicker(p: { label: string; items: string[] }) {
   const { t } = useMarketing();
-  const reduced = useMarketingReducedMotion();
-  const [want, setWant] = useState<boolean | null>(null);
-  const run = want ?? !reduced;
+  const { run, want, toggle } = useMarketingRun();
   const row = (hide: boolean) => (
     <span className="mfe-tick-row" {...(hide ? { "aria-hidden": true } : {})}>
       {p.items.map((x) => <span key={x}>{x}</span>)}
@@ -40,7 +39,7 @@ export function ElTicker(p: { label: string; items: string[] }) {
         </div>
       </div>
       <button type="button" className="mfe-tick-stop"
-        onClick={() => setWant(!run)}>{run ? t.pause : t.play}</button>
+        onClick={toggle}>{run ? t.pause : t.play}</button>
     </div>
   );
 }

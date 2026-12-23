@@ -1,6 +1,7 @@
 // Sphere view: a flat (rectilinear) view out of an equirectangular
 // 360 video, aimed by yaw, pitch and roll with a field of view. Only
 // the aim given is used; nothing tracks a subject.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import { ffmpeg, rgbAt } from "./ff";
 import { probeSource } from "./probe";
 import { needFilters } from "./redact";
@@ -54,7 +55,8 @@ export async function sphereView(input: string, output: string,
   const v = `v360=input=e:output=flat:yaw=${o.yaw}:pitch=${o.pitch}`
     + `:roll=${o.roll}:h_fov=${o.hFov}:v_fov=${o.vFov}`
     + `:w=${o.width}:h=${o.height}`;
-  await ffmpeg(["-i", input, "-vf", v, "-map", "0:v", "-map", "0:a?",
+  await ffmpeg(["-i", input, "-vf", chain(v, END_709), "-map", "0:v", "-map",
+    "0:a?",
     "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", "-c:a", "copy",
     output]);
   const out = await probeSource(output);

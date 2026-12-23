@@ -89,7 +89,9 @@ const noun = (model: string) => genModelOf("picture", model) ? "picture"
 /** Sends a planned operation; returns every file, in fal's order. */
 export async function runFalOp(c: CallContext, op: FalOp):
 Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
-  uploads: UploadRecord[] }
+  uploads: UploadRecord[];
+  /** Call once the files are stored (see queue-film.ts). */
+  stored?: () => void }
 | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
@@ -105,7 +107,8 @@ Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
     noun(op.model)), "fal");
   if (!got.ok) return got;
   return { ok: true, files: [got.got.bytes, ...(got.got.more ?? [])],
-    id: got.got.id, cost: op.cost, uploads: op.uploads };
+    id: got.got.id, cost: op.cost, uploads: op.uploads,
+    ...(got.got.stored ? { stored: got.got.stored } : {}) };
 }
 
 /** Looks up a picture or film already paid for, by the job it was

@@ -8,6 +8,7 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingCardRefusal } from "./card-words";
 import {
   MarketingIntakeChatState, marketingChatRef, marketingChatSplit,
   type MarketingIntakeService, type MarketingIntakeUpload,
@@ -74,6 +75,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     },
     /** The client says something; the agent answers. */
     async reply(client: string, words: string) {
+      const card = marketingCardRefusal(words);
+      if (card) return card;
       const held = await open(client);
       const at = await stamp(d.ports);
       if (!held.ok) return held;
@@ -89,6 +92,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * read, and the agent answers once. */
     async upload(ref: string, files: { name: string;
       bytes: Uint8Array }[], words = "") {
+      const card = marketingCardRefusal(words);
+      if (card) return card;
       const { client } = marketingChatSplit(ref);
       const held = await open(ref);
       const at = await stamp(d.ports);
@@ -164,6 +169,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * recorded. The agent reads the list back; the client must type
      * the confirming word again before a new intake is signed. */
     async reopen(client: string, reason: string) {
+      const card = marketingCardRefusal(reason);
+      if (card) return card;
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok) return marketingRefuse("no-chat", "no chat is open");

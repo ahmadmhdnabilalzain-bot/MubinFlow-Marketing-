@@ -152,7 +152,8 @@ export function mountFlapBoard(el: HTMLElement, phrases: string[], env: Env,
   };
   const loop = (wait: number) => {
     if (dead || phrases.length < 2) return;
-    timers.push(clock.after(() => loop(dwell + show(idx + 1)), wait));
+    timers.push((clock.rest ?? clock.after).call(clock,
+      () => loop(dwell + show(idx + 1)), wait));
   };
   loop(dwell);
   return { index: () => idx, show: (i) => { clear(); loop(dwell + show(i)); },

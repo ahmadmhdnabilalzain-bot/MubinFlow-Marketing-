@@ -40,7 +40,6 @@ say(`   queue runs: ${(await R.drain("2026-12-20T12:31:00Z")).join(", ")}`);
 await t("2026-12-21T09:00:00Z", "24 hours: post-2 gets one reminder");
 await t("2026-12-22T08:30:00Z", "48 hours: silence approves post-2");
 say(`   queue runs: ${(await R.drain("2026-12-22T08:31:00Z")).join(", ")}`);
-say(`   silence approvals: ${R.approvedSilence.join(", ")}`);
 R.state.approval = { campaignId: PLAN.id, adAccountId: "ad1", dailyAed: 50,
   totalAed: 200, by: "Mariam", at: "2026-12-22T09:00:00Z",
   how: "client-signed-in" };

@@ -196,7 +196,8 @@ async function make(o: GeneratingMediaOptions, client: string,
     ...(o.jobs || !o.http ? { jobs: o.jobs ?? paidJobsDir() } : {}),
     ceilings: o.ceilings ?? {},
     ...(o.keepSeconds === undefined ? {} : { keepSeconds: o.keepSeconds }),
-    references: refs.references }, r, p.sheet);
+    references: refs.references,
+    work: `${r.piece}:${r.stepId ?? ""}` }, r, p.sheet);
   if (!out.ok && out.code === "not-connected") {
     return marketingRefuse("not-connected" as const,
       `${p.adapter.provider} did not accept the key in the secret "${
@@ -217,6 +218,7 @@ async function store(o: GeneratingMediaOptions, client: string,
   const at = await o.clock.now();
   const put = await storePictures(o.files, client, made);
   if (!put.ok) return lost(put.failed);
+  made.stored?.();
   if (!at.ok) return lost();
   const first = put.pictures[0]!.ref;
   const retention = made.providerRequestId === undefined ? undefined

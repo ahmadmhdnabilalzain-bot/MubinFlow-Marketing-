@@ -1,0 +1,41 @@
+Live run of the real code with scripted agents and a scripted
+payment provider. No paid call, nothing sent or published.
+
+1. No agent step for an unpaid period
+  unpaid walk ran: assessment-social, assessment-copy, assessment-design,
+assessment-arabic, assessment-paid, research-dossier, win-plan
+  held for payment: access-checklist, content-pillars, marketing-strategy
+  after the order is paid, ran: access-checklist, marketing-strategy,
+content-pillars, arabic-brand-sheet, brand-guidelines, community-rules,
+creative-direction, content-calendar, agency-recommendation
+2. A changed period
+  old page still open: false
+  old order replaced by: rimal-cafe-0d2898-2027-02-05-45d
+  paying the old order: You changed the dates: pay the newer order instead.
+3. A card number in chat
+  answer: We saw a card number. It was not kept: take it out of your message
+and send it again.
+  number kept in the chat: false
+4. A testimonial
+  chat read back: Filed from your answer, word for word: "Seen the same
+week." - Sara M. Not filed, who said it? Add the name: "Kind staff" Send it
+like this: "words" - Name (agreed).
+5. The policy gate
+  open client: pass
+  health client: person - health: no authority approval on record.
+6. Over-long words
+  reason of 1320 characters kept: 1320
+
+Screens seen in Chromium, phone and computer, English and Arabic: the
+replaced-order note on checkout and the card note in chat.
+
+Second round, shown by tests over the real code with scripted agents:
+- A new client is walked with the host's own payment gate to the
+  recommendation, then pays, then reaches the first paid step. The next
+  period, unpaid, makes nothing (study-to-payment.test.ts).
+- A further order leaves the earlier page open; a change of dates closes
+  it, also when two tabs act at once (period-change.test.ts).
+- 2,000 of each of UAE phone pairs, tax numbers, IBANs and licence
+  numbers: none refused. 2,000 test cards: none missed
+  (card-shape.test.ts).
+- A new client text box with no card check fails (card-doors.test.ts).

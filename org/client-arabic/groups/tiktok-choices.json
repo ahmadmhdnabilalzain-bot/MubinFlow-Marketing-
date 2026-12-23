@@ -1,0 +1,198 @@
+{
+  "en": {
+    "ask": [
+      "Before we can publish on TikTok ({account}), ",
+      "choose for each post who can see it and what ",
+      "viewers can do. Open your account, then ",
+      "TikTok posts."
+    ],
+    "title": [
+      "TikTok posts"
+    ],
+    "lead": [
+      "TikTok asks you to make these choices ",
+      "yourself for each post. We publish a post ",
+      "only after you save its choices."
+    ],
+    "empty": [
+      "No TikTok post is waiting for your choices."
+    ],
+    "when": [
+      "Planned for {when}, UAE time"
+    ],
+    "who": [
+      "Who can see this post"
+    ],
+    "choose": [
+      "Choose"
+    ],
+    "levelPUBLIC": [
+      "Everyone"
+    ],
+    "levelMUTUAL": [
+      "Friends you follow back"
+    ],
+    "levelFOLLOWER": [
+      "Your followers"
+    ],
+    "levelSELF": [
+      "Only you"
+    ],
+    "viewers": [
+      "Viewers can"
+    ],
+    "comment": [
+      "Comment"
+    ],
+    "duet": [
+      "Duet"
+    ],
+    "stitch": [
+      "Stitch"
+    ],
+    "commercial": [
+      "Commercial content"
+    ],
+    "none": [
+      "It promotes nothing"
+    ],
+    "own": [
+      "It promotes our own business"
+    ],
+    "partner": [
+      "Paid partnership with another brand (cannot ",
+      "be seen by you only)"
+    ],
+    "consent": [
+      "I have seen this post, I agree to TikTok's ",
+      "Music Usage Confirmation (and its Branded ",
+      "Content Policy for a paid partnership), and ",
+      "I ask you to publish it."
+    ],
+    "save": [
+      "Save choices"
+    ],
+    "saved": [
+      "Saved. The post is published at its planned ",
+      "time."
+    ],
+    "chosen": [
+      "Choices saved"
+    ],
+    "failed-who": [
+      "Choose who can see the post. A paid ",
+      "partnership cannot be seen by you only."
+    ],
+    "failed-commercial": [
+      "Say whether the post is commercial content."
+    ],
+    "failed-consent": [
+      "Tick the box to agree before saving."
+    ],
+    "failed-no-post": [
+      "That post is no longer waiting."
+    ],
+    "partly": [
+      "Only part of your post \"{id}\" went out. ",
+      "Published: {went}. Not published: {missed}. ",
+      "We are looking into it."
+    ]
+  },
+  "ar": {
+    "ask": [
+      "قبل أن ننشر على TikTok ({account}) نحتاج إلى ",
+      "اختياركم لكل منشور: من يمكنه مشاهدته وما ",
+      "يمكن للمشاهدين فعله. افتحوا حسابكم ثم ",
+      "«منشورات TikTok»."
+    ],
+    "title": [
+      "منشورات TikTok"
+    ],
+    "lead": [
+      "يشترط TikTok أن تختاروا هذه الإعدادات ",
+      "بأنفسكم لكل منشور. لا ننشر أي منشور إلا بعد ",
+      "حفظ اختياراتكم له."
+    ],
+    "empty": [
+      "لا يوجد منشور على TikTok ينتظر اختياراتكم."
+    ],
+    "when": [
+      "موعد النشر {when} بتوقيت الإمارات"
+    ],
+    "who": [
+      "من يمكنه مشاهدة هذا المنشور"
+    ],
+    "choose": [
+      "اختاروا"
+    ],
+    "levelPUBLIC": [
+      "الجميع"
+    ],
+    "levelMUTUAL": [
+      "الأصدقاء المتابعون لبعضهم"
+    ],
+    "levelFOLLOWER": [
+      "متابعوكم"
+    ],
+    "levelSELF": [
+      "أنتم فقط"
+    ],
+    "viewers": [
+      "يمكن للمشاهدين"
+    ],
+    "comment": [
+      "التعليق"
+    ],
+    "duet": [
+      "عمل دويتو"
+    ],
+    "stitch": [
+      "عمل دمج للمقطع"
+    ],
+    "commercial": [
+      "المحتوى التجاري"
+    ],
+    "none": [
+      "لا يروّج لأي شيء"
+    ],
+    "own": [
+      "يروّج لنشاطنا التجاري"
+    ],
+    "partner": [
+      "شراكة مدفوعة مع علامة تجارية أخرى (لا يمكن ",
+      "أن يكون ظاهرًا لكم فقط)"
+    ],
+    "consent": [
+      "شاهدت هذا المنشور، وأوافق على تأكيد استخدام ",
+      "الموسيقى لدى TikTok (وعلى سياسة المحتوى ",
+      "الخاص بالعلامات التجارية في حال الشراكة ",
+      "المدفوعة)، وأطلب منكم نشره."
+    ],
+    "save": [
+      "حفظ الاختيارات"
+    ],
+    "saved": [
+      "تم الحفظ. سيُنشر المنشور في موعده المحدد."
+    ],
+    "chosen": [
+      "تم حفظ الاختيارات"
+    ],
+    "failed-who": [
+      "اختاروا من يمكنه مشاهدة المنشور. لا يمكن أن ",
+      "تكون الشراكة المدفوعة ظاهرة لكم فقط."
+    ],
+    "failed-commercial": [
+      "حددوا ما إذا كان المنشور محتوى تجاريًا."
+    ],
+    "failed-consent": [
+      "يرجى وضع علامة الموافقة قبل الحفظ."
+    ],
+    "failed-no-post": [
+      "لم يعد هذا المنشور في الانتظار."
+    ],
+    "partly": [
+      "لم يُنشر من منشوركم \"{id}\" إلا جزء. نُشر: ",
+      "{went}. لم يُنشر: {missed}. نحن نعالج الأمر."
+    ]
+  }
+}

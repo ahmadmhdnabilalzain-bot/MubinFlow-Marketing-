@@ -10,7 +10,14 @@ import {
   type PostResult, type Run, type ScheduleState, type SchedulePorts,
 } from "./schedule-core";
 import type { JobEnv } from "./jobs";
-import { attach, tiktokReady } from "./schedule-media";
+import { attach, tiktokReady, type Uploaded } from "./schedule-media";
+import { postHolds } from "./schedule-post-release";
+import { choiceOf, choiceRefused } from "./schedule-post-tiktok";
+import { fileMatter } from "./schedule-post-matter";
+import { heldWhy } from "./schedule-post-holds";
+import {
+  alreadySent, externalIdOf, sendOnce, type Went,
+} from "./schedule-post-once";
 import * as say from "./schedule-order-texts";
 
 /** What the queue's post handler found, taken into the order's state.
@@ -22,16 +29,54 @@ export async function syncPosts(r: Run): Promise<void> {
     const got = await r.e.records.get<PostResult>(POSTS, postKey(r, id));
     // an earlier try's answer is not this one's
     if (!got || (got.attempt ?? 0) < (r.s.attempts[id] ?? 0)) continue;
-    if (got.state === "posted") sent.postId = got.postId ?? id;
-    else {
-      delete r.s.sent[id];
-      r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
-      r.s.held[id] = got.reasons ?? ["refused"];
-      await tell(r, `held/${id}/${r.s.attempts[id]}`, say.held(id,
-        r.s.held[id]!.includes("send-failed") ? "we could not send it yet"
-          : "it did not pass our checks"));
-    }
+    if (got.state === "posted" || got.state === "partial") {
+      sent.postId = got.postId ?? id;
+      if (got.state === "partial") r.s.held[id] = ["partial"];
+    } else await notSent(r, id, got);
   }
+}
+
+async function notSent(r: Run, id: string, got: PostResult) {
+  delete r.s.sent[id];
+  r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
+  const why = got.reasons ?? ["refused"];
+  r.s.held[id] = why;
+  const held = got.state === "held";
+  if (held) (r.s.freed ??= {})[id] = (r.s.freed[id] ?? 0) + 1;
+  await tell(r, `held/${id}/${held ? why.join("-") : r.s.attempts[id]}`,
+    say.held(id, heldWhy(why)));
+}
+
+/** A post that went out, whole or in part: its record, the store's, and
+ * what the client and the team are told. */
+export async function recorded(e: JobEnv, p: SchedulePorts, client: string,
+  order: string, body: PostPayload, at: string, went: Went,
+  uploads?: Uploaded[]): Promise<"posted"> {
+  const { id, parts } = went;
+  await e.records.put(POSTS, postKey({ client, order }, body.piece), {
+    state: parts ? "partial" : "posted", at, attempt: body.attempt,
+    ...(uploads ? { uploads } : {}),
+    ...(id ? { postId: id } : {}) } satisfies PostResult);
+  const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
+  const x = (await p.content(client, order)).find((c) => c.id === body.piece);
+  const when = s?.planned[body.piece]?.publishAt ?? body.publishAt;
+  if (id) await p.posted?.({ client, order, piece: body.piece,
+    platform: body.platform, accountId: body.accountId, postId: id,
+    publishAt: when, caption: x?.caption ?? body.caption,
+    files: (x?.media ?? []).map((f) => f.name), at });
+  const r = { e, p, client, order, at, s } as unknown as Run;
+  if (!parts) {
+    await tell(r, `posted/${body.piece}`,
+      say.posted(body.piece, gulf(when)));
+    return "posted";
+  }
+  const named = (ok: boolean) => parts.filter((y) => y.went === ok)
+    .map((y) => y.name).join(", ") || "-";
+  await fileMatter(e, client, order, body.piece,
+    `partial: not published: ${named(false)}`, at);
+  await tell(r, `partly/${body.piece}`,
+    say.partly(body.piece, named(true), named(false)));
+  return "posted";
 }
 
 /** What a queue worker does with one post unit: the gate again, now,
@@ -44,10 +89,18 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   const key = postKey({ client, order }, body.piece);
   const put = (v: PostResult) => e.records.put(POSTS, key,
     { ...v, attempt: body.attempt });
-  const refuse = async (reasons: string[]): Promise<never> => {
-    await put({ state: "failed", at, reasons });
+  const externalId = externalIdOf(client, order, body);
+  const refuse = async (reasons: string[],
+    state: "failed" | "held" = "failed"): Promise<never> => {
+    await put({ state, at, reasons });
+    if (state === "held") await fileMatter(e, client, order, body.piece,
+      reasons.join(", "), at);
     throw new Error(`post refused: ${reasons.join(", ")}`);
   };
+  // a send whose answer was lost is taken in first: what went out is
+  // recorded as posted, whatever the checks would say of it now
+  const had = await alreadySent(e, p, externalId);
+  if (had) return recorded(e, p, client, order, body, at, had);
   const cfg = await p.config(client, order);
   if (cfg.closed) return refuse(["order-closed"]);
   const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
@@ -60,6 +113,10 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     gateCtx({ ...r, s: { ...s, sent: Object.fromEntries(Object.entries(
       s.sent).filter(([id]) => id !== body.piece)) } }))[0]!;
   if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
+  const holds = await postHolds(e, { client, order, piece: body.piece,
+    platform: body.platform, words: x.caption, fingerprint: x.fingerprint,
+    how: s.approvals[body.piece]!.how, at });
+  if (holds.length) return refuse(holds, "held");
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
   const base = { content: x.caption, idempotencyKey:
     `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
@@ -82,22 +139,21 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
         d.platform === "tiktok" && d.tiktokDirectPost?.canPublish === true)
         === true;
     };
-    const t = await tiktokReady(p.zernio, body.accountId, dry);
-    if ("refused" in t) return refuse([t.refused]);
+    const t = await tiktokReady(p.zernio, body.accountId,
+      await choiceOf(e.records, client, order, body.piece, x.fingerprint),
+      dry);
+    if (t && "refused" in t) {
+      if (t.refused === "tiktok-dry-run") return refuse([t.refused]);
+      if (t.refused === "tiktok-settings") await choiceRefused(e, p,
+        { client, order, piece: body.piece, hash: x.fingerprint,
+          accountId: body.accountId });
+      return refuse([t.refused], "held");
+    }
     settings = t.settings;
   }
-  const got = await p.zernio.post({ ...base, ...(settings ? {
-    tiktokSettings: settings } : {}) });
-  if (got.outcome === "retry") throw new Error("busy: try again");
-  if (got.outcome !== "posted") return refuse([`zernio-${got.outcome}`]);
-  const id = (got.body as { id?: string } | null)?.id;
-  await put({ state: "posted", at, uploads: m.uploads,
-    ...(id ? { postId: id } : {}) });
-  if (id) await p.posted?.({ client, order, piece: body.piece,
-    platform: body.platform, accountId: body.accountId, postId: id,
-    publishAt: s.planned[body.piece]!.publishAt, caption: x.caption,
-    files: (x.media ?? []).map((f) => f.name), at });
-  await tell(r, `posted/${body.piece}`, say.posted(body.piece,
-    gulf(s.planned[body.piece]!.publishAt)));
-  return "posted";
+  const sent = await sendOnce(e, p, { ...base,
+    ...(settings ? { tiktokSettings: settings } : {}),
+    externalId }, at);
+  if ("refused" in sent) return refuse([`zernio-${sent.refused}`]);
+  return recorded(e, p, client, order, body, at, sent, m.uploads);
 }

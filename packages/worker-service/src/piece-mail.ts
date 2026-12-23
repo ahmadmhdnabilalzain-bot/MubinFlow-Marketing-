@@ -1,6 +1,6 @@
 // LEDGER 4ry: every content piece is emailed to the client's sign-up
 // address with a preview link the moment it waits for them; one
-// reminder goes after 24 h, and 48 h of silence approve it. The mail
+// reminder goes after 24 h, and the client's window approves it. The mail
 // is queued in the client-message outbox (a sender reads it; nothing
 // leaves from here). Websites are never mailed this way (4rm).
 import { marketingClientLine } from "@payroll/contract";
@@ -15,18 +15,21 @@ export const previewLink = (s: MarketingStep) =>
   `/preview/${encodeURIComponent(s.key ?? "")}/${s.version}`;
 
 /** Queues the preview mail at once, and the reminder after 24 h; each
- * once. `waited`: hours since the piece began to wait. */
+ * once. `waited`: hours since the client was told; `window`: their
+ * hours, or null when nothing goes out without their answer. */
 export async function mailPiece(ports: ServicePorts,
   records: ServiceRecords, client: string, s: MarketingStep,
-  now: string, waited: number, window: number): Promise<void> {
+  now: string, waited: number, window: number | null): Promise<void> {
   const e = { host: { ports }, records };
   const base = `piece/${s.artifact}/${s.version}/${s.key ?? "-"}`;
-  const hours = { hours: window };
+  const line = (id: string) => window === null
+    ? marketingClientLine(`${id}-wait`)
+    : marketingClientLine(id, { hours: window });
   await queueClientMessage(e, { client, key: `${base}/preview`, at: now,
     kind: "preview", link: previewLink(s),
-    ...marketingClientLine("piece.preview", hours) });
+    ...line("piece.preview") });
   if (waited < MARKETING_REMINDER_HOURS) return;
   await queueClientMessage(e, { client, key: `${base}/reminder`, at: now,
     kind: "reminder", link: previewLink(s),
-    ...marketingClientLine("piece.reminder", hours) });
+    ...line("piece.reminder") });
 }

@@ -29,6 +29,7 @@ import { marketingPrefillFromStudy } from "./intake-chat-prefill";
 import {
   marketingSocialCheck, type MarketingSocialAnswers,
 } from "./intake-chat-social";
+import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
 import { marketingStudyOf } from "./intake-chat-study";
 import {
@@ -187,8 +188,14 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The turn passed every gate: kept, with the social answers. */
   async function close(r: Run, t: Turn, at: string,
     before: MarketingSocialAnswers | undefined, base: State | null) {
+    // what was recorded of a testimonial is read back, and what was not
+    const told = r.cur.floor["testimonials"]?.value;
+    const fresh = told !== undefined
+      && told !== r.was.floor["testimonials"]?.value;
+    const back = fresh ? marketingTestimonialsSaid(told) : "";
     const next = { ...r.cur, turns: [...r.cur.turns,
-      ...marketingWordTurns("agent" as const, t.say, at)] };
+      ...marketingWordTurns("agent" as const, t.say, at),
+      ...marketingWordTurns("agent" as const, back, at)] };
     delete (next as { notice?: string }).notice;
     if (r.sa && r.sa !== before) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);

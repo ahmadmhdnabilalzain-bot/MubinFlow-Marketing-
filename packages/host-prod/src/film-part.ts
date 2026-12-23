@@ -8,6 +8,7 @@ import {
   marketingOk, marketingRefuse, type MarketingFilmPort,
 } from "@payroll/marketing/marketing";
 import type { HostConfig } from "./config";
+import { paidRendersRefused } from "./paid-renders";
 import type { PartBook } from "./parts";
 import type { Vault } from "./vault";
 import type { WorkspacePart } from "./workspace-part";
@@ -19,16 +20,18 @@ export type FilmPartDeps = {
 
 const answerOf = (r: FilmAnswer) => r.ok
   ? marketingOk({ video: r.video, frames: r.frames,
-    renderer: r.renderer, gpu: r.gpu, seconds: r.seconds })
+    renderer: r.renderer, gpu: r.gpu, seconds: r.seconds,
+    ...(r.stored ? { stored: r.stored } : {}) })
   : marketingRefuse(r.code, r.message);
 
 /** The film port, or undefined when it cannot run. */
 export function filmPart(d: FilmPartDeps): MarketingFilmPort | undefined {
   const rp = d.config.vendors.media.runpod;
-  const why = !d.workspace ? "the site workspace is off"
+  const why = paidRendersRefused() ?? (!d.workspace
+    ? "the site workspace is off"
     : !rp?.on || !rp.endpointId ? "the GPU studio has no endpoint"
       : !rp.keySecret || !d.vault.has(rp.keySecret)
-        ? "the GPU studio key is not stored" : null;
+        ? "the GPU studio key is not stored" : null);
   if (why || !d.workspace || !rp?.endpointId || !rp.keySecret) {
     d.parts.notConnected("film", `${why}: site_check makes no films`);
     return undefined;
