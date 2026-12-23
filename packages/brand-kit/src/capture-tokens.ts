@@ -26,10 +26,9 @@ export type CaptureOpts = { capture?: CaptureFn; fetchText?: FetchText;
 
 function guarded(web: typeof WebRead, o: CaptureOpts): Get {
   const local = o.allowLocal === true;
-  const send = o.send ?? (local ? undefined : web.pinnedFetch());
   return async (url, maxBytes) => {
     const f = await web.safeFetch(url, { maxBytes, timeoutMs: TIMEOUT_MS,
-      allowLocal: local, ...(send ? { send } : {}),
+      allowLocal: local, ...(o.send ? { send: o.send } : {}),
       ...(o.gapMs === undefined ? {} : { gapMs: o.gapMs }) });
     const ok = f.status >= 200 && f.status < 300;
     return { url: f.finalUrl, capped: f.capped,
