@@ -137,6 +137,13 @@ describe("the shop door", () => {
       expect(bank.calls.filter((c) => c.call === "refund")).toHaveLength(1);
     });
 
+  it("does not take its own order number for a card", async () => {
+    const w = await world();
+    const r = await w.call("shop/order", { ...buyer,
+      order: "00000001-0000-4000-8000-000000000000" });
+    expect(r.status).toBe(200);
+  });
+
   it("never uses a door that is not the client's", async () => {
     const ours = recordedDoor("acct-ours");
     const w = await world({ doorFor: () => ours }, "acct-client");

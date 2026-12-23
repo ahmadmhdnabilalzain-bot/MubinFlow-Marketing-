@@ -10,6 +10,12 @@ import {
 
 const ID = /^[0-9a-f-]{36}$/;
 
+/** What the buyer typed. The card guard reads these only: the page's
+ * own order number and counts are digits that are no card. */
+const typed = (form: Record<string, string>) => Object.fromEntries(
+  ["name", "phone", "email", "emirate", "address"]
+    .map((k) => [k, form[k] ?? ""]));
+
 const cartOf = (form: Record<string, string>): Cart => ({
   lines: Object.entries(form).flatMap(([k, v]) =>
     k.startsWith("qty_") && Number(v) > 0
@@ -51,7 +57,7 @@ Promise<Response> {
     return note(c, title, "badForm", at, 400);
   }
   const r = await orderNow(h, deps, client, s, form.order!, cartOf(form),
-    form);
+    typed(form));
   if (!r.ok) {
     return note(c, title, r.code === "no-stock" ? "noStock" : "badForm", at,
       409);
