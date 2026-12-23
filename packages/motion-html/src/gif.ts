@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname } from "node:path";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 /** Our own cap for a loop file, in bytes. Instagram publishes no cap for
  * a looping GIF; this matches the 15 MB the X GIF profile holds
@@ -49,8 +50,9 @@ export function makeGif(src: string, out: string, o: GifOptions = {}):
     const vf = `fps=${fps},scale=${w}:-2:flags=lanczos,split[a][b];` +
       `[a]palettegen=max_colors=${step.colours}:stats_mode=full[p];` +
       `[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`;
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-filter_complex",
-      vf, "-loop", "0", out]);
+    const args = ["-v", "error", "-y", "-i", src, "-filter_complex", vf,
+      "-loop", "0", out];
+    execFileSync("ffmpeg", args, ffLimit("ffmpeg", args));
     const bytes = statSync(out).size;
     if (bytes <= cap) {
       return { out, bytes, width: w, fps, colours: step.colours, attempts };
@@ -81,10 +83,11 @@ export function makeLoopMp4(src: string, out: string, o: LoopMp4Options = {}):
   mkdirSync(dirname(out), { recursive: true });
   const crf = [20, 24, 28, 32];
   for (const c of crf) {
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-stream_loop",
-      String(plays - 1), "-i", src, "-vf", "scale=trunc(iw/2)*2:" +
-      "trunc(ih/2)*2,format=yuv420p", "-c:v", "libx264", "-crf", String(c),
-      "-preset", "medium", "-movflags", "+faststart", "-an", out]);
+    const args = ["-v", "error", "-y", "-stream_loop", String(plays - 1),
+      "-i", src, "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p",
+      "-c:v", "libx264", "-crf", String(c), "-preset", "medium",
+      "-movflags", "+faststart", "-an", out];
+    execFileSync("ffmpeg", args, ffLimit("ffmpeg", args));
     const bytes = statSync(out).size;
     if (bytes <= (o.maxBytes ?? LOOP_CAP_BYTES)) return { out, bytes, plays };
   }

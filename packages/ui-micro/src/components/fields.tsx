@@ -69,7 +69,8 @@ export function Selector(p: SelectorProps): ReactNode {
       <legend className="mu-legend">{p.label}</legend>
       <div className="mu-group" data-layout={String(t["layout"])}>
         {p.options.map((o) => (
-          <label className="mu-opt" key={o.value}>
+          <label className="mu-opt" key={o.value}
+            data-checked={v === o.value ? "" : undefined}>
             <input type="radio" name={name} value={o.value}
               checked={v === o.value}
               onChange={() => { setOwn(o.value); p.onChange?.(o.value); }} />
@@ -104,6 +105,13 @@ export function Tooltip(p: TooltipProps): ReactNode {
     else setWait(setTimeout(() => setOpen(true), Number(t["delay"])));
   };
   const hide = () => { clearTimeout(wait); setOpen(false); };
+  // Escape dismisses it however it was opened (a mouse gives no focus).
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: KeyboardEvent) => { if (e.key === "Escape") hide(); };
+    addEventListener("keydown", away);
+    return () => removeEventListener("keydown", away);
+  }, [open]);
   const bubble = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const fit = () => {
@@ -123,7 +131,7 @@ export function Tooltip(p: TooltipProps): ReactNode {
     <span className="mu mu-tip" style={msStyle(t)}
       onMouseEnter={() => show(false)} onMouseLeave={hide}>
       <button type="button" aria-describedby={id} onFocus={() => show(true)}
-        onBlur={hide} onKeyDown={(e) => e.key === "Escape" && hide()}>
+        onBlur={hide}>
         {p.trigger}</button>
       <span id={id} ref={bubble} role="tooltip" className="mu-bubble"
         data-place={String(t["place"])} data-open={open}>{p.tip}</span>

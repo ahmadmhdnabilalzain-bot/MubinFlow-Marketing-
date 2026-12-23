@@ -259,3 +259,9 @@ test('4oa: the preview renders, moves with the light, and loops', () => {
   assert.ok(diff(a, b) > 20000, 'light moves');
   assert.ok(diff(a, c) < 2 * a.length / 10, 'frame 1 returns to frame 0');
 });
+
+test('review-texture: a job count that is no count is refused', () => {
+  for (const bad of ['0', 'x', '1.5']) {
+    assert.throws(() => parseArgs(['--jobs', bad]), /--jobs/, bad);
+  }
+});

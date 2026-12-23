@@ -61,6 +61,13 @@ const SignupOrderBase = z.strictObject({
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   session: text(1, 200).optional(),
   paidAt: Timestamp.optional(),
+  /** When the work the payment starts was handed to the host: empty on
+   * a paid service order means it is still to be handed over. */
+  startedAt: Timestamp.optional(),
+  /** Money taken that differs from what the order asked, for our team:
+   * a page made before a price change, or a second payment (due 0). */
+  differs: z.array(z.strictObject({ session: text(1, 200),
+    dueFils: Fils, paidFils: Fils })).max(20).optional(),
   invoice: text(1, 60).optional(),
   /** The payment provider's invoice, kept after a paid event so the
    * client page and the operator can open it. */

@@ -1,4 +1,5 @@
 // Audit: requests sent twice, records read once, files gone missing.
+import { tryCounter } from "../try-counter-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerSupport, marketingDecide, marketingFileSupport,
@@ -37,12 +38,12 @@ describe("one revision request sent again", () => {
 const OP = "operator-own";
 const support = async () => {
   const store = marketingMemoryStore();
-  const env = { store, fallbackClient: OP,
+  const env = { limit: tryCounter(), store, fallbackClient: OP,
     now: () => "2026-12-20T09:00:00.000Z" };
   await store.create(OP, "client-number", { client: OP, n: 1, owner: OP,
     at: env.now() });
   const file = () => marketingFileSupport(env, { client: null,
-    topic: "payment", email: "client@placeholder.example",
+    topic: "payment", visitor: "v-1", email: "client@placeholder.example",
     message: "Please refund me", lang: "en" });
   return { store, env, file };
 };
@@ -95,7 +96,7 @@ describe("support when a write or a read fails", () => {
       transaction: (cl: string, fn: any) => real(cl, (tx) => fn({ ...tx,
         list: tx.list.bind(tx), create: fail(tx.create.bind(tx)) })) } };
     const r = await marketingFileSupport(env as never, { client: null,
-      topic: "other", email: "client@placeholder.example",
+      topic: "other", visitor: "v-1", email: "client@placeholder.example",
       message: "Hello", lang: "en" });
     expect(r.ok).toBe(false);
     const e = await w.store.list(OP, "support-entry");

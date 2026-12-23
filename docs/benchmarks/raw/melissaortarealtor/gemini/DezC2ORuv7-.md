@@ -34,7 +34,7 @@ Usage: 4061 in, 919 out, 1787 thought tokens
   logo (00:23-00:26).
 - motion_graphics_and_onscreen_type: Latin kinetic type mixing bold sans-serif
   and script; Incoming call UI pill (00:03-00:04); animated gears
-  (00:04-00:05); gold MO MELISSA ORTA house logo and white MARZUCCO REAL
+  (00:04-00:05); gold MO [Realtor] house logo and white MARZUCCO REAL
   ESTATE logo (00:23-00:26).
 - captions_on_screen: Burned-in English subtitles synced to speech
   (00:00-00:23), white text with drop shadow, mixing bold sans-serif and
@@ -48,8 +48,8 @@ Usage: 4061 in, 919 out, 1787 thought tokens
 - sound_effects_and_mix: Clear foreground speech over low-volume background
   music, with subtle whoosh/UI sound effects on early graphics (00:00-00:05).
 - cuts_per_10_seconds: 1.9
-- ending_and_call_to_action: Cut to black (00:23-00:26) displaying MO MELISSA
-  ORTA and MARZUCCO REAL ESTATE logos; no explicit verbal CTA.
+- ending_and_call_to_action: Cut to black (00:23-00:26) displaying MO [Realtor]
+  [Realtor] and MARZUCCO REAL ESTATE logos; no explicit verbal CTA.
 - real_filming_or_real_product_needed: The specific realtor's authentic
   likeness, voice, and personal brand/brokerage logos.
 - why_it_works: Relatable industry critique paired with dynamic kinetic

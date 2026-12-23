@@ -4,6 +4,7 @@
 // invisible layers never take clicks; text selectable and in reading
 // order; a reduced-motion version and a skip; content in an editable
 // file; a poster for a visitor without script.
+import { clientLine } from "../../../org/client-arabic/lines";
 import type { Timeline } from "./pacing";
 import type { Manifest } from "./types";
 
@@ -31,7 +32,8 @@ const CSS = [
   ".sk-poster,.sk-poster img,canvas{position:absolute;inset:0;",
   "width:100%;height:100%;object-fit:cover}",
   "canvas{display:none;pointer-events:none}",
-  ".sk-live canvas{display:block}.sk-live .sk-poster{display:none}",
+  ".sk-live canvas{display:block}",
+  ".sk-live.sk-drawn .sk-poster{display:none}",
   ".sk-copy{position:relative;padding:24px max(16px,env(safe-area-inset-left))",
   " max(24px,env(safe-area-inset-bottom));max-width:34em}",
   ".sk-live .sk-copy{position:absolute;inset:0;pointer-events:none}",
@@ -74,13 +76,16 @@ function posterOf(i: PageInput): string {
 
 export function buildPage(i: PageInput): string {
   const json = JSON.stringify(configOf(i.sets)).replace(/</g, "\\u003c");
+  const arabic = /^ar\b/i.test(i.lang ?? "");
+  const skip = arabic ? clientLine("ui-words.skip").ar : "Skip the animation";
   return ["<!doctype html>",
-    `<html lang="${esc(i.lang ?? "en")}" dir="${i.dir ?? "ltr"}">`,
+    `<html lang="${esc(i.lang ?? "en")}" dir="${i.dir
+      ?? (arabic ? "rtl" : "ltr")}">`,
     '<head><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1,'
       + 'viewport-fit=cover">',
     `<title>${esc(i.title)}</title><style>${CSS}</style></head><body>`,
-    '<a class="sk-skip" href="#sk-after">Skip the animation</a>',
+    `<a class="sk-skip" href="#sk-after">${esc(skip)}</a>`,
     `<section data-scroll-kit aria-label="${esc(i.title)}">`,
     `<div class="sk-stage">${posterOf(i)}<canvas aria-hidden="true">`
       + "</canvas>",

@@ -32,6 +32,10 @@ const CLOSED = "Card payments are not open yet.";
 const closed = async () => ({ ok: false as const,
   code: "not-connected" as const, message: CLOSED });
 
+/** A provider that takes nothing and accepts no call-back. A call-back
+ * refused here is sent again by its provider, so none is lost. */
+export const closedPort: PayPort = { create: closed, verify: closed };
+
 /** The provider's port, taking no new money while a live key meets an
  * open gate. Only the taking is refused: the world still opens, so
  * invoices, verified call-backs and releases keep working. Anything
@@ -45,5 +49,6 @@ export function launchGated(key: string, port: PayPort): PayPort {
   const hold = port.hold && { ...port.hold, createHold: closed,
     capture: closed };
   return { verify: port.verify, create: closed,
+    ...(port.paidSince ? { paidSince: port.paidSince } : {}),
     ...(hold ? { hold } : {}) };
 }

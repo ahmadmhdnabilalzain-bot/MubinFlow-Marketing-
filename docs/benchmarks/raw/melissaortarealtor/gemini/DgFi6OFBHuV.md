@@ -27,7 +27,7 @@ Usage: 5747 in, 1367 out, 2061 thought tokens
 - texture: 00:00-00:11 smooth 3D CGI render; 00:11-00:42 sharp, clean digital
   camera footage with no visible film grain.
 - people_as_ai_characters: 00:02-00:06 CGI man in grey striped sweater and
-  jeans, non-speaking, stiff motion. 00:11-00:39 Female realtor (Melissa Orta)
+  jeans, non-speaking, stiff motion. 00:11-00:39 Female realtor ([Realtor])
   in black romper and heels, long dark wavy hair, speaking with natural
   gestures; AI replication would need consistent facial identity, accurate
   lip-sync, natural finger articulation, and wardrobe continuity across
@@ -45,7 +45,7 @@ Usage: 5747 in, 1367 out, 2061 thought tokens
   warp at 00:26-00:27.
 - motion_graphics_and_onscreen_type: Bold white/black sans-serif kinetic
   typography (Latin only; no Arabic) popping in sync with speech; 00:40-00:42
-  gold 'MO MELISSA ORTA' house-roof logo and white 'MARZUCCO REAL ESTATE'
+  gold 'MO [Realtor]' house-roof logo and white 'MARZUCCO REAL ESTATE'
   wordmark.
 - captions_on_screen: 00:00-00:10 centered white bold uppercase word-by-word
   captions with glow and a water-gun emoji at 00:10; 00:11-00:39 dynamic large
@@ -61,7 +61,7 @@ Usage: 5747 in, 1367 out, 2061 thought tokens
 - cuts_per_10_seconds: 8
 - ending_and_call_to_action: 00:38-00:42 Realtor says 'Comment Lehigh for more
   info' while seated at the island, followed by an exterior shot displaying
-  Melissa Orta and Marzucco Real Estate logos.
+  [Realtor] and Marzucco Real Estate logos.
 - real_filming_or_real_product_needed: Actual interior and exterior footage of
   the specific Lehigh property, the real lot and street near Gunnery Road, and
   the real realtor's likeness and brokerage branding.

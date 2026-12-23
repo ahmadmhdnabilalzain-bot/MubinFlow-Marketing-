@@ -24,8 +24,9 @@ export async function migrate(db: SqlRunner, at: () => string,
   const files = await schemaFiles(dir);
   return db.transaction(async (tx) => {
     const wide = acrossClients(tx);
-    await wide.run(S.migrationsMake);
+    // the lock first: two at once must not both make the table
     await wide.run(S.migrationsLock);
+    await wide.run(S.migrationsMake);
     const done = new Set((await wide.run(S.migrationsDone)).rows
       .map((r) => String(r.name)));
     const applied: string[] = [];

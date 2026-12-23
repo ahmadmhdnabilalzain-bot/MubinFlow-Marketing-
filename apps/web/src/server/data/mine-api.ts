@@ -4,6 +4,7 @@
 import { storeBook } from "@payroll/marketing-signup";
 import type { Seat } from "../seat";
 import { no, seatFor, yes, type Result } from "./common";
+import { heldIntake } from "./held-intake";
 import { parseNotes } from "./mine-notes";
 
 const OWN = ["client-owner", "client-member"] as const;
@@ -52,7 +53,8 @@ export async function notesOf(seat: Seat, client: string):
 Promise<Result<{ where: string; notes: string }>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
-  const g = await s.value.ports.store.get(client, "intake", client);
-  const n = parseNotes(g.ok ? g.record.notesData : "");
+  const g = await heldIntake(s.value, client);
+  if (!g.ok) return no("internal-error", g.message);
+  const n = parseNotes(g.record?.notesData ?? "");
   return yes({ where: n.where, notes: n.notes });
 }

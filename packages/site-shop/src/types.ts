@@ -86,6 +86,8 @@ export type Order = {
   placedAt: string;
   paidAt?: string;
   deliveredAt?: string;
+  /** The cancelled order's stock has been put back. */
+  stockReleased?: boolean;
 };
 
 export type Result<T> =

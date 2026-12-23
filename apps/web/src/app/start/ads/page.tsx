@@ -5,6 +5,7 @@ import {
 } from "@payroll/contract";
 import { Submit } from "../../../components/client/submit";
 import { Card, Frame } from "../../../components/signup/frame";
+import { signedWords } from "../../../server/signed-words";
 import { requireSeat } from "../../../server/seat";
 import { appArabic } from "../../../lib/app-lines";
 import { saveAdsForm } from "./actions";
@@ -75,7 +76,7 @@ export default async function AdsForm({ searchParams }:
     {q.saved ? <p role="status" className="app-t-small">{w.saved}</p>
       : null}
     {q.error ? <p role="alert" dir="auto" className="app-t-small">
-      {w.error} {q.why ?? ""}</p> : null}
+      {w.error} {signedWords(was("why"), was("sig"))}</p> : null}
     <Card><form action={saveAdsForm} className="flex flex-col gap-5">
       <input type="hidden" name="order" value={q.order ?? ""} />
       <fieldset className="grid gap-3"><legend>{w.platforms}</legend>

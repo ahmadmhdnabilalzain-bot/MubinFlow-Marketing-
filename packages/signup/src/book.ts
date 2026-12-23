@@ -35,14 +35,24 @@ export interface Book {
   order(client: string, id: string): Promise<Order | null>;
   orders(client: string): Promise<Order[]>;
   saveOrder(o: Order): Promise<void>;
+  /** Gives the study order's credit to one order, or back (null). False
+   * when another order holds it: of two at once, one gets it. */
+  claimCredit(client: string, study: string, order: string,
+    free?: boolean): Promise<boolean>;
   /** Opens the job an order is (LEDGER 4lm step 1), once: a second
    * call for the same order gives the same job. Null when the client
    * has no folder yet. */
   openJob(client: string, order: string, kind: string, title: string):
   Promise<string | null>;
   /** Writes a payment event and the order's new state together, or
-   * neither. False when the event id had been written before. */
-  settle(p: MarketingSignupPayment, o: Order): Promise<boolean>;
+   * neither; the new state is made from the order as it is inside the
+   * write, so two payments at once lose neither. False when the event
+   * id had been written before. */
+  settle(p: MarketingSignupPayment,
+    next: Order | ((now: Order) => Order)): Promise<boolean>;
+  /** Adds fields to an order as it now stands, whoever else writes. */
+  amend(client: string, id: string, more: Partial<Order>):
+  Promise<void>;
   /** The number shown for an order's invoice: issued once. */
   invoiceNumber(i: { client: string; order: string; issuer: string;
     year: number }): Promise<string | null>;
@@ -129,6 +139,20 @@ export function storeBook(store: MarketingStore,
         : await store.create(o.client, "signup-order", to);
       if (!r.ok) throw new Error(`order not kept: ${r.code}`);
     },
+    async claimCredit(client, study, order, free) {
+      for (let i = 0; i < 5; i++) {
+        const had = await get(client, "signup-order", study);
+        const o = had?.record as Order | undefined;
+        if (!had || !o) return false;
+        if (o.creditedTo && o.creditedTo !== order) return false;
+        const { creditedTo: _was, ...rest } = o;
+        if (!free && o.creditedTo === order) return true;
+        const r = await store.replace(client, "signup-order",
+          free ? rest : { ...o, creditedTo: order }, had.version);
+        if (r.ok) return true;
+      }
+      return false;
+    },
     async openJob(client, order, kind, title) {
       const had = await list(client, "job");
       const same = had.find((j) => j.order === order);
@@ -139,20 +163,33 @@ export function storeBook(store: MarketingStore,
         by: { kind: "client", id: client } });
       return r.ok ? r.job.number : null;
     },
-    async settle(p, o) {
-      const r = await store.transaction(p.client, async (tx) => {
-        const made = await tx.create(p.client, "signup-payment", p);
-        if (!made.ok) return made;
-        const had = await tx.get(p.client, "signup-order", o.id);
-        if (!had.ok) return had;
-        const paid = (had as unknown as { record: Order }).record.state
-          === "paid";
-        if (paid && o.state !== "paid") return made;
-        return tx.replace(p.client, "signup-order", o, had.version);
-      });
-      if (r.ok) return true;
-      if (r.code === "exists") return false;
-      throw new Error(`payment not kept: ${r.code}`);
+    async amend(client, id, more) {
+      for (let tries = 0; tries < 5; tries++) {
+        const had = await get(client, "signup-order", id);
+        if (!had) return;
+        const r = await store.replace(client, "signup-order",
+          { ...had.record as Order, ...more }, had.version);
+        if (r.ok) return;
+      }
+      throw new Error("order not kept: it kept changing");
+    },
+    async settle(p, next) {
+      for (let tries = 0; ; tries++) {
+        const r = await store.transaction(p.client, async (tx) => {
+          const made = await tx.create(p.client, "signup-payment", p);
+          if (!made.ok) return made;
+          const had = await tx.get(p.client, "signup-order", p.order);
+          if (!had.ok) return had;
+          const now = (had as unknown as { record: Order }).record;
+          const to = typeof next === "function" ? next(now) : next;
+          // a paid order stays paid
+          if (now.state === "paid" && to.state !== "paid") return made;
+          return tx.replace(p.client, "signup-order", to, had.version);
+        });
+        if (r.ok) return true;
+        if (r.code === "exists") return false;
+        if (tries >= 4) throw new Error(`payment not kept: ${r.code}`);
+      }
     },
     async invoiceNumber(i) {
       const r = await store.issueInvoiceNumber(cap, { issuer: i.issuer,

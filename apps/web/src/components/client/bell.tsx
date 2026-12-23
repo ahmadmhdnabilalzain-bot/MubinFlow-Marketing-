@@ -1,6 +1,6 @@
 "use client";
 // The bell: what the client has been told, with the unread count
-// (LEDGER 4qu). The shell's owner places it in the header. It reads
+// (LEDGER 4qu). It sits in the header of the client pages. It reads
 // the same client API a mobile app reads, and marks all read when it
 // is opened. `initial` lets a page render it with numbers already in.
 import { useCallback, useEffect, useRef, useState } from "react";

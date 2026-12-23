@@ -15,7 +15,11 @@ export interface TierChoice { tier: Tier; reason: string }
 export function hasWebgl(doc: Document = document): boolean {
   try {
     const c = doc.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as
+      WebGLRenderingContext | null;
+    // a browser allows few contexts: the probe gives its own back
+    gl?.getExtension?.("WEBGL_lose_context")?.loseContext();
+    return !!gl;
   } catch { return false; }
 }
 

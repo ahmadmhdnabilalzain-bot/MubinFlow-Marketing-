@@ -41,11 +41,12 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Contact box: 'CALL / WHATSAPP +971 54 445 2993'
+**ending_and_call_to_action**: Contact box: 'CALL / WHATSAPP [phone]'
   and 'www.albannaadvocates.com'.
 
-**what_it_does**: Celebrates the 55th UAE National Day while promoting Ibrahim
-  Al Banna Advocates.
+**what_it_does**: Celebrates the 55th UAE National Day while promoting [Lawyer
+B]
+   Advocates.
 
 **real_product_or_venue_needed**: No, purely digital graphic.
 

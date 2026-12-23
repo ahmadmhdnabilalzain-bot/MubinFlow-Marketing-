@@ -78,8 +78,18 @@ describe("the home banner and the tiles", () => {
       expect(h).toContain(lang === "en" ? "Questions for you" : "أسئلة لك");
       expect(h).not.toContain(lang === "en" ? "Something waits"
         : "هناك ما ينتظرك");
-      expect(h).toContain('href="/client/questions"');
+      // the old address only sends on to the set-up, which asks none
+      expect(h).toContain('href="/client/chat"');
     });
+  it("leads from the questions tile to the chat", async () => {
+    hoisted.counts.open = 2;
+    const { prelude } = await prerender(await ClientHome());
+    const page = await new Response(prelude as never).text();
+    expect(page).not.toContain('href="/client/questions"');
+    const count = page.indexOf('data-testid="questions-count"');
+    const tile = page.slice(page.lastIndexOf("href=", count), count);
+    expect(tile.startsWith('href="/client/chat"')).toBe(true);
+  });
   it("is clear with nothing waiting and nothing asked", async () => {
     const h = await banner(0, 0);
     expect(h).toContain('data-state="clear"');

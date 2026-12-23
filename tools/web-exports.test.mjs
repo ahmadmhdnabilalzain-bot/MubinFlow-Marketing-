@@ -2,7 +2,7 @@
 // answer reads into a format, a width and a frame rate; the build's
 // own files are the proof it reaches the bake. Each test fails when
 // the choice cannot get from the order to the hand-off folder.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

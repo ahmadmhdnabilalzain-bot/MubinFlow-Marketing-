@@ -58,10 +58,15 @@ The pages show `access_token` as a parameter: it goes in the body of a
 POST and in the query of a GET or DELETE, and is scrubbed from every
 message the connector gives. Records and the ledger never hold it.
 
+## Renewing the token
+
+`refresh` renews a long-lived token once it is a day old
+(long-lived-tokens page, read 2026-12-23) and sets `lapsesOn` 60 days
+on. A refusal is `token-lapsed`, in words that ask the client to link
+again; a fault or a wait is not called a lapse.
+
 ## Not found (confirm with the platform)
 
-- Refreshing a long-lived token (`refresh` is `operation-not-offered`;
-  link again when a token lapses).
 - Rate-limit headers or codes beyond HTTP 429 and `Retry-After`;
   only 401 is read as a lapsed token.
 - A payment or restriction state for an account.

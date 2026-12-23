@@ -16,6 +16,9 @@ export type Backup = {
   files: SiteFile[]; notes: string[];
   /** What this grant cannot reach, told to the client. */
   limits: string[];
+  /** Paths on the host that this route cannot copy faithfully; a
+   * rollback leaves them as they are. */
+  uncopied?: string[];
   /** The version or deployment live at the time. */
   liveRef?: string;
   /** Each page's state then, where the host has one (draft, publish). */

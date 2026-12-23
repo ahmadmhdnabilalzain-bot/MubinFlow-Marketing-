@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 
 const req = createRequire(new URL(
   '../../packages/site-shaders/package.json', import.meta.url));
@@ -121,7 +122,7 @@ export async function shootPiece(o) {
   return files;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const [url, out, key, y, wait] = process.argv.slice(2);
   if (!url || !out) {
     console.error('usage: effects-shoot.mjs <url> <out> [key] [y] [ms]');

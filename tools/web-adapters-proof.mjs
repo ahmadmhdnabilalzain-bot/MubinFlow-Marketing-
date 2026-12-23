@@ -7,6 +7,7 @@
 //   node --import tsx tools/web-adapters-proof.mjs <out-dir>
 import fs from 'node:fs';
 import path from 'node:path';
+import { emptyDir } from './live/empty-dir.mjs';
 import { spawnSync } from 'node:child_process';
 import zlib from 'node:zlib';
 import { assemble } from './lib/web-assemble.mjs';
@@ -15,8 +16,7 @@ import { BAKE_BLOCKS, BLOCKS, page, PICTURE }
   from './live/web-adapters/markup-page.mjs';
 import { measure } from './live/web-adapters/measure-markup.mjs';
 
-const out = path.resolve(process.argv[2] ?? 'lab/reach/adapters-markup');
-fs.rmSync(out, { recursive: true, force: true });
+const out = emptyDir(process.argv[2] ?? 'lab/reach/adapters-markup');
 const say = (s) => process.stdout.write(`${s}\n`);
 const ff = (...a) => spawnSync('ffmpeg', ['-v', 'error', '-y', ...a]);
 

@@ -139,7 +139,7 @@ export type MarketingToolOptions = {
 /** Everything a tool needs. */
 export type MarketingToolEnv = {
   ports: MarketingToolPorts;
-  flagger: Pick<MarketingFlagger, "flagAction">;
+  flagger: Pick<MarketingFlagger, "flagAction" | "flagSend">;
   opts: MarketingToolOptions; run: MarketingToolRun;
   /** What this run has read of documents, and of paged answers. */
   reads?: MarketingReads;

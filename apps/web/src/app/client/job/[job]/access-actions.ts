@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import {
   giveAccess, removeAccess, type AccessDone,
 } from "../../../../server/data/mine-launch";
+import { noteTyped } from "../../../../server/job-typed";
 import { requireClientPerson } from "../../../../server/seat";
 
 function back(job: string, r: AccessDone, done: string): never {
@@ -16,9 +17,11 @@ function back(job: string, r: AccessDone, done: string): never {
 export async function giveHostAccess(f: FormData) {
   const seat = await requireClientPerson();
   const job = String(f.get("job") ?? "");
-  back(job, await giveAccess(seat, seat.client, job, {
+  const r = await giveAccess(seat, seat.client, job, {
     accountId: String(f.get("accountId") ?? ""),
-    token: String(f.get("token") ?? "") }), "saved");
+    token: String(f.get("token") ?? "") });
+  await noteTyped(seat, job, f, !r.ok);
+  back(job, r, "saved");
 }
 
 export async function removeHostAccess(f: FormData) {

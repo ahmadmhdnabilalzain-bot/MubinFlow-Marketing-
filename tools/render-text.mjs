@@ -2,6 +2,7 @@
 // Usage: node tools/render-text.mjs <url> [--wait ms]
 // Uses the pre-installed Playwright Chromium. Prints nothing else.
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 
 export function parseArgs(argv) {
   const url = argv.find((a) => /^https?:\/\//.test(a));
@@ -28,4 +29,4 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

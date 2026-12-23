@@ -52,9 +52,11 @@ export function briefProblems(text) {
   return out;
 }
 // Only the files of the folder are briefs: a subfolder such as
-// attachments/ holds material for a brief, not a brief.
+// attachments/ holds material for a brief, not a brief, and the lead's
+// own notes are sent to no worker.
 export const briefFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true })
-  .filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => e.name);
+  .filter((e) => e.isFile() && e.name.endsWith('.md')
+    && e.name !== 'lead-notes.md').map((e) => e.name);
 const briefs = () => briefFiles(path.join(ROOT, 'docs/briefs'));
 
 test('1a: attachments are not briefs; a real brief missing a part fails',

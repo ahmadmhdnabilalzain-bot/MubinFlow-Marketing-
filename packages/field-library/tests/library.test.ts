@@ -239,6 +239,10 @@ describe("the quarter and the folder", () => {
       scriptedReader({ a: { ...study(["x"]), offers: [{
         text: "call 0501234567", where: "p", on: TODAY }] } })));
     expect(() => checkRecord(r2)).toThrow(/phone/);
+    const r3 = await buildRecord(WIDGETS, TOWN, method([src],
+      scriptedReader({ a: { ...study(["x"]), offers: [{
+        text: "اتصل ٠٥٠١٢٣٤٥٦٧", where: "p", on: TODAY }] } })));
+    expect(() => checkRecord(r3)).toThrow(/phone/);
   });
 });
 

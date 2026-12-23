@@ -4,7 +4,7 @@ Piece: https://www.instagram.com/reel/DgfQ9fzBA2k/
 Model: gemini-4-hydrogen; status completed; id None
 Usage: 3541 in, 1138 out, 701 thought tokens
 
-- summary: A 21-second vertical community announcement by Melissa Orta
+- summary: A 21-second vertical community announcement by [Realtor]
   (Marzucco Real Estate) promoting a December 19th Christmas diaper, baby
   wipes, and toy drive at Victory Church in Lehigh Acres.
 - format_and_length: 9:16 vertical, 21 seconds (00:00-00:21).
@@ -42,7 +42,7 @@ Usage: 3541 in, 1138 out, 701 thought tokens
   logo reveal (00:18).
 - motion_graphics_and_onscreen_type: Bold sans-serif Latin text (white, black,
   blue) with pop/slide animations; 3D-style square icons for Sponsors,
-  Donations, Volunteers (00:12); 'MO Melissa Orta' gold house logo and
+  Donations, Volunteers (00:12); 'MO [Realtor]' gold house logo and
   'Marzucco Real Estate' white wordmark (00:18-00:21). No Arabic text.
 - captions_on_screen: Burned-in centered white and black sans-serif captions
   synced word-by-word throughout 00:00-00:18 in English, with a white pill
@@ -57,7 +57,7 @@ Usage: 3541 in, 1138 out, 701 thought tokens
   voice mixed clearly above the background music.
 - cuts_per_10_seconds: 4.3
 - ending_and_call_to_action: 00:15-00:21: Presenter asks viewers to 'Message
-  us to get involved' and share the video, ending on the Melissa Orta /
+  us to get involved' and share the video, ending on the [Realtor] /
   Marzucco Real Estate logo card.
 - real_filming_or_real_product_needed: Real presenter likeness, the actual
   Victory Church exterior/parking lot location in Lehigh Acres, and authentic

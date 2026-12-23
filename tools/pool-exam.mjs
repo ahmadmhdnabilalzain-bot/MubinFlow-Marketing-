@@ -16,6 +16,7 @@ import { lineOf, modeLine, serviceVerdict } from "./lib/pool-exam-mark.mjs";
 import { openHoldFile, sitCase } from "./lib/pool-exam-run.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { loaderProblem, loaderState } from "./lib/pool-exam-loader.mjs";
+import { pathToFileURL } from 'node:url';
 
 export function parse(argv) {
   const a = { _: [] };
@@ -105,7 +106,7 @@ async function main(argv) {
   return r.verdict.pass ? 0 : 1;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main(process.argv.slice(2)).then((c) => process.exit(c), (e) => {
     console.error(e.message); process.exit(2);
   });

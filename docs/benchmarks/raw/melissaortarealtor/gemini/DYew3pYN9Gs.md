@@ -6,7 +6,7 @@ Usage: 5117 in, 1195 out, 779 thought tokens
 
 - summary: A 36-second vertical real estate tour showcasing a modern white-
   and-black home in Lehigh Acres, Florida, priced under $430k, hosted by
-  realtor Melissa Orta.
+  realtor [Realtor].
 - format_and_length: Vertical 9:16, 36 seconds (00:00–00:36).
 - hook_first_2s: 00:00–00:02: Wide exterior shot of the house with 3D-tracked
   text 'IN NAPLES' on the driveway and '$1,000,000' above the roof as the
@@ -26,7 +26,7 @@ Usage: 5117 in, 1195 out, 779 thought tokens
   and vibrant greens.
 - texture: Sharp, clean digital footage with minimal grain; 3D-tracked CGI
   text overlays.
-- people_as_ai_characters: One female realtor (Melissa Orta) in a black
+- people_as_ai_characters: One female realtor ([Realtor]) in a black
   sleeveless mini dress and black heels, dark long hair. Speaks on camera
   (00:00–00:04, 00:18–00:22, 00:29–00:33) and poses (00:27–00:29). AI would
   need to maintain facial consistency, lip-sync, natural walking gait, and
@@ -43,7 +43,7 @@ Usage: 5117 in, 1195 out, 779 thought tokens
 - motion_graphics_and_onscreen_type: Bold sans-serif and serif Latin fonts.
   3D-tracked 'IN NAPLES', '$1,000,000' (00:00–00:01), 'ACCENT WALL' (00:11),
   'LEE BLVD' with 'Your Home' arrow (00:27). Ending logos: glowing gold 'MO
-  MELISSA ORTA' and 'MARZUCCO REAL ESTATE' (00:34–00:36).
+  [Realtor]' and 'MARZUCCO REAL ESTATE' (00:34–00:36).
 - captions_on_screen: Burned-in English captions throughout (00:00–00:33),
   mixing serif and bold sans-serif styles with pop-in and blur animations.
 - music: Upbeat synth-pop track with male vocals ('The morning light is
@@ -56,7 +56,7 @@ Usage: 5117 in, 1195 out, 779 thought tokens
   pops; voice sits clearly above the music.
 - cuts_per_10_seconds: 6
 - ending_and_call_to_action: 00:32–00:36: Realtor says 'Message me before it's
-  gone,' followed by rear exterior shot with 'MO MELISSA ORTA' and 'MARZUCCO
+  gone,' followed by rear exterior shot with 'MO [Realtor]' and 'MARZUCCO
   REAL ESTATE' logos.
 - real_filming_or_real_product_needed: Actual property footage and the real
   estate agent's likeness are required for an authentic listing.

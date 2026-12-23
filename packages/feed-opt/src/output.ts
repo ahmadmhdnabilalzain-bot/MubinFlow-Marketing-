@@ -1,6 +1,9 @@
 import type { Accepted, Channel, Lang } from "./schema";
 
-const cell = (s: string): string => `"${s.replace(/"/g, '""')}"`;
+/** A spreadsheet runs a cell that starts like this, spaces or not. */
+const FORMULA = /^[\s\uFEFF]*[=+\-@]|^[\t\r]/;
+const cell = (s: string): string =>
+  `"${(FORMULA.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
 
 /**
  * Feed rows for accepted answers only, as CSV text for one channel and

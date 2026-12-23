@@ -36,7 +36,17 @@ async function main() {
   const s = await signupOf(h, { paymentsOn: () => true });
   const sent = await signUp(h, s);
   say("2 client signed up, order chosen", sent);
-  await pay(s, sent.client, sent.order);
+  say("2b production with no Stripe: asked to pay", await s.flow.pay(
+    sent.client, sent.order, { success: "/ok", cancel: "/no" }));
+  const forged = scriptedPay("scripted-secret").call({ id: "evt-0",
+    kind: "paid", session: "s", client: sent.client, period: sent.order,
+    amount: 100, currency: "AED" });
+  say("3 production, a call-back signed with the test secret",
+    await s.callback(forged.body, forged.signature));
+  // the payment steps need a provider: the test one, outside production
+  process.env["NODE_ENV"] = "development";
+  const dev = await signupOf(h, { paymentsOn: () => true });
+  await pay(dev, sent.client, sent.order);
   await mail(h, db, (t) => { ms = t; });
   await guards();
   await h.close();
@@ -76,10 +86,6 @@ async function pay(s: S, client: string, id: string) {
   const event = { id: "evt-1", kind: "paid" as const,
     session: o.session!, client, period: id, amount: o.grossFils,
     currency: "AED" };
-  const forged = scriptedPay("scripted-secret").call(event);
-  say("3 call-back signed with the repository's test secret",
-    await s.callback(forged.body, forged.signature));
-  say("3b order after it", (await owed()).state);
   const own = s.callPending(event);
   say("4 signed call-back", await s.callback(own.body, own.signature));
   say("4b the same again", await s.callback(own.body, own.signature));

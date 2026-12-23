@@ -16,8 +16,8 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "people": "none",
  "motion_graphics": "not present",
  "type_latin_arabic": "Arabic calligraphy and sans-serif, Latin sans-serif",
- "onscreen_text_quote": "عيدكم مبارك Eid Mubarak عبد الله العوضي ومشاركوه
-  ABDULLA ALAWADI & ASSOCIATES",
+ "onscreen_text_quote": "عيدكم مبارك Eid Mubarak [Lawyer A] ومشاركوه
+  [Lawyer A] & ASSOCIATES",
  "sound_music_voice": "not present",
  "spoken_language": "none",
  "edit_pace": "not present",

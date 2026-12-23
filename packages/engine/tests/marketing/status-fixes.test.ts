@@ -90,10 +90,12 @@ describe("dates against every earlier step", () => {
       { reviews: [review] }))).toBe("ok");
   });
   it("a review is not before another review", () => {
-    const two = e.reviewers[1];
-    if (!two) return;
-    const m = { kind: "review", by: two, verdict: "agree", date: D1 };
-    expect(code(run(e, "in-review", m, f, { reviews: [review] })))
+    // an artifact with two reviewers: with one the rule has no case
+    const both = entries.find((x) => x.reviewers.length > 1)!;
+    const [one, two] = both.reviewers;
+    const first = { by: one!, verdict: "agree" as const, date: D2 };
+    const m = { kind: "review", by: two!, verdict: "agree", date: D1 };
+    expect(code(run(both, "in-review", m, {}, { reviews: [first] })))
       .toBe("date-too-early");
   });
   it("an approval is not before the sign-off", () => {

@@ -45,7 +45,7 @@ Usage: 5851 in, 1184 out, 933 thought tokens
 - effects: Speed ramps with directional motion blur between shots; dark
   vignette fade at 00:40 for logo overlay.
 - motion_graphics_and_onscreen_type: Latin sans-serif text; green circular
-  phone icon pop-up at 00:39; gold 'MO MELISSA ORTA' logo and white 'MARZUCCO
+  phone icon pop-up at 00:39; gold 'MO [Realtor]' logo and white 'MARZUCCO
   REAL ESTATE' wordmark at 00:40-00:43.
 - captions_on_screen: Burned-in English subtitles in bold white sans-serif,
   centered, popping in word-by-word or in short phrases during spoken segments
@@ -60,7 +60,7 @@ Usage: 5851 in, 1184 out, 933 thought tokens
   whooshes on speed-ramp transitions, and music ducked under clear dialogue.
 - cuts_per_10_seconds: 3.5
 - ending_and_call_to_action: 00:39-00:43: Agent says 'Call me for more
-  information' with a green phone icon, followed by 'MO MELISSA ORTA' and
+  information' with a green phone icon, followed by 'MO [Realtor]' and
   'MARZUCCO REAL ESTATE' logos.
 - real_filming_or_real_product_needed: Real property interiors/exterior and
   the actual realtor's likeness for authentic real estate representation.

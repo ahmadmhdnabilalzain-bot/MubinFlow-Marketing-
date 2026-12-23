@@ -6,6 +6,14 @@
   "A scan test fails on a file in none of the lists."
  ],
  "routes": [
+  {
+   "files": [
+    "tools/lib/social-direct.mjs",
+    "tools/social-film-board.mjs"
+   ],
+   "kind": "text",
+   "why": "a piece's pictures directed again; the reel's script"
+  },
     {
       "why": "the website documents' writer seats (W-SITE-DOCS)",
       "files": [
@@ -128,7 +136,7 @@
   },
   {
    "files": [
-    "tools/lib/people-door.mjs"
+    "tools/lib/people-take.mjs"
    ],
    "kind": "picture",
    "why": "people frames: the loop, Nano Banana 3 render"

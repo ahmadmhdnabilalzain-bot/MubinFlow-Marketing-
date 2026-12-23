@@ -2,6 +2,7 @@
 // Kinds: permissive, weak-copyleft, copyleft, network-copyleft,
 // source-available. See library/m4/licence-and-hosting.md.
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const STOP = 'stop';
 const CHECK = 'check';
@@ -51,7 +52,7 @@ export function fitAll(tools, plan) {
   return tools.map((t) => fit(t, plan));
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1])) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   for (const r of fitAll(d.tools, d.plan)) {
     console.log(`${r.name}: ${r.verdict}${r.findings.length

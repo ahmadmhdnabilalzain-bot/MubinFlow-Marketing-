@@ -17,6 +17,7 @@ import {
 } from "./common";
 import { marketingInvoiceFor } from "./billing-invoice";
 import { marketingOrderPaidByEvent } from "./billing-order";
+import { marketingBindSavedPlan } from "./billing-plan-bind";
 import { MarketingEventIn } from "./input";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -120,7 +121,10 @@ async function apply(e: Env, f: Found, id: string, kind: string,
     if (cur.record.for.kind === "service") {
       return serviceEffect(st, client, cur.record, p.next, w);
     }
-    if (p.next !== "failed") return w;
+    if (p.next !== "failed") {
+      const b = await marketingBindSavedPlan(st, client, next);
+      return !b || b.ok ? w : b;
+    }
     const plans = await st.list(client, "plan-approval",
       (a) => a.charge === f.charge.id);
     for (const a of plans.ok ? plans.records : []) {

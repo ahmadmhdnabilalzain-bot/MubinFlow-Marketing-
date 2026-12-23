@@ -13,6 +13,7 @@ import { pgSessionStore } from "./sessions";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKitFull, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
+import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
 import { chooseSession } from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,
@@ -86,6 +87,8 @@ export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
   vault: Vault; built: Built; finishing: Finishing;
   operator: OperatorService;
+  /** Counts tries for the doors that have a limit (support). */
+  tries: ReturnType<typeof marketingPgTries>;
   /** The service terms in force (set by the operator). */
   terms: TermsCell;
   /** What site set-up is given: the deploy options, the purposes. */
@@ -263,6 +266,7 @@ Promise<ProdHost> {
     vendors);
   const { close: _c, ...rest } = pg;
   const host = { ...rest, ports, config, db, pg, vault, built, vendors,
+    tries: marketingPgTries(db),
     time: d.time,
     ...inner, report: () => parts.report(d.time.iso()),
     setPart: (id: string, state: PartState, note: string) =>

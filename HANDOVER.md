@@ -6,37 +6,41 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 07:16Z (read this before the rest)
+## 23 December, 07:40Z (read this before the rest)
 
 The owner asked for a line by line audit of the whole repository, the
 fixes, and the running work carried on, with as many sessions as
 possible. State:
 - Audit, first round: all 22 parts reported and joined, about 317 errors
-  mended (10 critical, 87 high). Unread: most of the visual packages and
-  the site tools, some other tools, most old tests. Reports are the last
-  message of each session, never a pushed file (public repository).
+  mended (10 critical, 87 high). Reports are the last message of each
+  session, never a pushed file (public repository).
 - Audit, second round: brief docs/briefs/w-audit-round2.md, open items in
   each session's first message, each on `claude/w-round2-<unit>`.
-  Reviewed and merged in scratchpad/join2, last tests running, not yet
-  pushed: make, core. Sent back with corrections: rules (a person must be
-  able to release a flagged send; the web app must not import the host).
-  Running: host, core-z, reach, web, service, site-a, site-b, visuals-a,
-  visuals-b, brand, sites, media, connect-b, infra (also splits the
-  `quick` job, which outran its 20 minutes), ledger (rules due 23 and 24
-  December). Still to start: engine, social tests. Also running: the full
-  suite (claude/w-cont-suite).
-- Joining: scratchpad/join2, merge, tools/lead/regen.sh, tests, one push.
+  Read by the lead and joined: make, core, visuals-a, visuals-b, brand,
+  connect-b (first part), ledger, site-a, site-b, web, rules, host,
+  sites, media, core-z, infra. Those still at work push more commits:
+  join again. Sent back: service (approved pieces becoming posts; the
+  half-price batch path is put back), reach. Running: engine, social,
+  forms, connect-b (second part), infra (148 benchmark files, whose
+  personal details were replaced, need recording in the pool; it also
+  splits the `quick` job), the full suite (claude/w-cont-suite).
+- Known red on this commit: pool ingest-check (infra has it); the
+  website's search facts; three register tests that wait for guides
+  (no-small-limits, reference-consumers, action sites).
+- Joining: scratchpad/join3, merge, tools/lead/regen.sh, tests, one push.
 - Pool (4zt, 4zx): w-guides-bind runs on the lead's machine. The social
   side is proven live (lab/w-guides-bind). It now adds the website: every
   step recorded on our two orders must open the guides of its own work,
   with a replay as the test.
-- Website: seven pages in both languages are built; NOT ready. Before 22
-  December, 20:41Z, no step could open its own guide, so words and design
-  are judged again with the guides and what fails is made again (4zx);
-  the concept he approved stays. A last round runs on the lead's machine
-  (claude/w-cont-site): own screens for the home page, larger Marketing
-  screens, whole phones, Arabic screens, founder and company facts. The
-  old site is live; nothing is deployed before he approves.
+- Website: seven pages in both languages are built and its last round is
+  joined (own screens for the home page, larger Marketing screens, whole
+  phones, founder and company facts). NOT ready. Before 22 December,
+  20:41Z, no step could open its own guide, so words and design are
+  judged again with the guides and what fails is made again (4zx); the
+  concept he approved stays. Then `website-build` runs through the flow
+  so the order records the build. Seen by the lead: the founder's line on
+  About is too loud; some demo screens on Arabic pages are in English.
+  The old site is live; nothing is deployed before he approves.
 - Founder and founding date are ANSWERED (4zw): Ahmad Alzain, founder of
   QuotesDone Technologies; MubinFlow is its product; June 2026 from the
   licence. Nothing else of the licence is filed or published.
@@ -55,7 +59,7 @@ possible. State:
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T07:16Z (lead)
+Updated: 2026-12-23T07:40Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this

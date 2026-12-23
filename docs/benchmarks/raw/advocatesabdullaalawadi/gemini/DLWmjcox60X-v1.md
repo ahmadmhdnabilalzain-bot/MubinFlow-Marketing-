@@ -15,8 +15,8 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "people": "four real men in suits standing in front of bookshelves",
  "motion_graphics": "static logo, social icons, and blue gradient overlay",
  "type_latin_arabic": "both Latin sans-serif and Arabic lettering",
- "onscreen_text_quote": "ABDULLA ALAWADI & ASSOCIATES Call to find our more +971
-  56 166 6558",
+ "onscreen_text_quote": "[Lawyer A] & ASSOCIATES Call to find our more +971
+  [phone]",
  "sound_music_voice": "not present",
  "spoken_language": "none",
  "edit_pace": "not present",

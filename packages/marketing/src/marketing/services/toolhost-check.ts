@@ -51,7 +51,9 @@ type Target = { url: string; shown: string; local: boolean;
 /** A page under the preview's own address, or null: a preview may be
  * served under a path, and no step of the page path may leave it. */
 function inPreview(base: URL, path: string): URL | null {
-  if (path.startsWith("//") || /\\|%2f|%5c/i.test(path)) return null;
+  // the query is data; only the page's own path can climb
+  const page = path.split(/[?#]/)[0]!;
+  if (path.startsWith("//") || /\\|%2f|%5c/i.test(page)) return null;
   const u = new URL(`.${path}`, base);
   return u.href.startsWith(base.href) ? u : null;
 }

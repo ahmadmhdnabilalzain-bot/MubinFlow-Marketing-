@@ -37,6 +37,26 @@ export async function buildProps(items) {
   return out;
 }
 
+/** The ffmpeg call that lays `files` out in a grid; one picture alone
+ * is copied, since the grid filter needs two. */
+export function sheetArgs(files, cols, px, out) {
+  const list = files.flatMap((f) => ['-i', f]);
+  const layout = files.map((_, k) =>
+    `${(k % cols) * px}_${Math.floor(k / cols) * px}`).join('|');
+  const grid = files.length < 2 ? [] : ['-filter_complex',
+    `xstack=inputs=${files.length}:layout=${layout}`];
+  return ['-y', '-v', 'error', ...list, ...grid, '-frames:v', '1', out];
+}
+
+/** How many props a sheet holds, as typed: a whole number above zero. */
+export function sheetSize(word) {
+  const n = Number(word);
+  if (!(Number.isInteger(n) && n > 0)) {
+    throw new Error('sheets needs how many props a sheet holds');
+  }
+  return n;
+}
+
 async function sheet(name, items, az = 35, cols = 5, px = 360) {
   const v = await openViewer(ROOT, HELD);
   const dir = path.join(HELD, '_sheets', name);
@@ -52,12 +72,8 @@ async function sheet(name, items, az = 35, cols = 5, px = 360) {
   } finally { await v.close(); }
   cols = Math.min(cols, items.length);
   const rows = Math.ceil(items.length / cols);
-  const list = items.map((i) => ['-i', path.join(dir, `${i.id}.jpg`)])
-    .flat();
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...list,
-    '-filter_complex', `xstack=inputs=${items.length}:layout=${
-      items.map((_, k) => `${(k % cols) * px}_${Math.floor(k / cols) * px}`)
-        .join('|')}`, '-frames:v', '1', path.join(dir, '_sheet.jpg')]);
+  const r = spawnSync('ffmpeg', sheetArgs(items.map((i) =>
+    path.join(dir, `${i.id}.jpg`)), cols, px, path.join(dir, '_sheet.jpg')));
   if (r.status !== 0) throw new Error(String(r.stderr));
   console.log(`sheet ${path.join(dir, '_sheet.jpg')} (${rows} rows)`);
 }
@@ -132,7 +148,7 @@ async function main(argv) {
   else if (cmd === 'catalogue') await writeCatalogue(pickProps(rest));
   else if (cmd === 'sheets') {
     const all = pickProps(rest.slice(1));
-    const n = Number(rest[0]);
+    const n = sheetSize(rest[0]);
     for (let i = 0; i * n < all.length; i++) {
       const part = all.slice(i * n, (i + 1) * n);
       console.log(`sheet ${i}: ${part.map((p) => p.id).join(' ')}`);

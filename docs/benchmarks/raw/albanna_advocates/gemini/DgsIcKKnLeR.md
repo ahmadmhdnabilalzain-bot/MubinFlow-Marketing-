@@ -33,7 +33,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **effects**: Drop shadows, angled color banners, gold curved divider at bottom.
 
-**motion_graphics_and_onscreen_type**: IBRAHIM AL BANNA; ARBITRATION IN DIAC;
+**motion_graphics_and_onscreen_type**: [Lawyer B]; ARBITRATION IN DIAC;
   EXPERT LEGAL REPRESENTATION; Commercial Disputes; Construction & Development;
   Enforcement of Arbitral Awards.
 
@@ -47,7 +47,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Bottom banner with phone '+971 54 445 2993' and
+**ending_and_call_to_action**: Bottom banner with phone '[phone]' and
   website 'www.albannaadvocates.com'.
 
 **what_it_does**: Promotes legal representation services for DIAC arbitration in

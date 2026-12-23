@@ -31,7 +31,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   overlay.
 
 **motion_graphics_and_onscreen_type**: Static text: 'ARBITRATION & COMPLEX
-  DISPUTES', 'EXPERT REPRESENTATION', 'Suhail Rana'.
+  DISPUTES', 'EXPERT REPRESENTATION', '[Lawyer E]'.
 
 **captions_or_subtitles_on_screen**: not visible
 
@@ -43,7 +43,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Call/WhatsApp '+971 54 445 2993',
+**ending_and_call_to_action**: Call/WhatsApp '[phone]',
   'www.albannaadvocates.com', 'DUBAI, UAE'.
 
 **what_it_does**: Promotes international arbitration and litigation legal

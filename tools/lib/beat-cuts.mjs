@@ -37,10 +37,10 @@ export function beatsRefusal(spec) {
     out.push(`beats.bed is one of ${Object.keys(BEDS).join(', ')}`);
   }
   const c = spec.cuts;
-  if (c !== undefined && (!Array.isArray(c) || c.length > 20
+  if (c !== undefined && (!Array.isArray(c)
     || c.some((x) => !num(x) || x <= 0 || x > 120))) {
-    out.push('beats.cuts is up to 20 times in seconds (more than 0, at '
-      + 'most 120) where the edit would cut');
+    out.push('beats.cuts is times in seconds (more than 0, at most 120) '
+      + 'where the edit would cut');
   }
   if (spec.within !== undefined && !(num(spec.within)
     && spec.within >= 0.02 && spec.within <= 0.5)) {

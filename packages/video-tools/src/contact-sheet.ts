@@ -7,6 +7,7 @@ import { join } from "node:path";
 import {
   findCuts, frameRate, MotionCheckError, readThumbs, steps,
 } from "./motion-checks";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 export const SHEET_COLUMNS = 6;
 export const SHEET_ROWS = 6;
@@ -58,10 +59,12 @@ function labelled(w: number, h: number, font?: string): string {
 function tiled(file: string, out: string, picks: number[], cell: string,
   cols: number, rows: number): void {
   const pick = picks.map((n) => `eq(n\\,${n})`).join("+");
-  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", file, "-fps_mode",
-    "passthrough", "-vf",
-    `select=${pick},${cell},tile=${cols}x${rows}:padding=2:margin=2:color=gray`,
-    "-frames:v", "1", out], { stdio: ["ignore", "ignore", "pipe"] });
+  const tile = `tile=${cols}x${rows}:padding=2:margin=2:color=gray`;
+  const args = ["-y", "-v", "error", "-i", file, "-fps_mode",
+    "passthrough", "-vf", `select=${pick},${cell},${tile}`, "-frames:v",
+    "1", out];
+  execFileSync("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"],
+    ...ffLimit("ffmpeg", args) });
 }
 
 export async function contactSheet(file: string, outDir: string,

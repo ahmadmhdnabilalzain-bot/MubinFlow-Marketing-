@@ -41,16 +41,16 @@ const cfg = (o: object = {}): any => ({ endpointId: "ep_x",
   microsPerSecond: 372, capMicros: 50_000, ...o });
 
 describe("the host's RunPod shot engine", () => {
-  it("refuses without a measured rate, and over the cap", () => {
+  it("refuses without a measured rate; no money figure stops it", () => {
     expect(runpodShotGuard(cfg({ secondsPerFrame: undefined }), 1))
       .toContain("not estimated");
     expect(runpodShotGuard(cfg(), 10)).toBeUndefined();
-    expect(runpodShotGuard(cfg(), 100)).toContain("over the cap");
+    expect(runpodShotGuard(cfg(), 100)).toBeUndefined();
     expect(runpodShotGuard(cfg(), 10, 64)).toBeUndefined();
-    expect(runpodShotGuard(cfg(), 10, 512)).toContain("over the cap");
+    expect(runpodShotGuard(cfg(), 10, 512)).toBeUndefined();
     const m = cfg({ samplesMeasured: 16 });
     expect(runpodShotGuard(m, 10, 16)).toBeUndefined();
-    expect(runpodShotGuard(m, 10, 100)).toContain("over the cap");
+    expect(runpodShotGuard(m, 10, 100)).toBeUndefined();
   });
   it("says so when the key is not stored, and sends nothing", async () => {
     const seen: string[] = [];

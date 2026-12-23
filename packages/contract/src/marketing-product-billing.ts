@@ -93,6 +93,16 @@ const ChargeFor = z.discriminatedUnion("kind", [
     kind: z.literal("plan"),
     planApproval: MarketingId,
     contentCreatingBudget: Money,
+    /** The approval as the client gave it, kept with the claim so
+     * that whoever settles the charge puts the plan in force. */
+    approval: z.strictObject({
+      period: MarketingPeriod,
+      approvedBy: MarketingSigner,
+      approvedAt: Timestamp,
+      budgets: MarketingBudgets,
+      documents: z.array(MarketingRef).min(1),
+      standingReleases: z.array(MarketingStandingReleaseRecordId),
+    }).optional(),
   }),
   z.strictObject({
     kind: z.literal("top-up"),

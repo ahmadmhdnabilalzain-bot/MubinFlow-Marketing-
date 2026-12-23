@@ -612,15 +612,16 @@ as it stands. A final "no" takes the piece off the schedule, with no
 refund. The one free revision never includes a reshoot: a reshoot is
 a new order, paid first.
 
-**Field work.** A shoot or other real-world service is not priced
-sheet x 5. The costing analyst's cost model carries it as field-work
-lines, kept apart from the sheet lines:
+**Field work.** A client's price never follows our cost, and no
+client sees our cost. Every price comes from the set price list. For a
+shoot or other real-world service, the costing analyst records the
+fee as field-work lines in our own books, kept apart from the sheet
+lines. The owner's outside-talent rules set the figure:
 
 - a shoot is the shooter's price plus 20%;
 - another real-world service is the higher end of three dated UAE
   sources;
-- a UGC creator is priced by the tiers of LEDGER 4ga;
-- none of these is multiplied by 5.
+- a UGC creator is priced by the tiers of LEDGER 4ga.
 
 The project manager books the shoot before the first piece that needs
 it, so that the preview dates above still hold. The booking and any
@@ -670,7 +671,7 @@ the client's own users. The full list is in the standard, section 2.
 "Never, for your role" under "Your role" lists your pack's items, each
 with its person: the client's authorised user, except a contract term
 or a price, which the managing director's seat (host queue `operator`)
-settles under the owner's standing rules (price by the formula, no
+settles under the owner's standing rules (the set price list only, no
 discount, no refund except the one case the owner set).
 
 An item that names `no-one` is never done by the product, whoever

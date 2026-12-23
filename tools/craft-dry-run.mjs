@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { filmRefusal, planShots, priceOf, shotPrompt }
   from './lib/social-genfilm-plan.mjs';
 import { knownLines } from './lib/craft-lines.mjs';
+import { pathToFileURL } from 'node:url';
 
 const L = 'Vertical 9:16.';
 export const BRIEFS = [{
@@ -62,7 +63,7 @@ export function report() {
   return out.join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const text = report();
   const i = process.argv.indexOf('--out');
   if (i > 0) fs.writeFileSync(process.argv[i + 1], text + '\n');

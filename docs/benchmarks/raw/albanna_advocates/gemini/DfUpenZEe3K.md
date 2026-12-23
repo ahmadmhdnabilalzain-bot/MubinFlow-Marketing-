@@ -47,11 +47,11 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Bottom banner: 'CALL / WHATSAPP +971 54 445
-  2993', 'www.albannaadvocates.com', and 'DUBAI, UAE'.
+**ending_and_call_to_action**: Bottom banner: 'CALL / WHATSAPP [phone]
+  ', 'www.albannaadvocates.com', and 'DUBAI, UAE'.
 
 **what_it_does**: Promotes arbitration and dispute resolution legal services in
-  the UAE by Ibrahim Al Banna Advocates.
+  the UAE by [Lawyer B] Advocates.
 
 **real_product_or_venue_needed**: No real product needed; uses standard legal
   props (gavel, books) and a Dubai skyline backdrop.

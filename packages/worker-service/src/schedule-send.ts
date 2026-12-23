@@ -66,7 +66,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
       zernioPlatform(body.platform), accountId: body.accountId }],
   scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,
   alsoStory: true,
-  mediaItems: m.items };
+  mediaItems: m.items, approval: { at: s.approvals[body.piece]!.at } };
   let settings: Record<string, unknown> | undefined;
   if (body.platform === "tiktok") {
     const dry = async (ts: Record<string, unknown>) => {

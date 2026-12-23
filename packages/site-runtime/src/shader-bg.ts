@@ -100,11 +100,22 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
     if (visible && !raf) raf = requestAnimationFrame(draw);
   });
   io.observe(host);
+  // a resting picture is painted again when the box changes size
+  const ro = new ResizeObserver(() => {
+    if (visible && !raf) raf = requestAnimationFrame(draw);
+  });
+  ro.observe(host);
+  let gone = false;
   const stop = () => {
+    if (gone) return;
+    gone = true;
     visible = false;
     cancelAnimationFrame(raf);
     io.disconnect();
+    ro.disconnect();
     canvas.remove();
+    gl.deleteProgram(prog);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
   };
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();

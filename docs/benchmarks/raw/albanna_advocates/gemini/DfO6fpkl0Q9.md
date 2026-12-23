@@ -30,7 +30,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **effects**: Background blur and a white gradient overlay on the right for text.
 
-**motion_graphics_and_onscreen_type**: Static graphics: 'IBRAHIM AL BANNA',
+**motion_graphics_and_onscreen_type**: Static graphics: '[Lawyer B]',
   'محامٍ متخصص في القضايا الجنائية في الإمارات', three red icon bullets, red CTA
   button, dark bottom contact bar.
 
@@ -47,7 +47,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **ending_and_call_to_action**: Red button: 'احصل على استشارة قانونية الآن', plus
   phone, website, and Dubai location.
 
-**what_it_does**: Promotes criminal law services by Ibrahim Al Banna Advocates
+**what_it_does**: Promotes criminal law services by [Lawyer B] Advocates
   in the UAE.
 
 **real_product_or_venue_needed**: Office space, desk, book, and traditional

@@ -8,7 +8,7 @@ export const CLINIC_EN: MarketingCopy = {
   lead: "Check-ups, whitening and braces in Jumeirah, with the price "
     + "agreed before we start.",
   cta: "Book a visit", cta2: "See prices",
-  proof: "Rated 4.9 by 1,200 patients",
+  proof: "Sample: rated 4.9 by 1,200 patients",
   features: [
     { title: "Same-week slots", text: "Most patients are seen within "
       + "five working days." },
@@ -71,7 +71,7 @@ export const CLINIC_AR: MarketingCopy = {
   lead: "فحوصات وتبييض وتقويم في جميرا، مع الاتفاق على السعر "
     + "قبل أن نبدأ.",
   cta: "احجز زيارة", cta2: "اطلع على الأسعار",
-  proof: "تقييم ٤٫٩ من ١٬٢٠٠ مريض",
+  proof: "مثال: تقييم ٤٫٩ من ١٬٢٠٠ مريض",
   features: [
     { title: "مواعيد في الأسبوع نفسه", text: "نستقبل معظم المرضى "
       + "خلال خمسة أيام عمل." },

@@ -239,11 +239,14 @@ describe("cpanel", () => {
       expect(String(seen.at(-1)?.body)).toContain("content=new");
       expect(seen.every((x) => !x.url.includes(KEY))).toBe(true);
     });
-  it("refuses a binary file with a second route", async () => {
-    const { http } = scripted();
+  // round trip over real HTTP: cpanel-binary.test.ts
+  it("sends a binary file as an upload, not as text", async () => {
+    const { http, seen } = scripted(on("POST", "Fileman/upload_files",
+      reply(200, { status: 1, data: { succeeded: 1, failed: 0 } })));
     const r = await withHost(opts(http), hostRef("cpanel"), (a) =>
       a.deploy([{ path: "a.png", bytes: new Uint8Array([0xff, 0xfe, 0x00]) }],
         "live"));
-    expect(r).toMatchObject({ ok: false, next: "second-route" });
+    ok(r);
+    expect(seen.at(-1)?.body).toBeInstanceOf(FormData);
   });
 });

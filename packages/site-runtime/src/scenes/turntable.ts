@@ -3,6 +3,9 @@
 // over the byte budget is refused before it is parsed, and the
 // poster stays. Speed: the model loads only near view, one render
 // pass, no shadows, pixel ratio capped.
+import { disposeTree } from "./dispose";
+
+export { disposeTree };
 import { fitDistance, withinBudget } from "./math";
 import { mountBlock, type Block, type Builder } from "./mount";
 import type { Env } from "../capabilities";
@@ -83,15 +86,6 @@ function studioLight(THREE: typeof import("three"),
       scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
       pm.dispose();
     });
-}
-
-export function disposeTree(root: import("three").Object3D): void {
-  root.traverse((o) => {
-    const m = o as import("three").Mesh;
-    m.geometry?.dispose();
-    const mat = m.material as import("three").Material | undefined;
-    mat?.dispose();
-  });
 }
 
 export const mountTurntable = (el: HTMLElement, env: Env,

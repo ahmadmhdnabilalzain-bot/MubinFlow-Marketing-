@@ -1,6 +1,7 @@
 // Cold review of the joined limit work (LEDGER 4za): words that pass an
 // old ceiling are kept whole, never sliced. Each case is past the old
 // number and far below the runaway guard of the record.
+import { tryCounter } from "./try-counter-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerSupport, marketingFileSupport, marketingMemoryStore,
@@ -44,12 +45,13 @@ describe("no old ceiling slices words", () => {
 
 const world = async () => {
   const store = marketingMemoryStore();
-  const env = { store, fallbackClient: "operator-own",
+  const env = { limit: tryCounter(), store, fallbackClient: "operator-own",
     now: () => "2026-12-20T09:00:00.000Z" };
   await store.create("operator-own", "client-number", { client:
     "operator-own", n: 1, owner: "operator-own", at: env.now() });
   await marketingFileSupport(env, { client: null, topic: "delivery",
-    email: "visitor@placeholder.example", message: "Where is my file?",
+    visitor: "v-1", email: "visitor@placeholder.example",
+      message: "Where is my file?",
     lang: "en" });
   return env;
 };
