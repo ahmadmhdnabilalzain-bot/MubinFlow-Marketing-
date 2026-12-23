@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 244,
-   "bytes": 1323901
+   "bytes": 1325623
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 143,
-   "bytes": 405278
+   "bytes": 407000
   },
   "social-content/taste": {
    "files": 79,
-   "bytes": 238533
+   "bytes": 240255
   },
   "seo-geo/taste": {
    "files": 43,
-   "bytes": 136888
+   "bytes": 138610
   },
   "social-campaigns/taste": {
    "files": 79,
-   "bytes": 238533
+   "bytes": 240255
   },
   "ugc-photo-video/taste": {
    "files": 43,
-   "bytes": 136888
+   "bytes": 138610
   }
  },
  "tree": {
@@ -42132,10 +42132,10 @@
       ],
       "luxury-fashion-watchmaking.md": [
        "Sector bar: luxury, fashion and watchmaking",
-       "The least a website in this sector must have, t...",
-       "b85e1d1b8b412db5",
+       "The level of the references, not of a tidy shop...",
+       "a3a4c1fca7eb2cf8",
        "review-bar",
-       3652
+       5374
       ]
      },
      "social": {

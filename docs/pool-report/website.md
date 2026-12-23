@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-25 commits touched the pool's map, scope, cards or door in the last day:
+26 commits touched the pool's map, scope, cards or door in the last day:
+- Sector bar: luxury, fashion and watchmaking (study-i), two studies
 - The owner's four steps after the study (5am) [skip ci]
 - The website study is looked at in frequent pictures, no Google model (5al)
   [skip ci]
@@ -19,13 +20,12 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate the pool reports and rule register; wrap long lines
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 - The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
 
-Ingest journal: 653 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 655 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4937 sources, 27719 KB.
+4937 sources, 27721 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Ingest journal: 653 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | craft | 1737 | 11040 KB |
 | taste | 97 | 332 KB |
 | studies | 2766 | 14372 KB |
-| review-bar | 244 | 1293 KB |
+| review-bar | 244 | 1295 KB |
 | order-steps | 61 | 400 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,7 +46,7 @@ Ingest journal: 653 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 764 (4629 KB) are this
+2386 (12463 KB) are shared with some services; 764 (4631 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)

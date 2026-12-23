@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-25 commits touched the pool's map, scope, cards or door in the last day:
+26 commits touched the pool's map, scope, cards or door in the last day:
+- Sector bar: luxury, fashion and watchmaking (study-i), two studies
 - The owner's four steps after the study (5am) [skip ci]
 - The website study is looked at in frequent pictures, no Google model (5al)
   [skip ci]
@@ -20,19 +21,18 @@ measured.
 - Regenerate the pool reports and rule register; wrap long lines
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 - The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
 
-Ingest journal: 223 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 224 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-3585 sources, 19089 KB.
+3585 sources, 19090 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 234 KB |
 | craft | 911 | 6049 KB |
-| taste | 143 | 396 KB |
+| taste | 143 | 397 KB |
 | studies | 2260 | 11016 KB |
 | review-bar | 208 | 1177 KB |
 | order-steps | 34 | 217 KB |
@@ -47,7 +47,7 @@ Ingest journal: 223 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-1468 (6901 KB) are shared with some services; 330 (1577 KB) are this service's
+1468 (6903 KB) are shared with some services; 330 (1577 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
