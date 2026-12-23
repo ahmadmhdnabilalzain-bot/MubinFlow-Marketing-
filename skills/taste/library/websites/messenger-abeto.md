@@ -23,16 +23,16 @@ there is no not-found page.
 
 ## 2. Arrival
 
-- 0 to 1 s: blank white.
-- 1 to 3.9 s: a hand-drawn envelope, under it "loading", very small in the
-  centre; it wobbles like a hand-drawn loop.
-- 3.9 to 5.3 s: the envelope fades, a flat teal sheet rises from the
-  lower left on a slant that levels as it goes, and fills the screen;
-  the planet comes up from the foot from 4.5 s.
-- 5 to 7 s: the planet grows to the centre while nine letter blocks fly in
-  and stack into "MES / SEN / GER".
-- 7 to 7.6 s: a yellow block, "BEGIN", pops up under it.
-One can act from 7.6 s. Nothing needs to be typed or chosen.
+- 0.8 s: blank white.
+- 1.7 to 4.0 s: a hand-drawn envelope, under it "loading", very small in
+  the centre; it wobbles like a hand-drawn loop.
+- 4.1 to 5.5 s: a flat teal sheet rises from the lower left on a slant that
+  levels as it goes, and fills the screen; the planet comes up from the
+  foot from 4.6 s.
+- 5.8 to 7.3 s: the planet grows to the centre while nine letter blocks fly
+  in and stack into "MES / SEN / GER".
+- 7.2 to 8.0 s: a yellow block, "BEGIN", pops up under it.
+One can act from 8.0 s (phone 5.5 s). Nothing to type or choose.
 
 ## 3. Shot list
 
@@ -42,21 +42,25 @@ The page is played, not scrolled.
    letters standing in front of it. By itself the planet turns slowly on
    its upright axis, about a third of a turn in 15 s; pale cloud swirls
    and specks drift behind. It does not move on its own towards anything.
-2. Begin (25.2 s). The button tumbles like a solid block for 0.6 s; from
-   0.4 s the camera dives at the planet and the letters slide off to the
-   right; 0.8 to 1.4 s a white slanted sheet wipes up while the picture
+   On the phone, held 30 s, a single letter block flips over on the spot
+   now and then (about 0.6 s).
+2. Begin (25.1 s). The button tumbles like a solid block for 0.9 s; from
+   0.5 s the camera dives at the planet and the letters slide off to the
+   right; 0.9 to 1.5 s a white slanted sheet wipes up while the picture
    above it washes out to pale.
-3. Second loading, 26.5 to 32.5 s: the envelope on white (6 s).
-4. Entry. The sheet slides away on the slant in 0.7 s on a town street,
-   camera behind and above the girl. At 35 s the camera swings round to
-   face her (0.6 s) and the speech box unfolds.
+3. Second loading, 26.6 to 32.6 s: the envelope on white (6 s; phone 4.7).
+4. Entry. The sheet slides away on the slant in 1.3 s on a town street,
+   camera behind and above the girl. From 34.7 to 36 s the camera swings
+   round to face her and the speech box unfolds (0.3 s).
 5. Speech. Camera low and close, sky filling the top two thirds. Three
    short lines, each typed out; the arrow moves on.
 6. Town. A follow camera: behind, a little above, horizon curved by the
    small planet. It trails the walker with a soft lag, swings when dragged,
    and drifts to a new angle while she stands.
-7. Outfit (107.5 s): about 1 s after the button the camera swings 180
-   degrees past a shed to face her; four pairs of arrows frame the body.
+7. Outfit (107 s): about 1.4 s after the button the side squares shrink
+   away and the camera swings past a shed to face her (0.8 s); four pairs
+   of arrows and a red cross pop in around the body. The cross closes it
+   in 0.4 s and the squares return one after another.
 
 ## 4. Models and scenes
 
@@ -93,7 +97,7 @@ arrows. Loading and wipes are pure white. No dark mode or switch.
 The title is built of 3D blocks cut into maze-like letters, each about a
 twelfth of the screen high. All other words are a thin hand-lettered
 capital face. Speech text is about 1 percent of screen height (small: at
-1440 wide read as about 12 px), typed at about 30 letters a second; the
+1440 wide read as about 12 px), typed at about 40 letters a second; the
 name tag is a white pixel face on blue. The name scrambles into dots for
 0.3 s between lines.
 
@@ -108,10 +112,11 @@ left corner and a play square past the right corner.
 ## 9. Menu and moving about
 
 No menu, footer, back or language switch. The checklist button opens a
-paper card (0.3 to 0.7 s: it grows from the button, then the lines write
-themselves in one by one). It lists five errands, each with a count: one
-of 1 for three of them, one of 2 for two. It stays open while one walks.
-Moving about is walking.
+paper card (0.45 s: a blank sheet grows out of the button in 0.15 s, then
+the lines write themselves in one by one). It lists five errands, each
+with a count: 0 of 3 for the first three, 0 of 2 for the other two. It
+stayed open for the last 8 s of the walk; walking with it open was not
+tried. Moving about is walking.
 
 ## 10. Page changes
 
@@ -122,24 +127,25 @@ the street. 0.5 to 1.3 s, straight edge, about 8 degrees, eased.
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Begin | yellow block | none seen | tumbles 0.6 s |
-| Play arrow | blue triangle | not seen | next line types |
-| Checklist | list icon | not seen | card grows 0.4 s |
-| Music | note | not seen | note struck out |
-| Outfit | shirt | not seen | panel, camera swing |
+| Begin | yellow block | none seen | tumbles 0.9 s |
+| Play arrow | blue triangle | square tilts a little | box shrinks |
+| Checklist | list icon | square tilts a little | card grows |
+| Music | note | square tilts, hand | note struck out at once |
+| Outfit | shirt | not timed | panel, camera swing |
 | Emote | face | not seen | not pressed |
 | Outfit arrows, X | grey, red X | not seen | X closes |
 
-On opening the panel the side buttons shrink to nothing in 0.15 s and the
-arrows pop in from dots. The pointer rested 3 s on Begin with no change.
-System cursor only.
+On opening the panel the side squares shrink to nothing in 0.2 s and the
+arrows pop in from dots in 0.4 s. The pointer rested 3 s on Begin with no
+change. System arrow and hand only.
 
 ## 12. Play
 
 - Click or drag on the ground to walk and run; hills and kerbs are climbed.
 - Drag to turn the camera.
 - Talk on with the arrow; read the errand list.
-- Outfit: four rows of left and right arrows (hair, top, skirt, shoes).
+- Outfit: four rows of left and right arrows; no labels, and by their
+  height they are hair, top, skirt and shoes (estimate, none pressed).
 - Emote button for a gesture (not tried).
 - Meet others: several strangers moved through the same street.
 - Errands are the goal; none was finished in our walk.
@@ -176,15 +182,18 @@ must search for them.
   Begin is large; speech box nearly half the width with bigger text.
 - Walking: a white dot with a pale ring appears under the finger and works
   as a stick.
-- The same four side buttons. Camera can end up inside the character's
-  back, filling the screen (34 to 36 s of rec-052).
+- The same four side buttons. At a railing the camera closed into the
+  character's back and stayed there, filling the screen, from 34 s to the
+  end of rec-052 at 37 s.
+- rec-049 held the title only (Begin never tapped); rec-052 went through
+  Begin, the opening speech and a run up steps.
 - 60 frames a second. Tablet: could not be seen (no rental credit for
   another machine at the time of the second visit).
 
 ## 18. Speed
 
-- First picture about 1 s, title ready at 7.6 s, in the town 8 s after
-  Begin.
+- First picture under 1 s, title ready at 8.0 s (phone 5.5 s), in the
+  town about 9 s after Begin (phone 8 s).
 - Page load event 0.6 s (the shell only); 109 requests, 5.9 MB, of which
   data 5.4 MB; no separate picture files.
 - 59 to 60 frames a second on desktop and phone (RTX 4090).
@@ -227,18 +236,18 @@ on a large screen, and a camera that enters walls and the character.
 
 ## Second look
 
-23 December 2026, by a second reader, from the stored recordings.
+23 December 2026, by a later checker (check-3), from the stored recordings.
+Sheets of ten a second: desktop walk 60 of 60, phone 16 of 16 and 19 of
+19; all opened. It replaces an earlier look made from a sample.
 
 | Point | Corrected or added |
 |---|---|
-| 2 | the sheet's slant and timing on arrival |
-| 10 | Begin's wipe starts at 0.8 s and washes the picture out |
-| 14 | confirmed: silent to 25.3 s, gap at 28.5 s, mute at 103.2 s |
+| 2 | loader, sheet and button times; phone ready time |
+| 3 | Begin, entry and outfit times; title letters flip |
+| 7 | typing speed |
+| 9 | errand counts are 0 of 3 and 0 of 2, not 0 of 1 |
+| 11 | hover tilt, hand cursor, side squares' timing |
+| 17, 18 | phone recordings, camera fault, times to act |
 
-How it was looked at: all three recordings at one picture a second;
-arrival and Begin again at 10 a second. The sheets of ten a second of
-the whole walk were not read; hover states rest on the first reader.
-
-Unseen: tablet; the emote button; a finished errand; what the sounds
-are, by ear.
-
+Unseen: tablet; the emote button; a finished errand; an outfit arrow
+pressed; what the sounds are, by ear.
