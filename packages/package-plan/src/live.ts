@@ -55,7 +55,8 @@ export const keyFrom = (env: Record<string, string | undefined>) =>
   env[KEY_NAME] || undefined;
 
 function prompt(r: WriteRequest, direction: string, faults: string[]) {
-  const shape = r.kind === "carousel" || r.kind === "story" ? `${r.slides} slides, one beat `
+  const frames = r.kind === "carousel" || r.kind === "story";
+  const shape = frames ? `${r.slides} slides, one beat `
     + "each, beat i at t=i" : r.kind === "picture" ? "one beat at t=0"
     : `${r.durationS} seconds; first beat at t=0 and under 2 seconds;`
     + " at most 2.5 voice words a second in every beat";

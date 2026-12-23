@@ -48,7 +48,9 @@ export function docxCheck(name: string, buf: Buffer, lang: Lang,
     if (!/w:cs="/.test(xml)) bad.push(`${name}: no complex-script font`);
   }
   for (const m of mustHave) {
-    if (!plain(xml).includes(m)) bad.push(`${name}: the text "${m}" is missing`);
+    if (!plain(xml).includes(m)) {
+      bad.push(`${name}: the text "${m}" is missing`);
+    }
   }
   return done(`docx:${name}`, bad, ["styles, direction, text"]);
 }
