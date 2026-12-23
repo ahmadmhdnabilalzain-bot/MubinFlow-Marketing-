@@ -112,3 +112,7 @@ rate from the order's own earlier days (30 comments over 7 days
 at least) on the real host; one ask for a cause; one filing for a
 double press; none on a closed order; a forged signature with the
 current time refused.
+
+A start moved later at payment: the spend gate now lets a paid
+order open the planned period it replaced (packages/signup,
+tests/moved-start.test.ts, 137 signup tests passed).
