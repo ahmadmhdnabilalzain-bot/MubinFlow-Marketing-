@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { cafeSheet } from './lib/logo-fixture.mjs';
 import { makers, orderStore } from './lib/logo-run.mjs';
 
 const RUN = new URL('./logo-live-run.mjs', import.meta.url).pathname;
@@ -17,10 +18,12 @@ test('the order gate step refuses a kit that breaks a ban',
     spawnSync(process.execPath, ['--import', 'tsx', RUN, '--dry', '--out',
       out], { encoding: 'utf8' });
     const dir = path.join(out, 'order');
-    fs.rmSync(path.join(dir, 'kit', 'logo', 'notes'), { recursive: true });
-    fs.rmSync(path.join(dir, 'kit', 'logo', 'signage'), { recursive: true });
-    const step = makers({ st: orderStore(dir), readBack: async () => ({}) });
+    const readBack = async () => cafeSheet().tradeName.en;
+    const step = makers({ st: orderStore(dir), readBack });
+    const whole = await step.gates('L1', 'L1');
+    assert.equal(whole.ok, true, whole.message);
+    fs.rmSync(path.join(dir, 'kit', 'logo', 'favicon.svg'));
     const r = await step.gates('L1', 'L1');
     assert.equal(r.ok, false);
-    assert.match(r.message, /logo bans \(4ta\): ban-\d+ /);
+    assert.match(r.message, /logo bans \(4ta\): ban-146 missing/);
   });

@@ -68,7 +68,9 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
     env: { ...ENV, ZERNIO_KEY: "zk_test_0001" } }, {
     secrets: { ...FULL.secrets, "stripe-hook": "HOOK",
       ...(z ? { "zernio-key": "ZERNIO_KEY" } : {}) },
-    ...(z ? { app: { origin: "https://app.example.test" } } : {}),
+    // a delivered site's forms post back to the app's public address
+    ...(z || o.website ? { app: { origin:
+      "https://app.example.test" } } : {}),
     vendors: { stripe: { on: true, keySecret: "stripe-key",
       webhookSecret: "stripe-hook" },
     ...(z ? { zernio: { on: true, keySecret: "zernio-key", live: true,

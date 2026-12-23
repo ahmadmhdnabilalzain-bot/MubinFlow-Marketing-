@@ -28471,14 +28471,15 @@
   },
   {
    "id": "packages/marketing/src/marketing/ports/common.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "* names the paths, never the values. */ ⏎ * becomes a ",
-    "refusal with `code`, never a throw. Keys are unchanged. */"
+    "* names the paths, never the values. */ ⏎ * thrown. Never ",
+    "its message, which can carry a secret or a client's"
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/port-cause.test.ts",
     "packages/marketing/tests/marketing/services/w1-piece.test.ts"
    ]
   },
@@ -28961,6 +28962,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/port-cause.test.ts",
     "packages/marketing/tests/marketing/services/w1-piece.test.ts"
    ]
   },

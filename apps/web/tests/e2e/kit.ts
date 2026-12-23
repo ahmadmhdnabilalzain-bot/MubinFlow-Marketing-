@@ -1,11 +1,12 @@
 // What the browser tests share: a run folder made by the pilot's own
 // scripted run for a made-up client, the application started on it,
 // and a signed-in page. Chromium is the machine's pre-installed one.
-import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { launch, type Server } from "./launch";
 
 const require = createRequire(import.meta.url);
 export const { chromium } = require("playwright") as
@@ -22,30 +23,24 @@ export function makeRun(): string {
   return folder;
 }
 
-export type Server = { url: string; stop(): void };
+export type { Server };
 
-/** Starts the application on a folder; waits until it answers. */
+/** Starts the application on a folder, on a free port of its own, and
+ * fails if it does not answer. `port` is only the one the caller wrote
+ * into `env` addresses: they are moved to the port really used. */
 export async function startApp(folder: string, port: number,
   env: Record<string, string> = {}): Promise<Server> {
   // WEB_DEV_FLAGS="--webpack" where Turbopack cannot follow a linked
   // node_modules out of the checkout
   const flags = (process.env.WEB_DEV_FLAGS ?? "").split(" ")
     .filter((f) => f !== "");
-  const child: ChildProcess = spawn("npx", ["next", "dev", ...flags, "-p",
-    String(port)], { cwd: WEB, stdio: "ignore", detached: true,
-    env: { ...process.env, NODE_OPTIONS: "--import tsx",
+  const moved = (p: number) => Object.fromEntries(Object.entries(env).map(
+    ([k, v]) => [k, v.replace(`//localhost:${port}`, `//localhost:${p}`)]));
+  return launch({ command: "npx", cwd: WEB, ready: "/sign-in",
+    args: (p) => ["next", "dev", ...flags, "-p", String(p)],
+    env: (p) => ({ ...process.env, NODE_OPTIONS: "--import tsx",
       MARKETING_RUN_FOLDER: folder, MARKETING_DEV_SIGNIN: "1",
-      MARKETING_BASE_PATH: "", ...env } });
-  const url = `http://localhost:${port}`;
-  for (let i = 0; i < 120; i++) {
-    try { if ((await fetch(`${url}/sign-in`)).ok) break; }
-    catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  return { url, stop: () => {
-    try { process.kill(-(child.pid as number), "SIGTERM"); }
-    catch { /* gone */ }
-  } };
+      MARKETING_BASE_PATH: "", ...moved(p) }) });
 }
 
 /** Signs a person from the development list in. */

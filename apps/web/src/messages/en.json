@@ -1739,8 +1739,6 @@
     "errUnpaid": "Your ideas start once the order is paid.",
     "errAsked": "You already asked for a new set on this order.",
     "locked": "Your concept is locked. Changes stay within it.",
-    "changeLeft": "You can still change your pick: {time} left.",
-    "change": "Change my pick",
     "errLocked": "Your concept is locked. Changes stay within it.",
     "errChat": "The chat is not available just now. Please try again soon."
   },
