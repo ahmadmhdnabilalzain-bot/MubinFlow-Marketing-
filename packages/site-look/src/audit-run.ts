@@ -8,7 +8,7 @@ import { crawlWith, type Crawl } from "./audit-crawl";
 import { findingsOf, type AuditFinding, type Files } from "./audit-findings";
 import { parseLlms } from "./audit-llms";
 import {
-  CRAWLERS, crawlerReport, parseRobots, type CrawlerRow,
+  CRAWLERS, crawlerReport, parseRobots, readStatus, type CrawlerRow,
 } from "./audit-robots";
 import { parseSitemap } from "./audit-sitemap";
 import { withBrowser } from "./browse";
@@ -91,8 +91,11 @@ export async function auditSite(o: AuditOptions, start: string,
       const get = (p: string) => fetchFile(o, browser, refused,
         new URL(p, origin).href, hosts);
       const rob = await get("/robots.txt");
-      const robots = rob.status >= 200 && rob.status < 300
-        ? parseRobots(rob.text) : null;
+      // no answer or a server fault: everything is off limits (RFC 9309)
+      const said = readStatus(rob.status);
+      const robots = said === "rules" ? parseRobots(rob.text)
+        : said === "none-all-allowed" ? null
+          : parseRobots("User-agent: *\nDisallow: /");
       const maps = await sitemapsOf(o, browser, refused,
         [...new Set([...(robots?.sitemaps ?? []),
           new URL("/sitemap.xml", origin).href])], hosts);
