@@ -1313,6 +1313,10 @@
     "Ads start again at our next check, only within the budget you ",
     "approved."
    ],
+   "liftOther": [
+    "Another alarm also holds your ads: they start again when each ",
+    "one is lifted."
+   ],
    "liftSaved": [
     "Thank you. We have recorded that you lifted the pause."
    ],

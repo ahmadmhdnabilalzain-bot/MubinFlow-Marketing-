@@ -109,4 +109,34 @@ describe("a cause the client files", () => {
     }
     expect((await adsCauseView(w.h, CLIENT, ORDER)).filed).toEqual([]);
   });
+  it("reads the older days once a day, even when they are too few",
+    async () => {
+      const w = await world();
+      let old = 0;
+      w.ads.ports.replies.inbox = async (_c, _o, _x, since) => {
+        if (since < new Date(Date.parse(w.h.time.iso()) - 30 * 864e5)
+          .toISOString()) old += 1;
+        return [];
+      };
+      await w.watch();
+      await w.watch();
+      expect(old).toBe(1);
+    });
+  it("names on each pause only what that alarm paused", async () => {
+    const w = await world();
+    const rec = pgRecords(w.h.db, w.h.time.iso), at = w.h.time.iso();
+    const alarm = (key: string) => ({ key, subject: key, level: 1,
+      raisedAt: at, answerBy: at, figures: "",
+      routeToAccountManager: false });
+    await rec.put("ads-crisis", `${CLIENT}/${ORDER}`, { alarms: [
+      alarm("a"), alarm("b")], paused: { meta: { at, alarm: "a" },
+      tiktok: { at, alarm: "b" } }, pending: [], lifted: {},
+    seenLifts: [], log: [], held: [] });
+    const [a, b] = (await adsCauseView(w.h, CLIENT, ORDER)).paused;
+    expect(a!.names.en).toContain("Instagram");
+    expect(a!.names.en).not.toContain("TikTok");
+    expect(b!.names.en).toContain("TikTok");
+    expect(b!.names.en).not.toContain("Instagram");
+    expect([a!.others, b!.others]).toEqual([true, true]);
+  });
 });

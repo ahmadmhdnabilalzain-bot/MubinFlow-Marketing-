@@ -63,11 +63,16 @@ export async function causesOver(rec: Rec, client: string, order: string,
 /** What is paused by an open comment alarm, and since when. */
 async function pausedOver(rec: Rec, client: string, order: string) {
   const s = await rec.get<CrisisState>(ADS_CRISIS, `${client}/${order}`);
-  const names = Object.keys(s?.paused ?? {}).map((x) => platformAds(x));
-  return (s?.alarms ?? []).filter((a) => a.clearedAt === undefined)
-    .map((a) => ({ alarm: a.key, since: a.raisedAt.slice(0, 10), names: {
-      en: names.map((n) => n.en).join(", "),
-      ar: names.map((n) => n.ar).join(", ") } }));
+  const open = (s?.alarms ?? []).filter((a) => a.clearedAt === undefined);
+  return open.map((a) => {
+    // only what this alarm paused
+    const names = Object.entries(s?.paused ?? {})
+      .filter(([, p]) => p?.alarm === a.key).map(([x]) => platformAds(x));
+    return { alarm: a.key, since: a.raisedAt.slice(0, 10),
+      others: open.length > 1, names: {
+        en: names.map((n) => n.en).join(", "),
+        ar: names.map((n) => n.ar).join(", ") } };
+  });
 }
 
 /** The words of the page's two cards (held in English until their
@@ -85,7 +90,7 @@ export async function causeViewOver(rec: Rec, now: string, client: string,
       liftTitle: line("liftTitle"), liftSince: line("liftSince"),
       liftWhere: line("liftWhere"), liftWhy: line("liftWhy"),
       liftButton: line("liftButton"), liftNote: line("liftNote"),
-      liftSaved: line("liftSaved") },
+      liftSaved: line("liftSaved"), liftOther: line("liftOther") },
     paused: await pausedOver(rec, client, order),
     filed: liveCauses(await causesOver(rec, client, order, now), client,
       now) };

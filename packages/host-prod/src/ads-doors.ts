@@ -278,8 +278,10 @@ async function usualOf(h: ProdHost, ports: AdsPorts, client: string,
   order: string) {
   const rec = records(h), now = h.time.iso();
   const key = `${client}/${order}/${now.slice(0, 10)}`;
-  const had = await rec.get<SpikeBaseline>("ads-crisis-usual", key);
-  if (had) return had;
+  // "none yet" is an answer too, kept for the day like a rate
+  const had = await rec.get<SpikeBaseline | { none: true }>(
+    "ads-crisis-usual", key);
+  if (had) return "none" in had ? undefined : had;
   const form = (await ports.order.config(client, order)).form;
   const since = new Date(Date.parse(now) - BASELINE_DAYS * DAY)
     .toISOString();
@@ -289,7 +291,7 @@ async function usualOf(h: ProdHost, ports: AdsPorts, client: string,
       since));
   }
   const made = crisisBaseline(past, now, recordedNegative);
-  if (made) await rec.put("ads-crisis-usual", key, made);
+  await rec.put("ads-crisis-usual", key, made ?? { none: true });
   return made;
 }
 

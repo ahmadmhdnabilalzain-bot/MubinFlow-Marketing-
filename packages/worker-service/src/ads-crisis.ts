@@ -239,11 +239,25 @@ async function raised(c: Ctx, found: SpikeAlarm[],
   }
 }
 
+/** The usual rate; an inbox that cannot give the older days never stops
+ * the watch, and is logged once a day. */
+async function usual(c: Ctx): Promise<SpikeBaseline> {
+  try {
+    return await c.d.baseline(c.client, c.order) ?? NO_BASELINE;
+  } catch (x) {
+    const what = `usual rate unread: ${String((x as Error).message)
+      .slice(0, 120)}`;
+    if (!c.s.log.some((l) => l.what === what
+      && l.at.slice(0, 10) === c.at.slice(0, 10))) note(c.s, c.at, what);
+    return NO_BASELINE;
+  }
+}
+
 async function pass(c: Ctx, platforms: AdsPlatform[]): Promise<JobRan> {
   const job = `ads-crisis:${c.order}`;
   c.s.held = [];
   const done = await lifts(c);
-  const base = await c.d.baseline(c.client, c.order) ?? NO_BASELINE;
+  const base = await usual(c);
   let all: SpikeComment[], filed: CrisisCause[];
   try {
     all = await comments(c, platforms);

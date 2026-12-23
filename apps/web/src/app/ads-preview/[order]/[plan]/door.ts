@@ -19,8 +19,9 @@ type Words = { en: string; ar: string };
 export type CauseView = { closed: boolean; lines: Record<"title"
   | "lead" | "about" | "all" | "note" | "send" | "saved" | "filed"
   | "liftTitle" | "liftSince" | "liftWhere" | "liftWhy" | "liftButton"
-  | "liftNote" | "liftSaved", Words>;
-paused: { alarm: string; since: string; names: Words }[];
+  | "liftNote" | "liftSaved" | "liftOther", Words>;
+paused: { alarm: string; since: string; others: boolean;
+  names: Words }[];
 filed: { id: string; at: string; about: string; words: string }[] };
 export type CauseInput = { about: string; words: string };
 type Door = {

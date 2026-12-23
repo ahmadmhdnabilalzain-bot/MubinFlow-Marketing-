@@ -16,6 +16,7 @@ export function PauseCard({ view, lang, order, plan }: {
     <p className={SM} dir="auto">{w("liftSince")} {x.since}.{" "}
       {x.names[lang] ? `${w("liftWhere")}: ${x.names[lang]}.` : ""}</p>
     <p className={SM} dir="auto">{w("liftWhy")}</p>
+    {x.others ? <p className={SM} dir="auto">{w("liftOther")}</p> : null}
     <form action={liftPause} className="mt-3 grid gap-2">
       <input type="hidden" name="order" value={order} />
       <input type="hidden" name="plan" value={plan} />

@@ -66,3 +66,16 @@ describe("the usual rate, from the order's own earlier days", () => {
     expect(b.negativeShare).toBeCloseTo(0.1, 2);
   });
 });
+
+describe("the older days cannot be read", () => {
+  it("still watches, without a usual rate, and says so once", async () => {
+    const r = await crisis({ causes: async () => [cause],
+      baseline: async () => { throw new Error("inbox is down"); } });
+    r.t.inbox = five(() => "boycott them");
+    await r.watch(at(30));
+    await r.watch(at(30.2));
+    expect((await r.open()).map((a) => a.level)).toEqual([1]);
+    expect((await r.state())!.log.filter((x) =>
+      x.what.includes("usual rate unread"))).toHaveLength(1);
+  });
+});
