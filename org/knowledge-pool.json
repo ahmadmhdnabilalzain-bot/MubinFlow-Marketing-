@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2780,
+   "bytes": 14816708
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 93,
+   "bytes": 294484
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 143,
+   "bytes": 404807
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238062
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136417
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 79,
+   "bytes": 238062
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 43,
+   "bytes": 136417
   }
  },
  "tree": {
@@ -41145,9 +41145,9 @@
     "SKILL.md": [
      "Taste (shared pack)",
      "Verified: 2026-12-10. Brands in examples are fi...",
-     "d3064a8758435617",
-     "taste",
-     5878
+     "8a758e6f31e1db14",
+     "studies",
+     6015
     ],
     "ai-tells.md": [
      "AI tells: the signs of machine-written copy",
@@ -42122,6 +42122,22 @@
        2558
       ]
      },
+     "sector-bars": {
+      "automotive-mobility.md": [
+       "Sector bar: automotive and mobility",
+       "The least a website in this sector must have, t...",
+       "fdcf5bf076418120",
+       "studies",
+       3189
+      ],
+      "index.md": [
+       "Sector bars: the least a website must have, by...",
+       "Written from the studies in `../websites/` (rul...",
+       "a3969d8c827b26c9",
+       "studies",
+       288
+      ]
+     },
      "social": {
       "apple-airpods-pro.md": [
        "Apple: AirPods Pro product page (UAE)",
@@ -42454,6 +42470,13 @@
        "taste",
        3276
       ],
+      "forge-automotive.md": [
+       "Forge Automotive",
+       "phone, tablet. No 3D model and no sound",
+       "fc97fd33c8650641",
+       "studies",
+       8589
+      ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
        "shareholders and the press, all on one page",
@@ -42548,9 +42571,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
-       "taste",
-       14766
+       "2d9b16390051b194",
+       "studies",
+       15311
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42573,12 +42596,26 @@
        "taste",
        3151
       ],
+      "landonorris.md": [
+       "Lando Norris",
+       "the list says)",
+       "f5b2e7419d6e28f1",
+       "studies",
+       8308
+      ],
       "lexis-world.md": [
        "Lexi's World",
        "the game itself sits behind \"start trial\", wh...",
        "3fe3626eeab0558e",
        "taste",
        2747
+      ],
+      "lightship.md": [
+       "Lightship",
+       "(award pages, not checked against the maker)",
+       "2fc4ab4f97c559d4",
+       "studies",
+       9159
       ],
       "likuid-studio.md": [
        "Likuid Studio",
@@ -42600,6 +42637,13 @@
        "a334edc6c521b59a",
        "taste",
        3040
+      ],
+      "messenger-abeto.md": [
+       "Messenger (Abeto)",
+       "with sound. Recordings messenger/rec-037-deskto...",
+       "54e7b705e7274bce",
+       "studies",
+       5570
       ],
       "monet-100.md": [
        "100 Years Without Monet",
@@ -42636,12 +42680,33 @@
        "taste",
        2711
       ],
+      "pebble.md": [
+       "Pebble",
+       "phone, tablet. No 3D model and no sound",
+       "92aaa85477a14160",
+       "studies",
+       7553
+      ],
+      "polestar.md": [
+       "Polestar",
+       "phone, tablet. No 3D model and no sound",
+       "0e22a98e2268f691",
+       "studies",
+       7205
+      ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
        "conversational agents; technical buyers and eng...",
        "01b6bbe1e0532d72",
        "taste",
        2941
+      ],
+      "rivian.md": [
+       "Rivian",
+       "says (not checked against the maker)",
+       "7bb792d16d875bbd",
+       "studies",
+       12122
       ],
       "sail-racing.md": [
        "Sail Racing",
@@ -42656,6 +42721,13 @@
        "76a7026d38f99360",
        "taste",
        2702
+      ],
+      "siena-film.md": [
+       "Siena Film Foundation",
+       "sources: Niccolò Miranda and others on one, ano...",
+       "d7c97c4084bcdb14",
+       "studies",
+       5513
       ],
       "simetra-bio.md": [
        "Simetra Biosciences",
@@ -42678,12 +42750,26 @@
        "taste",
        2688
       ],
+      "star-atlas.md": [
+       "Star Atlas",
+       "separate 3D \"Experience\" site",
+       "d35920e0599aac5f",
+       "studies",
+       6418
+      ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
        "visitors, press and the art public",
        "dbfc501d9f2f776a",
        "taste",
        2995
+      ],
+      "tracing-art.md": [
+       "Tracing Art",
+       "floating pictures",
+       "b45388046570a8f3",
+       "studies",
+       4801
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",
