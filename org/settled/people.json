@@ -905,6 +905,243 @@
 "b": "craft-handover.json allows 4K pictures",
 "recommend": "Read 5ay as films; keep 4K stills for print."
 }
+},
+{
+"id": "real-product",
+"question": "May a model draw the client's real product?",
+"answer": [
+"Hold the client's own photograph and generate the scene",
+"around it. A model redraws the product from references",
+"only when the photograph cannot be held, and every frame",
+"is checked. Never from words alone."
+],
+"condition": "No usable photograph: the client is asked for one.",
+"authority": [
+{
+"rule": "4zb",
+"file": "LEDGER.md",
+"line": 4541,
+"words": "I encourage generating images with Nano Banana"
+},
+{
+"rule": "5ad",
+"file": "LEDGER.md",
+"line": 4784,
+"words": "all pictures have to be generated"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/blender/playbook-generated.md",
+"line": 44,
+"says": "Never generate a client's product.",
+"becomes": "Add the reference route and its frame check."
+},
+{
+"file": "skills/media-generation/product-fidelity.md",
+"line": 19,
+"says": "Reference generation when the photo cannot be held.",
+"becomes": "Holds."
+},
+{
+"file": "skills/media-generation/route-decision.md",
+"line": 114,
+"says": "No usable picture: the piece is held.",
+"becomes": "Holds."
+}
+],
+"ownerDecision": {
+"a": "5ad: \"all pictures have to be generated\"",
+"b": ["product packs: a real product is the client's photograph"],
+"recommend": "Generated scene, client's product photo held in it."
+}
+},
+{
+"id": "muse-first-frame",
+"question": "Can a Muse Video 2.0 clip open on a given picture?",
+"answer": [
+"Yes: name the picture as the opening keyframe and say",
+"the clip opens on it. Judge the first frame against it."
+],
+"condition": [
+"Whether the host holds it pixel for pixel was not",
+"checked on the fal page; a pack that must be exact is",
+"composited."
+],
+"authority": [
+{
+"url": "https://dev.meta.ai/docs/skills/muse-video-2-guide.md",
+"read": "2026-12-23",
+"by": "maker",
+"part": "Keyframes: a single photo can supply the first frame"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/choosing-models.md",
+"line": 35,
+"says": "Muse has no start or end frame.",
+"becomes": "Opening keyframe by name; confirm the host field."
+},
+{
+"file": "skills/media-generation/product-fidelity.md",
+"line": 53,
+"says": "A first-frame pack goes to Happy Wan.",
+"becomes": "Same as above."
+},
+{
+"file": "skills/media-generation/muse-prompting.md",
+"line": 90,
+"says": "Start from a checked still as the first frame.",
+"becomes": "Holds."
+},
+{
+"file": "packages/media-gen/src/fal-plan.ts",
+"line": 115,
+"says": "Code sends Muse a first-frame picture.",
+"becomes": "Verify against the fal page."
+}
+]
+},
+{
+"id": "words-in-pictures",
+"question": "Are words asked for inside a generated picture?",
+"answer": [
+"No: words, logos and prices are laid by the renderer. A",
+"client pack's print is held from their photograph."
+],
+"condition": [
+"If a model must redraw lettering from a reference, write",
+"the exact words too, then check them."
+],
+"authority": [
+{
+"url": "https://dev.meta.ai/docs/skills/muse-video-2-guide.md",
+"read": "2026-12-23",
+"by": "maker",
+"part": "On-screen text: write the exact words"
+},
+{
+"rule": "4qg",
+"file": "LEDGER.md",
+"line": 2886,
+"words": "No need for arabic in images"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/still-requests.md",
+"line": 161,
+"says": "No words of any language in a picture prompt.",
+"becomes": "Add the redrawn-lettering condition."
+},
+{
+"file": "skills/media-generation/never-in-a-request.md",
+"line": 6,
+"says": "Text and logos are never asked for.",
+"becomes": "Same as above."
+},
+{
+"file": "skills/media-generation/product-fidelity.md",
+"line": 26,
+"says": "The label is never generated as text.",
+"becomes": "Holds."
+},
+{
+"file": "tools/lib/social-pictures.mjs",
+"line": 25,
+"says": "Tail asks for no text.",
+"becomes": "Holds."
+}
+]
+},
+{
+"id": "picture-light",
+"question": "Studio light or natural light?",
+"answer": [
+"Brand and content previews are studio-lit editorial",
+"photographs or photoreal 3D. A scene from life uses the",
+"light of its place."
+],
+"condition": "By the kind of piece.",
+"authority": [
+{
+"rule": "4sf",
+"file": "LEDGER.md",
+"line": 3155,
+"words": [
+"brand and content previews are studio-lit editorial",
+"photographs or photoreal 3D renders"
+]
+},
+{
+"rule": "4zb",
+"file": "LEDGER.md",
+"line": 4541,
+"words": "I encourage generating images with Nano Banana"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "tools/lib/social-pictures.mjs",
+"line": 25,
+"says": "Always natural light.",
+"becomes": "Studio light for previews and product shots."
+},
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 60,
+"says": "Choose the look by the kind of piece.",
+"becomes": "Holds."
+}
+]
+},
+{
+"id": "brand-look",
+"question": "One look for a brand, or a look per piece?",
+"answer": [
+"One colour grade and light mood across a site, a set and",
+"a film. Camera and styling follow the kind of piece",
+"inside that grade."
+],
+"condition": ["A documentary piece may look rougher, on the same grade."],
+"authority": [
+{"by": "website guide and studio standards"},
+{
+"rule": "4sf",
+"file": "LEDGER.md",
+"line": 3155,
+"words": [
+"brand and content previews are studio-lit editorial",
+"photographs or photoreal 3D renders"
+]
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/website-guide/master-guide-3.md",
+"line": 85,
+"says": "Every image and loop shares one grade.",
+"becomes": "Holds."
+},
+{
+"file": "skills/film-producer/frameworks/studio-standards.md",
+"line": 19,
+"says": "One look held across the piece.",
+"becomes": "Holds."
+},
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 60,
+"says": "Never one look for everything.",
+"becomes": "Add: by kind, within one brand grade."
+}
+]
 }
 ]
 }
