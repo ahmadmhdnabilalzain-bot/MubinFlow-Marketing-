@@ -3009,6 +3009,35 @@
    [60,2,"Suits and does not suit"]
   ]},
   {"file":
+   "explore-primland.md",
+   "hash":"89f7107174",
+   "tags":[
+   "page","list","link","green","word","menu","hero","cloud"
+  ],"sections":[
+   [1,1,"Explore Primland (Primland Residences)"],
+   [16,2,"1. Page list"],
+   [25,2,"2. Arrival"],
+   [37,2,"3. Shot list"],
+   [59,2,"4. Models and scenes"],
+   [68,2,"5. Materials, light, effects"],
+   [76,2,"6. Colour and theme"],
+   [83,2,"7. Type"],
+   [91,2,"8. Layout"],
+   [98,2,"9. Menu and moving about"],
+   [106,2,"10. Page changes"],
+   [112,2,"11. Buttons, links, cursor"],
+   [124,2,"12. Play"],
+   [134,2,"13. Pictures and film"],
+   [140,2,"14. Sound"],
+   [144,2,"15. Words"],
+   [150,2,"16. How it sells"],
+   [160,2,"17. Phone"],
+   [168,2,"18. Speed"],
+   [174,2,"19. The owner's words"],
+   [181,2,"20. Why it feels expensive"],
+   [191,2,"21. For our agents"]
+  ]},
+  {"file":
    "factura.md",
    "hash":"284b2d3372",
    "tags":[
@@ -3266,17 +3295,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0240e345a3",
+   "hash":"a83091b1f9",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [78,2,"Ten patterns that separate the top from the average"],
-   [130,2,"Gulf and Arabic pieces"],
-   [185,2,"Gulf government services"],
-   [218,2,"Not studied"],
-   [267,2,"Choosing"]
+   [79,2,"Ten patterns that separate the top from the average"],
+   [131,2,"Gulf and Arabic pieces"],
+   [186,2,"Gulf government services"],
+   [219,2,"Not studied"],
+   [268,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
