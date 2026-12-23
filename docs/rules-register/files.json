@@ -15613,11 +15613,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 21,
+   "rules": 23,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"What you do not want\""
+    "letters.\" ⏎ \"Please do not send a card number here. Remove ",
+    "it \","
    ],
    "check": "code",
    "evidence": [
@@ -23512,6 +23513,21 @@
    ]
   },
   {
+   "id": "packages/edit-remote/src/open-pods.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the claim refuses a record that a live run is working ",
+    "on; a pid"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/edit-remote/src/remote.ts",
    "rules": 1,
    "kinds": "all",
@@ -26981,6 +26997,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/form-receiver.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** Read only when the site has a form. */ ⏎ * What the ",
+    "sender wrote stands to the left and is never read. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/form-receiver.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/google-ads-connector.ts",
    "rules": 1,
    "kinds": "all",
@@ -27087,11 +27116,9 @@
     "key). */ ⏎ * `MAIL_FROM`, never written in the repository; ",
     "no token is held or put"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/form-receiver.test.ts"
    ]
   },
   {
@@ -27264,6 +27291,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/form-receiver.test.ts",
     "packages/host-prod/tests/tick-lease.test.ts"
    ]
   },
@@ -27545,6 +27573,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/team-queue.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// `senior-queue-work`, so a job that writes its matter ",
+    "again never"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/team-queue.test.ts"
    ]
   },
   {
@@ -34291,6 +34332,21 @@
    ]
   },
   {
+   "id": "packages/piece-make/src/arabic-stop.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Runs the read-back of what was drawn; `run` is skipped ",
+    "only when"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/piece-make/src/choose.ts",
    "rules": 1,
    "kinds": "all",
@@ -34631,6 +34687,21 @@
    "words": [
     "* initials are drawn by a loaded face and never by a ",
     "system fallback. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/proof-clinic/src/content-form.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a sample site: it must never say a request reached ",
+    "anyone"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36385,11 +36456,9 @@
     "/** The visitor's clock never counts: the page says only ",
     "how long the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/form-long-open.test.ts"
    ]
   },
   {
@@ -36421,11 +36490,12 @@
   },
   {
    "id": "packages/site-deploy/src/adapters/cpanel.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "// hidden files too: one we do not see is one we would ",
-    "take as ours"
+    "* not honoured the copy is not the file and is never ",
+    "written back. */ ⏎ // hidden files too: one we do not see ",
+    "is one we would take as ours"
    ],
    "check": "code",
    "evidence": [
@@ -36448,14 +36518,16 @@
   },
   {
    "id": "packages/site-deploy/src/adapters/wordpress.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "// never touched; live is `publish`."
+    "// never touched; live is `publish`. ⏎ * so a name holding ",
+    "one is never asked for as it stands. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/review-delete.test.ts"
+    "packages/site-deploy/tests/review-delete.test.ts",
+    "packages/site-deploy/tests/wordpress-slug.test.ts"
    ]
   },
   {
@@ -38412,6 +38484,22 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/web-b/form/send.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// a page that is not our handler) keeps its id, so a ",
+    "resend can never ⏎ // new one. A card number is never ",
+    "sent."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/web-b/hls/player.ts",
    "rules": 3,
    "kinds": "website",
@@ -39945,6 +40033,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/resume-whole.test.ts",
     "packages/studio/tests/review-left.test.ts"
    ]
   },
