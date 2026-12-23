@@ -26952,6 +26952,48 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/commerce-settings.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A record that no longer reads is no settings, never a ",
+    "crash that"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/commerce.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/commerce-shop.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// paid on delivery, and ours is never used."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/commerce-site.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* lookup that fails is logged and never holds the delivery ",
+    "back. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/config.ts",
    "rules": 5,
    "kinds": "all",
@@ -36428,12 +36470,27 @@
    ]
   },
   {
+   "id": "packages/site-booking/src/store.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** Writes `b` only if the booking still stands as `seen`: ",
+    "false when"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-booking/src/types.ts",
    "rules": 1,
    "kinds": "website",
    "words": [
     "/** The client's own calendar. The package never owns one. ",
-    "*/"
+    "A connector"
    ],
    "check": "review",
    "reasonKey": "guidance",
