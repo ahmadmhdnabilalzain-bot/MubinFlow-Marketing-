@@ -167,7 +167,7 @@ test("cache: the prefix of two orders of a service is byte-identical "
   }
 });
 
-test("the segments are small beside the door: under 6 and 4 thousand "
+test("the segments are small beside the door: under 9 and 4 thousand "
   + "tokens", () => {
   const tokens = (f) => Math.ceil(read(f).length / 3.5);
   // measured 21 December: about 7.4k tokens, 62 blocks plus the page

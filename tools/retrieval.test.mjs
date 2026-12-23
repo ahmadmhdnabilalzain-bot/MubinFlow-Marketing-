@@ -79,7 +79,7 @@ test('a filtered search returns only sections that pass', () => {
 });
 
 test('every section has an id, metadata and a label', () => {
-  for (const d of docs.slice(0, 4000)) {
+  for (const d of docs) {
     assert.ok(d.id.startsWith(`${d.path}#`));
     assert.ok(d.label.includes(d.meta.pack.replace(/-/g, ' ')));
     assert.ok(d.meta.services.length > 0 || d.meta.pack === 'my-role');
