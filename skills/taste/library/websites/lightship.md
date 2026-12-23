@@ -214,13 +214,13 @@ accent, a price bar. A small client can do this with photographs, a
 two-state switch and pinned dots, and no 3D.
 
 ## Second look
-23 December 2026, by a second reader, from the stored recordings. Added:
-the pinned price is "Starting at $295,000" (points 7 and 16); the not-found
+23 December 2026, by a second reader, from the stored recordings. Added: the
+pinned bar reads "Starting at 295,000 dollars" (points 7, 16); the not-found
 page reads "Error 404", a huge "You ventured too far." and one "Go back"
 button; the company page has a running "Explore and Preserve" line, the team
-photograph and four black-and-white portraits; the journal head shows a
-count of 20 articles. Read at about one picture every ten seconds (desktop)
-and two (phone), no close-ups: loader, menu and reveal timings stand on the
-first reader's word.
+photograph and four black-and-white portraits; the journal head shows a count
+of 20 articles. Read at about one picture every ten seconds (desktop) and two
+(phone), no close-ups: loader, menu and reveal timings stand on the first
+reader's word.
 
 Unseen: careers, press, privacy and terms pages; the phone menu.

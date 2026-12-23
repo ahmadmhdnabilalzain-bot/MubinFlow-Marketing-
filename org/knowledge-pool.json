@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2798,
-   "bytes": 14992239
+   "bytes": 14992244
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42746,9 +42746,9 @@
       "lightship.md": [
        "Lightship",
        "(award pages, not checked against the maker)",
-       "d56acd33abe75f60",
+       "02fdbda4a1867404",
        "studies",
-       9785
+       9790
       ],
       "likuid-studio.md": [
        "Likuid Studio",
