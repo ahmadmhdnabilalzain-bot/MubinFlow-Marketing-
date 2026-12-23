@@ -94,7 +94,7 @@ every change up to the film cards.
 13. Cream, ch-sustainability, ch-fact-cards (117 to 125 s; 5%). The dark
     ground warms to cream with palm shadows; three fact cards, one with a
     drawn trunk turning, one with a stack of thank-you words rolling.
-14. Reviews, ch-reviews (126 to 149 s; 14%). A header with "[384]" and
+14. Reviews, ch-reviews (126 to 149 s; 14%). A header with "[364]" and
     4.9 stars, then five joke quotes scroll up at the left with pictures at
     the right; the coaster tumbles slowly between.
 15. Posters, ch-posters (150 to 161 s; 7%). Vertical scroll drives a
@@ -160,9 +160,10 @@ about 1 s, dark to cream in about 9 s of scroll, colour to grey in 1 s.
 Object in the middle; copy in side columns or a left third
 panel; side margins about 40 px at 1440. Big empty fields in the dark
 chapters. The object and words cross: the coaster and the cup stand in
-front of large words in places, and on the phone the turning coaster
-covers headline and body for about a second, where reading suffers. A
-thin cream scroll bar at the right edge is the only progress mark.
+front of large words in places. On the phone the headline and body are
+drawn over the turning coaster, and over its pale cork the body is hard
+to read for about a second. A thin cream scroll bar at the right edge is
+the only progress mark.
 
 ## 9. Menu and moving about
 
@@ -263,6 +264,12 @@ sent.
   scene and a frosted box below it; the foot stacks in one column.
 - Film cards, foil packet, heat view, bark, table and coffee beans all
   stay; the hand's glow runs by itself. Hover effects have no touch form.
+- The hand chapter's glow starts with no touch and keeps turning. The
+  next swipe wipes the joke out letter by letter from the left.
+- "it's wearable" slides in under the dashed frame, not behind the coaster,
+  and comes back small above the film card, grey then cream.
+- A still page holds: desk, film card and menu moved only in the small
+  "scroll to continue" chevron, over waits of several seconds.
 - Flicks drive it; menu as in 9; 60 frames a second.
 - Tablet 768 x 1024: the desktop composition made tall, the four links
   kept, no Menu pill, 60 frames a second.
@@ -322,34 +329,26 @@ sent.
 
 ## Second look
 
-23 December 2026, by a later checker (check-8), from the stored recordings;
-no return visit (the store credit was nearly used). Sheets opened and
-counted with tools/sheets-seen.mjs, at most eight a turn: desktop walk
-135 of 135 sheets, phone walk 55 of 55 sheets and other recordings 83 of
-83 sheets (each walk count includes its sound chart)
+23 December 2026, by the closing checker. Sheets opened at most eight a
+turn and counted with tools/sheets-seen.mjs: desktop walk 317 of 317 sheets
+(316 cut 320 wide and the sound chart) and phone walk 131 of 131 sheets. One
+return visit on the same day, to try what was open.
 
-| Point | Corrected or added |
+| Point | Result |
 |---|---|
-| 1 | privacy PDF read: three pages and its date |
-| 3 | review header and count of quotes; nine posters |
-| 8 | the object does stand over words; said the opposite before |
-| 9 | a nav click is a fast scroll, not a jump; hover lifts in 0.15 s |
-| 11 | footer controls do have hover states; lead text band, pill times |
-| 12 | friction dot follows a drag; hand and model move; field pre-filled |
-| 14 | sound tracks measured |
-| 15 | the typo on the version heading |
-| 17 | how far the tablet was recorded |
+| 3 | review count reads 364, corrected; headline reveal follows scroll |
+| 8 | on the phone the words sit over the coaster, said the reverse before |
+| 9 | browser back goes straight to the top; a nav click is a fast scroll |
+| 11 | a drag over the lead selects it in orange |
+| 12 | the message button turns the coaster and changes its label |
+| 14 | the return visit's recordings are silent |
+| 17 | tablet 1024 x 1366 walked to the foot; phone glow and swipes |
+| 18 | 60 frames a second under hard scrolling both ways |
 
-Still open, so the site is not marked studied: browser back (point 9),
-frame rate under hard scrolling (point 18), the "Decode message" press
-(point 12) and the tablet past the grip chapter (point 17).
-
-Unseen: the pages of the studio and its social accounts (other sites).
+Unseen: the pages of the studio and its social accounts (other sites), and
+what the newsletter field does on sending (nothing was sent).
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop walk 135 of 135,
-phone walk 55 of 55, other recordings 83 of 83. Not marked studied. Still
-open: browser back, frame rate under hard scrolling, the "Decode message"
-press, the tablet past the grip chapter. Next step: one return visit that
-tries those four, then run tools/site-study-pass.mjs.
+Sheets seen of made (tools/sheets-seen.mjs): desktop walk 317 of 317,
+phone walk 131 of 131. Nothing is open. The lead marks it studied.
