@@ -2,6 +2,23 @@
 // role attached, and a percentage or count claimed as a result, are each
 // refused unless the order's file says the same, word for word.
 import { decodeEntities } from './html-entities.mjs';
+import { parseMounts } from './web-mounts.mjs';
+
+const NEEDS_FILE = { testimonials: 'testimonials', 'price-table': 'prices' };
+
+/** A claims block of a client who filed nothing is taken off the page:
+ * the page is built without it, and none of its words go out. */
+export function withoutUnfiled(html, onFile) {
+  const notes = [];
+  let out = html;
+  for (const m of parseMounts(html).reverse()) {
+    const need = NEEDS_FILE[m.id];
+    if (!need || m.broken || onFile?.[need]?.length) continue;
+    out = out.slice(0, m.start) + out.slice(m.end);
+    notes.push(`${m.id}: left off, the client filed no ${need}`);
+  }
+  return { html: out, notes };
+}
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const plain = (s) => decodeEntities(String(s).replace(/<[^>]*>/g, ' '))
@@ -82,7 +99,8 @@ function resultFaults(html, words) {
 
 /** Faults of a page's words. `onFile`: { testimonials, words } where
  * `words` are all the client's filed answers. */
-export function claimTextFaults(html, onFile = {}) {
+export function claimTextFaults(page, onFile = {}) {
+  const { html } = withoutUnfiled(page, onFile);
   return [...quoteFaults(html, onFile.testimonials ?? []),
     ...resultFaults(html, [...(onFile.words ?? []),
       ...(onFile.testimonials ?? []).map((t) => t.quote)])];

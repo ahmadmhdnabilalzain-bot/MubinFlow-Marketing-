@@ -24,6 +24,7 @@ import { bakeAll, BAKED_VIDEO, BAKES } from './web-bake-blocks.mjs';
 import { fillFaults } from './web-fill.mjs';
 import { NOTES } from './web-notes.mjs';
 import { scanText } from '../check-ui-bans.mjs';
+import { withoutUnfiled } from './web-claims.mjs';
 
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
@@ -106,22 +107,6 @@ const checkAll = (mounts, cat, ctx) => Promise.all(mounts.map((m) =>
 const declared = (rows) => rows.reduce((n, r) => n + r.d.budget.gzipBytes, 0);
 
 const head = (html, add) => html.replace(/<\/head>/i, `${add}\n</head>`);
-
-const NEEDS_FILE = { testimonials: 'testimonials', 'price-table': 'prices' };
-
-/** A claims block of a client who filed nothing is taken off the page:
- * the page is built without it, and none of its words go out. */
-function withoutUnfiled(html, onFile) {
-  const notes = [];
-  let out = html;
-  for (const m of parseMounts(html).reverse()) {
-    const need = NEEDS_FILE[m.id];
-    if (!need || m.broken || onFile?.[need]?.length) continue;
-    out = out.slice(0, m.start) + out.slice(m.end);
-    notes.push(`${m.id}: left off, the client filed no ${need}`);
-  }
-  return { html: out, notes };
-}
 
 /** Assembles the page. `ctx`: { dir, files, catalogueFile, limits,
  * shape, onFile } (files: paths of the order's files in the build folder;

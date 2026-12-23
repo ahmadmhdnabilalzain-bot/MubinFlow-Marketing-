@@ -70,3 +70,12 @@ test('the site build holds every page to it', () => {
   const maker = fs.readFileSync('tools/lib/website-build-maker.mjs', 'utf8');
   assert.equal(maker.match(/claimTextFaults\(/g)?.length, 2);
 });
+
+test('a block that will be left off is not what refuses the page', () => {
+  const block = '<div data-mf-block="testimonials"><figure><blockquote>'
+    + 'Best clinic ever.</blockquote><figcaption>Sam</figcaption></figure>'
+    + '</div><p>Words</p>';
+  assert.deepEqual(said(block, { testimonials: [], prices: [] }), []);
+  // with testimonials on file the block stays, and is held to them
+  assert.match(said(block).join(), /not a testimonial on file/);
+});
