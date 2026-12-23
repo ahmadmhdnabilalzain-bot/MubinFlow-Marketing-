@@ -374,3 +374,68 @@ two approval lines, lines listed by w-comments and w-positioning.
   A journey green here and red online: look for a signed-in tool first.
 - In the container: ads mends (lead-ads2), launch review. After them one
   code batch is pushed for the online checks.
+- After every handover refresh run `node --test tools/done-gate.test.mjs`:
+  a unit named there as done without a filed record turns it red online.
+- Before a branch with new tools is joined, the whole of `npm run -s
+  test:tools` (or its eight online parts), not only the tests beside it.
+- Second looks: several checkers, two or three sites each
+  (claude/w-sector-bar-check-3 to -5); nobody marks a site from a sample.
+
+## 23 December, 18:15Z
+
+- A machine needs half an hour of credit, not two hours; each site's
+  recordings are stored before the next is opened.
+- A study file may run to 500 lines (docs/standards/knowledge-pack.md).
+- An online tools part once spent 20 of 30 minutes on a slow package
+  server: eight parts now, 50 minutes each. Look at the timestamps in a
+  job's log before calling it a hang.
+- The approve button of a built site never hangs on payment: the build
+  waits for payment, and our own site has no paid order.
+
+## 23 December, 18:35Z
+
+- The owner allows more sessions; every site has a lane or a checker.
+- Checkers: 3 Lando, Messenger; 4 BBF, Primland, Casa Momo; 5 both
+  Cartier; 6 Forge, Pebble; 7 Monet, ESA, ARTIS; 8 Oryzo, Kriss; 9 Kombu,
+  GOOD Meat; 10 Siena, Star Atlas, Tracing Art; 11 Gucci, Moncler, Dior,
+  Springs (public films only); 12 Animal Futures, Floema, Into the Storm;
+  13 Montfort, Zentry; 14 Seed, Anima, Google Cloud; 15 Lightship,
+  Polestar; 16 KPR, EverSwap; 17 Santioni, Chartogne-Taillet; 18
+  Penderecki, Benno's Light, ON.energy. 7 and 8 run in the lead's
+  container, worktrees check7 and check8.
+- Hold every study's address against org/sector-bar.json when it comes in:
+  one was written on a resort's sales site, not on its 3D map.
+- A study claimed as passed is read by the lead. "Not rechecked", "not
+  tried" or "could not be confirmed" in its table sends it back.
+- A lane refused a machine for credit usually carries the old tool: it
+  merges this branch first.
+
+## 23 December, 19:20Z (the move)
+
+- State and next steps: docs/handover/2026-12-23-*.md. The three bundles
+  there hold branches that only the lead's container had: a lead pushes to
+  one branch, so they travel as files. Unpack, push, then delete them.
+- Checkers opened up to forty pictures at once; those above eight never
+  reached them, and counts were too high for hours. Prove a count with
+  tools/sheets-seen.mjs from the first site, not at the end.
+- One site was counted as passed on a report and had to be taken back in
+  front of the owner. The lead reads the study before the owner hears it.
+- Give one site to one lane. Lightship, Seed, KPR and Santioni were given
+  twice, and two texts must now be joined by hand.
+- A recording over about 1 GB does not go into the store in one piece:
+  cut it into parts of about two minutes (ffmpeg -c copy) first.
+- A checker's session is full after two or three sites at ten pictures a
+  second: give it two, then a fresh one.
+- One full tools run takes over three hours in the container beside other
+  work; online it runs in eight parts. Let the pull request do it.
+
+## 23 December, 20:40Z (new account)
+
+- The account allows about 14 of our sessions beside the owner's other
+  project. A session refused at its start keeps its message: wake it later
+  with one message.
+- An edit of a file in the pool, a standard included, is filed at once
+  with `pool.mjs ingest <file> --service common --segment rules`; the pool
+  must be built first (`node tools/build-pool.mjs`).
+- Read another session with `list_events` and kinds ["result"] only: its
+  tool calls fill the lead's context.

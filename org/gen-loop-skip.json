@@ -540,6 +540,12 @@
    "files": [
     "tools/lib/card-preview-command.mjs"
    ]
+  },
+  {
+   "why": "rents the machine a site is visited on; makes nothing",
+   "files": [
+    "tools/lib/visit/rent.mjs"
+   ]
   }
  ]
 }

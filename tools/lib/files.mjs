@@ -61,10 +61,15 @@ export function checkFiles(ctx) {
 }
 
 // sources.md is a register, not reading matter: it has no line limit.
+// A study of one website holds all 21 points of it (4zx, 5aj) and is
+// opened whole: half a study in a second file would go unread.
+const STUDY = /^library\/websites\/[^/]+\.md$/;
+const limitOf = (rel) => rel === 'SKILL.md' ? 250
+  : STUDY.test(rel) ? 500 : 300;
+
 export function checkLength(ctx) {
   return ctx.md.flatMap((f) => {
     if (f.rel === 'sources.md') return [];
-    const max = f.rel === 'SKILL.md' ? 250 : 300;
-    return tooLong('length', ctx.show(f.rel), f.lines, max);
+    return tooLong('length', ctx.show(f.rel), f.lines, limitOf(f.rel));
   });
 }

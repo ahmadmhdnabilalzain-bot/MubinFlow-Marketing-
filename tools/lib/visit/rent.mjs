@@ -12,7 +12,13 @@ export const PREFIX = 'mf-site-visit-';
 /** The owner's order of cards (strongest the account can get first). */
 export const CARDS = ['NVIDIA GeForce RTX 4090', 'NVIDIA GeForce RTX 5090',
   'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40S', 'NVIDIA RTX A6000'];
-export const MIN_HOURS = 2;
+// Half an hour is one site's return visit. The lanes store each site's
+// recordings before they open the next, so a machine that ends early
+// loses at most the visit it was on.
+export const MIN_HOURS = 0.5;
+// Credit no visit may use: at zero RunPod may in the end delete stored
+// files, and the store holds every recording of the study.
+export const KEEP_BACK = 2;
 export const MIN_CORES = 12;
 const IMAGE = 'node:22-bookworm';
 const AGENT = path.join(path.dirname(fileURLToPath(import.meta.url)),
@@ -154,12 +160,12 @@ export async function lookAgain(name, gql, before, error, wait = sleep) {
   return null;
 }
 
-/** Credit left once the machines already running have their two hours. */
-export const spare = (me) => me.clientBalance - MIN_HOURS
+/** Credit left once the machines already running have their time. */
+export const spare = (me) => me.clientBalance - KEEP_BACK - MIN_HOURS
   * me.pods.reduce((a, p) => a + (p.costPerHr ?? 0), 0);
 
 /** Ends a forgotten machine of this lane, then rents the first card of
- * the list that is free and that the credit covers for two hours. */
+ * the list that is free and that the credit covers for a visit. */
 export async function rent({ lane, token, idleMs, gql = graphql,
   now = Date.now(), cards = CARDS, cap = capAt, replace = false, may,
   wait }) {

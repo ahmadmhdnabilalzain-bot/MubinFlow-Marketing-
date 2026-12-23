@@ -2096,3 +2096,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5am: "update me once the study is done in a way that is really useful for the
   agents fully"; "then give me the conflicts report"; "then confirm that weaker
   stuff has been replaced"; "then we test it by...
+- 5an: "wrap up the current sub sessions all of them. i am gonna continue from
+  my other account. and create a full deep handover for the next account to
+  continue directly with what we are doing and all...
+- 5ao: Owner, asked whether "Into the Storm" (a rescue documentary, not a
+  climate site) stays among his reference websites: "Drop it from the list".

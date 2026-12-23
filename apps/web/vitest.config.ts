@@ -7,6 +7,9 @@ import { configDefaults, defineConfig } from "vitest/config";
 export default defineConfig({
   oxc: { jsx: { runtime: "automatic" } },
   test: {
+    // many tests open a whole host with its own database: two to three
+    // seconds alone, past the default five on a busy machine
+    testTimeout: 30_000,
     exclude: [...configDefaults.exclude, ".claude/**"],
     fileParallelism: false },
 });

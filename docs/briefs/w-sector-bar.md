@@ -139,7 +139,7 @@ out of the repository; describe in your own words.
 
 ## Lane `second-look`
 
-You wrote none of the studies. Base: `claude/dazzling-meitner-68qe52`
+You wrote none of the studies. Base: `claude/adoring-rubin-ijyjx6`
 with `claude/w-site-visitor` merged. For every study marked "ready for
 the second look" on the lanes' branches (Igloo first): fetch its files
 with `kept fetch`; look through the frames and the recordings from start
@@ -154,7 +154,20 @@ what was corrected, what stays unseen. Only then set `studied` in
 `org/sector-bar.json`. A study that is thin is not repaired quietly:
 list it in your report with what it lacks. Take the lanes' study files
 over by merging their branches, never by copying text. Same money rules.
-Look for newly finished studies every 15 minutes until all are in.
+
+Several checkers work side by side, each on the sites its message names,
+branch `claude/w-sector-bar-check-<n>`; two or three sites each, so that
+every sheet can be opened. Nobody marks a site from a sample.
+
+- Open six to eight sheets in one turn, each at full size, and write your
+  notes on them before the next lot: it costs far less than one by one.
+- Finish one site to `studied` before the next one is begun. Order: both
+  walks, close-ups of what is timed, then the study, then the return
+  visit for all your sites on one machine, then the table and the mark.
+- The table says how many sheets each walk has and how many were opened;
+  the two numbers are the same, or the site is not marked.
+- Notes of an earlier checker in the study are a help, not evidence.
+- Set `studied` for your own sites only, so branches join cleanly.
 
 ## Lane `wire`
 
@@ -235,7 +248,7 @@ the ledger files in `org/`. You make no visual. Run `npm run gen:check`,
 ## Report
 
 Branch `claude/w-sector-bar-<lane>`, based on
-`claude/dazzling-meitner-68qe52`: push there only, no pull request, at
+`claude/adoring-rubin-ijyjx6`: push there only, no pull request, at
 least every 30 minutes. Do not stop to ask: decide and say so. Your last
 message is the report: which references you saw yourself, which only
 through a case page, which you could not find, and what the lead must

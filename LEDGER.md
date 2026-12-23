@@ -4898,3 +4898,16 @@ The owner's words are in
   line, with a check that fails when one comes back; (4) mubinflow.ae
   upgraded through the coded flow, its opening shown to him first (5ad);
   nothing goes live before he approves.
+- **5an** (2026-12-23) Owner: "wrap up the current sub sessions all of
+  them. i am gonna continue from my other account. and create a full deep
+  handover for the next account to continue directly with what we are
+  doing and all what we discussed and i decided on". So every worker
+  stored, pushed and was closed, the rented machines were ended, and the
+  handover stands in `HANDOVER.md` and `docs/handover/2026-12-23-*.md`:
+  the study site by site, the unfinished code, his decisions. The order
+  of work does not change: 5ag, then 5am.
+- **5ao** (2026-12-23) Owner, asked whether "Into the Storm" (a rescue
+  documentary, not a climate site) stays among his reference websites:
+  "Drop it from the list". So it leaves `org/sector-bar.json`, no lane
+  studies it further, and no guide or comparison cites it. His list now
+  holds 53 sites; where older texts say 54, read 53.
