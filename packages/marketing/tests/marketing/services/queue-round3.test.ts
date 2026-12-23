@@ -138,6 +138,7 @@ describe("3. a release for an action in flight or past its time", () => {
       .toMatchObject({ ok: false, code: "expired" });
     const open: any = await r.queue.openBatch({ session: r.owner,
       client: r.client, from: "2026-12-06", to: "2026-12-06" });
+    expect(open.ok, JSON.stringify(open)).toBe(true);
     if (open.ok) {
       const out = await r.queue.releaseBatch({ session: r.owner,
         client: r.client, batch: open.batch.id, shown: one(r, a).shown });

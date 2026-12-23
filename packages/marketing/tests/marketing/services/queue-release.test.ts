@@ -40,7 +40,7 @@ describe("the queue: what waits", () => {
     const q = await r.queue.list({ session: r.other, client: r.client });
     expect(q).toMatchObject({ ok: false, code: "not-this-client" });
   });
-  it("lists nothing at level 2 where the calendar's record covers",
+  it("still lists an awaiting post at level 2, whatever records exist",
     async () => {
       const r = await peopleRig();
       await storePost(r, 1);

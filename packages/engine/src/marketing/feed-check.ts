@@ -29,7 +29,8 @@ const Input = z.strictObject({
   country: z.enum(["AE"]).optional(),
   /** Measured size of each image, keyed by its URL. */
   images: z.record(z.string(), Size).optional(),
-  /** The day of the check, YYYY-MM-DD, for the dated image rule. */
+  /** The day of the check, YYYY-MM-DD, for the dated image rule; with
+   * none passed, today in the UAE. */
   today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 /** What a feed check takes. */
@@ -121,6 +122,9 @@ function enums(c: Ctx): void {
   }
 }
 
+const uaeToday = () =>
+  new Date(Date.now() + 4 * 3_600_000).toISOString().slice(0, 10);
+
 function image(c: Ctx, input: z.infer<typeof Input>): void {
   const u = c.f.image_link ?? "";
   if (u === "" || !/^https?:\/\//.test(u)) return;
@@ -131,7 +135,7 @@ function image(c: Ctx, input: z.infer<typeof Input>): void {
     return;
   }
   const from = c.rule.imageFrom;
-  const live = from === null || (input.today ?? "") >= from;
+  const live = from === null || (input.today ?? uaeToday()) >= from;
   if (Math.min(s.width, s.height) < c.rule.imageMin) {
     add(c, "image_link", "image-small", `the image is ${s.width} by `
       + `${s.height}; the minimum is ${c.rule.imageMin} by `

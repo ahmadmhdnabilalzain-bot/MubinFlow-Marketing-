@@ -6,8 +6,10 @@
 // their slack. Pure: the calendar and the due date come in.
 import {
   MARKETING_GULF_CALENDAR, marketingAddWorkingDays, marketingCalendarOk,
-  marketingDayTime, marketingLastWorkingDay, marketingScheduleRefuse,
+  marketingDayTime, marketingHolidaysWithin, marketingLastWorkingDay,
+  marketingScheduleRefuse,
 } from "./schedule-days";
+import type { MarketingPublicHoliday } from "./schedule-holidays";
 import type {
   MarketingCalendar, MarketingScheduleRefusal,
 } from "./schedule-days";
@@ -26,6 +28,8 @@ export type MarketingBackPlan = {
   ok: true; startBy: string; dueOn: string; totalWorkingDays: number;
   placed: MarketingPlaced[]; critical: string[];
   chains: string[][]; nearCritical: { tasks: string[]; slackDays: number };
+  /** Holidays left out of the plan; an estimate is not yet announced. */
+  publicHolidays: MarketingPublicHoliday[];
 };
 
 const last = (t: MarketingTimed, key: "ef" | "lf") =>
@@ -79,6 +83,7 @@ export function marketingBackSchedule(input: {
   const nearList = r.timed.filter(
     (t) => t.float > 0 && t.float <= near && t.days > 0);
   return { ok: true, startBy: day(0), dueOn: anchor,
+    publicHolidays: marketingHolidaysWithin(day(0), input.due, cal),
     totalWorkingDays: r.length, placed, critical,
     chains: chainsOf(input.tasks, new Set(critical)),
     nearCritical: { tasks: nearList.map((t) => t.id),

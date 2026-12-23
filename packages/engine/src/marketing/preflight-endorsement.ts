@@ -12,14 +12,13 @@ import {
 import { z } from "zod";
 import {
   marketingPreflightBad, marketingPreflightDate,
-  marketingPreflightResult, marketingPreflightScan,
-  marketingPreflightText,
+  marketingPreflightResult,
 } from "./preflight-common";
 import type {
   MarketingGateResult, MarketingPreflightFinding,
   MarketingPreflightRefusal,
 } from "./preflight-common";
-import { MARKETING_DISCLOSURES } from "./preflight-words-more";
+import { marketingDisclosureRead } from "./preflight-disclosure";
 
 const ART33 = "Executive Regulation Art. 33 item 7 (local-reads s8.2)";
 const PERMIT = "Advertiser permit pages (local-reads s1)";
@@ -56,16 +55,20 @@ export function marketingPreflightEndorsement(input: unknown):
   if (f.return === "unknown") holds.push({ rule: "return-not-known",
     reason: "It is not known whether the creator received a return: "
     + "record it before the post goes out.", source: ART33 });
-  const text = marketingPreflightText(f.text);
-  const marks = marketingPreflightScan(text, MARKETING_DISCLOSURES);
   if (f.labelOutsideText !== true) {
-    if (marks.length === 0) holds.push({ rule: "disclosure-missing",
+    const found = marketingDisclosureRead(f.text, f.return === "gifted");
+    if (found.kind === "none") holds.push({ rule: "disclosure-missing",
       reason: "No clear disclosure of the return was found in the text "
       + "or as a label on the piece.", source: ART33 });
-    else if (marks[0]!.place.start > FOLD) reads.push({
+    else if (found.kind === "doubtful") reads.push({
+      rule: "disclosure-doubtful", reason: `"${found.place.excerpt}" is `
+      + "not a plain statement, in the post's own language, that it is "
+      + "paid for or an advertisement: a blind reader rules.",
+      source: ART33, place: found.place });
+    else if (found.place.start > FOLD) reads.push({
       rule: "disclosure-far-down", reason: "The only disclosure sits "
       + `after ${FOLD} characters: a blind reader rules whether it is clear.`,
-      source: ART33, place: marks[0]!.place });
+      source: ART33, place: found.place });
   }
   if (f.ownProducts !== true) {
     if (f.permit === undefined) holds.push({ rule: "permit-missing",
