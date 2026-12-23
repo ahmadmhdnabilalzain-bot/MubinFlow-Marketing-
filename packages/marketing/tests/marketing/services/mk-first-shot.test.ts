@@ -1,3 +1,4 @@
+import { TASTE_LINES } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_FIRST_SHOT_AIM, MARKETING_FIRST_SHOT_ALARM,
@@ -145,8 +146,20 @@ describe("right first time: before delivery", () => {
     expect(why).toMatch(/goes back with the reviewer's points/);
     expect(why).toMatch(/Light is cold/);
   });
+  const sheeted = (tasteSheet: object) => ({ envelope: { reviews: [] },
+    body: { tasteSheet } }) as never;
+  const sheet = (score: number) => ({ pieceId: "post-001",
+    medium: "copy-en", purpose: "handoff", date: "2026-12-10",
+    scorer: "quality-reviewer", makers: ["copywriter"], editors: [],
+    blindFirst: true, carriesArabic: false, openTells: [],
+    benchmarkParagraph: "The category ships a stock skyline and a promise.",
+    lines: TASTE_LINES.map((line) => ({ line, result: "scored", score })) });
   it("blocks a taste sheet below the pass mark", () => {
-    const d = { envelope: { reviews: [] }, body: { tasteSheet: {} } };
-    expect(marketingDeliveryBlock(d as never)).toMatch(/not valid/);
+    expect(marketingDeliveryBlock(sheeted(sheet(2)))).toBeNull();
+    expect(marketingDeliveryBlock(sheeted(sheet(1))))
+      .toMatch(/below the pass mark \(2\)/);
+  });
+  it("blocks a taste sheet that does not read", () => {
+    expect(marketingDeliveryBlock(sheeted({}))).toMatch(/not valid/);
   });
 });
