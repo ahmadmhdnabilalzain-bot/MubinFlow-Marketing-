@@ -1,0 +1,14 @@
+Contract audit, live scenario, 2026-12-23.
+Real contract code with the marketing host's in-memory store, test clock
+and client-document check. No paid call and no message.
+
+invoice 2026-12-31T19:30:00Z Dubai day 2026-12-31 INV-demo-issuer-2026-00001
+invoice 2026-12-31T21:00:00Z Dubai day 2027-01-01 INV-demo-issuer-2027-00001
+client document: عروض خاصة لوكلاء السفر في دبي -> passes
+client document: أنجزه وكلاء الذكاء الاصطناعي -> refused
+lesson rule: accepted
+own page with bad escape: true
+research with 41 findings: kept
+
+Suites passed: contract 3873, engine 2829, marketing 3018.
+tsc --noEmit (contract) and tools/check-lines.mjs passed.
