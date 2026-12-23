@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from './logo-rows.mjs';
-import { applyRow, gapReason, lines, markFile, slugOf, standingProblems,
+import { applyAll, applyRow, gapReason, lines, markFile, slugOf, standingProblems,
   VERDICT_DIRS } from './lib/logo-rows.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -146,6 +146,20 @@ test('4oa: the real catalogue stands on its verdicts and is in step', () => {
     for (const r of rows) assert.deepEqual(standingProblems(ROOT, r), []);
   }
   assert.equal(main(['--check']), 0);
-  assert.equal(main(['--check', '--judged']) === 0
-    || main(['--check']) === 0, true);
+});
+
+test('4oj: --check writes nothing, and --judged reads the verdicts', () => {
+  const bytes = () => ['b', 'd', 'd2', 'd3'].map((part) => fs.readFileSync(
+    path.join(ROOT, 'org/horizonx-catalogue', `${part}.json`), 'utf8'));
+  const before = bytes();
+  const judged = Object.values(applyAll(ROOT, false));
+  const stale = judged.filter((o, i) => o.text !== before[i]).length;
+  assert.equal(main(['--check', '--judged']), stale ? 1 : 0);
+  assert.deepEqual(bytes(), before);
+  // applied with the judge on, no row moves to ours that cannot stand
+  for (const o of judged) {
+    for (const r of JSON.parse(o.text)) {
+      assert.deepEqual(standingProblems(ROOT, r), []);
+    }
+  }
 });
