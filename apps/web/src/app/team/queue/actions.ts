@@ -12,7 +12,8 @@ export async function move(f: FormData) {
   const id = String(f.get("id") ?? "");
   const what = String(f.get("move") ?? "");
   const r = MOVES.includes(what) ? await teamMove(seat, id,
-    what as Move, String(f.get("note") ?? ""))
+    what as Move, String(f.get("note") ?? ""), undefined,
+    String(f.get("at") ?? ""))
     : { ok: false as const, code: "failed" };
   const to = f.get("from") === "item"
     ? `/team/queue/item?id=${encodeURIComponent(id)}&` : "/team/queue?";

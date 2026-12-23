@@ -30,6 +30,10 @@ describe("/start sends each person the right way", () => {
         .toBe("/sign-up?next=%2Fclient");
     }
   });
+  it("sends a team member who is not the owner to the queue", () => {
+    expect(startTarget({ signedIn: true, team: true }))
+      .toBe("/team/queue");
+  });
   it("sends our own staff to the owner's side", () => {
     expect(startTarget({ signedIn: true, operator: true }))
       .toBe("/owner");

@@ -28,7 +28,7 @@ export type QueueItem = { id: string; client: string;
   log: WorkEntry[] };
 
 export type ActCode = "not-found" | "taken" | "done" | "note-needed"
-  | "note-long";
+  | "note-long" | "changed";
 export type Act = { ok: true } | { ok: false; code: ActCode };
 
 /** What was done on this filing of the matter. A later filing under
@@ -61,13 +61,22 @@ Promise<QueueItem[]> {
 
 type Change = (w: Work) => Work | ActCode;
 
-async function act(records: ServiceRecords, id: string, change: Change):
-Promise<Act> {
+/** `seen`: the filing the page showed; absent from a caller with none. */
+async function act(records: ServiceRecords, id: string, change: Change,
+  seen?: string): Promise<Act> {
   const src = await records.get<QueueSource>(TEAM_QUEUE, id);
   if (!src) return { ok: false, code: "not-found" };
+  if (seen !== undefined && seen !== src.at) {
+    return { ok: false, code: "changed" };
+  }
   if (!records.change) throw new Error("these records cannot be shared");
   let refused: ActCode | null = null;
   await records.change<Work>(TEAM_WORK, id, (held) => {
+    // someone has acted on a newer filing than the one read here
+    if (held && held.of > src.at) {
+      refused = "changed";
+      return undefined;
+    }
     const w = current(held, src.at);
     const next = w.done || (src.status ?? "open") !== "open"
       ? "done" : change(w);
@@ -86,27 +95,28 @@ const others = (w: Work, who: Person) =>
   w.takenBy !== undefined && w.takenBy.id !== who.id;
 
 export const takeItem = (records: ServiceRecords, id: string,
-  who: Person, at: string) => act(records, id, (w) => others(w, who)
-  ? "taken" : w.takenBy ? w : { ...w, takenBy: stamp(who, at),
-    log: [...w.log, entry(who, at, "taken")] });
+  who: Person, at: string, seen?: string) => act(records, id, (w) =>
+  others(w, who) ? "taken" : w.takenBy ? w
+    : { ...w, takenBy: stamp(who, at),
+      log: [...w.log, entry(who, at, "taken")] }, seen);
 
 /** By whoever holds it; the owner may free a colleague's. */
 export const giveBack = (records: ServiceRecords, id: string,
-  who: Person, at: string) => act(records, id, (w) => {
+  who: Person, at: string, seen?: string) => act(records, id, (w) => {
   if (others(w, who) && !who.owner) return "taken";
   if (!w.takenBy) return w;
   const { takenBy: _, ...rest } = w;
   return { ...rest, log: [...w.log, entry(who, at, "given-back")] };
-});
+}, seen);
 
 export async function finishItem(records: ServiceRecords, id: string,
-  who: Person, note: string, at: string): Promise<Act> {
+  who: Person, note: string, at: string, seen?: string): Promise<Act> {
   const said = note.trim();
   if (!said) return { ok: false, code: "note-needed" };
   if (said.length > NOTE_MAX) return { ok: false, code: "note-long" };
   return act(records, id, (w) => others(w, who) ? "taken"
     : { ...w, done: { ...stamp(who, at), note: said },
-      log: [...w.log, entry(who, at, "done", said)] });
+      log: [...w.log, entry(who, at, "done", said)] }, seen);
 }
 
 export type PieceFacts = { kind: string; platform: string; day: string;

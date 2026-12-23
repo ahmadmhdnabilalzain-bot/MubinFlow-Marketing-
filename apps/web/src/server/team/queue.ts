@@ -31,12 +31,13 @@ Promise<QueueItem[] | null> {
   } catch { return null; }
 }
 
+/** Null: not on the queue. "failed": it could not be read. */
 export async function teamItem(seat: Seat, id: string):
-Promise<QueueDetail | null> {
+Promise<QueueDetail | "failed" | null> {
   try {
     const r = await open(seat);
     return r ? await (await node()).queueDetail(r, id) : null;
-  } catch { return null; }
+  } catch { return "failed"; }
 }
 
 export type Move = "take" | "give-back" | "done";
@@ -44,14 +45,15 @@ export type Moved = { ok: true } | { ok: false;
   code: Extract<Act, { ok: false }>["code"] | "failed" };
 
 export async function teamMove(seat: Seat, id: string, move: Move,
-  note: string, at = new Date().toISOString()): Promise<Moved> {
+  note: string, at = new Date().toISOString(), seen?: string):
+  Promise<Moved> {
   try {
     const r = await open(seat);
     if (!r) return { ok: false, code: "failed" };
     const q = await node();
     const who = personOf(seat);
-    if (move === "take") return await q.takeItem(r, id, who, at);
-    if (move === "give-back") return await q.giveBack(r, id, who, at);
-    return await q.finishItem(r, id, who, note, at);
+    if (move === "take") return await q.takeItem(r, id, who, at, seen);
+    if (move === "give-back") return await q.giveBack(r, id, who, at, seen);
+    return await q.finishItem(r, id, who, note, at, seen);
   } catch { return { ok: false, code: "failed" }; }
 }

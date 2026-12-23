@@ -80,6 +80,8 @@ export const ACTS: Record<string, L> = {
 export const REFUSED: Record<string, L> = {
   taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
   done: l("This one is already closed.", "هذا البند مغلق."),
+  changed: l("This changed since the page was read. Reload it.",
+    "تغير هذا البند منذ قراءة الصفحة. أعيدوا تحميلها."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
   "note-long": l("Your note is over 500 letters. Shorten it.",
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),

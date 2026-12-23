@@ -5,6 +5,8 @@ import { l } from "./model";
 export const NOTES = {
   processes: l("Job process", "عملية المهام"),
   lost: l("Not heard from", "لا إشارة منها"),
+  never: l("No job process has ever reported. Check that it is running",
+    "لم تُبلغ أي عملية مهام قط. تأكدوا من أنها تعمل"),
   clients: l("Clients the jobs wait on", "عملاء تنتظرهم المهام"),
   closed: l("Orders closed after silence", "طلبات أُغلقت بعد الصمت"),
   moved: l("First publishing days moved", "أيام نشر أولى تأجلت"),

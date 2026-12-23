@@ -43,6 +43,10 @@ export async function requireSeat(): Promise<Seat> {
 export async function requireClientPerson(): Promise<Seat & {
   client: string }> {
   const s = await requireSeat();
-  if (s.reader !== "client" || s.client === null) redirect("/owner");
+  if (s.reader !== "client" || s.client === null) {
+    // the owner's dashboard is not there for the rest of the team
+    const { isOwnerSeat } = await import("./owner/access");
+    redirect(isOwnerSeat(s) ? "/owner" : "/team/queue");
+  }
   return s as Seat & { client: string };
 }

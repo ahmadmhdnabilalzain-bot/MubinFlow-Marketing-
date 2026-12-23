@@ -39,7 +39,9 @@ export default async function TeamItem({ searchParams }:
     {q["e"] && REFUSED[q["e"]] ? <p role="alert"
       className="app-t-small mb-3 text-app-bad">
       {say(REFUSED[q["e"]]!, lang)}</p> : null}
-    {d ? <Item i={d.item} me={me} lang={lang} from="item" open>
+    {d === "failed" ? <p role="alert" data-testid="item-failed"
+      className="app-t-body text-app-bad">{say(WORDS.failed, lang)}</p>
+      : d ? <Item i={d.item} me={me} lang={lang} from="item" open>
       <About d={d} lang={lang} />
       {me.owner && d.item.order ? <Button asChild variant="quiet"
         size="sm" className="-ms-3 mt-2"><Link

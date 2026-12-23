@@ -267,8 +267,12 @@ export function createService(o: ServiceOptions) {
   async function run(signal: AbortSignal) {
     while (!signal.aborted) {
       // a tick that fails is logged and the next one runs
+      // a long job beats too: working is not "not heard from"
+      const pulse = setInterval(() => {
+        void keep.beat(new Date().toISOString()).catch(() => undefined);
+      }, settings.heartbeatSeconds * 250);
       const turn = o.single ? o.single(tick) : tick();
-      const r = await turn.catch((x) => {
+      const r = await turn.finally(() => clearInterval(pulse)).catch((x) => {
         const at = new Date().toISOString();
         logError(x, { correlationId: idFrom("tick", at), owner, ts: at });
         log(`tick: ${String((x as Error)?.message ?? x)}`);

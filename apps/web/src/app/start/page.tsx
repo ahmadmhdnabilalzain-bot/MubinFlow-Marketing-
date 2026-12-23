@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { isOwnerSeat } from "../../server/owner/access";
 import { currentSeat } from "../../server/seat";
 import { startTarget } from "../../lib/start-route";
 
@@ -10,7 +11,9 @@ export default async function Start({ searchParams }:
   { searchParams: Promise<Q> }) {
   const q = await searchParams;
   const seat = await currentSeat();
-  redirect(startTarget({ signedIn: seat !== null,
-    operator: seat?.reader === "operator", lang: q.lang ?? null,
+  const staff = seat?.reader === "operator";
+  const owner = staff && isOwnerSeat(seat);
+  redirect(startTarget({ signedIn: seat !== null, operator: owner,
+    team: staff && !owner, lang: q.lang ?? null,
     next: q.next ?? null }));
 }
