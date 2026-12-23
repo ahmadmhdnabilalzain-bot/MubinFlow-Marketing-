@@ -1,0 +1,991 @@
+{
+"topic": "design",
+"round": 1,
+"note": [
+"What holds where the pool gave more than one answer. Packs are",
+"not changed yet. A long text is an array of lines, to be",
+"joined with spaces."
+],
+"items": [
+{
+"question": "How big may a QR code be on a business card?",
+"answer": [
+"At most 14 x 14 mm, one colour, in a corner, carrying a short",
+"link."
+],
+"condition": [
+"Business cards only; signs and stands keep their own larger",
+"sizes."
+],
+"authority": [
+"Owner card bans item 92 (LEDGER 4tb),",
+"docs/standards/card-bans.md"
+],
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 79,
+"says": "QR 20 mm up",
+"becomes": "QR at most 14 mm, short link"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-commerce.md",
+"line": 72,
+"says": "QR 20 mm up",
+"becomes": "QR at most 14 mm, short link"
+},
+{
+"file":
+"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"line": 158,
+"says": "QR 20 mm up",
+"becomes": "QR at most 14 mm, short link"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 196,
+"says": "QR 20 mm up",
+"becomes": "QR at most 14 mm, short link"
+},
+{
+"file": "skills/business-kit-designer/examples/tharwa-card-and-letterhead.md",
+"line": 62,
+"says": "20 mm QR on the card",
+"becomes": "14 mm at most, short link"
+},
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 84,
+"says": "move the QR to hold 20 mm",
+"becomes": "keep the QR at 14 mm or less"
+},
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 64,
+"says": "at most 14 mm",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How far inside the trim must card content sit?",
+"answer": "6 mm at least (6 to 8 mm) for text, icons, logo and QR.",
+"condition": [
+"Business cards. Other kit items keep 3 to 5 mm unless the",
+"printer asks more."
+],
+"authority": "Owner card bans item 2 (LEDGER 4tb)",
+"date": "2026-12-20",
+"places": [
+{
+"file": "packages/business-kit/src/print.ts",
+"line": 20,
+"says": "SAFE = 5 for every piece",
+"becomes": "6 for card pieces"
+},
+{
+"file": "packages/business-kit/src/idml/tpl-common.ts",
+"line": 7,
+"says": "SAFE = 5",
+"becomes": "6 for card templates"
+},
+{
+"file": "packages/business-kit/src/file-checks.ts",
+"line": 161,
+"says": "file check passes ink 5 mm inside",
+"becomes": "6 mm for cards"
+},
+{
+"file": "skills/graphic-designer/frameworks/print.md",
+"line": 24,
+"says": "at least 5 mm",
+"becomes": "add: business card 6 mm"
+},
+{
+"file": "skills/graphic-designer/playbooks/prepare-print-files.md",
+"line": 27,
+"says": "5 mm safe margin",
+"becomes": "add: business card 6 mm"
+},
+{
+"file": "skills/business-kit-designer/playbooks/hand-off-to-print.md",
+"line": 25,
+"says": "5 mm, printer wins",
+"becomes": "add: card never under 6 mm"
+},
+{
+"file": "tools/lib/card-ban-layout.mjs",
+"line": 8,
+"says": "6 mm gate",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "What type sizes go on a business card?",
+"answer": [
+"English details 6.5 to 8.5 pt, name 9.5 to 12.5 pt; Arabic",
+"details 7.5 to 9.5 pt, Arabic name optically at least the",
+"English. A licence or legal line counts as a detail."
+],
+"condition": "Printed business cards only.",
+"authority": "Owner card bans items 26, 27 and ruling 5",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/business-kit-designer/examples/tharwa-card-and-letterhead.md",
+"line": 57,
+"says": "contacts 7 pt both faces, licence 6 pt",
+"becomes": "Latin 6.5-8.5, Arabic 7.5-9.5, licence at the detail floor"
+},
+{
+"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"line": 62,
+"says": "card 6 to 8 pt",
+"becomes": "card sizes per card bans"
+},
+{
+"file":
+"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"line": 93,
+"says": "phone number 12 pt up",
+"becomes": "number within the card sizes"
+},
+{
+"file":
+"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"line": 88,
+"says": "phone number large",
+"becomes": "number leads by weight and place, within card sizes"
+},
+{
+"file": "packages/business-kit/src/print.ts",
+"line": 171,
+"says": "declares a 7 pt minimum",
+"becomes": "6.5 Latin, 7.5 Arabic"
+},
+{
+"file": "packages/business-kit/src/file-checks.ts",
+"line": 165,
+"says": "file check floor 6 pt",
+"becomes": "card floor 6.5 Latin, 7.5 Arabic"
+},
+{
+"file": "tools/lib/card-ban-layout.mjs",
+"line": 113,
+"says": "gate holds these sizes",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "May one card face mix a serif and a sans?",
+"answer": [
+"No. One card never mixes serif, sans and script; hierarchy",
+"comes from size and at most two weights."
+],
+"condition": [
+"Business cards. An Arabic face is matched to the Latin one and",
+"is not a second style."
+],
+"authority": "Owner card bans items 29, 30 (LEDGER 4tb)",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 85,
+"says": "serif name, sans contacts",
+"becomes": "one style, two weights"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 142,
+"says": "serif name, sans contacts",
+"becomes": "one family, two weights"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 144,
+"says": "classic serif and clean sans",
+"becomes": "one style"
+},
+{
+"file": "docs/standards/card-bans.md",
+"line": 102,
+"says": "no mixing",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How large is the Arabic name beside the English one on a card?",
+"answer": [
+"At least the same optical size and weight: set in more points",
+"than the Latin, never smaller or secondary."
+],
+"condition": [
+"Bilingual cards. A brand with no Arabic name of its own stays",
+"in Latin letters (4pu)."
+],
+"authority": "Owner card bans items 60, 68 and ruling 5",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 213,
+"says": "Arabic name small",
+"becomes": "Arabic name equal in optical size"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 48,
+"says": "same point size",
+"becomes": "same optical size"
+},
+{
+"file": "docs/standards/card-bans.md",
+"line": 172,
+"says": "never smaller",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "Does a card carry a line besides name, title and contacts?",
+"answer": [
+"No slogan, tagline, mood line or service list on a business",
+"card."
+],
+"condition": [
+"A short prompt beside a QR is allowed if plain (not \"Scan",
+"me\"). Gate: card bans 3 and 17."
+],
+"authority": "Owner card bans items 3, 17, 53 (LEDGER 4tb)",
+"date": "2026-12-20",
+"places": [
+{
+"file":
+"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"line": 153,
+"says": "name, role, one line, QR",
+"becomes": "name, role, contacts, QR"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 105,
+"says": "front brand and mood line",
+"becomes": "front brand only"
+},
+{
+"file":
+"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"line": 68,
+"says": "back with one line",
+"becomes": "back with colour and mark or contacts"
+}
+]
+},
+{
+"question": "How many routes does a logo order show?",
+"answer": "Five routes, recommended one first.",
+"condition": "The logo service. Other creative work may show two or three.",
+"authority": "Owner, LEDGER 4hm; logo pack, build-the-routes",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/logo-designer/playbooks/write-the-concepts.md",
+"line": 111,
+"says": "three picked",
+"becomes": "five picked"
+},
+{
+"file": "skills/costing-analyst/frameworks/service-costs.md",
+"line": 151,
+"says": "two routes shown in the cost line",
+"becomes": "cost the sheet for five routes"
+},
+{
+"file": "skills/project-manager/examples/tamar-service-plan.md",
+"line": 27,
+"says": "two routes shown",
+"becomes": "five routes shown"
+},
+{
+"file": "skills/project-manager/examples/tamar-service-plan.md",
+"line": 22,
+"says": "second revision round sold extra",
+"becomes": "two rounds included (4qr)"
+},
+{
+"file": "skills/project-manager/examples/tamar-service-update.md",
+"line": 15,
+"says": "two routes ready",
+"becomes": "five routes"
+},
+{
+"file": "skills/account-manager/library/g8/present-creative.md",
+"line": 30,
+"says": "three routes at most",
+"becomes": "add: a logo order shows five (4hm)"
+},
+{
+"file": "skills/graphic-designer/playbooks/present-and-defend-design.md",
+"line": 33,
+"says": "2 or 3 routes",
+"becomes": "add: a logo order shows five (4hm)"
+},
+{
+"file": "skills/logo-designer/playbooks/build-the-routes.md",
+"line": 19,
+"says": "five",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "What is the Arabic line height?",
+"answer": [
+"Screens: 1.6 to 1.8 for Arabic body text, body at least 16 px.",
+"Print paragraphs: 1.5 to 1.8 of the point size."
+],
+"condition": [
+"Display lines are tighter (about 1.1 to 1.3). Never clip dots",
+"or marks."
+],
+"authority": [
+"Lead ruling on the owner list 4sh (ui-bans-3, items 25, 37);",
+"print: graphic pack arabic-type [judgment]"
+],
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/web-developer/playbooks/bilingual-rtl-pages.md",
+"line": 126,
+"says": "1.7 to 1.9",
+"becomes": "1.6 to 1.8 on screens"
+},
+{
+"file": "skills/web-developer/playbooks/bilingual-rtl-pages.md",
+"line": 86,
+"says": "1.7 to 1.9",
+"becomes": "1.6 to 1.8"
+},
+{
+"file": "skills/web-developer/frameworks/design-system-and-tokens.md",
+"line": 64,
+"says": "Arabic 1.7 to 1.9",
+"becomes": "1.6 to 1.8"
+},
+{
+"file": "skills/web-developer/uae.md",
+"line": 161,
+"says": "1.7 to 1.9",
+"becomes": "1.6 to 1.8"
+},
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 39,
+"says": "1.5 for print body",
+"becomes": "1.5 to 1.8 in print"
+},
+{
+"file": "skills/uae-market/arabic-web-typography.md",
+"line": 93,
+"says": "1.6 to 1.8",
+"becomes": "holds"
+},
+{
+"file": "skills/graphic-designer/frameworks/arabic-type.md",
+"line": 193,
+"says": "1.5 to 1.8 pt",
+"becomes": "holds (print)"
+}
+]
+},
+{
+"question": "How much larger is Arabic than the Latin beside it?",
+"answer": [
+"Match the alef to the Latin capital height with the measured",
+"number for the pair; when both languages are equal, add 5 to",
+"10 per cent. Judge by eye at final size."
+],
+"condition": "Print cards use the card ban sizes instead.",
+"authority": [
+"design-foundations arabic-latin-pairing (measured from font",
+"files [S3][S14]) over unsourced figures"
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/arabic-type.md",
+"line": 190,
+"says": "10 to 15 per cent",
+"becomes": "match, then up to 10 per cent"
+},
+{
+"file": "skills/video-editing/artifacts-look-and-titles.md",
+"line": 110,
+"says": "6 per cent for video titles",
+"becomes": "the measured match of the pair"
+},
+{
+"file": "skills/design-foundations/type/arabic-latin-pairing.md",
+"line": 37,
+"says": "+5 to +10",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "What is the smallest body type on a printed document?",
+"answer": "9 pt floor (Arabic too); 10 to 12 pt for long running text.",
+"condition": [
+"Letterhead, brochure, profile. Cards, labels and posters have",
+"their own rows."
+],
+"authority": "business-kit kit-spec-table and document-typography [S7909]",
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/graphic-designer/library/f1/density-and-rhythm.md",
+"line": 88,
+"says": "9 to 11 pt",
+"becomes": "9 pt floor, 10 to 12 for long text"
+},
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 38,
+"says": "9 pt, 10 long",
+"becomes": "holds"
+},
+{
+"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"line": 16,
+"says": "10 to 12 pt",
+"becomes": "holds as the aim"
+}
+]
+},
+{
+"question": "What is the smallest type in a slide deck?",
+"answer": [
+"Projected to a room: body at least 28 pt. Read on screen or",
+"sent as PDF: body 24 pt start, nothing under 18 pt."
+],
+"condition": "By how the deck is viewed.",
+"authority": [
+"graphic pack screens-at-distance; stricter wins (4se). All",
+"[judgment]"
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/graphic-designer/library/f1/slide-design.md",
+"line": 39,
+"says": "room 24/18, reading 14",
+"becomes": "room 28, reading 18"
+},
+{
+"file": "skills/business-kit-designer/frameworks/brochure-library-services.md",
+"line": 117,
+"says": "18 pt on screen",
+"becomes": "holds (reading)"
+},
+{
+"file": "skills/graphic-designer/frameworks/screens-at-distance.md",
+"line": 39,
+"says": "28 pt room",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How long may a text line be?",
+"answer": [
+"Screens: 60 to 75 characters, never above 75; Arabic near the",
+"lower end. Print running text: 45 to 75."
+],
+"condition": "Headlines and captions have their own shorter rows.",
+"authority": "Lead ruling 4se, restated in ui-bans-3 item 6",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/type.md",
+"line": 18,
+"says": "45 to 75 (web)",
+"becomes": "60 to 75 on screens"
+},
+{
+"file": "skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md",
+"line": 61,
+"says": "45-75 Latin, 40-60 Arabic",
+"becomes": "60-75 Latin, about 60 Arabic"
+},
+{
+"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"line": 24,
+"says": "45 to 90",
+"becomes": "45 to 75"
+},
+{
+"file": "skills/business-kit-designer/library/j3/make-the-document.md",
+"line": 79,
+"says": "45 to 90",
+"becomes": "45 to 75"
+},
+{
+"file": "skills/design-foundations/type/measure-leading-tracking.md",
+"line": 13,
+"says": "60 to 75",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How many font families may one piece or product use?",
+"answer": [
+"Two at most, counting the Arabic family; never a third per",
+"language."
+],
+"condition": "Cards also: two weights and one style.",
+"authority": "Owner list LEDGER 4sh item 21 (coded in ui-bans-more)",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/website-guide/master-guide.md",
+"line": 206,
+"says": "at most two per language",
+"becomes": "two families in the whole product"
+},
+{
+"file": "skills/website-guide/master-guide.md",
+"line": 203,
+"says": "no third per language",
+"becomes": "two families in the whole product"
+},
+{
+"file": "skills/design-foundations/type/variable-fonts-and-loading.md",
+"line": 38,
+"says": "two families",
+"becomes": "holds"
+},
+{
+"file": "tools/lib/ui-bans-more.mjs",
+"line": 15,
+"says": "two",
+"becomes": "holds"
+}
+]
+},
+{
+"question": [
+"Which fonts are the default, and may a client brand use",
+"others?"
+],
+"answer": [
+"Own work and a client with no brand font: Inter (Inter Display",
+"from 20 px) and IBM Plex Sans Arabic. A client brand font is",
+"kept (4lu). Arial, Roboto and plain sans-serif are never the",
+"design face."
+],
+"condition": [
+"Roboto only for a government client bound to the UAE design",
+"system."
+],
+"authority": [
+"Owner 4sd and lead ruling (ui-bans-2 item 5) against owner",
+"4lu; for the owner"
+],
+"date": "2026-12-20",
+"places": [
+{
+"file": "docs/standards/ui-bans.md",
+"line": 48,
+"says": "always Inter and IBM Plex, for clients and us",
+"becomes": "add: a client brand font is kept"
+},
+{
+"file": "docs/standards/ui-bans-2.md",
+"line": 21,
+"says": "Inter, IBM Plex Sans Arabic",
+"becomes": "add the client brand condition"
+},
+{
+"file": "skills/web-developer/frameworks/brand-and-art-direction.md",
+"line": 37,
+"says": "free choice of a pair",
+"becomes": "default pair unless the brand or concept has one"
+}
+],
+"ownerDecides": [
+"4sd \"Always enforce Inter ... and IBM Plex Sans Arabic\" (for",
+"clients and us) against 4lu \"we never change an existing",
+"brand\" and the font catalogues. Recommend: enforce for",
+"MubinFlow and as the default; keep a client brand font; a new",
+"client identity may choose a licensed pair."
+]
+},
+{
+"question": [
+"How many colours may a mark or card use when the client brand",
+"has more?"
+],
+"answer": [
+"New logos and new cards: two colours at most. An existing",
+"client brand keeps its logo as it is."
+],
+"condition": [
+"On a dark ground a multi-colour logo switches to one colour",
+"(card bans 82)."
+],
+"authority": "Owner 4ta item 58 and 4tb item 76 against 4lu; for the owner",
+"date": "2026-12-20",
+"places": [
+{
+"file": "docs/standards/logo-bans.md",
+"line": 141,
+"says": "two colours in a mark",
+"becomes": "add: new marks"
+},
+{
+"file": "docs/standards/card-bans.md",
+"line": 210,
+"says": "two colours on a card",
+"becomes": "add: client brand colours kept"
+},
+{
+"file": "tools/lib/card-ban-text.mjs",
+"line": 108,
+"says": "gate refuses a third colour",
+"becomes": "allow an existing brand logo colours"
+}
+],
+"ownerDecides": [
+"A client with a three-colour logo: bans (two colours, 4ta 58,",
+"4tb 76) meet 4lu (keep the brand). Recommend: keep their logo",
+"colours as supplied; the two-colour limit applies to",
+"everything we add."
+]
+},
+{
+"question": "How thin may a line or stroke be?",
+"answer": [
+"A logo mark: no stroke or gap under 1.5 pt at card size. Other",
+"printed rules and linework: 0.25 pt positive at least; foil",
+"and reversed lines follow the finisher (0.5 pt positive, 1 pt",
+"reverse in packaging)."
+],
+"condition": "Logo marks against other artwork.",
+"authority": "Owner logo bans item 33 (LEDGER 4ta); finishes-reference",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/logo-designer/playbooks/size-test-sheet.md",
+"line": 151,
+"says": "0.25 pt for the mark",
+"becomes": "1.5 pt at card size for the mark; 0.25 pt is for other lines"
+},
+{
+"file": "skills/creative-director/frameworks/minimum-line-widths.md",
+"line": 33,
+"says": "2 device px brand floor on screens",
+"becomes": "holds on screens; add 1.5 pt in print at card size"
+},
+{
+"file": "tools/lib/logo-ban-stroke.mjs",
+"line": 9,
+"says": "1.5 pt gate",
+"becomes": "holds"
+},
+{
+"file": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
+"line": 142,
+"says": "0.25 pt",
+"becomes": "holds for non-logo lines"
+}
+]
+},
+{
+"question": "How large must letters be for a given reading distance?",
+"answer": [
+"Roadside billboards: about 3 mm of cap height per metre at",
+"least (published tables), Arabic about 20 per cent more. Shop,",
+"site and vehicle signs: 25 mm per 3 m (about 8 mm per metre)."
+],
+"condition": "By kind of sign; the media owner or maker table wins.",
+"authority": [
+"Sourced vendor tables [S13][S17][S114] for billboards; pack",
+"judgment for signs"
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/large-format-and-objects.md",
+"line": 19,
+"says": "2.78 mm per metre",
+"becomes": "add: billboards only"
+},
+{
+"file": "skills/graphic-designer/frameworks/screens-at-distance.md",
+"line": 33,
+"says": "25 mm per 3 m for signs",
+"becomes": "add: not roadside billboards"
+},
+{
+"file": "skills/business-kit-designer/playbooks/plan-large-format-and-fleet.md",
+"line": 34,
+"says": "8.33 mm per m",
+"becomes": "holds for signs and vehicles"
+},
+{
+"file": "skills/out-of-home/glance-reading.md",
+"line": 31,
+"says": "vendor tables",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "What is the total ink limit?",
+"answer": [
+"The printer figure wins. Without one: 300 per cent coated, 280",
+"uncoated (PSO Uncoated v3), 240 when the paper is unknown."
+],
+"condition": "CMYK print.",
+"authority": "graphic pack print.md [S8][S112] and print-inks [S13202]",
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/business-kit-designer/library/f2/colour-and-proofs.md",
+"line": 39,
+"says": "uncoated limit not read",
+"becomes": "280 for PSO Uncoated v3 (print.md)"
+},
+{
+"file": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
+"line": 56,
+"says": "240 on normal paper",
+"becomes": "holds as the unknown-paper figure"
+},
+{
+"file": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
+"line": 136,
+"says": "about 300 coated",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "What weight of board is a business card?",
+"answer": "300 to 400 gsm; 350 by default.",
+"condition": "Cotton, plastic, duplex or magnet only when the brief asks.",
+"authority": "kit-spec-table; paper-stocks [judgment]",
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/business-kit-designer/library/f2/paper-stocks.md",
+"line": 39,
+"says": "280 to 400",
+"becomes": "300 to 400"
+},
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 14,
+"says": "300 to 400 gsm",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "What size is the business card?",
+"answer": "90 x 50 mm trim, 3 mm bleed (UAE standard).",
+"condition": [
+"The printer's own sheet wins (for example 85 x 55 with 2 or 3",
+"mm bleed)."
+],
+"authority": "business-kit pack [S40609]",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/business-kit-designer/examples/tharwa-business-kit.md",
+"line": 20,
+"says": "85 x 55",
+"becomes": "add: printer sheet size"
+},
+{
+"file": "skills/business-kit-designer/examples/tharwa-card-and-letterhead.md",
+"line": 52,
+"says": "85 x 55 on the printer's sheet",
+"becomes": "holds"
+},
+{
+"file": "skills/business-kit-designer/playbooks/make-the-business-card.md",
+"line": 206,
+"says": "90 x 50",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How many pages has a short company profile?",
+"answer": [
+"8 to 12 pages when saddle stitched (multiples of 4); 6 only",
+"for a folded leaflet or a PDF."
+],
+"condition": "By binding.",
+"authority": [
+"make-brochures-and-folders (saddle stitch needs multiples of",
+"4)"
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/business-kit-designer/playbooks/write-the-company-profile.md",
+"line": 23,
+"says": "short 6 to 8",
+"becomes": "short 8 printed; 6 for PDF"
+},
+{
+"file": "skills/business-kit-designer/playbooks/make-brochures-and-folders.md",
+"line": 23,
+"says": "4, 8 or 12",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "What size is a roll-up banner?",
+"answer": [
+"850 x 2,000 mm unless the stand maker gives another; bottom",
+"200 mm free of text."
+],
+"condition": [
+"The stand maker's template wins (800 or 806 wide stands",
+"exist)."
+],
+"authority": "kit-spec-table [judgment]",
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/business-kit-designer/library/f2/make-exhibition-graphics.md",
+"line": 37,
+"says": "800 x 2000 standard",
+"becomes": "the maker size; default 850"
+},
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 28,
+"says": "850 x 2000",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "How long are the logo guidelines in the logo package?",
+"answer": [
+"A short guide from guide.html: four pages (mark, clear space,",
+"colour, do and do not), including colour codes and fonts."
+],
+"condition": [
+"Longer sets are a new order or for clients with apps and",
+"signs."
+],
+"authority": "short-guidelines; logo bans 119 asks do and do-not rules",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/logo-designer/playbooks/hand-over.md",
+"line": 66,
+"says": "one-page guide",
+"becomes": "four-page short guide"
+},
+{
+"file": "skills/logo-designer/playbooks/short-guidelines.md",
+"line": 73,
+"says": "four pages",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "Which spacing unit do layouts use?",
+"answer": "A 4 px base on a 4 and 8 scale; nothing off the scale.",
+"condition": "Posts and print may build on 8 px with a 4 px half step.",
+"authority": "Owner 4sh item 11; spacing-scale",
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/hierarchy.md",
+"line": 18,
+"says": "8 px default",
+"becomes": "8 px for posts, 4 px base on screens"
+},
+{
+"file": "skills/design-foundations/space/spacing-scale.md",
+"line": 14,
+"says": "4 px",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "Is the client brand name written in Arabic letters?",
+"answer": [
+"No: a Latin brand name stays in Latin letters in logo, card",
+"and every document. An Arabic wordmark is drawn only for an",
+"Arabic name the client already uses."
+],
+"condition": [
+"Licensed Arabic trade names (stamp, licence line) are copied",
+"as on the licence."
+],
+"authority": "Owner LEDGER 4pu",
+"date": "2026-12-18",
+"places": [
+{
+"file": "skills/graphic-designer/playbooks/logo-identity.md",
+"line": 42,
+"says": "design the Arabic wordmark in the same pass",
+"becomes": "add: only for the client own Arabic name"
+},
+{
+"file": "docs/standards/logo-bans.md",
+"line": 245,
+"says": "bilingual lockups required",
+"becomes": "add: bilingual means the client has an Arabic name"
+},
+{
+"file": "skills/logo-designer/playbooks/open-the-job.md",
+"line": 32,
+"says": "stays Latin",
+"becomes": "holds"
+}
+]
+},
+{
+"question": "Does a logo order include a digital card page?",
+"answer": "No. The logo service makes no digital cards or wallet passes.",
+"condition": [
+"The business kit, ordered as its own service, may write a card",
+"page."
+],
+"authority": "Owner LEDGER 4wy (newer than 4tb ruling 1)",
+"date": "2026-12-21",
+"places": [
+{
+"file": "skills/business-kit-designer/library/m7/digital-business-card.md",
+"line": 1,
+"says": "how to make one",
+"becomes": "add: never inside a logo order"
+},
+{
+"file": "docs/standards/card-bans.md",
+"line": 16,
+"says": "gates apply where made",
+"becomes": "holds"
+}
+]
+}
+]
+}
