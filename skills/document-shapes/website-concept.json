@@ -133,7 +133,7 @@
       "earlierSets": {
         "maxItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema33"}
+        "items": {"$ref": "#/$defs/__schema31"}
       },
       "conceptReview": {
         "oneOf": [
@@ -258,7 +258,7 @@
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema34"}
+        "items": {"$ref": "#/$defs/__schema32"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -272,7 +272,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema36"}
+            "items": {"$ref": "#/$defs/__schema34"}
           },
           "imagery": {
             "type": "string",
@@ -1137,14 +1137,60 @@
           },
           "distinct": {"$ref": "#/$defs/__schema30"},
           "scenes": {
-            "maxItems": 12,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema31"}
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "camera": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "visitor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                }
+              },
+              "required": ["subject", "source", "camera", "visitor"],
+              "additionalProperties": false
+            }
           },
           "barPoints": {
-            "maxItems": 80,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema32"}
+            "items": {
+              "type": "object",
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 60
+                },
+                "how": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 400
+                }
+              },
+              "required": ["point", "how"],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -1284,56 +1330,6 @@
         "additionalProperties": false
       },
       "__schema31": {
-        "type": "object",
-        "properties": {
-          "subject": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 300
-          },
-          "source": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 300
-          },
-          "camera": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 300
-          },
-          "visitor": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 300
-          }
-        },
-        "required": ["subject", "source", "camera", "visitor"],
-        "additionalProperties": false
-      },
-      "__schema32": {
-        "type": "object",
-        "properties": {
-          "point": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 60
-          },
-          "how": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 400
-          }
-        },
-        "required": ["point", "how"],
-        "additionalProperties": false
-      },
-      "__schema33": {
         "type": "array",
         "items": {
           "type": "object",
@@ -1357,7 +1353,7 @@
           "additionalProperties": false
         }
       },
-      "__schema34": {
+      "__schema32": {
         "type": "object",
         "properties": {
           "page": {
@@ -1381,7 +1377,7 @@
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema35"}
+            "items": {"$ref": "#/$defs/__schema33"}
           },
           "visitorAction": {
             "type": "string",
@@ -1399,8 +1395,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema35": {"type": "string", "enum": ["en", "ar"]},
-      "__schema36": {
+      "__schema33": {"type": "string", "enum": ["en", "ar"]},
+      "__schema34": {
         "type": "object",
         "properties": {
           "name": {

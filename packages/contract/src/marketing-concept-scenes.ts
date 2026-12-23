@@ -19,6 +19,6 @@ export const MarketingConceptBarPoint = z.strictObject({
 });
 
 export const marketingConceptScenes = {
-  scenes: z.array(MarketingConceptScene).max(12).optional(),
-  barPoints: z.array(MarketingConceptBarPoint).max(80).optional(),
+  scenes: z.array(MarketingConceptScene).optional(),
+  barPoints: z.array(MarketingConceptBarPoint).optional(),
 };
