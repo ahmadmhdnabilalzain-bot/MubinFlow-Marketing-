@@ -231,3 +231,14 @@ b6d916582e97 tools/picture-outage.test.mjs
 59f97a650f5f tools/picture-remake.test.mjs
 3f021d3d6e92 tools/pieces.test.mjs
 590b18557567 tools/plan-trace-seams.test.mjs
+fd5a2f719750 tools/plan-trace.test.mjs
+7a035846503c tools/pool-audit-door.test.mjs
+6da6f02769e5 tools/pool-audit-full.test.mjs
+519978b3bbc3 tools/pool-audit-rounds.test.mjs
+a90692287aa7 tools/pool-audit.test.mjs
+0ca5dd9b4054 tools/pool-cache.test.mjs
+819f8eb028ce tools/pool-exam-fix.test.mjs
+fa996b5bdbd3 tools/pool-exam-spend.test.mjs
+929b296e2ed1 tools/pool-exam.test.mjs
+ee78cbcfea9e tools/pool-fix-ar.test.mjs
+9e9320fccc4e tools/pool-fix-cd.test.mjs
