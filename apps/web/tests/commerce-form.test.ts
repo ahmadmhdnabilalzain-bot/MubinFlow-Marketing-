@@ -40,6 +40,12 @@ describe("a row that now holds another product", () => {
   });
 });
 
+describe("the VAT answer", () => {
+  it("is never filled in for the client", () => {
+    expect(settingsOf(form(row(0, "", "A"))).shop!.vat).toBe("");
+  });
+});
+
 describe("what a save keeps", () => {
   it("has a row for every product and three spare", () => {
     expect(rowsFor(0)).toBe(3);

@@ -63,7 +63,8 @@ function shop(f: FormData, had: Had): CommerceSettings["shop"] {
     .map((e) => [e, fils(text(f, `fee-${e}`))]));
   const account = had.shop?.account;
   return { seller: text(f, "seller"), products, delivery,
-    vat: text(f, "vat") === "none" ? "none" : "included",
+    // the client's own answer: unanswered, the save is refused
+    vat: text(f, "vat") as "included" | "none",
     ...(account ? { account } : {}),
     returns: { en: text(f, "refundEn"), ar: text(f, "refundAr"),
       windowDays: Number(text(f, "refundDays")) } };

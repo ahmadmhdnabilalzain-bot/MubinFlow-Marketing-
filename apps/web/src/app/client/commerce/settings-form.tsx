@@ -64,7 +64,8 @@ function Shop({ v, say, locale, typed }: { say: Say; locale: Locale;
       value={v?.seller} />
     <label className="app-t-label block">{say("vatLabel")}
       <select className={BOX} name="vat"
-        defaultValue={typed?.vat ?? v?.vat ?? "included"}>
+        defaultValue={typed?.vat ?? v?.vat ?? ""}>
+        <option value="">—</option>
         <option value="included">{say("vatIncludedChoice")}</option>
         <option value="none">{say("vatNoneChoice")}</option>
       </select></label>
