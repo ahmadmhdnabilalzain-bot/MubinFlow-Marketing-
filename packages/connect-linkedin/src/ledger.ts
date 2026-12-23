@@ -190,3 +190,23 @@ async function run(ctx: LiCtx, client: string, key: string, op: string,
   await ctx.ledger.put(client, key, e);
   return r.ok ? { ...r, replayed: false } : r;
 }
+
+const UNSURE = ["LinkedIn gave no answer", "LinkedIn answered, try again",
+  "LinkedIn's answer was not JSON"];
+export const unknownOutcome = () => marketingRefuse("platform-error",
+  "outcome unknown: look at the account");
+
+/** Notes a write before it goes; a repeat that finds the note with no
+ * answer sends nothing. An answer that may follow a write (none, or a
+ * server error) keeps the note. */
+export async function sendOnce<T extends { ok: boolean }>(st: Steps,
+  name: string, f: () => Promise<T>):
+  Promise<T | ReturnType<typeof unknownOutcome>> {
+  const k = `sending:${name}`;
+  if (st.get(k) === "1") return unknownOutcome();
+  await st.set(k, "1");
+  const r = await f();
+  const said = (r as { message?: string }).message ?? "";
+  if (r.ok || !UNSURE.some((u) => said.startsWith(u))) await st.set(k, "0");
+  return r;
+}

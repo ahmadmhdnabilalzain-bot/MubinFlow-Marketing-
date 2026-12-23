@@ -22,7 +22,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { send, type Ans, type Json } from "./api";
 import type { LiCtx } from "./ctx";
-import { once, type Steps } from "./ledger";
+import { once, sendOnce, type Steps } from "./ledger";
 import { openSession } from "./session";
 
 const UAE_GEO = "urn:li:geo:104305776";
@@ -114,22 +114,6 @@ export function unfit(a: MarketingAudienceSpec): string | undefined {
     + "are not offered for LinkedIn plans yet" : undefined;
 }
 
-const UNKNOWN = "outcome unknown: look at the account";
-const unsure = (m: string) => m.startsWith("LinkedIn gave no answer")
-  || m.startsWith("LinkedIn answered, try again");
-/** Notes the call before it goes; a repeat that finds the note with no
- * answer sends nothing. An answer that may follow a write (none, or a
- * server error) keeps the note. */
-async function sendOnce(st: Steps, name: string,
-  f: () => Ans<{ json: Json; headers: Record<string, string> }>) {
-  const k = `sending:${name}`;
-  if (st.get(k) === "1") return marketingRefuse("platform-error", UNKNOWN);
-  await st.set(k, "1");
-  const r = await f();
-  if (r.ok || !unsure(r.message)) await st.set(k, "0");
-  return r;
-}
-
 const stopped = (what: string, status: unknown, again: boolean) =>
   marketingRefuse("platform-error", `LinkedIn said: the ${what} is ${
     String(status)}, not paused; ${again ? "it was paused again"
@@ -206,6 +190,8 @@ function campaignBody(x: Made, a: MarketingAudienceSpec, group: string,
   return { account: `urn:li:sponsoredAccount:${acct}`,
     campaignGroup: `urn:li:sponsoredCampaignGroup:${group}`,
     name: a.name.slice(0, 100), type: "SPONSORED_UPDATES",
+    // Required by the campaign schema (read 2026-12-23).
+    politicalIntent: "NOT_POLITICAL",
     objectiveType: x.obj.type, optimizationTargetType: x.obj.goal,
     costType: x.obj.cost, unitCost: amount(0, cur),
     creativeSelection: "OPTIMIZED", status: "PAUSED",

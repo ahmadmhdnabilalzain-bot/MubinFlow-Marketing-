@@ -45,7 +45,7 @@ const aud = (over: object = {}) => ({ id: AUD, client: CLIENT,
 const spec = (settings: object = {}, common: object = {}): any => ({
   id: SPEC, client: CLIENT, period: "2026-12-01-31d",
   statusAtCreation: "paused", common: { objective: "sales",
-    budget: { amount: "50.00", per: "day" }, total: "350.00",
+    budget: { amount: "50.00", per: "day" }, total: "400.00",
     schedule: { start: "2026-12-10T08:00:00.000Z",
       end: "2026-12-17T08:00:00.000Z" }, audiences: [AUD],
     placements: ["feed"], bidding: { strategy: "lowest-cost" },
@@ -73,7 +73,7 @@ describe("a campaign from a plan", () => {
     const x = await ready();
     const a = await make(x, spec());
     expect(a).toMatchObject({ ok: true, replayed: false, campaign: {
-      state: "paused", platform: "tiktok-ads", total: "350.00",
+      state: "paused", platform: "tiktok-ads", total: "400.00",
       totalEnforced: false, platformCampaignIdData: "7043626160646946801" },
     tiktok: { currency: "AED", adGroups: ["7043626160646946802"],
       ads: ["7043626160646946803"] } });
@@ -158,7 +158,7 @@ describe("a repeat and a part-way stop", () => {
   it("the same key for another plan is refused", async () => {
     const x = await ready();
     await make(x, spec(), 4);
-    const b = await make(x, spec({}, { total: "400.00" }), 4);
+    const b = await make(x, spec({}, { total: "450.00" }), 4);
     expect(b).toMatchObject({ ok: false, code: "idempotency-conflict" });
   });
   it("a lapsed token on the group resumes, one campaign", async () => {
