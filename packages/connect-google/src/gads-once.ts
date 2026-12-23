@@ -26,8 +26,14 @@ export function writtenKeys(store: MarketingStoreOps, client: string,
       const e = { shape, op: "gads.create", steps: {}, owner: randomUUID(),
         until: at + LEASE_MS };
       const c = await ledger.lease(client, k, e, at);
-      if (c.entry.shape !== shape) return refuse("invalid-input",
-        "that key was used for something else");
+      if (c.entry.shape !== shape) {
+        // refused with nothing sent: the corrected request takes the key
+        if (!c.mine || c.entry.outcome || c.entry.steps.sent) {
+          return refuse("invalid-input",
+            "that key was used for something else");
+        }
+        await ledger.put(client, k, e);
+      }
       const o = c.entry.outcome;
       if (o?.ok) return { ok: true as const,
         written: o.value as unknown as Written };

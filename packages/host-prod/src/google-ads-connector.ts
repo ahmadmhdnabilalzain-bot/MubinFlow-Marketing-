@@ -68,20 +68,29 @@ async function accountsOf(d: GadsDeps, client: string, refresh: string) {
       const me = r.ok ? (r.items as any[]).find((x) => x.id === id) : null;
       // one that cannot be read is left out, never shown as usable
       if (me) accounts.push({ id, name: String(me.name ?? ""),
-        currency: String(me.currency ?? ""), manager: !!me.manager });
+        currency: String(me.currency ?? ""), manager: !!me.manager,
+        timeZone: String(me.timeZone ?? "") });
     }
     return marketingOk({ accounts });
   } finally { await d.secrets.forget(client, tmp.ref, d.adapter); }
 }
 
-/** Disconnect: our campaigns are paused while the sign-in still works,
- * then Google is told to revoke it and the sealed value is forgotten. */
+/** What the client is told when a campaign could not be paused. */
+export const NOT_PAUSED = "We could not stop your Google Ads campaigns, "
+  + "so Google is still connected. In Google Ads, open Campaigns, choose "
+  + "each campaign whose name starts MubinFlow and press Pause. Then "
+  + "disconnect here again.";
+
+/** Disconnect: only when every campaign of ours answers paused is Google
+ * told to revoke the sign-in and the sealed value forgotten. */
 async function unlink(d: GadsDeps, client: string) {
   const o = await openGads(d, client);
   const c = await d.store.get(client, "connection", PLATFORM);
   if (!c.ok) return marketingRefuse("not-linked", "no connection");
+  // a check that fails counts as not paused: the sign-in is then kept
+  const running = await d.beforeUnlink?.(client).catch(() => 1) ?? 0;
+  if (running > 0) return marketingRefuse("platform-error", NOT_PAUSED);
   if (o.ok) {
-    await d.beforeUnlink?.(client).catch(() => undefined);
     const http = d.http ?? makeFetchHttp(200_000);
     // a revoke Google does not answer still leaves us without the token
     await http({ method: "POST", url: REVOKE, headers: {
@@ -107,8 +116,11 @@ async function refresh(d: GadsDeps, client: string) {
   if (!o.ok) return o;
   const r = await adsRead(readerOptions(d, o.ref, client, true))
     .accessible(client);
-  return r.ok ? marketingOk({ connection: o.record }) : r.code
-    === "not-connected" ? marketingRefuse("token-lapsed", r.message) : r;
+  if (r.ok) return marketingOk({ connection: o.record });
+  // only Google's "invalid_grant" ends a link: no answer, a fault of
+  // our application or an API refusal is tried again
+  return marketingRefuse(/sign-in lapsed/.test(r.message)
+    ? "token-lapsed" : "platform-error", r.message);
 }
 
 export function googleAdsConnector(d: GadsDeps):

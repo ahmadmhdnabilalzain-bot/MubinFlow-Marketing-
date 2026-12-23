@@ -58,7 +58,15 @@ export interface AdsAccountsPort {
 }
 
 /** What the plan holds for one platform; dirhams, whole numbers. */
+/** What only the client can put right before a campaign is made. */
+export type AdsMend = "words" | "uae" | "currency" | "timezone"
+  | "refused" | "unknown" | "ended";
+export class StartRefused extends Error {
+  constructor(readonly mend: AdsMend, why: string) { super(why); }
+}
 export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
+  /** The plan's first day, given to the writer at the build. */
+  startDate?: string;
   dailyAed: number; days: number; totalAed: number };
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
@@ -113,7 +121,7 @@ export type AdsMoneyApproval = { plan: string; totalAed: number;
 export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
   status: "paused"; dailyAed: number; totalAed: number };
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
-  | { ok: false; why: string };
+  | { ok: false; why: string; mend?: AdsMend };
 
 /** gu-ads-meta, and one writer for each other platform. A platform with
  * no writer is a named hold, never a failure. */

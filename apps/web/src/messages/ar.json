@@ -694,7 +694,8 @@
       "disconnect": "فصل",
       "adsRightFigures": "قراءة ما أُنفق وما حققه.",
       "ended": "انتهى ربط حسابك في {p}. اربطه من جديد.",
-      "chooseAccount": "الحساب وكلمات الإعلان"
+      "chooseAccount": "الحساب وكلمات الإعلان",
+      "notPaused": "Ads still run. Pause them in Google Ads, then disconnect."
     },
     "adsPreview": {
       "title": "خطة إعلاناتكم",

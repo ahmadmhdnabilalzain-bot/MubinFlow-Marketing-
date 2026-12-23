@@ -9,7 +9,7 @@ import {
   ADS_SCOPE, AD_LIMITS, makeFetchHttp,
 } from "@payroll/marketing-connect-google";
 import {
-  keepSession, openGads, type GadsWords,
+  GULF, keepSession, openGads, TIME_ZONE, type GadsWords,
 } from "./google-ads-session";
 import type { GadsDeps } from "./google-ads-reader";
 import { makeState, stateOk } from "./google-ads-state";
@@ -72,6 +72,17 @@ export function googleAdsSignIn(d: SignInDeps & GadsDeps & {
         && !a.manager)) return no("not an account of this sign-in");
       const bad = wordsWhy(words);
       if (bad) return no(bad);
+      if (customer !== o.session.customer && await d.running?.(client)) {
+        return no("a campaign of ours is running in the other account: "
+          + "the account cannot be changed until it has stopped");
+      }
+      const account = o.session.accounts.find((a) => a.id === customer)!;
+      if (account.timeZone !== GULF) return no(TIME_ZONE);
+      const same = JSON.stringify(words) === JSON.stringify(o.session.words);
+      if (!same && await d.built?.(client, customer)) {
+        return no("the campaign is already made at Google, so its words "
+          + "can no longer be changed here");
+      }
       return keepSession(d, client, { ...o.session, customer, words });
     },
   };

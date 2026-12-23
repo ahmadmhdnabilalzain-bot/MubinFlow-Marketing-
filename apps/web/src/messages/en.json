@@ -694,7 +694,8 @@
       "disconnect": "Disconnect",
       "adsRightFigures": "Read what was spent and what it brought.",
       "ended": "Your {p} connection has ended. Connect it again.",
-      "chooseAccount": "Account and words of the ad"
+      "chooseAccount": "Account and words of the ad",
+      "notPaused": "Ads still run. Pause them in Google Ads, then disconnect."
     },
     "adsPreview": {
       "title": "Your ads plan",

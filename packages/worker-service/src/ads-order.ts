@@ -4,6 +4,7 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
+import { mendWords } from "./ads-mend-words";
 import { recordStops } from "./stops";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
@@ -19,8 +20,9 @@ import {
   type AdsStep,
 } from "./ads-core";
 import * as say from "./ads-order-texts";
-import type {
-  AdsPlan, AdsPlatform, AdsPorts, AdsTotals,
+import {
+  StartRefused, type AdsMend, type AdsPlan, type AdsPlatform,
+  type AdsPorts, type AdsTotals,
 } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
 
@@ -89,7 +91,8 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
 }
 
 const shape = (p: AdsPlan) => JSON.stringify([p.monthlyAed,
-  p.platforms.map((x) => [x.platform, x.dailyAed, x.days, x.totalAed])]);
+  p.platforms.map((x) => [x.platform, x.adAccountId, x.dailyAed, x.days,
+    x.totalAed])]);
 
 /** The plan is kept, so the client approves the same one. When the
  * client changes the budget or drops a platform before anything has
@@ -108,7 +111,8 @@ async function plan(r: AdsRun): Promise<Go> {
   const same = (x: AdsPlatform) => {
     const a = old.platforms.find((p) => p.platform === x);
     const b = next.platforms.find((p) => p.platform === x);
-    return !!a && !!b && a.totalAed === b.totalAed
+    return !!a && !!b && a.adAccountId === b.adAccountId
+      && a.totalAed === b.totalAed
       && a.dailyAed === b.dailyAed && a.days === b.days;
   };
   for (const x of Object.keys(r.s.built) as AdsPlatform[]) {
@@ -242,10 +246,15 @@ async function build(r: AdsRun): Promise<Go> {
     const w = r.p.writers[pp.platform];
     if (!w) { r.s.held[pp.platform] = ["no campaign writer for this "
       + "platform yet"]; waiting = true; continue; }
-    const a = await w.build(r.client, r.order, pp, Object.values(
+    const a = await w.build(r.client, r.order, { ...pp,
+      startDate: r.s.plan!.startDate }, Object.values(
       r.s.creatives).map((c) => c.creative).filter((c) =>
       c.platform === pp.platform));
-    if (!a.ok) { r.s.held[pp.platform] = [a.why]; waiting = true; continue; }
+    if (!a.ok) {
+      r.s.held[pp.platform] = [a.why]; waiting = true;
+      if (a.mend) await askToMend(r, pp.platform, a.mend);
+      continue;
+    }
     const b = a.built;
     if (b.status !== "paused" || b.totalAed > pp.totalAed
       || b.dailyAed > pp.dailyAed) throw new Error(`the ${pp.platform} `
@@ -254,6 +263,18 @@ async function build(r: AdsRun): Promise<Go> {
     r.s.built[pp.platform] = b;
   }
   return waiting ? "wait" : "next";
+}
+
+/** The team's list of ads orders that wait for a client. */
+export const TEAM_QUEUE = "ads-team-queue";
+
+/** A hold only the client can lift is said to them once, in plain
+ * words, and put on the team's list. */
+async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend) {
+  await tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`,
+    mendWords(x, mend));
+  await r.e.records.put(TEAM_QUEUE, `${r.client}/${r.order}/${x}/${mend}`,
+    { client: r.client, order: r.order, platform: x, mend, at: r.at });
 }
 
 /** The client is asked for the money once, after everything is built
@@ -281,8 +302,15 @@ async function launch(r: AdsRun): Promise<Go> {
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   for (const pp of p.platforms) {
     if (r.s.launched[pp.platform]) continue;
-    await r.p.writers[pp.platform]!.start(r.client, r.order,
-      r.s.built[pp.platform]!, m);
+    try {
+      await r.p.writers[pp.platform]!.start(r.client, r.order,
+        r.s.built[pp.platform]!, m);
+    } catch (e) {
+      if (!(e instanceof StartRefused)) throw e;
+      r.s.held[pp.platform] = [e.message];
+      await askToMend(r, pp.platform, e.mend);
+      return "wait";
+    }
     r.s.launched[pp.platform] = { at: r.at };
   }
   // client memory: the approved creatives are what was delivered

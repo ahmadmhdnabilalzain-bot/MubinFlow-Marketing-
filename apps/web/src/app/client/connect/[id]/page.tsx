@@ -69,9 +69,10 @@ export const generateMetadata = pageTitle("clientConnectId");
 
 export default async function Connect({ params, searchParams }:
   { params: Promise<{ id: string }>;
-    searchParams?: Promise<{ order?: string }> }) {
+    searchParams?: Promise<{ order?: string; e?: string }> }) {
   const raw = (await params).id;
-  const order = (await searchParams)?.order;
+  const q = await searchParams;
+  const order = q?.order;
   // an ads platform of the ads order's form: its own page, one button
   if ((ADS_PLATFORMS as readonly string[]).includes(raw)) {
     return adsPage(raw, order);
@@ -109,6 +110,10 @@ export default async function Connect({ params, searchParams }:
       <p className="mt-3 text-sm" data-testid="consent">
         {t("consent", { p: name })}</p>
     </Card>
+    {platform === "google-ads" && q?.e === "pause" ? <p role="alert"
+      data-testid="not-paused"
+      className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
+      {t("notPaused")}</p> : null}
     {lapsed ? <p role="alert" data-testid="lapsed"
       className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
       {t("ended", { p: name })}</p> : null}

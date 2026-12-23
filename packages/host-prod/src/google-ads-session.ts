@@ -10,7 +10,11 @@ import {
 export const PLATFORM = "google-ads" as const;
 
 export type GadsAccount = { id: string; name: string; currency: string;
-  manager: boolean };
+  manager: boolean; timeZone: string };
+/** The one time zone our days are counted in. */
+export const GULF = "Asia/Dubai";
+export const TIME_ZONE = "this Google Ads account's time zone is not "
+  + "Dubai (GMT+4), so its days would not match your budget";
 /** What the client wrote for their search ads. */
 export type GadsWords = { finalUrl: string; keywords: string[];
   headlines: string[]; descriptions: string[];

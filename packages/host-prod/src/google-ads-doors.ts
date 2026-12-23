@@ -26,21 +26,46 @@ export function gadsPortDeps(h: ProdHost, gads: GadsDeps): GadsPortDeps {
   const forms = adsFormStore(h.db, h.time.iso);
   return { gads, records: rec, form: (o) => forms.read(o),
     startDay: async (c, o) => (await rec.get<AdsState>(ADS_ORDER_STATE,
-      `${c}/${o}`))?.plan?.startDate };
+      `${c}/${o}`))?.plan?.startDate,
+    today: () => new Date(h.time.ms() + 4 * 36e5).toISOString()
+      .slice(0, 10) };
 }
 
-/** A disconnect pauses the campaigns we made, while we still can. */
+/** A disconnect pauses the campaigns we made, while we still can. One
+ * that does not answer paused is counted and put on the owner's list. */
 export function wireGoogleAds(h: ProdHost): void {
   const gads = gadsOf(h);
   if (!gads) return;
   const d = gadsPortDeps(h, gads);
+  gads.running = async (client) => (await d.records.list<GadsBuiltRecord>(
+    BUILT, `${client}/`)).some((x) => x.value.running);
+  // a campaign an order still holds: its words are already at Google
+  gads.built = async (client, customer) => {
+    for (const x of await d.records.list<GadsBuiltRecord>(BUILT,
+      `${client}/`)) {
+      if (x.value.customer !== customer) continue;
+      const st = await d.records.get<AdsState>(ADS_ORDER_STATE,
+        `${client}/${x.value.order}`);
+      if (st?.built.google?.campaignId === x.key.split("/").pop()) {
+        return true;
+      }
+    }
+    return false;
+  };
   gads.beforeUnlink = async (client) => {
+    let running = 0;
     for (const x of await d.records.list<GadsBuiltRecord>(BUILT,
       `${client}/`)) {
       const id = x.key.split("/").pop()!;
       await switchGads(d, client, x.value.order, id, "PAUSED")
-        .catch(() => undefined);
+        .catch(async () => {
+          running += 1;
+          await h.ports.notify.put(client, { to: { kind: "operator" },
+            kind: "operator-advice", refersTo: ["google-ads", id],
+            idempotencyKey: `gads-not-paused-${client}-${id}` });
+        });
     }
+    return running;
   };
 }
 
@@ -68,15 +93,29 @@ function accounts(h: ProdHost, gads: GadsDeps,
   };
 }
 
-function run(d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
-  const days = async (client: string, from: string, to: string) => {
+/** Figures and the pause are read from the account each campaign was
+ * built in, never from the account chosen today. An account the sign-in
+ * no longer reaches cannot be read: that is an error, never a zero. */
+function run(h: ProdHost, d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
+  const days = async (client: string, customer: string | undefined,
+    from: string, to: string) => {
     const o = await openGads(d.gads, client);
-    if (!o.ok || !o.session.customer) throw new Error("google: no ad "
-      + "account is linked and chosen");
+    if (!o.ok) throw new Error(`google: ${o.message}`);
+    const id = customer ?? o.session.customer;
+    if (!id) throw new Error("google: no ad account is chosen");
+    const unread = async (why: string) => {
+      await h.ports.notify.put(client, { to: { kind: "operator" },
+        kind: "operator-advice", refersTo: ["google-ads", id],
+        idempotencyKey: `gads-unread-${client}-${id}-${d.today()}` });
+      throw new Error(`google: the account ${id} cannot be read: ${why}`);
+    };
+    if (!o.session.accounts.some((a) => a.id === id)) {
+      return unread("the sign-in no longer reaches it");
+    }
     const r = await adsRead(readerOptions(d.gads, o.ref, client, true))
-      .daily(client, { customer: o.session.customer, startDate: from,
-        endDate: to, pages: 10 });
-    if (!r.ok) throw new Error(`google: ${r.message}`);
+      .daily(client, { customer: id, startDate: from, endDate: to,
+        pages: 10 });
+    if (!r.ok) return unread(r.message);
     return r.items as { campaignId: string; costMicros: number;
       conversions: number; clicks: number; impressions: number }[];
   };
@@ -86,7 +125,8 @@ function run(d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
       `${client}/${id}`);
     if (made?.order !== order) throw new Error("google: not a campaign "
       + "of this order");
-    return (await days(client, day, day)).filter((x) => x.campaignId === id);
+    return (await days(client, made.customer, day, day))
+      .filter((x) => x.campaignId === id);
   };
   const sum = <T>(xs: T[], f: (x: T) => number) =>
     xs.reduce((a, x) => a + f(x), 0);
@@ -107,7 +147,12 @@ function run(d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
       : switchGads(d, c, o, id, "PAUSED"),
     totals: async (c, o, x, from, to) => {
       if (x !== "google") return base.totals(c, o, x, from, to);
-      const rows = await days(c, from, to);
+      const built = (await d.records.list<GadsBuiltRecord>(BUILT, `${c}/`))
+        .filter((r) => r.value.order === o);
+      // every account a campaign of this order was built in
+      const ids = [...new Set(built.map((r) => r.value.customer))];
+      const rows = (await Promise.all((ids.length ? ids : [undefined])
+        .map((id) => days(c, id, from, to)))).flat();
       // Google gives no reach for search ads
       return { spendAed: sum(rows, (r) => r.costMicros) / 1e6, reach: 0,
         clicks: sum(rows, (r) => r.clicks),
@@ -123,6 +168,6 @@ export function withGoogleAds(h: ProdHost, ports: Pick<AdsPorts,
   if (!gads) return ports;
   const d = gadsPortDeps(h, gads);
   return { accounts: accounts(h, gads, ports.accounts),
-    run: run(d, ports.run),
+    run: run(h, d, ports.run),
     writers: { google: googleCampaignPort(d), ...ports.writers } };
 }

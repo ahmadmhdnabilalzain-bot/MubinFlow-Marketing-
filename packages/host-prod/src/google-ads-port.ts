@@ -9,18 +9,22 @@ import { createHash } from "node:crypto";
 import {
   createAdsStatus, createAdsWriter, type Plan,
 } from "@payroll/marketing-connect-google";
+import { StartRefused, type AdsMend }
+  from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import type {
   AdsBuilt, AdsBuildAnswer, AdsCampaignPort, AdsMoneyApproval,
   AdsPlatformPlan, ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import { planFault } from "./ads-ports-meta";
-import { openGads, type GadsSession } from "./google-ads-session";
+import {
+  GULF, openGads, TIME_ZONE, type GadsSession,
+} from "./google-ads-session";
 import { readerOptions, type GadsDeps } from "./google-ads-reader";
 
 export const BUILT = "google-ads-built";
 export type GadsBuiltRecord = { order: string; customer: string;
-  campaign: string; ads: string[] };
+  campaign: string; ads: string[]; endDate: string; running?: boolean };
 
 /** The UAE and its two languages, as Google's constants. */
 const UAE = "2784";
@@ -30,27 +34,32 @@ const EMIRATES = 7;
 
 export type GadsPortDeps = { gads: GadsDeps; records: ServiceRecords;
   form(order: string): Promise<MarketingAdsForm | undefined>;
-  startDay(client: string, order: string): Promise<string | undefined> };
+  startDay(client: string, order: string): Promise<string | undefined>;
+  /** Today in the Gulf. */
+  today(): string };
 
-const no = (why: string): AdsBuildAnswer => ({ ok: false, why });
+const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
+  ({ ok: false, why, ...(mend ? { mend } : {}) });
 const plusDays = (day: string, n: number) => new Date(
   Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
 /** Why this link and form cannot take the plan, or the plan itself. */
 export function googlePlan(s: GadsSession, form: MarketingAdsForm,
   order: string, p: AdsPlatformPlan, startDay: string):
-{ ok: true; plan: Plan } | { ok: false; why: string } {
+{ ok: true; plan: Plan } | { ok: false; why: string; mend?: AdsMend } {
   const account = s.accounts.find((a) => a.id === s.customer);
   if (!account || account.id !== p.adAccountId) return { ok: false,
     why: "the plan names another Google Ads account than the one chosen" };
   if (account.currency !== "AED") return { ok: false,
-    why: "the Google Ads account is not in dirhams" };
+    why: "the Google Ads account is not in dirhams", mend: "currency" };
+  if (account.timeZone !== GULF) return { ok: false, why: TIME_ZONE,
+    mend: "timezone" };
   const w = s.words;
   if (!w) return { ok: false, why: "the client has not written the words "
-    + "of the search ad and the searches it shows for" };
+    + "of the search ad and the searches it shows for", mend: "words" };
   if (new Set(form.emirates).size < EMIRATES && !w.wholeUae) return {
     ok: false, why: "Google search ads reach the whole UAE here, and the "
-      + "client has not agreed to that" };
+      + "client has not agreed to that", mend: "uae" };
   const key = createHash("sha256").update(order).digest("hex").slice(0, 8);
   return { ok: true, plan: { customer: account.id, currency: "AED",
     negatives: [], campaign: { name: `MubinFlow ${key}`,
@@ -73,19 +82,21 @@ async function build(d: GadsPortDeps, client: string, order: string,
   if (!o.ok) return no(o.message);
   const form = await d.form(order);
   if (!form || form.client !== client) return no("no ads form on the order");
-  const day = await d.startDay(client, order);
+  const day = p.startDate ?? await d.startDay(client, order);
   if (!day) return no("the order has no stored start");
   const made = googlePlan(o.session, form, order, p, day);
-  if (!made.ok) return no(made.why);
+  if (!made.ok) return no(made.why, made.mend);
   const writer = createAdsWriter({ ...readerOptions(d.gads, o.ref, client,
     true), store: d.gads.store, client });
   const r = await writer.create(made.plan, { dailyBudget: p.dailyAed,
     currency: "AED" }, `${client}/${order}/${p.dailyAed}/${p.days}/${day}`);
-  if (!r.ok) return no(r.message);
+  if (!r.ok) return no(r.message, /outcome unknown/.test(r.message)
+    ? "unknown" : r.code === "invalid-input" ? "refused" : undefined);
   const { campaign, resources } = r.written;
   if (!campaign) return no("Google named no campaign");
   const id = campaign.split("/").pop()!;
   await d.records.put(BUILT, `${client}/${id}`, { order,
+    endDate: made.plan.campaign.endDate!,
     customer: made.plan.customer, campaign,
     ads: resources.filter((x) => x.includes("/adGroupAds/")) } satisfies
     GadsBuiltRecord);
@@ -109,6 +120,8 @@ export async function switchGads(d: GadsPortDeps, client: string,
     ...(status === "ENABLED" ? { ads: made.ads } : {}) }, status);
   if (!r.ok) throw new Error(`google: the campaign was not ${status
     === "PAUSED" ? "paused" : "started"}: ${r.message}`);
+  await d.records.put(BUILT, `${client}/${campaignId}`,
+    { ...made, running: status === "ENABLED" });
 }
 
 async function start(d: GadsPortDeps, client: string, order: string,
@@ -117,6 +130,10 @@ async function start(d: GadsPortDeps, client: string, order: string,
     || !(approval.totalAed >= built.totalAed)) {
     throw new Error("no approval of the client for this campaign");
   }
+  const made = await d.records.get<GadsBuiltRecord>(BUILT,
+    `${client}/${built.campaignId}`);
+  if (made && d.today() > made.endDate) throw new StartRefused("ended",
+    `the campaign's last day, ${made.endDate}, has passed`);
   await switchGads(d, client, order, built.campaignId, "ENABLED");
 }
 

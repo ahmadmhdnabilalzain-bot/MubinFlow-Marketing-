@@ -1,5 +1,5 @@
-// Keeping the Threads and Google Ads sign-ins alive: once a day each
-// linked one that is near its end (or whose end is not known) is put on
+// Keeping the clients' sign-ins alive: once a day each linked one
+// that is near its end (or whose end is not known) is put on
 // the queue for renewal. A sign-in that can no longer be renewed is
 // marked lapsed, the client is asked once to connect again, and it is
 // not tried again until they do.
@@ -9,25 +9,32 @@ import {
 import type { MarketingConnectorCode, MarketingStore }
   from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { OWNER } from "./registry";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 
-export const RENEWED = ["threads", "google-ads"] as const;
-type Renewed = (typeof RENEWED)[number];
+/** Every platform a client signs in to on this host can be renewed. */
+export const RENEWED = Object.keys(OWNER);
 const AHEAD = 10 * 86_400_000;
 
-export const isRenewed = (p: unknown): p is Renewed =>
-  (RENEWED as readonly string[]).includes(String(p));
+export const isRenewed = (p: unknown): p is string =>
+  RENEWED.includes(String(p));
 
-const WORDS: Record<Renewed, { en: string; ar: string }> = {
-  threads: {
-    en: "Your Threads connection has ended. Please open the app and "
-      + "connect Threads again.",
-    ar: "انتهى ربط حسابك في Threads. افتح التطبيق واربطه من جديد." },
-  "google-ads": {
-    en: "Your Google Ads connection has ended. Please open the app and "
-      + "connect Google Ads again.",
-    ar: "انتهى ربط حسابك في Google Ads. افتح التطبيق واربطه من جديد." },
+const NAMES: Record<string, string> = { instagram: "Instagram",
+  facebook: "Facebook", "meta-ads": "Meta ads", tiktok: "TikTok",
+  "tiktok-ads": "TikTok ads", youtube: "YouTube", linkedin: "LinkedIn",
+  "linkedin-ads": "LinkedIn ads", x: "X", snapchat: "Snapchat",
+  "snapchat-ads": "Snapchat ads", threads: "Threads",
+  "google-ads": "Google Ads",
+  "google-business-profile": "Google Business Profile" };
+
+/** Held in English until the Arabic passes the gate (4wa). */
+const words = (p: string) => {
+  const name = NAMES[p] ?? p;
+  const en = `Your ${name} connection has ended. Please open the app and `
+    + `connect ${name} again.`;
+  return { en, ar: p === "threads" || p === "google-ads"
+    ? `انتهى ربط حسابك في ${name}. افتح التطبيق واربطه من جديد.` : en };
 };
 
 /** Puts the day's renewals on the queue and tells each client whose
@@ -45,7 +52,7 @@ export async function renewPass(h: ProdHost, now = h.time.ms()) {
       if (c.record.state === "lapsed") {
         await queueClientMessage({ host: serviceHost(h), records }, {
           client, key: `reconnect/${platform}/${c.record.updatedAt}`,
-          ...WORDS[platform] } as never);
+          ...words(platform) } as never);
         continue;
       }
       const end = c.record.lapsesOn;

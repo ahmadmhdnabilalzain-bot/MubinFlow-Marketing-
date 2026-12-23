@@ -266,6 +266,10 @@ export async function disconnectPlatform(f: FormData) {
   }
   const r = await (await kit()).connect.unlink({ client: seat.client,
     platform });
+  // a campaign that would not pause keeps the link: say what to press
+  if (!r.ok && platform === "google-ads") {
+    redirect("/client/connect/google-ads?e=pause");
+  }
   back(to, r.ok ? { ok: true } : r);
 }
 
