@@ -4,6 +4,7 @@
 import { execFile } from "node:child_process";
 import { rename, rm } from "node:fs/promises";
 import { promisify } from "node:util";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const run = promisify(execFile);
 
@@ -15,8 +16,9 @@ export const ffmpegScaler: Scaler = async (path, edge) => {
   const fit = `scale='min(${edge},iw)':'min(${edge},ih)':`
     + "force_original_aspect_ratio=decrease";
   try {
-    await run("ffmpeg", ["-v", "error", "-y", "-i", path, "-vf", fit,
-      "-frames:v", "1", out], { timeout: 30_000 });
+    const args = ["-v", "error", "-y", "-i", path, "-vf", fit,
+      "-frames:v", "1", out];
+    await run("ffmpeg", args, ffLimit("ffmpeg", args));
     await rename(out, path);
     return true;
   } catch {

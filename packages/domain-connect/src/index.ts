@@ -62,6 +62,8 @@ export {
 export type {
   Applied, CloudflareDeps, CloudflareInput, CloudflareOutcome,
 } from "./connect-cloudflare";
+export { marketingPutBackCloudflare } from "./put-back";
+export type { PutBackAnswer } from "./put-back";
 export { marketingCfVerify, marketingCfZone, MARKETING_CF_API }
   from "./cloudflare";
 export type { Cf, CfAnswer } from "./cloudflare";

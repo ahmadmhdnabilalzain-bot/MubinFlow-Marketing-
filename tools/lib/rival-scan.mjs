@@ -5,6 +5,8 @@
 // rivals.json beside the signed intake, where the card sheet reads it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { scanFits, serviceWords } from './concept-rivals.mjs';
+import { intakeOf } from './order-context.mjs';
 
 export const SCAN_RULE = '4yj: the biggest companies worldwide doing the '
   + 'same kind of service; weak or basic sites dropped; at most six kept';
@@ -32,11 +34,13 @@ function labelOf(host) {
   return parts.at(-1) ?? host;
 }
 
-/** The words of the client's kind of service. */
-function serviceWords(order) {
-  const long = String(order.sectorWords ?? '');
-  return long && long.split(/\s+/).length <= 12 ? long
-    : String(order.sector ?? '').replaceAll('-', ' ');
+/** The labels that are the client's own: their site's and their name's. */
+function ownLabels(order) {
+  const site = intakeOf(order).floor?.site?.value;
+  const host = hostOf(String(site ?? ''));
+  const name = String(order.names?.en ?? '').toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+  return new Set([host && labelOf(host), name].filter(Boolean));
 }
 
 export const scanQueries = (words) => [
@@ -76,16 +80,19 @@ const SCAN_MAX = 6;
 export async function scanRivals(order, { search, sites }, now) {
   const rivals = [];
   const dropped = [];
-  for (const [host, url] of await candidates(serviceWords(order), search)) {
+  const own = ownLabels(order);
+  const service = serviceWords(order);
+  for (const [host, url] of await candidates(service, search)) {
     if (rivals.length >= SCAN_MAX) break;
     const name = labelOf(host);
+    if (own.has(name)) continue;
     const site = await sites.read(url);
     const why = weakness(site);
     if (why) dropped.push({ name, url, why });
     else rivals.push({ name, url, line: firstLine(site.text) });
   }
-  return { readOn: now.toISOString().slice(0, 10), rule: SCAN_RULE, rivals,
-    dropped };
+  return { readOn: now.toISOString().slice(0, 10), rule: SCAN_RULE,
+    for: { client: order.client, service }, rivals, dropped };
 }
 
 /** Where the scan of an order is filed; '' without a signed intake. */
@@ -93,18 +100,38 @@ export const rivalsFile = (order) => order?.rivals?.file ?? (order?.intake
   ?.file ? path.join(path.dirname(path.resolve(order.intake.file)),
     'rivals.json') : '');
 
-/** The intake step's scan: once per intake, never a reason to refuse the
- * order. Returns a line saying what happened. */
+/** A list made for another client or an earlier service is kept beside
+ * the new one, under its own date. */
+function setAside(file, was) {
+  const name = `rivals-superseded-${was.readOn}-${was.for.client ?? 'x'}-`
+    + `${Date.now()}.json`;
+  fs.renameSync(file, path.join(path.dirname(file), name));
+}
+
+const filedAt = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return {};
+  }
+};
+
+/** The intake step's scan: once per client and kind of service, never a
+ * reason to refuse the order. Returns a line saying what happened. */
 export async function scanAtIntake(order, ports, now = new Date()) {
   const file = rivalsFile(order);
   if (!file) return 'rival scan skipped: no signed intake';
-  if (fs.existsSync(file)) return `rival scan already filed: ${file}`;
+  const was = fs.existsSync(file) ? filedAt(file) : undefined;
+  if (was && scanFits(order, was)) return `rival scan already filed: ${file}`;
+  if (!serviceWords(order)) {
+    return 'rival scan skipped: the order names no kind of service in '
+      + 'words; file them as sectorWords (4yj)';
+  }
   if (!ports) return 'rival scan NOT RUN: no research key is stored (4yj)';
   try {
     const found = await scanRivals(order, ports, now);
     if (found.rivals.length === 0) {
       return 'rival scan found no strong site; nothing filed (4yj)';
     }
+    if (was) setAside(file, was);
     fs.writeFileSync(file, `${JSON.stringify(found, null, 2)}\n`);
     return `rival scan filed: ${found.rivals.length} kept, `
       + `${found.dropped.length} dropped, ${file}`;

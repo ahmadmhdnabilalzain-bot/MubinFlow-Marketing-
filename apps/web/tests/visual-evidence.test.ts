@@ -110,9 +110,6 @@ describe("visual evidence at the edge", () => {
       try {
         const ev = readEvidence(f);
         for (const r of films) expect(ev[r.id]).toBeDefined();
-      } catch (e) {
-        // marketingEnsureReferences may need the references clone
-        expect(String(e)).toMatch(/references missing|clone/);
       } finally {
         delete process.env.MF_VISUAL_EVIDENCE;
         rmSync(d, { recursive: true, force: true });

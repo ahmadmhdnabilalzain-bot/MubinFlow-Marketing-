@@ -6,8 +6,9 @@
 // OpenGraph, Twitter and JSON-LD tags. Only facts in the spec appear:
 // nothing is invented (a missing founder or price stays missing).
 //   spec = { origin, now: 'YYYY-MM-DD', name, summary, facts: [line],
-//     org: { name, url, logo, areaServed, address, sameAs, foundingDate,
-//       founder, contactPoint }, brand, social image, pages: [{ path,
+//     org: { '@id', name, url, logo, brandLogo, areaServed, address,
+//       sameAs, foundingDate, founder, contactPoint }, brand, social image,
+//     pages: [{ path,
 //       lang, title, description, image, imageAlt, icon, core, faq, crumbs,
 //       service }] }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -70,7 +71,9 @@ export const ldScript = (graph) => '<script type="application/ld+json">'
   + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     .replace(/</g, '\\u003c').replace(/ /g, '\\u0020') + '</script>';
 
-const ids = (spec) => ({ org: `${spec.origin}/#organization`,
+// the owner company keeps its own id on every site of its brands
+const ids = (spec) => ({ org: spec.org['@id']
+  ?? `${spec.origin}/#organization`,
   site: `${spec.origin}/#website`, brand: `${spec.origin}/#brand` });
 
 function orgNodes(spec) {
@@ -78,12 +81,15 @@ function orgNodes(spec) {
   const o = spec.org;
   const node = { '@type': 'Organization', '@id': id.org, name: o.name,
     url: o.url ?? spec.origin, ...(o.logo && { logo: abs(spec, o.logo) }) };
-  for (const k of ['areaServed', 'address', 'sameAs', 'foundingDate',
-    'founder', 'contactPoint']) if (o[k]) node[k] = o[k];
+  for (const k of ['legalName', 'areaServed', 'address', 'identifier',
+    'sameAs', 'foundingDate', 'founder', 'contactPoint']) {
+    if (o[k]) node[k] = o[k];
+  }
   if (spec.brand) node.brand = { '@id': id.brand };
   const out = [node];
   if (spec.brand) out.push({ '@type': 'Brand', '@id': id.brand,
-    name: spec.brand, ...(o.logo && { logo: abs(spec, o.logo) }) });
+    name: spec.brand, ...((o.brandLogo ?? o.logo)
+      && { logo: abs(spec, o.brandLogo ?? o.logo) }) });
   out.push({ '@type': 'WebSite', '@id': id.site,
     name: spec.brand ?? o.name, url: `${spec.origin}/`,
     inLanguage: [...new Set(spec.pages.map((p) => p.lang))],
@@ -105,7 +111,7 @@ function pageNodes(spec, pg) {
     itemListElement: pg.crumbs.map(([name, item], i) => ({
       '@type': 'ListItem', position: i + 1, name, item: abs(spec, item) })) });
   if (pg.service) out.push({ '@type': 'Service', '@id': `${url}#service`,
-    inLanguage: pg.lang, provider: { '@id': id.org }, ...pg.service });
+    url, inLanguage: pg.lang, provider: { '@id': id.org }, ...pg.service });
   return out;
 }
 

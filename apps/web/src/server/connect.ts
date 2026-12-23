@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import type {
   MarketingLinkCapability,
 } from "@payroll/marketing/marketing";
+import { linkedinPage, namesNobody, tiktokHandle } from "./connect-names";
 
 export type Said = { ok: false; code: string; message: string };
 export type Went = { ok: true; url: string } | Said;
@@ -31,6 +32,8 @@ export interface ConnectDriver {
   returnId(platform: string): string;
   /** Why this platform cannot be signed in here, or null. */
   why(platform: string): string | null;
+  /** The typed address does not name the account the sign-in needs. */
+  unnamed(platform: string, typed?: string): boolean;
 }
 
 type Raw = { ok: boolean; code?: string; message?: string;
@@ -58,17 +61,45 @@ export const seatOf = (session: string) => createHash("sha256")
 const fail = (r: Raw): Said => ({ ok: false, code: r.code ?? "other",
   message: String(r.message ?? "refused").slice(0, 300) });
 
-/** What each connector's `complete` is given beyond the common part. */
+/** What each connector's `complete` is given beyond the common part.
+ * The seat goes to every one: those that bind it check it. */
 function extras(id: string, platform: string, a: { session: string;
   typed?: string }): Record<string, unknown> {
-  const h = handleOf(a.typed);
-  if (id === "meta") return { seat: seatOf(a.session), ...(h
-    ? platform === "facebook" ? { expectedPage: h }
-      : { expectedHandle: h } : {}) };
-  if (id === "tiktok" || id === "snapchat") {
-    return h ? { expectedHandle: h } : {};
+  const seat = seatOf(a.session), typed = a.typed ?? "";
+  if (id === "linkedin") {
+    const page = linkedinPage(typed);
+    return { seat, ...(page ? { expectedOrganization: page } : {}) };
   }
-  return {};
+  const h = id === "tiktok" ? tiktokHandle(typed) : handleOf(a.typed);
+  if (id === "meta") return { seat, ...(h ? platform === "facebook"
+    ? { expectedPage: h } : { expectedHandle: h } : {}) };
+  if (id === "tiktok" || id === "snapchat") {
+    return { seat, ...(h ? { expectedHandle: h } : {}) };
+  }
+  return { seat };
+}
+
+/** A state sent out carries a mark of the session that asked for it,
+ * so that no other session finishes the sign-in, whichever the
+ * connector. */
+const mark = (session: string, state: string) => createHash("sha256")
+  .update(`bind:${session}:${state}`).digest("hex").slice(0, 32);
+
+function bound(url: string, session: string): string {
+  const u = new URL(url);
+  const state = u.searchParams.get("state");
+  if (state) {
+    u.searchParams.set("state", `${state}.${mark(session, state)}`);
+  }
+  return u.toString();
+}
+
+/** The connector's own state, if this session asked for it. */
+function unbound(state: string, session: string): string | undefined {
+  const at = state.lastIndexOf(".");
+  const own = state.slice(0, at);
+  return at > 0 && state.slice(at + 1) === mark(session, own)
+    ? own : undefined;
 }
 
 /** The driver over a host's sign-in halves. `signIns` and `owner` come
@@ -92,17 +123,25 @@ export function connectDriver(o: { signIns: Partial<Record<string,
     returnId: (p) => o.owner[p] ?? p,
     why: (p) => { const { id, si } = of(p);
       return si ? null : refuse(p, id).message; },
+    unnamed: namesNobody,
     async address(a) {
       const { id, si } = of(a.platform);
       if (!si || !id) return refuse(a.platform, id);
+      if (namesNobody(a.platform, a.typed)) return { ok: false,
+        code: "bad-input", message: "the address does not name the "
+          + "account" };
       const r = await si.address(a.client, { platform: a.platform,
         redirectUri: a.redirectUri, seat: seatOf(a.session) });
-      return r.ok && r.url ? { ok: true, url: r.url } : fail(r);
+      return r.ok && r.url
+        ? { ok: true, url: bound(r.url, a.session) } : fail(r);
     },
     async complete(a) {
       const { id, si } = of(a.platform);
       if (!si || !id) return refuse(a.platform, id);
-      const r = await si.complete(o.cap, a.client, { state: a.state,
+      const state = unbound(a.state, a.session);
+      if (!state) return { ok: false, code: "invalid-input",
+        message: "this sign-in was not started in this session" };
+      const r = await si.complete(o.cap, a.client, { state,
         ...(a.code ? { code: a.code } : {}),
         ...(a.error ? { error: a.error } : {}),
         accountLabelData: (a.typed ?? a.platform).slice(0, 200),
@@ -121,6 +160,7 @@ export function connectDriver(o: { signIns: Partial<Record<string,
 export const noConnect = (why: string): ConnectDriver => ({
   returnId: (p) => p,
   why: () => why,
+  unnamed: () => false,
   address: async () => ({ ok: false, code: "not-connected",
     message: why }),
   complete: async () => ({ ok: false, code: "not-connected",
@@ -147,6 +187,7 @@ export function scriptedConnect(o: { link: Link;
   return {
     returnId: (p) => p,
     why: () => null,
+    unnamed: () => false,
     async address(a) {
       const state = `scripted-${held.size + 1}-${seatOf(a.client)}`
         .slice(0, 60);

@@ -5,6 +5,7 @@
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
 import { socialActRecords } from "./social-ports";
+import { marketingSweepLogins } from "@payroll/marketing-domain-connect";
 import {
   readBuildOf, runScheduler, systemResolver, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
@@ -30,6 +31,7 @@ import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
+import { paymentsStep } from "./runner-payments";
 import { renewalStep } from "./runner-renewal";
 import { siteBarStep, type BarPorts } from "./site-bar-step";
 
@@ -127,6 +129,11 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
         body: new Uint8Array(await res.arrayBuffer()) };
     },
     resolver: systemResolver, ...orderWatchOf(h, w),
+    // a saved hosting login is destroyed once it has run out (4np)
+    sweepLogins: (client) => marketingSweepLogins({
+      env: { store: h.ports.store, now: h.time.iso },
+      secrets: h.ports.secrets, adapter: h.pg.capabilities.adapter,
+      now: new Date(h.time.ms()) }, client),
   }) };
 }
 
@@ -165,12 +172,24 @@ export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
     settings: serviceSettings(), owner };
 }
 
+/** One client's jobs. A job that threw is kept by the table for the
+ * next pass; the step still counts as failed and says which. */
+async function ranOrThrow(env: ReturnType<typeof jobsEnv>, client: string,
+  at: string) {
+  const ran = await runJobs(env, client, at);
+  const bad = ran.filter((x) => x.slot === "error");
+  if (bad.length > 0) {
+    throw new Error(bad.map((x) => `${x.job}: ${x.why}`).join("; "));
+  }
+  return ran;
+}
+
 function jobsStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
   return { id: "jobs", everyMs: 5 * MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
     await eachClient(await clientsOf(h)(), async (c) => {
-      out.push(...await runJobs(env, c, h.time.iso()));
+      out.push(...await ranOrThrow(env, c, h.time.iso()));
     });
     return out;
   } };
@@ -195,9 +214,10 @@ RunnerStep {
   return { id: "paid", everyMs: MIN, run: async () => {
     if (!w.order) return [];
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    for (const c of await applyPayments(h.db, w.order.files)) {
-      out.push(...await runJobs(env, c, h.time.iso()));
-    }
+    await eachClient(await applyPayments(h.db, w.order.files),
+      async (c) => {
+        out.push(...await ranOrThrow(env, c, h.time.iso()));
+      });
     return out;
   } };
 }
@@ -216,7 +236,7 @@ RunnerStep {
       if (!held.some((x) => x.value.waits) && !jobs.some((j) => j.value
         .lastError
         ?.startsWith("not connected: missing-tool"))) return;
-      out.push(...await runJobs(env, c, h.time.iso()));
+      out.push(...await ranOrThrow(env, c, h.time.iso()));
     });
     return out;
   } };
@@ -253,7 +273,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),
-    renewalStep(h),
+    renewalStep(h), paymentsStep(h),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
     ...(w.steps ?? [])];

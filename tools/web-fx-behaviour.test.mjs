@@ -1,6 +1,6 @@
 // Behaviour the reviews left to the adapters (W-CAPC-WIRE): every fx
 // effect runs on a client page, so these hold for each mount.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

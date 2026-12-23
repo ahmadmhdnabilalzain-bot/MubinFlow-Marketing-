@@ -20,7 +20,8 @@ import { scrub, type Ans, type Json } from "./api";
 import type { TtCtx } from "./ctx";
 import { DEFAULT_MAX_BYTES, parseTikTok } from "./http";
 import { once, type Steps } from "./ledger";
-import { nowMs, openSession } from "./session";
+import { notTheirs, openAds } from "./ads-link";
+import { nowMs } from "./session";
 
 export const ADS_V13 = "https://business-api.tiktok.com/open_api/v1.3";
 
@@ -193,7 +194,8 @@ async function create(r: Run) {
       b.camp, spec: r.x.spec.id, total: c.total, totalEnforced:
       c.budget.per === "lifetime", state: "paused", createdAt: madeAt });
   return marketingOk({ campaign, tiktok: { campaign: b.camp, adGroups:
-    b.groups, ads: b.ads, currency: a.currency, madeAt } });
+    b.groups, ads: b.ads, currency: a.currency, madeAt,
+    widened: r.x.widened } });
 }
 
 type Creates = Pick<MarketingConnector, "createCampaign">;
@@ -207,8 +209,10 @@ export function tiktokCampaigns(ctx: TtCtx): Creates {
     if (!marketingIsKey(i?.idempotencyKey)) return bad("idempotency key");
     const m = await ready(ctx, client, i.spec);
     if (!m.ok) return m;
-    const o = await openSession(ctx, client);
+    const o = await openAds(ctx, client);
     if (!o.ok) return o;
+    const other = notTheirs(o.session.advertisers, m.made.s.advertiserId);
+    if (other) return other;
     return once(ctx, client, i.idempotencyKey, "createCampaign", i,
       (st) => create({ ctx, client, token: o.session.access,
         key: i.idempotencyKey, st, x: m.made }));

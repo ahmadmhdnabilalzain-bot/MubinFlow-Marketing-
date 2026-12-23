@@ -99,10 +99,10 @@ async function views(browser, lang) {
 
 // the client side's own screens, for the product's page
 const SHELF = [
-  { id: 'side-cover', door: 'client', hash: '#/client/cover' },
-  { id: 'side-cards', door: 'client', hash: '#/client/documents',
+  { id: 'shelf-cover', door: 'client', hash: '#/client/cover' },
+  { id: 'shelf-cards', door: 'client', hash: '#/client/documents',
     from: { en: 'Insurance cards', ar: 'بطاقات التأمين' } },
-  { id: 'side-members', door: 'company', hash: '#/client/members' },
+  { id: 'shelf-members', door: 'company', hash: '#/client/members' },
 ];
 
 async function shelf(browser, lang) {
@@ -115,9 +115,29 @@ async function shelf(browser, lang) {
   }
 }
 
+// the home page's own screens: no product page shows them
+const HOME = [
+  { id: 'home-pay', door: 'client', size: PHONE, hash: '#/client/payments' },
+  { id: 'home-company-pay', door: 'company', size: PHONE,
+    hash: '#/client/payments' },
+];
+// the premiums list, whose Arabic is whole, on the About page
+const ABOUT = { id: 'broker-insurance', door: 'broker', hash:
+  '#/bkprem/premiums', size: { viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 2 } };
+
+async function home(browser, lang) {
+  for (const v of [...HOME, ...lang === 'en' ? [] : [ABOUT]]) {
+    const { context, page, go } = await at(browser, v.size, lang, v.door);
+    await go(v.hash);
+    await snap(page, `${v.id}${suffix(lang)}`);
+    await context.close();
+  }
+}
+
 const story = (marks) => ({
   product: 'MubinFlow - Insurance Brokers',
-  cover: { desk: 'broker-home', phones: ['flow-3', 'flow-5'],
+  cover: { desk: 'broker-home', phones: HOME.map((v) => v.id),
     own: { desk: 'broker-renewals', phone: 'broker-renewals-phone' },
     about: 'broker-insurance' },
   flow: { answers: 'How does a quote become a policy?',
@@ -136,7 +156,10 @@ const story = (marks) => ({
 
 const browser = await chromium.launch(proxy
   ? { proxy: { server: proxy } } : {});
+/** ONLY=home retakes the home page's and About's screens alone. */
 async function all() {
+  for (const lang of LANGS) await home(browser, lang);
+  if (process.env.ONLY === 'home') return;
   await flow(browser);
   const marks = {};
   for (const lang of LANGS) {

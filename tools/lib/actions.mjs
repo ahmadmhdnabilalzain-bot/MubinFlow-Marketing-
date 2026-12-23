@@ -94,9 +94,11 @@ export function unfit(declared, kind, map) {
 
 /** The actions of one call: declared, then detected; a review judges. */
 export function resolve({ declared = [], text = "", kind, review,
-  map = actionMap() }) {
+  only, map = actionMap() }) {
   const known = declared.filter((id) => map.actions[bare(id)]);
-  const all = [...new Set([...known, ...detect(text, map)])];
+  const asked = detect(text, map).filter((id) => !only
+    || only.includes(id));
+  const all = [...new Set([...known, ...asked])];
   // a judge asked for by name is not also handed the making guides
   const judged = new Set(all.filter((x) => x.startsWith("judge:"))
     .map(bare));
@@ -244,14 +246,17 @@ function declarationGaps(declared, kind, map) {
   return gaps;
 }
 
-/** Everything one call carries for its actions. */
+/** Everything one call carries for its actions. `only` limits what the
+ * call's words may add (a call given its actions by its step). */
 export function forCall({ declared = [], text = "", kind, model, review,
-  step, root = ROOT }) {
+  step, only, root = ROOT }) {
   const map = actionMap(root);
-  const ids = resolve({ declared, text, kind,
+  const ids = resolve({ declared, text, kind, only,
     review: review || judging({ step }), map });
   const got = guidesOfSafe(ids, { model, text, root });
-  const gaps = [...declarationGaps(declared, kind, map), ...got.gaps];
+  // the step table's rows are ours: they are no declaration to doubt
+  const gaps = [...only ? [] : declarationGaps(declared, kind, map),
+    ...got.gaps];
   const block = guideBlock(ids, got.guides);
   return { ids, block, gaps, record: { actions: ids, chars: block.length,
     opened: got.guides.map((x) => ({ g: x.g, action: x.action,

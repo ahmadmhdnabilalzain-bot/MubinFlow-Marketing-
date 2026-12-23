@@ -11,7 +11,9 @@ import { refusedBy } from './flow-step.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
+import { openCall } from './paid-job.mjs';
 import { composeStep } from './picture-composed.mjs';
+import { excused, isOutage } from './picture-outage.mjs';
 import { otherModels } from './picture-models.mjs';
 
 const makes = (order, step) => (order.records ?? []).filter((r) =>
@@ -60,19 +62,26 @@ async function fileRemade(file, step, rec, flow, round = 2) {
 }
 
 /** The gateway refused the call (cap, hold): nothing was sent, so it says
- * nothing about the model. */
+ * nothing about the model; nor does a provider that is out. */
 const notSent = (why) => /usage refused/.test(String(why?.message ?? why));
-const notYet = (step, why) => ({ ok: false, code: 'not-connected',
-  message: `${step}: the picture call was not sent: ${
-    String(why?.message ?? why)}` });
+const notYet = (step, { refused, outage, open }) => ({ ok: false,
+  code: 'not-connected', message: `${step}: ${outage
+    ? 'the provider was out' : open ? 'a paid picture is not settled'
+      : 'the picture call was not sent'}: ${
+    String(refused?.message ?? refused)}` });
+// a paid call still open tries no model: nothing is bought beside it
+const heldBack = (why) => (notSent(why) ? { refused: why }
+  : openCall(why) ? { refused: why, open: true }
+    : isOutage(why) ? { refused: why, outage: true } : null);
 
-/** `deps.make`, with a refusal returned as `{ refused }`. */
+/** `deps.make`, with a refusal or an outage returned as `{ refused }`. */
 async function makeOne(deps, ask) {
   try {
     const out = await deps.make(ask);
-    return out?.ok === false && notSent(out) ? { refused: out } : out;
+    return (out?.ok === false && heldBack(out)) || out;
   } catch (e) {
-    if (notSent(e)) return { refused: e };
+    const held = heldBack(e);
+    if (held) return held;
     throw e;
   }
 }
@@ -94,9 +103,11 @@ async function remake({ file, step, order, made, flow, jobNumber, deps,
     guidelines: guidelinesOf(premakeConfig()),
     remake: { points, previous: made.files } });
   if (out?.refused) {
-    writeOrderFile(file, { ...readOrder(file),
-      remakeTried: now.remakeTried ?? [] });
-    return notYet(step, out.refused);
+    if (!out.outage || excused(file, step, 'remake')) {
+      writeOrderFile(file, { ...readOrder(file),
+        remakeTried: now.remakeTried ?? [] });
+    }
+    return notYet(step, out);
   }
   if (out?.ok === false) return out;
   const refused = await fileRemade(file, step, out.records[0], flow);
@@ -117,8 +128,10 @@ async function withModel({ file, step, flow, jobNumber, deps }, model,
       guidelines: guidelinesOf(premakeConfig()),
       remake: { points, previous: [] } });
     if (out?.refused) {
-      writeOrderFile(file, { ...readOrder(file),
-        modelsTried: order.modelsTried ?? {} });
+      if (!out.outage || excused(file, step, model)) {
+        writeOrderFile(file, { ...readOrder(file),
+          modelsTried: order.modelsTried ?? {} });
+      }
       return out;
     }
     return out?.ok !== false && await fileRemade(file, step,
@@ -138,7 +151,7 @@ async function otherWays(ctx, points) {
     ? otherModels().filter((m) => !tried().includes(m)) : []);
   for (let model = left()[0]; model; model = left()[0]) {
     const got = await withModel(ctx, model, points);
-    if (got?.refused) return notYet(step, got.refused);
+    if (got?.refused) return notYet(step, got);
     if (got) {
       return { ok: false, code: 'not-connected', message: `${step}: made `
         + `with ${model}, waits for the creative director's review` };

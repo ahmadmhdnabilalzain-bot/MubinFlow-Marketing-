@@ -29,7 +29,9 @@ export interface MarketingCopy {
   proof: string;
   features: { title: string; text: string }[];
   stats: { value: string; label: string }[];
-  quotes: { text: string; name: string; role: string }[];
+  /** `rating` (1 to 5) only when the client gave one, on file. */
+  quotes: { text: string; name: string; role: string;
+    rating?: number }[];
   faq: { q: string; a: string }[];
   plans: { name: string; price: string; note: string;
     points: string[] }[];

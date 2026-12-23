@@ -75,6 +75,15 @@ function lacking(d: ConnectorDeps, id: ConnectorId): string | null {
     : null;
 }
 
+/** TikTok's advertising application, when both secrets are stored. */
+function adsApp(d: ConnectorDeps, id: ConnectorId) {
+  const a = id === "tiktok" ? d.config.connectors[id]?.adsApp : undefined;
+  const idRef = a && d.vault.ref(a.idSecret);
+  const secretRef = a && d.vault.ref(a.secretSecret);
+  return idRef && secretRef ? { businessApp: { holder: d.holder,
+    adapter: d.app, idRef, secretRef } } : {};
+}
+
 export function buildConnectors(d: ConnectorDeps): Built {
   const out: Built = { on: {}, signIn: {} };
   for (const id of Object.keys(MAKERS) as ConnectorId[]) {
@@ -90,8 +99,10 @@ export function buildConnectors(d: ConnectorDeps): Built {
         : { idRef: d.vault.ref(a.idSecret)! }),
       secretRef: d.vault.ref(a.secretSecret)! };
     const back = returnAddress(d.config, id);
+    const ads = adsApp(d, id);
     const m = MAKERS[id]({ ...base(d, id), app,
-      ...(id === "meta" && back ? { redirectUris: [back] } : {}),
+      // The one return address a sign-in may use, where it is checked.
+      ...(back ? { redirectUris: [back] } : {}), ...ads,
       ...(cfg.checkFiles ? {} : { check: undefined }) });
     out.on[id] = m.connector;
     out.signIn[id] = signInWithRows(m.signIn, m.connector, d.store,

@@ -108,7 +108,7 @@ Caption line: "🏠 TENANT NOT PAYING RENT IN DUBAI? TAKE LEGAL ACTION!  Your "
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993', website, 'DUBAI,
+- Ending, CTA: Bottom bar: 'CALL / WHATSAPP [phone]', website, 'DUBAI,
   UAE'.
 - What it does: Promotes legal tenant eviction and rent recovery services in the
   UAE.
@@ -149,8 +149,9 @@ Caption line: "⚖️ FACING CRIMINAL CHARGES IN THE UAE? YOUR DEFENCE STARTS W"
 - Edit pace: not visible
 - Ending, CTA: Red button: 'GET A CONFIDENTIAL LEGAL CONSULTATION'; phone,
   website, Dubai location.
-- What it does: Promotes criminal defense legal services in the UAE by Ibrahim
-  Al Banna.
+- What it does: Promotes criminal defense legal services in the UAE by [Lawyer
+  B]
+  .
 - Real product or venue: No; uses stock or composite visuals of Dubai, gavel,
   and bars.
 
@@ -226,9 +227,9 @@ Caption line: "⚖️ FACING A COMMERCIAL DISPUTE? ARBITRATION MAY BE THE RIGHT"
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom banner: 'CALL / WHATSAPP +971 54 445 2993',
+- Ending, CTA: Bottom banner: 'CALL / WHATSAPP [phone]',
   'www.albannaadvocates.com', and 'DUBAI, UAE'.
 - What it does: Promotes arbitration and dispute resolution legal services in
-  the UAE by Ibrahim Al Banna Advocates.
+  the UAE by [Lawyer B] Advocates.
 - Real product or venue: No real product needed; uses standard legal props
   (gavel, books) and a Dubai skyline backdrop.

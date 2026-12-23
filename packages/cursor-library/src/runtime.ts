@@ -79,8 +79,11 @@ export function marketingMountCursorDef(stage: HTMLElement,
   }
   const cv = document.createElement("canvas");
   cv.setAttribute("aria-hidden", "true");
+  // Labels are placed from their left edge, also on a right-to-left page.
+  cv.setAttribute("dir", "ltr");
   cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;"
     + "pointer-events:none;z-index:2147483000";
+  const placed = stage.style.position;
   if (getComputedStyle(stage).position === "static")
     stage.style.position = "relative";
   stage.append(cv);
@@ -143,6 +146,15 @@ export function marketingMountCursorDef(stage: HTMLElement,
       raf = requestAnimationFrame(tick);
   };
   const vis = (): void => { budget.setHidden(document.hidden); wake(); };
+  // Less motion asked for while the page is open: the cursor goes.
+  const calm = opts.hints?.reducedMotion === undefined
+    ? globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") : null;
+  const settle = (): void => {
+    if (!calm?.matches || hidden || stopped) return;
+    cancelAnimationFrame(raf); state.mode = "off";
+    state.reason = "reduced-motion"; cv.remove(); give();
+  };
+  calm?.addEventListener?.("change", settle);
   on("pointermove", move); on("pointerdown", down);
   on("pointerup", up); on("pointerleave", leave);
   document.addEventListener("visibilitychange", vis);
@@ -158,7 +170,9 @@ export function marketingMountCursorDef(stage: HTMLElement,
     },
     stop() {
       stopped = true; cancelAnimationFrame(raf); cv.remove(); showNative();
-      inst.dispose?.();
+      if (!hidden) inst.dispose?.();
+      stage.style.position = placed;
+      calm?.removeEventListener?.("change", settle);
       off("pointermove", move); off("pointerdown", down);
       off("pointerup", up); off("pointerleave", leave);
       document.removeEventListener("visibilitychange", vis);

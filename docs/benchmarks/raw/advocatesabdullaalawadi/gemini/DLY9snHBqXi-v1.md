@@ -17,7 +17,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "motion_graphics": "not present",
  "type_latin_arabic": "both Arabic and Latin; ornate Arabic calligraphy, clean
   sans-serif Arabic and Latin",
- "onscreen_text_quote": "عام هجري مبارك ١٤٤٤هـ | ABDULLA ALAWADI & ASSOCIATES",
+ "onscreen_text_quote": "عام هجري مبارك ١٤٤٤هـ | [Lawyer A] & ASSOCIATES",
  "sound_music_voice": "not present",
  "spoken_language": "none",
  "edit_pace": "not present",
@@ -25,7 +25,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   golden crescent and lantern",
  "aspect_ratio": "4:5",
  "what_it_does": "Delivers a branded Islamic New Year 1444 AH greeting for
-  Abdulla Alawadi & Associates.",
+  [Lawyer A] & Associates.",
  "why_it_works": "Combines traditional holiday motifs and calligraphy with clear
   corporate branding in a high-contrast blue and gold palette.",
  "needs_real_filming": "the firm's official logo and domain name",

@@ -39,7 +39,7 @@ export const ALLOW = [
     ['concept-more.mjs', '>= MORE_LIMIT'],
     ['visual-flow-make.mjs', 'MAX_RUNS'],
     ['social-motion-after.mjs', 'MAX_ROWS'], ['rival-scan.mjs', 'SCAN_MAX'],
-    ['beat-cuts.mjs', 'c.length > 20'], ['capacity-rate.mjs', '4000'],
+    ['capacity-rate.mjs', '4000'],
     ['step-gates.mjs', 'PATCH_LIMIT'],
   ]),
   ...stays('owner rule: a quality or design rule, not a size', [
@@ -51,21 +51,22 @@ export const ALLOW = [
     ['intake-plain.mjs', 'MAX_QUESTIONS'], ['craft-lines.mjs', 'MAX_CRAFT'],
     ['read-back.mjs', 'MAX_WORDS'],
   ]),
-  ...stays('open: owned by the social-layout unit', [
-    ['social-layout.mjs', 'r.faults.slice(0, 12)'],
-  ]),
   ...stays('a short quote that points at the line, the line itself stands', [
     ['ai-word.mjs', 'o.line.slice'], ['arabic-tools-tier.mjs', 'f.excerpt'],
     ['briefing-gate.mjs', 's.slice(0, 60)'],
     ['seo-geo-g-content.mjs', 'f.text'], ['seo-geo-g-intl.mjs', 'f.text'],
     ['ui-bans.mjs', 't.slice(0, 87)'],
+    // the comment is kept whole; a lesson's field holds 160
+    ['app-lessons.mjs', 'scrub(comment, terms)'],
+    // the profile's `why` field holds 400; a longer one is refused there
+    ['document-sheet.mjs', 'why.slice(0, 400)'],
   ]),
   ...stays('a provider or tool error body, quoted in an error message', [
     ['fal-scribe.mjs', 'const words ='],
     ['genfilm-proof-doors.mjs', 'r.stderr'],
     ['motion-gemini.mjs', 'const said ='],
     ['motion-gemini.mjs', 'raw.slice'], ['probe-jobs.mjs', 'last.slice'],
-    ['live-run-exec.mjs', 'c.text'],
+    ['live-run-exec.mjs', 'c.text'], ['comment-take.mjs', 'e.message'],
   ]),
   ...stays('our own tools: a report of ours, no order or client', [
     ['bar-fresh.mjs', 'FRESH_TASK_CAP'],
@@ -94,8 +95,22 @@ export const ALLOW = [
     ['rival-scan.mjs', 'l.length > 15'], ['site-build/maker.mjs', '>= 25'],
     ['visual-flow-council.mjs', 'lit.length > 20'],
     ['visual-flow-council.mjs', 'p.length > 20'],
+    // which lines are long enough to be missed, none refused
+    ['client-docs.mjs', 'wordsOf(l).length > 2'],
+    // under it the reader got an error page or an empty shell, not a page
+    ['action-gaps.mjs', 'stdout.length > 600'],
+  ]),
+  ...stays('a search query: a long description is shortened to what a '
+    + 'search carries; the order keeps it whole', [
+    ['concept-rivals.mjs', 'MAX_WORDS'],
+  ]),
+  ...stays('untrusted web text: one short sentence an item, so that no '
+    + 'passage of a researched page is carried into a prompt', [
+    ['web-guide.mjs', 'MAX.text'],
   ]),
   ...stays('not a limit: a date, a hash or a binary file header', [
+    ['social-order-wiring.mjs', 'toISOString().slice(0, 10)'],
+    ['web-shader-kept.mjs', ".digest('hex').slice(0, 24)"],
     ['note-overlap.mjs', 'sha256'], ['order-consistency.mjs', 'sha256'],
     ['spend-rule.mjs', 'uae(Date.now())'],
     ['rules-assets.mjs', 'b.length > 24'],

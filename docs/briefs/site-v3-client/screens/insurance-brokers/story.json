@@ -3,8 +3,8 @@
  "cover": {
   "desk": "broker-home",
   "phones": [
-   "flow-3",
-   "flow-5"
+   "home-pay",
+   "home-company-pay"
   ],
   "own": {
    "desk": "broker-renewals",
@@ -37,9 +37,9 @@
  "shelf": {
   "answers": "What do your clients see?",
   "screens": [
-   "side-cover",
-   "side-cards",
-   "side-members"
+   "shelf-cover",
+   "shelf-cards",
+   "shelf-members"
   ]
  },
  "records": [

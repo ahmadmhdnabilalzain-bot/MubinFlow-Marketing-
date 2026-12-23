@@ -38,6 +38,20 @@ const WORDS = Object.fromEntries(['name', 'email', 'demo', 'question',
   'enquiry', 'privacy', 'message', 'consent', 'send', 'success', 'invalid',
   'failed', 'product'].map((k) => [k, { en: k }]));
 
+test('About: what follows the Vision is read at body size', () => {
+  const sec = (h, p) => [{ k: 'h2', t: h }, { k: 'p', t: p }];
+  const ctx = { first: { groups: [{ product: { en: name },
+    screens: ['a'], note: { en: 'Demo' } }] },
+  screens: { a: { src: 'a.png', w: 16, h: 10 } } };
+  const html = aboutBody({ copy: { callsToAction: [] }, doc: { en: {
+    lead: [{ k: 'h1', t: 'About' }], sections: [sec('Two', PRODUCTS),
+      sec('Vision', AIM), sec('Our founder', 'She began it. She leads.')] } } },
+  'en', ctx, () => '');
+  assert.match(html, /class="ab-first">We aim high\.</);
+  assert.equal(count(html, 'class="ab-first"'), 1);
+  assert.match(html, /class="ab-note">\s*<h2>Our founder<\/h2>\s*<p>She began/);
+});
+
 test('Contact: intro, then the form, then each question', () => {
   const sec = [{ k: 'h2', t: 'Why?' }, { k: 'p', t: 'So.' }];
   const html = contactBody({ doc: { en: { lead: [{ k: 'h1', t: 'Hi' }],

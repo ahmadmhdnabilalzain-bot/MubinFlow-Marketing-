@@ -1,6 +1,6 @@
 // Review of the R2B markup and media adapters (W-REVIEW-CAP, reach-mm):
 // each test here failed on the merged code before its fix.
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -193,9 +193,9 @@ async (t) => {
       ? 'text/javascript' : f.endsWith('.png') ? 'image/png'
         : 'text/html; charset=utf-8' }).end(fs.readFileSync(f));
   });
-  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  await new Promise((ok) => keep(srv).listen(0, '127.0.0.1', ok));
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
-  const b = await req('playwright-core').chromium.launch({ executablePath: exe,
+  const b = await launch(req('playwright-core').chromium, { executablePath: exe,
     args: ['--use-gl=angle', '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
@@ -249,9 +249,9 @@ test('no sample word of a package reaches the DOM of a page that places '
       ? 'text/javascript' : f.endsWith('.png') ? 'image/png'
         : 'text/html; charset=utf-8' }).end(fs.readFileSync(f));
   });
-  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  await new Promise((ok) => keep(srv).listen(0, '127.0.0.1', ok));
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
-  const b = await req('playwright-core').chromium.launch({ executablePath: exe,
+  const b = await launch(req('playwright-core').chromium, { executablePath: exe,
     args: ['--use-gl=angle', '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {

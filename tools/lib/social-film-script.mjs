@@ -88,7 +88,6 @@ export function scriptChecks(s, f) {
     .join('. '));
   const seen = shots.map((x) => `${x.action} ${x.still}`).join(' ');
   const screens = shots.filter((x) => x.screen);
-  const spoken = shots.map((x) => x.words ?? '').join(' ').trim();
   const untimed = all.replace(/\b\d{1,2}(:\d\d)? ?[ap]\.?m\.?|\b\d\d:\d\d\b/gi,
     '');
   const [low, high] = f.seconds;
@@ -118,9 +117,8 @@ export function scriptChecks(s, f) {
     !(s.person?.who && Number.isInteger(s.person.age)
       && s.person.age >= MIN_AGE && /^(woman|man)$/.test(s.person.sex))
       && 'no adult person is cast',
-    spoken.split(/\s+/).filter(Boolean).length > 30 && 'too many words',
     shots.some((x) => !x.still) && 'a shot has no first frame',
-    shots.some((x) => [x.happens, x.heard].some((t) => !t || count(t) > 12))
+    shots.some((x) => !x.happens || !x.heard)
       && 'a shot lacks a short line of what happens and what is heard',
     /\b(bunch of|car|vehicle) keys\b/i.test(seen) && 'keys, a cliche',
   ].filter(Boolean);
@@ -128,23 +126,28 @@ export function scriptChecks(s, f) {
 
 const read = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
 
+// a caller on an order names each call's step and role by `door`
+const bare = (_step, _role, fn) => fn();
+
 /** The buyer's reading of a script, as of any piece. */
-export const readScript = ({ ask, brief, script }) => buyerReader(ask)({
+export const readScript = ({ ask, brief, script, door = bare }) => door(
+  'social-script-read', 'creative-director', () => buyerReader(ask)({
   positioning: brief.positioning, w: { picture: script.shots[0].action,
     film: { shots: script.shots.map((x) => ({ scene: `${x.hour}, ${
       x.place}: ${x.action}. Sound: ${x.sound}`,
     line: [x.words, x.text].filter(Boolean).join(' / ') })) },
-    caption: { en: script.caption } } });
+    caption: { en: script.caption } } }));
 
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed
  * to start from, if any. Returns { ideas, script, reading, base }. */
-export async function writeFilmScript({ ask, write, brief, onFile }) {
+export async function writeFilmScript({ ask, write, brief, onFile,
+  door = bare }) {
   const f = filmOrder(brief);
   let ideas;
   const chosen = await ideaChooser(ask)({ brief, kind: 'cinematic reel of '
     + `${f.seconds.join(' to ')} seconds, one story in shots`,
   opening: false, used: [], request: onFile && 'Start from this filed idea; '
-    + `better it if you can: "${onFile}".`, door: (_s, _r, fn) => fn(),
+    + `better it if you can: "${onFile}".`, door,
   onChoice: (x) => { ideas = x; } });
   const base = `${chosen}\n<facts>${JSON.stringify(f.facts)}</facts>`;
   let script, why = [];
@@ -157,13 +160,13 @@ export async function writeFilmScript({ ask, write, brief, onFile }) {
   }
   if (why.length) throw new Error(`the script was not accepted: ${why}`);
   for (const x of script.shots) adultsOnly(x.still ?? '');
-  const reading = await readScript({ ask, brief, script });
+  const reading = await readScript({ ask, brief, script, door });
   return { ideas, script, reading, base };
 }
 
 /** One rewrite on what the buyer's reading asks, held to the same
  * checks; the old script stays when the new one breaks a rule. */
-export async function mendScript({ ask, write, brief, got }) {
+export async function mendScript({ ask, write, brief, got, door }) {
   const asks = buyerFaults(got.reading);
   if (!asks.length) return got;
   const f = filmOrder(brief);
@@ -173,13 +176,14 @@ export async function mendScript({ ask, write, brief, got }) {
   const why = scriptChecks(script, f);
   if (why.length) return { ...got, mendRefused: why };
   return { ...got, script, first: got.script, firstReading: got.reading,
-    reading: await readScript({ ask, brief, script }) };
+    reading: await readScript({ ask, brief, script, door }) };
 }
 
 
 /** A reviewer's changes, written by the writer and held to the same
  * checks, then read by the buyer's seat again. */
-export async function reviseScript({ ask, write, brief, got, notes }) {
+export async function reviseScript({ ask, write, brief, got, notes,
+  door }) {
   const f = filmOrder(brief);
   let script = got.script, why = [];
   for (let n = 0; n < 3; n += 1) {
@@ -197,7 +201,7 @@ export async function reviseScript({ ask, write, brief, got, notes }) {
     script.person = { ...script.person, id: was.id };
   }
   for (const x of script.shots) adultsOnly(x.still ?? '');
-  const reading = await readScript({ ask, brief, script });
+  const reading = await readScript({ ask, brief, script, door });
   return { ...got, script, reading, before: got.script };
 }
 

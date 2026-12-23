@@ -11,7 +11,8 @@ import type { Fault } from "./fault-types";
 import {
   readStatus, settleJob, submitOnce, type QueueJoin,
 } from "./job-join";
-import type { CallContext, Failure, HttpResponse } from "./types";
+import type { CallContext, Failure, HttpResponse, Meter, PaidJob }
+  from "./types";
 
 /** What a queue service is, as data and two small readers. */
 export type QueueSpec = {
@@ -35,6 +36,8 @@ export type QueueSpec = {
   /** The response header that reports billable units, if any. */
   unitsHeader?: string;
   pollMs: number;
+  /** What the usage log cannot read from the submit; never sent. */
+  meter?: Meter;
 };
 
 export type Queued = { bytes: Uint8Array; units?: string; id: string;
@@ -56,7 +59,8 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
 Promise<{ ok: true; got: Queued } | Failure> {
   const auth = { authorization: `Key ${c.key}` };
   const put = await submitOnce(c, { method: "POST", url: s.submitUrl,
-    headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body) },
+    headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body),
+    ...(s.meter ? { meter: s.meter } : {}) },
   join);
   if (!put.ok) return submitFailed(name, c.key, put.fault);
   const sub = put.response;
@@ -81,7 +85,22 @@ function submitFailed(name: string, key: string, f: Fault): Failure {
   return providerWords(`${name} ${scrub(f.message, key)}`);
 }
 
-type Addr = { id: string; status: string; result: string; cancel: string };
+type Addr = PaidJob;
+
+/** The charge is unknown, and the provider's job can be asked again. */
+const lost = (a: Addr, message: string): Failure =>
+  ({ ...unknownCharge(message), job: a });
+
+/** Looks up a job already accepted: reads only, nothing is submitted. */
+export async function resumeQueued(c: CallContext, s: QueueSpec,
+  name: string, a: PaidJob, join: QueueJoin | undefined = c.join):
+Promise<{ ok: true; got: Queued } | Failure> {
+  if (![a.status, a.result, a.cancel].every((u) => onHost(u, s.hosts))) {
+    return lost(a, `${name}: ${a.id} is not at the provider's address; `
+      + "it is not looked up");
+  }
+  return waitFor(c, s, name, { authorization: `Key ${c.key}` }, a, join);
+}
 
 async function waitFor(c: CallContext, s: QueueSpec, name: string,
   h: Record<string, string>, a: Addr, join?: QueueJoin) {
@@ -93,10 +112,10 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
     }
     const rd = await readStatus(c, name, { method: "GET", url: a.status,
       headers: h }, join);
-    if (!rd.ok) return unknownCharge(
+    if (!rd.ok) return lost(a, 
       `${pending} (${scrub(rd.fault.message, c.key)})`);
     const st = rd.response;
-    if (st.status >= 400) return unknownCharge(
+    if (st.status >= 400) return lost(a, 
       `${pending} (${errorWords(st, c.key)})`);
     const j = json(st);
     const state = j ? s.state(j) : "waiting";
@@ -109,7 +128,7 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
   try { await c.http({ method: s.cancelMethod ?? "PUT", url: a.cancel,
     headers: h }); }
   catch { /* the cancel is best effort */ }
-  return unknownCharge(`${name}: ${a.id} was not ready in time and a `
+  return lost(a, `${name}: ${a.id} was not ready in time and a `
     + "cancel was sent; whether money was taken is not known");
 }
 
@@ -132,19 +151,19 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   h: Record<string, string>, a: Addr, join?: QueueJoin) {
   let r: HttpResponse;
   try { r = await read(c, a.result, h); } catch {
-    return unknownCharge(`${name}: ${a.id} done, result unread`);
+    return lost(a, `${name}: ${a.id} done, result unread`);
   }
   const j = json(r);
   const noun = s.noun ?? "film";
   const url = r.status === 200 && j ? s.fileUrl(j) : undefined;
-  if (!url || !isHttps(url)) return unknownCharge(`${name} ${
+  if (!url || !isHttps(url)) return lost(a, `${name} ${
     errorWords(r, c.key)}: the request completed without a ${noun}`);
   let f: HttpResponse;
   try { f = await read(c, url, {}); } catch {
-    return unknownCharge(`${name}: ${a.id} made a ${noun} that `
+    return lost(a, `${name}: ${a.id} made a ${noun} that `
       + "could not be fetched");
   }
-  if (f.status !== 200 || f.body.length === 0) return unknownCharge(
+  if (f.status !== 200 || f.body.length === 0) return lost(a, 
     `${name}: ${a.id} made a ${noun} that could not be fetched`);
   const more: Uint8Array[] = [];
   for (const u of (j && s.moreUrls ? s.moreUrls(j) : [])) {
@@ -154,7 +173,7 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
     try { g = isHttps(u) ? await read(c, u, {}) : none; }
     catch { g = none; }
     if (g.status !== 200 || g.body.length === 0) {
-      return unknownCharge(`${name}: ${a.id} made a ${noun} set with a `
+      return lost(a, `${name}: ${a.id} made a ${noun} set with a `
         + "file that could not be fetched");
     }
     more.push(g.body);

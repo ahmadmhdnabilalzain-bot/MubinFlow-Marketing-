@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { MARKETING_REVISION_ROUNDS } from "@payroll/contract";
 import type { JobView } from "../../server/data/mine-job";
+import type { Typed } from "../../server/job-typed";
 import { Badge, Card, CardHeader, Status, Textarea, Field, Button }
   from "../app";
 import { Submit } from "./submit";
@@ -39,7 +40,8 @@ export async function JobPay({ v, client }: P) {
 /** The rounds of change: how many are used, the ones asked for, and
  * the one form to ask (through the change guard). Two rounds are
  * included; correcting a fact is always free (LEDGER 4rl). */
-export async function JobChanges({ v, job }: P) {
+export async function JobChanges({ v, job, typed }:
+  P & { typed?: Typed | undefined }) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
   const total = MARKETING_REVISION_ROUNDS;
@@ -72,11 +74,12 @@ export async function JobChanges({ v, job }: P) {
         </li>)}</ul>}
     {left === 0 ? <p className="app-t-label mt-4" data-testid="rounds-used">
       {a("roundsUsedUp")}</p> : <form action={askChange}
-      className="mt-4 grid gap-3">
+      key={typed?.request ?? ""} className="mt-4 grid gap-3">
       <Hidden job={job} />
       <WordGuard kind="chat">
         <Field id="change-request" label={t("changes.ask")}>
-          <Textarea name="request" required /></Field>
+          <Textarea name="request" required
+            defaultValue={typed?.request ?? ""} /></Field>
       </WordGuard>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {t("changes.send")}</Submit>

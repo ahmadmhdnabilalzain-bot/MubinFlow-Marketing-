@@ -1,0 +1,39 @@
+Round 2, unit make: live run of the real code (2026-12-23)
+
+The real modules ran with scripted seats and stand-ins: no paid call, nothing
+sent. Sections 1 to 3 and 4 to 5 are two scripts; their output is below.
+
+1. A held card set, run again (real card step, scripted seats)
+  first run: ok=false; asked: product-led, sector-led, brand-led,
+    reader, product-led, sector-led, brand-led, reader
+  second run: ok=true; asked: reader, ranker
+2. An unreadable concept answer (real wire, scripted seat)
+  ok=true; calls=4; task characters per call: 5882, 174, 1414, 157
+3. A provider outage on a picture remake (real remake step)
+  outage 1 on muse_image_2: code=not-connected; tried: []
+  outage 2 on muse_image_2: code=not-connected; tried: []
+  outage 3 on muse_image_2: code=not-connected; tried: ["muse_image_2"]
+
+4. A host that refuses the filing (real loop session)
+  reason=error; not filed: submit: invalid-input: no headline
+5. Captions written and drawn (real writer, ffmpeg)
+  cues=1; pysubs2 1.9.1; frame 25361 bytes
+
+What it shows
+1. The second run asked only the reader and the ranker; no writer was bought
+   again.
+2. The two repairs (calls 2 and 4) sent 174 and 157 characters: the reply
+   only. The passes (calls 1 and 3) sent 5,882 and 1,414.
+3. Two outages left the model untried; the third counted it.
+4. The session ends as not filed, with the host's code and message.
+5. The real caption writer and ffmpeg drew an Arabic frame.
+
+Second piece, the same day
+
+6. A lost answer from the queue (real makeImage and fal queue code)
+  run 1: image call failed: fal: accepted as r-1, charge not known (HTTP 50
+  run 2: picture of 70 bytes
+  submits in both runs: 1
+  The second run read the accepted job's status, result and file only.
+7. The other items are shown by their tests: a rebuild of a page with a
+   written shader asked the model once (real bake, headless browser).

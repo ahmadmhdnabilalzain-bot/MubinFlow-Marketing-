@@ -92,7 +92,13 @@ type Host = ReturnType<typeof marketingMemoryHost>;
 export async function rig(handlers: Handler[], o: {
   extra?: (h: Host) => Partial<TikTokOptions>; app?: boolean } = {}) {
   const host = marketingMemoryHost({ start: START });
-  const s = scripted(...handlers);
+  const business = { id: "biz-app-1", scope: ["4"] as string[],
+    advertisers: ["7001", "123456"] };
+  const s = scripted(...handlers, at("POST",
+    "/open_api/v2.0/oauth2/access_token/", () => json(200, { code: 0,
+      message: "OK", data: { access_token: `ads-${randomUUID()}`,
+        advertiser_ids: business.advertisers,
+        scope: business.scope.map(Number) } })));
   const minted = marketingMintCapabilities({}, ["platform-app"]);
   if (!minted.ok) throw new Error("mint");
   const seal = async (v: string) => ((await host.ports.secrets.seal(
@@ -102,18 +108,37 @@ export async function rig(handlers: Handler[], o: {
   const m = createTikTokConnector({ store: host.ports.store,
     secrets: host.ports.secrets, adapter: host.capabilities.adapter,
     clock: host.ports.clock, http: s.http, sleep: async () => {},
-    polls: { max: 3, everyMs: 0 }, ...(o.app === false ? {}
+    polls: { max: 3, everyMs: 0 }, redirectUris: [REDIRECT],
+    businessApp: { holder: "operator", idRef: await seal(business.id),
+      secretRef: await seal(`biz-${randomUUID()}`),
+      adapter: minted.capabilities.adapter },
+    ...(o.app === false ? {}
       : { app }), ...(o.extra?.(host) ?? {}) });
-  return { host, seen: s.seen, ...m };
+  return { host, seen: s.seen, business, ...m };
 }
 export type Rig = Awaited<ReturnType<typeof rig>>;
 export const consents = [{ wording: "Allow reading my figures.",
   givenAt: START }];
 /** Signs the client in through the whole flow. */
 export async function signedIn(r: Rig, extra: object = {}) {
-  const a: any = await r.signIn.address(CLIENT, { redirectUri: REDIRECT });
+  const a: any = await r.signIn.address(CLIENT, { redirectUri: REDIRECT,
+    seat: SEAT });
   const out: any = await r.signIn.complete(r.host.capabilities.link,
-    CLIENT, { state: a.state, code: "CODE-123456",
-      accountLabelData: "Bakery", consents, ...extra });
+    CLIENT, { state: a.state, code: "CODE-123456", seat: SEAT,
+      accountLabelData: "Bakery", consents,
+      expectedHandle: "demobakery", ...extra });
+  return { a, out };
+}
+export const SEAT = "seat-1";
+/** Links advertising through its own sign-in, with these scope ids. */
+export async function adsSignedIn(r: Rig, advertiserId = "7001",
+  scope: string[] = r.business.scope) {
+  r.business.scope = scope;
+  const a: any = await r.signIn.ads.address(CLIENT, {
+    redirectUri: REDIRECT, seat: SEAT });
+  const out: any = await r.signIn.ads.complete(r.host.capabilities.link,
+    CLIENT, { state: a.state, authCode: "AUTH-CODE-1", seat: SEAT,
+      advertiserId, accountLabelData: "Bakery ads", consents });
+  if (!out.ok) throw new Error(out.message);
   return { a, out };
 }

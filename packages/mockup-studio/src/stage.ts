@@ -63,6 +63,7 @@ export function marketingStudio(canvas: HTMLCanvasElement,
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  pm.dispose();
   scene.environment = env;
   const built = marketingBuild(model, art);
   scene.add(built.root);
@@ -125,6 +126,33 @@ function light(st: Studio, s: MarketingSettings) {
     + 0.2 * p * (1 - num(s, "lightSoftness") * 0.5);
 }
 
+/** The backdrop for these settings, made again only when its colours
+ * change; the one it replaces is freed. */
+function backdrop(scene: THREE.Scene, s: MarketingSettings): void {
+  const key = s["transparent"] === true ? ""
+    : `${String(s["backdrop"])} ${String(s["backdrop2"])}`;
+  if (scene.userData["backdrop"] === key) return;
+  (scene.background as THREE.Texture | null)?.dispose();
+  scene.userData["backdrop"] = key;
+  scene.background = key === "" ? null
+    : gradient(String(s["backdrop"]), String(s["backdrop2"]));
+}
+
+/** Gives back everything a studio holds on the graphics card, the
+ * context included. The studio is spent after this. */
+export function marketingDispose(st: Studio): void {
+  (st.scene.background as THREE.Texture | null)?.dispose();
+  st.scene.traverse((o) => {
+    const m = o as THREE.Mesh;
+    m.geometry?.dispose();
+    for (const mat of [m.material].flat()) mat?.dispose();
+  });
+  st.env.dispose();
+  st.composer?.dispose();
+  st.renderer.dispose();
+  st.renderer.forceContextLoss();
+}
+
 export type Paint = { width: number; height: number;
   settings: MarketingSettings };
 
@@ -136,8 +164,7 @@ export function marketingPaint(st: Studio, p: Paint) {
   renderer.setSize(p.width, p.height, false);
   const dist = pose(st, s, p.width / p.height);
   light(st, s);
-  scene.background = s["transparent"] === true ? null
-    : gradient(String(s["backdrop"]), String(s["backdrop2"]));
+  backdrop(scene, s);
   renderer.setClearColor(0x000000, 0);
   const blur = num(s, "lensBlur");
   if (blur > 0) return bokeh(st, p, dist, blur);

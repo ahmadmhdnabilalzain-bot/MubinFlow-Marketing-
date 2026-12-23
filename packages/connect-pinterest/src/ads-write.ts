@@ -84,16 +84,18 @@ query?: Record<string, string | number>) => send(ctx, { client },
 
 const UNKNOWN = "outcome unknown: look at the account";
 const unsure = (m: string) => m.startsWith("Pinterest gave no answer")
-  || m.startsWith("Pinterest answered, try again");
-/** Notes the write before it goes; a repeat that finds the note with
- * no answer sends nothing. Any answer of Pinterest's clears it. */
+  || m.startsWith("Pinterest answered, try again")
+  || m.startsWith("Pinterest's answer was not JSON");
+/** Notes the write before it goes; a repeat that finds the note sends
+ * nothing. Only a refusal that shows nothing was made clears it: an
+ * answer we could not use keeps it, and `make` then has the ids. */
 async function sendOnce(st: Steps, name: string,
   f: () => Ans<{ json: Json }>) {
   const k = `sending:${name}`;
   if (st.get(k) === "1") return marketingRefuse("platform-error", UNKNOWN);
   await st.set(k, "1");
   const r = await f();
-  if (r.ok || !unsure(r.message)) await st.set(k, "0");
+  if (!r.ok && !unsure(r.message)) await st.set(k, "0");
   return r;
 }
 
@@ -242,6 +244,9 @@ async function lower(ctx: PinCtx, client: string, o: Opened,
     const u = await call(ctx, client, o, "PATCH", "campaigns",
       [{ id, [key]: want }]);
     if (!u.ok) return u;
+    const no = refused(u.json);
+    if (no) return marketingRefuse("platform-error", `Pinterest said: ${
+      no}. The budget was not lowered`);
   }
   return marketingOk({ campaign: { ...rec, total: spec.common.total } });
 }

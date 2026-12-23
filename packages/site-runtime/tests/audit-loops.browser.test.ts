@@ -51,7 +51,7 @@ describe("the image sequence", () => {
     undefined, { timeout: 4000 });
     await p.context().close();
   });
-  it("does not ask again for a frame that failed", async () => {
+  it("asks for a failing frame three times and no more", async () => {
     const p = await l.open(html);
     let asked = 0;
     await p.route("**/f/*", (route) => {
@@ -61,11 +61,49 @@ describe("the image sequence", () => {
     await p.evaluate(`L.mountSequence(document.getElementById("c"),
       document.getElementById("s"), ${env},
       { count: 3, src: (i) => "/f/" + i })`);
-    for (let y = 1; y < 8; y++) {
+    for (let y = 1; y < 25; y++) {
       await p.evaluate(`scrollTo(0, ${y * 20})`);
       await p.waitForTimeout(100);
     }
-    expect(asked).toBeLessThanOrEqual(4);
+    expect(asked).toBe(9);
+    await p.context().close();
+  });
+  const pixel = (p: import("playwright").Page) => p.evaluate(`document
+    .getElementById("c").getContext("2d").getImageData(50, 50, 1, 1)
+    .data[0]`);
+  const svg = (red: number) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">` +
+    `<rect width="10" height="10" fill="rgb(${red},0,0)"/></svg>`;
+  it("shows a frame that loads on the third try", async () => {
+    const p = await l.open(html);
+    let asked = 0;
+    await p.route("**/f/*", (route) => ++asked < 3
+      ? route.fulfill({ status: 503, body: "" })
+      : route.fulfill({ contentType: "image/svg+xml", body: svg(200) }));
+    await p.evaluate(`L.mountSequence(document.getElementById("c"),
+      document.getElementById("s"), ${env},
+      { count: 1, src: (i) => "/f/" + i })`);
+    await p.waitForTimeout(2000);
+    expect([asked, await pixel(p)]).toEqual([3, 200]);
+    await p.context().close();
+  });
+  it("keeps the last good frame where one will not load", async () => {
+    const p = await l.open(html);
+    await p.route("**/f/*", (route) => {
+      const i = Number(route.request().url().split("/").pop());
+      return i >= 5 && i < 9 ? route.fulfill({ status: 404, body: "" })
+        : route.fulfill({ contentType: "image/svg+xml", body: svg(i * 20) });
+    });
+    await p.evaluate(`L.mountSequence(document.getElementById("c"),
+      document.getElementById("s"), ${env},
+      { count: 10, src: (i) => "/f/" + i, ahead: 9 })`);
+    await p.waitForTimeout(2000);
+    const at = (f: number) => p.evaluate(`scrollTo(0,
+      (3000 - innerHeight) * ${f})`).then(() => p.waitForTimeout(200));
+    await at(0.45);
+    const before = await pixel(p);
+    await at(0.75);
+    expect(await pixel(p)).toBe(before);
     await p.context().close();
   });
 });

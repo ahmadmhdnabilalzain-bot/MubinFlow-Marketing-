@@ -98,7 +98,7 @@ export async function auditGaps({ dir, ask, read = readPage, root = ROOT,
       out.push(await asFiller(() => one(id,
         { dir, ask, read, root, ingest })));
     } catch (e) {
-      out.push({ action: id, verdict: `failed: ${e.message.slice(0, 160)}` });
+      out.push({ action: id, verdict: `failed: ${e.message}` });
     }
   }
   return out;

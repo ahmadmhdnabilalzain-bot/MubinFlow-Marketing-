@@ -24,15 +24,33 @@ function tagsOf(raw: string): string[] | string {
     ? "tags: at most 500 characters in all, no < or >" : tags;
 }
 
+/** The longest each text field may be. */
+const TEXT = { title: 100, tags: 600, categoryId: 4, coverFile: 300,
+  privacyStatus: 10 };
+
+/** A field given in a form that cannot be used is refused, never
+ * dropped in silence. */
+function unusable(o: Record<string, unknown>): string | undefined {
+  for (const [k, max] of Object.entries(TEXT)) {
+    const v = o[k];
+    if (v !== undefined && (typeof v !== "string" || v.length > max)) {
+      return `${k}: text of at most ${max} characters`;
+    }
+  }
+  return o.schedule !== undefined && typeof o.schedule !== "boolean"
+    ? "schedule: true or false" : undefined;
+}
+
 /** The platform fields of a post, or the reason one is refused. */
 export function extrasOf(post: MarketingPost, nowMs: number):
 Extra | string {
   const o = (post.platformFields.other ?? {}) as Record<string,
     string | number | boolean>;
-  const str = (k: string, max: number) => typeof o[k] === "string"
-    && (o[k] as string).length <= max ? o[k] as string : undefined;
+  const wrong = unusable(o);
+  if (wrong) return wrong;
+  const str = (k: keyof typeof TEXT) => o[k] as string | undefined;
   const first = (post.words ?? "").split("\n")[0]!.trim().slice(0, 100);
-  const title = str("title", 100) ?? first;
+  const title = str("title") ?? first;
   if (!title || !NO_ANGLE.test(title)) return "title: 1 to 100 "
     + "characters, no < or >";
   if (post.words !== undefined && (post.words.length > 5000
@@ -40,15 +58,15 @@ Extra | string {
     + "characters, no < or > (the description)";
   if (typeof o.madeForKids !== "boolean") return "madeForKids: say true "
     + "or false; the audience is the channel owner's to declare";
-  const tags = tagsOf(str("tags", 600) ?? "");
+  const tags = tagsOf(str("tags") ?? "");
   if (typeof tags === "string") return tags;
-  const category = str("categoryId", 4);
+  const category = str("categoryId");
   if (category !== undefined && !/^\d{1,4}$/.test(category)) {
     return "categoryId";
   }
-  const cover = str("coverFile", 300);
+  const cover = str("coverFile");
   if (cover !== undefined && !FILE.test(cover)) return "coverFile";
-  const asked = str("privacyStatus", 10) ?? ({ public: "public",
+  const asked = str("privacyStatus") ?? ({ public: "public",
     private: "private" } as Record<string, string>)[
     post.platformFields.privacy ?? ""];
   if (post.platformFields.privacy === "followers") return "privacy: "

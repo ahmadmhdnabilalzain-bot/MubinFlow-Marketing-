@@ -69,7 +69,7 @@ export async function judgeWishes({ ask, model, wishes, piece }) {
   return (Array.isArray(broken) ? broken : []).flatMap((b) => {
     const w = wishes[Number(b?.n) - 1];
     return w ? [`the client's standing wish "${w.say}": ${
-      String(b.why ?? '').slice(0, 300)}`] : [];
+      b.why ?? ''}`] : [];
   });
 }
 

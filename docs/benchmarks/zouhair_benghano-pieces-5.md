@@ -167,7 +167,7 @@ not be told. Links point to the public post; nothing is copied.
 - effects: Torn-paper split-screen masks, speed ramps (00:10), 3D card flip
   collage, and cutout overlays.
 - motion graphics and onscreen type: Static white Latin display text 'RUBIO
-  VAFFANCULO' (top) and serif 'DIRECTED BY ZOUHAIR BENGHANO' (center/bottom);
+  VAFFANCULO' (top) and serif 'DIRECTED BY [Filmmaker]' (center/bottom);
   no Arabic text or logos.
 - captions on screen: not visible
 - music: Original Moroccan trap/hip-hop beat, ~135 BPM, heavy 808s and crisp
@@ -185,6 +185,6 @@ not be told. Links point to the public post; nothing is copied.
 - why it works: The poster-style split screen locks in title and director
   branding while rapid, beat-synced stunt and crowd cuts sustain visual
   momentum.
-- one short quote: DIRECTED BY ZOUHAIR BENGHANO
+- one short quote: DIRECTED BY [Filmmaker]
 - post caption: 41 characters, English, 1 emoji, 0 hashtags; call to action
   words: none seen; first line: "Vaffanculo @rubio_nsr Directed By : me 🎬"

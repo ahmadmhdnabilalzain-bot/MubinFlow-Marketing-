@@ -49,7 +49,8 @@ font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
 .sty-set>.sty-desk{aspect-ratio:16/10.4}
 .sty-set>.sty-desk img{block-size:100%;object-fit:contain;
 object-position:50% 0}
-.sty-phone{position:absolute;inset-block-end:0;inline-size:34%;
+.sty-phone{position:absolute;inset-block-end:0;
+inline-size:max(34%,13.5rem);
 max-inline-size:17rem;inset-inline-start:-.25rem}
 .sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
 .sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
@@ -61,18 +62,24 @@ box-shadow:var(--lift)}
 .sty-turn .sty-shot+.sty-shot{position:absolute;inset:0}
 @media(max-width:39.99rem){
 .sty-say .acts{flex-direction:column;align-items:stretch}
+/* a phone screen stays large enough to read: under the desk, lapping it */
+.sty-set,.sty-b .sty-set{padding-block-end:0}
+.sty-phone,.sty-b .sty-phone{position:relative;z-index:1;
+inline-size:15rem;margin-block-start:-3rem;margin-inline:auto 0}
 }
 @media(min-width:64rem){
 .sty-stage{grid-template-columns:1fr 1fr;gap:3.5rem;
 inline-size:min(100%,96rem);margin-inline:auto}
 .sty-set{perspective:1800px;padding-block-end:4rem}
+/* as tall as the phone beside it, which would else cover the name */
+.sty-set:has(.sty-phone){min-block-size:28rem}
 .sty-a .sty-desk{transform:rotateY(7deg);transform-origin:100% 50%}
 .sty-b .sty-desk{transform:rotateY(-7deg);transform-origin:0 50%}
 html[dir=rtl] .sty-a .sty-desk{transform:rotateY(-7deg);
 transform-origin:0 50%}
 html[dir=rtl] .sty-b .sty-desk{transform:rotateY(7deg);
 transform-origin:100% 50%}
-.sty-phone{inline-size:29%}
+.sty-phone{inline-size:max(29%,13.5rem)}
 }
 @media(prefers-reduced-motion:no-preference){
 .sty-say>*{animation:sty-up .8s cubic-bezier(.16,.8,.14,1) both}

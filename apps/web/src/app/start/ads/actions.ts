@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { marketingAdsFormFields } from "@payroll/contract";
 import { kit } from "../../../server/host";
 import { loadServer } from "../../../server/load";
+import { signWords } from "../../../server/signed-words";
 import { requireSeat } from "../../../server/seat";
 import { moneyOf } from "../../../server/data/mine-money";
 
@@ -37,7 +38,9 @@ export async function saveAdsForm(form: FormData) {
   const seat = await requireSeat();
   const order = String(form.get("order") ?? "").trim();
   const back = (q: Record<string, string>, typed = false) => {
-    const u = new URLSearchParams({ ...(order ? { order } : {}), ...q });
+    // a reason is signed: the page shows no other words from its address
+    const u = new URLSearchParams({ ...(order ? { order } : {}), ...q,
+      ...(q.why ? { sig: signWords(q.why) } : {}) });
     if (typed) keepTyped(u, form);
     return redirect(`/start/ads?${u}`);
   };

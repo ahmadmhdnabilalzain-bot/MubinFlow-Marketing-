@@ -208,7 +208,7 @@ export async function marketingFileCost(env: Env, by: By,
 export type MarketingStepKey = { client: string; job: string; artifact: string;
   kind: "make" | "review" | "sign-off"; role: string; round: number };
 type Change = { next: MarketingStepRecord; kind: MarketingJobEventKind;
-  ref?: string; what: string } | { refuse: string };
+  ref?: string; what: string } | { refuse: string } | { same: true };
 
 /** Starts a step: its record, and its first event. */
 export function marketingStartJobStep(env: Env, k: Key, by: By,
@@ -253,6 +253,7 @@ function editStep(env: Env, k: Key, by: By,
     if (!got.ok) return got;
     const c = await change(got.record, tx);
     if ("refuse" in c) return marketingRefuse("refused", c.refuse);
+    if ("same" in c) return marketingOk({ record: got.record });
     const put = await tx.replace(k.client, "step-record", c.next,
       got.version);
     if (!put.ok) return put;
@@ -310,6 +311,12 @@ export function marketingClosePoint(env: Env, k: Key, by: By,
 export function marketingCloseStep(env: Env, k: Key, by: By,
   verdict: "approved" | "changes-asked" | "rejected") {
   return editStep(env, k, by, async (r, tx) => {
+    if (by.kind !== "agent" || by.id !== r.role) {
+      return { refuse: `that step waits for the ${r.role}` };
+    }
+    // a repeat is answered as it was; a closed step keeps its verdict
+    if (r.done) return r.verdict === verdict ? { same: true }
+      : { refuse: `that step is closed: ${r.verdict}` };
     if (r.points.some((p) => p.kind === "blocking"
       && p.status !== "closed")) {
       return { refuse: "a blocking point is open" };

@@ -50,7 +50,8 @@ describe("link with a bare access token", () => {
       let bad = false;
       const r = await rig([tokens().h, at("GET", "/v2/user/info/", () =>
         bad ? fail(401, "access_token_invalid") : ok({ user: {
-          open_id: OPEN_ID, display_name: "D" } }))]);
+          open_id: OPEN_ID, display_name: "D",
+          username: "demobakery" } }))]);
       await signedIn(r);
       bad = true;
       expect(await r.connector.refresh(r.host.capabilities.link, CLIENT,

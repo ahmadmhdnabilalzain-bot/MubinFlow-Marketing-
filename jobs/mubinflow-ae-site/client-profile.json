@@ -1006,6 +1006,248 @@
     "ref": "the site order"
    },
    "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f87-my02yyo0",
+   "area": "difference",
+   "say": "One complete system built for insurance brokers, instead of a separate quotation system, CRM and ERP that are not linked",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "product": "Insurance Brokers"
+  },
+  {
+   "id": "f88-my02yyo0",
+   "area": "buyer",
+   "say": "A UAE company of any sector that would otherwise need a full marketing team",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f89-my02yyo0",
+   "area": "today",
+   "say": "A company's marketing needs a full team of its own",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f90-my02yyo0",
+   "area": "cost",
+   "say": "A full marketing team to build and keep",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f91-my02yyo0",
+   "area": "difference",
+   "say": "One marketing manager is enough, instead of a full marketing team in the company",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f92-my02yyo0",
+   "area": "difference",
+   "say": "A company of any sector uses it directly",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f93-my02yyo0",
+   "area": "not-yet",
+   "say": "Say the need for a team, never a promise about anyone's job",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f94-my02yyo0",
+   "area": "not-yet",
+   "say": "Never sell it by a demo: a company opens it and uses it",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f87-mxzs95s0",
+   "area": "business",
+   "say": "QuotesDone Technologies",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.name"
+  },
+  {
+   "id": "f88-mxzs95s0",
+   "area": "business",
+   "say": "https://quotesdone-technologies.ae/",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.url"
+  },
+  {
+   "id": "f89-mxzs95s0",
+   "area": "business",
+   "say": "Ahmad Alzain",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founder"
+  },
+  {
+   "id": "f90-mxzs95s0",
+   "area": "business",
+   "say": "أحمد الزين",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founder-ar"
+  },
+  {
+   "id": "f91-mxzs95s0",
+   "area": "business",
+   "say": "Founder, QuotesDone Technologies",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founder-title"
+  },
+  {
+   "id": "f92-mxzs95s0",
+   "area": "business",
+   "say": "2026-06-25",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founding-date"
+  },
+  {
+   "id": "f93-mxzs95s0",
+   "area": "business",
+   "say": "1633275",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.licence"
+  },
+  {
+   "id": "f94-mxzs95s0",
+   "area": "business",
+   "say": "Sole Establishment in Dubai, licensed by the Dubai Department of Economy and Tourism",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.form"
+  },
+  {
+   "id": "f95-mxzs95s0",
+   "area": "business",
+   "say": "Dubai",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.locality"
+  },
+  {
+   "id": "f96-mxzs95s0",
+   "area": "business",
+   "say": "https://quotesdone-technologies.ae/apple-touch-icon.png",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.logo"
+  },
+  {
+   "id": "f97-mxzs95s0",
+   "area": "business",
+   "say": "https://www.instagram.com/quotesdone.technologies https://www.linkedin.com/company/quotesdone/ https://www.tiktok.com/@quotesdone.technologies https://youtube.com/@quotesdone.technologies https://www.facebook.com/share/1Bm84ttJGy/",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.same-as"
+  },
+  {
+   "id": "f98-mxzs95s0",
+   "area": "business",
+   "say": "Ahmad Alzain founded QuotesDone Technologies and leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in the UAE and the wider Middle East in systems engineering, technical sales and procurement.",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "founder-background"
+  },
+  {
+   "id": "f99-mxzs95s0",
+   "area": "business",
+   "say": "MubinFlow is a software product that belongs to QuotesDone Technologies; it is not a separate company.",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.brand-of"
+  },
+  {
+   "id": "f108-mxzs95s0",
+   "area": "business",
+   "say": "https://quotesdone-technologies.ae/company/",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.founder-page"
   }
  ],
  "documents": [

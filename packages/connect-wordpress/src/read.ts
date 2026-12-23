@@ -84,18 +84,37 @@ Ans<object> {
   return r.ok ? marketingOk({ seo: seoOf(r.data) }) : r;
 }
 
+/** Every row of a list, page by page; past `MOST` pages it refuses
+ * rather than answer with a part. */
+const MOST = 100;
+async function every(ctx: Ctx, client: string, route: string,
+  query: Record<string, number>): Ans<{ rows: Json[] }> {
+  const rows: Json[] = [];
+  for (let page = 1; page <= MOST; page++) {
+    const r = await wp(ctx, client, { method: "GET", route,
+      query: { context: "edit", per_page: 100, page, ...query } });
+    if (!r.ok) return r;
+    if (!Array.isArray(r.data)) return marketingRefuse("platform-error",
+      "the site's answer was not a list");
+    rows.push(...r.data);
+    if (!(page < Number(r.headers["x-wp-totalpages"] ?? 1))) {
+      return marketingOk({ rows });
+    }
+  }
+  return marketingRefuse("platform-error", `the site's list is over ${MOST} `
+    + "pages long, so it was not read");
+}
+
 export async function menus(ctx: Ctx, client: string): Ans<object> {
-  const m = await wp(ctx, client, { method: "GET", route: "/wp/v2/menus",
-    query: { context: "edit", per_page: 50 } });
+  const m = await every(ctx, client, "/wp/v2/menus", {});
   if (!m.ok) return m;
   const out = [];
-  for (const x of Array.isArray(m.data) ? m.data.slice(0, 50) : []) {
-    const it = await wp(ctx, client, { method: "GET",
-      route: "/wp/v2/menu-items", query: { context: "edit",
-        per_page: 100, menus: Number(x.id) } });
+  for (const x of m.rows) {
+    const it = await every(ctx, client, "/wp/v2/menu-items",
+      { menus: Number(x.id) });
     if (!it.ok) return it;
     out.push({ id: Number(x.id), name: String(x.name ?? "").slice(0, 100),
-      items: (Array.isArray(it.data) ? it.data : []).map(menuItem) });
+      items: it.rows.map(menuItem) });
   }
   return marketingOk({ menus: out });
 }

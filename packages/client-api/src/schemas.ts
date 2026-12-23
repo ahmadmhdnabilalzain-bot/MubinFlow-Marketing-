@@ -172,7 +172,8 @@ export type Devices = z.infer<typeof Devices>;
  * this address itself. */
 function publicAddress(u: string): boolean {
   try {
-    const { hostname: h, username, password } = new URL(u);
+    const { hostname, username, password } = new URL(u);
+    const h = hostname.replace(/\.$/, "");
     return !username && !password && h.includes(".")
       && !h.startsWith("[") && !/^[\d.]+$/.test(h)
       && !/\.(local|localhost|internal|lan|home|arpa)\.?$/i.test(h);

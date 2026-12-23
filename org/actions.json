@@ -570,6 +570,174 @@
     ["@judge/standards-report.md"],
     ["@analyst/checklists/report-review.md"]
    ]
+  },
+  "campaign-ideas": {
+   "is": "ideas offered for a post or campaign",
+   "makes": ["text", "social"],
+   "why": "the first idea that comes is the one every rival posts",
+   "guides": [
+    ["@social/frameworks/campaign-idea.md"],
+    ["skills/creative-director/frameworks/single-minded-proposition.md",
+     "The chain", "Tests"],
+    ["skills/creative-director/frameworks/concept-routes.md",
+     "1. Build routes that are really different",
+     "3. See the clich\u00e9, not only the cultural one"],
+    ["skills/creative-director/frameworks/ownable-idea-and-hero-story.md",
+     "The ownable-idea test (all five must pass)"]
+   ],
+   "judgeGuides": [
+    ["skills/creative-director/frameworks/idea-evaluation.md",
+     "Three tests before beauty", "The four gates"]
+   ]
+  },
+  "idea-choice": {
+   "is": "choosing one idea among several, as the buyer",
+   "makes": ["text", "social"],
+   "why": "a choice with no test goes to the safest idea",
+   "guides": [
+    ["skills/creative-director/frameworks/idea-evaluation.md",
+     "Before the gates: the case for attention", "The four gates",
+     "Three tests before beauty"]
+   ],
+   "judgeGuides": [
+    ["skills/creative-director/frameworks/idea-evaluation.md",
+     "Before the gates: the case for attention", "The four gates",
+     "Three tests before beauty"]
+   ]
+  },
+  "buyer-reading": {
+   "is": "reading a finished piece or script as the buyer",
+   "makes": ["text", "social"],
+   "why": "only the buyer's eye finds what rings false",
+   "guides": [
+    ["skills/creative-director/frameworks/idea-evaluation.md",
+     "Before the gates: the case for attention", "Three tests before beauty"],
+    ["@taste/ai-tells.md"]
+   ],
+   "judgeGuides": [
+    ["skills/creative-director/frameworks/idea-evaluation.md",
+     "Before the gates: the case for attention", "Three tests before beauty"],
+    ["@taste/ai-tells.md"]
+   ]
+  },
+  "stranger-reading": {
+   "is": "reading a cover as a stranger in the feed",
+   "makes": ["text", "social"],
+   "why": "a cover that needs the caption is scrolled past",
+   "guides": [
+    ["@social/frameworks/hooks.md", "How", "Carousel order"],
+    ["skills/creative-director/frameworks/platform-native-creative.md",
+     "Principles"]
+   ],
+   "judgeGuides": [
+    ["@social/frameworks/hooks.md", "How", "Carousel order"],
+    ["skills/creative-director/frameworks/platform-native-creative.md",
+     "Principles"]
+   ]
+  },
+  "campaign-direction": {
+   "is": "the campaign directions a client chooses from",
+   "makes": ["text", "social"],
+   "why": "three wordings of one thought is no choice",
+   "guides": [
+    ["@mkt/playbooks/content-pillars-campaigns.md", "Steps", "Quality gate"],
+    ["@social/frameworks/campaign-idea.md"],
+    ["skills/creative-director/frameworks/concept-routes.md",
+     "1. Build routes that are really different",
+     "5. When a route does not suit the brand"]
+   ],
+   "judgeGuides": [
+    ["skills/creative-director/frameworks/idea-evaluation.md",
+     "The four gates", "Three tests before beauty"]
+   ]
+  },
+  "comment-reading": {
+   "is": "reading what a client's comment asks",
+   "makes": ["text", "social"],
+   "why": "a note read wrongly is mended in the wrong place",
+   "guides": [
+    ["@account/frameworks/feedback-translation.md"],
+    ["skills/creative-director/frameworks/handling-client-notes.md",
+     "Whose words, and what they may direct",
+     "Step 1: sort every note into one of five types",
+     "Step 2: ask the question that turns a solution into a problem"]
+   ],
+   "judgeGuides": [
+    ["@account/frameworks/feedback-translation.md", "Rules", "Failure modes"]
+   ]
+  },
+  "web-concept": {
+   "is": "a website concept: the idea of a whole page design",
+   "makes": ["text", "website"],
+   "why": "a concept that is one more template loses to a plain chat",
+   "guides": [
+    ["skills/website-guide/concept-lessons.md"],
+    ["skills/creative-director/frameworks/concept-routes.md"],
+    ["skills/creative-director/frameworks/web-hero-direction.md"]
+   ],
+   "judgeGuides": [
+    ["skills/website-guide/concept-lessons.md"],
+    ["skills/creative-director/frameworks/web-hero-direction.md"]
+   ]
+  },
+  "design-system": {
+   "is": "a site's design system: tokens, colour, components",
+   "makes": ["text", "website"],
+   "why": "a look with no tokens drifts from page to page",
+   "guides": [
+    ["@web/frameworks/design-system-and-tokens.md"],
+    ["@web/frameworks/colour-tokens-oklch.md"]
+   ],
+   "judgeGuides": [
+    [
+     "@web/frameworks/design-system-and-tokens.md",
+     "What a senior owns, decides and refuses",
+     "Component rules"]
+   ]
+  },
+  "legal-page": {
+   "is": "the words of a privacy, terms or consent page",
+   "makes": ["text", "website"],
+   "why": "a promise or a data line written by habit binds the client",
+   "guides": [
+    ["skills/compliance/promises-and-own-terms.md"],
+    [
+     "skills/compliance/cookies-and-tracking.md",
+     "1. What the UAE law actually says",
+     "2. Which standard to build to"],
+    [
+     "skills/compliance/data-protection.md",
+     "1. The three regimes and which one binds a client"]
+   ],
+   "judgeGuides": [
+    ["skills/compliance/promises-and-own-terms.md"]
+   ]
+  },
+  "tracking-plan": {
+   "is": "what a website measures, and with what consent",
+   "makes": ["text", "website"],
+   "why": "tags set without a plan count the wrong things",
+   "guides": [
+    ["@web/playbooks/tracking-implementation.md"],
+    ["skills/measurement/playbooks/gtm-ga4-build.md"]
+   ],
+   "judgeGuides": [
+    ["@web/playbooks/tracking-implementation.md"]
+   ]
+  },
+  "web-arabic": {
+   "is": "the Arabic of a website: register, terms, line setting",
+   "makes": ["text", "website"],
+   "why": "Arabic translated line by line reads as translated",
+   "guides": [
+    ["@arabic/playbooks/review-website-arabic.md"],
+    ["@arabic/frameworks/arabic-web-typography.md"],
+    ["@arabic/frameworks/web-ui-and-insurance-terms.md"]
+   ],
+   "judgeGuides": [
+    ["@arabic/playbooks/review-website-arabic.md"],
+    ["@arabic/frameworks/arabic-web-typography.md"]
+   ]
   }
  },
  "families": {
@@ -601,14 +769,25 @@
    "client-question",
    "report",
    "strategy",
-   "arabic-wording"
+   "arabic-wording",
+   "campaign-ideas",
+   "idea-choice",
+   "buyer-reading",
+   "stranger-reading",
+   "campaign-direction",
+   "comment-reading",
+   "web-concept",
+   "legal-page",
+   "web-arabic"
   ],
   "page": [
    "page-layout",
    "colour-type",
    "diagram-icon",
    "app-screen",
-   "logo-mark"
+   "logo-mark",
+   "design-system",
+   "tracking-plan"
   ],
   "search": [
    "keyword-research",

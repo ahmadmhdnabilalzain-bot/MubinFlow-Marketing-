@@ -63,12 +63,14 @@ export const FEEDBACK_ELEMENTS: KitSpec[] = [
     summary: "A question box in a pill, with chips and an announced reply.",
     props: ["label*|string|names the box", "placeholder*|string|the hint",
       "send*|string|the send button, named", "chips*|list|ready questions",
-      "reply*|string|the line shown once sent"],
+      "reply*|string|the line shown once sent",
+      "onSend|(question) => answer|send it; true or ok means sent"],
     tune: ["chips", "reply"], keyboard: ["Enter sends", "Tab reaches chips"],
     motion: "the reply rises in; still when reduced",
     sample: (l) => wrap(<ElAssistant label={w(l).ask!}
       placeholder={w(l).placeholder!} send={w(l).send!}
-      chips={[w(l).c1!, w(l).c2!]} reply={w(l).reply!} />) },
+      chips={[w(l).c1!, w(l).c2!]} reply={w(l).reply!}
+      onSend={() => true} />) },
   { id: "skeleton-lines", name: "Skeleton lines", family: "skeletons",
     mood: ["quiet", "calm"],
     summary: "Soft lines where text will be, with a slow sweep.",

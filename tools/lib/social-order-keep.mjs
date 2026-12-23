@@ -9,6 +9,7 @@ import { strayArabic } from './social-languages.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
 import { formOfWritten } from './social-order-form.mjs';
 import { refusedOf } from './social-order-kept.mjs';
+import { kindsOf, withPiece } from './action-steps.mjs';
 
 export function keepingDoors(k) {
   const {
@@ -81,10 +82,11 @@ export function keepingDoors(k) {
     const input = { brief: b, ...set, ...more, passed };
     const make = async () => {
       let idea;
-      const line = await ideas({ ...input, onChoice: (x) => {
-        idea = { line: x.idea?.line, difference: x.idea?.difference };
-        filed(c, o, x);
-      }, door: (step, role, fn) => door(step, role, c, o, fn) });
+      const line = await withPiece(kindsOf(more.kind ?? ''),
+        () => ideas({ ...input, onChoice: (x) => {
+          idea = { line: x.idea?.line, difference: x.idea?.difference };
+          filed(c, o, x);
+        }, door: (step, role, fn) => door(step, role, c, o, fn) }));
       return { line, idea };
     };
     // words asked anew are never the filed ones

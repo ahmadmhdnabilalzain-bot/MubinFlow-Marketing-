@@ -23,7 +23,9 @@ import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
-import { fillGaps, gapDir, isFilling, keepResults } from "./action-gaps.mjs";
+import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
+  from "./action-gaps.mjs";
+import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
@@ -321,6 +323,13 @@ export function capRefusal(ctx, provider, nextUsd = 0) {
   return capReason(c, f.dir, provider, nextUsd);
 }
 
+// a reported cost in micro dollars; one not reported stays unknown,
+// never USD 0: the line says "unknown" and the estimate is held
+const microsOf = (cost) => Number.isFinite(cost)
+  ? Math.round(cost * 1e6) : null;
+const reported = (cost) => ({ micros: microsOf(cost),
+  ...Number.isFinite(cost) ? { basis: "reported" } : {} });
+
 function toLine(c, r, e, o) {
   return {
     at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
@@ -342,17 +351,26 @@ function toLine(c, r, e, o) {
  * carries, or a refusal that is logged and thrown. */
 function doorOf(c, dir) {
   const a = actionContext();
+  const declared = [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])];
+  const order = c.order ?? readOrderId(dir) ?? undefined;
+  // a call that names no action is given its step's (4zt)
+  const { actions, step: byStep } = isFilling() ? { actions: declared }
+    : actionsFor(declared, { step: c.step, askStep: c.askStep,
+      role: c.role, order, stepKind: c.stepKind });
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
-      query: c.query, stepKind: c.stepKind, gate: c.gate,
-      order: c.order ?? readOrderId(dir) ?? undefined,
+      query: c.query, gate: c.gate, order, byStep,
+      stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
       preBrief: c.preBrief, kind: c.kind ?? a.kind,
       actionText: c.actionText ?? c.query,
       renderModel: c.renderModel ?? a.model, filling: isFilling(),
-      actions: [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])] });
+      actions });
     if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
       + "no pool record");
+    // the receipt of a piece reads this off the line (social-receipt)
+    if (a.pieceId && k.pool.guides) k.pool.guides = { ...k.pool.guides,
+      piece: a.pieceId };
     return k;
   } catch (err) {
     if (err instanceof DoorRefusal) {
@@ -370,9 +388,18 @@ function doorOf(c, dir) {
  * kept for the audit step. */
 async function withGapsFilled(k, c) {
   if (!k.gaps?.length || isFilling()) return k;
-  const got = await fillGaps(k.gaps, { task: c.actionText ?? c.query ?? "",
-    dir: gapDir(process.env, c.root), ask: seatAsk });
-  k.pool.guides = { ...k.pool.guides, gaps: got.record };
+  const dir = gapDir(process.env, c.root);
+  // a step in no row has its guides already: recorded, never researched
+  const unlisted = k.gaps.filter((g) => g.undeclared).map((g) => ({
+    action: g.action, why: g.why, used: "nearest" }));
+  for (const g of unlisted) {
+    keepGap(dir, { action: g.action, missing: g.why, used: g.used });
+  }
+  const lacking = k.gaps.filter((g) => !g.undeclared);
+  const got = lacking.length ? await fillGaps(lacking, {
+    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk })
+    : { block: "", record: [] };
+  k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
   return { ...k, guides: [k.guides, got.block].filter(Boolean)
     .join("\n\n") };
 }
@@ -399,8 +426,8 @@ async function judged(dir, c, r, e, k, a, callId, order) {
   const faults = reviewFaults(c, await answerFaults(c, text,
     (t) => checkOutput(k, t)));
   if (faults.length === 0) return;
-  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
-    units: a.units, requestId: a.requestId, basis: "reported", order,
+  append(dir, toLine(c, r, e, { ...reported(a.costUsd),
+    units: a.units, requestId: a.requestId, order,
     callId, outcome: "breach", status: 200, door: { ...recordOf(k),
       breach: faults } }));
   throw new RuleBreach(k.agent, faults, text);
@@ -517,7 +544,7 @@ export async function gatedFetch(url, init = {}) {
   const href = String(url instanceof Request ? url.url : url);
   const method = init.method ?? (url instanceof Request ? url.method
     : "GET");
-  const r = readRequest(href, method, bodyOf(init));
+  const r = readRequest(href, method, bodyOf(init), init.meter);
   if (!r) return fetch(url, init);
   const held = heldReason(r);
   if (held) fail(held);
@@ -600,7 +627,8 @@ export async function gatedFetch(url, init = {}) {
     buf = cut.buf;
     if (cut.followed && door?.pool) door.pool = { ...door.pool,
       guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
-    await judged(dir, c, r, e, k, { ...a, costUsd: (a.micros ?? 0) / 1e6,
+    const costUsd = a.micros == null ? null : a.micros / 1e6;
+    await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
   }
   append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
@@ -612,7 +640,8 @@ export async function gatedFetch(url, init = {}) {
 /** The same gateway for the Http seam of packages/media-gen. */
 export async function gatedHttp(r) {
   const res = await gatedFetch(r.url, { method: r.method,
-    headers: r.headers, ...(r.bytes ? { body: r.bytes }
+    headers: r.headers, ...(r.meter ? { meter: r.meter } : {}),
+    ...(r.bytes ? { body: r.bytes }
       : r.body === undefined ? {} : { body: r.body }) });
   const headers = {};
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
@@ -628,7 +657,8 @@ async function asked(run, k) {
   if (typeof at?.text !== "string" || !at.text.includes("<guides>")
     || takeFollowed(at.text).text !== "") return a;
   const b = await run(k);
-  return { ...b, costUsd: (a.costUsd ?? 0) + (b.costUsd ?? 0) };
+  const both = [a.costUsd, b.costUsd].every(Number.isFinite);
+  return { ...b, costUsd: both ? a.costUsd + b.costUsd : null };
 }
 
 /** A paid call that is not an HTTP request of ours (the Claude command
@@ -643,7 +673,7 @@ async function asked(run, k) {
 export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
-    stepKind: spec.stepKind, answers: spec.answers,
+    stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
@@ -680,8 +710,8 @@ export async function gatedCommand(spec, run) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
   await judged(dir, c, r, e, k, a, callId, order);
-  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
-    units: a.units, requestId: a.requestId, basis: "reported", order,
+  append(dir, toLine(c, r, e, { ...reported(a.costUsd),
+    units: a.units, requestId: a.requestId, order,
     callId, outcome: "ok", status: 200, door }));
   // the call's id goes back to the caller: a render names it as its plan
   return a && typeof a === "object" && !Array.isArray(a)

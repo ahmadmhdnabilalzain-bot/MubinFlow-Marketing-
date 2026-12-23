@@ -3,7 +3,7 @@
 // database; the limits are told to the client. Staging is a draft copy
 // under its own slug (not public, not indexed), so the live page is
 // never touched; live is `publish`.
-import type { Backup, HostAdapter, Probe, SiteFile, Target }
+import type { Backup, HostAdapter, Made, Probe, SiteFile, Target }
   from "../adapter";
 import { HostError, PartialDeploy } from "../adapter";
 import { arr, b64, call, callJson, enc, obj, str } from "../api";
@@ -48,17 +48,26 @@ export function wordpressAdapter(o: WpOptions): HostAdapter {
       if (got.length < 100) return rows;
     }
   };
-  const write = async (f: SiteFile, target: Target) => {
+  /** Writes one page and notes what it did, by the page's id. */
+  const write = async (f: SiteFile, target: Target, made: Made[]) => {
     const slug = slugOf(f.path, target);
     const have = await bySlug(slug);
-    const body = { slug, title: f.path.replace(/\.html$/, ""),
-      status: target === "live" ? "publish" : "draft",
-      content: new TextDecoder().decode(f.bytes) };
-    const r = have
-      ? await put(`pages/${String(have["id"])}`, "PUT", body)
-      : await put("pages", "POST", body);
+    const content = new TextDecoder().decode(f.bytes);
+    const status = target === "live" ? "publish" : "draft";
+    // a page already there keeps its own title and address
+    if (have) {
+      const id = String(have["id"]);
+      const raw = obj(have["content"])["raw"];
+      made.push({ path: f.path, id, was: typeof raw !== "string" ? "kept"
+        : { bytes: enc(raw), status: str(have["status"]) || "publish" } });
+      const r = await put(`pages/${id}`, "PUT", { content, status });
+      return str(r["link"]);
+    }
+    const r = await put("pages", "POST", { slug, content, status,
+      title: f.path.replace(/\.html$/, "") });
     if (typeof r["id"] !== "number") throw new HostError("bad-answer",
       "WordPress did not return a page id");
+    made.push({ path: f.path, id: String(r["id"]), was: null });
     return str(r["link"]);
   };
   return {
@@ -88,12 +97,13 @@ export function wordpressAdapter(o: WpOptions): HostAdapter {
     },
     async deploy(files, target) {
       const created: string[] = [];
+      const done: Made[] = [];
       let last = "";
       const made = () => ({ id: `${target}-${created.length}`, target,
-        created, url: last });
+        created, made: done, url: last });
       for (const f of files) {
         created.push(f.path);
-        try { last = await write(f, target); } catch (e) {
+        try { last = await write(f, target, done); } catch (e) {
           throw new PartialDeploy(e instanceof HostError ? e.code
             : "host-error", e instanceof Error ? e.message : "fault",
           made());
@@ -102,17 +112,13 @@ export function wordpressAdapter(o: WpOptions): HostAdapter {
       return made();
     },
     async rollback(r) {
-      const had = new Map(r.backup.files.map((f) => [f.path, f.bytes]));
-      const { target } = r.deployed;
-      for (const p of r.deployed.created) {
-        const have = await bySlug(slugOf(p, target));
-        if (!have) continue;
-        const old = target === "live" ? had.get(p) : undefined;
-        if (old) await put(`pages/${String(have["id"])}`, "PUT",
-          { content: new TextDecoder().decode(old),
-            status: r.backup.statuses?.[p] || "publish" });
-        else await call(o.http, { method: "DELETE",
-          url: api(`pages/${String(have["id"])}?force=true`), headers });
+      // last first: two files may have landed on one page
+      for (const m of [...r.deployed.made ?? []].reverse()) {
+        if (m.was === null) await call(o.http, { method: "DELETE",
+          url: api(`pages/${m.id}?force=true`), headers });
+        else if (m.was !== "kept") await put(`pages/${m.id}`, "PUT",
+          { content: new TextDecoder().decode(m.was.bytes),
+            status: m.was.status });
       }
     },
   };

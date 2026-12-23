@@ -119,8 +119,8 @@ describe.skipIf(!chrome)("keyboard walk on fixtures", () => {
     const t = fails(r.checks, "focus-trap");
     expect(t).toHaveLength(1);
     expect(t[0]?.element).toContain("button#b2");
-    expect(fails(r.checks, "reachable").length
-      + fails(r.checks, "focus-trap").length).toBeGreaterThan(0);
+    // a loop that skips controls says so on the trap itself
+    expect(t[0]?.note).toMatch(/never reached|does not move on/);
   });
   it("fails the task when a control cannot be reached", async () => {
     const r = await run("/good.html", [{ activate: "No such button" }]);

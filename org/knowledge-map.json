@@ -2894,6 +2894,22 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5aa:",
+   "services": [
+    "lead"
+   ],
+   "why": "a process entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5ab:",
+   "services": [
+    "lead"
+   ],
+   "why": "a process entry, not a rule: for the lead (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3452,6 +3468,10 @@
    "why": "which guides each document opens: code data"
   },
   {
+   "match": "org/action-steps.json",
+   "why": "which actions each step takes: code data"
+  },
+  {
    "match": "org/action-sites.json",
    "why": "which call sites declare which actions"
   },
@@ -3717,6 +3737,14 @@
   },
   {
    "match": "org/effects-verdicts.json",
+   "why": "a verdict, baseline or gap list that may only shrink"
+  },
+  {
+   "match": "org/library-parity.json",
+   "why": "a verdict, baseline or gap list that may only shrink"
+  },
+  {
+   "match": "org/app-visuals.json",
    "why": "a verdict, baseline or gap list that may only shrink"
   },
   {

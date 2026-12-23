@@ -5,7 +5,7 @@ Model: gemini-4-hydrogen; status completed; id None
 Usage: 4161 in, 1185 out, 1201 thought tokens
 
 - summary: A 27-second vertical split-screen music video promo for the rap
-  track 'SOLOLO' by Ali Ssamid, featuring a central widescreen video framed by
+  track 'SOLOLO' by [Singer], featuring a central widescreen video framed by
   static top and bottom title banners.
 - format_and_length: 9:16 vertical split-screen (16:9 active video in center),
   27 seconds (00:00-00:27).
@@ -41,8 +41,8 @@ Usage: 4161 in, 1185 out, 1201 thought tokens
 - effects: Speed ramps (00:12-00:13, 00:22), selective red color tint (00:01),
   intentional defocus (00:17-00:18).
 - motion_graphics_and_onscreen_type: Static top and bottom overlays in bold
-  sans-serif Latin type: 'DIRECTED BY ZOUHAIR BENGHANO' (top), 'SOLOLO', 'ALI
-  SSAMID', 'DESIGNER TAREK REZZOUG' (bottom over lightning graphic).
+  sans-serif Latin type: 'DIRECTED BY [Filmmaker]' (top), 'SOLOLO', '[Singer]
+  ', 'DESIGNER [Designer]' (bottom over lightning graphic).
 - captions_on_screen: None.
 - music: Mid-tempo Moroccan trap/rap beat with heavy 808 bass, crisp hi-hats,
   and atmospheric synth; cuts land on beat drops and snare hits.

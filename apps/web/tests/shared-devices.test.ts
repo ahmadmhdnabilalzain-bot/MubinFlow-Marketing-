@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgliteRunner, type SqlRunner } from "@payroll/marketing-host-pg";
 import { devicesOf, endDevice, issue, refresh, revokeRefresh, seatOfAccess }
@@ -13,6 +13,9 @@ import { jobWorld } from "./job-world";
 let db: SqlRunner;
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
+// the person of these devices is one the directory knows
+vi.mock("../src/server/sign-in-core", () => ({ personOf: async () =>
+  ({ client: w.owner.client, signer: w.owner.signer }) }));
 beforeAll(async () => {
   w = await jobWorld();
   db = pgliteRunner(await PGlite.create() as never);
@@ -29,7 +32,7 @@ const login = async () => {
     signer: w.owner.signer, client: w.owner.client });
   if (!s.ok) throw new Error("no session");
   return issue({ signer: w.owner.signer, client: w.owner.client,
-    session: s.session, device: "phone" });
+    email: "owner@kestrel.example", session: s.session, device: "phone" });
 };
 
 const kinds: [string, () => SharedKv][] = [

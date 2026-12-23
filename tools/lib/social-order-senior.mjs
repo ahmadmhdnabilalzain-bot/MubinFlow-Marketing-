@@ -2,6 +2,8 @@
 // to what it returns, by the approval matrix.
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
+import { receiptFaults } from './social-receipt.mjs';
+import { jobDir } from './social-pictures.mjs';
 import {
   filesOf, isFilm, motionReasons, sameMotion, seatFacts
 } from './social-film.mjs';
@@ -100,6 +102,11 @@ export function seniorSeam(k) {
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework });
+      // a piece whose calls opened no guide is not shown (4zt): it goes
+      // back to be made again through the flow
+      const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
+        keepIn: dir(c, o), piece: p.id });
+      if (bare.length) return { ok: false, reasons: bare };
       return r.status === 'signed-off' ? { ok: true, piece: { ...now,
         caption: cur.caption, ...(cur.left ? { left: cur.left } : {}),
           files: film ? filesOf(p.id, film)

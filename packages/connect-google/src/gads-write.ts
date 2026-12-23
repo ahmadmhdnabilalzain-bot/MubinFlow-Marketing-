@@ -14,13 +14,16 @@
 // and no budget is ever updated), update or remove anything (create
 // operations only), or send a second request for one key. The only
 // address it can call is the mutate address (adsNotWrite below).
-import { marketingOk } from "@payroll/marketing/marketing";
+import {
+  marketingOk, type MarketingStoreOps,
+} from "@payroll/marketing/marketing";
 import { refuse, scrub, words } from "./answer";
 import { bound } from "./call";
 import { hdrs, type AdsOptions, type Reply } from "./gads-auth";
 import { buildPlan, type Change, type DryRun } from "./gads-build";
 import { ADS_HOST, ADS_SCOPE, ADS_VERSIONS_OK } from "./gads-limits";
 import type { Plan } from "./gads-plan";
+import { writtenKeys, type WrittenKeys } from "./gads-once";
 import { makeGate } from "./gsc-gate";
 import { TOKEN_ADDRESS } from "./gsc-limits";
 import { MAX_BYTES, makeFetchHttp, withTimeout, type Http } from
@@ -30,6 +33,8 @@ export type Op = Record<string, any>;
 /** The caller's ceiling; the writer never goes past it. */
 export type WriteLimit = { dailyBudget: number; currency: string };
 export type WriteOptions = AdsOptions & {
+  /** Where what each key has done is kept, and for which client. */
+  store: MarketingStoreOps; client: string;
   /** A test seam: the plan's builder; the final check still runs. */
   build?: (p: Plan) => DryRun;
 };
@@ -83,6 +88,9 @@ export function mutateWhy(ops: Op[], limit: WriteLimit): string[] {
 function createWhy(kind: string, c: Op, limit: WriteLimit): string[] {
   if (kind === "campaignOperation" && c.status !== "PAUSED") return [
     "a campaign must be created PAUSED; none is started"];
+  if (kind === "campaignOperation" && c.geoTargetTypeSetting
+    ?.positiveGeoTargetType !== "PRESENCE") return [
+    "a campaign targets presence only, never interest in a place"];
   if (kind === "adGroupAdOperation" && c.status !== "PAUSED") return [
     "an ad must be created PAUSED; none is started"];
   if (kind === "campaignBudgetOperation") {
@@ -149,7 +157,6 @@ Promise<{ ok: true; token: string } | ReturnType<typeof refuse>> {
   return { ok: true, token: j.access_token };
 }
 
-type Kept = Map<string, Written | "unknown">;
 type Post = (customer: string, body: object) => Promise<Reply>;
 
 /** The writer; one request is made once and never repeated. */
@@ -158,7 +165,7 @@ export function createAdsWriter(o: WriteOptions) {
     MAX_BYTES)), bound(o.timeoutMs, 30000));
   const gate = makeGate(o.now);
   const known = new Set<string>();
-  const kept: Kept = new Map();
+  const kept = writtenKeys(o.store, o.client, o.now);
   const clean = (s: string) => [...known].reduce(
     (t, v) => scrub(t, v), s);
   const post: Post = async (customer, body) => {
@@ -209,13 +216,8 @@ async function send(http: Http, url: string,
     : res.status === 400 ? "invalid-input" : "provider-error", said);
 }
 
-async function create(o: WriteOptions, post: Post, kept: Kept,
+async function create(o: WriteOptions, post: Post, kept: WrittenKeys,
   plan: Plan, limit: WriteLimit, key: string, validateOnly: boolean) {
-  const seen = kept.get(key);
-  if (seen === "unknown") return refuse("provider-error", "outcome "
-    + "unknown: the earlier request with this key got no clear answer; "
-    + "check the account before trying again");
-  if (seen) return marketingOk({ written: seen, repeat: true });
   const dry = (o.build ?? buildPlan)(plan);
   const ops = toOps(plan.customer, dry.changes);
   const why = [...dry.problems, ...(plan.currency === limit.currency ? []
@@ -225,15 +227,27 @@ async function create(o: WriteOptions, post: Post, kept: Kept,
   ...(dry.ready ? mutateWhy(ops, limit) : [])];
   if (why.length > 0) return refuse("invalid-input",
     `nothing was sent: ${why.join("; ")}`);
-  if (!validateOnly) kept.set(key, "unknown");
-  const r = await post(plan.customer, { mutateOperations: ops,
-    ...(validateOnly ? { validateOnly: true } : {}) });
+  const body = { mutateOperations: ops,
+    ...(validateOnly ? { validateOnly: true } : {}) };
+  if (validateOnly) {
+    const r = await post(plan.customer, body);
+    return r.ok ? marketingOk({ written: written(r.json, true),
+      repeat: false }) : r;
+  }
+  const taken = await kept.take(key, { plan, limit });
+  if (!taken.ok) return taken;
+  if (taken.written) return marketingOk({ written: taken.written,
+    repeat: true });
+  await taken.sending();
+  const r = await post(plan.customer, body);
   if (!r.ok) {
-    if (!validateOnly && r.code !== "provider-error") kept.delete(key);
+    // Anything but an unclear answer left the account untouched.
+    if (r.code !== "provider-error") await taken.release();
+    else await taken.unclear();
     return r;
   }
-  const w = written(r.json, validateOnly);
-  if (!validateOnly) kept.set(key, w);
+  const w = written(r.json, false);
+  await taken.done(w);
   return marketingOk({ written: w, repeat: false });
 }
 

@@ -125,7 +125,9 @@ describe("wordpress", () => {
     const { http, seen } = scripted(
       on("GET", "pages?slug=mf-staging-home", reply(200, [])),
       on("POST", "/pages", reply(201, { id: 9, link: "https://x/s" })),
-      on("GET", "pages?slug=home", reply(200, [{ id: 7 }])),
+      // as WordPress answers with context=edit: the page's own words
+      on("GET", "pages?slug=home", reply(200,
+        [{ id: 7, status: "publish", content: { raw: "<p>old</p>" } }])),
       on("PUT", "pages/7", reply(200, { id: 7, link: "https://x/home" })));
     const r = await withHost(opts(http), hostRef("wordpress"), async (a) => {
       const s = await a.deploy([file("home.html", "<p>new</p>")], "staging");
@@ -239,11 +241,16 @@ describe("cpanel", () => {
       expect(String(seen.at(-1)?.body)).toContain("content=new");
       expect(seen.every((x) => !x.url.includes(KEY))).toBe(true);
     });
-  it("refuses a binary file with a second route", async () => {
-    const { http } = scripted();
+  // round trip over real HTTP: cpanel-binary.test.ts
+  it("sends a binary file as an upload, not as text", async () => {
+    const { http, seen } = scripted(on("GET", "Fileman/list_files",
+      reply(200, { status: 1, data: [] })),
+    on("POST", "Fileman/upload_files",
+      reply(200, { status: 1, data: { succeeded: 1, failed: 0 } })));
     const r = await withHost(opts(http), hostRef("cpanel"), (a) =>
       a.deploy([{ path: "a.png", bytes: new Uint8Array([0xff, 0xfe, 0x00]) }],
         "live"));
-    expect(r).toMatchObject({ ok: false, next: "second-route" });
+    ok(r);
+    expect(seen.at(-1)?.body).toBeInstanceOf(FormData);
   });
 });

@@ -327,6 +327,11 @@
    "why": "measures frame change in code; no model call"
   },
   {
+   "path": "tools/lib/people-size.mjs",
+   "status": "not-claude",
+   "why": "scales one still picture up; no film and no model call"
+  },
+  {
    "path": "tools/lib/reframe.mjs",
    "status": "not-claude",
    "why": "makes a test frame; no model call"

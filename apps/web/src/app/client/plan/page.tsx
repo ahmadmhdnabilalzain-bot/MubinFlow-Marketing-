@@ -8,6 +8,7 @@ import { offeredTiers, moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aedFils, day } from "../../../lib/format";
+import { uaeDayAt } from "../../../lib/uae-day";
 import { paymentsOn } from "../../../server/flags";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -23,7 +24,7 @@ export default async function Plan() {
     offeredTiers(seat, seat.client), moneyOf(seat, seat.client)]);
   if (!tiers.ok) return <Refusal code={tiers.code} message={tiers.message} />;
   if (!money.ok) return <Refusal code={money.code} message={money.message} />;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = uaeDayAt();
   const mine = money.value.orders.filter((o) => o.tier !== "study");
   const order = mine.find((o) => today >= o.period.start
     && today <= o.period.end) ?? mine[0];

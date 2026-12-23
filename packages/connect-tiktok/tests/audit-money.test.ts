@@ -1,7 +1,7 @@
 // A daily budget is spent by calendar day, and spend that was not read
 // is said.
 import { describe, expect, it } from "vitest";
-import { ALL, at, CLIENT, json, rig, signedIn, tokens, user }
+import { at, CLIENT, json, rig, adsSignedIn, signedIn, tokens, user }
   from "./kit";
 
 const AUD = "7d0a0000-0000-4000-8000-000000000001";
@@ -11,6 +11,7 @@ describe("a daily budget over a schedule", () => {
   it("counts every Dubai day the schedule touches", async () => {
     const r = await rig([tokens().h, user()]);
     await signedIn(r);
+    await adsSignedIn(r);
     await r.host.ports.store.create(CLIENT, "audience-spec", { id: AUD,
       client: CLIENT, platform: "tiktok", name: "UAE",
       source: "targeting", targeting: { locations: ["AE"],
@@ -40,12 +41,13 @@ describe("a daily budget over a schedule", () => {
 
 describe("a report longer than the pages read", () => {
   it("says that later rows were not read", async () => {
-    const r = await rig([tokens({ scope: [...ALL, "4"] }).h, user(),
+    const r = await rig([tokens().h, user(),
       at("GET", "/open_api/v2.0/report/integrated/get/", () => json(200,
         { code: 0, message: "OK", data: { list: [],
           page_info: { total_page: 3 } } }))],
     { extra: () => ({ maxPages: 2 }) });
     await signedIn(r);
+    await adsSignedIn(r, "123456");
     const a: any = await r.connector.readSpend(CLIENT, {
       platform: "tiktok", advertiserId: "123456", from: "2026-12-01",
       to: "2026-12-02" } as never);

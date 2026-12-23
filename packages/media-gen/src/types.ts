@@ -37,11 +37,15 @@ export type EstimateEnv = {
 
 /** One HTTP call, as the adapters make it. The seam is a function so
  * that a test scripts the provider and a live run uses `fetch`. */
+export type Meter = { seconds: number; languages?: number;
+  model?: string };
 export type HttpRequest = {
   method: "GET" | "POST" | "PUT"; url: string;
   headers: Record<string, string>; body?: string;
   /** Raw bytes, for an upload; sent instead of `body`. */
   bytes?: Uint8Array;
+  /** What the usage log cannot read from the request; never sent. */
+  meter?: Meter;
 };
 /** What came back: status, lower-case headers and the raw bytes. */
 export type HttpResponse = {
@@ -174,7 +178,13 @@ export type Failure = {
   /** The call went out and no answer came, so whether money was
    * taken is not known. */
   chargeUnknown?: boolean;
+  /** The provider's job of an accepted call, to be looked up again. */
+  job?: PaidJob;
 };
+
+/** An accepted queue job: its id and the addresses of each step. */
+export type PaidJob = { id: string; status: string; result: string;
+  cancel: string };
 
 /** The request sheet's parts an adapter uses. */
 export type { Sheet } from "./sheet";

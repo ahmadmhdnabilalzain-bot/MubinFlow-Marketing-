@@ -138,6 +138,13 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
   return Promise.all(out.results.flatMap((x) => {
     const a = list.find((y) => y.id === x.action) as MarketingAction;
     const ans = x.answer;
+    // held by something that no longer asks anyone: the operator's
+    if (ans.ok && a.state === "held" && a.allowedBy.by !== "person") {
+      return [marketingActionEntry(r, a, { person: "operator",
+        canAct: seat.kind === "operator", why: { code: "held",
+          message: "Held: release it or leave it.",
+          flags: g.facts.items.get(a.id)!.flags } })];
+    }
     if (ans.ok || !("persons" in ans) || !ans.persons) return [];
     const item = g.facts.items.get(a.id)!;
     return stillWaiting(a, item, g.facts, releases, ans.persons)
@@ -149,6 +156,25 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
         await marketingAttentionShown(r, client, a.item) } : {}),
       silence: marketingSilenceNote(a, { ...sil,
         persons: ans.persons ?? [] }) }));
+  }));
+}
+
+/** How long a send that did not go stays in the queue. */
+const SHOWN_MS = 7 * 86_400_000;
+
+/** Released sends that could not go, with why: nothing to press. */
+async function unsentEntries(r: Reads, client: string,
+  clock: Pick<MarketingClock, "now">): Promise<MarketingQueueEntry[]> {
+  const now = await clock.now();
+  const l = await r.list(client, "action", (a) => a.payload.type === "send"
+    && a.state === "failed");
+  if (!now.ok || !l.ok) return [];
+  return Promise.all(l.records.flatMap(({ record: a }) => {
+    const d = a.answerData as { at?: string; reason?: string } | undefined;
+    if (!d?.at || !d.reason
+      || Date.parse(now.instant) - Date.parse(d.at) > SHOWN_MS) return [];
+    return [marketingActionEntry(r, a, { person: "client", canAct: false,
+      why: { code: "not-sent", message: d.reason, flags: [] } })];
   }));
 }
 
@@ -168,6 +194,7 @@ export async function marketingClientQueue(
   try {
     const all = (await Promise.all([documentEntries(r, client, today, seat),
       actionEntries(r, client, seat, clock), taskEntries(r, client, seat),
+      unsentEntries(r, client, clock),
     ])).flat();
     all.sort((a, b) => (a.until ?? "~").localeCompare(b.until ?? "~")
       || a.id.localeCompare(b.id));

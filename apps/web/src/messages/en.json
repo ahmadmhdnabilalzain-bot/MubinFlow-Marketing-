@@ -389,7 +389,7 @@
       "silenceTitle": "When does silence count as approval?",
       "silenceHours": "After {n, plural, one {# hour} other {# hours}}",
       "silenceNever": "Never: I approve each piece",
-      "silenceNote": "24 hours if you change nothing.",
+      "silenceNote": "48 hours if you change nothing.",
       "connected": "Connected",
       "linkedBadge": "linked"
     },
@@ -404,6 +404,11 @@
       "read": "Read it",
       "open": "Open the preview",
       "otherTitle": "An approval waits for you",
+      "sendEmail": "An email to your customers",
+      "sendWhatsapp": "A WhatsApp message to your customers",
+      "sendPeople": "Named to receive it: {n}",
+      "sendFailed": "This was not sent: {why}",
+      "sendNo": "Do not send",
       "nothingLead": "Anything that needs your word shows here first."
     },
     "ask": {
@@ -668,6 +673,7 @@
       "adsEnd": "End it any time.",
       "agree": "I agree: go to {p}",
       "needAddress": "First give this account's address in the step, and save.",
+      "needName": "That address names no account. Save your page's address.",
       "notAvailable": "This connection is not on yet. We will say when it is.",
       "linked": "Connected",
       "lapses": "Needs renewing by {on}",

@@ -11,13 +11,38 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); }
   catch { return {}; } };
 
+const MAX_WORDS = 12;
+const TRAILING = /^(and|or|for|with|in|of|the|a|an|to|at|on|&|و|في|من)$/i;
+
+/** The words of the client's kind of service, as a search would carry
+ * them: the client's own, a long description cut by rule to its first
+ * clause, or to 12 words that do not end on a joining word. Never the
+ * sector's id; with no words there is nothing to search. */
+export function serviceWords(order) {
+  const long = String(order?.sectorWords ?? '').trim();
+  const fits = (t) => t.split(/\s+/).length <= MAX_WORDS;
+  if (fits(long)) return long;
+  const clause = long.split(/[.;:,،؛(\n]|\s[-–—]\s/)[0].trim();
+  if (clause.split(/\s+/).length >= 3 && fits(clause)) return clause;
+  const words = long.split(/\s+/).slice(0, MAX_WORDS);
+  while (words.length > 1 && TRAILING.test(words.at(-1))) words.pop();
+  return words.join(' ').replace(/[,.;:،؛]+$/, '');
+}
+
+/** Whether a filed list is this order's: a scan says which client and
+ * kind of service it was made for; a list filed by hand does not. */
+export const scanFits = (order, r) => !r.for
+  || (r.for.service === serviceWords(order)
+    && (!r.for.client || !order?.client || r.for.client === order.client));
+
 /** The rivals the buyer also sees, as read on their own home pages
  * (`order.rivals.file`, else rivals.json beside the signed intake):
  * { readOn, rivals: [{ name, line }], craft: [{ name, note }] }. */
 export function rivalsOf(order) {
   const f = order?.rivals?.file ?? (order?.intake?.file ? path.join(
     path.dirname(path.resolve(order.intake.file)), 'rivals.json') : '');
-  const r = f ? read(f) : {};
+  const filed = f ? read(f) : {};
+  const r = scanFits(order, filed) ? filed : {};
   return { readOn: r.readOn ?? '', rivals: list(r.rivals),
     craft: list(r.craft) };
 }

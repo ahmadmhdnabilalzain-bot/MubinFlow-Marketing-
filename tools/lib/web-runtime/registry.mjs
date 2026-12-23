@@ -72,6 +72,21 @@ export const ADAPTERS = {
   'marquee': ['scroll.ts', 'marquee'],
   'scroll-hscroll': ['scroll.ts', 'scrollHscroll'],
   'scroll-pin': ['scroll.ts', 'scrollPin'],
+  // the section group: the client's own markup, made into page sections
+  'bento-grid': ['section/bento.ts', 'bentoGrid'],
+  'compare-slider': ['section/compare.ts', 'compareSlider'],
+  'stat-count': ['section/stats.ts', 'statCount'],
+  'open-hours': ['section/hours.ts', 'openHours'],
+  'contact-bar': ['section/bar.ts', 'contactBar'],
+  'card-rail': ['section/rail.ts', 'cardRail'],
+  hero: ['section/page.ts', 'heroSection'],
+  'process-steps': ['section/page.ts', 'processSteps'],
+  faq: ['section/page.ts', 'faqList'],
+  'price-table': ['section/offer.ts', 'priceTable'],
+  testimonials: ['section/offer.ts', 'testimonialCards'],
+  'compare-table': ['section/offer.ts', 'compareTable'],
+  'site-footer': ['section/place.ts', 'siteFooter'],
+  'contact-location': ['section/place.ts', 'contactLocation'],
   // the web-b interact and scroll group (W-WEB-ADAPT)
   'loader-intro': ['web-b/loader.ts', 'loaderIntro'],
   'keys-scroll': ['web-b/keys.ts', 'keysScroll'],
@@ -170,6 +185,29 @@ export const HINTS = {
   'feature-story': 'children are <section data-feature=id> with <div '
     + 'class=fs-words> and <figure data-slot=id> holding one '
     + '<img src alt width height> of the order; two to eight',
+  'bento-grid': 'three or more children, each one card; the first is '
+    + 'the large one; give the cards no width of their own',
+  'compare-slider': 'exactly two <img src alt width height> of the order, '
+    + 'before then after, taken from the same view',
+  'stat-count': 'put data-count on the element that holds each number; '
+    + 'only numbers the client gave',
+  'open-hours': 'one element a day with data-day="sun".."sat", '
+    + 'data-open and data-close as HH:MM (or data-closed), and one '
+    + '<p data-state data-open-word="Open now until {time}" '
+    + 'data-closed-word="Closed now"> in the page\'s language; hours as '
+    + 'the client gave them',
+  'contact-bar': 'one to three <a> links the client gave: tel:, '
+    + 'https://wa.me/, mailto: or a map link; short link words; place it '
+    + 'once, high in the page',
+  'card-rail': 'two or more children, each one card',
+  hero: 'h2, line, <a>s, maybe one order <img>',
+  'price-table': 'filed only: <li data-plan><h3>item</h3><p data-price>',
+  testimonials: 'filed only: <figure><blockquote><figcaption>',
+  'process-steps': '<ol><li><h3><p>',
+  faq: '2+ <details><summary>',
+  'site-footer': 'on <footer>: note, <nav>, legal line',
+  'contact-location': '<div><address></div><div> call or map <a></div>',
+  'compare-table': '<table> with <caption> <thead> <tbody>',
 };
 
 // Blocks of the web-b group that no page can place, and why. The

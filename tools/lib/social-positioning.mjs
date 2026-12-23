@@ -3,6 +3,7 @@
 // {say, source} lines ({buyer, today, cost, difference, access?, notYet?}),
 // never made up. The writer starts from it, and a piece that lands no
 // filed difference, or claims what nothing holds, goes back.
+import { brandFaults, isOwnPositioning } from './brand-rules.mjs';
 import { textClaims } from './social-claims.mjs';
 import { filmWords, motionClaimWords, scriptWords }
   from './social-script-words.mjs';
@@ -99,7 +100,8 @@ const COUNTED = new RegExp('\\b((two|three|four|five|\\d+) (separate )?'
 export function claimFaults(w, p, brief) {
   const words = wordsOfPiece(w);
   const all = words.join('\n');
-  const out = textClaims(all, p, brief);
+  const out = [...textClaims(all, p, brief),
+    ...(isOwnPositioning(p) ? brandFaults(all) : [])];
   const offStore = linesOf(p?.notYet).some((x) => STORE.test(x.say));
   if (offStore && STORE.test(all)) out.push(`"${STORE.exec(all)[0]}": `
     + 'the app is not on a store yet, so never say or hint that it is');

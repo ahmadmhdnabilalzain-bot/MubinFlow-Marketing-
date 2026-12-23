@@ -654,11 +654,11 @@
   "grade": "partial",
   "unit": "w-app-visuals",
   "plan": [
-   "App screens made by our agents through the website",
-   "order flow from the library, judged to 4sb and 4sd."
+   "Built: no hand-made or changed app visual passes. Missing: an",
+   "app-screen order type with its maker, apply step and judging."
   ],
   "files": [
-   "docs/briefs/w-staging.md"
+   "tools/app-visuals.test.mjs"
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
@@ -694,142 +694,19 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4yj",
-  "grade": "partial",
-  "unit": "W-CARDS-1",
-  "plan": [
-   "sheet rivals read from order data; global leaders; weak sites dropped",
-   "intake rival scan follows the same rule for every client"
-  ],
-  "files": [
-   "tools/lib/concept-sheet.mjs"
-  ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
- },
- {
   "id": "4yk",
   "grade": "partial",
   "unit": "lead",
   "plan": [
-   "sheet: rivals for outlook only, our bar higher (done on w-cards-1)",
-   "audit our web-block library against horizonx templates"
+   "Built: the parity check. Missing: the designs, on templates,",
+   "sections, components and shaders (org/library-parity.json)."
   ],
   "files": [
-   "skills/web-blocks"
+   "tools/library-parity.test.mjs",
+   "org/library-parity.json"
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
- },
- {
-  "id": "4yu",
-  "grade": "partial",
-  "unit": "w-social-test",
-  "plan": [
-   "An order of four named pieces through the coded flow, opened with",
-   "oneByOne for the owner's own page, with a test on its four kinds."
-  ],
-  "files": [
-   "packages/worker-service/src/social-order.ts"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zf",
-  "grade": "partial",
-  "unit": "w-positioning",
-  "plan": [
-   "The brand's positioning filed and told to every service."
-  ],
-  "files": [
-   "org/intake-fields.json"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zg",
-  "grade": "partial",
-  "unit": "w-positioning",
-  "plan": [
-   "The Marketing product's positioning filed and told to its set."
-  ],
-  "files": [
-   "org/intake-fields.json"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zh",
-  "grade": "partial",
-  "unit": "w-comments",
-  "plan": [
-   "A comment mends the piece, is kept for the client and is filed as a",
-   "lesson; a campaign direction is picked before design."
-  ],
-  "files": [
-   "packages/contract/src/marketing-lesson.ts"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zj",
-  "grade": "partial",
-  "unit": "w-real-people",
-  "plan": [
-   "The judge of a people picture reads face and hand crops against the",
-   "bar, and a picture that looks made is refused."
-  ],
-  "files": [
-   "tools/lib/social-people.mjs"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zm",
-  "grade": "partial",
-  "unit": "w-real-people",
-  "plan": [
-   "Flux 3.1 and Muse Image 2 join the allow-list; the kind of picture",
-   "chooses the model by a judged test."
-  ],
-  "files": [
-   "packages/media-gen/src/gen-models.ts"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zp",
-  "grade": "partial",
-  "unit": "w-client-profile",
-  "plan": [
-   "One shared function hands a client's filed documents to the seats of",
-   "every service; a service without them turns the check red."
-  ],
-  "files": [
-   "tools/lib/social-own-products.mjs"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
-  "id": "4zq",
-  "grade": "partial",
-  "unit": "w-client-profile",
-  "plan": [
-   "One client profile store with sources; every service's seats read it;",
-   "a document given in one order is known to the next."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/ports/collections.ts"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
  },
  {
   "id": "4zs",
@@ -900,6 +777,35 @@
    "org/action-steps.json"
   ],
   "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5aa",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "What only the owner can supply for launch is named to him today;",
+   "everything else is finished or shown to him with its reason."
+  ],
+  "files": [
+   "docs/plan/deploy-runbook.md"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5ab",
+  "grade": "partial",
+  "unit": "w-audit-finish",
+  "plan": [
+   "Thirteen workers read the last unread files, each with a record;",
+   "the findings stand in one plan, and the plan is worked off."
+  ],
+  "files": [
+   "docs/briefs/w-audit-finish.md",
+   "tools/audit-read.mjs"
+  ],
+  "due": "2026-12-24",
   "added": "2026-12-23"
  }
 ]

@@ -25,7 +25,8 @@ const OFF = new RegExp("(/fixtures/|/scripts/|-live[.]mjs|/live/|"
 export function siteProblems(root, map, files, read = (f) =>
   fs.readFileSync(path.join(root, f), "utf8")) {
   const none = new Set(Object.values(map.none).flat());
-  const later = new Set(Object.values(map.byArtifact).flat());
+  const later = new Set(Object.values({ ...map.byArtifact,
+    ...map.byStep }).flat());
   const out = [];
   for (const f of files) {
     if (SEAMS.has(f) || none.has(f) || later.has(f)) continue;

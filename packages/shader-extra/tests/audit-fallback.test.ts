@@ -37,4 +37,51 @@ describe("extra shader fallbacks", () => {
     expect(canvas.style["background"]).toContain("gradient");
     vi.unstubAllGlobals();
   });
+  it("draws nothing while it is scrolled away", () => {
+    let seen: (e: unknown[]) => void = () => {};
+    const queued = new Set<number>();
+    let next = 0;
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(f: (e: unknown[]) => void) { seen = f; }
+      observe() {} disconnect() {}
+    });
+    vi.stubGlobal("document", { addEventListener: () => {},
+      removeEventListener: () => {} });
+    vi.stubGlobal("requestAnimationFrame", () => {
+      queued.add(++next); return next;
+    });
+    vi.stubGlobal("cancelAnimationFrame",
+      (n: number) => { queued.delete(n); });
+    const { canvas } = rig(true);
+    const m = extraMountShader(canvas as never, id, { hints });
+    seen([{ isIntersecting: false }]);
+    expect(queued.size).toBe(0);
+    seen([{ isIntersecting: true }]);
+    expect(queued.size).toBe(1);
+    m.dispose();
+    vi.unstubAllGlobals();
+  });
+  it("goes still when reduced motion is asked for while it runs", () => {
+    let turn: () => void = () => {};
+    const media = { matches: false, removeEventListener: () => {},
+      addEventListener: (_t: string, f: () => void) => { turn = f; } };
+    const queued = new Set<number>();
+    vi.stubGlobal("matchMedia", () => media);
+    vi.stubGlobal("document", { addEventListener: () => {},
+      removeEventListener: () => {} });
+    vi.stubGlobal("requestAnimationFrame",
+      () => { queued.add(1); return 1; });
+    vi.stubGlobal("cancelAnimationFrame",
+      (n: number) => { queued.delete(n); });
+    const { canvas } = rig(true);
+    const m = extraMountShader(canvas as never, id,
+      { hints: { hardwareConcurrency: 8 } });
+    media.matches = true;
+    turn();
+    expect(m.mode).toBe("still");
+    expect(m.reason).toBe("reduced-motion");
+    expect(queued.size).toBe(0);
+    m.dispose();
+    vi.unstubAllGlobals();
+  });
 });

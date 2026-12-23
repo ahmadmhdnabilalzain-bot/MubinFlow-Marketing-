@@ -93,8 +93,10 @@ async function get(env, key) {
 async function put(req, env, key) {
   const given = req.headers.get("content-length");
   const len = Number(given);
-  const chunked = given === null && req.headers.has("transfer-encoding");
-  if (chunked || !Number.isInteger(len) || len < 0) return json(
+  // no length with a body: an unsized stream, chunked or HTTP/2
+  const unsized = given === null
+    && (!!req.body || req.headers.has("transfer-encoding"));
+  if (unsized || !Number.isInteger(len) || len < 0) return json(
     { error: "content-length required" }, 411);
   if (len > MAX_BYTES) return json({ error: "too large" }, 413);
   await env.BUCKET.put(key, req.body);

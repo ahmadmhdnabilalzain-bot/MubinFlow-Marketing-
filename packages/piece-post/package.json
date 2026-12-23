@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@payroll/marketing-delivery-profiles": "workspace:*",
+    "@payroll/marketing-field-library": "workspace:*",
     "@payroll/marketing-package-plan": "workspace:*",
     "@payroll/marketing-social-templates": "workspace:*"
   },

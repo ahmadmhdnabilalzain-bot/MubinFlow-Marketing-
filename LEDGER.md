@@ -4755,3 +4755,19 @@ The owner's words are in
   is closed; no lead asks it again. What keeps it safe is the check:
   no client names, figures, secrets or personal contact details in the
   current files.
+- **4zz** (2026-12-23) Owner, on the two USD 1 stops left in the image
+  source run and the texture proof: "Remove the spend stops". Done the
+  same day: neither script stops on money, each call is still logged
+  and the total printed. The judging hold and the pre-make checklist
+  are not money limits and stay (4ys, 4xx).
+- **5aa** (2026-12-23) Owner: "everything will finish today. i am
+  staying awake", then "the whole app has to be done today and ready
+  for customers. all upgrades, fixes up to perfection". Rule: no due
+  date is moved to a later day by a lead; what cannot be finished
+  without him (hosting, keys, invoice details, approvals) is named to
+  him the same day, in plain words.
+- **5ab** (2026-12-23) Owner: "finish the audit first, make the plan of
+  fixes and upgrades needed. thats the priority". Rule: the audit comes
+  before new design work. It is finished when every hand-written code
+  file has been read whole, with a record of the version read
+  (tools/audit-read.mjs), and its findings stand in one plan.

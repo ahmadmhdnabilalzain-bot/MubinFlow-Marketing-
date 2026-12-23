@@ -37,7 +37,7 @@ Answer, unedited apart from line wrapping:
 - sound_effects_and_mix: not visible
 - edit_pace_cuts_per_10s: not visible
 - ending_and_call_to_action: Slide 6 ends with "Your brand deserves marketing
-  built for what's next" and the phone number "+971 58 545 6651".
+  built for what's next" and the phone number "[phone]".
 - aspect_ratio: 4:5 vertical
 - language_spoken_and_written: Written English; spoken language not visible.
 - cut_count_estimate: 0

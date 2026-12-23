@@ -41,11 +41,11 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Bottom bar: 'CALL / WHATSAPP +971 54 445 2993',
+**ending_and_call_to_action**: Bottom bar: 'CALL / WHATSAPP [phone]',
   'www.albannaadvocates.com', 'DUBAI, UAE'
 
 **what_it_does**: Promotes DIFC Courts legal representation and dispute services
-  by Ibrahim Al Banna Advocates
+  by [Lawyer B] Advocates
 
 **real_product_or_venue_needed**: Dubai DIFC skyline photo, wooden gavel, and
   law book

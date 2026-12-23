@@ -4,6 +4,7 @@ import { jobDir } from './social-pictures.mjs';
 import { isFilm } from './social-film.mjs';
 import { monthWriter } from './social-order-next.mjs';
 import { inPiece } from './generation-lift.mjs';
+import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
 
 export function makingDoors(k) {
@@ -20,7 +21,8 @@ export function makingDoors(k) {
     jobOf, jobsRoot, peopleDoor });
   // the piece being made, named for the owner's one-use lifts (4yv)
   const forPiece = (o, id, fn) => inPiece({ order: o, piece: id,
-    runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') }, fn);
+    runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') },
+  () => withActions({ pieceId: id }, fn));
   // a written piece made whole: kept, pictured, filmed
   const whole = async (c, o, w, id, person, take = picture) => {
     await keep(c, o, id, w);

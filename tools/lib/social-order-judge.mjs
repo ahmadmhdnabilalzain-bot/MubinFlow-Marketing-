@@ -13,6 +13,7 @@ import { normaliseDesign } from './social-design-spec.mjs';
 import { languagesOf, strayArabic } from './social-languages.mjs';
 import { layoutReasons, leftToDesigner } from './social-layout-seam.mjs';
 import { DESIGNED } from './social-order-kept.mjs';
+import { withPiece } from './action-steps.mjs';
 
 export function judgingDoors(k) {
   const {
@@ -23,7 +24,8 @@ export function judgingDoors(k) {
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
   const look = (c, o, w, files) => door('social-stranger',
-    'creative-director', c, o, () => stranger({ w, files }));
+    'creative-director', c, o, () => withPiece(w,
+      () => stranger({ w, files })));
   const coldLook = async (c, o, w) => (stranger && lay
     && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
   // every script is read, a reel's and a story's too, and a reading
@@ -35,7 +37,7 @@ export function judgingDoors(k) {
     let lost;
     const a = await resume(c, o, 'read', told, async () => {
       const got = await door('social-buyer', 'creative-director', c, o,
-        () => buyer(told));
+        () => withPiece(w, () => buyer(told)));
       if (got?.unread !== undefined) throw (lost = got);
       return got;
     }).catch((e) => { if (e !== lost) throw e; return lost; });

@@ -3,7 +3,7 @@
 // own words from its fallback, refused in words when it has none, when a
 // prop is wrong, when a file is not the order's, or when the owner's UI
 // bans forbid it; and the page mounts in a real Chromium.
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -204,9 +204,9 @@ test('the whole page mounts in Chromium, with no console error and a '
       ? 'text/javascript' : f.endsWith('.png') ? 'image/png'
         : 'text/html' }).end(fs.readFileSync(f));
   });
-  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  await new Promise((ok) => keep(srv).listen(0, '127.0.0.1', ok));
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
-  const b = await req('playwright-core').chromium.launch({ executablePath: exe,
+  const b = await launch(req('playwright-core').chromium, { executablePath: exe,
     args: ['--use-gl=angle', '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {

@@ -293,7 +293,8 @@ font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
 .sty-set>.sty-desk{aspect-ratio:16/10.4}
 .sty-set>.sty-desk img{block-size:100%;object-fit:contain;
 object-position:50% 0}
-.sty-phone{position:absolute;inset-block-end:0;inline-size:34%;
+.sty-phone{position:absolute;inset-block-end:0;
+inline-size:max(34%,13.5rem);
 max-inline-size:17rem;inset-inline-start:-.25rem}
 .sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
 .sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
@@ -305,18 +306,24 @@ box-shadow:var(--lift)}
 .sty-turn .sty-shot+.sty-shot{position:absolute;inset:0}
 @media(max-width:39.99rem){
 .sty-say .acts{flex-direction:column;align-items:stretch}
+/* a phone screen stays large enough to read: under the desk, lapping it */
+.sty-set,.sty-b .sty-set{padding-block-end:0}
+.sty-phone,.sty-b .sty-phone{position:relative;z-index:1;
+inline-size:15rem;margin-block-start:-3rem;margin-inline:auto 0}
 }
 @media(min-width:64rem){
 .sty-stage{grid-template-columns:1fr 1fr;gap:3.5rem;
 inline-size:min(100%,96rem);margin-inline:auto}
 .sty-set{perspective:1800px;padding-block-end:4rem}
+/* as tall as the phone beside it, which would else cover the name */
+.sty-set:has(.sty-phone){min-block-size:28rem}
 .sty-a .sty-desk{transform:rotateY(7deg);transform-origin:100% 50%}
 .sty-b .sty-desk{transform:rotateY(-7deg);transform-origin:0 50%}
 html[dir=rtl] .sty-a .sty-desk{transform:rotateY(-7deg);
 transform-origin:0 50%}
 html[dir=rtl] .sty-b .sty-desk{transform:rotateY(7deg);
 transform-origin:100% 50%}
-.sty-phone{inline-size:29%}
+.sty-phone{inline-size:max(29%,13.5rem)}
 }
 @media(prefers-reduced-motion:no-preference){
 .sty-say>*{animation:sty-up .8s cubic-bezier(.16,.8,.14,1) both}
@@ -397,11 +404,6 @@ box-shadow:0 0 0 1px var(--line)}
 margin-inline-start:-4px;border-block-end:3px solid var(--accent);
 background:color-mix(in srgb,var(--accent) 24%,transparent);
 mix-blend-mode:multiply;border-radius:8px}
-@media(max-width:39.99rem){
-.sty-wide .sty-glass{aspect-ratio:1}
-.sty-wide .sty-shot{inline-size:var(--zw,240%);max-inline-size:none;
-margin-inline-start:var(--zx);margin-block-start:var(--zy)}
-}
 @media(min-width:64rem){
 .sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
 align-items:center}
@@ -447,18 +449,27 @@ align-items:center;align-content:center}
 .sty-flow .sty-words{display:block;margin:0}
 .sty-flow .sty-words h2{margin-block-end:1.5rem}
 .sty-flow .sty-run{overflow-x:clip;overflow-y:visible;grid-column:2;
-grid-row:1/span 2}
-.sty-flow .sty-run ol{inline-size:max-content}
-.sty-flow .sty-run li{flex:none;inline-size:min(24rem,calc((100dvh - 14rem)/2))}
-.sty-flow .sty-run ol{animation:sty-walk linear both;
-animation-timeline:--flow;animation-range:contain 4% contain 96%}
-html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
+grid-row:1/span 2;justify-self:center;padding-inline:0;
+--one:min(20rem,calc((100dvh - 14rem)/2),17vw);
+inline-size:calc(2.35*var(--one) + 4rem)}
+.sty-flow .sty-run ol{inline-size:max-content;padding:0}
+.sty-flow .sty-run li{flex:none;inline-size:var(--one)}
+/* it walks a whole phone at a time, so it rests on whole phones */
+.sty-flow .sty-run ol{animation:sty-walk
+steps(calc(var(--steps) - 1),jump-none) both;
+animation-timeline:--flow;animation-range:contain 4% contain 96%;
+/* at the end the row closes: two whole phones and a peek of the one
+   before, never empty space beside the last */
+transform:translateX(
+max(var(--walk),min(0px,100cqi - 100%)))}
+html[dir=rtl] .sty-flow .sty-run ol{transform:translateX(
+min(calc(-1*var(--walk)),max(0px,100% - 100cqi)))}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(min(0px,calc(100cqi - 100%)))}}
-@keyframes sty-walk-back{to{transform:translateX(max(0px,
-calc(100% - 100cqi)))}}
+@property --walk{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes sty-walk{to{--walk:
+calc((2 - var(--steps))*(var(--one) + 2rem))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
@@ -539,21 +550,28 @@ gap:1.5rem}
 .sty-sheet .sty-month li:nth-child(odd):not(:first-child){
 margin-block-start:2rem}
 }
-/* a row that runs on fades at its far edge, and keeps a bar */
+/* a row that runs on shows whole pieces and a clear part of the next,
+   its frame in sight; nothing lies over it */
+.sty-shot picture:has(>source[media]) img{mask-image:none}
 @media(max-width:63.99rem){
 .sty-run,.sty-wall:not(.sty-collage,.sty-month),.sty-stack ul{
-scrollbar-width:thin;scrollbar-color:var(--accent) transparent;
-mask-image:linear-gradient(90deg,#000 0 84%,#0006 94%,#000 100%)}
-html[dir=rtl] :is(.sty-run,.sty-wall:not(.sty-collage,.sty-month),
-.sty-stack ul){
-mask-image:linear-gradient(270deg,#000 0 84%,#0006 94%,#000 100%)}
-/* one piece alone takes the width, with nothing to fade */
+scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.sty-stack{inline-size:auto}
+.sty-run ol,.sty-stack ul{gap:1.25rem}
+.sty-run li{inline-size:calc((100cqi - 1.25rem)/1.35)}
+.sty-stack li{flex:0 0 calc((100% - 1.25rem)/1.35);
+scroll-snap-align:start}
+/* one piece alone takes the width */
 .sty-wall li:only-child{flex-basis:100%}
-html .sty-wall:has(li:only-child){mask-image:none}
 }
-/* stacked on a phone, no row runs on: no fade lies over a piece */
-@media(max-width:39.99rem){
-html[dir] .sty-wall:not(.sty-collage,.sty-month){mask-image:none}
+@media(min-width:40rem) and (max-width:63.99rem){
+.sty-run li{inline-size:calc((100cqi - 2.5rem)/2.4)}
+.sty-stack li{flex-basis:calc((100% - 2.5rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li{
+flex-basis:calc((100% - 3rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li:first-child:nth-last-child(2),
+.sty-wall:not(.sty-collage,.sty-month) li:nth-child(2):last-child{
+flex-basis:calc((100% - 1.5rem)/2)}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
@@ -621,6 +639,12 @@ list-style:none;margin:0;padding:0;overflow:visible;mask-image:none}
 .sty-collage li{min-inline-size:0;align-self:center}
 .sty-collage li:first-child,
 .sty-collage li:nth-child(2):last-child{grid-row:span 2}
+/* one under another on a phone, each large enough to read */
+@media(max-width:39.99rem){
+.sty-collage{grid-template-columns:minmax(0,18rem);justify-content:center}
+.sty-collage li,.sty-collage li:first-child,
+.sty-collage li:nth-child(2):last-child{grid-row:auto}
+}
 @media(min-width:64rem){
 .sty-collage{perspective:1800px}
 .sty-collage li:first-child{transform:rotateY(8deg) translateZ(40px)}
@@ -928,7 +952,7 @@ content="https://mubinflow.ae/assets/share-ar-marketing.jpg">
 <meta name="twitter:image"
 content="https://mubinflow.ae/assets/share-ar-marketing.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","logo":"https://mubinflow.ae/icon-512.png","areaServed":"AE","sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/marketing.html#webpage","url":"https://mubinflow.ae/ar/marketing.html","name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020ويكفي\u0020مدير\u0020تسويق\u0020واحد\u0020لإدارته،\u0020دون\u0020الحاجة\u0020إلى\u0020فريق\u0020كامل.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/marketing.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركة؟","acceptedAnswer":{"@type":"Answer","text":"يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020الشركة\u0020التسويقية\u0020في\u0020نظام\u0020واحد:\u0020منشورات\u0020التواصل\u0020الاجتماعي،\u0020والإعلانات،\u0020والشعارات،\u0020والمواقع\u0020الإلكترونية،\u0020ومحتوى\u0020SEO\u0020و\u0020GEO.\u0020يُكتب\u0020محتوى\u0020SEO\u0020لبحث\u0020Google\u0020،\u0020أما\u0020محتوى\u0020GEO\u0020فيُكتب\u0020للإجابات\u0020التي\u0020تقدمها\u0020المساعدات\u0020الذكية.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بجميع\u0020أحجامها،\u0020بالعربية\u0020والإنجليزية."}},{"@type":"Question","name":"هل\u0020توافق\u0020شركتنا\u0020على\u0020العمل\u0020التسويقي\u0020قبل\u0020استخدامه؟","acceptedAnswer":{"@type":"Answer","text":"نعم.\u0020تعتمدون\u0020كل\u0020عمل\u0020قبل\u0020استخدامه،\u0020سواء\u0020أكان\u0020منشورًا\u0020أم\u0020إعلانًا\u0020أم\u0020شعارًا\u0020أم\u0020موقعًا\u0020إلكترونيًا\u0020أم\u0020محتوى\u0020للبحث.\u0020وتطّلعون\u0020كذلك\u0020على\u0020ما\u0020أُنجز\u0020وعلى\u0020تكلفته،\u0020فيتمكن\u0020المالكون\u0020والمديرون\u0020من\u0020متابعة\u0020أعمال\u0020التسويق\u0020في\u0020شركتهم\u0020من\u0020داخل\u0020نظام\u0020MubinFlow\u0020-\u0020Marketing."}},{"@type":"Question","name":"كيف\u0020نبدأ\u0020مع\u0020MubinFlow\u0020-\u0020Marketing\u0020؟","acceptedAnswer":{"@type":"Answer","text":"اختاروا\u0020«ابدؤوا\u0020استخدام\u0020MubinFlow\u0020-\u0020Marketing\u0020»\u0020لفتح\u0020تطبيق\u0020العملاء،\u0020حيث\u0020تسجل\u0020شركتكم\u0020الدخول\u0020إليه\u0020وتبدأ\u0020من\u0020هناك.\u0020ينقلكم\u0020هذا\u0020الزر\u0020مباشرة\u0020إلى\u0020التطبيق،\u0020وليس\u0020إلى\u0020نموذج\u0020تواصل\u0020أو\u0020إلى\u0020حجز\u0020عرض\u0020توضيحي.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات،\u0020باللغتين\u0020العربية\u0020والإنجليزية."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","item":"https://mubinflow.ae/ar/marketing.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/marketing.html#webpage","url":"https://mubinflow.ae/ar/marketing.html","name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020ويكفي\u0020مدير\u0020تسويق\u0020واحد\u0020لإدارته،\u0020دون\u0020الحاجة\u0020إلى\u0020فريق\u0020كامل.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/marketing.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركة؟","acceptedAnswer":{"@type":"Answer","text":"يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020الشركة\u0020التسويقية\u0020في\u0020نظام\u0020واحد:\u0020منشورات\u0020التواصل\u0020الاجتماعي،\u0020والإعلانات،\u0020والشعارات،\u0020والمواقع\u0020الإلكترونية،\u0020ومحتوى\u0020SEO\u0020و\u0020GEO.\u0020يُكتب\u0020محتوى\u0020SEO\u0020لبحث\u0020Google\u0020،\u0020أما\u0020محتوى\u0020GEO\u0020فيُكتب\u0020للإجابات\u0020التي\u0020تقدمها\u0020المساعدات\u0020الذكية.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بجميع\u0020أحجامها،\u0020بالعربية\u0020والإنجليزية."}},{"@type":"Question","name":"هل\u0020توافق\u0020شركتنا\u0020على\u0020العمل\u0020التسويقي\u0020قبل\u0020استخدامه؟","acceptedAnswer":{"@type":"Answer","text":"نعم.\u0020تعتمدون\u0020كل\u0020عمل\u0020قبل\u0020استخدامه،\u0020سواء\u0020أكان\u0020منشورًا\u0020أم\u0020إعلانًا\u0020أم\u0020شعارًا\u0020أم\u0020موقعًا\u0020إلكترونيًا\u0020أم\u0020محتوى\u0020للبحث.\u0020وتطّلعون\u0020كذلك\u0020على\u0020ما\u0020أُنجز\u0020وعلى\u0020تكلفته،\u0020فيتمكن\u0020المالكون\u0020والمديرون\u0020من\u0020متابعة\u0020أعمال\u0020التسويق\u0020في\u0020شركتهم\u0020من\u0020داخل\u0020نظام\u0020MubinFlow\u0020-\u0020Marketing."}},{"@type":"Question","name":"كيف\u0020نبدأ\u0020مع\u0020MubinFlow\u0020-\u0020Marketing\u0020؟","acceptedAnswer":{"@type":"Answer","text":"اختاروا\u0020«ابدؤوا\u0020استخدام\u0020MubinFlow\u0020-\u0020Marketing\u0020»\u0020لفتح\u0020تطبيق\u0020العملاء،\u0020حيث\u0020تسجل\u0020شركتكم\u0020الدخول\u0020إليه\u0020وتبدأ\u0020من\u0020هناك.\u0020ينقلكم\u0020هذا\u0020الزر\u0020مباشرة\u0020إلى\u0020التطبيق،\u0020وليس\u0020إلى\u0020نموذج\u0020تواصل\u0020أو\u0020إلى\u0020حجز\u0020عرض\u0020توضيحي.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات،\u0020باللغتين\u0020العربية\u0020والإنجليزية."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","item":"https://mubinflow.ae/ar/marketing.html"}]},{"@type":"SoftwareApplication","@id":"https://mubinflow.ae/ar/marketing.html#service","url":"https://mubinflow.ae/ar/marketing.html","inLanguage":"ar","provider":{"@id":"https://quotesdone-technologies.ae/#organization"},"description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020ويكفي\u0020مدير\u0020تسويق\u0020واحد\u0020لإدارته،\u0020دون\u0020الحاجة\u0020إلى\u0020فريق\u0020كامل.","name":"MubinFlow\u0020-\u0020Marketing","applicationCategory":"BusinessApplication"}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -976,11 +1000,11 @@ html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
 div:nth-child(1) > div:nth-child(4) > a:nth-child(1) > bdi:nth-child(1) >
 span:nth-child(1) > span:nth-child(2){color:#10151c !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
-div:nth-child(1) > div:nth-child(2) > p:nth-child(1) > bdi:nth-child(1) >
-span:nth-child(1) > span:nth-child(1){color:#a4a7ab !important}
+div:nth-child(1) > p:nth-child(2) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(1){color:#c9ced6 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
-div:nth-child(1) > div:nth-child(2) > p:nth-child(1) > bdi:nth-child(1) >
-span:nth-child(1) > span:nth-child(2){color:#a4a7ab !important}
+div:nth-child(1) > p:nth-child(2) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(2){color:#c9ced6 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
 div:nth-child(1) > div:nth-child(2) > p:nth-child(1){color:#6b6f74 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
@@ -1075,54 +1099,39 @@ type="image/webp" srcset="/assets/sty-post-approve-half.webp 350w,
 72vw"></source><img src="/assets/sty-post-approve.webp" width="699"
 height="1337" alt="نظام واحد متكامل لجميع أعمال التسويق لديكم"
 fetchpriority="high"></picture></div></li>
-<li style="--r:0.937"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-idea-1-half.webp 247w,
-/assets/sty-idea-1.webp 494w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-idea-1.webp" width="494" height="527"
+<li style="--r:0.494"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-post-14-half.webp 346w,
+/assets/sty-post-14.webp 692w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-post-14.webp" width="692" height="1401"
 alt="نظام واحد متكامل لجميع أعمال التسويق لديكم"
 fetchpriority="high"></picture></div></li>
 </ul>
 <p class="pp-demo">مثال: عرض توضيحي ببيانات تجريبية</p>
 </div>
 </section>
-<section class="sty-sec sty-sheet">
-<div class="sty-words">
-<h2>تقويم المحتوى والتصورات الإبداعية</h2>
-<div><p>تشمل شاشات <bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
-<span>Marketing</span></span></bdi> تقويمًا للمحتوى وقسمًا للتصورات الإبداعية.
-يعرض التقويم المحتوى المخطط له، ويضم قسم التصورات الأفكار الإبداعية الخاصة
-بشركتكم. وكلاهما موجود ضمن النظام نفسه، ولذلك يبقى التخطيط والعمل الإبداعي معًا
-في مكان واحد بدلًا من توزّعهما على أدوات منفصلة.</p></div>
+<section class="pp-scene pp-full" id="s1">
+<div class="pp-say">
+<h2>مدير تسويق واحد يقوم بعمل فريق كامل</h2>
+<p>مع <bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi>، ينجز مدير تسويق واحد بالاستعانة بتطبيقنا
+العمل الذي يتطلب في العادة فريق تسويق كاملًا. تحصل منشأتكم على منشورات التواصل
+الاجتماعي والإعلانات والشعارات والمواقع الإلكترونية ومحتوى لمحركات البحث
+والمساعدات الذكية. تجتمع الخطط والأفكار في مكان واحد، وتعتمدون كل عمل قبل
+استخدامه، وتطّلعون على ما أُنجز وتكلفته.</p>
 </div>
-<ul class="sty-wall sty-month" tabindex="0" aria-label="تقويم المحتوى والتصورات
-الإبداعية">
-<li style="--r:2.095"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-days-half.webp 708w,
-/assets/sty-month-days.webp 1416w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-days.webp" width="1416" height="676"
-alt="تقويم المحتوى والتصورات الإبداعية" loading="lazy"></picture></div></li>
-<li style="--r:0.514"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-1-half.webp 347w,
-/assets/sty-month-1.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-1.webp" width="693" height="1348"
-alt="تقويم المحتوى والتصورات الإبداعية" loading="lazy"></picture></div></li>
-<li style="--r:0.514"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-2-half.webp 347w,
-/assets/sty-month-2.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-2.webp" width="693" height="1348"
-alt="تقويم المحتوى والتصورات الإبداعية" loading="lazy"></picture></div></li>
-<li style="--r:0.554"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-3-half.webp 347w,
-/assets/sty-month-3.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-3.webp" width="693" height="1252"
-alt="تقويم المحتوى والتصورات الإبداعية" loading="lazy"></picture></div></li>
-<li style="--r:0.554"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-month-4-half.webp 347w,
-/assets/sty-month-4.webp 693w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-month-4.webp" width="693" height="1252"
-alt="تقويم المحتوى والتصورات الإبداعية" loading="lazy"></picture></div></li>
-</ul>
-<p class="sty-note">مثال: عرض توضيحي ببيانات تجريبية</p>
+<div class="pp-stand">
+<figure class="pp-panel pp-shot st-card pp-square pp-clean
+pp-phone"><picture><source media="(max-width:40rem)" width="1082" height="1112"
+type="image/webp" srcset="/assets/marketing-content-calendar-phone-in-half.webp
+541w, /assets/marketing-content-calendar-phone-in.webp 1082w"
+sizes="100vw"></source><source type="image/webp"
+srcset="/assets/marketing-content-calendar-half.webp 960w,
+/assets/marketing-content-calendar-full.webp 1472w" sizes="100vw"></source><img
+src="/assets/marketing-content-calendar.png" width="1472" height="1906"
+alt="مدير تسويق واحد يقوم بعمل فريق كامل" loading="lazy" data-type="12"
+data-css="736"></picture></figure>
+<p class="pp-demo">مثال: عرض توضيحي ببيانات تجريبية</p>
+</div>
 </section>
 <section class="sty-sec sty-light sty-shelf">
 <div class="sty-words">
@@ -1136,25 +1145,19 @@ alt="تقويم المحتوى والتصورات الإبداعية" loading="l
 شركتكم.</p></div>
 </div>
 <ul class="sty-wall" tabindex="0" aria-label="ماذا يشمل نظام التسويق؟">
-<li style="--r:1.274"><div class="sty-shot sty-card" dir="ltr"><picture><source
-media="(max-width:39.99rem)" type="image/webp"
-srcset="/assets/sty-marketing-results-phone-ar-half.webp 585w,
-/assets/sty-marketing-results-phone-ar.webp 1170w" sizes="80vw" width="1170"
-height="1877"></source><source type="image/webp"
-srcset="/assets/sty-marketing-results-ar-half.webp 864w,
-/assets/sty-marketing-results-ar.webp 1728w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-marketing-results-ar.webp" width="1728"
-height="1356" alt="ماذا يشمل نظام التسويق؟" loading="lazy"></picture></div></li>
-<li style="--r:1.455"><div class="sty-shot sty-card" dir="ltr"><picture><source
-media="(max-width:39.99rem)" type="image/webp"
-srcset="/assets/sty-marketing-order-timeline-phone-ar-half.webp 585w,
-/assets/sty-marketing-order-timeline-phone-ar.webp 1170w" sizes="80vw"
-width="1170" height="1496"></source><source type="image/webp"
-srcset="/assets/sty-marketing-order-timeline-ar-half.webp 864w,
-/assets/sty-marketing-order-timeline-ar.webp 1728w" sizes="(min-width: 64rem)
-30vw, 72vw"></source><img src="/assets/sty-marketing-order-timeline-ar.webp"
-width="1728" height="1188" alt="ماذا يشمل نظام التسويق؟"
+<li style="--r:0.623"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-marketing-results-phone-ar-half.webp 585w,
+/assets/sty-marketing-results-phone-ar.webp 1170w" sizes="(min-width: 64rem)
+30vw, 72vw"></source><img src="/assets/sty-marketing-results-phone-ar.webp"
+width="1170" height="1877" alt="ماذا يشمل نظام التسويق؟"
 loading="lazy"></picture></div></li>
+<li style="--r:0.782"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp"
+srcset="/assets/sty-marketing-order-timeline-phone-ar-half.webp 585w,
+/assets/sty-marketing-order-timeline-phone-ar.webp 1170w" sizes="(min-width:
+64rem) 30vw, 72vw"></source><img
+src="/assets/sty-marketing-order-timeline-phone-ar.webp" width="1170"
+height="1496" alt="ماذا يشمل نظام التسويق؟" loading="lazy"></picture></div></li>
 </ul>
 <p class="sty-note">مثال: عرض توضيحي ببيانات تجريبية</p>
 </section>

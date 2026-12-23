@@ -1,7 +1,7 @@
 // The cost report (W-COST-TRUTH): Claude's cost per service, per order
 // and per model, the cache hit share per service, and how many lines
 // name no service (old lines, never rewritten).
-import { calls, costOf } from "./spend-report.mjs";
+import { calls, costOf, unknownNote } from "./spend-report.mjs";
 import { utcDay } from "./spend.mjs";
 
 const NONE = "(no service)";
@@ -12,12 +12,12 @@ const keyOf = (s) => (Array.isArray(s) ? s.join("+") : s) ?? NONE;
  * counts the cached tokens, so uncached = tokensIn - read - write. */
 export function costTruth(rows, { since, to } = {}) {
   const t = { service: {}, order: {}, model: {}, noService: 0,
-    calls: 0, cost: 0, held: 0 };
+    calls: 0, cost: 0, held: 0, unknown: 0 };
   const claude = calls(rows).filter((r) => r.provider === "anthropic"
     && (!since || utcDay(r.at) >= since)
     && (!to || utcDay(r.at) <= to));
   for (const r of claude) {
-    const { cost, held } = costOf(r);
+    const { cost, held, unknown } = costOf(r);
     const u = r.units ?? {};
     const read = r.cacheRead ?? u.cacheRead ?? 0;
     const write = r.cacheWrite ?? u.cacheWrite ?? 0;
@@ -31,6 +31,7 @@ export function costTruth(rows, { since, to } = {}) {
       o.input += input;
     }
     t.calls += 1; t.cost += cost; t.held += held;
+    t.unknown += unknown;
   }
   return t;
 }
@@ -56,7 +57,8 @@ export function renderCost(t) {
     }
   }
   out.push(`Claude total: ${t.calls} calls, USD ${t.cost.toFixed(4)} `
-    + `(held for unknown cost: USD ${t.held.toFixed(4)})`);
+    + `(held for unknown cost: USD ${t.held.toFixed(4)})`
+    + unknownNote(t.unknown));
   out.push(`lines with no service (old lines): ${t.noService}`);
   return out.join("\n");
 }

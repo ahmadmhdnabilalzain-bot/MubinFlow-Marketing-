@@ -8,9 +8,11 @@ import { imageSize } from '../rules-assets.mjs';
 import { conceptText } from '../preview-prompt.mjs';
 import { iconSource } from '../site-mark.mjs';
 import { factsOf } from '../site-facts.mjs';
+import { onFileOf } from '../web-facts.mjs';
 import { originOf } from '../site-layer-spec.mjs';
 import { docOf, sitePlanOf } from './inputs.mjs';
 import { uiWords } from './ui-words.mjs';
+import { orgFacts } from './org.mjs';
 import { themeOf } from './theme.mjs';
 import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
@@ -143,7 +145,9 @@ export async function buildSite(d) {
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
     captures: d.order.screenAssets ?? [], facts: factsOf(d.order),
+    onFile: onFileOf(d.order),
     social: d.order.socialLinks,
+    org: orgFacts(d.order),
     contactForm: (copy.body ?? copy).contactForm,
     clientApp: process.env.SITE_APP_URL,
     events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,

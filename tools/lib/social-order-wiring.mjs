@@ -27,9 +27,6 @@ import { jobDir } from './social-pictures.mjs';
 import { writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 
-// what these calls make or judge, for the guides (4zn)
-const ACTIONS = ['caption', 'headline-hook', 'carousel', 'film-script'];
-
 const root = path.resolve(import.meta.dirname, '../..');
 
 /** The brief with the client's brand colours, when they are on file. */
@@ -79,9 +76,9 @@ export async function socialOrderWiring({ records, profile = records, model,
   const { sdkSession, doorSession, runnerSocialAgents,
     runnerPositioningResearch } = await import(runner);
   const { recordsPorts } = await import(store);
+  // no actions here: each call takes its step's and its piece's (4zt)
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: doorSession(sdkSession(), { model, estimateUsd: 0.12,
-      actions: ACTIONS }),
+    session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
     model, limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the

@@ -35,12 +35,7 @@
    "diagram-icon"
   ],
   "tools/lib/site-seat.mjs": ["web-copy", "headline-hook", "page-layout"],
-  "tools/lib/social-order-wiring.mjs": [
-   "caption",
-   "headline-hook",
-   "carousel",
-   "film-script"
-  ],
+  "tools/lib/social-film-seats.mjs": ["film-script"],
   "tools/lib/social-layout-agent.mjs": [
    "carousel",
    "colour-type",
@@ -112,13 +107,21 @@
    "packages/runner/src/runner.ts"
   ]
  },
+ "byStep": {
+  "their calls take the action of their step (org/action-steps.json)": [
+   "tools/lib/social-order-wiring.mjs",
+   "tools/lib/social-direct.mjs",
+   "tools/social-film-board.mjs"
+  ]
+ },
  "none": {
   "it checks a guide, and makes nothing for an order": [
     "tools/lib/guide-audit.mjs"
   ],
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",
-   "packages/runner/src/sorter.ts"
+   "packages/runner/src/sorter.ts",
+   "tools/lib/document-read.mjs"
   ],
   "it asks through the seam social-pictures declares": [
    "tools/lib/social-people.mjs"

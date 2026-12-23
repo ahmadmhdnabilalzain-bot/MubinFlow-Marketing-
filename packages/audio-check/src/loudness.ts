@@ -2,6 +2,7 @@
 // ebur128 filter, the same program the rest of the repository runs.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const exec = promisify(execFile);
 
@@ -31,9 +32,10 @@ export function parseEbur128(log: string): Loudness | null {
 }
 
 export async function measureLoudness(file: string): Promise<Loudness> {
-  const r = await exec("ffmpeg", ["-hide_banner", "-nostats", "-i", file,
-    "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
-  { maxBuffer: 1 << 26 });
+  const args = ["-hide_banner", "-nostats", "-i", file, "-vn", "-af",
+    "ebur128=peak=true", "-f", "null", "-"];
+  const r = await exec("ffmpeg", args, { maxBuffer: 1 << 26,
+    ...ffLimit("ffmpeg", args) });
   const got = parseEbur128(String(r.stderr));
   if (!got) throw new Error("ffmpeg gave no loudness summary");
   return got;

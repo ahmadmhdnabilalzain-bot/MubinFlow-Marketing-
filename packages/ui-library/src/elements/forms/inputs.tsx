@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type ClipboardEvent, type KeyboardEvent }
   from "react";
+import { digits, localNumber } from "./digits";
 import { ElRing } from "./loaders";
 
 type FieldBase = { label: string; name: string; hint?: string;
@@ -50,7 +51,7 @@ export function ElText(p: FieldBase & { type?: string; placeholder?: string;
 }
 
 const spaced = (v: string) => {
-  const d = v.replace(/\D/g, "").slice(0, 9);
+  const d = localNumber(v);
   return [d.slice(0, 2), d.slice(2, 5), d.slice(5)].filter(Boolean)
     .join(" ");
 };
@@ -63,8 +64,6 @@ export function ElPhone(p: FieldBase & { prefix?: string;
     format={spaced} prefix={p.prefix ?? "+971"} {...(p.placeholder
       ? { placeholder: p.placeholder } : {})} />;
 }
-
-const digits = (s: string) => s.replace(/\D/g, "");
 
 /** A one-time code: one cell per digit, paste fills them all, back
  * space steps back. Digits stay left to right in right to left text. */

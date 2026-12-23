@@ -43,7 +43,7 @@ Usage: 4801 in, 1311 out, 2227 thought tokens
   silhouettes (00:24-00:25); disappearance effects (00:05, 00:30).
 - motion_graphics_and_onscreen_type: Latin fonts only (no Arabic): clean white
   sans-serif paired with dripping Halloween display fonts; glowing yellow "MO
-  MELISSA ORTA" roof logo and white "MARZUCCO REAL ESTATE" text at
+  [Realtor]" roof logo and white "MARZUCCO REAL ESTATE" text at
   00:30-00:33. No maps or plans.
 - captions_on_screen: Burned-in English kinetic subtitles synchronized to
   speech in white and black sans-serif and Halloween fonts (00:01-00:29).
@@ -57,7 +57,7 @@ Usage: 4801 in, 1311 out, 2227 thought tokens
   clear dialogue and music.
 - cuts_per_10_seconds: 6
 - ending_and_call_to_action: 00:28-00:33: Agent says "Now call me to make this
-  home yours," vanishes, and fades to "MO MELISSA ORTA MARZUCCO REAL ESTATE"
+  home yours," vanishes, and fades to "MO [Realtor] MARZUCCO REAL ESTATE"
   logo.
 - real_filming_or_real_product_needed: Real footage of the actual property
   interior, exterior, and neighborhood aerials is required to accurately

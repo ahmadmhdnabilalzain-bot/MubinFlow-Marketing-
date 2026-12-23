@@ -3,7 +3,6 @@
 // copy of an order. The writer and the picture provider are stand-ins, the provider down; the
 // days are a simulated clock. Nothing is paid.
 // Run from the repository root: S=<dir> node --import tsx <this file>
-import '../../../tools/lib/gate-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as flow from '../../../tools/visual-flow.mjs';

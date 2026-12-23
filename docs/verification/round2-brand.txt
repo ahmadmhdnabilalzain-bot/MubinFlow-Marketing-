@@ -1,0 +1,25 @@
+Audit round 2, unit brand: live run of the real code, 2026-12-23.
+Local servers and made-up UAE clients. Nothing was sent, posted or
+paid for, and nobody was contacted.
+
+PASS brand capture of http://127.0.0.1:9/: refused: a private or local address
+PASS brand capture of http://169.254.169.254/latest/: refused: a private or
+local address
+PASS brand capture of http://[::1]/: refused: a private or local address
+PASS brand capture of http://localhost/: refused: a local name
+PASS brand capture of a served page, real browser: tokens and stylesheet read
+PASS connection by this machine's own name, real resolver: refused: the name
+resolves to a private address
+PASS library server, over-size request: 413
+PASS rendered testimonial wall: every sample marked, no stars
+PASS a second template renders
+PASS risk words with attachments: علاجنا، للشيخ، وبالقانون
+PASS 45 posts over 30 days: 30 days used, no two at one time
+PASS hashtags of a Sharjah client: #Noor #Sharjah #coldrooms #picture
+
+Follow-up items, same day, same rules:
+PASS ordinary fetch of this machine by name: refused: a local name
+PASS held values: no match inside a word; a grouped phone is caught
+PASS Arabic claim with a pronoun found; a privacy heading left alone
+PASS talk is not a risk word
+PASS a logo for "Noor & Sons" is made

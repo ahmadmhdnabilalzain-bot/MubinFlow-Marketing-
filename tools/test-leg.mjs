@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+// One leg of the tools tests, for CI legs that run side by side:
+//   node tools/test-leg.mjs <i>/<n> [--list]
+// Files are dealt like cards by name, so neighbouring suites (the site
+// builds, the film renders) land in different legs, and every file is
+// in exactly one leg. Same guard as test:tools (tools/tmp.mjs).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checked } from './tmp.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export const toolsTests = (root = ROOT) =>
+  fs.readdirSync(path.join(root, 'tools'))
+    .filter((f) => f.endsWith('.test.mjs')).sort().map((f) => `tools/${f}`);
+
+export function legOf(files, i, n) {
+  if (!(Number.isInteger(i) && Number.isInteger(n) && i >= 1 && i <= n)) {
+    throw new Error(`no leg ${i} of ${n}`);
+  }
+  return files.filter((_, at) => at % n === i - 1);
+}
+
+if (process.argv[1]
+  && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [i, n] = String(process.argv[2]).split('/').map(Number);
+  const files = legOf(toolsTests(), i, n);
+  if (process.argv.includes('--list')) console.log(files.join('\n'));
+  else {
+    console.log(`leg ${i} of ${n}: ${files.length} test files`);
+    const { code, changed } = await checked('node', ['--test', ...files]);
+    for (const f of changed) {
+      console.error(`a tools test left a tracked file changed: ${f}`);
+    }
+    process.exitCode = code;
+  }
+}

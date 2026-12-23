@@ -24,6 +24,7 @@ import { reportOf } from "./lib/door-ab-report.mjs";
 import { useSpawn } from "./lib/claude-spawn.mjs";
 import { fakeSeat } from "./lib/door-ab-fake.mjs";
 import { openHoldFile } from "./lib/pool-exam-run.mjs";
+import { pathToFileURL } from 'node:url';
 
 export const PRIVATE = path.join(REPO, "lab", "private", "door-ab");
 const JUDGE_SYSTEM = "You are a world-class creative director judging two "
@@ -40,9 +41,12 @@ export function loadBriefs(dir = PRIVATE) {
   return JSON.parse(fs.readFileSync(f, "utf8"));
 }
 
-/** Writes lab/door-ab/gated.json: per service the rules named only and
+export const GATED_FILE = "lab/door-ab/gated.json";
+
+/** Writes `file` (lab/door-ab/gated.json): per service the rules named only and
  * how each is enforced, and what the lean door leaves out. */
-export function writeGated(root = REPO) {
+export function writeGated(root = REPO,
+  file = path.join(root, GATED_FILE)) {
   const out = { note: "Rules a code gate enforces (checkOutput and the "
     + "gates it calls) are named in one line in the lean door instead of "
     + "carried whole (LEDGER 4vh). `leftOut` is what it does not carry.",
@@ -51,9 +55,8 @@ export function writeGated(root = REPO) {
     out.services[s] = { gated: gatedOf([s], root),
       leftOut: leftOutOf([s], root) };
   }
-  const f = path.join(root, "lab", "door-ab", "gated.json");
-  fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, `${JSON.stringify(out, null, 1)}\n`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
   return out;
 }
 
@@ -200,7 +203,7 @@ async function main(argv) {
   return 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main(process.argv.slice(2)).then((c) => process.exit(c), (e) => {
     console.error(e.message); process.exit(2);
   });

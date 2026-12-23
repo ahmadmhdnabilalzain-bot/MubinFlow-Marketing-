@@ -76,17 +76,17 @@ describe("a model on the shot route", () => {
       route: "shot", source, mode: "model" });
     expect(!r.ok && r.message).toContain("over the limit");
   });
-  it("refuses over the cap through the host's guard", async () => {
+  it("sends a render whatever its estimate (4ys)", async () => {
     const seen: string[] = [];
     const e = runpodShotEngine({ endpointId: "ep_x",
       openKey: async () => "k-test-0005", secondsPerFrame: 3,
       microsPerSecond: 372, capMicros: 100,
       fetch: (async (u: RequestInfo | URL) => {
-        seen.push(String(u)); return {} as Response;
+        seen.push(String(u)); throw new Error("stand-in: no answer");
       }) as typeof fetch });
     await expect(e.model!(coffeeShot({ width: 270, height: 480,
       seconds: 1 }, 1), mkdtempSync(path.join(tmpdir(), "rpm-"))))
-      .rejects.toThrow("over the cap");
-    expect(seen).toEqual([]);
+      .rejects.not.toThrow("over the cap");
+    expect(seen.length).toBeGreaterThan(0);
   });
 });

@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { num } from "../../../lib/format";
+import { uaeDayAt } from "../../../lib/uae-day";
 import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
 import { SERVICE_CHATS, serviceChat } from
   "../../../lib/service-chats";
@@ -68,7 +69,7 @@ export default async function Checkout({ params, searchParams }: {
       <input type="hidden" name="client" value={client} />
       <label className="grid gap-1 text-sm">{t("start")}
         <input type="date" name="start" required dir="ltr"
-          defaultValue={new Date().toISOString().slice(0, 10)}
+          defaultValue={uaeDayAt()}
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
       <label className="grid gap-1 text-sm">{t("days")}

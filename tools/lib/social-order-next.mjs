@@ -3,6 +3,7 @@
 // one-at-a-time order; `k` holds the doors of social-order-seams.mjs.
 import { withoutScreens } from './social-layout-screens.mjs';
 import path from 'node:path';
+import { withActions } from './actions.mjs';
 import { inParallel } from './parallel.mjs';
 import { PARALLEL } from './social-order-form.mjs';
 import { gateCopy, postingDays } from './social-order-text.mjs';
@@ -103,11 +104,12 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
     { brief: withoutScreens(brief), days, forms, seeds,
       platform: k.platform }, ask);
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
-    async (w0, i) => k.wished(c, o, await k.tagged(c, o, await k.designed(c, o,
+    async (w0, i) => withActions({ pieceId: `p${(one?.n ?? i) + 1}` },
+      async () => k.wished(c, o, await k.tagged(c, o, await k.designed(c, o,
       await k.vetted(c, o, await k.fresh(c, o,
         gateCopy(w0, languagesOf(brief)), `p${(one?.n ?? i) + 1}`)),
       undefined, `p${(one?.n ?? i) + 1}`,
-      lineOf(one?.n ?? i) ?? ''))));
+      lineOf(one?.n ?? i) ?? '')))));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
   // (one piece alone makes its own, from the same invented person)

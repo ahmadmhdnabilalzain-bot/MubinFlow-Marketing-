@@ -9,10 +9,11 @@ import { fileURLToPath } from 'node:url';
 import { assembleLean, gatedOf, leanRules, leftOutOf, roleText }
   from './lib/lean-door.mjs';
 import { open } from './lib/knowledge-pool.mjs';
-import { writeGated } from './door-ab.mjs';
+import { GATED_FILE, writeGated } from './door-ab.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const GATED = path.join(root, 'lab', 'door-ab', 'gated.json');
+const GATED = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gated-')),
+  'gated.json');
 const SERVICES = ['website', 'logo-and-identity', 'social-content',
   'social-campaigns', 'seo-geo', 'ugc-photo-video'];
 
@@ -57,7 +58,7 @@ test('4vh: the order is, in sequence, rules, pack, playbook, brief', () => {
 
 test('4vh: every rule of a service is whole in the prefix or in '
   + 'gated.json', () => {
-  writeGated(root);
+  writeGated(root, GATED);
   const g = JSON.parse(fs.readFileSync(GATED, 'utf8')).services;
   for (const s of SERVICES) {
     const { text } = leanRules([s], root);
@@ -117,4 +118,10 @@ test('4vh: a missing playbook or pack is refused, not skipped', () => {
   assert.throws(() => roleText('seo-specialist', 'no-such-playbook', root),
     /playbook no-such-playbook/);
   assert.throws(() => roleText('no-such-agent', '', root), /SKILL\.md/);
+});
+
+test('4vh: the filed gated.json is what the code gives today', () => {
+  writeGated(root, GATED);
+  assert.equal(fs.readFileSync(path.join(root, GATED_FILE), 'utf8'),
+    fs.readFileSync(GATED, 'utf8'), 'run: node tools/door-ab.mjs gated');
 });

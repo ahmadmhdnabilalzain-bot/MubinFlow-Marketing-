@@ -10,8 +10,8 @@ import { publishSite } from "./site-publish";
 export type Doc = { envelope: object; body: object };
 
 export async function saveBuild(h: ProdHost, client: string, job: string,
-  doc: Doc): Promise<void> {
-  await marketingSaveVersion({ store: h.ports.store,
+  doc: Doc) {
+  return marketingSaveVersion({ store: h.ports.store,
     now: h.time.iso } as never, { kind: "agent", id: "web-developer" },
   { client, jobNumber: job, envelope: { ...doc.envelope, client },
     body: doc.body });
@@ -33,21 +33,33 @@ function newestBuild(file: string) {
     `${all.length}|${last.buildDir}|${last.finished ?? ""}` } : null;
 }
 
+const keptPath = (s: Sync, n: number) =>
+  path.join(path.dirname(s.file), "docs", `website-build-${n}.json`);
+
+function keepDoc(s: Sync, n: number, doc: Doc): void {
+  const kept = keptPath(s, n);
+  if (fs.existsSync(kept)) return;
+  fs.mkdirSync(path.dirname(kept), { recursive: true });
+  fs.writeFileSync(kept, JSON.stringify(doc, null, 2) + "\n");
+}
+
 /** The build's document: kept beside the order, else the step's own. */
 function docOf(s: Sync, n: number): Doc | undefined {
-  const kept = path.join(path.dirname(s.file), "docs",
-    `website-build-${n}.json`);
+  const kept = keptPath(s, n);
   return fs.existsSync(kept)
     ? JSON.parse(fs.readFileSync(kept, "utf8")) as Doc : s.doc;
 }
 
-async function saveOnce(h: ProdHost, s: Sync, doc: Doc) {
+/** Why the filing was refused; null once the document stands. */
+async function saveOnce(h: ProdHost, s: Sync, doc: Doc):
+Promise<string | null> {
   const version = (doc.envelope as { version?: number }).version;
   const had = await h.ports.store.list(s.client, "document", (d) =>
     d.jobNumber === s.job && d.envelope.artifact === "website-build"
     && d.envelope.version === version);
-  if (had.ok && had.records.length > 0) return;
-  await saveBuild(h, s.client, s.job, doc);
+  if (had.ok && had.records.length > 0) return null;
+  const r = await saveBuild(h, s.client, s.job, doc);
+  return r.ok ? null : `${r.code}: ${r.message}`;
 }
 
 /** Saves and publishes the newest build unless that was done: idempotent
@@ -64,7 +76,15 @@ export async function syncBuild(h: ProdHost, s: Sync): Promise<void> {
   if (String(seen.rows[0]?.value) === built.stamp
     && (!served || fs.existsSync(served))) return;
   const doc = docOf(s, built.n);
-  if (doc) await saveOnce(h, s, doc);
+  const refused = doc ? await saveOnce(h, s, doc) : null;
+  if (doc && refused) {
+    // not marked done: the next pass files it again from this copy
+    keepDoc(s, built.n, doc);
+    await tellOnce(h, s.client, `filing:${key}:${built.stamp}`,
+      ["build-not-filed", s.job.toLowerCase()],
+      `build not filed for review, ${key}: ${refused}`);
+    return;
+  }
   publishSite(s.builds, s.job, path.dirname(s.file));
   await h.db.query("insert into host_kv values ('runner-built', $1, $2, "
     + "$3) on conflict (area, key) do update set value = excluded.value, "
@@ -72,10 +92,10 @@ export async function syncBuild(h: ProdHost, s: Sync): Promise<void> {
     h.time.iso()]);
 }
 
-type Teller = Pick<ProdHost, "db" | "ports" | "time">;
+export type Teller = Pick<ProdHost, "db" | "ports" | "time">;
 
 /** One word to our team for one mark, however often the runner passes. */
-async function tellOnce(h: Teller, client: string, mark: string,
+export async function tellOnce(h: Teller, client: string, mark: string,
   refersTo: string[], line: string): Promise<void> {
   const first = await h.db.query("insert into host_kv values "
     + "('runner-held', $1, '1', $2) on conflict (area, key) do nothing "

@@ -1,0 +1,25 @@
+// The people we invent and generate are adults. The rule and its words
+// are tools/lib/people-age.mjs; this only turns its refusal into ours.
+import { adultsOnly, MIN_AGE } from "../../../tools/lib/people-age.mjs";
+import { refuse } from "./answer";
+import type { Failure } from "./types";
+
+/** The refusal of the first text that asks for someone young. */
+export function refuseYoung(texts: readonly string[]): Failure | null {
+  try {
+    for (const t of texts) adultsOnly(t);
+    return null;
+  } catch (e) {
+    return refuse((e as Error).message);
+  }
+}
+
+/** A script character: `age` is what stands in the brackets. */
+export function refuseYoungPerson(name: string, age: string | undefined,
+  bio: string): Failure | null {
+  const years = /^\s*(\d{1,3})\s*$/.exec(age ?? "")?.[1];
+  if (years !== undefined && Number(years) < MIN_AGE) {
+    return refuse(`refused: ${name} is ${years}; adults only`);
+  }
+  return refuseYoung([`${name}, ${bio}`]);
+}

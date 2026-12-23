@@ -17,7 +17,7 @@
       "docs/standards/seo-geo-answer-blocks.md"
      ],
      "enforcedBy": "tools/lib/answer-block-gate.mjs#answerBlockFaults",
-     "how": "answerBlockFaults counts the words of the answer paragraph under every H1 and H2 (40 to 60 words)"
+     "how": "answerBlockFaults counts the words of the answer paragraph under every H1 and H2 (aim 40 to 60 words)"
     }
    ],
    "leftOut": [
@@ -81,7 +81,7 @@
       "docs/standards/seo-geo-answer-blocks.md"
      ],
      "enforcedBy": "tools/lib/answer-block-gate.mjs#answerBlockFaults",
-     "how": "answerBlockFaults counts the words of the answer paragraph under every H1 and H2 (40 to 60 words)"
+     "how": "answerBlockFaults counts the words of the answer paragraph under every H1 and H2 (aim 40 to 60 words)"
     }
    ],
    "leftOut": [

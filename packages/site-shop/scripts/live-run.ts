@@ -51,16 +51,16 @@ async function main(): Promise<void> {
   const store = memoryStore();
   const door = recordedDoor(ACCOUNT);
   const buyer = must(buyerFromForm(form));
-  const order = must(placeOrder({ id: "order-1", cart, catalog, policy,
-    buyer, now: NOW }));
-  store.put(order);
+  const order = must(await placeOrder({ id: "order-1", cart, catalog,
+    policy, buyer, now: NOW, store }));
+  await store.put(order);
   say("placed", { state: order.state, totalFils: order.totalFils });
   const page = must(await startPayment(store, door, policy.merchant,
     "order-1", "https://shop.example/thanks"));
   say("hosted page", page.url);
-  door.settle(store.get("order-1")!.payRef!, "paid");
+  door.settle((await store.get("order-1"))!.payRef!, "paid");
   const paid = must(await confirmPayment(store, door, "order-1", NOW));
-  const done = must(markDelivered(store, "order-1", NOW));
+  const done = must(await markDelivered(store, "order-1", NOW));
   say("states", [order.state, paid.state, done.state]);
   console.log("=== 5. what the door was told ===");
   for (const c of door.calls) say(c.call, c);
@@ -68,9 +68,9 @@ async function main(): Promise<void> {
     c.call === "begin" && c.req.payee === ACCOUNT));
   console.log("=== 6. refund by the client's rule ===");
   const late = "2026-12-29T09:00:00Z";
-  const r = requestRefund(store, policy.refund, "order-1", late);
+  const r = await requestRefund(store, policy.refund, "order-1", late);
   say("day 9", r.ok ? r.value.state : `${r.code}: ${r.reason}`);
   console.log("=== 7. the stored order ===");
-  console.log(JSON.stringify(store.get("order-1"), null, 1));
+  console.log(JSON.stringify((await store.get("order-1")), null, 1));
 }
 main().catch((e) => { console.error(e); process.exit(1); });

@@ -3,6 +3,7 @@
 // Every fact is a line of a signed document, never typed here.
 import fs from 'node:fs';
 import path from 'node:path';
+import { OWN_POSITIONING } from './positioning-own.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const SITE = 'jobs/mubinflow-ae-site';
@@ -42,6 +43,7 @@ export const SETS = {
       + 'decide.' },
   // its set is made once its app is built (4yy)
   Marketing: { page: '/marketing', shots: `${SHOTS}/marketing`,
+    positioning: OWN_POSITIONING.Marketing,
     waits: 'the app is not built yet' },
 };
 

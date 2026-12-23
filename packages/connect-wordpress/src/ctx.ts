@@ -37,12 +37,25 @@ export type Journal = {
   list(client: string, setId: string): Promise<Entry[]>;
 };
 
+type Turn = { shape: string; op: string;
+  steps: Record<string, string>; owner?: string; until?: number };
+/** The part of a connector ledger that gives one writer at a time
+ * across processes: `claim` is one conditional write in the Store. */
+export type TurnLedger = {
+  put(client: string, key: string, e: Turn): Promise<void>;
+  claim(client: string, key: string, e: Turn, now: number):
+  Promise<{ mine: boolean }>;
+};
+
 export type WordPressOptions = {
   secrets: MarketingSecrets;
   /** Covers `purpose` (default `site-integration`). */
   adapter: MarketingAdapterCapability; clock: MarketingClock;
   site: (client: string) => Site | undefined;
   purpose?: string; journal?: Journal;
+  /** Holds writing runs apart across processes; a host with more than
+   * one must give it. */
+  ledger?: TurnLedger;
   /** Only for a local mock server: lets `http://127.0.0.1` through. */
   allowLoopback?: boolean;
   http?: Http; timeoutMs?: number; maxBytes?: number;

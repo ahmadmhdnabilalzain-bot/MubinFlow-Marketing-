@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { decodeEntities } from './html-entities.mjs';
+import { altsInPlace } from './web-img.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -47,14 +48,38 @@ function closeOf(html, from, tag) {
   return null;
 }
 
+const OPENS = /<(\/?)([a-z][a-z0-9-]*)\b([^>]*?)(\/?)>/gi;
+const EMPTY = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img',
+  'input', 'link', 'meta', 'source', 'track', 'wbr']);
+
+/** The language the text at `at` is written in ('ar' or 'en'): the
+ * nearest `lang` around it, the page's own when nothing nearer. */
+export function langAt(html, at) {
+  const src = html.slice(0, at).replace(/<!--[\s\S]*?-->/g, '');
+  const around = [];
+  for (const [, close, name, attrs, self] of src.matchAll(OPENS)) {
+    const tag = name.toLowerCase();
+    if (close) {
+      const i = around.map((a) => a.tag).lastIndexOf(tag);
+      if (i >= 0) around.length = i;
+    } else if (!self && !EMPTY.has(tag)) {
+      around.push({ tag, lang: attr(`<x${attrs}>`, 'lang') });
+    }
+  }
+  const lang = around.findLast((a) => a.lang)?.lang ?? '';
+  return /^ar(-|$)/i.test(lang) ? 'ar' : 'en';
+}
+
 /** Every mount in the page, in document order: { id, tag, propsText,
  * open, inner, start, end }. A mount is any element that carries
  * data-mf-block, and may hold another mount. One that never closes is
  * reported as `broken`. */
 export function parseMounts(html) {
   const out = [];
-  const re = /<([a-z][a-z0-9]*)\b[^>]*\sdata-mf-block\s*=[^>]*>/gi;
+  // a quoted value may hold ">": the tag ends at the first one outside
+  const re = /<([a-z][a-z0-9]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
   for (let m = re.exec(html); m; m = re.exec(html)) {
+    if (!/\sdata-mf-block\s*=/i.test(m[0])) continue;
     const tag = m[1].toLowerCase();
     const c = closeOf(html, m.index, tag);
     const id = attr(m[0], 'data-mf-block');
@@ -67,9 +92,8 @@ export function parseMounts(html) {
 }
 
 /** The text of a mount's fallback with tags removed. */
-export const plainOf = (inner) => decodeEntities(inner
-  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
-  .replace(/<img\b[^>]*\balt="([^"]+)"[^>]*>/gi, ' $1 ')
+export const plainOf = (inner) => decodeEntities(altsInPlace(inner
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ''))
   .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 const PLACE = /^\/(models|media)\//;

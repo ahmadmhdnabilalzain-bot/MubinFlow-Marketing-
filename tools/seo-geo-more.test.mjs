@@ -51,3 +51,20 @@ for (const g of MORE) {
     assert.ok(g.run(s).length > 0, `${g.id} did not fail`);
   });
 }
+
+test('brand-hub finds an About page saved as about.html', () => {
+  const s = good();
+  s.pages[1] = { ...s.pages[1], path: '/en/about.html' };
+  assert.deepEqual(MORE.find((g) => g.id === 'brand-hub').run(s), []);
+});
+
+test('faq-present reads the page names the website build writes', () => {
+  const ld = `<script type="application/ld+json">${JSON.stringify({
+    '@type': 'SoftwareApplication',
+    '@id': `${O}/en/marketing.html#service` })}</script>`;
+  const s = good();
+  s.pages.push(page('/en/marketing.html', ld, `<h1>Marketing</h1>${
+    para(220)}`));
+  const gate = MORE.find((g) => g.id === 'faq-present');
+  assert.match(JSON.stringify(gate.run(s)), /marketing\.html/);
+});

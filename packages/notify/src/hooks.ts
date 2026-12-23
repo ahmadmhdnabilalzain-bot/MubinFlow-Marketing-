@@ -30,9 +30,12 @@ export type Tell = (client: string, kind: NotifyKind, key: string,
 
 export const tellerOf = (d: NotifyDeps): Tell =>
   async (client, kind, key, ref) => {
-    if (!await d.store.once(`${client}|${kind}|${key}`)) return false;
-    await notify(d, { client, kind, ...(ref ? { ref } : {}) });
-    return true;
+    const about = `${client}|${kind}|${key}`;
+    if (await d.store.seen(about)) return false;
+    // written first, marked after: a failed write is tried again
+    const out = await notify(d, { client, kind, key: about,
+      ...(ref ? { ref } : {}) });
+    return out.busy ? false : d.store.once(about);
   };
 
 /** The scheduler's channel, with the devices told as well. A push
@@ -89,9 +92,27 @@ async function questionWaiting(s: MarketingStoreOps, tell: Tell,
     `question:v${top.envelope.version}`);
 }
 
+/** How far back a sent message is still told of. */
+const RECENT_MS = 48 * 3_600_000;
+
+/** Messages lately sent whose telling did not get through (a bell write
+ * that failed): told again, once, by the same key as at sending. */
+async function messagesSent(s: MarketingStoreOps, tell: Tell,
+  client: string, now: number) {
+  const l = await s.list(client, "client-message", (m) => m.state === "sent"
+    && m.reason !== "support-forward"
+    && now - Date.parse(m.at) <= RECENT_MS);
+  if (!l.ok) return;
+  for (const { record: m } of l.records) {
+    const id = m.id.replace(/\/sent$/, "");
+    await tell(client, kindOfReason(m.reason), `msg:${id}`, id);
+  }
+}
+
 /** Tells of what is new in the flow for one client. */
 export async function watchClient(s: MarketingStoreOps, tell: Tell,
-  client: string): Promise<void> {
+  client: string, now = Date.now()): Promise<void> {
+  await messagesSent(s, tell, client, now);
   await conceptsReady(s, tell, client);
   await questionWaiting(s, tell, client);
 }
@@ -106,8 +127,9 @@ Promise<{ told: number; released: number }> {
     const r = await tell(...a); if (r) told++; return r;
   };
   const failed: string[] = [];
+  const now = (d.now ?? (() => new Date()))().getTime();
   for (const c of await d.clients()) {
-    await watchClient(d.ops, counted, c).catch((e) => {
+    await watchClient(d.ops, counted, c, now).catch((e) => {
       failed.push(`${c}: ${String((e as Error)?.message ?? e)}`);
     });
   }

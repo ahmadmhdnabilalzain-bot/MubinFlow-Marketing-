@@ -14,6 +14,9 @@ import { once, sendOnce } from "./ledger";
 import { ytPublish } from "./publish";
 import { authed } from "./session";
 
+/** The states a post holds once it is cleared to go out. */
+const APPROVED: readonly string[] = ["ready", "scheduled", "publishing"];
+
 type Writes = Pick<MarketingConnector, "publish" | "removePost" | "reply"
   | "moderate" | "listConversations">;
 const bad = (m: string) => marketingRefuse("invalid-input", m);
@@ -35,6 +38,9 @@ async function publish(ctx: YtCtx, client: string,
   const post = p.value;
   if (post.client !== client) return marketingRefuse("client-mismatch",
     "that post belongs to another client");
+  if (!APPROVED.includes(post.state)) return marketingRefuse(
+    "not-permitted", `a post in state "${post.state}" is not approved, `
+    + "so it is not published");
   if (post.platform !== PLATFORM) return marketingRefuse(
     "operation-not-offered", `${post.platform} is not published to here`);
   if (post.words !== undefined && !marketingIsPlainText(post.words)) {

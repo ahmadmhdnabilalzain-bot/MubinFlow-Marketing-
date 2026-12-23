@@ -6,6 +6,7 @@
 // it through the queue and returns every file made. The caller supplies
 // the seconds of any input film, which fal bills (fal-cost.ts).
 import { premake, type Plan } from "../../../tools/lib/pre-make.mjs";
+import { refuseYoung } from "./adults";
 import { noPlan, refuse } from "./answer";
 import { falSpec } from "./adapter-fal";
 import {
@@ -15,14 +16,14 @@ import { refuseCopied, promptsOf, type NoteCheck } from "./copy-guard";
 import { falCost, type CostFacts } from "./fal-cost";
 import { falEndpoint, falFunctions, validateFal } from "./fal-ops";
 import { genModelOf } from "./gen-models";
-import { runQueued } from "./queue-film";
+import { resumeQueued, runQueued } from "./queue-film";
 import { FAL_ENDPOINTS } from "./fal-ops";
 import type { FalMuseInputs } from "./fal-types-muse";
 import type { FalNb3Inputs } from "./fal-types-nb3";
 import type { FalWanInputs } from "./fal-types-wan";
 import type { FalFluxInputs } from "./fal-types-flux";
 import type { FalMuseimageInputs } from "./fal-types-museimage";
-import type { CallContext, Failure } from "./types";
+import type { CallContext, Failure, PaidJob } from "./types";
 
 /** Every endpoint of the allowed models with its typed input: each
  * field of fal's schema (generated: fal-types-*.ts). */
@@ -52,6 +53,8 @@ export function planFalOp(model: string, fn: string,
     falFunctions(id).join(", ")}`);
   const copied = refuseCopied(promptsOf(input), o.check);
   if (copied) return copied;
+  const young = refuseYoung(promptsOf(input));
+  if (young) return young;
   const put = applyUploads(endpoint, input, uploads);
   if ("ok" in put) return put as Failure;
   const v = validateFal(endpoint, put);
@@ -101,4 +104,19 @@ Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
   if (!got.ok) return got;
   return { ok: true, files: [got.got.bytes, ...(got.got.more ?? [])],
     id: got.got.id, cost: op.cost, uploads: op.uploads };
+}
+
+/** Looks up a picture or film already paid for, by the job it was
+ * accepted as: status, result and file reads only. */
+export async function resumeFalJob(c: CallContext,
+  o: { endpoint: string; job: PaidJob }):
+Promise<{ ok: true; files: Uint8Array[]; id: string } | Failure> {
+  const ep = FAL_ENDPOINTS[o.endpoint];
+  if (!ep) return refuse(`"${o.endpoint}" is not an endpoint of an allowed `
+    + "model (LEDGER 4pa, 4pc)");
+  const got = await resumeQueued(c, falSpec(o.endpoint, {}, noun(ep.model)),
+    "fal", o.job);
+  if (!got.ok) return got;
+  return { ok: true, files: [got.got.bytes, ...(got.got.more ?? [])],
+    id: got.got.id };
 }

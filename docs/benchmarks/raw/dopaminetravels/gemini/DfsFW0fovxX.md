@@ -109,7 +109,7 @@ Fast-paced, approximately 4 to 5 cuts per 10 seconds.
 ## ending_and_cta
 
 White end-card with Dopamine Travel logo, 'المقاعد محدودة', orange 'احجز الآن'
-button, website (dopaminetravel.com), and WhatsApp (+971 4577 3380).
+button, website (dopaminetravel.com), and WhatsApp ([phone]).
 
 ## ai_generation_notes
 

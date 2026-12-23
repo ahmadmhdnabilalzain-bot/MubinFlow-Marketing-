@@ -21,7 +21,7 @@ import { charged, keyRefused, providerWords, refuse, unknownCharge }
 import { asJson, elevenSend, type Part } from "./eleven-call";
 import { ELEVEN_MORE_PRICES } from "./eleven-prices";
 import { priceOf } from "./prices";
-import type { CallContext, Failure } from "./types";
+import type { CallContext, Failure, Meter } from "./types";
 
 export type DubSource = { url: string } | { bytes: Uint8Array;
   filename: string; mime: string };
@@ -63,8 +63,10 @@ Promise<{ ok: true; projectId: string; status: string } | Failure> {
   ...(a.sourceLanguage ? [{ name: "source_language",
     value: a.sourceLanguage }] : []),
   ...(a.keyterms ?? []).map((value) => ({ name: "keyterms", value }))];
+  // the project is charged for one language as it is made
   const got = await elevenSend(c, { method: "POST", form,
-    path: "/v1/dubbing/project" });
+    path: "/v1/dubbing/project", meter: { seconds: a.seconds,
+      languages: 1, model: a.model ?? "dubbing_v2" } });
   if (!got.ok) return got;
   const j = asJson(got.res);
   if (!j.ok) return j;
@@ -92,14 +94,16 @@ function target(res: Parameters<typeof asJson>[0]): Target | Failure {
 
 /** Adds a language to dub into: the call that is billed. */
 export async function addDubLanguage(c: CallContext, projectId: string,
-  language: string, cloningStrength?: number): Promise<Target | Failure> {
+  language: string, cloningStrength?: number, meter?: Meter):
+  Promise<Target | Failure> {
   if (!projectId || !language) return refuse("a language is added to a "
     + "project by its id");
   if (cloningStrength !== undefined && !(Number.isInteger(
     cloningStrength) && cloningStrength >= 0 && cloningStrength <= 10)) {
     return refuse("cloning strength is a whole number from 0 to 10");
   }
-  const got = await elevenSend(c, { method: "POST", json: {
+  const got = await elevenSend(c, { method: "POST",
+    ...(meter ? { meter } : {}), json: {
     target_language: language, ...(cloningStrength === undefined ? {}
       : { voice_settings: { cloning_strength: cloningStrength } }) },
   path: `/v1/dubbing/project/${encodeURIComponent(projectId)}/language` });

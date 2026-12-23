@@ -112,7 +112,7 @@ export async function claudeAsk({ model, system = "", task, files = [],
   const alias = aliasOf(model);
   return gatedCommand({ provider: "anthropic", model, query: task,
     actions, actionText: `${system}\n${task}`,
-    stepKind: step === "review" ? "review" : "make",
+    stepKind: step === "review" ? "review" : "make", askStep: step,
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
       task, files.length, warmth(k, model)),
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
@@ -127,7 +127,7 @@ export async function claudeAsk({ model, system = "", task, files = [],
     const served = Object.keys(j.modelUsage ?? {});
     const at = servedAs(model, served);
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);
-    return { text: j.result, costUsd: j.total_cost_usd ?? 0, model: at,
+    return { text: j.result, costUsd: j.total_cost_usd ?? null, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),
         // the pictures the call carried, for the usage line (fix-seat-sees)
         images: content.filter((b) => b.type === 'image').length } };

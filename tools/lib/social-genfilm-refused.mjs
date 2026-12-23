@@ -1,0 +1,60 @@
+// What the realism judge refused, remembered beside the paid store
+// (LEDGER 4zj): a refused shot is dropped from what is kept as paid for
+// and its next ask carries the judge's reason; the shots it accepted are
+// held for that next run, though the frame they open on will be new.
+// An accepted shot is not judged again while its bytes are the same.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+
+const sha = (x) => createHash('sha256').update(x).digest('hex');
+const read = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return {};
+  }
+};
+
+/** The memory of one film (`id`) in its folder. `entry(key)` is the
+ * path of a paid answer, without its ending. */
+export function refusals({ dir, id, entry }) {
+  const file = path.join(dir, 'paid', `refused-${id}.json`);
+  const was = read(file);
+  const memo = { notes: was.notes ?? {}, held: was.held ?? {},
+    passed: was.passed ?? [] };
+  const asked = new Map();
+  const save = () => {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(memo));
+  };
+  const drop = (key) => ['json', 'bin'].forEach((x) =>
+    fs.rmSync(`${entry(key)}.${x}`, { force: true }));
+  return {
+    /** A shot was asked: `words` name the ask but for its first frame. */
+    asked(shot, key, words) {
+      asked.set(shot, [...asked.get(shot) ?? [], { key, words }]);
+    },
+    /** The accepted answer held for this ask, or undefined. */
+    heldFor: (shot, words) => memo.held[shot]
+      ?.find((h) => h.words === words)?.key,
+    /** The words to add to a shot's scene after a no; '' without one. */
+    note(shot, scene) {
+      const n = memo.notes[shot];
+      return n?.scene === scene ? ` ${n.why}` : '';
+    },
+    passed: (video) => memo.passed.includes(sha(fs.readFileSync(video))),
+    /** After the look: `ok` shots {id, file}, `no` {id, scene, why}. */
+    judged({ ok, no }) {
+      memo.passed.push(...ok.map((s) => sha(fs.readFileSync(s.file))));
+      memo.held = {};
+      for (const s of no) {
+        (asked.get(s.id) ?? []).forEach((a) => drop(a.key));
+        memo.notes[s.id] = { scene: s.scene,
+          why: String(s.why) };
+      }
+      if (no.length) for (const [shot, list] of asked) {
+        if (!no.some((s) => s.id === shot)) memo.held[shot] = list;
+      }
+      save();
+    },
+  };
+}

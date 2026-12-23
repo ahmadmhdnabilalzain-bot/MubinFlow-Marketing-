@@ -36,7 +36,7 @@ function notCurrent(root, todo, sources, run) {
 }
 
 /** Writes each file as given (bytes, or null to remove) and measures. */
-async function measureAt(root, j, ctx, files, opts) {
+export async function measureAt(root, j, ctx, files, opts) {
   for (const [rel, bytes] of files) {
     if (bytes) j.write(rel, bytes); else j.remove(rel);
   }
@@ -52,7 +52,7 @@ function seatOf(root, rel) {
     segment: mine[0]?.segment ?? "none" };
 }
 
-function recordsOf(root, todo, now, before, after, moved, opts) {
+export function recordsOf(root, todo, now, before, after, moved, opts) {
   const date = opts.date ?? new Date().toISOString().slice(0, 10);
   return todo.map((rel) => {
     const { services, segment } = seatOf(root, rel);

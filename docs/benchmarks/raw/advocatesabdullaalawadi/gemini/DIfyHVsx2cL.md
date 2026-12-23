@@ -6,7 +6,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **format_and_length**: Vertical video, 9:16, 1:20
 
 **hook_first_2s**: 00:00–00:02: Teal-tinted office shot with yellow box title
-  'THE JOURNEY OF ABDULLA ALAWADI: HOW IT ALL BEGAN' and company logo.
+  'THE JOURNEY OF [Lawyer A]: HOW IT ALL BEGAN' and company logo.
 
 **shots_each_type_framing_move**: 00:00–00:02: Medium shot of man at desk with
   another person's back, static; 00:02–01:17: Medium shot of man sitting in
@@ -35,8 +35,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: Teal color overlay on intro and outro; subtle background blur.
 
 **motion_graphics_and_onscreen_type**: 00:00–00:02: Yellow rectangular outline
-  around white text 'THE JOURNEY OF ABDULLA ALAWADI: HOW IT ALL BEGAN' and
-  blue/white logo 'ABDULLA ALAWADI & ASSOCIATES'; 01:17–01:20: Logo repeated.
+  around white text 'THE JOURNEY OF [Lawyer A]: HOW IT ALL BEGAN' and
+  blue/white logo '[Lawyer A] & ASSOCIATES'; 01:17–01:20: Logo repeated.
 
 **captions_or_subtitles_on_screen**: 00:03–01:16: Large, bold, white uppercase
   English subtitles centered at the bottom, with the currently spoken word
@@ -53,7 +53,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Very slow, ~0.25 cuts per 10s (only 3 shots total).
 
-**ending_and_call_to_action**: Ends with the firm's logo 'ABDULLA ALAWADI &
+**ending_and_call_to_action**: Ends with the firm's logo '[Lawyer A] &
   ASSOCIATES' over the office shot; no explicit call to action.
 
 **what_it_does**: Shares the founder's personal backstory of leaving the Dubai
