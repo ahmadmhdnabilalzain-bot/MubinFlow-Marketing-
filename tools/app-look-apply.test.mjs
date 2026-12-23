@@ -9,7 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { apply, applyProblems, restore, sayYes } from
   './lib/app-look/apply.mjs';
-import { partFile } from './lib/app-look/build.mjs';
+import { partFile, todays } from './lib/app-look/build.mjs';
+import { readOf } from './lib/app-look/read.mjs';
 import { ROOT } from './lib/app-look/capture.mjs';
 import { faultsOf, returnsOf, weightKb } from './lib/app-look/checks.mjs';
 import { cssFaults, wrapCss } from './lib/app-look/css.mjs';
@@ -125,4 +126,25 @@ test('a focus fault the app has today is told, not sent back', () => {
   const faults = faultsOf(rows, new Set(), { home: { unseen: ['a "Go"'] } });
   assert.deepEqual(faults.map((f) => f.old), [true, false]);
   assert.equal(returnsOf(faults).shell.length, 1);
+});
+
+test('a screen\'s maker is told the faults it has today, each once', () => {
+  const f = { id: 'tap', level: 'warn', where: 'a', note: '20x20' };
+  const row = { screen: 'chat', lang: 'en', findings: [f] };
+  const told = todays({ screens: [row, row, { ...row, screen: 'home' }] },
+    ['chat']);
+  assert.equal(told, 'chat en: tap a: 20x20');
+});
+
+test('the read step\'s faults are read from private, not from docs', () => {
+  const file = path.join(tmp(), 'order.json');
+  newOrder(file);
+  for (const d of ['docs', 'private']) {
+    fs.mkdirSync(path.join(path.dirname(file), d));
+  }
+  const put = (f, v) => fs.writeFileSync(path.join(path.dirname(file), f),
+    JSON.stringify(v));
+  put('docs/app-read.json', { screens: [{ name: 'n' }] });
+  put('private/read-findings.json', { n: [{ id: 'tap' }] });
+  assert.deepEqual(readOf(file).screens[0].findings, [{ id: 'tap' }]);
 });

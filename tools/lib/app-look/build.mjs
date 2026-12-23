@@ -85,10 +85,21 @@ async function taskOf(ctx, part, faults) {
   return `${head}\n\n${data('the design system already in force',
     fs.readFileSync(partFile(ctx.file, 'system'), 'utf8'))}\n\n`
     + `${outlines.join('\n\n')}\n\n${screenText(read, ids)}\n\n`
+    + `${data('faults these screens have today: mend them', todays(read, ids)
+      || 'none found')}\n\n`
     + `Write the stylesheet for these screens only: ${ids.join(', ')}, with `
     + 'their empty, loading and error states. Reach them by the classes and '
     + 'attributes shown, scoped so no other screen changes. '
     + `${RULES}${again}`;
+}
+
+/** The faults these screens have today, each once: told to the maker. */
+export function todays(read, ids) {
+  const lines = read.screens.filter((r) => ids.includes(r.screen))
+    .flatMap((r) => r.findings.filter((f) => /^(contrast|tap|overflow|rtl)$/
+      .test(f.id)).map((f) => `${r.screen} ${r.lang}: ${f.id} ${f.where}: ${
+      f.note}`));
+  return [...new Set(lines)].join('\n');
 }
 
 /** Makes (or, told faults, remakes) one part until code finds no fault. */

@@ -8,8 +8,19 @@ import { captureShots, ROOT, screenList, shotsOf } from './capture.mjs';
 import { dirOf, fileRecord, shaFile } from './order.mjs';
 
 export const workOf = (file, ...p) => path.join(dirOf(file), 'work', ...p);
-export const readOf = (file) => JSON.parse(fs.readFileSync(
-  path.join(dirOf(file), 'docs', 'app-read.json'), 'utf8'));
+// today's faults are a list of the app's weaknesses: never in a pushed file
+const faultsFile = (file) => path.join(dirOf(file), 'private',
+  'read-findings.json');
+
+/** What was read, with each shot's faults put back where they are kept. */
+export function readOf(file) {
+  const doc = JSON.parse(fs.readFileSync(path.join(dirOf(file), 'docs',
+    'app-read.json'), 'utf8'));
+  const kept = fs.existsSync(faultsFile(file))
+    ? JSON.parse(fs.readFileSync(faultsFile(file), 'utf8')) : {};
+  return { ...doc, screens: doc.screens.map((r) => ({ ...r,
+    findings: kept[r.name] ?? r.findings ?? [] })) };
+}
 
 /** The two made-up worlds, seeded once per run folder. */
 export function worldsOf(file) {
@@ -51,7 +62,10 @@ export async function readApp(file, order, { only, log } = {}) {
     && r.at === '/sign-in'));
   if (lost.length) throw new Error(`not read: ${lost.map((r) => r.name)
     .join(', ')}`);
-  const doc = { screens: rows.map((r) => ({ ...r,
+  fs.mkdirSync(path.dirname(faultsFile(file)), { recursive: true });
+  fs.writeFileSync(faultsFile(file), JSON.stringify(Object.fromEntries(
+    rows.map((r) => [r.name, r.findings]))));
+  const doc = { screens: rows.map(({ findings, ...r }) => ({ ...r,
     file: path.relative(dirOf(file), r.file) })), before: keepBefore(file,
     rows) };
   const out = path.join(dirOf(file), 'docs', 'app-read.json');
