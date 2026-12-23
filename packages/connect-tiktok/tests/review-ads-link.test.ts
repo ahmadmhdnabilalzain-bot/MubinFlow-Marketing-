@@ -13,6 +13,22 @@ const ask = { platform: "tiktok-ads", from: "2026-12-01",
 const empty = () => at("GET", REPORT, () => json(200, { code: 0,
   message: "OK", data: { list: [], page_info: { total_page: 1 } } }));
 
+const plan = (advertiserId: string) => ({ id:
+  "7d0a0000-0000-4000-8000-0000000000e9", client: CLIENT,
+  period: "2026-12-01-31d", statusAtCreation: "paused", common: {
+    objective: "sales", total: "400.00",
+    budget: { amount: "50.00", per: "day" }, schedule: {
+      start: "2026-12-10T08:00:00.000Z",
+      end: "2026-12-12T08:00:00.000Z" }, audiences: [AUD],
+    placements: ["feed"], bidding: { strategy: "lowest-cost" },
+    creative: [CR], tracking: { pixel: "P1", conversion: "SHOPPING",
+      utm: {} } }, platform: { platform: "tiktok-ads", settings: {
+    limit: "500.00", advertiserId, locationIds: ["290557"],
+    posts: { [CR]: "7100" }, identityType: "TT_USER", identityId: "id1",
+    landingUrl: "https://a.example.ae/x" } } });
+const AUD = "7d0a0000-0000-4000-8000-000000000001";
+const CR = "7d0a0000-0000-4000-8000-0000000000c1";
+
 async function content() {
   const r = await rig([tokens({ scope: ["user.info.basic",
     "user.info.profile", "4"] }).h, user(), empty()]);
@@ -100,4 +116,22 @@ describe("the content sign-in", () => {
       expect((await r.host.ports.store.get(CLIENT, "connection",
         "tiktok")).ok).toBe(false);
     });
+});
+
+describe("a link made for reading only", () => {
+  it("makes no campaign and sends nothing", async () => {
+    const r = await content();
+    await adsSignedIn(r, "7001", ["4"], { readOnly: true });
+    await r.host.ports.store.create(CLIENT, "audience-spec", { id: AUD,
+      client: CLIENT, platform: "tiktok", name: "UAE", settings: {},
+      source: "targeting", targeting: { locations: ["AE"], languages: [],
+        interests: [] } });
+    const n = r.seen.length;
+    const made = await r.connector.createCampaign(
+      r.host.capabilities.worker, CLIENT, { idempotencyKey:
+        "read-only-0001", spec: plan("7001") } as never);
+    expect(made).toMatchObject({ ok: false, code: "not-permitted" });
+    expect((made as { message: string }).message).toContain("reading only");
+    expect(r.seen).toHaveLength(n);
+  });
 });

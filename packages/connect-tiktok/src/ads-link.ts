@@ -62,10 +62,11 @@ type Grant = { accessToken: string; scopes?: string[];
 
 async function keepAds(ctx: TtCtx, client: string, g: Grant,
   advertiser: string, i: { accountLabelData: string;
-    consents: Link[2]["consents"] }) {
+    consents: Link[2]["consents"]; readOnly?: boolean }) {
   const sealed = await sealSession(ctx, client, { v: 1,
     access: g.accessToken, openId: "business", advertisers: [advertiser],
     ...(g.scopes ? { scopes: g.scopes } : {}),
+    ...(i.readOnly ? { readOnly: true } : {}),
     ...(g.refreshToken ? { refresh: g.refreshToken } : {}),
     ...(g.accessAt ? { accessAt: g.accessAt } : {}),
     ...(g.refreshAt ? { refreshAt: g.refreshAt } : {}) });
@@ -103,7 +104,8 @@ export function tiktokAdsSignIn(ctx: TtCtx) {
      * advertiser account the client entered. */
     complete: async (cap: Link[0], client: string, i: { state: string;
       authCode: string; seat: string; advertiserId: string;
-      accountLabelData: string; consents: Link[2]["consents"] }) => {
+      accountLabelData: string; consents: Link[2]["consents"];
+      readOnly?: boolean }) => {
       if (!marketingHolds(cap, "link")) return marketingRefuse(
         "not-permitted", "the linking service alone links");
       if (!/^\d{1,30}$/.test(String(i?.advertiserId))

@@ -657,6 +657,17 @@
       "stepsLead": "A target, not a promise. You started at {start} a month.",
       "stepsPath": "Path: day 30 {a}–{b}, day 60 {c}–{d}, day 90 {e}–{f}."
     },
+    "adsRead": {
+      "link": "Link your TikTok ads account",
+      "line": "So we can read the ad spend and results of your account.",
+      "title": "Link your TikTok ads account",
+      "what": "We read your ad spend and results. You sign in on TikTok.",
+      "never": "This link only reads. It makes and changes no ads.",
+      "number": "Your TikTok advertiser account number",
+      "digits": "Give the number only, digits with no spaces.",
+      "use": "Use this number",
+      "failed": "The sign-in did not finish. Check the number and try again."
+    },
     "connect": {
       "back": "Platforms",
       "title": "Connect {p}",
@@ -1610,6 +1621,7 @@
     "clientJob": "Your website job",
     "clientPlan": "Your plan",
     "clientConnectId": "Connect",
+    "clientAdsAccount": "TikTok ads account",
     "adsPreview": "Your ads plan",
     "clientFigures": "My figures",
     "clientAdsFigures": "Your ads figures",

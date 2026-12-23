@@ -211,6 +211,8 @@ export function tiktokCampaigns(ctx: TtCtx): Creates {
     if (!m.ok) return m;
     const o = await openAds(ctx, client);
     if (!o.ok) return o;
+    if (o.session.readOnly) return marketingRefuse("not-permitted",
+      "that advertising link is for reading only; no campaign is made");
     const other = notTheirs(o.session.advertisers, m.made.s.advertiserId);
     if (other) return other;
     return once(ctx, client, i.idempotencyKey, "createCampaign", i,
