@@ -1,0 +1,124 @@
+{
+ "directions": [
+  {
+   "id": "a",
+   "name": "Orbit Glass",
+   "idea": "Your work floats as a few panes of frosted glass in deep space, with thin metal rings showing at a glance how far your order and targets have come.",
+   "material": "SPACE: real depth on three levels only: the void, one large glass pane in focus, and the next pane waiting behind it, smaller and softer. GLASS: heavy backdrop blur with enough tint for text to stay readable, a 0.5 px light-catching top edge, soft ink-tinted occlusion and 2% grain. No card inside a card. LIGHT: one cool key light from the upper left. A narrow pearl-like iridescence appears only on metal ring edges and the top edge of the focused pane, never on text or as a glow. ICONS: bare 1.25 px strokes with no tinted circles. HOME: one ring with four arcs for Received, In progress, Delivered and Closed, with In progress lit gold. See progress sits below it, and 'Something waits for you' is the second pane. Jump to is one pane of hairline rows, and Now and next is a thread of light through open space. CHAT: your messages sit on raised glass, the agent's words sit directly on the void, and the services become one swipeable rail. PIECE REVIEW: the picture is the pane, untinted and edge to edge, with Approve on a solid gold bar below. FIGURES: each target has one ring with its current figure inside and its path range as a fine band on the same ring. The daily chart opens beneath it. STATUS: a 4 px dot and plain words, with a filled dot for Behind and a hollow dot for Ahead. FALLBACK: without WebGL or blur, panes become solid surfaces and rings become still drawings.",
+   "type": "Airy and calm. Inter Display 300 to 400 for large headings and figures (40 to 56 px, tracking -0.03 em), Inter 400 and 500 for body at 16 px, tabular figures throughout. Arabic: IBM Plex Sans Arabic 300 for large display only, 400 and 500 elsewhere, line height 1.7, no tracking. Latin names and dates are kept as isolated left-to-right runs.",
+   "movement": "Depth travel. Opening a row brings its pane forward from behind on a spring (300, 28, 0.8) while the current one recedes, and the ring you tapped becomes the next screen's header. Rings turn a few degrees to settle when their state changes, then rest. Pane edges catch the light as the page scrolls. Press gives a brightness lift and scale 0.985 within 50 ms. Aim is 60 fps, with the scene paused off screen. Reduced motion gives still panes and short fades. In Arabic, ring direction and travel are mirrored.",
+   "palette": {
+    "dark": {
+     "ground": "#08080A",
+     "surface": "rgba(35,43,54,0.62)",
+     "raised": "rgba(67,76,89,0.58)",
+     "solidFallback": "#161C25",
+     "ink": "#F4F6F8",
+     "ink2": "#AEB7C4",
+     "quiet": "#8C96A5",
+     "hairline": "rgba(244,246,248,0.06)",
+     "accent": "#F7C948",
+     "onAccent": "#10151C",
+     "edge": "#AEB7C4"
+    },
+    "light": {
+     "ground": "#DCE1E8",
+     "surface": "rgba(244,246,248,0.68)",
+     "raised": "rgba(244,246,248,0.90)",
+     "solidFallback": "#EDF0F4",
+     "ink": "#10151C",
+     "ink2": "#434C59",
+     "quiet": "#434C59",
+     "hairline": "rgba(16,21,28,0.06)",
+     "accent": "#F7C948",
+     "accentMark": "#7A5C0C",
+     "onAccent": "#10151C",
+     "edge": "#5B6471"
+    }
+   },
+   "shader": "searchlight-sweep",
+   "file": "directions/a.html",
+   "sha256": "59180d934b66fa9742f8a6d8c1ecd34860515b427aa8b790ff79afcc7bb9612c",
+   "openChecks": 0
+  },
+  {
+   "id": "b",
+   "name": "Daylight Gallery",
+   "idea": "The app reads like a beautifully lit exhibition of your business, with no boxes at all: large words, your own pictures and generous space.",
+   "material": "SPACE: one continuous architectural wall, organised by a strict start edge, an asymmetric column and wide intervals. There are no cards, panes or rings. MATERIAL: fine matt plaster. Only two things stand off the wall, your pictures mounted like prints and the one main action as a solid ink slab. LIGHT: daylight from a high window falls across the top of each screen as a soft slanted band with true contact shadows under the prints. At night the same room is lit by one warm picture light. HOME: 'Your work' is set very large. The order stage is one sentence-sized 'In progress' with the four stage names on a single measured line beneath. 'What waits for me 4' and 'Questions for me 14' are large figures set into the wall with their labels beside them. The other Jump to entries form a plain index. Now and next is a numberless exhibition list, with the current step set large and later steps small. CHAT: a printed interview, with the agent's questions large at the start edge, your answers indented in ink2 and times in the margin. The services are one swipeable line of words with an ink underline. PIECE REVIEW: one print fills the wall, its caption sits below like a gallery label, and Approve spans the foot. The change choices are a typeset list. FIGURES: 5,346 and 439 are the exhibits, very large, each with its path range and chart drawn straight on the wall. Post figures become aligned columns that can be scanned. STATUS: a short gold bar at the start edge means attention, and it always comes with words.",
+   "type": "Editorial and high in contrast of size. Inter Display 500 at 48 to 72 px for the one thing on each screen (tracking -0.035 em), then a sharp drop to Inter 16 px body and 13 px labels, with little in between. Tabular figures. Arabic: IBM Plex Sans Arabic 600 for display and 400 for body, line height 1.6 or more, no tracking, with layouts composed for right to left rather than flipped.",
+   "movement": "Quiet horizontal hanging. Moving between screens slides the wall sideways like walking to the next work, and the large figure or picture you chose stays and resizes into its new place. The band of daylight shifts slightly with scroll. Approve presses the slab into the wall and its label confirms in place. There are no scroll fade-ups and no counting numbers. Springs are 300, 28, 0.8 and the walk direction mirrors in Arabic. Reduced motion gives a plain 150 ms fade and fixed light.",
+   "palette": {
+    "light": {
+     "ground": "#F4F6F8",
+     "daylight": "rgba(247,201,72,0.10)",
+     "shade": "#E3E7ED",
+     "ink": "#10151C",
+     "ink2": "#434C59",
+     "quiet": "#5B6471",
+     "hairline": "rgba(16,21,28,0.06)",
+     "accent": "#F7C948",
+     "accentMark": "#7A5C0C",
+     "action": "#10151C",
+     "onAction": "#F4F6F8"
+    },
+    "dark": {
+     "ground": "#10151C",
+     "daylight": "rgba(247,201,72,0.07)",
+     "shade": "#08080A",
+     "ink": "#F4F6F8",
+     "ink2": "#AEB7C4",
+     "quiet": "#8C96A5",
+     "hairline": "rgba(244,246,248,0.06)",
+     "accent": "#F7C948",
+     "accentMark": "#F7C948",
+     "action": "#F4F6F8",
+     "onAction": "#10151C"
+    }
+   },
+   "shader": null,
+   "file": "directions/b.html",
+   "sha256": "bb9320bbadecf77826da65a0e4277c86de06c262ad3a3054b033625d25aa82ad",
+   "openChecks": 0
+  },
+  {
+   "id": "c",
+   "name": "The Machined Line",
+   "idea": "Your whole order is one solid metal track running into the distance, and you always see where you are on it and what comes next.",
+   "material": "SPACE: a single perspective route seen at a low angle. The present is close and large, what is done lies behind, and what is coming recedes. MATERIAL: brushed and anodised metal with bevelled edges, like a precision instrument, with solid surfaces and no transparency. LIGHT: a low raking light from one side. A thin iridescent reflection slides along the bevels, and gold marks only the point where you are now. HOME: the track is the screen. The station 'Pay in full, so the design work can start' stands forward as a solid block carrying the action. Received, In progress, Delivered and Closed are four notches in a fixed rail at the top. Waiting items, with their counts 4 and 14 and 2 / 6, sit in a solid drawer within thumb reach, and the rest of Jump to is inside it. CHAT: each service is its own track, chosen from a sliding selector, with messages docked alternately on its two sides and the reply field machined into the foot. PIECE REVIEW: the post sits in a bevelled tray. Approve is a large solid key, 'Say no, with a comment' is a smaller key beside it, and the small changes are a row of selector switches. FIGURES: each target is a straight ruled gauge, with the path range engraved as a slot and your figure as a solid marker sitting inside or short of it. The day-by-day chart is etched below. STATUS: notch shape plus words, so colour is never the only sign.",
+   "type": "Compact and engineered. Inter Display 600 at 28 to 40 px with tracking -0.02 em, Inter 500 for labels in sentence case, large tabular figures aligned on a common baseline and tight 4 px-grid spacing. Arabic: IBM Plex Sans Arabic 600 and 500, body 16 px at line height 1.6, no tracking.",
+   "movement": "Mechanical travel along the route. Native scroll moves the view down the track and the reflection on the bevels follows your thumb. When a step is done, its block seats into the track and the next one rises forward. Keys and switches travel a few pixels with a firm, short spring and no bounce. Opening a station expands it from its own place on the line. In Arabic the light, gauges and travel are mirrored. Reduced motion shows the same track flat and still.",
+   "palette": {
+    "dark": {
+     "ground": "#10151C",
+     "track": "#232B36",
+     "surface": "#2B3441",
+     "bevel": "#5B6471",
+     "ink": "#F4F6F8",
+     "ink2": "#C3CAD5",
+     "quiet": "#AEB7C4",
+     "hairline": "rgba(244,246,248,0.06)",
+     "accent": "#F7C948",
+     "onAccent": "#10151C"
+    },
+    "light": {
+     "ground": "#DDE2E9",
+     "track": "#AEB7C4",
+     "surface": "#EDF0F4",
+     "bevel": "#F4F6F8",
+     "ink": "#10151C",
+     "ink2": "#232B36",
+     "quiet": "#434C59",
+     "hairline": "rgba(16,21,28,0.06)",
+     "accent": "#F7C948",
+     "accentMark": "#10151C",
+     "onAccent": "#10151C"
+    }
+   },
+   "shader": "brushed-disc",
+   "file": "directions/c.html",
+   "sha256": "7769ebe03ff3b740fbc6d97c20e686f659f8bd6ec8a39c55b1871bd951201c90",
+   "openChecks": 0
+  }
+ ]
+}

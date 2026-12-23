@@ -1,5 +1,6 @@
 // Renders views and a turntable loop with the browser that is already
 // on the machine (playwright chromium, software GL).
+import { rgbTo709 } from '../rec709.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -78,6 +79,8 @@ export async function encodeLoop(out, fps, count, frameAt) {
     'mjpeg',
     '-i',
     '-',
+    '-vf',
+    rgbTo709(),
     '-c:v',
     'libx264',
     '-pix_fmt',

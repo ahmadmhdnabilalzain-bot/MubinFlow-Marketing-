@@ -1,0 +1,26 @@
+{
+ "widths": [390, 1440],
+ "langs": ["en", "ar"],
+ "themes": ["light", "dark"],
+ "screens": [
+  {"id": "home", "world": "demo", "who": "owner", "path": "/client"},
+  {"id": "sign-in", "world": "demo", "who": null, "path": "/sign-in"},
+  {"id": "sign-up", "world": "demo", "who": null, "path": "/sign-up"},
+  {"id": "chat", "world": "demo", "who": "owner", "path": "/client/chat"},
+  {"id": "piece-review", "world": "demo", "who": "owner",
+   "path": "/client/piece/{piece}"},
+  {"id": "plan", "world": "demo", "who": "owner", "path": "/client/plan"},
+  {"id": "checkout", "world": "demo", "who": "owner",
+   "path": "/checkout/demo-bakery"},
+  {"id": "work-in-progress", "world": "job", "who": "owner",
+   "path": "/client/job/{job}"},
+  {"id": "delivery", "world": "job", "who": "owner",
+   "path": "/client/finish/{job}"},
+  {"id": "figures", "world": "demo", "who": "owner",
+   "path": "/client/figures"},
+  {"id": "settings", "world": "demo", "who": "owner",
+   "path": "/client/account"},
+  {"id": "states", "world": "demo", "who": null, "path": "/gallery",
+   "states": "empty, loading and error components"}
+ ]
+}

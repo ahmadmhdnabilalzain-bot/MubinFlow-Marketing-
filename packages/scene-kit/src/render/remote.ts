@@ -7,8 +7,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { bookEnd, gatedFetch } from "../../../../tools/lib/usage.mjs";
 import {
-  claim, heldUnknown, jobKey, mayHaveBeenTaken, paidJobsDir, unknownWords,
-  type Claim,
+  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  scope, unknownWords, type Claim,
 } from "../../../../tools/lib/paid-jobs.mjs";
 import { limitedFetch } from "../../../../tools/lib/within.mjs";
 import { compileScene, type RenderJob } from "./job";
@@ -32,6 +32,8 @@ export interface StudioDeps {
   /** Where open jobs are recorded; the home folder if unset and no
    * `fetch` is given. */
   jobs?: string;
+  /** Whose scene it is: one client never collects another's. */
+  client?: string;
 }
 
 interface Out { name: string; kind: string; text?: string;
@@ -117,7 +119,7 @@ Promise<{ id: string; s: Status }> {
     throw e;
   }
   const id = String(sub.id);
-  open.put({ id });
+  open.put({ id, keepMs: 2 * 3_600_000 });
   return { id, s: await finished(d, id) };
 }
 
@@ -129,8 +131,10 @@ export async function renderSceneRemote(spec: SceneSpec, outDir: string,
   const job = compileScene(spec);
   const jobs = d.jobs ?? (d.fetch ? undefined : paidJobsDir());
   const input = sceneJob(job);
-  const key = jobs ? jobKey("scene", d.endpointId, input) : "";
+  const key = jobs ? jobKey("scene", scope(d.client), d.endpointId, input)
+    : "";
   const open = claim(jobs, key);
+  if (open.busy) throw new Error(inProgress("this scene"));
   try {
     if (heldUnknown(open.rec)) throw new Error(unknownWords(jobs!, key));
     const { id, s } = await end(d, input, open);

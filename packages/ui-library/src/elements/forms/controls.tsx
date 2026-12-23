@@ -15,7 +15,7 @@ export function ElSwitch(p: { label: string; defaultOn?: boolean;
           disabled={p.disabled ?? false}
           onClick={() => { setOn(!on); p.onChange?.(!on); }} />
       </span>
-      <span id={`${id}-l`}>{p.label}</span>
+      <label id={`${id}-l`} htmlFor={id}>{p.label}</label>
     </div>
   );
 }

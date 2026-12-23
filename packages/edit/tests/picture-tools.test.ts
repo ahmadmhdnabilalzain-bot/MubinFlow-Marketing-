@@ -8,6 +8,7 @@ import { redact } from "../src/redact";
 import { sphereView } from "../src/sphere";
 import { coverZoom, straighten } from "../src/straighten";
 import { work } from "./support/env";
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 
 let dir = "";
 const f = (n: string) => path.join(dir, n);
@@ -46,7 +47,8 @@ describe("redact", () => {
       { box: { ...box, from: 1, to: 1.5 } });
     expect(r.checks.measuredAt).toBeCloseTo(1.25, 2);
     expect(r.checks.insideChanged).toBe(true);
-    const before = await rgbAt(f("flat.mp4"), 0.3, 320, 240);
+    // the source read as the output is marked (Rec.709)
+    const before = await rgbAt(f("flat.mp4"), 0.3, 320, 240, END_709);
     const after = await rgbAt(f("r-timed.mp4"), 0.3, 320, 240);
     let d = 0;
     for (let i = 0; i < before.length; i++) {

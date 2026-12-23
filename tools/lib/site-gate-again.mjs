@@ -19,19 +19,32 @@ const corrected = (lines, faults) => lines.map((l) => {
   return fix ? { ...l, ar: fix } : l;
 });
 
+const nowhere = { read: () => null, write() {}, drop() {} };
+
+/** True when one more gate would have something to read. */
+function mendable(answer, sent) {
+  const faults = answer.standing?.faults ?? [];
+  return !answer.approved && faults.length > 0
+    && faults.every((f) => sent.some((l) => l.id === f.line));
+}
+
 /** The gate's answer for `sent`; when a line stands, one more gate on
- * it alone (on every line when only the first reader read them). */
-export async function gatedAgain(pageGate, sent, step, opts) {
-  const first = await pageGate(sent, step, opts);
-  const { faults = [], bothRead } = first.standing ?? {};
-  if (first.approved || faults.length === 0) return first;
-  if (faults.some((f) => !sent.some((l) => l.id === f.line))) return first;
+ * it alone (on every line when only the first reader read them). `kept`
+ * holds the first answer, so a stop before the second never buys it
+ * again; a second refusal drops it, for the text to be read afresh. */
+export async function gatedAgain(pageGate, sent, step, opts,
+  kept = nowhere) {
+  const first = kept.read() ?? await pageGate(sent, step, opts);
+  if (!mendable(first, sent)) return first;
+  kept.write(first);
+  const { faults, bothRead } = first.standing;
   const now = new Map(first.lines.map((l) => [l.id, l.ar]));
   const lines = corrected(sent.filter((l) => now.has(l.id))
     .map((l) => ({ ...l, ar: now.get(l.id) })), faults);
   const due = bothRead
     ? lines.filter((l) => faults.some((f) => f.line === l.id)) : lines;
   const second = await pageGate(due, step, opts);
+  if (second.approved || second.standing?.faults?.length) kept.drop();
   if (!second.approved) return second;
   const said = new Map(second.lines.map((l) => [l.id, l.ar]));
   return { ...second, lines: lines.filter((l) => !due.includes(l)

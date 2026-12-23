@@ -20,13 +20,19 @@ describe("decisions", () => {
     const next = await drive(p, decisionsOf({ decisions: on }));
     const e = readEntered(folder);
     expect(e.map((x) => x.id)).toEqual(["intake", "d1"]);
+    // entered in the owner's name, with the time they gave it
+    expect(e[1]).toMatchObject({ by: "owner", person: "Sam Owner",
+      givenAt: "2026-12-06T09:00:00+04:00" });
+    // and the product holds it as theirs, not as the driver's
+    const brief = await p.ports.store.list(CLIENT, "document",
+      (x) => x.envelope.artifact === "client-brief");
+    expect(brief.ok && brief.records.map((x) =>
+      x.record.envelope.clientApproval?.name)).toContain("Sam Owner");
     expect(next.waiting.some((s) => s.artifact === "client-brief"
       && s.kind === "client-approve")).toBe(false);
     // the same file again enters nothing twice
     await drive(p, decisionsOf({ decisions: on }));
     expect(readEntered(folder)).toHaveLength(2);
-    const u = await p.ports.audit.list(CLIENT);
-    expect(u.ok).toBe(true);
     await p.close();
   }, 120_000);
 });

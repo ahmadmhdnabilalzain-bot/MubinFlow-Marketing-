@@ -9,6 +9,8 @@ process.env.MF_USAGE_SERVICE ??= 'social-content';
 // stands. Run under `node --import tsx`.
 //   node --import tsx tools/profile-pictures.mjs --order <order-folder>
 //     --out <dir> [--cap 1]
+import { keptThenLetGo, paidJobsDir }
+  from './lib/paid-jobs.mjs';
 import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,12 +59,15 @@ async function imageOf(prompt, step, d, planId) {
   console.log(`${step}: planned at USD ${(op.cost / 1e6).toFixed(4)}`);
   const ctx = { client: 'agency', key: 'x', http: d.http ?? gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-    sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
+    sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [],
+    ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await withUsage({ actions: ACTIONS,
     job: JOB, step, role: 'graphic-designer',
     planId }, () => m.runFalOp({ ...ctx, planId }, op));
   if (got.ok === false) throw new Error(`image call failed: ${got.message}`);
   if (!got.files?.[0]) throw new Error('no picture came back');
+  // kept in the job's folder before the record is let go
+  keptThenLetGo(d.http ? undefined : paidJobsDir(), got);
   const bytes = Buffer.from(got.files[0]);
   return { bytes, content: bytes, files: [{ name: 'picture.png', bytes }],
     note: step, costUsd: got.cost / 1e6, model: 'nano_banana_3',

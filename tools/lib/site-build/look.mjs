@@ -99,7 +99,8 @@ async function redo(said, c, state, deps) {
   const r = await seatDesign({ unit: `page-${page.key}`, task,
     check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
   state.cost += r.cost;
-  return r.faults.length || r.held ? null : [page.key, r.json];
+  if (r.held) return 'held';
+  return r.faults.length ? null : [page.key, r.json];
 }
 
 /** Looks, redoes what was faulted, keeps it only if every gate still
@@ -121,6 +122,8 @@ export async function designPass(state, c, d, deps, build) {
   const made = [];
   for (const said of r.json.faults.filter((f) => drawn(f.page))) {
     const next = await redo(said, c, state, deps);
+    // a review held part way: nothing more is asked
+    if (next === 'held') break;
     if (next) made.push(next);
   }
   for (const [key, plan] of made) state.ctx.plans[key] = plan;

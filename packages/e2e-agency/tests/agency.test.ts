@@ -9,14 +9,12 @@ let ev: Evidence;
 describe("one invented client through the whole agency", () => {
   it("runs to its furthest reachable step", async () => {
     ev = await run();
-    const reached = (n: string) => ev.c.trace.stages.find((s) =>
-      s.name === n)?.reached;
-    for (const n of ["site", "intake", "onboarding", "strategy",
-      "calendar", "post", "post-production", "post-made", "approval", "publish",
-      "arabic-review", "report", "report-sent"]) {
-      expect(reached(n), n).toBe(true);
-    }
-    expect(reached("post-production")).toBe(true);
+    // every stage the run records is reached, and none is missing
+    expect(ev.c.trace.stages.map((x) => `${x.name} ${x.reached}`).sort())
+      .toEqual(["approval", "arabic-review", "calendar", "intake",
+        "onboarding", "post", "post-made", "post-production", "publish",
+        "report", "report-sent", "site", "strategy"]
+        .map((n) => `${n} true`));
     expect(ev.posts.map((p) => p.state)).toEqual(["public", "public"]);
     expect(ev.posts.every((p) => typeof p.platformPostId === "string"))
       .toBe(true);

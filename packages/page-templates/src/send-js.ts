@@ -23,7 +23,10 @@ export const MARKETING_SEND_JS = `function wireForms(r) {
   var isCard = ${hasCard.toString()};
   var holdsCard = function (data) {
     var found = false;
-    data.forEach(function (v) { if (isCard(v)) found = true; });
+    // not our own ids and times
+    data.forEach(function (v, k) {
+      if (!/(At|Ms|Id)$/.test(k) && isCard(v)) found = true;
+    });
     return found;
   };
   var newId = function () {

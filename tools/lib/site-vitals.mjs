@@ -10,6 +10,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { redirectRules } from './seo-geo-site.mjs';
+import { fileFor } from './site-qa-serve.mjs';
 
 const run = promisify(execFile);
 // Same bands as packages/site-look/src/vitals.ts (good thresholds);
@@ -57,12 +58,10 @@ export function serve(root) {
   const srv = http.createServer((req, res) => {
     const to = moved.get(req.url.split('?')[0]);
     if (to) { res.writeHead(to.code, { location: to.to }).end(); return; }
-    let p = path.join(root, decodeURIComponent(req.url.split('?')[0]));
-    if (!p.startsWith(root)) { res.writeHead(403).end(); return; }
-    if (fs.existsSync(p) && fs.statSync(p).isDirectory()) {
-      p = path.join(p, 'index.html');
-    }
-    if (!fs.existsSync(p)) { res.writeHead(404).end('not found'); return; }
+    const at = req.url.split('?')[0];
+    const folder = fileFor(path.resolve(root), `${at}/`);
+    const p = fileFor(path.resolve(root), at) ?? folder;
+    if (!p) { res.writeHead(404).end('not found'); return; }
     res.writeHead(200, { 'content-type':
       TYPES[path.extname(p)] ?? 'application/octet-stream' });
     fs.createReadStream(p).pipe(res);
