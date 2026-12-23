@@ -8,6 +8,7 @@ import { cardPrompt, cardRefs } from './card-preview.mjs';
 import { parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { wordmarkPng } from './preview-image.mjs';
+import { openCall } from './paid-job.mjs';
 
 export const TRIES = 2;
 
@@ -88,7 +89,8 @@ export async function previewCard(card, i, d) {
   } catch (e) {
     // an image call that may have been sent counts as a try; a call the
     // gateway refused was not sent, and a picture bought is journalled
-    const free = !k.sending || /usage refused/.test(String(e.message));
+    const free = !k.sending || /usage refused/.test(String(e.message))
+      || openCall(e);
     return fileRow(card, k, [`the call failed: ${
       String(e.message)}`], free);
   }

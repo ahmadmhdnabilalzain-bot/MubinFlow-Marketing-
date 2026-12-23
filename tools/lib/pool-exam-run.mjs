@@ -125,6 +125,7 @@ async function judgeAnswer(c, text, ctx) {
     const run = () => barJudge({ sets: { ours: [text],
       fresh: [decoyOf()] }, seed: seedOf(c.id), vision: taskOf(c),
     job: ctx.job, strip: [ctx.job],
+    keep: path.join(jobDir(ctx.root, ctx.job), 'bar-kept'),
     service: ctx.plant === "judge-other" ? other(ctx.service)
       : ctx.service,
     ...(ctx.judgeModel ? { model: ctx.judgeModel } : {}) }, d);

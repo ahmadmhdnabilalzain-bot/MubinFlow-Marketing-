@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
+import { paidImage } from './paid-job.mjs';
 import { MODELS } from './people-door.mjs';
 import { FIRST_MODEL } from './picture-models.mjs';
 import { screenFolders } from './preview-screens.mjs';
@@ -190,14 +191,34 @@ export async function makeImage(i, d = {}) {
   // the caller's context stays whole: its job, step and service (4tz)
   const u = await import('./usage.mjs');
   const now = u.usageContext();
-  const got = await u.withUsage({ ...now, service: now.service,
-    planId: i.planId, checklist: ctx.checklist },
-  () => (d.run ?? m.runFalOp)(ctx, op));
-  if (got.ok === false && seen.refusal) throw new Error(`image call `
-    + `failed: ${seen.refusal.message}; nothing was sent`);
-  if (got.ok === false) throw new Error(`image call failed: ${
-    got.message}`);
-  if (!got.files?.[0]) throw new Error('no picture came back');
-  return { png: asPng(got.files[0]), costUsd: got.cost / 1e6,
-    plan: op };
+  const metered = (fn) => u.withUsage({ ...now, service: now.service,
+    planId: i.planId, checklist: ctx.checklist }, fn);
+  const answer = (got) => {
+    if (got.ok === false) throw failed(got, seen, maker.edit, op.cost);
+    if (!got.files?.[0]) throw new Error('no picture came back');
+    return got;
+  };
+  // a purchase whose answer was lost is looked up, never made again
+  const out = await paidImage({
+    buy: async () => ({ png: asPng(answer(await metered(() => (d.run
+      ?? m.runFalOp)(ctx, op))).files[0]), costUsd: op.cost / 1e6 }),
+    look: async (had) => {
+      const got = await metered(() => (d.resume ?? m.resumeFalJob)(ctx,
+        { endpoint: had.endpoint, job: had.job }));
+      if (seen.refusal) throw failed(got, seen);
+      if (got.ok) return { png: asPng(got.files[0]) };
+      return got.chargeUnknown ? { open: got.message } : { gone: true };
+    } });
+  return { ...out, plan: op };
+}
+
+/** The error of a failed call; a lost answer carries its job. */
+function failed(got, seen, endpoint, cost) {
+  if (seen.refusal) {
+    return new Error(`image call failed: ${seen.refusal.message}; `
+      + 'nothing was sent');
+  }
+  return Object.assign(new Error(`image call failed: ${got.message}`),
+    got.chargeUnknown ? { chargeUnknown: true, job: got.job ?? null,
+      endpoint, costUsd: cost / 1e6 } : {});
 }

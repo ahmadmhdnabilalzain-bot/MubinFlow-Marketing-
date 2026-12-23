@@ -11,6 +11,7 @@ import { shownCards } from './card-preview-command.mjs';
 import { jobLines } from './card-preview-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { parseRead } from './card-preview-read.mjs';
+import { inSlot } from './paid-job.mjs';
 import { withUsage } from './usage.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
 
@@ -44,8 +45,10 @@ async function oneCard(card, i, c) {
   while ((triesOf(i.out)[card.id] ?? 0) < PICTURE_TRIES) {
     const n = triesOf(i.out)[card.id] ?? 0;
     const dir = path.join(c.journal, `${card.id}-${n}`);
+    const image = (q) => inSlot(c.file, `card:${card.id}`,
+      () => c.d.image(q));
     last = await previewCard(card, i, { ...c.d,
-      image: journaled(dir, 'image', c.d.image),
+      image: journaled(dir, 'image', image),
       ask: journaled(dir, 'read', readable(c.d.ask)) });
     if (last.outcome === 'passed') return last;
     // the next run of the step tries it again, with the same journal
@@ -76,7 +79,7 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
   const cards = shownCards(path.join(docsDir(file), 'concept-cards.json'),
     lines);
   const i = inputs(order, file, deps);
-  const c = { journal: path.join(docsDir(file), 'journal'), d: {
+  const c = { file, journal: path.join(docsDir(file), 'journal'), d: {
     image: deps.image, ask: deps.ask, model: deps.readerModel } };
   const ctx = { job: jobNumber, step: 'card-preview', service: 'website',
     role: WRITER, root: deps.jobsRoot, spend: order.spend };
