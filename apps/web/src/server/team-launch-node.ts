@@ -6,7 +6,7 @@ import path from "node:path";
 
 type Env = Record<string, string | undefined>;
 type Order = { jobNumber?: string;
-  siteLaunch?: { failed?: { n?: number } } };
+  siteLaunch?: { failed?: { n?: number; why?: string } } };
 /** As the launch counts them (site-deploy, launch/elsewhere.ts). */
 const MOST = 3;
 
@@ -23,6 +23,12 @@ function read(env: Env, client: string, job: string) {
 export function launchHeld(client: string, job: string,
   env: Env = process.env): boolean {
   return (read(env, client, job)?.order.siteLaunch?.failed?.n ?? 0) >= MOST;
+}
+
+/** Why it waits, where it is more than three failures; else null. */
+export function heldWhy(client: string, job: string,
+  env: Env = process.env): string | null {
+  return read(env, client, job)?.order.siteLaunch?.failed?.why ?? null;
 }
 
 export function askRetry(client: string, job: string,

@@ -66,7 +66,9 @@ async function stage(ctx, at) {
     env: ctx.deps.env ?? process.env, tools: toolsOf(ctx.deps),
     http: await httpOf(ctx.deps) });
   if (!r.ok) return failed(ctx, STAGING, r);
-  keep(ctx.file, { staging: r.staged, problem: undefined });
+  // what waits for a person stays said until one of the team clears it
+  keep(ctx.file, { staging: r.staged,
+    ...(ctx.order.siteLaunch?.failed?.code ? {} : { problem: undefined }) });
   return { ok: true, note: `staging: ${r.staged.url}` };
 }
 
@@ -162,6 +164,9 @@ async function settled(ctx, step) {
 }
 
 async function live(ctx, at) {
+  const held = ctx.order.siteLaunch?.failed;
+  if (held?.code) return failed(ctx, LIVE, { code: held.code,
+    message: held.why, next: 'triage' });
   const why = blocked(ctx);
   if (why) return failed(ctx, LIVE, { code: 'not-connected', message: why });
   const { order, file, deps } = ctx;
@@ -213,8 +218,13 @@ async function backElsewhere(ctx, host) {
     save: saveState(file), sleep: deps.sleep });
   // said once, on the queue; asking again is a new request
   keep(file, { rollbackAsked: undefined });
+  // asked, and there was nothing to do: our team is told, no more
+  if (!r.ok && r.code === 'nothing-to-roll-back') {
+    await deps.tell?.(order.client, ctx.jobNumber, `${BACK}: ${r.message}`);
+    return wait(r.message);
+  }
   if (!r.ok) return failed(ctx, BACK, r);
-  keep(file, { problem: undefined });
+  if (!order.siteLaunch?.failed?.code) keep(file, { problem: undefined });
   await deps.matterDone?.(order.client, ctx.jobNumber);
   return { ok: true, note: 'rolled back' };
 }

@@ -7,7 +7,7 @@ import { say, type Lang } from "../../../../owner/model";
 import { screenLang } from "../../../../server/owner/page";
 import { personOf, requireTeam } from "../../../../server/team/access";
 import { retryLaunch } from "../actions";
-import { teamItem, teamLaunchHeld, type QueueDetail } from
+import { teamItem, teamLaunchHeld, teamHeldWhy, type QueueDetail } from
   "../../../../server/team/queue";
 
 function About({ d, lang }: { d: QueueDetail; lang: Lang }) {
@@ -37,6 +37,8 @@ export default async function TeamItem({ searchParams }:
   const held = d && d !== "failed" && d.item.kind === "launch-stuck"
     && d.item.order
     ? await teamLaunchHeld(seat, d.item.client, d.item.order) : false;
+  const why = held && d && d !== "failed" && d.item.order
+    ? await teamHeldWhy(seat, d.item.client, d.item.order) : null;
   return <>
     <Button asChild variant="quiet" size="sm" className="-ms-3 mb-3">
       <Link href="/team/queue">{say(WORDS.back, lang)}</Link></Button>
@@ -53,8 +55,9 @@ export default async function TeamItem({ searchParams }:
         <input type="hidden" name="id" value={d.item.id} />
         <input type="hidden" name="client" value={d.item.client} />
         <input type="hidden" name="order" value={d.item.order!} />
-        <p className="app-t-small mb-2">{say(WORDS.retryLaunchWhy, lang)}
-        </p>
+        {why ? <p className="app-t-small mb-2" lang="en" dir="ltr">
+          {why}</p> : <p className="app-t-small mb-2">
+          {say(WORDS.retryLaunchWhy, lang)}</p>}
         <Submit variant="secondary">{say(WORDS.retryLaunch, lang)}
         </Submit></form> : null}
       {me.owner && d.item.order ? <Button asChild variant="quiet"

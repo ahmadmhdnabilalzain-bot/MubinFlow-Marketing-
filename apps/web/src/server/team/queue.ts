@@ -65,6 +65,11 @@ export async function teamLaunchHeld(seat: Seat, client: string,
   return isTeamSeat(seat) && (await launch()).launchHeld(client, job);
 }
 
+export async function teamHeldWhy(seat: Seat, client: string,
+  job: string): Promise<string | null> {
+  return isTeamSeat(seat) ? (await launch()).heldWhy(client, job) : null;
+}
+
 /** Lets a held launch be tried again; false when none is held. */
 export async function teamRetryLaunch(seat: Seat, client: string,
   job: string): Promise<boolean> {

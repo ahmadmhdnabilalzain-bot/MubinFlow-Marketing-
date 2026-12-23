@@ -97,3 +97,23 @@ it("leaves a build of theirs that was never live where it is", async () => {
   expect(host.state.live).not.toBe(own);
   expect(host.live()).toContain("<title>Demo</title>");
 });
+
+it("keeps the reason of a hold at every later launch", async () => {
+  const host = fakePlatform("vercel", DOMAIN);
+  let done = false;
+  const i = inputOf("vercel", async (r) => {
+    if (!done && goingLive("vercel", r)) {
+      done = true;
+      host.byClient("<html>THEIRS");
+    }
+    return host.http(r);
+  });
+  for (let n = 0; n < 3; n++) {
+    expect(await goLiveElsewhere(i))
+      .toMatchObject({ code: "theirs-live" });
+  }
+  const next = { ...inputOf("vercel", host.http, { files: siteOf("Two"),
+    state: i.state }) };
+  expect(await goLiveElsewhere(next))
+    .toMatchObject({ code: "theirs-live" });
+});
