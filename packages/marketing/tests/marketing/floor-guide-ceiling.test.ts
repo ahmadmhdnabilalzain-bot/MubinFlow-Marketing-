@@ -44,6 +44,7 @@ describe("no cost ceiling on a Claude floor call (4nd)", () => {
   it("in parts, a repair turn and a round back", async () => {
     ceilings.length = 0;
     expect((await go(0)).status).toBe("accepted");
+    expect(ceilings.length).toBeGreaterThan(3);
     expect(ceilings.every((c) => c === undefined)).toBe(true);
   });
   it("the preflight of a Claude pair ignores the job's cap", () => {

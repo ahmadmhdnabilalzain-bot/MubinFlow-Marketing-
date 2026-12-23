@@ -5,22 +5,23 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-59 commits touched the pool's map, scope, cards or door in the last day:
-- Pool and generated files brought up to the merged tree; two long lines
-- No length of a title or description stops a site (4za); a legal page's
-  Arabic title and the maker's name are read right
-- Pool: record the change to the product names
-- Regenerate after the join
-- Our own site no longer waits for the owner; wording is checked as it is
-  written (4yx)
-- Full suite: pin the sample headline, faster pool rule lookup
-- Reds of the package suites: KTX2 note, Resolve replay, screenshots
-- Regenerate and ingest what the joined branches left behind
-- All five social links on the owner's site order (4yw)
-- LEDGER 4yv: the owner's yes; host settings on the order, one social order
-  lifted
-- LEDGER 4yu: the owner's social test, four pieces for MubinFlow - Marketing
-- 4wq: the judge door refuses a run not on the judged-run list
+42 commits touched the pool's map, scope, cards or door in the last day:
+- Block list back under its size cap; pool report current
+- Payments: production takes Stripe or nothing; web dates follow the UAE day
+- Shorter section lines in the maker's block list
+- Eight page sections; testimonials and prices only from the client's file
+- Six section blocks for business sites, on the client's own markup
+- Host joined; invoices in the UAE new year; typed words come back whole
+- Films' people meet the realism judge; map records and debt for the rules
+  closed
+- Rules 4zw and 4zx: the founder and company, and guides on every website step
+- Patched undici, ws and domutils; social set refused, late rules redated
+- Owner: film refused, seats must work from the pool; brief w-guides-bind
+- Adults read on every prompt; the cast is written fields; takes filed
+- Review findings mended, each with a test: guides never in a tool turn or an
+  answer; judges never lean; document steps open guides; seats declare their
+  own; research is async, bounded and remembered; bookkeeping never stops a
+  call
 
 Ingest journal: 45 ingests on 2026-12-20, 2026-12-21, 2026-12-22.
 

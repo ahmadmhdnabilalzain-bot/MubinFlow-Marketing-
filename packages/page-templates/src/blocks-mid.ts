@@ -2,6 +2,7 @@
 // call to action and footers.
 import type { MarketingBlock, MarketingBlockCtx } from "./types";
 import { ICON_ORDER, esc, icon } from "./html";
+import { marketingContactForm } from "./contact";
 import { isSampleQuote, quoteMark } from "./sample-quotes";
 
 const COLS: MarketingBlock["controls"] = [{ kind: "range", key: "columns",
@@ -97,14 +98,7 @@ const contact = (c: MarketingBlockCtx): string =>
   + `<div><h2>${esc(c.t.cta)}</h2><p class="mt-muted" style="margin-top:`
   + `12px">${esc(c.t.lead)}</p><ul class="mt-tick">${c.t.features
     .slice(0, 3).map((f) => `<li>${esc(f.title)}</li>`).join("")}</ul>`
-  + `</div><form class="mt-form" `
-  + `onsubmit="return false"><label>${esc(c.t.form.name)}<input `
-  + `name="name" autocomplete="name"></label><label>`
-  + `${esc(c.t.form.email)}<input name="email" type="email" `
-  + `autocomplete="email"></label><label>${esc(c.t.form.message)}`
-  + `<textarea name="message" rows="4"></textarea></label><button `
-  + `class="mt-btn pri" type="submit">${esc(c.t.form.send)}</button>`
-  + `</form></div></section>`;
+  + `</div>${marketingContactForm(c)}</div></section>`;
 
 const cta = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap"><div class="mt-cta">`
@@ -116,7 +110,8 @@ const footer = (c: MarketingBlockCtx): string =>
     esc(c.t.brand)}</b><p style="opacity:.75;margin-top:8px">`
   + `${esc(c.t.city)}</p></div>${c.t.footer.map((f) =>
     `<div><b>${esc(f.head)}</b>${f.links.map((l) =>
-      `<a href="#">${esc(l)}</a>`).join("")}</div>`).join("")}</div>`
+      `<span class="mt-link">${esc(l)}</span>`).join("")}</div>`)
+    .join("")}</div>`
   + `<div class="mt-wrap"><small>${esc(c.t.proof)}`
   + `</small></div></footer>`;
 

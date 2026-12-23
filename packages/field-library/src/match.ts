@@ -19,13 +19,24 @@ function norm(s: string): string {
 const GENERIC = ["clinic", "restaurant", "centre", "center", "services",
   "trading", "company", "studio", "shop", "store"];
 
+/** Latin words match at the start of a word (stems such as "orthodont"
+ * stay); one of three letters or fewer must be the whole word. Arabic
+ * carries its article on the word, so it matches anywhere. */
+function has(text: string, word: string): boolean {
+  const w = norm(word);
+  if (!/^[\x20-\x7eé]+$/.test(w)) return text.includes(w);
+  const safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const end = w.length <= 3 ? "s?(?![a-z])" : "";
+  return new RegExp(`(^|[^a-z])${safe}${end}`).test(text);
+}
+
 function weight(word: string): number {
   if (GENERIC.includes(word)) return 1;
   return word.length >= 6 ? 2 : 1;
 }
 
 function leafScore(leaf: Leaf, text: string): [number, string[]] {
-  const hits = leaf.activities.filter((w) => text.includes(norm(w)));
+  const hits = leaf.activities.filter((w) => has(text, w));
   const score = hits.reduce((n, w) => n + weight(w), 0);
   return [score, hits];
 }
@@ -33,7 +44,7 @@ function leafScore(leaf: Leaf, text: string): [number, string[]] {
 function findCity(place: string): [CityId | null, string[]] {
   const text = norm(place);
   for (const c of CITIES) {
-    const word = CITY_WORDS[c.id].find((w) => text.includes(norm(w)));
+    const word = CITY_WORDS[c.id].find((w) => has(text, w));
     if (word) return [c.id, [`place text carries "${word}"`]];
   }
   return [null, ["no city found in the place text"]];

@@ -65,7 +65,7 @@ async function card() {
 }
 
 async function social() {
-  const { socialSeams } = await t('social-order-seams.mjs');
+  const { socialSeams } = await t('social-approved-seams.mjs');
   const { standInPng } = await t('social-pictures.mjs');
   const { fakePorts } = await t('genfilm-fakes.mjs');
   const base = tmp();

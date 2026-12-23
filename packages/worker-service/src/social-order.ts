@@ -206,7 +206,7 @@ async function one(c: Ctx) {
   if (!c.rec.made) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
       `social-order:${c.order}`, c.at, c.zone,
-      () => makeFirstSet(c, f.count));
+      () => makeFirstSet(c, f));
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }

@@ -5,8 +5,9 @@ const id = MARKETING_TEMPLATES.find((t) =>
   t.blocks.includes("quotes-wall"))!.id;
 const own = { text: "They fixed our cold room the same day.",
   name: "H. S.", role: "Manager" };
-const body = (rating?: number) => marketingTemplateRender(id, { copy: {
-  quotes: [{ ...own, ...(rating === undefined ? {} : { rating }) }] } }).body;
+const body = (rating?: number) => marketingTemplateRender(id, {
+  preview: true, copy: { quotes: [
+    { ...own, ...(rating === undefined ? {} : { rating }) }] } }).body;
 
 describe("stars on a client's testimonial", () => {
   it("are not shown when no rating is on file", () => {

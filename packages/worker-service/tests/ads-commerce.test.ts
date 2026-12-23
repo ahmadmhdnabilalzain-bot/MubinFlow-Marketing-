@@ -12,48 +12,7 @@ import {
 import { at, C, FORM, ORDER, own, rig, START, type Rig } from "./ads-kit";
 import type { AdsPlan } from "../src/ads-ports";
 
-const aed = (amount: string) => ({ amount, currency: "AED" });
-const shop = (id: string, o: Partial<ShopProduct> = {}): ShopProduct => ({
-  id, handle: `item-${id}`, title: `Item ${id}`, available: true,
-  image: { url: `https://shop.example/${id}.jpg` }, from: aed("25.00"),
-  ...o });
-
-const FEED: ShopProduct[] = [shop("p1"), shop("p2"), shop("p3", {
-  from: null }), shop("p4", { from: aed("0.00") }), shop("p5", { from: {
-  amount: "9.99", currency: "USD" } }), shop("p6", { available: false }),
-shop("p7", { image: null }), shop("p1")];
-
-function world(feed: ShopProduct[] | null = FEED, over: {
-  active?: boolean; refuse?: string; r?: Rig } = {}) {
-  const r = over.r ?? rig(), built: CataloguePlan[] = [];
-  const door: CatalogueDoor = { build: async (_c, _o, plan) => {
-    built.push(plan);
-    if (over.refuse) return { ok: false, why: over.refuse };
-    return { ok: true, campaignId: `${plan.platform}-cat1`, status:
-      over.active ? "active" : "paused", dailyAed: plan.dailyAed,
-    totalAed: plan.totalAed }; } };
-  const d = { ports: r.ports, feed: { products: async () => feed }, door };
-  const step = (when: string) => adsCommerceJobs(r.e, d, C, when);
-  return { r, built, step };
-}
-
-/** Paid, linked, creatives and money approved by sign-in, launched. */
-async function approvedOrder(r: Rig) {
-  await r.pay();
-  r.st.linked = [own("meta"), own("tiktok")];
-  await r.tick(START);
-  r.act({ kind: "approve-creative", creative: "cr-meta" });
-  r.act({ kind: "approve-creative", creative: "cr-tiktok" });
-  await r.tick(at(1));
-  const s = (await r.records.get<{ plan: AdsPlan }>("ads-order",
-    `${C}/${ORDER}`))!;
-  r.act({ kind: "approve-money", plan: s.plan.id, at: at(2),
-    totalAed: s.plan.totalAed });
-  await r.tick(at(3));
-  return s.plan;
-}
-const record = (r: Rig) => r.records.get<CatalogueRecord>(CATALOGUES,
-  `${C}/${ORDER}`);
+import { aed, shop, FEED, world, approvedOrder, record } from "./commerce-kit";
 
 describe("a product the client's shop gives no usable price", () => {
   it("is left out, with the reason, and nothing is invented", () => {

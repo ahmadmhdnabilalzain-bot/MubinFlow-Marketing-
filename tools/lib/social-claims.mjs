@@ -3,6 +3,8 @@
 // the best, the first or the only needs a filed proof. Our own drafted
 // lines are no fact and no proof.
 
+import { SPOKEN } from './social-script-words.mjs';
+
 /** A line we drafted ourselves: marked `drafted`, or by its source. */
 export const isDrafted = (x) => x?.drafted === true
   || /^(our draft|drafted by us)/i.test(x?.source ?? '');
@@ -85,23 +87,26 @@ const SEEN = ['picture', 'screen'];
 export function withoutSentences(w, bad, { pictures = false } = {}) {
   const clean = (text) => (CODE.test(text) ? text
     : text.split(/(?<=[.!?؟\n])/).filter((s) => !bad(s)).join('').trim());
-  const walk = (v, key) => {
+  // `only`: in a script, the words it says; ids and notes are left
+  const walk = (v, key, only) => {
     if (SEEN.includes(key) && !pictures) return v;
-    if (typeof v === 'string') return clean(v);
-    if (Array.isArray(v)) return v.map((x) => walk(x, key));
+    if (typeof v === 'string') return !only || pictures
+      || only.includes(key) ? clean(v) : v;
+    if (Array.isArray(v)) return v.map((x) => walk(x, key, only));
     if (!v || typeof v !== 'object') return v;
     return Object.fromEntries(Object.entries(v)
-      .map(([k, x]) => [k, walk(x, k)]));
+      .map(([k, x]) => [k, walk(x, k, only)]));
   };
   const out = { ...w };
-  for (const k of ['caption', 'adScript', ...pictures ? ['picture'] : []]) {
+  for (const k of ['caption', ...pictures ? ['picture'] : []]) {
     if (w[k]) out[k] = walk(w[k], k);
   }
+  if (w.adScript) out.adScript = walk(w.adScript, 'adScript', SPOKEN);
   if (w.design) out.design = { ...w.design,
     ...(w.design.copy ? { copy: walk(w.design.copy) } : {}),
     ...(w.design.slides ? { slides: walk(w.design.slides) } : {}) };
   if (w.motion) out.motion = { ...w.motion, props: walk(w.motion.props) };
-  if (w.film) out.film = walk(w.film);
+  if (w.film) out.film = walk(w.film, 'film', SPOKEN);
   return out;
 }
 

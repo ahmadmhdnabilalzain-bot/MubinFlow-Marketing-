@@ -92,6 +92,17 @@
   "dir.warm-minimalist": [
    "Warm minimalist: soft light tones, space and real ",
    "photography."
+  ],
+  "q.testimonials": [
+   "Has a customer said something we may show? Send their exact ",
+   "words in quotation marks, then their name, then (agreed) if they ",
+   "agreed to it being shown, like this: \"words\" - Name (agreed). ",
+   "Separate several with a semicolon. Say none if none."
+  ],
+  "q.prices": [
+   "Should the site show any prices? Write each as the item, a ",
+   "colon, then the price in AED, like this: Item: AED 100. ",
+   "Separate several with a semicolon. Say none if you want none."
   ]
  },
  "ar": {
@@ -187,6 +198,17 @@
   ],
   "dir.warm-minimalist": [
    "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية."
+  ],
+  "q.testimonials": [
+   "هل قال أحد العملاء كلامًا يمكننا عرضه؟ أرسل كلماته كما قالها ",
+   "بين علامتي تنصيص، ثم اسمه، ثم (وافق) إذا وافق على نشرها، ",
+   "هكذا: «الكلام» - الاسم (وافق). افصل بين أكثر من رأي بفاصلة ",
+   "منقوطة. إذا لم يوجد فقل: لا يوجد."
+  ],
+  "q.prices": [
+   "هل تريد أن يعرض الموقع أسعارًا؟ اكتب كل سعر هكذا: اسم الخدمة ",
+   "ثم نقطتان ثم السعر بالدرهم، مثل: الخدمة: 100 درهم. افصل بين ",
+   "الأسعار بفاصلة منقوطة. إذا لم ترد عرضها فقل: لا يوجد."
   ]
  }
 }

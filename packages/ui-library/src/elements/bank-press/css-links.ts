@@ -58,7 +58,8 @@ transform:none;}
 .mfb-lnk-swap{overflow:hidden;}
 .mfb-lnk-swap>span{display:inline-grid;transition:transform .3s
 var(--mf-ease);}
-.mfb-lnk-swap>span::after{content:attr(data-t);inset:auto;position:absolute;
+.mfb-lnk-swap>span::after{content:attr(data-t);content:attr(data-t)/"";
+inset:auto;position:absolute;
 inset-inline:0;block-size:auto;background:none;transform:translateY(120%);
 color:var(--mf-accent);}
 .mfb-lnk-swap${H}>span{transform:translateY(-100%);}

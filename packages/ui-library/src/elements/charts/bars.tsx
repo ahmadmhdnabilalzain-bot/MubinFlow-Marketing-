@@ -30,7 +30,7 @@ export function ElRanked(p: { title: string; unit: string;
   data: Datum[] }) {
   const { lang } = useMarketing();
   const rows = [...p.data].sort((a, b) => b.value - a.value);
-  const top = rows[0]?.value ?? 1;
+  const top = rows[0]?.value || 1;
   return (
     <Frame title={p.title} head={[p.title, p.unit]} cls="mfc-rank"
       rows={rows.map((d) => [d.label, d.value])}>
@@ -71,7 +71,7 @@ export function ElBullets(p: { title: string; actual: string;
 export function ElFunnel(p: { title: string; unit: string;
   data: Datum[] }) {
   const { lang } = useMarketing();
-  const first = p.data[0]?.value ?? 1;
+  const first = p.data[0]?.value || 1;
   return (
     <Frame title={p.title} head={[p.title, p.unit]} cls="mfc-funnel"
       rows={p.data.map((d) => [d.label, d.value])}>

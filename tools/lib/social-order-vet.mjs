@@ -9,6 +9,8 @@ import {
 } from '../../packages/engine/src/marketing/ad-script.ts';
 import { sameScript } from './social-order-script.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
+import { assertApproved } from './social-script-approval.mjs';
+import { assertWritten } from './social-writer-seat.mjs';
 
 export function vettingDoors(k) {
   const {
@@ -48,9 +50,14 @@ export function vettingDoors(k) {
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
     dir: d, via: 'loop',
     brief: { ...await briefOf(c, o), order: o } });
-  const filmOf = async (c, o, id, w, plate) => makeFilm({ w, id,
-    mp: motion, plate: plate ?? platePng(c, o, id), dir: dir(c, o),
-    gen: gen(c, o), files: await clientFiles(c, o) });
+  // the one door to a video's voice and film
+  const filmOf = async (c, o, id, w, plate) => {
+    assertWritten(id, w);
+    assertApproved(dir(c, o), id, w);
+    return makeFilm({ w, id, mp: motion, plate: plate
+      ?? platePng(c, o, id), dir: dir(c, o), gen: gen(c, o),
+    files: await clientFiles(c, o) });
+  };
   // a render the studio refuses (a contrast the page cannot show) goes
   // back to the writer with the refusal in words, twice at most, like a
   // motion refused before the render: the writer changes the colours
@@ -60,15 +67,14 @@ export function vettingDoors(k) {
         [`motion: the studio refused the render: ${film.error}`],
         await catFor(c, o)))));
   // an approved script is never changed to get a render (4xa): such a
-  // repair is not kept or rendered, and the caller is told (`changed`);
-  // `approved: false` is for a piece nobody has read yet
-  const madeFilm = async (c, o, id, w0, plate, { approved = true } = {}) => {
+  // repair is not kept or rendered, and the caller is told (`changed`)
+  const madeFilm = async (c, o, id, w0, plate) => {
     let w = w0;
     for (let tries = 0; ; tries++) {
       const film = await filmOf(c, o, id, w, plate);
       if (!film?.error || tries === 2) return { w, film };
       const next = await mend(c, o, w, film);
-      if (approved && !sameScript(w0, next)) return { w, changed: true,
+      if (!sameScript(w0, next)) return { w, changed: true,
         film: { error: 'the render needs a change to the approved script: '
           + film.error } };
       w = next;

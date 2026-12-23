@@ -147,9 +147,17 @@ describe("proposing and deciding", () => {
       const about = ASK(await h.call("lesson_propose", propose({
         trigger: "client-amend", roles: ["account-manager"],
         evidence: "other" }) as never));
-      const w = await x.as("creative-director", "review");
-      await w.call("lesson_propose", propose() as never);
       expect(about.ok).toBe(true);
+      // Proposed by another, but about the decider's own role.
+      const w = await x.as("creative-director", "review");
+      const other = ASK(await w.call("lesson_propose", propose({
+        roles: ["account-manager"], evidence: "third",
+        ground: "fact" }) as never));
+      expect(other.ok, other.message).toBe(true);
+      expect(other.output.id).not.toBe(about.output.id);
+      const b = ASK(await h.call("lesson_decide", { client: CLIENT,
+        id: other.output.id, decision: "approve", reason: "me" }));
+      expect(b.message).toMatch(/about its own role/);
     });
   it("refuses an agency lesson decided by anyone but operations",
     async () => {

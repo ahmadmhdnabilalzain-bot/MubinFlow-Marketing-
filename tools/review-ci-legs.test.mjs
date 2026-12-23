@@ -30,3 +30,12 @@ test('no part of the checks can be left out quietly', () => {
     assert.ok(ci.includes(`command: ${c}\n`), c);
   }
 });
+
+test('a leg runs like the usual command: with the TypeScript loader', () => {
+  const pkg = JSON.parse(fs.readFileSync(new URL('../package.json',
+    import.meta.url), 'utf8'));
+  assert.match(pkg.scripts['test:tools'], /tmp\.mjs --tsx node --test /);
+  const leg = fs.readFileSync(new URL('./test-leg.mjs',
+    import.meta.url), 'utf8');
+  assert.match(leg, /\['--import', 'tsx', '--test', \.\.\.files\]/);
+});

@@ -9,12 +9,15 @@ import path from 'node:path';
 import './lib/ts-load.mjs';
 const { vettingDoors } = await import('./lib/social-order-vet.mjs');
 const { seniorSeam } = await import('./lib/social-order-senior.mjs');
+const { fileApproval } =
+  await import('./lib/social-script-approval.mjs');
 const { loadApprovals } = await import('./lib/approvals.mjs');
 const { scriptSeams, scriptOf } =
   await import('./lib/social-order-script.mjs');
 
 const piece = (text, colour = '#000000') => ({ kind: 'reel',
   day: '2027-01-04', platform: 'instagram', caption: { en: 'One.' },
+  seat: 'copywriter',
   motion: { family: 'type', component: 'headline',
     props: { text, color: colour } } });
 
@@ -23,6 +26,8 @@ const piece = (text, colour = '#000000') => ({ kind: 'reel',
 function rig(answer, bad = 1) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'af-script-'));
   fs.writeFileSync(path.join(dir, 'p1.png'), 'plate');
+  // the client approved these words: nothing is filmed without that
+  fileApproval(dir, 'p1', piece('One team.'));
   const seen = { renders: [], kept: [] };
   const render = async ({ motion: m }) => {
     seen.renders.push(m.props.text);
@@ -38,7 +43,7 @@ function rig(answer, bad = 1) {
     briefOf: async () => ({}), langsOf: async () => ['en'],
     mem: { guards: () => ({}) },
     keep: async (_c, _o, _id, w) => { seen.kept.push(w); } };
-  return { seen, doors: vettingDoors(k) };
+  return { seen, dir, doors: vettingDoors(k) };
 }
 const reworded = () => piece('Never approved.');
 const recoloured = () => piece('One team.', '#ffffff');
@@ -61,20 +66,12 @@ test('a repair of the look alone is rendered again', async () => {
   assert.equal(r.seen.renders.length, 2);
 });
 
-test('before any approval a repair may change the words', async () => {
-  const r = rig(reworded);
-  const got = await r.doors.madeFilm('c', 'o', 'p1', piece('One team.'),
-    undefined, { approved: false });
-  assert.deepEqual(r.seen.renders, ['One team.', 'Never approved.']);
-  assert.equal(got.w.motion.props.text, 'Never approved.');
-});
-
 test('the video door says so and keeps the approved piece', async () => {
   const r = rig(reworded);
   const w = piece('One team.');
   const seams = scriptSeams({ written: () => w, samePicture: async () => {},
     forPiece: (_o, _id, fn) => fn(), pictured: async () => ({}),
-    madeFilm: r.doors.madeFilm, asPiece: () => ({}) });
+    madeFilm: r.doors.madeFilm, asPiece: () => ({}), dir: () => r.dir });
   await assert.rejects(seams.makeVideo('c', 'o', { id: 'p1' }, scriptOf(w)),
     /change to the approved script/);
   assert.deepEqual(r.seen.kept, []);

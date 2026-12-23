@@ -15,7 +15,9 @@
 // minimum is simply not cached, with no error). Cost is the usage
 // fields times the price table. A 429 or 529 is data: the session
 // waits at least `retry-after` seconds, longer each time, up to eight
-// times, tells `onSlowDown`, and then ends in the provider's words.
+// times, tells `onSlowDown`, and then ends in the provider's words. A
+// 500, 502 or 503 asks for the same turn again, three times, so the
+// turns already paid for are kept.
 // NOT FOUND on the pages: whether a long non-streamed request is
 // refused for its length; and the server tool type strings were read
 // from a summary of the page, so the live proof must confirm them.
@@ -25,7 +27,8 @@ import type {
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
-import { batchRun, type BatchHttp } from "./batch-session";
+import { batchRun, type BatchHttp, type BatchKeep }
+  from "./batch-session";
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
   type PriceTable } from "./vendor-data";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
@@ -69,7 +72,10 @@ export type MeteredConfig = {
   maxTokens?: number;
   /** The seam of the batch path (LEDGER 4ma), `fetch` if unset, and
    * how it is looked at: every `everyMs`, at most `looks` times. */
-  batch?: { http?: BatchHttp; everyMs?: number; looks?: number };
+  batch?: { http?: BatchHttp; everyMs?: number; looks?: number;
+    /** Where a sent batch's id is kept; with none, nothing is batched,
+     * for a restart would pay twice. */
+    keep?: BatchKeep };
 };
 
 type Json = Record<string, any>;
@@ -139,14 +145,17 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       price.refused);
     const msgs: Json[] = [{ role: "user", content: [{ type: "text",
       text: r.first }] }];
-    if (r.batch && r.tools.length === 0 && r.native.length === 0) {
-      return batchRun({ http: c.batch?.http ?? fetchBatch,
+    const keep = c.batch?.keep;
+    if (r.batch && keep && r.runKey && r.tools.length === 0
+      && r.native.length === 0) {
+      const got = await batchRun({ keep, http: c.batch?.http ?? fetchBatch,
         headers: { "x-api-key": key, "anthropic-version": API_VERSION,
           "content-type": "application/json" }, sleep,
         everyMs: c.batch?.everyMs ?? 60_000,
         looks: c.batch?.looks ?? 1440 }, r, price,
       body(r, marked(msgs), c.maxTokens
         ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
+      if (got !== "live") return got;
     }
     const usage = zero();
     let cost = 0, turns = 0;
@@ -186,6 +195,9 @@ async function before(c: MeteredConfig, r: SessionRequest, turns: number,
  * provider's own and longer than the last, up to a minute; the run's
  * time limit still ends a stuck one. */
 const SLOW_TRIES = 8;
+/** Times a passing fault of the provider is asked again. */
+const FAULT_TRIES = 3;
+const FAULTS = new Set([500, 502, 503]);
 const LONGEST_WAIT_SEC = 60;
 
 const waitSec = (after: number, tries: number): number => Math.max(
@@ -195,7 +207,7 @@ const waitSec = (after: number, tries: number): number => Math.max(
 async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,
   c: MeteredConfig, key: string, r: SessionRequest, payload: string):
 Promise<{ json: Json } | { error: string }> {
-  for (let tries = 0; ; tries++) {
+  for (let tries = 0, faults = 0; ; tries++) {
     let x;
     try {
       x = await http({ url: API_URL, body: payload, signal: r.signal,
@@ -205,6 +217,10 @@ Promise<{ json: Json } | { error: string }> {
       return { error: words(String((e as Error).message), key) };
     }
     if (x.status === 200) return { json: JSON.parse(x.body) as Json };
+    if (FAULTS.has(x.status) && faults < FAULT_TRIES && !r.signal.aborted) {
+      await sleep(waitSec(Number(x.headers["retry-after"]), faults++) * 1000);
+      continue;
+    }
     if ((x.status === 429 || x.status === 529) && tries < SLOW_TRIES
       && !r.signal.aborted) {
       const after = Number(x.headers["retry-after"]);

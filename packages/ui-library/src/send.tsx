@@ -11,19 +11,27 @@ export type MarketingSendState = "idle" | "busy" | "sent" | "failed";
 
 const PATIENCE_MS = 30000;
 
-async function answerOf<T>(on: MarketingSend<T> | undefined, data: T):
-  Promise<boolean> {
+const isYes = (a: MarketingAnswer | undefined): boolean =>
+  a === true || (typeof a === "object" && a?.ok === true);
+
+/** The answer, or "no" after a long wait. A yes that comes after the
+ * wait is still handed to `late`. */
+async function answerOf<T>(on: MarketingSend<T> | undefined, data: T,
+  late: () => void): Promise<boolean> {
   if (!on) return false;
+  const real = new Promise<MarketingAnswer>((done) => done(on(data)))
+    .then(isYes, () => false);
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<false>((done) => {
-    timer = setTimeout(() => done(false), PATIENCE_MS); });
-  try {
-    const a = await Promise.race([Promise.resolve(on(data)), late]);
-    return a === true || (typeof a === "object" && a?.ok === true);
-  } catch { return false; } finally { clearTimeout(timer); }
+  const slow = new Promise<null>((done) => {
+    timer = setTimeout(() => done(null), PATIENCE_MS); });
+  const first = await Promise.race([real, slow]);
+  clearTimeout(timer);
+  if (first === null) void real.then((yes) => { if (yes) late(); });
+  return first === true;
 }
 
-/** One send at a time; `reset` forgets the last answer. */
+/** One send at a time. `reset` forgets the last answer; while a send is
+ * open it does nothing, so it never allows a second one. */
 export function useMarketingSend<T>(on: MarketingSend<T> | undefined) {
   const [state, setState] = useState<MarketingSendState>("idle");
   const turn = useRef(0), busy = useRef(false);
@@ -32,13 +40,16 @@ export function useMarketingSend<T>(on: MarketingSend<T> | undefined) {
     busy.current = true;
     const mine = ++turn.current;
     setState("busy");
-    const yes = await answerOf(on, data);
-    if (mine !== turn.current) return;
+    const yes = await answerOf(on, data, () => {
+      if (mine === turn.current) setState("sent"); });
     busy.current = false;
     setState(yes ? "sent" : "failed");
   };
-  const reset = () => { turn.current++; busy.current = false;
-    setState("idle"); };
+  const reset = () => {
+    if (busy.current) return;
+    turn.current++;
+    setState("idle");
+  };
   return { state, send, reset };
 }
 

@@ -64,7 +64,7 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
   }
   const matter = a.fact ? "fact" : "taste";
   const m = mayAsk(list, at, matter === "fact" ? "revision-fact"
-    : "revision-taste");
+    : "revision-taste", undefined, a.piece);
   if (!m.ok) return refuse(m.code, m.message);
   if (matter === "taste") {
     const ck = `${client}/${order}`;
@@ -78,8 +78,11 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
       return refuse(d.reason, d.message);
     }
     await e.records.put("logo-changes", ck, [...used, a.piece]);
-    await say(`${a.piece}/revising`, "stage", "revising");
+    const n = used.filter((x) => x === a.piece).length;
+    await say(`${a.piece}/revising${n > 0 ? `-${n + 1}` : ""}`, "stage",
+      "revising");
   }
-  await ev.add(client, order, { kind: "revision-asked", matter, at });
+  await ev.add(client, order, { kind: "revision-asked", matter,
+    piece: a.piece, at });
   return { ok: true };
 }

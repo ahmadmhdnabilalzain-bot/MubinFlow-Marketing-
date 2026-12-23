@@ -15,9 +15,9 @@ import { marketingClientLine, type MarketingServiceId }
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
-import { marketingStartJobStep, type MarketingJobEnv } from "./job";
+import { marketingStartStepIn, type MarketingJobEnv } from "./job";
 import { marketingAdjustmentRefusal } from "./job-adjust";
-import { marketingAskAdjustment, marketingRecordHosting }
+import { marketingAskAdjustmentIn, marketingRecordHosting }
   from "./job-launch";
 import { marketingStepAgent, type MarketingStepAgent }
   from "./step-agents";
@@ -144,13 +144,19 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
   const no = await marketingAdjustmentRefusal(env.store, client, job,
     allowed);
   if (no) return marketingRefuse(no.code, no.message);
-  const asked = await marketingAskAdjustment(env, by,
-    { client, jobNumber: job, request,
-      ...(paidBy ? { paidBy } : {}) });
-  if (!asked.ok) return asked;
-  const round = asked.round;
-  const step = await marketingStartJobStep(env, { client, job,
-    artifact: "website-build", kind: "make", role: "web-developer",
-    round }, { kind: "agent", id: "web-developer" }, "sonnet", 1);
-  return step.ok ? marketingOk({ round }) : step;
+  // one transaction: a round with no step would refuse every later ask
+  return env.store.transaction(client, async (tx) => {
+    const own = await tx.get(client, "job", job);
+    if (!own.ok) return marketingRefuse(
+      "no-job", "this client has no such job");
+    const asked = await marketingAskAdjustmentIn(tx, env.now, by,
+      { client, jobNumber: job, request,
+        ...(paidBy ? { paidBy } : {}) });
+    if (!asked.ok) return asked;
+    const round = asked.round;
+    const step = await marketingStartStepIn(tx, env.now, { client, job,
+      artifact: "website-build", kind: "make", role: "web-developer",
+      round }, { kind: "agent", id: "web-developer" }, "sonnet", 1);
+    return step.ok ? marketingOk({ round }) : step;
+  });
 }

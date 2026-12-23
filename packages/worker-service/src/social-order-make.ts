@@ -8,13 +8,14 @@ import { hoursSince } from "./social-order-rules";
 import {
   keepStory, save, show, slots, tell, type Ctx,
 } from "./social-order-ctx";
-import { socialLine } from "./social-order-lines";
+import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
 import {
   announceScripts, planned, scripted, scriptWindow,
 } from "./social-script";
 import type { PicturePipe } from "./social-look";
-import type { PieceState, SocialPiece } from "./social-order-types";
+import type { PieceState, SocialFacts, SocialPiece }
+  from "./social-order-types";
 import type { JobResult } from "./types";
 
 /** How long a held piece waits before the seat judges it again. */
@@ -91,13 +92,14 @@ export async function carry(c: Ctx, p: PieceState) {
   } else if (p.check === "returned") await tellHold(c, p);
 }
 
-export async function makeFirstSet(c: Ctx, count: number):
+export async function makeFirstSet(c: Ctx, f: SocialFacts):
   Promise<JobResult> {
+  const { count } = f;
   // pieces kept by an earlier try are not made again
   if (c.rec.pieces.length === 0) {
     // the month's own message said it already (4wm)
     if (!c.rec.making) await tell(c, "making", "stage",
-      socialLine("making", { count }));
+      makingLine(f, count));
     // script-first (4xa): the plan, with a script for every video and
     // no video made; otherwise the whole set as before
     const made = c.p.makePlan

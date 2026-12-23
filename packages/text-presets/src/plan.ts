@@ -105,12 +105,12 @@ const mix = (a: number, b: number, k: number): number =>
   k >= 1 ? b : a + (b - a) * k;
 
 /** The look of unit `i` at second `t`. Under reduced motion it is the
- * end state at every moment: no movement, the finished line. */
+ * whole line at every moment, for an "out" too: nothing moves. */
 export function stateAt(plan: Plan, i: number, t: number): Required<Props> {
   const f = plan.frames[i]!;
   const tm = plan.timings[i]!;
-  const k = plan.reducedMotion ? 1
-    : tm.dur <= 0 ? (t >= tm.start ? 1 : 0)
+  if (plan.reducedMotion) return { ...REST };
+  const k = tm.dur <= 0 ? (t >= tm.start ? 1 : 0)
       : ease(plan.preset.ease, (t - tm.start) / tm.dur);
   const out = { ...REST };
   for (const key of Object.keys(REST) as (keyof Props)[]) {

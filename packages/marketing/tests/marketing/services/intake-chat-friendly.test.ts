@@ -82,15 +82,18 @@ describe("confirming", () => {
 
 describe("the licence", () => {
   it("is asked only of a sector the set names", async () => {
+    let asked = 0;
     for (const s of MARKETING_INTAKE_SERVICES) {
       const set = marketingIntakeSet(s);
       const q = set.stages.flatMap((x) => x.questions)
         .find((x) => x.id === "licence");
       if (!q) continue;
+      asked += 1;
       expect(q.required).toBe(false);
       expect(q.requiredFor).toContain("health");
       expect(q.requiredFor).not.toContain("software");
     }
+    expect(asked).toBeGreaterThan(0);
   });
   it("is required for a clinic and not for a software house", async () => {
     const noLicence = NEW_FLOOR.filter((f) => f.field !== "licence");

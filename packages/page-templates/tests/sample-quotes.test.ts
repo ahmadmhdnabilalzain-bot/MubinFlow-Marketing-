@@ -12,8 +12,8 @@ describe("a sample testimonial", () => {
   it.each(["en", "ar"])("is always marked, with no stars (%s)", (lang) => {
     expect(quoting.length).toBeGreaterThan(3);
     for (const t of quoting) {
-      const r = marketingTemplateRender(t.id, { settings: { lang },
-        copy: { brand: "A real business" } });
+      const r = marketingTemplateRender(t.id, { preview: true,
+        settings: { lang }, copy: { brand: "A real business" } });
       const found = figures(r.body);
       expect(found.length, t.id).toBeGreaterThan(0);
       for (const f of found) {
@@ -26,19 +26,22 @@ describe("a sample testimonial", () => {
 
   it("stays marked when passed back, borrowed or re-spaced", () => {
     const q = MARKETING_SAMPLES["trade"]!.en.quotes[0]!;
-    const r = marketingTemplateRender(quoting[0]!.id, { copy: { quotes: [
+    const r = marketingTemplateRender(quoting[0]!.id, { preview: true,
+      copy: { quotes: [
       { ...q, text: `  ${q.text.toUpperCase()} `, name: "Someone Else" }] } });
     expect(figures(r.body).join("")).toMatch(LABEL);
   });
 
   it("is marked in a React download too", () => {
-    const files = marketingTemplateExport(quoting[0]!.id, {}, "react");
+    const files = marketingTemplateExport(quoting[0]!.id,
+      { preview: true }, "react");
     const tsx = files.find((f) => f.path === "Template.tsx")!.text;
     expect(tsx).toMatch(LABEL);
   });
 
   it("leaves the client's own words unmarked", () => {
-    const r = marketingTemplateRender(quoting[0]!.id, { copy: { quotes: [
+    const r = marketingTemplateRender(quoting[0]!.id, { preview: true,
+      copy: { quotes: [
       { text: "They fixed our cold room the same day.", name: "H. S.",
         role: "Manager" }] } });
     expect(r.body).not.toMatch(LABEL);

@@ -43,7 +43,7 @@ async function shootOurs(pair, dir) {
   const { launch } = await import(
     '../packages/page-templates/live/browser.ts');
   const html = marketingTemplateRender(pair.template,
-    { settings: pair.settings ?? {} }).html;
+    { preview: true, settings: pair.settings ?? {} }).html;
   const b = await launch();
   const out = [];
   try {

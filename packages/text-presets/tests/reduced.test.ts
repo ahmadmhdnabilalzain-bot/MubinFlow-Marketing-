@@ -4,22 +4,27 @@ import {
   unitStyle,
 } from "../src";
 
-describe("reduced motion shows the end", () => {
-  it.each(PRESET_IDS)("%s is its end state at every moment", (id) => {
+// An "out" leaves the line; with less motion nothing leaves, so the
+// headline stays on screen, as the catalogue says.
+describe("reduced motion shows the headline", () => {
+  it.each(PRESET_IDS)("%s shows the whole line at every moment", (id) => {
     const plan = makePlan("Dubai", id, { reducedMotion: true });
-    const end = makePlan("Dubai", id);
     for (const t of [-5, 0, 0.3, 99]) {
       plan.units.forEach((_, i) => {
-        expect(stateAt(plan, i, t)).toEqual(stateAt(end, i, end.end + 9));
+        expect(stateAt(plan, i, t)).toEqual(REST);
       });
+    }
+    for (const a of toAnims(plan, 100)) {
+      expect(a.from).toEqual(a.to);
+      expect(a.to.opacity ?? 1).toBe(1);
     }
   });
 
-  it("leaves a finished line for an in and nothing moving for an out", () => {
-    const inn = makePlan("Dubai", "rise-in", { reducedMotion: true });
-    expect(stateAt(inn, 0, 0)).toEqual(REST);
-    const out = makePlan("Dubai", "rise-out", { reducedMotion: true });
-    expect(stateAt(out, 0, 0).opacity).toBe(0);
+  it("leaves a finished line for an in and an out alike", () => {
+    for (const id of ["rise-in", "rise-out"]) {
+      const plan = makePlan("Dubai", id, { reducedMotion: true });
+      expect(stateAt(plan, 0, 0)).toEqual(REST);
+    }
   });
 
   it("draws a clip piece with no travel from the first frame", () => {
@@ -39,7 +44,7 @@ describe("reduced motion shows the end", () => {
     expect(toCss(makePlan("Dubai", "fade-in")))
       .toContain("animation:none;opacity:1");
     expect(toCss(makePlan("Dubai", "fade-out")))
-      .toContain("animation:none;opacity:0");
+      .toContain("animation:none;opacity:1");
   });
 });
 

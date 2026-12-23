@@ -7,6 +7,7 @@ import {
 } from "./stops";
 import { triage, wordsOf } from "./triage";
 import { logError } from "./error-log";
+import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
 import { localOf } from "./clock-time";
 import { fileChannelFigures } from "./client-memory";
@@ -248,6 +249,7 @@ export async function runJobs(e: JobEnv, client: string, at: string):
       await runRow(e, row, client, at, zone, out);
     } catch (x) { out.push(jobFailed(row.id, client, at, x)); }
   }
+  await approvedPieces(e, client, at, out);
   return out;
 }
 

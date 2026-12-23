@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MARKETING_ACTION_CLASSES, MARKETING_STANDING_RELEASES,
   marketingStatedWords,
@@ -94,8 +94,14 @@ describe("2. a classifier that throws or never answers", () => {
   it("times a promise out and clears its timer", async () => {
     await expect(marketingWithin(10, new Promise(() => undefined)))
       .rejects.toThrow();
-    await expect(marketingWithin(10_000, Promise.resolve(3))).resolves
-      .toBe(3);
+    vi.useFakeTimers();
+    try {
+      await expect(marketingWithin(10_000, Promise.resolve(3))).resolves
+        .toBe(3);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

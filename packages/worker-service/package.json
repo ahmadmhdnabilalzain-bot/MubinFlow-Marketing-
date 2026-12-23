@@ -16,6 +16,7 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-delivery-profiles": "workspace:*",
     "@payroll/marketing-attribution": "workspace:*",
     "@payroll/marketing-connect-zernio": "workspace:*",
     "@payroll/marketing-conversions": "workspace:*",

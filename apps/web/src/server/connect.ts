@@ -8,7 +8,9 @@ import { createHash } from "node:crypto";
 import type {
   MarketingLinkCapability,
 } from "@payroll/marketing/marketing";
-import { linkedinPage, namesNobody, tiktokHandle } from "./connect-names";
+import {
+  advertiserNumber, linkedinPage, namesNobody, tiktokHandle,
+} from "./connect-names";
 
 export type Said = { ok: false; code: string; message: string };
 export type Went = { ok: true; url: string } | Said;
@@ -17,6 +19,13 @@ export type Done = { ok: true } | Said;
 /** What the client is asked to agree to, kept with the link. */
 export const CONSENT = "I allow the agency to read this account's "
   + "figures and to publish the posts I have approved.";
+/** For advertising: reading, and nothing else. */
+export const ADS_CONSENT = "I allow the agency to read this advertising "
+  + "account's spend and results.";
+/** The one advertising platform with a sign-in of its own, and the name
+ * its return address carries. */
+export const ADS_ACCOUNT = "tiktok-ads";
+const ADS_RETURN = "tiktok-ads-account";
 
 export interface ConnectDriver {
   /** The address to send the client to, or why not. */
@@ -102,6 +111,14 @@ function unbound(state: string, session: string): string | undefined {
     ? own : undefined;
 }
 
+/** What the advertising sign-in's `complete` is given: the account the
+ * client typed, the code if one came, and that the link only reads. */
+function adsGiven(a: { session: string; typed?: string; code?: string }) {
+  return { seat: seatOf(a.session), readOnly: true,
+    advertiserId: advertiserNumber(a.typed ?? "") ?? "",
+    ...(a.code ? { authCode: a.code } : {}) };
+}
+
 /** The driver over a host's sign-in halves. `signIns` and `owner` come
  * from the host (the connector of each platform, and its sign-in). */
 export function connectDriver(o: { signIns: Partial<Record<string,
@@ -111,8 +128,9 @@ export function connectDriver(o: { signIns: Partial<Record<string,
   why?: (id: string) => string | null }): ConnectDriver {
   const of = (platform: string) => {
     const id = o.owner[platform];
-    const si = id ? o.signIns[id] as SignIn | undefined : undefined;
-    return { id, si };
+    const all = id ? o.signIns[id] as SignIn & { ads?: SignIn }
+      | undefined : undefined;
+    return { id, si: platform === ADS_ACCOUNT ? all?.ads : all };
   };
   const refuse = (platform: string, id: string | undefined): Said => ({
     ok: false, code: "not-connected", message: id
@@ -120,7 +138,7 @@ export function connectDriver(o: { signIns: Partial<Record<string,
         ? ` (${o.why(id)})` : ""}`
       : `not connected: no connector serves ${platform}` });
   return {
-    returnId: (p) => o.owner[p] ?? p,
+    returnId: (p) => p === ADS_ACCOUNT ? ADS_RETURN : o.owner[p] ?? p,
     why: (p) => { const { id, si } = of(p);
       return si ? null : refuse(p, id).message; },
     unnamed: namesNobody,
@@ -141,12 +159,15 @@ export function connectDriver(o: { signIns: Partial<Record<string,
       const state = unbound(a.state, a.session);
       if (!state) return { ok: false, code: "invalid-input",
         message: "this sign-in was not started in this session" };
+      const ads = a.platform === ADS_ACCOUNT;
       const r = await si.complete(o.cap, a.client, { state,
-        ...(a.code ? { code: a.code } : {}),
-        ...(a.error ? { error: a.error } : {}),
         accountLabelData: (a.typed ?? a.platform).slice(0, 200),
-        consents: [{ wording: CONSENT, givenAt: o.now() }],
-        ...extras(id, a.platform, a) });
+        consents: [{ wording: ads ? ADS_CONSENT : CONSENT,
+          givenAt: o.now() }],
+        ...(ads ? adsGiven(a) : {
+          ...(a.code ? { code: a.code } : {}),
+          ...(a.error ? { error: a.error } : {}),
+          ...extras(id, a.platform, a) }) });
       return r.ok ? { ok: true } : fail(r);
     },
     async unlink(a) {

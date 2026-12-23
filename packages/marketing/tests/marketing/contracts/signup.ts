@@ -25,9 +25,13 @@ export function signupContract(make: () => Promise<Made>) {
       const { store } = await make();
       expect((await store.create(A, "signup-order", order(A))).ok)
         .toBe(true);
+      const next = { id: `${A}-2027-01-01-31d` };
       const bad = await store.create(A, "signup-order",
-        order(A, { id: "x", grossFils: 1 }));
+        order(A, { ...next, grossFils: 1 }));
       expect(bad).toMatchObject({ ok: false, code: "invalid-record" });
+      // The control: the same id with sums that agree is taken.
+      expect((await store.create(A, "signup-order", order(A, next))).ok)
+        .toBe(true);
       const got = await store.get(A, "signup-order", `${A}-2026-12-01-31d`);
       expect(got.ok && got.record.state).toBe("awaiting-payment");
       expect((await store.list(B, "signup-order"))).toMatchObject(

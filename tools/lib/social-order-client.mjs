@@ -56,7 +56,9 @@ export function clientSeams(k) {
     // the change takes them up as they stand (4zd)
     // the pictures are directed anew and every word stays (4zd)
     async say(c, o, p, change) {
-      const next = reworded(written(c, o, p.id), change);
+      // words typed by the lead are not the writer's
+      const next = { ...reworded(written(c, o, p.id), change),
+        seat: 'lead' };
       await keep(c, o, p.id, { ...next, answers: roundOf(p) });
       return next;
     },
