@@ -175,3 +175,12 @@ a3eddfbc0a7e tools/social-calendar-dry-run.mjs
 72c41533b022 tools/social-calendar-shots.mjs
 53191f5ff98b tools/social-carousel-paths.test.mjs
 9dc34135fdb8 tools/social-carousel.test.mjs
+7b2d2507e081 tools/social-contrast.test.mjs
+5e2fbd5f064c tools/social-cover.test.mjs
+f32fdb0cc03e tools/social-design-live.mjs
+63f1148bed16 tools/social-design.test.mjs
+a237b603c3eb tools/social-doors-live.mjs
+bbf850dd2135 tools/social-film-board.mjs
+48d95edb9cdb tools/social-film-live.mjs
+1b6e7b38ec7a tools/social-film-script.test.mjs
+c0999197993a tools/social-film.test.mjs
