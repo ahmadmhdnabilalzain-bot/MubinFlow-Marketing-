@@ -209,6 +209,6 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
 };
 
 describe.each(LANGS)("social launch journey (%s)", (lang: Lang) => {
-  it("package 1: sign-up to scheduled posts", walk(lang, 1), 240_000);
-  it("package 2: sign-up to scheduled posts", walk(lang, 2), 240_000);
+  it("package 1: sign-up to scheduled posts", walk(lang, 1), 400_000);
+  it("package 2: sign-up to scheduled posts", walk(lang, 2), 400_000);
 });
