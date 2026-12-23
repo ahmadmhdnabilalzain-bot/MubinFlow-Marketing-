@@ -12,3 +12,4 @@ passed  launch plan: start 2026-12-24, go live 2026-12-31
 Engine tests: 153 files, 2874 passed (before: 148, 2829).
 Engine typecheck and line length: passed.
 packages/marketing: 265 files, 3018 passed.
+packages/road (studio assets built): 3 files, 25 passed.
