@@ -24,3 +24,9 @@ zip listing: 305 files; gates.json logoBans: 0 faults
   logo/stacked-en.svg 3539 bytes
   logo/wordmark-ar.svg 5345 bytes
   logo/wordmark-en.svg 3002 bytes
+
+2. A port call that fails inside (marketingGuard)
+command: node --import tsx -e "<guarded port that throws a secret>"
+log: port save failed: TypeError | at save (eval)| at Object.out.<computed> (/home/user/MubinFlow-Marketing-/packages/marketing/src/marketing/ports/common.ts:76:25) | at (eval)
+answer to the client: {"ok":false,"code":"invalid-input","message":"save could not take that input"}
+internal cause kept: TypeError
