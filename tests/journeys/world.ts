@@ -17,6 +17,7 @@ import {
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
+import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
@@ -139,6 +140,19 @@ export async function signUp(w: World, service = "website") {
   return { client: c.client, order: o.order, job: o.job };
 }
 
+/** The app opens a signed-up client for the work (its switch) once the
+ * business profile is saved, by the owner who accepted the terms. */
+export async function openAsApp(w: World, client: string) {
+  const profile = await w.h.ports.store.create(client, "profile",
+    { ...marketingFixture("client-profile"), client } as never);
+  if (!profile.ok) throw new Error(profile.message);
+  const terms = await w.h.ports.store.list(client, "terms");
+  if (!terms.ok) throw new Error("no terms");
+  const open = await w.h.openClient(client, {
+    ...terms.records[0]!.record.by, role: "client-owner" });
+  if (!open.ok) throw new Error(open.message);
+}
+
 /** The client's confirmation of the read-back brief. */
 export async function confirmBrief(w: World, client: string, job: string) {
   const f = loadFixture("client-brief");
@@ -191,7 +205,7 @@ export async function payAndStart(w: World, t: {
 const AR_LINE = "خبز طازج كل صباح";
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready by 8 am.", ar: AR_LINE },
+  caption: { en: "Fresh bread, ready for your morning.", ar: AR_LINE },
   hashtags: ["#UAE", "#Dubai"] };
 
 /** The production seams, records and matrix over the host's database;
@@ -208,8 +222,9 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
       p: object) => p, revise: async (_b: unknown, p: { caption: {
       en: string; ar: string } }, req: string) => ({ ...p, caption: {
       en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
+  // no picture model in a journey: its stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
-  records: pgRecords(h.db, h.time.iso),
+  standIns: true, records: pgRecords(h.db, h.time.iso),
     model: "sonnet", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
 }

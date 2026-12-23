@@ -11,6 +11,7 @@ import { queuedMessages }
   from "../../packages/worker-service/src/client-messages";
 import { appHasRoute, LANGS, Trail, type Lang } from "./kit";
 import { payAndStart, signUp, world, type World } from "./world";
+import { sendMail } from "./mail";
 import {
   logoEvents, logoAct, runJobs, type JobEnv,
 } from "../../packages/worker-service/src";
@@ -179,25 +180,31 @@ async function toReview(regulated: boolean) {
     return w.h.time.iso(); };
   await logoAct(env, ev, up.client, up.order.id,
     { kind: "pick", concept: "c1-1" }, at(1));
-  await runJobs(env, up.client, at(7));
+  // the runner's steps at a minute: the jobs, then the mail they queued
+  const run = async (min: number) => {
+    await runJobs(env, up.client!, at(min));
+    await sendMail(w);
+  };
+  await run(7);
   const msgs = async () => (await queuedMessages(pgRecords(w.h.db,
     w.h.time.iso), up.client)).map((m) => m.key);
-  return { w, env, ev, client: up.client, order: up.order.id, at, msgs };
+  return { w, env, ev, client: up.client, order: up.order.id, at, run,
+    msgs };
 }
 
 describe("logo: the client's steps at review", () => {
   it("LOGO-11: one reminder at 24 h, silence approves at 48 h", async () => {
     const x = await toReview(false);
-    await runJobs(x.env, x.client, x.at(7 + 23 * 60));
+    await x.run(7 + 23 * 60);
     expect((await x.msgs()).some((k) => k.includes("/reminder/")))
       .toBe(false);
-    await runJobs(x.env, x.client, x.at(7 + 25 * 60));
-    await runJobs(x.env, x.client, x.at(7 + 26 * 60));
+    await x.run(7 + 25 * 60);
+    await x.run(7 + 26 * 60);
     const k = await x.msgs();
     expect(k.filter((m) => m.includes("/reminder/"))).toHaveLength(1);
     expect(k.some((m) => m.includes("/silence/"))).toBe(false);
-    await runJobs(x.env, x.client, x.at(7 + 49 * 60));
-    await runJobs(x.env, x.client, x.at(7 + 50 * 60));
+    await x.run(7 + 49 * 60);
+    await x.run(7 + 50 * 60);
     const after = await x.msgs();
     expect(after.some((m) => m.includes("/silence/"))).toBe(true);
     expect(after.some((m) => m.endsWith("/delivery"))).toBe(true);
@@ -205,8 +212,8 @@ describe("logo: the client's steps at review", () => {
   it("LOGO-11: never approved by silence for a regulated client",
     async () => {
       const x = await toReview(true);
-      await runJobs(x.env, x.client, x.at(7 + 25 * 60));
-      await runJobs(x.env, x.client, x.at(7 + 100 * 60));
+      await x.run(7 + 25 * 60);
+      await x.run(7 + 100 * 60);
       const k = await x.msgs();
       expect(k.some((m) => m.includes("/silence/"))).toBe(false);
       expect(k.some((m) => m.endsWith("/delivery"))).toBe(false);

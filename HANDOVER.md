@@ -6,33 +6,36 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 15:37Z (read this before the rest)
+## 23 December, 16:50Z (read this before the rest)
 
 THE ORDER NOW (5ag): the study of the owner's 54 reference websites comes
 first. Nothing else moves but mends already begun; no social work at all.
-- Watched as a person sees them, on a rented graphics machine, recorded.
-  Brief docs/briefs/w-sector-bar.md (who has which sector, money rules);
-  the list and his words on each site: org/sector-bar.json. Branches
-  claude/w-site-visitor (tool, energy), claude/w-sector-bar-study-a to
-  -e, -second-look, -wire (binding in code). Igloo is written to full
-  depth and is the model for the rest; eleven more are being deepened to
-  it. Each answers docs/briefs/attachments/site-study-list.md, is kept
-  in our private store (`keep`) and is checked by the second-look lane,
-  which alone sets `studied` (5aj). No address: Moncler Grenoble, Umami
-  Land. Seven trades outside his list wait until his 54 are done.
-- He was asked at 15:33Z to add USD 20 to the RunPod account.
-- Then the conflict lane (5ah): the study wins over the pool; every
-  conflict is corrected in the pool and listed for him.
-- Then ONE finished opening for mubinflow.ae (docs/briefs/w-site-3d.md):
-  brief, study, concept, media generated for the brief, build. He
-  accepts it before anything more is made. Never say "applied" without
-  that proof. Then docs/briefs/w-agency-parity.md, world bar (5ak).
+- Visited as a person, recorded on a rented machine, then LOOKED AT in
+  frequent pictures by Sonnet (tools/visit-shots.mjs: 10 a second, 30 for
+  a hover or page change). The owner stopped Gemini here (5al); accounts
+  it wrote are kept as a help only. Brief docs/briefs/w-sector-bar.md;
+  list org/sector-bar.json; what a study holds: docs/briefs/attachments/
+  site-study-list.md. 30 of 54 written, 1 checked (Igloo).
+- Lanes claude/w-sector-bar-*: study-a2 gaming, -b2 tech, -c food, -d real
+  estate, -e health, -f climate, -g automotive, -h energy, -i luxury,
+  finance (-j) not started; -second-look the museums, then what is marked
+  ready; it sets `studied` (5aj), or a cross check does. -wire binds it
+  in code. Tool: claude/w-site-visitor, last mends after its third
+  review. The private store holds 35 sites or more: ask it (`kept`).
+- RunPod credit: he adds it later; do not raise it again.
+- His order after it (5am), each finished before the next: 1) tell him
+  when the study is done AND agents in every sector are shown to use it;
+  2) the conflicts report (5ah, study wins); 3) confirm, line by line,
+  that weaker pool lines are replaced; 4) test it by upgrading
+  mubinflow.ae (docs/briefs/w-site-3d.md), opening first, nothing live
+  before he approves. Then docs/briefs/w-agency-parity.md (5ak).
 - Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
-- Red checks of pull request 67: claude/w-green-journeys. Joined and
-  pushed: w-green-gates, w-wave1-proofs, the logo delivery mend.
-- Mends open: claude/w-no-drawn-objects (combined in the lead's worktree,
-  in review), claude/w-wave1-launch (in review), claude/w-home-truth,
-  claude/w-wave1-reach (each gets a new review before it is joined).
+- Pull request 67: checks run on bf346408ae. Three social journeys pass
+  here and fail online; they now say why: read that log first.
+- Mends open: claude/w-no-drawn-objects, claude/w-wave1-launch (switch
+  brief, nearly done), claude/w-frame-rate (pages to do); home screens
+  mended on local branch lead-home2 (from claude/w-home-truth); reach in
+  review (claude/w-wave1-reach). Each gets a review before it is joined.
   claude/w-recall is closed, NOT joined; no paid search tests.
 - PAUSED, pushed, not ready to join: claude/w-wave2-shop-pay,
   -booking-calendar, -site-data, -batch; claude/w-app-screens;
@@ -43,11 +46,9 @@ first. Nothing else moves but mends already begun; no social work at all.
 
 Order of work (5aa, 5ab): the audit and one plan of fixes first; then
 the whole app ready for customers, without a break (5ae).
-- The READING is finished (3,826 of 3,826). The audit closes only when
-  every serious fault is mended and all checks are green.
-- The PLAN (43 items, 10 of the owner's own) went to him in the chat at
-  10:27Z. It names weaknesses, so it is never filed here (public); it is
-  in the lead's scratchpad (plan/plan.md, out/).
+- The READING is finished (3,826 files). The audit closes only when every
+  serious fault is mended and all checks are green. The PLAN (43 items)
+  went to him at 10:27Z; it names weaknesses, so it is never filed here.
 - Launch: MARKETING_PAID_JOBS on a lasting disk; deploy the file gateway.
 - Library (5ad): lanes refused, claude/w-library-* never joined; a design
   enters only through tools/lib/library-door.mjs.
@@ -73,7 +74,7 @@ the whole app ready for customers, without a break (5ae).
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T15:37Z (lead)
+Updated: 2026-12-23T16:50Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -81,7 +82,7 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 4zr to 5ab).
+3. LEDGER.md, newest entries first (latest: 5ag to 5am).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-23.md, -12-22, -12-21-evening,
    -12-20-21. Refreshed by `node tools/chat-record.mjs <session

@@ -45,30 +45,56 @@ const MAX_FULL = 6000;
 const sharpOf = () => createRequire(new URL(
   '../../packages/asset-pipe/package.json', import.meta.url))('sharp');
 
-/** The page at 390 and 1440 px, above the fold and full page: four
- * pictures. `html` is a file path or a url. */
-export async function pageShots(html, dir) {
-  const { chromium } = createRequire(import.meta.url)('playwright');
+const NO_SHOT = /Unable to capture screenshot/;
+
+/** The pieces a page of `full` px is seen in: a long page is shown
+ * whole, in pieces, never cut off at a limit (LEDGER 4za). */
+export const piecesOf = (full) => Array.from(
+  { length: Math.max(1, Math.ceil(full / MAX_FULL)) }, (_, i) => ({
+    y: i * MAX_FULL, height: Math.min(MAX_FULL, full - i * MAX_FULL) }));
+
+async function viewShots(b, url, v, dir) {
+  const pg = await b.newPage({ viewport: { width: v.w, height: v.h } });
+  try {
+    await pg.goto(url, { waitUntil: 'load' });
+    const full = await pg.evaluate(() => document.documentElement
+      .scrollHeight);
+    const at = (n) => path.join(dir, `page-${v.w}-${n}.png`);
+    await pg.screenshot({ path: at('fold') });
+    const out = [at('fold')];
+    for (const [i, c] of piecesOf(full).entries()) {
+      const f = at(i ? `full-${i + 1}` : 'full');
+      await pg.screenshot({ path: f, fullPage: true,
+        clip: { x: 0, width: v.w, ...c } });
+      out.push(f);
+    }
+    return out;
+  } finally { await pg.close(); }
+}
+
+/** The page at 390 and 1440 px, above the fold and the full page.
+ * `html` is a file path or a url. A browser on a busy machine can fail
+ * to hand over a picture: that view is taken once more in a new
+ * browser, so a paid build is not lost to it. */
+export async function pageShots(html, dir, launch = null) {
+  const start = launch ?? (() => createRequire(import.meta.url)(
+    'playwright').chromium.launch());
   const url = /^https?:|^file:/.test(html) ? html
     : `file://${path.resolve(html)}`;
   fs.mkdirSync(dir, { recursive: true });
-  const b = await chromium.launch();
-  const out = [];
-  try {
-    for (const v of PAGE_VIEWS) {
-      const pg = await b.newPage({ viewport: { width: v.w, height: v.h } });
-      await pg.goto(url, { waitUntil: 'load' });
-      const full = await pg.evaluate(() => document.documentElement
-        .scrollHeight);
-      const at = (n) => path.join(dir, `page-${v.w}-${n}.png`);
-      await pg.screenshot({ path: at('fold') });
-      await pg.screenshot({ path: at('full'), fullPage: true,
-        clip: { x: 0, y: 0, width: v.w, height: Math.min(full,
-          MAX_FULL) } });
-      out.push(at('fold'), at('full'));
-      await pg.close();
+  const once = async (v) => {
+    const b = await start();
+    try { return await viewShots(b, url, v, dir); } finally {
+      await b.close();
     }
-  } finally { await b.close(); }
+  };
+  const out = [];
+  for (const v of PAGE_VIEWS) {
+    out.push(...await once(v).catch((e) => {
+      if (!NO_SHOT.test(String(e))) throw e;
+      return once(v);
+    }));
+  }
   return out.map((f) => pictureFile(f));
 }
 
