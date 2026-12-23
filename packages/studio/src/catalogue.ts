@@ -6,7 +6,8 @@ import type { PropSpec } from './props';
 import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { FAMILIES } from './families';
-import { DRAWN_COMPONENTS, DRAWN_SUBJECTS } from './drawn';
+import { REFUSED_COMPONENTS } from '../../../tools/lib/pieces.mjs';
+import { DRAWN_SUBJECTS } from './drawn';
 import { skillIntro } from './catalogue-intro';
 import { kindSection, type Entry } from './catalogue-kinds';
 import { validateComposition, format } from './validate';
@@ -117,7 +118,7 @@ export const SKILL_DIR = 'skills/studio-catalogue';
 /** What a family adds to the catalogue, in the order it is written. */
 function entries(f: Family): Entry[] {
   return [
-    ...f.components.filter((def) => !DRAWN_COMPONENTS[def.meta.id])
+    ...f.components.filter((def) => !REFUSED_COMPONENTS[def.meta.id])
       .map((def) => ({ id: def.meta.id, anchor: def.meta.id,
         purpose: def.meta.purpose, text: section(def) })),
     ...f.joins.map((d) => kindSection('join', d)),

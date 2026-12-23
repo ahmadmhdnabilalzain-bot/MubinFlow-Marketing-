@@ -2,8 +2,7 @@
 // scene route, which captures it. A refusal comes back in its words.
 import fs from "node:fs";
 import path from "node:path";
-import { marketingStudioDrawnSource, marketingStudioRenderScene }
-  from "@payroll/marketing-studio";
+import { marketingStudioRenderScene } from "@payroll/marketing-studio";
 import { registerKitSynth } from "./sound-events";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
 
@@ -26,9 +25,6 @@ export async function routeScene(i: RouteInput):
 Promise<RouteMade | RouteRefused> {
   if (i.mode === "model") return { ok: false, message: "a model is "
     + "made from a shot (route shot) only" };
-  const drawn = marketingStudioDrawnSource([i.source,
-    ...i.files.map((f) => f.text)].join("\n"));
-  if (drawn) return { ok: false, message: drawn };
   const folder = path.join(i.work, "scene");
   const out = path.join(i.work, "scene-out");
   registerKitSynth();

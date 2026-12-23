@@ -50,5 +50,4 @@ export {
   renderRive as marketingStudioRenderRive,
 } from './rive';
 export { drawnRefusal as marketingStudioDrawnRefusal,
-  drawnRefusals as marketingStudioDrawnRefusals,
-  drawnSource as marketingStudioDrawnSource } from './drawn';
+  drawnRefusals as marketingStudioDrawnRefusals } from './drawn';

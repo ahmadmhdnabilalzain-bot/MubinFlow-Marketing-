@@ -1,6 +1,7 @@
 // Validation: a composition is refused with reasons a writer can act
 // on: which clip, which property, what is allowed.
 import type { z } from 'zod';
+import { drawnRefusal } from './drawn';
 import { COMPONENTS, componentOf } from './registry';
 import { resolveProps, schemaOf, type ComponentDef } from './component';
 import { compositionSchema, type Composition } from './schema';
@@ -45,6 +46,8 @@ function checkClip(
   const clip = c.tracks[clipIdx[0]]?.clips[clipIdx[1]];
   if (!clip) return [];
   const where = `clip "${clip.id}" (${clip.component})`;
+  const drawn = drawnRefusal(clip.component, clip.props);
+  if (drawn) return [{ where, message: drawn }];
   const parsed = schemaOf(def).safeParse(resolveProps(def, clip.props));
   const allowed = def.props.map((s) => s.name);
   if (!parsed.success) {

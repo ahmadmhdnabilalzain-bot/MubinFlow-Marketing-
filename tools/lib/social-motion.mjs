@@ -117,9 +117,9 @@ export async function catalogueSummary() {
   const reg = await import(pkg('studio/src/registry.ts'));
   const { isOptional } = await import(pkg('studio/src/props.ts'));
   const by = new Map();
-  const { DRAWN_COMPONENTS } = await import(pkg('studio/src/drawn.ts'));
+  const { REFUSED_COMPONENTS } = await import('./pieces.mjs');
   for (const c of reg.COMPONENT_LIST) {
-    if (DRAWN_COMPONENTS[c.meta.id]) continue;
+    if (REFUSED_COMPONENTS[c.meta.id]) continue;
     const given = SEAM_PROPS[c.meta.id] ?? [];
     const need = c.props.filter((s) => !isOptional(s)
       && !given.includes(s.name)).map((s) => s.name);

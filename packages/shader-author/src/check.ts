@@ -1,5 +1,7 @@
 // The static checks on what the model wrote, before anything is
 // compiled: only the contract's words, the controls kept, light enough.
+import { CODE_WHY } from "../../../tools/lib/code-look.mjs";
+import { shaderFaults } from "../../../tools/lib/shader-look.mjs";
 import { CONTROL_KEY, RESERVED, controlUniform } from "./glsl";
 import { checkCost, stripComments } from "./cost";
 import type { Pass, Refusal, ShaderControl } from "./types";
@@ -14,16 +16,15 @@ const FORBIDDEN: [RegExp, string][] = [
   [/\bmain\s*\(/, "your own main()"],
   [/\bdiscard\b/, "discard"],
   [/\bsampler\w*\b/, "samplers (use prev() for the last pass)"],
-  [new RegExp("\\bsd(Box|Sphere|Torus|Capsule|Cylinder|Cone|Oct|RoundBox|"
-    + "Star|Frame)\\b|length\\s*\\(\\s*max\\s*\\(\\s*abs", "i"),
-    "solid shapes (objects are never drawn in code)"],
 ];
 
 function words(body: string, name: string): Refusal | null {
   for (const [re, what] of FORBIDDEN)
     if (re.test(body)) return { code: "forbidden", message:
       `${name}: ${what} are not allowed; remove them` };
-  return null;
+  const [solid] = shaderFaults(body);
+  return solid ? { code: "forbidden", message:
+    `${name}: it draws ${solid}; ${CODE_WHY}` } : null;
 }
 
 function uniforms(body: string, name: string, keys: string[])
