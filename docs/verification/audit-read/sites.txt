@@ -293,3 +293,13 @@ e207b08a359e packages/site-runtime/tests/web-b-loader-entry.ts
 2deb079e37ca packages/site-runtime/tests/web-b-portal-entry.ts
 b4f3081500d0 packages/site-runtime/tests/web-b-portal.browser.test.ts
 951b93bb8fc1 packages/site-runtime/tests/web-b-portal.test.ts
+9859e08620b9 packages/site-runtime/tests/web-b-post-entry.ts
+9bf4bc6d9a18 packages/site-runtime/tests/web-b-post.browser.test.ts
+de1e2e4ff4ae packages/site-runtime/tests/web-b-post.test.ts
+d62e4542f43d packages/site-runtime/tests/web-b-screen-entry.ts
+b17eb6572a57 packages/site-runtime/tests/web-b-screen.browser.test.ts
+0b2a1f6740fe packages/site-runtime/tests/web-b-screen.test.ts
+c30a1f6a4469 packages/site-runtime/tests/web-b-shatter-entry.ts
+565d11daa044 packages/site-runtime/tests/web-b-shatter.browser.test.ts
+c1ab1392b1db packages/site-runtime/tests/web-b-shatter.test.ts
+f0e31e826c0e packages/site-runtime/tests/web-b-strands-entry.ts
