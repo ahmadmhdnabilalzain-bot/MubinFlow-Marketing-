@@ -9,6 +9,7 @@ import { loopAsk } from './lib/site-build/step.mjs';
 import { seatDesign } from './lib/site-build/seat-run.mjs';
 import { workCache } from './lib/site-build/work-cache.mjs';
 import { seatJson } from './lib/site-seat.mjs';
+import { pool } from './lib/site-build/gates.mjs';
 import { languageChanges } from './lib/site-legal-language.mjs';
 import { config, emptyReview } from './lib/gen-loop-testkit.mjs';
 import { stepOf } from './lib/gen-loop-fake.mjs';
@@ -77,3 +78,13 @@ test('one refused legal seat waits for the others, so none is rebought',
     await assert.rejects(languageChanges(ctx, f), /down/);
     assert.equal(kept, 1);
   });
+
+test('a pool of paid seats waits for the others when one fails', async () => {
+  let kept = 0;
+  await assert.rejects(pool([1, 2, 3], 3, async (n) => {
+    if (n === 1) throw new Error('seat down');
+    await new Promise((r) => setTimeout(r, 40));
+    kept += 1;
+  }), /seat down/);
+  assert.equal(kept, 2);
+});

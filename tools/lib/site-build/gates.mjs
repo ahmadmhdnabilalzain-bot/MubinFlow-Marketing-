@@ -1,6 +1,7 @@
 // The browser reads the site QA gate does not do, on every page: no
 // sideways scroll from 320 to 1440 px, and the paint and layout-shift
 // budget (LEDGER 4tc) on a phone width. Free: no model.
+import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
 import { serve } from '../site-qa-serve.mjs';
 import { smallType, TYPE_FLOOR } from './pages/type-size.mjs';
@@ -104,7 +105,7 @@ export async function pool(items, n, job) {
       out[i] = await job(items[i], i);
     }
   };
-  await Promise.all(Array.from({ length: Math.min(n, items.length) },
-    worker));
+  // the jobs may be paid seats: one failing waits for the others
+  await all(Array.from({ length: Math.min(n, items.length) }, worker));
   return out;
 }
