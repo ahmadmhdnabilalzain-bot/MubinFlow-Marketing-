@@ -8,21 +8,31 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: first draft, not ready for the second look. Read from an
-  index of each walk and selected sheets, not every sheet; no
-  return visit yet.
+- Status: second look under way: all 110 desktop and 16 phone sheets
+  opened, plus the second desktop visit (234 s) at one picture a second.
 - Store: kpr/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-kpr-frames.tar with its list frames.md)
 
-Times are on desktop-walk.mp4. 0 to 2.3 s is the previous page leaving.
+Times are on desktop-walk.mp4; "visit 2" is the later desktop recording.
+0 to 2.3 s of the walk is the previous page leaving.
 
 ## 1. Page list
 
-Home (a long story), About (a separate page with the brand statement), and in
-the footer: Story, Journal, Media, Gallery, About, Careers, Twitter, Discord,
-a mail address, a brand-book download, Privacy Policy, Terms, Legal Licence;
-a Sign in button. Visited: home to foot, About top. Not yet: Journal, Media,
-Gallery, sign-in, legal pages, not-found.
+Home (a long story), About (the brand statement), Gallery, Journal. The menu
+lists Story, Protocol, Journal, Media, Gallery, About, with Twitter, Discord
+and "Buy on" OpenSea; the footer adds Careers, a mail address, a brand-book
+download, Privacy Policy, Terms and Legal Licence, and a Sign in button sits
+at top right. Visited: home to foot, About top, Gallery, Journal top. Not
+yet: Protocol, Media, sign-in, legal pages, not-found.
+
+- Gallery: a white collection browser. Left, "Filters": search by ID and 13
+  folding trait groups (ear, entity, eyes, face, hair, headgear, hand,
+  innerwear, mouth, neck, outerwear, special, tattoo). Right, "10000
+  keepers", a shuffle button and square portraits six across, each numbered.
+  Header tabs: Keepers collection, My collection; Connect wallet at right.
+- Journal: a full-width "JOURNAL" in the angular letters, tabs All, Updates,
+  Community, Finders lab, the date of the latest article, then a wide film
+  frame of armoured fighters in violet mist.
 
 ## 2. Arrival
 
@@ -39,8 +49,13 @@ Gallery, sign-in, legal pages, not-found.
 - 32.5 to 33 s: the letters break into slanted shards and are gone.
 - 33.4 s: "Keep. Protect. Reimagine." lands in three stepped lines. The
   paragraph types itself at the top left with random letters settling,
-  about 2 s. Ready at about 31 s after the page opens; phone about 3 s.
-- About 30 s on desktop is far too slow to copy. To be timed again.
+  about 2 s. Ready at about 31 s after the page opens.
+- Visit 2 begins with the letters already breaking and the hero in place at
+  5 s; its load before that was not filmed. The phone recording begins at
+  "Loading - 100%" with "Tap to enable sound", so the phone's load time is
+  not known. There the KPR letters break out of vertical bars (0.4 to 2.4 s)
+  and a card flips open into the face (3.2 to 4.6 s).
+- About 30 s on desktop is far too slow to copy.
 
 ## 3. Shot list
 
@@ -60,25 +75,33 @@ Ch 3, the sky (72 to 101 s; ch3-sky, ch3-question, ch3-figures)
   foreground until the screen is nearly black.
 Ch 4, "10K" (101 to 114 s; ch4-10k)
 - Huge vertical 10K at the left, a violet portrait card, a slowly turning
-  crystal on a measuring scale, a close eye. On the phone the figure counts
-  up 01K to 10K in about 2 s.
+  crystal on a measuring scale, a close eye. The figure counts up 00K to 10K
+  in about 0.7 s on the desktop (second pass, 277.3 to 278.1 s) and about
+  0.8 s on the phone, under the portrait card.
 Ch 5, the collection (114 to 128 s; ch5-collection)
-- The ground turns violet. A curved row of portrait cards turns like a wheel
-  by itself and with the scroll; the two in the middle are biggest. Heading
-  left, paragraph right, two small black arrows marking the middle.
+- A violet sheet wipes in going down (114 s); scrolled back into from below
+  the ground is white. A curved row of portrait cards turns like a wheel by
+  itself, one step about every 1.3 s, and with the scroll; the two in the
+  middle are biggest. Heading left, paragraph right, two small black arrows
+  marking the middle. It fans out of one stack in about 0.6 s.
 Ch 6, the Keep (128 to 166 s; ch6-keep)
 - Cards of a city fly apart and join into one painting: floating towers,
   ships with blue jets, rays of light; a pillar pulses pink, violet and teal
-  about once a second. A figure stands on a ledge. A "Click and hold" pill
-  follows the pointer (not tried).
+  in a loop of about 2 s. A figure stands on a ledge. A small "Click and
+  hold" tag sits by the pointer's crosshair near the tower; never pressed.
 Ch 7, two factions (166 to 188 s; ch7-factions)
 - Pink painting, a man near the camera, a woman with a floating robot
   behind; small red electric arcs flick on the glove.
 Ch 8, the world (188 to 209 s; ch8-world)
 - Looking down on a ring-shaped pink city, clouds, a figure on a cliff.
 Ch 9 and foot (209 to 250 s; ch9-wordmark, footer)
-- White screen, the black word KEEPERS; then the black footer rises over it
-  and the white letters KPR, as wide as the screen, rise from the foot.
+- White screen, the black word KEEPERS (on visit 2 with three picture cards
+  floating under it: the ring city, a tower, an eye); then the black footer
+  types itself in and the white letters KPR, as wide as the screen, rise
+  from the foot.
+
+Scrolling back up fast left the screen pure white for up to about 12 s
+(258 to 270 s and again around 275 s) before chapters returned: a fault.
 
 About page (about 306 s; about-top): the same white loader for 1.5 s, then
 the brand statement in huge capitals, its lines darkening one by one.
@@ -131,14 +154,24 @@ bleed art elsewhere.
 
 - Header: Project, The Keep, Factions, The World; the current one carries a
   dot and follows the scroll.
-- A two-line menu mark at top left: its open panel was not opened. To check.
+- Menu (visit 2): a two-line mark top left, which gets a thin box on hover.
+  Pressed (about 42.4 s): the page washes pale in 0.2 s, a black panel about
+  a third of the width slides in from the left, and six big names type in
+  through random letters in about 1 s, the current one on a lime tag. Twitter,
+  Discord and OpenSea sit at its foot, a cross at its top right.
+- The page behind keeps scrolling with the wheel while the panel is open (it
+  ran through the whole story, 55 to 200 s): a fault to avoid.
+- Close (about 202.3 s): the panel slides out in about 0.2 s, the wash clears
+  in 0.3 s.
 - A grey progress strip fills behind the header as you go down.
 - Footer links on a four-column black grid; current item boxed white.
 
 ## 10. Page changes
 
-Chapters meet by notched, tilted sheets sliding over each other. To About:
-white loader, about 1.6 s (303.9 to 305.6 s).
+Chapters meet by notched, tilted sheets sliding over each other. Pages change
+through the loader's white screen with its hairline: to About about 1.6 s
+(303.9 to 305.6 s of the walk), to Gallery and Journal about 1 s (visit 2,
+206 and 221 s).
 
 ## 11. Buttons, links, cursor
 
@@ -147,14 +180,17 @@ white loader, about 1.6 s (303.9 to 305.6 s).
 | Sign in | white notched tab | to check | not used |
 | Header name | small grey | to check | jump (to check) |
 | Play ring | circle and triangle | to check | plays (to check) |
-| "Click and hold" | pill at pointer | follows | to check |
+| Menu mark | two lines | thin box | panel, see 9 |
+| "Click and hold" | tag by crosshair | follows | to check |
 
 System pointer plus the pill near interactive art.
 
 ## 12. Play
 
-A wheel of cards that turns by itself; a hold gesture offered on two
-paintings; a video ring on the framed picture. None pressed yet.
+A wheel of cards that turns by itself; a hold gesture offered on the Keep and
+the world paintings; a play ring labelled as a trailer on the framed picture
+(phone, lower left of the art). Gallery filters, search and shuffle. None of
+these has been pressed yet.
 
 ## 13. Pictures and film
 
@@ -164,10 +200,11 @@ offered, not played.
 
 ## 14. Sound
 
-Silent in the walk until 290.7 s; then a steady beat about every 0.54 s
-(roughly 111 a minute) until 303 s, and again at 313.6 s. Invited by "Click
-to enable sound" in the loader. What starts it: not established; not heard
-by a person.
+Invited by "Click to enable sound" (phone: "Tap") in the loader. Silent until
+the first click: on visit 2 sound starts at 42.0 s, as the menu is pressed,
+and runs without a break to 205.5 s, when the Gallery page loads. In the walk
+it starts at 290.7 s, with a beat about every 0.54 s (roughly 111 a minute),
+after a press over the card wheel. Not heard by a person.
 
 ## 15. Words
 
@@ -183,16 +220,23 @@ the foot. No price and no buy step on the home page.
 
 ## 17. Phone
 
-- The same chapters in one column; hero crops to the face; the 10K counts
-  up; stripes glitch between chapters; a two-line menu at top left and Sign
-  in at the right.
-- Menu panel, tablet and frame rate: to check.
+- One column: hero crops to the face with the three words across the bottom;
+  the face shrinks into a two-card stack, then "A familiar world" over one
+  tall painting with a play ring, a small portrait and the text below; the
+  sky chapter; a white card with the portrait and the 10K under it. A
+  two-line menu at top left and Sign in at the right.
+- A fault: after the bar glitch between chapters (36 to 37.5 s) a large white
+  cross stays over the sky chapter and hides letters of both headlines for
+  as long as they are on screen.
+- The walk reaches the 10K only (52.6 s); the last 4 s of the file are the
+  next site's loader. Collection, Keep, factions, world and footer were not
+  seen on a phone. Menu, tablet and frame rate: to check.
 
 ## 18. Speed
 
 - Desktop: about 30 s to the hero in this walk, with 22 s stuck at 0%
-  (RTX 4090, data centre line); About page 1.6 s. Phone walk: hero within
-  about 3 s. Weight and frames a second to be read on the return visit.
+  (RTX 4090, data centre line); About 1.6 s; Gallery and Journal about 1 s.
+  Phone load not timed. Weight and frames a second not read.
 
 ## 19. The owner's words
 
@@ -228,3 +272,12 @@ card grid.
 - A small business would keep: a loader under 2 s or none, labels of 12 px
   or more, and a buy or contact step in view.
 - An idea to adapt, never a scene to copy.
+
+## Only a visit can answer
+
+1. Press and hold on the Keep and world paintings; the trailer play ring.
+2. Hover and press on Sign in, header names, menu names, gallery filters,
+   portraits, shuffle; a portrait's own page; drag on the card wheel.
+3. Protocol, Media, not-found; Journal below its first screen.
+4. Phone from the collection to the foot, its menu, its load time; tablet.
+5. Frame rate, weight, a second cold load.
