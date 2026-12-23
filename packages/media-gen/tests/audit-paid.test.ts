@@ -41,7 +41,7 @@ describe("a dub job", () => {
         "https://signed.example.test/dub.flac" } }) : undefined,
       (q) => q.url.endsWith("/dub.flac")
         ? { status: 200, headers: {}, body: MP4 } : undefined);
-    const h = await host({ http: s.http });
+    const h = await host({ http: s.http, mayLeave: async () => true });
     const put: any = await h.files.put(CLIENT, { purpose: "media",
       extension: "mp4", bytes: MP4 });
     const r: any = await elevenTools(h.opts).dub(CLIENT, { ref: put.ref,
