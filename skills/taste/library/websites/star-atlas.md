@@ -153,6 +153,8 @@ Rail: six small marks at left (five numbers and an end diamond). The mark
 of the current chapter is an orange diamond whose line lengthens with
 progress. Pointing at the rail opens the six chapter names beside the
 marks, the pointed one in orange; marks go back to plain on leaving.
+The third name is "A booming space economy"; the diamond repeats the
+fifth.
 A click on a name jumps there: the fourth chapter's title is up about 1 s
 after the click (3:52 on 015).
 
@@ -162,8 +164,8 @@ from the mark and darkens the screen in 0.5 s; five pages (Experience,
 Roadmap, Team, News and info, Support) appear at different heights like
 points on orbits by 1.2 s, papers listed low left, a mail field low right,
 policy links and social marks at the foot. Pointing at a page turns its
-small star orange; nothing else moves. Closing returns to the same place in
-the flight. Main site: a top bar (game, experience, news, contact,
+small star into a ringed orange point; nothing else moves. Closing
+returns to the same place in the flight. Main site: a top bar (game, experience, news, contact,
 marketplace) that drops in after some seconds; a fixed "early access" strip
 at the foot. On 055 the top bar is in at 53.6 s; pointing at Game drops three
 titles (Star Atlas, SAGE Labs, Holosim), the pointed row fills cyan, and the
@@ -184,13 +186,13 @@ chapters join through empty rings.
 |---|---|---|---|
 | Click . enter | small spaced caps | follows the pointer, hand | flight |
 | Entry links | small caps | sky darkens round the disc | page |
-| Play now | white slab, arrows | pointed at, not read | not pressed |
+| Play now | white slab, arrows | arrows trade shades, hand | not pressed |
 | Menu mark | three bars | ring, becomes cross | menu |
-| Menu page | name and white star | star turns orange | not pressed |
+| Menu page | name and white star | ringed orange point | not pressed |
 | Rail mark | number in a diamond | chapter names open | jumps there |
 | Character "+" | thin circle | not read | one stays, ring orange |
-| Trailer link | caps and triangle | pointed at, not read | card |
-| End buttons | slab, and outline | pointed at, not read | not pressed |
+| Trailer link | caps and triangle | hand only | card |
+| End buttons | slab, and outline | arrows trade shades | not pressed |
 | Main site bar link | small mono | teal underline | page |
 | Main site bar title | small mono | row fills cyan | list stays open |
 
