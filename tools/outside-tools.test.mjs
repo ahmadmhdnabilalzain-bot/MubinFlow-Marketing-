@@ -37,12 +37,14 @@ test('a website order waits for the Arabic checkers', async () => {
 const NOT_LIVE = new Set(['nvidia-smi', 'espeak-ng', 'convert']);
 // rehearsals of the host and of the social order, no order's step
 const REHEARSALS = [':!*smoke*', ':!*rehearsal*'];
+// the study's visitor: runs on a rented machine, never in an order
+const VISITOR = [':!tools/lib/visit/*'];
 
 test('no spawned program is left off the list', () => {
   const out = execFileSync('git', ['grep', '-hoE',
     "(spawn|spawnSync|execFile|execFileSync)\\([\"'][a-z0-9-]+[\"']",
     '--', 'packages/*/src', 'tools/lib', ':!*cases*', ':!*.test.*',
-    ...REHEARSALS],
+    ...REHEARSALS, ...VISITOR],
   { encoding: 'utf8' });
   const spawned = [...new Set(out.trim().split('\n')
     .map((l) => /\(["']([a-z0-9-]+)/.exec(l)[1]))];

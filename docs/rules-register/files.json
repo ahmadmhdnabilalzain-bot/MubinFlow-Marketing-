@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 18,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "accepts it before anything more is made. Never say ",
-    "\"applied\" without ⏎ - The READING is finished (3,826 of ",
-    "3,826). The audit closes only when"
+    "> message when a place is free, never create it again): ",
+    "r7, r20, the ads ⏎ The owner must never repeat himself ",
+    "(4zr). Everything he said and decided"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15612,13 +15612,24 @@
    ]
   },
   {
+   "id": "org/client-arabic/held-list.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"app-home.figure-never\","
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/held-keys.test.mjs"
+   ]
+  },
+  {
    "id": "org/client-arabic/held.json",
-   "rules": 24,
+   "rules": 25,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"Please do not send a card number here. Remove ",
-    "it \","
+    "letters.\" ⏎ \"figure-never\": ["
    ],
    "check": "code",
    "evidence": [
@@ -18043,6 +18054,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/client-api/src/order-state.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** False when the checkout would refuse a payment now ",
+    "(the brief is"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/client-api/tests/order-state.test.ts"
    ]
   },
   {
@@ -41881,8 +41905,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-changed-mail.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {
@@ -42054,8 +42078,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-decisions-run.test.ts"
+    "packages/worker-service/tests/ads-changed-mail.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {

@@ -129,6 +129,13 @@ vi.mock("../src/server/data/mine-setup", () => ({
     replies: "client", silence: null }),
 }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
+// what each order can do now is its own module's business
+vi.mock("../src/server/data/order-truth", () => ({
+  truthOf: async (_s: unknown, _c: string,
+    orders: { id: string; state: string }[]) => new Map(orders.map((o) =>
+    [o.id, { payable: o.state !== "paid", step: null }])),
+  payableNow: async (_c: string, _o: string, state: string) =>
+    state !== "paid" }));
 vi.mock("../src/server/data/mine-timeline", () => ({
   timelineOfClient: async () => ok({ website: true, pay: false,
     entries: [{ step: "order-placed",

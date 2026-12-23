@@ -34,7 +34,10 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
   how?: "client-signed-in" | "silence"; rounds: number;
   /** The change asked for, until the new words are made. */
-  note?: string };
+  note?: string;
+  /** The mail that told the client of this version; unset for one
+   * changed since, or filed before it was kept. */
+  told?: string };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
   plan: string; replacedBy: string; at: string };

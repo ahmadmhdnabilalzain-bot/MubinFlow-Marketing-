@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
-import { num } from "../../../lib/format";
+import { DOT, num, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
 import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
 import { SERVICE_CHATS, serviceChat } from
@@ -124,8 +124,8 @@ export default async function Checkout({ params, searchParams }: {
     </form>}</Card>
     {order ? <Card data-testid="order">
       <h2 className="text-lg font-semibold">
-        {t(`tier.${order.tier}` as never)} ·{" "}
-        <span dir="ltr">{order.period.start} → {order.period.end}</span>
+        {t(`tier.${order.tier}` as never)}{DOT}
+        <span>{range(locale, order.period.start, order.period.end)}</span>
         </h2>
       <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}

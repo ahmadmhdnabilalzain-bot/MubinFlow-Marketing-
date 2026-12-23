@@ -38,7 +38,7 @@ export async function acts(r: AdsRun): Promise<void> {
       // held until the new words are made: silence never approves
       // words the client asked to have changed
       if (v.ok) { Object.assign(c, { rounds: v.round,
-        status: "rewriting", note: a.note }); delete c.how;
+        status: "rewriting", note: a.note }); delete c.how; delete c.told;
       r.s.lastRoundAt = a.at;
       (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
@@ -60,6 +60,7 @@ export async function rewrite(r: AdsRun) {
       c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
         c.note ?? "");
       Object.assign(c, { status: "shown", shownAt: r.at });
+      delete c.told;
       delete c.note; delete r.s.held[id];
       await clearMatter(r.e, key);
     } catch (e) {
@@ -87,6 +88,7 @@ function edit(r: AdsRun, c: AdsState["creatives"][string],
   c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
   Object.assign(c, { status: "shown", shownAt: a.at });
   delete c.how;
+  delete c.told;
 }
 
 function money(r: AdsRun, a: { by: string; at: string; plan: string;
