@@ -35,3 +35,55 @@ Still to prove: 30 or more on a real desktop and a real phone.
 at a varying rate; a cinematic film at 30 and at 23.976. A still shot
 passes. A reel over 300 MB is refused by the profile's `fileBytes`
 figure (`packages/delivery-profiles`).
+
+## Second round: built pages, the governor, the class at delivery
+
+Run: `node --import tsx tools/live/frame-rate/pages.mjs <out>`, same
+container. Output as printed:
+
+```json
+{
+ "pageCheckHere": {
+  "ok": false,
+  "held": true,
+  "faults": 1,
+  "first": [
+   "not measured on a graphics card (renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the delivery is held"
+  ]
+ },
+ "pageCheckProbeReplaced": {
+  "ok": false,
+  "held": false,
+  "faults": 8,
+  "first": [
+   "shaders.en.html on desktop, screen 1 of 6: 11.61 new frames a second from 0.19 s to 1.22 s; a page needs 30",
+   "shaders.en.html on desktop, screen 2 of 6: 12.38 new frames a second from 0.08 s to 1.13 s; a page needs 30",
+   "shaders.en.html on desktop, screen 3 of 6: 13.55 new frames a second from 0.16 s to 1.2 s; a page needs 30"
+  ]
+ },
+ "governor": {
+  "rawPerSecond": 58,
+  "governedPerSecond": 58,
+  "shareAfterSlowFrames": 0.421875
+ },
+ "delivery24fpsFilm": {
+  "none": [
+   "no frame-rate class was named: animation, cinematic or film"
+  ],
+  "cinematic": [],
+  "animation": [
+   "24 frames a second written; animation takes at least 30",
+   "24 new frames a second from 0.08 s to 1.08 s (animation needs 30; repeated or dropped frames)"
+  ],
+  "film": []
+ }
+}
+```
+
+- The page check holds here: there is no graphics card. The second run
+  replaces the renderer probe to show the measuring refusing a slow
+  page; its numbers are software rendering, not a device's.
+- The frame limit of the headless browser would not lift (58 a second),
+  so the cap at 60 on a faster screen is proved only by
+  `node --test tools/governor.test.mjs` (120 and 144 hertz).
+- Page planted faults: `node --test tools/page-rate.test.mjs`.
