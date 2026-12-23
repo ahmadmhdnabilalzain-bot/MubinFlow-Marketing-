@@ -63,6 +63,9 @@ export function mutateWhy(ops: Op[], limit: WriteLimit): string[] {
   const out: string[] = [];
   if (ops.length === 0 || ops.length > MAX_OPS) out.push(
     `a request holds 1 to ${MAX_OPS} operations`);
+  if (!(Number.isFinite(limit.dailyBudget) && limit.dailyBudget > 0)) {
+    out.push("the caller's limit is a sum above zero");
+  }
   for (const op of ops) {
     const keys = Object.keys(op);
     const kind = keys[0] ?? "";

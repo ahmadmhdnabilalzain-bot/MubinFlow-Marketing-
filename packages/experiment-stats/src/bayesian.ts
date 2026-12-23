@@ -20,16 +20,26 @@ export type Prior = { alpha: number; beta: number };
 
 const GRID = 4000;
 
+// Where the density of a Beta lies: 12 standard deviations each side of
+// its mean, so that a large test's narrow peak still gets the points.
+function spread({ alpha, beta }: Prior): [number, number] {
+  const n = alpha + beta, mean = alpha / n;
+  const sd = Math.sqrt(mean * (1 - mean) / (n + 1));
+  return [Math.max(0, mean - 12 * sd), Math.min(1, mean + 12 * sd)];
+}
+
 // P(B > A) for independent Beta posteriors by the midpoint rule on the
 // density of A: deterministic, no sampling noise.
 export function betaChanceToBeat(a: Prior, b: Prior): number {
+  const [lo, hi] = spread(a);
+  const step = (hi - lo) / GRID;
   let total = 0;
   for (let i = 0; i < GRID; i++) {
-    const x = (i + 0.5) / GRID;
+    const x = lo + (i + 0.5) * step;
     const pdfA = Math.exp(
       (a.alpha - 1) * Math.log(x) + (a.beta - 1) * Math.log(1 - x) -
       logBeta(a.alpha, a.beta));
-    total += pdfA * (1 - betaI(x, b.alpha, b.beta)) / GRID;
+    total += pdfA * (1 - betaI(x, b.alpha, b.beta)) * step;
   }
   return total;
 }
