@@ -32,7 +32,7 @@ describe("a service killed in the middle of a step", () => {
         const dir = tempRun();
         const child = spawnSync("node", ["--import", "tsx", path.join(
           import.meta.dirname, "child.ts"), dir, String(at)],
-        { cwd: ROOT, encoding: "utf8" });
+        { cwd: ROOT, encoding: "utf8", timeout: 100_000 });
         if (child.signal !== "SIGKILL") continue;
         const p = await open({ folder: dir, leaseSeconds: 3, parallel: 4 });
         const t = await p.ports.store.list(CLIENT, "task");

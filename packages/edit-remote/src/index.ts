@@ -3,3 +3,4 @@ export { remoteBlenderEngine as marketingEditRemoteEngine, IMAGE
 export { gateway as marketingEditGateway } from "./gateway";
 export { cheapest as marketingEditCheapestGpus, costOf as
   marketingEditPodCost } from "./runpod";
+export { reapPods } from "./open-pods";

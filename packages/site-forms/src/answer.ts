@@ -16,7 +16,7 @@ export type Receipt = { formId: string; submissionId: string; at: string;
 export type Hold = { failed: { door: Door; reason: string }[];
   handed: Handed[] };
 export type SubmitCode = "invalid-input" | "wrong-form" | "spam"
-  | "no-consent" | "not-permitted" | "held" | "platform-error";
+  | "no-consent" | "card-number" | "not-permitted" | "held" | "platform-error";
 export type SubmitAnswer =
   | { ok: true; receipt: Receipt; notice: string }
   | { ok: false; code: SubmitCode; message: string; notice: string;

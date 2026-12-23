@@ -108,7 +108,7 @@ test('no pack lists ad spend at cost or as a pass-through (6)', () => {
     const t = flat(f);
     for (const m of t.matchAll(new RegExp(bad, 'gi'))) {
       const near = t.slice(Math.max(0, m.index - 80), m.index + 120);
-      assert.match(near, /never|own|not |no /i, `${f}: ${m[0]}`);
+      assert.match(near, /\b(never|own|not|no)\b/i, `${f}: ${m[0]}`);
     }
   }
 });

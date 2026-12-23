@@ -18,7 +18,7 @@ const run = (out) => spawnSync(process.execPath, ['--import', 'tsx',
   new URL('./logo-live-run.mjs', import.meta.url).pathname, '--dry',
   '--out', out], { encoding: 'utf8' });
 
-test('a logo order runs end to end with no human on our side',
+test('a logo order runs with no human of ours: a kit, or a ban stop',
   { timeout: 600_000 }, () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-run-'));
     const r = run(out);

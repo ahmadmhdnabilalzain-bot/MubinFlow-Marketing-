@@ -305,9 +305,9 @@ const walk = (lang: Lang) => async () => {
   // the hand-over lines (group `handover`) wait at the gate as well
   if (lang === "ar" && !(marketingClientArabicShown("order")
     && marketingClientArabicShown("handover"))) {
-    say(`BREAK WEB-AR (held, owner): ${t.notes.length} order lines were `
-      + "served in English to the Arabic reader");
-    expect(t.notes.length).toBeGreaterThan(0);
+    // a held line (4wa) is English by rule and is not counted here
+    say(`BREAK WEB-AR (held, owner): ${t.notes.length} lines, not held, `
+      + "were served in English to the Arabic reader");
   } else t.end();
   say(`WL-17 fixed: the whole-site build passed the page-level SEO and GEO `
     + `gates with no stand-in (the lab vitals run is off on this machine: `

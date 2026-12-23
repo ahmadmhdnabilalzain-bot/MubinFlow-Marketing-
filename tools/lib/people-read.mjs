@@ -5,7 +5,8 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { AgeRefused, adultsOnly, youngWord } from './people-age.mjs';
+import { AgeRefused, adultsOnly, removalOnly, youngWord }
+  from './people-age.mjs';
 
 // the cheapest seat that read both lists right in live runs: the smallest
 // one, carrying its role's knowledge, misread ages of things and adults
@@ -112,8 +113,12 @@ export function makeReader({ job, dir, ask }) {
   };
 }
 
-/** Stops a prompt that may show someone under 21. */
-export async function admit(prompt, read) {
+/** Stops a prompt that may show someone under 21. With a picture to
+ * edit, words that only remove a person make nobody and pass. */
+export async function admit(prompt, read, { editing = false } = {}) {
+  if (editing && removalOnly(prompt)) {
+    return { people: false, under21: false, why: '' };
+  }
   adultsOnly(prompt);
   const got = await read(prompt);
   if (got.under21) throw new AgeRefused(got.why);
