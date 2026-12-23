@@ -189,3 +189,11 @@ d7dbda2be80f packages/site-runtime/src/fx/paper-fx/tear.test.ts
 1480450dac3f packages/site-runtime/src/fx/review-capc-ui/cam-cursor.browser.test.ts
 73130af76d8f packages/site-runtime/src/fx/review-capc-ui/ui.browser.test.ts
 0f818305ba54 packages/site-runtime/src/fx/review-capc-ui/units.test.ts
+dd683e9b4b3b packages/site-runtime/src/fx/site-utils/review.browser.test.ts
+1bdf13e09912 packages/site-runtime/src/fx/site-utils/site-utils.browser.test.ts
+55359daf9659 packages/site-runtime/src/fx/site-utils/site-utils.test.ts
+fafec036f89f packages/site-runtime/src/fx/text-cycle/scramble.test.ts
+48d446239654 packages/site-runtime/src/fx/text-cycle/typewriter.test.ts
+59722f1f99cd packages/site-runtime/src/fx/text-gl/text-gl.browser.test.ts
+66a9c516f9ee packages/site-runtime/src/fx/text-gl/text-gl.test.ts
+8d3b757e2227 packages/site-runtime/src/fx/text-glyph/glyph.test.ts
