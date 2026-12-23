@@ -52,3 +52,19 @@ test('the writer checking an edited script is told the client\'s files',
     await seams.checkScript('c', 'o1', p, 'Make it warmer.');
     assert.match(String(told.at(-1)), /logo-9/);
   });
+
+test('a words-only change on a two-language piece takes both', async () => {
+  const { reworded } = await import('./lib/social-direct.mjs');
+  const w = { design: { copy: { en: { headline: 'Fresh bread' },
+    ar: { headline: 'خبز طازج' } }, slides: [{ en: { body: 'a' },
+    ar: { body: 'ب' } }] } };
+  assert.throws(() => reworded(w, { cover: { headline: 'Warm bread' } }),
+    /both/);
+  assert.throws(() => reworded(w, { slides: { 2: { body: 'b' } } }),
+    /both/);
+  const got = reworded(w, { cover: { headline: 'Warm bread' },
+    ar: { cover: { headline: 'خبز دافئ' } } });
+  assert.equal(got.design.copy.ar.headline, 'خبز دافئ');
+  assert.equal(got.design.copy.en.headline, 'Warm bread');
+  assert.equal(got.design.slides[0].ar.body, 'ب');
+});

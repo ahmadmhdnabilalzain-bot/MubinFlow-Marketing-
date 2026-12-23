@@ -172,7 +172,10 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
 }
 
 /** `w` with words changed exactly as asked: { cover: { kicker?, body? },
- * slides: { "2": { body } } }. Nothing else moves. */
+ * slides: { "2": { body } }, ar: { cover, slides } }. Nothing else moves.
+ * A piece in two languages takes each change in both, so neither is left
+ * saying the old words; the Arabic passes its gate when the piece is
+ * kept. */
 export function reworded(w, change) {
   const set = (had, next = {}) => {
     for (const [k, v] of Object.entries(next)) {
@@ -183,8 +186,19 @@ export function reworded(w, change) {
     }
     return { ...had, ...next };
   };
-  const slides = (w.design.slides ?? []).map((s, i) => change.slides?.[i + 2]
-    ? { ...s, en: set(s.en, change.slides[i + 2]) } : s);
-  return { ...w, design: { ...w.design, slides,
-    copy: { ...w.design.copy, en: set(w.design.copy.en, change.cover) } } };
+  const two = (f) => f?.en && f?.ar;
+  const paired = (at, f, en = {}, ar = {}) => {
+    if (two(f) && Object.keys(en).sort().join() !== Object.keys(ar).sort()
+      .join()) throw new Error(`${at}: a piece in two languages takes the `
+      + 'change in both (`ar` beside it), the same words in each');
+    return { ...f, ...(f.en ? { en: set(f.en, en) } : {}),
+      ...(f.ar ? { ar: set(f.ar, ar) } : {}) };
+  };
+  const slides = (w.design.slides ?? []).map((s, i) => {
+    const [en, ar] = [change.slides?.[i + 2], change.ar?.slides?.[i + 2]];
+    return en || ar ? paired(`slide ${i + 2}`, s, en, ar) : s;
+  });
+  const copy = paired('cover', w.design.copy, change.cover,
+    change.ar?.cover);
+  return { ...w, design: { ...w.design, slides, copy } };
 }
