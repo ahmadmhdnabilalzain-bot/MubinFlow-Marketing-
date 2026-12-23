@@ -50,26 +50,24 @@ export const pathMorph = defineComponent<Props>({
   meta: {
     id: 'path-morph',
     family: 'path-morph',
-    purpose: 'One closed outline turns into another, such as a logo '
-      + 'mark into a circle and back. Both are resampled to the same '
+    purpose: 'One of our fixed outlines, a box or a circle, turns into '
+      + 'the other and back. Both are resampled to the same '
       + 'number of points and matched at the start, so the in-between '
       + 'shapes stay clean.',
-    notFor: 'Shapes with holes or several parts (one outline each); '
-      + 'a traced raster logo; a mark the brand guards.',
+    notFor: 'A picture of a thing, or a logo (use the logo reveal).',
     languages: ['en', 'ar'],
     example: {
       from: 0, to: 59,
-      props: { fromShape: 'path', fromPath: 'M0 40 L40 0 L80 40 L40 80 Z',
-        toShape: 'circle', x: 0.3, y: 0.35, w: 0.4, h: 0.3,
+      props: { fromShape: 'box', toShape: 'circle',
+        x: 0.3, y: 0.35, w: 0.4, h: 0.3,
         fill: '#f2b84b', duration: 24, back: true },
     },
   },
   props: [
-    p.oneOf('fromShape', 'First outline: path (yours), circle or box.',
-      shapes, 'path'),
+    p.oneOf('fromShape', 'First outline: circle or box.', shapes, 'box'),
     p.str('fromPath', 'For fromShape path: absolute commands M L H V C '
       + 'Q Z, any units; fitted into the box.', { optional: true }),
-    p.oneOf('toShape', 'Second outline: path (yours), circle or box.',
+    p.oneOf('toShape', 'Second outline: circle or box.',
       shapes, 'circle'),
     p.str('toPath', 'For toShape path: absolute commands M L H V C Q Z.',
       { optional: true }),
@@ -101,7 +99,7 @@ export const pathMorph = defineComponent<Props>({
     const out: string[] = [];
     for (const [shape, path, name] of [[pr.fromShape, pr.fromPath,
       'fromPath'], [pr.toShape, pr.toPath, 'toPath']] as const) {
-      if (shape !== 'path') continue;
+      if (shape !== 'path' && path === undefined) continue;
       try { parsePath(path ?? ''); } catch (e) {
         out.push(`property "${name}": ${(e as Error).message}`);
       }

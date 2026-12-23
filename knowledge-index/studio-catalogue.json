@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1bdd434696",
+   "hash":"839c0b7c41",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -114,14 +114,14 @@
   ]},
   {"file":
    "graphics.md",
-   "hash":"5456844e6c",
+   "hash":"b75306da94",
    "tags":[
-   "default","number","colour","mark","frames","text","whole","label"
+   "default","number","colour","marks","frames","whole","text","label"
   ],"sections":[
    [1,1,"Studio catalogue: Graphics and data"],
    [6,2,"gfx-stroke"],
-   [82,2,"gfx-chart"],
-   [160,2,"gfx-callout"]
+   [80,2,"gfx-chart"],
+   [158,2,"gfx-callout"]
   ]},
   {"file":
    "joins-2.md",
@@ -184,9 +184,9 @@
   ]},
   {"file":
    "path-morph.md",
-   "hash":"9d5088e737",
+   "hash":"34429947f6",
    "tags":[
-   "default","number","path","outline","circle","colour","safe","back"
+   "default","number","circle","outline","colour","safe","back","fill"
   ],"sections":[
    [1,1,"Studio catalogue: Path and shape morph"],
    [6,2,"path-morph"]
@@ -252,7 +252,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"7e75e4f9aa",
+   "hash":"df30736bfb",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
@@ -260,19 +260,19 @@
    [16,3,"type-in-motion"],
    [51,3,"picture"],
    [77,3,"graphics"],
-   [91,3,"brand"],
-   [98,3,"recipes"],
-   [124,3,"write-on"],
-   [130,3,"path-morph"],
-   [134,3,"data-race"],
-   [139,3,"text-warp"],
-   [143,3,"particles"],
-   [147,3,"physics2d"],
-   [151,3,"diagram"],
-   [156,3,"track-pin"],
-   [161,3,"made"],
-   [172,3,"Steps of a motion (optional keys of motion, beside the …"],
-   [215,3,"The script of a spoken reel or story (optional key adSc…"]
+   [92,3,"brand"],
+   [99,3,"recipes"],
+   [125,3,"write-on"],
+   [131,3,"path-morph"],
+   [135,3,"data-race"],
+   [140,3,"text-warp"],
+   [144,3,"particles"],
+   [148,3,"physics2d"],
+   [152,3,"diagram"],
+   [157,3,"track-pin"],
+   [162,3,"made"],
+   [173,3,"Steps of a motion (optional keys of motion, beside the …"],
+   [216,3,"The script of a spoken reel or story (optional key adSc…"]
   ]},
   {"file":
    "stylise.md",
@@ -351,9 +351,9 @@
   ]},
   {"file":
    "write-on.md",
-   "hash":"78b600303a",
+   "hash":"e751584443",
    "tags":[
-   "default","number","text","word","required","edge","outline","writes"
+   "default","number","text","word","required","edge","outline","units"
   ],"sections":[
    [1,1,"Studio catalogue: Write-on"],
    [6,2,"write-on"]

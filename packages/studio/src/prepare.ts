@@ -14,6 +14,7 @@ import type { SourceInfo } from './node';
 import { stagedFont } from './page';
 import { visibleCrop } from './picturekit';
 import { drawn, glyphTest } from './glyphs';
+import { checkOutlines } from './outline-door';
 
 const link = (from: string, to: string): void => {
   fs.mkdirSync(path.dirname(to), { recursive: true });
@@ -204,6 +205,7 @@ export function checkGlyphs(c: Composition, base: string): void {
 export async function prepare(
   c: Composition, base: string, stage: string,
 ): Promise<Prepared> {
+  await checkOutlines(c);
   fs.mkdirSync(stage, { recursive: true });
   const sources: Record<string, SourceInfo> = {};
   for (const s of c.sources) sources[s.id] = await stageSource(s, base, stage);

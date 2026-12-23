@@ -12,6 +12,19 @@ export const DRAWN_WHY = "objects are never drawn in code: ask the "
 /** scene-3d subjects made from shapes; `text` and `file` stay. */
 export const DRAWN_SUBJECTS = ["bottle", "sculpture", "block"];
 
+/** Props that would take an outline of the caller's own making. Only
+ * our fixed marks, type, the logo and charts are drawn. */
+export const OUTLINE_PROPS: Record<string, string[]> = {
+  "gfx-stroke": ["path"], "path-morph": ["fromPath", "toPath"],
+};
+export const OUTLINE_SHAPES = ["shape", "fromShape", "toShape"];
+
+function freeOutline(id: string, props: Record<string, unknown>): boolean {
+  const own = Object.hasOwn(OUTLINE_PROPS, id) ? OUTLINE_PROPS[id]! : [];
+  return own.length > 0 && [...own, ...OUTLINE_SHAPES].some((k) =>
+    own.includes(k) ? props[k] !== undefined : props[k] === "path");
+}
+
 /** The plain refusal for one component and its props, or null. */
 export function drawnRefusal(component: unknown, props: unknown)
   : string | null {
@@ -22,7 +35,12 @@ export function drawnRefusal(component: unknown, props: unknown)
   if (!Object.hasOwn(COMPONENT_SHOWS, id)) {
     return `${id}: refused, it is not on the list of pieces; ${DRAWN_WHY}`;
   }
-  const subject = (props as { subject?: unknown } | null)?.subject;
+  const given = (props ?? {}) as Record<string, unknown>;
+  if (freeOutline(id, given)) {
+    return `${id}: refused, a free outline is a drawing; use its fixed `
+      + `shapes, type, the logo or a chart; ${DRAWN_WHY}`;
+  }
+  const subject = given.subject;
   return id === "scene-3d" && DRAWN_SUBJECTS.includes(String(subject))
     ? `scene-3d: subject "${String(subject)}" refused, it is built from `
       + `shapes; ${DRAWN_WHY}` : null;

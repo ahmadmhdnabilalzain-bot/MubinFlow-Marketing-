@@ -112,7 +112,7 @@ export const strokeDraw = defineComponent<Props>({
   meta: {
     id: 'gfx-stroke',
     family: 'graphics',
-    purpose: 'A line, outline or path drawn from nothing along its '
+    purpose: 'A line or one of our marks drawn from nothing along its '
       + 'length, or a segment that travels along it, with echoes that '
       + 'follow at an offset. Arabic lines draw from the right.',
     notFor: 'A traced raster logo (the edges wobble); a fill with no '
@@ -127,7 +127,7 @@ export const strokeDraw = defineComponent<Props>({
   },
   props: [
     p.oneOf('shape', 'underline, swash (a gentle brush curve), circle '
-      + '(an ellipse in the box), box (rounded) or path (your drawing).',
+      + '(an ellipse in the box) or box (rounded).',
     ['underline', 'swash', 'circle', 'box', 'path'], 'underline'),
     p.num('taper', 'Share of the path at each end that narrows to a '
       + 'point (0 is an even stroke).', { def: 0, min: 0, max: 0.5 }),

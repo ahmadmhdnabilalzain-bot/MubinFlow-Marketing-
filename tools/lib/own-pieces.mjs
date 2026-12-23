@@ -28,7 +28,7 @@ export const COMPONENT_SHOWS = {
     + 'track-pin pinned-label'),
   ...all('light, colour, fluid and particles', 'glow particles '
     + 'liquid-flow physics2d'),
-  ...all('lines and marks: a chart, a diagram or a shape outline',
+  ...all('lines and marks: a chart, a diagram, a box or a circle',
     'gfx-stroke gfx-chart data-bar-race flow-diagram path-morph'),
   'scene-3d': 'extruded type, or the order\'s own model file',
 };

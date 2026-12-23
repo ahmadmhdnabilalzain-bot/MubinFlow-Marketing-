@@ -7,7 +7,7 @@ import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { FAMILIES } from './families';
 import { REFUSED_COMPONENTS } from '../../../tools/lib/own-pieces.mjs';
-import { DRAWN_SUBJECTS } from './drawn';
+import { DRAWN_SUBJECTS, OUTLINE_PROPS, OUTLINE_SHAPES } from './drawn';
 import { skillIntro } from './catalogue-intro';
 import { kindSection, type Entry } from './catalogue-kinds';
 import { validateComposition, format } from './validate';
@@ -38,7 +38,9 @@ function typeOf(s: PropSpec): string {
     }
     case 'enum': return `one of ${(s.options ?? [])
       .filter((o) => !(s.name === 'subject'
-        && DRAWN_SUBJECTS.includes(String(o)))).join(' | ')}`;
+        && DRAWN_SUBJECTS.includes(String(o)))
+        && !(OUTLINE_SHAPES.includes(s.name) && o === 'path'))
+      .join(' | ')}`;
     case 'ease': return 'an easing name, see the list above';
     case 'text': return 'text {text, lang}';
     case 'texts': return 'list of text {text, lang}, 1 or 2';
@@ -103,7 +105,8 @@ export function section(def: ComponentDef): string {
     wrap(`Use for: ${m.purpose}`),
     wrap(`Never for: ${m.notFor}`),
     `Languages: ${m.languages.join(' and ')}.`, '',
-    'Properties:', '', ...def.props.map(propLine), '',
+    'Properties:', '', ...def.props.filter((s) =>
+      !OUTLINE_PROPS[m.id]?.includes(s.name)).map(propLine), '',
     `Worked example (frames ${m.example.from} to ${m.example.to}):`, '',
     '```json', exampleClip(def), '```', '',
   ].join('\n');

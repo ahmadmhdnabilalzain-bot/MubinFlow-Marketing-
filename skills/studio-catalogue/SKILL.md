@@ -330,7 +330,7 @@ steps, by family. Open the file of the family you need.
 
 ### Graphics and data
 
-- [gfx-stroke](graphics.md#gfx-stroke): A line, outline or path drawn from
+- [gfx-stroke](graphics.md#gfx-stroke): A line or one of our marks drawn from
   nothing along its length, or a segment that travels along it, with echoes
   that follow at an offset. Arabic lines draw from the right.
 - [gfx-chart](graphics.md#gfx-chart): Bars, a line or a donut that build mark
@@ -394,10 +394,10 @@ steps, by family. Open the file of the family you need.
 
 ### Path and shape morph
 
-- [path-morph](path-morph.md#path-morph): One closed outline turns into
-  another, such as a logo mark into a circle and back. Both are resampled to
-  the same number of points and matched at the start, so the in-between shapes
-  stay clean.
+- [path-morph](path-morph.md#path-morph): One of our fixed outlines, a box or
+  a circle, turns into the other and back. Both are resampled to the same
+  number of points and matched at the start, so the in-between shapes stay
+  clean.
 
 ### Data race
 

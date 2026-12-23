@@ -75,8 +75,9 @@ Props outside what the component takes are refused.
   a brightness and saturation match to the plate. Needs: plate, source.
 
 ### graphics
-- gfx-stroke: A line, outline or path drawn from nothing along its length,
-  or a segment that travels along it, with echoes that follow at an offset.
+- gfx-stroke: A line or one of our marks drawn from nothing along its
+  length, or a segment that travels along it, with echoes that follow at an
+  offset.
 - gfx-chart: Bars, a line or a donut that build mark by mark on a solid
   designed panel: zero baseline, one scale, no overshoot, the value of each
   mark in after it settles. Needs: values, labels.
@@ -128,8 +129,8 @@ Props outside what the component takes are refused.
   seam shapes the outline from your text; give no outline props.
 
 ### path-morph
-- path-morph: One closed outline turns into another, such as a logo mark
-  into a circle and back.
+- path-morph: One of our fixed outlines, a box or a circle, turns into the
+  other and back.
 
 ### data-race
 - data-bar-race: A ranking that changes over steps: rows grow and overtake
