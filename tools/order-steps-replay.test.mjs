@@ -17,7 +17,7 @@ const FILES = {
 
 // the craft of each group of steps: the first row that matches
 const CRAFT = [
-  [/^answers-website-copy|^website-copy/, ['web-copy']],
+  [/^answers-website-copy|^website-copy|^field-/, ['web-copy']],
   [/^answers-(\S+?)-v\d/, [/^doc-/]],
   [/^(home|faq|turns|first-screen|contact-form|revise|route|edits)/,
     ['web-copy']],

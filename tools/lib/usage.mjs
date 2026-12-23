@@ -323,6 +323,13 @@ export function capRefusal(ctx, provider, nextUsd = 0) {
   return capReason(c, f.dir, provider, nextUsd);
 }
 
+// a reported cost in micro dollars; one not reported stays unknown,
+// never USD 0: the line says "unknown" and the estimate is held
+const microsOf = (cost) => Number.isFinite(cost)
+  ? Math.round(cost * 1e6) : null;
+const reported = (cost) => ({ micros: microsOf(cost),
+  ...Number.isFinite(cost) ? { basis: "reported" } : {} });
+
 function toLine(c, r, e, o) {
   return {
     at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
@@ -419,8 +426,8 @@ async function judged(dir, c, r, e, k, a, callId, order) {
   const faults = reviewFaults(c, await answerFaults(c, text,
     (t) => checkOutput(k, t)));
   if (faults.length === 0) return;
-  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
-    units: a.units, requestId: a.requestId, basis: "reported", order,
+  append(dir, toLine(c, r, e, { ...reported(a.costUsd),
+    units: a.units, requestId: a.requestId, order,
     callId, outcome: "breach", status: 200, door: { ...recordOf(k),
       breach: faults } }));
   throw new RuleBreach(k.agent, faults, text);
@@ -620,7 +627,8 @@ export async function gatedFetch(url, init = {}) {
     buf = cut.buf;
     if (cut.followed && door?.pool) door.pool = { ...door.pool,
       guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
-    await judged(dir, c, r, e, k, { ...a, costUsd: (a.micros ?? 0) / 1e6,
+    const costUsd = a.micros == null ? null : a.micros / 1e6;
+    await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
   }
   append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
@@ -649,7 +657,8 @@ async function asked(run, k) {
   if (typeof at?.text !== "string" || !at.text.includes("<guides>")
     || takeFollowed(at.text).text !== "") return a;
   const b = await run(k);
-  return { ...b, costUsd: (a.costUsd ?? 0) + (b.costUsd ?? 0) };
+  const both = [a.costUsd, b.costUsd].every(Number.isFinite);
+  return { ...b, costUsd: both ? a.costUsd + b.costUsd : null };
 }
 
 /** A paid call that is not an HTTP request of ours (the Claude command
@@ -701,8 +710,8 @@ export async function gatedCommand(spec, run) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
   await judged(dir, c, r, e, k, a, callId, order);
-  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
-    units: a.units, requestId: a.requestId, basis: "reported", order,
+  append(dir, toLine(c, r, e, { ...reported(a.costUsd),
+    units: a.units, requestId: a.requestId, order,
     callId, outcome: "ok", status: 200, door }));
   // the call's id goes back to the caller: a render names it as its plan
   return a && typeof a === "object" && !Array.isArray(a)

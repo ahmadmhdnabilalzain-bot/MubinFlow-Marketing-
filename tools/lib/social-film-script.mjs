@@ -88,7 +88,6 @@ export function scriptChecks(s, f) {
     .join('. '));
   const seen = shots.map((x) => `${x.action} ${x.still}`).join(' ');
   const screens = shots.filter((x) => x.screen);
-  const spoken = shots.map((x) => x.words ?? '').join(' ').trim();
   const untimed = all.replace(/\b\d{1,2}(:\d\d)? ?[ap]\.?m\.?|\b\d\d:\d\d\b/gi,
     '');
   const [low, high] = f.seconds;
@@ -118,9 +117,8 @@ export function scriptChecks(s, f) {
     !(s.person?.who && Number.isInteger(s.person.age)
       && s.person.age >= MIN_AGE && /^(woman|man)$/.test(s.person.sex))
       && 'no adult person is cast',
-    spoken.split(/\s+/).filter(Boolean).length > 30 && 'too many words',
     shots.some((x) => !x.still) && 'a shot has no first frame',
-    shots.some((x) => [x.happens, x.heard].some((t) => !t || count(t) > 12))
+    shots.some((x) => !x.happens || !x.heard)
       && 'a shot lacks a short line of what happens and what is heard',
     /\b(bunch of|car|vehicle) keys\b/i.test(seen) && 'keys, a cliche',
   ].filter(Boolean);

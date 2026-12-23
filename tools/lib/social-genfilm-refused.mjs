@@ -7,9 +7,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
-/** As much of the judge's words as one ask carries. */
-const WHY = 300;
-
 const sha = (x) => createHash('sha256').update(x).digest('hex');
 const read = (file) => {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
@@ -52,7 +49,7 @@ export function refusals({ dir, id, entry }) {
       for (const s of no) {
         (asked.get(s.id) ?? []).forEach((a) => drop(a.key));
         memo.notes[s.id] = { scene: s.scene,
-          why: String(s.why).slice(0, WHY) };
+          why: String(s.why) };
       }
       if (no.length) for (const [shot, list] of asked) {
         if (!no.some((s) => s.id === shot)) memo.held[shot] = list;

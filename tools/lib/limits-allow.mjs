@@ -97,8 +97,15 @@ export const ALLOW = [
     ['visual-flow-council.mjs', 'p.length > 20'],
     // which lines are long enough to be missed, none refused
     ['client-docs.mjs', 'wordsOf(l).length > 2'],
+    // under it the reader got an error page or an empty shell, not a page
+    ['action-gaps.mjs', 'stdout.length > 600'],
+  ]),
+  ...stays('untrusted web text: one short sentence an item, so that no '
+    + 'passage of a researched page is carried into a prompt', [
+    ['web-guide.mjs', 'MAX.text'],
   ]),
   ...stays('not a limit: a date, a hash or a binary file header', [
+    ['social-order-wiring.mjs', 'toISOString().slice(0, 10)'],
     ['note-overlap.mjs', 'sha256'], ['order-consistency.mjs', 'sha256'],
     ['spend-rule.mjs', 'uae(Date.now())'],
     ['rules-assets.mjs', 'b.length > 24'],

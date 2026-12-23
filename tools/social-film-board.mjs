@@ -6,6 +6,7 @@
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ensureReferences } from './lib/ensure-references.mjs';
 import { citeFigures, mendScript, reviseScript, writeFilmScript } from
   './lib/social-film-script.mjs';
 import { filmPage } from './lib/film-board-page.mjs';
@@ -128,6 +129,13 @@ async function page() {
   console.log(out);
 }
 
-if (verb === 'board') await board(rest.length && rest.map(Number));
-else if (verb === 'page') await page();
-else await writeScript(verb);
+/** The verb asked for, after the makers' own packs are there (4ny). */
+export async function main() {
+  await ensureReferences({ pack: ['copywriter', 'creative-director',
+    'generation-specialist'] }, { seatWork: true });
+  if (verb === 'board') await board(rest.length && rest.map(Number));
+  else if (verb === 'page') await page();
+  else await writeScript(verb);
+}
+
+await main();

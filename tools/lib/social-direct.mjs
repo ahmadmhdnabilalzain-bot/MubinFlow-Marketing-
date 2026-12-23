@@ -177,7 +177,7 @@ export function reworded(w, change) {
   const set = (had, next = {}) => {
     for (const [k, v] of Object.entries(next)) {
       if (!['kicker', 'headline', 'body'].includes(k)
-        || typeof v !== 'string' || !v.trim() || v.length > 200) {
+        || typeof v !== 'string' || !v.trim()) {
         throw new Error(`words to set: kicker, headline or body (${k})`);
       }
     }

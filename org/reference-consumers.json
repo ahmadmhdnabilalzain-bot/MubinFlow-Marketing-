@@ -16,6 +16,18 @@
  ],
  "consumers": [
   {
+   "path": "tools/social-film-board.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "writeScript",
+    "board("
+   ]
+  },
+  {
    "path": "tools/floor-gate.mjs",
    "export": "floorVerdict",
    "needs": [
@@ -249,7 +261,7 @@
    ],
    "call": "marketingEnsureReferences",
    "before": [
-    "env.store.transaction"
+    "onJob("
    ]
   },
   {

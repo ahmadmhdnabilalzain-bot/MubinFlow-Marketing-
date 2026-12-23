@@ -178,7 +178,8 @@ function metered(inner, spec, deps, lc) {
       const end = await guideless(inner).run({ ...r, model,
         system: withKnowledge(r.system, k),
         first: withPassages(r.first, k) });
-      return { costUsd: end.costMicros / 1e6, units: unitsOf(end),
+      return { costUsd: end.costMicros == null ? null
+        : end.costMicros / 1e6, units: unitsOf(end),
         followed: end.followed,
         requestId: randomUUID(), answer: end };
     });

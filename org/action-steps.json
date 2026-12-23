@@ -18,7 +18,7 @@
   "website-copy": {
    "join": [
     "^(website-copy|home-|faq-|turns|first-screen|legal-|edits|",
-    "contact-form|headline|revise|route|gloss|arabic-headlines)"]},
+    "contact-form|headline|revise|route|gloss|arabic-headlines|field-)"]},
   "website-concept": "^(website-concept|concept-(create|edit|fresh)|council)"},
  "roles": {
   "copywriter": ["caption", "headline-hook"],
@@ -311,6 +311,7 @@
    "actions": ["client-message", "client-question"]}},
  "patterns": [
   ["^website-copy(-|$)", "website-copy"],
+  ["^field-", "website-copy"],
   ["^website-build-system", "website-build-system"],
   ["^website-build-design-pass", "website-build-design-pass"],
   ["^website-(design|visuals)-render", "website-visuals"],

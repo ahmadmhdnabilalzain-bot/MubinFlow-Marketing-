@@ -73,6 +73,8 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/study-claude.mjs',
     why: 'the study reads a public profile before any order exists (the '
       + 'form step of 4uk); its input is the profile, not the order' },
+  { file: 'tools/lib/social-seat-guides-cases.mjs',
+    why: 'test cases: the model is stood in and no order is worked on' },
   { file: 'tools/social-film-board.mjs',
     why: 'the script writer is given the order\'s confirmed brief and '
       + 'ideas on file from its records, not the order context' },
