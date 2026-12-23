@@ -13103,6 +13103,195 @@
    "match": "skills/media-generation/SKILL.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/healthcare-biotec",
+    "h-wellness.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/vibrant-wellness.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/anima-wellness.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/google-cloud-healthc",
+    "are.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/seed.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/SKILL.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/igloo-inc.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/artis-milky-way.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/bennos-light.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/esa-eclipse-trio.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/monet-100.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/pendereckis-garden.m",
+    "d"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/index.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/index.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/m2-clinic.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }

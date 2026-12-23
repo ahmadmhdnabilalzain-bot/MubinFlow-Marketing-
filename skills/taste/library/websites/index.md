@@ -20,6 +20,11 @@ Round 58 added three UAE government sites; round 59 added two more.
 | Piece | Kind | Seen |
 |---|---|---|
 | [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
+| [M2 Clinic](m2-clinic.md) | dental clinic, 3D models | D P V, live |
+| [Seed](seed.md) | supplement shop | D P V, live |
+| [Vibrant Wellness](vibrant-wellness.md) | lab, body explorer | D P V, live |
+| [Anima](anima-wellness.md) | therapy template | D P V, live |
+| [Google Cloud demos](google-cloud-healthcare.md) | offline campaign | V |
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
 | [Woodbase](woodbase.md) | trade supplier | V |
 | [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |
@@ -72,6 +77,19 @@ Round 58 added three UAE government sites; round 59 added two more.
 | [RTA Dubai](gulf-rta.md) | transport authority | D P, EN AR |
 | [MOHRE](gulf-mohre.md) | UAE ministry | D P, EN AR |
 | [DMCC](gulf-dmcc.md) | Dubai free zone | D P, EN AR |
+| [ARTIS, Milky Way to microbe](artis-milky-way.md) | museum journey | D P V |
+| [Benno's Light](bennos-light.md) | testimony | D P V |
+| [Chartogne-Taillet](chartogne-taillet.md) | champagne grower | D P V |
+| [Eclipse Trio](esa-eclipse-trio.md) | outreach | D P V |
+| [Floema](floema.md) | maker catalogue | D P V |
+| [GOOD Meat](good-meat.md) | food brand | D P V |
+| [Into the Storm](into-the-storm.md) | rescue story | D V |
+| [Kombu](kombu.md) | drink shop | D P V |
+| [Penderecki's Garden](pendereckis-garden.md) | virtual garden | D P V |
+| [Santioni Spirits](santioni-spirits.md) | comic launch story | D P V |
+| [Umami Land](umami-land.md) | food theme park | not seen |
+| [Sea Shepherd](sea-shepherd-no-fishing-net.md) | campaign globe | D P V |
+| [Animal Futures](rspca-animal-futures.md) | charity game | D P V |
 
 ## Ten patterns that separate the top from the average
 
@@ -223,11 +241,12 @@ studied:
   challenge page); peachweb.io (over the 120 second limit, twice). Awwwards
   answered on the second try; Webflow on the first. Because four of six
   galleries were closed, the Awwwards collection supplied most pieces.
+  [judgment]
 - **Over the 120 second limit.** Union Properties (up.ae, twice), Inside the
   Burj Al Arab lab (twice), Epione, Andrew Golf, Latente, Franz West,
   Neuroform, Mecha Corporation, Focus Industries, Superlocal, Apekon, Geode,
   juju-bo, Venus Aurelia, Sony Walkman concept, La Boîte à Slides,
-  Screenagers, The Fold, Torque Studio, Iridescent AI (Webflow).
+  Screenagers, The Fold, Torque Studio, Iridescent AI (Webflow). [judgment]
 - **Wait or challenge page only.** Jaguar TCS Racing, We Are Adaptive (a
   "request is being verified" page on every view); Route 66 (429).
 - **Only a loader or intro seen.** Endurance Racing, Believin, Continuance.
@@ -244,7 +263,7 @@ Gulf candidates of round 52, attempted and not studied:
 - **Only a loader seen.** TAMM, the Abu Dhabi services portal: a spinner
   and a footer in the capture.
 - **Over the 120 second limit.** u.ae in English; its Arabic address
-  answered 404.
+  answered 404. [judgment]
 - **Tool errors.** Bateel failed here and was studied in round 59.
 - **Other.** Herfy (robots file 503); Arabian Oud left for another domain.
 - **Wrong address.** Madar (404), Operation Falafel (name not found),
@@ -256,7 +275,7 @@ The government gap left by round 52 was filled in round 58 from other
 sites. Round 58 candidates attempted and not studied: Sharjah
 Municipality (English over the 120 second limit); DEWA (its own error
 page in Arabic, a blank English view); Dubai Municipality and Abu
-Dhabi's DMT (Arabic page not reached).
+Dhabi's DMT (Arabic page not reached). [judgment]
 
 Limits of the method: the tool reads and scrolls but never clicks, so gated
 experiences were judged at the door; slow software rendering leaves the
