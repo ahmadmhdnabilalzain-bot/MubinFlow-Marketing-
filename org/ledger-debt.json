@@ -807,5 +807,34 @@
   ],
   "due": "2026-12-24",
   "added": "2026-12-22"
+ },
+ {
+  "id": "4zs",
+  "grade": "partial",
+  "unit": "w-guides-bind",
+  "plan": [
+   "The next film starts from a script written from the script guides",
+   "and read by the owner; the refused frames and script stay refused."
+  ],
+  "files": [
+   "tools/social-film-board.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "4zt",
+  "grade": "partial",
+  "unit": "w-guides-bind",
+  "plan": [
+   "The door gives a call its step's action; a piece whose calls opened",
+   "no guide is remade, not shown; a test at each call turns red."
+  ],
+  "files": [
+   "tools/lib/usage.mjs",
+   "tools/lib/model-door.mjs"
+  ],
+  "due": "2026-12-24",
+  "added": "2026-12-23"
  }
 ]

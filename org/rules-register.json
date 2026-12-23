@@ -28998,6 +28998,55 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zs",
+   "source": {
+    "ledger": "4zs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Its rejected. For me and the film also rejected\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The next film starts from a script written from the script ",
+    "guides and read by the owner; the refused frames and ",
+    "script stay refused."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zt",
+   "source": {
+    "ledger": "4zt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Am quite sure the agent is not following the pool ",
+    "standards.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The door gives a call its step's action; a piece whose ",
+    "calls opened no guide is remade, not shown; a test at each ",
+    "call turns red."
+   ],
+   "also": [
+    "tools/actions-sites.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
