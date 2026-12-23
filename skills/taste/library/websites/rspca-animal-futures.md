@@ -214,7 +214,8 @@ desert's near half is fields. The chip then reads 60 per cent.
 Before a choice, whichever card is under the pointer lifts and glows
 while "continue" stays grey (A 134.9 to 142). After the click the
 chosen card does not react to the pointer. A chosen card's deck of the
-other two shows behind it, with "change selection". Cursor: system arrow, hand on clickable things. Hover of
+other two shows behind it, with "change selection".
+Cursor: system arrow, hand on clickable things. Hover of
 begin, explore, arrows and the top buttons was not held long enough on
 any recording to say; see "Where this stands".
 
@@ -242,8 +243,12 @@ including the share poster and reward cards, which reuse the models.
 Offered on the title screen, with "enter without audio" under it, and a
 Sounds switch in settings. A: sound starts at 41.2, on "begin your
 journey". C: from 31.9. It runs under the lobby and worlds. P: the
-track is silent until 70.2. What the sounds are was not heard: only the
-drawn spectrum and silence times exist. Whether "enter without audio"
+track is silent until 70.2. Read from levels and the spectrum picture,
+not heard: a steady low loop with a repeating beat of harmonics below
+about 1.5 kHz; short clicks on the choice screens; a bright pitched
+chime as the world turns (about 196, 212, 228 s); and blocks of broad
+noise up to 14 kHz while each world is on screen. What instrument or
+place it is, is unseen: nobody listened. Whether "enter without audio"
 is silent is still to be checked.
 
 ## 15. Words
