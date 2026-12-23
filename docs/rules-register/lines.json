@@ -37730,6 +37730,36 @@
    ]
   },
   {
+   "id": "org/actions.json:586",
+   "file": "org/actions.json",
+   "line": 586,
+   "words": [
+    "\"The ownable-idea test (all five must pass)\"]"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:694",
+   "file": "org/actions.json",
+   "line": 694,
+   "words": [
+    "\"What a senior owns, decides and refuses\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/approvals.json:4",
    "file": "org/approvals.json",
    "line": 4,
@@ -38763,21 +38793,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3556",
-   "file": "org/knowledge-map.json",
-   "line": 3556,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3560",
    "file": "org/knowledge-map.json",
    "line": 3560,
@@ -38811,6 +38826,21 @@
    "id": "org/knowledge-map.json:3568",
    "file": "org/knowledge-map.json",
    "line": 3568,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3572",
+   "file": "org/knowledge-map.json",
+   "line": 3572,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40261,9 +40291,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:963",
+   "id": "org/ledger-scope.json:964",
    "file": "org/ledger-scope.json",
-   "line": 963,
+   "line": 964,
    "words": [
     "\"never state one without it.\""
    ],
@@ -40275,9 +40305,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:970",
+   "id": "org/ledger-scope.json:971",
    "file": "org/ledger-scope.json",
-   "line": 970,
+   "line": 971,
    "words": [
     "\"Make each piece at the size its destinations really show, ",
     "never\","
@@ -40290,9 +40320,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:990",
+   "id": "org/ledger-scope.json:991",
    "file": "org/ledger-scope.json",
-   "line": 990,
+   "line": 991,
    "words": [
     "\"Do not put a floating plate behind text over a picture.\""
    ],
@@ -40304,9 +40334,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1005",
+   "id": "org/ledger-scope.json:1006",
    "file": "org/ledger-scope.json",
-   "line": 1005,
+   "line": 1006,
    "words": [
     "\"Edit film; never ship raw generated footage alone.\""
    ],
@@ -40318,9 +40348,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1012",
+   "id": "org/ledger-scope.json:1013",
    "file": "org/ledger-scope.json",
-   "line": 1012,
+   "line": 1013,
    "words": [
     "\"Propose Arabic content only when the client's own pages ",
     "already\","
@@ -40333,9 +40363,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1017",
+   "id": "org/ledger-scope.json:1018",
    "file": "org/ledger-scope.json",
-   "line": 1017,
+   "line": 1018,
    "words": [
     "\"Never show the client how the work was made: no agent ",
     "counts, no\","
@@ -40348,9 +40378,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1024",
+   "id": "org/ledger-scope.json:1025",
    "file": "org/ledger-scope.json",
-   "line": 1024,
+   "line": 1025,
    "words": [
     "\"Never ask the client what can be found: read their ",
     "website and\","
@@ -40363,9 +40393,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1028",
+   "id": "org/ledger-scope.json:1029",
    "file": "org/ledger-scope.json",
-   "line": 1028,
+   "line": 1029,
    "words": [
     "\"Ask the client only the five set questions; never ask for ",
     "figures\","
@@ -40378,9 +40408,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1051",
+   "id": "org/ledger-scope.json:1052",
    "file": "org/ledger-scope.json",
-   "line": 1051,
+   "line": 1052,
    "words": [
     "\"Never rely on a native Arabic speaker; the agents own ",
     "Arabic\","
@@ -40393,9 +40423,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1073",
+   "id": "org/ledger-scope.json:1074",
    "file": "org/ledger-scope.json",
-   "line": 1073,
+   "line": 1074,
    "words": [
     "\"Never say \\\"we cannot deliver\\\"; there is no excuse, find ",
     "the way.\""
@@ -40408,9 +40438,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1076",
+   "id": "org/ledger-scope.json:1077",
    "file": "org/ledger-scope.json",
-   "line": 1076,
+   "line": 1077,
    "words": [
     "\"Get it right the first time: weak quality is strictly ",
     "forbidden,\","
@@ -40423,9 +40453,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1087",
+   "id": "org/ledger-scope.json:1088",
    "file": "org/ledger-scope.json",
-   "line": 1087,
+   "line": 1088,
    "words": [
     "\"Assume no human is in the loop: find an automated ",
     "solution, never\","
@@ -40438,9 +40468,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1100",
+   "id": "org/ledger-scope.json:1101",
    "file": "org/ledger-scope.json",
-   "line": 1100,
+   "line": 1101,
    "words": [
     "\"needed, collect it all, never come back for it.\""
    ],
@@ -40452,9 +40482,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1123",
+   "id": "org/ledger-scope.json:1124",
    "file": "org/ledger-scope.json",
-   "line": 1123,
+   "line": 1124,
    "words": [
     "\"Use the client's trade licence only to issue the invoice, ",
     "never to\","
@@ -40467,9 +40497,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1127",
+   "id": "org/ledger-scope.json:1128",
    "file": "org/ledger-scope.json",
-   "line": 1127,
+   "line": 1128,
    "words": [
     "\"Escalate nothing to the owner; senior agents answer. ",
     "Never plainly\","
@@ -40482,9 +40512,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1140",
+   "id": "org/ledger-scope.json:1141",
    "file": "org/ledger-scope.json",
-   "line": 1140,
+   "line": 1141,
    "words": [
     "\"never templates or plain static pages.\""
    ],
@@ -40496,9 +40526,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1156",
+   "id": "org/ledger-scope.json:1157",
    "file": "org/ledger-scope.json",
-   "line": 1156,
+   "line": 1157,
    "words": [
     "\"Keep ad spend a separate budget, never part of our ",
     "prices; ask the\","
@@ -40511,9 +40541,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1188",
+   "id": "org/ledger-scope.json:1189",
    "file": "org/ledger-scope.json",
-   "line": 1188,
+   "line": 1189,
    "words": [
     "\"Decide copy and design by best practice; never ask the ",
     "owner to\","
@@ -40526,9 +40556,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1193",
+   "id": "org/ledger-scope.json:1194",
    "file": "org/ledger-scope.json",
-   "line": 1193,
+   "line": 1194,
    "words": [
     "\"expensive look. Never claim a human review team.\""
    ],
@@ -40540,9 +40570,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1199",
+   "id": "org/ledger-scope.json:1200",
    "file": "org/ledger-scope.json",
-   "line": 1199,
+   "line": 1200,
    "words": [
     "\"Name the search service SEO and GEO, never \\\"AI ",
     "search\\\".\""
@@ -40555,9 +40585,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1212",
+   "id": "org/ledger-scope.json:1213",
    "file": "org/ledger-scope.json",
-   "line": 1212,
+   "line": 1213,
    "words": [
     "\"Never build 2D dashboard boxes, mock browser windows, ",
     "pill buttons\","
@@ -40570,9 +40600,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1220",
+   "id": "org/ledger-scope.json:1221",
    "file": "org/ledger-scope.json",
-   "line": 1220,
+   "line": 1221,
    "words": [
     "\"Write copy like an editorial director (2-4 word ",
     "headlines, never\","
@@ -40585,9 +40615,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1314",
+   "id": "org/ledger-scope.json:1315",
    "file": "org/ledger-scope.json",
-   "line": 1314,
+   "line": 1315,
    "words": [
     "\"Never copy a reference site and swap colours and logo; ",
     "raise the\","
@@ -40600,27 +40630,12 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1349",
+   "id": "org/ledger-scope.json:1350",
    "file": "org/ledger-scope.json",
-   "line": 1349,
+   "line": 1350,
    "words": [
     "\"Never make anything whose visuals fall below the ",
     "reference list;\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/lead-scripts.test.mjs",
-    "tools/ledger-scope.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-scope.json:1361",
-   "file": "org/ledger-scope.json",
-   "line": 1361,
-   "words": [
-    "\"Ask the sector as an open question; never show the sector ",
-    "list;\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40634,6 +40649,21 @@
    "file": "org/ledger-scope.json",
    "line": 1362,
    "words": [
+    "\"Ask the sector as an open question; never show the sector ",
+    "list;\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1363",
+   "file": "org/ledger-scope.json",
+   "line": 1363,
+   "words": [
     "\"never refuse an order for being outside it.\""
    ],
    "kinds": "all",
@@ -40644,9 +40674,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1366",
+   "id": "org/ledger-scope.json:1367",
    "file": "org/ledger-scope.json",
-   "line": 1366,
+   "line": 1367,
    "words": [
     "\"permit numbers as given, never as a compliance claim.\""
    ],
@@ -40658,9 +40688,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1369",
+   "id": "org/ledger-scope.json:1370",
    "file": "org/ledger-scope.json",
-   "line": 1369,
+   "line": 1370,
    "words": [
     "\"Never translate a logo or wordmark into Arabic.\""
    ],
@@ -40672,9 +40702,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1396",
+   "id": "org/ledger-scope.json:1397",
    "file": "org/ledger-scope.json",
-   "line": 1396,
+   "line": 1397,
    "words": [
     "\"Work to a far higher mentality: every output must beat ",
     "the best\","
@@ -40687,9 +40717,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1408",
+   "id": "org/ledger-scope.json:1409",
    "file": "org/ledger-scope.json",
-   "line": 1408,
+   "line": 1409,
    "words": [
     "\"Never host client sites; deliver a zip and help with the ",
     "link-up\","
@@ -40702,9 +40732,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1477",
+   "id": "org/ledger-scope.json:1478",
    "file": "org/ledger-scope.json",
-   "line": 1477,
+   "line": 1478,
    "words": [
     "\"Never sell, register or resell domains, or host; guide ",
     "the client\","
@@ -40717,9 +40747,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1481",
+   "id": "org/ledger-scope.json:1482",
    "file": "org/ledger-scope.json",
-   "line": 1481,
+   "line": 1482,
    "words": [
     "\"Follow the banned UI/UX and visual patterns (layout, ",
     "colour, type,\","
@@ -40732,9 +40762,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1489",
+   "id": "org/ledger-scope.json:1490",
    "file": "org/ledger-scope.json",
-   "line": 1489,
+   "line": 1490,
    "words": [
     "\"Add the 200 banned patterns (layout, type, colour, ",
     "artwork, icons,\","
@@ -40747,9 +40777,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1501",
+   "id": "org/ledger-scope.json:1502",
    "file": "org/ledger-scope.json",
-   "line": 1501,
+   "line": 1502,
    "words": [
     "\"Serve UAE businesses of every size; never narrow our own ",
     "audience\","
@@ -40762,9 +40792,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1526",
+   "id": "org/ledger-scope.json:1527",
    "file": "org/ledger-scope.json",
-   "line": 1526,
+   "line": 1527,
    "words": [
     "\"Never describe MubinFlow products as only CRM or ERP.\""
    ],
@@ -40776,9 +40806,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1559",
+   "id": "org/ledger-scope.json:1560",
    "file": "org/ledger-scope.json",
-   "line": 1559,
+   "line": 1560,
    "words": [
     "\"Reply to comments and DMs in the ads service only, never ",
     "in the\","
@@ -40791,9 +40821,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1573",
+   "id": "org/ledger-scope.json:1574",
    "file": "org/ledger-scope.json",
-   "line": 1573,
+   "line": 1574,
    "words": [
     "\"Never offer 4K as an export choice; when a client asks ",
     "for 4K,\","
@@ -40806,9 +40836,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1578",
+   "id": "org/ledger-scope.json:1579",
    "file": "org/ledger-scope.json",
-   "line": 1578,
+   "line": 1579,
    "words": [
     "\"editor or unlimited changes; never promise one.\""
    ],
@@ -40820,9 +40850,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1582",
+   "id": "org/ledger-scope.json:1583",
    "file": "org/ledger-scope.json",
-   "line": 1582,
+   "line": 1583,
    "words": [
     "\"studio meetings; never promise either.\""
    ],
@@ -40834,9 +40864,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1595",
+   "id": "org/ledger-scope.json:1596",
    "file": "org/ledger-scope.json",
-   "line": 1595,
+   "line": 1596,
    "words": [
     "\"goes back with what to change and never counts as ",
     "passed.\""
@@ -40849,9 +40879,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1606",
+   "id": "org/ledger-scope.json:1607",
    "file": "org/ledger-scope.json",
-   "line": 1606,
+   "line": 1607,
    "words": [
     "\"Never use a \\\"general\\\" sector: name the client's real ",
     "sector and\","
@@ -40864,9 +40894,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1610",
+   "id": "org/ledger-scope.json:1611",
    "file": "org/ledger-scope.json",
-   "line": 1610,
+   "line": 1611,
    "words": [
     "\"Take no change orders and never set or adjust a price by ",
     "hand;\","
@@ -40879,9 +40909,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1622",
+   "id": "org/ledger-scope.json:1623",
    "file": "org/ledger-scope.json",
-   "line": 1622,
+   "line": 1623,
    "words": [
     "\"Treat reference video reports as ways of thinking, ",
     "never\","
@@ -40894,9 +40924,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1684",
+   "id": "org/ledger-scope.json:1685",
    "file": "org/ledger-scope.json",
-   "line": 1684,
+   "line": 1685,
    "words": [
     "\"Read public profiles our own way first; use ",
     "ScrapeCreators only if\","
@@ -40909,9 +40939,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1792",
+   "id": "org/ledger-scope.json:1793",
    "file": "org/ledger-scope.json",
-   "line": 1792,
+   "line": 1793,
    "words": [
     "\"I cannot keep on mentioning case by case: the agency must ",
     "think as\","
@@ -40924,9 +40954,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1871",
+   "id": "org/ledger-scope.json:1872",
    "file": "org/ledger-scope.json",
-   "line": 1871,
+   "line": 1872,
    "words": [
     "\"Each agent's knowledge must be sufficient (add from ",
     "GitHub or\","
@@ -40939,9 +40969,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1912",
+   "id": "org/ledger-scope.json:1913",
    "file": "org/ledger-scope.json",
-   "line": 1912,
+   "line": 1913,
    "words": [
     "\"If something is declined, the reason must be clear and a ",
     "way\","
@@ -40954,9 +40984,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1918",
+   "id": "org/ledger-scope.json:1919",
    "file": "org/ledger-scope.json",
-   "line": 1918,
+   "line": 1919,
    "words": [
     "\"The agent who sets up and runs the campaigns must master ",
     "Meta's\","
@@ -40969,9 +40999,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1960",
+   "id": "org/ledger-scope.json:1961",
    "file": "org/ledger-scope.json",
-   "line": 1960,
+   "line": 1961,
    "words": [
     "\"Do not copy the reference websites and just change the ",
     "colours and\","
@@ -40984,9 +41014,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2004",
+   "id": "org/ledger-scope.json:2005",
    "file": "org/ledger-scope.json",
-   "line": 2004,
+   "line": 2005,
    "words": [
     "\"The intake agent never shows the client a list of the ",
     "sectors we\","
@@ -40999,9 +41029,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2010",
+   "id": "org/ledger-scope.json:2011",
    "file": "org/ledger-scope.json",
-   "line": 2010,
+   "line": 2011,
    "words": [
     "\"The owner has never seen \\\"Nike\\\" written in Arabic.\""
    ],
@@ -41013,9 +41043,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2073",
+   "id": "org/ledger-scope.json:2074",
    "file": "org/ledger-scope.json",
-   "line": 2073,
+   "line": 2074,
    "words": [
     "\"Logo blacklist: 150 things top brands never do in logo ",
     "design, in\","
@@ -41028,9 +41058,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2082",
+   "id": "org/ledger-scope.json:2083",
    "file": "org/ledger-scope.json",
-   "line": 2082,
+   "line": 2083,
    "words": [
     "\"Business card blacklist: 100 things top brands never do ",
     "in card\","
@@ -41043,9 +41073,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2092",
+   "id": "org/ledger-scope.json:2093",
    "file": "org/ledger-scope.json",
-   "line": 2092,
+   "line": 2093,
    "words": [
     "\"Avoid the 100 things top brands never do in SEO and GEO ",
     "(the\","

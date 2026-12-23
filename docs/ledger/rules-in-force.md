@@ -2043,3 +2043,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4zy: 4af stands and the question is closed; no lead asks it again. What keeps
   it safe is the check: no client names, figures, secrets or personal contact
   details in the current files.
+- 4zz: Owner, on the two USD 1 stops left in the image source run and the
+  texture proof: "Remove the spend stops".

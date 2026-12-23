@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "all",
    "words": [
-    "session, never a pushed file (public repository). ⏎ step ",
-    "recorded on our two orders must open the guides of its own ",
-    "work,"
+    "session, never a pushed file (public repository). ⏎ held ",
+    "piece must not stop the others), service (approved pieces ",
+    "becoming"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -19552,11 +19552,22 @@
     "/** Looks at a video's processing: at most `max`, ",
     "`everyMs` apart;"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-pinterest/tests/review-processes.test.ts"
+   ]
+  },
+  {
+   "id": "packages/connect-pinterest/src/ledger.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* taken over with its steps kept. A durable ledger must ",
+    "make it"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/connect-pinterest/tests/review-once.test.ts"
    ]
   },
   {
@@ -20293,6 +20304,20 @@
    ]
   },
   {
+   "id": "packages/connect-wordpress/src/ctx.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* one must give it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-wordpress/src/edit.ts",
    "rules": 2,
    "kinds": "all",
@@ -20331,6 +20356,21 @@
     "// expose, a heading that is not there) refuses the whole ",
     "set, naming ⏎ // the line, so the client never approves ",
     "half a thought."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-wordpress/src/read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Every row of a list, page by page; past `MOST` pages ",
+    "it refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20454,6 +20494,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/connect-x/tests/review-comment-id.test.ts",
     "packages/connect-x/tests/review-once.test.ts"
    ]
   },
@@ -27096,6 +27137,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/pay-start-check.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// A production host with payments on starts only when ",
+    "Stripe can take ⏎ // is missing is said by the name of its ",
+    "setting, never by a value."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-pay-start.test.ts"
    ]
   },
   {
@@ -37995,6 +38050,20 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/scroll/sequence.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// a frame that will never come leaves the last good one ",
+    "in place"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/audit-loops.browser.test.ts",
+    "packages/site-runtime/tests/sequence-ghost-entry.ts"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/scroll/split.ts",
    "rules": 1,
    "kinds": "website",
@@ -38600,6 +38669,20 @@
     "// request on that basis, and moves money back only when ",
     "the client ⏎ // owner approves. With no rule set, checkout ",
     "never opened (checkout.ts)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-shop/src/stock.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// last one. The client's own count is never changed here."
    ],
    "check": "review",
    "reasonKey": "guidance",
