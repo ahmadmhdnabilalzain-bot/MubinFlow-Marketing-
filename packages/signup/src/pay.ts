@@ -41,6 +41,9 @@ export interface PayPort {
   Promise<R<{ session: string; url: string }, PayCode>>;
   /** The pages paid since a moment, asked of the provider itself, so
    * that a call-back that never came loses no payment. */
+  /** Closes an open page so that it can take no money. Refused when it
+   * cannot be closed (paid meanwhile, or no answer). */
+  expire?(session: string): Promise<R<object, PayCode>>;
   paidSince?(sinceMs: number):
   Promise<R<{ events: PayEvent[] }, PayCode>>;
   /** Checks a call-back's signature, then reads it. `nowMs` lets the
@@ -75,6 +78,12 @@ export function scriptedPay(secret = "scripted-secret") {
       made.set(i.idempotencyKey, { session, url });
       pending.set(session, i);
       return { ok: true, session, url };
+    },
+    async expire(session) {
+      const page = pending.get(session);
+      if (page) made.delete(page.idempotencyKey);
+      pending.delete(session);
+      return { ok: true };
     },
     async verify(body, signature) {
       if (!sameSignature(sign(secret, body), signature)) {

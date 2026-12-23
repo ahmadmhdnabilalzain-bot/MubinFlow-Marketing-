@@ -18,7 +18,7 @@ const GAPS: Gaps = { website, logo, "social-content": socialContent,
   "seo-geo": seoGeo, "social-campaigns": socialCampaigns };
 const LAUNCH = catalogue.services.filter((s) => s.launch).map((s) => s.id);
 const HOLDS = ["open", "building"];
-const TEST_KEY = /^(sk|rk)_test_/;
+export const TEST_KEY = /^(sk|rk)_test_/;
 
 /** The launch services that may not launch yet. */
 export function launchBlockers(services: string[] = LAUNCH,
@@ -50,5 +50,6 @@ export function launchGated(key: string, port: PayPort): PayPort {
     capture: closed };
   return { verify: port.verify, create: closed,
     ...(port.paidSince ? { paidSince: port.paidSince } : {}),
+    ...(port.expire ? { expire: port.expire } : {}),
     ...(hold ? { hold } : {}) };
 }

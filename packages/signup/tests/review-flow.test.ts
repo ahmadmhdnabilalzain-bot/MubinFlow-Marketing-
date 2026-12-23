@@ -32,8 +32,11 @@ describe("re-choosing a period after a payment page was made", () => {
 });
 
 describe("a change of sum while a payment page is open", () => {
-  it("refuses a different tier, and keeps the open page", async () => {
+  it("refuses a different tier, and keeps the open page, while the "
+    + "provider will not close it", async () => {
     const w = world();
+    w.pay.port.expire = async () => ({ ok: false, code: "timeout",
+      message: "no answer" });
     await w.ready;
     const { client, order } = await signedUp(w);
     await w.flow.pay(client, order.id, URLS);
