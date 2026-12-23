@@ -15169,7 +15169,7 @@
   },
   {
    "id": "org/client-arabic/en.json",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "\"Break the loop: each old address must end at \", ⏎ \"Each ",
@@ -27523,6 +27523,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/sealed-backups.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// data, so nothing calls it yet: whoever builds that path ",
+    "must. ⏎ * so that the sweep never opens the copies ",
+    "themselves. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/sealed-backups.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/search-doors.ts",
    "rules": 3,
    "kinds": "all",
@@ -27758,7 +27772,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/form-kit.ts",
-    "packages/host-prod/tests/team-queue.test.ts"
+    "packages/host-prod/tests/team-queue-races.test.ts"
    ]
   },
   {
@@ -36741,16 +36755,17 @@
   },
   {
    "id": "packages/site-deploy/src/adapter.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// adapter is built for one call with the opened secret, ",
-    "which it never ⏎ * never from names. */"
+    "which it never ⏎ * releases, so that one whose id we never ",
+    "heard is still ours. */"
    ],
    "check": "code",
    "evidence": [
     "packages/site-deploy/tests/audit-dns-form.test.ts",
-    "packages/site-deploy/tests/credential.test.ts"
+    "packages/site-deploy/tests/backups.ts"
    ]
   },
   {
@@ -36805,7 +36820,24 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/cpanel-binary.test.ts"
+    "packages/site-deploy/tests/cpanel-binary.test.ts",
+    "packages/site-deploy/tests/switch-kit.ts"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/adapters/releases.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// serves production is changed only when it is our own ",
+    "release, one ⏎ // builds are cancelled, and it is done ",
+    "only when the host says so."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -36823,6 +36855,20 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/adapters/vercel.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* their id: a stop may have left one we never heard of. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/adapters/wordpress.ts",
    "rules": 2,
    "kinds": "website",
@@ -36832,7 +36878,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/review-delete.test.ts",
     "packages/site-deploy/tests/wordpress-slug.test.ts"
    ]
   },
@@ -36946,8 +36991,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/audit-dns-form.test.ts",
-    "packages/site-deploy/tests/review-delete.test.ts"
+    "packages/site-deploy/tests/audit-dns-form.test.ts"
    ]
   },
   {
@@ -36955,13 +36999,12 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "/** A file that was never written is already gone, but ",
-    "only a host"
+    "* at the host is no answer, and is never taken for an ",
+    "absent file. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/audit-hosts.test.ts",
-    "packages/site-deploy/tests/review-delete.test.ts"
+    "packages/site-deploy/tests/review-deploy.test.ts"
    ]
   },
   {
@@ -37026,12 +37069,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ * a site with anything on that list never ",
-    "goes live. */"
+    "ten checks ⏎ /** The publish the confirmations must be ",
+    "for. */"
    ],
    "check": "code",
    "evidence": [
@@ -37092,6 +37135,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/launch/elsewhere.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the receiver must answer at the addresses the copy ",
+    "posts to"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/launch-switch.test.ts"
    ]
   },
   {
@@ -37255,9 +37311,70 @@
     "indexed, and ⏎ // review login is not host access and is ",
     "never the host token."
    ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/switch/block.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// a file of ours (never a hidden one, never our folders ",
+    "by name)"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/switch/engine.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "/** A switch whose live address was never read: it stays ",
+    "when it serves ⏎ // tidying is never a reason to call a ",
+    "good switch bad"
+   ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/audit-hosts.test.ts"
+    "packages/site-deploy/tests/switch-kit.ts"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/switch/folder.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "/** Reads a file of the web root or of a folder; null only ",
+    "when the ⏎ /** Why the folder cannot be switched to, or ",
+    "null: the host must obey"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-deploy/src/switch/releases.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// not live, and it must not become so later"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -43070,6 +43187,19 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/stops.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/team-matter.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the newest reason always; a new opening only when it ",
+    "got worse"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/team-matter.test.ts"
    ]
   },
   {
