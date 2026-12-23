@@ -5,11 +5,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { rivalsOf } from './lib/concept-rivals.mjs';
 import { intakeRivalStep, livePorts, scanAtIntake, scanQueries }
   from './lib/rival-scan.mjs';
 
 const NOW = new Date('2026-12-22T09:00:00Z');
+const at = (p) => fileURLToPath(new URL(p, import.meta.url));
+const CLI = at('./visual-flow.mjs');
+const SIGNED = at('../lab/w-site-mubinflow/intake/signed-intake.json');
 const strong = (name) => ({ url: `https://${name}.com`, name,
   text: `# ${name}: fine jewellery since 1900\n${'detail '.repeat(300)}`,
   links: Array.from({ length: 30 }, (_, i) => `/p${i}`), categories: [] });
@@ -75,8 +80,15 @@ test('4yj: without a key nothing is called and the step says so',
   });
 
 test('4yj: init and reintake both run the step', () => {
-  const src = fs.readFileSync(new URL('./visual-flow.mjs', import.meta.url),
-    'utf8');
-  const at = src.indexOf("cmd === 'init' || cmd === 'reintake'");
-  assert.ok(at > 0 && src.slice(at, at + 200).includes('intakeRivalStep('));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scan-cli-'));
+  const intake = path.join(dir, 'signed-intake.json');
+  fs.copyFileSync(SIGNED, intake);
+  const env = { ...process.env };
+  delete env.MARKETING_CLAUDE_API_KEY;
+  for (const cmd of ['init', 'reintake']) {
+    const out = execFileSync(process.execPath, ['--import', 'tsx', CLI, cmd,
+      path.join(dir, 'order.json'), '--intake', intake],
+    { env, encoding: 'utf8' });
+    assert.match(out, /rival scan NOT RUN: no research key/, cmd);
+  }
 });
