@@ -101,3 +101,25 @@ wer
 
 Screens, phone and computer, English and Arabic:
 web/tests/e2e/ads-words.test.ts and google-ads.test.ts, 6 of 6.
+
+Run of 2026-12-23, the production host over an in-process database, the
+platforms scripted (nothing was sent, posted or paid for):
+
+  built twice, names: MubinFlow - Marketing b942083bae |
+    MubinFlow - Marketing 62de44ef9d
+  totals of our days: spend 25, clicks 12, results 2 (the account also
+    holds a campaign that is not ours)
+  after connecting again, chosen account: 2222222222
+  disconnect with a dead sign-in: done
+  to the client: "We could not reach your Google Ads account, so your
+    campaigns there may still run. In Google Ads, open Campaigns,
+    choose each campaign whose name starts “MubinFlow - Marketing” and
+    press Pause."
+  to the team: "Google Ads was disconnected with a dead sign-in; a
+    campaign may still run."
+
+Field names set beside Google's published v26 reference: the mutate
+request (mutateOperations, partialFailure, validateOnly), the eight
+operation kinds, the response (mutateOperationResponses), the campaign
+and budget fields used, and the campaign statuses. No call was made to
+Google, so its error bodies and refusals are not proven here.
