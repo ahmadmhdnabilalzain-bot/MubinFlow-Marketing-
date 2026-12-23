@@ -40,13 +40,14 @@ describe("the trend watch and the rivals' study", () => {
     const none: any = await serviceJobs(h).refreshRivals(CLIENT, "2026-Q4");
     expect(none.ok).toBe(true);
     expect(none.note).toContain("gap: no profile");
-    const put = await h.ports.store.create(CLIENT, "profile" as never, {
-      client: CLIENT, sector: "bakery" } as never);
-    if (put.ok) {
-      const r: any = await serviceJobs(h).refreshRivals(CLIENT, "2026-Q4");
-      expect(r.ok).toBe(true);
-      expect(JSON.stringify(r)).not.toContain("not connected");
-    }
+    const put = await h.ports.store.create(CLIENT, "profile", {
+      ...marketingFixture("client-profile"), client: CLIENT,
+      sector: "bakery" } as never);
+    expect(put).toMatchObject({ ok: true });
+    const r: any = await serviceJobs(h).refreshRivals(CLIENT, "2026-Q4");
+    expect(r.ok).toBe(true);
+    expect(r.note ?? "").not.toContain("gap: no profile");
+    expect(JSON.stringify(r)).not.toContain("not connected");
     await h.close();
   });
 });
