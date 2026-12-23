@@ -40,7 +40,7 @@ type Settings = z.infer<typeof TikTokSettings>;
 type Spec = ReturnType<typeof MarketingCampaignSpec.parse>;
 type Goal = { campaign: Json; group: Json };
 export type Made = { spec: Spec; s: Settings; targets: Json[]; goal: Goal;
-  bid: Json };
+  bid: Json; widened: string[] };
 export const bad = (m: string) => marketingRefuse("invalid-input", m);
 const gone = (m: string) => marketingRefuse("operation-not-offered", m);
 const cents = (m: string) => Number(m.replace(".", ""));
@@ -57,6 +57,27 @@ const GOALS: Record<string, Goal> = {
 const AGES: [string, number, number][] = [["AGE_18_24", 18, 24],
   ["AGE_25_34", 25, 34], ["AGE_35_44", 35, 44], ["AGE_45_54", 45, 54],
   ["AGE_55_100", 55, 100]];
+
+/** The bands a range of ages is sent as. */
+const bandsOf = (lo: number, hi: number) =>
+  AGES.filter(([, a1, a2]) => lo <= a2 && hi >= a1);
+const span = (lo: number, hi: number) =>
+  hi >= 100 ? `${lo} and over` : `${lo} to ${hi}`;
+
+/** What to say for each audience whose ages the bands widen. */
+export function widenedAges(list: MarketingAudienceSpec[]): string[] {
+  return list.flatMap((a) => {
+    const t = a.targeting;
+    if (t.ageMin === undefined && t.ageMax === undefined) return [];
+    const lo = t.ageMin ?? 18, hi = t.ageMax ?? 100;
+    const b = bandsOf(lo, hi);
+    const from = b[0]?.[1], to = b.at(-1)?.[2];
+    if (from === undefined || to === undefined
+      || (from === lo && to === hi)) return [];
+    return [`audience "${a.name}": ages ${span(lo, hi)} were widened to `
+      + `${span(from, to)}, the bands TikTok takes`];
+  });
+}
 
 /** The group's targeting, or why the audience does not fit. */
 export function targetingOf(a: MarketingAudienceSpec, loc: string[]) {
@@ -79,8 +100,8 @@ export function targetingOf(a: MarketingAudienceSpec, loc: string[]) {
   }
   const lo = t.ageMin ?? 18, hi = t.ageMax ?? 100;
   return marketingOk({ spec: { ...spec,
-    targeting_optimization_mode: "MANUAL", age_groups: AGES
-      .filter(([, a1, a2]) => lo <= a2 && hi >= a1).map(([n]) => n) } });
+    targeting_optimization_mode: "MANUAL",
+    age_groups: bandsOf(lo, hi).map(([n]) => n) } });
 }
 
 /** Everything that can be refused without a request. */
@@ -108,7 +129,8 @@ Ans<{ made: Made }> {
     if (!t.ok) return t;
     targets.push(t.spec);
   }
-  return marketingOk({ made: { spec, s: s.value, targets, ...why } });
+  return marketingOk({ made: { spec, s: s.value, targets, ...why,
+    widened: widenedAges(auds.list) } });
 }
 
 const DAY_MS = 86_400_000, DUBAI_MS = 4 * 3_600_000;

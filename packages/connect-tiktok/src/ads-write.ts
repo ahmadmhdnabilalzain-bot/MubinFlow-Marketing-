@@ -194,7 +194,8 @@ async function create(r: Run) {
       b.camp, spec: r.x.spec.id, total: c.total, totalEnforced:
       c.budget.per === "lifetime", state: "paused", createdAt: madeAt });
   return marketingOk({ campaign, tiktok: { campaign: b.camp, adGroups:
-    b.groups, ads: b.ads, currency: a.currency, madeAt } });
+    b.groups, ads: b.ads, currency: a.currency, madeAt,
+    widened: r.x.widened } });
 }
 
 type Creates = Pick<MarketingConnector, "createCampaign">;

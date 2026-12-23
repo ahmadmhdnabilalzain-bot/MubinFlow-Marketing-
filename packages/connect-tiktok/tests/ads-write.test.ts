@@ -74,6 +74,7 @@ describe("a campaign from a plan", () => {
   it("is made disabled: campaign, one group, one ad", async () => {
     const x = await ready();
     const a = await make(x, spec());
+    expect(a.tiktok.widened[0]).toContain("widened to 18 to 44");
     expect(a).toMatchObject({ ok: true, replayed: false, campaign: {
       state: "paused", platform: "tiktok-ads", total: "400.00",
       totalEnforced: false, platformCampaignIdData: "7043626160646946801" },
