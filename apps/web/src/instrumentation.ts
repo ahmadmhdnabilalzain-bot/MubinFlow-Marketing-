@@ -4,6 +4,9 @@ import type { Instrumentation } from "next";
 
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  const { payStartRefusal } = await import("./server/pay-start");
+  const refusal = payStartRefusal(process.env);
+  if (refusal) throw new Error(refusal);
   const { launchSettingsMissing } =
     await import("./server/launch-settings");
   const missing = launchSettingsMissing(process.env);
