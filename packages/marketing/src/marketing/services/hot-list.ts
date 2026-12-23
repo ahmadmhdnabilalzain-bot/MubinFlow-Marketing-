@@ -1,8 +1,9 @@
 // The daily hot list: a host view for the project manager, not an
 // artifact. Open tasks across the clients served, blocked first with
 // their reason, then due date, then the client's risk, then age.
-import type {
-  MarketingAgentId, MarketingStoredDocument, MarketingTask,
+import {
+  marketingPeriodOf, type MarketingAgentId,
+  type MarketingStoredDocument, type MarketingTask,
 } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 
@@ -18,10 +19,8 @@ export type MarketingHotRow = {
   due?: string; risk: Risk; createdAt: string;
 };
 
-const lastDay = (period: string) => {
-  const [y, m] = period.split("-").map(Number) as [number, number];
-  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
-};
+const lastDay = (period: string) =>
+  marketingPeriodOf(period)?.end ?? period.slice(0, 10);
 
 /** The date a task is due: the earliest open item on the document it
  * works on, else that document's hand-off date, else the end of its

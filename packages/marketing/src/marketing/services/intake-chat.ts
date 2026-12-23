@@ -69,7 +69,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const begun = await marketingPrefillFromProfile(d.profile, st0, at);
       const first = pre.site === null ? begun
         : await surveyed(begun, pre.site, at);
-      return advance({ ...first, scenario: marketingChatScenario(first) });
+      return advance({ ...first, scenario: marketingChatScenario(first) },
+        null);
     },
     /** The client says something; the agent answers. */
     async reply(client: string, words: string) {
@@ -82,7 +83,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       await marketingProfileLinks(d.profile, held.record, words);
       return advance({ ...held.record,
-        turns: [...held.record.turns, ...said] });
+        turns: [...held.record.turns, ...said] }, held.record);
     },
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
@@ -113,13 +114,13 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       await marketingProfileLinks(d.profile, st, words);
       return advance({ ...st, uploads: [...st.uploads, ...ups],
         turns: [...st.turns, ...texts.map((text) =>
-          ({ from: "client" as const, text, at }))] });
+          ({ from: "client" as const, text, at }))] }, st);
     },
     /** The agent tries again after it was refused. */
     async resume(client: string) {
       const held = await load(client);
       if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
-      return advance(held.record);
+      return advance(held.record, held.record);
     },
     state: (client: string) => load(client),
     /** The client confirms the list: one click on Approve (`click`),
@@ -153,7 +154,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
-        turns: [...st.turns, { from: "client", text: said, at }] });
+        turns: [...st.turns, { from: "client", text: said, at }] }, st);
     },
     /** One click on Approve: the same as typing yes. */
     approve(client: string) { return this.confirm(client, "", true); },
@@ -185,7 +186,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         reopenings: [...(st.reopenings ?? []), { at, reason: why,
           ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
         turns: [...st.turns, { from: "client" as const, at,
-          text: `[the client reopened the confirmed intake: ${why}]` }] });
+          text: `[the client reopened the confirmed intake: ${why}]` }] }, st);
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(ref: string) {
@@ -200,7 +201,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           JSON.stringify(s.signed, null, 2)) });
       if (!f.ok) return marketingRefuse("store-failed", f.message);
       const w = await save({ ...held.record, status: "handed-over",
-        signedRef: f.ref });
+        signedRef: f.ref }, held.record);
       return w.ok ? marketingOk({ signed: s.signed as MarketingSignedIntake,
         ref: f.ref }) : marketingRefuse("store-failed", w.message);
     },

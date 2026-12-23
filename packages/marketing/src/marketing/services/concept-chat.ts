@@ -56,7 +56,12 @@ const ASKS = /[?؟]/;
 /** Why the code refuses a turn; null when it stands. */
 function judge(t: MarketingConceptAgentTurn,
   pending: { concept: string; change: string } | undefined,
-  shown: readonly MarketingConceptShown[]): string | null {
+  shown: readonly MarketingConceptShown[],
+  lockedTo?: string): string | null {
+  // LEDGER 4rn, 4rk: a locked pick is not changed for another concept
+  const locked = (c: string | undefined) => lockedTo === undefined
+    || c === undefined || c === lockedTo ? null
+    : `the pick is locked: a change stays within ${lockedTo}`;
   const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
@@ -68,6 +73,8 @@ function judge(t: MarketingConceptAgentTurn,
       return "name the concept by one of the ids shown: an adjustment "
         + "is of one concept the client has seen";
     }
+    const other = locked(t.request.concept);
+    if (other) return other;
     if (t.confirmed === true) return "one filing for each yes: say the "
       + "new change back first, and file it after the client confirms";
     if (!say.toLowerCase().includes(change.toLowerCase())) {
@@ -77,7 +84,8 @@ function judge(t: MarketingConceptAgentTurn,
     return ASKS.test(say) ? null : "ask the client whether to go ahead";
   }
   if (t.confirmed === true) {
-    return pending ? null : "nothing was said back to be confirmed";
+    return pending ? locked(pending.concept)
+      : "nothing was said back to be confirmed";
   }
   if (t.withdrawn === true) return null;
   return ASKS.test(say) ? null : "a turn that files nothing asks the "
@@ -133,7 +141,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
         notice = `the agent failed: ${t.message}`.slice(0, 400);
         break;
       }
-      const j = judge(t, st.pending, ctx.concepts);
+      const j = judge(t, st.pending, ctx.concepts, ctx.lockedTo);
       if (j !== null) { notice = j; continue; }
       return conclude(st, version, t, by, at, marketingSaidFor(words));
     }

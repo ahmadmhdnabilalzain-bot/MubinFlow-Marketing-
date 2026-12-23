@@ -228,7 +228,8 @@ export function marketingComboChat(d: ComboChatDeps) {
     if (t.confirmed === true && p) {
       filed = await file(combo, p, by, at, said);
     } else if (t.withdrawn !== true) {
-      const q = pend(t, at, x.ctx.concepts);
+      // a question on the way keeps what was said back standing
+      const q = pend(t, at, x.ctx.concepts) ?? p;
       if (q) next.pending = q;
     }
     await d.records.put("combo-chat", `${combo.client}/${combo.id}`, next);
