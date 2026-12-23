@@ -123,3 +123,16 @@ ddf292edb87b packages/site-forms/tests/proof.test.ts
 bba324283b25 packages/site-forms/tests/review-trap.test.ts
 5fb4abbce333 packages/site-forms/tests/rules.test.ts
 371999be571c packages/site-forms/tests/submit.test.ts
+a0196e832fb6 packages/site-judge/tests/a11y.test.ts
+63505b02f430 packages/site-judge/tests/judge.test.ts
+b8b718e39387 packages/site-judge/tests/review-server.test.ts
+d469ce3bb465 packages/site-judge/tests/slop-cases.ts
+11e2f68a77a8 packages/site-judge/tests/slop.test.ts
+1dd982ed5ca8 packages/site-look/tests/audit-parse.test.ts
+2657f3dd69d5 packages/site-look/tests/audit.test.ts
+b2ad1ff5cb53 packages/site-look/tests/door-kit.ts
+bf0d93926769 packages/site-look/tests/door.test.ts
+2b588680dd43 packages/site-look/tests/kit-audit.ts
+78756a77e87b packages/site-look/tests/kit-tags.ts
+311080eba118 packages/site-look/tests/kit.ts
+ee05766d6ccf packages/site-look/tests/look.test.ts
