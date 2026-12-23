@@ -6,7 +6,7 @@
 import { type Cmd, bbox, mapPoints, place, toD, union } from "./geometry";
 import { hexToRgb, rgbToHex } from "./colour";
 import { layout } from "./lockups";
-import { hexOf } from "./svg";
+import { hexOf, xmlText } from "./svg";
 import type { Identity } from "./types";
 
 export type DeviceKind = "tile" | "crop" | "orbit";
@@ -84,7 +84,7 @@ export function deviceSvg(id: Identity, kind: DeviceKind, w: number,
     `<path fill="${s.hex}" d="${toD(s.cmds)}"/>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(w)} ` +
     `${n2(h)}" preserveAspectRatio="xMidYMid slice" role="img">` +
-    `<title>${id.name} brand device, ${kind}</title>` +
+    `<title>${xmlText(id.name)} brand device, ${kind}</title>` +
     `<rect width="${n2(w)}" height="${n2(h)}" fill="${ground}"/>` +
     `${paths}</svg>`;
 }
