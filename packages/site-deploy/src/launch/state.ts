@@ -31,7 +31,11 @@ export type LaunchState = {
     seenAt?: string | undefined };
   /** The attempt under way. `pending`: it has written, or may have,
    * and has not ended well, so it is restored before anything. */
-  restore?: Kept & { pending: boolean };
+  restore?: Kept & { pending: boolean;
+    /** It takes the live publish back, as someone asked. */
+    undo?: boolean };
+  /** A copy stored for a build nothing was written of yet. */
+  draft?: { key: string; fingerprint: string };
   /** What undoes the publish that is live, and the one before it. Only
    * a publish that goes live moves these. */
   back?: Kept; backBefore?: Kept;

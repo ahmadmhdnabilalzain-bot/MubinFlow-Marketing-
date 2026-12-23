@@ -63,6 +63,13 @@ export function cloudflareAdapter(o: CloudflareOptions): HostAdapter {
       const to = r.backup.liveRef;
       if (!to) throw new HostError("refused-by-host", "a first launch has "
         + "no earlier deployment; the pre-launch backup is the baseline");
+      // only our own release is taken off production
+      const now = str(obj(obj((await get(root))["result"])
+        ["canonical_deployment"])["id"]);
+      if (now === to) return;
+      if (now !== r.deployed.id) throw new HostError("not-restored",
+        `production serves ${now || "nothing we can name"}, which we did `
+        + "not put there, so it was left alone", now ? [now] : []);
       await callJson(o.http, { method: "POST", headers: auth,
         url: `${root}/deployments/${to}/rollback` });
     },

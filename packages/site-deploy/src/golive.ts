@@ -148,7 +148,8 @@ async function putBack(
       throw new HostError("no-earlier-version", bad.join("; "));
     }
     throw new HostError("not-restored", `${bad.join("; ")}; the rollback `
-      + `itself failed (${why}): the triage seat restores from the backup`);
+      + `itself failed (${why}): the triage seat restores from the backup`,
+    e instanceof HostError ? e.files : undefined);
   }
   throw new HostError("rolled-back", bad.join("; "));
 }
@@ -175,7 +176,9 @@ export async function goLive(
   if (!served.ok) return served;
   return withHost(o, i.host, async (a) => {
     let d: Deployed;
-    try { d = await a.deploy(i.files, "live", i.created); } catch (e) {
+    try {
+      d = await a.deploy(i.files, "live", i.created, i.backup.mark);
+    } catch (e) {
       if (!(e instanceof PartialDeploy)) throw e;
       return putBack(a, i, e.deployed,
         [`the deploy stopped part way: ${e.message}`]);

@@ -10,7 +10,8 @@ import type { Kept, LaunchState } from "./state";
 
 /** The host and the folder or site on it, whatever key opens it. */
 export const placeOf = (h: HostRef): string => [h.type, ...["host",
-  "cpanelUser", "docroot", "siteId", "teamId", "projectName"].map((f) =>
+  "cpanelUser", "docroot", "folder", "username", "siteId", "teamId",
+  "projectName"].map((f) =>
   h.facts[f])].filter(Boolean).join("|");
 
 export type BackInput = { options: DeployOptions; host: HostRef;
@@ -41,18 +42,38 @@ async function restore(i: BackInput, kept: Kept):
     }
     return { earlier: true };
   });
-  if (!done.ok) return refuse("not-restored", "the old site was NOT "
-    + `restored: ${done.message}`, "triage");
+  if (!done.ok) {
+    const { files } = done as { files?: string[] };
+    return { ...refuse("not-restored", "the old site was NOT restored: "
+      + done.message, "triage"), ...(files ? { files } : {}) };
+  }
   return ok({ earlier: done.earlier });
 }
 
-/** Before anything else: a publish that stopped part way is undone. */
+/** The live publish is taken back: what was before it stands. */
+function takenBack(s: LaunchState): void {
+  s.rolledBack = s.live!.stamp;
+  if (s.previous) s.live = s.previous;
+  else delete s.live;
+  delete s.previous;
+  if (s.backBefore) s.back = s.backBefore;
+  else delete s.back;
+  delete s.backBefore;
+}
+
+/** Before anything else: a publish that stopped part way, or a way back
+ * that did, is finished. Until it is, the record stays. */
 export async function restorePending(i: BackInput): Promise<Answer> {
-  if (!i.state.restore?.pending) return ok({});
-  const r = await restore(i, i.state.restore);
+  const s = i.state;
+  if (!s.restore?.pending) return ok({});
+  const r = await restore(i, s.restore);
   if (!r.ok) return r;
-  delete i.state.restore;
-  i.save(i.state);
+  if (!r.earlier) return refuse("no-earlier-version", "the first launch "
+    + "went live and there is no earlier version to go back to: what we "
+    + "put up is still live", "triage");
+  if (s.restore.undo && s.live) takenBack(s);
+  delete s.restore;
+  i.save(s);
   return ok({});
 }
 
@@ -61,26 +82,31 @@ export async function restorePending(i: BackInput): Promise<Answer> {
 export async function rollbackElsewhere(i: BackInput):
   Promise<Answer<{ earlier: boolean }>> {
   const s = i.state;
-  if (s.restore?.pending) {
-    const undone = await restorePending(i);
-    if (!undone.ok) return undone;
-    if (i.stamp) s.rolledBack = i.stamp;
+  if (!s.restore?.pending) {
+    if (!s.live || !s.back) return refuse("nothing-to-roll-back",
+      "nothing published here can be undone", "retry");
+    // written down first: a stop part way is finished, not forgotten
+    s.restore = { ...s.back, pending: true, undo: true };
     i.save(s);
-    return ok({ earlier: true });
   }
-  if (!s.live || !s.back) return refuse("nothing-to-roll-back",
-    "nothing published here can be undone", "retry");
-  const r = await restore(i, s.back);
+  const halfDone = !s.restore.undo;
+  const r = await restorePending(i);
   if (!r.ok) return r;
-  if (!r.earlier) return refuse("no-earlier-version", "there was no "
-    + "earlier version to go back to", "triage");
-  s.rolledBack = s.live.stamp;
-  if (s.previous) s.live = s.previous;
-  else delete s.live;
-  delete s.previous;
-  if (s.backBefore) s.back = s.backBefore;
-  else delete s.back;
-  delete s.backBefore;
+  if (halfDone && i.stamp) s.rolledBack = i.stamp;
   i.save(s);
-  return r;
+  return ok({ earlier: true });
+}
+
+/** The team closes a restore that cannot be finished: what is on the
+ * site is left as it is, nothing is written, and the build that was at
+ * work is not put up again until it is built anew. */
+export function closePending(s: LaunchState, stamp?: string): void {
+  if (!s.restore?.pending) return;
+  const built = s.restore.undo ? s.live?.stamp : stamp;
+  if (built) s.rolledBack = built;
+  // no way back can start from a site someone else now looks after
+  delete s.back;
+  delete s.backBefore;
+  delete s.restore;
+  delete s.draft;
 }

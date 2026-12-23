@@ -6,36 +6,18 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
 import { inboxOf } from './launch-print.mjs';
 import { BACK, LIVE, STAGING } from './site-launch-due.mjs';
+import { keep, note, readJson, saveState, wait }
+  from './site-launch-file.mjs';
+
+export { note };
 
 const pkg = (p) => import(new URL(`../../packages/site-deploy/src/${p}`,
   import.meta.url).href);
-const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const wait = (message, more = {}) => ({ ok: false, code: 'not-connected',
-  message: `site launch: ${message}`, ...more });
-
-/** The order file replaced whole, with `change` applied to what stands. */
-export function note(file, change) {
-  writeAtomic(file, `${JSON.stringify(change(readJson(file)), null, 2)}\n`);
-}
-const keep = (file, patch) => note(file, (o) => ({ ...o,
-  siteLaunch: { ...o.siteLaunch, ...patch } }));
-
-/** What the launch steps themselves keep: written whole, so a key they
- * delete is gone from the order too. */
-const STATE = ['staging', 'prepared', 'live', 'previous', 'domain',
-  'rolledBack', 'failed', 'restore', 'back', 'backBefore', 'tries'];
-const saveState = (file, more = {}) => (s) => note(file, (o) => {
-  const launch = { ...o.siteLaunch, ...more };
-  for (const k of STATE) delete launch[k];
-  for (const k of STATE) if (s[k] !== undefined) launch[k] = s[k];
-  return { ...o, siteLaunch: launch };
-});
 
 async function siteOf(order, file, jobNumber) {
   const build = buildRecordOf(order);
@@ -204,6 +186,9 @@ async function live(ctx, at) {
  * nothing. */
 export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
   const order = readJson(file);
+  if (order.siteLaunch?.closeRestore) {
+    return closeStep({ file, deps, order, jobNumber });
+  }
   if (step === BACK) return rollbackStep({ file, jobNumber, deps });
   const ctx = { file, deps, order, jobNumber };
   const stuck = await undone(ctx, step);
@@ -219,6 +204,18 @@ export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
 export const askRollback = (file) => keep(file,
   { rollbackAsked: Date.now() });
 
+/** The team closed a restore that could not be finished: the site is
+ * left as it is and no call is made to the host. */
+async function closeStep({ file, deps, order, jobNumber }) {
+  const { closePending } = await pkg('launch/restore.ts');
+  const state = order.siteLaunch ?? {};
+  closePending(state, buildRecordOf(order)?.stamp);
+  saveState(file, { closeRestore: undefined, rollbackAsked: undefined,
+    problem: undefined })(state);
+  await deps.matterDone?.(order.client, jobNumber);
+  return { ok: true, note: 'the pending restore was closed by the team' };
+}
+
 /** cPanel, Netlify, Vercel: back to the copy kept at the publish. */
 async function backElsewhere(ctx, host) {
   const { file, deps, order } = ctx;
@@ -228,13 +225,15 @@ async function backElsewhere(ctx, host) {
   if (!backups) return wait('there is no sealed store of the old site');
   const r = await rollbackElsewhere({ options: deps.options, host,
     backups, state, stamp: buildRecordOf(order)?.stamp,
-    save: saveState(file, { rollbackAsked: undefined }) });
+    save: saveState(file) });
   if (r.ok) {
-    keep(file, { rollbackAsked: undefined });
+    keep(file, { rollbackAsked: undefined, problem: undefined });
+    await deps.matterDone?.(order.client, ctx.jobNumber);
     return { ok: true, note: 'rolled back' };
   }
-  // said once, on the queue; asking again is a new request
-  keep(file, { rollbackAsked: undefined });
+  // one that has started stays asked for until it is finished or the
+  // team closes it; one that could not start is dropped
+  if (!state.restore?.pending) keep(file, { rollbackAsked: undefined });
   return failed(ctx, BACK, r);
 }
 

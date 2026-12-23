@@ -157,7 +157,9 @@ export async function HostAccess(p: Props & { named: string;
   picked?: string | undefined; kept: string | null;
   liveAt?: string | undefined;
   /** Why the launch waits, as its code. */
-  waits?: string | null | undefined }) {
+  waits?: string | null | undefined;
+  /** What could not be put back. */
+  left?: string[] | undefined }) {
   const { say } = await launchWords("access");
   const words = await hostSay();
   const on = choiceOf(p.picked, p.access?.held ? p.kept : null, p.named);
@@ -175,6 +177,9 @@ export async function HostAccess(p: Props & { named: string;
         + "rounded-app-control bg-app-bad-wash px-4 py-3 text-app-bad"}>
       {words(Object.hasOwn(WAITS, p.waits) ? WAITS[p.waits]!
         : "waits-other")}</p> : null}
+    {p.left?.length ? <ul data-testid="launch-left" dir="ltr"
+      className="app-t-small -mt-2 mb-4 break-all">{p.left.map((f) =>
+        <li key={f}>{f}</li>)}</ul> : null}
     {!p.owner ? <p className="app-t-body" dir="auto">{p.access?.held
       ? say("held") : words("ownerOnly")}</p> : <>
       <Chooser job={p.job} on={on} />

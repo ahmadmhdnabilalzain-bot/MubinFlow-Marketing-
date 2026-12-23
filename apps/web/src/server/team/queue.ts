@@ -7,12 +7,14 @@ import type {
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { loadServer } from "../load";
 import type { Seat } from "../seat";
+import type * as Launch from "../team-launch-node";
 import type * as Node from "../team-queue-node";
 import { isTeamSeat, personOf } from "./access";
 
 export type { Act, QueueDetail, QueueItem };
 
 const node = () => loadServer<typeof Node>("team-queue-node.ts");
+const launch = () => loadServer<typeof Launch>("team-launch-node.ts");
 
 /** The records, for a team seat; null when the seat is not one or the
  * host keeps none. */
@@ -56,4 +58,16 @@ export async function teamMove(seat: Seat, id: string, move: Move,
     if (move === "give-back") return await q.giveBack(r, id, who, at, seen);
     return await q.finishItem(r, id, who, note, at, seen);
   } catch { return { ok: false, code: "failed" }; }
+}
+
+export async function teamRestoreOpen(seat: Seat, client: string,
+  job: string): Promise<boolean> {
+  return isTeamSeat(seat) && (await launch()).restoreOpen(client, job);
+}
+
+/** Closes a restore that waits; false when none does. */
+export async function teamCloseRestore(seat: Seat, client: string,
+  job: string): Promise<boolean> {
+  return isTeamSeat(seat)
+    && (await launch()).askClose(client, job, Date.now());
 }

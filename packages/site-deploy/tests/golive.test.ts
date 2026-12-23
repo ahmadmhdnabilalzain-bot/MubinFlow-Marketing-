@@ -7,7 +7,7 @@ import {
 import type { GoLiveInput, PreLaunch } from "../src/golive";
 import type { SftpClient } from "../src/adapters/sftp";
 import {
-  file, hostRef, on, opts, reply, scripted, vault, CLIENT,
+  file, hostRef, on, opts, reply, scripted, vault, CLIENT, vercelHost,
 } from "./kit";
 
 const NOW = Date.parse("2026-12-12T21:00:00Z");
@@ -93,37 +93,30 @@ describe("the free checks before any write", () => {
   });
 });
 
-const vercel = [on("POST", "/v13/deployments", reply(200,
-  { id: "dpl_new", url: "demo.vercel.example" })),
-on("POST", "/v2/files", reply(200, {})),
-on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
-on("GET", "/v7/deployments", reply(200, { deployments: [] })),
-on("GET", "/v9/projects/", reply(200, { id: "prj",
-  targets: { production: { id: "dpl_new" } } })),
-on("POST", "/v10/projects/prj/promote/", reply(201, {}))];
 const site = (ok: boolean) => (r: { url: string }) =>
   r.url.startsWith("https://demobakery.example")
     ? (ok ? reply(200, "<h1>Demo Bakery</h1>") : reply(500)) : undefined;
 
 describe("going live", () => {
   it("deploys, smoke-tests, and tells the managers", async () => {
-    const { http } = scripted(...vercel, site(true));
+    const { http } = scripted(...vercelHost(), site(true));
     const r = await goLive(opts(http), input());
     expect(r).toMatchObject({ ok: true, deployId: "dpl_new",
       notify: ["operations-manager", "account-manager"] });
   });
   it("rolls back when the smoke test fails and says what failed",
     async () => {
-      const { http, seen } = scripted(...vercel, site(false));
+      const { http, seen } = scripted(...vercelHost(), site(false));
       const r = await goLive(opts(http), input());
       expect(r).toMatchObject({ ok: false, code: "rolled-back",
         next: "triage" });
-      expect(seen.at(-1)?.url).toContain("/promote/dpl_old");
+      expect(seen.some((x) => x.url.includes("/promote/dpl_old")))
+        .toBe(true);
     });
   it("rolls back when the 60-minute watch sees a failure", async () => {
     let n = 0;
     const slept: number[] = [];
-    const { http } = scripted(...vercel, (r) => {
+    const { http } = scripted(...vercelHost(), (r) => {
       if (!r.url.startsWith("https://demobakery.example")) return undefined;
       n++;
       return n > 2 ? reply(503) : reply(200, "<h1>Demo Bakery</h1>");
@@ -135,7 +128,7 @@ describe("going live", () => {
   });
   it("sends a failed rollback of a first launch to the triage seat",
     async () => {
-      const { http } = scripted(...vercel.slice(0, 2), site(false));
+      const { http } = scripted(...vercelHost(""), site(false));
       const r = await goLive(opts(http), input({ backup: { files: [],
         notes: [], limits: [] } }));
       expect(r).toMatchObject({ ok: false, code: "no-earlier-version",

@@ -8,6 +8,7 @@ import { randomUUID } from "node:crypto";
 import { ok, type Answer, type Refusal } from "../answer";
 import type { Backup, SiteFile } from "../adapter";
 import { backUp, type BackupRecord, type KeptBackups } from "../backup";
+import { sentOf } from "../sent";
 import { withHost, type DeployOptions, type HostRef }
   from "../credential";
 import { goLive, type PreLaunch } from "../golive";
@@ -111,19 +112,42 @@ async function readBack(i: ElsewhereInput, files: SiteFile[],
   return bad;
 }
 
+/** The copy of what will be written over, stored with a hash of all we
+ * send. While nothing has been written, one copy serves every try. */
+async function keep(i: ElsewhereInput, sending: SiteFile[],
+  fingerprint: string) {
+  const was = i.state.draft?.fingerprint === fingerprint
+    ? i.state.draft.key : undefined;
+  const known = was
+    ? await i.backups.get(i.host.client, was) : undefined;
+  // else one copy to each attempt: none ever takes another's place
+  let key = `${fingerprint.slice(0, 12)}-${randomUUID()}`;
+  let stored = false;
+  const kept = await backUp(i.options, i.host, { put: (client, _at, b) => {
+    stored = true;
+    return i.backups.put(client, key, b);
+  } }, { now: i.tools.now }, sending.map((f) => f.path), known);
+  if (!kept.ok) return kept;
+  const { backup, record } = kept as unknown as
+    { backup: Backup; record: BackupRecord };
+  if (!stored && was) key = was;
+  const files = mergeHtaccess(sending, backup);
+  const whole = { ...backup, sent: sentOf(files), mark: key };
+  if (stored || JSON.stringify(backup.sent) !== JSON.stringify(whole.sent)) {
+    await i.backups.put(i.host.client, key, whole);
+  }
+  i.state.draft = { key, fingerprint };
+  return ok({ key, files, backup: whole, record });
+}
+
 /** Keeps the copy, on the order too, then sends. The record stays
  * pending until the publish has ended well or the old site is back. */
 async function send(i: ElsewhereInput, sending: SiteFile[],
   fingerprint: string): Promise<Answer<{ deployId: string }> | Held> {
-  // one copy to each attempt: none ever takes another's place
-  const key = `${fingerprint.slice(0, 12)}-${randomUUID()}`;
-  const kept = await backUp(i.options, i.host, { put: (client, _at, b) =>
-    i.backups.put(client, key, b) }, { now: i.tools.now },
-  sending.map((f) => f.path));
+  const kept = await keep(i, sending, fingerprint);
   if (!kept.ok) return kept;
-  const { backup, record } = kept as unknown as
-    { backup: Backup; record: BackupRecord };
-  const files = mergeHtaccess(sending, backup);
+  const { key, files, backup, record } = kept as unknown as { key: string;
+    files: SiteFile[]; backup: Backup; record: BackupRecord };
   const attempt = `${fingerprint}:${i.state.tries ?? 0}`;
   i.state.restore = { key, place: placeOf(i.host),
     pending: true };
@@ -167,6 +191,7 @@ function settle(s: LaunchState, code: string): void {
     delete s.restore;
     return;
   }
+  delete s.draft;
   s.tries = (s.tries ?? 0) + 1;
   if (code === "rolled-back" || code === "no-earlier-version") {
     delete s.restore;

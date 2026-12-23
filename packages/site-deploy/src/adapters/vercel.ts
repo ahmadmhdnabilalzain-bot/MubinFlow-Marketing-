@@ -6,10 +6,12 @@ import { createHash } from "node:crypto";
 import type { Backup, HostAdapter, Probe } from "../adapter";
 import { HostError } from "../adapter";
 import { arr, call, callJson, obj, str } from "../api";
+import { restoreRelease, type Releases } from "./releases";
 import type { Http } from "../http";
 
 export type VercelOptions = {
   facts: Record<string, string>; secret: string; http: Http;
+  sleep?: (ms: number) => Promise<void>;
 };
 const BASE = "https://api.vercel.com";
 const bare = (h: string) => h.toLowerCase().replace(/^www\./, "");
@@ -33,23 +35,37 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
         "content-length": String(bytes.length) } });
     return { sha, size: bytes.length };
   };
-  /** Every production build waiting that is newer than the one kept,
-   * and the one we made: a stop may have left one we never heard of. */
-  const cancelWaiting = async (made: string, keptRef?: string) => {
-    const since = keptRef ? Number((await get(
-      `/v13/deployments/${keptRef}`))["createdAt"] ?? 0) : 0;
-    const projectId = str((await project())["id"]);
-    const listed = arr((await callJson(o.http, { method: "GET", headers,
-      url: `${url("/v7/deployments")}&${new URLSearchParams({ projectId,
-        target: "production", state: WAITING.join(","),
-        since: String(since) })}` }))["deployments"]).map((d) =>
-      str(obj(d)["uid"]));
-    const mine = made && WAITING.includes(str(
-      (await get(`/v13/deployments/${made}`))["readyState"]));
-    for (const id of new Set([...listed, ...(mine ? [made] : [])])) {
-      await call(o.http, { method: "PATCH", headers,
-        url: url(`/v12/deployments/${id}/cancel`) });
-    }
+  const current = async () => str(obj(obj((await project())["targets"])
+    ["production"])["id"]);
+  const deployment = (id: string) => get(`/v13/deployments/${id}`);
+  const marked = async (id: string, mark: string) =>
+    str(obj((await deployment(id))["meta"])["mfMark"]) === mark;
+  const releases: Releases = {
+    current, marked,
+    /** Our own waiting production builds, whether or not we were told
+     * their id: a stop may have left one we never heard of. */
+    async cancelOurs(made, mark, keptRef) {
+      const since = keptRef
+        ? Number((await deployment(keptRef))["createdAt"] ?? 0) : 0;
+      const projectId = str((await project())["id"]);
+      const listed = arr((await callJson(o.http, { method: "GET", headers,
+        url: `${url("/v7/deployments")}&${new URLSearchParams({ projectId,
+          target: "production", state: WAITING.join(","),
+          since: String(since) })}` }))["deployments"]).map(obj);
+      const ours = listed.filter((d) => mark !== undefined
+        && str(obj(d["meta"])["mfMark"]) === mark).map((d) => str(d["uid"]));
+      const told = made && WAITING.includes(str(
+        (await deployment(made))["readyState"]));
+      for (const id of new Set([...ours, ...(told ? [made] : [])])) {
+        await call(o.http, { method: "PATCH", headers,
+          url: url(`/v12/deployments/${id}/cancel`) });
+      }
+    },
+    async promote(to) {
+      const projectId = str((await project())["id"]);
+      await call(o.http, { method: "POST", headers,
+        url: url(`/v10/projects/${projectId}/promote/${to}`) });
+    },
   };
   return {
     type: "vercel",
@@ -66,15 +82,14 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
     },
     async backup(): Promise<Backup> {
       // what serves production now, not the newest build that is ready
-      const ref = str(obj(obj((await project())["targets"])
-        ["production"])["id"]);
+      const ref = await current();
       return { files: [], liveRef: ref,
         notes: [ref ? `deployment ${ref} is the restore point`
           : "no earlier deployment: this is a first launch"],
         limits: ["Vercel keeps every deployment; the restore point is the "
           + "deployment now live"] };
     },
-    async deploy(files, target, created) {
+    async deploy(files, target, created, mark) {
       const sent = [];
       for (const f of files) {
         sent.push({ file: f.path, ...await upload(f.bytes) });
@@ -83,26 +98,14 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
         url: url("/v13/deployments"), body: JSON.stringify({ name,
           project: name, files: sent,
           ...(target === "live" ? { target: "production" } : {}),
-          projectSettings: { framework: null } }) });
+          projectSettings: { framework: null },
+          ...(mark ? { meta: { mfMark: mark } } : {}) }) });
       const id = str(r["id"]);
       if (!id) throw new HostError("bad-answer", "no deployment id");
       created?.(id);
       return { id, target, created: files.map((f) => f.path),
         url: `https://${str(r["url"])}` };
     },
-    async rollback(r) {
-      const to = r.backup.liveRef;
-      // one still waiting to build must not go live after the restore
-      try { await cancelWaiting(r.deployed.id, to); } catch (e) {
-        if (to) throw e;
-      }
-      if (!to) throw new HostError("no-earlier-version",
-        "a first launch has no earlier deployment");
-      const p = await project();
-      if (str(obj(obj(p["targets"])["production"])["id"]) === to) return;
-      const projectId = str(p["id"]);
-      await call(o.http, { method: "POST", headers,
-        url: url(`/v10/projects/${projectId}/promote/${to}`) });
-    },
+    rollback: (r) => restoreRelease(releases, r, o.sleep),
   };
 }

@@ -6,10 +6,12 @@ import { createHash } from "node:crypto";
 import type { Backup, HostAdapter, Probe } from "../adapter";
 import { HostError } from "../adapter";
 import { arr, call, callJson, obj, str } from "../api";
-import type { Http } from "../http";
+import { restoreRelease, type Releases } from "./releases";
+import { type Http, json } from "../http";
 
 export type NetlifyOptions = {
   facts: Record<string, string>; secret: string; http: Http;
+  sleep?: (ms: number) => Promise<void>;
 };
 const BASE = "https://api.netlify.com/api/v1";
 const bare = (h: string) => h.toLowerCase().replace(/^www\./, "");
@@ -24,6 +26,28 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     callJson(o.http, { method: "GET", url: `${BASE}${p}`, headers });
   const post = (p: string) =>
     call(o.http, { method: "POST", url: `${BASE}${p}`, headers });
+  const published = async () => str(obj((await get(`/sites/${site}`))
+    ["published_deploy"])["id"]);
+  const releases: Releases = {
+    current: published,
+    marked: async (id, mark) =>
+      str((await get(`/deploys/${id}`))["title"]) === mark,
+    async cancelOurs(made, mark) {
+      // this one answers with a list, not an object
+      const all = arr(json(await call(o.http, { method: "GET", headers,
+        url: `${BASE}/sites/${site}/deploys` }))).map(obj);
+      for (const d of all) {
+        const ours = str(d["id"]) === made
+          || (mark !== undefined && str(d["title"]) === mark);
+        if (ours && str(d["state"]) !== "ready") {
+          await post(`/deploys/${str(d["id"])}/cancel`);
+        }
+      }
+    },
+    promote: async (to) => {
+      await post(`/sites/${site}/deploys/${to}/restore`);
+    },
+  };
   return {
     type: "netlify",
     async probe(): Promise<Probe> {
@@ -38,21 +62,21 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
     },
     async backup(): Promise<Backup> {
       // the published deploy: the newest one may be a draft of staging
-      const ref = str(obj((await get(`/sites/${site}`))
-        ["published_deploy"])["id"]);
+      const ref = await published();
       return { files: [], liveRef: ref, limits: ["Netlify keeps every "
         + "deploy; the restore point is the deploy now live"],
       notes: [ref ? `deploy ${ref} is the restore point`
         : "no earlier deploy: this is a first launch"] };
     },
-    async deploy(files, target, created) {
+    async deploy(files, target, created, mark) {
       const barred = files.find((f) => BARRED.test(f.path));
       if (barred) throw new HostError("refused-by-host",
         `Netlify takes no file name with # or ?: ${barred.path}`);
       const sums = new Map(files.map((f) => [f.path, createHash("sha1")
         .update(f.bytes).digest("hex")]));
       const d = await callJson(o.http, { method: "POST", headers,
-        url: `${BASE}/sites/${site}/deploys`,
+        url: `${BASE}/sites/${site}/deploys${mark
+          ? `?title=${encodeURIComponent(mark)}` : ""}`,
         body: JSON.stringify({ draft: target === "staging",
           files: Object.fromEntries([...sums].map(([p, h]) =>
             [`/${p}`, h])) }) });
@@ -71,18 +95,6 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
       return { id, target, created: files.map((f) => f.path),
         url: str(d["deploy_ssl_url"]) || str(d["ssl_url"]) };
     },
-    async rollback(r) {
-      const id = r.deployed.id;
-      const to = r.backup.liveRef;
-      // one still waiting to build must not go live after the restore
-      try {
-        if (id && str((await get(`/deploys/${id}`))["state"]) !== "ready") {
-          await post(`/deploys/${id}/cancel`);
-        }
-      } catch (e) { if (to) throw e; }
-      if (!to) throw new HostError("no-earlier-version",
-        "a first launch has no earlier deploy");
-      await post(`/sites/${site}/deploys/${to}/restore`);
-    },
+    rollback: (r) => restoreRelease(releases, r, o.sleep),
   };
 }

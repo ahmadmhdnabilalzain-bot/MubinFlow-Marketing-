@@ -10,10 +10,7 @@ const ok = (r: unknown) => expect(r, JSON.stringify(r))
   .toMatchObject({ ok: true });
 
 describe("vercel", () => {
-  const project = (live?: string) => on("GET", "/v9/projects/demo-bakery",
-    reply(200, { id: "prj", targets: live
-      ? { production: { id: live } } : {} }));
-  const sends = [on("GET", "/v2/user", reply(200, {})),
+    const sends = [on("GET", "/v2/user", reply(200, {})),
     on("POST", "/v2/files", reply(200, {})),
     on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
     on("GET", "/v7/deployments", reply(200, { deployments: [] })),
@@ -27,6 +24,7 @@ describe("vercel", () => {
       const { http, seen } = scripted((r) => {
         if (r.method === "POST" && r.url.includes("/v13/")
           && String(r.body).includes("production")) live = "dpl_new";
+        if (r.url.includes("/promote/dpl_old")) live = "dpl_old";
         return r.url.includes("/v9/projects/") ? reply(200, { id: "prj",
           targets: { production: { id: live } } }) : undefined;
       }, ...sends);
@@ -44,11 +42,16 @@ describe("vercel", () => {
       expect(JSON.parse(String(posts[0]?.body))["target"]).toBeUndefined();
       expect(JSON.parse(String(posts[1]?.body))["target"])
         .toBe("production");
-      expect(seen.at(-1)?.url).toContain("/promote/dpl_old");
+      expect(seen.some((x) => x.url.includes("/promote/dpl_old")))
+        .toBe(true);
     });
   it("refuses a rollback on a first launch, naming the baseline",
     async () => {
-      const { http } = scripted(...sends, project());
+      // nothing was live; then ours is
+      let asked = 0;
+      const { http } = scripted((r) => r.url.includes("/v9/projects/")
+        ? reply(200, { id: "prj", targets: asked++
+          ? { production: { id: "x" } } : {} }) : undefined, ...sends);
       const r = await withHost(opts(http), hostRef("vercel"), async (a) => {
         const b = await a.backup();
         await a.rollback({ deployed: { id: "x", url: "", target: "live",
@@ -62,27 +65,36 @@ describe("vercel", () => {
 
 describe("netlify", () => {
   it("uploads only the files it is asked for, as a draft first", async () => {
+    let published = "d_old";
     const { http, seen } = scripted(
-      on("GET", "/deploys/d_new", reply(200, { state: "ready" })),
-      on("GET", "/sites/site-demo",
-        reply(200, { published_deploy: { id: "d_old" } })),
-      on("POST", "/restore", reply(200, {})),
-      on("POST", "/sites/site-demo/deploys", (r) => reply(200, {
-        id: "d_new", deploy_ssl_url: "https://d--demo.example",
-        required: [Object.values(JSON.parse(String(r.body))["files"])[0]],
-      })),
+      on("GET", "/sites/site-demo/deploys", reply(200, [])),
+      on("GET", "/sites/site-demo", () =>
+        reply(200, { published_deploy: { id: published } })),
+      on("POST", "/restore", () => {
+        published = "d_old";
+        return reply(200, {});
+      }),
+      on("POST", "/sites/site-demo/deploys", (r) => {
+        const b = JSON.parse(String(r.body));
+        if (!b["draft"]) published = "d_new";
+        return reply(200, { id: "d_new",
+          deploy_ssl_url: "https://d--demo.example",
+          required: [Object.values(b["files"])[0]] });
+      }),
       on("PUT", "/deploys/d_new/files/", reply(200, {})));
     const r = await withHost(opts(http), hostRef("netlify"), async (a) => {
       const b = await a.backup();
       const d = await a.deploy([file("index.html", "hi")], "staging");
-      await a.rollback({ deployed: d, backup: b });
+      const l = await a.deploy([file("index.html", "hi")], "live");
+      await a.rollback({ deployed: l, backup: b });
       return { d, b };
     });
     ok(r);
     const create = seen.find((x) => x.method === "POST");
     expect(JSON.parse(String(create?.body))["draft"]).toBe(true);
     expect(seen.some((x) => x.method === "PUT")).toBe(true);
-    expect(seen.at(-1)?.url).toContain("/deploys/d_old/restore");
+    expect(seen.some((x) => x.url.includes("/deploys/d_old/restore")))
+      .toBe(true);
   });
 });
 

@@ -1,10 +1,10 @@
 // A host we reach as files: SFTP and cPanel share this. The backup is
-// every file read. A deploy notes, before each write, what was there;
-// a rollback puts that back and removes only what was not there.
+// every file read. The way back on a live site follows ./sent.ts.
 import type {
   Backup, Deployed, HostAdapter, Made, Probe, Restore, SiteFile, Target,
 } from "./adapter";
 import { HostError, PartialDeploy } from "./adapter";
+import { restoreSent } from "./sent";
 import type { HostType } from "./hosts";
 
 export type FileOps = {
@@ -41,15 +41,17 @@ async function walk(ops: FileOps, dir: string, out: string[], cap: number,
   }
 }
 
-/** A file that was never written is already gone, but only a host
- * that still answers can say so. */
+/** The host answered that it will not give it; a fault on the way or
+ * at the host is no answer, and is never taken for an absent file. */
+const saidNo = (e: unknown) => !(e instanceof HostError)
+  || e.code === "refused-by-host" || e.code === "not-found";
+
+/** A file that is already gone is taken away; only the host's own
+ * listing can say that it is. */
 async function removeIfThere(ops: FileOps, root: string, path: string):
 Promise<void> {
   try { await ops.remove(path); } catch (e) {
-    try { await ops.read(path); } catch {
-      await ops.list(root);
-      return;
-    }
+    if (!await there(ops, root, path, new Map())) return;
     throw e;
   }
 }
@@ -70,7 +72,10 @@ async function there(ops: FileOps, root: string, path: string,
         n.toLowerCase() === want.toLowerCase());
       if (!alike) return false;
       // a server that ignores capitals opens it under our spelling too
-      try { await ops.read(path); return true; } catch { return false; }
+      try { await ops.read(path); return true; } catch (e) {
+        if (saidNo(e)) return false;
+        throw e;
+      }
     }
     dir = join(dir, part);
   }
@@ -105,12 +110,21 @@ async function copyOf(o: FileHostOptions, paths: string[]):
       + "other such files cannot be copied by this route"] : [] };
 }
 
-/** The writes a kept copy stands for, for a restore after a stop. */
-const madeFrom = (root: string, b: Backup): Made[] => [
-  ...b.files.map((f) => ({ path: f.path, id: join(root, f.path),
-    was: { bytes: f.bytes } })),
-  ...(b.absent ?? []).map((p) => ({ path: p, id: join(root, p),
-    was: null }))];
+/** The live folder as the rule of the way back sees it. */
+function liveOf(o: FileHostOptions) {
+  let seen = new Map<string, string[]>();
+  const at = (p: string) => join(o.root, p);
+  return {
+    async read(p: string) {
+      seen = new Map();
+      return await there(o.ops, o.root, at(p), seen)
+        ? o.ops.read(at(p)) : null;
+    },
+    stamp: (p: string) => o.ops.stamp?.(at(p)),
+    write: (p: string, bytes: Uint8Array) => o.ops.write(at(p), bytes),
+    remove: (p: string) => removeIfThere(o.ops, o.root, at(p)),
+  };
+}
 
 export function fileHost(o: FileHostOptions): HostAdapter {
   const cap = o.maxFiles ?? 5000;
@@ -187,8 +201,11 @@ export function fileHost(o: FileHostOptions): HostAdapter {
       return made();
     },
     async rollback(r: Restore): Promise<void> {
-      // what was there goes back; only what we made is removed
-      const made = r.deployed.made ?? madeFrom(o.root, r.backup);
+      if (r.backup.sent) return restoreSent(r.backup, liveOf(o));
+      // the rehearsal, in our own staging folder: what it noted goes back
+      const made = r.deployed.made;
+      if (!made) throw new HostError("not-restored", "there is no record "
+        + "of what was sent, so nothing was written over");
       for (const m of [...made].reverse()) {
         if (m.was === null) await removeIfThere(o.ops, o.root, m.id);
         else if (m.was !== "kept") await o.ops.write(m.id, m.was.bytes);

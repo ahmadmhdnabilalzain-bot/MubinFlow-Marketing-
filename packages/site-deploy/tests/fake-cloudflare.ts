@@ -160,7 +160,8 @@ export function fakeCloudflare() {
       if (r.method === "PATCH") for (const [k, v] of Object.entries<any>(
         JSON.parse(r.body as string).deployment_configs.production
           .services)) p.services[k] = v.service;
-      return good({ subdomain: `${name}.pages.dev` });
+      return good({ subdomain: `${name}.pages.dev`,
+        canonical_deployment: p.live ? { id: p.live } : null });
     }
     if (tail === "upload-token") return good({ jwt: "upload-jwt" });
     if (tail === "domains") {

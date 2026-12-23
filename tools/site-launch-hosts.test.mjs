@@ -8,7 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { register } from 'tsx/esm/api';
 import { launchPrint } from './lib/launch-print.mjs';
-import { siteLaunchStep } from './lib/site-launch-step.mjs';
+import { askRollback, siteLaunchStep } from './lib/site-launch-step.mjs';
 
 register();
 const load = (p) => import(new URL(`../packages/site-deploy/${p}`,
@@ -105,11 +105,26 @@ test('cPanel: stuck, confirmed, live, and back', async () => {
   // the copy is sealed, and none of it lies beside the order
   assert.equal(rows.size >= 1, true);
   assert.equal(fs.existsSync(path.join(dir, 'host-backups')), false);
+  askRollback(file);
   const back = await siteLaunchStep({ file, step: 'site-rollback',
     jobNumber: 'J-1', deps });
-  assert.equal(back.ok, true, back.message);
+  // logo.png was theirs and we hold no copy: never said to be put back
+  assert.equal(back.ok, false);
+  assert.match(back.message, /logo\.png/);
   assert.equal(String(cp.disk.get(`${ROOT}/index.html`)), '<html>OLD');
-  assert.equal(read().siteLaunch.live, undefined, 'gone from the order');
+  assert.equal(read().siteLaunch.restore.pending, true, 'record kept');
+  assert.ok(read().siteLaunch.rollbackAsked, 'still asked for');
+  // the team closes it: nothing more is written and it is not put up
+  const asked = read();
+  fs.writeFileSync(file, JSON.stringify({ ...asked, siteLaunch: {
+    ...asked.siteLaunch, closeRestore: 1 } }));
+  const writes = cp.state.writes;
+  const closed = await siteLaunchStep({ file, step: 'site-rollback',
+    jobNumber: 'J-1', deps });
+  assert.equal(closed.ok, true, closed.message);
+  assert.equal(cp.state.writes, writes);
+  assert.equal(read().siteLaunch.restore, undefined);
+  assert.equal(read().siteLaunch.rolledBack, at.stamp);
   // a publish stopped part way is put back before anything else is asked,
   // even once the approval no longer covers the build
   const o = read();

@@ -183,20 +183,18 @@ describe("Vercel", () => {
       return res;
     }) }).catch(() => undefined);
     expect(i.state.restore?.deployId).toBe("dpl1");
-    // one more the stopped run never heard of
-    host.state.queued.add("dpl9");
-    host.state.made.set("dpl9", 500);
+    // one more of ours the stopped run never heard of, and theirs
+    host.state.queued.add("dpl9").add("theirs");
+    host.state.made.set("dpl9", 500).set("theirs", 501);
+    host.state.metas.set("dpl9", { mfMark: i.state.restore!.key });
     host.state.building = false;
     await rollbackElsewhere(i);
     expect(host.state.cancelled.sort()).toEqual(["dpl1", "dpl9"]);
   });
   it("holds a first launch that failed", async () => {
-    const i = input(vcRef, async (r) => {
-      const res = await host.http(r);
-      return r.url.includes("/v9/projects/p?") ? { ...res,
-        body: new TextEncoder().encode('{"id":"prj_1"}') } : res;
-    });
     const host = fakePlatform("vercel", "demo.example");
+    const i = input(vcRef, host.http);
+    host.state.live = "";
     host.state.stale = true;
     host.deploys.get("old")!.clear();
     expect(await goLiveElsewhere(i)).toMatchObject({ ok: false,

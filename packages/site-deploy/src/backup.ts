@@ -33,18 +33,28 @@ export function hashFiles(b: Backup): string {
   return h.digest("hex");
 }
 
+/** What the host held, as far as two copies can be told apart. */
+const stateOf = (b: Backup) => JSON.stringify([hashFiles(b), b.liveRef,
+  b.uncopied, b.absent, b.stamps]);
+
 /** Takes the backup, stores it, and rehearses the restore on staging. */
 export async function backUp(
   o: DeployOptions, h: HostRef, store: BackupStore, clock: Clock,
   paths?: string[],
+  /** A copy already stored and rehearsed: kept while nothing changed. */
+  known?: Backup,
 ): Promise<Answer<{ record: BackupRecord; backup: Backup }>> {
   return withHost(o, h, async (a) => {
     const takenAt = new Date(clock.now()).toISOString();
     const backup = await a.backup(paths);
-    await store.put(h.client, takenAt, backup);
+    const same = known !== undefined && stateOf(known) === stateOf(backup);
+    if (!same) await store.put(h.client, takenAt, backup);
     const base = { takenAt, hash: hashFiles(backup),
       fileCount: backup.files.length, limits: backup.limits,
       ...(backup.liveRef ? { liveRef: backup.liveRef } : {}) };
+    if (same) return { backup: known, record: { ...base,
+      rehearsal: { state: backup.files.length ? "done" as const
+        : "platform-rollback" as const, ms: 0 } } };
     if (!backup.files.length) {
       return { backup, record: { ...base,
         rehearsal: { state: "platform-rollback" as const } } };

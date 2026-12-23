@@ -21,6 +21,12 @@ export type Backup = {
   uncopied?: string[];
   /** Paths this deploy will send that were not on the host. */
   absent?: string[];
+  /** A hash of every file the publish sends, by path: the way back
+   * writes over nothing else. */
+  sent?: Record<string, string>;
+  /** Carried by each release this publish makes, where the host keeps
+   * releases, so that one whose id we never heard is still ours. */
+  mark?: string;
   /** Size and date at the host of each uncopied file, where it says. */
   stamps?: Record<string, string>;
   /** The version or deployment live at the time. */
@@ -54,7 +60,7 @@ export interface HostAdapter {
   servesDomain?(domain: string): Promise<boolean>;
   /** `created`: told the host's id as soon as there is one. */
   deploy(files: SiteFile[], target: Target,
-    created?: (id: string) => void): Promise<Deployed>;
+    created?: (id: string) => void, mark?: string): Promise<Deployed>;
   rollback(r: Restore): Promise<void>;
 }
 
@@ -65,7 +71,9 @@ export type HostCode =
 
 /** Says what failed in words that carry no secret. */
 export class HostError extends Error {
-  constructor(readonly code: HostCode, message: string) { super(message); }
+  constructor(readonly code: HostCode, message: string,
+    /** The files or releases it is about. */
+    readonly files?: string[]) { super(message); }
 }
 
 /** A deploy that stopped after writing: what it wrote, to put back. */

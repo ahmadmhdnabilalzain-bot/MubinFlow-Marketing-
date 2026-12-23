@@ -25,6 +25,8 @@ export type DeployOptions = {
   sftp?: SftpFactory;
   /** Login for the staging copy; not host access. */
   review: { user: string; pass: string };
+  /** How a release is waited for; a timer when not given. */
+  sleep?: (ms: number) => Promise<void>;
 };
 
 export type HostRef = {
@@ -52,7 +54,8 @@ export function scrub(msg: string, secret: string): string {
 }
 
 function build(o: DeployOptions, h: HostRef, secret: string): HostAdapter {
-  const base = { facts: h.facts, secret, http: o.http };
+  const base = { facts: h.facts, secret, http: o.http,
+    ...(o.sleep ? { sleep: o.sleep } : {}) };
   switch (h.type) {
     case "cpanel": return cpanelAdapter({ ...base, review: o.review });
     case "wordpress": return wordpressAdapter(base);
@@ -83,8 +86,9 @@ export async function withHost<T extends object>(
     return { ok: true, ...(await fn(build(o, h, secret))) };
   } catch (e) {
     if (e instanceof HostError) {
-      return refuse(e.code, `${WHY[e.code]}. ${scrub(e.message, secret)}`,
-        NEXT[e.code]);
+      return { ...refuse(e.code, `${WHY[e.code]}. ${
+        scrub(e.message, secret)}`, NEXT[e.code]),
+      ...(e.files ? { files: e.files.map((f) => scrub(f, secret)) } : {}) };
     }
     const m = e instanceof Error ? e.message : "unknown fault";
     return refuse("host-error", scrub(m, secret), "retry");

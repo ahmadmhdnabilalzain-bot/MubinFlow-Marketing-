@@ -14,7 +14,7 @@ export const VERCEL: Call[] = [
   ["POST", at("/v2/files"), team],
   ["POST", at("/v13/deployments"), [...team, "forceNew",
     "skipAutoDetectionConfirmation"], ["name", "project", "target",
-    "files", "projectSettings"]],
+    "files", "projectSettings", "meta"]],
   ["GET", at("/v13/deployments/*"), [...team, "withGitRepoInfo"]],
   ["GET", at("/v7/deployments"), [...team, "projectId", "target",
     "state", "since", "limit"]],
@@ -23,7 +23,8 @@ export const VERCEL: Call[] = [
 
 export const NETLIFY: Call[] = [
   ["GET", at("/api/v1/sites/*"), []],
-  ["POST", at("/api/v1/sites/*/deploys"), [], ["files", "draft"]],
+  ["POST", at("/api/v1/sites/*/deploys"), ["title"], ["files", "draft"]],
+  ["GET", at("/api/v1/sites/*/deploys"), []],
   ["PUT", /^\/api\/v1\/deploys\/[^/]+\/files\/.+$/, ["size"]],
   ["GET", at("/api/v1/deploys/*"), []],
   ["POST", at("/api/v1/deploys/*/cancel"), []],
