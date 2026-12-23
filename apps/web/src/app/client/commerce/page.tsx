@@ -34,7 +34,8 @@ export default async function Commerce({ searchParams }: {
     {q.r === "saved" && <p role="status">{say("saved")}</p>}
     {q.e && <p role="alert">{say("actionFailed")}</p>}
     {q.field && <p role="alert">
-      {say("notSaved", { field: q.field.slice(0, 60) })}</p>}
+      {say("notSaved", {
+        field: /^[\w.]{1,80}$/.test(q.field) ? q.field : "" })}</p>}
     {settings && <p className="app-t-small">{say("links")}:{" "}
       {settings.booking && <a className="underline" href={link("book")}>
         {link("book")}</a>}{" "}

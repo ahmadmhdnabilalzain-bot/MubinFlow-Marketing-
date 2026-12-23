@@ -96,5 +96,5 @@ export function shopPage(c: Ctx, s: Saved, a: { action: string;
     + input(c, "address", "site-shop.address")
     + `${pay}<button>${t(c, "order")}</button>`)
     + `<h2>${t(c, "site-shop.refund")}</h2><p>${
-      esc(shop.refund[c.lang])}</p>`);
+      esc(shop.returns[c.lang])}</p>`);
 }

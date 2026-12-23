@@ -37,7 +37,7 @@ function shop(f: FormData, account?: string): CommerceSettings["shop"] {
     .map((e) => [e, fils(text(f, `fee-${e}`))]));
   return { seller: text(f, "seller"), products, delivery,
     ...(account ? { account } : {}),
-    refund: { en: text(f, "refundEn"), ar: text(f, "refundAr"),
+    returns: { en: text(f, "refundEn"), ar: text(f, "refundAr"),
       windowDays: Number(text(f, "refundDays")) } };
 }
 

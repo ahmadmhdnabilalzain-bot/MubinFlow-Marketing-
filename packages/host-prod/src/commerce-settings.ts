@@ -33,7 +33,8 @@ export const CommerceSettings = z.strictObject({
       priceFils: Fils, stock: z.number().int().min(0).max(1_000_000),
     })).min(1).max(100),
     delivery: z.partialRecord(z.enum(EMIRATES), Fils),
-    refund: z.strictObject({ en: Words, ar: Words,
+    /** The client's own rule for their buyers. */
+    returns: z.strictObject({ en: Words, ar: Words,
       windowDays: z.number().int().min(0).max(365) }),
     /** The client's own payment account; without it, on delivery. */
     account: Words.optional(),
@@ -79,10 +80,10 @@ export function policyOf(s: Saved): Policy {
     const price = clientPrice(fils, "client", day);
     if (price.ok) delivery[e as keyof Policy["delivery"]] = price.value;
   }
-  return { delivery,
+  const rule: Policy["refund"] = { excluded: [], statedBy: "client",
+    text: { en: shop.returns.en, ar: shop.returns.ar },
+    windowDays: shop.returns.windowDays };
+  return { delivery, refund: rule,
     merchant: { accountRef: shop.account ?? "", ownedBy: "client",
-      legalName: shop.seller },
-    refund: { text: { en: shop.refund.en, ar: shop.refund.ar },
-      windowDays: shop.refund.windowDays, excluded: [],
-      statedBy: "client" } };
+      legalName: shop.seller } };
 }

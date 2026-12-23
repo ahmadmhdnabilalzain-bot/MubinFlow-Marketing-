@@ -71,10 +71,10 @@ function Shop({ v, say, locale }: { say: Say; locale: Locale;
         label={clientLine(`site-shop.${e}`)[locale]} type="number"
         value={aedOf(v?.delivery[e])} />)}
     </fieldset>
-    <Field name="refundEn" label={say("refundEn")} value={v?.refund.en} />
-    <Field name="refundAr" label={say("refundAr")} value={v?.refund.ar} />
+    <Field name="refundEn" label={say("refundEn")} value={v?.returns.en} />
+    <Field name="refundAr" label={say("refundAr")} value={v?.returns.ar} />
     <Field name="refundDays" label={say("refundDays")} type="number"
-      value={v?.refund.windowDays} />
+      value={v?.returns.windowDays} />
   </Card>;
 }
 

@@ -7,11 +7,9 @@ import {
 import type { Saved } from "./commerce-settings";
 
 const DAY = 86_400_000;
-const MOST = 60;
 
-const freeOf = async (h: ProdHost, client: string, s: Saved) =>
-  (await bookingOf(h, client, s).slots(h.time.ms(), h.time.ms() + 14 * DAY))
-    .slice(0, MOST);
+const freeOf = (h: ProdHost, client: string, s: Saved) =>
+  bookingOf(h, client, s).slots(h.time.ms(), h.time.ms() + 14 * DAY);
 
 const refusedKey = (code: string) =>
   code === "clash" || code === "outside-hours" || code === "too-soon"

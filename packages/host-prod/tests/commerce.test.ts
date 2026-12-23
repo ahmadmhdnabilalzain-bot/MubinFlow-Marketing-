@@ -19,7 +19,7 @@ const settings = (account?: string) => ({
     closed: [], durationMin: 60, bufferMin: 0 },
   shop: { seller: "Demo Bakery", products: [{ id: "cake",
     name: { en: "Cake", ar: "كعكة" }, priceFils: 5000, stock: 2 }],
-  delivery: { dubai: 1500 }, refund: { en: "7 days.", ar: "٧ أيام.",
+  delivery: { dubai: 1500 }, returns: { en: "7 days.", ar: "٧ أيام.",
     windowDays: 7 }, ...(account ? { account } : {}) },
 });
 

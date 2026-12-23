@@ -37,7 +37,7 @@ const settings = (account?: string, stock = 1) => ({
     closed: [], durationMin: 30, bufferMin: 0 },
   shop: { seller: "Demo Bakery", products: [{ id: "cake",
     name: { en: "Cake", ar: ar("shopTitle") }, priceFils: 5000, stock }],
-  delivery: { dubai: 1500 }, refund: { en: "7 days.", ar: ar("payDelivery"),
+  delivery: { dubai: 1500 }, returns: { en: "7 days.", ar: ar("payDelivery"),
     windowDays: 7 }, ...(account ? { account } : {}) },
 });
 
