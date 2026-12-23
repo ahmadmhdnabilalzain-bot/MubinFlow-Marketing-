@@ -1,150 +1,204 @@
 # Anduril
 
 - Link: https://www.anduril.com/
-- Kind: company and product site of a defence technology maker
-- Source: the owner's reference list (rule 5af)
-- Seen: 2026-12-23, live on a rented RTX 6000 Ada, desktop 2560 x 1440
-  recorded at 60 frames a second
-- Store: kept anduril (desktop-walk.mp4, desktop-lattice.mp4,
-  rec-*-study-h2-001, -008, -016-desktop.mp4)
-- Status: DRAFT, not ready for the second look. Written from
-coarse overview sheets (one picture every 1.5 to 3 s) and live stills,
-NOT from ten-a-second sheets. No timing here is measured; times are
-approximate. Do not set `studied` from this file.
+- Kind: company site of a defence technology maker
+- Seen: 2026-12-23, desktop 2560 x 1440, 60 frames a second
+- Store: kept anduril (desktop-walk.mp4, desktop-lattice.mp4 and three
+  study-h2 desktop recordings)
+- Silent: the main walk has no sound at all (213 s).
 
 ## 1. Page list
 
-About 90 pages plus news articles in the sitemap: home, domain pages
-(sea, land, air, space, subterranean), product pages (Fury and others),
-Lattice pages, Arsenal pages, mission, newsroom, article, careers, open
-roles, leadership, legal, 404. /lattice redirects to home. Opened:
-home, /fury, /lattice/command-and-control, /arsenal/arsenal-2,
-/mission, /news, one article, /careers, /open-roles. Not opened:
-leadership, legal, not-found, domain pages.
+About 90 pages: home; domain pages (Sea, Land, Air, Space, and a
+Subterranean one seen in the header of later visits); Lattice (Command &
+Control, Mission Autonomy, Mesh, SDK, Partner Program); Arsenal and
+Arsenal-2; products (Fury, Barracuda, Roadrunner, Menace, Dive-XL,
+Steelfin); mission; newsroom and articles; careers, early and veteran
+careers, open roles; leadership; gear store; legal; not-found page.
+/lattice sends the visitor home.
 
 ## 2. Arrival
 
-No gate or start button seen. Home opens on full-width film with the
-header above it; a large four-line statement sits over the film at some
-loads. Loader and seconds to act: not measured.
+Black. A thin lime line grows left to right along the top, then header
+and hero film fade in together and the headline types itself from random
+capitals into place, finished about 1.3 s after the black. A small year
+counter runs 2016 to 2021 and becomes "-> FUTURE". A grey cookie box
+(Accept, Reject) fades in bottom right and stays until answered. The
+same black, lime line and typed headline return on a reload.
 
 ## 3. Shot list
 
-Home, top to bottom: film hero (undersea, hangar, drone close-ups,
-cuts by itself); an Arsenal-2 factory band; a grid of product tiles
-(Steelfin, Barracuda, Lattice, Roadrunner, Fury, Menace, Dive-XL); two
-grey rows (ArsenalOS, Arsenal-1); News and Insights on off-white; two
-poster halves (olive and grey); black footer. Scroll is an ordinary
-page scroll; no pinned camera seen.
-Fury page: huge name, one-line class, short paragraph, film; near the
-end a two-word line in giant capitals, then the footer.
+Home hero: a film in a box with a black margin of about 12 px, hard
+cuts every 1.6 to 2.2 s: orange soldier silhouettes, surface of water
+from below, a jet intake, a tail marked "AF 1001", a drone by a door,
+aircraft over clouds, rocket-motor flame, a camera pod, a ruggedised box
+in grass, a drone over desert. Over it, four centred lines in capitals,
+"Anduril Industries / Transforming Defense / Capabilities with /
+Advanced Technologies", a small "Autonomy for every mission", the
+triangle logo and "Est. 2017". About 3 s in, the letters scramble and
+leave; the loop repeats around 2:28.
+
+Scroll: a wide Arsenal-2 film tile (yard, factory floor, hull on a
+barge at sunset); a row of Steelfin, Barracuda, Lattice; Roadrunner and
+Fury; Menace and Dive-XL, all looping films with the name bottom left
+and about 12 px black gaps; grey rows for ArsenalOS and Arsenal-1;
+off-white "News & Insights"; two posters in olive and grey with
+part 01 and part 02 cards; a black footer.
+
+Product page (Fury): huge white name on black, a short spec line, a
+hangar film behind sliding doors; then "Take Control", a dark 3D
+aircraft with small ringed points and a button "Launch interactive
+view"; "Fury Build Qualities" with four tabs and a white card (number,
+text, film); "Fight Unfair" in very large capitals; footer.
+
+Arsenal-2: name, factory renders, stations seen from above numbered
+01 to 12, a large rolled hull section, "Shipyard to Superfactory", then
+figures in rows (3.7 billion invested, 2 million square feet, 3100 jobs,
+2 billion a year) and a "Partner With Us" button.
+
+Command & Control: pale grey page with a faint field of dots that rises
+like terrain behind the title; "Kill Chain" as three black panels
+(01 Understand, 02 Decide, 03 Act), each with a moving dot picture
+(rough sea, flat bands, ringed disc); very large "Accelerate complex
+kill chains"; "Features" as four black cards with grids of small arrows
+in white and lime that turn.
+
+Mission: off-white, one heading, a close photograph of an airframe with
+a "Jet inlet" warning, a test rig, then "Autonomy for every mission".
+
+Newsroom: off-white, lead story with picture, "All Articles" with a
+black search bar and All / News filter, rows of title and thumbnail.
+
+Careers: black, "Find Your Future at Anduril", a film of work places,
+"How We Work" with tabs on a grey card, "We are built different",
+benefits by country as an accordion whose open row turns black.
+Open roles: a giant count (2649), filters for department, location and
+type, rows by team, a lime "Top" square.
 
 ## 4. Models and scenes
 
-Command & Control page: a rolling terrain drawn as a field of small
-dots behind the headline, on a pale ground (looks real-time; not yet
-proved, and its reaction to the pointer is not yet read). Product and
-factory imagery elsewhere reads as film and rendered stills. No
-turnable model seen.
+Films carry most of the site. Real-time pieces seen: the Fury aircraft
+block on its product page (black airframe, ringed points) and the dot
+terrain and dot panels on Command & Control. No map was seen.
 
 ## 5. Materials, light, effects
 
-Dark film with soft, low-key light and shallow focus (rain, haze).
-Opening a header item blurs the whole page behind the black panel.
+Filmed footage is graded cold and dim, with warm flame and sunset as
+the exceptions. The menu panel blurs the film behind it. No bloom,
+particles or grain over the page itself.
 
 ## 6. Colour and theme
 
-Black (header, grid, footer), off-white (mission, news), pale
-grey-green (Lattice), olive (poster half, lower Lattice), mid grey.
-Lime-yellow marks a few arrows in the feature cards. Values not yet
-read from pixels.
+Black #000000 and white #fcfcfc on home and product pages; pale grey
+#d2d2d2 on the Lattice page; off-white about #f0eee8 on mission and
+news; lime green for the loader line, "Top" square and lit arrows.
+Film inside the page brings the only other colour.
 
 ## 7. Type
 
-One grotesque sans throughout; very large tight headlines (Fury,
-Command & Control, capital statements), small capital labels. Sizes not
-measured.
+One grotesque sans throughout. Product names very large and tight;
+capitals for the home and slogan headlines; small labels in spaced
+capitals. Face name and sizes to be read from the page on the return
+visit.
 
 ## 8. Layout
 
-Wide edge margins, tiles with thin black gaps, columns: label left,
-text right.
+A fixed thin header; wide edges kept to about 12 px for media; tile
+grid of 2 and 3 across; text in a left label column and a right text
+column.
 
 ## 9. Menu and moving about
 
-Header: logo, Sea, Land, Air, Space, Lattice, Arsenal, Search,
-Company +. Subterranean also shows on some loads. Hover on an item
-drops a full-width black panel (description left, links with + right)
-and blurs the page. Company panel: mission, newsroom, leadership, gear
-store, careers links, contact address, social. Search opens a full-width
-field (nothing typed). Footer: three link columns and legal links.
+Header: Subterranean (on later visits), Sea, Land, Air, Space, Lattice,
+Arsenal; Search; Company +. Hovering a word drops a full-width black
+panel with a one-paragraph description and a list of sub-pages; the
+film behind goes blurred and dim. Company: mission, newsroom,
+leadership, gear store; careers, early, veteran, open roles; Armory,
+BlueChip; contact e-mail and social links. Search opens a full-width
+field "Search Anduril". Long plain scroll, no snapping.
 
 ## 10. Page changes
 
-Tile click goes to the product page; the change itself is not yet
-looked at frame by frame.
+A black frame between pages, then the new page appears at its top (the
+newsroom came up this way). The same lime line runs on a reload.
 
 ## 11. Buttons, links, cursor
 
-Product tile at rest: name only. Hover: a second line and a small
-diagonal arrow appear. Header item hover: text dims. Read More: an
-underlined label with a diagonal arrow. System arrow and hand cursor.
+| Control | Rest | Hover | Pressed or done |
+|---|---|---|---|
+| Header word | small white | black panel | not tried |
+| Product tile | name | second line, arrow | opens page |
+| Job row | white | turns black | not pressed |
+| Benefit row | white, plus | turns black | opens |
+| Read More | underline, arrow | not tried | opens story |
+| Launch interactive view | white box | not tried | not tried |
+
+The cursor stays the system arrow and hand.
 
 ## 12. Play
 
-Feature cards of small arrows on the Command & Control page seem to
-animate. Nothing dragged or turned seen.
+The Fury 3D block invites "Explore features. Activate layers." It has
+not been tried. Tabs on build qualities and on careers switch cards.
 
 ## 13. Pictures and film
 
-Product photography and film made for the maker: aircraft in a
-hangar with a round tunnel behind, a rocket craft against dusk sky,
-hills, underwater blue, factory interiors; poster art in one band.
+Full-width films, in-tile loops, factory renders, one close
+photograph per mission section, two illustrated posters.
 
 ## 14. Sound
 
-The recordings carry an audio track; it has not been examined. No
-sound switch seen.
+Not on this site: the main walk is silent from start to end.
 
 ## 15. Words
 
-Short declarative product lines (a two-word slogan per product),
-then plain factual paragraphs.
+Short and hard: "Autonomy for every mission", "Take Control", "Fight
+Unfair", "Shipyard to Superfactory", "We are built different",
+"Accelerate complex kill chains". Under them, plain dense sentences.
 
 ## 16. How it sells
 
-Contact is an e-mail address in the Company panel and footer; Partner
-With Us on Arsenal-2; careers and open roles. No price, no form seen.
+To government buyers: capability first, scale in figures, then partner
+and careers. To recruits: a count of open roles and a culture page. No
+prices, no product checkout; a contact e-mail and a partner button.
 
 ## 17. Phone
 
-Could not be seen yet: no phone or tablet recording was made.
+Not yet filmed; to be done on the return visit, with a tablet look.
 
 ## 18. Speed
 
-Not yet studied (draft).
+Loader about 1.3 s on a warm load. Frames a second and the card: to be
+read on the return visit.
 
 ## 19. The owner's words
 
-Tactical 3D terrain: the dot terrain on Command & Control is the one
-candidate seen. Autonomous hardware models: seen only as film and
-pictures so far. HUD-style WebGL telemetry: not seen yet. Look at the
-other Lattice pages before concluding.
+"Tactical real-time 3D spatial terrain maps": partly. The Lattice page
+draws a dot terrain and dot panels; no tactical map was seen.
+"Autonomous hardware models": seen as the Fury 3D block; its
+interactive view not yet opened. "HUD-style WebGL telemetry": partly;
+numbered points on the model and dot panels, no live read-out.
 
 ## 20. Why it feels expensive
 
-Not yet studied (draft).
+1. Real footage of real hardware, cut fast and graded as one film.
+2. Black, one type face and very large names.
+3. Tiles that all move, on a strict grid with hairline gaps.
+4. A headline that assembles itself, once, and then keeps still.
+5. Each page keeps one idea and lots of empty space round it.
 
 ## 21. For our agents
 
-Not yet studied (draft).
+- Grade all footage to one cold key and let flame be the warm note.
+- Name the product huge, then show it moving; put specs after.
+- A typed or scrambled headline works once per load, never on scroll.
+- Menus as full-width sheets over a blurred page keep the place.
+- Show scale as four large figures in ruled rows.
 
-## Where this stands
+Unseen: the gear store and legal pages; search results; the not-found
+page, leadership, the other Lattice pages and phone are still on the
+list for the return visit.
 
-Sheets: 4 coarse overview sheets made, 3 opened (walk 2, lattice
-1 of 2). Ten-a-second sheets: 0 made, 0 opened. The study-h2 takes
-have been seen only as live stills.
-Open: phone and tablet; leadership, legal, 404, other Lattice pages;
-loader; hover close-ups; page change; sound; speed figures.
-Next step for all: cut every main walk at ten a second with
-tools/visit-shots.mjs, open every sheet, then film what is missing.
+## Second look
+
+Main walk: desktop 51 of 51 sheets. The other four recordings were read
+at one picture every two seconds. Phone: not yet filmed.
