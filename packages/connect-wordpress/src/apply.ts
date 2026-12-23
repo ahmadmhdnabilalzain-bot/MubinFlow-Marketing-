@@ -32,7 +32,9 @@ async function field(ctx: Ctx, client: string, setId: string,
 async function redirect(ctx: Ctx, client: string, setId: string,
   c: Change, begun: boolean): Ans<object> {
   const a = c.after as A;
-  if (!(await hasPlugin(ctx, client))) return marketingRefuse(
+  const p = await hasPlugin(ctx, client);
+  if (!p.ok) return p;
+  if (!p.has) return marketingRefuse(
     "no-plugin", "the site no longer lists the Redirection plugin");
   const f = await find(ctx, client, a.from);
   if (!f.ok) return f;
