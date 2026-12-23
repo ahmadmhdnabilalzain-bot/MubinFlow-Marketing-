@@ -42,6 +42,8 @@ export const MarketingConceptCardsBody = z.strictObject({
   kept: marketingTable(Kept, { min: 0 }),
   shown: z.array(MarketingStepId),
   spare: MarketingStepId.nullish(),
+  /** How often each part was asked afresh; internal. */
+  asked: z.record(z.string(), z.number().int().min(0)).optional(),
   at: z.iso.datetime(),
 });
 export type MarketingConceptCardsBody =
@@ -72,4 +74,4 @@ export const MARKETING_CONCEPT_CARDS_SECTIONS = {
 } as const;
 export const MARKETING_CONCEPT_CARDS_HEADER = ["mode", "rounds", "seats",
   "drafted", "gateDropped", "readerDropped", "costUsd", "sheetBytes",
-  "status", "reasons", "shown", "spare", "at"] as const;
+  "status", "reasons", "shown", "spare", "asked", "at"] as const;

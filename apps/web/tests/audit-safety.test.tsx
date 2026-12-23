@@ -39,12 +39,15 @@ vi.mock("@payroll/marketing-image-effects", () => ({
   marketingExportAt: () => ({ width: 1, height: 1 }),
   marketingJpeg: () => new Uint8Array([1]) }));
 
-const local = (to: string) => !to.startsWith("//");
+// inside: a path the browser resolves on the application's own host
+const local = (to: string) => to.startsWith("/")
+  && new URL(to, "http://app.test").host === "app.test";
 
 describe("where a form sends the client", () => {
   it("stays inside the application", async () => {
     const a = await import("../src/app/client/actions");
-    for (const to of ["/..//other.example", "http://x//other.example"]) {
+    for (const to of ["/..//other.example", "http://x//other.example",
+      "https://other.example/a", "//other.example", "/\\other.example"]) {
       expect(local((await went(a.sayNo(form({ to }))))!)).toBe(true);
     }
     expect(local((await went(a.sendHelp(form({

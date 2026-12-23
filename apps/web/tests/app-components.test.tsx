@@ -65,7 +65,10 @@ describe("app tokens", () => {
       /html\[lang="ar"\] :is\([^)]*\) \{ letter-spacing: 0/);
   });
   it("every colour is the palette or a tint of it (oklch only)", () => {
-    const bad = css.match(/--app-[a-z0-9-]+:\s*#[0-9a-f]{3,8}/gi);
+    // any other colour form, anywhere in a token's value
+    const bad = css.match(
+      /--app-[a-z0-9-]+:[^;]*(#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|hwb)\()/gi);
     expect(bad).toBeNull();
+    expect(css).toMatch(/--app-[a-z0-9-]+:[^;]*oklch\(/);
   });
 });

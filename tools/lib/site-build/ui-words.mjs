@@ -24,7 +24,8 @@ const IDS = { skip: 'ui-words.skip', pages: 'ui-words.pages',
   notFoundText: 'site-frame.notFoundText',
   wrongName: 'site-frame.wrongName', wrongEmail: 'site-frame.wrongEmail',
   wrongMessage: 'site-frame.wrongMessage',
-  wrongConsent: 'site-forms.noConsent' };
+  wrongConsent: 'site-forms.noConsent',
+  card: 'site-forms.card' };
 
 /** A line in a page's own language, or null while its Arabic is not
  * approved (4wa): the page then does without it, never invents one. */

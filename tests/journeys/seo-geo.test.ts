@@ -116,7 +116,7 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
       notes: ["every change is grounded in the audit"] });
     const out = mkdtempSync(path.join(tmpdir(), "seo-"));
     const wiring = { env: {}, search: searchWiring({ ask, out, rules,
-      maxPages: 4, gapMs: 0 }) };
+      maxPages: 4, gapMs: 0, allowLocal: true }) };
     w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
       "journey")));
     const unit = await payAndStart(w, t, up as Required<typeof up>);
