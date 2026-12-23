@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "refusal": {
+   "card-number-refused": [
+    "We saw a card number; it was not kept. R",
+    "emove it."
+   ]
+  },
   "signup-error": {
    "order-replaced": [
     "Dates changed: old page closed. Pay this o",

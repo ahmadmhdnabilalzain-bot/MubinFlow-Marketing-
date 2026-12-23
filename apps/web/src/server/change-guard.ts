@@ -1,6 +1,7 @@
 // The first look at a client's request for a change (LEDGER 4rk, 4rl):
 // before it can cost a round. Returns the answer when the request is
 // not an ordinary change, or null to go on as one.
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
 import { randomUUID } from "node:crypto";
@@ -47,6 +48,9 @@ export async function guardChange(k: HostKit, seat: Seat, client: string,
   job: string, words: string): Promise<Guarded | null> {
   // the one abuse guard on a client's words: told, never cut (4za)
   if (tooLong(words, "chat")) return TOO_LONG;
+  // a card number is seen and nothing of the words is kept
+  const card = marketingCardRefusal(words);
+  if (card) return card;
   const c = classifyChange(words);
   if (c.kind === "concept") {
     const left = await pickLeft(k, client, job);

@@ -61,7 +61,7 @@
     "bad-days": "اكتب عدد الأيام رقماً صحيحاً، يوماً واحداً على الأقل.",
     "bad-input": "ثمة شيء ناقص أو غير صحيح. يُرجى مراجعته.",
     "invalid-input": "ثمة شيء ناقص أو غير صحيح. يُرجى مراجعته.",
-    "card-number-refused": "لا تكتبوا رقم البطاقة هنا. ادفعوا بالصفحة الآمنة.",
+    "card-number-refused": "We saw a card number; it was not kept. Remove it.",
     "newer-version": "توجد نسخة أحدث. يُرجى الاطلاع عليها من جديد.",
     "document-not-ready": "هذا لم يجهز بعد. سنخبركم فور جاهزيته.",
     "withdrawn": "تم سحب هذا.",

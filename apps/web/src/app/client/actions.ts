@@ -279,6 +279,6 @@ export async function sendHelp(f: FormData) {
   const to = page.startsWith("/client") ? page : "/client";
   const u = new URL(to, "http://x");
   u.searchParams.set("help", r.ok ? (r.value.offers ? "assisted" : "sent")
-    : "failed");
+    : r.code === "card-number-refused" ? "card" : "failed");
   redirect(local(u));
 }

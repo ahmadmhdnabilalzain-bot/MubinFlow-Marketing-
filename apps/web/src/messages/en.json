@@ -61,7 +61,7 @@
     "bad-days": "Write the number of days: a whole number, at least 1.",
     "bad-input": "Something is missing or not right. Please check it.",
     "invalid-input": "Something is missing or not right. Please check it.",
-    "card-number-refused": "No card number here. Pay on our secure page.",
+    "card-number-refused": "We saw a card number; it was not kept. Remove it.",
     "newer-version": "There is a newer version. Please have another look.",
     "document-not-ready": "This is not ready yet. We will tell you when it is.",
     "withdrawn": "This was withdrawn.",

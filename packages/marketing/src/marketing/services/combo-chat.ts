@@ -10,6 +10,7 @@
 // Either half can stand alone: a change for a service the order does
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
+import { marketingCardRefusal } from "./card-words";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
 } from "./chat-words";
@@ -190,6 +191,8 @@ export function marketingComboChat(d: ComboChatDeps) {
   async function reply(client: string, id: string, words: string,
     by: ComboBy, ctx: { concepts: readonly ComboShown[];
       limits: Record<ComboHalf, number> }): Promise<Answer> {
+    const card = marketingCardRefusal(words);
+    if (card) return card;
     const at = await stamp();
     const said = marketingWords(words);
     if (!at || said === "") return marketingRefuse("empty", "say something");
