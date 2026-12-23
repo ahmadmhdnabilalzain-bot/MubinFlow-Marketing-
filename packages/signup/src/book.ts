@@ -120,6 +120,8 @@ export function storeBook(store: MarketingStore,
     orders: (c) => list(c, "signup-order"),
     async saveOrder(o) {
       const had = await get(o.client, "signup-order", o.id);
+      // a paid order stays paid, whatever an older read would write
+      if (had?.record.state === "paid" && o.state !== "paid") return;
       const to = had ? o : await withPackage(o, () => list(o.client,
         "signup-order"));
       const r = had
@@ -143,6 +145,9 @@ export function storeBook(store: MarketingStore,
         if (!made.ok) return made;
         const had = await tx.get(p.client, "signup-order", o.id);
         if (!had.ok) return had;
+        const paid = (had as unknown as { record: Order }).record.state
+          === "paid";
+        if (paid && o.state !== "paid") return made;
         return tx.replace(p.client, "signup-order", o, had.version);
       });
       if (r.ok) return true;
