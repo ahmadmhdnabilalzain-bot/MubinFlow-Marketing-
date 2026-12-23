@@ -10,9 +10,9 @@ import {
   invoiceRows, loadPriceTable, loadTexts, marketingPriceOf, maySpendOn,
   mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
-  tierLinesFrom, type Supplier, type Tiers,
+  tierLinesFrom, uaeDay, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
-import { choosePay } from "@payroll/marketing-pay-stripe";
+import { choosePay, livePayOnly } from "@payroll/marketing-pay-stripe";
 import { supplierOf } from "./issuer";
 import { briefConfirmed } from "./brief-confirmed";
 import { paymentsOn } from "./flags";
@@ -71,9 +71,10 @@ async function open(k: HostKit) {
   const env = process.env;
   const proof = scriptedProof(() => Date.now());
   const scripted = scriptedPay(paySecret(env));
-  const chosen = await choosePay({ secrets: k.ports.secrets,
+  // in production Stripe takes the money or nobody does
+  const chosen = livePayOnly(await choosePay({ secrets: k.ports.secrets,
     adapter: k.capabilities.adapter, ...payRefs(k, env) },
-  scripted.port);
+  scripted.port), env);
   const SUPPLIER = supplierOf(env);
   const book = storeBook(k.ports.store, k.capabilities.billing);
   const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
@@ -120,7 +121,7 @@ async function open(k: HostKit) {
     /** May this client's spending work start today: its period of the
      * day (its plan, budget or order) must be paid. */
     spend: (client: string) => maySpendOn(book, k.ports.store, client,
-      now().toISOString().slice(0, 10)),
+      uaeDay(now())),
     /** The study fee in fils (null: none) and whether the study of
      * a client may start. */
     studyFee,

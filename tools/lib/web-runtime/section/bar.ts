@@ -2,13 +2,14 @@
 // the foot of a phone screen and stay in place on wider ones. The page
 // keeps room under its last line, and the pause control moves above it.
 import type { Adapter } from "../core";
-import { FOCUS, INK, styleOnce, unwrap, wrap } from "./dom";
+import { behind, FOCUS, INK, styleOnce, unwrap, wrap } from "./dom";
 
 const B = "[data-mf-bar]";
 const CSS = `${B}{display:flex;gap:8px;flex-wrap:wrap}`
   + `${B} a{display:flex;align-items:center;justify-content:center;`
   + "min-block-size:44px;padding:0 18px;border-radius:12px;"
   + `border:1px solid ${INK};color:inherit;text-decoration:none;`
+  + "unicode-bidi:plaintext;"
   + `font-weight:600;text-align:center}${B} a:focus-visible{${FOCUS}}`
   + "@media (max-width:767px){"
   + `${B}{position:fixed;inset-inline:0;inset-block-end:0;z-index:50;`
@@ -19,15 +20,6 @@ const CSS = `${B}{display:flex;gap:8px;flex-wrap:wrap}`
   + "body[data-mf-has-bar]{padding-block-end:var(--mf-bar-room)!important}"
   + "body[data-mf-has-bar] [data-mf-pause]{inset-block-end:"
   + "calc(var(--mf-bar-room) + 8px)}}";
-
-/** The first solid colour behind an element, or white. */
-function behind(el: Element | null): string {
-  for (; el; el = el.parentElement) {
-    const c = getComputedStyle(el).backgroundColor;
-    if (c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c;
-  }
-  return "#fff";
-}
 
 export const contactBar: Adapter = (host) => {
   styleOnce("bar", CSS);

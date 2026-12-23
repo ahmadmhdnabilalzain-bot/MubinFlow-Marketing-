@@ -87,7 +87,8 @@ export interface MarketingFiles {
    * not reached by a signed address of its own (a folder, a database):
    * takes the browser's send as a stream. The object store answers
    * "invalid-input": the browser sends to the address it was given. */
-  receiveUpload(token: string, stream: MarketingByteStream): R<object>;
+  receiveUpload(token: string, stream: MarketingByteStream,
+    client: string): R<object>;
   /** After the browser's send: checks the size and the type of what
    * arrived, and keeps it as a file. Anything refused is removed. */
   finishUpload(client: string, upload: string):

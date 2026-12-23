@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 07:40Z (read this before the rest)
+## 23 December, 08:20Z (read this before the rest)
 
 The owner asked for a line by line audit of the whole repository, the
 fixes, and the running work carried on, with as many sessions as
@@ -15,19 +15,28 @@ possible. State:
   mended (10 critical, 87 high). Reports are the last message of each
   session, never a pushed file (public repository).
 - Audit, second round: brief docs/briefs/w-audit-round2.md, open items in
-  each session's first message, each on `claude/w-round2-<unit>`.
-  Read by the lead and joined: make, core, visuals-a, visuals-b, brand,
-  connect-b (first part), ledger, site-a, site-b, web, rules, host,
-  sites, media, core-z, infra. Those still at work push more commits:
-  join again. Sent back: service (approved pieces becoming posts; the
-  half-price batch path is put back), reach. Running: engine, social,
-  forms, connect-b (second part), infra (148 benchmark files, whose
-  personal details were replaced, need recording in the pool; it also
-  splits the `quick` job), the full suite (claude/w-cont-suite).
-- Known red on this commit: pool ingest-check (infra has it); the
-  website's search facts; three register tests that wait for guides
-  (no-small-limits, reference-consumers, action sites).
-- Joining: scratchpad/join3, merge, tools/lead/regen.sh, tests, one push.
+  each session's first message, each on `claude/w-round2-<unit>`. Every
+  unit but three is read by the lead and joined up to 08:15Z; those at
+  work push more commits: read and join again. Not joined, waiting for
+  corrections: forms (keeps a submission id on a lost answer), social (a
+  held piece must not stop the others), service (approved pieces becoming
+  posts; the half-price batch path is put back). Second pieces running:
+  host (four payment and start cases), reach (TikTok advertising gets its
+  own sign-in page; the Zernio page stays), connect-b (locks across
+  processes), sites (shop counts), infra (splits the slow CI jobs),
+  visuals-b, brand, make, site-a, the full suite (claude/w-cont-suite).
+- The owner told visuals-b directly at 08:10Z to remove the two USD 1
+  spend stops of its test tools (4xx); spend stays logged.
+- CI on 3cff392a6: 11 of 13 checks green. `package-tests` had three small
+  causes, all mended in this push. `quick`: the Arabic check, a type and
+  the pool's ingest records are mended; the website's search facts still
+  fail and are with the website agent.
+- Asked of the owner, no answer yet: move 4wx and 4yk (due 23 December)
+  to 31 December. Without it tools/ledger-map.test.mjs is red from the
+  24th. No date moves without him.
+- Known red: three register tests that wait for guides (no-small-limits,
+  reference-consumers, action sites).
+- Joining: scratchpad/join4, merge, tools/lead/regen.sh, tests, one push.
 - Pool (4zt, 4zx): w-guides-bind runs on the lead's machine. The social
   side is proven live (lab/w-guides-bind). It now adds the website: every
   step recorded on our two orders must open the guides of its own work,
@@ -49,8 +58,7 @@ possible. State:
   the ideas after w-guides-bind is joined; he reads the words and script
   before any render.
 - The 23 late rules are due on 31 December (4zv).
-- Pull request 67 replaces 66. On e0b7e71c2 devices, studio-tests and
-  package-tests pass; `quick` is red for the site's search facts.
+- Pull request 67 replaces 66.
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
@@ -59,7 +67,7 @@ possible. State:
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T07:40Z (lead)
+Updated: 2026-12-23T08:20Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this

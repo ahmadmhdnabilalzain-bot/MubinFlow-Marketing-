@@ -34,6 +34,7 @@ export { gtmRead } from "./gtm-read";
 
 // Google Ads, read only (API v26): see gads-limits.ts.
 export { adsRead, rangeWhy } from "./gads-read";
+export { googleReadSpend } from "./gads-spend";
 export type { AdsRange, AdsTarget } from "./gads-read";
 export { createAdsReader, adsNotRead } from "./gads-auth";
 export type { AdsOptions, AdsOp } from "./gads-auth";

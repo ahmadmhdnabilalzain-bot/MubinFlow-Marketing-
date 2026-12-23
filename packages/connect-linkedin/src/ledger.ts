@@ -192,7 +192,7 @@ async function run(ctx: LiCtx, client: string, key: string, op: string,
 }
 
 const UNSURE = ["LinkedIn gave no answer", "LinkedIn answered, try again",
-  "LinkedIn's answer was not JSON"];
+  "LinkedIn's answer was not JSON", "outcome unknown"];
 export const unknownOutcome = () => marketingRefuse("platform-error",
   "outcome unknown: look at the account");
 

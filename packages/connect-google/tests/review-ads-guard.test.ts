@@ -1,3 +1,4 @@
+import { marketingMemoryHost } from "@payroll/marketing/marketing";
 // Review of the Google Ads writer (LEDGER 4vd): each test is one rule
 // the paid door must keep, against a scripted Google. Nothing live is
 // called.
@@ -31,7 +32,8 @@ async function rig(status = 200, more: object = {}) {
     ? json(200, { mutateOperationResponses: [{ campaignResult: {
       resourceName: "customers/1234567890/campaigns/77" } }] })
     : json(status, { error: { message: "unavailable" } }));
-  const w = createAdsWriter({ ...x.options, developerTokenRef:
+  const w = createAdsWriter({ store: marketingMemoryHost().ports.store,
+    client: "demo-bakery", ...x.options, developerTokenRef:
     sealed.ref, ...more } as any);
   return { w, x };
 }

@@ -60,7 +60,8 @@ async function commentOf(ctx: XCtx, client: string, conversation: unknown):
   Ans<{ comment: string }> {
   const e = typeof conversation === "string"
     ? await ctx.ledger.get(client, `conv:${conversation}`) : undefined;
-  return e?.steps.comment ? marketingOk({ comment: e.steps.comment })
+  const id = e?.steps.comment;
+  return id && isId(id) ? marketingOk({ comment: id })
     : marketingRefuse("not-found", "no such conversation was listed "
       + "for this client on this platform");
 }

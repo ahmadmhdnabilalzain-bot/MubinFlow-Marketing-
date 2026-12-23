@@ -11,6 +11,7 @@ import {
 } from './build-agents.mjs';
 import { bodySchema, jsonText } from './lib/build-shapes.mjs';
 import { scalarLines } from './lib/build-yaml.mjs';
+import { fileLineCaps, LINES_CAP } from './lib/line-caps.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'tools/build-agents.mjs');
@@ -791,30 +792,12 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
 
 // Every agent carries every platform tool's schema in its front matter,
 // so each new tool adds its block to all files. Owner rule 4yi: a size
-// cap is measured and monitored, never a stop. Each file's line count
-// is filed in org/monitor/line-caps.json and a file over 1320 lines
-// is a warning (1310 was the cap until `artifact_patch`, 4xx).
-const LINES_CAP = 1320;
-const LINES_FILE = path.join(ROOT, 'org', 'monitor', 'line-caps.json');
-
-test('agent file lines are monitored, never a stop', () => {
-  const lines = {};
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents')).sort()) {
-    lines[id] = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
-      'utf8').split('\n').length;
-    if (lines[id] > LINES_CAP) {
-      console.warn(`WARNING agent file ${id} has ${lines[id]} lines, over `
-        + `${LINES_CAP}`);
-    }
-  }
-  fs.mkdirSync(path.dirname(LINES_FILE), { recursive: true });
-  fs.writeFileSync(LINES_FILE, `${JSON.stringify({
-    date: new Date().toISOString().slice(0, 10), cap: LINES_CAP, lines },
-  null, 1)}\n`);
-});
-
-test('the agent line counts are filed, well formed', () => {
-  const m = JSON.parse(fs.readFileSync(LINES_FILE, 'utf8'));
+// cap is measured and monitored, never a stop (tools/lib/line-caps.mjs).
+test('agent file lines are monitored, never a stop', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'caps-'));
+  const file = path.join(dir, 'org', 'line-caps.json');
+  const m = fileLineCaps(ROOT, file);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), m);
   assert.match(m.date, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(m.cap, LINES_CAP);
   const ids = fs.readdirSync(path.join(ROOT, 'agents')).sort();
@@ -822,6 +805,15 @@ test('the agent line counts are filed, well formed', () => {
   for (const n of Object.values(m.lines)) {
     assert.ok(Number.isInteger(n) && n > 0);
   }
+  // unchanged figures keep their date; a file over the cap only warns
+  fs.writeFileSync(file, JSON.stringify({ ...m, date: '2000-01-01' }));
+  assert.equal(fileLineCaps(ROOT, file).date, '2000-01-01');
+  const long = path.join(dir, 'agents', 'long');
+  fs.mkdirSync(long, { recursive: true });
+  fs.writeFileSync(path.join(long, 'agent.md'), '\n'.repeat(LINES_CAP));
+  const warned = t.mock.method(console, 'warn', () => {});
+  fileLineCaps(dir, file);
+  assert.match(warned.mock.calls[0].arguments[0], /long has 1321 lines/);
 });
 
 test('every agent file lists every never item id', () => {

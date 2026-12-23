@@ -30,6 +30,9 @@ export interface SpikeComment {
   /** Set only where the sentiment test passed; else leave out. */
   readonly negative?: boolean;
   readonly voice?: SpikeVoice;
+  /** Who wrote it. A comment with none counts as its own person: an
+   * unnamed writer never makes the quorum harder to reach. */
+  readonly author?: string;
 }
 
 export interface SpikeBaseline {
@@ -73,6 +76,11 @@ const HOUR = 3_600_000;
 export const SPIKE_VOLUME_FACTOR = 3;
 export const SPIKE_NEGATIVE_POINTS = 0.15;
 export const SPIKE_NEGATIVE_MIN = 30;
+export const SPIKE_QUORUM = { comments: 5, people: 3,
+  why: "one or two people writing again and again, or a handful of "
+    + "comments on a quiet page, are not yet a spike" } as const;
+/** A comment on one of these raises the alarm alone. */
+const ALONE: readonly SpikeTopic[] = ["safety-health", "legal"];
 
 /** Counts for the last `n` whole hours ending at `now`, oldest first. */
 function hourly(cs: readonly SpikeComment[], now: number, n: number,
@@ -85,15 +93,27 @@ function hourly(cs: readonly SpikeComment[], now: number, n: number,
   return out;
 }
 
+/** Whether the comments of the last `hours` are enough to be a spike. */
+function quorum(cs: readonly SpikeComment[], now: number, hours: number):
+  boolean {
+  const near = cs.filter((c) => {
+    const ago = Math.floor((now - Date.parse(c.at)) / HOUR);
+    return ago >= 0 && ago < hours;
+  });
+  const people = new Set(near.map((c) => c.author ?? `id:${c.id}`));
+  return near.length >= SPIKE_QUORUM.comments
+    && people.size >= SPIKE_QUORUM.people;
+}
+
 const tail = (a: readonly number[], n: number) => a.slice(a.length - n);
 
 function volumeLevel(counts: readonly number[], b: SpikeBaseline):
-  { tripped: boolean; sustained: boolean } {
+  { lastHour: boolean; threeHours: boolean; sustained: boolean } {
   const over3 = (n: number) => n > b.hourlyMean * SPIKE_VOLUME_FACTOR;
   const p95 = (n: number) => n > b.hourlyP95;
   const last = counts[counts.length - 1]!;
-  const tripped = over3(last) || tail(counts, 3).every(p95);
-  return { tripped, sustained: counts.length >= 6
+  return { lastHour: over3(last), threeHours: tail(counts, 3).every(p95),
+    sustained: counts.length >= 6
     && tail(counts, 6).every((n) => over3(n) || p95(n)) };
 }
 
@@ -116,14 +136,23 @@ function judgeSubject(subject: string, cs: readonly SpikeComment[],
   const topics = [...new Set(hits.map((h) => h.topic))];
   const voices = [...new Set(cs.flatMap((c) => c.voice ?? []))];
   const signals: SpikeSignal[] = [];
-  if (vol.tripped) signals.push("volume");
-  if (negativity(cs, now, o.baseline)) signals.push("negativity");
+  // the last hour or the three hours, each with its own quorum
+  if ((vol.lastHour && quorum(cs, now, 1))
+    || (vol.threeHours && quorum(cs, now, 3))) signals.push("volume");
+  if (negativity(cs, now, o.baseline) && quorum(cs, now, 3)) {
+    signals.push("negativity");
+  }
   if (voices.length > 0) signals.push("voice");
   if (topics.length > 0) signals.push("trigger-word");
   if (signals.length === 0) return null;
   const press = o.pressCoverage?.has(subject) === true;
-  const level = rate({ signals, topics, voices, press,
-    sustained: vol.sustained, cause: o.causeKnown?.has(subject) === true });
+  // below the quorum only a voice, the press or a safety or legal word
+  // raises an alarm; anything else is watched
+  const alarm = quorum(cs, now, 6) || press || voices.length > 0
+    || topics.some((t) => ALONE.includes(t));
+  const level = !alarm ? 0 : rate({ signals, topics, voices, press,
+    sustained: vol.sustained && quorum(cs, now, 6),
+    cause: o.causeKnown?.has(subject) === true });
   return { subject, level, signals, topics, voices,
     routeToAccountManager: topics.some((t) =>
       SPIKE_DIRECT_TOPICS.includes(t)),

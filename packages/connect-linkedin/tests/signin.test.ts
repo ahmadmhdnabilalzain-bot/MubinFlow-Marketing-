@@ -22,14 +22,15 @@ async function build(o: { refresh?: boolean; echo?: boolean } = {}) {
       expires_in: 5_184_000, ...(o.refresh ? { refresh_token:
         `REFRESH-${n}-${"y".repeat(12)}`, refresh_token_expires_in:
         31_536_000 } : {}) });
-  }]);
+  }], () => ({ redirectUris: [REDIRECT] }));
   const link = r.host.capabilities.link;
   const go = async () => {
     const a: any = await r.signIn.address(CLIENT,
-      { redirectUri: REDIRECT });
+      { redirectUri: REDIRECT, seat: "seat-1" });
     return { a, finish: (extra: object = {}) => r.signIn.complete(link,
       CLIENT, { state: a.state, code: "CODE-123456", accountLabelData:
-        "Bakery", consents, ...extra } as never) as Promise<any> };
+        "Bakery", consents, seat: "seat-1", expectedOrganization: "5515715",
+      ...extra } as never) as Promise<any> };
   };
   return { r, bodies, go, link };
 }
@@ -52,13 +53,14 @@ describe("sign-in address", () => {
   });
   it("with no application given it names what is missing", async () => {
     const out: any = await rig().signIn.address(CLIENT,
-      { redirectUri: REDIRECT });
+      { redirectUri: REDIRECT, seat: "seat-1" });
     expect(out).toMatchObject({ ok: false, code: "not-linked" });
     expect(out.message).toContain("platform-app");
   });
   it("refuses a return address that is not https", async () => {
     const { r } = await build();
-    expect(await r.signIn.address(CLIENT, { redirectUri: "http://x/y" }))
+    expect(await r.signIn.address(CLIENT, { redirectUri: "http://x/y",
+      seat: "seat-1" }))
       .toMatchObject({ ok: false, code: "invalid-input" });
   });
 });

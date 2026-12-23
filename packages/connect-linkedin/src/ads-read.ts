@@ -39,9 +39,12 @@ async function currencyOf(ctx: LiCtx, client: string, tok: string,
 
 async function nameOf(ctx: LiCtx, client: string, tok: string,
   acct: string, id: string, names: Map<string, string>,
-  notRead: NotRead[]): Promise<void> {
+  notRead: NotRead[], groups: Map<string, string>): Promise<void> {
   const r = await send(ctx, client, tok, { method: "GET",
     path: `adAccounts/${acct}/adCampaigns/${id}` });
+  const group = /^urn:li:sponsoredCampaignGroup:(\d{1,20})$/
+    .exec(String(r.ok ? r.json.campaignGroup : ""))?.[1];
+  if (group) groups.set(id, group);
   if (r.ok && typeof r.json.name === "string") names.set(id,
     r.json.name.slice(0, 300));
   else notRead.push({ what: `name of campaign ${id}`, why: r.ok
@@ -60,7 +63,7 @@ async function stats(ctx: LiCtx, client: string, tok: string, acct: string,
 }
 
 async function read(ctx: LiCtx, client: string, i: AdSpendInput):
-  Ans<{ read: AdSpendRead }> {
+  Ans<{ read: AdSpendRead; groups: Map<string, string> }> {
   if (!/^\d{1,20}$/.test(String(i?.account)) || !isDay(i.from)
     || !isDay(i.to) || i.from > i.to) return bad("account or days");
   if (daysBetween(i.from, i.to).length > MAX_SPAN) return bad(
@@ -81,13 +84,14 @@ async function read(ctx: LiCtx, client: string, i: AdSpendInput):
     els.push(...r.elements);
   }
   const names = new Map<string, string>();
+  const groups = new Map<string, string>();
   for (const id of campaignIds(els)) {
-    await nameOf(ctx, client, tok, i.account, id, names, notRead);
+    await nameOf(ctx, client, tok, i.account, id, names, notRead, groups);
   }
   const rows: AdSpendRow[] = linkedinAdRows(els, cur.currency, names,
     notRead);
   return marketingOk({ read: { platform: "linkedin", from: i.from,
-    to: i.to, rows, notRead } });
+    to: i.to, rows, notRead }, groups });
 }
 
 /** The ad-spend reader; it shares the link of the connector. */

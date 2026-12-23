@@ -128,3 +128,21 @@ test('shader-author-loop bakes the shader the model port wrote: a '
     'format=duration', '-of', 'json', path.join(o.dir, mp4)]).stdout);
   assert.equal(Math.round(Number(j.format.duration)), 12);
 });
+
+test('an accepted page shader is kept: a rebuild asks the model for '
+  + 'nothing', { skip: !have }, async () => {
+  const keep = tmp();
+  let asked = 0;
+  const model = async () => { asked += 1; return DUNES; };
+  const html = page(mount('shader-author-loop', brief));
+  const first = await assemble(html, { dir: tmp(), files: [], model, keep });
+  assert.equal(first.ok, true, first.faults);
+  // the rebuild of a page holds no model at all
+  const again = await assemble(html, { dir: tmp(), files: [], keep });
+  assert.equal(again.ok, true, again.faults);
+  assert.equal(asked, 1);
+  const other = { brief: 'Cool water light over pale stone' };
+  await assemble(page(mount('shader-author-loop', other)),
+    { dir: tmp(), files: [], model, keep });
+  assert.equal(asked, 2);
+});

@@ -112,11 +112,14 @@ describe("hosting, changes, approval and the live check", () => {
     const first = await marketingCloseStep(env, k, agent, "approved");
     expect(first.ok ? "" : first.message).toContain("not approved");
   });
-  it("4qz: the live check is the system's, with no domain it waits",
-    async () => {
-      const r = await autoLiveCheck(w.kit, CLIENT, w.job);
-      expect(r.ok).toBe(false);
-    });
+  it("4qz: the live check is the system's: with no domain or no built "
+    + "site it waits and tries again", async () => {
+    const none = await autoLiveCheck(w.kit, CLIENT, "C-9999-J009");
+    expect(none).toMatchObject({ ok: false, code: "no-hosting" });
+    const r = await autoLiveCheck(w.kit, CLIENT, w.job);
+    expect(r).toMatchObject({ ok: false, code: "no-build" });
+    expect(!r.ok && "retryInMs" in r && r.retryInMs).toBeGreaterThan(0);
+  });
 });
 
 describe("connecting the domain (LEDGER 4mb)", () => {

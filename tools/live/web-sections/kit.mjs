@@ -10,7 +10,22 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAA'
   + 'D0lEQVR4nGOYiQMw0EECAIPoR7nUfrBkAAAAAElFTkSuQmCC', 'base64');
 export const FILES = ['assets/before.png', 'assets/after.png'];
 export const IDS = ['bento-grid', 'compare-slider', 'stat-count',
-  'open-hours', 'contact-bar', 'card-rail'];
+  'open-hours', 'contact-bar', 'card-rail', 'hero', 'price-table',
+  'testimonials', 'process-steps', 'faq', 'site-footer', 'contact-location',
+  'compare-table'];
+
+// a stand-in client's own quotes and prices, as an order would file them
+export const ON_FILE = {
+  testimonials: [
+    { quote: 'They saw my son the same week.', by: 'Mariam A.' },
+    { quote: 'Clear answers, no waiting.', by: 'Omar K.' },
+    { quote: 'رأوا ابني في الأسبوع نفسه.', by: 'مريم' },
+    { quote: 'إجابات واضحة بلا انتظار.', by: 'عمر' }],
+  prices: [{ item: 'Check-up', price: 'AED 150' },
+    { item: 'Cleaning', price: 'AED 250' },
+    { item: 'فحص', price: '150 درهم' },
+    { item: 'تنظيف', price: '250 درهم' }],
+};
 
 export const WORDS = {
   en: { h: 'Marsa Clinic', card: 'Service', line: 'Seen the same week.',
@@ -27,7 +42,38 @@ const cards = (t, n) => Array.from({ length: n }, (_, i) => '<article>'
 const day = (d, a, b) => `<li data-day="${d}" data-open="${a}" `
   + `data-close="${b}">${d} ${a} - ${b}</li>`;
 
+const figures = (t, ar) => ON_FILE.testimonials
+  .filter((q) => /[\u0600-\u06ff]/.test(q.quote) === ar)
+  .map((q) => `<figure><blockquote><p>${q.quote}</p></blockquote>`
+    + `<figcaption><cite>${q.by}</cite></figcaption></figure>`).join('');
+const isAr = (t) => t === WORDS.ar;
+const plans = (ar) => ON_FILE.prices
+  .filter((p) => /[\u0600-\u06ff]/.test(p.item) === ar)
+  .map((p) => `<li data-plan><h3>${p.item}</h3><p data-price>${p.price}</p>`
+    + '<a href="tel:+97140000000">+971 4 000 0000</a></li>').join('');
+
 export const INNER = {
+  hero: (t) => `<h2>${t.h}</h2><p>${t.line}</p><a href="tel:+97140000000">`
+    + `${t.call}</a><a href="#blk">${t.map}</a><img src="${FILES[0]}" `
+    + `alt="${t.before}" width="800" height="500">`,
+  'price-table': (t) => `<h2>${t.card}</h2><ul>${plans(isAr(t))}</ul>`,
+  testimonials: (t) => `<h2>${t.card}</h2>${figures(t, isAr(t))}`,
+  'process-steps': (t) => `<h2>${t.card}</h2><ol>`
+    + [1, 2, 3].map(() => `<li><h3>${t.card}</h3><p>${t.line}</p></li>`)
+      .join('') + '</ol>',
+  faq: (t) => `<h2>${t.card}</h2>` + [t.call, t.map].map((q) => '<details>'
+    + `<summary>${q}</summary><p>${t.line}</p></details>`).join(''),
+  'site-footer': (t) => `<div><h2>${t.h}</h2><p>${t.line}</p></div><nav>`
+    + `<a href="#blk">${t.call}</a><a href="#blk">${t.map}</a></nav>`
+    + `<p><small>${t.h}</small></p>`,
+  'contact-location': (t) => `<div><h2>${t.map}</h2><address>${t.h}<br>`
+    + `${t.line}</address></div><div><a href="tel:+97140000000">${t.call}`
+    + `</a><a href="https://maps.google.com/?q=Deira">${t.map}</a></div>`,
+  'compare-table': (t) => `<table><caption>${t.card}</caption><thead><tr>`
+    + `<th></th><th>${t.call}</th><th>${t.chat}</th><th>${t.map}</th></tr>`
+    + `</thead><tbody>` + [1, 2].map((n) => `<tr><th>${t.card} ${n}</th>`
+    + `<td>${t.line}</td><td>${t.line}</td><td>${t.line}</td></tr>`).join('')
+    + '</tbody></table>',
   'bento-grid': (t) => cards(t, 6),
   'card-rail': (t) => cards(t, 8),
   'compare-slider': (t) => `<img src="${FILES[0]}" alt="${t.before}" `
@@ -55,11 +101,11 @@ export const pageOf = (id, lang, inner = INNER[id](WORDS[lang]), props = {}) =>
   + `id="blk">${inner}</div></main></body></html>`;
 
 /** Builds one page; returns the assembler's answer and its folder. */
-export async function build(id, lang, inner, props) {
+export async function build(id, lang, inner, props, onFile = ON_FILE) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sec-'));
   fs.mkdirSync(path.join(dir, 'assets'));
   for (const f of FILES) fs.writeFileSync(path.join(dir, f), PNG);
   const r = await assemble(pageOf(id, lang, inner, props),
-    { dir, files: FILES });
+    { dir, files: FILES, onFile });
   return { r, dir };
 }

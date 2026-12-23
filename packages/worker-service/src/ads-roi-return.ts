@@ -27,9 +27,9 @@ export type PlatformFigure = {
 export const OTHER = "other";
 const two = (v: number) => Math.round(v * 100) / 100;
 
-/** The attribution of the paths, by method. Shapley takes 14 channels
- * or fewer: more than that, every place that is not one of the order's
- * platforms is one place, "other", so it never fails. */
+/** The attribution of the paths, by method. Above 14 channels every
+ * place that is not one of the order's platforms is one place, "other",
+ * so the client reads the places they pay for. */
 export function attributeSafe(js: Journey[], platforms: string[]):
 AttributionReport {
   const names = new Set(js.flatMap((j) => j.path));

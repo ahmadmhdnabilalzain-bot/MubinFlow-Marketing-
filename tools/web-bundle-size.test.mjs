@@ -31,6 +31,8 @@ test('a text-preset page does not carry lines of blocks it lacks',
 test('the all-markup page keeps the lines its blocks read', async () => {
   const js = await runtimeOf(BLOCKS);
   assert.ok(!js.includes(ROUNDS), 'order lines are in the runtime');
-  assert.ok(js.includes('Weekly report') || js.includes('weeklyReport')
-    || js.length > 100000, 'its own lines are kept');
+  // one line of each group these blocks read: size alone proves nothing
+  for (const said of ['Maximum length', 'Dots loader', 'Previous page']) {
+    assert.ok(js.includes(said), `its own line is gone: ${said}`);
+  }
 });

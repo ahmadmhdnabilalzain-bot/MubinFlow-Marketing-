@@ -6,6 +6,7 @@
 // still frame. A frame that runs long steps the resolution down.
 import type { Env } from "../../capabilities";
 import { frameLoop, makeBudget, type Budget } from "../../interact/budget";
+import { watchSize } from "../../interact/resize";
 import { tierFor } from "../../shaders/fallback";
 import {
   LOOP_SECONDS, POSTER_PHASE, RETRO_KINDS, phaseAt, settingsOf,
@@ -118,10 +119,14 @@ export function mountBgRetro(host: HTMLElement, env: Env, want: RetroWant,
   let seen = true;
   const size = () => run.resize(host.clientWidth * plan!.scale,
     host.clientHeight * plan!.scale);
-  const draw = (seconds: number) => { run.draw(phaseAt(seconds)); frames++; };
+  const draw = (seconds: number) => {
+    shown = phaseAt(seconds); run.draw(shown); frames++;
+  };
   size();
+  let shown = POSTER_PHASE;
   const freeze = () => {
-    mode = "still"; live = false; loop?.(); run.draw(POSTER_PHASE);
+    mode = "still"; live = false; loop?.(); shown = POSTER_PHASE;
+    run.draw(shown);
   };
   const t0 = performance.now();
   const loop = plan.still ? null : frameLoop((now) => {
@@ -148,6 +153,8 @@ export function mountBgRetro(host: HTMLElement, env: Env, want: RetroWant,
   };
   canvas.addEventListener("webglcontextlost", lost);
   if (!loop) freeze();
+  // a turned phone: resize, and paint again what a resize wipes
+  const unwatch = watchSize(host, () => { size(); run.draw(shown); });
   return {
     get mode() { return mode; }, get frames() { return frames; },
     get scale() { return plan!.scale; }, get steps() { return steps; },
@@ -157,7 +164,7 @@ export function mountBgRetro(host: HTMLElement, env: Env, want: RetroWant,
       live = false; loop?.();
       doc.removeEventListener("visibilitychange", onVis);
       canvas.removeEventListener("webglcontextlost", lost);
-      io?.disconnect(); run.dispose(); canvas.remove();
+      io?.disconnect(); unwatch(); run.dispose(); canvas.remove();
     },
   };
 }

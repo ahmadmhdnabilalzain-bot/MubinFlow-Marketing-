@@ -30,9 +30,11 @@ export type Tell = (client: string, kind: NotifyKind, key: string,
 
 export const tellerOf = (d: NotifyDeps): Tell =>
   async (client, kind, key, ref) => {
-    if (!await d.store.once(`${client}|${kind}|${key}`)) return false;
-    await notify(d, { client, kind, ...(ref ? { ref } : {}) });
-    return true;
+    const about = `${client}|${kind}|${key}`;
+    if (await d.store.seen(about)) return false;
+    // written first, marked after: a failed write is tried again
+    await notify(d, { client, kind, key: about, ...(ref ? { ref } : {}) });
+    return d.store.once(about);
   };
 
 /** The scheduler's channel, with the devices told as well. A push

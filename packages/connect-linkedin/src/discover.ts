@@ -32,6 +32,20 @@ export function chooseOrg(orgs: string[], id?: string) {
       : "more than one Page fits; say which with organizationId");
 }
 
+/** The administered Page whose page address is `word`, if any. */
+export async function byVanity(ctx: LiCtx, client: string, token: string,
+  orgs: string[], word: string): Promise<string | undefined> {
+  for (const org of orgs.slice(0, 20)) {
+    const r = await send(ctx, client, token, { method: "GET",
+      path: `organizations/${org.split(":")[3]}` });
+    const v = r.ok ? r.json.vanityName : undefined;
+    if (typeof v === "string" && v.toLowerCase() === word.toLowerCase()) {
+      return org;
+    }
+  }
+  return undefined;
+}
+
 /** The Page's name, if the lookup page lets this token read it. */
 export async function nameOf(ctx: LiCtx, client: string, token: string,
   org: string): Promise<string | undefined> {

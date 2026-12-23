@@ -43,6 +43,8 @@ describe("a port that fails at any call never breaks a method", () => {
         const r: any = await call();
         expect(typeof r?.ok, `${mode} at ${at}`).toBe("boolean");
       }
+      // whatever broke, the post never went out twice
+      expect(h.conn.actedCount(), `${mode} at ${at}`).toBeLessThanOrEqual(1);
     }
   }, 120_000);
 });

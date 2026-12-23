@@ -12,7 +12,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { Ans } from "./api";
 import type { LiCtx } from "./ctx";
-import { adminOf, chooseOrg, missingOf, nameOf, scopesOf }
+import { adminOf, byVanity, chooseOrg, missingOf, nameOf, scopesOf }
   from "./discover";
 import { liRest } from "./link-rest";
 import {
@@ -46,9 +46,17 @@ async function inspect(ctx: LiCtx, client: string, token: string,
   ctx.known.add(token);
   const a = await adminOf(ctx, client, token);
   if (!a.ok) return a;
-  const pick = chooseOrg(a.orgs, want.id);
+  // A company's page address names it by a word, not its number.
+  const word = want.org && !/^urn:li:organization:\d+$/.test(want.org)
+    ? want.org.slice("urn:li:organization:".length) : undefined;
+  const named = word === undefined ? undefined
+    : await byVanity(ctx, client, token, a.orgs, word);
+  if (word !== undefined && !named) return bad(
+    "this token belongs to another Page than the one entered");
+  const pick = chooseOrg(a.orgs, named?.split(":")[3] ?? want.id);
   if (!pick.ok) return pick;
-  if (want.org !== undefined && pick.org !== want.org) return bad(
+  if (word === undefined && want.org !== undefined
+    && pick.org !== want.org) return bad(
     "this token belongs to another Page than the one entered");
   const orgName = await nameOf(ctx, client, token, pick.org);
   const scopes = await scopesOf(ctx, client, token);
