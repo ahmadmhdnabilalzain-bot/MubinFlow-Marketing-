@@ -10,7 +10,9 @@
 - Seen: 2026-12-23, played on an RTX 4090, desktop and phone, recorded at
   60 frames a second with sound
 - Store: kept messenger-abeto. Main walk rec-037-desktop (124 s), phone
-  rec-049-phone and rec-052-phone, frames ch-title, ch-world, ch-talk,
+  rec-049-phone and
+  rec-052-phone, return visit study-a2 rec-001-desktop, rec-009 and
+  rec-013-tablet, frames ch-title, ch-world, ch-talk,
   ch-checklist. Times below are on the desktop walk.
 
 ## 1. Page list
@@ -23,47 +25,50 @@ there is no not-found page.
 
 ## 2. Arrival
 
-- 0 to 1 s: blank white.
-- 1 to 3.9 s: a hand-drawn envelope, under it "loading", very small in the
-  centre; it wobbles like a hand-drawn loop.
-- 3.9 to 5.2 s: a flat teal sheet slides up from the lower left on a
-  slant and fills the screen; the planet rises behind its edge.
-- 5 to 7 s: the planet grows to the centre while nine letter blocks fly in
-  and stack into "MES / SEN / GER".
-- 7 to 7.6 s: a yellow block, "BEGIN", pops up under it.
-One can act from 7.6 s. Nothing needs to be typed or chosen.
+- 0 to 1.7 s: blank white.
+- 1.7 to 4.0 s: a hand-drawn envelope, "loading" under it, about a sixtieth
+  of the screen wide; its outline wobbles in a loop of about 0.6 s.
+- 4.0 to 5.5 s: a flat teal sheet slides up from the lower left on a slant;
+  the planet rises behind its edge from 4.6 s.
+- 5.8 to 6.3 s: the planet grows from a tenth to a sixth of the width.
+- 6.3 to 7.3 s: nine letter blocks tumble in one by one.
+- 7.2 to 7.9 s: a yellow block, "BEGIN", pops up and settles with a bounce.
+One can act from about 7.8 s. Nothing needs to be typed or chosen.
 
 ## 3. Shot list
 
-The page is played, not scrolled.
+The page is played, not scrolled. Times are on rec-037.
 
-1. Title. Camera level with a small planet a fifth of the screen wide,
-   letters standing in front of it. By itself the planet turns slowly on
-   its upright axis, about a third of a turn in 15 s; pale cloud swirls
-   and specks drift behind. It does not move on its own towards anything.
-2. Begin (25.2 s). The button tumbles like a solid block for 0.6 s; from
-   0.4 s the camera dives at the planet and the letters slide off to the
-   right; 1.0 to 1.4 s a white slanted sheet wipes up.
-3. Second loading, 26.5 to 32.5 s: the envelope on white (6 s).
-4. Entry. The sheet slides away on the slant in 0.7 s on a town street,
-   camera behind and above the girl. At 35 s the camera swings round to
-   face her (0.6 s) and the speech box unfolds.
-5. Speech. Camera low and close, sky filling the top two thirds. Three
-   short lines, each typed out; the arrow moves on.
-6. Town. A follow camera: behind, a little above, horizon curved by the
-   small planet. It trails the walker with a soft lag, swings when dragged,
-   and drifts to a new angle while she stands.
-7. Outfit (107.5 s): about 1 s after the button the camera swings 180
-   degrees past a shed to face her; four pairs of arrows frame the body.
+1. Title. Camera level with a small planet, letters standing in front. By
+   itself the planet turns slowly on its upright axis; pale cloud swirls
+   and specks drift behind. It waits for ever.
+2. Begin (25.2 s). The button dips, then tumbles over (25.3 to 25.9 s);
+   the camera dives at the planet, letters and button slide off right;
+   26.0 to 26.6 s a white slanted sheet wipes up.
+3. Second loading, 26.6 to 32.6 s: the envelope on white (6 s).
+4. Entry, 32.7 to 34.0 s: the sheet slides off on the slant over a town
+   street; the camera behind the girl pushes in until 34.6 s, then from
+   34.8 to 36.0 s orbits to face her.
+5. Speech. Camera low, a little below her chest, sky filling two thirds.
+   Three short lines; she blinks every few seconds and birds cross behind.
+   The box folds away and regrows between lines in about 0.8 s.
+6. Town (from 53 s). The camera swings back behind her in 1 s, then follows
+   behind and above with the horizon curved by the small planet. It lags
+   about half a second when she sets off, and can pass into walls (a
+   striped dissolve of 0.4 s at 85 s, then a close view over her shoulder).
+7. Outfit (108.4 s). The side buttons shrink away, arrows pop in, and the
+   camera swings half a circle through the shed wall in 1 s to face her.
+8. Left alone (117.5 to 123.9 s, the list open): the camera closes in over
+   3 s from full figure to a head-and-shoulders profile and holds it.
 
 ## 4. Models and scenes
 
-A round island town: a road with a white edge line, pavements, a small
-truck, utility poles and wires, signs, a vending machine, a post box, a
-wooden shed door, houses, a grassy rock hill, one broad tree, sea far
-off, birds that flock. Low polygon count, big flat faces, every edge
-inked. The girl walks and runs with a full cycle, hair buns and a
-shoulder bag. Other players, dressed differently, walk, run and jump past.
+A round island town: road, truck, lamp posts, signs, a shed, houses, a
+boat on staging under a crane, a footbridge, vending machines, trees, rock
+hills, birds, clouds. A man kneels repairing by the boat. Low polygon
+count, big flat faces, every edge inked. The girl walks and runs with a
+full cycle, hair buns and a shoulder bag. Other players, dressed
+differently, walk, run, jump a traffic cone and pass close to the camera.
 Network: 25 compressed mesh and texture files, about 1.1 MB.
 
 ## 5. Materials, light, effects
@@ -91,7 +96,8 @@ arrows. Loading and wipes are pure white. No dark mode or switch.
 The title is built of 3D blocks cut into maze-like letters, each about a
 twelfth of the screen high. All other words are a thin hand-lettered
 capital face. Speech text is about 1 percent of screen height (small: at
-1440 wide read as about 12 px), typed at about 30 letters a second; the
+1440 wide read as about 12 px), typed at about 35
+letters a second; the
 name tag is a white pixel face on blue. The name scrambles into dots for
 0.3 s between lines.
 
@@ -105,11 +111,11 @@ left corner and a play square past the right corner.
 
 ## 9. Menu and moving about
 
-No menu, footer, back or language switch. The checklist button opens a
-paper card (0.3 to 0.7 s: it grows from the button, then the lines write
-themselves in one by one). It lists five errands, each with a count: one
-of 1 for three of them, one of 2 for two. It stays open while one walks.
-Moving about is walking.
+No menu, footer, back or language switch. The checklist button opens a paper
+card (0.4 s: it grows from the button, then the lines write themselves top
+to bottom). It lists five errands, each with a count: one of 1 for three of
+them, one of 2 for two. It stays open while one walks. Moving about is
+walking.
 
 ## 10. Page changes
 
@@ -121,11 +127,11 @@ the street. 0.5 to 1.3 s, straight edge, about 8 degrees, eased.
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
 | Begin | yellow block | none seen | tumbles 0.6 s |
-| Play arrow | blue triangle | not seen | next line types |
+| Play arrow | blue triangle | no change | darkens, next line |
 | Checklist | list icon | not seen | card grows 0.4 s |
 | Music | note | not seen | note struck out |
 | Outfit | shirt | not seen | panel, camera swing |
-| Emote | face | not seen | not pressed |
+| Emote | face | no change | tray of ten icons |
 | Outfit arrows, X | grey, red X | not seen | X closes |
 
 On opening the panel the side buttons shrink to nothing in 0.15 s and the
@@ -138,7 +144,8 @@ System cursor only.
 - Drag to turn the camera.
 - Talk on with the arrow; read the errand list.
 - Outfit: four rows of left and right arrows (hair, top, skirt, shoes).
-- Emote button for a gesture (not tried).
+- Emote button: a white tray of ten small drawings (skull, box, paper
+  roll, hourglass, magnifier, compass, shoe, face, heart, hand).
 - Meet others: several strangers moved through the same street.
 - Errands are the goal; none was finished in our walk.
 
@@ -176,8 +183,10 @@ must search for them.
   as a stick.
 - The same four side buttons. Camera can end up inside the character's
   back, filling the screen (34 to 36 s of rec-052).
-- 60 frames a second. Tablet: could not be seen (no rental credit for
-  another machine at the time of the second visit).
+- 60 frames a second.
+- Tablet 768 x 1024: the same world framed tall, title letters two thirds
+  of the width, speech box nearly full width, the same four side buttons;
+  60 frames a second.
 
 ## 18. Speed
 
