@@ -45,9 +45,12 @@ filed for the account manager to look up.
 ## Approved pieces become posts (`src/approved-posts.ts`)
 
 Each released design or video deliverable with a rendered file becomes a
-post at its calendar slot, with an action held for the client. A slot
-just past moves to the next day at the same hour; one over a week old is
-left. Nothing is sent from this step.
+post at its calendar slot, with an action held for the client. The
+words are the released copy, whole; a set goes whole or not at all. A
+newer release moves a post nobody has answered; after an answer it needs
+a new hold. A slot just past moves to the next day at the same hour. A
+piece that cannot be a post is filed once for the account manager.
+Nothing is sent from this step.
 
 ## Silence approves a piece
 

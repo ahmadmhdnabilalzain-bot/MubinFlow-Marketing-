@@ -7,7 +7,7 @@ import {
 } from "./stops";
 import { triage, wordsOf } from "./triage";
 import { logError } from "./error-log";
-import { storeApprovedPosts } from "./approved-posts";
+import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
 import { localOf } from "./clock-time";
 import { fileChannelFigures } from "./client-memory";
@@ -251,22 +251,6 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   }
   await approvedPieces(e, client, at, out);
   return out;
-}
-
-/** Each approved piece not yet a post becomes one, held for the client.
- * A host with no document store has no pieces. */
-async function approvedPieces(e: JobEnv, client: string, at: string,
-  out: JobRan[]): Promise<void> {
-  const s = e.host?.ports?.store;
-  if (typeof s?.list !== "function" || typeof s.create !== "function") {
-    return;
-  }
-  try {
-    for (const r of await storeApprovedPosts(s, client, at)) {
-      if (r.state === "stored") out.push({ job: `piece-post:${r.piece}`,
-        slot: r.piece, state: "done" });
-    }
-  } catch (x) { out.push(jobFailed("piece-post", client, at, x)); }
 }
 
 async function runRow(e: JobEnv, row: JobRow, client: string, at: string,

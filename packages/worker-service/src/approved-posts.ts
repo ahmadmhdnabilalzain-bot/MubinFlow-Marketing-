@@ -1,14 +1,18 @@
 // The step that turns an approved piece into a scheduled post: the
-// piece's released design or video file, the words of its released copy
-// (else the calendar's hook), the platform and hour of its calendar
-// slot. It stores the post and an action held for the client; nothing
-// is sent from here. Ids come from the piece, so a second pass stores
-// nothing twice.
+// piece's released design or video files, the words of its released
+// copy, the platform and hour of its calendar slot. It stores the post
+// and an action held for the client; nothing is sent from here. Ids
+// come from the piece, so a second pass stores nothing twice. A newer
+// release moves a post nobody has answered; after an answer it needs a
+// new hold.
 import { createHash } from "node:crypto";
 import {
   marketingPayloadHash, MARKETING_ACTION_CLASSES,
 } from "@payroll/contract";
+import { marketingPlanSlots } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "@payroll/marketing/marketing";
+import { filesOf, type Job } from "./approved-files";
+import { tooLong, wordsOf } from "./approved-words";
 
 const CLASS = "publish-post-made-after-calendar-release";
 const HOUR = 3_600_000, DAY = 24 * HOUR;
@@ -21,9 +25,11 @@ const KINDS: Record<string, string> = { reel: "short-video",
 type Body = Record<string, any>;
 type Doc = { period?: string; key?: string; body: Body;
   envelope: { artifact: string; version: number; status: string } };
-type Job = { result?: string };
 export type ApprovedPost = { piece: string; post: string;
-  state: "stored" } | { piece: string; state: "left"; why: string };
+  state: "stored" | "updated" } | { piece: string; state: "left";
+  why: string };
+type Ctx = { s: MarketingStoreOps; client: string; at: string;
+  docs: Doc[]; jobs: Job[]; rows: Body[]; actions: Body[] };
 
 const idOf = (...parts: string[]) => {
   const h = createHash("sha256").update(parts.join("\n")).digest("hex");
@@ -31,42 +37,16 @@ const idOf = (...parts: string[]) => {
     h.slice(17, 20)}-${h.slice(20, 32)}`;
 };
 
-/** The newest released document of each artifact and piece. */
-function released(docs: Doc[]) {
+/** The newest version of each artifact and piece that `keep` takes. */
+function newest(docs: Doc[], keep: (d: Doc) => boolean) {
   const out = new Map<string, Doc>();
-  for (const d of docs) {
-    if (d.envelope.status !== "released") continue;
+  for (const d of docs.filter(keep)) {
     const k = `${d.envelope.artifact}|${d.key ?? d.period}`;
     if ((out.get(k)?.envelope.version ?? 0) < d.envelope.version) {
       out.set(k, d);
     }
   }
   return out;
-}
-
-/** The stored files of the piece: those the host rendered and kept. */
-function filesOf(piece: Doc, jobs: Job[]): string[] {
-  const rows: Body[] = piece.body.files ?? piece.body.assets?.files ?? [];
-  for (const r of rows) {
-    const hash = String(r.fileHash ?? "").slice(0, 24);
-    const found = hash && jobs.find((j) => j.result?.includes(hash));
-    // one file a post: the sizes are the same piece
-    if (found) return [found.result!];
-  }
-  return [];
-}
-
-/** The copywriter's words in the slot's language, else the hook. */
-function wordsOf(copy: Doc | undefined, said: Body): string {
-  const want = said.language === "both" ? ["en", "ar"] : [said.language];
-  const assets: Body[] = copy?.body.assets ?? [];
-  const lines = want.flatMap((lang) => {
-    const a = assets.find((x) => x.language === lang);
-    const w = a?.body?.[0]?.words ?? a?.headline?.[0]?.words;
-    return typeof w === "string" ? [w] : [];
-  });
-  return (lines.length ? lines.join("\n\n") : String(said.hook ?? ""))
-    .slice(0, 5000);
 }
 
 const slotAt = (slot: string) =>
@@ -91,39 +71,119 @@ function slotOf(calendar: Doc | undefined, piece: string): Slot | null {
   return slot && content && message ? { slot, content, message } : null;
 }
 
-async function store(s: MarketingStoreOps, client: string, d: Doc,
-  made: { s: Slot; media: string[]; words: string }, at: string) {
-  const piece = d.key!, kind = KINDS[made.s.content.contentType]!;
-  const id = idOf("post", client, d.period ?? "", piece);
-  const dueAt = dueOf(made.s.slot.slot, at);
-  const had = await s.get(client, "post", id);
-  const post = had.ok ? had.record : { id, client,
-    platform: made.s.slot.platform, kind, builtFrom: [{ artifact:
-      d.envelope.artifact, version: d.envelope.version }],
-    media: made.media, words: made.words, dueAt, state: "ready",
-    platformFields: {} };
-  if (!had.ok) {
-    const w = await s.create(client, "post", post as never);
-    if (!w.ok) throw new Error(`post ${piece}: ${w.message}`);
-  }
-  const { state: _state, ...body } = post as Body;
-  const person = MARKETING_ACTION_CLASSES.find((c) => c.id === CLASS)
+/** Whether the calendar starts a copy document for the piece. */
+const planned = (calendar: Doc, piece: string) => marketingPlanSlots([{
+  artifact: "content-calendar", version: calendar.envelope.version,
+  status: "released", period: calendar.period!, body: calendar.body }])
+  .triggers.some((t) => t.artifact === "copy-deliverable"
+    && t.key === piece);
+
+type Made = { slot: Slot; media: string[]; words: string;
+  builtFrom: { artifact: string; version: number }[] };
+
+/** What the post of a released piece holds now, or why it cannot. */
+function madeOf(c: Ctx, d: Doc): Made | { why: string } {
+  const released = newest(c.docs, (x) => x.envelope.status === "released");
+  const calendar = released.get(`content-calendar|${d.period}`);
+  const slot = slotOf(calendar, d.key!);
+  if (!slot) return { why: "no released calendar slot" };
+  const type = String(slot.content.contentType);
+  if (!KINDS[type]) return { why: "this kind is not posted" };
+  const files = filesOf(d.body.files ?? d.body.assets?.files ?? [],
+    c.jobs, type, String(slot.message.language));
+  if ("why" in files) return files;
+  const copy = newest(c.docs, () => true)
+    .get(`copy-deliverable|${d.key}`);
+  const said = wordsOf(copy, planned(calendar!, d.key!), slot.message);
+  if ("why" in said) return said;
+  const long = tooLong(slot.slot.platform, said.words, c.rows);
+  if (long) return { why: long };
+  return { slot, media: files.media, words: said.words,
+    builtFrom: [d, ...(copy ? [copy] : [])].map((x) => ({ artifact:
+      x.envelope.artifact, version: x.envelope.version })) };
+}
+
+const bodyOf = ({ state: _state, ...body }: Body) => body;
+const hashOf = (post: Body) =>
+  marketingPayloadHash("post", bodyOf(post) as never);
+const arabic = (words: string) => /[\u0600-\u06FF]/.test(words);
+
+async function hold(c: Ctx, post: Body, slot: Slot, id: string) {
+  const person = MARKETING_ACTION_CLASSES.find((x) => x.id === CLASS)
     ?.person ?? "client";
-  const w = await s.create(client, "action", {
-    id: idOf("action", client, id), client, classId: CLASS,
-    agent: "social-media-manager", platform: body.platform,
-    item: { type: "calendar-slot", id: made.s.slot.id },
-    carriesArabic: /[\u0600-\u06FF]/.test(made.words),
-    payload: { type: "post", ref: id,
-      hash: marketingPayloadHash("post", body as never) },
-    dueAt: body.dueAt, notAfter: new Date(Date.parse(body.dueAt)
+  const w = await c.s.create(c.client, "action", { id, client: c.client,
+    classId: CLASS, agent: "social-media-manager",
+    platform: post.platform,
+    item: { type: "calendar-slot", id: slot.slot.id },
+    carriesArabic: arabic(post.words),
+    payload: { type: "post", ref: post.id, hash: hashOf(post) },
+    dueAt: post.dueAt, notAfter: new Date(Date.parse(post.dueAt)
       + 72 * HOUR).toISOString(), idempotencyKey: `piece-${id}`,
     allowedBy: { by: "awaiting", person }, state: "held",
     attempts: 0 } as never);
-  if (!w.ok && w.code !== "exists") {
-    throw new Error(`action ${piece}: ${w.message}`);
+  if (!w.ok && w.code !== "exists") throw new Error(`action: ${w.message}`);
+}
+
+async function swap(c: Ctx, collection: "post" | "action", next: Body) {
+  const had = await c.s.get(c.client, collection, next.id);
+  if (!had.ok) throw new Error(`${collection}: ${next.id} is gone`);
+  const w = await c.s.replace(c.client, collection, next as never,
+    had.version);
+  if (!w.ok) throw new Error(`${collection}: ${w.message}`);
+}
+
+const fresh = async (c: Ctx, d: Doc, m: Made, id: string) => {
+  if (Date.parse(c.at) - slotAt(m.slot.slot.slot) > LATEST) {
+    return left(d, "its slot is long past");
   }
-  return { id, fresh: w.ok };
+  const post = { id, client: c.client, platform: m.slot.slot.platform,
+    kind: KINDS[m.slot.content.contentType]!, builtFrom: m.builtFrom,
+    media: m.media, words: m.words, dueAt: dueOf(m.slot.slot.slot, c.at),
+    state: "ready", platformFields: {} };
+  const w = await c.s.create(c.client, "post", post as never);
+  if (!w.ok) throw new Error(`post ${d.key}: ${w.message}`);
+  await hold(c, post, m.slot, idOf("action", c.client, id));
+  return { piece: d.key!, post: id, state: "stored" as const };
+};
+
+const left = (d: Doc, why: string): ApprovedPost =>
+  ({ piece: d.key!, state: "left", why });
+
+/** A post already stored: moved to the newer release where nobody has
+ * answered it, held anew where the client sent it back. */
+async function follow(c: Ctx, d: Doc, m: Made, had: Body):
+Promise<ApprovedPost | null> {
+  const mine = c.actions.filter((a) => a.payload?.ref === had.id);
+  const live = mine.find((a) => a.state !== "cancelled");
+  const next = { ...had, media: m.media, words: m.words,
+    builtFrom: m.builtFrom };
+  const same = hashOf(next) === hashOf(had);
+  if (!live) {
+    // no action yet, or the client sent the old words back
+    if (mine.length && same) return null;
+    const post = { ...next, state: "ready" };
+    if (!same || had.state !== "ready") await swap(c, "post", post);
+    await hold(c, post, m.slot, idOf("action", c.client, had.id,
+      ...(mine.length ? [hashOf(post)] : [])));
+    return { piece: d.key!, post: had.id, state: "stored" };
+  }
+  if (same && live.payload.hash === hashOf(had)) return null;
+  if (live.state !== "held" || live.allowedBy?.by !== "awaiting") {
+    return same ? null
+      : left(d, "a newer version is released after the answer");
+  }
+  if (!same) await swap(c, "post", next);
+  await swap(c, "action", { ...live, carriesArabic: arabic(next.words),
+    payload: { ...live.payload, hash: hashOf(next) } });
+  return { piece: d.key!, post: had.id, state: "updated" };
+}
+
+async function one(c: Ctx, d: Doc): Promise<ApprovedPost | null> {
+  const id = idOf("post", c.client, d.period ?? "", d.key!);
+  const had = await c.s.get(c.client, "post", id);
+  const m = madeOf(c, d);
+  if ("why" in m) return left(d, m.why);
+  return had.ok ? follow(c, d, m, had.record as Body) : fresh(c, d, m, id);
 }
 
 async function listed<T>(s: MarketingStoreOps, client: string,
@@ -133,35 +193,23 @@ async function listed<T>(s: MarketingStoreOps, client: string,
   return l.records.map((r) => r.record as T);
 }
 
-/** Every approved piece of the client that is not yet a post. A piece
- * that cannot be one is named with why. */
+/** Every approved piece of the client that is not yet a post, or has a
+ * newer release. A piece that cannot be one is named with why. */
 export async function storeApprovedPosts(s: MarketingStoreOps,
   client: string, at: string): Promise<ApprovedPost[]> {
-  const docs = released(await listed<Doc>(s, client, "document"));
-  const pieces = [...docs.values()].filter((d) => d.key
-    && /^(design|video)-deliverable$/.test(d.envelope.artifact));
+  const docs = await listed<Doc>(s, client, "document");
+  const pieces = [...newest(docs, (d) => d.envelope.status === "released"
+    && !!d.key && /^(design|video)-deliverable$/.test(
+    d.envelope.artifact)).values()];
   if (pieces.length === 0) return [];
-  const jobs = await listed<Job>(s, client, "media-job");
+  const c: Ctx = { s, client, at, docs,
+    jobs: await listed<Job>(s, client, "media-job"),
+    rows: await listed<Body>(s, client, "capability"),
+    actions: await listed<Body>(s, client, "action") };
   const out: ApprovedPost[] = [];
   for (const d of pieces) {
-    const left = (why: string) => out.push({ piece: d.key!,
-      state: "left", why });
-    const slot = slotOf(docs.get(`content-calendar|${d.period}`), d.key!);
-    if (!slot) { left("no released calendar slot"); continue; }
-    if (!KINDS[slot.content.contentType]) {
-      left("this kind is not posted"); continue;
-    }
-    if (Date.parse(at) - slotAt(slot.slot.slot) > LATEST) {
-      left("its slot is long past"); continue;
-    }
-    const media = filesOf(d, jobs);
-    if (media.length === 0) { left("no rendered file is kept"); continue; }
-    const words = wordsOf(docs.get(`copy-deliverable|${d.key}`),
-      slot.message);
-    const got = await store(s, client, d, { s: slot, media, words }, at);
-    if (got.fresh) {
-      out.push({ piece: d.key!, post: got.id, state: "stored" });
-    }
+    const got = await one(c, d);
+    if (got) out.push(got);
   }
   return out;
 }
