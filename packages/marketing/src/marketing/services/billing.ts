@@ -196,8 +196,16 @@ async function plan(e: Env, i: PlanIn, w: Who,
     keyParts: [i.client, "plan", i.period],
     part: { kind: "plan", planApproval: i.id,
       contentCreatingBudget: amount },
-    bind: (tx, chargeId) => tx.create(i.client, "plan-approval",
-      record(chargeId)) });
+    bind: async (tx, chargeId) => {
+      // an approval left on a charge that failed moves to the paid one
+      const cur = await tx.get(i.client, "plan-approval", i.id);
+      if (!cur.ok) {
+        return tx.create(i.client, "plan-approval", record(chargeId));
+      }
+      return cur.record.charge === chargeId ? marketingOk()
+        : tx.replace(i.client, "plan-approval", record(chargeId),
+          cur.version);
+    } });
 }
 
 async function topUp(e: Env, input: unknown) {
