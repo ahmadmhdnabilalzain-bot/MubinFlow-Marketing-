@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2794,
-   "bytes": 14957220
+   "bytes": 14957591
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42907,9 +42907,9 @@
       "tracing-art.md": [
        "Tracing Art",
        "set in depth, ending in a moving map of thousan...",
-       "feb8d6e108469e86",
+       "6959a56cc879f109",
        "studies",
-       8771
+       9142
       ],
       "umami-land.md": [
        "Umami Land",

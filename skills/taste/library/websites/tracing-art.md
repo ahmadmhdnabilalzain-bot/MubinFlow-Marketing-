@@ -203,3 +203,11 @@ screens to scroll, long stretches with nothing new, tiny captions.
 - A small client: the same with real photographs and CSS depth, ten
   screens, not seventy-five, and a contact at the end.
 - Use it as an idea to adapt, never a scene to copy.
+
+## Second look
+23 December 2026, by a second reader, from the stored recordings. Nothing
+wrong found at this depth: read at one picture every two to three seconds,
+five of six desktop sheets and the phone, no close-ups. Panel, record card
+and title-ribbon timings stand on the first reader's word.
+
+Unseen: the not-found page, link destinations, frame rate, the tablet.
