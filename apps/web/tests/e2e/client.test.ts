@@ -122,7 +122,7 @@ describe("the client's side", () => {
     await p.click("button:has-text('Save this step')");
     await p.waitForSelector("main [role=alert]");
     expect(await p.locator("main [role=alert]").innerText())
-      .toContain("No card number here.");
+      .toContain("We saw a card number");
     await ctx.close();
   }, 120_000);
 

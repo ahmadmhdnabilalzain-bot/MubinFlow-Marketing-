@@ -50,7 +50,8 @@ export default async function Messages({ searchParams }: {
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
   const orders = await (await signupWorld()).book.orders(seat.client);
-  const website = orders.filter((o) => o.service === sid).at(-1);
+  const website = orders
+    .filter((o) => o.service === sid && !o.replacedBy).at(-1);
   // a content order files its form (SOC-17) before its chat opens
   const form = sid === SOCIAL_SERVICE && website
     ? await filedForm(seat, website.id) : null;

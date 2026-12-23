@@ -61,7 +61,7 @@
     "bad-days": "Write the number of days: a whole number, at least 1.",
     "bad-input": "Something is missing or not right. Please check it.",
     "invalid-input": "Something is missing or not right. Please check it.",
-    "card-number-refused": "No card number here. Pay on our secure page.",
+    "card-number-refused": "We saw a card number; it was not kept. Remove it.",
     "newer-version": "There is a newer version. Please have another look.",
     "document-not-ready": "This is not ready yet. We will tell you when it is.",
     "withdrawn": "This was withdrawn.",
@@ -1309,6 +1309,11 @@
     "profile": "Company Profile & Business Kit"
   },
   "signup": {
+    "change": {
+      "title": "You have an unpaid order",
+      "own": "Change its dates",
+      "more": "Keep it, and add another"
+    },
     "brand": "MubinFlow - Marketing",
     "email": {
       "title": "Start with your e-mail",
@@ -1465,6 +1470,7 @@
       "past-start": "The plan cannot start before today.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This package is paid.",
+      "order-replaced": "Dates changed: old page closed. Pay this order.",
       "other": "Something did not work. Please try again.",
       "mobile-required": "Please give your mobile number.",
       "bad-mobile": "Please give a UAE mobile number, such as 050 123 4567.",

@@ -8,6 +8,49 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "signup-change": {
+   "title": [
+    "You have an unpaid order"
+   ],
+   "own": [
+    "Change its dates"
+   ],
+   "more": [
+    "Keep it, and add another"
+   ]
+  },
+  "testimonial": {
+   "filed": [
+    "Filed from your answer, word for word: {",
+    "list}"
+   ],
+   "none": [
+    "We filed no testimonial from that answer",
+    "."
+   ],
+   "quote": [
+    "Not filed, put the exact words in quotat",
+    "ion marks: {text}"
+   ],
+   "name": [
+    "Not filed, who said it? Add the name: {t",
+    "ext}"
+   ],
+   "agreed": [
+    "Not filed, did they agree to it being sh",
+    "own? Add (agreed): {text}"
+   ],
+   "form": [
+    "Send it like this: \"words\" - Name (agree",
+    "d)."
+   ]
+  },
+  "signup-error": {
+   "order-replaced": [
+    "Dates changed: old page closed. Pay this o",
+    "rder."
+   ]
+  },
   "site-forms": {
    "digest": [
     "{count} more enquiries from your website form"

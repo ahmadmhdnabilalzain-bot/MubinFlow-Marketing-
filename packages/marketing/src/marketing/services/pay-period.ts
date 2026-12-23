@@ -8,8 +8,10 @@ import {
 } from "@payroll/engine/marketing";
 import {
   MarketingCharge, MarketingPlanApproval, marketingPeriodKey,
+  type MarketingPlanPeriod,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
+import { marketingFreeBeforePayment } from "./pre-payment";
 import { marketingKeyedId } from "./common";
 
 /** The state of one client's period (its key), read from the store. A
@@ -22,6 +24,11 @@ export async function marketingPeriodPayment(store: MarketingStore,
   if (!l.ok) return { period, paid: false, note: "plans unreadable" };
   const a = l.records.map((r) => r.record)
     .sort((x, y) => y.approvedAt.localeCompare(x.approvedAt))[0];
+  // the approval's own charge decides; a paid order of the period counts
+  // only where no charge of an approval says otherwise
+  if (a?.charge === undefined && await paidOrder(store, client, period)) {
+    return { period, paid: true };
+  }
   if (a === undefined) return { period, paid: false,
     note: "no approved plan" };
   if (a.charge === undefined) return { period, paid: marketingPlanInForce(
@@ -32,6 +39,27 @@ export async function marketingPeriodPayment(store: MarketingStore,
     false, chargeState: c.record.state });
   return paid ? { period, paid } : { period, paid,
     note: `charge ${c.record.state}` };
+}
+
+/** A paid order, of any service but the study, whose period this is. */
+async function paidOrder(store: MarketingStore, client: string,
+  period: string): Promise<boolean> {
+  const l = await store.list(client, "signup-order", (o) =>
+    o.state === "paid" && o.tier !== "study" && marketingPeriodKey(
+      o.period as MarketingPlanPeriod) === period);
+  return l.ok && l.records.length > 0;
+}
+
+/** May an agent step on this document run? The one rule over the whole
+ * step walk: nothing runs for a period that is not paid, and the study
+ * that is paid for (or given free) is not stopped. */
+export async function marketingStepGate(store: MarketingStore,
+  gate: (client: string, period: string) => Promise<SpendVerdict>,
+  s: { client: string; period: string; artifact: string }):
+  Promise<SpendVerdict> {
+  if ((await gate(s.client, s.period)).ok) return { ok: true };
+  if (await marketingFreeBeforePayment(store, s)) return { ok: true };
+  return gate(s.client, s.period);
 }
 
 /** The gate a walk or a queue worker holds: asks, then decides. */

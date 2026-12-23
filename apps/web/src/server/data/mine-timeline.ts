@@ -111,6 +111,7 @@ async function subjectOf(s: Store, client: string,
   const job = jobs.at(-1);
   const l = await s.list(client, "signup-order");
   const orders = (l.ok ? l.records.map((r) => r.record) : [])
+    .filter((o) => !o.replacedBy)
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   if (!job) return { job, order: orders.at(-1) };
   const claimed = new Set(jobs.map((j) => j.order));

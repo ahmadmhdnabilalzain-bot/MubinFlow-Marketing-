@@ -23,6 +23,7 @@ export default async function AdsPreview({ params, searchParams }: {
   searchParams: Promise<{ r?: string; e?: string }> }) {
   const { order, plan } = await params;
   const q = await searchParams;
+  const refusal = await getTranslations("refusal");
   const told = said(q.r);
   const seat = await requireClientPerson();
   const door = await adsDoor();
@@ -35,8 +36,9 @@ export default async function AdsPreview({ params, searchParams }: {
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
-      {t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
-        : "failed")}</p> : told
+      {q.e === "card" ? refusal("card-number-refused")
+        : t(q.e === "role" ? "refused" : q.e === "too-long" ? "tooLong"
+          : "failed")}</p> : told
       ? <p role="status" className={`${SM} rounded-xl border p-3`}>
         {t(`said.${told}` as never)}</p> : null}
     <Card><p className="font-medium" data-testid="budget">
