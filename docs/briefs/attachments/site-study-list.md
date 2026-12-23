@@ -108,7 +108,12 @@ first studies told WHAT is there; they must also tell HOW it behaves.
   moment again at thirty a second, close up.
 - All other recordings: one picture a second, to find what the study
   does not mention; what is found is opened at ten or thirty.
-- One sheet at a time, at full size: shrunk sheets hide thin lines.
+- Sheets are opened at full size: shrunk sheets hide thin lines.
+- At most eight pictures in one go, and what they show is written down
+  before the next eight. With more, some never arrive ("media removed")
+  though they count as opened. `node tools/sheets-seen.mjs <folder>`
+  says how many were seen and which to open again: its number is the one
+  the study states.
 
 ## Second look
 
