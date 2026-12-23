@@ -131,7 +131,7 @@
   },
   {
    "id": "real-estate-architecture-hospitality",
-   "guide": null,
+   "guide": "library/sector-bars/real-estate-architecture-hospitality.md",
    "references": [
     {
      "name": "Hubtown",
