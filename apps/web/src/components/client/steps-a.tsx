@@ -67,6 +67,18 @@ export async function Files({ v }: { v: SetupView }) {
   </section></>;
 }
 
+/** The way to the reading-only link of a TikTok advertising account. */
+async function AdsAccountLine() {
+  const t = await getTranslations("me.adsRead");
+  return <p className="text-sm">
+    <Link href="/client/connect/tiktok-ads-account"
+      data-testid="connect-tiktok-ads-account"
+      className="inline-flex min-h-11 items-center gap-2 font-medium">
+      <Plug size={14} aria-hidden />{t("link")}</Link>
+    <span className="block text-ink-2">{t("line")}</span>
+  </p>;
+}
+
 export async function Platforms({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
   const url = (p: string) => v.links.find((l) => l.platform === p);
@@ -98,6 +110,7 @@ export async function Platforms({ v }: { v: SetupView }) {
         </div>
       </div>;
     })}
+    <AdsAccountLine />
     <p className="text-xs text-ink-2">{t("platformsNote")}</p>
     <Button type="submit">{t("save")}</Button>
   </form>;
