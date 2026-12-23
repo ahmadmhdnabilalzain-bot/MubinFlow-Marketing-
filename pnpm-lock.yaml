@@ -1857,6 +1857,9 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-field-library':
+        specifier: workspace:*
+        version: link:../field-library
       '@payroll/marketing-package-plan':
         specifier: workspace:*
         version: link:../package-plan
