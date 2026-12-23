@@ -12,3 +12,6 @@ order now stands at ready-to-judge (website-concept-pictures)
 Tests run and passed with this change: the site, web and website test
 files up to web-scroll-block (880), then the shader pointer, website,
 generation loop and pre-make files (121).
+The marquee scroll block in a real browser (web-scroll-block): the built
+page carries its pause button. After the merge of the base, 58 tests of
+the touched files passed.
