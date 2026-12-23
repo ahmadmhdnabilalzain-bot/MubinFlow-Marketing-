@@ -10,7 +10,7 @@
 
 The owner's order of work today (5aa, 5ab): FIRST finish the audit and
 give him one plan of all fixes and upgrades; then everything else, the
-whole app ready for customers. He stays awake; no due date is moved.
+whole app ready for customers, worked on without a break (5ae).
 - The READING is finished: `node tools/audit-read.mjs status` shows
   3,826 of 3,826. The audit is closed only when every serious fault is
   mended and all checks are green.
@@ -35,11 +35,11 @@ whole app ready for customers. He stays awake; no due date is moved.
   real agents, brief docs/briefs/w-whole-order.md (five lanes).
 - The app's look (4wx, 5ac): he picked direction B. Our agents are
   making the screens (tools/app-look.mjs run, in the lead's side copy);
-  he says yes to the finished screens before `apply`. Due the 24th.
+  he says yes to the finished screens before `apply`.
 - Library (4yk, 5ad): the six library lanes are REFUSED and closed;
   their branches (claude/w-library-*) are never joined. A design enters
-  only through tools/lib/library-door.mjs. 4yk is due today and stays
-  open: tools/ledger-map.test.mjs is red from the 24th until he decides.
+  only through tools/lib/library-door.mjs.
+- No date presses any unit (5ae): never ask him about one again.
 - With the owner, asked once, no answer yet: prices of the five services;
   the keys for payment, sign-up e-mail, hosting and our agents (secure
   form only); children in client pictures; the price of outside talent;
@@ -59,8 +59,7 @@ whole app ready for customers. He stays awake; no due date is moved.
 - REFUSED by the owner on 23 December (4zs, 4zu): every social piece so
   far; none is reused. The set starts again from the ideas; he reads the
   words and script before any render.
-- The 23 late rules are due on 31 December (4zv). Pull request 67 is
-  merged only when all checks pass.
+- Pull request 67 is merged only when all checks pass.
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.

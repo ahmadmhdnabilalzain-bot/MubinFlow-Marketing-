@@ -1209,5 +1209,14 @@
    "tools/library-door.test.mjs"
   ],
   "why": "a design with no record of all four steps fails the check"
+ },
+ {
+  "id": "5ae",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "dates moved on his word; the check still names each open rule"
  }
 ]
