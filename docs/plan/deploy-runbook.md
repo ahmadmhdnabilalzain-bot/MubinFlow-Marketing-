@@ -175,9 +175,9 @@ Paths the app writes and reads (set to a persistent disk):
   `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
   `MARKETING_OPERATOR_CLIENT`. **missing**: choose the folders.
 - `MARKETING_PAID_JOBS`: the record of paid renders not yet collected,
-  so none is bought twice after a deploy. **ready**: unset, it is
-  `.paid-jobs` in `MF_JOBS_ROOT`; set it only to use another disk that
-  survives a deploy.
+  so none is bought twice after a deploy. **ready**: the image sets it to
+  `/var/lib/marketing/paid-jobs`; mount a volume there. A live host
+  refuses paid renders without it.
 - `MARKETING_SITE_HOST_IP`, `MARKETING_SITE_HOST_CNAME`: the address
   and name a client's own domain points at when the site is delivered
   by hosting. `MARKETING_OPERATIONS_EMAIL`: where the invitations go.

@@ -8,6 +8,8 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { keptThenLetGo, paidJobsDir }
+  from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
@@ -129,14 +131,15 @@ export async function genFilmPorts(o) {
   const ctx = () => ({ client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 900_000, filmDelivery: 'inline', ceilings: {},
     checklist: CHECKLIST, references: [], planId: planIdOf(o.jobsRoot,
-      o.job), sleep: (ms) => new Promise((r) => setTimeout(r, ms)) });
+      o.job), sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+    jobs: paidJobsDir() });
   const metered = (step, fn) => withUsage({ job: o.job, step,
     role: 'media-generation', service: 'social-content',
     root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
   const send = async (step, op, run = m.runFalOp) => {
     const got = await metered(step, () => run(ctx(), op));
     if (got.ok === false) throw new Error(got.message);
-    return got;
+    return keptThenLetGo(o.jobsRoot && paidJobsDir(), got);
   };
   const planned = (op) => { if (op.ok === false) throw new Error(
     `plan refused: ${op.message}`); return op; };

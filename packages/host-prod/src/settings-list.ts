@@ -124,7 +124,7 @@ const HOST = rows("optional", [
     "searches keep word order only"],
   ["MARKETING_PAID_JOBS", "folder that records paid renders not yet "
     + "collected; on a disk that survives a restart",
-    "`.paid-jobs` in MF_JOBS_ROOT, else the home folder"],
+    "a live host refuses paid renders"],
 ]);
 
 const WEB = rows("optional", [

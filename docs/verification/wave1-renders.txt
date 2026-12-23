@@ -74,3 +74,10 @@ the usage gateway, sockets, a killed process, ffmpeg, the scorer.
     scene: tv,bt709,bt709,bt709
     fx: tv,bt709,bt709,bt709
     joined: tv,bt709,bt709,bt709
+
+9. Two real processes on one records folder, the first killed
+  killed before sending: purchases 1; second process: DELIVERED
+  killed after sending: purchases 1; second process: REFUSED runpod: an earlier
+    submit of this work got no answer
+  killed during the wait: purchases 1; second process: DELIVERED
+  killed before storing: purchases 1; second process: DELIVERED

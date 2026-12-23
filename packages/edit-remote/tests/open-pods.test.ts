@@ -218,11 +218,12 @@ describe("a young pod a killed run left", () => {
     let posts = 0, ends = 0, jobUrl = "";
     let manifest: Uint8Array = new Uint8Array();
     let kept: [string, string] | null = null, dead = true;
+    let gone = false, reads = 0;
     const inner = seam(env, async (r) => {
-      if (r.method === "DELETE") { ends++; return Response.json({}); }
+      if (r.method === "DELETE") {
+        ends++; gone = !dead; return Response.json({});
+      }
       if (r.method === "GET") {
-        env.BUCKET.m.set(keyOf(jobUrl), manifest);
-        await finish(env, jobUrl);
         return Response.json({ pods: [{ id: "p1", name: kept![1] }] });
       }
       posts++;
@@ -238,6 +239,11 @@ describe("a young pod a killed run left", () => {
         kept = [f, JSON.parse(text).name];
         fs.writeFileSync(path.join(dir, "young.json"), text);
         throw new Error("killed here");
+      }
+      // the render finishes a while later, unless its pod was ended
+      if (!dead && !gone && url.includes("status.json") && ++reads === 4) {
+        env.BUCKET.m.set(keyOf(jobUrl), manifest);
+        await finish(env, jobUrl);
       }
       return inner(u, i);
     }) as typeof fetch;
