@@ -29729,6 +29729,31 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5ax",
+   "source": {
+    "ledger": "5ax",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"maybe these guidelines for cinematic movies would help\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The guide reaches every film agent's call, the shape set ",
+    "by platform; Blender blocking, title kit and finishing ",
+    "steps, each with a check."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

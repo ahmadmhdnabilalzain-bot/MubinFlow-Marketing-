@@ -2123,3 +2123,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   videos must 2 was more realistic".
 - 5aw: "so confirm first that the pool contains the exact guidelines for every
   model fully". Checked the same day: it did not.
+- 5ax: both are our film agents' method, the shape follows the platform, and
+  where a maker's page or an earlier decision of his differs the guide's last
+  part says which holds (`docs/briefs/attachments/owner-film-guide.md`).
