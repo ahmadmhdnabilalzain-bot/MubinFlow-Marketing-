@@ -43,7 +43,10 @@ function rig() {
     tell: async (_o, key, kind, line, _at, link) => {
       if (!said.some((m) => m.key === key)) said.push({ key, kind,
         en: line.en, ...(link ? { link } : {}) });
-    } };
+    },
+    // the sender stands in: what was queued has gone
+    heard: async (_o, key, shownAt) => said.some((m) => m.key === key)
+      ? { window: 48, since: shownAt } : null };
   return { said, zips, revised, p };
 }
 const paid = (): SearchOrder => {

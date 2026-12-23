@@ -5,6 +5,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { JOBS } from "../src/jobs-table";
 import { memoryRecords } from "../src/records";
+import { sending } from "./sender-kit";
 import { plainProblems, queuedMessages } from "../src/client-messages";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import type { JobPorts } from "../src/types";
@@ -29,7 +30,7 @@ const fx = (id: string, level: FindingIn["level"]): FindingIn => ({ id,
   level, owner: "seo-specialist", count: 1, evidence: ev });
 
 function rig(over: Partial<SearchJobPorts> = {}) {
-  const records = memoryRecords();
+  const records = sending(memoryRecords());
   const notified: unknown[] = [];
   const ports: SearchJobPorts = { rules,
     audit: async (s) => (s === "audit-onpage"
