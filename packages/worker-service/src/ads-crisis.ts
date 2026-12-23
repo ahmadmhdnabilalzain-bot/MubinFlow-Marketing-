@@ -31,6 +31,7 @@ import { causesBySubject, type CrisisCause } from "./ads-crisis-cause";
 import {
   countsLive, settle, syncLaunched, want, wanted,
 } from "./ads-switch";
+import { alertNotStopped, liftedNotYet } from "./ads-mend-words";
 import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -244,8 +245,11 @@ async function raised(c: Ctx, found: SpikeAlarm[],
     const cause = why.get(a.subject);
     note(c.s, c.at, `alarm ${a.key} level ${a.level}; playbook ${PLAYBOOK}`
       + (cause ? `; cause from ${cause.by}: ${cause.words}` : ""));
-    await tell(c, `${a.key}/${a.level}`, alertWords(a.subject, a.level,
-      a.routeToAccountManager, /signals [^;]*volume/.test(a.figures)));
+    // "paused" is said only when the platforms say so
+    await tell(c, `${a.key}/${a.level}`, failed.length > 0
+      ? alertNotStopped(nameOf(a.subject).en)
+      : alertWords(a.subject, a.level, a.routeToAccountManager,
+        /signals [^;]*volume/.test(a.figures)));
     if (failed.length > 0) await tell(c, `${a.key}/pause-failed`,
       notPaused(failed));
   }
@@ -297,8 +301,11 @@ async function pass(c: Ctx, platforms: AdsPlatform[]): Promise<JobRan> {
       { name: n.en }, { name: n.ar }));
   }
   await restart(c);
+  // "your ads start again" is said only when they have
+  const clear = openOf(c.s).length === 0;
   for (const a of done) await tell(c, `lifted/${a.key}/${c.at}`,
-    liftedWords(openOf(c.s).length === 0));
+    clear && Object.keys(c.s.paused).length > 0 ? liftedNotYet()
+      : liftedWords(clear));
   await c.e.records.put(CRISIS, keyOf(c.client, c.order), c.s);
   return { job, slot: c.at, state: openOf(c.s).length > 0
     ? "waiting-client" : "done" };

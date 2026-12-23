@@ -63,3 +63,19 @@ export function heldBackWords(x: AdsPlatform): Words {
     + "arrange it with you.";
   return { en, ar: en };
 }
+
+/** A comment alarm while an ad has not yet answered paused. */
+export function alertNotStopped(name: string): Words {
+  const en = `We have seen comments on ${name} that complain or make `
+    + "serious claims. No automatic reply goes out. We are stopping your "
+    + "ads and have not been able to yet. Please read the comments and "
+    + "tell us the line you want.";
+  return { en, ar: en };
+}
+
+/** A lifted hold whose ads have not started again yet. */
+export function liftedNotYet(): Words {
+  const en = "Thank you: you lifted the hold. Your ads have not started "
+    + "again yet; our team has been told and we are trying again.";
+  return { en, ar: en };
+}

@@ -46,6 +46,9 @@ describe("a restart one platform refuses", () => {
       expect(w.state.get("meta-c1")).toBe("paused");
       expect((await w.records.list("senior-queue")).length)
         .toBeGreaterThan(0);
+      const said = (await w.msgs()).map((m) => m.en).join(" ");
+      expect(said).toContain("have not started again yet");
+      expect(said).not.toContain("Your ads start again");
       w.ports.writers.meta!.start = start;
     });
 });
