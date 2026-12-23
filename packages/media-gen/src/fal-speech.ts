@@ -53,19 +53,24 @@ export function planFalSpeech(a: SpeechArgs): SpeechOp | Failure {
 const audioOf = (j: Record<string, any>) =>
   typeof j.audio?.url === "string" ? j.audio.url : undefined;
 
+/** The release of a job's record, passed on to whoever stores. */
+const letGo = (x: { stored?: () => void }) =>
+  x.stored ? { stored: x.stored } : {};
+
 /** Sends a planned line; returns the audio bytes and the table cost. */
 export async function runFalSpeech(c: CallContext, op: SpeechOp):
-Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number }
+Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number;
+  stored?: () => void }
 | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
   const got = await runQueued(c, { ...falSpec(op.endpoint, op.body,
     "speech"), fileUrl: audioOf }, "fal");
   if (!got.ok) return got;
-  got.got.stored?.();
   if (got.got.bytes.length === 0) return charged(
     "fal: the answer held no audio", op.cost, "by table");
-  return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost };
+  return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost,
+    ...letGo(got.got) };
 }
 
 export type DubArgs = { film: Uint8Array; seconds: number;
@@ -91,7 +96,8 @@ export function planFalDub(a: DubArgs): DubOp | Failure {
 
 /** Sends a planned dub; returns the dubbed sound. */
 export async function runFalDub(c: CallContext, op: DubOp):
-Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number }
+Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number;
+  stored?: () => void }
 | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
@@ -99,8 +105,8 @@ Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number }
     "dubbed sound"), fileUrl: audioOf, meter: { seconds: op.seconds } },
   "fal");
   if (!got.ok) return got;
-  got.got.stored?.();
-  return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost };
+  return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost,
+    ...letGo(got.got) };
 }
 
 /** Which provider speaks: ElevenLabs when its key is named in the
@@ -145,6 +151,6 @@ export const falVoice: MediaAdapter = {
     if (!got.ok) return got;
     return { ok: true, made: { bytes: got.bytes, extension: "mp3",
       model: r.model, cost: got.cost, costBasis: "by table",
-      providerRequestId: got.id } };
+      providerRequestId: got.id, ...letGo(got) } };
   },
 };

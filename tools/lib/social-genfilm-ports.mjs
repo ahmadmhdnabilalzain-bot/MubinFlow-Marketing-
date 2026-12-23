@@ -288,6 +288,7 @@ export async function genFilmPorts(o) {
         const dub = await metered('social-film-dub', () => m.dubAudio(c(),
           { film, seconds: secs, language, sourceLanguage, via: 'fal' }));
         if (dub.ok === false) throw new Error(dub.message);
+        keptThenLetGo(o.jobsRoot && paidJobsDir(), dub);
         // the dub is paid for: if the re-timing call fails, keep it and
         // lay it under the shot (a free local join), said as such
         try {
