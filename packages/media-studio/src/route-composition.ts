@@ -5,7 +5,8 @@ import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  marketingStudioRender, marketingStudioStill, marketingStudioValidate,
+  marketingStudioDrawnRefusals, marketingStudioRender,
+  marketingStudioStill, marketingStudioValidate,
 } from "@payroll/marketing-studio";
 import { ff } from "./ff";
 import { withoutAnchors } from "./retime";
@@ -52,6 +53,8 @@ function refusal(source: string, file: string, i: RouteInput) {
   try { raw = JSON.parse(source); } catch {
     return "the composition is not valid JSON";
   }
+  const drawn = marketingStudioDrawnRefusals(raw);
+  if (drawn.length) return drawn.join("; ");
   const v = marketingStudioValidate(raw, { finished: i.mode === "final" });
   if (!v.ok) return v.refusals.map((r) => `${r.where}: ${r.message}`)
     .join("; ");

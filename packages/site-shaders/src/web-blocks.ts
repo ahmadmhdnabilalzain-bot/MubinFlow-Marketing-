@@ -3,10 +3,9 @@
 import type { JsonSchema, WebBlockDescriptor }
   from "../../site-runtime/src/web-blocks";
 
-/** The pieces a page may place. "orb" is listed so that the build can
- * refuse it in words (the owner's bans, ui-bans-2 part C). */
-export const FX_PIECE_NAMES = ["tunnel", "helix", "tilt", "blob", "glass",
-  "sculpt", "star", "beams", "orb"] as const;
+/** The pieces a page may place: cards of the order's own pictures, and
+ * light. The solid pieces draw objects in code and are refused. */
+export const FX_PIECE_NAMES = ["tunnel", "helix", "tilt", "beams"] as const;
 /** The pieces that show the order's own pictures as cards. */
 export const FX_CARD_NAMES = ["tunnel", "helix", "tilt"] as const;
 
@@ -15,9 +14,10 @@ const HEX = "^#[0-9a-fA-F]{6}$";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "fx-piece", package: "@payroll/marketing-site-shaders",
     family: "scene", kind: "mount", mount: "mount",
-    what: "A 3D piece.",
+    what: "The order's pictures on moving cards, or falling " +
+      "light beams.",
     props: { type: "object", additionalProperties: false, properties: {
-      name: { type: "string", default: "blob", enum: FX_PIECE_NAMES,
+      name: { type: "string", default: "beams", enum: FX_PIECE_NAMES,
         description: "The piece" } as JsonSchema,
       colours: { type: "array", default: [], minItems: 0, maxItems: 6,
         items: { type: "string", pattern: HEX },

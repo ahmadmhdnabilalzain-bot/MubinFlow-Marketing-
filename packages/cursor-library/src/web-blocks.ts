@@ -1,10 +1,14 @@
 // The web block this package lists for the catalogue (R1): one of the
-// 41 cursors, drawn over the mount.
+// cursors that draw no object, over the mount.
 import type { JsonSchema, WebBlockDescriptor }
   from "../../site-runtime/src/web-blocks";
 import { MARKETING_CURSORS } from "./cursors";
 
-const IDS = MARKETING_CURSORS.map((c) => c.id);
+// these draw an object or a creature, so no page is offered them
+const DRAWN = ["y2k-bunny", "y2k-cherry", "kitty", "peepers", "butterfly",
+  "eyes", "bit-pencil", "rope", "spring-chain"];
+const IDS = MARKETING_CURSORS.map((c) => c.id)
+  .filter((id) => !DRAWN.includes(id));
 
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "cursor-piece", package: "@payroll/marketing-cursor-library",

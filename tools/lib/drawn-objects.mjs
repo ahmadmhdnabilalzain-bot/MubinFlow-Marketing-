@@ -1,0 +1,104 @@
+// No agent places an object drawn in code (5ad, 4sf, 4tn). A thing a
+// visitor would name (an object, a building, a plant, a person, a
+// place) is a generated picture or film, the client's own picture, or
+// a generated, scanned or supplied 3D model. Light, colour, grain,
+// fluid, fabric and particles in a shader may stay. This file is the
+// one list of what is shut; the assembler, the pickers and the test
+// read it.
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const WHY = 'objects are never drawn in code: ask the picture '
+  + 'seat for a generated picture or film, or use the client\'s own '
+  + 'picture or a supplied 3D model';
+
+/** Blocks no page may place, and what each one draws. */
+export const DRAWN_BLOCKS = {
+  'env-scene': 'it builds a world of towers, palms, boats and solids '
+    + 'from shapes',
+  'sdf-solid': 'it draws a 3D solid from maths',
+  globe: 'it draws a globe and a map of a place in code',
+  lanyard: 'it draws a badge on a rope in code',
+  'strands-hair': 'it draws a furry dome in code',
+  'mockup-still': 'its boxes, bags, phones and shirts are built from '
+    + 'shapes, not photographed',
+  'mockup-screen-clip': 'its device is built from shapes, not '
+    + 'photographed',
+};
+
+const solid = 'it draws a solid object in a shader';
+/** Values of a prop that draw an object, by block. */
+export const DRAWN_VALUES = {
+  'fx-piece': { prop: 'name', values: { blob: solid, glass: solid,
+    sculpt: solid, orb: solid, star: solid } },
+  'cursor-piece': { prop: 'cursor', values: Object.fromEntries(
+    ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly', 'eyes',
+      'bit-pencil', 'rope', 'spring-chain'].map((c) => [c,
+      'it draws an object or a creature in code'])) },
+};
+/** Pieces that hang pictures: without them the shader draws scenery. */
+const CARD_PIECES = ['tunnel', 'helix', 'tilt'];
+
+export const blockReason = (id) => (DRAWN_BLOCKS[id]
+  ? `${id}: refused, ${DRAWN_BLOCKS[id]}; ${WHY}` : null);
+
+const propsOf = (m) => {
+  try { return JSON.parse(m.propsText || '{}'); } catch { return {}; }
+};
+
+/** A particle path must be taken from an SVG file of the order. */
+function pathFaults(props, { files = [], dir }) {
+  const d = String(props.path ?? '').trim();
+  if (!d) return [];
+  const own = files.filter((f) => /\.svg$/i.test(f)).some((f) => {
+    const at = path.resolve(dir ?? '.', f);
+    return fs.existsSync(at) && fs.readFileSync(at, 'utf8').includes(d);
+  });
+  return own ? [] : ['particle-form: "path" refused, it is not a path '
+    + `of an SVG file of this order; ${WHY}`];
+}
+
+function valueFaults(m, props) {
+  const rule = DRAWN_VALUES[m.id];
+  const v = rule && props[rule.prop];
+  if (rule && Object.hasOwn(rule.values, v)) return [`${m.id}: `
+    + `${rule.prop} "${v}" refused, ${rule.values[v]}; ${WHY}`];
+  if (m.id === 'fx-piece' && CARD_PIECES.includes(v)
+    && !/<img\b/i.test(m.inner)) return [`fx-piece: "${v}" needs the `
+    + `order's own pictures in the mount; without them it draws its own `
+    + `scenes; ${WHY}`];
+  return [];
+}
+
+function layerFaults(m, props) {
+  if (m.id !== 'layer-stack') return [];
+  return (props.layers ?? []).filter((l) => l?.kind === 'scene')
+    .map((l) => `layer-stack: scene layer "${l.id ?? '?'}" refused, it `
+      + `draws objects in code; ${WHY}`);
+}
+
+/** Plain reasons for every mount that would draw an object. */
+export function drawnFaults(mounts, ctx = {}) {
+  return mounts.flatMap((m) => {
+    const block = blockReason(m.id);
+    if (block) return [block];
+    const props = propsOf(m);
+    return [...valueFaults(m, props), ...layerFaults(m, props),
+      ...(m.id === 'particle-form' ? pathFaults(props, ctx) : [])];
+  });
+}
+
+/** Shape classes and solid maths: what builds an object in code. A
+ * flat plane (a screen, a floor, a full frame) is not one. */
+export const SHAPE_CODE = new RegExp([
+  String.raw`(?:Sphere|Box|Cylinder|Cone|Lathe|Torus|TorusKnot|`
+    + String.raw`Icosahedron|Octahedron|Dodecahedron|Tetrahedron|`
+    + String.raw`Capsule|Tube|RoundedBox)(?:Buffer)?Geometry\b`,
+  String.raw`primitive_(?:cube|uv_sphere|ico_sphere|cylinder|cone|`
+    + String.raw`torus|monkey)_add`,
+  String.raw`\bsd(?:Box|Sphere|Torus|Cylinder|Capsule|Cone|Cap|Tor|`
+    + String.raw`Oct|RoundBox|Star|Frame)\s*\(`,
+].join('|'));
+
+export const shapeHits = (source) => [...String(source).matchAll(
+  new RegExp(SHAPE_CODE, 'g'))].map((m) => m[0]);

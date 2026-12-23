@@ -14,12 +14,14 @@ const FORBIDDEN: [RegExp, string][] = [
   [/\bmain\s*\(/, "your own main()"],
   [/\bdiscard\b/, "discard"],
   [/\bsampler\w*\b/, "samplers (use prev() for the last pass)"],
+  [/\bsd[A-Z]\w*|\bsdf\w*|\braymarch\w*|length\s*\(\s*max\s*\(\s*abs/i,
+    "solid shapes (objects are never drawn in code)"],
 ];
 
 function words(body: string, name: string): Refusal | null {
   for (const [re, what] of FORBIDDEN)
     if (re.test(body)) return { code: "forbidden", message:
-      `${name}: ${what} are set by the host; remove them` };
+      `${name}: ${what} are not allowed; remove them` };
   return null;
 }
 

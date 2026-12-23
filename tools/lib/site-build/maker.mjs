@@ -108,8 +108,6 @@ const sceneOf = (json, theme) => {
   if (s === 'shader-light') return { block: s, props: { shader:
     'searchlight-sweep', speed: 0.5, intensity: 0.7, colour1: theme.glow,
     colour2: theme.accent } };
-  if (s === 'env-scene') return { block: s, props: { family: 'abstract',
-    time: 'night', accent: theme.accent, rig: 'moonlit', finish: 'matte' } };
   return null;
 };
 

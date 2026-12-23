@@ -6,6 +6,7 @@ import type { PropSpec } from './props';
 import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { FAMILIES } from './families';
+import { DRAWN_COMPONENTS, DRAWN_SUBJECTS } from './drawn';
 import { skillIntro } from './catalogue-intro';
 import { kindSection, type Entry } from './catalogue-kinds';
 import { validateComposition, format } from './validate';
@@ -34,7 +35,9 @@ function typeOf(s: PropSpec): string {
       const kind = s.kind === 'int' ? 'whole number' : 'number';
       return lo || hi ? `${kind}, ${lo} to ${hi}` : kind;
     }
-    case 'enum': return `one of ${(s.options ?? []).join(' | ')}`;
+    case 'enum': return `one of ${(s.options ?? [])
+      .filter((o) => !(s.name === 'subject'
+        && DRAWN_SUBJECTS.includes(String(o)))).join(' | ')}`;
     case 'ease': return 'an easing name, see the list above';
     case 'text': return 'text {text, lang}';
     case 'texts': return 'list of text {text, lang}, 1 or 2';
@@ -114,8 +117,9 @@ export const SKILL_DIR = 'skills/studio-catalogue';
 /** What a family adds to the catalogue, in the order it is written. */
 function entries(f: Family): Entry[] {
   return [
-    ...f.components.map((def) => ({ id: def.meta.id, anchor: def.meta.id,
-      purpose: def.meta.purpose, text: section(def) })),
+    ...f.components.filter((def) => !DRAWN_COMPONENTS[def.meta.id])
+      .map((def) => ({ id: def.meta.id, anchor: def.meta.id,
+        purpose: def.meta.purpose, text: section(def) })),
     ...f.joins.map((d) => kindSection('join', d)),
     ...f.moves.map((d) => kindSection('camera move', d)),
     ...f.finishes.map((d) => kindSection('finish', d)),

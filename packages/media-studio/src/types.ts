@@ -27,6 +27,9 @@ export type StudioMediaOptions = {
   /** The caller says Blender is installed; only then may a shot ask
    * for it. */
   blenderInstalled?: boolean;
+  /** The folder holding the supplied models and fonts a shot names,
+   * in place of the studio's own assets. */
+  shotAssets?: string;
   /** The shot engine; "blender" is honoured only when installed, and
    * "runpod-blender" only when the host gives `runpodBlender`. */
   shotEngine?: "three" | "blender" | "runpod-blender";

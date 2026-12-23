@@ -4,8 +4,6 @@
 // writer's prompt only, never copy for a client page (4me, 4tj).
 const SOURCES = [{ kind: 'ui-elements',
   file: '../../packages/ui-library/src/elements/catalogue.ts' },
-{ kind: 'scene', file: '../../packages/env-scenes/src/catalogue.ts',
-  families: 'families', pick: 'pick' },
 { kind: 'style', file: '../../packages/ui-library/src/style-catalogue.ts',
   families: 'marketingStyleFamilies', pick: 'marketingPickStyles',
   field: 'styleFamily' },

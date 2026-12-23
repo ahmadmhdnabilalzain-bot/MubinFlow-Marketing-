@@ -21,7 +21,7 @@ function engineOf(i: RouteInput): ShotRenderer {
     return i.opts.runpodBlender;
   }
   return i.opts.blenderInstalled === true && i.opts.shotEngine === "blender"
-    ? blenderWithModel(textureDir()) : threeRenderer;
+    ? blenderWithModel(textureDir(i.opts.shotAssets)) : threeRenderer;
 }
 
 /** A draft is half size and lightly sampled. */
@@ -32,11 +32,26 @@ function drafted(s: ShotInput): ShotInput {
     height: even(c.height) } } as ShotInput;
 }
 
+/** The models the 3D engine builds from shapes; a supplied GLB and
+ * extruded type are the only subjects a shot may hold. */
+const SHAPED = ["bean", "sphere", "box", "can", "panel"];
+
+function shapedObjects(s: ShotInput): string | null {
+  const objects = (s as unknown as { objects?: { id: string;
+    model: { kind: string } }[] }).objects ?? [];
+  const bad = objects.filter((o) => SHAPED.includes(o.model.kind));
+  return bad.length ? bad.map((o) => `${o.id}: a ${o.model.kind} model is `
+    + "refused, it is drawn from shapes").join("; ") + "; ask the picture "
+    + "seat for a generated picture or film, or use a supplied GLB" : null;
+}
+
 function checkShot(i: RouteInput): ShotInput | string {
   let shot: ShotInput;
   try {
     shot = JSON.parse(i.source) as ShotInput;
     validateShot(shot);
+    const made = shapedObjects(shot);
+    if (made) return made;
   } catch (e) {
     return e instanceof ShotRefused ? e.message
       : "the shot is not valid JSON";
@@ -49,13 +64,16 @@ function checkShot(i: RouteInput): ShotInput | string {
     : shot;
 }
 
-function textureDir(): string | undefined {
+/** The folder the shot's models and fonts are looked up in. */
+function textureDir(own?: string): string | undefined {
+  if (own) return own;
   const tex = path.join(studioRoot(), "three-d", "assets");
   return fs.existsSync(tex) ? tex : undefined;
 }
 
-function opts(dir: string, extra: Partial<RenderOptions>): RenderOptions {
-  const tex = textureDir();
+function opts(dir: string, extra: Partial<RenderOptions>,
+  own?: string): RenderOptions {
+  const tex = textureDir(own);
   return { outDir: dir, ...(tex ? { textureDir: tex } : {}), ...extra };
 }
 
@@ -69,7 +87,8 @@ async function stills(r: ShotRenderer, shot: ShotInput, i: RouteInput) {
     const dir = path.join(i.work, `shot-${frames.length}`);
     fs.mkdirSync(dir, { recursive: true });
     const res = await r.render(shot, opts(dir,
-      { from: n, to: n, ...(tracks ? { tracks } : {}) }));
+      { from: n, to: n, ...(tracks ? { tracks } : {}) },
+      i.opts.shotAssets));
     tracks = res.tracks;
     frames.push({ path: res.files[0] as string,
       atMs: Math.round(t * 1000) });
@@ -94,7 +113,8 @@ Promise<RouteMade | RouteRefused> {
     const shot = i.mode === "draft" ? drafted(checked) : checked;
     const dir = path.join(i.work, "shot-film");
     fs.mkdirSync(dir, { recursive: true });
-    await r.render(shot, opts(dir, i.mode === "draft" ? { samples: 8 } : {}));
+    await r.render(shot, opts(dir, i.mode === "draft" ? { samples: 8 } : {},
+      i.opts.shotAssets));
     const film = path.join(i.work, "shot.mp4");
     await encode({ dir, out: film, fps: canvasOf(shot).fps });
     return { ok: true, blocked: [], frames: [], film };

@@ -25,6 +25,7 @@ import { fillFaults } from './web-fill.mjs';
 import { NOTES } from './web-notes.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { withoutUnfiled } from './web-claims.mjs';
+import { DRAWN_BLOCKS, drawnFaults } from './drawn-objects.mjs';
 
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
@@ -118,6 +119,9 @@ export async function assemble(html, ctx) {
   if (parseMounts(html).some((m) => m.id === BAKED_VIDEO)) return {
     ok: false, faults: [`${BAKED_VIDEO}: the build makes this mount from `
       + 'a video-fx-clip or mockup-screen-clip; do not write it'] };
+  // refused before any bake step spends work on it
+  const drawn = drawnFaults(parseMounts(html), ctx);
+  if (drawn.length) return { ok: false, faults: drawn };
   const made = await bakeAll(html, ctx, cat);
   if (made.faults.length) return { ok: false, faults: made.faults };
   html = made.html;
@@ -258,7 +262,7 @@ export function placeable(cat = catalogue()) {
   const allowed = (d) => !scanText('index.html', `<div data-mf-block="${
     d.id}" data-x='${JSON.stringify(d.props)}'>`).length;
   return [...cat.values()].filter((d) => (ADAPTERS[d.id] || BAKES[d.id])
-    && !UNPLACEABLE[d.id] && allowed(d));
+    && !UNPLACEABLE[d.id] && !DRAWN_BLOCKS[d.id] && allowed(d));
 }
 
 /** One block's line of the list: id, what it does, props, its hint
