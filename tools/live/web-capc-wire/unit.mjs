@@ -3,6 +3,7 @@
 // headless Chromium page, and a test drives them with page.evaluate.
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { launch } from '../../lib/web-browser-keep.mjs';
 import { bundle } from '../../lib/web-bundle.mjs';
 
 const ENTRY = `
@@ -18,7 +19,7 @@ export async function withFx(html, go) {
   const { findChromium } = await import(
     '../../../packages/site-look/src/chromium.ts');
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
-  const browser = await req('playwright-core').chromium.launch({
+  const browser = await launch(req('playwright-core').chromium, {
     executablePath: await findChromium(),
     args: ['--use-gl=angle', '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
