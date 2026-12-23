@@ -24,7 +24,7 @@ export function seniorSeam(k) {
     jobsRoot, catalogue, motion, describe, describePicture, wishFaults,
     watchFor, agents, jobOf, door, matrix, names, dir, written, briefOf,
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
-    madeFilm,
+    madeFilm, clientFiles,
   } = k;
   return {
     async senior(c, o, p) {
@@ -74,7 +74,8 @@ export function seniorSeam(k) {
           reasons = [String(e.message)];
           return;
         }
-        const bad = [...await motionReasons(cur, motion),
+        const bad = [...await motionReasons(cur, motion,
+          await clientFiles(c, o)),
           ...filmLanguageFaults(cur, await langsOf(c, o)),
           ...strayArabic(cur, await langsOf(c, o)),
           ...(sameScript(was, cur) ? [] : [SCRIPT_KEPT])];
