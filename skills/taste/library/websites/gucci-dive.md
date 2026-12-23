@@ -16,19 +16,24 @@ THREE STILL PICTURES ONLY, never live and never in motion.
 
 ## 1. Page list
 
-Seen: title screen, submarine chooser, play screen. Could not be seen:
-results, pause, settings, legal (a cookie and privacy link is at the foot).
+Seen: title screen, submarine chooser, play screen.
+
+Unseen: results, pause and settings screens, the legal page (a cookie and
+privacy link is at the foot). Reason: no picture shows them.
 
 ## 2. Arrival
 
-Could not be seen: stills only. The first screen shown is the title over a
-sea bed with one button.
+The first screen shown is the title over a sea bed with one button.
+
+Unseen: the loader and how long it takes. Reason: no film, and the site is
+not to be opened.
 
 ## 3. Shot list
 
-Camera in motion could not be seen. The stills show: title, a low three
-quarter view of the sea bed; chooser, the submarine side on above a rock
-pit; play, behind the submarine looking down a cave.
+Title: a low three quarter view of the sea bed. Chooser: the submarine side
+on above a rock pit. Play: behind the submarine, looking down a cave.
+
+Unseen: all camera movement. Reason: no film of the game could be fetched.
 
 ## 4. Models and scenes
 
@@ -57,18 +62,21 @@ it fills the frame with a ring gauge around the centre.
 
 ## 9. Menu and moving about
 
-Chooser: previous and next arrows at the sides, three dots. Play: music
-button bottom left, pause bottom right. A menu could not be seen.
+Chooser: orange arrows at the sides labelled "Prev" and "Next", three dots.
+Play: a music button bottom left, pause bottom right.
+
+Unseen: a menu. Reason: none of the three pictures shows one.
 
 ## 10. Page changes
 
-Could not be seen: stills only.
+Unseen: every change between screens. Reason: no film.
 
 ## 11. Buttons, links, cursor
 
 At rest: white "Select submarine", orange "Let's dive!" and "Boost!", all
-with a thick lower edge like a physical key. Hover, press and cursor: could
-not be seen.
+with a thick lower edge like a physical key.
+
+Unseen: hover, press and cursor. Reason: no film.
 
 ## 12. Play
 
@@ -78,12 +86,14 @@ gallery listing says phone gestures steer.
 
 ## 13. Pictures and film
 
-No photographs in the stills. A campaign video is described on the team's
-page; not watched.
+No photographs in the stills. The esports team's page describes campaign
+films; they are not films of the game screen and were not downloaded.
 
 ## 14. Sound
 
-A music button is shown on the play screen. Behaviour could not be seen.
+A music button is shown on the play screen.
+
+Unseen: what plays and when. Reason: no film.
 
 ## 15. Words
 
@@ -92,17 +102,21 @@ A game name, short command labels, three gauge words.
 ## 16. How it sells
 
 No watch, price or shop link in any of the three stills. The campaign sells a
-limited watch (100 numbered pieces, team's page); where the game links to it
-could not be seen.
+limited watch (100 numbered pieces, team's page).
+
+Unseen: where the game links to the watch. Reason: no picture shows it.
 
 ## 17. Phone
 
-Could not be seen. The gallery listing says it runs smoothly on phones with
-gestures.
+The gallery listing says it runs smoothly on phones with gestures.
+
+Unseen: the phone layout and controls. Reason: the listing's phone film is on
+a host that resets the connection from here.
 
 ## 18. Speed
 
-Could not be seen.
+Unseen: load time and frame rate. Reason: no film, and the site is not to be
+opened.
 
 ## 19. The owner's words
 
@@ -134,17 +148,25 @@ A cheaper version would be a banner with a watch and a discount.
   with the product and price beside it.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+23 December 2026, lane r23. The three stills were opened again at full size
+and match the text, with small corrections (arrow labels, the play screen's
+three counters). No film sheets exist: there is no film to cut.
+
+Tried for a film:
+
+- loadmo.re (the gallery's phone screen film): connection reset, as for the
+  earlier checker.
+- Two Awwwards pages found by search ("Minigame - Gucci Dive" and "Player
+  selection - Gucci Dive"): connection reset; the project's reader could not
+  read the rules for automated visitors, so nothing was read.
+- The house's site and the maker's host refuse automated visitors and were
+  not opened.
+
 ## Where this stands
 
-23 December 2026, checker check-11. `studied` not set.
+23 December 2026. `studied` not set. NOT ready: the pass tool asks for sheet
+counts and there are none. A film seen by someone who may open those pages,
+or the lead's ruling that three stills are all there will be, closes it.
 
-- Sheets: none made; no film was obtained. Three award stills opened.
-- Found, not fetched: a phone screen film of the game on
-  loadmo.re/posts/gucci-dive (its file
-  `0115-gucci-dive-post-min.mp4`); the tunnel reset twice.
-- Read: the esports team's news page (25 June 2020 announcement: the watch,
-  the game in the house app's arcade section). Its two campaign films on
-  YouTube were not downloaded or watched.
-- Open: every point about motion, sound, loader and phone.
-- Next: fetch that gallery film, cut it, open every sheet. The maker's own
-  host answered 403 to a robots check: leave it alone.
