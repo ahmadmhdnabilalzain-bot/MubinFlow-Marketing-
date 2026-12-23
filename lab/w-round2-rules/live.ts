@@ -12,13 +12,19 @@ import { pgliteRunner } from "../../packages/host-pg/src/runner-pglite";
 import { migrateAll } from "../../packages/host-prod/src/migrate";
 import { createRead } from "../../packages/site-look/src/read";
 import {
-  marketingFileSupport, marketingFixture, marketingMemoryStore,
-  marketingQueue, marketingToolHost,
+  marketingFileSupport, marketingFixture, marketingFlagger,
+  marketingMemoryStore, marketingMessagesScripted, marketingQueue,
+  marketingToolHost,
 } from "../../packages/marketing/src/marketing";
 import { MarketingOperatorSettings } from
   "../../packages/contract/src/index";
 import { CLIENT, getDoc, m2aRig, runFor, storeDoc } from
   "../../packages/marketing/tests/marketing/services/m2a-kit";
+import { marketingToolMessage } from
+  "../../packages/marketing/src/marketing/services/toolhost-message";
+import { t9Rig } from
+  "../../packages/marketing/tests/marketing/services/t9-kit";
+import { fx } from "../../packages/marketing/tests/marketing/kit";
 import { rig, uid } from
   "../../packages/marketing/tests/marketing/services/kit";
 
@@ -115,6 +121,48 @@ async function release() {
   say("the document is now", d.record.envelope.status);
 }
 
+async function heldSend() {
+  const r = await t9Rig();
+  await storeDoc(r, "email-campaign", 1, "signed-off", { signOff: {
+    by: "performance-lead", date: "2026-12-06" } });
+  const p: any = await r.ports.store.get(CLIENT, "profile", CLIENT);
+  const profile = p.ok ? p.record : fx("profile", CLIENT);
+  const next = { ...profile, regulated: { ...profile.regulated,
+    verdict: "regulated", value: true, sectors: ["health"] } };
+  if (p.ok) {
+    await r.ports.store.replace(CLIENT, "profile", next, p.version);
+  } else await r.ports.store.create(CLIENT, "profile", next);
+  const people = { consent: async (client: string, customer: string,
+    consent: string) => ({ ok: true, consent: { client, customer, consent,
+    givenAt: "2026-11-01T09:00:00.000Z", how: "form" } }) };
+  const m = marketingMessagesScripted();
+  const ports = { ...r.ports, people: people as never };
+  const env = { ports, flagger: marketingFlagger(ports as never),
+    run: { client: CLIENT, agent: "crm-email-specialist", step: {},
+      task: { period: PERIOD, agent: "crm-email-specialist" } },
+    opts: { parts: { messages: m } } };
+  const send = async () => ((await marketingToolMessage(env as never,
+    { client: CLIENT, key: "send-key-0001", channel: "email",
+      campaign: { artifact: "email-campaign", version: 1 },
+      audience: ["ana-1"], subject: "Eid hours",
+      body: "Open until late." })) as any).output;
+  const first = await send();
+  say("a regulated client's send", [first.state, first.flags]);
+  r.host.test.clock.advance(60_000);
+  const session = (r.host.test.identity.signIn({ userId: "u-owner-1",
+    name: "Sam Owner", role: "client-owner" }, CLIENT) as
+    { session: string }).session;
+  const queue = marketingQueue(ports as never, async () =>
+    MarketingOperatorSettings.parse(marketingFixture("operator-settings")));
+  const a: any = await r.ports.store.get(CLIENT, "action", first.action);
+  const got: any = await queue.release({ session, client: CLIENT,
+    shown: [{ action: first.action, hash: a.record.payload.hash }] });
+  say("the client owner releases it", got.ok);
+  say("sent after release", (await send()).sent);
+  await send();
+  say("messages handed to the sender after three calls", m.log.length);
+}
+
 async function words() {
   for (const t of ["Our agents finished it", "أنجزه وكلاؤنا",
     "Our estate agents finished the viewing"]) {
@@ -125,5 +173,6 @@ async function words() {
 await words();
 await billing();
 await release();
+await heldSend();
 await support();
 await site();
