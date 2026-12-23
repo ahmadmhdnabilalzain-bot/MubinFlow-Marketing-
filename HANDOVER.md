@@ -6,7 +6,7 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 16:50Z (read this before the rest)
+## 23 December, 17:15Z (read this before the rest)
 
 THE ORDER NOW (5ag): the study of the owner's 54 reference websites comes
 first. Nothing else moves but mends already begun; no social work at all.
@@ -17,11 +17,11 @@ first. Nothing else moves but mends already begun; no social work at all.
   list org/sector-bar.json; what a study holds: docs/briefs/attachments/
   site-study-list.md. 30 of 54 written, 1 checked (Igloo).
 - Lanes claude/w-sector-bar-*: study-a2 gaming, -b2 tech, -c food, -d real
-  estate, -e health, -f climate, -g automotive, -h energy, -i luxury,
-  finance (-j) not started; -second-look the museums, then what is marked
-  ready; it sets `studied` (5aj), or a cross check does. -wire binds it
-  in code. Tool: claude/w-site-visitor, last mends after its third
-  review. The private store holds 35 sites or more: ask it (`kept`).
+  estate, -e health, -f climate, -g automotive, -h energy, -i luxury, -j
+  finance; -second-look museums, tech, finance, food, health;
+  -second-look-2 the rest; they set `studied` (5aj). Ready for it:
+  hubtown, bbf, lando, messenger, rivian, sea shepherd. -wire binds it in
+  code. Tool: claude/w-site-visitor 92c5fb5a3, reviewed, being joined.
 - RunPod credit: he adds it later; do not raise it again.
 - His order after it (5am), each finished before the next: 1) tell him
   when the study is done AND agents in every sector are shown to use it;
@@ -30,13 +30,12 @@ first. Nothing else moves but mends already begun; no social work at all.
   mubinflow.ae (docs/briefs/w-site-3d.md), opening first, nothing live
   before he approves. Then docs/briefs/w-agency-parity.md (5ak).
 - Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
-- Pull request 67: checks run on bf346408ae. Three social journeys pass
-  here and fail online; they now say why: read that log first.
-- Mends open: claude/w-no-drawn-objects, claude/w-wave1-launch (switch
-  brief, nearly done), claude/w-frame-rate (pages to do); home screens
-  mended on local branch lead-home2 (from claude/w-home-truth); reach in
-  review (claude/w-wave1-reach). Each gets a review before it is joined.
-  claude/w-recall is closed, NOT joined; no paid search tests.
+- Pull request 67: the social journeys asked a real model by accident;
+  tests/journeys/no-picture.ts and no-live-model.ts mend and guard it.
+- Mends open, each reviewed before it is joined: w-no-drawn-objects,
+  w-wave1-launch (done at c45587c50, review due), w-frame-rate; local
+  branches lead-home2 (w-home-truth) and lead-ads2 (w-wave1-reach) with
+  their review's mends. claude/w-recall is closed, NOT joined.
 - PAUSED, pushed, not ready to join: claude/w-wave2-shop-pay,
   -booking-calendar, -site-data, -batch; claude/w-app-screens;
   claude/w-round2-social. App-look run stopped: a stylesheet alone cannot
@@ -74,7 +73,7 @@ the whole app ready for customers, without a break (5ae).
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T16:50Z (lead)
+Updated: 2026-12-23T17:15Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
