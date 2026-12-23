@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-29 commits touched the pool's map, scope, cards or door in the last day:
+30 commits touched the pool's map, scope, cards or door in the last day:
+- Zentry study at full depth from its recordings, no return visit yet
 - Montfort study rewritten at full desktop depth, visit-only list at end
 - Montfort study: every desktop sheet read; visit-only questions listed
 - Say in each finance draft what has not been looked at
@@ -19,8 +20,6 @@ measured.
 - One Lando Norris study in the pool: study-a's full one
 - Studies of igloo.inc and landonorris.com, filed in the pool
 - The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
-- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
-  [skip ci]
 
 Ingest journal: 270 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 

@@ -9,9 +9,9 @@
 - Seen: 2026-12-23, live, desktop recorded at 2560 x 1440, 60 frames a
   second (the page is drawn about 1.33 x its own size). Main walk 303 s:
   every sheet read. Menu and Trading page 62 s: every sheet read.
-- Status: not ready for the second look (see the list at the end).
-- Store: montfort/ (desktop-walk.mp4, desktop-menu-trading.mp4, frames in
-  *-study-j-montfort-frames.tar with its list *-montfort-frames.md)
+- Return visit the same day: other pages, phone, tablet, figures. Read from
+  stills taken during it and the phone take at one picture a second.
+- Store: montfort/ (walk, menu and two visit takes; frames tar and list)
 
 Times: desktop-walk.mp4 unless "menu" (second recording). The faint blue box
 over header and wordmark (6.6 to 49 s) is the recorder's, not the site's.
@@ -19,11 +19,18 @@ over header and wordmark (6.6 to 49 s) is the recorder's, not the site's.
 ## 1. Page list
 
 One long home page and a page per division (Trading, Capital, Maritime, Fort
-Energy) from the header or menu. Footer and menu also list Contact, ESG,
-Privacy Policy, Terms of Use; the header has a News button. Visited: home top
-to foot and back, menu, Trading page (first three screens), a bad address
-(283 s): a plain white page with the server's own small serif "not found"
-line; there is no designed not-found page.
+Energy) from the header or menu, plus Contact, ESG, Privacy Policy, Terms of
+Use and News. Seen: home, menu, Contact, Trading (top), Capital, Maritime
+and Fort Energy (top and part way down), a bad address: the server's plain
+"not found" line. Not opened: News, ESG, Privacy, Terms.
+
+Division pages share one frame (mark, spaced name, "scroll down to
+discover") over their own world: Capital a green mountain, lake and low sun;
+Maritime an island and its dark reflection in open sea, then a tanker from
+above under a long statement; Fort Energy light streaks rising from a night
+plain, then blue wire-frame ships on a grid and a link to its own site.
+Contact is flat brand blue: three office photographs, addresses, phones,
+mail, a media address and a helpline. No form.
 
 ## 2. Arrival
 
@@ -31,7 +38,7 @@ line; there is no designed not-found page.
 - 3.9 s: the header arrives on the white, before any picture.
 - 5.7 s: the whole mountain scene appears at once with logo and scroll hint;
   5.9 to 6.1 s a short line under the first nav item draws in.
-- No gate or start button. 3.7 s from blank page to picture.
+- No gate or start button.
 
 ## 3. Shot list
 
@@ -95,9 +102,8 @@ Foot (228 to 251 s; footer.jpg): a white sheet wipes up over the forest,
 which stays visible above it: link list, three office columns, hairline,
 mark, rights line.
 
-Return (251.5 to 261 s; 8.5 s of scroll): every chapter plays back in
-reverse at speed (forest, orbit, sea and ship, cloud, peaks); the logo fades
-back in at 259.6 s; the header bar fades out at the top (260.6 to 260.9 s).
+Return (251.5 to 261 s): every chapter plays back in reverse; the logo
+fades in at 259.6 s; the header bar goes at the top (260.6 to 260.9 s).
 
 Trading page (menu recording): a second mountain at night, sun only on the
 ridge, a faint vertical aurora (page-trading-hero.jpg). Scrolling fades the
@@ -115,8 +121,7 @@ page-trading-barrels.jpg).
 - Globe: relief surface with its own cloud layer and a thin atmosphere rim.
 - Forest: a flat picture or film from above with moving light; no camera move.
 - Trading: a second terrain, a dot grid, wire-frame barrels.
-- Moving by itself: clouds, contour rings, rays and leaf light, the sound
-  icon's line, the ship's slow drift.
+- Moving alone: clouds, rings, rays and leaf light, sound line, ship.
 
 ## 5. Materials, light, effects
 
@@ -131,8 +136,7 @@ page-trading-barrels.jpg).
 
 ## 6. Colour and theme
 
-Read off frames. One brand blue, #155c7f (wordmark), slate blues for text on
-light (#476c8a, #38586e), white on dark.
+Read off frames. Brand blue #155c7f; slate text; white on dark.
 
 | Chapter | Values |
 |---|---|
@@ -143,28 +147,25 @@ light (#476c8a, #38586e), white on dark.
 | Trading | sky #0b131c, glow #394b67, ridge #e4a073, snow #0f2e4f |
 | Menu / footer | #f5f5f5 / #ffffff |
 
-The theme turns by scroll: white, storm grey, navy, near black, forest, white
-at the foot. Header and marks flip between dark and white with it. No light
-and dark switch.
+The theme turns by scroll, white to storm to navy to forest to white;
+header and marks flip to suit. No light and dark switch.
 
 ## 7. Type
 
-- One geometric sans (round O, even strokes) for everything. Headings in
-  capitals, body in sentence case.
+- One geometric sans throughout; capital headings, sentence-case body.
 - At 1920 wide (scaled from the recording; estimates): wordmark capitals
   about 30 px spaced about half their width apart; big statements 30 px on a
   36 px pitch; body 14 to 16 px on 20; nav and labels 11 to 13 px, spaced.
-- Paragraphs 30 to 45 characters wide; the small columns on the forest are
-  narrow and very faint.
+- Paragraphs 30 to 45 characters; forest columns narrow and faint.
 - Titles fade in from left to right; two-line titles sit with the second line
   dimmer until it has arrived. The Trading title types in over 0.8 s.
 
 ## 8. Layout
 
-- Side margins about 12% of the width. Header: nav left, News and Menu right.
-  Lower left: tick marks and section name; lower right: up arrow and sound.
-- Each block holds one side; the other side is left to the picture. A great
-  deal of empty sky. Text never sits on the ship or the peak.
+- Margins about 12%. Lower left: ticks and section name; lower right: up
+  arrow and sound.
+- Each block holds one side and leaves the other to the picture; on desktop
+  text never sits on the ship or the peak.
 - In the forest the grid is three columns, first column larger type.
 
 ## 9. Menu and moving about
@@ -180,7 +181,6 @@ and dark switch.
   30.2 s).
 - Header hidden while scrolling down. On the first scroll up a white rounded
   bar holding it fades in within 0.3 s (251.45 to 251.75 s).
-- No language switch seen.
 
 ## 10. Page changes
 
@@ -205,61 +205,69 @@ rest. Over the peaks the ring shows two dots and the pointer a grab hand.
 
 ## 12. Play
 
-Press and drag on the hero was tried once (273 to 275 s): the ring stayed on
-the grab hand and the view did not visibly turn. The sound began at 273.8 s,
-so the gesture probably unlocked audio (inferred). Three tabs and a three-dot
-photograph carousel exist; not clicked.
+A press and drag left the peaks 25 to 65 px (of 1280) from their first
+places: the view turns a little. The pointer shows a grab hand there. Three
+tabs and a three-dot photograph carousel were not clicked.
 
 ## 13. Pictures and film
 
-Three documentary photographs (a classroom, a child at a wall, two graduates)
-side by side, the middle one larger and in front, moving at slightly
-different speeds; no frames or captions on the pictures. Four partner logos
-in white. No film clip seen beyond the possible forest loop.
+Three documentary photographs side by side, the middle one larger, moving
+at slightly different speeds; four partner logos in white; three office
+photographs on Contact. No film seen beyond the possible forest loop.
 
 ## 14. Sound
 
-Silent on arrival (walk 0 to 273.8 s). Then a continuous low bed with regular
-overtones, loudest under 1 kHz; it stops at 281.8 s. In the menu recording it
-runs 11.5 to 18.1 s and from 29.5 s. Measured on the track, peak -12 dB, not
-heard by a person.
+Silent on arrival (to 273.8 s); then a low bed with regular overtones, under
+1 kHz, to 281.8 s; in the menu take 11.5 to 18.1 s and from 29.5 s. Peak
+-12 dB on the track, not heard by a person.
 
 ## 15. Words
 
-Plain, corporate, confident. One sentence of who they are, one of what they
-provide, one line per division ("verb and value"), one long sentence on
-reach, then a long, detailed ethics and sustainability section with named
-rule sets, staff figures and aid partners. Statements 4 to 30 words. No
-slogan on the first screen, no hard sell.
+Plain, corporate, confident: who they are, what they provide, one "verb and
+value" line per division, one long sentence on reach, then detailed ethics
+and sustainability text with rule sets, staff figures and aid partners.
+4 to 30 words a statement. No slogan on the first screen, no hard sell.
 
 ## 16. How it sells
 
-Nothing is sold online. Proof: offices on a globe, the ship as the business,
-compliance text naming the authorities they follow, partner logos. Contact:
-footer offices with phone and mail (a full scroll away) or the menu's Contact
-link (two clicks). No form seen.
+Nothing is sold online. Proof: offices on a globe, the ship, named rule sets,
+partner logos. Contact: footer offices with phone and mail, or the Contact
+page from the menu or footer. No form.
 
 ## 17. Phone
 
-Not seen: the phone recording was lost. No tablet look.
+- Header: section name, News count, Menu. Mark stacked over the spaced name,
+  centred on the peak; "swipe down" lower left.
+- Same chapters and order in one column: peaks, statements (7 to 10 lines
+  each), tanker behind the four division blocks, globe under the long reach
+  statement, forest with every block stacked, a white office list.
+- The models and cloud survive; the composition of text beside a picture does
+  not, so text lies over the ship and the globe.
+- Small pale text on forest and footer is hard to read.
+- Tablet (two stills): a white rounded header bar, five icons in a row, three
+  photograph columns with the third cut off. In one still the bar lay over
+  the ESG tabs.
 
 ## 18. Speed
 
-Blank 3.7 s, picture 5.7 s on an RTX 4090 and data-centre line. Frames a
-second and weight: not measured.
+- First walk: blank 3.7 s, picture 5.7 s (RTX 4090, data-centre line).
+- Visit, second load: first picture 1.1 s, load event 0.9 s, quiet at 6.5 s.
+- 54 requests, 12.6 MB; six 3D files (globe 6.7 MB, forest 2.2 MB, peaks
+  1.5 MB) and one light map. 60 frames a second at rest.
+- Page height 19,015 px desktop, 16,041 px phone. Heaviest chapter's frame
+  rate not measured.
 
 ## 19. The owner's words
 
-- "Photorealistic WebGL mountain peaks": found, home and Trading page.
+- "Photorealistic WebGL mountain peaks": found, home and division pages.
 - "Dynamic volumetric fog": found; cloud rolls, closes and opens.
-- "Shifting daylight shaders": light differs by chapter (day, storm, night,
-  sunlit forest), changed by cloud or fade. No day-to-night slide inside one
-  view except the globe's night sweeping over.
-- "Spatial audio": a sound bed only; direction by place not established.
+- "Shifting daylight shaders": light differs by chapter, changed by cloud or
+  fade; only the globe's night sweeps within a view.
+- "Spatial audio": a sound bed; direction by place not established.
 
 ## 20. Why it feels expensive
 
-1. One weather system (cloud) joins five unlike subjects into one journey.
+1. Cloud joins five unlike subjects into one journey.
 2. Patience: long glides, one idea a screen, a great deal of empty sky.
 3. One restrained palette and one typeface from first screen to last.
 4. A real object for each claim: ship for trading, globe for reach, leaves
@@ -267,7 +275,7 @@ second and weight: not measured.
 5. Quiet craft: trailing cursor ring, sliding underline, numbered diamonds
    drawing themselves, words fading line by line.
 
-A cheaper version: a stock mountain photo, gradient cards, four icons.
+Cheaper: a stock mountain photo, gradient cards, four icons.
 
 ## 21. For our agents
 
@@ -275,8 +283,7 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
   covers each change. Fits holding, trading and logistics companies.
 - Principle: give each division one number, one line, one picture state and
   one button; alternate sides; no card grid.
-- Principle: let marks flip colour with the chapter, and bring a solid header
-  back as soon as the reader turns round.
+- Principle: flip marks by chapter; bring a solid header back on scroll up.
 - Recipe: a detailed terrain seen from one eye; layered cloud planes that
   drift alone and thicken at chapter changes; one vehicle model on a water
   plane with a wake; a globe with office points; a looped film of light
@@ -288,12 +295,6 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
   stands without WebGL, fewer chapters and a designed not-found page.
 - An idea to adapt, never a scene to copy.
 
-## Only a visit can answer
+## Not seen
 
-1. The phone walk (the recording was lost) and a tablet look.
-2. Capital, Maritime, Fort Energy, News, Contact, ESG, Privacy and Terms; the
-   rest of the Trading page to its foot.
-3. Hover and press of: text buttons, round plus, ESG tabs, carousel dots,
-   News, Menu, sound, up arrow, footer links, menu items; the contact step.
-4. Whether drag on the hero turns the view; what switches sound on.
-5. Frames a second at rest and in the heaviest chapter; weight.
+News, ESG, Privacy, Terms, Trading's foot, timed hovers, scroll frame rate.

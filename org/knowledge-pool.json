@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14777180
+   "bytes": 14777237
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42641,9 +42641,9 @@
       "montfort.md": [
        "Montfort",
        "counterparties, banks, partners and recruits",
-       "10201623c21b2080",
+       "9de62b5e476e3707",
        "studies",
-       14621
+       14678
       ],
       "motive-one.md": [
        "Motive",
