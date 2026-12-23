@@ -18,6 +18,8 @@ it true at every handover (LEDGER 4zr).
   "applied" only with that proof, and say what is not reached.
 - A brief names the paid calls a worker may make and their most; check
   its spend at every visit (one search test ran far past its estimate).
+- Files a worker keeps outside the repository (recordings of a worker's
+  visits) die with its container: store them before it is closed.
 - After each round of visits check that no rented machine still runs.
 - About 19 cloud sessions run at once: above that, archive one first.
 
