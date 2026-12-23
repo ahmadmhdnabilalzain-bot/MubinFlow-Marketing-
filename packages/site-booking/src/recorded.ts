@@ -13,13 +13,15 @@ export function recordedCalendar(seed: Span[] = []) {
   const events = new Map<string, CalendarEvent>();
   const calls: Call[] = [];
   let failNext = 0;
+  let loseNext = 0;
   let n = 0;
   const port: CalendarPort = {
     async busy(from, to) {
       calls.push({ op: "busy", detail: `${from}..${to}` });
-      const own = [...events.values()];
-      return [...seed, ...own].filter((s) => s.start < to && from < s.end)
-        .map((s) => ({ start: s.start, end: s.end }));
+      const own = [...events].map(([id, e]) =>
+        ({ start: e.start, end: e.end, ref: e.ref, id }));
+      return [...seed.map((s) => ({ ...s })), ...own]
+        .filter((s) => s.start < to && from < s.end);
     },
     async create(e): Promise<CalendarWrite> {
       calls.push({ op: "create", detail: e.ref });
@@ -28,6 +30,10 @@ export function recordedCalendar(seed: Span[] = []) {
       }
       const id = `ev-${++n}`;
       events.set(id, e);
+      // the event is made, and the caller never hears so
+      if (loseNext > 0) {
+        loseNext--; return { ok: false, reason: "no reply" };
+      }
       return { ok: true, id };
     },
     async remove(id) {
@@ -39,5 +45,6 @@ export function recordedCalendar(seed: Span[] = []) {
   return {
     port, calls, events,
     failWrites: (count: number) => { failNext = count; },
+    loseReplies: (count: number) => { loseNext = count; },
   };
 }
