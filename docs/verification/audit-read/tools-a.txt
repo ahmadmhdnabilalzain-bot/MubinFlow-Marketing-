@@ -153,3 +153,12 @@ abdd087d0e55 tools/concept-sign.test.mjs
 a87e9e2d47df tools/concept-whole-offer.test.mjs
 d6c7bc1b578a tools/concepts-written.test.mjs
 c84f271b755f tools/context-guard.test.mjs
+c8fd50edff25 tools/contra-pool.test.mjs
+e020d1486394 tools/converge-empty.test.mjs
+5b2abc1530a9 tools/converge.test.mjs
+1fe7fa95c084 tools/copy-gate.test.mjs
+853c5b48239c tools/cost-report.test.mjs
+16f514a1f0c8 tools/cost-watch.test.mjs
+3a0c4b7c701f tools/costing-film-rate.test.mjs
+d53020b69ca8 tools/council-family-flow.test.mjs
+3b5f5dd783fa tools/council-flow.test.mjs
