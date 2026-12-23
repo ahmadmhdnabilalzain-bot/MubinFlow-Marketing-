@@ -13105,22 +13105,6 @@
    "segment": "craft"
   },
   {
-   "match": "skills/taste/library/sector-bars/index.md",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "website": {
-     "segment": "review-bar"
-    }
-   }
-  },
-  {
    "match": [
     "skills/taste/library/sector-bars/luxury-fashion-wa",
     "tchmaking.md"
@@ -13136,6 +13120,22 @@
    "in": {
     "website": {
      "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/index.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "taste"
     }
    }
   }

@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 244,
-   "bytes": 1325836
+   "files": 243,
+   "bytes": 1325459
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 106,
-   "bytes": 403142
+   "files": 107,
+   "bytes": 406457
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42127,7 +42127,7 @@
        "Sector bars: the least a website must have, by...",
        "Written from the studies in `../websites/` (rul...",
        "8807440fd67b94a3",
-       "review-bar",
+       "taste",
        377
       ],
       "luxury-fashion-watchmaking.md": [
@@ -42759,10 +42759,10 @@
       ],
       "springs.md": [
        "Springs",
-       "automated visitors, so it was left alone)",
-       "631b96b28eab03b7",
+       "NOT VISITED: the site's robots file bars all au...",
+       "070a46d7c928a8f5",
        "taste",
-       6639
+       9577
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",
