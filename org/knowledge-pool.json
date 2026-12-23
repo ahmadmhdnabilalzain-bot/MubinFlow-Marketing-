@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14800103
+   "bytes": 14803755
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42666,10 +42666,10 @@
       ],
       "pebble.md": [
        "Pebble",
-       "pebble/rec-135, rec-158.",
-       "3d1d48d923bb0745",
+       "phone, tablet. No 3D model and no sound",
+       "92aaa85477a14160",
        "studies",
-       3901
+       7553
       ],
       "polestar.md": [
        "Polestar",
