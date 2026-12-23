@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ADAPTERS } from './web-runtime/registry.mjs';
+import { ADAPTERS, NEVER_MOVES } from './web-runtime/registry.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -20,9 +20,12 @@ export function runtimeSource(ids, shapes = {}, words = {}, scenes = false) {
     .map((i) => `  "${i}": ${ADAPTERS[i][1]},`);
   // the stack's scene layers (three.js shapes) only for a page that asks
   if (scenes) imp.push(`import "${DIR}/markup/stack-scenes.ts";`);
+  const moving = ids.some((i) => ADAPTERS[i] && !NEVER_MOVES.includes(i));
+  if (moving) imp.push(`import * as pause from "${DIR}/pause.ts";`);
   return [`import { boot } from "${DIR}/core.ts";`, ...imp,
     `boot({\n${map.join('\n')}\n}, ${JSON.stringify(shapes)},\n`
-    + `  ${JSON.stringify(words)});`, ''].join('\n');
+    + `  ${JSON.stringify(words)}${moving ? ', pause' : ''});`,
+  ''].join('\n');
 }
 
 const stubs = { name: 'stubs', setup(b) {

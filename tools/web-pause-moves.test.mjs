@@ -116,17 +116,21 @@ test('the control sits in its block, round, wordless, over no words',
   { skip }, async () => {
     const pg = await built('<p style="height:1200px">above</p>' + SWAP);
     await pg.setViewportSize({ width: 390, height: 700 });
+    await pg.evaluate(() => scrollTo(0, 1e6));
+    await pg.waitForTimeout(100);
     const got = await pg.evaluate(() => {
       const b = document.querySelector('[data-mf-pause]');
-      const host = b.parentElement, at = b.getBoundingClientRect();
+      const host = document.querySelector('#blk');
+      const at = b.getBoundingClientRect(), box = host.getBoundingClientRect();
       const r = document.createRange();
-      r.selectNodeContents(host.querySelector('[data-mf-block] ul, span'));
-      return { id: host.id, w: at.width, h: at.height,
+      r.selectNodeContents(host.querySelector('span'));
+      return { w: at.width, h: at.height,
+        inside: at.top >= box.top && at.bottom <= box.bottom,
         text: b.textContent.trim(), title: b.title,
         over: [...r.getClientRects()].some((t) => t.bottom > at.top
           && t.height > 0 && t.right > at.left && t.left < at.right) };
     });
-    assert.deepEqual(got, { id: 'blk', w: 44, h: 44, text: '',
+    assert.deepEqual(got, { inside: true, w: 44, h: 44, text: '',
       title: 'Pause', over: false });
   });
 

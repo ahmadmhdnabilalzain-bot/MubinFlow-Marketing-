@@ -247,3 +247,11 @@ export const HINTS = {
 export const UNPLACEABLE = {
   'loader-intro': 'a built site has no preloader or loading screen',
 };
+
+/** Blocks that never move by themselves (the page's own words laid out,
+ * or what a visitor moves): a page of these alone is not sent the pause
+ * control's code. */
+export const NEVER_MOVES = ['live-cursors', 'open-hours', 'contact-bar',
+  'faq', 'price-table', 'compare-table', 'testimonials', 'site-footer',
+  'contact-location', 'process-steps', 'bento-grid', 'compare-slider',
+  'card-rail', 'hero'];
