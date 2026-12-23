@@ -2,12 +2,18 @@
 // network on api.runpod.io; nothing here sends one.
 import gpuData from "../data/gpus.json";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
+import { limitedFetch } from "../../../tools/lib/within.mjs";
 import type { Http } from "./gateway";
 
 export type Gpu = { id: string; gb: number; usdPerHour: number };
 
 export const RUNPOD = "https://api.runpod.io/v2";
 export const MAX_POD_MINUTES = 60;
+/** Most milliseconds for one call to RunPod's pod API. */
+export const POD_CALL_MS = 60_000;
+
+const bounded = (http: Http | undefined, ms = POD_CALL_MS) =>
+  limitedFetch(http ?? gatedFetch, ms, "runpod");
 
 /** NVIDIA cards with at least `gb`, cheapest first. */
 export function cheapest(list: Gpu[] = gpuData.gpus, gb = 16): Gpu[] {
@@ -19,7 +25,7 @@ export type Pod = { id: string; gpu: string; usdPerHour: number };
 
 export type PodSpec = { image: string; env: Record<string, string>;
   name: string; gpus?: Gpu[]; base?: string; http?: Http;
-  sleep?: (ms: number) => Promise<void> };
+  sleep?: (ms: number) => Promise<void>; requestMs?: number };
 
 type Made = { id: string; name?: string; cost?: number;
   gpu?: { id?: string } };
@@ -38,7 +44,7 @@ const NONE = /\bno (room|[\w ]*(instances|capacity))\b/i;
 async function askFor(s: PodSpec, g: Gpu): Promise<{ pod: Pod }
   | { none: string } | { maybe: string }> {
   try {
-    const r = await (s.http ?? gatedFetch)(`${s.base ?? RUNPOD}/pods`, {
+    const r = await bounded(s.http, s.requestMs)(`${s.base ?? RUNPOD}/pods`, {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ name: s.name, image: s.image,
         cloud: "SECURE", gpu: { id: g.id, count: 1 }, disk: 30,
@@ -62,10 +68,10 @@ async function askFor(s: PodSpec, g: Gpu): Promise<{ pod: Pod }
 
 
 /** The pod of this name, or null; throws when the list is unread. */
-async function findPod(s: PodSpec): Promise<Made | null> {
+export async function findPod(s: PodSpec): Promise<Made | null> {
   let cursor = "";
   for (;;) {
-    const r = await (s.http ?? gatedFetch)(`${s.base ?? RUNPOD}/pods${
+    const r = await bounded(s.http, s.requestMs)(`${s.base ?? RUNPOD}/pods${
       cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`,
     { method: "GET" });
     if (!r.ok) throw new Error(`the pod list answered ${r.status}`);
@@ -117,12 +123,14 @@ const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 /** Ends the pod; a pod already gone is a success. A pod left running
  * is billed by the hour, so it is tried four times. */
 export async function terminatePod(id: string, base = RUNPOD,
-  http: Http = gatedFetch, sleep = pause): Promise<void> {
+  http: Http = gatedFetch, sleep = pause,
+  requestMs = POD_CALL_MS): Promise<void> {
   let last = "";
   for (let i = 0; i < 4; i++) {
     if (i > 0) await sleep(1000 * 2 ** i);
     try {
-      const r = await http(`${base}/pods/${id}`, { method: "DELETE" });
+      const r = await bounded(http, requestMs)(`${base}/pods/${id}`,
+        { method: "DELETE" });
       if (r.ok || r.status === 404) return;
       last = String(r.status);
     } catch (e) {

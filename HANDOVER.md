@@ -6,30 +6,37 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 09:30Z (read this before the rest)
+## 23 December, 10:39Z (read this before the rest)
 
 The owner's order of work today (5aa, 5ab): FIRST finish the audit and
 give him one plan of all fixes and upgrades; then everything else, the
 whole app ready for customers. He stays awake; no due date is moved.
-- Audit, rounds one and two: joined, but for the end of social (one held
-  video must not fail the month). Reports are the last message of each
-  session, never a file.
-- Audit, last part (5ab): files no worker had read, 3,826 in 13 units,
-  brief docs/briefs/w-audit-finish.md, `node tools/audit-read.mjs
-  status`. 2,720 read and joined. Still reading or mending: host, web,
-  tools-b, social (branches claude/w-audit-finish-*).
-- First group of fixes, started 09:22Z after the owner asked for more
-  sessions: brief docs/briefs/w-wave1.md, branches claude/w-wave1-*:
-  screens, posts, renders, commerce, forms, reach, silence, paid-work;
-  site-build waits for a free place (then one message to it). The item
-  lists are in the session messages, never in a file.
-- Pull request 67: the suite session (claude/w-cont-suite) has the job of
-  making every check green.
-- The plan: a first version went to the owner at 08:36Z; the full one
-  follows when the last file is read. It names weaknesses, so it is
-  never filed here (public); it is in the lead's scratchpad and the chat.
-- The library lanes (4yk) and the app's look (4wx) were stopped at his
-  word and start again after the reading. Both are due today:
+- The READING is finished: `node tools/audit-read.mjs status` shows
+  3,826 of 3,826. The audit is closed only when every serious fault is
+  mended and all checks are green.
+- The PLAN (43 items, 10 of the owner's own) went to him in the chat at
+  10:27Z. It names weaknesses, so it is never filed here (public); it is
+  in the lead's scratchpad (plan/plan.md, out/).
+- Fixes, brief docs/briefs/w-wave1.md, branches claude/w-wave1-*.
+  Joined: reach part 1, screens, forms, renders. Joined in a side copy
+  and under test: posts, paid-work, the rest of forms (its session is
+  closed). Under independent review: posts, paid-work, forms. Points
+  sent back: renders (12 from its review), silence, motion (a quiet
+  pause icon), commerce (7), reach (nine, then the other ad platforms).
+  Running: site-build, small-faults, road (whole order walk), launch (a
+  client's own hosting), proofs (logo kit, journeys in CI, weak tests).
+- Round two social (claude/w-round2-social): read; two points left.
+- Pool search to the 85 bar: brief docs/briefs/w-recall.md, session
+  running (branch claude/w-recall). Exam case web-03 is red until then.
+- Pull request 67: red for the exam case above, a font in a phone button
+  test (site-build), old lists (claude/w-cont-suite) and our site's
+  filed pages, which wait for the site's rebuild through the flow.
+- Launch settings: MARKETING_PAID_JOBS on a lasting disk; the file
+  gateway engine must be deployed anew before real deletion works.
+- Next, once the fixes are in: one whole order for each service by the
+  real agents, brief docs/briefs/w-whole-order.md (five lanes).
+- The app's look (4wx, branch claude/w-app-visuals) and two library
+  lanes (4yk: shader-a, component) run again. Both are due today:
   tools/ledger-map.test.mjs is red from the 24th if they stay open.
 - With the owner, asked once, no answer yet: prices of the five services;
   the keys for payment, sign-up e-mail, hosting and our agents (secure
@@ -37,12 +44,12 @@ whole app ready for customers. He stays awake; no due date is moved.
   an older price page; removing the last money stops.
 - Rule 4ma (half-price batches) is on the debt list: the path stands and
   is safe over a restart, no step uses it yet.
-- The account runs about 19 cloud sessions at once; a start above that
-  stays pending until a finished one is archived, then needs one message.
-- Joining happens in the main worktree; checks run on scratchpad/join4.
-  tools/lead/regen.sh after every merge.
-- Pool (4zt, 4zx): the guides work is joined; every step of a social or
-  website order opens the guides of its own work.
+- About 19 cloud sessions run at once: a start above that stays pending
+  until a finished one is archived, then needs one message.
+- Pool (4zt, 4zx): the code hands every step the guides of its own work;
+  told to the owner at 09:35Z as built, not yet proven on a full order.
+  Still to do: search recall to the 85 bar (4wt), the exam of the six
+  services again, a graded run per pack (4t).
 - Website: seven pages in both languages are built. NOT ready: words and
   design are judged again with the right guides and what fails is made
   again; the concept he approved stays. Then `website-build` runs through
@@ -53,8 +60,8 @@ whole app ready for customers. He stays awake; no due date is moved.
 - REFUSED by the owner on 23 December (4zs, 4zu): every social piece so
   far; none is reused. The set starts again from the ideas; he reads the
   words and script before any render.
-- The 23 late rules are due on 31 December (4zv).
-- Pull request 67 replaces 66; it is merged only when all checks pass.
+- The 23 late rules are due on 31 December (4zv). Pull request 67 is
+  merged only when all checks pass.
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
@@ -63,7 +70,7 @@ whole app ready for customers. He stays awake; no due date is moved.
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T09:30Z (lead)
+Updated: 2026-12-23T10:39Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this

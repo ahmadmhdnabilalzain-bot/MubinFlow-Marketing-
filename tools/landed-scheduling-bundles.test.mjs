@@ -49,7 +49,7 @@ test('peak-time step and posting-only access are stated', () => {
   assert.match(play, /posted against planned/);
 });
 
-test('the costing example shows the cost inside the package price', () => {
+test('the costing example totals its own lines and prices nothing', () => {
   const t = read(SHEET);
   const claude = 0.847 + 16 * 0.453 + 0.618;
   assert.equal(Math.round((5 * 6 + claude) * 100) / 100, 38.71);
@@ -60,7 +60,13 @@ test('the costing example shows the cost inside the package price', () => {
   assert.doesNotMatch(t, /AED ?\d/);
   assert.match(t, /no VAT line/i);
   assert.doesNotMatch(t, /gross AED 756|Times five/);
-  assert.ok(142.16 * 2 < 5000, 'the cost is under half the package price');
+  const lines = t.split('## Lines')[1].split('Total:')[0]
+    .replace(/\s+/g, ' ');
+  const amounts = [...lines.matchAll(/(?:: |at [\d.]+: |once: )([\d.]+)/g)]
+    .map((m) => Number(m[1]));
+  assert.equal(amounts.length, 5, 'every cost line is read');
+  const sum = amounts.reduce((a, b) => a + b, 0);
+  assert.equal(Math.round(sum * 100) / 100, 38.71);
 });
 
 test('each pack service list names all three new offers', () => {

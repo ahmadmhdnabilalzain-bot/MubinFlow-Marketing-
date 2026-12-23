@@ -26,48 +26,53 @@ const page = (headline, lang = 'en', face) => {
     lang, face, screens: {}, links: ['#a', '#b'],
     first: { groups: [group('Brokers'), group('Marketing')] } });
   // a seat's own hero air and measure, as the paid system css writes it
-  const set = face ? `@font-face{font-family:W;src:url(/face);font-weight:100 900}`
-    + '.hero.st h1{font-family:W}' : '';
   return `<!doctype html><html lang="${lang}" dir="${lang === 'ar'
     ? 'rtl' : 'ltr'}"><meta charset="utf-8">`
-    + `<style>body{margin:0;font-family:sans-serif}${set}`
+    + '<style>body{margin:0;font-family:sans-serif}'
+    + '@font-face{font-family:W;src:url(/face);font-weight:100 900}'
+    + '*{font-family:W!important}'
     + '.hero{padding-block:128px}.hero h1{max-inline-size:11ch}'
     + `${css}</style><header style="height:72px"></header>${hero}`;
 };
 
+const at = (file) => new URL(file, import.meta.url).pathname;
 const WIDE = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
-const KUFI = new URL('./lib/site-fonts/kufi-arabic-700.woff2',
-  import.meta.url).pathname;
+const KUFI = at('./lib/site-fonts/kufi-arabic-700.woff2');
+// one face from the repository: the machine's own fonts differ
+const INTER = at('../packages/brand-kit/fonts/Inter-Bold.otf');
 const ARABIC = ['أنظمة تعمل.',
   'أنظمة أعمال متكاملة مبنية للعمل الذي تقومون به.',
   'أنظمة أعمال متكاملة مبنية لكل قطاع نخدمه، تغطي كل ما يحتاجه العمل.'];
-const INTER = new URL('./lib/site-fonts/inter-latin-600.woff2',
-  import.meta.url).pathname;
+// name, language, headlines, the face drawn, the face sized by (the
+// page's own when none)
 const SETS = [['the page face', 'en', HEADLINES, INTER],
-  ['a wide face', 'en', HEADLINES, WIDE],
-  ['the wide Arabic face', 'ar', ARABIC, KUFI]];
+  ['a wide face', 'en', HEADLINES, WIDE, WIDE],
+  ['the wide Arabic face', 'ar', ARABIC, KUFI, KUFI]];
 
 test('any headline stands in even lines with both buttons on the first '
   + 'screen, in an ordinary face and a wide one', async () => {
   let html = '';
   let face = null;
   const server = createServer((q, r) => {
-    if (q.url === '/face') return r.writeHead(200).end(face);
-    return r.writeHead(200, { 'content-type': 'text/html' }).end(html);
+    if (q.url === '/face') { r.end(face); return; }
+    r.writeHead(200, { 'content-type': 'text/html' }).end(html);
   });
   await new Promise((done) => server.listen(0, done));
   const browser = await chromium.launch();
   try {
     const tab = await browser.newPage();
-    for (const [name, lang, headlines, file] of SETS) {
-      face = file && fs.readFileSync(file);
+    for (const [name, lang, headlines, file, sizedBy] of SETS) {
+      face = fs.readFileSync(file);
       for (const [width, height] of [[1440, 900], [1280, 720],
         [1366, 768]]) {
         await tab.setViewportSize({ width, height });
         for (const headline of headlines) {
-          html = page(headline, lang, file);
+          html = page(headline, lang, sizedBy);
           await tab.goto(`http://127.0.0.1:${server.address().port}/`);
-          await tab.evaluate(() => document.fonts.ready);
+          assert.ok(await tab.evaluate(async () => {
+            await document.fonts.ready;
+            return [...document.fonts].some((f) => f.status === 'loaded');
+          }), 'the face is loaded');
           const got = await tab.evaluate(() => {
             const h = document.querySelector('h1');
             return { lines: Math.round(h.getBoundingClientRect().height
@@ -75,9 +80,10 @@ test('any headline stands in even lines with both buttons on the first '
             foot: Math.max(...[...document.querySelectorAll(
               '.btn, .lede')].map((e) => e.getBoundingClientRect().bottom)) };
           });
-          const at = `${name} ${width}x${height} ${headline.length} letters`;
-          assert.ok(got.lines <= 4, `${at}: ${got.lines} lines`);
-          assert.ok(got.foot <= height, `${at}: ends at ${got.foot}`);
+          const said = `${name} ${width}x${height} ${headline.length} `
+            + 'letters';
+          assert.ok(got.lines <= 4, `${said}: ${got.lines} lines`);
+          assert.ok(got.foot <= height, `${said}: ends at ${got.foot}`);
         }
       }
     }

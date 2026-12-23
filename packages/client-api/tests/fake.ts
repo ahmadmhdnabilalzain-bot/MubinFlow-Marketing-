@@ -20,7 +20,8 @@ const data = (c: string) => ({
 /** The store's clock in the fake: tests move it. */
 export const clock = { now: Date.parse("2026-12-20T08:00:00Z") };
 const iso = (ms: number) => new Date(ms).toISOString();
-const WINDOW = 5 * 60_000;
+// no window to change a pick (LEDGER 4yc), as the app's own rule
+const WINDOW = 0;
 
 const five = (c: string) => ["c1", "c2", "c3", "c4", "c5"].map((id) => ({
   id, headline: { en: `Idea ${id}`, ar: "فكرة" },
@@ -69,6 +70,7 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
           message: "not shown" };
       }
       const had = picks.find((p) => p.client === c);
+      if (had?.concept === i.concept) return ok(true as const);
       if (had && clock.now - had.firstAt >= WINDOW) {
         return { ok: false as const, code: "locked",
           message: "locked" };

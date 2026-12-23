@@ -1,10 +1,9 @@
-// LEDGER 4zj: the bar for people holds for films too. Frames of each
-// shot that shows people go to the realism judge before the shots are
-// joined; a shot that looks made stops the film. The judge is a
-// stand-in; the frames are cut from a real small film by ffmpeg.
+// LEDGER 4zj, 4ox: the bar for people holds for films too. The video
+// viewer writes what each shot shows of its people and a judge seat
+// weighs those words against the bar before the shots are joined; no
+// frame is cut for a model. Viewer and judge are stand-ins.
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -15,28 +14,56 @@ import { fakePorts } from './lib/genfilm-fakes.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fp-'));
 const film = path.join(dir, 'shot.mp4');
-spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i',
-  'testsrc=size=90x160:rate=10:duration=2', '-pix_fmt', 'yuv420p', film]);
+fs.writeFileSync(film, 'a stand-in film');
 const MADE = [{ id: 's1', file: film, seconds: 2 }];
+const SEEN = { youngest: 40, seen: ['the skin is smooth and even, with no '
+  + 'pores; both hands hold the tray with five fingers each'] };
 
-const door = (youngest, believed, seen) => looksRealDoor({
-  age: async (bytes) => { seen.push(bytes.length); return { youngest,
-    ok: true }; },
-  judge: async () => ({ believed, change: 'waxy skin' }) });
+/** The doors: a stand-in viewer and a stand-in judge seat. */
+const door = (seen, believed, log = []) => looksRealDoor({
+  watch: async (file) => { log.push({ watched: file }); return seen; },
+  ask: async (a) => { log.push(a); return { text: JSON.stringify(
+    { believed, tells: [], change: 'waxy skin' }) }; },
+  model: 'judge' });
 
 test('4zj: a shot whose people look made is named and refused', async () => {
-  const seen = [];
-  const got = await shotsLookMade(MADE, { looksReal: door(40, false, seen) });
+  const log = [];
+  const got = await shotsLookMade(MADE,
+    { looksReal: door(SEEN, false, log) });
   assert.match(got, /shot s1 looks made: waxy skin/);
-  assert.ok(seen[0] > 100, 'a real frame was cut');
+  assert.equal(log[0].watched, film);
+  assert.match(log[1].task, /The bar is set by one example/);
+  assert.match(log[1].task, /no\s+pores/);
 });
+
+test('4ox: the judge is given words, never a frame or the film',
+  async () => {
+    const log = [];
+    await shotsLookMade(MADE, { looksReal: door(SEEN, true, log) });
+    assert.deepEqual(log[1].files, []);
+    const src = fs.readFileSync(new URL('./lib/social-genfilm-people.mjs',
+      import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /ffmpeg|frames:v/);
+  });
 
 test('4zj: believed people pass; a shot with nobody is not judged',
   async () => {
     assert.equal(await shotsLookMade(MADE,
-      { looksReal: door(40, true, []) }), '');
-    assert.equal(await shotsLookMade(MADE,
-      { looksReal: door('nobody', false, []) }), '');
+      { looksReal: door(SEEN, true) }), '');
+    const log = [];
+    assert.equal(await shotsLookMade(MADE, { looksReal: door(
+      { youngest: 'nobody', seen: [] }, false, log) }), '');
+    assert.equal(log.length, 1);
+  });
+
+test('4zi: a young person, and a shot nobody described, never pass',
+  async () => {
+    assert.match(await shotsLookMade(MADE, { looksReal: door(
+      { ...SEEN, youngest: 12 }, true) }), /looks made/);
+    for (const bad of [{}, { youngest: 40, seen: [] }]) {
+      await assert.rejects(shotsLookMade(MADE,
+        { looksReal: door(bad, true) }), /nobody looked/);
+    }
   });
 
 test('4zj: the film is stopped before the join, by the real ports', () => {

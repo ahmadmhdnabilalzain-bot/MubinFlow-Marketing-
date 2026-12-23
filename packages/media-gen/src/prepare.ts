@@ -73,7 +73,8 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
   if (r0.kind === "image" || r0.kind === "video") {
     const bad = refuseCopied([s.sheet.prompt], await o.noteCheck(client));
     if (bad) return refuse(bad.message);
-    const young = refuseYoung([s.sheet.prompt]);
+    const young = refuseYoung([s.sheet.prompt],
+      (s.sheet.references?.length ?? 0) > 0);
     if (young) return refuse(young.message);
   }
   const purpose: Purpose = s.sheet.purpose ?? "finished";

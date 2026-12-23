@@ -79,18 +79,21 @@ export function raceSuite(make: () => Promise<[PgHost, PgHost]>) {
           (_, i) => ask(i % 2 ? x : y, i + 1)));
         const nums = r.filter((v) => v.ok).map((v) =>
           v.invoiceNumber.number).sort((a: number, b: number) => a - b);
-        expect(nums).toEqual(Array.from({ length: nums.length },
+        expect(nums).toEqual(Array.from({ length: 8 },
           (_, i) => i + 1));
         const again = await ask(x, 1);
         expect(again).toMatchObject({ ok: true, created: false });
       });
     it("chain two appenders' audit entries without a gap", async () => {
       const [x, y] = await make();
-      const input = (n: number) => ({ who: { kind: "system", id: `s${n}` },
-        at: T0, kind: "x", refersTo: [{ kind: "t", id: String(n) }] });
+      const input = (n: number) => ({ at: T0, kind: "release",
+        who: { kind: "signer", signer: { userId: "u-1", name: "Sam Owner",
+          role: "client-owner" } },
+        refersTo: [`00000000-0000-4000-8000-${String(n).padStart(12, "0")}`] });
       const r = await Promise.all(Array.from({ length: 8 }, (_, i) =>
         (i % 2 ? x : y).ports.audit.append(A, input(i) as never)));
       const ok = r.filter((v) => v.ok);
+      expect(ok).toHaveLength(8);
       expect((await x.ports.audit.verify(A)) as any).toMatchObject({
         verdict: { intact: true, entries: ok.length } });
     });

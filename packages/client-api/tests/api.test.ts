@@ -128,29 +128,22 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
     expect(ports.picks).toMatchObject([{ client: "a",
       actor: "client", concept: "c3" }]);
   });
-  it("pick: change at 4:59 accepted, at 5:01 refused (LEDGER 4rn)",
+  it("pick: final at once, another pick is refused (LEDGER 4yc)",
     async () => {
       const r = ROUTES.find((x) => x.id === "pick")!;
       const get = ROUTES.find((x) => x.id === "concepts")!;
       const ports = fakePorts();
-      const t0 = clock.now;
-      await r.run!(ports, A, { id: "ord-a", body: { concept: "c3" } });
-      clock.now = t0 + 299_000;
+      const pick = (concept: string) =>
+        r.run!(ports, A, { id: "ord-a", body: { concept } });
+      expect((await pick("c3")).status).toBe(200);
       const seen = await get.run!(ports, A, { id: "ord-a" });
-      expect((seen.body as any).pick).toMatchObject({ secondsLeft: 1 });
-      const ok = await r.run!(ports, A, { id: "ord-a",
-        body: { concept: "c4" } });
-      expect(ok.status).toBe(200);
-      expect(ports.picks[0]!.concept).toBe("c4");
-      clock.now = t0 + 301_000;
-      const no = await r.run!(ports, A, { id: "ord-a",
-        body: { concept: "c1" } });
+      expect((seen.body as any).pick).toMatchObject({ secondsLeft: 0 });
+      // the same card again is the same pick; another one is refused
+      expect((await pick("c3")).status).toBe(200);
+      const no = await pick("c4");
       expect(no.status).toBe(409);
       expect((no.body as any).error.code).toBe("locked");
-      const after = await get.run!(ports, A, { id: "ord-a" });
-      expect((after.body as any).pick).toMatchObject({ concept: "c4",
-        secondsLeft: 0 });
-      clock.now = t0;
+      expect(ports.picks).toMatchObject([{ concept: "c3" }]);
     });
   it("pick: operator, member and other clients cannot pick",
     async () => {

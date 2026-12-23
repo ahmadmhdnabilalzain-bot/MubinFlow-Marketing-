@@ -67,10 +67,11 @@ export const STATES = {
   },
   sending: { en: "Sending...", ar: "جارٍ الإرسال..." },
   submit: { en: "Request this visit", ar: "اطلب هذا الموعد" },
-  okTitle: { en: "Request received", ar: "استلمنا طلبك" },
+  // a sample site: it must never say a request reached anyone
+  okTitle: { en: "Sample form", ar: "موقع تجريبي" },
   okText: {
-    en: "We will call you within two working hours.",
-    ar: "سنتصل بك خلال ساعتي عمل.",
+    en: "Demonstration site: nothing is sent.",
+    ar: "موقع تجريبي: لا يُرسل شيء.",
   },
   ref: { en: "Reference", ar: "الرقم المرجعي" },
   failTitle: { en: "That did not send", ar: "تعذّر الإرسال" },

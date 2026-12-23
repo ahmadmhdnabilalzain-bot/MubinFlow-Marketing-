@@ -170,6 +170,11 @@ const r = spawnSync(process.execPath, ['--import', 'tsx',
 const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
   .at(-1)) : null;
 
+// skipped only where the caption libraries are not installed: a broken
+// caption step must fail, never pass by being skipped
+const noLibs = spawnSync('python3', ['-c', 'import faster_whisper, pysubs2'])
+  .status !== 0;
+
 test('the real cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 test('real tools: cuts of a real film sit on the beats of a real bed',
   () => {
@@ -183,7 +188,8 @@ test('real tools: cuts of a real film sit on the beats of a real bed',
     assert.ok(Math.abs(got.lengthMs / 1000 - got.expectS) < 0.2);
   });
 test('real tools: the words of the spoken shot are burned in with the '
-  + 'film\'s own sound kept', { skip: !got?.captions }, () => {
+  + 'film\'s own sound kept', { skip: noLibs
+    && 'faster-whisper or pysubs2 is not installed' }, () => {
   const c = got.captions;
   assert.equal(c.verdict, 'burned');
   assert.ok(c.words >= 8 && c.captions >= 1);

@@ -2,6 +2,8 @@
 // by motion-html, each slide exported at exactly the network's feed
 // size (a cover-fit crop, never a stretch) and checked against the
 // delivery profile.
+import { readingDrawn } from "./arabic-stop";
+import { isArabic } from "./readback";
 import path from "node:path";
 import { marketingVisibleOf as seen } from
   "@payroll/marketing-social-templates";
@@ -83,7 +85,7 @@ export async function makeStills(c: Ctx): Promise<PieceMade> {
   }
   c.log.add("export", `${n} file(s) at ${c.canvas.width}x`
     + `${c.canvas.height}; the profile check passed`);
-  if (c.seams.ocr) await readStills(c, files);
+  await readStills(c, files);
   const m = await measuresOf(c.spec, files, c.seams);
   const g = await gateOf(m, files, c.refs, c.seams);
   if (!g.pass) throw new Stop("gate", "the beat gate refused delivery",
@@ -92,22 +94,42 @@ export async function makeStills(c: Ctx): Promise<PieceMade> {
   return made(c, files, m, g, "stills", 0);
 }
 
+/** The words each slide draws: its headline, and with a template the
+ * Arabic of its other copy. */
+function slideTexts(c: Ctx, i: number): string[] {
+  const soc = c.refs.social;
+  if (!soc) return [seen(c.spec.beats[i]?.text ?? "")].filter(Boolean);
+  const beats = c.spec.beats;
+  const beat = beats[Math.min(i, beats.length - 1)];
+  const head = seen(beat?.text || c.spec.hook);
+  const more = Object.values(soc.slides?.[i] ?? {})
+    .filter((v): v is string => typeof v === "string").map((v) => seen(v));
+  return [...(beat?.text || isArabic(head) ? [head] : []),
+    ...more.filter(isArabic)];
+}
+
 async function readStills(c: Ctx, files: string[]): Promise<void> {
-  const { isArabic, matched, need, readBand, readWhole } =
-    await import("./readback");
+  const drawn = files.flatMap((_, i) => slideTexts(c, i));
+  await readingDrawn(c, drawn, files[0]!, () => readSlides(c, files));
+}
+
+async function readSlides(c: Ctx, files: string[]): Promise<void> {
+  const { matched, need, readBand, readWhole } = await import("./readback");
   const { wordsOf } = await import("./ocr-local");
   for (const [i, f] of files.entries()) {
-    const text = seen(c.spec.beats[i]?.text ?? "");
-    if (!text) continue;
-    const want = wordsOf(text);
+    const texts = slideTexts(c, i);
+    if (!texts.length) continue;
+    const lang = texts.some(isArabic) ? "ar" : "en";
     const read = c.refs.social ? readWhole : readBand;
-    const got = await read(f, isArabic(text) ? "ar" : "en",
-      c.seams.ocr as NonNullable<typeof c.seams.ocr>, c.dir);
-    const ok = matched(want, got) >= need(want.length,
-      isArabic(text) ? "ar" : "en");
-    c.log.add("readback", `slide ${i + 1}: read ${matched(want, got)} of `
-      + `${want.length} words back${ok ? "" : ": FAILED"}`);
-    if (!ok) throw new Stop("text", "text did not read back",
-      [`slide ${i + 1}: "${text}" read as "${got.join(" ")}"`], null, f);
+    const got = await read(f, lang, c.seams.ocr!, c.dir);
+    for (const text of texts) {
+      const want = wordsOf(text);
+      const hit = matched(want, got);
+      const ok = hit >= need(want.length, isArabic(text) ? "ar" : "en");
+      c.log.add("readback", `slide ${i + 1}: read ${hit} of `
+        + `${want.length} words back${ok ? "" : ": FAILED"}`);
+      if (!ok) throw new Stop("text", "text did not read back",
+        [`slide ${i + 1}: "${text}" read as "${got.join(" ")}"`], null, f);
+    }
   }
 }
