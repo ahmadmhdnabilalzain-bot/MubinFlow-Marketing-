@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 20,
+   "rules": 19,
    "kinds": "all",
    "words": [
-    "3,826 of 3,826. The audit is closed only when every ",
-    "serious fault is ⏎ 10:27Z. It names weaknesses, so it is ",
-    "never filed here (public); it is"
+    "accepts it before anything more is made. Never say ",
+    "\"applied\" without ⏎ - The READING is finished (3,826 of ",
+    "3,826). The audit closes only when"
    ],
    "check": "review",
    "reasonKey": "guidance",
