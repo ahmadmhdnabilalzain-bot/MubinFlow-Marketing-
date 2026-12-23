@@ -21,15 +21,16 @@ export function standIn(over = {}) {
   const page = { renderer: NVIDIA, fps: 60, shown: 60, refusal: '',
     inField: false, title: 'A site', state: 'complete',
     url: 'https://example.com/', ...over };
-  const m = { mode: 'desktop', count: 0, dir: '/visit', status: 200,
+  const m = { mode: 'desktop', lane: 'a', count: 0, dir: '/visit', status: 200,
     pointer: { x: 0, y: 0 }, lightPage: 'http://127.0.0.1:9001/',
     log, page, clock: () => now, sleep: async (ms) => { now += ms; },
     advance: (ms) => { now += ms; },
     x: { run: async (cmd, args) => { log.push([cmd, ...args]);
+      if (cmd === 'ffprobe') return `${page.seconds ?? 5}\n`;
       return cmd === 'nvidia-smi' ? 'NVIDIA GeForce RTX 4090\n' : ''; },
     spawn: (cmd, args) => { log.push(['spawn', cmd, ...args]);
       const stdin = { text: '', write(s) { this.text += s; } };
-      return { stdin, done: Promise.resolve(0) }; } },
+      return { stdin, done: Promise.resolve(page.exit ?? 0) }; } },
     send: async (method, params) => { log.push([method, params]); },
     evaluate: async (js) => {
       if (js === RENDERER) return page.renderer;

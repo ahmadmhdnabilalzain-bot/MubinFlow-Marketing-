@@ -6,6 +6,7 @@ import { clickRefusal, drawRefusal, IN_FIELD } from './guards.mjs';
 import { drag, glide, press, swipe, tap, wheel } from './hands.mjs';
 import { lookArgs, proof } from './recorder.mjs';
 import { open } from './pageops.mjs';
+import { figures } from './figures.mjs';
 
 const num = (v, name) => {
   if (!Number.isFinite(Number(v))) throw new Error(`${name} is no number`);
@@ -67,7 +68,7 @@ const unpick = (m) => m.evaluate('getSelection().removeAllRanges()');
 
 /** A phone reads on by quick finger flicks, most of the screen each. */
 async function flick(m, at, dy) {
-  const reach = MODES.phone.css.h * 0.7;
+  const reach = MODES[m.mode].css.h * 0.7;
   for (let left = Math.abs(dy); left > 1; left -= reach) {
     const d = Math.sign(dy) * Math.min(left, reach);
     await swipe(m, { x: at.x, y: at.y + d / 2 },
@@ -162,14 +163,21 @@ export const COMMANDS = {
     return { url: await m.evaluate('location.href') };
   },
   phone: (m) => size(m, 'phone'),
+  tablet: (m) => size(m, 'tablet'),
   desktop: (m, a) => size(m,
     String(a.size) === '1080' ? 'desktop1080' : 'desktop'),
   record,
+  figures,
   fps: async (m) => ({ fps: await m.fps(), mode: m.mode }),
   gpu: async (m) => ({ renderer: await m.renderer(), card: (await m.x.run(
     'nvidia-smi', ['--query-gpu=name', '--format=csv,noheader'])).trim() }),
-  proof: async (m) => (m.proof = await proof(m, m.lightPage)),
+  proof: async (m) => {
+    if (m.rec.on()) throw new Error('stop the recording first');
+    m.proof = await proof(m, m.lightPage);
+    return m.proof;
+  },
   status: async (m) => ({ mode: m.mode, recording: m.rec.on(),
+    unfetched: [...(m.unfetched ?? [])],
     url: await m.evaluate('location.href') }),
 };
 

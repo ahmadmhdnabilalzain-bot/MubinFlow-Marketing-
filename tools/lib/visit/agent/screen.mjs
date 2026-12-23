@@ -8,6 +8,10 @@ const PHONE_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) '
   + 'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 '
   + 'Mobile Safari/537.36';
 
+const TABLET_UA = 'Mozilla/5.0 (Linux; Android 14; SM-X710) '
+  + 'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 '
+  + 'Safari/537.36';
+
 export const MODES = {
   desktop: { css: { w: 1920, h: 1080 }, look: 1280, touch: false,
     emulate: null },
@@ -21,6 +25,11 @@ export const MODES = {
       mobile: true, screenWidth: 390, screenHeight: 844,
       screenOrientation: { type: 'portraitPrimary', angle: 0 } },
     ua: PHONE_UA },
+  tablet: { css: { w: 768, h: 1024 }, look: 768, touch: true,
+    emulate: { width: 768, height: 1024, deviceScaleFactor: 2,
+      mobile: true, screenWidth: 768, screenHeight: 1024,
+      screenOrientation: { type: 'portraitPrimary', angle: 0 } },
+    ua: TABLET_UA },
 };
 
 const even = (n) => Math.round(n / 2) * 2;

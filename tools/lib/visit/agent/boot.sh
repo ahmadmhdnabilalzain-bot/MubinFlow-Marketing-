@@ -14,6 +14,8 @@ end_machine() {
 }
 # a hard stop of our own, whatever happens below (4 hours)
 ( sleep 14400; end_machine ) &
+# a boot that hangs ends too: the server says when it is up
+( sleep 900; [ -f /visit-up ] || end_machine ) &
 trap 'timeout 300 node "$HERE/failed.mjs"; end_machine' EXIT
 set -e
 export DEBIAN_FRONTEND=noninteractive

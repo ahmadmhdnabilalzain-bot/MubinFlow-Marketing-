@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14784103
+   "bytes": 14784172
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 93,
-   "bytes": 289091
+   "files": 94,
+   "bytes": 300362
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42545,12 +42545,19 @@
        "taste",
        3018
       ],
+      "igloo-inc.md": [
+       "Igloo Inc.",
+       "OverpassIP); partners, investors and followers...",
+       "c6eb35ebde35f9c1",
+       "taste",
+       11271
+      ],
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "0c0a69b8bd194186",
+       "2d9b16390051b194",
        "studies",
-       15242
+       15311
       ],
       "ironflow.md": [
        "Ironflow",
