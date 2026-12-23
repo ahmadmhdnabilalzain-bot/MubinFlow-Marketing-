@@ -18,6 +18,8 @@ Round 58 added three UAE government sites; round 59 added two more.
 ## Pieces
 | Piece | Kind | Seen |
 |---|---|---|
+| [ON.energy](on-energy.md) | energy hardware maker | D P V, live |
+| [ZettaJoule](zettajoule.md) | reactor developer (draft) | V, live |
 | [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
 | [Hubtown](hubtown.md) | property developer world | D P V, live |
 | [BBF](bbf.md) | developer film and sales site | D P V, live |
