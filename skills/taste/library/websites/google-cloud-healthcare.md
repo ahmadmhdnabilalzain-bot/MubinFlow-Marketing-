@@ -185,15 +185,14 @@ A cheaper version would use an icon row and a flow chart.
 
 ## Second look
 
-The stored film recording, cut at ten pictures a second: desktop 172 of 172
-sheets opened, and its sound picture (tools/sheets-seen.mjs). There is no
-phone recording of this site, so it has no phone count.
+The stored films, cut at ten pictures a second (tools/sheets-seen.mjs, sound
+picture too):
+films: 172 of 172 sheets, desktop films only; no phone film exists
 
 ## Where this stands
 
 The stored films are fully looked through. The site is offline, so no return
-visit is possible. Without a phone walk the study cannot pass the two-count
-rule; that call is the lead's.
+visit is possible.
 
 Unseen:
 

@@ -37,7 +37,7 @@ export function Ideas({ v, order, w, src }: Base & { v: LogoScreen;
             ? <Status tone="ok">{w("picked")}</Status> : undefined} />
         </div>
         {i.picture ? <img src={src(i.id)} alt={i.name}
-          className="mb-3 max-w-full" />
+          width={800} height={600} className="mb-3 h-auto max-w-full" />
           : <p className="app-t-small mb-3">{w("no-picture")}</p>}
         {v.canPick && v.picked !== i.id ? <form action={logoForm}>
           <Hidden order={order} kind="pick" />

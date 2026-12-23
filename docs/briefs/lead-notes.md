@@ -428,3 +428,94 @@ two approval lines, lines listed by w-comments and w-positioning.
   second: give it two, then a fresh one.
 - One full tools run takes over three hours in the container beside other
   work; online it runs in eight parts. Let the pull request do it.
+
+## 23 December, 20:40Z (new account)
+
+- The account allows about 14 of our sessions beside the owner's other
+  project. A session refused at its start keeps its message: wake it later
+  with one message.
+- An edit of a file in the pool, a standard included, is filed at once
+  with `pool.mjs ingest <file> --service common --segment rules`; the pool
+  must be built first (`node tools/build-pool.mjs`).
+- Read another session with `list_events` and kinds ["result"] only: its
+  tool calls fill the lead's context.
+
+## 23 December, 21:05Z
+
+- The account holds about 24 workers at once. Started: r4, r5, r6, r13,
+  r15, r16, r22; r7, r20 and the ads mends got their place. Created but
+  refused for the limit, wake each with one message, never recreate:
+  r23 session_013JoX2ehH8df32KgCK2Af5E, frame rate
+  session_013JoX2eiWYqCi4evCoV1tu9, no drawn objects
+  session_013JoX2fbNCdqSX52JB7jLqh.
+- A file about writing packs is ingested as `craft`, never `rules`:
+  `rules` is carried whole in every call and breaks the door sizes.
+
+## 23 December, 21:15Z
+
+- r1, r8, r17, r21 have read every sheet and wait only for a graphics
+  machine (8 at once for the account); each asks again by itself.
+- Pull request 68: failures found so far are mended (pool filing, door
+  sizes, order service default, logo picture size); whole run going on
+  6cfde715.
+
+## 23 December, 21:20Z
+
+- r12 accepted: Autopilot (arrival, step changes, climb, return visit,
+  phone compared with the recordings) and Navigate (films only, the site
+  answers 525). Session closed.
+- Lanes hand in site by site and end the visit machine before they write.
+
+## 23 December, 21:35Z
+
+- r3: Messenger accepted (arrival, Begin, outfit, gesture tray, errand
+  counts compared). Siena sent back: menu times name no recording and do
+  not fit rec-117 or rec-014. Lando drift line still to be added.
+
+## 23 December, 21:45Z
+
+- 15 of 53 confirmed. Closed: r3, r9, r12, r18, r19, r22. Read whole,
+  still to be compared with the recordings: Oryzo (r10), Dioriviera and
+  Moncler (r23), Kriss and Terminal Industries (r11), Vibrant Wellness
+  and M2 Clinic (r13). Gucci Dive (r23): three stills, no film found.
+- The study store was full (error -122). Grown from 80 to 140 GB, about
+  USD 4 a month more; nothing deleted. A store machine rented before
+  the change still sees 80: stop it and rent a new one.
+- Fetch kept files one after another: 17 at once gave one file.
+- PROMISED TO THE OWNER: when mubinflow.ae is upgraded, it is also
+  tried on ordinary devices (a laptop without a graphics card, an
+  ordinary phone), not only on the graphics machines.
+- He asked how useful 13 public video repositories are. Read, not run,
+  nothing installed. Worth taking in, in our own words
+  and with the source named: Vincentwei1021/mg-styles-15 (styles and
+  jury sheet), bmz404/ReelCue (sound locked to the picture, sound
+  checks), alisadiq-ai/favstash (reading the style of a film). Second
+  line: tuzhechen2005/opus-video-skills, Melvynx/video-agent-skills,
+  0xS4N4TG/papercut-explainer. Skip the other seven; the four that let
+  Claude watch films break 4ox (no film frames to Claude).
+  Remotion needs a paid licence above a company size; HyperFrames not.
+- His answer (5ap): the three are taken in now, for the pool, only what
+  we lack and only what is free for commercial use. One worker:
+  docs/briefs/w-three-video-sources.md. The other ten are skipped.
+
+## 23 December, 21:55Z
+
+- 25 of 53 confirmed (20 visited, 5 from films). Closed: r2, r10, r11,
+  r13. Read whole, waiting for the picture comparison: Forge, Rivian
+  (r1), Anima, Seed (r14). ON Energy (r15) owes one hover.
+- Gucci Dive: two public films were found on its Awwwards page; r23
+  studies them. Google Cloud healthcare is offline: known from desktop
+  films only, so the pass tool now takes one film count, and only when
+  the study says "desktop films only; no phone film exists".
+- r14 does one short visit more for Anima (keyboard, sound off, cue).
+- Running: MF three video sources for the pool
+  (session_013JoX2dZYWt4hugkNqdZ2sF, branch claude/w-three-video-sources).
+
+## 23 December, 22:05Z
+
+- 28 of 53 confirmed: Forge, Rivian (r1, closed) and Seed (r14) match
+  their recordings. Anima matches too and owes one short visit (r14).
+- Polestar (r6) read whole and sent back for one short visit: the contest
+  winners, past contests and the concept cars' own pages, which are what
+  the owner listed the site for. Primland went to a fresh worker, r24
+  (session_013JoX2dcKx67EHgwNHTLBCd); its recordings are all in the store.

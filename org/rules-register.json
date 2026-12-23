@@ -29531,6 +29531,44 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ao",
+   "source": {
+    "ledger": "5ao",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Into the Storm\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/site-study-pass.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ap",
+   "source": {
+    "ledger": "5ap",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"fine install what is needed only and skip the rest\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): a one-time order, given out as one ",
+    "brief; its test follows"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

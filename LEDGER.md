@@ -4906,3 +4906,17 @@ The owner's words are in
   handover stands in `HANDOVER.md` and `docs/handover/2026-12-23-*.md`:
   the study site by site, the unfinished code, his decisions. The order
   of work does not change: 5ag, then 5am.
+- **5ao** (2026-12-23) Owner, asked whether "Into the Storm" (a rescue
+  documentary, not a climate site) stays among his reference websites:
+  "Drop it from the list". So it leaves `org/sector-bar.json`, no lane
+  studies it further, and no guide or comparison cites it. His list now
+  holds 53 sites; where older texts say 54, read 53.
+- **5ap** (2026-12-23) Owner, on 13 public video repositories he sent:
+  "fine install what is needed only and skip the rest", naming
+  "favstash / ReelCue / mg-styles-15", "of course if they are commercial
+  free", and "i am just trying to add more tools to the pool". So only
+  these three are taken in, only what our agents lack,
+  written into our own packs with the source named; the other ten are
+  skipped. Each part must be free for commercial use: Remotion, sample
+  packs, model weights, fonts and named people's styles stay out. One
+  worker does it beside the website study, which keeps its place (5ag).

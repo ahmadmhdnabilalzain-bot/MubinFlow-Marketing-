@@ -7,23 +7,40 @@
 > Connections: GitHub, RunPod, the store, the Gemini relay, ElevenLabs
 > answer. Render has no key here. Zernio's key is not in this account.
 > `rest.runpod.io` answers 502: use `api.runpod.io` (our tool does).
+> Sessions (21:15Z), named "MF ...", all on Sonnet: every lane r1 to r22,
+> the launch mends and the ads mends. Woken at 21:12Z and waiting for a
+> place (send one message, never create again; ids in lead-notes): r23,
+> frame rate, no drawn objects. About 24 workers fit at once; RunPod
+> gives 8 graphics machines at once, so return visits queue and each lane
+> retries by itself. CONFIRMED BY THE LEAD: 28 of 53.
+> Visited (23): Lando Norris, Messenger, Siena film (r3), Autopilot
+> (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
+> Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
+> BBF, Casa Momo (r2), Kriss, Terminal Industries (r11), Vibrant
+> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed (r14).
+> From films only (5): Navigate (r12),
+> Springs, Rouge Dior, Dioriviera, Moncler Mondogenius (r23; Rouge Dior
+> stands in for the Dior perfume project and Mondogenius for Grenoble,
+> neither of which was found). Each on its lane's
+> branch `claude/w-study-close-rN`, joined with the study.
+> Pull request 68 replaces 67.
 
 ## START HERE
 
-Updated: 2026-12-23T19:13Z (lead)
+Updated: 2026-12-23T21:55Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/handover/2026-12-23-decisions.md: what he said and decided, how
    he wants to be told things, what waits for him.
-3. docs/handover/2026-12-23-study.md: the 54 websites one by one, how a
+3. docs/handover/2026-12-23-study.md: the 53 websites one by one, how a
    site passes, how to carry on. THIS IS THE WORK NOW.
 4. docs/handover/2026-12-23-code.md: unfinished code units, packed work,
    the pull request, order of joining.
 5. docs/briefs/lead-notes.md: commands and lessons, by hour.
 6. LEDGER.md from 5aa on; the chat word for word in
-   docs/history/chat-2026-12-23.md; older state in
+   docs/history/chat-2026-12-23.md (then chat-lead2-*); older state in
    docs/history/handover-archive.md.
 
 ## First hour of the new lead
@@ -50,11 +67,10 @@ is in this repository. Read, in this order, before the first word to him:
 
 ## The state in ten lines
 
-- THE ORDER (5ag): the study of his 54 websites first. No social work, no
+- THE ORDER (5ag): the study of his 53 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 0 of 54. One checker claims Lando Norris in
-  full; read it and confirm it first. 53 have a study file; most owe one
-  return visit and some owe sheets.
+- Confirmed by the lead: 28 of 53 (named at the top). The owner dropped Into
+  the Storm (5ao). Most sites owe one return visit, some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
 - Two mends are finished but not reviewed (launch, ads); frame rate and
@@ -96,7 +112,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5ao. A push of notes alone carries [skip ci].
+- Next ledger number: 5ap. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
@@ -113,7 +129,7 @@ manager with our app in place of a full team.
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
-- RunPod volumes: mf-site-study (80 GB, our recordings),
+- RunPod volumes: mf-site-study (140 GB, our recordings),
   mubinflow-gpu-studio and jewelry-agent (never touch).
 - No Anthropic API until go-live (4us).
 
