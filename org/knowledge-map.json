@@ -13187,17 +13187,6 @@
    }
   },
   {
-   "match": "skills/taste/library/websites/m2-clinic.md",
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "taste"
-    }
-   }
-  },
-  {
    "match": "skills/taste/library/websites/igloo-inc.md",
    "services": [
     "website"
@@ -13284,6 +13273,17 @@
   },
   {
    "match": "skills/taste/library/websites/index.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/m2-clinic.md",
    "services": [
     "website"
    ],

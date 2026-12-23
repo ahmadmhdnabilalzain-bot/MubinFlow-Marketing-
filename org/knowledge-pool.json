@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2777,
-   "bytes": 14818518
+   "files": 2778,
+   "bytes": 14829779
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 102,
-   "bytes": 355995
+   "files": 101,
+   "bytes": 344734
   },
   "logo-and-identity/taste": {
    "files": 144,
@@ -42691,7 +42691,7 @@
        "M2 Clinic",
        "local patients",
        "2ca0bb47c45dc8cd",
-       "taste",
+       "studies",
        11261
       ],
       "made-good.md": [

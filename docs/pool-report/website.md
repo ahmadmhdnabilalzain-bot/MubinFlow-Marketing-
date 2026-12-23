@@ -20,7 +20,7 @@ token is counted as four characters unless a line says it was measured.
 - The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
 
-Ingest journal: 696 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 697 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
@@ -30,8 +30,8 @@ Ingest journal: 696 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | --- | --- | --- |
 | rules | 32 | 283 KB |
 | craft | 1738 | 11046 KB |
-| taste | 102 | 348 KB |
-| studies | 2777 | 14471 KB |
+| taste | 101 | 337 KB |
+| studies | 2778 | 14482 KB |
 | review-bar | 244 | 1294 KB |
 | order-steps | 61 | 400 KB |
 
@@ -65,10 +65,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121045 |
-| review | 293 KB | 74981 |
+| make | 473 KB | 121028 |
+| review | 293 KB | 74964 |
 | plan | 256 KB | 65611 |
-| study | 611 KB | 156430 |
+| study | 611 KB | 156447 |
 | all | 249 KB | 63694 |
 
 - make opens: rules, craft, taste
