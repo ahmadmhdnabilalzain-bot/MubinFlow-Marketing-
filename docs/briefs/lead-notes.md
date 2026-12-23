@@ -578,3 +578,17 @@ two approval lines, lines listed by w-comments and w-positioning.
 - The demo plan asked for the UTC day, so tests/demo-seed failed from
   midnight to 04:00 in the UAE: mended in fe733d138, whose whole CI run
   decides the merge of pull request 68.
+
+## 23 December, 22:50Z
+
+- 42 of 53: Lightship, Pebble (r5), ARTIS, Monet (r20) and both Cartier
+  (r7) match their films. r5, r7, r13 and r20 are closed.
+- The eleven left each have one short visit out: ON Energy, ZettaJoule
+  (r15), Santioni, Chartogne-Taillet (r17), Anduril, General Fusion,
+  Hanwha (r16), Polestar (r6), Explore Primland (r24), Montfort, Zentry
+  (r8). Montfort, Zentry, Polestar, Primland and ON Energy are read and
+  match; only the visit's new recordings are left to compare.
+- After `chat-record.mjs`, run `private/chat-trim.py <file>` too: it keeps
+  one competitor comparison out of the public record.
+- Ads mends: 1e013086 on claude/w-ads-mends; the independent review runs
+  on claude/w-review-ads-mends.
