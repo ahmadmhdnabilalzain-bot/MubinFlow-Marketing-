@@ -4,7 +4,8 @@
 // every call, then the real built site walked and recorded on this
 // machine and compared. Seats are scripted (USD 0, no paid call); the
 // guides, studies and reference pages are stand-ins of our own.
-//   node --import tsx lab/sector-bar-wire/scenario.mjs
+//   node --import tsx tools/lib/sector-bar-live-make-testkit.mjs
+// Its output is filed in lab/sector-bar-wire/run.txt.
 import '../../tools/lib/open-hold-for-tests.mjs';
 import '../../tools/lib/gate-testkit.mjs';
 import '../../tools/lib/sector-bar-testkit.mjs';
