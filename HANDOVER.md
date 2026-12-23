@@ -6,59 +6,62 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 08:20Z (read this before the rest)
+## 23 December, 10:07Z (read this before the rest)
 
-The owner asked for a line by line audit of the whole repository, the
-fixes, and the running work carried on, with as many sessions as
-possible. State:
-- Audit, first round: all 22 parts reported and joined, about 317 errors
-  mended (10 critical, 87 high). Reports are the last message of each
-  session, never a pushed file (public repository).
-- Audit, second round: brief docs/briefs/w-audit-round2.md, open items in
-  each session's first message, each on `claude/w-round2-<unit>`. Every
-  unit but three is read by the lead and joined up to 08:15Z; those at
-  work push more commits: read and join again. Not joined, waiting for
-  corrections: forms (keeps a submission id on a lost answer), social (a
-  held piece must not stop the others), service (approved pieces becoming
-  posts; the half-price batch path is put back). Second pieces running:
-  host (four payment and start cases), reach (TikTok advertising gets its
-  own sign-in page; the Zernio page stays), connect-b (locks across
-  processes), sites (shop counts), infra (splits the slow CI jobs),
-  visuals-b, brand, make, site-a, the full suite (claude/w-cont-suite).
-- The owner told visuals-b directly at 08:10Z to remove the two USD 1
-  spend stops of its test tools (4xx); spend stays logged.
-- CI on 3cff392a6: 11 of 13 checks green. `package-tests` had three small
-  causes, all mended in this push. `quick`: the Arabic check, a type and
-  the pool's ingest records are mended; the website's search facts still
-  fail and are with the website agent.
-- Asked of the owner, no answer yet: move 4wx and 4yk (due 23 December)
-  to 31 December. Without it tools/ledger-map.test.mjs is red from the
-  24th. No date moves without him.
-- Known red: three register tests that wait for guides (no-small-limits,
-  reference-consumers, action sites).
-- Joining: scratchpad/join4, merge, tools/lead/regen.sh, tests, one push.
-- Pool (4zt, 4zx): w-guides-bind runs on the lead's machine. The social
-  side is proven live (lab/w-guides-bind). It now adds the website: every
-  step recorded on our two orders must open the guides of its own work,
-  with a replay as the test.
-- Website: seven pages in both languages are built and its last round is
-  joined (own screens for the home page, larger Marketing screens, whole
-  phones, founder and company facts). NOT ready. Before 22 December,
-  20:41Z, no step could open its own guide, so words and design are
-  judged again with the guides and what fails is made again (4zx); the
-  concept he approved stays. Then `website-build` runs through the flow
-  so the order records the build. Seen by the lead: the founder's line on
-  About is too loud; some demo screens on Arabic pages are in English.
-  The old site is live; nothing is deployed before he approves.
+The owner's order of work today (5aa, 5ab): FIRST finish the audit and
+give him one plan of all fixes and upgrades; then everything else, the
+whole app ready for customers. He stays awake; no due date is moved.
+- Audit, rounds one and two: joined, but for social, which has a last
+  list (words first, refused words never reused, one held piece never
+  stops the set). Reports are the last message of a session, not a file.
+- Audit, last part (5ab): files no worker had read, 3,826 in 13 units,
+  brief docs/briefs/w-audit-finish.md, `node tools/audit-read.mjs
+  status`. 2,970 read and joined. Still reading: host, web, tools-b
+  (branches claude/w-audit-finish-*).
+- First group of fixes: brief docs/briefs/w-wave1.md, branches
+  claude/w-wave1-*, nine sessions. Joined: reach part 1 (Google Ads and
+  Threads on the live host). Its independent review sent nine points
+  back; its session mends them, then joins the other ad platforms. Read
+  by the lead, with points sent back: silence, forms, commerce, renders.
+  Read, no point: screens, posts to bb27d960b6. Running: paid-work,
+  site-build. The item lists are in the session messages.
+- Pool search to the 85 bar: brief docs/briefs/w-recall.md, session
+  running (branch claude/w-recall).
+- Pull request 67: still red for the colour tags under a newer ffmpeg
+  (renders), a font in a phone button test (site-build), old lists
+  (claude/w-cont-suite) and our site's filed pages, which wait for the
+  site's rebuild through the flow.
+- The plan: a first version went to the owner at 08:36Z; the full one
+  follows when the last file is read. It names weaknesses, so it is
+  never filed here (public); it is in the lead's scratchpad and the chat.
+- The library lanes (4yk) and the app's look (4wx) were stopped at his
+  word and start again after the reading. Both are due today:
+  tools/ledger-map.test.mjs is red from the 24th if they stay open.
+- With the owner, asked once, no answer yet: prices of the five services;
+  the keys for payment, sign-up e-mail, hosting and our agents (secure
+  form only); children in client pictures; the price of outside talent;
+  an older price page; removing the last money stops.
+- Rule 4ma (half-price batches) is on the debt list: the path stands and
+  is safe over a restart, no step uses it yet.
+- The account runs about 19 cloud sessions at once; a start above that
+  stays pending until a finished one is archived, then needs one message.
+- Joining: in the main worktree, tools/lead/regen.sh after every merge.
+- Pool (4zt, 4zx): the code hands every step the guides of its own work;
+  told to the owner at 09:35Z as built, not yet proven on a full order.
+  Still to do: search recall to the 85 bar (4wt), the exam of the six
+  services again, a graded run per pack (4t).
+- Website: seven pages in both languages are built. NOT ready: words and
+  design are judged again with the right guides and what fails is made
+  again; the concept he approved stays. Then `website-build` runs through
+  the flow. The old site is live; nothing is deployed before he approves.
 - Founder and founding date are ANSWERED (4zw): Ahmad Alzain, founder of
   QuotesDone Technologies; MubinFlow is its product; June 2026 from the
   licence. Nothing else of the licence is filed or published.
 - REFUSED by the owner on 23 December (4zs, 4zu): every social piece so
-  far (carousel, motion, film); none is reused. The set starts again from
-  the ideas after w-guides-bind is joined; he reads the words and script
-  before any render.
-- The 23 late rules are due on 31 December (4zv).
-- Pull request 67 replaces 66.
+  far; none is reused. The set starts again from the ideas; he reads the
+  words and script before any render.
+- The 23 late rules are due on 31 December (4zv). Pull request 67 is
+  merged only when all checks pass.
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
@@ -67,7 +70,7 @@ possible. State:
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T08:20Z (lead)
+Updated: 2026-12-23T10:07Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -75,7 +78,7 @@ repository. Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/briefs/lead-notes.md: commands, open points, ideas, what each
    unit owes, questions already answered (never ask those again).
-3. LEDGER.md, newest entries first (latest: 4zr to 4zy).
+3. LEDGER.md, newest entries first (latest: 4zr to 5ab).
 4. The chat, word for word (addresses, keys and ids removed), newest
    first: docs/history/chat-2026-12-23.md, -12-22, -12-21-evening,
    -12-20-21. Refreshed by `node tools/chat-record.mjs <session

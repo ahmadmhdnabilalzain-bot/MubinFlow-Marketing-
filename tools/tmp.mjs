@@ -2,7 +2,10 @@
 // Runs a test command with a temporary folder of its own and removes it
 // afterwards, so no test leaves folders behind, pass or fail. The exit
 // code is the command's. A run of tools tests also fails when it leaves
-// a tracked file changed. Usage: node tools/tmp.mjs <cmd> [args...]
+// a tracked file changed.
+// Usage: node tools/tmp.mjs [--tsx] <cmd> [args...]
+// --tsx runs a node command with the TypeScript loader, for tests that
+// import package sources.
 import { execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -64,12 +67,15 @@ export async function checked(cmd, args, { root = ROOT, ...opts } = {}) {
 
 if (process.argv[1]
   && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [cmd, ...args] = process.argv.slice(2);
+  const argv = process.argv.slice(2);
+  const tsx = argv[0] === '--tsx';
+  const [cmd, ...args] = tsx ? argv.slice(1) : argv;
   if (!cmd) {
-    console.error('usage: node tools/tmp.mjs <cmd> [args...]');
+    console.error('usage: node tools/tmp.mjs [--tsx] <cmd> [args...]');
     process.exit(2);
   }
-  const { code, changed } = await checked(cmd, args);
+  const { code, changed } = await checked(cmd,
+    tsx ? ['--import', 'tsx', ...args] : args);
   for (const n of changed) {
     console.error(`a tools test left a tracked file changed: ${n}`);
   }

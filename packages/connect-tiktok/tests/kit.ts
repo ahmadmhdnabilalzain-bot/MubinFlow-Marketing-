@@ -132,13 +132,13 @@ export async function signedIn(r: Rig, extra: object = {}) {
 export const SEAT = "seat-1";
 /** Links advertising through its own sign-in, with these scope ids. */
 export async function adsSignedIn(r: Rig, advertiserId = "7001",
-  scope: string[] = r.business.scope) {
+  scope: string[] = r.business.scope, extra: object = {}) {
   r.business.scope = scope;
   const a: any = await r.signIn.ads.address(CLIENT, {
     redirectUri: REDIRECT, seat: SEAT });
   const out: any = await r.signIn.ads.complete(r.host.capabilities.link,
     CLIENT, { state: a.state, authCode: "AUTH-CODE-1", seat: SEAT,
-      advertiserId, accountLabelData: "Bakery ads", consents });
+      advertiserId, accountLabelData: "Bakery ads", consents, ...extra });
   if (!out.ok) throw new Error(out.message);
   return { a, out };
 }

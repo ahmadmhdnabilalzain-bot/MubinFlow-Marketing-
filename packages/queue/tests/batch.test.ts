@@ -15,13 +15,17 @@ async function conf() {
   if (!m.ok) throw new Error("mint");
   const s = await secrets.seal("operator", { purpose: "model-key",
     value: "sk-test-NOT-A-REAL-KEY" });
-  return { secrets, cap: m.capabilities.adapter, holder: "operator",
+  const kept = new Map<string, string>();
+  const keep = { get: async (k: string) => kept.get(k),
+    put: async (k: string, id: string) => { kept.set(k, id); },
+    drop: async (k: string) => { kept.delete(k); } };
+  return { keep, secrets, cap: m.capabilities.adapter, holder: "operator",
     key: { name: "model-key", ...(s.ok ? { ref: s.ref } : {}) },
     prices: priceTable(), today: () => "2026-12-08" };
 }
 const req = (over: Partial<SessionRequest> = {}): SessionRequest => ({
   system: "sys", first: "cluster these", model: "claude-fable-5-2",
-  tools: [], native: [], batch: true,
+  tools: [], native: [], batch: true, runKey: "t1",
   limits: { maxTurns: 5, maxSeconds: 60, maxCostMicros: 9e9 },
   signal: new AbortController().signal,
   dispatch: async () => ({ text: "", images: [] }), emit: () => {},
@@ -53,7 +57,7 @@ describe("the batch path", () => {
     const live = seam();
     const c = await conf();
     const batched = await meteredSession({ ...c, batch: { http: live.http,
-      everyMs: 0 }, sleep: async () => {} }).run(req());
+      everyMs: 0, keep: c.keep }, sleep: async () => {} }).run(req());
     expect(batched).toMatchObject({ reason: "finished", batch: true });
     expect(live.seen[0]).toEqual({ method: "POST", url: BATCH_URL });
     expect(live.seen.at(-1)!.url).toBe(`${BATCH_URL}/msgbatch_01/results`);
@@ -75,7 +79,8 @@ describe("the batch path", () => {
       const end = await meteredSession({ ...c, http: async (q) => {
         calls.push(q.url);
         return { status: 200, headers: {}, body: JSON.stringify(msg) };
-      }, batch: { http: seam().http } }).run(req({ tools: [{ name: "look",
+      }, batch: { http: seam().http,
+        keep: c.keep } }).run(req({ tools: [{ name: "look",
         description: "d", inputSchema: { properties: {} } }] }));
       expect(end.batch).toBeUndefined();
       expect(calls).toEqual(["https://api.anthropic.com/v1/messages"]);
@@ -83,7 +88,8 @@ describe("the batch path", () => {
   it("a batch that never ends is an error, not a hang", async () => {
     const c = await conf();
     const end = await meteredSession({ ...c, sleep: async () => {},
-      batch: { http: seam(99).http, looks: 3, everyMs: 0 } }).run(req());
+      batch: { http: seam(99).http, looks: 3, everyMs: 0,
+        keep: c.keep } }).run(req());
     expect(end).toMatchObject({ reason: "error", batch: true });
     expect(end.error).toContain("did not end");
   });

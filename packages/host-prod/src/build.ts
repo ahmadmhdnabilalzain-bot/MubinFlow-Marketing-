@@ -14,7 +14,7 @@ import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKitFull, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
-import { chooseSession } from "@payroll/marketing-queue";
+import { chooseSession, pgBatchKeep } from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,
 } from "@payroll/marketing-runner";
@@ -22,6 +22,7 @@ import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
 } from "@payroll/marketing-watch";
 import { buildConnectors, type Built } from "./connectors";
+import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
 import { healthPort } from "./health";
@@ -235,7 +236,10 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
 
 /** The agents' model: metered when its key is stored. */
 async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
-  parts: Parts) {
+  parts: Parts, db: SqlRunner) {
+  // a sent batch's id is kept in the database, over a restart
+  vendors.metered.batch = { ...vendors.metered.batch,
+    keep: pgBatchKeep(db) };
   const m = await chooseSession(vendors.metered, d.session
     ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
@@ -274,6 +278,7 @@ Promise<ProdHost> {
       await pg.close(); if (!d.db) await db.close();
     } } as ProdHost;
   host.openClient = (client, by) => openClient(host, client, by);
+  wireGoogleAds(host);
   return host;
 }
 
@@ -285,7 +290,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     { ...(d.callback ? { fn: d.callback } : {}) };
   const so: { fn?: (c: string, o: string) =>
     Promise<{ ok: boolean; message?: string }> } = {};
-  const model = await modelOf(config, d, vendors, parts);
+  const model = await modelOf(config, d, vendors, parts, db);
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
   const alerts = { book: kvBook(pgKeyValue(db, "alerts", d.time.iso)),

@@ -68,8 +68,10 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
         }) },
     }),
     budget: { gzipBytes: 4000 },
-    reducedMotion: "Parameters jump to their end value; no tween.",
-    rtl: { supported: true, how: "Pointer x is mirrored in RTL pages." },
+    reducedMotion: "Parameters jump to their end value; no tween. "
+      + "Stages that run over five seconds otherwise carry a stop button.",
+    rtl: { supported: true, how: "Pointer x is read as it is, so the "
+      + "effect follows the cursor in RTL pages too." },
     fallback: "The scene's own CSS still; events change nothing without " +
       "script.",
     needs: ["none"] },

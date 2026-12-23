@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { socialSeams } from './social-order-seams.mjs';
+import { socialSeams } from './social-approved-seams.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sdc-'));
 const art = path.join(tmp, 'art.png');

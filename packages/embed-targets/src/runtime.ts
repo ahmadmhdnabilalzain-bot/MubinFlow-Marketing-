@@ -7,6 +7,12 @@
 // a hidden tab, caps the frame rate and the pixel ratio, and cleans up.
 // box.dataset.mfMode says what it is doing: waiting, shader, still or
 // gradient; mfFrames counts the frames drawn.
+import { clientLine } from "../../../org/client-arabic/lines";
+
+/** The stop button's two gated words, as a list in the page's code. */
+const words = (l: "en" | "ar"): string => JSON.stringify(
+  ["pause", "play"].map((k) => clientLine(`ui-words.${k}`)[l]));
+
 export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
   var d = { scale: 1, dpi: 1.5, fps: 60, lazyLoad: true, production: true };
   var r = { scale: [.25, 2], dpi: [1, 3], fps: [1, 120] }, o = {}, k;
@@ -14,6 +20,9 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
   for (k in r) if (!(o[k] >= r[k][0] && o[k] <= r[k][1])) o[k] = d[k];
   var cv, gl, pr, raf = 0, vis = false, built = false, last = -1e9;
   var n = 0, mx = .5, my = .5, io, stopped = false;
+  var want = null, btn;
+  var ws = /^ar/i.test(document.documentElement.lang)
+    ? ${words("ar")} : ${words("en")};
   var mq = matchMedia("(prefers-reduced-motion: reduce)"), rm = mq.matches;
   var set = function (m) { box.dataset.mfMode = m; };
   var u = function (s) { return gl.getUniformLocation(pr, s); };
@@ -63,16 +72,28 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     if (now - last < 1000 / o.fps - 2) return;
     last = now; draw(now / 1000);
   }
+  function runs() { return want === null ? !rm : want; }
   function sync() {
     cancelAnimationFrame(raf); raf = 0;
-    if (cv && !rm && vis && !document.hidden && !stopped)
+    if (cv && runs() && vis && !document.hidden && !stopped)
       raf = requestAnimationFrame(tick);
   }
-  function calm() {
-    rm = mq.matches;
+  function show() {
     if (!cv) return;
-    if (rm) { draw(sc.still); set("still"); } else set("shader");
+    if (rm && want === null) draw(sc.still);
+    set(runs() ? "shader" : "still");
+    if (btn) btn.textContent = ws[+!runs()];
     sync();
+  }
+  function calm() { rm = mq.matches; show(); }
+  function stopButton() {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.style.cssText = "position:absolute;bottom:8px;inset-inline-end:8px;"
+      + "min-width:44px;height:44px;border-radius:22px;border:1px solid #fff;"
+      + "background:#000b;color:#fff;cursor:pointer;z-index:1";
+    btn.onclick = function () { want = !runs(); show(); };
+    box.appendChild(btn);
   }
   function init() {
     if (built) return;
@@ -84,7 +105,8 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     if (!gl) return fail("no WebGL2");
     if (!link()) return;
     box.appendChild(cv);
-    if (rm) { draw(sc.still); set("still"); } else set("shader");
+    stopButton();
+    show();
   }
   function look(e) {
     vis = e[e.length - 1].isIntersecting;
@@ -108,6 +130,7 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     box.removeEventListener("pointermove", move);
     document.removeEventListener("visibilitychange", sync);
     if (mq.removeEventListener) mq.removeEventListener("change", calm);
+    if (btn) btn.remove();
     if (cv) { cv.remove(); lose(); }
   };
 }`;

@@ -106,7 +106,8 @@ describe("a trigger that cannot be answered says why", () => {
   it("for a document outside the product", () => {
     const out = entries.find((e) => !e.inProduct && triggered.includes(
       e.id))?.id;
-    if (out) expect(why(trig("z", { artifact: out }), { scope: [...FULL,
+    expect(out).toBeDefined();
+    expect(why(trig("z", { artifact: out! }), { scope: [...FULL,
       "agency-only"] })).toMatch(/outside the product/);
   });
   it("for a document that starts by itself", () => {

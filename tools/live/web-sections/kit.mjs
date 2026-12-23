@@ -17,10 +17,10 @@ export const IDS = ['bento-grid', 'compare-slider', 'stat-count',
 // a stand-in client's own quotes and prices, as an order would file them
 export const ON_FILE = {
   testimonials: [
-    { quote: 'They saw my son the same week.', by: 'Mariam A.' },
-    { quote: 'Clear answers, no waiting.', by: 'Omar K.' },
-    { quote: 'رأوا ابني في الأسبوع نفسه.', by: 'مريم' },
-    { quote: 'إجابات واضحة بلا انتظار.', by: 'عمر' }],
+    { quote: 'They saw my son the same week.', by: 'Mariam A.', agreed: true },
+    { quote: 'Clear answers, no waiting.', by: 'Omar K.', agreed: true },
+    { quote: 'رأوا ابني في الأسبوع نفسه.', by: 'مريم', agreed: true },
+    { quote: 'إجابات واضحة بلا انتظار.', by: 'عمر', agreed: true }],
   prices: [{ item: 'Check-up', price: 'AED 150' },
     { item: 'Cleaning', price: 'AED 250' },
     { item: 'فحص', price: '150 درهم' },

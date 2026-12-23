@@ -10,7 +10,7 @@ import { withoutBase } from "../../lib/base-path";
 import { safePath } from "../../lib/safe-path";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
-import { POSTING } from "../../lib/platforms";
+import { POSTING, SIGNED } from "../../lib/platforms";
 import { marketingRequestRevision } from
   "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
@@ -259,7 +259,9 @@ export async function disconnectPlatform(f: FormData) {
   const { seat } = await seatOf();
   const platform = text(f, "platform");
   const to = "/client/setup?step=platforms";
-  if (!(POSTING as readonly string[]).includes(platform)) {
+  // the reading-only advertising link is ended from its own page
+  if (![...POSTING as readonly string[], ...SIGNED, "tiktok-ads"]
+    .includes(platform)) {
     back(to, { ok: false, code: "bad-input", message: "no such platform" });
   }
   const r = await (await kit()).connect.unlink({ client: seat.client,

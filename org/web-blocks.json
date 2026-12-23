@@ -777,7 +777,10 @@
       "kind": "mount",
       "mount": "compareTable",
       "what": [
-        "Comparison table."
+        "Options set against each other row by row; the first",
+        "column stays in view when a phone scrolls the table",
+        "sideways. Use it when the buyer chooses between two or",
+        "more packages or ways of doing something."
       ],
       "props": {
         "type": "object",
@@ -788,16 +791,17 @@
         "gzipBytes": 900
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "The first column is on the right and the table scrolls",
+          "from there."
         ]
       },
       "fallback": [
-        "The table."
+        "The table as written."
       ],
       "needs": [
         "none"
@@ -844,7 +848,9 @@
       "kind": "mount",
       "mount": "contactLocation",
       "what": [
-        "Address and contact links."
+        "Where the business is, beside the ways to reach it. Use",
+        "it when visitors come to a shop, clinic or office, or",
+        "need the address to trust it."
       ],
       "props": {
         "type": "object",
@@ -855,16 +861,16 @@
         "gzipBytes": 900
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "The address is on the right and the links on the left."
         ]
       },
       "fallback": [
-        "As written."
+        "The address and links as written."
       ],
       "needs": [
         "none"
@@ -1406,7 +1412,7 @@
         "gzipBytes": 3000
       },
       "reducedMotion": [
-        "The scene shows its still frame."
+        "The scene starts on its still frame; a button plays it."
       ],
       "rtl": {
         "supported": true,
@@ -1603,7 +1609,9 @@
       "kind": "mount",
       "mount": "faqList",
       "what": [
-        "Questions that open."
+        "Questions that open to their answers. Use it for what",
+        "buyers ask before they decide: price basis, time, place,",
+        "what to bring."
       ],
       "props": {
         "type": "object",
@@ -1614,16 +1622,17 @@
         "gzipBytes": 900
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "The questions read from the right and the marker sits at",
+          "the left end of each line."
         ]
       },
       "fallback": [
-        "Works without script."
+        "The questions open and close without script."
       ],
       "needs": [
         "none"
@@ -2020,7 +2029,11 @@
       "kind": "mount",
       "mount": "heroSection",
       "what": [
-        "Page opening: headline, actions, picture."
+        "The opening of a page: the headline, one line of",
+        "support, the actions, and a picture of the order beside",
+        "them when there is one. Use it once, at the very top of",
+        "the page, to say what the business does and what to do",
+        "next."
       ],
       "props": {
         "type": "object",
@@ -2031,16 +2044,18 @@
         "gzipBytes": 900
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "The words start on the right and the picture moves to",
+          "the left."
         ]
       },
       "fallback": [
-        "The words and links."
+        "The headline, the words, the links and the picture, in",
+        "order."
       ],
       "needs": [
         "none"
@@ -3562,7 +3577,9 @@
       "kind": "mount",
       "mount": "priceTable",
       "what": [
-        "The client's filed prices as plans."
+        "The client's own prices as plans side by side. Use it",
+        "only when the client gave the prices to be shown; with",
+        "none on file it is refused, so leave it off the page."
       ],
       "props": {
         "type": "object",
@@ -3573,16 +3590,16 @@
         "gzipBytes": 900
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "The first plan is on the right."
         ]
       },
       "fallback": [
-        "A list."
+        "The plans as a list, each with its name and price."
       ],
       "needs": [
         "client-prices"
@@ -3595,7 +3612,9 @@
       "kind": "mount",
       "mount": "processSteps",
       "what": [
-        "Numbered steps."
+        "How the work runs, as numbered steps, side by side when",
+        "wide. Use it when the buyer needs to know what happens",
+        "after they get in touch."
       ],
       "props": {
         "type": "object",
@@ -3606,16 +3625,16 @@
         "gzipBytes": 900
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "Step one is on the right."
         ]
       },
       "fallback": [
-        "A list."
+        "A numbered list."
       ],
       "needs": [
         "none"
@@ -3806,12 +3825,15 @@
         "gzipBytes": 4000
       },
       "reducedMotion": [
-        "Parameters jump to their end value; no tween."
+        "Parameters jump to their end value; no tween. Stages",
+        "that run over five seconds otherwise carry a stop",
+        "button."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Pointer x is mirrored in RTL pages."
+          "Pointer x is read as it is, so the effect follows the",
+          "cursor in RTL pages too."
         ]
       },
       "fallback": [
@@ -5735,7 +5757,9 @@
       "kind": "mount",
       "mount": "siteFooter",
       "what": [
-        "Footer columns."
+        "The foot of the page: a note about the business, its",
+        "links and the legal line, in columns when wide. Use it",
+        "once, last on the page."
       ],
       "props": {
         "type": "object",
@@ -5746,16 +5770,16 @@
         "gzipBytes": 800
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "The first column is on the right."
         ]
       },
       "fallback": [
-        "Stacked."
+        "The same content stacked."
       ],
       "needs": [
         "none"
@@ -6096,7 +6120,10 @@
       "kind": "mount",
       "mount": "testimonialCards",
       "what": [
-        "The client's filed quotes."
+        "What the client's own customers said, as cards with",
+        "their names. Use it only when the client filed",
+        "testimonials and the person agreed; with none on file it",
+        "is refused, so leave it off the page."
       ],
       "props": {
         "type": "object",
@@ -6107,16 +6134,16 @@
         "gzipBytes": 900
       },
       "reducedMotion": [
-        "No motion."
+        "It adds no motion."
       ],
       "rtl": {
         "supported": true,
         "how": [
-          "Mirrors."
+          "The first card is on the right."
         ]
       },
       "fallback": [
-        "The quotes."
+        "The quotes and names in order."
       ],
       "needs": [
         "client-testimonials"

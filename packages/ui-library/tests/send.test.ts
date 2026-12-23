@@ -26,10 +26,12 @@ beforeAll(async () => {
 });
 afterAll(async () => { await browser?.close(); });
 
-async function on(query: string, fn: (p: Page) => Promise<void>) {
+async function on(query: string, fn: (p: Page) => Promise<void>,
+  clock = false) {
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
   try {
+    if (clock) await page.clock.install();
     await page.goto(`file://${file}?${query}`);
     await page.locator("button").first().waitFor();
     await fn(page);
@@ -93,6 +95,37 @@ describe.each(["en", "ar"] as const)("sending in %s", (lang) => {
       await press(p); await answer(p, true);
       await soon(p, "We will reply.");
     });
+  });
+
+  it("one question at a time, and its words stay while it goes",
+    async () => {
+      await on(`lang=${lang}&only=assistant`, async (p) => {
+        const box = p.locator("input");
+        await box.fill("How long?"); await press(p);
+        expect(await box.getAttribute("readonly")).toBe("");
+        const chip = p.locator(".mfe-ask-chips button");
+        expect(await chip.isDisabled()).toBe(true);
+        await chip.click({ force: true });
+        await p.locator("form").evaluate((f) =>
+          (f as HTMLFormElement).requestSubmit());
+        expect(await calls(p)).toBe(1);
+        expect(await box.inputValue()).toBe("How long?");
+        await refuse(p); await soon(p, t.sendFailed);
+        expect(await box.inputValue()).toBe("How long?");
+        expect(await box.getAttribute("readonly")).toBeNull();
+        await chip.click();
+        expect(await box.inputValue()).toBe("one");
+      });
+    });
+
+  it("review-send: a yes after the wait is still a yes", async () => {
+    await on(`lang=${lang}&only=contact`, async (p) => {
+      await fill(p); await press(p);
+      await p.clock.runFor(31_000);
+      await soon(p, t.sendFailed);
+      await answer(p, true);
+      await soon(p, t.sent);
+    }, true);
   });
 
   it("the press button says done only after a yes", async () => {

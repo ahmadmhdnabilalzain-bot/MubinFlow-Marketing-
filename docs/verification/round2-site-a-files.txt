@@ -85,13 +85,16 @@ tools/lib/web-blocks-gen.mjs
 tools/lib/web-browser-keep.mjs
 tools/lib/web-browser-testkit.mjs
 tools/lib/web-bundle.mjs
+tools/lib/web-claims.mjs
 tools/lib/web-enums.mjs
 tools/lib/web-exports.mjs
 tools/lib/web-facts.mjs
 tools/lib/web-fill.mjs
 tools/lib/web-gate-rules.mjs
 tools/lib/web-guide.mjs
+tools/lib/web-img.mjs
 tools/lib/web-keys-check.mjs
+tools/lib/web-measure.mjs
 tools/lib/web-media-files.mjs
 tools/lib/web-mounts.mjs
 tools/lib/web-notes.mjs
@@ -186,6 +189,7 @@ tools/lib/web-runtime/web-b/keys.ts
 tools/lib/web-runtime/web-b/loader.ts
 tools/lib/web-runtime/web-b/msdf.ts
 tools/lib/web-sections.mjs
+tools/lib/web-shader-kept.mjs
 tools/lib/web-words.mjs
 tools/live/empty-dir.mjs
 tools/live/limits-proof.mjs
@@ -259,6 +263,7 @@ tools/stage-blank.test.mjs
 tools/ui-bans-fixtures.test.mjs
 tools/ui-bans-items.test.mjs
 tools/ui-bans-media-hosts.test.mjs
+tools/ui-bans-probe.test.mjs
 tools/ui-bans-speed.test.mjs
 tools/ui-bans-vendored-three.test.mjs
 tools/ui-component-evidence.test.mjs
@@ -273,6 +278,7 @@ tools/web-audit-paid.test.mjs
 tools/web-b-adapters.test.mjs
 tools/web-b-reach.test.mjs
 tools/web-bake-gen.test.mjs
+tools/web-bake-img.test.mjs
 tools/web-bake-mockup-still.test.mjs
 tools/web-bake-video-fx.test.mjs
 tools/web-ban-fit-live.mjs
@@ -281,6 +287,8 @@ tools/web-blocks-probe.mjs
 tools/web-blocks.test.mjs
 tools/web-browser-tests.test.mjs
 tools/web-bundle-size.test.mjs
+tools/web-claims-flow.test.mjs
+tools/web-claims.test.mjs
 tools/web-corner-controls.test.mjs
 tools/web-cursor-piece.test.mjs
 tools/web-depth-relight.test.mjs
@@ -300,6 +308,7 @@ tools/web-ktx2-page.test.mjs
 tools/web-live-cursors.test.mjs
 tools/web-live-safety.test.mjs
 tools/web-mark-3d.test.mjs
+tools/web-measure.test.mjs
 tools/web-orders-live.mjs
 tools/web-orders.test.mjs
 tools/web-page-words.test.mjs

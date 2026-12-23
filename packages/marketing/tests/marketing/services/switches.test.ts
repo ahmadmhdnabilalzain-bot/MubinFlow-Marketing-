@@ -40,6 +40,8 @@ describe("the review switch", () => {
     expect(await list(r, "release")).toHaveLength(before);
     const g: any = await r.host.ports.store.get(r.client, "action", a.id);
     expect(g.record.state).toBe("stored");
+    expect(g.record.allowedBy).toEqual({ by: "awaiting",
+      person: "client" });
   });
   it("turns review on again: what was above level 1 ends", async () => {
     const r = await plannedRig();

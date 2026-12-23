@@ -12,8 +12,9 @@ import { refusedFaults } from './lib/social-refused.mjs';
 import { backToIdeas, buyerFaults, buyerReader }
   from './lib/social-buyer.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
-import { passOver, refusedOf, socialSeams }
+import { passOver, refusedOf }
   from './lib/social-order-seams.mjs';
+import { socialSeams } from './lib/social-approved-seams.mjs';
 import { SETS } from './lib/social-own-products.mjs';
 import { claimFaults } from './lib/social-positioning.mjs';
 

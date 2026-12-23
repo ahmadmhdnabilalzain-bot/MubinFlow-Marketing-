@@ -1,7 +1,11 @@
 /** The page's behaviour as a module for the React and Vite exports:
- * reveal on scroll and the tab buttons; reduced motion shows all. */
-export const MARKETING_BEHAVE = `export function behave(r: HTMLElement) {
+ * reveal on scroll, the tab buttons and the forms; reduced motion shows
+ * all. */
+export const MARKETING_BEHAVE = `import { wireForms } from "./send";
+
+export function behave(r: HTMLElement) {
   r.classList.add("js");
+  const unwire = wireForms(r);
   const q = matchMedia("(prefers-reduced-motion:reduce)");
   const els = r.querySelectorAll(".mt-rise");
   let o: IntersectionObserver | undefined;
@@ -23,7 +27,7 @@ export const MARKETING_BEHAVE = `export function behave(r: HTMLElement) {
   };
   const groups = r.querySelectorAll(".mt-tabs");
   groups.forEach((g) => g.addEventListener("click", tabs));
-  return () => { o?.disconnect();
+  return () => { unwire(); o?.disconnect();
     groups.forEach((g) => g.removeEventListener("click", tabs)); };
 }
 `;

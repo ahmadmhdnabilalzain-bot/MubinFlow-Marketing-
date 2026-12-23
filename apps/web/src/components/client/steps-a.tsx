@@ -6,7 +6,8 @@ import {
   saveBusiness, saveFiles, savePlatforms,
 } from "../../app/client/actions";
 import { BASE_PATH } from "../../lib/base-path";
-import { POSTING } from "../../lib/platforms";
+import { POSTING, SIGNED } from "../../lib/platforms";
+import { signInOff } from "../../server/sign-in-off";
 import type { SetupView } from "../../server/data/mine-types";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
@@ -67,12 +68,25 @@ export async function Files({ v }: { v: SetupView }) {
   </section></>;
 }
 
+/** The way to the reading-only link of a TikTok advertising account. */
+async function AdsAccountLine() {
+  const t = await getTranslations("me.adsRead");
+  return <p className="text-sm">
+    <Link href="/client/connect/tiktok-ads-account"
+      data-testid="connect-tiktok-ads-account"
+      className="inline-flex min-h-11 items-center gap-2 font-medium">
+      <Plug size={14} aria-hidden />{t("link")}</Link>
+    <span className="block text-ink-2">{t("line")}</span>
+  </p>;
+}
+
 export async function Platforms({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
   const url = (p: string) => v.links.find((l) => l.platform === p);
   const foundAny = v.links.some((l) => l.found);
   const done = (p: string) => v.connections.some((c) => c.platform === p
     && c.state === "linked");
+  const off = await signInOff([...POSTING, ...SIGNED]);
   return <form action={savePlatforms} className="grid gap-3">
     {foundAny ? <p className={
       "rounded-2xl bg-warn-wash p-3 text-sm text-warn"
@@ -94,10 +108,17 @@ export async function Platforms({ v }: { v: SetupView }) {
             <Plug size={14} aria-hidden />
             {done(p) ? t("connected") : t("connect")}
             {done(p) ? <Badge tone="accent">{t("linkedBadge")}</Badge>
-              : null}</Link>
+              : off.has(p) ? <Badge>{t("soon")}</Badge> : null}</Link>
         </div>
       </div>;
     })}
+    {SIGNED.map((p) => <Link key={p} href={`/client/connect/${p}`}
+      data-testid={`connect-${p}`} className={"inline-flex min-h-11 "
+        + "items-center gap-2 text-sm font-medium"}>
+      <Plug size={14} aria-hidden />{t(`platform.${p}`)}
+      {done(p) ? <Badge tone="accent">{t("linkedBadge")}</Badge>
+        : off.has(p) ? <Badge>{t("soon")}</Badge> : null}</Link>)}
+    <AdsAccountLine />
     <p className="text-xs text-ink-2">{t("platformsNote")}</p>
     <Button type="submit">{t("save")}</Button>
   </form>;

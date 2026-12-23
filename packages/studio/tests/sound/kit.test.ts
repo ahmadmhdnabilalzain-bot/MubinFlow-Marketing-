@@ -94,6 +94,8 @@ describe('sound in the file', () => {
 
   it('puts each effect where its event is', async () => {
     const x = await decodeMono(dry, SAMPLE_RATE);
+    // Every event but the bed: an empty list would check nothing.
+    expect(drylanded.landings).toHaveLength(EVENTS.length - 1);
     for (const l of drylanded.landings) {
       const from = Math.max(0, l.atSeconds - 0.3);
       const win = x.slice(Math.round(from * SAMPLE_RATE),

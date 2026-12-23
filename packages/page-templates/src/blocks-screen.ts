@@ -27,7 +27,7 @@ const book = (c: MarketingBlockCtx): string => frame(c, c.t.cta,
   `<div class="mt-tabs" role="group">${c.t.nav.slice(0, 3).map((n, i) =>
     `<button type="button" aria-pressed="${i === 1}">${esc(n)}</button>`)
     .join("")}</div>${c.t.steps.map((s) => card(s.title, s.text))
-    .join("")}<a class="mt-btn pri" href="#">${esc(c.t.cta)}</a>`, 1);
+    .join("")}<span class="mt-btn pri">${esc(c.t.cta)}</span>`, 1);
 
 const wallet = (c: MarketingBlockCtx): string => frame(c, c.t.cta2,
   `<div class="mt-card"><span class="mt-muted">${esc(c.t.stats[0]
@@ -39,9 +39,9 @@ const chat = (c: MarketingBlockCtx): string => frame(c, c.t.brand,
   `<div class="mt-bubble">${esc(c.t.faq[0]?.q ?? "")}</div>`
   + `<div class="mt-bubble me">${esc(c.t.faq[0]?.a ?? "")}</div>`
   + `<div class="mt-bubble">${esc(c.t.faq[1]?.q ?? "")}</div>`
-  + `<form class="mt-form" onsubmit="return false"><input `
+  + `<div class="mt-form"><input disabled `
   + `aria-label="${esc(c.t.form.message)}" placeholder="${
-    esc(c.t.form.message)}"></form>`, 1);
+    esc(c.t.form.message)}"></div>`, 1);
 
 const profile = (c: MarketingBlockCtx): string => frame(c, c.t.nav[3]
   ?? "", `<div class="mt-card" style="text-align:center"><h2>`
@@ -56,13 +56,13 @@ const system = (c: MarketingBlockCtx): string =>
     `<i style="background:var(${v})" title="${v}"></i>`).join("")}</div>`
   + `<h1>${esc(c.t.title)}</h1><p class="mt-lead mt-muted">${
     esc(c.t.lead)}</p><div class="mt-acts" style="margin-block:24px">`
-  + `<a class="mt-btn pri" href="#">${esc(c.t.cta)}</a>`
-  + `<a class="mt-btn" href="#">${esc(c.t.cta2)}</a></div>`
+  + `<span class="mt-btn pri">${esc(c.t.cta)}</span>`
+  + `<span class="mt-btn">${esc(c.t.cta2)}</span></div>`
   + `<div class="mt-grid" style="--cols:2">${c.t.features.slice(0, 2)
     .map((f) => card(f.title, f.text)).join("")}</div>`
-  + `<form class="mt-form" style="margin-top:24px" `
-  + `onsubmit="return false"><label>${esc(c.t.form.name)}<input>`
-  + `</label></form></div></section>`;
+  + `<div class="mt-form" style="margin-top:24px">`
+  + `<label>${esc(c.t.form.name)}<input disabled></label></div>`
+  + `</div></section>`;
 
 const B = (id: string, name: string,
   render: MarketingBlock["render"]): MarketingBlock =>

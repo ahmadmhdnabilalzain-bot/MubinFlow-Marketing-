@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
@@ -167,8 +169,9 @@ test('4af: no tracked file is a secret file, and git ignores them', () => {
 
 test('4af: the key-pattern scan is part of the tool tests', () => {
   assert.ok(fs.existsSync('tools/secret-scan.test.mjs'));
-  assert.match(read('package.json'),
-    /"test:tools": "[^"]*node --test tools\/\*\.test\.mjs"/);
+  const { scripts } = JSON.parse(read('package.json'));
+  assert.match(scripts['test:tools'],
+    /--tsx node --test tools\/\*\.test\.mjs$/);
 });
 
 // ---- 4cc: every agent has a senior bar: a list of capabilities.
@@ -341,7 +344,7 @@ const packsOnDisk = () => packsIn('skills');
 
 test('4t: a generated pack is exempt by name, a written one is counted',
   () => {
-    const d = fs.mkdtempSync('/tmp/packs-');
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'packs-'));
     for (const n of ['web-blocks', 'judge-standards', 'copy-pack',
       'web-blocks-notes']) {
       fs.mkdirSync(`${d}/${n}`);
@@ -352,7 +355,7 @@ test('4t: a generated pack is exempt by name, a written one is counted',
   });
 
 test('4t: a pack with no graded run, or an old or bad one, is found', () => {
-  const d = fs.mkdtempSync('/tmp/assessed-');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'assessed-'));
   const rec = (pack, date, extra = 'grader: g\nscore: 8.5\n') => fs
     .writeFileSync(`${d}/${pack}-${date}.md`,
       `pack: ${pack}\ndate: ${date}\n${extra}`);

@@ -39,10 +39,13 @@ test('a missing package is named in words with its install line', () => {
 
 test('the deploy image installs them too, and sets the variables', () => {
   const t = read('packages/host-prod/deploy/Dockerfile');
+  // each pip install command, its continued lines joined
+  const installs = t.replace(/\\\n\s*/g, ' ').split(/\n|&&/)
+    .filter((c) => /\/pip install /.test(c));
   for (const f of ['tools/py/requirements.txt',
     'packages/captions/py/requirements.txt',
     'packages/video-tools/py/requirements.txt']) {
-    assert.match(t, new RegExp(`pip install[^\\n]*\\\\\\s+-r ${f}`),
+    assert.ok(installs.some((c) => c.includes(` -r ${f} `)),
       `Dockerfile: ${f}`);
   }
   for (const v of ['REFRAME_PYTHON', 'CAPTIONS_PYTHON',

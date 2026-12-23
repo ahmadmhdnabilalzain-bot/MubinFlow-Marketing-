@@ -16,7 +16,7 @@ import { buyerFaults, buyerReader } from './lib/social-buyer.mjs';
 import { guidesFor } from './lib/social-guides.mjs';
 import { writeBrief } from './lib/social-order-text.mjs';
 import { openOwnOrder, OWN } from './lib/social-own-order.mjs';
-import { socialSeams } from './lib/social-order-seams.mjs';
+import { socialSeams } from './lib/social-approved-seams.mjs';
 import { memoryRecords } from '../packages/worker-service/src/records.ts';
 
 const l = (say) => ({ say, source: 'test' });

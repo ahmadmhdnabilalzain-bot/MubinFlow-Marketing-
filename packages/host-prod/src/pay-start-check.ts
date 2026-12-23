@@ -2,6 +2,7 @@
 // the money. When that is, is the web server's own rule
 // (apps/web/src/server/pay-start.ts), shared, not written again. What
 // is missing is said by the name of its setting, never by a value.
+import { TEST_KEY } from "@payroll/marketing-pay-stripe";
 import { scriptedPay } from "@payroll/marketing-signup";
 import {
   NO_PAY_KEYS, standInRefused,
@@ -30,7 +31,21 @@ function missing(c: HostConfig, env: Env): string[] {
 export function hostPayRefusal(c: HostConfig, env: Env): string | null {
   if (!standInRefused(env)) return null;
   const gone = missing(c, env);
-  return gone.length ? `${NO_PAY_KEYS} Missing: ${gone.join("; ")}.` : null;
+  if (gone.length) return `${NO_PAY_KEYS} Missing: ${gone.join("; ")}.`;
+  return testKey(c, env);
+}
+
+/** In production a test card would open a real order. The staging
+ * host (the configuration named `staging`) keeps its test key. */
+function testKey(c: HostConfig, env: Env): string | null {
+  const name = c.vendors.stripe.keySecret!;
+  const variable = c.secrets[name]!;
+  if (c.name === "staging" || !TEST_KEY.test(env[variable] ?? "")) {
+    return null;
+  }
+  return `Payments are on and ${variable} (vendors.stripe.keySecret, `
+    + `secret "${name}") holds a Stripe test key: put the live key in `
+    + "it, or switch MARKETING_PAYMENTS off.";
 }
 
 /** The same, once the host stands: the named secrets must open. */

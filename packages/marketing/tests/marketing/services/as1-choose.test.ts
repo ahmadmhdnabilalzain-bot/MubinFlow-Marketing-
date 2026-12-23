@@ -16,6 +16,10 @@ describe("the client chooses a tier", () => {
   it("is refused without a tier, and a tier on another document", async () => {
     const r = await ready();
     expect(await choose(r)).toMatchObject({ ok: false, code: "bad-input" });
+    await storePlanDocs(r, ["budget-allocation"]);
+    expect(await r.queue.approveDocument({ session: r.owner,
+      client: r.client, artifact: "budget-allocation", version: 1,
+      tier: "standard" })).toMatchObject({ ok: false, code: "bad-input" });
   });
   it("writes the budget from the tier and works the scope out again",
     async () => {

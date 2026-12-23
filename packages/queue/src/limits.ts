@@ -157,7 +157,7 @@ export async function slowDown(db: SqlRunner, now: Clock, vendor: string,
     + "vendor_slow.until_ms > $5 then vendor_slow.hits + 1 else 1 end, "
     + "factor = greatest(0.1, power(0.5, case when vendor_slow.until_ms > "
     + "$5 then vendor_slow.hits + 1 else 1 end)), until_ms = $3, "
-    + "pause_until_ms = $4",
+    + "pause_until_ms = greatest(vendor_slow.pause_until_ms, $4)",
   [vendor, keyId, t + 600_000, t + (retryAfterSec ?? 0) * 1000, t]);
 }
 

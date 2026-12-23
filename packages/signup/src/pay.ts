@@ -39,6 +39,9 @@ export interface PayPort {
   /** A hosted payment page for an amount. */
   create(i: CheckoutInput):
   Promise<R<{ session: string; url: string }, PayCode>>;
+  /** Closes an open page so that it can take no money. Refused when it
+   * cannot be closed (paid meanwhile, or no answer). */
+  expire?(session: string): Promise<R<object, PayCode>>;
   /** The pages paid since a moment, asked of the provider itself, so
    * that a call-back that never came loses no payment. */
   paidSince?(sinceMs: number):
@@ -75,6 +78,12 @@ export function scriptedPay(secret = "scripted-secret") {
       made.set(i.idempotencyKey, { session, url });
       pending.set(session, i);
       return { ok: true, session, url };
+    },
+    async expire(session) {
+      const page = pending.get(session);
+      if (page) made.delete(page.idempotencyKey);
+      pending.delete(session);
+      return { ok: true };
     },
     async verify(body, signature) {
       if (!sameSignature(sign(secret, body), signature)) {

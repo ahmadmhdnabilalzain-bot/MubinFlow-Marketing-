@@ -20,3 +20,31 @@ passed: a click-to-play 3D clip plays with Enter and Space too
 passed: every WebGL context is released when its block goes
 passed: a model's pictures are freed with its materials
 passed: the fluid block redraws at its new size
+
+Run 3. Two separate server processes on one real PostgreSQL 16 (the
+real database Store, packages/host-pg), started on the same instant,
+ten rounds. Each asks for the same booking time and orders 2 of the
+client's 3 coffee sets. Demo data only.
+
+passed: in all ten rounds one server booked and one was told "clash"
+passed: in all ten rounds one order was taken and one told "no-stock"
+
+Run 4. The real cPanel adapter over real HTTP to a stand-in host,
+through the real backup and go-live.
+
+passed: the real cPanel backup names the picture it cannot copy
+passed: go-live stops and writes nothing until the backup is confirmed
+passed: a person's confirmation is kept with who and when
+passed: with it, the publish goes on over real HTTP
+
+Run 5. Real Chromium, servers on this machine.
+
+passed: a look sends nothing from its page, a frame of another site,
+        a worker or a window it opens
+passed: a scroll frame is asked for three times, then the last good
+        one stays
+
+Run 6. As run 3, with both servers sending the same order id at once,
+ten rounds, on the real PostgreSQL Store.
+
+passed: both were given the one order; 2 sets taken once, 1 left

@@ -8,6 +8,7 @@ import './ts-load.mjs';
 const { OWN, openOwnOrder } = await import('./social-own-order.mjs');
 const { socialOrderWiring } = await import('./social-order-wiring.mjs');
 const { standIns } = await import('./social-rehearsal-standins.mjs');
+const { approving } = await import('./social-approved-seams.mjs');
 const { fileRecords } = await import(
   '../../packages/worker-service/src/records.ts');
 
@@ -31,7 +32,8 @@ export async function orderIn(languages, tweak = () => {}) {
   process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
   const make = async (mix) => {
     const count = Object.values(mix).reduce((a, x) => a + x, 0);
-    const set = await ports.makeSet(C, O, count, '2026-12-23T06:00:00Z',
+    const set = await approving(ports).makeSet(C, O, count,
+      '2026-12-23T06:00:00Z',
       '2026-12-28', mix);
     assert.equal(set.ok, true, set.message);
     return set.pieces;

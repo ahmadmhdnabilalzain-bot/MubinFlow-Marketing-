@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "all",
    "words": [
-    "session, never a pushed file (public repository). ⏎ held ",
-    "piece must not stop the others), service (approved pieces ",
-    "becoming"
+    "list (words first, refused words never reused, one held ",
+    "piece never ⏎ lists are in the session messages, never in ",
+    "a file."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15549,11 +15549,9 @@
     "\", ⏎ \"Where must form enquiries arrive (which email, ",
     "WhatsApp \","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/web-section-claims.test.mjs"
    ]
   },
   {
@@ -16756,7 +16754,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/web-exports.test.mjs"
+    "tools/web-exports.test.mjs",
+    "tools/web-section-claims.test.mjs"
    ]
   },
   {
@@ -18730,11 +18729,9 @@
     "(gads-auth.ts) refuses ⏎ // People in the place only: ",
     "never those just interested in it."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-google/tests/gads-status.test.ts"
    ]
   },
   {
@@ -18784,7 +18781,7 @@
   },
   {
    "id": "packages/connect-google/src/gads-write.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// What it never does: start a campaign (the campaign and ",
@@ -26299,6 +26296,20 @@
    ]
   },
   {
+   "id": "packages/field-library/src/match.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* stay); one of three letters or fewer must be the whole ",
+    "word. Arabic"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/field-library/tests/audit-finish-match.test.ts",
+    "packages/field-library/tests/review-match.test.ts"
+   ]
+  },
+  {
    "id": "packages/finish-editor/src/decode.ts",
    "rules": 1,
    "kinds": "all",
@@ -26929,8 +26940,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// The seven platform connectors, each built only when it ",
-    "is switched"
+    "// The platform connectors, each built only when it is ",
+    "switched"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26961,6 +26972,65 @@
     "// The finishing engines, by data. A final is never the ",
     "FFmpeg draft ⏎ /** Renders by purpose: a deliverable never ",
     "comes from the draft. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-connector.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// one that cannot be read is left out, never shown as ",
+    "usable"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-doors.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is taken out of Zernio's hands only when the ",
+    "`google-ads` connector is"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-port.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never in another account than the one it was built in"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/google-ads-signin.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// return address must be the one the host's configuration ",
+    "names."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29932,7 +30002,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/job-delivery.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* gate holds the build; another order's payment never ",
@@ -29975,7 +30045,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/job.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* is needed, as the site was never made live. */ ⏎ * in ",
@@ -31590,11 +31660,9 @@
     "* its own, at attempt one, so 4k's attempts never count it ",
     "and the ⏎ * attempt number never reaches the third. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/t9-review.test.ts"
    ]
   },
   {
@@ -32443,6 +32511,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/audit-finish-retry.test.ts",
     "packages/media-gen/tests/fault.test.ts"
    ]
   },
@@ -34191,11 +34260,12 @@
   },
   {
    "id": "packages/pay-stripe/src/paid-sessions.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// a call-back that never came loses no payment. Written ",
-    "from Stripe's"
+    "from Stripe's ⏎ /** Closes an open session. Stripe refuses ",
+    "one that is not open: an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34714,11 +34784,12 @@
   },
   {
    "id": "packages/queue/src/batch-session.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* long to wait between looks and at most how many looks. ",
-    "*/"
+    "// before the first look: a restart looks at the same ",
+    "batch and never ⏎ * long to wait between looks and at most ",
+    "how many looks. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35365,6 +35436,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/scene-events/src/wire.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A block taller than the screen can never show that ",
+    "share of itself,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/scene-events/tests/audit-keyboard.test.ts"
    ]
   },
   {
@@ -38631,7 +38715,7 @@
   },
   {
    "id": "packages/site-shop/src/checkout.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "/** Reads the form fields into a buyer; refuses what is ",
@@ -38679,10 +38763,12 @@
   },
   {
    "id": "packages/site-shop/src/stock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "// last one. The client's own count is never changed here."
+    "// last one. The client's own count is never changed here. ",
+    "⏎ /** Lets the order's lines go; with `by`, only if no ",
+    "later call has"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40379,6 +40465,21 @@
    ]
   },
   {
+   "id": "packages/ui-library/src/send.tsx",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* open it does nothing, so it never allows a second one. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/spec.ts",
    "rules": 1,
    "kinds": "all",
@@ -41388,6 +41489,37 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/approved-job.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Once for each piece and reason, never at every tick. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/approved-words.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// The words of a post: the released copy, whole. Never ",
+    "cut and never ⏎ /** Why the words do not fit the platform, ",
+    "or null. A capability row"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/client-memory.ts",
    "rules": 1,
    "kinds": "all",
@@ -41537,8 +41669,9 @@
    "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "* client's own facts never does (4rl). */ ⏎ // a different ",
-    "name: the job never runs the same slot twice in a row"
+    "* count; a correction of the client's own facts never does ",
+    "(4rl). An ⏎ // a different name: the job never runs the ",
+    "same slot twice in a row"
    ],
    "check": "code",
    "evidence": [
@@ -41667,6 +41800,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/order-lock.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// act never write over each other. In one process the ",
+    "holders queue;"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/round2-locks.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/order-steps.ts",
    "rules": 1,
    "kinds": "all",
@@ -41739,11 +41885,12 @@
   },
   {
    "id": "packages/worker-service/src/schedule-campaign.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "// campaign whose platform is not known is never started ⏎ ",
-    "// a pause that did not happen is never recorded as one"
+    "// sent once and never answered: it may be running, so it ",
+    "is not sent ⏎ // campaign whose platform is not known is ",
+    "never started"
    ],
    "check": "code",
    "evidence": [
@@ -41820,8 +41967,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/audit-schedule.test.ts",
-    "packages/worker-service/tests/schedule-ports.test.ts"
+    "packages/worker-service/tests/audit-finish-silence.test.ts",
+    "packages/worker-service/tests/audit-schedule.test.ts"
    ]
   },
   {
@@ -41864,7 +42011,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-search.test.ts",
-    "packages/worker-service/tests/search-audit-seo-checks.test.ts"
+    "packages/worker-service/tests/round2-locks.test.ts"
    ]
   },
   {
@@ -41923,7 +42070,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-search.test.ts",
-    "packages/worker-service/tests/search-jobs.test.ts"
+    "packages/worker-service/tests/round2-locks.test.ts"
    ]
   },
   {
@@ -42274,12 +42421,12 @@
   },
   {
    "id": "packages/worker-service/src/social-script.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// script, never before. Statics and carousels have no ",
-    "script step. ⏎ /** The writer's checks on the client's ",
-    "words; never throws. */"
+    "script step. ⏎ // a regulated client's silence approves ",
+    "nothing, so never says so"
    ],
    "check": "code",
    "evidence": [
@@ -42370,7 +42517,7 @@
   },
   {
    "id": "packages/worker-service/src/website-order.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "// client. A step the client takes is never \"waiting on an ",
@@ -42379,8 +42526,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/stops.test.ts",
-    "packages/worker-service/tests/website-order.test.ts"
+    "packages/worker-service/tests/round2-steps.test.ts",
+    "packages/worker-service/tests/stops.test.ts"
    ]
   },
   {
@@ -102951,7 +103098,7 @@
   },
   {
    "id": "skills/web-blocks/placeable.md",
-   "rules": 17,
+   "rules": 22,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen` from the block catalogue. Do ",
@@ -102997,7 +103144,7 @@
   },
   {
    "id": "skills/web-blocks/section.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen`. Do not edit by hand. ⏎ ",

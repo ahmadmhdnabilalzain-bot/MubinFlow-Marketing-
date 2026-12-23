@@ -98,26 +98,27 @@ export function MarketingLogoWall(p: { title: string; names: string[] }) {
   );
 }
 
-/** The same wall, drifting; a button stops it and it stops for good
- *  when the visitor asks for less motion. */
+/** The same wall, drifting; a button stops and starts it. With less
+ *  motion asked for it starts stopped. */
 export function MarketingLogoMarquee(p: { title: string;
   names: string[] }) {
   const { t } = useMarketing();
   const reduced = useMarketingReducedMotion();
-  const [paused, setPaused] = useState(false);
-  const still = paused || reduced;
+  const [want, setWant] = useState<boolean | null>(null);
+  const run = want ?? !reduced;
   return (
     <section className="mf-section mf-marquee" aria-label={p.title}>
-      <div className="mf-marquee-view" data-still={still}>
+      <div className="mf-marquee-view" data-still={!run}
+        data-asked={want === true}>
         <ul className="mf-marquee-track">
           {p.names.map((n) => <li key={n}>{n}</li>)}
           {p.names.map((n) => <li key={`${n}-2`} aria-hidden="true">{n}</li>)}
         </ul>
       </div>
-      <button type="button" className="mf-icon-btn" aria-pressed={paused}
-        onClick={() => setPaused(!paused)}>
-        <MarketingIcon name={paused ? "play" : "minus"} />
-        <span className="mf-sr">{paused ? t.play : t.pause}</span></button>
+      <button type="button" className="mf-icon-btn"
+        onClick={() => setWant(!run)}>
+        <MarketingIcon name={run ? "minus" : "play"} />
+        <span className="mf-sr">{run ? t.pause : t.play}</span></button>
     </section>
   );
 }

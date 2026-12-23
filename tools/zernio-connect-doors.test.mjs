@@ -4,6 +4,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 /** The doors behind the app's connect button, and the connector. */
@@ -18,10 +20,12 @@ export const outsideCalls = (file, text) => (DOORS.has(file)
   || CONNECTOR.test(file) || EXEMPT.test(file) || !CALL.test(text)
   ? [] : [file]);
 
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const at = (f) => path.join(ROOT, f);
 const files = () => execFileSync('git', ['ls-files', '--cached',
   '--others', '--exclude-standard', '*.ts', '*.tsx', '*.mjs', '*.js',
-  '*.py', '*.sh'], { encoding: 'utf8' }).split('\n')
-  .filter((f) => f && fs.existsSync(f));
+  '*.py', '*.sh'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
+  .filter((f) => f && fs.existsSync(at(f)));
 
 test('4xc: a script that connects an account is caught', () => {
   assert.deepEqual(outsideCalls('tools/x.mjs',
@@ -31,7 +35,9 @@ test('4xc: a script that connects an account is caught', () => {
 });
 
 test('4xc: only the app\'s connect doors make the connect call', () => {
-  const found = files().flatMap((f) =>
-    outsideCalls(f, fs.readFileSync(f, 'utf8')));
+  const all = files();
+  for (const door of DOORS) assert.ok(all.includes(door), door);
+  const found = all.flatMap((f) =>
+    outsideCalls(f, fs.readFileSync(at(f), 'utf8')));
   assert.deepEqual(found, []);
 });

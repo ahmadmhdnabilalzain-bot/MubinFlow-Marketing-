@@ -24,6 +24,7 @@ import { bakeAll, BAKED_VIDEO, BAKES } from './web-bake-blocks.mjs';
 import { fillFaults } from './web-fill.mjs';
 import { NOTES } from './web-notes.mjs';
 import { scanText } from '../check-ui-bans.mjs';
+import { withoutUnfiled } from './web-claims.mjs';
 
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
@@ -120,8 +121,11 @@ export async function assemble(html, ctx) {
   const made = await bakeAll(html, ctx, cat);
   if (made.faults.length) return { ok: false, faults: made.faults };
   html = made.html;
+  const left = withoutUnfiled(html, ctx.onFile);
+  html = left.html;
+  const { notes } = left;
   const mounts = parseMounts(html);
-  if (!mounts.length) return { ok: true, html, baked: made.baked,
+  if (!mounts.length) return { ok: true, html, baked: made.baked, notes,
     blocks: made.baked.map((b) => b.id) };
   const rows = await checkAll(mounts, cat, ctx);
   const faults = rows.flatMap((r) => r.faults);
@@ -157,7 +161,7 @@ export async function assemble(html, ctx) {
     hash}"></script>`;
   const out = assembledFaults(head(done.html, tag), ctx.dir, lim, file);
   return out.length ? { ok: false, faults: out } : { ok: true,
-    html: head(done.html, tag), baked: made.baked,
+    html: head(done.html, tag), baked: made.baked, notes,
     blocks: [...new Set([...mounts.map((m) => m.id),
       ...made.baked.map((b) => b.id)])],
     runtime: { file, hash, gzip: zlib.gzipSync(code).length,

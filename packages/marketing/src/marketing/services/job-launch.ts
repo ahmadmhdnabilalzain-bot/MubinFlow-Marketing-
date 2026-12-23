@@ -71,26 +71,33 @@ type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
 /** A client asks for a change: the next round, not yet done. */
 export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
   a: Ask): Promise<MarketingAnswer<{ round: number }, string>> {
-  return onJob(env, a.client, a.jobNumber, async (tx) => {
-    const all = await tx.list(a.client, "job-adjustment",
-      (x) => x.jobNumber === a.jobNumber);
-    if (!all.ok) return all;
-    if (all.records.some((x) => !x.record.done)) return marketingRefuse(
-      "round-open", "the last change is not done yet");
-    const round = all.records.reduce((m, x) =>
-      Math.max(m, x.record.round), 0) + 1;
-    if (round > MARKETING_REVISION_ROUNDS) return marketingRefuse(
-      "rounds-used", MARKETING_ROUNDS_USED_MESSAGE);
-    const rec: MarketingAdjustmentRound = { ...a, round,
-      of: MARKETING_REVISION_ROUNDS, askedAt: env.now(), done: false };
-    const put = await tx.create(a.client, "job-adjustment", rec);
-    if (!put.ok) return put;
-    const ev = await marketingLogIn(tx, env.now, { client: a.client,
-      job: a.jobNumber, by, kind: "adjustment", ref: `round ${round}`,
-      what: marketingToldCut(`Round ${round} of ${
-        MARKETING_REVISION_ROUNDS} asked: ${a.request}`, 300) });
-    return ev.ok ? marketingOk({ round }) : ev;
-  });
+  return onJob(env, a.client, a.jobNumber, (tx) =>
+    marketingAskAdjustmentIn(tx, env.now, by, a));
+}
+
+/** The same inside a transaction already open, on a job the caller has
+ * found to be the client's. */
+export async function marketingAskAdjustmentIn(tx: MarketingStoreOps,
+  now: () => string, by: MarketingJobBy, a: Ask):
+  Promise<MarketingAnswer<{ round: number }, string>> {
+  const all = await tx.list(a.client, "job-adjustment",
+    (x) => x.jobNumber === a.jobNumber);
+  if (!all.ok) return all;
+  if (all.records.some((x) => !x.record.done)) return marketingRefuse(
+    "round-open", "the last change is not done yet");
+  const round = all.records.reduce((m, x) =>
+    Math.max(m, x.record.round), 0) + 1;
+  if (round > MARKETING_REVISION_ROUNDS) return marketingRefuse(
+    "rounds-used", MARKETING_ROUNDS_USED_MESSAGE);
+  const rec: MarketingAdjustmentRound = { ...a, round,
+    of: MARKETING_REVISION_ROUNDS, askedAt: now(), done: false };
+  const put = await tx.create(a.client, "job-adjustment", rec);
+  if (!put.ok) return put;
+  const ev = await marketingLogIn(tx, now, { client: a.client,
+    job: a.jobNumber, by, kind: "adjustment", ref: `round ${round}`,
+    what: marketingToldCut(`Round ${round} of ${
+      MARKETING_REVISION_ROUNDS} asked: ${a.request}`, 300) });
+  return ev.ok ? marketingOk({ round }) : ev;
 }
 
 /** The agent records what it changed; the round is then done. */

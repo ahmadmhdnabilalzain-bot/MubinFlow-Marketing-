@@ -11,7 +11,8 @@ the page lists them.
 **Package:** `@payroll/marketing-embed-targets`, `embedTarget` (bake)
 **Needs:** none
 **Budget:** 3000 bytes gzip
-**Reduced motion:** The scene shows its still frame.
+**Reduced motion:** The scene starts on its still frame; a button
+plays it.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** The client's own words in the box; the page
 links the files.

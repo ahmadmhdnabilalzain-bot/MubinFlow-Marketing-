@@ -33,7 +33,7 @@ export function ElScatter(p: { title: string; xName: string;
   const { dir } = useMarketing();
   const xm = niceMax(Math.max(...p.data.map((d) => d.x)));
   const ym = niceMax(Math.max(...p.data.map((d) => d.y)));
-  const sm = Math.max(...p.data.map((d) => d.size));
+  const sm = Math.max(...p.data.map((d) => d.size)) || 1;
   const x = (v: number) => 10 + (dir === "rtl" ? 1 - v / xm : v / xm) * 300;
   return (
     <Frame title={p.title} head={[p.title, p.xName, p.yName, p.sizeName]}

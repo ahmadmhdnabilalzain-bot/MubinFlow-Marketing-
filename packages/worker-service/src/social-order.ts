@@ -2,6 +2,7 @@ import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
+import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
 import {
   keepStory, previewOf, save, show, slots, storyOf, tell, WINDOW,
@@ -129,7 +130,7 @@ async function watchSilence(c: Ctx) {
   const at = c.rec.making?.shownAt;
   const due = { remind: [] as PieceState[], approved: [] as PieceState[] };
   for (const p of c.rec.pieces) {
-    const v = silenceApproves(p, c.regulated, c.at);
+    const v = silenceApproves(p, c.regulated, c.at, c.window);
     const month = p.shownAt === at && p.stage === "first";
     if (v) {
       p.status = "approved"; p.approvedBy = "silence";
@@ -189,6 +190,8 @@ const allApproved = (c: Ctx) => c.rec.pieces.length > 0
 async function one(c: Ctx) {
   const f = await c.p.facts(c.client, c.order);
   c.regulated = f.regulated;
+  c.window = (await rulesOf(c.e.records, c.client, c.e.host.ports))
+    .silenceHours;
   if (c.rec.closed || c.rec.done
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
@@ -206,7 +209,7 @@ async function one(c: Ctx) {
   if (!c.rec.made) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
       `social-order:${c.order}`, c.at, c.zone,
-      () => makeFirstSet(c, f.count));
+      () => makeFirstSet(c, f));
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }
@@ -263,7 +266,7 @@ export async function socialOrderJobs(e: JobEnv, row: JobRow,
     const rec = await e.records.get<Kept>(COLLECTION,
       `${client}/${order}`) ?? { step: "start", since: at, pieces: [] };
     await one({ e, p, row, client, order, at, zone, rec, out,
-      regulated: true }).catch((x) => out.push(
+      regulated: true, window: "never" }).catch((x) => out.push(
       jobFailed(`social-order:${order}`, client, at, x)));
   }
   return out;

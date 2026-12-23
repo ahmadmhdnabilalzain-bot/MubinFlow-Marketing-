@@ -9,7 +9,7 @@ import path from 'node:path';
 import { build, FILES, INNER, ON_FILE, pageOf, WORDS }
   from './live/web-sections/kit.mjs';
 import { assemble } from './lib/web-assemble.mjs';
-import { onFileOf } from './lib/web-facts.mjs';
+import { claimsNote, onFileOf } from './lib/web-facts.mjs';
 
 const said = async (id, inner, onFile = ON_FILE, lang = 'en') => {
   const { r } = await build(id, lang, inner, undefined, onFile);
@@ -31,14 +31,15 @@ test('the client\'s own quotes and prices place, in both languages',
     }
   });
 
-test('with none on file the block refuses and says what is missing',
+test('with none on file the block is left off and the page still builds',
   async () => {
-    assert.match(await said('testimonials', INNER.testimonials(t), {}),
-      /holds no client testimonial on file.*intake field "testimonials"/);
-    assert.match(await said('price-table', INNER['price-table'](t), {}),
-      /holds no client price on file.*intake field "prices"/);
-    assert.match(await said('price-table', INNER['price-table'](t),
-      null), /no client price on file/);
+    for (const [id, onFile] of [['testimonials', {}], ['price-table', {}],
+      ['price-table', null]]) {
+      const { r } = await build(id, 'en', INNER[id](t), undefined, onFile);
+      assert.equal(r.ok, true, JSON.stringify(r.faults));
+      assert.doesNotMatch(r.html, /data-plan|<blockquote|AED|data-mf-block/);
+      assert.match(r.notes.join(), new RegExp(`${id}: left off`));
+    }
   });
 
 test('a made-up, altered or re-attributed quote is refused', async () => {
@@ -89,7 +90,7 @@ test('the order\'s file is read from a recorded or a chat intake', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'facts-'));
   const put = (n, v) => { const f = path.join(dir, n);
     fs.writeFileSync(f, JSON.stringify(v)); return f; };
-  const quoted = [{ quote: 'Good', by: 'A' }];
+  const quoted = [{ quote: 'Good', by: 'A', agreed: true }];
   assert.deepEqual(onFileOf({ intake: { file: put('a.json',
     { testimonials: quoted }) } }).testimonials, quoted);
   assert.deepEqual(onFileOf({ intake: { kind: 'chat', file: put('b.json',
@@ -98,7 +99,8 @@ test('the order\'s file is read from a recorded or a chat intake', () => {
   // free text is not a filed quote
   assert.deepEqual(onFileOf({ intake: { file: put('c.json',
     { testimonials: 'people love us' }) } }).testimonials, []);
-  assert.deepEqual(onFileOf({}), { testimonials: [], prices: [] });
+  assert.deepEqual(onFileOf({}), { testimonials: [], prices: [],
+    words: [] });
 });
 
 test('a whole page of sections is not refused as too many blocks that draw',
@@ -115,3 +117,45 @@ test('a whole page of sections is not refused as too many blocks that draw',
     const r = await assemble(html, { dir, files: FILES, onFile: ON_FILE });
     assert.equal(r.ok, true, JSON.stringify(r.faults));
   });
+
+test('a chat answer is filed only in the asked form, with agreement', () => {
+  const said = (testimonials, prices) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-'));
+    const file = path.join(dir, 'i.json');
+    fs.writeFileSync(file, JSON.stringify({ floor: {
+      testimonials: { value: testimonials }, prices: { value: prices } } }));
+    return onFileOf({ intake: { kind: 'chat', file } });
+  };
+  const got = said('"Seen the same week." - Sara M. (agreed); "No consent '
+    + 'here" - Ali; «إجابات واضحة.» - مريم (وافق)', 'Check-up: AED 150; '
+    + 'Cleaning: 250 AED a visit\nفحص: 150 درهم؛ call us for more');
+  assert.deepEqual(got.testimonials.map((q) => [q.quote, q.by]),
+    [['Seen the same week.', 'Sara M.'], ['إجابات واضحة.', 'مريم']]);
+  assert.deepEqual(got.prices.map((p) => [p.item, p.price]),
+    [['Check-up', 'AED 150'], ['Cleaning', '250 AED a visit'],
+      ['فحص', '150 درهم']]);
+  for (const none of ['none', 'لا يوجد', 'people love us', '']) {
+    const got2 = said(none, none);
+    assert.deepEqual([got2.testimonials, got2.prices], [[], []]);
+  }
+  assert.deepEqual(onFileOf({ intake: {} }).testimonials, []);
+});
+
+test('the maker is told what is on file, or to leave the blocks out', () => {
+  assert.match(claimsNote({ testimonials: [], prices: [] }),
+    /no testimonials block.*no price-table block/s);
+  assert.match(claimsNote(ON_FILE), /Mariam A\..*Check-up: AED 150/s);
+});
+
+test('the website intake asks for both, optionally, in both languages', () => {
+  const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+  const set = read('org/intake/website.json');
+  const words = read('org/client-arabic/groups/intake-website.json');
+  const asked = set.stages.flatMap((s) => s.questions);
+  for (const id of ['testimonials', 'prices']) {
+    const q = asked.find((x) => x.id === id);
+    assert.equal(q?.required, false, id);
+    assert.ok(words.en[`q.${id}`] && words.ar[`q.${id}`], id);
+  }
+});
+

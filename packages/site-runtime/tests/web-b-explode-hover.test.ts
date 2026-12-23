@@ -95,15 +95,19 @@ describe("a ray lights one named part and dims the rest", () => {
 
   it("leaves a shared material alone and restores it", async () => {
     const { parts } = await rig();
-    const m0 = (parts[0]!.node.children[0] as Mesh | undefined)?.material;
+    const materials = () => {
+      const out: unknown[] = [];
+      parts[0]!.node.traverse((n) => {
+        if ((n as Mesh).isMesh) out.push((n as Mesh).material);
+      });
+      return out;
+    };
+    const before = materials();
+    expect(before.length).toBeGreaterThan(0);
     const h = createHover(parts);
     h.set(parts[1]!.name);
     h.dispose();
-    let back: unknown = null;
-    parts[0]!.node.traverse((n) => {
-      if ((n as Mesh).isMesh) back = (n as Mesh).material;
-    });
-    if (m0) expect(back).toBe(m0);
+    materials().forEach((m, i) => expect(m).toBe(before[i]));
     expect(opacityOf(parts[0]!.node)).toBe(1);
   });
 });

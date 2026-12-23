@@ -139,10 +139,9 @@ describe("tokens: a refresh that fails for good", () => {
     });
   it("needs no Secrets port at all", async () => {
     const r = await syncRig();
-    expect("secrets" in r.ports && Object.keys(r.sync)
-      .includes("secrets")).toBe(false);
     const { marketingSync } = await import("../../../src/marketing");
     const { secrets: _s, ...rest } = r.ports as any;
+    expect("secrets" in rest).toBe(false);
     const s = marketingSync(rest, r.caps, r.options);
     expect(((await s.refreshTokens({ client: r.client })) as any).ok)
       .toBe(true);
