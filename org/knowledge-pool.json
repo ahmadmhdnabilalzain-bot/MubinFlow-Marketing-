@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2780,
-   "bytes": 14795775
+   "bytes": 14805612
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42729,10 +42729,10 @@
       ],
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",
-       "Store: sea-shepherd-no-fishing-net/",
-       "01b5aea94bebe0c6",
+       "address now shows only the studio's home page,...",
+       "fa1e88787bfe80bb",
        "studies",
-       3059
+       12896
       ],
       "shaky.md": [
        "Shaky Lab",
