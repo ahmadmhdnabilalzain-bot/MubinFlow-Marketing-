@@ -18,22 +18,32 @@ Not seen: chapters 2, 4, 5, 6, the ending, legal and not-found pages.
 ## 2. Arrival
 
 A taupe screen with a sound icon, a content warning about loud noise and
-simulated gunfire, and "access to the experience". A cookie box with deny.
-On click (about 13 s into our recording) the text folds into a thin line
-that stretches away (about 0.3 s), giant letters rise, a stack of
-newspaper-like cards slides up with a strip photo of the man's eyes and
-"enter Benno's memories".
+simulated gunfire, and one button, "access to the experience". A cookie box
+with deny. The button fills pale blue from below on hover, its label
+rolling (about 0.4 s). On click the warning lines clip away and the button
+closes to a thin line (about 0.5 s). Very wide heavy letters rise out of
+masks (about 0.9 s), then a card rises with a strip photo of the man's
+eyes and a stack of sheets lands behind it. Then only the smoky ground and
+the back sheets move.
 
 ## 3. Shot list
 
-1. Title: huge condensed words behind a tilted card stack. Still.
-2. Chapter 1: aubergine field, a marquee chapter title scrolls across the
-   top; the filmed survivor stands right, archive photographs fade and
-   layer in left, subtitles below. Cuts are cross-fades of about 0.6 s.
-3. Chapter change: a plum panel wipes up (about 0.6 s), a looping
-   LOADING marquee with a number, then a horizontal slit opens on the scene.
-4. Chapter 3: parchment with a handwriting line and small framed photos
-   that drift in as he speaks.
+1. Title: huge wide words, "the story of" and the man's name, behind a
+   tilted card stack. Over the card the cursor turns into a round "click to
+   enter" label and the button fills blue.
+2. Into chapter 1: the card drops, an aubergine panel wipes up (about 1 s),
+   a thin line opens into a band and the film fades up from black.
+3. Chapter 1: the chapter title scrolls across the top as a marquee; the
+   filmed survivor stands right, archive pictures sit left, captions at
+   the foot. A picture changes by crossfade (about 1 to 1.7 s, with faint
+   shifted copies of the frame), or fades right down into the field and the
+   next fades up (about 4 to 6 s).
+4. Chapter change from the index: an aubergine wipe (about 0.4 s), a giant
+   LOADING marquee with a per cent (about 6 s, holding at 33 for about
+   2 s), then a slit opens into the scene (about 1.1 s).
+5. Chapter 3: a parchment field that pans sideways as he speaks, with a
+   handwritten line, a squiggle, a small film inset and a school-gate photo
+   that grows out of a line (about 0.7 s).
 
 ## 4. Models and scenes
 
@@ -63,20 +73,28 @@ sound at the bottom. Subtitles centred at the foot.
 
 ## 9. Menu and moving about
 
-"All chapters" opens a stack of six tilted paper cards that slides up
-(about 0.9 s, ease-out); each shows its title and "explore chapter", and
-the current one is marked "in progress". "Chapter content" opens a page.
-"Close" returns. Language switch bottom right.
+"Chapter content", top right, is a button in the film view. The chapter
+list is an aubergine-to-paper wipe on which six tilted cards fly in one
+after another (about 1 s); they keep rocking gently and the current one is
+stamped "in progress". On a card the cursor becomes a round "explore
+chapter" label, the card's bar turns pale blue and the card comes forward
+(about 0.2 s). "Close" is on the list and on the content page; neither was
+pressed. Language switch bottom right.
 
 ## 10. Page changes
 
-Plum wipe and loading slit between chapters; overlays for index and
-content.
+Wipe, giant loading marquee and opening slit between chapters. The content
+page sweeps in as tilted pieces (about 0.7 s) and its title then builds
+letter by letter (about 1.3 s). It scrolls: a three-column chapter script,
+then a picture section with a heading, a photo, two side texts and
+"previous / next" with a 1 of 7 counter.
 
 ## 11. Buttons, links, cursor
 
-Solid plum or cream blocks with tracked capitals; a pause square; a small
-pale-blue dot follows the pointer.
+Solid plum or cream blocks with tracked capitals; a pause square and a
+moving sound-bars icon at the foot. A small pale-blue dot follows the
+pointer and swells into a labelled disc over the two big targets. The
+progress line at the top turns blue under the pointer.
 
 ## 12. Play
 
@@ -90,8 +108,11 @@ speaker, cut out.
 
 ## 14. Sound
 
-On after the click. A click and a soft whoosh at the gate, a low string
-drone, a paper slide as cards arrive, then the narrated testimony.
+Measured on the recording, not heard. Silent until the first click (the
+cookie box), then a low steady tone on the title; a short bright click at
+each button; dense speech-like sound through chapter 1; near silence on the
+loading screen; a louder, fuller passage in chapter 3, then the low tone
+again. Whether it narrates, and what the effects are, is not checked by ear.
 
 ## 15. Words
 
@@ -144,5 +165,13 @@ A cheap version would be one long video player.
 - Recipe: cut-out film over textured fields, timed cross-fades, a card
   index, subtitles. Client supplies footage and photographs.
 
-Missing from this study: chapters 2 and 4 to 6, any 3D scene, timed hover
-states, tablet and not-found.
+## Second look
+
+| Item | Result |
+| --- | --- |
+| Date | 2026-12-23 |
+| Frames read | desktop 159.9 s and phone 7.7 s at 10 a second |
+| Corrected | fades, index, chapter change, content page, cursor, sound |
+| Not rechecked | type families, colour values, section 18 figures |
+| Unseen | chapters 2, 4 to 6, the end, Close, slider, language, tablet |
+| Unseen on phone | everything after the title card |
