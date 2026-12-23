@@ -28,6 +28,8 @@ For every reference:
    the right project and studio, and correct a wrong credit). A project
    that is offline is studied from the studio's case page and the award
    page; say so.
+   `ownerSees` holds what the owner says makes each site the bar: find
+   it on the site, and say so when it is not there any more.
 2. Visit it as a person, with the recorder of `docs/briefs/
    w-site-visitor.md` (a real browser on a graphics machine, at full
    speed): wait through the loading, press enter, turn sound on, move
