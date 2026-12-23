@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2781,
-   "bytes": 14823625
+   "bytes": 14828933
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 244,
-   "bytes": 1324086
+   "bytes": 1324178
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 143,
-   "bytes": 405458
+   "bytes": 405550
   },
   "social-content/taste": {
    "files": 79,
-   "bytes": 238713
+   "bytes": 238805
   },
   "seo-geo/taste": {
    "files": 43,
-   "bytes": 137068
+   "bytes": 137160
   },
   "social-campaigns/taste": {
    "files": 79,
-   "bytes": 238713
+   "bytes": 238805
   },
   "ugc-photo-video/taste": {
    "files": 43,
-   "bytes": 137068
+   "bytes": 137160
   }
  },
  "tree": {
@@ -42126,9 +42126,9 @@
       "food-beverage-culinary.md": [
        "Food, beverage and culinary: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "b77b882cf9c61851",
+       "bf19fa4daea27c5e",
        "review-bar",
-       3917
+       4009
       ],
       "index.md": [
        "Sector floors for websites",
@@ -42445,9 +42445,9 @@
       "chartogne-taillet.md": [
        "Chartogne-Taillet",
        "wine, history and contact pages",
-       "d0712ba82a6687f6",
+       "b4a86e1519b01bfa",
        "studies",
-       8309
+       9490
       ],
       "chef-masa.md": [
        "Chef Masa",
@@ -42508,9 +42508,9 @@
       "good-meat.md": [
        "GOOD Meat",
        "Times below are seconds in the desktop recordin...",
-       "032705f0a8aa6a3a",
+       "a8c36bf99400b7c1",
        "studies",
-       8880
+       10341
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -42634,9 +42634,9 @@
       "kombu.md": [
        "Kombu",
        "frames a second; phone 390x844. Every sheet of...",
-       "26cbdfc86878059b",
+       "f15eb8d83273bdc1",
        "studies",
-       7210
+       9080
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42739,9 +42739,9 @@
       "santioni-spirits.md": [
        "Santioni Spirits, the Notturno experience",
        "Times below are seconds in the desktop recordin...",
-       "3513972c93fd0929",
+       "7785c16fe2375bc6",
        "studies",
-       8876
+       9672
       ],
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",

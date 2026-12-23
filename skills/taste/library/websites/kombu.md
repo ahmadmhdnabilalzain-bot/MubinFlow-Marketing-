@@ -11,12 +11,17 @@
 
 Times below are on the recording's clock (kombu-desktop.mp4 unless said).
 
+Recordings in the store: main walk kombu-desktop.mp4 and phone walk
+kombu-phone.mp4; the return visit is the rec-20261223-17*-study-c-005, 012,
+019, 026 and 030 desktop files.
+
 ## 1. Page list
 
-Home slider (4 flavours), one flavour page each, cart drawer, footer links
-(products, cocktails, about, retailers, blog "les dessous du like",
-contact, privacy). Visited: home, raspberry page, cart drawer, phone menu.
-Not visited: the footer pages, not-found.
+Home (flavour slider), a flavour page per flavour, Products, Cocktails,
+About, Retailers, a blog link ("les dessous du like"), Contact, Privacy
+policy, the cart, an own not-found page. Seen: all of these. Flavour pages
+opened: two of the four, same layout. The blog link leads to a bare server
+"404 Not Found" page (tried in two separate takes).
 
 ## 2. Arrival
 
@@ -62,6 +67,23 @@ Back to start (105.4-108.5 s)
 Shares (estimate): home slider four equal screens; flavour page about
 three screens.
 
+Inner pages, from the return visit:
+
+- About: handwritten "about", a claim in very large thin capitals, a striped
+  rule, two columns with a drop capital, a wide photograph of cans, "Choose
+  yours" with the four cans.
+- Products: a fruit column, "Four delightful flavours!", then four colour
+  tiles in two rows, each with price, "add to cart" and mixed case.
+- Cocktails: a large capital headline, a photograph, recipe cards in three
+  columns with handwritten names, "share your recipes" and a hashtag.
+- Retailers: address and distance search, a map, a "interested?" form. The
+  page asks the browser for the visitor's location (we did not answer).
+- Contact: text, email, social links, a form (name, email, subject, message;
+  nothing filled). Privacy: handwritten title and plain text.
+- Not-found (the site's own, under /en/): a tiled "404" pattern that changes
+  colour about every second, a white card, one button (in French on the
+  English page) and the four cans.
+
 ## 4. Models and scenes
 
 Flat photographs: four cans, fruit cut-outs, one hand photo. No 3D model
@@ -92,11 +114,12 @@ Fruit on a loose 2 by 4 grid in the white wedge.
 
 ## 9. Menu and moving about
 
-No top menu on desktop. Dots and arrows bottom left; wheel; footer list on
-the flavour page. Phone: a round black badge with "menu" turning round it;
-tap (phone 22.8 s) and a grey panel drops from the top in about 0.7 s with
-the six links, socials, language and a newsletter field; the badge becomes
-a cross.
+Two ways. The round badge top left opens a full-screen menu that slides down
+in 0.85 s (easing out): the list on grey at the left (products, cocktails,
+about, retailers, les dessous du like, contact, social links, language,
+newsletter field) and the four cans in four colour quarters. The badge
+closes it; the Escape key does not. The footer repeats the same list very
+large on every inner page, dark on About and light elsewhere.
 
 ## 10. Page changes
 
@@ -116,11 +139,17 @@ See section 3: home to flavour about 2 s; back about 3 s.
 Hover looked at: no change seen in the frames at 10 a second. A plain
 system cursor.
 
+Footer links draw a thin pink underline under the pointer in about 0.07 s.
+
 ## 12. Play
 
 Wheel or swipe changes flavour; "discover"; add to cart; open the cart. The
 drawer showed "we're getting your cart ready" with a turning blue arc for at
 least 10 s and never filled in our visit (115.3-125 s). Nothing was bought.
+
+The cart opens full screen with a spinner and "We're getting your cart
+ready". It never loaded in three tries (8 s and more). Only "Continue
+shopping" closes it; a click elsewhere does not.
 
 ## 13. Pictures and film
 
@@ -148,7 +177,11 @@ offer; checkout not reached (cart never loaded).
 Can centred under a counter, price, white "add to cart", mixed case link;
 logo with menu badge and a black cart triangle. A swipe changes flavour
 with the same band warp (phone 7.8-9.6 s, 1.8 s). A second swipe did not
-change it in our recording. No tablet look.
+change it in our recording.
+
+Tablet (first screen only): menu badge and logo, a corner cart, one large
+can, price and buttons under it; no flavour name or description was on
+screen 8 s after load.
 
 ## 18. Speed
 
@@ -162,10 +195,10 @@ a second on the RTX 4090 at rest and in changes.
 
 ## 19. The owner's words
 
-"Physics-driven 3D floating cans, effervescent particle shaders, bold colour
-transitions for a craft kombucha": the bold colour transitions are there
-(the warping bands). Floating 3D cans and fizz particles were not found on
-the home slider, the raspberry page or the phone.
+"Physics-driven 3D floating cans, effervescent particle shaders, and bold
+color transitions." The bold colour transitions: found. 3D cans and particle
+shaders: not seen on any page; the cans and fruit read as flat photographs
+that slide.
 
 ## 20. Why it feels expensive
 
@@ -175,6 +208,8 @@ the home slider, the raspberry page or the phone.
 4. Ingredients used as ornament.
 5. Price and buy button never hide.
 A cheaper version would be a grid of cans, instant swaps and a buried price.
+
+Faults a visitor meets: the cart does not load and the blog link is broken.
 
 ## 21. For our agents
 
@@ -186,5 +221,5 @@ A cheaper version would be a grid of cans, instant swaps and a buried price.
   fade, a wheel-step controller, a shop cart. The client supplies product
   photos, one line per flavour, price.
 
-Missing: footer pages, not-found, tablet, hover looked at thirty a second,
-a cart that loads.
+Not seen, and why: two of the four flavour pages (same layout), the inner
+pages on the phone and tablet, sound (the site has none to switch).
