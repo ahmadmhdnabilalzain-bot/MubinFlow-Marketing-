@@ -312,6 +312,7 @@ export function buildMaker(deps = {}) {
         // 4vy: the mounts become the vetted runtime, after the model's
         // own page is checked and before the technical layer
         built = await assemble(html, { dir: out, files, model: shaderModel,
+          keep: path.join(out, '..', 'paid-kept', 'shaders'),
           catalogueFile: deps.catalogueFile, shape: deps.shape,
           ...(deps.depthModel ? { depthModel: deps.depthModel } : {}),
           ...(ex ? { exports: ex } : {}) });
