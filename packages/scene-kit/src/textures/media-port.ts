@@ -26,8 +26,9 @@ export type MediaPortOptions = {
   /** Stores the prompt (and any reference) as the request sheet. */
   writeSheet(prompt: string, reference?: Uint8Array): Promise<string>;
   readFile(ref: string): Promise<Uint8Array>;
-  /** A call estimated above this is not made (USD micros). */
-  maxCallMicros: number;
+  /** Set on purpose by a caller: a call estimated above this is not
+   * made (USD micros). Left out, no ceiling applies. */
+  maxCallMicros?: number;
 };
 
 export function mediaTexturePort(media: MediaLike, o: MediaPortOptions):
@@ -44,7 +45,7 @@ TexturePort {
     };
     const e = await media.estimate(o.client, call);
     if (!e.ok) throw new Error(`texture: estimate refused: ${e.message}`);
-    if (e.estimate > o.maxCallMicros) {
+    if (o.maxCallMicros !== undefined && e.estimate > o.maxCallMicros) {
       throw new Error(`texture: estimate ${e.estimate} is over the `
         + `ceiling ${o.maxCallMicros}`);
     }

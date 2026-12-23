@@ -27,3 +27,14 @@ Package run: 1292 passed, 2 skipped. No paid call was made.
 Follow-up, relight and pointer: depth-relight 63 passed and proof-cafe
 105 passed, both with browser cases for the resize, lost context and
 reduced-motion behaviour.
+
+Spend stops removed (scripted provider answers, nothing bought):
+- The image source run went through with a USD 1 cap file left behind
+  and USD 5 already on the job's ledger, removed the file, saved the
+  picture and printed the total.
+- The texture proof's port bought 30 stand-in images past a dollar
+  already spent; each call added its line to the ledger.
+- The media port has no price ceiling unless a caller sets one.
+The judging hold and the pre-make checklist were opened by their test
+switches inside these tests only.
+Package runs: image-effects 184 passed; scene-kit 110 passed, 6 skipped.
