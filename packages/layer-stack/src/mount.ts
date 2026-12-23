@@ -2,7 +2,7 @@
 // when there is not, and a refusal (with the reason) when the stack
 // breaks a limit. Never throws for a missing GPU.
 import {
-  nextFrame, stopFrame,
+  nextFrame, stopFrame, onStep, share,
 } from "../../../tools/lib/governor.mjs";
 import { createRenderer, type Renderer } from "./renderer";
 import { checkStack } from "./plan";
@@ -53,6 +53,15 @@ function tryGl(canvas: HTMLCanvasElement, spec: StackSpec):
   }
 }
 
+/** A renderer at the share of each side the governor allows now. */
+function shared(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement,
+  spec: StackSpec): Renderer {
+  const width = Math.max(1, Math.round(spec.width * share()));
+  const height = Math.max(1, Math.round(spec.height * share()));
+  canvas.width = width; canvas.height = height;
+  return createRenderer(gl, { ...spec, width, height });
+}
+
 /** A canvas that already went to WebGL cannot take a 2D context: a
  * new one takes its place, with its attributes (id, class, style),
  * and the old context is let go. */
@@ -95,9 +104,15 @@ export function mountStack(canvas: HTMLCanvasElement, spec: StackSpec,
     : tryGl(canvas, spec);
   if ("why" in got) return toStill(m, spec, got.why);
   m.mode = "webgl";
-  m.draw = (t) => { last = got.r.draw(t); };
+  let r = share() < 1 ? shared(got.gl, canvas, spec) : got.r;
+  if (r !== got.r) got.r.dispose();
+  let at = 0;
+  m.draw = (t) => { at = t; last = r.draw(t); };
+  const off = onStep(() => {
+    r.dispose(); r = shared(got.gl, canvas, spec); last = r.draw(at);
+  });
   m.dispose = () => {
-    m.stop(); m.draw = () => {}; got.r.dispose(); release(got.gl);
+    off(); m.stop(); m.draw = () => {}; r.dispose(); release(got.gl);
   };
   return m;
 }

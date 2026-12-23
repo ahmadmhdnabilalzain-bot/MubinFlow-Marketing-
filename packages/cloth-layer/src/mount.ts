@@ -5,7 +5,7 @@
 // has lost its context (it draws again, from the same state, when the
 // browser gives the context back).
 import {
-  nextFrame, stopFrame,
+  nextFrame, stopFrame, share,
 } from "../../../tools/lib/governor.mjs";
 import { quality } from "./budget";
 import { toRgba8 } from "./tex";
@@ -69,7 +69,7 @@ export function mountCloth(canvas: HTMLCanvasElement,
   let onScreen = true, lost = false, ended = false;
   const fit = quality(), small = painter();
   const draw = (): number => {
-    const k = fit.scale();
+    const k = fit.scale() * share();
     const img = renderCloth(cloth, tex, { width: Math.round(canvas.width * k),
       height: Math.round(canvas.height * k), look, ...o.render }, cloth.time);
     small(ctx, canvas, img);
