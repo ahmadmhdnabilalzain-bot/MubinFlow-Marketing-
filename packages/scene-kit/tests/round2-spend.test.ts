@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, expect, it } from "vitest";
-// @ts-expect-error test-only: opens the pre-make gate for this run
+// test-only: opens the pre-make gate for this run
 import "../../../tools/lib/gate-testkit.mjs";
 import { proofPort } from "../scripts/proof-textures";
 import { mediaTexturePort } from "../src/textures/media-port";

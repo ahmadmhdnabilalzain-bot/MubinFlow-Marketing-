@@ -19,6 +19,8 @@ export type UsageCaller = {
   /** The guideline files the plan lists answers for (4tn, 4tp). */
   checklist?: string[] | undefined;
   premake?: unknown;
+  /** The spend allowance of the order or the run (LEDGER 4ys). */
+  spend?: unknown;
   /** A render's plan: the id of the pool-carrying call that wrote its
    * prompt (LEDGER 4tz). */
   planId?: string | undefined;
