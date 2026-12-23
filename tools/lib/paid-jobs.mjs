@@ -132,5 +132,7 @@ export function keepFrame(dir, key, png, meta) {
 export function mayHaveBeenTaken(e) {
   const words = `${e?.name ?? ''} ${e?.message ?? e} ${e?.cause?.code ?? ''}`;
   if (/ECONNREFUSED|ENOTFOUND|EAI_AGAIN/.test(words)) return false;
-  return /time(d)? ?out|abort|socket|hang up|reset|terminated|fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
+  const lost = /time(d)? ?out|abort|socket|hang up|reset|terminated/i;
+  return lost.test(words)
+    || /fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
 }
