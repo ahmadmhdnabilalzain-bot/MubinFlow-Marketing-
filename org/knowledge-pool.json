@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2772,
+   "bytes": 14762072
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203416
   },
   "website/taste": {
-   "files": 94,
-   "bytes": 303788
+   "files": 93,
+   "bytes": 289091
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42541,9 +42541,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "9a42d1cd0cad01a9",
-       "taste",
-       14697
+       "cbb5420be2f9fa79",
+       "studies",
+       14982
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42565,6 +42565,13 @@
        "3333ee2e8b7889c2",
        "taste",
        3151
+      ],
+      "landonorris.md": [
+       "Lando Norris",
+       "the list says)",
+       "f5b2e7419d6e28f1",
+       "studies",
+       8308
       ],
       "lexis-world.md": [
        "Lexi's World",
@@ -42593,6 +42600,13 @@
        "a334edc6c521b59a",
        "taste",
        3040
+      ],
+      "messenger-abeto.md": [
+       "Messenger (Abeto)",
+       "with sound. Recordings messenger/rec-037-deskto...",
+       "54e7b705e7274bce",
+       "studies",
+       5570
       ],
       "monet-100.md": [
        "100 Years Without Monet",
@@ -42650,6 +42664,13 @@
        "taste",
        2702
       ],
+      "siena-film.md": [
+       "Siena Film Foundation",
+       "sources: Niccolò Miranda and others on one, ano...",
+       "9d4d248af0cdc31e",
+       "studies",
+       5430
+      ],
       "simetra-bio.md": [
        "Simetra Biosciences",
        "investors and pharma partners",
@@ -42671,12 +42692,26 @@
        "taste",
        2688
       ],
+      "star-atlas.md": [
+       "Star Atlas",
+       "separate 3D \"Experience\" site",
+       "1abde34110648c52",
+       "studies",
+       6360
+      ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
        "visitors, press and the art public",
        "dbfc501d9f2f776a",
        "taste",
        2995
+      ],
+      "tracing-art.md": [
+       "Tracing Art",
+       "floating pictures",
+       "94b6fc03a55dfbd0",
+       "studies",
+       4755
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",
