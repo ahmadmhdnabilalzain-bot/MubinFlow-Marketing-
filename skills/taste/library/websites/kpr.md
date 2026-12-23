@@ -8,8 +8,7 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: second look under way: all 110 desktop and 16 phone sheets
-  opened, plus the second desktop visit (234 s) at one picture a second.
+- Status: second look unfinished; see "Where this stands" at the end.
 - Store: kpr/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-kpr-frames.tar with its list frames.md)
 
@@ -281,3 +280,14 @@ card grid.
 3. Protocol, Media, not-found; Journal below its first screen.
 4. Phone from the collection to the foot, its menu, its load time; tablet.
 5. Frame rate, weight, a second cold load.
+
+## Where this stands
+
+Checker check-13, 23 December. Sheets seen of made (tools/sheets-seen.mjs):
+desktop walk 94 of 110, phone 16 of 16, the writer's second desktop visit at
+one a second 12 of 12. Not marked studied.
+
+- Open: the 16 walk sheets; "Only a visit can answer". Menu open and close
+  were seen at 10 a second, not 30. Gallery and Journal were seen small.
+- Next: open the 16 sheets, one return visit (press and hold first), then
+  the table and the mark.

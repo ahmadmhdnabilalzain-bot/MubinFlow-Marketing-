@@ -11,7 +11,7 @@
   every sheet read. Menu and Trading page 62 s: every sheet read. Phone
   (520 x 1126) 93 s: every sheet read. A second desktop visit of 754 s:
   every page of it, one picture a second, the moments timed below closer.
-- Status: second look under way; open points listed at the end.
+- Status: second look unfinished; see "Where this stands" at the end.
 - Store: montfort/ (desktop-walk.mp4, desktop-menu-trading.mp4, frames in
   *-study-j-montfort-frames.tar with its list *-montfort-frames.md)
 
@@ -339,3 +339,15 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
 3. Hover and press of: text buttons, round plus, ESG tabs, carousel dots,
    News, up arrow, footer links.
 4. Frames a second at rest and in the heaviest chapter; weight.
+
+## Where this stands
+
+Checker check-13, 23 December. Sheets seen of made (tools/sheets-seen.mjs):
+desktop walk 96 of 111, phone 32 of 32, menu recording 23 of 23, second
+desktop visit at one a second 38 of 38. Not marked studied.
+
+- Open: the 15 walk sheets; the items under "Only a visit can answer".
+- The writer's branch (claude/w-sector-bar-study-j, 0cdee811) has a newer
+  text with its own return visit, not merged here. Merge the two first; its
+  claims were not checked.
+- Next: merge, open the 15 sheets, then one return visit.

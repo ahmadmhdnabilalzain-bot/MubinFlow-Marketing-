@@ -8,8 +8,7 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: second look under way: all 158 desktop and 16 phone sheets
-  opened; open points listed at the end.
+- Status: second look unfinished; see "Where this stands" at the end.
 - Store: zentry/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-zentry-frames.tar with its list frames.md)
 
@@ -300,3 +299,14 @@ a card grid.
 7. Tablet width.
 8. Frame rate, weight, and the start time on a second load.
 9. Whether any control starts sound.
+
+## Where this stands
+
+Checker check-13, 23 December. Sheets seen of made (tools/sheets-seen.mjs):
+desktop walk 158 of 158, phone 16 of 16. Not marked studied.
+
+- Open: everything under "Only a visit can answer". No return visit was
+  recorded. Hover, press and timed moments were not all redone at 30 a
+  second.
+- Next: the return visit, then close-ups, then the table and the mark.
+- Check the writer's branch for later changes before editing.

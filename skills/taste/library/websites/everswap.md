@@ -202,3 +202,15 @@ cards.
   screen, risk and licence text, contact, and a still image where 3D cannot
   run.
 - An idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Checker check-13, 23 December. NOT checked. The two walks were cut into
+sheets (desktop 99, phone 14) and none was opened; the text above is the
+writer's draft, unverified. Not marked studied.
+
+- Store also holds a later desktop and phone visit
+  (rec-20261223-184241-study-j-054-desktop.mp4,
+  rec-20261223-184730-study-j-067-phone.mp4), not looked at.
+- Next: merge the writer's latest text, then do the second look from the
+  start.
