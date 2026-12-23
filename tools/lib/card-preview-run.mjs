@@ -18,6 +18,21 @@ export async function refBytes(refs, d) {
     { label: `screen ${s.id}`, bytes: fs.readFileSync(s.file) }))];
 }
 
+/** The reading of one picture: an answer that cannot be read is kept in
+ * unread.txt and asked once more of the same picture. */
+async function readPicture(card, k, d, small) {
+  for (let n = 0; n < 2; n += 1) {
+    const r = await d.ask({ model: d.model, system: SYSTEM,
+      task: readerTask(k.facts), files: [small], step: 'review',
+      card: card.id });
+    k.cost += r.costUsd ?? 0;
+    const read = parseRead(r.text);
+    if (read) return read;
+    fs.appendFileSync(path.join(k.dir, 'unread.txt'), `${r.text}\n`);
+  }
+  return null;
+}
+
 /** One picture and its reading; costs are added to `k`. */
 async function attempt(card, k, d, fix) {
   const prompt = cardPrompt(card, k.facts, k.ids, fix);
@@ -30,11 +45,7 @@ async function attempt(card, k, d, fix) {
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
   fs.writeFileSync(path.join(k.dir, 'preview.png'), img.png);
-  const r = await d.ask({ model: d.model, system: SYSTEM,
-    task: readerTask(k.facts), files: [smallOf(img.png)],
-    step: 'review', card: card.id });
-  k.cost += r.costUsd ?? 0;
-  const read = parseRead(r.text);
+  const read = await readPicture(card, k, d, smallOf(img.png));
   k.lines = read?.lines ?? [];
   return read ? readFaults(read, card, k.facts) : null;
 }
@@ -67,8 +78,9 @@ export async function previewCard(card, i, d) {
     let faults = [];
     for (let n = 0; n < TRIES; n++) {
       const got = await attempt(card, k, d, faults);
+      // held with no try spent: the picture stands, to be read again
       if (got === null) return fileRow(card, k,
-        ['the reader gave no readable answer']);
+        ['the reader gave no readable answer'], true);
       faults = got;
       if (faults.length === 0) break;
     }

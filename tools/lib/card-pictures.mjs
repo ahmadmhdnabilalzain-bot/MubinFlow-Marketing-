@@ -10,6 +10,7 @@ import { previewCard } from './card-preview-run.mjs';
 import { shownCards } from './card-preview-command.mjs';
 import { jobLines } from './card-preview-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { parseRead } from './card-preview-read.mjs';
 import { withUsage } from './usage.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
 
@@ -22,6 +23,13 @@ const json = (f, none) => (fs.existsSync(f)
 
 /** The try file: each card's failed tries, kept across a restart. */
 const triesOf = (out) => json(path.join(out, 'tries.json'), {});
+
+/** An answer that cannot be read is not filed in the journal, so the
+ * next run asks the reader again about the same journalled picture. */
+const readable = (ask) => async (q) => {
+  const r = await ask(q);
+  return parseRead(r.text) ? r : { ...r, ok: false };
+};
 
 /** One card until it passes or its tries are spent. */
 async function oneCard(card, i, c) {
@@ -38,7 +46,7 @@ async function oneCard(card, i, c) {
     const dir = path.join(c.journal, `${card.id}-${n}`);
     last = await previewCard(card, i, { ...c.d,
       image: journaled(dir, 'image', c.d.image),
-      ask: journaled(dir, 'read', c.d.ask) });
+      ask: journaled(dir, 'read', readable(c.d.ask)) });
     if (last.outcome === 'passed') return last;
     // the next run of the step tries it again, with the same journal
     if (last.unjudged) return last;
