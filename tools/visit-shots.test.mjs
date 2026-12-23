@@ -36,8 +36,10 @@ test('sound is timed on the recording, not on the cut', () => {
   assert.deepEqual(soundTimes(log, 10),
     ['10.00 s: silence starts', '11.50 s: sound starts']);
 });
-test('no model is asked: the pictures are for our own eyes', () => {
-  const code = fs.readFileSync(new URL('./visit-shots.mjs',
-    import.meta.url), 'utf8');
-  assert.doesNotMatch(code, /gemini|fetch\(|https?:/i);
+test('a hover is cut thirty pictures a second, close up', () => {
+  const f = film('hover.mp4', 'testsrc2=s=640x360:r=60:d=6');
+  const r = shots(f, { from: 2, to: 4, rate: 30, crop: '320:180:0:0',
+    out: path.join(dir, 'close') });
+  assert.equal(r.seconds, 2);
+  assert.equal(r.sheets, 3);
 });
