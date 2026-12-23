@@ -24,6 +24,8 @@ export type Concept = { id: string; name: string; standIn: true;
   note: string };
 export type Work = { sets: { set: number; concepts: Concept[] }[];
   kit?: Record<string, string>; adjusted: number; zip?: Delivery;
+  /** The client's own words, as each step's maker was given them. */
+  heard?: { step: "adjust" | "revise" | "fix"; said: string }[];
   /** The real kit's files (base64), when the real maker is on. */
   kitBin?: Record<string, string> };
 /** The real kit maker, joined only when visual making is open (4tr):
@@ -119,6 +121,15 @@ export function standInMakers(r: ServiceRecords,
   const picked = async (c: string, o: string) => (await events(c, o))
     .filter((e): e is Extract<LogoEvent, { kind: "picked" }> =>
       e.kind === "picked").at(-1)?.concept;
+  /** Keeps what the client wrote with the order's work. */
+  const hear = async (c: string, o: string,
+    step: "adjust" | "revise" | "fix", said: string[] = []) => {
+    const w = await workOf(r, c, o);
+    const next = { ...w, adjusted: w.adjusted + (step === "adjust" ? 1 : 0),
+      heard: [...w.heard ?? [], ...said.map((x) => ({ step, said: x }))] };
+    await keepWork(r, c, o, next);
+    return ok;
+  };
   return {
     async maySpend(c, o) {
       return (await events(c, o)).some((e) => e.kind === "paid") ? ok
@@ -130,13 +141,9 @@ export function standInMakers(r: ServiceRecords,
         { set, concepts: conceptsOf(set) }] });
       return ok;
     },
-    async adjust(c, o) {
-      const w = await workOf(r, c, o);
-      await keepWork(r, c, o, { ...w, adjusted: w.adjusted + 1 });
-      return ok;
-    },
-    revise: async () => ok,
-    fix: async () => ok,
+    adjust: (c, o, said) => hear(c, o, "adjust", said),
+    revise: (c, o, said) => hear(c, o, "revise", said),
+    fix: (c, o, said) => hear(c, o, "fix", said),
     async kit(c, o) {
       const p = await picked(c, o);
       if (!p) return fail("no concept is picked");

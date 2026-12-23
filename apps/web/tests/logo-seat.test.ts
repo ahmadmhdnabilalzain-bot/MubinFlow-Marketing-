@@ -1,0 +1,62 @@
+// Who may see and act on a logo order: the signed-in client's own, a
+// logo order, and for an act the owner.
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { ideaPicture, logoDo, logoScreen } from
+  "../src/server/logo-view";
+import { CLIENT, jobWorld } from "./job-world";
+
+const OTHER = "other-client";
+let w: Awaited<ReturnType<typeof jobWorld>>;
+let order: string;
+
+beforeAll(async () => {
+  process.env["MARKETING_SERVICE_FOLDER"] = mkdtempSync(
+    path.join(tmpdir(), "logo-seat-"));
+  w = await jobWorld();
+  const start = new Date(Date.now() + 90 * 86_400_000).toISOString()
+    .slice(0, 10);
+  const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+    "logo-identity");
+  if (!c.ok) throw new Error(c.message);
+  order = c.order.id;
+  const s = w.kit.ports.store;
+  const rec = await s.get(CLIENT, "signup-order", order);
+  if (!rec.ok) throw new Error(rec.message);
+  const theirs = await s.create(OTHER, "signup-order", { ...rec.record,
+    client: OTHER, id: `${OTHER}-logo` });
+  if (!theirs.ok) throw new Error(theirs.message);
+}, 120_000);
+afterAll(async () => { await w?.kit.close(); });
+
+describe("the logo screen's seat", () => {
+  it("opens the client's own logo order, to owner and member",
+    async () => {
+      expect((await logoScreen(w.owner, CLIENT, order)).ok).toBe(true);
+      expect((await logoScreen(w.member, CLIENT, order)).ok).toBe(true);
+    });
+  it("opens no other client's order", async () => {
+    for (const [client, id] of [[OTHER, `${OTHER}-logo`],
+      [CLIENT, `${OTHER}-logo`]] as const) {
+      expect((await logoScreen(w.owner, client, id)).ok).toBe(false);
+      expect(await ideaPicture(w.owner, client, id, "c1-1"))
+        .toBeUndefined();
+      expect(await logoDo(w.owner, client, id, { kind: "more" }))
+        .not.toBe("ok");
+    }
+  });
+  it("opens no other service's order", async () => {
+    const r = await logoScreen(w.owner, CLIENT, w.orderId);
+    expect(r).toMatchObject({ ok: false, code: "not-found" });
+    expect(await logoDo(w.owner, CLIENT, w.orderId,
+      { kind: "feedback", text: "Warmer" })).not.toBe("ok");
+  });
+  it("lets no member act", async () => {
+    for (const a of [{ kind: "feedback", text: "Warmer" },
+      { kind: "pick", concept: "c1-1" }, { kind: "accept" }] as const) {
+      expect(await logoDo(w.member, CLIENT, order, a)).toBe("owner-only");
+    }
+  });
+});

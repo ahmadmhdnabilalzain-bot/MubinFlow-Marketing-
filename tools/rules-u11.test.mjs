@@ -141,12 +141,22 @@ export function ungated(name, text) {
   return out;
 }
 
+// These speak to our own rented machine, or read a public address: the
+// rent itself goes through the gateway (tools/lib/visit/rent.mjs).
+const UNPAID = ['agent/cdp', 'agent/copier', 'agent/end', 'agent/push',
+  'client', 'kept', 'robots'].map((f) => `tools/lib/visit/${f}.mjs`);
+
 test('4md: no tool sends a paid call except through the gateway', () => {
   // claude-spawn.mjs only starts the process; its callers are checked
   const bad = files(['tools'], ['.mjs'])
-    .filter((f) => f !== 'tools/lib/claude-spawn.mjs')
+    .filter((f) => f !== 'tools/lib/claude-spawn.mjs'
+      && !UNPAID.includes(f))
     .flatMap((f) => ungated(f, rd(f)));
   assert.deepEqual(bad, []);
+  // only our machine's or a site's own address, never a paid host
+  for (const f of UNPAID.filter((x) => !x.endsWith('/end.mjs'))) {
+    assert.doesNotMatch(rd(f), /runpod\.io|fal\.run|anthropic|google/i, f);
+  }
   assert.deepEqual(ungated('tools/x.mjs', 'await fetch(url)'),
     ['tools/x.mjs']);
   assert.deepEqual(ungated('tools/y.mjs', 'spawn("claude", a)'),

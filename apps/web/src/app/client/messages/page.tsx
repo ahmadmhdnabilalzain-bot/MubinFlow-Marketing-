@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { ArrowLeft, Mail } from "lucide-react";
 import { Notice } from "../../../components/client/notice";
@@ -6,6 +6,8 @@ import { SearchPreview } from "../../../components/client/search-preview";
 import { Refusal } from "../../../components/refusal";
 import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
+import { isLocale } from "../../../i18n/config";
+import { day, DOT } from "../../../lib/format";
 import { pageTitle } from "../../../lib/page-title";
 import { requireClientPerson } from "../../../server/seat";
 import {
@@ -33,13 +35,15 @@ export default async function Messages({ searchParams }: {
       <Notice q={q} /><SearchPreview v={v} /></div>;
   }
   const list = await messagesOf();
+  const raw = await getLocale();
+  const locale = isLocale(raw) ? raw : "en";
   return <div className="rise mx-auto max-w-md">
     <h1 className={"mb-4 text-xl font-semibold leading-relaxed "
       + "tracking-tight"}>{t("title")}</h1>
     {list.length === 0 ? <Empty Icon={Mail} title={t("empty")} />
       : <ul className="grid gap-3">{list.map((m) => <li key={m.key}><Card>
         <p className={`text-ink-2 ${SM}`}>{t(`kinds.${m.kind}` as never)}
-          {" · "}<time dateTime={m.at}>{m.at.slice(0, 10)}</time></p>
+          {DOT}<time dateTime={m.at}>{day(locale, m.at)}</time></p>
         <p className={`mt-1 ${SM}`} dir="auto">{m.text}</p>
         {m.link ? <Link href={m.link} className={"mt-2 inline-flex "
           + "min-h-11 min-w-11 items-center justify-center font-medium "

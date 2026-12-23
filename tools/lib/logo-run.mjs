@@ -8,6 +8,7 @@ import './logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
+import { correctSheet } from './logo-correct.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { FONTS, LAYOUTS, makeRoutes, one as routeOne } from
   './logo-routes.mjs';
@@ -117,9 +118,13 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       for (const x of r.routes) st.save(`routes/set${set}/${x.id}.svg`, x.svg);
       return ok;
     },
-    adjust: (_c, _o) => adjustRoute(st, ask, 'feedback.txt'),
-    revise: (_c, _o) => adjustRoute(st, ask, 'revision.txt'),
-    async fix() {
+    adjust: (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said),
+    revise: (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said),
+    async fix(_c, _o, said) {
+      if (said?.length) {
+        const r = await correctSheet(st, ask, said);
+        if (!r.ok) return r;
+      }
       const fixes = st.get('corrections.json', {});
       const sheet = { ...st.get('sheet.json'), ...fixes };
       st.put('sheet.json', sheet);
@@ -141,7 +146,7 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       const files = listKit(st.dir);
       // every file is opened and looked at before the client gets it
       const faults = await openFaults(st.get('sheet.json'), files);
-      if (faults.length) return fail(faults.slice(0, 10).join('; '));
+      if (faults.length) return fail(faults.join('; '));
       const z = buildLogoZip(st.get('sheet.json').tradeName.en, files);
       st.save('delivery/logo-kit.zip', z.bytes);
       st.put('delivery/listing.json', { sha256: z.sha256, files: z.listing });
@@ -173,7 +178,8 @@ function listKit(dir) {
 
 /** The agent adjusts the one route in question from the client's words
  * (LEDGER 4rq, 4rl): same checks as a made route, one route only. */
-async function adjustRoute(st, ask, file) {
+async function adjustRoute(st, ask, file, said) {
+  if (said?.length) st.save(file, said.join('\n'));
   const words = fs.readFileSync(path.join(st.dir, file), 'utf8');
   const pick = st.get('pick.json', null) ?? st.get('target.json');
   const all = st.get('sets.json', []).flatMap((s) => s.routes);

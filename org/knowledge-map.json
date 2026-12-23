@@ -2902,6 +2902,22 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5al:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5an:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -13097,35 +13113,9 @@
    "segment": "craft"
   },
   {
-   "match": [
-    "skills/web-developer/library/tools/site-workspace.",
-    "md"
-   ],
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "craft"
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/generation-specialist/examples/najma-websit",
-    "e-visuals.md"
-   ],
-   "services": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "website": {
-     "segment": "craft"
-    }
-   }
+   "match": "docs/standards/knowledge-pack.md",
+   "services": "all",
+   "segment": "craft"
   }
  ]
 }

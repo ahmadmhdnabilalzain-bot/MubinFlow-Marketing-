@@ -1260,9 +1260,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
+   "tools/site-study-pass.test.mjs",
+   "tools/lib/visit/pass.mjs",
    "docs/briefs/attachments/site-study-list.md"
   ],
-  "why": "the study check, the store and the second look are in work"
+  "why": "a mark set too early is refused; the second looks are in work"
  },
  {
   "id": "5ak",
@@ -1272,5 +1274,43 @@
    "docs/briefs/w-agency-parity.md"
   ],
   "why": "the agency list, the comparison and the proof follow the study"
+ },
+ {
+  "id": "5al",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/visit-shots.mjs",
+   "tools/visit-shots.test.mjs"
+  ],
+  "why": "the picture tool is tested; the visitor drops its old watch step"
+ },
+ {
+  "id": "5am",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "why": "the four steps follow the study, which is under way"
+ },
+ {
+  "id": "5an",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "a one-time order, carried out in the handover"
+ },
+ {
+  "id": "5ao",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/sector-bar.json",
+   "tools/site-study-pass.test.mjs"
+  ],
+  "why": "a test fails when the dropped site is back on the list"
  }
 ]

@@ -71,6 +71,17 @@ const jobEnv = (ports: object) => ({ records: records(),
     store: { get: async () => ({ ok: false }),
       acquireRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } }) as never;
+/** The client's messages go out, as the sending job does: silence is
+ * counted only from a message that was really sent. */
+async function send(when: string) {
+  const r = records();
+  for (const m of await r.list<{ id?: string }>("client-message")) {
+    const key = (m as { key: string }).key;
+    if (!await r.get("client-message-sent", key)) {
+      await r.put("client-message-sent", key, { at: when });
+    }
+  }
+}
 const row = (id: string) => JOBS.find((j) => j.id === id)!;
 
 describe("a social order's records", () => {
@@ -83,8 +94,11 @@ describe("a social order's records", () => {
     await markSocialPaid(r, C, "o1", { order: "o1", paid: true,
       event: { id: "evt-1", amount: 100, currency: "aed", at: at(2) } });
     const env = jobEnv({ socialOrders: recordsPorts(r, doors.ports) });
-    const tick = (h: number) => socialOrderJobs(env, row("social-order"),
-      C, at(h), "Asia/Dubai");
+    const tick = async (h: number) => {
+      await socialOrderJobs(env, row("social-order"), C, at(h),
+        "Asia/Dubai");
+      await send(at(h));
+    };
     await tick(3);
     await recordSocialAct(r, C, "o1",
       { piece: "p1", kind: "approve" }, at(4));
@@ -115,7 +129,7 @@ describe("a logo order's records", () => {
     const tick = async (h: number) => { now = at(h);
       await logoJobs(env, row("logo-order"), C, now, "Asia/Dubai"); };
     await tick(3);
-    await logoAct(env, ev, C, "L1", { kind: "pick", concept: "r-1" },
+    await logoAct(env, ev, C, "L1", { kind: "pick", concept: "c1-1" },
       at(4));
     await tick(5);
     await logoAct(env, ev, C, "L1", { kind: "accept" }, at(6));
