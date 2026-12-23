@@ -164,7 +164,7 @@ SocialOrderPorts {
     bestHours: acts.bestHours!,
     orders: async (c) => {
       const r = await store.list(c, "signup-order",
-        (x) => x.service === SOCIAL_SERVICE);
+        (x) => x.service === SOCIAL_SERVICE && x.replacedBy === undefined);
       const book = r.ok ? r.records.map((x) => x.record.id) : [];
       return [...new Set([...book, ...await base?.orders?.(c) ?? []])];
     },

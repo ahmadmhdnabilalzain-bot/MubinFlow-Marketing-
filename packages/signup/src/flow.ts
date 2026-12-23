@@ -17,7 +17,7 @@ import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
 import { settleCovered, startPaid } from "./by-credit";
-import { closeOld, pointTo, releaseCredit, replacedByNew }
+import { changedOrder, releaseCredit, replaceOrder, unclaim }
   from "./replace";
 import { marketingPayAsk } from "./pay-ask";
 import {
@@ -188,7 +188,7 @@ export function createFlow(d: FlowDeps) {
      * start and its days); not once it is paid. A paid study fee is
      * credited to the first order. */
     async choose(client: string, tier: string, choice: PeriodChoice,
-      service?: string):
+      service?: string, changes?: string):
     Promise<R<{ order: Order; job?: string;
       watchedBy: MarketingStepAgent }>> {
       if ((MARKETING_SIGNUP_COMING as readonly string[])
@@ -230,14 +230,15 @@ export function createFlow(d: FlowDeps) {
       if (had?.state === "paid") {
         return refuse("already-paid", "This period is paid.");
       }
-      // an unpaid order for another period of this service is closed
-      // before anything else: the client could otherwise pay twice
-      const old = replacedByNew(await d.book.orders(client),
-        { id, service: picked || undefined });
-      const gone = await closeOld(d, old);
-      if (!gone.ok) return gone;
-      await releaseCredit(d.book, old, await d.book.order(client,
-        `${client}-${STUDY}`));
+      // only the order whose dates the client says it is changing is
+      // closed; a further order of the same service stays payable
+      const old = changedOrder(await d.book.orders(client), changes, id);
+      if (old) {
+        const gone = await replaceOrder(d, old, id);
+        if (!gone.ok) return gone;
+        await releaseCredit(d.book, old, await d.book.order(client,
+          `${client}-${STUDY}`));
+      }
       const study = await d.book.order(client, `${client}-${STUDY}`);
       const free = study?.state === "paid"
         && (!study.creditedTo || study.creditedTo === id);
@@ -271,14 +272,21 @@ export function createFlow(d: FlowDeps) {
         ...(had?.differs ? { differs: had.differs } : {}),
         state: "awaiting-payment", notices: had?.notices ?? [],
         createdAt: d.now().toISOString() };
+      // chosen elsewhere meanwhile: its page must not be written over
+      const now = await d.book.order(client, id);
+      if (now?.session !== had?.session || now?.state === "paid") {
+        if (old) await unclaim(d.book, old, id);
+        return refuse("payment-page-open", "This order changed while you "
+          + "were choosing. Try again.");
+      }
       await d.book.saveOrder(order).catch(async (e) => {
+        if (old) await unclaim(d.book, old, id);
         // a credit claimed for an order never written is given back
         if (creditFils > 0 && study && !study.creditedTo) {
           await d.book.claimCredit(client, study.id, id, true);
         }
         throw e;
       });
-      await pointTo(d.book, old, id);
       await d.opened?.(client, order);
       if (creditFils === order.grossFils) {
         await settleByCredit(client, id);
@@ -329,8 +337,21 @@ export function createFlow(d: FlowDeps) {
           : [...p.lines.map((l) => ({ description: l.description,
             quantity: l.quantity, unit: l.unitFils }))] });
       if (!r.ok) return r;
-      await d.book.saveOrder({ ...p, session: r.session,
-        state: "awaiting-payment" });
+      // only what paying owns is written: a change made in another tab
+      // meanwhile stands, and the page just made is closed
+      let lost: "paid" | "replaced" | undefined;
+      await d.book.amend(client, id, (now) => {
+        lost = now.state === "paid" ? "paid"
+          : now.replacedBy ? "replaced" : undefined;
+        return lost ? { closedPages: [...(now.closedPages ?? []),
+          r.session] } : { lines: p.lines, netFils: p.netFils,
+          grossFils: p.grossFils, creditFils: p.creditFils,
+          session: r.session, state: "awaiting-payment" as const };
+      });
+      if (lost) {
+        await d.pay.expire?.(r.session);
+        return lost === "paid" ? paidAlready() : replaced();
+      }
       return { ok: true, url: r.url,
         watchedBy: marketingStepAgent("payment") };
     },

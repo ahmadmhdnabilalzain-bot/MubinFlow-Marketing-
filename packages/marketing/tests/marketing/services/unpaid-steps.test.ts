@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   marketingOrchestrator, marketingPeriodPayment, marketingSpendGate,
 } from "../../../src/marketing";
+import {
+  MARKETING_PRE_PAYMENT,
+} from "../../../src/marketing/services/pre-payment";
 import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
 import { callIdeas, meetingRig } from "./mt1-kit";
 
@@ -31,9 +34,6 @@ async function order(r: Awaited<ReturnType<typeof m2aRig>>,
   if (!w.ok) throw new Error(w.message);
 }
 
-const STUDY =
-  /client-brief|research|competitor|assessment|recommendation|win-|cost-/;
-
 describe("no agent step runs for an unpaid period", () => {
   it("holds plans and reports, but not the free study", async () => {
     const r = await m2aRig();
@@ -41,7 +41,8 @@ describe("no agent step runs for an unpaid period", () => {
     expect(w.ok).toBe(true);
     if (!w.ok) return;
     for (const x of w.walk.ran) {
-      expect(x.artifact).toMatch(STUDY);
+      expect(MARKETING_PRE_PAYMENT.has(x.artifact)
+        || x.artifact === "competitor-watch").toBe(true);
     }
     expect(w.walk.stopped.some((s) => /payment/.test(s.why))
       || w.walk.ran.length > 0).toBe(true);

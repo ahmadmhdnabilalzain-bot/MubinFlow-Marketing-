@@ -61,7 +61,7 @@
     "bad-days": "اكتب عدد الأيام رقماً صحيحاً، يوماً واحداً على الأقل.",
     "bad-input": "ثمة شيء ناقص أو غير صحيح. يُرجى مراجعته.",
     "invalid-input": "ثمة شيء ناقص أو غير صحيح. يُرجى مراجعته.",
-    "card-number-refused": "We saw a card number; it was not kept. Remove it.",
+    "card-number-refused": "لا تكتبوا رقم البطاقة هنا. ادفعوا بالصفحة الآمنة.",
     "newer-version": "توجد نسخة أحدث. يُرجى الاطلاع عليها من جديد.",
     "document-not-ready": "هذا لم يجهز بعد. سنخبركم فور جاهزيته.",
     "withdrawn": "تم سحب هذا.",
@@ -1309,6 +1309,11 @@
     "profile": "ملف الشركة وأدوات الأعمال"
   },
   "signup": {
+    "change": {
+      "title": "You have an unpaid order",
+      "own": "Change its dates",
+      "more": "Keep it, and add another"
+    },
     "brand": "مبين فلو - التسويق",
     "email": {
       "title": "ابدأ ببريدك الإلكتروني",

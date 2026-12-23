@@ -45,6 +45,7 @@ export default async function Checkout({ params, searchParams }: {
   const q = await searchParams;
   const w = await signupWorld();
   const t = await getTranslations("signup.checkout");
+  const change = await getTranslations("signup.change");
   const a = await w.book.account(client);
   const every = await w.book.orders(client);
   // an order another one replaced is never offered for payment: a link
@@ -108,6 +109,14 @@ export default async function Checkout({ params, searchParams }: {
       {MARKETING_SIGNUP_COMING.map((s) => <p key={s} data-testid="coming"
         className="text-sm text-ink-3">{t(`service.coming.${s}` as never)}
       </p>)}
+      {order && order.state !== "paid" ? <fieldset
+        className="grid gap-1 text-sm" data-testid="changes">
+        <legend>{change("title")}</legend>
+        {[["own", order.id], ["more", "new"]].map(([k, v]) => <label
+          key={k} className="flex min-h-11 items-center gap-2">
+          <input type="radio" name="changes" value={v} required />
+          {change(k as "own" | "more")}</label>)}
+      </fieldset> : null}
       {names.map((n) => <button key={n} name="tier" value={n}
         className={"min-h-11 rounded-xl border border-line px-3 "
           + "text-start hover:bg-wash"}>{t(`tier.${n}` as never)}

@@ -1,6 +1,7 @@
 // What a client typed into a form of a job page, kept a short while on
 // the server when the act was refused, so that the page gives it back.
 // Only named fields are kept: never a password, a token or a code.
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import type { Seat } from "./seat";
 import { sharedKv } from "./shared-kv";
 
@@ -26,6 +27,10 @@ const save = async (user: string, job: string, t: Typed) => {
   else await kv.put(AREA, key(user, job), JSON.stringify(t));
 };
 
+/** Drops everything typed on a job page. */
+export const forgetTyped = (seat: Seat, job: string) =>
+  save(seat.signer.userId, job, {});
+
 /** Keeps the form's fields when `refused`, else forgets them. True when
  * one was too long to keep, so that the page can say so in words. */
 export async function noteTyped(seat: Seat, job: string, f: FormData,
@@ -38,8 +43,9 @@ export async function noteTyped(seat: Seat, job: string, f: FormData,
   for (const k of sent) {
     const v = String(f.get(k));
     // whole or not at all: an empty box is seen, a cut text is not
-    if (refused && v.length <= LONGEST) t[k] = v;
-    else delete t[k];
+    if (refused && v.length <= LONGEST && !marketingCardRefusal(v)) {
+      t[k] = v;
+    } else delete t[k];
     if (refused && v.length > LONGEST) dropped = true;
   }
   await save(user, job, t);

@@ -12,7 +12,8 @@ async function changed() {
     { success: "/ok", cancel: "/no" });
   if (!paid.ok) throw new Error(paid.message);
   const old = (await w.book.order(a.client, a.order.id))!;
-  const next = await w.flow.choose(a.client, "standard", LATER);
+  const next = await w.flow.choose(a.client, "standard", LATER,
+    undefined, a.order.id);
   if (!next.ok) throw new Error(next.message);
   return { w, client: a.client, old, next: next.order };
 }
@@ -57,7 +58,8 @@ describe("a changed period closes the old payment page", () => {
       { success: "/ok", cancel: "/no" });
     w.pay.port.expire = async () => ({ ok: false, code: "timeout",
       message: "no answer" });
-    const n = await w.flow.choose(a.client, "standard", LATER);
+    const n = await w.flow.choose(a.client, "standard", LATER,
+      undefined, a.order.id);
     expect(!n.ok && n.code).toBe("payment-page-open");
     expect(await w.book.orders(a.client)).toHaveLength(1);
   });
@@ -68,9 +70,62 @@ describe("a changed period closes the old payment page", () => {
     const a = await signedUp(w);
     await w.flow.startStudy(a.client);
     await payByEvent(w, a.client, `${a.client}-study`);
-    await w.flow.choose(a.client, "standard", PERIODISH);
-    const n = await w.flow.choose(a.client, "standard", LATER);
+    const first = await w.flow.choose(a.client, "standard", PERIODISH);
+    const n = await w.flow.choose(a.client, "standard", LATER,
+      undefined, first.ok ? first.order.id : "");
     expect(n.ok && n.order.creditFils).toBe(10_000);
+  });
+});
+
+describe("orders that are not a change of dates, and two tabs", () => {
+  const urls = { success: "/ok", cancel: "/no" };
+
+  it("leaves a further order's earlier page open", async () => {
+    const w = world();
+    await w.ready;
+    const a = await signedUp(w);
+    await w.flow.pay(a.client, a.order.id, urls);
+    await w.flow.choose(a.client, "standard", LATER);
+    const first = (await w.book.order(a.client, a.order.id))!;
+    expect(first.replacedBy).toBeUndefined();
+    expect(w.pay.pending.has(first.session!)).toBe(true);
+  });
+
+  it("closes a page made while the dates were being changed", async () => {
+    const w = world();
+    await w.ready;
+    const a = await signedUp(w);
+    const create = w.pay.port.create.bind(w.pay.port);
+    let page = "";
+    w.pay.port.create = async (i) => {
+      const r = await create(i);
+      if (r.ok && !page) {
+        page = r.session;
+        await w.flow.choose(a.client, "standard", LATER, undefined,
+          a.order.id);
+      }
+      return r;
+    };
+    const paid = await w.flow.pay(a.client, a.order.id, urls);
+    expect(!paid.ok && paid.code).toBe("order-replaced");
+    expect(w.pay.pending.has(page)).toBe(false);
+    const old = (await w.book.order(a.client, a.order.id))!;
+    expect(old.replacedBy).toBeDefined();
+    expect(old.session).toBeUndefined();
+  });
+
+  it("lets one of two changes at once have the old order", async () => {
+    const w = world();
+    await w.ready;
+    const a = await signedUp(w);
+    const other = { start: "2027-04-01", days: 45 };
+    const both = await Promise.all([LATER, other].map((p) =>
+      w.flow.choose(a.client, "standard", p, undefined, a.order.id)));
+    const old = (await w.book.order(a.client, a.order.id))!;
+    const winners = both.filter((r) => r.ok && r.order.id
+      === old.replacedBy);
+    expect(winners).toHaveLength(1);
+    expect(both.filter((r) => r.ok)).toHaveLength(1);
   });
 });
 

@@ -8,6 +8,7 @@
 // Node loads it (never bundled): the service reaches queue and database
 // folders the bundler cannot follow, and a page that imported it would
 // fail to build. The seat checks stay here, in the bundle's own host.
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
 import { readFileSync } from "node:fs";
@@ -141,6 +142,8 @@ export async function chooseDirection(seat: Seat, client: string,
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   if (!FILE.test(order)) return no("not-found", "there is no such order");
+  const card = marketingCardRefusal(text);
+  if (card) return no(card.code, card.message);
   const r = await (await node()).recordOf(client, order);
   if (!r?.direction || r.direction.chosen) return no("not-waiting",
     "there is no idea waiting for you");
@@ -167,6 +170,8 @@ export async function actOn(seat: Seat, client: string, order: string,
     : p.value.status !== "waiting") return no("not-waiting",
     script ? "this script is no longer open"
       : "this post is not waiting for you now");
+  const card = "text" in a ? marketingCardRefusal(a.text) : null;
+  if (card) return no(card.code, card.message);
   if ("text" in a && a.text.trim().length === 0) {
     return no("empty", "say what to change");
   }
