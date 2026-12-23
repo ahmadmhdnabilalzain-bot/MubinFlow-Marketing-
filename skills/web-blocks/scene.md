@@ -46,12 +46,6 @@ Props (JSON):
 
 ## env-scene
 
-**Not on client pages:** it builds a world of towers, palms, boats and
-solids from shapes; objects are never drawn in code: ask the picture
-seat for a generated picture or film, or use the client's own picture
-or a supplied 3D model. The assembler refuses this block; do not place
-it.
-
 A real-time three.js world behind text, lit by a chosen rig and
 finish.
 
@@ -66,17 +60,15 @@ finish.
 Props (JSON):
 
 - `family` (string, default `sky`): Which world. values: sky, coast,
-  terrain, interior, abstract, dunes, skyline, studio, arcade, oasis, creek,
-  fort, gallery
+  dunes, terrain
 - `time` (string, default `noon`): Time of day. values: dawn, noon, dusk,
   night
 - `accent` (string, default `#2b3fff`): Brand colour the scene picks up
 - `rig` (string, default `daylight`): How the world is lit; a rig other
   than daylight replaces the time's light. values: daylight, golden,
   overcast, softbox, moonlit, lamplit
-- `finish` (string, default `satin`): Surface of the hero pieces (shapes,
-  towers, vessel, arches). values: matte, satin, gloss, chrome, frosted,
-  brushed
+- `finish` (string, default `satin`): Surface of the pieces in the world.
+  values: matte, satin, gloss, chrome, frosted, brushed
 - `seed` (number, default `1`): Same seed, same world. values: 0 to 99999
 
 ## explode-product

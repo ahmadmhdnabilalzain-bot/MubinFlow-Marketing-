@@ -1,6 +1,7 @@
-// Demo scene: uses every module. Subject = an extruded crystal-glass
-// glyph; a depth field of metal fragments; glass shards; a brushed-metal
-// glyph at the last stop. To swap the subject, edit this file only.
+// Demo scene: the camera rail, lights, materials and post. Subject = an
+// extruded crystal-glass letter, and a brushed-metal letter at the last
+// stop. No object is built from shapes: add a supplied model or the
+// order's pictures. To swap the subject, edit this file only.
 import { useThree } from '@react-three/fiber';
 import { useEffect } from 'react';
 import { PALETTE } from '../config';
@@ -11,8 +12,6 @@ import { isReducedMotion } from '../motion/reduced';
 import { Post } from '../post/Post';
 import { useCameraRail } from '../scroll/useCameraRail';
 import { useScrollClock } from '../scroll/useScrollClock';
-import { FragmentField } from './FragmentField';
-import { GlassShards } from './GlassShards';
 import { GlyphSubject } from './GlyphSubject';
 
 /** Reduced motion renders on demand: ask for a few settled frames. */
@@ -41,8 +40,6 @@ export function Scene() {
       <GlyphSubject char="&" position={[0, 0, 0]} size={5.2}>
         <GlassMaterial preset="crystal" />
       </GlyphSubject>
-      <FragmentField />
-      <GlassShards />
       <GlyphSubject char="Q" position={[0, 0, -40]} size={4.6}>
         <BrushedMetal />
       </GlyphSubject>

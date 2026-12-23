@@ -57,9 +57,10 @@ function headline(id: string, n: Nodes, given: Record<string, any>): Fill {
 function stack(id: string, n: Nodes, given: Record<string, any>): Fill {
   const layers: any[] = given["layers"] ?? [];
   const kinds = (k: string) => layers.filter((l) => l.kind === k).length;
-  const bad = layers.find((l) => l.kind === "scene");
-  if (bad) return no(`${id}: scene layer "${bad.id}" is refused: objects `
-    + "are never drawn in code");
+  const bad = layers.find((l) => l.kind === "scene"
+    && l.scene !== "env-scene");
+  if (bad) return no(`${id}: scene layer "${bad.id}" must `
+    + "name env-scene: objects are never drawn in code");
   const clips = all(n, "video").map((v) => v.attrs["src"]
     ?? all(v.kids, "source")[0]?.attrs["src"] ?? "");
   if (clips.length < kinds("video") || clips.some((c) => !c)) {

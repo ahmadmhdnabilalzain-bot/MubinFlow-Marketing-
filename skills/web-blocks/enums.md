@@ -58,12 +58,12 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (32): aero-arrow, custom-pointer, y2k-arrow,
+- cursor:string="silky", one of (33): aero-arrow, custom-pointer, y2k-arrow,
   y2k-heart-arrow, bit-arrow, bit-heart, y2k-star, ghost, silky, swirl,
   stardust, pixel-trail, dot-trail, text-flag, click-burst, shockwave,
-  flashlight, particle-web, squish, cloth, fluid-smoke, ink-fluid, ascii-field,
-  magnet-lines, dot-grid-warp, crosshair, dot-ring, figma, magnetic,
-  liquid-glass, liquid-glass-trail, variable-type
+  flashlight, particle-web, rope, squish, cloth, fluid-smoke, ink-fluid,
+  ascii-field, magnet-lines, dot-grid-warp, crosshair, dot-ring, figma,
+  magnetic, liquid-glass, liquid-glass-trail, variable-type
 
 ## depth-relight
 
@@ -105,6 +105,15 @@ takes. A value outside a list is refused.
 - fragment:string="scene.frag"
 - fallback:string="#e9d3a6"
 - loop:number=8
+
+## env-scene
+
+- family:sky|coast|dunes|terrain="sky"
+- time:dawn|noon|dusk|night="noon"
+- accent:string="#2b3fff"
+- rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight"
+- finish:matte|satin|gloss|chrome|frosted|brushed="satin"
+- seed:number=1
 
 ## explode-product
 

@@ -14,8 +14,6 @@ export const WHY = 'objects are never drawn in code: ask the picture '
 
 /** Blocks no page may place, and what each one draws. */
 export const DRAWN_BLOCKS = {
-  'env-scene': 'it builds a world of towers, palms, boats and solids '
-    + 'from shapes',
   'sdf-solid': 'it draws a 3D solid from maths',
   globe: 'it draws a globe and a map of a place in code',
   lanyard: 'it draws a badge on a rope in code',
@@ -27,13 +25,24 @@ export const DRAWN_BLOCKS = {
 };
 
 const solid = 'it draws a solid object in a shader';
+/** Worlds of env-scene that stay: cloud, water and terrain. Every
+ * other world is made of named objects built from shapes. */
+export const LAND_WORLDS = ['sky', 'coast', 'dunes', 'terrain'];
+const made = (what) => `its world is ${what} built from shapes`;
+const WORLDS = { abstract: made('faceted shapes'),
+  skyline: made('towers'), studio: made('a plinth and a vessel'),
+  arcade: made('arches'), oasis: made('palms'),
+  creek: made('dhows and houses'), fort: made('a fort'),
+  gallery: made('plinths and panels'), interior: made('a room and a lamp') };
+
 /** Values of a prop that draw an object, by block. */
 export const DRAWN_VALUES = {
+  'env-scene': { prop: 'family', values: WORLDS },
   'fx-piece': { prop: 'name', values: { blob: solid, glass: solid,
     sculpt: solid, orb: solid, star: solid } },
   'cursor-piece': { prop: 'cursor', values: Object.fromEntries(
     ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly', 'eyes',
-      'bit-pencil', 'rope', 'spring-chain'].map((c) => [c,
+      'bit-pencil', 'spring-chain'].map((c) => [c,
       'it draws an object or a creature in code'])) },
 };
 /** Pieces that hang pictures: without them the shader draws scenery. */
@@ -72,7 +81,9 @@ function valueFaults(m, props) {
 
 function layerFaults(m, props) {
   if (m.id !== 'layer-stack') return [];
-  return (props.layers ?? []).filter((l) => l?.kind === 'scene')
+  const stays = (l) => l.scene === 'env-scene'
+    && LAND_WORLDS.includes(l.family ?? 'sky');
+  return (props.layers ?? []).filter((l) => l?.kind === 'scene' && !stays(l))
     .map((l) => `layer-stack: scene layer "${l.id ?? '?'}" refused, it `
       + `draws objects in code; ${WHY}`);
 }
@@ -102,3 +113,4 @@ export const SHAPE_CODE = new RegExp([
 
 export const shapeHits = (source) => [...String(source).matchAll(
   new RegExp(SHAPE_CODE, 'g'))].map((m) => m[0]);
+

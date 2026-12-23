@@ -45,7 +45,9 @@ const SOLIDS = new RegExp([
 ].join("|"));
 
 export function drawnSource(source: string): string | null {
-  const hit = SOLIDS.exec(source);
+  const all = [...source.matchAll(new RegExp(SOLIDS, "g"))];
+  const sky = /\bBackSide\b/.test(source);
+  const hit = all.find((m) => !(sky && /^(Sphere|Box)/.test(m[0])));
   return hit ? `the page builds a solid object from shapes (${hit[0]}); `
     + DRAWN_WHY : null;
 }

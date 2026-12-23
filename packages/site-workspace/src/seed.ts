@@ -12,24 +12,27 @@ const FROM = /^[a-z0-9][a-z0-9-]*(\/[A-Za-z0-9._@()[\]-]+)+$/;
 
 export type Seeded = { copied: string[]; skipped: string[] };
 
-/** Starters whose scene is made of objects drawn in code (5ad, 4sf,
- * 4tn): not copied, and why. */
-export const DRAWN_STARTERS: Record<string, string> = {
-  "blender-products-starter": "its bottle, lantern and phone are "
-    + "modelled by script",
-  "cap-physics-starter": "its pile of things is built from shapes",
-  "cap-perf-starter": "its hero object is built from shapes",
-  "spatial-starter": "its faceted shards are built from shapes",
+/** Files of a starter that draw an object in code (5ad, 4sf, 4tn):
+ * modelling scripts, built models and renders of them. The starter's
+ * camera, loading, lighting and physics code is still copied. */
+export const DRAWN_FILES: Record<string, RegExp> = {
+  "blender-products-starter":
+    /^(blender\/(bottle|lantern|phone|build|textures)\.py|public\/(models|posters)\/)/,
+  "cap-physics-starter": /^src\/(pile-example\.js|lib\/items\.js)$/,
+  "cap-perf-starter": /^public\/poster-\w+\.webp$/,
+  "cap-depth-starter": /^public\/art\//,
+  "spatial-starter":
+    /^(public\/stills\/|src\/scene\/(GlassShards|FragmentField|shardGeometry)\.tsx?$)/,
 };
 const WHY = "objects are never drawn in code: ask the picture seat for a "
   + "generated picture or film, or use a supplied 3D model";
-/** A starter's sample pictures of places drawn in code stay behind. */
-const DRAWN_SAMPLES = /^public\/art\//;
 
-/** Whether a starter's file may be copied under this name. */
-function usable(rel: string): boolean {
-  try { segmentsOf(rel); } catch { return false; }
-  return !/(^|\/)(node_modules|dist)(\/|$)/.test(rel);
+/** Whether a pack file (`<skill>/<starter>/<file>`) draws an object. */
+export function drawnFile(path: string): boolean {
+  const parts = path.split("/");
+  const at = parts.findIndex((p) => Object.hasOwn(DRAWN_FILES, p));
+  return at >= 0 && DRAWN_FILES[parts[at]!]!.test(parts.slice(at + 1)
+    .join("/"));
 }
 
 /** Copies the files under `from` (`<skill>/<dir>`) into `to`. */
@@ -39,22 +42,17 @@ export function seed(tree: WorkspaceTree, packs: PackSource, from: string,
     throw new WorkspaceRefusal("bad-input", "from is `<skill>/<dir>`, "
       + "such as web-developer/templates/spatial-starter");
   }
-  const starter = from.split("/").find((s) => Object.hasOwn(DRAWN_STARTERS, s));
-  if (starter) {
-    throw new WorkspaceRefusal("bad-input", `${starter} is refused: `
-      + `${DRAWN_STARTERS[starter]}; ${WHY}`);
-  }
   const found = packs.files(from);
   if (found === null || found.length === 0) {
     throw new WorkspaceRefusal("not-found", `no files at ${from}: look `
       + "for the starter with glob");
   }
-  const sample = from.endsWith("/cap-depth-starter");
-  const ok = (rel: string) => usable(rel)
-    && !(sample && DRAWN_SAMPLES.test(rel));
+  const ok = (rel: string) => usable(rel) && !drawnFile(`${from}/${rel}`);
   const take = found.filter((f) => ok(f.rel));
   const skipped = found.filter((f) => !ok(f.rel)).map((f) => f.rel);
-  const L = WORKSPACE_LIMITS;
+  if (!take.length) {
+    throw new WorkspaceRefusal("bad-input", `${from} is refused: ${WHY}`);
+  }
   const big = take.find((f) => f.bytes > L.maxSeedFileBytes);
   const sum = take.reduce((n, f) => n + f.bytes, 0);
   if (big || sum > L.maxSeedBytes) {

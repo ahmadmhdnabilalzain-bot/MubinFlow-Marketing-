@@ -6,7 +6,7 @@ import { MARKETING_CURSORS } from "./cursors";
 
 // these draw an object or a creature, so no page is offered them
 const DRAWN = ["y2k-bunny", "y2k-cherry", "kitty", "peepers", "butterfly",
-  "eyes", "bit-pencil", "rope", "spring-chain"];
+  "eyes", "bit-pencil", "spring-chain"];
 const IDS = MARKETING_CURSORS.map((c) => c.id)
   .filter((id) => !DRAWN.includes(id));
 

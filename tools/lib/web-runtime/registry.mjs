@@ -178,6 +178,7 @@ export const HINTS = {
     + 'selector, or enter|leave with chapter}], props.chapters: '
     + '[{id, from, to}] as 0..1 of the scroll, props.bed: "pad" '
     + 'for an ambient bed',
+  'env-scene': 'behind the mount\'s text; keep the text light and short',
   'style-system': 'the mount wraps the page\'s words; its colours, fonts, '
     + 'spacing and motion reach everything inside as --mf-* '
     + 'variables',

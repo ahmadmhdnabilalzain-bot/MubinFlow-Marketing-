@@ -9,9 +9,9 @@ import { tsImport } from 'tsx/esm/api';
 import { assemble, placeable } from './lib/web-assemble.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 import { bundleInputs, runtimeSource } from './lib/web-bundle.mjs';
-import { DRAWN_BLOCKS, DRAWN_VALUES, drawnFaults, shapeHits }
+import { DRAWN_BLOCKS, DRAWN_VALUES, LAND_WORLDS, drawnFaults, shapeHits }
   from './lib/drawn-objects.mjs';
-import { SCENES, systemFaults } from './lib/site-build/design.mjs';
+import { SCENES, SCENE_WORLD } from './lib/site-build/design.mjs';
 import { loadPicker } from './lib/pick-catalogues.mjs';
 import { catalogueSummary, motionRefusal } from './lib/social-motion.mjs';
 
@@ -20,14 +20,16 @@ const rel = (f) => path.relative(ROOT, f).replaceAll('\\', '/');
 const ts = (f) => tsImport(path.join(ROOT, f), import.meta.url);
 const WHY = /objects are never drawn in code/;
 
-// Shape words that draw nothing a visitor would name: the class table
-// of three.js, the outline round a part of the client's own model, and
-// shader text kept in the effects table whose pieces are refused by
-// name (checked below).
+// Shape words that draw nothing a page gets: the class table of
+// three.js, the outline round a part of the client's own model, the sky
+// dome and its cloud puffs, and code kept for pieces and worlds that
+// are refused by name (checked below).
 const HELD = new Set(['packages/site-runtime/src/three-kit.ts',
   'packages/site-runtime/src/web-b/explode/hover.ts',
   'packages/site-shaders/src/fx-blob.ts',
-  'packages/site-shaders/src/fx-star.ts']);
+  'packages/site-shaders/src/fx-star.ts',
+  ...['base', 'sky', 'reflect', 'abstract', 'arcade', 'interior', 'sets',
+    'skyline', 'studio'].map((n) => `packages/env-scenes/src/${n}.ts`)]);
 
 const shaped = (files) => files.filter((f) => !HELD.has(rel(f))
   && shapeHits(fs.readFileSync(f, 'utf8')).length).map(rel);
@@ -64,7 +66,10 @@ test('the withdrawn blocks and values are not offered', () => {
   }
   const stack = offered.find((d) => d.id === 'layer-stack').props
     .properties.layers.items.properties;
-  assert.ok(!stack.kind.enum.includes('scene'));
+  assert.deepEqual(stack.scene.enum, ['env-scene']);
+  const world = offered.find((d) => d.id === 'env-scene').props.properties;
+  assert.deepEqual(world.family.enum, LAND_WORLDS);
+  assert.deepEqual(stack.family.enum, LAND_WORLDS);
 });
 
 const mount = (id, props, inner = '<p>x</p>') => `<html><head></head>`
@@ -76,6 +81,8 @@ const named = [...Object.keys(DRAWN_BLOCKS).map((id) => [id, {}]),
     .map((v) => [id, { [r.prop]: v }])),
   ['fx-piece', { name: 'tunnel' }],
   ['layer-stack', { layers: [{ id: 'a', kind: 'scene' }] }],
+  ['layer-stack', { layers: [{ id: 'a', kind: 'scene', scene: 'env-scene',
+    family: 'fort' }] }],
   ['particle-form', { path: 'M0 0L9 9' }]];
 
 test('the assembler refuses each by name, in plain words', async () => {
@@ -94,15 +101,25 @@ test('the client\'s own pictures and mark still pass', () => {
   const ok = [{ id: 'fx-piece', propsText: '{"name":"tunnel"}',
     inner: '<img src="a.jpg">' }, { id: 'particle-form', inner: '',
     propsText: '{"path":"M0 0L9 9"}' }];
-  assert.deepEqual(drawnFaults(ok, { dir, files: ['mark.svg'] }), []);
+  const land = [{ id: 'env-scene', propsText: '{"family":"dunes"}',
+    inner: '' }, { id: 'layer-stack', inner: '', propsText: '{"layers":'
+    + '[{"id":"a","kind":"scene","scene":"env-scene"}]}' }];
+  assert.deepEqual(drawnFaults([...ok, ...land],
+    { dir, files: ['mark.svg'] }), []);
 });
 
 test('the design step and the pickers offer no drawn world', async () => {
-  assert.ok(!SCENES.includes('env-scene'));
-  assert.ok(systemFaults({ scene: 'env-scene' }).some((f) =>
-    f.startsWith('scene:')), 'a filed answer naming it is asked again');
+  const shut = Object.keys(DRAWN_VALUES['env-scene'].values);
+  assert.ok(SCENES.includes('env-scene'));
+  assert.ok(!shut.includes(SCENE_WORLD), SCENE_WORLD);
   const pick = await loadPicker();
-  assert.ok(!pick.registeredKinds().includes('scene'));
+  const m = await ts('packages/env-scenes/src/catalogue.ts');
+  assert.ok(m.pick().some((e) => e.id === 'world.fort'), 'planted');
+  assert.ok(pick.registeredKinds().includes('scene'));
+  const rows = pick.pickForConcept({});
+  const ids = rows.picks.scene.map((e) => e.id);
+  assert.ok(ids.includes('world.dunes'));
+  for (const w of shut) assert.ok(!ids.includes(`world.${w}`), w);
 });
 
 test('the film writer is not offered a drawn thing', async () => {
@@ -170,6 +187,6 @@ test('no guide offers a withdrawn thing, and each says so', () => {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
     assert.match(text, /Objects are never drawn in code/, f);
   }
-  assert.match('- env-scene: a world', OFFERS);
+  assert.match('- sdf-solid: a solid', OFFERS);
   assert.match('- [puppet](puppet.md#puppet): a figure', OFFERS);
 });

@@ -180,7 +180,7 @@ picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 32 slugs in
+- cursor-piece: A cursor. props: cursor:<one of the 33 slugs in
 skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
@@ -206,6 +206,9 @@ min-height. Budget: 3.5 KB gzip. RTL: yes.
 prop names, kept in the build's handoff folder for the client's developer; the
 page lists them. props: <9 props in skills/web-blocks/enums.md#embed-target>.
 Budget: 3.0 KB gzip. RTL: yes.
+- env-scene: A real-time three.js world behind text, lit by a chosen rig and
+finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
+mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
 each with a label and an optional outline. props: <7 props in
 skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
@@ -259,14 +262,15 @@ props.anchors: {name: 0..1} shared by all tracks. Budget: 4.0 KB gzip. RTL: yes.
 KTX2 textures fall back to the plain copy. props:
 url:string="/models/product.glb",
 fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, text or colour laid over one canvas
-with blend modes, masks and effect passes. props: <3 props in
+- layer-stack: Layers of picture, video, landscape, text or colour laid over one
+canvas with blend modes, masks and effect passes. props: <3 props in
 skills/web-blocks/enums.md#layer-stack> FALLBACK: one <img src="an order file"
 alt="..."> per image layer, one <video src="an order clip"> per video layer, one
-<p> per text layer (the client's words), in layer order; a layer may name an
-effect id (gaussian-blur, bloom...); a layer has only id, kind, colour, blend,
-opacity and effect: no src, its picture is the next <img> of the mount. Budget:
-9.0 KB gzip. RTL: yes.
+<p> per text layer (the client's words), in layer order; a scene layer (scene
+env-scene, with family) needs no markup but adds the 3D weight; a layer may name
+an effect id (gaussian-blur, bloom...); a layer has only id, kind, colour,
+blend, opacity, scene, family and effect: no src, its picture is the next <img>
+of the mount. Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
 rings that glide; no storage, off until the order turns it on. props:
 on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap

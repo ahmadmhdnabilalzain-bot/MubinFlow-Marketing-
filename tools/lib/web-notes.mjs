@@ -32,8 +32,10 @@ export const NOTES = {
   'layer-stack': 'one <img src="an order file" alt="..."> per image '
     + 'layer, one <video src="an order clip"> per video layer, one <p> '
     + 'per text layer (the client\'s words), in layer order; '
-    + 'a layer may name an effect id (gaussian-blur, bloom...); a layer '
-    + 'has only id, kind, colour, blend, opacity and effect: no src, its '
+    + 'a scene layer (scene env-scene, with family) needs no markup but '
+    + 'adds the 3D weight; a layer may name an effect id (gaussian-blur, '
+    + 'bloom...); a layer has only id, kind, colour, blend, opacity, '
+    + 'scene, family and effect: no src, its '
     + 'picture is the next <img> of the mount',
   'stylise-picture': 'the order\'s own picture as <img src="an order '
     + 'file" alt="client words">; the page gets the stylised picture',

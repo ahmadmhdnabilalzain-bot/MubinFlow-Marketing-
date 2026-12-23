@@ -14,7 +14,8 @@ const FORBIDDEN: [RegExp, string][] = [
   [/\bmain\s*\(/, "your own main()"],
   [/\bdiscard\b/, "discard"],
   [/\bsampler\w*\b/, "samplers (use prev() for the last pass)"],
-  [/\bsd[A-Z]\w*|\bsdf\w*|\braymarch\w*|length\s*\(\s*max\s*\(\s*abs/i,
+  [new RegExp("\\bsd(Box|Sphere|Torus|Capsule|Cylinder|Cone|Oct|RoundBox|"
+    + "Star|Frame)\\b|length\\s*\\(\\s*max\\s*\\(\\s*abs", "i"),
     "solid shapes (objects are never drawn in code)"],
 ];
 

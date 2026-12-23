@@ -1,27 +1,21 @@
-// Mounts the live scene. Set MODEL to a meshopt + KTX2 .glb (put the
-// transcoder files in public/basis). Without one a stand-in object is
-// drawn so the page still builds and runs.
-import { Mesh, MeshPhysicalMaterial, PerspectiveCamera, Scene,
-  TorusKnotGeometry, WebGLRenderer, Color, NeutralToneMapping,
-  SRGBColorSpace } from 'three';
+// Mounts the live scene. Put the supplied meshopt + KTX2 .glb at MODEL
+// (the transcoder files go in public/basis). No stand-in is drawn: with
+// no model the load fails and the poster stays.
+import { PerspectiveCamera, Scene, WebGLRenderer, Color,
+  NeutralToneMapping, SRGBColorSpace } from 'three';
 import { ENV } from './assets.js';
 import { loadBakedEnv } from './lib/env.js';
 import { createBudget } from './lib/budget.js';
 import { createLoop, disposeScene, disposeRenderer } from './lib/lifecycle.js';
 import { fitDpr } from './tier.js';
 
-const MODEL = null;  // e.g. '/models/product.glb'
+const MODEL = '/models/product.glb';
 // The first frame is drawn at this pixel ratio and stepped up to the
 // target by `ramp()` once the canvas is showing: the first draw is the
 // costliest task on a phone, and the poster is still fading out.
 const START_DPR = 0.5;
 
 async function loadModel(renderer) {
-  if (!MODEL) {
-    return new Mesh(new TorusKnotGeometry(0.8, 0.28, 160, 24),
-      new MeshPhysicalMaterial({ color: '#2a2d36', metalness: 1,
-        roughness: 0.28 }));
-  }
   const [{ GLTFLoader }, { KTX2Loader }, { MeshoptDecoder }] = await Promise
     .all([import('@add/loaders/GLTFLoader.js'),
       import('@add/loaders/KTX2Loader.js'),

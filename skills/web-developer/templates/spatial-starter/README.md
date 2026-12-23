@@ -2,8 +2,8 @@
 
 A Vite + React + TypeScript project for spatial WebGL pages. Start every
 web build that has a visual hero from here, never from a blank HTML
-page. The demo is an extruded crystal-glass glyph in a depth field of
-metal fragments, with native scroll driving the camera along Z.
+page. The demo is an extruded crystal-glass letter, with native scroll
+driving the camera along Z. No object is built from shapes.
 
 Stack, exact pins: three 0.187.0, @react-three/fiber 9.8.2,
 @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2
@@ -74,8 +74,8 @@ the page height follow. Read scroll inside `useFrame` with
 Glass sample count and resolution follow the quality level. Each glass
 mesh renders the scene again: keep three or fewer on screen.
 `applyDisplacement(material, uniforms)` adds noise vertex displacement
-driven by time and pointer to any standard material (see
-`FragmentField.tsx`). Update `uniforms.uTime` and `uniforms.uPointer`
+driven by time and pointer to any standard material, such as the
+one on a supplied model. Update `uniforms.uTime` and `uniforms.uPointer`
 in `useFrame`. Do not use it on `MeshTransmissionMaterial`, which has its
 own compile hook.
 

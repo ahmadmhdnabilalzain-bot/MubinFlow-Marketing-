@@ -19,7 +19,7 @@ const row = (family: string, id: string, name: string, summary: string,
 const WORLDS: Record<FamilyId, [string, Mood[]]> = {
   sky: ["Clouds and open sky the camera climbs through.",
     ["calm", "quiet"]],
-  coast: ["A moving sea, a sand shelf and a buoy in the brand colour.",
+  coast: ["A moving sea and a sand shelf.",
     ["calm", "playful"]],
   terrain: ["Rocky desert ridges with a low valley to travel.",
     ["bold", "editorial"]],
