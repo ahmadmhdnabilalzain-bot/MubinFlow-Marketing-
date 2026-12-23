@@ -321,3 +321,7 @@ c04dcf935fc8 packages/site-shop/tests/render.test.ts
 0cdf113c49df packages/site-workspace/tests/import-pack.test.ts
 3df75faba571 packages/site-workspace/tests/integration.test.ts
 8ee3999d4769 packages/site-workspace/tests/pack-source.test.ts
+081c02d0414c packages/site-workspace/tests/previews.test.ts
+02b10d095339 packages/site-workspace/tests/service.test.ts
+c07e53b96aee packages/site-workspace/tests/starters.test.ts
+56f9995e51a5 packages/site-workspace/tests/tree.test.ts
