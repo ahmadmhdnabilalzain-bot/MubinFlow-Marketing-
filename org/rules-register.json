@@ -29305,6 +29305,29 @@
    "kinds": "all"
   },
   {
+   "id": "L-5af",
+   "source": {
+    "ledger": "5af",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i will try share the minimum requirement i am expecting ",
+    "per sector\""
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Study every reference, a guide per sector, the concept and ",
+    "judge steps bound to it, and the directed 3D scene step ",
+    "with its gate."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

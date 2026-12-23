@@ -2066,3 +2066,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   says the app is what he wants; quality decides when a unit is done. Open rules
   that had a date up to 31 December carry a later one for the check alone. It
   does not lower 4yk or any other rule.
+- 5af: this is the least a client's website may be, judged against the
+  references of the client's own sector. A concept says how it reaches them; the
+  finished site is compared with them side by side before the owner or a client
+  sees it. They are studied, never copied (4yj, 4tj).
