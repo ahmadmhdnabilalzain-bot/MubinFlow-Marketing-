@@ -15625,7 +15625,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 25,
+   "rules": 26,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -18505,12 +18505,12 @@
   },
   {
    "id": "packages/connect-gbp/src/call.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Seconds to wait: `Retry-After` if Google sent one (the ",
-    "pages do not ⏎ /** Refuses at once while a \"come back\" ",
-    "time has not come. */"
+    "pages do not ⏎ // a wrong application is our fault, never ",
+    "the end of the client's grant"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18747,12 +18747,12 @@
   },
   {
    "id": "packages/connect-google/src/gads-build.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// file never sends. The connector's own gate ",
-    "(gads-auth.ts) refuses ⏎ // People in the place only: ",
-    "never those just interested in it."
+    "(gads-auth.ts) refuses ⏎ // never served before the ",
+    "approved first day"
    ],
    "check": "code",
    "evidence": [
@@ -19981,6 +19981,19 @@
    ]
   },
   {
+   "id": "packages/connect-threads/src/read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// each post's own figures. A figure the answer lacks is ",
+    "left out, never"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/connect-threads/tests/read.test.ts"
+   ]
+  },
+  {
    "id": "packages/connect-threads/src/refresh.ts",
    "rules": 1,
    "kinds": "all",
@@ -20568,12 +20581,12 @@
   },
   {
    "id": "packages/connect-youtube/src/call.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "/** Refuses at once while a platform's \"come back\" time ",
-    "has not come, ⏎ /** One call, any method. Never repeated ",
-    "here: a write is sent once. */"
+    "// a wrong application is our fault, never the end of the ",
+    "client's grant ⏎ /** Refuses at once while a platform's ",
+    "\"come back\" time has not come,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26864,6 +26877,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-assets.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// media only: a licence scan or a document is never an ad"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/ads-doors.ts",
    "rules": 9,
    "kinds": "all",
@@ -26874,8 +26901,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-doors.test.ts",
-    "packages/host-prod/tests/ads-run-zernio.test.ts"
+    "packages/host-prod/tests/ads-approve-shown.test.ts",
+    "packages/host-prod/tests/ads-doors.test.ts"
    ]
   },
   {
@@ -26903,8 +26930,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-profile-seats.test.ts",
-    "packages/host-prod/tests/wire-ads.test.ts"
+    "packages/host-prod/tests/google-ads-review.test.ts",
+    "packages/host-prod/tests/review-profile-seats.test.ts"
    ]
   },
   {
@@ -26939,7 +26966,7 @@
   },
   {
    "id": "packages/host-prod/src/ads-run-door.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// currency is an error, never converted). A campaign is ",
@@ -26948,7 +26975,23 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-run-zernio.test.ts"
+    "packages/host-prod/tests/ads-run-zernio.test.ts",
+    "packages/host-prod/tests/ads-stop.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-zernio-port.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "* sent again only well inside that, never after. ",
+    "[judgment] */ ⏎ * is never turned into another. Leads need ",
+    "the client's instant form. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-zernio-port.test.ts",
+    "packages/host-prod/tests/ads-zernio-search.test.ts"
    ]
   },
   {
@@ -27195,11 +27238,12 @@
   },
   {
    "id": "packages/host-prod/src/google-ads-connector.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// one that cannot be read is left out, never shown as ",
-    "usable"
+    "// one that cannot be read is left out and counted, never ",
+    "guessed ⏎ /** Disconnect: only when every campaign of ours ",
+    "answers paused is Google"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27210,11 +27254,12 @@
   },
   {
    "id": "packages/host-prod/src/google-ads-doors.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// is taken out of Zernio's hands only when the ",
-    "`google-ads` connector is"
+    "`google-ads` connector is ⏎ * built in, never from the ",
+    "account chosen today. An account the sign-in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27225,10 +27270,12 @@
   },
   {
    "id": "packages/host-prod/src/google-ads-port.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// never in another account than the one it was built in"
+    "// Google refuses two campaigns or budgets of one name: ",
+    "each build ⏎ // never in another account than the one it ",
+    "was built in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27642,6 +27689,19 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/settings.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/shared-file.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A file of the client's that an outside service must ",
+    "fetch (an ad's"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-third.test.ts"
    ]
   },
   {
@@ -41691,6 +41751,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-act-gate.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What the signed-in door refuses before it writes a ",
+    "client's act on an"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-close.ts",
    "rules": 3,
    "kinds": "all",
@@ -41764,7 +41839,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-crisis.ts",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// the hold by a signed-in act; silence and a quiet ",
@@ -41836,6 +41911,36 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-order-acts.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "* sign-in counts for nothing; money counts only when it ",
+    "was asked and ⏎ // never counts as given after the ask"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-order-plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never deleted: the old paused campaign is kept on the ",
+    "record"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-order-texts.ts",
    "rules": 2,
    "kinds": "all",
@@ -41852,12 +41957,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-order.ts",
-   "rules": 6,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// approve wording (after a reminder), never money. Each ",
-    "tick takes the ⏎ // never deleted: the old paused campaign ",
-    "is kept on the record"
+    "tick takes the ⏎ * reminder; the money never is. A ",
+    "regulated sector's piece is"
    ],
    "check": "code",
    "evidence": [
@@ -41867,7 +41972,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-ports.ts",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "/** The client's own silence window in hours, or never. */ ",
@@ -41941,12 +42046,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-report.ts",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// reports. A platform with no earlier figures shows none, ",
-    "never a guess. ⏎ * never the order's period, which begins ",
-    "earlier. */"
+    "never a guess. ⏎ /** The figures could not be read: none ",
+    "is shown, never a zero. */"
    ],
    "check": "code",
    "evidence": [
@@ -42005,7 +42110,37 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-decisions-kit.ts",
-    "packages/worker-service/tests/ads-run.test.ts"
+    "packages/worker-service/tests/ads-mend.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-switch.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** It ran and reads ended: its term is run, never started ",
+    "again. */ ⏎ // only if none is there: two passes never ",
+    "write over each other"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-stop.test.ts",
+    "packages/worker-service/tests/ads-switch-kit.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-words-gate.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// nothing the client said never to say. A reader of ",
+    "claims looks at the ⏎ // look for, never shown to anyone)"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

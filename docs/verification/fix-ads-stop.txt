@@ -1,0 +1,97 @@
+FIX-ADS-STOP scenario, 2026-12-23. The real order code over stand-in
+platforms that keep state and remember keys; no real account was
+called. Source: packages/worker-service/tests/proof-ads-stop.test.ts
+
+A. Two platforms
+-- started on the client's approval
+   platforms: meta-c1 live, tiktok-c1 live
+   client: Your campaigns have started within the AED 12000 you approved. They
+pause by themselves at that amount.
+   client: Your campaigns are built and paused. To start them, sign in and
+approve AED 12000 in all, up to AED 200 a day at most per platform. It is your
+own budget, paid to the platforms. Nothing is spent until you approve.
+   client: Your payment is received. We are setting up your ads service now and
+will ask you to link your own ad accounts.
+   client: Your ads are ready for you to see. Sign in to approve them or tell
+us what to change.
+-- client pauses TikTok in their account; three daily runs
+   platforms: meta-c1 live, tiktok-c1 paused
+   client: TikTok: your campaign is paused in your TikTok ads account, and we
+have not started it again. If you want it to run again, please tell us. Our
+team has been told.
+   team (open): The campaign is paused in the client's own ad account and was
+not started again. Start it only if the client asks.
+-- both campaigns read ended; three daily runs
+   platforms: meta-c1 ended, tiktok-c1 ended
+   client: Your Facebook and Instagram ads have finished their 30 days and are
+paused. They spent AED 0 of the AED 6000 set.
+   client: Your TikTok ads have finished their 30 days and are paused. They
+spent AED 0 of the AED 6000 set.
+   starts asked after the launch: 0
+-- the month's report, TikTok unread at three tries
+   client: Your first month of ads is complete (2026-12-02 to 2026-12-31).
+Spent AED 5,900 of the AED 12,000 you approved. This month beside the 30 days
+before we started: Facebook and Instagram: 420 clicks (before 0; new), 31
+results (before 0; new). TikTok: we could not read its figures, so they and its
+spend are not in this report. These are the figures each platform reports.
+Sales and enquiries are not measurable yet: no valid record of them was found
+for this month. To make it measurable, you will record each sale and enquiry,
+and how each customer heard of you, from 2027-01-13; we will read it after four
+weeks. What was spent for each result, from what each platform showed for this
+month: Facebook and Instagram: AED 190 for each result (AED 5,900 spent, 31
+results). We could not read the figures of TikTok, so they are not counted here.
+B. The client ends the order; the first pause fails
+-- started
+   platforms: meta-c1 live, tiktok-c1 live
+   client: Your campaigns have started within the AED 12000 you approved. They
+pause by themselves at that amount.
+   client: Your campaigns are built and paused. To start them, sign in and
+approve AED 12000 in all, up to AED 200 a day at most per platform. It is your
+own budget, paid to the platforms. Nothing is spent until you approve.
+   client: Your payment is received. We are setting up your ads service now and
+will ask you to link your own ad accounts.
+   client: Your ads are ready for you to see. Sign in to approve them or tell
+us what to change.
+-- first pass after the order is closed
+   platforms: meta-c1 live, tiktok-c1 paused
+   client: Facebook and Instagram: we could not pause your campaign. Please
+open your Facebook and Instagram ads account, find the campaign whose name
+starts “MubinFlow - Marketing” and press Pause. Our team has been told.
+   team (open): A campaign should be ended and is live.
+-- next pass
+   platforms: meta-c1 paused, tiktok-c1 paused
+   client: Your ads order is closed, so we paused every ad that was running.
+Nothing more is spent. Nothing starts again unless you ask us for a new one.
+   team (cleared): A campaign should be ended and is live.
+   Meta pause keys: b4b18c0f, b875de86
+   starts asked after the launch: 0
+
+
+C. An ad being changed, then approved (2026-12-23). The real door,
+preview records and order machine; writer and platforms stand in.
+Source: packages/host-prod/tests/proof-ads-approve.test.ts
+
+client: approves the TikTok ad -> taken
+client: asks for a change to the Meta ad -> taken
+client: approves the Meta ad on the page still open -> refused (changing)
+   meta ad "Fresh bread": shown, being changed; step creatives; starts none
+client: approves it again while it is being rewritten -> refused (changing)
+   meta ad "Fresh bread": rewriting, being changed; step creatives; starts none
+   meta ad "Warm bread today": shown; step creatives; starts none
+client: taps approve on the old page -> refused (changed)
+client: approves the new version -> taken
+client: approves the budget -> taken
+   meta ad "Warm bread today": approved; step running; starts start:meta start:tiktok
+
+
+D-E. A reconnect, and a create with no clear answer (2026-12-23). The real
+doors, run job and Google port; Google stands in; no real account was
+called. Source: packages/host-prod/tests/proof-ads-reconnect.test.ts
+
+D. Google Ads disconnected, then connected again
+client: disconnects Google Ads -> done; pauses sent 1
+daily run while disconnected: starts sent 0
+client: connects again; daily run: starts sent 1
+E. A Google create with no clear answer
+build, the answer is lost -> not built; creates sent 1
+build again -> takes campaign 9, paused; creates sent 1

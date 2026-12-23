@@ -4947,3 +4947,32 @@ The owner's words are in
   before any request is written: story, look, storyboard, cast, clothes,
   places, props and a small test; the agents get that method in their
   calls, and a paid shot is refused while a part is missing.
+- **5au** (2026-12-23) Owner, on Google Flash watching his films: "i dont
+  want my credits wasted for nothing. unless he is literally auditing and
+  explaining every single aspect of every video then there is no point".
+  So no film is watched for a summary: a watch covers every shot and
+  every aspect, its times are checked against the measured cuts, and one
+  film's audit is shown to him before any other is paid for.
+- **5av** (2026-12-23) Owner, shown Muse Video 2 and Happy Wan from the same
+  prompt: "exactly. its happy wan"; then, on a fixed rule made from that
+  one clip: "its an ocean of knowledge to understand perfect video
+  generation. in some videos must 2 was more realistic". So no model is
+  fixed to a kind of shot. The model is chosen for each shot from kept
+  side-by-side results, and by a small test of both on the same shot where
+  those do not settle it. Every result is kept, with what made it look
+  real or false, so the knowledge grows.
+- **5aw** (2026-12-23) Owner: "so confirm first that the pool contains the
+  exact guidelines for every model fully". Checked the same day: it did
+  not. So every allowed model has a record of each page of its maker's own
+  guide, each piece of advice is in our guide or left out with a reason,
+  and the whole guide reaches the agents' calls; no paid film or picture is
+  made with a model whose record is not complete.
+- **5ax** (2026-12-23) Owner gave a guide for cinematic films (beat sheet,
+  Blender blocking, sheets and key pictures, clips from named references,
+  finishing, 50 things to avoid) and one for motion graphics (titles from
+  Blender, small words by code, transparent overlays): "maybe these
+  guidelines for cinematic movies would help"; and "for aspect ratio it
+  depends on the platform though". Rule: both are our film agents' method,
+  the shape follows the platform, and where a maker's page or an earlier
+  decision of his differs the guide's last part says which holds
+  (`docs/briefs/attachments/owner-film-guide.md`).

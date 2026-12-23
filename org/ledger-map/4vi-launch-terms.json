@@ -1357,5 +1357,41 @@
    "tools/lib/social-genfilm-refs.mjs"
   ],
   "why": "shots take reference pictures; the full preparation is being built"
+ },
+ {
+  "id": "5au",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/motion-notes.mjs"
+  ],
+  "why": "a note must fill its fields; the audit of each shot is not built"
+ },
+ {
+  "id": "5av",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/social-genfilm.mjs"
+  ],
+  "why": "one film model serves every shot; choice by kept results is not built"
+ },
+ {
+  "id": "5aw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/craft-handover.json"
+  ],
+  "why": "maker pages are handed over in part; no record of each page exists"
+ },
+ {
+  "id": "5ax",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/attachments/owner-film-guide.md"
+  ],
+  "why": "filed as a guide; not yet in the agents' calls or checks"
  }
 ]

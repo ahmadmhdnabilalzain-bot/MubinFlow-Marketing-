@@ -2115,3 +2115,14 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5at: "yea so you need to figure out how to generate realistic stuff. search
   and find the exact steps"; "pro cinematic videos are never generated with a
   prompt only.
+- 5au: "i dont want my credits wasted for nothing. unless he is literally
+  auditing and explaining every single aspect of every video then there is no
+  point".
+- 5av: "exactly. its happy wan"; then, on a fixed rule made from that one clip:
+  "its an ocean of knowledge to understand perfect video generation. in some
+  videos must 2 was more realistic".
+- 5aw: "so confirm first that the pool contains the exact guidelines for every
+  model fully". Checked the same day: it did not.
+- 5ax: both are our film agents' method, the shape follows the platform, and
+  where a maker's page or an earlier decision of his differs the guide's last
+  part says which holds (`docs/briefs/attachments/owner-film-guide.md`).

@@ -60,6 +60,8 @@ export function buildPlan(p: Plan): DryRun {
       status: "PAUSED", advertisingChannelType: "SEARCH",
       campaignBudget: budget, ...biddingOf(c.bidding),
       // v23 and later name the end `endDateTime` (read 2026-12-23).
+      // never served before the approved first day
+      ...(c.startDate ? { startDateTime: `${c.startDate} 00:00:00` } : {}),
       ...(c.endDate ? { endDateTime: `${c.endDate} 23:59:59` } : {}),
       // People in the place only: never those just interested in it.
       geoTargetTypeSetting: { positiveGeoTargetType: "PRESENCE" },

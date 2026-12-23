@@ -14,8 +14,14 @@ type Filed = Matter & { seat: string; status: string };
  * again is open again. */
 export async function fileMatter(e: JobEnv, key: string, m: Matter):
   Promise<void> {
-  const had = await e.records.get<Filed>(TEAM_MATTERS, key);
-  if (had?.status === "open") return;
+  const had = await e.records.get<Filed & { at: string }>(TEAM_MATTERS,
+    key);
+  if (had?.status === "open") {
+    // marked done and seen again: it is a new matter
+    const work = await e.records.get<{ of: string; done?: unknown }>(
+      "senior-queue-work", key);
+    if (!(work?.done && work.of === had.at && m.at > had.at)) return;
+  }
   await e.records.put(TEAM_MATTERS, key,
     { ...m, seat: "operations-manager", status: "open" });
 }

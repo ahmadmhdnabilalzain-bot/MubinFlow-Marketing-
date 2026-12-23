@@ -1,0 +1,48 @@
+// The client's own change to an ad's words (the preview page): the same
+// checks as our copywriter's words, the reader of claims included, and
+// only before the campaign is made. A change drops the old approval.
+import {
+  ADS_ORDER_STATE, adWordsWhy, GATE, type AdsSearchWords, type AdsState,
+} from "@payroll/marketing-worker-service";
+import type { ProdHost } from "./build";
+import { panelReadOver } from "./ads-maker";
+import { readerOf } from "./model-ask";
+import { briefOfBook } from "./social-ports";
+import type { Ask } from "./search-doors";
+import { actOver, type AdsRecords } from "./ads-doors";
+
+export type AdsWordsIn = { en: string; ar: string;
+  search?: AdsSearchWords };
+export type AdsEdit = (seat: { client: string; name: string },
+  order: string, creative: string, words: AdsWordsIn) =>
+  Promise<{ ok: true } | { ok: false; why: string }>;
+
+export function editOver(h: ProdHost, rec: AdsRecords,
+  given: Ask | null | undefined): AdsEdit {
+  return async (seat, order, creative, words) => {
+    const s = await rec.get<AdsState>(ADS_ORDER_STATE,
+      `${seat.client}/${order}`);
+    const c = s?.creatives[creative];
+    if (!s || !c) return { ok: false, why: "no such ad" };
+    if (s.built[c.creative.platform] || s.money) return { ok: false,
+      why: "the campaign is already made, so its words cannot change" };
+    if (!!c.creative.search !== !!words.search) return { ok: false,
+      why: "not the words of this ad" };
+    const brief = await briefOfBook(h)(seat.client, order)
+      .catch(() => undefined);
+    const bad = adWordsWhy(words, brief?.mustNotSay);
+    if (bad) return { ok: false, why: bad };
+    const read = given !== undefined ? given : await readerOf(process.env,
+      { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })
+      .catch(() => null);
+    if (!read) return { ok: false, why: "your words could not be checked "
+      + "just now; please try again" };
+    const said = await panelReadOver(read)({ role: "", question:
+      GATE.question, material: [words.en, words.ar,
+      ...Object.values(words.search ?? {}).flat()].join("\n") });
+    if (said.verdict !== "clear") return { ok: false,
+      why: said.why };
+    return actOver(rec, h.time.iso(), seat, order,
+      { kind: "edit", creative, ...words });
+  };
+}

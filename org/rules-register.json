@@ -29659,6 +29659,101 @@
    "kinds": "all"
   },
   {
+   "id": "L-5au",
+   "source": {
+    "ledger": "5au",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i dont want my credits wasted for nothing. unless he is ",
+    "literally auditing and explaining every single aspect of ",
+    "every video then there is no point\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An audit of each shot, refused when a shot or an aspect is ",
+    "missing or its times disagree with the cuts measured by ",
+    "code."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5av",
+   "source": {
+    "ledger": "5av",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"exactly. its happy wan\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The model of each shot is chosen from kept side-by-side ",
+    "results or a small test of both; a test fails when a shot ",
+    "has neither on file."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5aw",
+   "source": {
+    "ledger": "5aw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so confirm first that the pool contains the exact ",
+    "guidelines for every model fully\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A record of each maker page and line of advice for every ",
+    "allowed model; a check fails when a page, a line or its ",
+    "hand-over is missing."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ax",
+   "source": {
+    "ledger": "5ax",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"maybe these guidelines for cinematic movies would help\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The guide reaches every film agent's call, the shape set ",
+    "by platform; Blender blocking, title kit and finishing ",
+    "steps, each with a check."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

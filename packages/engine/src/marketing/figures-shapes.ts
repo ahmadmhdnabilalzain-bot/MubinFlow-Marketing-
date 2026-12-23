@@ -61,6 +61,11 @@ const X_POST = { impressions: "views", likes: "likes", replies: "comments",
   reposts: "shares", bookmarks: "saves" } as const;
 const TT_POST = { view_count: "views", like_count: "likes",
   comment_count: "comments", share_count: "shares" } as const;
+// Threads' insights page: replies are comments, reposts are shares
+const TH = { views: "views", likes: "likes", replies: "comments",
+  reposts: "shares" } as const;
+const thDays = (d: Json) => arr(d.days).map((r) => ({
+  day: String(r.day), figures: take(r.figures, TH) }));
 const GBP_VIEWS = ["BUSINESS_IMPRESSIONS_DESKTOP_MAPS",
   "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH", "BUSINESS_IMPRESSIONS_MOBILE_MAPS",
   "BUSINESS_IMPRESSIONS_MOBILE_SEARCH"];
@@ -112,6 +117,8 @@ function posts(platform: string, d: Json):
     for (const p of arr(d.spotlights ?? d.posts)) add(p.id, snapPost(p));
   } else if (platform === "google-business-profile") {
     for (const p of arr(d.posts)) add(p.name, take(p.figures, GBP_POST));
+  } else if (platform === "threads") {
+    for (const p of arr(d.posts)) add(p.id, take(p.figures, TH));
   } else if (platform === "x") {
     for (const p of arr(d.posts)) add(p.id, take(p, X_POST));
   } else if (platform === "tiktok") {
@@ -141,7 +148,8 @@ export function marketingShapeOf(platform: string, data: unknown):
   const totalsOnly = marketingIsTotalsOnly(platform);
   const byPlatform: Record<string, (x: Json) => PlatformShape["days"]> = {
     instagram: metaDays, facebook: metaDays, youtube: ytDays,
-    linkedin: liDays, snapchat: snapDays, "google-business-profile": gbpDays };
+    linkedin: liDays, snapchat: snapDays, "google-business-profile": gbpDays,
+    threads: thDays };
   const days = totalsOnly ? [] : (byPlatform[platform]?.(d) ?? []);
   if (totalsOnly) {
     why.reach = `${platform} gives account totals as of now, never by day`;

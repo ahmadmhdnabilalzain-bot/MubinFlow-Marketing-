@@ -63,7 +63,10 @@ function said(res: HttpResponse, secrets: string[]): string {
   let text = "";
   try {
     const e = JSON.parse(dec(res.body)) as Json;
-    text = [e.error_code, e.display_message ?? e.debug_message
+    // an OAuth refusal keeps its code beside its words
+    const oauth = e.error_description && typeof e.error === "string"
+      ? `${e.error}:` : "";
+    text = [e.error_code, oauth, e.display_message ?? e.debug_message
       ?? e.error_description ?? e.error].filter(Boolean).join(" ");
   } catch { /* not JSON */ }
   return scrub(`Snapchat said: HTTP ${res.status}${text ? ` ${text}` : ""}`,
