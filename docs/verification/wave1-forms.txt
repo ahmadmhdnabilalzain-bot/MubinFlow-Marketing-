@@ -60,6 +60,10 @@ dead '#' links left in site-shaders: 0
 == Older iPhones: no script we ship holds a regular expression lookbehind
 == (node --test tools/visitor-scripts.test.mjs: 3 of 3 pass; the built
 == web app's browser files hold none either)
-== Receiver limits (host-prod/tests/form-receiver.test.ts): the address is
-== the one our proxy added; a site takes 30 enquiries an hour and 100 a
-== day, and a sender over that is told to try again later
+== Receiver limits (host-prod tests): the sender's address is the one our
+== proxy added. Past 30 an hour or 100 a day for a site, enquiries are
+== kept, thanked and mailed in one digest an hour, and the team queue gets
+== one matter. Only past 2,000 a day is a send refused, and that is filed.
+ ✓ tests/form-flood.test.ts > a busy form > loses none of 150 enquiries in a day 2632ms
+ ✓ tests/form-flood.test.ts > a busy form > keeps a flood of 5,000 out of the inbox and refuses only past the hard ceiling, telling the team 16250ms
+      Tests  2 passed (2)

@@ -30,3 +30,47 @@ export async function queueTeamAlert(db: SqlRunner, m: { id: string;
     + "conflict (area, key) do nothing", [m.id, JSON.stringify({
     to: m.to, subject: m.subject, en: m.text, reason: "team-alert" }), at]);
 }
+
+/** A visitor's enquiry for one client, to that client's own address. */
+export type Enquiry = { client: string; to: string; subject: string;
+  en: string; reason: "enquiry" };
+
+/** Queues an enquiry (or a digest of them) at any hour; one id once. */
+export async function queueEnquiry(db: SqlRunner, key: string,
+  row: Enquiry, at: string): Promise<void> {
+  await db.query("insert into host_kv values ('outbox', $1, $2, $3) on "
+    + "conflict (area, key) do nothing", [key, JSON.stringify(row), at]);
+}
+
+/** Whether the enquiry is queued or was mailed already. */
+export async function enquiryQueued(db: SqlRunner, key: string):
+  Promise<boolean> {
+  const r = await db.query("select 1 from host_kv where area in "
+    + "('outbox', 'mail-done') and key = $1", [key]);
+  return r.rows.length > 0;
+}
+
+/** The enquiries the sender is through with: mailed, or given up
+ * before `before`. */
+export async function endedEnquiries(db: SqlRunner, before: string):
+  Promise<{ key: string; sent: boolean }[]> {
+  const r = await db.query("select o.key, d.value from host_kv o join "
+    + "host_kv d on d.area = 'mail-done' and d.key = o.key where o.area = "
+    + "'outbox' and starts_with(o.key, 'form/') and (d.value = 'sent' or "
+    + "d.updated_at < $1)", [before]);
+  return r.rows.map((x) => ({ key: String(x.key),
+    sent: x.value === "sent" }));
+}
+
+/** Removes the copy of a mailed enquiry. */
+export async function dropEnquiry(db: SqlRunner, key: string) {
+  await db.query("delete from host_kv where area = 'outbox' and key = $1",
+    [key]);
+}
+
+/** Gives an enquiry that was given up another round of tries. */
+export async function retryEnquiry(db: SqlRunner, key: string) {
+  await db.query("delete from host_kv where (area = 'mail-done' and "
+    + "key = $1) or (area = 'mail-try' and starts_with(key, $2))",
+  [key, `${key}/`]);
+}
