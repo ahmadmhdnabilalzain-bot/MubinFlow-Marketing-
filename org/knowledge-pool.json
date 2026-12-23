@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2779,
-   "bytes": 14850724
+   "files": 2794,
+   "bytes": 14955155
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -704,8 +704,8 @@
    "bytes": 227281
   },
   "website/review-bar": {
-   "files": 245,
-   "bytes": 1330253
+   "files": 246,
+   "bytes": 1334310
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 93,
-   "bytes": 294484
+   "files": 92,
+   "bytes": 291451
   },
   "logo-and-identity/taste": {
-   "files": 143,
-   "bytes": 405615
+   "files": 145,
+   "bytes": 413863
   },
   "social-content/taste": {
-   "files": 79,
-   "bytes": 238870
+   "files": 81,
+   "bytes": 247118
   },
   "seo-geo/taste": {
-   "files": 43,
-   "bytes": 137225
+   "files": 45,
+   "bytes": 145473
   },
   "social-campaigns/taste": {
-   "files": 79,
-   "bytes": 238870
+   "files": 81,
+   "bytes": 247118
   },
   "ugc-photo-video/taste": {
-   "files": 43,
-   "bytes": 137225
+   "files": 45,
+   "bytes": 145473
   }
  },
  "tree": {
@@ -42123,6 +42123,20 @@
       ]
      },
      "sector-bars": {
+      "climate-sustainability-non-profit.md": [
+       "Climate, sustainability and non-profit: the min...",
+       "The owner's floor for this sector. No site of o...",
+       "a8240049bf9561e8",
+       "studies",
+       4191
+      ],
+      "food-beverage-culinary.md": [
+       "Food, beverage and culinary: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "b77b882cf9c61851",
+       "review-bar",
+       3917
+      ],
       "gaming-sports-entertainment.md": [
        "Gaming, sports and entertainment: the minimum w...",
        "The owner's floor for this sector. No site of o...",
@@ -42133,9 +42147,9 @@
       "index.md": [
        "Sector floors for websites",
        "The least a client's website must do in its sec...",
-       "f78ae064eb366d5f",
+       "4290398a6f1bf7a9",
        "review-bar",
-       226
+       366
       ]
      },
      "social": {
@@ -42407,6 +42421,13 @@
        "taste",
        3033
       ],
+      "artis-milky-way.md": [
+       "ARTIS, from the Milky Way to a microbe",
+       "and families. The site is an unofficial concept...",
+       "2a331e4a43c35821",
+       "studies",
+       8484
+      ],
       "atlas-motion.md": [
        "Atlas (Instruments of Motion)",
        "hardware founders and engineering buyers",
@@ -42421,6 +42442,13 @@
        "studies",
        10732
       ],
+      "bennos-light.md": [
+       "Benno's Light",
+       "students, teachers and the public",
+       "89f209a092c86d57",
+       "studies",
+       5117
+      ],
       "breakpoint-club.md": [
        "Break Point tennis club",
        "play and to join",
@@ -42434,6 +42462,13 @@
        "ae7afedbc4e7ef3c",
        "taste",
        2869
+      ],
+      "chartogne-taillet.md": [
+       "Chartogne-Taillet",
+       "wine, history and contact pages",
+       "d0712ba82a6687f6",
+       "studies",
+       8309
       ],
       "chef-masa.md": [
        "Chef Masa",
@@ -42463,6 +42498,13 @@
        "taste",
        2793
       ],
+      "esa-eclipse-trio.md": [
+       "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
+       "support; the public, schools, teachers",
+       "6e400bf35e6a12e9",
+       "studies",
+       6585
+      ],
       "estheet.md": [
        "Estheet",
        "the museum\" feature); art lovers",
@@ -42477,12 +42519,26 @@
        "taste",
        3276
       ],
+      "floema.md": [
+       "Floema",
+       "in recycled materials",
+       "ff283b25537756b4",
+       "studies",
+       6734
+      ],
       "forge-automotive.md": [
        "Forge Automotive",
        "forge/rec-001, rec-038 (desktop), rec-060 (phone).",
        "433f5729606e1c24",
        "studies",
        5144
+      ],
+      "good-meat.md": [
+       "GOOD Meat",
+       "Times below are seconds in the desktop recordin...",
+       "032705f0a8aa6a3a",
+       "studies",
+       8880
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -42585,9 +42641,16 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "e49e2d0d6c169dfc",
+       "746de77335b7dee9",
        "studies",
-       15442
+       16268
+      ],
+      "into-the-storm.md": [
+       "Into the Storm",
+       "climate piece, whatever sector it was listed un...",
+       "b0db052a69098512",
+       "studies",
+       5828
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42602,6 +42665,13 @@
        "92a50f0069b42291",
        "taste",
        3065
+      ],
+      "kombu.md": [
+       "Kombu",
+       "frames a second; phone 390x844. Every sheet of...",
+       "26cbdfc86878059b",
+       "studies",
+       7210
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42661,10 +42731,10 @@
       ],
       "monet-100.md": [
        "100 Years Without Monet",
-       "so); art lovers and the design community",
-       "a627096600cdd6af",
-       "taste",
-       3033
+       "Store: monet-100/",
+       "80c0a0e08b8134b5",
+       "studies",
+       4111
       ],
       "motive-one.md": [
        "Motive",
@@ -42701,6 +42771,13 @@
        "studies",
        3901
       ],
+      "pendereckis-garden.md": [
+       "Penderecki's Garden",
+       "Times below are seconds in the desktop recordin...",
+       "9521224cee60843d",
+       "studies",
+       6432
+      ],
       "polestar.md": [
        "Polestar",
        "polestar/rec-163, rec-190.",
@@ -42722,12 +42799,33 @@
        "studies",
        13382
       ],
+      "rspca-animal-futures.md": [
+       "RSPCA, Animal Futures",
+       "Times are from the recording's clock. Store folder",
+       "f3d046380f919bf1",
+       "studies",
+       8259
+      ],
       "sail-racing.md": [
        "Sail Racing",
        "and buyers of high-end outerwear",
        "45e77d7e9334deda",
        "taste",
        2978
+      ],
+      "santioni-spirits.md": [
+       "Santioni Spirits, the Notturno experience",
+       "Times below are seconds in the desktop recordin...",
+       "3513972c93fd0929",
+       "studies",
+       8876
+      ],
+      "sea-shepherd-no-fishing-net.md": [
+       "Sea Shepherd, no-fishing.net",
+       "address now shows only the studio's home page,...",
+       "fa1e88787bfe80bb",
+       "studies",
+       12896
       ],
       "shaky.md": [
        "Shaky Lab",
@@ -42784,6 +42882,13 @@
        "feb8d6e108469e86",
        "studies",
        8771
+      ],
+      "umami-land.md": [
+       "Umami Land",
+       "https://www.lovethework.com/en/work/campaigns/u...",
+       "321d6a15904a752a",
+       "studies",
+       1693
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",

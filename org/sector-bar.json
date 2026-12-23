@@ -542,11 +542,12 @@
   },
   {
    "id": "food-beverage-culinary",
-   "guide": null,
+   "guide":
+    "skills/taste/library/sector-bars/food-beverage-culinary.md",
    "references": [
     {
      "name": "Santioni Spirits",
-     "url": null,
+     "url": "https://santionispirits.com/",
      "studied": null,
      "madeBy": [
       "Built by Active Theory — Awwwards Food & Drink Collection"
@@ -568,7 +569,8 @@
       "Turns a champagne house into an interactive 3D vineyard",
       "exploration where you navigate soil layers, terroir maps, and",
       "harvest chapters."
-     ]
+     ],
+     "note": "site credits Immersive Garden"
     },
     {
      "name": "Umami Land",
@@ -580,11 +582,13 @@
      "ownerSees": [
       "A vibrant, playable 3D WebGL culinary theme park packed with",
       "custom toon shaders, mini-games, and spatial sound."
-     ]
+     ],
+     "case": "https://www.lovethework.com/en/work/campaigns/umami-land-1471115",
+     "note": "offline: its address now redirects to a search page"
     },
     {
      "name": "GOOD Meat",
-     "url": null,
+     "url": "https://www.goodmeat.co/",
      "studied": null,
      "madeBy": [
       "Built by Resn"
@@ -596,7 +600,7 @@
     },
     {
      "name": "Kombu",
-     "url": null,
+     "url": "https://www.kombudrinks.com/en/",
      "studied": null,
      "madeBy": [
       "Awwwards Site of the Day"
@@ -604,7 +608,8 @@
      "ownerSees": [
       "Combines physics-driven 3D floating cans, effervescent particle",
       "shaders, and bold color transitions for a craft kombucha brand"
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/kombu"
     }
    ]
   },
@@ -614,7 +619,7 @@
    "references": [
     {
      "name": "Penderecki's Garden",
-     "url": null,
+     "url": "https://pendereckisgarden.pl/en",
      "studied": null,
      "madeBy": [
       "Awwwards Immersive WebGL Exhibition"
@@ -627,7 +632,7 @@
     },
     {
      "name": "ARTIS, From the Milky Way to a Microbe",
-     "url": null,
+     "url": "https://artis-two.vercel.app/",
      "studied": null,
      "madeBy": [
       "Built by ONFORM"
@@ -635,11 +640,12 @@
      "ownerSees": [
       "Scales smoothly across orders of magnitude in real-time 3D, taking",
       "visitors from cosmic galaxies down to microscopic organisms."
-     ]
+     ],
+     "note": "an unsolicited concept by Onform, not the official ARTIS site"
     },
     {
      "name": "ESA Solar Eclipses",
-     "url": null,
+     "url": "https://divulgacion.trioeclipses.es/",
      "studied": null,
      "madeBy": [
       "Built by Morpheon"
@@ -648,11 +654,13 @@
       "An educational orbital simulator rendered in WebGL that lets",
       "students manipulate planetary alignments and shadow cones in real",
       "time."
-     ]
+     ],
+     "case": "https://www.morpheon.co/portfolio-morpheon-item/esa/",
+     "note": "Morpheon built the outreach section of the eclipse-trio platform"
     },
     {
      "name": "Benno's Light",
-     "url": null,
+     "url": "https://bennos-light.org/",
      "studied": null,
      "madeBy": [
       "Built by makemepulse"
@@ -660,7 +668,8 @@
      "ownerSees": [
       "An interactive 3D narrative experience blending stylized WebGL",
       "characters, volumetric lighting, and spatial storytelling."
-     ]
+     ],
+     "case": "https://www.claimscon.org/bennos-light/"
     },
     {
      "name": "Monet 100",
@@ -678,11 +687,12 @@
   },
   {
    "id": "climate-sustainability-non-profit",
-   "guide": null,
+   "guide":
+    "skills/taste/library/sector-bars/climate-sustainability-non-profit.md",
    "references": [
     {
      "name": "Sea Shepherd, No Fishing Net",
-     "url": null,
+     "url": "https://www.no-fishing.net/",
      "studied": null,
      "madeBy": [
       "Built by makemepulse — Awwwards Site of the Month"
@@ -690,11 +700,12 @@
      "ownerSees": [
       "Uses dark underwater WebGL volumetric lighting, cloth-physics mesh",
       "simulations, and spatial audio to highlight ocean conservation."
-     ]
+     ],
+     "case": "https://makemepulse.com/case-study/no-fishing-net"
     },
     {
      "name": "RSPCA, Animal Futures",
-     "url": null,
+     "url": "https://www.rspca.org.uk/webContent/animalfutures/",
      "studied": null,
      "madeBy": [
       "Built by Unseen Studio"
@@ -707,7 +718,7 @@
     },
     {
      "name": "Floema",
-     "url": null,
+     "url": "https://floema.com/",
      "studied": null,
      "madeBy": [
       "Built by Bürocratik"
@@ -720,7 +731,7 @@
     },
     {
      "name": "Into the Storm",
-     "url": null,
+     "url": "https://www.airforce.com/intothestorm/",
      "studied": null,
      "madeBy": [
       "Built by Media.Monks — Awwwards Site of the Month"
@@ -728,7 +739,230 @@
      "ownerSees": [
       "Simulates severe weather phenomena in real-time WebGL with",
       "volumetric clouds, wind particle systems, and spatial telemetry."
-     ]
+     ],
+     "case": "https://www.awwwards.com/sites/into-the-storm",
+     "note": "a rescue documentary for the US Air Force, not a climate site"
+    }
+   ]
+  },
+  {
+   "id": "beauty-salons",
+   "guide": null,
+   "references": [
+    {
+     "name": "Antara Spa & Wellness",
+     "url": "https://antaraspawellness.com/",
+     "studied": null
+    },
+    {
+     "name": "Goldust Spa",
+     "url": "https://goldustspa.com/",
+     "studied": null
+    },
+    {
+     "name": "CRISP Barbershop",
+     "url": "https://www.crispmtl.com/",
+     "studied": null
+    },
+    {
+     "name": "Marco Ambrosi Concept Salon",
+     "url": "https://marcoambrosisalon.com/",
+     "studied": null
+    },
+    {
+     "name": "Deep Beauty, KIKO Milano",
+     "url": null,
+     "studied": null,
+     "case": "https://www.ogilvy.com/it/work/deep-beauty",
+     "note": "not visitable by us: studied from the case page"
+    }
+   ]
+  },
+  {
+   "id": "retail-ecommerce",
+   "guide": null,
+   "references": [
+    {
+     "name": "iyO",
+     "url": "https://www.iyo.ai/",
+     "studied": null
+    },
+    {
+     "name": "Lightweight",
+     "url": "https://lightweight.info/en",
+     "studied": null
+    },
+    {
+     "name": "Outfit by ++hellohello",
+     "url": "https://outfit.hellohello.is/",
+     "studied": null
+    },
+    {
+     "name": "Penelope Care",
+     "url": "https://penelope-care.com/",
+     "studied": null
+    },
+    {
+     "name": "Weekend Max Mara Holiday Edit",
+     "url": null,
+     "studied": null,
+     "case": "https://www.awwwards.com/sites/weekend-max-mara-holiday-edit",
+     "note": "not visitable by us: studied from the case page"
+    }
+   ]
+  },
+  {
+   "id": "law-professional-services",
+   "guide": null,
+   "references": [
+    {
+     "name": "Ario Law Firm",
+     "url": "https://ario.law/",
+     "studied": null
+    },
+    {
+     "name": "Kummerlein",
+     "url": "https://www.kuemmerlein.de/",
+     "studied": null
+    },
+    {
+     "name": "Lenz & Staehelin",
+     "url": "https://www.lenzstaehelin.com/",
+     "studied": null
+    },
+    {
+     "name": "spectup",
+     "url": "https://www.spectup.com/",
+     "studied": null
+    },
+    {
+     "name": "SLR Consulting",
+     "url": "https://www.slrconsulting.com/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "contracting-fitout",
+   "guide": null,
+   "references": [
+    {
+     "name": "adm Design & Build",
+     "url": "https://www.admdesign.com.sg/",
+     "studied": null
+    },
+    {
+     "name": "Haven Constructions",
+     "url": "https://www.havenconstructions.com.au/",
+     "studied": null
+    },
+    {
+     "name": "Jova Construction",
+     "url": "https://jovaconstruction.com/",
+     "studied": null
+    },
+    {
+     "name": "For Living",
+     "url": "https://forliving.it/",
+     "studied": null
+    },
+    {
+     "name": "Depa United Group",
+     "url": "https://depa.com/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "schools-nurseries",
+   "guide": null,
+   "references": [
+    {
+     "name": "Zero",
+     "url": "https://learnwithzero.com/",
+     "studied": null
+    },
+    {
+     "name": "Ocean School",
+     "url": "https://oceanschool.nfb.ca/",
+     "studied": null
+    },
+    {
+     "name": "Westbourne Grammar",
+     "url": "https://www.westbournegrammar.com/",
+     "studied": null
+    },
+    {
+     "name": "The Ron Clark Academy",
+     "url": "https://www.ronclarkacademy.com/",
+     "studied": null
+    },
+    {
+     "name": "The Quaker School at Horsham",
+     "url": "https://www.quakerschool.org/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "guide": null,
+   "references": [
+    {
+     "name": "OFFF Barcelona",
+     "url": "https://www.offf.barcelona/",
+     "studied": null
+    },
+    {
+     "name": "Les Francouvertes",
+     "url": "https://francouvertes.com/",
+     "studied": null
+    },
+    {
+     "name": "Silent House",
+     "url": "https://silent-house.com/",
+     "studied": null
+    },
+    {
+     "name": "ELLE and Esquire Hollywood Exhibition",
+     "url": "https://www.hollywoodexhibit2026.com/",
+     "studied": null
+    },
+    {
+     "name": "No Art",
+     "url": "https://www.noartmusic.com/",
+     "studied": null
+    }
+   ]
+  },
+  {
+   "id": "logistics",
+   "guide": null,
+   "references": [
+    {
+     "name": "United Carriers",
+     "url": "https://unitedcarriers.com/",
+     "studied": null
+    },
+    {
+     "name": "Madar",
+     "url": "https://madarplatform.com/en/",
+     "studied": null
+    },
+    {
+     "name": "Duyvenvoorde",
+     "url": "https://duyvenvoorde.nl/",
+     "studied": null
+    },
+    {
+     "name": "Lodisna",
+     "url": "https://lodisna.com/",
+     "studied": null
+    },
+    {
+     "name": "Truck'N Roll",
+     "url": "https://trucknroll.com/",
+     "studied": null
     }
    ]
   }
