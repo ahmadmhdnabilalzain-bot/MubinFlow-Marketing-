@@ -17,7 +17,21 @@
 Home; AE.1 (the product); Technology; Specs; Experience (videos and
 tours); Inquire ("Build your AE.1"); Company; Journal and an article;
 Contact; FAQ; not-found. All visited. In the footer and not opened:
-Careers, Press and Media, privacy policy, terms.
+Careers, Press and Media, privacy policy, terms. What the return walk (B)
+shows on them:
+
+- Specs: black line drawings with lettered dimensions, four figure tiles,
+  long tables by group, upgrade cards.
+- Experience: an aerial film with split words, a "Videos / Tours" switch,
+  a row of upright video cards, then story rows with "Watch this story".
+- Company: a creed whose words darken as one scrolls, a whole-team photo,
+  four portraits in black and white, a running "Explore and Preserve"
+  line, two large figures over a sunset photo.
+- Journal: a title with an article count; an article has date, author and
+  reading time.
+- FAQ: categories in a side list; a question opens in place and its plus
+  turns into a cross.
+- Not-found: "You ventured too far." and "Go back", which turns red-orange.
 
 ## 2. Arrival
 
@@ -32,7 +46,7 @@ No gate. The same star covers every page change.
 Home:
 - Film of the trailer in open country, cut every 2 to 4 s: truck and
   trailer, meadow at dusk with the camera pushing into the black glass,
-  aerial road, pines, fence road; loops at about 20 s.
+  aerial road, pines, fence road; loops at about 18 s (A 3.0 to 20.5).
 - Scroll: the hero shrinks into a centred rounded card as photos slide
   in from both sides (from 23.5 s).
 - "This is the AE.1" in very large black type, about 90% of the width,
@@ -54,14 +68,17 @@ Technology:
   wheels and solar in place, "Engineered" / "for What's Ahead" split.
 - A large black paragraph, two stars, "Built to Withstand. Designed to
   Transform."
-- A side render: the body fades to a ghost, the frame and four lift
-  posts stay; with scroll the canopy lowers and raises.
-- Factory film with a red-orange arc that draws itself with the scroll
-  and a ring of fine tick marks: "Canopy Stress Test: 1,000+ Cycles".
+- A side render in a card: the body fades to a ghost, the chassis and
+  lift posts stay, the camera closes on the chassis, then the whole
+  trailer returns. It keeps playing while the page is still (A 3:46 to
+  3:57), so it is a looping film of about 10 s, not tied to the scroll.
+- Factory film with a red-orange arc and a ring of fine tick marks; the
+  arc goes on sweeping while the page is still (A 4:05 to 4:09):
+  "Canopy Stress Test: 1,000+ Cycles" and "Watch video".
 - "Go Twice as Far with TrekDrive" cards, then the builder.
 
-The motion follows the hand: nothing was seen to snap or pin for more
-than one screen. Seconds depend on scroll speed; at our reading pace a
+The page itself follows the hand: nothing was seen to snap or pin for
+more than one screen. Seconds depend on scroll speed; at our reading pace a
 chapter took 10 to 40 s.
 
 ## 4. Models and scenes
@@ -80,7 +97,7 @@ grain, no particles, no glow.
 
 ## 6. Colour and theme
 
-White and warm off-white (#f3f0eb panels), black type, one red-orange
+White and warm off-white (#f3f0eb panels, faint plus marks on them), black type, one red-orange
 (about #fa5f3f) for "Inquire now", "Build and inquire", the arc and the
 hotspot dots. Pale grey secondary type. Outdoor colour carries the
 rest. No theme switch.
@@ -102,18 +119,21 @@ the right edge; wide white space between chapters.
 ## 9. Menu and moving about
 
 A thin floating bar: a two-line menu mark, AE.1, Technology, Specs, the
-star mark, Experience, Inquire Now. It fades in once one moves. The
-menu button dims the page and a white sheet wipes down (about 0.3 s):
-three picture tiles (Technology, Experience, AE.1) beside a large list
-(AE.1, Technology, Experience, Inquire Now) and small links (Company,
-Journal, Careers, Press). The footer repeats the list with newsletter,
-legal and social icons. Phone: menu mark, AE.1, star, Inquire Now.
-No language switch.
+star mark, Experience, Inquire Now. It fades in once one moves. The menu
+(A 4:27.6 to 4:28.6, about 1 s): the page dims, a white sheet wipes down,
+three picture tiles (Technology, Experience, AE.1) scale in and the large
+list (AE.1, Technology, Experience, Inquire Now) rises into place, small
+links under it (Company, Careers, Specs, Journal, Press and Media). The
+footer: two large stars, "Go Further", the same list, newsletter, further
+links with FAQ and Contact, social icons, legal. Phone: menu mark, AE.1,
+star, Inquire Now. No language switch.
 
 ## 10. Page changes
 
-White, the black star grows, then opens into the next page: about 1.5
-to 2 s from click to picture.
+The page cuts to warm white; a small black star appears and grows for
+about 0.9 s, then opens as an iris onto the next page, whose picture grows
+from a rounded card to full width. Click to settled page: 1.2 to 1.9 s
+(A 1:57 to 1:59; 4:09.5 to 4:11; 4:19.4 to 4:20.6; phone 0.9 to 2.8 s).
 
 ## 11. Buttons, links, cursor
 
@@ -124,8 +144,9 @@ to 2 s from click to picture.
 | Inquire now | red-orange | not seen to change | pinned |
 | Segmented pill | black on frost | hand | chosen one black |
 | Plus on a card | dark disc | turns red | opens detail |
-| Hotspot dot | pulsing red disc | hand | opens a panel |
+| Hotspot dot | pulsing red disc | red name label | opens a panel |
 | Add upgrade | pale, plus | dark green | |
+| Panel close | black disc, cross | red-orange | closes |
 
 System cursor; a hand over the 360 view.
 
@@ -136,13 +157,18 @@ hotspots (three in camp mode, six in road mode) that open a side panel
 with a picture, a title, a paragraph and the next feature, the scene
 blurred behind; "360 view" with "Drag to explore" and a Close button;
 Camp Mode or Road Mode (the canopy rises or drops, the hotspots move);
-three paints. Interior: a picture with two trim colours. Floor plan:
+three paints. Changing paint or mode dims the toolbar and
+changes the picture in about 1 s (B 8:25 to 8:27, 8:32 to 8:33). Interior: a picture with two trim colours. Floor plan:
 top view with six dots. The builder: paint, interior, three upgrades
 with Add, a service package, a sticky price with "Review", "Copy
 configuration link" and "Get in touch". Film "Watch video" buttons,
 card arrows, FAQ accordion with a side index.
 
 ## 13. Pictures and film
+
+Make it yours, at the foot of Specs, starts as a small upright photo that
+grows to full width as one scrolls while the words appear across it, then
+two cards: "Talk with an expert" and "Inquire now".
 
 Real places and people, camp at night, cooking, the factory floor, a
 whole-team photo, staff portraits in black and white. Renders are
@@ -163,15 +189,16 @@ proof of engineering, build, talk.
 ## 16. How it sells
 
 A from-figure in a bar pinned at the foot of the product page with
-"Inquire now"; the builder ends in "Review"; a contact page with a
+"Inquire now", repeated in the builder; the builder has a service package
+card and ends in "Review"; a contact page with a
 photo, "Schedule Your Call" and a short form (name, email, phone, zip,
 topic, message); specs page with dimension drawings and figure tables;
 FAQ; newsletter (zip, email). Nothing was sent.
 
 ## 17. Phone
 
-Full-screen film hero with the two lines stacked and a price bar with
-"Inquire now" pinned. Cards become swipe rows with arrows and dots;
+Full-screen film hero with the two lines stacked. On the product page a
+price bar with "Inquire now" is pinned. Cards become swipe rows with arrows and dots;
 the stage keeps "360 view", Camp and Road, and the three paint dots;
 the floor plan and "See full specs" stay. Menu opening was not seen on
 the phone. Tablet (tablet walk): home film with the split lines
@@ -186,10 +213,10 @@ desktop and 9.4 MB phone. Frame rate was not measured on the card.
 ## 19. The owner's words
 
 - "Real-time 3D mechanical animation synced to scroll, the roof
-  expanding and solar deploying": found in part. The roof raising and
-  lowering follows the scroll on the technology page and switches with
-  Camp and Road on the product page, from rendered pictures. Solar
-  panels unfolding was not seen.
+  expanding and solar deploying": not found as worded. The canopy moves in
+  looping rendered film on the technology page and switches with Camp and
+  Road on the product page; neither follows the scroll, and nothing is
+  computed live. Solar panels unfolding was not seen.
 
 ## 20. Why it feels expensive
 
