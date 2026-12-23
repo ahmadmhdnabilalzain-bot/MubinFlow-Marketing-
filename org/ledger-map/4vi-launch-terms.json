@@ -1366,5 +1366,14 @@
    "tools/lib/motion-notes.mjs"
   ],
   "why": "a note must fill its fields; the audit of each shot is not built"
+ },
+ {
+  "id": "5av",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/social-genfilm.mjs"
+  ],
+  "why": "one film model serves every shot; the choice per shot is not built"
  }
 ]

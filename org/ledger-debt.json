@@ -1028,5 +1028,19 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5av",
+  "grade": "partial",
+  "unit": "w-film-method",
+  "plan": [
+   "A face close-up goes to Happy Wan, any other shot to Muse Video 2;",
+   "a test fails when a shot leaves this with no written reason."
+  ],
+  "files": [
+   "tools/lib/social-genfilm.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]

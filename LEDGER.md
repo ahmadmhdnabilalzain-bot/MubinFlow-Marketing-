@@ -4953,3 +4953,8 @@ The owner's words are in
   So no film is watched for a summary: a watch covers every shot and
   every aspect, its times are checked against the measured cuts, and one
   film's audit is shown to him before any other is paid for.
+- **5av** (2026-12-23) Owner, shown Muse Video 2 and Happy Wan from the same
+  prompt and told that Happy Wan's face looks more real in the close-up:
+  "exactly. its happy wan". So a close-up of a face is made with Happy
+  Wan; every other shot keeps Muse Video 2 as the default, and a shot
+  leaves this only with a written reason.
