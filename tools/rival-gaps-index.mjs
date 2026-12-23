@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { SERVICES, counts, launchGate, readGaps }
   from './lib/rival-gaps.mjs';
+import { pathToFileURL } from 'node:url';
 
 const OUT = new URL('../docs/plan/rival-gaps.md', import.meta.url).pathname;
 
@@ -23,7 +24,7 @@ export function indexText() {
   return `${lines.join('\n')}\n`;
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const text = indexText();
   if (process.argv.includes('--check')) {
     const have = fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8');

@@ -16,6 +16,7 @@ import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from 'node:url';
 
 export const TOKEN_FILE = path.join(os.homedir(),
   ".config/mubinflow/gateway-token");
@@ -101,7 +102,7 @@ export async function run(argv, env, o = {}) {
   return { mode, sha: null };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   run(process.argv.slice(2), process.env).then((r) =>
     console.log(`gateway secrets ${r.mode.replace(/e?d?$/, "ed")}; `
       + `token kept in ${TOKEN_FILE}`

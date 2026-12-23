@@ -17,6 +17,7 @@ import { applyDirections } from './lib/concept-wire-ctx.mjs';
 import { brandHeader, conceptsOf } from './lib/make-concept.mjs';
 import { councilOf } from './lib/make-concept-council.mjs';
 import { openMakeHost, taskOf } from './lib/make-host.mjs';
+import { pathToFileURL } from 'node:url';
 
 const ART = 'website-concept';
 const AGENT = 'creative-director';
@@ -186,8 +187,7 @@ export function replayText(res) {
   return `${out.join('\n')}\n`;
 }
 
-const self = process.argv[1] && path.resolve(process.argv[1])
-  === path.resolve(new URL(import.meta.url).pathname);
+const self = import.meta.url === pathToFileURL(process.argv[1] ?? '').href;
 if (self) {
   register();
   const args = process.argv.slice(2);
