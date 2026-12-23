@@ -44,3 +44,12 @@ export const MarketingSiteBooking = z.strictObject({
   calendarId: Words.optional(),
 });
 export type MarketingSiteBooking = z.infer<typeof MarketingSiteBooking>;
+
+/** The times a client's bookings hold, in one record, so that taking
+ * one is a single write over the version read. */
+export const MarketingBookingHolds = z.strictObject({
+  client: MarketingClientId,
+  id: z.literal("holds"),
+  holds: z.array(z.strictObject({ id: Id, start: Ms, end: Ms })),
+});
+export type MarketingBookingHolds = z.infer<typeof MarketingBookingHolds>;
