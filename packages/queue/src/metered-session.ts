@@ -27,7 +27,8 @@ import type {
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
-import { batchRun, type BatchHttp } from "./batch-session";
+import { batchRun, type BatchHttp, type BatchKeep }
+  from "./batch-session";
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
   type PriceTable } from "./vendor-data";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
@@ -71,7 +72,10 @@ export type MeteredConfig = {
   maxTokens?: number;
   /** The seam of the batch path (LEDGER 4ma), `fetch` if unset, and
    * how it is looked at: every `everyMs`, at most `looks` times. */
-  batch?: { http?: BatchHttp; everyMs?: number; looks?: number };
+  batch?: { http?: BatchHttp; everyMs?: number; looks?: number;
+    /** Where a sent batch's id is kept; with none, nothing is batched,
+     * for a restart would pay twice. */
+    keep?: BatchKeep };
 };
 
 type Json = Record<string, any>;
@@ -141,14 +145,17 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       price.refused);
     const msgs: Json[] = [{ role: "user", content: [{ type: "text",
       text: r.first }] }];
-    if (r.batch && r.tools.length === 0 && r.native.length === 0) {
-      return batchRun({ http: c.batch?.http ?? fetchBatch,
+    const keep = c.batch?.keep;
+    if (r.batch && keep && r.runKey && r.tools.length === 0
+      && r.native.length === 0) {
+      const got = await batchRun({ keep, http: c.batch?.http ?? fetchBatch,
         headers: { "x-api-key": key, "anthropic-version": API_VERSION,
           "content-type": "application/json" }, sleep,
         everyMs: c.batch?.everyMs ?? 60_000,
         looks: c.batch?.looks ?? 1440 }, r, price,
       body(r, marked(msgs), c.maxTokens
         ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
+      if (got !== "live") return got;
     }
     const usage = zero();
     let cost = 0, turns = 0;
