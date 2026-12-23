@@ -28,3 +28,12 @@ describe("the reason on the ads form", () => {
     expect(out).toContain("budget: whole AED");
   });
 });
+
+describe("every reason the action sends", () => {
+  it("is signed, so the page shows it", async () => {
+    const source = (await import("node:fs")).readFileSync(
+      new URL("../src/app/start/ads/actions.ts", import.meta.url), "utf8");
+    expect(source).toMatch(/q\.why \? \{ sig: signWords\(q\.why\) \}/);
+    expect(source.match(/signWords\(/g)).toHaveLength(1);
+  });
+});

@@ -38,7 +38,9 @@ export async function saveAdsForm(form: FormData) {
   const seat = await requireSeat();
   const order = String(form.get("order") ?? "").trim();
   const back = (q: Record<string, string>, typed = false) => {
-    const u = new URLSearchParams({ ...(order ? { order } : {}), ...q });
+    // a reason is signed: the page shows no other words from its address
+    const u = new URLSearchParams({ ...(order ? { order } : {}), ...q,
+      ...(q.why ? { sig: signWords(q.why) } : {}) });
     if (typed) keepTyped(u, form);
     return redirect(`/start/ads?${u}`);
   };
@@ -61,8 +63,6 @@ export async function saveAdsForm(form: FormData) {
     now: () => string): Store }>(ADS_FORM);
   const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
     order, marketingAdsFormFields(form));
-  if (!r.ok) {
-    return back({ error: r.code, why: r.why, sig: signWords(r.why) }, true);
-  }
+  if (!r.ok) return back({ error: r.code, why: r.why }, true);
   return back({ saved: "1" });
 }
