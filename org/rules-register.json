@@ -29088,6 +29088,55 @@
    "kinds": "all"
   },
   {
+   "id": "L-4zw",
+   "source": {
+    "ledger": "4zw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Ahmad alzain is the founder And mubinflow is a software ",
+    "solution that belongs to quotesdone technologies. You can ",
+    "check the about us page on quotesdone-technologies.ae\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Founder and company facts filed in the profile and read by ",
+    "the site; the search check accepts them on the parent ",
+    "company only."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4zx",
+   "source": {
+    "ledger": "4zx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"And confirm that there wasnt a single step where the ",
+    "agents didnt actually use the pool through out the website ",
+    "building process and design\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A replay of every step our orders recorded: each opens the ",
+    "guides of its own work; our site's words and design are ",
+    "judged again by them."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

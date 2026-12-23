@@ -1043,33 +1043,5 @@
    }
   }
  ],
- "approved": [
-  {
-   "id": "social/mubinflow-social-1/p1",
-   "product": "Insurance Brokers",
-   "service": "social content",
-   "order": "mubinflow-social-1",
-   "say": "Piece 1: one team, one place. Warmer light.",
-   "kind": "approved",
-   "at": "2026-12-23T06:03:00.000Z"
-  },
-  {
-   "id": "social/mubinflow-social-1/p2",
-   "product": "Insurance Brokers",
-   "service": "social content",
-   "order": "mubinflow-social-1",
-   "say": "Piece 2: one team, one place.",
-   "kind": "approved",
-   "at": "2026-12-23T06:05:00.000Z"
-  },
-  {
-   "id": "social/mubinflow-social-1/p3",
-   "product": "Insurance Brokers",
-   "service": "social content",
-   "order": "mubinflow-social-1",
-   "say": "Piece 3: one team, one place.",
-   "kind": "approved",
-   "at": "2026-12-23T06:07:00.000Z"
-  }
- ]
+ "approved": []
 }

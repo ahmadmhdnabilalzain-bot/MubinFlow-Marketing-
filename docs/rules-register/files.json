@@ -27,9 +27,9 @@
    "rules": 13,
    "kinds": "all",
    "words": [
-    "the last message of each session, never a pushed file. ⏎ ",
-    "The owner may move to another account at any moment and ",
-    "must never have"
+    "the new base). Reports are the last message of each ",
+    "session, never a ⏎ The owner may move to another account ",
+    "at any moment and must never have"
    ],
    "check": "review",
    "reasonKey": "guidance",

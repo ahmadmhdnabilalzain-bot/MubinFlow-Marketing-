@@ -2032,3 +2032,11 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   and none of it is reused.
 - 4zv: the 23 rules of the debt list that were due on 22 December are due on 31
   December. No other date moves.
+- 4zw: the site names him as founder of QuotesDone Technologies, the company
+  behind MubinFlow; MubinFlow is its product and never shown as a company of its
+  own. The founding date is the licence's issue date, June 2026, and belongs to
+  the company only.
+- 4zx: every step of a website order opens the guides of its own work, proven by
+  a replay of the recorded steps; our own site's words and design are judged
+  again by those guides, what fails is made again, and only then is he told that
+  the site is ready.
