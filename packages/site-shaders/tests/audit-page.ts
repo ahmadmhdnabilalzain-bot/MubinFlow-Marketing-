@@ -22,7 +22,13 @@ export function fakePage(o: { compiles?: boolean } = {}) {
       if (k === "canvas") return canvas;
       return () => ({});
     } });
-  const canvas = { width: 0, height: 0, style: {},
+  const on = new Map<string, Fn>();
+  let sizes = 0, w = 0, h = 0;
+  const canvas = { style: {},
+    get width() { return w; }, set width(v: number) { w = v; sizes++; },
+    get height() { return h; }, set height(v: number) { h = v; sizes++; },
+    addEventListener: (t: string, f: Fn) => { on.set(t, f); },
+    removeEventListener: (t: string) => { on.delete(t); },
     getContext: () => gl, setAttribute: () => {},
     remove: () => { canvases.length = 0; } };
   const box = { clientWidth: 100, clientHeight: 100,
@@ -61,5 +67,9 @@ export function fakePage(o: { compiles?: boolean } = {}) {
     },
     reduceMotion: () => { media.matches = true; motion(); },
     scrollBackIntoView: () => seen([{ isIntersecting: true }]),
+    scrollAway: () => seen([{ isIntersecting: false }]),
+    loseContext: () => on.get("webglcontextlost")?.(
+      { preventDefault: () => {} }),
+    sizes: () => sizes,
     showTab: () => visible() };
 }

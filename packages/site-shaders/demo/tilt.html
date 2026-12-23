@@ -263,6 +263,8 @@ var w=Math.max(1,Math.round(el.clientWidth*d)),
 h=Math.max(1,Math.round(el.clientHeight*d));
 if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
+cv.addEventListener("webglcontextlost",function(e){
+if(dead)return;e.preventDefault();stop();still("context-lost");});
 function go(){if(!dead&&!raf&&seen&&!document.hidden)
 raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
