@@ -26,6 +26,8 @@ export type FakeZernio = { http: Http;
   /** What was PUT to the upload address: type, size, and any auth. */
   uploads: Map<string, { type: string; bytes: number;
     auth: string | undefined }>;
+  /** A day on: Zernio no longer knows the posts' idempotency keys. */
+  expireKeys: () => void;
   /** The next calls to `path` answer with these statuses. */
   failNext: (path: string, statuses: number[]) => void };
 
@@ -86,6 +88,12 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
         characters: null, tiktokDirectPost: d.platform === "tiktok"
           ? { canPublish: true, alreadyPostedToday: false, reason: "" }
           : null })) } };
+    if (path === "/posts" && r.method === "GET") {
+      const own = u.searchParams.get("externalId");
+      return { status: 200, body: { data: [...posts.values()].filter((p) =>
+        (p as { externalId?: string }).externalId === own),
+      pagination: { hasMore: false, nextCursor: null } } };
+    }
     if (path === "/posts") {
       const key = r.headers["idempotency-key"] ?? "";
       const id = `post-${posts.size + 1}`;
@@ -98,7 +106,8 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
           "unknown_field", message: bad.join(), retryable: false } } };
       }
       if (posts.has(key)) return { status: 200, body: posts.get(key) };
-      posts.set(key, { id, status: "scheduled" });
+      posts.set(key, { id, status: "scheduled",
+        externalId: body?.externalId ?? null });
       return { status: 201, body: posts.get(key) };
     }
     if (path === "/metrics/accounts") {
@@ -182,7 +191,13 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
         ?? [] } };
     return { status: 404, body: null };
   };
-  return { http, calls, posts, campaigns, totals, uploads, insights,
+  const expireKeys = () => {
+    for (const [k, v] of [...posts]) {
+      posts.delete(k);
+      posts.set(`gone:${posts.size}:${k}`, v);
+    }
+  };
+  return { http, calls, expireKeys, posts, campaigns, totals, uploads, insights,
     bestTime, currency, accountRows, adAccountList,
     failNext: (p, s) => { fails.set(p, s); } };
 }

@@ -35,6 +35,32 @@ export async function syncPosts(r: Run): Promise<void> {
   }
 }
 
+/** Kept before a send: from then on the post may be at Zernio. */
+const SENDING = "schedule-post-sending";
+
+/** One post under our id. A resend looks it up first (the answer may
+ * have been lost, however long ago); else it is sent. Its id, or why it
+ * was refused. */
+async function sendOnce(e: JobEnv, p: SchedulePorts, post: Parameters<
+  SchedulePorts["zernio"]["post"]>[0] & { externalId: string },
+  at: string): Promise<string | { refused: string } | undefined> {
+  const mark = (open: boolean) => e.records.put(SENDING, post.externalId,
+    { open, at });
+  if ((await e.records.get<{ open: boolean }>(SENDING,
+    post.externalId))?.open) {
+    const had = await p.zernio.findPost(post.externalId).catch(() => {
+      throw new Error("busy: the posts cannot be read");
+    });
+    if (had) return had.id;
+  } else await mark(true);
+  const got = await p.zernio.post(post);
+  if (got.outcome === "retry") throw new Error("busy: try again");
+  // a plain refusal made no post
+  if (got.outcome === "refused") await mark(false);
+  if (got.outcome !== "posted") return { refused: got.outcome };
+  return (got.body as { id?: string } | null)?.id;
+}
+
 /** What a queue worker does with one post unit: the gate again, now,
  * on the order as it stands; then one send to the client's own account.
  * It writes only the post's own record. A busy answer is thrown, so the
@@ -91,11 +117,13 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     if ("refused" in t) return refuse([t.refused]);
     settings = t.settings;
   }
-  const got = await p.zernio.post({ ...base, ...(settings ? {
-    tiktokSettings: settings } : {}) });
-  if (got.outcome === "retry") throw new Error("busy: try again");
-  if (got.outcome !== "posted") return refuse([`zernio-${got.outcome}`]);
-  const id = (got.body as { id?: string } | null)?.id;
+  const sent = await sendOnce(e, p, { ...base,
+    ...(settings ? { tiktokSettings: settings } : {}),
+    externalId: `${client}:${order}:${body.piece}:${body.accountId}` }, at);
+  if (typeof sent !== "string" && sent !== undefined) {
+    return refuse([`zernio-${sent.refused}`]);
+  }
+  const id = sent;
   await put({ state: "posted", at, uploads: m.uploads,
     ...(id ? { postId: id } : {}) });
   if (id) await p.posted?.({ client, order, piece: body.piece,

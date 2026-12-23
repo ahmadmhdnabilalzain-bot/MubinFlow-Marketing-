@@ -1,7 +1,8 @@
 // Every post passes two checks before it is sent: the release judgement
 // an agent's `release_request` passes, and the flagger. The client's own
 // approval of this exact piece answers what asks the client; what asks
-// anyone else holds the post. The team is told of every hold.
+// anyone else holds the post: the send ends as refused, which the host
+// files for the team (`onStopped`).
 import { createHash } from "node:crypto";
 import {
   marketingCarriesArabic, marketingDecideAction, marketingLevel,
@@ -108,14 +109,5 @@ export async function postHolds(e: JobEnv, x: PostToRelease):
     ...(!d.ok && !answered(d) ? [`release-${d.code}`] : []),
     ...(await flagsOf(e, x)).filter((f) => !cleared(f, x.how))
       .map((f) => `flagged-${f.id}`)];
-  if (why.length) await tellTeam(e, x, why);
   return why;
-}
-
-async function tellTeam(e: JobEnv, x: PostToRelease, why: string[]) {
-  const id = idOf(x);
-  const told = await e.host.ports.notify.put(x.client, {
-    to: { kind: "operator" }, kind: "operator-advice", refersTo: [id],
-    idempotencyKey: `post-held-${id}-${why.join("-")}`.slice(0, 200) });
-  if (!told.ok) unread("the team's notices");
 }

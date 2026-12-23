@@ -83,6 +83,8 @@ export type PostIn = { content: string; idempotencyKey: string;
   tiktokSettings?: Record<string, unknown>; dryRun?: boolean;
   scheduledFor?: string; publishNow?: boolean; isDraft?: boolean;
   queuedFromProfile?: string;
+  /** Our own id of the post, by which it is looked up before a resend. */
+  externalId?: string;
   /** When the client's approval of this post was given. Kept here: it
    * is never sent to Zernio. */
   approval?: { at: string } };
@@ -161,6 +163,11 @@ export function postRequest(key: string, i: PostIn): Req {
     "content-type": "application/json", "idempotency-key": idempotencyKey },
   body: JSON.stringify(body) };
 }
+
+/** The posts that carry our own id (`GET /posts?externalId=`, v2). */
+export const findPostRequest = (key: string, externalId: string): Req =>
+  ({ method: "GET", headers: auth(key), url: `${ZERNIO_API}/posts`
+    + `?externalId=${encodeURIComponent(externalId)}` });
 
 /** 201 and 200 (a replay of the same key) are done; 207 means some
  * target failed and is never success; the rest follow `retryable`. */

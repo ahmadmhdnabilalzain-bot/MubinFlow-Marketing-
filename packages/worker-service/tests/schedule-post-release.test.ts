@@ -1,8 +1,9 @@
 // Every post passes the release judgement and the flagger before it is
-// sent. A refusal holds it, tells the team, and nothing goes out.
+// sent. A refusal holds it, ends the send as refused, and nothing goes out.
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { POSTS, type PostResult } from "../src/schedule-core";
+import { postHandler } from "../src/schedule-post-handler";
 import { piece, rig, type Rig } from "./schedule-kit";
 
 const C = "demo-bakery", AT = "2026-12-21T06:10:00.000Z";
@@ -23,9 +24,6 @@ const sends = (r: Rig) => r.fake.calls.filter((c) => c.method === "POST"
   && /\/posts$/.test(new URL(c.url).pathname)).length;
 const result = (r: Rig) =>
   r.records.get<PostResult>(POSTS, `${C}/o1/s1`);
-const team = (r: Rig) => (r.notified as { to?: { kind: string } }[])
-  .filter((n) => n.to?.kind === "operator");
-
 async function regulatedProfile(r: Rig) {
   const g = await r.market.ports.store.get(C, "profile", C);
   if (!g.ok) throw new Error("no profile");
@@ -56,7 +54,6 @@ async function held(r: Rig, reason: RegExp) {
   await expect(r.drain(AT)).rejects.toThrow(/post refused/);
   expect(sends(r)).toBe(0);
   expect((await result(r))?.reasons?.join()).toMatch(reason);
-  expect(team(r).length).toBeGreaterThan(0);
 }
 
 describe("the post step's release checks", () => {
@@ -64,7 +61,6 @@ describe("the post step's release checks", () => {
     const r = await queued();
     expect(await r.drain(AT)).toEqual(["posted"]);
     expect(sends(r)).toBe(1);
-    expect(team(r)).toEqual([]);
   });
   it("holds a flagged post the client only let pass in silence",
     async () => {
@@ -86,6 +82,14 @@ describe("the post step's release checks", () => {
     const r = await queued();
     await pause(r);
     await held(r, /client-paused/);
+  });
+  it("ends a held post for good, so the host tells the team", async () => {
+    const r = await queued();
+    await restrict(r);
+    const out = await postHandler(r.e, r.ports, () => AT).run({ client: C,
+      payload: r.queue[0]!.payload, attempts: 1 } as never, {} as never);
+    expect(out).toMatchObject({ ok: false, retryable: false,
+      cause: "post refused: release-platform-hold" });
   });
   it("tries again, and sends nothing, when the facts cannot be read",
     async () => {
