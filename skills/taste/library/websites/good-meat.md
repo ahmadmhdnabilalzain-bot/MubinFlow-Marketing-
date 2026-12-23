@@ -32,62 +32,74 @@ scroll at once.
 
 ## 3. Shot list
 
-First screen, nobody touching: 0 to 7 s desktop, 136 to 172 s after
+First screen, nobody touching: 0 to 7 s desktop, 137 to 171 s after
 scrolling back (35 s), 0 to 16 s phone. Nothing moved in any of them.
 
 Home, desktop, by scroll:
 
 1. Hero: flat orange left half (950 px), shopper at a chiller right half.
-2. 8 to 19 s: lab steel wipes up from below; "Meat without slaughter."
-3. 19.6 to 20.8 s: smoky forest wipes up. "Meat without" holds its place
-   and only the last word changes, to "harm.", at the wiping edge.
-4. 30 to 31.3 s: cooked chicken close-up; "limits."
-5. 32 to 42 s: chefs at work; a small caption names the restaurant.
-6. 42 to 43 s: "GOOD Meat in the U.S."
-7. 43 to 55 s: "It is delicious." stays while film clips cut behind it
-   (torch, hands, tray, a man eating, grill; a loop of about 8 s).
-8. 55 to 58 s: cream page, "Changing the way we eat meat.", four story
-   pictures in two uneven rows, "See all stories".
-9. 58 to 63 s: black form and footer columns.
-10. 69 to 71 s: the black panel lifts off a white end screen, "The future
-    of meat is here.", which was already in place under it.
+2. 8 to 19 s: lab steel wipes up from below; "Meat without slaughter." Its
+   arrow redraws itself about every 1.6 s with nobody pointing.
+3. 19.5 to 20.7 s: smoky forest wipes up. "Meat without" holds its place and
+   only the last word changes, to "harm.", at the wiping edge; the small
+   line top left swaps with the picture.
+4. 24 to 31 s: cooked chicken close-up; "limits."
+5. 32 to 42 s: chefs at work with smoke (a film); a small caption names the
+   restaurant; "GOOD Meat in the U.S." rides the next edge.
+6. 43 to 55 s: "It is delicious." stays while film clips cut behind it
+   (torch with sparks, gloved hand, flaming skewers, a tray, a man eating),
+   a loop of about 8 s.
+7. 55 to 58 s: cream page, "Changing the way we eat meat.", four story
+   cards with their names (wide + narrow, narrow + wide), "See all stories".
+8. 58 to 63 s: black mailing form (email, consent box, Subscribe), footer
+   columns and socials, a white legal strip.
+9. 69 to 71 s: the black panel lifts off a white end screen, "The future of
+   meat is here.", which was already in place under it.
 
 Process page:
 
 1. Lab photograph, "How we make meat" lower right. Still for 9 s.
 2. 197 to 201 s: black text block scrolls up, then black stage with a hen.
-3. 201 to 230 s: the hen is a film loop of about 9 s (close head, then the
-   whole bird). Thin rings animate on the same beat: one circle of small
-   cells, cells drifting apart as double rings, one ring, then a grid of
-   rings filling the screen.
-4. Step titles "Sourcing", "Selecting", "Cell bank" fade over each other on
-   the left as the page scrolls.
+3. From 201 s the hen is a film loop (sharp head, then the whole bird,
+   soft). Hairline rings draw over it on one cycle of about 9.1 s: a small
+   circle of seven cells, the cells fly apart as double rings, one ring, a
+   grid of huge rings filling the screen, then the small circle again.
+4. Step titles "Sourcing", "Selecting", "Cell bank", each with three lines of
+   text, fade in and out over about 1.5 s each, on the left, on scroll.
 
 Purpose page:
 
 1. Aerial forest, "Why we make meat". Still for 9 s.
 2. 241 to 244 s: a woman's dusk silhouette rises over the forest.
 3. 244 to 256 s: a press quote on black (Vox.com).
-4. 247 s on: a crescent-lit planet rises. It gets the label "Health", its
-   outline goes soft like a drop, splits into three circles "Planet",
-   "Human", "Animal", rings ripple outward, then all close into the planet.
-   The loop is about 8 s. Lines under it: "We only have this planet.", "Any
-   choice we make...", "It's time we nurture both."
+4. 247 s on: a crescent-lit planet rises. A loop of about 7.8 s: it is
+   outlined, gets the label "Health", the outline goes soft like a drop,
+   splits into three circles "Planet", "Human", "Animal", rings ripple
+   outward, then all close into the planet. Lines under it, one at a time:
+   "We only have this planet.", "Any choice we make...", "It's time we
+   nurture both."
 
 Other pages, from the return visit:
 
-- Eat, United States: a full photograph of skewers over smoke, "Tastes like
-  chicken.", the restaurant story, film clips, "This is GOOD Meat.", a
-  nutrition block, "How we make it", questions, stories, mailing form.
-- Eat, Singapore: the retail pack photographed with groceries, "Bring GOOD
-  Meat home with you", the butcher's story, shop photographs.
-- FAQ: a black page with large category names. Choosing one dims the others
-  (about 0.1 s) and a cream panel slides in from the right with questions,
-  each with a down arrow, and a cross to close.
-- Stories: a family table full screen. About us and Careers: one food
-  photograph, then text. Newsroom: skewers, announcements, news, awards,
-  media. Contact: a long form (nothing filled), email and office.
-- Not-found: black page, "Error 404...", one link back home.
+- Eat, United States: a film of skewers over smoke, "Tastes like chicken.",
+  the restaurant story with a shop photograph, film clips, "This is GOOD
+  Meat.", a nutrition block on black (calories, protein, fat, carbohydrate,
+  cholesterol), "How we make it.", three numbered questions, story cards, a
+  mailing form ("Keep me updated.").
+- Eat, Singapore: the retail pack with groceries, "Bring GOOD Meat home with
+  you", "Only at Huber's Butchery." (it says the product holds 3% cultivated
+  meat), shop photographs, an orange sign-up band, "The Huber brothers."
+- FAQ: black page with large category names (All FAQ, Our process, Nutrition
+  information, Sustainability, Pricing). Choosing one dims the others (about
+  0.1 s) and a cream panel slides in from the right with questions, each with
+  a down arrow, scrolling on its own, and a cross to close.
+- Stories: a family table full screen, then two columns of text. About us: a
+  food photograph, then text, a Careers block with a photograph carousel
+  (two arrows). Careers: a plate on dark stone. Newsroom: skewers, then
+  Announcements, In the News, Awards, Media tiles, question teasers.
+  Contact: a form (reason, email, first and last name, who you are, message,
+  two consent boxes, submit; nothing filled), email and office.
+- Not-found: black page, "Page not found...", "Error 404...", one link home.
 
 ## 4. Models and scenes
 
@@ -121,13 +133,16 @@ narrow + wide).
 
 ## 9. Menu and moving about
 
-Open (172.6 to 173.6 s, about 1.0 s): a black panel creeps in from the left
-edge for half a second, then crosses the screen in 0.3 s. Eat, Learn,
-Stories, About arrive with a short slide, a down arrow on the right of each.
-Learn opens in place: Purpose, Process, FAQ fade in one after another, the
-words below slide down, the arrow turns from down to up (about 0.3 s).
+Open (desktop, 172.6 to 173.7 s, about 1.1 s): a black strip creeps in from
+the left for 0.6 s, then the panel crosses the screen in 0.4 s; Eat, Learn,
+Stories, About arrive with a short slide, a down arrow at the right of each.
+Learn opens in place on hover: Purpose, Process, FAQ fade in one after
+another, the words below slide down, the arrow turns from down to up (about
+0.3 s).
 
-The menu icon pressed again closes it without choosing, and so does Escape.
+The icon pressed again closes it without choosing, and so does Escape. A
+word fades from orange back to white in about 0.15 s when the pointer
+leaves. Phone: a cream page with the four words, arrows and a cross.
 
 ## 10. Page changes
 
@@ -138,29 +153,30 @@ Animated, twice on desktop and twice on phone:
    1.2 s.
 3. The new page wipes in from the right edge in 0.75 s, fast then slowing.
 
-About 2.4 s from the press to a full new page. On phone, the home headline
-then fades in word by word (0.3 s).
+About 2.4 s from the press to a full new page. On phone the home headline
+then comes in word by word (0.35 s).
 
 ## 11. Buttons, links, cursor
 
 | Item | Rest | Pointer or press | Time |
 |---|---|---|---|
 | Menu word | white | turns orange; old one fades back | 0.1 s |
-| Menu arrow | white | falls out below, returns from above | 0.4 s |
+| Menu arrow | white | falls out below, returns from above | 0.45 s |
 | Arrow repeat | | loops while the pointer stays | each 1.7 s |
 | Learn | closed | sub-links fade in, arrow flips | 0.3 s |
-| Claim arrow | drawn | redraws itself with nobody pointing | 0.3 s |
+| Claim arrow | drawn | redraws itself with nobody pointing | 1.6 s |
+| Video (Eat) | film | a large orange play disc follows the pointer | |
 | Text link | with arrow | hover not filmed | |
-| Footer links, Subscribe | small | hover not filmed | |
+| Footer, Subscribe | small | hover not filmed | |
 
 The pointer is the system one. A round orange bulge showed for 0.15 s on the
-hero split edge (171.7 s); what made it could not be told.
-
-On the Eat pages a large round orange play button follows the pointer.
+hero split edge (171.7 s) as the pointer crossed it.
 
 ## 12. Play
 
-Scroll and menu only. Nothing to drag or try was seen.
+Scroll and menu. On the Eat pages a play disc on the film (not pressed). On
+About a photograph carousel with arrows (not pressed). Nothing to drag was
+tried.
 
 ## 13. Pictures and film
 
@@ -182,9 +198,11 @@ here." Claims of three to six words, one plain sentence under each.
 
 ## 16. How it sells
 
-The first screen names a shop where the product can be bought, with an arrow.
-Later: a restaurant, "in the U.S.", a mailing form ("Saving the planet starts
-at the table...") and legal line. One step to the retail link. No price.
+The first screen names a shop where the product can be bought, with an
+arrow. Later: a restaurant, "in the U.S.", a mailing form ("Saving the
+planet starts at the table...") and a legal line. The Singapore page carries
+its own orange sign-up band. One step to the retail link. No price on the
+pages seen.
 
 ## 17. Phone
 
