@@ -6,6 +6,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { JobPorts } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { profileRecords } from "./client-profile";
 import { pgRecords } from "./kv";
 import { briefOfBook } from "./social-ports";
 
@@ -23,6 +24,7 @@ Promise<JobPorts["comments"]> {
     commentPorts(o: object): { comments: JobPorts["comments"] } };
   const { claudeAsk } = await at("claude-ask.mjs") as { claudeAsk: object };
   return w.commentPorts({ records: pgRecords(h.db, h.time.iso),
+    profile: profileRecords(h),
     ask: claudeAsk, briefOf: briefOfBook(h), base: jobsRoot, jobsRoot,
     jobOf: (order: string) => `INT-comments-${order.toLowerCase()
       .replace(/[^a-z0-9]+/g, "-") || "site"}` }).comments;

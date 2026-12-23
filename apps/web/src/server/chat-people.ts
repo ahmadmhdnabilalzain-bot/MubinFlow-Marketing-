@@ -10,6 +10,10 @@ import {
   runnerIntakeReviewer,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
+import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
+import { SHEET_MODEL, type SheetAsk }
+  from "../../../../tools/lib/document-sheet.mjs";
+import { withUsage } from "../../../../tools/lib/usage.mjs";
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["client-message", "client-question"];
@@ -36,6 +40,20 @@ export function runnerChatPeople(model: string,
     reviewer: runnerIntakeReviewer(cfg, stats),
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
 }
+
+// the knowledge pool of the service the document came in through
+const POOLS: [RegExp, string][] = [[/^logo/, "logo-and-identity"],
+  [/social/, "social-content"], [/^search/, "seo-geo"],
+  [/^paid/, "social-campaigns"]];
+
+/** The two seats of a document's fact sheet (4zq). */
+export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
+  service: from }) => {
+  const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
+    ?? "website";
+  return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
+    model: SHEET_MODEL, system, task }));
+};
 
 /** The account manager as the adjustment chat's agent. */
 export function runnerAdjustAgentOf(model: string,

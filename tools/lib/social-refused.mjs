@@ -1,37 +1,30 @@
-// What the client questioned stays out for good (LEDGER 4zd): a thing
-// they asked about is read from every comment of the order, and a later
-// piece may not list it or ask a photographer for it.
+// What the client refused stays out for good (LEDGER 4zd): a thing is
+// refused only when the client refuses that thing, as the reader of their
+// comment says in a fixed shape; never a word picked out of their
+// sentence, and never their own product, trade or offer.
+import { wordsOfPiece } from './social-positioning.mjs';
 
-// a client who doubts a thing: "what's the point of the keys?", "why the
-// lamp?", "remove the cup". Asking for a thing to be bigger is no doubt.
-export const DOUBT = new RegExp(`\\b(${['why', 'point of', 'relevant',
-  'relevance', 'remove', 'take out', 'get rid', 'without',
-  "don'?t (like|want|need)", 'do not (like|want|need)', 'no more',
-  'unrelated', 'not relate', "(doesn'?t|don'?t|make no) (make )?sense"]
-  .join('|')})\\b`, 'i');
+const singular = (x) => x.replace(/(?<=.{3})s$/, '');
+const wordsOf = (t) => (String(t ?? '').toLowerCase()
+  .match(/\p{L}+/gu) ?? []).map(singular);
 
-// words of a doubting sentence that name no thing in a photograph
-const PLAIN = new Set(('a all am an and any are at be been but by can could '
-  + 'did do does doesn don for from get had has have he her here him his '
-  + 'how i in is it its just like make me more my need no not of on one or '
-  + 'our out point relate relevance relevant remove rid she should so some '
-  + 'take than that the their them there these they thing this those to too '
-  + 'unrelated us very want was we were what whats when where which who why '
-  + 'will with without would you your sense picture photo image slide cover '
-  + 'post piece caption text word headline line title colour color font '
-  + 'background design idea').split(' '));
+/** Every word that says what this client is and sells. */
+export function ownWords(brief = {}) {
+  const facts = (brief.clientFacts ?? []).filter((f) => ['business',
+    'product', 'difference'].includes(f.about)).map((f) => f.say);
+  return new Set(wordsOf([brief.business, brief.sector, brief.offer,
+    ...brief.productNames ?? [], ...facts,
+    ...(brief.facts?.offers ?? []).map((f) => f.say),
+    ...[brief.positioning?.difference ?? []].flat().map((x) => x.say)]
+    .join(' ')));
+}
 
-const singular = (x) => x.replace(/s$/, '');
-const wordsOf = (t) => String(t ?? '').toLowerCase().match(/[a-z]+/g) ?? [];
-
-/** The things the client has doubted, in every comment so far. */
-export function doubtedWords(said = []) {
-  const doubted = [said].flat().flatMap((t) => String(t ?? '')
-    .split(/[.!?;\n]|\bbut\b/i).filter((s) => DOUBT.test(s)));
-  return [...new Set(doubted.flatMap(wordsOf)
-    .filter((w) => w.length > 2 && !PLAIN.has(w)
-      && !PLAIN.has(singular(w)))
-    .map(singular))];
+/** The refused things that are not the client's own: the thing named last
+ * ("reception bell" is a bell) may not be what the client sells. */
+export function notOwn(things, brief) {
+  const own = ownWords(brief);
+  return [...new Set(things.map((t) => wordsOf(t).join(' '))
+    .filter((t) => t && !own.has(t.split(' ').at(-1))))];
 }
 
 // moments of a kind: once an idea built on one is refused, no other is
@@ -49,15 +42,18 @@ function momentFaults(w, passed) {
     + `"${opening.match(re)[0]}"`);
 }
 
-/** A doubted thing listed again or asked of the photographer, and a kind
+/** A refused thing listed again or asked of the photographer, and a kind
  * of moment the client refused. */
-export function refusedFaults(said, w, passed = []) {
+export function refusedFaults(things, w, passed = []) {
   const places = { things: (w.campaign?.things ?? []).map((x) => x?.thing)
     .join(' '), picture: [w.picture, ...(w.design?.slides ?? [])
-    .map((s) => s.picture)].join(' ') };
-  const things = doubtedWords(said).flatMap((thing) => Object.entries(places)
-    .filter(([, t]) => wordsOf(t).map(singular).includes(thing))
-    .map(([where]) => `the client questioned the ${thing}: it may not be `
-      + `in \`${where}\` again, in any form`)).slice(0, 6);
-  return [...things, ...momentFaults(w, passed)];
+    .map((s) => s.picture)].join(' '),
+  words: wordsOfPiece(w).join(' . ') };
+  const found = [things ?? []].flat().filter(Boolean)
+    .flatMap((thing) => Object.entries(places)
+      .filter(([, t]) => ` ${wordsOf(t).join(' ')} `.includes(
+        ` ${wordsOf(thing).join(' ')} `))
+      .map(([where]) => `the client refused the ${thing}: it may not be `
+        + `in \`${where}\` again, in any form`)).slice(0, 6);
+  return [...found, ...momentFaults(w, passed)];
 }

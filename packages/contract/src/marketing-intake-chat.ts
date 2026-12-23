@@ -16,6 +16,9 @@ import { Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
 import { boundedData } from "./marketing-product-ids";
 import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
+import {
+  MarketingPositioning, MarketingPositioningResearch,
+} from "./marketing-positioning";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
@@ -117,7 +120,9 @@ export const MarketingIntakeChatState = z.strictObject({
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */
   prefilled: z.record(marketingData(40), z.enum(["sign-up",
-    "site-study"])).optional(),
+    "site-study", "profile"])).optional(),
+  /** The product of the client this order is for (4yy, 4zq). */
+  product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).default([]),
   /** The style direction the client picked when it named no sites. */
@@ -143,6 +148,13 @@ export const MarketingIntakeChatState = z.strictObject({
    * for brand `none`, beside the survey finding none (LEDGER 4lx). */
   noLogoConfirmedAt: Timestamp.optional(),
   study: MarketingWebsiteStudy.nullable(),
+  /** What the research read of the buyer and the market (4ze). */
+  research: MarketingPositioningResearch.optional(),
+  /** Who buys and why the client is stronger, as it will be written
+   * from; each line with its client answer or source. */
+  positioning: MarketingPositioning.optional(),
+  /** Questions already followed up once after a vague answer. */
+  followedUp: z.array(marketingData(40)).max(10).optional(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
   /** The current brief has the reviewer's yes: the client may confirm. */
@@ -195,6 +207,7 @@ export const MarketingSignedIntake = z.strictObject({
     confirmedAt: Timestamp }),
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
+  positioning: MarketingPositioning.optional(),
   brandSource: MarketingBrandSource.optional(),
   /** The client's business sector, asked first (LEDGER 4ph, 4pi): the
    * client's words, the sector id they resolve to, and whether the flow

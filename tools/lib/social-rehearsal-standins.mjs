@@ -34,7 +34,7 @@ const written = (form, day, n) => ({
   ...BY_FORM.find(([re]) => re.test(form))[1], platform: 'instagram', day,
   picture: `A quiet desk in morning light, view ${n}`,
   hashtags: ['#UAE', '#Dubai'],
-  caption: { en: `Piece ${n}: one team, one place.`,
+  caption: { en: `Piece ${`ABCDEFGH`[n - 1] ?? n}: one team, one place.`,
     ar: `القطعة ${n}: فريق واحد في مكان واحد.` } });
 
 const voiceOf = (t) => /^Voice: (.*)$/m.exec(t)?.[1];

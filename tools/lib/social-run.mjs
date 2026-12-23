@@ -3,7 +3,7 @@
 // door. The rehearsal gives stand-ins; the real run gives nothing.
 import './ts-load.mjs';
 import path from 'node:path';
-import { OWN } from './social-own-order.mjs';
+import { OWN, ownProfile } from './social-own-order.mjs';
 import { socialOrderWiring } from './social-order-wiring.mjs';
 
 const WS = '../../packages/worker-service/src/';
@@ -19,7 +19,9 @@ export async function openRun({ records, folder, say, wiring = {},
   const { SERVICE_DEFAULTS } = await import(`${WS}settings.ts`);
   process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
   const wired = await socialOrderWiring({ records, base: folder,
-    jobsRoot: path.join(folder, 'jobs'), ...wiring });
+    // the agency's one profile, never a second book of its facts (4zq)
+    profile: ownProfile(records), jobsRoot: path.join(folder, 'jobs'),
+    ...wiring });
   const make = wired.ports.makeNext;
   wired.ports.makeNext = async (...a) => {
     const made = await make(...a);

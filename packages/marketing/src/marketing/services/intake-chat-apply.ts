@@ -18,6 +18,9 @@ import {
 } from "./intake-chat-fields";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
+  marketingPositioningTaken, marketingPositioningUnshown,
+} from "./intake-chat-positioning";
+import {
   marketingScopeAssets, marketingScopeBenchmarks, marketingScopeDirection,
   marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
@@ -40,6 +43,9 @@ export type MarketingIntakeAgentTurn = {
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
   floor?: { field: string; value: string }[] | undefined;
+  /** What the client just said of their business, or what they will not
+   * have, that no field holds: kept in their profile (4zq). */
+  remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
   benchmarks?: { url?: string | undefined; handle?: string | undefined;
@@ -61,6 +67,9 @@ export type MarketingIntakeAgentTurn = {
   /** The client said it has no logo (needed for brand none on an
    * upgrade). */
   noLogo?: boolean | undefined;
+  /** Who buys and why the client is stronger (LEDGER 4zd): each line
+   * sourced `client:<field>` or a research finding's source. */
+  positioning?: unknown;
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
@@ -207,11 +216,15 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const early = siteFirst(st, f.floor, t);
   const sec = sectorOf(st, t);
   const s = scopeOf(st, t, spoke(st));
+  const pos = marketingPositioningTaken({ ...st, floor: f.floor },
+    t.positioning);
+  const written = pos.value ?? st.positioning;
   const problems = [...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
   ...f.problems,
   ...b.problems, ...bs.problems, ...sec.problems, ...early,
-  ...s.problems,
+  ...s.problems, ...pos.problems,
+  ...(t.ready === true ? unshown(t.say, written) : []),
   ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)
     ? [`ready: set \`deliverables\` and read the exact list back to the `
       + "client in `say`, line by line, in the same words (not shown: "
@@ -238,12 +251,27 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(t.noLogo === true && spoke(st) ? { noLogoConfirmedAt: at }
       : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }
         : {}),
-    briefVersion: st.briefVersion + (b.changed || s.changed ? 1 : 0),
+    ...(written ? { positioning: written } : {}),
+    briefVersion: st.briefVersion + (b.changed || s.changed
+      || changedPositioning(st, pos.value) ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   const kept = withSettle(next);
   return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
 }
+
+/** The client approves what it reads: the difference is read back. */
+function unshown(say: string,
+  p: MarketingIntakeChatState["positioning"]): string[] {
+  const left = marketingPositioningUnshown(say, p);
+  return left.length === 0 ? [] : ["ready: show the client in `say`, "
+    + "in the same words, each line of why it is the stronger choice "
+    + `(not shown: ${left.join(" | ").slice(0, 200)})`];
+}
+
+const changedPositioning = (st: MarketingIntakeChatState,
+  p: MarketingIntakeChatState["positioning"]) => p !== undefined
+  && JSON.stringify(p) !== JSON.stringify(st.positioning);
 
 const SETTLE = new RegExp("still\\s+(to\\s+)?(settle|open|confirm)|to\\s+"
   + "settle|open\\s+(points|questions|items)|outstanding|unanswered|not"

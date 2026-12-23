@@ -8,7 +8,10 @@
 // the senior seat, the repair, the revision and the zip are the seams
 // the runner's wiring brings; with none, they say "not connected" and
 // the order waits. Nothing here posts: the content package never posts.
-import { marketingChatKey } from "@payroll/contract";
+import {
+  marketingChatKey, marketingPositioningForSeats,
+  type MarketingPositioning,
+} from "@payroll/contract";
 import { storeBriefConfirmed } from "@payroll/marketing-signup";
 import {
   FIRST_DAY, recordsPorts, SPLIT, type ServiceRecords,
@@ -17,6 +20,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
+import { profiled, profileRecords } from "./client-profile";
 import {
   mixForForm, piecesForPackage, readSocialForm, socialFormRecords,
   type SocialForm,
@@ -61,7 +65,8 @@ export function piecesOf(o: { lines: { kind: string; quantity: number }[];
 const regulatedIn = (p: { regulated?: { verdict?: string } } | undefined) =>
   p?.regulated?.verdict !== "not-regulated";
 
-type BriefBody = FactsBody & { sectorWords?: string; snapshot?: {
+type BriefBody = FactsBody & { positioning?: MarketingPositioning;
+  sectorWords?: string; snapshot?: {
   tradeName?: string;
   serviceLines?: string[] }; businessGoal?: { quote?: string };
   brandAndAssets?: { toneOfVoiceObserved?: string;
@@ -82,7 +87,9 @@ export function briefOfBody(b: BriefBody, client: string) {
     tone: plain(b.brandAndAssets?.toneOfVoiceObserved ?? ""),
     ...(mustNotSay.length ? { mustNotSay } : {}),
     ...(claimRules.length ? { claimRules } : {}),
-    ...(Object.keys(facts).length ? { facts } : {}) };
+    ...(Object.keys(facts).length ? { facts } : {}),
+    ...(b.positioning
+      ? { positioning: marketingPositioningForSeats(b.positioning) } : {}) };
 }
 
 /** The brief the writer and the seats are given, read from the order's
@@ -102,8 +109,9 @@ export function briefOfBook(h: ProdHost) {
     const asked = await askedLanguages(h, c, o,
       forms ? (await readSocialForm(forms, c, o))?.answers : undefined,
       doc.body);
-    return { ...briefOfBody(doc.body as BriefBody, c),
-      ...(asked ? { languages: asked } : {}) };
+    return profiled(profileRecords(h), h.ports.store, c,
+      { ...briefOfBody(doc.body as BriefBody, c),
+        ...(asked ? { languages: asked } : {}) }, o);
   };
 }
 
@@ -149,6 +157,7 @@ SocialOrderPorts {
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
     ...(seams.directions ? { directions: seams.directions } : {}),
+    ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,
@@ -189,6 +198,7 @@ SocialOrderPorts {
         paid: hand?.paid === true || (pays.ok && pays.records.length > 0
           && order.state === "paid"),
         ...(hand?.oneByOne ? { oneByOne: true } : {}),
+        ...(await ar.get("client-away", c) ? { away: true } : {}),
         regulated: hand?.regulated ?? regulatedIn(prof.ok
           ? prof.record as never : undefined),
         count: hand?.count ?? (form ? piecesForPackage(form.package)

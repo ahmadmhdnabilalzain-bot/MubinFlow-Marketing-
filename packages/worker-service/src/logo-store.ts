@@ -12,7 +12,9 @@ const FILE = "logo-order-file";
 /** The logo form's answers: the name, the sector, the feelings, the
  * uses and the style direction the client picked. */
 export type LogoIntake = { name: string; sector?: string;
-  feelings: string; uses: string; direction?: string };
+  feelings: string; uses: string; direction?: string;
+  /** The client's profile (4zq), one line a fact. */
+  facts?: string[] };
 
 /** What the order file keeps: who, when opened, the verified payment's
  * proof, and whether the client is regulated (silence never approves

@@ -29,7 +29,8 @@ export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   ...(p.film ? { film: { ...p.film } } : {}),
   ...(p.design ? { design: { ...p.design } } : {}),
   ...(p.hashtags ? { hashtags: [...p.hashtags] } : {}),
-  ...(p.form ? { form: p.form } : {}) });
+  ...(p.form ? { form: p.form } : {}),
+  ...(p.left ? { left: [...p.left] } : {}) });
 
 type Verdict = { piece: SocialPiece } | { reasons: string[] };
 
@@ -60,6 +61,17 @@ async function tellHold(c: Ctx, p: PieceState) {
     by: { kind: "system", id: "social-order" } });
 }
 
+// a piece gone on although something was still said against it is for
+// the lead's report; nothing is held for it
+async function tellLeft(c: Ctx, p: PieceState) {
+  const key = `${c.client}/${c.order}/${p.id}/left`;
+  if (await c.e.records.get(QUEUE, key) !== undefined) return;
+  await c.e.records.put(QUEUE, key, { client: c.client, order: c.order,
+    piece: p.id, seat: SEAT, kind: "piece-left", status: "open",
+    reasons: p.left, at: c.at,
+    by: { kind: "system", id: "social-order" } });
+}
+
 /** One piece, as far as it goes; each step is kept before the next. */
 export async function carry(c: Ctx, p: PieceState) {
   if (p.check === "todo") {
@@ -69,6 +81,7 @@ export async function carry(c: Ctx, p: PieceState) {
       checkedAt: c.at });
     await save(c);
   }
+  if (p.left) await tellLeft(c, p);
   if (p.check === "passed" && p.status === "held") {
     keepStory(c.rec, p);
     // the month is shown whole (4wm); a piece passing after that is

@@ -111,17 +111,13 @@ export async function noteComment(client: string, c: { id: string;
 }
 
 /** What the client's own list shows: live wishes and facts. */
-export async function learntOf(client: string) {
-  const r = serviceRecords();
-  if (!r) return { wishes: [], facts: [] };
+export async function learntOf(r: ServiceRecords, client: string) {
   const book = await readBook(r, client);
   return { wishes: liveWishes(book), facts: liveFacts(book) };
 }
 
-export async function changeLearnt(client: string, id: string,
-  act: "remove" | "confirm", at: string) {
-  const r = serviceRecords();
-  if (!r) return false;
+export async function changeLearnt(r: ServiceRecords, client: string,
+  id: string, act: "remove" | "confirm", at: string) {
   return act === "remove" ? removeLine(r, client, id, at)
     : confirmFact(r, client, id, at);
 }

@@ -111,7 +111,11 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
    * they have none: the fix step then offers nothing and writes
    * nothing. Never set for a client who did not connect one. */
   wordpress?: (client: string) =>
-  Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null> };
+  Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null>;
+  /** The client's profile (4zq) as the block a writer's task carries. */
+  profile?: ProfileOf };
+
+export type ProfileOf = (client: string) => Promise<string>;
 
 /** The fix lane of the order over the client's own WordPress: the
  * changes are worked out by reading it, and written only after their yes
@@ -125,7 +129,8 @@ export function fixesOf(o: DoorOpts): FixDoors | undefined {
     const ports = fixDoor({ wp: w.wp, now: o.now ?? (() =>
       new Date().toISOString()), ...(w.log ? { log: w.log } : {}) });
     return { ports, propose: (order) => proposeForOrder({ fix: ports,
-      read: w.wp, ask: o.ask, order }) };
+      read: w.wp, ask: o.ask, order,
+      ...(o.profile ? { profile: o.profile } : {}) }) };
   };
 }
 
@@ -167,7 +172,9 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     week: weekFacts({ ask: o.ask, now: o.now
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}) }),
-    report: async (order) => o.ask({ role: "marketing-analyst",
+    report: async (order) => {
+      const known = await o.profile?.(order.client) ?? "";
+      return o.ask({ role: "marketing-analyst",
       system: "You write the monthly search and AI-visibility report for "
         + "a client in two short plain paragraphs, English then Arabic. "
         + "Use only the facts given. A figure that is not in the facts "
@@ -179,7 +186,8 @@ export function searchDoors(o: DoorOpts): SearchPorts {
         ...(order.brief ? { brief: order.brief } : {}),
         searchConsole: order.facts?.searchConsole
           ?? { state: "not-connected" },
-        answers: order.facts?.answers ?? { state: "none" } }) }),
+        answers: order.facts?.answers ?? { state: "none" } }) + known });
+    },
   };
 }
 

@@ -50,6 +50,21 @@ export async function records() {
     process.env.MARKETING_SERVICE_FOLDER));
 }
 
+/** The client's one profile for this host (4zq). */
+async function profileFor(k: Awaited<ReturnType<typeof kit>>,
+  p: Partial<ChatPeople>) {
+  const m = await loadServer<typeof import("./profile-node")>(
+    "profile-node.ts");
+  const chat = p.reader && !chatStandIn()
+    ? await loadServer<typeof import("./chat-people")>("chat-people.ts")
+    : undefined;
+  const h = { ports: k.ports, reader: p.reader,
+    records: await m.profileRecords(k.prod, records),
+    ask: chat?.runnerSheetAsk };
+  return { port: m.profilePort(h),
+    sheets: (client: string) => m.sheetOldUploads(h, client) };
+}
+
 export async function runChat(a: ChatAct) {
   const p = await people();
   // the call names its job, step and role: the door (4sk) needs them
@@ -62,7 +77,9 @@ export async function runChat(a: ChatAct) {
       const k = await kit();
       const social = (a as { service?: string }).service
         === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
-      return chatAct(k.ports, { agent: p.agent
+      const profile = await profileFor(k, p);
+      if (a.kind === "start") await profile.sheets(a.client);
+      return chatAct(k.ports, { profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(social ? { social } : {}),

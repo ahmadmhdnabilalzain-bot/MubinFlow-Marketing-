@@ -28,6 +28,9 @@ export const RULES = 'Write website copy for a UAE business. Use only '
   + '"smart" may lead; AI never in a heading. '
   + 'No compliance or certification claim. UAE only. Write a product name '
   + 'exactly as listed under `live`, never a shorter form of it. '
+  + 'When the facts hold `positioning`, write for its buyer: show what '
+  + 'they use today against what changes here. A page that only lists '
+  + 'features is weak. Claim nothing its `notYet` lists. '
   + 'Answer one JSON object, nothing else.';
 
 export const isHome = (page) => page.toLowerCase() === 'home';

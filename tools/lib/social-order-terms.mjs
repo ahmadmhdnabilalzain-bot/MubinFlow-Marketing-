@@ -67,11 +67,11 @@ const keyOf = (asked) => createHash('sha256')
 /** `make()`, or its answer kept from a run that stopped later on: words
  * already paid for are used again, once, so an answer that can
  * never pass is not kept for ever. `asked` is all it depends on. */
-export async function keptAnswer(file, asked, make) {
+export async function keptAnswer(file, asked, make, uses = USES) {
   const key = keyOf(asked);
   let was = null;
   try { was = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* new */ }
-  const good = was?.key === key && was.uses < USES;
+  const good = was?.key === key && was.uses < uses;
   const now = good ? { ...was, uses: was.uses + 1 }
     : { key, uses: 0, answer: await make() };
   fs.mkdirSync(path.dirname(file), { recursive: true });

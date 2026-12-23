@@ -10,12 +10,21 @@ import {
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
 import {
+  marketingPrefillFromProfile, marketingProfileKeep,
+  marketingProfileRemember,
+  marketingProfileShown, marketingWithoutRemoved,
+} from "./intake-chat-profile";
+import {
   marketingDistinctFiles, marketingFactsText, marketingTurnFiles,
   marketingUploadFaults, type MarketingTurnFile,
 } from "./intake-chat-facts";
 import {
   marketingChatClean, marketingChatProblems, marketingChatScenario,
 } from "./intake-chat-fields";
+import {
+  marketingNeedsResearch, marketingResearched, marketingVagueNew,
+  marketingVagueNotice,
+} from "./intake-chat-positioning";
 import { marketingPrefillFromStudy } from "./intake-chat-prefill";
 import {
   marketingSocialCheck, type MarketingSocialAnswers,
@@ -34,7 +43,7 @@ type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
 /** What one try of the loop holds, and what the gates say to do next:
  * try again, give up the loop, refuse for the facts, or go on. */
-type Run = { cur: State; notice: string | undefined;
+type Run = { was: State; cur: State; notice: string | undefined;
   sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[] };
 type Go = "again" | "stop" | "refuse" | "on";
 
@@ -69,7 +78,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The reviewer's yes or no on the brief now, kept on the state. */
   async function review(st: State, at: string) {
-    const v = await d.reviewer(reviewInput(st)).catch(asError);
+    const v = await d.reviewer(reviewInput(
+      await marketingWithoutRemoved(d.profile, st))).catch(asError);
     if (v instanceof Error) return { error: v.message };
     const r: MarketingIntakeReview = { enough: v.enough,
       gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
@@ -128,11 +138,24 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
+    const vague = marketingVagueNew(r.cur, t.floor);
     r.cur = a.state; r.notice = undefined;
     if (so?.ok) r.sa = so.answers;
-    if (a.site) { r.cur = await surveyed(r.cur, a.site, at);
-      return "again"; }
+    if (a.site) r.cur = await surveyed(r.cur, a.site, at);
+    if (d.research && marketingNeedsResearch(r.cur)) {
+      r.cur = await marketingResearched(d.research, r.cur, at);
+    }
+    if (vague.length > 0) return followUp(r, vague);
+    if (a.site) return "again";
     return a.wantsReview ? "review" : "on";
+  }
+
+  /** A vague answer is followed up once, never a second time. */
+  function followUp(r: Run, fields: string[]): Go {
+    r.cur = { ...r.cur, followedUp:
+      [...(r.cur.followedUp ?? []), ...fields] };
+    r.notice = marketingVagueNotice(fields);
+    return "again";
   }
 
   /** The brief's own checks, then the reviewer's yes. */
@@ -159,7 +182,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
       if (!w.ok) return marketingRefuse("store-failed", w.message);
     }
-    return keep(next);
+    const product = await marketingProfileKeep(d.profile, next, r.was);
+    await marketingProfileRemember(d.profile, next, t.remember);
+    return keep(product ? { ...next, product } : next);
   }
 
   /** No turn passed: the record is held, not ready, with the notice. */
@@ -173,14 +198,20 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** Runs the agent until a turn passes the gates, then keeps it. */
   async function advance(st0: State) {
     const sw = await socialOf(st0);
-    const r: Run = { cur: st0, notice: st0.notice, sa: sw, wrong: 0,
+    // the product may only now be named: what is known of it goes in
+    const now = await stamp(d.ports);
+    const st1 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
+      : st0;
+    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
       bad: [] };
     const files = marketingTurnFiles(st0);
+    const known = await marketingProfileShown(d.profile, st1);
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      const input: MarketingIntakeAgentInput = inputOf(r.cur, r.notice,
-        r.sa);
+      const input: MarketingIntakeAgentInput = inputOf(
+        await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
+        known);
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
         r.notice = `the agent failed: ${t.message}`.slice(0, 400);

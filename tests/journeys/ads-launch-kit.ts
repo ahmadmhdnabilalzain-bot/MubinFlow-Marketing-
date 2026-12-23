@@ -15,6 +15,8 @@ import type {
 } from "../../packages/worker-service/src/ads-preflight";
 import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
+import { withPositioning } from
+"../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
 export const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google"];
 export const DAY = 864e5, D0 = Date.UTC(2026, 11, 21);
@@ -133,7 +135,8 @@ export async function briefChat(w: World, client: string, order: string) {
       logo: true }, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => turns[Math.min(n++, 2)] as never,
+    agent: async () => withPositioning(
+      turns[Math.min(n++, 2)] as never, {}, false),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const st = await chat.start({ client, order, service: "paid-social" });
   const ref = `${client}/paid-social`;

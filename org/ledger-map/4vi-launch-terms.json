@@ -954,15 +954,21 @@
   "grade": "enforced",
   "evidence": [
    "tools/social-positioning.test.mjs",
-   "tools/social-contrast.test.mjs"
+   "tools/social-contrast.test.mjs",
+   "tools/social-buyer-fix.test.mjs",
+   "tools/social-safe.test.mjs"
   ],
   "why": "a social piece speaks to the buyer and lands one difference"
  },
  {
   "id": "4ze",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/review-profile-positioning.test.mjs",
+   "packages/worker-service/tests/social-buyer-wait.test.ts",
+   "packages/host-prod/tests/social-buyer.test.ts"
+  ],
   "why": "every client is asked who buys and why them; the writer researches"
  },
  {

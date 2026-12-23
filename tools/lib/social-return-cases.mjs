@@ -33,6 +33,7 @@ function rig(order) {
       return log.answers.length > 1 ? log.answers.shift()
         : log.answers[0]; },
     briefOf: async () => ({ languages: ['en'], business: 'K',
+  offer: 'from 7 am to 3 pm',
       sector: 'bakery', goals: 'orders', tone: 'warm' }) });
   const make = () => seams.makeSet('c', order, 1, '2026-12-21T08:00:00Z');
   return { log, seams, make };

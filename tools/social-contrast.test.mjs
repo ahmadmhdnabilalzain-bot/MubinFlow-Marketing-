@@ -8,7 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ideaFaults } from './lib/social-idea.mjs';
-import { doubtedWords, refusedFaults } from './lib/social-refused.mjs';
+import { refusedFaults } from './lib/social-refused.mjs';
 import { backToIdeas, buyerFaults, buyerReader }
   from './lib/social-buyer.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
@@ -47,30 +47,35 @@ test('the opening piece stands on the first difference alone', () => {
 test('the cover is the buyer or their team at work, unless asked', () => {
   const out = { ...campaign, opens: { who: 'customer', at: 'garage' } };
   assert.match(ideaFaults(out, P, { opening: true }).join(),
-    /buyer or their own team/);
+    /cover must show the buyer/);
   assert.deepEqual(ideaFaults(out, P, { opening: true,
     asked: 'Open on our customer at the shop' }), []);
 });
 
-test('a thing the client doubted never comes back, picture too', () => {
-  const said = ['Whats the point of the keys here? Are they relevant?',
-    'It is a bit silly'];
-  assert.deepEqual(doubtedWords(said), ['key']);
+test('a refused thing never comes back, picture and words too', () => {
   const w = { picture: 'A man holds a car key', campaign: { things: [] } };
-  assert.match(refusedFaults(said, w).join(), /key.*picture/);
-  assert.deepEqual(refusedFaults(said, { picture: 'A keyboard' }), []);
+  assert.match(refusedFaults(['key'], w).join(), /key.*picture/);
+  assert.deepEqual(refusedFaults(['key'], { picture: 'A keyboard' }), []);
+  assert.match(refusedFaults(['key'], { caption: { en: 'Your keys.' } })
+    .join(), /words/);
 });
+
+const FULL = { myBusiness: true, clearInThree: true, coverShows: true,
+  offerClear: true, wantsMore: true, stronger: true, memorable: true,
+  drama: false, standIns: [], repeats: [], silly: [], offered: 'x',
+  differs: 'y' };
 
 test('the buyer is asked first whether it is their business', async () => {
   let task = '';
   const a = await buyerReader(async (c) => { task = c.task; return {
-    text: '{"myBusiness":false,"clearInThree":false,"repeats":["x"]}' }; })({
+    text: JSON.stringify({ ...FULL, myBusiness: false, clearInThree: false,
+      repeats: ['x'] }) }; })({
     positioning: P, refused: ['The old call'], w: { picture: 'A counter' } });
-  assert.match(task, /MY business[\s\S]*three seconds[\s\S]*The old call/);
+  assert.match(task, /about ME[\s\S]*three seconds[\s\S]*The old call/);
   assert.equal(backToIdeas(a), true);
   assert.equal(backToIdeas({ myBusiness: true, clearInThree: true }), false);
   assert.match(buyerFaults(a).join(),
-    /their business[\s\S]*three seconds[\s\S]*refused/);
+    /see themselves[\s\S]*three seconds[\s\S]*refused/);
 });
 
 test('four ideas on the main contrast; side points are sent back',
@@ -104,7 +109,8 @@ test('a buyer who does not see their business sends it to the ideas',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p) => { calls.push('repair'); return p; },
-        revise: async (_b, p, why) => { calls.push(why); return p; } },
+        revise: async (_b, p, why) => { calls.push(why);
+          return { ...p, caption: { en: 'Typed once, done.' } }; } },
       stranger: async () => null,
       buyer: async () => (reads++ ? null : { myBusiness: false }),
       ideas: async (a) => (a.passed ? 'CHOSEN ANEW' : 'CHOSEN'),
@@ -136,9 +142,11 @@ test('a phone-call idea once refused does not come back', () => {
 test('an idea that is a tour of screens is turned away', async () => {
   const tour = idea(1, { scene: 'slide 2 a real screen, 3 a screen, 4 a '
     + 'screen of invoices' });
-  await assert.rejects(ideaChooser(async () => ({ text: JSON.stringify({
-    ideas: [tour] }) }))({ brief: { positioning: P },
-    door: (_s, _r, fn) => fn() }), /tour of screens/);
+  const asked = [];
+  await ideaChooser(async (c) => { asked.push(c.task);
+    return { text: JSON.stringify({ ideas: [tour], pick: 1 }) }; })({
+    brief: { positioning: P }, door: (_s, _r, fn) => fn() });
+  assert.match(asked[1], /Turned away[\s\S]*tour of screens/);
 });
 
 test('a repair is told to keep the chosen idea', async () => {
@@ -209,7 +217,8 @@ test('the words kept after the last repair are read by the buyer too',
       briefOf: async () => ({ business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
-        repair: async (_b, p) => p, revise: async (_b, p) => p },
+        repair: async (_b, p) => ({ ...p, caption: {
+          en: `${p.caption.en} More.` } }), revise: async (_b, p) => p },
       stranger: async () => null,
       buyer: async () => (reads++, { memorable: false }),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),

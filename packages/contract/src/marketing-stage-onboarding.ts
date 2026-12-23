@@ -205,6 +205,6 @@ export const MARKETING_STAGE_ONBOARDING = {
   "client-brief": {
     schema: MarketingClientBrief,
     sections: MARKETING_CLIENT_BRIEF_SECTIONS,
-    header: ["sectorWords", "sector", "sectorNew"],
+    header: ["sectorWords", "sector", "sectorNew", "positioning"],
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

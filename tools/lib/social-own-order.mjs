@@ -10,6 +10,7 @@ import path from 'node:path';
 import { productsIn } from './one-product.mjs';
 import { ownBrand, ownScreens } from './social-own-brand.mjs';
 import { fullName, pageFacts, setOf } from './social-own-products.mjs';
+import { DOSSIER } from './client-dossier.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const SOURCE = 'jobs/mubinflow-ae-site';
@@ -98,6 +99,29 @@ export function oneProduct(read, name = OWN.business) {
       'An amount inside a labelled example screen is made-up demo data '
       + 'that shows the product at work, not a price of ours: such a '
       + 'screen may show it'] };
+}
+
+/** Our own client's one profile (4zq), as the order of one product reads
+ * it: the file the signed website order names, under this order's client
+ * id. What a comment teaches is written back to that one file. */
+export function ownProfile(records, file) {
+  const named = read(`${SOURCE}/order.json`).profile;
+  const at = path.resolve(root, file ?? named.file);
+  const held = () => JSON.parse(fs.readFileSync(at, 'utf8'));
+  return {
+    get: async (kind, key) => kind === DOSSIER && key === OWN.client
+      ? { ...held(), client: OWN.client } : records?.get(kind, key),
+    put: async (kind, key, value) => {
+      if (kind !== DOSSIER || key !== OWN.client) return;
+      const tmp = `${at}.${process.pid}.tmp`;
+      fs.writeFileSync(tmp, `${JSON.stringify({ ...value,
+        client: named.client }, null, 1)}\n`);
+      fs.renameSync(tmp, at);
+    },
+    // of the order's own records only its approved pieces are filed
+    list: async (kind, prefix) => kind === 'social-order' && records
+      ? records.list(kind, prefix) : [],
+  };
 }
 
 /** Opens the order in `records` through the flow's own doors. */

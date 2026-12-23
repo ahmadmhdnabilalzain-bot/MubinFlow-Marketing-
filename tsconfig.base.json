@@ -12,6 +12,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "types": [],
+    "allowImportingTsExtensions": true,
     "noEmit": true
   }
 }

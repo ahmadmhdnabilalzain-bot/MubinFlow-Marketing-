@@ -5,6 +5,9 @@
 // free text; the search order reads it for what to write and report.
 import path from "node:path";
 import {
+  marketingPositioningLines, type MarketingPositioning,
+} from "@payroll/contract";
+import {
   fileRecords, recordSearchStep, startSearchOrder, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
@@ -130,13 +133,14 @@ Promise<SearchFormCheck> {
  * filed form is the client's own brief and its read-back (once each);
  * payment still waits for the signed event. */
 export async function fileSearchOrder(r: OnceRecords, client: string,
-  order: string, i: SearchFormInput, allow?: Host):
-Promise<SearchFormCheck> {
+  order: string, i: SearchFormInput, allow?: Host,
+  positioning?: MarketingPositioning): Promise<SearchFormCheck> {
   const w = await writeSearchForm(r, client, order, i, allow);
   if (!w.ok) return w;
   const { sector, areas, goals } = w.form;
   const rec = await startSearchOrder(r, client, order, w.form.site, true,
-    { sector, areas, goals });
+    { sector, areas, goals, ...(positioning
+      ? { positioning: marketingPositioningLines(positioning) } : {}) });
   for (const [step, proof] of [["brief", undefined],
     ["readback", "the search form was filed"]] as const) {
     if (!rec.done.includes(step)) {

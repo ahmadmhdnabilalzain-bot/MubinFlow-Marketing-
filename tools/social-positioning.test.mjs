@@ -41,13 +41,11 @@ test('a campaign that lands no filed difference goes back', () => {
   assert.match(bare.join(), /campaign\.buyer[\s\S]*campaign\.today/);
 });
 
-test('drama to stir feeling goes back, unless it is the trade', () => {
+test('drama is judged by the buyer, never by a word', () => {
   const crash = { ...campaign, scene: { ...campaign.scene,
-    moment: 'a client calls after a crash' } };
-  assert.match(ideaFaults(crash, P).join(), /drama \(crash\)/);
-  const trade = { ...P, difference: [l('Every crash file in one place')] };
-  assert.deepEqual(ideaFaults({ ...crash,
-    difference: trade.difference[0].say }, trade), []);
+    moment: 'a car in after an accident' } };
+  assert.deepEqual(ideaFaults(crash, P), []);
+  assert.match(buyerFaults({ drama: true }).join(), /fear or alarm/);
 });
 
 test('a boast or an app store claim goes back', () => {
@@ -59,23 +57,53 @@ test('a boast or an app store claim goes back', () => {
   assert.deepEqual(claimFaults({ caption: { en: 'One book.' } }, P), []);
 });
 
+const FULL = { myBusiness: true, clearInThree: true, coverShows: true,
+  offerClear: true, wantsMore: true, stronger: true, memorable: true,
+  drama: false, standIns: [], repeats: [], silly: [], offered: 'one book',
+  differs: 'one book' };
+const reads = (...answers) => {
+  const tasks = [];
+  return { tasks, read: buyerReader(async (c) => { tasks.push(c.task);
+    return { text: answers[Math.min(tasks.length, answers.length) - 1] };
+  }) };
+};
+const POST = { picture: 'A counter', caption: { en: 'Copy it once' },
+  campaign, design: { copy: { en: { headline: 'Twice?' } },
+    slides: [{ en: { headline: 'Once' } }] } };
+
 test('the buyer is told who they are and today, not the answer', async () => {
-  let task = '';
-  const read = buyerReader(async (c) => { task = c.task; return { text:
-    '{"offered":"a shop system","offerClear":false,"differs":"",'
-    + '"silly":["a bride in tears"],"wantsMore":false}' }; });
-  const a = await read({ positioning: P, w: { picture: 'A counter',
-    caption: { en: 'Copy it once' }, campaign, design: { copy: { en: {
-      headline: 'Twice?' } }, slides: [{ en: { headline: 'Once' } }] } } });
-  assert.match(task, /florist[\s\S]*paper book[\s\S]*Twice\?[\s\S]*Copy it/);
-  assert.doesNotMatch(task, /One book for orders|Two books/);
+  const b = reads(JSON.stringify({ ...FULL, offerClear: false, differs: '',
+    silly: ['a bride in tears'], wantsMore: false }));
+  const a = await b.read({ positioning: P, w: POST });
+  assert.match(b.tasks[0],
+    /florist[\s\S]*paper book[\s\S]*Twice\?[\s\S]*Copy it/);
+  assert.doesNotMatch(b.tasks[0], /One book for orders|Two books/);
   assert.match(buyerFaults(a).join('\n'),
     /not understood[\s\S]*differs[\s\S]*bride in tears[\s\S]*would not/i);
-  assert.deepEqual(buyerFaults({ offerClear: true, differs: 'one book',
-    silly: [], wantsMore: true, stronger: true, memorable: true }), []);
-  assert.match(task, /stronger than what you have[\s\S]*remember/);
+  assert.deepEqual(buyerFaults(FULL), []);
+  assert.match(b.tasks[0], /than what you do now[\s\S]*remember/);
   assert.match(buyerFaults({ stronger: false, memorable: false }).join(),
-    /stronger[\s\S]*remember/);
+    /better[\s\S]*remember/);
+});
+
+test('an answer out of shape is asked again, then is no pass', async () => {
+  for (const bad of ['{}', 'I cannot say', JSON.stringify({ ...FULL,
+    myBusiness: 'false' })]) {
+    const b = reads(bad);
+    const a = await b.read({ positioning: P, w: POST });
+    assert.equal(b.tasks.length, 2);
+    assert.match(buyerFaults(a).join(), /not passed/);
+  }
+  const again = reads('{}', JSON.stringify(FULL));
+  assert.deepEqual(buyerFaults(await again.read({ positioning: P,
+    w: POST })), []);
+});
+
+test('a reel\'s script is read too', async () => {
+  const b = reads(JSON.stringify(FULL));
+  await b.read({ positioning: P, w: { kind: 'reel', picture: 'A counter',
+    caption: { en: 'Copy it once' }, adScript: { hook: 'Twice again?' } } });
+  assert.match(b.tasks[0], /Twice again\?/);
 });
 
 test('what the buyer found wrong reaches the writer before a picture',
@@ -91,7 +119,7 @@ test('what the buyer found wrong reaches the writer before a picture',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p, r) => { why.push(...r); order.push('repair');
-          return p; } },
+          return { ...p, caption: { en: 'Copy no order twice.' } }; } },
       stranger: async () => null,
       buyer: async () => (reads++ ? { wantsMore: true }
         : { silly: ['a bride in tears'] }),
@@ -144,7 +172,7 @@ const three = { ideas: [1, 2, 3, 4].map((n) => ({ line: `Line ${n}`,
   opens: { who: 'buyer', at: 'workplace' } })) };
 const door = (_s, _r, fn) => fn();
 
-test('the buyer chooses among three ideas before one is written',
+test('the buyer chooses among the ideas before one is written',
   async () => {
     const asked = [];
     const choose = ideaChooser(async (c) => { asked.push(c.task);
@@ -156,29 +184,26 @@ test('the buyer chooses among three ideas before one is written',
     assert.match(got, /shorter/);
     assert.match(asked[0], /too silly[\s\S]*The old call/);
     assert.doesNotMatch(asked[1], /One book for orders/);
-    await assert.rejects(ideaChooser(async () => ({ text:
-      '{"ideas":[{"line":"one"}]}' }))({ brief: { positioning: P }, door }),
-    /offered 0 sound ideas/);
   });
 
-test('nothing is written for an order with no positioning', async () => {
-  const base = tmp();
-  let wrote = 0;
-  const seams = socialSeams({ base, platform: 'instagram',
-    jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-    requirePositioning: true,
-    briefOf: async () => ({ business: 'K', sector: 'florist',
-      goals: 'orders', tone: 'warm' }),
-    agents: { write: async () => { wrote++; return []; },
-      seat: async () => ({ ok: true }) } });
-  const r = await seams.makeSet('c', 'o-2', 1, '2026-12-28T08:00:00Z');
-  assert.equal(r.ok, false);
-  assert.match(r.message, /without a filed positioning: no buyer/);
-  assert.equal(wrote, 0);
+test('a buyer who takes none gets new ideas with the reason', async () => {
+  for (const none of [0, 'none']) {
+    const asked = [];
+    const choose = ideaChooser(async (c) => { asked.push(c.task);
+      return { text: JSON.stringify(c.task.includes('<ideas>')
+        ? { pick: asked.length > 2 ? 3 : none, why: 'all stale' }
+        : three) }; });
+    const got = await choose({ brief: { positioning: P }, door });
+    assert.match(got, /Line 3/);
+    assert.match(asked[2], /took none[\s\S]*all stale/);
+  }
 });
 
-test('the real writer is wired to require it', () => {
-  const s = fs.readFileSync(new URL('./lib/social-order-wiring.mjs',
-    import.meta.url), 'utf8');
-  assert.match(s, /requirePositioning = !given/);
+test('too few ideas stop nothing', async () => {
+  const one = ideaChooser(async (c) => ({ text: JSON.stringify(
+    c.task.includes('<ideas>') ? { pick: 1 }
+      : { ideas: [three.ideas[0]] }) }));
+  assert.match(await one({ brief: { positioning: P }, door }), /Line 1/);
+  const no = ideaChooser(async () => ({ text: 'no' }));
+  assert.equal(await no({ brief: { positioning: P }, door }), '');
 });

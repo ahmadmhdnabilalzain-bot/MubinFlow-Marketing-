@@ -15,6 +15,7 @@ import {
   syncBuild, tellDiffers, tellWaits, type Doc,
 } from "./build-record";
 import { fileCardDocs } from "./card-filing";
+import { orderProfile } from "./client-profile";
 import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
 import { toolsHold } from "./outside-tools";
@@ -89,6 +90,8 @@ WebsiteOrderPorts {
    * path, so it stands before the step runs. */
   const jobFolder = async (c: string, id: string) => {
     const file = d.files(c)[id];
+    // the flow's tools read the client's profile beside the order (4zq)
+    if (file) await orderProfile(h, c, file);
     const root = d.jobsRoot ?? process.env["MF_JOBS_ROOT"];
     if (!file || !root) return;
     const made = await ensureJobFolder(h.ports.store, root, c,

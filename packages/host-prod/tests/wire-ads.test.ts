@@ -247,6 +247,21 @@ describe("WLA-01: the creative maker of a paid order", () => {
           tone: "t" }), form: async () => undefined });
       await expect(maker(CLIENT, ORDER, PLAN)).rejects.toThrow(/no ads form/);
     });
+  it("tells the ad writer who buys and why the client is stronger",
+    async () => {
+      const seen: string[] = [];
+      const positioning = { buyer: { who: "Drivers", decides: "The owner",
+        wants: "No surprises", source: "client: x" }, today: [], cost: [],
+      difference: [{ say: "Photos before any work", source: "client: x" }],
+      proof: [], notYet: [] };
+      const maker = adsMaker({ ask: async (q) => { seen.push(q.task);
+        return ANSWER; }, form: async () => ({ ...FORM, client: CLIENT }),
+      brief: async () => ({ business: "B", sector: "s", goals: "g",
+        tone: "t", positioning }) });
+      await maker(CLIENT, ORDER, PLAN);
+      expect(seen[0]).toContain("Photos before any work");
+      expect(seen[0]).toContain("only lists features");
+    });
 });
 
 describe("one Zernio profile for a client", () => {

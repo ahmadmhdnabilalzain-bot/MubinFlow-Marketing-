@@ -5,9 +5,11 @@
 // sites or a style direction, the assets flag, the confirmed
 // deliverable list), and the problems that stop a hand-over.
 import {
-  MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
+  MARKETING_CHAT_ASKED, MARKETING_INTAKE_FIELDS,
+  type MarketingIntakeChatState,
   type MarketingIntakeScenario,
 } from "@payroll/contract";
+import { marketingPositioningProblems } from "./intake-chat-positioning";
 import {
   marketingDeliverablesHash, marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
@@ -54,6 +56,7 @@ export function marketingChatScenario(
 export function marketingChatMissing(st: MarketingIntakeChatState):
 string[] {
   const need = [...MARKETING_INTAKE_FIELDS[st.service].required,
+    ...MARKETING_CHAT_ASKED,
     ...marketingIntakeFieldsFor(marketingIntakeSet(st.service),
       st.sector)];
   return need.filter((f) => st.floor[f] === undefined);
@@ -106,6 +109,9 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   if (st.sector === undefined || st.sectorWords === undefined) {
     out.push("the client's business sector is not recorded (asked "
       + "first, in the client's own words)");
+  }
+  if (missing.length === 0) {
+    out.push(...marketingPositioningProblems(st));
   }
   const g = guardrailProblems(st);
   out.push(...(beforeConfirm && st.deliverables !== undefined

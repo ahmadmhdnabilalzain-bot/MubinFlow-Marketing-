@@ -35,6 +35,13 @@ export const MARKETING_INTAKE_ASSET_KINDS = ["copy", "photos", "logo"] as const;
  * the sector is a separate record, LEDGER 4ph, 4pi), and the ones asked
  * but may stay empty. `site`: the answer sets the scenario and runs the
  * survey. `brandSource`: the logo, colours and fonts are recorded. */
+/** The questions that carry who buys and why the client is stronger
+ * (LEDGER 4zd, 4ze). The chat will not hand over without them; a signed
+ * intake is not refused for lacking them, so one signed before the
+ * questions existed still stands. */
+export const MARKETING_CHAT_ASKED = ["buyer", "today", "annoys", "proof",
+  "notReady"] as const;
+
 export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
   site: boolean; brandSource: boolean;
   required: readonly string[]; optional: readonly string[];
@@ -44,62 +51,64 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "pages", "numbers", "language", "tools",
               "editor", "launch"],
-    optional: ["traffic", "licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "traffic", "licence"] },
   "email-and-messaging": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "list", "flows", "language",
               "platform", "domain", "launch"],
-    optional: ["licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "logo-identity": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "names", "usages", "language", "approver",
               "files", "launch"],
-    optional: ["avoid", "oldmark",
+    optional: [...MARKETING_CHAT_ASKED, "avoid", "oldmark",
               "licence"] },
   "organic-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "audience",
-              "whyUs", "feel", "channels", "cadence", "language",
+              "whyUs", "feel", "channels", "cadence",
+              "language",
               "community", "access", "approvals", "launch"],
-    optional: ["licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "paid-search": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "services", "campaigns", "budget", "areas",
               "landing", "tracking", "launch"],
-    optional: ["licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "paid-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "budget", "audience",
               "language", "destination", "access", "launch"],
-    optional: ["licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "paid": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "budget", "audience",
               "language", "tracking", "access", "launch"],
-    optional: ["licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "search-keywords": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "services", "areas", "language", "site",
               "launch", "spellings"],
-    optional: ["tools"] },
+    optional: [...MARKETING_CHAT_ASKED, "tools"] },
   "search-optimisation": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "site", "priorities", "locations",
               "language", "access", "developer", "launch"],
-    optional: ["licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "website": {
     site: true, brandSource: true,
     required: ["contact", "site", "offer", "action",
               "whyUs", "feel", "pages", "tools", "language",
               "domain", "launch", "enquiries"],
-    optional: ["exports", "traffic", "maintainer", "licence"] },
+    optional: [...MARKETING_CHAT_ASKED, "exports", "traffic", "maintainer",
+              "licence"] },
 };
 
 const Lines = z.array(marketingData(200)).min(1);

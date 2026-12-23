@@ -1,16 +1,18 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { BarChart3, Bell, ChevronRight, ListChecks, LogOut }
+import { BarChart3, Bell, BookUser, ChevronRight, ListChecks, LogOut }
   from "lucide-react";
 import { signOut } from "../../auth-actions";
 import { Avatar, Badge, Button, Card, LanguageSwitch }
   from "../../../components/app";
 import { requireClientPerson } from "../../../server/seat";
+import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientAccount");
 
 const PLACES = [
+  { href: "/client/profile", key: "profile", Icon: BookUser },
   { href: "/client/waiting", key: "waiting", Icon: Bell },
   { href: "/client/figures", key: "figures", Icon: BarChart3 },
   { href: "/client/setup", key: "setup", Icon: ListChecks },
@@ -53,7 +55,8 @@ export default async function Account() {
               + "hover:bg-app-sunken"}>
               <Icon size={20} aria-hidden strokeWidth={1.75}
                 className="text-app-text-2" />
-              <span className="app-t-body flex-1">{tabs(key)}</span>
+              <span className="app-t-body flex-1">{key === "profile"
+                ? appLine("profile", "title", locale) : tabs(key)}</span>
               <ChevronRight size={18} aria-hidden
                 className="text-app-text-3 rtl:rotate-180" />
             </Link></li>)}

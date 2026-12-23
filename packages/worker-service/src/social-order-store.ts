@@ -130,7 +130,7 @@ export { ordersOf as socialOrdersOf };
 export type SocialSeams = Pick<SocialOrderPorts, "makeSet" | "senior"
   | "repair" | "revise" | "deliver" | "makePlan" | "makeVideo"
   | "checkScript" | "attachFile" | "makeNext" | "comments"
-  | "directions">;
+  | "directions" | "buyerGaps">;
 
 /** The ports of the job, over records, with the seams injected. */
 export function recordsPorts(r: ServiceRecords, s: SocialSeams):

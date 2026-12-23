@@ -63,6 +63,55 @@
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
      ]
+    },
+    {
+     "id": "buyer",
+     "field": "buyer",
+     "required": false,
+     "source": "ppc-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "Who buys from you, exactly: what kind of person or company,",
+      "and who decides? A few words or a voice note is enough."
+     ]
+    },
+    {
+     "id": "today",
+     "field": "today",
+     "required": false,
+     "source": "ppc-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "Before they come to you, what do those buyers use or do",
+      "today?"
+     ]
+    },
+    {
+     "id": "annoys",
+     "field": "annoys",
+     "required": false,
+     "source": "ppc-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "What annoys them about doing it that way?"
+     ]
+    },
+    {
+     "id": "proof",
+     "field": "proof",
+     "required": false,
+     "source": "ppc-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "What can you show for it? A review, a photo, a number or",
+      "a finished job is enough."
+     ]
+    },
+    {
+     "id": "notReady",
+     "field": "notReady",
+     "required": false,
+     "source": "ppc-specialist/playbooks/assess-from-outside.md",
+     "en": [
+      "Is anything not ready yet that we must not talk about?",
+      "Say nothing if all is ready."
+     ]
     }
    ]
   },

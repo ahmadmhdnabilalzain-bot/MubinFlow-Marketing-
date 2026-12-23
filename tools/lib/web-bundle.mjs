@@ -82,10 +82,12 @@ const linesPlugin = (used) => ({ name: 'client-lines', setup(b) {
     }
     return null;
   });
-  b.onLoad({ filter: /client-arabic[\\/](ar|en)\.json$/ }, (a) => {
+  const cut = (all) => Object.fromEntries(Object.entries(all).filter(
+    ([g]) => used.has(g)));
+  b.onLoad({ filter: /client-arabic[\\/](ar|en|held)\.json$/ }, (a) => {
     const all = JSON.parse(fs.readFileSync(a.path, 'utf8'));
-    const kept = Object.fromEntries(Object.entries(all).filter(
-      ([g]) => used.has(g)));
+    // held.json keeps its groups under `lines`
+    const kept = all.lines ? { lines: cut(all.lines) } : cut(all);
     return { contents: JSON.stringify(kept), loader: 'json' };
   });
 } });

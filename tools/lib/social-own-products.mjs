@@ -3,11 +3,9 @@
 // Every fact is a line of a signed document, never typed here.
 import fs from 'node:fs';
 import path from 'node:path';
-import { documentFacts } from './client-docs.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const SITE = 'jobs/mubinflow-ae-site';
-const SHEET = 'docs/briefs/site-v3-client/insurance-brokers.md';
 const SHOTS = 'docs/briefs/site-v3-client/screens';
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 
@@ -39,7 +37,6 @@ const BROKERS = {
 
 export const SETS = {
   'Insurance Brokers': { page: '/insurance-brokers', positioning: BROKERS,
-    documents: [SHEET],
     shots: `${SHOTS}/insurance-brokers/social`,
     audience: 'UAE insurance brokerages of every size. Owners and managers '
       + 'decide.' },
@@ -65,9 +62,9 @@ export function pageFacts(product) {
   const page = (doc.body ?? doc).pages
     .find((p) => p.path === SETS[product].page);
   if (!page) throw new Error(`the signed copy has no page of ${product}`);
-  const own = (SETS[product].documents ?? []).flatMap((f) => documentFacts(f));
-  return [...page.english.split(/\n\s*-{3,}/)[0].split(/\n+/)
+  // what their documents say comes from the profile, never from here
+  return page.english.split(/\n\s*-{3,}/)[0].split(/\n+/)
     .filter((l) => l.trim() && !l.startsWith('#') && !/^Book /.test(l))
     .map((say) => ({ say, source: `${SITE}/docs/website-copy.json, ${
-      SETS[product].page}` })), ...own];
+      SETS[product].page}` }));
 }

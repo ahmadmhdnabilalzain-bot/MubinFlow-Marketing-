@@ -11,7 +11,7 @@ import {
   proposeFix, type Fix, type FixPorts, type Kind, type Refusal,
   type Shown, type Want,
 } from "../../worker-service/src/search-fixes";
-import type { Ask } from "./search-doors";
+import type { Ask, ProfileOf } from "./search-doors";
 
 type Lang = "en" | "ar";
 type Ans<T> = ({ ok: true } & T) | Refusal;
@@ -66,7 +66,9 @@ export function wordsOf(text: string, max: number): string {
  * each page of the site where the audit saw it. A page the connector
  * does not show is left out, and said so in `left`. */
 export async function wishesOf(o: { ask: Ask; pages: Page[];
-  order: SearchOrder }): Promise<{ wants: Want[]; left: string[] }> {
+  order: SearchOrder; profile?: ProfileOf }):
+Promise<{ wants: Want[]; left: string[] }> {
+  const known = await o.profile?.(o.order.client) ?? "";
   const wants: Want[] = [];
   const left: string[] = [];
   for (const item of o.order.set?.items ?? []) {
@@ -81,7 +83,7 @@ export async function wishesOf(o: { ask: Ask; pages: Page[];
           + `at most ${rule.max} characters, no quotation marks.`,
         task: JSON.stringify({ site: o.order.site, page: e.url,
           now: page.title, ...(o.order.brief ? { brief: o.order.brief }
-            : {}) }) });
+            : {}) }) + known });
       wants.push({ kind: rule.kind, type: "page", id: page.id,
         finding: item.id, to: wordsOf(text, rule.max) });
     }
@@ -92,7 +94,8 @@ export async function wishesOf(o: { ask: Ask; pages: Page[];
 /** The fixes of a delivered order, worked out as a diff for the client
  * to see. It reads the site and writes nothing. */
 export async function proposeForOrder(o: { fix: FixPorts;
-  read: PageReader; ask: Ask; order: SearchOrder }): Promise<Ans<{
+  read: PageReader; ask: Ask; order: SearchOrder; profile?: ProfileOf }):
+Promise<Ans<{
   fix: Fix; shown: Shown[]; left: string[] }>> {
   const set = o.order.set;
   if (!set || !o.order.done.includes("handover")) return { ok: false,
@@ -101,7 +104,7 @@ export async function proposeForOrder(o: { fix: FixPorts;
   const read = await sitePages(o.read, o.order.client);
   if (!read.ok) return read;
   const { wants, left } = await wishesOf({ ask: o.ask, pages: read.pages,
-    order: o.order });
+    order: o.order, ...(o.profile ? { profile: o.profile } : {}) });
   if (wants.length === 0) return { ok: false, code: "nothing-to-fix",
     message: "no finding of this set is one a fix can make alone" };
   const r = await proposeFix(o.fix, o.order.client, set, wants);
