@@ -22,10 +22,11 @@ possible. State:
   the last message of each session, never a pushed file.
 - Carried on: brief docs/briefs/w-continue-23.md, on
   `claude/w-cont-<unit>`: site (on the lead's machine), suite (cloud).
-- REFUSED by the owner on 23 December, after the p3 script page and the
-  p2 key frames: "Its rejected. For me and the film also rejected". All
-  film work is stopped and the lead's yes to the p2 frames is withdrawn.
-  The carousel is paused until he says which pieces he meant and why.
+- REFUSED by the owner on 23 December: "Its rejected. For me and the
+  film also rejected", then "Yea social content is rejected" (4zs, 4zu).
+  Every social piece so far (carousel, motion, film) is refused and none
+  is reused. The set starts again from the ideas after w-guides-bind is
+  joined and proven; he reads the words and script before any render.
 - Waiting for the owner: new dates for the older rules whose day passed
   on 22 December (the ledger-map test is red until then).
 - The owner, 23 December: "Am quite sure the agent is not following the

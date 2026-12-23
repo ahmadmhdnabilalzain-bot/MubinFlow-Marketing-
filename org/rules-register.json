@@ -29047,6 +29047,47 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4zu",
+   "source": {
+    "ledger": "4zu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea social content is rejected\""
+   ],
+   "applies": [
+    "picture",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The refused pieces cannot be shown or packed again; the ",
+    "order opens anew at its ideas, and the owner reads the ",
+    "words before any render."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4zv",
+   "source": {
+    "ledger": "4zv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea adjust date\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -2027,3 +2027,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   step by code; work shown to a reader carries the guides it was made and judged
   by; a piece whose calls opened none is not shown. The check that finds such a
   call runs on every push.
+- 4zu: "Yea social content is rejected". Rule, wider than 4zs: every social
+  piece made so far for MubinFlow (carousel, motion graphics, film) is refused
+  and none of it is reused.
+- 4zv: the 23 rules of the debt list that were due on 22 December are due on 31
+  December. No other date moves.

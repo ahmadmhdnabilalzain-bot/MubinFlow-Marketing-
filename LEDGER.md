@@ -4720,3 +4720,13 @@ The owner's words are in
   work shown to a reader carries the guides it was made and judged by;
   a piece whose calls opened none is not shown. The check that finds
   such a call runs on every push.
+- **4zu** (2026-12-23) Owner, asked which piece he had refused: "Yea
+  social content is rejected". Rule, wider than 4zs: every social piece
+  made so far for MubinFlow (carousel, motion graphics, film) is refused
+  and none of it is reused. New ones start again from the ideas, once
+  every seat works from the pool's guides (4zt), and he reads the words
+  and the script before pictures or film are paid for.
+- **4zv** (2026-12-23) Owner, asked whether the rules whose finish date
+  passed on 22 December may have new dates: "Yea adjust date". Rule: the
+  23 rules of the debt list that were due on 22 December are due on
+  31 December. No other date moves.

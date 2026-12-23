@@ -1101,5 +1101,21 @@
    "tools/actions-sites.test.mjs"
   ],
   "why": "a call takes its step's action; no guide opened, not shown"
+ },
+ {
+  "id": "4zu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the social set starts again from its ideas, words read first"
+ },
+ {
+  "id": "4zv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "new dates of the late rules; the test holds them to the day"
  }
 ]
