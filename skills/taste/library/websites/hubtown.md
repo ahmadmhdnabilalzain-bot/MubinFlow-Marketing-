@@ -330,7 +330,8 @@ Sheets are ten pictures a second, standing pictures dropped to one a second.
 The word, row, button and sound switch hovers were read at 30 a second. The
 other recordings were read at one picture a second or slower.
 
-Unseen: phone size beyond the first two chapters and the map; login, terms, approvals, regulation, investor and FAQ pages; a click on
+Unseen: phone size beyond the first two chapters and the map; login,
+terms, approvals, regulation, investor and FAQ pages; a click on
 a map block; swiping on the phone; download weight.
 
 ## Where this stands
