@@ -497,3 +497,16 @@ two approval lines, lines listed by w-comments and w-positioning.
 - His answer (5ap): the three are taken in now, for the pool, only what
   we lack and only what is free for commercial use. One worker:
   docs/briefs/w-three-video-sources.md. The other ten are skipped.
+
+## 23 December, 21:55Z
+
+- 25 of 53 confirmed (20 visited, 5 from films). Closed: r2, r10, r11,
+  r13. Read whole, waiting for the picture comparison: Forge, Rivian
+  (r1), Anima, Seed (r14). ON Energy (r15) owes one hover.
+- Gucci Dive: two public films were found on its Awwwards page; r23
+  studies them. Google Cloud healthcare is offline: known from desktop
+  films only, so the pass tool now takes one film count, and only when
+  the study says "desktop films only; no phone film exists".
+- r14 does one short visit more for Anima (keyboard, sound off, cue).
+- Running: MF three video sources for the pool
+  (session_013JoX2dZYWt4hugkNqdZ2sF, branch claude/w-three-video-sources).

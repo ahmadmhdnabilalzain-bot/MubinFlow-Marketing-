@@ -35,6 +35,11 @@ export function sheetCounts(text) {
     .map((m) => [Number(m[1]), Number(m[2])]);
 }
 
+/** A site that is offline or refuses visitors may be known from desktop
+ * films alone. Its study says so in these words and gives one count. */
+const filmsOnly = (text) => /desktop films only; no phone film exists/i
+  .test(flat(text.slice(text.search(/^## Second look/m))));
+
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 
 /** What keeps one study from counting; empty when nothing does. */
@@ -50,7 +55,7 @@ export function faults(ref, text) {
   }
   const counts = sheetCounts(text);
   if (!counts) out.push('no "Second look" section');
-  else if (counts.length < 2) {
+  else if (counts.length < (filmsOnly(text) ? 1 : 2)) {
     out.push('the second look gives no sheet counts for desktop and phone'
       + ' ("147 of 147")');
   }
