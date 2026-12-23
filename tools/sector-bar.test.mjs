@@ -101,6 +101,11 @@ test('a guide\'s points are its list of the least, not its weak versions',
     const text = '# T\n\n## Must have\n\n1. One\n   wrapped\n2. Two\n\n'
       + '## Weak versions\n\n- Bad\n';
     assert.deepEqual(pointsOf(text), ['One wrapped', 'Two']);
+    // numbered checks under their own headings, the selling ones too
+    const split = '# T\n\n## Look\n\n1. One\n\n## It still sells\n\n'
+      + '2. Price?\n\n## Scene principles\n\n- idea\n\n'
+      + '## For a small business\n\nWords.\n';
+    assert.deepEqual(pointsOf(split), ['One', 'Price?']);
   });
 
 test('the comparison stands between the build match and approval', () => {

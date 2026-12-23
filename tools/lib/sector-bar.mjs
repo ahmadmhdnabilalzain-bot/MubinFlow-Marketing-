@@ -61,7 +61,8 @@ export function rowFor(order, root = rootNow) {
 }
 
 const LEAST = /least|must|points|floor|checks?\b|yes or no/i;
-const NOT_POINTS = /weak|principle|scene|sell|avoid|example/i;
+const NOT_POINTS = /weak|principle|scene|avoid|example|small business/i;
+const NUMBERED = /^\s{0,3}\d{1,2}[.)]\s/;
 const ITEM = /^\s{0,3}(?:[-*]|\d{1,2}[.)])\s+(.*)$/;
 
 /** The list items of a markdown text, a wrapped item joined. */
@@ -89,15 +90,17 @@ function sectionsOf(text) {
   return out;
 }
 
-/** The guide's points: the list under the heading that names the least
- * a site must have; else every list not under another kind of head. */
+/** The guide's points: the list under the heading that names them
+ * (yes or no, the least, must); else its numbered checks, whatever
+ * section they stand in; else every list. Principles, scenes and weak
+ * versions are never points. */
 export function pointsOf(text) {
-  const all = sectionsOf(text);
-  const named = all.filter((s) => LEAST.test(s.head)
-    && !NOT_POINTS.test(s.head));
-  const from = named.length > 0 ? named
-    : all.filter((s) => !NOT_POINTS.test(s.head));
-  return from.flatMap((s) => itemsOf(s.lines));
+  const all = sectionsOf(text).filter((s) => !NOT_POINTS.test(s.head));
+  const named = all.filter((s) => LEAST.test(s.head));
+  if (named.length > 0) return named.flatMap((s) => itemsOf(s.lines));
+  const counted = all.filter((s) => s.lines.some((l) => NUMBERED.test(l)));
+  return (counted.length > 0 ? counted : all)
+    .flatMap((s) => itemsOf(s.lines));
 }
 
 function guide(root, rel, label, prefix, problems) {
