@@ -4855,3 +4855,23 @@ The owner's words are in
   frames, never by repeats, or the take is refused. A real-time scene
   under 30 on a phone is made lighter until it holds. The finished file
   or page is measured, not its label.
+- **5aj** (2026-12-23) Owner, on the study: "is the study involving every
+  aspect of each site? i dont wanna know do this again so you need to
+  capture and do it extremely well". So each study answers every point
+  of `docs/briefs/attachments/site-study-list.md`, every kind of page is
+  visited, the recordings are kept for good in a private store, and a
+  second person checks each study against its recording before the site
+  counts as studied.
+- **5ak** (2026-12-23) Owner: "our pool need to match the brain and
+  knowledge of all top marketing agencies in UAE. there should be a
+  single thing or technique or rule or guide or such thing they have and
+  we dont. otherwise the pool is not sufficient and it needs further
+  upgrades" (read as: there should not be a single thing). So the pool
+  is measured agency by agency and technique by technique, with a source
+  for each; whatever is thin or missing is filled and proved on a task,
+  and the pool is called sufficient only when no row is open. Brief
+  `docs/briefs/w-agency-parity.md`; it follows the website study (5ag).
+  Owner, minutes later: "even by the world standard. better than UAE
+  only". So the measure is the world's best agencies and studios, the
+  UAE's among them. Craft and method come from anywhere; law, market,
+  calendar and dialect stay the UAE's (4fq).
