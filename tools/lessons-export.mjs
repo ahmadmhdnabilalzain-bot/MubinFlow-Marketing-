@@ -54,7 +54,8 @@ function main(argv) {
     return argv.length === 0 ? 1 : 0;
   }
   const i = argv.indexOf('--out');
-  const input = argv.find((a, k) => !a.startsWith('--') && k !== i + 1);
+  const input = argv.find((a, k) => !a.startsWith('--')
+    && (i < 0 || k !== i + 1));
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
     '..');
   const out = i >= 0 ? argv[i + 1] : path.join(os.tmpdir(),
