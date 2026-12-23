@@ -93,8 +93,8 @@ function propLines(props) {
 
 /** A withdrawn block keeps only its name and why: nothing on the page
  * says how to use it. */
-const gone = (d, ban) => [`## ${d.id}`, '', ...wrap('**Withdrawn:** '
-  + `${ban}.`), ''];
+const gone = (d, ban) => [`## ${d.id}`, '', ...wrap('**Not on client pages:** '
+  + `${ban}. Withdrawn.`), ''];
 
 export function section(d, ban = null, withdrawn = false) {
   if (withdrawn) return gone(d, ban);

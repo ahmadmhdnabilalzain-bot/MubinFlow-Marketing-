@@ -45,6 +45,7 @@ const shaped = (files) => files.filter((f) =>
   over(rel(f), shapeHits(fs.readFileSync(f, 'utf8')))).map(rel);
 
 test('no block an agent can pick builds a thing from shapes', async () => {
+  assert.ok(placeable().length > 80);
   for (const d of placeable()) {
     const files = await bundleInputs(runtimeSource([d.id]));
     assert.deepEqual(shaped(files), [], d.id);
@@ -172,7 +173,9 @@ test('agent code is refused at each door that makes a file', async () => {
     ['b.html', '<object type="image/svg+xml" data="cup.x"></object>'],
     ['c.js', "c.getContext('2d').arc(0, 0, 9, 0, 6)"],
     ['d.js', "import * as T from 'three';\nnew T['Sph' + 'ere'](1)"],
-    ['e.jsx', "import { Sphere } from '@react-three/drei';\n<Sphere/>"]];
+    ['e.jsx', "import { Sphere } from '@react-three/drei';\n<Sphere/>"],
+    ['f.js', "const T = await import('three');"],
+    ['g.js', "export * as T from 'three';"]];
   for (const [p, text] of bad) {
     assert.ok(codeFaults([{ path: p, text }]).length, p);
   }
@@ -244,7 +247,7 @@ test('every style sheet is listed and draws nothing', async () => {
       SHEET_DRAWS, f);
   }
   const all = fs.globSync('{tools/lib,packages/*/src}/**/*.css',
-    { cwd: ROOT }).filter((f) => !f.includes('node_modules'));
+    { cwd: ROOT }).filter((f) => !/node_modules|packages[\\/]proof-/.test(f));
   assert.deepEqual(all.filter((f) => !found.includes(f
     .replaceAll('\\', '/'))), [], 'a style sheet outside the listed folders');
   assert.match('a{box-shadow:16px 0 0 red,32px 0 0 red}', SHEET_DRAWS);

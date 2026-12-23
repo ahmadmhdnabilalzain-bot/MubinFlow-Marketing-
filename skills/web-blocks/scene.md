@@ -141,9 +141,10 @@ Props (JSON):
 
 ## globe
 
-**Withdrawn:** it draws a globe and a map of a place in code; objects
-are never drawn in code: ask the picture seat for a generated picture
-or film, or use the client's own picture or a supplied 3D model.
+**Not on client pages:** it draws a globe and a map of a place in
+code; objects are never drawn in code: ask the picture seat for a
+generated picture or film, or use the client's own picture or a
+supplied 3D model. Withdrawn.
 
 ## ktx2-model
 
@@ -243,9 +244,10 @@ Props (JSON):
 
 ## sdf-solid
 
-**Withdrawn:** it draws a 3D solid from maths; objects are never drawn
-in code: ask the picture seat for a generated picture or film, or use
-the client's own picture or a supplied 3D model.
+**Not on client pages:** it draws a 3D solid from maths; objects are
+never drawn in code: ask the picture seat for a generated picture or
+film, or use the client's own picture or a supplied 3D model.
+Withdrawn.
 
 ## shatter-shards
 
@@ -270,6 +272,7 @@ Props (JSON):
 
 ## strands-hair
 
-**Withdrawn:** it draws a furry dome in code; objects are never drawn
-in code: ask the picture seat for a generated picture or film, or use
-the client's own picture or a supplied 3D model.
+**Not on client pages:** it draws a furry dome in code; objects are
+never drawn in code: ask the picture seat for a generated picture or
+film, or use the client's own picture or a supplied 3D model.
+Withdrawn.

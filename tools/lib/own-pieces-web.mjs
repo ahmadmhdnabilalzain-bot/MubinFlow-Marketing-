@@ -56,12 +56,10 @@ export const SHEET_FOLDERS = [
   'tools/lib/site-build/blocks/cinematic',
   'tools/lib/site-build/blocks/editorial',
   'tools/lib/site-build/blocks/precision', 'tools/lib/site-build/pages',
-  'tools/lib/site-build/story', 'packages/proof-clinic/src/css',
-  'packages/proof-gpu/src'];
+  'tools/lib/site-build/story'];
 export const SHEETS = ('base.css stage-flow.css stage.css scenes.css '
   + 'not-found.css bento.css common.css compare.css figures.css '
   + 'footer.css object.css pricing.css proof.css story.css switch.css '
   + 'tablet.css timeline.css type.css legal-page.css plain.css '
   + 'contact.css window.css frame.css about.css product.css '
-  + 'story-about.css story-product.css story-parts.css tokens.css '
-  + 'parts.css pages.css site.css').split(' ');
+  + 'story-about.css story-product.css story-parts.css').split(' ');

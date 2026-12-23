@@ -87,8 +87,8 @@ export function judgeTask({ blind, vision, siteUrl }) {
   const body = blind.map((s) => [`## Set ${s.label}`,
     ...s.concepts.map((c, i) => `### ${s.label}${i + 1}\n${c}`)]
     .join('\n\n')).join('\n\n');
-  return [EYE_QUESTION, `The client's site: ${siteUrl ?? '(not given)'}`,
-    `The client's own words: ${String(vision).trim()}`, '',
+  return [`The client's site: ${siteUrl ?? '(not given)'}`,
+    `The client's own words: ${String(vision).trim()}`, '', EYE_QUESTION,
     `Judge on: ${CRITERIA.join('; ')}.`, '', body, '',
     'Reply with JSON only: {"setRanks":["<best label>", ...],'
     + '"conceptRanks":["<best concept id such as A2>", ...],'

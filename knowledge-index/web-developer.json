@@ -2712,21 +2712,21 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"daa358e220",
+   "hash":"c8d4e4ee49",
    "tags":[
-   "picture","plan","model","page","generated","sound","file","layered"
+   "picture","plan","model","page","sound","file","generated","layered"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
-   [17,2,"The rule"],
-   [29,2,"Choose the route"],
-   [50,2,"Pictures, loops and textures: mediamake"],
-   [101,2,"Modelled 3D: supplied models only"],
-   [115,2,"Sound"],
-   [130,2,"Bring each file into the site: siteworkspace act import"],
-   [154,2,"Check list before the art counts"],
-   [165,2,"Failure it prevents"],
-   [174,2,"Phone version"],
-   [181,2,"Layered art from one picture (read 21 Dec 2026)"]
+   [15,2,"The rule"],
+   [27,2,"Choose the route"],
+   [48,2,"Pictures, loops and textures: mediamake"],
+   [99,2,"Modelled 3D: supplied models only"],
+   [112,2,"Sound"],
+   [127,2,"Bring each file into the site: siteworkspace act import"],
+   [151,2,"Check list before the art counts"],
+   [162,2,"Failure it prevents"],
+   [171,2,"Phone version"],
+   [178,2,"Layered art from one picture (read 21 Dec 2026)"]
   ]},
   {"file":
    "cap-a11y.md",

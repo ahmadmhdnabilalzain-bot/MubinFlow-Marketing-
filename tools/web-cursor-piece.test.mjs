@@ -49,7 +49,8 @@ test('a beige colour is refused; a grey one is placed', async () => {
 });
 
 const DRAWN = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly',
-  'eyes', 'bit-pencil', 'spring-chain'];
+  'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow', 'bit-heart',
+  'y2k-heart-arrow', 'y2k-star'];
 
 test('every cursor that draws no object is placed', async () => {
   const lib = await import('../packages/cursor-library/src/cursors/index.ts');

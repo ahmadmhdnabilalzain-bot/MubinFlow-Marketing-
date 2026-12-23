@@ -76,9 +76,10 @@ Props (JSON):
 
 ## lanyard
 
-**Withdrawn:** it draws a badge on a rope in code; objects are never
-drawn in code: ask the picture seat for a generated picture or film,
-or use the client's own picture or a supplied 3D model.
+**Not on client pages:** it draws a badge on a rope in code; objects
+are never drawn in code: ask the picture seat for a generated picture
+or film, or use the client's own picture or a supplied 3D model.
+Withdrawn.
 
 ## live-cursors
 

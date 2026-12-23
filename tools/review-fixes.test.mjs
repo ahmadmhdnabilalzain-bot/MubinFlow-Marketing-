@@ -256,7 +256,9 @@ test("E: only guide numbers reach the usage record, never words",
     const log = JSON.stringify(readUsage(path.join(root, "internal",
       "INT-shape")));
     assert.match(log, /"followed":"followed G1; broke G2"/);
-    assert.doesNotMatch(log, /Sara|971|softer/);
+    // a guide file's hash is hex and may hold any digits by chance
+    assert.doesNotMatch(log.replace(/"[0-9a-f]{16,}"/g, '""'),
+      /Sara|971|softer/);
   });
 
 test("C: the second ask passes the cap the client set", () => {

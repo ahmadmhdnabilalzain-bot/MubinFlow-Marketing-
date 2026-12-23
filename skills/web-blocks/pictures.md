@@ -188,17 +188,17 @@ Props (JSON):
 
 ## mockup-screen-clip
 
-**Withdrawn:** its device is built from shapes, not photographed;
-objects are never drawn in code: ask the picture seat for a generated
-picture or film, or use the client's own picture or a supplied 3D
-model.
+**Not on client pages:** its device is built from shapes, not
+photographed; objects are never drawn in code: ask the picture seat
+for a generated picture or film, or use the client's own picture or a
+supplied 3D model. Withdrawn.
 
 ## mockup-still
 
-**Withdrawn:** its boxes, bags, phones and shirts are built from
-shapes, not photographed; objects are never drawn in code: ask the
-picture seat for a generated picture or film, or use the client's own
-picture or a supplied 3D model.
+**Not on client pages:** its boxes, bags, phones and shirts are built
+from shapes, not photographed; objects are never drawn in code: ask
+the picture seat for a generated picture or film, or use the client's
+own picture or a supplied 3D model. Withdrawn.
 
 ## scene-sequence
 

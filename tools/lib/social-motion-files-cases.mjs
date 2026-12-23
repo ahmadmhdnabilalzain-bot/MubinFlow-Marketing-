@@ -57,7 +57,7 @@ out.files = { ids: Object.keys(files).sort(), once: Object.keys(files)
   none: filesText({}) };
 
 const geo = { family: 'type-in-motion', component: 'headline', props: {
-  text: { text: 'Dubai to Abu Dhabi', lang: 'en' }, y: 0.4 } };
+  text: { text: 'Dubai', lang: 'en' }, size: 96, y: 0.4 } };
 const q = (m, f = files) => motionRefusal({ ...geo, ...m }, f);
 out.refusals = {
   lottieOk: await q({ lottie: { file: 'tick-mark' } }),

@@ -10,8 +10,9 @@ import { catalogueSummary, motionRefusal, renderMotion }
   from './social-motion.mjs';
 import { standInPng } from './social-pictures.mjs';
 
-const geo = { family: 'geo', component: 'geo-route', props: {
-  from: 'dubai', to: 'abu-dhabi', lang: 'en', duration: 12 } };
+// a headline stands where the drawn map route did
+const geo = { family: 'type-in-motion', component: 'headline', props: {
+  text: { text: 'Dubai', lang: 'en' }, size: 96, y: 0.4 } };
 const out = {};
 const cat = await catalogueSummary();
 out.told = cat.includes('"prores"');

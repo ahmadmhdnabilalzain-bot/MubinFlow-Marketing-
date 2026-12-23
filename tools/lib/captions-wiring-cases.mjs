@@ -21,9 +21,9 @@ process.env.CAPTIONS_REAL_PYTHON = process.env.CAPTIONS_PYTHON
   || 'python3';
 process.env.CAPTIONS_PYTHON = stub;
 
-const route = { from: 'dubai', to: 'abu-dhabi', lang: 'en',
-  duration: 60 };
-const geo = { family: 'geo', component: 'geo-route', props: route };
+// a headline stands where the drawn map route did
+const geo = { family: 'type-in-motion', component: 'headline', props: {
+  text: { text: 'Dubai', lang: 'en' }, size: 96, y: 0.4 } };
 const en = { lang: 'en', audio: 'voice.wav', model: 'small' };
 const out = {};
 const cat = await catalogueSummary();

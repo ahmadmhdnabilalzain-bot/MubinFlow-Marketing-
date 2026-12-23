@@ -32,6 +32,13 @@ function driFaults(n) {
     .map((x) => `it uses drei's ${x}, which is not a listed helper`);
 }
 
+/** A whole 3D library handed on or loaded as one value, so its solids
+ * could be picked by a built-up name. */
+const passesOn = (n, from) => /^three($|\/addons$)/.test(from)
+  && (n.type === 'ExportAllDeclaration' || n.type === 'ImportExpression'
+    || n.type === 'CallExpression' || (n.specifiers ?? [])
+      .some((s) => s.type === 'ExportNamespaceSpecifier'));
+
 /** Plain reasons for every library the script loads. */
 export function importFaults(ast, { config }) {
   const out = [];
@@ -43,7 +50,7 @@ export function importFaults(ast, { config }) {
     else if (!listed(from, config)) out.push(`it loads "${from}", a `
       + 'library that is not listed');
     else if (from === '@react-three/drei') out.push(...driFaults(n));
-    else if (n.type === 'ExportAllDeclaration' && /^three/.test(from)) {
+    else if (passesOn(n, from)) {
       out.push('it passes a whole 3D library on under another name');
     }
   });
