@@ -158,21 +158,20 @@ fifth.
 A click on a name jumps there: the fourth chapter's title is up about 1 s
 after the click (3:52 on 015).
 
-Menu: closed, a three-bar mark left of the logo; pointed at, a ring draws
-round it and it turns into a cross. Opening, from 4:42.3: a soft disc rushes
-from the mark and darkens the screen in 0.5 s; five pages (Experience,
-Roadmap, Team, News and info, Support) appear at different heights like
-points on orbits by 1.2 s, papers listed low left, a mail field low right,
-policy links and social marks at the foot. Pointing at a page turns its
-small star into a ringed orange point; nothing else moves. Closing
-returns to the same place in the flight. Main site: a top bar (game, experience, news, contact,
-marketplace) that drops in after some seconds; a fixed "early access" strip
-at the foot. On 055 the top bar is in at 53.6 s; pointing at Game drops three
-titles (Star Atlas, SAGE Labs, Holosim), the pointed row fills cyan, and the
-list stays open while the page scrolls, until the pointer moves again (67.5 s
-to 1:58). Pointing at Experience marks it teal; a click gives a white flash,
-then the emblem loader, about 6 s to the enter prompt. Phone: a burger opens
-a plain dark list.
+Menu: closed, a three-bar mark left of the logo; pointed at, a ring draws round
+it and it turns into a cross. Opening, from 4:42.3: a soft disc rushes from the
+mark and darkens the screen in 0.5 s; five pages (Experience, Roadmap, Team,
+News and info, Support) appear at different heights like points on orbits by
+1.2 s, papers listed low left, a mail field low right, policy links and social
+marks at the foot. Pointing at a page turns its small star into a ringed orange
+point; nothing else moves. Closing returns to the same place in the flight.
+Main site: a top bar (game, experience, news, contact, marketplace) that drops
+in after some seconds; a fixed "early access" strip at the foot. On 055 the top
+bar is in at 53.6 s; pointing at Game drops three titles (Star Atlas, SAGE
+Labs, Holosim), the pointed row fills cyan, and the list stays open while the
+page scrolls, until the pointer moves again (67.5 s to 1:58). Pointing at
+Experience marks it teal; a click gives a white flash, then the emblem loader,
+about 6 s to the enter prompt. Phone: a burger opens a plain dark list.
 
 ## 10. Page changes
 
