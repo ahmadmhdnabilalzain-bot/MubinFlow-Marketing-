@@ -33,6 +33,7 @@ import {
   MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingShopOrder, MarketingBookingHolds, MarketingSiteBooking,
+  MarketingStockLedger,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, MarketingClientChange,
@@ -274,6 +275,7 @@ export const MARKETING_COLLECTIONS = {
   "shop-order": def(MarketingShopOrder, (r) => r.id),
   "site-booking": def(MarketingSiteBooking, (r) => r.id),
   "booking-holds": def(MarketingBookingHolds, (r) => r.id),
+  "stock-ledger": def(MarketingStockLedger, (r) => r.id),
   // The client's host access for the launch (a pointer, never the
   // token) and where their domain stands: one of each for a job.
   "job-host-access": def(MarketingHostAccess, (r) => r.jobNumber),

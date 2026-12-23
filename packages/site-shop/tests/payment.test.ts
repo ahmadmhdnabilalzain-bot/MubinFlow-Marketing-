@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  addToCart, buyerFromForm, confirmPayment, emptyCart, markDelivered,
-  placeOrder, recordedDoor, releaseStock, startPayment,
+  addToCart, buyerFromForm, confirmPayment, emptyCart, inStock,
+  markDelivered, placeOrder, recordedDoor, releaseStock, startPayment,
 } from "../src";
 import { ACCOUNT, NOW, buyerForm, fresh } from "./kit";
 
@@ -9,8 +9,8 @@ async function place(f = fresh(), id = "o1") {
   const c = addToCart(emptyCart(), f.catalog, "dates-ajwa", 2);
   const b = buyerFromForm(buyerForm());
   if (!c.ok || !b.ok) throw new Error("setup");
-  const o = placeOrder({ id, cart: c.value, catalog: f.catalog,
-    policy: f.policy, buyer: b.value, now: NOW });
+  const o = await placeOrder({ id, cart: c.value, catalog: f.catalog,
+    store: f.store, policy: f.policy, buyer: b.value, now: NOW });
   if (!o.ok) throw new Error(o.reason);
   await f.store.put(o.value);
   return f;
@@ -73,8 +73,9 @@ describe("only the door's word makes an order paid", () => {
     f.door.settle((await f.store.get("o1"))!.payRef!, "failed");
     const r = await confirmPayment(f.store, f.door, "o1", NOW);
     expect(r.ok && r.value.state).toBe("cancelled");
-    await releaseStock(f.store, f.catalog, "o1");
-    expect(f.catalog.products.get("dates-ajwa")?.stock).toBe(10);
+    await releaseStock(f.store, "o1");
+    expect((await inStock(f.store, f.catalog))
+      .products.get("dates-ajwa")?.stock).toBe(10);
   });
   it("cannot be marked delivered before payment", async () => {
     const f = await place();

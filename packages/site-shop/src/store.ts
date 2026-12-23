@@ -2,6 +2,7 @@
 // restart loses none.
 import type { MarketingStore } from "@payroll/marketing/marketing";
 import type { OrderStore } from "./orders";
+import { emptyLedger, type Ledger } from "./stock";
 import type { Order } from "./types";
 
 const orderOf = ({ client: _c, ...o }: { client: string }) => o as Order;
@@ -9,6 +10,24 @@ const orderOf = ({ client: _c, ...o }: { client: string }) => o as Order;
 export function storedOrders(store: MarketingStore, client: string):
 OrderStore {
   return {
+    async ledger(change) {
+      for (let tries = 0; tries < 50; tries++) {
+        const had = await store.get(client, "stock-ledger", "stock");
+        if (!had.ok && had.code !== "not-found") {
+          throw new Error(`the stock was not read: ${had.code}`);
+        }
+        const was: Ledger = had.ok ? { stated: had.record.stated,
+          taken: had.record.taken as Ledger["taken"] } : emptyLedger();
+        const next = change(was);
+        if (!next) return was;
+        const record = { client, id: "stock", ...next };
+        const r = had.ok
+          ? await store.replace(client, "stock-ledger", record, had.version)
+          : await store.create(client, "stock-ledger", record);
+        if (r.ok) return next;
+      }
+      throw new Error("the stock was not saved");
+    },
     async get(id) {
       const r = await store.get(client, "shop-order", id);
       if (r.ok) return orderOf(r.record);

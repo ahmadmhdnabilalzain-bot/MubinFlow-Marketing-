@@ -5,6 +5,9 @@
 import { openPayment, type PayDoor } from "./payment";
 import type { Catalog } from "./catalog";
 import {
+  delivered, emptyLedger, remaining, unreserved, type Ledger,
+} from "./stock";
+import {
   fail, ok, type Merchant, type Order, type Result,
 } from "./types";
 
@@ -13,11 +16,26 @@ export type OrderStore = {
   /** Creates or replaces; rejects when the order was not saved. */
   put(order: Order): Promise<void>;
   all(): Promise<Order[]>;
+  /** One conditional write of the stock ledger: `change` is asked
+   * again if another writer came first; null writes nothing. Gives
+   * the ledger as it then stands. */
+  ledger(change: (l: Ledger) => Ledger | null): Promise<Ledger>;
 };
+
+/** The client's catalogue with what is still there to sell. */
+export async function inStock(store: OrderStore, catalog: Catalog):
+Promise<Catalog> {
+  return remaining(await store.ledger(() => null), catalog);
+}
 
 export function memoryStore(): OrderStore {
   const m = new Map<string, Order>();
+  let held = emptyLedger();
   return {
+    ledger: async (change) => {
+      held = change(structuredClone(held)) ?? held;
+      return structuredClone(held);
+    },
     get: async (id) => structuredClone(m.get(id)),
     put: async (o) => { m.set(o.id, structuredClone(o)); },
     all: async () => [...m.values()].map((o) => structuredClone(o)),
@@ -96,28 +114,16 @@ export async function confirmPayment(
   return ok(next);
 }
 
-const releasing = new WeakMap<OrderStore, Set<string>>();
-
-/** Puts the stock back when an order is cancelled before payment,
- * once for each order: the order itself records that it was done. */
-export async function releaseStock(
-  store: OrderStore, catalog: Catalog, id: string,
-): Promise<void> {
-  const busy = releasing.get(store) ?? new Set<string>();
-  releasing.set(store, busy);
-  if (busy.has(id)) return;
-  busy.add(id);
-  try {
-    const order = await store.get(id);
-    if (order?.state !== "cancelled" || order.stockReleased) return;
+/** Puts the stock back when an order is cancelled before payment;
+ * asked again, there is nothing more to put back. */
+export async function releaseStock(store: OrderStore, id: string):
+Promise<void> {
+  const order = await store.get(id);
+  if (order?.state !== "cancelled") return;
+  await store.ledger((l) => unreserved(l, id));
+  if (!order.stockReleased) {
     await store.put({ ...order, stockReleased: true });
-    for (const l of order.lines) {
-      const p = catalog.products.get(l.productId);
-      if (p) {
-        catalog.products.set(p.id, { ...p, stock: p.stock + l.qty });
-      }
-    }
-  } finally { busy.delete(id); }
+  }
 }
 
 /** The client marks the goods delivered; refunds count from here. */
@@ -131,5 +137,6 @@ export async function markDelivered(
   }
   const next: Order = { ...o.value, state: "fulfilled", deliveredAt: now };
   await store.put(next);
+  await store.ledger((l) => delivered(l, id));
   return ok(next);
 }

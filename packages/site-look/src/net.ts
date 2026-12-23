@@ -34,7 +34,10 @@ const NO_SUBMIT = `${NAME_SHIM}
 document.addEventListener("submit", (e) =>
   e.preventDefault(), true);
 HTMLFormElement.prototype.submit = () => undefined;
-HTMLFormElement.prototype.requestSubmit = () => undefined;`;
+HTMLFormElement.prototype.requestSubmit = () => undefined;
+navigator.sendBeacon = () => true;
+window.open = () => null;
+window.SharedWorker = undefined;`;
 
 function end(net: Net, why: string) {
   if (net.stop !== null) return;
@@ -53,7 +56,7 @@ async function decide(net: Net, guard: Guard, cdp: CDPSession,
   let why: string | null = null;
   if (skipMedia && e.resourceType === "Media") {
     why = "video and audio left unloaded";
-  } else if (!["GET", "HEAD"].includes(e.request.method)) {
+  } else if (!READS.includes(e.request.method)) {
     why = `${e.request.method} not sent`;
   } else {
     why = await guard.request(e.request.url, page);
@@ -67,6 +70,23 @@ async function decide(net: Net, guard: Guard, cdp: CDPSession,
   await done.catch(() => undefined);
 }
 
+const READS = ["GET", "HEAD"];
+
+/** The protocol's watch below sees the page and no other. This one is
+ * the whole window's: a frame of another site, a worker or a window the
+ * page opens sends nothing either, and such a window is shut. */
+async function readOnly(context: BrowserContext, page: Page, net: Net) {
+  await context.route("**/*", async (route) => {
+    const method = route.request().method();
+    if (READS.includes(method)) return route.fallback();
+    net.blocked.push(`${method} not sent`);
+    await route.abort("blockedbyclient").catch(() => undefined);
+  });
+  context.on("page", (p) => {
+    if (p !== page) void p.close().catch(() => undefined);
+  });
+}
+
 /** Starts watching a context and its page. */
 export async function watch(context: BrowserContext, page: Page,
   guard: Guard, opts: WatchOptions = {}): Promise<Net> {
@@ -75,6 +95,7 @@ export async function watch(context: BrowserContext, page: Page,
     console: [], blocked: [], refused: new Map(), stop: null,
     onStop: undefined };
   await context.addInitScript(NO_SUBMIT);
+  await readOnly(context, page, net);
   const cdp = await context.newCDPSession(page);
   const tree = await cdp.send("Page.getFrameTree");
   cdp.on("Fetch.requestPaused", (e) => { void decide(net, guard, cdp,

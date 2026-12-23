@@ -4,6 +4,8 @@
 import type { Catalog } from "./catalog";
 import { arabicDigits, findCardData } from "./card-guard";
 import { MAX_QTY } from "./cart";
+import type { OrderStore } from "./orders";
+import { reserved, unreserved } from "./stock";
 import {
   EMIRATES, fail, ok, type Buyer, type Cart, type Emirate, type Order,
   type Policy, type Result,
@@ -68,25 +70,35 @@ function priceLines(cart: Cart, catalog: Catalog): Result<Order["lines"]> {
   return ok(lines);
 }
 
-/** Builds the order from the cart; takes the stock it holds. */
-export function placeOrder(args: {
+/** Takes the stock and keeps the order; refused, nothing is taken. */
+export async function placeOrder(args: {
   id: string; cart: Cart; catalog: Catalog; policy: Policy;
-  buyer: Buyer; now: string;
-}): Result<Order> {
-  const { id, cart, catalog, policy, buyer, now } = args;
+  buyer: Buyer; now: string; store: OrderStore;
+}): Promise<Result<Order>> {
+  const { id, cart, catalog, policy, buyer, now, store } = args;
   if (cart.lines.length === 0) return fail("empty-cart", "the cart is empty");
   const ready = policyReady(policy, buyer.emirate);
   if (!ready.ok) return ready;
   const priced = priceLines(cart, catalog);
   if (!priced.ok) return priced;
   const lines = priced.value;
-  for (const l of lines) {
-    const p = catalog.products.get(l.productId)!;
-    catalog.products.set(p.id, { ...p, stock: p.stock - l.qty });
-  }
+  if (await store.get(id)) return fail("order-exists", `order ${id} is made`);
+  let took = false;
+  await store.ledger((l) => {
+    const next = reserved(l, catalog, id, lines);
+    took = !!next;
+    return next;
+  });
+  if (!took) return fail("no-stock", "an item is no longer available");
   const goods = lines.reduce((s, l) => s + l.unitFils * l.qty, 0);
   const deliveryFils = policy.delivery[buyer.emirate]!.fils;
-  return ok({ id, lines, deliveryFils, totalFils: goods + deliveryFils,
-    buyer, merchantRef: policy.merchant.accountRef,
-    state: "awaiting-payment", placedAt: now });
+  const order: Order = { id, lines, deliveryFils,
+    totalFils: goods + deliveryFils, buyer,
+    merchantRef: policy.merchant.accountRef,
+    state: "awaiting-payment", placedAt: now };
+  try { await store.put(order); } catch (e) {
+    await store.ledger((l) => unreserved(l, id));
+    throw e;
+  }
+  return ok(order);
 }

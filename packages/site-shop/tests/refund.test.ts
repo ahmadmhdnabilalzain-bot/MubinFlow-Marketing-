@@ -12,8 +12,8 @@ async function delivered(product = "dates-ajwa", rule?: RefundRule) {
   const c = addToCart(emptyCart(), f.catalog, product, 1);
   const b = buyerFromForm(buyerForm());
   if (!c.ok || !b.ok) throw new Error("setup");
-  const o = placeOrder({ id: "o1", cart: c.value, catalog: f.catalog,
-    policy: f.policy, buyer: b.value, now: NOW });
+  const o = await placeOrder({ id: "o1", cart: c.value, catalog: f.catalog,
+    store: f.store, policy: f.policy, buyer: b.value, now: NOW });
   if (!o.ok) throw new Error(o.reason);
   await f.store.put(o.value);
   await startPayment(f.store, f.door, f.policy.merchant, "o1", "https://x");
