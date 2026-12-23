@@ -15169,7 +15169,7 @@
   },
   {
    "id": "org/client-arabic/en.json",
-   "rules": 6,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"Break the loop: each old address must end at \", ⏎ \"Each ",
@@ -21800,11 +21800,12 @@
   },
   {
    "id": "packages/contract/src/marketing-host-access.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Secrets port, never the token; the domain record is ",
-    "what the launch"
+    "what the launch ⏎ /** The host's non-secret facts, by ",
+    "field name; never a key. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27687,6 +27688,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/team-notice.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// host's own notification, at most one message for each ",
+    "matter."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/team-notice.test.ts"
    ]
   },
   {
@@ -37037,6 +37051,20 @@
    ]
   },
   {
+   "id": "packages/site-deploy/src/launch/host-check.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* sealed. `refuse` codes name the field that is wrong. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-deploy/src/launch/names.ts",
    "rules": 1,
    "kinds": "website",
@@ -41987,6 +42015,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/client-told.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// sent), their setting can be read, and the window is ",
+    "their own, never ⏎ /** The messages that told the client ",
+    "of it; all must have gone. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/silence-told.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/clock-time.ts",
    "rules": 1,
    "kinds": "all",
@@ -42100,7 +42142,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-client.test.ts"
+    "packages/worker-service/tests/logo-client.test.ts",
+    "packages/worker-service/tests/silence-told.test.ts"
    ]
   },
   {
@@ -42275,7 +42318,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/order-timing.test.ts"
+    "packages/worker-service/tests/order-timing.test.ts",
+    "packages/worker-service/tests/team-matter.test.ts"
    ]
   },
   {

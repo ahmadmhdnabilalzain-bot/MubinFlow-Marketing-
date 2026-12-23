@@ -2056,3 +2056,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   make the screens; the faults the creative director still held on it are mended
   before he sees them, and no hand-made screen takes their place (4wx). He says
   yes to the finished screens before they go in.
+- 5ad: that batch is refused and none of it is joined. No worker session makes a
+  visual: a design enters the library only when our own seats made it with their
+  guides opened, its pictures were generated, the creative director passed it
+  and he said yes. A count is never a reason to add one; one finished design is
+  shown to him before a second is started.

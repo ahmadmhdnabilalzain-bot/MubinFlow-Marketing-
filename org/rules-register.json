@@ -29266,6 +29266,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ad",
+   "source": {
+    "ledger": "5ad",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"what are these? didnt i say all pictures have to be ",
+    "generated and we dont use such cheap quality\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/library-door.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
