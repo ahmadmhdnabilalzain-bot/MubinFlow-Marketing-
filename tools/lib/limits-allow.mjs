@@ -100,12 +100,17 @@ export const ALLOW = [
     // under it the reader got an error page or an empty shell, not a page
     ['action-gaps.mjs', 'stdout.length > 600'],
   ]),
+  ...stays('a search query: a long description is shortened to what a '
+    + 'search carries; the order keeps it whole', [
+    ['concept-rivals.mjs', 'MAX_WORDS'],
+  ]),
   ...stays('untrusted web text: one short sentence an item, so that no '
     + 'passage of a researched page is carried into a prompt', [
     ['web-guide.mjs', 'MAX.text'],
   ]),
   ...stays('not a limit: a date, a hash or a binary file header', [
     ['social-order-wiring.mjs', 'toISOString().slice(0, 10)'],
+    ['web-shader-kept.mjs', ".digest('hex').slice(0, 24)"],
     ['note-overlap.mjs', 'sha256'], ['order-consistency.mjs', 'sha256'],
     ['spend-rule.mjs', 'uae(Date.now())'],
     ['rules-assets.mjs', 'b.length > 24'],
