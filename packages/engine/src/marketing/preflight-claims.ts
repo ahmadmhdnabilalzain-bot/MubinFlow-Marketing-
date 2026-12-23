@@ -19,7 +19,7 @@ import {
   MARKETING_COMPARATIVES, MARKETING_FINANCE, MARKETING_HEALTH,
   MARKETING_NO_EVIDENCE, MARKETING_SUPERLATIVES,
 } from "./preflight-words";
-import { marketingArabicNormalise } from "./arabic-normalise";
+import { marketingClaimSupported } from "./preflight-claim-match";
 import {
   MARKETING_CHILD_WORDS, MARKETING_ENDORSEMENT,
   MARKETING_RISK_REDUCTION, MARKETING_SAFETY_CHILD,
@@ -78,27 +78,25 @@ function numberHits(normalised: string): MarketingPreflightHit[] {
 
 type Ev = z.infer<typeof Evidence>;
 
-function covers(e: Ev, hit: MarketingPreflightHit, text: string): boolean {
+function covers(e: Ev, hit: MarketingPreflightHit, raw: string):
+  boolean {
   const topic = hit.entry.topic;
   const kind = topic.startsWith("finance") ? "finance"
     : topic.startsWith("health") ? "health" : topic;
-  if (e.topic !== kind) return false;
-  const w = marketingArabicNormalise(e.wording);
-  const from = text.lastIndexOf(" ", hit.place.start - 1) + 1;
-  const to = text.indexOf(" ", hit.place.end + 40);
-  const near = text.slice(from, to === -1 ? text.length : to);
-  return w !== "" && (near.includes(w) || w.includes(hit.place.excerpt));
+  return e.topic === kind
+    && marketingClaimSupported(raw, hit.place.excerpt, e.wording);
 }
 
-function judge(h: MarketingPreflightHit, ev: Ev[], text: string,
+function judge(h: MarketingPreflightHit, ev: Ev[], raw: string,
   today: string): MarketingPreflightFinding | null {
-  const have = ev.filter((e) => covers(e, h, text));
+  const have = ev.filter((e) => covers(e, h, raw));
   const q = `"${h.place.excerpt}"`;
   const need = NEEDS[h.entry.topic];
   if (have.length === 0) return marketingPreflightFinding(
     `${h.entry.topic}-without-evidence`,
-    `${q} is a ${h.entry.topic} claim with no evidence attached`
-    + (need ? `; it needs ${need}.` : "."), h);
+    `${q} is a ${h.entry.topic} claim with no evidence attached for what `
+    + `it says (thing, scope and figure)${need ? `; it needs ${need}.` : "."}`,
+    h);
   if (have.every((e) => e.expiresOn < today)) return marketingPreflightFinding(
     `${h.entry.topic}-evidence-expired`,
     `The evidence for ${q} ran out before ${today}.`, h);
@@ -143,7 +141,7 @@ export function marketingPreflightClaims(input: unknown):
     ...numberHits(text),
   ], text).filter((h) => !person.some((q) => q.place.start <= h.place.start
     && q.place.end >= h.place.end));
-  const holds = hits.map((h) => judge(h, p.data.evidence, text,
-    p.data.today)).filter((x): x is MarketingPreflightFinding => x !== null);
+  const holds = hits.map((h) => judge(h, p.data.evidence,
+    p.data.text, p.data.today)).filter((x): x is MarketingPreflightFinding => x !== null);
   return marketingPreflightResult("claims", [...holds, ...unclear]);
 }

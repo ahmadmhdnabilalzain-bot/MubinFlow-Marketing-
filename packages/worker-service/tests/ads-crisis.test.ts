@@ -4,8 +4,8 @@
 // does. The ad doors are recorded stand-ins (4uo); nothing is real.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { spikeBaseline } from "../../engine/src/marketing/spike-detect";
-import type { SpikeBaseline } from "../../engine/src/marketing/spike-detect";
+import { spikeBaseline } from "@payroll/engine/marketing";
+import type { SpikeBaseline } from "@payroll/engine/marketing";
 import {
   adsCrisisJobs, CRISIS, crisisReplyGate, crisisSpendGate, guardReplies,
   guardSpend, PLAYBOOK, recordedNegative, type CrisisLift, type CrisisState,
