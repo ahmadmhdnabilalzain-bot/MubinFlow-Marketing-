@@ -13103,6 +13103,127 @@
    "match": "skills/media-generation/SKILL.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": "skills/taste/library/websites/landonorris.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/messenger-abeto.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/star-atlas.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/tracing-art.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/siena-film.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/index.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/forge-automotive.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/rivian.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/lightship.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/pebble.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/polestar.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }

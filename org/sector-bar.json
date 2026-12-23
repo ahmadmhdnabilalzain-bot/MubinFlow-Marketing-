@@ -46,7 +46,7 @@
     },
     {
      "name": "Tracing Art",
-     "url": null,
+     "url": "https://www.getty.edu/tracingart/",
      "studied": null,
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
@@ -58,7 +58,7 @@
     },
     {
      "name": "Siena Film Foundation",
-     "url": null,
+     "url": "https://siena.film/",
      "studied": null,
      "madeBy": [
       "Built by Niccolò Miranda — Awwwards Site of the Month"
@@ -66,7 +66,8 @@
      "ownerSees": [
       "Uses cinematic WebGL camera rigs, film-grain shaders, and 3D",
       "spatial galleries that feel like stepping inside a movie set."
-     ]
+     ],
+     "note": "award and studio pages disagree on the credit"
     }
    ]
   },
@@ -76,7 +77,7 @@
    "references": [
     {
      "name": "Forge Automotive",
-     "url": null,
+     "url": "https://forgeautomotive.co.uk/",
      "studied": null,
      "madeBy": [
       "Built by 12 — Awwwards Developer Award"
@@ -100,12 +101,15 @@
     },
     {
      "name": "Lightship",
-     "url": "https://lightshiprv.com/",
+     "url": "https://www.lightshiprv.com/",
      "studied": null,
      "ownerSees": [
       "Uses real-time 3D mechanical animations synced to scroll to",
       "demonstrate the aerodynamic roof expanding and solar arrays",
       "deploying."
+     ],
+     "madeBy": [
+      "Locomotive with Manual"
      ]
     },
     {
@@ -160,16 +164,20 @@
     },
     {
      "name": "Explore Primland",
-     "url": "https://ownprimland.com/",
+     "url": "https://explore.ownprimland.com/",
      "studied": null,
      "ownerSees": [
       "Replaces flat property maps with a live, cloud-draped 3D",
       "topographic terrain model of a Blue Ridge Mountain resort."
-     ]
+     ],
+     "madeBy": [
+      "Outpost"
+     ],
+     "note": "ownprimland.com is the separate sales site"
     },
     {
      "name": "Springs",
-     "url": null,
+     "url": "https://springs.estate/",
      "studied": null,
      "madeBy": [
       "Built by Vide Infra"
@@ -181,7 +189,7 @@
     },
     {
      "name": "Casa Momo",
-     "url": null,
+     "url": "https://www.casamomo.at/",
      "studied": null,
      "madeBy": [
       "Built by Lucas Roßmann — Awwwards Developer Award"
@@ -189,7 +197,8 @@
      "ownerSees": [
       "Uses tactile 3D spatial rooms and smooth WebGL camera panning to",
       "tour architectural interiors."
-     ]
+     ],
+     "note": "the Graz apartments, not the Haarlem studio of that name"
     }
    ]
   },
@@ -199,7 +208,7 @@
    "references": [
     {
      "name": "Cartier Watches & Wonders",
-     "url": null,
+     "url": "https://www.cartier.com/en-fr/watchesandwonders",
      "studied": null,
      "madeBy": [
       "Built by Immersive Garden — Awwwards Site of the Month"
@@ -208,11 +217,12 @@
       "Lets visitors navigate six self-contained 3D architectural alcoves",
       "with ray-traced-style metallic reflections and interactive",
       "gestures."
-     ]
+     ],
+     "note": "the 2026 edition"
     },
     {
      "name": "Cartier, Le Choeur des Pierres",
-     "url": "https://www.cartier.com/",
+     "url": "https://www.cartier.com/en-fr/lechoeurdespierres",
      "studied": null,
      "ownerSees": [
       "Uses high-precision WebGL gemstone refraction, caustics, and",
@@ -230,7 +240,11 @@
       "Submerges users in an interactive underwater WebGL world where you",
       "pilot a 3D diver through marine environments to uncover",
       "timepieces."
-     ]
+     ],
+     "madeBy": [
+      "Gucci with AQuest"
+     ],
+     "note": "gucci.com refuses automated visits; award pages only"
     },
     {
      "name": "Moncler Grenoble",
@@ -240,7 +254,8 @@
       "Uses real-time WebGL terrain mapping and particle snow shaders to",
       "turn winter outerwear collections into an interactive alpine",
       "expedition."
-     ]
+     ],
+     "note": "moncler.com refuses automated visits; no case page found"
     },
     {
      "name": "Dior Sauvage and Parfums",
@@ -250,7 +265,8 @@
       "Frequently deploys full-screen WebGL spatial environments with",
       "golden-hour atmospheric shaders and interactive 3D bottle",
       "inspection"
-     ]
+     ],
+     "note": "dior.com refuses automated visits; no case page found"
     }
    ]
   },
