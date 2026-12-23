@@ -38,8 +38,12 @@ export class Fetcher {
         .then((r): RobotsInfo => ({ status: r.status,
           text: r.status >= 200 && r.status < 300 ? r.body : null,
           robots: robotsFor(r.status, r.body) }),
-        (): RobotsInfo => ({ status: 0, text: null,
-          robots: robotsFor(0, "") }));
+        (e: Error): RobotsInfo => {
+          // redirects without end count as no file (RFC 9309)
+          const status = e instanceof RedirectLoop
+            || e.message === "too many redirects" ? 404 : 0;
+          return { status, text: null, robots: robotsFor(status, "") };
+        });
       this.cache.set(origin, p);
     }
     return p;

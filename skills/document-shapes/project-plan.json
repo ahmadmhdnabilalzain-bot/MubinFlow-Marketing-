@@ -1019,52 +1019,6 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema2"}
           },
-          "announcements": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "event": {
-                  "type": "string",
-                  "enum": [
-                    "ramadan-start",
-                    "ramadan-end",
-                    "eid-al-fitr",
-                    "arafat-day",
-                    "eid-al-adha",
-                    "hijri-new-year",
-                    "prophets-birthday"
-                  ]
-                },
-                "hijriYear": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                },
-                "date": {"$ref": "#/$defs/__schema2"},
-                "holidayDates": {
-                  "minItems": 1,
-                  "type": "array",
-                  "items": {"$ref": "#/$defs/__schema2"}
-                },
-                "source": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 100000,
-                  "aim": 200
-                },
-                "announcedOn": {"$ref": "#/$defs/__schema2"}
-              },
-              "required": [
-                "event",
-                "hijriYear",
-                "date",
-                "source",
-                "announcedOn"
-              ],
-              "additionalProperties": false
-            }
-          },
           "opens": {"type": "array", "items": {"$ref": "#/$defs/__schema2"}}
         },
         "required": [

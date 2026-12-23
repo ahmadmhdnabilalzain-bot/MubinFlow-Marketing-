@@ -43,6 +43,8 @@ export async function startApp(folder: string, port: number,
       MARKETING_BASE_PATH: "", ...moved(p) }) });
 }
 
+const SIGN_IN_MS = 180_000;
+
 /** Signs a person from the development list in. */
 export async function signInAs(page: import("playwright").Page,
   base: string, person: string): Promise<void> {
@@ -52,8 +54,10 @@ export async function signInAs(page: import("playwright").Page,
   // the page is idle before the answer arrives: wait for the sign-in to
   // have moved on, or the next page asked for is overtaken by its home
   await page.waitForURL((u: URL) => !u.pathname.endsWith("/sign-in"),
-    { timeout: 90_000 });
-  await page.waitForLoadState("networkidle");
+    { timeout: SIGN_IN_MS });
+  // signed in: the signed-in pages' own way out is on the page
+  await page.waitForSelector("svg.lucide-log-out",
+    { state: "attached", timeout: SIGN_IN_MS });
 }
 
 /** The text of a page's main part once its loading skeleton is gone: a

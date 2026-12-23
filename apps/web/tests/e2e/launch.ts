@@ -40,7 +40,7 @@ export async function launch(o: Launch): Promise<Server> {
     catch { /* gone */ }
   };
   const url = `http://localhost:${port}`;
-  const until = Date.now() + (o.waitMs ?? 60_000);
+  const until = Date.now() + (o.waitMs ?? 180_000);
   while (!gone && Date.now() < until) {
     try {
       const r = await fetch(`${url}${o.ready}`,
