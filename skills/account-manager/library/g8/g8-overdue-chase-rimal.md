@@ -29,9 +29,9 @@ is not sent: the dispute is ours, the date is agreed.
 
 INV-090 is older than 180 days from issue. It is small, the work was
 accepted, and the client has stopped replying. The managing director
-agent receives the case; counsel is asked about a demand letter. The account manager keeps
-contact warm with a statement of account, and pauses new scope under the
-contract's suspension clause.
+agent receives the case; counsel is asked about a demand letter. The
+account manager keeps contact warm with a statement of account, and
+pauses new scope under the contract's suspension clause.
 
 ## What the example shows
 
