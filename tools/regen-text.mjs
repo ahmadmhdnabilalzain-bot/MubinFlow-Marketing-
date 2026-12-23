@@ -20,7 +20,7 @@ export const STEPS = [
     check: node('tools/build-agents.mjs', '--check') },
   { name: 'knowledge pool', make: node('tools/build-pool.mjs'),
     check: ['tools/regen-text.mjs', '--pool'] },
-  { name: 'pool record', make: node('tools/pool.mjs', 'ingest-generated'),
+  { name: 'pool record', make: node('tools/regen-text.mjs', '--record'),
     check: node('tools/pool.mjs', 'ingest-check') },
   { name: 'rules register',
     make: node('tools/rules-register.mjs', 'build'),
@@ -82,6 +82,9 @@ async function main() {
     process.exitCode = (await sweepCurrent()) ? 0 : 1;
   } else if (process.argv.includes('--pool')) {
     process.exitCode = (await poolCurrent()) ? 0 : 1;
+  } else if (process.argv.includes('--record')) {
+    const { record } = await import('./lib/regen-record.mjs');
+    process.exitCode = record(ROOT);
   } else if (process.argv.includes('--check')) {
     const names = stale();
     console.log(line(names));
