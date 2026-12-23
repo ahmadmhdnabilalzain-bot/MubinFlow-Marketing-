@@ -93,7 +93,10 @@ describe("the search order's client doors", () => {
       await p.click("button:has-text('Send for revision')");
       await p.waitForSelector("main [role=status]");
       await p.goto(`${app.url}${at("S3")}`);
-      expect(await main(p)).toMatch(/preparing|revision rounds are used/i);
+      // the first of two rounds: it is being redone, none is used up
+      const after = await main(p);
+      expect(after).toMatch(/preparing/i);
+      expect(after).not.toMatch(/revision rounds are used/i);
       await ctx.close();
     }, 180_000);
 
