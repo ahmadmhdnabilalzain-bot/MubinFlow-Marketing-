@@ -1,4 +1,4 @@
-import { it } from "vitest";
+import { expect, it } from "vitest";
 import { writeFileSync } from "node:fs";
 // Free dry run of results teaching the agents through the host's own
 // clock jobs (LEDGER 4wl, 4vc): the real host-prod runner steps over a
@@ -82,6 +82,11 @@ it("the dry run through the host clock", async () => {
   say();
   say(`== TICK 1 (${h.time.iso()}): the runner's steps ==`);
   const t1 = await runnerTick(h, steps, "r");
+  expect(t1.some((s) => s.ran)).toBe(true);
+  for (const c of CLIENTS) {
+    expect((await lessonStoreOf(recs, c)).list(c).length,
+      `${c} got no proposed lesson`).toBeGreaterThan(0);
+  }
   say(t1.map((s) => `${s.step}:${s.ran ? "ran" : "skipped"}`).join(" "));
   for (const c of CLIENTS) {
     const s = await lessonStoreOf(recs, c);
@@ -98,6 +103,7 @@ it("the dry run through the host clock", async () => {
     CLIENTS[0]!)).list(CLIENTS[0]!)[0]!.id, "approve", "ppc-specialist",
   at, "x");
   say(`ppc-specialist (the maker) tries: ${JSON.stringify(bad)}`);
+  expect(bad.ok, "the maker approved their own lesson").toBe(false);
   for (const c of CLIENTS) {
     for (const l of (await lessonStoreOf(recs, c)).list(c)) {
       await decideLesson(env, c, l.id, "approve", "account-manager", at,
@@ -115,6 +121,8 @@ it("the dry run through the host clock", async () => {
   const t2 = await runnerTick(h, steps, "r");
   say(t2.map((s) => `${s.step}:${s.ran ? "ran" : "skipped"}`).join(" "));
   const got = await recs.get<unknown>(CANDIDATES, "2027-01");
+  expect(got, "no agency candidates were exported").toBeDefined();
+  expect(JSON.stringify(got)).not.toContain("fixture-dates");
   say("agency candidates for the lead (no client data):");
   say(JSON.stringify(got, null, 1));
   say();

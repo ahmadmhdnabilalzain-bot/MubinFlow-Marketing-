@@ -65,11 +65,14 @@ test('asking for a slow package does not stop the process', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'slow-probe-'));
   const slow = path.join(dir, 'python');
   fs.writeFileSync(slow, '#!/bin/sh\nsleep 2\n', { mode: 0o755 });
+  // the event loop must keep turning while the slow program runs
+  let turns = 0;
+  const beat = setInterval(() => { turns++; }, 50);
   const t0 = Date.now();
-  let answered = 0;
-  setTimeout(() => { answered = Date.now() - t0; }, 100);
   await missingOutside({ env: { ARABIC_TOOLS_PYTHON: slow },
     service: 'website' });
+  clearInterval(beat);
   fs.rmSync(dir, { recursive: true });
-  assert.ok(answered > 0 && answered < 1000, `answered at ${answered} ms`);
+  assert.ok(Date.now() - t0 >= 1500, 'the slow program was not asked');
+  assert.ok(turns >= 5, `the loop turned ${turns} times`);
 });

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.FLOOR_ADDED_ROOT || path.join(here, '..');
@@ -78,7 +79,7 @@ test('each sector file studies its three kept sites on every point', () => {
         assert.ok(x.body.includes(`- ${f}:`), `${s}/${x.head}: no ${f}`);
       }
     }
-    for (const e of c.filter((e) => e.sector === s && e.kept)) {
+    for (const e of nonEmpty(c.filter((e) => e.sector === s && e.kept))) {
       const host = new URL(e.url).host.replace(/^www\./, '');
       assert.ok(sites.some((x) => x.head.includes(`(${host})`)), host);
     }
@@ -102,7 +103,8 @@ test('every kept site has a measured speed line', () => {
 
 test('sources.md cites every kept site', () => {
   const src = read(path.join(ROOT, 'skills/web-developer/sources.md'));
-  for (const e of JSON.parse(read(CANDIDATES)).filter((x) => x.kept)) {
+  for (const e of
+    nonEmpty(JSON.parse(read(CANDIDATES)).filter((x) => x.kept))) {
     assert.ok(src.includes(`- url: ${e.url}\n`), e.url);
   }
 });

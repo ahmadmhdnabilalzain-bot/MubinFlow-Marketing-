@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -96,7 +97,7 @@ test('the SEO pack names the rivals and the bar', () => {
 
 test('no starter depends on a smooth-scroll library', () => {
   const dir = 'skills/web-developer/templates';
-  for (const d of fs.readdirSync(path.join(ROOT, dir))) {
+  for (const d of nonEmpty(fs.readdirSync(path.join(ROOT, dir)))) {
     const pj = path.join(dir, d, 'package.json');
     if (fs.existsSync(path.join(ROOT, pj))) {
       assert.ok(!/lenis/i.test(rd(pj)), `${pj} names lenis`);

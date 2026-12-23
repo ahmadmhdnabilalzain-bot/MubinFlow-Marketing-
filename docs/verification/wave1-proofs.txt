@@ -57,3 +57,14 @@ command: npx vitest run tests/e2e/arabic-screens.test.ts (apps/web)
 command: npx vitest run tests/e2e/concepts-picked.test.ts (apps/web)
 1 passed: the pick shows as locked, no change form; worker-service suite
 943 passed, 2 skipped. The logo pick window is untouched.
+
+8. The strengthened checks
+command: node --import tsx --test (the eight files)
+# NO FILM PROOF IS FILED: nothing here shows a film was watched and passed (0 delivered films)
+# tests 63
+# pass 63
+# fail 0
+
+9. Tests that cannot fail, over the whole repository
+command: node tools/weak-tests.mjs
+weak tests: none new; 608 filed

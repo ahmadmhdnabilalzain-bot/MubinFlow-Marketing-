@@ -95,7 +95,7 @@ test("5 at least 30 questions, a third expert, 6 selection", () => {
     sel += heads.filter((h) => /\(selection\)/.test(h)).length;
   }
   assert.ok(qs >= 30, `${qs} questions`);
-  assert.ok(expert * 3 >= qs * 0.3, `${expert} expert`);
+  assert.ok(expert * 3 >= qs, `${expert} of ${qs} expert`);
   assert.ok(sel >= 6, `${sel} selection`);
 });
 

@@ -1,7 +1,9 @@
 // The creative director's judge of a picture step (LEDGER 4ld, 4kp):
 // refused under the owner's judging hold (4oj), signed only after an
 // approved review of that same version, never by the client. The hold
-// is the real one, untouched; verdicts are stand-ins at function level.
+// read here is a test file (MF_JUDGING_HOLD_FILE), held or lifted by
+// each test, so the suite says the same whatever the owner's file
+// says; verdicts are stand-ins at function level.
 import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,6 +19,17 @@ import { approvalProblems, selfSignProblems } from './lib/step-loop.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 
 const STEP = 'website-visuals';
+const holdFile = (hold) => {
+  const at = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'hold-')),
+    'hold.json');
+  fs.writeFileSync(at, JSON.stringify(hold));
+  return at;
+};
+const HELD = holdFile({ held: true, needs: ['4og'] });
+const LIFTED = holdFile({ held: false, needs: [] });
+process.env.MF_JUDGING_HOLD_FILE = HELD;
+// an empty judged-run list, named so that the list is asked (4wq)
+process.env.MF_JUDGED_RUNS_FILE = holdFile({ runs: [] });
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-'));
   const png = path.join(dir, 'a.png');
@@ -46,6 +59,17 @@ test('under the hold: it waits, asks no model and signs nothing',
     assert.equal(JSON.parse(fs.readFileSync(file)).signed.includes(STEP),
       false);
   });
+
+test('lifted, the judging hold is no longer a reason to wait', async () => {
+  process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+  try {
+    assert.equal(judgingHeld(), false);
+    const { file } = order();
+    const r = await judgeStep({ file, step: STEP, flow: {}, deps: {} });
+    assert.equal(r.ok, false);
+    assert.doesNotMatch(r.message, /4oj/);
+  } finally { process.env.MF_JUDGING_HOLD_FILE = HELD; }
+});
 
 test('a signed step is left as it is', async () => {
   const { file, o } = order();
