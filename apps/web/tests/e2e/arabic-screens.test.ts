@@ -9,6 +9,11 @@ import { createCanvas } from "@napi-rs/canvas";
 import { fileRecords } from
   "../../../../packages/worker-service/src/records";
 import { CLIENT, jobWorld } from "../job-world";
+import {
+  logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder, standInMakers,
+} from "@payroll/marketing-worker-service";
+import { loadFixture } from
+  "../../../../packages/contract/tests/marketing-fixture";
 import { payOrder, seedConceptDoc, seedPreviews } from "../concept-seed";
 import { chromium, mainText, makeRun, signInAs, startApp, type Server }
   from "./kit";
@@ -38,6 +43,27 @@ let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 let page: import("playwright").Page;
 let ids: Record<string, string>;
+let logo = "";
+
+/** A paid logo order with its ideas, for the logo screen. */
+async function seedLogo(w: Awaited<ReturnType<typeof jobWorld>>,
+  folder: string): Promise<string> {
+  const start = new Date(Date.now() + 2 * 86_400_000).toISOString();
+  const c = await w.w.flow.choose(CLIENT, "lean",
+    { start: start.slice(0, 10), days: 30 }, "logo-identity");
+  if (!c.ok) throw new Error(c.message);
+  const order = c.order.id, at = new Date().toISOString();
+  await payOrder(w.kit, order);
+  const r = fileRecords(path.join(folder, "service"));
+  await openLogoOrder(r, { client: CLIENT, order, at, regulated: false });
+  await markLogoPaid(r, CLIENT, order, { paid: true, event: { id: "e1",
+    amount: 1000, currency: "AED", at } });
+  const ev = logoEvents(r);
+  const made = await logoOrderPorts(ev, standInMakers(r, ev.list),
+    () => at).run(CLIENT, order, "routes", at);
+  if (!made.ok) throw new Error(made.message);
+  return order;
+}
 
 /** A watermark source picture and one month with a post shown. */
 async function seedSeen(folder: string, job: string, order: string) {
@@ -66,6 +92,11 @@ beforeAll(async () => {
   await seedPreviews(w.kit, w.job);
   await seedConceptDoc(w.kit, w.job);
   await payOrder(w.kit, w.orderId);
+  // a built site, so the job page shows its approval card
+  const build = loadFixture("website-build");
+  await w.kit.ports.store.create(CLIENT, "document", { client: CLIENT,
+    jobNumber: w.job, envelope: { ...(build["envelope"] as object),
+      client: CLIENT, version: 60 }, body: build["body"] } as never);
   // the study screen is for a content order: the client has one too
   const later = new Date(Date.now() + 90 * 86_400_000).toISOString();
   const social = await w.w.flow.choose(CLIENT, "standard",
@@ -73,6 +104,7 @@ beforeAll(async () => {
   if (!social.ok) throw new Error(social.message);
   ids = { "[job]": w.job, "[order]": w.orderId, "[id]": "instagram" };
   const folder = process.env["MARKETING_RUN_FOLDER"]!;
+  logo = await seedLogo(w, folder);
   const preview = await seedSeen(folder, w.job, w.orderId);
   await w.kit.close();
   app = await startApp(folder, 3172, preview);
@@ -188,7 +220,8 @@ describe("every client screen in Arabic on a phone", () => {
   }, 150_000);
   const screens = routes.filter((r) => r !== PIECE && !MOVED[r]);
   it.each(screens)("%s", async (route) => {
-    await check(route, route.replace(/\[\w+\]/g, (k) => ids[k]!));
+    await check(route, route.replace(/\[\w+\]/g, (k) =>
+      route.startsWith("/client/logo/") ? logo : ids[k]!));
   }, 150_000);
 });
 

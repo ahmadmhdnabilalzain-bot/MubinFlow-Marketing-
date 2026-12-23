@@ -1,8 +1,11 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CONSENT, handleOf, seatOf } from "../src/server/connect";
 import { CONFIG, ENV, prodKit } from "./prod-kit";
 import type { HostKit } from "../src/server/kit";
 
+// each test opens a whole production host with its own database: two to
+// three seconds alone, more on a busy machine
+vi.setConfig({ testTimeout: 30_000 });
 const open: HostKit[] = [];
 afterEach(async () => { while (open.length) await open.pop()!.close(); });
 

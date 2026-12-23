@@ -4,6 +4,7 @@
 import { Badge, Button, Card } from "../app";
 import { appLine } from "../../lib/app-lines";
 import type { WaitingPost } from "../../server/data/tiktok-choices";
+import { dateTime } from "../../lib/format";
 
 type L = "en" | "ar";
 type Send = (f: FormData) => Promise<void>;
@@ -18,8 +19,7 @@ const COMMERCIAL = [["none", "none"], ["brand_organic", "own"],
 const ROW = "flex min-h-11 items-center gap-3 app-t-body";
 
 /** The planned time as a UAE date and hour. */
-const gulf = (iso: string) => new Date(Date.parse(iso) + 4 * 3_600_000)
-  .toISOString().slice(0, 16).replace("T", " ");
+const gulf = (iso: string, l: L) => dateTime(l, iso);
 
 function Who({ p, l }: { p: WaitingPost; l: L }) {
   return <label className="grid gap-1 app-t-body">{w(l, "who")}
@@ -58,7 +58,8 @@ function Post({ p, l, save, answer }: { p: WaitingPost; l: L; save: Send;
       {p.choice ? <Badge tone="ok">{w(l, "chosen")}</Badge> : null}
     </div>
     <p dir="auto" className="app-t-body whitespace-pre-line">{p.caption}</p>
-    <p className="app-t-small">{w(l, "when", { when: gulf(p.publishAt) })}</p>
+    <p className="app-t-small">
+      {w(l, "when", { when: gulf(p.publishAt, l) })}</p>
     {answer ? <p role="status" data-testid="answer" className="app-t-body">
       {w(l, answer === "ok" ? "saved" : `failed-${answer}`)}</p> : null}
     <form action={save} className="grid gap-3">

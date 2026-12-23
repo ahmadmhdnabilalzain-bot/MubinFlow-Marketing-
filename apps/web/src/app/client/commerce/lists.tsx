@@ -9,6 +9,8 @@ import type { Locale } from "../../../i18n/config";
 import type { ownerLists } from "../../../server/commerce-node";
 import { actOnBooking, actOnOrder, confirmIt } from "./actions";
 import type { Say } from "./words";
+import { DOT } from
+  "../../../lib/format";
 
 type Lists = Awaited<ReturnType<typeof ownerLists>>;
 const ROW = "flex flex-wrap items-center justify-between gap-3 px-5 py-3 "
@@ -32,7 +34,7 @@ export function Bookings({ list, say, locale }:
   return <Card className="p-0"><ul className="m-0 list-none p-0">
     {list.map((b) => <li key={b.id} className={ROW} data-testid="booking">
       <span><bdi>{b.name}</bdi> · <bdi dir="ltr">{b.contact}</bdi>
-        <br /><span className="app-t-small">{when(b, locale)} ·{" "}
+        <br /><span className="app-t-small">{when(b, locale)}{DOT}
           {say(b.status)}</span>
         {!b.confirmedAt && b.status !== "cancelled" && <span
           className="app-t-small block" data-testid="call">
@@ -68,7 +70,7 @@ export function Orders({ list, say, locale, products }: {
           <bdi dir="ltr">{o.buyer.phone}</bdi><br />
           <span className="app-t-small">
             <bdi>{o.lines.map((l) => `${l.qty} × ${named(l.productId)}`)
-              .join(", ")}</bdi> · {money(o.totalFils, locale)} ·{" "}
+              .join(", ")}</bdi>{DOT}{money(o.totalFils, locale)}{DOT}
             {say(stateOf(o))}<br />
             <bdi>{o.buyer.address}</bdi>,{" "}
             {clientLine(`site-shop.${o.buyer.emirate}`)[locale]}</span></span>

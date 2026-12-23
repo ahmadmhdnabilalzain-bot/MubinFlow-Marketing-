@@ -2,6 +2,7 @@
 // job's records folder for the timeline (LEDGER 4yn). Loaded as Node
 // loads it (never bundled), like social-view-node; the seat check stays
 // with the caller, and only the seat's own client's keys are read.
+import { logoState } from "@payroll/marketing-worker-service";
 import { serviceRecords } from "./social-view-node";
 import type { AdsRaw, LogoRaw, SocialRaw } from "../lib/service-timeline";
 
@@ -43,6 +44,14 @@ Promise<AdsRaw> {
     config: await r?.get<AdsRaw["config"]>("ads-order-config", k),
     state: await r?.get<AdsRaw["state"]>("ads-order", k),
   };
+}
+
+/** The logo order's own step, when the client is the one asked. */
+export async function logoStep(client: string, order: string):
+Promise<"pick" | "review" | undefined> {
+  const r = await logoRaw(client, order);
+  const { step } = logoState(r.events, new Date().toISOString());
+  return step === "pick" || step === "review" ? step : undefined;
 }
 
 export type Halves = { logo?: string; website?: string };

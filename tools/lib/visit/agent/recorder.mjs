@@ -66,10 +66,15 @@ export function recorder(m) {
     });
     return { recording: now.name, size: rect(m.mode) };
   }
-  async function stop() {
-    if (!now) throw new Error('nothing is being recorded');
-    const { name, child, at } = now;
-    now.stopping = true;
+  /** A second stop while one is finalising is that same stop. */
+  function stop() {
+    if (!now) {
+      return Promise.reject(new Error('nothing is being recorded'));
+    }
+    now.stopping ??= finish(now);
+    return now.stopping;
+  }
+  async function finish({ name, child, at }) {
     child.stdin.write('q');
     const code = await child.done;
     now = null;

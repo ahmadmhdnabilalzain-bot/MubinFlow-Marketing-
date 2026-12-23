@@ -5,6 +5,7 @@ import type {
 } from "@payroll/contract";
 import { Button, Card } from "../app";
 import { More, w, type Acts, type L } from "./profile-line";
+import { DOT } from "../../lib/format";
 
 const bare = (name: string) => name.replace(/^https?:\/\//, "");
 
@@ -15,7 +16,7 @@ const reading = (l: L, x: MarketingDossierDocument) => {
   return [x.kind === "link" ? "" : w(l, "pages", { n: String(pages) }),
     unread ? w(l, "partly", { n: String(unread) }) : w(l, "full"),
     w(l, "read", { n: String(x.sheet.facts) })]
-    .filter(Boolean).join(" · ");
+    .filter(Boolean).join(DOT);
 };
 
 function Doc({ x, l, acts }: { x: MarketingDossierDocument; l: L;
