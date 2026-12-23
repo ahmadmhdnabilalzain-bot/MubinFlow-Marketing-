@@ -308,7 +308,8 @@ Return visit, one machine, 2026-12-23: the quiz walked to its email screen;
 a take of the home page (pause, drag, film sound button, story strip,
 footer); a take of the product page (gallery, accordions, cart, stepper); a
 tablet take (768 x 1024). Weight and frame rate measured on desktop and
-phone. Tablet: menu button and cart pill, hero jar filling the width, jars
+phone. These takes were looked through at one picture every 2 s, closer at
+the pause press. Tablet: menu button and cart pill, hero jar filling the width, jars
 two by two, member film with name and sound button.
 
 ## Where this stands
