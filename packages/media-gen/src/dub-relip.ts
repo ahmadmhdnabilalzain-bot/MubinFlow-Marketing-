@@ -89,8 +89,10 @@ Promise<{ ok: true; audio: Uint8Array; estimate: number } | Failure> {
   // later failure carries that charge.
   const spent = (f: Failure): Failure => ({ ...f,
     charged: f.charged ?? { cost: estimate, costBasis: "by table" } });
+  // the project's own charge covers this first language
   const lang = await addDubLanguage(c, made.projectId, a.language,
-    a.cloningStrength);
+    a.cloningStrength, { seconds: a.seconds, languages: 0,
+      model: "dubbing_v2" });
   if (!lang.ok) return spent(lang);
   const done = await pollDub(c, made.projectId, lang.languageId,
     a.polls, a.everyMs);

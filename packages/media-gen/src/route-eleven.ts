@@ -1,7 +1,7 @@
 // The ElevenLabs functions that are not one sheet, each reached through
 // the router's own checks (`route-guard.ts`): the price table's age, the
-// client's leave setting, the key from Secrets, and an estimate held
-// to the caller's cap before anything is sent. Long text, voice
+// client's leave setting and the key from Secrets. No money figure
+// stops a run; every paid call is filed by the usage gateway. Long text, voice
 // settings and pronunciation dictionaries ride on `speakLong`; the
 // voice isolator, the voice changer and dubbing take a recording from
 // Files by reference. Prices are by table (`eleven-prices.ts`).
@@ -154,7 +154,8 @@ async function dubbed(o: GeneratingMediaOptions, client: string,
     cost: each * Math.max(1, bought), costBasis: "by table" as const } });
   for (const lang of languages) {
     const t = await addDubLanguage(c, p.projectId, lang,
-      a.cloningStrength);
+      a.cloningStrength, { seconds: a.seconds, model,
+        languages: bought === 0 ? 0 : 1 });
     if (!t.ok) return spent(t);
     bought++;
     const done = await pollDub(c, p.projectId, t.languageId);
