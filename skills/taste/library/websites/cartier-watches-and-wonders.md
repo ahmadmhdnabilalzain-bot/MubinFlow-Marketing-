@@ -49,6 +49,7 @@ Timed on A (the recorder's previous page fills the first 1.3 s):
 - Phone: the loader runs from 1.2 to 3.3 s (counter 07 to 99, the same
   words in one block of three lines), then a country box covers the page
   until it is closed at 14.1 s; the hall is there by 14.4 s.
+  While loading, the header is only menu, search, logo, location, bag.
 - Behind the cookie box the hall and subtitle show from 7.6 s. The title
   appears within 0.1 s of closing it (A 0:38) and the room brightens.
   Sound starts later.
