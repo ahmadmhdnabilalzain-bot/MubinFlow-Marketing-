@@ -242,6 +242,7 @@ export * from "./marketing-rights-record";
 export * from "./marketing-seats";
 export * from "./marketing-site-accounts";
 export * from "./marketing-site-address";
+export * from "./marketing-site-commerce";
 export * from "./marketing-site-survey";
 export * from "./marketing-stage-convert";
 export * from "./marketing-stage-onboarding";

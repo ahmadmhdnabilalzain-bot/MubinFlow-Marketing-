@@ -36,7 +36,8 @@ const scrub = (s: string, token: string) =>
 type Body = { success?: boolean; result?: unknown;
   errors?: { message?: string }[] };
 
-async function call(cf: Cf, method: "GET" | "POST" | "PUT" | "DELETE", path: string,
+type Method = "GET" | "POST" | "PUT" | "DELETE";
+async function call(cf: Cf, method: Method, path: string,
   body?: object): Promise<CfAnswer<unknown>> {
   try {
     const r = await cf.http({ method, url: `${MARKETING_CF_API}${path}`,

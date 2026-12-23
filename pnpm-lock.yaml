@@ -2415,6 +2415,10 @@ importers:
         version: 22.20.7
 
   packages/site-booking:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -2599,6 +2603,10 @@ importers:
         version: 4.23.15
 
   packages/site-shop:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
     devDependencies:
       '@types/node':
         specifier: 22.20.7
