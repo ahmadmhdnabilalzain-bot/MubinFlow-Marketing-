@@ -15,7 +15,10 @@ import {
   createFormHandler, notice, type InboxPort, type Lang,
 } from "@payroll/marketing-site-forms";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
-import { queueTeamAlert } from "./runner-outbox";
+import { digestForms, forgetCounts, keep } from "./form-overflow";
+import {
+  dropEnquiry, endedEnquiries, queueTeamAlert, retryEnquiry,
+} from "./runner-outbox";
 import { mailTransportOf } from "./mail-transport";
 
 type Env = Record<string, string | undefined>;
@@ -24,11 +27,7 @@ export type Receiving = { db: SqlRunner;
   config: { app?: { origin: string } | undefined } };
 
 const AREA = "form-site";
-const RATE = "form-rate";
 const PER_MINUTE = 5;
-/** What one client's mailbox may be sent, whoever sends. */
-export const SITE_HOUR = 30;
-export const SITE_DAY = 100;
 const seen = new Map<string, number[]>();
 
 /** The application's public address, with its base path. */
@@ -83,19 +82,16 @@ export async function receiveSite(h: Receiving, i: { client: string;
   return { ok: true, files: receiverFiles(i.files, { base, site }) };
 }
 
-/** The door: one row of the outbox, one for each enquiry. */
+/** The door: kept in the database before the visitor is told "sent". */
 const outboxDoor = (h: Receiving, site: string): InboxPort => ({
   async deliver(_cap, client, note) {
     try {
-      if (await siteFull(h, site)) return { ok: false,
-        code: "rate-limited", message: "the site is over its ceiling" };
-      await h.db.query("insert into host_kv values ('outbox', $1, $2, $3) "
-        + "on conflict (area, key) do nothing",
-      [`form/${site}/${note.idempotencyKey}`, JSON.stringify({ client,
+      const kept = await keep(h, site, note.idempotencyKey, { client,
         to: note.to, subject: note.subject, reason: "enquiry",
         en: note.text.replace(/\n+Stop these notices: \{unsubscribe\}$/,
-          "") }), h.time.iso()]);
-      return { ok: true, ref: note.idempotencyKey };
+          "") });
+      return kept ? { ok: true, ref: note.idempotencyKey } : { ok: false,
+        code: "rate-limited", message: "the site is over its ceiling" };
     } catch {
       console.error("an enquiry could not be stored");
       return { ok: false, code: "platform-error", message: "not stored" };
@@ -117,21 +113,6 @@ function limited(who: string, now: number): boolean {
   const recent = (seen.get(who) ?? []).filter((t) => now - t < 60_000);
   seen.set(who, [...recent, now]);
   return recent.length >= PER_MINUTE;
-}
-
-/** Counts one enquiry for the site in the database, so every process
- * and a restart see the same number; true when it is over a ceiling. */
-async function siteFull(h: Receiving, site: string): Promise<boolean> {
-  const at = h.time.iso();
-  for (const [span, max] of [[at.slice(0, 13), SITE_HOUR],
-    [at.slice(0, 10), SITE_DAY]] as const) {
-    const r = await h.db.query("insert into host_kv values ($1, $2, '1', "
-      + "$3) on conflict (area, key) do update set value = "
-      + "(host_kv.value::int + 1)::text returning value",
-    [RATE, `${site}/${span}`, at]);
-    if (Number(r.rows[0]?.value) > max) return true;
-  }
-  return false;
 }
 
 const HEAD = { "access-control-allow-origin": "*",
@@ -222,25 +203,18 @@ export async function formRequest(h: Receiving, req: Request,
  * queued for another round and our team is told once. */
 export async function tidyForms(h: Receiving, team: string | undefined):
   Promise<{ removed: number; requeued: number }> {
-  const r = await h.db.query("select o.key, d.value from host_kv o join "
-    + "host_kv d on d.area = 'mail-done' and d.key = o.key where o.area = "
-    + "'outbox' and starts_with(o.key, 'form/') and (d.value = 'sent' or "
-    + "d.updated_at < $1)", [new Date(h.time.ms() - 3_600_000)
-    .toISOString()]);
+  const ended = await endedEnquiries(h.db, new Date(h.time.ms()
+    - 3_600_000).toISOString());
   const out = { removed: 0, requeued: 0 };
-  await h.db.query("delete from host_kv where area = $1 and updated_at < $2",
-    [RATE, new Date(h.time.ms() - 2 * 86_400_000).toISOString()]);
-  for (const row of r.rows) {
-    const key = String(row.key);
-    if (row.value === "sent") {
-      await h.db.query("delete from host_kv where area = 'outbox' and "
-        + "key = $1", [key]);
+  await digestForms(h);
+  await forgetCounts(h);
+  for (const { key, sent } of ended) {
+    if (sent) {
+      await dropEnquiry(h.db, key);
       out.removed += 1;
       continue;
     }
-    await h.db.query("delete from host_kv where (area = 'mail-done' and "
-      + "key = $1) or (area = 'mail-try' and starts_with(key, $2))",
-    [key, `${key}/`]);
+    await retryEnquiry(h.db, key);
     out.requeued += 1;
     if (team) await queueTeamAlert(h.db, { id: `form-unsent/${key}`,
       to: team, subject: "A website enquiry could not be e-mailed",
