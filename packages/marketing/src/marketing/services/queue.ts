@@ -24,6 +24,7 @@ import { marketingQueueList } from "./queue-reading";
 import { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
 import { marketingReleaseStep } from "./queue-release";
+import { marketingShowReleased } from "./queue-show";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
 import {
@@ -86,6 +87,7 @@ async function release(p: Ports, input: unknown, g: MarketingGateConfig):
   const ids = (tx as unknown as { releases: { id: string }[] }).releases
     .map((r) => r.id);
   const fresh = (tx as unknown as { fresh: string[] }).fresh;
+  await marketingShowReleased(p, i.client, ids);
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
     "release", ids, marketingKeyedId("audit-release", i.client, ...ids));
   return a.ok ? marketingOk({ releases: ids, already: fresh.length === 0 })
@@ -155,6 +157,7 @@ async function releaseBatch(p: Ports,
       i.shown.map((x) => ({ action: x.action, hash: x.hash })) }));
   if (!tx.ok) return tx as never;
   const ids = (tx as unknown as { releases: string[] }).releases;
+  await marketingShowReleased(p, i.client, ids);
   const fresh = (tx as unknown as { fresh: string[] }).fresh;
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
     "release", ids, marketingKeyedId("audit-batch", i.client, i.batch));
