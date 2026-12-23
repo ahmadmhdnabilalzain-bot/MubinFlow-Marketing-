@@ -218,5 +218,18 @@ two approval lines, lines listed by w-comments and w-positioning.
 - A website rebuild from saved answers is free (tools/lead/replay.mjs).
   The order itself would ask for its system unit again, because the task
   text changed.
-- Never ask the owner again: founder and founding date (asked 06:21Z),
-  prices on the site (none), social accounts (on file).
+- Never ask the owner again: founder and founding date (answered, 4zw),
+  prices on the site (none), social accounts (on file), whether his
+  licence covers the work (settled earlier).
+
+## 23 December, 06:30Z
+
+- Did every website step use the pool? No, and he was told so. 228 calls
+  of 18 to 20 December carry no pool record; of 470 since then 390 had
+  rules and passages, 58 council calls rules only, 22 were picture
+  makers; none opened its own guide. Read it from the usage files of the
+  order, never from memory.
+- Before saying that something was followed, read the record of the call.
+- A rehearsal had filed three stand-in lines as his approvals in the
+  client profile: taken out; the rehearsal now works on a copy.
+- Fast mode is the owner's own switch (/fast); workers never use it.
