@@ -67,7 +67,7 @@ const unpick = (m) => m.evaluate('getSelection().removeAllRanges()');
 
 /** A phone reads on by quick finger flicks, most of the screen each. */
 async function flick(m, at, dy) {
-  const reach = MODES.phone.css.h * 0.7;
+  const reach = MODES[m.mode].css.h * 0.7;
   for (let left = Math.abs(dy); left > 1; left -= reach) {
     const d = Math.sign(dy) * Math.min(left, reach);
     await swipe(m, { x: at.x, y: at.y + d / 2 },
@@ -162,6 +162,7 @@ export const COMMANDS = {
     return { url: await m.evaluate('location.href') };
   },
   phone: (m) => size(m, 'phone'),
+  tablet: (m) => size(m, 'tablet'),
   desktop: (m, a) => size(m,
     String(a.size) === '1080' ? 'desktop1080' : 'desktop'),
   record,

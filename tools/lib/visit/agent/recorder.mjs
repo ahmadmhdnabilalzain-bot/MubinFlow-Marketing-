@@ -1,6 +1,6 @@
 // The screen recorder (60 frames a second, with sound), still pictures
 // and the proof that the card really draws what a person would see.
-import { rect, SCREEN } from './screen.mjs';
+import { MODES, rect, SCREEN } from './screen.mjs';
 import { drawRefusal } from './guards.mjs';
 
 const grab = (size, x = 0, y = 0) => ['-f', 'x11grab', '-video_size',
@@ -20,7 +20,7 @@ export function recordArgs(mode, file) {
 /** A picture of the page now, `width` pixels wide. */
 export function lookArgs(mode, width, file) {
   const r = rect(mode);
-  return ['-v', 'error', '-y', '-draw_mouse', mode === 'phone' ? '0' : '1',
+  return ['-v', 'error', '-y', '-draw_mouse', MODES[mode].touch ? '0' : '1',
     ...grab(`${r.w}x${r.h}`), '-frames:v', '1', '-vf',
     `scale=${width}:-2`, '-q:v', '3', file];
 }

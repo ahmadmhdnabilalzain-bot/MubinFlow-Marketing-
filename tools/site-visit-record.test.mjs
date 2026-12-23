@@ -49,6 +49,15 @@ test('phone and desktop: the screen is told it is held upright',
     await assert.rejects(run(m, 'phone'), /stop the recording/);
   });
 
+test('tablet: an upright touch screen that fits and records', async () => {
+  const m = standIn();
+  const r = await run(m, 'tablet');
+  assert.deepEqual(r.records, { w: 1024, h: 1366 });
+  assert.equal(sent(m, 'Emulation.setTouchEmulationEnabled')[0][1]
+    .enabled, true);
+  await assert.rejects(run(m, 'move', { x: 1, y: 1 }), /no pointer/);
+});
+
 test('record: 60 frames a second with sound, then stopped', async () => {
   const m = standIn();
   const on = await run(m, 'record', { on: 'on' });
@@ -109,6 +118,6 @@ test('the runner: unknown commands refused, one at a time', async () => {
   await assert.rejects(go('toString'), /no command/);
   assert.deepEqual(Object.keys(COMMANDS).sort(), ['back', 'click',
     'desktop', 'drag', 'fps', 'gpu', 'hover', 'key', 'look', 'move',
-    'open', 'phone', 'press', 'proof', 'record', 'status', 'type',
+    'open', 'phone', 'press', 'proof', 'record', 'status', 'tablet', 'type',
     'wheel']);
 });
