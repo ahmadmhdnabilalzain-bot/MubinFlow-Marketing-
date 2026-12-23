@@ -123,8 +123,9 @@ export async function useBookBrief(w: World) {
     days.map((day) => ({ ...wrote, day })),
   seat: async () => ({ ok: true }), repair: async (_b: unknown,
     p: object) => p, revise: async (_b: unknown, p: object) => p };
+  // no picture model in a journey: its stand-ins are files (4sm)
   w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
-  records: pgRecords(w.db,
+  standIns: true, records: pgRecords(w.db,
     w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
   jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
     .ports;

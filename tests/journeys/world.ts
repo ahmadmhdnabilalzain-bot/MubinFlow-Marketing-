@@ -208,8 +208,9 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
       p: object) => p, revise: async (_b: unknown, p: { caption: {
       en: string; ar: string } }, req: string) => ({ ...p, caption: {
       en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
+  // no picture model in a journey: its stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
-  records: pgRecords(h.db, h.time.iso),
+  standIns: true, records: pgRecords(h.db, h.time.iso),
     model: "sonnet", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
 }
