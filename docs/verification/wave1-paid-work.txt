@@ -28,3 +28,14 @@ like this: "words" - Name (agreed).
 
 Screens seen in Chromium, phone and computer, English and Arabic: the
 replaced-order note on checkout and the card note in chat.
+
+Second round, shown by tests over the real code with scripted agents:
+- A new client is walked with the host's own payment gate to the
+  recommendation, then pays, then reaches the first paid step. The next
+  period, unpaid, makes nothing (study-to-payment.test.ts).
+- A further order leaves the earlier page open; a change of dates closes
+  it, also when two tabs act at once (period-change.test.ts).
+- 2,000 of each of UAE phone pairs, tax numbers, IBANs and licence
+  numbers: none refused. 2,000 test cards: none missed
+  (card-shape.test.ts).
+- A new client text box with no card check fails (card-doors.test.ts).
