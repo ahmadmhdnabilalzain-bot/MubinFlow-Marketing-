@@ -58,7 +58,8 @@ function planOf({ m, check, model, size, prompt, ratio, uploads }) {
 /** One render on fal of an endpoint, metered under the job. */
 export async function renderPeople({ model, size, prompt, ratio, uploads,
   step, planId, job, dir, d }) {
-  await admit(prompt, d.read ?? makeReader({ job, dir, ask: d.small }));
+  await admit(prompt, d.read ?? makeReader({ job, dir, ask: d.small }),
+    { editing: uploads.length > 0 });
   const u = await import('./usage.mjs');
   const { m, check } = await doorsOf(d);
   const op = planOf({ m, check, model, size, prompt, ratio, uploads });
