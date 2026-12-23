@@ -103,7 +103,8 @@ longer than one screen; motion follows the wheel.
   Transform.", a side render on rocks.
 - **Canopy card**: the green body fades to a white ghost, the chassis
   and four lift posts stay, the view closes in on the frame and the
-  body returns, over about 10 s of scrolling.
+  body returns, about 10 s a round, by itself: it goes on while the
+  page and the scroll bar stand still.
 - **Test film**: factory roof, the canopy from below; a red-orange arc
   draws itself by time inside a ring of fine ticks (page and card
   still, a full turn in about 30 s) over film that cuts every few
@@ -374,26 +375,29 @@ a two-state switch and pinned dots, and no 3D.
 
 2026-12-23, the return visit and a full re-read by one checker.
 
-| Recording | Sheets made | Sheets opened |
-|---|---|---|
-| main walk (study-g-032 desktop), and its sound picture | 134 | 134 |
-| phone walk (study-a rec-129), half sheets | 16 | 16 |
-| tablet (study-g-058) | 2 | 2 |
-| return visit, desktop (r5-020) | 6 | 6 |
-| return visit, phone (r5-041) | 2 | 2 |
+Every kept recording was opened whole, at one picture a second or
+finer, older takes, return takes and tablet included.
 
-Sheets: desktop 134 of 134 sheets, phone 16 of 16 half sheets, tablet 2
-of 2 sheets, return visit 8 of 8 sheets.
+- main walk, desktop (study-g-032), with its sound picture:
+  134 of 134 sheets.
+- older walk, desktop (study-a rec-107): 10 of 10 sheets.
+- walk, phone (study-a rec-129): 16 of 16 half sheets.
+- tablet (study-g-058): 2 of 2 sheets.
+- take, desktop (check-5-003): 9 of 9 sheets.
+- take, desktop (check-5-008): 2 of 2 sheets.
+- take, phone (check-5-012): 1 of 1 sheet.
+- return take, desktop (r5-020): 15 of 15 sheets.
+- return take, phone (r5-041): 3 of 3 sheets.
 
-Corrected: the test ring fills by time, not by the wheel; hovers on
+Corrected: the test ring fills and the canopy card plays by time, not
+by the wheel; hovers on
 header links, menu words and the pinned button; menu on desktop and
 phone; phone stage taps; builder choices and Review; keys; figures; the
 footer pages.
 
-Unseen: the earlier desktop walk (study-a rec-107) only at one picture a
-second, the main walk having replaced it; the films behind "Watch video",
-"Watch this story" and the video cards, and the Tours side of Videos |
-Tours, because none was pressed; any form being sent, which the rules
+Unseen: the films behind "Watch video", "Watch this story" and the
+video cards, and the Tours side of Videos | Tours, because none was
+pressed; any form being sent, which the rules
 forbid; solar arrays unfolding, which no page walked shows; a second
 browser or a slower phone, which this visit did not have.
 

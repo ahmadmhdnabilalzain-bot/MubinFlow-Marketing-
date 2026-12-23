@@ -319,23 +319,23 @@ makers could do this with client footage and product renders.
 
 2026-12-23, the return visit and a full re-read by one checker.
 
-| Recording | Sheets made | Sheets opened |
-|---|---|---|
-| main desktop walk, and its sound picture | 107 | 107 |
-| phone walk, half sheets | 26 | 26 |
-| tablet, and its sound picture | 10 | 10 |
-| return visit, desktop (r5-002, r5-047) | 8 | 8 |
-| return visit, phone (r5-016) | 2 | 2 |
+Every kept recording was opened whole, at one picture a second or
+finer, older takes, return takes and tablet included.
 
-Sheets: desktop 107 of 107 sheets, phone 26 of 26 half sheets, tablet 10
-of 10 sheets, return visit 10 of 10 sheets.
+- main walk, desktop (study-g-059), with its sound picture:
+  107 of 107 sheets.
+- older walk, desktop (study-a rec-135): 8 of 8 sheets.
+- walk, phone (study-a rec-158): 26 of 26 half sheets.
+- tablet (study-g-075), with its sound picture: 10 of 10 sheets.
+- return take, desktop (r5-002): 12 of 12 sheets.
+- return take, phone (r5-016): 3 of 3 sheets.
+- return take, desktop (r5-047): 9 of 9 sheets.
 
 Corrected: header hovers, tour panel, chat, phone and tablet layouts;
 Power, Design, Auto Dump, App, Contact, Login and tour pages added; phone
 menu and taps; hovers; the drag on the order page; figures.
 
-Unseen: the earlier desktop walk (231 s) only at one picture a second,
-the main walk having replaced it; the chat assistant past its human
+Unseen: the chat assistant past its human
 check, which was not solved; the login past its form, and any form being
 sent, which the rules forbid; the footer's Press and Careers links, which
 were not followed (the guessed "/careers" is not found); owner videos
