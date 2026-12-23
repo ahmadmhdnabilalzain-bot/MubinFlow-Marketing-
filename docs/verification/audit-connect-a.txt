@@ -1,0 +1,15 @@
+Audit connect-a: live scenario, 2026-12-23
+
+Real package code (node --import tsx). Lines marked live are real
+read-only requests with a made-up token; the rest use recorded
+stand-ins or pure code. Nothing was written on any platform.
+
+live meta link, made-up token: {"ok":false,"code":"token-lapsed","echoed":false}
+live linkedin link, made-up token: {"ok":false,"code":"token-lapsed","echoed":false}
+live tiktok link, made-up token: {"ok":false,"code":"token-lapsed","echoed":false}
+meta campaign from a plan: {"state":"paused","statuses":["PAUSED"]}
+meta stop all: {"paused":2,"failed":0}
+meta plan with a retarget audience: {"ok":false,"code":"operation-not-offered"}
+phones: ["971501234567","971501234567"]
+readout, a million a side: {"verdict":"treatment-better","chance":1}
+clv job with this machine's python: {"error":"ClvError"}
