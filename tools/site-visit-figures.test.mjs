@@ -43,3 +43,13 @@ test('figures: both sizes, then the page is put back as it was',
     assert.deepEqual(cache, [true, false]);
     await run(m, 'record', { on: 'on' }).catch(() => {});
   });
+
+test('every 3D file and texture is listed, each name whole', () => {
+  const long = `${'n'.repeat(90)}.glb`;
+  const list = [...Array(25).keys()].flatMap((i) => [
+    ...ev(`m${i}`, `https://a/${i}-${long}`, 'Fetch', 1024),
+    ...ev(`t${i}`, `https://a/${i}.ktx2`, 'Fetch', 1024)]);
+  const s = summarise(collect(list));
+  assert.deepEqual([s.models.length, s.textures.length], [25, 25]);
+  assert.equal(s.models[0].file, `0-${long}`);
+});
