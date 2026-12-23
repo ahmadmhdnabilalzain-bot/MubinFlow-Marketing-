@@ -55,8 +55,9 @@ async function screens(lang: "en" | "ar") {
     ["job", `/client/job/${w.job}`]] as const) {
     await page.goto(app.url + route);
     const text = (await mainText(page)).replace(/\n{2,}/g, "\n");
-    const links = await page.locator("main a").evaluateAll((all) =>
-      all.map((a) => a.getAttribute("href") ?? ""));
+    const links = await page.locator("main a").evaluateAll(
+      (all: Element[]) =>
+      all.map((a: Element) => a.getAttribute("href") ?? ""));
     out[name] = { text, links };
     log.push(`== several orders / ${lang} / ${name}`, text.slice(0, 1200));
     if (SHOTS) await page.screenshot({ fullPage: true,

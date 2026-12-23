@@ -35,7 +35,8 @@ export async function logoWorld(w: World, folder: string) {
     await payOrder(w.kit, order);
     await openLogoOrder(records, { client: CLIENT, order, at: early(),
       business: "Kestrel Bakery", regulated: false, confirmedAt: early(),
-      intake: { name: "Kestrel Bakery", uses: "signs" } });
+      intake: { name: "Kestrel Bakery", feelings: "warm",
+        uses: "signs" } });
     await markLogoPaid(records, CLIENT, order, { paid: true, event: {
       id: `evt-${inDays}`, amount: 1000, currency: "AED", at: early() } });
     await run(order, "routes");
