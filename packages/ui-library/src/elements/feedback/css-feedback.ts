@@ -79,7 +79,7 @@ grid-template-columns:minmax(0,1fr);}
 border-radius:99px;background:var(--mf-card-bg);
 box-shadow:0 0 0 1px var(--mf-rule),var(--mf-shadow-2),var(--mf-hl);}
 .mfe-ask-box:focus-within{box-shadow:0 0 0 2px var(--mf-focus),
-0 0 0 6px var(--mf-glow);}
+0 0 0 6px var(--mf-glow);outline:3px solid transparent;}
 .mfe-ask-box input{flex:1;min-inline-size:0;min-block-size:var(--mf-target);
 border:0;background:none;color:inherit;font:inherit;padding-inline:16px;
 outline:0;}

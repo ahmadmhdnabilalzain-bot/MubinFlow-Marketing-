@@ -200,7 +200,8 @@ pointer-scrubbed sequence to a scene's parameters.
 **Budget:** 4000 bytes gzip
 **Reduced motion:** Parameters jump to their end value; no tween.
 Stages that run over five seconds otherwise carry a stop button.
-**Right to left:** yes; Pointer x is mirrored in RTL pages.
+**Right to left:** yes; Pointer x is read as it is, so the effect
+follows the cursor in RTL pages too.
 **No-script fallback:** The scene's own CSS still; events change
 nothing without script.
 

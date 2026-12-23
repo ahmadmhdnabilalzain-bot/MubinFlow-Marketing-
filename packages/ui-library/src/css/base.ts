@@ -137,7 +137,8 @@ transition:border-color var(--mf-fast) var(--mf-ease),
 box-shadow var(--mf-fast) var(--mf-ease);}
 .mf-input::placeholder{color:var(--mf-fg-2);opacity:.8;}
 .mf-input:hover{border-color:var(--mf-fg-2);}
-.mf-input:focus-visible{outline:none;border-color:var(--mf-fg);
+.mf-input:focus-visible{outline:3px solid transparent;
+border-color:var(--mf-fg);
 box-shadow:0 0 0 4px color-mix(in oklab,var(--mf-accent) 50%,transparent);}
 .mf-input[aria-invalid="true"]{border-color:var(--mf-fg);border-style:dashed;}
 @media (prefers-reduced-motion:no-preference){
