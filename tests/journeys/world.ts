@@ -17,6 +17,7 @@ import {
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
+import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
@@ -137,6 +138,19 @@ export async function signUp(w: World, service = "website") {
     await w.s.book.saveOrder({ ...o.order, package: 1 });
   }
   return { client: c.client, order: o.order, job: o.job };
+}
+
+/** The app opens a signed-up client for the work (its switch) once the
+ * business profile is saved, by the owner who accepted the terms. */
+export async function openAsApp(w: World, client: string) {
+  const profile = await w.h.ports.store.create(client, "profile",
+    { ...marketingFixture("client-profile"), client } as never);
+  if (!profile.ok) throw new Error(profile.message);
+  const terms = await w.h.ports.store.list(client, "terms");
+  if (!terms.ok) throw new Error("no terms");
+  const open = await w.h.openClient(client, {
+    ...terms.records[0]!.record.by, role: "client-owner" });
+  if (!open.ok) throw new Error(open.message);
 }
 
 /** The client's confirmation of the read-back brief. */
