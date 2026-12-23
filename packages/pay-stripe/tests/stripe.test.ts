@@ -7,7 +7,7 @@ const input = { client: "c-1", period: "c-1-2026-12", email: "a@b.test",
   idempotencyKey: "k1", amount: 10_500, successUrl: "https://x.test/ok",
   cancelUrl: "https://x.test/no", lines: [
     { description: "Reel", quantity: 2, unit: 5_000 },
-    { description: "VAT 5%", quantity: 1, unit: 500 }] };
+    { description: "Ad boosting", quantity: 1, unit: 500 }] };
 const SECRET = "whsec_test";
 const sign = (body: string, t = NOW / 1000) =>
   `t=${t},v1=${createHmac("sha256", SECRET).update(`${t}.${body}`)

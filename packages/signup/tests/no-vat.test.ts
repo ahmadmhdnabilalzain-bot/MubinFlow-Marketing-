@@ -35,22 +35,26 @@ describe("4ru: no VAT in what the client sees", () => {
       expect("vat" in inv!).toBe(false);
       expect(inv!.title).toBe("Invoice");
     });
-  it("a tier order made with a rate set carries none either", async () => {
+  it("a tier order carries no VAT field or line", async () => {
     const w = world();
     const { client, order } = await signedUp(w);
     const kept = (await w.book.order(client, order.id))!;
     expect("vat" in kept).toBe(false);
+    expect(kept.lines.length).toBeGreaterThan(0);
     expect(JSON.stringify(kept.lines)).not.toMatch(VAT);
-    expect(client).toBeTruthy();
   });
-  it("an old record that holds a vat field is read without it", () => {
-    const old = { vat: { rateBp: 500, amountFils: 5 }, title: "Tax invoice",
-      id: "x" };
-    const got = MarketingSignupInvoice.safeParse({ ...old, number: "n" });
-    // incomplete on purpose: the field is dropped before any complaint
-    const issues = got.success ? [] : got.error.issues
-      .map((i) => i.path.join("."));
-    expect(issues).not.toContain("vat");
-    expect(issues).not.toContain("title");
-  });
+  it("an old record that holds a vat field is read without it",
+    async () => {
+      const w = world({ prices: PRICES });
+      const { client, order } = await signedUp(w, "website");
+      w.brief.confirmed = true;
+      await payByEvent(w, client, order.id);
+      const paid = (await w.book.order(client, order.id))!;
+      const inv = (await w.book.invoice(client, paid.invoice!))!;
+      const old = { ...inv, title: "Tax invoice",
+        vat: { rateBp: 500, amountFils: 5 } };
+      const got = MarketingSignupInvoice.parse(old);
+      expect("vat" in got).toBe(false);
+      expect(got.title).toBe("Invoice");
+    });
 });

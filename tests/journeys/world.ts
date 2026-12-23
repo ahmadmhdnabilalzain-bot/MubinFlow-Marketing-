@@ -19,6 +19,7 @@ import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { signedPaid } from "./kit";
+import { uaeDay } from "../../packages/signup/src";
 
 export const SECRET = "whsec_0001";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wj-")),
@@ -122,8 +123,11 @@ export async function signUp(w: World, service = "website") {
   if (!c.ok) throw new Error(c.message);
   const rig = { host: { ports: { store: w.h.ports.store } } };
   await giveRecommendation(rig as never, c.client);
+  // never a day already past: a walk may run on the machine's own day
+  const today = uaeDay(new Date(w.h.time.ms()));
+  const start = today > "2026-12-20" ? today : "2026-12-20";
   const o = await w.s.flow.choose(c.client, "standard",
-    { start: "2026-12-20", days: 45 }, service);
+    { start, days: 45 }, service);
   if (!o.ok) return { client: c.client, refused: { code: o.code,
     message: o.message } };
   // the form's package names a content order's price (4vf): package 1

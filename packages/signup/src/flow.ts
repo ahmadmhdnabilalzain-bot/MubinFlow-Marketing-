@@ -204,6 +204,9 @@ export function createFlow(d: FlowDeps) {
         ? { start: choice.start, month: true } : choice);
       if (!period) return refuse("bad-period",
         "Give the day the plan starts and how many days it runs.");
+      // no one pays for days already over; the day is the UAE's
+      if (period.start < today()) return refuse("past-start",
+        "The plan cannot start before today.");
       const picked = serviceOf(service);
       if (picked === "bad") return refuse("bad-service",
         "That service cannot be ordered.");
