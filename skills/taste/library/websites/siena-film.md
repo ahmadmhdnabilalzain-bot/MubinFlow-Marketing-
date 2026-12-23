@@ -11,7 +11,8 @@
   at 60 frames a second, phone 390 x 844
 - Store: kept siena-film. Main walk rec-117-desktop (210 s), inner pages
   rec-014-desktop (218 s), phone rec-135, return visit 039-desktop
-  (229 s) and 049-tablet (60 s of this site). Times are on rec-117.
+  (229 s) and 049-tablet (60 s of this site); second return, r3 001-desktop
+  (249 s) and 015-phone (69 s). Times are on rec-117 unless named.
 
 ## 1. Page list
 
@@ -21,8 +22,10 @@ Terms, Privacy, not-found. Seen: home, Work in both modes, About,
 Contact, three films (Outsider Freud on the phone, Savoy, Moon in the
 12th House), Terms (black, centred text, business details first) and
 not-found: three tall cards whose digits roll like a split-flap board
-for about 1.5 s and stop on 404, "Director's note: page not found", one
-"Go back" button. Not opened: Cookie and Privacy.
+for about 1 s and stop on 404, "Director's note: page not found", one
+"Go back" button. Cookie and Privacy: black, centred text like Terms; the
+Cookie page repeats the terms wording and leaves the office and telephone
+lines empty.
 
 ## 2. Arrival
 
@@ -148,29 +151,37 @@ sign-up, a site map, a mail address, socials and legal links.
 The old view goes to black (about 0.3 s), a beat of black, then the new
 one fades up with its header card sliding down from above: about 1.3 s in
 all (46.6 to 47.9 on rec-014). Ruled lines on the new page draw outward
-from the middle.
+from the middle. From the menu to Work (r3): black 0.7 s after the press,
+held 1.5 s; the titles come first, then the poster row sweeps in fast and
+settles about 4 s after the press.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover or press | Time |
 |---|---|---|---|
 | Enter | outline, notched, arrow box | fills cream, label rolls | 0.3 s |
-| Explore | same shape | fills cream | 0.3 s |
+| Explore | same shape | fills cream, label rolls | 0.4 s |
 | Menu square | three lines | greys; panel, cross | 0.9 s |
 | Menu row | black | pointed row black, others grey | at once |
-| Poster | dim | pointer ring "scroll" over it | not timed |
-| Mode toggle | two icons | chosen icon turns amber | 0.8 s |
-| Trailer frame | red mark | not filmed | - |
+| Poster | dim | pointer ring "scroll" over it | - |
+| Mode toggle | two icons | chosen icon turns amber; see below | 0.8 s |
+| Trailer frame | red mark | hand; press plays in place | - |
+| Trailer player | pause, bar, "Sound on", cross | "Sound off" | at once |
+
+On the mode press the other posters clear, the middle one shrinks to the
+lower left and two rows of stills slide in. The player fills the frame,
+with subtitles where the film has them; pressing "Sound on" also left the
+picture paused.
 
 The pointer is the system arrow, a hand on buttons, and on Work a thin
 ring with "scroll" in it; on the reel the same ring carries a chevron.
 
 ## 12. Play
 
-Scroll or hold and drag the reel (the hint card says so); drag the poster
-row; switch Work between footage and poster mode; turn the About globe by
-scrolling; open a trailer on a film page. Drag and trailer were not tried
-on the recordings.
+Scroll or hold and drag the reel (the hint card says so; a drag moved it
+on a later visit); drag the poster row; switch Work between footage and
+poster mode; turn the About globe by scrolling; watch a trailer on a film
+page.
 
 ## 13. Pictures and film
 
@@ -179,9 +190,10 @@ black-and-white portraits of the founders.
 
 ## 14. Sound
 
-Read from levels and spectrogram: the desktop track is silent but for one
-faint half-second click at 173 s, near a press; the phone track (rec-135)
-is silent throughout. No sound switch seen. Trailers were not played.
+Read from levels and spectrogram, not heard by a person. No music and no
+sound switch on the site itself. Short sounds of under half a second come
+with some presses (seven stretches on r3, one on rec-117). The trailer
+carries its own track and its own switch. The phone recordings are silent.
 
 ## 15. Words
 
@@ -205,6 +217,11 @@ number. No price; only the newsletter field (not sent).
 - Phone entry on rec-135: after a reload the reel spins through every film
   and lands about 2.9 s; words, then the logo, and last the menu button
   drops in from the top (3.3 to 3.5 s). Titles slice and mend here too.
+- Phone menu: a cream card over the dimmed reel, the same rows as desktop.
+- Phone About: a founder's film in one tall arched window with the
+  statement over it and a down arrow; then film titles stepped down the
+  screen, a paragraph spread in columns and huge sliding words.
+- Phone Contact: the red screen, headline on rules, mail and telephone.
 - A film page: the still, then a cream band with category, title on rules
   and an arrow, the trailer card, stills. The rules draw out from the
   middle.
@@ -215,8 +232,8 @@ number. No price; only the newsletter field (not sent).
 ## 18. Speed
 
 First picture about 3 s, "Enter" about 5 s. 7.4 MB desktop, 12.6 MB phone,
-about 45 requests (5.8 MB film). Frame rate 36 on the reel, below the 60
-of the screen; phone not measured.
+about 45 requests (5.8 MB film). Frame rate 36 on the reel on the first
+visit; 60 on the reel and on Work on the last one, and 60 on the phone.
 
 ## 19. The owner's words
 
@@ -235,7 +252,7 @@ of the screen; phone not measured.
    write in.
 5. Ruled lines and small tables, like film credits.
 A cheaper version is a grid of posters with a paragraph each. Weak here:
-tiny labels, a gate before anything, a reel below 60 frames a second.
+tiny labels, a gate before anything, empty lines on the Cookie page.
 
 ## 21. For our agents
 
@@ -251,10 +268,27 @@ tiny labels, a gate before anything, a reel below 60 frames a second.
 - A small client: full-width stills with a title table and one action.
 - Use it as an idea to adapt, never a scene to copy.
 
+## Second look
+
+23 December 2026, by a later worker (r3). Stored recordings: main walk 74
+of 74 sheets, phone 8 of 8 sheets, all opened. Then one return visit (r3
+001-desktop, 015-phone).
+
+| Point | Corrected or added |
+|---|---|
+| 1 | Cookie and Privacy pages; 404 settles in 1 s |
+| 2, 3 | header card's first name; the frame shifts by itself |
+| 10, 11 | Work page change; Explore, mode toggle, trailer player |
+| 14 | press sounds and the trailer's sound; phone silent |
+| 17, 18 | phone entry, menu, About, Contact; 60 frames a second |
+
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop 74 of 74, phone 8 of
-8, each count with its sound picture. All opened by worker r3, at most
-eight at once. Open: close-ups of Explore, mode toggle, 404 digits and page
-change; drag; the trailer; a sound switch; Cookie and Privacy; phone menu,
-About and Contact; phone frame rate; the owner's words on a return visit.
+Sheets seen of made (tools/sheets-seen.mjs): main walk 74 of 74, phone 8
+of 8, each count with its sound picture. All opened by worker r3, at most
+eight at once. The last return was read as one frame in two seconds plus
+close-ups of Explore, the mode toggle, the 404 digits and one page change.
+The owner's words were checked again there: no change. Ready for the lead.
+
+Unseen: the sounds by ear (no person listened); the newsletter and any
+mail or call (nothing is sent); trailers other than Savoy's.

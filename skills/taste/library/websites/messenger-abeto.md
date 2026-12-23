@@ -11,7 +11,8 @@
   60 frames a second with sound
 - Store: kept messenger-abeto. Main walk rec-037-desktop (124 s), phone
   rec-049-phone and rec-052-phone, return visits study-a2 rec-001-desktop,
-  rec-009, rec-013-tablet and check-3 rec-017-desktop, rec-027-tablet,
+  rec-009, rec-013-tablet, check-3 rec-017-desktop, rec-027-tablet and
+  r3 021-desktop, 030-tablet,
   frames ch-title, ch-world, ch-talk, ch-checklist. Times below are on the
   main desktop walk.
 
@@ -129,16 +130,19 @@ the street. 0.5 to 1.3 s, straight edge, about 8 degrees, eased.
 | Play arrow | blue triangle | darkens, tilts | box shrinks, next line |
 | Checklist | list icon | square tilts | card grows 0.45 s |
 | Music | note | tilts, hand | note struck out at once |
-| Outfit | shirt | not timed | panel, camera swing |
-| Emote | face | hand cursor | tray of ten grows 0.35 s |
+| Outfit | shirt | still while held 2 s | panel, camera swing |
+| Emote | face | one small bounce | tray of ten grows 0.4 s |
 | A gesture | small drawing | hand | floats over a head |
-| Outfit arrows, X | grey, red X | not seen | X closes |
+| Outfit arrows, X | grey, red X | hand cursor | tile dips; X closes |
 
 On opening the panel the side buttons shrink to nothing in 0.15 s and the
 arrows pop in from dots over 0.4 s. X shrinks the arrows away, the four
 buttons pop back one after another and the camera pulls back, all in under
-a second (113.2 to 114.0 s). The pointer rested 3 s on Begin with no
-change.
+a second (113.2 to 114.0 s). An arrow press swaps the piece in one frame,
+within about 0.5 s. The tray opens as a blank card from the button, then
+the drawings pop in; it stays open after a choice until another button is
+pressed, and the chosen drawing floats large over her head. The pointer
+rested 3 s on Begin with no change.
 System arrow and hand only.
 
 ## 12. Play
@@ -148,7 +152,7 @@ System arrow and hand only.
 - Talk on with the arrow; read the errand list.
 - Outfit: four rows of left and right arrows (hair, top, skirt, shoes).
 - Emote button: a white tray of ten small drawings (skull, box, paper
-  roll, hourglass, magnifier, compass, shoe, face, heart, hand), grown
+  roll, hourglass, magnifier, compass, shoe, smiling heap, heart, hand), grown
   from the button in 0.25 s. Choosing the hand floats it over a head.
 - A passer-by answers in a small typed bubble over the head (on a lunch
   break).
@@ -214,6 +218,8 @@ must search for them.
 - After a long walk the camera moved into her back over 1.5 s and stayed
   there, hair and strap filling the screen (33 to 37 s on rec-052).
 - 60 frames a second.
+- Walking the tablet: a held finger shows the same stick; 60 frames a
+  second. The outfit chosen on the desktop was still worn.
 - Tablet 768 x 1024: the same world framed tall, title letters two thirds
   of the width, speech box nearly full width, the same four side buttons;
   60 frames a second.
@@ -264,11 +270,9 @@ on a large screen, and a camera that enters walls and the character.
 
 ## Second look
 
-23 December 2026, by a later checker (check-3). Sheets truly seen, counted
-by tools/sheets-seen.mjs: desktop 40 of 60, phone 16 of 16 and 0 of 19.
-The rest were asked for in large batches and may never have arrived. Then
-one return visit (rec 017-desktop, 027-tablet of check-3). The writer's
-later mends, made from all desktop and phone sheets, were merged in.
+23 December 2026, by a later checker (check-3) and then worker r3. Stored
+recordings: main walk 61 of 61 sheets, phone 17 of 17 and 20 of 20 sheets,
+all opened by r3. Return visits by both (r3 021-desktop, 030-tablet).
 
 | Point | Corrected or added |
 |---|---|
@@ -276,12 +280,19 @@ later mends, made from all desktop and phone sheets, were merged in.
 | 7 | typing speed |
 | 9 | errand counts are 0 of 3 and 0 of 2, not 0 of 1 |
 | 11, 12 | hover tilt; gesture panel; outfit arrows pressed |
-| 17 | tablet seen; camera fault on the phone |
-
-Unseen: a finished errand; what the sounds are, by ear.
+| 17 | tablet seen and walked; camera fault on the phone |
+| 11, 14 | outfit and tray behaviour; sound kinds from the spectrogram |
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop 61 of 61, phone 17 of
-17 and 20 of 20, each count with its sound picture. All opened by worker
-r3, at most eight at once.
+Sheets seen of made (tools/sheets-seen.mjs): main walk 61 of 61, phone 17
+of 17 and 20 of 20, each count with its sound picture. All opened by worker
+r3, at most eight at once. The last return was read as one frame in two
+seconds plus close-ups of the outfit button, arrows and gesture tray.
+Walking with the list open was tried again: it stays and does not change.
+Ready for the lead.
+
+Unseen: a finished errand and the list after it (the place for the opened
+one was not found in an 11 minute walk, nor in a short second try); the
+sounds by ear (kinds are read from levels and spectrogram only); the arrow
+and ten gestures frame by frame on hover (only the pointer change seen).
