@@ -4920,3 +4920,8 @@ The owner's words are in
   skipped. Each part must be free for commercial use: Remotion, sample
   packs, model weights, fonts and named people's styles stay out. One
   worker does it beside the website study, which keeps its place (5ag).
+- **5aq** (2026-12-23) Owner, on the lead taking a competitor's name, link
+  and comparison out of the public chat record: "dont take anyone out.
+  till we finish", then "I meant the competitor". So the record keeps the
+  competitor he named and the comparison he was given, until the work is
+  finished. Keys, private details and client names still stay out.

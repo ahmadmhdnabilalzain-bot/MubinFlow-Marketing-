@@ -29569,6 +29569,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-5aq",
+   "source": {
+    "ledger": "5aq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont take anyone out. till we finish\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): a one-time order: the record holds the ",
+    "comparison again"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

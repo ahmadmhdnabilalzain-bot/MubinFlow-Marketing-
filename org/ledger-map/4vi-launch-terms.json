@@ -1321,5 +1321,14 @@
    "docs/briefs/w-three-video-sources.md"
   ],
   "why": "a one-time order, given out as one brief; its test follows"
+ },
+ {
+  "id": "5aq",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "docs/history/chat-lead2-2026-12-23.md"
+  ],
+  "why": "a one-time order: the record holds the comparison again"
  }
 ]

@@ -588,8 +588,8 @@ two approval lines, lines listed by w-comments and w-positioning.
   Hanwha (r16), Polestar (r6), Explore Primland (r24), Montfort, Zentry
   (r8). Montfort, Zentry, Polestar, Primland and ON Energy are read and
   match; only the visit's new recordings are left to compare.
-- After `chat-record.mjs`, run `private/chat-trim.py <file>` too: it keeps
-  one competitor comparison out of the public record.
+- The chat record keeps the competitor he named (5aq): run
+  `chat-record.mjs` with the private word list and nothing after it.
 - Ads mends: 1e013086 on claude/w-ads-mends; the independent review runs
   on claude/w-review-ads-mends.
 
