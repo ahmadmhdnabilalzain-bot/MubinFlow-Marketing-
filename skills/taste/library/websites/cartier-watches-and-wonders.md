@@ -23,7 +23,8 @@ One campaign address with hash routes; no menu of its own. Visited:
 - Six rooms, in this order, looping: Tailored Crafts Serving One Form; The
   Eye of the Jeweller; Shaping Movement; The Manufacture; The Film; The
   Sound of Craft.
-- Item page: opened from a room by "Explore" (Shaping Movement, A 4:07).
+- Item page: opened from a room by "Explore" (Shaping Movement, A 4:07);
+  a long scrolled page, read to its foot in B (1:34 to 4:40).
 - Story view: opened by the small dot in a room (B; Roadster).
 - Listening view: a picture in the Sound of Craft (B; Tank Americaine).
 - Not-found: the shop's own page (a red ribbon picture, "Sorry, something
@@ -43,14 +44,17 @@ Timed on A (the recorder's previous page fills the first 1.3 s):
 - 2.7 to 3.4 s: two lines of small white capitals, one after the other: the
   house reveals the essence of its watchmaking through its crafts.
 - 4.3 s: cookie box dims the page (counter at 90). 7.2 to 7.6 s: the header
-  slides up and out, the hall appears behind the box.
+  slides up and out, the hall appears behind the box. A white strip of the
+  shop (its delivery-date bar) stays across the top of every room.
+- Phone: a country box covers the first 14 s; only the first loader line
+  was seen there.
 - After the box: title and subtitle are there at once, sound starts later.
 - No start button. A country box also appears for some visitors; once it
   showed unfilled template text in place of the country name.
 
 ## 3. Shot list
 
-Scroll does not move a page: one push starts a timed change that runs by
+Scroll does not move a room: one push starts a timed change that runs by
 itself. A second push during it moves further; the order loops both ways.
 Every room is one fixed camera that leans with the pointer and drifts very
 slowly by itself. The watch floats at the centre and turns slowly.
@@ -88,7 +92,25 @@ Room 6, The Sound of Craft (A 1:35, B 6:38)
 - A pale peach room with about fifteen hanging product photographs and one
   long cushion. The camera turns widely with the pointer.
 
-Loop: after room 6, black for under 1 s, room 1 again.
+Loop: after room 6 the room fades, full black for 1.3 to 1.8 s, room 1
+again; 3.7 to 4 s in all (A 1:41, 2:18, 3:26, 6:21).
+
+Room 3's white name nearly disappears on the cream dome: unreadable in the
+frames. The watch leaves the room before The Film: it shrinks into the
+dark and no watch floats there. Film cuts seen: a pencil sketch of a case,
+a panelled door opening on a workshop, a craftsman's face, hands, a press
+stamping a case, rows of case profiles, an oiler on white, a dial close-up.
+
+Story view (B 0:29 to 1:02, from the dot in room 1): the room stays; the
+name changes to the model's ("Roadster"), folds of warm light run over
+floor and cylinders and the room darkens over about 5 s. At 0:55, on
+"Text", it dims further and a paragraph fades in over the watch; "Close"
+brings the room back within 1 s.
+
+Listening view (B 8:22 to 8:39, a picture in room 6): in about 1 s the room
+and the other pictures go dark, the chosen picture stays lit, folds of light
+fill walls and floor and keep moving, the name heads the screen, "Text" sits
+at the lower right.
 
 Scroll share: not scroll-linked; each room is one push.
 
@@ -113,6 +135,8 @@ the floor light, the film, the camera's drift. People do not move.
   slight colour fringing at edges; soft vignette. No grain noticed.
 - Story and listening views: everything else drops to near black and
   flame-like folds of warm light cover the room.
+- Room 2's sky is soft clouds in A and broken into moving horizontal bands,
+  like a damaged screen, in B (9:58 to 10:43).
 
 ## 6. Colour and theme
 
@@ -125,9 +149,13 @@ light or dark switch.
 
 ## 7. Type
 
+- On the item page the large title first paints in a plain system sans and
+  swaps to the house's wide face about 4 s later (A 4:08 to 4:12).
+
 - A tall high-contrast serif in capitals for the title (the ampersand in a
   looping italic), for room names and story titles: two centred lines.
-  At 1920 wide the room name is about 58 px high per line.
+  On a 1920 wide page its capitals are about 45 px high, lines 65 px
+  apart.
 - A wide thin geometric sans in capitals for "Explore", "Sound", "Text",
   the loader lines and item-page heads ("SHAPING MOVEMENT" about 56 px).
 - A light old-style serif for running text, about 3 to 8 lines, centred.
@@ -135,29 +163,35 @@ light or dark switch.
 
 ## 8. Layout
 
-Centred: name at the top (about 100 px from the edge at 1920), watch in the
-middle, one link at the foot, six dots at the right edge for the rooms,
-"Sound" top left, logo top centre. The sides hold only scene. Item page: one
-centred column, photographs placed off-grid left and right with tiny capital
-captions, wide white gaps, a thin progress line at the left.
+Rooms: name at the top, watch in the middle, one link at the foot, six dots
+at the right edge, "Sound" top left, logo top centre; the sides hold only
+scene. Item page: one centred column on near-white, then full-width
+photographs and film that narrow into side margins as they are scrolled,
+off-grid photographs with tiny capital captions, wide white gaps, a thin
+progress line at the left, a white square X top right.
 
 ## 9. Menu and moving about
 
 No campaign menu. The shop header (eight items) is seen only while loading.
 Ways to move: a push of the wheel, the six dots, "Explore", the X on the
-item page. No footer, back button or language switch inside the rooms; the
-item page ends with "Continue the discovery" and a back link (it read
-"Retour", French, on the English page).
+item page, and at its foot "Continue the discovery" with a back link (it
+read "Retour", French, on the English page). No footer or language switch
+inside the rooms.
 
 ## 10. Page changes
 
-- Room to room: 1.2 to 1.8 s; black in the middle, the watch carries over
-  and changes into the next one while the old room leaves.
-- Room to item page: 1.1 s. The room shrinks inside a mask cut in the Crash
-  case's own outline, white around it; the watch turns once; then the
-  subtitle and title fade up (B and A 4:07 to 4:08).
-- Item page back: X turns into a black square (0.3 s), text fades (0.7 s),
-  the watch spins and the same room returns.
+- Room to room: 1.3 to 1.8 s; the watch turns edge-on, the room goes black
+  round it and it becomes the next model (A 1:14.2 to 1:15.4). Into The
+  Film it shrinks away instead. Hall to room 1: the camera swings, title
+  slides off left, black by 0.6 s, watch in by 1.0 s (A 1:11).
+- Room to item page: the name fades (A 4:06.9), 0.6 s later a mask in the
+  Crash case's outline closes on the watch in 0.7 s with white around it,
+  the watch turns, subtitle and title fade up; click to readable about
+  1.9 s.
+- Back: X fills black on hover in 0.25 s (A 5:56.3); on press the text
+  fades, the watch spins, the mask opens on the same room by about 5:58.
+  "Retour" does the same (B 5:54 to 5:56).
+- Phone: room changes 1.4 to 1.9 s, the same moves.
 
 ## 11. Buttons, links, cursor
 
@@ -170,11 +204,14 @@ item page ends with "Continue the discovery" and a back link (it read
 | Sound | caps | hand | struck through when off |
 | Picture (sound room) | photograph | name label by cursor | listen |
 | Text / Close | small caps | hand | transcript on and off |
+| All pictures | black pill on photo | grey on white | not opened |
 | X (item page) | white square | black square | back to room |
+| Contact your ambassador | black button | not tried | not pressed |
+| Retour | tiny caps, line | hand | back to room |
 | Film | "watch the film" | not tried | not opened |
 
-Cursor: system arrow and hand; on the item page's watch a circle with a
-hand and "360".
+Cursor: system arrow and hand; a thin ring with a small label follows it on
+the item page, and on the 3D watch there a circle with a hand and "360".
 
 ## 12. Play
 
@@ -184,6 +221,11 @@ hand and "360".
 - The film room offers the full film (not opened here).
 
 ## 13. Pictures and film
+
+- The item page's film runs full width inside the page (B 3:02 to 3:33): a
+  drawing on a light table, cut parts on black, a movement close-up, hands
+  against a lamp, watchmakers at a bench, cases turning. No controls were
+  seen on it.
 
 Studio photographs on sand-beige with a hard diagonal shadow (a watch on a
 wire sculpture), a movement taken apart on black, hands at work in warm low
@@ -203,24 +245,38 @@ for sound ("turn on your sound to listen") and offer the text instead.
 Calm and short. Room names of two to five words; stories of about six lines
 that name a number (over 100 areas of expertise) and point to one detail of
 the object. Item page: one sentence of intent, then captions of a line or
-two that give a fact (part count, material). Order: the craft, the object,
-the detail, the collection.
+two and short paragraphs that give a fact (142 components, platinum with a
+ruby cabochon, a 4.3 mm chronograph movement). Order: the craft, the
+object, the detail, the collection, the community, the contact.
 
 ## 16. How it sells
 
-No price, no basket, no form in the campaign. The item page ends with
-"Discover the collection": four product cards (name under each) that lead to
-the shop, then "Continue the discovery". Buying is therefore two steps from
-a room: Explore, scroll to the foot, pick a card. The shop header also
-carries contact, services and boutiques. Cards were not followed.
+No price, basket or form in the campaign. The item page, in order after
+its pictures and film (B 3:55 to 4:40):
+
+- "Discover the collection": four product cards, name under each; the four
+  shown under the Crash story were Santos skeleton watches.
+- "Join Cartier Watch Community on Instagram" with the handle.
+- A row of pictures that slides sideways with the scroll.
+- A full-width photograph of two watches with a white card, "More
+  information about Crash", and a black button, "Contact your ambassador".
+- "Continue the discovery" and the back link.
+
+So the buying step is a person, one press from the foot of the item page;
+from a room: Explore, scroll the whole page, press. The button and the
+cards were not followed. The shop header also carries contact and
+boutiques.
 
 ## 17. Phone
 
-- Same six rooms, tall framing: the watch much larger, name at the top,
-  "Explore" and the six dots at the foot; the header reduces to menu,
-  search, logo, location and bag while loading.
-- The sound room lays its pictures in a tall cluster; a round progress ring
-  shows "2/2" during listening. The film room has a round play button.
+- Same six rooms, tall framing: the watch much larger (about 55% of the
+  width), name at the top, "Explore" and the six dots at the foot; the
+  white delivery bar stays, taller, over the top eighth of the screen.
+- The film room has a large ringed play button that drifts with the view,
+  and no "watch the film" words.
+- The sound room lays seven pictures in a loose cluster over the cushion; a
+  ring at the foot fills in about 5 s, "1/2" turns to "2/2" and the set of
+  pictures changes by itself (1:12 to 1:20).
 - A flick moves one room. The item page was not opened on the phone.
 - Tablet 768 x 1024: the hall fills the screen, title very large; the rooms
   were not walked on the tablet.
@@ -264,11 +320,13 @@ and a fade, and put a buy button on every screen.
 - Principle: make the loader and the page change out of the brand's own
   shape.
 - Principle: give a sound story a written version and an off switch.
+- Principle: end the story page with a named person to contact, not a cart.
 - Recipe: a low-poly room per chapter with baked light; a few detailed
   product models (under 7 MB each, lighter phone versions); silhouettes as
   flat or low-detail figures; a film on a curved plane; floor caustics as a
   moving texture; a push-triggered timed camera and fade; an outline-morph
-  loader; an item page that is a plain fast web page with photographs.
+  loader; a mask in the product's outline from scene to page; an item page
+  that scrolls with photographs, a film, cards and a contact button.
   The client supplies product models or a shoot, a film, room themes and
   one short story per product, with voice audio if wanted.
 - A small client's site would use three rooms of still renders with soft
