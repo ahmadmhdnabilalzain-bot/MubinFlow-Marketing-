@@ -16,6 +16,8 @@ const from = (file, name) => async (...args) =>
 const approveCommand = from('./approve-command.mjs', 'approveCommand');
 const buildMatchCommand = from('./build-match-command.mjs',
   'buildMatchCommand');
+const barCompareCommand = from('./sector-bar-command.mjs',
+  'barCompareCommand');
 const cardsPreviewCommand = from('./card-preview-command.mjs',
   'cardsPreviewCommand');
 const cardsCommand = from('./cards-command.mjs', 'cardsCommand');
@@ -102,6 +104,7 @@ const COMMANDS = {
   spend: withIo(spendCommand),
   'stand-in': withIo(standInCommand),
   'build-match': withIo(buildMatchCommand),
+  'bar-compare': withIo(barCompareCommand),
   'owner-pick': ({ file, rec, opts, flow }) =>
     ownerPickCommand(file, rec, opts, io(flow)),
   'owner-answer': ({ file, rec, opts, flow }) =>

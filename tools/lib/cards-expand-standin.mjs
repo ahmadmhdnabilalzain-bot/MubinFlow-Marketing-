@@ -3,6 +3,7 @@
 // picked concept filled out as a maker would, and a review that
 // approves. They prove the wiring and the gates, not the writing.
 import { cardPickOf } from './card-pick.mjs';
+import { barFor } from './sector-bar.mjs';
 import { reviewOf } from './make-concept.mjs';
 import { figureScreens } from './concept-expand.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
@@ -15,6 +16,16 @@ const END = { reason: 'finished', turns: 1, costMicros: 0,
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
 
 const cite = (source) => ({ source, cited: `The ${source} was read.` });
+
+/** A scene line and every point of the order's bar, as a maker states
+ * them (5af). */
+function standInLines(order) {
+  return { scenes: [{ subject: 'The product on its own screen',
+    source: 'the screens on file', camera: 'eases closer as the page '
+      + 'scrolls', visitor: 'reads each screen and books a demo' }],
+  barPoints: barFor(order).points.map((p) => ({ point: p.id,
+    how: 'The first screen states the offer and the action.' })) };
+}
 
 /** The fields the maker writes around the card, the fixes applied. */
 function written(order, c, suite) {
@@ -40,6 +51,7 @@ function written(order, c, suite) {
     pagePicture: { target: 'full landing page', prompt: 'A full landing '
       + `page: header, first screen (${hero}), products, footer.` },
     angle: 'The working software shown first.',
+    ...standInLines(order),
     elementFamily: 'buttons', elementMood: 'calm', corrections };
 }
 

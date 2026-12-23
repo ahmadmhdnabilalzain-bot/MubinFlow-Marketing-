@@ -13,6 +13,7 @@ import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import { marketingConceptBrandProblems } from "./marketing-brand-source";
 import type { MarketingBrandKept } from "./marketing-brand-source";
 import { boundedText } from "./marketing-bounds";
+import { marketingConceptScenes } from "./marketing-concept-scenes";
 
 /** Five approved concepts for the landing page (LEDGER 4ku). */
 export const MARKETING_CONCEPT_COUNT = 5;
@@ -125,6 +126,8 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   sectorPattern: marketingProse(120).optional(),
   /** How it differs from the other four (LEDGER 4rf). */
   distinct: MarketingConceptDistinct.optional(),
+  /** Scene lines and the sector points met (LEDGER 5af). */
+  ...marketingConceptScenes,
 });
 export type MarketingWrittenConcept = z.infer<typeof MarketingWrittenConcept>;
 

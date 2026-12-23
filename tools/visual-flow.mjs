@@ -51,6 +51,7 @@ import {
 import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
 import { NO_REFERENCES, optionsOf } from './lib/visual-flow-args.mjs';
 import { runCommand } from './lib/visual-flow-commands.mjs';
+import { withOrderFile } from './lib/sector-bar-door.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = readOrderFile, write = writeOrderFile; // stamped (4aj)
@@ -221,7 +222,14 @@ async function build(file, recFile) {
 export const makeDeps = () => ({ read, write, needsOf, agents, root,
   refusals });
 
+/** Every website call of one command carries the order's sector bar
+ * (5af): the order is the file the command names. */
 export async function main(argv) {
+  return argv[1] ? withOrderFile(argv[1], () => command(argv))
+    : command(argv);
+}
+
+async function command(argv) {
   const [cmd, file, rec, ...rest] = argv;
   if ((cmd === 'make' || cmd === 'signoff') && !(file && rec)) {
     console.log(`usage: node tools/visual-flow.mjs ${cmd} <order.json> `
