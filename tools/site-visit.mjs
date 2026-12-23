@@ -95,7 +95,7 @@ export async function main(argv) {
       outDir(lane, args.out)) };
   }
   const result = await call(state, cmd, args);
-  if (result.picture) {
+  if (typeof result.picture === 'string') {
     return { ...result, file: await fetchFile(state, result.picture,
       outDir(lane, args.out)) };
   }

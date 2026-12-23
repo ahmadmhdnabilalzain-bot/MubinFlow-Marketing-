@@ -74,6 +74,7 @@ export async function watch(file, { asker = ask } = {}) {
   const cuts = frames(file, dir);
   const parts = cutParts(file, dir);
   const usage = { job: 'INT-site-visit', step: 'watch', role: MOTION_ROLE,
+    service: 'website',
     root: process.env.MF_JOBS_ROOT ?? path.join(home(), 'jobs') };
   const out = [`cuts at (s): ${cuts.join(', ') || 'none'}`];
   for (const [i, part] of parts.entries()) {

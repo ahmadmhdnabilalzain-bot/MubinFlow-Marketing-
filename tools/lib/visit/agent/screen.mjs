@@ -15,8 +15,12 @@ export const MODES = {
     emulate: { width: 1440, height: 810, deviceScaleFactor: 0,
       mobile: false } },
   phone: { css: { w: 390, h: 844 }, look: 390, touch: true,
+    // the screen is told too, upright: a site that reads it (not only
+    // the page size) must see a phone held tall
     emulate: { width: 390, height: 844, deviceScaleFactor: 3,
-      mobile: true }, ua: PHONE_UA },
+      mobile: true, screenWidth: 390, screenHeight: 844,
+      screenOrientation: { type: 'portraitPrimary', angle: 0 } },
+    ua: PHONE_UA },
 };
 
 const even = (n) => Math.round(n / 2) * 2;
