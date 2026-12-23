@@ -29,9 +29,9 @@
     "souqkeepsakes.ae": "the invented shop of a test order"
   },
   "addresses": {
-    "salma@gmail.com": "a test of Gmail's own rules; Gmail cannot issue it",
-    "t.u@gmail.com": "a test of Gmail's own rules; Gmail cannot issue it",
-    "tu@gmail.com": "a test of Gmail's own rules; Gmail cannot issue it",
+    "salma@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "t.u@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "tu@gmail.com": "Gmail's own rules; Gmail cannot issue it",
     "q@yopmail.com": "made up for a test or a template",
     "x.person@mailinator.com": "made up for a test or a template",
     "med.kebdani@gmail.com": "a third party's licence line, kept as published",
@@ -50,9 +50,9 @@
     "connect@thedigitalnuts.com": "a rival's published business mailbox",
     "hello@seotechexperts.ae": "a rival's published business mailbox",
     "moreinfo@mubinflow.com": "our own published business mailbox",
-    "j.doe@gmail.com": "a test of Gmail's own rules; Gmail cannot issue it",
-    "jdoe@gmail.com": "a test of Gmail's own rules; Gmail cannot issue it",
-    "an-invented.user@gmail.com": "a test of Gmail's own rules; Gmail cannot issue it",
-    "an-inventeduser@gmail.com": "a test of Gmail's own rules; Gmail cannot issue it"
+    "j.doe@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "jdoe@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "an-invented.user@gmail.com": "Gmail's own rules; Gmail cannot issue it",
+    "an-inventeduser@gmail.com": "Gmail's own rules; Gmail cannot issue it"
   }
 }
